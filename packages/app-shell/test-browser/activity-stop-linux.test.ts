@@ -1,0 +1,145 @@
+import { expect, mock, test } from "bun:test"
+import { Orchestra } from "@orchestra/client"
+import type { ActivityFreeze } from "@orchestra/schema/activity-freeze"
+import type { ActivityMonitor } from "@orchestra/schema/activity-monitor"
+import type { ActivityStop } from "@orchestra/schema/activity-stop"
+import type { Platform } from "@/context/platform"
+import { createComponent, createContext, useContext, type Accessor } from "solid-js"
+import { render } from "solid-js/web"
+import { isolatedSolid } from "./orchestra/integrations-solid.fixture"
+
+const load = isolatedSolid("activity-stop-linux")
+const sdkContext = createContext<Accessor<Pick<import("@/context/server-sdk").ServerSDK, "orchestra" | "ready">>>()
+mock.module(Bun.resolveSync("@/context/server-sdk", import.meta.dir) + "?activity-stop-linux", () => ({
+  useServerSDK: () => {
+    const sdk = useContext(sdkContext)
+    if (!sdk) throw new Error("Activity tree SDK missing")
+    return sdk
+  },
+}))
+const serverContext = createContext<import("@/context/server").ServerConnection.Any>()
+mock.module(Bun.resolveSync("@/context/server", import.meta.dir) + "?activity-stop-linux", () => ({
+  useServer: () => ({ current: useContext(serverContext) }),
+}))
+const { ActivityTrees }: typeof import("@/orchestra/chapters/activity/trees") = await load(
+  "@/orchestra/chapters/activity/trees",
+)
+const { LanguageProvider }: typeof import("@/context/language") = await load("@/context/language")
+const { PlatformProvider }: typeof import("@/context/platform") = await load("@/context/platform")
+
+const recordID = "opaque/tree id?"
+const record: ActivityMonitor.Record = {
+  recordID, supervisorID: "supervisor-1", pid: 123, executable: "fixture-alpha", owner: "session-alpha",
+  startedAt: 500, state: "alive", inspectionFailed: false,
+}
+const snapshot: ActivityMonitor.Snapshot = {
+  instanceID: "monitor-a", readAt: 3_000, source: "orchestra.omni.ledger", coverage: "server-pipe-spawns",
+  retired: 0, records: [record],
+}
+const inspected: ActivityMonitor.Snapshot = {
+  ...snapshot,
+  records: [{ ...record, source: "omni.processes", sampledAt: 1_000,
+    members: [{ pid: 123, parentPid: null, name: "fixture-member" }] }],
+}
+const text = (element: Element) => element.textContent?.trim() ?? ""
+
+async function until(description: string, ready: () => boolean) {
+  const deadline = Date.now() + 4_000
+  while (!ready() && Date.now() < deadline) await Bun.sleep(10)
+  expect(ready(), description).toBe(true)
+}
+
+function mount(platform: Platform) {
+  const host = document.body.appendChild(document.createElement("div"))
+  const calls: { request: Request; respond: (value: ActivityMonitor.Snapshot) => void }[] = []
+  const transport = Object.assign((input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) => {
+    const response = Promise.withResolvers<Response>()
+    calls.push({ request: new Request(input, init), respond: (value) => response.resolve(Response.json(value)) })
+    return response.promise
+  }, { preconnect: fetch.preconnect })
+  const client = { ready: Promise.resolve(), orchestra: Orchestra.make({ baseUrl: "http://activity.test", fetch: transport }) }
+  const sdk = () => client
+  const dispose = render(() => createComponent(PlatformProvider, {
+    value: platform,
+    get children() {
+      return createComponent(LanguageProvider, {
+        locale: "en",
+        get children() {
+          return createComponent(sdkContext.Provider, {
+            value: sdk,
+            get children() {
+              return createComponent(serverContext.Provider, {
+                value: { type: "sidecar", variant: "base", http: { url: "http://activity.test" } },
+                get children() { return createComponent(ActivityTrees, { query: "" }) },
+              })
+            },
+          })
+        },
+      })
+    },
+  }), host)
+  return {
+    host,
+    async call(index: number, path: string) {
+      await until("request " + path, () => calls.length > index)
+      const call = calls[index]!
+      expect(call.request.method).toBe("GET")
+      expect(new URL(call.request.url).pathname).toBe(path)
+      expect(call.request.body).toBeNull()
+      return call
+    },
+    dispose() {
+      dispose()
+      host.remove()
+      calls.forEach((call) => call.respond(snapshot))
+    },
+  }
+}
+
+test("Linux Stop appears only after a live unsuspended single-member read", async () => {
+  const reads: string[] = []
+  const stops: ActivityStop.Request[] = []
+  const member = "123:456"
+  let next: ActivityFreeze.State["next"] = "suspend"
+  const app = mount({
+    platform: "desktop", os: "linux", openExternal() {}, restart: async () => {}, notify: async () => {},
+    readActivityFreeze: async (_url, input) => {
+      reads.push(input.recordID)
+      return { recordID: input.recordID, treeID: "supervisor-1", member, next }
+    },
+    stopActivityTree: async (_url, request) => {
+      stops.push(request)
+      return { previewID: crypto.randomUUID(), target: { targetID: request.recordID, generation: "7" },
+        treeID: "supervisor-1", outcomes: [{ member, state: "exited" }] }
+    },
+  })
+  const button = (scope: ParentNode, name: string) => [...scope.querySelectorAll("button")].find((item) => text(item) === name)
+  try {
+    ;(await app.call(0, "/api/activity")).respond(snapshot)
+    await until("tree row", () => app.host.querySelector("tbody details") !== null)
+    const selected = app.host.querySelector<HTMLDetailsElement>("tbody details")!
+    selected.querySelector("summary")!.click()
+    expect(button(selected, "Stop members…")).toBeUndefined()
+    button(selected, "Read members")!.click()
+    ;(await app.call(1, `/api/activity/${encodeURIComponent(recordID)}/inspection`)).respond(inspected)
+    await until("Stop is available after native control read", () => !!button(selected, "Stop members…"))
+    expect(reads).toEqual([recordID])
+    expect(stops).toEqual([])
+
+    next = "resume"
+    button(selected, "Read members")!.click()
+    ;(await app.call(2, `/api/activity/${encodeURIComponent(recordID)}/inspection`)).respond(inspected)
+    await until("suspended control read", () => reads.length === 2)
+    expect(button(selected, "Stop members…")).toBeUndefined()
+
+    next = "suspend"
+    button(selected, "Read members")!.click()
+    ;(await app.call(3, `/api/activity/${encodeURIComponent(recordID)}/inspection`)).respond(inspected)
+    await until("unsuspended control restored", () => !!button(selected, "Stop members…"))
+    button(selected, "Stop members…")!.click()
+    await until("Stop request", () => stops.length === 1)
+    expect(stops).toEqual([{ recordID }])
+  } finally {
+    app.dispose()
+  }
+})

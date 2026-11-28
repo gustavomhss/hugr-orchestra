@@ -109,7 +109,9 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
       return ActivityArmLedger.make(database, { ...ActivityArmObjects.make(database, processService), maxSelection: 1 })
     }) : ActivityArmLedger.make(database)
     const apply = ActivityApplyService.make(database)
-    const stop = process.platform === "win32" ? ActivityStopService.make(database) : undefined
+    const stop = process.platform === "win32" || (process.platform === "linux" && Boolean(isolation?.trim()))
+      ? ActivityStopService.make(database)
+      : undefined
     const custody = process.platform === "win32" ? ActivityQuarantineCustody.make(database) : undefined
     if (custody) {
       const { ActivityQuarantineArchive } = yield* Effect.promise(() => import("@orchestra/core/activity-quarantine-archive"))
