@@ -140,6 +140,29 @@ def load_plan(args):
         oracle = json.loads(read_ref(args.repository, plan["maintenance_impact"]["oracle"]))
         require(oracle["scope"] == plan["scope"] and oracle["manifest"] == plan["restore"]["ownership_manifest"] and oracle["candidate_id"] == plan["restore"]["candidate_id"], "Maintenance oracle differs from the retained candidate")
         read_ref(args.repository, plan["maintenance_impact"]["driver"])
+    if "maintenance_rebuilt" in plan:
+        rebuild = plan["maintenance_rebuilt"]
+        require(plan["operation"] == "read" and not plan["queries"] and "maintenance_impact" not in plan,
+                "Run only the four maintenance cases against a retained publication")
+        oracle = json.loads(read_ref(args.repository, rebuild["oracle"]))
+        baseline = oracle["baseline"]
+        require(oracle["kind"] == "NEW_CASES" and [case["id"] for case in oracle["cases"]] == ["M0", "M1", "M2", "M3"],
+                "Unrecognized reconstructed cases")
+        require(baseline["scope"] == plan["scope"]
+                and baseline["candidate"] == plan["restore"]["candidate_id"]
+                and baseline["manifest"] == plan["restore"]["ownership_manifest"]
+                and baseline["runtime"] == plan["runtime"]["revision"]
+                and baseline["archive_run"] == plan["restore"]["run_id"]
+                and baseline["archive_artifact"] == plan["restore"]["artifact_id"]
+                and baseline["archive_sha256"] == plan["restore"]["archive_sha256"]
+                and baseline["consumers_sha256"] == digest(read_ref(args.repository, rebuild["consumers"])),
+                "Maintenance baseline differs from the frozen oracle")
+        require(rebuild["cases"] and rebuild["cases"] == sorted(set(rebuild["cases"]))
+                and set(rebuild["cases"]) <= {"M0", "M1", "M2", "M3"}, "Invalid maintenance dispatch")
+        require(("M3" not in rebuild["cases"] or "M1" in rebuild["cases"] or "successor" in rebuild),
+                "M3 requires a retained private M1 successor")
+        read_ref(args.repository, rebuild["driver"])
+        read_ref(args.repository, rebuild["decisions"])
     return plan, package
 
 
@@ -442,6 +465,44 @@ def run(args, plan, package):
             put(stderr, result.stderr)
             write_json(args.output / "maintenance-impact.receipt.json", {"argv": argv, "cwd": str(driver.parent.parent), "started_at": started_at, "ended_at": utc(), "exit_code": result.returncode, "stdout": file_receipt(stdout), "stderr": file_receipt(stderr), "driver_ref": impact["driver"], "oracle_ref": impact["oracle"], "candidate_id": plan["restore"]["candidate_id"], "ownership_manifest": manifest})
             require(result.returncode == 0, "Maintenance impact probe failed; keep its output and actual dispositions")
+        if "maintenance_rebuilt" in plan:
+            rebuild = plan["maintenance_rebuilt"]
+            driver = args.runtime / "modules/atlas/scripts/s3-maintenance-rebuilt.ts"
+            put(driver, read_ref(args.repository, rebuild["driver"]))
+            oracle = args.output / "maintenance-rebuilt.oracle.json"
+            put(oracle, read_ref(args.repository, rebuild["oracle"]))
+            decisions = args.output / "maintenance-rebuilt.decisions.json"
+            put(decisions, read_ref(args.repository, rebuild["decisions"]))
+            successor = args.output / "M1-private-successor.json"
+            if "successor" in rebuild:
+                put(successor, read_ref(args.repository, rebuild["successor"]))
+            projection_files = lambda: {p.name: digest(p.read_bytes()) for p in (root / ".atlas").glob("projection*.json")}
+            before = projection_files()
+            results = []
+            for case in rebuild["cases"]:
+                if case == "M3" and not successor.is_file():
+                    results.append({"case": case, "status": "HOLD", "reason": "M1 produced no restart envelope"})
+                    continue
+                argv = [shutil.which("bun"), str(driver), case, str(root), str(oracle), str(prepared_path), str(decisions), str(successor)]
+                started_at = utc()
+                result = command(argv, driver.parent.parent, env)
+                stdout = args.output / (case + ".stdout.json")
+                stderr = args.output / (case + ".stderr.txt")
+                put(stdout, result.stdout)
+                put(stderr, result.stderr)
+                write_json(args.output / (case + ".receipt.json"), {"case": case, "argv": argv, "cwd": str(driver.parent.parent),
+                    "started_at": started_at, "ended_at": utc(), "exit_code": result.returncode,
+                    "stdout": file_receipt(stdout), "stderr": file_receipt(stderr), "oracle_ref": rebuild["oracle"],
+                    "candidate_id": plan["restore"]["candidate_id"], "ownership_manifest": manifest})
+                row = json.loads(result.stdout) if result.returncode == 0 else {"case": case, "status": "FAIL"}
+                require(row["case"] == case, "Unexpected maintenance result identity")
+                results.append(row)
+            summary["ownership_manifest"] = manifest
+            summary["maintenance_cases"] = results
+            summary["consumer_replay"] = False
+            summary["projection_unchanged"] = before == projection_files()
+            require(summary["projection_unchanged"], "Maintenance changed the active projection")
+            require(all(row["status"] == "PASS" for row in results), "Maintenance cases did not all pass. Inspect case receipts.")
         summary["status"] = "OPERATION_RETURNED_SUCCESS"
         summary["ownership_manifest"] = manifest
         status = 0

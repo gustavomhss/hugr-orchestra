@@ -1,0 +1,28 @@
+[
+  {
+    "reviewer": "/root/s3_close_j1",
+    "purpose": "s3-private-m1-exact-rebind",
+    "verdict": "CONDITIONAL_PASS",
+    "oracle_sha256": "ded4b02f8c35176b624c948cbccb73f951c5b5011e5b84b338de69a924bd29f1",
+    "contract": "9a242408e5f01bb3690036219a5d48f99416f84ff049383dd3b399376416f3f0",
+    "key": "s3-l1-relay",
+    "inputs": "4cc8fd5faa477abe4b4f75bf90ad647bed82662730385fc3ee61e3965a724d06",
+    "result": "39ac849fbe289f700f64516e63b99d9a2ac8f27bf16cb3352e1b0fdefc7b655e",
+    "scope": "orchestra.s3.agents",
+    "all_frozen_contract_criteria_apply": true,
+    "rationale": "Conditional on the host mechanically measuring the exact source delta, expected identities, unchanged memberships and graph, retained result bytes, and full frozen criterion set before issuing a receipt. This is a narrow private rebind decision, not governed activation."
+  },
+  {
+    "reviewer": "/root/s3_close_j2",
+    "purpose": "s3-private-m1-exact-rebind",
+    "verdict": "CONDITIONAL_PASS",
+    "oracle_sha256": "ded4b02f8c35176b624c948cbccb73f951c5b5011e5b84b338de69a924bd29f1",
+    "contract": "9a242408e5f01bb3690036219a5d48f99416f84ff049383dd3b399376416f3f0",
+    "key": "s3-l1-relay",
+    "inputs": "4cc8fd5faa477abe4b4f75bf90ad647bed82662730385fc3ee61e3965a724d06",
+    "result": "39ac849fbe289f700f64516e63b99d9a2ac8f27bf16cb3352e1b0fdefc7b655e",
+    "scope": "orchestra.s3.agents",
+    "all_frozen_contract_criteria_apply": true,
+    "rationale": "Conditional on host mechanical verification before receipt of the exact source change, identities, unchanged membership, graph, content and authority, and the full frozen criterion set. Existing paired content evidence applies only to the invariant result and criteria. This is a private rebuild review and does not authorize governed activation."
+  }
+]
