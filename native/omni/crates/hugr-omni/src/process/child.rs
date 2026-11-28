@@ -12,7 +12,7 @@ use crate::client::{self, HostStdio, Spawned};
 use crate::error::Error;
 use crate::io::{Lines, Output, Pumps, Source, Stdin};
 use crate::spawn::{self, Mode, Request};
-use crate::types::{DroppedBytes, Exit, ProcessInfo, PtySize, Reason};
+use crate::types::{DroppedBytes, Exit, MemoryLimit, ProcessInfo, PtySize, Reason};
 
 /// A running process and its tree. What pipe and PTY children share.
 ///
@@ -43,6 +43,14 @@ impl Inner {
     pub(super) async fn stop_with(&self, cause: Reason, grace: Duration) -> Result<Exit, Error> {
         let grace = life::grace(grace)?;
         let stopped = self.life.stop(cause, grace).await;
+        if self.life.at_home() {
+            self.close_ends();
+        }
+        stopped
+    }
+
+    pub(super) async fn stop_memory(&self, sample: Option<MemoryLimit>) -> Result<Exit, Error> {
+        let stopped = self.life.stop_memory(sample).await;
         if self.life.at_home() {
             self.close_ends();
         }

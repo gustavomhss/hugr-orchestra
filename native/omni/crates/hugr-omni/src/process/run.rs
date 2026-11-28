@@ -186,6 +186,9 @@ impl Outcome {
             Outcome::Normal if due.is_some_and(|due| Instant::now() >= due) => Outcome::Timeout,
             outcome => outcome,
         };
+        if matches!(outcome, Outcome::Timeout | Outcome::Aborted) {
+            exit.memory_limit = None;
+        }
         match outcome {
             Outcome::Timeout => exit.reason = Reason::Timeout,
             Outcome::Aborted => exit.reason = Reason::Aborted,
@@ -358,6 +361,7 @@ mod tests {
             code: Some(0),
             signal: None,
             reason: Reason::Exit,
+            memory_limit: None,
         };
         let output = Collected {
             stdout: Data::Text("out".into()),
