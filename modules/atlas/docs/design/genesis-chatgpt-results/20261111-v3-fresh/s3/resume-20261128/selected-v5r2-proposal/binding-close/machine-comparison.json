@@ -1,0 +1,432 @@
+{
+  "schema": "s3-close-binding-machine-comparison/v1",
+  "source": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+  "scope": "orchestra.s3.agents",
+  "runtime": "9b0188b2be5ea69638dff8a44e3e931b4d6d8b10",
+  "candidate_id": "cd55351ed3b9d5cbe1648d0c07570a0bbb24d00e5c5f5af11801f59aa8a96421",
+  "contract": "9a242408e5f01bb3690036219a5d48f99416f84ff049383dd3b399376416f3f0",
+  "criteria": [
+    "purpose and installed behavior",
+    "explicit contracts and authority",
+    "decisions and current/historical distinction",
+    "dependency and navigation distinction",
+    "concrete safe maintenance and failure handling",
+    "source provenance and honest execution limits",
+    "QS-1",
+    "QS-2",
+    "QS-3",
+    "QS-4",
+    "QS-5",
+    "QS-6",
+    "CC-1",
+    "CC-2",
+    "CC-3",
+    "CC-7",
+    "GO-A1",
+    "GO-A2",
+    "GO-A3",
+    "GO-A4",
+    "GO-A5",
+    "GO-A6",
+    "GO-A7",
+    "GO-I1",
+    "GO-I2",
+    "GO-I3",
+    "GO-I4",
+    "GO-I5",
+    "GO-I6",
+    "GO-I7",
+    "GO-I8",
+    "runtime-import-binding"
+  ],
+  "prepared_sha256": "109c6ef6c160b568ceced404f9148e283bee68a197eb02dd77e5741c52831791",
+  "prepare_stdout_matches": true,
+  "candidate_equals_archived_cas": true,
+  "transport_sha256": "01ee6bb04eb80f6a00197cf104f68d04255ba93cb8bb97c5a8dabfd401ee86b5",
+  "ownership_manifest": null,
+  "archive_sha256": "afbd70b4647372bcbff5d90a5682b5fbf6431dce4f06cd1cc21abc2aa72726c0",
+  "archive_artifact_id": 15282505537,
+  "run_id": 46191678416,
+  "plan_head": "cff717a3ac08e5ff42b65071f363004ec48a96f4",
+  "observed_lock_sha256": "a36105884c58663644c4507e9b3443ec45c5bf9fb217a4ca3c5a0d364cac5e6c",
+  "lock_file_count": 4642,
+  "lock_file_observations_compared": 4602,
+  "native_observations": 4647,
+  "lock_membership_count": 45,
+  "entries": [
+    {
+      "key": "s3-l1-maestro",
+      "result": "9c0b955da1b742751db7d041d144614f1a977eb92e2fd24c129a9602e13c5e49",
+      "inputs": "bb033a95793ef5f062ca78b3feb9d0abd2024184b850dcc8cb5cc5cf008a778e",
+      "body_sha256": "75b4438d79ebd9667db94f03a6fea884329cd5c72e2c69f649eff1047e7b1918",
+      "build_dependencies": [],
+      "navigation": []
+    },
+    {
+      "key": "s3-l1-relay",
+      "result": "39ac849fbe289f700f64516e63b99d9a2ac8f27bf16cb3352e1b0fdefc7b655e",
+      "inputs": "6c38131a0d472293fcd7e3c9904f9699f793985ed67b442cf60a8637c63e945b",
+      "body_sha256": "369d2610ba4507a0950bd16cfce045dede276b67dee05f5d0086ef9ea503ffcb",
+      "build_dependencies": [],
+      "navigation": []
+    },
+    {
+      "key": "s3-l1-integrations",
+      "result": "7f3b30f4ea7cfbfc5cae14e5e2175e54dbddce7bde37219a1222192e0ffb4838",
+      "inputs": "fc2d0c8b2df7071d38a1c8357d993d9ec5066a5585319fa55ecb16c9de460729",
+      "body_sha256": "81685f16fb32aae6958671939413d121e4f5babaf01d3b9565b03a50f7842e8a",
+      "build_dependencies": [],
+      "navigation": []
+    },
+    {
+      "key": "s3-l2-maestro",
+      "result": "44810f0a538e8364c22fac8433e5cd22376f81e0105ceaf326fc7af84576e7b3",
+      "inputs": "7526bddd5acb53debbe989ac1603db797a4767b530cf59d318bf157636b0174e",
+      "body_sha256": "5907c7745c2533529d3039f9d8635f76bd98aeefaa5612b8594723341d258012",
+      "build_dependencies": [
+        {
+          "key": "s3-l1-maestro",
+          "result": "9c0b955da1b742751db7d041d144614f1a977eb92e2fd24c129a9602e13c5e49"
+        },
+        {
+          "key": "s3-l1-integrations",
+          "result": "7f3b30f4ea7cfbfc5cae14e5e2175e54dbddce7bde37219a1222192e0ffb4838"
+        }
+      ],
+      "navigation": []
+    },
+    {
+      "key": "s3-l2-relay",
+      "result": "60f97bcbbe1a7552f85108092d8910e8312fd60eef722654ff771fcf07c378d8",
+      "inputs": "6c535f0963c6b598cb537ebba9639786d459110a4ff484450b9b0cbb332a9090",
+      "body_sha256": "ebeef855436f687189c081b5a47ade29a2e716b0284613daaa0515f32d333037",
+      "build_dependencies": [
+        {
+          "key": "s3-l1-relay",
+          "result": "39ac849fbe289f700f64516e63b99d9a2ac8f27bf16cb3352e1b0fdefc7b655e"
+        }
+      ],
+      "navigation": []
+    },
+    {
+      "key": "s3-l2-integrations",
+      "result": "5a5cfd93b78eb84925dc37892ff3e27addb9e84cfb9566252a7399a882139fe2",
+      "inputs": "7526bddd5acb53debbe989ac1603db797a4767b530cf59d318bf157636b0174e",
+      "body_sha256": "90c2c94bf63580c676f88a7065fd3cadb4e6fd6332c99c9f9d9534d56086d259",
+      "build_dependencies": [
+        {
+          "key": "s3-l1-maestro",
+          "result": "9c0b955da1b742751db7d041d144614f1a977eb92e2fd24c129a9602e13c5e49"
+        },
+        {
+          "key": "s3-l1-integrations",
+          "result": "7f3b30f4ea7cfbfc5cae14e5e2175e54dbddce7bde37219a1222192e0ffb4838"
+        }
+      ],
+      "navigation": []
+    },
+    {
+      "key": "s3-l3-flows",
+      "result": "dbc2f61e96957105bf8ac41accdfc91eda260534c11631f15e07ff27967d1150",
+      "inputs": "61082310f993aab96932fd282a7603de3ab9449da70fba5359968d802f660931",
+      "body_sha256": "17c3d7fdd7f693d66eefc29df3928d5bda449387db77a016a9b7b1f3cc3f0b99",
+      "build_dependencies": [
+        {
+          "key": "s3-l2-maestro",
+          "result": "44810f0a538e8364c22fac8433e5cd22376f81e0105ceaf326fc7af84576e7b3"
+        },
+        {
+          "key": "s3-l2-relay",
+          "result": "60f97bcbbe1a7552f85108092d8910e8312fd60eef722654ff771fcf07c378d8"
+        },
+        {
+          "key": "s3-l2-integrations",
+          "result": "5a5cfd93b78eb84925dc37892ff3e27addb9e84cfb9566252a7399a882139fe2"
+        }
+      ],
+      "navigation": []
+    },
+    {
+      "key": "s3-l4-entry",
+      "result": "a88d4f52352632883d5bce98f4619a42d71aed1f561c5d816937f0888d4f7e37",
+      "inputs": "ea7d4439699610b4953d07f96e3432a4c4ff4f9de18d67caf7f9723c7cf69619",
+      "body_sha256": "956c65d3b4948c12bd93ebd749efec92ef383fb5088f89cfdef4727b780fd790",
+      "build_dependencies": [
+        {
+          "key": "s3-l3-flows",
+          "result": "dbc2f61e96957105bf8ac41accdfc91eda260534c11631f15e07ff27967d1150"
+        },
+        {
+          "key": "s3-l1-maestro",
+          "result": "9c0b955da1b742751db7d041d144614f1a977eb92e2fd24c129a9602e13c5e49"
+        },
+        {
+          "key": "s3-l1-relay",
+          "result": "39ac849fbe289f700f64516e63b99d9a2ac8f27bf16cb3352e1b0fdefc7b655e"
+        },
+        {
+          "key": "s3-l1-integrations",
+          "result": "7f3b30f4ea7cfbfc5cae14e5e2175e54dbddce7bde37219a1222192e0ffb4838"
+        }
+      ],
+      "navigation": [
+        "s3-l1-relay",
+        "s3-l1-integrations",
+        "s3-l2-maestro",
+        "s3-l2-relay",
+        "s3-l2-integrations",
+        "s3-l4-ownership",
+        "s3-l4-maintenance",
+        "s3-l4-operational"
+      ]
+    },
+    {
+      "key": "s3-l4-ownership",
+      "result": "2defd6d7054d07b3e650700ac62d2d16412f269de7a3c3eaed58a5b014ddda64",
+      "inputs": "524c307597583e2221d660bb9452cc3aa0e8a68ef04410716d4a547a018f67ed",
+      "body_sha256": "a09dfcf8b6733c20b36be5228d2bd315533473983c4d20af3a9d2e60e4fc0c4b",
+      "build_dependencies": [
+        {
+          "key": "s3-l3-flows",
+          "result": "dbc2f61e96957105bf8ac41accdfc91eda260534c11631f15e07ff27967d1150"
+        },
+        {
+          "key": "s3-l1-maestro",
+          "result": "9c0b955da1b742751db7d041d144614f1a977eb92e2fd24c129a9602e13c5e49"
+        },
+        {
+          "key": "s3-l1-integrations",
+          "result": "7f3b30f4ea7cfbfc5cae14e5e2175e54dbddce7bde37219a1222192e0ffb4838"
+        }
+      ],
+      "navigation": [
+        "s3-l1-relay",
+        "s3-l2-maestro",
+        "s3-l2-relay",
+        "s3-l2-integrations",
+        "s3-l4-entry",
+        "s3-l4-maintenance",
+        "s3-l4-operational"
+      ]
+    },
+    {
+      "key": "s3-l4-maintenance",
+      "result": "3635d25cb32f460d1bec16f406bd0a5ceb55737d390fe864f5e934f127ebda04",
+      "inputs": "46fddf1e89de844be890b0d390f203d8404a57e3e28b6a3b9b30c62180b711ce",
+      "body_sha256": "d5d7a91cfd94691f7c3221e65d87f7042f586c40d0aca9bf7868e5e34da8bb91",
+      "build_dependencies": [
+        {
+          "key": "s3-l3-flows",
+          "result": "dbc2f61e96957105bf8ac41accdfc91eda260534c11631f15e07ff27967d1150"
+        },
+        {
+          "key": "s3-l1-maestro",
+          "result": "9c0b955da1b742751db7d041d144614f1a977eb92e2fd24c129a9602e13c5e49"
+        },
+        {
+          "key": "s3-l1-relay",
+          "result": "39ac849fbe289f700f64516e63b99d9a2ac8f27bf16cb3352e1b0fdefc7b655e"
+        },
+        {
+          "key": "s3-l1-integrations",
+          "result": "7f3b30f4ea7cfbfc5cae14e5e2175e54dbddce7bde37219a1222192e0ffb4838"
+        }
+      ],
+      "navigation": [
+        "s3-l2-maestro",
+        "s3-l2-relay",
+        "s3-l2-integrations",
+        "s3-l4-entry",
+        "s3-l4-ownership",
+        "s3-l4-operational"
+      ]
+    },
+    {
+      "key": "s3-l4-operational",
+      "result": "8b0045d0d6b8cea3d32a6ef7eb01430b5f7dbe64a9fa85d750e87eecfb96f10f",
+      "inputs": "328642439e801c3d989d80d7c77ed9e3f4be030bb9a2e34ba7060e711c33e426",
+      "body_sha256": "704d631906d268e2e326f23d85e9bb6dc80845a8e2191ef970bab1c24a8e34c1",
+      "build_dependencies": [
+        {
+          "key": "s3-l3-flows",
+          "result": "dbc2f61e96957105bf8ac41accdfc91eda260534c11631f15e07ff27967d1150"
+        },
+        {
+          "key": "s3-l1-maestro",
+          "result": "9c0b955da1b742751db7d041d144614f1a977eb92e2fd24c129a9602e13c5e49"
+        },
+        {
+          "key": "s3-l1-relay",
+          "result": "39ac849fbe289f700f64516e63b99d9a2ac8f27bf16cb3352e1b0fdefc7b655e"
+        },
+        {
+          "key": "s3-l1-integrations",
+          "result": "7f3b30f4ea7cfbfc5cae14e5e2175e54dbddce7bde37219a1222192e0ffb4838"
+        }
+      ],
+      "navigation": [
+        "s3-l2-maestro",
+        "s3-l2-relay",
+        "s3-l2-integrations",
+        "s3-l4-entry",
+        "s3-l4-ownership",
+        "s3-l4-maintenance"
+      ]
+    }
+  ],
+  "original_and_continuation_semantic_decisions": {
+    "s3-l1-maestro": [
+      {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/judgments/J1-L1-A-v1-final.md",
+        "sha256": "20b148e9540e6de0238c6699b02f12ed2cad31bb0e14941ca462bffb2d9a0bbd",
+        "raw_verdict": "## J1 — Reavaliação de L1-A v1: PASS"
+      },
+      {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/judgments/J2-L1-A-v1-final.md",
+        "sha256": "a85a4c67e691c2da7d8e7f71d4bbd3f0e22f006f8a1c11e8d750f46d3687735c",
+        "raw_verdict": "**PASS no escopo estático de L1-A.** O complemento resolve o pedido de evidência de **C1/R1**. O corpo permanece identificado pelo SHA-256 `75b4438d79ebd9667db94f03a6fea884329cd5c72e2c69f649eff1047e7b1918`."
+      }
+    ],
+    "s3-l1-relay": [
+      {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/judgments/J1-L1-B-v2.json",
+        "sha256": "e5a2d69f618dbc35adc3a635a57c480be497a738b0ab7306249d2364f0de38bc",
+        "raw_verdict": "PASS"
+      },
+      {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/judgments/J2-L1-B-v2.json",
+        "sha256": "5e6ea8916baeeae4aad90a058937f337605955ec44a989ef9a0622ab3c1efc77",
+        "raw_verdict": "PASS"
+      }
+    ],
+    "s3-l1-integrations": [
+      {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/judgments/J1-L1-C-v3.json",
+        "sha256": "1f60db67ea177bde0fae1f4f4ce2c30d356e527e8ca4e478218fc0c068796706",
+        "raw_verdict": "PASS"
+      },
+      {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/judgments/J2-L1-C-v3.json",
+        "sha256": "57f762e9e074b81044dfb308885b366afe59c189a941d2125f0404601a15a893",
+        "raw_verdict": "PASS"
+      }
+    ],
+    "s3-l2-maestro": [
+      {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J1-L2-v2.json",
+        "sha256": "9f096355bf30ab98c259bab5e8bed75bc94febc3b0896a2c6b079d6b2c5724e3",
+        "raw_verdict": "PASS"
+      },
+      {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J2-L2-v2.json",
+        "sha256": "4b24168d4033d6c5695f3e260b056558bdc1d3697cbee833547e6eb529470741",
+        "raw_verdict": "PASS"
+      }
+    ],
+    "s3-l2-relay": [
+      {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J1-L2-v2.json",
+        "sha256": "9f096355bf30ab98c259bab5e8bed75bc94febc3b0896a2c6b079d6b2c5724e3",
+        "raw_verdict": "PASS"
+      },
+      {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J2-L2-v2.json",
+        "sha256": "4b24168d4033d6c5695f3e260b056558bdc1d3697cbee833547e6eb529470741",
+        "raw_verdict": "PASS"
+      }
+    ],
+    "s3-l2-integrations": [
+      {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J1-L2-v2.json",
+        "sha256": "9f096355bf30ab98c259bab5e8bed75bc94febc3b0896a2c6b079d6b2c5724e3",
+        "raw_verdict": "PASS"
+      },
+      {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J2-L2-v2.json",
+        "sha256": "4b24168d4033d6c5695f3e260b056558bdc1d3697cbee833547e6eb529470741",
+        "raw_verdict": "PASS"
+      }
+    ],
+    "s3-l3-flows": [
+      {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J1-L3-adoption-v1.json",
+        "sha256": "7e2cbb9bfb6a3c14efe86e4672e6743053c9d3a69b6e3fd7bc9554ef7e32f035",
+        "raw_verdict": "PASS"
+      },
+      {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J2-L3-adoption-v1.json",
+        "sha256": "d0396f43d2cf9aafb698f1134b8bca40e6b0660926b97de8f781c89922e2b3a0",
+        "raw_verdict": "PASS"
+      }
+    ],
+    "s3-l4-entry": [
+      {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/close-j1-entry.json",
+        "sha256": "6f1ea7109b485484a3d767d439579d171e245e189b98dc59c36a22806c1ca620",
+        "raw_verdict": "PASS"
+      },
+      {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/close-j2-entry.json",
+        "sha256": "65c16145a4d124821c3f571a6d701194ff961db2be3e45a142579f0125363391",
+        "raw_verdict": "PASS"
+      }
+    ],
+    "s3-l4-ownership": [
+      {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J1-L4-adoption-v4.json",
+        "sha256": "bdca866b628f399b35783ca339886f2aeb6ad5c91706fe07a06fd1777c18cf08",
+        "raw_verdict": "PASS"
+      },
+      {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J2-L4-adoption-v4.json",
+        "sha256": "216d1f335590509de8cfe008ff42efd2eee35b5941eb94bc5432386f569b10c1",
+        "raw_verdict": "PASS"
+      }
+    ],
+    "s3-l4-maintenance": [
+      {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J1-L4-adoption-v4.json",
+        "sha256": "bdca866b628f399b35783ca339886f2aeb6ad5c91706fe07a06fd1777c18cf08",
+        "raw_verdict": "PASS"
+      },
+      {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J2-L4-adoption-v4.json",
+        "sha256": "216d1f335590509de8cfe008ff42efd2eee35b5941eb94bc5432386f569b10c1",
+        "raw_verdict": "PASS"
+      }
+    ],
+    "s3-l4-operational": [
+      {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J1-L4-adoption-v4.json",
+        "sha256": "bdca866b628f399b35783ca339886f2aeb6ad5c91706fe07a06fd1777c18cf08",
+        "raw_verdict": "PASS"
+      },
+      {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/judgments/J2-L4-adoption-v4.json",
+        "sha256": "216d1f335590509de8cfe008ff42efd2eee35b5941eb94bc5432386f569b10c1",
+        "raw_verdict": "PASS"
+      }
+    ]
+  },
+  "prior_binding_advisory": {
+    "v4_j1_pass": 31,
+    "v4_j2_pass": 23,
+    "v4_j2_evidence_requested": [
+      "dependency and navigation distinction",
+      "QS-4",
+      "QS-5",
+      "GO-A4",
+      "GO-I3",
+      "GO-I4",
+      "GO-I5",
+      "runtime-import-binding"
+    ],
+    "single_historical_finding": "BIND-V4-ENTRY-H2-INPUT-COVERAGE",
+    "inheritance": "None. This mapping indicates where to examine evidence. Both fresh reviewers must vote independently on the new binding."
+  },
+  "atlas_kernel_id_recomputed": {
+    "candidate": true,
+    "contract": true,
+    "inputs_ids_matched": 11
+  }
+}

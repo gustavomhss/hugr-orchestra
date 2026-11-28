@@ -1,0 +1,114 @@
+{
+  "schema": "s3-close-runtime-binding-delivered-view/v1",
+  "reviewer": "/root/s3_close_j1",
+  "purpose": "runtime-import-binding",
+  "candidate_id": "cd55351ed3b9d5cbe1648d0c07570a0bbb24d00e5c5f5af11801f59aa8a96421",
+  "contract": "9a242408e5f01bb3690036219a5d48f99416f84ff049383dd3b399376416f3f0",
+  "evidence": {
+    "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/binding-close/machine-comparison.json",
+    "sha256": "280eba96a18b614069566e2d36dd6425a6de688c6b0cb72b30dfdfdc84d9593c"
+  },
+  "initial_response": {
+    "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/binding-close/j1-initial-response.json",
+    "sha256": "c5f44bd7c688c1f0cfca778047dec50a8b898c5ba5abd880d0ab6ae8d115523a"
+  },
+  "criteria": [
+    "purpose and installed behavior",
+    "explicit contracts and authority",
+    "decisions and current/historical distinction",
+    "dependency and navigation distinction",
+    "concrete safe maintenance and failure handling",
+    "source provenance and honest execution limits",
+    "QS-1",
+    "QS-2",
+    "QS-3",
+    "QS-4",
+    "QS-5",
+    "QS-6",
+    "CC-1",
+    "CC-2",
+    "CC-3",
+    "CC-7",
+    "GO-A1",
+    "GO-A2",
+    "GO-A3",
+    "GO-A4",
+    "GO-A5",
+    "GO-A6",
+    "GO-A7",
+    "GO-I1",
+    "GO-I2",
+    "GO-I3",
+    "GO-I4",
+    "GO-I5",
+    "GO-I6",
+    "GO-I7",
+    "GO-I8",
+    "runtime-import-binding"
+  ],
+  "entries": [
+    {
+      "key": "s3-l1-maestro",
+      "result": "9c0b955da1b742751db7d041d144614f1a977eb92e2fd24c129a9602e13c5e49",
+      "inputs": "bb033a95793ef5f062ca78b3feb9d0abd2024184b850dcc8cb5cc5cf008a778e"
+    },
+    {
+      "key": "s3-l1-relay",
+      "result": "39ac849fbe289f700f64516e63b99d9a2ac8f27bf16cb3352e1b0fdefc7b655e",
+      "inputs": "6c38131a0d472293fcd7e3c9904f9699f793985ed67b442cf60a8637c63e945b"
+    },
+    {
+      "key": "s3-l1-integrations",
+      "result": "7f3b30f4ea7cfbfc5cae14e5e2175e54dbddce7bde37219a1222192e0ffb4838",
+      "inputs": "fc2d0c8b2df7071d38a1c8357d993d9ec5066a5585319fa55ecb16c9de460729"
+    },
+    {
+      "key": "s3-l2-maestro",
+      "result": "44810f0a538e8364c22fac8433e5cd22376f81e0105ceaf326fc7af84576e7b3",
+      "inputs": "7526bddd5acb53debbe989ac1603db797a4767b530cf59d318bf157636b0174e"
+    },
+    {
+      "key": "s3-l2-relay",
+      "result": "60f97bcbbe1a7552f85108092d8910e8312fd60eef722654ff771fcf07c378d8",
+      "inputs": "6c535f0963c6b598cb537ebba9639786d459110a4ff484450b9b0cbb332a9090"
+    },
+    {
+      "key": "s3-l2-integrations",
+      "result": "5a5cfd93b78eb84925dc37892ff3e27addb9e84cfb9566252a7399a882139fe2",
+      "inputs": "7526bddd5acb53debbe989ac1603db797a4767b530cf59d318bf157636b0174e"
+    },
+    {
+      "key": "s3-l3-flows",
+      "result": "dbc2f61e96957105bf8ac41accdfc91eda260534c11631f15e07ff27967d1150",
+      "inputs": "61082310f993aab96932fd282a7603de3ab9449da70fba5359968d802f660931"
+    },
+    {
+      "key": "s3-l4-entry",
+      "result": "a88d4f52352632883d5bce98f4619a42d71aed1f561c5d816937f0888d4f7e37",
+      "inputs": "ea7d4439699610b4953d07f96e3432a4c4ff4f9de18d67caf7f9723c7cf69619"
+    },
+    {
+      "key": "s3-l4-ownership",
+      "result": "2defd6d7054d07b3e650700ac62d2d16412f269de7a3c3eaed58a5b014ddda64",
+      "inputs": "524c307597583e2221d660bb9452cc3aa0e8a68ef04410716d4a547a018f67ed"
+    },
+    {
+      "key": "s3-l4-maintenance",
+      "result": "3635d25cb32f460d1bec16f406bd0a5ceb55737d390fe864f5e934f127ebda04",
+      "inputs": "46fddf1e89de844be890b0d390f203d8404a57e3e28b6a3b9b30c62180b711ce"
+    },
+    {
+      "key": "s3-l4-operational",
+      "result": "8b0045d0d6b8cea3d32a6ef7eb01430b5f7dbe64a9fa85d750e87eecfb96f10f",
+      "inputs": "328642439e801c3d989d80d7c77ed9e3f4be030bb9a2e34ba7060e711c33e426"
+    }
+  ],
+  "criterion_mapping_delivered": [
+    "purpose and installed behavior, explicit contracts and authority, decisions and current/historical distinction, QS-1, CC-3, GO-A1, GO-I2: paired PASS L1, L2/L3 scenarios, L4 ownership and operational. Preserve the distinction between docs, runtime and conflict.",
+    "concrete safe maintenance and failure handling, QS-2, GO-A3, GO-A7: paired PASS L2 recipes, L3 flows, L4 maintenance and operational. Bounded reads and the existing Atlas.",
+    "dependency and navigation distinction, QS-4, QS-5, GO-A4, GO-I3, GO-I4, GO-I5: fresh paired entry PASS and exact direct build edges to L3 and all three copied L1 bodies. Navigation remains separate. Actual maintenance and publication are outside this review.",
+    "source provenance and honest execution limits, QS-3, QS-6, CC-1, CC-2, CC-7, GO-A2, GO-A5, GO-A6, GO-I1, GO-I6, GO-I7, GO-I8: exact finite layered inventory, preserved original and adopted judgments, isolated guards and reuse.",
+    "runtime-import-binding: exact hosted prepare, all 11 tuples, scope, transport, observed lock, archive and graph. V4 dispositions are advisory only. Earlier semantic reviews are paired layer decisions at their actual scope."
+  ],
+  "delivery": "Structured transcription of the initial bounded candidate view and evidence supplement delivered via collaboration. Full CAS and lock were not delivered. Response hashes identify actual replies."
+}
