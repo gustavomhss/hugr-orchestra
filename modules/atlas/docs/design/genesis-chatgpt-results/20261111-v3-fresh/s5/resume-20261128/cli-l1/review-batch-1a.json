@@ -1,0 +1,26 @@
+{
+  "schema": "s5-cli-l1-staged-semantic-review/v1",
+  "scope": "batch 1A: first paragraph under Role and first entrypoints only; package metadata, dependencies, README description and source entrypoint binding. No verdict for wrapper selection, complete criterion, full L1, runtime or Atlas binding.",
+  "candidate_body_sha256": "373d2b7d9d11d9bd23b76dbf28bb98d885b7088fcec6b44b2f3876c74dd9b10c",
+  "source_revision": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+  "oracle_sha256": "31c21f38a3c6f9f66228ab0f68cb15373d79a99f7afc50b24b74895a9cc01f0f",
+  "paragraph_bytes": 809,
+  "paragraph_sha256": "f14d81681a44087c614a5510d0dcb26a053d28392c01e4e852a8d2d99fecd0ef",
+  "reviewers": [
+    {
+      "id": "/root/platform_terra_execution/cli_batch_j1",
+      "initial": "REQUEST_EVIDENCE: R02 source excerpt absent",
+      "after_supplement": "PASS",
+      "basis": "R01 supports metadata, dependencies and README; R02 supports command handler binding and runtime entry."
+    },
+    {
+      "id": "/root/platform_terra_execution/cli_batch_j2",
+      "initial": "FIX-FIRST or supply R02: R02 was referenced but not supplied",
+      "after_supplement": "PASS",
+      "basis": "R02 supports command binding and runtime entry; package metadata and scripts distinguish tree version from installed version.",
+      "optional": "Clarify that src/index.ts is the entry of the dev command."
+    }
+  ],
+  "supplement": "Both reviewers received the same literal R02 import, handler-map and Runtime.run excerpts, with omitted map entries explicitly marked. The source excerpt was delivered as documentary evidence; no execution claimed.",
+  "state": "BATCH_PASS_ONLY; remaining body and criteria unevaluated by this pair"
+}
