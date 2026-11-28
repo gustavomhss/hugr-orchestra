@@ -49,6 +49,8 @@ fn stat(fd: &OwnedFd, owner_only: bool, dev: Option<u64>) -> io::Result<libc::st
     Ok(s)
 }
 const STATX_MNT_ID: libc::c_uint = 0x0000_1000;
+// musl's variadic syscall wrapper reads six machine words even for a five-argument syscall.
+const UNUSED_SYSCALL_ARG: libc::c_long = 0;
 
 // Linux UAPI (include/uapi/linux/stat.h). The kernel writes the full 256-byte statx
 // record. Only the result mask and mount ID are read, including on musl.
@@ -73,11 +75,12 @@ fn mount(fd: &OwnedFd) -> io::Result<u64> {
     if unsafe {
         libc::syscall(
             libc::SYS_statx,
-            fd.as_raw_fd(),
-            c"".as_ptr(),
-            libc::AT_EMPTY_PATH | libc::AT_SYMLINK_NOFOLLOW,
-            STATX_MNT_ID,
-            &raw mut value,
+            libc::c_long::from(fd.as_raw_fd()),
+            c"".as_ptr() as libc::c_long,
+            libc::c_long::from(libc::AT_EMPTY_PATH | libc::AT_SYMLINK_NOFOLLOW),
+            STATX_MNT_ID as libc::c_long,
+            (&raw mut value) as libc::c_long,
+            UNUSED_SYSCALL_ARG,
         )
     } != 0
         || value.mask & STATX_MNT_ID == 0
@@ -194,11 +197,12 @@ fn move_pinned(root_path: &str, source: &str, destination: &str, expected: &str,
             let rc = unsafe {
                 libc::syscall(
                     libc::SYS_renameat2,
-                    pin.source_parent.as_raw_fd(),
-                    pin.source_name.as_ptr(),
-                    pin.destination_parent.as_raw_fd(),
-                    pin.destination_name.as_ptr(),
-                    libc::RENAME_NOREPLACE,
+                    libc::c_long::from(pin.source_parent.as_raw_fd()),
+                    pin.source_name.as_ptr() as libc::c_long,
+                    libc::c_long::from(pin.destination_parent.as_raw_fd()),
+                    pin.destination_name.as_ptr() as libc::c_long,
+                    libc::RENAME_NOREPLACE as libc::c_long,
+                    UNUSED_SYSCALL_ARG,
                 )
             };
             if rc != 0 {
