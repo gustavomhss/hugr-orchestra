@@ -275,8 +275,7 @@ async function child() {
     assert.ok(stopped?.treeID)
     assert.equal(stopped?.outcomes.length, 1)
     assert.equal(stopped?.outcomes[0]?.member, report.selected.member)
-    assert.ok(stopped?.outcomes[0]?.state === "exited" || stopped?.outcomes[0]?.state === "unknown",
-      "Stop receipt state must match the ActivityStop contract")
+    assert.equal(stopped?.outcomes[0]?.state, "exited", "supervisor must confirm selected-member exit before the Desktop accepts the receipt")
     assert.equal((await control(report.controlPort, "sibling", "sibling-after-stop\n")).result, "sibling-after-stop\n",
       "affirmative Stop must leave the unselected sibling responsive")
     await waitFor(async () => {
