@@ -52,13 +52,16 @@ async function parent() {
     const electronPath = join(dirname(electron), "dist", (await readFile(join(dirname(electron), "path.txt"), "utf8")).trim())
     const bunPath = Bun.which("bun")
     if (!bunPath) throw new Error("Bun executable was not found on hosted PATH")
-    const reportPath = join(root, "sidecar-report.json")
+    const reportPath = join(root, "sidecar-result.json")
+    const fixtureReportPath = join(root, "fixture-report.json")
     const child = Bun.spawn([electronPath, entry, "--activity-freeze-sidecar-e2e-child"], {
       stdout: "pipe", stderr: "pipe",
       env: {
         ...process.env,
         ORCHESTRA_ACTIVITY_E2E_ROOT: root,
         ORCHESTRA_ACTIVITY_E2E_REPORT: reportPath,
+        ORCHESTRA_ACTIVITY_E2E_FIXTURE_REPORT: fixtureReportPath,
+        ORCHESTRA_ACTIVITY_E2E_CHILD: "1",
         ORCHESTRA_ACTIVITY_E2E_PRELOAD: preload.outputs[0]!.path,
         ORCHESTRA_ACTIVITY_E2E_FIXTURE_CLI: fixtureCLI,
         ORCHESTRA_ACTIVITY_E2E_BUN: bunPath,
@@ -97,6 +100,7 @@ async function child() {
 
   const root = process.env.ORCHESTRA_ACTIVITY_E2E_ROOT!
   const reportPath = process.env.ORCHESTRA_ACTIVITY_E2E_REPORT!
+  const fixtureReportPath = process.env.ORCHESTRA_ACTIVITY_E2E_FIXTURE_REPORT!
   const preload = process.env.ORCHESTRA_ACTIVITY_E2E_PRELOAD!
   const fixtureCLI = process.env.ORCHESTRA_ACTIVITY_E2E_FIXTURE_CLI!
   const bun = process.env.ORCHESTRA_ACTIVITY_E2E_BUN!
@@ -109,7 +113,7 @@ async function child() {
     TEMP: root,
     ORCHESTRA_DB: join(root, "activity.sqlite"),
     ORCHESTRA_CONFIG_DIR: join(root, "config"),
-    ORCHESTRA_ACTIVITY_E2E_REPORT: reportPath,
+    ORCHESTRA_ACTIVITY_E2E_REPORT: fixtureReportPath,
     ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES: JSON.stringify(["/usr/bin/cat"]),
     ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "strict",
     ORCHESTRA_DISABLE_MODELS_FETCH: "1",
@@ -178,7 +182,7 @@ async function child() {
     assert.equal(await window.webContents.executeJavaScript("typeof window.api.freezeActivityMember"), "function")
 
     const report = await waitFor<FixtureReport>(async () => {
-      try { return JSON.parse(await readFile(reportPath, "utf8")) as FixtureReport } catch { return undefined }
+      try { return JSON.parse(await readFile(fixtureReportPath, "utf8")) as FixtureReport } catch { return undefined }
     }, "fixture process report")
     assert.equal(report.uid, process.getuid?.(), "sidecar must keep the desktop user's non-root identity")
     assert.deepEqual(report.inheritedOmniVariables, [], "Omni socket/runtime secrets must not reach the sidecar's child environment")
@@ -352,7 +356,7 @@ async function waitFor<A>(read: () => Promise<A | undefined> | A | undefined, na
   throw new Error(`timed out waiting for ${name}`)
 }
 
-if (process.argv.includes("--activity-freeze-sidecar-e2e-child"))
+if (process.env.ORCHESTRA_ACTIVITY_E2E_CHILD === "1")
   void child().catch(async (error) => {
     console.error(error)
     const { app } = await import("electron")
