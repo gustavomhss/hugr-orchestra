@@ -113,7 +113,10 @@ fn protected_quarantine() {
     let first_id = protected_linux::inspect(&root, &destination).unwrap().unwrap();
     let second_id = protected_linux::inspect(&root, &second).unwrap().unwrap();
     assert_eq!(protected_linux::dispose_protected_batch(&root, &[(&destination, &first_id), (&second, "0:0")]), "refused");
+    assert_eq!(protected_linux::dispose_protected_batch(&root, &[(&destination, &first_id), (&destination, &first_id)]), "refused");
+    assert_eq!(protected_linux::dispose_protected_batch(&root, &[(&destination, &first_id), (&source, &second_id)]), "refused");
     assert_eq!(std::fs::read(format!("{second}/nested/file")).unwrap(), b"retained");
+    assert!(std::fs::symlink_metadata(&source).unwrap().file_type().is_symlink());
     assert_eq!(protected_linux::inspect(&root, &destination).unwrap(), Some(first_id.clone()));
     std::fs::hard_link(format!("{second}/nested/file"), format!("{second}/hardlink")).unwrap();
     assert_eq!(protected_linux::dispose_protected_batch(&root, &[(&destination, &first_id), (&second, &second_id)]), "refused");
