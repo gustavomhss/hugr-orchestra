@@ -145,7 +145,11 @@ impl Sup {
         let info = info
             | if sup.isolation.is_some() {
                 omni_proto::INFO_MEMBER_FREEZE
-                    | if sup.executable_policy.is_some() { omni_proto::INFO_SELECTIVE_STOP } else { 0 }
+                    | if sup.executable_policy.is_some() {
+                        omni_proto::INFO_SELECTIVE_STOP
+                    } else {
+                        0
+                    }
             } else {
                 0
             };
