@@ -347,3 +347,4 @@ test("the selected Linux member offers suspend and resume after the manual read"
     app.dispose()
   }
 })
+

@@ -21,7 +21,7 @@ on:
         type: string
         default: ""
       desktop_linux_sidecar:
-        description: Run the opt-in Linux Desktop member-freeze test with a systemd-activated supervisor
+        description: Run opt-in Linux Desktop member-control proofs with a systemd-activated supervisor
         type: boolean
         default: false
       desktop_activity_arm:
