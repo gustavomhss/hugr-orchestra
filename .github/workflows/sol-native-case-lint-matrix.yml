@@ -20,22 +20,23 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 276e1c352210f88b750fb4a13f27865d9c9b2af9
+          ref: 9a0bf43d810e6a2089fe6d6aa52830029273f446
           persist-credentials: false
       - uses: ./.github/actions/setup-bun
       - name: Verify the exact case checkout
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 276e1c352210f88b750fb4a13f27865d9c9b2af9
-          test "$(git rev-parse 'HEAD^{tree}')" = 70ff38906665c0663bf053ae2add1c3d13bafba5
+          test "$(git rev-parse HEAD)" = 9a0bf43d810e6a2089fe6d6aa52830029273f446
+          test "$(git rev-parse 'HEAD^{tree}')" = 0900ac87159301b16a1d44be99dd4a0db24e280a
           test -z "$(git status --porcelain --untracked-files=all)"
           git rev-parse HEAD 'HEAD^{tree}'
       - name: Run lint shard
         shell: bash
         env:
           SCOPE: ${{ matrix.scope }}
-          GOMEMLIMIT: 7GiB
+          GOMEMLIMIT: 10GiB
+          GOGC: '120'
           GOMAXPROCS: '4'
           RAYON_NUM_THREADS: '4'
         run: |
@@ -52,8 +53,8 @@ jobs:
               mapfile -t paths < <(git ls-tree --name-only HEAD:modules | awk '$0 != "atlas" { print "modules/" $0 }')
               ;;
             root)
-              mapfile -t paths < <(git ls-tree --name-only -d HEAD | awk '$0 !~ /^\./ && $0 != "apps" && $0 != "modules" && $0 != "packages"')
-              while IFS= read -r file; do paths+=("$file"); done < <(git ls-tree --name-only HEAD | awk '$0 !~ /^\./ && /\.(ts|tsx|js|jsx|cjs|mjs|cts|mts)$/')
+              mapfile -t paths < <(git ls-tree --name-only -d HEAD | awk '$0 != "apps" && $0 != "modules" && $0 != "packages"')
+              while IFS= read -r file; do paths+=("$file"); done < <(git ls-tree --name-only HEAD | awk '/\.(ts|tsx|js|jsx|cjs|mjs|cts|mts)$/')
               ;;
             *) exit 2 ;;
           esac
