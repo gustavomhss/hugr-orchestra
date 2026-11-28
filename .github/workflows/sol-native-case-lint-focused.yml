@@ -1,0 +1,30 @@
+name: SOL native case scoped lint
+on:
+  push:
+    branches: [sol-host-probe]
+    paths: [.github/workflows/sol-native-case-lint-focused.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    if: github.repository == 'gustavomhss/hugr-orchestra' && github.actor == 'gustavomhss' && github.triggering_actor == 'gustavomhss'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 9a0bf43d810e6a2089fe6d6aa52830029273f446
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+      - name: Verify the exact case checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 9a0bf43d810e6a2089fe6d6aa52830029273f446
+          test "$(git rev-parse 'HEAD^{tree}')" = 0900ac87159301b16a1d44be99dd4a0db24e280a
+          test -z "$(git status --porcelain --untracked-files=all)"
+          git rev-parse HEAD 'HEAD^{tree}'
+      - name: Run case-package lint
+        run: bun run lint packages/tui packages/session-ui
