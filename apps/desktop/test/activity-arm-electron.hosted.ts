@@ -13,6 +13,14 @@ import type { MessageBoxOptions } from "electron"
 const desktop = process.cwd()
 const projectID = "activity-fixture"
 const python = "/usr/bin/python3"
+const restoreStatePath = "/_orchestra-activity/v1/restore-state" as ActivityPrivateChannel.ArmPath
+type ActivityRestoreRow = ActivityApply.Request & {
+  source: string
+  destination: string
+  outcome: "Out" | "Restored" | "Unknown"
+}
+type ActivityRestoreState = { rows: ActivityRestoreRow[]; partial: boolean }
+type ActivityRestoreReceipt = ActivityApply.Request & { previewID: string; outcome: "Restored" | "Unknown" | "Refused" }
 
 async function parent() {
   const uid = Number(process.env.ACTIVITY_ARM_UID)
@@ -250,18 +258,20 @@ os.execv(sys.argv[4], sys.argv[4:])
       rendererSandbox: boolean
       arm: ActivityArm.Receipt
       apply: ActivityApply.Receipt
+      restore: ActivityRestoreReceipt
     }
     assert.equal(report.desktopUID, uid)
     assert.equal(report.sidecarUID, uid)
     assert.equal(report.rendererSandbox, true)
     const destination = join(root, "quarantine", "q-" + createHash("sha256").update(JSON.stringify([report.apply.targetID, report.apply.generation])).digest("hex"))
-    await assert.rejects(lstat(source), { code: "ENOENT" })
-    const moved = await lstat(destination, { bigint: true })
-    assert.ok(moved.isDirectory() && !moved.isSymbolicLink())
-    assert.equal(`${moved.dev}:${moved.ino}`, `${original.dev}:${original.ino}`, "native Apply must move the original inode")
-    assert.equal(await readFile(join(destination, "payload"), "utf8"), "untouched fixture\n")
+    const restored = await lstat(source, { bigint: true })
+    assert.ok(restored.isDirectory() && !restored.isSymbolicLink())
+    assert.equal(`${restored.dev}:${restored.ino}`, `${original.dev}:${original.ino}`, "native Restore must return the original inode")
+    await assert.rejects(lstat(destination), { code: "ENOENT" }, "successful Restore must remove the custody path")
+    assert.equal(await readFile(join(source, "payload"), "utf8"), "untouched fixture\n")
     assert.equal(await readFile(join(sibling, ".turbo", "payload"), "utf8"), "outside fixture\n")
     await assert.rejects(lstat(join(worktree, ".activity-filter-ran")), { code: "ENOENT" })
+    assert.equal(report.restore.outcome, "Restored")
 
     broker.kill("SIGTERM")
     assert.ok(await Promise.race([broker.exited.then(() => true), delay(15_000, false, { ref: false })]), "custody must stop before reopen")
@@ -282,6 +292,19 @@ os.execv(sys.argv[4], sys.argv[4:])
       item.generation === report.apply.generation), {
       approvalID: report.arm.approvalID, targetID: report.apply.targetID, generation: report.apply.generation, outcome: "Out",
     })
+    const restoreNonce = ActivityPrivateChannel.applyNonce()
+    const restoreResponse = await unixRequest(socketPath, restoreStatePath, "{}", {
+      [ActivityPrivateChannel.nonceHeader]: restoreNonce,
+      [ActivityPrivateChannel.macHeader]: await reopenedSigner.signArm("arm-request", restoreStatePath, restoreNonce, "{}"),
+    })
+    assert.equal(restoreResponse.status, 200, "signed Restore state must survive broker reopen")
+    assert.ok(await reopenedSigner.verifyArm("arm-response", restoreStatePath, restoreNonce, restoreResponse.mac, restoreResponse.body))
+    const restoredState = JSON.parse(restoreResponse.body) as ActivityRestoreState
+    assert.deepEqual(restoredState.rows.find((item) => item.targetID === report.apply.targetID &&
+      item.generation === report.apply.generation), {
+      approvalID: report.arm.approvalID, targetID: report.apply.targetID, generation: report.apply.generation,
+      source, destination, outcome: "Restored",
+    })
     assert.ok(persisted.custodyPlan?.approvals.some((item) => JSON.stringify(item.receipt) === JSON.stringify(report.arm)),
       "the reopened signed Plan must contain the native Arm receipt")
     const { Database } = await import("bun:sqlite")
@@ -301,7 +324,8 @@ os.execv(sys.argv[4], sys.argv[4:])
       openFileRefused: true, wrongGitDirectoryRefused: true, nestedNamespaceRefused: true,
       outsideRegistrationRefused: true, gitFilterConfigRefused: true, unsignedCustodyRefused: true, custodyPtyUnavailable: true,
       nativeArmCancel: true, replacementArmRefused: true, staleArmRefused: true, nativeArmConfirmed: true,
-      nativeApplyCancel: true, ordinaryPtySwapDenied: true, nativeApplyConfirmed: true, inodePreserved: true, reopenedOut: true,
+      nativeApplyCancel: true, ordinaryPtySwapDenied: true, nativeApplyConfirmed: true, inodePreserved: true,
+      nativeRestoreCancel: true, nativeRestoreConfirmed: true, restoredInodePreserved: true, reopenedRestored: true, reopenedOut: true,
     }) + "\n")
   } finally {
     frame.fill(0)
@@ -340,6 +364,7 @@ async function child() {
   assert.equal((await unixRequest(custody.socketPath, ActivityPrivateChannel.inspectArmPath, "{}")).status, 403)
   assert.equal((await unixRequest(custody.socketPath, ActivityPrivateChannel.applyPreviewPath, "{}")).status, 403)
   assert.equal((await unixRequest(custody.socketPath, ActivityPrivateChannel.applyConfirmPath, "{}")).status, 403)
+  assert.equal((await unixRequest(custody.socketPath, restoreStatePath, "{}")).status, 403)
   const custodyPty = await unixRequest(custody.socketPath, "/api/pty", "{}")
   assert.ok(custodyPty.status === 403 || custodyPty.status === 404, "custody must deny the ordinary PTY API")
   await mkdir(join(session, "electron"))
@@ -388,6 +413,10 @@ async function child() {
       "desktop.activity.apply.message": "Renderer-supplied Apply message",
       "desktop.activity.apply.cancel": "Renderer-supplied Apply cancel",
       "desktop.activity.apply.confirm": "Renderer-supplied Apply confirm",
+      "desktop.activity.restore.title": "Renderer-supplied Restore title",
+      "desktop.activity.restore.message": "Renderer-supplied Restore message",
+      "desktop.activity.restore.cancel": "Renderer-supplied Restore cancel",
+      "desktop.activity.restore.confirm": "Renderer-supplied Restore confirm",
     } })
     const nativeResponses: { options: MessageBoxOptions; response: number }[] = []
     const nativeDialog = {
@@ -413,6 +442,7 @@ async function child() {
     assert.equal(rendererSandbox, true, "the real Chromium renderer must be sandboxed")
     const inspect = async () => await window!.webContents.executeJavaScript(`window.api.inspectActivityArm(${JSON.stringify(owned.url)})`) as ActivityArm.PlanSnapshot
     const state = async () => await window!.webContents.executeJavaScript(`window.api.readActivityApply(${JSON.stringify(owned.url)})`) as ActivityApply.State
+    const restoreState = async () => await window!.webContents.executeJavaScript(`window.api.readActivityRestore(${JSON.stringify(owned.url)})`) as ActivityRestoreState
     const target = await waitFor("registered target through Desktop IPC", async () => (await inspect())?.ready.find((item) => item.label === source))
     assert.ok((await state()).custodyPlan?.ready.some((item) => item.targetID === target.targetID), "signed Plan must include the protected target")
 
@@ -517,7 +547,29 @@ async function child() {
     assert.notEqual(applyReceipt.previewID, preview.previewID)
     const reread = await state()
     assert.equal(reread.results.find((item) => item.targetID === request.targetID && item.generation === request.generation)?.outcome, "Out")
-    await writeFile(join(session, "report.json"), JSON.stringify({ desktopUID, sidecarUID, rendererSandbox, arm: armReceipt, apply: applyReceipt }))
+    const restore = async (mode: "cancel" | "confirm") => {
+      await writeFile(join(session, "next-dialog.json"), JSON.stringify({ step: ++step, mode, restore: true }))
+      const receipt = await window!.webContents.executeJavaScript(`window.api.restoreActivityQuarantine(${JSON.stringify(owned.url)}, ${JSON.stringify(request)})`) as ActivityRestoreReceipt | undefined
+      shown(mode, "Restore quarantine", "Restore this object to its original location?",
+        `Approval: ${JSON.stringify(request.approvalID)}\nTarget: ${JSON.stringify(request.targetID)}\nQuarantine: ${JSON.stringify(destination)}\nOriginal: ${JSON.stringify(source)}\nGeneration: ${JSON.stringify(request.generation)}`)
+      return receipt
+    }
+    assert.equal(await restore("cancel"), undefined)
+    const beforeRestore = await restoreState()
+    assert.equal(beforeRestore.partial, false)
+    assert.equal(beforeRestore.rows.find((item) => item.targetID === request.targetID)?.outcome, "Out",
+      "cancelling Restore must preserve the Out row")
+    await assert.rejects(lstat(source), { code: "ENOENT" }, "cancelling Restore must not move the object")
+    assert.ok((await lstat(destination)).isDirectory())
+    const restoreReceipt = await restore("confirm")
+    assert.ok(restoreReceipt)
+    assert.equal(restoreReceipt.outcome, "Restored")
+    const restoredState = await restoreState()
+    assert.equal(restoredState.partial, false)
+    assert.equal(restoredState.rows.find((item) => item.targetID === request.targetID && item.generation === request.generation)?.outcome, "Restored")
+    assert.equal((await state()).results.find((item) => item.targetID === request.targetID && item.generation === request.generation)?.outcome,
+      "Out", "Restore must retain the original Apply history")
+    await writeFile(join(session, "report.json"), JSON.stringify({ desktopUID, sidecarUID, rendererSandbox, arm: armReceipt, apply: applyReceipt, restore: restoreReceipt }))
   } finally {
     window?.destroy()
     page.close()
@@ -535,7 +587,7 @@ async function handleDialogs(session: string, source: string, quarantine: string
       await writeFile(join(session, "source-restored"), "")
     }
     const next = await readFile(join(session, "dialog.json"), "utf8").then(
-      (body) => JSON.parse(body) as { step: number; mode: "cancel" | "change" | "confirm"; apply?: boolean },
+      (body) => JSON.parse(body) as { step: number; mode: "cancel" | "change" | "confirm"; apply?: boolean; restore?: boolean },
       (error: NodeJS.ErrnoException) => { if (error.code !== "ENOENT") throw error },
     )
     if (next && next.step > handled) {
@@ -564,6 +616,20 @@ async function handleDialogs(session: string, source: string, quarantine: string
         await waitFor("ordinary PTY source replacement attempt", () => lstat(join(session, "attack-complete")).catch(() => undefined))
         const afterAttack = await lstat(source, { bigint: true })
         assert.equal(`${afterAttack.dev}:${afterAttack.ino}`, `${original.dev}:${original.ino}`)
+      }
+      if (next.mode === "confirm" && next.restore) {
+        await assert.rejects(lstat(source), { code: "ENOENT" }, "the object must remain quarantined until Restore confirmation")
+        const entries = await readdir(quarantine)
+        assert.equal(entries.length, 1)
+        const held = await lstat(join(quarantine, entries[0]!), { bigint: true })
+        assert.equal(`${held.dev}:${held.ino}`, `${original.dev}:${original.ino}`, "Apply must preserve the inode in custody before Restore")
+      }
+      if (next.mode === "cancel" && next.restore) {
+        await assert.rejects(lstat(source), { code: "ENOENT" }, "cancelling Restore must leave the original location empty")
+        const entries = await readdir(quarantine)
+        assert.equal(entries.length, 1, "cancelling Restore must preserve the custody entry")
+        const held = await lstat(join(quarantine, entries[0]!), { bigint: true })
+        assert.equal(`${held.dev}:${held.ino}`, `${original.dev}:${original.ino}`, "cancelling Restore must preserve the quarantined inode")
       }
       await run("xdotool", next.mode === "cancel" ? ["key", "Return"] : ["key", "Tab", "Return"])
       handled = next.step
