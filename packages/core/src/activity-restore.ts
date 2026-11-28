@@ -12,6 +12,7 @@ import { ActivityRestoreTable } from "./activity-restore.sql"
 import { ActivityQuarantineExecutor } from "./activity-quarantine-executor"
 
 export type Authority = {
+  readonly inspect?: (row: { source: string; destination: string; identity: string }) => Effect.Effect<"present" | "absent" | "unavailable", unknown>
   readonly prepare: (row: { source: string; destination: string; identity: string }) => Effect.Effect<ActivityQuarantineExecutor.Adapter | undefined, unknown>
 }
 
@@ -76,11 +77,16 @@ export function make(database: Database.Interface, options: { authority?: Author
             notInArray(ActivityApplyTable.preview_id, ActivityEmptyFence.emptied(database.db))))
           .orderBy(rank, desc(ActivityApplyTable.confirmed_at), ActivityApplyTable.target_id)
           .limit(decoded ? 1 : ActivityRestore.maxResults + 1).all()
-        const result = rows.slice(0, ActivityRestore.maxResults).filter((row) => valid(row.apply)).map((row) => ({
-          approvalID: row.apply.approval_id, targetID: row.apply.target_id, generation: row.apply.generation,
-          source: row.apply.source, destination: row.apply.destination,
-          outcome: row.rank === 2 ? "Restored" : row.rank === 1 ? "Unknown" : "Out",
-        } satisfies ActivityRestore.Row))
+        const result = yield* Effect.forEach(rows.slice(0, ActivityRestore.maxResults).filter((row) => valid(row.apply)), (row) => Effect.gen(function* () {
+          const reading = row.rank === 0 && authority?.inspect && valid(row.apply)
+            ? yield* authority.inspect({ source: row.apply.source, destination: row.apply.destination, identity: row.apply.identity }).pipe(Effect.timeout("1 second"), Effect.catch(() => Effect.succeed("unavailable" as const)))
+            : "unavailable" as const
+          return {
+            approvalID: row.apply.approval_id, targetID: row.apply.target_id, generation: row.apply.generation,
+            source: row.apply.source, destination: row.apply.destination,
+            outcome: row.rank === 2 ? "Restored" : row.rank === 1 || reading === "unavailable" ? "Unknown" : reading === "present" ? "Occupied" : "Out",
+          } satisfies ActivityRestore.Row
+        }), { concurrency: 8 })
         return { rows: result, partial: rows.length > ActivityRestore.maxResults }
       })
     },

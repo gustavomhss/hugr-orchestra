@@ -26,7 +26,18 @@ pub fn dispose_protected_batch(root_path: &str, items: &[(&str, &str)]) -> &'sta
     }
 }
 
-fn dispose(root_path: &str, items: &[(&str, &str)], attempted: &mut bool) -> io::Result<()> {
+/// Inspect a bounded batch without modifying or reserving any object.
+pub fn preflight_empty(root_path: &str, items: &[(&str, &str)]) -> bool {
+    prepare(root_path, items).is_ok()
+}
+
+struct PreparedBatch {
+    quarantine: OwnedFd,
+    dev: (u64, u64),
+    nodes: Vec<Node>,
+}
+
+fn prepare(root_path: &str, items: &[(&str, &str)]) -> io::Result<PreparedBatch> {
     if items.is_empty() || items.len() > 16 { return Err(error("invalid batch size")); }
     let (root, dev) = root(root_path)?;
     let quarantine = child(&root, "quarantine", dev)?;
@@ -51,6 +62,11 @@ fn dispose(root_path: &str, items: &[(&str, &str)], attempted: &mut bool) -> io:
     }
     // All members are rechecked after the complete inventory, before the first unlink.
     for node in &batch { verify(&quarantine, node, dev, true)?; }
+    Ok(PreparedBatch { quarantine, dev, nodes: batch })
+}
+
+fn dispose(root_path: &str, items: &[(&str, &str)], attempted: &mut bool) -> io::Result<()> {
+    let PreparedBatch { quarantine, dev, nodes: batch } = prepare(root_path, items)?;
     for node in &batch { remove(&quarantine, node, dev, attempted)?; }
     for node in &batch {
         // SAFETY: parent fd and NUL-terminated member name remain live.

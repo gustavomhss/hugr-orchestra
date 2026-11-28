@@ -80,6 +80,7 @@ export async function quarantine(): Promise<Quarantine | undefined> {
 
 export type ProtectedQuarantine = {
   quarantineProtectedInspect: (root: string, file: string) => Promise<string | null>
+  quarantineProtectedOccupied?: (root: string, file: string) => Promise<boolean>
   quarantineProtectedRename: (root: string, source: string, destination: string, identity: string) =>
     Promise<"accepted" | "refused" | "unknown">
   quarantineProtectedRestore?: (root: string, quarantine: string, original: string, identity: string) =>
@@ -101,6 +102,7 @@ export async function quarantineLinuxProtected(root: string): Promise<ProtectedQ
     !(await candidate.quarantineProtectedAvailable(root))) return undefined
   return {
     quarantineProtectedInspect: candidate.quarantineProtectedInspect,
+    ...(typeof candidate.quarantineProtectedOccupied === "function" ? { quarantineProtectedOccupied: candidate.quarantineProtectedOccupied } : {}),
     quarantineProtectedRename: candidate.quarantineProtectedRename,
     ...(typeof candidate.quarantineProtectedRestore === "function" &&
       typeof candidate.quarantineProtectedRestoreAvailable === "function" && candidate.quarantineProtectedRestoreAvailable()

@@ -38,6 +38,14 @@ export async function open(root: string) {
       const restore = native.quarantineProtectedRestore
       if (!restore) return undefined
       return {
+        inspect: ({ source, destination }) => Effect.promise(async () => {
+          if (!isSource(source) || !registeredWorktrees.has(path.dirname(source)) ||
+            path.dirname(destination) !== path.join(root, "quarantine") || path.resolve(destination) !== destination ||
+            !/^q-[a-f0-9]{64}$/.test(path.basename(destination))) return "unavailable" as const
+          if (!native.quarantineProtectedOccupied) return "unavailable" as const
+          const occupied = await native.quarantineProtectedOccupied(root, source).catch(() => undefined)
+          return typeof occupied !== "boolean" ? "unavailable" as const : occupied ? "present" as const : "absent" as const
+        }),
         prepare: ({ source, destination, identity }) => Effect.sync(() => {
           if (!isSource(source) || !registeredWorktrees.has(path.dirname(source)) ||
             path.dirname(destination) !== path.join(root, "quarantine") || path.resolve(destination) !== destination ||
