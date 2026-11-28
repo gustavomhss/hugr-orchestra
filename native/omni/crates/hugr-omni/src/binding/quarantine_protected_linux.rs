@@ -48,25 +48,43 @@ fn stat(fd: &OwnedFd, owner_only: bool, dev: Option<u64>) -> io::Result<libc::st
     }
     Ok(s)
 }
+const STATX_MNT_ID: libc::c_uint = 0x0000_1000;
+
+// Linux UAPI (include/uapi/linux/stat.h). The kernel writes the full 256-byte statx
+// record. Only the result mask and mount ID are read, including on musl.
+#[repr(C, align(8))]
+struct StatxMount {
+    mask: u32,
+    _before_mount_id: [u8; 140],
+    mount_id: u64,
+    _after_mount_id: [u8; 104],
+}
+
+const _: () = {
+    assert!(std::mem::size_of::<StatxMount>() == 0x100);
+    assert!(std::mem::offset_of!(StatxMount, mask) == 0);
+    assert!(std::mem::offset_of!(StatxMount, mount_id) == 0x90);
+};
+
 fn mount(fd: &OwnedFd) -> io::Result<u64> {
-    // SAFETY: zero initializes the output structure and empty path is NUL terminated.
-    let mut value: libc::statx = unsafe { std::mem::zeroed() };
-    // SAFETY: the descriptor is live and value is writable.
+    // SAFETY: all fields accept a zero bit pattern.
+    let mut value: StatxMount = unsafe { std::mem::zeroed() };
+    // SAFETY: the descriptor is live, the empty path is NUL-terminated, and value is writable.
     if unsafe {
         libc::syscall(
             libc::SYS_statx,
             fd.as_raw_fd(),
             c"".as_ptr(),
             libc::AT_EMPTY_PATH | libc::AT_SYMLINK_NOFOLLOW,
-            libc::STATX_MNT_ID,
-            &mut value,
+            STATX_MNT_ID,
+            &raw mut value,
         )
     } != 0
-        || value.stx_mask & libc::STATX_MNT_ID == 0
+        || value.mask & STATX_MNT_ID == 0
     {
         return Err(error("mount identity unavailable"));
     }
-    Ok(value.stx_mnt_id)
+    Ok(value.mount_id)
 }
 fn root(path: &str) -> io::Result<(OwnedFd, (u64, u64))> {
     // SAFETY: geteuid has no preconditions.
