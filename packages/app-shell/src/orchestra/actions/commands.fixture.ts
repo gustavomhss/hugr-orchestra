@@ -15,7 +15,16 @@ export function deferred<T>() {
 }
 
 /** Exercise the real API, command owner and receipt handling through one scoped HTTP fixture. */
-export function fixture(provider: "github" | "gitlab" = "github", respond?: (request: Request) => Response | void | Promise<Response | void>, pending?: ActionsPending) {
+export function fixture(provider: "github" | "gitlab" = "github", respond?: (request: Request) => Response | void | Promise<Response | void>, pending?: ActionsPending): {
+  api: ReturnType<typeof createActionsAPI>
+  state: State
+  requests: Request[]
+  intents: Actions.OperationIntent[]
+  receipts: Actions.Operation[]
+  remembered: Array<ActionsPending | undefined>
+  commands: ReturnType<typeof createActionsCommands>
+  [Symbol.dispose](): void
+} {
   const state = initial()
   state.binding = { id: Actions.BindingID.make("ab_native"), revision: 7, remote: "origin", projectID: "1", projectPath: "owner/repo", directory,
     provider: { kind: provider, hostname: `${provider}.com`, apiOrigin: `https://${provider}.com` } }
