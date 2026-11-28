@@ -17,6 +17,7 @@ type FixtureReport = {
 const desktopRoot = process.cwd()
 const source = join(desktopRoot, "test/activity-freeze-sidecar-e2e.hosted.ts")
 const fixtureCLI = join(desktopRoot, "../cli/test/activity-freeze-sidecar.fixture.ts")
+let childStage = "entry"
 
 function requireHostedEnvironment() {
   const required = ["ORCHESTRA_ACTIVITY_SIDECAR_CI", "HUGR_OMNI_ADDON", "HUGR_OMNI_SUPERVISOR", "ORCHESTRA_ACTIVITY_SIDECAR_WORKLOAD_UID"]
@@ -79,7 +80,8 @@ async function parent() {
     if (status !== 0)
       throw new Error(`Electron sidecar fixture failed (${status}):\n${await stderr}\n${await stdout}`)
     const resultText = await readFile(reportPath, "utf8").catch(async (error) => {
-      throw new Error(`Electron fixture exited without a result: ${String(error)}\n${await stderr}\n${await stdout}`)
+      const failure = await readFile(join(root, "electron-error.txt"), "utf8").catch(() => "no Electron error report")
+      throw new Error(`Electron fixture exited without a result: ${String(error)}\n${failure}\n${await stderr}\n${await stdout}`)
     })
     const result = JSON.parse(resultText) as { status: string; selected: unknown; sibling: unknown; sameMark: boolean }
     assert.equal(result.status, "pass", JSON.stringify(result))
@@ -93,6 +95,7 @@ async function parent() {
 }
 
 async function child() {
+  childStage = "load-electron"
   const { app, BrowserWindow, dialog, ipcMain } = await import("electron")
   const { registerActivityArmIpc } = await import("../src/main/activity-arm-ipc")
   const { startOwnedServe } = await import("../src/main/owned-serve")
@@ -123,6 +126,7 @@ async function child() {
     ORCHESTRA_INHERIT_CREDENTIALS: "0",
   }
   await Promise.all([mkdir(fixtureEnv.HOME), mkdir(fixtureEnv.ORCHESTRA_CONFIG_DIR), mkdir(join(root, "electron-user-data"))])
+  childStage = "start-owned-server"
   app.setPath("userData", join(root, "electron-user-data"))
   app.commandLine.appendSwitch("disable-gpu")
   await app.whenReady()
@@ -171,6 +175,7 @@ async function child() {
   }
   try {
     await owned.health.wait
+    childStage = "register-ipc-and-window"
     assert.equal(await owned.probeActivityApproval(), true, "private activity channel must verify its signed stdin challenge")
     registerActivityArmIpc({ ipcMain, BrowserWindow, dialog, rendererDevURL: rendererURL, getOwned: () => owned })
     window = new BrowserWindow({
@@ -180,6 +185,7 @@ async function child() {
       webPreferences: { preload, sandbox: true, nodeIntegration: false, contextIsolation: true },
     })
     await window.loadURL(rendererURL)
+    childStage = "read-fixture-report"
     await window.webContents.executeJavaScript(`window.fixtureServer = ${JSON.stringify(owned.url)}; true`)
     assert.equal(await window.webContents.executeJavaScript("typeof window.api.freezeActivityMember"), "function")
 
@@ -290,6 +296,7 @@ async function child() {
       sidecarUID: report.uid,
     }
     await writeFile(reportPath, JSON.stringify(result))
+    childStage = "completed"
     if (log.join("\n").includes(owned.password)) throw new Error("owned-sidecar credential entered desktop diagnostics")
     process.stdout.write(`${JSON.stringify(result)}\n`)
   } finally {
@@ -361,7 +368,9 @@ async function waitFor<A>(read: () => Promise<A | undefined> | A | undefined, na
 process.stdout.write(`electron fixture argv: ${JSON.stringify(process.argv)}\n`)
 if (process.argv.includes("activity-freeze-sidecar-e2e-child"))
   void child().catch(async (error) => {
-    process.stderr.write(`Electron fixture error: ${error instanceof Error ? error.stack : String(error)}\n`)
+    const detail = `stage=${childStage}\n${error instanceof Error ? error.stack : String(error)}`
+    await writeFile(join(process.env.ORCHESTRA_ACTIVITY_E2E_ROOT!, "electron-error.txt"), detail)
+    process.stderr.write(`Electron fixture error: ${detail}\n`)
     const { app } = await import("electron")
     app.exit(1)
   })
