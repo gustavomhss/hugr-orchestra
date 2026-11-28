@@ -11,6 +11,7 @@ import type { ActivityArmLedger } from "./activity-arm"
 import { ActivityActionLedgerTable } from "./activity-action-ledger.sql"
 import { ActivityArmTable } from "./activity-arm.sql"
 import { ActivityApplyTable } from "./activity-apply.sql"
+import { ActivityEmptyFence } from "./activity-empty-fence"
 import { ActivityRestoreTable } from "./activity-restore.sql"
 import { ActivityQuarantineExecutor } from "./activity-quarantine-executor"
 
@@ -54,6 +55,9 @@ export function make(database: Database.Interface, options?: { now?: () => numbe
             attempt || !validPaths(row.snapshot.label, destination)) return undefined
           if (yield* database.db.select().from(ActivityRestoreTable)
             .where(restoreFence(row.target_id, row.snapshot.label, destination)).get()) return undefined
+          if (yield* ActivityEmptyFence.unresolved(database.db, {
+            targetID: row.target_id, source: row.snapshot.label, destination,
+          }).get()) return undefined
           return { approvalID: row.approval_id, targetID: row.target_id, generation: row.generation }
         })) : []
         const eligible = candidates.filter((item) => item !== undefined)
@@ -88,6 +92,9 @@ export function make(database: Database.Interface, options?: { now?: () => numbe
         if (!validPaths(row.snapshot.label, destination)) return undefined
         if (yield* database.db.select().from(ActivityRestoreTable)
           .where(restoreFence(row.target_id, row.snapshot.label, destination)).get()) return undefined
+        if (yield* ActivityEmptyFence.unresolved(database.db, {
+          targetID: row.target_id, source: row.snapshot.label, destination,
+        }).get()) return undefined
         const time = now()
         for (const [id, entry] of previews) if (entry.preview.expiresAt <= time) previews.delete(id)
         if (previews.size >= 64) return undefined
@@ -126,6 +133,9 @@ export function make(database: Database.Interface, options?: { now?: () => numbe
           if (unresolved) return false
           if (yield* tx.select().from(ActivityRestoreTable)
             .where(restoreFence(receipt.targetID, entry.target.label, entry.preview.destination)).get()) return false
+          if (yield* ActivityEmptyFence.unresolved(tx, {
+            targetID: receipt.targetID, source: entry.target.label, destination: entry.preview.destination,
+          }).get()) return false
           const arm = yield* tx.select().from(ActivityArmTable).where(and(eq(ActivityArmTable.approval_id, receipt.approvalID),
             eq(ActivityArmTable.target_id, receipt.targetID), eq(ActivityArmTable.generation, receipt.generation))).get()
           const current = yield* tx.select().from(ActivityActionLedgerTable).where(eq(ActivityActionLedgerTable.target_id, receipt.targetID)).get()
@@ -159,7 +169,10 @@ export function make(database: Database.Interface, options?: { now?: () => numbe
             )).get()
             const restoring = yield* tx.select().from(ActivityRestoreTable)
               .where(restoreFence(receipt.targetID, entry.target.label, entry.preview.destination, item.identity)).get()
-            if (duplicate || restoring) {
+            const emptying = yield* ActivityEmptyFence.unresolved(tx, {
+              targetID: receipt.targetID, source: entry.target.label, destination: entry.preview.destination, identity: item.identity,
+            }).get()
+            if (duplicate || restoring || emptying) {
               const refused = yield* tx.update(ActivityApplyTable).set({ outcome: "Refused", identity: item.identity })
                 .where(and(eq(ActivityApplyTable.preview_id, receipt.previewID), eq(ActivityApplyTable.outcome, "Unknown")))
                 .returning({ previewID: ActivityApplyTable.preview_id }).get()
