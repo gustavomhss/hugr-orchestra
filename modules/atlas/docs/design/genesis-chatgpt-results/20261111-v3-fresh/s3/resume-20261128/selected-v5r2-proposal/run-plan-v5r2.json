@@ -2,7 +2,7 @@
   "schema": "genesis-s3-operation-plan/v1",
   "state": "READY",
   "operation": "prepare",
-  "execution_id": "s3-v5r2-prepare-20261128",
+  "execution_id": "s3-v5r2-close-20261128",
   "source_revision": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
   "protocol_revision": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
   "scope": "orchestra.s3.agents",
@@ -18,11 +18,11 @@
     }
   },
   "package": {
-    "commit": "61c7ce90d0d045d6d87a6e00c6a5c29ede925ad6",
-    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/native-package.v5r2-proposal.json",
-    "sha256": "dcc695f58740aa528da5bffb4724517d93fd905cf71a517bc74234348741bc3e",
-    "git_blob_sha": "0a0904045a762d42af526d630432e4f0caf9ddc4",
-    "byte_length": 1165526,
+    "commit": "1a17671c511e38635a869857f4c605c141c3b0b9",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/native-package.v5r2-reviewed.json",
+    "git_blob_sha": "511d1c9bbe02556af1771a6a898ce8447b90b766",
+    "byte_length": 1165283,
+    "sha256": "01ee6bb04eb80f6a00197cf104f68d04255ba93cb8bb97c5a8dabfd401ee86b5",
     "artifact_keys": [
       "s3-l1-maestro",
       "s3-l1-relay",
@@ -38,11 +38,11 @@
     ]
   },
   "input_lock": {
-    "commit": "3efe68137a4414a35a74f530c6d8501e2e3326c2",
-    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/runtime-input-lock-v5r2.json",
-    "sha256": "fa75003a444e9a818ea973f96165f3672e878b84e2a3f03d01c02e68408c18e6",
-    "git_blob_sha": "25c2cf512cab1bdc43e7cf5719402c71d2a2d989",
-    "byte_length": 1673635
+    "commit": "10c4bb77ecd0b0bfe2c5eacd14c74d0df73c9db9",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/runtime-input-lock-v5r2-reviewed.json",
+    "git_blob_sha": "cd2516e61644cfe777a89f814f92ff8ec11b1736",
+    "byte_length": 1674591,
+    "sha256": "d4d9019ed2a25090f158775ff1a96743cb239659d53d8dc5a7adc7f7ea6517c4"
   },
   "restore": {
     "run_id": null,
@@ -76,8 +76,6 @@
     }
   },
   "queries": [],
-  "diagnostic_only": true,
-  "diagnostic_scope": "prepare only; no binding, publication, or queries; no candidate semantic approval is asserted",
-  "semantic_review_status": "PENDING_FOR_EXACT_V5R2_BODY",
-  "historical_review_note": "The package preserves exact v4 J1/J2 review references as historical provenance only; those reviews name v4 entry SHA a5e1bf88aa6c17470c2832c99049dba76867615279689db85d25e2fe8b39e9ef, not this v5r2 body. They are not approval for this candidate."
+  "semantic_review_status": "PASS_EXACT_V5R2_ENTRY_AND_RETAINED_TEN",
+  "historical_review_note": "The same ten bodies keep their existing decisions. J1 and J2 of this execution reviewed the exact changed entry and will review the resulting exact runtime binding."
 }
