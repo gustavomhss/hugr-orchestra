@@ -144,7 +144,8 @@ impl Sup {
         #[cfg(target_os = "linux")]
         let info = info
             | if sup.isolation.is_some() {
-                omni_proto::INFO_MEMBER_FREEZE | omni_proto::INFO_SELECTIVE_STOP
+                omni_proto::INFO_MEMBER_FREEZE
+                    | if sup.executable_policy.is_some() { omni_proto::INFO_SELECTIVE_STOP } else { 0 }
             } else {
                 0
             };
@@ -280,7 +281,11 @@ impl Sup {
             } => member_control::freeze(trees, req, id, member, paused, out),
             Msg::ControlStop { req, id, members } => {
                 #[cfg(target_os = "linux")]
-                member_control::stop(trees, req, id, members, out);
+                if self.executable_policy.is_some() {
+                    member_control::stop(trees, req, id, members, out);
+                } else {
+                    out.push(Msg::Ack { req, id, result: Ack::Error });
+                }
                 #[cfg(target_os = "macos")]
                 {
                     let _ = members;
