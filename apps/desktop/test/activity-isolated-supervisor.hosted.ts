@@ -25,6 +25,7 @@ test.skipIf(process.platform !== "linux" || process.env.ORCHESTRA_ACTIVITY_SIDEC
     const options = { memberIsolation: true, cwd: "/tmp", inheritEnv: false, stdin: "pipe" } as const
     const first = omni.spawn("/usr/bin/cat", [], options)
     const second = omni.spawn("/usr/bin/cat", [], options)
+    Omni.count("spawns")
     try {
       const members = await first.controlMembers()
       const other = await second.controlMembers()

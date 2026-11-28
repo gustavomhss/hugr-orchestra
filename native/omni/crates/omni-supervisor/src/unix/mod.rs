@@ -144,7 +144,7 @@ impl Sup {
         #[cfg(target_os = "linux")]
         let info = info
             | if sup.isolation.is_some() {
-                omni_proto::INFO_MEMBER_FREEZE
+                omni_proto::INFO_MEMBER_FREEZE | omni_proto::INFO_SELECTIVE_STOP
             } else {
                 0
             };
@@ -278,12 +278,14 @@ impl Sup {
                 member,
                 paused,
             } => member_control::freeze(trees, req, id, member, paused, out),
-            Msg::ControlStop { req, id, .. } => {
-                out.push(Msg::Ack {
-                    req,
-                    id,
-                    result: Ack::Error,
-                });
+            Msg::ControlStop { req, id, members } => {
+                #[cfg(target_os = "linux")]
+                member_control::stop(trees, req, id, members, out);
+                #[cfg(target_os = "macos")]
+                {
+                    let _ = members;
+                    out.push(Msg::Ack { req, id, result: Ack::Error });
+                }
             }
             Msg::List { req, id } => trees.list(req, id, out),
             Msg::Observe { req, id } => out.extend(self.observation.start(req, id, trees)),
