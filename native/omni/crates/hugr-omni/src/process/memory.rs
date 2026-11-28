@@ -53,18 +53,20 @@ async fn watch(child: Weak<Inner>, cap: u64) {
                 .ok()
                 .and_then(|time| u64::try_from(time.as_millis()).ok());
             (rss, sampled_at)
-        }).await else {
+        })
+        .await
+        else {
             continue;
         };
         if rss > cap {
             // Forced at once (no grace): a tree growing past its cap gets no time to grow further. A failure here
             // (the supervisor is gone) also reaches every waiter of the child on its own.
             let sample = sampled_at.map(|sampled_at| MemoryLimit {
-                    tree_id: inner.life.tree_id(),
-                    rss_bytes: rss,
-                    limit_bytes: cap,
-                    sampled_at,
-                });
+                tree_id: inner.life.tree_id(),
+                rss_bytes: rss,
+                limit_bytes: cap,
+                sampled_at,
+            });
             let _ = inner.stop_memory(sample).await;
             return;
         }

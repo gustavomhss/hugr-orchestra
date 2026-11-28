@@ -60,10 +60,13 @@ impl Life {
     pub(super) async fn wait(&self) -> Result<Exit, Error> {
         let root = self.tree.exited().await?;
         let cause = lock(&self.cause).clone();
-        let mut result = exit::of(root, match &cause {
-            Cause::Acted(reason, _) => Some(*reason),
-            Cause::Open | Cause::Root => None,
-        });
+        let mut result = exit::of(
+            root,
+            match &cause {
+                Cause::Acted(reason, _) => Some(*reason),
+                Cause::Open | Cause::Root => None,
+            },
+        );
         if let Cause::Acted(Reason::MemoryExceeded, sample) = cause {
             result.memory_limit = sample;
         }
