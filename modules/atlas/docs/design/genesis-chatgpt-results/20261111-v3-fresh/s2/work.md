@@ -2,6 +2,8 @@
 
 **Estado: INCOMPLETE_BLOCKED.** Os 13 artefatos exigidos foram produzidos, corrigidos e aceitos semanticamente pelos dois juízes persistentes. A preparação nativa completa foi executada uma vez e falhou. Não existe candidato/binding S2 aceito, commit de payload, publicação selada ou entrega operacional completa.
 
+> **Reconciliação posterior (2026-11-28):** o parágrafo e o registro histórico abaixo descrevem o snapshot de 11-11. A evidência da retomada isolada no branch `genesis-interfaces-resume` (tip `5d769398195708f7c5bf090942d4dd5b15df8567`) supersede as afirmações antigas sobre ausência de candidato, binding/admissão e consumidores. O pacote completo continua distinto do manifesto isolado admitido. Ver [S2-RECONCILIATION-20261128.md](resume-20261128/S2-RECONCILIATION-20261128.md) para a matriz atual e os limites restantes; publicação remota, entrega operacional e integração global seguem abertas.
+
 Execução `46d09d97-39a9-482a-a290-646ba1d94c99`; campanha `20261111-v1`; protocolo `parallel-v3-fresh`; resultados `20261111-v3-fresh`; branch `genesis-fresh-s2`. Fonte `1cde2ff7a71bcf7aecb5d030917b577165135d38`; protocolo `ee2521a5b966bd505cc95bd1c733e09e12f33531`. Registro consolidado em 2026-11-11T21:33:48.987772+00:00.
 
 ## Identidades e estado real
