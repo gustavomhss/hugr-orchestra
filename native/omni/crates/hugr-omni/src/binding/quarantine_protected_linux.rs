@@ -48,25 +48,46 @@ fn stat(fd: &OwnedFd, owner_only: bool, dev: Option<u64>) -> io::Result<libc::st
     }
     Ok(s)
 }
+const STATX_MNT_ID: libc::c_uint = 0x0000_1000;
+// musl's variadic syscall wrapper reads six machine words even for a five-argument syscall.
+const UNUSED_SYSCALL_ARG: libc::c_long = 0;
+
+// Linux UAPI (include/uapi/linux/stat.h). The kernel writes the full 256-byte statx
+// record. Only the result mask and mount ID are read, including on musl.
+#[repr(C, align(8))]
+struct StatxMount {
+    mask: u32,
+    _before_mount_id: [u8; 140],
+    mount_id: u64,
+    _after_mount_id: [u8; 104],
+}
+
+const _: () = {
+    assert!(std::mem::size_of::<StatxMount>() == 0x100);
+    assert!(std::mem::offset_of!(StatxMount, mask) == 0);
+    assert!(std::mem::offset_of!(StatxMount, mount_id) == 0x90);
+};
+
 fn mount(fd: &OwnedFd) -> io::Result<u64> {
-    // SAFETY: zero initializes the output structure and empty path is NUL terminated.
-    let mut value: libc::statx = unsafe { std::mem::zeroed() };
-    // SAFETY: the descriptor is live and value is writable.
+    // SAFETY: all fields accept a zero bit pattern.
+    let mut value: StatxMount = unsafe { std::mem::zeroed() };
+    // SAFETY: the descriptor is live, the empty path is NUL-terminated, and value is writable.
     if unsafe {
         libc::syscall(
             libc::SYS_statx,
-            fd.as_raw_fd(),
-            c"".as_ptr(),
-            libc::AT_EMPTY_PATH | libc::AT_SYMLINK_NOFOLLOW,
-            libc::STATX_MNT_ID,
-            &mut value,
+            libc::c_long::from(fd.as_raw_fd()),
+            c"".as_ptr() as libc::c_long,
+            libc::c_long::from(libc::AT_EMPTY_PATH | libc::AT_SYMLINK_NOFOLLOW),
+            STATX_MNT_ID as libc::c_long,
+            (&raw mut value) as libc::c_long,
+            UNUSED_SYSCALL_ARG,
         )
     } != 0
-        || value.stx_mask & libc::STATX_MNT_ID == 0
+        || value.mask & STATX_MNT_ID == 0
     {
         return Err(error("mount identity unavailable"));
     }
-    Ok(value.stx_mnt_id)
+    Ok(value.mount_id)
 }
 fn root(path: &str) -> io::Result<(OwnedFd, (u64, u64))> {
     // SAFETY: geteuid has no preconditions.
@@ -163,17 +184,25 @@ pub fn inspect(root_path: &str, path: &str) -> io::Result<Option<String>> {
 }
 /// Move the pinned source to an unused protected destination, failing closed on uncertainty.
 pub fn rename(root_path: &str, source: &str, destination: &str, expected: &str) -> &'static str {
-    match prepare(root_path, source, destination, expected) {
+    move_pinned(root_path, source, destination, expected, false)
+}
+/// Restore a pinned quarantine entry to its unused original location.
+pub fn restore(root_path: &str, quarantine: &str, original: &str, expected: &str) -> &'static str {
+    move_pinned(root_path, quarantine, original, expected, true)
+}
+fn move_pinned(root_path: &str, source: &str, destination: &str, expected: &str, restore: bool) -> &'static str {
+    match prepare(root_path, source, destination, expected, restore) {
         Ok(pin) => {
             // SAFETY: both directory descriptors and NUL-terminated names remain live throughout the syscall.
             let rc = unsafe {
                 libc::syscall(
                     libc::SYS_renameat2,
-                    pin.source_parent.as_raw_fd(),
-                    pin.source_name.as_ptr(),
-                    pin.destination_parent.as_raw_fd(),
-                    pin.destination_name.as_ptr(),
-                    libc::RENAME_NOREPLACE,
+                    libc::c_long::from(pin.source_parent.as_raw_fd()),
+                    pin.source_name.as_ptr() as libc::c_long,
+                    libc::c_long::from(pin.destination_parent.as_raw_fd()),
+                    pin.destination_name.as_ptr() as libc::c_long,
+                    libc::RENAME_NOREPLACE as libc::c_long,
+                    UNUSED_SYSCALL_ARG,
                 )
             };
             if rc != 0 {
@@ -221,24 +250,26 @@ struct RenamePin {
     source_fd: OwnedFd,
     dev: (u64, u64),
 }
-fn prepare(root_path: &str, source: &str, destination: &str, expected: &str) -> io::Result<RenamePin> {
+fn prepare(root_path: &str, source: &str, destination: &str, expected: &str, restore: bool) -> io::Result<RenamePin> {
     let src = target(root_path, source)?;
     let dst = target(root_path, destination)?;
-    if src.len() != 3 || dst.len() != 2 {
+    if (restore && (src.len() != 2 || dst.len() != 3)) || (!restore && (src.len() != 3 || dst.len() != 2)) {
         return Err(error("invalid rename shape"));
     }
     let (root, dev) = root(root_path)?;
     let sp = parent(&root, dev, &src)?;
     let dp = parent(&root, dev, &dst)?;
-    let fd = open(sp.as_raw_fd(), src[2])?;
+    let source_name = src[src.len() - 1];
+    let destination_name = dst[dst.len() - 1];
+    let fd = open(sp.as_raw_fd(), source_name)?;
     if identity(&fd, dev)? != expected {
         return Err(error("identity mismatch"));
     }
     Ok(RenamePin {
         source_parent: sp,
-        source_name: CString::new(src[2]).map_err(|_| error("invalid name"))?,
+        source_name: CString::new(source_name).map_err(|_| error("invalid name"))?,
         destination_parent: dp,
-        destination_name: CString::new(dst[1]).map_err(|_| error("invalid name"))?,
+        destination_name: CString::new(destination_name).map_err(|_| error("invalid name"))?,
         source_fd: fd,
         dev,
     })

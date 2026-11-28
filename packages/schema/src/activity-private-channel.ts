@@ -9,6 +9,9 @@ export const confirmPath = `${mount}/arm-confirm`
 export const applyStatePath = `${mount}/apply-state`
 export const applyPreviewPath = `${mount}/apply-preview`
 export const applyConfirmPath = `${mount}/apply-confirm`
+export const restoreStatePath = `${mount}/restore-state`
+export const restorePreviewPath = `${mount}/restore-preview`
+export const restoreConfirmPath = `${mount}/restore-confirm`
 export const stopPreviewPath = `${mount}/stop-preview`
 export const stopConfirmPath = `${mount}/stop-confirm`
 export const emptyPreviewPath = `${mount}/empty-preview`
@@ -52,6 +55,7 @@ type Direction = "probe-request" | "probe-response"
 export type ArmDirection = "arm-request" | "arm-response"
 export type ArmPath = typeof inspectArmPath | typeof previewPath | typeof confirmPath | typeof stopPreviewPath | typeof stopConfirmPath |
   typeof applyStatePath | typeof applyPreviewPath | typeof applyConfirmPath |
+  typeof restoreStatePath | typeof restorePreviewPath | typeof restoreConfirmPath |
   typeof emptyPreviewPath | typeof emptyConfirmPath | typeof emptyStatePath |
   typeof freezeStatePath | typeof freezePreviewPath | typeof freezeConfirmPath
 
