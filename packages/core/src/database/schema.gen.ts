@@ -49,6 +49,20 @@ export default {
         );
       `)
       yield* tx.run(`
+        CREATE TABLE \`activity_restore\` (
+          \`preview_id\` text PRIMARY KEY,
+          \`apply_id\` text NOT NULL,
+          \`approval_id\` text NOT NULL,
+          \`target_id\` text NOT NULL,
+          \`generation\` text NOT NULL,
+          \`confirmed_at\` integer NOT NULL,
+          \`source\` text NOT NULL,
+          \`destination\` text NOT NULL,
+          \`identity\` text NOT NULL,
+          \`outcome\` text NOT NULL
+        );
+      `)
+      yield* tx.run(`
         CREATE TABLE \`activity_suspension_ledger\` (
           \`tree_id\` text PRIMARY KEY,
           \`generation\` text NOT NULL,

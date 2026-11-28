@@ -13,15 +13,26 @@ const initialPIDNamespace = "pid:[4026531836]" // Linux PID_NS_INIT_INO
 const localFilesystems = new Set([0xef53, 0x58465342, 0x9123683e, 0x01021994]) // ext, XFS, Btrfs, tmpfs
 
 // This observation expires at the boundary of the caller's decision. It does not reserve the object.
-export async function inspect(input: { worktree: string; name: ".turbo" | "node_modules" }, signal?: AbortSignal) {
+export function inspect(input: { worktree: string; name: ".turbo" | "node_modules" }, signal?: AbortSignal) {
+  if (input.name !== ".turbo" && input.name !== "node_modules") return Promise.resolve(undefined)
+  return inspectDirectory(input.worktree, input.name, signal)
+}
+
+export function inspectQuarantine(directory: string, signal?: AbortSignal) {
+  const parent = path.dirname(directory)
+  const name = path.basename(directory)
+  if (path.basename(parent) !== "quarantine" || !/^q-[a-f0-9]{64}$/.test(name)) return Promise.resolve(undefined)
+  return inspectDirectory(parent, name, signal)
+}
+
+async function inspectDirectory(directory: string, name: string, signal?: AbortSignal) {
   const uid = process.geteuid?.()
-  if (process.platform !== "linux" || uid === undefined || !path.isAbsolute(input.worktree) ||
-    (input.name !== ".turbo" && input.name !== "node_modules")) return undefined
+  if (process.platform !== "linux" || uid === undefined || !path.isAbsolute(directory)) return undefined
   try {
     signal?.throwIfAborted()
-    const worktree = await realpath(input.worktree)
-    if (worktree !== input.worktree) return undefined
-    const object = path.join(worktree, input.name)
+    const worktree = await realpath(directory)
+    if (worktree !== directory) return undefined
+    const object = path.join(worktree, name)
     const root = await lstat(worktree, { bigint: true })
     const tree = await captureTree(object, root, BigInt(uid), signal)
     if (!tree) return undefined

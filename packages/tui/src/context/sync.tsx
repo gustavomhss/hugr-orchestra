@@ -233,8 +233,21 @@ export const {
     // Sessions with a compaction in progress, between its started and ended events.
     const compacting = new Set<string>()
 
-    function projectHistory(sessionID: string) {
-      setStore("message", sessionID, reconcile((history.get(sessionID) ?? []).toReversed()))
+    function projectHistory(sessionID: string, touchedID?: string) {
+      const next = (history.get(sessionID) ?? []).toReversed()
+      const current = store.message[sessionID]
+      const index = touchedID ? next.findIndex((message) => message.id === touchedID) : -1
+      // A token updates one message. Reconciling the whole list walked every visible row on each delta.
+      if (!current || index < 0 || current.length !== next.length) {
+        setStore("message", sessionID, reconcile(next))
+        return
+      }
+      const message = next[index]
+      if (!message) {
+        setStore("message", sessionID, reconcile(next))
+        return
+      }
+      setStore("message", sessionID, index, reconcile(message))
     }
 
     function refreshDiff(sessionID: string) {
@@ -265,7 +278,8 @@ export const {
         ("assistantMessageID" in event.data ? event.data.assistantMessageID : undefined) ?? messages[0].id,
       )
       if (store.message[sessionID] === undefined && hydratingSessions.has(sessionID)) return
-      projectHistory(sessionID)
+      const touched = "assistantMessageID" in event.data ? event.data.assistantMessageID : undefined
+      projectHistory(sessionID, touched)
       if (event.type === "session.next.step.ended") void refreshDiff(sessionID)
     }
 
