@@ -389,10 +389,9 @@ const quarantineDisposeBatch = quarantineOperation("quarantineDisposeBatch");
 const quarantineRenameExclusiveAvailable = () => typeof load().quarantineRenameExclusive === "function";
 const quarantineDisposeAvailable = () => typeof load().quarantineDispose === "function";
 const quarantineDisposeBatchAvailable = () => typeof load().quarantineDisposeBatch === "function";
-const protectProcessMemory = () => load().protectProcessMemory?.() === true;
 
 module.exports = {
-  protectProcessMemory,
+  protectProcessMemory: () => load().protectProcessMemory?.() === true,
   quarantineProtectedAvailable, quarantineProtectedInspect, quarantineProtectedOccupied, quarantineProtectedRename, quarantineProtectedRestore, quarantineProtectedRestoreAvailable,
   quarantineProtectedDisposeBatch, quarantineProtectedDisposeBatchAvailable,
   quarantineDisposeBatch, quarantineDisposeBatchAvailable,
