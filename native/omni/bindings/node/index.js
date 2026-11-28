@@ -328,25 +328,22 @@ class PtyChild extends Child {
   }
 }
 
-function spawn(command, args, options) {
+function start(method, command, args, options) {
   const native = load();
   started = true;
   if (options != null && "memberIsolation" in Object(options) && native.supportsMemberIsolation?.() !== true) {
     throw refused("member isolation requires a compatible native addon");
   }
-  const child = native.spawn(command, args ?? [], withEnv(options), cancelOf(options?.signal));
+  return native[method](command, args ?? [], withEnv(options), cancelOf(options?.signal));
+}
+
+function spawn(command, args, options) {
+  const child = start("spawn", command, args, options);
   return child.isPty ? new PtyChild(child) : new PipeChild(child);
 }
 
 function run(command, args, options) {
-  return later(() => {
-    const native = load();
-    started = true;
-    if (options != null && "memberIsolation" in Object(options) && native.supportsMemberIsolation?.() !== true) {
-      throw refused("member isolation requires a compatible native addon");
-    }
-    return native.run(command, args ?? [], withEnv(options), cancelOf(options?.signal));
-  });
+  return later(() => start("run", command, args, options));
 }
 
 function quarantineOperation(name) {
@@ -370,19 +367,14 @@ const quarantineProtectedInspect = (root, path) => later(async () => {
   throw new Error("Invalid protected quarantine inspection result");
 });
 const quarantineProtectedOccupied = quarantineOperation("quarantineProtectedOccupied");
-const quarantineProtectedRename = (root, source, destination, expected) => later(async () => {
+const quarantineProtectedMutation = (name) => (root, source, destination, expected) => later(async () => {
   const native = load();
-  if (typeof native.quarantineProtectedRename !== "function") return "unknown";
-  const value = await native.quarantineProtectedRename(root, source, destination, expected);
+  if (typeof native[name] !== "function") return "unknown";
+  const value = await native[name](root, source, destination, expected);
   return value === "accepted" || value === "refused" ? value : "unknown";
 });
-
-const quarantineProtectedRestore = (root, quarantine, original, expected) => later(async () => {
-  const native = load();
-  if (typeof native.quarantineProtectedRestore !== "function") return "unknown";
-  const value = await native.quarantineProtectedRestore(root, quarantine, original, expected);
-  return value === "accepted" || value === "refused" ? value : "unknown";
-});
+const quarantineProtectedRename = quarantineProtectedMutation("quarantineProtectedRename");
+const quarantineProtectedRestore = quarantineProtectedMutation("quarantineProtectedRestore");
 const quarantineProtectedRestoreAvailable = () => typeof load().quarantineProtectedRestore === "function";
 
 const quarantineIdentity = quarantineOperation("quarantineIdentity");
