@@ -1,5 +1,6 @@
 import { expect, mock } from "bun:test"
 import type { ActivityEmpty } from "@orchestra/schema/activity-empty"
+import type { ActivityApply } from "@orchestra/schema/activity-apply"
 import type { Locale } from "@/context/language"
 import type { Platform } from "@/context/platform"
 import type { ServerConnection } from "@/context/server"
@@ -108,6 +109,71 @@ export async function mount(options: {
     },
   }
 }
+
+export async function mountRestore(options: {
+  connection?: ServerConnection.Any
+  rows?: () => Promise<RestoreState | undefined>
+  restore?: (serverURL: string, request: ActivityApply.Request) => Promise<RestoreReceipt | undefined>
+} = {}) {
+  const { ActivityQuarantine }: typeof import("@/orchestra/chapters/activity/quarantine") = await load(
+    "@/orchestra/chapters/activity/quarantine",
+  )
+  const { LanguageProvider, useLanguage }: typeof import("@/context/language") = await load("@/context/language")
+  const { PlatformProvider }: typeof import("@/context/platform") = await load("@/context/platform")
+  const reads: string[] = []
+  const restores: { serverURL: string; request: ActivityApply.Request }[] = []
+  const host = document.body.appendChild(document.createElement("div"))
+  const [query, setQuery] = createSignal("")
+  const [current, setCurrent] = createSignal<ServerConnection.Any | undefined>(options.connection ?? {
+    type: "sidecar", variant: "base", http: { url: "http://127.0.0.1:4777" },
+  })
+  const platform = {
+    platform: "desktop" as const, os: "linux" as const, openExternal() {},
+    readActivityRestore: async (serverURL: string) => { reads.push(serverURL); return options.rows?.() },
+    restoreActivityQuarantine: async (serverURL: string, request: ActivityApply.Request) => {
+      restores.push({ serverURL, request })
+      return options.restore?.(serverURL, request)
+    },
+  } as unknown as Platform
+  const dispose = render(
+    () => createComponent(PlatformProvider, {
+      value: platform,
+      get children() {
+        return createComponent(LanguageProvider, {
+          locale: "en",
+          get children() {
+            useLanguage().setLocale("en")
+            return createComponent(serverContext.Provider, {
+              value: current,
+              get children() {
+                return createComponent(ActivityQuarantine, { get query() { return query() } })
+              },
+            })
+          },
+        })
+      },
+    }),
+    host,
+  )
+  const panel = () => host.querySelector<HTMLElement>("section")!
+  const button = (label: string) => {
+    const result = [...panel().querySelectorAll<HTMLButtonElement>("button")].find((item) => item.textContent?.trim() === label)
+    if (!result) throw new Error(`Quarantine button not found: ${label}`)
+    return result
+  }
+  return {
+    host, reads, restores, panel, button,
+    filter(value: string) { setQuery(value) },
+    select(connection: ServerConnection.Any | undefined) { setCurrent(connection) },
+    dispose() { dispose(); host.remove(); expect(host.isConnected).toBe(false) },
+  }
+}
+
+type RestoreState = {
+  rows: readonly (ActivityApply.Request & { source: string; destination: string; outcome: "Out" | "Restored" | "Unknown" })[]
+  partial: boolean
+}
+type RestoreReceipt = ActivityApply.Request & { previewID: string; outcome: "Restored" | "Unknown" | "Refused" }
 
 export function snapshot(patch: Partial<ActivityEmpty.Snapshot> = {}): ActivityEmpty.Snapshot {
   const target = (targetID: string, owner: string, originalPath: string): ActivityEmpty.Snapshot["rows"][number] => ({
