@@ -1,0 +1,36 @@
+{
+  "schema": "genesis-ac08-same-pair-followup/v1",
+  "branch": "genesis-s3-resume",
+  "candidate": "cd55351ed3b9d5cbe1648d0c07570a0bbb24d00e5c5f5af11801f59aa8a96421",
+  "manifest": "8f21e321bd7c3b5800636eb88fce87e0e38156de83411bce8247d637517e12f3",
+  "state": "DELIVERY_HOLD",
+  "reviews": [
+    {
+      "reviewer": "/root/s3_close_j1",
+      "verdict": "HOLD",
+      "missing": "Bind the actual authorized S3 request route to the instrumented executor and shared envelope, including physical dispatch and retry booking."
+    },
+    {
+      "reviewer": "/root/s3_close_j2",
+      "verdict": "HOLD",
+      "missing": "Verify the link between historical S3 requests and reservations, including retries and unresolved attempts."
+    }
+  ],
+  "reuse": {
+    "consumer_cases": 7,
+    "maintenance_cases": 4
+  },
+  "s4_proof": {
+    "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/resume-20261128/runtime-qualification/ac08/mechanical-receipt.json",
+    "sha256": "a7a35660bdada4d56a17e05d3a56ae1c4629eedc0961bd76bd0297c92c76d648",
+    "runs": [
+      46202922767,
+      46203111111
+    ],
+    "scope": "Synthetic delegate through the actual guarded RequestExecutor and durable SQLite ledger; historical usage and actual-route conformance not established."
+  },
+  "scope_owner_decision": "Manter o critério integral",
+  "older_unobservable_provider_use": "UNKNOWN",
+  "merge_performed": false
+}
