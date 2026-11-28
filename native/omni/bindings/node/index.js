@@ -366,15 +366,17 @@ const quarantineProtectedInspect = (root, path) => later(async () => {
   if (value === null || (typeof value === "string" && /^[0-9]+:[0-9]+$/.test(value))) return value;
   throw new Error("Invalid protected quarantine inspection result");
 });
-const quarantineProtectedMutation = (name) => (root, source, destination, expected) => later(async () => {
+const quarantineProtectedMutation = (name) => (...args) => later(async () => {
   const native = load();
   if (typeof native[name] !== "function") return "unknown";
-  const value = await native[name](root, source, destination, expected);
+  const value = await native[name](...args);
   return value === "accepted" || value === "refused" ? value : "unknown";
 });
 const quarantineProtectedRename = quarantineProtectedMutation("quarantineProtectedRename");
 const quarantineProtectedRestore = quarantineProtectedMutation("quarantineProtectedRestore");
+const quarantineProtectedDisposeBatch = quarantineProtectedMutation("quarantineProtectedDisposeBatch");
 const quarantineProtectedRestoreAvailable = () => typeof load().quarantineProtectedRestore === "function";
+const quarantineProtectedDisposeBatchAvailable = () => typeof load().quarantineProtectedDisposeBatch === "function";
 
 const quarantineIdentity = quarantineOperation("quarantineIdentity");
 const quarantineInspect = quarantineOperation("quarantineInspect");
@@ -391,6 +393,7 @@ const protectProcessMemory = () => load().protectProcessMemory?.() === true;
 module.exports = {
   protectProcessMemory,
   quarantineProtectedAvailable, quarantineProtectedInspect, quarantineProtectedRename, quarantineProtectedRestore, quarantineProtectedRestoreAvailable,
+  quarantineProtectedDisposeBatch, quarantineProtectedDisposeBatchAvailable,
   quarantineDisposeBatch, quarantineDisposeBatchAvailable,
   run, spawn, configure, OmniError, quarantineIdentity, quarantineInspect, quarantineRename,
   quarantineDispose, quarantineDisposeAvailable, quarantineRenameExclusive, quarantineRenameExclusiveAvailable,
