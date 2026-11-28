@@ -114,8 +114,8 @@ describe("stop query authority", () => {
     const second = ActivityStopQueryAuthority.make(dependencies)
     const previewA = (await first.preview(scope))!
     const previewB = (await second.preview(scope))!
-    expect(await first.confirm(confirmation(previewA))).toBe("submitted")
-    expect(await second.confirm(confirmation(previewB))).toBe("refused")
+    const results = await Promise.all([first.confirm(confirmation(previewA)), second.confirm(confirmation(previewB))])
+    expect(results.sort()).toEqual(["refused", "submitted"])
     const restarted = ActivityStopQueryAuthority.make(dependencies)
     const previewC = (await restarted.preview(scope))!
     expect(await restarted.confirm(confirmation(previewC))).toBe("refused")
