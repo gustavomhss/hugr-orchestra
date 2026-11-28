@@ -1,10 +1,11 @@
 //! Descendants: the fixture starts itself (same binary, no shell) for `tree`, `hold` and `escape`.
 
+use std::io::BufRead;
 use std::path::Path;
 use std::process::{Command, Stdio};
 use std::time::Duration;
 
-use crate::out::Out;
+use crate::out::{Out, Stream};
 
 /// How long an escaped descendant lives: it is outside the tree on purpose, so nothing else ends it.
 pub const ESCAPEE_LIFETIME: Duration = Duration::from_secs(60);
@@ -73,6 +74,30 @@ pub fn escape(out: &mut Out, log: Option<&Path>) -> Result<(), String> {
         let _ = out;
         start(&mut cmd, "escape").map(drop)
     }
+}
+
+/// Starts an escaped descendant that allocates, signals readiness through a private pipe, then exits after `ms`.
+pub fn escape_alloc(out: &mut Out, mib: u64, ms: u64, log: Option<&Path>) -> Result<(), String> {
+    let mut cmd = me(log)?;
+    cmd.arg(format!("_escaped-alloc={mib}:{ms}")).stdout(Stdio::piped());
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        cmd.creation_flags(windows_sys::Win32::System::Threading::CREATE_BREAKAWAY_FROM_JOB);
+    }
+    let mut child = start(&mut cmd, "escape-alloc")?;
+    let Some(stdout) = child.stdout.take() else {
+        return Err("escape-alloc readiness pipe is missing".into());
+    };
+    let mut ready = String::new();
+    std::io::BufReader::new(stdout)
+        .read_line(&mut ready)
+        .map_err(|error| format!("escape-alloc readiness: {error}"))?;
+    if ready != "READY\n" {
+        return Err(format!("escape-alloc readiness: {ready:?}"));
+    }
+    out.write(Stream::Stdout, format!("ESCAPED {} READY\n", child.id()).as_bytes());
+    Ok(())
 }
 
 /// Copies this executable to `path` (creating its directory), keeping it executable.

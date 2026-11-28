@@ -48,6 +48,23 @@ fn a_descendant_over_the_cap_kills_the_whole_tree() {
     }
 }
 
+/// Legacy enforcement still stops an over-budget descendant, but Activity receipt excludes its escaped RSS.
+#[cfg(target_os = "linux")]
+#[test]
+fn an_escaped_descendant_can_trigger_memory_exceeded_without_a_member_receipt() {
+    let mut cmd = fixture();
+    cmd.args(["escape-alloc=256:1500", "sleep=1000", "exit=0"])
+        .max_rss_bytes(64 * MIB)
+        .timeout(LIMIT);
+    let out = block(cmd.run()).expect("run");
+    assert_eq!(out.exit.reason, Reason::MemoryExceeded, "{out:?}");
+    assert!(!out.exit.success());
+    assert!(
+        out.exit.memory_limit.is_none(),
+        "escaped RSS cannot authorize a member receipt: {out:?}"
+    );
+}
+
 /// Control: the same program under a roomy cap, living through several samples (the period is 250 ms), exits on its
 /// own and is not touched.
 #[test]
