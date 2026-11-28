@@ -32,7 +32,7 @@ function readCall(serverURL: string): ReadCall {
 
 export async function mount(options: {
   locale?: Locale
-  platform?: Platform
+  platform?: Partial<Platform>
   connection?: ServerConnection.Any
   empty?: (serverURL: string) => Promise<ActivityEmpty.Receipt | undefined>
 } = {}) {

@@ -34,7 +34,8 @@ export function ActivityQuarantine(props: { query: string }) {
     const current = server.current
     return current?.type === "sidecar" && current.variant === "base" ? current.http.url : undefined
   }
-  const supported = () => platform.os === "windows" && Boolean(platform.readActivityQuarantine && platform.emptyActivityQuarantine)
+  const supported = () => (platform.os === "windows" || (platform.platform === "desktop" && platform.os === "linux")) &&
+    Boolean(platform.readActivityQuarantine && platform.emptyActivityQuarantine)
   const restoreSupported = () => platform.platform === "desktop" && platform.os === "linux" &&
     Boolean(platform.readActivityRestore && platform.restoreActivityQuarantine)
   const shown = createMemo(() => {
@@ -125,7 +126,7 @@ export function ActivityQuarantine(props: { query: string }) {
   async function refresh() {
     const serverURL = scope()
     const read = platform.readActivityQuarantine
-    if (!serverURL || !read || !supported()) return
+    if (!serverURL || !read || !supported()) return undefined
     pending?.abort()
     const request = new AbortController()
     pending = request
@@ -133,11 +134,13 @@ export function ActivityQuarantine(props: { query: string }) {
     setState({ scope: serverURL, busy: true, failed: false })
     try {
       const snapshot = await read(serverURL)
-      if (request.signal.aborted || requestID !== id || scope() !== serverURL) return
+      if (request.signal.aborted || requestID !== id || scope() !== serverURL) return undefined
       if (!snapshot) setState("failed", true)
       else setState({ snapshot, receipt: undefined })
+      return snapshot
     } catch {
       if (!request.signal.aborted && requestID === id && scope() === serverURL) setState("failed", true)
+      return undefined
     } finally {
       if (pending === request) {
         pending = undefined
@@ -154,14 +157,29 @@ export function ActivityQuarantine(props: { query: string }) {
       snapshot.rows.length === 0 || state.emptying || state.busy || state.failed) return
     const selection = selectionID
     const current = () => scope() === serverURL && selectionID === selection
+    const bindings = snapshot.rows.map(({ targetID, generation }) => ({ targetID, generation }))
     setState({ emptying: true, emptyUnconfirmed: false, receipt: undefined })
     try {
       const receipt = await emptyQuarantine(serverURL)
       if (!current()) return
       if (!receipt) setState("emptyUnconfirmed", true)
-      else setState("receipt", receipt)
-      await refresh()
-      if (current() && receipt) setState("receipt", receipt)
+      if (platform.os === "linux") {
+        const authoritative = await refresh()
+        if (!current()) return
+        const exactReceipt = receipt && receipt.targets.length === bindings.length && receipt.targets.every((target, index) =>
+          target.targetID === bindings[index]?.targetID && target.generation === bindings[index]?.generation)
+        const batchAbsent = authoritative && !authoritative.partial && bindings.every((binding) =>
+          !authoritative.rows.some((row) => row.targetID === binding.targetID && row.generation === binding.generation))
+        const batchStillPresent = authoritative && !authoritative.partial && bindings.every((binding) =>
+          authoritative.rows.some((row) => row.targetID === binding.targetID && row.generation === binding.generation))
+        if (receipt?.outcome === "Verified" && exactReceipt && batchAbsent) setState("receipt", receipt)
+        else if (receipt?.outcome === "Refused" && exactReceipt && batchStillPresent) setState("receipt", receipt)
+        else setState("emptyUnconfirmed", true)
+      } else {
+        if (receipt) setState("receipt", receipt)
+        await refresh()
+        if (current() && receipt) setState("receipt", receipt)
+      }
     } catch {
       if (current()) setState("emptyUnconfirmed", true)
     } finally {
@@ -255,7 +273,7 @@ export function ActivityQuarantine(props: { query: string }) {
           </>}
         </Show>
       </Show>
-      <Show when={!restoreSupported()}>
+      <Show when={supported()}>
       <>
       <div class="activity-section-heading">
         <p class="mx-note">{language.t("orchestra.monitor.quarantineSource")}</p>

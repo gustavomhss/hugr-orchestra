@@ -69,6 +69,8 @@ export async function launch(args: readonly string[]) {
   const { ActivityApplyLinux } = await import("@orchestra/core/activity-apply-linux")
   const { ActivityApplyService } = await import("@orchestra/core/activity-apply")
   const { ActivityRestoreService } = await import("@orchestra/core/activity-restore")
+  const { ActivityEmptyLedger } = await import("@orchestra/core/activity-empty-ledger")
+  const { ActivityEmptyLinux } = await import("@orchestra/core/activity-empty-linux")
   const { ActivityArmLedger } = await import("@orchestra/core/activity-arm")
   const { ActivityArmObjects } = await import("@orchestra/core/activity-arm-objects")
   const { ActivityCustodyProvision } = await import("@orchestra/core/activity-custody-provision")
@@ -78,6 +80,7 @@ export async function launch(args: readonly string[]) {
   const { Database } = await import("@orchestra/core/database/database")
 
   Effect.gen(function* () {
+    yield* Effect.acquireRelease(Effect.tryPromise(() => lockCustodyRoot(root)), (lease) => Effect.sync(() => lease.close()))
     const protection = yield* Effect.promise(() => ActivityApplyLinux.open(root))
     if (!protection) return yield* Effect.fail(new Error("Activity custody protected root is unavailable"))
 
@@ -92,11 +95,14 @@ export async function launch(args: readonly string[]) {
     const objects = ActivityArmObjects.make(database, config.git, { inspectProtectedSource: protection.inspectProtectedSource })
     const arm = ActivityArmLedger.make(database, { ...objects, maxSelection: 1 })
     const apply = ActivityApplyService.make(database, { authority: protection.authority(objects) })
-    const restoreAuthority = protection.restoreAuthority(new Set(config.registrations.map((item) => item.worktree)))
+    const registeredWorktrees = new Set(config.registrations.map((item) => item.worktree))
+    const restoreAuthority = protection.restoreAuthority(registeredWorktrees)
     const restore = restoreAuthority ? ActivityRestoreService.make(database, { authority: restoreAuthority }) : undefined
+    const emptyAuthority = yield* Effect.promise(() => ActivityEmptyLinux.open(root, registeredWorktrees))
+    const empty = emptyAuthority ? ActivityEmptyLedger.make(database, { empty: emptyAuthority }) : undefined
     // Limit the signed response to operations provided by this custody process.
     const extension = yield* Effect.tryPromise((signal) => ActivityPrivateChannelServer.acquire(
-      process.stdin, signal, arm, undefined, undefined, undefined, {
+      process.stdin, signal, arm, undefined, empty, undefined, {
         ...apply,
         state: () => Effect.gen(function* () {
           const state = yield* apply.state()
@@ -191,8 +197,21 @@ async function respond(
   }
 }
 
-async function databaseFile(root: string) {
-  const file = path.join(root, "activity-custody.sqlite")
+async function lockCustodyRoot(root: string) {
+  const { Database } = await import("bun:sqlite")
+  const filename = await databaseFile(root, "activity-custody-lock.sqlite")
+  const lock = new Database(filename)
+  try {
+    lock.exec("BEGIN EXCLUSIVE")
+    return lock
+  } catch (error) {
+    lock.close()
+    throw new Error("Another Activity custody process controls this root", { cause: error })
+  }
+}
+
+async function databaseFile(root: string, name = "activity-custody.sqlite") {
+  const file = path.join(root, name)
   const directory = await open(root, constants.O_RDONLY | constants.O_DIRECTORY | constants.O_NOFOLLOW)
   try {
     const rootInfo = await directory.stat()

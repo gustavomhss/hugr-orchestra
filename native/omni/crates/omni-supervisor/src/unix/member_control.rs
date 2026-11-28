@@ -73,6 +73,65 @@ pub(super) fn freeze(trees: &mut Trees, req: u64, id: u64, identity: ControlMemb
     out.push(Msg::ControlFreezeResult { req, id, outcome });
 }
 
+#[cfg(target_os = "linux")]
+pub(super) fn stop(trees: &mut Trees, req: u64, id: u64, members: Vec<ControlMember>, out: &mut Vec<Msg>) {
+    use omni_proto::SelectiveStopOutcome;
+    use std::os::fd::AsRawFd;
+
+    let admitted = (|| {
+        let tree = trees
+            .map
+            .get(&id)
+            .filter(|tree| !tree.released && !tree.gone && tree.exit.is_none() && tree.stop.is_none())?;
+        let [identity] = members.as_slice() else { return None };
+        let pid = i32::try_from(identity.pid).ok()?;
+        if pid != tree.pid || !tree.member.as_ref()?.matches(pid) {
+            return None;
+        }
+        let pin = super::watch::pin_session_member(pid, tree.pid, Some(identity.birth)).ok()??;
+        if !tree.member.as_ref()?.matches(pid) {
+            return None;
+        }
+        Some(pin)
+    })();
+    let Some(pin) = admitted else {
+        out.push(Msg::Ack {
+            req,
+            id,
+            result: Ack::Error,
+        });
+        return;
+    };
+    // SAFETY: the pidfd pins the identity just admitted from this supervisor's protected single-member cgroup.
+    let sent = unsafe {
+        libc::syscall(
+            libc::SYS_pidfd_send_signal,
+            pin.as_raw_fd(),
+            libc::SIGKILL,
+            std::ptr::null::<libc::siginfo_t>(),
+            0,
+        )
+    } == 0;
+    let mut pollfd = libc::pollfd {
+        fd: pin.as_raw_fd(),
+        events: libc::POLLIN,
+        revents: 0,
+    };
+    // SAFETY: pollfd points to one initialized pidfd; the zero timeout does not block the supervisor.
+    let observed = unsafe { libc::poll(&raw mut pollfd, 1, 0) } > 0
+        && pollfd.revents & libc::POLLIN != 0
+        && pollfd.revents & !(libc::POLLIN | libc::POLLHUP) == 0;
+    out.push(Msg::ControlResults {
+        req,
+        id,
+        outcomes: vec![if sent && observed {
+            SelectiveStopOutcome::Exited
+        } else {
+            SelectiveStopOutcome::Unknown
+        }],
+    });
+}
+
 #[cfg(target_os = "macos")]
 pub(super) fn list(_: &mut Trees, req: u64, id: u64, out: &mut Vec<Msg>) {
     out.push(Msg::Ack {
@@ -89,4 +148,28 @@ pub(super) fn freeze(_: &mut Trees, req: u64, id: u64, _: ControlMember, _: bool
         id,
         result: Ack::Error,
     });
+}
+
+impl super::Sup {
+    pub(super) fn control_stop(&mut self, req: u64, id: u64, members: Vec<ControlMember>) {
+        #[cfg(target_os = "linux")]
+        if self.executable_policy.is_some() {
+            stop(&mut self.trees, req, id, members, &mut self.out);
+        } else {
+            self.out.push(Msg::Ack {
+                req,
+                id,
+                result: Ack::Error,
+            });
+        }
+        #[cfg(target_os = "macos")]
+        {
+            let _ = members;
+            self.out.push(Msg::Ack {
+                req,
+                id,
+                result: Ack::Error,
+            });
+        }
+    }
 }

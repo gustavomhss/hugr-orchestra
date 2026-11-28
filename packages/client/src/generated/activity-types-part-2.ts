@@ -36,6 +36,12 @@ export type ActivitySnapshotOutput = {
       readonly sampledAt: number
       readonly hypothesis: "insufficient" | "compatible-with-logical-leak"
     }
+    readonly memoryLimit?: {
+      readonly treeId: string
+      readonly rssBytes: number
+      readonly limitBytes: number
+      readonly sampledAt: number
+    }
   }>
 }
 
@@ -78,6 +84,12 @@ export type ActivityInspectOutput = {
       readonly bytes: number
       readonly sampledAt: number
       readonly hypothesis: "insufficient" | "compatible-with-logical-leak"
+    }
+    readonly memoryLimit?: {
+      readonly treeId: string
+      readonly rssBytes: number
+      readonly limitBytes: number
+      readonly sampledAt: number
     }
   }>
 }

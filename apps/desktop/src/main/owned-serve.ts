@@ -249,11 +249,11 @@ export async function startOwnedServe(options: {
     })().catch(() => false)
   }
 
-  const openCustodyActivity = (kind: "arm" | "apply" | "restore") => {
+  const openCustodyActivity = (kind: "arm" | "apply" | "restore" | "empty") => {
     const session = state.activitySession
     const activity = state.activity
     const custody = options.custody
-    if (kind === "restore" && !custody) return undefined
+    if ((kind === "restore" || kind === "empty") && !custody) return undefined
     if (!session || state.stopping || (!custody && (options.custodyRequired || !activity))) return undefined
     const current = () => state.activitySession === session && !state.stopping
     const address = custody ? { socketPath: custody.socketPath } : { hostname: HOSTNAME, port }
@@ -453,6 +453,31 @@ export async function startOwnedServe(options: {
   }
 
   const openActivityEmpty = (): ActivityEmptyClient | undefined => {
+    if (process.platform === "linux") {
+      const client = openCustodyActivity("empty")
+      if (!client) return undefined
+      return {
+        isCurrent: client.current,
+        async read(input, signal) {
+          const decoded = ActivityEmpty.decodeRequest(input)
+          if (Option.isNone(decoded)) return undefined
+          const result = ActivityEmpty.decodeSnapshot(await client.post(ActivityPrivateChannel.emptyStatePath, JSON.stringify(decoded.value), signal))
+          return Option.isSome(result) && client.current() ? result.value : undefined
+        },
+        async preview(input, signal) {
+          const decoded = ActivityEmpty.decodeRequest(input)
+          if (Option.isNone(decoded)) return undefined
+          const result = ActivityEmpty.decodePreview(await client.post(ActivityPrivateChannel.emptyPreviewPath, JSON.stringify(decoded.value), signal))
+          return Option.isSome(result) && client.current() ? result.value : undefined
+        },
+        async confirm(input, signal) {
+          const decoded = ActivityEmpty.decodeConfirm(input)
+          if (Option.isNone(decoded)) return undefined
+          const result = ActivityEmpty.decodeReceipt(await client.post(ActivityPrivateChannel.emptyConfirmPath, JSON.stringify(decoded.value), signal))
+          return Option.isSome(result) && client.current() ? result.value : undefined
+        },
+      }
+    }
     if (process.platform !== "win32") return undefined
     const child = state.child
     const activity = state.activity

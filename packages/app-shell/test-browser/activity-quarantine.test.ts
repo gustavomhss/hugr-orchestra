@@ -45,6 +45,62 @@ test("Quarantine refresh and filter only read inventory; explicit empty uses URL
   }
 })
 
+test("Linux keeps Restore available and confirms the complete Empty batch even when its filter hides every row", async () => {
+  const app = await mount({
+    platform: {
+      os: "linux",
+      readActivityRestore: async () => ({
+        rows: [{ approvalID: "approval-a", targetID: "target-a", generation: "1", source: "/source/a", destination: "/custody/a", outcome: "Out" }],
+        partial: false,
+      }),
+      restoreActivityQuarantine: async () => undefined,
+    },
+    empty: async () => receipt(),
+  })
+  try {
+    await until("initial Linux quarantine inventory read", () => app.reads.length === 1)
+    app.reads[0]!.respond(snapshot())
+    await until("Linux Restore and Empty controls appear", () =>
+      text(app.panel()).includes("/custody/a") && app.button("Empty quarantine…") !== undefined,
+    )
+    expect(app.button("Restore").disabled).toBe(false)
+
+    app.filter("no matching entry")
+    await until("filter hides the complete empty batch", () =>
+      !text(app.panel()).includes("/original/a") && !text(app.panel()).includes("/original/b"),
+    )
+    expect(app.button("Empty quarantine…").disabled).toBe(false)
+    app.button("Empty quarantine…").click()
+    await until("native Empty confirmation bridge is called", () => app.empties.length === 1)
+    await until("authoritative post-effect inventory read starts", () => app.reads.length === 2)
+    app.reads[1]!.respond(snapshot({ rows: [], canEmpty: false }))
+    await until("matching receipt is shown only after the signed read", () =>
+      text(app.panel()).includes("Emptying verified for 2 entries"),
+    )
+    expect(text(app.panel())).toContain("No registered quarantine entries.")
+  } finally {
+    app.dispose()
+  }
+})
+
+test("Linux does not infer an Empty result from a lost confirmation response", async () => {
+  const app = await mount({ platform: { os: "linux" }, empty: async () => undefined })
+  try {
+    await until("initial Linux quarantine inventory read", () => app.reads.length === 1)
+    app.reads[0]!.respond(snapshot())
+    await until("Linux empty batch appears", () => text(app.panel()).includes("/original/b"))
+    app.button("Empty quarantine…").click()
+    await until("lost response triggers authoritative read", () => app.reads.length === 2)
+    app.reads[1]!.respond(snapshot())
+    await until("ambiguous result is shown conservatively", () =>
+      text(app.panel()).includes("the quarantine is not confirmed empty"),
+    )
+    expect(text(app.panel())).toContain("/original/b")
+  } finally {
+    app.dispose()
+  }
+})
+
 test("an unavailable server shows an explicit state and performs no inventory read", async () => {
   const connection: ServerConnection.Any = { type: "http", http: { url: "http://remote.test" } }
   const app = await mount({ connection })
@@ -208,6 +264,17 @@ test("Linux occupied destination refusal leaves the custody row Out with feedbac
     expect(app.button("Restore").disabled).toBe(false)
     expect(app.restores).toHaveLength(1)
     expect(app.reads).toHaveLength(2)
+  } finally {
+    app.dispose()
+  }
+})
+
+test("Linux occupied original is labelled and has no restore action", async () => {
+  const app = await mountRestore({ rows: async () => ({ rows: [{ approvalID: "approval-a", targetID: "target-a", generation: "1", source: "/source/a", destination: "/custody/a", outcome: "Occupied" }], partial: false }) })
+  try {
+    await until("occupied original displayed", () => text(app.panel()).includes("Original path occupied"))
+    expect([...app.panel().querySelectorAll("button")].some((button) => button.textContent?.trim() === "Restore")).toBe(false)
+    expect(app.restores).toEqual([])
   } finally {
     app.dispose()
   }

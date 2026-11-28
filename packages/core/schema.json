@@ -1,9 +1,9 @@
 {
   "version": "7",
   "dialect": "sqlite",
-  "id": "c26fdaef-dda7-405b-8601-864b27cb1516",
+  "id": "3924cd21-ad77-475e-9fce-8afefc81cee5",
   "prevIds": [
-    "7c693e29-79a8-4a42-b0ae-aeb07701a97f"
+    "c26fdaef-dda7-405b-8601-864b27cb1516"
   ],
   "ddl": [
     {
@@ -16,6 +16,14 @@
     },
     {
       "name": "activity_arm",
+      "entityType": "tables"
+    },
+    {
+      "name": "activity_empty_batch",
+      "entityType": "tables"
+    },
+    {
+      "name": "activity_empty_member",
       "entityType": "tables"
     },
     {
@@ -485,6 +493,126 @@
       "name": "snapshot",
       "entityType": "columns",
       "table": "activity_arm"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "reservation_id",
+      "entityType": "columns",
+      "table": "activity_empty_batch"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "preview_id",
+      "entityType": "columns",
+      "table": "activity_empty_batch"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "reserved_at",
+      "entityType": "columns",
+      "table": "activity_empty_batch"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "phase",
+      "entityType": "columns",
+      "table": "activity_empty_batch"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "reservation_id",
+      "entityType": "columns",
+      "table": "activity_empty_member"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "target_id",
+      "entityType": "columns",
+      "table": "activity_empty_member"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "generation",
+      "entityType": "columns",
+      "table": "activity_empty_member"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "apply_id",
+      "entityType": "columns",
+      "table": "activity_empty_member"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "approval_id",
+      "entityType": "columns",
+      "table": "activity_empty_member"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "source",
+      "entityType": "columns",
+      "table": "activity_empty_member"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "destination",
+      "entityType": "columns",
+      "table": "activity_empty_member"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "identity",
+      "entityType": "columns",
+      "table": "activity_empty_member"
     },
     {
       "type": "text",
@@ -7438,6 +7566,21 @@
     },
     {
       "columns": [
+        "reservation_id"
+      ],
+      "tableTo": "activity_empty_batch",
+      "columnsTo": [
+        "reservation_id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "nameExplicit": false,
+      "name": "fk_activity_empty_member_reservation_id_activity_empty_batch_reservation_id_fk",
+      "entityType": "fks",
+      "table": "activity_empty_member"
+    },
+    {
+      "columns": [
         "project_id"
       ],
       "tableTo": "project",
@@ -8545,6 +8688,15 @@
     },
     {
       "columns": [
+        "reservation_id"
+      ],
+      "nameExplicit": false,
+      "name": "activity_empty_batch_pk",
+      "table": "activity_empty_batch",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
         "target_id"
       ],
       "nameExplicit": false,
@@ -9037,6 +9189,24 @@
       "name": "activity_arm_target_generation_idx",
       "entityType": "indexes",
       "table": "activity_arm"
+    },
+    {
+      "columns": [
+        {
+          "value": "reservation_id",
+          "isExpression": false
+        },
+        {
+          "value": "target_id",
+          "isExpression": false
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "origin": "manual",
+      "name": "activity_empty_member_reservation_target_idx",
+      "entityType": "indexes",
+      "table": "activity_empty_member"
     },
     {
       "columns": [
@@ -9955,6 +10125,15 @@
       "name": "todo_session_idx",
       "entityType": "indexes",
       "table": "todo"
+    },
+    {
+      "columns": [
+        "preview_id"
+      ],
+      "nameExplicit": false,
+      "name": "activity_empty_batch_preview_id_unique",
+      "entityType": "uniques",
+      "table": "activity_empty_batch"
     },
     {
       "columns": [

@@ -36,7 +36,7 @@ export async function acquire(
   signal: AbortSignal,
   arm?: ActivityArmLedger.Interface,
   stop?: ActivityStopService.Interface,
-  custody?: ActivityQuarantineCustody.Interface,
+  custody?: Pick<ActivityQuarantineCustody.Interface, "state" | "preview" | "confirm">,
   freeze?: ActivityFreezeService.Interface,
   apply?: ActivityApplyService.Interface,
   claimCredential?: (fingerprint: string) => Promise<void>,
@@ -125,7 +125,7 @@ export async function acquire(
         (emptyPath && !custody) || (freezePath && !freeze)) return forbidden()
       const body = await readBody(request)
       if (body === undefined || !nonce || !await signer.verifyArm("arm-request", endpoint, nonce, mac, body)) return forbidden()
-      if (applyPath || restorePath) {
+      if (applyPath || restorePath || (emptyPath && claimCredential)) {
         // Keep the high-water clock even if the wall clock moves backwards, so expired nonces cannot reopen.
         latestTime = Math.max(latestTime, Date.now())
         const issued = Number.parseInt(nonce.slice(0, 12), 16)

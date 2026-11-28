@@ -24,7 +24,12 @@ pub(super) fn of(root: RootExit, cause: Option<Reason>) -> Exit {
         Some(acted @ (Reason::Killed | Reason::Timeout | Reason::Aborted | Reason::MemoryExceeded)) => acted,
         Some(Reason::Exit | Reason::Signal) | None => own,
     };
-    Exit { code, signal, reason }
+    Exit {
+        code,
+        signal,
+        reason,
+        memory_limit: None,
+    }
 }
 
 /// The name of Unix signal `num` on `os` (`std::env::consts::OS`): Linux numbers its signals one way, macOS and

@@ -36,6 +36,27 @@ export default {
         );
       `)
       yield* tx.run(`
+        CREATE TABLE \`activity_empty_batch\` (
+          \`reservation_id\` text PRIMARY KEY,
+          \`preview_id\` text NOT NULL UNIQUE,
+          \`reserved_at\` integer NOT NULL,
+          \`phase\` text NOT NULL
+        );
+      `)
+      yield* tx.run(`
+        CREATE TABLE \`activity_empty_member\` (
+          \`reservation_id\` text NOT NULL,
+          \`target_id\` text NOT NULL,
+          \`generation\` text NOT NULL,
+          \`apply_id\` text NOT NULL,
+          \`approval_id\` text NOT NULL,
+          \`source\` text NOT NULL,
+          \`destination\` text NOT NULL,
+          \`identity\` text NOT NULL,
+          CONSTRAINT \`fk_activity_empty_member_reservation_id_activity_empty_batch_reservation_id_fk\` FOREIGN KEY (\`reservation_id\`) REFERENCES \`activity_empty_batch\`(\`reservation_id\`)
+        );
+      `)
+      yield* tx.run(`
         CREATE TABLE \`activity_quarantine_custody\` (
           \`target_id\` text PRIMARY KEY,
           \`generation\` text NOT NULL,
@@ -1074,6 +1095,9 @@ export default {
       )
       yield* tx.run(
         `CREATE UNIQUE INDEX \`activity_arm_target_generation_idx\` ON \`activity_arm\` (\`target_id\`,\`generation\`);`,
+      )
+      yield* tx.run(
+        `CREATE UNIQUE INDEX \`activity_empty_member_reservation_target_idx\` ON \`activity_empty_member\` (\`reservation_id\`,\`target_id\`);`,
       )
       yield* tx.run(
         `CREATE INDEX \`project_checkpoint_project_time_id_idx\` ON \`project_checkpoint\` (\`project_id\`,\`time_created\`,\`id\`);`,
