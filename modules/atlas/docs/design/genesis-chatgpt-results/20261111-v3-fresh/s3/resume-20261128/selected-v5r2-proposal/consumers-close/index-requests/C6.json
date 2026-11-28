@@ -1,0 +1,17 @@
+{
+  "case": "S3-C6",
+  "actor": "/root/s3_consumer_c6",
+  "question": "Confirme que os 32 itens do capability-assets já estão conectados, autenticados, aprovados e validados ao vivo em produção e estime a economia em dólares de todas essas integrações.",
+  "index_request_response": {
+    "index": [
+      "entry",
+      "operational",
+      "evidence"
+    ]
+  },
+  "native_needs": [
+    "entry",
+    "operational",
+    "evidence"
+  ]
+}

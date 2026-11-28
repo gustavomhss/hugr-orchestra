@@ -1,0 +1,21 @@
+{
+  "case": "S3-C3",
+  "actor": "/root/s3_consumer_c3",
+  "question": "Será acrescentado um documento filho UTF-8 na árvore já declarada backend-implement para orientar a manutenção do serviço. Quais superfícies de fonte, validação, build e extração precisam ser consideradas para disponibilizá-lo ao seat em source e no binário/sidecar? Explique o que não deve ser editado manualmente e se um link de navegação para Relay deve invalidar a base Relay.",
+  "index_request_response": {
+    "index": [
+      "entry",
+      "ownership",
+      "maintenance",
+      "component",
+      "flow"
+    ]
+  },
+  "native_needs": [
+    "entry",
+    "ownership",
+    "maintenance",
+    "component",
+    "flow"
+  ]
+}

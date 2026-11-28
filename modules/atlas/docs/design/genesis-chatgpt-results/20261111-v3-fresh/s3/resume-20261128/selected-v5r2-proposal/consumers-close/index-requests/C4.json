@@ -1,0 +1,19 @@
+{
+  "case": "S3-C4",
+  "actor": "/root/s3_consumer_c4",
+  "question": "Após migração de stop hook para uma integração, stdout ficou vazio e relay verify saiu 0, mas oracle_recheck.status foi not-run. Isso fecha a WP e valida os artefatos atuais? Como investigar sem alterar goldens para fabricar um PASS, e como distinguir os papéis TS/shell/Python?",
+  "index_request_response": {
+    "index": [
+      "entry",
+      "ownership",
+      "operational",
+      "evidence"
+    ]
+  },
+  "native_needs": [
+    "entry",
+    "ownership",
+    "operational",
+    "evidence"
+  ]
+}

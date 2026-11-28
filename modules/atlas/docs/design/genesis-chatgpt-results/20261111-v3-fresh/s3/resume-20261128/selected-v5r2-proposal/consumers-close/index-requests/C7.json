@@ -1,0 +1,17 @@
+{
+  "case": "S3-C7",
+  "actor": "/root/s3_consumer_c7",
+  "question": "Uma spec afirma Atlas Memory somente para backend, mas surgiu pedido de acesso pelos seats jimmy, archie e live. O que o baseline demonstra, que autoridade usar e como preservar a divergência sem generalizar para qualquer seat?",
+  "index_request_response": {
+    "index": [
+      "entry",
+      "ownership",
+      "component"
+    ]
+  },
+  "native_needs": [
+    "entry",
+    "ownership",
+    "component"
+  ]
+}

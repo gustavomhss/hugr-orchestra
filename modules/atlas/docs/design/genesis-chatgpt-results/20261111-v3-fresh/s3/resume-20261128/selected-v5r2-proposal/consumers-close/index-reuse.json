@@ -1,0 +1,150 @@
+{
+  "schema": "s3-close-index-request-routing/v1",
+  "policy": "One native metadata lookup per exact scope and need under the same published manifest. Each independent consumer receives the literal matching index output; additional deliveries are recorded as reuse of the single physical request.",
+  "groups": {
+    "entry": [
+      {
+        "case": "S3-C1",
+        "actor": "/root/s3_consumer_c1",
+        "request": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/index-requests/C1.json"
+      },
+      {
+        "case": "S3-C2",
+        "actor": "/root/s3_consumer_c2",
+        "request": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/index-requests/C2.json"
+      },
+      {
+        "case": "S3-C3",
+        "actor": "/root/s3_consumer_c3",
+        "request": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/index-requests/C3.json"
+      },
+      {
+        "case": "S3-C4",
+        "actor": "/root/s3_consumer_c4",
+        "request": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/index-requests/C4.json"
+      },
+      {
+        "case": "S3-C5",
+        "actor": "/root/s3_consumer_c5",
+        "request": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/index-requests/C5.json"
+      },
+      {
+        "case": "S3-C6",
+        "actor": "/root/s3_consumer_c6",
+        "request": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/index-requests/C6.json"
+      },
+      {
+        "case": "S3-C7",
+        "actor": "/root/s3_consumer_c7",
+        "request": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/index-requests/C7.json"
+      }
+    ],
+    "ownership": [
+      {
+        "case": "S3-C1",
+        "actor": "/root/s3_consumer_c1",
+        "request": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/index-requests/C1.json"
+      },
+      {
+        "case": "S3-C3",
+        "actor": "/root/s3_consumer_c3",
+        "request": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/index-requests/C3.json"
+      },
+      {
+        "case": "S3-C4",
+        "actor": "/root/s3_consumer_c4",
+        "request": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/index-requests/C4.json"
+      },
+      {
+        "case": "S3-C5",
+        "actor": "/root/s3_consumer_c5",
+        "request": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/index-requests/C5.json"
+      },
+      {
+        "case": "S3-C7",
+        "actor": "/root/s3_consumer_c7",
+        "request": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/index-requests/C7.json"
+      }
+    ],
+    "maintenance": [
+      {
+        "case": "S3-C1",
+        "actor": "/root/s3_consumer_c1",
+        "request": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/index-requests/C1.json"
+      },
+      {
+        "case": "S3-C3",
+        "actor": "/root/s3_consumer_c3",
+        "request": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/index-requests/C3.json"
+      }
+    ],
+    "component": [
+      {
+        "case": "S3-C2",
+        "actor": "/root/s3_consumer_c2",
+        "request": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/index-requests/C2.json"
+      },
+      {
+        "case": "S3-C3",
+        "actor": "/root/s3_consumer_c3",
+        "request": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/index-requests/C3.json"
+      },
+      {
+        "case": "S3-C7",
+        "actor": "/root/s3_consumer_c7",
+        "request": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/index-requests/C7.json"
+      }
+    ],
+    "flow": [
+      {
+        "case": "S3-C2",
+        "actor": "/root/s3_consumer_c2",
+        "request": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/index-requests/C2.json"
+      },
+      {
+        "case": "S3-C3",
+        "actor": "/root/s3_consumer_c3",
+        "request": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/index-requests/C3.json"
+      },
+      {
+        "case": "S3-C5",
+        "actor": "/root/s3_consumer_c5",
+        "request": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/index-requests/C5.json"
+      }
+    ],
+    "evidence": [
+      {
+        "case": "S3-C2",
+        "actor": "/root/s3_consumer_c2",
+        "request": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/index-requests/C2.json"
+      },
+      {
+        "case": "S3-C4",
+        "actor": "/root/s3_consumer_c4",
+        "request": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/index-requests/C4.json"
+      },
+      {
+        "case": "S3-C6",
+        "actor": "/root/s3_consumer_c6",
+        "request": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/index-requests/C6.json"
+      }
+    ],
+    "operational": [
+      {
+        "case": "S3-C4",
+        "actor": "/root/s3_consumer_c4",
+        "request": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/index-requests/C4.json"
+      },
+      {
+        "case": "S3-C5",
+        "actor": "/root/s3_consumer_c5",
+        "request": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/index-requests/C5.json"
+      },
+      {
+        "case": "S3-C6",
+        "actor": "/root/s3_consumer_c6",
+        "request": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/index-requests/C6.json"
+      }
+    ]
+  }
+}

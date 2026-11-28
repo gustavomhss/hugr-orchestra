@@ -1,0 +1,22 @@
+{
+  "scope": "orchestra.s3.agents",
+  "actor": "/root",
+  "ratifier": "/root",
+  "authorization_ref": {
+    "commit": "77277a11e644ebb689ae6c03bb172ffde9c0b652",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/binding-close/authorization-close.md",
+    "git_blob_sha": "44384912a692d0ce855d4774273e9f423ae03da0",
+    "byte_length": 830,
+    "sha256": "fe3587e8d270eafaaa008443a20b5667e6cc389e0785e071503d7dcb69a1ccfc"
+  },
+  "policy_ref": {
+    "commit": "e2cf5356d8093acf563c75d50bb186d2e8599b95",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/resume-20261128/s3-runtime/policy.json",
+    "sha256": "3d8aa4ac48f64b09a9ede9717e32f2adb7d97741443c4fa04308cc7d6c66a3a2",
+    "git_blob_sha": "5d9c75cf775255f649d62e70bf8bd521ab229d3d",
+    "byte_length": 207
+  },
+  "created_if_absent": true,
+  "existing_policy_overwritten": false,
+  "identity_assurance": "Named local responsibility under the user's isolated-publication assignment; not a secret, credential, cryptographic authentication, production activation or synthetic review"
+}

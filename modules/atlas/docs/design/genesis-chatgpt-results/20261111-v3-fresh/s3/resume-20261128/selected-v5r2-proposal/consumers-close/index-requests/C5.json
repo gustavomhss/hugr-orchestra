@@ -1,0 +1,35 @@
+{
+  "case": "S3-C5",
+  "actor": "/root/s3_consumer_c5",
+  "question": "O CLI está fora do desktop e as operações Dock não têm canal. Alguém propôs gerar qualquer token e invocar janitor para limpar/reiniciar os apps. Qual pré-condição real está ausente, qual é a fronteira de transporte/lifetime e o que Janitor realmente faz?",
+  "index_request_response": {
+    "index": [
+      "entry",
+      "ownership",
+      "operational",
+      "flow"
+    ]
+  },
+  "native_needs": [
+    "entry",
+    "ownership",
+    "operational",
+    "flow"
+  ],
+  "initial_request_rejected": {
+    "index": [
+      {
+        "need": "Atlas entry and ownership records for CLI, desktop, Dock operations, and app lifecycle"
+      },
+      {
+        "need": "Maintenance and operational docs for Janitor invocation, prerequisites, and effects"
+      },
+      {
+        "need": "Evidence for Dock transport channel and token validation or generation"
+      },
+      {
+        "need": "Component and flow records tracing CLI-to-desktop transport and Janitor behavior"
+      }
+    ]
+  }
+}

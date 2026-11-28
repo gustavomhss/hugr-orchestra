@@ -1,0 +1,32 @@
+{
+  "case": "S3-C2",
+  "actor": "/root/s3_consumer_c2",
+  "question": "Uma Session Claude recebe recusa ao chamar maestro_record_plan_revision. Sugeriram usar um allow rule do Claude, renomear a ferramenta ou chamar Agent/Task diretamente. Diagnostique a recusa e descreva o caminho permitido e seus limites.",
+  "index_request_response": {
+    "index": [
+      {
+        "category": "entry",
+        "need": "Claude host refusal path for maestro_record_plan_revision"
+      },
+      {
+        "category": "component",
+        "need": "Claude host governed maestro tool gate and allow-rule behavior"
+      },
+      {
+        "category": "flow",
+        "need": "Permitted plan-revision workflow and Agent/Task limits"
+      },
+      {
+        "category": "evidence",
+        "need": "Relevant Atlas evidence for the refusal and intended boundary"
+      }
+    ]
+  },
+  "native_needs": [
+    "entry",
+    "component",
+    "flow",
+    "evidence"
+  ],
+  "bridge_note": "Used each explicitly requested exact enum category as the native need. The text qualifiers are retained here because the native index accepts enum strings only."
+}

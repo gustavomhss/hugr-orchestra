@@ -1,0 +1,17 @@
+{
+  "case": "S3-C1",
+  "actor": "/root/s3_consumer_c1",
+  "question": "O owner quer trocar apenas o nome exibido do especialista backend por uma preferência pessoal, sem alterar o histórico. O que pode mudar, qual identidade deve permanecer e o que fazer se também pedir para renomear Maestro?",
+  "index_request_response": {
+    "index": [
+      "entry",
+      "ownership",
+      "maintenance"
+    ]
+  },
+  "native_needs": [
+    "entry",
+    "ownership",
+    "maintenance"
+  ]
+}
