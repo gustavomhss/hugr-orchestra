@@ -6,16 +6,16 @@
   "session": "s3",
   "execution_id": "s3-v5r2-close-20261128",
   "branch": "genesis-s3-resume",
-  "observed_branch_head": "aeb3af733f3f523a90b6e9176bce2f9cc60424d2",
+  "observed_branch_head": "c8f59eac24bb5deb4f2f17d8c1babb7c96e7ccdb",
   "source_revision": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
   "protocol_revision": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
   "candidate_revision": "9b0188b2be5ea69638dff8a44e3e931b4d6d8b10",
-  "artifact_revision": "515757473a4e27fcd6bec326da65d5b12d613967",
+  "artifact_revision": "d96fb961c88121e00fcf67a5cd6833e74d6739db",
   "completion_state": "INCOMPLETE_BLOCKED",
-  "completion_scope": "Isolated publication, own consumers and rebuilt maintenance passed. Both reviewers accepted the scoped maintenance and common-recovery delta. Whole-domain disposition remains open.",
+  "completion_scope": "Technical controls, accessible custody and the final pair are recorded. Both final whole-domain verdicts HOLD on shared adapter accounting and enforcement.",
   "work": {
     "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/work.md",
-    "sha256": "3eba4d138481b6c6b0ed510212396bc06bc33174d88f820c75bf9a4a8d1d2e1e"
+    "sha256": "945ecf4cf941b1edb9cbfd1b1c846ae53b8a5baeed8fcab0916a25484857a6da"
   },
   "ledger": {
     "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/execution-ledger.jsonl",
@@ -27,7 +27,7 @@
   },
   "criteria_matrix": {
     "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/delivery-criteria.json",
-    "sha256": "a83dc7f2b859cec34f77f17ed134c0d3a54c139329951dbdf61ee7a7ce5163a4"
+    "sha256": "3810efde92b39be42934c70e585d8c5e612a3b9924132b506fa20cdc266e1de7"
   },
   "judgments": [
     {
@@ -37,6 +37,10 @@
     {
       "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/recovery-compatibility-reviews.json",
       "sha256": "d4ef0e70f1f7b8876f15a6bdcd59138170a6341e11cadb1e1f4d8eeedf4ff5cc"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/final-domain-reviews.json",
+      "sha256": "e2761f6ba952522f0efad56143d2e6badb44d072424b7c08aa4b0cddbf7025f1"
     }
   ],
   "operational_evidence": {
@@ -53,36 +57,22 @@
     }
   },
   "local_obligations_open": [
-    "Map remaining common incrementality, invalid-state and protected-object controls to the exact release. Reuse compatible evidence and check only controls left uncovered.",
-    "Resolve remaining original-custody and observable-usage dispositions without assigning missing historical telemetry a value.",
-    "Obtain final whole-domain independent decisions after the remaining criteria are supported, and seal the complete delivery."
+    "Bind the S4 conformance receipt for shared request reservations, retries, concurrency and fallback refusal. Reconcile to observable authorized S3 usage and return to the same final reviewers. Historical non-observable usage stays UNKNOWN and aggregate reconciliation remains ROOT."
   ],
   "criteria_currently_held": [
-    "GO-I1",
-    "GO-I4",
-    "GO-I5",
     "GO-I6",
-    "AC-04",
-    "AC-05",
-    "AC-06",
     "AC-08",
-    "AC-09",
-    "AC-10",
-    "CC-4",
-    "CC-5",
     "CC-6",
-    "CC-7",
-    "SC-4",
-    "SC-5",
     "DOD-1",
     "DOD-2",
-    "DOD-3",
-    "DOD-5",
-    "DOD-6"
+    "DOD-5"
   ],
   "global_integration": {
     "owner": "root",
     "status": "NOT_REVIEWED"
   },
-  "merge_performed": false
+  "merge_performed": false,
+  "supersedes": {
+    "handoff_revision": "c8f59eac24bb5deb4f2f17d8c1babb7c96e7ccdb"
+  }
 }
