@@ -57,7 +57,7 @@ export function fixture(provider: "github" | "gitlab" = "github", respond?: (req
   const owner = createRequestOwner()
   const commands = createActionsCommands({ api, owner, state: () => state, update: (patch) => Object.assign(state, patch), pending,
     remember: (value) => remembered.push(value) })
-  return { state, requests, intents, receipts, remembered, commands, [Symbol.dispose]() { owner.dispose(); commands.dispose() } }
+  return { api, state, requests, intents, receipts, remembered, commands, [Symbol.dispose]() { owner.dispose(); commands.dispose() } }
 }
 
 export function runStatus(state: State, status: string) {
