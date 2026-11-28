@@ -9,14 +9,14 @@
 
 use std::collections::{HashMap, HashSet};
 use std::sync::{Arc, Weak};
-use std::time::Duration;
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use sysinfo::{Pid, ProcessRefreshKind, ProcessesToUpdate, System};
 use tokio::runtime::Handle;
 
 use super::child::Inner;
 use crate::client::InventoryFailure;
-use crate::types::Reason;
+use crate::types::MemoryLimit;
 
 /// How often the tree's resident memory is read.
 const PERIOD: Duration = Duration::from_millis(250);
@@ -46,13 +46,28 @@ async fn watch(child: Weak<Inner>, cap: u64) {
         }
         let pids: Vec<Pid> = members.iter().map(|m| Pid::from_u32(m.pid)).collect();
         // Reading the OS' tables is blocking work: off the runtime's workers.
-        let Ok(rss) = tokio::task::spawn_blocking(move || resident(&pids)).await else {
+        let Ok((rss, sampled_at)) = tokio::task::spawn_blocking(move || {
+            let rss = resident(&pids);
+            let sampled_at = SystemTime::now()
+                .duration_since(UNIX_EPOCH)
+                .ok()
+                .and_then(|time| u64::try_from(time.as_millis()).ok());
+            (rss, sampled_at)
+        })
+        .await
+        else {
             continue;
         };
         if rss > cap {
             // Forced at once (no grace): a tree growing past its cap gets no time to grow further. A failure here
             // (the supervisor is gone) also reaches every waiter of the child on its own.
-            let _ = inner.stop_with(Reason::MemoryExceeded, Duration::ZERO).await;
+            let sample = sampled_at.map(|sampled_at| MemoryLimit {
+                tree_id: inner.life.tree_id(),
+                rss_bytes: rss,
+                limit_bytes: cap,
+                sampled_at,
+            });
+            let _ = inner.stop_memory(sample).await;
             return;
         }
     }
