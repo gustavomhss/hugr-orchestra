@@ -1,7 +1,7 @@
 {
   "schema": "genesis-s3-operation-plan/v1",
   "state": "READY",
-  "operation": "prepare",
+  "operation": "publish",
   "execution_id": "s3-v5r2-close-20261128",
   "source_revision": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
   "protocol_revision": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
@@ -45,27 +45,93 @@
     "sha256": "d4d9019ed2a25090f158775ff1a96743cb239659d53d8dc5a7adc7f7ea6517c4"
   },
   "restore": {
-    "run_id": null,
-    "artifact_id": null,
-    "archive_sha256": null,
-    "candidate_id": null,
+    "run_id": 46191678416,
+    "artifact_id": 15282505537,
+    "archive_sha256": "afbd70b4647372bcbff5d90a5682b5fbf6431dce4f06cd1cc21abc2aa72726c0",
+    "candidate_id": "cd55351ed3b9d5cbe1648d0c07570a0bbb24d00e5c5f5af11801f59aa8a96421",
     "ownership_manifest": null
   },
   "binding": {
-    "commit": null,
-    "path": null,
-    "sha256": null,
-    "files": []
+    "commit": "77277a11e644ebb689ae6c03bb172ffde9c0b652",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/binding-close/approval.json",
+    "git_blob_sha": "ed640c6aac4bf9cd5fba5f0adb51262b60c1400b",
+    "byte_length": 12716,
+    "sha256": "b2b49a7ab7d0a134df34354f240d6e010cc7a31862e3bc2092d2699b3a04e4b0",
+    "files": [
+      {
+        "commit": "77277a11e644ebb689ae6c03bb172ffde9c0b652",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/binding-close/j1-initial-response.json",
+        "git_blob_sha": "c05857b46a9b32c4c5b9bc8bab7402f2c86a00ee",
+        "byte_length": 1374,
+        "sha256": "c5f44bd7c688c1f0cfca778047dec50a8b898c5ba5abd880d0ab6ae8d115523a"
+      },
+      {
+        "commit": "77277a11e644ebb689ae6c03bb172ffde9c0b652",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/binding-close/j1-request.json",
+        "git_blob_sha": "b29444d3fc06f71c9f147d85057b96d1f50335f0",
+        "byte_length": 5872,
+        "sha256": "196fd3b23ba013bbc1d7f5c5031d4ce664e60ef643a5f6e98c37d9c667dc0e22"
+      },
+      {
+        "commit": "77277a11e644ebb689ae6c03bb172ffde9c0b652",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/binding-close/j1-response.json",
+        "git_blob_sha": "20c556b2d0edbf24bd8e3ce41aa26008c495cdab",
+        "byte_length": 902,
+        "sha256": "64c503b332fb57cbe3d7a0e2cfc35507c7419a291f101d3dcbd0a9d8379a1b79"
+      },
+      {
+        "commit": "77277a11e644ebb689ae6c03bb172ffde9c0b652",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/binding-close/j1-supplement-response.json",
+        "git_blob_sha": "87bf46bf4d57be0184b8e9cef1e4265517fce855",
+        "byte_length": 1197,
+        "sha256": "9386e877b6e6a113af2b9d57c2fc90f3401c4006999341f9706235b31b2e9d5c"
+      },
+      {
+        "commit": "77277a11e644ebb689ae6c03bb172ffde9c0b652",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/binding-close/j2-initial-response.json",
+        "git_blob_sha": "d1319e2a0f2216c34f6b658ad8a0b1753d9f79dc",
+        "byte_length": 1126,
+        "sha256": "7afe5ca1d704a01626d3c40e82ca18e477707d1f9d1dfc7343a385053abca87a"
+      },
+      {
+        "commit": "77277a11e644ebb689ae6c03bb172ffde9c0b652",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/binding-close/j2-request.json",
+        "git_blob_sha": "d6c259658ae85691883c825de51db66314f59b00",
+        "byte_length": 5872,
+        "sha256": "2f90ad2c4651845f2fe154f001a2db40e636726b307b4404ced44e663c836989"
+      },
+      {
+        "commit": "77277a11e644ebb689ae6c03bb172ffde9c0b652",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/binding-close/j2-response.json",
+        "git_blob_sha": "14ac6d60a69253c739924d466ac9d68c05527b87",
+        "byte_length": 774,
+        "sha256": "de40b77a81445ba07e66d87f77d26ec4685d7ebcf4c3f9489672b6d85a3b71a4"
+      },
+      {
+        "commit": "77277a11e644ebb689ae6c03bb172ffde9c0b652",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/binding-close/j2-supplement-response.json",
+        "git_blob_sha": "2f5338a3caa3116bdb88be07d6089e2540d63373",
+        "byte_length": 1143,
+        "sha256": "48356cda01d37f4ef8a90e876525533ad76c73e809933361edf060be02438bbc"
+      },
+      {
+        "commit": "77277a11e644ebb689ae6c03bb172ffde9c0b652",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/binding-close/machine-comparison.json",
+        "git_blob_sha": "f0627e3c831befd4fed00b70b2896a55c331b327",
+        "byte_length": 16798,
+        "sha256": "280eba96a18b614069566e2d36dd6425a6de688c6b0cb72b30dfdfdc84d9593c"
+      }
+    ]
   },
   "authority": {
     "actor": "/root",
     "ratifier": "/root",
     "authorization": {
-      "commit": "f266bc060a1fb42296edd6bfb683729dd33490d3",
-      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/resume-20261128/s3-runtime/authorization.md",
-      "sha256": "dcb87bcee2e4d806ca13e915d2d63255f2aa450abb0ad641e41a0680f996d954",
-      "git_blob_sha": "4f675cf88690a3f4eeb11c6ba433ee1f5bf72a47",
-      "byte_length": 2660
+      "commit": "77277a11e644ebb689ae6c03bb172ffde9c0b652",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/binding-close/authorization-close.md",
+      "git_blob_sha": "44384912a692d0ce855d4774273e9f423ae03da0",
+      "byte_length": 830,
+      "sha256": "fe3587e8d270eafaaa008443a20b5667e6cc389e0785e071503d7dcb69a1ccfc"
     },
     "policy": {
       "commit": "e2cf5356d8093acf563c75d50bb186d2e8599b95",
