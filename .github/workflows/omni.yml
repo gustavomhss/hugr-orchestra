@@ -200,6 +200,9 @@ jobs:
           cargo build --release -p hugr-omni-node
           cp target/release/libhugr_omni_node.so "$RUNNER_TEMP/omni-protected.node"
           sudo node bindings/node/test/protected-linux.cjs "$RUNNER_TEMP/omni-protected.node"
+      - name: Typecheck Core
+        working-directory: packages/core
+        run: bun typecheck
       - name: Build the installed custody CLI
         working-directory: apps/cli
         run: |
