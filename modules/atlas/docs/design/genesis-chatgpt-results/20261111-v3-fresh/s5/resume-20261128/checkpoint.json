@@ -35,7 +35,12 @@
       "path": "cli-l1/manifest.json",
       "state": "NEW_UNEVALUATED",
       "source_population": 162,
-      "body_sha256": "373d2b7d9d11d9bd23b76dbf28bb98d885b7088fcec6b44b2f3876c74dd9b10c"
+      "body_sha256": "373d2b7d9d11d9bd23b76dbf28bb98d885b7088fcec6b44b2f3876c74dd9b10c",
+      "oracle_chronology": {
+        "sha256": "31c21f38a3c6f9f66228ab0f68cb15373d79a99f7afc50b24b74895a9cc01f0f",
+        "evidence": "Local execution log records the oracle digest at 2026-11-28T15:15:11.761Z, before the candidate producer dispatch at 2026-11-28T15:15:17.928Z. Private transport is retained in its original custody; chronology is not a judgment.",
+        "scope": "Pre-production freeze chronology only; independent review and runtime binding remain outstanding."
+      }
     }
   },
   "platform": {
