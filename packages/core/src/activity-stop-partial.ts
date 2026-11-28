@@ -13,7 +13,7 @@ export function select(input: {
   const validMembers = (members: readonly string[]) => members.every((member) => /^[1-9][0-9]{0,9}:[1-9][0-9]{0,19}$/.test(member)) &&
     new Set(members).size === members.length
   if (target.kind !== "tree" || !target.targetID.trim() || !target.identity?.trim() || !target.generation.trim() ||
-    !target.eligible.includes("stop-tree") || inventory.complete !== true || inventory.treeID !== target.targetID ||
+    !target.eligible.includes("stop-tree") && !target.eligible.includes("suspend") || inventory.complete !== true || inventory.treeID !== target.targetID ||
     inventory.identity !== target.identity || inventory.generation !== target.generation ||
     mark.scope.treeID !== target.targetID || mark.scope.generation !== target.generation || !mark.markID.trim() ||
     mark.phase !== "partial" || mark.pending || mark.uncertain.length || !mark.suspended.length ||

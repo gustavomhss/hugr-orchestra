@@ -4,6 +4,7 @@ import type { ActivityStop } from "@orchestra/schema/activity-stop"
 import { Effect } from "effect"
 import { ActivityActionLedger } from "./activity-action-ledger"
 import { ActivityMonitor } from "./activity-monitor"
+import { ActivityStopPartial } from "./activity-stop-partial"
 import { ActivityProcessFence } from "./activity-process-fence"
 import { ActivitySuspensionLedger } from "./activity-suspension-ledger"
 import { Database } from "./database/database"
@@ -13,13 +14,13 @@ export interface Interface {
   confirm(input: ActivityStop.Confirm): Effect.Effect<ActivityStop.Receipt | undefined, unknown>
 }
 
-export function make(database: Database.Interface, options?: { now?: () => number; observe?: typeof ActivityMonitor.control }): Interface {
+export function make(database: Database.Interface, options?: { now?: () => number; observe?: typeof ActivityMonitor.control; partial?: typeof ActivityMonitor.control }): Interface {
   const now = options?.now ?? Date.now
   const observe = options?.observe ?? ActivityMonitor.control
   const incarnation = crypto.randomUUID()
   const suspension = ActivitySuspensionLedger.make(database, incarnation)
   const ledger = ActivityActionLedger.make.pipe(Effect.provideService(Database.Service, database))
-  const previews = new Map<string, ActivityStop.Preview>()
+  const previews = new Map<string, { preview: ActivityStop.Preview; mark: ActivitySuspensionLedger.Record | undefined; inventory: readonly string[] }>()
   const uncertain = new Map<string, Set<string>>()
 
   const read = (recordID: string) => Effect.gen(function* () {
@@ -28,11 +29,23 @@ export function make(database: Database.Interface, options?: { now?: () => numbe
       control.members.some((member) => !/^[1-9][0-9]{0,9}:[1-9][0-9]{0,19}$/.test(member)) ||
       new Set(control.members).size !== control.members.length) return
     const journal = yield* suspension.read(recordID)
-    if (journal && (journal.pending || !["resumed", "refused"].includes(journal.phase) || journal.suspended.length || journal.uncertain.length)) return
     const actionLedger = yield* ledger
+    if (journal && (journal.pending || !["resumed", "refused"].includes(journal.phase) || journal.suspended.length || journal.uncertain.length)) {
+      // No current native producer proves partial-stop isolation. Only a capability-bearing producer can opt in.
+      if (!options?.partial) return
+      const native = yield* Effect.tryPromise(() => options.partial!(recordID)).pipe(Effect.catch(() => Effect.succeed(undefined)))
+      if (!native || native.identity !== control.identity || JSON.stringify([...native.members].sort()) !== JSON.stringify([...control.members].sort())) return
+      const captured = yield* actionLedger.capture("suspend", [{ targetID: recordID, generation: journal.scope.generation }])
+      const target = captured?.[0]
+      if (!target || target.identity !== native.identity || JSON.stringify([...target.members].sort()) !== JSON.stringify([...native.members].sort())) return
+      const members = ActivityStopPartial.select({ target, mark: journal,
+        inventory: { treeID: recordID, identity: native.identity, generation: target.generation, complete: true, members: native.members } })
+      if (!members) return
+      return { control: native, target, members, mark: journal }
+    }
     const target = yield* actionLedger.record({ targetID: recordID, kind: "tree", label: control.label, owner: control.owner,
       identity: control.identity, members: control.members, dirty: null, eligible: ["stop-tree"] })
-    return { control, target }
+    return { control, target, members: target.members, mark: undefined }
   })
 
   return {
@@ -41,16 +54,16 @@ export function make(database: Database.Interface, options?: { now?: () => numbe
         const reading = yield* read(input.recordID)
         if (!reading) return
         const current = now()
-        for (const [id, stored] of previews) if (stored.expiresAt <= current) previews.delete(id)
+        for (const [id, stored] of previews) if (stored.preview.expiresAt <= current) previews.delete(id)
         if (previews.size >= 64) return
         const preview: ActivityStop.Preview = {
           previewID: crypto.randomUUID(), action: "stop-tree", expiresAt: current + 60_000,
           target: { targetID: reading.target.targetID, generation: reading.target.generation,
             label: reading.target.label, owner: reading.target.owner },
           treeID: reading.control.identity,
-          members: [...reading.target.members],
+          members: [...reading.members],
         }
-        previews.set(preview.previewID, structuredClone(preview))
+        previews.set(preview.previewID, structuredClone({ preview, mark: reading.mark, inventory: reading.control.members }))
         return preview
       })
     },
@@ -58,27 +71,30 @@ export function make(database: Database.Interface, options?: { now?: () => numbe
       return Effect.suspend(() => {
         const stored = previews.get(input.previewID)
         previews.delete(input.previewID)
-        if (!stored || stored.expiresAt <= now() || !ActivityProcessFence.acquire(stored.treeID)) return Effect.succeed(undefined)
-        const recordID = stored.target.targetID
+        if (!stored || stored.preview.expiresAt <= now() || !ActivityProcessFence.acquire(stored.preview.treeID)) return Effect.succeed(undefined)
+        const preview = stored.preview
+        const recordID = preview.target.targetID
         return Effect.gen(function* () {
           const reading = yield* read(recordID)
-          if (!reading || reading.control.identity !== stored.treeID || reading.target.generation !== stored.target.generation ||
-            JSON.stringify(reading.target.members) !== JSON.stringify(stored.members)) return
+          if (!reading || reading.control.identity !== preview.treeID || reading.target.generation !== preview.target.generation ||
+            JSON.stringify(reading.members) !== JSON.stringify(preview.members) ||
+            JSON.stringify(reading.control.members) !== JSON.stringify(stored.inventory) ||
+            JSON.stringify(reading.mark) !== JSON.stringify(stored.mark)) return
           const actionLedger = yield* ledger
-          if (!(yield* actionLedger.capture("stop-tree", [stored.target])) || now() >= stored.expiresAt) return
-          if (stored.members.some((member) => uncertain.get(recordID)?.has(member))) return
+          if (!(yield* actionLedger.capture(stored.mark ? "suspend" : "stop-tree", [preview.target])) || now() >= preview.expiresAt) return
+          if (preview.members.some((member) => uncertain.get(recordID)?.has(member))) return
           // Fence the dispatch before crossing the native boundary; only a fully observed receipt clears it.
-          uncertain.set(recordID, new Set(stored.members))
-          const result = yield* Effect.tryPromise(() => reading.control.stop(stored.members)).pipe(Effect.catch(() => Effect.succeed(undefined)))
-          const valid = Array.isArray(result) && result.length === stored.members.length &&
+          uncertain.set(recordID, new Set(preview.members))
+          const result = yield* Effect.tryPromise(() => reading.control.stop(preview.members)).pipe(Effect.catch(() => Effect.succeed(undefined)))
+          const valid = Array.isArray(result) && result.length === preview.members.length &&
             result.every((state) => state === "exited" || state === "unknown")
-          const states = valid ? result : stored.members.map(() => "unknown" as const)
-          const unresolved = stored.members.filter((_member, index) => states[index] === "unknown")
+          const states = valid ? result : preview.members.map(() => "unknown" as const)
+          const unresolved = preview.members.filter((_member, index) => states[index] === "unknown")
           if (unresolved.length) uncertain.set(recordID, new Set(unresolved))
           else uncertain.delete(recordID)
-          return { previewID: stored.previewID, target: stored.target, treeID: stored.treeID,
-            outcomes: stored.members.map((member, index) => ({ member, state: states[index] })) }
-        }).pipe(Effect.uninterruptible, Effect.ensuring(Effect.sync(() => ActivityProcessFence.release(stored.treeID))))
+          return { previewID: preview.previewID, target: preview.target, treeID: preview.treeID,
+            outcomes: preview.members.map((member, index) => ({ member, state: states[index] })) }
+        }).pipe(Effect.uninterruptible, Effect.ensuring(Effect.sync(() => ActivityProcessFence.release(preview.treeID))))
       })
     },
   }
