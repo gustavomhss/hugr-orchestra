@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test"
 import type { ServerConnection } from "@/context/server"
-import { mount, receipt, snapshot, until } from "./activity-quarantine-fixture"
+import { mount, mountRestore, receipt, snapshot, until, type RestoreState, type RestoreReceipt } from "./activity-quarantine-fixture"
 
 const text = (element: Element) => element.textContent?.trim() ?? ""
 
@@ -53,6 +53,161 @@ test("an unavailable server shows an explicit state and performs no inventory re
     expect(app.reads).toEqual([])
     expect(app.button("Refresh").disabled).toBe(true)
     expect(app.button("Empty quarantine…").disabled).toBe(true)
+  } finally {
+    app.dispose()
+  }
+})
+
+test("Linux restore is explicit, read-only until requested, and visible only after matching custody reread", async () => {
+  let resolveRead!: (state: RestoreState) => void
+  const state = { rows: [{ approvalID: "approval-a", targetID: "target-a", generation: "1", source: "/source/a", destination: "/custody/a", outcome: "Out" as const }], partial: false }
+  const app = await mountRestore({
+    rows: () => new Promise((resolve) => { resolveRead = resolve }),
+    restore: async () => ({ ...state.rows[0]!, previewID: "restore-preview", outcome: "Restored" }),
+  })
+  try {
+    await until("initial Linux custody read", () => app.reads.length === 1)
+    resolveRead(state)
+    await until("out entry displayed with restore action", () => text(app.panel()).includes("/custody/a"))
+    expect(text(app.panel())).toContain("/source/a")
+    expect(app.button("Restore").disabled).toBe(false)
+    expect(app.restores).toEqual([])
+    app.filter("source/a")
+    expect(app.reads).toHaveLength(1)
+    app.button("Restore").click()
+    await until("explicit one-row native restore request", () => app.restores.length === 1)
+    expect(app.restores[0]).toEqual({
+      serverURL: "http://127.0.0.1:4777",
+      request: { approvalID: "approval-a", targetID: "target-a", generation: "1" },
+    })
+    await until("authoritative reread starts after restore", () => app.reads.length === 2)
+    expect(app.reads[1]).toEqual(app.restores[0])
+    expect(text(app.panel())).not.toContain("Restore verified.")
+    resolveRead({ rows: [{ ...state.rows[0]!, outcome: "Restored" }], partial: false })
+    await until("only reread state marks entry restored", () => text(app.panel()).includes("Restored"))
+    expect(app.panel().querySelectorAll("button")).toHaveLength(1)
+  } finally {
+    app.dispose()
+  }
+})
+
+test("a successful receipt still requires a matching restored row", async () => {
+  let resolveRead!: (state: RestoreState) => void
+  const row = { approvalID: "approval-a", targetID: "target-a", generation: "1", source: "/source/a", destination: "/custody/a", outcome: "Out" as const }
+  const app = await mountRestore({
+    rows: () => new Promise((resolve) => { resolveRead = resolve }),
+    restore: async () => ({ previewID: "restore-preview", approvalID: row.approvalID, targetID: row.targetID, generation: row.generation, outcome: "Restored" }),
+  })
+  try {
+    await until("initial custody read", () => app.reads.length === 1)
+    resolveRead({ rows: [row], partial: false })
+    await until("Out entry appears", () => text(app.panel()).includes("/custody/a"))
+    app.button("Restore").click()
+    await until("custody reread", () => app.reads.length === 2)
+    resolveRead({ rows: [row], partial: false })
+    await until("inconclusive result is visible", () => text(app.panel()).includes("Restore outcome is unknown."))
+    expect(app.button("Restore").disabled).toBe(true)
+    expect(text(app.panel())).not.toContain("Restore verified.")
+  } finally {
+    app.dispose()
+  }
+})
+
+test("Linux reconciles a lost confirmation response against the exact custody row", async () => {
+  let resolveRead!: (state: RestoreState) => void
+  const row = { approvalID: "approval-a", targetID: "target-a", generation: "1", source: "/source/a", destination: "/custody/a", outcome: "Out" as const }
+  const app = await mountRestore({
+    rows: () => new Promise((resolve) => { resolveRead = resolve }),
+    restore: async () => "unconfirmed",
+  })
+  try {
+    await until("initial read begins", () => app.reads.length === 1)
+    resolveRead({ rows: [row], partial: true })
+    await until("Out entry appears", () => text(app.panel()).includes("/custody/a"))
+    app.button("Restore").click()
+    await until("lost response triggers signed read", () => app.reads.length === 2)
+    expect(app.reads[1]).toEqual(app.restores[0])
+    expect(text(app.panel())).not.toContain("Restore verified.")
+    resolveRead({ rows: [{ ...row, outcome: "Restored" }], partial: false })
+    await until("durable result reconciles the missing receipt", () => text(app.panel()).includes("Restore verified."))
+    expect(app.restores).toHaveLength(1)
+  } finally {
+    app.dispose()
+  }
+})
+
+test("Linux scope change ignores a late restore result", async () => {
+  let resolveRead!: (state: RestoreState) => void
+  let resolveRestore!: (receipt: RestoreReceipt | undefined) => void
+  const row = { approvalID: "approval-a", targetID: "target-a", generation: "1", source: "/source/a", destination: "/custody/a", outcome: "Out" as const }
+  const app = await mountRestore({
+    rows: () => new Promise((resolve) => { resolveRead = resolve }),
+    restore: () => new Promise((resolve) => { resolveRestore = resolve }),
+  })
+  try {
+    await until("initial read begins", () => app.reads.length === 1)
+    resolveRead({ rows: [row], partial: false })
+    await until("out entry appears", () => text(app.panel()).includes("/custody/a"))
+    app.button("Restore").click()
+    await until("restore call begins", () => app.restores.length === 1)
+    app.select({ type: "http", http: { url: "http://remote.test" } } as ServerConnection.Any)
+    resolveRestore({ ...row, previewID: "unknown-preview", outcome: "Unknown" })
+    await until("scope change clears prior custody rows", () => !text(app.panel()).includes("/custody/a"))
+    expect(app.reads).toHaveLength(1)
+    expect(app.restores).toHaveLength(1)
+  } finally {
+    app.dispose()
+  }
+})
+
+test("Linux cancellation has no effect and Unknown receipt is not retried", async () => {
+  let resolveRead!: (state: RestoreState) => void
+  let nextReceipt: RestoreReceipt | undefined
+  const row = { approvalID: "approval-a", targetID: "target-a", generation: "1", source: "/source/a", destination: "/custody/a", outcome: "Out" as const }
+  const app = await mountRestore({
+    rows: () => new Promise((resolve) => { resolveRead = resolve }),
+    restore: async () => nextReceipt,
+  })
+  try {
+    await until("initial read begins", () => app.reads.length === 1)
+    resolveRead({ rows: [row], partial: false })
+    await until("out entry appears", () => text(app.panel()).includes("/custody/a"))
+    app.button("Restore").click()
+    await until("cancelled bridge call settles", () => app.restores.length === 1)
+    await until("cancelled restore is available again", () => [...app.panel().querySelectorAll<HTMLButtonElement>("button")]
+      .some((item) => item.textContent?.trim() === "Restore" && !item.disabled))
+    expect(app.reads).toHaveLength(1)
+    expect(text(app.panel())).not.toContain("outcome is unknown")
+    expect(app.button("Restore").disabled).toBe(false)
+
+    nextReceipt = { ...row, previewID: "unknown-preview", outcome: "Unknown" }
+    app.button("Restore").click()
+    await until("post-receipt authoritative read begins", () => app.reads.length === 2)
+    expect([...app.panel().querySelectorAll<HTMLButtonElement>("button")].every((item) => item.disabled)).toBe(true)
+    resolveRead({ rows: [row], partial: false })
+    await until("unknown restore receipt is shown", () => text(app.panel()).includes("outcome is unknown"))
+    expect(text(app.panel())).toContain("In custody")
+    expect(app.button("Restore").disabled).toBe(true)
+    expect(app.restores).toHaveLength(2)
+  } finally {
+    app.dispose()
+  }
+})
+
+test("Linux occupied destination refusal leaves the custody row Out with feedback", async () => {
+  const row = { approvalID: "approval-a", targetID: "target-a", generation: "1", source: "/source/a", destination: "/custody/a", outcome: "Out" as const }
+  const app = await mountRestore({
+    rows: async () => ({ rows: [row], partial: false }),
+    restore: async () => ({ ...row, previewID: "refused-preview", outcome: "Refused" }),
+  })
+  try {
+    await until("custody row appears", () => text(app.panel()).includes("/custody/a"))
+    app.button("Restore").click()
+    await until("occupied destination refusal is shown", () => text(app.panel()).includes("Restore was refused"))
+    expect(text(app.panel())).toContain("In custody")
+    expect(app.button("Restore").disabled).toBe(false)
+    expect(app.restores).toHaveLength(1)
+    expect(app.reads).toHaveLength(2)
   } finally {
     app.dispose()
   }

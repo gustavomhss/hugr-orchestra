@@ -1,5 +1,6 @@
 import { expect, mock } from "bun:test"
 import type { ActivityArm } from "@orchestra/schema/activity-arm"
+import type { ActivityApply } from "@orchestra/schema/activity-apply"
 import type { Locale } from "@/context/language"
 import type { Platform } from "@/context/platform"
 import type { ServerConnection } from "@/context/server"
@@ -33,6 +34,15 @@ type PlanCall = {
   fail(error: unknown): void
 }
 
+type InspectCall = {
+  serverURL: string
+  promise: Promise<ActivityArm.PlanSnapshot>
+  respond(value: ActivityArm.PlanSnapshot): void
+  fail(error: unknown): void
+}
+
+type ApplyStateCall = { serverURL: string; promise: Promise<ActivityApply.State | undefined>; respond(value: ActivityApply.State): void; fail(error: unknown): void }
+
 function planCall(options?: { signal?: AbortSignal }): PlanCall {
   const result = Promise.withResolvers<ActivityArm.PlanSnapshot>()
   return {
@@ -48,6 +58,9 @@ export async function mount(options: {
   platform?: Platform
   connection?: ServerConnection.Any
   arm?: (serverURL: string, request: ActivityArm.Request) => Promise<ActivityArm.Receipt | undefined>
+  inspect?: (serverURL: string) => Promise<ActivityArm.PlanSnapshot | undefined>
+  applyState?: (serverURL: string) => Promise<ActivityApply.State | undefined>
+  apply?: (serverURL: string, request: ActivityApply.Request) => Promise<ActivityApply.Receipt | undefined>
 } = {}) {
   const { ActivityPlan }: typeof import("@/orchestra/chapters/activity/plan") = await load(
     "@/orchestra/chapters/activity/plan",
@@ -55,6 +68,9 @@ export async function mount(options: {
   const { LanguageProvider, useLanguage }: typeof import("@/context/language") = await load("@/context/language")
   const { PlatformProvider }: typeof import("@/context/platform") = await load("@/context/platform")
   const calls: PlanCall[] = []
+  const inspections: InspectCall[] = []
+  const applyStates: ApplyStateCall[] = []
+  const applies: { serverURL: string; request: ActivityApply.Request }[] = []
   const arms: { serverURL: string; request: ActivityArm.Request }[] = []
   const host = document.body.appendChild(document.createElement("div"))
   const [query, setQuery] = createSignal("")
@@ -76,13 +92,35 @@ export async function mount(options: {
     arms.push({ serverURL, request })
     return options.arm?.(serverURL, request)
   }
+  const inspectActivityArm = (serverURL: string) => {
+    const result = Promise.withResolvers<ActivityArm.PlanSnapshot>()
+    const call: InspectCall = { serverURL, promise: result.promise, respond: result.resolve, fail: result.reject }
+    inspections.push(call)
+    return options.inspect ? options.inspect(serverURL) : result.promise
+  }
+  const readActivityApply = (serverURL: string) => {
+    const result = Promise.withResolvers<ActivityApply.State | undefined>()
+    const call = { serverURL, promise: result.promise, respond: result.resolve, fail: result.reject }
+    applyStates.push(call)
+    const read = options.applyState
+    if (read) void Promise.resolve().then(() => read(serverURL)).then(result.resolve, result.reject)
+    else result.resolve(undefined)
+    return result.promise
+  }
+  const applyActivityQuarantine = async (serverURL: string, request: ActivityApply.Request) => {
+    applies.push({ serverURL, request })
+    return options.apply?.(serverURL, request)
+  }
   const platform = {
     platform: "web" as const,
     openExternal() {},
     async restart() {},
     async notify() {},
     ...options.platform,
+    inspectActivityArm,
     armActivityQuarantine: arm,
+    readActivityApply,
+    applyActivityQuarantine,
   } as unknown as Platform
   const dispose = render(
     () => createComponent(PlatformProvider, {
@@ -118,19 +156,24 @@ export async function mount(options: {
   return {
     host,
     calls,
+    inspections,
+    applyStates,
+    applies,
     arms,
     panel,
     button,
     filter(value: string) {
       setQuery(value)
     },
-    switchServer(name: string) {
-      setCurrent({ type: "http", http: { url: `http://${name}.test` } })
+    switchServer(connection: string | ServerConnection.Any) {
+      setCurrent(typeof connection === "string" ? { type: "http", http: { url: `http://${connection}.test` } } : connection)
     },
     dispose() {
       dispose()
       host.remove()
       calls.forEach((call) => call.fail(new DOMException("Fixture disposed", "AbortError")))
+      inspections.forEach((call) => call.fail(new DOMException("Fixture disposed", "AbortError")))
+      applyStates.forEach((call) => call.fail(new DOMException("Fixture disposed", "AbortError")))
       expect(host.isConnected).toBe(false)
     },
   }

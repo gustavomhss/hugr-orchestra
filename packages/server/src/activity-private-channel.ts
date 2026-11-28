@@ -1,10 +1,15 @@
 export * as ActivityPrivateChannelServer from "./activity-private-channel"
 
+import { createHash } from "node:crypto"
 import type { ActivityArmLedger } from "@orchestra/core/activity-arm"
+import type { ActivityApplyService } from "@orchestra/core/activity-apply"
+import type { ActivityRestoreService } from "@orchestra/core/activity-restore"
 import type { ActivityFreezeService } from "@orchestra/core/activity-freeze-service"
 import type { ActivityStopService } from "@orchestra/core/activity-stop-service"
 import type { ActivityQuarantineCustody } from "@orchestra/core/activity-quarantine-custody"
 import { ActivityArm } from "@orchestra/schema/activity-arm"
+import { ActivityApply } from "@orchestra/schema/activity-apply"
+import { ActivityRestore } from "@orchestra/schema/activity-restore"
 import { ActivityFreeze } from "@orchestra/schema/activity-freeze"
 import { ActivityStop } from "@orchestra/schema/activity-stop"
 import { ActivityEmpty } from "@orchestra/schema/activity-empty"
@@ -12,6 +17,18 @@ import { Effect, Option } from "effect"
 import { ActivityPrivateChannel } from "@orchestra/schema/activity-private-channel"
 import type { Readable } from "node:stream"
 import type { HttpExtension } from "./http-extensions"
+
+export const maxBodyBytes = ActivityPrivateChannel.maxBodyBytes
+
+function decodeInspect(body: unknown) {
+  return body !== null && typeof body === "object" && !Array.isArray(body) && Object.keys(body).length === 0
+    ? Option.some({})
+    : Option.none()
+}
+
+function decodeRestoreRead(body: unknown): Option.Option<ActivityRestore.Request | undefined> {
+  return Option.isSome(decodeInspect(body)) ? Option.some(undefined) : ActivityRestore.decodeRequest(body)
+}
 
 /** Acquired only by the desktop-owned server before any listener or installation starts. */
 export async function acquire(
@@ -21,6 +38,9 @@ export async function acquire(
   stop?: ActivityStopService.Interface,
   custody?: ActivityQuarantineCustody.Interface,
   freeze?: ActivityFreezeService.Interface,
+  apply?: ActivityApplyService.Interface,
+  claimCredential?: (fingerprint: string) => Promise<void>,
+  restore?: ActivityRestoreService.Interface,
 ): Promise<HttpExtension> {
   const frame = new Uint8Array(ActivityPrivateChannel.frameBytes)
   const key = await new Promise<Uint8Array>((resolve, reject) => {
@@ -66,7 +86,12 @@ export async function acquire(
     signal.addEventListener("abort", fail, { once: true })
     if (signal.aborted || input.destroyed) fail()
   })
-  const signer = await ActivityPrivateChannel.signer(key).finally(() => key.fill(0))
+  const signer = await (async () => {
+    if (claimCredential) await claimCredential(createHash("sha256").update(key).digest("hex"))
+    return ActivityPrivateChannel.signer(key)
+  })().finally(() => key.fill(0))
+  const custodyNonces = new Map<string, number>()
+  let latestTime = 0
   return {
     mount: ActivityPrivateChannel.mount,
     async handler(request) {
@@ -84,22 +109,53 @@ export async function acquire(
         } })
       }
       const endpoint = url.pathname
-      const armPath = endpoint === ActivityPrivateChannel.previewPath || endpoint === ActivityPrivateChannel.confirmPath
+      const armPath = endpoint === ActivityPrivateChannel.inspectArmPath ||
+        endpoint === ActivityPrivateChannel.previewPath || endpoint === ActivityPrivateChannel.confirmPath
+      const applyPath = endpoint === ActivityPrivateChannel.applyStatePath ||
+        endpoint === ActivityPrivateChannel.applyPreviewPath || endpoint === ActivityPrivateChannel.applyConfirmPath
+      const restorePath = endpoint === ActivityPrivateChannel.restoreStatePath ||
+        endpoint === ActivityPrivateChannel.restorePreviewPath || endpoint === ActivityPrivateChannel.restoreConfirmPath
       const stopPath = endpoint === ActivityPrivateChannel.stopPreviewPath || endpoint === ActivityPrivateChannel.stopConfirmPath
       const emptyPath = endpoint === ActivityPrivateChannel.emptyPreviewPath || endpoint === ActivityPrivateChannel.emptyConfirmPath ||
         endpoint === ActivityPrivateChannel.emptyStatePath
       const freezePath = endpoint === ActivityPrivateChannel.freezeStatePath || endpoint === ActivityPrivateChannel.freezePreviewPath ||
         endpoint === ActivityPrivateChannel.freezeConfirmPath
-      if (!armPath && !stopPath && !emptyPath && !freezePath) return forbidden()
-      if ((armPath && !arm) || (stopPath && !stop) || (emptyPath && !custody) || (freezePath && !freeze)) return forbidden()
+      if (!armPath && !applyPath && !restorePath && !stopPath && !emptyPath && !freezePath) return forbidden()
+      if ((armPath && !arm) || (applyPath && !apply) || (restorePath && !restore) || (stopPath && !stop) ||
+        (emptyPath && !custody) || (freezePath && !freeze)) return forbidden()
       const body = await readBody(request)
       if (body === undefined || !nonce || !await signer.verifyArm("arm-request", endpoint, nonce, mac, body)) return forbidden()
+      if (applyPath || restorePath) {
+        // Keep the high-water clock even if the wall clock moves backwards, so expired nonces cannot reopen.
+        latestTime = Math.max(latestTime, Date.now())
+        const issued = Number.parseInt(nonce.slice(0, 12), 16)
+        if (issued > latestTime + 60_000 || issued < latestTime - 60_000) return forbidden()
+        for (const [seen, time] of custodyNonces) {
+          if (time < latestTime - 60_000) custodyNonces.delete(seen)
+        }
+        if (custodyNonces.has(nonce) || custodyNonces.size >= 4096) return forbidden()
+        custodyNonces.set(nonce, issued)
+      }
       const decoded = parseBody(body)
       if (request.signal.aborted) return forbidden()
       const operation = armPath && arm ? (
-        endpoint === ActivityPrivateChannel.previewPath
-          ? run(decoded, ActivityArm.decodeRequest, arm.preview, ActivityArm.decodePreview)
-          : run(decoded, ActivityArm.decodeConfirm, arm.confirm, ActivityArm.decodeReceipt)
+        endpoint === ActivityPrivateChannel.inspectArmPath
+          ? arm.inspect && run(decoded, decodeInspect, arm.inspect, ActivityArm.decodePlanSnapshot, encodeInspection)
+          : endpoint === ActivityPrivateChannel.previewPath
+            ? run(decoded, ActivityArm.decodeRequest, arm.preview, ActivityArm.decodePreview)
+            : run(decoded, ActivityArm.decodeConfirm, arm.confirm, ActivityArm.decodeReceipt)
+      ) : applyPath && apply ? (
+        endpoint === ActivityPrivateChannel.applyStatePath
+          ? run(decoded, decodeInspect, apply.state, ActivityApply.decodeState, encodeApplyState)
+          : endpoint === ActivityPrivateChannel.applyPreviewPath
+            ? run(decoded, ActivityApply.decodeRequest, apply.preview, ActivityApply.decodePreview)
+            : run(decoded, ActivityApply.decodeConfirm, apply.confirm, ActivityApply.decodeReceipt)
+      ) : restorePath && restore ? (
+        endpoint === ActivityPrivateChannel.restoreStatePath
+          ? run(decoded, decodeRestoreRead, restore.state, ActivityRestore.decodeState, encodeRestoreState)
+          : endpoint === ActivityPrivateChannel.restorePreviewPath
+            ? run(decoded, ActivityRestore.decodeRequest, restore.preview, ActivityRestore.decodePreview)
+            : run(decoded, ActivityRestore.decodeConfirm, restore.confirm, ActivityRestore.decodeReceipt)
       ) : stopPath && stop ? (
         endpoint === ActivityPrivateChannel.stopPreviewPath
           ? run(decoded, ActivityStop.decodeRequest, stop.preview, ActivityStop.decodePreview)
@@ -142,13 +198,56 @@ function run<Input, Result>(
   read: (body: unknown) => Option.Option<Input>,
   evaluate: (input: Input) => Effect.Effect<unknown, unknown>,
   reply: (result: unknown) => Option.Option<Result>,
+  encode: (result: Result) => string | undefined = JSON.stringify,
 ) {
   const decoded = read(body)
   if (Option.isNone(decoded)) return undefined
   return Effect.map(evaluate(decoded.value), (result) => {
     const response = reply(result)
-    return Option.isSome(response) ? JSON.stringify(response.value) : undefined
+    return Option.isSome(response) ? encode(response.value) : undefined
   })
+}
+
+function encodeInspection(snapshot: ActivityArm.PlanSnapshot) {
+  return encodePlan(snapshot, JSON.stringify)
+}
+
+function encodeApplyState(state: ActivityApply.State) {
+  if (!state.custodyPlan) return JSON.stringify(state)
+  return encodePlan(state.custodyPlan, (custodyPlan) =>
+    JSON.stringify({ ...state, custodyPlan, partial: state.partial || custodyPlan.partial }))
+}
+
+function encodeRestoreState(state: ActivityRestore.State) {
+  const encoded = JSON.stringify(state)
+  if (Buffer.byteLength(encoded) <= maxBodyBytes) return encoded
+  const rows: ActivityRestore.Row[] = []
+  const bounded = { partial: true, rows }
+  let bytes = Buffer.byteLength(JSON.stringify(bounded))
+  for (const row of state.rows) {
+    bytes += Buffer.byteLength(JSON.stringify(row)) + (rows.length ? 1 : 0)
+    if (bytes > maxBodyBytes) break
+    rows.push(row)
+  }
+  return JSON.stringify(bounded)
+}
+
+function encodePlan(snapshot: ActivityArm.PlanSnapshot, encode: (plan: ActivityArm.PlanSnapshot) => string) {
+  const full = encode(snapshot)
+  const limit = ActivityPrivateChannel.maxBodyBytes
+  if (Buffer.byteLength(full) <= limit) return full
+
+  // Keep the verified targets and a prefix of whole receipts. Count JSON bytes, including array commas.
+  const approvals: ActivityArm.PlanSnapshot["approvals"][number][] = []
+  const bounded = { ...snapshot, approvals, partial: true }
+  let bytes = Buffer.byteLength(encode(bounded))
+  if (bytes > limit) return undefined
+  for (const approval of snapshot.approvals) {
+    bytes += Buffer.byteLength(JSON.stringify(approval)) + (approvals.length === 0 ? 0 : 1)
+    if (bytes > limit) break
+    approvals.push(approval)
+  }
+  return encode(bounded)
 }
 
 async function readBody(request: Request): Promise<string | undefined> {

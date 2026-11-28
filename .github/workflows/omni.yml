@@ -24,6 +24,10 @@ on:
         description: Run the opt-in Linux Desktop member-freeze test with a systemd-activated supervisor
         type: boolean
         default: false
+      desktop_activity_arm:
+        description: Run unprivileged Linux Desktop native approval through the privileged file custody broker
+        type: boolean
+        default: false
       test_filter:
         description: "Passed to cargo test (rerun one suspect test)"
         type: string
@@ -31,7 +35,7 @@ on:
 
 concurrency:
   # Non-epic label events skip the job; give them their own group so they cannot cancel a real run.
-  group: ${{ (github.event_name != 'pull_request' || github.event.action != 'labeled' || github.event.label.name == 'epic') && format('omni-{0}', github.event.pull_request.number || inputs.ref || github.ref) || format('omni-skip-{0}', github.run_id) }}
+  group: ${{ (github.event_name != 'pull_request' || github.event.action != 'labeled' || github.event.label.name == 'epic') && format('omni-{0}-{1}', github.event.pull_request.number || inputs.ref || github.ref, inputs.desktop_activity_arm) || format('omni-skip-{0}', github.run_id) }}
   cancel-in-progress: true
 
 permissions:
@@ -39,7 +43,7 @@ permissions:
 
 jobs:
   gate:
-    if: (github.event_name == 'workflow_dispatch' && !inputs.desktop_linux_sidecar) || (github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'epic'))
+    if: (github.event_name == 'workflow_dispatch' && !inputs.desktop_linux_sidecar && !inputs.desktop_activity_arm) || (github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'epic'))
     name: gate (${{ matrix.os }})
     strategy:
       fail-fast: false
@@ -172,3 +176,52 @@ jobs:
           done
           sudo rm -f "/run/systemd/system/$ACTIVITY_OMNI_UNIT.socket" "/run/systemd/system/$ACTIVITY_OMNI_UNIT@.service" "/usr/local/libexec/$ACTIVITY_OMNI_UNIT"
           sudo systemctl daemon-reload
+  desktop-activity-arm:
+    if: github.event_name == 'workflow_dispatch' && inputs.desktop_activity_arm
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ inputs.ref || '' }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+      - uses: ./.github/actions/omni-binaries
+      - name: Prove native protected quarantine on the runner filesystem
+        working-directory: native/omni
+        run: |
+          cargo test --release -p hugr-omni-node --test protected_linux --no-run --message-format=json > "$RUNNER_TEMP/omni-protected-test.jsonl"
+          test_bin="$(jq -er 'select(.reason == "compiler-artifact" and .target.name == "protected_linux" and .profile.test) | .executable' "$RUNNER_TEMP/omni-protected-test.jsonl")"
+          test -x "$test_bin"
+          sudo "$test_bin" --exact protected_quarantine --ignored
+      - name: Build the installed custody CLI
+        working-directory: apps/cli
+        run: |
+          artifacts="$RUNNER_TEMP/custody-omni"
+          mkdir -p "$artifacts/linux-x64-gnu"
+          cp "$HUGR_OMNI_ADDON" "$artifacts/linux-x64-gnu/hugr_omni.node"
+          cp "$HUGR_OMNI_SUPERVISOR" "$artifacts/linux-x64-gnu/"
+          OMNI_ARTIFACTS="$artifacts" bun script/build.ts --single --skip-install
+          binary="$(find "$PWD/dist" -type f -path '*/bin/orchestra-activity-custody')"
+          test -x "$binary"
+          echo "ACTIVITY_CUSTODY_CLI=$binary" >> "$GITHUB_ENV"
+      - name: Install Electron and the nested Wayland fixture
+        working-directory: apps/desktop
+        run: |
+          bun run install-electron
+          if ! command -v weston >/dev/null || ! command -v xdotool >/dev/null || ! command -v xwd >/dev/null || ! command -v xvfb-run >/dev/null || ! command -v xauth >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq weston xdotool x11-apps xvfb xauth
+          fi
+      - name: Enable the Chromium sandbox on the runner
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Exercise native approval from an ordinary Desktop and sidecar
+        working-directory: apps/desktop
+        run: |
+          export ACTIVITY_ARM_UID="$(id -u)" ACTIVITY_ARM_GID="$(id -g)"
+          test "$ACTIVITY_ARM_UID" -ne 0
+          # Only Weston and the fixture input driver receive the root-owned outer X11 credential.
+          # Electron receives only the nested Wayland display and runs as the runner account.
+          dbus-run-session -- timeout -k 10s 4m \
+            sudo --preserve-env=ACTIVITY_ARM_UID,ACTIVITY_ARM_GID,ACTIVITY_CUSTODY_CLI,CI,DBUS_SESSION_BUS_ADDRESS,HUGR_OMNI_ADDON,HUGR_OMNI_SUPERVISOR \
+            xvfb-run -a -s '-screen 0 1280x920x24 -nolisten tcp' "$(command -v bun)" run ./test/activity-arm-electron.hosted.ts
