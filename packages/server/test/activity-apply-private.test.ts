@@ -4,13 +4,15 @@ import { ActivityPrivateChannel } from "@orchestra/schema/activity-private-chann
 import { Effect } from "effect"
 import { ActivityPrivateChannelServer } from "../src/activity-private-channel"
 
-test("Apply uses separately signed endpoints and never accepts a renderer-supplied source path", async () => {
+test("Apply and Restore bind signed requests to one operation and reject replay", async () => {
   const secret = crypto.getRandomValues(new Uint8Array(32))
   const signer = await ActivityPrivateChannel.signer(secret)
   const binding = { approvalID: "arm-1", targetID: "object-1", generation: "2" }
   const snapshot = { available: true, eligible: [binding], results: [], partial: false }
+  const row = { ...binding, source: "/owned/.turbo", destination: "/owned/quarantine/item", outcome: "Out" as const }
   let reads = 0
   let confirms = 0
+  let restores = 0
   const channel = await ActivityPrivateChannelServer.acquire(
     Readable.from([Buffer.from(ActivityPrivateChannel.frame(secret))]), new AbortController().signal,
     undefined, undefined, undefined, undefined,
@@ -27,6 +29,18 @@ test("Apply uses separately signed endpoints and never accepts a renderer-suppli
       confirm: () => Effect.sync(() => {
         confirms++
         return { previewID: "apply-1", ...binding, outcome: "Out" as const }
+      }),
+    },
+    undefined,
+    {
+      state: () => Effect.succeed({ rows: [row], partial: false }),
+      preview: () => Effect.succeed({
+        ...binding, source: row.source, destination: row.destination,
+        previewID: "restore-1", expiresAt: Date.now() + 60_000, action: "restore-quarantine",
+      }),
+      confirm: () => Effect.sync(() => {
+        restores++
+        return { ...binding, previewID: "restore-1", outcome: "Restored" as const }
       }),
     },
   )
@@ -71,4 +85,16 @@ test("Apply uses separately signed endpoints and never accepts a renderer-suppli
   const expired = (Date.now() - 60_001).toString(16).padStart(12, "0") + ActivityPrivateChannel.nonce().slice(12)
   expect(await post("/apply-confirm", { previewID: "apply-1" }, "/apply-confirm", undefined, expired)).toEqual({ status: 403 })
   expect(confirms).toBe(2)
+  expect(await post("/restore-state", {}, "")).toEqual({ status: 403 })
+  expect(await post("/restore-state", {})).toEqual({ status: 200, value: { rows: [row], partial: false } })
+  expect(await post("/restore-preview", { ...binding, source: "/tmp/other" })).toEqual({ status: 403 })
+  expect(await post("/restore-preview", binding)).toMatchObject({ status: 200, value: { previewID: "restore-1" } })
+  expect(await post("/restore-confirm", { previewID: "restore-1" }, "/apply-confirm")).toEqual({ status: 403 })
+  expect(restores).toBe(0)
+  const restoreNonce = ActivityPrivateChannel.applyNonce()
+  expect(await post("/restore-confirm", { previewID: "restore-1" }, "/restore-confirm", undefined, restoreNonce))
+    .toMatchObject({ status: 200, value: { outcome: "Restored" } })
+  expect(await post("/restore-confirm", { previewID: "restore-1" }, "/restore-confirm", undefined, restoreNonce))
+    .toEqual({ status: 403 })
+  expect(restores).toBe(1)
 })
