@@ -1,0 +1,14 @@
+{
+  "projectId": "6d2de99a197af9c167f4291bc31321b4dd341c0c",
+  "catalogVersion": "8b49c2460aec1d3ba758e6118ea368d64c0ab648746f49c2e9f16e8fdf9fc5e6",
+  "territories": [
+    {
+      "name": "TUI error reporting",
+      "owner": "backend",
+      "tier": "T2",
+      "globs": [
+        "packages/tui/src/util/error.ts"
+      ]
+    }
+  ]
+}
