@@ -11,6 +11,7 @@ import type { Database } from "@orchestra/core/database/database"
 import { EventV2 } from "@orchestra/core/event"
 import { FSUtil } from "@orchestra/core/fs-util"
 import type { GitCli } from "@orchestra/core/git-cli"
+import { ReviewRepoCI } from "@orchestra/core/review-toolkit/repo-ci"
 import { MaestroEvent } from "@orchestra/schema/maestro-event"
 import { GovernanceRecordsV2 } from "../governance/records"
 
@@ -188,7 +189,7 @@ export const receipt = Effect.fn("WorkflowReviewV2.receipt")(function* (
     .orderBy(desc(EventV2.EventTable.seq))
     .all()
     .pipe(Effect.orDie)
-  return rows
+  const review = rows
     .flatMap((row) =>
       Option.toArray(
         Schema.decodeUnknownOption(MaestroEvent.Review.ReceivedV2.data)(row.data).pipe(
@@ -202,4 +203,6 @@ export const receipt = Effect.fn("WorkflowReviewV2.receipt")(function* (
         row.data.stage === "code" &&
         row.data.artifact.headSHA === tree,
     )
+  if (review && (yield* Effect.promise(() => ReviewRepoCI.current(review.data.artifact, review.data.hostedChecksDigest))))
+    return review
 })

@@ -754,7 +754,7 @@ const gates = Effect.fnUntraced(function* (pack: Pack, context: RunContext) {
       workspaceExecuted: true, ...(uri === undefined ? {} : { uri }),
     })
     if (hosted) {
-      const refused = (reason: string): Check => ({ ...result("not-run", reason), workspaceExecuted: false })
+      const refused = (reason: string): Check => ({ ...result("acquisition-error", reason), workspaceExecuted: false })
       if ("reason" in hosted) return refused(hosted.reason)
       if (!ReviewScratch.pristine(head.snapshot, hosted.receipt.tree)) return refused("Actions receipt does not match the reviewed tree")
       const observed = hosted.receipt.checks.find((entry) => entry.id === gate.id)

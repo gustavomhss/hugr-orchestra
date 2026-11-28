@@ -154,6 +154,7 @@ export function tools(input: {
   // Lead Sessions in their final turn: the only place the record tool opens for a scoped review Session.
   const finishing = new Set<string>()
   const finishAuthority = new Map<string, ReviewFanoutV2.FinishAuthorization>()
+  const hostedChecks = new Map<string, string>()
   return {
     [names.validation]: Tool.make({
       description: "Record validation evidence for one routed work card. Maestro only.",
@@ -325,7 +326,7 @@ export function tools(input: {
             profile, stage, release: params.release, previousProfile: first?.routing.profile.id,
           }, worktree)
           const repoCI = yield* Effect.promise(() => ReviewRepoCI.capture({
-            profile, worktree, base: artifact.baseSHA, head: artifact.headSHA,
+            worktree, base: artifact.baseSHA, head: artifact.headSHA,
           }))
           // Freeze the Actions evidence alongside the reviewed artifact for every round of analyzer work.
           const hostKey = repoCI === undefined ? "" : `:actions:${"digest" in repoCI ? repoCI.digest : "unavailable"}`
@@ -423,6 +424,7 @@ export function tools(input: {
                 if (turn.finish && turn.authorization) {
                   finishing.add(child)
                   finishAuthority.set(child, turn.authorization)
+                  if (repoCI && "digest" in repoCI) hostedChecks.set(child, repoCI.digest)
                 }
                 const failed = yield* execution.resume(child, { interruptOnCancel: true }).pipe(
                   Effect.as(undefined),
@@ -430,6 +432,7 @@ export function tools(input: {
                   Effect.ensuring(Effect.sync(() => {
                     finishing.delete(child)
                     finishAuthority.delete(child)
+                    hostedChecks.delete(child)
                   })),
                 )
                 if (failed !== undefined) return yield* new Tool.Failure({ message: `LUCY_ERROR: ${String(failed)}` })
@@ -442,8 +445,11 @@ export function tools(input: {
                   )?.text ?? ""
                 )
               }),
-            analyze: (step) =>
-              analyze({ ...step, catalog, worktree, base: artifact.baseSHA, head: artifact.headSHA, sessionID: lead, changes, ...(repoCI === undefined ? {} : { repoCI }), ...(release === undefined ? {} : { release }) }),
+            analyze: (step) => {
+              if (repoCI && !step.packs.some((pack) => pack.id === "repo"))
+                return Effect.fail(new Tool.Failure({ message: "Hosted repository checks require a review route with the repo pack" }))
+              return analyze({ ...step, catalog, worktree, base: artifact.baseSHA, head: artifact.headSHA, sessionID: lead, changes, ...(repoCI === undefined ? {} : { repoCI }), ...(release === undefined ? {} : { release }) })
+            },
             region: (file, start, end) =>
               git
                 .run(["show", `${artifact.headSHA}:${file}`], { cwd: worktree })
@@ -507,7 +513,7 @@ export function tools(input: {
                 Effect.map((row) => (row ? { id: row.id, ...row.data } : undefined)),
               )
             : yield* MaestroReviewRecords.findReview(services, parent.id, params.validationRecordID)
-          if (review) {
+          if (review && (!repoCI || !ran.checkFacts.blockers.length)) {
             const verdict = [`${review.verdict}: ${review.id}`, ...MaestroReviewRecords.renderFindings(review.findings)].join(
               "\n",
             )
@@ -573,6 +579,7 @@ export function tools(input: {
             hostRouting = authority.routing
             hostExecutionTier = authority.executionTier
           }
+          const digest = hostedChecks.get(context.sessionID)
           const recorded = yield* MaestroReviewRecords.recordReview(services, {
             sessionID: child.parentID,
             validationRecordID: params.validationRecordID,
@@ -583,6 +590,7 @@ export function tools(input: {
             artifact: params.artifact,
             checks: params.checks,
             stage: params.stage,
+            ...(digest === undefined ? {} : { hostedChecksDigest: digest }),
             ...(params.routingDigest ? { routingDigest: params.routingDigest } : {}),
             ...(params.catalogDigest ? { catalogDigest: params.catalogDigest } : {}),
             ...(params.items ? { items: params.items } : {}),

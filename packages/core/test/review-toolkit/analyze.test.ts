@@ -154,6 +154,36 @@ live("the base revision's gates run confined in the head copy; tests are not-run
   }), 120_000,
 )
 
+live("a signed host result grades only its reviewed tree and missing gates fail closed", () =>
+  Effect.gen(function* () {
+    expectSpawn(import.meta.path)
+    const made = yield* fixture
+    const head = (yield* Effect.promise(() => git(made.root, "rev-parse", "HEAD"))).trim()
+    const tree = (yield* Effect.promise(() => git(made.root, "rev-parse", "HEAD^{tree}"))).trim()
+    const repository = "owner/repo"
+    const row = {
+      id: "repo:bun run lint", invocation: "bun run lint", workflow: "repo-lint.yml",
+      status: "fail" as const, snapshot: head, run: 42, job: 43, attempt: 1,
+    }
+    const hosted = {
+      receipt: { version: 1 as const, platform: "linux" as const, repository, worktree: made.root, base: made.base, head, tree, checks: [row] },
+      raw: "signed receipt",
+      digest: "d".repeat(64),
+    }
+    const result = yield* ReviewAnalyze.run(input(made, { head, packs: ["repo"], repoCI: hosted }))
+    expect(result.checks.map((entry) => [entry.id, entry.status, entry.workspaceExecuted])).toEqual([
+      ["repo:bun run lint", "fail", true],
+      ["repo:bun run typecheck", "acquisition-error", false],
+      ["repo:bun run test", "acquisition-error", false],
+    ])
+    expect(result.checks[0].reason).toContain("https://github.com/owner/repo/actions/runs/42/job/43")
+    const moved = yield* ReviewAnalyze.run(input(made, {
+      head, packs: ["repo"], repoCI: { ...hosted, receipt: { ...hosted.receipt, tree: "0".repeat(40) } },
+    }))
+    expect(moved.checks.every((entry) => entry.status === "acquisition-error" && !entry.workspaceExecuted)).toBe(true)
+  }), 120_000,
+)
+
 it.live("page returns only the caller's lens of the retained artifact, filtered and in pages", () =>
   Effect.gen(function* () {
     const made = yield* fixture

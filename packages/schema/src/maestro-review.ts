@@ -136,6 +136,7 @@ export namespace Review {
       findings: Schema.Array(Finding),
       // Which arsenal produced the receipt: the routing record's and the catalog's digests. Optional so receipts
       // recorded before the routed review decode; `recordReview` requires both and `items` on `review-v2` receipts.
+      hostedChecksDigest: optional(Digest),
       routingDigest: optional(Digest),
       catalogDigest: optional(Digest),
       items: optional(Schema.Array(Item)),

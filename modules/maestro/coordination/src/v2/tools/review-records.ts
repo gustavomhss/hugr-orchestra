@@ -10,6 +10,7 @@ import { EventV2 } from "@orchestra/core/event"
 import type { GitCli } from "@orchestra/core/git-cli"
 import { ProjectTable } from "@orchestra/core/project/sql"
 import { ReviewCatalog } from "@orchestra/core/review/catalog"
+import { ReviewRepoCI } from "@orchestra/core/review-toolkit/repo-ci"
 import { ReviewRouting } from "@orchestra/core/review/routing"
 import { SessionSchema } from "@orchestra/core/session"
 import { Tool } from "@orchestra/core/tool/tool"
@@ -270,6 +271,7 @@ export type ReviewInput = {
   readonly checks: readonly Check[]
   readonly stage?: "plan" | "code"
   /** Scoped finish authority only. Not a tool parameter and not submitted by the model. */
+  readonly hostedChecksDigest?: string
   readonly hostRouting?: ReviewRouting.Record
   /** Required with `hostRouting`. The fanout's captured `tier.id`, never a later catalog. */
   readonly hostExecutionTier?: string
@@ -318,6 +320,8 @@ export const recordReview = Effect.fn("MaestroReviewRecords.recordReview")(funct
       trusted.root,
     ))
   const artifact = reviewed.artifact
+  if (!(yield* Effect.promise(() => ReviewRepoCI.current(artifact, input.hostedChecksDigest))))
+    return yield* reviewRejected("hosted-checks-evidence-mismatch")
   if (record.contextRecordID) {
     const context = yield* GovernanceRecordsV2.readContext(services.db, record.contextRecordID)
     // Workers move HEAD after approval, so only the plan stage needs the recorded context to still be current.
@@ -380,6 +384,7 @@ export const recordReview = Effect.fn("MaestroReviewRecords.recordReview")(funct
     findings,
     stage,
     ...binding,
+    ...(input.hostedChecksDigest === undefined ? {} : { hostedChecksDigest: input.hostedChecksDigest }),
     ...(round?.status === "ok" ? { hostRound: round.hostRound } : {}),
   }
   const key = [input.sessionID, input.validationRecordID]
@@ -430,7 +435,7 @@ export const findReview = Effect.fn("MaestroReviewRecords.findReview")(function*
     .orderBy(desc(EventV2.EventTable.seq))
     .all()
     .pipe(Effect.orDie)
-  return rows
+  const review = rows
     .flatMap((row) => {
       const review = decodeReview(row)
       return review ? [review] : []
@@ -441,6 +446,9 @@ export const findReview = Effect.fn("MaestroReviewRecords.findReview")(function*
         (cardHash === undefined || review.workCardHash === cardHash) &&
         (("stage" in review ? review.stage : undefined) ?? "plan") === "plan",
     )
+  if (review && (yield* Effect.promise(() => ReviewRepoCI.current(
+    review.artifact, "hostedChecksDigest" in review ? review.hostedChecksDigest : undefined,
+  )))) return review
 })
 
 const requireArtifact = Effect.fn("MaestroReviewRecords.requireArtifact")(function* (

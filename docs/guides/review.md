@@ -80,7 +80,7 @@ base64-encoded Ed25519 SPKI public key. Keep the signing key on the trusted CI c
 Before signing, verify the repository and workflow, exact checkout tree, job, run attempt, command or test selection,
 and the completed result in Actions. Use a JSON envelope named `<reviewed-head>.json` with `receipt` and
 `signature`, both in base64. Sign the exact UTF-8 receipt bytes. Use receipt version 1 and include
-`repository`, `worktree`, `base`, `head`, `tree`, and `checks`. Each check includes its base-declared
+`platform` set to `linux`, `repository`, `worktree`, `base`, `head`, `tree`, and `checks`. Each check includes its base-declared
 `id`, actual `invocation`, `workflow`, `status` (`pass` or `fail`), Actions checkout `snapshot`,
 `run`, `job`, and `attempt`. Publish the envelope atomically.
 

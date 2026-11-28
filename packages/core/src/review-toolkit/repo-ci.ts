@@ -13,6 +13,7 @@ const Positive = Schema.Int.check(Schema.isGreaterThan(0))
 const SingleLine = Schema.String.check(Schema.isPattern(/^[^\r\n\0]{1,400}$/))
 const Receipt = Schema.Struct({
   version: Schema.Literal(1),
+  platform: Schema.Literal("linux"),
   repository: Schema.String.check(Schema.isPattern(/^[\w.-]+\/[\w.-]+$/)),
   worktree: Schema.String,
   base: GitOID,
@@ -33,7 +34,7 @@ const Envelope = Schema.Struct({ receipt: Schema.String, signature: Schema.Strin
 const decode = <S extends Schema.Decoder<unknown>>(schema: S) =>
   Schema.decodeUnknownSync(Schema.fromJsonString(schema))
 
-type Input = { readonly profile?: string; readonly worktree: string; readonly base: string; readonly head?: string }
+type Input = { readonly worktree: string; readonly base: string; readonly head?: string }
 export type Captured = NonNullable<Awaited<ReturnType<typeof capture>>>
 
 type Config = { readonly worktree?: string; readonly directory?: string; readonly publicKey?: string }
@@ -46,7 +47,7 @@ export async function capture(input: Input, config: Config = {
   directory: process.env.ORCHESTRA_REVIEW_CI_DIRECTORY,
   publicKey: process.env.ORCHESTRA_REVIEW_CI_PUBLIC_KEY,
 }) {
-  if (!config.worktree || !["plan", "code", "rereview"].some((profile) => profile === input.profile)) return
+  if (!config.worktree) return
   const root = await realpath(input.worktree).catch(() => undefined)
   if (root !== config.worktree) return
   if (!config.directory || !path.isAbsolute(config.directory) || !config.publicKey ||
@@ -75,4 +76,11 @@ export async function capture(input: Input, config: Config = {
   } catch {
     return unavailable
   }
+}
+
+/** Previously recorded reviews remain usable only with the same host policy and evidence. */
+export async function current(artifact: { readonly worktree: string; readonly baseSHA: string; readonly headSHA: string }, digest?: string) {
+  const captured = await capture({ worktree: artifact.worktree, base: artifact.baseSHA, head: artifact.headSHA })
+  if (captured === undefined) return digest === undefined
+  return "digest" in captured && captured.digest === digest
 }

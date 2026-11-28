@@ -17,12 +17,12 @@ test("only a signed Actions result bound to the host's reviewed project and arti
   const config = { worktree, directory, publicKey: key.publicKey.export({ format: "der", type: "spki" }).toString("base64") }
   const base = "a".repeat(40)
   const head = "b".repeat(40)
-  const input = { worktree, profile: "plan", base, head }
+  const input = { worktree, base, head }
   const check = {
     id: "repo:bun run lint", invocation: "bun run lint", workflow: "lint.yml", status: "fail",
     snapshot: head, run: 42, job: 43, attempt: 1,
   }
-  const receipt = { version: 1, repository: "owner/repo", worktree, base, head, tree: "c".repeat(40), checks: [check] }
+  const receipt = { version: 1, platform: "linux", repository: "owner/repo", worktree, base, head, tree: "c".repeat(40), checks: [check] }
   const file = path.join(directory, `${head}.json`)
   const put = async (value: typeof receipt, payload = value) => {
     const signed = Buffer.from(JSON.stringify(value))
@@ -36,7 +36,6 @@ test("only a signed Actions result bound to the host's reviewed project and arti
   expect(await ReviewRepoCI.capture(input, config)).toMatchObject({ receipt })
   expect(await ReviewRepoCI.capture({ ...input, base: "d".repeat(40) }, config)).toHaveProperty("reason")
   expect(await ReviewRepoCI.capture({ ...input, worktree: directory }, config)).toBeUndefined()
-  expect(await ReviewRepoCI.capture({ ...input, profile: "audit" }, config)).toBeUndefined()
   await put(receipt, { ...receipt, checks: [{ ...check, status: "pass" }] })
   expect(await ReviewRepoCI.capture(input, config)).toHaveProperty("reason")
   await put({ ...receipt, checks: [check, check] })
