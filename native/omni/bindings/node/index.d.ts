@@ -152,12 +152,23 @@ export interface PtyChild<D = string | Uint8Array> extends Child<D> {
 export interface Chunk<D = string | Uint8Array> { stream: "stdout" | "stderr" | "pty"; data: D; lostBefore?: number; }
 export interface Line { stream: "stdout" | "stderr" | "pty"; text: string; lostBefore?: number; continues?: true; }
 export interface ProcessInfo { pid: number; parentPid: number | null; name: string | null; }
+export interface MemoryLimit {
+  /** Opaque identity of the supervised tree whose sample triggered the cap. */
+  treeId: string;
+  /** Sum of per-process RSS; shared pages are counted once per process. */
+  rssBytes: number;
+  limitBytes: number;
+  /** Unix milliseconds when the triggering sample was recorded. */
+  sampledAt: number;
+}
 export interface Exit {
   /** `null` only when a Unix process was ended by a signal. */
   exitCode: number | null;
   /** Unix signal name; always `null` on Windows. */
   signal: string | null;
   reason: "exit" | "signal" | "killed" | "timeout" | "aborted" | "memory_exceeded";
+  /** Present only when a complete memory sample won the termination cause. */
+  memoryLimit: MemoryLimit | null;
   /** `reason === "exit" && exitCode === 0`. */
   success: boolean;
 }

@@ -34,6 +34,19 @@ test("PTY tree identity is stable after stop", async () => {
   expect(child.treeId).toBe(id)
 }, 30_000)
 
+test("memory cap returns its committed sample for the owned tree", async () => {
+  const startedAt = Date.now()
+  await using child = spawn(process.execPath, ["-e", "setInterval(() => {}, 1000)"], { maxRssBytes: 1 })
+  const exit = await child.wait()
+  expect(exit.reason).toBe("memory_exceeded")
+  expect(exit.memoryLimit?.treeId).toBe(child.treeId)
+  expect(exit.memoryLimit?.limitBytes).toBe(1)
+  expect(exit.memoryLimit!.rssBytes).toBeGreaterThan(1)
+  expect(exit.memoryLimit!.sampledAt).toBeGreaterThanOrEqual(startedAt)
+  expect(exit.memoryLimit!.sampledAt).toBeLessThanOrEqual(Date.now())
+  expect((await child.wait()).memoryLimit).toEqual(exit.memoryLimit)
+}, 30_000)
+
 async function ready(child: Child) {
   for await (const line of child.lines()) {
     // ConPTY includes terminal initialization sequences before the marker.

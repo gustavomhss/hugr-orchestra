@@ -11,8 +11,8 @@ use napi::{Env, ValueType};
 use napi_derive::napi;
 
 use hugr_omni::{
-    CancellationToken, Chunk, Command, Data, DroppedBytes, Exit, Line, ProcessInfo, PtySize, Reason, RunOutput, Stdin,
-    Stream, binding,
+    CancellationToken, Chunk, Command, Data, DroppedBytes, Exit, Line, MemoryLimit, ProcessInfo, PtySize, Reason,
+    RunOutput, Stdin, Stream, binding,
 };
 
 use crate::error;
@@ -215,6 +215,7 @@ pub struct ExitJs {
     pub signal: Option<String>,
     pub reason: &'static str,
     pub success: bool,
+    pub memory_limit: Option<MemoryLimitJs>,
 }
 
 /// `RunResult`: an `Exit` with the complete output (contract §6).
@@ -224,8 +225,31 @@ pub struct RunResultJs {
     pub signal: Option<String>,
     pub reason: &'static str,
     pub success: bool,
+    pub memory_limit: Option<MemoryLimitJs>,
     pub stdout: Either<String, Uint8Array>,
     pub stderr: Either<String, Uint8Array>,
+}
+
+/// The committed memory-cap sample, restricted to JS-safe integer values.
+#[napi(object, object_from_js = false)]
+pub struct MemoryLimitJs {
+    pub tree_id: String,
+    pub rss_bytes: f64,
+    pub limit_bytes: f64,
+    pub sampled_at: f64,
+}
+
+fn memory_limit(sample: MemoryLimit) -> Option<MemoryLimitJs> {
+    const MAX_SAFE: u64 = (1 << 53) - 1;
+    if sample.rss_bytes > MAX_SAFE || sample.limit_bytes > MAX_SAFE || sample.sampled_at > MAX_SAFE {
+        return None;
+    }
+    Some(MemoryLimitJs {
+        tree_id: sample.tree_id,
+        rss_bytes: sample.rss_bytes as f64,
+        limit_bytes: sample.limit_bytes as f64,
+        sampled_at: sample.sampled_at as f64,
+    })
 }
 
 /// `ProcessInfo` (contract §5).
@@ -283,6 +307,7 @@ pub(crate) fn exit(e: Exit) -> ExitJs {
         reason: reason(e.reason),
         exit_code: e.code,
         signal: e.signal,
+        memory_limit: e.memory_limit.and_then(memory_limit),
     }
 }
 
@@ -292,12 +317,14 @@ pub(crate) fn run_result(out: RunOutput) -> RunResultJs {
         signal,
         reason,
         success,
+        memory_limit,
     } = exit(out.exit);
     RunResultJs {
         exit_code,
         signal,
         reason,
         success,
+        memory_limit,
         stdout: data(out.stdout),
         stderr: data(out.stderr),
     }
