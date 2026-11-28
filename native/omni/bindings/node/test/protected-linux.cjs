@@ -1,10 +1,12 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const native = require(process.argv[2]);
+const native = require("../index.js");
+native.configure({ addon: process.argv[2] });
 
 (async () => {
   assert.equal(typeof native.quarantineProtectedDisposeBatch, "function");
+  assert.equal(native.quarantineProtectedDisposeBatchAvailable(), true);
   const root = fs.mkdtempSync("/var/lib/omni-node-dispose-");
   try {
     for (const dir of ["worktrees", "worktrees/one", "worktrees/one/.turbo", "quarantine"]) {
