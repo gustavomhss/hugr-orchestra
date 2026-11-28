@@ -271,7 +271,7 @@ pub(crate) fn spawn_pipe(req: &Request, opts: &Options) -> Result<PipeChild, Err
         child.inner.pumps.hold(); // before anyone can claim the output
     }
     deadline::arm(rt.handle(), &child.inner, req.timeout, opts.cancel.clone());
-    memory::arm(rt.handle(), &child.inner, req.max_rss_bytes);
+    memory::arm(rt.handle(), &child.inner, child.pid, req.max_rss_bytes);
     Ok(PipeChild { child })
 }
 
@@ -287,6 +287,6 @@ pub(crate) fn spawn_pty(req: &Request, opts: &Options) -> Result<PtyChild, Error
     let child = Child::start(rt.handle(), spawned, opts.text, spec.grace)?;
     child.inner.life.go()?;
     deadline::arm(rt.handle(), &child.inner, req.timeout, opts.cancel.clone());
-    memory::arm(rt.handle(), &child.inner, req.max_rss_bytes);
+    memory::arm(rt.handle(), &child.inner, child.pid, req.max_rss_bytes);
     Ok(PtyChild { child })
 }

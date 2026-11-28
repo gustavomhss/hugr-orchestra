@@ -91,6 +91,7 @@ fn run(steps: Vec<Step>, out: &mut Out) -> Result<(), String> {
             Step::Alloc(mib) => alloc(mib),
             Step::AllocChild(mib) => descend::alloc(mib, log_ref)?,
             Step::Escape => descend::escape(out, log_ref)?,
+            Step::EscapeAlloc(mib, ms) => descend::escape_alloc(out, mib, ms, log_ref)?,
             Step::Escaped => {
                 sys::setsid();
                 if cfg!(unix) {
@@ -98,6 +99,12 @@ fn run(steps: Vec<Step>, out: &mut Out) -> Result<(), String> {
                 }
                 // Bounded, so a correct run never leaks it for long: it is out of the tree by design.
                 std::thread::sleep(descend::ESCAPEE_LIFETIME);
+            }
+            Step::EscapedAlloc(mib, ms) => {
+                sys::setsid();
+                alloc(mib);
+                out.write(Stream::Stdout, b"READY\n");
+                std::thread::sleep(Duration::from_millis(ms));
             }
             Step::Pidlog(path) => {
                 pidlog(&path)?;
