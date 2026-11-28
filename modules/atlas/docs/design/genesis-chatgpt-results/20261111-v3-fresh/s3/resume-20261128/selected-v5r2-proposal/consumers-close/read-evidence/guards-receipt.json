@@ -1,0 +1,16 @@
+{
+  "schema": "genesis-s3-guards/v1",
+  "candidate_revision": "a9bb0b4b50e514f76a14228cb34b3e31deb10e03",
+  "base_ref": "origin/dev",
+  "base_sha": "d332b9e2ed6d2716752a785fbe0f59510fc88242",
+  "argv": [
+    "bun",
+    "run",
+    "check:guards",
+    "--base",
+    "origin/dev"
+  ],
+  "exit_code": 0,
+  "log_sha256": "6b4625d348b2ead7011c373c91fc06b87b1d4790269438be7ed250ca71f22bc6",
+  "log_bytes": 8839
+}

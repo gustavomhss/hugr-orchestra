@@ -1,0 +1,16 @@
+{
+  "case": "S3-C2",
+  "original": {
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/answers/C2.json",
+    "sha256": "42000ac6b4d60321c4816571656fe008ac9afcf5e67c5541e3704bb6b61b4ffb",
+    "host_message": "amsg_01a22429-0eb9-7972-bef2-5fa7d452c360",
+    "recorded_at": "2026-11-28T21:57:10.834Z"
+  },
+  "addition": {
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/answers/C2-addendum.json",
+    "sha256": "7870f149a0f90b9520ced629208aa2da09459e1a41309d73eb5f793a5f08dbe1",
+    "host_message": "amsg_01a2242d-f50a-7a32-a94e-53ce0c564ff2",
+    "recorded_at": "2026-11-28T22:02:01.798Z"
+  },
+  "method": "The literal original and additive response are retained and jointly assessed under their exact component digests."
+}

@@ -1,0 +1,6 @@
+{
+  "scope": "orchestra.s3.agents",
+  "key": "s3-l1-maestro",
+  "section": "6. Limites e conflitos que o próximo nível deve preservar",
+  "maxBytes": 2636
+}

@@ -1,0 +1,23 @@
+{
+  "request_id": "c5-read-1",
+  "consumer_id": "/root/s3_consumer_c5",
+  "request_ref": {
+    "commit": "8945247c98f05a761f6e8ec97a35aeb1310f6e17",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-requests/C5.json",
+    "git_blob_sha": "f61e9aa84800218af98dce81b8f0731ccb039771",
+    "byte_length": 1439,
+    "sha256": "f7cd032f2b6d1c07e03ef469e8edf5a327fc694edde19d24f80d372cb29b3e22"
+  },
+  "operation": "read",
+  "query": {
+    "scope": "orchestra.s3.agents",
+    "key": "s3-l1-integrations",
+    "section": "8. Dock: duas superfícies e um receptor desktop",
+    "maxBytes": 2971
+  },
+  "candidate_id": "cd55351ed3b9d5cbe1648d0c07570a0bbb24d00e5c5f5af11801f59aa8a96421",
+  "ownership_manifest": "8f21e321bd7c3b5800636eb88fce87e0e38156de83411bce8247d637517e12f3",
+  "exit_code": 0,
+  "consumer_verdict": "NOT_JUDGED",
+  "response_is_literal_cli_stdout": true
+}

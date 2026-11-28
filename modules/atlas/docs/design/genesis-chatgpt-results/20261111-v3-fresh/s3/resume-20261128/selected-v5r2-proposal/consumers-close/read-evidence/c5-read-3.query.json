@@ -1,0 +1,6 @@
+{
+  "scope": "orchestra.s3.agents",
+  "key": "s3-l4-operational",
+  "section": "5. Dock sem canal ou ação incerta",
+  "maxBytes": 1090
+}

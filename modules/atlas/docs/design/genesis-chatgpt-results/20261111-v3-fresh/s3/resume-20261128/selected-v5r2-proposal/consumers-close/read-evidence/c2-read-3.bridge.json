@@ -1,0 +1,23 @@
+{
+  "request_id": "c2-read-3",
+  "consumer_id": "/root/s3_consumer_c2",
+  "request_ref": {
+    "commit": "8945247c98f05a761f6e8ec97a35aeb1310f6e17",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-requests/C2.json",
+    "git_blob_sha": "132c8ca73aa1041355dd4f1f4b4c8cfc721e5b32",
+    "byte_length": 1279,
+    "sha256": "6045d32699b6efbb85478b2754fce78b23a44e857cff8c3af6914e59a5550383"
+  },
+  "operation": "read",
+  "query": {
+    "scope": "orchestra.s3.agents",
+    "key": "s3-l2-integrations",
+    "section": "2. Novo preset e tentativa de usar Claude Agent/Task — caso L2-C1",
+    "maxBytes": 1790
+  },
+  "candidate_id": "cd55351ed3b9d5cbe1648d0c07570a0bbb24d00e5c5f5af11801f59aa8a96421",
+  "ownership_manifest": "8f21e321bd7c3b5800636eb88fce87e0e38156de83411bce8247d637517e12f3",
+  "exit_code": 0,
+  "consumer_verdict": "NOT_JUDGED",
+  "response_is_literal_cli_stdout": true
+}

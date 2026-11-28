@@ -1,0 +1,6 @@
+{
+  "scope": "orchestra.s3.agents",
+  "key": "s3-l1-relay",
+  "section": "4. Drivers, execução e estado",
+  "maxBytes": 3551
+}

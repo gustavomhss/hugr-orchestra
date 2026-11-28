@@ -1,0 +1,1 @@
+{"case":"S3-C5","addendum":"O receptor do canal é `apps/desktop/src/main` (Electron main). `serve` só inclui a contribuição Dock se `AppDockSocket.fromEnv()` receber URL e token; sem qualquer um deles, a contribuição não é incluída e não há canal Dock por default fora do desktop. (E08)","evidence_ids":["E08"],"external_access":false}

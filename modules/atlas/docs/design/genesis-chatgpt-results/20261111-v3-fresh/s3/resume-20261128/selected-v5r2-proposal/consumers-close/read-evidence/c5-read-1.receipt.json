@@ -1,0 +1,32 @@
+{
+  "operation": "read",
+  "argv": [
+    "/home/runner/.bun/bin/bun",
+    "scripts/genesis-native.ts",
+    "read",
+    "/tmp/genesis-s3-s3-v5r2-close-20261128/source",
+    "/home/runner/work/_temp/s3-evidence/c5-read-1.query.json"
+  ],
+  "cwd": "/home/runner/work/_temp/s3-runtime/modules/atlas",
+  "started_at": "2026-11-28T21:51:56.276671+00:00",
+  "ended_at": "2026-11-28T21:52:04.993322+00:00",
+  "exit_code": 0,
+  "stdout": {
+    "path": "/home/runner/work/_temp/s3-evidence/c5-read-1.stdout.json",
+    "byte_length": 8797,
+    "sha256": "c674ac2ba4fdab6395b28ba3bfc57a4fd54c32d416df8fc5c3ba0f35fc78103d"
+  },
+  "stderr": {
+    "path": "/home/runner/work/_temp/s3-evidence/c5-read-1.stderr.txt",
+    "byte_length": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "environment_names": [
+    "CI",
+    "GITHUB_ACTIONS",
+    "HOME",
+    "LANG",
+    "PATH"
+  ],
+  "original_cli": true
+}

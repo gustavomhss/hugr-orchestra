@@ -1,0 +1,6 @@
+{
+  "scope": "orchestra.s3.agents",
+  "key": "s3-l2-relay",
+  "section": "3. Policy compilou, judges são advisory e stdout está vazio — caso L2-B2",
+  "maxBytes": 2061
+}

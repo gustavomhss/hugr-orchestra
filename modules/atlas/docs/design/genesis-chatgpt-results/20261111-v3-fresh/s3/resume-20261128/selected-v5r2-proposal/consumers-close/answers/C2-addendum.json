@@ -1,0 +1,1 @@
+{"case":"S3-C2","addendum":"Os dois checks relevantes são `PreToolUse` e `canUseTool`. Eles compartilham a decisão pelo mesmo tool-use id para evitar decisões divergentes; essa granularidade é por chamada de ferramenta, identificada pelo tool-use id.","evidence_ids":["c2-read-1","c2-read-2","c2-read-3"],"external_access":false}

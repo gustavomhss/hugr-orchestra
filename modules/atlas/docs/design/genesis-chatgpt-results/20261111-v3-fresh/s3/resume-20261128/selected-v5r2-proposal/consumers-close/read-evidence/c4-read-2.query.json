@@ -1,0 +1,6 @@
+{
+  "scope": "orchestra.s3.agents",
+  "key": "s3-l2-relay",
+  "section": "4. Drivers não são intercambiáveis",
+  "maxBytes": 959
+}

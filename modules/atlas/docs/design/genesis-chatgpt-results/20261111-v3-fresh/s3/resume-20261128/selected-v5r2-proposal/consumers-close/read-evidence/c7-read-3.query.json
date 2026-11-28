@@ -1,0 +1,6 @@
+{
+  "scope": "orchestra.s3.agents",
+  "key": "s3-l4-ownership",
+  "section": "6. Atlas Memory e conflito documental",
+  "maxBytes": 511
+}

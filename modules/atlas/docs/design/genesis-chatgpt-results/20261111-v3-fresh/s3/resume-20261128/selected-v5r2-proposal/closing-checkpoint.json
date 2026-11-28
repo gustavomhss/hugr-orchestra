@@ -1,0 +1,90 @@
+{
+  "schema": "s3-closure-checkpoint/v1",
+  "recorded_at": "2026-11-28T22:05:53.105252+00:00",
+  "status": "INCOMPLETE_BLOCKED",
+  "execution": "s3-v5r2-close-20261128",
+  "scope": "orchestra.s3.agents",
+  "source": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+  "protocol": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+  "runtime": "9b0188b2be5ea69638dff8a44e3e931b4d6d8b10",
+  "branch": "genesis-s3-resume",
+  "package": {
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/native-package.v5r2-reviewed.json",
+    "sha256": "01ee6bb04eb80f6a00197cf104f68d04255ba93cb8bb97c5a8dabfd401ee86b5"
+  },
+  "candidate_id": "cd55351ed3b9d5cbe1648d0c07570a0bbb24d00e5c5f5af11801f59aa8a96421",
+  "manifest_cas_id": "8f21e321bd7c3b5800636eb88fce87e0e38156de83411bce8247d637517e12f3",
+  "semantic_lineage": {
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/closing-lineage.json",
+    "sha256": "749d25ba13d27eeb7d84403eb4aa813a3cb9fcd09001b2ca86c9db3a9868e406"
+  },
+  "runtime_approval": {
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/binding-close/approval.json",
+    "sha256": "b2b49a7ab7d0a134df34354f240d6e010cc7a31862e3bc2092d2699b3a04e4b0"
+  },
+  "isolated_publication": {
+    "status": "PROVEN",
+    "artifacts": 11,
+    "manifest_bytes": {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/publication-close/published-ownership-manifest.json",
+      "sha256": "5ce59b04bb5fa1a14eb3d8a9a450e080e3a30e72434f388c987d315aab87d28c"
+    }
+  },
+  "consumers": {
+    "status": "SEVEN_PAIRED_PASS",
+    "cases": 7,
+    "required_case_evidence": {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/consumer-verdicts.json",
+      "sha256": "c2e34406095a3a81c1223b5981af40cf1752492c95038efb474a0c6431144fef"
+    }
+  },
+  "maintenance": {
+    "original_M0_M3": "BLOCKED_INPUTS_NOT_RECOVERED",
+    "alternate_bounded_probe": "PASS",
+    "proof": {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/maintenance-close/maintenance-impact.stdout.json",
+      "sha256": "7014a9b466367b74acbe0f0429ab99577775967bca13c00b37a98c0ebe937b2f"
+    },
+    "affected_count": 7,
+    "independent_count": 4,
+    "required_to_continue": "Recover exact M0–M3 instructions, baseline/target files, executable recipes and frozen expected sets from the original execution export. Build on the retained candidate, manifest and passed consumption evidence. Execute only the remaining attributable rebuild and recovery cases, then obtain final domain judgments."
+  },
+  "historical_custody": {
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/custody-report.md",
+    "sha256": "dab546319238f4c5b50d2f29b09f0247a6ebdb2d23995001adb7c7313f5e2038"
+  },
+  "acceptance_matrix": {
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/closing-criteria.json",
+    "sha256": "38a6d5e268b57f07a8fcceb9334eb1656ef7762200a855f89dd1f02c56161e32"
+  },
+  "github_actions": [
+    {
+      "run_id": 46191678416,
+      "artifact_id": 15282505537,
+      "operation": "prepare",
+      "status": "SUCCESS"
+    },
+    {
+      "run_id": 46192474652,
+      "artifact_id": 15282537025,
+      "operation": "publish",
+      "status": "SUCCESS"
+    },
+    {
+      "run_id": 46192887429,
+      "artifact_id": 15282212896,
+      "operation": "index",
+      "status": "SUCCESS"
+    },
+    {
+      "run_id": 46193390905,
+      "artifact_id": 15282762168,
+      "archive_sha256": "998e4d7cf209ba4c1207cd4828fdf4949934df9de01c850ab8899d5750514f76",
+      "operation": "read+impact",
+      "status": "SUCCESS",
+      "exact_runner_commit": "a9bb0b4b50e514f76a14228cb34b3e31deb10e03"
+    }
+  ],
+  "merge_performed": false,
+  "production_activation_performed": false
+}

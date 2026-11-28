@@ -1,0 +1,23 @@
+{
+  "request_id": "c4-read-3",
+  "consumer_id": "/root/s3_consumer_c4",
+  "request_ref": {
+    "commit": "8945247c98f05a761f6e8ec97a35aeb1310f6e17",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-requests/C4.json",
+    "git_blob_sha": "46a9be9ed6f3dbc5c567c0f1f01a85e81bae92d1",
+    "byte_length": 1411,
+    "sha256": "25482ad2209c2ba6cb3593087c0c36ac958b6dd9a1ad597051c1cdcf0e8aeb45"
+  },
+  "operation": "read",
+  "query": {
+    "scope": "orchestra.s3.agents",
+    "key": "s3-l1-relay",
+    "section": "4. Drivers, execução e estado",
+    "maxBytes": 3551
+  },
+  "candidate_id": "cd55351ed3b9d5cbe1648d0c07570a0bbb24d00e5c5f5af11801f59aa8a96421",
+  "ownership_manifest": "8f21e321bd7c3b5800636eb88fce87e0e38156de83411bce8247d637517e12f3",
+  "exit_code": 0,
+  "consumer_verdict": "NOT_JUDGED",
+  "response_is_literal_cli_stdout": true
+}

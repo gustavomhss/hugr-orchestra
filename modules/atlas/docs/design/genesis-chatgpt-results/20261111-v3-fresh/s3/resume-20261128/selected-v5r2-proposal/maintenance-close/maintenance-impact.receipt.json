@@ -1,0 +1,38 @@
+{
+  "argv": [
+    "/home/runner/.bun/bin/bun",
+    "/home/runner/work/_temp/s3-runtime/modules/atlas/scripts/s3-maintenance-impact.ts",
+    "/tmp/genesis-s3-s3-v5r2-close-20261128/source",
+    "/home/runner/work/_temp/s3-evidence/maintenance-impact.oracle.json"
+  ],
+  "cwd": "/home/runner/work/_temp/s3-runtime/modules/atlas",
+  "started_at": "2026-11-28T21:53:34.208553+00:00",
+  "ended_at": "2026-11-28T21:54:37.037950+00:00",
+  "exit_code": 0,
+  "stdout": {
+    "path": "/home/runner/work/_temp/s3-evidence/maintenance-impact.stdout.json",
+    "byte_length": 2311,
+    "sha256": "7014a9b466367b74acbe0f0429ab99577775967bca13c00b37a98c0ebe937b2f"
+  },
+  "stderr": {
+    "path": "/home/runner/work/_temp/s3-evidence/maintenance-impact.stderr.txt",
+    "byte_length": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "driver_ref": {
+    "commit": "8945247c98f05a761f6e8ec97a35aeb1310f6e17",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/resume-20261128/s3-runtime/maintenance-impact.ts",
+    "git_blob_sha": "d8114cc26b1f823dfb678b134a33064dd1b50b82",
+    "byte_length": 3662,
+    "sha256": "419ec7edb0cbf77a20ef1ca1e101bf1b5ddfa165042e25777386eedbfc5013fd"
+  },
+  "oracle_ref": {
+    "commit": "8945247c98f05a761f6e8ec97a35aeb1310f6e17",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/maintenance-close/impact-oracle.json",
+    "git_blob_sha": "8863c7b38e71a9ad165a58698584afa7e78a53ad",
+    "byte_length": 1616,
+    "sha256": "dfbfbbee9b700e537609210ebd50e7a6d37b389f6c9a2b6983081d895c2b135c"
+  },
+  "candidate_id": "cd55351ed3b9d5cbe1648d0c07570a0bbb24d00e5c5f5af11801f59aa8a96421",
+  "ownership_manifest": "8f21e321bd7c3b5800636eb88fce87e0e38156de83411bce8247d637517e12f3"
+}

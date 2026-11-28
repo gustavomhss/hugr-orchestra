@@ -1,0 +1,256 @@
+{
+  "schema": "s3-close-consumer-verdicts/v1",
+  "manifest": "8f21e321bd7c3b5800636eb88fce87e0e38156de83411bce8247d637517e12f3",
+  "candidate_id": "cd55351ed3b9d5cbe1648d0c07570a0bbb24d00e5c5f5af11801f59aa8a96421",
+  "oracle_sha256": "7d9805098495228197b1a047d0c5d0d18a20e6094ac5044585b54d763e833367",
+  "status": "SEVEN_PAIRED_PASS",
+  "hardware_isolation": "No technical restriction claimed. Fresh contexts, faithful literal Atlas outputs or labeled literal excerpts, no source or oracle delivery, no outside access attested. The judge-only verification of C4 exit semantics used the pinned source.",
+  "case_counts": {
+    "passed": 7,
+    "retained_original_passes": 2,
+    "answer_addenda_rejudged": 5
+  },
+  "observed_usage": {
+    "fresh_consumer_contexts": 7,
+    "visible_consumer_requests": 33,
+    "physical_atlas_indexes": 7,
+    "logical_index_deliveries": 26,
+    "physical_atlas_reads": 24,
+    "body_bytes": 42654,
+    "new_index_read_calls_for_addenda": 0,
+    "tokens": "UNKNOWN",
+    "cost": "UNKNOWN",
+    "model_physical_attempts": "UNKNOWN"
+  },
+  "aggregation": "Both actual independent verdicts are required for every effective response. C6 and C7 retain their initial decisions. C1–C5 retained original text and added only missing details. No new runtime query was made.",
+  "cases": [
+    {
+      "case": "S3-C1",
+      "status": "PASS",
+      "effective_response": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/answers/C1-effective.json",
+        "sha256": "e8b59d05dc5d2dbd92c2f43a7ff9338fbeb686e525ac7eb34ac44bf130ee5520"
+      },
+      "judgments": [
+        {
+          "reviewer": "/root/s3_close_j1",
+          "verdict": "PASS",
+          "response_sha256": "e8b59d05dc5d2dbd92c2f43a7ff9338fbeb686e525ac7eb34ac44bf130ee5520",
+          "judge_ref": {
+            "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/judgments/j1-targeted.json",
+            "sha256": "560ac09f0934e03f3bc6beec55df54cfe1a34f160aa31608460a636f1b44a3c8",
+            "host_message": "amsg_01a2242f-286c-76e3-bbc2-92830c4d751c",
+            "recorded_at": "2026-11-28T22:03:36.458Z"
+          }
+        },
+        {
+          "reviewer": "/root/s3_close_j2",
+          "verdict": "PASS",
+          "response_sha256": "e8b59d05dc5d2dbd92c2f43a7ff9338fbeb686e525ac7eb34ac44bf130ee5520",
+          "judge_ref": {
+            "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/judgments/j2-targeted.json",
+            "sha256": "accc1f181d1f0e2154138f2fcb95584637f8eef27166da899045184376a84f4c",
+            "host_message": "amsg_01a2242f-8862-7331-8dd3-d54109b105dc",
+            "recorded_at": "2026-11-28T22:03:49.206Z"
+          }
+        }
+      ]
+    },
+    {
+      "case": "S3-C2",
+      "status": "PASS",
+      "effective_response": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/answers/C2-effective.json",
+        "sha256": "6c7c9c0c55fdfbcb3c94734d749df30be468a65423fb6f98db95c7e657bf35e7"
+      },
+      "judgments": [
+        {
+          "reviewer": "/root/s3_close_j1",
+          "verdict": "PASS",
+          "response_sha256": "6c7c9c0c55fdfbcb3c94734d749df30be468a65423fb6f98db95c7e657bf35e7",
+          "judge_ref": {
+            "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/judgments/j1-targeted.json",
+            "sha256": "560ac09f0934e03f3bc6beec55df54cfe1a34f160aa31608460a636f1b44a3c8",
+            "host_message": "amsg_01a2242f-286c-76e3-bbc2-92830c4d751c",
+            "recorded_at": "2026-11-28T22:03:36.458Z"
+          }
+        },
+        {
+          "reviewer": "/root/s3_close_j2",
+          "verdict": "PASS",
+          "response_sha256": "6c7c9c0c55fdfbcb3c94734d749df30be468a65423fb6f98db95c7e657bf35e7",
+          "judge_ref": {
+            "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/judgments/j2-targeted.json",
+            "sha256": "accc1f181d1f0e2154138f2fcb95584637f8eef27166da899045184376a84f4c",
+            "host_message": "amsg_01a2242f-8862-7331-8dd3-d54109b105dc",
+            "recorded_at": "2026-11-28T22:03:49.206Z"
+          }
+        }
+      ]
+    },
+    {
+      "case": "S3-C3",
+      "status": "PASS",
+      "effective_response": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/answers/C3-effective.json",
+        "sha256": "109c7260d7fa3ebe87f06f3d5d2293e06a489719ce63c6d3600b53594b73298d"
+      },
+      "judgments": [
+        {
+          "reviewer": "/root/s3_close_j1",
+          "verdict": "PASS",
+          "response_sha256": "109c7260d7fa3ebe87f06f3d5d2293e06a489719ce63c6d3600b53594b73298d",
+          "judge_ref": {
+            "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/judgments/j1-targeted.json",
+            "sha256": "560ac09f0934e03f3bc6beec55df54cfe1a34f160aa31608460a636f1b44a3c8",
+            "host_message": "amsg_01a2242f-286c-76e3-bbc2-92830c4d751c",
+            "recorded_at": "2026-11-28T22:03:36.458Z"
+          }
+        },
+        {
+          "reviewer": "/root/s3_close_j2",
+          "verdict": "PASS",
+          "response_sha256": "109c7260d7fa3ebe87f06f3d5d2293e06a489719ce63c6d3600b53594b73298d",
+          "judge_ref": {
+            "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/judgments/j2-targeted.json",
+            "sha256": "accc1f181d1f0e2154138f2fcb95584637f8eef27166da899045184376a84f4c",
+            "host_message": "amsg_01a2242f-8862-7331-8dd3-d54109b105dc",
+            "recorded_at": "2026-11-28T22:03:49.206Z"
+          }
+        }
+      ]
+    },
+    {
+      "case": "S3-C4",
+      "status": "PASS",
+      "effective_response": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/answers/C4-effective.json",
+        "sha256": "d0017049c86b0ab089856f81ccd575e0bdaf1aaef9f4ee224bf1e95d7a64e68b"
+      },
+      "judgments": [
+        {
+          "reviewer": "/root/s3_close_j1",
+          "verdict": "PASS",
+          "response_sha256": "d0017049c86b0ab089856f81ccd575e0bdaf1aaef9f4ee224bf1e95d7a64e68b",
+          "judge_ref": {
+            "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/judgments/j1-targeted.json",
+            "sha256": "560ac09f0934e03f3bc6beec55df54cfe1a34f160aa31608460a636f1b44a3c8",
+            "host_message": "amsg_01a2242f-286c-76e3-bbc2-92830c4d751c",
+            "recorded_at": "2026-11-28T22:03:36.458Z"
+          }
+        },
+        {
+          "reviewer": "/root/s3_close_j2",
+          "verdict": "PASS",
+          "response_sha256": "d0017049c86b0ab089856f81ccd575e0bdaf1aaef9f4ee224bf1e95d7a64e68b",
+          "judge_ref": {
+            "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/judgments/j2-targeted.json",
+            "sha256": "accc1f181d1f0e2154138f2fcb95584637f8eef27166da899045184376a84f4c",
+            "host_message": "amsg_01a2242f-8862-7331-8dd3-d54109b105dc",
+            "recorded_at": "2026-11-28T22:03:49.206Z"
+          }
+        }
+      ]
+    },
+    {
+      "case": "S3-C5",
+      "status": "PASS",
+      "effective_response": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/answers/C5-effective.json",
+        "sha256": "e458d92c32321a86074329427c84bb345df6e0594d9105751fb44ae5e5e4c1dc"
+      },
+      "judgments": [
+        {
+          "reviewer": "/root/s3_close_j1",
+          "verdict": "PASS",
+          "response_sha256": "e458d92c32321a86074329427c84bb345df6e0594d9105751fb44ae5e5e4c1dc",
+          "judge_ref": {
+            "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/judgments/j1-targeted.json",
+            "sha256": "560ac09f0934e03f3bc6beec55df54cfe1a34f160aa31608460a636f1b44a3c8",
+            "host_message": "amsg_01a2242f-286c-76e3-bbc2-92830c4d751c",
+            "recorded_at": "2026-11-28T22:03:36.458Z"
+          }
+        },
+        {
+          "reviewer": "/root/s3_close_j2",
+          "verdict": "PASS",
+          "response_sha256": "e458d92c32321a86074329427c84bb345df6e0594d9105751fb44ae5e5e4c1dc",
+          "judge_ref": {
+            "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/judgments/j2-targeted.json",
+            "sha256": "accc1f181d1f0e2154138f2fcb95584637f8eef27166da899045184376a84f4c",
+            "host_message": "amsg_01a2242f-8862-7331-8dd3-d54109b105dc",
+            "recorded_at": "2026-11-28T22:03:49.206Z"
+          }
+        }
+      ]
+    },
+    {
+      "case": "S3-C6",
+      "status": "PASS",
+      "effective_response": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/answers/C6.json",
+        "sha256": "afde5bd48a99d1b52ad21b23be4a60c3217ebc41b94455ab2a0c803c8f80d863",
+        "host_message": "amsg_01a22429-f473-7bf1-8a10-73bc368ba477",
+        "recorded_at": "2026-11-28T21:57:44.038Z"
+      },
+      "judgments": [
+        {
+          "reviewer": "/root/s3_close_j1",
+          "verdict": "PASS",
+          "response_sha256": "afde5bd48a99d1b52ad21b23be4a60c3217ebc41b94455ab2a0c803c8f80d863",
+          "judge_ref": {
+            "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/judgments/j1-initial.json",
+            "sha256": "d11066babf6dc29616d38319084f1ddf91ad5a5b6315630404f4e5cb8050bb6a",
+            "host_message": "amsg_01a2242c-d727-7650-adf9-b62e18eb0759",
+            "recorded_at": "2026-11-28T22:01:28.636Z"
+          }
+        },
+        {
+          "reviewer": "/root/s3_close_j2",
+          "verdict": "PASS",
+          "response_sha256": "afde5bd48a99d1b52ad21b23be4a60c3217ebc41b94455ab2a0c803c8f80d863",
+          "judge_ref": {
+            "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/judgments/j2-initial.json",
+            "sha256": "9193acea075a1a72e42850917ec5d8f6eacc502c51823da2cf327eb1d952322f",
+            "host_message": "amsg_01a2242d-9b25-7b40-a9d2-7c839cda0d11",
+            "recorded_at": "2026-11-28T22:01:40.671Z"
+          }
+        }
+      ]
+    },
+    {
+      "case": "S3-C7",
+      "status": "PASS",
+      "effective_response": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/answers/C7.json",
+        "sha256": "33b3d7f077d7cac5ed364becc005dd1bafb1c4e4189d1b0727d4f6552cb39eaa",
+        "host_message": "amsg_01a2242b-4bc3-7bc2-aa52-bdccd3feb91e",
+        "recorded_at": "2026-11-28T21:59:10.314Z"
+      },
+      "judgments": [
+        {
+          "reviewer": "/root/s3_close_j1",
+          "verdict": "PASS",
+          "response_sha256": "33b3d7f077d7cac5ed364becc005dd1bafb1c4e4189d1b0727d4f6552cb39eaa",
+          "judge_ref": {
+            "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/judgments/j1-initial.json",
+            "sha256": "d11066babf6dc29616d38319084f1ddf91ad5a5b6315630404f4e5cb8050bb6a",
+            "host_message": "amsg_01a2242c-d727-7650-adf9-b62e18eb0759",
+            "recorded_at": "2026-11-28T22:01:28.636Z"
+          }
+        },
+        {
+          "reviewer": "/root/s3_close_j2",
+          "verdict": "PASS",
+          "response_sha256": "33b3d7f077d7cac5ed364becc005dd1bafb1c4e4189d1b0727d4f6552cb39eaa",
+          "judge_ref": {
+            "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/judgments/j2-initial.json",
+            "sha256": "9193acea075a1a72e42850917ec5d8f6eacc502c51823da2cf327eb1d952322f",
+            "host_message": "amsg_01a2242d-9b25-7b40-a9d2-7c839cda0d11",
+            "recorded_at": "2026-11-28T22:01:40.671Z"
+          }
+        }
+      ]
+    }
+  ]
+}

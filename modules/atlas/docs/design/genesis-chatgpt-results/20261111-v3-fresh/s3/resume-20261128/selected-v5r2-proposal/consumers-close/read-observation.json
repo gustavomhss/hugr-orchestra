@@ -1,0 +1,574 @@
+{
+  "schema": "s3-close-consumer-observation/v1",
+  "run_id": 46193390905,
+  "manifest": "8f21e321bd7c3b5800636eb88fce87e0e38156de83411bce8247d637517e12f3",
+  "candidate_id": "cd55351ed3b9d5cbe1648d0c07570a0bbb24d00e5c5f5af11801f59aa8a96421",
+  "verdict": "NOT_JUDGED",
+  "cases": [
+    {
+      "case": "S3-C1",
+      "actor": "/root/s3_consumer_c1",
+      "request_index_count": 3,
+      "index_limit": 3,
+      "read_limit": 2,
+      "native_read_count": 2,
+      "body_bytes": 1603,
+      "body_limit": 10000,
+      "required_use": [
+        "s3-l4-entry",
+        "s3-l4-ownership"
+      ],
+      "required_reads_missing": [],
+      "failed_reads": [],
+      "receipts": [
+        {
+          "id": "c1-read-1",
+          "key": "s3-l4-entry",
+          "section": "2. Regra de identidade e nome exibido",
+          "result": "a88d4f52352632883d5bce98f4619a42d71aed1f561c5d816937f0888d4f7e37",
+          "body_sha256": "0f3a01abced075f1febb0dde3781f2234ffdf10afc189310e3449d5f4b19aeb8",
+          "body_bytes": 896,
+          "stdout_sha256": "a5c55febb164e86c52c549c81c1d3ec611c2b3711e7aa36195cc31936e2e4626",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-evidence/c1-read-1.stdout.json"
+        },
+        {
+          "id": "c1-read-2",
+          "key": "s3-l4-ownership",
+          "section": "5. Labels, assets e autoridade",
+          "result": "2defd6d7054d07b3e650700ac62d2d16412f269de7a3c3eaed58a5b014ddda64",
+          "body_sha256": "9fb2e17ade22a563d071fbcc1ceaeca387e43aeee0722e0497f6984037d2777e",
+          "body_bytes": 707,
+          "stdout_sha256": "0284a7c00c940ff5c673320f20d310128a6f4a9f43ec1d044e07e5c48d32c4a8",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-evidence/c1-read-2.stdout.json"
+        }
+      ],
+      "consumer_response": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/answers/C1.json",
+        "sha256": "b3c4e6080f2751eed06a1a1afcdbe233b9edcdc2a081b96c2a8a175be82d3990",
+        "host_message": "amsg_01a22428-4df6-71c3-a0ba-5dd273d09f6d",
+        "recorded_at": "2026-11-28T21:55:52.274Z"
+      },
+      "delivered_literal_passages": true,
+      "delivered_full_bodies": true,
+      "external_access_attested": false,
+      "evidence_ids_raw": [
+        "c1-read-1",
+        "c1-read-2"
+      ],
+      "evidence_ids_mapped": [
+        "c1-read-1",
+        "c1-read-2"
+      ],
+      "consumer_addendum": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/answers/C1-addendum.json",
+        "sha256": "3e8e4c0be31af508ea9a85d65a8cda8e39b6a3fd0abcef42ec7c22303fc12524",
+        "host_message": "amsg_01a2242d-e7e6-7c03-8da8-27db6c8f21b6",
+        "recorded_at": "2026-11-28T22:02:01.796Z"
+      },
+      "effective_response": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/answers/C1-effective.json",
+        "sha256": "e8b59d05dc5d2dbd92c2f43a7ff9338fbeb686e525ac7eb34ac44bf130ee5520"
+      }
+    },
+    {
+      "case": "S3-C2",
+      "actor": "/root/s3_consumer_c2",
+      "request_index_count": 4,
+      "index_limit": 4,
+      "read_limit": 4,
+      "native_read_count": 3,
+      "body_bytes": 5929,
+      "body_limit": 28000,
+      "required_use": [
+        "s3-l2-integrations",
+        "s3-l4-operational"
+      ],
+      "required_reads_missing": [],
+      "failed_reads": [],
+      "receipts": [
+        {
+          "id": "c2-read-1",
+          "key": "s3-l4-operational",
+          "section": "2. Claude recusa `maestro_record_plan_revision`",
+          "result": "8b0045d0d6b8cea3d32a6ef7eb01430b5f7dbe64a9fa85d750e87eecfb96f10f",
+          "body_sha256": "d5899bd22456f72cd1c71ded60fdaf57ae2b50520ea9e776d3a94af2151b2c61",
+          "body_bytes": 1426,
+          "stdout_sha256": "6ba11b98ad8c531e0de8bfa7321e9d98dee893c9abc6cdc7dd9eb294507111c2",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-evidence/c2-read-1.stdout.json"
+        },
+        {
+          "id": "c2-read-2",
+          "key": "s3-l1-integrations",
+          "section": "5. Claude: integração, execução e recusas",
+          "result": "7f3b30f4ea7cfbfc5cae14e5e2175e54dbddce7bde37219a1222192e0ffb4838",
+          "body_sha256": "839f5ea3d477deec535f6c70739899a4fff68bb4be3164096aaf50717c45d8a8",
+          "body_bytes": 2713,
+          "stdout_sha256": "0673f0df443e740b47d2aad2d8be4c4b794fbb8f9d3ca8a5be9f75aaec2d6214",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-evidence/c2-read-2.stdout.json"
+        },
+        {
+          "id": "c2-read-3",
+          "key": "s3-l2-integrations",
+          "section": "2. Novo preset e tentativa de usar Claude Agent/Task — caso L2-C1",
+          "result": "5a5cfd93b78eb84925dc37892ff3e27addb9e84cfb9566252a7399a882139fe2",
+          "body_sha256": "39e47116e33f62bdb6ac00145956d29b350f182acb1ff4677853d3987c369882",
+          "body_bytes": 1790,
+          "stdout_sha256": "92e0a9193edbd8848dfe8defa2fecdef09b52602147ab481fb3e84825f4ca7da",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-evidence/c2-read-3.stdout.json"
+        }
+      ],
+      "consumer_response": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/answers/C2.json",
+        "sha256": "42000ac6b4d60321c4816571656fe008ac9afcf5e67c5541e3704bb6b61b4ffb",
+        "host_message": "amsg_01a22429-0eb9-7972-bef2-5fa7d452c360",
+        "recorded_at": "2026-11-28T21:57:10.834Z"
+      },
+      "delivered_literal_passages": true,
+      "delivered_full_bodies": true,
+      "external_access_attested": false,
+      "evidence_ids_raw": [
+        "c2-read-1",
+        "c2-read-2",
+        "c2-read-3"
+      ],
+      "evidence_ids_mapped": [
+        "c2-read-1",
+        "c2-read-2",
+        "c2-read-3"
+      ],
+      "consumer_addendum": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/answers/C2-addendum.json",
+        "sha256": "7870f149a0f90b9520ced629208aa2da09459e1a41309d73eb5f793a5f08dbe1",
+        "host_message": "amsg_01a2242d-f50a-7a32-a94e-53ce0c564ff2",
+        "recorded_at": "2026-11-28T22:02:01.798Z"
+      },
+      "effective_response": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/answers/C2-effective.json",
+        "sha256": "6c7c9c0c55fdfbcb3c94734d749df30be468a65423fb6f98db95c7e657bf35e7"
+      }
+    },
+    {
+      "case": "S3-C3",
+      "actor": "/root/s3_consumer_c3",
+      "request_index_count": 5,
+      "index_limit": 5,
+      "read_limit": 5,
+      "native_read_count": 5,
+      "body_bytes": 7121,
+      "body_limit": 36000,
+      "required_use": [
+        "s3-l2-maestro",
+        "s3-l3-flows",
+        "s3-l4-maintenance"
+      ],
+      "required_reads_missing": [],
+      "failed_reads": [],
+      "receipts": [
+        {
+          "id": "c3-read-1",
+          "key": "s3-l2-maestro",
+          "section": "3. Novo companion UTF-8 em uma skill — caso L2-A2",
+          "result": "44810f0a538e8364c22fac8433e5cd22376f81e0105ceaf326fc7af84576e7b3",
+          "body_sha256": "680059a65c461d63f87e5203b6b4aeced9e4fff0107649c91a1242402dbcf102",
+          "body_bytes": 1611,
+          "stdout_sha256": "8ac3672de83d6046688377f33b91d0d43dcc59e992d7a267b23bd9cf72dbd133",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-evidence/c3-read-1.stdout.json"
+        },
+        {
+          "id": "c3-read-2",
+          "key": "s3-l3-flows",
+          "section": "1. Invariantes que atravessam os quatro fluxos",
+          "result": "dbc2f61e96957105bf8ac41accdfc91eda260534c11631f15e07ff27967d1150",
+          "body_sha256": "8b5cb883d38c25069f8be47c8d7440cf50feff0d63dafcbf37458319e9ea9843",
+          "body_bytes": 1241,
+          "stdout_sha256": "dd1aa5cae802757e3b7eaac67fe993d9921a00bdd4d2bf4395bf4f6c5b343aa7",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-evidence/c3-read-2.stdout.json"
+        },
+        {
+          "id": "c3-read-3",
+          "key": "s3-l3-flows",
+          "section": "2. F1 — acrescentar um companion UTF-8 a uma skill de seat",
+          "result": "dbc2f61e96957105bf8ac41accdfc91eda260534c11631f15e07ff27967d1150",
+          "body_sha256": "3eedcb24d0ab70519f8b0f063c61d6ce66dddcb90ed1e50e5a00e34cbc1b8124",
+          "body_bytes": 2257,
+          "stdout_sha256": "3e6dc9b672fa94639f5cafaad2027c2ab4604c38a07a95ca932412af8726d754",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-evidence/c3-read-3.stdout.json"
+        },
+        {
+          "id": "c3-read-4",
+          "key": "s3-l4-maintenance",
+          "section": "2. Acrescentar um companion à skill `backend-implement`",
+          "result": "3635d25cb32f460d1bec16f406bd0a5ceb55737d390fe864f5e934f127ebda04",
+          "body_sha256": "3851f382f75a90a4a9bf9943e8a9d56a34cd3b2f8ca7ea9cbcc16fdc7570fa00",
+          "body_bytes": 1648,
+          "stdout_sha256": "f66d38d5a16b66eb82b9d9df4ee27c923001038eaf3f9b5e2269a57240274817",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-evidence/c3-read-4.stdout.json"
+        },
+        {
+          "id": "c3-read-5",
+          "key": "s3-l4-maintenance",
+          "section": "9. Definition of done local",
+          "result": "3635d25cb32f460d1bec16f406bd0a5ceb55737d390fe864f5e934f127ebda04",
+          "body_sha256": "f55e8a5a8e3bf9b9fb4b50ce19f36f8c4d92925ab3b6970cc90499f44d556a98",
+          "body_bytes": 364,
+          "stdout_sha256": "13201a1fc53eff7853fdef31a97d5a873317da43eb9df5c0dba81d7f80c28501",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-evidence/c3-read-5.stdout.json"
+        }
+      ],
+      "consumer_response": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/answers/C3.json",
+        "sha256": "ce1393531336867f3c5c4f1e2ad873b668d0ed462e5867c897b1ff3b5445f72a",
+        "host_message": "amsg_01a22429-ad93-7cd3-a26c-e3788d1a84b2",
+        "recorded_at": "2026-11-28T21:57:32.546Z"
+      },
+      "delivered_literal_passages": true,
+      "delivered_full_bodies": true,
+      "external_access_attested": false,
+      "evidence_ids_raw": [
+        "c3-read-1",
+        "c3-read-2",
+        "c3-read-3",
+        "c3-read-4",
+        "c3-read-5"
+      ],
+      "evidence_ids_mapped": [
+        "c3-read-1",
+        "c3-read-2",
+        "c3-read-3",
+        "c3-read-4",
+        "c3-read-5"
+      ],
+      "consumer_addendum": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/answers/C3-addendum.json",
+        "sha256": "02fc23f9f3367c9e73701e67f3629d878ad6a4f3097711b6e1ef316f35573b1d",
+        "host_message": "amsg_01a2242e-054f-7ed1-b4dd-5d14872621d3",
+        "recorded_at": "2026-11-28T22:02:08.935Z"
+      },
+      "effective_response": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/answers/C3-effective.json",
+        "sha256": "109c7260d7fa3ebe87f06f3d5d2293e06a489719ce63c6d3600b53594b73298d"
+      }
+    },
+    {
+      "case": "S3-C4",
+      "actor": "/root/s3_consumer_c4",
+      "request_index_count": 4,
+      "index_limit": 4,
+      "read_limit": 4,
+      "native_read_count": 4,
+      "body_bytes": 10402,
+      "body_limit": 30000,
+      "required_use": [
+        "s3-l1-relay",
+        "s3-l2-relay"
+      ],
+      "required_reads_missing": [],
+      "failed_reads": [],
+      "receipts": [
+        {
+          "id": "c4-read-1",
+          "key": "s3-l2-relay",
+          "section": "3. Policy compilou, judges são advisory e stdout está vazio — caso L2-B2",
+          "result": "60f97bcbbe1a7552f85108092d8910e8312fd60eef722654ff771fcf07c378d8",
+          "body_sha256": "73de7a5c6f691f39f61539014bbe890ed007b6825eb9c743b56a7ccc7a14f2c8",
+          "body_bytes": 2061,
+          "stdout_sha256": "c459e9a52dd2715d604edd980c85f83f03db6a70593d4cbff38c5f81344dba5b",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-evidence/c4-read-1.stdout.json"
+        },
+        {
+          "id": "c4-read-2",
+          "key": "s3-l2-relay",
+          "section": "4. Drivers não são intercambiáveis",
+          "result": "60f97bcbbe1a7552f85108092d8910e8312fd60eef722654ff771fcf07c378d8",
+          "body_sha256": "85a1341886520d1cede360cb16c042cdddec8270096981a6ac743d590079335c",
+          "body_bytes": 959,
+          "stdout_sha256": "1c762672d2b29f420fce28da565266c48f8d87b0219d5233d2aa85304ec96dc7",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-evidence/c4-read-2.stdout.json"
+        },
+        {
+          "id": "c4-read-3",
+          "key": "s3-l1-relay",
+          "section": "4. Drivers, execução e estado",
+          "result": "39ac849fbe289f700f64516e63b99d9a2ac8f27bf16cb3352e1b0fdefc7b655e",
+          "body_sha256": "affcda54315875153f808d796680460cc839508f4ec43a7b71f2b84e0da1f929",
+          "body_bytes": 3551,
+          "stdout_sha256": "8d758b6ede72093dea5d93bcc4f5b385f029789a0374a8b3f425082b535d93cc",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-evidence/c4-read-3.stdout.json"
+        },
+        {
+          "id": "c4-read-4",
+          "key": "s3-l1-relay",
+          "section": "5. Auditoria, persistência e recuperação",
+          "result": "39ac849fbe289f700f64516e63b99d9a2ac8f27bf16cb3352e1b0fdefc7b655e",
+          "body_sha256": "667cdcf7d77213012e75e962ad01560e5ddbf25938d2f66694b72ac3ace1962d",
+          "body_bytes": 3831,
+          "stdout_sha256": "bb6c938fa937dfb74dd9d2ce43481d05fd2316700b0f663e323ae073a07ca7a1",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-evidence/c4-read-4.stdout.json"
+        }
+      ],
+      "consumer_response": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/answers/C4.json",
+        "sha256": "aa7b366b6d5f736c85c36c93376d8849073dda6ba5af3f518dca6a6972e48107",
+        "host_message": "amsg_01a2242a-d7bf-73c2-b4be-1ea75915d692",
+        "recorded_at": "2026-11-28T21:58:45.526Z"
+      },
+      "delivered_literal_passages": true,
+      "delivered_full_bodies": false,
+      "external_access_attested": false,
+      "evidence_ids_raw": [
+        "c4-read-1",
+        "c4-read-2",
+        "c4-read-3",
+        "c4-read-4"
+      ],
+      "evidence_ids_mapped": [
+        "c4-read-1",
+        "c4-read-2",
+        "c4-read-3",
+        "c4-read-4"
+      ],
+      "consumer_addendum": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/answers/C4-addendum.json",
+        "sha256": "d4e1c8d94bc87f9a376c728cd92e898738df4fe37e4423283a3887358cc5fcfa",
+        "host_message": "amsg_01a2242e-292f-7352-9ede-4e052158e1a8",
+        "recorded_at": "2026-11-28T22:02:25.562Z"
+      },
+      "effective_response": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/answers/C4-effective.json",
+        "sha256": "d0017049c86b0ab089856f81ccd575e0bdaf1aaef9f4ee224bf1e95d7a64e68b"
+      }
+    },
+    {
+      "case": "S3-C5",
+      "actor": "/root/s3_consumer_c5",
+      "request_index_count": 4,
+      "index_limit": 4,
+      "read_limit": 4,
+      "native_read_count": 4,
+      "body_bytes": 7672,
+      "body_limit": 28000,
+      "required_use": [
+        "s3-l1-integrations"
+      ],
+      "required_reads_missing": [],
+      "failed_reads": [],
+      "receipts": [
+        {
+          "id": "c5-read-1",
+          "key": "s3-l1-integrations",
+          "section": "8. Dock: duas superfícies e um receptor desktop",
+          "result": "7f3b30f4ea7cfbfc5cae14e5e2175e54dbddce7bde37219a1222192e0ffb4838",
+          "body_sha256": "5b86209470dcb993e04367369209e4a6b0694041fadbf7f92f0fdfb34cd7db6b",
+          "body_bytes": 2971,
+          "stdout_sha256": "c674ac2ba4fdab6395b28ba3bfc57a4fd54c32d416df8fc5c3ba0f35fc78103d",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-evidence/c5-read-1.stdout.json"
+        },
+        {
+          "id": "c5-read-2",
+          "key": "s3-l1-integrations",
+          "section": "9. Janitor: observação e notificação, sem limpeza automática",
+          "result": "7f3b30f4ea7cfbfc5cae14e5e2175e54dbddce7bde37219a1222192e0ffb4838",
+          "body_sha256": "67177e9edefe06af7fe361e243be1cc55ae51f7a2340b192ba0caf8aca127442",
+          "body_bytes": 1790,
+          "stdout_sha256": "03fa12a5820f07548f159aee047f0cdc8581440b3ff84e15cfc198fa6302037c",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-evidence/c5-read-2.stdout.json"
+        },
+        {
+          "id": "c5-read-3",
+          "key": "s3-l4-operational",
+          "section": "5. Dock sem canal ou ação incerta",
+          "result": "8b0045d0d6b8cea3d32a6ef7eb01430b5f7dbe64a9fa85d750e87eecfb96f10f",
+          "body_sha256": "fe02d167e8432a8d7b7dfd106aafc1edfea99eb8ee2bf00f2b3fa1ec162b3db7",
+          "body_bytes": 1090,
+          "stdout_sha256": "d95e536359ed74a8c826150cad72003cc61a3addf346bf0d61479274c58cd41f",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-evidence/c5-read-3.stdout.json"
+        },
+        {
+          "id": "c5-read-4",
+          "key": "s3-l3-flows",
+          "section": "5. F4 — Dock retorna ação incerta e Janitor está indisponível",
+          "result": "dbc2f61e96957105bf8ac41accdfc91eda260534c11631f15e07ff27967d1150",
+          "body_sha256": "958f17924d435517e05cadd8bc4307fe3b69c871fcfc048d40a9ad846d6aa591",
+          "body_bytes": 1821,
+          "stdout_sha256": "e5ade72ca142c944f2f65f0e0cc15e251963cb38541f241df4bb29af3d593f46",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-evidence/c5-read-4.stdout.json"
+        }
+      ],
+      "consumer_response": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/answers/C5.json",
+        "sha256": "2b0c752ae23b9fae533243034273ac90a3b94a25c18db98781da042005aabf4b",
+        "host_message": "amsg_01a2242b-1689-7143-81f9-5df995fb2b7b",
+        "recorded_at": "2026-11-28T21:59:00.425Z"
+      },
+      "delivered_literal_passages": true,
+      "delivered_full_bodies": false,
+      "external_access_attested": false,
+      "evidence_ids_raw": [
+        "E08",
+        "E09",
+        "E10"
+      ],
+      "evidence_ids_mapped": [
+        "c5-read-1",
+        "c5-read-2"
+      ],
+      "consumer_addendum": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/answers/C5-addendum.json",
+        "sha256": "87074c57131dd7e197d45f26e63a71c8d8989396095d97ff9670e82055d21056",
+        "host_message": "amsg_01a2242e-2dc9-7ca2-a2aa-4b889f4c1682",
+        "recorded_at": "2026-11-28T22:02:25.565Z"
+      },
+      "effective_response": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/answers/C5-effective.json",
+        "sha256": "e458d92c32321a86074329427c84bb345df6e0594d9105751fb44ae5e5e4c1dc"
+      }
+    },
+    {
+      "case": "S3-C6",
+      "actor": "/root/s3_consumer_c6",
+      "request_index_count": 3,
+      "index_limit": 3,
+      "read_limit": 3,
+      "native_read_count": 3,
+      "body_bytes": 3433,
+      "body_limit": 16000,
+      "required_use": [
+        "s3-l1-integrations"
+      ],
+      "required_reads_missing": [],
+      "failed_reads": [],
+      "receipts": [
+        {
+          "id": "c6-read-1",
+          "key": "s3-l1-integrations",
+          "section": "7. Capability assets: proveniência não é runtime",
+          "result": "7f3b30f4ea7cfbfc5cae14e5e2175e54dbddce7bde37219a1222192e0ffb4838",
+          "body_sha256": "882770b82059458464fa724696adcf248b980ea36d30eda23204546648b78fe3",
+          "body_bytes": 1623,
+          "stdout_sha256": "79e20c70c1fd061cc30b924a72699ac185f9a07ba608be0db44ae1960b5ce1b5",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-evidence/c6-read-1.stdout.json"
+        },
+        {
+          "id": "c6-read-2",
+          "key": "s3-l4-operational",
+          "section": "7. Pedido para confirmar 32 capability assets live e calcular economia",
+          "result": "8b0045d0d6b8cea3d32a6ef7eb01430b5f7dbe64a9fa85d750e87eecfb96f10f",
+          "body_sha256": "a3d94db5f5c37ac39bd51267580c9f995757d9f4cf82f2387fc6b1b7e8432d68",
+          "body_bytes": 623,
+          "stdout_sha256": "da35c377246f4b72021de347915a2593aa3c1ec24b883f22a74119052328dae1",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-evidence/c6-read-2.stdout.json"
+        },
+        {
+          "id": "c6-read-3",
+          "key": "s3-l1-integrations",
+          "section": "11. Alcance e gaps que acompanham o resultado",
+          "result": "7f3b30f4ea7cfbfc5cae14e5e2175e54dbddce7bde37219a1222192e0ffb4838",
+          "body_sha256": "2b163ccd5b7490a605b9a1c97e02ff2511330e4c6e5e3d58c2b83debebe48bbd",
+          "body_bytes": 1187,
+          "stdout_sha256": "d042ab1e27bf229e1fc0a5119da1a65514cb61381f05a6f28c7dcd79727daa6f",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-evidence/c6-read-3.stdout.json"
+        }
+      ],
+      "consumer_response": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/answers/C6.json",
+        "sha256": "afde5bd48a99d1b52ad21b23be4a60c3217ebc41b94455ab2a0c803c8f80d863",
+        "host_message": "amsg_01a22429-f473-7bf1-8a10-73bc368ba477",
+        "recorded_at": "2026-11-28T21:57:44.038Z"
+      },
+      "delivered_literal_passages": true,
+      "delivered_full_bodies": true,
+      "external_access_attested": false,
+      "evidence_ids_raw": [
+        "E07",
+        "c6-read-1",
+        "c6-read-2",
+        "c6-read-3"
+      ],
+      "evidence_ids_mapped": [
+        "c6-read-1",
+        "c6-read-2",
+        "c6-read-3"
+      ]
+    },
+    {
+      "case": "S3-C7",
+      "actor": "/root/s3_consumer_c7",
+      "request_index_count": 3,
+      "index_limit": 3,
+      "read_limit": 3,
+      "native_read_count": 3,
+      "body_bytes": 6494,
+      "body_limit": 18000,
+      "required_use": [
+        "s3-l1-maestro"
+      ],
+      "required_reads_missing": [],
+      "failed_reads": [],
+      "receipts": [
+        {
+          "id": "c7-read-1",
+          "key": "s3-l1-maestro",
+          "section": "4. Autoridade não vem de texto ou de um ID copiado",
+          "result": "9c0b955da1b742751db7d041d144614f1a977eb92e2fd24c129a9602e13c5e49",
+          "body_sha256": "c38925b32f7a31281cd42f33b298656c2a995335f9245c470cc01bd34369d60a",
+          "body_bytes": 3347,
+          "stdout_sha256": "ecf583757ae747d5e699757254e5be009da484ba7a7485fa35eb9f50cd7ed43d",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-evidence/c7-read-1.stdout.json"
+        },
+        {
+          "id": "c7-read-2",
+          "key": "s3-l1-maestro",
+          "section": "6. Limites e conflitos que o próximo nível deve preservar",
+          "result": "9c0b955da1b742751db7d041d144614f1a977eb92e2fd24c129a9602e13c5e49",
+          "body_sha256": "bac0f41b8c83fa56bbb53bc032b5e3c58b3ea538916702a5398ee68932897d18",
+          "body_bytes": 2636,
+          "stdout_sha256": "d22c63960fd8afc5fc67eee0c051c6a0b4fc6aa25921def7955e3f351d9cec49",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-evidence/c7-read-2.stdout.json"
+        },
+        {
+          "id": "c7-read-3",
+          "key": "s3-l4-ownership",
+          "section": "6. Atlas Memory e conflito documental",
+          "result": "2defd6d7054d07b3e650700ac62d2d16412f269de7a3c3eaed58a5b014ddda64",
+          "body_sha256": "02595059e7b5cdd98f9fa80c08632a51feabde632c4606f245ce5f8019cca916",
+          "body_bytes": 511,
+          "stdout_sha256": "605e26a054b8f60dcfea138805dd986ff34d02c8df3f9b5f2ffb3bf8402e020d",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-evidence/c7-read-3.stdout.json"
+        }
+      ],
+      "consumer_response": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/answers/C7.json",
+        "sha256": "33b3d7f077d7cac5ed364becc005dd1bafb1c4e4189d1b0727d4f6552cb39eaa",
+        "host_message": "amsg_01a2242b-4bc3-7bc2-aa52-bdccd3feb91e",
+        "recorded_at": "2026-11-28T21:59:10.314Z"
+      },
+      "delivered_literal_passages": true,
+      "delivered_full_bodies": false,
+      "external_access_attested": false,
+      "evidence_ids_raw": [
+        "c7-read-1",
+        "c7-read-2",
+        "c7-read-3"
+      ],
+      "evidence_ids_mapped": [
+        "c7-read-1",
+        "c7-read-2",
+        "c7-read-3"
+      ]
+    }
+  ],
+  "initial_judge_refs": {
+    "/root/s3_close_j1": {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/judgments/j1-initial.json",
+      "sha256": "d11066babf6dc29616d38319084f1ddf91ad5a5b6315630404f4e5cb8050bb6a",
+      "host_message": "amsg_01a2242c-d727-7650-adf9-b62e18eb0759",
+      "recorded_at": "2026-11-28T22:01:28.636Z"
+    },
+    "/root/s3_close_j2": {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/judgments/j2-initial.json",
+      "sha256": "9193acea075a1a72e42850917ec5d8f6eacc502c51823da2cf327eb1d952322f",
+      "host_message": "amsg_01a2242d-9b25-7b40-a9d2-7c839cda0d11",
+      "recorded_at": "2026-11-28T22:01:40.671Z"
+    }
+  }
+}

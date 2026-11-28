@@ -1,0 +1,33 @@
+{
+  "schema": "s3-close-maintenance-impact-oracle/v1",
+  "case": "S3-RELAY-INPUT-IMPACT-20261128",
+  "scope": "orchestra.s3.agents",
+  "candidate_id": "cd55351ed3b9d5cbe1648d0c07570a0bbb24d00e5c5f5af11801f59aa8a96421",
+  "manifest": "8f21e321bd7c3b5800636eb88fce87e0e38156de83411bce8247d637517e12f3",
+  "source_path": "modules/relay/docs/control-plane.md",
+  "source_sha256": "1eba57c2d015184dbf3aa345914697c8889f8ab6aa1e0ad458911e31bacb357d",
+  "mutation_append_utf8": "\n<!-- Isolated S3 maintenance probe. Change the bound source bytes without changing file membership. -->\n",
+  "mutated_sha256": "a6a957bb158bfbe331c5b7f72872894eeb937b9627d192bb490e9478843dccbb",
+  "expected_no_change": [],
+  "expected_direct": [
+    "s3-l1-relay"
+  ],
+  "expected_affected": [
+    "s3-l1-relay",
+    "s3-l2-relay",
+    "s3-l3-flows",
+    "s3-l4-entry",
+    "s3-l4-maintenance",
+    "s3-l4-operational",
+    "s3-l4-ownership"
+  ],
+  "expected_independent": [
+    "s3-l1-integrations",
+    "s3-l1-maestro",
+    "s3-l2-integrations",
+    "s3-l2-maestro"
+  ],
+  "expected_changed_reader": "ownership-input-changed",
+  "basis": "AC-05/06 and GO-I3/4/5 in the pinned campaign, plus the retained seven-artifact closure described by L4-v5-binding-fix-oracle.json. New independent runtime impact probe frozen before execution.",
+  "limits": "Byte change and restore in the disposed Actions worktree. Proves planning and read dispositions only. Original M0\u2013M3 instructions and recipe outputs were not recovered. No execution of reconstruction, fresh change review, durable interruption or rollback is attributed to this probe."
+}

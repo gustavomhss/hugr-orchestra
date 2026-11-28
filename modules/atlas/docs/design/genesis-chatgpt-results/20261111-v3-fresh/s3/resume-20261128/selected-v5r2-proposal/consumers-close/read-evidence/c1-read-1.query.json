@@ -1,0 +1,6 @@
+{
+  "scope": "orchestra.s3.agents",
+  "key": "s3-l4-entry",
+  "section": "2. Regra de identidade e nome exibido",
+  "maxBytes": 896
+}

@@ -1,0 +1,23 @@
+{
+  "request_id": "c3-read-1",
+  "consumer_id": "/root/s3_consumer_c3",
+  "request_ref": {
+    "commit": "8945247c98f05a761f6e8ec97a35aeb1310f6e17",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-requests/C3.json",
+    "git_blob_sha": "6929d05ab004e58299cf7b7faf67209f6c9bc856",
+    "byte_length": 1674,
+    "sha256": "f198dad761481a9de21a667515eee1170f98fe106aa75b3158d9cfb422ac7b98"
+  },
+  "operation": "read",
+  "query": {
+    "scope": "orchestra.s3.agents",
+    "key": "s3-l2-maestro",
+    "section": "3. Novo companion UTF-8 em uma skill — caso L2-A2",
+    "maxBytes": 1611
+  },
+  "candidate_id": "cd55351ed3b9d5cbe1648d0c07570a0bbb24d00e5c5f5af11801f59aa8a96421",
+  "ownership_manifest": "8f21e321bd7c3b5800636eb88fce87e0e38156de83411bce8247d637517e12f3",
+  "exit_code": 0,
+  "consumer_verdict": "NOT_JUDGED",
+  "response_is_literal_cli_stdout": true
+}
