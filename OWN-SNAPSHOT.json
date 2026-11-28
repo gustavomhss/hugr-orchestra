@@ -1,0 +1,822 @@
+{
+  "schemaVersion": 1,
+  "snapshot": "atlas-own-export:232b0341652d353308331fa37b3245095ecd1f60",
+  "sourceRevision": "232b0341652d353308331fa37b3245095ecd1f60",
+  "units": [
+    {
+      "unit": {
+        "level": "module",
+        "id": "packages/tui/src/util/error.ts",
+        "grounding": "e0ba93267a62962c1618e0dc29bc42203c0512a8937a5e77d154b408a0375c9e"
+      },
+      "sourceBlobs": {
+        "packages/tui/src/util/error.ts": "e1efeec56ffc06ecfadfd902911f1a42d6de13fd"
+      },
+      "pack": {
+        "unit": "packages/tui/src/util/error.ts",
+        "invariants": [],
+        "shape": {
+          "contents": [
+            "packages/tui/src/util/error.ts::function_declaration:0:cliErrorMessage",
+            "packages/tui/src/util/error.ts::function_declaration:0:configData",
+            "packages/tui/src/util/error.ts::function_declaration:0:errorData",
+            "packages/tui/src/util/error.ts::function_declaration:0:errorFormat",
+            "packages/tui/src/util/error.ts::function_declaration:0:errorMessage",
+            "packages/tui/src/util/error.ts::function_declaration:0:field",
+            "packages/tui/src/util/error.ts::function_declaration:0:named",
+            "packages/tui/src/util/error.ts::function_declaration:0:tagged",
+            "packages/tui/src/util/error.ts::type_alias_declaration:0:ConfigIssue"
+          ],
+          "owner": "codex-sol-qualification",
+          "tier": "T2"
+        },
+        "edges": {
+          "dependents": [],
+          "dependencies": []
+        },
+        "gotchas": [],
+        "memory": null,
+        "drill": {
+          "finer": [
+            {
+              "level": "module",
+              "id": "packages/tui/src/util/error.ts::function_declaration:0:cliErrorMessage",
+              "grounding": "4b2fa57b11e24c7ed361209d1fd3d6590cfd033730615a8c29bd65b4988a7250"
+            },
+            {
+              "level": "module",
+              "id": "packages/tui/src/util/error.ts::function_declaration:0:configData",
+              "grounding": "9fd16fb8d1d95728cd7d9a4565b6e7d4234cde25a6944b34aa8078b779ea96bf"
+            },
+            {
+              "level": "module",
+              "id": "packages/tui/src/util/error.ts::function_declaration:0:errorData",
+              "grounding": "d2a3c935e57b3c9fc663d259af2d35df49ffd2e5f6093ea1562d4db806587347"
+            },
+            {
+              "level": "module",
+              "id": "packages/tui/src/util/error.ts::function_declaration:0:errorFormat",
+              "grounding": "7350433450428383a69dfa0164a4b2b6a67b96f708b7f804097233022e0f5022"
+            },
+            {
+              "level": "module",
+              "id": "packages/tui/src/util/error.ts::function_declaration:0:errorMessage",
+              "grounding": "7cf5713aece9d6183f76932f9f81412c066f9c0f729c12a2b1802ad92315e590"
+            },
+            {
+              "level": "module",
+              "id": "packages/tui/src/util/error.ts::function_declaration:0:field",
+              "grounding": "23129cb6ff8da8860c93b3299463db47274dc9ad04ad8b5bfe8e42b72d10ab15"
+            },
+            {
+              "level": "module",
+              "id": "packages/tui/src/util/error.ts::function_declaration:0:named",
+              "grounding": "673dd6a91bbacce22936a55fc8dfa6456649cef6a88e0abe636570ba8d22c5ed"
+            },
+            {
+              "level": "module",
+              "id": "packages/tui/src/util/error.ts::function_declaration:0:tagged",
+              "grounding": "f6231d36525e1b47c7789350f160e8f97e315a8f369756e62de67c3fb607a791"
+            },
+            {
+              "level": "module",
+              "id": "packages/tui/src/util/error.ts::type_alias_declaration:0:ConfigIssue",
+              "grounding": "e1febf21633ad3f9e401cb6970b95d0fc9fba110db02bb0ef485e3fba6f65133"
+            }
+          ],
+          "refresh": {
+            "pull": "poke:own_error.ts"
+          },
+          "complement": {
+            "pull": "relate:packages/tui/src/util/error.ts"
+          }
+        },
+        "grounding": {
+          "source": "tree"
+        },
+        "tokenEstimate": 226,
+        "manifest": {
+          "pointers": [
+            {
+              "kind": "pack",
+              "name": "own_ConfigIssue",
+              "digest": "e1febf21633ad3f9e401cb6970b95d0fc9fba110db02bb0ef485e3fba6f65133",
+              "pull": "atlas own packages/tui/src/util/error.ts::type_alias_declaration:0:ConfigIssue",
+              "hits": 0
+            },
+            {
+              "kind": "pack",
+              "name": "own_cliErrorMessage",
+              "digest": "4b2fa57b11e24c7ed361209d1fd3d6590cfd033730615a8c29bd65b4988a7250",
+              "pull": "atlas own packages/tui/src/util/error.ts::function_declaration:0:cliErrorMessage",
+              "hits": 0
+            },
+            {
+              "kind": "pack",
+              "name": "own_configData",
+              "digest": "9fd16fb8d1d95728cd7d9a4565b6e7d4234cde25a6944b34aa8078b779ea96bf",
+              "pull": "atlas own packages/tui/src/util/error.ts::function_declaration:0:configData",
+              "hits": 0
+            },
+            {
+              "kind": "pack",
+              "name": "own_errorData",
+              "digest": "d2a3c935e57b3c9fc663d259af2d35df49ffd2e5f6093ea1562d4db806587347",
+              "pull": "atlas own packages/tui/src/util/error.ts::function_declaration:0:errorData",
+              "hits": 0
+            },
+            {
+              "kind": "pack",
+              "name": "own_errorFormat",
+              "digest": "7350433450428383a69dfa0164a4b2b6a67b96f708b7f804097233022e0f5022",
+              "pull": "atlas own packages/tui/src/util/error.ts::function_declaration:0:errorFormat",
+              "hits": 0
+            },
+            {
+              "kind": "pack",
+              "name": "own_errorMessage",
+              "digest": "7cf5713aece9d6183f76932f9f81412c066f9c0f729c12a2b1802ad92315e590",
+              "pull": "atlas own packages/tui/src/util/error.ts::function_declaration:0:errorMessage",
+              "hits": 0
+            },
+            {
+              "kind": "pack",
+              "name": "own_field",
+              "digest": "23129cb6ff8da8860c93b3299463db47274dc9ad04ad8b5bfe8e42b72d10ab15",
+              "pull": "atlas own packages/tui/src/util/error.ts::function_declaration:0:field",
+              "hits": 0
+            },
+            {
+              "kind": "pack",
+              "name": "own_named",
+              "digest": "673dd6a91bbacce22936a55fc8dfa6456649cef6a88e0abe636570ba8d22c5ed",
+              "pull": "atlas own packages/tui/src/util/error.ts::function_declaration:0:named",
+              "hits": 0
+            },
+            {
+              "kind": "pack",
+              "name": "own_tagged",
+              "digest": "f6231d36525e1b47c7789350f160e8f97e315a8f369756e62de67c3fb607a791",
+              "pull": "atlas own packages/tui/src/util/error.ts::function_declaration:0:tagged",
+              "hits": 0
+            }
+          ],
+          "truncated": false
+        },
+        "pullReachable": [],
+        "advisory": [
+          {
+            "nodeId": "ff0c0ae904cf7ba9a98ca3bded42a7343482046c34aad47ecf33c054841c8054",
+            "tier": "T2",
+            "claim": "errorMessage returns a nonempty explicit string message from an error or a record before generic coercion.",
+            "freshness": "FRESH"
+          }
+        ],
+        "advisoryDropped": 0
+      }
+    },
+    {
+      "unit": {
+        "level": "module",
+        "id": "packages/tui/src/util/error.ts::function_declaration:0:cliErrorMessage",
+        "grounding": "4b2fa57b11e24c7ed361209d1fd3d6590cfd033730615a8c29bd65b4988a7250"
+      },
+      "sourceBlobs": {
+        "packages/tui/src/util/error.ts": "e1efeec56ffc06ecfadfd902911f1a42d6de13fd"
+      },
+      "pack": {
+        "unit": "packages/tui/src/util/error.ts::function_declaration:0:cliErrorMessage",
+        "invariants": [],
+        "shape": {
+          "contents": [
+            "packages/tui/src/util/error.ts::function_declaration:0:cliErrorMessage::arrow_function:0",
+            "packages/tui/src/util/error.ts::function_declaration:0:cliErrorMessage::arrow_function:1",
+            "packages/tui/src/util/error.ts::function_declaration:0:cliErrorMessage::arrow_function:2"
+          ],
+          "owner": "codex-sol-qualification",
+          "tier": "T2"
+        },
+        "edges": {
+          "dependents": [],
+          "dependencies": []
+        },
+        "gotchas": [],
+        "memory": null,
+        "drill": {
+          "finer": [
+            {
+              "level": "module",
+              "id": "packages/tui/src/util/error.ts::function_declaration:0:cliErrorMessage::arrow_function:0",
+              "grounding": "4686d843063e73a2d3d256e9ad9892261f869c74e98f4886f8bd2577fe2e0cb5"
+            },
+            {
+              "level": "module",
+              "id": "packages/tui/src/util/error.ts::function_declaration:0:cliErrorMessage::arrow_function:1",
+              "grounding": "82e386372ede1d74bdecb8fdf3dbba130e791b09343d9d0342195ea3050aa1c8"
+            },
+            {
+              "level": "module",
+              "id": "packages/tui/src/util/error.ts::function_declaration:0:cliErrorMessage::arrow_function:2",
+              "grounding": "24b46f19b34bea7e6a1de4a7e9c70a7896346015807934ee1173cd20c0ec09dd"
+            }
+          ],
+          "refresh": {
+            "pull": "poke:own_cliErrorMessage"
+          },
+          "complement": {
+            "pull": "relate:packages/tui/src/util/error.ts::function_declaration:0:cliErrorMessage"
+          }
+        },
+        "grounding": {
+          "source": "tree"
+        },
+        "tokenEstimate": 15,
+        "manifest": {
+          "pointers": [
+            {
+              "kind": "pack",
+              "name": "own_0",
+              "digest": "4686d843063e73a2d3d256e9ad9892261f869c74e98f4886f8bd2577fe2e0cb5",
+              "pull": "atlas own packages/tui/src/util/error.ts::function_declaration:0:cliErrorMessage::arrow_function:0",
+              "hits": 0
+            },
+            {
+              "kind": "pack",
+              "name": "own_1",
+              "digest": "82e386372ede1d74bdecb8fdf3dbba130e791b09343d9d0342195ea3050aa1c8",
+              "pull": "atlas own packages/tui/src/util/error.ts::function_declaration:0:cliErrorMessage::arrow_function:1",
+              "hits": 0
+            },
+            {
+              "kind": "pack",
+              "name": "own_2",
+              "digest": "24b46f19b34bea7e6a1de4a7e9c70a7896346015807934ee1173cd20c0ec09dd",
+              "pull": "atlas own packages/tui/src/util/error.ts::function_declaration:0:cliErrorMessage::arrow_function:2",
+              "hits": 0
+            }
+          ],
+          "truncated": false
+        },
+        "pullReachable": [],
+        "advisory": [],
+        "advisoryDropped": 0
+      }
+    },
+    {
+      "unit": {
+        "level": "module",
+        "id": "packages/tui/src/util/error.ts::function_declaration:0:configData",
+        "grounding": "9fd16fb8d1d95728cd7d9a4565b6e7d4234cde25a6944b34aa8078b779ea96bf"
+      },
+      "sourceBlobs": {
+        "packages/tui/src/util/error.ts": "e1efeec56ffc06ecfadfd902911f1a42d6de13fd"
+      },
+      "pack": {
+        "unit": "packages/tui/src/util/error.ts::function_declaration:0:configData",
+        "invariants": [],
+        "shape": {
+          "contents": [],
+          "owner": "codex-sol-qualification",
+          "tier": "T2"
+        },
+        "edges": {
+          "dependents": [],
+          "dependencies": []
+        },
+        "gotchas": [],
+        "memory": null,
+        "drill": {
+          "finer": [],
+          "refresh": {
+            "pull": "poke:own_configData"
+          },
+          "complement": {
+            "pull": "relate:packages/tui/src/util/error.ts::function_declaration:0:configData"
+          }
+        },
+        "grounding": {
+          "source": "tree"
+        },
+        "tokenEstimate": 0,
+        "manifest": {
+          "pointers": [],
+          "truncated": false
+        },
+        "pullReachable": [],
+        "advisory": [],
+        "advisoryDropped": 0
+      }
+    },
+    {
+      "unit": {
+        "level": "module",
+        "id": "packages/tui/src/util/error.ts::function_declaration:0:errorData",
+        "grounding": "d2a3c935e57b3c9fc663d259af2d35df49ffd2e5f6093ea1562d4db806587347"
+      },
+      "sourceBlobs": {
+        "packages/tui/src/util/error.ts": "e1efeec56ffc06ecfadfd902911f1a42d6de13fd"
+      },
+      "pack": {
+        "unit": "packages/tui/src/util/error.ts::function_declaration:0:errorData",
+        "invariants": [],
+        "shape": {
+          "contents": [
+            "packages/tui/src/util/error.ts::function_declaration:0:errorData::arrow_function:0"
+          ],
+          "owner": "codex-sol-qualification",
+          "tier": "T2"
+        },
+        "edges": {
+          "dependents": [],
+          "dependencies": []
+        },
+        "gotchas": [],
+        "memory": null,
+        "drill": {
+          "finer": [
+            {
+              "level": "module",
+              "id": "packages/tui/src/util/error.ts::function_declaration:0:errorData::arrow_function:0",
+              "grounding": "704e54f1d79522e5dd0d1c9cd8a9c750b0d0f5bcbda4148c91403dac4d726cb2"
+            }
+          ],
+          "refresh": {
+            "pull": "poke:own_errorData"
+          },
+          "complement": {
+            "pull": "relate:packages/tui/src/util/error.ts::function_declaration:0:errorData"
+          }
+        },
+        "grounding": {
+          "source": "tree"
+        },
+        "tokenEstimate": 5,
+        "manifest": {
+          "pointers": [
+            {
+              "kind": "pack",
+              "name": "own_0",
+              "digest": "704e54f1d79522e5dd0d1c9cd8a9c750b0d0f5bcbda4148c91403dac4d726cb2",
+              "pull": "atlas own packages/tui/src/util/error.ts::function_declaration:0:errorData::arrow_function:0",
+              "hits": 0
+            }
+          ],
+          "truncated": false
+        },
+        "pullReachable": [],
+        "advisory": [],
+        "advisoryDropped": 0
+      }
+    },
+    {
+      "unit": {
+        "level": "module",
+        "id": "packages/tui/src/util/error.ts::function_declaration:0:errorFormat",
+        "grounding": "7350433450428383a69dfa0164a4b2b6a67b96f708b7f804097233022e0f5022"
+      },
+      "sourceBlobs": {
+        "packages/tui/src/util/error.ts": "e1efeec56ffc06ecfadfd902911f1a42d6de13fd"
+      },
+      "pack": {
+        "unit": "packages/tui/src/util/error.ts::function_declaration:0:errorFormat",
+        "invariants": [],
+        "shape": {
+          "contents": [],
+          "owner": "codex-sol-qualification",
+          "tier": "T2"
+        },
+        "edges": {
+          "dependents": [],
+          "dependencies": []
+        },
+        "gotchas": [],
+        "memory": null,
+        "drill": {
+          "finer": [],
+          "refresh": {
+            "pull": "poke:own_errorFormat"
+          },
+          "complement": {
+            "pull": "relate:packages/tui/src/util/error.ts::function_declaration:0:errorFormat"
+          }
+        },
+        "grounding": {
+          "source": "tree"
+        },
+        "tokenEstimate": 0,
+        "manifest": {
+          "pointers": [],
+          "truncated": false
+        },
+        "pullReachable": [],
+        "advisory": [],
+        "advisoryDropped": 0
+      }
+    },
+    {
+      "unit": {
+        "level": "module",
+        "id": "packages/tui/src/util/error.ts::function_declaration:0:errorMessage",
+        "grounding": "7cf5713aece9d6183f76932f9f81412c066f9c0f729c12a2b1802ad92315e590"
+      },
+      "sourceBlobs": {
+        "packages/tui/src/util/error.ts": "e1efeec56ffc06ecfadfd902911f1a42d6de13fd"
+      },
+      "pack": {
+        "unit": "packages/tui/src/util/error.ts::function_declaration:0:errorMessage",
+        "invariants": [],
+        "shape": {
+          "contents": [],
+          "owner": "codex-sol-qualification",
+          "tier": "T2"
+        },
+        "edges": {
+          "dependents": [],
+          "dependencies": []
+        },
+        "gotchas": [],
+        "memory": null,
+        "drill": {
+          "finer": [],
+          "refresh": {
+            "pull": "poke:own_errorMessage"
+          },
+          "complement": {
+            "pull": "relate:packages/tui/src/util/error.ts::function_declaration:0:errorMessage"
+          }
+        },
+        "grounding": {
+          "source": "tree"
+        },
+        "tokenEstimate": 0,
+        "manifest": {
+          "pointers": [],
+          "truncated": false
+        },
+        "pullReachable": [],
+        "advisory": [],
+        "advisoryDropped": 0
+      }
+    },
+    {
+      "unit": {
+        "level": "module",
+        "id": "packages/tui/src/util/error.ts::function_declaration:0:field",
+        "grounding": "23129cb6ff8da8860c93b3299463db47274dc9ad04ad8b5bfe8e42b72d10ab15"
+      },
+      "sourceBlobs": {
+        "packages/tui/src/util/error.ts": "e1efeec56ffc06ecfadfd902911f1a42d6de13fd"
+      },
+      "pack": {
+        "unit": "packages/tui/src/util/error.ts::function_declaration:0:field",
+        "invariants": [],
+        "shape": {
+          "contents": [],
+          "owner": "codex-sol-qualification",
+          "tier": "T2"
+        },
+        "edges": {
+          "dependents": [],
+          "dependencies": []
+        },
+        "gotchas": [],
+        "memory": null,
+        "drill": {
+          "finer": [],
+          "refresh": {
+            "pull": "poke:own_field"
+          },
+          "complement": {
+            "pull": "relate:packages/tui/src/util/error.ts::function_declaration:0:field"
+          }
+        },
+        "grounding": {
+          "source": "tree"
+        },
+        "tokenEstimate": 0,
+        "manifest": {
+          "pointers": [],
+          "truncated": false
+        },
+        "pullReachable": [],
+        "advisory": [],
+        "advisoryDropped": 0
+      }
+    },
+    {
+      "unit": {
+        "level": "module",
+        "id": "packages/tui/src/util/error.ts::function_declaration:0:named",
+        "grounding": "673dd6a91bbacce22936a55fc8dfa6456649cef6a88e0abe636570ba8d22c5ed"
+      },
+      "sourceBlobs": {
+        "packages/tui/src/util/error.ts": "e1efeec56ffc06ecfadfd902911f1a42d6de13fd"
+      },
+      "pack": {
+        "unit": "packages/tui/src/util/error.ts::function_declaration:0:named",
+        "invariants": [],
+        "shape": {
+          "contents": [],
+          "owner": "codex-sol-qualification",
+          "tier": "T2"
+        },
+        "edges": {
+          "dependents": [],
+          "dependencies": []
+        },
+        "gotchas": [],
+        "memory": null,
+        "drill": {
+          "finer": [],
+          "refresh": {
+            "pull": "poke:own_named"
+          },
+          "complement": {
+            "pull": "relate:packages/tui/src/util/error.ts::function_declaration:0:named"
+          }
+        },
+        "grounding": {
+          "source": "tree"
+        },
+        "tokenEstimate": 0,
+        "manifest": {
+          "pointers": [],
+          "truncated": false
+        },
+        "pullReachable": [],
+        "advisory": [],
+        "advisoryDropped": 0
+      }
+    },
+    {
+      "unit": {
+        "level": "module",
+        "id": "packages/tui/src/util/error.ts::function_declaration:0:tagged",
+        "grounding": "f6231d36525e1b47c7789350f160e8f97e315a8f369756e62de67c3fb607a791"
+      },
+      "sourceBlobs": {
+        "packages/tui/src/util/error.ts": "e1efeec56ffc06ecfadfd902911f1a42d6de13fd"
+      },
+      "pack": {
+        "unit": "packages/tui/src/util/error.ts::function_declaration:0:tagged",
+        "invariants": [],
+        "shape": {
+          "contents": [],
+          "owner": "codex-sol-qualification",
+          "tier": "T2"
+        },
+        "edges": {
+          "dependents": [],
+          "dependencies": []
+        },
+        "gotchas": [],
+        "memory": null,
+        "drill": {
+          "finer": [],
+          "refresh": {
+            "pull": "poke:own_tagged"
+          },
+          "complement": {
+            "pull": "relate:packages/tui/src/util/error.ts::function_declaration:0:tagged"
+          }
+        },
+        "grounding": {
+          "source": "tree"
+        },
+        "tokenEstimate": 0,
+        "manifest": {
+          "pointers": [],
+          "truncated": false
+        },
+        "pullReachable": [],
+        "advisory": [],
+        "advisoryDropped": 0
+      }
+    },
+    {
+      "unit": {
+        "level": "module",
+        "id": "packages/tui/src/util/error.ts::type_alias_declaration:0:ConfigIssue",
+        "grounding": "e1febf21633ad3f9e401cb6970b95d0fc9fba110db02bb0ef485e3fba6f65133"
+      },
+      "sourceBlobs": {
+        "packages/tui/src/util/error.ts": "e1efeec56ffc06ecfadfd902911f1a42d6de13fd"
+      },
+      "pack": {
+        "unit": "packages/tui/src/util/error.ts::type_alias_declaration:0:ConfigIssue",
+        "invariants": [],
+        "shape": {
+          "contents": [],
+          "owner": "codex-sol-qualification",
+          "tier": "T2"
+        },
+        "edges": {
+          "dependents": [],
+          "dependencies": []
+        },
+        "gotchas": [],
+        "memory": null,
+        "drill": {
+          "finer": [],
+          "refresh": {
+            "pull": "poke:own_ConfigIssue"
+          },
+          "complement": {
+            "pull": "relate:packages/tui/src/util/error.ts::type_alias_declaration:0:ConfigIssue"
+          }
+        },
+        "grounding": {
+          "source": "tree"
+        },
+        "tokenEstimate": 0,
+        "manifest": {
+          "pointers": [],
+          "truncated": false
+        },
+        "pullReachable": [],
+        "advisory": [],
+        "advisoryDropped": 0
+      }
+    },
+    {
+      "unit": {
+        "level": "module",
+        "id": "packages/tui/src/util/error.ts::function_declaration:0:cliErrorMessage::arrow_function:0",
+        "grounding": "4686d843063e73a2d3d256e9ad9892261f869c74e98f4886f8bd2577fe2e0cb5"
+      },
+      "sourceBlobs": {
+        "packages/tui/src/util/error.ts": "e1efeec56ffc06ecfadfd902911f1a42d6de13fd"
+      },
+      "pack": {
+        "unit": "packages/tui/src/util/error.ts::function_declaration:0:cliErrorMessage::arrow_function:0",
+        "invariants": [],
+        "shape": {
+          "contents": [],
+          "owner": "codex-sol-qualification",
+          "tier": "T2"
+        },
+        "edges": {
+          "dependents": [],
+          "dependencies": []
+        },
+        "gotchas": [],
+        "memory": null,
+        "drill": {
+          "finer": [],
+          "refresh": {
+            "pull": "poke:own_0"
+          },
+          "complement": {
+            "pull": "relate:packages/tui/src/util/error.ts::function_declaration:0:cliErrorMessage::arrow_function:0"
+          }
+        },
+        "grounding": {
+          "source": "tree"
+        },
+        "tokenEstimate": 0,
+        "manifest": {
+          "pointers": [],
+          "truncated": false
+        },
+        "pullReachable": [],
+        "advisory": [],
+        "advisoryDropped": 0
+      }
+    },
+    {
+      "unit": {
+        "level": "module",
+        "id": "packages/tui/src/util/error.ts::function_declaration:0:cliErrorMessage::arrow_function:1",
+        "grounding": "82e386372ede1d74bdecb8fdf3dbba130e791b09343d9d0342195ea3050aa1c8"
+      },
+      "sourceBlobs": {
+        "packages/tui/src/util/error.ts": "e1efeec56ffc06ecfadfd902911f1a42d6de13fd"
+      },
+      "pack": {
+        "unit": "packages/tui/src/util/error.ts::function_declaration:0:cliErrorMessage::arrow_function:1",
+        "invariants": [],
+        "shape": {
+          "contents": [],
+          "owner": "codex-sol-qualification",
+          "tier": "T2"
+        },
+        "edges": {
+          "dependents": [],
+          "dependencies": []
+        },
+        "gotchas": [],
+        "memory": null,
+        "drill": {
+          "finer": [],
+          "refresh": {
+            "pull": "poke:own_1"
+          },
+          "complement": {
+            "pull": "relate:packages/tui/src/util/error.ts::function_declaration:0:cliErrorMessage::arrow_function:1"
+          }
+        },
+        "grounding": {
+          "source": "tree"
+        },
+        "tokenEstimate": 0,
+        "manifest": {
+          "pointers": [],
+          "truncated": false
+        },
+        "pullReachable": [],
+        "advisory": [],
+        "advisoryDropped": 0
+      }
+    },
+    {
+      "unit": {
+        "level": "module",
+        "id": "packages/tui/src/util/error.ts::function_declaration:0:cliErrorMessage::arrow_function:2",
+        "grounding": "24b46f19b34bea7e6a1de4a7e9c70a7896346015807934ee1173cd20c0ec09dd"
+      },
+      "sourceBlobs": {
+        "packages/tui/src/util/error.ts": "e1efeec56ffc06ecfadfd902911f1a42d6de13fd"
+      },
+      "pack": {
+        "unit": "packages/tui/src/util/error.ts::function_declaration:0:cliErrorMessage::arrow_function:2",
+        "invariants": [],
+        "shape": {
+          "contents": [],
+          "owner": "codex-sol-qualification",
+          "tier": "T2"
+        },
+        "edges": {
+          "dependents": [],
+          "dependencies": []
+        },
+        "gotchas": [],
+        "memory": null,
+        "drill": {
+          "finer": [],
+          "refresh": {
+            "pull": "poke:own_2"
+          },
+          "complement": {
+            "pull": "relate:packages/tui/src/util/error.ts::function_declaration:0:cliErrorMessage::arrow_function:2"
+          }
+        },
+        "grounding": {
+          "source": "tree"
+        },
+        "tokenEstimate": 0,
+        "manifest": {
+          "pointers": [],
+          "truncated": false
+        },
+        "pullReachable": [],
+        "advisory": [],
+        "advisoryDropped": 0
+      }
+    },
+    {
+      "unit": {
+        "level": "module",
+        "id": "packages/tui/src/util/error.ts::function_declaration:0:errorData::arrow_function:0",
+        "grounding": "704e54f1d79522e5dd0d1c9cd8a9c750b0d0f5bcbda4148c91403dac4d726cb2"
+      },
+      "sourceBlobs": {
+        "packages/tui/src/util/error.ts": "e1efeec56ffc06ecfadfd902911f1a42d6de13fd"
+      },
+      "pack": {
+        "unit": "packages/tui/src/util/error.ts::function_declaration:0:errorData::arrow_function:0",
+        "invariants": [],
+        "shape": {
+          "contents": [],
+          "owner": "codex-sol-qualification",
+          "tier": "T2"
+        },
+        "edges": {
+          "dependents": [],
+          "dependencies": []
+        },
+        "gotchas": [],
+        "memory": null,
+        "drill": {
+          "finer": [],
+          "refresh": {
+            "pull": "poke:own_0"
+          },
+          "complement": {
+            "pull": "relate:packages/tui/src/util/error.ts::function_declaration:0:errorData::arrow_function:0"
+          }
+        },
+        "grounding": {
+          "source": "tree"
+        },
+        "tokenEstimate": 0,
+        "manifest": {
+          "pointers": [],
+          "truncated": false
+        },
+        "pullReachable": [],
+        "advisory": [],
+        "advisoryDropped": 0
+      }
+    }
+  ]
+}
