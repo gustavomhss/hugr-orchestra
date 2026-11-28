@@ -263,6 +263,37 @@ for (const labels of cases) {
   })
 }
 
+test("memory ceiling displays only complete watchdog evidence and keeps it separate from footprint", async () => {
+  const app = mount("en")
+  const event: ActivityMonitor.Record = {
+    ...record,
+    memoryLimit: { treeId: "supervisor-1", rssBytes: 12_345_678, limitBytes: 10_000_000, sampledAt: 1_765_000_123_456 },
+  }
+  const reading: ActivityMonitor.Snapshot = {
+    ...base,
+    records: [event, { ...base.records[1]!, memoryLimit: undefined }],
+  }
+  try {
+    ;(await app.call(0, "/api/activity")).respond(reading)
+    await until("memory ceiling rows", () => app.host.querySelectorAll("tbody tr").length === 2)
+    const rows = () => [...app.host.querySelectorAll<HTMLTableRowElement>("tbody tr")]
+    const headings = [...app.host.querySelectorAll("thead th")].map(text)
+    const memoryLimit = headings.indexOf("RSS ceiling")
+    const footprint = headings.indexOf("Footprint")
+    expect(memoryLimit).toBeGreaterThanOrEqual(0)
+    expect(text(rows()[0]!.querySelectorAll("td")[memoryLimit]!)).toContain("12345678 bytes")
+    expect(text(rows()[0]!.querySelectorAll("td")[memoryLimit]!)).toContain("10000000 bytes")
+    expect(text(rows()[0]!.querySelectorAll("td")[memoryLimit]!)).toContain("1765000123456 ms")
+    expect(text(rows()[0]!.querySelectorAll("td")[memoryLimit]!)).toContain("exact Omni tree")
+    expect(text(rows()[1]!.querySelectorAll("td")[memoryLimit]!)).toBe("unread")
+    expect(text(rows()[0]!.querySelectorAll("td")[footprint]!)).toBe("unread")
+    expect(text(app.host)).toContain("shared pages are counted once per process")
+    expect(app.calls.every((call) => call.request.method === "GET")).toBe(true)
+  } finally {
+    app.dispose()
+  }
+})
+
 test("the selected Linux member offers suspend and resume after the manual read", async () => {
   const reads: string[] = []
   const actions: ActivityFreeze.Request[] = []
