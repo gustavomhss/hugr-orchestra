@@ -58,7 +58,10 @@ fn an_escaped_descendant_can_trigger_memory_exceeded_without_a_member_receipt() 
     let out = block(cmd.run()).expect("run");
     assert_eq!(out.exit.reason, Reason::MemoryExceeded, "{out:?}");
     assert!(!out.exit.success());
-    assert!(out.exit.memory_limit.is_none(), "escaped RSS cannot authorize a member receipt: {out:?}");
+    assert!(
+        out.exit.memory_limit.is_none(),
+        "escaped RSS cannot authorize a member receipt: {out:?}"
+    );
 }
 
 /// Control: the same program under a roomy cap, living through several samples (the period is 250 ms), exits on its

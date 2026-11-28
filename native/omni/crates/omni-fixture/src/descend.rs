@@ -5,7 +5,7 @@ use std::path::Path;
 use std::process::{Command, Stdio};
 use std::time::Duration;
 
-use crate::out::Out;
+use crate::out::{Out, Stream};
 
 /// How long an escaped descendant lives: it is outside the tree on purpose, so nothing else ends it.
 pub const ESCAPEE_LIFETIME: Duration = Duration::from_secs(60);
