@@ -11,6 +11,7 @@ export type Record = {
   readonly pid: number
   readonly members: readonly { readonly id: string; readonly name?: string }[]
   readonly stoppedMembers: readonly string[]
+  readonly durableStopMark?: boolean
 }
 
 export type Snapshot = {
@@ -29,13 +30,15 @@ export type Entry = {
 
 export type Kept = Entry & { readonly reason: "filter-miss" | "ineligible-state" | "inspection-failed" | "already-stopped" }
 
-/** Trusted, complete supervisor inventory only. This preview does not authorize or execute a stop. */
+/** Trusted, complete supervisor inventory only. This preview does not authorize or execute a stop.
+ * Integration must use the shared partial-stop selector to enforce the durable mark at execution.
+ */
 export function prepare(input: { readonly snapshot: Snapshot; readonly query: string }):
   | { readonly ownerID: string; readonly instanceID: string; readonly query: string; readonly selected: readonly Entry[]; readonly kept: readonly Kept[] }
   | undefined {
   const snapshot = input.snapshot
   if (!snapshot || snapshot.complete !== true || !validID(snapshot.ownerID) || !validID(snapshot.instanceID) ||
-    typeof input.query !== "string" || input.query.length > 512 || !Array.isArray(snapshot.records) || snapshot.records.length > 1024) return
+    typeof input.query !== "string" || !input.query.trim() || input.query.length > 512 || !Array.isArray(snapshot.records) || snapshot.records.length > 1024) return
   if (snapshot.records.some((record) => !record || !validID(record.recordID) || !validID(record.treeID) || !validID(record.generation) ||
     !["alive", "suspended", "partial", "exiting", "zombie", "unknown"].includes(record.state) ||
     typeof record.inspectionFailed !== "boolean" || typeof record.executable !== "string" || typeof record.owner !== "string" ||
@@ -45,7 +48,8 @@ export function prepare(input: { readonly snapshot: Snapshot; readonly query: st
     new Set(record.members.map((member) => member.id)).size !== record.members.length ||
     new Set(record.stoppedMembers).size !== record.stoppedMembers.length ||
     record.stoppedMembers.some((id) => !record.members.some((member) => member.id === id)) ||
-    (record.state !== "partial" && record.stoppedMembers.length > 0))) return
+    (record.state !== "partial" && record.stoppedMembers.length > 0) ||
+    (record.state === "partial" && (record.durableStopMark !== true || !record.stoppedMembers.length)))) return
   if (new Set(snapshot.records.map((record) => record.recordID)).size !== snapshot.records.length ||
     new Set(snapshot.records.map((record) => record.treeID)).size !== snapshot.records.length) return
   const allMembers = snapshot.records.flatMap((record) => record.members.map((member) => member.id))
