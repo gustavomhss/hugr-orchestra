@@ -61,11 +61,7 @@ test("restore state prioritizes ongoing custody and reads exact receipts outside
   await using directory = await tmpdir()
   await Effect.runPromise(Effect.gen(function* () {
     const database = yield* Database.Service
-    const receipts = Array.from({ length: ActivityRestore.maxResults + 2 }, (_, index) => ({
-      preview_id: `apply-${index}`, approval_id: `approval-${index}`, target_id: `target-${index}`, generation: "1",
-      confirmed_at: index, source: path.join(directory.path, `source-${index}`), destination: path.join(directory.path, `custody-${index}`),
-      identity: `1:${index + 1}`, outcome: "Out" as const,
-    }))
+    const receipts = custodyReceipts(directory.path)
     yield* database.db.insert(ActivityApplyTable).values(receipts).run()
     yield* database.db.insert(ActivityRestoreTable).values(receipts.slice(1).map((row) => ({
       ...row, preview_id: `restore-${row.preview_id}`, apply_id: row.preview_id, outcome: "Restored" as const,
@@ -81,6 +77,31 @@ test("restore state prioritizes ongoing custody and reads exact receipts outside
     expect(yield* service.state(oldestRestored)).toEqual({ rows: [{ ...oldestRestored,
       source: path.join(directory.path, "source-1"), destination: path.join(directory.path, "custody-1"), outcome: "Restored" }], partial: false })
     expect(yield* service.state({ ...oldestRestored, approvalID: "approval-0" })).toEqual({ rows: [], partial: false })
+  }).pipe(Effect.provide(Database.layerFromPath(path.join(directory.path, "activity.sqlite"))), Effect.scoped))
+})
+
+test.each(["apply", "restore"] as const)("restore state prioritizes actionable custody over unresolved %s attempts", async (attempt) => {
+  await using directory = await tmpdir()
+  await Effect.runPromise(Effect.gen(function* () {
+    const database = yield* Database.Service
+    const receipts = custodyReceipts(directory.path)
+    yield* database.db.insert(ActivityApplyTable).values(receipts).run()
+    const blocked = receipts.slice(1).map((row) => ({
+      ...row, preview_id: `unknown-${row.preview_id}`, target_id: `unknown-${row.target_id}`, outcome: "Unknown" as const,
+      source: attempt === "apply" ? row.destination : `${row.source}-alias`, destination: `${row.destination}-alias`,
+    }))
+    if (attempt === "apply") yield* database.db.insert(ActivityApplyTable).values(blocked.map((row) => ({ ...row, identity: null }))).run()
+    if (attempt === "restore") yield* database.db.insert(ActivityRestoreTable).values(blocked.map((row) => ({
+      ...row, apply_id: row.preview_id,
+    }))).run()
+
+    const service = ActivityRestoreService.make(database)
+    const snapshot = yield* service.state()
+    expect(snapshot.partial).toBe(true)
+    expect(snapshot.rows).toHaveLength(ActivityRestore.maxResults)
+    expect(snapshot.rows[0]).toMatchObject({ approvalID: "approval-0", targetID: "target-0", outcome: "Out" })
+    expect(snapshot.rows.slice(1).every((row) => row.outcome === "Unknown")).toBe(true)
+    expect((yield* service.state({ approvalID: "approval-1", targetID: "target-1", generation: "1" })).rows[0]?.outcome).toBe("Unknown")
   }).pipe(Effect.provide(Database.layerFromPath(path.join(directory.path, "activity.sqlite"))), Effect.scoped))
 })
 
@@ -112,6 +133,14 @@ test.each(["refused", "unknown"] as const)("%s permits only safe retries after r
     expect((yield* restarted.state()).rows[0]?.outcome).toBe(scenario === "refused" ? "Out" : "Unknown")
   }).pipe(Effect.provide(Database.layerFromPath(filename)), Effect.scoped))
 })
+
+function custodyReceipts(root: string) {
+  return Array.from({ length: ActivityRestore.maxResults + 2 }, (_, index) => ({
+    preview_id: `apply-${index}`, approval_id: `approval-${index}`, target_id: `target-${index}`, generation: "1",
+    confirmed_at: index, source: path.join(root, `source-${index}`), destination: path.join(root, `custody-${index}`),
+    identity: `1:${index + 1}`, outcome: "Out" as const,
+  }))
+}
 
 test("persisted unresolved apply or restore fences aliases across generations", async () => {
   await using directory = await tmpdir()

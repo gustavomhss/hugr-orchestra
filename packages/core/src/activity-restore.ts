@@ -1,7 +1,8 @@
 export * as ActivityRestoreService from "./activity-restore"
 
 import { ActivityRestore } from "@orchestra/schema/activity-restore"
-import { and, desc, eq, inArray, or } from "drizzle-orm"
+import { and, desc, eq, exists, inArray, or, sql, type SQL, type SQLWrapper } from "drizzle-orm"
+import { alias } from "drizzle-orm/sqlite-core"
 import { Effect, Option } from "effect"
 import path from "node:path"
 import type { Database } from "./database/database"
@@ -21,6 +22,8 @@ export interface Interface {
 
 type Apply = typeof ActivityApplyTable.$inferSelect
 type Restorable = Apply & { identity: string }
+type Binding = Pick<Restorable, "target_id" | "source" | "destination" | "identity">
+type BindingColumns = Record<keyof Binding, SQLWrapper>
 
 function outReceipt(request: ActivityRestore.Request) {
   return and(eq(ActivityApplyTable.approval_id, request.approvalID), eq(ActivityApplyTable.target_id, request.targetID),
@@ -28,20 +31,18 @@ function outReceipt(request: ActivityRestore.Request) {
 }
 
 function restoreConflict(row: Restorable) {
+  const sameApply = eq(ActivityRestoreTable.apply_id, row.preview_id)
   return or(
-    and(eq(ActivityRestoreTable.apply_id, row.preview_id), eq(ActivityRestoreTable.outcome, "Restored")),
-    and(eq(ActivityRestoreTable.outcome, "Unknown"),
-      or(eq(ActivityRestoreTable.target_id, row.target_id), eq(ActivityRestoreTable.source, row.source),
-        eq(ActivityRestoreTable.destination, row.source), eq(ActivityRestoreTable.source, row.destination),
-        eq(ActivityRestoreTable.destination, row.destination), eq(ActivityRestoreTable.identity, row.identity))),
+    and(sameApply, eq(ActivityRestoreTable.outcome, "Restored")),
+    unresolvedOverlap(ActivityRestoreTable, row, sameApply),
   )
 }
 
-function applyConflict(row: Restorable) {
-  return and(eq(ActivityApplyTable.outcome, "Unknown"),
-    or(eq(ActivityApplyTable.target_id, row.target_id), eq(ActivityApplyTable.source, row.source),
-      eq(ActivityApplyTable.destination, row.source), eq(ActivityApplyTable.source, row.destination),
-      eq(ActivityApplyTable.destination, row.destination), eq(ActivityApplyTable.identity, row.identity)))
+function unresolvedOverlap(attempt: BindingColumns & { outcome: SQLWrapper }, row: Binding | BindingColumns, sameApply?: SQL) {
+  return and(eq(attempt.outcome, "Unknown"),
+    or(sameApply, eq(attempt.target_id, row.target_id), eq(attempt.source, row.source),
+      eq(attempt.destination, row.source), eq(attempt.source, row.destination),
+      eq(attempt.destination, row.destination), eq(attempt.identity, row.identity)))
 }
 
 export function make(database: Database.Interface, options: { authority?: Authority; now?: () => number } = {}): Interface {
@@ -55,24 +56,26 @@ export function make(database: Database.Interface, options: { authority?: Author
         if (decoded && Option.isNone(decoded)) return { rows: [], partial: false }
         const restored = database.db.select({ applyID: ActivityRestoreTable.apply_id }).from(ActivityRestoreTable)
           .where(eq(ActivityRestoreTable.outcome, "Restored"))
-        // Historical Apply receipts remain Out after Restore. Keep open custody ahead of that history.
-        const rows = decoded
-          ? yield* database.db.select().from(ActivityApplyTable).where(outReceipt(decoded.value)).all()
-          : yield* database.db.select().from(ActivityApplyTable).where(eq(ActivityApplyTable.outcome, "Out"))
-            .orderBy(inArray(ActivityApplyTable.preview_id, restored), desc(ActivityApplyTable.confirmed_at), ActivityApplyTable.target_id)
-            .limit(ActivityRestore.maxResults + 1).all()
-        const result = yield* Effect.forEach(rows.slice(0, ActivityRestore.maxResults), (row) => Effect.gen(function* () {
-          if (!valid(row)) return undefined
-          const attempt = yield* database.db.select().from(ActivityRestoreTable).where(and(
-            eq(ActivityRestoreTable.apply_id, row.preview_id), or(eq(ActivityRestoreTable.outcome, "Unknown"), eq(ActivityRestoreTable.outcome, "Restored")),
-          )).get()
-          const conflict = attempt ?? (yield* database.db.select().from(ActivityRestoreTable).where(restoreConflict(row)).get())
-            ?? (yield* database.db.select().from(ActivityApplyTable).where(applyConflict(row)).get())
-          const outcome = conflict?.outcome === "Restored" ? "Restored" : conflict ? "Unknown" : "Out"
-          return { approvalID: row.approval_id, targetID: row.target_id, generation: row.generation,
-            source: row.source, destination: row.destination, outcome } satisfies ActivityRestore.Row
-        }))
-        return { rows: result.filter((row) => row !== undefined), partial: rows.length > ActivityRestore.maxResults }
+        const pendingRestore = database.db.select({ id: ActivityRestoreTable.preview_id }).from(ActivityRestoreTable)
+          .where(unresolvedOverlap(ActivityRestoreTable, ActivityApplyTable, eq(ActivityRestoreTable.apply_id, ActivityApplyTable.preview_id)))
+        const applyAttempt = alias(ActivityApplyTable, "apply_attempt")
+        const pendingApply = database.db.select({ id: applyAttempt.preview_id }).from(applyAttempt)
+          .where(unresolvedOverlap(applyAttempt, ActivityApplyTable))
+        // Keep actionable custody visible even when the bounded list contains blocked attempts and history.
+        const rank = sql<number>`case
+          when ${inArray(ActivityApplyTable.preview_id, restored)} then 2
+          when ${exists(pendingRestore)} or ${exists(pendingApply)} then 1
+          else 0 end`.as("restore_rank")
+        const rows = yield* database.db.select({ apply: ActivityApplyTable, rank }).from(ActivityApplyTable)
+          .where(decoded ? outReceipt(decoded.value) : eq(ActivityApplyTable.outcome, "Out"))
+          .orderBy(rank, desc(ActivityApplyTable.confirmed_at), ActivityApplyTable.target_id)
+          .limit(decoded ? 1 : ActivityRestore.maxResults + 1).all()
+        const result = rows.slice(0, ActivityRestore.maxResults).filter((row) => valid(row.apply)).map((row) => ({
+          approvalID: row.apply.approval_id, targetID: row.apply.target_id, generation: row.apply.generation,
+          source: row.apply.source, destination: row.apply.destination,
+          outcome: row.rank === 2 ? "Restored" : row.rank === 1 ? "Unknown" : "Out",
+        } satisfies ActivityRestore.Row))
+        return { rows: result, partial: rows.length > ActivityRestore.maxResults }
       })
     },
     preview(request) {
@@ -83,7 +86,7 @@ export function make(database: Database.Interface, options: { authority?: Author
         const row = yield* database.db.select().from(ActivityApplyTable).where(outReceipt(decoded.value)).get()
         if (!row || !valid(row)) return undefined
         if (yield* database.db.select().from(ActivityRestoreTable).where(restoreConflict(row)).get()) return undefined
-        if (yield* database.db.select().from(ActivityApplyTable).where(applyConflict(row)).get()) return undefined
+        if (yield* database.db.select().from(ActivityApplyTable).where(unresolvedOverlap(ActivityApplyTable, row)).get()) return undefined
         const time = now()
         for (const [id, entry] of previews) if (entry.preview.expiresAt <= time) previews.delete(id)
         if (previews.size >= 64) return undefined
@@ -115,7 +118,7 @@ export function make(database: Database.Interface, options: { authority?: Author
           const row = yield* tx.select().from(ActivityApplyTable).where(eq(ActivityApplyTable.preview_id, entry.apply.preview_id)).get()
           if (!row || !valid(row) || JSON.stringify(row) !== JSON.stringify(entry.apply)) return false
           if (yield* tx.select().from(ActivityRestoreTable).where(restoreConflict(row)).get()) return false
-          if (yield* tx.select().from(ActivityApplyTable).where(applyConflict(row)).get()) return false
+          if (yield* tx.select().from(ActivityApplyTable).where(unresolvedOverlap(ActivityApplyTable, row)).get()) return false
           yield* tx.insert(ActivityRestoreTable).values({ preview_id: receipt.previewID, apply_id: row.preview_id,
             approval_id: row.approval_id, target_id: row.target_id, generation: row.generation, confirmed_at: now(),
             source: row.source, destination: row.destination, identity: row.identity, outcome: "Unknown" }).run()
