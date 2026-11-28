@@ -2,7 +2,11 @@ export * as ActivityStopQueryAuthority from "./activity-stop-query-authority"
 
 import { ActivityStopQueryPreview } from "./activity-stop-query-preview"
 
-type Plan = NonNullable<ReturnType<typeof ActivityStopQueryPreview.prepare>>
+type Named = { readonly executable: string; readonly owner: string; readonly memberNames: readonly { readonly id: string; readonly name: string }[] }
+type Plan = Omit<NonNullable<ReturnType<typeof ActivityStopQueryPreview.prepare>>, "selected" | "kept"> & {
+  readonly selected: readonly (ActivityStopQueryPreview.Entry & Named)[]
+  readonly kept: readonly (ActivityStopQueryPreview.Kept & Named)[]
+}
 type Scope = { readonly ownerID: string; readonly instanceID: string }
 export type Preview = Plan & { readonly token: string; readonly expiresAt: number }
 export type Confirmation = {
@@ -17,10 +21,15 @@ export type Confirmation = {
  * The source must supply a complete authoritative inventory, including native member identities.
  * The effect must fence identities and generations at dispatch; this module cannot make the
  * intervening read and native operation atomic. It must report uncertain effects as failures.
+ * reserve must atomically fence overlapping targets across authority instances and restarts.
+ * finish must retain that durable fence for both submitted and unknown outcomes until an
+ * independent reconciliation proves it safe to release; only not-dispatched can release it.
  */
 export function make(dependencies: {
   readonly read: (scope: Scope) => Promise<ActivityStopQueryPreview.Snapshot | undefined>
   readonly authorizeHuman: (input: { readonly humanID: string; readonly proof: unknown; readonly preview: Preview }) => Promise<boolean>
+  readonly reserve: (input: { readonly scope: Scope; readonly humanID: string; readonly targets: Plan["selected"] }) => Promise<string | undefined>
+  readonly finish: (reservation: string, outcome: "not-dispatched" | "submitted" | "unknown") => Promise<void>
   readonly stopBatch: (input: { readonly scope: Scope; readonly humanID: string; readonly targets: Plan["selected"] }) => Promise<void>
   readonly now?: () => number
 }) {
@@ -34,7 +43,7 @@ export function make(dependencies: {
     if (!snapshot || snapshot.ownerID !== scope.ownerID || snapshot.instanceID !== scope.instanceID ||
       !isArray(snapshot.records) || snapshot.records.some((record) => !record || record.state === "unknown" || record.inspectionFailed)) return
     const plan = ActivityStopQueryPreview.prepare({ snapshot, query })
-    if (!plan || snapshot.records.some((record) => record.members.some((member) =>
+    if (!plan || snapshot.records.some((record) => !record.owner.trim() || !record.executable.trim() || record.members.some((member) =>
       !/^[1-9][0-9]{0,9}:[1-9][0-9]{0,19}$/.test(member.id) || typeof member.name !== "string" || !member.name.trim()))) return
     // Canonicalize order while retaining every trusted filter and control field for drift detection.
     const inventory = JSON.stringify({ ownerID: snapshot.ownerID, instanceID: snapshot.instanceID, complete: snapshot.complete,
@@ -44,7 +53,13 @@ export function make(dependencies: {
         durableStopMark: record.durableStopMark, members: [...record.members].sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
           .map((member) => ({ id: member.id, name: member.name })), stoppedMembers: [...record.stoppedMembers].sort(),
       })) })
-    return { plan, inventory }
+    const named = (entry: ActivityStopQueryPreview.Entry) => {
+      const record = snapshot.records.find((item) => item.recordID === entry.recordID)!
+      return { executable: record.executable, owner: record.owner,
+        memberNames: entry.members.map((id) => ({ id, name: record.members.find((member) => member.id === id)!.name! })) }
+    }
+    return { plan: { ...plan, selected: plan.selected.map((entry) => ({ ...entry, ...named(entry) })),
+      kept: plan.kept.map((entry) => ({ ...entry, ...named(entry) })) }, inventory }
   }
 
   return {
@@ -82,16 +97,29 @@ export function make(dependencies: {
           ownerID: stored.preview.ownerID, instanceID: stored.preview.instanceID, query: stored.preview.query,
           selected: stored.preview.selected, kept: stored.preview.kept,
         }) || !Number.isFinite(now()) || now() >= stored.preview.expiresAt) return "refused"
-        try {
-          uncertain = true
-          await dependencies.stopBatch({ scope, humanID: input.humanID, targets: structuredClone(stored.preview.selected) })
+        const targets = structuredClone(stored.preview.selected)
+        uncertain = true
+        const reservation = await dependencies.reserve({ scope, humanID: input.humanID, targets: structuredClone(targets) })
+        if (!reservation) {
           uncertain = false
-          return "submitted"
+          return "refused"
+        }
+        if (!Number.isFinite(now()) || now() >= stored.preview.expiresAt) {
+          await dependencies.finish(reservation, "not-dispatched")
+          uncertain = false
+          return "refused"
+        }
+        try {
+          await dependencies.stopBatch({ scope, humanID: input.humanID, targets })
         } catch {
+          await dependencies.finish(reservation, "unknown")
           return "outcome-unknown"
         }
+        await dependencies.finish(reservation, "submitted")
+        uncertain = false
+        return "submitted"
       } catch {
-        return "refused"
+        return uncertain ? "outcome-unknown" : "refused"
       } finally {
         locked = false
       }

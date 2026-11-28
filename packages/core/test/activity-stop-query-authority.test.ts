@@ -21,6 +21,8 @@ function fixture() {
   const service = ActivityStopQueryAuthority.make({
     read: async () => structuredClone(current),
     authorizeHuman: async ({ humanID, proof }) => authorized && humanID === "human" && proof === "verified",
+    reserve: async () => "reservation",
+    finish: async () => {},
     stopBatch: async ({ targets }) => { calls++; batches.push(targets.flatMap((target) => [...target.members])) },
     now: () => clock,
   })
@@ -38,6 +40,8 @@ describe("stop query authority", () => {
     const preview = (await item.service.preview(scope))!
     expect(preview.selected[0].treeID).toBe("tree-one")
     expect(preview.kept[0].treeID).toBe("tree-two")
+    expect(preview.selected[0]).toMatchObject({ executable: "Bun", owner: "backend", memberNames: [{ id: "42:123", name: "worker" }] })
+    expect(preview.kept[0]).toMatchObject({ executable: "Node", owner: "backend", memberNames: [{ id: "43:124", name: "other" }] })
     expect(await item.service.confirm(confirmation(preview))).toBe("submitted")
     expect(item.batches).toEqual([["42:123"]])
     expect(await item.service.confirm(confirmation(preview))).toBe("refused")
@@ -77,6 +81,7 @@ describe("stop query authority", () => {
     let release: (() => void) | undefined
     let calls = 0
     const service = ActivityStopQueryAuthority.make({ read: async () => structuredClone(source), authorizeHuman: async () => true,
+      reserve: async () => "reservation", finish: async () => {},
       stopBatch: async () => { calls++; await new Promise<void>((resolve) => { release = resolve }); throw new Error("uncertain") } })
     const first = (await service.preview(scope))!
     const second = (await service.preview(scope))!
@@ -92,4 +97,42 @@ describe("stop query authority", () => {
     expect(await service.preview(scope)).toBeUndefined()
     expect(calls).toBe(1)
   })
+  test("durable reservation prevents a second authority from dispatching after restart", async () => {
+    let reserved = false
+    let calls = 0
+    const outcomes: string[] = []
+    const dependencies = {
+      read: async () => structuredClone(source), authorizeHuman: async () => true,
+      reserve: async () => { if (reserved) return; reserved = true; return "durable" },
+      finish: async (_id: string, outcome: "not-dispatched" | "submitted" | "unknown") => {
+        outcomes.push(outcome)
+        if (outcome === "not-dispatched") reserved = false
+      },
+      stopBatch: async () => { calls++ },
+    }
+    const first = ActivityStopQueryAuthority.make(dependencies)
+    const second = ActivityStopQueryAuthority.make(dependencies)
+    const previewA = (await first.preview(scope))!
+    const previewB = (await second.preview(scope))!
+    expect(await first.confirm(confirmation(previewA))).toBe("submitted")
+    expect(await second.confirm(confirmation(previewB))).toBe("refused")
+    const restarted = ActivityStopQueryAuthority.make(dependencies)
+    const previewC = (await restarted.preview(scope))!
+    expect(await restarted.confirm(confirmation(previewC))).toBe("refused")
+    expect(outcomes).toEqual(["submitted"])
+    expect(calls).toBe(1)
+  })
+  test("expiry after reservation settles without dispatch", async () => {
+    let clock = 1
+    const outcomes: string[] = []
+    let calls = 0
+    const service = ActivityStopQueryAuthority.make({ read: async () => structuredClone(source), authorizeHuman: async () => true,
+      reserve: async () => { clock = 60_001; return "durable" },
+      finish: async (_id, outcome) => { outcomes.push(outcome) }, stopBatch: async () => { calls++ }, now: () => clock })
+    const preview = (await service.preview(scope))!
+    expect(await service.confirm(confirmation(preview))).toBe("refused")
+    expect(outcomes).toEqual(["not-dispatched"])
+    expect(calls).toBe(0)
+  })
+
 })
