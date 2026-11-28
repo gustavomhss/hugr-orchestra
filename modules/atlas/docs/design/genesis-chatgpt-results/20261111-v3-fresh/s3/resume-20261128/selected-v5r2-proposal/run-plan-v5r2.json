@@ -1,7 +1,7 @@
 {
   "schema": "genesis-s3-operation-plan/v1",
   "state": "READY",
-  "operation": "publish",
+  "operation": "read",
   "execution_id": "s3-v5r2-close-20261128",
   "source_revision": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
   "protocol_revision": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
@@ -45,11 +45,11 @@
     "sha256": "d4d9019ed2a25090f158775ff1a96743cb239659d53d8dc5a7adc7f7ea6517c4"
   },
   "restore": {
-    "run_id": 46191678416,
-    "artifact_id": 15282505537,
-    "archive_sha256": "afbd70b4647372bcbff5d90a5682b5fbf6431dce4f06cd1cc21abc2aa72726c0",
+    "run_id": 46192474652,
+    "artifact_id": 15282537025,
+    "archive_sha256": "ca58b0495bbd2335be3f0edb5473490348723901808e4dc6b151337f0beb0c3d",
     "candidate_id": "cd55351ed3b9d5cbe1648d0c07570a0bbb24d00e5c5f5af11801f59aa8a96421",
-    "ownership_manifest": null
+    "ownership_manifest": "8f21e321bd7c3b5800636eb88fce87e0e38156de83411bce8247d637517e12f3"
   },
   "binding": {
     "commit": "77277a11e644ebb689ae6c03bb172ffde9c0b652",
@@ -141,7 +141,120 @@
       "byte_length": 207
     }
   },
-  "queries": [],
+  "queries": [
+    {
+      "operation": "index",
+      "query": {
+        "scope": "orchestra.s3.agents",
+        "need": "entry"
+      },
+      "request_id": "index-entry",
+      "consumer_id": "/root/s3_consumer_c1",
+      "request_ref": {
+        "commit": "70a833b31d5091bc6c0e60bde30a2ee84fe5781e",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/index-requests/C1.json",
+        "git_blob_sha": "683aa9df13968d07a0eeed2c00fdf36d7917d442",
+        "byte_length": 483,
+        "sha256": "0346e3f38ec8804de7317ff35b9ff559cdb1970275343a511887efb407f37d3e"
+      }
+    },
+    {
+      "operation": "index",
+      "query": {
+        "scope": "orchestra.s3.agents",
+        "need": "ownership"
+      },
+      "request_id": "index-ownership",
+      "consumer_id": "/root/s3_consumer_c1",
+      "request_ref": {
+        "commit": "70a833b31d5091bc6c0e60bde30a2ee84fe5781e",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/index-requests/C1.json",
+        "git_blob_sha": "683aa9df13968d07a0eeed2c00fdf36d7917d442",
+        "byte_length": 483,
+        "sha256": "0346e3f38ec8804de7317ff35b9ff559cdb1970275343a511887efb407f37d3e"
+      }
+    },
+    {
+      "operation": "index",
+      "query": {
+        "scope": "orchestra.s3.agents",
+        "need": "maintenance"
+      },
+      "request_id": "index-maintenance",
+      "consumer_id": "/root/s3_consumer_c1",
+      "request_ref": {
+        "commit": "70a833b31d5091bc6c0e60bde30a2ee84fe5781e",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/index-requests/C1.json",
+        "git_blob_sha": "683aa9df13968d07a0eeed2c00fdf36d7917d442",
+        "byte_length": 483,
+        "sha256": "0346e3f38ec8804de7317ff35b9ff559cdb1970275343a511887efb407f37d3e"
+      }
+    },
+    {
+      "operation": "index",
+      "query": {
+        "scope": "orchestra.s3.agents",
+        "need": "component"
+      },
+      "request_id": "index-component",
+      "consumer_id": "/root/s3_consumer_c2",
+      "request_ref": {
+        "commit": "70a833b31d5091bc6c0e60bde30a2ee84fe5781e",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/index-requests/C2.json",
+        "git_blob_sha": "ec629b59e61c70ee890f2a90123778db8afa196e",
+        "byte_length": 1130,
+        "sha256": "3f2d891beb815f7ed7ad9b0e88fc49163254bb1b470292727635a4077dbda1d9"
+      }
+    },
+    {
+      "operation": "index",
+      "query": {
+        "scope": "orchestra.s3.agents",
+        "need": "flow"
+      },
+      "request_id": "index-flow",
+      "consumer_id": "/root/s3_consumer_c2",
+      "request_ref": {
+        "commit": "70a833b31d5091bc6c0e60bde30a2ee84fe5781e",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/index-requests/C2.json",
+        "git_blob_sha": "ec629b59e61c70ee890f2a90123778db8afa196e",
+        "byte_length": 1130,
+        "sha256": "3f2d891beb815f7ed7ad9b0e88fc49163254bb1b470292727635a4077dbda1d9"
+      }
+    },
+    {
+      "operation": "index",
+      "query": {
+        "scope": "orchestra.s3.agents",
+        "need": "evidence"
+      },
+      "request_id": "index-evidence",
+      "consumer_id": "/root/s3_consumer_c2",
+      "request_ref": {
+        "commit": "70a833b31d5091bc6c0e60bde30a2ee84fe5781e",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/index-requests/C2.json",
+        "git_blob_sha": "ec629b59e61c70ee890f2a90123778db8afa196e",
+        "byte_length": 1130,
+        "sha256": "3f2d891beb815f7ed7ad9b0e88fc49163254bb1b470292727635a4077dbda1d9"
+      }
+    },
+    {
+      "operation": "index",
+      "query": {
+        "scope": "orchestra.s3.agents",
+        "need": "operational"
+      },
+      "request_id": "index-operational",
+      "consumer_id": "/root/s3_consumer_c4",
+      "request_ref": {
+        "commit": "70a833b31d5091bc6c0e60bde30a2ee84fe5781e",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/index-requests/C4.json",
+        "git_blob_sha": "f803eca37140664e378f00fb2816bbf73cea0881",
+        "byte_length": 576,
+        "sha256": "a02874d700b57efceec7dbd38655885133174cbd23279307a74fee65f1d2e48b"
+      }
+    }
+  ],
   "semantic_review_status": "PASS_EXACT_V5R2_ENTRY_AND_RETAINED_TEN",
   "historical_review_note": "The same ten bodies keep their existing decisions. J1 and J2 of this execution reviewed the exact changed entry and will review the resulting exact runtime binding."
 }
