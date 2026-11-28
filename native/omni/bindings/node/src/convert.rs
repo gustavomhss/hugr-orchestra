@@ -11,8 +11,8 @@ use napi::{Env, ValueType};
 use napi_derive::napi;
 
 use hugr_omni::{
-    CancellationToken, Chunk, Command, Data, DroppedBytes, Exit, Line, MemoryLimit, ProcessInfo, PtySize, Reason, RunOutput, Stdin,
-    Stream, binding,
+    CancellationToken, Chunk, Command, Data, DroppedBytes, Exit, Line, MemoryLimit, ProcessInfo, PtySize, Reason,
+    RunOutput, Stdin, Stream, binding,
 };
 
 use crate::error;
