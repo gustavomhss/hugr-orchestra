@@ -1,0 +1,49 @@
+{
+  "schema": "genesis-s3-scoped-domain-review/v1",
+  "scope": "Local reconstructed maintenance delta and shared recovery compatibility. Only GO-A4, SC-3 and AC-07; whole-domain final review remains open.",
+  "reviewed_draft_matrix_sha256": "19798c146f9c4d04f52d38a30d25f1d8b926488ee7a3d3cd8d326ea5b2c8a2e8",
+  "semantic_package_sha256": "01ee6bb04eb80f6a00197cf104f68d04255ba93cb8bb97c5a8dabfd401ee86b5",
+  "candidate_id": "cd55351ed3b9d5cbe1648d0c07570a0bbb24d00e5c5f5af11801f59aa8a96421",
+  "manifest": "8f21e321bd7c3b5800636eb88fce87e0e38156de83411bce8247d637517e12f3",
+  "reviewed_criteria": [
+    "GO-A4",
+    "SC-3",
+    "AC-07"
+  ],
+  "evidence": {
+    "maintenance_run": 46197724400,
+    "shared_recovery_run": 43343953480,
+    "installed_dependency_control_run": 46157365177,
+    "normative_lines": [
+      55,
+      144,
+      171
+    ],
+    "review_transport": "Same two independent S3 closing reviewers; frozen criteria and direct test assertions supplied in a supplement after each requested evidence."
+  },
+  "decisions": [
+    {
+      "reviewer": "/root/s3_close_j1",
+      "dispositions": {
+        "GO-A4": "PASS",
+        "SC-3": "PASS",
+        "AC-07": "PASS"
+      },
+      "rationale": "M0 and M1 support the stated incrementality criteria. The mapped NR1 predicates cover interruption, durable reuse, incompatible rollback and concurrent complete-manifest reads; M2 and M3 supply the S3-specific stale-current refusal, labelled historical access and private reopen evidence.",
+      "remaining": "Common controls, custody, economics and exact final scope remain unresolved. DOD-7 remains ROOT-only and is not a condition of these local dispositions."
+    },
+    {
+      "reviewer": "/root/s3_close_j2",
+      "dispositions": {
+        "GO-A4": "PASS for the stated local M0/M1 scope: the observed affected and independent sets, unchanged results and bounded fresh work support the supplied maintenance semantics.",
+        "SC-3": "PASS for the stated local M0/M1 scope: independent knowledge was preserved and unchanged work required no new interpretation calls.",
+        "AC-07": "PASS for local mechanical recovery: the compatible NR1 controls cover interruption, resume, drift, rollback and concurrent reads; S3 M2/M3 add scoped HOLD, historical-read and durable-reopen evidence."
+      },
+      "remaining_findings": [
+        "Common-control, custody, economics and exact final-scope dispositions remain open where identified in the matrix.",
+        "DOD-7 is ROOT-owned and is not a reason to hold S3 locally.",
+        "Whole-domain completeness remains pending."
+      ]
+    }
+  ]
+}

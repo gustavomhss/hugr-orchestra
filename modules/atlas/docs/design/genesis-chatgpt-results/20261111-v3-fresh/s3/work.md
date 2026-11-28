@@ -1,5 +1,13 @@
 # S3 — Maestro, Relay, especialistas e integrações
 
+## Retomada em `genesis-s3-resume`
+
+A publicação isolada dos 11 artefatos, as sete respostas com aceite duplo e os quatro casos reconstruídos de manutenção têm recibos vinculados ao manifesto. Os quatro casos passaram no run [46197724400](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46197724400). Os registros anteriores seguem abaixo com o contexto da execução original.
+
+A [matriz atual](resume-20261128/selected-v5r2-proposal/delivery-criteria.json) preserva os 50 critérios e vincula a manutenção reconstruída, o uso observável e a prova comum de recuperação que pôde ser comparada byte a byte. A conclusão local ainda depende da disposição dos critérios abertos, dos pareceres finais e do selo. A [síntese da entrega](resume-20261128/selected-v5r2-proposal/CLOSURE.md) explica a linhagem e aponta os recibos.
+
+## Checkpoint da execução original
+
 Estado: **IN_PROGRESS — execução original nativa ativa**.
 
 Execução: `bdac971f-e4ee-40e5-ad9b-30d659303bab`. Branch exclusiva: `genesis-fresh-s3`. Fonte: `1cde2ff7a71bcf7aecb5d030917b577165135d38`; protocolo: `ee2521a5b966bd505cc95bd1c733e09e12f33531`; campanha lógica `20261111-v1`, resultados `20261111-v3-fresh`.

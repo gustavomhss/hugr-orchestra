@@ -1,0 +1,689 @@
+{
+  "schema": "genesis-s3-delivery-criteria/v1",
+  "registry": {
+    "commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+    "path": ".orchestra/skills/execute-genesis/references/criteria.json",
+    "sha256": "8f86bdd36949185df39f729a2de16c5ea7166ccd1638f74b197cad60d1551116"
+  },
+  "scope": "orchestra.s3.agents",
+  "global_complement": {
+    "owner": "ROOT",
+    "status": "DEFERRED_TO_INTEGRATION"
+  },
+  "evidence_groups": {
+    "content": {
+      "refs": [
+        {
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/closing-lineage.json",
+          "sha256": "749d25ba13d27eeb7d84403eb4aa813a3cb9fcd09001b2ca86c9db3a9868e406"
+        },
+        {
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/binding-close/approval.json",
+          "sha256": "b2b49a7ab7d0a134df34354f240d6e010cc7a31862e3bc2092d2699b3a04e4b0"
+        }
+      ],
+      "meaning": "Eleven supported artifact bodies bound to fresh exact runtime decisions. Ten semantic acceptances retained; the two judges reviewed only the changed entry."
+    },
+    "consumer": {
+      "refs": [
+        {
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/consumer-verdicts.json",
+          "sha256": "c2e34406095a3a81c1223b5981af40cf1752492c95038efb474a0c6431144fef"
+        },
+        {
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-observation.json",
+          "sha256": "63acdcce3daa57e069457766840918985bdd8f889e86e25117f707f048737a96"
+        }
+      ],
+      "meaning": "Seven fixed questions, two independent final PASS judgments per effective answer, real index/read and measured bounds."
+    },
+    "publication": {
+      "refs": [
+        {
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/publication-close/published-ownership-manifest.json",
+          "sha256": "5ce59b04bb5fa1a14eb3d8a9a450e080e3a30e72434f388c987d315aab87d28c"
+        },
+        {
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/publication-close/publish.stdout.json",
+          "sha256": "bd20f0e73c59d9d321c6d441f30801f4b6f795563c8dff4cb3c394453e536032"
+        },
+        {
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-evidence/guards-receipt.json",
+          "sha256": "4f3b4f0bc7e36c184fda05ed2c2e0be16be3bc707bad307bd185c9c487617dca"
+        }
+      ],
+      "meaning": "Governed isolated emission, current readback and scoped hosted gates on the exact runtime."
+    },
+    "impact": {
+      "refs": [
+        {
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/maintenance-close/maintenance-impact.stdout.json",
+          "sha256": "7014a9b466367b74acbe0f0429ab99577775967bca13c00b37a98c0ebe937b2f"
+        },
+        {
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/maintenance-close/impact-oracle.json",
+          "sha256": "dfbfbbee9b700e537609210ebd50e7a6d37b389f6c9a2b6983081d895c2b135c"
+        }
+      ],
+      "meaning": "Unchanged observations, real bound source byte change, exact seven-artifact effect, native reader refusal, labelled historical read and restored source. No recipe rebuild or failure-resume execution."
+    },
+    "custody": {
+      "refs": [
+        {
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/custody-report.md",
+          "sha256": "dab546319238f4c5b50d2f29b09f0247a6ebdb2d23995001adb7c7313f5e2038"
+        },
+        {
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/original-export-request.md",
+          "sha256": "c4783e54882d179255bc7c0d8455e629aa8d98b442ce34cbd74862cfce383bce"
+        }
+      ],
+      "meaning": "Full historical upper package and original M0–M3 driver, mutations and expected outputs remain unavailable. Later exact adopted evidence has preserved lineage."
+    },
+    "rebuilt_maintenance": {
+      "refs": [
+        {
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/maintenance-rebuilt/results.json",
+          "sha256": "b8a1869111ff20caa740d6a230f20b82b3ec24c938e8a30e35f85ea6854fce20"
+        },
+        {
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/maintenance-rebuilt/oracle-v2.json",
+          "sha256": "dd102d8fcd5e4c120b11c5bdae3949d47bdfd09152da445abdc112d18b3781c0"
+        },
+        {
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/maintenance-rebuilt/run-46197724400/guards.receipt.json",
+          "sha256": "4a0f3c5eff7661753388c3ebecb73bfed1c0a8866fb1376febd72f20559fd77f"
+        }
+      ],
+      "meaning": "Four new cases authorized during recovery, frozen before execution, and passed in Actions 46197724400. Original M0–M3 recipe custody remains historical."
+    },
+    "observable_usage": {
+      "refs": [
+        {
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/consumer-verdicts.json",
+          "sha256": "c2e34406095a3a81c1223b5981af40cf1752492c95038efb474a0c6431144fef"
+        },
+        {
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/visible-ledger.json",
+          "sha256": "25af16535fa0f2a2460149a425234386da3510510f61d6276f22052a3efdcc76"
+        },
+        {
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/maintenance-rebuilt/results.json",
+          "sha256": "b8a1869111ff20caa740d6a230f20b82b3ec24c938e8a30e35f85ea6854fce20"
+        }
+      ],
+      "meaning": "Exact counts are reported where captured. Provider attempts, billed tokens, cost and campaign-wide reservation enforcement remain unverified."
+    },
+    "shared_recovery_controls": {
+      "refs": [
+        {
+          "commit": "c4f1a608495fc26927bc16e5c5d5ea4ad8e5b324",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/resume-20261128/runtime-qualification/evidence/common-controls-excerpts.md",
+          "sha256": "9ca347da5b90b49745d24c5fb87a13f528540de7eb176de55b51fbd2a41b1a69"
+        },
+        {
+          "commit": "c4f1a608495fc26927bc16e5c5d5ea4ad8e5b324",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/resume-20261128/runtime-qualification/handoff-noble.json",
+          "sha256": "7872de5a716d2e351ef2ed2e7d651a6c9313f86c7ac57e199947fa65a705e68e"
+        },
+        {
+          "commit": "db9b4235022c4df32fe3bfd4faeea8adcd69abb7",
+          "path": "modules/atlas/packages/adapter-io/test/genesis-native-recovery.test.ts",
+          "sha256": "8e33b9721ef0ea7b8979a696c9493c53d069483d727f64e327c4165341e7bcb4"
+        },
+        {
+          "commit": "9b0188b2be5ea69638dff8a44e3e931b4d6d8b10",
+          "path": "modules/atlas/packages/adapter-io/test/genesis-native-recovery.test.ts",
+          "sha256": "8e33b9721ef0ea7b8979a696c9493c53d069483d727f64e327c4165341e7bcb4"
+        }
+      ],
+      "historical_run_id": 43343953480,
+      "runtime_delta": [
+        "modules/atlas/packages/adapter-io/test/evaluation-runtime-noble.test.ts",
+        "modules/atlas/packages/kernel/package.json",
+        "modules/atlas/package-lock.json"
+      ],
+      "meaning": "NR1-01 through NR1-04 passed on the earlier shared runtime. The recovery fixture and Atlas package implementations are unchanged. The manifest/lockfile explicitly add the already resolved Noble 1.8.0 dependency to kernel; the later run verifies installed dependency identity. Read this as compatible evidence for the specific common recovery controls, not an exact-SHA retest or proof of every required shared invalid-state control."
+    },
+    "scoped_domain_review": {
+      "refs": [
+        {
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/recovery-compatibility-reviews.json",
+          "sha256": "d4ef0e70f1f7b8876f15a6bdcd59138170a6341e11cadb1e1f4d8eeedf4ff5cc"
+        }
+      ],
+      "meaning": "Two independent scoped PASS decisions for GO-A4, SC-3 and AC-07 on the existing candidate. The matrix update records those dispositions."
+    }
+  },
+  "rows": [
+    {
+      "id": "GO-A1",
+      "local_status": "PASS",
+      "evidence": [
+        "content",
+        "consumer"
+      ],
+      "local_disposition": "Local exact package and fixed consumption cases passed.",
+      "normative_source_line": 52
+    },
+    {
+      "id": "GO-A2",
+      "local_status": "PASS",
+      "evidence": [
+        "content",
+        "consumer"
+      ],
+      "local_disposition": "Local exact package and fixed consumption cases passed.",
+      "normative_source_line": 53
+    },
+    {
+      "id": "GO-A3",
+      "local_status": "PASS",
+      "evidence": [
+        "content",
+        "consumer"
+      ],
+      "local_disposition": "Local exact package and fixed consumption cases passed.",
+      "normative_source_line": 54
+    },
+    {
+      "id": "GO-A4",
+      "local_status": "PASS",
+      "evidence": [
+        "impact",
+        "custody",
+        "rebuilt_maintenance",
+        "scoped_domain_review"
+      ],
+      "local_disposition": "The own-domain document change rebuilt the affected surface through the governed dependency and validation path. The resulting content stabilized; the unchanged manifest was reused with zero recipe calls.",
+      "normative_source_line": 55
+    },
+    {
+      "id": "GO-A5",
+      "local_status": "PASS",
+      "evidence": [
+        "publication",
+        "impact"
+      ],
+      "local_disposition": "Local governable import, pinned typecheck/guards and exact present, stale and historical read controls. Integrated repository-wide gates are reserved to ROOT.",
+      "normative_source_line": 56
+    },
+    {
+      "id": "GO-A6",
+      "local_status": "PASS",
+      "evidence": [
+        "content",
+        "consumer"
+      ],
+      "local_disposition": "Existing bodies and approvals were selected by exact identity. Targeted consumer corrections used the already captured Atlas body receipts.",
+      "normative_source_line": 57
+    },
+    {
+      "id": "GO-A7",
+      "local_status": "PASS",
+      "evidence": [
+        "content",
+        "consumer"
+      ],
+      "local_disposition": "Local exact package and fixed consumption cases passed.",
+      "normative_source_line": 58
+    },
+    {
+      "id": "GO-I1",
+      "local_status": "HOLD",
+      "evidence": [
+        "content",
+        "custody"
+      ],
+      "local_disposition": "Known original evidence and replacement lineage are preserved. Original upper custody and its exact recovery/migration disposition remain incomplete.",
+      "normative_source_line": 120
+    },
+    {
+      "id": "GO-I2",
+      "local_status": "PASS",
+      "evidence": [
+        "content",
+        "consumer"
+      ],
+      "local_disposition": "Local exact package and fixed consumption cases passed.",
+      "normative_source_line": 121
+    },
+    {
+      "id": "GO-I3",
+      "local_status": "PASS",
+      "evidence": [
+        "publication",
+        "impact"
+      ],
+      "local_disposition": "Local governable import, pinned typecheck/guards and exact present, stale and historical read controls. Integrated repository-wide gates are reserved to ROOT.",
+      "normative_source_line": 122
+    },
+    {
+      "id": "GO-I4",
+      "local_status": "HOLD",
+      "evidence": [
+        "impact",
+        "custody",
+        "rebuilt_maintenance"
+      ],
+      "local_disposition": "M0 proves reuse without recipes or evaluations. M1 preserved the four independent artifacts. Still bind the navigation-only negative control for the matching shared runtime.",
+      "normative_source_line": 123
+    },
+    {
+      "id": "GO-I5",
+      "local_status": "HOLD",
+      "evidence": [
+        "impact",
+        "custody",
+        "rebuilt_maintenance"
+      ],
+      "local_disposition": "M1 observes a document edit. M2 observes a membership addition/removal and fails on missing required input. Bind the common compatible code/recipe and unavailable-impact controls.",
+      "normative_source_line": 124
+    },
+    {
+      "id": "GO-I6",
+      "local_status": "HOLD",
+      "evidence": [
+        "consumer",
+        "observable_usage"
+      ],
+      "local_disposition": "Observable consumer requests, Atlas index/read calls and maintenance recipe calls are recorded under the exact manifest. Shared reservation and accounting guarantees must be checked within their scope. Provider billing and attempts remain UNKNOWN.",
+      "normative_source_line": 125
+    },
+    {
+      "id": "GO-I7",
+      "local_status": "PASS",
+      "evidence": [
+        "publication",
+        "impact"
+      ],
+      "local_disposition": "Local governable import, pinned typecheck/guards and exact present, stale and historical read controls. Integrated repository-wide gates are reserved to ROOT.",
+      "normative_source_line": 126
+    },
+    {
+      "id": "GO-I8",
+      "local_status": "PASS",
+      "evidence": [
+        "content",
+        "consumer"
+      ],
+      "local_disposition": "Local exact package and fixed consumption cases passed.",
+      "normative_source_line": 127
+    },
+    {
+      "id": "AC-01",
+      "local_status": "PASS",
+      "evidence": [
+        "content",
+        "consumer"
+      ],
+      "local_disposition": "Local exact package and fixed consumption cases passed.",
+      "normative_source_line": 138
+    },
+    {
+      "id": "AC-02",
+      "local_status": "PASS",
+      "evidence": [
+        "content",
+        "consumer"
+      ],
+      "local_disposition": "Local exact package and fixed consumption cases passed.",
+      "normative_source_line": 139
+    },
+    {
+      "id": "AC-03",
+      "local_status": "PASS",
+      "evidence": [
+        "content",
+        "consumer"
+      ],
+      "local_disposition": "Local exact package and fixed consumption cases passed.",
+      "normative_source_line": 140
+    },
+    {
+      "id": "AC-04",
+      "local_status": "HOLD",
+      "evidence": [
+        "content",
+        "custody"
+      ],
+      "local_disposition": "Known original evidence and replacement lineage are preserved. Original upper custody and its exact recovery/migration disposition remain incomplete.",
+      "normative_source_line": 141
+    },
+    {
+      "id": "AC-05",
+      "local_status": "HOLD",
+      "evidence": [
+        "impact",
+        "custody",
+        "rebuilt_maintenance"
+      ],
+      "local_disposition": "M0 proves zero calls; M1 proves exact affected/independent membership and stopping at unchanged evaluated output. Bind shared authority/validity/gap propagation, receipt-only refresh and navigation-only controls.",
+      "normative_source_line": 142
+    },
+    {
+      "id": "AC-06",
+      "local_status": "HOLD",
+      "evidence": [
+        "impact",
+        "custody",
+        "rebuilt_maintenance"
+      ],
+      "local_disposition": "M1 rebuilds after the fixed edit; M2 proves actual membership drift and refusal. Bind compatible shared behavior/recipe changes and missing-edge controls.",
+      "normative_source_line": 143
+    },
+    {
+      "id": "AC-07",
+      "local_status": "PASS",
+      "evidence": [
+        "publication",
+        "impact",
+        "custody",
+        "rebuilt_maintenance",
+        "shared_recovery_controls",
+        "scoped_domain_review"
+      ],
+      "local_disposition": "Own M2/M3 prove current refusal, labelled history and private second-process resume. Compatible NR1-01–04 cover shared activation failure, interruption, durable reuse, concurrent reads and incompatible rollback. Both reviewers accepted the combined local scope.",
+      "normative_source_line": 144
+    },
+    {
+      "id": "AC-08",
+      "local_status": "HOLD",
+      "evidence": [
+        "consumer",
+        "observable_usage"
+      ],
+      "local_disposition": "Observable consumer requests, Atlas index/read calls and maintenance recipe calls are recorded under the exact manifest. Shared reservation and accounting guarantees must be checked within their scope. Provider billing and attempts remain UNKNOWN.",
+      "normative_source_line": 145
+    },
+    {
+      "id": "AC-09",
+      "local_status": "HOLD",
+      "evidence": [
+        "publication",
+        "impact",
+        "custody",
+        "rebuilt_maintenance",
+        "shared_recovery_controls"
+      ],
+      "local_disposition": "S3 observed changed/missing input rejection and restored current reads. Bind compatible common invalid-state and separate unaffected-scope controls, and record exact workflow versus protection scope.",
+      "normative_source_line": 146
+    },
+    {
+      "id": "AC-10",
+      "local_status": "HOLD",
+      "evidence": [
+        "content",
+        "custody"
+      ],
+      "local_disposition": "Known original evidence and replacement lineage are preserved. Original upper custody and its exact recovery/migration disposition remain incomplete.",
+      "normative_source_line": 147
+    },
+    {
+      "id": "CC-1",
+      "local_status": "PASS",
+      "evidence": [
+        "content",
+        "consumer"
+      ],
+      "local_disposition": "Local exact package and fixed consumption cases passed.",
+      "normative_source_line": 159
+    },
+    {
+      "id": "CC-2",
+      "local_status": "PASS",
+      "evidence": [
+        "content",
+        "consumer"
+      ],
+      "local_disposition": "Local exact package and fixed consumption cases passed.",
+      "normative_source_line": 160
+    },
+    {
+      "id": "CC-3",
+      "local_status": "PASS",
+      "evidence": [
+        "content",
+        "consumer"
+      ],
+      "local_disposition": "Local exact package and fixed consumption cases passed.",
+      "normative_source_line": 161
+    },
+    {
+      "id": "CC-4",
+      "local_status": "HOLD",
+      "evidence": [
+        "impact",
+        "custody",
+        "rebuilt_maintenance"
+      ],
+      "local_disposition": "Own maintenance M0–M3 passed. The shared AC-05/AC-06 controls still need a scoped compatibility binding.",
+      "normative_source_line": 162
+    },
+    {
+      "id": "CC-5",
+      "local_status": "HOLD",
+      "evidence": [
+        "publication",
+        "impact",
+        "custody",
+        "rebuilt_maintenance",
+        "shared_recovery_controls"
+      ],
+      "local_disposition": "Own publication and M2/M3 plus the compatible shared NR1 controls cover publication and recovery. Remaining invalid-state and preservation requirements still need explicit disposition.",
+      "normative_source_line": 163
+    },
+    {
+      "id": "CC-6",
+      "local_status": "HOLD",
+      "evidence": [
+        "consumer",
+        "observable_usage"
+      ],
+      "local_disposition": "Observable consumer requests, Atlas index/read calls and maintenance recipe calls are recorded under the exact manifest. Shared reservation and accounting guarantees must be checked within their scope. Provider billing and attempts remain UNKNOWN.",
+      "normative_source_line": 164
+    },
+    {
+      "id": "CC-7",
+      "local_status": "HOLD",
+      "evidence": [
+        "content",
+        "custody"
+      ],
+      "local_disposition": "Known original evidence and replacement lineage are preserved. Original upper custody and its exact recovery/migration disposition remain incomplete.",
+      "normative_source_line": 165
+    },
+    {
+      "id": "SC-1",
+      "local_status": "PASS",
+      "evidence": [
+        "content",
+        "consumer"
+      ],
+      "local_disposition": "Local exact package and fixed consumption cases passed.",
+      "normative_source_line": 169
+    },
+    {
+      "id": "SC-2",
+      "local_status": "PASS",
+      "evidence": [
+        "content",
+        "consumer"
+      ],
+      "local_disposition": "Local exact package and fixed consumption cases passed.",
+      "normative_source_line": 170
+    },
+    {
+      "id": "SC-3",
+      "local_status": "PASS",
+      "evidence": [
+        "impact",
+        "custody",
+        "rebuilt_maintenance",
+        "scoped_domain_review"
+      ],
+      "local_disposition": "Across the four fixed local cases, the observed affected sets match the oracle, independent artifacts are preserved and the unchanged case has zero interpretation calls.",
+      "normative_source_line": 171
+    },
+    {
+      "id": "SC-4",
+      "local_status": "HOLD",
+      "evidence": [
+        "consumer",
+        "observable_usage"
+      ],
+      "local_disposition": "Observable consumer requests, Atlas index/read calls and maintenance recipe calls are recorded under the exact manifest. Shared reservation and accounting guarantees must be checked within their scope. Provider billing and attempts remain UNKNOWN.",
+      "normative_source_line": 172
+    },
+    {
+      "id": "SC-5",
+      "local_status": "HOLD",
+      "evidence": [
+        "publication",
+        "impact",
+        "custody",
+        "rebuilt_maintenance",
+        "shared_recovery_controls"
+      ],
+      "local_disposition": "Own publication and M2/M3 plus the compatible shared NR1 controls cover publication and recovery. Remaining invalid-state and preservation requirements still need explicit disposition.",
+      "normative_source_line": 173
+    },
+    {
+      "id": "QS-1",
+      "local_status": "PASS",
+      "evidence": [
+        "content",
+        "consumer"
+      ],
+      "local_disposition": "Local exact package and fixed consumption cases passed.",
+      "normative_source_line": 180
+    },
+    {
+      "id": "QS-2",
+      "local_status": "PASS",
+      "evidence": [
+        "content",
+        "consumer"
+      ],
+      "local_disposition": "Local exact package and fixed consumption cases passed.",
+      "normative_source_line": 181
+    },
+    {
+      "id": "QS-3",
+      "local_status": "PASS",
+      "evidence": [
+        "content",
+        "consumer"
+      ],
+      "local_disposition": "Local exact package and fixed consumption cases passed.",
+      "normative_source_line": 182
+    },
+    {
+      "id": "QS-4",
+      "local_status": "PASS",
+      "evidence": [
+        "publication",
+        "impact"
+      ],
+      "local_disposition": "Local governable import, pinned typecheck/guards and exact present, stale and historical read controls. Integrated repository-wide gates are reserved to ROOT.",
+      "normative_source_line": 183
+    },
+    {
+      "id": "QS-5",
+      "local_status": "PASS",
+      "evidence": [
+        "publication",
+        "impact"
+      ],
+      "local_disposition": "Local governable import, pinned typecheck/guards and exact present, stale and historical read controls. Integrated repository-wide gates are reserved to ROOT.",
+      "normative_source_line": 184
+    },
+    {
+      "id": "QS-6",
+      "local_status": "PASS",
+      "evidence": [
+        "content",
+        "consumer"
+      ],
+      "local_disposition": "Existing bodies and approvals were selected by exact identity. Targeted consumer corrections used the already captured Atlas body receipts.",
+      "normative_source_line": 185
+    },
+    {
+      "id": "DOD-1",
+      "local_status": "HOLD",
+      "evidence": [
+        "consumer",
+        "impact",
+        "custody"
+      ],
+      "local_disposition": "All seven fixed consumer and four rebuilt maintenance cases passed. Reconcile compatible common evidence, historical custody and observable usage, then obtain the final domain pair and seal.",
+      "normative_source_line": 223
+    },
+    {
+      "id": "DOD-2",
+      "local_status": "HOLD",
+      "evidence": [
+        "consumer",
+        "impact",
+        "custody"
+      ],
+      "local_disposition": "All seven fixed consumer and four rebuilt maintenance cases passed. Reconcile compatible common evidence, historical custody and observable usage, then obtain the final domain pair and seal.",
+      "normative_source_line": 224
+    },
+    {
+      "id": "DOD-3",
+      "local_status": "HOLD",
+      "evidence": [
+        "consumer",
+        "impact",
+        "custody"
+      ],
+      "local_disposition": "All seven fixed consumer and four rebuilt maintenance cases passed. Reconcile compatible common evidence, historical custody and observable usage, then obtain the final domain pair and seal.",
+      "normative_source_line": 225
+    },
+    {
+      "id": "DOD-4",
+      "local_status": "PASS",
+      "evidence": [
+        "publication",
+        "impact"
+      ],
+      "local_disposition": "Local governable import, pinned typecheck/guards and exact present, stale and historical read controls. Integrated repository-wide gates are reserved to ROOT.",
+      "normative_source_line": 226
+    },
+    {
+      "id": "DOD-5",
+      "local_status": "HOLD",
+      "evidence": [
+        "consumer",
+        "observable_usage"
+      ],
+      "local_disposition": "Observable consumer requests, Atlas index/read calls and maintenance recipe calls are recorded under the exact manifest. Shared reservation and accounting guarantees must be checked within their scope. Provider billing and attempts remain UNKNOWN.",
+      "normative_source_line": 227
+    },
+    {
+      "id": "DOD-6",
+      "local_status": "HOLD",
+      "evidence": [
+        "content",
+        "custody"
+      ],
+      "local_disposition": "Known original evidence and replacement lineage are preserved. Original upper custody and its exact recovery/migration disposition remain incomplete.",
+      "normative_source_line": 228
+    },
+    {
+      "id": "DOD-7",
+      "local_status": "NOT_APPLICABLE",
+      "evidence": [
+        "publication"
+      ],
+      "local_disposition": "Landing, owner acceptance and integration belong to ROOT. The present assignment is explicitly no-merge.",
+      "normative_source_line": 229
+    }
+  ],
+  "manifest": "8f21e321bd7c3b5800636eb88fce87e0e38156de83411bce8247d637517e12f3",
+  "supersedes_for_current_scope": {
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/closing-criteria.json",
+    "sha256": "38a6d5e268b57f07a8fcceb9334eb1656ef7762200a855f89dd1f02c56161e32"
+  }
+}
