@@ -103,6 +103,9 @@ fn protected_quarantine() {
     assert!(!protected_linux::preflight_empty(&root, &[(&destination, &id), (&destination, &id)]));
     assert!(!protected_linux::preflight_empty(&root, &[(&destination, &id), (&source, &second_id)]));
     assert!(!protected_linux::preflight_empty(&root, &[]));
+    std::fs::hard_link(format!("{second}/nested/file"), format!("{second}/hardlink")).unwrap();
+    assert!(!protected_linux::preflight_empty(&root, &[(&destination, &id), (&second, &second_id)]));
+    std::fs::remove_file(format!("{second}/hardlink")).unwrap();
     assert_eq!(std::fs::read(format!("{second}/nested/file")).unwrap(), b"retained");
     assert!(std::fs::symlink_metadata(format!("{second}/link")).unwrap().file_type().is_symlink());
     assert_eq!(protected_linux::inspect(&root, &destination).unwrap(), Some(id));

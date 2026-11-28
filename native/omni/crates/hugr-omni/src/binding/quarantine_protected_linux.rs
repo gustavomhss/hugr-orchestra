@@ -1,6 +1,7 @@
 //! Privileged, explicitly provisioned Linux quarantine boundary.
 
-use std::ffi::CString;
+use std::collections::HashSet;
+use std::ffi::{CStr, CString};
 use std::io;
 use std::os::fd::{AsRawFd, FromRawFd, OwnedFd};
 
@@ -160,6 +161,133 @@ pub fn inspect(root_path: &str, path: &str) -> io::Result<Option<String>> {
         Err(e) if e.raw_os_error() == Some(libc::ENOENT) => Ok(None),
         Err(e) => Err(e),
     }
+}
+
+/// Examine a bounded quarantine batch without modifying or reserving any object.
+/// A successful observation is not an authorization or a guarantee for a later operation.
+pub fn preflight_empty(root_path: &str, items: &[(&str, &str)]) -> bool {
+    preflight(root_path, items).is_ok()
+}
+
+fn preflight(root_path: &str, items: &[(&str, &str)]) -> io::Result<()> {
+    if items.is_empty() || items.len() > 16 {
+        return Err(error("invalid batch size"));
+    }
+    let (root, dev) = root(root_path)?;
+    let quarantine = child(&root, "quarantine", dev)?;
+    let mut paths = HashSet::new();
+    let mut identities = HashSet::new();
+    let mut count = 0usize;
+    for (path, expected) in items {
+        let components = target(root_path, path)?;
+        if components.len() != 2 || components[0] != "quarantine" ||
+            !paths.insert(*path) || !identities.insert(*expected) {
+            return Err(error("invalid batch member"));
+        }
+        let fd = open(quarantine.as_raw_fd(), components[1])?;
+        if identity(&fd, dev)? != *expected {
+            return Err(error("identity mismatch"));
+        }
+        inspect_tree(&fd, dev, 0, &mut count)?;
+        let reread = open(quarantine.as_raw_fd(), components[1])?;
+        if identity(&reread, dev)? != *expected {
+            return Err(error("batch member changed"));
+        }
+    }
+    Ok(())
+}
+
+fn inspect_tree(directory: &OwnedFd, dev: (u64, u64), depth: usize, count: &mut usize) -> io::Result<()> {
+    if depth > 64 {
+        return Err(error("tree depth limit"));
+    }
+    let before = stat(directory, false, Some(dev.0))?;
+    if mount(directory)? != dev.1 {
+        return Err(error("mount boundary"));
+    }
+    // SAFETY: dup creates an independently owned descriptor for fdopendir.
+    let duplicate = unsafe { libc::dup(directory.as_raw_fd()) };
+    if duplicate < 0 {
+        return Err(io::Error::last_os_error());
+    }
+    // SAFETY: duplicate is an open directory descriptor; fdopendir takes ownership on success.
+    let stream = unsafe { libc::fdopendir(duplicate) };
+    if stream.is_null() {
+        // SAFETY: fdopendir did not take ownership after failure.
+        unsafe { libc::close(duplicate) };
+        return Err(io::Error::last_os_error());
+    }
+    let result = (|| {
+        loop {
+            // SAFETY: errno is thread-local and stream remains open until closed below.
+            unsafe { *libc::__errno_location() = 0 };
+            // SAFETY: stream is a live DIR pointer; entry remains valid until the next call.
+            let entry = unsafe { libc::readdir(stream) };
+            if entry.is_null() {
+                // SAFETY: errno is thread-local.
+                let errno = unsafe { *libc::__errno_location() };
+                if errno != 0 { return Err(io::Error::from_raw_os_error(errno)); }
+                break;
+            }
+            // SAFETY: readdir guarantees a NUL-terminated d_name.
+            let name = unsafe { CStr::from_ptr((*entry).d_name.as_ptr()) };
+            if name.to_bytes() == b"." || name.to_bytes() == b".." { continue; }
+            *count += 1;
+            if *count > 10_000 { return Err(error("tree entry limit")); }
+            // O_PATH permits inspecting a symlink itself without following it.
+            // SAFETY: directory and name are valid for the duration of openat.
+            let raw = unsafe { libc::openat(directory.as_raw_fd(), name.as_ptr(), libc::O_PATH | libc::O_NOFOLLOW | libc::O_CLOEXEC) };
+            if raw < 0 { return Err(io::Error::last_os_error()); }
+            // SAFETY: openat returned a newly owned descriptor.
+            let fd = unsafe { OwnedFd::from_raw_fd(raw) };
+            // SAFETY: zero initializes the stat output structure.
+            let mut entry_stat: libc::stat = unsafe { std::mem::zeroed() };
+            // SAFETY: fd and output pointer are valid.
+            if unsafe { libc::fstat(fd.as_raw_fd(), &mut entry_stat) } != 0 { return Err(io::Error::last_os_error()); }
+            if entry_stat.st_uid != 0 || entry_stat.st_dev != dev.0 || mount(&fd)? != dev.1 {
+                return Err(error("unprotected tree member"));
+            }
+            match entry_stat.st_mode & libc::S_IFMT {
+                libc::S_IFDIR => {
+                    // SAFETY: directory and name are valid; no symlink is followed.
+                    let child = unsafe { libc::openat(directory.as_raw_fd(), name.as_ptr(), libc::O_RDONLY | libc::O_DIRECTORY | libc::O_NOFOLLOW | libc::O_CLOEXEC) };
+                    if child < 0 { return Err(io::Error::last_os_error()); }
+                    // SAFETY: openat returned a newly owned descriptor.
+                    let child = unsafe { OwnedFd::from_raw_fd(child) };
+                    let actual = stat(&child, false, Some(dev.0))?;
+                    if actual.st_ino != entry_stat.st_ino { return Err(error("tree member changed")); }
+                    inspect_tree(&child, dev, depth + 1, count)?;
+                }
+                libc::S_IFREG if entry_stat.st_nlink == 1 => {}
+                libc::S_IFLNK => {}
+                _ => return Err(error("unsupported tree member")),
+            }
+            // SAFETY: directory and name are live and current points to writable storage.
+            let mut current: libc::stat = unsafe { std::mem::zeroed() };
+            // SAFETY: fstatat does not follow the entry and current is writable.
+            if unsafe { libc::fstatat(directory.as_raw_fd(), name.as_ptr(), &mut current, libc::AT_SYMLINK_NOFOLLOW) } != 0 {
+                return Err(io::Error::last_os_error());
+            }
+            if current.st_dev != entry_stat.st_dev || current.st_ino != entry_stat.st_ino ||
+                current.st_mode != entry_stat.st_mode || current.st_uid != entry_stat.st_uid ||
+                current.st_nlink != entry_stat.st_nlink || current.st_size != entry_stat.st_size ||
+                current.st_mtime != entry_stat.st_mtime || current.st_mtime_nsec != entry_stat.st_mtime_nsec ||
+                current.st_ctime != entry_stat.st_ctime || current.st_ctime_nsec != entry_stat.st_ctime_nsec {
+                return Err(error("tree member changed"));
+            }
+        }
+        Ok(())
+    })();
+    // SAFETY: stream is live and closed exactly once, also closing its descriptor.
+    let closed = unsafe { libc::closedir(stream) };
+    result?;
+    if closed != 0 { return Err(io::Error::last_os_error()); }
+    let after = stat(directory, false, Some(dev.0))?;
+    if before.st_ino != after.st_ino || before.st_mtime != after.st_mtime || before.st_mtime_nsec != after.st_mtime_nsec ||
+        before.st_ctime != after.st_ctime || before.st_ctime_nsec != after.st_ctime_nsec {
+        return Err(error("tree changed"));
+    }
+    Ok(())
 }
 /// Move the pinned source to an unused protected destination, failing closed on uncertainty.
 pub fn rename(root_path: &str, source: &str, destination: &str, expected: &str) -> &'static str {
