@@ -182,6 +182,35 @@ pub fn inspect(root_path: &str, path: &str) -> io::Result<Option<String>> {
         Err(e) => Err(e),
     }
 }
+/// Read the directory entry without opening or traversing its target, including mounts and symlinks.
+pub fn occupied(root_path: &str, path: &str) -> io::Result<bool> {
+    let components = target(root_path, path)?;
+    if components.len() != 3 {
+        return Err(error("invalid original path"));
+    }
+    let (root, dev) = root(root_path)?;
+    let parent = parent(&root, dev, &components)?;
+    let name = CString::new(components[2]).map_err(|_| error("invalid name"))?;
+    // SAFETY: a stat buffer can be zero-initialized.
+    let mut value: libc::stat = unsafe { std::mem::zeroed() };
+    // SAFETY: parent is live, name is terminated, and the output buffer is writable.
+    if unsafe {
+        libc::fstatat(
+            parent.as_raw_fd(),
+            name.as_ptr(),
+            &mut value,
+            libc::AT_SYMLINK_NOFOLLOW | libc::AT_NO_AUTOMOUNT,
+        )
+    } == 0
+    {
+        return Ok(true);
+    }
+    let error = io::Error::last_os_error();
+    if error.raw_os_error() == Some(libc::ENOENT) {
+        return Ok(false);
+    }
+    Err(error)
+}
 /// Move the pinned source to an unused protected destination, failing closed on uncertainty.
 pub fn rename(root_path: &str, source: &str, destination: &str, expected: &str) -> &'static str {
     move_pinned(root_path, source, destination, expected, false)

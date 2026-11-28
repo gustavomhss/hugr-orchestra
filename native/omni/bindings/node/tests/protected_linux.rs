@@ -21,6 +21,8 @@ fn protected_quarantine() {
     let invalid = format!("{root}/quarantine/q-one");
     assert!(protected_linux::available(&root).unwrap());
     assert_eq!(protected_linux::inspect(&root, &destination).unwrap(), None);
+    assert!(protected_linux::occupied(&root, &source).unwrap());
+    assert!(protected_linux::occupied(&root, &destination).is_err());
     let id = protected_linux::inspect(&root, &source).unwrap().unwrap();
     assert_eq!(protected_linux::rename(&root, &source, &invalid, &id), "refused");
     assert!(protected_linux::inspect(&root, &invalid).is_err());
@@ -44,6 +46,7 @@ fn protected_quarantine() {
     std::fs::set_permissions(&source, std::fs::Permissions::from_mode(0o700)).unwrap();
     assert_eq!(protected_linux::rename(&root, &source, &destination, &id), "accepted");
     assert_eq!(protected_linux::inspect(&root, &source).unwrap(), None);
+    assert!(!protected_linux::occupied(&root, &source).unwrap());
     assert_eq!(protected_linux::inspect(&root, &destination).unwrap(), Some(id.clone()));
     assert_eq!(protected_linux::restore(&root, &destination, &source, "0:0"), "refused");
     assert_eq!(protected_linux::restore(&root, &invalid, &source, &id), "refused");
@@ -63,12 +66,14 @@ fn protected_quarantine() {
     assert_eq!(protected_linux::inspect(&root, &destination).unwrap(), Some(id.clone()));
     std::fs::remove_dir(&source).unwrap();
     symlink(&destination, &source).unwrap();
+    assert!(protected_linux::occupied(&root, &source).unwrap());
     assert_eq!(protected_linux::restore(&root, &destination, &source, &id), "refused");
     assert!(std::fs::symlink_metadata(&source).unwrap().file_type().is_symlink());
     assert_eq!(protected_linux::inspect(&root, &destination).unwrap(), Some(id.clone()));
     std::fs::remove_file(&source).unwrap();
     let linked_worktree = format!("{root}/worktrees/link");
     symlink(format!("{root}/worktrees/one"), &linked_worktree).unwrap();
+    assert!(protected_linux::occupied(&root, &format!("{linked_worktree}/.turbo")).is_err());
     assert_eq!(
         protected_linux::restore(&root, &destination, &format!("{linked_worktree}/.turbo"), &id),
         "refused"

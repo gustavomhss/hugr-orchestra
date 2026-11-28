@@ -44,6 +44,26 @@ pub fn quarantine_protected_inspect(root: String, path: String) -> AsyncTask<Ins
     AsyncTask::new(Inspect { root, path })
 }
 
+pub struct Occupied {
+    root: String,
+    path: String,
+}
+impl Task for Occupied {
+    type Output = bool;
+    type JsValue = bool;
+    fn compute(&mut self) -> napi::Result<bool> {
+        quarantine_protected_linux::occupied(&self.root, &self.path)
+            .map_err(|e| napi::Error::from_reason(e.to_string()))
+    }
+    fn resolve(&mut self, _: Env, value: bool) -> napi::Result<bool> {
+        Ok(value)
+    }
+}
+#[napi]
+pub fn quarantine_protected_occupied(root: String, path: String) -> AsyncTask<Occupied> {
+    AsyncTask::new(Occupied { root, path })
+}
+
 pub struct Rename {
     root: String,
     source: String,
