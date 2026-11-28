@@ -54,14 +54,13 @@ async function parent() {
     if (!bunPath) throw new Error("Bun executable was not found on hosted PATH")
     const reportPath = join(root, "sidecar-result.json")
     const fixtureReportPath = join(root, "fixture-report.json")
-    const child = Bun.spawn([electronPath, entry, "--activity-freeze-sidecar-e2e-child"], {
+    const child = Bun.spawn([electronPath, entry, "activity-freeze-sidecar-e2e-child"], {
       stdout: "pipe", stderr: "pipe",
       env: {
         ...process.env,
         ORCHESTRA_ACTIVITY_E2E_ROOT: root,
         ORCHESTRA_ACTIVITY_E2E_REPORT: reportPath,
         ORCHESTRA_ACTIVITY_E2E_FIXTURE_REPORT: fixtureReportPath,
-        ORCHESTRA_ACTIVITY_E2E_CHILD: "1",
         ORCHESTRA_ACTIVITY_E2E_PRELOAD: preload.outputs[0]!.path,
         ORCHESTRA_ACTIVITY_E2E_FIXTURE_CLI: fixtureCLI,
         ORCHESTRA_ACTIVITY_E2E_BUN: bunPath,
@@ -359,7 +358,8 @@ async function waitFor<A>(read: () => Promise<A | undefined> | A | undefined, na
   throw new Error(`timed out waiting for ${name}`)
 }
 
-if (process.env.ORCHESTRA_ACTIVITY_E2E_CHILD === "1")
+process.stdout.write(`electron fixture argv: ${JSON.stringify(process.argv)}\n`)
+if (process.argv.includes("activity-freeze-sidecar-e2e-child"))
   void child().catch(async (error) => {
     console.error(error)
     const { app } = await import("electron")
