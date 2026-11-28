@@ -1,0 +1,39 @@
+{
+  "schema": "genesis-ac08-same-pair-followup/v1",
+  "branch": "genesis-interfaces-resume",
+  "candidate": "8ee634b7c09d59b3f077a66bfe762735cb40fb970639259ba802130cb090de15",
+  "contract": "9f3829c9ebdd70aa303b9eb1f167bda77adf2f3b1988e98a973205d712ddfce2",
+  "state": "PREPARED_BINDING_HOLD",
+  "reviews": [
+    {
+      "reviewer": "/root/s2_admission_j1",
+      "verdict": "PASS",
+      "scope": "Retained scoped native binding; further synthetic evidence accepted for the mechanism; publication path makes zero new model calls."
+    },
+    {
+      "reviewer": "/root/s2_admission_j2",
+      "verdict": "HOLD",
+      "missing": "Frozen AC-08 requires authorized conforming real routes; no candidate-specific actual route evidence was supplied."
+    }
+  ],
+  "reuse": {
+    "consumer_cases": 14,
+    "maintenance_run": 46173202455,
+    "matched_ordinary_prepare_results": 13
+  },
+  "ordinary_publication": "NOT_RUN",
+  "ordinary_readback": "NOT_RUN",
+  "s4_proof": {
+    "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/resume-20261128/runtime-qualification/ac08/mechanical-receipt.json",
+    "sha256": "a7a35660bdada4d56a17e05d3a56ae1c4629eedc0961bd76bd0297c92c76d648",
+    "runs": [
+      46202922767,
+      46203111111
+    ],
+    "scope": "Synthetic delegate through the actual guarded RequestExecutor and durable SQLite ledger; historical usage and actual-route conformance not established."
+  },
+  "scope_owner_decision": "Manter o critério integral",
+  "older_unobservable_provider_use": "UNKNOWN",
+  "merge_performed": false
+}
