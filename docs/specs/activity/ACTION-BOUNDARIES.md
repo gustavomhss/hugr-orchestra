@@ -30,6 +30,8 @@ An administrator provisions the protected root, registers its managed Git worktr
 
 The administrator controls the binaries and launcher, protects Desktop from same-user tracing during startup, and keeps the custody tree inaccessible to untrusted workloads. The broker retires each launch credential on disk before opening its socket. The owned Desktop admits the credential only in a Wayland session with sandboxing enabled. The host compositor must keep input injection outside the authority of ordinary commands. Completion still requires the live process reading and the independent postcondition read.
 
+Linux Quarantine projects the broker's verified Apply receipts. Restore uses a separate native confirmation for the exact receipt, generation, custody path, and original path. It stores an independent attempt before any move. Omni performs a reverse no-replace move within the registered protected root and syncs both pinned parent directories. The executor verifies the exact identity at the original path and the custody path's absence before persisting Restored. An unresolved attempt fences Apply and Restore across matching paths, targets, and native identities. The Apply receipt stays immutable.
+
 Verification binds the protected native source identity to the observed generation before Arm. A previously armed object needs a fresh verification and Arm if its evidence changes. Regular worktrees can still be armed. Apply stays unavailable for them and for installations without this dedicated profile. Orchestra does not elevate Desktop or provision the profile.
 
 ## Omni effects

@@ -49,12 +49,18 @@ pub struct Rename {
     source: String,
     destination: String,
     expected: String,
+    restore: bool,
 }
 impl Task for Rename {
     type Output = String;
     type JsValue = String;
     fn compute(&mut self) -> napi::Result<String> {
-        Ok(quarantine_protected_linux::rename(&self.root, &self.source, &self.destination, &self.expected).to_owned())
+        Ok(if self.restore {
+            quarantine_protected_linux::restore(&self.root, &self.source, &self.destination, &self.expected)
+        } else {
+            quarantine_protected_linux::rename(&self.root, &self.source, &self.destination, &self.expected)
+        }
+        .to_owned())
     }
     fn resolve(&mut self, _: Env, value: String) -> napi::Result<String> {
         Ok(value)
@@ -72,5 +78,22 @@ pub fn quarantine_protected_rename(
         source,
         destination,
         expected,
+        restore: false,
+    })
+}
+
+#[napi]
+pub fn quarantine_protected_restore(
+    root: String,
+    quarantine: String,
+    original: String,
+    expected: String,
+) -> AsyncTask<Rename> {
+    AsyncTask::new(Rename {
+        root,
+        source: quarantine,
+        destination: original,
+        expected,
+        restore: true,
     })
 }

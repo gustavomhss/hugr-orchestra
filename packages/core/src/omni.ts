@@ -82,6 +82,8 @@ export type ProtectedQuarantine = {
   quarantineProtectedInspect: (root: string, file: string) => Promise<string | null>
   quarantineProtectedRename: (root: string, source: string, destination: string, identity: string) =>
     Promise<"accepted" | "refused" | "unknown">
+  quarantineProtectedRestore?: (root: string, quarantine: string, original: string, identity: string) =>
+    Promise<"accepted" | "refused" | "unknown">
 }
 
 /** This capability uses the credentials of an already trusted Linux sidecar. */
@@ -89,6 +91,7 @@ export async function quarantineLinuxProtected(root: string): Promise<ProtectedQ
   if (process.platform !== "linux" || process.geteuid?.() !== 0) return undefined
   const candidate = await load() as Binding & Partial<ProtectedQuarantine & {
     quarantineProtectedAvailable: (root: string) => Promise<boolean>
+    quarantineProtectedRestoreAvailable: () => boolean
   }>
   if (typeof candidate.quarantineProtectedAvailable !== "function" ||
     typeof candidate.quarantineProtectedInspect !== "function" || typeof candidate.quarantineProtectedRename !== "function" ||
@@ -96,6 +99,9 @@ export async function quarantineLinuxProtected(root: string): Promise<ProtectedQ
   return {
     quarantineProtectedInspect: candidate.quarantineProtectedInspect,
     quarantineProtectedRename: candidate.quarantineProtectedRename,
+    ...(typeof candidate.quarantineProtectedRestore === "function" &&
+      typeof candidate.quarantineProtectedRestoreAvailable === "function" && candidate.quarantineProtectedRestoreAvailable()
+      ? { quarantineProtectedRestore: candidate.quarantineProtectedRestore } : {}),
   }
 }
 

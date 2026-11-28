@@ -163,7 +163,14 @@ pub fn inspect(root_path: &str, path: &str) -> io::Result<Option<String>> {
 }
 /// Move the pinned source to an unused protected destination, failing closed on uncertainty.
 pub fn rename(root_path: &str, source: &str, destination: &str, expected: &str) -> &'static str {
-    match prepare(root_path, source, destination, expected) {
+    move_pinned(root_path, source, destination, expected, false)
+}
+/// Restore a pinned quarantine entry to its unused original location.
+pub fn restore(root_path: &str, quarantine: &str, original: &str, expected: &str) -> &'static str {
+    move_pinned(root_path, quarantine, original, expected, true)
+}
+fn move_pinned(root_path: &str, source: &str, destination: &str, expected: &str, restore: bool) -> &'static str {
+    match prepare(root_path, source, destination, expected, restore) {
         Ok(pin) => {
             // SAFETY: both directory descriptors and NUL-terminated names remain live throughout the syscall.
             let rc = unsafe {
@@ -221,24 +228,26 @@ struct RenamePin {
     source_fd: OwnedFd,
     dev: (u64, u64),
 }
-fn prepare(root_path: &str, source: &str, destination: &str, expected: &str) -> io::Result<RenamePin> {
+fn prepare(root_path: &str, source: &str, destination: &str, expected: &str, restore: bool) -> io::Result<RenamePin> {
     let src = target(root_path, source)?;
     let dst = target(root_path, destination)?;
-    if src.len() != 3 || dst.len() != 2 {
+    if (restore && (src.len() != 2 || dst.len() != 3)) || (!restore && (src.len() != 3 || dst.len() != 2)) {
         return Err(error("invalid rename shape"));
     }
     let (root, dev) = root(root_path)?;
     let sp = parent(&root, dev, &src)?;
     let dp = parent(&root, dev, &dst)?;
-    let fd = open(sp.as_raw_fd(), src[2])?;
+    let source_name = src[src.len() - 1];
+    let destination_name = dst[dst.len() - 1];
+    let fd = open(sp.as_raw_fd(), source_name)?;
     if identity(&fd, dev)? != expected {
         return Err(error("identity mismatch"));
     }
     Ok(RenamePin {
         source_parent: sp,
-        source_name: CString::new(src[2]).map_err(|_| error("invalid name"))?,
+        source_name: CString::new(source_name).map_err(|_| error("invalid name"))?,
         destination_parent: dp,
-        destination_name: CString::new(dst[1]).map_err(|_| error("invalid name"))?,
+        destination_name: CString::new(destination_name).map_err(|_| error("invalid name"))?,
         source_fd: fd,
         dev,
     })

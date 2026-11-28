@@ -181,6 +181,8 @@ const createPlatform = (windowState: DesktopWindowState): Platform => {
     armActivityQuarantine: os === "linux" ? (serverURL, request) => window.api.armActivityQuarantine(serverURL, request) : undefined,
     readActivityApply: (serverURL) => window.api.readActivityApply(serverURL),
     applyActivityQuarantine: os === "linux" ? (serverURL, request) => window.api.applyActivityQuarantine(serverURL, request) : undefined,
+    readActivityRestore: os === "linux" ? (serverURL, request) => window.api.readActivityRestore(serverURL, request) : undefined,
+    restoreActivityQuarantine: os === "linux" ? (serverURL, request) => window.api.restoreActivityQuarantine(serverURL, request) : undefined,
     stopActivityTree: os === "windows" ? (serverURL, request) => window.api.stopActivityTree(serverURL, request) : undefined,
     readActivityQuarantine: os === "windows" ? (serverURL) => window.api.readActivityQuarantine(serverURL) : undefined,
     emptyActivityQuarantine: os === "windows" ? (serverURL) => window.api.emptyActivityQuarantine(serverURL) : undefined,
