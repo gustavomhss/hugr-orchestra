@@ -193,11 +193,21 @@ pub fn occupied(root_path: &str, path: &str) -> io::Result<bool> {
     let name = CString::new(components[2]).map_err(|_| error("invalid name"))?;
     // SAFETY: parent is live, name is terminated, and the output buffer is writable.
     let mut value: libc::stat = unsafe { std::mem::zeroed() };
-    if unsafe { libc::fstatat(parent.as_raw_fd(), name.as_ptr(), &mut value, libc::AT_SYMLINK_NOFOLLOW | libc::AT_NO_AUTOMOUNT) } == 0 {
+    if unsafe {
+        libc::fstatat(
+            parent.as_raw_fd(),
+            name.as_ptr(),
+            &mut value,
+            libc::AT_SYMLINK_NOFOLLOW | libc::AT_NO_AUTOMOUNT,
+        )
+    } == 0
+    {
         return Ok(true);
     }
     let error = io::Error::last_os_error();
-    if error.raw_os_error() == Some(libc::ENOENT) { return Ok(false); }
+    if error.raw_os_error() == Some(libc::ENOENT) {
+        return Ok(false);
+    }
     Err(error)
 }
 /// Move the pinned source to an unused protected destination, failing closed on uncertainty.
