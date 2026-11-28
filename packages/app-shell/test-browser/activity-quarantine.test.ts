@@ -150,18 +150,19 @@ test("Linux cancellation has no effect and Unknown receipt is not retried", asyn
     await until("out entry appears", () => text(app.panel()).includes("/custody/a"))
     app.button("Restore").click()
     await until("cancelled bridge call settles", () => app.restores.length === 1)
-    await Bun.sleep(20)
+    await until("cancelled restore is available again", () => [...app.panel().querySelectorAll<HTMLButtonElement>("button")]
+      .some((item) => item.textContent?.trim() === "Restore" && !item.disabled))
     expect(app.reads).toHaveLength(1)
     expect(text(app.panel())).not.toContain("outcome is unknown")
     expect(app.button("Restore").disabled).toBe(false)
 
     nextReceipt = { ...row, previewID: "unknown-preview", outcome: "Unknown" }
     app.button("Restore").click()
-    await until("unknown restore receipt is shown", () => text(app.panel()).includes("outcome is unknown"))
     await until("post-receipt authoritative read begins", () => app.reads.length === 2)
-    expect(app.button("Restore").disabled).toBe(true)
+    expect([...app.panel().querySelectorAll<HTMLButtonElement>("button")].every((item) => item.disabled)).toBe(true)
     resolveRead({ rows: [row], partial: false })
-    await until("entry remains Out after unknown receipt", () => text(app.panel()).includes("In custody"))
+    await until("unknown restore receipt is shown", () => text(app.panel()).includes("outcome is unknown"))
+    expect(text(app.panel())).toContain("In custody")
     expect(app.button("Restore").disabled).toBe(true)
     expect(app.restores).toHaveLength(2)
   } finally {

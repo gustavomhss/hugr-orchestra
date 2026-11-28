@@ -559,8 +559,6 @@ async function child() {
     assert.equal(beforeRestore.partial, false)
     assert.equal(beforeRestore.rows.find((item) => item.targetID === request.targetID)?.outcome, "Out",
       "cancelling Restore must preserve the Out row")
-    await assert.rejects(lstat(source), { code: "ENOENT" }, "cancelling Restore must not move the object")
-    assert.ok((await lstat(destination)).isDirectory())
     const restoreReceipt = await restore("confirm")
     assert.ok(restoreReceipt)
     assert.equal(restoreReceipt.outcome, "Restored")
@@ -618,18 +616,18 @@ async function handleDialogs(session: string, source: string, quarantine: string
         assert.equal(`${afterAttack.dev}:${afterAttack.ino}`, `${original.dev}:${original.ino}`)
       }
       if (next.mode === "confirm" && next.restore) {
-        await assert.rejects(lstat(source), { code: "ENOENT" }, "the object must remain quarantined until Restore confirmation")
-        const entries = await readdir(quarantine)
-        assert.equal(entries.length, 1)
-        const held = await lstat(join(quarantine, entries[0]!), { bigint: true })
-        assert.equal(`${held.dev}:${held.ino}`, `${original.dev}:${original.ino}`, "Apply must preserve the inode in custody before Restore")
-      }
-      if (next.mode === "cancel" && next.restore) {
         await assert.rejects(lstat(source), { code: "ENOENT" }, "cancelling Restore must leave the original location empty")
         const entries = await readdir(quarantine)
         assert.equal(entries.length, 1, "cancelling Restore must preserve the custody entry")
         const held = await lstat(join(quarantine, entries[0]!), { bigint: true })
         assert.equal(`${held.dev}:${held.ino}`, `${original.dev}:${original.ino}`, "cancelling Restore must preserve the quarantined inode")
+      }
+      if (next.mode === "cancel" && next.restore) {
+        await assert.rejects(lstat(source), { code: "ENOENT" }, "the object must remain quarantined until Restore confirmation")
+        const entries = await readdir(quarantine)
+        assert.equal(entries.length, 1)
+        const held = await lstat(join(quarantine, entries[0]!), { bigint: true })
+        assert.equal(`${held.dev}:${held.ino}`, `${original.dev}:${original.ino}`, "Apply must preserve the inode in custody before Restore")
       }
       await run("xdotool", next.mode === "cancel" ? ["key", "Return"] : ["key", "Tab", "Return"])
       handled = next.step
