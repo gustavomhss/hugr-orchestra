@@ -16,3 +16,36 @@ test.skipIf(process.platform !== "linux" || process.env.ORCHESTRA_ACTIVITY_SIDEC
   },
   30_000,
 )
+
+test.skipIf(process.platform !== "linux" || process.env.ORCHESTRA_ACTIVITY_SIDECAR_CI !== "1")(
+  "selective stop is confined to the identified isolated tree member",
+  async () => {
+    expectSpawn(import.meta.path)
+    const omni = await Omni.load()
+    const options = { memberIsolation: true, cwd: "/tmp", inheritEnv: false } as const
+    const first = omni.spawn("/usr/bin/cat", [], options)
+    const second = omni.spawn("/usr/bin/cat", [], options)
+    try {
+      const members = await first.controlMembers()
+      const other = await second.controlMembers()
+      expect(members).toHaveLength(1)
+      expect(other).toHaveLength(1)
+      const token = members[0]!
+      const [pid, birth] = token.split(":")
+      await expect(first.stopSelected([`${pid}:${BigInt(birth!) + 1n}`])).rejects.toThrow()
+      await expect(first.stopSelected(other)).rejects.toThrow()
+      expect(await first.controlMembers()).toEqual(members)
+      expect(await second.controlMembers()).toEqual(other)
+      expect(await first.freezeMember(token, "suspend")).toBe("changed")
+      const outcomes = await first.stopSelected(members)
+      expect(outcomes).toHaveLength(1)
+      expect(["exited", "unknown"]).toContain(outcomes[0])
+      await Promise.race([first.wait(), new Promise((_, reject) => setTimeout(() => reject(new Error("stopped member did not exit")), 5000))])
+      expect(await second.controlMembers()).toEqual(other)
+    } finally {
+      await first.stop().catch(() => {})
+      await second.stop().catch(() => {})
+    }
+  },
+  30_000,
+)
