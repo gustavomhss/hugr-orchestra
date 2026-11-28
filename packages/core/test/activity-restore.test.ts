@@ -1,0 +1,77 @@
+import { expect, test } from "bun:test"
+import { Effect } from "effect"
+import { Database } from "@orchestra/core/database/database"
+import { ActivityApplyTable } from "../src/activity-apply.sql"
+import { ActivityRestoreTable } from "../src/activity-restore.sql"
+import { ActivityRestoreService } from "../src/activity-restore"
+import { tmpdir } from "./fixture/tmpdir"
+import path from "node:path"
+
+test("restore reserves before mutation, verifies both paths, and survives restart", async () => {
+  await using directory = await tmpdir()
+  const filename = path.join(directory.path, "activity.sqlite")
+  const source = path.join(directory.path, "source")
+  const destination = path.join(directory.path, "custody")
+  const request = { approvalID: "approval", targetID: "target", generation: "generation" }
+  let moved = false
+  let calls = 0
+  await Effect.runPromise(Effect.gen(function* () {
+    const database = yield* Database.Service
+    yield* database.db.insert(ActivityApplyTable).values({ preview_id: "apply", approval_id: request.approvalID,
+      target_id: request.targetID, generation: request.generation, confirmed_at: 1, source, destination, identity: "1:2", outcome: "Out" }).run()
+    const authority: ActivityRestoreService.Authority = { prepare: () => Effect.sync(() => ({
+      prepare: async () => ({ facts: { original: { state: "absent" as const }, quarantine: { state: "present" as const, identity: "1:2" } },
+        claimant: "absent" as const, mutation: async () => {
+          expect(await Effect.runPromise(database.db.select().from(ActivityRestoreTable).get())).toMatchObject({
+            apply_id: "apply", source, destination, identity: "1:2", outcome: "Unknown",
+          })
+          calls++
+          moved = true
+          return "accepted" as const
+        } }),
+      reread: async () => ({ original: { state: "present" as const, identity: "1:2" }, quarantine: { state: "absent" as const } }),
+    })) }
+    const service = ActivityRestoreService.make(database, { authority })
+    const preview = yield* service.preview(request)
+    const competing = yield* service.preview(request)
+    if (!preview || !competing) throw new Error("missing preview")
+    expect(moved).toBe(false)
+    yield* database.db.transaction(() => Effect.gen(function* () {
+      expect(yield* service.confirm({ previewID: preview.previewID })).toBeUndefined()
+    }))
+    expect((yield* service.confirm({ previewID: preview.previewID }))?.outcome).toBe("Restored")
+    expect(yield* service.confirm({ previewID: competing.previewID })).toBeUndefined()
+    expect((yield* ActivityRestoreService.make(database, { authority }).confirm({ previewID: preview.previewID }))?.outcome).toBe("Restored")
+    expect((yield* service.state()).rows).toMatchObject([{ ...request, source, destination, outcome: "Restored" }])
+    expect(calls).toBe(1)
+  }).pipe(Effect.provide(Database.layerFromPath(filename)), Effect.scoped))
+})
+
+test.each(["refused", "unknown"] as const)("%s permits only safe retries after restart", async (scenario) => {
+  await using directory = await tmpdir()
+  const filename = path.join(directory.path, "activity.sqlite")
+  const source = path.join(directory.path, "source")
+  const destination = path.join(directory.path, "custody")
+  const request = { approvalID: "approval", targetID: "target", generation: "generation" }
+  const authority: ActivityRestoreService.Authority = { prepare: () => Effect.succeed({
+    prepare: async () => ({ facts: { original: scenario === "refused" ? { state: "present" as const, identity: "occupied" } : { state: "absent" as const },
+      quarantine: { state: "present" as const, identity: "1:2" } }, claimant: "absent" as const,
+      mutation: async () => "accepted" as const }),
+    reread: async () => ({ original: { state: "unavailable" as const }, quarantine: { state: "unavailable" as const } }),
+  }) }
+  await Effect.runPromise(Effect.gen(function* () {
+    const database = yield* Database.Service
+    yield* database.db.insert(ActivityApplyTable).values({ preview_id: "apply", approval_id: request.approvalID,
+      target_id: request.targetID, generation: request.generation, confirmed_at: 1, source, destination, identity: "1:2", outcome: "Out" }).run()
+    const service = ActivityRestoreService.make(database, { authority })
+    const preview = yield* service.preview(request)
+    if (!preview) throw new Error("missing preview")
+    expect((yield* service.confirm({ previewID: preview.previewID }))?.outcome).toBe(scenario === "refused" ? "Refused" : "Unknown")
+  }).pipe(Effect.provide(Database.layerFromPath(filename)), Effect.scoped))
+  await Effect.runPromise(Effect.gen(function* () {
+    const database = yield* Database.Service
+    const restarted = ActivityRestoreService.make(database, { authority })
+    expect(!!(yield* restarted.preview(request))).toBe(scenario === "refused")
+    expect((yield* restarted.state()).rows[0]?.outcome).toBe(scenario === "refused" ? "Out" : "Unknown")
+  }).pipe(Effect.provide(Database.layerFromPath(filename)), Effect.scoped))
+})
