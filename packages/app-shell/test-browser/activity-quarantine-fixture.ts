@@ -169,11 +169,11 @@ export async function mountRestore(options: {
   }
 }
 
-type RestoreState = {
+export type RestoreState = {
   rows: readonly (ActivityApply.Request & { source: string; destination: string; outcome: "Out" | "Restored" | "Unknown" })[]
   partial: boolean
 }
-type RestoreReceipt = ActivityApply.Request & { previewID: string; outcome: "Restored" | "Unknown" | "Refused" }
+export type RestoreReceipt = ActivityApply.Request & { previewID: string; outcome: "Restored" | "Unknown" | "Refused" }
 
 export function snapshot(patch: Partial<ActivityEmpty.Snapshot> = {}): ActivityEmpty.Snapshot {
   const target = (targetID: string, owner: string, originalPath: string): ActivityEmpty.Snapshot["rows"][number] => ({

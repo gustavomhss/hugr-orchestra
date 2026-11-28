@@ -1,4 +1,6 @@
 import type { ActivityEmpty } from "@orchestra/schema/activity-empty"
+import type { ActivityApply } from "@orchestra/schema/activity-apply"
+import type { ActivityRestore } from "@orchestra/schema/activity-restore"
 import { createEffect, createMemo, on, onCleanup, For, Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useLanguage } from "@/context/language"
@@ -17,8 +19,16 @@ export function ActivityQuarantine(props: { query: string }) {
     emptying: false,
     emptyUnconfirmed: false,
     receipt: undefined as ActivityEmpty.Receipt | undefined,
+    restoreSnapshot: undefined as ActivityRestore.State | undefined,
+    restoreBusy: false,
+    restoreFailed: false,
+    restoring: undefined as string | undefined,
+    restoreFeedback: undefined as { key: string; outcome: ActivityRestore.Receipt["outcome"] } | undefined,
+    unknownRestores: [] as string[],
   })
   let requestID = 0
+  let restoreRequestID = 0
+  let restoreActionID = 0
   let selectionID = 0
   let pending: AbortController | undefined
   const scope = () => {
@@ -26,6 +36,7 @@ export function ActivityQuarantine(props: { query: string }) {
     return current?.type === "sidecar" && current.variant === "base" ? current.http.url : undefined
   }
   const supported = () => platform.os === "windows" && Boolean(platform.readActivityQuarantine && platform.emptyActivityQuarantine)
+  const restoreSupported = () => platform.os === "linux" && Boolean(platform.readActivityRestore && platform.restoreActivityQuarantine)
   const shown = createMemo(() => {
     const needle = props.query.trim().toLowerCase()
     const rows = state.snapshot?.rows ?? []
@@ -33,6 +44,66 @@ export function ActivityQuarantine(props: { query: string }) {
       ? rows.filter((row) => `${row.label}\n${row.owner}\n${row.originalPath}\n${row.phase}`.toLowerCase().includes(needle))
       : rows
   })
+  const shownRestore = createMemo(() => {
+    const needle = props.query.trim().toLowerCase()
+    const rows = state.restoreSnapshot?.rows ?? []
+    return needle
+      ? rows.filter((row) => `${row.source}\n${row.destination}\n${row.outcome}\n${row.targetID}`.toLowerCase().includes(needle))
+      : rows
+  })
+  const filterMissRestore = () => Boolean(props.query.trim()) && shownRestore().length === 0
+
+  const restoreKey = (request: ActivityApply.Request) => `${request.approvalID}:${request.targetID}:${request.generation}`
+
+  async function refreshRestore() {
+    const serverURL = scope()
+    const read = platform.readActivityRestore
+    if (!serverURL || !read || !restoreSupported()) return
+    const id = ++restoreRequestID
+    setState({ scope: serverURL, restoreBusy: true, restoreFailed: false })
+    try {
+      const snapshot = await read(serverURL)
+      if (restoreRequestID !== id || scope() !== serverURL) return
+      if (!snapshot) setState("restoreFailed", true)
+      else setState("restoreSnapshot", snapshot)
+    } catch {
+      if (restoreRequestID === id && scope() === serverURL) setState("restoreFailed", true)
+    } finally {
+      if (restoreRequestID === id && scope() === serverURL) setState("restoreBusy", false)
+    }
+  }
+
+  async function restore(row: ActivityRestore.Row) {
+    const serverURL = scope()
+    const apply = platform.restoreActivityQuarantine
+    const request: ActivityApply.Request = { approvalID: row.approvalID, targetID: row.targetID, generation: row.generation }
+    const key = restoreKey(request)
+    if (!serverURL || state.scope !== serverURL || !apply || !restoreSupported() || row.outcome !== "Out" || state.restoreBusy || state.restoring) return
+    if (state.unknownRestores.includes(key)) return
+    const id = ++restoreActionID
+    const isCurrent = () => restoreActionID === id && scope() === serverURL
+    setState({ restoring: key, restoreFeedback: undefined })
+    try {
+      const receipt = await apply(serverURL, request)
+      if (!isCurrent()) return
+      if (!receipt) return
+      if (receipt.approvalID !== request.approvalID || receipt.targetID !== request.targetID || receipt.generation !== request.generation) {
+        setState("restoreFeedback", { key, outcome: "Unknown" })
+        setState("unknownRestores", (keys) => keys.includes(key) ? keys : [...keys, key])
+        return
+      }
+      setState("restoreFeedback", { key, outcome: receipt.outcome })
+      if (receipt.outcome === "Unknown") setState("unknownRestores", (keys) => keys.includes(key) ? keys : [...keys, key])
+      await refreshRestore()
+    } catch {
+      if (isCurrent()) {
+        setState("restoreFeedback", { key, outcome: "Unknown" })
+        setState("unknownRestores", (keys) => keys.includes(key) ? keys : [...keys, key])
+      }
+    } finally {
+      if (isCurrent()) setState("restoring", undefined)
+    }
+  }
 
   async function refresh() {
     const serverURL = scope()
@@ -84,22 +155,91 @@ export function ActivityQuarantine(props: { query: string }) {
   createEffect(on(scope, (serverURL) => {
     selectionID++
     requestID++
+    restoreRequestID++
+    restoreActionID++
     pending?.abort()
     pending = undefined
     setState({ scope: serverURL, snapshot: undefined, busy: Boolean(serverURL && supported()), failed: false,
-      emptying: false, emptyUnconfirmed: false, receipt: undefined })
+      emptying: false, emptyUnconfirmed: false, receipt: undefined, restoreSnapshot: undefined,
+      restoreBusy: Boolean(serverURL && restoreSupported()), restoreFailed: false, restoring: undefined,
+      restoreFeedback: undefined })
     if (serverURL && supported()) void refresh()
+    if (serverURL && restoreSupported()) void refreshRestore()
   }, { defer: false }))
   onCleanup(() => {
     selectionID++
     requestID++
+    restoreRequestID++
+    restoreActionID++
     pending?.abort()
   })
 
   const filterMiss = () => Boolean(props.query.trim()) && shown().length === 0
 
   return (
-    <section aria-busy={state.busy || state.emptying}>
+    <section aria-busy={state.busy || state.emptying || state.restoreBusy || Boolean(state.restoring)}>
+      <Show when={restoreSupported()}>
+        <div class="activity-section-heading">
+          <p class="mx-note">{language.t("orchestra.monitor.restoreSource")}</p>
+          <button type="button" class="mx-btn" disabled={state.restoreBusy || !scope()} onClick={() => void refreshRestore()}>
+            {language.t("orchestra.monitor.refresh")}
+          </button>
+        </div>
+        <Show when={!scope()}>
+          <div class="mx-empty" role="status"><strong>{language.t("orchestra.monitor.quarantineSidecarUnavailable")}</strong></div>
+        </Show>
+        <Show when={state.restoreFailed}>
+          <p class="activity-error" role="alert">{language.t("orchestra.monitor.restoreReadFailed")}</p>
+        </Show>
+        <Show when={state.restoreFeedback}>
+          {(feedback) => <p class="mx-note" role="status">{language.t(`orchestra.monitor.restoreReceipt.${feedback().outcome}`)}</p>}
+        </Show>
+        <Show when={state.restoreSnapshot} fallback={scope()
+          ? <div class="mx-empty" role="status"><strong>{language.t(state.restoreBusy ? "orchestra.monitor.quarantineLoading" : "orchestra.monitor.quarantineUnread")}</strong></div>
+          : undefined}>
+          {(snapshot) => <>
+            <p class="mx-note" role="status">
+              {language.t("orchestra.monitor.restoreCount", { count: snapshot().rows.length })}
+              {snapshot().partial ? ` · ${language.t("orchestra.monitor.quarantinePartial")}` : ""}
+            </p>
+            <Show when={snapshot().rows.length === 0}>
+              <div class="mx-empty" role="status"><strong>{language.t("orchestra.monitor.restoreEmpty")}</strong></div>
+            </Show>
+            <Show when={snapshot().rows.length > 0 && shownRestore().length === 0}>
+              <div class="mx-empty" role="status"><strong>{language.t(filterMissRestore() ? "orchestra.monitor.filterMiss" : "orchestra.monitor.restoreEmpty")}</strong></div>
+            </Show>
+            <Show when={shownRestore().length > 0}>
+              <div class="activity-table-scroll">
+                <table class="activity-table">
+                  <thead><tr>
+                    <th scope="col">{language.t("orchestra.monitor.restoreObject")}</th>
+                    <th scope="col">{language.t("orchestra.monitor.restoreSourcePath")}</th>
+                    <th scope="col">{language.t("orchestra.monitor.restoreCustodyPath")}</th>
+                    <th scope="col">{language.t("orchestra.monitor.state")}</th>
+                    <th scope="col">{language.t("orchestra.monitor.action")}</th>
+                  </tr></thead>
+                  <tbody><For each={shownRestore()}>{(row) => {
+                    const key = restoreKey(row)
+                    return <tr>
+                      <td>{row.targetID}</td>
+                      <td class="activity-path"><code>{row.source}</code></td>
+                      <td class="activity-path"><code>{row.destination}</code></td>
+                      <td>{language.t(`orchestra.monitor.restoreState.${row.outcome}`)}</td>
+                      <td><Show when={row.outcome === "Out"}>
+                        <button type="button" class="mx-btn" disabled={state.restoreBusy || state.restoreFailed || Boolean(state.restoring) || state.unknownRestores.includes(key)} onClick={() => void restore(row)}>
+                          {language.t(state.restoring === key ? "orchestra.monitor.restoring" : "orchestra.monitor.restoreAction")}
+                        </button>
+                      </Show></td>
+                    </tr>
+                  }}</For></tbody>
+                </table>
+              </div>
+            </Show>
+          </>}
+        </Show>
+      </Show>
+      <Show when={platform.os !== "linux"}>
+      <>
       <div class="activity-section-heading">
         <p class="mx-note">{language.t("orchestra.monitor.quarantineSource")}</p>
         <Show when={supported()}>
@@ -171,6 +311,8 @@ export function ActivityQuarantine(props: { query: string }) {
             </div>
           </Show>
         </>}
+      </Show>
+      </>
       </Show>
     </section>
   )
