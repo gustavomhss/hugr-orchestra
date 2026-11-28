@@ -333,7 +333,7 @@ export function ActivityTrees(props: { query: string }) {
                           {(limit) => (
                             <div role="status" aria-label={language.t("orchestra.monitor.memoryLimitLabel")}>
                               <div>{language.t("orchestra.monitor.memoryLimitValue", {
-                                rss: limit().rssBytes.toLocaleString(), limit: limit().limitBytes.toLocaleString(),
+                                rss: limit().rssBytes, limit: limit().limitBytes,
                               })}</div>
                               <div class="mx-note">
                                 {language.t("orchestra.monitor.memoryLimitSampledAt", { timestamp: limit().sampledAt })}
