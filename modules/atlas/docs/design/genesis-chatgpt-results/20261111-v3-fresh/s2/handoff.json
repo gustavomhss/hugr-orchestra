@@ -714,5 +714,13 @@
     "isolated_consumer_passes_reused": 14,
     "isolated_maintenance_run_reused": 46173202455,
     "remaining": "Second paired native binding PASS required. Existing HOLD concerns missing proof for shared AC-08 reservations/retries/concurrency."
+  },
+  "ac08_followup": {
+    "artifact_revision": "e129a112402bbd6cdb3d65b60e6d64c888265bf5",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/governed-publication/ac08-followup.json",
+    "sha256": "1656f011214be1d926283f18c856c6112528f2fe4680f3261e261cf29bf8c4aa",
+    "mechanical_proof": "PASS_IN_SYNTHETIC_SCOPED_CI",
+    "candidate_decision": "PREPARED_BINDING_HOLD",
+    "owner_scope": "FROZEN_FULL_CRITERION"
   }
 }
