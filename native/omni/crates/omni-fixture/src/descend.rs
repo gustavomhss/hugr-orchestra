@@ -86,10 +86,13 @@ pub fn escape_alloc(out: &mut Out, mib: u64, ms: u64, log: Option<&Path>) -> Res
         cmd.creation_flags(windows_sys::Win32::System::Threading::CREATE_BREAKAWAY_FROM_JOB);
     }
     let mut child = start(&mut cmd, "escape-alloc")?;
+    let Some(stdout) = child.stdout.take() else {
+        return Err("escape-alloc readiness pipe is missing".into());
+    };
     let mut ready = String::new();
-    std::io::BufReader::new(child.stdout.take().expect("piped stdout"))
+    std::io::BufReader::new(stdout)
         .read_line(&mut ready)
-        .map_err(|e| format!("escape-alloc readiness: {e}"))?;
+        .map_err(|error| format!("escape-alloc readiness: {error}"))?;
     if ready != "READY\n" {
         return Err(format!("escape-alloc readiness: {ready:?}"));
     }
