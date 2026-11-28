@@ -5,6 +5,9 @@ import { Schema } from "effect"
 const token = Schema.String.check(Schema.isPattern(/^[A-Za-z0-9_.:-]{1,160}$/))
 const generation = Schema.String.check(Schema.isPattern(/^[1-9][0-9]{0,99}$/))
 const objectIdentity = Schema.String.check(Schema.isMinLength(1), Schema.isMaxLength(1024))
+export const CommitSHA = Schema.String.check(Schema.isPattern(/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/))
+  .pipe(Schema.brand("ActivityAttestation.CommitSHA"))
+export type CommitSHA = typeof CommitSHA.Type
 const phrase = {
   landed: Schema.String.check(Schema.isMinLength(1), Schema.isMaxLength(1200)),
   regenerable: Schema.Literal("I confirm this named directory can be regenerated."),
@@ -27,7 +30,7 @@ export const LandedCommits = Schema.Struct({
   kind: Schema.Literal("landed-commits"),
   ...TargetBinding,
   directory: Schema.String.check(Schema.isMinLength(1), Schema.isMaxLength(160)),
-  commitSHAs: Schema.Array(Schema.String.check(Schema.isPattern(/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/)))
+  commitSHAs: Schema.Array(CommitSHA)
     .check(Schema.isMinLength(1), Schema.isMaxLength(8)),
   phrase: phrase.landed,
 }).check(Schema.makeFilter((request) => new Set(request.commitSHAs).size === request.commitSHAs.length &&

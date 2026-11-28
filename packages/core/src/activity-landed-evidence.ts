@@ -7,7 +7,8 @@ import type { ActivityActionLedger } from "./activity-action-ledger"
 import type { ActivityAttestationLedger } from "./activity-attestation-ledger"
 
 export type CommitObject = {
-  readonly sha: string
+  /** This brand is distinct from Snapshot.ID / Git.TreeID, which identifies undo trees rather than commits. */
+  readonly sha: ActivityAttestation.CommitSHA
   readonly type: "commit"
   readonly objectIdentity: string
   readonly directory: string

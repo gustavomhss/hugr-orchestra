@@ -4,7 +4,7 @@ import { ActivityAttestation } from "@orchestra/schema/activity-attestation"
 import type { ActivityActionLedger } from "../src/activity-action-ledger"
 import { ActivityLandedEvidence } from "../src/activity-landed-evidence"
 
-const commitSHAs = ["a".repeat(40), "b".repeat(64)]
+const commitSHAs = [ActivityAttestation.CommitSHA.make("a".repeat(40)), ActivityAttestation.CommitSHA.make("b".repeat(64))]
 const directory = "packages/snapshot"
 const target: ActivityActionLedger.Target = {
   targetID: "session:one", kind: "object", label: directory, owner: "project:one", identity: "object:one",
@@ -57,6 +57,14 @@ test("landed evidence refuses a file, unique copy, or missing named commit", asy
     observation({ directory: { path: "packages/other", kind: "directory" } }),
     observation({ copyProof: { identity: "copy:one", objectIdentity: "object:other", directory, multiplicity: "multiple" } }),
   ].map(async (current) => expect(await Effect.runPromise(ActivityLandedEvidence.make(source(current)).readCurrent(request))).toBeUndefined()))
+})
+
+test("a Snapshot tree object cannot stand in for the explicitly named commit object", async () => {
+  const treeOnly = {
+    ...observation(),
+    commitObjects: commitSHAs.map((sha) => ({ sha, type: "tree", objectIdentity: "object:one", directory })),
+  } as unknown as ActivityLandedEvidence.Observation
+  expect(await Effect.runPromise(ActivityLandedEvidence.make(source(treeOnly)).readCurrent(request))).toBeUndefined()
 })
 
 test("an exact current copy witness may identify a unique copy for the human attestation", async () => {
