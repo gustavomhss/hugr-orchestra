@@ -122,6 +122,38 @@ fn protected_quarantine() {
     assert_eq!(protected_linux::dispose_protected_batch(&root, &[(&destination, &first_id), (&second, &second_id)]), "refused");
     assert_eq!(protected_linux::inspect(&root, &destination).unwrap(), Some(first_id.clone()));
     std::fs::remove_file(format!("{second}/hardlink")).unwrap();
+    let deep_root = format!("{second}/deep");
+    let mut deep = deep_root.clone();
+    for _ in 0..66 {
+        deep.push_str("/d");
+    }
+    std::fs::create_dir_all(&deep).unwrap();
+    assert_eq!(protected_linux::dispose_protected_batch(&root, &[(&destination, &first_id), (&second, &second_id)]), "refused");
+    assert_eq!(protected_linux::inspect(&root, &destination).unwrap(), Some(first_id.clone()));
+    std::fs::remove_dir_all(&deep_root).unwrap();
+    let many = format!("{second}/many");
+    std::fs::create_dir(&many).unwrap();
+    for index in 0..10_001 {
+        std::fs::write(format!("{many}/{index}"), b"").unwrap();
+    }
+    assert_eq!(protected_linux::dispose_protected_batch(&root, &[(&destination, &first_id), (&second, &second_id)]), "refused");
+    assert_eq!(protected_linux::inspect(&root, &destination).unwrap(), Some(first_id.clone()));
+    assert!(std::path::Path::new(&format!("{many}/0")).is_file());
+    std::fs::remove_dir_all(&many).unwrap();
+    let mountpoint = format!("{second}/mountpoint");
+    std::fs::create_dir(&mountpoint).unwrap();
+    let mountpoint_c = std::ffi::CString::new(mountpoint.as_str()).unwrap();
+    // SAFETY: the arguments are valid C strings, and this isolated fixture is owned by the test.
+    if unsafe { libc::mount(c"tmpfs".as_ptr(), mountpoint_c.as_ptr(), c"tmpfs".as_ptr(), 0, std::ptr::null()) } == 0 {
+        assert_eq!(protected_linux::dispose_protected_batch(&root, &[(&destination, &first_id), (&second, &second_id)]), "refused");
+        assert_eq!(protected_linux::inspect(&root, &destination).unwrap(), Some(first_id.clone()));
+        // SAFETY: the test mounted this exact path above.
+        assert_eq!(unsafe { libc::umount(mountpoint_c.as_ptr()) }, 0);
+        eprintln!("protected disposal mount boundary: exercised");
+    } else {
+        eprintln!("protected disposal mount boundary: unavailable: {}", std::io::Error::last_os_error());
+    }
+    std::fs::remove_dir(&mountpoint).unwrap();
     assert_eq!(protected_linux::dispose_protected_batch(&root, &[(&destination, &first_id), (&second, &second_id)]), "accepted");
     assert_eq!(protected_linux::inspect(&root, &destination).unwrap(), None);
     assert_eq!(protected_linux::inspect(&root, &second).unwrap(), None);
