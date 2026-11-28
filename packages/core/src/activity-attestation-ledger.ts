@@ -74,12 +74,14 @@ export function make(database: Database.Interface, verification: Verification): 
           authorization,
           target: structuredClone(target),
         })
-        const receipt = {
+        if (!approval) return undefined
+        const decodedReceipt = ActivityAttestation.decodeReceipt({
           ...input,
           ...approval,
           receiptID: crypto.randomUUID(),
-        }
-        if (!approval || Option.isNone(ActivityAttestation.decodeReceipt(receipt))) return undefined
+        })
+        if (Option.isNone(decodedReceipt)) return undefined
+        const receipt = decodedReceipt.value
         return yield* database.db.transaction((tx) => Effect.gen(function* () {
           const row = yield* tx.select().from(ActivityActionLedgerTable)
             .where(eq(ActivityActionLedgerTable.target_id, input.target.targetID)).get()
