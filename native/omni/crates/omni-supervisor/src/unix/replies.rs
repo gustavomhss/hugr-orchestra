@@ -16,6 +16,7 @@ impl Sup {
         let reserved = RESERVE_PER_WAITER * (self.trees.waiters() + usize::from(self.observation.pending()));
         #[cfg(target_os = "linux")]
         let reserved = reserved
+            + RESERVE_PER_WAITER * self.pending_stop.len()
             + RESERVE_PER_BOOTSTRAP
                 * self
                     .isolation
