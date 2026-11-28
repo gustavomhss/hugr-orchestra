@@ -78,6 +78,7 @@ export async function launch(args: readonly string[]) {
   const { Database } = await import("@orchestra/core/database/database")
 
   Effect.gen(function* () {
+    yield* Effect.acquireRelease(Effect.tryPromise(() => lockCustodyRoot(root)), (lease) => Effect.sync(() => lease.close()))
     const protection = yield* Effect.promise(() => ActivityApplyLinux.open(root))
     if (!protection) return yield* Effect.fail(new Error("Activity custody protected root is unavailable"))
 
@@ -191,8 +192,21 @@ async function respond(
   }
 }
 
-async function databaseFile(root: string) {
-  const file = path.join(root, "activity-custody.sqlite")
+async function lockCustodyRoot(root: string) {
+  const { Database } = await import("bun:sqlite")
+  const filename = await databaseFile(root, "activity-custody-lock.sqlite")
+  const lock = new Database(filename)
+  try {
+    lock.exec("BEGIN EXCLUSIVE")
+    return lock
+  } catch (error) {
+    lock.close()
+    throw new Error("Another Activity custody process controls this root", { cause: error })
+  }
+}
+
+async function databaseFile(root: string, name = "activity-custody.sqlite") {
+  const file = path.join(root, name)
   const directory = await open(root, constants.O_RDONLY | constants.O_DIRECTORY | constants.O_NOFOLLOW)
   try {
     const rootInfo = await directory.stat()

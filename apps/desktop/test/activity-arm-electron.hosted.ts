@@ -51,8 +51,8 @@ async function parent() {
   const secret = crypto.getRandomValues(new Uint8Array(32))
   const frame = ActivityPrivateChannel.frame(secret)
   const signer = await ActivityPrivateChannel.signer(secret).finally(() => secret.fill(0))
-  const launchBroker = (credentialFrame: Uint8Array) => {
-    const broker = Bun.spawn([custodyCli, "--root", root, "--socket", socketPath], {
+  const launchBroker = (credentialFrame: Uint8Array, address = socketPath) => {
+    const broker = Bun.spawn([custodyCli, "--root", root, "--socket", address], {
       stdin: "pipe", stdout: "inherit", stderr: "inherit",
       env: { PATH: process.env.PATH, HOME: root, HUGR_OMNI_ADDON: nativeAddon, HUGR_OMNI_SUPERVISOR: nativeSupervisor },
     })
@@ -62,16 +62,16 @@ async function parent() {
   }
   const brokers: ReturnType<typeof launchBroker>[] = []
   let weston: { kill(signal: NodeJS.Signals): void; exited: Promise<number> } | undefined
-  const refuseBroker = async (reason: string) => {
+  const refuseBroker = async (reason: string, address = socketPath) => {
     const temporarySecret = crypto.getRandomValues(new Uint8Array(32))
     const temporaryFrame = ActivityPrivateChannel.frame(temporarySecret)
     temporarySecret.fill(0)
-    const invalid = launchBroker(temporaryFrame)
+    const invalid = launchBroker(temporaryFrame, address)
     brokers.push(invalid)
     try {
       const exit = await Promise.race([invalid.exited, delay(15_000, undefined, { ref: false })])
       assert.ok(exit !== undefined && exit !== 0, reason)
-      await assert.rejects(lstat(socketPath), { code: "ENOENT" })
+      await assert.rejects(lstat(address), { code: "ENOENT" })
     } finally {
       temporaryFrame.fill(0)
     }
@@ -155,6 +155,7 @@ async function parent() {
     brokers.push(broker)
     await ready()
     assert.equal(await processUID(broker.pid), 0, "the dedicated custody process must hold the root authority")
+    await refuseBroker("a second broker must not reserve the same root", join(runtime, "duplicate.sock"))
     const inspect = async () => await signed(ActivityPrivateChannel.inspectArmPath) as ActivityArm.PlanSnapshot
     const initial = await waitFor("registered object to qualify", async () => {
       const plan = await inspect()
@@ -316,7 +317,8 @@ os.execv(sys.argv[4], sys.argv[4:])
       db.close()
     }
     process.stdout.write(JSON.stringify({
-      status: "pass", custodyUID: 0, desktopUID: uid, sidecarUID: uid, rendererSandbox: true, nativeWayland: true, outerX11Denied: true,
+      status: "pass", custodyUID: 0, desktopUID: uid, sidecarUID: uid, rendererSandbox: true, nativeWayland: true,
+      outerX11Denied: true, exclusiveRoot: true,
       openFileRefused: true, wrongGitDirectoryRefused: true, nestedNamespaceRefused: true,
       outsideRegistrationRefused: true, gitFilterConfigRefused: true, unsignedCustodyRefused: true, custodyPtyUnavailable: true,
       nativeArmCancel: true, replacementArmRefused: true, staleArmRefused: true, nativeArmConfirmed: true,
