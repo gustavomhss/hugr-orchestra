@@ -52,6 +52,53 @@ describe.skipIf(Flag.ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER === "off")("activity ob
     expect(ended?.supervisorID).toBe(child.treeId)
   }, 30_000)
 
+  test("manual inventory binds names to stable native identities and refuses membership drift", async () => {
+    expectSpawn(import.meta.path)
+    const binding = await Omni.load()
+    await using child = binding.spawn(process.execPath, ["-e", "process.stdin.resume()"], { stdin: "pipe" })
+    Omni.count("spawns")
+    const original = child as typeof child & {
+      controlMembers: () => Promise<string[]>
+      observeProcesses: () => Promise<{ pid: number; parentPid: number | null; name: string | null }[]>
+    }
+    let controls = [`${child.pid}:10`, "424242:20"]
+    let workerName = "worker"
+    const observed = new Proxy(original, {
+      get(target, key) {
+        if (key === "controlMembers") return async () => controls
+        if (key === "observeProcesses") return async () => [
+          { pid: child.pid, parentPid: null, name: "runtime" },
+          { pid: 424242, parentPid: child.pid, name: workerName },
+        ]
+        const value: unknown = Reflect.get(target, key, target)
+        return typeof value === "function" ? value.bind(target) : value
+      },
+    })
+    const monitor = make(() => 1000, "win32")
+    const id = monitor.observe(observed, "runtime", "Recorded session")
+    const complete = await monitor.inventory(id)
+    expect(complete).toMatchObject({ complete: true, proof: "stable-control-membership", treeID: child.treeId })
+    expect(complete?.observations).toEqual([
+      { id: `${child.pid}:10`, pid: child.pid, parentPid: null, name: "runtime" },
+      { id: "424242:20", pid: 424242, parentPid: child.pid, name: "worker" },
+    ])
+    workerName = ""
+    expect(await monitor.inventory(id)).toMatchObject({ complete: false, proof: "invalid-observation", observations: [] })
+    workerName = "worker"
+    controls = [`${child.pid}:10`, "424243:21"]
+    expect(await monitor.inventory(id)).toMatchObject({ complete: false, proof: "membership-changed", observations: [] })
+  }, 30_000)
+
+  test("manual inventory refuses platforms without a complete control membership source", async () => {
+    expectSpawn(import.meta.path)
+    const binding = await Omni.load()
+    await using child = binding.spawn(process.execPath, ["-e", "process.stdin.resume()"], { stdin: "pipe" })
+    Omni.count("spawns")
+    const monitor = make(() => 1000, "linux")
+    const id = monitor.observe(child, "runtime", "Recorded session")
+    expect(await monitor.inventory(id)).toMatchObject({ complete: false, proof: "unavailable", observations: [] })
+  }, 30_000)
+
   test("an older binding stays observable with its supervisor identity explicitly missing", async () => {
     expectSpawn(import.meta.path)
     const binding = await Omni.load()
