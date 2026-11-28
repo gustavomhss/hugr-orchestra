@@ -375,8 +375,8 @@ export async function startOwnedServe(options: {
     if (!client) return undefined
     return {
       isCurrent: client.current,
-      async read(signal) {
-        const result = ActivityRestore.decodeState(await client.post(ActivityPrivateChannel.restoreStatePath, "{}", signal))
+      async read(request, signal) {
+        const result = ActivityRestore.decodeState(await client.post(ActivityPrivateChannel.restoreStatePath, JSON.stringify(request ?? {}), signal))
         return Option.isSome(result) && client.current() ? result.value : undefined
       },
       async preview(input, signal) {

@@ -7,20 +7,14 @@ import { dirname, join } from "node:path"
 import { setTimeout as delay } from "node:timers/promises"
 import type { ActivityArm } from "@orchestra/schema/activity-arm"
 import type { ActivityApply } from "@orchestra/schema/activity-apply"
+import type { ActivityRestore } from "@orchestra/schema/activity-restore"
 import { ActivityPrivateChannel } from "@orchestra/schema/activity-private-channel"
 import type { MessageBoxOptions } from "electron"
 
 const desktop = process.cwd()
 const projectID = "activity-fixture"
 const python = "/usr/bin/python3"
-const restoreStatePath = "/_orchestra-activity/v1/restore-state" as ActivityPrivateChannel.ArmPath
-type ActivityRestoreRow = ActivityApply.Request & {
-  source: string
-  destination: string
-  outcome: "Out" | "Restored" | "Unknown"
-}
-type ActivityRestoreState = { rows: ActivityRestoreRow[]; partial: boolean }
-type ActivityRestoreReceipt = ActivityApply.Request & { previewID: string; outcome: "Restored" | "Unknown" | "Refused" }
+const restoreStatePath = ActivityPrivateChannel.restoreStatePath
 
 async function parent() {
   const uid = Number(process.env.ACTIVITY_ARM_UID)
@@ -258,7 +252,7 @@ os.execv(sys.argv[4], sys.argv[4:])
       rendererSandbox: boolean
       arm: ActivityArm.Receipt
       apply: ActivityApply.Receipt
-      restore: ActivityRestoreReceipt
+      restore: ActivityRestore.Receipt
     }
     assert.equal(report.desktopUID, uid)
     assert.equal(report.sidecarUID, uid)
@@ -299,7 +293,7 @@ os.execv(sys.argv[4], sys.argv[4:])
     })
     assert.equal(restoreResponse.status, 200, "signed Restore state must survive broker reopen")
     assert.ok(await reopenedSigner.verifyArm("arm-response", restoreStatePath, restoreNonce, restoreResponse.mac, restoreResponse.body))
-    const restoredState = JSON.parse(restoreResponse.body) as ActivityRestoreState
+    const restoredState = JSON.parse(restoreResponse.body) as ActivityRestore.State
     assert.deepEqual(restoredState.rows.find((item) => item.targetID === report.apply.targetID &&
       item.generation === report.apply.generation), {
       approvalID: report.arm.approvalID, targetID: report.apply.targetID, generation: report.apply.generation,
@@ -316,6 +310,8 @@ os.execv(sys.argv[4], sys.argv[4:])
       assert.deepEqual({ ...saved }, {
         identity: `${original.dev}:${original.ino}`, outcome: "Out", source, destination,
       })
+      assert.deepEqual(db.query("SELECT identity, outcome, source, destination FROM activity_restore WHERE preview_id = ?")
+        .all(report.restore.previewID), [{ identity: `${original.dev}:${original.ino}`, outcome: "Restored", source, destination }])
     } finally {
       db.close()
     }
@@ -442,7 +438,8 @@ async function child() {
     assert.equal(rendererSandbox, true, "the real Chromium renderer must be sandboxed")
     const inspect = async () => await window!.webContents.executeJavaScript(`window.api.inspectActivityArm(${JSON.stringify(owned.url)})`) as ActivityArm.PlanSnapshot
     const state = async () => await window!.webContents.executeJavaScript(`window.api.readActivityApply(${JSON.stringify(owned.url)})`) as ActivityApply.State
-    const restoreState = async () => await window!.webContents.executeJavaScript(`window.api.readActivityRestore(${JSON.stringify(owned.url)})`) as ActivityRestoreState
+    const restoreState = async (binding: ActivityRestore.Request) =>
+      await window!.webContents.executeJavaScript(`window.api.readActivityRestore(${JSON.stringify(owned.url)}, ${JSON.stringify(binding)})`) as ActivityRestore.State
     const target = await waitFor("registered target through Desktop IPC", async () => (await inspect())?.ready.find((item) => item.label === source))
     assert.ok((await state()).custodyPlan?.ready.some((item) => item.targetID === target.targetID), "signed Plan must include the protected target")
 
@@ -549,20 +546,20 @@ async function child() {
     assert.equal(reread.results.find((item) => item.targetID === request.targetID && item.generation === request.generation)?.outcome, "Out")
     const restore = async (mode: "cancel" | "confirm") => {
       await writeFile(join(session, "next-dialog.json"), JSON.stringify({ step: ++step, mode, restore: true }))
-      const receipt = await window!.webContents.executeJavaScript(`window.api.restoreActivityQuarantine(${JSON.stringify(owned.url)}, ${JSON.stringify(request)})`) as ActivityRestoreReceipt | undefined
+      const receipt = await window!.webContents.executeJavaScript(`window.api.restoreActivityQuarantine(${JSON.stringify(owned.url)}, ${JSON.stringify(request)})`) as ActivityRestore.Attempt | undefined
       shown(mode, "Restore quarantine", "Restore this object to its original location?",
         `Approval: ${JSON.stringify(request.approvalID)}\nTarget: ${JSON.stringify(request.targetID)}\nQuarantine: ${JSON.stringify(destination)}\nOriginal: ${JSON.stringify(source)}\nGeneration: ${JSON.stringify(request.generation)}`)
       return receipt
     }
     assert.equal(await restore("cancel"), undefined)
-    const beforeRestore = await restoreState()
+    const beforeRestore = await restoreState(request)
     assert.equal(beforeRestore.partial, false)
     assert.equal(beforeRestore.rows.find((item) => item.targetID === request.targetID)?.outcome, "Out",
       "cancelling Restore must preserve the Out row")
     const restoreReceipt = await restore("confirm")
-    assert.ok(restoreReceipt)
+    assert.ok(restoreReceipt && restoreReceipt !== "unconfirmed")
     assert.equal(restoreReceipt.outcome, "Restored")
-    const restoredState = await restoreState()
+    const restoredState = await restoreState(request)
     assert.equal(restoredState.partial, false)
     assert.equal(restoredState.rows.find((item) => item.targetID === request.targetID && item.generation === request.generation)?.outcome, "Restored")
     assert.equal((await state()).results.find((item) => item.targetID === request.targetID && item.generation === request.generation)?.outcome,
@@ -621,6 +618,14 @@ async function handleDialogs(session: string, source: string, quarantine: string
         assert.equal(entries.length, 1, "cancelling Restore must preserve the custody entry")
         const held = await lstat(join(quarantine, entries[0]!), { bigint: true })
         assert.equal(`${held.dev}:${held.ino}`, `${original.dev}:${original.ino}`, "cancelling Restore must preserve the quarantined inode")
+        const { Database } = await import("bun:sqlite")
+        const ledger = new Database(join(dirname(quarantine), "activity-custody.sqlite"), { readonly: true })
+        try {
+          assert.deepEqual(ledger.query("SELECT outcome FROM activity_restore").all(), [],
+            "no Restore outcome may be written before confirmation")
+        } finally {
+          ledger.close()
+        }
       }
       if (next.mode === "cancel" && next.restore) {
         await assert.rejects(lstat(source), { code: "ENOENT" }, "the object must remain quarantined until Restore confirmation")

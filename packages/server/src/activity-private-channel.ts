@@ -26,6 +26,10 @@ function decodeInspect(body: unknown) {
     : Option.none()
 }
 
+function decodeRestoreRead(body: unknown): Option.Option<ActivityRestore.Request | undefined> {
+  return Option.isSome(decodeInspect(body)) ? Option.some(undefined) : ActivityRestore.decodeRequest(body)
+}
+
 /** Acquired only by the desktop-owned server before any listener or installation starts. */
 export async function acquire(
   input: Readable,
@@ -148,7 +152,7 @@ export async function acquire(
             : run(decoded, ActivityApply.decodeConfirm, apply.confirm, ActivityApply.decodeReceipt)
       ) : restorePath && restore ? (
         endpoint === ActivityPrivateChannel.restoreStatePath
-          ? run(decoded, decodeInspect, restore.state, ActivityRestore.decodeState, encodeRestoreState)
+          ? run(decoded, decodeRestoreRead, restore.state, ActivityRestore.decodeState, encodeRestoreState)
           : endpoint === ActivityPrivateChannel.restorePreviewPath
             ? run(decoded, ActivityRestore.decodeRequest, restore.preview, ActivityRestore.decodePreview)
             : run(decoded, ActivityRestore.decodeConfirm, restore.confirm, ActivityRestore.decodeReceipt)

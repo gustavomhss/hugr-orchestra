@@ -28,6 +28,7 @@ export const Receipt = Schema.Struct({
   outcome: Schema.Literals(["Restored", "Unknown", "Refused"]),
 })
 export type Receipt = typeof Receipt.Type
+export type Attempt = Receipt | "unconfirmed"
 export const State = Schema.Struct({
   rows: Schema.Array(Row).check(Schema.isMaxLength(maxResults)),
   partial: Schema.Boolean,

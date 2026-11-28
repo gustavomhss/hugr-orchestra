@@ -81,6 +81,7 @@ test("Linux restore is explicit, read-only until requested, and visible only aft
       request: { approvalID: "approval-a", targetID: "target-a", generation: "1" },
     })
     await until("authoritative reread starts after restore", () => app.reads.length === 2)
+    expect(app.reads[1]).toEqual(app.restores[0])
     expect(text(app.panel())).not.toContain("Restore verified.")
     resolveRead({ rows: [{ ...state.rows[0]!, outcome: "Restored" }], partial: false })
     await until("only reread state marks entry restored", () => text(app.panel()).includes("Restored"))
@@ -107,6 +108,29 @@ test("a successful receipt still requires a matching restored row", async () => 
     await until("inconclusive result is visible", () => text(app.panel()).includes("Restore outcome is unknown."))
     expect(app.button("Restore").disabled).toBe(true)
     expect(text(app.panel())).not.toContain("Restore verified.")
+  } finally {
+    app.dispose()
+  }
+})
+
+test("Linux reconciles a lost confirmation response against the exact custody row", async () => {
+  let resolveRead!: (state: RestoreState) => void
+  const row = { approvalID: "approval-a", targetID: "target-a", generation: "1", source: "/source/a", destination: "/custody/a", outcome: "Out" as const }
+  const app = await mountRestore({
+    rows: () => new Promise((resolve) => { resolveRead = resolve }),
+    restore: async () => "unconfirmed",
+  })
+  try {
+    await until("initial read begins", () => app.reads.length === 1)
+    resolveRead({ rows: [row], partial: true })
+    await until("Out entry appears", () => text(app.panel()).includes("/custody/a"))
+    app.button("Restore").click()
+    await until("lost response triggers signed read", () => app.reads.length === 2)
+    expect(app.reads[1]).toEqual(app.restores[0])
+    expect(text(app.panel())).not.toContain("Restore verified.")
+    resolveRead({ rows: [{ ...row, outcome: "Restored" }], partial: false })
+    await until("durable result reconciles the missing receipt", () => text(app.panel()).includes("Restore verified."))
+    expect(app.restores).toHaveLength(1)
   } finally {
     app.dispose()
   }

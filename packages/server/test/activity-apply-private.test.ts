@@ -33,7 +33,7 @@ test("Apply and Restore bind signed requests to one operation and reject replay"
     },
     undefined,
     {
-      state: () => Effect.succeed({ rows: [row], partial: false }),
+      state: (request) => Effect.succeed({ rows: !request || request.targetID === binding.targetID ? [row] : [], partial: false }),
       preview: () => Effect.succeed({
         ...binding, source: row.source, destination: row.destination,
         previewID: "restore-1", expiresAt: Date.now() + 60_000, action: "restore-quarantine",
@@ -87,6 +87,9 @@ test("Apply and Restore bind signed requests to one operation and reject replay"
   expect(confirms).toBe(2)
   expect(await post("/restore-state", {}, "")).toEqual({ status: 403 })
   expect(await post("/restore-state", {})).toEqual({ status: 200, value: { rows: [row], partial: false } })
+  expect(await post("/restore-state", binding)).toEqual({ status: 200, value: { rows: [row], partial: false } })
+  expect(await post("/restore-state", { ...binding, targetID: "other" })).toEqual({ status: 200, value: { rows: [], partial: false } })
+  expect(await post("/restore-state", { ...binding, source: "/tmp/other" })).toEqual({ status: 403 })
   expect(await post("/restore-preview", { ...binding, source: "/tmp/other" })).toEqual({ status: 403 })
   expect(await post("/restore-preview", binding)).toMatchObject({ status: 200, value: { previewID: "restore-1" } })
   expect(await post("/restore-confirm", { previewID: "restore-1" }, "/apply-confirm")).toEqual({ status: 403 })

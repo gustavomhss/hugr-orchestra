@@ -44,7 +44,7 @@ export type ActivityApplyClient = {
 
 export type ActivityRestoreClient = {
   isCurrent(): boolean
-  read(signal?: AbortSignal): Promise<ActivityRestore.State | undefined>
+  read(request?: ActivityRestore.Request, signal?: AbortSignal): Promise<ActivityRestore.State | undefined>
   preview(request: ActivityRestore.Request, signal?: AbortSignal): Promise<ActivityRestore.Preview | undefined>
   confirm(request: ActivityRestore.Confirm, signal?: AbortSignal): Promise<ActivityRestore.Receipt | undefined>
 }
@@ -100,19 +100,21 @@ export function registerActivityArmIpc(deps: {
       pending.delete(senderID)
     }
   }
-  deps.ipcMain.handle("activity-read-restore", (event, serverURL: unknown) =>
-    withRestoreClient(event, serverURL, async (client, _win, signal, current) => {
-      const state = await client.read(signal)
+  deps.ipcMain.handle("activity-read-restore", (event, serverURL: unknown, request: unknown) => {
+    const decoded = request === undefined ? Option.some(undefined) : ActivityRestore.decodeRequest(request)
+    if (Option.isNone(decoded)) return undefined
+    return withRestoreClient(event, serverURL, async (client, _win, signal, current) => {
+      const state = await client.read(decoded.value, signal)
       return current() ? state : undefined
-    }),
-  )
+    })
+  })
   deps.ipcMain.handle("activity-restore-quarantine", (event, serverURL: unknown, request: unknown) => {
     const decoded = ActivityRestore.decodeRequest(request)
     if (Option.isNone(decoded)) return undefined
     const matches = (item: ActivityRestore.Request) => item.approvalID === decoded.value.approvalID &&
       item.targetID === decoded.value.targetID && item.generation === decoded.value.generation
-    return withRestoreClient(event, serverURL, async (client, win, signal, current) => {
-      const state = await client.read(signal)
+    return withRestoreClient<ActivityRestore.Attempt>(event, serverURL, async (client, win, signal, current) => {
+      const state = await client.read(decoded.value, signal)
       const row = state?.rows.find(matches)
       if (!current() || !row || row.outcome !== "Out") return undefined
       const preview = await client.preview(decoded.value, signal)
@@ -132,8 +134,8 @@ export function registerActivityArmIpc(deps: {
         noLink: true,
       })
       if (result.response !== 1 || !current() || preview.expiresAt <= Date.now()) return undefined
-      const receipt = await client.confirm({ previewID: preview.previewID }, signal)
-      return current() && receipt && receipt.previewID === preview.previewID && matches(receipt) ? receipt : undefined
+      const receipt = await client.confirm({ previewID: preview.previewID }, signal).catch(() => undefined)
+      return current() && receipt && receipt.previewID === preview.previewID && matches(receipt) ? receipt : "unconfirmed"
     })
   })
   deps.ipcMain.handle("activity-read-apply", async (event: IpcMainInvokeEvent, serverURL: unknown) => {

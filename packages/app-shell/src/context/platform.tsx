@@ -93,8 +93,8 @@ export type FatalRendererErrorLog = {
 }
 
 type PlatformBase = {
-  readActivityRestore?(serverURL: string): Promise<ActivityRestore.State | undefined>
-  restoreActivityQuarantine?(serverURL: string, request: ActivityApply.Request): Promise<ActivityRestore.Receipt | undefined>
+  readActivityRestore?(serverURL: string, request?: ActivityRestore.Request): Promise<ActivityRestore.State | undefined>
+  restoreActivityQuarantine?(serverURL: string, request: ActivityRestore.Request): Promise<ActivityRestore.Attempt | undefined>
   readActivityApply?(serverURL: string): Promise<ActivityApply.State | undefined>
   applyActivityQuarantine?(serverURL: string, request: ActivityApply.Request): Promise<ActivityApply.Receipt | undefined>
   inspectActivityArm?(serverURL: string): Promise<ActivityArm.PlanSnapshot | undefined>

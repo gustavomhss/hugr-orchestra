@@ -1,6 +1,7 @@
 import { expect, test } from "bun:test"
 import { Effect } from "effect"
 import { Database } from "@orchestra/core/database/database"
+import { ActivityRestore } from "@orchestra/schema/activity-restore"
 import { ActivityApplyTable } from "../src/activity-apply.sql"
 import { ActivityRestoreTable } from "../src/activity-restore.sql"
 import { ActivityRestoreService } from "../src/activity-restore"
@@ -29,7 +30,11 @@ test("restore reserves before mutation, verifies both paths, and survives restar
           moved = true
           return "accepted" as const
         } }),
-      reread: async () => ({ original: { state: "present" as const, identity: "1:2" }, quarantine: { state: "absent" as const } }),
+      reread: async () => {
+        expect(moved).toBe(true)
+        expect((await Effect.runPromise(database.db.select().from(ActivityRestoreTable).get()))?.outcome).toBe("Unknown")
+        return { original: { state: "present" as const, identity: "1:2" }, quarantine: { state: "absent" as const } }
+      },
     })) }
     const service = ActivityRestoreService.make(database, { authority })
     const preview = yield* service.preview(request)
@@ -50,6 +55,33 @@ test("restore reserves before mutation, verifies both paths, and survives restar
       destination: path.join(directory.path, "custody-again"), identity: "1:2", outcome: "Out" }).run()
     expect(yield* service.preview(reapplied)).toMatchObject(reapplied)
   }).pipe(Effect.provide(Database.layerFromPath(filename)), Effect.scoped))
+})
+
+test("restore state prioritizes ongoing custody and reads exact receipts outside the bounded list", async () => {
+  await using directory = await tmpdir()
+  await Effect.runPromise(Effect.gen(function* () {
+    const database = yield* Database.Service
+    const receipts = Array.from({ length: ActivityRestore.maxResults + 2 }, (_, index) => ({
+      preview_id: `apply-${index}`, approval_id: `approval-${index}`, target_id: `target-${index}`, generation: "1",
+      confirmed_at: index, source: path.join(directory.path, `source-${index}`), destination: path.join(directory.path, `custody-${index}`),
+      identity: `1:${index + 1}`, outcome: "Out" as const,
+    }))
+    yield* database.db.insert(ActivityApplyTable).values(receipts).run()
+    yield* database.db.insert(ActivityRestoreTable).values(receipts.slice(1).map((row) => ({
+      ...row, preview_id: `restore-${row.preview_id}`, apply_id: row.preview_id, outcome: "Restored" as const,
+    }))).run()
+
+    const service = ActivityRestoreService.make(database)
+    const snapshot = yield* service.state()
+    expect(snapshot.partial).toBe(true)
+    expect(snapshot.rows).toHaveLength(ActivityRestore.maxResults)
+    expect(snapshot.rows[0]).toMatchObject({ approvalID: "approval-0", targetID: "target-0", generation: "1", outcome: "Out" })
+    const oldestRestored = { approvalID: "approval-1", targetID: "target-1", generation: "1" }
+    expect(snapshot.rows.some((row) => row.targetID === oldestRestored.targetID)).toBe(false)
+    expect(yield* service.state(oldestRestored)).toEqual({ rows: [{ ...oldestRestored,
+      source: path.join(directory.path, "source-1"), destination: path.join(directory.path, "custody-1"), outcome: "Restored" }], partial: false })
+    expect(yield* service.state({ ...oldestRestored, approvalID: "approval-0" })).toEqual({ rows: [], partial: false })
+  }).pipe(Effect.provide(Database.layerFromPath(path.join(directory.path, "activity.sqlite"))), Effect.scoped))
 })
 
 test.each(["refused", "unknown"] as const)("%s permits only safe retries after restart", async (scenario) => {

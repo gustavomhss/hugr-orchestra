@@ -1,7 +1,7 @@
 export * as ActivityRestoreService from "./activity-restore"
 
 import { ActivityRestore } from "@orchestra/schema/activity-restore"
-import { and, desc, eq, or } from "drizzle-orm"
+import { and, desc, eq, inArray, or } from "drizzle-orm"
 import { Effect, Option } from "effect"
 import path from "node:path"
 import type { Database } from "./database/database"
@@ -14,13 +14,18 @@ export type Authority = {
 }
 
 export interface Interface {
-  readonly state: () => Effect.Effect<ActivityRestore.State, unknown>
+  readonly state: (request?: ActivityRestore.Request) => Effect.Effect<ActivityRestore.State, unknown>
   readonly preview: (request: ActivityRestore.Request) => Effect.Effect<ActivityRestore.Preview | undefined, unknown>
   readonly confirm: (request: ActivityRestore.Confirm) => Effect.Effect<ActivityRestore.Receipt | undefined, unknown>
 }
 
 type Apply = typeof ActivityApplyTable.$inferSelect
 type Restorable = Apply & { identity: string }
+
+function outReceipt(request: ActivityRestore.Request) {
+  return and(eq(ActivityApplyTable.approval_id, request.approvalID), eq(ActivityApplyTable.target_id, request.targetID),
+    eq(ActivityApplyTable.generation, request.generation), eq(ActivityApplyTable.outcome, "Out"))
+}
 
 function restoreConflict(row: Restorable) {
   return or(
@@ -44,10 +49,18 @@ export function make(database: Database.Interface, options: { authority?: Author
   const authority = options.authority
   const previews = new Map<string, { preview: ActivityRestore.Preview; apply: Apply }>()
   return {
-    state() {
+    state(request) {
       return Effect.gen(function* () {
-        const rows = yield* database.db.select().from(ActivityApplyTable).where(eq(ActivityApplyTable.outcome, "Out"))
-          .orderBy(desc(ActivityApplyTable.confirmed_at), ActivityApplyTable.target_id).limit(ActivityRestore.maxResults + 1).all()
+        const decoded = request === undefined ? undefined : ActivityRestore.decodeRequest(request)
+        if (decoded && Option.isNone(decoded)) return { rows: [], partial: false }
+        const restored = database.db.select({ applyID: ActivityRestoreTable.apply_id }).from(ActivityRestoreTable)
+          .where(eq(ActivityRestoreTable.outcome, "Restored"))
+        // Historical Apply receipts remain Out after Restore. Keep open custody ahead of that history.
+        const rows = decoded
+          ? yield* database.db.select().from(ActivityApplyTable).where(outReceipt(decoded.value)).all()
+          : yield* database.db.select().from(ActivityApplyTable).where(eq(ActivityApplyTable.outcome, "Out"))
+            .orderBy(inArray(ActivityApplyTable.preview_id, restored), desc(ActivityApplyTable.confirmed_at), ActivityApplyTable.target_id)
+            .limit(ActivityRestore.maxResults + 1).all()
         const result = yield* Effect.forEach(rows.slice(0, ActivityRestore.maxResults), (row) => Effect.gen(function* () {
           if (!valid(row)) return undefined
           const attempt = yield* database.db.select().from(ActivityRestoreTable).where(and(
@@ -67,10 +80,7 @@ export function make(database: Database.Interface, options: { authority?: Author
         if (!authority) return undefined
         const decoded = ActivityRestore.decodeRequest(request)
         if (Option.isNone(decoded)) return undefined
-        const row = yield* database.db.select().from(ActivityApplyTable).where(and(
-          eq(ActivityApplyTable.approval_id, decoded.value.approvalID), eq(ActivityApplyTable.target_id, decoded.value.targetID),
-          eq(ActivityApplyTable.generation, decoded.value.generation), eq(ActivityApplyTable.outcome, "Out"),
-        )).get()
+        const row = yield* database.db.select().from(ActivityApplyTable).where(outReceipt(decoded.value)).get()
         if (!row || !valid(row)) return undefined
         if (yield* database.db.select().from(ActivityRestoreTable).where(restoreConflict(row)).get()) return undefined
         if (yield* database.db.select().from(ActivityApplyTable).where(applyConflict(row)).get()) return undefined

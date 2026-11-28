@@ -1,5 +1,4 @@
 import type { ActivityEmpty } from "@orchestra/schema/activity-empty"
-import type { ActivityApply } from "@orchestra/schema/activity-apply"
 import type { ActivityRestore } from "@orchestra/schema/activity-restore"
 import { createEffect, createMemo, on, onCleanup, For, Show } from "solid-js"
 import { createStore } from "solid-js/store"
@@ -54,23 +53,33 @@ export function ActivityQuarantine(props: { query: string }) {
   })
   const filterMissRestore = () => Boolean(props.query.trim()) && shownRestore().length === 0
 
-  const restoreKey = (request: ActivityApply.Request) =>
+  const restoreKey = (request: ActivityRestore.Request) =>
     JSON.stringify([scope(), request.approvalID, request.targetID, request.generation])
 
-  async function refreshRestore() {
+  async function refreshRestore(request?: ActivityRestore.Request) {
     const serverURL = scope()
     const read = platform.readActivityRestore
     if (!serverURL || !read || !restoreSupported()) return
     const id = ++restoreRequestID
     setState({ scope: serverURL, restoreBusy: true, restoreFailed: false })
     try {
-      const snapshot = await read(serverURL)
+      const snapshot = await read(serverURL, request)
       if (restoreRequestID !== id || scope() !== serverURL) return
       if (!snapshot) {
         setState("restoreFailed", true)
         return
       }
-      setState("restoreSnapshot", snapshot)
+      if (!request) setState("restoreSnapshot", snapshot)
+      const current = state.restoreSnapshot
+      if (request && current) {
+        const key = restoreKey(request)
+        const row = snapshot.rows.find((item) => restoreKey(item) === key)
+        if (row) setState("restoreSnapshot", {
+          ...current,
+          rows: current.rows.map((item) => restoreKey(item) === key &&
+            item.source === row.source && item.destination === row.destination ? row : item),
+        })
+      }
       return snapshot
     } catch {
       if (restoreRequestID === id && scope() === serverURL) setState("restoreFailed", true)
@@ -82,7 +91,7 @@ export function ActivityQuarantine(props: { query: string }) {
   async function restore(row: ActivityRestore.Row) {
     const serverURL = scope()
     const perform = platform.restoreActivityQuarantine
-    const request: ActivityApply.Request = { approvalID: row.approvalID, targetID: row.targetID, generation: row.generation }
+    const request: ActivityRestore.Request = { approvalID: row.approvalID, targetID: row.targetID, generation: row.generation }
     const key = restoreKey(request)
     if (!serverURL || state.scope !== serverURL || !perform || !restoreSupported() || row.outcome !== "Out" ||
       state.restoreBusy || state.restoreFailed || state.restoring) return
@@ -95,18 +104,17 @@ export function ActivityQuarantine(props: { query: string }) {
     }
     setState({ restoring: key, restoreFeedback: undefined })
     try {
-      const receipt = await perform(serverURL, request)
+      const receipt = await perform(serverURL, request).catch(() => "unconfirmed" as const)
       if (!isCurrent()) return
       if (!receipt) return
-      if (restoreKey(receipt) !== key) {
-        recordFeedback("Unknown")
-        return
-      }
-      const persisted = await refreshRestore()
+      const persisted = await refreshRestore(request)
       if (!isCurrent()) return
-      const confirmed = persisted?.rows.some((item) => restoreKey(item) === key &&
-        item.source === row.source && item.destination === row.destination && item.outcome === "Restored")
-      recordFeedback(receipt.outcome === "Restored" && !confirmed ? "Unknown" : receipt.outcome)
+      const recorded = persisted?.rows.find((item) => restoreKey(item) === key &&
+        item.source === row.source && item.destination === row.destination)
+      if (recorded?.outcome === "Restored") return recordFeedback("Restored")
+      if (recorded?.outcome === "Out" && receipt !== "unconfirmed" && restoreKey(receipt) === key &&
+        receipt.outcome === "Refused") return recordFeedback("Refused")
+      recordFeedback("Unknown")
     } catch {
       if (isCurrent()) recordFeedback("Unknown")
     } finally {
