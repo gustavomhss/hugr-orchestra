@@ -89,5 +89,6 @@ export const migrations = (
     import("./migration/20261128141459_activity_quarantine_custody"),
     import("./migration/20261128173821_activity_apply"),
     import("./migration/20261128212640_activity_restore"),
+    import("./migration/20261128230000_activity_attestation_ledger"),
   ])
 ).map((module) => module.default) satisfies DatabaseMigration.Migration[]

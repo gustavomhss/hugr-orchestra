@@ -13,6 +13,19 @@ export default {
         );
       `)
       yield* tx.run(`
+        CREATE TABLE \`activity_attestation_ledger\` (
+          \`receipt_id\` text PRIMARY KEY,
+          \`approval_id\` text NOT NULL,
+          \`target_id\` text NOT NULL,
+          \`generation\` text NOT NULL,
+          \`kind\` text NOT NULL,
+          \`receipt\` text NOT NULL
+        );
+      `)
+      yield* tx.run(
+        `CREATE UNIQUE INDEX \`activity_attestation_ledger_approval_id_idx\` ON \`activity_attestation_ledger\` (\`approval_id\`);`,
+      )
+      yield* tx.run(`
         CREATE TABLE \`activity_apply\` (
           \`preview_id\` text PRIMARY KEY,
           \`approval_id\` text NOT NULL,

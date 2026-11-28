@@ -1,13 +1,17 @@
 {
   "version": "7",
   "dialect": "sqlite",
-  "id": "c26fdaef-dda7-405b-8601-864b27cb1516",
+  "id": "10536592-7e30-419f-bb02-6d93167ec575",
   "prevIds": [
-    "7c693e29-79a8-4a42-b0ae-aeb07701a97f"
+    "c26fdaef-dda7-405b-8601-864b27cb1516"
   ],
   "ddl": [
     {
       "name": "activity_action_ledger",
+      "entityType": "tables"
+    },
+    {
+      "name": "activity_attestation_ledger",
       "entityType": "tables"
     },
     {
@@ -305,6 +309,66 @@
     {
       "name": "session_share",
       "entityType": "tables"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "receipt_id",
+      "entityType": "columns",
+      "table": "activity_attestation_ledger"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "approval_id",
+      "entityType": "columns",
+      "table": "activity_attestation_ledger"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "target_id",
+      "entityType": "columns",
+      "table": "activity_attestation_ledger"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "generation",
+      "entityType": "columns",
+      "table": "activity_attestation_ledger"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "kind",
+      "entityType": "columns",
+      "table": "activity_attestation_ledger"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "receipt",
+      "entityType": "columns",
+      "table": "activity_attestation_ledger"
     },
     {
       "type": "text",
@@ -10021,6 +10085,29 @@
       "name": "project_directory_registration_id_nonempty",
       "entityType": "checks",
       "table": "project_directory"
+    },
+    {
+      "columns": [
+        "receipt_id"
+      ],
+      "nameExplicit": false,
+      "name": "activity_attestation_ledger_pk",
+      "table": "activity_attestation_ledger",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        {
+          "value": "approval_id",
+          "isExpression": false
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "origin": "manual",
+      "name": "activity_attestation_ledger_approval_id_idx",
+      "entityType": "indexes",
+      "table": "activity_attestation_ledger"
     }
   ],
   "renames": []
