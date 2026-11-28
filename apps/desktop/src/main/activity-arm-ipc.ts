@@ -352,7 +352,7 @@ export function registerActivityArmIpc(deps: {
     const current = () => !controller.signal.aborted && !win.isDestroyed() && !event.sender.isDestroyed() &&
       deps.BrowserWindow.fromWebContents(event.sender) === win && win.webContents === event.sender &&
       event.sender.mainFrame === frame && frame.url === frameURL && isRendererOrigin(frame.url, deps.rendererDevURL) &&
-      deps.getOwned()?.url === owned.url
+      deps.getOwned() === owned
     try {
       const preview = await client.preview(decoded.value, controller.signal)
       if (!current() || !preview || preview.expiresAt <= Date.now() || preview.target.targetID !== decoded.value.recordID ||
@@ -372,7 +372,7 @@ export function registerActivityArmIpc(deps: {
       })
       if (result.response !== 1 || !current() || preview.expiresAt <= Date.now()) return undefined
       const receipt = await client.confirm({ previewID: preview.previewID }, controller.signal)
-      if (!current() || !receipt || receipt.treeID !== preview.treeID ||
+      if (!current() || !receipt || receipt.previewID !== preview.previewID || receipt.treeID !== preview.treeID ||
         receipt.target.targetID !== preview.target.targetID ||
         receipt.target.generation !== preview.target.generation ||
         receipt.outcomes.length !== preview.members.length ||
