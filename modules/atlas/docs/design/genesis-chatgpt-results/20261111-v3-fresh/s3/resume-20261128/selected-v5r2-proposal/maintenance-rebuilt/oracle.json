@@ -1,0 +1,112 @@
+{
+  "schema": "genesis-s3-reconstructed-maintenance-oracle/v1",
+  "kind": "NEW_CASES",
+  "baseline": {
+    "scope": "orchestra.s3.agents",
+    "manifest": "8f21e321bd7c3b5800636eb88fce87e0e38156de83411bce8247d637517e12f3",
+    "candidate": "cd55351ed3b9d5cbe1648d0c07570a0bbb24d00e5c5f5af11801f59aa8a96421",
+    "contract": "9a242408e5f01bb3690036219a5d48f99416f84ff049383dd3b399376416f3f0",
+    "runtime": "9b0188b2be5ea69638dff8a44e3e931b4d6d8b10",
+    "archive_run": 46193390905,
+    "archive_artifact": 15282762168,
+    "archive_sha256": "998e4d7cf209ba4c1207cd4828fdf4949934df9de01c850ab8899d5750514f76",
+    "consumers_sha256": "c2e34406095a3a81c1223b5981af40cf1752492c95038efb474a0c6431144fef"
+  },
+  "mutation": {
+    "source_path": "modules/relay/docs/control-plane.md",
+    "source_sha256": "1eba57c2d015184dbf3aa345914697c8889f8ab6aa1e0ad458911e31bacb357d",
+    "append_utf8": "\n<!-- Isolated S3 maintenance probe. Change the bound source bytes without changing file membership. -->\n",
+    "target_sha256": "a6a957bb158bfbe331c5b7f72872894eeb937b9627d192bb490e9478843dccbb",
+    "new_path": "modules/relay/docs/control-plane-s3-maintenance-fixture.md",
+    "membership": "members:modules/relay"
+  },
+  "closure": {
+    "direct": "s3-l1-relay",
+    "affected": [
+      "s3-l1-relay",
+      "s3-l2-relay",
+      "s3-l3-flows",
+      "s3-l4-entry",
+      "s3-l4-maintenance",
+      "s3-l4-operational",
+      "s3-l4-ownership"
+    ],
+    "unaffected": [
+      "s3-l1-integrations",
+      "s3-l1-maestro",
+      "s3-l2-integrations",
+      "s3-l2-maestro"
+    ]
+  },
+  "cases": [
+    {
+      "id": "M0",
+      "criteria": [
+        "AC-05",
+        "SC-3"
+      ],
+      "operation": "Rebuild with exact original sources, inputs and recipe descriptors. Call neither recipe nor evaluator, and require baseline manifest and all artifact identities unchanged."
+    },
+    {
+      "id": "M1",
+      "criteria": [
+        "AC-05",
+        "AC-06",
+        "GO-I4"
+      ],
+      "operation": "Append the frozen nonsemantic comment to the bound Relay source. Planner finds exactly the frozen seven keys. Fresh scoped proof for identical Relay result with a new sorted input identity. Only L1 Relay recipe/evaluator runs. All 11 result identities and 10 other artifact identities stay equal; direct receipt and private manifest change; public entry holds while source is changed. Save private successor before activation."
+    },
+    {
+      "id": "M2",
+      "criteria": [
+        "AC-06",
+        "AC-09",
+        "GO-I5"
+      ],
+      "operation": "Rename the mandatory Relay document to the frozen new path inside the same bound membership. Observe the old file absent, the added member present and a distinct membership identity. Planner detects exactly the two changed bound inputs and the seven-artifact closure. Rebuild refuses ownership-input-unavailable on the mandatory old file with zero calls/evaluations. Test read independently and restore the original path."
+    },
+    {
+      "id": "M3",
+      "criteria": [
+        "AC-07",
+        "AC-10",
+        "GO-I3"
+      ],
+      "operation": "In a separate process, reopen M1 private successor from the same disk CAS after the interrupted publication stage. Reapply the exact M1 source bytes. Private read is ready at its persisted manifest; public current entry HOLDs and unattached historical read remains labeled. The real ownership attachment validator rejects the old manifest under the new bytes and accepts the private manifest under those bytes. Two read surfaces observe the same isolation. Restore original source and confirm current original manifest and attachment eligibility. No emitter call or activation."
+    }
+  ],
+  "expected": {
+    "M0": {
+      "affected": [],
+      "calls": [],
+      "evaluations": 0
+    },
+    "M1": {
+      "calls": [
+        "s3-l1-relay"
+      ],
+      "evaluations": 1,
+      "body_sha256": "369d2610ba4507a0950bd16cfce045dede276b67dee05f5d0086ef9ea503ffcb",
+      "result": "39ac849fbe289f700f64516e63b99d9a2ac8f27bf16cb3352e1b0fdefc7b655e",
+      "baseline_inputs_id": "6c38131a0d472293fcd7e3c9904f9699f793985ed67b442cf60a8637c63e945b",
+      "public_refusal": "ownership-input-changed",
+      "target_source_version": "4b2b41cc3029af09c7bd4617c3f1df85074fab7a341cf1f190daad8c25916ee6",
+      "target_inputs_id": "4cc8fd5faa477abe4b4f75bf90ad647bed82662730385fc3ee61e3965a724d06"
+    },
+    "M2": {
+      "calls": [],
+      "evaluations": 0,
+      "refusal": "ownership-input-unavailable",
+      "changed_inputs": [
+        "file:modules/relay/docs/control-plane.md",
+        "members:modules/relay"
+      ]
+    },
+    "M3": {
+      "new_recipe_calls": 0,
+      "active_manifest": "8f21e321bd7c3b5800636eb88fce87e0e38156de83411bce8247d637517e12f3",
+      "stale_attachment_reason_prefix": "ownership-input-changed:"
+    }
+  },
+  "limits": "New evidence against the retained, isolated S3 manifest. No consumer replay, shipped source change, new governed activation or claim of recovered historical cases. Covers the tested mutation and resume path."
+}
