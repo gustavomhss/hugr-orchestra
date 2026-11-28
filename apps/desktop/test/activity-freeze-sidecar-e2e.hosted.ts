@@ -79,7 +79,10 @@ async function parent() {
     await dialogs
     if (status !== 0)
       throw new Error(`Electron sidecar fixture failed (${status}):\n${await stderr}\n${await stdout}`)
-    const result = JSON.parse(await readFile(reportPath, "utf8")) as { status: string; selected: unknown; sibling: unknown; sameMark: boolean }
+    const resultText = await readFile(reportPath, "utf8").catch(async (error) => {
+      throw new Error(`Electron fixture exited without a result: ${String(error)}\n${await stderr}\n${await stdout}`)
+    })
+    const result = JSON.parse(resultText) as { status: string; selected: unknown; sibling: unknown; sameMark: boolean }
     assert.equal(result.status, "pass", JSON.stringify(result))
     assert.ok(result.selected)
     assert.ok(result.sibling)
