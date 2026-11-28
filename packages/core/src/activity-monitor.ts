@@ -346,7 +346,7 @@ export function make(now: () => number = Date.now, platform: NodeJS.Platform = p
         if (members.length !== identities.length || members.some((member) =>
           !Number.isSafeInteger(member.pid) || member.pid <= 0 ||
           (member.parentPid !== null && (!Number.isSafeInteger(member.parentPid) || member.parentPid <= 0)) ||
-          typeof member.name !== "string" || member.name.length === 0) ||
+          typeof member.name !== "string" || !member.name.trim()) ||
           new Set(members.map((member) => member.pid)).size !== members.length)
           return result(false, "invalid-observation")
         const byPID = new Map(members.map((member) => [member.pid, member]))
