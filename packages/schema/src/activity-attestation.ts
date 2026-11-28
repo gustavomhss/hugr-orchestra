@@ -6,12 +6,14 @@ const token = Schema.String.check(Schema.isPattern(/^[A-Za-z0-9_.:-]{1,160}$/))
 const generation = Schema.String.check(Schema.isPattern(/^[1-9][0-9]{0,99}$/))
 const objectIdentity = Schema.String.check(Schema.isMinLength(1), Schema.isMaxLength(1024))
 const phrase = {
-  landed: Schema.Literal("I confirm these commits have landed."),
+  landed: Schema.String.check(Schema.isMinLength(1), Schema.isMaxLength(1200)),
   regenerable: Schema.Literal("I confirm this named directory can be regenerated."),
   cost: Schema.String.check(Schema.isMinLength(1), Schema.isMaxLength(1200)),
 }
 
 export const costPhrase = (cost: string) => `I accept the cost: ${cost}`
+export const landedPhrase = (commitSHAs: readonly string[], directory: string) =>
+  `I confirm commits ${commitSHAs.join(", ")} have landed in ${directory}.`
 
 export const Binding = Schema.Struct({ targetID: token, generation })
 export type Binding = typeof Binding.Type
@@ -24,10 +26,14 @@ const TargetBinding = {
 export const LandedCommits = Schema.Struct({
   kind: Schema.Literal("landed-commits"),
   ...TargetBinding,
+  directory: Schema.String.check(Schema.isMinLength(1), Schema.isMaxLength(160)),
   commitSHAs: Schema.Array(Schema.String.check(Schema.isPattern(/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/)))
-    .check(Schema.isMinLength(1), Schema.isMaxLength(256)),
+    .check(Schema.isMinLength(1), Schema.isMaxLength(8)),
   phrase: phrase.landed,
-})
+}).check(Schema.makeFilter((request) => new Set(request.commitSHAs).size === request.commitSHAs.length &&
+  request.phrase === landedPhrase(request.commitSHAs, request.directory)
+  ? undefined
+  : { path: ["phrase"], issue: "phrase must name each unique commit and this directory exactly" }))
 export type LandedCommits = typeof LandedCommits.Type
 
 export const RegeneratesDirectory = Schema.Struct({
@@ -65,8 +71,14 @@ const AcceptCostReceipt = Schema.Struct({ ...AcceptCost.fields, receiptID: token
     ? undefined
     : { path: ["phrase"], issue: "phrase must include this exact cost statement" }))
 
+const LandedCommitsReceipt = Schema.Struct({ ...LandedCommits.fields, receiptID: token, ...Approval.fields })
+  .check(Schema.makeFilter((receipt) => new Set(receipt.commitSHAs).size === receipt.commitSHAs.length &&
+    receipt.phrase === landedPhrase(receipt.commitSHAs, receipt.directory)
+    ? undefined
+    : { path: ["phrase"], issue: "phrase must name each unique commit and this directory exactly" }))
+
 export const Receipt = Schema.Union([
-  Schema.Struct({ ...LandedCommits.fields, receiptID: token, ...Approval.fields }),
+  LandedCommitsReceipt,
   Schema.Struct({ ...RegeneratesDirectory.fields, receiptID: token, ...Approval.fields }),
   AcceptCostReceipt,
 ]).annotate({ identifier: "ActivityAttestation.Receipt" })
