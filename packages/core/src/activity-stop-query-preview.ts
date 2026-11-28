@@ -38,12 +38,12 @@ export function prepare(input: { readonly snapshot: Snapshot; readonly query: st
   | undefined {
   const snapshot = input.snapshot
   if (!snapshot || snapshot.complete !== true || !validID(snapshot.ownerID) || !validID(snapshot.instanceID) ||
-    typeof input.query !== "string" || !input.query.trim() || input.query.length > 512 || !Array.isArray(snapshot.records) || snapshot.records.length > 1024) return
+    typeof input.query !== "string" || !input.query.trim() || input.query.length > 512 || !isArray(snapshot.records) || snapshot.records.length > 1024) return
   if (snapshot.records.some((record) => !record || !validID(record.recordID) || !validID(record.treeID) || !validID(record.generation) ||
     !["alive", "suspended", "partial", "exiting", "zombie", "unknown"].includes(record.state) ||
     typeof record.inspectionFailed !== "boolean" || typeof record.executable !== "string" || typeof record.owner !== "string" ||
-    !Number.isSafeInteger(record.pid) || record.pid <= 0 || !Array.isArray(record.members) || !record.members.length ||
-    !Array.isArray(record.stoppedMembers) || record.members.length > 1024 ||
+    !Number.isSafeInteger(record.pid) || record.pid <= 0 || !isArray(record.members) || !record.members.length ||
+    !isArray(record.stoppedMembers) || record.members.length > 1024 ||
     record.members.some((member) => !member || !validID(member.id) || (member.name !== undefined && typeof member.name !== "string")) ||
     new Set(record.members.map((member) => member.id)).size !== record.members.length ||
     new Set(record.stoppedMembers).size !== record.stoppedMembers.length ||
@@ -82,4 +82,8 @@ export function prepare(input: { readonly snapshot: Snapshot; readonly query: st
 
 function validID(value: unknown): value is string {
   return typeof value === "string" && value.length <= 160 && value.trim().length > 0
+}
+
+function isArray(value: unknown): boolean {
+  return Array.isArray(value)
 }
