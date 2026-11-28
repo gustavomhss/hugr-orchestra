@@ -161,7 +161,8 @@ function readVisibleRows(database: Pick<Database.Interface["db"], "select">) {
       const target = ActivityEmpty.decodeTarget({ targetID: apply.target_id, generation: apply.generation,
         label: arm.receipt.targets[0].label, owner: arm.receipt.targets[0].owner, originalPath: apply.source })
       if (Option.isNone(target)) return undefined
-      return { ...target.value, phase: apply.outcome === "Out" && !history.length ? "ready" as const : "unknown" as const }
+      return { ...target.value, phase: apply.outcome === "Out" && !history.length &&
+        apply.source === arm.receipt.targets[0].label ? "ready" as const : "unknown" as const }
     }))
   })
 }
@@ -194,7 +195,8 @@ function readMembers(database: Pick<Database.Interface["db"], "select">) {
       if (!arm || arm.receipt.approvalID !== apply.approval_id || arm.receipt.targets.length !== 1 ||
         arm.receipt.targets[0]?.targetID !== apply.target_id || arm.receipt.targets[0]?.generation !== apply.generation ||
         arm.receipt.targets[0]?.label !== arm.snapshot.label || arm.receipt.targets[0]?.owner !== arm.snapshot.owner ||
-        arm.snapshot.targetID !== apply.target_id || arm.snapshot.generation !== apply.generation) return undefined
+        arm.snapshot.targetID !== apply.target_id || arm.snapshot.generation !== apply.generation ||
+        apply.source !== arm.receipt.targets[0]?.label) return undefined
       const target = ActivityEmpty.decodeTarget({
         targetID: apply.target_id, generation: apply.generation,
         label: arm.receipt.targets[0]!.label, owner: arm.receipt.targets[0]!.owner,
