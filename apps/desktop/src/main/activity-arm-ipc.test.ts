@@ -76,9 +76,12 @@ test("empty quarantine defaults to Cancel and confirms only the fresh main-proce
     previewID: firstID,
     action: "empty-quarantine",
     expiresAt: Date.now() + 60_000,
-    targets: [{ targetID: "11111111-1111-1111-1111-111111111111", generation: "7", label: "Fixture", owner: "Session", originalPath: "/quarantine/original" }],
+    targets: [
+      { targetID: "11111111-1111-1111-1111-111111111111", generation: "7", label: "Fixture", owner: "Session", originalPath: "/quarantine/original" },
+      { targetID: "44444444-4444-4444-4444-444444444444", generation: "8", label: "Second fixture", owner: "Other session", originalPath: "/quarantine/second" },
+    ],
   }
-  const state = { decision: 0, previews: 0, confirmations: [] as string[], owner: undefined as object | undefined }
+  const state = { decision: 0, mismatch: false, previews: 0, confirmations: [] as string[], owner: undefined as object | undefined }
   const owned = {
     url,
     openActivityArm: () => undefined,
@@ -88,7 +91,10 @@ test("empty quarantine defaults to Cancel and confirms only the fresh main-proce
       preview: async () => ({ ...preview, previewID: state.previews++ === 0 ? firstID : secondID }),
       confirm: async (request: ActivityEmpty.Confirm) => {
         state.confirmations.push(request.previewID)
-        return { previewID: request.previewID, outcome: "Verified", targets: [{ targetID: preview.targets[0]!.targetID, generation: preview.targets[0]!.generation }] }
+        return { previewID: request.previewID, outcome: "Verified", targets: preview.targets.map((target, index) => ({
+          targetID: target.targetID,
+          generation: state.mismatch && index === 1 ? "9" : target.generation,
+        })) }
       },
     }),
   }
@@ -103,6 +109,8 @@ test("empty quarantine defaults to Cancel and confirms only the fresh main-proce
       expect(prompt.detail).toContain("/quarantine/original")
       expect(prompt.detail).toContain(preview.targets[0]!.targetID)
       expect(prompt.detail).toContain(preview.targets[0]!.generation)
+      expect(prompt.detail).toContain(preview.targets[1]!.targetID)
+      expect(prompt.detail).toContain(preview.targets[1]!.originalPath)
       return { response: state.decision }
     } },
     rendererDevURL: undefined,
@@ -115,6 +123,9 @@ test("empty quarantine defaults to Cancel and confirms only the fresh main-proce
   const receipt = await empty(event, url)
   expect(receipt).toMatchObject({ previewID: secondID, outcome: "Verified" })
   expect(state.confirmations).toEqual([secondID])
+  state.mismatch = true
+  expect(await empty(event, url)).toBeUndefined()
+  expect(state.confirmations).toEqual([secondID, secondID])
 })
 
 test.skipIf(process.platform !== "linux")("member suspension and resume each require current human confirmation", async () => {
