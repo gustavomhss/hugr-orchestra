@@ -99,6 +99,27 @@ describe.skipIf(Flag.ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER === "off")("activity ob
     expect(await monitor.inventory(id)).toMatchObject({ complete: false, proof: "unavailable", observations: [] })
   }, 30_000)
 
+  test.skipIf(process.platform !== "win32")("manual inventory reads the owned Windows Job through Omni", async () => {
+    expectSpawn(import.meta.path)
+    const binding = await Omni.load()
+    await using child = binding.spawn(process.execPath, ["-e", 'console.log("ready"); process.stdin.resume()'], {
+      stdin: "pipe",
+    })
+    Omni.count("spawns")
+    for await (const line of child.lines()) {
+      expect(line.text).toBe("ready")
+      break
+    }
+    const monitor = make()
+    const id = monitor.observe(child, "runtime", "Recorded session")
+    const inventory = await monitor.inventory(id)
+    expect(inventory).toMatchObject({ complete: true, proof: "stable-control-membership", treeID: child.treeId })
+    expect(inventory?.observations.map((member) => member.pid)).toEqual([child.pid])
+    expect(inventory?.observations[0]?.id).toMatch(new RegExp(`^${child.pid}:[1-9][0-9]*$`))
+    expect(inventory?.observations[0]?.name?.trim()).toBeTruthy()
+    expect((await monitor.snapshot()).records.find((record) => record.recordID === id)?.members).toBeUndefined()
+  }, 30_000)
+
   test("an older binding stays observable with its supervisor identity explicitly missing", async () => {
     expectSpawn(import.meta.path)
     const binding = await Omni.load()
