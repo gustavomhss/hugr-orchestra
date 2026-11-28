@@ -1,9 +1,13 @@
 //! The memory cap of a tree (`max_rss_bytes`): while the tree lives, its resident memory is sampled every
-//! `PERIOD`, and above the cap the supervisor stops the tree with the cause `MemoryExceeded`. The sample
-//! counts only the supervisor's inventory: Unix session members or Windows Job members. A descendant that
-//! leaves that boundary is neither charged to the tree nor included in its stop.
+//! `PERIOD`, and above the cap the whole tree is killed with the cause `MemoryExceeded`, apart from `Timeout` and
+//! the root's own `Exit`. The sample counts every descendant of the tree's members, also one that left their session:
+//! a jail such as bubblewrap (`--new-session`) runs its workload in a session of its own, and only the jail itself
+//! would count otherwise. Killing the tree ends such a workload only through its jail (bubblewrap's
+//! `--die-with-parent` and PID namespace); a descendant that escapes on its own is outside the stop, as for a
+//! deadline. Like the deadline, it is armed for every child (`spawn()` and `run()` alike), never blocks
+//! an executor, and holds nothing once the child is dropped or its tree is gone.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::sync::{Arc, Weak};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
@@ -18,15 +22,15 @@ use crate::types::MemoryLimit;
 const PERIOD: Duration = Duration::from_millis(250);
 
 /// Starts watching a started child; nothing without a cap.
-pub(super) fn arm(rt: &Handle, inner: &Arc<Inner>, cap: Option<u64>) {
+pub(super) fn arm(rt: &Handle, inner: &Arc<Inner>, root: u32, cap: Option<u64>) {
     if let Some(cap) = cap {
-        rt.spawn(watch(Arc::downgrade(inner), cap));
+        rt.spawn(watch(Arc::downgrade(inner), root, cap));
     }
 }
 
 /// Holds the child only while it samples, so a dropped child (whose drop kills the tree) ends the watch. It ends
 /// too once the tree lists nothing or its inventory is terminal. A recoverable failure retries next period.
-async fn watch(child: Weak<Inner>, cap: u64) {
+async fn watch(child: Weak<Inner>, root: u32, cap: u64) {
     loop {
         tokio::time::sleep(PERIOD).await;
         let Some(inner) = child.upgrade() else {
@@ -42,41 +46,22 @@ async fn watch(child: Weak<Inner>, cap: u64) {
         }
         let pids: Vec<Pid> = members.iter().map(|m| Pid::from_u32(m.pid)).collect();
         // Reading the OS' tables is blocking work: off the runtime's workers.
-        let Ok(sample) = tokio::task::spawn_blocking(move || resident(&pids))
-        .await
-        else {
-            continue;
-        };
-        let Some(sample) = sample else {
-            continue;
-        };
-        let rss = sample.values().map(|(_, rss)| rss).sum::<u64>();
-        if rss > cap {
-            // A member may leave or a PID may be recycled while the OS tables are read. Do not act on an
-            // incomplete or changed inventory, or on readings belonging to a different process identity.
-            let Ok(confirmed) = inner.life.inventory().await else {
-                continue;
-            };
-            let confirmed: Vec<Pid> = confirmed.iter().map(|member| Pid::from_u32(member.pid)).collect();
-            let Ok(Some(again)) = tokio::task::spawn_blocking(move || resident(&confirmed)).await else {
-                continue;
-            };
-            if sample.len() != again.len()
-                || sample.iter().any(|(pid, (birth, _))| again.get(pid).is_none_or(|(other, _)| birth != other))
-            {
-                continue;
-            }
-            let rss = again.values().map(|(_, rss)| rss).sum::<u64>();
-            if rss <= cap {
-                continue;
-            }
+        let Ok((rss, members_rss, sampled_at)) = tokio::task::spawn_blocking(move || {
+            let (rss, members_rss) = resident(&pids, root);
             let sampled_at = SystemTime::now()
                 .duration_since(UNIX_EPOCH)
                 .ok()
                 .and_then(|time| u64::try_from(time.as_millis()).ok());
+            (rss, members_rss, sampled_at)
+        })
+        .await
+        else {
+            continue;
+        };
+        if rss > cap {
             // Forced at once (no grace): a tree growing past its cap gets no time to grow further. A failure here
             // (the supervisor is gone) also reaches every waiter of the child on its own.
-            let sample = sampled_at.map(|sampled_at| MemoryLimit {
+            let sample = members_rss.filter(|rss| *rss > cap).zip(sampled_at).map(|(rss, sampled_at)| MemoryLimit {
                 tree_id: inner.life.tree_id(),
                 rss_bytes: rss,
                 limit_bytes: cap,
@@ -88,10 +73,12 @@ async fn watch(child: Weak<Inner>, cap: u64) {
     }
 }
 
-/// The resident bytes and start time of exactly the inventoried processes. Missing readings invalidate the sample.
-fn resident(members: &[Pid]) -> Option<HashMap<Pid, ((u64, u64), u64)>> {
+/// The resident bytes of `roots` and every descendant of theirs together; a process gone by now counts 0.
+fn resident(roots: &[Pid], root: u32) -> (u64, Option<u64>) {
+    // Bracket the OS snapshot with session and birth checks for receipt attribution. This does not affect
+    // the legacy total or whether the watchdog stops the tree.
     #[cfg(target_os = "linux")]
-    let before: HashMap<_, _> = members.iter().map(|pid| Some((*pid, linux_identity(*pid)?))).collect::<Option<_>>()?;
+    let before: Option<HashMap<_, _>> = roots.iter().map(|pid| Some((*pid, member_identity(*pid, root)?))).collect();
     let mut system = System::new();
     // Tasks off: on Linux each thread would be listed with its process' whole RSS.
     system.refresh_processes_specifics(
@@ -99,34 +86,52 @@ fn resident(members: &[Pid]) -> Option<HashMap<Pid, ((u64, u64), u64)>> {
         true,
         ProcessRefreshKind::nothing().without_tasks().with_memory(),
     );
-    members
+    let processes = system.processes();
+    let mut children: HashMap<Pid, Vec<Pid>> = HashMap::new();
+    for process in processes.values() {
+        if let Some(parent) = process.parent() {
+            children.entry(parent).or_default().push(process.pid());
+        }
+    }
+    let mut counted = HashSet::new();
+    let mut pending = roots.to_vec();
+    while let Some(pid) = pending.pop() {
+        if counted.insert(pid) {
+            pending.extend(children.get(&pid).into_iter().flatten().copied());
+        }
+    }
+    let total = counted
         .iter()
-        .map(|pid| {
-            let process = system.processes().get(pid)?;
-            let birth = identity(*pid, process)?;
-            #[cfg(target_os = "linux")]
-            if before.get(pid) != Some(&birth) {
+        .filter_map(|pid| processes.get(pid))
+        .map(sysinfo::Process::memory)
+        .sum();
+    #[cfg(target_os = "linux")]
+    let members = before.and_then(|before| {
+        roots.iter().try_fold(0u64, |sum, pid| {
+            let process = processes.get(pid)?;
+            if before.get(pid) != Some(&member_identity(*pid, root)?) {
                 return None;
             }
-            Some((*pid, (birth, process.memory())))
+            sum.checked_add(process.memory())
         })
-        .collect()
+    });
+    // The non-Linux watchdog and receipt retain their existing behavior.
+    #[cfg(not(target_os = "linux"))]
+    let members = {
+        let _ = root;
+        Some(total)
+    };
+    (total, members)
 }
 
-// Linux start ticks and session come from one stat, so a recycled PID or a departure cannot retain identity.
 #[cfg(target_os = "linux")]
-fn identity(pid: Pid, _: &sysinfo::Process) -> Option<(u64, u64)> {
-    linux_identity(pid)
-}
-
-#[cfg(target_os = "linux")]
-fn linux_identity(pid: Pid) -> Option<(u64, u64)> {
+fn member_identity(pid: Pid, root: u32) -> Option<(u64, u64)> {
     let stat = std::fs::read_to_string(format!("/proc/{}/stat", pid.as_u32())).ok()?;
     let fields: Vec<_> = stat.rsplit_once(')')?.1.split_ascii_whitespace().collect();
-    Some((fields.get(3)?.parse().ok()?, fields.get(19)?.parse().ok()?))
+    let session: u32 = fields.get(3)?.parse().ok()?;
+    if session != root {
+        return None;
+    }
+    Some((fields.get(19)?.parse().ok()?, 0))
 }
 
-#[cfg(not(target_os = "linux"))]
-fn identity(_: Pid, process: &sysinfo::Process) -> Option<(u64, u64)> {
-    Some((process.start_time(), 0))
-}
