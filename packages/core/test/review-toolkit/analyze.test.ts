@@ -182,6 +182,10 @@ live("a signed host result grades only its reviewed tree and missing gates fail 
       head, packs: ["repo"], repoCI: { ...hosted, receipt: { ...hosted.receipt, tree: "0".repeat(40) } },
     }))
     expect(moved.checks.every((entry) => entry.status === "acquisition-error" && !entry.workspaceExecuted)).toBe(true)
+    const unavailable = yield* ReviewAnalyze.run(input(made, { base: "missing-base", head, packs: ["repo"], repoCI: hosted }))
+    expect(unavailable.checks).toMatchObject([{ id: "repo", status: "acquisition-error", workspaceExecuted: false }])
+    const lane = yield* ReviewAnalyze.run(input(made, { head, lane: "no-build", packs: ["repo"], repoCI: hosted }))
+    expect(lane.checks).toMatchObject([{ id: "repo", status: "acquisition-error", workspaceExecuted: false }])
   }), 120_000,
 )
 

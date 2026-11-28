@@ -296,11 +296,17 @@ export type OxlintHooks = {
 
 const runPack = Effect.fnUntraced(function* (packID: string, pack: Pack | undefined, context: RunContext) {
   const lane = context.input.lane
+  const required = packID === "repo" && context.input.repoCI !== undefined
+  if (required && (!pack || pack.backend !== "repo"))
+    return only({ id: packID, pack: packID, version: context.input.base, lane, status: "acquisition-error", reason: "repository pack unavailable", workspaceExecuted: false })
   if (!pack) return only({ id: packID, pack: packID, version: "unknown", lane, status: "not-run", reason: "unknown pack", workspaceExecuted: false })
+  const refused = (reason: string) => only(required
+    ? { ...check(pack, "acquisition-error", reason), workspaceExecuted: false }
+    : check(pack, "not-run", reason))
   if (context.input.evidence && !ReviewEngagementEvidence.qualified(pack))
-    return only(ReviewEngagementEvidence.unavailable({ id: pack.id, pack: pack.id, version: pack.version, lane: pack.lane }))
+    return required ? refused("repository pack unavailable for this evidence profile")
+      : only(ReviewEngagementEvidence.unavailable({ id: pack.id, pack: pack.id, version: pack.version, lane: pack.lane }))
   if (ReviewLocalChecksAnalyze.supports(pack.template)) return yield* ReviewLocalChecksAnalyze.run(pack, context)
-  const refused = (reason: string) => only(check(pack, "not-run", reason))
   const files = context.input.files ?? []
   if (context.input.scope === "files" && files.some((file) => !ReviewNativeFiles.containedPath(context.input.worktree, file)))
     return refused(files.some((file) => file.includes("\0")) ? "nul" : "path-outside")
@@ -738,7 +744,10 @@ async function regularSql(root: string) {
 /** The base revision's declared gates, each run confined in the head copy (plan R4); they yield checks, not items. */
 const gates = Effect.fnUntraced(function* (pack: Pack, context: RunContext) {
   const version = context.input.base
-  const refused = (reason: string) => only({ ...check(pack, "not-run", reason), version })
+  const hosted = context.input.repoCI
+  const refused = (reason: string) => only(hosted
+    ? { ...check(pack, "acquisition-error", reason), version, workspaceExecuted: false }
+    : { ...check(pack, "not-run", reason), version })
   if (!context.input.trusted) return refused("untrusted target: repository code does not run (D6)")
   const base = yield* context.base
   if ("failed" in base) return refused(base.failed)
@@ -747,7 +756,6 @@ const gates = Effect.fnUntraced(function* (pack: Pack, context: RunContext) {
   const head = yield* context.head
   if ("failed" in head) return refused(head.failed)
   const root = head.snapshot.root
-  const hosted = context.input.repoCI
   const checks = yield* Effect.forEach(declared, (gate, index) => Effect.gen(function* () {
     const result = (status: Status, reason?: string, uri?: string): Check => ({
       id: gate.id, pack: pack.id, version, lane: pack.lane, status, ...(reason === undefined ? {} : { reason }),
