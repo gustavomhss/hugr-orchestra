@@ -13,11 +13,9 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: f9e3eefaa10c58931079ba1fc8b87ad1d27f27a6
+          ref: a836a6a692c6d5d1cf8b9bffe642abd911c4a34e
           fetch-depth: 0
           persist-credentials: false
-      - uses: ./.github/actions/setup-bun
-      - uses: ./.github/actions/omni-binaries
       - name: Prepare Linux sandbox dependencies
         shell: bash
         run: |
@@ -86,6 +84,8 @@ jobs:
           path: ${{ runner.temp }}/sol-host/route/
           retention-days: 1
           if-no-files-found: error
+      - uses: ./.github/actions/setup-bun
+      - uses: ./.github/actions/omni-binaries
       - name: Restore the isolated native Session and start its runtime
         shell: bash
         env:
@@ -107,7 +107,7 @@ jobs:
           import hashlib, pathlib, sqlite3, sys, zipfile
           root, authoring = map(pathlib.Path, sys.argv[1:])
           checkpoint = root / 'checkpoint.zip'
-          assert hashlib.sha256(checkpoint.read_bytes()).hexdigest() == '75651cc57b7102dbc154f45ac52094b5ca0cb05a8803252a7938d0ee031cf0c2'
+          assert hashlib.sha256(checkpoint.read_bytes()).hexdigest() == 'acb9224024cee0336751b5c01d6bb267df96415ea912f742599e7762c1d10800'
           destinations = {'orchestra.sqlite': root, 'authoring.sqlite3': authoring}
           with zipfile.ZipFile(checkpoint) as archive:
               assert sorted(archive.namelist()) == sorted(destinations)
@@ -121,7 +121,23 @@ jobs:
               assert db.execute('pragma quick_check').fetchone()[0] == 'ok'
           checkpoint.unlink()
           PYTHON
-          git switch -c sol-native-proof
+          runtime="$session/hosted-review-runtime"
+          git worktree add --detach "$runtime" a836a6a692c6d5d1cf8b9bffe642abd911c4a34e
+          git fetch --no-tags origin +refs/heads/sol-governed-tui:refs/remotes/origin/sol-governed-tui
+          git switch --detach origin/sol-governed-tui
+          test "$(git rev-parse HEAD)" = 9a0bf43d810e6a2089fe6d6aa52830029273f446
+          test "$(git rev-parse 'HEAD^{tree}')" = 0900ac87159301b16a1d44be99dd4a0db24e280a
+          test "$(git merge-base HEAD origin/dev)" = 1631a689846003010b324a9a3d5dbec2522207e4
+          test -z "$(git status --porcelain --untracked-files=all)"
+          bun install --frozen-lockfile --no-progress
+          cd "$runtime"
+          bun install --frozen-lockfile --no-progress
+          mkdir -m 700 -p "$session/hosted-review-receipts"
+          export ORCHESTRA_REVIEW_CI_WORKTREE="$GITHUB_WORKSPACE"
+          export ORCHESTRA_REVIEW_CI_DIRECTORY="$session/hosted-review-receipts"
+          ORCHESTRA_REVIEW_CI_PUBLIC_KEY=$(cat "$session/hosted-review-public-key")
+          export ORCHESTRA_REVIEW_CI_PUBLIC_KEY
+          test -s "$ORCHESTRA_REVIEW_CI_DIRECTORY/9a0bf43d810e6a2089fe6d6aa52830029273f446.json"
           export ORCHESTRA_DB="$session/orchestra.sqlite" ORCHESTRA_INHERIT_CREDENTIALS=0
           mkdir "$session/config/orchestra"
           cat > "$session/config/orchestra/orchestra.json" <<'CONFIG'
@@ -152,6 +168,18 @@ jobs:
             ]
           }
           CONFIG
+          python3 - "$session/config/orchestra/orchestra.json" "$GITHUB_WORKSPACE" "$project" <<'PYTHON'
+          import json, pathlib, sys
+          config, worktree, project = pathlib.Path(sys.argv[1]), sys.argv[2], sys.argv[3]
+          data = json.loads(config.read_text())
+          data["maestro"] = {"atlas":{"projectID":project,"directory":".","sourceDirectory":"."}}
+          data["relay"] = {"judge":{"backend":"orchestra","model":"gpt-6.2-sol","variant":"xhigh","projectID":project,"projectDirectory":worktree,"votes":1}}
+          data["agents"]["backend"]["permissions"] = [
+              {"action":"edit","effect":"allow","resource":f"{worktree}/{file}"}
+              for file in ("packages/tui/src/util/error.ts", "packages/tui/test/util/error.test.ts")
+          ]
+          config.write_text(json.dumps(data,indent=2)+"\n")
+          PYTHON
           openssl rand -hex 32 > "$session/server-password"
           export ORCHESTRA_SERVER_PASSWORD
           ORCHESTRA_SERVER_PASSWORD=$(cat "$session/server-password")
