@@ -74,5 +74,13 @@
   "merge_performed": false,
   "supersedes": {
     "handoff_revision": "c8f59eac24bb5deb4f2f17d8c1babb7c96e7ccdb"
+  },
+  "ac08_followup": {
+    "artifact_revision": "c8968a9db0743a5aa3719d374067a15499bee597",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/ac08-followup.json",
+    "sha256": "818eae82efa3f4b837f616de5c1c6b5cfe6358d920ebf9aae4989fc83170123c",
+    "mechanical_proof": "PASS_IN_SYNTHETIC_SCOPED_CI",
+    "candidate_decision": "DELIVERY_HOLD",
+    "owner_scope": "FROZEN_FULL_CRITERION"
   }
 }
