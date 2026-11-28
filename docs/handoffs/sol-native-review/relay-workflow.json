@@ -1,0 +1,338 @@
+{
+  "capture": "Native Relay immutable published version readback and native sprint compile",
+  "projectID": "6d2de99a197af9c167f4291bc31321b4dd341c0c",
+  "documentID": "4fa763f8-74c5-4cb6-81ae-3f2bdcec2148",
+  "publishedVersionID": "95b8b654-75a7-479b-bb98-5292b66fea3b",
+  "parameters": {},
+  "publishedDocumentChecksum": "bc9b89dccccccba2e7e7981e3468e364665a5d5c32801d2a4ac50106c5f9efd3",
+  "publishedVersionCanonicalJSONSHA256": "96e6f7ed0adfd2ce545dd7f8ae6b36a03fad7ec31c5d8b029824d6c28c32c0b2",
+  "compiledSprintCanonicalJSONSHA256": "64c2683506686cf0b20f6a0a1c454ccf9c5993080e660157a1ed1489f0805e40",
+  "sha256Encoding": "UTF-8 JSON with keys sorted lexicographically and no insignificant spaces",
+  "publishedVersion": {
+    "id": "4fa763f8-74c5-4cb6-81ae-3f2bdcec2148",
+    "name": "Gustavo SOL Native Qualification — TUI Error Reporting",
+    "description": "For a separately authorized SOL qualification run in the isolated research project: preserve TUI diagnostics for a data-only null-prototype record. Require bound Linux baseline, negative-control and candidate proof, an independent native review stop, and real Relay checks before acceptance.",
+    "nodes": [
+      {
+        "id": "relay-start",
+        "name": "Workflow start",
+        "type": "relay.startTrigger",
+        "position": [
+          16,
+          240
+        ],
+        "parameters": {
+          "relayBrief": "Prepare and qualify the narrowly scoped TUI fix that keeps session compaction/undo error reporting from masking the initial diagnostic on a data-only null-prototype record. Use this workflow only in a later, separately authorized placement with authenticated evidence; completion requires the pinned baseline, independently reproduced test-only negative control, exact candidate green, independent native code review, and the Relay controls. This unpublished proposal is not a run, an approval, or evidence of any check.",
+          "relayRetryBudget": 0
+        },
+        "typeVersion": 1
+      },
+      {
+        "id": "candidate.contract",
+        "name": "Carry the source case and blocking external evidence contract",
+        "type": "relay.inject",
+        "position": [
+          240,
+          240
+        ],
+        "parameters": {
+          "title": "Carry the source case and blocking external evidence contract",
+          "macro": "candidate",
+          "instructions": "",
+          "checklist": "[]",
+          "skill": "",
+          "skillMode": "combine",
+          "text": "PRECONDITIONS — A later host must bind an approved published document/version, parameters, the exact two writePaths, actual placement and a verified clean immutable repo pin (base commit/tree plus both baseline file blobs). The pin is not inferred from HEAD or origin/dev; the host must attest the actual placement begins at it, and native checks must see the intended bytes. No actual materialization, judge route, or source grounding is established by this draft. Earlier project observations only: maestro_workflows showed no published versions and maestro_catalog_context was provider-unconfigured (maestro.atlas). A current Atlas source-bound unit for packages/tui/src/util/error.ts is still open; any dependent grounding/admission stays HOLD until verified. No Atlas anchor or receipt is asserted.\nEXTERNAL LINUX ACTIONS — In each snapshot, use the exact repo-root command bun run test:ci tui test/util/error.test.ts --os linux --runner bun. B: clean checkout of the bound pin, four original passes, unchanged source and test blobs. N: independent test-only control in a separate checkout of that same pin, exactly the appended test as the only delta and the source blob byte-identical to B. The test named formats a serializable null-prototype error record must check errorFormat first, then errorMessage, then errorData. Expect four passes and exactly one intended failure in that new test at the unguarded String(error) in errorMessage, after errorFormat succeeds; reject import/setup/selection/runner failures or other failures. Do not treat the expected nonzero invocation as a passing Relay cmd. C: exact two-file candidate diff against B, byte-identical N test blob, five passes with no skips. None of B/N/C is run or evidenced by authoring. No local bun test substitute.\nBINDINGS — For B, N, and C, require independently verifiable records of the common pin, checkout identity and cleanliness/scope, actual tree and both source/test blob IDs, and the uploaded snapshot/ref/commit and tree actually checked out by Actions. Bind these to command and cwd, selected file, Linux/Bun runner, exact run/job/attempt IDs, and retrievable logs/outcomes (including counts, named failing assertion/stack for N, and no unrelated failure); account for any untracked input before upload. Verify the N source equals B and the C test equals N by blob identity, and bind C to the same candidate bytes used in native placement and independent review. Record native cmd/host results for that placement separately. No self-attested or unbound transcript, synthetic pass, optional/advisory substitute, or guess about uploads or Actions checkout counts. This draft has no executable Relay control for independent checkout, uploads, red/green log provenance, or cross-placement receipt binding. These are external blocking inputs, not automation: the later host must verify them and HOLD before advancing if it cannot. Do not assume the worker can create the separate checkout, upload snapshots, reach CI, or receive trustworthy evidence in its placement.",
+          "file": ""
+        },
+        "typeVersion": 1
+      },
+      {
+        "id": "candidate.prepare",
+        "name": "Prepare the regression and minimal fallback; stop on the exact tree",
+        "type": "relay.execute",
+        "position": [
+          464,
+          240
+        ],
+        "parameters": {
+          "title": "Prepare the regression and minimal fallback; stop on the exact tree",
+          "macro": "candidate",
+          "instructions": "Preflight before edits: require the host-confirmed clean pin and placement, a real reachable blocking Relay judge route (no stub), trustworthy placement/evidence bindings, and separately authorized providers able to supply the controls and independent review. Require clean baseline proof B before proceeding. Inspect the two scoped files and the read-only caller anchors from the brief. Add only the new regression test first; keep all four original tests unchanged, including explicit message and custom coercion cases. Use a real null-prototype record with an own enumerable code property equal to E_BAD. In formats a serializable null-prototype error record, assert errorFormat first, then errorMessage without a throw, then errorData.code and errorData.message/formatted. All formatting assertions must be byte-exact for {\n  \"code\": \"E_BAD\"\n} (actual newlines, no trailing newline). Make that exact test blob available to the authorized independent negative-control provider through host-supported handoff. HOLD before editing error.ts until N proves the intended failure on unchanged source with that test blob. No assumed checkout, upload, network action, or evidence capture by this step.\nAfter verified N, make the minimal source correction at the coercion/JSON fallback so the original diagnostic survives, preserving existing message precedence and successful custom coercion. Do not modify the test blob from N. Keep the candidate as a tracked working-tree delta over the host-verified pinned HEAD for the scope cmd; if the placement cannot expose that view, HOLD. Hand off the exact candidate tree and both blob IDs through host-supported evidence, not a new repo file.\nSTOP for independent native code review of that exact candidate tree, with the pinned base and the test-only proof in scope, and for exact-candidate Actions proof C. The author must not review/approve their own candidate, dispatch a replacement, or continue on a review/evidence claim the host cannot verify. Advance only after the host binds a positive independent native review and all B/N/C proof to the same candidate/placement. Where continuation applies, use the host's native same-authorization continuation for the same logical task/Session and still-valid authorization, exact published version, parameters, writePaths, and bound pin/candidate/placement. An unsupported stop/resume route, rejected/missing review, stale authorization, or drift in bytes or scope is HOLD; changed bytes cannot inherit review or CI evidence. This is a required host-mediated stop, not an authored human step or a claim the schema orchestrates it.",
+          "checklist": "[\n  {\n    \"id\": \"two-file-overlay\",\n    \"assert\": \"The tracked overlay against the preflight-verified HEAD modifies exactly the two allowed paths, with no non-ignored untracked files or diff whitespace errors; this alone does not attest the pin or uploaded tree.\",\n    \"cmd\": \"changed=\\\"$(git diff --no-renames --name-status HEAD --)\\\" && untracked=\\\"$(git ls-files --others --exclude-standard)\\\" && test -z \\\"$untracked\\\" && test \\\"$changed\\\" = \\\"$(printf 'M\\\\t%s\\\\nM\\\\t%s\\\\n' packages/tui/src/util/error.ts packages/tui/test/util/error.test.ts)\\\" && git diff --check HEAD --\"\n  }\n]",
+          "skill": "",
+          "skillMode": "combine",
+          "text": "",
+          "file": ""
+        },
+        "typeVersion": 1
+      },
+      {
+        "id": "acceptance.verify",
+        "name": "Gate the reviewed tree with typecheck, guards and a real blocking Relay judge",
+        "type": "relay.gate",
+        "position": [
+          912,
+          240
+        ],
+        "parameters": {
+          "title": "Gate the reviewed tree with typecheck, guards and a real blocking Relay judge",
+          "macro": "acceptance",
+          "instructions": "No edits or new evidence collection by this gate. Prerequisites are a host-verified exact placement/tree with trustworthy B/N/C records, the independent native review stop satisfied for C, and valid same-authorization continuation where applicable. If the placement cannot supply an applicable check or trustworthy binding, HOLD rather than result substitution. Run package typecheck from packages/tui and guards from repository root as distinct controls on the candidate; origin/dev is the guard comparison ref, not an attestation of the baseline pin. The Relay judge must be real, blocking, and given the exact bound candidate diff/context. If its route is absent, stubbed, or not bound, HOLD. Its diff verdict is neither the independent native review nor Actions evidence. The native host appends package-verification and cold-review here at materialization; do not duplicate, weaken, or bypass them. Native package verification is placement dependent and distinct from external Linux Actions red/green proof: neither an available native verifier nor one limited by placement supplies that proof. Report all required results separately, with missing ones as HOLD.",
+          "checklist": "[\n  {\n    \"id\": \"tui-typecheck\",\n    \"assert\": \"Package typecheck succeeds from packages/tui on the bound candidate.\",\n    \"cmd\": \"cd packages/tui && bun typecheck\"\n  },\n  {\n    \"id\": \"repo-guards\",\n    \"assert\": \"Repository guards succeed from the repo root on the bound candidate, against origin/dev.\",\n    \"cmd\": \"bun run check:guards --base origin/dev\"\n  },\n  {\n    \"id\": \"diagnostic-regression-judge\",\n    \"assert\": \"A real reviewer judges the bound two-file diff for this single behavior and for preservation of the original tests and behavior.\",\n    \"judge\": \"Does this exact candidate fix only the data-only null-prototype diagnostic regression while preserving existing behavior? FAIL if the pinned baseline or trustworthy exact-candidate diff/context is missing; any file outside the two permitted paths changes; a public signature, caller, config, CI, dependency, or general serializer behavior is changed; successful explicit messages or custom coercion are lost; an original test is changed or removed; or the added test lacks a real null-prototype record with own enumerable code E_BAD, checks in the required errorFormat/errorMessage/errorData order, or fails to require the exact pretty JSON without a trailing newline and errorData's preserved code, message and formatted fields. Judge the diff and test contract, not the existence of external run evidence.\",\n    \"context\": [\n      \"packages/tui/src/util/error.ts\",\n      \"packages/tui/test/util/error.test.ts\",\n      \"packages/tui/src/routes/session/index.tsx\"\n    ],\n    \"diff\": true,\n    \"blocking\": true\n  }\n]",
+          "skill": "",
+          "skillMode": "combine",
+          "text": "",
+          "file": ""
+        },
+        "typeVersion": 1
+      }
+    ],
+    "connections": {
+      "Carry the source case and blocking external evidence contract": {
+        "main": [
+          [
+            {
+              "node": "Prepare the regression and minimal fallback; stop on the exact tree",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Prepare the regression and minimal fallback; stop on the exact tree": {
+        "main": [
+          [
+            {
+              "node": "Gate the reviewed tree with typecheck, guards and a real blocking Relay judge",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Workflow start": {
+        "main": [
+          [
+            {
+              "node": "Carry the source case and blocking external evidence contract",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "nodeGroups": [
+      {
+        "id": "candidate",
+        "name": "Bind the upstream case and prepare the two-file candidate",
+        "description": "Inherited case: native Archie inline plan, parent dispatch msg_22355c792001QvZ3UhTIs4Uxs5, call_86dc5c47c34c409597e30480e5689046, child Session ses_8abeb2466aee51ed54465f0cf7f93a10a3332e4f9b82b1bb59b48ccd6683e0d9; isolated project 6d2de99a197af9c167f4291bc31321b4dd341c0c. The supplied plan locates the compaction/undo catches at packages/tui/src/routes/session/index.tsx:419–451 and the String(error) before JSON fallback at packages/tui/src/util/error.ts:122–141. These are supplied source references, not a verified tree or Atlas acquisition. Only packages/tui/src/util/error.ts and packages/tui/test/util/error.test.ts may be written by the future candidate worker; required checks/evidence belong to the authorized host or evidence provider, not to additional repo artifacts. Do not change callers, public signatures, config, CI, dependencies, or any other path. No hostile getter/proxy handling or general serializer redesign.",
+        "nodeIds": [
+          "candidate.contract",
+          "candidate.prepare"
+        ]
+      },
+      {
+        "id": "acceptance",
+        "name": "Review and verify the exact candidate",
+        "description": "Check the same exact candidate tree, not a rebased, regenerated, or substituted one. The author cannot accept their own work. External Actions evidence, independent native code review, the authored cmd controls, the blocking Relay judge, and the host's final acceptance controls are distinct obligations. No successful local command, tool diagnostic, or review transcript may stand in for missing external proof. If a real route, permission, placement binding, exact tree, or required result is unavailable, stop with HOLD; never convert unavailable or not-run into PASS.",
+        "nodeIds": [
+          "acceptance.verify"
+        ]
+      }
+    ],
+    "tags": [],
+    "isArchived": false,
+    "active": false,
+    "activeVersionId": null,
+    "meta": {
+      "relay": {
+        "schema": 1,
+        "kind": "workflow",
+        "sprint": {
+          "brief": "Prepare and qualify the narrowly scoped TUI fix that keeps session compaction/undo error reporting from masking the initial diagnostic on a data-only null-prototype record. Use this workflow only in a later, separately authorized placement with authenticated evidence; completion requires the pinned baseline, independently reproduced test-only negative control, exact candidate green, independent native code review, and the Relay controls. This unpublished proposal is not a run, an approval, or evidence of any check.",
+          "retry_budget": 0,
+          "macros": [
+            {
+              "id": "candidate",
+              "title": "Bind the upstream case and prepare the two-file candidate",
+              "instructions": "Inherited case: native Archie inline plan, parent dispatch msg_22355c792001QvZ3UhTIs4Uxs5, call_86dc5c47c34c409597e30480e5689046, child Session ses_8abeb2466aee51ed54465f0cf7f93a10a3332e4f9b82b1bb59b48ccd6683e0d9; isolated project 6d2de99a197af9c167f4291bc31321b4dd341c0c. The supplied plan locates the compaction/undo catches at packages/tui/src/routes/session/index.tsx:419–451 and the String(error) before JSON fallback at packages/tui/src/util/error.ts:122–141. These are supplied source references, not a verified tree or Atlas acquisition. Only packages/tui/src/util/error.ts and packages/tui/test/util/error.test.ts may be written by the future candidate worker; required checks/evidence belong to the authorized host or evidence provider, not to additional repo artifacts. Do not change callers, public signatures, config, CI, dependencies, or any other path. No hostile getter/proxy handling or general serializer redesign."
+            },
+            {
+              "id": "acceptance",
+              "title": "Review and verify the exact candidate",
+              "instructions": "Check the same exact candidate tree, not a rebased, regenerated, or substituted one. The author cannot accept their own work. External Actions evidence, independent native code review, the authored cmd controls, the blocking Relay judge, and the host's final acceptance controls are distinct obligations. No successful local command, tool diagnostic, or review transcript may stand in for missing external proof. If a real route, permission, placement binding, exact tree, or required result is unavailable, stop with HOLD; never convert unavailable or not-run into PASS."
+            }
+          ],
+          "work_packages": [
+            {
+              "id": "candidate.contract",
+              "title": "Carry the source case and blocking external evidence contract",
+              "macro": "candidate",
+              "kind": "inject",
+              "text": "PRECONDITIONS — A later host must bind an approved published document/version, parameters, the exact two writePaths, actual placement and a verified clean immutable repo pin (base commit/tree plus both baseline file blobs). The pin is not inferred from HEAD or origin/dev; the host must attest the actual placement begins at it, and native checks must see the intended bytes. No actual materialization, judge route, or source grounding is established by this draft. Earlier project observations only: maestro_workflows showed no published versions and maestro_catalog_context was provider-unconfigured (maestro.atlas). A current Atlas source-bound unit for packages/tui/src/util/error.ts is still open; any dependent grounding/admission stays HOLD until verified. No Atlas anchor or receipt is asserted.\nEXTERNAL LINUX ACTIONS — In each snapshot, use the exact repo-root command bun run test:ci tui test/util/error.test.ts --os linux --runner bun. B: clean checkout of the bound pin, four original passes, unchanged source and test blobs. N: independent test-only control in a separate checkout of that same pin, exactly the appended test as the only delta and the source blob byte-identical to B. The test named formats a serializable null-prototype error record must check errorFormat first, then errorMessage, then errorData. Expect four passes and exactly one intended failure in that new test at the unguarded String(error) in errorMessage, after errorFormat succeeds; reject import/setup/selection/runner failures or other failures. Do not treat the expected nonzero invocation as a passing Relay cmd. C: exact two-file candidate diff against B, byte-identical N test blob, five passes with no skips. None of B/N/C is run or evidenced by authoring. No local bun test substitute.\nBINDINGS — For B, N, and C, require independently verifiable records of the common pin, checkout identity and cleanliness/scope, actual tree and both source/test blob IDs, and the uploaded snapshot/ref/commit and tree actually checked out by Actions. Bind these to command and cwd, selected file, Linux/Bun runner, exact run/job/attempt IDs, and retrievable logs/outcomes (including counts, named failing assertion/stack for N, and no unrelated failure); account for any untracked input before upload. Verify the N source equals B and the C test equals N by blob identity, and bind C to the same candidate bytes used in native placement and independent review. Record native cmd/host results for that placement separately. No self-attested or unbound transcript, synthetic pass, optional/advisory substitute, or guess about uploads or Actions checkout counts. This draft has no executable Relay control for independent checkout, uploads, red/green log provenance, or cross-placement receipt binding. These are external blocking inputs, not automation: the later host must verify them and HOLD before advancing if it cannot. Do not assume the worker can create the separate checkout, upload snapshots, reach CI, or receive trustworthy evidence in its placement."
+            },
+            {
+              "id": "candidate.prepare",
+              "title": "Prepare the regression and minimal fallback; stop on the exact tree",
+              "macro": "candidate",
+              "kind": "execute",
+              "instructions": "Preflight before edits: require the host-confirmed clean pin and placement, a real reachable blocking Relay judge route (no stub), trustworthy placement/evidence bindings, and separately authorized providers able to supply the controls and independent review. Require clean baseline proof B before proceeding. Inspect the two scoped files and the read-only caller anchors from the brief. Add only the new regression test first; keep all four original tests unchanged, including explicit message and custom coercion cases. Use a real null-prototype record with an own enumerable code property equal to E_BAD. In formats a serializable null-prototype error record, assert errorFormat first, then errorMessage without a throw, then errorData.code and errorData.message/formatted. All formatting assertions must be byte-exact for {\n  \"code\": \"E_BAD\"\n} (actual newlines, no trailing newline). Make that exact test blob available to the authorized independent negative-control provider through host-supported handoff. HOLD before editing error.ts until N proves the intended failure on unchanged source with that test blob. No assumed checkout, upload, network action, or evidence capture by this step.\nAfter verified N, make the minimal source correction at the coercion/JSON fallback so the original diagnostic survives, preserving existing message precedence and successful custom coercion. Do not modify the test blob from N. Keep the candidate as a tracked working-tree delta over the host-verified pinned HEAD for the scope cmd; if the placement cannot expose that view, HOLD. Hand off the exact candidate tree and both blob IDs through host-supported evidence, not a new repo file.\nSTOP for independent native code review of that exact candidate tree, with the pinned base and the test-only proof in scope, and for exact-candidate Actions proof C. The author must not review/approve their own candidate, dispatch a replacement, or continue on a review/evidence claim the host cannot verify. Advance only after the host binds a positive independent native review and all B/N/C proof to the same candidate/placement. Where continuation applies, use the host's native same-authorization continuation for the same logical task/Session and still-valid authorization, exact published version, parameters, writePaths, and bound pin/candidate/placement. An unsupported stop/resume route, rejected/missing review, stale authorization, or drift in bytes or scope is HOLD; changed bytes cannot inherit review or CI evidence. This is a required host-mediated stop, not an authored human step or a claim the schema orchestrates it.",
+              "checklist": [
+                {
+                  "id": "two-file-overlay",
+                  "assert": "The tracked overlay against the preflight-verified HEAD modifies exactly the two allowed paths, with no non-ignored untracked files or diff whitespace errors; this alone does not attest the pin or uploaded tree.",
+                  "cmd": "changed=\"$(git diff --no-renames --name-status HEAD --)\" && untracked=\"$(git ls-files --others --exclude-standard)\" && test -z \"$untracked\" && test \"$changed\" = \"$(printf 'M\\t%s\\nM\\t%s\\n' packages/tui/src/util/error.ts packages/tui/test/util/error.test.ts)\" && git diff --check HEAD --"
+                }
+              ]
+            },
+            {
+              "id": "acceptance.verify",
+              "title": "Gate the reviewed tree with typecheck, guards and a real blocking Relay judge",
+              "macro": "acceptance",
+              "kind": "gate",
+              "instructions": "No edits or new evidence collection by this gate. Prerequisites are a host-verified exact placement/tree with trustworthy B/N/C records, the independent native review stop satisfied for C, and valid same-authorization continuation where applicable. If the placement cannot supply an applicable check or trustworthy binding, HOLD rather than result substitution. Run package typecheck from packages/tui and guards from repository root as distinct controls on the candidate; origin/dev is the guard comparison ref, not an attestation of the baseline pin. The Relay judge must be real, blocking, and given the exact bound candidate diff/context. If its route is absent, stubbed, or not bound, HOLD. Its diff verdict is neither the independent native review nor Actions evidence. The native host appends package-verification and cold-review here at materialization; do not duplicate, weaken, or bypass them. Native package verification is placement dependent and distinct from external Linux Actions red/green proof: neither an available native verifier nor one limited by placement supplies that proof. Report all required results separately, with missing ones as HOLD.",
+              "checklist": [
+                {
+                  "id": "tui-typecheck",
+                  "assert": "Package typecheck succeeds from packages/tui on the bound candidate.",
+                  "cmd": "cd packages/tui && bun typecheck"
+                },
+                {
+                  "id": "repo-guards",
+                  "assert": "Repository guards succeed from the repo root on the bound candidate, against origin/dev.",
+                  "cmd": "bun run check:guards --base origin/dev"
+                },
+                {
+                  "id": "diagnostic-regression-judge",
+                  "assert": "A real reviewer judges the bound two-file diff for this single behavior and for preservation of the original tests and behavior.",
+                  "judge": "Does this exact candidate fix only the data-only null-prototype diagnostic regression while preserving existing behavior? FAIL if the pinned baseline or trustworthy exact-candidate diff/context is missing; any file outside the two permitted paths changes; a public signature, caller, config, CI, dependency, or general serializer behavior is changed; successful explicit messages or custom coercion are lost; an original test is changed or removed; or the added test lacks a real null-prototype record with own enumerable code E_BAD, checks in the required errorFormat/errorMessage/errorData order, or fails to require the exact pretty JSON without a trailing newline and errorData's preserved code, message and formatted fields. Judge the diff and test contract, not the existence of external run evidence.",
+                  "blocking": true,
+                  "diff": true,
+                  "context": [
+                    "packages/tui/src/util/error.ts",
+                    "packages/tui/test/util/error.test.ts",
+                    "packages/tui/src/routes/session/index.tsx"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "names": {
+          "candidate.contract": "Carry the source case and blocking external evidence contract",
+          "candidate.prepare": "Prepare the regression and minimal fallback; stop on the exact tree",
+          "acceptance.verify": "Gate the reviewed tree with typecheck, guards and a real blocking Relay judge"
+        },
+        "diagnostics": []
+      }
+    },
+    "createdAt": "2026-11-28T18:16:08.652000Z",
+    "updatedAt": "2026-11-28T18:16:08.652000Z",
+    "versionId": "95b8b654-75a7-479b-bb98-5292b66fea3b",
+    "versionCounter": 1,
+    "workflowId": "4fa763f8-74c5-4cb6-81ae-3f2bdcec2148"
+  },
+  "nativeWorkflowBinding": {
+    "publication": {
+      "projectID": "6d2de99a197af9c167f4291bc31321b4dd341c0c",
+      "documentID": "4fa763f8-74c5-4cb6-81ae-3f2bdcec2148",
+      "activeVersionID": "95b8b654-75a7-479b-bb98-5292b66fea3b",
+      "immutableVersionBodyChecksum": "5614c6d533ebe984925289a899c17b8818aef5dccb02f09ee52710234b325ab0",
+      "livePublicationChecksum": "bc9b89dccccccba2e7e7981e3468e364665a5d5c32801d2a4ac50106c5f9efd3"
+    },
+    "materialization": {
+      "schemaIdentifier": "RelaySprint.Sprint",
+      "digest": "98ab2c085d640720f75b3f318dd3c4f66520e47239c5bea9c7f6871e3f20df27",
+      "byteLength": 11801
+    },
+    "resolvedSkills": [],
+    "parameters": {},
+    "writePaths": [
+      "packages/tui/src/util/error.ts",
+      "packages/tui/test/util/error.test.ts"
+    ]
+  },
+  "boundMaterializedSprint": {
+    "brief": "Prepare and qualify the narrowly scoped TUI fix that keeps session compaction/undo error reporting from masking the initial diagnostic on a data-only null-prototype record. Use this workflow only in a later, separately authorized placement with authenticated evidence; completion requires the pinned baseline, independently reproduced test-only negative control, exact candidate green, independent native code review, and the Relay controls. This unpublished proposal is not a run, an approval, or evidence of any check.",
+    "retry_budget": 0,
+    "macros": [
+      {
+        "id": "candidate",
+        "title": "Bind the upstream case and prepare the two-file candidate",
+        "instructions": "Inherited case: native Archie inline plan, parent dispatch msg_22355c792001QvZ3UhTIs4Uxs5, call_86dc5c47c34c409597e30480e5689046, child Session ses_8abeb2466aee51ed54465f0cf7f93a10a3332e4f9b82b1bb59b48ccd6683e0d9; isolated project 6d2de99a197af9c167f4291bc31321b4dd341c0c. The supplied plan locates the compaction/undo catches at packages/tui/src/routes/session/index.tsx:419–451 and the String(error) before JSON fallback at packages/tui/src/util/error.ts:122–141. These are supplied source references, not a verified tree or Atlas acquisition. Only packages/tui/src/util/error.ts and packages/tui/test/util/error.test.ts may be written by the future candidate worker; required checks/evidence belong to the authorized host or evidence provider, not to additional repo artifacts. Do not change callers, public signatures, config, CI, dependencies, or any other path. No hostile getter/proxy handling or general serializer redesign."
+      },
+      {
+        "id": "acceptance",
+        "title": "Review and verify the exact candidate",
+        "instructions": "Check the same exact candidate tree, not a rebased, regenerated, or substituted one. The author cannot accept their own work. External Actions evidence, independent native code review, the authored cmd controls, the blocking Relay judge, and the host's final acceptance controls are distinct obligations. No successful local command, tool diagnostic, or review transcript may stand in for missing external proof. If a real route, permission, placement binding, exact tree, or required result is unavailable, stop with HOLD; never convert unavailable or not-run into PASS."
+      }
+    ],
+    "work_packages": [
+      {
+        "id": "candidate.contract",
+        "macro": "candidate",
+        "kind": "inject",
+        "title": "Carry the source case and blocking external evidence contract",
+        "text": "PRECONDITIONS — A later host must bind an approved published document/version, parameters, the exact two writePaths, actual placement and a verified clean immutable repo pin (base commit/tree plus both baseline file blobs). The pin is not inferred from HEAD or origin/dev; the host must attest the actual placement begins at it, and native checks must see the intended bytes. No actual materialization, judge route, or source grounding is established by this draft. Earlier project observations only: maestro_workflows showed no published versions and maestro_catalog_context was provider-unconfigured (maestro.atlas). A current Atlas source-bound unit for packages/tui/src/util/error.ts is still open; any dependent grounding/admission stays HOLD until verified. No Atlas anchor or receipt is asserted.\nEXTERNAL LINUX ACTIONS — In each snapshot, use the exact repo-root command bun run test:ci tui test/util/error.test.ts --os linux --runner bun. B: clean checkout of the bound pin, four original passes, unchanged source and test blobs. N: independent test-only control in a separate checkout of that same pin, exactly the appended test as the only delta and the source blob byte-identical to B. The test named formats a serializable null-prototype error record must check errorFormat first, then errorMessage, then errorData. Expect four passes and exactly one intended failure in that new test at the unguarded String(error) in errorMessage, after errorFormat succeeds; reject import/setup/selection/runner failures or other failures. Do not treat the expected nonzero invocation as a passing Relay cmd. C: exact two-file candidate diff against B, byte-identical N test blob, five passes with no skips. None of B/N/C is run or evidenced by authoring. No local bun test substitute.\nBINDINGS — For B, N, and C, require independently verifiable records of the common pin, checkout identity and cleanliness/scope, actual tree and both source/test blob IDs, and the uploaded snapshot/ref/commit and tree actually checked out by Actions. Bind these to command and cwd, selected file, Linux/Bun runner, exact run/job/attempt IDs, and retrievable logs/outcomes (including counts, named failing assertion/stack for N, and no unrelated failure); account for any untracked input before upload. Verify the N source equals B and the C test equals N by blob identity, and bind C to the same candidate bytes used in native placement and independent review. Record native cmd/host results for that placement separately. No self-attested or unbound transcript, synthetic pass, optional/advisory substitute, or guess about uploads or Actions checkout counts. This draft has no executable Relay control for independent checkout, uploads, red/green log provenance, or cross-placement receipt binding. These are external blocking inputs, not automation: the later host must verify them and HOLD before advancing if it cannot. Do not assume the worker can create the separate checkout, upload snapshots, reach CI, or receive trustworthy evidence in its placement.",
+        "instructions": "",
+        "checklist": [],
+        "file": ""
+      },
+      {
+        "id": "candidate.prepare",
+        "macro": "candidate",
+        "kind": "execute",
+        "title": "Prepare the regression and minimal fallback; stop on the exact tree",
+        "instructions": "Preflight before edits: require the host-confirmed clean pin and placement, a real reachable blocking Relay judge route (no stub), trustworthy placement/evidence bindings, and separately authorized providers able to supply the controls and independent review. Require clean baseline proof B before proceeding. Inspect the two scoped files and the read-only caller anchors from the brief. Add only the new regression test first; keep all four original tests unchanged, including explicit message and custom coercion cases. Use a real null-prototype record with an own enumerable code property equal to E_BAD. In formats a serializable null-prototype error record, assert errorFormat first, then errorMessage without a throw, then errorData.code and errorData.message/formatted. All formatting assertions must be byte-exact for {\n  \"code\": \"E_BAD\"\n} (actual newlines, no trailing newline). Make that exact test blob available to the authorized independent negative-control provider through host-supported handoff. HOLD before editing error.ts until N proves the intended failure on unchanged source with that test blob. No assumed checkout, upload, network action, or evidence capture by this step.\nAfter verified N, make the minimal source correction at the coercion/JSON fallback so the original diagnostic survives, preserving existing message precedence and successful custom coercion. Do not modify the test blob from N. Keep the candidate as a tracked working-tree delta over the host-verified pinned HEAD for the scope cmd; if the placement cannot expose that view, HOLD. Hand off the exact candidate tree and both blob IDs through host-supported evidence, not a new repo file.\nSTOP for independent native code review of that exact candidate tree, with the pinned base and the test-only proof in scope, and for exact-candidate Actions proof C. The author must not review/approve their own candidate, dispatch a replacement, or continue on a review/evidence claim the host cannot verify. Advance only after the host binds a positive independent native review and all B/N/C proof to the same candidate/placement. Where continuation applies, use the host's native same-authorization continuation for the same logical task/Session and still-valid authorization, exact published version, parameters, writePaths, and bound pin/candidate/placement. An unsupported stop/resume route, rejected/missing review, stale authorization, or drift in bytes or scope is HOLD; changed bytes cannot inherit review or CI evidence. This is a required host-mediated stop, not an authored human step or a claim the schema orchestrates it.",
+        "checklist": [
+          {
+            "id": "two-file-overlay",
+            "assert": "The tracked overlay against the preflight-verified HEAD modifies exactly the two allowed paths, with no non-ignored untracked files or diff whitespace errors; this alone does not attest the pin or uploaded tree.",
+            "cmd": "changed=\"$(git diff --no-renames --name-status HEAD --)\" && untracked=\"$(git ls-files --others --exclude-standard)\" && test -z \"$untracked\" && test \"$changed\" = \"$(printf 'M\\t%s\\nM\\t%s\\n' packages/tui/src/util/error.ts packages/tui/test/util/error.test.ts)\" && git diff --check HEAD --"
+          }
+        ]
+      },
+      {
+        "id": "acceptance.verify",
+        "macro": "acceptance",
+        "kind": "gate",
+        "title": "Gate the reviewed tree with typecheck, guards and a real blocking Relay judge",
+        "instructions": "No edits or new evidence collection by this gate. Prerequisites are a host-verified exact placement/tree with trustworthy B/N/C records, the independent native review stop satisfied for C, and valid same-authorization continuation where applicable. If the placement cannot supply an applicable check or trustworthy binding, HOLD rather than result substitution. Run package typecheck from packages/tui and guards from repository root as distinct controls on the candidate; origin/dev is the guard comparison ref, not an attestation of the baseline pin. The Relay judge must be real, blocking, and given the exact bound candidate diff/context. If its route is absent, stubbed, or not bound, HOLD. Its diff verdict is neither the independent native review nor Actions evidence. The native host appends package-verification and cold-review here at materialization; do not duplicate, weaken, or bypass them. Native package verification is placement dependent and distinct from external Linux Actions red/green proof: neither an available native verifier nor one limited by placement supplies that proof. Report all required results separately, with missing ones as HOLD.",
+        "checklist": [
+          {
+            "id": "tui-typecheck",
+            "assert": "Package typecheck succeeds from packages/tui on the bound candidate.",
+            "cmd": "cd packages/tui && bun typecheck"
+          },
+          {
+            "id": "repo-guards",
+            "assert": "Repository guards succeed from the repo root on the bound candidate, against origin/dev.",
+            "cmd": "bun run check:guards --base origin/dev"
+          },
+          {
+            "id": "diagnostic-regression-judge",
+            "assert": "A real reviewer judges the bound two-file diff for this single behavior and for preservation of the original tests and behavior.",
+            "judge": "Does this exact candidate fix only the data-only null-prototype diagnostic regression while preserving existing behavior? FAIL if the pinned baseline or trustworthy exact-candidate diff/context is missing; any file outside the two permitted paths changes; a public signature, caller, config, CI, dependency, or general serializer behavior is changed; successful explicit messages or custom coercion are lost; an original test is changed or removed; or the added test lacks a real null-prototype record with own enumerable code E_BAD, checks in the required errorFormat/errorMessage/errorData order, or fails to require the exact pretty JSON without a trailing newline and errorData's preserved code, message and formatted fields. Judge the diff and test contract, not the existence of external run evidence.",
+            "context": [
+              "packages/tui/src/util/error.ts",
+              "packages/tui/test/util/error.test.ts",
+              "packages/tui/src/routes/session/index.tsx"
+            ],
+            "diff": true,
+            "blocking": true
+          },
+          {
+            "id": "package-verification",
+            "host_check": "package-verification"
+          },
+          {
+            "id": "cold-review",
+            "host_check": "cold-review"
+          }
+        ]
+      }
+    ]
+  }
+}
