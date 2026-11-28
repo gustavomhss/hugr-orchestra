@@ -1,11 +1,11 @@
 export * as ReviewScopedHistory from "./scoped-history"
 
 import { createHash } from "node:crypto"
-import { constants, type Dirent } from "node:fs"
-import { chmod, lstat, mkdir, mkdtemp, open, opendir, realpath, rm, writeFile } from "node:fs/promises"
+import { mkdtemp, rm } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"
-import { Clock, Duration, Effect, Schema, type Scope } from "effect"
+import { Clock, Duration, Effect, Schema } from "effect"
+import { Omni } from "../omni"
 import { ResearchProcess } from "../research-toolkit/process"
 import { Tool } from "../tool/tool"
 import { ReviewGit } from "./git"
@@ -122,8 +122,6 @@ function prefix(text: string, length: number, records: boolean) {
 
 type Change = { oldMode: string; newMode: string; oldOID: string; newOID: string }
 type Entry = { commit: string; parents: string[]; timestamp: string; authorID: string; change?: Change; patch: string }
-const OBJECT_BYTES = 256 * 1024 * 1024
-const OBJECT_FILES = 16_384
 const META_BYTES = 1024 * 1024
 
 export const run = Effect.fn("ReviewScopedHistory.run")(function* (input: ReviewHistory.Input, context: Context) {
@@ -140,18 +138,27 @@ export const run = Effect.fn("ReviewScopedHistory.run")(function* (input: Review
   const checked = <A, E, R>(effect: Effect.Effect<A, E, R>) => active.pipe(Effect.andThen(effect),
     Effect.flatMap((value) => active.pipe(Effect.as(value))))
   const io = <A>(read: () => Promise<A>) => checked(Effect.tryPromise({ try: read, catch: () => failure("repository-unavailable") }))
-  // Register cleanup before the post-await fence can fail, including a deadline crossed during open/mkdtemp.
-  const acquire: Acquire = (read, release) => Effect.acquireRelease(
-    active.pipe(Effect.andThen(Effect.tryPromise({ try: read, catch: () => failure("repository-unavailable") }))),
-    // Bun 1.3.14 Dir.close returns void despite Node's Promise signature; await also preserves close failures.
-    (value) => Effect.promise(async () => { await release(value) }),
-  ).pipe(Effect.tap(() => active))
   yield* active
   return yield* Effect.scoped(Effect.gen(function* () {
-    const root = yield* io(() => realpath(context.repository))
-    const directory = yield* acquire(() => mkdtemp(path.join(tmpdir(), "orchestra-history-")),
-      (value) => rm(value, { recursive: true, force: true, maxRetries: 5, retryDelay: 20 }))
-    yield* projection(root, directory, context.source.commit.length === 64, io, acquire)
+    const directory = yield* Effect.acquireRelease(
+      Effect.tryPromise({ try: () => mkdtemp(path.join(tmpdir(), "orchestra-history-")), catch: () => failure("repository-unavailable") }),
+      (value) => Effect.promise(() => rm(value, { recursive: true, force: true, maxRetries: 5, retryDelay: 20 })),
+    )
+    yield* active
+    const remaining = Math.max(1, Math.ceil(deadline - (yield* Clock.currentTimeMillis)))
+    const refused = yield* Effect.acquireUseRelease(
+      Effect.tryPromise({
+        try: () => Omni.reviewHistoryProjection(context.repository, directory, context.source.commit.length === 64, remaining),
+        catch: () => failure("repository-unavailable"),
+      }),
+      (job) => io(() => job.finished),
+      // The worker may still hold a file when Effect interrupts. Join it before the scratch finalizer can run.
+      (job) => Effect.promise(() => {
+        job.cancel()
+        return job.finished.then(() => undefined, () => undefined)
+      }),
+    )
+    if (refused) return yield* failure(refused)
     const git = (args: readonly string[], maxBytes = META_BYTES) => Effect.gen(function* () {
       yield* active
       const remaining = deadline - (yield* Clock.currentTimeMillis)
@@ -347,115 +354,3 @@ function failure(reason: string) {
   return new Tool.Failure({ message: `engagement-history-${reason}`, metadata: { reason: `engagement-history-${reason}` } })
 }
 const caught = (error: unknown): Tool.Failure => error instanceof Tool.Failure ? error : failure("unavailable")
-
-type IO = <A>(read: () => Promise<A>) => Effect.Effect<A, Tool.Failure>
-type Acquire = <A>(read: () => Promise<A>, release: (value: A) => Promise<unknown>) => Effect.Effect<A, Tool.Failure, Scope.Scope>
-
-/** Git never opens the original config or object directories. The private projection contains no graph overlays. */
-const projection = (root: string, destination: string, sha256: boolean, io: IO, acquire: Acquire) => Effect.gen(function* () {
-  const readDirectory = (directory: string, limit: number) => Effect.scoped(Effect.gen(function* () {
-    const reader = yield* acquire(() => opendir(directory), (handle) => handle.close())
-    const entries: Dirent[] = []
-    for (;;) {
-      const entry = yield* io(() => reader.read())
-      if (!entry) return entries
-      if (entries.length >= limit) return yield* failure("object-store-limit")
-      entries.push(entry)
-    }
-  }))
-  const readSmall = (filename: string) => Effect.scoped(Effect.gen(function* () {
-    const named = yield* io(() => lstat(filename))
-    if (!named.isFile() || named.isSymbolicLink() || named.size > META_BYTES) return yield* failure("metadata-refused")
-    // Nonblocking open also closes the lstat/open race when an attacker substitutes a FIFO or device.
-    const file = yield* acquire(() => open(filename, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK), (handle) => handle.close())
-    const before = yield* io(() => file.stat())
-    if (!before.isFile() || before.size > META_BYTES || stamp(named) !== stamp(before)) return yield* failure("metadata-refused")
-    const bytes = Buffer.alloc(before.size)
-    let offset = 0
-    while (offset < before.size) {
-      const chunk = yield* io(() => file.read(bytes, offset, before.size - offset, offset))
-      if (!chunk.bytesRead) return yield* failure("metadata-changed")
-      offset += chunk.bytesRead
-    }
-    const after = yield* io(() => file.stat())
-    if (stamp(before) !== stamp(after)) return yield* failure("metadata-changed")
-    return strictText(bytes)
-  }))
-  const exists = (filename: string) => io(() => lstat(filename).then(() => true, (error: unknown) => {
-    if (error && typeof error === "object" && "code" in error && error.code === "ENOENT") return false
-    throw error
-  }))
-  const marker = path.join(root, ".git")
-  const kind = yield* io(() => lstat(marker))
-  if (kind.isSymbolicLink()) return yield* failure("git-directory-refused")
-  const link = kind.isDirectory() ? undefined : /^gitdir: ([^\r\n]+)\r?\n?$/.exec(yield* readSmall(marker))
-  if (!kind.isDirectory() && !link) return yield* failure("git-directory-refused")
-  const directory = yield* io(() => realpath(link ? path.resolve(root, link[1]) : marker))
-  const commonLink = path.join(directory, "commondir")
-  const commonValue = (yield* exists(commonLink)) ? (yield* readSmall(commonLink)).trim() : undefined
-  const common = commonValue === undefined ? directory : yield* io(() => realpath(path.resolve(directory, commonValue)))
-  for (const location of [...new Set([directory, common])]) {
-    for (const filename of ["shallow", "info/grafts", "objects/info/alternates", "objects/info/http-alternates", "config.worktree"])
-      if (yield* exists(path.join(location, filename))) return yield* failure("graph-overlay-refused")
-    const config = path.join(location, "config")
-    if (yield* exists(config)) {
-      const value = yield* readSmall(config)
-      if (/^\s*\[\s*include(?:if)?\b/im.test(value)) return yield* failure("config-include-refused")
-    }
-  }
-  const objects = path.join(common, "objects")
-  const objectRoot = yield* io(() => realpath(objects))
-  if (objectRoot !== objects) return yield* failure("object-directory-refused")
-  yield* io(() => mkdir(path.join(destination, "objects", "pack"), { recursive: true }))
-  yield* io(() => mkdir(path.join(destination, "refs")))
-  yield* io(() => writeFile(path.join(destination, "HEAD"), "ref: refs/heads/history\n", { flag: "wx" }))
-  yield* io(() => writeFile(path.join(destination, "config"), sha256
-    ? "[core]\nrepositoryformatversion = 1\nbare = true\n[extensions]\nobjectFormat = sha256\n"
-    : "[core]\nrepositoryformatversion = 0\nbare = true\n", { flag: "wx" }))
-  const budget = { files: 0, bytes: 0 }
-  const directories = yield* readDirectory(objects, 258)
-  for (const folder of directories) {
-    if (folder.name === "info") continue
-    if (folder.name !== "pack" && !/^[0-9a-f]{2}$/.test(folder.name)) return yield* failure("object-layout-refused")
-    if (!folder.isDirectory() || folder.isSymbolicLink()) return yield* failure("object-directory-refused")
-    const parent = path.join(objects, folder.name)
-    if ((yield* io(() => realpath(parent))) !== parent) return yield* failure("object-directory-refused")
-    yield* io(() => mkdir(path.join(destination, "objects", folder.name), { recursive: true }))
-    for (const entry of yield* readDirectory(parent, OBJECT_FILES - budget.files)) {
-      budget.files++
-      if (folder.name === "pack" && /^pack-[0-9a-f]+\.keep$/.test(entry.name)) continue
-      const allowed = folder.name === "pack" ? /^pack-(?:[0-9a-f]{40}|[0-9a-f]{64})\.(?:pack|idx|rev|bitmap)$/.test(entry.name)
-        : new RegExp(`^[0-9a-f]{${sha256 ? 62 : 38}}$`).test(entry.name)
-      if (!allowed || !entry.isFile() || entry.isSymbolicLink()) return yield* failure("object-file-refused")
-      yield* Effect.scoped(Effect.gen(function* () {
-        const from = path.join(parent, entry.name)
-        const to = path.join(destination, "objects", folder.name, entry.name)
-        const source = yield* acquire(() => open(from, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK), (handle) => handle.close())
-        const before = yield* io(() => source.stat())
-        if (!before.isFile() || before.size < 0 || before.size + budget.bytes > OBJECT_BYTES) return yield* failure("object-store-limit")
-        budget.bytes += before.size
-        const target = yield* acquire(() => open(to, "wx", 0o600), (handle) => handle.close())
-        const buffer = Buffer.alloc(Math.min(1024 * 1024, Math.max(1, before.size)))
-        let offset = 0
-        while (offset < before.size) {
-          const chunk = yield* io(() => source.read(buffer, 0, Math.min(buffer.length, before.size - offset), offset))
-          if (chunk.bytesRead <= 0) return yield* failure("object-changed")
-          let written = 0
-          while (written < chunk.bytesRead) {
-            const output = yield* io(() => target.write(buffer, written, chunk.bytesRead - written, offset + written))
-            if (!output.bytesWritten) return yield* failure("object-publication")
-            written += output.bytesWritten
-          }
-          offset += chunk.bytesRead
-        }
-        const after = yield* io(() => source.stat())
-        if (stamp(before) !== stamp(after) || (yield* io(() => realpath(parent))) !== parent) return yield* failure("object-changed")
-      }))
-      yield* io(() => chmod(path.join(destination, "objects", folder.name, entry.name), 0o400))
-    }
-  }
-})
-
-function stamp(value: { dev: number; ino: number; size: number; mtimeMs: number; ctimeMs: number }) {
-  return [value.dev, value.ino, value.size, value.mtimeMs, value.ctimeMs].join(":")
-}

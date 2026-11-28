@@ -228,8 +228,9 @@ persists `cancelled`; cancelling a concurrent waiter leaves the owner running. A
 outcome. If the process ended before publishing one, the first retry fails closed as `engagement-interrupted`
 (or records expiry if the original deadline passed); it does not resume a provider with a fresh budget.
 
-The engagement route exposes captured CODE and scoped analyzer pages. Native file reads, Atlas context,
-history and general verifier probes remain outside engagement scope. Reports record their coverage gaps.
+The engagement route exposes captured CODE and scoped analyzer pages. Audit and diligence leads can also
+request Git history for an exact file in the captured source. They can show, log, blame or search changes
+along the captured commit's ancestry. Reports record unavailable history and any output or traversal limits.
 Diligence reports can qualify a host-run TypeScript probe for an eligible contract finding.
 Compliance requests refuse before source capture. Artifact behavioral evaluation remains unexamined
 without owner permission. Those limits remain open even when an individual report completes successfully.
@@ -459,9 +460,9 @@ latest retained analysis rather than the earlier run.
 
 Governed and PR review raw CODE, probe and history output stays in the review's OS-managed temporary analysis cache
 after its Sessions and scratch copies close. Newly completed independent engagements additionally retain their
-required CODE and analysis evidence in the durable receipt described above. For eligible diligence findings on
-Linux x64, the scoped TypeScript probe also retains its diagnostic and compiler outcome. History and general
-verifier probes remain outside independent engagement scope.
+required CODE and analysis evidence in the durable receipt described above. Audit and diligence reports
+retain completed history evidence in that receipt. For eligible diligence findings on Linux x64, the scoped
+TypeScript probe also retains its diagnostic and compiler outcome.
 
 A card states its limits; it never claims "no problems" for anything it did not look at.
 

@@ -1,16 +1,11 @@
-// hugr-omni for Node, Bun and Deno: the surface of index.d.ts over the native addon (bindings/node/src, W13).
-// No process logic lives here (INV-01): every rule is the Rust core's. This file loads the addon, defines OmniError,
-// and adapts the JS idioms to it: async iteration over the output, AbortSignal, `await using`. It installs no signal
-// handler and no exit hook: when the host dies, the supervisor stops its trees (ADR-0005 §9).
+// Node, Bun and Deno adapter for the Rust addon (W13). The Rust core owns process semantics (INV-01).
+// The supervisor stops its trees when the host dies. This adapter installs no signal or exit hook (ADR-0005 §9).
 "use strict";
 
 const { existsSync, readFileSync } = require("node:fs");
 const { join } = require("node:path");
 
-/**
- * The platform packages `hugr-omni-<id>` (ADR-0004), by `<process.platform>-<process.arch>` and, on Linux, the C
- * library: each holds the addon and, next to it, the supervisor.
- */
+/** Platform packages by OS/arch/libc. Each holds the addon and supervisor (ADR-0004). */
 const PLATFORMS = {
   "win32-x64": "win32-x64-msvc",
   "win32-arm64": "win32-arm64-msvc",
@@ -22,12 +17,7 @@ const PLATFORMS = {
   "linux-arm64-musl": "linux-arm64-musl",
 };
 
-/**
- * The C library this Linux process runs on, `"glibc"` or `"musl"`, the way napi-rs's loader and detect-libc tell them
- * apart, without a child process or a dependency: first the text of `/usr/bin/ldd` (glibc's script names the GNU C
- * Library, Alpine's runs the musl loader); else the diagnostic report, whose `header.glibcVersionRuntime` a glibc runtime
- * fills (Node, Bun and Deno) and a musl one leaves out (Node and Bun on Alpine, measured). With neither, glibc.
- */
+// Detect libc from ldd, then the runtime report's glibcVersionRuntime field. Default to glibc when neither is readable.
 function linuxLibc() {
   try {
     const ldd = readFileSync("/usr/bin/ldd", "latin1");
@@ -190,10 +180,8 @@ function later(start) {
   }
 }
 
-/**
- * One native cancellation per AbortSignal (one listener per signal, however many runs and children share it). Any other
- * value is left to the addon, which refuses it as `INVALID_ARGUMENT` naming `signal`.
- */
+// Runs and children share one native token and one listener per AbortSignal.
+// The addon handles invalid signal values.
 const cancels = new WeakMap();
 function cancelOf(signal) {
   if (typeof signal !== "object" || signal === null || typeof signal.addEventListener !== "function") return undefined;
@@ -396,8 +384,15 @@ const quarantineDisposeAvailable = () => typeof load().quarantineDispose === "fu
 const quarantineDisposeBatchAvailable = () => typeof load().quarantineDisposeBatch === "function";
 const protectProcessMemory = () => load().protectProcessMemory?.() === true;
 
+// Orchestra supplies an authorized source and owns the private destination and cancellation lifetime.
+const reviewHistoryProject = (repository, destination, sha256, milliseconds, signal) => later(() => {
+  const native = load();
+  if (typeof native.reviewHistoryProject !== "function") throw new Error("History projection primitive unavailable");
+  return native.reviewHistoryProject(repository, destination, sha256, milliseconds, cancelOf(signal));
+});
+
 module.exports = {
-  protectProcessMemory,
+  protectProcessMemory, reviewHistoryProject,
   quarantineProtectedAvailable, quarantineProtectedInspect, quarantineProtectedRename, quarantineProtectedRestore, quarantineProtectedRestoreAvailable,
   quarantineDisposeBatch, quarantineDisposeBatchAvailable,
   run, spawn, configure, OmniError, quarantineIdentity, quarantineInspect, quarantineRename,

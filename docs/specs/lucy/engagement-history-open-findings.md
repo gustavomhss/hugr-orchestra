@@ -2,6 +2,18 @@
 
 Status: **keep [#1684](https://github.com/gustavomhss/hugr-orchestra/pull/1684) in draft** at production source `0076ad37e7adb98746f63b0f95a8431a7a552b29`. Core and Main selected acceptance is GREEN; the findings below prevent a positive landing recommendation. This record does not claim an exploit, a disclosed output leak, command execution or an observed out-of-memory event.
 
+## Corrective candidate
+
+The history reader now opens Git metadata and object files relative to pinned directory handles. Linux and
+macOS use descriptor-relative opens and a directory cursor. Windows uses the existing no-reparse NT open
+and a fixed-size directory query. A fixed number of names can be retained per active directory. The native
+worker also enforces the existing total file and byte limits. On interruption, the host cancels and joins the
+worker before removing the private projection. Git validates and reads only that projection.
+
+The original evidence below applies to the previous source. Hosted qualification of the corrective candidate
+includes ordinary and linked worktrees, refusal of linked object directories, and a directory above the
+object-entry quota.
+
 ## Directory authority during object acquisition
 
 Source: [scoped-history.ts](https://github.com/gustavomhss/hugr-orchestra/blob/0076ad37e7adb98746f63b0f95a8431a7a552b29/packages/core/src/review-toolkit/scoped-history.ts#L421), blob `b82a4e19424699390ea4cce03c497e46754c9b5f`, SHA-256 `d06224addad7b2b6295ef4c551d41d8acfe62fe69c6db9ea4969635cf74f1424`.

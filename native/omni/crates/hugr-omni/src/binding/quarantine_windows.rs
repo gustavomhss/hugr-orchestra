@@ -392,6 +392,7 @@ pub fn dispose(source: &str, expected: &str) -> Result<(), String> {
     Ok(())
 }
 
+pub(super) mod history;
 mod regular;
 use regular::require_regular_single_link;
 
