@@ -270,7 +270,7 @@ impl Sup {
 
     fn handle(&mut self, msg: Msg) -> Result<(), Closed> {
         let msg = match msg {
-            Msg::ControlStop { req, id, members } => return Ok(self.control_stop(req, id, members)),
+            Msg::ControlStop { req, id, members } => return self.control_stop(req, id, members),
             msg => msg,
         };
         let (trees, out) = (&mut self.trees, &mut self.out);
@@ -329,7 +329,6 @@ impl Sup {
             }
         }
     }
-
     /// One `poll`: what became ready. It does not block while complete requests wait in the buffer.
     fn wait(&self) -> Ready {
         let alive = self.exit_by.is_none();
@@ -345,7 +344,6 @@ impl Sup {
         }
         let execs = self.trees.exec_fds();
         fds.extend(execs.iter().map(|&(_, fd)| pollfd(fd, libc::POLLIN)));
-
         let now = Instant::now();
         #[cfg(target_os = "linux")]
         let isolated = self

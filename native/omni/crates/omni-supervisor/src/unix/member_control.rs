@@ -151,7 +151,7 @@ pub(super) fn freeze(_: &mut Trees, req: u64, id: u64, _: ControlMember, _: bool
 }
 
 impl super::Sup {
-    pub(super) fn control_stop(&mut self, req: u64, id: u64, members: Vec<ControlMember>) {
+    pub(super) fn control_stop(&mut self, req: u64, id: u64, members: Vec<ControlMember>) -> Result<(), super::Closed> {
         #[cfg(target_os = "linux")]
         if self.executable_policy.is_some() {
             stop(&mut self.trees, req, id, members, &mut self.out);
@@ -171,5 +171,6 @@ impl super::Sup {
                 result: Ack::Error,
             });
         }
+        Ok(())
     }
 }
