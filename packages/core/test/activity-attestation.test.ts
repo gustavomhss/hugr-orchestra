@@ -23,8 +23,9 @@ const landed = (targetID: string, generation: string) => ({
   kind: "landed-commits" as const,
   target: { targetID, generation },
   objectIdentity: `object:${targetID}`,
+  directory: targetID,
   commitSHAs: ["a".repeat(40)],
-  phrase: "I confirm these commits have landed." as const,
+  phrase: ActivityAttestation.landedPhrase(["a".repeat(40)], targetID),
 })
 
 const regenerable = (targetID: string, generation: string) => ({
@@ -81,6 +82,10 @@ const withLedger = <A, E>(
         uniqueCopy: false,
         snapshotState: request.kind === "accept-cost" ? "no-commit"
           : request.kind === "landed-commits" ? "has-commits" : "unknown",
+        ...(request.kind === "landed-commits" ? {
+          directory: { path: request.directory, kind: "directory" as const },
+          copyProof: { identity: "copy:one", objectIdentity: target.identity ?? "", directory: request.directory, multiplicity: "multiple" as const },
+        } : {}),
         ...(request.kind === "regenerates-directory" ? {
           directory: { path: request.directory, kind: request.directory.endsWith(".txt") ? "file" as const : "directory" as const },
         } : {}),
@@ -122,6 +127,7 @@ test("refuses stale bindings, wrong phrases, empty or duplicate commits, files, 
     const target = yield* actions.record(observation("object-a"))
     expect(yield* attestations.record(landed("object-a", "99"), authorization)).toBeUndefined()
     expect(yield* attestations.record({ ...landed("object-a", target.generation), phrase: "anything" } as unknown as ActivityAttestation.Request, authorization)).toBeUndefined()
+    expect(yield* attestations.record({ ...landed("object-a", target.generation), directory: "packages/other" }, authorization)).toBeUndefined()
     expect(yield* attestations.record({ ...landed("object-a", target.generation), commitSHAs: [] }, authorization)).toBeUndefined()
     expect(yield* attestations.record({ ...landed("object-a", target.generation), commitSHAs: ["a".repeat(40), "a".repeat(40)] }, authorization)).toBeUndefined()
     expect(yield* attestations.record({ ...regenerable("object-a", target.generation), directory: "packages/cache/file.txt" }, authorization)).toBeUndefined()
@@ -193,4 +199,17 @@ test("rejects active, foreign, tracked-dirty, cache, unique-copy and unknown-cos
     }), true, true, live))
     expect(receipt).toBeUndefined()
   }
+})
+
+test("landed commit attestation accepts a witnessed unique copy only with its exact human approval", async () => {
+  await using directory = await tmpdir()
+  const receipt = await Effect.runPromise(withLedger(nodePath.join(directory.path, "unique-copy.sqlite"), ({ actions, attestations }) => Effect.gen(function* () {
+    const target = yield* actions.record(observation("object-unique"))
+    return yield* attestations.record(landed("object-unique", target.generation), authorization)
+  }), true, true, {
+    uniqueCopy: true,
+    copyProof: { identity: "copy:unique", objectIdentity: "object:object-unique", directory: "object-unique", multiplicity: "unique" },
+  }))
+  expect(receipt?.kind).toBe("landed-commits")
+  expect(receipt?.phrase).toBe(ActivityAttestation.landedPhrase(["a".repeat(40)], "object-unique"))
 })

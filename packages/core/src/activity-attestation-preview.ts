@@ -61,7 +61,7 @@ export function make(ledger: ActivityAttestationLedger.Interface, options?: {
         const decoded = ActivityAttestation.decodeRequest(request)
         if (Option.isNone(decoded)) return undefined
         const input = decoded.value
-        if (input.kind === "landed-commits" && new Set(input.commitSHAs).size !== input.commitSHAs.length ||
+        if (input.kind === "landed-commits" && (new Set(input.commitSHAs).size !== input.commitSHAs.length || !safeDirectory(input.directory)) ||
           input.kind === "regenerates-directory" && !safeDirectory(input.directory)) return undefined
         const evidence = yield* options.readCurrent(structuredClone(input))
         if (!evidence || !eligible(input, evidence)) return undefined
@@ -130,7 +130,10 @@ function eligible(request: ActivityAttestation.Request, evidence: Evidence) {
   if (target.kind !== "object" || target.targetID !== request.target.targetID || target.generation !== request.target.generation ||
     target.identity !== request.objectIdentity || target.dirty !== false || !target.owner.trim() || !target.eligible.includes(action) ||
     proof.objectIdentity !== request.objectIdentity || proof.active || proof.foreign || proof.trackedDirty) return false
-  if (request.kind === "landed-commits") return proof.snapshotState === "has-commits"
+  if (request.kind === "landed-commits") return target.label === request.directory && !proof.cache && proof.snapshotState === "has-commits" &&
+    proof.directory?.path === request.directory && proof.directory.kind === "directory" && !!proof.copyProof && !!proof.copyProof.identity.trim() &&
+    proof.copyProof.objectIdentity === request.objectIdentity && proof.copyProof.directory === request.directory &&
+    (proof.copyProof.multiplicity === "unique") === proof.uniqueCopy
   if (request.kind === "accept-cost") return !proof.cache && !proof.uniqueCopy && proof.snapshotState === "no-commit"
   return proof.directory?.path === request.directory && proof.directory.kind === "directory"
 }
@@ -143,12 +146,14 @@ function sameRequest(receipt: ActivityAttestation.Receipt, request: ActivityAtte
   if (receipt.kind !== request.kind || receipt.target.targetID !== request.target.targetID ||
     receipt.target.generation !== request.target.generation || receipt.objectIdentity !== request.objectIdentity ||
     receipt.phrase !== request.phrase) return false
-  if (request.kind === "landed-commits") return receipt.kind === request.kind && JSON.stringify(receipt.commitSHAs) === JSON.stringify(request.commitSHAs)
+  if (request.kind === "landed-commits") return receipt.kind === request.kind && receipt.directory === request.directory &&
+    JSON.stringify(receipt.commitSHAs) === JSON.stringify(request.commitSHAs)
   if (request.kind === "regenerates-directory") return receipt.kind === request.kind && receipt.directory === request.directory
   return receipt.kind === request.kind && receipt.cost === request.cost
 }
 
 function safeDirectory(directory: string) {
-  return !directory.includes("\\") && !directory.includes("\0") && !path.posix.isAbsolute(directory) && !path.win32.isAbsolute(directory) &&
-    path.posix.normalize(directory) === directory && directory.split("/").every((part) => part && part !== ".")
+  return !directory.includes("\\") && !/[\u0000-\u001f\u007f]/.test(directory) && !path.posix.isAbsolute(directory) &&
+    !path.win32.isAbsolute(directory) && path.posix.normalize(directory) === directory &&
+    directory.split("/").every((part) => part && part !== "." && part !== "..")
 }

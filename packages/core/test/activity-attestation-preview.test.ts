@@ -9,18 +9,20 @@ const request = (targetID = "session:one", generation = "4"): ActivityAttestatio
   kind: "landed-commits",
   target: { targetID, generation },
   objectIdentity: "git-object:abc",
+  directory: "packages/demo",
   commitSHAs: ["a".repeat(40)],
-  phrase: "I confirm these commits have landed.",
+  phrase: ActivityAttestation.landedPhrase(["a".repeat(40)], "packages/demo"),
 })
 
 const evidence = (): { target: ActivityActionLedger.Target; proof: ActivityAttestationLedger.LiveProof } => ({
   target: {
-    targetID: "session:one", kind: "object", label: "Snapshot one", owner: "session:owner",
+    targetID: "session:one", kind: "object", label: "packages/demo", owner: "session:owner",
     identity: "git-object:abc", generation: "4", members: ["session:one"], dirty: false, eligible: ["attest"],
   },
   proof: {
     objectIdentity: "git-object:abc", active: false, foreign: false, trackedDirty: false, cache: false,
-    uniqueCopy: false, snapshotState: "has-commits",
+    uniqueCopy: false, snapshotState: "has-commits", directory: { path: "packages/demo", kind: "directory" },
+    copyProof: { identity: "copy:demo", objectIdentity: "git-object:abc", directory: "packages/demo", multiplicity: "multiple" },
   },
 })
 
@@ -107,7 +109,7 @@ test("R17 confirmation records the exact previewed request and receipt kind", as
   const receipt = await Effect.runPromise(f.service.confirm(capability!))
   expect(receipt).toMatchObject({
     kind: "landed-commits", target: submitted.target, objectIdentity: submitted.objectIdentity,
-    commitSHAs: submitted.commitSHAs, phrase: submitted.phrase,
+    directory: submitted.directory, commitSHAs: submitted.commitSHAs, phrase: submitted.phrase,
   })
   expect(f.saved).toHaveLength(1)
 })

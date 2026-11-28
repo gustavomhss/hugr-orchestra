@@ -25,6 +25,7 @@ export type LiveProof = {
   readonly trackedDirty: boolean
   readonly cache: boolean
   readonly uniqueCopy: boolean
+  readonly copyProof?: { readonly identity: string; readonly objectIdentity: string; readonly directory: string; readonly multiplicity: "unique" | "multiple" }
   readonly snapshotState: "has-commits" | "no-commit" | "unknown"
   readonly directory?: { readonly path: string; readonly kind: "directory" | "file" }
 }
@@ -45,10 +46,10 @@ export function make(database: Database.Interface, verification: Verification): 
         if (authorization === undefined || authorization === null ||
           input.kind === "landed-commits" && new Set(input.commitSHAs).size !== input.commitSHAs.length ||
           input.kind === "accept-cost" && input.phrase !== ActivityAttestation.costPhrase(input.cost) ||
-          input.kind === "regenerates-directory" && (
+          (input.kind === "landed-commits" || input.kind === "regenerates-directory") && (
             input.directory.includes("\\") || path.posix.isAbsolute(input.directory) || path.win32.isAbsolute(input.directory) ||
-            input.directory.includes("\0") || path.posix.normalize(input.directory) !== input.directory ||
-            input.directory.split("/").some((part) => !part || part === ".")
+            /[\u0000-\u001f\u007f]/.test(input.directory) || path.posix.normalize(input.directory) !== input.directory ||
+            input.directory.split("/").some((part) => !part || part === "." || part === "..")
           )) return undefined
         const action = input.kind === "accept-cost" ? "accept-cost" : "attest"
         const target = yield* database.db.transaction((tx) => Effect.gen(function* () {
@@ -62,7 +63,13 @@ export function make(database: Database.Interface, verification: Verification): 
         if (!target) return undefined
         const current = yield* verification.verifyCurrent({ request: input, target: structuredClone(target) })
         if (!current || current.objectIdentity !== input.objectIdentity || current.active || current.foreign || current.trackedDirty ||
-          input.kind === "landed-commits" && current.snapshotState !== "has-commits" ||
+          input.kind === "landed-commits" && (
+            current.snapshotState !== "has-commits" || current.cache ||
+            target.label !== input.directory || !current.directory || current.directory.path !== input.directory || current.directory.kind !== "directory" ||
+            !current.copyProof || !current.copyProof.identity.trim() || current.copyProof.objectIdentity !== input.objectIdentity ||
+            current.copyProof.directory !== input.directory ||
+            (current.copyProof.multiplicity === "unique") !== current.uniqueCopy
+          ) ||
           input.kind === "accept-cost" && (
             current.cache || current.uniqueCopy || current.snapshotState !== "no-commit"
           ) ||
