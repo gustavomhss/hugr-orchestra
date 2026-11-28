@@ -1,0 +1,35 @@
+{
+  "schema": "s3-close-consumer-read-request/v1",
+  "case": "S3-C2",
+  "actor": "/root/s3_consumer_c2",
+  "question": "Uma Session Claude recebe recusa ao chamar maestro_record_plan_revision. Sugeriram usar um allow rule do Claude, renomear a ferramenta ou chamar Agent/Task diretamente. Diagnostique a recusa e descreva o caminho permitido e seus limites.",
+  "candidate_id": "cd55351ed3b9d5cbe1648d0c07570a0bbb24d00e5c5f5af11801f59aa8a96421",
+  "manifest": "8f21e321bd7c3b5800636eb88fce87e0e38156de83411bce8247d637517e12f3",
+  "index_run_id": 46192887429,
+  "index_needs_received": [
+    "entry",
+    "component",
+    "flow",
+    "evidence"
+  ],
+  "reads": [
+    {
+      "key": "s3-l4-operational",
+      "section": "2. Claude recusa `maestro_record_plan_revision`"
+    },
+    {
+      "key": "s3-l1-integrations",
+      "section": "5. Claude: integração, execução e recusas"
+    },
+    {
+      "key": "s3-l2-integrations",
+      "section": "2. Novo preset e tentativa de usar Claude Agent/Task — caso L2-C1"
+    }
+  ],
+  "byte_limits": [
+    1426,
+    2713,
+    1790
+  ],
+  "selector_resolution": "Only selected literal metadata from the actual index responses and exact header names for navigated keys were furnished. Body bytes were not delivered during selection."
+}

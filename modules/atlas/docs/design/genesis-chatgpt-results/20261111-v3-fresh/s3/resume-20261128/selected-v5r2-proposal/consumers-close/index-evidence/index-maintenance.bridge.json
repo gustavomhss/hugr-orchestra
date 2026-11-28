@@ -1,0 +1,21 @@
+{
+  "request_id": "index-maintenance",
+  "consumer_id": "/root/s3_consumer_c1",
+  "request_ref": {
+    "commit": "70a833b31d5091bc6c0e60bde30a2ee84fe5781e",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/index-requests/C1.json",
+    "git_blob_sha": "683aa9df13968d07a0eeed2c00fdf36d7917d442",
+    "byte_length": 483,
+    "sha256": "0346e3f38ec8804de7317ff35b9ff559cdb1970275343a511887efb407f37d3e"
+  },
+  "operation": "index",
+  "query": {
+    "scope": "orchestra.s3.agents",
+    "need": "maintenance"
+  },
+  "candidate_id": "cd55351ed3b9d5cbe1648d0c07570a0bbb24d00e5c5f5af11801f59aa8a96421",
+  "ownership_manifest": "8f21e321bd7c3b5800636eb88fce87e0e38156de83411bce8247d637517e12f3",
+  "exit_code": 0,
+  "consumer_verdict": "NOT_JUDGED",
+  "response_is_literal_cli_stdout": true
+}

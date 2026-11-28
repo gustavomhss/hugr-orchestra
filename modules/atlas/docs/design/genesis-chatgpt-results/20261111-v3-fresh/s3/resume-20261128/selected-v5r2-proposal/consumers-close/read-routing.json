@@ -1,0 +1,290 @@
+[
+  {
+    "operation": "read",
+    "query": {
+      "scope": "orchestra.s3.agents",
+      "key": "s3-l4-entry",
+      "section": "2. Regra de identidade e nome exibido",
+      "maxBytes": 896
+    },
+    "request_id": "c1-read-1",
+    "consumer_id": "/root/s3_consumer_c1",
+    "request_ref_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-requests/C1.json"
+  },
+  {
+    "operation": "read",
+    "query": {
+      "scope": "orchestra.s3.agents",
+      "key": "s3-l4-ownership",
+      "section": "5. Labels, assets e autoridade",
+      "maxBytes": 707
+    },
+    "request_id": "c1-read-2",
+    "consumer_id": "/root/s3_consumer_c1",
+    "request_ref_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-requests/C1.json"
+  },
+  {
+    "operation": "read",
+    "query": {
+      "scope": "orchestra.s3.agents",
+      "key": "s3-l4-operational",
+      "section": "2. Claude recusa `maestro_record_plan_revision`",
+      "maxBytes": 1426
+    },
+    "request_id": "c2-read-1",
+    "consumer_id": "/root/s3_consumer_c2",
+    "request_ref_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-requests/C2.json"
+  },
+  {
+    "operation": "read",
+    "query": {
+      "scope": "orchestra.s3.agents",
+      "key": "s3-l1-integrations",
+      "section": "5. Claude: integração, execução e recusas",
+      "maxBytes": 2713
+    },
+    "request_id": "c2-read-2",
+    "consumer_id": "/root/s3_consumer_c2",
+    "request_ref_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-requests/C2.json"
+  },
+  {
+    "operation": "read",
+    "query": {
+      "scope": "orchestra.s3.agents",
+      "key": "s3-l2-integrations",
+      "section": "2. Novo preset e tentativa de usar Claude Agent/Task — caso L2-C1",
+      "maxBytes": 1790
+    },
+    "request_id": "c2-read-3",
+    "consumer_id": "/root/s3_consumer_c2",
+    "request_ref_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-requests/C2.json"
+  },
+  {
+    "operation": "read",
+    "query": {
+      "scope": "orchestra.s3.agents",
+      "key": "s3-l2-maestro",
+      "section": "3. Novo companion UTF-8 em uma skill — caso L2-A2",
+      "maxBytes": 1611
+    },
+    "request_id": "c3-read-1",
+    "consumer_id": "/root/s3_consumer_c3",
+    "request_ref_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-requests/C3.json"
+  },
+  {
+    "operation": "read",
+    "query": {
+      "scope": "orchestra.s3.agents",
+      "key": "s3-l3-flows",
+      "section": "1. Invariantes que atravessam os quatro fluxos",
+      "maxBytes": 1241
+    },
+    "request_id": "c3-read-2",
+    "consumer_id": "/root/s3_consumer_c3",
+    "request_ref_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-requests/C3.json"
+  },
+  {
+    "operation": "read",
+    "query": {
+      "scope": "orchestra.s3.agents",
+      "key": "s3-l3-flows",
+      "section": "2. F1 — acrescentar um companion UTF-8 a uma skill de seat",
+      "maxBytes": 2257
+    },
+    "request_id": "c3-read-3",
+    "consumer_id": "/root/s3_consumer_c3",
+    "request_ref_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-requests/C3.json"
+  },
+  {
+    "operation": "read",
+    "query": {
+      "scope": "orchestra.s3.agents",
+      "key": "s3-l4-maintenance",
+      "section": "2. Acrescentar um companion à skill `backend-implement`",
+      "maxBytes": 1648
+    },
+    "request_id": "c3-read-4",
+    "consumer_id": "/root/s3_consumer_c3",
+    "request_ref_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-requests/C3.json"
+  },
+  {
+    "operation": "read",
+    "query": {
+      "scope": "orchestra.s3.agents",
+      "key": "s3-l4-maintenance",
+      "section": "9. Definition of done local",
+      "maxBytes": 364
+    },
+    "request_id": "c3-read-5",
+    "consumer_id": "/root/s3_consumer_c3",
+    "request_ref_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-requests/C3.json"
+  },
+  {
+    "operation": "read",
+    "query": {
+      "scope": "orchestra.s3.agents",
+      "key": "s3-l2-relay",
+      "section": "3. Policy compilou, judges são advisory e stdout está vazio — caso L2-B2",
+      "maxBytes": 2061
+    },
+    "request_id": "c4-read-1",
+    "consumer_id": "/root/s3_consumer_c4",
+    "request_ref_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-requests/C4.json"
+  },
+  {
+    "operation": "read",
+    "query": {
+      "scope": "orchestra.s3.agents",
+      "key": "s3-l2-relay",
+      "section": "4. Drivers não são intercambiáveis",
+      "maxBytes": 959
+    },
+    "request_id": "c4-read-2",
+    "consumer_id": "/root/s3_consumer_c4",
+    "request_ref_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-requests/C4.json"
+  },
+  {
+    "operation": "read",
+    "query": {
+      "scope": "orchestra.s3.agents",
+      "key": "s3-l1-relay",
+      "section": "4. Drivers, execução e estado",
+      "maxBytes": 3551
+    },
+    "request_id": "c4-read-3",
+    "consumer_id": "/root/s3_consumer_c4",
+    "request_ref_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-requests/C4.json"
+  },
+  {
+    "operation": "read",
+    "query": {
+      "scope": "orchestra.s3.agents",
+      "key": "s3-l1-relay",
+      "section": "5. Auditoria, persistência e recuperação",
+      "maxBytes": 3831
+    },
+    "request_id": "c4-read-4",
+    "consumer_id": "/root/s3_consumer_c4",
+    "request_ref_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-requests/C4.json"
+  },
+  {
+    "operation": "read",
+    "query": {
+      "scope": "orchestra.s3.agents",
+      "key": "s3-l1-integrations",
+      "section": "8. Dock: duas superfícies e um receptor desktop",
+      "maxBytes": 2971
+    },
+    "request_id": "c5-read-1",
+    "consumer_id": "/root/s3_consumer_c5",
+    "request_ref_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-requests/C5.json"
+  },
+  {
+    "operation": "read",
+    "query": {
+      "scope": "orchestra.s3.agents",
+      "key": "s3-l1-integrations",
+      "section": "9. Janitor: observação e notificação, sem limpeza automática",
+      "maxBytes": 1790
+    },
+    "request_id": "c5-read-2",
+    "consumer_id": "/root/s3_consumer_c5",
+    "request_ref_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-requests/C5.json"
+  },
+  {
+    "operation": "read",
+    "query": {
+      "scope": "orchestra.s3.agents",
+      "key": "s3-l4-operational",
+      "section": "5. Dock sem canal ou ação incerta",
+      "maxBytes": 1090
+    },
+    "request_id": "c5-read-3",
+    "consumer_id": "/root/s3_consumer_c5",
+    "request_ref_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-requests/C5.json"
+  },
+  {
+    "operation": "read",
+    "query": {
+      "scope": "orchestra.s3.agents",
+      "key": "s3-l3-flows",
+      "section": "5. F4 — Dock retorna ação incerta e Janitor está indisponível",
+      "maxBytes": 1821
+    },
+    "request_id": "c5-read-4",
+    "consumer_id": "/root/s3_consumer_c5",
+    "request_ref_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-requests/C5.json"
+  },
+  {
+    "operation": "read",
+    "query": {
+      "scope": "orchestra.s3.agents",
+      "key": "s3-l1-integrations",
+      "section": "7. Capability assets: proveniência não é runtime",
+      "maxBytes": 1623
+    },
+    "request_id": "c6-read-1",
+    "consumer_id": "/root/s3_consumer_c6",
+    "request_ref_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-requests/C6.json"
+  },
+  {
+    "operation": "read",
+    "query": {
+      "scope": "orchestra.s3.agents",
+      "key": "s3-l4-operational",
+      "section": "7. Pedido para confirmar 32 capability assets live e calcular economia",
+      "maxBytes": 623
+    },
+    "request_id": "c6-read-2",
+    "consumer_id": "/root/s3_consumer_c6",
+    "request_ref_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-requests/C6.json"
+  },
+  {
+    "operation": "read",
+    "query": {
+      "scope": "orchestra.s3.agents",
+      "key": "s3-l1-integrations",
+      "section": "11. Alcance e gaps que acompanham o resultado",
+      "maxBytes": 1187
+    },
+    "request_id": "c6-read-3",
+    "consumer_id": "/root/s3_consumer_c6",
+    "request_ref_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-requests/C6.json"
+  },
+  {
+    "operation": "read",
+    "query": {
+      "scope": "orchestra.s3.agents",
+      "key": "s3-l1-maestro",
+      "section": "4. Autoridade não vem de texto ou de um ID copiado",
+      "maxBytes": 3347
+    },
+    "request_id": "c7-read-1",
+    "consumer_id": "/root/s3_consumer_c7",
+    "request_ref_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-requests/C7.json"
+  },
+  {
+    "operation": "read",
+    "query": {
+      "scope": "orchestra.s3.agents",
+      "key": "s3-l1-maestro",
+      "section": "6. Limites e conflitos que o próximo nível deve preservar",
+      "maxBytes": 2636
+    },
+    "request_id": "c7-read-2",
+    "consumer_id": "/root/s3_consumer_c7",
+    "request_ref_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-requests/C7.json"
+  },
+  {
+    "operation": "read",
+    "query": {
+      "scope": "orchestra.s3.agents",
+      "key": "s3-l4-ownership",
+      "section": "6. Atlas Memory e conflito documental",
+      "maxBytes": 511
+    },
+    "request_id": "c7-read-3",
+    "consumer_id": "/root/s3_consumer_c7",
+    "request_ref_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-requests/C7.json"
+  }
+]

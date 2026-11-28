@@ -1,0 +1,4 @@
+{
+  "scope": "orchestra.s3.agents",
+  "need": "operational"
+}

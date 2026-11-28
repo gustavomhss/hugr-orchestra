@@ -1,0 +1,19 @@
+{
+  "schema": "genesis-s3-operation-receipt/v1",
+  "operation": "read",
+  "started_at": "2026-11-28T21:43:26.200404+00:00",
+  "status": "OPERATION_RETURNED_SUCCESS",
+  "source_revision": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+  "runtime_revision": "9b0188b2be5ea69638dff8a44e3e931b4d6d8b10",
+  "plan": {
+    "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/run-plan-v5r2.json",
+    "byte_length": 12312,
+    "sha256": "999922de474d12b3f3fb0a94830e9f721d7851f3c5033971b8a630eba88c427b"
+  },
+  "run_id": "46192887429",
+  "run_attempt": "1",
+  "harness_sha": "4dda440254d5395e0eae06deba59a800379181c7",
+  "consumer_verdict": "NOT_JUDGED",
+  "ownership_manifest": "8f21e321bd7c3b5800636eb88fce87e0e38156de83411bce8247d637517e12f3",
+  "ended_at": "2026-11-28T21:44:46.293775+00:00"
+}

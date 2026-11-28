@@ -1,0 +1,40 @@
+{
+  "schema": "s3-close-consumer-read-request/v1",
+  "case": "S3-C5",
+  "actor": "/root/s3_consumer_c5",
+  "question": "O CLI está fora do desktop e as operações Dock não têm canal. Alguém propôs gerar qualquer token e invocar janitor para limpar/reiniciar os apps. Qual pré-condição real está ausente, qual é a fronteira de transporte/lifetime e o que Janitor realmente faz?",
+  "candidate_id": "cd55351ed3b9d5cbe1648d0c07570a0bbb24d00e5c5f5af11801f59aa8a96421",
+  "manifest": "8f21e321bd7c3b5800636eb88fce87e0e38156de83411bce8247d637517e12f3",
+  "index_run_id": 46192887429,
+  "index_needs_received": [
+    "entry",
+    "ownership",
+    "operational",
+    "flow"
+  ],
+  "reads": [
+    {
+      "key": "s3-l1-integrations",
+      "section": "8. Dock: duas superfícies e um receptor desktop"
+    },
+    {
+      "key": "s3-l1-integrations",
+      "section": "9. Janitor: observação e notificação, sem limpeza automática"
+    },
+    {
+      "key": "s3-l4-operational",
+      "section": "5. Dock sem canal ou ação incerta"
+    },
+    {
+      "key": "s3-l3-flows",
+      "section": "5. F4 — Dock retorna ação incerta e Janitor está indisponível"
+    }
+  ],
+  "byte_limits": [
+    2971,
+    1790,
+    1090,
+    1821
+  ],
+  "selector_resolution": "Only selected literal metadata from the actual index responses and exact header names for navigated keys were furnished. Body bytes were not delivered during selection."
+}

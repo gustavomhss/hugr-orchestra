@@ -1,0 +1,46 @@
+{
+  "schema": "s3-close-consumer-read-request/v1",
+  "case": "S3-C3",
+  "actor": "/root/s3_consumer_c3",
+  "question": "Será acrescentado um documento filho UTF-8 na árvore já declarada backend-implement para orientar a manutenção do serviço. Quais superfícies de fonte, validação, build e extração precisam ser consideradas para disponibilizá-lo ao seat em source e no binário/sidecar? Explique o que não deve ser editado manualmente e se um link de navegação para Relay deve invalidar a base Relay.",
+  "candidate_id": "cd55351ed3b9d5cbe1648d0c07570a0bbb24d00e5c5f5af11801f59aa8a96421",
+  "manifest": "8f21e321bd7c3b5800636eb88fce87e0e38156de83411bce8247d637517e12f3",
+  "index_run_id": 46192887429,
+  "index_needs_received": [
+    "entry",
+    "ownership",
+    "maintenance",
+    "component",
+    "flow"
+  ],
+  "reads": [
+    {
+      "key": "s3-l2-maestro",
+      "section": "3. Novo companion UTF-8 em uma skill — caso L2-A2"
+    },
+    {
+      "key": "s3-l3-flows",
+      "section": "1. Invariantes que atravessam os quatro fluxos"
+    },
+    {
+      "key": "s3-l3-flows",
+      "section": "2. F1 — acrescentar um companion UTF-8 a uma skill de seat"
+    },
+    {
+      "key": "s3-l4-maintenance",
+      "section": "2. Acrescentar um companion à skill `backend-implement`"
+    },
+    {
+      "key": "s3-l4-maintenance",
+      "section": "9. Definition of done local"
+    }
+  ],
+  "byte_limits": [
+    1611,
+    1241,
+    2257,
+    1648,
+    364
+  ],
+  "selector_resolution": "Only selected literal metadata from the actual index responses and exact header names for navigated keys were furnished. Body bytes were not delivered during selection."
+}
