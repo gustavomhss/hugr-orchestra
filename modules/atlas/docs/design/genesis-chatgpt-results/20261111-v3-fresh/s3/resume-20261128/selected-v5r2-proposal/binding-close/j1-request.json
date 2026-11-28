@@ -110,5 +110,17 @@
     "source provenance and honest execution limits, QS-3, QS-6, CC-1, CC-2, CC-7, GO-A2, GO-A5, GO-A6, GO-I1, GO-I6, GO-I7, GO-I8: exact finite layered inventory, preserved original and adopted judgments, isolated guards and reuse.",
     "runtime-import-binding: exact hosted prepare, all 11 tuples, scope, transport, observed lock, archive and graph. V4 dispositions are advisory only. Earlier semantic reviews are paired layer decisions at their actual scope."
   ],
-  "delivery": "Structured transcription of the initial bounded candidate view and evidence supplement delivered via collaboration. Full CAS and lock were not delivered. Response hashes identify actual replies."
+  "delivery": "Structured transcription of the initial bounded candidate view and evidence supplement delivered via collaboration. Full CAS and lock were not delivered. Response hashes identify actual replies.",
+  "supplement_response": {
+    "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/binding-close/j1-supplement-response.json",
+    "sha256": "9386e877b6e6a113af2b9d57c2fc90f3401c4006999341f9706235b31b2e9d5c"
+  },
+  "final_request": {
+    "criterion_count": 32,
+    "prior_v4_pass_counts": [
+      32,
+      24
+    ],
+    "note": "Correct the preliminary counts in the delivered view. The list of criterion IDs and all 11 tuples are unchanged. Confirm all exact entries and criteria independently for this candidate."
+  }
 }
