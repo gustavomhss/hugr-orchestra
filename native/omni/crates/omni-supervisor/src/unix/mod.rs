@@ -267,10 +267,12 @@ impl Sup {
         }
         Ok(())
     }
-
     fn handle(&mut self, msg: Msg) -> Result<(), Closed> {
         let msg = match msg {
-            Msg::ControlStop { req, id, members } => return self.control_stop(req, id, members),
+            Msg::ControlStop { req, id, members } => {
+                self.control_stop(req, id, members);
+                return Ok(());
+            }
             msg => msg,
         };
         let (trees, out) = (&mut self.trees, &mut self.out);
@@ -295,7 +297,6 @@ impl Sup {
         }
         Ok(())
     }
-
     /// Queues pending messages and sends what fits.
     fn emit(&mut self) {
         self.queue_out();
@@ -305,7 +306,6 @@ impl Sup {
             self.channel_closed(closed, Instant::now());
         }
     }
-
     /// Moves pending messages to the channel queue without sending (so it cannot notice host death). A list
     /// too large for one frame becomes `Ack error`.
     fn queue_out(&mut self) {
