@@ -89,5 +89,23 @@ fn protected_quarantine() {
     assert_eq!(protected_linux::inspect(&root, &destination).unwrap(), Some(id));
     assert!(std::fs::symlink_metadata(&source).unwrap().file_type().is_symlink());
     assert_eq!(protected_linux::inspect(&root, &symlink_destination).unwrap(), None);
+    // Preflight must inspect the entire exact batch without changing any object.
+    let id = protected_linux::inspect(&root, &destination).unwrap().unwrap();
+    let second = format!("{root}/quarantine/q-{}", "c".repeat(64));
+    std::fs::create_dir(&second).unwrap();
+    std::fs::set_permissions(&second, std::fs::Permissions::from_mode(0o700)).unwrap();
+    std::fs::create_dir(format!("{second}/nested")).unwrap();
+    std::fs::write(format!("{second}/nested/file"), b"retained").unwrap();
+    symlink("/etc/passwd", format!("{second}/link")).unwrap();
+    let second_id = protected_linux::inspect(&root, &second).unwrap().unwrap();
+    assert!(protected_linux::preflight_empty(&root, &[(&destination, &id), (&second, &second_id)]));
+    assert!(!protected_linux::preflight_empty(&root, &[(&destination, &id), (&second, "0:0")]));
+    assert!(!protected_linux::preflight_empty(&root, &[(&destination, &id), (&destination, &id)]));
+    assert!(!protected_linux::preflight_empty(&root, &[(&destination, &id), (&source, &second_id)]));
+    assert!(!protected_linux::preflight_empty(&root, &[]));
+    assert_eq!(std::fs::read(format!("{second}/nested/file")).unwrap(), b"retained");
+    assert!(std::fs::symlink_metadata(format!("{second}/link")).unwrap().file_type().is_symlink());
+    assert_eq!(protected_linux::inspect(&root, &destination).unwrap(), Some(id));
+    assert_eq!(protected_linux::inspect(&root, &second).unwrap(), Some(second_id));
     std::fs::remove_dir_all(base).unwrap();
 }
