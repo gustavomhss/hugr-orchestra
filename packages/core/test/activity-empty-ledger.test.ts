@@ -59,7 +59,9 @@ test("preview refuses unknown, refused, and incomplete active items", async () =
   await Effect.runPromise(Effect.gen(function* () {
     const database = yield* Database.Service
     yield* Effect.promise(() => seed(database, ids.target, "Refused"))
-    expect(yield* ActivityEmptyLedger.make(database, { empty: async () => "Unknown" }).preview()).toBeUndefined()
+    const ledger = ActivityEmptyLedger.make(database, { empty: async () => "Unknown" })
+    expect(yield* ledger.preview()).toBeUndefined()
+    expect(yield* ledger.state()).toMatchObject({ rows: [{ targetID: ids.target, phase: "unknown" }], canEmpty: false })
   }).pipe(Effect.provide(Database.layerFromPath(path.join(second.path, "refused.sqlite"))), Effect.scoped))
 })
 
@@ -96,7 +98,9 @@ test("verified restores are removed from the active set", async () => {
       generation: "1", confirmed_at: 4, source: "/source", destination: "/quarantine/member",
       identity: "native-id", outcome: "Restored",
     }).run()
-    expect(yield* ActivityEmptyLedger.make(database, { empty: async () => "Unknown" }).preview()).toBeUndefined()
+    const ledger = ActivityEmptyLedger.make(database, { empty: async () => "Unknown" })
+    expect(yield* ledger.preview()).toBeUndefined()
+    expect(yield* ledger.state()).toEqual({ rows: [], canEmpty: false, partial: false })
   }).pipe(Effect.provide(Database.layerFromPath(path.join(directory.path, "activity.sqlite"))), Effect.scoped))
 })
 

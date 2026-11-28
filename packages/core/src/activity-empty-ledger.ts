@@ -2,7 +2,7 @@ export * as ActivityEmptyLedger from "./activity-empty-ledger"
 
 import { ActivityArm } from "@orchestra/schema/activity-arm"
 import { ActivityEmpty } from "@orchestra/schema/activity-empty"
-import { and, asc, eq, inArray, or, type SQLWrapper } from "drizzle-orm"
+import { and, asc, eq, inArray, notExists, notInArray, or, type SQLWrapper } from "drizzle-orm"
 import { Effect, Option } from "effect"
 import type { Database } from "./database/database"
 import { ActivityApplyTable } from "./activity-apply.sql"
@@ -135,11 +135,21 @@ export function make(database: Database.Interface, options: { readonly empty: Em
   }
 }
 
+function activeApplications(database: Pick<Database.Interface["db"], "select">) {
+  const restored = database.select({ id: ActivityRestoreTable.apply_id }).from(ActivityRestoreTable).where(and(
+    eq(ActivityRestoreTable.apply_id, ActivityApplyTable.preview_id), eq(ActivityRestoreTable.outcome, "Restored"),
+    eq(ActivityRestoreTable.source, ActivityApplyTable.source), eq(ActivityRestoreTable.destination, ActivityApplyTable.destination),
+    eq(ActivityRestoreTable.identity, ActivityApplyTable.identity), eq(ActivityRestoreTable.generation, ActivityApplyTable.generation),
+  ))
+  return database.select().from(ActivityApplyTable).where(and(
+    inArray(ActivityApplyTable.outcome, ["Out", "Unknown", "Refused"]),
+    notExists(restored), notInArray(ActivityApplyTable.preview_id, ActivityEmptyFence.emptied(database)),
+  )).orderBy(asc(ActivityApplyTable.target_id), asc(ActivityApplyTable.generation)).limit(maxMembers + 1).all()
+}
+
 function readVisibleRows(database: Pick<Database.Interface["db"], "select">) {
   return Effect.gen(function* () {
-    const applications = yield* database.select().from(ActivityApplyTable)
-      .where(inArray(ActivityApplyTable.outcome, ["Out", "Unknown", "Refused"]))
-      .orderBy(asc(ActivityApplyTable.target_id), asc(ActivityApplyTable.generation)).all().pipe(Effect.orDie)
+    const applications = yield* activeApplications(database)
     return yield* Effect.forEach(applications, (apply) => Effect.gen(function* () {
       const restored = yield* database.select().from(ActivityRestoreTable).where(and(
         eq(ActivityRestoreTable.apply_id, apply.preview_id), eq(ActivityRestoreTable.outcome, "Restored"),
@@ -170,9 +180,8 @@ function readVisibleRows(database: Pick<Database.Interface["db"], "select">) {
 
 function readMembers(database: Pick<Database.Interface["db"], "select">) {
   return Effect.gen(function* () {
-    const applications = yield* database.select().from(ActivityApplyTable)
-      .where(inArray(ActivityApplyTable.outcome, ["Out", "Unknown", "Refused"]))
-      .orderBy(asc(ActivityApplyTable.target_id), asc(ActivityApplyTable.generation)).all().pipe(Effect.orDie)
+    const applications = yield* activeApplications(database)
+    if (applications.length > maxMembers) return undefined
     const members = yield* Effect.forEach(applications, (apply) => Effect.gen(function* () {
       const restored = yield* database.select().from(ActivityRestoreTable).where(and(
         eq(ActivityRestoreTable.apply_id, apply.preview_id), eq(ActivityRestoreTable.outcome, "Restored"),
@@ -214,7 +223,6 @@ function readMembers(database: Pick<Database.Interface["db"], "select">) {
     }))
     if (members.some((member) => member === undefined)) return undefined
     const complete = members.filter((member): member is Member => member !== undefined && member !== null)
-    if (!complete.length || complete.length > maxMembers) return undefined
     if (new Set(complete.map((member) => member.target.targetID)).size !== complete.length ||
       new Set(complete.map((member) => member.identity)).size !== complete.length ||
       complete.some((member, index) => complete.slice(index + 1).some((other) => conflicts(member, other)))) return undefined
