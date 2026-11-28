@@ -28,6 +28,8 @@ export function ActivityTrees(props: { query: string }) {
     freeze: undefined as {
       scope: string
       recordID: string
+      owner: string
+      memberPID: number
       state?: ActivityFreeze.State
       result?: ActivityFreeze.Receipt["phase"]
     } | undefined,
@@ -93,7 +95,9 @@ export function ActivityTrees(props: { query: string }) {
 
   function memberControl(row: ActivityMonitor.Record) {
     const control = state.freeze
-    if (control?.scope !== stopScope() || control?.recordID !== row.recordID || !memberAvailable(row)) return
+    if (control?.scope !== stopScope() || control?.recordID !== row.recordID || control.owner !== row.owner ||
+      !memberAvailable(row) || row.members?.length !== 1 || row.members[0]?.pid !== control.memberPID ||
+      control.state?.treeID !== row.supervisorID) return
     return control
   }
 
@@ -101,15 +105,17 @@ export function ActivityTrees(props: { query: string }) {
     const scope = stopScope()
     const read = platform.readActivityFreeze
     const selected = state.snapshot?.records.find((row) => row.recordID === recordID)
-    if (!scope || !read || !selected || !memberAvailable(selected)) return
+    if (!scope || !read || !selected || !memberAvailable(selected) || selected.members?.length !== 1) return
     const client = sdk()
     const attempt = ++freezeRead
-    setState("freeze", { scope, recordID, state: undefined, result })
+    setState("freeze", { scope, recordID, owner: selected.owner, memberPID: selected.members![0]!.pid, state: undefined, result })
     const value = await read(scope, { recordID }).catch(() => undefined)
     if (attempt !== freezeRead || sdk() !== client || stopScope() !== scope || controller.signal.aborted) return
-    if (value?.recordID === recordID && value.treeID === selected.supervisorID) {
-      setState("freeze", { scope, recordID, state: value, result })
+    if (value?.recordID === recordID && value.treeID === selected.supervisorID && value.member.startsWith(`${selected.members![0]!.pid}:`)) {
+      setState("freeze", { scope, recordID, owner: selected.owner, memberPID: selected.members![0]!.pid, state: value, result })
+      return
     }
+    setState("freeze", undefined)
   }
 
   async function freeze(recordID: string, action: ActivityFreeze.Action) {
@@ -258,7 +264,8 @@ export function ActivityTrees(props: { query: string }) {
                             {language.t("orchestra.monitor.inspect")}
                           </button>
                           <Show when={platform.stopActivityTree && stopScope() && row.supervisorID && row.members?.length &&
-                            row.state === "alive" && !row.inspectionFailed}>
+                            row.state === "alive" && !row.inspectionFailed &&
+                            (platform.os !== "linux" || memberControl(row)?.state?.next === "suspend")}>
                             <button type="button" class="mx-btn" disabled={state.busy || state.stopping} onClick={() => void stop(row.recordID)}>
                               {language.t("orchestra.monitor.stopMembers")}
                             </button>
