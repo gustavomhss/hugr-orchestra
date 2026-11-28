@@ -62,7 +62,10 @@ impl Life {
     pub(super) async fn wait(&self) -> Result<Exit, Error> {
         let root = self.tree.exited().await?;
         let mut settled = self.memory_settled.subscribe();
-        if matches!(&*lock(&self.cause), Cause::Acted(Reason::MemoryExceeded, Some(_), false)) {
+        if matches!(
+            &*lock(&self.cause),
+            Cause::Acted(Reason::MemoryExceeded, Some(_), false)
+        ) {
             // Root exit can precede the supervisor's tree-gone receipt. Never wait indefinitely for telemetry.
             let wait = crate::client::runtime()?.spawn(async move {
                 let _ = tokio::time::timeout(Duration::from_secs(2), settled.wait_for(|done| *done)).await;
