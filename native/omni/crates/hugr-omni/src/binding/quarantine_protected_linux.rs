@@ -191,8 +191,9 @@ pub fn occupied(root_path: &str, path: &str) -> io::Result<bool> {
     let (root, dev) = root(root_path)?;
     let parent = parent(&root, dev, &components)?;
     let name = CString::new(components[2]).map_err(|_| error("invalid name"))?;
-    // SAFETY: parent is live, name is terminated, and the output buffer is writable.
+    // SAFETY: a stat buffer can be zero-initialized.
     let mut value: libc::stat = unsafe { std::mem::zeroed() };
+    // SAFETY: parent is live, name is terminated, and the output buffer is writable.
     if unsafe {
         libc::fstatat(
             parent.as_raw_fd(),
