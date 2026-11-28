@@ -320,9 +320,10 @@ export function make(now: () => number = Date.now, platform: NodeJS.Platform = p
       })
       const sameTree = () => entries.get(recordID) === entry && entry.child.deref() === child && !entry.rootSettled && child.treeId === treeID
       try {
-        // Only Windows currently exposes the Job's complete bounded member set. Unix
-        // controlMembers identifies the held root, not the full descendant tree.
-        if (platform !== "win32") return result(false, "unavailable")
+        // Windows enumerates the Job. Linux attests only the member of an isolated
+        // leaf, whose supervisor verifies a single process before returning its identity.
+        const isolated = platform === "linux" && treeID.startsWith("isolated:")
+        if (platform !== "win32" && !isolated) return result(false, "unavailable")
         const native = child as Child & {
           controlMembers?: () => Promise<readonly string[]>
           observeProcesses?: () => Promise<ActivityMonitor.Member[]>
@@ -335,6 +336,8 @@ export function make(now: () => number = Date.now, platform: NodeJS.Platform = p
           const match = CONTROL_MEMBER.exec(id)
           return match ? { id, pid: Number(match[1]) } : undefined
         })
+        if (isolated && (identities.length !== 1 || identities[0]?.pid !== child.pid))
+          return result(false, "invalid-observation")
         if (!before.length || identities.some((identity) => !identity) ||
           new Set(identities.flatMap((identity) => identity ? [identity.pid] : [])).size !== identities.length)
           return result(false, "invalid-observation")
