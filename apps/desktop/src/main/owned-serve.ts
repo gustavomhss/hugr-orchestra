@@ -395,7 +395,8 @@ export async function startOwnedServe(options: {
   }
 
   const openActivityStop = (): ActivityStopClient | undefined => {
-    if (process.platform !== "win32") return undefined
+    if (process.platform !== "win32" &&
+      !(process.platform === "linux" && Boolean(env.ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES?.trim()))) return undefined
     const child = state.child
     const activity = state.activity
     if (!child || !activity || state.stopping) return undefined
