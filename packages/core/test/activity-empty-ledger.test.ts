@@ -5,7 +5,6 @@ import { ActivityArmTable } from "../src/activity-arm.sql"
 import { ActivityApplyTable } from "../src/activity-apply.sql"
 import { ActivityActionLedgerTable } from "../src/activity-action-ledger.sql"
 import { ActivityEmptyLedger } from "../src/activity-empty-ledger"
-import { ActivityQuarantineCustodyTable } from "../src/activity-quarantine-custody.sql"
 import { ActivityRestoreTable } from "../src/activity-restore.sql"
 import { Database } from "../src/database/database"
 import { tmpdir } from "./fixture/tmpdir"
@@ -34,10 +33,6 @@ async function seed(database: Database.Interface, targetID = ids.target, applyOu
     yield* database.db.insert(ActivityApplyTable).values({
       preview_id: ids.apply, approval_id: ids.approval, target_id: targetID, generation: "1", confirmed_at: 3,
       source: "/source", destination: "/quarantine/member", identity: "native-id", outcome: applyOutcome,
-    }).run()
-    yield* database.db.insert(ActivityQuarantineCustodyTable).values({
-      target_id: targetID, generation: "1", identity: "native-id", label: "/source", owner: "owner",
-      original_path: "/source", quarantine_path: "/quarantine/member", phase: "ready", reservation_id: null,
     }).run()
   }))
 }
@@ -86,12 +81,10 @@ test("confirmation reserves the exact binding once and stale membership cannot r
 
 test("unknown conflict detection fences aliases by target, either path, or native identity", async () => {
   const { ActivityEmptyLedger } = await import("../src/activity-empty-ledger")
-  expect(ActivityEmptyLedger.conflicts({ targetID: "t", source: "/a", destination: "/b", identity: "i" },
-    { targetID: "other", source: "/x", destination: "/a", identity: "other" })).toBe(true)
-  expect(ActivityEmptyLedger.conflicts({ targetID: "t", source: "/a", destination: "/b", identity: "i" },
-    { targetID: "other", source: "/x", destination: "/y", identity: "i" })).toBe(true)
-  expect(ActivityEmptyLedger.conflicts({ targetID: "t", source: "/a", destination: "/b", identity: "i" },
-    { targetID: "other", source: "/x", destination: "/y", identity: "other" })).toBe(false)
+  const first = { target: { targetID: "t", generation: "1", label: "", owner: "", originalPath: "/a" }, source: "/a", destination: "/b", identity: "i" }
+  expect(ActivityEmptyLedger.conflicts(first, { ...first, target: { ...first.target, targetID: "other" }, source: "/x", destination: "/a", identity: "other" })).toBe(true)
+  expect(ActivityEmptyLedger.conflicts(first, { ...first, target: { ...first.target, targetID: "other" }, source: "/x", destination: "/y" })).toBe(true)
+  expect(ActivityEmptyLedger.conflicts(first, { ...first, target: { ...first.target, targetID: "other" }, source: "/x", destination: "/y", identity: "other" })).toBe(false)
 })
 
 test("verified restores are removed from the active set", async () => {
@@ -101,7 +94,7 @@ test("verified restores are removed from the active set", async () => {
     yield* Effect.promise(() => seed(database))
     yield* database.db.insert(ActivityRestoreTable).values({
       preview_id: ids.preview, apply_id: ids.apply, approval_id: ids.approval, target_id: ids.target,
-      generation: "1", confirmed_at: 4, source: "/quarantine/member", destination: "/source",
+      generation: "1", confirmed_at: 4, source: "/source", destination: "/quarantine/member",
       identity: "native-id", outcome: "Restored",
     }).run()
     expect(yield* ActivityEmptyLedger.make(database, { empty: async () => "Unknown" }).preview()).toBeUndefined()
