@@ -49,6 +49,7 @@ fn a_descendant_over_the_cap_kills_the_whole_tree() {
 }
 
 /// Legacy enforcement still stops an over-budget descendant, but Activity receipt excludes its escaped RSS.
+#[cfg(target_os = "linux")]
 #[test]
 fn an_escaped_descendant_can_trigger_memory_exceeded_without_a_member_receipt() {
     let mut cmd = fixture();
