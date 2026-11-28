@@ -2927,16 +2927,19 @@
       "layer": 1,
       "selection": "SELECTED_CANDIDATE",
       "selected_version": {
-        "owner": "01-sessions",
-        "commit": "9fd024a34e76d2e9328e1f793ef1f69fbf606e51",
-        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/01-sessions/producers/runtime-completion/bodies/runtime-models-economy-completion.md",
-        "sha256": "c1b2e02eca65e7de23d8302c92a5b3f1e0b3670efbbb8318e215e4f956521f20",
-        "byte_length": 35465,
-        "package_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/01-sessions/native-package.json",
-        "package_sha256": "7541d67c8a4c3183429b9600ec6ea947a8b7035bbc6d0e83f7bb2d910b7fc030"
+        "owner": "01-sessions / completion-v2 dossier",
+        "producer_id": "/root/produce_libraries",
+        "producer_version": "C02 v2",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/producers/completion-v2/body.md",
+        "sha256": "b508a88285219a8afac0066e5ef80eda06d8397c266dfb6e9294311d74fc659a",
+        "byte_length": 37774,
+        "source_revision": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "delta_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/producers/completion-v2/delta.json",
+        "source_manifest_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/producers/completion-v2/source-manifest.json",
+        "mechanical_verification_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/producers/completion-v2/mechanical-verification.json"
       },
-      "acceptance_state": "UNREVIEWED_EXACT_BODY",
-      "acceptance_scope": "No exact semantic acceptance claimed",
+      "acceptance_state": "NEW_BODY_AWAITING_TWO_JUDGES",
+      "acceptance_scope": "No exact semantic acceptance claimed; C02 v2 is selected for exact-body review only.",
       "acceptance_refs": [],
       "versions": [
         {
@@ -2954,6 +2957,43 @@
             }
           ],
           "acceptance_refs": []
+        },
+        {
+          "body_sha256": "c1b2e02eca65e7de23d8302c92a5b3f1e0b3670efbbb8318e215e4f956521f20",
+          "byte_length": 35465,
+          "origins": [
+            {
+              "owner": "01-sessions",
+              "commit": "9fd024a34e76d2e9328e1f793ef1f69fbf606e51",
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/01-sessions/producers/runtime-completion/bodies/runtime-models-economy-completion.md",
+              "sha256": "c1b2e02eca65e7de23d8302c92a5b3f1e0b3670efbbb8318e215e4f956521f20",
+              "byte_length": 35465,
+              "package_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/01-sessions/native-package.json",
+              "package_sha256": "7541d67c8a4c3183429b9600ec6ea947a8b7035bbc6d0e83f7bb2d910b7fc030"
+            }
+          ],
+          "acceptance_refs": [],
+          "status": "superseded-selection-provenance-retained"
+        },
+        {
+          "body_sha256": "b508a88285219a8afac0066e5ef80eda06d8397c266dfb6e9294311d74fc659a",
+          "byte_length": 37774,
+          "origins": [
+            {
+              "owner": "01-sessions / completion-v2 dossier",
+              "producer_id": "/root/produce_libraries",
+              "producer_version": "C02 v2",
+              "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/producers/completion-v2/body.md",
+              "sha256": "b508a88285219a8afac0066e5ef80eda06d8397c266dfb6e9294311d74fc659a",
+              "byte_length": 37774,
+              "source_revision": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+              "delta_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/producers/completion-v2/delta.json",
+              "source_manifest_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/producers/completion-v2/source-manifest.json",
+              "mechanical_verification_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/producers/completion-v2/mechanical-verification.json"
+            }
+          ],
+          "acceptance_refs": [],
+          "status": "selected-candidate-awaiting-independent-same-pair-review"
         }
       ],
       "build_dependencies": [],
@@ -2969,7 +3009,43 @@
         "No product execution/CI/provider/OS/WASM/upgrade/export/billing receipt in this production.",
         "Economy default Session adoption and automatic recovery not demonstrated; guard is explicit composition.",
         "PTY slow-WebSocket-reader memory risk remains; nominal UTF16 ring bound does not establish network backpressure."
-      ]
+      ],
+      "selection_reconciliation": {
+        "reason": "The mechanically verified C02 v2 delta corrects the selected v1 body under prior same-pair public findings; v1 provenance is retained above and no judgment is inherited.",
+        "prior_selected_sha256": "c1b2e02eca65e7de23d8302c92a5b3f1e0b3670efbbb8318e215e4f956521f20",
+        "selected_sha256": "b508a88285219a8afac0066e5ef80eda06d8397c266dfb6e9294311d74fc659a",
+        "mechanical_verification": "PASS",
+        "semantic_status": "PENDING_INDEPENDENT_SAME_PAIR",
+        "runtime_status": "NOT_RUN",
+        "predecessor_checks": {
+          "s1.core.runtime": {
+            "sha256": "01fddc30b43eca26c191999b44e5cebb030aa7d770743827aa4fd0f5794c5108",
+            "status": "TWO_JUDGE_PASS_SEMANTIC_L1"
+          },
+          "s1.core.models": {
+            "sha256": "5a789d39a00798ca0f99384f38315b58a1bbe7dbe0e0d3f9366104a1d0b98091",
+            "status": "TWO_JUDGE_PASS_SEMANTIC_L1"
+          },
+          "s1.core.economy": {
+            "sha256": "74a59d062ae560dc633abd7561b1a763a7a9982db587d5c0076b8fc8f4a9b6bf",
+            "status": "TWO_JUDGE_PASS_SEMANTIC_L1"
+          }
+        },
+        "frozen_oracle": {
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/oracles/l1.json",
+          "sha256": "01689e1afd57acd85eb0fbdb967e8853821e38a5a21c52994882eeb68d07d42f"
+        },
+        "prior_review_findings": [
+          {
+            "judge": "J1",
+            "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/judgments/c01-public-content-findings-j1.md"
+          },
+          {
+            "judge": "J2",
+            "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/judgments/c01-public-content-findings-j2.md"
+          }
+        ]
+      }
     },
     {
       "key": "s1.subslice01.session-state-completion",
