@@ -361,7 +361,7 @@ async function waitFor<A>(read: () => Promise<A | undefined> | A | undefined, na
 process.stdout.write(`electron fixture argv: ${JSON.stringify(process.argv)}\n`)
 if (process.argv.includes("activity-freeze-sidecar-e2e-child"))
   void child().catch(async (error) => {
-    console.error(error)
+    process.stderr.write(`Electron fixture error: ${error instanceof Error ? error.stack : String(error)}\n`)
     const { app } = await import("electron")
     app.exit(1)
   })
