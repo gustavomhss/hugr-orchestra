@@ -8,6 +8,7 @@ import { RUNTIMES } from "../../src/backend-toolkit/manifest"
 import { BackendToolkitTarget } from "../../src/backend-toolkit/target"
 import { LayerNode } from "../../src/effect/layer-node"
 import { AppProcess } from "../../src/process"
+import { ResearchProcess } from "../../src/research-toolkit/process"
 import { ReviewAnalyze } from "../../src/review-toolkit/analyze"
 import type { ReviewItem } from "../../src/review-toolkit/item"
 import { ReviewPackAstGrep } from "../../src/review-toolkit/packs/ast-grep"
@@ -158,8 +159,8 @@ live("a signed host result grades only its reviewed tree and missing gates fail 
   Effect.gen(function* () {
     expectSpawn(import.meta.path)
     const made = yield* fixture
-    const head = (yield* Effect.promise(() => git(made.root, "rev-parse", "HEAD"))).trim()
-    const tree = (yield* Effect.promise(() => git(made.root, "rev-parse", "HEAD^{tree}"))).trim()
+    const head = (yield* ResearchProcess.git(made.root, ["rev-parse", "HEAD"])).toString("utf8").trim()
+    const tree = (yield* ResearchProcess.git(made.root, ["rev-parse", "HEAD^{tree}"])).toString("utf8").trim()
     const repository = "owner/repo"
     const row = {
       id: "repo:bun run lint", invocation: "bun run lint", workflow: "repo-lint.yml",

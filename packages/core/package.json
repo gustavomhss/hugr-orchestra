@@ -370,6 +370,7 @@
     "./review-toolkit/rustsec-refresh": "./src/review-toolkit/rustsec-refresh.ts",
     "./review-toolkit/probe": "./src/review-toolkit/probe.ts",
     "./review-toolkit/release-evidence": "./src/review-toolkit/release-evidence.ts",
+    "./review-toolkit/repo-ci": "./src/review-toolkit/repo-ci.ts",
     "./review-toolkit/sarif": "./src/review-toolkit/sarif.ts",
     "./review-toolkit/scratch-copy": "./src/review-toolkit/scratch-copy.ts",
     "./review/code-binary": "./src/review/code-binary.ts",
