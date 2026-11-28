@@ -1,6 +1,7 @@
 import { expect, mock, test } from "bun:test"
 import { Orchestra } from "@orchestra/client"
 import type { ActivityFreeze } from "@orchestra/schema/activity-freeze"
+import type { ActivityStop } from "@orchestra/schema/activity-stop"
 import type { ActivityMonitor } from "@orchestra/schema/activity-monitor"
 import type { Platform } from "@/context/platform"
 import type { ServerConnection } from "@/context/server"
@@ -343,6 +344,56 @@ test("the selected Linux member offers suspend and resume after the manual read"
     button(selected!, "Resume member…")!.click()
     await until("resume receipt", () => text(selected!).includes("Orchestra suspension removed."))
     expect(actions).toEqual([{ recordID, action: "suspend" }, { recordID, action: "resume" }])
+  } finally {
+    app.dispose()
+  }
+})
+
+test("Linux Stop appears only after a live unsuspended single-member read", async () => {
+  const reads: string[] = []
+  const stops: ActivityStop.Request[] = []
+  const member = "123:456"
+  let next: ActivityFreeze.State["next"] = "suspend"
+  const app = mount("en", {
+    platform: "desktop", os: "linux", openExternal() {}, restart: async () => {}, notify: async () => {},
+    readActivityFreeze: async (_url, input) => {
+      reads.push(input.recordID)
+      return { recordID: input.recordID, treeID: "supervisor-1", member, next }
+    },
+    stopActivityTree: async (_url, request) => {
+      stops.push(request)
+      return {
+        previewID: crypto.randomUUID(), target: { targetID: request.recordID, generation: "7" },
+        treeID: "supervisor-1", outcomes: [{ member, state: "exited" }],
+      }
+    },
+  })
+  const button = (scope: ParentNode, name: string) => [...scope.querySelectorAll("button")].find((item) => text(item) === name)
+  try {
+    ;(await app.call(0, "/api/activity")).respond(base)
+    await until("tree rows", () => app.host.querySelectorAll("details").length === 2)
+    const [selected] = app.host.querySelectorAll<HTMLDetailsElement>("tbody details")
+    selected!.querySelector("summary")!.click()
+    expect(button(selected!, "Stop members")).toBeUndefined()
+    button(selected!, "Read members")!.click()
+    ;(await app.call(1, `/api/activity/${encodeURIComponent(recordID)}/inspection`)).respond(inspected)
+    await until("live member read", () => reads.length === 1)
+    await until("Stop is available after native control read", () => !!button(selected!, "Stop members"))
+    expect(stops).toEqual([])
+
+    next = "resume"
+    button(selected!, "Read members")!.click()
+    ;(await app.call(2, `/api/activity/${encodeURIComponent(recordID)}/inspection`)).respond(inspected)
+    await until("suspended member read", () => reads.length === 2)
+    expect(button(selected!, "Stop members")).toBeUndefined()
+
+    next = "suspend"
+    button(selected!, "Read members")!.click()
+    ;(await app.call(3, `/api/activity/${encodeURIComponent(recordID)}/inspection`)).respond(inspected)
+    await until("unsuspended control restored", () => !!button(selected!, "Stop members"))
+    button(selected!, "Stop members")!.click()
+    await until("confirmed stop request", () => stops.length === 1)
+    expect(stops).toEqual([{ recordID }])
   } finally {
     app.dispose()
   }
