@@ -24,8 +24,8 @@ const landed = (targetID: string, generation: string) => ({
   target: { targetID, generation },
   objectIdentity: `object:${targetID}`,
   directory: targetID,
-  commitSHAs: ["a".repeat(40)],
-  phrase: ActivityAttestation.landedPhrase(["a".repeat(40)], targetID),
+  commitSHAs: [ActivityAttestation.CommitSHA.make("a".repeat(40))],
+  phrase: ActivityAttestation.landedPhrase([ActivityAttestation.CommitSHA.make("a".repeat(40))], targetID),
 })
 
 const regenerable = (targetID: string, generation: string) => ({
@@ -128,8 +128,8 @@ test("refuses stale bindings, wrong phrases, empty or duplicate commits, files, 
     expect(yield* attestations.record(landed("object-a", "99"), authorization)).toBeUndefined()
     expect(yield* attestations.record({ ...landed("object-a", target.generation), phrase: "anything" } as unknown as ActivityAttestation.Request, authorization)).toBeUndefined()
     expect(yield* attestations.record({ ...landed("object-a", target.generation), directory: "packages/other" }, authorization)).toBeUndefined()
-    expect(yield* attestations.record({ ...landed("object-a", target.generation), commitSHAs: [] }, authorization)).toBeUndefined()
-    expect(yield* attestations.record({ ...landed("object-a", target.generation), commitSHAs: ["a".repeat(40), "a".repeat(40)] }, authorization)).toBeUndefined()
+    expect(yield* attestations.record({ ...landed("object-a", target.generation), commitSHAs: [] } as unknown as ActivityAttestation.Request, authorization)).toBeUndefined()
+    expect(yield* attestations.record({ ...landed("object-a", target.generation), commitSHAs: ["a".repeat(40), "a".repeat(40)] } as unknown as ActivityAttestation.Request, authorization)).toBeUndefined()
     expect(yield* attestations.record({ ...regenerable("object-a", target.generation), directory: "packages/cache/file.txt" }, authorization)).toBeUndefined()
     expect(yield* attestations.record({ ...cost("object-a", target.generation), phrase: regenerable("object-a", target.generation).phrase } as ActivityAttestation.Request, authorization)).toBeUndefined()
     expect(yield* attestations.record(cost("object-a", target.generation), { signed: "bad-signature" })).toBeUndefined()
@@ -211,5 +211,5 @@ test("landed commit attestation accepts a witnessed unique copy only with its ex
     copyProof: { identity: "copy:unique", objectIdentity: "object:object-unique", directory: "object-unique", multiplicity: "unique" },
   }))
   expect(receipt?.kind).toBe("landed-commits")
-  expect(receipt?.phrase).toBe(ActivityAttestation.landedPhrase(["a".repeat(40)], "object-unique"))
+  expect(receipt?.phrase).toBe(ActivityAttestation.landedPhrase([ActivityAttestation.CommitSHA.make("a".repeat(40))], "object-unique"))
 })

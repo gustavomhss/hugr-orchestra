@@ -10,8 +10,8 @@ const request = (targetID = "session:one", generation = "4"): ActivityAttestatio
   target: { targetID, generation },
   objectIdentity: "git-object:abc",
   directory: "packages/demo",
-  commitSHAs: ["a".repeat(40)],
-  phrase: ActivityAttestation.landedPhrase(["a".repeat(40)], "packages/demo"),
+  commitSHAs: [ActivityAttestation.CommitSHA.make("a".repeat(40))],
+  phrase: ActivityAttestation.landedPhrase([ActivityAttestation.CommitSHA.make("a".repeat(40))], "packages/demo"),
 })
 
 const evidence = (): { target: ActivityActionLedger.Target; proof: ActivityAttestationLedger.LiveProof } => ({
