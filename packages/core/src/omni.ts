@@ -80,9 +80,12 @@ export async function quarantine(): Promise<Quarantine | undefined> {
 
 export type ProtectedQuarantine = {
   quarantineProtectedInspect: (root: string, file: string) => Promise<string | null>
+  quarantineProtectedOccupied?: (root: string, file: string) => Promise<boolean>
   quarantineProtectedRename: (root: string, source: string, destination: string, identity: string) =>
     Promise<"accepted" | "refused" | "unknown">
   quarantineProtectedRestore?: (root: string, quarantine: string, original: string, identity: string) =>
+    Promise<"accepted" | "refused" | "unknown">
+  quarantineProtectedDisposeBatch?: (root: string, items: readonly { path: string; identity: string }[]) =>
     Promise<"accepted" | "refused" | "unknown">
 }
 
@@ -92,16 +95,29 @@ export async function quarantineLinuxProtected(root: string): Promise<ProtectedQ
   const candidate = await load() as Binding & Partial<ProtectedQuarantine & {
     quarantineProtectedAvailable: (root: string) => Promise<boolean>
     quarantineProtectedRestoreAvailable: () => boolean
+    quarantineProtectedDisposeBatchAvailable: () => boolean
   }>
   if (typeof candidate.quarantineProtectedAvailable !== "function" ||
     typeof candidate.quarantineProtectedInspect !== "function" || typeof candidate.quarantineProtectedRename !== "function" ||
     !(await candidate.quarantineProtectedAvailable(root))) return undefined
   return {
     quarantineProtectedInspect: candidate.quarantineProtectedInspect,
+    ...(typeof candidate.quarantineProtectedOccupied === "function" ? { quarantineProtectedOccupied: candidate.quarantineProtectedOccupied } : {}),
     quarantineProtectedRename: candidate.quarantineProtectedRename,
     ...(typeof candidate.quarantineProtectedRestore === "function" &&
       typeof candidate.quarantineProtectedRestoreAvailable === "function" && candidate.quarantineProtectedRestoreAvailable()
       ? { quarantineProtectedRestore: candidate.quarantineProtectedRestore } : {}),
+    ...(typeof candidate.quarantineProtectedDisposeBatch === "function" &&
+      typeof candidate.quarantineProtectedDisposeBatchAvailable === "function" && candidate.quarantineProtectedDisposeBatchAvailable()
+      ? { quarantineProtectedDisposeBatch: async (selectedRoot: string, items: readonly { path: string; identity: string }[]) => {
+        if (selectedRoot !== root || items.length === 0 || items.length > 16) return "refused" as const
+        const captured = items.map((item) => ({ path: item.path, identity: item.identity }))
+        if (new Set(captured.map((item) => item.path)).size !== captured.length ||
+          new Set(captured.map((item) => item.identity)).size !== captured.length || captured.some((item) =>
+            path.dirname(item.path) !== path.join(root, "quarantine") || path.resolve(item.path) !== item.path ||
+            !/^q-[a-f0-9]{64}$/.test(path.basename(item.path)) || !/^\d+:[1-9]\d*$/.test(item.identity))) return "refused" as const
+        return candidate.quarantineProtectedDisposeBatch!(root, captured)
+      } } : {}),
   }
 }
 

@@ -3,6 +3,11 @@ export * as ActivityMonitor from "./activity-monitor"
 import { Schema } from "effect"
 import { NonNegativeInt, PositiveInt, optional } from "./schema"
 
+const SafeNonNegativeInt = Schema.Number.check(
+  Schema.isInt(),
+  Schema.isBetween({ minimum: 0, maximum: Number.MAX_SAFE_INTEGER }),
+)
+
 export const Member = Schema.Struct({
   pid: PositiveInt,
   parentPid: Schema.NullOr(PositiveInt),
@@ -17,6 +22,14 @@ export const Footprint = Schema.Struct({
   hypothesis: Schema.Literals(["insufficient", "compatible-with-logical-leak"]),
 }).annotate({ identifier: "ActivityMonitor.Footprint" })
 export type Footprint = typeof Footprint.Type
+
+export const MemoryLimit = Schema.Struct({
+  treeId: Schema.NonEmptyString,
+  rssBytes: SafeNonNegativeInt,
+  limitBytes: SafeNonNegativeInt,
+  sampledAt: SafeNonNegativeInt,
+}).annotate({ identifier: "ActivityMonitor.MemoryLimit" })
+export type MemoryLimit = typeof MemoryLimit.Type
 
 export const Record = Schema.Struct({
   // A monitor record is not a supervisor address and never authorizes an action.
@@ -36,6 +49,7 @@ export const Record = Schema.Struct({
   sampledAt: optional(NonNegativeInt),
   members: optional(Schema.Array(Member)),
   footprint: optional(Footprint),
+  memoryLimit: optional(MemoryLimit),
 }).annotate({ identifier: "ActivityMonitor.Record" })
 export interface Record extends Schema.Schema.Type<typeof Record> {}
 

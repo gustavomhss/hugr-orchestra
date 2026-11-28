@@ -184,8 +184,8 @@ const createPlatform = (windowState: DesktopWindowState): Platform => {
     readActivityRestore: os === "linux" ? (serverURL, request) => window.api.readActivityRestore(serverURL, request) : undefined,
     restoreActivityQuarantine: os === "linux" ? (serverURL, request) => window.api.restoreActivityQuarantine(serverURL, request) : undefined,
     stopActivityTree: os === "windows" ? (serverURL, request) => window.api.stopActivityTree(serverURL, request) : undefined,
-    readActivityQuarantine: os === "windows" ? (serverURL) => window.api.readActivityQuarantine(serverURL) : undefined,
-    emptyActivityQuarantine: os === "windows" ? (serverURL) => window.api.emptyActivityQuarantine(serverURL) : undefined,
+    readActivityQuarantine: os === "windows" || os === "linux" ? (serverURL) => window.api.readActivityQuarantine(serverURL) : undefined,
+    emptyActivityQuarantine: os === "windows" || os === "linux" ? (serverURL) => window.api.emptyActivityQuarantine(serverURL) : undefined,
     readActivityFreeze: os === "linux" ? (serverURL, request) => window.api.readActivityFreeze(serverURL, request) : undefined,
     freezeActivityMember: os === "linux" ? (serverURL, request) => window.api.freezeActivityMember(serverURL, request) : undefined,
 

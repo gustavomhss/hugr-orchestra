@@ -34,6 +34,12 @@ fn a_descendant_over_the_cap_kills_the_whole_tree() {
     let child = cmd.spawn().expect("spawn");
     let exit = block(child.wait()).expect("wait");
     assert_eq!(exit.reason, Reason::MemoryExceeded, "{exit:?}");
+    let reading = exit.memory_limit.expect("the winning memory stop retains its sample");
+    assert_eq!(reading.tree_id, child.tree_id());
+    assert_eq!(reading.limit_bytes, 64 * MIB);
+    assert!(reading.rss_bytes > reading.limit_bytes);
+    assert!(reading.sampled_at > 0);
+    assert_eq!(block(child.wait()).expect("repeat wait").memory_limit, Some(reading));
     // `wait()` resolves at the root's exit; the stop that confirms the rest of the tree gone may still be finishing.
     let deadline = std::time::Instant::now() + LIMIT;
     while !block(child.processes()).expect("processes").is_empty() {
@@ -57,5 +63,17 @@ fn a_tree_under_the_cap_exits_normally() {
         "it did not live through the samples"
     );
     assert_eq!(out.exit.reason, Reason::Exit, "{out:?}");
+    assert!(out.exit.memory_limit.is_none());
     assert!(out.exit.success());
+}
+
+/// An explicit stop before a sample wins must not be reported as a memory-limit event.
+#[test]
+fn another_stop_does_not_report_a_memory_sample() {
+    let mut cmd = fixture();
+    cmd.args(["alloc=8", "hang"]).max_rss_bytes(1024 * MIB);
+    let child = cmd.spawn().expect("spawn");
+    let exit = block(child.stop(Some(Duration::ZERO))).expect("stop");
+    assert_eq!(exit.reason, Reason::Killed);
+    assert!(exit.memory_limit.is_none());
 }

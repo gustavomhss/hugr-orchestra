@@ -6,6 +6,8 @@ mod command;
 
 pub use crate::io::{Lines, Output};
 pub use crate::process::{Child, PipeChild, PtyChild};
-pub use crate::types::{Chunk, Data, DroppedBytes, Exit, Line, ProcessInfo, PtySize, Reason, RunOutput, Stdin, Stream};
+pub use crate::types::{
+    Chunk, Data, DroppedBytes, Exit, Line, MemoryLimit, ProcessInfo, PtySize, Reason, RunOutput, Stdin, Stream,
+};
 pub use command::Command;
 pub use tokio_util::sync::CancellationToken;
