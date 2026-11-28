@@ -127,6 +127,7 @@ async function child() {
     <script>
       window.fixtureRead = (recordID) => window.api.readActivityFreeze(window.fixtureServer, { recordID });
       window.fixtureFreeze = (recordID, action) => window.api.freezeActivityMember(window.fixtureServer, { recordID, action });
+      window.fixtureStop = (recordID) => window.api.stopActivityTree(window.fixtureServer, { recordID });
       window.fixtureServer = "";
     </script>`))
   await new Promise<void>((resolvePage, rejectPage) => {
@@ -156,6 +157,11 @@ async function child() {
       button,
     }))
     return window!.webContents.executeJavaScript(`window.fixtureFreeze(${JSON.stringify(recordID)}, ${JSON.stringify(action)})`)
+  }
+  const invokeStop = async (recordID: string, button: "default" | "confirm") => {
+    dialogStep++
+    await writeFile(join(root, "dialog-request.json"), JSON.stringify({ step: dialogStep, title: "Stop activity members", button }))
+    return window!.webContents.executeJavaScript(`window.fixtureStop(${JSON.stringify(recordID)})`)
   }
   try {
     await owned.health.wait
@@ -245,12 +251,33 @@ async function child() {
     const selectedAfter = await control(report.controlPort, "selected", "after-resume\n")
     assert.equal(selectedAfter.result, "after-resume\n", "selected process must make progress after same-mark resume")
 
+    const cancelledStop = await invokeStop(report.selected.recordID, "default")
+    assert.equal(cancelledStop, undefined, "native Stop cancellation must leave the owned tree running")
+    assert.equal((await control(report.controlPort, "selected", "after-stop-cancel\n")).result, "after-stop-cancel\n")
+    assert.equal((await control(report.controlPort, "sibling", "sibling-after-stop-cancel\n")).result, "sibling-after-stop-cancel\n")
+    const stopped = await invokeStop(report.selected.recordID, "confirm")
+    assert.equal(stopped?.target.targetID, report.selected.recordID)
+    assert.ok(stopped?.previewID)
+    assert.ok(stopped?.treeID)
+    assert.equal(stopped?.outcomes.length, 1)
+    assert.equal(stopped?.outcomes[0]?.member, report.selected.member)
+    assert.equal(stopped?.outcomes[0]?.state, "exited")
+    assert.equal((await control(report.controlPort, "sibling", "sibling-after-stop\n")).result, "sibling-after-stop\n",
+      "affirmative Stop must leave the unselected sibling responsive")
+    await waitFor(async () => {
+      try { return ["Z", "X"].includes((await readMemberIdentity(report.selected.pid)).state) ? true : undefined }
+      catch { return true }
+    }, "selected owned child exit")
+
     const result = {
       status: "pass",
       selected: { member: report.selected, identity: selectedIdentity, suspended: suspended.phase, resumed: resumed.phase },
       sibling: { member: report.sibling, identity: siblingIdentity, responsiveWhileSelectedStopped: true },
       sameMark: suspended.markID === resumed.markID,
       defaultCancelNoop: true,
+      stopReceipt: stopped,
+      selectedExitedAfterConfirmation: true,
+      siblingResponsiveAfterStop: true,
       signedPrivateChannel: true,
       durableJournal: true,
       desktopUID: process.getuid?.(),
