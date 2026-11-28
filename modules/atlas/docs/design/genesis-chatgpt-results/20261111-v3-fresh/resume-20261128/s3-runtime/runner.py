@@ -163,6 +163,8 @@ def load_plan(args):
                 "M3 requires a retained private M1 successor")
         read_ref(args.repository, rebuild["driver"])
         read_ref(args.repository, rebuild["decisions"])
+        require(digest(read_ref(args.repository, rebuild["expanded_members"])) == oracle["fixture"]["expanded_members_sha256"],
+                "Private F1 file expansion differs from the frozen oracle")
     return plan, package
 
 
@@ -473,6 +475,8 @@ def run(args, plan, package):
             put(oracle, read_ref(args.repository, rebuild["oracle"]))
             decisions = args.output / "maintenance-rebuilt.decisions.json"
             put(decisions, read_ref(args.repository, rebuild["decisions"]))
+            expanded_members = args.output / "maintenance-rebuilt.expanded-members.json"
+            put(expanded_members, read_ref(args.repository, rebuild["expanded_members"]))
             successor = args.output / "M1-private-successor.json"
             if "successor" in rebuild:
                 put(successor, read_ref(args.repository, rebuild["successor"]))
@@ -483,7 +487,7 @@ def run(args, plan, package):
                 if case == "M3" and not successor.is_file():
                     results.append({"case": case, "status": "HOLD", "reason": "M1 produced no restart envelope"})
                     continue
-                argv = [shutil.which("bun"), str(driver), case, str(root), str(oracle), str(prepared_path), str(decisions), str(successor)]
+                argv = [shutil.which("bun"), str(driver), case, str(root), str(oracle), str(prepared_path), str(decisions), str(successor), str(expanded_members)]
                 started_at = utc()
                 result = command(argv, driver.parent.parent, env)
                 stdout = args.output / (case + ".stdout.json")

@@ -17,14 +17,20 @@ import { runGitStrict } from "../packages/adapter-io/src/run-git.js"
 import { createDiskStore } from "../packages/adapter-io/src/store.js"
 import type { NativeCandidate } from "../packages/adapter-io/src/genesis-native.js"
 
-const [, , which, root, oraclePath, preparedPath, approvalPath, successorPath] = process.argv
-ok(root && oraclePath && preparedPath && approvalPath && successorPath && ["M0", "M1", "M2", "M3"].includes(which ?? ""))
+const [, , which, root, oraclePath, preparedPath, approvalPath, successorPath, expandedPath] = process.argv
+ok(root && oraclePath && preparedPath && approvalPath && successorPath && expandedPath && ["M0", "M1", "M2", "M3"].includes(which ?? ""))
 const output = (value: object) => console.log(JSON.stringify({ case: which, status: "PASS", ...value }))
 const sha = (bytes: Uint8Array) => new Bun.CryptoHasher("sha256").update(bytes).digest("hex")
 const oracleBytes = await Bun.file(oraclePath).bytes()
 const oracle = JSON.parse(new TextDecoder().decode(oracleBytes))
 const approved = await Bun.file(approvalPath).json()
 const prepared = await Bun.file(preparedPath).json() as { candidate_id: string; candidate: NativeCandidate }
+const expandedBytes = await Bun.file(expandedPath).bytes()
+equal(sha(expandedBytes), oracle.fixture.expanded_members_sha256)
+const expanded = JSON.parse(new TextDecoder().decode(expandedBytes)) as {
+  entries: { key: string; result: string; original_inputs_id: string; complete_inputs_id: string; additions: { key: string; version: string }[] }[]
+}
+deepStrictEqual(expanded.entries.map((entry) => entry.key), oracle.fixture.changed_receipts)
 const baseline = oracle.baseline
 const { scope } = baseline
 equal(oracle.kind, "NEW_CASES")
@@ -89,6 +95,56 @@ equal(baseEntry.result, frozenM1.result)
 const beforeMembership = observe(membership)
 ok(beforeMembership.kind === "present")
 
+function issueReviews(entry: { key: string; inputs: ReturnType<typeof asHash>; result: ReturnType<typeof asHash> }) {
+  deepStrictEqual(approved.map((decision: { reviewer: string }) => decision.reviewer), ["/root/s3_close_j1", "/root/s3_close_j2"])
+  return approved.map((decision: { [key: string]: unknown }) => {
+    equal(decision.verdict, "CONDITIONAL_PASS")
+    equal(decision.purpose, "s3-private-f1-complete-members")
+    equal(decision.oracle_sha256, sha(oracleBytes))
+    equal(decision.expanded_members_sha256, sha(expandedBytes))
+    equal(decision.contract, contract)
+    equal(decision.scope, scope)
+    equal(decision.all_four_exact_entries, true)
+    equal(decision.all_frozen_contract_criteria_apply, true)
+    const evidence = nativePut(store, { kind: "ownership-body", version: 1, bytes: Array.from(new TextEncoder().encode(JSON.stringify(decision))) })
+    return nativePut(store, { kind: "ownership-review", version: 1, reviewer: String(decision.reviewer), contract,
+      inputs: entry.inputs, result: entry.result, criteria: verdicts.criteria, verdict: "pass",
+      provenance: `Verified exact private F1 input binding for ${entry.key}. Oracle ${sha(oracleBytes)}. Decision CAS ${evidence}.` })
+  })
+}
+
+const privateEntries = originalManifest.entries.map((publishedEntry, i) => {
+  const row = before[i]!
+  const expansion = expanded.entries.find((entry) => entry.key === row.key)
+  if (!expansion) return publishedEntry
+  const artifact = store.get(publishedEntry.artifact)
+  const receipt = store.get(row.receipt)
+  ok(isOwnershipArtifact(artifact) && isOwnershipReceipt(receipt))
+  const preparedEntry = prepared.candidate.entries[i]!
+  equal(artifact.result, expansion.result)
+  equal(preparedEntry.inputs_id, expansion.original_inputs_id)
+  deepStrictEqual(receipt.inputs, preparedEntry.inputs)
+  deepStrictEqual(receipt.dependencies, preparedEntry.dependencies)
+  equal(receipt.contract, contract)
+  const bound = new Set(receipt.inputs.map((input) => input.key))
+  const additions = new Set(receipt.inputs.filter((input) => input.key.startsWith("members:"))
+    .flatMap((input) => listMembers(input.key.slice("members:".length)).map((path) => "file:" + path))
+    .filter((key) => !bound.has(key)))
+  deepStrictEqual([...additions].sort(), expansion.additions.map((item) => item.key))
+  for (const item of expansion.additions) deepStrictEqual(observe(item.key), { kind: "present", version: item.version })
+  const inputs = [...receipt.inputs, ...expansion.additions].sort((a, b) => a.key < b.key ? -1 : a.key > b.key ? 1 : 0)
+  const inputsId = id({ inputs, dependencies: receipt.dependencies })
+  equal(inputsId, expansion.complete_inputs_id)
+  const reviews = issueReviews({ key: row.key, inputs: inputsId, result: artifact.result })
+  const privateReceipt = nativePut(store, { ...receipt, inputs, reviews })
+  return { key: publishedEntry.key, artifact: nativePut(store, { ...artifact, receipt: privateReceipt }) }
+})
+const f1Manifest = nativePut(store, { ...originalManifest, entries: privateEntries })
+ok(f1Manifest !== manifest)
+const privateBefore = details(f1Manifest)
+deepStrictEqual(privateBefore.map((row) => row.result), before.map((row) => row.result))
+deepStrictEqual(privateBefore.filter((row, i) => row.artifact !== before[i]?.artifact).map((row) => row.key), oracle.fixture.changed_receipts)
+
 const recipeCalls: string[] = []
 const evaluationInputs: string[] = []
 const registry = new Map<string, OwnershipRecipe>()
@@ -104,13 +160,15 @@ for (const [i, entry] of prepared.candidate.entries.entries()) {
   equal(receipt.contract, contract)
   equal(row.result, entry.artifact.result)
   const recipeRefPath = transport.artifacts.find((artifact) => artifact.key === entry.key)?.recipe_ref.payload_path
-  const recipeInput = receipt.inputs.find((input) => input.key === "file:" + recipeRefPath)
+  const privateReceipt = store.get(privateBefore[i]!.receipt)
+  ok(isOwnershipReceipt(privateReceipt))
+  const recipeInput = privateReceipt.inputs.find((input) => input.key === "file:" + recipeRefPath)
   ok(recipeInput, entry.key)
   registry.set(entry.key, {
     key: entry.key,
     recipeInputKey: recipeInput.key,
     recipeVersion: recipeInput.version,
-    declaredInputs: receipt.inputs.map((input) => input.key),
+    declaredInputs: privateReceipt.inputs.map((input) => input.key),
     required: receipt.dependencies.map((dependency) => dependency.key),
     run: (input) => {
       equal(which, "M1")
@@ -136,7 +194,7 @@ const capture: OwnershipRebuildRequest["readCapturedBytes"] = (key) => {
 
 function rebuild() {
   return rebuildOwnershipUpdate({
-    store, manifest, scope, contract, observe, readCapturedBytes: capture, recipes: registry, listMembers,
+    store, manifest: f1Manifest, scope, contract, observe, readCapturedBytes: capture, recipes: registry, listMembers,
     evaluate: (input) => {
       equal(which, "M1")
       const inputs = id({ inputs: input.inputs, dependencies: input.dependencies })
@@ -145,22 +203,7 @@ function rebuild() {
       equal(input.result, frozenM1.result)
       equal(inputs, frozenM1.target_inputs_id)
       evaluationInputs.push(inputs)
-      deepStrictEqual(approved.map((decision: { reviewer: string }) => decision.reviewer), ["/root/s3_close_j1", "/root/s3_close_j2"])
-      const reviews = approved.map((decision: { [key: string]: unknown }) => {
-        equal(decision.verdict, "CONDITIONAL_PASS")
-        equal(decision.purpose, "s3-private-m1-exact-rebind")
-        equal(decision.oracle_sha256, sha(oracleBytes))
-        equal(decision.contract, contract)
-        equal(decision.key, mutatedKey)
-        equal(decision.inputs, inputs)
-        equal(decision.result, input.result)
-        equal(decision.scope, scope)
-        equal(decision.all_frozen_contract_criteria_apply, true)
-        const evidence = nativePut(store, { kind: "ownership-body", version: 1, bytes: Array.from(new TextEncoder().encode(JSON.stringify(decision))) })
-        return nativePut(store, { kind: "ownership-review", version: 1, reviewer: String(decision.reviewer), contract, inputs, result: input.result,
-          criteria: verdicts.criteria, verdict: "pass", provenance: `Confirmed private M1 conditional decision. Oracle ${sha(oracleBytes)}. Decision CAS ${evidence}.` })
-      })
-      return { kind: "ready", reviews }
+      return { kind: "ready", reviews: issueReviews({ key: input.key, inputs, result: input.result }) }
     },
   })
 }
@@ -198,11 +241,14 @@ async function withEditedSource<T>(run: () => T | Promise<T>): Promise<T> {
 
 if (which === "M0") {
   const rebuilt = rebuild()
-  deepStrictEqual(rebuilt, { kind: "candidate", manifest, affected: [], calls: [] })
+  const publishedPlan = planOwnershipUpdate(store, manifest, scope, observe)
+  ok(publishedPlan.kind === "ownership-update-plan", JSON.stringify(publishedPlan))
+  deepStrictEqual(publishedPlan.affected, [])
+  deepStrictEqual(rebuilt, { kind: "candidate", manifest: f1Manifest, affected: [], calls: [] })
   deepStrictEqual(recipeCalls, [])
   deepStrictEqual(evaluationInputs, [])
   requireReady(published(), manifest)
-  output({ manifest, affected: [], recipeCalls, evaluationInputs, identicalArtifacts: before.length })
+  output({ manifest, privatePredecessor: f1Manifest, affected: [], recipeCalls, evaluationInputs, identicalArtifacts: before.length })
 }
 
 if (which === "M1") await withEditedSource(async () => {
@@ -218,16 +264,16 @@ if (which === "M1") await withEditedSource(async () => {
   deepStrictEqual(rebuilt.calls, frozenM1.calls)
   deepStrictEqual(recipeCalls, rebuilt.calls)
   deepStrictEqual(evaluationInputs, [frozenM1.target_inputs_id])
-  ok(rebuilt.manifest !== manifest)
+  ok(rebuilt.manifest !== f1Manifest && rebuilt.manifest !== manifest)
   const after = details(rebuilt.manifest)
   deepStrictEqual(after.map((row) => row.result), before.map((row) => row.result))
-  deepStrictEqual(after.filter((row, i) => row.artifact !== before[i]?.artifact).map((row) => row.key), [mutatedKey])
+  deepStrictEqual(after.filter((row, i) => row.artifact !== privateBefore[i]?.artifact).map((row) => row.key), [mutatedKey])
   const privateEntry = after.find((row) => row.key === mutatedKey)
-  ok(privateEntry && privateEntry.receipt !== baseEntry.receipt)
+  ok(privateEntry && privateEntry.receipt !== privateBefore.find((row) => row.key === mutatedKey)?.receipt)
   requireReady(privateRead(rebuilt.manifest), rebuilt.manifest)
   requireRefusal(published(), frozenM1.public_refusal)
   await Bun.write(successorPath, JSON.stringify({ manifest: rebuilt.manifest, oracle: sha(oracleBytes), candidate: baseline.candidate, receipt: privateEntry.receipt }))
-  output({ publishedManifest: manifest, privateManifest: rebuilt.manifest, affected: rebuilt.affected, recipeCalls, evaluationInputs, directReceipt: privateEntry.receipt, sameResults: after.length, sameArtifacts: after.length - 1 })
+  output({ publishedManifest: manifest, privatePredecessor: f1Manifest, privateManifest: rebuilt.manifest, affected: rebuilt.affected, recipeCalls, evaluationInputs, directReceipt: privateEntry.receipt, sameResults: after.length, sameArtifacts: after.length - 1 })
 })
 
 if (which === "M2") {

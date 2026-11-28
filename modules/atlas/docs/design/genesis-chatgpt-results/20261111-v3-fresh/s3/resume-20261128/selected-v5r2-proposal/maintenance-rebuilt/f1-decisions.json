@@ -1,0 +1,26 @@
+[
+  {
+    "reviewer": "/root/s3_close_j1",
+    "purpose": "s3-private-f1-complete-members",
+    "verdict": "CONDITIONAL_PASS",
+    "oracle_sha256": "dd102d8fcd5e4c120b11c5bdae3949d47bdfd09152da445abdc112d18b3781c0",
+    "expanded_members_sha256": "0eb6ffedcc340a7ab3d44235eefd484c85976f3740130e307ac7942f5472d11c",
+    "scope": "orchestra.s3.agents",
+    "contract": "9a242408e5f01bb3690036219a5d48f99416f84ff049383dd3b399376416f3f0",
+    "all_four_exact_entries": true,
+    "all_frozen_contract_criteria_apply": true,
+    "rationale": "Conditional on the runner verifying every added native file version, exact membership with no missing or extra paths, all four exact input and result identities, unchanged bodies and authority, and all 32 frozen criteria before issuing private receipts. This decision grants no activation authority."
+  },
+  {
+    "reviewer": "/root/s3_close_j2",
+    "purpose": "s3-private-f1-complete-members",
+    "verdict": "CONDITIONAL_PASS",
+    "oracle_sha256": "dd102d8fcd5e4c120b11c5bdae3949d47bdfd09152da445abdc112d18b3781c0",
+    "expanded_members_sha256": "0eb6ffedcc340a7ab3d44235eefd484c85976f3740130e307ac7942f5472d11c",
+    "scope": "orchestra.s3.agents",
+    "contract": "9a242408e5f01bb3690036219a5d48f99416f84ff049383dd3b399376416f3f0",
+    "all_four_exact_entries": true,
+    "all_frozen_contract_criteria_apply": true,
+    "rationale": "Conditional on host verification before receipt of every added native file observation, exact membership with no missing or extra paths, all four exact input/result tuples, the unchanged results, bodies, authority and graph, the specified comment-only successor edit, and all 32 frozen criteria. This private evidence grants no activation."
+  }
+]
