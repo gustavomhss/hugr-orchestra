@@ -63,13 +63,17 @@ describe.skipIf(Flag.ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER === "off")("activity ob
     }
     let controls = [`${child.pid}:10`, "424242:20"]
     let workerName = "worker"
+    let drift = false
     const observed = new Proxy(original, {
       get(target, key) {
         if (key === "controlMembers") return async () => controls
-        if (key === "observeProcesses") return async () => [
-          { pid: child.pid, parentPid: null, name: "runtime" },
-          { pid: 424242, parentPid: child.pid, name: workerName },
-        ]
+        if (key === "observeProcesses") return async () => {
+          if (drift) controls = [`${child.pid}:10`, "424243:21"]
+          return [
+            { pid: child.pid, parentPid: null, name: "runtime" },
+            { pid: 424242, parentPid: child.pid, name: workerName },
+          ]
+        }
         const value: unknown = Reflect.get(target, key, target)
         return typeof value === "function" ? value.bind(target) : value
       },
@@ -85,7 +89,7 @@ describe.skipIf(Flag.ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER === "off")("activity ob
     workerName = ""
     expect(await monitor.inventory(id)).toMatchObject({ complete: false, proof: "invalid-observation", observations: [] })
     workerName = "worker"
-    controls = [`${child.pid}:10`, "424243:21"]
+    drift = true
     expect(await monitor.inventory(id)).toMatchObject({ complete: false, proof: "membership-changed", observations: [] })
   }, 30_000)
 
