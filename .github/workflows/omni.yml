@@ -28,6 +28,10 @@ on:
         description: Run unprivileged Linux Desktop native approval through the privileged file custody broker
         type: boolean
         default: false
+      desktop_activity_capture:
+        description: Capture native Activity approval dialogs as PNG artifacts (requires desktop_activity_arm)
+        type: boolean
+        default: false
       test_filter:
         description: "Passed to cargo test (rerun one suspect test)"
         type: string
@@ -35,7 +39,7 @@ on:
 
 concurrency:
   # Non-epic label events skip the job; give them their own group so they cannot cancel a real run.
-  group: ${{ (github.event_name != 'pull_request' || github.event.action != 'labeled' || github.event.label.name == 'epic') && format('omni-{0}-{1}', github.event.pull_request.number || inputs.ref || github.ref, inputs.desktop_activity_arm) || format('omni-skip-{0}', github.run_id) }}
+  group: ${{ (github.event_name != 'pull_request' || github.event.action != 'labeled' || github.event.label.name == 'epic') && format('omni-{0}-{1}-{2}', github.event.pull_request.number || inputs.ref || github.ref, inputs.desktop_activity_arm, inputs.desktop_activity_capture) || format('omni-skip-{0}', github.run_id) }}
   cancel-in-progress: true
 
 permissions:
@@ -213,15 +217,30 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y -qq weston xdotool x11-apps xvfb xauth
           fi
+          if [[ '${{ inputs.desktop_activity_capture }}' == 'true' ]] && ! command -v convert >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq imagemagick
+          fi
       - name: Enable the Chromium sandbox on the runner
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Exercise native approval from an ordinary Desktop and sidecar
         working-directory: apps/desktop
         run: |
           export ACTIVITY_ARM_UID="$(id -u)" ACTIVITY_ARM_GID="$(id -g)"
+          if [[ '${{ inputs.desktop_activity_capture }}' == 'true' ]]; then
+            export ACTIVITY_ARM_CAPTURE_DIR="$RUNNER_TEMP/activity-arm-capture"
+            mkdir -p "$ACTIVITY_ARM_CAPTURE_DIR"
+          fi
           test "$ACTIVITY_ARM_UID" -ne 0
           # Only Weston and the fixture input driver receive the root-owned outer X11 credential.
           # Electron receives only the nested Wayland display and runs as the runner account.
           dbus-run-session -- timeout -k 10s 4m \
-            sudo --preserve-env=ACTIVITY_ARM_UID,ACTIVITY_ARM_GID,ACTIVITY_CUSTODY_CLI,CI,DBUS_SESSION_BUS_ADDRESS,HUGR_OMNI_ADDON,HUGR_OMNI_SUPERVISOR \
+            sudo --preserve-env=ACTIVITY_ARM_UID,ACTIVITY_ARM_GID,ACTIVITY_ARM_CAPTURE_DIR,ACTIVITY_CUSTODY_CLI,CI,DBUS_SESSION_BUS_ADDRESS,HUGR_OMNI_ADDON,HUGR_OMNI_SUPERVISOR \
             xvfb-run -a -s '-screen 0 1280x920x24 -nolisten tcp' "$(command -v bun)" run ./test/activity-arm-electron.hosted.ts
+      - name: Upload native Activity dialog captures
+        if: always() && inputs.desktop_activity_capture
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: activity-monitor-native-dialogs
+          path: ${{ runner.temp }}/activity-arm-capture/*.png
+          if-no-files-found: warn

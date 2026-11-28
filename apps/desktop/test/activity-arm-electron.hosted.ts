@@ -598,6 +598,9 @@ async function handleDialogs(session: string, source: string, quarantine: string
         previous = frame
         return painted
       })
+      if (process.env.ACTIVITY_ARM_CAPTURE_DIR) {
+        await captureWestonDialog(window, process.env.ACTIVITY_ARM_CAPTURE_DIR, next.step)
+      }
       if (next.mode === "change") {
         await rename(source, `${source}.original`)
         await mkdir(source, { mode: 0o700 })
@@ -647,6 +650,19 @@ async function westonFrame(window: string) {
   assert.equal(await capture.exited, 0, "could not capture the outer Weston window")
   assert.ok(image.byteLength > 100_000)
   return createHash("sha256").update(new Uint8Array(image)).digest("hex")
+}
+
+async function captureWestonDialog(window: string, directory: string, step: number) {
+  const capture = Bun.spawn(["xwd", "-silent", "-id", window], { stdout: "pipe", stderr: "inherit" })
+  const image = Buffer.from(await new Response(capture.stdout).arrayBuffer())
+  assert.equal(await capture.exited, 0, "could not capture the native Activity dialog")
+  assert.ok(image.byteLength > 100_000)
+  const xwd = join(directory, `dialog-${String(step).padStart(2, "0")}.xwd`)
+  const png = join(directory, `dialog-${String(step).padStart(2, "0")}.png`)
+  await writeFile(xwd, image, { mode: 0o644 })
+  const convert = Bun.spawn(["convert", xwd, "-strip", png], { stdout: "ignore", stderr: "inherit" })
+  assert.equal(await convert.exited, 0, "could not encode the native Activity dialog capture")
+  await rm(xwd)
 }
 
 const sourceSwap = `import errno, json, os, subprocess, sys
