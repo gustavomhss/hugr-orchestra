@@ -23,6 +23,7 @@ const MAX_GRACE_MS: u128 = u32::MAX as u128;
 pub(super) struct Life {
     tree: Tree,
     cause: Mutex<Cause>,
+    memory_settled: tokio::sync::watch::Sender<bool>,
     home: u32,
 }
 
@@ -34,7 +35,7 @@ enum Cause {
     /// The root's exit was observed before the library acted: the root's own status is the reason.
     Root,
     /// The library acted first, for this reason (`Killed`, `Timeout`, `Aborted` or `MemoryExceeded`).
-    Acted(Reason, Option<MemoryLimit>),
+    Acted(Reason, Option<MemoryLimit>, bool),
 }
 
 impl Life {
@@ -46,6 +47,7 @@ impl Life {
         Life {
             tree,
             cause: Mutex::new(Cause::Open),
+            memory_settled: tokio::sync::watch::channel(false).0,
             home: std::process::id(),
         }
     }
@@ -59,15 +61,24 @@ impl Life {
     /// report (`Tree::exited`); the reason is the committed cause.
     pub(super) async fn wait(&self) -> Result<Exit, Error> {
         let root = self.tree.exited().await?;
+        let mut settled = self.memory_settled.subscribe();
+        if matches!(&*lock(&self.cause), Cause::Acted(Reason::MemoryExceeded, Some(_), false)) {
+            // Root exit can precede the supervisor's tree-gone receipt. Never wait indefinitely for telemetry.
+            let _ = tokio::time::timeout(Duration::from_secs(2), settled.wait_for(|done| *done)).await;
+            let mut cause = lock(&self.cause);
+            if let Cause::Acted(Reason::MemoryExceeded, sample, false) = &mut *cause {
+                *sample = None;
+            }
+        }
         let cause = lock(&self.cause).clone();
         let mut result = exit::of(
             root,
             match &cause {
-                Cause::Acted(reason, _) => Some(*reason),
+                Cause::Acted(reason, _, _) => Some(*reason),
                 Cause::Open | Cause::Root => None,
             },
         );
-        if let Cause::Acted(Reason::MemoryExceeded, sample) = cause {
+        if let Cause::Acted(Reason::MemoryExceeded, sample, true) = cause {
             result.memory_limit = sample;
         }
         Ok(result)
@@ -91,7 +102,15 @@ impl Life {
         if self.at_home() {
             self.commit(Reason::MemoryExceeded, sample);
         }
-        self.tree.stop(Duration::ZERO).await?;
+        let stopped = self.tree.stop(Duration::ZERO).await;
+        if stopped.is_ok() {
+            let mut cause = lock(&self.cause);
+            if let Cause::Acted(Reason::MemoryExceeded, _, confirmed) = &mut *cause {
+                *confirmed = true;
+            }
+        }
+        self.memory_settled.send_replace(true);
+        stopped?;
         self.wait().await
     }
 
@@ -174,7 +193,7 @@ impl Life {
             *committed = if self.root_exited() {
                 Cause::Root
             } else {
-                Cause::Acted(cause, sample)
+                Cause::Acted(cause, sample, false)
             };
         }
     }
