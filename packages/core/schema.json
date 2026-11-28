@@ -11,6 +11,10 @@
       "entityType": "tables"
     },
     {
+      "name": "activity_attestation_ledger",
+      "entityType": "tables"
+    },
+    {
       "name": "activity_apply",
       "entityType": "tables"
     },
@@ -313,6 +317,66 @@
     {
       "name": "session_share",
       "entityType": "tables"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "receipt_id",
+      "entityType": "columns",
+      "table": "activity_attestation_ledger"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "approval_id",
+      "entityType": "columns",
+      "table": "activity_attestation_ledger"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "target_id",
+      "entityType": "columns",
+      "table": "activity_attestation_ledger"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "generation",
+      "entityType": "columns",
+      "table": "activity_attestation_ledger"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "kind",
+      "entityType": "columns",
+      "table": "activity_attestation_ledger"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "receipt",
+      "entityType": "columns",
+      "table": "activity_attestation_ledger"
     },
     {
       "type": "text",
@@ -10200,6 +10264,29 @@
       "name": "project_directory_registration_id_nonempty",
       "entityType": "checks",
       "table": "project_directory"
+    },
+    {
+      "columns": [
+        "receipt_id"
+      ],
+      "nameExplicit": false,
+      "name": "activity_attestation_ledger_pk",
+      "table": "activity_attestation_ledger",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        {
+          "value": "approval_id",
+          "isExpression": false
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "origin": "manual",
+      "name": "activity_attestation_ledger_approval_id_idx",
+      "entityType": "indexes",
+      "table": "activity_attestation_ledger"
     }
   ],
   "renames": []
