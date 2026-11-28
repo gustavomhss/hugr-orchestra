@@ -676,5 +676,20 @@
     }
   },
   "isolated_evaluation_complete": true,
-  "completion_scope": "The historical completion_state and delivery_complete fields cover the broader delivery and publication record; isolated_evaluation_followup records the current S2 qualification."
+  "completion_scope": "The historical completion_state and delivery_complete fields cover the broader delivery and publication record; isolated_evaluation_followup records the current S2 qualification.",
+  "current_domain_reconciliation": {
+    "recorded_at": "2026-11-28",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/S2-RECONCILIATION-20261128.md",
+    "sha256": "20b1c47a640738efe51ebe544f8d6b06dddd9ecb49a7df73d7d14574511b238a",
+    "supersedes_execution_states_in": "local_obligations_open",
+    "isolated_evaluation_state": "PASS_IN_ISOLATED_EVALUATION",
+    "candidate": "158157183989b67a7a9f90e9a5b6b0dba87780c690178ca0adf4d19b73720294",
+    "manifest": "4d0259e852fe237d1f6e56680d08771fff21a1a3b6fddbad64bca8b3b6269763",
+    "open_s2_domain_obligation": "ordinary governed publication and exact readback",
+    "separate_disclosure_block": "private full archive publication remains unauthorized and rejected",
+    "completion_state": "INCOMPLETE_BLOCKED",
+    "delivery_complete": false,
+    "global_integration_owner": "ROOT",
+    "checkpoint_artifact_revision": "0fd74acc99b001fa6dc37bc5d2cc4790a9ae1bb6"
+  }
 }
