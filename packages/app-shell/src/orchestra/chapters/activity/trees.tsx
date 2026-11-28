@@ -10,7 +10,7 @@ import { bytes } from "@/orchestra/actions/format"
 import { readingAge } from "./reading"
 import { applySnapshot } from "./snapshot"
 
-const columns = ["process", "owner", "state", "pid", "supervisorID", "members", "footprint", "age"] as const
+const columns = ["process", "owner", "state", "pid", "supervisorID", "members", "footprint", "memoryLimit", "age"] as const
 
 export function ActivityTrees(props: { query: string }) {
   const language = useLanguage()
@@ -328,6 +328,21 @@ export function ActivityTrees(props: { query: string }) {
                           )}
                         </Show>
                       </td>
+                      <td>
+                        <Show when={row.memoryLimit} fallback={language.t("orchestra.monitor.unread")}>
+                          {(limit) => (
+                            <div role="status" aria-label={language.t("orchestra.monitor.memoryLimitLabel")}>
+                              <div>{language.t("orchestra.monitor.memoryLimitValue", {
+                                rss: limit().rssBytes.toLocaleString(), limit: limit().limitBytes.toLocaleString(),
+                              })}</div>
+                              <div class="mx-note">
+                                {language.t("orchestra.monitor.memoryLimitSampledAt", { timestamp: limit().sampledAt })}
+                              </div>
+                              <div class="mx-note">{language.t("orchestra.monitor.memoryLimitSource")}</div>
+                            </div>
+                          )}
+                        </Show>
+                      </td>
                       <td>{age(row.sampledAt)}</td>
                     </tr>
                   )}
@@ -338,6 +353,7 @@ export function ActivityTrees(props: { query: string }) {
         </Show>
       </Show>
       <p class="mx-note">{language.t("orchestra.monitor.processCoverage")}</p>
+      <p class="mx-note">{language.t("orchestra.monitor.rssAccounting")}</p>
       <p class="mx-note">{language.t("orchestra.monitor.inspectionHint")}</p>
       <p class="mx-note">{language.t("orchestra.monitor.pressureUnread")}</p>
     </div>
