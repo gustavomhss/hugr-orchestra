@@ -110,6 +110,19 @@ pub enum Reason {
     MemoryExceeded,
 }
 
+/// A memory-limit sample committed as the cause of an owned tree's termination.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct MemoryLimit {
+    /// Opaque supervisor tree identity.
+    pub tree_id: String,
+    /// Sum of resident bytes across processes; shared pages count once per process.
+    pub rss_bytes: u64,
+    /// The limit against which the sample was compared.
+    pub limit_bytes: u64,
+    /// Sample time in Unix milliseconds.
+    pub sampled_at: u64,
+}
+
 /// How the root process ended.
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[non_exhaustive]
@@ -121,6 +134,8 @@ pub struct Exit {
     pub signal: Option<String>,
     /// Why it ended.
     pub reason: Reason,
+    /// Present only when the memory-limit sample won the termination cause.
+    pub memory_limit: Option<MemoryLimit>,
 }
 
 impl Exit {

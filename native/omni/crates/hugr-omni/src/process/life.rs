@@ -10,7 +10,7 @@ use std::time::Duration;
 use super::exit;
 use crate::client::{InventoryFailure, Tree};
 use crate::error::Error;
-use crate::types::{Exit, ProcessInfo, Reason};
+use crate::types::{Exit, MemoryLimit, ProcessInfo, Reason};
 
 /// The largest grace (contract §3: the protocol carries it as u32 milliseconds).
 const MAX_GRACE_MS: u128 = u32::MAX as u128;
@@ -27,14 +27,14 @@ pub(super) struct Life {
 }
 
 /// The cause of contract §7, decided once: at the library's first termination of the tree.
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone)]
 enum Cause {
     /// The library has not acted yet.
     Open,
     /// The root's exit was observed before the library acted: the root's own status is the reason.
     Root,
     /// The library acted first, for this reason (`Killed`, `Timeout`, `Aborted` or `MemoryExceeded`).
-    Acted(Reason),
+    Acted(Reason, Option<MemoryLimit>),
 }
 
 impl Life {
@@ -59,11 +59,15 @@ impl Life {
     /// report (`Tree::exited`); the reason is the committed cause.
     pub(super) async fn wait(&self) -> Result<Exit, Error> {
         let root = self.tree.exited().await?;
-        let cause = match *lock(&self.cause) {
-            Cause::Acted(reason) => Some(reason),
+        let cause = lock(&self.cause).clone();
+        let mut result = exit::of(root, match &cause {
+            Cause::Acted(reason, _) => Some(*reason),
             Cause::Open | Cause::Root => None,
-        };
-        Ok(exit::of(root, cause))
+        });
+        if let Cause::Acted(Reason::MemoryExceeded, sample) = cause {
+            result.memory_limit = sample;
+        }
+        Ok(result)
     }
 
     /// Commits `cause` unless one is committed already, then ends the whole tree with one deadline: graceful now,
@@ -73,16 +77,25 @@ impl Life {
     /// In a forked copy, the client's refusal comes back before any lock is taken.
     pub(super) async fn stop(&self, cause: Reason, grace: Duration) -> Result<Exit, Error> {
         if self.at_home() {
-            self.commit(cause);
+            self.commit(cause, None);
         }
         self.tree.stop(grace).await?;
+        self.wait().await
+    }
+
+    /// Commits the exact sample with the memory cause before requesting the existing zero-grace stop.
+    pub(super) async fn stop_memory(&self, sample: Option<MemoryLimit>) -> Result<Exit, Error> {
+        if self.at_home() {
+            self.commit(Reason::MemoryExceeded, sample);
+        }
+        self.tree.stop(Duration::ZERO).await?;
         self.wait().await
     }
 
     /// Force-kills the tree without waiting for it (drop): never blocks. Does nothing in a forked copy.
     pub(super) fn kill(&self) {
         if self.at_home() {
-            self.commit(Reason::Killed);
+            self.commit(Reason::Killed, None);
             self.tree.stop_detached(Duration::ZERO);
         }
     }
@@ -152,13 +165,13 @@ impl Life {
     }
 
     /// Contract §7: the cause is committed when the library acts, before the termination is sent.
-    fn commit(&self, cause: Reason) {
+    fn commit(&self, cause: Reason, sample: Option<MemoryLimit>) {
         let mut committed = lock(&self.cause);
         if let Cause::Open = *committed {
             *committed = if self.root_exited() {
                 Cause::Root
             } else {
-                Cause::Acted(cause)
+                Cause::Acted(cause, sample)
             };
         }
     }
