@@ -1,5 +1,13 @@
 # Genesis S2 — retomada consolidada
 
+## Publicação governada
+
+O [preparo nativo](resume-20261128/governed-publication/prepare-receipt.json) passou no GitHub Actions. Os 13 IDs de resultado e o grafo de dependências coincidem com os da avaliação já aprovada. O pacote tem 629 inputs observados, incluindo as três receitas corrigidas. Os 14 casos de consumo e S2-U1 seguem vinculados aos recibos anteriores.
+
+O [vínculo nativo](resume-20261128/governed-publication/binding-decisions.json) recebeu PASS de J1 e HOLD de J2 em AC-08. Falta a comprovação da reserva compartilhada, incluindo retries e chamadas concorrentes. A publicação e o readback continuam pendentes.
+
+## Registro histórico e avaliação isolada
+
 **Estado: INCOMPLETE_BLOCKED.** Os 13 artefatos exigidos foram produzidos, corrigidos e aceitos semanticamente pelos dois juízes persistentes. A preparação nativa completa foi executada uma vez e falhou. Não existe candidato/binding S2 aceito, commit de payload, publicação selada ou entrega operacional completa.
 
 > **Reconciliação posterior (2026-11-28):** o parágrafo e o registro histórico abaixo descrevem o snapshot de 11-11. A evidência da retomada isolada no branch `genesis-interfaces-resume` (tip `5d769398195708f7c5bf090942d4dd5b15df8567`) supersede as afirmações antigas sobre ausência de candidato, binding/admissão e consumidores. O pacote completo continua distinto do manifesto isolado admitido. Ver [S2-RECONCILIATION-20261128.md](resume-20261128/S2-RECONCILIATION-20261128.md) para a matriz atual e os limites restantes; publicação remota, entrega operacional e integração global seguem abertas.
