@@ -117,3 +117,34 @@ pub fn quarantine_protected_restore(
         restore: true,
     })
 }
+
+#[napi(object)]
+pub struct ProtectedBatchItem {
+    pub path: String,
+    pub identity: String,
+}
+
+pub struct DisposeBatch {
+    root: String,
+    items: Vec<ProtectedBatchItem>,
+}
+impl Task for DisposeBatch {
+    type Output = String;
+    type JsValue = String;
+    fn compute(&mut self) -> napi::Result<String> {
+        let items: Vec<_> = self
+            .items
+            .iter()
+            .map(|item| (item.path.as_str(), item.identity.as_str()))
+            .collect();
+        Ok(quarantine_protected_linux::dispose_protected_batch(&self.root, &items).to_owned())
+    }
+    fn resolve(&mut self, _: Env, value: String) -> napi::Result<String> {
+        Ok(value)
+    }
+}
+
+#[napi]
+pub fn quarantine_protected_dispose_batch(root: String, items: Vec<ProtectedBatchItem>) -> AsyncTask<DisposeBatch> {
+    AsyncTask::new(DisposeBatch { root, items })
+}

@@ -1,12 +1,13 @@
 export * as ActivityRestoreService from "./activity-restore"
 
 import { ActivityRestore } from "@orchestra/schema/activity-restore"
-import { and, desc, eq, exists, inArray, or, sql, type SQL, type SQLWrapper } from "drizzle-orm"
+import { and, desc, eq, exists, inArray, notInArray, or, sql, type SQL, type SQLWrapper } from "drizzle-orm"
 import { alias } from "drizzle-orm/sqlite-core"
 import { Effect, Option } from "effect"
 import path from "node:path"
 import type { Database } from "./database/database"
 import { ActivityApplyTable } from "./activity-apply.sql"
+import { ActivityEmptyFence } from "./activity-empty-fence"
 import { ActivityRestoreTable } from "./activity-restore.sql"
 import { ActivityQuarantineExecutor } from "./activity-quarantine-executor"
 
@@ -62,13 +63,18 @@ export function make(database: Database.Interface, options: { authority?: Author
         const applyAttempt = alias(ActivityApplyTable, "apply_attempt")
         const pendingApply = database.db.select({ id: applyAttempt.preview_id }).from(applyAttempt)
           .where(unresolvedOverlap(applyAttempt, ActivityApplyTable))
+        const pendingEmpty = ActivityEmptyFence.unresolved(database.db, {
+          targetID: ActivityApplyTable.target_id, source: ActivityApplyTable.source,
+          destination: ActivityApplyTable.destination, identity: ActivityApplyTable.identity,
+        })
         // Keep actionable custody visible even when the bounded list contains blocked attempts and history.
         const rank = sql<number>`case
           when ${inArray(ActivityApplyTable.preview_id, restored)} then 2
-          when ${exists(pendingRestore)} or ${exists(pendingApply)} then 1
+          when ${exists(pendingRestore)} or ${exists(pendingApply)} or ${exists(pendingEmpty)} then 1
           else 0 end`.as("restore_rank")
         const rows = yield* database.db.select({ apply: ActivityApplyTable, rank }).from(ActivityApplyTable)
-          .where(decoded ? outReceipt(decoded.value) : eq(ActivityApplyTable.outcome, "Out"))
+          .where(and(decoded ? outReceipt(decoded.value) : eq(ActivityApplyTable.outcome, "Out"),
+            notInArray(ActivityApplyTable.preview_id, ActivityEmptyFence.emptied(database.db))))
           .orderBy(rank, desc(ActivityApplyTable.confirmed_at), ActivityApplyTable.target_id)
           .limit(decoded ? 1 : ActivityRestore.maxResults + 1).all()
         const result = yield* Effect.forEach(rows.slice(0, ActivityRestore.maxResults).filter((row) => valid(row.apply)), (row) => Effect.gen(function* () {
@@ -89,10 +95,14 @@ export function make(database: Database.Interface, options: { authority?: Author
         if (!authority) return undefined
         const decoded = ActivityRestore.decodeRequest(request)
         if (Option.isNone(decoded)) return undefined
-        const row = yield* database.db.select().from(ActivityApplyTable).where(outReceipt(decoded.value)).get()
+        const row = yield* database.db.select().from(ActivityApplyTable).where(and(outReceipt(decoded.value),
+          notInArray(ActivityApplyTable.preview_id, ActivityEmptyFence.emptied(database.db)))).get()
         if (!row || !valid(row)) return undefined
         if (yield* database.db.select().from(ActivityRestoreTable).where(restoreConflict(row)).get()) return undefined
         if (yield* database.db.select().from(ActivityApplyTable).where(unresolvedOverlap(ActivityApplyTable, row)).get()) return undefined
+        if (yield* ActivityEmptyFence.unresolved(database.db, {
+          targetID: row.target_id, source: row.source, destination: row.destination, identity: row.identity,
+        }).get()) return undefined
         const time = now()
         for (const [id, entry] of previews) if (entry.preview.expiresAt <= time) previews.delete(id)
         if (previews.size >= 64) return undefined
@@ -121,10 +131,14 @@ export function make(database: Database.Interface, options: { authority?: Author
           targetID: entry.apply.target_id, generation: entry.apply.generation, outcome: "Unknown" }
         const reserved = yield* database.db.transaction((tx) => Effect.gen(function* () {
           if (entry.preview.expiresAt <= now()) return false
-          const row = yield* tx.select().from(ActivityApplyTable).where(eq(ActivityApplyTable.preview_id, entry.apply.preview_id)).get()
+          const row = yield* tx.select().from(ActivityApplyTable).where(and(eq(ActivityApplyTable.preview_id, entry.apply.preview_id),
+            notInArray(ActivityApplyTable.preview_id, ActivityEmptyFence.emptied(tx)))).get()
           if (!row || !valid(row) || JSON.stringify(row) !== JSON.stringify(entry.apply)) return false
           if (yield* tx.select().from(ActivityRestoreTable).where(restoreConflict(row)).get()) return false
           if (yield* tx.select().from(ActivityApplyTable).where(unresolvedOverlap(ActivityApplyTable, row)).get()) return false
+          if (yield* ActivityEmptyFence.unresolved(tx, {
+            targetID: row.target_id, source: row.source, destination: row.destination, identity: row.identity,
+          }).get()) return false
           yield* tx.insert(ActivityRestoreTable).values({ preview_id: receipt.previewID, apply_id: row.preview_id,
             approval_id: row.approval_id, target_id: row.target_id, generation: row.generation, confirmed_at: now(),
             source: row.source, destination: row.destination, identity: row.identity, outcome: "Unknown" }).run()

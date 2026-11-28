@@ -193,7 +193,16 @@ jobs:
           cargo test --release -p hugr-omni-node --test protected_linux --no-run --message-format=json > "$RUNNER_TEMP/omni-protected-test.jsonl"
           test_bin="$(jq -er 'select(.reason == "compiler-artifact" and .target.name == "protected_linux" and .profile.test) | .executable' "$RUNNER_TEMP/omni-protected-test.jsonl")"
           test -x "$test_bin"
-          sudo "$test_bin" --exact protected_quarantine --ignored
+          sudo "$test_bin" --exact protected_quarantine --ignored --nocapture
+      - name: Prove the protected disposal Node adapter
+        working-directory: native/omni
+        run: |
+          cargo build --release -p hugr-omni-node
+          cp target/release/libhugr_omni_node.so "$RUNNER_TEMP/omni-protected.node"
+          sudo node bindings/node/test/protected-linux.cjs "$RUNNER_TEMP/omni-protected.node"
+      - name: Typecheck Core
+        working-directory: packages/core
+        run: bun typecheck
       - name: Build the installed custody CLI
         working-directory: apps/cli
         run: |

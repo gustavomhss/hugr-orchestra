@@ -4,6 +4,9 @@ use std::ffi::CString;
 use std::io;
 use std::os::fd::{AsRawFd, FromRawFd, OwnedFd};
 
+mod dispose;
+pub use dispose::{dispose_protected_batch, preflight_empty};
+
 fn error(message: &str) -> io::Error {
     io::Error::new(io::ErrorKind::PermissionDenied, message)
 }
@@ -182,6 +185,7 @@ pub fn inspect(root_path: &str, path: &str) -> io::Result<Option<String>> {
         Err(e) => Err(e),
     }
 }
+
 /// Read the directory entry without opening or traversing its target, including mounts and symlinks.
 pub fn occupied(root_path: &str, path: &str) -> io::Result<bool> {
     let components = target(root_path, path)?;

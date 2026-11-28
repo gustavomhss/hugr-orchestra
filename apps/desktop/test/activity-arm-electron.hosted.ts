@@ -8,6 +8,7 @@ import { setTimeout as delay } from "node:timers/promises"
 import type { ActivityArm } from "@orchestra/schema/activity-arm"
 import type { ActivityApply } from "@orchestra/schema/activity-apply"
 import type { ActivityRestore } from "@orchestra/schema/activity-restore"
+import type { ActivityEmpty } from "@orchestra/schema/activity-empty"
 import { ActivityPrivateChannel } from "@orchestra/schema/activity-private-channel"
 import type { MessageBoxOptions } from "electron"
 
@@ -43,6 +44,7 @@ async function parent() {
   const credential = join(root, "desktop.credential")
   const worktree = join(root, "worktrees", "worktree")
   const source = join(worktree, ".turbo")
+  const emptySource = join(worktree, "node_modules")
   const cli = join(desktop, "../cli/src/index.ts")
   const omni = join(root, "omni")
   const custodyCli = join(omni, "orchestra-activity-custody")
@@ -51,8 +53,8 @@ async function parent() {
   const secret = crypto.getRandomValues(new Uint8Array(32))
   const frame = ActivityPrivateChannel.frame(secret)
   const signer = await ActivityPrivateChannel.signer(secret).finally(() => secret.fill(0))
-  const launchBroker = (credentialFrame: Uint8Array) => {
-    const broker = Bun.spawn([custodyCli, "--root", root, "--socket", socketPath], {
+  const launchBroker = (credentialFrame: Uint8Array, address = socketPath) => {
+    const broker = Bun.spawn([custodyCli, "--root", root, "--socket", address], {
       stdin: "pipe", stdout: "inherit", stderr: "inherit",
       env: { PATH: process.env.PATH, HOME: root, HUGR_OMNI_ADDON: nativeAddon, HUGR_OMNI_SUPERVISOR: nativeSupervisor },
     })
@@ -62,16 +64,16 @@ async function parent() {
   }
   const brokers: ReturnType<typeof launchBroker>[] = []
   let weston: { kill(signal: NodeJS.Signals): void; exited: Promise<number> } | undefined
-  const refuseBroker = async (reason: string) => {
+  const refuseBroker = async (reason: string, address = socketPath) => {
     const temporarySecret = crypto.getRandomValues(new Uint8Array(32))
     const temporaryFrame = ActivityPrivateChannel.frame(temporarySecret)
     temporarySecret.fill(0)
-    const invalid = launchBroker(temporaryFrame)
+    const invalid = launchBroker(temporaryFrame, address)
     brokers.push(invalid)
     try {
       const exit = await Promise.race([invalid.exited, delay(15_000, undefined, { ref: false })])
       assert.ok(exit !== undefined && exit !== 0, reason)
-      await assert.rejects(lstat(socketPath), { code: "ENOENT" })
+      await assert.rejects(lstat(address), { code: "ENOENT" })
     } finally {
       temporaryFrame.fill(0)
     }
@@ -126,7 +128,7 @@ async function parent() {
     }
     await run("git", ["init", "-q", main])
     await chmod(main, 0o700)
-    await writeFile(join(main, ".gitignore"), "/.turbo/\n")
+    await writeFile(join(main, ".gitignore"), "/.turbo/\n/node_modules/\n")
     await writeFile(join(main, ".gitattributes"), "*.fixture filter=activity\n")
     await writeFile(join(main, "tracked.fixture"), "tracked fixture\n")
     await run("git", ["-C", main, "add", ".gitignore", ".gitattributes", "tracked.fixture"])
@@ -155,6 +157,7 @@ async function parent() {
     brokers.push(broker)
     await ready()
     assert.equal(await processUID(broker.pid), 0, "the dedicated custody process must hold the root authority")
+    await refuseBroker("a second broker must not reserve the same root", join(runtime, "duplicate.sock"))
     const inspect = async () => await signed(ActivityPrivateChannel.inspectArmPath) as ActivityArm.PlanSnapshot
     const initial = await waitFor("registered object to qualify", async () => {
       const plan = await inspect()
@@ -234,8 +237,8 @@ os.execv(sys.argv[4], sys.argv[4:])
       },
     })
     const controller = new AbortController()
-    const dialogs = handleDialogs(session, source, join(root, "quarantine"), original, electronChild.pid, uid, westonWindow, controller.signal)
-    const timer = setTimeout(() => electronChild.kill("SIGKILL"), 125_000)
+    const dialogs = handleDialogs(session, source, emptySource, join(root, "quarantine"), original, electronChild.pid, uid, westonWindow, controller.signal)
+    const timer = setTimeout(() => electronChild.kill("SIGKILL"), 180_000)
     try {
       const status = await Promise.race([electronChild.exited, dialogs])
       assert.equal(status, 0, "the ordinary user Electron fixture failed")
@@ -253,6 +256,9 @@ os.execv(sys.argv[4], sys.argv[4:])
       arm: ActivityArm.Receipt
       apply: ActivityApply.Receipt
       restore: ActivityRestore.Receipt
+      emptyArm: ActivityArm.Receipt
+      emptyApply: ActivityApply.Receipt
+      empty: ActivityEmpty.Receipt
     }
     assert.equal(report.desktopUID, uid)
     assert.equal(report.sidecarUID, uid)
@@ -266,6 +272,13 @@ os.execv(sys.argv[4], sys.argv[4:])
     assert.equal(await readFile(join(sibling, ".turbo", "payload"), "utf8"), "outside fixture\n")
     await assert.rejects(lstat(join(worktree, ".activity-filter-ran")), { code: "ENOENT" })
     assert.equal(report.restore.outcome, "Restored")
+    const emptyOriginal = JSON.parse(await readFile(join(session, "empty-source-ready"), "utf8")) as { identity: string }
+    const emptyDestination = join(root, "quarantine", "q-" + createHash("sha256")
+      .update(JSON.stringify([report.emptyApply.targetID, report.emptyApply.generation])).digest("hex"))
+    await assert.rejects(lstat(emptySource), { code: "ENOENT" }, "Empty must not recreate the original source")
+    await assert.rejects(lstat(emptyDestination), { code: "ENOENT" }, "Empty must remove the quarantined directory")
+    assert.equal(report.emptyApply.outcome, "Out")
+    assert.equal(report.empty.outcome, "Verified")
 
     broker.kill("SIGTERM")
     assert.ok(await Promise.race([broker.exited.then(() => true), delay(15_000, false, { ref: false })]), "custody must stop before reopen")
@@ -286,6 +299,12 @@ os.execv(sys.argv[4], sys.argv[4:])
       item.generation === report.apply.generation), {
       approvalID: report.arm.approvalID, targetID: report.apply.targetID, generation: report.apply.generation, outcome: "Out",
     })
+    assert.deepEqual(persisted.results.find((item) => item.targetID === report.emptyApply.targetID &&
+      item.generation === report.emptyApply.generation), {
+      approvalID: report.emptyArm.approvalID, targetID: report.emptyApply.targetID, generation: report.emptyApply.generation, outcome: "Out",
+    })
+    const emptyState = await signed(ActivityPrivateChannel.emptyStatePath, reopenedSigner) as ActivityEmpty.Snapshot
+    assert.deepEqual(emptyState, { rows: [], canEmpty: false, partial: false }, "reopened signed Empty state must have no active batch")
     const restoreNonce = ActivityPrivateChannel.applyNonce()
     const restoreResponse = await unixRequest(socketPath, restoreStatePath, "{}", {
       [ActivityPrivateChannel.nonceHeader]: restoreNonce,
@@ -304,7 +323,7 @@ os.execv(sys.argv[4], sys.argv[4:])
     const { Database } = await import("bun:sqlite")
     const db = new Database(join(root, "activity-custody.sqlite"), { readonly: true })
     try {
-      assert.deepEqual(db.query("SELECT receipt FROM activity_arm").all().map((row) => JSON.parse(String((row as { receipt: string }).receipt))), [report.arm])
+      assert.deepEqual(db.query("SELECT receipt FROM activity_arm").all().map((row) => JSON.parse(String((row as { receipt: string }).receipt))), [report.arm, report.emptyArm])
       const saved = db.query("SELECT identity, outcome, source, destination FROM activity_apply WHERE target_id = ? AND generation = ?")
         .get(report.apply.targetID, report.apply.generation) as { identity: string; outcome: string; source: string; destination: string } | null
       assert.deepEqual({ ...saved }, {
@@ -312,16 +331,24 @@ os.execv(sys.argv[4], sys.argv[4:])
       })
       assert.deepEqual(db.query("SELECT identity, outcome, source, destination FROM activity_restore WHERE preview_id = ?")
         .all(report.restore.previewID), [{ identity: `${original.dev}:${original.ino}`, outcome: "Restored", source, destination }])
+      assert.deepEqual(db.query(`SELECT member.target_id, member.generation, member.apply_id, member.identity, batch.phase, batch.preview_id
+        FROM activity_empty_batch AS batch JOIN activity_empty_member AS member ON member.reservation_id = batch.reservation_id
+        WHERE batch.preview_id = ?`).all(report.empty.previewID), [{
+        target_id: report.emptyApply.targetID, generation: report.emptyApply.generation, apply_id: report.emptyApply.previewID,
+        identity: emptyOriginal.identity, phase: "emptied", preview_id: report.empty.previewID,
+      }])
     } finally {
       db.close()
     }
     process.stdout.write(JSON.stringify({
-      status: "pass", custodyUID: 0, desktopUID: uid, sidecarUID: uid, rendererSandbox: true, nativeWayland: true, outerX11Denied: true,
+      status: "pass", custodyUID: 0, desktopUID: uid, sidecarUID: uid, rendererSandbox: true, nativeWayland: true,
+      outerX11Denied: true, exclusiveRoot: true,
       openFileRefused: true, wrongGitDirectoryRefused: true, nestedNamespaceRefused: true,
       outsideRegistrationRefused: true, gitFilterConfigRefused: true, unsignedCustodyRefused: true, custodyPtyUnavailable: true,
       nativeArmCancel: true, replacementArmRefused: true, staleArmRefused: true, nativeArmConfirmed: true,
       nativeApplyCancel: true, ordinaryPtySwapDenied: true, nativeApplyConfirmed: true, inodePreserved: true,
       nativeRestoreCancel: true, nativeRestoreConfirmed: true, restoredInodePreserved: true, reopenedRestored: true, reopenedOut: true,
+      nativeEmptyCancel: true, nativeEmptyConfirmed: true, nestedCustodyRemoved: true, reopenedEmpty: true,
     }) + "\n")
   } finally {
     frame.fill(0)
@@ -353,6 +380,7 @@ async function child() {
   const root = process.env.ACTIVITY_ARM_ROOT!
   const session = process.env.ACTIVITY_ARM_SESSION!
   const source = join(root, "worktrees", "worktree", ".turbo")
+  const emptySource = join(root, "worktrees", "worktree", "node_modules")
   const custody = await loadActivityCustody()
   assert.ok(custody, "Desktop must consume the administrator-provided custody FD")
   assert.equal(process.env.ORCHESTRA_ACTIVITY_CUSTODY_FD, undefined)
@@ -361,6 +389,8 @@ async function child() {
   assert.equal((await unixRequest(custody.socketPath, ActivityPrivateChannel.applyPreviewPath, "{}")).status, 403)
   assert.equal((await unixRequest(custody.socketPath, ActivityPrivateChannel.applyConfirmPath, "{}")).status, 403)
   assert.equal((await unixRequest(custody.socketPath, restoreStatePath, "{}")).status, 403)
+    assert.equal((await unixRequest(custody.socketPath, ActivityPrivateChannel.emptyStatePath, "{}")).status, 403)
+    assert.equal((await unixRequest(custody.socketPath, ActivityPrivateChannel.emptyConfirmPath, "{}")).status, 403)
   const custodyPty = await unixRequest(custody.socketPath, "/api/pty", "{}")
   assert.ok(custodyPty.status === 403 || custodyPty.status === 404, "custody must deny the ordinary PTY API")
   await mkdir(join(session, "electron"))
@@ -564,7 +594,60 @@ async function child() {
     assert.equal(restoredState.rows.find((item) => item.targetID === request.targetID && item.generation === request.generation)?.outcome, "Restored")
     assert.equal((await state()).results.find((item) => item.targetID === request.targetID && item.generation === request.generation)?.outcome,
       "Out", "Restore must retain the original Apply history")
-    await writeFile(join(session, "report.json"), JSON.stringify({ desktopUID, sidecarUID, rendererSandbox, arm: armReceipt, apply: applyReceipt, restore: restoreReceipt }))
+    await writeFile(join(session, "create-empty-source"), "")
+    await waitFor("nested empty fixture", () => lstat(join(session, "empty-source-ready")).catch(() => undefined))
+    const emptyTarget = await waitFor("second managed target through Desktop IPC", async () =>
+      (await inspect())?.ready.find((item) => item.label === emptySource))
+    const emptyArm = await arm("confirm", emptyTarget)
+    assert.ok(emptyArm)
+    const emptyRequest = { approvalID: emptyArm.approvalID, targetID: emptyTarget.targetID, generation: emptyTarget.generation }
+    const emptyDestination = join(root, "quarantine", "q-" + createHash("sha256")
+      .update(JSON.stringify([emptyTarget.targetID, emptyTarget.generation])).digest("hex"))
+    await writeFile(join(session, "next-dialog.json"), JSON.stringify({ step: ++step, mode: "confirm" }))
+    const emptyApply = await window.webContents.executeJavaScript(
+      `window.api.applyActivityQuarantine(${JSON.stringify(owned.url)}, ${JSON.stringify(emptyRequest)})`,
+    ) as ActivityApply.Receipt | undefined
+    shown("confirm", "Apply quarantine", "Apply quarantine to this object?",
+      `Approval: ${JSON.stringify(emptyRequest.approvalID)}\nTarget: ${JSON.stringify(emptyRequest.targetID)}\nPath: ${JSON.stringify(emptySource)}\nGeneration: ${JSON.stringify(emptyRequest.generation)}\nDestination: ${JSON.stringify(emptyDestination)}`)
+    assert.ok(emptyApply)
+    assert.equal(emptyApply.outcome, "Out")
+    const emptyClient = owned.openActivityEmpty()
+    assert.ok(emptyClient, "Linux custody must expose the signed Empty client")
+    const readEmpty = async () => await window!.webContents.executeJavaScript(
+      `window.api.readActivityQuarantine(${JSON.stringify(owned.url)})`,
+    ) as ActivityEmpty.Snapshot
+    const beforeEmpty = await readEmpty()
+    assert.equal(beforeEmpty.partial, false)
+    assert.equal(beforeEmpty.canEmpty, true)
+    assert.deepEqual(beforeEmpty.rows, [{
+      ...emptyTarget, originalPath: emptySource, phase: "ready",
+    }])
+    const priorPreview = await emptyClient.preview({})
+    assert.ok(priorPreview)
+    const empty = async (mode: "cancel" | "confirm") => {
+      await writeFile(join(session, "next-dialog.json"), JSON.stringify({ step: ++step, mode, empty: true, destination: emptyDestination }))
+      const receipt = await window!.webContents.executeJavaScript(
+        `window.api.emptyActivityQuarantine(${JSON.stringify(owned.url)})`,
+      ) as ActivityEmpty.Receipt | undefined
+      shown(mode, "Empty quarantine", "Permanently empty quarantine for every listed activity?",
+        `${JSON.stringify(emptyTarget.label)} — ${JSON.stringify(emptyTarget.owner)}\nOriginal path: ${JSON.stringify(emptySource)}\nID: ${JSON.stringify(emptyTarget.targetID)}\nGeneration: ${JSON.stringify(emptyTarget.generation)}`)
+      return receipt
+    }
+    assert.equal(await empty("cancel"), undefined)
+    assert.deepEqual(await readEmpty(), beforeEmpty, "cancelling Empty must preserve the exact signed custody snapshot")
+    const freshPreview = await emptyClient.preview({})
+    assert.ok(freshPreview)
+    assert.notEqual(freshPreview.previewID, priorPreview.previewID)
+    assert.deepEqual(freshPreview.targets, priorPreview.targets)
+    const emptyReceipt = await empty("confirm")
+    assert.ok(emptyReceipt)
+    assert.notEqual(emptyReceipt.previewID, priorPreview.previewID)
+    assert.notEqual(emptyReceipt.previewID, freshPreview.previewID)
+    assert.equal(emptyReceipt.outcome, "Verified")
+    assert.deepEqual(emptyReceipt.targets, [{ targetID: emptyTarget.targetID, generation: emptyTarget.generation }])
+    assert.deepEqual(await readEmpty(), { rows: [], canEmpty: false, partial: false })
+    await writeFile(join(session, "report.json"), JSON.stringify({ desktopUID, sidecarUID, rendererSandbox, arm: armReceipt,
+      apply: applyReceipt, restore: restoreReceipt, emptyArm, emptyApply, empty: emptyReceipt }))
   } finally {
     window?.destroy()
     page.close()
@@ -572,9 +655,21 @@ async function child() {
   }
 }
 
-async function handleDialogs(session: string, source: string, quarantine: string, original: { dev: bigint; ino: bigint }, desktopPID: number, uid: number, window: string, signal: AbortSignal) {
+async function handleDialogs(session: string, source: string, emptySource: string, quarantine: string, original: { dev: bigint; ino: bigint }, desktopPID: number, uid: number, window: string, signal: AbortSignal) {
   let handled = 0
+  let emptyIdentity: string | undefined
   while (!signal.aborted) {
+    if (await lstat(join(session, "create-empty-source")).catch(() => undefined)) {
+      await rm(join(session, "create-empty-source"))
+      assert.equal(emptyIdentity, undefined)
+      await mkdir(emptySource, { mode: 0o700 })
+      await mkdir(join(emptySource, "nested"), { mode: 0o700 })
+      await writeFile(join(emptySource, "nested", "payload"), "nested custody fixture\n", { mode: 0o600 })
+      const entry = await lstat(emptySource, { bigint: true })
+      assert.ok(entry.isDirectory() && entry.uid === 0n && (entry.mode & 0o777n) === 0o700n)
+      emptyIdentity = `${entry.dev}:${entry.ino}`
+      await writeFile(join(session, "empty-source-ready"), JSON.stringify({ identity: emptyIdentity }), { flag: "wx" })
+    }
     if (await lstat(join(session, "restore-source")).catch(() => undefined)) {
       await rm(join(session, "restore-source"))
       await rm(source, { recursive: true })
@@ -582,7 +677,7 @@ async function handleDialogs(session: string, source: string, quarantine: string
       await writeFile(join(session, "source-restored"), "")
     }
     const next = await readFile(join(session, "dialog.json"), "utf8").then(
-      (body) => JSON.parse(body) as { step: number; mode: "cancel" | "change" | "confirm"; apply?: boolean; restore?: boolean },
+      (body) => JSON.parse(body) as { step: number; mode: "cancel" | "change" | "confirm"; apply?: boolean; restore?: boolean; empty?: boolean; destination?: string },
       (error: NodeJS.ErrnoException) => { if (error.code !== "ENOENT") throw error },
     )
     if (next && next.step > handled) {
@@ -633,6 +728,14 @@ async function handleDialogs(session: string, source: string, quarantine: string
         assert.equal(entries.length, 1)
         const held = await lstat(join(quarantine, entries[0]!), { bigint: true })
         assert.equal(`${held.dev}:${held.ino}`, `${original.dev}:${original.ino}`, "Apply must preserve the inode in custody before Restore")
+      }
+      if (next.empty) {
+        assert.ok(emptyIdentity && next.destination && dirname(next.destination) === quarantine &&
+          /^q-[a-f0-9]{64}$/.test(next.destination.slice(quarantine.length + 1)))
+        await assert.rejects(lstat(emptySource), { code: "ENOENT" })
+        const held = await lstat(next.destination, { bigint: true })
+        assert.equal(`${held.dev}:${held.ino}`, emptyIdentity, "Empty cancellation must preserve the quarantined inode")
+        assert.equal(await readFile(join(next.destination, "nested", "payload"), "utf8"), "nested custody fixture\n")
       }
       await run("xdotool", next.mode === "cancel" ? ["key", "Return"] : ["key", "Tab", "Return"])
       handled = next.step
