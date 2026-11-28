@@ -74,7 +74,14 @@ pub(super) fn freeze(trees: &mut Trees, req: u64, id: u64, identity: ControlMemb
 }
 
 #[cfg(target_os = "linux")]
-pub(super) fn stop(trees: &mut Trees, pending: &mut PendingStops, req: u64, id: u64, members: Vec<ControlMember>, out: &mut Vec<Msg>) {
+pub(super) fn stop(
+    trees: &mut Trees,
+    pending: &mut PendingStops,
+    req: u64,
+    id: u64,
+    members: Vec<ControlMember>,
+    out: &mut Vec<Msg>,
+) {
     use omni_proto::SelectiveStopOutcome;
     use std::os::fd::AsRawFd;
 
@@ -208,7 +215,11 @@ impl PendingStops {
     pub(super) fn watch(&self, fds: &mut Vec<libc::pollfd>) -> (usize, Option<std::time::Instant>) {
         use std::os::fd::AsRawFd;
         let start = fds.len();
-        fds.extend(self.pending.iter().map(|pending| super::pollfd(pending.pidfd.as_raw_fd(), libc::POLLIN)));
+        fds.extend(
+            self.pending
+                .iter()
+                .map(|pending| super::pollfd(pending.pidfd.as_raw_fd(), libc::POLLIN)),
+        );
         (start, self.pending.iter().map(|pending| pending.deadline).min())
     }
 
@@ -227,7 +238,11 @@ impl PendingStops {
                 None
             };
             if let Some(state) = state {
-                out.push(Msg::ControlResults { req: pending.req, id: pending.id, outcomes: vec![state] });
+                out.push(Msg::ControlResults {
+                    req: pending.req,
+                    id: pending.id,
+                    outcomes: vec![state],
+                });
             } else {
                 waiting.push(pending);
             }
@@ -262,9 +277,15 @@ mod pending_tests {
         assert_eq!(fds.len(), 3);
         assert_eq!(deadline, Some(now));
         pending.advance(now, &[libc::POLLIN, libc::POLLERR, 0], &mut out);
-        assert!(matches!(&out[0], Msg::ControlResults { req: 11, outcomes, .. } if matches!(outcomes.as_slice(), [SelectiveStopOutcome::Exited])));
-        assert!(matches!(&out[1], Msg::ControlResults { req: 12, outcomes, .. } if matches!(outcomes.as_slice(), [SelectiveStopOutcome::Unknown])));
-        assert!(matches!(&out[2], Msg::ControlResults { req: 13, outcomes, .. } if matches!(outcomes.as_slice(), [SelectiveStopOutcome::Unknown])));
+        assert!(
+            matches!(&out[0], Msg::ControlResults { req: 11, outcomes, .. } if matches!(outcomes.as_slice(), [SelectiveStopOutcome::Exited]))
+        );
+        assert!(
+            matches!(&out[1], Msg::ControlResults { req: 12, outcomes, .. } if matches!(outcomes.as_slice(), [SelectiveStopOutcome::Unknown]))
+        );
+        assert!(
+            matches!(&out[2], Msg::ControlResults { req: 13, outcomes, .. } if matches!(outcomes.as_slice(), [SelectiveStopOutcome::Unknown]))
+        );
         pending.advance(now + Duration::from_secs(3), &[], &mut out);
         assert_eq!(out.len(), 3);
         assert_eq!(pending.len(), 0);

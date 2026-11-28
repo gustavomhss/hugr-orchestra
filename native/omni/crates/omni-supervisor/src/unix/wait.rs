@@ -62,7 +62,10 @@ impl Sup {
         let base = if alive { 3 } else { 1 };
         Ready {
             #[cfg(target_os = "linux")]
-            stop_events: fds[stop_start..stop_end].iter().map(|fd| if n < 0 { libc::POLLERR } else { fd.revents }).collect(),
+            stop_events: fds[stop_start..stop_end]
+                .iter()
+                .map(|fd| if n < 0 { libc::POLLERR } else { fd.revents })
+                .collect(),
             sigchld: hit(0),
             chan: alive && hit(1),
             host: alive && hit(2),

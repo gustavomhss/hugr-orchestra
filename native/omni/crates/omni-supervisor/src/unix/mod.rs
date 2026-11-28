@@ -32,8 +32,8 @@ mod start_child;
 mod sweep;
 mod sys;
 mod trees;
-mod watch;
 mod wait;
+mod watch;
 
 use std::os::fd::OwnedFd;
 use std::process::ExitCode;
@@ -338,7 +338,6 @@ impl Sup {
             }
         }
     }
-
 }
 
 struct Ready {
