@@ -102,7 +102,7 @@ export function make(ledger: ActivityAttestationLedger.Interface, options?: {
         })
         if (!approved || entry.preview.expiresAt <= now()) return undefined
         entries.delete(previewID)
-        const capability = Object.freeze({ [confirmationBrand]: true })
+        const capability = Object.freeze({ [confirmationBrand]: true as const })
         capabilities.set(capability, { ...entry, authorization: structuredClone(authorization) })
         return capability
       })

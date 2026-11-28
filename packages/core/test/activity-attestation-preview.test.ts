@@ -5,7 +5,7 @@ import type { ActivityActionLedger } from "../src/activity-action-ledger"
 import type { ActivityAttestationLedger } from "../src/activity-attestation-ledger"
 import { ActivityAttestationPreview } from "../src/activity-attestation-preview"
 
-const request = (targetID = "session:one", generation = "4"): ActivityAttestation.Request => ({
+const request = (targetID = "session:one", generation = "4"): ActivityAttestation.LandedCommits => ({
   kind: "landed-commits",
   target: { targetID, generation },
   objectIdentity: "git-object:abc",

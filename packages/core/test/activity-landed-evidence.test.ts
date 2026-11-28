@@ -25,7 +25,6 @@ const observation = (overrides: Partial<ActivityLandedEvidence.Observation> = {}
   foreign: false,
   trackedDirty: false,
   cache: false,
-  uniqueCopy: false,
   commitObjects: commitSHAs.map((sha) => ({ sha, type: "commit", objectIdentity: "object:one", directory })),
   isCurrent: () => Effect.succeed(true),
   ...overrides,
