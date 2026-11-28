@@ -259,17 +259,17 @@ mod pending_tests {
     use std::os::unix::net::UnixStream;
     use std::time::{Duration, Instant};
 
-    fn descriptor() -> OwnedFd {
-        UnixStream::pair().unwrap().0.into()
+    fn descriptor() -> std::io::Result<OwnedFd> {
+        Ok(UnixStream::pair()?.0.into())
     }
 
     #[test]
-    fn stop_receipts_are_bounded_and_emitted_once() {
+    fn stop_receipts_are_bounded_and_emitted_once() -> std::io::Result<()> {
         let mut pending = PendingStops::default();
         let mut out = Vec::new();
-        pending.push(11, 1, descriptor());
-        pending.push(12, 2, descriptor());
-        pending.push(13, 3, descriptor());
+        pending.push(11, 1, descriptor()?);
+        pending.push(12, 2, descriptor()?);
+        pending.push(13, 3, descriptor()?);
         let now = Instant::now();
         pending.pending[2].deadline = now;
         let mut fds = Vec::new();
@@ -289,5 +289,6 @@ mod pending_tests {
         pending.advance(now + Duration::from_secs(3), &[], &mut out);
         assert_eq!(out.len(), 3);
         assert_eq!(pending.len(), 0);
+        Ok(())
     }
 }
