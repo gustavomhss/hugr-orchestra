@@ -61,12 +61,15 @@ async fn watch(child: Weak<Inner>, root: u32, cap: u64) {
         if rss > cap {
             // Forced at once (no grace): a tree growing past its cap gets no time to grow further. A failure here
             // (the supervisor is gone) also reaches every waiter of the child on its own.
-            let sample = members_rss.filter(|rss| *rss > cap).zip(sampled_at).map(|(rss, sampled_at)| MemoryLimit {
-                tree_id: inner.life.tree_id(),
-                rss_bytes: rss,
-                limit_bytes: cap,
-                sampled_at,
-            });
+            let sample = members_rss
+                .filter(|rss| *rss > cap)
+                .zip(sampled_at)
+                .map(|(rss, sampled_at)| MemoryLimit {
+                    tree_id: inner.life.tree_id(),
+                    rss_bytes: rss,
+                    limit_bytes: cap,
+                    sampled_at,
+                });
             let _ = inner.stop_memory(sample).await;
             return;
         }
@@ -78,7 +81,10 @@ fn resident(roots: &[Pid], root: u32) -> (u64, Option<u64>) {
     // Bracket the OS snapshot with session and birth checks for receipt attribution. This does not affect
     // the legacy total or whether the watchdog stops the tree.
     #[cfg(target_os = "linux")]
-    let before: Option<HashMap<_, _>> = roots.iter().map(|pid| Some((*pid, member_identity(*pid, root)?))).collect();
+    let before: Option<HashMap<_, _>> = roots
+        .iter()
+        .map(|pid| Some((*pid, member_identity(*pid, root)?)))
+        .collect();
     let mut system = System::new();
     // Tasks off: on Linux each thread would be listed with its process' whole RSS.
     system.refresh_processes_specifics(
@@ -134,4 +140,3 @@ fn member_identity(pid: Pid, root: u32) -> Option<(u64, u64)> {
     }
     Some((fields.get(19)?.parse().ok()?, 0))
 }
-
