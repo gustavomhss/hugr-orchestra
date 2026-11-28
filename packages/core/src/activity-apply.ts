@@ -11,6 +11,7 @@ import type { ActivityArmLedger } from "./activity-arm"
 import { ActivityActionLedgerTable } from "./activity-action-ledger.sql"
 import { ActivityArmTable } from "./activity-arm.sql"
 import { ActivityApplyTable } from "./activity-apply.sql"
+import { ActivityRestoreTable } from "./activity-restore.sql"
 import { ActivityQuarantineExecutor } from "./activity-quarantine-executor"
 
 export type Authority = {
@@ -45,11 +46,14 @@ export function make(database: Database.Interface, options?: { now?: () => numbe
           const observed = yield* database.db.select().from(ActivityActionLedgerTable).where(eq(ActivityActionLedgerTable.target_id, row.target_id)).get()
           const attempt = yield* database.db.select().from(ActivityApplyTable).where(and(eq(ActivityApplyTable.target_id, row.target_id), eq(ActivityApplyTable.generation, row.generation))).get()
           const unresolved = yield* database.db.select().from(ActivityApplyTable).where(and(eq(ActivityApplyTable.outcome, "Unknown"), or(eq(ActivityApplyTable.target_id, row.target_id), eq(ActivityApplyTable.source, row.snapshot.label)))).get()
+          const destination = authority.describe(row.snapshot)
           if (row.receipt.targets.length !== 1 || row.receipt.targets[0]?.targetID !== row.target_id ||
             row.receipt.targets[0]?.generation !== row.generation || row.receipt.targets[0]?.label !== row.snapshot.label ||
             row.receipt.targets[0]?.owner !== row.snapshot.owner || unresolved || !observed || observed.generation !== row.generation ||
             JSON.stringify({ ...observed.observation, generation: observed.generation }) !== JSON.stringify(row.snapshot) ||
-            attempt || !validPaths(row.snapshot.label, authority.describe(row.snapshot))) return undefined
+            attempt || !validPaths(row.snapshot.label, destination)) return undefined
+          if (yield* database.db.select().from(ActivityRestoreTable)
+            .where(restoreFence(row.target_id, row.snapshot.label, destination)).get()) return undefined
           return { approvalID: row.approval_id, targetID: row.target_id, generation: row.generation }
         })) : []
         const eligible = candidates.filter((item) => item !== undefined)
@@ -82,6 +86,8 @@ export function make(database: Database.Interface, options?: { now?: () => numbe
         if (unresolved) return undefined
         const destination = authority.describe(row.snapshot)
         if (!validPaths(row.snapshot.label, destination)) return undefined
+        if (yield* database.db.select().from(ActivityRestoreTable)
+          .where(restoreFence(row.target_id, row.snapshot.label, destination)).get()) return undefined
         const time = now()
         for (const [id, entry] of previews) if (entry.preview.expiresAt <= time) previews.delete(id)
         if (previews.size >= 64) return undefined
@@ -118,6 +124,8 @@ export function make(database: Database.Interface, options?: { now?: () => numbe
           const unresolved = yield* tx.select().from(ActivityApplyTable).where(and(eq(ActivityApplyTable.outcome, "Unknown"),
             or(eq(ActivityApplyTable.target_id, receipt.targetID), eq(ActivityApplyTable.source, entry.target.label)))).get()
           if (unresolved) return false
+          if (yield* tx.select().from(ActivityRestoreTable)
+            .where(restoreFence(receipt.targetID, entry.target.label, entry.preview.destination)).get()) return false
           const arm = yield* tx.select().from(ActivityArmTable).where(and(eq(ActivityArmTable.approval_id, receipt.approvalID),
             eq(ActivityArmTable.target_id, receipt.targetID), eq(ActivityArmTable.generation, receipt.generation))).get()
           const current = yield* tx.select().from(ActivityActionLedgerTable).where(eq(ActivityActionLedgerTable.target_id, receipt.targetID)).get()
@@ -149,7 +157,9 @@ export function make(database: Database.Interface, options?: { now?: () => numbe
               eq(ActivityApplyTable.identity, item.identity), eq(ActivityApplyTable.outcome, "Unknown"),
               ne(ActivityApplyTable.preview_id, receipt.previewID),
             )).get()
-            if (duplicate) {
+            const restoring = yield* tx.select().from(ActivityRestoreTable)
+              .where(restoreFence(receipt.targetID, entry.target.label, entry.preview.destination, item.identity)).get()
+            if (duplicate || restoring) {
               const refused = yield* tx.update(ActivityApplyTable).set({ outcome: "Refused", identity: item.identity })
                 .where(and(eq(ActivityApplyTable.preview_id, receipt.previewID), eq(ActivityApplyTable.outcome, "Unknown")))
                 .returning({ previewID: ActivityApplyTable.preview_id }).get()
@@ -170,6 +180,13 @@ export function make(database: Database.Interface, options?: { now?: () => numbe
       }).pipe(Effect.uninterruptible)
     },
   }
+}
+
+function restoreFence(targetID: string, source: string, destination: string, identity?: string) {
+  return and(eq(ActivityRestoreTable.outcome, "Unknown"),
+    or(eq(ActivityRestoreTable.target_id, targetID), eq(ActivityRestoreTable.source, source),
+      eq(ActivityRestoreTable.destination, source), eq(ActivityRestoreTable.source, destination),
+      eq(ActivityRestoreTable.destination, destination), identity === undefined ? undefined : eq(ActivityRestoreTable.identity, identity)))
 }
 
 function validPaths(source: string, destination: string | undefined): destination is string {

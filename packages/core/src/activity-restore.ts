@@ -20,6 +20,24 @@ export interface Interface {
 }
 
 type Apply = typeof ActivityApplyTable.$inferSelect
+type Restorable = Apply & { identity: string }
+
+function restoreConflict(row: Restorable) {
+  return or(
+    and(eq(ActivityRestoreTable.apply_id, row.preview_id), eq(ActivityRestoreTable.outcome, "Restored")),
+    and(eq(ActivityRestoreTable.outcome, "Unknown"),
+      or(eq(ActivityRestoreTable.target_id, row.target_id), eq(ActivityRestoreTable.source, row.source),
+        eq(ActivityRestoreTable.destination, row.source), eq(ActivityRestoreTable.source, row.destination),
+        eq(ActivityRestoreTable.destination, row.destination), eq(ActivityRestoreTable.identity, row.identity))),
+  )
+}
+
+function applyConflict(row: Restorable) {
+  return and(eq(ActivityApplyTable.outcome, "Unknown"),
+    or(eq(ActivityApplyTable.target_id, row.target_id), eq(ActivityApplyTable.source, row.source),
+      eq(ActivityApplyTable.destination, row.source), eq(ActivityApplyTable.source, row.destination),
+      eq(ActivityApplyTable.destination, row.destination), eq(ActivityApplyTable.identity, row.identity)))
+}
 
 export function make(database: Database.Interface, options: { authority?: Authority; now?: () => number } = {}): Interface {
   const now = options.now ?? Date.now
@@ -35,8 +53,11 @@ export function make(database: Database.Interface, options: { authority?: Author
           const attempt = yield* database.db.select().from(ActivityRestoreTable).where(and(
             eq(ActivityRestoreTable.apply_id, row.preview_id), or(eq(ActivityRestoreTable.outcome, "Unknown"), eq(ActivityRestoreTable.outcome, "Restored")),
           )).get()
+          const conflict = attempt ?? (yield* database.db.select().from(ActivityRestoreTable).where(restoreConflict(row)).get())
+            ?? (yield* database.db.select().from(ActivityApplyTable).where(applyConflict(row)).get())
+          const outcome = conflict?.outcome === "Restored" ? "Restored" : conflict ? "Unknown" : "Out"
           return { approvalID: row.approval_id, targetID: row.target_id, generation: row.generation,
-            source: row.source, destination: row.destination, outcome: attempt?.outcome ?? "Out" as const }
+            source: row.source, destination: row.destination, outcome } satisfies ActivityRestore.Row
         }))
         return { rows: result.filter((row) => row !== undefined), partial: rows.length > ActivityRestore.maxResults }
       })
@@ -51,13 +72,8 @@ export function make(database: Database.Interface, options: { authority?: Author
           eq(ActivityApplyTable.generation, decoded.value.generation), eq(ActivityApplyTable.outcome, "Out"),
         )).get()
         if (!row || !valid(row)) return undefined
-        const occupied = yield* database.db.select().from(ActivityRestoreTable).where(and(
-          or(eq(ActivityRestoreTable.outcome, "Unknown"), eq(ActivityRestoreTable.outcome, "Restored")),
-          or(eq(ActivityRestoreTable.target_id, row.target_id), eq(ActivityRestoreTable.source, row.source),
-            eq(ActivityRestoreTable.destination, row.source), eq(ActivityRestoreTable.source, row.destination),
-            eq(ActivityRestoreTable.destination, row.destination), eq(ActivityRestoreTable.identity, row.identity!)),
-        )).get()
-        if (occupied) return undefined
+        if (yield* database.db.select().from(ActivityRestoreTable).where(restoreConflict(row)).get()) return undefined
+        if (yield* database.db.select().from(ActivityApplyTable).where(applyConflict(row)).get()) return undefined
         const time = now()
         for (const [id, entry] of previews) if (entry.preview.expiresAt <= time) previews.delete(id)
         if (previews.size >= 64) return undefined
@@ -88,23 +104,11 @@ export function make(database: Database.Interface, options: { authority?: Author
           if (entry.preview.expiresAt <= now()) return false
           const row = yield* tx.select().from(ActivityApplyTable).where(eq(ActivityApplyTable.preview_id, entry.apply.preview_id)).get()
           if (!row || !valid(row) || JSON.stringify(row) !== JSON.stringify(entry.apply)) return false
-          const occupied = yield* tx.select().from(ActivityRestoreTable).where(and(
-            or(eq(ActivityRestoreTable.outcome, "Unknown"), eq(ActivityRestoreTable.outcome, "Restored")),
-            or(eq(ActivityRestoreTable.target_id, row.target_id), eq(ActivityRestoreTable.source, row.source),
-              eq(ActivityRestoreTable.destination, row.source), eq(ActivityRestoreTable.source, row.destination),
-              eq(ActivityRestoreTable.destination, row.destination), eq(ActivityRestoreTable.identity, row.identity!)),
-          )).get()
-          if (occupied) return false
-          const unresolvedApply = yield* tx.select().from(ActivityApplyTable).where(and(
-            eq(ActivityApplyTable.outcome, "Unknown"),
-            or(eq(ActivityApplyTable.target_id, row.target_id), eq(ActivityApplyTable.source, row.source),
-              eq(ActivityApplyTable.destination, row.source), eq(ActivityApplyTable.source, row.destination),
-              eq(ActivityApplyTable.destination, row.destination), eq(ActivityApplyTable.identity, row.identity!)),
-          )).get()
-          if (unresolvedApply) return false
+          if (yield* tx.select().from(ActivityRestoreTable).where(restoreConflict(row)).get()) return false
+          if (yield* tx.select().from(ActivityApplyTable).where(applyConflict(row)).get()) return false
           yield* tx.insert(ActivityRestoreTable).values({ preview_id: receipt.previewID, apply_id: row.preview_id,
             approval_id: row.approval_id, target_id: row.target_id, generation: row.generation, confirmed_at: now(),
-            source: row.source, destination: row.destination, identity: row.identity!, outcome: "Unknown" }).run()
+            source: row.source, destination: row.destination, identity: row.identity, outcome: "Unknown" }).run()
           return true
         }), { behavior: "immediate" })
         if (!reserved) return undefined
@@ -124,7 +128,7 @@ export function make(database: Database.Interface, options: { authority?: Author
   }
 }
 
-function valid(row: Apply) {
+function valid(row: Apply): row is Restorable {
   return row.outcome === "Out" && !!row.identity?.trim() && path.isAbsolute(row.source) && path.isAbsolute(row.destination) &&
     path.normalize(row.source) === row.source && path.normalize(row.destination) === row.destination &&
     row.source !== row.destination && !row.source.includes("\0") && !row.destination.includes("\0")

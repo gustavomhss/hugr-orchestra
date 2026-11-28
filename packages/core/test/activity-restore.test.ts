@@ -12,7 +12,7 @@ test("restore reserves before mutation, verifies both paths, and survives restar
   const filename = path.join(directory.path, "activity.sqlite")
   const source = path.join(directory.path, "source")
   const destination = path.join(directory.path, "custody")
-  const request = { approvalID: "approval", targetID: "target", generation: "generation" }
+  const request = { approvalID: "approval", targetID: "target", generation: "1" }
   let moved = false
   let calls = 0
   await Effect.runPromise(Effect.gen(function* () {
@@ -44,6 +44,11 @@ test("restore reserves before mutation, verifies both paths, and survives restar
     expect((yield* ActivityRestoreService.make(database, { authority }).confirm({ previewID: preview.previewID }))?.outcome).toBe("Restored")
     expect((yield* service.state()).rows).toMatchObject([{ ...request, source, destination, outcome: "Restored" }])
     expect(calls).toBe(1)
+    const reapplied = { ...request, approvalID: "approval-again", generation: "2" }
+    yield* database.db.insert(ActivityApplyTable).values({ preview_id: "apply-again", approval_id: reapplied.approvalID,
+      target_id: reapplied.targetID, generation: reapplied.generation, confirmed_at: 2, source,
+      destination: path.join(directory.path, "custody-again"), identity: "1:2", outcome: "Out" }).run()
+    expect(yield* service.preview(reapplied)).toMatchObject(reapplied)
   }).pipe(Effect.provide(Database.layerFromPath(filename)), Effect.scoped))
 })
 
@@ -52,7 +57,7 @@ test.each(["refused", "unknown"] as const)("%s permits only safe retries after r
   const filename = path.join(directory.path, "activity.sqlite")
   const source = path.join(directory.path, "source")
   const destination = path.join(directory.path, "custody")
-  const request = { approvalID: "approval", targetID: "target", generation: "generation" }
+  const request = { approvalID: "approval", targetID: "target", generation: "1" }
   const authority: ActivityRestoreService.Authority = { prepare: () => Effect.succeed({
     prepare: async () => ({ facts: { original: scenario === "refused" ? { state: "present" as const, identity: "occupied" } : { state: "absent" as const },
       quarantine: { state: "present" as const, identity: "1:2" } }, claimant: "absent" as const,
@@ -82,7 +87,7 @@ test("persisted unresolved apply or restore fences aliases across generations", 
     const database = yield* Database.Service
     const source = path.join(directory.path, "source")
     const destination = path.join(directory.path, "custody")
-    const request = { approvalID: "approval", targetID: "target", generation: "generation" }
+    const request = { approvalID: "approval", targetID: "target", generation: "1" }
     yield* database.db.insert(ActivityApplyTable).values({ preview_id: "apply", approval_id: request.approvalID,
       target_id: request.targetID, generation: request.generation, confirmed_at: 1, source, destination, identity: "1:2", outcome: "Out" }).run()
     const authority: ActivityRestoreService.Authority = { prepare: () => Effect.die("must not prepare") }
@@ -90,11 +95,11 @@ test("persisted unresolved apply or restore fences aliases across generations", 
     const preview = yield* service.preview(request)
     if (!preview) throw new Error("missing preview")
     yield* database.db.insert(ActivityApplyTable).values({ preview_id: "unresolved", approval_id: "other", target_id: "other",
-      generation: "other", confirmed_at: 2, source: destination, destination: path.join(directory.path, "other"), identity: "3:4", outcome: "Unknown" }).run()
+      generation: "2", confirmed_at: 2, source: destination, destination: path.join(directory.path, "other"), identity: "3:4", outcome: "Unknown" }).run()
     expect(yield* service.confirm({ previewID: preview.previewID })).toBeUndefined()
     expect(yield* database.db.select().from(ActivityRestoreTable).all()).toEqual([])
     yield* database.db.insert(ActivityRestoreTable).values({ preview_id: "unknown", apply_id: "older", approval_id: "other",
-      target_id: "other", generation: "older", confirmed_at: 3, source: path.join(directory.path, "older"),
+      target_id: "other", generation: "3", confirmed_at: 3, source: path.join(directory.path, "older"),
       destination: path.join(directory.path, "older-custody"), identity: "1:2", outcome: "Unknown" }).run()
     expect(yield* ActivityRestoreService.make(database, { authority }).preview(request)).toBeUndefined()
   }).pipe(Effect.provide(Database.layerFromPath(path.join(directory.path, "activity.sqlite"))), Effect.scoped))

@@ -5,7 +5,9 @@ import path from "node:path"
 import { Effect } from "effect"
 import type { ActivityApplyService } from "./activity-apply"
 import type { ActivityArmObjects } from "./activity-arm-objects"
+import { ActivityArmProof } from "./activity-arm-proof"
 import type { ActivityQuarantine } from "./activity-quarantine"
+import type { ActivityRestoreService } from "./activity-restore"
 import { Omni } from "./omni"
 
 export async function open(root: string) {
@@ -32,6 +34,34 @@ export async function open(root: string) {
   const active = new Set<string>()
   return {
     inspectProtectedSource,
+    restoreAuthority(registeredWorktrees: ReadonlySet<string>): ActivityRestoreService.Authority | undefined {
+      const restore = native.quarantineProtectedRestore
+      if (!restore) return undefined
+      return {
+        prepare: ({ source, destination, identity }) => Effect.sync(() => {
+          if (!isSource(source) || !registeredWorktrees.has(path.dirname(source)) ||
+            path.dirname(destination) !== path.join(root, "quarantine") || path.resolve(destination) !== destination ||
+            !/^q-[a-f0-9]{64}$/.test(path.basename(destination))) return undefined
+          const reread = async () => ({ original: await read(source), quarantine: await read(destination) })
+          return {
+            prepare: async () => {
+              const facts = await reread()
+              if (facts.original.state !== "absent" || facts.quarantine.state !== "present" ||
+                facts.quarantine.identity !== identity) return undefined
+              const signal = AbortSignal.timeout(4_000)
+              const proof = await ActivityArmProof.inspectQuarantine(destination, signal)
+              if (!proof?.idle || !await proof.isCurrent(signal)) return undefined
+              return {
+                facts,
+                claimant: "absent",
+                mutation: () => restore(root, destination, source, identity),
+              }
+            },
+            reread,
+          }
+        }),
+      }
+    },
     authority(objects: ReturnType<typeof ActivityArmObjects.make>): ActivityApplyService.Authority {
       const describe: ActivityApplyService.Authority["describe"] = (target) => {
         if (!isSource(target.label) || !objects.protectedIdentity(target)) return undefined
