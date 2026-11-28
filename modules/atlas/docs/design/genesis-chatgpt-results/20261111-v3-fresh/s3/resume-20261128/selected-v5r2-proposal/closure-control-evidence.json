@@ -1,0 +1,212 @@
+{
+  "schema": "genesis-s3-closure-controls/v1",
+  "snapshot": {
+    "branch": "origin/genesis-s3-resume",
+    "commit": "c8f59eac24bb5deb4f2f17d8c1babb7c96e7ccdb",
+    "matrix": "selected-v5r2-proposal/delivery-criteria.json",
+    "matrix_counts": {
+      "pass": 28,
+      "hold": 21,
+      "not_applicable": 1
+    },
+    "candidate_id": "cd55351ed3b9d5cbe1648d0c07570a0bbb24d00e5c5f5af11801f59aa8a96421",
+    "manifest": "8f21e321bd7c3b5800636eb88fce87e0e38156de83411bce8247d637517e12f3",
+    "semantic_package_sha256": "01ee6bb04eb80f6a00197cf104f68d04255ba93cb8bb97c5a8dabfd401ee86b5"
+  },
+  "shared_runtime_proof": {
+    "run_id": 43343953480,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/43343953480",
+    "runtime": "db9b4235022c4df32fe3bfd4faeea8adcd69abb7",
+    "tree": "3c93c4636c1e4c4b704f8be9314e22b2149e5609",
+    "common_log_sha256": "efc3d912bc0ed3cd3d089c290e091bcf28c6d870737e675fd00d4088f0587778",
+    "summary": {
+      "files_passed": 27,
+      "tests_passed": 278,
+      "tests_failed": 0,
+      "mutation_probe_step": "success",
+      "named_mutation_reports": 22
+    },
+    "recovery_test_blob_db9b": "6afce21027c84af72c2e9e02bdda3142933c43a4",
+    "recovery_test_blob_9b0188": "6afce21027c84af72c2e9e02bdda3142933c43a4",
+    "other_relevant_test_blobs_db9b_and_9b0188": {
+      "ownership-rebuild.test.ts": "60de226af8470c07ac5b9c44d1e94e902ac808b8",
+      "ownership-read.test.ts": "8ba316dda31752f8d093f4b8bff6759e4846d3d6",
+      "ownership-publication.test.ts": "2e9a1cdd29c7e96794b47f6b7f167e867520a8f0",
+      "ownership-update.test.ts": "13409745771a7c6e674c88ebae8de5b7e5e305a3"
+    },
+    "dependency_compatibility": {
+      "candidate_runtime": "9b0188b2be5ea69638dff8a44e3e931b4d6d8b10",
+      "candidate_tree": "77b84e9358c80ae14b98be329ebf2407dfd83fa4",
+      "installed_identity_run": 46157365177,
+      "noble_version": "1.8.0",
+      "delta": [
+        "modules/atlas/packages/adapter-io/test/evaluation-runtime-noble.test.ts",
+        "modules/atlas/packages/kernel/package.json",
+        "modules/atlas/package-lock.json"
+      ],
+      "applicability": "Compatible for byte-identical recovery/common tests and installed Noble identity; not exact-SHA CI and not proof of every global control."
+    },
+    "specific_visible_cases": [
+      {
+        "id": "RB-01",
+        "assertion": "unchanged generation returns identical manifest, empty affected/calls"
+      },
+      {
+        "id": "RB-02",
+        "assertion": "source edit rebuilds independent expected closure z,a,m and reads current complete bodies"
+      },
+      {
+        "id": "RB-03",
+        "assertion": "added member/file is consumed, bound in receipt, and rebuilt output reads ready"
+      },
+      {
+        "id": "RB-04/05",
+        "assertion": "unstaged removal is guarded; accepted removal reuses; recreation is detected and rebound"
+      },
+      {
+        "id": "RB-06/07",
+        "assertion": "intent edit rebuilds only required closure; changed recipe executes newly bound implementation"
+      },
+      {
+        "id": "RB-08/09",
+        "assertion": "equal result refreshes receipt but stops downstream calls; child equality stops later propagation"
+      },
+      {
+        "id": "RB-10/11/12",
+        "assertion": "direct child change propagates despite parent equality; prerequisites settle before one dependent call; identity includes full result incl authority"
+      },
+      {
+        "id": "RB-13",
+        "assertion": "blocked, rejected, stale or unbound review cannot renew/publish receipt"
+      },
+      {
+        "id": "RB-14/15/16/17/18",
+        "assertion": "omitted input/required edge, recipe/contract mismatch, missing required input/membership and invalid baseline HOLD before work"
+      },
+      {
+        "id": "RB-19/20",
+        "assertion": "persisted candidate reopens with zero calls; preparation does not activate or poison another scope"
+      },
+      {
+        "id": "TC-01..05",
+        "assertion": "drift before dispatch, during production, in reused artifact, membership churn, and ABA are caught"
+      },
+      {
+        "id": "IFIT-4",
+        "assertion": "changed required input holds; navigation link/unrelated invalid scope do not block requested closure; unavailable currentness is HOLD"
+      },
+      {
+        "id": "IFIT-5",
+        "assertion": "validated parent receipt-only refresh preserves downstream identity; changed parent result holds; authority/validity/gaps affect result identity"
+      },
+      {
+        "id": "IFIT-1/2/3",
+        "assertion": "side-index smuggling, wrong input review, missing/wrong-kind CAS, cycle, scope/selection errors and truncation hold; historical reads labelled"
+      },
+      {
+        "id": "RP-1/2/3/4/5",
+        "assertion": "wrong root, raw/unpublished/untrusted CAS, absent token/unauthorized actor/stale attachment are refused; governed emit publishes/reopens; drift holds and history is labelled"
+      },
+      {
+        "id": "RP-5 independent-scope control",
+        "assertion": "invalid published scope holds while another valid scope in same disk projection remains readable"
+      },
+      {
+        "id": "HO-02",
+        "assertion": "exact 2 MiB bytes read and identified; 1 byte over is unavailable, not absent; last-byte mutation changes identity"
+      },
+      {
+        "id": "NR1-01..04",
+        "assertion": "interrupted-before-activation durable candidate/CAS reuse; source-drift HOLD and incompatible rollback refusal; old approval/scope rebind rejected; concurrent separate reader sees complete accepted manifests"
+      }
+    ],
+    "mutation_probe_labels_from_log": [
+      "update-affected-order",
+      "update-input",
+      "update-dependency",
+      "update-frontier",
+      "update-unavailable",
+      "need-root",
+      "current-input",
+      "composed-ratify",
+      "worker-ast",
+      "observer-error-as-absent",
+      "observer-members-index-only",
+      "observer-accept-partial-git",
+      "rebuild-every-affected",
+      "rebuild-return-old-result",
+      "rebuild-body-only-stop",
+      "rebuild-ignore-direct-child-change",
+      "rebuild-omit-input",
+      "rebuild-omit-required-edge",
+      "rebuild-accept-stale-review",
+      "rebuild-skip-preflight",
+      "rebuild-skip-final-sweep",
+      "rebuild-read-live-path"
+    ],
+    "mutation_limit": "Log shows successful grouped step and all 22 report paths, but individual JSON reports are not in the retained artifact; do not claim per-probe serialized verdicts."
+  },
+  "s3_receipts": {
+    "maintenance_results": {
+      "run_id": 46197724400,
+      "sha256": "b8a1869111ff20caa740d6a230f20b82b3ec24c938e8a30e35f85ea6854fce20"
+    },
+    "oracle_v2_sha256": "dd102d8fcd5e4c120b11c5bdae3949d47bdfd09152da445abdc112d18b3781c0",
+    "impact_receipt": {
+      "sha256": "7014a9b466367b74acbe0f0429ab99577775967bca13c00b37a98c0ebe937b2f",
+      "run_id": 46193390905
+    },
+    "publication": {
+      "run_id": 46192474652,
+      "manifest_sha256": "5ce59b04bb5fa1a14eb3d8a9a450e080e3a30e72434f388c987d315aab87d28c"
+    },
+    "consumer_verdicts": {
+      "sha256": "c2e34406095a3a81c1223b5981af40cf1752492c95038efb474a0c6431144fef",
+      "cases": 7,
+      "judgments_each": 2
+    },
+    "paired_scope_review": {
+      "path": "selected-v5r2-proposal/recovery-compatibility-reviews.json",
+      "sha256": "d4ef0e70f1f7b8876f15a6bdcd59138170a6341e11cadb1e1f4d8eeedf4ff5cc",
+      "reviewed_only": [
+        "GO-A4",
+        "SC-3",
+        "AC-07"
+      ],
+      "all_three_pass": true
+    }
+  },
+  "custody": {
+    "observed_original_git_blobs": 38,
+    "checks": {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/custody-verification.json",
+      "sha256": "a63ecb9f33997adf75ea63a241e98104ecd399683e2f1471621ea742a34361f4"
+    },
+    "original_accepted_l1_bodies": 3,
+    "original_l1_pair_decisions": 6,
+    "archived_alternate_upper_bodies": 8,
+    "selected_body_references": {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/closing-lineage.json",
+      "sha256": "749d25ba13d27eeb7d84403eb4aa813a3cb9fcd09001b2ca86c9db3a9868e406"
+    },
+    "protected_path_diff": {
+      "from": "68fca8e90c3150416e4e7ef8410df1cc42ee9d1b",
+      "to": "c8f59eac24bb5deb4f2f17d8c1babb7c96e7ccdb",
+      "paths": [
+        "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/judgments",
+        "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/receipts",
+        "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/oracles"
+      ],
+      "changed_paths": []
+    },
+    "historical_unknowns": [
+      "complete original upper bodies and their private decision receipts",
+      "original M0–M3 recipes and private expected results"
+    ],
+    "resumption": "Use approved adopted upper bodies and separately attributed four replacement maintenance cases; keep both lineages and the missing-original record."
+  },
+  "new_untrusted_source_fixture": {
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/ac04-untrusted-source-fixture.json",
+    "sha256": "90aba5007e088af27a3f57be0890560697eb470473cb0fa108381d2bab726101"
+  }
+}

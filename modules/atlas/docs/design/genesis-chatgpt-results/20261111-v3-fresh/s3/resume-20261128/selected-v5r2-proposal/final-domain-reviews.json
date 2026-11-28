@@ -1,0 +1,115 @@
+{
+  "schema": "genesis-s3-final-domain-reviews/v1",
+  "observed_branch_head": "c8f59eac24bb5deb4f2f17d8c1babb7c96e7ccdb",
+  "candidate": "cd55351ed3b9d5cbe1648d0c07570a0bbb24d00e5c5f5af11801f59aa8a96421",
+  "manifest": "8f21e321bd7c3b5800636eb88fce87e0e38156de83411bce8247d637517e12f3",
+  "evidence": [
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/closure-control-evidence.json",
+      "sha256": "823e8adee01e632b2fffbb598a70c9ad71e6ea1b9feff34ad4fafdee0a63b16b"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/ac04-untrusted-source-fixture.json",
+      "sha256": "90aba5007e088af27a3f57be0890560697eb470473cb0fa108381d2bab726101"
+    }
+  ],
+  "usage": {
+    "consumer_observed": {
+      "contexts": 7,
+      "visible_requests": 33,
+      "physical_indexes": 7,
+      "logical_index_deliveries": 26,
+      "physical_reads": 24,
+      "body_bytes": 42654
+    },
+    "maintenance_recipe_calls": {
+      "M0": 0,
+      "M1": 1,
+      "M2": 0,
+      "M3": 0
+    },
+    "local_closure_review_transports": 6,
+    "new_producer_fixture_transports": 1,
+    "plan_only": {
+      "status": "PREPARED_NOT_DISPATCHED",
+      "visible_consumer_limit": 51,
+      "indexes_limit": 26,
+      "reads_limit": 25,
+      "bytes_limit": 166000
+    },
+    "unknown": [
+      "physical provider attempts",
+      "tokens",
+      "billing",
+      "historical outstanding requests"
+    ],
+    "shared_adapter_proof": "NOT_FOUND"
+  },
+  "representation": "Faithful scoped decision summary from the two persistent S3 closing reviewers. The complete final verdict of each is HOLD.",
+  "reviewers": [
+    {
+      "id": "/root/s3_close_j1",
+      "final_verdict": "HOLD",
+      "pass": [
+        "GO-I1",
+        "GO-I4",
+        "GO-I5",
+        "AC-04",
+        "AC-05",
+        "AC-06",
+        "AC-09",
+        "AC-10",
+        "CC-4",
+        "CC-5",
+        "CC-7",
+        "SC-4",
+        "SC-5",
+        "DOD-3",
+        "DOD-6"
+      ],
+      "hold": [
+        "GO-I6",
+        "AC-08",
+        "CC-6",
+        "DOD-1",
+        "DOD-2",
+        "DOD-5"
+      ],
+      "unlock": "S4 shared adapter must demonstrate booking every request and retry, effective reservation enforcement, fallback refusal and synthetic-before-real conformance; reconcile against authorized domain use and unresolved attempts."
+    },
+    {
+      "id": "/root/s3_close_j2",
+      "final_verdict": "HOLD",
+      "pass": [
+        "GO-I1",
+        "GO-I4",
+        "GO-I5",
+        "AC-04",
+        "AC-05",
+        "AC-06",
+        "AC-09",
+        "AC-10",
+        "CC-4",
+        "CC-5",
+        "CC-7",
+        "SC-4",
+        "SC-5",
+        "DOD-3",
+        "DOD-6",
+        "DOD-5"
+      ],
+      "hold": [
+        "GO-I6",
+        "AC-08",
+        "CC-6",
+        "DOD-1",
+        "DOD-2"
+      ],
+      "unlock": "Provide S4 shared reservation, retry, fallback and concurrency enforcement receipts or an authorized disposition. ROOT reconciles aggregate/historical accounting separately."
+    }
+  ],
+  "global_complement": {
+    "DOD-7": "ROOT_NOT_APPLICABLE_LOCALLY",
+    "aggregate_historical_accounting": "ROOT"
+  }
+}

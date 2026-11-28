@@ -153,6 +153,23 @@
         }
       ],
       "meaning": "Two independent scoped PASS decisions for GO-A4, SC-3 and AC-07 on the existing candidate. The matrix update records those dispositions."
+    },
+    "closure_controls": {
+      "refs": [
+        {
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/closure-control-evidence.json",
+          "sha256": "823e8adee01e632b2fffbb598a70c9ad71e6ea1b9feff34ad4fafdee0a63b16b"
+        },
+        {
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/ac04-untrusted-source-fixture.json",
+          "sha256": "90aba5007e088af27a3f57be0890560697eb470473cb0fa108381d2bab726101"
+        },
+        {
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/final-domain-reviews.json",
+          "sha256": "e2761f6ba952522f0efad56143d2e6badb44d072424b7c08aa4b0cddbf7025f1"
+        }
+      ],
+      "meaning": "Exact compatible shared controls, preserved local source history, new labelled source fixture and actual same-pair S3 decisions."
     }
   },
   "rows": [
@@ -230,12 +247,13 @@
     },
     {
       "id": "GO-I1",
-      "local_status": "HOLD",
+      "local_status": "PASS",
       "evidence": [
         "content",
-        "custody"
+        "custody",
+        "closure_controls"
       ],
-      "local_disposition": "Known original evidence and replacement lineage are preserved. Original upper custody and its exact recovery/migration disposition remain incomplete.",
+      "local_disposition": "Original exposed evidence bound by hash; linked resumption and fixture identities preserve historical scope.",
       "normative_source_line": 120
     },
     {
@@ -260,24 +278,26 @@
     },
     {
       "id": "GO-I4",
-      "local_status": "HOLD",
+      "local_status": "PASS",
       "evidence": [
         "impact",
         "custody",
-        "rebuilt_maintenance"
+        "rebuilt_maintenance",
+        "closure_controls"
       ],
-      "local_disposition": "M0 proves reuse without recipes or evaluations. M1 preserved the four independent artifacts. Still bind the navigation-only negative control for the matching shared runtime.",
+      "local_disposition": "S3 M0/M1 and shared RB-01, RB-08/09 and UP-08 bind unchanged-result reuse and navigation independence.",
       "normative_source_line": 123
     },
     {
       "id": "GO-I5",
-      "local_status": "HOLD",
+      "local_status": "PASS",
       "evidence": [
         "impact",
         "custody",
-        "rebuilt_maintenance"
+        "rebuilt_maintenance",
+        "closure_controls"
       ],
-      "local_disposition": "M1 observes a document edit. M2 observes a membership addition/removal and fails on missing required input. Bind the common compatible code/recipe and unavailable-impact controls.",
+      "local_disposition": "Own M1/M2 plus UP-07, RB-02/03/04/06/07 bind change, addition/removal and observation failure.",
       "normative_source_line": 124
     },
     {
@@ -285,9 +305,10 @@
       "local_status": "HOLD",
       "evidence": [
         "consumer",
-        "observable_usage"
+        "observable_usage",
+        "closure_controls"
       ],
-      "local_disposition": "Observable consumer requests, Atlas index/read calls and maintenance recipe calls are recorded under the exact manifest. Shared reservation and accounting guarantees must be checked within their scope. Provider billing and attempts remain UNKNOWN.",
+      "local_disposition": "No observed shared booking across requests, retries and unresolved in-flight work.",
       "normative_source_line": 125
     },
     {
@@ -342,34 +363,37 @@
     },
     {
       "id": "AC-04",
-      "local_status": "HOLD",
+      "local_status": "PASS",
       "evidence": [
         "content",
-        "custody"
+        "custody",
+        "closure_controls"
       ],
-      "local_disposition": "Known original evidence and replacement lineage are preserved. Original upper custody and its exact recovery/migration disposition remain incomplete.",
+      "local_disposition": "Actual local construction and lineage, scoped producer fixture, C6 abstention, and shared/source refusals cover local construction.",
       "normative_source_line": 141
     },
     {
       "id": "AC-05",
-      "local_status": "HOLD",
+      "local_status": "PASS",
       "evidence": [
         "impact",
         "custody",
-        "rebuilt_maintenance"
+        "rebuilt_maintenance",
+        "closure_controls"
       ],
-      "local_disposition": "M0 proves zero calls; M1 proves exact affected/independent membership and stopping at unchanged evaluated output. Bind shared authority/validity/gap propagation, receipt-only refresh and navigation-only controls.",
+      "local_disposition": "M0/M1 and common RB-01/08/09/10/12, UP-08 and IFIT-5 cover result/review identity, refresh and navigation.",
       "normative_source_line": 142
     },
     {
       "id": "AC-06",
-      "local_status": "HOLD",
+      "local_status": "PASS",
       "evidence": [
         "impact",
         "custody",
-        "rebuilt_maintenance"
+        "rebuilt_maintenance",
+        "closure_controls"
       ],
-      "local_disposition": "M1 rebuilds after the fixed edit; M2 proves actual membership drift and refusal. Bind compatible shared behavior/recipe changes and missing-edge controls.",
+      "local_disposition": "M1/M2 and common RB-02..07, RB-14/15 and named omission mutation probes cover expected incremental behavior and rejection.",
       "normative_source_line": 143
     },
     {
@@ -391,32 +415,35 @@
       "local_status": "HOLD",
       "evidence": [
         "consumer",
-        "observable_usage"
+        "observable_usage",
+        "closure_controls"
       ],
-      "local_disposition": "Observable consumer requests, Atlas index/read calls and maintenance recipe calls are recorded under the exact manifest. Shared reservation and accounting guarantees must be checked within their scope. Provider billing and attempts remain UNKNOWN.",
+      "local_disposition": "The planned reservation was never dispatched as an enforcement check; the shared adapter conformance receipt is absent.",
       "normative_source_line": 145
     },
     {
       "id": "AC-09",
-      "local_status": "HOLD",
+      "local_status": "PASS",
       "evidence": [
         "publication",
         "impact",
         "custody",
         "rebuilt_maintenance",
-        "shared_recovery_controls"
+        "shared_recovery_controls",
+        "closure_controls"
       ],
-      "local_disposition": "S3 observed changed/missing input rejection and restored current reads. Bind compatible common invalid-state and separate unaffected-scope controls, and record exact workflow versus protection scope.",
+      "local_disposition": "Own M2/M3 and shared native, RP and NR1 files cover real invalid-state refusals and independent readiness. Branch protection belongs to ROOT.",
       "normative_source_line": 146
     },
     {
       "id": "AC-10",
-      "local_status": "HOLD",
+      "local_status": "PASS",
       "evidence": [
         "content",
-        "custody"
+        "custody",
+        "closure_controls"
       ],
-      "local_disposition": "Known original evidence and replacement lineage are preserved. Original upper custody and its exact recovery/migration disposition remain incomplete.",
+      "local_disposition": "Verified accessible protected objects, retained alternate lineage and new isolated scope. Shared NR1-02/03 preserve prior state, deny incompatible rollback and protect independent scope.",
       "normative_source_line": 147
     },
     {
@@ -451,26 +478,28 @@
     },
     {
       "id": "CC-4",
-      "local_status": "HOLD",
+      "local_status": "PASS",
       "evidence": [
         "impact",
         "custody",
-        "rebuilt_maintenance"
+        "rebuilt_maintenance",
+        "closure_controls"
       ],
-      "local_disposition": "Own maintenance M0–M3 passed. The shared AC-05/AC-06 controls still need a scoped compatibility binding.",
+      "local_disposition": "Paired AC-05/06 and S3 isolated initial construction and M0–M3 establish local maintenance.",
       "normative_source_line": 162
     },
     {
       "id": "CC-5",
-      "local_status": "HOLD",
+      "local_status": "PASS",
       "evidence": [
         "publication",
         "impact",
         "custody",
         "rebuilt_maintenance",
-        "shared_recovery_controls"
+        "shared_recovery_controls",
+        "closure_controls"
       ],
-      "local_disposition": "Own publication and M2/M3 plus the compatible shared NR1 controls cover publication and recovery. Remaining invalid-state and preservation requirements still need explicit disposition.",
+      "local_disposition": "Exact governed publication/read and paired AC-07/09/10 establish local recovery and compatibility.",
       "normative_source_line": 163
     },
     {
@@ -478,19 +507,21 @@
       "local_status": "HOLD",
       "evidence": [
         "consumer",
-        "observable_usage"
+        "observable_usage",
+        "closure_controls"
       ],
-      "local_disposition": "Observable consumer requests, Atlas index/read calls and maintenance recipe calls are recorded under the exact manifest. Shared reservation and accounting guarantees must be checked within their scope. Provider billing and attempts remain UNKNOWN.",
+      "local_disposition": "Local use is reported. Shared enforcement across retries, concurrency and fallback remains unproved.",
       "normative_source_line": 164
     },
     {
       "id": "CC-7",
-      "local_status": "HOLD",
+      "local_status": "PASS",
       "evidence": [
         "content",
-        "custody"
+        "custody",
+        "closure_controls"
       ],
-      "local_disposition": "Known original evidence and replacement lineage are preserved. Original upper custody and its exact recovery/migration disposition remain incomplete.",
+      "local_disposition": "Compatibility, generated-boundary and old-campaign outcomes have explicit local dispositions; original unavailable objects remain documented.",
       "normative_source_line": 165
     },
     {
@@ -527,25 +558,27 @@
     },
     {
       "id": "SC-4",
-      "local_status": "HOLD",
+      "local_status": "PASS",
       "evidence": [
         "consumer",
-        "observable_usage"
+        "observable_usage",
+        "closure_controls"
       ],
-      "local_disposition": "Observable consumer requests, Atlas index/read calls and maintenance recipe calls are recorded under the exact manifest. Shared reservation and accounting guarantees must be checked within their scope. Provider billing and attempts remain UNKNOWN.",
+      "local_disposition": "Per-stage observed requests, Atlas calls, recipe calls, planned caps and provider unknowns are reported, with enforcement unresolved separately.",
       "normative_source_line": 172
     },
     {
       "id": "SC-5",
-      "local_status": "HOLD",
+      "local_status": "PASS",
       "evidence": [
         "publication",
         "impact",
         "custody",
         "rebuilt_maintenance",
-        "shared_recovery_controls"
+        "shared_recovery_controls",
+        "closure_controls"
       ],
-      "local_disposition": "Own publication and M2/M3 plus the compatible shared NR1 controls cover publication and recovery. Remaining invalid-state and preservation requirements still need explicit disposition.",
+      "local_disposition": "Paired AC-07/09 establish local coherent read and scoped invalid-state rejection.",
       "normative_source_line": 173
     },
     {
@@ -614,9 +647,10 @@
       "evidence": [
         "consumer",
         "impact",
-        "custody"
+        "custody",
+        "closure_controls"
       ],
-      "local_disposition": "All seven fixed consumer and four rebuilt maintenance cases passed. Reconcile compatible common evidence, historical custody and observable usage, then obtain the final domain pair and seal.",
+      "local_disposition": "CC-6 stays open.",
       "normative_source_line": 223
     },
     {
@@ -625,20 +659,22 @@
       "evidence": [
         "consumer",
         "impact",
-        "custody"
+        "custody",
+        "closure_controls"
       ],
-      "local_disposition": "All seven fixed consumer and four rebuilt maintenance cases passed. Reconcile compatible common evidence, historical custody and observable usage, then obtain the final domain pair and seal.",
+      "local_disposition": "The applicable GO-I6 shared invariant stays open.",
       "normative_source_line": 224
     },
     {
       "id": "DOD-3",
-      "local_status": "HOLD",
+      "local_status": "PASS",
       "evidence": [
         "consumer",
         "impact",
-        "custody"
+        "custody",
+        "closure_controls"
       ],
-      "local_disposition": "All seven fixed consumer and four rebuilt maintenance cases passed. Reconcile compatible common evidence, historical custody and observable usage, then obtain the final domain pair and seal.",
+      "local_disposition": "Existing 7/7 consumer, M0–M3, publication/readback and shared recovery are real isolated observations.",
       "normative_source_line": 225
     },
     {
@@ -656,19 +692,21 @@
       "local_status": "HOLD",
       "evidence": [
         "consumer",
-        "observable_usage"
+        "observable_usage",
+        "closure_controls"
       ],
-      "local_disposition": "Observable consumer requests, Atlas index/read calls and maintenance recipe calls are recorded under the exact manifest. Shared reservation and accounting guarantees must be checked within their scope. Provider billing and attempts remain UNKNOWN.",
+      "local_disposition": "J1 HOLD on unverified shared authorization/reservation. J2 scoped PASS on observable local accounting. The required paired PASS is absent.",
       "normative_source_line": 227
     },
     {
       "id": "DOD-6",
-      "local_status": "HOLD",
+      "local_status": "PASS",
       "evidence": [
         "content",
-        "custody"
+        "custody",
+        "closure_controls"
       ],
-      "local_disposition": "Known original evidence and replacement lineage are preserved. Original upper custody and its exact recovery/migration disposition remain incomplete.",
+      "local_disposition": "Independent local guidance, custody and migration disposition reviewed. No cleanup or landing occurred.",
       "normative_source_line": 228
     },
     {
@@ -685,5 +723,10 @@
   "supersedes_for_current_scope": {
     "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/closing-criteria.json",
     "sha256": "38a6d5e268b57f07a8fcceb9334eb1656ef7762200a855f89dd1f02c56161e32"
+  },
+  "previous_matrix": {
+    "commit": "c8f59eac24bb5deb4f2f17d8c1babb7c96e7ccdb",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/delivery-criteria.json",
+    "sha256": "a83dc7f2b859cec34f77f17ed134c0d3a54c139329951dbdf61ee7a7ce5163a4"
   }
 }
