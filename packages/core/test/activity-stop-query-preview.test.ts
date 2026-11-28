@@ -33,7 +33,7 @@ describe("stop query preview", () => {
     expect(result?.selected[0].treeID).toBe("supervisor-c")
   })
   test("rejects incomplete, ambiguous, unexpected and empty selection", () => {
-    expect(ActivityStopQueryPreview.prepare({ snapshot: { ...snapshot, complete: false } as unknown as ActivityStopQueryPreview.Snapshot, query: "" })).toBeUndefined()
+    expect(ActivityStopQueryPreview.prepare({ snapshot: { ...snapshot, complete: false } as unknown as ActivityStopQueryPreview.Snapshot, query: "seat" })).toBeUndefined()
     expect(ActivityStopQueryPreview.prepare({ snapshot: { ...snapshot, records: [record, record] }, query: "seat" })).toBeUndefined()
     expect(ActivityStopQueryPreview.prepare({ snapshot: { ...snapshot, records: [{ ...record, state: "surprise" } as unknown as ActivityStopQueryPreview.Record] }, query: "seat" })).toBeUndefined()
     expect(ActivityStopQueryPreview.prepare({ snapshot, query: "not present" })).toBeUndefined()
