@@ -19,6 +19,7 @@ import { ReviewScratch } from "./scratch-copy"
 import { ReviewPackAstGrep } from "./packs/ast-grep"
 import { ReviewPackGitleaks } from "./packs/gitleaks"
 import { ReviewPackRepo } from "./packs/repo"
+import type { ReviewRepoCI } from "./repo-ci"
 import { ReviewPackRuff } from "./packs/ruff"
 import { ReviewPackSquawk } from "./packs/squawk"
 import { ReviewPackActionlint } from "./packs/actionlint"
@@ -84,6 +85,7 @@ export type RunInput = {
   readonly head?: string
   readonly tier: string
   readonly profile?: string
+  readonly repoCI?: ReviewRepoCI.Captured
   /** Immutable host capture, admitted before the review identity is selected. */
   readonly release?: ReviewReleaseEvidence.Captured
   readonly catalog?: ReviewCatalog.Catalog
@@ -745,11 +747,22 @@ const gates = Effect.fnUntraced(function* (pack: Pack, context: RunContext) {
   const head = yield* context.head
   if ("failed" in head) return refused(head.failed)
   const root = head.snapshot.root
+  const hosted = context.input.repoCI
   const checks = yield* Effect.forEach(declared, (gate, index) => Effect.gen(function* () {
     const result = (status: Status, reason?: string, uri?: string): Check => ({
       id: gate.id, pack: pack.id, version, lane: pack.lane, status, ...(reason === undefined ? {} : { reason }),
       workspaceExecuted: true, ...(uri === undefined ? {} : { uri }),
     })
+    if (hosted) {
+      const refused = (reason: string): Check => ({ ...result("not-run", reason), workspaceExecuted: false })
+      if ("reason" in hosted) return refused(hosted.reason)
+      if (!ReviewScratch.pristine(head.snapshot, hosted.receipt.tree)) return refused("Actions receipt does not match the reviewed tree")
+      const observed = hosted.receipt.checks.find((entry) => entry.id === gate.id)
+      if (!observed) return refused("Actions receipt lacks this repository check")
+      const uri = yield* context.write(`raw/repo-${index}-actions.json`, hosted.raw)
+      const job = `https://github.com/${hosted.receipt.repository}/actions/runs/${observed.run}/job/${observed.job}`
+      return result(observed.status, `Actions Linux attempt ${observed.attempt} ${job} · ${observed.invocation} · receipt ${hosted.digest}`, uri)
+    }
     if ("skip" in gate) return result("not-run", gate.skip)
     const env = ResearchProcess.environment()
     const program = ReviewPackRepo.program(gate.argv[0], env)

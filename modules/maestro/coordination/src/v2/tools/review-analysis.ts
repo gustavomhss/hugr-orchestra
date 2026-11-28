@@ -5,6 +5,7 @@ import { AppProcess } from "@orchestra/core/process"
 import type { ReviewCatalog } from "@orchestra/core/review/catalog"
 import { ReviewRouting } from "@orchestra/core/review/routing"
 import { ReviewAnalyze } from "@orchestra/core/review-toolkit/analyze"
+import type { ReviewRepoCI } from "@orchestra/core/review-toolkit/repo-ci"
 import type { ReviewReleaseEvidence } from "@orchestra/core/review-toolkit/release-evidence"
 import type { SessionSchema } from "@orchestra/core/session"
 import { Tool } from "@orchestra/core/tool/tool"
@@ -15,6 +16,7 @@ import { ReviewBindingV2 } from "./review-binding"
 export type Analyze = (
   input: ReviewFanoutV2.AnalyzeInput & {
     readonly worktree: string
+    readonly repoCI?: ReviewRepoCI.Captured
     readonly release?: ReviewReleaseEvidence.Captured
     readonly base: string
     readonly head: string
@@ -45,6 +47,7 @@ export const step = (processes: AppProcess.Interface): Analyze => (input) => {
     head: input.head,
     tier: input.executionTier ?? ReviewRouting.tier(input.routing),
     profile: input.routing.profile.id,
+    ...(input.repoCI === undefined ? {} : { repoCI: input.repoCI }),
     ...(input.release === undefined ? {} : { release: input.release }),
     ...(input.evidence === undefined ? {} : { evidence: input.evidence }),
     store: ReviewBindingV2.analysisStore(input.cache),

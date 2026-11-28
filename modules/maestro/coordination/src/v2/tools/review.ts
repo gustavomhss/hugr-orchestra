@@ -19,6 +19,7 @@ import { ReviewPrecisionCatalog } from "@orchestra/core/review/precision-catalog
 import { ReviewPrecisionStore } from "@orchestra/core/review/precision-store"
 import { ReviewSeatTools } from "@orchestra/core/review/seat-tools"
 import { ReviewSettings } from "@orchestra/core/review/settings"
+import { ReviewRepoCI } from "@orchestra/core/review-toolkit/repo-ci"
 import { ReviewReleaseEvidence } from "@orchestra/core/review-toolkit/release-evidence"
 import { ReviewReleaseRequestV2 } from "./review-release"
 import { ReviewProbe } from "@orchestra/core/review-toolkit/probe"
@@ -323,8 +324,12 @@ export function tools(input: {
           const release = yield* ReviewReleaseRequestV2.capture({
             profile, stage, release: params.release, previousProfile: first?.routing.profile.id,
           }, worktree)
-          // Proof identity salts Sessions and analysis together; the reviewed source tree remains the same.
-          const lead = leadID(parent.id, params.validationRecordID, stage, ReviewReleaseRequestV2.key(artifact.headSHA, release))
+          const repoCI = yield* Effect.promise(() => ReviewRepoCI.capture({
+            profile, worktree, base: artifact.baseSHA, head: artifact.headSHA,
+          }))
+          // Freeze the Actions evidence alongside the reviewed artifact for every round of analyzer work.
+          const hostKey = repoCI === undefined ? "" : `:actions:${"digest" in repoCI ? repoCI.digest : "unavailable"}`
+          const lead = leadID(parent.id, params.validationRecordID, stage, ReviewReleaseRequestV2.key(artifact.headSHA + hostKey, release))
           const delta =
             first && first.reviewed !== artifact.headSHA
               ? yield* MaestroReviewRecords.diffArtifact(git, worktree, first.reviewed, artifact.headSHA)
@@ -367,7 +372,7 @@ export function tools(input: {
           const attempt = card ? yield* BoardThread.association(services.db, requestID, card.id).pipe(Effect.orDie) : null
           const sessionID = (key: string) =>
             key === "lead" ? lead : SessionSchema.ID.make(`ses_lucy_review_${sha256(`${lead}\0${key}`)}`)
-          const cache = ReviewReleaseRequestV2.key(`review_${params.validationRecordID}_${stage}`, release)
+          const cache = ReviewReleaseRequestV2.key(`review_${params.validationRecordID}_${stage}${hostKey}`, release)
           const leadLenses: string[] = []
           const ledger = ReviewProbe.ledger()
           const copies = yield* Effect.cached(
@@ -438,7 +443,7 @@ export function tools(input: {
                 )
               }),
             analyze: (step) =>
-              analyze({ ...step, catalog, worktree, base: artifact.baseSHA, head: artifact.headSHA, sessionID: lead, changes, ...(release === undefined ? {} : { release }) }),
+              analyze({ ...step, catalog, worktree, base: artifact.baseSHA, head: artifact.headSHA, sessionID: lead, changes, ...(repoCI === undefined ? {} : { repoCI }), ...(release === undefined ? {} : { release }) }),
             region: (file, start, end) =>
               git
                 .run(["show", `${artifact.headSHA}:${file}`], { cwd: worktree })

@@ -70,6 +70,24 @@ actual `pass`, `fail`, `not-run` or `acquisition-error` status, its reason, and 
 it does not claim per-file completion, new-only results or review findings. Unsupported platforms and unavailable read
 supervision are reported as unavailable, not as successful checks.
 
+## Use completed Actions checks in a governed review
+
+A host can require GitHub Actions evidence for the repository checks of one worktree. Start Orchestra with
+`ORCHESTRA_REVIEW_CI_WORKTREE` set to that worktree's canonical path, `ORCHESTRA_REVIEW_CI_DIRECTORY` set to
+a private directory outside the worktree, and `ORCHESTRA_REVIEW_CI_PUBLIC_KEY` set to the host operator's
+base64-encoded Ed25519 SPKI public key. Keep the signing key on the trusted CI controller.
+
+Before signing, verify the repository and workflow, exact checkout tree, job, run attempt, command or test selection,
+and the completed result in Actions. Use a JSON envelope named `<reviewed-head>.json` with `receipt` and
+`signature`, both in base64. Sign the exact UTF-8 receipt bytes. Use receipt version 1 and include
+`repository`, `worktree`, `base`, `head`, `tree`, and `checks`. Each check includes its base-declared
+`id`, actual `invocation`, `workflow`, `status` (`pass` or `fail`), Actions checkout `snapshot`,
+`run`, `job`, and `attempt`. Publish the envelope atomically.
+
+The review binds the verified receipt to its base and exact reviewed tree and records the Actions job and attempt
+on each check. Missing or invalid receipts block a required check. A failed command remains a failure.
+The review runs its other routed analyzers and issues its usual independent verdict.
+
 ## The card
 
 Governed and committed PR reviews end with one `review-result` card. Independent engagements return a durable

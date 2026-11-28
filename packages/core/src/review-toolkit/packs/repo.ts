@@ -1,6 +1,7 @@
 export * as ReviewPackRepo from "./repo"
 
-import { Effect } from "effect"
+import path from "node:path"
+import { Effect, Schema } from "effect"
 import { RelayCommands } from "../../relay-commands"
 
 // The `repo` pack (plan R4, design §8.5): the gates the base revision declares, read from the base copy so the change
@@ -18,8 +19,13 @@ export const TESTS = "test suite: runs in the project's CI, never in a review"
 
 export const gates = Effect.fn("ReviewPackRepo.gates")(function* (baseRoot: string) {
   const detected = yield* RelayCommands.detect(baseRoot)
+  const rootTest = yield* Effect.promise(() => Bun.file(path.join(baseRoot, "package.json")).text().catch(() => ""))
+  const guarded = Schema.decodeUnknownOption(Schema.fromJsonString(Schema.Struct({
+    scripts: Schema.Struct({ test: Schema.Literal("echo 'do not run tests from root' && exit 1") }),
+  })))(rootTest)._tag === "Some"
   return detected.commands
-    .filter((command) => command.kind !== "build")
+    .filter((command) => command.kind !== "build" &&
+      !(guarded && command.source === "package.json" && command.command === "bun run test"))
     .map((command): Gate => {
       const base = { id: `repo:${command.command}`, command: command.command, kind: command.kind }
       if (command.kind === "test") return { ...base, skip: TESTS }
