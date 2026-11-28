@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 328100eb374515dd7e6b11f5ed4fcdcfb0d920fa
+          ref: f9e3eefaa10c58931079ba1fc8b87ad1d27f27a6
           fetch-depth: 0
           persist-credentials: false
       - uses: ./.github/actions/setup-bun
@@ -95,17 +95,31 @@ jobs:
           umask 077
           session="$RUNNER_TEMP/sol-native"
           mkdir -p "$session"/{config,data,state,cache,route}
-          for _ in $(seq 1 120); do
-            if [[ -f "$session/orchestra.sqlite" ]]; then break; fi
+          project=6d2de99a197af9c167f4291bc31321b4dd341c0c
+          authoring="$session/data/orchestra/relay/$project"
+          mkdir -p "$authoring"
+          for _ in $(seq 1 180); do
+            if [[ -f "$session/checkpoint.zip" ]]; then break; fi
             sleep 2
           done
-          if [[ ! -f "$session/orchestra.sqlite" ]]; then echo 'Private Session checkpoint was not received'; exit 1; fi
-          python3 - "$session/orchestra.sqlite" <<'PYTHON'
-          import sqlite3, sys
-          with sqlite3.connect(f'file:{sys.argv[1]}?mode=ro', uri=True) as db:
+          if [[ ! -f "$session/checkpoint.zip" ]]; then echo 'Private Session checkpoint was not received'; exit 1; fi
+          python3 - "$session" "$authoring" <<'PYTHON'
+          import hashlib, pathlib, sqlite3, sys, zipfile
+          root, authoring = map(pathlib.Path, sys.argv[1:])
+          checkpoint = root / 'checkpoint.zip'
+          assert hashlib.sha256(checkpoint.read_bytes()).hexdigest() == '75651cc57b7102dbc154f45ac52094b5ca0cb05a8803252a7938d0ee031cf0c2'
+          destinations = {'orchestra.sqlite': root, 'authoring.sqlite3': authoring}
+          with zipfile.ZipFile(checkpoint) as archive:
+              assert sorted(archive.namelist()) == sorted(destinations)
+              for name, destination in destinations.items():
+                  (destination / name).write_bytes(archive.read(name))
+          with sqlite3.connect(f'file:{root / "orchestra.sqlite"}?mode=ro', uri=True) as db:
               assert db.execute('pragma quick_check').fetchone()[0] == 'ok'
               assert db.execute('select count(*) from credential').fetchone()[0] == 0
               assert db.execute('select count(*) from session where id = ?', ('ses_ddcdd167effe1eV28PIu3oGtEJ',)).fetchone()[0] == 1
+          with sqlite3.connect(f'file:{authoring / "authoring.sqlite3"}?mode=ro', uri=True) as db:
+              assert db.execute('pragma quick_check').fetchone()[0] == 'ok'
+          checkpoint.unlink()
           PYTHON
           git switch -c sol-native-proof
           export ORCHESTRA_DB="$session/orchestra.sqlite" ORCHESTRA_INHERIT_CREDENTIALS=0
@@ -126,7 +140,8 @@ jobs:
             "agents": {
               "maestro": {"engine": "orchestra", "model": "openai/gpt-6.2-sol", "variant": "xhigh"},
               "archie": {"engine": "orchestra", "model": "openai/gpt-6.2-sol", "variant": "xhigh"},
-              "lucy": {"engine": "orchestra", "model": "openai/gpt-6.2-sol", "variant": "xhigh"}
+              "lucy": {"engine": "orchestra", "model": "openai/gpt-6.2-sol", "variant": "xhigh"},
+              "backend": {"engine": "orchestra", "model": "openai/gpt-6.2-sol", "variant": "xhigh"}
             },
             "permissions": [
               {"action": "bash", "resource": "*", "effect": "deny"},
