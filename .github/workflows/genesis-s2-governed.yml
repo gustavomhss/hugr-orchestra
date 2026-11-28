@@ -1,0 +1,43 @@
+name: genesis-s2-governed
+
+on:
+  push:
+    branches: [genesis-interfaces-resume]
+    paths:
+      - .github/workflows/genesis-s2-governed.yml
+      - script/genesis-s2-governed/publication-plan.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: genesis-s2-governed
+  cancel-in-progress: false
+
+jobs:
+  operation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+      - name: Materialize the qualified Atlas runtime
+        run: git worktree add --detach "$RUNNER_TEMP/s2-governed-runtime" 9b0188b2be5ea69638dff8a44e3e931b4d6d8b10
+      - name: Install and build Atlas
+        working-directory: ${{ runner.temp }}/s2-governed-runtime/modules/atlas
+        run: |
+          npm ci
+          bun typecheck
+      - name: Run the selected governed operation
+        run: python3 script/genesis-s2-governed/run.py
+      - name: Preserve bounded operation receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-s2-governed-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/s2-governed-evidence
+          if-no-files-found: warn
+          retention-days: 30

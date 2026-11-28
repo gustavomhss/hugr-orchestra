@@ -1,0 +1,224 @@
+{
+  "schema": "genesis-s2-governed-expected-vector/v1",
+  "candidate_id": "158157183989b67a7a9f90e9a5b6b0dba87780c690178ca0adf4d19b73720294",
+  "manifest_sha256": "4d0259e852fe237d1f6e56680d08771fff21a1a3b6fddbad64bca8b3b6269763",
+  "entries": [
+    {
+      "key": "s2.l1.desktop-web",
+      "body_sha256": "757d20f85f8bd63ad68f1dc73ab408d26f8e8e129639bbda156c69dfed3cf338",
+      "result": "75c3347283b89766e28058b6618ea5cec5588e0a9d1b011e2b2b3b8bade9ab58",
+      "dependencies": []
+    },
+    {
+      "key": "s2.l1.app-session",
+      "body_sha256": "67a2787d0813738c8930a23253c9d185933cc228e997d530056cd4fa98b0b16e",
+      "result": "bd941c743b39c01f52b2d089cff1feb71ee8780bc1235ca09920c3227bc62384",
+      "dependencies": []
+    },
+    {
+      "key": "s2.l1.design-tui",
+      "body_sha256": "fefce66dcc6d6df262369be203b0b3d780a47c7f299a3a83100c16afe168b7da",
+      "result": "7baaa859ebb117874e48253430260b915f4a711a26764d694039de68fba7b031",
+      "dependencies": []
+    },
+    {
+      "key": "s2.l2.desktop-web",
+      "body_sha256": "756adad2afd82e84728671dbf63274eace6189a0a1099b6bd3ef3052863acfc7",
+      "result": "28aa83fe8b1b8008a3fe0ea41772bff56eda35ff781628b0456b24135a225393",
+      "dependencies": [
+        {
+          "key": "s2.l1.desktop-web",
+          "result": "75c3347283b89766e28058b6618ea5cec5588e0a9d1b011e2b2b3b8bade9ab58"
+        }
+      ]
+    },
+    {
+      "key": "s2.l2.app-session",
+      "body_sha256": "af02ef01b1b79af95c71465f55d23019b8fc71971a74aef9e9eea9e43256706e",
+      "result": "2ed52ec5baba4777c763e17aedf3460a8ea6df4c3717d94a05852c6da0482a25",
+      "dependencies": [
+        {
+          "key": "s2.l1.app-session",
+          "result": "bd941c743b39c01f52b2d089cff1feb71ee8780bc1235ca09920c3227bc62384"
+        }
+      ]
+    },
+    {
+      "key": "s2.l2.design-tui",
+      "body_sha256": "74870b6cafc9f810d51f126c0ed2c8e4717a2742a7ed5aff5642d3b2859b8555",
+      "result": "3cc5e2635468df6e73e1b1f592d0f7b706152354530402358181031f41aecd68",
+      "dependencies": [
+        {
+          "key": "s2.l1.design-tui",
+          "result": "7baaa859ebb117874e48253430260b915f4a711a26764d694039de68fba7b031"
+        }
+      ]
+    },
+    {
+      "key": "s2.l3.desktop-web",
+      "body_sha256": "fb0609ee88fddc8a87b36b16d584fcd5d074842052cf7d092cc7aaa9bd11f37e",
+      "result": "ad072b7556935a92b5711269629f5aee15b98e2dbfa2aa3b2134328fe89901f1",
+      "dependencies": [
+        {
+          "key": "s2.l2.desktop-web",
+          "result": "28aa83fe8b1b8008a3fe0ea41772bff56eda35ff781628b0456b24135a225393"
+        },
+        {
+          "key": "s2.l2.app-session",
+          "result": "2ed52ec5baba4777c763e17aedf3460a8ea6df4c3717d94a05852c6da0482a25"
+        },
+        {
+          "key": "s2.l2.design-tui",
+          "result": "3cc5e2635468df6e73e1b1f592d0f7b706152354530402358181031f41aecd68"
+        }
+      ]
+    },
+    {
+      "key": "s2.l3.app-session",
+      "body_sha256": "7611e2ddfb015b2538a2d38a174d383e47bac7e2879e83f9622146ed30cf80b7",
+      "result": "95268fdd6bff548362c5a6236a6b6dc16727852dd63b3ff1ddfd7c07331c3fd0",
+      "dependencies": [
+        {
+          "key": "s2.l2.app-session",
+          "result": "2ed52ec5baba4777c763e17aedf3460a8ea6df4c3717d94a05852c6da0482a25"
+        },
+        {
+          "key": "s2.l2.desktop-web",
+          "result": "28aa83fe8b1b8008a3fe0ea41772bff56eda35ff781628b0456b24135a225393"
+        },
+        {
+          "key": "s2.l2.design-tui",
+          "result": "3cc5e2635468df6e73e1b1f592d0f7b706152354530402358181031f41aecd68"
+        },
+        {
+          "key": "s2.l1.app-session",
+          "result": "bd941c743b39c01f52b2d089cff1feb71ee8780bc1235ca09920c3227bc62384"
+        }
+      ]
+    },
+    {
+      "key": "s2.l3.design-tui",
+      "body_sha256": "cbd099450a7072e72449b9fd3ef31b5032f171f64f7222405abfce0b88072730",
+      "result": "3f77baa25cad0ef21847bff3f325478dba06f69c23dae9094c6ee02e83c2d509",
+      "dependencies": [
+        {
+          "key": "s2.l2.design-tui",
+          "result": "3cc5e2635468df6e73e1b1f592d0f7b706152354530402358181031f41aecd68"
+        },
+        {
+          "key": "s2.l2.app-session",
+          "result": "2ed52ec5baba4777c763e17aedf3460a8ea6df4c3717d94a05852c6da0482a25"
+        },
+        {
+          "key": "s2.l2.desktop-web",
+          "result": "28aa83fe8b1b8008a3fe0ea41772bff56eda35ff781628b0456b24135a225393"
+        }
+      ]
+    },
+    {
+      "key": "s2.l4.desktop-web",
+      "body_sha256": "108d1e2b9a1e9d73ea32282a5b9268777088897f42ba8702b16b9b9400f28efa",
+      "result": "26ba4e10f4ead5c9443b7d9804b7b7c8aa9d7166350e08f3453748e0695a3199",
+      "dependencies": [
+        {
+          "key": "s2.l1.desktop-web",
+          "result": "75c3347283b89766e28058b6618ea5cec5588e0a9d1b011e2b2b3b8bade9ab58"
+        },
+        {
+          "key": "s2.l3.desktop-web",
+          "result": "ad072b7556935a92b5711269629f5aee15b98e2dbfa2aa3b2134328fe89901f1"
+        }
+      ]
+    },
+    {
+      "key": "s2.l4.design-tui",
+      "body_sha256": "95df746317d4dae69e292f307602d6aa8da5f988a933645f542728458bc1592c",
+      "result": "7a0e27eedc2a116172417159aedfdddf428f2609db8b9104c55012a0926f6629",
+      "dependencies": [
+        {
+          "key": "s2.l3.design-tui",
+          "result": "3f77baa25cad0ef21847bff3f325478dba06f69c23dae9094c6ee02e83c2d509"
+        },
+        {
+          "key": "s2.l3.app-session",
+          "result": "95268fdd6bff548362c5a6236a6b6dc16727852dd63b3ff1ddfd7c07331c3fd0"
+        },
+        {
+          "key": "s2.l3.desktop-web",
+          "result": "ad072b7556935a92b5711269629f5aee15b98e2dbfa2aa3b2134328fe89901f1"
+        }
+      ]
+    },
+    {
+      "key": "s2.l4.app-session",
+      "body_sha256": "ebcce37651d55c9888bb23eab9fd4d9605482a75e3fa0f75a3b4c5393f10f0f3",
+      "result": "8e0368888768de4c6c1e134e47cdc60d12f544fe311152bfb9f4621a264dac0a",
+      "dependencies": [
+        {
+          "key": "s2.l3.app-session",
+          "result": "95268fdd6bff548362c5a6236a6b6dc16727852dd63b3ff1ddfd7c07331c3fd0"
+        },
+        {
+          "key": "s2.l3.desktop-web",
+          "result": "ad072b7556935a92b5711269629f5aee15b98e2dbfa2aa3b2134328fe89901f1"
+        },
+        {
+          "key": "s2.l3.design-tui",
+          "result": "3f77baa25cad0ef21847bff3f325478dba06f69c23dae9094c6ee02e83c2d509"
+        },
+        {
+          "key": "s2.l2.app-session",
+          "result": "2ed52ec5baba4777c763e17aedf3460a8ea6df4c3717d94a05852c6da0482a25"
+        },
+        {
+          "key": "s2.l1.app-session",
+          "result": "bd941c743b39c01f52b2d089cff1feb71ee8780bc1235ca09920c3227bc62384"
+        }
+      ]
+    },
+    {
+      "key": "s2.l4.entry",
+      "body_sha256": "e816f0085875b72b53ed35f4fdba2d04efbfb8130ab13c21b11ca0ebf5dde0b1",
+      "result": "060600df54eb14bab6b17a278bd952afdb1b6bb8999e0dbe2d889d97401a7ff1",
+      "dependencies": [
+        {
+          "key": "s2.l1.desktop-web",
+          "result": "75c3347283b89766e28058b6618ea5cec5588e0a9d1b011e2b2b3b8bade9ab58"
+        },
+        {
+          "key": "s2.l1.app-session",
+          "result": "bd941c743b39c01f52b2d089cff1feb71ee8780bc1235ca09920c3227bc62384"
+        },
+        {
+          "key": "s2.l1.design-tui",
+          "result": "7baaa859ebb117874e48253430260b915f4a711a26764d694039de68fba7b031"
+        },
+        {
+          "key": "s2.l2.desktop-web",
+          "result": "28aa83fe8b1b8008a3fe0ea41772bff56eda35ff781628b0456b24135a225393"
+        },
+        {
+          "key": "s2.l2.app-session",
+          "result": "2ed52ec5baba4777c763e17aedf3460a8ea6df4c3717d94a05852c6da0482a25"
+        },
+        {
+          "key": "s2.l2.design-tui",
+          "result": "3cc5e2635468df6e73e1b1f592d0f7b706152354530402358181031f41aecd68"
+        },
+        {
+          "key": "s2.l3.desktop-web",
+          "result": "ad072b7556935a92b5711269629f5aee15b98e2dbfa2aa3b2134328fe89901f1"
+        },
+        {
+          "key": "s2.l3.app-session",
+          "result": "95268fdd6bff548362c5a6236a6b6dc16727852dd63b3ff1ddfd7c07331c3fd0"
+        },
+        {
+          "key": "s2.l3.design-tui",
+          "result": "3f77baa25cad0ef21847bff3f325478dba06f69c23dae9094c6ee02e83c2d509"
+        }
+      ]
+    }
+  ],
+  "amendment_manifest_sha256": "de1fc767452bd2e88f3f455d9dab72624b713ce8dc7831408111ef2712583ded"
+}
