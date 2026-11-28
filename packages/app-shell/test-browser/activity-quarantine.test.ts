@@ -212,3 +212,14 @@ test("Linux occupied destination refusal leaves the custody row Out with feedbac
     app.dispose()
   }
 })
+
+test("Linux occupied original is labelled and has no restore action", async () => {
+  const app = await mountRestore({ rows: async () => ({ rows: [{ approvalID: "approval-a", targetID: "target-a", generation: "1", source: "/source/a", destination: "/custody/a", outcome: "Occupied" }], partial: false }) })
+  try {
+    await until("occupied original displayed", () => text(app.panel()).includes("Original path occupied"))
+    expect([...app.panel().querySelectorAll("button")].some((button) => button.textContent?.trim() === "Restore")).toBe(false)
+    expect(app.restores).toEqual([])
+  } finally {
+    app.dispose()
+  }
+})

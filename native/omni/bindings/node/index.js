@@ -366,6 +366,7 @@ const quarantineProtectedInspect = (root, path) => later(async () => {
   if (value === null || (typeof value === "string" && /^[0-9]+:[0-9]+$/.test(value))) return value;
   throw new Error("Invalid protected quarantine inspection result");
 });
+const quarantineProtectedOccupied = quarantineOperation("quarantineProtectedOccupied");
 const quarantineProtectedMutation = (name) => (root, source, destination, expected) => later(async () => {
   const native = load();
   if (typeof native[name] !== "function") return "unknown";
@@ -390,7 +391,7 @@ const protectProcessMemory = () => load().protectProcessMemory?.() === true;
 
 module.exports = {
   protectProcessMemory,
-  quarantineProtectedAvailable, quarantineProtectedInspect, quarantineProtectedRename, quarantineProtectedRestore, quarantineProtectedRestoreAvailable,
+  quarantineProtectedAvailable, quarantineProtectedInspect, quarantineProtectedOccupied, quarantineProtectedRename, quarantineProtectedRestore, quarantineProtectedRestoreAvailable,
   quarantineDisposeBatch, quarantineDisposeBatchAvailable,
   run, spawn, configure, OmniError, quarantineIdentity, quarantineInspect, quarantineRename,
   quarantineDispose, quarantineDisposeAvailable, quarantineRenameExclusive, quarantineRenameExclusiveAvailable,
