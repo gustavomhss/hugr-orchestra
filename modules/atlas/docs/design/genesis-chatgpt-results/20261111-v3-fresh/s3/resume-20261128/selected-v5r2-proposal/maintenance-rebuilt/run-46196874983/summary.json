@@ -1,0 +1,44 @@
+{
+  "schema": "genesis-s3-operation-receipt/v1",
+  "operation": "read",
+  "started_at": "2026-11-28T22:33:04.346268+00:00",
+  "status": "FAILED",
+  "source_revision": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+  "runtime_revision": "9b0188b2be5ea69638dff8a44e3e931b4d6d8b10",
+  "plan": {
+    "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/run-plan-v5r2.json",
+    "byte_length": 9461,
+    "sha256": "f8f33f6303575532c9a3cec1b8bd1e6e7fbe847d27f07223ad3625c453eac79f"
+  },
+  "run_id": "46196874983",
+  "run_attempt": "1",
+  "harness_sha": "8c7ffa7642f7997c9b4b3cbb7e2570b8c5e95493",
+  "consumer_verdict": "NOT_JUDGED",
+  "ownership_manifest": "8f21e321bd7c3b5800636eb88fce87e0e38156de83411bce8247d637517e12f3",
+  "maintenance_cases": [
+    {
+      "case": "M0",
+      "status": "FAIL"
+    },
+    {
+      "case": "M1",
+      "status": "FAIL"
+    },
+    {
+      "case": "M2",
+      "status": "FAIL"
+    },
+    {
+      "case": "M3",
+      "status": "HOLD",
+      "reason": "M1 produced no restart envelope"
+    }
+  ],
+  "consumer_replay": false,
+  "projection_unchanged": true,
+  "failure": {
+    "type": "RuntimeError",
+    "message": "Maintenance cases did not all pass. Inspect case receipts."
+  },
+  "ended_at": "2026-11-28T22:33:24.931723+00:00"
+}

@@ -1,0 +1,3 @@
+SyntaxError: Export named 'isOwnershipArtifact' not found in module '/home/runner/work/_temp/s3-runtime/modules/atlas/packages/knowledge/dist/src/index.js'.
+
+Bun v1.3.14 (Linux x64 baseline)
