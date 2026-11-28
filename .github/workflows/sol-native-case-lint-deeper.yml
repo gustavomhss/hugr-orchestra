@@ -1,0 +1,79 @@
+name: SOL native case lint core and modules
+on:
+  push:
+    branches: [sol-host-probe]
+    paths: [.github/workflows/sol-native-case-lint-deeper.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    if: github.repository == 'gustavomhss/hugr-orchestra' && github.actor == 'gustavomhss' && github.triggering_actor == 'gustavomhss'
+    name: lint (${{ matrix.scope }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        scope: [core-src, core-test, core-rest, maestro-src, maestro-test, maestro-rest, modules-rest]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 9a0bf43d810e6a2089fe6d6aa52830029273f446
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+      - name: Verify the exact case checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 9a0bf43d810e6a2089fe6d6aa52830029273f446
+          test "$(git rev-parse 'HEAD^{tree}')" = 0900ac87159301b16a1d44be99dd4a0db24e280a
+          test -z "$(git status --porcelain --untracked-files=all)"
+          git rev-parse HEAD 'HEAD^{tree}'
+      - name: Run lint shard
+        shell: bash
+        env:
+          SCOPE: ${{ matrix.scope }}
+          GOMEMLIMIT: 10GiB
+          GOGC: '120'
+          GOMAXPROCS: '4'
+          RAYON_NUM_THREADS: '4'
+        run: |
+          set -euo pipefail
+          collect() {
+            local folder=$1 excluded=$2
+            git ls-tree "HEAD:$folder" | awk -F '\t' -v folder="$folder" -v excluded="$excluded" '
+              $2 !~ excluded && ($1 ~ / tree / || $2 ~ /\.(ts|tsx|js|jsx|cjs|mjs|cts|mts)$/) { print folder "/" $2 }
+            '
+          }
+          case "$SCOPE" in
+            core-src) paths=(packages/core/src) ;;
+            core-test) paths=(packages/core/test) ;;
+            core-rest)
+              mapfile -t paths < <(collect packages/core '^(src|test)$')
+              ;;
+            maestro-src) paths=(modules/maestro/coordination/src) ;;
+            maestro-test) paths=(modules/maestro/coordination/test) ;;
+            maestro-rest)
+              mapfile -t paths < <(collect modules/maestro '^coordination$')
+              while IFS= read -r item; do paths+=("$item"); done < <(collect modules/maestro/coordination '^(src|test)$')
+              ;;
+            modules-rest)
+              mapfile -t paths < <(collect modules '^(atlas|maestro)$')
+              ;;
+            *) exit 2 ;;
+          esac
+          test "${#paths[@]}" -gt 0
+          printf 'Scope contains %s\n' "${paths[@]}"
+          bun run lint "${paths[@]}"
+  summarize:
+    name: lint aggregate
+    needs: lint
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require all lint shards
+        env:
+          LINT_RESULT: ${{ needs.lint.result }}
+        run: test "$LINT_RESULT" = success
