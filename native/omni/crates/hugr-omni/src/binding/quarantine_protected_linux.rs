@@ -48,25 +48,46 @@ fn stat(fd: &OwnedFd, owner_only: bool, dev: Option<u64>) -> io::Result<libc::st
     }
     Ok(s)
 }
+const STATX_MNT_ID: libc::c_uint = 0x0000_1000;
+// musl's variadic syscall wrapper reads six machine words even for a five-argument syscall.
+const UNUSED_SYSCALL_ARG: libc::c_long = 0;
+
+// Linux UAPI (include/uapi/linux/stat.h). The kernel writes the full 256-byte statx
+// record. Only the result mask and mount ID are read, including on musl.
+#[repr(C, align(8))]
+struct StatxMount {
+    mask: u32,
+    _before_mount_id: [u8; 140],
+    mount_id: u64,
+    _after_mount_id: [u8; 104],
+}
+
+const _: () = {
+    assert!(std::mem::size_of::<StatxMount>() == 0x100);
+    assert!(std::mem::offset_of!(StatxMount, mask) == 0);
+    assert!(std::mem::offset_of!(StatxMount, mount_id) == 0x90);
+};
+
 fn mount(fd: &OwnedFd) -> io::Result<u64> {
-    // SAFETY: zero initializes the output structure and empty path is NUL terminated.
-    let mut value: libc::statx = unsafe { std::mem::zeroed() };
-    // SAFETY: the descriptor is live and value is writable.
+    // SAFETY: all fields accept a zero bit pattern.
+    let mut value: StatxMount = unsafe { std::mem::zeroed() };
+    // SAFETY: the descriptor is live, the empty path is NUL-terminated, and value is writable.
     if unsafe {
         libc::syscall(
             libc::SYS_statx,
-            fd.as_raw_fd(),
-            c"".as_ptr(),
-            libc::AT_EMPTY_PATH | libc::AT_SYMLINK_NOFOLLOW,
-            libc::STATX_MNT_ID,
-            &mut value,
+            libc::c_long::from(fd.as_raw_fd()),
+            c"".as_ptr() as libc::c_long,
+            libc::c_long::from(libc::AT_EMPTY_PATH | libc::AT_SYMLINK_NOFOLLOW),
+            STATX_MNT_ID as libc::c_long,
+            (&raw mut value) as libc::c_long,
+            UNUSED_SYSCALL_ARG,
         )
     } != 0
-        || value.stx_mask & libc::STATX_MNT_ID == 0
+        || value.mask & STATX_MNT_ID == 0
     {
         return Err(error("mount identity unavailable"));
     }
-    Ok(value.stx_mnt_id)
+    Ok(value.mount_id)
 }
 fn root(path: &str) -> io::Result<(OwnedFd, (u64, u64))> {
     // SAFETY: geteuid has no preconditions.
@@ -161,6 +182,35 @@ pub fn inspect(root_path: &str, path: &str) -> io::Result<Option<String>> {
         Err(e) => Err(e),
     }
 }
+/// Read the directory entry without opening or traversing its target, including mounts and symlinks.
+pub fn occupied(root_path: &str, path: &str) -> io::Result<bool> {
+    let components = target(root_path, path)?;
+    if components.len() != 3 {
+        return Err(error("invalid original path"));
+    }
+    let (root, dev) = root(root_path)?;
+    let parent = parent(&root, dev, &components)?;
+    let name = CString::new(components[2]).map_err(|_| error("invalid name"))?;
+    // SAFETY: a stat buffer can be zero-initialized.
+    let mut value: libc::stat = unsafe { std::mem::zeroed() };
+    // SAFETY: parent is live, name is terminated, and the output buffer is writable.
+    if unsafe {
+        libc::fstatat(
+            parent.as_raw_fd(),
+            name.as_ptr(),
+            &mut value,
+            libc::AT_SYMLINK_NOFOLLOW | libc::AT_NO_AUTOMOUNT,
+        )
+    } == 0
+    {
+        return Ok(true);
+    }
+    let error = io::Error::last_os_error();
+    if error.raw_os_error() == Some(libc::ENOENT) {
+        return Ok(false);
+    }
+    Err(error)
+}
 /// Move the pinned source to an unused protected destination, failing closed on uncertainty.
 pub fn rename(root_path: &str, source: &str, destination: &str, expected: &str) -> &'static str {
     move_pinned(root_path, source, destination, expected, false)
@@ -176,11 +226,12 @@ fn move_pinned(root_path: &str, source: &str, destination: &str, expected: &str,
             let rc = unsafe {
                 libc::syscall(
                     libc::SYS_renameat2,
-                    pin.source_parent.as_raw_fd(),
-                    pin.source_name.as_ptr(),
-                    pin.destination_parent.as_raw_fd(),
-                    pin.destination_name.as_ptr(),
-                    libc::RENAME_NOREPLACE,
+                    libc::c_long::from(pin.source_parent.as_raw_fd()),
+                    pin.source_name.as_ptr() as libc::c_long,
+                    libc::c_long::from(pin.destination_parent.as_raw_fd()),
+                    pin.destination_name.as_ptr() as libc::c_long,
+                    libc::RENAME_NOREPLACE as libc::c_long,
+                    UNUSED_SYSCALL_ARG,
                 )
             };
             if rc != 0 {

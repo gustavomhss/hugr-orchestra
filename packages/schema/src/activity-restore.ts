@@ -20,7 +20,7 @@ export const Preview = Schema.Struct({
 })
 export type Preview = typeof Preview.Type
 
-export const Row = Schema.Struct({ ...binding, outcome: Schema.Literals(["Out", "Restored", "Unknown"]) })
+export const Row = Schema.Struct({ ...binding, outcome: Schema.Literals(["Out", "Occupied", "Restored", "Unknown"]) })
 export type Row = typeof Row.Type
 export const Receipt = Schema.Struct({
   ...Request.fields,
