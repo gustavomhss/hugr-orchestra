@@ -4,6 +4,7 @@ import type { ActivityStop } from "@orchestra/schema/activity-stop"
 import { Effect } from "effect"
 import { ActivityActionLedger } from "./activity-action-ledger"
 import { ActivityMonitor } from "./activity-monitor"
+import { ActivityProcessFence } from "./activity-process-fence"
 import { ActivitySuspensionLedger } from "./activity-suspension-ledger"
 import { Database } from "./database/database"
 
@@ -19,7 +20,6 @@ export function make(database: Database.Interface, options?: { now?: () => numbe
   const suspension = ActivitySuspensionLedger.make(database, incarnation)
   const ledger = ActivityActionLedger.make.pipe(Effect.provideService(Database.Service, database))
   const previews = new Map<string, ActivityStop.Preview>()
-  const locked = new Set<string>()
   const uncertain = new Map<string, Set<string>>()
 
   const read = (recordID: string) => Effect.gen(function* () {
@@ -58,9 +58,8 @@ export function make(database: Database.Interface, options?: { now?: () => numbe
       return Effect.suspend(() => {
         const stored = previews.get(input.previewID)
         previews.delete(input.previewID)
-        if (!stored || stored.expiresAt <= now() || locked.has(stored.target.targetID)) return Effect.succeed(undefined)
+        if (!stored || stored.expiresAt <= now() || !ActivityProcessFence.acquire(stored.treeID)) return Effect.succeed(undefined)
         const recordID = stored.target.targetID
-        locked.add(recordID)
         return Effect.gen(function* () {
           const reading = yield* read(recordID)
           if (!reading || reading.control.identity !== stored.treeID || reading.target.generation !== stored.target.generation ||
@@ -79,7 +78,7 @@ export function make(database: Database.Interface, options?: { now?: () => numbe
           else uncertain.delete(recordID)
           return { previewID: stored.previewID, target: stored.target, treeID: stored.treeID,
             outcomes: stored.members.map((member, index) => ({ member, state: states[index] })) }
-        }).pipe(Effect.ensuring(Effect.sync(() => locked.delete(recordID))))
+        }).pipe(Effect.uninterruptible, Effect.ensuring(Effect.sync(() => ActivityProcessFence.release(stored.treeID))))
       })
     },
   }
