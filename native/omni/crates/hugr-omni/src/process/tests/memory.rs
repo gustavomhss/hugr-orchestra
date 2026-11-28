@@ -66,3 +66,14 @@ fn a_tree_under_the_cap_exits_normally() {
     assert!(out.exit.memory_limit.is_none());
     assert!(out.exit.success());
 }
+
+/// An explicit stop before a sample wins must not be reported as a memory-limit event.
+#[test]
+fn another_stop_does_not_report_a_memory_sample() {
+    let mut cmd = fixture();
+    cmd.args(["alloc=8", "hang"]).max_rss_bytes(1024 * MIB);
+    let child = cmd.spawn().expect("spawn");
+    let exit = block(child.stop(Some(Duration::ZERO))).expect("stop");
+    assert_eq!(exit.reason, Reason::Killed);
+    assert!(exit.memory_limit.is_none());
+}
