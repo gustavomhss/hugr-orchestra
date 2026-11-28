@@ -1,0 +1,14 @@
+{
+  "reviewer": "J2",
+  "purpose": "s3-v5r2-entry-semantic",
+  "package_sha256": "dcc695f58740aa528da5bffb4724517d93fd905cf71a517bc74234348741bc3e",
+  "entry_sha256": "956c65d3b4948c12bd93ebd749efec92ef383fb5088f89cfdef4727b780fd790",
+  "oracle_sha256": "4e277381419bd52f23ca0bff3ce2a78341900a280e872b9ac2c51d2d60fc3304",
+  "verdict": "PASS",
+  "reasons": [
+    "O delta declara Relay e integrações como dependências diretas de build, inclusive quando L3 não muda, e exige nova preparação para mudanças em qualquer um dos quatro predecessores.",
+    "O texto distingue dependências de build, rotas de navegação e autoridade ou aceite semântico.",
+    "A comparação informada preserva os 18 títulos, as rotas de navegação, os outros dez corpos e os três demais L4.",
+    "O julgamento aplica-se ao delta v5r2 informado e não depende de decisão v4."
+  ]
+}

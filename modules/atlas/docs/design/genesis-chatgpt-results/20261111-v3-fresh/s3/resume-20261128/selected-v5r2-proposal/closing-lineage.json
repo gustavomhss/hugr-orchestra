@@ -1,0 +1,78 @@
+{
+  "schema": "s3-closing-lineage/v1",
+  "execution_id": "s3-v5r2-close-20261128",
+  "reviewers": {
+    "J1": "/root/s3_close_j1",
+    "J2": "/root/s3_close_j2"
+  },
+  "retained_bodies": [
+    {
+      "path": "bodies/l1-maestro.md",
+      "sha256": "75b4438d79ebd9667db94f03a6fea884329cd5c72e2c69f649eff1047e7b1918",
+      "byte_length": 19752
+    },
+    {
+      "path": "bodies/l1-relay.md",
+      "sha256": "369d2610ba4507a0950bd16cfce045dede276b67dee05f5d0086ef9ea503ffcb",
+      "byte_length": 23932
+    },
+    {
+      "path": "bodies/l1-integrations.md",
+      "sha256": "81685f16fb32aae6958671939413d121e4f5babaf01d3b9565b03a50f7842e8a",
+      "byte_length": 23985
+    },
+    {
+      "path": "bodies/l2-maestro.md",
+      "sha256": "5907c7745c2533529d3039f9d8635f76bd98aeefaa5612b8594723341d258012",
+      "byte_length": 6979
+    },
+    {
+      "path": "bodies/l2-relay.md",
+      "sha256": "ebeef855436f687189c081b5a47ade29a2e716b0284613daaa0515f32d333037",
+      "byte_length": 7235
+    },
+    {
+      "path": "bodies/l2-integrations.md",
+      "sha256": "90c2c94bf63580c676f88a7065fd3cadb4e6fd6332c99c9f9d9534d56086d259",
+      "byte_length": 6968
+    },
+    {
+      "path": "bodies/l3-flows.md",
+      "sha256": "17c3d7fdd7f693d66eefc29df3928d5bda449387db77a016a9b7b1f3cc3f0b99",
+      "byte_length": 13637
+    },
+    {
+      "path": "bodies/l4-ownership.md",
+      "sha256": "a09dfcf8b6733c20b36be5228d2bd315533473983c4d20af3a9d2e60e4fc0c4b",
+      "byte_length": 6934
+    },
+    {
+      "path": "bodies/l4-maintenance.md",
+      "sha256": "d5d7a91cfd94691f7c3221e65d87f7042f586c40d0aca9bf7868e5e34da8bb91",
+      "byte_length": 9724
+    },
+    {
+      "path": "bodies/l4-operational.md",
+      "sha256": "704d631906d268e2e326f23d85e9bb6dc80845a8e2191ef970bab1c24a8e34c1",
+      "byte_length": 9757
+    }
+  ],
+  "changed_semantic_review": {
+    "key": "s3-l4-entry",
+    "entry_sha256": "956c65d3b4948c12bd93ebd749efec92ef383fb5088f89cfdef4727b780fd790",
+    "source_proposal_sha256": "dcc695f58740aa528da5bffb4724517d93fd905cf71a517bc74234348741bc3e",
+    "oracle_sha256": "4e277381419bd52f23ca0bff3ce2a78341900a280e872b9ac2c51d2d60fc3304",
+    "decisions": [
+      {
+        "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/close-j1-entry.json",
+        "sha256": "6f1ea7109b485484a3d767d439579d171e245e189b98dc59c36a22806c1ca620"
+      },
+      {
+        "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/close-j2-entry.json",
+        "sha256": "65c16145a4d124821c3f571a6d701194ff961db2be3e45a142579f0125363391"
+      }
+    ]
+  },
+  "continuity": "New independent pair holds both remaining reviewer roles in this execution. Historical runtime-binding decisions are preserved without authority over the changed candidate. The same new pair reviews binding and consumers.",
+  "historical_limit": "The original complete S3 payload and the upper-layer originals remain unverified; the reviewed recovery lineage carries the original three L1 bodies and the seven byte-matched adopted bodies."
+}

@@ -1,0 +1,14 @@
+{
+  "reviewer": "J1",
+  "purpose": "s3-v5r2-entry-semantic",
+  "package_sha256": "dcc695f58740aa528da5bffb4724517d93fd905cf71a517bc74234348741bc3e",
+  "entry_sha256": "956c65d3b4948c12bd93ebd749efec92ef383fb5088f89cfdef4727b780fd790",
+  "oracle_sha256": "4e277381419bd52f23ca0bff3ce2a78341900a280e872b9ac2c51d2d60fc3304",
+  "verdict": "PASS",
+  "reasons": [
+    "Com base nas verificações fornecidas, o delta distingue navegação de dependências diretas de build e declara os quatro predecessores exatos, sem atribuir ownership, autoridade ou aceite semântico transitivo.",
+    "Os 18 H2 foram informados como exatos e únicos; a lista de navegação e os outros dez corpos permanecem inalterados.",
+    "Este parecer cobre somente a entrada v5r2, sem transferir aceite ou binding do v4 e sem presumir comportamento de runtime.",
+    "Falta a decisão independente do segundo juiz para satisfazer o critério da dupla; este parecer isolado não conclui a qualificação."
+  ]
+}
