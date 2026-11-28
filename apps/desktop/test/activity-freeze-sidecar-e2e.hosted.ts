@@ -130,6 +130,7 @@ async function child() {
   app.setPath("userData", join(root, "electron-user-data"))
   app.commandLine.appendSwitch("disable-gpu")
   await app.whenReady()
+  app.on("window-all-closed", () => {})
 
   const page = createServer((_request, response) => response.writeHead(200, { "content-type": "text/html" }).end(`<!doctype html>
     <meta charset="utf-8"><title>Activity freeze IPC fixture</title>
@@ -158,6 +159,7 @@ async function child() {
     write: (_stream, message) => log.push(message),
   })
   let window: InstanceType<typeof BrowserWindow> | undefined
+  let completed = false
   let dialogStep = 0
   const invokeFreeze = async (recordID: string, action: "suspend" | "resume", button: "default" | "confirm") => {
     dialogStep++
@@ -297,13 +299,14 @@ async function child() {
     }
     await writeFile(reportPath, JSON.stringify(result))
     childStage = "completed"
+    completed = true
     if (log.join("\n").includes(owned.password)) throw new Error("owned-sidecar credential entered desktop diagnostics")
     process.stdout.write(`${JSON.stringify(result)}\n`)
   } finally {
     window?.destroy()
     page.close()
     await owned.listener.stop()
-    app.quit()
+    if (completed) app.quit()
   }
 }
 
