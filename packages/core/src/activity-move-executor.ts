@@ -27,7 +27,8 @@ export type Adapter = {
   refuse: (target: Target, direction: Direction) => Promise<void>
 }
 
-export async function execute(adapter: Adapter, target: Target, direction: Direction): Promise<Result> {
+export async function execute(adapter: Adapter | undefined, target: Target, direction: Direction): Promise<Result> {
+  if (!adapter) return { outcome: "Refused" }
   if (!target.id.trim() || !target.generation.trim() || !target.identity.trim()) return { outcome: "Refused" }
   const captured = { ...target }
   try {

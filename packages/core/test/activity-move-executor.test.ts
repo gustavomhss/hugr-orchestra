@@ -76,3 +76,8 @@ test("failed preparation or settlement never clears the durable uncertainty", as
   expect(await ActivityMoveExecutor.execute(adapter, target, "move")).toEqual({ outcome: "Unknown" })
   expect(calls).toEqual(["reserve"])
 })
+
+test("refuses move and undo when no artifact owner supplies an authority", async () => {
+  expect(await ActivityMoveExecutor.execute(undefined, target, "move")).toEqual({ outcome: "Refused" })
+  expect(await ActivityMoveExecutor.execute(undefined, target, "undo")).toEqual({ outcome: "Refused" })
+})
