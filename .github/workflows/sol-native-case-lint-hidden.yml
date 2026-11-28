@@ -1,0 +1,41 @@
+name: SOL native case lint hidden paths
+on:
+  push:
+    branches: [sol-host-probe]
+    paths: [.github/workflows/sol-native-case-lint-hidden.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    if: github.repository == 'gustavomhss/hugr-orchestra' && github.actor == 'gustavomhss' && github.triggering_actor == 'gustavomhss'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 276e1c352210f88b750fb4a13f27865d9c9b2af9
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+      - name: Verify the exact case checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 276e1c352210f88b750fb4a13f27865d9c9b2af9
+          test "$(git rev-parse 'HEAD^{tree}')" = 70ff38906665c0663bf053ae2add1c3d13bafba5
+          test -z "$(git status --porcelain --untracked-files=all)"
+          git rev-parse HEAD 'HEAD^{tree}'
+      - name: Run hidden-path lint shard
+        shell: bash
+        env:
+          GOMEMLIMIT: 7GiB
+          GOMAXPROCS: '4'
+          RAYON_NUM_THREADS: '4'
+        run: |
+          set -euo pipefail
+          mapfile -t paths < <(git ls-tree --name-only -d HEAD | awk '$0 ~ /^\./')
+          while IFS= read -r file; do paths+=("$file"); done < <(git ls-tree --name-only HEAD | awk '$0 ~ /^\./ && /\.(ts|tsx|js|jsx|cjs|mjs|cts|mts)$/')
+          test "${#paths[@]}" -gt 0
+          printf 'Scope contains %s\n' "${paths[@]}"
+          bun run lint "${paths[@]}"
