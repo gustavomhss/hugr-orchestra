@@ -1,0 +1,120 @@
+import { expect, test } from "bun:test"
+import { Effect } from "effect"
+import { ActivityAttestation } from "@orchestra/schema/activity-attestation"
+import type { ActivityActionLedger } from "../src/activity-action-ledger"
+import type { ActivityAttestationLedger } from "../src/activity-attestation-ledger"
+import { ActivityAttestationPreview } from "../src/activity-attestation-preview"
+
+const request = (targetID = "session:one", generation = "4"): ActivityAttestation.Request => ({
+  kind: "landed-commits",
+  target: { targetID, generation },
+  objectIdentity: "git-object:abc",
+  commitSHAs: ["a".repeat(40)],
+  phrase: "I confirm these commits have landed.",
+})
+
+const evidence = (): { target: ActivityActionLedger.Target; proof: ActivityAttestationLedger.LiveProof } => ({
+  target: {
+    targetID: "session:one", kind: "object", label: "Snapshot one", owner: "session:owner",
+    identity: "git-object:abc", generation: "4", members: ["session:one"], dirty: false, eligible: ["attest"],
+  },
+  proof: {
+    objectIdentity: "git-object:abc", active: false, foreign: false, trackedDirty: false, cache: false,
+    uniqueCopy: false, snapshotState: "has-commits",
+  },
+})
+
+const approvalFor = (preview: ActivityAttestationPreview.Preview) => ({
+  previewID: preview.previewID,
+  kind: preview.kind,
+  targetID: preview.target.targetID,
+  generation: preview.target.generation,
+  identity: preview.objectIdentity,
+  statement: preview.statement,
+})
+
+function harness() {
+  let now = 100
+  let current = evidence()
+  const saved: ActivityAttestation.Receipt[] = []
+  const ledger: ActivityAttestationLedger.Interface = {
+    record: (input, authorization) => {
+      if (!authorization || typeof authorization !== "object") return Effect.succeed(undefined)
+      const receipt = {
+        ...input, receiptID: "receipt-one", actorID: "human:owner", actorKind: "human", approvalID: "approval-one",
+        approvedAt: now, authorizationDigest: "f".repeat(64),
+      } as ActivityAttestation.Receipt
+      saved.push(receipt)
+      return Effect.succeed(receipt)
+    },
+    list: () => Effect.succeed(saved),
+  }
+  const service = ActivityAttestationPreview.make(ledger, {
+    now: () => now,
+    readCurrent: () => Effect.succeed(structuredClone(current)),
+    verifyApproval: ({ preview, authorization }) => Effect.succeed(
+      JSON.stringify(authorization) === JSON.stringify(approvalFor(preview)),
+    ),
+  })
+  return {
+    service,
+    saved,
+    setNow: (value: number) => { now = value },
+    setEvidence: (value: typeof current) => { current = value },
+  }
+}
+
+test("R17 preview expires and cannot be approved after its deadline", async () => {
+  const f = harness()
+  const preview = await Effect.runPromise(f.service.preview(request()))
+  expect(preview).toBeDefined()
+  f.setNow(preview!.expiresAt)
+  expect(await Effect.runPromise(f.service.approve(preview!.previewID, approvalFor(preview!)))).toBeUndefined()
+})
+
+test("R17 approval is one-shot and rejects a wrong target or statement", async () => {
+  const f = harness()
+  const preview = await Effect.runPromise(f.service.preview(request()))
+  expect(preview).toBeDefined()
+  expect(await Effect.runPromise(f.service.approve(preview!.previewID, {
+    ...approvalFor(preview!), targetID: "session:neighbor",
+  }))).toBeUndefined()
+  expect(await Effect.runPromise(f.service.approve(preview!.previewID, {
+    ...approvalFor(preview!), statement: "I approve something else.",
+  }))).toBeUndefined()
+  const capability = await Effect.runPromise(f.service.approve(preview!.previewID, approvalFor(preview!)))
+  expect(capability).toBeDefined()
+  expect(await Effect.runPromise(f.service.confirm(capability!))).toBeDefined()
+  expect(await Effect.runPromise(f.service.confirm(capability!))).toBeUndefined()
+})
+
+test("R17 approval refuses when eligibility changes before confirmation", async () => {
+  const f = harness()
+  const preview = await Effect.runPromise(f.service.preview(request()))
+  const capability = await Effect.runPromise(f.service.approve(preview!.previewID, approvalFor(preview!)))
+  f.setEvidence({ ...evidence(), target: { ...evidence().target, eligible: [] } })
+  expect(await Effect.runPromise(f.service.confirm(capability!))).toBeUndefined()
+  expect(f.saved).toHaveLength(0)
+})
+
+test("R17 confirmation records the exact previewed request and receipt kind", async () => {
+  const f = harness()
+  const submitted = request()
+  const preview = await Effect.runPromise(f.service.preview(submitted))
+  const authorization = approvalFor(preview!)
+  const capability = await Effect.runPromise(f.service.approve(preview!.previewID, authorization))
+  authorization.statement = "Changed after approval."
+  const receipt = await Effect.runPromise(f.service.confirm(capability!))
+  expect(receipt).toMatchObject({
+    kind: "landed-commits", target: submitted.target, objectIdentity: submitted.objectIdentity,
+    commitSHAs: submitted.commitSHAs, phrase: submitted.phrase,
+  })
+  expect(f.saved).toHaveLength(1)
+})
+
+test("R17 preview stays unavailable without the evidence and approval producers", async () => {
+  const disabled = ActivityAttestationPreview.make({
+    record: () => Effect.succeed(undefined), list: () => Effect.succeed([]),
+  })
+  expect(await Effect.runPromise(disabled.preview(request()))).toBeUndefined()
+})

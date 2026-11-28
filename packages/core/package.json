@@ -26,6 +26,7 @@
     "./activity-freeze-service": "./src/activity-freeze-service.ts",
     "./activity-action-ledger": "./src/activity-action-ledger.ts",
     "./activity-attestation-ledger": "./src/activity-attestation-ledger.ts",
+    "./activity-attestation-preview": "./src/activity-attestation-preview.ts",
     "./activity-disk": "./src/activity-disk.ts",
     "./activity-docker": "./src/activity-docker.ts",
     "./activity-external-cache": "./src/activity-external-cache.ts",
