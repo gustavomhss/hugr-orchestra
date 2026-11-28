@@ -2,11 +2,12 @@ export * as ActivityEmptyLedger from "./activity-empty-ledger"
 
 import { ActivityArm } from "@orchestra/schema/activity-arm"
 import { ActivityEmpty } from "@orchestra/schema/activity-empty"
-import { and, asc, eq, inArray, or } from "drizzle-orm"
+import { and, asc, eq, inArray, or, type SQLWrapper } from "drizzle-orm"
 import { Effect, Option } from "effect"
 import type { Database } from "./database/database"
 import { ActivityApplyTable } from "./activity-apply.sql"
 import { ActivityArmTable } from "./activity-arm.sql"
+import { ActivityEmptyFence } from "./activity-empty-fence"
 import { ActivityEmptyBatchTable, ActivityEmptyMemberTable } from "./activity-empty-ledger.sql"
 import { ActivityRestoreTable } from "./activity-restore.sql"
 
@@ -224,9 +225,8 @@ function readMembers(database: Pick<Database.Interface["db"], "select">) {
 export function unknownConflict(database: Pick<Database.Interface["db"], "select">, item: ConflictItem) {
   return Effect.gen(function* () {
     const targetID = item.target.targetID
-    const paths = [item.source, item.destination]
-    const pathMatch = (source: typeof ActivityApplyTable.source, destination: typeof ActivityApplyTable.destination) => or(
-      eq(source, paths[0]!), eq(source, paths[1]!), eq(destination, paths[0]!), eq(destination, paths[1]!),
+    const pathMatch = (source: SQLWrapper, destination: SQLWrapper) => or(
+      eq(source, item.source), eq(source, item.destination), eq(destination, item.source), eq(destination, item.destination),
     )
     const apply = yield* database.select({ targetID: ActivityApplyTable.target_id }).from(ActivityApplyTable).where(and(
       eq(ActivityApplyTable.outcome, "Unknown"), or(eq(ActivityApplyTable.target_id, targetID),
@@ -238,12 +238,9 @@ export function unknownConflict(database: Pick<Database.Interface["db"], "select
         eq(ActivityRestoreTable.identity, item.identity), pathMatch(ActivityRestoreTable.source, ActivityRestoreTable.destination)),
     )).get().pipe(Effect.orDie)
     if (restore) return true
-    return !!(yield* database.select({ targetID: ActivityEmptyMemberTable.target_id }).from(ActivityEmptyMemberTable)
-      .innerJoin(ActivityEmptyBatchTable, eq(ActivityEmptyMemberTable.reservation_id, ActivityEmptyBatchTable.reservation_id))
-      .where(and(or(eq(ActivityEmptyBatchTable.phase, "reserved"), eq(ActivityEmptyBatchTable.phase, "unknown")),
-        or(eq(ActivityEmptyMemberTable.target_id, targetID), eq(ActivityEmptyMemberTable.identity, item.identity),
-          pathMatch(ActivityEmptyMemberTable.source, ActivityEmptyMemberTable.destination))))
-      .get().pipe(Effect.orDie))
+    return !!(yield* ActivityEmptyFence.unresolved(database, {
+      targetID, source: item.source, destination: item.destination, identity: item.identity,
+    }).get())
   })
 }
 

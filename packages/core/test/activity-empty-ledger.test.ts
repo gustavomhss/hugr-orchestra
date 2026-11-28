@@ -3,8 +3,8 @@ import path from "node:path"
 import { Effect } from "effect"
 import { ActivityArmTable } from "../src/activity-arm.sql"
 import { ActivityApplyTable } from "../src/activity-apply.sql"
-import { ActivityActionLedgerTable } from "../src/activity-action-ledger.sql"
 import { ActivityEmptyLedger } from "../src/activity-empty-ledger"
+import { ActivityRestoreService } from "../src/activity-restore"
 import { ActivityRestoreTable } from "../src/activity-restore.sql"
 import { Database } from "../src/database/database"
 import { tmpdir } from "./fixture/tmpdir"
@@ -19,12 +19,6 @@ const ids = {
 
 async function seed(database: Database.Interface, targetID = ids.target, applyOutcome: "Out" | "Unknown" | "Refused" = "Out") {
   await Effect.runPromise(Effect.gen(function* () {
-    yield* database.db.run(sql`CREATE TABLE activity_empty_batch (reservation_id TEXT PRIMARY KEY, preview_id TEXT NOT NULL UNIQUE, reserved_at INTEGER NOT NULL, phase TEXT NOT NULL)`)
-    yield* database.db.run(sql`CREATE TABLE activity_empty_member (reservation_id TEXT NOT NULL REFERENCES activity_empty_batch(reservation_id), target_id TEXT NOT NULL, generation TEXT NOT NULL, apply_id TEXT NOT NULL, approval_id TEXT NOT NULL, source TEXT NOT NULL, destination TEXT NOT NULL, identity TEXT NOT NULL, UNIQUE (reservation_id, target_id))`)
-    yield* database.db.insert(ActivityActionLedgerTable).values({
-      target_id: targetID, generation: "1",
-      observation: { targetID, kind: "object", label: "/source", owner: "owner", identity: "native-id", eligible: ["empty"], members: [], dirty: null },
-    }).run()
     yield* database.db.insert(ActivityArmTable).values({
       approval_id: ids.approval, target_id: targetID, generation: "1", approved_at: 2,
       snapshot: { targetID, generation: "1", kind: "object", label: "/source", owner: "owner", identity: "native-id", eligible: ["empty"], members: [], dirty: null },
@@ -46,6 +40,9 @@ test("preview contains the exact complete distinct active Apply Out set", async 
     const preview = yield* ledger.preview()
     expect(preview?.targets.map((target) => target.targetID)).toEqual([ids.target])
     expect(yield* ledger.confirm({ previewID: preview!.previewID })).toMatchObject({ outcome: "Unknown", targets: [{ targetID: ids.target }] })
+    const restore = ActivityRestoreService.make(database, { authority: { prepare: () => Effect.die("must be fenced") } })
+    expect((yield* restore.state()).rows).toMatchObject([{ targetID: ids.target, outcome: "Unknown" }])
+    expect(yield* restore.preview({ approvalID: ids.approval, targetID: ids.target, generation: "1" })).toBeUndefined()
   }).pipe(Effect.provide(Database.layerFromPath(path.join(directory.path, "activity.sqlite"))), Effect.scoped))
 })
 
@@ -100,5 +97,20 @@ test("verified restores are removed from the active set", async () => {
       identity: "native-id", outcome: "Restored",
     }).run()
     expect(yield* ActivityEmptyLedger.make(database, { empty: async () => "Unknown" }).preview()).toBeUndefined()
+  }).pipe(Effect.provide(Database.layerFromPath(path.join(directory.path, "activity.sqlite"))), Effect.scoped))
+})
+
+test("an effect without durable settlement remains Unknown", async () => {
+  await using directory = await tmpdir()
+  await Effect.runPromise(Effect.gen(function* () {
+    const database = yield* Database.Service
+    yield* Effect.promise(() => seed(database))
+    yield* database.db.run(sql`CREATE TRIGGER refuse_empty_settlement BEFORE UPDATE OF phase ON activity_empty_batch
+      BEGIN SELECT RAISE(ABORT, 'fixture refused the update'); END`)
+    const ledger = ActivityEmptyLedger.make(database, { empty: async () => "Verified" })
+    const preview = yield* ledger.preview()
+    expect(preview).toBeDefined()
+    expect(yield* ledger.confirm({ previewID: preview!.previewID })).toMatchObject({ outcome: "Unknown" })
+    expect(yield* ledger.state()).toMatchObject({ canEmpty: false, rows: [{ phase: "unknown" }] })
   }).pipe(Effect.provide(Database.layerFromPath(path.join(directory.path, "activity.sqlite"))), Effect.scoped))
 })
