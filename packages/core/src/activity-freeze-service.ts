@@ -4,6 +4,7 @@ import type { ActivityFreeze } from "@orchestra/schema/activity-freeze"
 import { Effect } from "effect"
 import { ActivityActionLedger } from "./activity-action-ledger"
 import { ActivityMonitor } from "./activity-monitor"
+import { ActivityProcessFence } from "./activity-process-fence"
 import { ActivitySuspensionExecutor } from "./activity-suspension-executor"
 import { ActivitySuspensionLedger } from "./activity-suspension-ledger"
 import { Database } from "./database/database"
@@ -20,7 +21,6 @@ export function make(database: Database.Interface, options?: { now?: () => numbe
   const suspension = ActivitySuspensionLedger.make(database, crypto.randomUUID())
   const ledger = ActivityActionLedger.make.pipe(Effect.provideService(Database.Service, database))
   const previews = new Map<string, { preview: ActivityFreeze.Preview; mark: ActivitySuspensionLedger.Record | undefined }>()
-  const locked = new Set<string>()
 
   const reading = (recordID: string) => Effect.gen(function* () {
     const control = yield* Effect.tryPromise(() => observe(recordID)).pipe(Effect.catch(() => Effect.succeed(undefined)))
@@ -64,9 +64,8 @@ export function make(database: Database.Interface, options?: { now?: () => numbe
       return Effect.suspend(() => {
         const stored = previews.get(input.previewID)
         previews.delete(input.previewID)
-        if (!stored || stored.preview.expiresAt <= now() || locked.has(stored.preview.treeID)) return Effect.succeed(undefined)
+        if (!stored || stored.preview.expiresAt <= now() || !ActivityProcessFence.acquire(stored.preview.treeID)) return Effect.succeed(undefined)
         const preview = stored.preview
-        locked.add(preview.treeID)
         return Effect.gen(function* () {
           const current = yield* reading(preview.target.targetID)
           if (!current || current.next !== preview.action || current.control.identity !== preview.treeID ||
@@ -85,7 +84,7 @@ export function make(database: Database.Interface, options?: { now?: () => numbe
           if (!result || result.phase === "suspending" || result.phase === "resuming") return
           return { previewID: preview.previewID, target: { targetID: preview.target.targetID, generation: preview.target.generation },
             treeID: preview.treeID, member: preview.member, action: preview.action, markID: result.markID, phase: result.phase }
-        }).pipe(Effect.ensuring(Effect.sync(() => locked.delete(preview.treeID))))
+        }).pipe(Effect.ensuring(Effect.sync(() => ActivityProcessFence.release(preview.treeID))))
       })
     },
   }
