@@ -108,9 +108,9 @@ export async function quarantineLinuxProtected(root: string): Promise<ProtectedQ
     ...(typeof candidate.quarantineProtectedDisposeBatch === "function" &&
       typeof candidate.quarantineProtectedDisposeBatchAvailable === "function" && candidate.quarantineProtectedDisposeBatchAvailable()
       ? { quarantineProtectedDisposeBatch: async (selectedRoot: string, items: readonly { path: string; identity: string }[]) => {
+        if (selectedRoot !== root || items.length === 0 || items.length > 16) return "refused" as const
         const captured = items.map((item) => ({ path: item.path, identity: item.identity }))
-        if (selectedRoot !== root || captured.length === 0 || captured.length > 16 ||
-          new Set(captured.map((item) => item.path)).size !== captured.length ||
+        if (new Set(captured.map((item) => item.path)).size !== captured.length ||
           new Set(captured.map((item) => item.identity)).size !== captured.length || captured.some((item) =>
             path.dirname(item.path) !== path.join(root, "quarantine") || path.resolve(item.path) !== item.path ||
             !/^q-[a-f0-9]{64}$/.test(path.basename(item.path)) || !/^\d+:[1-9]\d*$/.test(item.identity))) return "refused" as const
