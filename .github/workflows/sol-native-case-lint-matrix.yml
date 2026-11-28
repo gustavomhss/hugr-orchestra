@@ -1,0 +1,72 @@
+name: SOL native case lint by directory
+on:
+  push:
+    branches: [sol-host-probe]
+    paths: [.github/workflows/sol-native-case-lint-matrix.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    if: github.repository == 'gustavomhss/hugr-orchestra' && github.actor == 'gustavomhss' && github.triggering_actor == 'gustavomhss'
+    name: lint (${{ matrix.scope }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        scope: [core, app-shell, atlas, apps, packages, modules, root]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 276e1c352210f88b750fb4a13f27865d9c9b2af9
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+      - name: Verify the exact case checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 276e1c352210f88b750fb4a13f27865d9c9b2af9
+          test "$(git rev-parse 'HEAD^{tree}')" = 70ff38906665c0663bf053ae2add1c3d13bafba5
+          test -z "$(git status --porcelain --untracked-files=all)"
+          git rev-parse HEAD 'HEAD^{tree}'
+      - name: Run lint shard
+        shell: bash
+        env:
+          SCOPE: ${{ matrix.scope }}
+          GOMEMLIMIT: 7GiB
+          GOMAXPROCS: '4'
+          RAYON_NUM_THREADS: '4'
+        run: |
+          set -euo pipefail
+          case "$SCOPE" in
+            core) paths=(packages/core) ;;
+            app-shell) paths=(packages/app-shell) ;;
+            atlas) paths=(modules/atlas) ;;
+            apps) paths=(apps) ;;
+            packages)
+              mapfile -t paths < <(git ls-tree --name-only HEAD:packages | awk '$0 != "core" && $0 != "app-shell" { print "packages/" $0 }')
+              ;;
+            modules)
+              mapfile -t paths < <(git ls-tree --name-only HEAD:modules | awk '$0 != "atlas" { print "modules/" $0 }')
+              ;;
+            root)
+              mapfile -t paths < <(git ls-tree --name-only -d HEAD | awk '$0 !~ /^\./ && $0 != "apps" && $0 != "modules" && $0 != "packages"')
+              while IFS= read -r file; do paths+=("$file"); done < <(git ls-tree --name-only HEAD | awk '$0 !~ /^\./ && /\.(ts|tsx|js|jsx|cjs|mjs|cts|mts)$/')
+              ;;
+            *) exit 2 ;;
+          esac
+          test "${#paths[@]}" -gt 0
+          printf 'Scope contains %s\n' "${paths[@]}"
+          bun run lint "${paths[@]}"
+  summarize:
+    name: lint aggregate
+    needs: lint
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require all lint shards
+        env:
+          LINT_RESULT: ${{ needs.lint.result }}
+        run: test "$LINT_RESULT" = success
