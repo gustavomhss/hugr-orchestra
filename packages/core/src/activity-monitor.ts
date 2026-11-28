@@ -193,7 +193,23 @@ export function make(now: () => number = Date.now) {
         invalidateFootprint(entry)
         entry.record = { ...entry.record, state: "unknown" }
       }
-      void child.wait().then(rootExited, rootExited)
+      void child.wait().then((result: unknown) => {
+        rootExited()
+        if (entries.get(entry.record.recordID) !== entry || entry.child.deref() !== child || child.treeId !== supervisorID ||
+          !supervisorID || result === null || typeof result !== "object" || Array.isArray(result) ||
+          Reflect.get(result, "reason") !== "memory_exceeded") return
+        const value: unknown = Reflect.get(result, "memoryLimit")
+        if (value === null || value === undefined || typeof value !== "object" || Array.isArray(value)) return
+        const treeId: unknown = Reflect.get(value, "treeId")
+        const rssBytes: unknown = Reflect.get(value, "rssBytes")
+        const limitBytes: unknown = Reflect.get(value, "limitBytes")
+        const sampledAt: unknown = Reflect.get(value, "sampledAt")
+        if (typeof treeId !== "string" || treeId !== supervisorID || typeof rssBytes !== "number" ||
+          typeof limitBytes !== "number" || typeof sampledAt !== "number" || !Number.isSafeInteger(rssBytes) ||
+          !Number.isSafeInteger(limitBytes) || !Number.isSafeInteger(sampledAt) || rssBytes <= limitBytes ||
+          rssBytes < 0 || limitBytes < 0 || sampledAt < 0) return
+        entry.record = { ...entry.record, memoryLimit: { treeId, rssBytes, limitBytes, sampledAt } }
+      }, rootExited)
       return entry.record.recordID
     },
     complete(input: { sessionID: string; assistantMessageID: string; tool: string; callID: string; finishedAt: number }) {
