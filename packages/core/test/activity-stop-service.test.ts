@@ -118,7 +118,7 @@ test("selects a partial stop only with explicit complete selective capability an
     const actions = yield* ActivityActionLedger.make
     const marks = ActivitySuspensionLedger.make(database, "partial-owner")
     const target = yield* actions.record({ targetID: recordID, kind: "tree", label: "worker", owner: "server",
-      identity: "native-tree", members: ["1:1", "2:2", "3:3"], dirty: null, eligible: ["suspend", "resume"] })
+      identity: "native-tree", members: ["1:1", "2:2", "3:3"], dirty: null, eligible: ["suspend", "resume", "stop-tree"] })
     const scope = { treeID: recordID, generation: target.generation }
     const attempt = yield* marks.beginSuspend({ scope, members: target.members })
     yield* marks.settle({ scope, markID: attempt!.markID, attemptID: attempt!.pending!.id,
@@ -145,5 +145,43 @@ test("selects a partial stop only with explicit complete selective capability an
     expect(resumed).toBeDefined()
     expect(yield* service.confirm({ previewID: changed!.previewID })).toBeUndefined()
     expect(state.calls).toHaveLength(1)
+  }).pipe(Effect.provide(Database.layerFromPath(path.join(directory.path, "activity.sqlite"))), Effect.scoped))
+})
+
+test("partial stop refuses a mark whose generation never authorized stop", async () => {
+  await using directory = await tmpdir()
+  await Effect.runPromise(Effect.gen(function* () {
+    const database = yield* Database.Service
+    const actions = yield* ActivityActionLedger.make
+    const marks = ActivitySuspensionLedger.make(database, "partial-owner")
+    const target = yield* actions.record({ targetID: recordID, kind: "tree", label: "worker", owner: "server",
+      identity: "native-tree", members: ["1:1", "2:2"], dirty: null, eligible: ["suspend", "resume"] })
+    const scope = { treeID: recordID, generation: target.generation }
+    const attempt = yield* marks.beginSuspend({ scope, members: target.members })
+    yield* marks.settle({ scope, markID: attempt!.markID, attemptID: attempt!.pending!.id,
+      outcomes: [{ memberID: "1:1", effect: "changed" }, { memberID: "2:2", effect: "unchanged" }] })
+    const observe = async () => ({ identity: "native-tree", label: "worker", owner: "server", members: ["1:1", "2:2"],
+      stop: async (members: readonly string[]) => members.map(() => "exited" as const) })
+    const service = ActivityStopService.make(database, { observe, partial: async () => ({ ...await observe(), complete: true, selective: true }) })
+    expect(yield* service.preview({ recordID })).toBeUndefined()
+  }).pipe(Effect.provide(Database.layerFromPath(path.join(directory.path, "activity.sqlite"))), Effect.scoped))
+})
+
+test("keeps an unknown member fenced after a disjoint successful stop", async () => {
+  await using directory = await tmpdir()
+  await Effect.runPromise(Effect.gen(function* () {
+    const database = yield* Database.Service
+    const state = { member: "1:1", calls: [] as string[] }
+    const service = ActivityStopService.make(database, { observe: async () => ({ identity: "native-tree", label: "worker", owner: "server",
+      members: [state.member], stop: async (members) => { state.calls.push(members[0]); return [members[0] === "1:1" ? "unknown" as const : "exited" as const] } }) })
+    const first = yield* service.preview({ recordID })
+    expect((yield* service.confirm({ previewID: first!.previewID }))?.outcomes[0].state).toBe("unknown")
+    state.member = "2:2"
+    const second = yield* service.preview({ recordID })
+    expect((yield* service.confirm({ previewID: second!.previewID }))?.outcomes[0].state).toBe("exited")
+    state.member = "1:1"
+    const retry = yield* service.preview({ recordID })
+    expect(yield* service.confirm({ previewID: retry!.previewID })).toBeUndefined()
+    expect(state.calls).toEqual(["1:1", "2:2"])
   }).pipe(Effect.provide(Database.layerFromPath(path.join(directory.path, "activity.sqlite"))), Effect.scoped))
 })

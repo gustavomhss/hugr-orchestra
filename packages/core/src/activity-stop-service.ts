@@ -35,7 +35,7 @@ export function make(database: Database.Interface, options?: { now?: () => numbe
       if (!options?.partial) return
       const native = yield* Effect.tryPromise(() => options.partial!(recordID)).pipe(Effect.catch(() => Effect.succeed(undefined)))
       if (!native || native.complete !== true || native.selective !== true || native.identity !== control.identity || JSON.stringify([...native.members].sort()) !== JSON.stringify([...control.members].sort())) return
-      const captured = yield* actionLedger.capture("suspend", [{ targetID: recordID, generation: journal.scope.generation }])
+      const captured = yield* actionLedger.capture("stop-tree", [{ targetID: recordID, generation: journal.scope.generation }])
       const target = captured?.[0]
       if (!target || target.identity !== native.identity || JSON.stringify([...target.members].sort()) !== JSON.stringify([...native.members].sort())) return
       const members = ActivityStopPartial.select({ target, mark: journal,
@@ -81,16 +81,18 @@ export function make(database: Database.Interface, options?: { now?: () => numbe
             JSON.stringify(reading.control.members) !== JSON.stringify(stored.inventory) ||
             JSON.stringify(reading.mark) !== JSON.stringify(stored.mark)) return
           const actionLedger = yield* ledger
-          if (!(yield* actionLedger.capture(stored.mark ? "suspend" : "stop-tree", [preview.target])) || now() >= preview.expiresAt) return
+          if (!(yield* actionLedger.capture("stop-tree", [preview.target])) || now() >= preview.expiresAt) return
           if (preview.members.some((member) => uncertain.get(recordID)?.has(member))) return
           // Fence the dispatch before crossing the native boundary; only a fully observed receipt clears it.
-          uncertain.set(recordID, new Set(preview.members))
+          uncertain.set(recordID, new Set([...(uncertain.get(recordID) ?? []), ...preview.members]))
           const result = yield* Effect.tryPromise(() => reading.control.stop(preview.members)).pipe(Effect.catch(() => Effect.succeed(undefined)))
           const valid = Array.isArray(result) && result.length === preview.members.length &&
             result.every((state) => state === "exited" || state === "unknown")
           const states = valid ? result : preview.members.map(() => "unknown" as const)
           const unresolved = preview.members.filter((_member, index) => states[index] === "unknown")
-          if (unresolved.length) uncertain.set(recordID, new Set(unresolved))
+          const remaining = new Set([...(uncertain.get(recordID) ?? [])].filter((member) => !preview.members.includes(member)))
+          unresolved.forEach((member) => remaining.add(member))
+          if (remaining.size) uncertain.set(recordID, remaining)
           else uncertain.delete(recordID)
           return { previewID: preview.previewID, target: preview.target, treeID: preview.treeID,
             outcomes: preview.members.map((member, index) => ({ member, state: states[index] })) }
