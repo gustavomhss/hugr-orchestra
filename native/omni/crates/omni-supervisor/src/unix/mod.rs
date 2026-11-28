@@ -145,6 +145,11 @@ impl Sup {
         let info = info
             | if sup.isolation.is_some() {
                 omni_proto::INFO_MEMBER_FREEZE
+                    | if sup.executable_policy.is_some() {
+                        omni_proto::INFO_SELECTIVE_STOP
+                    } else {
+                        0
+                    }
             } else {
                 0
             };
@@ -262,8 +267,14 @@ impl Sup {
         }
         Ok(())
     }
-
     fn handle(&mut self, msg: Msg) -> Result<(), Closed> {
+        let msg = match msg {
+            Msg::ControlStop { req, id, members } => {
+                self.control_stop(req, id, members);
+                return Ok(());
+            }
+            msg => msg,
+        };
         let (trees, out) = (&mut self.trees, &mut self.out);
         match msg {
             Msg::Spawn(s) => self.spawn(s)?,
@@ -278,13 +289,6 @@ impl Sup {
                 member,
                 paused,
             } => member_control::freeze(trees, req, id, member, paused, out),
-            Msg::ControlStop { req, id, .. } => {
-                out.push(Msg::Ack {
-                    req,
-                    id,
-                    result: Ack::Error,
-                });
-            }
             Msg::List { req, id } => trees.list(req, id, out),
             Msg::Observe { req, id } => out.extend(self.observation.start(req, id, trees)),
             Msg::ObserveFootprint { req, id } => out.extend(self.observation.start_with(req, id, trees, true)),
@@ -293,7 +297,6 @@ impl Sup {
         }
         Ok(())
     }
-
     /// Queues pending messages and sends what fits.
     fn emit(&mut self) {
         self.queue_out();
@@ -303,7 +306,6 @@ impl Sup {
             self.channel_closed(closed, Instant::now());
         }
     }
-
     /// Moves pending messages to the channel queue without sending (so it cannot notice host death). A list
     /// too large for one frame becomes `Ack error`.
     fn queue_out(&mut self) {
@@ -327,7 +329,6 @@ impl Sup {
             }
         }
     }
-
     /// One `poll`: what became ready. It does not block while complete requests wait in the buffer.
     fn wait(&self) -> Ready {
         let alive = self.exit_by.is_none();
@@ -343,7 +344,6 @@ impl Sup {
         }
         let execs = self.trees.exec_fds();
         fds.extend(execs.iter().map(|&(_, fd)| pollfd(fd, libc::POLLIN)));
-
         let now = Instant::now();
         #[cfg(target_os = "linux")]
         let isolated = self
