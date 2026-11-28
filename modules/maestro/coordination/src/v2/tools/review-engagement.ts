@@ -218,7 +218,7 @@ function perform(params: ReviewEngagementPolicyV2.Input, input: Input, parent: S
           // History is already retained under the collector's shared quotas; CODE keeps its existing retention.
           ...(retain ? { retain: (artifact: { readonly uri: string; readonly text: string }) =>
             artifact.uri.startsWith(`history:${lead}/`) ? Effect.void : retain(artifact) } : {}),
-          history: (historyInput, context, bindingActive) => Effect.gen(function* () {
+          history: (historyInput, context, bindingActive, signal) => Effect.gen(function* () {
             if (context.sessionID !== lead)
               return yield* failure("engagement-history-owner", "history is bound to the original lead")
             const started = yield* Clock.currentTimeMillis
@@ -235,7 +235,7 @@ function perform(params: ReviewEngagementPolicyV2.Input, input: Input, parent: S
                 repository: worktree, inputHash: identity.inputHash,
                 source: { sha256: source.sha256, commit: source.commit, files }, budget: admitted.budget,
                 call: { sessionID: context.sessionID, assistantMessageID: context.assistantMessageID,
-                  toolCallID: context.toolCallID }, active: fence,
+                  toolCallID: context.toolCallID }, active: fence, signal,
               }).pipe(Effect.provideService(AppProcess.Service, input.processes))
               yield* fence
               yield* collector.history({ input: historyInput, result: read.result,

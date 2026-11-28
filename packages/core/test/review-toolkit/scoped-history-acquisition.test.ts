@@ -25,6 +25,8 @@ test("acquires ordinary and linked worktree objects and respects a closed acquis
   await writeFile(path.join(shard, object), "object bytes")
   const expired = await Omni.reviewHistoryProjection(workspace.repository, workspace.scratch, false, 0)
   expect(await expired.finished).toBe("deadline")
+  const cancelled = await Omni.reviewHistoryProjection(workspace.repository, workspace.scratch, false, 30_000, AbortSignal.abort())
+  expect(await cancelled.finished).toBe("deadline")
   expect(await readdir(workspace.scratch)).toEqual([])
   const ordinary = await Omni.reviewHistoryProjection(workspace.repository, workspace.scratch, false, 30_000)
   expect((await ordinary.finished) ?? null).toBeNull()

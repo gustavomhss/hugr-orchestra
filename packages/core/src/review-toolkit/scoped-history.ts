@@ -38,6 +38,7 @@ export type Context = {
   readonly budget: { readonly startedAt: number; readonly deadlineAt: number }
   readonly call: Call
   readonly active: Effect.Effect<void, Tool.Failure>
+  readonly signal?: AbortSignal
 }
 export type Result = ReviewHistory.Result & { readonly result: Envelope }
 
@@ -148,7 +149,9 @@ export const run = Effect.fn("ReviewScopedHistory.run")(function* (input: Review
     const remaining = Math.max(1, Math.ceil(deadline - (yield* Clock.currentTimeMillis)))
     const refused = yield* Effect.acquireUseRelease(
       Effect.tryPromise({
-        try: () => Omni.reviewHistoryProjection(context.repository, directory, context.source.commit.length === 64, remaining),
+        try: () => Omni.reviewHistoryProjection(
+          context.repository, directory, context.source.commit.length === 64, remaining, context.signal,
+        ),
         catch: () => failure("repository-unavailable"),
       }),
       (job) => io(() => job.finished),

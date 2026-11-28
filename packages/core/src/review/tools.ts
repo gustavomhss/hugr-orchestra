@@ -74,7 +74,8 @@ export type Binding = {
   /** The repository `review_history` reads. */
   readonly repository: string
   /** Host-owned scoped history; admission carries the exact binding instance across every await. */
-  readonly history?: (input: ReviewHistory.Input, context: Tool.Context, active: Effect.Effect<void, Tool.Failure>) =>
+  readonly history?: (input: ReviewHistory.Input, context: Tool.Context, active: Effect.Effect<void, Tool.Failure>,
+    signal?: AbortSignal) =>
     Effect.Effect<ReviewHistory.Result, Tool.Failure>
   readonly codeSource?: Effect.Effect<CodeSource, Tool.Failure, Scope.Scope>
   /** Lens children: the Session's lens and `ReviewAnalyze.page` (review-toolkit/analyze.ts) over the review's retained run. */
@@ -101,20 +102,21 @@ export type Services = {
 }
 
 // Process-local, as the review's Sessions are: a review runs in the process that drains its Sessions.
-const bindings = new Map<string, { readonly binding: Binding }>()
+const bindings = new Map<string, { readonly binding: Binding; readonly history?: AbortController }>()
 
 /** Binds a review Session for the life of the scope. */
 export const bind = (sessionID: string, binding: Binding) =>
   Effect.acquireRelease(
     Effect.gen(function* () {
       if (bindings.has(sessionID)) return yield* new Tool.Failure({ message: `review Session ${sessionID} is already bound` })
-      const lifetime = { binding }
+      const lifetime = { binding, ...(binding.history ? { history: new AbortController() } : {}) }
       bindings.set(sessionID, lifetime)
       return lifetime
     }),
     (lifetime) =>
       Effect.sync(() => {
         if (bindings.get(sessionID) === lifetime) bindings.delete(sessionID)
+        lifetime.history?.abort()
       }),
   ).pipe(Effect.as(undefined))
 
@@ -224,7 +226,7 @@ export function tools(services: Services) {
           const binding = yield* bound(names.history, context)
           yield* active
           if (binding.history) {
-            const read = yield* binding.history(input, context, active)
+            const read = yield* binding.history(input, context, active, lifetime?.history?.signal)
             yield* active
             if (binding.retain) {
               yield* binding.retain({ uri: read.uri, text: read.raw })
