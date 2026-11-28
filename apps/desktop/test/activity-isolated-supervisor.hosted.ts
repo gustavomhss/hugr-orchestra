@@ -22,7 +22,7 @@ test.skipIf(process.platform !== "linux" || process.env.ORCHESTRA_ACTIVITY_SIDEC
   async () => {
     expectSpawn(import.meta.path)
     const omni = await Omni.load()
-    const options = { memberIsolation: true, cwd: "/tmp", inheritEnv: false } as const
+    const options = { memberIsolation: true, cwd: "/tmp", inheritEnv: false, stdin: "pipe" } as const
     const first = omni.spawn("/usr/bin/cat", [], options)
     const second = omni.spawn("/usr/bin/cat", [], options)
     try {
