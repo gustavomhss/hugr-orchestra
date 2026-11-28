@@ -115,8 +115,13 @@ fn protected_quarantine() {
     assert_eq!(protected_linux::dispose_protected_batch(&root, &[(&destination, &first_id), (&second, "0:0")]), "refused");
     assert_eq!(std::fs::read(format!("{second}/nested/file")).unwrap(), b"retained");
     assert_eq!(protected_linux::inspect(&root, &destination).unwrap(), Some(first_id.clone()));
+    std::fs::hard_link(format!("{second}/nested/file"), format!("{second}/hardlink")).unwrap();
+    assert_eq!(protected_linux::dispose_protected_batch(&root, &[(&destination, &first_id), (&second, &second_id)]), "refused");
+    assert_eq!(protected_linux::inspect(&root, &destination).unwrap(), Some(first_id.clone()));
+    std::fs::remove_file(format!("{second}/hardlink")).unwrap();
     assert_eq!(protected_linux::dispose_protected_batch(&root, &[(&destination, &first_id), (&second, &second_id)]), "accepted");
     assert_eq!(protected_linux::inspect(&root, &destination).unwrap(), None);
     assert_eq!(protected_linux::inspect(&root, &second).unwrap(), None);
+    assert!(std::path::Path::new("/etc/passwd").is_file());
     std::fs::remove_dir_all(base).unwrap();
 }
