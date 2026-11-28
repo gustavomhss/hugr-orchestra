@@ -4,7 +4,7 @@ import { ActivityPrivateChannel } from "@orchestra/schema/activity-private-chann
 import { Effect } from "effect"
 import { ActivityPrivateChannelServer } from "../src/activity-private-channel"
 
-test("Apply and Restore bind signed requests to one operation and reject replay", async () => {
+test("privileged custody binds signed Apply, Restore and Empty to one operation and rejects replay", async () => {
   const secret = crypto.getRandomValues(new Uint8Array(32))
   const signer = await ActivityPrivateChannel.signer(secret)
   const binding = { approvalID: "arm-1", targetID: "object-1", generation: "2" }
@@ -13,9 +13,18 @@ test("Apply and Restore bind signed requests to one operation and reject replay"
   let reads = 0
   let confirms = 0
   let restores = 0
+  let emptied = 0
+  const emptyID = crypto.randomUUID()
   const channel = await ActivityPrivateChannelServer.acquire(
     Readable.from([Buffer.from(ActivityPrivateChannel.frame(secret))]), new AbortController().signal,
-    undefined, undefined, undefined, undefined,
+    undefined, undefined, {
+      state: () => Effect.succeed({ rows: [], canEmpty: false, partial: false }),
+      preview: () => Effect.succeed(undefined),
+      confirm: () => Effect.sync(() => {
+        emptied++
+        return { previewID: emptyID, targets: [{ targetID: binding.targetID, generation: binding.generation }], outcome: "Verified" }
+      }),
+    }, undefined,
     {
       state: () => Effect.sync(() => {
         reads++
@@ -31,7 +40,7 @@ test("Apply and Restore bind signed requests to one operation and reject replay"
         return { previewID: "apply-1", ...binding, outcome: "Out" as const }
       }),
     },
-    undefined,
+    async () => {},
     {
       state: (request) => Effect.succeed({ rows: !request || request.targetID === binding.targetID ? [row] : [], partial: false }),
       preview: () => Effect.succeed({
@@ -100,4 +109,12 @@ test("Apply and Restore bind signed requests to one operation and reject replay"
   expect(await post("/restore-confirm", { previewID: "restore-1" }, "/restore-confirm", undefined, restoreNonce))
     .toEqual({ status: 403 })
   expect(restores).toBe(1)
+  expect(await post("/empty-confirm", { previewID: emptyID }, "/restore-confirm")).toEqual({ status: 403 })
+  expect(await post("/empty-confirm", { previewID: emptyID }, "/empty-confirm", undefined, expired)).toEqual({ status: 403 })
+  expect(emptied).toBe(0)
+  const emptyNonce = ActivityPrivateChannel.applyNonce()
+  expect(await post("/empty-confirm", { previewID: emptyID }, "/empty-confirm", undefined, emptyNonce))
+    .toMatchObject({ status: 200, value: { outcome: "Verified" } })
+  expect(await post("/empty-confirm", { previewID: emptyID }, "/empty-confirm", undefined, emptyNonce)).toEqual({ status: 403 })
+  expect(emptied).toBe(1)
 })
