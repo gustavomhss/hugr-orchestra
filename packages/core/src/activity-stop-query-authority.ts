@@ -34,7 +34,8 @@ export function make(dependencies: {
     if (!snapshot || snapshot.ownerID !== scope.ownerID || snapshot.instanceID !== scope.instanceID ||
       !isArray(snapshot.records) || snapshot.records.some((record) => !record || record.state === "unknown" || record.inspectionFailed)) return
     const plan = ActivityStopQueryPreview.prepare({ snapshot, query })
-    if (!plan) return
+    if (!plan || snapshot.records.some((record) => record.members.some((member) =>
+      !/^[1-9][0-9]{0,9}:[1-9][0-9]{0,19}$/.test(member.id) || typeof member.name !== "string" || !member.name.trim()))) return
     // Canonicalize order while retaining every trusted filter and control field for drift detection.
     const inventory = JSON.stringify({ ownerID: snapshot.ownerID, instanceID: snapshot.instanceID, complete: snapshot.complete,
       records: [...snapshot.records].sort((a, b) => a.recordID < b.recordID ? -1 : a.recordID > b.recordID ? 1 : 0).map((record) => ({
