@@ -21,7 +21,21 @@ test("stop IPC requires the owned frame and a current positive native decision",
     target: { targetID: recordID, generation: "7", label: "Fixture", owner: "Session" },
     members: ["7:10", "8:11"],
   }
-  const state = { decision: 0, navigate: false, approvals: 0, prompts: 0 }
+  const state = { decision: 0, navigate: false, replaceOwner: false, wrongReceipt: false, approvals: 0, prompts: 0 }
+  const owned = {
+    url,
+    openActivityArm: () => undefined,
+    openActivityStop: () => ({
+      preview: async () => preview,
+      confirm: async (request: ActivityStop.Confirm) => {
+        expect(request.previewID).toBe(preview.previewID)
+        state.approvals++
+        return { previewID: state.wrongReceipt ? crypto.randomUUID() : preview.previewID, target: preview.target, treeID: preview.treeID,
+          outcomes: preview.members.map((member) => ({ member, state: "exited" })) }
+      },
+    }),
+  }
+  let currentOwned = owned
   registerActivityArmIpc({
     ipcMain: { handle: (name: string, listener: (event: unknown, url: string, payload: unknown) => Promise<unknown>) => {
       handlers.set(name, listener)
@@ -32,22 +46,11 @@ test("stop IPC requires the owned frame and a current positive native decision",
       expect(prompt.defaultId).toBe(0)
       for (const value of [preview.treeID, preview.target.generation, ...preview.members]) expect(prompt.detail).toContain(value)
       if (state.navigate) sender.emit("did-start-navigation")
+      if (state.replaceOwner) currentOwned = { ...owned }
       return { response: state.decision }
     } },
     rendererDevURL: undefined,
-    getOwned: () => ({
-      url,
-      openActivityArm: () => undefined,
-      openActivityStop: () => ({
-        preview: async () => preview,
-        confirm: async (request: ActivityStop.Confirm) => {
-          expect(request.previewID).toBe(preview.previewID)
-          state.approvals++
-          return { previewID: preview.previewID, target: preview.target, treeID: preview.treeID,
-            outcomes: preview.members.map((member) => ({ member, state: "exited" })) }
-        },
-      }),
-    }),
+    getOwned: () => currentOwned,
   } as unknown as Parameters<typeof registerActivityArmIpc>[0])
   const stop = handlers.get("activity-stop-tree")!
   expect(await stop(event, "http://127.0.0.1:9998", { recordID })).toBeUndefined()
@@ -61,6 +64,12 @@ test("stop IPC requires the owned frame and a current positive native decision",
   state.navigate = false
   expect(await stop(event, url, { recordID })).toMatchObject({ treeID: preview.treeID })
   expect(state.approvals).toBe(1)
+  state.replaceOwner = true
+  expect(await stop(event, url, { recordID })).toBeUndefined()
+  expect(state.approvals).toBe(1)
+  state.replaceOwner = false
+  state.wrongReceipt = true
+  expect(await stop(event, url, { recordID })).toBeUndefined()
 })
 
 test("empty quarantine defaults to Cancel and confirms only the fresh main-process preview", async () => {
