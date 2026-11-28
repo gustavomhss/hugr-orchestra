@@ -74,11 +74,21 @@ pub(super) fn freeze(trees: &mut Trees, req: u64, id: u64, identity: ControlMemb
 }
 
 #[cfg(target_os = "linux")]
-pub(super) fn stop(trees: &mut Trees, req: u64, id: u64, members: Vec<ControlMember>, out: &mut Vec<Msg>) {
+pub(super) fn stop(
+    trees: &mut Trees,
+    pending: &mut PendingStops,
+    req: u64,
+    id: u64,
+    members: Vec<ControlMember>,
+    out: &mut Vec<Msg>,
+) {
     use omni_proto::SelectiveStopOutcome;
     use std::os::fd::AsRawFd;
 
     let admitted = (|| {
+        if pending.len() >= 64 || pending.contains(id) {
+            return None;
+        }
         let tree = trees
             .map
             .get(&id)
@@ -112,24 +122,15 @@ pub(super) fn stop(trees: &mut Trees, req: u64, id: u64, members: Vec<ControlMem
             0,
         )
     } == 0;
-    let mut pollfd = libc::pollfd {
-        fd: pin.as_raw_fd(),
-        events: libc::POLLIN,
-        revents: 0,
-    };
-    // SAFETY: pollfd points to one initialized pidfd; the zero timeout does not block the supervisor.
-    let observed = unsafe { libc::poll(&raw mut pollfd, 1, 0) } > 0
-        && pollfd.revents & libc::POLLIN != 0
-        && pollfd.revents & !(libc::POLLIN | libc::POLLHUP) == 0;
-    out.push(Msg::ControlResults {
-        req,
-        id,
-        outcomes: vec![if sent && observed {
-            SelectiveStopOutcome::Exited
-        } else {
-            SelectiveStopOutcome::Unknown
-        }],
-    });
+    if sent {
+        pending.push(req, id, pin);
+    } else {
+        out.push(Msg::ControlResults {
+            req,
+            id,
+            outcomes: vec![SelectiveStopOutcome::Unknown],
+        });
+    }
 }
 
 #[cfg(target_os = "macos")]
@@ -154,7 +155,7 @@ impl super::Sup {
     pub(super) fn control_stop(&mut self, req: u64, id: u64, members: Vec<ControlMember>) {
         #[cfg(target_os = "linux")]
         if self.executable_policy.is_some() {
-            stop(&mut self.trees, req, id, members, &mut self.out);
+            stop(&mut self.trees, &mut self.pending_stop, req, id, members, &mut self.out);
         } else {
             self.out.push(Msg::Ack {
                 req,
@@ -171,5 +172,123 @@ impl super::Sup {
                 result: Ack::Error,
             });
         }
+    }
+}
+
+#[cfg(target_os = "linux")]
+#[derive(Default)]
+pub(super) struct PendingStops {
+    pending: Vec<PendingStop>,
+}
+
+#[cfg(target_os = "linux")]
+struct PendingStop {
+    req: u64,
+    id: u64,
+    pidfd: std::os::fd::OwnedFd,
+    deadline: std::time::Instant,
+}
+
+#[cfg(target_os = "linux")]
+impl PendingStops {
+    pub(super) fn len(&self) -> usize {
+        self.pending.len()
+    }
+
+    fn contains(&self, id: u64) -> bool {
+        self.pending.iter().any(|pending| pending.id == id)
+    }
+
+    fn push(&mut self, req: u64, id: u64, pidfd: std::os::fd::OwnedFd) {
+        self.pending.push(PendingStop {
+            req,
+            id,
+            pidfd,
+            deadline: std::time::Instant::now() + std::time::Duration::from_secs(2),
+        });
+    }
+
+    pub(super) fn clear(&mut self) {
+        self.pending.clear();
+    }
+
+    pub(super) fn watch(&self, fds: &mut Vec<libc::pollfd>) -> (usize, Option<std::time::Instant>) {
+        use std::os::fd::AsRawFd;
+        let start = fds.len();
+        fds.extend(
+            self.pending
+                .iter()
+                .map(|pending| super::pollfd(pending.pidfd.as_raw_fd(), libc::POLLIN)),
+        );
+        (start, self.pending.iter().map(|pending| pending.deadline).min())
+    }
+
+    pub(super) fn advance(&mut self, now: std::time::Instant, events: &[i16], out: &mut Vec<Msg>) {
+        use omni_proto::SelectiveStopOutcome;
+        let mut waiting = Vec::new();
+        for (index, pending) in self.pending.drain(..).enumerate() {
+            let event = events.get(index).copied().unwrap_or(libc::POLLERR);
+            let state = if event & !(libc::POLLIN | libc::POLLHUP) != 0 {
+                Some(SelectiveStopOutcome::Unknown)
+            } else if event & libc::POLLIN != 0 {
+                Some(SelectiveStopOutcome::Exited)
+            } else if event != 0 || now >= pending.deadline {
+                Some(SelectiveStopOutcome::Unknown)
+            } else {
+                None
+            };
+            if let Some(state) = state {
+                out.push(Msg::ControlResults {
+                    req: pending.req,
+                    id: pending.id,
+                    outcomes: vec![state],
+                });
+            } else {
+                waiting.push(pending);
+            }
+        }
+        self.pending = waiting;
+    }
+}
+
+#[cfg(all(test, target_os = "linux"))]
+mod pending_tests {
+    use super::PendingStops;
+    use omni_proto::{Msg, SelectiveStopOutcome};
+    use std::os::fd::OwnedFd;
+    use std::os::unix::net::UnixStream;
+    use std::time::{Duration, Instant};
+
+    fn descriptor() -> std::io::Result<OwnedFd> {
+        Ok(UnixStream::pair()?.0.into())
+    }
+
+    #[test]
+    fn stop_receipts_are_bounded_and_emitted_once() -> std::io::Result<()> {
+        let mut pending = PendingStops::default();
+        let mut out = Vec::new();
+        pending.push(11, 1, descriptor()?);
+        pending.push(12, 2, descriptor()?);
+        pending.push(13, 3, descriptor()?);
+        let now = Instant::now();
+        pending.pending[2].deadline = now;
+        let mut fds = Vec::new();
+        let (_, deadline) = pending.watch(&mut fds);
+        assert_eq!(fds.len(), 3);
+        assert_eq!(deadline, Some(now));
+        pending.advance(now, &[libc::POLLIN, libc::POLLERR, 0], &mut out);
+        assert!(
+            matches!(&out[0], Msg::ControlResults { req: 11, outcomes, .. } if matches!(outcomes.as_slice(), [SelectiveStopOutcome::Exited]))
+        );
+        assert!(
+            matches!(&out[1], Msg::ControlResults { req: 12, outcomes, .. } if matches!(outcomes.as_slice(), [SelectiveStopOutcome::Unknown]))
+        );
+        assert!(
+            matches!(&out[2], Msg::ControlResults { req: 13, outcomes, .. } if matches!(outcomes.as_slice(), [SelectiveStopOutcome::Unknown]))
+        );
+        pending.advance(now + Duration::from_secs(3), &[], &mut out);
+        assert_eq!(out.len(), 3);
+        assert_eq!(pending.len(), 0);
+        Ok(())
     }
 }
