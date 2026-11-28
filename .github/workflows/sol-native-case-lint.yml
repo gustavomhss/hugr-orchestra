@@ -1,0 +1,30 @@
+name: SOL native case lint
+on:
+  push:
+    branches: [sol-host-probe]
+    paths: [.github/workflows/sol-native-case-lint.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    if: github.repository == 'gustavomhss/hugr-orchestra' && github.actor == 'gustavomhss' && github.triggering_actor == 'gustavomhss'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: a6ce26e59100e31e37d86c827e713e660a1790ec
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+      - name: Verify the exact case checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = a6ce26e59100e31e37d86c827e713e660a1790ec
+          test "$(git rev-parse 'HEAD^{tree}')" = c7622a51f9eb1c6a5d33b37eaf0881fa05c17474
+          test -z "$(git status --porcelain --untracked-files=all)"
+          git rev-parse HEAD 'HEAD^{tree}'
+      - name: Run repository lint
+        run: bun run lint
