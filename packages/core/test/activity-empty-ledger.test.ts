@@ -54,7 +54,9 @@ test("preview refuses unknown, refused, and incomplete active items", async () =
   await Effect.runPromise(Effect.gen(function* () {
     const database = yield* Database.Service
     yield* Effect.promise(() => seed(database, ids.target, "Unknown"))
-    expect(yield* ActivityEmptyLedger.make(database, { empty: async () => "Unknown" }).preview()).toBeUndefined()
+    const ledger = ActivityEmptyLedger.make(database, { empty: async () => "Unknown" })
+    expect(yield* ledger.state()).toMatchObject({ canEmpty: false, rows: [{ phase: "unknown" }] })
+    expect(yield* ledger.preview()).toBeUndefined()
   }).pipe(Effect.provide(Database.layerFromPath(path.join(directory.path, "unknown.sqlite"))), Effect.scoped))
   await using second = await tmpdir()
   await Effect.runPromise(Effect.gen(function* () {
@@ -71,7 +73,7 @@ test("confirmation reserves the exact binding once and stale membership cannot r
     yield* Effect.promise(() => seed(database))
     const ledger = ActivityEmptyLedger.make(database, { now: () => 10, empty: async () => "Unknown" })
     const preview = yield* ledger.preview()
-    yield* database.db.update(ActivityApplyTable).set({ destination: "/quarantine/replaced" })
+    yield* database.db.update(ActivityApplyTable).set({ source: "/source/replaced" })
       .where(eq(ActivityApplyTable.target_id, ids.target)).run()
     expect(yield* ledger.confirm({ previewID: preview!.previewID })).toBeUndefined()
     const fresh = yield* ledger.preview()
