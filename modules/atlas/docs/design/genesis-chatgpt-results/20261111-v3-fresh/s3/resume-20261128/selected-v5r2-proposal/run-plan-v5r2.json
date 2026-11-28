@@ -152,25 +152,25 @@
       "M3"
     ],
     "oracle": {
-      "commit": "4b7a5430e2839862201e668c627ea8843137d24e",
-      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/maintenance-rebuilt/oracle.json",
-      "sha256": "ded4b02f8c35176b624c948cbccb73f951c5b5011e5b84b338de69a924bd29f1",
-      "byte_length": 5064,
-      "git_blob_sha": "5a4259d94d9b28bbd5f81dc02f6b2ad8b1ba1d06"
+      "commit": "832e53f3006b20a37088245636d83d3adde60b88",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/maintenance-rebuilt/oracle-v2.json",
+      "sha256": "dd102d8fcd5e4c120b11c5bdae3949d47bdfd09152da445abdc112d18b3781c0",
+      "byte_length": 6086,
+      "git_blob_sha": "a2d75d5afde2b856d06c8fb99217714377bae378"
     },
     "driver": {
-      "commit": "f0911da7288a9887608fe86c3e800cc72091b512",
+      "commit": "e168a6dd9513f5c5d5b586e83bfcc353c7959379",
       "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/resume-20261128/s3-runtime/maintenance-rebuilt.ts",
-      "sha256": "34c48a98a31f648fa9c358da0045bc65b8e11ace78d7153454a9e0ff7da95d69",
-      "byte_length": 15068,
-      "git_blob_sha": "b84fc7aea81985358ddfc9d1ccc37ff54dd316ff"
+      "sha256": "1b9996620d0d7fe79ed1d3d749610879b3c49b92b9a7e43bcc8071cb830912ee",
+      "byte_length": 18308,
+      "git_blob_sha": "8263a84eeeb45c3f8502b15cdf320e2b09fbeb4b"
     },
     "decisions": {
-      "commit": "47f1a16712fa07fa47b4d2462da6080badafc6c3",
-      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/maintenance-rebuilt/m1-decisions.json",
-      "sha256": "baf07858281d67a1e2b46ef353bfe29a08b0971a576448f936a41ba65a2d5193",
-      "byte_length": 1805,
-      "git_blob_sha": "2f345fe5a4beaa0a2bb789a6e0bac04d30b5d442"
+      "commit": "e168a6dd9513f5c5d5b586e83bfcc353c7959379",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/maintenance-rebuilt/f1-decisions.json",
+      "sha256": "86e7f2454bfe0f54a44c467b0957becb2a53b8973a31a9e84ec376f11bc78402",
+      "byte_length": 1725,
+      "git_blob_sha": "3e266948a5a31352e5961d4ceec97fba5da1d49d"
     },
     "consumers": {
       "commit": "4b7a5430e2839862201e668c627ea8843137d24e",
@@ -178,6 +178,13 @@
       "sha256": "c2e34406095a3a81c1223b5981af40cf1752492c95038efb474a0c6431144fef",
       "byte_length": 12895,
       "git_blob_sha": "587c3719b709225f37f5447ab0d831161ccc473f"
+    },
+    "expanded_members": {
+      "commit": "832e53f3006b20a37088245636d83d3adde60b88",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/maintenance-rebuilt/expanded-members.json",
+      "sha256": "0eb6ffedcc340a7ab3d44235eefd484c85976f3740130e307ac7942f5472d11c",
+      "byte_length": 623377,
+      "git_blob_sha": "ba17ceb0ddb4940a046877e7704c0a868bb7f2a4"
     }
   }
 }
