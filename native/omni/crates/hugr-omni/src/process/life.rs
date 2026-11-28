@@ -64,7 +64,10 @@ impl Life {
         let mut settled = self.memory_settled.subscribe();
         if matches!(&*lock(&self.cause), Cause::Acted(Reason::MemoryExceeded, Some(_), false)) {
             // Root exit can precede the supervisor's tree-gone receipt. Never wait indefinitely for telemetry.
-            let _ = tokio::time::timeout(Duration::from_secs(2), settled.wait_for(|done| *done)).await;
+            let wait = crate::client::runtime()?.spawn(async move {
+                let _ = tokio::time::timeout(Duration::from_secs(2), settled.wait_for(|done| *done)).await;
+            });
+            let _ = wait.await;
             let mut cause = lock(&self.cause);
             if let Cause::Acted(Reason::MemoryExceeded, sample, false) = &mut *cause {
                 *sample = None;
