@@ -5,6 +5,9 @@
 // economy anywhere in the oracle path.
 
 import { describe, expect, test } from "bun:test"
+import { mkdtempSync, rmSync } from "node:fs"
+import { tmpdir } from "node:os"
+import { join } from "node:path"
 import { Effect, Layer, Ref } from "effect"
 import { HttpClient, HttpClientResponse } from "effect/unstable/http"
 import { LLM, LLMClient } from "@orchestra/llm"
@@ -12,7 +15,7 @@ import * as OpenAIChat from "@orchestra/llm/protocols/openai-chat"
 import * as OpenAIResponses from "@orchestra/llm/protocols/openai-responses"
 import { RequestExecutor } from "@orchestra/llm/route"
 import { Database } from "../../src/database/database"
-import { lookupAttempt, seedEnvelope, type EconomyEnvelope } from "../../src/economy/admission"
+import { lookupAttempt, recoverEnvelopeAttempts, seedEnvelope, type EconomyEnvelope } from "../../src/economy/admission"
 import { makeAdmissionGuard, type AttemptContext } from "../../src/economy/executor"
 
 const hitsOf = (hits: Ref.Ref<number>) => Effect.runSync(Ref.get(hits))
@@ -216,6 +219,80 @@ describe("G1 executor guard", () => {
     }).pipe(Effect.provide(app)))
     expect(hitsOf(opens)).toBe(0)
     expect(String((failing as { message?: string }).message)).toContain("economy-dispatch-refused")
+  })
+
+  test("EA-11 shared envelope blocks a competing physical send across stage and database instances", async () => {
+    const directory = mkdtempSync(join(tmpdir(), "economy-executor-"))
+    const file = join(directory, "shared.db")
+    const entered = Promise.withResolvers<void>()
+    const release = Promise.withResolvers<void>()
+    const env = { ...envelope({ attempts: 4, outputTokens: 10, inFlight: 4 }), stages: ["prod", "eval"] }
+    const physicalSends = Effect.runSync(Ref.make(0))
+    const http = Layer.succeed(
+      HttpClient.HttpClient,
+      HttpClient.make((request) =>
+        Effect.gen(function* () {
+          const previous = yield* Ref.getAndUpdate(physicalSends, (count) => count + 1)
+          if (previous === 0) {
+            entered.resolve()
+            yield* Effect.promise(() => release.promise)
+          }
+          return HttpClientResponse.fromWeb(request, SUCCESS())
+        }),
+      ),
+    )
+
+    const persisted = () =>
+      Effect.runPromise(recoverEnvelopeAttempts(env.envelopeId).pipe(Effect.provide(Database.layerFromPath(file))))
+
+    const dispatch = (key: string, stage: "prod" | "eval") => {
+      const database = Database.layerFromPath(file)
+      const guard = makeAdmissionGuard({
+        envelope: env,
+        logical: { logicalRequestId: key, stage, snapshot: key },
+        key,
+        route: "http",
+        protocol: "openai-chat",
+      })
+      const executor = RequestExecutor.layer.pipe(Layer.provide(guard.layer.pipe(Layer.provide(Layer.mergeAll(http, database)))))
+      const client = LLMClient.layer.pipe(Layer.provide(executor))
+      return LLMClient.generate(LLM.request({
+        model: model(),
+        prompt: "Say hello.",
+        generation: { maxTokens: 6 },
+      })).pipe(Effect.provide(client))
+    }
+
+    try {
+      const seed = await Effect.runPromise(seedEnvelope(env).pipe(Effect.provide(Database.layerFromPath(file))))
+      expect(seed.kind).toBe("economy-settled")
+      const producer = Effect.runPromise(dispatch("producer", "prod"))
+      try {
+        // Race the entry signal against a failed request so a regression cannot strand this test.
+        await Promise.race([
+          entered.promise,
+          producer.then(() => { throw new Error("producer completed before entering the transport") }),
+        ])
+        expect(await persisted()).toMatchObject([{ logicalRequestId: "producer", state: "reserved" }])
+        const evaluator = await Effect.runPromise(dispatch("blocked-evaluator", "eval").pipe(Effect.flip))
+        expect(transportMessage(evaluator)).toContain("economy-dispatch-refused:balance")
+        expect(hitsOf(physicalSends)).toBe(1)
+        expect(await persisted()).toHaveLength(1)
+      } finally {
+        release.resolve()
+        await producer
+      }
+      expect(await persisted()).toMatchObject([{
+        logicalRequestId: "producer",
+        state: "settled",
+        usage: { inputTokens: 3, outputTokens: 2 },
+      }])
+      await Effect.runPromise(dispatch("admitted-evaluator", "eval"))
+      expect(hitsOf(physicalSends)).toBe(2)
+      expect(await persisted()).toHaveLength(2)
+    } finally {
+      rmSync(directory, { recursive: true, force: true })
+    }
   })
 
   test("EA-08 status retry reserves every attempt inside the executor frontier", async () => {

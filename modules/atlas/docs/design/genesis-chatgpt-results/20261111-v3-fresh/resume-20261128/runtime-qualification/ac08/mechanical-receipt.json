@@ -1,0 +1,83 @@
+{
+  "schema": "genesis-s4-ac08-mechanical-receipt/v1",
+  "runtime_revision": "9b0188b2be5ea69638dff8a44e3e931b4d6d8b10",
+  "qualification_base": "c4f1a608495fc26927bc16e5c5d5ea4ad8e5b324",
+  "runtime_sources_and_existing_oracles": [
+    {
+      "path": "packages/core/src/economy/admission.ts",
+      "runtime_blob_sha256": "4806923787eb5724f7d70f9316bec2f74e3bd94fa48e8e62f9d4674dbf469dd7"
+    },
+    {
+      "path": "packages/core/src/economy/executor.ts",
+      "runtime_blob_sha256": "cb5b65de77236a3203ac6bb9bde259057ca9b5e87b2428a4c5330fdeaa2a8b9e"
+    },
+    {
+      "path": "packages/core/src/economy/sql.ts",
+      "runtime_blob_sha256": "3b9d5a5c27a6bb66ba8e771c9aebe32c11e699f97f094270b0e16cfa379a3ef4"
+    },
+    {
+      "path": "packages/llm/src/route/executor.ts",
+      "runtime_blob_sha256": "5d79a756e023054cfdd9995f4ff117cc0d2ee876ff7afb5eb9b27da6badc953c"
+    },
+    {
+      "path": "packages/core/test/economy/admission.test.ts",
+      "runtime_blob_sha256": "ef7b90ab4ecf32d6f0b54cc908bae0ed5f74eba420ea30df5c5daff4ff2f923a"
+    },
+    {
+      "path": "packages/core/test/economy/executor.test.ts",
+      "runtime_blob_sha256": "f0d09baa7db5530605a7a4c71debca71897938809d9bdc295d081e43d21430e1"
+    }
+  ],
+  "contract": {
+    "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+    "path": "modules/atlas/docs/design/genesis-g1-contract.md"
+  },
+  "existing_suite": {
+    "run_id": 46202922767,
+    "job_id": 141158977611,
+    "attempt": 1,
+    "runner_sha": "6455ab76a61ac113561f18b6391c4d844828bb05",
+    "scope": "Two existing Core economy test files on Linux; CI snapshot added only the run selector.",
+    "conclusion": "success",
+    "passed": 39,
+    "failed": 0,
+    "includes": [
+      "EA-02/03/04 durable reservation before forwarding",
+      "EA-08 actual executor retry with two reservations, first held and second settled",
+      "EA-09 retry-policy and balance refusals",
+      "EA-11 two database instances contend for one balance",
+      "EA-10/12 uncertain transport and in-flight retention",
+      "EA-17 per-attempt settlement",
+      "EA-18/20/21 idempotence, overrun and acknowledgement loss",
+      "EA-23 one envelope for all stages and restarts"
+    ]
+  },
+  "limits": {
+    "transport": "Synthetic HTTP delegate traversing the real instrumented LLMClient/RequestExecutor, guard and SQLite transactions.",
+    "no_real_provider_request_in_ci": true,
+    "old_provider_attempts": "UNKNOWN",
+    "old_provider_tokens": "UNKNOWN",
+    "billing": "UNKNOWN",
+    "historical_reservation_enforcement": "UNVERIFIED",
+    "operator_scope": "No production activation, merge, or external provider setup."
+  },
+  "shared_executor_concurrency": {
+    "run_id": 46203111111,
+    "job_id": 141159569745,
+    "runner_sha": "d4280892ee9dce914409faaae226d28060d3ea60",
+    "test_path": "packages/core/test/economy/executor.test.ts",
+    "test_blob_sha": "bbe5b2a71fe211c9dca472d725518f723e9a20a0",
+    "test_sha256": "2a46f404f003e5bb05f1cfb62c546aef50547718c32c6ce5012bf940ed5ff3c1",
+    "conclusion": "success",
+    "passed": 1,
+    "failed": 0,
+    "case": "EA-11 shared envelope blocks a competing physical send across stage and database instances",
+    "observations": [
+      "producer and evaluator used distinct guard/database layer instances on one physical SQLite ledger",
+      "producer exposed its already committed reserve at first physical delegate entry",
+      "evaluator with competing bound was denied for balance while first transport was held, with exactly one physical send and one reservation",
+      "first settled exact usage 3 input/2 output; a new evaluator then used the remaining balance on the same ledger",
+      "two physical delegate invocations across all three logical dispatches"
+    ]
+  }
+}
