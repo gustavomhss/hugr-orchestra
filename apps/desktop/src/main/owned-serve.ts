@@ -7,7 +7,8 @@ import { ActivityStop } from "@orchestra/schema/activity-stop"
 import { ActivityEmpty } from "@orchestra/schema/activity-empty"
 import { ActivityFreeze } from "@orchestra/schema/activity-freeze"
 import { ActivityApply } from "@orchestra/schema/activity-apply"
-import type { ActivityApplyClient, ActivityArmClient, ActivityEmptyClient, ActivityFreezeClient, ActivityStopClient } from "./activity-arm-ipc"
+import { ActivityRestore } from "@orchestra/schema/activity-restore"
+import type { ActivityApplyClient, ActivityArmClient, ActivityEmptyClient, ActivityFreezeClient, ActivityRestoreClient, ActivityStopClient } from "./activity-arm-ipc"
 import type { Readable } from "node:stream"
 import { ActivityPrivateChannel } from "@orchestra/schema/activity-private-channel"
 import { clearActivityCustodyEnvironment, type ActivityCustody } from "./activity-custody"
@@ -248,10 +249,11 @@ export async function startOwnedServe(options: {
     })().catch(() => false)
   }
 
-  const openCustodyActivity = (kind: "arm" | "apply") => {
+  const openCustodyActivity = (kind: "arm" | "apply" | "restore") => {
     const session = state.activitySession
     const activity = state.activity
     const custody = options.custody
+    if (kind === "restore" && !custody) return undefined
     if (!session || state.stopping || (!custody && (options.custodyRequired || !activity))) return undefined
     const current = () => state.activitySession === session && !state.stopping
     const address = custody ? { socketPath: custody.socketPath } : { hostname: HOSTNAME, port }
@@ -265,7 +267,7 @@ export async function startOwnedServe(options: {
         const signer = custody ? custody.signer : await activity
         const length = Buffer.byteLength(body)
         if (!signer || !valid() || length > ActivityPrivateChannel.maxBodyBytes) return undefined
-        const nonce = kind === "apply" ? ActivityPrivateChannel.applyNonce() : ActivityPrivateChannel.nonce()
+        const nonce = kind === "arm" ? ActivityPrivateChannel.nonce() : ActivityPrivateChannel.applyNonce()
         const mac = await signer.signArm("arm-request", endpoint, nonce, body)
         if (!valid()) return undefined
         const reply = await new Promise<{ body: string; mac: string | string[] | undefined }>((resolve, reject) => {
@@ -363,6 +365,30 @@ export async function startOwnedServe(options: {
         const decoded = ActivityApply.decodeConfirm(input)
         if (Option.isNone(decoded)) return undefined
         const result = ActivityApply.decodeReceipt(await client.post(ActivityPrivateChannel.applyConfirmPath, JSON.stringify(decoded.value), signal))
+        return Option.isSome(result) && client.current() ? result.value : undefined
+      },
+    }
+  }
+
+  const openActivityRestore = (): ActivityRestoreClient | undefined => {
+    const client = openCustodyActivity("restore")
+    if (!client) return undefined
+    return {
+      isCurrent: client.current,
+      async read(signal) {
+        const result = ActivityRestore.decodeState(await client.post(ActivityPrivateChannel.restoreStatePath, "{}", signal))
+        return Option.isSome(result) && client.current() ? result.value : undefined
+      },
+      async preview(input, signal) {
+        const decoded = ActivityRestore.decodeRequest(input)
+        if (Option.isNone(decoded)) return undefined
+        const result = ActivityRestore.decodePreview(await client.post(ActivityPrivateChannel.restorePreviewPath, JSON.stringify(decoded.value), signal))
+        return Option.isSome(result) && client.current() ? result.value : undefined
+      },
+      async confirm(input, signal) {
+        const decoded = ActivityRestore.decodeConfirm(input)
+        if (Option.isNone(decoded)) return undefined
+        const result = ActivityRestore.decodeReceipt(await client.post(ActivityPrivateChannel.restoreConfirmPath, JSON.stringify(decoded.value), signal))
         return Option.isSome(result) && client.current() ? result.value : undefined
       },
     }
@@ -559,7 +585,7 @@ export async function startOwnedServe(options: {
     }
   }
 
-  return { url, username: "orchestra", password, listener: { stop }, health: { wait: health }, probeActivityApproval, openActivityArm, openActivityStop, openActivityEmpty, openActivityFreeze, openActivityApply }
+  return { url, username: "orchestra", password, listener: { stop }, health: { wait: health }, probeActivityApproval, openActivityArm, openActivityStop, openActivityEmpty, openActivityFreeze, openActivityApply, openActivityRestore }
 }
 
 /** The server a launch uses, from `ORCHESTRA_SIDECAR`: the desktop-owned child unless "shared" asks for the shared daemon. */

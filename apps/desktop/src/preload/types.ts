@@ -20,6 +20,7 @@ import type { ActivityEmpty } from "@orchestra/schema/activity-empty"
 import type { ActivityFreeze } from "@orchestra/schema/activity-freeze"
 import type { ActivityArm } from "@orchestra/schema/activity-arm"
 import type { ActivityApply } from "@orchestra/schema/activity-apply"
+import type { ActivityRestore } from "@orchestra/schema/activity-restore"
 export type {
   WslDistroProbe,
   WslInstalledDistro,
@@ -131,6 +132,8 @@ export type AppDockManifestUpdate = { status: "updated" | "conflict"; manifest: 
 export type ElectronAPI = import("@orchestra/app/app-dock-linux").AppDockLinuxAPI & {
   readActivityApply: (serverURL: string) => Promise<ActivityApply.State | undefined>
   applyActivityQuarantine: (serverURL: string, request: ActivityApply.Request) => Promise<ActivityApply.Receipt | undefined>
+  readActivityRestore: (serverURL: string) => Promise<ActivityRestore.State | undefined>
+  restoreActivityQuarantine: (serverURL: string, request: ActivityRestore.Request) => Promise<ActivityRestore.Receipt | undefined>
   inspectActivityArm: (serverURL: string) => Promise<ActivityArm.PlanSnapshot | undefined>
   armActivityQuarantine: (serverURL: string, request: ActivityArm.Request) => Promise<ActivityArm.Receipt | undefined>
   stopActivityTree: (serverURL: string, request: ActivityStop.Request) => Promise<ActivityStop.Receipt | undefined>

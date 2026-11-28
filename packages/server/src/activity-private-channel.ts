@@ -3,11 +3,13 @@ export * as ActivityPrivateChannelServer from "./activity-private-channel"
 import { createHash } from "node:crypto"
 import type { ActivityArmLedger } from "@orchestra/core/activity-arm"
 import type { ActivityApplyService } from "@orchestra/core/activity-apply"
+import type { ActivityRestoreService } from "@orchestra/core/activity-restore"
 import type { ActivityFreezeService } from "@orchestra/core/activity-freeze-service"
 import type { ActivityStopService } from "@orchestra/core/activity-stop-service"
 import type { ActivityQuarantineCustody } from "@orchestra/core/activity-quarantine-custody"
 import { ActivityArm } from "@orchestra/schema/activity-arm"
 import { ActivityApply } from "@orchestra/schema/activity-apply"
+import { ActivityRestore } from "@orchestra/schema/activity-restore"
 import { ActivityFreeze } from "@orchestra/schema/activity-freeze"
 import { ActivityStop } from "@orchestra/schema/activity-stop"
 import { ActivityEmpty } from "@orchestra/schema/activity-empty"
@@ -34,6 +36,7 @@ export async function acquire(
   freeze?: ActivityFreezeService.Interface,
   apply?: ActivityApplyService.Interface,
   claimCredential?: (fingerprint: string) => Promise<void>,
+  restore?: ActivityRestoreService.Interface,
 ): Promise<HttpExtension> {
   const frame = new Uint8Array(ActivityPrivateChannel.frameBytes)
   const key = await new Promise<Uint8Array>((resolve, reject) => {
@@ -83,7 +86,7 @@ export async function acquire(
     if (claimCredential) await claimCredential(createHash("sha256").update(key).digest("hex"))
     return ActivityPrivateChannel.signer(key)
   })().finally(() => key.fill(0))
-  const applyNonces = new Map<string, number>()
+  const custodyNonces = new Map<string, number>()
   let latestTime = 0
   return {
     mount: ActivityPrivateChannel.mount,
@@ -106,26 +109,28 @@ export async function acquire(
         endpoint === ActivityPrivateChannel.previewPath || endpoint === ActivityPrivateChannel.confirmPath
       const applyPath = endpoint === ActivityPrivateChannel.applyStatePath ||
         endpoint === ActivityPrivateChannel.applyPreviewPath || endpoint === ActivityPrivateChannel.applyConfirmPath
+      const restorePath = endpoint === ActivityPrivateChannel.restoreStatePath ||
+        endpoint === ActivityPrivateChannel.restorePreviewPath || endpoint === ActivityPrivateChannel.restoreConfirmPath
       const stopPath = endpoint === ActivityPrivateChannel.stopPreviewPath || endpoint === ActivityPrivateChannel.stopConfirmPath
       const emptyPath = endpoint === ActivityPrivateChannel.emptyPreviewPath || endpoint === ActivityPrivateChannel.emptyConfirmPath ||
         endpoint === ActivityPrivateChannel.emptyStatePath
       const freezePath = endpoint === ActivityPrivateChannel.freezeStatePath || endpoint === ActivityPrivateChannel.freezePreviewPath ||
         endpoint === ActivityPrivateChannel.freezeConfirmPath
-      if (!armPath && !applyPath && !stopPath && !emptyPath && !freezePath) return forbidden()
-      if ((armPath && !arm) || (applyPath && !apply) || (stopPath && !stop) ||
+      if (!armPath && !applyPath && !restorePath && !stopPath && !emptyPath && !freezePath) return forbidden()
+      if ((armPath && !arm) || (applyPath && !apply) || (restorePath && !restore) || (stopPath && !stop) ||
         (emptyPath && !custody) || (freezePath && !freeze)) return forbidden()
       const body = await readBody(request)
       if (body === undefined || !nonce || !await signer.verifyArm("arm-request", endpoint, nonce, mac, body)) return forbidden()
-      if (applyPath) {
+      if (applyPath || restorePath) {
         // Keep the high-water clock even if the wall clock moves backwards, so expired nonces cannot reopen.
         latestTime = Math.max(latestTime, Date.now())
         const issued = Number.parseInt(nonce.slice(0, 12), 16)
         if (issued > latestTime + 60_000 || issued < latestTime - 60_000) return forbidden()
-        for (const [seen, time] of applyNonces) {
-          if (time < latestTime - 60_000) applyNonces.delete(seen)
+        for (const [seen, time] of custodyNonces) {
+          if (time < latestTime - 60_000) custodyNonces.delete(seen)
         }
-        if (applyNonces.has(nonce) || applyNonces.size >= 4096) return forbidden()
-        applyNonces.set(nonce, issued)
+        if (custodyNonces.has(nonce) || custodyNonces.size >= 4096) return forbidden()
+        custodyNonces.set(nonce, issued)
       }
       const decoded = parseBody(body)
       if (request.signal.aborted) return forbidden()
@@ -141,6 +146,12 @@ export async function acquire(
           : endpoint === ActivityPrivateChannel.applyPreviewPath
             ? run(decoded, ActivityApply.decodeRequest, apply.preview, ActivityApply.decodePreview)
             : run(decoded, ActivityApply.decodeConfirm, apply.confirm, ActivityApply.decodeReceipt)
+      ) : restorePath && restore ? (
+        endpoint === ActivityPrivateChannel.restoreStatePath
+          ? run(decoded, decodeInspect, restore.state, ActivityRestore.decodeState, encodeRestoreState)
+          : endpoint === ActivityPrivateChannel.restorePreviewPath
+            ? run(decoded, ActivityRestore.decodeRequest, restore.preview, ActivityRestore.decodePreview)
+            : run(decoded, ActivityRestore.decodeConfirm, restore.confirm, ActivityRestore.decodeReceipt)
       ) : stopPath && stop ? (
         endpoint === ActivityPrivateChannel.stopPreviewPath
           ? run(decoded, ActivityStop.decodeRequest, stop.preview, ActivityStop.decodePreview)
@@ -201,6 +212,20 @@ function encodeApplyState(state: ActivityApply.State) {
   if (!state.custodyPlan) return JSON.stringify(state)
   return encodePlan(state.custodyPlan, (custodyPlan) =>
     JSON.stringify({ ...state, custodyPlan, partial: state.partial || custodyPlan.partial }))
+}
+
+function encodeRestoreState(state: ActivityRestore.State) {
+  const encoded = JSON.stringify(state)
+  if (Buffer.byteLength(encoded) <= maxBodyBytes) return encoded
+  const rows: ActivityRestore.Row[] = []
+  const bounded = { partial: true, rows }
+  let bytes = Buffer.byteLength(JSON.stringify(bounded))
+  for (const row of state.rows) {
+    bytes += Buffer.byteLength(JSON.stringify(row)) + (rows.length ? 1 : 0)
+    if (bytes > maxBodyBytes) break
+    rows.push(row)
+  }
+  return JSON.stringify(bounded)
 }
 
 function encodePlan(snapshot: ActivityArm.PlanSnapshot, encode: (plan: ActivityArm.PlanSnapshot) => string) {
