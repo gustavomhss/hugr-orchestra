@@ -59,7 +59,8 @@ impl Task for Rename {
             quarantine_protected_linux::restore(&self.root, &self.source, &self.destination, &self.expected)
         } else {
             quarantine_protected_linux::rename(&self.root, &self.source, &self.destination, &self.expected)
-        }.to_owned())
+        }
+        .to_owned())
     }
     fn resolve(&mut self, _: Env, value: String) -> napi::Result<String> {
         Ok(value)
@@ -88,5 +89,11 @@ pub fn quarantine_protected_restore(
     original: String,
     expected: String,
 ) -> AsyncTask<Rename> {
-    AsyncTask::new(Rename { root, source: quarantine, destination: original, expected, restore: true })
+    AsyncTask::new(Rename {
+        root,
+        source: quarantine,
+        destination: original,
+        expected,
+        restore: true,
+    })
 }

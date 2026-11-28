@@ -47,13 +47,19 @@ fn protected_quarantine() {
     assert_eq!(protected_linux::inspect(&root, &destination).unwrap(), Some(id.clone()));
     assert_eq!(protected_linux::restore(&root, &destination, &source, "0:0"), "refused");
     assert_eq!(protected_linux::restore(&root, &invalid, &source, &id), "refused");
-    assert_eq!(protected_linux::restore(&root, &destination, &destination, &id), "refused");
+    assert_eq!(
+        protected_linux::restore(&root, &destination, &destination, &id),
+        "refused"
+    );
     std::fs::create_dir(&source).unwrap();
     std::fs::set_permissions(&source, std::fs::Permissions::from_mode(0o700)).unwrap();
     let original_occupant = protected_linux::inspect(&root, &source).unwrap().unwrap();
     assert_ne!(original_occupant, id);
     assert_eq!(protected_linux::restore(&root, &destination, &source, &id), "refused");
-    assert_eq!(protected_linux::inspect(&root, &source).unwrap(), Some(original_occupant));
+    assert_eq!(
+        protected_linux::inspect(&root, &source).unwrap(),
+        Some(original_occupant)
+    );
     assert_eq!(protected_linux::inspect(&root, &destination).unwrap(), Some(id.clone()));
     std::fs::remove_dir(&source).unwrap();
     symlink(&destination, &source).unwrap();
@@ -63,7 +69,10 @@ fn protected_quarantine() {
     std::fs::remove_file(&source).unwrap();
     let linked_worktree = format!("{root}/worktrees/link");
     symlink(format!("{root}/worktrees/one"), &linked_worktree).unwrap();
-    assert_eq!(protected_linux::restore(&root, &destination, &format!("{linked_worktree}/.turbo"), &id), "refused");
+    assert_eq!(
+        protected_linux::restore(&root, &destination, &format!("{linked_worktree}/.turbo"), &id),
+        "refused"
+    );
     assert_eq!(protected_linux::inspect(&root, &destination).unwrap(), Some(id.clone()));
     std::fs::remove_file(&linked_worktree).unwrap();
     assert_eq!(protected_linux::restore(&root, &destination, &source, &id), "accepted");
