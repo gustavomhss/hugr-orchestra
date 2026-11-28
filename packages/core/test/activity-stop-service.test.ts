@@ -127,7 +127,7 @@ test("selects a partial stop only with explicit complete selective capability an
     const state = { members: ["1:1", "2:2", "3:3"], calls: [] as string[][] }
     const observe = async () => ({ identity: "native-tree", label: "worker", owner: "server", members: [...state.members],
       stop: async (members: readonly string[]) => { state.calls.push([...members]); return members.map(() => "exited" as const) } })
-    const service = ActivityStopService.make(database, { observe, partial: observe })
+    const service = ActivityStopService.make(database, { observe, partial: async () => ({ ...await observe(), complete: true, selective: true }) })
     const stale = yield* service.preview({ recordID })
     expect(stale?.members).toEqual(["2:2", "3:3"])
     state.members.push("4:4")

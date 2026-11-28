@@ -14,7 +14,7 @@ export interface Interface {
   confirm(input: ActivityStop.Confirm): Effect.Effect<ActivityStop.Receipt | undefined, unknown>
 }
 
-export function make(database: Database.Interface, options?: { now?: () => number; observe?: typeof ActivityMonitor.control; partial?: typeof ActivityMonitor.control }): Interface {
+export function make(database: Database.Interface, options?: { now?: () => number; observe?: typeof ActivityMonitor.control; partial?: (recordID: string) => Promise<(NonNullable<Awaited<ReturnType<typeof ActivityMonitor.control>>> & { complete: true; selective: true }) | undefined> }): Interface {
   const now = options?.now ?? Date.now
   const observe = options?.observe ?? ActivityMonitor.control
   const incarnation = crypto.randomUUID()
@@ -34,7 +34,7 @@ export function make(database: Database.Interface, options?: { now?: () => numbe
       // No current native producer proves partial-stop isolation. Only a capability-bearing producer can opt in.
       if (!options?.partial) return
       const native = yield* Effect.tryPromise(() => options.partial!(recordID)).pipe(Effect.catch(() => Effect.succeed(undefined)))
-      if (!native || native.identity !== control.identity || JSON.stringify([...native.members].sort()) !== JSON.stringify([...control.members].sort())) return
+      if (!native || native.complete !== true || native.selective !== true || native.identity !== control.identity || JSON.stringify([...native.members].sort()) !== JSON.stringify([...control.members].sort())) return
       const captured = yield* actionLedger.capture("suspend", [{ targetID: recordID, generation: journal.scope.generation }])
       const target = captured?.[0]
       if (!target || target.identity !== native.identity || JSON.stringify([...target.members].sort()) !== JSON.stringify([...native.members].sort())) return
