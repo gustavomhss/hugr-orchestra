@@ -90,6 +90,8 @@ async fn watch(child: Weak<Inner>, cap: u64) {
 
 /// The resident bytes and start time of exactly the inventoried processes. Missing readings invalidate the sample.
 fn resident(members: &[Pid]) -> Option<HashMap<Pid, ((u64, u64), u64)>> {
+    #[cfg(target_os = "linux")]
+    let before: HashMap<_, _> = members.iter().map(|pid| Some((*pid, linux_identity(*pid)?))).collect::<Option<_>>()?;
     let mut system = System::new();
     // Tasks off: on Linux each thread would be listed with its process' whole RSS.
     system.refresh_processes_specifics(
@@ -101,7 +103,12 @@ fn resident(members: &[Pid]) -> Option<HashMap<Pid, ((u64, u64), u64)>> {
         .iter()
         .map(|pid| {
             let process = system.processes().get(pid)?;
-            Some((*pid, (identity(*pid, process)?, process.memory())))
+            let birth = identity(*pid, process)?;
+            #[cfg(target_os = "linux")]
+            if before.get(pid) != Some(&birth) {
+                return None;
+            }
+            Some((*pid, (birth, process.memory())))
         })
         .collect()
 }
@@ -109,6 +116,11 @@ fn resident(members: &[Pid]) -> Option<HashMap<Pid, ((u64, u64), u64)>> {
 // Linux start ticks and session come from one stat, so a recycled PID or a departure cannot retain identity.
 #[cfg(target_os = "linux")]
 fn identity(pid: Pid, _: &sysinfo::Process) -> Option<(u64, u64)> {
+    linux_identity(pid)
+}
+
+#[cfg(target_os = "linux")]
+fn linux_identity(pid: Pid) -> Option<(u64, u64)> {
     let stat = std::fs::read_to_string(format!("/proc/{}/stat", pid.as_u32())).ok()?;
     let fields: Vec<_> = stat.rsplit_once(')')?.1.split_ascii_whitespace().collect();
     Some((fields.get(3)?.parse().ok()?, fields.get(19)?.parse().ok()?))
