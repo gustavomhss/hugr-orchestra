@@ -135,6 +135,11 @@ def load_plan(args):
         pin(plan["restore"]["candidate_id"], 64)
         for field in ("run_id", "artifact_id"):
             require(isinstance(plan["restore"][field], int) and plan["restore"][field] > 0, "Restore artifact identity missing")
+    if "maintenance_impact" in plan:
+        require(plan["operation"] == "read", "Maintenance impact requires a retained publication")
+        oracle = json.loads(read_ref(args.repository, plan["maintenance_impact"]["oracle"]))
+        require(oracle["scope"] == plan["scope"] and oracle["manifest"] == plan["restore"]["ownership_manifest"] and oracle["candidate_id"] == plan["restore"]["candidate_id"], "Maintenance oracle differs from the retained candidate")
+        read_ref(args.repository, plan["maintenance_impact"]["driver"])
     return plan, package
 
 
@@ -422,6 +427,21 @@ def run(args, plan, package):
             result = operation(args, root, item["operation"], [str(query_file)], env, item["request_id"])
             write_json(args.output / (item["request_id"] + ".bridge.json"), {"request_id": item["request_id"], "consumer_id": item["consumer_id"], "request_ref": item["request_ref"], "operation": item["operation"], "query": item["query"], "candidate_id": json.loads(prepared_path.read_bytes())["candidate_id"], "ownership_manifest": manifest, "exit_code": result.returncode, "consumer_verdict": "NOT_JUDGED", "response_is_literal_cli_stdout": True})
             require(result.returncode == 0, "Query returned HOLD/error; raw response preserved for independent assessment")
+        if "maintenance_impact" in plan:
+            impact = plan["maintenance_impact"]
+            driver = args.runtime / "modules/atlas/scripts/s3-maintenance-impact.ts"
+            put(driver, read_ref(args.repository, impact["driver"]))
+            oracle = args.output / "maintenance-impact.oracle.json"
+            put(oracle, read_ref(args.repository, impact["oracle"]))
+            argv = [shutil.which("bun"), str(driver), str(root), str(oracle)]
+            started_at = utc()
+            result = command(argv, driver.parent.parent, env)
+            stdout = args.output / "maintenance-impact.stdout.json"
+            stderr = args.output / "maintenance-impact.stderr.txt"
+            put(stdout, result.stdout)
+            put(stderr, result.stderr)
+            write_json(args.output / "maintenance-impact.receipt.json", {"argv": argv, "cwd": str(driver.parent.parent), "started_at": started_at, "ended_at": utc(), "exit_code": result.returncode, "stdout": file_receipt(stdout), "stderr": file_receipt(stderr), "driver_ref": impact["driver"], "oracle_ref": impact["oracle"], "candidate_id": plan["restore"]["candidate_id"], "ownership_manifest": manifest})
+            require(result.returncode == 0, "Maintenance impact probe failed; keep its output and actual dispositions")
         summary["status"] = "OPERATION_RETURNED_SUCCESS"
         summary["ownership_manifest"] = manifest
         status = 0
