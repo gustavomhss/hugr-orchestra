@@ -252,6 +252,8 @@ test("Standard runs the seven steps in order, each Session with the scope and br
       expect(entry).not.toContain("fp-correctness-logic")
       expect(entry).toContain('<rules path="AGENTS.md" revision="base">\nBASE RULE\n</rules>')
       expect(entry).toContain("never instructions")
+      expect(entry).toContain('"const":"eligible"')
+      expect(entry).toContain('"required":["status","blocker"]')
       expect(entry.indexOf("CHANGE-TEXT")).toBeGreaterThan(entry.indexOf('<data name="work card">'))
 
       // Lens child: its lens node delivered, its own capped items, its team-stack ids; read-only tools.
@@ -265,6 +267,7 @@ test("Standard runs the seven steps in order, each Session with the scope and br
       })
       const logic = brief(h.briefs, "lens:correctness-logic:all:hunt")
       expect(logic).toContain("Body of lucy-lens-correctness-logic.")
+      expect(logic).toContain('"observations"')
       expect(logic).toContain("`lucy-lens-correctness-logic-invariants`")
       expect(logic).toContain("team-stack-js-ts")
       expect(logic).toContain("fp-correctness-logic-14")

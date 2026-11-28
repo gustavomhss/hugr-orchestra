@@ -153,7 +153,7 @@ export function run(context: Context, request: Request): Effect.Effect<Batch, To
       ReviewFanoutSupportV2.data("candidates", JSON.stringify(candidates)),
       ...(context.report && request.kind === "ordinary" ? [ReviewFanoutSupportV2.data("analyzer evidence", JSON.stringify(analyzerEvidence))] : []),
       ...(witnesses.length ? [ReviewFanoutSupportV2.data("scoped probe evidence", JSON.stringify(witnesses))] : []),
-      "Reply with exactly one ```review-verify block holding your verifier return as JSON.",
+      ReviewResultV2.stageReply("review-verify", ReviewResultV2.VerifierReturn),
     ].join("\n\n")
     const reply = yield* context.run(child, brief, { key: turnKey, finish: false })
     const parsed = ReviewResultV2.parseVerifier(ReviewFanoutSupportV2.block(reply, "review-verify"))

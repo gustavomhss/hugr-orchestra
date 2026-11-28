@@ -225,6 +225,18 @@ export const EntryRecord = Schema.Union([
 ])
 export type EntryRecord = typeof EntryRecord.Type
 
+export function stageReply(tag: string, schema: Schema.Top) {
+  const document = Schema.toJsonSchemaDocument(schema)
+  const shape = Object.keys(document.definitions).length
+    ? { ...document.schema, $defs: document.definitions }
+    : document.schema
+  return [
+    `Reply with exactly one \`\`\`${tag} block containing JSON that follows this stage's schema.`,
+    "Use the schema's exact field names and literals. Omit extra fields at every level.",
+    JSON.stringify(shape),
+  ].join("\n")
+}
+
 export interface Candidate extends Schema.Schema.Type<typeof Candidate> {}
 export const Candidate = Schema.Struct({
   class: Schema.NonEmptyString,

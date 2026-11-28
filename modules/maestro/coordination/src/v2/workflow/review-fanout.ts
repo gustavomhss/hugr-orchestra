@@ -302,7 +302,7 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
     ReviewFanoutSupportV2.data("work card", input.facts.workCard),
     ...(input.facts.prText === undefined ? [] : [ReviewFanoutSupportV2.data("pr text", JSON.stringify(input.facts.prText).replaceAll("<", "\\u003c"))]),
     report ? ReviewFanoutSupportV2.data("captured repository files", JSON.stringify(files)) : ReviewFanoutSupportV2.data("diff", input.facts.diff),
-    `Reply with exactly one \`\`\`${TAGS.entry} block holding the entry record as JSON.`,
+    ReviewResultV2.stageReply(TAGS.entry, ReviewResultV2.EntryRecord),
   ].join("\n\n")
   const entryReply = yield* runStage(lead, entryBrief, { key: "entry", finish: false })
   const parsedEntry = ReviewResultV2.parseEntry(ReviewFanoutSupportV2.block(entryReply, TAGS.entry))
@@ -543,7 +543,7 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
           ...(reopened.length ? [ReviewFanoutSupportV2.data("open findings of the first round in your lens", JSON.stringify(reopened))] : []),
           report ? ReviewFanoutSupportV2.data("captured file slice", JSON.stringify(job.slice.paths))
             : ReviewFanoutSupportV2.data("diff slice", job.sample === 0 ? sliced : reorderDiff(sliced)),
-          `Reply with exactly one \`\`\`${TAGS.lens} block holding your lens return as JSON.`,
+          ReviewResultV2.stageReply(TAGS.lens, ReviewResultV2.LensReturn),
         ].join("\n\n")
         const reply = yield* runStage(child, brief, { key: "hunt", finish: false })
         const parsed = ReviewResultV2.parseLens(ReviewFanoutSupportV2.block(reply, TAGS.lens))
