@@ -1,0 +1,92 @@
+{
+  "schema": "genesis-s3-operation-receipt/v1",
+  "operation": "read",
+  "started_at": "2026-11-28T22:40:54.339765+00:00",
+  "status": "OPERATION_RETURNED_SUCCESS",
+  "source_revision": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+  "runtime_revision": "9b0188b2be5ea69638dff8a44e3e931b4d6d8b10",
+  "plan": {
+    "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/run-plan-v5r2.json",
+    "byte_length": 9904,
+    "sha256": "4266bcabd159f58465d26622fac346816aee42ae221bb31f09ffce2e486afe60"
+  },
+  "run_id": "46197724400",
+  "run_attempt": "1",
+  "harness_sha": "cd84e5075e7f3fecd58c16c67ec745474bbd7cc8",
+  "consumer_verdict": "NOT_JUDGED",
+  "ownership_manifest": "8f21e321bd7c3b5800636eb88fce87e0e38156de83411bce8247d637517e12f3",
+  "maintenance_cases": [
+    {
+      "case": "M0",
+      "status": "PASS",
+      "manifest": "8f21e321bd7c3b5800636eb88fce87e0e38156de83411bce8247d637517e12f3",
+      "privatePredecessor": "b82401138d7c855953972b9c622095c5a6762a2ed7a8e0b0e23992ccc6b10901",
+      "affected": [],
+      "recipeCalls": [],
+      "evaluationInputs": [],
+      "identicalArtifacts": 11
+    },
+    {
+      "case": "M1",
+      "status": "PASS",
+      "publishedManifest": "8f21e321bd7c3b5800636eb88fce87e0e38156de83411bce8247d637517e12f3",
+      "privatePredecessor": "b82401138d7c855953972b9c622095c5a6762a2ed7a8e0b0e23992ccc6b10901",
+      "privateManifest": "e63156ae1ec2bf360953c1e14f469d71653fb765228b5b881ee5402d41ce80b5",
+      "affected": [
+        "s3-l1-relay",
+        "s3-l2-relay",
+        "s3-l3-flows",
+        "s3-l4-entry",
+        "s3-l4-maintenance",
+        "s3-l4-operational",
+        "s3-l4-ownership"
+      ],
+      "recipeCalls": [
+        "s3-l1-relay"
+      ],
+      "evaluationInputs": [
+        "a22f9712151a3646106ed378a82654a1429271fe37bd6746b2352c374fd167bc"
+      ],
+      "directReceipt": "49d130021052a4a43921cd8dc4414f412a9bcf21601c155c015f53deac0ee9ed",
+      "sameResults": 11,
+      "sameArtifacts": 10
+    },
+    {
+      "case": "M2",
+      "status": "PASS",
+      "refusal": {
+        "kind": "hold",
+        "reason": "ownership-input-unavailable",
+        "evidence": [
+          "s3-l1-relay",
+          "file:modules/relay/docs/control-plane.md"
+        ]
+      },
+      "affected": [
+        "s3-l1-relay",
+        "s3-l2-relay",
+        "s3-l3-flows",
+        "s3-l4-entry",
+        "s3-l4-maintenance",
+        "s3-l4-operational",
+        "s3-l4-ownership"
+      ],
+      "removed": "modules/relay/docs/control-plane.md",
+      "added": "modules/relay/docs/control-plane-s3-maintenance-fixture.md",
+      "recipeCalls": [],
+      "evaluationInputs": []
+    },
+    {
+      "case": "M3",
+      "status": "PASS",
+      "manifest": "8f21e321bd7c3b5800636eb88fce87e0e38156de83411bce8247d637517e12f3",
+      "reopenedPrivateManifest": "e63156ae1ec2bf360953c1e14f469d71653fb765228b5b881ee5402d41ce80b5",
+      "staleAttachmentRefusal": "ownership-input-changed: s3-l1-relay, file:modules/relay/docs/control-plane.md",
+      "newRecipeCalls": 0,
+      "activeManifestRestored": "8f21e321bd7c3b5800636eb88fce87e0e38156de83411bce8247d637517e12f3"
+    }
+  ],
+  "consumer_replay": false,
+  "projection_unchanged": true,
+  "ended_at": "2026-11-28T22:43:34.964388+00:00"
+}

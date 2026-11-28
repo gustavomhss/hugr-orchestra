@@ -1,0 +1,37 @@
+{
+  "case": "M2",
+  "argv": [
+    "/home/runner/.bun/bin/bun",
+    "/home/runner/work/_temp/s3-runtime/modules/atlas/scripts/s3-maintenance-rebuilt.ts",
+    "M2",
+    "/tmp/genesis-s3-s3-v5r2-close-20261128/source",
+    "/home/runner/work/_temp/s3-evidence/maintenance-rebuilt.oracle.json",
+    "/home/runner/work/_temp/s3-evidence/prepared.json",
+    "/home/runner/work/_temp/s3-evidence/maintenance-rebuilt.decisions.json",
+    "/home/runner/work/_temp/s3-evidence/M1-private-successor.json",
+    "/home/runner/work/_temp/s3-evidence/maintenance-rebuilt.expanded-members.json"
+  ],
+  "cwd": "/home/runner/work/_temp/s3-runtime/modules/atlas",
+  "started_at": "2026-11-28T22:41:58.937138+00:00",
+  "ended_at": "2026-11-28T22:42:23.369624+00:00",
+  "exit_code": 0,
+  "stdout": {
+    "path": "/home/runner/work/_temp/s3-evidence/M2.stdout.json",
+    "byte_length": 448,
+    "sha256": "4d897464b0566ced5e4e65a3323cb05035ee357301c955131dc1478e5e77e2c1"
+  },
+  "stderr": {
+    "path": "/home/runner/work/_temp/s3-evidence/M2.stderr.txt",
+    "byte_length": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "oracle_ref": {
+    "commit": "832e53f3006b20a37088245636d83d3adde60b88",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/maintenance-rebuilt/oracle-v2.json",
+    "sha256": "dd102d8fcd5e4c120b11c5bdae3949d47bdfd09152da445abdc112d18b3781c0",
+    "byte_length": 6086,
+    "git_blob_sha": "a2d75d5afde2b856d06c8fb99217714377bae378"
+  },
+  "candidate_id": "cd55351ed3b9d5cbe1648d0c07570a0bbb24d00e5c5f5af11801f59aa8a96421",
+  "ownership_manifest": "8f21e321bd7c3b5800636eb88fce87e0e38156de83411bce8247d637517e12f3"
+}
