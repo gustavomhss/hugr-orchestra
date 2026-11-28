@@ -265,6 +265,10 @@ impl Sup {
     }
 
     fn handle(&mut self, msg: Msg) -> Result<(), Closed> {
+        let msg = match msg {
+            Msg::ControlStop { req, id, members } => return Ok(self.control_stop(req, id, members)),
+            msg => msg,
+        };
         let (trees, out) = (&mut self.trees, &mut self.out);
         match msg {
             Msg::Spawn(s) => self.spawn(s)?,
@@ -279,19 +283,6 @@ impl Sup {
                 member,
                 paused,
             } => member_control::freeze(trees, req, id, member, paused, out),
-            Msg::ControlStop { req, id, members } => {
-                #[cfg(target_os = "linux")]
-                if self.executable_policy.is_some() {
-                    member_control::stop(trees, req, id, members, out);
-                } else {
-                    out.push(Msg::Ack { req, id, result: Ack::Error });
-                }
-                #[cfg(target_os = "macos")]
-                {
-                    let _ = members;
-                    out.push(Msg::Ack { req, id, result: Ack::Error });
-                }
-            }
             Msg::List { req, id } => trees.list(req, id, out),
             Msg::Observe { req, id } => out.extend(self.observation.start(req, id, trees)),
             Msg::ObserveFootprint { req, id } => out.extend(self.observation.start_with(req, id, trees, true)),

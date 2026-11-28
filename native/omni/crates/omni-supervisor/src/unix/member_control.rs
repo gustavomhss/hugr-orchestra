@@ -125,3 +125,19 @@ pub(super) fn freeze(_: &mut Trees, req: u64, id: u64, _: ControlMember, _: bool
         result: Ack::Error,
     });
 }
+
+impl super::Sup {
+    pub(super) fn control_stop(&mut self, req: u64, id: u64, members: Vec<ControlMember>) {
+        #[cfg(target_os = "linux")]
+        if self.executable_policy.is_some() {
+            stop(&mut self.trees, req, id, members, &mut self.out);
+        } else {
+            self.out.push(Msg::Ack { req, id, result: Ack::Error });
+        }
+        #[cfg(target_os = "macos")]
+        {
+            let _ = members;
+            self.out.push(Msg::Ack { req, id, result: Ack::Error });
+        }
+    }
+}
