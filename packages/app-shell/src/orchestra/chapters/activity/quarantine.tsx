@@ -36,7 +36,8 @@ export function ActivityQuarantine(props: { query: string }) {
     return current?.type === "sidecar" && current.variant === "base" ? current.http.url : undefined
   }
   const supported = () => platform.os === "windows" && Boolean(platform.readActivityQuarantine && platform.emptyActivityQuarantine)
-  const restoreSupported = () => platform.os === "linux" && Boolean(platform.readActivityRestore && platform.restoreActivityQuarantine)
+  const restoreSupported = () => platform.platform === "desktop" && platform.os === "linux" &&
+    Boolean(platform.readActivityRestore && platform.restoreActivityQuarantine)
   const shown = createMemo(() => {
     const needle = props.query.trim().toLowerCase()
     const rows = state.snapshot?.rows ?? []
@@ -53,7 +54,8 @@ export function ActivityQuarantine(props: { query: string }) {
   })
   const filterMissRestore = () => Boolean(props.query.trim()) && shownRestore().length === 0
 
-  const restoreKey = (request: ActivityApply.Request) => `${request.approvalID}:${request.targetID}:${request.generation}`
+  const restoreKey = (request: ActivityApply.Request) =>
+    JSON.stringify([scope(), request.approvalID, request.targetID, request.generation])
 
   async function refreshRestore() {
     const serverURL = scope()
@@ -64,8 +66,12 @@ export function ActivityQuarantine(props: { query: string }) {
     try {
       const snapshot = await read(serverURL)
       if (restoreRequestID !== id || scope() !== serverURL) return
-      if (!snapshot) setState("restoreFailed", true)
-      else setState("restoreSnapshot", snapshot)
+      if (!snapshot) {
+        setState("restoreFailed", true)
+        return
+      }
+      setState("restoreSnapshot", snapshot)
+      return snapshot
     } catch {
       if (restoreRequestID === id && scope() === serverURL) setState("restoreFailed", true)
     } finally {
@@ -75,31 +81,34 @@ export function ActivityQuarantine(props: { query: string }) {
 
   async function restore(row: ActivityRestore.Row) {
     const serverURL = scope()
-    const apply = platform.restoreActivityQuarantine
+    const perform = platform.restoreActivityQuarantine
     const request: ActivityApply.Request = { approvalID: row.approvalID, targetID: row.targetID, generation: row.generation }
     const key = restoreKey(request)
-    if (!serverURL || state.scope !== serverURL || !apply || !restoreSupported() || row.outcome !== "Out" || state.restoreBusy || state.restoring) return
+    if (!serverURL || state.scope !== serverURL || !perform || !restoreSupported() || row.outcome !== "Out" ||
+      state.restoreBusy || state.restoreFailed || state.restoring) return
     if (state.unknownRestores.includes(key)) return
     const id = ++restoreActionID
     const isCurrent = () => restoreActionID === id && scope() === serverURL
+    const recordFeedback = (outcome: ActivityRestore.Receipt["outcome"]) => {
+      setState("restoreFeedback", { key, outcome })
+      if (outcome === "Unknown") setState("unknownRestores", (keys) => keys.includes(key) ? keys : [...keys, key])
+    }
     setState({ restoring: key, restoreFeedback: undefined })
     try {
-      const receipt = await apply(serverURL, request)
+      const receipt = await perform(serverURL, request)
       if (!isCurrent()) return
       if (!receipt) return
-      if (receipt.approvalID !== request.approvalID || receipt.targetID !== request.targetID || receipt.generation !== request.generation) {
-        setState("restoreFeedback", { key, outcome: "Unknown" })
-        setState("unknownRestores", (keys) => keys.includes(key) ? keys : [...keys, key])
+      if (restoreKey(receipt) !== key) {
+        recordFeedback("Unknown")
         return
       }
-      setState("restoreFeedback", { key, outcome: receipt.outcome })
-      if (receipt.outcome === "Unknown") setState("unknownRestores", (keys) => keys.includes(key) ? keys : [...keys, key])
-      await refreshRestore()
+      const persisted = await refreshRestore()
+      if (!isCurrent()) return
+      const confirmed = persisted?.rows.some((item) => restoreKey(item) === key &&
+        item.source === row.source && item.destination === row.destination && item.outcome === "Restored")
+      recordFeedback(receipt.outcome === "Restored" && !confirmed ? "Unknown" : receipt.outcome)
     } catch {
-      if (isCurrent()) {
-        setState("restoreFeedback", { key, outcome: "Unknown" })
-        setState("unknownRestores", (keys) => keys.includes(key) ? keys : [...keys, key])
-      }
+      if (isCurrent()) recordFeedback("Unknown")
     } finally {
       if (isCurrent()) setState("restoring", undefined)
     }
@@ -181,7 +190,7 @@ export function ActivityQuarantine(props: { query: string }) {
       <Show when={restoreSupported()}>
         <div class="activity-section-heading">
           <p class="mx-note">{language.t("orchestra.monitor.restoreSource")}</p>
-          <button type="button" class="mx-btn" disabled={state.restoreBusy || !scope()} onClick={() => void refreshRestore()}>
+          <button type="button" class="mx-btn" disabled={state.restoreBusy || Boolean(state.restoring) || !scope()} onClick={() => void refreshRestore()}>
             {language.t("orchestra.monitor.refresh")}
           </button>
         </div>
@@ -238,7 +247,7 @@ export function ActivityQuarantine(props: { query: string }) {
           </>}
         </Show>
       </Show>
-      <Show when={platform.os !== "linux"}>
+      <Show when={!restoreSupported()}>
       <>
       <div class="activity-section-heading">
         <p class="mx-note">{language.t("orchestra.monitor.quarantineSource")}</p>
