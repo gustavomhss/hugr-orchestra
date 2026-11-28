@@ -63,7 +63,10 @@ function fixture(options: { dialog?: Dialog; deferred?: boolean; provider?: Acti
   } satisfies Model
   const host = document.body.appendChild(document.createElement("div"))
   host.dir = options.dir ?? "ltr"
-  const dispose = render(() => createComponent(Dialogs, { model, t: (key) => key }), host)
+  const dispose = render(() => createComponent(Dialogs, {
+    model,
+    t: (key, params) => params?.name ? `${key}(${params.name})` : key,
+  }), host)
   return { state, setState, host, model, requests, submitted, [Symbol.dispose]() { dispose(); host.remove() } }
 }
 
@@ -80,6 +83,29 @@ function editRef(host: Element, value: string) {
 }
 
 describe("Actions dispatch DOM", () => {
+  test("canceling a ready GitHub dispatch confirmation submits nothing", async () => {
+    using scope = fixture({ deferred: true })
+    await Bun.sleep(0)
+    expect(scope.requests).toHaveLength(1)
+    const inspection = scope.requests[0]
+    expect(inspection).toMatchObject({ workflowID: workflow.id, ref: "native-default" })
+    inspection.response.resolve(graph(inspection.ref))
+    await Bun.sleep(0)
+
+    const dialog = control<HTMLDialogElement>(scope.host, "dialog")
+    expect(dialog.open).toBe(true)
+    expect(control(dialog, "#actions-dialog-title").textContent).toBe("orchestra.actions.dispatchWorkflow(CI)")
+    expect(control<HTMLInputElement>(dialog, 'input[name="ref"]').value).toBe(inspection.ref)
+    expect(control<HTMLButtonElement>(dialog, 'button[type="submit"]').disabled).toBe(false)
+    expect(scope.submitted).toEqual([])
+
+    control<HTMLButtonElement>(dialog, 'footer button[type="button"]').click()
+    await Bun.sleep(0)
+    expect(scope.state.dialog).toBeUndefined()
+    expect(dialog.open).toBe(false)
+    expect(scope.submitted).toEqual([])
+  })
+
   ;(["ltr", "rtl"] as const).forEach((dir) => test(`${dir}: whitespace-only ref edit preserves typed controls, choices and submitted values`, async () => {
     using scope = fixture({ dir })
     await Bun.sleep(0)
