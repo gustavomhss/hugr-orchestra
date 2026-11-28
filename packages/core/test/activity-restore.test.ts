@@ -67,7 +67,7 @@ test("restore state prioritizes ongoing custody and reads exact receipts outside
       ...row, preview_id: `restore-${row.preview_id}`, apply_id: row.preview_id, outcome: "Restored" as const,
     }))).run()
 
-    const service = ActivityRestoreService.make(database)
+    const service = ActivityRestoreService.make(database, { authority: { inspect: () => Effect.succeed("absent"), prepare: () => Effect.succeed(undefined) } })
     const snapshot = yield* service.state()
     expect(snapshot.partial).toBe(true)
     expect(snapshot.rows).toHaveLength(ActivityRestore.maxResults)
@@ -95,7 +95,7 @@ test.each(["apply", "restore"] as const)("restore state prioritizes actionable c
       ...row, apply_id: row.preview_id,
     }))).run()
 
-    const service = ActivityRestoreService.make(database)
+    const service = ActivityRestoreService.make(database, { authority: { inspect: () => Effect.succeed("absent"), prepare: () => Effect.succeed(undefined) } })
     const snapshot = yield* service.state()
     expect(snapshot.partial).toBe(true)
     expect(snapshot.rows).toHaveLength(ActivityRestore.maxResults)
@@ -111,7 +111,7 @@ test.each(["refused", "unknown"] as const)("%s permits only safe retries after r
   const source = path.join(directory.path, "source")
   const destination = path.join(directory.path, "custody")
   const request = { approvalID: "approval", targetID: "target", generation: "1" }
-  const authority: ActivityRestoreService.Authority = { prepare: () => Effect.succeed({
+  const authority: ActivityRestoreService.Authority = { inspect: () => Effect.succeed(scenario === "refused" ? "present" : "absent"), prepare: () => Effect.succeed({
     prepare: async () => ({ facts: { original: scenario === "refused" ? { state: "present" as const, identity: "occupied" } : { state: "absent" as const },
       quarantine: { state: "present" as const, identity: "1:2" } }, claimant: "absent" as const,
       mutation: async () => "accepted" as const }),
@@ -130,7 +130,7 @@ test.each(["refused", "unknown"] as const)("%s permits only safe retries after r
     const database = yield* Database.Service
     const restarted = ActivityRestoreService.make(database, { authority })
     expect(!!(yield* restarted.preview(request))).toBe(scenario === "refused")
-    expect((yield* restarted.state()).rows[0]?.outcome).toBe(scenario === "refused" ? "Out" : "Unknown")
+    expect((yield* restarted.state()).rows[0]?.outcome).toBe(scenario === "refused" ? "Occupied" : "Unknown")
   }).pipe(Effect.provide(Database.layerFromPath(filename)), Effect.scoped))
 })
 
@@ -163,5 +163,26 @@ test("persisted unresolved apply or restore fences aliases across generations", 
       target_id: "other", generation: "3", confirmed_at: 3, source: path.join(directory.path, "older"),
       destination: path.join(directory.path, "older-custody"), identity: "1:2", outcome: "Unknown" }).run()
     expect(yield* ActivityRestoreService.make(database, { authority }).preview(request)).toBeUndefined()
+  }).pipe(Effect.provide(Database.layerFromPath(path.join(directory.path, "activity.sqlite"))), Effect.scoped))
+})
+
+test("restore state reads the current original path and fails closed when unavailable", async () => {
+  await using directory = await tmpdir()
+  await Effect.runPromise(Effect.gen(function* () {
+    const database = yield* Database.Service
+    const row = custodyReceipts(directory.path)[0]!
+    yield* database.db.insert(ActivityApplyTable).values(row).run()
+    const request = { approvalID: row.approval_id, targetID: row.target_id, generation: row.generation }
+    const authority: ActivityRestoreService.Authority = {
+      inspect: ({ source }) => Effect.succeed(source === row.source ? "present" : "unavailable"),
+      prepare: () => Effect.succeed(undefined),
+    }
+    const service = ActivityRestoreService.make(database, { authority })
+    expect((yield* service.state(request)).rows[0]?.outcome).toBe("Occupied")
+    expect(ActivityRestore.decodeState(yield* service.state(request))._tag).toBe("Some")
+    const unavailable = ActivityRestoreService.make(database, { authority: { ...authority, inspect: () => Effect.succeed("unavailable") } })
+    expect((yield* unavailable.state(request)).rows[0]?.outcome).toBe("Unknown")
+    const absent = ActivityRestoreService.make(database, { authority: { ...authority, inspect: () => Effect.succeed("absent") } })
+    expect((yield* absent.state(request)).rows[0]?.outcome).toBe("Out")
   }).pipe(Effect.provide(Database.layerFromPath(path.join(directory.path, "activity.sqlite"))), Effect.scoped))
 })
