@@ -391,7 +391,7 @@ async function parent() {
 
     const westonRuntime = join(runtime, "weston")
     await mkdir(westonRuntime, { mode: 0o700 })
-    weston = Bun.spawn(["weston", "--backend=x11", "--renderer=pixman", "--no-config", "--idle-time=0",
+    weston = Bun.spawn(["weston", "--backend=x11", "--renderer=pixman", "--no-config", "--idle-time=0", ...(packaged ? ["--debug"] : []),
       "--width=1280", "--height=900", `--socket=${wayland}`], {
       stdout: "inherit", stderr: "inherit", env: { ...process.env, XDG_RUNTIME_DIR: westonRuntime, WAYLAND_DISPLAY: undefined },
     })
@@ -668,6 +668,7 @@ async function runPackagedActivity(input: {
   readArtifact: () => Promise<Uint8Array>; readState: () => Promise<ActivityMove.Snapshot>;
 }) {
   const { exercisePackagedMonitor } = await import("./activity-packaged-ui.hosted")
+  const { westonViews, nativeDialogGeometry } = await import("./activity-wayland.hosted")
   const { Database } = await import("bun:sqlite")
   const source = join(input.worktree, ".orchestra-artifacts", input.artifactHash)
   const destination = join(input.worktree, ".orchestra-artifacts-moved", input.artifactHash)
@@ -697,15 +698,18 @@ async function runPackagedActivity(input: {
     "--remote-debugging-address=127.0.0.1", "--remote-debugging-port=0"], {
     cwd: profileHome, stdout: "inherit", stderr: "pipe", env: {
       PATH: process.env.PATH, HOME: profileHome, TMPDIR: profileHome, LANG: "C.UTF-8", DBUS_SESSION_BUS_ADDRESS: process.env.DBUS_SESSION_BUS_ADDRESS,
-      XDG_SESSION_TYPE: "wayland", XDG_RUNTIME_DIR: input.home, WAYLAND_DISPLAY: input.wayland, GDK_BACKEND: "wayland",
+      XDG_SESSION_TYPE: "wayland", XDG_RUNTIME_DIR: input.home, WAYLAND_DISPLAY: input.wayland, GDK_BACKEND: "wayland", WAYLAND_DEBUG: "client",
       ORCHESTRA_TEST_ONBOARDING: "1", ORCHESTRA_INHERIT_CREDENTIALS: "0", ORCHESTRA_DISABLE_MODELS_FETCH: "1",
       ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "strict", ORCHESTRA_PRINT_LOGS: "1", ORCHESTRA_LOG_LEVEL: "INFO",
       ORCHESTRA_ACTIVITY_CUSTODY_SOCKET: input.socketPath, ORCHESTRA_ACTIVITY_CUSTODY_FD: "42",
     },
   })
   const diagnostics = { tail: "", port: undefined as string | undefined }
+  let waylandTrace = ""
+  const views = () => westonViews(input.wayland, input.home, app.pid)
   const stderr = (async () => {
     for await (const chunk of app.stderr.pipeThrough(new TextDecoderStream())) {
+      waylandTrace = (waylandTrace + chunk).slice(-256_000)
       diagnostics.tail = (diagnostics.tail + chunk).slice(-8_000)
       diagnostics.port ??= /DevTools listening on ws:\/\/127\.0\.0\.1:(\d+)\//.exec(diagnostics.tail)?.[1]
     }
@@ -716,11 +720,15 @@ async function runPackagedActivity(input: {
       return diagnostics.port
     }, 120_000)
     assert.equal(await processUID(app.pid), input.uid, "Packaged Desktop must run with the ordinary fixture UID")
+    const initialViews = await waitFor("Desktop window mapped by Weston", async () => {
+      const visible = await views()
+      return visible.length ? visible : undefined
+    }, 90_000)
+    console.log("Weston mapped the packaged Desktop", initialViews.map((view) => view.surfaceID))
     const renderer = await exercisePackagedMonitor({
       endpoint: `http://127.0.0.1:${port}`, artifactHash: input.artifactHash,
       async capture(name) {
         const image = await westonPng(input.window)
-        if (name !== "monitor-at-failure.png" && !/\bMonitor\b/i.test(await readWestonText(image, "txt"))) return false
         await writeFile(join(input.evidenceDir, name), image)
         return true
       },
@@ -730,12 +738,14 @@ async function runPackagedActivity(input: {
         assert.equal(mode, step % 2 === 0 ? "cancel" : "confirm")
         assert.ok(step < 6, "only the six selected native dialogs are expected")
         await run("xdotool", ["windowfocus", "--sync", input.window])
+        const baseline = new Set((await views()).map((view) => view.surfaceID))
         await trigger()
-        const action = step < 2 ? "move file" : step < 4 ? "restore file" : "confirm activity attestation"
-        const modal = await waitFor("visible native " + action + " controls", async () => {
-          const image = await westonPng(input.window)
-          const location = await nativeActivityButton(image, action, mode)
-          return location && { image, location }
+        const action = step < 2 ? "Move file" : step < 4 ? "Restore file" : "Confirm activity attestation"
+        const modal = await waitFor("Weston to map native " + action + " dialog", async () => {
+          const geometry = nativeDialogGeometry(waylandTrace, action)
+          if (!geometry || baseline.has(geometry.surfaceID)) return undefined
+          const view = (await views()).find((candidate) => candidate.surfaceID === geometry.surfaceID)
+          return view && { view, geometry }
         })
         const before = priorPlacements[step]
         if (before) await verifyPlacement(before)
@@ -750,9 +760,13 @@ async function runPackagedActivity(input: {
           observed.close()
         }
         const type = step < 2 ? "move" : step < 4 ? "restore" : "attestation"
-        await writeFile(join(input.evidenceDir, "monitor-native-" + type + "-" + mode + ".png"), modal.image)
-        await run("xdotool", ["mousemove", "--window", input.window, String(modal.location.x),
-          String(modal.location.y), "sleep", "0.2", "click", "1"])
+        // xdg window geometry excludes GTK client-side shadows; its two buttons fill the footer.
+        const x = Math.round(modal.view.x + modal.geometry.x + modal.geometry.width * (mode === "confirm" ? 0.75 : 0.25))
+        const y = modal.view.y + modal.geometry.y + modal.geometry.height - 22
+        await writeFile(join(input.evidenceDir, "monitor-native-" + type + "-" + mode + ".png"), await westonPng(input.window))
+        await run("xdotool", ["mousemove", "--window", input.window, String(x), String(y), "sleep", "0.2", "click", "1"])
+        await waitFor("GTK to close the operated dialog", async () =>
+          (await views()).some((view) => view.surfaceID === modal.view.surfaceID) ? undefined : true)
         if (step === 5) {
           await waitFor("persisted attestation after affirmative native input", async () => {
             const ledger = new Database(input.database, { readonly: true })
@@ -1553,61 +1567,6 @@ async function westonPng(window: string) {
   assert.equal(await convert.exited, 0, "could not convert the nested Wayland screenshot")
   assert.equal(png.subarray(0, 8).toString("hex"), "89504e470d0a1a0a")
   return png
-}
-
-async function readWestonText(image: Uint8Array, format: "txt" | "tsv", segmentation = "11") {
-  const ocr = Bun.spawn(["tesseract", "stdin", "stdout", "--psm", segmentation, format], { stdin: image, stdout: "pipe", stderr: "ignore" })
-  const output = await new Response(ocr.stdout).text()
-  assert.equal(await ocr.exited, 0, "could not read the hosted Wayland display")
-  return output
-}
-
-async function nativeActivityButton(image: Buffer, label: string, mode: "cancel" | "confirm") {
-  const width = image.readUInt32BE(16)
-  const height = image.readUInt32BE(20)
-  const convert = Bun.spawn(["convert", "png:-", "-depth", "8", "rgb:-"], {
-    stdin: image, stdout: "pipe", stderr: "inherit",
-  })
-  const pixels = new Uint8Array(await new Response(convert.stdout).arrayBuffer())
-  assert.equal(await convert.exited, 0, "could not locate the native dialog")
-  assert.equal(pixels.length, width * height * 3)
-  const bright = (x: number, y: number) => {
-    const i = (y * width + x) * 3
-    const low = Math.min(pixels[i]!, pixels[i + 1]!, pixels[i + 2]!)
-    const high = Math.max(pixels[i]!, pixels[i + 1]!, pixels[i + 2]!)
-    return low >= 225 && high - low <= 8
-  }
-  // GTK draws a light dialog with two equal-width buttons in a 44px footer. Weston itself is dark.
-  // Find the bottom edge and click inside the selected half of the actual visible window.
-  for (let y = height - 30; y > 135; y--) {
-    let start = -1
-    let last = -1
-    for (let x = 0; x <= width; x++) {
-      if (x < width && bright(x, y)) {
-        if (start < 0) start = x
-        last = x
-        continue
-      }
-      // The border between the two buttons interrupts the footer by a few pixels.
-      if (start < 0 || (x < width && x - last <= 6)) continue
-      const span = last - start + 1
-      if (span >= 450 && span <= 950 && bright(start + 40, y - 20) && bright(last - 40, y - 20)) {
-        const region = String(span) + "x38+" + start + "+" + (y - 37)
-        const crop = Bun.spawn(["convert", "png:-", "-crop", region, "+repage", "-resize", "200%", "png:-"], {
-          stdin: image, stdout: "pipe", stderr: "inherit",
-        })
-        const footer = new Uint8Array(await new Response(crop.stdout).arrayBuffer())
-        assert.equal(await crop.exited, 0, "could not isolate the native dialog footer")
-        const text = (await readWestonText(footer, "txt", "7")).trim().replace(/\s+/g, " ").toLowerCase()
-        if (text === "cancel " + label) {
-          return { x: Math.round(start + span * (mode === "confirm" ? 0.75 : 0.25)), y: y - 20 }
-        }
-        // One text read per frame is enough. Lower rows can match the underlying renderer.
-        return undefined
-      }
-      start = -1
-    }
-  }
 }
 
 const sourceSwap = `import errno, json, os, subprocess, sys

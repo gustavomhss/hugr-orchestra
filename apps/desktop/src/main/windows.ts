@@ -247,6 +247,8 @@ export function createMainWindow(id: string = randomUUID(), splash = false) {
 
   win.once("ready-to-show", () => {
     win.show()
+    // Electron 42 can stop painting a hidden window if its zoom changes before the first frame.
+    win.webContents.setZoomFactor(1)
   })
 
   return win
@@ -589,7 +591,6 @@ function isRendererUrl(value?: string, html = false) {
 
 function wireZoom(win: BrowserWindow) {
   pinchZoomEnabled.set(win, getPinchZoomEnabled())
-  win.webContents.setZoomFactor(1)
   win.webContents.on("zoom-changed", (event, zoomDirection) => {
     event.preventDefault()
     if (pinchZoomEnabled.get(win)) {
