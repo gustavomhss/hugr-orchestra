@@ -399,6 +399,13 @@ test("same directory and MCP name stay isolated across profiles, including late 
     if (result.outcome === "failed") expect(result.request.failure()?.errorText).toMatch(/abort|cancel/i)
     if (result.outcome === "finished") expect((await result.request.response())?.status()).toBe(200)
   }
+  // Require delivery of a stale payload so cancellation alone cannot satisfy the isolation check.
+  const delivered = outcomes.find((result) => result.outcome === "finished")
+  expect(delivered).toBeDefined()
+  const staleResponse = await delivered!.request.response()
+  expect(await staleResponse!.json()).toMatchObject({
+    data: expect.arrayContaining([{ name: "late-a", status: { status: "failed", error: "Old profile result" } }]),
+  })
   page.off("requestfinished", finished)
   page.off("requestfailed", failed)
   await expect(page.locator("[data-mcp-name]")).toHaveCount(2)
