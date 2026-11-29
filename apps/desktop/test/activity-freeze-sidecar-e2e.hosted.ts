@@ -14,7 +14,7 @@ type FixtureReport = {
   inheritedOmniVariables: string[]
 }
 
-type QueryPreview = import("@orchestra/core/activity-stop-query-authority").ActivityStopQueryAuthority.Preview
+type QueryPreview = import("@orchestra/schema/activity-stop-query").ActivityStopQuery.Preview
 
 const desktopRoot = process.cwd()
 const source = join(desktopRoot, "test/activity-freeze-sidecar-e2e.hosted.ts")
@@ -158,12 +158,14 @@ async function child() {
     env: fixtureEnv,
     cwd: "/tmp",
     privateActivityApproval: true,
+    privateActivityHumanID: "desktop-user-fixture",
     write: (_stream, message) => log.push(message),
   })
   let window: InstanceType<typeof BrowserWindow> | undefined
   let completed = false
   let dialogStep = 0
-  const queryDialog = async (preview: QueryPreview, button: "default" | "confirm") => {
+  const queryDialog = async (session: NonNullable<ReturnType<typeof owned.openActivityStopQueryConfirmation>>,
+    preview: QueryPreview, button: "default" | "confirm") => {
     dialogStep++
     const realDialog = dialog.showMessageBox.bind(dialog)
     return import("../src/main/activity-stop-query-confirmation").then(({ confirmActivityStopQuery }) =>
@@ -174,9 +176,9 @@ async function child() {
           await writeFile(join(root, "dialog-request.json"), JSON.stringify({ step: dialogStep, title: options.title, button }))
           return realDialog(_window, options)
         } },
-        session: owned.openActivityStopQueryConfirmation()!,
+        session,
         preview,
-        humanID: "desktop-user-fixture",
+        humanID: session.humanID,
         isCurrent: () => true,
       }))
   }
@@ -302,25 +304,23 @@ async function child() {
       catch { return true }
     }, "selected owned child exit")
 
-    const makeQueryPreview = (token: string, expiresAt = Date.now() + 30_000): QueryPreview => ({
-      token, expiresAt, ownerID: "desktop-owner-fixture", instanceID: "sidecar-instance-fixture", query: "cat",
-      selected: [{ recordID: report.selected.recordID, treeID: "selected-tree-fixture", generation: "generation-selected",
-        members: [report.selected.member], executable: "/usr/bin/cat", owner: "selected-owner",
-        memberNames: [{ id: report.selected.member, name: "selected cat" }] }],
-      kept: [{ recordID: report.sibling.recordID, treeID: "sibling-tree-fixture", generation: "generation-sibling",
-        members: ["fixture-sibling-member"], reason: "filter-miss", executable: "/bin/cat", owner: "sibling-owner",
-        memberNames: [{ id: "fixture-sibling-member", name: "sibling cat" }] }],
-    })
-    const cancelledQuery = await queryDialog(makeQueryPreview("query-cancel-token"), "default")
+    const querySession = owned.openActivityStopQueryConfirmation()!
+    const cancelledPreview = await querySession.preview({ ownerID: "fixture-owner", query: "selected cat" })
+    assert.ok(cancelledPreview)
+    assert.equal(cancelledPreview.instanceID, querySession.sidecarSessionID)
+    assert.equal(cancelledPreview.selected[0]?.recordID, "fixture-selected-record")
+    assert.equal(cancelledPreview.kept[0]?.recordID, "fixture-sibling-record")
+    const cancelledQuery = await queryDialog(querySession, cancelledPreview, "default")
     assert.equal(cancelledQuery, undefined, "native query Stop cancel must not mint a confirmation")
     const cancelDetails = await readFile(join(root, "query-dialog-detail.txt"), "utf8")
-    for (const value of ["ENTERING STOP", "selected cat", report.selected.recordID, "selected-tree-fixture", "generation-selected",
-      report.selected.member, "KEPT OUT", "sibling cat", report.sibling.recordID, "sibling-tree-fixture", "generation-sibling",
-      "fixture-sibling-member", "filter-miss"])
+    for (const value of ["ENTERING STOP", "selected cat", "fixture-selected-record", "fixture-selected-tree", "1",
+      "4701:12001", "KEPT OUT", "sibling cat", "fixture-sibling-record", "fixture-sibling-tree", "1",
+      "4702:12002", "filter-miss"])
       assert.ok(cancelDetails.includes(value), `native query dialog must list ${value}`)
 
-    const affirmativePreview = makeQueryPreview("query-affirm-token")
-    const affirmed = await queryDialog(affirmativePreview, "confirm")
+    const affirmativePreview = await querySession.preview({ ownerID: "fixture-owner", query: "selected cat" })
+    assert.ok(affirmativePreview)
+    const affirmed = await queryDialog(querySession, affirmativePreview, "confirm")
     assert.equal(affirmed?.token, affirmativePreview.token)
     assert.equal(affirmed?.humanID, "desktop-user-fixture")
     assert.deepEqual(affirmed?.selected, affirmativePreview.selected)
@@ -336,32 +336,39 @@ async function child() {
     assert.equal(proofBody.decision, "affirmative")
     assert.equal(proofBody.humanID, "desktop-user-fixture")
     assert.deepEqual(proofBody.preview, affirmativePreview)
-    const proofSession = owned.openActivityStopQueryConfirmation()!
-    assert.equal(await proofSession.verifyProof({ nonce: proof.nonce!, body: proof.body!, mac: proof.mac! },
+    assert.equal(await querySession.verifyProof({ nonce: proof.nonce!, body: proof.body!, mac: proof.mac! },
       (await import("@orchestra/schema/activity-private-channel")).ActivityPrivateChannel.stopQueryHumanPath), true)
-    assert.equal(await proofSession.verifyProof({ nonce: proof.nonce!, body: proof.body!, mac: proof.mac! },
+    assert.equal(await querySession.verifyProof({ nonce: proof.nonce!, body: proof.body!, mac: proof.mac! },
       (await import("@orchestra/schema/activity-private-channel")).ActivityPrivateChannel.stopConfirmPath), false,
       "query confirmation MAC must not validate in the tree Stop confirmation domain")
-    let expiredDialogCalls = 0
     const { confirmActivityStopQuery } = await import("../src/main/activity-stop-query-confirmation")
+    let expiredDialogCalls = 0
     const expired = await confirmActivityStopQuery({ window: window!, dialog: { showMessageBox: async () => {
       expiredDialogCalls++
       return { response: 1, checkboxChecked: false }
-    } }, session: owned.openActivityStopQueryConfirmation()!, preview: makeQueryPreview("expired-query-token", Date.now() - 1),
-      humanID: "desktop-user-fixture", isCurrent: () => true })
+    } }, session: querySession, preview: { ...affirmativePreview, expiresAt: Date.now() - 1 },
+      humanID: querySession.humanID, isCurrent: () => true })
     assert.equal(expired, undefined)
     assert.equal(expiredDialogCalls, 0, "expired challenge must not show a confirmation or authorize")
+    const confirmation = await querySession.confirm(affirmed!)
+    assert.equal(confirmation, "refused", "missing durable reservation fence must fail closed")
+    const replay = await querySession.confirm(affirmed!)
+    assert.equal(replay, "refused", "the Core authority must reject a consumed preview token")
+    const queryStatsResponse = await fetch(`http://127.0.0.1:${report.controlPort}/query-stats`)
+    assert.equal(queryStatsResponse.status, 200)
+    const queryStats = await queryStatsResponse.json() as {
+      verifierCalls?: number; reservations?: number; finishes?: number; stopBatchCalls?: number
+    }
+    assert.equal(queryStats.verifierCalls, 1, "Main-signed proof must reach the real Core human verifier exactly once")
+    assert.equal(queryStats.reservations, 1)
+    assert.equal(queryStats.finishes, 0)
+    assert.equal(queryStats.stopBatchCalls, 0, "missing registry fence must not run a stop effect")
     let current = true
-    let invalidationSignerCalls = 0
     const invalidated = await confirmActivityStopQuery({ window: window!, dialog: { showMessageBox: async () => {
       current = false
       return { response: 1, checkboxChecked: false }
-    } }, session: { isCurrent: () => true, affirm: async () => {
-      invalidationSignerCalls++
-      return undefined
-    } }, preview: makeQueryPreview("invalidated-query-token"), humanID: "desktop-user-fixture", isCurrent: () => current })
+    } }, session: querySession, preview: affirmativePreview, humanID: querySession.humanID, isCurrent: () => current })
     assert.equal(invalidated, undefined)
-    assert.equal(invalidationSignerCalls, 0, "session invalidation after dialog must prevent signing")
 
     const result = {
       status: "pass",
@@ -376,7 +383,10 @@ async function child() {
       queryDialogAffirmProofBound: true,
       queryProofRejectedByTreeStopDomain: true,
       challengeExpiryNoAuthorization: true,
-      sessionInvalidationNoAuthorization: true,
+      queryPrivateVerifierAcceptedMainProof: queryStats.verifierCalls === 1,
+      queryRefusedWithoutFence: queryStats.stopBatchCalls === 0,
+      queryReplayRefused: replay === "refused",
+      sessionInvalidationNoAuthorization: invalidated === undefined,
       signedPrivateChannel: true,
       durableJournal: true,
       desktopUID: process.getuid?.(),

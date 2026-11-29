@@ -3,6 +3,7 @@ import { writeFile } from "node:fs/promises"
 import { Context, Deferred, Effect, Layer, Option, Stream } from "effect"
 import { NodeRuntime, NodeServices } from "@effect/platform-node"
 import { ActivityMonitor } from "@orchestra/core/activity-monitor"
+import { ActivityStopQueryAuthority } from "@orchestra/core/activity-stop-query-authority"
 import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
 import { LayerNode } from "@orchestra/core/effect/layer-node"
 import { CrossSpawnSpawner } from "@orchestra/core/cross-spawn-spawner"
@@ -15,6 +16,7 @@ import { serveForever } from "../src/commands/handlers/serve"
 const reportPath = process.env.ORCHESTRA_ACTIVITY_E2E_REPORT
 const port = Number(process.argv[process.argv.indexOf("--port") + 1])
 const requestedExecutables = JSON.parse(process.env.ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES ?? "[]") as string[]
+const queryStats = { verifierCalls: 0, reservations: 0, finishes: 0, stopBatchCalls: 0 }
 
 if (!reportPath || !Number.isInteger(port) || requestedExecutables.length !== 1 || requestedExecutables[0] !== "/usr/bin/cat")
   throw new Error("activity freeze fixture configuration is incomplete")
@@ -48,6 +50,37 @@ const fixture = serveForever({
   port: Option.some(port),
   register: false,
   activityApprovalStdin: true,
+  privateActivityStopQuery: ({ authorizeHuman, sidecarSessionID, humanID }) => {
+    if (humanID !== "desktop-user-fixture") throw new Error("private stop query human identity was not bound to the fixture")
+    return ActivityStopQueryAuthority.make({
+    read: async (scope) => scope.ownerID === "fixture-owner" && scope.instanceID === sidecarSessionID ? {
+      complete: true,
+      ownerID: scope.ownerID,
+      instanceID: scope.instanceID,
+      records: [
+        { recordID: "fixture-selected-record", treeID: "fixture-selected-tree", generation: "1", state: "alive" as const,
+          inspectionFailed: false, executable: "/usr/bin/cat", owner: "fixture-owner", pid: process.pid,
+          members: [{ id: "4701:12001", name: "selected cat" }], stoppedMembers: [] },
+        { recordID: "fixture-sibling-record", treeID: "fixture-sibling-tree", generation: "1", state: "alive" as const,
+          inspectionFailed: false, executable: "/bin/cat", owner: "fixture-owner", pid: process.pid + 1,
+          members: [{ id: "4702:12002", name: "sibling cat" }], stoppedMembers: [] },
+      ],
+    } : undefined,
+    authorizeHuman: async (input) => {
+      queryStats.verifierCalls++
+      return authorizeHuman(input)
+    },
+    reserve: async () => {
+      queryStats.reservations++
+      return undefined
+    },
+    finish: async () => { queryStats.finishes++ },
+    stopBatch: async () => {
+      queryStats.stopBatchCalls++
+      throw new Error("fixture fence unavailable")
+    },
+    })
+  },
   onListening: () => Effect.gen(function* () {
     const spawnerLayer = AppNodeBuilder.build(LayerNode.group([CrossSpawnSpawner.node]))
     const spawnerContext = yield* Layer.build(spawnerLayer)
@@ -93,6 +126,10 @@ const fixture = serveForever({
     if (!selectedControl?.member || siblingControl) throw new Error("executable selection did not isolate only /usr/bin/cat")
     const control = createServer(async (request, response) => {
       const name = new URL(request.url ?? "/", "http://127.0.0.1").pathname.slice(1)
+      if (name === "query-stats" && request.method === "GET") {
+        response.writeHead(200, { "content-type": "application/json" }).end(JSON.stringify(queryStats))
+        return
+      }
       const target = name === "selected" ? selected : name === "sibling" ? sibling : undefined
       if (!target || request.method !== "POST") {
         response.writeHead(404).end()

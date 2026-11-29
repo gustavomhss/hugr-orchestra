@@ -12,6 +12,20 @@ test("the activity startup frame fixes the version and exact key length", () => 
   expect(ActivityPrivateChannel.keyFromFrame(encoded)).toBeUndefined()
 })
 
+test("the optional private session frame binds key, sidecar session and human principal", () => {
+  const secret = new Uint8Array(32).fill(43)
+  const sidecarSessionID = crypto.randomUUID()
+  const humanID = "desktop-user-fixture"
+  const encoded = ActivityPrivateChannel.frame(secret, sidecarSessionID, humanID)
+  expect(ActivityPrivateChannel.keyFromFrame(encoded)).toEqual(secret)
+  expect(ActivityPrivateChannel.sessionIDFromFrame(encoded)).toBe(sidecarSessionID)
+  expect(ActivityPrivateChannel.humanIDFromFrame(encoded)).toBe(humanID)
+  const changed = encoded.slice()
+  changed[changed.length - 1] ^= 1
+  expect(ActivityPrivateChannel.keyFromFrame(changed)).toBeUndefined()
+  expect(ActivityPrivateChannel.humanIDFromFrame(changed)).toBeUndefined()
+})
+
 test("probe signatures bind the secret, nonce and direction", async () => {
   const signer = await ActivityPrivateChannel.signer(new Uint8Array(32).fill(1))
   const wrong = await ActivityPrivateChannel.signer(new Uint8Array(32).fill(2))
