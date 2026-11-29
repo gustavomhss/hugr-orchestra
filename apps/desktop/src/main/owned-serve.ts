@@ -2,6 +2,8 @@ import { randomUUID } from "node:crypto"
 import { createServer } from "node:net"
 import { request } from "node:http"
 import { Option } from "effect"
+import { ActivityStopBootstrap } from "@orchestra/core/activity-stop-bootstrap"
+import { ActivityStopLocalTrust } from "@orchestra/core/activity-stop-local-trust"
 import type { ActivityStopQueryAuthority } from "@orchestra/core/activity-stop-query-authority"
 import { ActivityArm } from "@orchestra/schema/activity-arm"
 import { ActivityStop } from "@orchestra/schema/activity-stop"
@@ -13,6 +15,7 @@ import { ActivityRestore } from "@orchestra/schema/activity-restore"
 import type { ActivityApplyClient, ActivityArmClient, ActivityEmptyClient, ActivityFreezeClient, ActivityRestoreClient, ActivityStopClient } from "./activity-arm-ipc"
 import type { ActivityStopQueryConfirmationSession } from "./activity-stop-query-confirmation"
 import type { Readable } from "node:stream"
+import { ArtifactBootstrap } from "@orchestra/core/capability/artifact/bootstrap"
 import { ActivityPrivateChannel } from "@orchestra/schema/activity-private-channel"
 import { clearActivityCustodyEnvironment, type ActivityCustody } from "./activity-custody"
 import { DesktopOmni } from "./omni-process"
@@ -46,6 +49,9 @@ export async function startOwnedServe(options: {
   logger: Logger
   privateActivityApproval?: boolean
   privateActivityHumanID?: string
+  privateActivityOwnerID?: string
+  /** Internal fixture adapter; never enabled by the packaged Desktop. */
+  activityStopQueryHarness?: boolean
   custody?: ActivityCustody
   custodyRequired?: boolean
   /** The CLI executable, then any arguments before `serve`. */
@@ -68,10 +74,13 @@ export async function startOwnedServe(options: {
     ORCHESTRA_SERVER_PASSWORD: password,
   }
   clearActivityCustodyEnvironment(env)
+  delete env.ORCHESTRA_ACTIVITY_STOP_QUERY
   const state = {
     child: undefined as DesktopOmni.Spawned | undefined,
     activity: undefined as Promise<ActivityCustody["signer"] | undefined> | undefined,
     activitySession: undefined as { readonly id: string } | undefined,
+    stopCredential: undefined as Promise<{ pid: number; startTicks: string; socketIdentity: string } | undefined> | undefined,
+    stopReady: false,
     stopping: false,
     killed: false,
     failures: 0,
@@ -85,16 +94,59 @@ export async function startOwnedServe(options: {
     options.write(stream, line)
   }
 
+  const issueStopCredential = async (input: { sidecarSessionID: string; pid: number; startTicks: string; previewDigest: string; expiresAt: number }, socketIdentity: string, current: () => boolean) => {
+    const custody = options.custody
+    if (!custody || !current() || await ActivityStopLocalTrust.socketIdentity(custody.socketPath) !== socketIdentity ||
+      await ActivityStopLocalTrust.processBirth(input.pid) !== input.startTicks || !current()) return undefined
+    const body = JSON.stringify(input)
+    const endpoint = ActivityPrivateChannel.stopCredentialIssuePath
+    const nonce = ActivityPrivateChannel.applyNonce()
+    const mac = await custody.signer.signArm("arm-request", endpoint, nonce, body)
+    if (!current()) return undefined
+    return (async () => {
+      const reply = await new Promise<{ body: string; mac: string | undefined }>((resolve, reject) => {
+        const req = request({ socketPath: custody.socketPath, path: endpoint, method: "POST", agent: false,
+          signal: AbortSignal.timeout(3000), headers: { "content-type": "application/json", "content-length": Buffer.byteLength(body),
+            [ActivityPrivateChannel.nonceHeader]: nonce, [ActivityPrivateChannel.macHeader]: mac } }, (response) => {
+          if (response.statusCode !== 200) { response.destroy(); reject(new Error("Invalid response")); return }
+          const chunks: Buffer[] = []
+          let size = 0
+          response.on("data", (chunk: Buffer) => {
+            size += chunk.length
+            if (size > ActivityPrivateChannel.maxBodyBytes) { response.destroy(new Error("Response too large")); return }
+            chunks.push(chunk)
+          })
+          response.on("error", reject)
+          response.on("end", () => {
+            try { resolve({ body: new TextDecoder("utf-8", { fatal: true }).decode(Buffer.concat(chunks)),
+              mac: response.headers[ActivityPrivateChannel.macHeader] as string | undefined }) } catch (error) { reject(error) }
+          })
+        })
+        req.on("error", reject)
+        req.end(body)
+      })
+      if (!current() || !await custody.signer.verifyArm("arm-response", endpoint, nonce, reply.mac ?? null, reply.body) ||
+        await ActivityStopLocalTrust.socketIdentity(custody.socketPath) !== socketIdentity ||
+        await ActivityStopLocalTrust.processBirth(input.pid) !== input.startTicks || !current() || input.expiresAt <= Date.now()) return undefined
+      const value: unknown = JSON.parse(reply.body)
+      return value && typeof value === "object" && "token" in value && typeof value.token === "string" && value.token.length > 0 ? value.token : undefined
+    })().catch(() => undefined)
+  }
+
   const launch = () => {
     const startedAt = Date.now()
     const args = [...options.command.slice(1), "serve", "--hostname", HOSTNAME, "--port", String(port)]
     if (options.privateActivityApproval) args.push(`--${ActivityPrivateChannel.option}`)
+    const protectedStop = Boolean(options.privateActivityApproval && options.privateActivityHumanID && options.privateActivityOwnerID &&
+      options.custody && process.platform === "linux" && process.getuid?.() && process.geteuid?.() && env.ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES?.trim())
     const child = DesktopOmni.spawn(options.command[0], args, {
       env, cwd: options.cwd, stdin: options.privateActivityApproval ? "pipe" : "closed", graceMs: TREE_GRACE,
     })
     state.child = child
     state.activitySession = { id: randomUUID() }
     state.activity = undefined
+    state.stopCredential = undefined
+    state.stopReady = false
     if (options.privateActivityApproval) {
       const secret = crypto.getRandomValues(new Uint8Array(32))
       const frame = options.privateActivityHumanID
@@ -103,7 +155,50 @@ export async function startOwnedServe(options: {
       state.activity = ActivityPrivateChannel.signer(secret).catch(() => undefined).finally(() => {
         secret.fill(0)
       })
-      child.stdin.end(frame, () => { frame.fill(0) })
+      if (!protectedStop) {
+        const bootstrap = options.custody ? ArtifactBootstrap.encode(frame, options.custody.artifactKey, options.custody.socketPath) : frame
+        child.stdin.end(bootstrap, () => { bootstrap.fill(0); frame.fill(0) })
+      }
+      else {
+        const session = state.activitySession
+        const custody = options.custody!
+        const humanID = options.privateActivityHumanID!
+        const current = () => state.child === child && state.activitySession === session && !state.stopping
+        state.stopCredential = new Promise((resolve) => {
+          child.once("spawn", () => {
+            void (async () => {
+              const pid = child.pid
+              if (!pid || !current()) return undefined
+              const [socketIdentity, startTicks] = await Promise.all([
+                ActivityStopLocalTrust.socketIdentity(custody.socketPath), ActivityStopLocalTrust.processBirth(pid),
+              ])
+              if (!socketIdentity || !startTicks || !current()) return undefined
+              const token = await issueStopCredential({ sidecarSessionID: session.id, pid, startTicks,
+                previewDigest: ActivityStopBootstrap.bootstrapDigest({ sidecarSessionID: session.id, humanID }), expiresAt: Date.now() + 60_000 }, socketIdentity, current)
+              if (!token || !current()) return undefined
+              const wrapped = ActivityStopBootstrap.encode({ frame, socketPath: custody.socketPath, token })
+              const bootstrap = ArtifactBootstrap.encode(wrapped, custody.artifactKey, custody.socketPath)
+              child.stdin.end(bootstrap, () => { bootstrap.fill(0); wrapped.fill(0) })
+              return { pid, startTicks, socketIdentity }
+            })().catch(() => undefined).then((result) => {
+              if (!result && current()) {
+                const bootstrap = ArtifactBootstrap.encode(frame, custody.artifactKey, custody.socketPath)
+                child.stdin.end(bootstrap, () => { bootstrap.fill(0); frame.fill(0) })
+              }
+              else frame.fill(0)
+              resolve(result)
+              if (result) void (async () => {
+                const signal = AbortSignal.timeout(READY_TIMEOUT)
+                await poll(() => healthy(url, password, signal), signal)
+                if (current() && await probeActivityApproval(signal) && current() &&
+                  await ActivityStopLocalTrust.socketIdentity(custody.socketPath) === result.socketIdentity &&
+                  await ActivityStopLocalTrust.processBirth(result.pid) === result.startTicks && current()) state.stopReady = true
+              })().catch(() => undefined)
+            })
+          })
+          child.once("error", () => { frame.fill(0); resolve(undefined) })
+        })
+      }
     }
     // Created at launch so a stop that lands between "exit" and "close" still waits for the drain.
     state.closed = new Promise<void>((resolve) => child.once("close", () => resolve()))
@@ -464,14 +559,23 @@ export async function startOwnedServe(options: {
     const child = state.child
     const activity = state.activity
     const session = state.activitySession
-    if (!child || !activity || !session || !options.privateActivityHumanID || state.stopping) return undefined
-    const current = () => state.child === child && state.activity === activity && state.activitySession === session && !state.stopping
+    const credential = state.stopCredential
+    const harness = options.activityStopQueryHarness === true && !options.custody && !options.custodyRequired
+    if (!child || !activity || !session || (!harness && (!credential || !state.stopReady)) || !options.privateActivityHumanID || !options.privateActivityOwnerID || state.stopping) return undefined
+    const current = () => state.child === child && state.activity === activity && state.activitySession === session && (harness || state.stopReady) && !state.stopping
+    const trusted = async () => {
+      if (harness) return current()
+      const binding = await credential
+      return Boolean(binding && options.custody && current() &&
+        await ActivityStopLocalTrust.socketIdentity(options.custody.socketPath) === binding.socketIdentity &&
+        await ActivityStopLocalTrust.processBirth(binding.pid) === binding.startTicks && current())
+    }
     const post = async (endpoint: ActivityPrivateChannel.ArmPath, body: string, signal?: AbortSignal) => {
       const deadline = AbortSignal.any([...(signal ? [signal] : []), AbortSignal.timeout(3000)])
       const valid = () => current() && !deadline.aborted
       return (async () => {
         const signer = await activity
-        if (!signer || !valid() || Buffer.byteLength(body) > ActivityPrivateChannel.maxBodyBytes) return undefined
+        if (!signer || !valid() || !await trusted() || Buffer.byteLength(body) > ActivityPrivateChannel.maxBodyBytes) return undefined
         const nonce = ActivityPrivateChannel.applyNonce()
         const mac = await signer.signArm("arm-request", endpoint, nonce, body)
         if (!valid()) return undefined
@@ -499,13 +603,15 @@ export async function startOwnedServe(options: {
           req.on("error", reject)
           req.end(body)
         })
-        if (!valid() || !await signer.verifyArm("arm-response", endpoint, nonce, reply.mac ?? null, reply.body) || !valid()) return undefined
+        if (!valid() || !await signer.verifyArm("arm-response", endpoint, nonce, reply.mac ?? null, reply.body) || !valid() || !await trusted()) return undefined
         return JSON.parse(reply.body) as unknown
       })().catch(() => undefined)
     }
     return {
       isCurrent: current,
+      isAvailable: trusted,
       humanID: options.privateActivityHumanID,
+      ownerID: options.privateActivityOwnerID,
       sidecarSessionID: session.id,
       async preview(input, signal) {
         const decoded = ActivityStopQuery.decodePreviewRequest({ ownerID: input.ownerID, instanceID: session.id, query: input.query })
@@ -529,7 +635,12 @@ export async function startOwnedServe(options: {
         if (!current() || input.humanID !== options.privateActivityHumanID || !validHumanID(input.humanID) || !Number.isSafeInteger(input.preview.expiresAt) ||
           input.preview.expiresAt <= Date.now() || input.preview.expiresAt > Date.now() + 60_000) return undefined
         const signer = await activity
-        if (!signer || !current() || input.preview.expiresAt <= Date.now()) return undefined
+        const binding = await credential
+        if (!signer || (!harness && !binding) || !current() || input.preview.expiresAt <= Date.now()) return undefined
+        const token = binding ? await issueStopCredential({ sidecarSessionID: session.id, pid: binding.pid, startTicks: binding.startTicks,
+          previewDigest: ActivityStopBootstrap.approvalDigest({ sidecarSessionID: session.id, humanID: input.humanID, preview: input.preview }),
+          expiresAt: input.preview.expiresAt }, binding.socketIdentity, current) : undefined
+        if ((!harness && !token) || !current() || input.preview.expiresAt <= Date.now()) return undefined
         const nonce = ActivityPrivateChannel.nonce()
         const body = JSON.stringify({
           version: "orchestra.activity.stop-query-human.v1",
@@ -544,7 +655,7 @@ export async function startOwnedServe(options: {
         return {
           token: input.preview.token,
           humanID: input.humanID,
-          proof: { version: "orchestra.activity.stop-query-human.v1", sidecarSessionID: session.id, nonce, body, mac },
+          proof: { version: "orchestra.activity.stop-query-human.v1", sidecarSessionID: session.id, nonce, body, mac, ...(token ? { credential: token } : {}) },
           selected: structuredClone(input.preview.selected),
           kept: structuredClone(input.preview.kept),
         }

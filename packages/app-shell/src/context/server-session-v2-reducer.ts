@@ -350,7 +350,7 @@ export function createV2SessionReducer() {
             providerResultState: event.data.resultState,
             state: {
               status: "error",
-              input: typeof tool.state.input === "string" ? {} : tool.state.input,
+              input: typeof tool.state.input === "string" ? { raw: tool.state.input } : tool.state.input,
               // structured: tool.state.status === "running" ? tool.state.structured : {},
               metadata: event.data.metadata ?? (tool.state.status === "running" ? tool.state.metadata : {}),
               content: event.data.content,

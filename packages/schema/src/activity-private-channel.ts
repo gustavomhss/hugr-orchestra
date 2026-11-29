@@ -17,6 +17,8 @@ export const stopConfirmPath = `${mount}/stop-confirm`
 export const stopQueryHumanPath = `${mount}/stop-query-human`
 export const stopQueryPreviewPath = `${mount}/stop-query-preview`
 export const stopQueryConfirmPath = `${mount}/stop-query-confirm`
+export const stopCredentialIssuePath = `${mount}/stop-credential-issue`
+export const stopCredentialConsumePath = `${mount}/stop-credential-consume`
 export const emptyPreviewPath = `${mount}/empty-preview`
 export const emptyConfirmPath = `${mount}/empty-confirm`
 export const emptyStatePath = `${mount}/empty-state`
@@ -105,6 +107,7 @@ type Direction = "probe-request" | "probe-response"
 export type ArmDirection = "arm-request" | "arm-response"
 export type ArmPath = typeof inspectArmPath | typeof previewPath | typeof confirmPath | typeof stopPreviewPath | typeof stopConfirmPath |
   typeof stopQueryHumanPath | typeof stopQueryPreviewPath | typeof stopQueryConfirmPath |
+  typeof stopCredentialIssuePath |
   typeof applyStatePath | typeof applyPreviewPath | typeof applyConfirmPath |
   typeof restoreStatePath | typeof restorePreviewPath | typeof restoreConfirmPath |
   typeof emptyPreviewPath | typeof emptyConfirmPath | typeof emptyStatePath |

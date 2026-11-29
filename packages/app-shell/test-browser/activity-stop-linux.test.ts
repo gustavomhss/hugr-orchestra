@@ -49,7 +49,7 @@ async function until(description: string, ready: () => boolean) {
   expect(ready(), description).toBe(true)
 }
 
-function mount(platform: Platform) {
+function mount(platform: Platform, query = "") {
   const host = document.body.appendChild(document.createElement("div"))
   const calls: { request: Request; respond: (value: ActivityMonitor.Snapshot) => void }[] = []
   const transport = Object.assign((input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) => {
@@ -70,7 +70,7 @@ function mount(platform: Platform) {
             get children() {
               return createComponent(serverContext.Provider, {
                 value: { type: "sidecar", variant: "base", http: { url: "http://activity.test" } },
-                get children() { return createComponent(ActivityTrees, { query: "" }) },
+                get children() { return createComponent(ActivityTrees, { query }) },
               })
             },
           })
@@ -139,6 +139,43 @@ test("Linux Stop appears only after a live unsuspended single-member read", asyn
     button(selected, "Stop members…")!.click()
     await until("Stop request", () => stops.length === 1)
     expect(stops).toEqual([{ recordID }])
+  } finally {
+    app.dispose()
+  }
+})
+
+
+test("query Stop sends the search text and reports a refusal", async () => {
+  const calls: string[] = []
+  const availability = Promise.withResolvers<boolean>()
+  const app = mount({
+    platform: "desktop", os: "linux", openExternal() {}, restart: async () => {}, notify: async () => {},
+    isActivityStopQueryAvailable: (url) => {
+      expect(url).toBe("http://activity.test")
+      return availability.promise
+    },
+    stopActivityQuery: async (_url, query) => { calls.push(query); return "refused" },
+  }, "fixture-alpha")
+  try {
+    ;(await app.call(0, "/api/activity")).respond(snapshot)
+    const button = () => [...app.host.querySelectorAll("button")].find((item) => text(item) === "Stop matching isolated trees…")
+    expect(button()).toBeUndefined()
+    availability.resolve(true)
+    await until("query Stop enabled", () => button()?.disabled === false)
+    button()!.click()
+    await until("query refusal", () => calls.length === 1 && app.host.textContent?.includes("cancelled, refused, or unavailable") === true)
+    expect(calls).toEqual(["fixture-alpha"])
+  } finally {
+    app.dispose()
+  }
+})
+
+test("Linux without a trusted query capability reports it unavailable", async () => {
+  const app = mount({ platform: "desktop", os: "linux", openExternal() {}, restart: async () => {}, notify: async () => {} })
+  try {
+    ;(await app.call(0, "/api/activity")).respond(snapshot)
+    await until("unavailable query message", () => app.host.textContent?.includes("Stop by query is unavailable on this installation.") === true)
+    expect([...app.host.querySelectorAll("button")].some((button) => text(button) === "Stop matching isolated trees…")).toBe(false)
   } finally {
     app.dispose()
   }

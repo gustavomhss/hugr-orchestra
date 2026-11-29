@@ -1,8 +1,9 @@
 import { constants, type Stats } from "node:fs"
-import { chmod, lstat, mkdir, open, readFile, statfs } from "node:fs/promises"
+import { chmod, lstat, mkdir, open, readFile, statfs, unlink } from "node:fs/promises"
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http"
-import type { Socket } from "node:net"
+import Net, { type Socket } from "node:net"
 import path from "node:path"
+import { Readable } from "node:stream"
 
 const usage = "orchestra-activity-custody --root <absolute path> --socket </run/.../custody.sock>"
 const diskFilesystems = new Set([0xef53, 0x58465342, 0x9123683e]) // ext, XFS, Btrfs
@@ -74,7 +75,12 @@ export async function launch(args: readonly string[]) {
   const { ActivityArmLedger } = await import("@orchestra/core/activity-arm")
   const { ActivityArmObjects } = await import("@orchestra/core/activity-arm-objects")
   const { ActivityCustodyProvision } = await import("@orchestra/core/activity-custody-provision")
+  const { ActivityStopCredential } = await import("@orchestra/core/activity-stop-credential")
+  const { ActivityStopBootstrap } = await import("@orchestra/core/activity-stop-bootstrap")
   const { ActivityPrivateChannelServer } = await import("@orchestra/server/activity-private-channel")
+  const { ActivityPrivateChannel } = await import("@orchestra/schema/activity-private-channel")
+  const { ArtifactCustodyChannel } = await import("@orchestra/core/capability/artifact/custody-channel")
+  const { ArtifactProtectedWorktree } = await import("@orchestra/core/capability/artifact/protected-worktree")
   const { LayerNode } = await import("@orchestra/core/effect/layer-node")
   const { AppProcess } = await import("@orchestra/core/process")
   const { Database } = await import("@orchestra/core/database/database")
@@ -100,9 +106,31 @@ export async function launch(args: readonly string[]) {
     const restore = restoreAuthority ? ActivityRestoreService.make(database, { authority: restoreAuthority }) : undefined
     const emptyAuthority = yield* Effect.promise(() => ActivityEmptyLinux.open(root, registeredWorktrees))
     const empty = emptyAuthority ? ActivityEmptyLedger.make(database, { empty: emptyAuthority }) : undefined
+    const nativeBlob = yield* Effect.promise(() => Omni.protectedBlobLinux(root))
+    const artifact = nativeBlob ? yield* Effect.tryPromise(() => ArtifactProtectedWorktree.openProvisioned(root, nativeBlob,
+      config.registrations.map((item) => ({ registrationID: item.registrationID, worktreeComponent: path.basename(item.worktree),
+        projectID: item.projectID, directory: item.worktree, repository: item.repository })))) : undefined
+    const frame = yield* Effect.tryPromise((signal) => readCredential(process.stdin, signal, ActivityPrivateChannel.frameBytes))
+    const secret = ActivityPrivateChannel.keyFromFrame(frame)
+    if (!secret) return yield* Effect.fail(new Error("Invalid activity custody credential"))
+    const artifactKey = ArtifactCustodyChannel.deriveKey(secret)
+    const artifactHandler = ArtifactCustodyChannel.handler(artifactKey, artifact ?? {
+      authorize: async () => false,
+      publish: async () => { throw new Error("Artifact custody is not provisioned") },
+      read: async () => { throw new Error("Artifact custody is not provisioned") },
+    })
+    artifactKey.fill(0)
+    secret.fill(0)
+    const input = Readable.from([Buffer.from(frame)])
+    frame.fill(0)
     // Limit the signed response to operations provided by this custody process.
+    const stopPath = ActivityStopBootstrap.consumeSocketPath(socket)
+    const readPeer = Buffer.byteLength(stopPath) <= 107 && !(yield* Effect.tryPromise(() => missingOrStat(stopPath)))
+      ? yield* Effect.promise(() => Omni.socketPeerIdentityReader())
+      : undefined
+    const stopCredential = ActivityStopCredential.make()
     const extension = yield* Effect.tryPromise((signal) => ActivityPrivateChannelServer.acquire(
-      process.stdin, signal, arm, undefined, empty, undefined, {
+      input, signal, arm, undefined, empty, undefined, {
         ...apply,
         state: () => Effect.gen(function* () {
           const state = yield* apply.state()
@@ -111,7 +139,79 @@ export async function launch(args: readonly string[]) {
       },
       (fingerprint) => claimCredential(root, fingerprint),
       restore,
+      undefined,
+      readPeer ? stopCredential : undefined,
     ))
+    let artifactQueue = Promise.resolve()
+    let artifactPending = 0
+    if (readPeer) {
+      const stopConnections = new Set<Socket>()
+      const stopTasks = new Set<Promise<void>>()
+      const stopServer = Net.createServer((connection) => {
+        connection.on("error", () => connection.destroy())
+        if (stopConnections.size >= 32) { connection.destroy(); return }
+        // Bun exposes the descriptor on the raw net socket handle before HTTP wraps it.
+        const handle: unknown = Reflect.get(connection, "_handle")
+        const fd: unknown = (handle && typeof handle === "object" ? Reflect.get(handle, "fd") : undefined)
+          ?? Reflect.get(connection, "fd")
+        const peer = typeof fd === "number" && Number.isInteger(fd) && fd >= 0 ? readPeer(fd) : undefined
+        if (!peer) { connection.destroy(); return }
+        const frame = Buffer.alloc(ActivityStopBootstrap.maxConsumeBytes + 2)
+        let size = 0
+        const timer = setTimeout(() => connection.destroy(), 5_000)
+        stopConnections.add(connection)
+        connection.once("close", () => {
+          frame.fill(0)
+          clearTimeout(timer)
+          stopConnections.delete(connection)
+        })
+        const receive = (bytes: Buffer) => {
+          size += bytes.copy(frame, size, 0, Math.min(bytes.length, frame.length - size))
+          if (size < 2) return
+          const length = frame.readUInt16BE(0)
+          if (length === 0 || length > ActivityStopBootstrap.maxConsumeBytes) { connection.destroy(); return }
+          if (size < 2 + length) return
+          // One length-prefixed request per connection. Close after its decision without reading another frame.
+          connection.off("data", receive)
+          connection.pause()
+          const task = (async () => {
+            try {
+              const text = new TextDecoder("utf-8", { fatal: true }).decode(frame.subarray(2, 2 + length))
+              const request = ActivityStopCredential.decodeConsume(JSON.parse(text))
+              const accepted = request && await stopCredential.consume(request, peer)
+              connection.end(accepted ? "1" : "0")
+            } catch {
+              connection.end("0")
+            } finally {
+              frame.fill(0)
+            }
+          })().finally(() => stopTasks.delete(task))
+          stopTasks.add(task)
+        }
+        connection.on("data", receive)
+      })
+      const stopIdentity: { value?: Stats } = {}
+      yield* Effect.addFinalizer(() => Effect.promise(async () => {
+        const closing = new Promise<void>((resolve) => { stopServer.close(() => resolve()) })
+        stopConnections.forEach((connection) => connection.destroy())
+        await closing
+        await Promise.allSettled(stopTasks)
+        const current = await missingOrStat(stopPath)
+        if (current && stopIdentity.value && current.dev === stopIdentity.value.dev && current.ino === stopIdentity.value.ino && current.isSocket())
+          await unlink(stopPath)
+      }))
+      yield* Effect.tryPromise(async () => {
+        await new Promise<void>((resolve, reject) => {
+          stopServer.once("error", reject)
+          stopServer.listen(stopPath, () => {
+            stopServer.off("error", reject)
+            resolve()
+          })
+        })
+        stopIdentity.value = await lstat(stopPath)
+        await chmod(stopPath, 0o666)
+      }).pipe(Effect.uninterruptible)
+    }
     const connections = new Set<Socket>()
     const requests = new Set<Promise<void>>()
     const server = createServer({
@@ -120,7 +220,26 @@ export async function launch(args: readonly string[]) {
       connectionsCheckingInterval: 1_000,
       maxHeaderSize: 8_192,
     }, (input, output) => {
-      const task = respond(input, output, extension.handler, ActivityPrivateChannelServer.maxBodyBytes).finally(() => requests.delete(task))
+      const isArtifact = input.url === "/_orchestra-artifact-custody/v1"
+      const admitted = isArtifact && input.method === "POST"
+        ? artifactHandler.admit(new Request("http://localhost" + input.url, { method: "POST", headers: requestHeaders(input) }))
+        : undefined
+      if (isArtifact && !admitted) {
+        output.writeHead(403, { connection: "close", "cache-control": "no-store" }).end()
+        return
+      }
+      if (isArtifact && artifactPending >= 32) {
+        output.writeHead(503, { connection: "close", "cache-control": "no-store" }).end()
+        return
+      }
+      if (isArtifact) artifactPending++
+      const run = () => respond(input, output, admitted || extension.handler,
+        admitted ? 16 * 1024 * 1024 : ActivityPrivateChannelServer.maxBodyBytes)
+      const task = (isArtifact ? artifactQueue.then(run) : run()).finally(() => {
+        if (isArtifact) artifactPending--
+        requests.delete(task)
+      })
+      if (isArtifact) artifactQueue = task.catch(() => undefined)
       requests.add(task)
     })
     server.maxConnections = 32
@@ -155,6 +274,7 @@ async function respond(
   handler: (request: Request) => Promise<Response | undefined> | Response | undefined,
   maxBodyBytes: number,
 ) {
+  if (output.destroyed || input.socket.destroyed) return
   const abort = new AbortController()
   output.once("close", () => abort.abort())
   try {
@@ -164,11 +284,7 @@ async function respond(
       output.writeHead(403, { connection: "close", "cache-control": "no-store" }).end()
       return
     }
-    const headers = new Headers()
-    for (const [name, value] of Object.entries(input.headers)) {
-      if (value === undefined) continue
-      for (const item of Array.isArray(value) ? value : [value]) headers.append(name, item)
-    }
+    const headers = requestHeaders(input)
     const options: RequestInit = { method: "POST", headers, signal: abort.signal }
     if (Number(size) > 0) {
       const data = new Uint8Array(Number(size))
@@ -189,7 +305,7 @@ async function respond(
       return
     }
     output.writeHead(response.status, { ...Object.fromEntries(response.headers), connection: "close" })
-    output.end(await response.text())
+    output.end(Buffer.from(await response.arrayBuffer()))
   } catch {
     if (abort.signal.aborted) return
     if (!output.headersSent) output.writeHead(500, { connection: "close", "cache-control": "no-store" })
@@ -293,4 +409,57 @@ function missingOrStat(file: string) {
     if (error.code !== "ENOENT") throw error
     return undefined
   })
+}
+
+async function readCredential(input: Readable, signal: AbortSignal, size: number) {
+  const frame = new Uint8Array(size)
+  return await new Promise<Uint8Array>((resolve, reject) => {
+    let offset = 0
+    let done = false
+    const cleanup = () => {
+      clearTimeout(timer)
+      input.off("data", data)
+      input.off("end", end)
+      input.off("error", fail)
+      input.off("close", close)
+      signal.removeEventListener("abort", fail)
+    }
+    const fail = () => {
+      if (done) return
+      done = true
+      cleanup()
+      frame.fill(0)
+      input.destroy()
+      reject(new Error("Activity custody credential unavailable"))
+    }
+    const data = (chunk: Buffer | string) => {
+      if (typeof chunk === "string" || offset + chunk.length > frame.length) return fail()
+      frame.set(chunk, offset)
+      offset += chunk.length
+      chunk.fill(0)
+    }
+    const end = () => {
+      if (offset !== frame.length) return fail()
+      done = true
+      cleanup()
+      resolve(frame)
+    }
+    const close = () => { if (!input.readableEnded) fail() }
+    const timer = setTimeout(fail, 5_000)
+    input.on("data", data)
+    input.once("end", end)
+    input.once("error", fail)
+    input.once("close", close)
+    signal.addEventListener("abort", fail, { once: true })
+    if (signal.aborted || input.destroyed) fail()
+  })
+}
+
+function requestHeaders(input: IncomingMessage) {
+  const headers = new Headers()
+  for (const [name, value] of Object.entries(input.headers)) {
+    if (value === undefined) continue
+    for (const item of Array.isArray(value) ? value : [value]) headers.append(name, item)
+  }
+  return headers
 }

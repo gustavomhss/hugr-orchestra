@@ -6,7 +6,7 @@ import type { ArsenalContext } from "../src/contract.ts"
 import { validateArgs } from "../src/validate.ts"
 import { type Observations, provenanceSchema, observationsSchema } from "../src/governance/contracts.ts"
 import { governanceToolDescriptor, governanceToolDescriptors, GOVERNANCE_DEFINITIONS } from "../src/governance/descriptors.ts"
-import { readPreferencesSnapshot } from "../src/index"
+import { readPreferencesSnapshot, readProtectedPreferencesSnapshot } from "../src/index"
 import { verifyRulesetReceipt } from "../src/governance/operators.ts"
 import { rulesetProposal } from "../src/governance/repository.ts"
 import { validateHostSnapshot, telemetry } from "../src/governance/telemetry.ts"
@@ -54,6 +54,11 @@ test("F readPreferences uses E supplied managed root, exact source bytes, read-o
   expect(snapshot.sourceDigest).toBe(digest(await Bun.file(snapshot.path).text()))
   expect(snapshot.profile?.neverTouch).toEqual(["owned.ts"])
   expect((await readPreferences(readContext))?.askBefore).toEqual(["publish"])
+  const protectedContext: ArsenalContext = { ...readContext, authorize: async (request) => {
+    if (request.effect !== "read" || request.commands.length || request.paths.some((path) => path === f.root))
+      throw new Error("PROTECTED_SNAPSHOT_TOUCHED_SOURCE")
+  } }
+  expect(await readProtectedPreferencesSnapshot(protectedContext)).toEqual(snapshot)
 })
 test("native snapshots accept actual event identity, absent source revision diagnostic and 64-hex Own/Git identities", async () => {
   const f = await fixture()

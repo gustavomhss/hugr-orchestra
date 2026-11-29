@@ -383,6 +383,8 @@ const quarantineRenameExclusiveAvailable = () => typeof load().quarantineRenameE
 const quarantineDisposeAvailable = () => typeof load().quarantineDispose === "function";
 const quarantineDisposeBatchAvailable = () => typeof load().quarantineDisposeBatch === "function";
 const protectProcessMemory = () => load().protectProcessMemory?.() === true;
+const socketPeerIdentity = (fd) => Number.isSafeInteger(fd) && fd >= 0 ? load().socketPeerIdentity?.(fd) : undefined;
+const socketPeerAvailable = () => load().socketPeerAvailable?.() === true && typeof load().socketPeerIdentity === "function";
 
 // Orchestra supplies an authorized source and owns the private destination and cancellation lifetime.
 const reviewHistoryProject = (repository, destination, sha256, milliseconds, signal) => later(() => {
@@ -395,6 +397,6 @@ module.exports = {
   quarantineProtectedAvailable, quarantineProtectedInspect, quarantineProtectedOccupied, quarantineProtectedRename, quarantineProtectedRestore, quarantineProtectedRestoreAvailable,
   quarantineProtectedDisposeBatch, quarantineProtectedDisposeBatchAvailable,
   quarantineDisposeBatch, quarantineDisposeBatchAvailable,
-  run, spawn, configure, OmniError, protectProcessMemory, quarantineIdentity, quarantineInspect, quarantineRename,
+  run, spawn, configure, OmniError, protectProcessMemory, socketPeerIdentity, socketPeerAvailable, quarantineIdentity, quarantineInspect, quarantineRename,
   quarantineDispose, quarantineDisposeAvailable, quarantineRenameExclusive, quarantineRenameExclusiveAvailable,
 };

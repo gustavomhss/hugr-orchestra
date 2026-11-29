@@ -169,9 +169,9 @@ const layer = Layer.effect(
       const workflow = yield* RelayWorkflowSession.current(session.id).pipe(Effect.provide(workflowContext), Effect.orDie)
       if (workflow?.view.pending) {
         const advances = yield* RelayWorkflowSession.reconcile(workflow).pipe(Effect.provide(workflowContext), Effect.orDie)
-        return { type: advances ? "workflow-reconciled" : "workflow-complete" } as const
+        if (advances || !promotion) return { type: advances ? "workflow-reconciled" : "workflow-complete" } as const
       }
-      if (workflow?.view.state === "complete") return { type: "workflow-complete" as const }
+      if (workflow?.view.state === "complete" && !promotion) return { type: "workflow-complete" as const }
       const agent = yield* agents.select(session.agent)
       // A Session's own permission rules, after its agent's as the earlier runtime merged them, so a Session rule wins over the agent's.
       const effectiveRules = [
@@ -192,8 +192,10 @@ const layer = Layer.effect(
         const cutoff = yield* EventV2.latestSequence(db, session.id)
         if (promotion === "steer") promoted = yield* SessionInput.promoteSteers(db, events, session.id, cutoff)
         if (promotion === "queue") {
-          promoted += Number(yield* SessionInput.promoteNextQueued(db, events, session.id))
-          promoted += yield* SessionInput.promoteSteers(db, events, session.id, cutoff)
+          // A steer that landed while this turn was prepared stays ahead of the queue.
+          const steered = yield* SessionInput.promoteSteers(db, events, session.id, cutoff)
+          promoted += steered
+          if (steered === 0) promoted += Number(yield* SessionInput.promoteNextQueued(db, events, session.id))
         }
         if (promoted > 0) {
           currentStep = 1
