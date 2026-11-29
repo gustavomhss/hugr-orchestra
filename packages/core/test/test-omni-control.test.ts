@@ -205,7 +205,9 @@ test("only the ledgered files mention the control's scope variable, and test-ci.
 })
 
 test("native scope and strict-mode mutations of real source fail by exact path", () => {
-  const sources = Object.fromEntries(Object.keys(mentions).map((file) => [file, readFileSync(path.join(root, file), "utf8")]))
+  const sources = Object.fromEntries(Object.keys(mentions).map((file) => [
+    file, readFileSync(path.join(root, file), "utf8").replaceAll("\r\n", "\n"),
+  ]))
   const guest = readFileSync(path.join(root, muslGuest), "utf8")
   inspectNativeAssignments(sources, guest)
   const workflow = ".github/workflows/distribution-bundle.yml"
@@ -238,7 +240,7 @@ test("native scope and strict-mode mutations of real source fail by exact path",
     ...["declared", "off", "0", "1"].map((value) => [bundlePin, 'job.env.ORCHESTRA_OMNI_CONTROL === "suite"', `job.env.ORCHESTRA_OMNI_CONTROL === "${value}"`, "OMNI_BUNDLE_PIN"]),
   ]
   mutations.forEach(([file, before, after, failure]) => {
-    expect(sources[file].split(before)).toHaveLength(2)
+    requireScope(sources[file].split(before).length === 2, `OMNI_MUTATION_TARGET: ${file}: ${JSON.stringify(before)}`)
     expect(() => inspectNativeAssignments({ ...sources, [file]: sources[file].replace(before, after) }, guest)).toThrow(`${failure}: ${file}`)
   })
   expect(guest.split("expectSpawn(import.meta.path)")).toHaveLength(2)
