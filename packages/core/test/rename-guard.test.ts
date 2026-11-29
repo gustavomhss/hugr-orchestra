@@ -63,7 +63,7 @@ describe("rename guard", () => {
           (entry) =>
             !files.some(
               (file) =>
-                (!entry.paths || entry.paths.test(file.file)) && [...file.text.matchAll(entry.pattern)].length > 0,
+                (!entry.paths || entry.paths.test(file.file)) && file.text.search(entry.pattern) !== -1,
             ),
         )
         .map((entry) => `${entry.pattern.source} (${entry.reason})`),

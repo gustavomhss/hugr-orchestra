@@ -2,12 +2,11 @@ import { expect, test } from "bun:test"
 import { mkdir, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { ActivityQuarantineNative } from "../src/activity-quarantine-native"
-import { Omni } from "../src/omni"
 import { tmpdir } from "./fixture/tmpdir"
 
 test.skipIf(process.platform !== "win32")("empty preflights the full registered set and verifies native disposal", async () => {
   await using directory = await tmpdir()
-  const native = await Omni.quarantine()
+  const native = await ActivityQuarantineNative.quarantine()
   expect(native?.quarantineDispose).toBeDefined()
   const first = path.join(directory.path, "file")
   const second = path.join(directory.path, "directory")

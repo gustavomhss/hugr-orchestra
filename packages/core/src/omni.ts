@@ -48,36 +48,6 @@ export async function protectProcessMemory() {
     binding.protectProcessMemory() === true
 }
 
-export type Quarantine = {
-  quarantineInspect: (path: string) => Promise<string | null>
-  quarantineRename: (source: string, destination: string, identity: string) => Promise<string>
-  quarantineRenameExclusive?: (source: string, destination: string, identity: string) => Promise<string | null>
-  quarantineDispose?: (path: string, identity: string) => Promise<void>
-}
-
-/** Private hooks from the bundled Windows addon. A missing capability refuses the operation. */
-export async function quarantine(): Promise<Quarantine | undefined> {
-  if (process.platform !== "win32") return undefined
-  const binding = await load()
-  if ("quarantineInspect" in binding && typeof binding.quarantineInspect === "function" &&
-    "quarantineRename" in binding && typeof binding.quarantineRename === "function") {
-    const native = binding as Binding & Quarantine & {
-      quarantineDisposeAvailable?: () => boolean
-      quarantineRenameExclusiveAvailable?: () => boolean
-    }
-    return {
-      quarantineInspect: native.quarantineInspect,
-      quarantineRename: native.quarantineRename,
-      ...(typeof native.quarantineDispose === "function" &&
-        typeof native.quarantineDisposeAvailable === "function" && native.quarantineDisposeAvailable()
-        ? { quarantineDispose: native.quarantineDispose } : {}),
-      ...(typeof native.quarantineRenameExclusive === "function" &&
-        typeof native.quarantineRenameExclusiveAvailable === "function" && native.quarantineRenameExclusiveAvailable()
-        ? { quarantineRenameExclusive: native.quarantineRenameExclusive } : {}),
-    }
-  }
-}
-
 export type ProtectedQuarantine = {
   quarantineProtectedInspect: (root: string, file: string) => Promise<string | null>
   quarantineProtectedOccupied?: (root: string, file: string) => Promise<boolean>

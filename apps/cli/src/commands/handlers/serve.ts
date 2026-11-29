@@ -131,9 +131,9 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
       catch: () => new Error("Activity private channel startup failed"),
     })
     if (process.platform === "linux" && isolation !== undefined) {
-      const { OmniSpawner } = yield* Effect.promise(() => import("@orchestra/core/omni-spawner"))
+      const { ActivityIsolationPolicy } = yield* Effect.promise(() => import("@orchestra/core/activity-isolation-policy"))
       const unbind = yield* Effect.try({
-        try: () => OmniSpawner.bindActivityIsolation(isolation),
+        try: () => ActivityIsolationPolicy.bindActivityIsolation(isolation),
         catch: () => new Error("Invalid ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES configuration"),
       })
       yield* Effect.addFinalizer(() => Effect.sync(unbind))

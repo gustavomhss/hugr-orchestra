@@ -29,6 +29,7 @@ import { makeGlobalNode } from "./effect/app-node"
 import { filesystem, path } from "./effect/app-node-files"
 import { Flag } from "./flag/flag"
 import { OmniSpawner } from "./omni-spawner"
+import { ActivityIsolationPolicy } from "./activity-isolation-policy"
 
 type ExitSignal = Deferred.Deferred<readonly [code: number | null, signal: NodeJS.Signals | null]>
 
@@ -362,7 +363,7 @@ export const usesOmni = (spawner: ChildProcessSpawner["Service"]) => omniSpawner
 export const makeWith = Effect.fnUntraced(function* (mode: typeof Flag.ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER, options?: { windowsHide?: boolean }) {
   const base = yield* legacy(options)
   if (mode === "off") return makeSpawner((command) =>
-    OmniSpawner.activityIsolationRequested(command)
+    ActivityIsolationPolicy.activityIsolationRequested(command)
       ? Effect.fail(PlatformError.badArgument({
           module: "ChildProcess",
           method: "spawn",
