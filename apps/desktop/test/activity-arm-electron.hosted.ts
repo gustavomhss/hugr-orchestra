@@ -154,8 +154,14 @@ async function parent() {
     const head = (await new Response(headProcess.stdout).text()).trim()
     assert.equal(await headProcess.exited, 0)
     assert.match(head, /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/)
-    await (await import(join(desktop, "test/activity-custody-admission.hosted.ts"))).admit({ root, projectID, head })
-    console.log("Activity checkout admission: exact commit observed; copy witness unavailable; approval refused")
+    const admission = Bun.spawn([process.execPath, join(desktop, "test/activity-custody-admission.hosted.ts"), root, projectID, head], {
+      stdout: "pipe", stderr: "pipe", env: { ...process.env, ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "strict" },
+    })
+    const [admissionOutput, admissionError] = await Promise.all([
+      new Response(admission.stdout).text(), new Response(admission.stderr).text(),
+    ])
+    assert.equal(await admission.exited, 0, `Activity checkout admission failed: ${admissionError}`)
+    assert.equal(admissionOutput.trim(), "Activity checkout admission: exact commit observed; copy witness unavailable; approval refused")
     await run("git", ["-C", main, "config", "filter.activity.clean", "tee .activity-filter-ran"])
     await refuseBroker("custody must refuse repository-configured commands")
     await run("git", ["-C", main, "config", "--unset", "filter.activity.clean"])
