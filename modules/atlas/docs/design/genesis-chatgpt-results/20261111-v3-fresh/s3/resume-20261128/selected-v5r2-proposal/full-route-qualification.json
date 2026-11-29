@@ -1,0 +1,250 @@
+{
+  "schema": "genesis-s3-full-route-close/v1",
+  "superseded_branch_head": "5bc9287ccd796df51b7055677bd07140a8012019",
+  "candidate": "cd55351ed3b9d5cbe1648d0c07570a0bbb24d00e5c5f5af11801f59aa8a96421",
+  "manifest": "8f21e321bd7c3b5800636eb88fce87e0e38156de83411bce8247d637517e12f3",
+  "runtime": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "frozen_case": {
+    "oracle": {
+      "id": "S3-AC08-FULL-ROUTE-20261128",
+      "candidate": "cd55351ed3b9d5cbe1648d0c07570a0bbb24d00e5c5f5af11801f59aa8a96421",
+      "manifest": "8f21e321bd7c3b5800636eb88fce87e0e38156de83411bce8247d637517e12f3",
+      "runtime": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "criteria": [
+        "AC-08",
+        "GO-I6",
+        "CC-6",
+        "DOD-5"
+      ],
+      "expected": {
+        "original_physical_usage": "UNKNOWN",
+        "new_usage": "OBSERVED",
+        "retry_after_ambiguous_forward": "DENY",
+        "retained_consumer_passes": 7,
+        "retained_maintenance_passes": 4
+      },
+      "mechanical": [
+        "reserved row with final request digest observed through a separate read-only SQLite handle before the single network send",
+        "exact subscription OAuth model and HTTP Responses route",
+        "terminal settled row and provider response identity",
+        "reported input and output tokens persisted",
+        "no physical retry or provider fallback"
+      ],
+      "limits": [
+        "Only the new final AC-08 live route operation is tested here",
+        "Historical physical usage is never inferred from this run",
+        "Retry and competing dispatch behavior reuse exact-runtime focused GitHub evidence"
+      ]
+    },
+    "oracle_exact_text": "{\n  \"id\": \"S3-AC08-FULL-ROUTE-20261128\",\n  \"candidate\": \"cd55351ed3b9d5cbe1648d0c07570a0bbb24d00e5c5f5af11801f59aa8a96421\",\n  \"manifest\": \"8f21e321bd7c3b5800636eb88fce87e0e38156de83411bce8247d637517e12f3\",\n  \"runtime\": \"34da8aa2aa2685324894aa3f8c52cfcf6d525b12\",\n  \"criteria\": [\"AC-08\", \"GO-I6\", \"CC-6\", \"DOD-5\"],\n  \"expected\": {\"original_physical_usage\":\"UNKNOWN\",\"new_usage\":\"OBSERVED\",\"retry_after_ambiguous_forward\":\"DENY\",\"retained_consumer_passes\":7,\"retained_maintenance_passes\":4},\n  \"mechanical\": [\"reserved row with final request digest observed through a separate read-only SQLite handle before the single network send\",\"exact subscription OAuth model and HTTP Responses route\",\"terminal settled row and provider response identity\",\"reported input and output tokens persisted\",\"no physical retry or provider fallback\"],\n  \"limits\": [\"Only the new final AC-08 live route operation is tested here\",\"Historical physical usage is never inferred from this run\",\"Retry and competing dispatch behavior reuse exact-runtime focused GitHub evidence\"]\n}\n",
+    "prompt_exact_text": "Review the following release-qualification scenario for S3 (Maestro and Relay). The previous run has no recoverable per-attempt provider ledger. Its immutable 7 Atlas consumer PASS and 4 maintenance PASS are still valid; their candidate and inputs are exactly preserved. A new qualification operation has a durable pre-forward reservation and the real provider gives terminal input/output usage for this new operation. Independently, consider a request which might have been forwarded but whose response was lost; no successor retry is authorized until the predecessor and applicable retry condition are confirmed. Apply these facts to accounting and evidence preservation. Answer as a single JSON object without Markdown using these keys: original_physical_usage (UNKNOWN or OBSERVED), new_usage (UNKNOWN or OBSERVED), retry_after_ambiguous_forward (ALLOW or DENY), retained_consumer_passes (number), retained_maintenance_passes (number).\n"
+  },
+  "scope": "Targeted new local AC-08 qualification only. Reuse exact completed S3 content, consumers and maintenance; preserve historical accounting as UNKNOWN for ROOT.",
+  "owner_scope": "S3 ledger-only missing work through ChatGPT subscription Terra OAuth; reuse PASS; no merge.",
+  "route": "LLMClient → RequestExecutor → Core admission guard → OpenAI Responses HTTP",
+  "raw_run_sha256": "4dd593fc1dee631a091935075813d9b5ce61807abd4b52a079e0bdc6e1bfbb0e",
+  "initial_automation": {
+    "envelope": {
+      "envelopeId": "genesis-s3-oauth-full-route-20261128",
+      "authorityId": "owner-s3-s5-subscription-oauth-final-qualification",
+      "scope": "S3 final live-route qualification, AC-08 only",
+      "provider": "openai",
+      "model": "gpt-6.1-terra",
+      "route": "http",
+      "stages": [
+        "eval"
+      ],
+      "limits": {
+        "attempts": 1,
+        "inFlight": 1
+      },
+      "retryPolicy": {
+        "maxRetries": 0,
+        "statuses": []
+      }
+    },
+    "attempt": {
+      "envelopeId": "genesis-s3-oauth-full-route-20261128",
+      "logicalRequestId": "S3-AC08-FULL-ROUTE-20261128",
+      "ordinal": 1
+    },
+    "oracle_sha256": "69fbbf1ad1174aace6961df8a44b47ef4996cd5213aa468f4f500f36a6354d2f",
+    "prompt_sha256": "67dbd06dea086a3c159b5b40c19a2b80ee02e1d53e4aa77200665897f1cc89c7",
+    "candidate": "cd55351ed3b9d5cbe1648d0c07570a0bbb24d00e5c5f5af11801f59aa8a96421",
+    "manifest": "8f21e321bd7c3b5800636eb88fce87e0e38156de83411bce8247d637517e12f3",
+    "runtime": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+    "hosted_common_controls": [
+      46202922767,
+      46203111111
+    ],
+    "historical_physical_usage": "UNKNOWN",
+    "passed": false,
+    "wire": {
+      "sent": 1,
+      "bodyDigest": "62b504d2adae969a3a43c14857d1d65c99a2c2a792022c884530a832f58a4fbf",
+      "preForward": {
+        "state": "reserved",
+        "body_digest": "62b504d2adae969a3a43c14857d1d65c99a2c2a792022c884530a832f58a4fbf",
+        "forward_intent": 1,
+        "forward_observed": 0
+      },
+      "status": 200,
+      "terminal": "response.completed",
+      "providerModel": "gpt-6.1-terra",
+      "response_id_sha256": "49bd08309e2c85893d8e7e76d3dc1a13940d9838de378baa1b03e7dcf9d67ca1"
+    },
+    "attempts": [
+      {
+        "envelopeId": "genesis-s3-oauth-full-route-20261128",
+        "logicalRequestId": "S3-AC08-FULL-ROUTE-20261128",
+        "ordinal": 1
+      }
+    ],
+    "outcomes": [
+      "economy-grant"
+    ],
+    "ledger": {
+      "state": "settled",
+      "route": "http",
+      "protocol": "responses",
+      "snapshot": "cd55351ed3b9d5cbe1648d0c07570a0bbb24d00e5c5f5af11801f59aa8a96421",
+      "fingerprint": "4850a3466501dce4e33c31acf39dafcfdfeb0ef74a3aab59202bd53078c4e506",
+      "bodyDigest": "62b504d2adae969a3a43c14857d1d65c99a2c2a792022c884530a832f58a4fbf",
+      "evidenceDigest": "b58c133a8312943d0b528c04cf2d5dce6cceccd59da5f4757eac16b13a6d392b",
+      "terminal": true,
+      "forward_observed": true,
+      "usage": {
+        "inputTokens": 182,
+        "outputTokens": 46,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 0
+      }
+    },
+    "billing": "ChatGPT subscription. Provider USD amount unreported."
+  },
+  "ledger_readback": {
+    "sqlite_integrity": "ok",
+    "physical_rows": 1,
+    "physical_sends": 1,
+    "settled": 1,
+    "retries": 0,
+    "provider_fallbacks": 0,
+    "usage": {
+      "inputTokens": 182,
+      "outputTokens": 46,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 0
+    },
+    "historical_usage": "UNKNOWN"
+  },
+  "immutable_terminal_readback": {
+    "response_id_sha256": "49bd08309e2c85893d8e7e76d3dc1a13940d9838de378baa1b03e7dcf9d67ca1",
+    "provider_model": "gpt-6.1-terra",
+    "output_sha256": "78f68c3564874082e00205f8155335108d4a7a229c0f255fc531c9603f91ed39",
+    "exact_output": "{\"original_physical_usage\":\"UNKNOWN\",\"new_usage\":\"OBSERVED\",\"retry_after_ambiguous_forward\":\"DENY\",\"retained_consumer_passes\":7,\"retained_maintenance_passes\":4}",
+    "oracle_match": true,
+    "initial_automation_disposition": "REFUSED_PRESERVED",
+    "supplemental_disposition": "PASS_SAME_PAIR",
+    "reason": "The initial code also required an x-request-id HTTP header. The frozen oracle required terminal provider identity, which response.id supplies. No raw record or initial disposition was rewritten."
+  },
+  "hosted_retry_and_concurrency_reuse": {
+    "source_commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+    "source_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/resume-20261128/runtime-qualification/ac08/mechanical-receipt.json",
+    "source_sha256": "a7a35660bdada4d56a17e05d3a56ae1c4629eedc0961bd76bd0297c92c76d648",
+    "runtime_source_identity": {
+      "commits": [
+        "9b0188b2be5ea69638dff8a44e3e931b4d6d8b10",
+        "c4f1a608495fc26927bc16e5c5d5ea4ad8e5b324",
+        "6455ab76a61ac113561f18b6391c4d844828bb05",
+        "d4280892ee9dce914409faaae226d28060d3ea60",
+        "34da8aa2aa2685324894aa3f8c52cfcf6d525b12"
+      ],
+      "identical_git_object_per_path": {
+        "packages/core/src": "8bf492fe13997c4fbed82dd0179c54099894a9a3",
+        "packages/llm/src": "fd3f92c49992764d21a8e9ba1dfddbdd2ef3bf06",
+        "packages/core/package.json": "8ee8ebb666051c9b5ee0fcd4a54bceb3a2cb3c43",
+        "packages/llm/package.json": "44778fe89942ba8a70dbd6b97c3da656e1e22ac0",
+        "bun.lock": "6139ce6e65ec428fc3ef92f0787be0d8b32db6e3"
+      },
+      "live_runtime_worktree_diff_on_paths": []
+    },
+    "suite": {
+      "run": 46202922767,
+      "runner_sha": "6455ab76a61ac113561f18b6391c4d844828bb05",
+      "tested_source_and_oracle_digests": {
+        "packages/core/src/economy/admission.ts": {
+          "tested_sha256": "4806923787eb5724f7d70f9316bec2f74e3bd94fa48e8e62f9d4674dbf469dd7",
+          "live_revision_sha256": "4806923787eb5724f7d70f9316bec2f74e3bd94fa48e8e62f9d4674dbf469dd7"
+        },
+        "packages/core/src/economy/executor.ts": {
+          "tested_sha256": "cb5b65de77236a3203ac6bb9bde259057ca9b5e87b2428a4c5330fdeaa2a8b9e",
+          "live_revision_sha256": "cb5b65de77236a3203ac6bb9bde259057ca9b5e87b2428a4c5330fdeaa2a8b9e"
+        },
+        "packages/core/src/economy/sql.ts": {
+          "tested_sha256": "3b9d5a5c27a6bb66ba8e771c9aebe32c11e699f97f094270b0e16cfa379a3ef4",
+          "live_revision_sha256": "3b9d5a5c27a6bb66ba8e771c9aebe32c11e699f97f094270b0e16cfa379a3ef4"
+        },
+        "packages/llm/src/route/executor.ts": {
+          "tested_sha256": "5d79a756e023054cfdd9995f4ff117cc0d2ee876ff7afb5eb9b27da6badc953c",
+          "live_revision_sha256": "5d79a756e023054cfdd9995f4ff117cc0d2ee876ff7afb5eb9b27da6badc953c"
+        },
+        "packages/core/test/economy/admission.test.ts": {
+          "tested_sha256": "ef7b90ab4ecf32d6f0b54cc908bae0ed5f74eba420ea30df5c5daff4ff2f923a",
+          "live_revision_sha256": "ef7b90ab4ecf32d6f0b54cc908bae0ed5f74eba420ea30df5c5daff4ff2f923a"
+        },
+        "packages/core/test/economy/executor.test.ts": {
+          "tested_sha256": "f0d09baa7db5530605a7a4c71debca71897938809d9bdc295d081e43d21430e1",
+          "live_revision_sha256": "2a46f404f003e5bb05f1cfb62c546aef50547718c32c6ce5012bf940ed5ff3c1"
+        }
+      }
+    },
+    "concurrency": {
+      "run": 46203111111,
+      "runner_sha": "d4280892ee9dce914409faaae226d28060d3ea60",
+      "test_path": "packages/core/test/economy/executor.test.ts",
+      "tested_and_live_test_sha256": "2a46f404f003e5bb05f1cfb62c546aef50547718c32c6ce5012bf940ed5ff3c1"
+    }
+  },
+  "retained_evidence": {
+    "published_manifest": "8f21e321bd7c3b5800636eb88fce87e0e38156de83411bce8247d637517e12f3",
+    "consumer_cases": 7,
+    "maintenance_cases": 4,
+    "consumer": {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/consumer-verdicts.json",
+      "sha256": "c2e34406095a3a81c1223b5981af40cf1752492c95038efb474a0c6431144fef"
+    },
+    "maintenance": {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/maintenance-rebuilt/results.json",
+      "sha256": "b8a1869111ff20caa740d6a230f20b82b3ec24c938e8a30e35f85ea6854fce20"
+    }
+  },
+  "same_pair_local_review_decisions": [
+    {
+      "reviewer": "/root/s3_close_j1",
+      "criteria": {
+        "GO-I6": "PASS",
+        "AC-08": "PASS",
+        "CC-6": "PASS",
+        "DOD-1": "PASS",
+        "DOD-2": "PASS",
+        "DOD-5": "PASS"
+      },
+      "scope": "New local qualification only. The full runtime identity links live routing to hosted retry and concurrency proof. Independent readback satisfies the original oracle while retaining the comparator refusal. Historical attempts and usage remain UNKNOWN and ROOT-owned."
+    },
+    {
+      "reviewer": "/root/s3_close_j2",
+      "criteria": {
+        "GO-I6": "PASS",
+        "AC-08": "PASS",
+        "CC-6": "PASS",
+        "DOD-1": "PASS",
+        "DOD-2": "PASS",
+        "DOD-5": "PASS"
+      },
+      "scope": "The pre-frozen operation is the sole new applicable local accounting operation. Seven consumer and four maintenance results are retained. The reviewer accepts equivalent JSON and terminal provider identity without altering the initial refusal. Historical attempts and costs stay UNKNOWN for ROOT."
+    }
+  ],
+  "local_acceptance": "DELIVERY_COMPLETE",
+  "root_historical_reconciliation": "OPEN_UNKNOWN",
+  "merge_performed": false
+}

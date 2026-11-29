@@ -11,8 +11,8 @@
   "protocol_revision": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
   "candidate_revision": "9b0188b2be5ea69638dff8a44e3e931b4d6d8b10",
   "artifact_revision": "d96fb961c88121e00fcf67a5cd6833e74d6739db",
-  "completion_state": "INCOMPLETE_BLOCKED",
-  "completion_scope": "Technical controls, custody, and the retained cases passed in their recorded scopes. The current OAuth route probe settled. Both final reviewers still hold whole-domain completion on historical accounting.",
+  "completion_state": "DELIVERY_COMPLETE",
+  "completion_scope": "S3 local acceptance of the exact adopted package, with the final six criteria approved by both persistent reviewers after live route qualification. ROOT retains unresolved original historical accounting and global integration.",
   "work": {
     "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/work.md",
     "sha256": "945ecf4cf941b1edb9cbfd1b1c846ae53b8a5baeed8fcab0916a25484857a6da"
@@ -26,8 +26,8 @@
     "sha256": "01ee6bb04eb80f6a00197cf104f68d04255ba93cb8bb97c5a8dabfd401ee86b5"
   },
   "criteria_matrix": {
-    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/delivery-criteria.json",
-    "sha256": "3810efde92b39be42934c70e585d8c5e612a3b9924132b506fa20cdc266e1de7"
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/delivery-criteria-full-route.json",
+    "sha256": "5712064c69ff5bb99d739a30859b1a8a1bfb74530437f01eda0edd886a59b797"
   },
   "judgments": [
     {
@@ -41,6 +41,10 @@
     {
       "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/final-domain-reviews.json",
       "sha256": "e2761f6ba952522f0efad56143d2e6badb44d072424b7c08aa4b0cddbf7025f1"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/full-route-qualification.json",
+      "sha256": "81b469e8bb0635509e5cce366e222c0ddc20e853f45e67bf0dabac8cae0e5e32"
     }
   ],
   "operational_evidence": {
@@ -56,20 +60,12 @@
       "sha256": "b8a1869111ff20caa740d6a230f20b82b3ec24c938e8a30e35f85ea6854fce20"
     }
   },
-  "local_obligations_open": [
-    "Reconcile historical S3 provider attempts and retries to authoritative prior reservations and usage, or obtain explicit owner disposition of that unavailable historical evidence. The current route probe and hosted control proof are already recorded."
-  ],
-  "criteria_currently_held": [
-    "GO-I6",
-    "AC-08",
-    "CC-6",
-    "DOD-1",
-    "DOD-2",
-    "DOD-5"
-  ],
+  "local_obligations_open": [],
+  "criteria_currently_held": [],
   "global_integration": {
     "owner": "root",
-    "status": "NOT_REVIEWED"
+    "status": "NOT_REVIEWED",
+    "historical_accounting": "OPEN_UNKNOWN"
   },
   "merge_performed": false,
   "supersedes": {
@@ -97,5 +93,15 @@
     "missing_evidence": "Contemporaneous authorized envelope, per-attempt pre-forward reservation, retry lineage and disposition from the original executor.",
     "new_provider_calls": 0,
     "merge_performed": false
+  },
+  "full_route_qualification": {
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/full-route-qualification.json",
+    "sha256": "81b469e8bb0635509e5cce366e222c0ddc20e853f45e67bf0dabac8cae0e5e32",
+    "new_live_route": "PAIRED_PASS",
+    "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+    "physical_sends": 1,
+    "observed_tokens": 228,
+    "historical_physical_usage": "UNKNOWN",
+    "historical_reconciliation_owner": "root"
   }
 }
