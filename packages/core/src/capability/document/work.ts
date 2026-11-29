@@ -1,6 +1,7 @@
 export * as DocumentWork from "./work"
 
 import { Worker } from "node:worker_threads"
+import { existsSync } from "node:fs"
 import { Capability } from "@orchestra/schema/capability"
 import { Effect, Option, Schema, Semaphore } from "effect"
 
@@ -35,7 +36,9 @@ export function run(kind: "pdf" | "sheet", input: unknown, data: readonly Uint8A
   if (new TextEncoder().encode(JSON.stringify(input)).byteLength > limits.input) return Effect.fail(failure("quota_exceeded"))
   const work = Effect.acquireUseRelease(
     Effect.try({ try: () => {
-      const worker = new Worker(new URL("./worker.ts", import.meta.url), {
+      const target = new URL("./worker.ts", import.meta.url)
+      console.error("document-worker-target", target.protocol === "file:" && target.pathname.startsWith("/$bunfs/") ? "bunfs" : "other", existsSync(target) ? "present" : "missing")
+      const worker = new Worker(target, {
         workerData: { kind, input, data }, resourceLimits: { maxOldGenerationSizeMb: limits.heapMB, maxYoungGenerationSizeMb: 16 },
       })
       // Bun 1.3.14 segfaults when a worker is terminated while it still transpiles its imports. The worker's first
@@ -55,7 +58,10 @@ export function run(kind: "pdf" | "sheet", input: unknown, data: readonly Uint8A
         const result = reply.value
         resume(Effect.try({ try: () => requireReply(result), catch: () => failure("quota_exceeded") }))
       })
-      worker.once("error", () => resume(Effect.fail(failure("acquisition_failed"))))
+      worker.once("error", (error) => {
+        console.error("document-worker-error", /MODULE_NOT_FOUND|ERR_MODULE_NOT_FOUND|Cannot find module|Cannot load/.test(error.message) ? "module-missing" : error.name)
+        resume(Effect.fail(failure("acquisition_failed")))
+      })
       worker.once("exit", () => resume(Effect.fail(failure("outcome_unknown"))))
     }),
     ({ worker, settled }) => Effect.promise(() => settled.then(() => worker.terminate())).pipe(Effect.asVoid),

@@ -589,7 +589,7 @@ async function child() {
     permission: { "*": "allow" }, plugin: [], formatter: false, share: "disabled" }))
   const diagnostics: string[] = []
   const capture = (message: string) => {
-    const tokens = message.match(/native-document-(?:started|authorized|worked|published|failure)|artifact_unavailable|artifact_not_found|artifact_corrupt|invocation_binding_mismatch|invocation_binding_missing|target_denied|unsupported_schema|unsupported_operation|acquisition_failed|outcome_unknown|quota_exceeded|config-discovery-failed|EACCES|EPERM|[A-Za-z][A-Za-z0-9_.-]*(?:Error|Exception)|[A-Za-z0-9_./-]+\.ts:\d+:\d+|booting location services/gi) ?? []
+    const tokens = message.match(/document-worker-(?:target|error)|bunfs|other|present|missing|module-missing|native-document-(?:started|authorized|worked|published|failure)|artifact_unavailable|artifact_not_found|artifact_corrupt|invocation_binding_mismatch|invocation_binding_missing|target_denied|unsupported_schema|unsupported_operation|acquisition_failed|outcome_unknown|quota_exceeded|config-discovery-failed|EACCES|EPERM|[A-Za-z][A-Za-z0-9_.-]*(?:Error|Exception)|[A-Za-z0-9_./-]+\.ts:\d+:\d+|booting location services/gi) ?? []
     diagnostics.push(...tokens.slice(0, 8))
     if (diagnostics.length > 40) diagnostics.splice(0, diagnostics.length - 40)
   }

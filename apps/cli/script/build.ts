@@ -124,6 +124,7 @@ for (const { item, name, omni, omniFiles, treeSitter } of prepared) {
   // Bun 1.3.14 FILE-asset bookkeeping under --compile (appendIsolatedHashesForImportedChunks).
   // No outdir/compile: the analysis outputs are memory-only and are never shipped.
   const analysis = compileEvidence ? await Bun.build({ ...options, sourcemap: sourcemapsFlag ? "external" : "none" }) : undefined
+  console.log("document-worker-analysis", JSON.stringify(analysis?.outputs.map((output) => output.path.split("/").at(-1))))
   const analysisMetafile = analysis?.metafile
   if (analysis && (!analysis.success || !analysisMetafile || !Object.keys(analysisMetafile.inputs).length))
     throw new Error("CLI_COMPILER_ANALYSIS_FAILED_OR_EMPTY")
@@ -165,6 +166,7 @@ for (const { item, name, omni, omniFiles, treeSitter } of prepared) {
 
   if (compileEvidence) {
     const metafile = result.metafile
+    console.log("document-worker-compiled", JSON.stringify(metafile && Object.keys(metafile.outputs)))
     if (!metafile || !Object.keys(metafile.inputs).length || !Object.keys(metafile.outputs).length)
       throw new Error("CLI_COMPILE_METAFILE_MISSING_OR_EMPTY")
     const inputs = await Promise.all(Object.keys(metafile.inputs).filter(onDisk).map(async (key) => {
