@@ -734,7 +734,7 @@ async function runPackagedActivity(input: {
         const action = step < 2 ? "move file" : step < 4 ? "restore file" : "confirm activity attestation"
         const modal = await waitFor("visible native " + action + " controls", async () => {
           const image = await westonPng(input.window)
-          const location = await nativeActivityButton(image, action, mode)
+          const location = await nativeActivityButton(image, mode)
           return location && { image, location }
         })
         const before = priorPlacements[step]
@@ -1564,24 +1564,32 @@ async function readWestonText(image: Uint8Array, format: "txt" | "tsv") {
   return output
 }
 
-async function nativeActivityButton(image: Uint8Array, label: string, mode: "cancel" | "confirm") {
-  const output = await readWestonText(image, "tsv")
-  const words = output.split("\n").flatMap((line) => {
-    const fields = line.split("\t")
-    const word = fields[11]?.trim()
-    if (fields[0] !== "5" || !word) return []
-    const x = Number(fields[6])
-    const y = Number(fields[7])
-    return [{ text: word.toLowerCase(), x, y, right: x + Number(fields[8]), bottom: y + Number(fields[9]) }]
+async function nativeActivityButton(image: Buffer, mode: "cancel" | "confirm") {
+  const width = image.readUInt32BE(16)
+  const height = image.readUInt32BE(20)
+  const convert = Bun.spawn(["convert", "png:-", "-colorspace", "Gray", "-depth", "8", "gray:-"], {
+    stdin: image, stdout: "pipe", stderr: "inherit",
   })
-  const expected = label.split(" ").length
-  for (const cancel of words.filter((word) => word.text === "cancel")) {
-    const affirmative = words.filter((word) => Math.abs(word.y - cancel.y) <= 8 && word.x > cancel.right && word.x - cancel.right < 550)
-      .sort((left, right) => left.x - right.x).slice(0, expected)
-    if (affirmative.map((word) => word.text).join(" ") !== label) continue
-    const first = mode === "cancel" ? cancel : affirmative[0]!
-    const last = mode === "cancel" ? cancel : affirmative.at(-1)!
-    return { x: Math.round((first.x + last.right) / 2), y: Math.round((first.y + first.bottom) / 2) }
+  const pixels = new Uint8Array(await new Response(convert.stdout).arrayBuffer())
+  assert.equal(await convert.exited, 0, "could not locate the native dialog")
+  assert.equal(pixels.length, width * height)
+  const bright = (x: number, y: number) => pixels[y * width + x]! >= 215
+  // GTK draws a light dialog with two equal-width buttons in a 44px footer. Weston itself is dark.
+  // Find the bottom edge and click inside the selected half of the actual visible window.
+  for (let y = height - 30; y > 135; y--) {
+    let start = -1
+    for (let x = 0; x < width; x++) {
+      if (bright(x, y)) {
+        if (start < 0) start = x
+        continue
+      }
+      if (start < 0) continue
+      const span = x - start
+      if (span >= 450 && span < width * 0.85 && bright(start + 40, y - 20) && bright(x - 40, y - 20)) {
+        return { x: Math.round(start + span * (mode === "confirm" ? 0.75 : 0.25)), y: y - 20 }
+      }
+      start = -1
+    }
   }
 }
 
