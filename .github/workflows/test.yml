@@ -268,6 +268,12 @@ jobs:
       - name: Setup Bun
         uses: ./.github/actions/setup-bun
 
+      # The Arsenal source tests load through Bun, which needs prebuilds/win32-x64 even when
+      # a lifecycle build left a valid binding only under build/Release.
+      - name: Prepare native Windows Tree-sitter for Arsenal
+        if: matrix.part == 'windows-libs'
+        run: bun packages/script/src/tree-sitter-prebuilds-cli.ts win32 x64
+
       # Tests find rg on PATH and must never download it (packages/core/src/ripgrep/binary.ts).
       - name: ripgrep
         uses: ./.github/actions/ripgrep
