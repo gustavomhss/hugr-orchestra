@@ -122,7 +122,7 @@ export async function launch(args: readonly string[]) {
       groups.set(registration.copyPairID, pair)
       return groups
     }, new Map<string, (typeof config.registrations)[number][]>())
-    const sources = new Map([...pairs].flatMap(([copyPairID, pair]) => {
+    const sources = new Map<string, ActivityLandedEvidence.Source>([...pairs].flatMap(([copyPairID, pair]) => {
       if (pair.length !== 2) return []
       const [primary, second] = pair.toSorted((left, right) => left.registrationID.localeCompare(right.registrationID))
       if (!primary || !second) return []
