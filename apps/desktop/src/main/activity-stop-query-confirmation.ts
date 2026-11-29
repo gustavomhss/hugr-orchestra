@@ -61,6 +61,7 @@ export async function confirmActivityStopQuery(input: {
 
 function renderPreview(preview: ActivityStopQueryAuthority.Preview) {
   return [
+    "Scope: owned isolated activity cohort",
     `Owner: ${literal(preview.ownerID)}`,
     `Sidecar session: ${literal(preview.instanceID)}`,
     `Challenge: ${literal(preview.token)}`,

@@ -153,7 +153,7 @@ test("query Stop sends the search text and reports a refusal", async () => {
   }, "fixture-alpha")
   try {
     ;(await app.call(0, "/api/activity")).respond(snapshot)
-    const button = [...app.host.querySelectorAll("button")].find((item) => text(item) === "Stop matching trees…")
+    const button = [...app.host.querySelectorAll("button")].find((item) => text(item) === "Stop matching isolated trees…")
     expect(button).toBeDefined()
     await until("query Stop enabled", () => !button!.disabled)
     button!.click()
