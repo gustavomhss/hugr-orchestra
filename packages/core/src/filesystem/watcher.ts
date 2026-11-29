@@ -17,6 +17,7 @@ import { Location } from "../location"
 import { lazy } from "../util/lazy"
 import { Ignore } from "./ignore"
 import { Protected } from "./protected"
+import { WindowsWatcher } from "./windows-watcher"
 
 declare const ORCHESTRA_LIBC: string | undefined
 
@@ -29,7 +30,8 @@ type TimerApi = {
 
 export const Event = FileSystemWatcher.Event
 
-const watcher = lazy((): typeof import("@parcel/watcher") | undefined => {
+const watcher = lazy((): Pick<typeof import("@parcel/watcher"), "subscribe"> | undefined => {
+  if (process.platform === "win32") return WindowsWatcher
   try {
     const libc = typeof ORCHESTRA_LIBC === "undefined" ? undefined : ORCHESTRA_LIBC
     const binding = require(
@@ -116,7 +118,11 @@ const layer = Layer.effect(
 
     // A branch switch rewrites HEAD; `vcs.branch.updated` tells the app, as the earlier runtime's HEAD watcher did.
     const head = { file: undefined as string | undefined, check: Effect.void as Effect.Effect<void> }
-    const callback: ParcelWatcher.SubscribeCallback = (_error, updates) => {
+    const callback: ParcelWatcher.SubscribeCallback = (error, updates) => {
+      if (error) {
+        runFork(Effect.logError("file watcher failed", { directory: location.directory, error }))
+        return
+      }
       for (const update of updates) {
         if (update.type === "create") runFork(events.publish(Event.Updated, { file: update.path, event: "add" }))
         if (update.type === "update") runFork(events.publish(Event.Updated, { file: update.path, event: "change" }))
