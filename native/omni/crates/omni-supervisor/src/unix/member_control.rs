@@ -77,6 +77,7 @@ pub(super) fn freeze(trees: &mut Trees, req: u64, id: u64, identity: ControlMemb
 pub(super) fn stop(
     trees: &mut Trees,
     pending: &mut PendingStops,
+    watch: &super::watch::HostWatch,
     req: u64,
     id: u64,
     members: Vec<ControlMember>,
@@ -89,6 +90,7 @@ pub(super) fn stop(
         [member] => admit_batch(
             trees,
             pending,
+            watch,
             &[BatchTarget {
                 tree: id,
                 member: *member,
@@ -142,11 +144,11 @@ pub(super) struct BatchTarget {
 }
 
 /// Pins every target before allowing the caller to signal any of them.
-/// The caller must check the isolated peer remains live immediately before signalling.
 #[cfg(target_os = "linux")]
 pub(super) fn admit_batch(
     trees: &Trees,
     pending: &PendingStops,
+    watch: &super::watch::HostWatch,
     targets: &[BatchTarget],
 ) -> Option<Vec<std::os::fd::OwnedFd>> {
     use std::collections::HashSet;
@@ -180,6 +182,7 @@ pub(super) fn admit_batch(
             return None;
         }
     }
+    watch.live_peer()?;
     Some(pins)
 }
 
@@ -205,7 +208,15 @@ impl super::Sup {
     pub(super) fn control_stop(&mut self, req: u64, id: u64, members: Vec<ControlMember>) {
         #[cfg(target_os = "linux")]
         if self.executable_policy.is_some() {
-            stop(&mut self.trees, &mut self.pending_stop, req, id, members, &mut self.out);
+            stop(
+                &mut self.trees,
+                &mut self.pending_stop,
+                &self.watch,
+                req,
+                id,
+                members,
+                &mut self.out,
+            );
         } else {
             self.out.push(Msg::Ack {
                 req,
@@ -318,14 +329,15 @@ mod pending_tests {
     fn batch_admission_refuses_empty_duplicate_unknown_and_oversized_targets() {
         let trees = Trees::new(true);
         let pending = PendingStops::default();
+        let watch = super::super::watch::HostWatch::arm(std::process::id() as i32);
         let target = BatchTarget {
             tree: 1,
             member: ControlMember { pid: 1, birth: 1 },
         };
-        assert!(admit_batch(&trees, &pending, &[]).is_none());
-        assert!(admit_batch(&trees, &pending, &[target]).is_none());
-        assert!(admit_batch(&trees, &pending, &[target, target]).is_none());
-        assert!(admit_batch(&trees, &pending, &[target; 65]).is_none());
+        assert!(admit_batch(&trees, &pending, &watch, &[]).is_none());
+        assert!(admit_batch(&trees, &pending, &watch, &[target]).is_none());
+        assert!(admit_batch(&trees, &pending, &watch, &[target, target]).is_none());
+        assert!(admit_batch(&trees, &pending, &watch, &[target; 65]).is_none());
     }
 
     #[test]
