@@ -57,6 +57,7 @@
     "./background-job": "./src/background-job.ts",
     "./codemode-native-regex": "./src/codemode-native-regex.ts",
     "./behavior": "./src/behavior.ts",
+    "./capability/artifact/worktree-provision": "./src/capability/artifact/worktree-provision.ts",
     "./capability/artifact/worktree-placement": "./src/capability/artifact/worktree-placement.ts",
     "./capability/artifact/bootstrap": "./src/capability/artifact/bootstrap.ts",
     "./capability/artifact/custody-channel": "./src/capability/artifact/custody-channel.ts",

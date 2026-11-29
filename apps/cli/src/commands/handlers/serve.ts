@@ -150,6 +150,9 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
     if (bootstrap) {
       artifact.provider = artifactCustodyClient(bootstrap.key, bootstrap.socket)
       bootstrap.key.fill(0)
+      const { ArtifactWorktreeProvision } = yield* Effect.promise(() => import("@orchestra/core/capability/artifact/worktree-provision"))
+      const registrations = yield* Effect.tryPromise(() => artifact.provider!.registrations!())
+      yield* ArtifactWorktreeProvision.install(database, registrations)
 
     }
     const frame = bootstrap?.activity ?? Uint8Array.from(raw)

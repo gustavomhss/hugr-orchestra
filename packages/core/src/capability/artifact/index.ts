@@ -156,14 +156,14 @@ export const make = (options: Options = {}) => Effect.gen(function* () {
     const selected = useWorktree ? yield* settings.placement.selected(tx, issued.owner) : undefined
     const candidate = useWorktree && !selected && options.worktree?.authorize
       ? yield* settings.placement.candidate(tx, issued.owner) : undefined
-    const proposed = selected ?? candidate
+    const proposed = selected?.id ?? candidate?.id
     const admitted = proposed && options.worktree?.authorize ? yield* Effect.tryPromise({
       try: () => options.worktree!.authorize!({ registrationID: proposed,
-        projectID: issued.owner.projectID, directory: issued.owner.location.directory }),
+        projectID: selected?.projectID ?? candidate?.projectID ?? issued.owner.projectID, directory: issued.owner.location.directory }),
       catch: () => failure("artifact_unavailable", "Worktree artifact authority is unavailable"),
     }) : undefined
     if (selected && admitted === false) return yield* failure("artifact_unavailable", "Worktree artifact registration is unavailable")
-    const registrationID = selected ?? (admitted ? candidate : undefined)
+    const registrationID = selected?.id ?? (admitted ? candidate?.id : undefined)
     if (registrationID && candidate && !(yield* settings.placement.admit(tx, registrationID, issued.owner)))
       return yield* failure("artifact_unavailable", "Worktree artifact binding changed")
     if (registrationID && !(yield* settings.placement.valid(tx, registrationID, issued.owner)))
@@ -210,7 +210,7 @@ export const make = (options: Options = {}) => Effect.gen(function* () {
       const previousPlacement = yield* settings.placement.resolve(ref, tx)
       if (previousPlacement.state === "unavailable") return yield* failure("artifact_unavailable", "Worktree artifact binding is unavailable")
       if (previousPlacement.state === "worktree" && (!useWorktree ||
-        (yield* settings.placement.selected(tx, previous.issued.owner)) !== previousPlacement.registrationID))
+        (yield* settings.placement.selected(tx, previous.issued.owner))?.id !== previousPlacement.registrationID))
         return yield* failure("artifact_unavailable", "Worktree artifact authority is unavailable")
       const latest = yield* tx.select().from(CapabilityArtifactTable).where(eq(CapabilityArtifactTable.id, ref.id))
         .orderBy(desc(CapabilityArtifactTable.revision)).get()

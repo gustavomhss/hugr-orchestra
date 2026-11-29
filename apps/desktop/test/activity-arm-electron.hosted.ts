@@ -13,6 +13,7 @@ import { ActivityPrivateChannel } from "@orchestra/schema/activity-private-chann
 import { ArtifactCustodyChannel } from "@orchestra/core/capability/artifact/custody-channel"
 import { createArtifactWorkbook, verifyArtifactWorkbook } from "../../../packages/core/test/artifact-xlsx-fixture"
 import type { MessageBoxOptions } from "electron"
+import { fakeLLM, provider } from "../../../native/ommi/campaign/fake-llm"
 
 const desktop = process.cwd()
 const projectID = "activity-fixture"
@@ -412,6 +413,21 @@ os.execv(sys.argv[4], sys.argv[4:])
       emptyApply: ActivityApply.Receipt
       empty: ActivityEmpty.Receipt
     }
+    const { Database: SQLite } = await import("bun:sqlite")
+    const sidecarDB = new SQLite(join(session, "sidecar.sqlite"), { readonly: true })
+    const placement = sidecarDB.query(`SELECT a.id, a.revision, a.hash, a.bytes, a.owner, p.registration_id, p.project_id, p.directory
+      FROM capability_artifact a JOIN artifact_worktree_placement p ON a.id = p.artifact_id AND a.revision = p.revision`).get() as
+      { id: string; revision: number; hash: string; bytes: number; owner: string; registration_id: string; project_id: string; directory: string }
+    sidecarDB.close()
+    assert.ok(placement)
+    assert.equal(placement.registration_id, "installed-artifact")
+    assert.equal(placement.project_id, projectID)
+    assert.equal(placement.directory, worktree)
+    const sidecarSheet = await artifact.read({ registrationID: placement.registration_id, hash: placement.hash, bytes: placement.bytes })
+    assert.deepEqual(sidecarSheet, Uint8Array.from(await readFile(join(worktree, ".orchestra-artifacts", placement.hash))))
+    await verifyArtifactWorkbook(sidecarSheet)
+    console.log(`Installed sidecar sheet_edit: ${JSON.stringify({ ref: { id: placement.id, revision: placement.revision },
+      hash: placement.hash, bytes: placement.bytes, registration: placement.registration_id, project: placement.project_id, directory: placement.directory })}`)
     assert.equal(report.desktopUID, uid)
     assert.equal(report.sidecarUID, uid)
     assert.equal(report.rendererSandbox, true)
@@ -555,6 +571,16 @@ async function child() {
   if (!address || typeof address === "string") throw new Error("Could not start renderer")
   const rendererURL = `http://127.0.0.1:${address.port}`
   const sidecar = { pid: undefined as number | undefined }
+  const llm = await fakeLLM([{ name: "sheet_edit", args: { format: "xlsx", operation: "create", worksheets: [
+    { name: "Custody data", cells: [
+      { address: "A1", value: { kind: "literal", value: "Selected label" }, style: { bold: true, color: "FF123456" } },
+      { address: "B2", value: { kind: "literal", value: "00123" }, style: { numberFormat: "@" } },
+    ] },
+  ] } }])
+  await mkdir(join(session, "config"), { recursive: true })
+  await writeFile(join(session, "config", "orchestra.json"), JSON.stringify({ provider: provider(llm.url),
+    model: "test/test-model", default_agent: "campaign", agent: { campaign: { mode: "primary", permission: { "*": "allow" } } },
+    permission: { "*": "allow" }, plugin: [], formatter: false, share: "disabled" }))
   const owned = await startOwnedServe({
     command: [process.env.ACTIVITY_ARM_BUN!, process.env.ACTIVITY_ARM_CLI!], cwd: session,
     env: { PATH: process.env.PATH ?? "", HOME: session, ORCHESTRA_TEST_HOME: session, ORCHESTRA_DB: join(session, "sidecar.sqlite"),
@@ -580,6 +606,24 @@ async function child() {
     const publicRead = await api("/api/activity/plan")
     assert.equal(publicRead.status, 200)
     assert.equal((await publicRead.json() as ActivityArm.PlanSnapshot).ready.length, 0, "protected targets must never come from the ordinary public API")
+    const protectedDirectory = join(root, "worktrees", "worktree")
+    await assert.rejects(lstat(protectedDirectory), { code: "EACCES" })
+    const created = await api("/api/session", "POST", { agent: "campaign", model: { providerID: "test", id: "test-model" },
+      location: { directory: protectedDirectory } })
+    assert.equal(created.status, 200, await created.clone().text())
+    const sessionInfo = (await created.json() as { data: { id: string; projectID: string; location: { directory: string } } }).data
+    assert.equal(sessionInfo.location.directory, protectedDirectory)
+    const prompted = await api(`/api/session/${sessionInfo.id}/prompt`, "POST", { prompt: { text: "Create the workbook." }, resume: true })
+    assert.ok(prompted.ok, await prompted.text())
+    await waitFor("native sheet_edit in the installed sidecar", async () => {
+      const response = await api(`/api/session/${sessionInfo.id}/message?order=asc&limit=200`)
+      if (!response.ok) return undefined
+      const messages = (await response.json() as { data: { content?: { type: string; name?: string; state?: { status?: string } }[] }[] }).data
+      return messages.flatMap((message) => message.content ?? []).some((part) =>
+        part.type === "tool" && part.name === "sheet_edit" && part.state?.status === "completed") || undefined
+    })
+    await writeFile(join(session, "sheet-session.json"), JSON.stringify(sessionInfo))
+
 
     setNativeTranslations({ locale: "en", messages: {
       ...DESKTOP_NATIVE_ENGLISH,
@@ -803,6 +847,7 @@ async function child() {
   } finally {
     window?.destroy()
     page.close()
+    llm.stop()
     await owned.listener.stop()
   }
 }

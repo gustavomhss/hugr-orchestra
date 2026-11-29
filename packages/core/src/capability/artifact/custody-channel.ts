@@ -38,7 +38,7 @@ export function handler(secret: Uint8Array, provider: WorktreeProvider) {
     const bytes = request.headers.get("x-artifact-bytes") ?? ""
     if (!registration.test(id) || !hex.test(hash) || !hex.test(nonce) || !/^(0|[1-9][0-9]*)$/.test(length) ||
       !/^(0|[1-9][0-9]*)$/.test(bytes) || Number(length) > limit || Number(bytes) > limit ||
-      !["publish", "read", "authorize"].includes(operation) || (operation === "read" && Number(length) !== 0) ||
+      !["publish", "read", "authorize", "registrations"].includes(operation) || ((operation === "read" || operation === "registrations") && Number(length) !== 0) ||
       ((operation === "publish" || operation === "authorize") && length !== bytes) ||
       (operation === "authorize" && Number(length) > 4096)) return undefined
     latest = Math.max(latest, Date.now())
@@ -54,7 +54,9 @@ export function handler(secret: Uint8Array, provider: WorktreeProvider) {
       if (!body || digest(body) !== bodyDigest) return reject()
       if (request.signal.aborted) return reject()
       try {
-        const result = operation === "publish"
+        const result = operation === "registrations"
+          ? new TextEncoder().encode(JSON.stringify(await provider.registrations?.() ?? []))
+          : operation === "publish"
           ? new TextEncoder().encode(await provider.publish({ registrationID: id, hash, data: body }))
           : operation === "authorize" ? new TextEncoder().encode(await (async () => {
             const value: unknown = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(body))
@@ -82,7 +84,7 @@ export function handler(secret: Uint8Array, provider: WorktreeProvider) {
 export function client(secret: Uint8Array, send: (request: Request) => Promise<Response>): WorktreeProvider {
   if (secret.byteLength !== 32) throw new Error("Invalid artifact custody key")
   const key = Uint8Array.from(secret)
-  const call = async (operation: "publish" | "read" | "authorize", id: string, hash: string, bytes: number, body: Uint8Array) => {
+  const call = async (operation: "publish" | "read" | "authorize" | "registrations", id: string, hash: string, bytes: number, body: Uint8Array) => {
     if (!registration.test(id) || !hex.test(hash) || !Number.isSafeInteger(bytes) || bytes < 0 || bytes > limit || body.byteLength > limit)
       throw new Error("Invalid artifact custody request")
     if (operation !== "read" && (body.byteLength !== bytes || digest(body) !== hash))
@@ -97,7 +99,7 @@ export function client(secret: Uint8Array, send: (request: Request) => Promise<R
     if (response.status !== 200) throw new Error("Artifact custody unavailable")
     const responseLength = response.headers.get("content-length") ?? ""
     if (!/^(0|[1-9][0-9]*)$/.test(responseLength) || Number(responseLength) > limit ||
-      (operation === "read" && Number(responseLength) !== bytes) || (operation !== "read" && Number(responseLength) > 9))
+      (operation === "read" && Number(responseLength) !== bytes) || (operation !== "read" && Number(responseLength) > (operation === "registrations" ? 16384 : 9)))
       throw new Error("Artifact custody response invalid")
     const result = await readBounded(response, Number(responseLength))
     if (!result || !equal(response.headers.get("x-artifact-mac") ?? "", mac(key,
@@ -105,6 +107,17 @@ export function client(secret: Uint8Array, send: (request: Request) => Promise<R
     return result
   }
   return {
+    async registrations() {
+      const empty = new Uint8Array()
+      const result: unknown = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(
+        await call("registrations", "bootstrap", digest(empty), 0, empty)))
+      if (!Array.isArray(result) || result.length > 8 || result.some((item) => !item || typeof item !== "object" ||
+        Object.keys(item).sort().join(",") !== "directory,projectID,registrationID,repository" ||
+        typeof item.registrationID !== "string" || !registration.test(item.registrationID) ||
+        typeof item.projectID !== "string" || typeof item.directory !== "string" || typeof item.repository !== "string"))
+        throw new Error("Artifact custody response invalid")
+      return result as { registrationID: string; projectID: string; directory: string; repository: string }[]
+    },
     async authorize(input) {
       const body = new TextEncoder().encode(JSON.stringify({ projectID: input.projectID, directory: input.directory }))
       if (body.byteLength > 4096) throw new Error("Invalid artifact custody request")

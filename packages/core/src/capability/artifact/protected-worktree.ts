@@ -9,6 +9,7 @@ type Pin = {
   readonly expectedIdentity: string
   readonly projectID?: string
   readonly directory?: string
+  readonly repository?: string
 }
 
 type BlobRequest = Pick<Pin, "worktreeComponent" | "expectedIdentity"> & { readonly hash: string }
@@ -42,6 +43,16 @@ export async function open(native: ProtectedStore, registrations: readonly Pin[]
   }
 
   return {
+    async registrations() {
+      const result: { registrationID: string; projectID: string; directory: string; repository: string }[] = []
+      for (const pin of pins.values()) {
+        if (!pin.projectID || !pin.directory || !pin.repository ||
+          await native.identity({ worktreeComponent: pin.worktreeComponent }) !== pin.expectedIdentity)
+          throw new Error("Artifact custody registration changed")
+        result.push({ registrationID: pin.registrationID, projectID: pin.projectID, directory: pin.directory, repository: pin.repository })
+      }
+      return result
+    },
     async authorize(input) {
       const target = pins.get(input.registrationID)
       return !!target && target.projectID === input.projectID && target.directory === input.directory &&
@@ -73,7 +84,7 @@ export async function open(native: ProtectedStore, registrations: readonly Pin[]
 }
 
 /** Read only administrator-persisted mappings from the already protected custody root. */
-export async function openProvisioned(root: string, native: ProtectedStore, admitted: readonly { registrationID: string; worktreeComponent: string; projectID: string; directory: string }[]): Promise<CapabilityArtifacts.WorktreeProvider | undefined> {
+export async function openProvisioned(root: string, native: ProtectedStore, admitted: readonly { registrationID: string; worktreeComponent: string; projectID: string; directory: string; repository: string }[]): Promise<CapabilityArtifacts.WorktreeProvider | undefined> {
   const { constants } = await import("node:fs")
   const fs = await import("node:fs/promises")
   const path = await import("node:path")
@@ -139,7 +150,7 @@ export async function openProvisioned(root: string, native: ProtectedStore, admi
       return await open(native, value.map((item) => {
         const entry = admitted.find((candidate) => candidate.registrationID === item.custodyRegistrationID &&
           candidate.worktreeComponent === item.worktreeComponent)!
-        return { ...item, projectID: entry.projectID, directory: entry.directory } as Pin
+        return { ...item, projectID: entry.projectID, directory: entry.directory, repository: entry.repository } as Pin
       }))
     } finally {
       await file.close()
