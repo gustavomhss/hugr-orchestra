@@ -240,6 +240,7 @@ impl super::Sup {
 #[derive(Default)]
 pub(super) struct PendingStops {
     pending: Vec<PendingStop>,
+    pub(super) batches: Vec<super::member_control_batch::PendingBatch>,
 }
 
 #[cfg(target_os = "linux")]
@@ -253,11 +254,11 @@ struct PendingStop {
 #[cfg(target_os = "linux")]
 impl PendingStops {
     pub(super) fn len(&self) -> usize {
-        self.pending.len()
+        self.pending.len() + self.batches.iter().map(|batch| batch.len()).sum::<usize>()
     }
 
     fn contains(&self, id: u64) -> bool {
-        self.pending.iter().any(|pending| pending.id == id)
+        self.pending.iter().any(|pending| pending.id == id) || self.batches.iter().any(|batch| batch.contains(id))
     }
 
     fn push(&mut self, req: u64, id: u64, pidfd: std::os::fd::OwnedFd) {
@@ -271,6 +272,7 @@ impl PendingStops {
 
     pub(super) fn clear(&mut self) {
         self.pending.clear();
+        self.batches.clear();
     }
 
     pub(super) fn watch(&self, fds: &mut Vec<libc::pollfd>) -> (usize, Option<std::time::Instant>) {
@@ -281,11 +283,15 @@ impl PendingStops {
                 .iter()
                 .map(|pending| super::pollfd(pending.pidfd.as_raw_fd(), libc::POLLIN)),
         );
-        (start, self.pending.iter().map(|pending| pending.deadline).min())
+        for batch in &self.batches {
+            batch.watch(fds);
+        }
+        (start, self.pending.iter().map(|pending| pending.deadline).chain(self.batches.iter().map(|batch| batch.deadline())).min())
     }
 
     pub(super) fn advance(&mut self, now: std::time::Instant, events: &[i16], out: &mut Vec<Msg>) {
         use omni_proto::SelectiveStopOutcome;
+        let single_count = self.pending.len();
         let mut waiting = Vec::new();
         for (index, pending) in self.pending.drain(..).enumerate() {
             let event = events.get(index).copied().unwrap_or(libc::POLLERR);
@@ -309,6 +315,17 @@ impl PendingStops {
             }
         }
         self.pending = waiting;
+        let mut offset = single_count;
+        self.batches.retain_mut(|batch| {
+            let end = offset + batch.len();
+            let result = batch.advance(now, events.get(offset..end).unwrap_or(&[]));
+            offset = end;
+            if let Some(result) = result {
+                out.push(result);
+                return false;
+            }
+            true
+        });
     }
 }
 

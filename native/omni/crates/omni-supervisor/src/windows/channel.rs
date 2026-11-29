@@ -86,6 +86,7 @@ fn read_requests(io: &Overlapped, inbox: &Inbox) {
                         | Msg::ControlFreeze { .. }
                         | Msg::ControlList { .. }
                         | Msg::ControlStop { .. }
+                        | Msg::ControlStopBatch { .. }
                         | Msg::List { .. }
                         | Msg::Observe { .. }
                         | Msg::Release { .. }
