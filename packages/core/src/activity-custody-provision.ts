@@ -9,6 +9,7 @@ import { Effect, Schema } from "effect"
 import { ChildProcess } from "effect/unstable/process"
 import { Project } from "@orchestra/schema/project"
 import { ActivityActionLedger } from "./activity-action-ledger"
+import { ActivityCustodyCheckout } from "./activity-custody-checkout"
 import { ActivityActionLedgerTable } from "./activity-action-ledger.sql"
 import { ActivityApplyTable } from "./activity-apply.sql"
 import { ActivityArmTable } from "./activity-arm.sql"
@@ -314,8 +315,20 @@ export const admitCheckoutPair = Effect.fn("ActivityCustodyProvision.admitChecko
   const objects = yield* Effect.all([
     observeGit(initial.value, primary), observeGit(initial.value, second),
   ])
-  if (!objects[0] || !objects[1] || objects[0].head.length !== objects[1].head.length ||
+  if (!objects[0] || !objects[1] || objects[0].head !== objects[1].head ||
     objects[0].commits.some((sha, index) => sha !== objects[1]?.commits[index])) return undefined
+
+  const witness = (config: NonNullable<typeof initial.value>, registration: typeof primary, head: string) => Effect.gen(function* () {
+    const tree = yield* config.git.run(ChildProcess.make("git", ["--no-replace-objects", "ls-tree", "-rz", head], {
+      cwd: registration.worktree, stdin: "ignore",
+    }), { timeout: "2 seconds", maxOutputBytes: 1024 * 1024, maxErrorBytes: 1024 }).pipe(Effect.option)
+    if (tree._tag === "None" || tree.value.exitCode !== 0 || tree.value.stdoutTruncated ||
+      tree.value.stderrTruncated || tree.value.stderr.length) return undefined
+    return yield* Effect.tryPromise((signal) => ActivityCustodyCheckout.inspect(registration.worktree, tree.value.stdout, head, signal))
+      .pipe(Effect.orElseSucceed(() => undefined))
+  })
+  const checkouts = yield* Effect.all([witness(initial.value, primary, objects[0].head), witness(initial.value, second, objects[1].head)])
+  if (!checkouts[0] || !checkouts[1]) return undefined
 
   const current = yield* read(input.root, processService).pipe(Effect.option)
   if (current._tag === "None") return undefined
@@ -331,6 +344,13 @@ export const admitCheckoutPair = Effect.fn("ActivityCustodyProvision.admitChecko
     currentObjects[0].head !== objects[0].head || currentObjects[1].head !== objects[1].head ||
     currentObjects.some((observed, index) => observed?.commits.some((sha, commitIndex) =>
       sha !== objects[index]?.commits[commitIndex]))) return undefined
+  const currentCheckouts = yield* Effect.all([witness(current.value, primary, objects[0].head), witness(current.value, second, objects[1].head)])
+  if (!currentCheckouts[0] || !currentCheckouts[1] || currentCheckouts.some((checkout, index) =>
+    checkout?.fingerprint !== checkouts[index]?.fingerprint)) return undefined
+  const stillCurrent = yield* Effect.tryPromise(async (signal) =>
+    (await checkouts[0]!.isCurrent(signal)) && (await checkouts[1]!.isCurrent(signal)))
+    .pipe(Effect.orElseSucceed(() => false))
+  if (!stillCurrent) return undefined
   const currentPhysical = yield* Effect.forEach([primary, second], physicalCheckout).pipe(Effect.option)
   if (currentPhysical._tag === "None" || currentPhysical.value.some((observed, index) =>
     observed?.signature !== physical.value[index]?.signature)) return undefined
@@ -347,7 +367,7 @@ export const admitCheckoutPair = Effect.fn("ActivityCustodyProvision.admitChecko
     identity: createHash("sha256").update(JSON.stringify([
       input.copyPairID, primary.registrationID, second.registrationID,
       primaryPhysical.signature, secondPhysical.signature,
-      objects[0].head, objects[1].head, commitSHAs.toSorted(),
+      objects[0].head, objects[1].head, checkouts[0].fingerprint, checkouts[1].fingerprint, commitSHAs.toSorted(),
     ])).digest("hex"),
     members: [primary.registrationID, second.registrationID],
     dirty: null,
@@ -364,7 +384,7 @@ export const admitCheckoutPair = Effect.fn("ActivityCustodyProvision.admitChecko
       createHash("sha256").update(primaryPhysical.objectsID).digest("hex"),
       createHash("sha256").update(secondPhysical.objectsID).digest("hex"),
     ],
-    copyWitness: { state: "partial" as const, reason: "tracked-checkout-content-not-verified" as const },
+    copyWitness: { state: "verified" as const, head: objects[0].head },
     approvalEligible: false as const,
   }
 })
@@ -373,6 +393,17 @@ type Registration = Effect.Success<ReturnType<typeof read>>["registrations"][num
 
 function physicalCheckout(registration: Registration) {
   return Effect.tryPromise(async () => {
+    const parents: string[] = []
+    for (const start of [registration.repository, registration.worktree]) {
+      for (let directory = start;; directory = path.dirname(directory)) {
+        if (await realpath(directory) !== directory) throw new Error("Checkout parent is not canonical")
+        const info = await lstat(directory, { bigint: true })
+        if (!info.isDirectory() || info.uid !== 0n || (info.mode & 0o022n) !== 0n)
+          throw new Error("Checkout parent is not protected")
+        parents.push([directory, info.dev, info.ino, info.mode, info.mtimeNs, info.ctimeNs].join(":"))
+        if (directory === path.dirname(directory)) break
+      }
+    }
     const common = path.join(registration.repository, ".git")
     const dotGit = path.join(registration.worktree, ".git")
     const link = /^gitdir: ([^\r\n]+)\n?$/.exec(await readProtectedFile(dotGit, 4096))?.[1]
@@ -393,7 +424,7 @@ function physicalCheckout(registration: Registration) {
       commonID: facts[2]!.inode,
       adminID: facts[3]!.inode,
       objectsID: facts[4]!.inode,
-      signature: JSON.stringify(directories.map((directory, index) => [directory, facts[index]!.inode, facts[index]!.signature])),
+      signature: JSON.stringify([parents, directories.map((directory, index) => [directory, facts[index]!.inode, facts[index]!.signature])]),
     }
   })
 }

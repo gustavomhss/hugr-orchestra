@@ -146,12 +146,7 @@ async function parent() {
     await chmod(worktree, 0o700)
     await chmod(sibling, 0o700)
     await chmod(copyWorktree, 0o700)
-    await mkdir(source, { mode: 0o700 })
     await mkdir(join(sibling, ".turbo"), { mode: 0o700 })
-    await writeFile(join(source, "payload"), "untouched fixture\n", { mode: 0o600 })
-    await writeFile(join(sibling, ".turbo", "payload"), "outside fixture\n", { mode: 0o600 })
-    const original = await lstat(source, { bigint: true })
-    assert.ok(original.isDirectory() && original.uid === 0n && (original.mode & 0o777n) === 0o700n)
     await writeFile(credential, frame, { mode: 0o600, flag: "wx" })
 
     const manifest = join(root, "registrations.json")
@@ -174,7 +169,29 @@ async function parent() {
       new Response(admission.stdout).text(), new Response(admission.stderr).text(),
     ])
     assert.equal(await admission.exited, 0, `Activity checkout admission failed: ${admissionError}`)
-    assert.equal(admissionOutput.trim(), "Activity checkout pair: exact commits in separate stores; checkout contents unverified; approval refused")
+    assert.equal(admissionOutput.trim(), "Activity checkout pair: verified working checkouts; approval refused")
+    const refuseCheckout = async (reason: string) => {
+      const attempt = Bun.spawn([process.execPath, join(desktop, "test/activity-custody-admission.hosted.ts"),
+        root, projectID, copyProjectID, copyPairID, head], {
+        stdout: "pipe", stderr: "pipe", env: { ...process.env, ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "strict" },
+      })
+      await Promise.all([new Response(attempt.stdout).text(), new Response(attempt.stderr).text()])
+      assert.notEqual(await attempt.exited, 0, reason)
+    }
+    await writeFile(join(copyWorktree, "tracked.fixture"), "modified\n")
+    await refuseCheckout("modified tracked bytes must be refused")
+    await writeFile(join(copyWorktree, "tracked.fixture"), "tracked fixture\n")
+    await writeFile(join(copyWorktree, "untracked"), "extra\n")
+    await refuseCheckout("untracked entries must be refused")
+    await rm(join(copyWorktree, "untracked"))
+    await mkdir(join(copyWorktree, ".turbo"), { mode: 0o700 })
+    await refuseCheckout("ignored entries must be refused")
+    await rm(join(copyWorktree, ".turbo"), { recursive: true })
+    await mkdir(source, { mode: 0o700 })
+    await writeFile(join(source, "payload"), "untouched fixture\n", { mode: 0o600 })
+    await writeFile(join(sibling, ".turbo", "payload"), "outside fixture\n", { mode: 0o600 })
+    const original = await lstat(source, { bigint: true })
+    assert.ok(original.isDirectory() && original.uid === 0n && (original.mode & 0o777n) === 0o700n)
     const alternateDirectory = join(copyRepository, ".git", "objects", "info")
     const alternateFile = join(alternateDirectory, "alternates")
     await mkdir(alternateDirectory, { mode: 0o700 }).catch((error: NodeJS.ErrnoException) => {
@@ -739,8 +756,7 @@ async function handleDialogs(session: string, source: string, emptySource: strin
       })
       if (next.mode === "change") {
         await rename(source, `${source}.original`)
-        await mkdir(source, { mode: 0o700 })
-        await writeFile(join(source, "payload"), "replacement\n")
+            await writeFile(join(source, "payload"), "replacement\n")
       }
       if (next.mode === "confirm" && next.apply) {
         const afterCancel = await lstat(source, { bigint: true })
