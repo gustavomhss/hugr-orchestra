@@ -379,6 +379,9 @@ describe("native worktree artifact composition", () => {
       expect((yield* placement.resolve(revision)).state).toBe("worktree")
       const artifacts = yield* CapabilityArtifacts.make(options)
       const model = yield* CapabilityInvocation.withContext(f.binding, artifacts.read(f.context, revision))
+      expect(yield* CapabilityInvocation.withContext(f.binding, artifacts.update(f.context, revision, {
+        data: model.data, kind: model.metadata.kind, mime: model.metadata.mime, verification: "verified", metadata: {},
+      })).pipe(Effect.flip)).toMatchObject({ code: "artifact_unavailable" })
       const operators = yield* CapabilityOperator.make({ principal: `placement-${randomUUID()}`,
         scope: { placements: "instance", actions: ["*"] } })
       const management = yield* CapabilityArtifactManagement.make({ operators, artifacts: options })
@@ -386,12 +389,12 @@ describe("native worktree artifact composition", () => {
         management.content(f.context.sessionID, revision))
       expect(content.data).toEqual(model.data)
       const noAuthority = yield* CapabilityArtifacts.make(f.options)
-      expect((yield* CapabilityInvocation.withContext(f.binding, noAuthority.read(f.context, revision)).pipe(Effect.flip)).code)
-        .toBe("artifact_unavailable")
+      expect(yield* CapabilityInvocation.withContext(f.binding, noAuthority.read(f.context, revision)).pipe(Effect.flip))
+        .toMatchObject({ code: "artifact_unavailable" })
       const bad = { ...options, worktree: { ...provider, async read() { return new Uint8Array([1, 2, 3]) } } }
       const corrupt = yield* CapabilityArtifacts.make(bad)
-      expect((yield* CapabilityInvocation.withContext(f.binding, corrupt.read(f.context, revision)).pipe(Effect.flip)).code)
-        .toBe("artifact_corrupt")
+      expect(yield* CapabilityInvocation.withContext(f.binding, corrupt.read(f.context, revision)).pipe(Effect.flip))
+        .toMatchObject({ code: "artifact_corrupt" })
       yield* artifacts.cleanup()
       expect((yield* placement.resolve(revision)).state).toBe("worktree")
     }))

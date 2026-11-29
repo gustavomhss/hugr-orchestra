@@ -103,7 +103,8 @@ export function make(options: CapabilityArtifactManagementContract.Options) {
           const record = yield* tx.select().from(CapabilityArtifactTable).where(and(
             eq(CapabilityArtifactTable.id, found.row.id), eq(CapabilityArtifactTable.revision, found.row.revision),
           )).get()
-          if (!record) return yield* unavailable()
+          if (!record || record.hash !== found.row.hash || record.bytes !== found.row.bytes || record.mime !== found.row.mime ||
+            JSON.stringify(record.owner) !== JSON.stringify(found.row.owner)) return yield* unavailable()
           return yield* storage.read(record, tx)
         }), { behavior: "immediate" })
         yield* validate(found.binding, found.target)

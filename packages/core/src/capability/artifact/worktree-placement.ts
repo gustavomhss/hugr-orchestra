@@ -44,6 +44,16 @@ export function make(database: Database.Interface) {
         return row?.id
       })
     },
+    valid(tx: Transaction, id: string, owner: Capability.Owner) {
+      return Effect.gen(function* () {
+        const worktree = yield* registration(tx, id)
+        const enabled = yield* tx.select().from(ArtifactWorktreeOptInTable)
+          .where(eq(ArtifactWorktreeOptInTable.registration_id, id)).get()
+        return !!enabled && !!worktree && worktree.directory !== worktree.root &&
+          worktree.projectID === owner.projectID && worktree.directory === owner.location.directory &&
+          owner.location.workspaceID === undefined
+      })
+    },
     bind(tx: Transaction, ref: Ref, id: string) {
       return Effect.gen(function* () {
         const worktree = yield* registration(tx, id)
