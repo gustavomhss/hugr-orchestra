@@ -71,7 +71,6 @@ const exercise = Effect.fn("HostedCodeReviewRequest.exercise")(function* (direct
   const parent = yield* store.get(sessionID)
   const current = yield* GovernanceEvidenceV2.current(git, directory)
   if (!parent || !current) return yield* Effect.die("fixture parent or Git context is missing")
-  const workCard = "fixture work card"
   const contextRecordID = EventV2.ID.make("evt_fixture_workflow_context")
   const validationRecordID = EventV2.ID.make("evt_fixture_workflow_validation")
   const field = { value: "Ship the fixture", source: "maestro" as const }
@@ -121,6 +120,7 @@ const exercise = Effect.fn("HostedCodeReviewRequest.exercise")(function* (direct
     return digest
   })
   const planDigest = yield* signReceipt({ base, head, tree })
+  const workCard = "fixture work card\n06-hosted-plan-payload: " + planDigest
   yield* events.publish(MaestroEvent.PlanRevision.RecordedV3, { ...plan, id: planRevisionID, revisionHash, createdAt: 1 }, { id: planRevisionID })
   yield* events.publish(MaestroEvent.Context.Recorded, {
     id: contextRecordID, sessionID, planRevisionID, projectID, directory, mode: "UNGROUNDED", branch: current.branch,
