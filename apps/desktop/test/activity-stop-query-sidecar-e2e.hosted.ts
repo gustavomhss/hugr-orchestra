@@ -8,8 +8,6 @@ import { setTimeout as delay } from "node:timers/promises"
 
 type FixtureReport = {
   controlPort: number
-  selected: { file: string; recordID: string; pid: number; member: string }
-  sibling: { file: string; recordID: string; pid: number }
   querySelected: { file: string; recordID: string; pid: number }
   queryKept: { file: string; recordID: string; pid: number }
   uid?: number
@@ -86,11 +84,11 @@ async function parent() {
       const failure = await readFile(join(root, "electron-error.txt"), "utf8").catch(() => "no Electron error report")
       throw new Error(`Electron fixture exited without a result: ${String(error)}\n${failure}\n${await stderr}\n${await stdout}`)
     })
-    const result = JSON.parse(resultText) as { status: string; selected: unknown; sibling: unknown; sameMark: boolean }
+    const result = JSON.parse(resultText) as { status: string; selected: unknown; kept: unknown; querySubmitted: boolean }
     assert.equal(result.status, "pass", JSON.stringify(result))
     assert.ok(result.selected)
-    assert.ok(result.sibling)
-    assert.equal(result.sameMark, true)
+    assert.ok(result.kept)
+    assert.equal(result.querySubmitted, true)
     process.stdout.write(`${JSON.stringify(result)}\n`)
   } finally {
     await rm(root, { recursive: true, force: true })
@@ -221,7 +219,8 @@ async function child() {
     assert.equal(await window.webContents.executeJavaScript(`window.api.stopActivityQuery(window.fixtureServer, "query-selected")`), undefined,
       "default native button must cancel")
     const details = await readFile(join(root, "query-dialog-detail.txt"), "utf8")
-    for (const value of ["ENTERING STOP", "KEPT OUT", selected.recordID, kept.recordID])
+    for (const value of ["ENTERING STOP", "KEPT OUT", "query-selected", "query-kept", selected.recordID, kept.recordID,
+      preview.selected[0]!.treeID, preview.kept[0]!.treeID, ...preview.selected[0]!.members, ...preview.kept[0]!.members])
       assert.ok(details.includes(value), `native query dialog must show ${value}`)
     assert.equal(reservations().length, 0, "cancel must not reserve a batch")
     assert.equal((await control(report.controlPort, "query-selected", "after-cancel\n")).result, "after-cancel\n")
@@ -238,7 +237,7 @@ async function child() {
     assert.equal((await control(report.controlPort, "query-kept", "kept-after\n")).result, "kept-after\n")
     const result = {
       status: "pass", selected: { member: selected, identity: selectedIdentity },
-      sibling: { member: kept, identity: keptIdentity }, sameMark: true,
+      kept: { member: kept, identity: keptIdentity },
       queryDialogCancelNoReservation: true, querySubmitted: true,
       selectedExitedAfterConfirmation: true, keptResponsiveAfterStop: true,
       reservation: rows[0], desktopUID: process.getuid?.(), sidecarUID: report.uid,
