@@ -15,14 +15,14 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 0a7c1b4d9d301bfd0cef3f8a25307a61a5dd66f0
+          ref: 0739b872b8675412f9d4bc5b8a272310c7f3f9fe
           persist-credentials: false
       - uses: ./.github/actions/setup-bun
       - name: Verify the exact case checkout
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 0a7c1b4d9d301bfd0cef3f8a25307a61a5dd66f0
+          test "$(git rev-parse HEAD)" = 0739b872b8675412f9d4bc5b8a272310c7f3f9fe
           test "$(git rev-parse 'HEAD^{tree}')" = 140570732395fcb4f72fbc619d79b462e86db4be
           test -z "$(git status --porcelain --untracked-files=all)"
           git rev-parse HEAD 'HEAD^{tree}'
