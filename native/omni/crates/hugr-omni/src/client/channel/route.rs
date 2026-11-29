@@ -8,7 +8,7 @@ use std::mem;
 use std::sync::Arc;
 use std::time::Instant;
 
-use omni_proto::{Exit, INFO_FOOTPRINT, INFO_MEMBER_FREEZE, INFO_OBSERVE, INFO_SELECTIVE_STOP, Msg, VERSION, decode};
+use omni_proto::{Exit, INFO_FOOTPRINT, INFO_MEMBER_FREEZE, INFO_OBSERVE, INFO_SELECTIVE_STOP, INFO_STOP_BATCH, Msg, VERSION, decode};
 use tokio::sync::watch;
 
 use super::{Answer, Gen, Life, LifeTx, State, Waiter, Want, deliver};
@@ -140,6 +140,7 @@ impl Gen {
                     st.observes = info & INFO_OBSERVE != 0;
                     st.footprints = info & INFO_FOOTPRINT != 0;
                     st.selective_stop = info & INFO_SELECTIVE_STOP != 0;
+                    st.stop_batch = info & INFO_STOP_BATCH != 0;
                     st.member_freeze = info & INFO_MEMBER_FREEZE != 0;
                     if let Some(hello) = st.hello.take() {
                         let _ = hello.try_send(());
@@ -212,6 +213,10 @@ impl Gen {
                 )?;
                 (req, Answer::ControlResults(outcomes), None)
             }
+            Msg::ControlStopBatchResults { req, outcomes } => {
+                check(st, req, |w| matches!(w, Want::ControlStopBatch { count } if outcomes.is_empty() || count == outcomes.len()), None)?;
+                (req, Answer::ControlResults(outcomes), None)
+            }
             Msg::ControlFreezeResult { req, id, outcome } => {
                 check(st, req, |w| w == Want::ControlFreeze, Some(id))?;
                 (req, Answer::ControlFreeze(outcome), None)
@@ -257,6 +262,7 @@ impl Gen {
                             | Want::ObserveFootprint
                             | Want::ControlList
                             | Want::ControlStop { .. }
+                            | Want::ControlStopBatch { .. }
                             | Want::ControlFreeze
                     )
                     .then(|| mem::replace(&mut pending.to, Waiter::Ignore));
@@ -264,7 +270,7 @@ impl Gen {
                 })
             };
             if let Some((want, budget, Some(waiter))) = missed {
-                let error = if matches!(want, Want::ControlList | Want::ControlStop { .. } | Want::ControlFreeze) {
+                let error = if matches!(want, Want::ControlList | Want::ControlStop { .. } | Want::ControlStopBatch { .. } | Want::ControlFreeze) {
                     Error::selective_timed_out(budget)
                 } else {
                     Error::observation_timed_out(budget)
@@ -309,6 +315,8 @@ fn kind(msg: &Msg) -> &'static str {
         Msg::ObservedTree { .. } => "ObservedTree",
         Msg::ControlList { .. } => "ControlList",
         Msg::ControlStop { .. } => "ControlStop",
+        Msg::ControlStopBatch { .. } => "ControlStopBatch",
+        Msg::ControlStopBatchResults { .. } => "ControlStopBatchResults",
         Msg::ControlFreeze { .. } => "ControlFreeze",
         Msg::ControlMembers { .. } => "ControlMembers",
         Msg::ControlResults { .. } => "ControlResults",
