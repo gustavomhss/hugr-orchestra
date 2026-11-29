@@ -208,7 +208,7 @@ describe("BashTool", () => {
             })
             expect(assertions).toEqual([{
               sessionID,
-              agent: "general",
+              agent: AgentV2.ID.make("general"),
               action: "bash",
               resources: ["pwd"],
               save: ["literal:pwd"],
