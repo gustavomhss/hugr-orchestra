@@ -131,6 +131,8 @@ export const NativeHost = Context.Reference<
   | undefined
 >("@orchestra/ToolSafety/NativeHost", { defaultValue: () => undefined })
 
+export const ProfileInvocation = Context.Reference<string | undefined>("@orchestra/ToolSafety/ProfileInvocation", { defaultValue: () => undefined })
+
 export const RuntimeProfileLoader = Context.Reference<(() => Effect.Effect<Profile | undefined, Denied>) | undefined>(
   "@orchestra/ToolSafety/ProfileLoader",
   { defaultValue: () => undefined },
@@ -387,16 +389,17 @@ export const make = Effect.gen(function* () {
   const before = Effect.fn("ToolSafety.before")(function* (input: Invocation) {
     const args = record(input.args)
     const command = ToolSafetyCommands.command(input.tool, input.args)
-    if (command) {
-      const reason = ToolSafetyCommands.reason(command)
+    const policyCommand = command ? ToolSafetyCommands.commandForPolicy(command) : undefined
+    if (policyCommand) {
+      const reason = ToolSafetyCommands.reason(policyCommand)
       if (reason) return yield* new Denied({ reason })
     }
     const profile = native(yield* RuntimeProfile)
-    if (command && /\bgit\b[^\n;&|]*\b(?:add|commit)\b/.test(command)) {
+    if (policyCommand && /\bgit\b[^\n;&|]*\b(?:add|commit)\b/.test(policyCommand)) {
       if (!input.directory || !fs || !processService)
         return yield* new Denied({ reason: "git-hygiene-native-binding-missing" })
       yield* ToolSafetyGit.before({
-        command,
+        command: policyCommand,
         directory: input.directory,
         projectDirectory: input.projectDirectory,
         cwd: typeof args.workdir === "string" ? args.workdir : typeof args.cwd === "string" ? args.cwd : undefined,
@@ -530,7 +533,7 @@ export const make = Effect.gen(function* () {
       report.cell = (yield* ShellReport) ?? report.cell
       const loader = yield* RuntimeProfileLoader
       // Loaded once: the whole call, its after hooks included, keeps this snapshot even if hooks.json changes meanwhile.
-      const loaded = loader ? yield* loader() : yield* RuntimeProfile
+      const loaded = loader ? yield* loader().pipe(Effect.provideService(ProfileInvocation, input.tool)) : yield* RuntimeProfile
       const profile = native(loaded)
       yield* before(input).pipe(Effect.provideService(RuntimeProfile, profile))
       const outer = yield* HookedCall
@@ -644,7 +647,7 @@ export const beforeHooked = (input: Invocation) =>
     const safety = yield* make
     const fs = yield* FSUtil.Service
     const loader = yield* RuntimeProfileLoader
-    const loaded = loader ? yield* loader() : yield* RuntimeProfile
+    const loaded = loader ? yield* loader().pipe(Effect.provideService(ProfileInvocation, input.tool)) : yield* RuntimeProfile
     yield* safety.before(input).pipe(Effect.provideService(RuntimeProfile, loaded))
     if (!loaded?.hooks) return undefined
     return yield* ToolSafetyHooks.before({

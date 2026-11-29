@@ -24,7 +24,7 @@ class File extends Schema.Class<File>("InstructionContext.File")({
 const Files = Schema.Array(File)
 const key = SystemContext.Key.make("core/instructions")
 
-const layer = Layer.effectDiscard(
+const makeLayer = (protectedDirectories: ReadonlySet<string> = new Set()) => Layer.effectDiscard(
   Effect.gen(function* () {
     const fs = yield* FSUtil.Service
     const config = yield* Config.Service
@@ -91,15 +91,17 @@ const layer = Layer.effectDiscard(
     })
 
     const observe = Effect.fn("InstructionContext.observe")(function* () {
-      const start = yield* fs.resolve(location.directory)
-      const stop = yield* fs.resolve(location.project.directory)
+      // Protected custody locations admit native documents but do not expose project instruction files.
+      const protectedLocation = protectedDirectories.has(location.directory)
+      const start = protectedLocation ? location.directory : yield* fs.resolve(location.directory)
+      const stop = protectedLocation ? start : yield* fs.resolve(location.project.directory)
       const turn = yield* SystemContextRegistry.Turn
       const insideProject = contains(stop, start)
       const importRoot = insideProject && !Project.isRoot(stop) ? stop : start
       const discoveryStop = turn?.hosted ? importRoot : stop
       const targets = turn?.hosted ? ["AGENTS.md", join(".claude", "AGENTS.md")] : ["AGENTS.md"]
       const discoveredFiles = yield* Effect.forEach(
-        Flag.ORCHESTRA_DISABLE_PROJECT_CONFIG || !insideProject ? [] : yield* fs.up({ targets, start, stop: discoveryStop }),
+        Flag.ORCHESTRA_DISABLE_PROJECT_CONFIG || protectedLocation || !insideProject ? [] : yield* fs.up({ targets, start, stop: discoveryStop }),
         (target) => fs.resolve(target).pipe(Effect.map((path) => ({ path, target }))),
       ).pipe(
         // Discovery finds lexical names; ignore tracked symlinks to host files before any content is read.
@@ -153,11 +155,13 @@ const layer = Layer.effectDiscard(
   }),
 )
 
-export const node = makeLocationNode({
+/** Only a trusted host may supply directories authenticated by its private custody broker. */
+export const makeNode = (protectedDirectories: ReadonlySet<string> = new Set()) => makeLocationNode({
   name: "instruction-context",
-  layer,
+  layer: makeLayer(protectedDirectories),
   deps: [Config.node, FSUtil.node, Global.node, Location.node, SystemContextRegistry.node],
 })
+export const node = makeNode()
 
 /** Native instruction paths already delivered by the admitted Context Epoch. */
 export function agentsPaths(snapshot: SystemContext.Snapshot): ReadonlyArray<string> {

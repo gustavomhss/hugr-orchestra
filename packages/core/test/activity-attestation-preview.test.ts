@@ -74,6 +74,22 @@ test("R17 preview expires and cannot be approved after its deadline", async () =
   expect(await Effect.runPromise(f.service.approve(preview!.previewID, approvalFor(preview!)))).toBeUndefined()
 })
 
+test("R17 preview echoes the live generation while keeping the selected object and claim exact", async () => {
+  const f = harness()
+  const submitted = request("session:one", "3")
+  f.setEvidence({
+    ...evidence(),
+    target: { ...evidence().target, generation: "5" },
+  })
+  const preview = await Effect.runPromise(f.service.preview(submitted))
+  expect(preview).toMatchObject({
+    target: { targetID: submitted.target.targetID, generation: "5" },
+    request: { ...submitted, target: { targetID: submitted.target.targetID, generation: "5" } },
+    objectIdentity: submitted.objectIdentity,
+    statement: submitted.phrase,
+  })
+})
+
 test("R17 approval is one-shot and rejects a wrong target or statement", async () => {
   const f = harness()
   const preview = await Effect.runPromise(f.service.preview(request()))
@@ -81,13 +97,47 @@ test("R17 approval is one-shot and rejects a wrong target or statement", async (
   expect(await Effect.runPromise(f.service.approve(preview!.previewID, {
     ...approvalFor(preview!), targetID: "session:neighbor",
   }))).toBeUndefined()
-  expect(await Effect.runPromise(f.service.approve(preview!.previewID, {
-    ...approvalFor(preview!), statement: "I approve something else.",
+  const secondPreview = await Effect.runPromise(f.service.preview(request()))
+  expect(secondPreview).toBeDefined()
+  expect(await Effect.runPromise(f.service.approve(secondPreview!.previewID, {
+    ...approvalFor(secondPreview!), statement: "I approve something else.",
   }))).toBeUndefined()
-  const capability = await Effect.runPromise(f.service.approve(preview!.previewID, approvalFor(preview!)))
+  const thirdPreview = await Effect.runPromise(f.service.preview(request()))
+  expect(thirdPreview).toBeDefined()
+  const capability = await Effect.runPromise(f.service.approve(thirdPreview!.previewID, approvalFor(thirdPreview!)))
   expect(capability).toBeDefined()
   expect(await Effect.runPromise(f.service.confirm(capability!))).toBeDefined()
   expect(await Effect.runPromise(f.service.confirm(capability!))).toBeUndefined()
+})
+
+test("R17 consumes the preview before concurrent approval evidence reads", async () => {
+  let block = false
+  let release: (() => void) | undefined
+  let signalStarted: (() => void) | undefined
+  const started = new Promise<void>((resolve) => { signalStarted = resolve })
+  const ledger: ActivityAttestationLedger.Interface = {
+    record: () => Effect.succeed(undefined),
+    list: () => Effect.succeed([]),
+  }
+  const service = ActivityAttestationPreview.make(ledger, {
+    readCurrent: () => block
+      ? Effect.promise(() => new Promise<ReturnType<typeof evidence>>((resolve) => {
+        signalStarted?.()
+        release = () => resolve(evidence())
+      }))
+      : Effect.succeed(evidence()),
+    verifyApproval: ({ preview, authorization }) => Effect.succeed(
+      JSON.stringify(authorization) === JSON.stringify(approvalFor(preview)),
+    ),
+  })
+  const preview = await Effect.runPromise(service.preview(request()))
+  block = true
+  const first = Effect.runPromise(service.approve(preview!.previewID, approvalFor(preview!)))
+  await started
+  const second = Effect.runPromise(service.approve(preview!.previewID, approvalFor(preview!)))
+  release?.()
+  const approvals = await Promise.all([first, second])
+  expect(approvals.filter(Boolean)).toHaveLength(1)
 })
 
 test("R17 approval refuses when eligibility changes before confirmation", async () => {

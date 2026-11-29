@@ -5,6 +5,7 @@ import { Effect } from "effect"
 import type { Capability } from "@orchestra/schema/capability"
 import type { Database } from "../../database/database"
 import { ProjectDirectoryTable, ProjectTable } from "../../project/sql"
+import { ProjectSchema } from "../../project/schema"
 import { CapabilityArtifactTable } from "../sql"
 import { ArtifactWorktreeOptInTable, ArtifactWorktreePlacementTable } from "./worktree-placement.sql"
 
@@ -25,23 +26,54 @@ export function make(database: Database.Interface) {
     .where(and(eq(ProjectDirectoryTable.registration_id, id), eq(ProjectDirectoryTable.strategy, "git_worktree"),
       eq(ProjectTable.vcs, "git"))).get()
 
+  const matchesOwner = (worktree: { projectID: string; directory: string }, owner: Capability.Owner) =>
+    worktree.directory === owner.location.directory && owner.location.workspaceID === undefined &&
+    (worktree.projectID === owner.projectID || owner.projectID === ProjectSchema.ID.global)
+
+  const registrations = (tx: Pick<Transaction, "select">, owner: Capability.Owner) => tx.select({
+    id: ProjectDirectoryTable.registration_id,
+  }).from(ProjectDirectoryTable).innerJoin(ProjectTable, eq(ProjectDirectoryTable.project_id, ProjectTable.id))
+    .where(and(eq(ProjectDirectoryTable.directory, owner.location.directory),
+      eq(ProjectDirectoryTable.strategy, "git_worktree"), eq(ProjectTable.vcs, "git"))).all()
+
   return {
-    optIn(id: string) {
+    optIn(id: string, expected?: { projectID: string; directory: string }) {
       return database.db.transaction((tx) => Effect.gen(function* () {
         const worktree = yield* registration(tx, id)
-        if (!worktree || worktree.directory === worktree.root) return false
+        if (!worktree || worktree.directory === worktree.root || (expected &&
+          (worktree.projectID !== expected.projectID || worktree.directory !== expected.directory))) return false
         yield* tx.insert(ArtifactWorktreeOptInTable).values({ registration_id: id }).onConflictDoNothing().run()
         return true
       }), { behavior: "immediate" })
     },
+    candidate(tx: Transaction, owner: Capability.Owner) {
+      return Effect.gen(function* () {
+        if (owner.location.workspaceID !== undefined) return undefined
+        const rows = yield* registrations(tx, owner)
+        if (rows.length !== 1) return undefined
+        const worktree = yield* registration(tx, rows[0].id)
+        return worktree && worktree.directory !== worktree.root && matchesOwner(worktree, owner)
+          ? { id: rows[0].id, projectID: worktree.projectID } : undefined
+      })
+    },
+    admit(tx: Transaction, id: string, owner: Capability.Owner) {
+      return Effect.gen(function* () {
+        const worktree = yield* registration(tx, id)
+        if (!worktree || worktree.directory === worktree.root || !matchesOwner(worktree, owner)) return false
+        yield* tx.insert(ArtifactWorktreeOptInTable).values({ registration_id: id }).onConflictDoNothing().run()
+        return true
+      })
+    },
     selected(tx: Transaction, owner: Capability.Owner) {
       return Effect.gen(function* () {
         if (owner.location.workspaceID !== undefined) return undefined
-        const row = yield* tx.select({ id: ProjectDirectoryTable.registration_id }).from(ProjectDirectoryTable)
-          .innerJoin(ArtifactWorktreeOptInTable, eq(ArtifactWorktreeOptInTable.registration_id, ProjectDirectoryTable.registration_id))
-          .where(and(eq(ProjectDirectoryTable.project_id, owner.projectID),
-            eq(ProjectDirectoryTable.directory, owner.location.directory))).get()
-        return row?.id
+        const rows = yield* registrations(tx, owner)
+        if (rows.length !== 1) return undefined
+        const worktree = yield* registration(tx, rows[0].id)
+        if (!worktree || !matchesOwner(worktree, owner)) return undefined
+        const enabled = yield* tx.select().from(ArtifactWorktreeOptInTable)
+          .where(eq(ArtifactWorktreeOptInTable.registration_id, rows[0].id)).get()
+        return enabled ? { id: rows[0].id, projectID: worktree.projectID } : undefined
       })
     },
     valid(tx: Transaction, id: string, owner: Capability.Owner) {
@@ -50,8 +82,7 @@ export function make(database: Database.Interface) {
         const enabled = yield* tx.select().from(ArtifactWorktreeOptInTable)
           .where(eq(ArtifactWorktreeOptInTable.registration_id, id)).get()
         return !!enabled && !!worktree && worktree.directory !== worktree.root &&
-          worktree.projectID === owner.projectID && worktree.directory === owner.location.directory &&
-          owner.location.workspaceID === undefined
+          matchesOwner(worktree, owner)
       })
     },
     bind(tx: Transaction, ref: Ref, id: string) {
@@ -63,8 +94,7 @@ export function make(database: Database.Interface) {
           eq(CapabilityArtifactTable.id, ref.id), eq(CapabilityArtifactTable.revision, ref.revision),
         )).get()
         if (!worktree || !enabled || worktree.directory === worktree.root || !artifact || artifact.placement !== "worktree" ||
-          !/^[a-f0-9]{64}$/.test(artifact.hash) || !nativeDocument(artifact) || artifact.owner.projectID !== worktree.projectID ||
-          artifact.owner.location.directory !== worktree.directory || artifact.owner.location.workspaceID !== undefined) return false
+          !/^[a-f0-9]{64}$/.test(artifact.hash) || !nativeDocument(artifact) || !matchesOwner(worktree, artifact.owner)) return false
         const created = yield* tx.insert(ArtifactWorktreePlacementTable).values({
           artifact_id: ref.id, revision: ref.revision, registration_id: id, project_id: worktree.projectID,
           directory: worktree.directory, hash: artifact.hash, generation: 1,
@@ -86,8 +116,7 @@ export function make(database: Database.Interface) {
         const worktree = yield* registration(tx, placed.registration_id)
         if (!worktree || worktree.root === worktree.directory || worktree.projectID !== placed.project_id ||
           worktree.directory !== placed.directory || !artifact || artifact.hash !== placed.hash ||
-          artifact.owner.projectID !== placed.project_id || artifact.owner.location.directory !== placed.directory ||
-          artifact.owner.location.workspaceID !== undefined || !nativeDocument(artifact) || placed.generation !== 1)
+          !matchesOwner(worktree, artifact.owner) || !nativeDocument(artifact) || placed.generation !== 1)
           return { state: "unavailable" as const }
         return { state: "worktree" as const, registrationID: placed.registration_id,
           projectID: placed.project_id, directory: placed.directory, hash: placed.hash, generation: placed.generation }

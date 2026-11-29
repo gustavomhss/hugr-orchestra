@@ -16,11 +16,13 @@ import type { DesktopNativeBundle } from "@orchestra/app/i18n/desktop-native"
 import type { NativeTitlebarFrame } from "@orchestra/app/native-titlebar"
 import type { ResponseDownloadAPI } from "./response-download"
 import type { ActivityStop } from "@orchestra/schema/activity-stop"
+import type { ActivityStopQuery } from "@orchestra/schema/activity-stop-query"
 import type { ActivityEmpty } from "@orchestra/schema/activity-empty"
 import type { ActivityFreeze } from "@orchestra/schema/activity-freeze"
 import type { ActivityArm } from "@orchestra/schema/activity-arm"
 import type { ActivityApply } from "@orchestra/schema/activity-apply"
 import type { ActivityRestore } from "@orchestra/schema/activity-restore"
+import type { ActivityAttestation } from "@orchestra/schema/activity-attestation"
 export type {
   WslDistroProbe,
   WslInstalledDistro,
@@ -136,6 +138,9 @@ export type ElectronAPI = import("@orchestra/app/app-dock-linux").AppDockLinuxAP
   restoreActivityQuarantine: (serverURL: string, request: ActivityRestore.Request) => Promise<ActivityRestore.Attempt | undefined>
   inspectActivityArm: (serverURL: string) => Promise<ActivityArm.PlanSnapshot | undefined>
   armActivityQuarantine: (serverURL: string, request: ActivityArm.Request) => Promise<ActivityArm.Receipt | undefined>
+  attestActivityObject: (serverURL: string, request: ActivityAttestation.Request) => Promise<ActivityAttestation.Receipt | undefined>
+  isActivityStopQueryAvailable: (serverURL: string) => Promise<boolean>
+  stopActivityQuery: (serverURL: string, query: string) => Promise<ActivityStopQuery.Result | undefined>
   stopActivityTree: (serverURL: string, request: ActivityStop.Request) => Promise<ActivityStop.Receipt | undefined>
   emptyActivityQuarantine: (serverURL: string) => Promise<ActivityEmpty.Receipt | undefined>
   readActivityQuarantine: (serverURL: string) => Promise<ActivityEmpty.Snapshot | undefined>

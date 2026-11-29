@@ -108,9 +108,9 @@ jobs:
         run: bun run install-electron
       - name: Install X11 fixture tools
         run: |
-          if ! command -v xdotool >/dev/null || ! command -v xvfb-run >/dev/null; then
+          if ! command -v xdotool >/dev/null || ! command -v xvfb-run >/dev/null || ! command -v xwd >/dev/null; then
             sudo apt-get update -qq
-            sudo apt-get install -y -qq xdotool xvfb
+            sudo apt-get install -y -qq xdotool xvfb x11-apps
           fi
       - name: Enable the Chromium sandbox on the runner
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
@@ -169,6 +169,28 @@ jobs:
       - name: Exercise the Desktop confirmation and member controls
         working-directory: apps/desktop
         run: xvfb-run -a bun run ./test/activity-freeze-sidecar-e2e.hosted.ts
+      - name: Build installed custody broker for protected Stop
+        working-directory: apps/cli
+        run: |
+          artifacts="$RUNNER_TEMP/stop-custody-omni"
+          mkdir -p "$artifacts/linux-x64-gnu"
+          cp "$HUGR_OMNI_ADDON" "$artifacts/linux-x64-gnu/hugr_omni.node"
+          cp "$HUGR_OMNI_SUPERVISOR" "$artifacts/linux-x64-gnu/"
+          OMNI_ARTIFACTS="$artifacts" bun script/build.ts --single --skip-install
+          binary="$(find "$PWD/dist" -type f -path '*/bin/orchestra-activity-custody')"
+          test -x "$binary"
+          echo "ACTIVITY_CUSTODY_CLI=$binary" >> "$GITHUB_ENV"
+      - name: Prove real protected Desktop Stop by Query
+        working-directory: apps/desktop
+        run: |
+          if ! command -v weston >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq weston
+          fi
+          export ACTIVITY_ARM_UID="$(id -u)" ACTIVITY_ARM_GID="$(id -g)"
+          dbus-run-session -- timeout -k 10s 4m \
+            sudo --preserve-env=ACTIVITY_ARM_UID,ACTIVITY_ARM_GID,ACTIVITY_CUSTODY_CLI,CI,DBUS_SESSION_BUS_ADDRESS,HUGR_OMNI_ADDON,HUGR_OMNI_SUPERVISOR,ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER,ORCHESTRA_OMNI_CONTROL,ORCHESTRA_ACTIVITY_SIDECAR_CI,ORCHESTRA_ACTIVITY_SIDECAR_WORKLOAD_UID \
+            xvfb-run -a -s '-screen 0 1280x920x24 -nolisten tcp' "$(command -v bun)" run ./test/activity-stop-query-sidecar-e2e.hosted.ts
       - name: Collect supervisor diagnostics and remove the fixture
         if: always() && env.ACTIVITY_OMNI_UNIT != ''
         shell: bash

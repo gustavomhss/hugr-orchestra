@@ -4,6 +4,12 @@ import type { WslServersController } from "./servers"
 import { requireWslIpcString, requireWslIpcStrings } from "./policy"
 import type { WslServersState } from "../../preload/types"
 import { nativeT } from "../native-translations"
+import { requireTrustedSender } from "../ipc-trusted-sender"
+import { rendererDevUrl } from "../renderer-origin"
+
+function trusted(event: IpcMainInvokeEvent, channel: string) {
+  requireTrustedSender(event, rendererDevUrl(app.isPackaged, process.env.ELECTRON_RENDERER_URL), channel)
+}
 
 export function registerWslIpcHandlers(controller: WslServersController) {
   if (process.platform !== "win32") {
@@ -25,6 +31,7 @@ export function registerWslIpcHandlers(controller: WslServersController) {
   })
 
   ipcMain.handle("wsl-servers-subscribe", (event) => {
+    trusted(event, "wsl-servers-subscribe")
     const id = event.sender.id
     if (subscriptions.has(id)) return
     subscriptions.set(
@@ -39,32 +46,54 @@ export function registerWslIpcHandlers(controller: WslServersController) {
     )
     event.sender.once("destroyed", () => unsubscribe(id))
   })
-  ipcMain.handle("wsl-servers-unsubscribe", (event) => unsubscribe(event.sender.id))
-  ipcMain.handle("wsl-servers-get-state", () => controller.getState())
-  ipcMain.handle("wsl-servers-probe-runtime", () => controller.probeRuntime())
-  ipcMain.handle("wsl-servers-refresh-distros", () => controller.refreshDistros())
-  ipcMain.handle("wsl-servers-install-wsl", () => controller.installWsl())
-  ipcMain.handle("wsl-servers-install-distro", (_event: IpcMainInvokeEvent, name: string) =>
-    controller.installDistro(requireWslIpcString("distro", name)),
-  )
-  ipcMain.handle("wsl-servers-probe-addable", (_event: IpcMainInvokeEvent, distros: string[]) =>
-    controller.probeAddable(requireWslIpcStrings("distro", distros)),
-  )
-  ipcMain.handle("wsl-servers-install-server", (_event: IpcMainInvokeEvent, name: string) =>
-    controller.installServer(requireWslIpcString("distro", name)),
-  )
-  ipcMain.handle("wsl-servers-open-terminal", (_event: IpcMainInvokeEvent, name: string) =>
-    controller.openTerminal(requireWslIpcString("distro", name)),
-  )
-  ipcMain.handle("wsl-servers-add", (_event: IpcMainInvokeEvent, distro: string) =>
-    controller.addServer(requireWslIpcString("distro", distro)),
-  )
-  ipcMain.handle("wsl-servers-remove", (_event: IpcMainInvokeEvent, id: string) =>
-    controller.removeServer(requireWslIpcString("server id", id)),
-  )
-  ipcMain.handle("wsl-servers-start", (_event: IpcMainInvokeEvent, id: string) =>
-    controller.startServer(requireWslIpcString("server id", id)),
-  )
+  ipcMain.handle("wsl-servers-unsubscribe", (event) => {
+    trusted(event, "wsl-servers-unsubscribe")
+    unsubscribe(event.sender.id)
+  })
+  ipcMain.handle("wsl-servers-get-state", (event) => {
+    trusted(event, "wsl-servers-get-state")
+    return controller.getState()
+  })
+  ipcMain.handle("wsl-servers-probe-runtime", (event) => {
+    trusted(event, "wsl-servers-probe-runtime")
+    return controller.probeRuntime()
+  })
+  ipcMain.handle("wsl-servers-refresh-distros", (event) => {
+    trusted(event, "wsl-servers-refresh-distros")
+    return controller.refreshDistros()
+  })
+  ipcMain.handle("wsl-servers-install-wsl", (event) => {
+    trusted(event, "wsl-servers-install-wsl")
+    return controller.installWsl()
+  })
+  ipcMain.handle("wsl-servers-install-distro", (event: IpcMainInvokeEvent, name: string) => {
+    trusted(event, "wsl-servers-install-distro")
+    return controller.installDistro(requireWslIpcString("distro", name))
+  })
+  ipcMain.handle("wsl-servers-probe-addable", (event: IpcMainInvokeEvent, distros: string[]) => {
+    trusted(event, "wsl-servers-probe-addable")
+    return controller.probeAddable(requireWslIpcStrings("distro", distros))
+  })
+  ipcMain.handle("wsl-servers-install-server", (event: IpcMainInvokeEvent, name: string) => {
+    trusted(event, "wsl-servers-install-server")
+    return controller.installServer(requireWslIpcString("distro", name))
+  })
+  ipcMain.handle("wsl-servers-open-terminal", (event: IpcMainInvokeEvent, name: string) => {
+    trusted(event, "wsl-servers-open-terminal")
+    return controller.openTerminal(requireWslIpcString("distro", name))
+  })
+  ipcMain.handle("wsl-servers-add", (event: IpcMainInvokeEvent, distro: string) => {
+    trusted(event, "wsl-servers-add")
+    return controller.addServer(requireWslIpcString("distro", distro))
+  })
+  ipcMain.handle("wsl-servers-remove", (event: IpcMainInvokeEvent, id: string) => {
+    trusted(event, "wsl-servers-remove")
+    return controller.removeServer(requireWslIpcString("server id", id))
+  })
+  ipcMain.handle("wsl-servers-start", (event: IpcMainInvokeEvent, id: string) => {
+    trusted(event, "wsl-servers-start")
+    return controller.startServer(requireWslIpcString("server id", id))
+  })
 }
 
 function registerUnavailableWslIpcHandlers() {

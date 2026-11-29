@@ -7,6 +7,9 @@ import { join } from "node:path"
 import { Workbook } from "exceljs"
 import { AgentV2 } from "../src/agent"
 import { CapabilityArtifacts } from "../src/capability/artifact"
+import { ArtifactCustodyChannel } from "../src/capability/artifact/custody-channel"
+import { ArtifactWorktreePlacement } from "../src/capability/artifact/worktree-placement"
+import { ProjectDirectoryTable, ProjectTable } from "../src/project/sql"
 import { Output } from "../src/capability/document/schema"
 import { DocumentWork } from "../src/capability/document/work"
 import { CapabilityInvocation } from "../src/capability/invocation"
@@ -74,6 +77,49 @@ const tiny = { format: "xlsx", operation: "create", worksheets: [{ name: "Data",
   { address: "B1", value: { kind: "literal", value: "=1+2" } },
   { address: "B2", value: { kind: "formula", formula: "SUM(1,2)" } },
 ] }] }
+
+describe("native XLSX custody producer", () => {
+  it.live("publishes actual native workbook over the signed channel only after worktree opt-in", () => Effect.gen(function* () {
+    const f = yield* fixture()
+    const current = yield* Location.Service
+    yield* f.database.db.update(ProjectTable).set({ vcs: "git", worktree: AbsolutePath.make(join(current.directory, "repository")) })
+      .where(eq(ProjectTable.id, current.project.id)).run()
+    yield* f.database.db.insert(ProjectDirectoryTable).values({ project_id: current.project.id, directory: current.directory,
+      registration_id: "sheet-custody", strategy: "git_worktree" }).run()
+    const saved = new Map<string, Uint8Array>()
+    let writes = 0
+    let allowed = false
+    const key = crypto.getRandomValues(new Uint8Array(32))
+    const handler = ArtifactCustodyChannel.handler(key, {
+      async authorize(input) { return allowed && input.registrationID === "sheet-custody" && input.projectID === current.project.id && input.directory === current.directory },
+      async publish(input) { writes++; saved.set(input.hash, input.data.slice()); return "published" },
+      async read(input) { const bytes = saved.get(input.hash); if (!bytes) throw new Error("missing"); return bytes.slice() },
+    })
+    const provider = ArtifactCustodyChannel.client(key, async (request) => (await handler(request)) ?? new Response(null, { status: 404 }))
+    const options = { root: join(current.directory, "artifacts"), worktree: provider }
+    const sheets = yield* CapabilitySheets.make(options)
+    const artifacts = yield* CapabilityArtifacts.make(options)
+    const closed = yield* f.invoke(sheets.sheet_edit, tiny)
+    expect((yield* ArtifactWorktreePlacement.make(f.database).resolve(ref(closed))).state).toBe("global")
+    expect(writes).toBe(0)
+    allowed = true
+    const created = yield* f.invoke(sheets.sheet_edit, tiny)
+    expect((yield* ArtifactWorktreePlacement.make(f.database).resolve(ref(created))).state).toBe("worktree")
+    expect(writes).toBe(1)
+    const content = yield* CapabilityInvocation.withContext(f.binding, artifacts.read(f.context, ref(created)))
+    const workbook = new Workbook()
+    yield* Effect.promise(() => workbook.xlsx.load(new Uint8Array(content.data).buffer))
+    expect(workbook.getWorksheet("Data")?.getCell("A2").value).toBe("00123")
+    allowed = false
+    const rejected = yield* f.invoke(sheets.sheet_edit, { format: "xlsx", operation: "edit", artifact: ref(created),
+      expectedRevision: 0, sheet: "Data", cells: [] }).pipe(Effect.flip)
+    expect(rejected.message).toContain("artifact_unavailable")
+    expect(writes).toBe(1)
+    const unavailable = yield* CapabilityArtifacts.make({ root: options.root })
+    expect(yield* CapabilityInvocation.withContext(f.binding, unavailable.read(f.context, ref(created))).pipe(Effect.flip))
+      .toMatchObject({ code: "artifact_unavailable" })
+  }), 30000)
+})
 
 describe("native XLSX/CSV canonical tools", () => {
   it.live("create, style, formula, name and immutable cell CAS independently reopen actual XLSX", () => Effect.gen(function* () {
