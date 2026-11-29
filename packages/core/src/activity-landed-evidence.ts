@@ -4,7 +4,9 @@ import { createHash } from "node:crypto"
 import { ActivityAttestation } from "@orchestra/schema/activity-attestation"
 import { Effect, Option } from "effect"
 import path from "node:path"
+import { eq } from "drizzle-orm"
 import { ActivityActionLedger } from "./activity-action-ledger"
+import { ActivityActionLedgerTable } from "./activity-action-ledger.sql"
 import { ActivityCustodyProvision } from "./activity-custody-provision"
 import type { AppProcess } from "./process"
 import type { Database } from "./database/database"
@@ -76,7 +78,14 @@ export function registeredCheckoutSource(input: {
       secondRegistrationID: input.secondRegistrationID,
       commitSHAs: request.commitSHAs,
     }, input.database, input.processService)
-    if (!checkout || checkout.directory !== request.directory || checkout.observation.identity !== request.objectIdentity ||
+    if (!checkout) {
+      const previous = yield* input.database.db.select().from(ActivityActionLedgerTable)
+        .where(eq(ActivityActionLedgerTable.target_id, request.target.targetID)).get()
+      if (previous?.observation.identity === request.objectIdentity && previous.observation.eligible.includes("attest"))
+        yield* input.actions.record({ ...previous.observation, dirty: null, eligible: [] })
+      return undefined
+    }
+    if (checkout.directory !== request.directory || checkout.observation.identity !== request.objectIdentity ||
       JSON.stringify(checkout.commitSHAs) !== JSON.stringify(request.commitSHAs)) return undefined
     const use = yield* Effect.tryPromise((signal) => input.inspectUse({
       custodyRoot: input.root,
@@ -179,7 +188,11 @@ export function make(options?: {
         const durableTarget = registered[0]
         const observation = options.refreshBeforeCapture ? observed : (yield* options.source.observe(structuredClone(input)))
         if (!observation || !sameTarget(observation.target, durableTarget) || !matches(boundInput, observation)) return undefined
-        if (!(yield* observation.isCurrent())) return undefined
+        if (!(yield* observation.isCurrent())) {
+          if (options.refreshBeforeCapture)
+            yield* options.actions.record({ ...observation.target, dirty: null, eligible: [] })
+          return undefined
+        }
         return {
           target: structuredClone(observation.target),
           proof: {

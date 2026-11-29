@@ -97,6 +97,7 @@ export function make(ledger: ActivityAttestationLedger.Interface, options?: {
           entries.delete(previewID)
           return undefined
         }
+        entries.delete(previewID)
         const current = yield* options.readCurrent(structuredClone(entry.request))
         if (!current || !eligible(entry.request, current) || !sameEvidence(entry.evidence, current)) {
           entries.delete(previewID)
@@ -109,7 +110,6 @@ export function make(ledger: ActivityAttestationLedger.Interface, options?: {
           target: structuredClone(current.target),
         })
         if (!approved || entry.preview.expiresAt <= now()) return undefined
-        entries.delete(previewID)
         const capability = Object.freeze({ [confirmationBrand]: true as const })
         capabilities.set(capability, { ...entry, authorization: structuredClone(authorization) })
         return capability

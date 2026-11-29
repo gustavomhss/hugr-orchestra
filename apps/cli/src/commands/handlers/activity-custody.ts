@@ -1,8 +1,12 @@
 import { constants, type Stats } from "node:fs"
+import { createHash, randomUUID } from "node:crypto"
 import { chmod, lstat, mkdir, open, readFile, statfs } from "node:fs/promises"
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http"
 import type { Socket } from "node:net"
 import path from "node:path"
+import { ActivityAttestation } from "@orchestra/schema/activity-attestation"
+import type { ActivityAttestationPreview } from "@orchestra/core/activity-attestation-preview"
+import type { ActivityLandedEvidence } from "@orchestra/core/activity-landed-evidence"
 
 const usage = "orchestra-activity-custody --root <absolute path> --socket </run/.../custody.sock>"
 const diskFilesystems = new Set([0xef53, 0x58465342, 0x9123683e]) // ext, XFS, Btrfs
@@ -55,7 +59,7 @@ export async function launch(args: readonly string[]) {
   process.env.ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER = "strict"
 
   const { runMain } = await import("@effect/platform-node/NodeRuntime")
-  const { Context, Effect, Layer } = await import("effect")
+  const { Context, Effect, Layer, Option } = await import("effect")
   const { Omni } = await import("@orchestra/core/omni")
   const native = Omni.locate()
   for (const file of [path.resolve(native.addon), path.resolve(native.supervisor)]) {
@@ -74,6 +78,11 @@ export async function launch(args: readonly string[]) {
   const { ActivityArmLedger } = await import("@orchestra/core/activity-arm")
   const { ActivityArmObjects } = await import("@orchestra/core/activity-arm-objects")
   const { ActivityCustodyProvision } = await import("@orchestra/core/activity-custody-provision")
+  const { ActivityActionLedger } = await import("@orchestra/core/activity-action-ledger")
+  const { ActivityArmProof } = await import("@orchestra/core/activity-arm-proof")
+  const { ActivityAttestationLedger } = await import("@orchestra/core/activity-attestation-ledger")
+  const attestationPreview = await import("@orchestra/core/activity-attestation-preview")
+  const landedEvidence = await import("@orchestra/core/activity-landed-evidence")
   const { ActivityPrivateChannelServer } = await import("@orchestra/server/activity-private-channel")
   const { LayerNode } = await import("@orchestra/core/effect/layer-node")
   const { AppProcess } = await import("@orchestra/core/process")
@@ -100,6 +109,73 @@ export async function launch(args: readonly string[]) {
     const restore = restoreAuthority ? ActivityRestoreService.make(database, { authority: restoreAuthority }) : undefined
     const emptyAuthority = yield* Effect.promise(() => ActivityEmptyLinux.open(root, registeredWorktrees))
     const empty = emptyAuthority ? ActivityEmptyLedger.make(database, { empty: emptyAuthority }) : undefined
+    const actions = yield* ActivityActionLedger.make
+    const pairs = config.registrations.reduce((groups, registration) => {
+      if (!registration.copyPairID) return groups
+      const pair = groups.get(registration.copyPairID) ?? []
+      pair.push(registration)
+      groups.set(registration.copyPairID, pair)
+      return groups
+    }, new Map<string, (typeof config.registrations)[number][]>())
+    const sources = new Map([...pairs].flatMap(([copyPairID, pair]) => {
+      if (pair.length !== 2) return []
+      const [primary, second] = pair.toSorted((left, right) => left.registrationID.localeCompare(right.registrationID))
+      if (!primary || !second) return []
+      return [[`landed-checkout-pair:${copyPairID}`, landedEvidence.ActivityLandedEvidence.registeredCheckoutSource({
+        root,
+        copyPairID,
+        primaryRegistrationID: primary.registrationID,
+        secondRegistrationID: second.registrationID,
+        database,
+        processService: Context.get(processContext, AppProcess.Service),
+        actions,
+        inspectUse: ActivityArmProof.inspectRegisteredCheckout,
+      })] as const]
+    }))
+    const source: ActivityLandedEvidence.Source = {
+      observe(request) {
+        return sources.get(request.target.targetID)?.observe(request) ?? Effect.succeed(undefined)
+      },
+    }
+    const landed = landedEvidence.ActivityLandedEvidence.make({ actions, source, refreshBeforeCapture: true })
+    const attestation: NonNullable<Parameters<typeof ActivityPrivateChannelServer.acquire>[10]> | undefined = sources.size
+      ? (verifyBootstrapApproval) => {
+      const accepted = new Map<string, { preview: ActivityAttestationPreview.Preview; authorization: ActivityAttestation.ApprovalRequest }>()
+      const attestations = ActivityAttestationLedger.make(database, {
+        verifyCurrent: ({ request }) => Effect.map(landed.readCurrent(request), (current) => current?.proof),
+        verifyApproval: ({ request, authorization, target }) => Effect.gen(function* () {
+          const decoded = ActivityAttestation.decodeApprovalRequest(authorization)
+          if (Option.isNone(decoded)) return undefined
+          const pending = accepted.get(decoded.value.previewID)
+          if (!pending || JSON.stringify(pending.authorization) !== JSON.stringify(decoded.value) ||
+            !ActivityAttestation.sameRequest(pending.preview.request, request) ||
+            pending.preview.target.targetID !== target.targetID || pending.preview.target.generation !== target.generation ||
+            pending.preview.objectIdentity !== target.identity) return undefined
+          accepted.delete(decoded.value.previewID)
+          return {
+            actorID: "desktop-native-human",
+            actorKind: "human" as const,
+            approvalID: randomUUID(),
+            approvedAt: Date.now(),
+            authorizationDigest: createHash("sha256").update(JSON.stringify(decoded.value)).digest("hex"),
+          }
+        }),
+      })
+      return attestationPreview.ActivityAttestationPreview.make(attestations, {
+        readCurrent: landed.readCurrent,
+        verifyApproval: ({ preview, authorization }) => Effect.gen(function* () {
+          for (const [previewID, pending] of accepted) {
+            if (pending.preview.expiresAt <= Date.now()) accepted.delete(previewID)
+          }
+          const decoded = ActivityAttestation.decodeApprovalRequest(authorization)
+          if (Option.isNone(decoded) || decoded.value.previewID !== preview.previewID || accepted.size >= 64 ||
+            !(yield* verifyBootstrapApproval(preview, authorization))) return false
+          accepted.set(preview.previewID, { preview: structuredClone(preview), authorization: decoded.value })
+          return true
+        }),
+      })
+      }
+      : undefined
     // Limit the signed response to operations provided by this custody process.
     const extension = yield* Effect.tryPromise((signal) => ActivityPrivateChannelServer.acquire(
       process.stdin, signal, arm, undefined, empty, undefined, {
@@ -111,6 +187,8 @@ export async function launch(args: readonly string[]) {
       },
       (fingerprint) => claimCredential(root, fingerprint),
       restore,
+      undefined,
+      attestation,
     ))
     const connections = new Set<Socket>()
     const requests = new Set<Promise<void>>()

@@ -343,19 +343,19 @@ export const observeCheckoutPair = Effect.fn("ActivityCustodyProvision.observeCh
   const currentObjects = yield* Effect.all([
     observeGit(current.value, primary), observeGit(current.value, second),
   ])
-  if (!currentObjects[0] || !currentObjects[1] ||
+  if (currentObjects.length !== objects.length || !currentObjects[0] || !currentObjects[1] ||
     currentObjects[0].head !== objects[0].head || currentObjects[1].head !== objects[1].head ||
     currentObjects.some((observed, index) => observed?.commits.some((sha, commitIndex) =>
       sha !== objects[index]?.commits[commitIndex]))) return undefined
   const currentCheckouts = yield* Effect.all([witness(current.value, primary, objects[0].head), witness(current.value, second, objects[1].head)])
-  if (!currentCheckouts[0] || !currentCheckouts[1] || currentCheckouts.some((checkout, index) =>
+  if (currentCheckouts.length !== checkouts.length || !currentCheckouts[0] || !currentCheckouts[1] || currentCheckouts.some((checkout, index) =>
     checkout?.fingerprint !== checkouts[index]?.fingerprint || checkout?.contentDigest !== checkouts[index]?.contentDigest)) return undefined
   const stillCurrent = yield* Effect.tryPromise(async (signal) =>
     (await checkouts[0]!.isCurrent(signal)) && (await checkouts[1]!.isCurrent(signal)))
     .pipe(Effect.orElseSucceed(() => false))
   if (!stillCurrent) return undefined
   const currentPhysical = yield* Effect.forEach([primary, second], physicalCheckout).pipe(Effect.option)
-  if (currentPhysical._tag === "None" || currentPhysical.value.some((observed, index) =>
+  if (currentPhysical._tag === "None" || currentPhysical.value.length !== physical.value.length || currentPhysical.value.some((observed, index) =>
     observed?.signature !== physical.value[index]?.signature)) return undefined
 
   const directory = path.relative(input.root, primary.worktree).split(path.sep).join("/")

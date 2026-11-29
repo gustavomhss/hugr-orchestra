@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { eq } from "drizzle-orm"
-import { open, mkdtemp, rm } from "node:fs/promises"
+import { open, mkdtemp, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { Effect, Layer } from "effect"
@@ -21,6 +21,7 @@ export async function admit(input: {
   readonly copyProjectID: string
   readonly copyPairID: string
   readonly head: string
+  readonly requestFile?: string
 }) {
   Omni.configure(Omni.locate())
   const databaseDirectory = await mkdtemp(path.join(tmpdir(), "activity-custody-admission-"))
@@ -30,9 +31,13 @@ export async function admit(input: {
       const processService = yield* AppProcess.Service
       const config = yield* ActivityCustodyProvision.read(input.root, processService)
       yield* ActivityCustodyProvision.install(database, config.registrations)
-      const primary = config.registrations.find((item) => item.projectID === input.projectID)
-      const second = config.registrations.find((item) => item.projectID === input.copyProjectID)
-      if (!primary || !second) throw new Error("The registered custody pair is unavailable")
+      const pair = [input.projectID, input.copyProjectID].flatMap((projectID) => {
+        const registration = config.registrations.find((item) => item.projectID === projectID)
+        return registration ? [registration] : []
+      }).toSorted((left, right) => left.registrationID.localeCompare(right.registrationID))
+      const primary = pair[0]
+      const second = pair[1]
+      if (pair.length !== 2 || !primary || !second) throw new Error("The registered custody pair is unavailable")
       const result = yield* ActivityCustodyProvision.admitCheckoutPair({
         root: input.root,
         copyPairID: input.copyPairID,
@@ -79,14 +84,18 @@ export async function admit(input: {
       const afterRefusal = currentTarget
         ? yield* ledger.capture("attest", [{ targetID: result.target.targetID, generation: currentTarget.generation }])
         : undefined
+      if (input.requestFile && proof) await writeFile(input.requestFile, JSON.stringify({
+        ...request,
+        target: { targetID: proof.target.targetID, generation: proof.target.generation },
+      }), { mode: 0o644 })
       return { primary, second, result, captured, proof, inUse, refused, afterRefusal }
     }).pipe(Effect.provide(Layer.merge(
       Database.layerFromPath(path.join(databaseDirectory, "admission.sqlite")), LayerNode.compile(AppProcess.node),
     )), Effect.scoped))
-    assert.equal(admission.result.target.owner, input.projectID)
+    assert.equal(admission.result.target.owner, admission.primary.projectID)
     assert.deepEqual(admission.result.target.members.toSorted(), [admission.primary.registrationID, admission.second.registrationID].toSorted())
     assert.equal(admission.result.copyPairID, input.copyPairID)
-    assert.equal(admission.result.directory, "worktrees/worktree")
+    assert.equal(admission.result.directory, path.relative(input.root, admission.primary.worktree).split(path.sep).join("/"))
     assert.equal(admission.result.target.label, admission.result.directory)
     assert.deepEqual(admission.result.commitSHAs, [input.head])
     assert.equal(admission.result.objectStores.length, 2)
@@ -109,9 +118,9 @@ export async function admit(input: {
 }
 
 if (import.meta.main) {
-  const [root, projectID, copyProjectID, copyPairID, head] = Bun.argv.slice(-5)
+  const [root, projectID, copyProjectID, copyPairID, head, requestFile] = Bun.argv.slice(-6)
   if (!root || !projectID || !copyProjectID || !copyPairID || !/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(head ?? ""))
     throw new Error("Activity admission fixture requires a registered pair and full commit SHA")
-  await admit({ root, projectID, copyProjectID, copyPairID, head })
+  await admit({ root, projectID, copyProjectID, copyPairID, head, ...(requestFile ? { requestFile } : {}) })
   console.log("Activity checkout pair: verified working checkouts; approval refused")
 }

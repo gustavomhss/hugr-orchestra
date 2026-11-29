@@ -9,6 +9,7 @@ import type { ActivityArm } from "@orchestra/schema/activity-arm"
 import type { ActivityApply } from "@orchestra/schema/activity-apply"
 import type { ActivityRestore } from "@orchestra/schema/activity-restore"
 import type { ActivityEmpty } from "@orchestra/schema/activity-empty"
+import type { ActivityAttestation } from "@orchestra/schema/activity-attestation"
 import { ActivityPrivateChannel } from "@orchestra/schema/activity-private-channel"
 import type { MessageBoxOptions } from "electron"
 
@@ -16,6 +17,9 @@ const desktop = process.cwd()
 const projectID = "activity-fixture"
 const copyProjectID = "activity-copy-fixture"
 const copyPairID = "activity-fixture-pair"
+const attestProjectID = "activity-attest-fixture"
+const attestCopyProjectID = "activity-attest-copy-fixture"
+const attestCopyPairID = "activity-attest-pair"
 const python = "/usr/bin/python3"
 const restoreStatePath = ActivityPrivateChannel.restoreStatePath
 
@@ -124,6 +128,10 @@ async function parent() {
     const main = join(root, "repositories", "repository")
     const copyRepository = join(root, "repositories", "repository-copy")
     const copyWorktree = join(root, "worktrees", "worktree-copy")
+    const attestRepository = join(root, "repositories", "attestation-repository")
+    const attestCopyRepository = join(root, "repositories", "attestation-repository-copy")
+    const attestWorktree = join(root, "worktrees", "attestation-worktree")
+    const attestCopyWorktree = join(root, "worktrees", "attestation-worktree-copy")
     const sibling = join(root, "outside", "sibling")
     for (const path of [root, dirname(main), dirname(worktree), dirname(sibling), join(root, "quarantine")]) {
       if (path !== root) await mkdir(path, { mode: 0o700 })
@@ -142,6 +150,16 @@ async function parent() {
     await run("git", ["clone", "-q", "--no-hardlinks", main, copyRepository])
     await chmod(copyRepository, 0o700)
     await run("git", ["-C", copyRepository, "worktree", "add", "--detach", copyWorktree])
+    await run("git", ["init", "-q", attestRepository])
+    await chmod(attestRepository, 0o700)
+    await writeFile(join(attestRepository, "landed.fixture"), "protected attestation fixture\n")
+    await run("git", ["-C", attestRepository, "add", "landed.fixture"])
+    await run("git", ["-C", attestRepository, "-c", "user.email=attestation@example.invalid", "-c", "user.name=Attestation fixture", "commit", "-qm", "landed fixture"])
+    await run("git", ["-C", attestRepository, "worktree", "add", "--detach", attestWorktree])
+    await run("git", ["clone", "-q", "--no-hardlinks", attestRepository, attestCopyRepository])
+    await chmod(attestCopyRepository, 0o700)
+    await run("git", ["-C", attestCopyRepository, "worktree", "add", "--detach", attestCopyWorktree])
+    await Promise.all([attestWorktree, attestCopyWorktree].map((worktree) => chmod(worktree, 0o700)))
     await utimes(join(worktree, "tracked.fixture"), new Date(), new Date(Date.now() + 30_000))
     await chmod(worktree, 0o700)
     await chmod(sibling, 0o700)
@@ -155,6 +173,8 @@ async function parent() {
     const registrations = [
       { projectID, repository: "repository", worktree: "worktree", copyPairID },
       { projectID: copyProjectID, repository: "repository-copy", worktree: "worktree-copy", copyPairID },
+      { projectID: attestProjectID, repository: "attestation-repository", worktree: "attestation-worktree", copyPairID: attestCopyPairID },
+      { projectID: attestCopyProjectID, repository: "attestation-repository-copy", worktree: "attestation-worktree-copy", copyPairID: attestCopyPairID },
     ]
     await writeFile(manifest, JSON.stringify(registrations))
     const headProcess = Bun.spawn(["git", "-C", worktree, "rev-parse", "--verify", "HEAD"], { stdout: "pipe", stderr: "pipe" })
@@ -170,6 +190,19 @@ async function parent() {
     ])
     assert.equal(await admission.exited, 0, `Activity checkout admission failed: ${admissionError}`)
     assert.equal(admissionOutput.trim(), "Activity checkout pair: verified working checkouts; approval refused")
+    const attestHeadProcess = Bun.spawn(["git", "-C", attestWorktree, "rev-parse", "--verify", "HEAD"], { stdout: "pipe", stderr: "pipe" })
+    const attestHead = (await new Response(attestHeadProcess.stdout).text()).trim()
+    assert.equal(await attestHeadProcess.exited, 0)
+    const attestRequestPath = join(session, "attestation-request.json")
+    const attestAdmission = Bun.spawn([process.execPath, join(desktop, "test/activity-custody-admission.hosted.ts"),
+      root, attestProjectID, attestCopyProjectID, attestCopyPairID, attestHead, attestRequestPath], {
+      stdout: "pipe", stderr: "pipe", env: { ...process.env, ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "strict" },
+    })
+    const [attestAdmissionOutput, attestAdmissionError] = await Promise.all([
+      new Response(attestAdmission.stdout).text(), new Response(attestAdmission.stderr).text(),
+    ])
+    assert.equal(await attestAdmission.exited, 0, `Live R17 checkout proof failed: ${attestAdmissionError}`)
+    assert.equal(attestAdmissionOutput.trim(), "Activity checkout pair: verified working checkouts; approval refused")
     const refuseCheckout = async (reason: string) => {
       const attempt = Bun.spawn([process.execPath, join(desktop, "test/activity-custody-admission.hosted.ts"),
         root, projectID, copyProjectID, copyPairID, head], {
@@ -320,6 +353,7 @@ os.execv(sys.argv[4], sys.argv[4:])
       desktopUID: number
       sidecarUID: number
       rendererSandbox: boolean
+      attestation: ActivityAttestation.Receipt
       arm: ActivityArm.Receipt
       apply: ActivityApply.Receipt
       restore: ActivityRestore.Receipt
@@ -391,6 +425,7 @@ os.execv(sys.argv[4], sys.argv[4:])
     const db = new SQLite.Database(join(root, "activity-custody.sqlite"), { readonly: true })
     try {
       assert.deepEqual(db.query("SELECT receipt FROM activity_arm").all().map((row) => JSON.parse(String((row as { receipt: string }).receipt))), [report.arm, report.emptyArm])
+      assert.deepEqual(db.query("SELECT receipt FROM activity_attestation_ledger").all().map((row) => JSON.parse(String((row as { receipt: string }).receipt))), [report.attestation])
       const saved = db.query("SELECT identity, outcome, source, destination FROM activity_apply WHERE target_id = ? AND generation = ?")
         .get(report.apply.targetID, report.apply.generation) as { identity: string; outcome: string; source: string; destination: string } | null
       assert.deepEqual({ ...saved }, {
@@ -416,6 +451,7 @@ os.execv(sys.argv[4], sys.argv[4:])
       nativeApplyCancel: true, ordinaryPtySwapDenied: true, nativeApplyConfirmed: true, inodePreserved: true,
       nativeRestoreCancel: true, nativeRestoreConfirmed: true, restoredInodePreserved: true, reopenedRestored: true, reopenedOut: true,
       nativeEmptyCancel: true, nativeEmptyConfirmed: true, nestedCustodyRemoved: true, reopenedEmpty: true,
+      nativeAttestationConfirmed: true, liveCheckoutAndUseVerified: true,
     }) + "\n")
   } finally {
     frame.fill(0)
@@ -433,6 +469,7 @@ async function child() {
   const { loadActivityCustody } = await import("../src/main/activity-custody")
   const { startOwnedServe } = await import("../src/main/owned-serve")
   const { registerActivityArmIpc } = await import("../src/main/activity-arm-ipc")
+  const { registerActivityAttestationIpc } = await import("../src/main/activity-attestation-ipc")
   const { setNativeTranslations } = await import("../src/main/native-translations")
   const { DESKTOP_NATIVE_ENGLISH } = await import("@orchestra/app/i18n/desktop-native")
   assert.ok(process.versions.electron)
@@ -527,6 +564,8 @@ async function child() {
     const applyClient = owned.openActivityApply()
     assert.ok(armClient && applyClient)
     registerActivityArmIpc({ ipcMain, BrowserWindow, dialog: nativeDialog, rendererDevURL: rendererURL, getOwned: () => owned })
+    assert.ok(owned.openActivityAttestation())
+    registerActivityAttestationIpc({ ipcMain, BrowserWindow, dialog: nativeDialog, rendererDevURL: rendererURL, getOwned: () => owned })
     window = new BrowserWindow({ show: true, webPreferences: { preload: process.env.ACTIVITY_ARM_PRELOAD!, sandbox: true, nodeIntegration: false, contextIsolation: true } })
     await window.loadURL(rendererURL)
     assert.equal(await window.webContents.executeJavaScript("typeof process"), "undefined")
@@ -560,6 +599,29 @@ async function child() {
         `${JSON.stringify(item.label)} — ${JSON.stringify(projectID)}\nID: ${JSON.stringify(item.targetID)}\nGeneration: ${JSON.stringify(item.generation)}`)
       return receipt
     }
+    const attestationRequest = JSON.parse(await readFile(join(session, "attestation-request.json"), "utf8")) as ActivityAttestation.LandedCommits
+    const substituted = await window.webContents.executeJavaScript(
+      `window.api.attestActivityObject(${JSON.stringify(owned.url)}, ${JSON.stringify({ ...attestationRequest, objectIdentity: "substituted-object" })})`,
+    )
+    assert.equal(substituted, undefined, "object identity substitution must fail before any native dialog")
+    assert.equal(nativeResponses.length, 0)
+    await writeFile(join(session, "next-dialog.json"), JSON.stringify({ step: ++step, mode: "confirm", attestation: true }))
+    const attestation = await window.webContents.executeJavaScript(
+      `window.api.attestActivityObject(${JSON.stringify(owned.url)}, ${JSON.stringify(attestationRequest)})`,
+    ) as ActivityAttestation.Receipt | undefined
+    assert.ok(attestation)
+    const attestationDialog = nativeResponses[step - 1]!
+    assert.equal(attestationDialog.response, 1)
+    assert.equal(attestationDialog.options.title, "Confirm activity attestation")
+    assert.deepEqual(attestationDialog.options.buttons, ["Cancel", "Confirm activity attestation"])
+    const shownRequest = JSON.parse(String(attestationDialog.options.detail).slice("Request: ".length)) as ActivityAttestation.LandedCommits
+    assert.equal(shownRequest.kind, attestationRequest.kind)
+    assert.equal(shownRequest.target.targetID, attestationRequest.target.targetID)
+    assert.equal(shownRequest.objectIdentity, attestationRequest.objectIdentity)
+    assert.equal(shownRequest.directory, attestationRequest.directory)
+    assert.deepEqual(shownRequest.commitSHAs, attestationRequest.commitSHAs)
+    assert.equal(shownRequest.phrase, attestationRequest.phrase)
+    assert.ok(shownRequest.target.generation, "the native dialog must show the live refreshed generation")
     assert.equal(await arm("cancel", target), undefined)
     assert.equal((await state()).custodyPlan?.approvals.length, 0, "cancelling Arm must leave no receipt")
     const stale = await armClient.preview({ targets: [{ targetID: target.targetID, generation: target.generation }] })
@@ -713,7 +775,7 @@ async function child() {
     assert.equal(emptyReceipt.outcome, "Verified")
     assert.deepEqual(emptyReceipt.targets, [{ targetID: emptyTarget.targetID, generation: emptyTarget.generation }])
     assert.deepEqual(await readEmpty(), { rows: [], canEmpty: false, partial: false })
-    await writeFile(join(session, "report.json"), JSON.stringify({ desktopUID, sidecarUID, rendererSandbox, arm: armReceipt,
+    await writeFile(join(session, "report.json"), JSON.stringify({ desktopUID, sidecarUID, rendererSandbox, attestation, arm: armReceipt,
       apply: applyReceipt, restore: restoreReceipt, emptyArm, emptyApply, empty: emptyReceipt }))
   } finally {
     window?.destroy()
