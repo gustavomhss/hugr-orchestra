@@ -90,6 +90,11 @@ export function ActivityTrees(props: { query: string }) {
     }
   }
 
+  createEffect(() => {
+    props.query
+    setState("queryResult", undefined)
+  })
+
   async function stopQuery() {
     const scope = stopScope()
     const request = platform.stopActivityQuery
@@ -99,7 +104,7 @@ export function ActivityTrees(props: { query: string }) {
     setState({ stopping: true, queryResult: undefined })
     try {
       const result = await request(scope, query).catch(() => undefined)
-      if (!controller.signal.aborted && stopScope() === scope && sdk() === client) {
+      if (!controller.signal.aborted && stopScope() === scope && sdk() === client && props.query.trim() === query) {
         setState("queryResult", result ?? "unavailable")
         if (result === "submitted" || result === "outcome-unknown") await refresh()
       }
