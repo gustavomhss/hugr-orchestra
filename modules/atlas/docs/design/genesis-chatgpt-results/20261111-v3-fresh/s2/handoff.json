@@ -1,6 +1,6 @@
 {
   "schema": "genesis-s2-blocked-handoff/v1",
-  "recorded_at": "2026-11-29T02:23:54.092716-03:00",
+  "recorded_at": "2026-11-29T02:33:41.172257-03:00",
   "campaign": "20261111-v1",
   "protocol_epoch": "parallel-v3-fresh",
   "results_epoch": "20261111-v3-fresh",
@@ -11,8 +11,8 @@
   "source_revision": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
   "protocol_revision": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
   "candidate_revision": "9b0188b2be5ea69638dff8a44e3e931b4d6d8b10",
-  "artifact_revision": "828abc0c739a52063fa77f51d52c3313e39cfc97",
-  "observed_branch_head": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+  "artifact_revision": "11679f433f5f39673ea29e7b06190eaacac73535",
+  "observed_branch_head": "d551501d34dc637481d6b2d08b3daa05b34cc1b5",
   "native_package_sha256": "9356cefcb4a1db413e67869a855fd082536476fb18ff7784dde39f051e9b407b",
   "package": {
     "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/native-package.json",
@@ -338,22 +338,19 @@
     {
       "id": "G-CLOSURE",
       "state": "BLOCKED",
-      "scope": "Remaining applicable local clauses for the exact published S2 candidate",
-      "missing_evidence": "Named local applicability and independent decisions for the outstanding update, source authority/preservation, recovery/engineering gates and stage-accounting clauses identified in the concordance. The corresponding final local disposition is absent. The 14 consumer PASS, U1 and ordinary binding/readback are attested in their existing scopes.",
-      "concordance": {
-        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/acceptance-concordance.json",
-        "commit": "828abc0c739a52063fa77f51d52c3313e39cfc97",
-        "sha256": "b478f9394f099f9000f071d7f047a517101eb3019f8c7f5c9cb71ba941df8b93",
-        "byte_length": 77244
+      "scope": "Three named final evidence and reviewer disposition groups",
+      "evidence": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/final-local-evidence-packet.json",
+        "commit": "11679f433f5f39673ea29e7b06190eaacac73535",
+        "sha256": "5b1fea1da8588708f47f4210a4b8164ab609cd5ab1cddf3ef23774d250bcfc93",
+        "byte_length": 15990
       },
-      "missing_groups": [
-        "update",
-        "construction",
-        "recovery_and_gates",
-        "economy",
-        "sealed_local_completion"
+      "exact_remaining_keys": [
+        "AC-04 / GO-I7",
+        "AC-08 / GO-I6 / CC-6 / SC-4 / DOD-5",
+        "G-CLOSURE / DOD-1–7"
       ],
-      "reopen_only_on": "Exact existing receipts and reviewer decisions covering uncovered clauses, as identified in the concordance."
+      "reopen_only_on": "Applicable original source-conflict/accounting evidence or exact-scope independent reviewer disposition for the named clauses. No later review was dispatched."
     }
   ],
   "independent_record_work": {
@@ -457,8 +454,8 @@
     ]
   },
   "supersedes": {
-    "handoff_revision": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
-    "previous_artifact_revision": "7c2f6ab74a13b2a38330ca5b2891b754a53e7781"
+    "handoff_revision": "d551501d34dc637481d6b2d08b3daa05b34cc1b5",
+    "previous_artifact_revision": "828abc0c739a52063fa77f51d52c3313e39cfc97"
   },
   "preservation": {
     "path": "evidence/original-preservation-final.json",
@@ -566,7 +563,7 @@
     }
   },
   "isolated_evaluation_complete": true,
-  "completion_scope": "The historical pair PASS, the fourteen independently reviewed consumer cases, S2-U1, and the exact governed binding/publication/readback are retained. The 50-criterion concordance names uncovered local clauses and limitations of the reviewer scope. The final whole-local disposition is BLOCKED.",
+  "completion_scope": "S2 through isolated governed publication is verified. All 13 raw readbacks, the settled exact S2 OAuth attempt, and 24 named compatible shared runtime controls have been reconciled. Whole-domain acceptance remains BLOCKED pending the exact remaining proof and independent pair dispositions.",
   "current_domain_reconciliation": {
     "state": "BLOCKED",
     "operational_scope": "PASS_ISOLATED_ATLAS",
@@ -590,7 +587,13 @@
       "sha256": "b478f9394f099f9000f071d7f047a517101eb3019f8c7f5c9cb71ba941df8b93",
       "byte_length": 77244
     },
-    "new_judgments": 0
+    "new_judgments": 0,
+    "final_local_evidence": {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/final-local-evidence-packet.json",
+      "commit": "11679f433f5f39673ea29e7b06190eaacac73535",
+      "sha256": "5b1fea1da8588708f47f4210a4b8164ab609cd5ab1cddf3ef23774d250bcfc93",
+      "byte_length": 15990
+    }
   },
   "ordinary_publication_followup": {
     "state": "PUBLISHED_AND_READ_BACK_IN_ISOLATED_ATLAS",
@@ -654,6 +657,20 @@
       "scoped_dual_binding_criteria": 11
     },
     "existing_operational_acceptance_preserved": true,
+    "new_provider_calls": 0,
+    "merge_performed": false
+  },
+  "final_local_evidence_packet": {
+    "state": "BLOCKED",
+    "artifact": {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/final-local-evidence-packet.json",
+      "commit": "11679f433f5f39673ea29e7b06190eaacac73535",
+      "sha256": "5b1fea1da8588708f47f4210a4b8164ab609cd5ab1cddf3ef23774d250bcfc93",
+      "byte_length": 15990
+    },
+    "review_dispatch": "NOT_DISPATCHED",
+    "runtime_controls_reused": 24,
+    "reverified_native_readbacks": 13,
     "new_provider_calls": 0,
     "merge_performed": false
   }
