@@ -88,8 +88,7 @@ async function parent() {
     const entry = hosted.outputs[0].path
     await writeFile(entry, (await readFile(entry, "utf8")).replaceAll(/import\.meta\??\.env/g, "({})"))
     const electronPath = join(dirname(electron), "dist", (await readFile(join(dirname(electron), "path.txt"), "utf8")).trim())
-    const bunPath = Bun.which("bun")
-    if (!bunPath) throw new Error("Bun executable was not found on hosted PATH")
+    const bunPath = process.execPath
     const reportPath = join(root, "sidecar-result.json")
     const fixtureReportPath = join(root, "fixture-report.json")
     const westonRuntime = join(runtime, "weston")
