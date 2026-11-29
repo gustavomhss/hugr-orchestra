@@ -79,7 +79,7 @@ describe("direct workspace frozen installs", () => {
       yield* Effect.promise(() => writeFile(path.join(fixture.path, "package.json"), coherent))
       const fingerprint = () => app.run(ChildProcess.make(process.execPath,
         ["--no-install", "packages/script/src/ci-install-lock.ts", "--fingerprint"], { cwd: fixture.path }))
-        .pipe(Effect.flatMap(AppProcess.requireSuccess), Effect.map((result) => result.stdout.trim()))
+        .pipe(Effect.flatMap(AppProcess.requireSuccess), Effect.map((result) => result.stdout.toString("utf8").trim()))
       const original = yield* fingerprint()
       expect(original).toMatch(/^[a-f0-9]{64}$/)
       const accepted = yield* run("")
