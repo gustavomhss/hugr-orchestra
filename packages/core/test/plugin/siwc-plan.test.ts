@@ -58,6 +58,27 @@ test("new plan consent exchanges with the issued registration and lists only ent
     expect(Siwc.permits(credential, "unlisted")).toBe(false)
     expect(Siwc.permits({ ...credential, expires: Date.now() - 1 }, "gpt-6.2-sol")).toBe(false)
     expect(() => Siwc.callback(attempt, callback(attempt))).toThrow("already consumed")
+    const renewed = await Siwc.refresh(credential, async (url, options) => {
+      expect(url).toBe(`${Siwc.issuer}/api/accounts/oauth/token`)
+      expect(options.body?.toString()).toBe(new URLSearchParams({
+        grant_type: "refresh_token",
+        client_id: issued,
+        refresh_token: "refresh",
+        resource: Siwc.resource,
+      }).toString())
+      return Response.json({
+        access_token: "rotated-access",
+        refresh_token: "rotated-refresh",
+        token_type: "Bearer",
+        expires_in: 3600,
+        scope: "openid offline_access resource.invoke",
+      })
+    })
+    expect(renewed.access).toBe("rotated-access")
+    expect(renewed.refresh).toBe("rotated-refresh")
+    expect(renewed.expires).toBeGreaterThan(credential.expires)
+    expect(Siwc.sameRegistration(renewed, credential)).toBe(true)
+    expect(Siwc.permits(renewed, "gpt-6.2-sol")).toBe(false)
   } finally {
     await jwks.stop(true)
   }

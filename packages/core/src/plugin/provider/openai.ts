@@ -230,6 +230,7 @@ export const OpenAIPlugin = define({
         })
         return yield* SiwcListener.authorize({ hostFile, methodID: Siwc.methodID, registration })
       }),
+      refresh: (value) => Effect.tryPromise(() => Siwc.refresh(value)),
     } satisfies IntegrationOAuthMethodRegistration
     yield* ctx.integration.transform((draft) => {
       draft.method.update(chatGPTPlan)

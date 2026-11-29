@@ -18,9 +18,12 @@ import {
 import { Integration } from "@orchestra/schema/integration"
 import { Siwc } from "./auth/siwc"
 import { Credential } from "./credential"
+import { KeyedMutex } from "./effect/keyed-mutex"
 import { State } from "./state"
 import { EventV2 } from "./event"
 import { IntegrationConnection } from "./integration/connection"
+
+const credentialRefresh = KeyedMutex.makeUnsafe<Credential.ID>()
 
 export const ID = Integration.ID
 export type ID = Integration.ID
@@ -421,20 +424,30 @@ export const locationLayer = Layer.effect(
           const credential = yield* credentials.get(connection.id)
           if (!credential) return undefined
           if (credential.value.type === "key") return credential.value
-          const implementation = state
+          const methodID = credential.value.methodID
+          const refresh = state
             .get()
             .integrations.get(credential.integrationID)
-            ?.implementations.get(credential.value.methodID)
-          if (!implementation?.refresh) return credential.value
+            ?.implementations.get(methodID)?.refresh
+          if (!refresh) return credential.value
           const now = yield* Clock.currentTimeMillis
           if (credential.value.expires > now + Duration.toMillis(Duration.minutes(5))) return credential.value
-          const source = yield* credentials.inheritedFrom(credential.id)
-          if (source) {
-            return yield* new Credential.InheritedError({ credentialID: credential.id, source, reason: "refresh" })
-          }
-          const value = yield* authorize(implementation.refresh(credential.value))
-          yield* credentials.update(credential.id, { value })
-          return value
+          return yield* credentialRefresh.withLock(credential.id)(Effect.gen(function* () {
+            const latest = yield* credentials.get(credential.id)
+            if (latest?.value.type !== "oauth" || latest.value.methodID !== methodID)
+              return latest?.value
+            if (latest.value.expires > (yield* Clock.currentTimeMillis) + Duration.toMillis(Duration.minutes(5)))
+              return latest.value
+            const source = yield* credentials.inheritedFrom(credential.id)
+            if (source)
+              return yield* new Credential.InheritedError({ credentialID: credential.id, source, reason: "refresh" })
+            // A successful rotating refresh and its durable write are one operation even if the caller cancels.
+            return yield* Effect.uninterruptible(Effect.gen(function* () {
+              const value = yield* authorize(refresh(latest.value))
+              yield* credentials.update(credential.id, { value })
+              return value
+            }))
+          }))
         }),
         key: Effect.fn("Integration.connection.key")(function* (input) {
           yield* credentials.create({

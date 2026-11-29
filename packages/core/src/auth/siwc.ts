@@ -28,14 +28,14 @@ const ValidatedIdentity = Schema.Struct({
   authTime: Schema.optional(Schema.Finite),
   authorizedParty: Schema.optional(Schema.NonEmptyString),
 })
-const Tokens = Schema.Struct({
+const RenewableTokens = Schema.Struct({
   access_token: Schema.NonEmptyString,
   refresh_token: Schema.NonEmptyString,
-  id_token: Schema.NonEmptyString,
   token_type: Schema.Literal("Bearer"),
   expires_in: Schema.Int.check(Schema.isGreaterThan(0)),
   scope: Schema.String,
 })
+const Tokens = Schema.Struct({ ...RenewableTokens.fields, id_token: Schema.NonEmptyString })
 const Models = Schema.Struct({
   models: Schema.Array(Schema.Struct({ slug: Schema.NonEmptyString, visibility: Schema.String })),
 })
@@ -220,6 +220,38 @@ export function registration(metadata: unknown): Registration {
   if (Option.isNone(value)) throw new Error("Missing validated ChatGPT registration; sign in again")
   issuedClientID(value.value.clientId)
   return value.value
+}
+
+export async function refresh(
+  value: Credential.OAuth,
+  transport: (url: string, init: RequestInit) => Promise<Response> = fetch,
+) {
+  if (value.methodID !== methodID) throw new Error("ChatGPT plan refresh requires its own registration")
+  const saved = registration(value.metadata)
+  const response = await transport(`${issuer}/api/accounts/oauth/token`, {
+    method: "POST",
+    redirect: "error",
+    signal: AbortSignal.timeout(30000),
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      grant_type: "refresh_token",
+      client_id: saved.clientId,
+      refresh_token: value.refresh,
+      resource,
+    }),
+  })
+  if (!response.ok) throw new Error(`ChatGPT plan refresh failed: ${response.status}`)
+  const tokens = Schema.decodeUnknownOption(Schema.fromJsonString(RenewableTokens))(await response.text())
+  if (Option.isNone(tokens)) throw new Error("Invalid ChatGPT refresh response")
+  const granted = tokens.value.scope.split(/\s+/).filter(Boolean)
+  // Retain the signed identity from authorization. Refresh rotates the resource credentials for that registration.
+  return Credential.OAuth.make({
+    ...value,
+    access: tokens.value.access_token,
+    refresh: tokens.value.refresh_token,
+    expires: Date.now() + tokens.value.expires_in * 1000,
+    metadata: { ...value.metadata, scopes: granted },
+  })
 }
 
 export function allowedModels(value: Credential.OAuth) {
