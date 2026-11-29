@@ -123,9 +123,15 @@ export const make = Effect.fnUntraced(function* (input: {
     const reason = unsupported(command)
     if (reason === undefined && command._tag === "StandardCommand") {
       const cwd = yield* input.cwd(command.options)
-      const cohort = isolate ? stopCohort : undefined
+      const currentIsolate = activityIsolationRequested(command)
+      if (isolate && !currentIsolate) return yield* PlatformError.badArgument({
+        module: "ChildProcess",
+        method: "spawn",
+        description: "Activity isolation changed during spawn admission",
+      })
+      const cohort = currentIsolate ? stopCohort : undefined
       const enrollment = cohort?.beginSpawn()
-      return yield* start(omni, command, cwd, isolate, enrollment, cohort).pipe(
+      return yield* start(omni, command, cwd, currentIsolate, enrollment, cohort).pipe(
         Effect.ensuring(Effect.sync(() => enrollment?.abort())),
       )
     }
