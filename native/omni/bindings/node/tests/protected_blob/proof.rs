@@ -56,7 +56,7 @@ pub fn run() {
     });
     let winner = results.iter().find(|(_, _, result)| matches!(result, Ok(Publication::Stored))).unwrap();
     assert!(results.iter().any(|(_, _, result)| result.is_err()));
-    assert_eq!(blob::publish(&root, "registered", &identity, winner.0, winner.1).unwrap(), Publication::Existing);
+    assert_eq!(blob::publish(&root, "registered", &identity, &winner.0, &winner.1).unwrap(), Publication::Existing);
     assert!(blob::publish(&root, "registered", &identity, &"e".repeat(64), b"at-cap").is_err());
     assert!(blob::read(&root, "registered", &identity, digest, 4).is_err());
     assert!(blob::read(&root, "registered", "0:0", digest, 5).is_err());
