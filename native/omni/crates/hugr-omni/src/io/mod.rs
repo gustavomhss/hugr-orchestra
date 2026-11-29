@@ -56,12 +56,17 @@ pub(crate) struct Pumps {
 impl Pumps {
     /// Starts draining `source` at once on `rt` (the library's own runtime). `text` selects `Data::Text`
     /// (UTF-8 decoded across chunks, restarting at every gap) or `Data::Bytes`.
-    pub(crate) fn start(rt: &tokio::runtime::Handle, source: Source, text: bool) -> Result<Pumps, Error> {
+    pub(crate) fn start(
+        rt: &tokio::runtime::Handle,
+        source: Source,
+        text: bool,
+        collection_limit: Option<usize>,
+    ) -> Result<Pumps, Error> {
         let (streams, first, second, pty) = match source {
             Source::Pipes { stdout, stderr } => ([Stream::Stdout, Stream::Stderr], stdout, stderr, false),
             Source::Pty { output } => ([Stream::Pty, Stream::Stderr], output, None, true),
         };
-        let shared = Arc::new(Shared::new(text, streams, [true, second.is_some()]));
+        let shared = Arc::new(Shared::new(text, streams, [true, second.is_some()], collection_limit));
         let pumps = Pumps { shared, rt: rt.clone() };
         queue::read(&pumps.shared, 0, first, pty)?;
         if let Some(stderr) = second {
@@ -116,9 +121,8 @@ impl Pumps {
         }
     }
 
-    /// For `run()`: claims the consumer when called (not at the first poll, so `start` then `collect` leaves
-    /// no window in which output beyond the unattached budget is dropped), then the future keeps every byte,
-    /// up to `max` per stream. It resolves once the output ended, or as soon as a stream went over `max` (then
+    /// For `run()`: claims the consumer when called (not at the first poll). `start` reserves the same
+    /// capacity before starting the readers. The future keeps every byte, up to `max` per stream. It resolves once the output ended, or as soon as a stream went over `max` (then
     /// `over_limit` names it and each stream holds its first `max` bytes; the caller stops the tree), or at a
     /// read failure or a drop (then `failed` holds the error and each stream what was kept before it).
     /// `within` bounds the wait after `end()`. `Err` only when the consumer was already claimed.

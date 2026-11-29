@@ -73,7 +73,7 @@ fn long_lines_come_in_pieces() {
 /// `\n` arrive in separate reads is one piece. Fed item by item, so the read boundary is exact.
 #[test]
 fn a_1_mib_line_split_before_its_newline_is_one_piece() {
-    let shared = Arc::new(Shared::new(true, [Stream::Stdout, Stream::Stderr], [true, false]));
+    let shared = Arc::new(Shared::new(true, [Stream::Stdout, Stream::Stderr], [true, false], None));
     shared.claim(Claim::Attached).unwrap();
     let mut lines = Lines::new(Arc::clone(&shared));
     shared.accept(0, &vec![b'a'; MIB]);
