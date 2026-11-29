@@ -460,11 +460,11 @@ export const Commands = Spec.make(typeof ORCHESTRA_CLI_NAME === "string" ? ORCHE
     }),
     session,
     Spec.make("genesis", {
-      description: "Prepare, publish, index or read an isolated Genesis corpus",
+      description: "Publish and read isolated Genesis corpora or select a five-slice generation",
       params: {
-        operation: Argument.string("operation").pipe(Argument.withDescription("prepare, publish, index or read")),
-        repo: Argument.string("isolated repository"),
-        input: Argument.string("package-relative, candidate or query path"),
+        operation: Argument.string("operation").pipe(Argument.withDescription("prepare, publish, index, read, or generation-{status,stage,activate,read,rollback}")),
+        repo: Argument.string("isolated repository or generation carrier"),
+        input: Argument.string("package, candidate, query or generation request path"),
         outputOrApproval: Argument.string("output or approval path").pipe(Argument.optional),
       },
     }),
