@@ -37,8 +37,8 @@ export function decode(input: Uint8Array) {
   const offset = prefix.length + 4
   if (activityLength > ActivityStopBootstrap.maxBytes || socketLength > 107 ||
     input.length !== offset + activityLength + 32 + socketLength) throw new Error("Invalid artifact bootstrap")
-  const activity = input.slice(offset, offset + activityLength)
-  const key = input.slice(offset + activityLength, offset + activityLength + 32)
+  const activity = Uint8Array.from(input.subarray(offset, offset + activityLength))
+  const key = Uint8Array.from(input.subarray(offset + activityLength, offset + activityLength + 32))
   const socket = (() => {
     try { return decoder.decode(input.subarray(offset + activityLength + 32)) }
     catch {
