@@ -1,9 +1,11 @@
 export * as DocumentWork from "./work"
 
 import { Worker } from "node:worker_threads"
-import { existsSync } from "node:fs"
+import { dirname, join } from "node:path"
 import { Capability } from "@orchestra/schema/capability"
 import { Effect, Option, Schema, Semaphore } from "effect"
+
+declare const ORCHESTRA_DOCUMENT_WORKER_BUNDLED: boolean | undefined
 
 export const limits = Object.freeze({ bytes: 8 * 1024 * 1024, pages: 100, cells: 10000, sheets: 20,
   input: 64 * 1024, metadata: 48 * 1024, text: 16000, pixels: 1000000, inflated: 32 * 1024 * 1024, millis: 15000, heapMB: 128 })
@@ -36,8 +38,9 @@ export function run(kind: "pdf" | "sheet", input: unknown, data: readonly Uint8A
   if (new TextEncoder().encode(JSON.stringify(input)).byteLength > limits.input) return Effect.fail(failure("quota_exceeded"))
   const work = Effect.acquireUseRelease(
     Effect.try({ try: () => {
-      const target = new URL("./worker.ts", import.meta.url)
-      console.error("document-worker-target", target.protocol === "file:" && target.pathname.startsWith("/$bunfs/") ? "bunfs" : "other", existsSync(target) ? "present" : "missing")
+      const bundled = typeof ORCHESTRA_DOCUMENT_WORKER_BUNDLED !== "undefined" && ORCHESTRA_DOCUMENT_WORKER_BUNDLED
+      const target = bundled ? join(dirname(Bun.main), "worker.js") : new URL("./worker.ts", import.meta.url)
+      console.error(bundled ? "document-worker-target-bundled" : "document-worker-target-source")
       const worker = new Worker(target, {
         workerData: { kind, input, data }, resourceLimits: { maxOldGenerationSizeMb: limits.heapMB, maxYoungGenerationSizeMb: 16 },
       })
