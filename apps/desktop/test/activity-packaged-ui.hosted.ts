@@ -209,7 +209,8 @@ export async function exercisePackagedMonitor(input: {
 
 function packagedRenderer(value: string) {
   const url = URL.parse(value)
-  return url?.protocol === "oc:" && url.hostname === "renderer" && url.pathname === "/index.html" && !url.search
+  return url?.protocol === "oc:" && url.hostname === "renderer" && url.pathname === "/index.html" &&
+    (url.search === "" || url.search === "?splash")
 }
 
 function loopback(hostname: string) {
