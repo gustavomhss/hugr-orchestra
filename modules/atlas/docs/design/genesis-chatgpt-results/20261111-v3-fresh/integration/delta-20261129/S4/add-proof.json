@@ -1,0 +1,53 @@
+{
+  "schema": "genesis-membership-staged-native/v1",
+  "action": "add",
+  "candidate": "b1af58caf0479a97b8bd656c2ed35026e62190e33ecd900f0c9361c6539e9f3c",
+  "exact_old_manifest": "1e3bfc98a0b0bb0ea03b8482d4285396491a85329b28f6e1f3970912325cb2c3",
+  "membership": {
+    "kind": "present",
+    "version": "9539e9640ed62efd7ab6e2e1b865c499c6956459e02ecd17976b9d98878ce86b"
+  },
+  "source_observation": {
+    "kind": "present",
+    "version": "63e056c88b34549407702447bfc3c285d761f7c3821b8d3676a4b9d3c52a7365"
+  },
+  "exact_old_plan": {
+    "changed": [],
+    "affected": []
+  },
+  "native_effective_input_vector_matches": true,
+  "selected_entry": {
+    "key": "S4:L1:continuity-rag",
+    "inputs": "6473e7347af089a306f1a7a589ac18e96a305664d254e54eafd30bb802ad86bf",
+    "result": "e1f4cafd1b57ce658b3c1c237671831b5146b6e4fb30ae34813eabf10f62f0b0"
+  },
+  "unchanged_entry_binding_count": 14,
+  "parity_result": "e1f4cafd1b57ce658b3c1c237671831b5146b6e4fb30ae34813eabf10f62f0b0",
+  "expected_affected_after_binding": [
+    "S4:L1:continuity-rag",
+    "S4:L2:continuity-rag-operations",
+    "S4:L3:system-flows",
+    "S4:L4:entry",
+    "S4:L4:maintenance",
+    "S4:L4:operational",
+    "S4:L4:ownership"
+  ],
+  "expected_executed_after_binding": [
+    "S4:L1:continuity-rag"
+  ],
+  "held_invalid_prior_review_control": {
+    "kind": "hold",
+    "reason": "ownership-review",
+    "evidence": [
+      "S4:L1:continuity-rag",
+      "c7dd0fd3b1ad23ccb1dbf22bcb20085af9e1ff7d6e06c537269c1b681af78910"
+    ]
+  },
+  "source_head": "83c27003dd24c8416ebe26bdf16cef45b62d1d5f",
+  "stages": {
+    "status": "STAGED_AWAITING_EXACT_AUTHENTIC_PAIR",
+    "publication": false,
+    "production_generation_switch": false,
+    "model_calls": 0
+  }
+}

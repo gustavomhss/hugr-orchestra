@@ -1,0 +1,448 @@
+{
+  "schema": "genesis-root-current-review-ledger/v1",
+  "generation": "ed6fc33024ea2b529aacb0eb3085c99cc753cb206d720a65ea24ef13dd052df8",
+  "provider": "OpenAI subscription OAuth",
+  "model": "gpt-6.1-terra",
+  "historical_replays": 0,
+  "historical_s5_original_reserves_preserved": 3,
+  "historical_s5_original_settled": 0,
+  "new_physical_attempts": 10,
+  "new_attempts_terminally_settled": 10,
+  "retries": 0,
+  "legacy_unknown_usage": "UNKNOWN",
+  "dollars": "No provider currency statement for subscription inference. Terminal token measurements only.",
+  "shared_envelope_scope": "Both final judgments share an admission envelope. Distinct direct-use waves have scoped reservations; no contemporaneous overall cross-wave umbrella established.",
+  "review_pair": {
+    "J1": {
+      "receipt": {
+        "raw_attempt": {
+          "envelopeId": "genesis-root-final-review-root-global-final",
+          "logicalRequestId": "ROOT-GLOBAL-REVIEW-root-global-judgment-20261129-J1",
+          "ordinal": 1
+        },
+        "envelope": {
+          "envelopeId": "genesis-root-final-review-root-global-final",
+          "authorityId": "owner-root-final-independent-review-subscription-oauth",
+          "scope": "Two independent and stateless evaluations of the frozen Genesis ROOT generation. Historical UNKNOWN and held reservations preserved. No retry.",
+          "provider": "openai",
+          "model": "gpt-6.1-terra",
+          "route": "http",
+          "stages": [
+            "eval"
+          ],
+          "limits": {
+            "attempts": 2,
+            "inFlight": 2
+          },
+          "retryPolicy": {
+            "maxRetries": 0,
+            "statuses": []
+          }
+        },
+        "wire": {
+          "sent": 1,
+          "bodyDigest": "95ef4b20094aaa812ddd735cbe5960ea152ecf2516b2df1880ac58cb67f51558",
+          "preForward": {
+            "state": "reserved",
+            "body_digest": "95ef4b20094aaa812ddd735cbe5960ea152ecf2516b2df1880ac58cb67f51558",
+            "forward_intent": 1,
+            "forward_observed": 0
+          },
+          "status": 200,
+          "terminal": "response.completed",
+          "providerModel": "gpt-6.1-terra"
+        },
+        "wire_request_identity_sha256": null,
+        "provider_response_identity_sha256": "97c63e48e8dc4594e7de82660c652f2943c89935f7875caa7a71cf043be1cdbd",
+        "ledger": {
+          "state": "settled",
+          "route": "http",
+          "protocol": "responses",
+          "body_digest": "95ef4b20094aaa812ddd735cbe5960ea152ecf2516b2df1880ac58cb67f51558",
+          "evidence_digest": "47004621cfb6f2b7d2e0df5da345f4db40b556f1fb02d76da2d47df99254e55b",
+          "terminal": true,
+          "forward_observed": true,
+          "usage": {
+            "inputTokens": 106169,
+            "outputTokens": 2799,
+            "cachedInputTokens": 0,
+            "reasoningTokens": 34
+          }
+        },
+        "packet_sha256": "185e13d1059b6b1486f60c931d2e7c6cc432c74559a64c356ab8e20a26b06e78",
+        "oracle_sha256": "efdc12f25e62cb1e2be81a68994808d3c75bcddeda1cca46236d3977ef0b3068",
+        "submitted_prompt_sha256": "1a5d360d5089e68db90c3b9e8aab4a965f0898371039cf7a2b2b55e134240fa6",
+        "output_sha256": "d75b0a6796184c38f797e16d0c68e48a903f7ab51723c90a2d32232f9187bd73"
+      },
+      "original_receipt_sha256": "ebf119ef5e8d5ff7611e9fb2b63dfa5a915122ceaf6f10090901461724cfc7ed",
+      "verdict": "FIX_FIRST",
+      "decision_ref": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/review-20261129/j1.json",
+        "sha256": "d75b0a6796184c38f797e16d0c68e48a903f7ab51723c90a2d32232f9187bd73",
+        "byte_length": 12796
+      },
+      "criteria": 50
+    },
+    "J2": {
+      "receipt": {
+        "raw_attempt": {
+          "envelopeId": "genesis-root-final-review-root-global-final",
+          "logicalRequestId": "ROOT-GLOBAL-REVIEW-root-global-judgment-20261129-J2",
+          "ordinal": 1
+        },
+        "envelope": {
+          "envelopeId": "genesis-root-final-review-root-global-final",
+          "authorityId": "owner-root-final-independent-review-subscription-oauth",
+          "scope": "Two independent and stateless evaluations of the frozen Genesis ROOT generation. Historical UNKNOWN and held reservations preserved. No retry.",
+          "provider": "openai",
+          "model": "gpt-6.1-terra",
+          "route": "http",
+          "stages": [
+            "eval"
+          ],
+          "limits": {
+            "attempts": 2,
+            "inFlight": 2
+          },
+          "retryPolicy": {
+            "maxRetries": 0,
+            "statuses": []
+          }
+        },
+        "wire": {
+          "sent": 1,
+          "bodyDigest": "bb3f140b5a5ee18c847873216fce222e3b80266e69bf71c3b6ede81c83f92d83",
+          "preForward": {
+            "state": "reserved",
+            "body_digest": "bb3f140b5a5ee18c847873216fce222e3b80266e69bf71c3b6ede81c83f92d83",
+            "forward_intent": 1,
+            "forward_observed": 0
+          },
+          "status": 200,
+          "terminal": "response.completed",
+          "providerModel": "gpt-6.1-terra"
+        },
+        "wire_request_identity_sha256": null,
+        "provider_response_identity_sha256": "3160eb25451494c51f373e086d2a2716fb6afd384323ea9de749a27c2be22a5e",
+        "ledger": {
+          "state": "settled",
+          "route": "http",
+          "protocol": "responses",
+          "body_digest": "bb3f140b5a5ee18c847873216fce222e3b80266e69bf71c3b6ede81c83f92d83",
+          "evidence_digest": "927d16d3ce532f3afcd9970b2892bada6848756c0c2596c24e2864c218bceee8",
+          "terminal": true,
+          "forward_observed": true,
+          "usage": {
+            "inputTokens": 106167,
+            "outputTokens": 2666,
+            "cachedInputTokens": 0,
+            "reasoningTokens": 0
+          }
+        },
+        "packet_sha256": "185e13d1059b6b1486f60c931d2e7c6cc432c74559a64c356ab8e20a26b06e78",
+        "oracle_sha256": "efdc12f25e62cb1e2be81a68994808d3c75bcddeda1cca46236d3977ef0b3068",
+        "submitted_prompt_sha256": "2a05b43522abcd2a2b9be5efbd0edacc7ac00fc4e24f1fa21bee5594369e0387",
+        "output_sha256": "b1724b391bb1a8c285729b5377957a447f2ff7165d1eac892958c9dc31efc1a2"
+      },
+      "original_receipt_sha256": "d8d7acdcc8d9613960332c0f554652cab3b08e15c06e6b251fd2594685c02a2b",
+      "verdict": "FIX_FIRST",
+      "decision_ref": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/review-20261129/j2.json",
+        "sha256": "b1724b391bb1a8c285729b5377957a447f2ff7165d1eac892958c9dc31efc1a2",
+        "byte_length": 12086
+      },
+      "criteria": 50
+    }
+  },
+  "direct_use_waves": [
+    {
+      "job": "consumer-answer-s1-1",
+      "case_count": 23,
+      "returned_cases": 23,
+      "response": {
+        "sha256": "19da3bc6413c9f55acd7e0c9679c667fc5277bfa975cdc685c2071f73f790644",
+        "size": 5503
+      },
+      "request": {
+        "sha256": "06b29054dae729781ec836489ac137aada40f30fedc9a257d13a65587c4536df",
+        "size": 20385
+      },
+      "wire": {
+        "sha256": "dff9ae239a01bafe97057670044338794a312ea34df578d4afabb0ab2290a138",
+        "size": 8092
+      },
+      "packet": {
+        "sha256": "4a7c0613f3fd778e50b7f4cddb8b444c136cb3da68805a9c1273ff873a18fe76",
+        "size": 19753
+      },
+      "oracle": {
+        "sha256": "ec1f8c64134fcb758a01dc7ed40bb9e2eccadd5afac8c8acab9257a754331e4e",
+        "size": 15048
+      },
+      "settled": true,
+      "physical": 1,
+      "retry": 0,
+      "usage": {
+        "inputTokens": 4832,
+        "outputTokens": 1838,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 0
+      }
+    },
+    {
+      "job": "consumer-answer-s1-2",
+      "case_count": 22,
+      "returned_cases": 23,
+      "response": {
+        "sha256": "25ddabedfeadfdd1b3c33c576fedf1b7718606ade3fe6a532e819fe8eaeab2c2",
+        "size": 6841
+      },
+      "request": {
+        "sha256": "b28bcedd02c67d727e454227518a8d3b1a8c8d1925e514fee06dcf8b9b021472",
+        "size": 24603
+      },
+      "wire": {
+        "sha256": "1ce6a1671ff18c6617e3faad518fe5cf57170766c03ca01eef27c39bbdc35325",
+        "size": 9430
+      },
+      "packet": {
+        "sha256": "2dce5a6ebdd88c7364759f4056693b3e6290feb7518cfc3b77afcfce30488c12",
+        "size": 23971
+      },
+      "oracle": {
+        "sha256": "0a16b781dff9c0d1d760f85df389574c88f4106d09cb2cee09248fb9e05d199c",
+        "size": 16743
+      },
+      "settled": true,
+      "physical": 1,
+      "retry": 0,
+      "usage": {
+        "inputTokens": 5977,
+        "outputTokens": 2073,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 0
+      }
+    },
+    {
+      "job": "consumer-answer-s5-1",
+      "case_count": 23,
+      "returned_cases": 23,
+      "response": {
+        "sha256": "e268b5f5d9cd2a62c2d3bda42f0be571613bb9d201c6386f75e438ce499fa676",
+        "size": 4905
+      },
+      "request": {
+        "sha256": "2c1f144a4f4a2f571721e75bb43cc2d20c291b91af67efbf43a092fa3e20d17a",
+        "size": 16866
+      },
+      "wire": {
+        "sha256": "c65f91b5d6d143e807cbfafa048a487caac8e35326c2abf62d0050418a51b1c6",
+        "size": 7494
+      },
+      "packet": {
+        "sha256": "c7e181a52bc20bcab3919398c354fb476ef82674d79f7b044122e3bbbe43cc1d",
+        "size": 16234
+      },
+      "oracle": {
+        "sha256": "f850809f1a703323c0d4b13ed95a356a3481d999f9fababebfc0bd98cb34379a",
+        "size": 14179
+      },
+      "settled": true,
+      "physical": 1,
+      "retry": 0,
+      "usage": {
+        "inputTokens": 4452,
+        "outputTokens": 1728,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 0
+      }
+    },
+    {
+      "job": "consumer-answer-s5-2",
+      "case_count": 23,
+      "returned_cases": 23,
+      "response": {
+        "sha256": "7a5ac6125e64254ff85752120dafed3b7a62cc6a239f93ce5e07756818b2f86e",
+        "size": 5622
+      },
+      "request": {
+        "sha256": "c5d5afc9f8d6a8cc96b87741ec5b78b4f0c9a86a4d624e5567b53c7c1edc8b23",
+        "size": 14996
+      },
+      "wire": {
+        "sha256": "0f3e51c40b6902ca87025aab1568983830a5baf7995b5c23a11644659ebfe89e",
+        "size": 8211
+      },
+      "packet": {
+        "sha256": "8011e633311db1f7dc6d822f15944beea70882d0abc9b574442cbc69ebdb2e41",
+        "size": 14364
+      },
+      "oracle": {
+        "sha256": "fe20b152812fac6ad2858689f78b030f2f3fced535499416b95e9f42e6da03a5",
+        "size": 14776
+      },
+      "settled": true,
+      "physical": 1,
+      "retry": 0,
+      "usage": {
+        "inputTokens": 3914,
+        "outputTokens": 1875,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 0
+      }
+    },
+    {
+      "job": "consumer-answer-s5-3",
+      "case_count": 23,
+      "returned_cases": 23,
+      "response": {
+        "sha256": "8c66aa1cb03035b0807caae031eb3d29375321caee5abfc11669b8ff6e9028af",
+        "size": 5089
+      },
+      "request": {
+        "sha256": "95b25bf35a569996c5400fb2d3c7f42f010d9714b046cd220560fd6ca895a558",
+        "size": 10351
+      },
+      "wire": {
+        "sha256": "dc0dd15844de0225f5591d9244e3c513f4b8e81aca8ae9e2767311aae3a21248",
+        "size": 7698
+      },
+      "packet": {
+        "sha256": "949395d4c85c8815e991fd29be98f05f6e9f66fed0252a9c67ccfaf66f211e09",
+        "size": 9719
+      },
+      "oracle": {
+        "sha256": "bddcdd599130153005e1fff57b8d42329068803af8ba12b8b22b929ccf6fc25a",
+        "size": 14580
+      },
+      "settled": true,
+      "physical": 1,
+      "retry": 0,
+      "usage": {
+        "inputTokens": 3021,
+        "outputTokens": 1812,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 0
+      }
+    },
+    {
+      "job": "consumer-answer-root-extra",
+      "case_count": 3,
+      "returned_cases": 3,
+      "response": {
+        "sha256": "473f85cd9877c9b2665e07bd3e91403338a8b31ccb04bc22a7b0139281e148d9",
+        "size": 867
+      },
+      "request": {
+        "sha256": "306f29b82d362fa8a191215bbc81b9b15441150f3f24ae35fa9338cad6281e51",
+        "size": 3095
+      },
+      "wire": {
+        "sha256": "8359cf927629971ba890253f7db1690a099bbd2abe0ec6ec3c5758a9ad022890",
+        "size": 3222
+      },
+      "packet": {
+        "sha256": "bf70fcf6375936870c9ad652a972a9381f0082dc424c68d50524b0a37f4e4e02",
+        "size": 2463
+      },
+      "oracle": {
+        "sha256": "eedee5e7b61f63841fa1de0dc351226eb703c6d518411613a8af2a2e1f9c1f45",
+        "size": 1978
+      },
+      "settled": true,
+      "physical": 1,
+      "retry": 0,
+      "usage": {
+        "inputTokens": 773,
+        "outputTokens": 265,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 0
+      }
+    },
+    {
+      "job": "consumer-answer-s1-2-20-binding",
+      "case_count": 1,
+      "returned_cases": 1,
+      "response": {
+        "sha256": "0c54f441deb1feb319e28463134fcfff2dd9059902259f55498778ddb771b60a",
+        "size": 328
+      },
+      "request": {
+        "sha256": "c1a4e3fee232d4dc560a9cf34956c47a2cff3a1b495199dfa4bd5c7cd456791c",
+        "size": 1724
+      },
+      "wire": {
+        "sha256": "74041bcc31e2dbb169118b8f8056869eb1d31243d7f6718ddc11b7a28a777840",
+        "size": 2684
+      },
+      "packet": {
+        "sha256": "5852c16249aff039fb7698278ea6089e8f70ca9708725841dda2ec3d98c8c73a",
+        "size": 1092
+      },
+      "oracle": {
+        "sha256": "c81c29dc6440ccde3cfa77a88af8cf6494629a143a5323a6d8aa07d14d9c99a9",
+        "size": 791
+      },
+      "settled": true,
+      "physical": 1,
+      "retry": 0,
+      "usage": {
+        "inputTokens": 415,
+        "outputTokens": 110,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 0
+      }
+    }
+  ],
+  "targeted_correction": {
+    "consumer_packet_sha256": "f9981fa3a87f48dbd8552a0822d64ea6d3fd9d588ff44fb4033b304362b685c8",
+    "private_oracle_sha256": "b292444bccbb51a546623e6894a83bc7f32b1a37ea11724c86b9e040f05a9b5b",
+    "raw_response_sha256": "76c61b4d8b8512f348109b115ba0a276ede35b2e4b81893c3f8263735bd55945",
+    "submitted_prompt_sha256": "120244ce0312f4d0c449aa53e22f0e121efb72aa205e05363050dbd533e8cf33",
+    "attempt": {
+      "envelopeId": "genesis-root-direct-coverage-ac03-six-required-corrections",
+      "logicalRequestId": "ROOT-AC03-COVERAGE-consumer-answer-six-reviewed-corrections-Consumer",
+      "ordinal": 1
+    },
+    "envelope": {
+      "envelopeId": "genesis-root-direct-coverage-ac03-six-required-corrections",
+      "authorityId": "owner-root-direct-coverage-subscription-oauth",
+      "scope": "Bounded Genesis ROOT direct-use consumers under current accounting. Historical UNKNOWN and held reservations preserved. No retry.",
+      "provider": "openai",
+      "model": "gpt-6.1-terra",
+      "route": "http",
+      "stages": [
+        "eval"
+      ],
+      "limits": {
+        "attempts": 1,
+        "inFlight": 2
+      },
+      "retryPolicy": {
+        "maxRetries": 0,
+        "statuses": []
+      }
+    },
+    "pre_forward": {
+      "state": "reserved",
+      "body_digest": "dc1cdf5926135c6696c1a0835e8b5d0f2cae26d253ffe9ab3a79fcbe8e5e3df2",
+      "forward_intent": 1,
+      "forward_observed": 0
+    },
+    "physical_sends": 1,
+    "retry": 0,
+    "settled": true
+  },
+  "targeted_correction_usage": {
+    "inputTokens": 1863,
+    "outputTokens": 704,
+    "cachedInputTokens": 0,
+    "reasoningTokens": 0
+  },
+  "total_usage": {
+    "inputTokens": 237583,
+    "outputTokens": 15870,
+    "reasoningTokens": 34,
+    "cachedInputTokens": 0
+  }
+}

@@ -1,0 +1,1522 @@
+{
+  "schema": "genesis-membership-binding-vectors/v1",
+  "oracle_sha256": "28fa5ccd4e07636ef973ef4eb34aaf1d142d898a60c30e0809a8f51c6437f60d",
+  "entry_digest_algorithm": "SHA-256 of a UTF-8 JSON array in prepared candidate order with lexicographically sorted object keys, no whitespace, and no final newline",
+  "candidates": [
+    {
+      "id": "S2-base",
+      "candidate_id": "b04c339213375eca7dc898045bbd7a038b2678a610ddb176ecb9a0bff36d619c",
+      "contract": "9f3829c9ebdd70aa303b9eb1f167bda77adf2f3b1988e98a973205d712ddfce2",
+      "criteria_count": 11,
+      "criteria_sha256": "252e7bd8e7e8059f6471f5c2d478ed19532003e092bef5b911306aa763649c73",
+      "entry_count": 13,
+      "entry_vector_sha256": "d4774b613f8c2ddda52693e048927f6beb4278429aed7978e3c303b728f37985",
+      "criteria": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-05",
+        "AC-06",
+        "AC-07",
+        "AC-08",
+        "AC-09",
+        "AC-10",
+        "runtime-import-binding"
+      ],
+      "entries": [
+        {
+          "key": "s2.l1.desktop-web",
+          "result": "75c3347283b89766e28058b6618ea5cec5588e0a9d1b011e2b2b3b8bade9ab58",
+          "inputs": "cc244398ac5cd6d52f1a17272a565d8fb9ecf2c0acbc1d41a70c9327951d57da"
+        },
+        {
+          "key": "s2.l1.app-session",
+          "result": "bd941c743b39c01f52b2d089cff1feb71ee8780bc1235ca09920c3227bc62384",
+          "inputs": "bce5a97080751c1552a3e8ca22a59286531d867c101dabbcd4bef15b9a1063a7"
+        },
+        {
+          "key": "s2.l1.design-tui",
+          "result": "7baaa859ebb117874e48253430260b915f4a711a26764d694039de68fba7b031",
+          "inputs": "6ecb0462e50fc590111e063dbb13d6bbf42a0fcff0c61a2e4f0f01a4174d5778"
+        },
+        {
+          "key": "s2.l2.desktop-web",
+          "result": "28aa83fe8b1b8008a3fe0ea41772bff56eda35ff781628b0456b24135a225393",
+          "inputs": "3e401cc4814afa82901fa95bb0784668661fd451edee6d388ebade0f3771a27c"
+        },
+        {
+          "key": "s2.l2.app-session",
+          "result": "2ed52ec5baba4777c763e17aedf3460a8ea6df4c3717d94a05852c6da0482a25",
+          "inputs": "4367b578bfa62c8c128792a1d12c9608c7bbf1714b7b50321217d8547b0cc461"
+        },
+        {
+          "key": "s2.l2.design-tui",
+          "result": "3cc5e2635468df6e73e1b1f592d0f7b706152354530402358181031f41aecd68",
+          "inputs": "5ea2aeefd3a36e507f122f4ddbedbaf3145c4cdaae2edefa169540e0182cd9b3"
+        },
+        {
+          "key": "s2.l3.desktop-web",
+          "result": "ad072b7556935a92b5711269629f5aee15b98e2dbfa2aa3b2134328fe89901f1",
+          "inputs": "f58f5b3d62737d8fffde3585111cfa218dc7045ca75a5c173106a2d316189036"
+        },
+        {
+          "key": "s2.l3.app-session",
+          "result": "95268fdd6bff548362c5a6236a6b6dc16727852dd63b3ff1ddfd7c07331c3fd0",
+          "inputs": "8267430116d8d3e4562e64a3a94e3098730f6f811eae8137c385af29edf16e6f"
+        },
+        {
+          "key": "s2.l3.design-tui",
+          "result": "3f77baa25cad0ef21847bff3f325478dba06f69c23dae9094c6ee02e83c2d509",
+          "inputs": "feaef6a63a8a158e0c4d055c9a60ad0f462bc6a3a28d4167c30e86a333a9470b"
+        },
+        {
+          "key": "s2.l4.desktop-web",
+          "result": "26ba4e10f4ead5c9443b7d9804b7b7c8aa9d7166350e08f3453748e0695a3199",
+          "inputs": "23a6829e9fa51658580b4238afdb295d627617b5eacbfc3c003b81044c9f025a"
+        },
+        {
+          "key": "s2.l4.design-tui",
+          "result": "7a0e27eedc2a116172417159aedfdddf428f2609db8b9104c55012a0926f6629",
+          "inputs": "fda86129d6a69aa98cbcebeac647168cb21509e112a643e0b08d7ec361a378cd"
+        },
+        {
+          "key": "s2.l4.app-session",
+          "result": "8e0368888768de4c6c1e134e47cdc60d12f544fe311152bfb9f4621a264dac0a",
+          "inputs": "c563e5b9c9e86985850a106e6df83c8806eabc6fc351b047943fb7323deac9c0"
+        },
+        {
+          "key": "s2.l4.entry",
+          "result": "060600df54eb14bab6b17a278bd952afdb1b6bb8999e0dbe2d889d97401a7ff1",
+          "inputs": "4f16d8e0abf36096f35310af6395f4dc53f10971199abed92fb6cb0c58621a68"
+        }
+      ],
+      "prepared_sha256": "127a59dee6398c1e54f6e3acce38f5739e3c3b9513c7fd10e87a26018871ced2"
+    },
+    {
+      "id": "S2-add",
+      "candidate_id": "f6f731f0c4af15e34472799de1297b853ea0c8721410d0acedf1403092a990d5",
+      "contract": "9f3829c9ebdd70aa303b9eb1f167bda77adf2f3b1988e98a973205d712ddfce2",
+      "criteria_count": 11,
+      "criteria_sha256": "252e7bd8e7e8059f6471f5c2d478ed19532003e092bef5b911306aa763649c73",
+      "entry_count": 13,
+      "entry_vector_sha256": "42f2c85e5c105c759420f449985c975ca54bb8fb20b3a89abc5a46a45a6d3198",
+      "criteria": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-05",
+        "AC-06",
+        "AC-07",
+        "AC-08",
+        "AC-09",
+        "AC-10",
+        "runtime-import-binding"
+      ],
+      "entries": [
+        {
+          "key": "s2.l1.desktop-web",
+          "result": "75c3347283b89766e28058b6618ea5cec5588e0a9d1b011e2b2b3b8bade9ab58",
+          "inputs": "cc244398ac5cd6d52f1a17272a565d8fb9ecf2c0acbc1d41a70c9327951d57da"
+        },
+        {
+          "key": "s2.l1.app-session",
+          "result": "bd941c743b39c01f52b2d089cff1feb71ee8780bc1235ca09920c3227bc62384",
+          "inputs": "8d25aee48a122c9e38e840955d46514b6fed89612151fe6a16a294a104e41304"
+        },
+        {
+          "key": "s2.l1.design-tui",
+          "result": "7baaa859ebb117874e48253430260b915f4a711a26764d694039de68fba7b031",
+          "inputs": "6ecb0462e50fc590111e063dbb13d6bbf42a0fcff0c61a2e4f0f01a4174d5778"
+        },
+        {
+          "key": "s2.l2.desktop-web",
+          "result": "28aa83fe8b1b8008a3fe0ea41772bff56eda35ff781628b0456b24135a225393",
+          "inputs": "3e401cc4814afa82901fa95bb0784668661fd451edee6d388ebade0f3771a27c"
+        },
+        {
+          "key": "s2.l2.app-session",
+          "result": "2ed52ec5baba4777c763e17aedf3460a8ea6df4c3717d94a05852c6da0482a25",
+          "inputs": "4367b578bfa62c8c128792a1d12c9608c7bbf1714b7b50321217d8547b0cc461"
+        },
+        {
+          "key": "s2.l2.design-tui",
+          "result": "3cc5e2635468df6e73e1b1f592d0f7b706152354530402358181031f41aecd68",
+          "inputs": "5ea2aeefd3a36e507f122f4ddbedbaf3145c4cdaae2edefa169540e0182cd9b3"
+        },
+        {
+          "key": "s2.l3.desktop-web",
+          "result": "ad072b7556935a92b5711269629f5aee15b98e2dbfa2aa3b2134328fe89901f1",
+          "inputs": "f58f5b3d62737d8fffde3585111cfa218dc7045ca75a5c173106a2d316189036"
+        },
+        {
+          "key": "s2.l3.app-session",
+          "result": "95268fdd6bff548362c5a6236a6b6dc16727852dd63b3ff1ddfd7c07331c3fd0",
+          "inputs": "8267430116d8d3e4562e64a3a94e3098730f6f811eae8137c385af29edf16e6f"
+        },
+        {
+          "key": "s2.l3.design-tui",
+          "result": "3f77baa25cad0ef21847bff3f325478dba06f69c23dae9094c6ee02e83c2d509",
+          "inputs": "feaef6a63a8a158e0c4d055c9a60ad0f462bc6a3a28d4167c30e86a333a9470b"
+        },
+        {
+          "key": "s2.l4.desktop-web",
+          "result": "26ba4e10f4ead5c9443b7d9804b7b7c8aa9d7166350e08f3453748e0695a3199",
+          "inputs": "23a6829e9fa51658580b4238afdb295d627617b5eacbfc3c003b81044c9f025a"
+        },
+        {
+          "key": "s2.l4.design-tui",
+          "result": "7a0e27eedc2a116172417159aedfdddf428f2609db8b9104c55012a0926f6629",
+          "inputs": "fda86129d6a69aa98cbcebeac647168cb21509e112a643e0b08d7ec361a378cd"
+        },
+        {
+          "key": "s2.l4.app-session",
+          "result": "8e0368888768de4c6c1e134e47cdc60d12f544fe311152bfb9f4621a264dac0a",
+          "inputs": "c563e5b9c9e86985850a106e6df83c8806eabc6fc351b047943fb7323deac9c0"
+        },
+        {
+          "key": "s2.l4.entry",
+          "result": "060600df54eb14bab6b17a278bd952afdb1b6bb8999e0dbe2d889d97401a7ff1",
+          "inputs": "4f16d8e0abf36096f35310af6395f4dc53f10971199abed92fb6cb0c58621a68"
+        }
+      ],
+      "prepared_sha256": "01aea187c6175ec8fe3a5b37a5b2cd6b63f0ca8c0965b68b9af2c6088241b83e"
+    },
+    {
+      "id": "S4-base",
+      "candidate_id": "910f21060910cbc2889eea06fd5191d273eb68e32114fd9c995c5dc36fa0b096",
+      "contract": "e4a13883dcfc3ca2e8eacef3d36ca69ac2c46e010ce886a4bf3df19ed54a07d2",
+      "criteria_count": 11,
+      "criteria_sha256": "505586c7b296b3a94960b35ec7acd7a4cf894143a831f2de15ac4f1afe7fc211",
+      "entry_count": 15,
+      "entry_vector_sha256": "a070dcdc979fb391345c0f42d473786af314a501f5f04b6909798bdb22626b9f",
+      "criteria": [
+        "QS-1",
+        "QS-2",
+        "QS-3",
+        "QS-5",
+        "CC-3",
+        "GO-I2",
+        "GO-I3",
+        "GO-I5",
+        "GO-I7",
+        "GO-I8",
+        "runtime-import-binding"
+      ],
+      "entries": [
+        {
+          "key": "S4:L1:ownership-boundaries",
+          "result": "8c63bee07cdf75682c646bb2d524e09dd66308a56be2e32ae7dbbb5b9354759f",
+          "inputs": "3877b648f6e282b27094b09202f73980ccfb80eaca96e741b87d0c6d589a14ed"
+        },
+        {
+          "key": "S4:L1:atlas-engine",
+          "result": "6706df3be2177f1ff8af7d2f98abfe83420d0146af85bd5f997c789c21ab43a4",
+          "inputs": "e2e7c5d74b764e972b943a26be3ba6331e152341f5721e4c600a98c03d668c81"
+        },
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "result": "e76cc552cd44e6156be266764f1b9a44a5059fe1341a0057dda2207a978e9ee1",
+          "inputs": "8a00614d99d77ae693bf10eac976e2ae6c287613c51c826a25336b3fb03df78a"
+        },
+        {
+          "key": "S4:L1:continuity-rag",
+          "result": "e1f4cafd1b57ce658b3c1c237671831b5146b6e4fb30ae34813eabf10f62f0b0",
+          "inputs": "8fb032d62c87415b87dc924d6a2bb69097c232fb165d52432d546aa282bb14be"
+        },
+        {
+          "key": "S4:L1:coverage-governance",
+          "result": "a806334e956ebdd1f5c3310d975fad27fe7792b0122c1fff73694a1782362247",
+          "inputs": "9691a41c4522bd9f3ad86db15cafc4a8033ca6ad0bea4a87c69323657171c560"
+        },
+        {
+          "key": "S4:L1:host-boundaries",
+          "result": "bee0cd0f266dc452ac7fb72706f153d133f420bec51011e809d0ff55dc34a98d",
+          "inputs": "36d8941a0330d3e703597dd81259df71d07c0d561e4540ce110ba93f16b718a4"
+        },
+        {
+          "key": "S4:L1:native-runtime-delta",
+          "result": "77faafdd5c8f2d5916c1d6f2634e7821d3970b280af8777347be87bf83d71348",
+          "inputs": "bb18e4145e99caf833c06748a4bacec5831aea6f95742a6b48682eeda69a21a3"
+        },
+        {
+          "key": "S4:L2:atlas-system",
+          "result": "2758d338d9e2dcb7b5122b85e893da3f106946590b63788d471e564430c2aadb",
+          "inputs": "979ba1d742159be54f8f2dbcb645e61818830b8399b31d97fb372b2796860d71"
+        },
+        {
+          "key": "S4:L2:genesis-governance",
+          "result": "bd364adcec8898357da6690b60d3268a5ef24a72a864edc6d73b011bdfb7fbd6",
+          "inputs": "453fd0d9bead3b6f6c72b078687c34ddd449ec1c263a738871104be0ef8acc85"
+        },
+        {
+          "key": "S4:L2:continuity-rag-operations",
+          "result": "ebd80e0394229795b82134ef776695baa0168254541d95f5a8c2bc9b4afe9888",
+          "inputs": "0827ab0438ae69a6857fba181a80b464fbe62272d4106fff85b99c4e5a4ae65f"
+        },
+        {
+          "key": "S4:L3:system-flows",
+          "result": "de1845931c3a437b5186952e620d420fb3f3c965859a25db84da6f1d11143b11",
+          "inputs": "8c714da6efac56b71acb362662fff73295bb7ae2d7d4de10d5be62394662d466"
+        },
+        {
+          "key": "S4:L4:entry",
+          "result": "bed07f339fc621a676bd662154397af94bd66d1190784ecdad0a91ffebc89d78",
+          "inputs": "6e8b8f889a6c069587daef4b33fe0b99d4e6f0767c1186bdc52f9a60fda31572"
+        },
+        {
+          "key": "S4:L4:ownership",
+          "result": "394be315ee5831db6481d9a1ce23f5b87ba6b9cb24bfab86c84753115eed0be0",
+          "inputs": "bd33b4a5beb16d540f9f1805010dd336a6e06645b78d91ff8a8b02ed8d090c91"
+        },
+        {
+          "key": "S4:L4:maintenance",
+          "result": "f4199bbe37e39637b0dc29ef76519486fc7d79d54563d60a48f44535ecce45a7",
+          "inputs": "1d7e59cf2ef6003330bfa1cdd7211a545a83331573eca4f005bc28d60984c780"
+        },
+        {
+          "key": "S4:L4:operational",
+          "result": "c02b64b5c187eea90a57dcf9df50bd8ebd4169ae215a065cb63131955c37e131",
+          "inputs": "8c28636a0e55da66b296608e69db1c7f6d0c0302110873054d77f9617480d94a"
+        }
+      ],
+      "prepared_sha256": "21094af78b86b1b891c1efbdf8d18f83e3b86fc611a3da5c726c052fca22b3c6"
+    },
+    {
+      "id": "S4-add",
+      "candidate_id": "b1af58caf0479a97b8bd656c2ed35026e62190e33ecd900f0c9361c6539e9f3c",
+      "contract": "e4a13883dcfc3ca2e8eacef3d36ca69ac2c46e010ce886a4bf3df19ed54a07d2",
+      "criteria_count": 11,
+      "criteria_sha256": "505586c7b296b3a94960b35ec7acd7a4cf894143a831f2de15ac4f1afe7fc211",
+      "entry_count": 15,
+      "entry_vector_sha256": "654bcf307edb20d7ae58b600a5bbb5cee91a293a70a17a97034618562bccb506",
+      "criteria": [
+        "QS-1",
+        "QS-2",
+        "QS-3",
+        "QS-5",
+        "CC-3",
+        "GO-I2",
+        "GO-I3",
+        "GO-I5",
+        "GO-I7",
+        "GO-I8",
+        "runtime-import-binding"
+      ],
+      "entries": [
+        {
+          "key": "S4:L1:ownership-boundaries",
+          "result": "8c63bee07cdf75682c646bb2d524e09dd66308a56be2e32ae7dbbb5b9354759f",
+          "inputs": "3877b648f6e282b27094b09202f73980ccfb80eaca96e741b87d0c6d589a14ed"
+        },
+        {
+          "key": "S4:L1:atlas-engine",
+          "result": "6706df3be2177f1ff8af7d2f98abfe83420d0146af85bd5f997c789c21ab43a4",
+          "inputs": "e2e7c5d74b764e972b943a26be3ba6331e152341f5721e4c600a98c03d668c81"
+        },
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "result": "e76cc552cd44e6156be266764f1b9a44a5059fe1341a0057dda2207a978e9ee1",
+          "inputs": "8a00614d99d77ae693bf10eac976e2ae6c287613c51c826a25336b3fb03df78a"
+        },
+        {
+          "key": "S4:L1:continuity-rag",
+          "result": "e1f4cafd1b57ce658b3c1c237671831b5146b6e4fb30ae34813eabf10f62f0b0",
+          "inputs": "6473e7347af089a306f1a7a589ac18e96a305664d254e54eafd30bb802ad86bf"
+        },
+        {
+          "key": "S4:L1:coverage-governance",
+          "result": "a806334e956ebdd1f5c3310d975fad27fe7792b0122c1fff73694a1782362247",
+          "inputs": "9691a41c4522bd9f3ad86db15cafc4a8033ca6ad0bea4a87c69323657171c560"
+        },
+        {
+          "key": "S4:L1:host-boundaries",
+          "result": "bee0cd0f266dc452ac7fb72706f153d133f420bec51011e809d0ff55dc34a98d",
+          "inputs": "36d8941a0330d3e703597dd81259df71d07c0d561e4540ce110ba93f16b718a4"
+        },
+        {
+          "key": "S4:L1:native-runtime-delta",
+          "result": "77faafdd5c8f2d5916c1d6f2634e7821d3970b280af8777347be87bf83d71348",
+          "inputs": "bb18e4145e99caf833c06748a4bacec5831aea6f95742a6b48682eeda69a21a3"
+        },
+        {
+          "key": "S4:L2:atlas-system",
+          "result": "2758d338d9e2dcb7b5122b85e893da3f106946590b63788d471e564430c2aadb",
+          "inputs": "979ba1d742159be54f8f2dbcb645e61818830b8399b31d97fb372b2796860d71"
+        },
+        {
+          "key": "S4:L2:genesis-governance",
+          "result": "bd364adcec8898357da6690b60d3268a5ef24a72a864edc6d73b011bdfb7fbd6",
+          "inputs": "453fd0d9bead3b6f6c72b078687c34ddd449ec1c263a738871104be0ef8acc85"
+        },
+        {
+          "key": "S4:L2:continuity-rag-operations",
+          "result": "ebd80e0394229795b82134ef776695baa0168254541d95f5a8c2bc9b4afe9888",
+          "inputs": "0827ab0438ae69a6857fba181a80b464fbe62272d4106fff85b99c4e5a4ae65f"
+        },
+        {
+          "key": "S4:L3:system-flows",
+          "result": "de1845931c3a437b5186952e620d420fb3f3c965859a25db84da6f1d11143b11",
+          "inputs": "8c714da6efac56b71acb362662fff73295bb7ae2d7d4de10d5be62394662d466"
+        },
+        {
+          "key": "S4:L4:entry",
+          "result": "bed07f339fc621a676bd662154397af94bd66d1190784ecdad0a91ffebc89d78",
+          "inputs": "6e8b8f889a6c069587daef4b33fe0b99d4e6f0767c1186bdc52f9a60fda31572"
+        },
+        {
+          "key": "S4:L4:ownership",
+          "result": "394be315ee5831db6481d9a1ce23f5b87ba6b9cb24bfab86c84753115eed0be0",
+          "inputs": "bd33b4a5beb16d540f9f1805010dd336a6e06645b78d91ff8a8b02ed8d090c91"
+        },
+        {
+          "key": "S4:L4:maintenance",
+          "result": "f4199bbe37e39637b0dc29ef76519486fc7d79d54563d60a48f44535ecce45a7",
+          "inputs": "1d7e59cf2ef6003330bfa1cdd7211a545a83331573eca4f005bc28d60984c780"
+        },
+        {
+          "key": "S4:L4:operational",
+          "result": "c02b64b5c187eea90a57dcf9df50bd8ebd4169ae215a065cb63131955c37e131",
+          "inputs": "8c28636a0e55da66b296608e69db1c7f6d0c0302110873054d77f9617480d94a"
+        }
+      ],
+      "prepared_sha256": "450d2a20893a43cb38e4cbe16bc050d1322245b411222d91f032050dc1d854f9"
+    },
+    {
+      "id": "S5-base",
+      "candidate_id": "ed5cdd21217c1dc489462efe2a0b265d80edc9c1e290c32986fee7845c8a6353",
+      "contract": "ef277f21bb3d897774223cf2735ed6d90b3eb1b10ca3019aa7fb2e2a330284c9",
+      "criteria_count": 141,
+      "criteria_sha256": "deff550239a2eb552d4f14fed08fdb7c1986176cd5fa1ed8cdb484def89f993c",
+      "entry_count": 82,
+      "entry_vector_sha256": "3323165bb9e429a19c829ac35679b3f8c8ab9352b3ffcb400bbddb975a2607e2",
+      "criteria": [
+        "Omni: C1",
+        "Omni: C2",
+        "Omni: C3",
+        "Omni: C4",
+        "Omni: C5",
+        "Omni: C6",
+        "Omni: C7",
+        "Nix: Account for all 11 paths and distinguish source evidence, historical documentation and execution.",
+        "Nix: Trace flake inputs, Nix package and Omni/Node/Electron/Bun integration from supplied source; identify declared boundaries and supported uncertainty.",
+        "Nix: Explain toolchain configuration and validation controls with exact source ranges, no inference of successful build or host execution.",
+        "Nix: Identify distribution and operating limitations without treating source declarations as installed or published proof.",
+        "Hosted CI: Exact inventory for every CI, selector, workflow and entrypoint member, plus partial-excerpt disclosures.",
+        "Hosted CI: Distinguish selection/normalization, snapshot creation and workflow dispatch from hosted execution and result observation.",
+        "Hosted CI: ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER permits only 1 or strict in the targeted CI request; reject 0 here. The authored condition is not a runtime PASS.",
+        "Hosted CI: Distinguish source-declared Nix workflow triggers, verification jobs, and artifact logic from actual toolchain outcomes on the supplied commit.",
+        "Hosted CI 03-ci-runner-and-tests-01: Explain CI request validation, path/package selection, upload, workflow invocation and positive control only where supported; distinguish tests and execution.",
+        "Hosted CI 03-ci-runner-and-tests-01: Each assigned path appears once in accounting, with exact supplied line citations and SHA-bound provenance.",
+        "Hosted CI 03-ci-runner-and-tests-01: Explicitly mark omitted lines and avoid conclusions requiring omitted content; distinguish implementation, configuration, fixture, test and generated material.",
+        "Hosted CI 03-ci-runner-and-tests-01: No claims of tests, workflow, installation or runtime success based solely on source.",
+        "Hosted CI 03-ci-runner-and-tests-02: Explain CI request validation, path/package selection, upload, workflow invocation and positive control only where supported; distinguish tests and execution.",
+        "Hosted CI 03-ci-runner-and-tests-02: Each assigned path appears once in accounting, with exact supplied line citations and SHA-bound provenance.",
+        "Hosted CI 03-ci-runner-and-tests-02: Explicitly mark omitted lines and avoid conclusions requiring omitted content; distinguish implementation, configuration, fixture, test and generated material.",
+        "Hosted CI 03-ci-runner-and-tests-02: No claims of tests, workflow, installation or runtime success based solely on source.",
+        "Hosted CI 03-ci-runner-and-tests-03: Explain CI request validation, path/package selection, upload, workflow invocation and positive control only where supported; distinguish tests and execution.",
+        "Hosted CI 03-ci-runner-and-tests-03: Each assigned path appears once in accounting, with exact supplied line citations and SHA-bound provenance.",
+        "Hosted CI 03-ci-runner-and-tests-03: Explicitly mark omitted lines and avoid conclusions requiring omitted content; distinguish implementation, configuration, fixture, test and generated material.",
+        "Hosted CI 03-ci-runner-and-tests-03: No claims of tests, workflow, installation or runtime success based solely on source.",
+        "Hosted CI 03-ci-runner-and-tests-04: Explain CI request validation, path/package selection, upload, workflow invocation and positive control only where supported; distinguish tests and execution.",
+        "Hosted CI 03-ci-runner-and-tests-04: Each assigned path appears once in accounting, with exact supplied line citations and SHA-bound provenance.",
+        "Hosted CI 03-ci-runner-and-tests-04: Explicitly mark omitted lines and avoid conclusions requiring omitted content; distinguish implementation, configuration, fixture, test and generated material.",
+        "Hosted CI 03-ci-runner-and-tests-04: No claims of tests, workflow, installation or runtime success based solely on source.",
+        "Hosted CI 04-platform-entrypoints-and-nix-workflow-01: Describe entry points and documented toolchain/workflow boundaries; distinguish Nix workflow declaration from the previously assigned Nix implementation.",
+        "Hosted CI 04-platform-entrypoints-and-nix-workflow-01: Each assigned path appears once in accounting, with exact supplied line citations and SHA-bound provenance.",
+        "Hosted CI 04-platform-entrypoints-and-nix-workflow-01: Explicitly mark omitted lines and avoid conclusions requiring omitted content; distinguish implementation, configuration, fixture, test and generated material.",
+        "Hosted CI 04-platform-entrypoints-and-nix-workflow-01: No claims of tests, workflow, installation or runtime success based solely on source.",
+        "Rules: Each assigned rule path must appear exactly once in an evidence inventory, with Git identity or a clearly identified mechanical companion manifest and exact source lines.",
+        "Rules: Separate trigger, observed declared severity, and limitations of each rule family. Cite operative source lines; documentary rule declarations are not execution or successful enforcement.",
+        "Rules: Distinguish dependencies, migration and hygiene/authority rules. Explain checks and reporting defensively. Do not provide exploitation, evasion, or bypass methods. Do not treat declarations as runtime evidence.",
+        "Rules 09-rules-dependencies-files-migrations-01: Account for each dependency, migration or file rule by ID, scope and trigger; distinguish declarations from findings or runtime results.",
+        "Rules 09-rules-dependencies-files-migrations-01: Each assigned path appears once in accounting, with exact supplied line citations and SHA-bound provenance.",
+        "Rules 09-rules-dependencies-files-migrations-01: Explicitly mark omitted lines and avoid conclusions requiring omitted content; distinguish implementation, configuration, fixture, test and generated material.",
+        "Rules 09-rules-dependencies-files-migrations-01: No claims of tests, workflow, installation or runtime success based solely on source.",
+        "Rules 10-rules-security-hygiene-01: Account for each security or hygiene rule by ID, scope and trigger; preserve exception and severity distinctions.",
+        "Rules 10-rules-security-hygiene-01: Each assigned path appears once in accounting, with exact supplied line citations and SHA-bound provenance.",
+        "Rules 10-rules-security-hygiene-01: Explicitly mark omitted lines and avoid conclusions requiring omitted content; distinguish implementation, configuration, fixture, test and generated material.",
+        "Rules 10-rules-security-hygiene-01: No claims of tests, workflow, installation or runtime success based solely on source.",
+        "Rules 10-rules-security-hygiene-02: Account for each security or hygiene rule by ID, scope and trigger; preserve exception and severity distinctions.",
+        "Rules 10-rules-security-hygiene-02: Each assigned path appears once in accounting, with exact supplied line citations and SHA-bound provenance.",
+        "Rules 10-rules-security-hygiene-02: Explicitly mark omitted lines and avoid conclusions requiring omitted content; distinguish implementation, configuration, fixture, test and generated material.",
+        "Rules 10-rules-security-hygiene-02: No claims of tests, workflow, installation or runtime success based solely on source.",
+        "CLI adoption: The adopted body bytes and identity equal the reviewed final body.",
+        "CLI adoption: Account for all 162 inventory paths and preserve each baseline blob and SHA-256 without changing the original inventory.",
+        "CLI adoption: Record the initial producer response as referring to the earlier candidate only; distinguish later corrections and preserve both original final semantic reviews and their exact target.",
+        "CLI adoption: The new producer creates an adoption request/response/recipe for this transport only, not historical authorship or semantic approval.",
+        "CLI adoption: Maintain source-only, custody, complete-S5 and Atlas runtime/binding limitations; no invented execution or inherited binding PASS.",
+        "platform-workspace: Exact inventory for all workspace implementation plus tests/fixtures, with tracked Git identity and evidence ranges.",
+        "platform-workspace: Explain the boundary between registry/module-root resolution and fixture/test evidence. Never report an execution, a full registry audit, or a test PASS from source.",
+        "platform-workspace: When an observed fixture intentionally differs from a live workspace, preserve that authority boundary; avoid reading a fixture as product configuration.",
+        "platform-workspace platform-workspace-resolution: Distinguish resolver inventory and alias identity from registry validation and real filesystem resolution; no folder-name inference.",
+        "platform-workspace platform-workspace-resolution: Catalog validates format, fields, safe normalized relative paths and uniqueness; reconciles bun root-scope registry with declarations by count, name and path.",
+        "platform-workspace platform-workspace-resolution: Resolver rejects duplicate identities, ambiguous or missing matches and alias qualifier mismatches; validates even unused aliases.",
+        "platform-workspace platform-workspace-resolution: Workspace root requires two markers; validates manifest names, ambiguity and toolchain roots; realpath containment and regular-file checks constrain traversal.",
+        "platform-workspace platform-workspace-resolution: Account for seven paths and cite supplied line ranges; module-registry is a partial excerpt, not complete enumeration.",
+        "platform-workspace platform-workspace-resolution: README generated contract is generated text; registry rows are data, not implementation. No execution, release, CI or passing-test claims.",
+        "platform-workspace 02-workspace-fixtures-tests-01: Explain test fixture construction and observed assertions as source evidence, and link them to workspace resolution without claiming execution.",
+        "platform-workspace 02-workspace-fixtures-tests-01: Each assigned path appears once in accounting, with exact supplied line citations and SHA-bound provenance.",
+        "platform-workspace 02-workspace-fixtures-tests-01: Explicitly mark omitted lines and avoid conclusions requiring omitted content; distinguish implementation, configuration, fixture, test and generated material.",
+        "platform-workspace 02-workspace-fixtures-tests-01: No claims of tests, workflow, installation or runtime success based solely on source.",
+        "platform-rules-ci-tests: Each assigned rule path must appear exactly once in an evidence inventory, with Git identity or a clearly identified mechanical companion manifest and exact source lines.",
+        "platform-rules-ci-tests: Separate trigger, observed declared severity, and limitations of each rule family. Cite operative source lines; documentary rule declarations are not execution or successful enforcement.",
+        "platform-rules-ci-tests: Distinguish workflow rules, test controls, and language/code style checks. Cite exact conditions and any declared clearance path; no claim about running these checks.",
+        "platform-rules-ci-tests 07-rules-github-actions-01: Account for each GitHub Actions rule by ID, trigger, scope, severity and exception mechanism where present; preserve rule-specific differences.",
+        "platform-rules-ci-tests 07-rules-github-actions-01: Each assigned path appears once in accounting, with exact supplied line citations and SHA-bound provenance.",
+        "platform-rules-ci-tests 07-rules-github-actions-01: Explicitly mark omitted lines and avoid conclusions requiring omitted content; distinguish implementation, configuration, fixture, test and generated material.",
+        "platform-rules-ci-tests 07-rules-github-actions-01: No claims of tests, workflow, installation or runtime success based solely on source.",
+        "platform-rules-ci-tests 08-rules-tests-language-01: Account for each language or test rule by ID, target, scope and condition; distinguish declarative detection from tests run.",
+        "platform-rules-ci-tests 08-rules-tests-language-01: Each assigned path appears once in accounting, with exact supplied line citations and SHA-bound provenance.",
+        "platform-rules-ci-tests 08-rules-tests-language-01: Explicitly mark omitted lines and avoid conclusions requiring omitted content; distinguish implementation, configuration, fixture, test and generated material.",
+        "platform-rules-ci-tests 08-rules-tests-language-01: No claims of tests, workflow, installation or runtime success based solely on source.",
+        "platform-rules-ci-tests 08-rules-tests-language-02: Account for each language or test rule by ID, target, scope and condition; distinguish declarative detection from tests run.",
+        "platform-rules-ci-tests 08-rules-tests-language-02: Each assigned path appears once in accounting, with exact supplied line citations and SHA-bound provenance.",
+        "platform-rules-ci-tests 08-rules-tests-language-02: Explicitly mark omitted lines and avoid conclusions requiring omitted content; distinguish implementation, configuration, fixture, test and generated material.",
+        "platform-rules-ci-tests 08-rules-tests-language-02: No claims of tests, workflow, installation or runtime success based solely on source.",
+        "platform-guard-policy: List all 11 paths and their exact Git blob IDs in a source inventory. Include source line ranges and label excerpts explicitly.",
+        "platform-guard-policy: No run PASS, permission grant, authorization or product enforcement claim from source inspection.",
+        "platform-guard-policy: Distinguish AGENTS, operative runner policy, explanatory documentation and historical frontend/pilot design. Respect repository rules governing Guardrail, approvals and checks. Indicate which sources are excerpts; avoid reciting unpublished runtime claims.",
+        "platform-guard-policy 06-guard-usage-policy-01: Explain guard policy, ownership, exceptions and workflow as source declarations; distinguish generated documentation, historical guidance and current execution.",
+        "platform-guard-policy 06-guard-usage-policy-01: Each assigned path appears once in accounting, with exact supplied line citations and SHA-bound provenance.",
+        "platform-guard-policy 06-guard-usage-policy-01: Explicitly mark omitted lines and avoid conclusions requiring omitted content; distinguish implementation, configuration, fixture, test and generated material.",
+        "platform-guard-policy 06-guard-usage-policy-01: No claims of tests, workflow, installation or runtime success based solely on source.",
+        "platform-guard-policy 06-guard-usage-policy-02: Explain guard policy, ownership, exceptions and workflow as source declarations; distinguish generated documentation, historical guidance and current execution.",
+        "platform-guard-policy 06-guard-usage-policy-02: Each assigned path appears once in accounting, with exact supplied line citations and SHA-bound provenance.",
+        "platform-guard-policy 06-guard-usage-policy-02: Explicitly mark omitted lines and avoid conclusions requiring omitted content; distinguish implementation, configuration, fixture, test and generated material.",
+        "platform-guard-policy 06-guard-usage-policy-02: No claims of tests, workflow, installation or runtime success based solely on source.",
+        "platform-guard-policy 06-guard-usage-policy-03: Explain guard policy, ownership, exceptions and workflow as source declarations; distinguish generated documentation, historical guidance and current execution.",
+        "platform-guard-policy 06-guard-usage-policy-03: Each assigned path appears once in accounting, with exact supplied line citations and SHA-bound provenance.",
+        "platform-guard-policy 06-guard-usage-policy-03: Explicitly mark omitted lines and avoid conclusions requiring omitted content; distinguish implementation, configuration, fixture, test and generated material.",
+        "platform-guard-policy 06-guard-usage-policy-03: No claims of tests, workflow, installation or runtime success based solely on source.",
+        "platform-guard-policy 06-guard-usage-policy-04: Explain guard policy, ownership, exceptions and workflow as source declarations; distinguish generated documentation, historical guidance and current execution.",
+        "platform-guard-policy 06-guard-usage-policy-04: Each assigned path appears once in accounting, with exact supplied line citations and SHA-bound provenance.",
+        "platform-guard-policy 06-guard-usage-policy-04: Explicitly mark omitted lines and avoid conclusions requiring omitted content; distinguish implementation, configuration, fixture, test and generated material.",
+        "platform-guard-policy 06-guard-usage-policy-04: No claims of tests, workflow, installation or runtime success based solely on source.",
+        "platform-guard-policy 06-guard-usage-policy-05: Explain guard policy, ownership, exceptions and workflow as source declarations; distinguish generated documentation, historical guidance and current execution.",
+        "platform-guard-policy 06-guard-usage-policy-05: Each assigned path appears once in accounting, with exact supplied line citations and SHA-bound provenance.",
+        "platform-guard-policy 06-guard-usage-policy-05: Explicitly mark omitted lines and avoid conclusions requiring omitted content; distinguish implementation, configuration, fixture, test and generated material.",
+        "platform-guard-policy 06-guard-usage-policy-05: No claims of tests, workflow, installation or runtime success based solely on source.",
+        "platform-guard-policy 06-guard-usage-policy-06: Explain guard policy, ownership, exceptions and workflow as source declarations; distinguish generated documentation, historical guidance and current execution.",
+        "platform-guard-policy 06-guard-usage-policy-06: Each assigned path appears once in accounting, with exact supplied line citations and SHA-bound provenance.",
+        "platform-guard-policy 06-guard-usage-policy-06: Explicitly mark omitted lines and avoid conclusions requiring omitted content; distinguish implementation, configuration, fixture, test and generated material.",
+        "platform-guard-policy 06-guard-usage-policy-06: No claims of tests, workflow, installation or runtime success based solely on source.",
+        "Guard engine v3: No residual contradiction between full source capture and limits",
+        "Guard engine v3: Malformed config TOML parse may throw, distinguish it from reported loader errors",
+        "Guard engine v3: Pin CLI exit and JSON sorting to exact supporting lines",
+        "Guard engine v3: Existing factual guard-engine scope and exact 11 pinned paths remain unchanged",
+        "Platform200 preview adoption: Bind each adopted body exactly to donor path, byte length and SHA-256, original layer, authority, source refs and preserved paired documentary summary.",
+        "Platform200 preview adoption: Retain all 200 manifest path/blob/SHA identities, and distinguish the 200-path donor from the 339-path Platform scope.",
+        "Platform200 preview adoption: Preserve build dependencies and navigation; disclose any adapter restructuring separately for independent binding review.",
+        "Platform200 preview adoption: Create new adoption request, recipe and response under the current producer identity; do not impersonate missing historical participants or substitute a public summary for a recovered private receipt.",
+        "Platform200 preview adoption: Treat the original custody oracle and decision records as unavailable unless their exact bytes are recovered; preserve digest pointers without claiming recovery.",
+        "Platform200 preview adoption: Preserve source-only limitations; no fabricated runtime, publication, binding, complete S5 or host execution claims.",
+        "Omni C10 v5: exact body, complete support and new paired source review",
+        "Omni C11: exact donor body, original author provenance and new paired source review",
+        "Platform200: source-tier custody adoption of 26 exact documentary bodies at preview candidate",
+        "Omni C12 corrected exact body and new paired source-only qualification",
+        "Omni C22: exhaustive 16-record source-only paired shard qualification",
+        "Omni C32: exhaustive 12-record source-only paired shard qualification",
+        "Omni C14-C16: exact bodies and independently paired source-only qualification",
+        "Omni C26/C28: preserve all prior approved unchanged records and both exact delta decisions",
+        "Omni C13/C36: exact donor bodies with exhaustive source-only paired qualification",
+        "Omni C19: exact corrected body with independent source-only paired custody qualification",
+        "Omni C17/C18/C29: exact bodies and source-only role-paired qualification",
+        "Omni C21/C27: exhaustive paired coverage of unchanged original records and changed corrected records",
+        "Omni C35: exhaustive source-only paired qualification of two separate corrected shard wrappers",
+        "Omni C33/C34: independently paired source-only qualification separately for the selected indices of each exact shard",
+        "Omni C30: exact v4 body, preserving scoped prior unchanged and staged corrected-record judgments",
+        "Omni C20/C23/C24/C25: exact corrected candidates, scoped paired review and retained prior shard history",
+        "L2-L4 exact corrected narratives and two independent source-only decisions",
+        "C37/C38: paired role decisions over exact scoped delta and explicitly reviewed unchanged original records",
+        "Omni C31: preserve scoped paired v4 and v5 record decisions",
+        "C37/C38: exact accepted-only unchanged record bodies with paired custody adoption; historical opinions remain inputs.",
+        "runtime-import-binding"
+      ],
+      "entries": [
+        {
+          "key": "omni393.core.records-01",
+          "result": "054e0816fba6ec8642e26e8a68eb57c51cfca47233f21cd1810903d58cec5fe4",
+          "inputs": "5f36ad9ba38a99f353ce4872f19ca0c525147ee00436a68b7b9252f7f977127b"
+        },
+        {
+          "key": "omni393.core.records-02",
+          "result": "af7197ace3a84e8a59231bde89e72fd751f97b1c3b3908783783541215f9d292",
+          "inputs": "46c2e97a383471f21c0563b0a2d2988ec909a500d1ff22ad5da265593651f937"
+        },
+        {
+          "key": "omni393.core.records-03",
+          "result": "09c0d34931fd8b866e0cfa5343a917bf80f4188a2762e57a0197db6bb363fec3",
+          "inputs": "c87055f720276b944f4f026dffff52f4815edab37e5efe820f79b120054adfaa"
+        },
+        {
+          "key": "omni393.core.records-04",
+          "result": "0a14033e7df1d1c79556babf36bbd0a59191586b165349c1de3a3fefd2e76638",
+          "inputs": "5069bebb9643cc85bfbf55375365f5f309266446362aae3e1f2d3f8c0856a41f"
+        },
+        {
+          "key": "omni393.core.records-05",
+          "result": "a9e19b436050e51257543bb02272338496b2351b2e161f69945d5bd6df5d89ea",
+          "inputs": "9d5dde4ebb94827f77a460bd7909a147ab05f2ba92b177bf51d0e05eae984ae8"
+        },
+        {
+          "key": "omni393.core.records-06",
+          "result": "24d681bb74f82d5cd075edc6d18604f2f6ea95528e088a6c88684c7f0d9fab55",
+          "inputs": "a9c6f5b31d14f44391d92bd859b73d28fe8f5142e9f14de7e089aba0105c0f1f"
+        },
+        {
+          "key": "omni393.core.records-07",
+          "result": "ef33f9227495ec899e046ae2a55f1d7360dc0bd6d54c76736f6bffa8e18d239c",
+          "inputs": "10402978493dff30a937ec13fb21e2c5fb63726698a149a5216c8c8d67dd4427"
+        },
+        {
+          "key": "omni393.core.records-08",
+          "result": "6453caed673ea09a657522425083053eed736b6879669eb8f720c9d145285cdf",
+          "inputs": "d11dc4b6236a270e1f2eb1dfa4ede9eafc732f9ebc758d1761c077d4024c4012"
+        },
+        {
+          "key": "omni393.core.records-09",
+          "result": "d7c5a9d3b6be2bd78f4fbf18dd8f4758b38ddf446fdc67fcd19cfd6685e01a6e",
+          "inputs": "e34abdfa603025f390e7ac6cc687c753bde0d946e7aa9c24bfef2b75e2357388"
+        },
+        {
+          "key": "s5.nix.source-l1",
+          "result": "5e15d710e8fe8960884ff5e217ee93cd46f14c7fa7d9761d1aa46efe2dc910cc",
+          "inputs": "60460cc5efc4ac0397ebee66614a03590e58c41b19c5fb98c33dae2d1506dc7f"
+        },
+        {
+          "key": "s5.platform.hosted-ci.source-l1",
+          "result": "eaaa3b2b4a0476bdf43ff6e259fc273691ec83077c8302bb56bae17623d986cd",
+          "inputs": "c15e19894ebb1d03980b82376982dffcef5129f5e78e03ae0a3068b6334043a5"
+        },
+        {
+          "key": "s5.platform.rules-deps-safety.source-l1",
+          "result": "0f15754760f23e98daf70541e4e2f11c94a843ef09b22260abfd28caeaba7e5d",
+          "inputs": "4ca7cb1af7a1d017395b4ced6cea8735fa853c5e83a1f14f1637cf06c5f3f13b"
+        },
+        {
+          "key": "s5.cli.source-l1.adopted",
+          "result": "fe51811d72a98bc17321632b2e63d154501e15438c3e3840590fc685db1e0234",
+          "inputs": "d223584e7a01a81f7de1fb585891c33e54f1c2b6d9bf25cf980a87c17b85ae48"
+        },
+        {
+          "key": "s5.platform-workspace.source-l1",
+          "result": "7305b9f4030af25a4c4d740daffe5c95e2f4fbaafe454396ea4ec20f5f44dc85",
+          "inputs": "3a4dc811d15a02ee3aa437aed92f84169759b7e8196a71d36d6c2e439c855494"
+        },
+        {
+          "key": "s5.platform-rules-ci-tests.source-l1",
+          "result": "fddffd088f91de8b2906a6190cb2d607537d90d2907f8bf12fb4bbbf9185e602",
+          "inputs": "c51346723b7a6742f2106c34b11743950d9d5308cfff120236ade364a805a287"
+        },
+        {
+          "key": "s5.platform-guard-policy.source-l1",
+          "result": "5a16db55766cbb86028b2c75822a163840684a2719f97d8cc98ed1733008ccf8",
+          "inputs": "affe05367f3d559f8f27c36c632e3223d83e0a42e652ff870b75e3764b169254"
+        },
+        {
+          "key": "s5.platform-guard-engine.source-l1",
+          "result": "c5f08afc7607f2cc29b39f7561e6c2b5638164b2c6900f6a3f4f5847fa8a49db",
+          "inputs": "89bbe22e1b2c916879b980c27cde69e5637e0ee24c1613cd4d2a93aa61c63939"
+        },
+        {
+          "key": "platform200:manifest",
+          "result": "4a383f059cb62739afe1c2375dca9fab272dc90d5b32fe9ba9f20cc35121e409",
+          "inputs": "e9041ed7bf3c4797bedbc48167476045356691b3786268bdb31da578045e2a1c"
+        },
+        {
+          "key": "platform200:a-01",
+          "result": "492b2b13ab042ea29cb729098a72eac20cdb32dee839fcb16d708c57648b478e",
+          "inputs": "8679fd927a95282df70517beb691846c49f16f57d6ccef0f773ec65443558056"
+        },
+        {
+          "key": "platform200:a-02",
+          "result": "324b33946f473d6eb9518e4ac8f64cbce107e235aa1f54f7b6b1dc4340c37ea1",
+          "inputs": "4aa2d459dc04ce24af5127bba4c75128ff4927c72874705ef679b74fec5512e1"
+        },
+        {
+          "key": "platform200:a-03",
+          "result": "b09e353188876207b573e4bfb672f3d8f2db20792094512799594e37caedca16",
+          "inputs": "f9bdf16c1d342e0af8862f684d07b25497269c37b251867f0d46d64effadce9e"
+        },
+        {
+          "key": "platform200:a-04",
+          "result": "2f90f2e614b14bdb8f97a4cf6a52ec1cbd8358f89468660930769fd28fd0a530",
+          "inputs": "d702bcaa01b544406a0133a7038cf545066a5d19dd7032fdf8dec662cd90135e"
+        },
+        {
+          "key": "platform200:a-05",
+          "result": "4eeb32dad683ecda19faa8628005582a644770934ef18e8025259f542e03f713",
+          "inputs": "6a9e92103e6996827744e99f6df7e06d944ca254f78fb1eda5215fdbf8a03e8d"
+        },
+        {
+          "key": "platform200:a-06",
+          "result": "8a2db837dd27418a6defa19f1a6d8768da978f7c5fc88f5886694e6142a656f1",
+          "inputs": "8509b1fb10341c46e417179d52b0ff61f07036ac0dc866a45023a79b7bbd14a5"
+        },
+        {
+          "key": "platform200:b-01",
+          "result": "9269405e95e7e0f6de4151a0ff6108a9f888e5d73e5c06eb98ca28b11568162a",
+          "inputs": "07de01e021148db55a6f49ad44240a7c627430d49ab23cc13747a64fa57ad520"
+        },
+        {
+          "key": "platform200:b-02",
+          "result": "b56c881b400c1d0fc03314573cb67e04637cf295c27532edff700732e767b7ba",
+          "inputs": "fbfafa6c8621f82b232fa8456cc776bad0ea95a6051e82eecc93d8ab781d4e2e"
+        },
+        {
+          "key": "platform200:b-03",
+          "result": "8a9926f64df33a027da25847ab2ea828e03f48aeff882d301d0c83cbdc6ca478",
+          "inputs": "72d2155232edf8b59ace8172e1ca018f3032ff3334f759e41d432d12b7dbcd09"
+        },
+        {
+          "key": "platform200:b-04",
+          "result": "48d2d3bab600cd98fde160030bf7366647668cfa691e3b9182f661819bce6040",
+          "inputs": "993f2f40960f04bc19ffc2ee193d96abc61b5c5f49393b8f8691cc7143e092bf"
+        },
+        {
+          "key": "platform200:b-05",
+          "result": "f3f17e6724b27e815dc7632f79044d7dc5cbfe843d765e060e9b89ee8eb9d77c",
+          "inputs": "3f7c48169894850a6e7b2bb1c7c68d933b8b329a1fba86e5cbaa1bb8b43ebb67"
+        },
+        {
+          "key": "platform200:b-06",
+          "result": "c96a00af6e7b3634b10ca9ff9750d8b6571b9c31837c659f12c108de72fb005d",
+          "inputs": "9f4045b71fc2345358d1d6d5b7796731d6923da99a5d9115281ad6065622e62a"
+        },
+        {
+          "key": "platform200:b-07",
+          "result": "fd104a435d94e9f8cb6e8c3dd716b9cf7bcdf445ab6161787d052bb20568c738",
+          "inputs": "a1f210dcc77f11172745df8357ff0668d0af27e807e1fac5e1f6b96d74a727d3"
+        },
+        {
+          "key": "platform200:c-01",
+          "result": "7142abff229fecb939157f5af5665ee11918f4b861c6f055fa7bda71caafbd85",
+          "inputs": "8dc703ceb7a3c04eb118ab52157dcde727771ccbd2eb32e2e0b33171163cc874"
+        },
+        {
+          "key": "platform200:c-02",
+          "result": "6730a18d1ce6643e10bb198687926c1f53c02f6f28841504161aefea090470f5",
+          "inputs": "d25d69e313c10e7a042728821f1bf83642a1276939e6f8dd6d5a59545907c6e5"
+        },
+        {
+          "key": "platform200:c-03",
+          "result": "88f371d0489887f20e466c280af1b219b1e4e6e58dd3167ff0e95d57d32f6652",
+          "inputs": "166e38e3723c36613c62a49de995dbda08dd7b261d4222b18f69b7de30b5250a"
+        },
+        {
+          "key": "platform200:c-04",
+          "result": "e66291e51a5593bf1da2313d6d5b1b34bdb8a0ff50344a1550c1455dfb7b0f51",
+          "inputs": "bc62e0bc93e56ad81210729e437f752521b1aae4ee4860e8cd3b93958f668b78"
+        },
+        {
+          "key": "platform200:c-05",
+          "result": "eb46dc975e113125e10ab7ca34a28218feb8b6cd40141f9f7e056e492bd3241f",
+          "inputs": "bd280d8891d125d3cf110aab5308b659ca9065a28b54b51fb7ff69ecd1a6b001"
+        },
+        {
+          "key": "platform200:c-06",
+          "result": "4be821c51b0bc6b45d076fc30420b02fc6bf9a6cc481d335d9cc41c0e43708e4",
+          "inputs": "2a0195e64257f91b939268a66070b904936c43b9f92ecbc8c65614b2dbd9a106"
+        },
+        {
+          "key": "platform200:c-07",
+          "result": "51dd5ede8a131d8b54a569ba231e33037b5e86c7a9fe3e7f72cc030b27d15eaf",
+          "inputs": "ab48462825853cd45c107de841ae0585772d355d3cc301748568dafe20436581"
+        },
+        {
+          "key": "platform200:c-08",
+          "result": "434df426e4c57e2a1dd3c67bfd5499483688e7e7302ab8a2d2bb366ca4e189dd",
+          "inputs": "350c05f28828eff38a8b232797c252b9924c7392224f412045a9cda34ad2b68a"
+        },
+        {
+          "key": "platform200:relations",
+          "result": "110d2dfd9a73bed0275ec30d13051f711838d06153a26e8679bb93333b1065fb",
+          "inputs": "3cd0e759dab99ddb6ba3ded9805dfef226ead3d7d1de6f406517264cc2418771"
+        },
+        {
+          "key": "platform200:ownership",
+          "result": "1a85c6e881ef6a8ca2feafd0edf6ad8f5d47c334e278e509a38bb6a8ce4f8a9d",
+          "inputs": "3c1d1ba7870597fa9d67a3b9fe86f1dc735ac8012fc64526d7574c3d842a8b89"
+        },
+        {
+          "key": "platform200:maintenance",
+          "result": "4d4a3d490d8150f6914b8b97fa06f0491fce0cf7aea998730628b654579585b7",
+          "inputs": "3b8b28024b071fd5c9e7452fc43d07a74851792a0b02de6a6e9b0c3fbd7d6726"
+        },
+        {
+          "key": "platform200:entry",
+          "result": "b2b4d674b325d99c02cfb9700c801a29e43234aa152d6c6d6bcc983398438058",
+          "inputs": "c4089f40834f8677a3212fb881b309806e631f6cea6d04d00eb88e36ecfc573a"
+        },
+        {
+          "key": "omni393.core.records-10",
+          "result": "7581b5f92e4fc4af941aa03591d9cc7d16215bb7723f93d77b9228d054bb2461",
+          "inputs": "4bf5c1fc734047c38004e78b27263e903f0d8baf82248dd04fad2c37fed4c0fc"
+        },
+        {
+          "key": "omni393.core.records-11",
+          "result": "388c57b6daba07270c5becdd6bec8e8ae0c412075781cadcbbc423c84d49617f",
+          "inputs": "57de75512c2318ffb1f5fa84f938104561dd2c69ec71346ee31a8a2db15e0d8d"
+        },
+        {
+          "key": "omni393.core.records-12",
+          "result": "a262461146b51da7a8c300a9c240c9a72e1926025fe031b08714349361c2c05b",
+          "inputs": "8d1de2183cac4a3e6a34372bfe8600cc5994327243ea301de8c434d30da1ce92"
+        },
+        {
+          "key": "omni393.surface.records-04",
+          "result": "b01220976f830c9525198caa3df0d7697e689af20ab8c238e36c17ce270d2c97",
+          "inputs": "080094dba61aaf2c9f61424390fbec05c25ccba672a5054f379f369fb1ffbfb8"
+        },
+        {
+          "key": "omni393.validation.records-04",
+          "result": "c4f3e86c1769cb5f959b00028b2254260f94454cc3e149a1694918748b82f88e",
+          "inputs": "5c2cdbe8f8483d91b27de89831f2596d0f51c7a91394e9409ec9a0970363080e"
+        },
+        {
+          "key": "omni393.core.records-14",
+          "result": "a4fadaeacb8a8b9b23ef454d8114aa3533377c13689b27aebbf179dc5079bdc2",
+          "inputs": "0e45878f98cf0b65091c20067be46aa97e724fc38ebbe08b1665d56afdfaaf6e"
+        },
+        {
+          "key": "omni393.core.records-15",
+          "result": "c99927e75d0746a7debe0020fae60d81f28a60245e7534f7b84d5e9e94bc77dd",
+          "inputs": "d9be1ef6a4d42ae18f56d8340d724e8f23e55f9a84b4558e3d04728e48e49f87"
+        },
+        {
+          "key": "omni393.core.records-16",
+          "result": "5cc195492b27d67bc0d52d8e4fd6b53bd5efd9eb6615da169b0511aee79b000b",
+          "inputs": "bbf307b1a040ede21d32e3e9aa0c3c0bf0784cfe7de73223c0843afc2924d120"
+        },
+        {
+          "key": "omni393.surface.records-08",
+          "result": "1f636a3b947d52961a4b4626888d890087078d32d15bf2be45646078a1db8915",
+          "inputs": "839851a62bba1eb21afd2848d47a37f76f00b63a5df71d975ec966f0cd0da683"
+        },
+        {
+          "key": "omni393.surface.records-10",
+          "result": "e903875aabb4b40581aaedc08421e90b18ef780f6b508c3c72ee1797ef51a386",
+          "inputs": "1172471a07295500f6f0009608ed4bf60500b2b7c3fc54365d2828e15a4a5718"
+        },
+        {
+          "key": "omni393.core.records-13",
+          "result": "95593ebdca78a297f1c34055953efb8e66cb0e3f28eea116e3ee54a609f8afb5",
+          "inputs": "ac3ff88ea7585574e77162b277f3bcc637b4e78a52aa0ba067f83a9ccd652999"
+        },
+        {
+          "key": "omni393.validation.records-08",
+          "result": "45fd91d35ed677333f702b28e3d707d73b3cf3cc5c679299405abee49f5d2544",
+          "inputs": "a3907beb6e4ce132b0e76bd7ff9b080358dde71e88d5c683014995218e21fdad"
+        },
+        {
+          "key": "omni393.surface.records-01",
+          "result": "3a37ac7aeb3558705ded3e7d2679d9d80d4c861831908197ee851910427cd237",
+          "inputs": "9392da6c182da4e4f979e02f184741a5236ecee140311a3a1a41d56f1934aaf2"
+        },
+        {
+          "key": "omni393.core.records-17",
+          "result": "f5888611d4a3be6ee5f5fbd71da4f673b4a25923513d4ed944ee355eeac72460",
+          "inputs": "41d9dac5eb94487bdd10cdada03382543ec0036511024fcdf191dcec53667201"
+        },
+        {
+          "key": "omni393.core.records-18",
+          "result": "2a115e3a83643e40a3393b3a07a4253d3eb4fea3232748dbc9c04bfe8746facd",
+          "inputs": "86a077995b592c2df8b7c492670af921f1c7abd1b956f1f19a70e9a82a43c674"
+        },
+        {
+          "key": "omni393.validation.records-01",
+          "result": "1acaa957293201a9e80df0226253aee571196d87f373386fbd5624049b725c1e",
+          "inputs": "800f34050f87676b2362de1f896c6212ecfd636e689b05123f6e3cf2d6c33fdf"
+        },
+        {
+          "key": "omni393.surface.records-03",
+          "result": "62b50a58bc9a14cf03f4da99da60c651130e04c3228c2f79333c475115c3b3a6",
+          "inputs": "ca7e09802a591aaea2517f0b702dac648f057605366662d5c48eb0fb59112c24"
+        },
+        {
+          "key": "omni393.surface.records-09",
+          "result": "f54dd94d65f3e4258a37e66144ced26642186cbd171c1ae282de974471bd0b6f",
+          "inputs": "e3dd06ada70354ed8c6dbd3f5347b459bb1d118e136f9cd65131995dc52e61d5"
+        },
+        {
+          "key": "omni393.validation.records-07.shard-01",
+          "result": "1d9f776a86a5c98077c94897cbd19a649d7a435c4103124e7f431e97b85e5127",
+          "inputs": "4943df1ecbb99d2e3628754c1e372b7e9b02dc6ddaf3d40e43d84b1c96f206cb"
+        },
+        {
+          "key": "omni393.validation.records-07.shard-02",
+          "result": "e498799ec8604b88786ed6dd67e94e67affe4088248dc6d1a315295a57048d5d",
+          "inputs": "a5c15042c373979b05564ebc315386b3dfd056b9f4b773c57f919e70a21edebf"
+        },
+        {
+          "key": "omni393.validation.records-05.shard-01",
+          "result": "157978a08561732e2e75c5aabd8b6167544008ef08731a55095d86d4cacf6105",
+          "inputs": "e91434e5be372a622a91626d894a5c8030c044f98500cad5aa1c93fb31224799"
+        },
+        {
+          "key": "omni393.validation.records-05.shard-02",
+          "result": "da90bae207f3d371107a2f856aa205dfe0c5433e70ed245853a6ff45b1155107",
+          "inputs": "a11a1d72591f63521f8fa925e531e97487f3c7747936937770a3018063c864b5"
+        },
+        {
+          "key": "omni393.validation.records-06.shard-01",
+          "result": "6581c15de1105bc05f97c670a3cac50c9ceabf56e76ad21af6978c1c4c1b894e",
+          "inputs": "f333de92472189a8aff005953e2af8826af939af05c1b9fa7c8b06548ee6935a"
+        },
+        {
+          "key": "omni393.validation.records-06.shard-02",
+          "result": "1c377aa9f6ce5d7f03f2b35469b335aeb9184150620376237e96a95c166ee749",
+          "inputs": "72a2510dead86b5fde8462df9da7a9f27bad125f15232c4897bdf838c81122f5"
+        },
+        {
+          "key": "omni393.validation.records-02",
+          "result": "f4a832e43fd189f7311c0d0fd6600f2d6c8d525f919a73f7c03d4f2d7eb9968b",
+          "inputs": "b6c69dd12737cb2c21ae475ced1c0db822e9b349af38644a05123d1b0ead6555"
+        },
+        {
+          "key": "omni393.surface.records-02",
+          "result": "89737975297fa5b4137366f745c434b89f274f92abbe03a1fb59b19153e799c2",
+          "inputs": "766a074fd100004ddfcedb03cb7df786ea86079ca5d5cad25d51c41ab8073aff"
+        },
+        {
+          "key": "omni393.surface.records-05",
+          "result": "9cf7a9e45c12bd9a8b675187040a6572c51243e995008efc3e4727de975e17dd",
+          "inputs": "08d962647a2394ac24f40b3ae8dc6caa8a1767d1986a6c99f3208a1db3b3a517"
+        },
+        {
+          "key": "omni393.surface.records-06",
+          "result": "22a8ef30578a8338651ad5dcd390bf6288c406868c6b64e0e15f3590b37c1fa8",
+          "inputs": "f7ce64b288f28a8986a46a378b52bc8e37d175e2d2fe7ba1f4982a7b90adec3e"
+        },
+        {
+          "key": "omni393.surface.records-07",
+          "result": "b965bea3cbb857823a4898ba5e612ff29802911ff942222740de5730033eac3f",
+          "inputs": "bb31b1d1de249e7e10337cd18c2a3d6d7e5198a82c2be2909c7ace5d821e201b"
+        },
+        {
+          "key": "s5.operational.l2-cli",
+          "result": "af8db7a793bc9c5329d47628bdb3875a01ab2adf9af943c9e1be49749aa9e067",
+          "inputs": "43150c3062e94e3d68a0ea2197903e9f3327ea760aeccdcf00ce2a470826db25"
+        },
+        {
+          "key": "s5.operational.l3-cli-omni-impact",
+          "result": "297cf00c180bad8b35ade00cc5e96665e0e027ec8837cf0e26025f1125c1482c",
+          "inputs": "73fa60063f3a6b95abcfbb28b8a658c23578cb5ffffa525a5fd1d44e9c75c21d"
+        },
+        {
+          "key": "s5.operational.l4-cli-omni-maintenance",
+          "result": "4907797882de48e97e85be5db0c8b710f76d856d9ffcfd333288d0a37e05a978",
+          "inputs": "9518eeceba5d050f54a076f48b0dc275246720f6a88493b43a588605b28ce3b5"
+        },
+        {
+          "key": "omni393.validation.records-09.shard-01-delta",
+          "result": "9af2386ea242b5e59a870fbc958851bd5c8330a00558e177c9371a2fd8de687f",
+          "inputs": "92adc1d8d1da36a75ca36229985fbacc8441cbb43d147e017901ec3f5ceb0784"
+        },
+        {
+          "key": "omni393.validation.records-09.shard-01-unchanged",
+          "result": "9c8b9434b4d30923c294f3f30d02ce009e21344d6b0cbe9d90781ea8207f3b2d",
+          "inputs": "b8db8df967017eb8f8d5fde6a60d311ef72ac16f076a507622d9e5336ec4b886"
+        },
+        {
+          "key": "omni393.validation.records-09.shard-02-delta",
+          "result": "46fc9bf9c3c9c7ae9a1ad9187e45ce0dd9739b5bd8f3c7d73febd90966d2f1fd",
+          "inputs": "507dba48c3089954cbdba36fedd5ae3b5493dd7ee41696f904f6f9c2c9a36210"
+        },
+        {
+          "key": "omni393.validation.records-10.shard-01-delta",
+          "result": "9d4290aaa4461cae8352b182c69d124538ff24e384a0c33064342125ddbeec61",
+          "inputs": "02cd831658f8288f5bc0855bca2d99169e9ece53cae9193f3b2485b3ad433b93"
+        },
+        {
+          "key": "omni393.validation.records-10.shard-01-unchanged",
+          "result": "ee781bdf4fe7000923b65f823f3fbca229f673ee45bfeeb80d6360e83382bd80",
+          "inputs": "31b26f801639872904ffbb67c2817db2768db9ae03b068e214617aada620eb4c"
+        },
+        {
+          "key": "omni393.validation.records-10.shard-02-delta",
+          "result": "7798d0454f9c27b0751631aa8bed38b9b483bc601a2529da3b25bfc699e7f0db",
+          "inputs": "7025eec33006a805253889a22f033b21e70ecb6d543757df2a67a36f4df1521b"
+        },
+        {
+          "key": "omni393.validation.records-03",
+          "result": "635fbf8eb49fcbbc24c768bdbe8171c75a37cddf9c1c3627322c911b806307c6",
+          "inputs": "fd6b0f360fa8933bd9d6ff2ade92c83632e2a77698479fcd76f443a6f296205e"
+        }
+      ],
+      "prepared_sha256": "559517ee3dc17e975953a310f5b82dc3179b571c1db5502a3c970445037531b8"
+    },
+    {
+      "id": "S5-add",
+      "candidate_id": "2eb313fe548d6174e33522e71affe0908587bfa3df057b1ec8a786d082576655",
+      "contract": "ef277f21bb3d897774223cf2735ed6d90b3eb1b10ca3019aa7fb2e2a330284c9",
+      "criteria_count": 141,
+      "criteria_sha256": "deff550239a2eb552d4f14fed08fdb7c1986176cd5fa1ed8cdb484def89f993c",
+      "entry_count": 82,
+      "entry_vector_sha256": "2201465c070eb5c402359b4102e0c90c703b1fdb1ccc8f164520641e7be205be",
+      "criteria": [
+        "Omni: C1",
+        "Omni: C2",
+        "Omni: C3",
+        "Omni: C4",
+        "Omni: C5",
+        "Omni: C6",
+        "Omni: C7",
+        "Nix: Account for all 11 paths and distinguish source evidence, historical documentation and execution.",
+        "Nix: Trace flake inputs, Nix package and Omni/Node/Electron/Bun integration from supplied source; identify declared boundaries and supported uncertainty.",
+        "Nix: Explain toolchain configuration and validation controls with exact source ranges, no inference of successful build or host execution.",
+        "Nix: Identify distribution and operating limitations without treating source declarations as installed or published proof.",
+        "Hosted CI: Exact inventory for every CI, selector, workflow and entrypoint member, plus partial-excerpt disclosures.",
+        "Hosted CI: Distinguish selection/normalization, snapshot creation and workflow dispatch from hosted execution and result observation.",
+        "Hosted CI: ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER permits only 1 or strict in the targeted CI request; reject 0 here. The authored condition is not a runtime PASS.",
+        "Hosted CI: Distinguish source-declared Nix workflow triggers, verification jobs, and artifact logic from actual toolchain outcomes on the supplied commit.",
+        "Hosted CI 03-ci-runner-and-tests-01: Explain CI request validation, path/package selection, upload, workflow invocation and positive control only where supported; distinguish tests and execution.",
+        "Hosted CI 03-ci-runner-and-tests-01: Each assigned path appears once in accounting, with exact supplied line citations and SHA-bound provenance.",
+        "Hosted CI 03-ci-runner-and-tests-01: Explicitly mark omitted lines and avoid conclusions requiring omitted content; distinguish implementation, configuration, fixture, test and generated material.",
+        "Hosted CI 03-ci-runner-and-tests-01: No claims of tests, workflow, installation or runtime success based solely on source.",
+        "Hosted CI 03-ci-runner-and-tests-02: Explain CI request validation, path/package selection, upload, workflow invocation and positive control only where supported; distinguish tests and execution.",
+        "Hosted CI 03-ci-runner-and-tests-02: Each assigned path appears once in accounting, with exact supplied line citations and SHA-bound provenance.",
+        "Hosted CI 03-ci-runner-and-tests-02: Explicitly mark omitted lines and avoid conclusions requiring omitted content; distinguish implementation, configuration, fixture, test and generated material.",
+        "Hosted CI 03-ci-runner-and-tests-02: No claims of tests, workflow, installation or runtime success based solely on source.",
+        "Hosted CI 03-ci-runner-and-tests-03: Explain CI request validation, path/package selection, upload, workflow invocation and positive control only where supported; distinguish tests and execution.",
+        "Hosted CI 03-ci-runner-and-tests-03: Each assigned path appears once in accounting, with exact supplied line citations and SHA-bound provenance.",
+        "Hosted CI 03-ci-runner-and-tests-03: Explicitly mark omitted lines and avoid conclusions requiring omitted content; distinguish implementation, configuration, fixture, test and generated material.",
+        "Hosted CI 03-ci-runner-and-tests-03: No claims of tests, workflow, installation or runtime success based solely on source.",
+        "Hosted CI 03-ci-runner-and-tests-04: Explain CI request validation, path/package selection, upload, workflow invocation and positive control only where supported; distinguish tests and execution.",
+        "Hosted CI 03-ci-runner-and-tests-04: Each assigned path appears once in accounting, with exact supplied line citations and SHA-bound provenance.",
+        "Hosted CI 03-ci-runner-and-tests-04: Explicitly mark omitted lines and avoid conclusions requiring omitted content; distinguish implementation, configuration, fixture, test and generated material.",
+        "Hosted CI 03-ci-runner-and-tests-04: No claims of tests, workflow, installation or runtime success based solely on source.",
+        "Hosted CI 04-platform-entrypoints-and-nix-workflow-01: Describe entry points and documented toolchain/workflow boundaries; distinguish Nix workflow declaration from the previously assigned Nix implementation.",
+        "Hosted CI 04-platform-entrypoints-and-nix-workflow-01: Each assigned path appears once in accounting, with exact supplied line citations and SHA-bound provenance.",
+        "Hosted CI 04-platform-entrypoints-and-nix-workflow-01: Explicitly mark omitted lines and avoid conclusions requiring omitted content; distinguish implementation, configuration, fixture, test and generated material.",
+        "Hosted CI 04-platform-entrypoints-and-nix-workflow-01: No claims of tests, workflow, installation or runtime success based solely on source.",
+        "Rules: Each assigned rule path must appear exactly once in an evidence inventory, with Git identity or a clearly identified mechanical companion manifest and exact source lines.",
+        "Rules: Separate trigger, observed declared severity, and limitations of each rule family. Cite operative source lines; documentary rule declarations are not execution or successful enforcement.",
+        "Rules: Distinguish dependencies, migration and hygiene/authority rules. Explain checks and reporting defensively. Do not provide exploitation, evasion, or bypass methods. Do not treat declarations as runtime evidence.",
+        "Rules 09-rules-dependencies-files-migrations-01: Account for each dependency, migration or file rule by ID, scope and trigger; distinguish declarations from findings or runtime results.",
+        "Rules 09-rules-dependencies-files-migrations-01: Each assigned path appears once in accounting, with exact supplied line citations and SHA-bound provenance.",
+        "Rules 09-rules-dependencies-files-migrations-01: Explicitly mark omitted lines and avoid conclusions requiring omitted content; distinguish implementation, configuration, fixture, test and generated material.",
+        "Rules 09-rules-dependencies-files-migrations-01: No claims of tests, workflow, installation or runtime success based solely on source.",
+        "Rules 10-rules-security-hygiene-01: Account for each security or hygiene rule by ID, scope and trigger; preserve exception and severity distinctions.",
+        "Rules 10-rules-security-hygiene-01: Each assigned path appears once in accounting, with exact supplied line citations and SHA-bound provenance.",
+        "Rules 10-rules-security-hygiene-01: Explicitly mark omitted lines and avoid conclusions requiring omitted content; distinguish implementation, configuration, fixture, test and generated material.",
+        "Rules 10-rules-security-hygiene-01: No claims of tests, workflow, installation or runtime success based solely on source.",
+        "Rules 10-rules-security-hygiene-02: Account for each security or hygiene rule by ID, scope and trigger; preserve exception and severity distinctions.",
+        "Rules 10-rules-security-hygiene-02: Each assigned path appears once in accounting, with exact supplied line citations and SHA-bound provenance.",
+        "Rules 10-rules-security-hygiene-02: Explicitly mark omitted lines and avoid conclusions requiring omitted content; distinguish implementation, configuration, fixture, test and generated material.",
+        "Rules 10-rules-security-hygiene-02: No claims of tests, workflow, installation or runtime success based solely on source.",
+        "CLI adoption: The adopted body bytes and identity equal the reviewed final body.",
+        "CLI adoption: Account for all 162 inventory paths and preserve each baseline blob and SHA-256 without changing the original inventory.",
+        "CLI adoption: Record the initial producer response as referring to the earlier candidate only; distinguish later corrections and preserve both original final semantic reviews and their exact target.",
+        "CLI adoption: The new producer creates an adoption request/response/recipe for this transport only, not historical authorship or semantic approval.",
+        "CLI adoption: Maintain source-only, custody, complete-S5 and Atlas runtime/binding limitations; no invented execution or inherited binding PASS.",
+        "platform-workspace: Exact inventory for all workspace implementation plus tests/fixtures, with tracked Git identity and evidence ranges.",
+        "platform-workspace: Explain the boundary between registry/module-root resolution and fixture/test evidence. Never report an execution, a full registry audit, or a test PASS from source.",
+        "platform-workspace: When an observed fixture intentionally differs from a live workspace, preserve that authority boundary; avoid reading a fixture as product configuration.",
+        "platform-workspace platform-workspace-resolution: Distinguish resolver inventory and alias identity from registry validation and real filesystem resolution; no folder-name inference.",
+        "platform-workspace platform-workspace-resolution: Catalog validates format, fields, safe normalized relative paths and uniqueness; reconciles bun root-scope registry with declarations by count, name and path.",
+        "platform-workspace platform-workspace-resolution: Resolver rejects duplicate identities, ambiguous or missing matches and alias qualifier mismatches; validates even unused aliases.",
+        "platform-workspace platform-workspace-resolution: Workspace root requires two markers; validates manifest names, ambiguity and toolchain roots; realpath containment and regular-file checks constrain traversal.",
+        "platform-workspace platform-workspace-resolution: Account for seven paths and cite supplied line ranges; module-registry is a partial excerpt, not complete enumeration.",
+        "platform-workspace platform-workspace-resolution: README generated contract is generated text; registry rows are data, not implementation. No execution, release, CI or passing-test claims.",
+        "platform-workspace 02-workspace-fixtures-tests-01: Explain test fixture construction and observed assertions as source evidence, and link them to workspace resolution without claiming execution.",
+        "platform-workspace 02-workspace-fixtures-tests-01: Each assigned path appears once in accounting, with exact supplied line citations and SHA-bound provenance.",
+        "platform-workspace 02-workspace-fixtures-tests-01: Explicitly mark omitted lines and avoid conclusions requiring omitted content; distinguish implementation, configuration, fixture, test and generated material.",
+        "platform-workspace 02-workspace-fixtures-tests-01: No claims of tests, workflow, installation or runtime success based solely on source.",
+        "platform-rules-ci-tests: Each assigned rule path must appear exactly once in an evidence inventory, with Git identity or a clearly identified mechanical companion manifest and exact source lines.",
+        "platform-rules-ci-tests: Separate trigger, observed declared severity, and limitations of each rule family. Cite operative source lines; documentary rule declarations are not execution or successful enforcement.",
+        "platform-rules-ci-tests: Distinguish workflow rules, test controls, and language/code style checks. Cite exact conditions and any declared clearance path; no claim about running these checks.",
+        "platform-rules-ci-tests 07-rules-github-actions-01: Account for each GitHub Actions rule by ID, trigger, scope, severity and exception mechanism where present; preserve rule-specific differences.",
+        "platform-rules-ci-tests 07-rules-github-actions-01: Each assigned path appears once in accounting, with exact supplied line citations and SHA-bound provenance.",
+        "platform-rules-ci-tests 07-rules-github-actions-01: Explicitly mark omitted lines and avoid conclusions requiring omitted content; distinguish implementation, configuration, fixture, test and generated material.",
+        "platform-rules-ci-tests 07-rules-github-actions-01: No claims of tests, workflow, installation or runtime success based solely on source.",
+        "platform-rules-ci-tests 08-rules-tests-language-01: Account for each language or test rule by ID, target, scope and condition; distinguish declarative detection from tests run.",
+        "platform-rules-ci-tests 08-rules-tests-language-01: Each assigned path appears once in accounting, with exact supplied line citations and SHA-bound provenance.",
+        "platform-rules-ci-tests 08-rules-tests-language-01: Explicitly mark omitted lines and avoid conclusions requiring omitted content; distinguish implementation, configuration, fixture, test and generated material.",
+        "platform-rules-ci-tests 08-rules-tests-language-01: No claims of tests, workflow, installation or runtime success based solely on source.",
+        "platform-rules-ci-tests 08-rules-tests-language-02: Account for each language or test rule by ID, target, scope and condition; distinguish declarative detection from tests run.",
+        "platform-rules-ci-tests 08-rules-tests-language-02: Each assigned path appears once in accounting, with exact supplied line citations and SHA-bound provenance.",
+        "platform-rules-ci-tests 08-rules-tests-language-02: Explicitly mark omitted lines and avoid conclusions requiring omitted content; distinguish implementation, configuration, fixture, test and generated material.",
+        "platform-rules-ci-tests 08-rules-tests-language-02: No claims of tests, workflow, installation or runtime success based solely on source.",
+        "platform-guard-policy: List all 11 paths and their exact Git blob IDs in a source inventory. Include source line ranges and label excerpts explicitly.",
+        "platform-guard-policy: No run PASS, permission grant, authorization or product enforcement claim from source inspection.",
+        "platform-guard-policy: Distinguish AGENTS, operative runner policy, explanatory documentation and historical frontend/pilot design. Respect repository rules governing Guardrail, approvals and checks. Indicate which sources are excerpts; avoid reciting unpublished runtime claims.",
+        "platform-guard-policy 06-guard-usage-policy-01: Explain guard policy, ownership, exceptions and workflow as source declarations; distinguish generated documentation, historical guidance and current execution.",
+        "platform-guard-policy 06-guard-usage-policy-01: Each assigned path appears once in accounting, with exact supplied line citations and SHA-bound provenance.",
+        "platform-guard-policy 06-guard-usage-policy-01: Explicitly mark omitted lines and avoid conclusions requiring omitted content; distinguish implementation, configuration, fixture, test and generated material.",
+        "platform-guard-policy 06-guard-usage-policy-01: No claims of tests, workflow, installation or runtime success based solely on source.",
+        "platform-guard-policy 06-guard-usage-policy-02: Explain guard policy, ownership, exceptions and workflow as source declarations; distinguish generated documentation, historical guidance and current execution.",
+        "platform-guard-policy 06-guard-usage-policy-02: Each assigned path appears once in accounting, with exact supplied line citations and SHA-bound provenance.",
+        "platform-guard-policy 06-guard-usage-policy-02: Explicitly mark omitted lines and avoid conclusions requiring omitted content; distinguish implementation, configuration, fixture, test and generated material.",
+        "platform-guard-policy 06-guard-usage-policy-02: No claims of tests, workflow, installation or runtime success based solely on source.",
+        "platform-guard-policy 06-guard-usage-policy-03: Explain guard policy, ownership, exceptions and workflow as source declarations; distinguish generated documentation, historical guidance and current execution.",
+        "platform-guard-policy 06-guard-usage-policy-03: Each assigned path appears once in accounting, with exact supplied line citations and SHA-bound provenance.",
+        "platform-guard-policy 06-guard-usage-policy-03: Explicitly mark omitted lines and avoid conclusions requiring omitted content; distinguish implementation, configuration, fixture, test and generated material.",
+        "platform-guard-policy 06-guard-usage-policy-03: No claims of tests, workflow, installation or runtime success based solely on source.",
+        "platform-guard-policy 06-guard-usage-policy-04: Explain guard policy, ownership, exceptions and workflow as source declarations; distinguish generated documentation, historical guidance and current execution.",
+        "platform-guard-policy 06-guard-usage-policy-04: Each assigned path appears once in accounting, with exact supplied line citations and SHA-bound provenance.",
+        "platform-guard-policy 06-guard-usage-policy-04: Explicitly mark omitted lines and avoid conclusions requiring omitted content; distinguish implementation, configuration, fixture, test and generated material.",
+        "platform-guard-policy 06-guard-usage-policy-04: No claims of tests, workflow, installation or runtime success based solely on source.",
+        "platform-guard-policy 06-guard-usage-policy-05: Explain guard policy, ownership, exceptions and workflow as source declarations; distinguish generated documentation, historical guidance and current execution.",
+        "platform-guard-policy 06-guard-usage-policy-05: Each assigned path appears once in accounting, with exact supplied line citations and SHA-bound provenance.",
+        "platform-guard-policy 06-guard-usage-policy-05: Explicitly mark omitted lines and avoid conclusions requiring omitted content; distinguish implementation, configuration, fixture, test and generated material.",
+        "platform-guard-policy 06-guard-usage-policy-05: No claims of tests, workflow, installation or runtime success based solely on source.",
+        "platform-guard-policy 06-guard-usage-policy-06: Explain guard policy, ownership, exceptions and workflow as source declarations; distinguish generated documentation, historical guidance and current execution.",
+        "platform-guard-policy 06-guard-usage-policy-06: Each assigned path appears once in accounting, with exact supplied line citations and SHA-bound provenance.",
+        "platform-guard-policy 06-guard-usage-policy-06: Explicitly mark omitted lines and avoid conclusions requiring omitted content; distinguish implementation, configuration, fixture, test and generated material.",
+        "platform-guard-policy 06-guard-usage-policy-06: No claims of tests, workflow, installation or runtime success based solely on source.",
+        "Guard engine v3: No residual contradiction between full source capture and limits",
+        "Guard engine v3: Malformed config TOML parse may throw, distinguish it from reported loader errors",
+        "Guard engine v3: Pin CLI exit and JSON sorting to exact supporting lines",
+        "Guard engine v3: Existing factual guard-engine scope and exact 11 pinned paths remain unchanged",
+        "Platform200 preview adoption: Bind each adopted body exactly to donor path, byte length and SHA-256, original layer, authority, source refs and preserved paired documentary summary.",
+        "Platform200 preview adoption: Retain all 200 manifest path/blob/SHA identities, and distinguish the 200-path donor from the 339-path Platform scope.",
+        "Platform200 preview adoption: Preserve build dependencies and navigation; disclose any adapter restructuring separately for independent binding review.",
+        "Platform200 preview adoption: Create new adoption request, recipe and response under the current producer identity; do not impersonate missing historical participants or substitute a public summary for a recovered private receipt.",
+        "Platform200 preview adoption: Treat the original custody oracle and decision records as unavailable unless their exact bytes are recovered; preserve digest pointers without claiming recovery.",
+        "Platform200 preview adoption: Preserve source-only limitations; no fabricated runtime, publication, binding, complete S5 or host execution claims.",
+        "Omni C10 v5: exact body, complete support and new paired source review",
+        "Omni C11: exact donor body, original author provenance and new paired source review",
+        "Platform200: source-tier custody adoption of 26 exact documentary bodies at preview candidate",
+        "Omni C12 corrected exact body and new paired source-only qualification",
+        "Omni C22: exhaustive 16-record source-only paired shard qualification",
+        "Omni C32: exhaustive 12-record source-only paired shard qualification",
+        "Omni C14-C16: exact bodies and independently paired source-only qualification",
+        "Omni C26/C28: preserve all prior approved unchanged records and both exact delta decisions",
+        "Omni C13/C36: exact donor bodies with exhaustive source-only paired qualification",
+        "Omni C19: exact corrected body with independent source-only paired custody qualification",
+        "Omni C17/C18/C29: exact bodies and source-only role-paired qualification",
+        "Omni C21/C27: exhaustive paired coverage of unchanged original records and changed corrected records",
+        "Omni C35: exhaustive source-only paired qualification of two separate corrected shard wrappers",
+        "Omni C33/C34: independently paired source-only qualification separately for the selected indices of each exact shard",
+        "Omni C30: exact v4 body, preserving scoped prior unchanged and staged corrected-record judgments",
+        "Omni C20/C23/C24/C25: exact corrected candidates, scoped paired review and retained prior shard history",
+        "L2-L4 exact corrected narratives and two independent source-only decisions",
+        "C37/C38: paired role decisions over exact scoped delta and explicitly reviewed unchanged original records",
+        "Omni C31: preserve scoped paired v4 and v5 record decisions",
+        "C37/C38: exact accepted-only unchanged record bodies with paired custody adoption; historical opinions remain inputs.",
+        "runtime-import-binding"
+      ],
+      "entries": [
+        {
+          "key": "omni393.core.records-01",
+          "result": "054e0816fba6ec8642e26e8a68eb57c51cfca47233f21cd1810903d58cec5fe4",
+          "inputs": "5f36ad9ba38a99f353ce4872f19ca0c525147ee00436a68b7b9252f7f977127b"
+        },
+        {
+          "key": "omni393.core.records-02",
+          "result": "af7197ace3a84e8a59231bde89e72fd751f97b1c3b3908783783541215f9d292",
+          "inputs": "46c2e97a383471f21c0563b0a2d2988ec909a500d1ff22ad5da265593651f937"
+        },
+        {
+          "key": "omni393.core.records-03",
+          "result": "09c0d34931fd8b866e0cfa5343a917bf80f4188a2762e57a0197db6bb363fec3",
+          "inputs": "c87055f720276b944f4f026dffff52f4815edab37e5efe820f79b120054adfaa"
+        },
+        {
+          "key": "omni393.core.records-04",
+          "result": "0a14033e7df1d1c79556babf36bbd0a59191586b165349c1de3a3fefd2e76638",
+          "inputs": "5069bebb9643cc85bfbf55375365f5f309266446362aae3e1f2d3f8c0856a41f"
+        },
+        {
+          "key": "omni393.core.records-05",
+          "result": "a9e19b436050e51257543bb02272338496b2351b2e161f69945d5bd6df5d89ea",
+          "inputs": "9d5dde4ebb94827f77a460bd7909a147ab05f2ba92b177bf51d0e05eae984ae8"
+        },
+        {
+          "key": "omni393.core.records-06",
+          "result": "24d681bb74f82d5cd075edc6d18604f2f6ea95528e088a6c88684c7f0d9fab55",
+          "inputs": "a9c6f5b31d14f44391d92bd859b73d28fe8f5142e9f14de7e089aba0105c0f1f"
+        },
+        {
+          "key": "omni393.core.records-07",
+          "result": "ef33f9227495ec899e046ae2a55f1d7360dc0bd6d54c76736f6bffa8e18d239c",
+          "inputs": "10402978493dff30a937ec13fb21e2c5fb63726698a149a5216c8c8d67dd4427"
+        },
+        {
+          "key": "omni393.core.records-08",
+          "result": "6453caed673ea09a657522425083053eed736b6879669eb8f720c9d145285cdf",
+          "inputs": "d11dc4b6236a270e1f2eb1dfa4ede9eafc732f9ebc758d1761c077d4024c4012"
+        },
+        {
+          "key": "omni393.core.records-09",
+          "result": "d7c5a9d3b6be2bd78f4fbf18dd8f4758b38ddf446fdc67fcd19cfd6685e01a6e",
+          "inputs": "e34abdfa603025f390e7ac6cc687c753bde0d946e7aa9c24bfef2b75e2357388"
+        },
+        {
+          "key": "s5.nix.source-l1",
+          "result": "5e15d710e8fe8960884ff5e217ee93cd46f14c7fa7d9761d1aa46efe2dc910cc",
+          "inputs": "60460cc5efc4ac0397ebee66614a03590e58c41b19c5fb98c33dae2d1506dc7f"
+        },
+        {
+          "key": "s5.platform.hosted-ci.source-l1",
+          "result": "eaaa3b2b4a0476bdf43ff6e259fc273691ec83077c8302bb56bae17623d986cd",
+          "inputs": "c15e19894ebb1d03980b82376982dffcef5129f5e78e03ae0a3068b6334043a5"
+        },
+        {
+          "key": "s5.platform.rules-deps-safety.source-l1",
+          "result": "0f15754760f23e98daf70541e4e2f11c94a843ef09b22260abfd28caeaba7e5d",
+          "inputs": "4ca7cb1af7a1d017395b4ced6cea8735fa853c5e83a1f14f1637cf06c5f3f13b"
+        },
+        {
+          "key": "s5.cli.source-l1.adopted",
+          "result": "fe51811d72a98bc17321632b2e63d154501e15438c3e3840590fc685db1e0234",
+          "inputs": "cc10a114b5bd3faa97ac8faf33d1f7f4be62ed27a992b7ea5234bcb37aa9a188"
+        },
+        {
+          "key": "s5.platform-workspace.source-l1",
+          "result": "7305b9f4030af25a4c4d740daffe5c95e2f4fbaafe454396ea4ec20f5f44dc85",
+          "inputs": "3a4dc811d15a02ee3aa437aed92f84169759b7e8196a71d36d6c2e439c855494"
+        },
+        {
+          "key": "s5.platform-rules-ci-tests.source-l1",
+          "result": "fddffd088f91de8b2906a6190cb2d607537d90d2907f8bf12fb4bbbf9185e602",
+          "inputs": "c51346723b7a6742f2106c34b11743950d9d5308cfff120236ade364a805a287"
+        },
+        {
+          "key": "s5.platform-guard-policy.source-l1",
+          "result": "5a16db55766cbb86028b2c75822a163840684a2719f97d8cc98ed1733008ccf8",
+          "inputs": "affe05367f3d559f8f27c36c632e3223d83e0a42e652ff870b75e3764b169254"
+        },
+        {
+          "key": "s5.platform-guard-engine.source-l1",
+          "result": "c5f08afc7607f2cc29b39f7561e6c2b5638164b2c6900f6a3f4f5847fa8a49db",
+          "inputs": "89bbe22e1b2c916879b980c27cde69e5637e0ee24c1613cd4d2a93aa61c63939"
+        },
+        {
+          "key": "platform200:manifest",
+          "result": "4a383f059cb62739afe1c2375dca9fab272dc90d5b32fe9ba9f20cc35121e409",
+          "inputs": "e9041ed7bf3c4797bedbc48167476045356691b3786268bdb31da578045e2a1c"
+        },
+        {
+          "key": "platform200:a-01",
+          "result": "492b2b13ab042ea29cb729098a72eac20cdb32dee839fcb16d708c57648b478e",
+          "inputs": "8679fd927a95282df70517beb691846c49f16f57d6ccef0f773ec65443558056"
+        },
+        {
+          "key": "platform200:a-02",
+          "result": "324b33946f473d6eb9518e4ac8f64cbce107e235aa1f54f7b6b1dc4340c37ea1",
+          "inputs": "4aa2d459dc04ce24af5127bba4c75128ff4927c72874705ef679b74fec5512e1"
+        },
+        {
+          "key": "platform200:a-03",
+          "result": "b09e353188876207b573e4bfb672f3d8f2db20792094512799594e37caedca16",
+          "inputs": "f9bdf16c1d342e0af8862f684d07b25497269c37b251867f0d46d64effadce9e"
+        },
+        {
+          "key": "platform200:a-04",
+          "result": "2f90f2e614b14bdb8f97a4cf6a52ec1cbd8358f89468660930769fd28fd0a530",
+          "inputs": "d702bcaa01b544406a0133a7038cf545066a5d19dd7032fdf8dec662cd90135e"
+        },
+        {
+          "key": "platform200:a-05",
+          "result": "4eeb32dad683ecda19faa8628005582a644770934ef18e8025259f542e03f713",
+          "inputs": "6a9e92103e6996827744e99f6df7e06d944ca254f78fb1eda5215fdbf8a03e8d"
+        },
+        {
+          "key": "platform200:a-06",
+          "result": "8a2db837dd27418a6defa19f1a6d8768da978f7c5fc88f5886694e6142a656f1",
+          "inputs": "8509b1fb10341c46e417179d52b0ff61f07036ac0dc866a45023a79b7bbd14a5"
+        },
+        {
+          "key": "platform200:b-01",
+          "result": "9269405e95e7e0f6de4151a0ff6108a9f888e5d73e5c06eb98ca28b11568162a",
+          "inputs": "07de01e021148db55a6f49ad44240a7c627430d49ab23cc13747a64fa57ad520"
+        },
+        {
+          "key": "platform200:b-02",
+          "result": "b56c881b400c1d0fc03314573cb67e04637cf295c27532edff700732e767b7ba",
+          "inputs": "fbfafa6c8621f82b232fa8456cc776bad0ea95a6051e82eecc93d8ab781d4e2e"
+        },
+        {
+          "key": "platform200:b-03",
+          "result": "8a9926f64df33a027da25847ab2ea828e03f48aeff882d301d0c83cbdc6ca478",
+          "inputs": "72d2155232edf8b59ace8172e1ca018f3032ff3334f759e41d432d12b7dbcd09"
+        },
+        {
+          "key": "platform200:b-04",
+          "result": "48d2d3bab600cd98fde160030bf7366647668cfa691e3b9182f661819bce6040",
+          "inputs": "993f2f40960f04bc19ffc2ee193d96abc61b5c5f49393b8f8691cc7143e092bf"
+        },
+        {
+          "key": "platform200:b-05",
+          "result": "f3f17e6724b27e815dc7632f79044d7dc5cbfe843d765e060e9b89ee8eb9d77c",
+          "inputs": "3f7c48169894850a6e7b2bb1c7c68d933b8b329a1fba86e5cbaa1bb8b43ebb67"
+        },
+        {
+          "key": "platform200:b-06",
+          "result": "c96a00af6e7b3634b10ca9ff9750d8b6571b9c31837c659f12c108de72fb005d",
+          "inputs": "9f4045b71fc2345358d1d6d5b7796731d6923da99a5d9115281ad6065622e62a"
+        },
+        {
+          "key": "platform200:b-07",
+          "result": "fd104a435d94e9f8cb6e8c3dd716b9cf7bcdf445ab6161787d052bb20568c738",
+          "inputs": "a1f210dcc77f11172745df8357ff0668d0af27e807e1fac5e1f6b96d74a727d3"
+        },
+        {
+          "key": "platform200:c-01",
+          "result": "7142abff229fecb939157f5af5665ee11918f4b861c6f055fa7bda71caafbd85",
+          "inputs": "8dc703ceb7a3c04eb118ab52157dcde727771ccbd2eb32e2e0b33171163cc874"
+        },
+        {
+          "key": "platform200:c-02",
+          "result": "6730a18d1ce6643e10bb198687926c1f53c02f6f28841504161aefea090470f5",
+          "inputs": "d25d69e313c10e7a042728821f1bf83642a1276939e6f8dd6d5a59545907c6e5"
+        },
+        {
+          "key": "platform200:c-03",
+          "result": "88f371d0489887f20e466c280af1b219b1e4e6e58dd3167ff0e95d57d32f6652",
+          "inputs": "166e38e3723c36613c62a49de995dbda08dd7b261d4222b18f69b7de30b5250a"
+        },
+        {
+          "key": "platform200:c-04",
+          "result": "e66291e51a5593bf1da2313d6d5b1b34bdb8a0ff50344a1550c1455dfb7b0f51",
+          "inputs": "bc62e0bc93e56ad81210729e437f752521b1aae4ee4860e8cd3b93958f668b78"
+        },
+        {
+          "key": "platform200:c-05",
+          "result": "eb46dc975e113125e10ab7ca34a28218feb8b6cd40141f9f7e056e492bd3241f",
+          "inputs": "bd280d8891d125d3cf110aab5308b659ca9065a28b54b51fb7ff69ecd1a6b001"
+        },
+        {
+          "key": "platform200:c-06",
+          "result": "4be821c51b0bc6b45d076fc30420b02fc6bf9a6cc481d335d9cc41c0e43708e4",
+          "inputs": "2a0195e64257f91b939268a66070b904936c43b9f92ecbc8c65614b2dbd9a106"
+        },
+        {
+          "key": "platform200:c-07",
+          "result": "51dd5ede8a131d8b54a569ba231e33037b5e86c7a9fe3e7f72cc030b27d15eaf",
+          "inputs": "ab48462825853cd45c107de841ae0585772d355d3cc301748568dafe20436581"
+        },
+        {
+          "key": "platform200:c-08",
+          "result": "434df426e4c57e2a1dd3c67bfd5499483688e7e7302ab8a2d2bb366ca4e189dd",
+          "inputs": "350c05f28828eff38a8b232797c252b9924c7392224f412045a9cda34ad2b68a"
+        },
+        {
+          "key": "platform200:relations",
+          "result": "110d2dfd9a73bed0275ec30d13051f711838d06153a26e8679bb93333b1065fb",
+          "inputs": "3cd0e759dab99ddb6ba3ded9805dfef226ead3d7d1de6f406517264cc2418771"
+        },
+        {
+          "key": "platform200:ownership",
+          "result": "1a85c6e881ef6a8ca2feafd0edf6ad8f5d47c334e278e509a38bb6a8ce4f8a9d",
+          "inputs": "3c1d1ba7870597fa9d67a3b9fe86f1dc735ac8012fc64526d7574c3d842a8b89"
+        },
+        {
+          "key": "platform200:maintenance",
+          "result": "4d4a3d490d8150f6914b8b97fa06f0491fce0cf7aea998730628b654579585b7",
+          "inputs": "3b8b28024b071fd5c9e7452fc43d07a74851792a0b02de6a6e9b0c3fbd7d6726"
+        },
+        {
+          "key": "platform200:entry",
+          "result": "b2b4d674b325d99c02cfb9700c801a29e43234aa152d6c6d6bcc983398438058",
+          "inputs": "c4089f40834f8677a3212fb881b309806e631f6cea6d04d00eb88e36ecfc573a"
+        },
+        {
+          "key": "omni393.core.records-10",
+          "result": "7581b5f92e4fc4af941aa03591d9cc7d16215bb7723f93d77b9228d054bb2461",
+          "inputs": "4bf5c1fc734047c38004e78b27263e903f0d8baf82248dd04fad2c37fed4c0fc"
+        },
+        {
+          "key": "omni393.core.records-11",
+          "result": "388c57b6daba07270c5becdd6bec8e8ae0c412075781cadcbbc423c84d49617f",
+          "inputs": "57de75512c2318ffb1f5fa84f938104561dd2c69ec71346ee31a8a2db15e0d8d"
+        },
+        {
+          "key": "omni393.core.records-12",
+          "result": "a262461146b51da7a8c300a9c240c9a72e1926025fe031b08714349361c2c05b",
+          "inputs": "8d1de2183cac4a3e6a34372bfe8600cc5994327243ea301de8c434d30da1ce92"
+        },
+        {
+          "key": "omni393.surface.records-04",
+          "result": "b01220976f830c9525198caa3df0d7697e689af20ab8c238e36c17ce270d2c97",
+          "inputs": "080094dba61aaf2c9f61424390fbec05c25ccba672a5054f379f369fb1ffbfb8"
+        },
+        {
+          "key": "omni393.validation.records-04",
+          "result": "c4f3e86c1769cb5f959b00028b2254260f94454cc3e149a1694918748b82f88e",
+          "inputs": "5c2cdbe8f8483d91b27de89831f2596d0f51c7a91394e9409ec9a0970363080e"
+        },
+        {
+          "key": "omni393.core.records-14",
+          "result": "a4fadaeacb8a8b9b23ef454d8114aa3533377c13689b27aebbf179dc5079bdc2",
+          "inputs": "0e45878f98cf0b65091c20067be46aa97e724fc38ebbe08b1665d56afdfaaf6e"
+        },
+        {
+          "key": "omni393.core.records-15",
+          "result": "c99927e75d0746a7debe0020fae60d81f28a60245e7534f7b84d5e9e94bc77dd",
+          "inputs": "d9be1ef6a4d42ae18f56d8340d724e8f23e55f9a84b4558e3d04728e48e49f87"
+        },
+        {
+          "key": "omni393.core.records-16",
+          "result": "5cc195492b27d67bc0d52d8e4fd6b53bd5efd9eb6615da169b0511aee79b000b",
+          "inputs": "bbf307b1a040ede21d32e3e9aa0c3c0bf0784cfe7de73223c0843afc2924d120"
+        },
+        {
+          "key": "omni393.surface.records-08",
+          "result": "1f636a3b947d52961a4b4626888d890087078d32d15bf2be45646078a1db8915",
+          "inputs": "839851a62bba1eb21afd2848d47a37f76f00b63a5df71d975ec966f0cd0da683"
+        },
+        {
+          "key": "omni393.surface.records-10",
+          "result": "e903875aabb4b40581aaedc08421e90b18ef780f6b508c3c72ee1797ef51a386",
+          "inputs": "1172471a07295500f6f0009608ed4bf60500b2b7c3fc54365d2828e15a4a5718"
+        },
+        {
+          "key": "omni393.core.records-13",
+          "result": "95593ebdca78a297f1c34055953efb8e66cb0e3f28eea116e3ee54a609f8afb5",
+          "inputs": "ac3ff88ea7585574e77162b277f3bcc637b4e78a52aa0ba067f83a9ccd652999"
+        },
+        {
+          "key": "omni393.validation.records-08",
+          "result": "45fd91d35ed677333f702b28e3d707d73b3cf3cc5c679299405abee49f5d2544",
+          "inputs": "a3907beb6e4ce132b0e76bd7ff9b080358dde71e88d5c683014995218e21fdad"
+        },
+        {
+          "key": "omni393.surface.records-01",
+          "result": "3a37ac7aeb3558705ded3e7d2679d9d80d4c861831908197ee851910427cd237",
+          "inputs": "9392da6c182da4e4f979e02f184741a5236ecee140311a3a1a41d56f1934aaf2"
+        },
+        {
+          "key": "omni393.core.records-17",
+          "result": "f5888611d4a3be6ee5f5fbd71da4f673b4a25923513d4ed944ee355eeac72460",
+          "inputs": "41d9dac5eb94487bdd10cdada03382543ec0036511024fcdf191dcec53667201"
+        },
+        {
+          "key": "omni393.core.records-18",
+          "result": "2a115e3a83643e40a3393b3a07a4253d3eb4fea3232748dbc9c04bfe8746facd",
+          "inputs": "86a077995b592c2df8b7c492670af921f1c7abd1b956f1f19a70e9a82a43c674"
+        },
+        {
+          "key": "omni393.validation.records-01",
+          "result": "1acaa957293201a9e80df0226253aee571196d87f373386fbd5624049b725c1e",
+          "inputs": "800f34050f87676b2362de1f896c6212ecfd636e689b05123f6e3cf2d6c33fdf"
+        },
+        {
+          "key": "omni393.surface.records-03",
+          "result": "62b50a58bc9a14cf03f4da99da60c651130e04c3228c2f79333c475115c3b3a6",
+          "inputs": "ca7e09802a591aaea2517f0b702dac648f057605366662d5c48eb0fb59112c24"
+        },
+        {
+          "key": "omni393.surface.records-09",
+          "result": "f54dd94d65f3e4258a37e66144ced26642186cbd171c1ae282de974471bd0b6f",
+          "inputs": "e3dd06ada70354ed8c6dbd3f5347b459bb1d118e136f9cd65131995dc52e61d5"
+        },
+        {
+          "key": "omni393.validation.records-07.shard-01",
+          "result": "1d9f776a86a5c98077c94897cbd19a649d7a435c4103124e7f431e97b85e5127",
+          "inputs": "4943df1ecbb99d2e3628754c1e372b7e9b02dc6ddaf3d40e43d84b1c96f206cb"
+        },
+        {
+          "key": "omni393.validation.records-07.shard-02",
+          "result": "e498799ec8604b88786ed6dd67e94e67affe4088248dc6d1a315295a57048d5d",
+          "inputs": "a5c15042c373979b05564ebc315386b3dfd056b9f4b773c57f919e70a21edebf"
+        },
+        {
+          "key": "omni393.validation.records-05.shard-01",
+          "result": "157978a08561732e2e75c5aabd8b6167544008ef08731a55095d86d4cacf6105",
+          "inputs": "e91434e5be372a622a91626d894a5c8030c044f98500cad5aa1c93fb31224799"
+        },
+        {
+          "key": "omni393.validation.records-05.shard-02",
+          "result": "da90bae207f3d371107a2f856aa205dfe0c5433e70ed245853a6ff45b1155107",
+          "inputs": "a11a1d72591f63521f8fa925e531e97487f3c7747936937770a3018063c864b5"
+        },
+        {
+          "key": "omni393.validation.records-06.shard-01",
+          "result": "6581c15de1105bc05f97c670a3cac50c9ceabf56e76ad21af6978c1c4c1b894e",
+          "inputs": "f333de92472189a8aff005953e2af8826af939af05c1b9fa7c8b06548ee6935a"
+        },
+        {
+          "key": "omni393.validation.records-06.shard-02",
+          "result": "1c377aa9f6ce5d7f03f2b35469b335aeb9184150620376237e96a95c166ee749",
+          "inputs": "72a2510dead86b5fde8462df9da7a9f27bad125f15232c4897bdf838c81122f5"
+        },
+        {
+          "key": "omni393.validation.records-02",
+          "result": "f4a832e43fd189f7311c0d0fd6600f2d6c8d525f919a73f7c03d4f2d7eb9968b",
+          "inputs": "b6c69dd12737cb2c21ae475ced1c0db822e9b349af38644a05123d1b0ead6555"
+        },
+        {
+          "key": "omni393.surface.records-02",
+          "result": "89737975297fa5b4137366f745c434b89f274f92abbe03a1fb59b19153e799c2",
+          "inputs": "766a074fd100004ddfcedb03cb7df786ea86079ca5d5cad25d51c41ab8073aff"
+        },
+        {
+          "key": "omni393.surface.records-05",
+          "result": "9cf7a9e45c12bd9a8b675187040a6572c51243e995008efc3e4727de975e17dd",
+          "inputs": "08d962647a2394ac24f40b3ae8dc6caa8a1767d1986a6c99f3208a1db3b3a517"
+        },
+        {
+          "key": "omni393.surface.records-06",
+          "result": "22a8ef30578a8338651ad5dcd390bf6288c406868c6b64e0e15f3590b37c1fa8",
+          "inputs": "f7ce64b288f28a8986a46a378b52bc8e37d175e2d2fe7ba1f4982a7b90adec3e"
+        },
+        {
+          "key": "omni393.surface.records-07",
+          "result": "b965bea3cbb857823a4898ba5e612ff29802911ff942222740de5730033eac3f",
+          "inputs": "bb31b1d1de249e7e10337cd18c2a3d6d7e5198a82c2be2909c7ace5d821e201b"
+        },
+        {
+          "key": "s5.operational.l2-cli",
+          "result": "af8db7a793bc9c5329d47628bdb3875a01ab2adf9af943c9e1be49749aa9e067",
+          "inputs": "43150c3062e94e3d68a0ea2197903e9f3327ea760aeccdcf00ce2a470826db25"
+        },
+        {
+          "key": "s5.operational.l3-cli-omni-impact",
+          "result": "297cf00c180bad8b35ade00cc5e96665e0e027ec8837cf0e26025f1125c1482c",
+          "inputs": "73fa60063f3a6b95abcfbb28b8a658c23578cb5ffffa525a5fd1d44e9c75c21d"
+        },
+        {
+          "key": "s5.operational.l4-cli-omni-maintenance",
+          "result": "4907797882de48e97e85be5db0c8b710f76d856d9ffcfd333288d0a37e05a978",
+          "inputs": "9518eeceba5d050f54a076f48b0dc275246720f6a88493b43a588605b28ce3b5"
+        },
+        {
+          "key": "omni393.validation.records-09.shard-01-delta",
+          "result": "9af2386ea242b5e59a870fbc958851bd5c8330a00558e177c9371a2fd8de687f",
+          "inputs": "92adc1d8d1da36a75ca36229985fbacc8441cbb43d147e017901ec3f5ceb0784"
+        },
+        {
+          "key": "omni393.validation.records-09.shard-01-unchanged",
+          "result": "9c8b9434b4d30923c294f3f30d02ce009e21344d6b0cbe9d90781ea8207f3b2d",
+          "inputs": "b8db8df967017eb8f8d5fde6a60d311ef72ac16f076a507622d9e5336ec4b886"
+        },
+        {
+          "key": "omni393.validation.records-09.shard-02-delta",
+          "result": "46fc9bf9c3c9c7ae9a1ad9187e45ce0dd9739b5bd8f3c7d73febd90966d2f1fd",
+          "inputs": "507dba48c3089954cbdba36fedd5ae3b5493dd7ee41696f904f6f9c2c9a36210"
+        },
+        {
+          "key": "omni393.validation.records-10.shard-01-delta",
+          "result": "9d4290aaa4461cae8352b182c69d124538ff24e384a0c33064342125ddbeec61",
+          "inputs": "02cd831658f8288f5bc0855bca2d99169e9ece53cae9193f3b2485b3ad433b93"
+        },
+        {
+          "key": "omni393.validation.records-10.shard-01-unchanged",
+          "result": "ee781bdf4fe7000923b65f823f3fbca229f673ee45bfeeb80d6360e83382bd80",
+          "inputs": "31b26f801639872904ffbb67c2817db2768db9ae03b068e214617aada620eb4c"
+        },
+        {
+          "key": "omni393.validation.records-10.shard-02-delta",
+          "result": "7798d0454f9c27b0751631aa8bed38b9b483bc601a2529da3b25bfc699e7f0db",
+          "inputs": "7025eec33006a805253889a22f033b21e70ecb6d543757df2a67a36f4df1521b"
+        },
+        {
+          "key": "omni393.validation.records-03",
+          "result": "635fbf8eb49fcbbc24c768bdbe8171c75a37cddf9c1c3627322c911b806307c6",
+          "inputs": "fd6b0f360fa8933bd9d6ff2ade92c83632e2a77698479fcd76f443a6f296205e"
+        }
+      ],
+      "prepared_sha256": "e367b388b5d443a8ff60152e2d2f12ebd844d09ffa591018e5ac668591bc95ed"
+    }
+  ],
+  "remove_reuses_exact_base": {
+    "S2": "b04c339213375eca7dc898045bbd7a038b2678a610ddb176ecb9a0bff36d619c",
+    "S4": "910f21060910cbc2889eea06fd5191d273eb68e32114fd9c995c5dc36fa0b096",
+    "S5": "ed5cdd21217c1dc489462efe2a0b265d80edc9c1e290c32986fee7845c8a6353"
+  }
+}

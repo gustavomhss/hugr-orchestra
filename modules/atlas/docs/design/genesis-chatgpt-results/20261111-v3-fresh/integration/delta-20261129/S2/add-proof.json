@@ -1,0 +1,55 @@
+{
+  "schema": "genesis-membership-staged-native/v1",
+  "action": "add",
+  "candidate": "f6f731f0c4af15e34472799de1297b853ea0c8721410d0acedf1403092a990d5",
+  "exact_old_manifest": "96f735525c18d4d77f43af003cd9f9bbbc2766f3ee78b147bf2fecd422e9cdd2",
+  "membership": {
+    "kind": "present",
+    "version": "acede85fc0a3f952014f2d42ccbd049f2e4b5c0cb0b0bb6ae79ef2a78cdde99b"
+  },
+  "source_observation": {
+    "kind": "present",
+    "version": "63e056c88b34549407702447bfc3c285d761f7c3821b8d3676a4b9d3c52a7365"
+  },
+  "exact_old_plan": {
+    "changed": [],
+    "affected": []
+  },
+  "native_effective_input_vector_matches": true,
+  "selected_entry": {
+    "key": "s2.l1.app-session",
+    "inputs": "8d25aee48a122c9e38e840955d46514b6fed89612151fe6a16a294a104e41304",
+    "result": "bd941c743b39c01f52b2d089cff1feb71ee8780bc1235ca09920c3227bc62384"
+  },
+  "unchanged_entry_binding_count": 12,
+  "parity_result": "bd941c743b39c01f52b2d089cff1feb71ee8780bc1235ca09920c3227bc62384",
+  "expected_affected_after_binding": [
+    "s2.l1.app-session",
+    "s2.l2.app-session",
+    "s2.l3.app-session",
+    "s2.l3.design-tui",
+    "s2.l3.desktop-web",
+    "s2.l4.app-session",
+    "s2.l4.design-tui",
+    "s2.l4.desktop-web",
+    "s2.l4.entry"
+  ],
+  "expected_executed_after_binding": [
+    "s2.l1.app-session"
+  ],
+  "held_invalid_prior_review_control": {
+    "kind": "hold",
+    "reason": "ownership-review",
+    "evidence": [
+      "s2.l1.app-session",
+      "e88507d397c88ff23fa6182105a9fa59bdece0501818dd678cc96fbf6af2009f"
+    ]
+  },
+  "source_head": "13ba42a0ec98e09c2dafc1885d85067289ee308d",
+  "stages": {
+    "status": "STAGED_AWAITING_EXACT_AUTHENTIC_PAIR",
+    "publication": false,
+    "production_generation_switch": false,
+    "model_calls": 0
+  }
+}

@@ -1,0 +1,415 @@
+{
+  "schema": "genesis-s1-runtime-binding-machine-verification/v1",
+  "prepared_sha256": "7312b85864a8c2f6cc131e12f7b7bcc06ba17e7ce55dae87a703bc79de0e5d15",
+  "prepared_bytes": 350124,
+  "candidate_id": "a359547d490a7ac676eb9ef718bfed7b4339b3d3a8e908544dc93c3d5dea5b93",
+  "contract": "9f3829c9ebdd70aa303b9eb1f167bda77adf2f3b1988e98a973205d712ddfce2",
+  "contract_artifact": {
+    "kind": "ownership-contract",
+    "version": 1,
+    "criteria": [
+      "AC-01",
+      "AC-02",
+      "AC-03",
+      "AC-04",
+      "AC-05",
+      "AC-06",
+      "AC-07",
+      "AC-08",
+      "AC-09",
+      "AC-10",
+      "runtime-import-binding"
+    ]
+  },
+  "transport_sha256": "445273fb7da1e80ece141b55952e281928822ce1d1233778b56edd6aad0136e2",
+  "transport_bytes": 334017,
+  "projection_read_attempted": false,
+  "verified_entries": [
+    {
+      "key": "s2.l1.desktop-web",
+      "result": "27e2092e4bd578d34bb0cd3011b95728d4b628920c7e4909915c43142e49b0b1",
+      "inputs": "d2cf0a481114e9e16d392dd3a1577614545f97682de3072cdf6d9b01804765a7",
+      "body_sha256": "a93c5c536094fcb195b8b75f61f829aa7953861f5f99dc2e738d33a15329ebd7"
+    },
+    {
+      "key": "s2.l1.app-session",
+      "result": "bd941c743b39c01f52b2d089cff1feb71ee8780bc1235ca09920c3227bc62384",
+      "inputs": "d2340538beccaee1f20d74a5e5a5ca22ba053e54307af8ba9f74218ad9529053",
+      "body_sha256": "67a2787d0813738c8930a23253c9d185933cc228e997d530056cd4fa98b0b16e"
+    },
+    {
+      "key": "s2.l1.design-tui",
+      "result": "7baaa859ebb117874e48253430260b915f4a711a26764d694039de68fba7b031",
+      "inputs": "6ecb0462e50fc590111e063dbb13d6bbf42a0fcff0c61a2e4f0f01a4174d5778",
+      "body_sha256": "fefce66dcc6d6df262369be203b0b3d780a47c7f299a3a83100c16afe168b7da"
+    },
+    {
+      "key": "s2.l2.desktop-web",
+      "result": "1d2cf9188ccd39cc5657fb24763b8d46e0b14f9688870b34599b89d2b9f5028c",
+      "inputs": "671394af21f794e694fd5f52eff9dddc9a743ddf6fb12ab445125b876af39de1",
+      "body_sha256": "11096947e0b3fcf1cad99378253dfb2b91631085c467294a4f5aba3d17d23b76"
+    },
+    {
+      "key": "s2.l2.app-session",
+      "result": "2ed52ec5baba4777c763e17aedf3460a8ea6df4c3717d94a05852c6da0482a25",
+      "inputs": "4367b578bfa62c8c128792a1d12c9608c7bbf1714b7b50321217d8547b0cc461",
+      "body_sha256": "af02ef01b1b79af95c71465f55d23019b8fc71971a74aef9e9eea9e43256706e"
+    },
+    {
+      "key": "s2.l2.design-tui",
+      "result": "3cc5e2635468df6e73e1b1f592d0f7b706152354530402358181031f41aecd68",
+      "inputs": "5ea2aeefd3a36e507f122f4ddbedbaf3145c4cdaae2edefa169540e0182cd9b3",
+      "body_sha256": "74870b6cafc9f810d51f126c0ed2c8e4717a2742a7ed5aff5642d3b2859b8555"
+    },
+    {
+      "key": "s2.l3.desktop-web",
+      "result": "c768aa20472961222be3ab3f95d23b5ae030b9981e1717db16af3aa2a3f65702",
+      "inputs": "16fc33a59422d27cb4664c187b46371a686bbfa779a1a285680ccc43bab6a860",
+      "body_sha256": "9b32ba16c56b6488d2a27c869ba45b95853fac54eb0d1d0fec0d613e6bd60b62"
+    },
+    {
+      "key": "s2.l3.app-session",
+      "result": "95268fdd6bff548362c5a6236a6b6dc16727852dd63b3ff1ddfd7c07331c3fd0",
+      "inputs": "54e03e5628168945fa65943696565ac8f31e32e89ae325212e9f8a501e301591",
+      "body_sha256": "7611e2ddfb015b2538a2d38a174d383e47bac7e2879e83f9622146ed30cf80b7"
+    },
+    {
+      "key": "s2.l3.design-tui",
+      "result": "3f77baa25cad0ef21847bff3f325478dba06f69c23dae9094c6ee02e83c2d509",
+      "inputs": "9a9a87c4ae98eb46a3b4a5fc6f977e75a7d83f6efcec288f7852f30af8f92177",
+      "body_sha256": "cbd099450a7072e72449b9fd3ef31b5032f171f64f7222405abfce0b88072730"
+    },
+    {
+      "key": "s2.l4.desktop-web",
+      "result": "26ba4e10f4ead5c9443b7d9804b7b7c8aa9d7166350e08f3453748e0695a3199",
+      "inputs": "209b7a1b117e92004b96bd3441de4a52ca3c7428e984ab8140728abcd4a2be22",
+      "body_sha256": "108d1e2b9a1e9d73ea32282a5b9268777088897f42ba8702b16b9b9400f28efa"
+    },
+    {
+      "key": "s2.l4.design-tui",
+      "result": "7a0e27eedc2a116172417159aedfdddf428f2609db8b9104c55012a0926f6629",
+      "inputs": "2c7e12e76a615284dd687720c9e17dd471af2b9ef6081bde81cf34b47036b45e",
+      "body_sha256": "95df746317d4dae69e292f307602d6aa8da5f988a933645f542728458bc1592c"
+    },
+    {
+      "key": "s2.l4.app-session",
+      "result": "8e0368888768de4c6c1e134e47cdc60d12f544fe311152bfb9f4621a264dac0a",
+      "inputs": "6cf9911371dbf8d8f1222cdc200ae6fe46960211dc54bba8d6b8be052ba06035",
+      "body_sha256": "ebcce37651d55c9888bb23eab9fd4d9605482a75e3fa0f75a3b4c5393f10f0f3"
+    },
+    {
+      "key": "s2.l4.entry",
+      "result": "060600df54eb14bab6b17a278bd952afdb1b6bb8999e0dbe2d889d97401a7ff1",
+      "inputs": "60a1fe7754883ddab10db23ccdf6c6e7464af359ef911339cbc8fccf1e2799de",
+      "body_sha256": "e816f0085875b72b53ed35f4fdba2d04efbfb8130ab13c21b11ca0ebf5dde0b1"
+    }
+  ],
+  "verified_references": [
+    {
+      "sha256": "02dbf78b9eb76c894d07c9e498704d2260157b7b10d5e1d159a0fd1037e73e3c",
+      "bytes": 8478,
+      "path": ".orchestra/skills/execute-genesis/references/transport.md",
+      "cas_body": "3585498d51ea14a376935dd52ca7f09466052f673fbb7824849edccf333d4112"
+    },
+    {
+      "sha256": "87a571d85c09dbcc02df7c5360bde9cdca933768fe8bd81e00f044f33eed5ff1",
+      "bytes": 12869,
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/oracles/ownership-v1.json",
+      "cas_body": "ab1bdc7d41e499cdaef978e88325e7a3f5430a8c038149d0ac443379f434431c"
+    },
+    {
+      "sha256": "96c5504f18d269435b60a34e625cd6b40194eabc3be97dc38b20b0eeca2e5a36",
+      "bytes": 6670,
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/corrections/l1-r2/producer-request.md",
+      "cas_body": "6ec34371be6c265f23cadf50932ceba7692af6d6dd51f70a946721dd2fda867e"
+    },
+    {
+      "sha256": "36f70e76e5f5db2954ac27f4d6880700f8abb9541248c06982f2e12967f42146",
+      "bytes": 776,
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/root-u1-maintenance/s2.l1.desktop-web.json",
+      "cas_body": "5a220fd34b1c10962418c45df9d61c0fbb834b3def09394db10803fc281830a7"
+    },
+    {
+      "sha256": "a93c5c536094fcb195b8b75f61f829aa7953861f5f99dc2e738d33a15329ebd7",
+      "bytes": 29075,
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/root-u1-maintenance/s2.l1.desktop-web.md",
+      "cas_body": "5e800bb408b96c79b416a256591542d43f6553ce7e16bc922b9b146902cc9b09"
+    },
+    {
+      "sha256": "af77c091d0ce15342402991674d041a77507843ae455780c4cbc49d5818b93a8",
+      "bytes": 10736,
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/resume-l1/desktop-design-r2-j1.json",
+      "cas_body": "2f3c2464a482eb4089e33c6d4586ac805422642a8797fc4e2ab488a50117ffe6"
+    },
+    {
+      "sha256": "44a86cb5541cb7d56bb949a09e42314bc8a61c311608cefda0d47bd416c9e7f0",
+      "bytes": 10138,
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/resume-l1/desktop-design-r2-j2.md",
+      "cas_body": "aaa42fa8834cdfefb1710a56a668a07cfc52c9145a98594546f494d5122c0c43"
+    },
+    {
+      "sha256": "d21728c386a707bc7d9147f4f74617912032c2bda4e58e1d73e52d7084cd10dd",
+      "bytes": 3110,
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/corrections/l1-r3-app/producer-request.md",
+      "cas_body": "490fd74ea9400d9adfdeec902deb406327fbc4568855bce59fc1873284a5c4da"
+    },
+    {
+      "sha256": "4d30893548b1b9eb018dcee0e1fd408fdad5152e39eb064acf28389a97e0c2ea",
+      "bytes": 1862,
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/corrections/l1-r3-app/producer-response.md",
+      "cas_body": "d6448ec59847ae824fc828ff01f5d3de1040d6c9b86d1da7fa9d5eb264574b2d"
+    },
+    {
+      "sha256": "7507d5d7b5a893750f7a341e930bfae5af9be4d1d08482d8bfdf41a0f3321e2e",
+      "bytes": 6027,
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/resume-l1/app-session-r3-j1.json",
+      "cas_body": "a81c82b0a82cff391776d152b327d0810b7d38a1cf10006716367b7765da0835"
+    },
+    {
+      "sha256": "89e853a37f7001fd37cc612217d330db8e8a18a3497de48ccb56b2c178f3c0f4",
+      "bytes": 6516,
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/resume-l1/app-session-r3-j2.json",
+      "cas_body": "c89a9fc74876fba54d153f690fe35dcb32338721a1dd2b6dd7fc0a3ceddcce9e"
+    },
+    {
+      "sha256": "3abcc717515572a75bb61fcfd5e6f85d541292159e11d52707b99dc017705765",
+      "bytes": 3162,
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/corrections/l1-r2/producer-response.md",
+      "cas_body": "ff63396615c8407c1b045231cdb2c5d1b6bae5d2886a90d89d38e694c0cbe817"
+    },
+    {
+      "sha256": "b71fdac3c9953f93746e55565f0e0132e11a1b0f7a6420d4797f7f59c46cb68d",
+      "bytes": 8795,
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/requests/amended-20261128/l2-desktop-web-dispatch.md",
+      "cas_body": "11e5b3904b73cc137608ea838dc901a519639db41b7a73728135a5b5e3c995fa"
+    },
+    {
+      "sha256": "b621d20549c4bc8fb5111871cd22fa81f3bb55bfdbdaa8996d89365bdf9a16e3",
+      "bytes": 776,
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/root-u1-maintenance/s2.l2.desktop-web.json",
+      "cas_body": "3a6a6c1b43bbfd7e52c399ddb77bf9a4db7ab5fea4ca5a79ff1fec63eab98786"
+    },
+    {
+      "sha256": "11096947e0b3fcf1cad99378253dfb2b91631085c467294a4f5aba3d17d23b76",
+      "bytes": 20611,
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/root-u1-maintenance/s2.l2.desktop-web.md",
+      "cas_body": "3c42c41be87aac85955c25a6578ed23a3d92fa57841c2010190c55bdde2d35f8"
+    },
+    {
+      "sha256": "9ff7fac327b50877af7ad73aaf50a55bc74fa65d178f962ac75b8616ca88756d",
+      "bytes": 507,
+      "path": "script/genesis-s2/amendment/s2.l2.desktop-web-j1.json",
+      "cas_body": "5706421bbd6db85a2141fabae08b99c4fe744e3a76e60334f81dd032b18a8d15"
+    },
+    {
+      "sha256": "65f57dce0ee5d62884033ba08b93c3163100848a634b5c0fb52520a8a7e7a8e3",
+      "bytes": 519,
+      "path": "script/genesis-s2/amendment/s2.l2.desktop-web-j2.json",
+      "cas_body": "bd2f63831e2bbd395165c2910c8aff125a819c2edb046652bd6673859e4c30d1"
+    },
+    {
+      "sha256": "de1fc767452bd2e88f3f455d9dab72624b713ce8dc7831408111ef2712583ded",
+      "bytes": 3226,
+      "path": "script/genesis-s2/amendment/manifest.json",
+      "cas_body": "b8b00e1e04541a7daf302a749a2e7200b06749a65248e61d073211b2ad01f825"
+    },
+    {
+      "sha256": "6da0ed5b427a54ba6d51183535e239e5fc66fea306393f4262c609bbf9ab0769",
+      "bytes": 8795,
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/requests/amended-20261128/l2-app-session-dispatch.md",
+      "cas_body": "f873a9ce1f332e3c2f86bb123d2ecf764da3ee1994fd9ed2e1c1f36dcefa8d8b"
+    },
+    {
+      "sha256": "0cd465cb782425a419f6c52e7056e6d775c28aaae7e7b45e4c94ae7d1f785e60",
+      "bytes": 8543,
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/requests/l2-app-session-dispatch.md",
+      "cas_body": "4d366e868d7400171eb135c5c5b51cf8d904eb3fd14b7d12e30e1a55ead4d662"
+    },
+    {
+      "sha256": "750709c710247b8ca49b87f315cdc3fd56939f021f0203753b94ba89f73f3f72",
+      "bytes": 26598,
+      "path": "script/genesis-s2/amendment/s2.l2.app-session-response.json",
+      "cas_body": "a0755ab28e596b9ec993e5605a9470892deb72d0f92af034b7c1c5408b863c5d"
+    },
+    {
+      "sha256": "872cefe7fd2d7731ffe80ec8660da1d8f0673e0708d80ce10aa27c799e5c0e66",
+      "bytes": 699,
+      "path": "script/genesis-s2/amendment/s2.l2.app-session-j1.json",
+      "cas_body": "ac5486b889622b82b2304c87ae41e61036525b6c7a4bc1d88e0ed8c3ac50194e"
+    },
+    {
+      "sha256": "a410b544967e258050bcc00d23d1fabe0ab4ad6420ba45896f29a3ab1afe2e44",
+      "bytes": 636,
+      "path": "script/genesis-s2/amendment/s2.l2.app-session-j2.json",
+      "cas_body": "3759e5bacd9c7c37817f75d6bb1d78337f2afe1061b16bf68ff0f665761dd071"
+    },
+    {
+      "sha256": "9d7aab86054f2a4a64417a4da025fe1e1455ca5c181959cb622d3a44c313f70f",
+      "bytes": 8792,
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/requests/amended-20261128/l2-design-tui-dispatch.md",
+      "cas_body": "71254e9308c3138d09889562b4c1388eaaa03b2c7c35ca59d70707ee0603fca3"
+    },
+    {
+      "sha256": "bb772f04a0dafd521e20531c31865ce7dc9e999d36ba0b8026e8b63b8fc1af40",
+      "bytes": 8541,
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/requests/l2-design-tui-dispatch.md",
+      "cas_body": "8f096207dfc1ef2710141e195e8934943db081b30e90ca7788231f9765f18a99"
+    },
+    {
+      "sha256": "9991f9cd0692373f2937748a71d5d8dafcbf5e025591d20eba0d05f8a6666660",
+      "bytes": 22164,
+      "path": "script/genesis-s2/amendment/s2.l2.design-tui-response.json",
+      "cas_body": "ebde02373adb68f73ca73a6dd593369273388a275a50a15709d196ea9a2c544c"
+    },
+    {
+      "sha256": "11abafc366b414c96c9f7183ff3d1befbc5abdf6cd83ee7f9e751a848873116a",
+      "bytes": 566,
+      "path": "script/genesis-s2/amendment/s2.l2.design-tui-j1.json",
+      "cas_body": "fc2a28ace94434f8c96070f3a1d3f0713e4ef6b5a67df19a34de7002383a69ac"
+    },
+    {
+      "sha256": "3b37c3b4851b26975dfb5f8ca9f77a292c9def5a87e88e2a56cf06152431d7d0",
+      "bytes": 518,
+      "path": "script/genesis-s2/amendment/s2.l2.design-tui-j2.json",
+      "cas_body": "a0de8e54e6c66412de4ba7692dc1983ab636104c642a3a06a5805ac68a6fc5ef"
+    },
+    {
+      "sha256": "ff214eb6c55241300affe3932ca99403ad9913302804bffc04c64f367e7a1f7e",
+      "bytes": 8597,
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/requests/l3-desktop-web-dispatch.md",
+      "cas_body": "ec174896f4650f418819796cdc4f148c39c6d51e462443c8e2f23f5a8e18c40b"
+    },
+    {
+      "sha256": "ef9e6f78ea487ea630a47a4be0707a30da3cceaa178dcba050b00feba94085ca",
+      "bytes": 776,
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/root-u1-maintenance/s2.l3.desktop-web.json",
+      "cas_body": "17c7ed38a2a9deeebdeb0c9eeb7e7ce1d4ac803a7ce2f1397441f03ba7795727"
+    },
+    {
+      "sha256": "9b32ba16c56b6488d2a27c869ba45b95853fac54eb0d1d0fec0d613e6bd60b62",
+      "bytes": 14715,
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/root-u1-maintenance/s2.l3.desktop-web.md",
+      "cas_body": "75c86d95d63ea0ee48596dd8504cd20aee9294669a07880c777a33d76da90764"
+    },
+    {
+      "sha256": "fdf53d507ac57bbb4b41529164a43a01dd657e65cf838f59fd200d99aef6ce9a",
+      "bytes": 8569,
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l3-r1/j1.json",
+      "cas_body": "2cc784af6c94a2db9ba85d70c28cb5854cc57c0e321505dfd99e908f6909db87"
+    },
+    {
+      "sha256": "ba1d64e8d2ec61f481ecabb82e62005933f9b55a50fbbac20acc8bd3f184b46c",
+      "bytes": 8849,
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l3-r1/j2.json",
+      "cas_body": "24d65f483646dd2af6659021a55456a447f3eb4d0d3250e7fd8527164a3dcc28"
+    },
+    {
+      "sha256": "125f7a8c157d2dfc76f0f118babba54aa4a1896416efa2d307d51be683964f20",
+      "bytes": 8597,
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/requests/l3-app-session-dispatch.md",
+      "cas_body": "88dd4593775eefb0d699ab0241f70e9344dc11ab68e112d4922375c2a78adfe4"
+    },
+    {
+      "sha256": "f5826614974d14622d22bcbaac20ef27e5a47ecbe6b16492cce804626d752572",
+      "bytes": 5018,
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/layers/l3/app-session/response.md",
+      "cas_body": "bd11c51a41c88c7acb1fe474366f82d13bb8d8cb7e16de58ebfdfe0c14f9ced7"
+    },
+    {
+      "sha256": "15d91eb9a18a571488e912a56970783de61eb7d28fef8fce6e138a840d299274",
+      "bytes": 3465,
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/requests/l3-design-tui-r2-correction.md",
+      "cas_body": "d6bc80bf0a531329ca0382a7e58a77a6fb46a66fdb154be1645690c05b7944eb"
+    },
+    {
+      "sha256": "558380c87adac3037418135a8fd439fbef86db51f9ad880d5177bf568d761efa",
+      "bytes": 4659,
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/layers/l3/design-tui/response.md",
+      "cas_body": "e3c3c4d7b8fac6ce32a47a2f5e4d2588f6c6d2581fa5c497f6abbee80d56656f"
+    },
+    {
+      "sha256": "2a5102a2be7dc1acd065c75c75df6d558985a25ef15720221c792ec9b12f6741",
+      "bytes": 5385,
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l3-r2/j1.json",
+      "cas_body": "3ce1496bde0c6ba698d55b0bdd34b07322605bcadb24b4ccbb65a501413f1799"
+    },
+    {
+      "sha256": "fc9edf21cf505d0b0e4fc535e68269e39e540ab2246d67e47bbdc376974f43e0",
+      "bytes": 5456,
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l3-r2/j2.json",
+      "cas_body": "93b4c2e9f6f8ae7e90694ba4bdd061ddbc2b7c24b85327bae24a0f6ffd22b75b"
+    },
+    {
+      "sha256": "2dd13862d3ede895dabea2269bc8d4ec3254e05350042a2ba52c535feb4a3c38",
+      "bytes": 9363,
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/requests/l4-desktop-web-dispatch.md",
+      "cas_body": "f75fdc066c33faf2bd477858c705618bc7d629b5145d19b430f838c0c675fa0b"
+    },
+    {
+      "sha256": "159b3e6ef857280dec41309d958455c190f3c2e03f55b8a218adfa957263aef2",
+      "bytes": 5238,
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/layers/l4/desktop-web/response.md",
+      "cas_body": "c630ec12981c52b5b3a15578debca44208f028862aa4c1a430f476e82c40435e"
+    },
+    {
+      "sha256": "f7ace34ba0721f1b3e24f7a54e9c7dc5f725676e32ea8a4fef3a735997bb1458",
+      "bytes": 10140,
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l4-r1/j1.json",
+      "cas_body": "2af302432fbe7dee74403c3c67dde43d58adb67e923c22041b691479e0ebc3cd"
+    },
+    {
+      "sha256": "14f52c0d412b4f9a7136aea25b4096e2a271ad7bb6458f9bfada2fa9adb42299",
+      "bytes": 10179,
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l4-r1/j2.json",
+      "cas_body": "99fc8d86993f883ceb9ef936da2050e9fcbbeaa79ff6a36ef2fbf2d35d24a8d9"
+    },
+    {
+      "sha256": "8aa7d8c7838111adb949ed2612d6beb44e4e2fd37fb91931c7f7d3aeeb958aec",
+      "bytes": 9361,
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/requests/l4-design-tui-dispatch.md",
+      "cas_body": "f18808ca12fcab8181df2286eb55924b514e3afff8fa6f05737675b428c0454f"
+    },
+    {
+      "sha256": "5b170b0f55a024f8a5573aa83c54dde3e7559a87966263b0438022b373559b3f",
+      "bytes": 6321,
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/layers/l4/design-tui/response.md",
+      "cas_body": "9c18a1297291e14f347a7442221ff656d116f7801bbd7a57bf0fe52aa2faa815"
+    },
+    {
+      "sha256": "0d0932d214322396b93b998dc7665718be7d0e880a87253a5f918f258bdaef4f",
+      "bytes": 9363,
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/requests/l4-app-session-dispatch.md",
+      "cas_body": "5d27384d12275b11f3fe224b8f25c9eb8bc0d28d4bf556c1ee9bc5a56da92b62"
+    },
+    {
+      "sha256": "343226f46bd885afa3c0773adf679e529f6ed7107ba0fbdf851e5646b7a6d293",
+      "bytes": 4682,
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/layers/l4/app-session/response.md",
+      "cas_body": "f65e06d4608aa9e6f298a18f24b8e1d68415577650ff72ceb7a7789fa6cb913a"
+    },
+    {
+      "sha256": "0dff7a29abe4560a5e4a6eb222cc97d56314a72ed0fc8050b3671d05ca3bfc53",
+      "bytes": 3192,
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/requests/l4-entry-r2-correction.md",
+      "cas_body": "b2a1b4d9ff4dc868659e0336f9d9912c528c2cd0134a57966bc41bf8c974d12e"
+    },
+    {
+      "sha256": "a6bdb557360ba300cdcb1a09eaba1159f3c674caabd6bf84319dedfd4516f702",
+      "bytes": 4673,
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/layers/l4/entry/response.md",
+      "cas_body": "e7623fa4f8b140c0ac944e6f224e45711b65ebdc818139a7b27a6da109fd2794"
+    },
+    {
+      "sha256": "81e9685a5fdd63170aa8a5dfafe40bdfe9d8ad2ef36e2580b06ce68f45f7d817",
+      "bytes": 4720,
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l4-r2/j1.json",
+      "cas_body": "dc88b62807dd6ae483369855dad46a90195f45533ccff25ff04bd68c2da0fb99"
+    },
+    {
+      "sha256": "5fb4008812cbe7e5f384aaed31ad4fb8bbbd99b738754b2759c9cd2f7e5cdf7d",
+      "bytes": 4687,
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l4-r2/j2.json",
+      "cas_body": "e6f355b79799fb135c7c4995416384f9167d8c9ad2bfbdc15d2db465cd549f52"
+    }
+  ]
+}

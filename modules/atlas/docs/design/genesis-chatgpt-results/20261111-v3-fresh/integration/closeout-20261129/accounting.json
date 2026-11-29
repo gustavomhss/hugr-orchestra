@@ -1,0 +1,122 @@
+{
+  "schema": "genesis-root-accounting-reconciliation/v1",
+  "recorded_at": "2026-11-29T12:05:25.269426-03:00",
+  "gate": "G1",
+  "state": "BLOCKED",
+  "owner_criterion": "Manter o critério integral",
+  "guarded_local_readonly_subset": {
+    "dedup_key": [
+      "envelope_id",
+      "logical_request_id",
+      "ordinal"
+    ],
+    "selected_groups": {
+      "S1": {
+        "settled": 132,
+        "forward_observed": 132,
+        "terminal_usage_present": 132
+      },
+      "S2": {
+        "settled": 1,
+        "forward_observed": 1,
+        "terminal_usage_present": 1
+      },
+      "S3": {
+        "settled": 1,
+        "forward_observed": 1,
+        "terminal_usage_present": 1
+      },
+      "S2-S3-early": {
+        "settled": 2,
+        "forward_observed": 2,
+        "terminal_usage_present": 2
+      },
+      "S5": {
+        "settled": 438,
+        "forward_observed": 441,
+        "terminal_usage_present": 438,
+        "reserved": 2,
+        "terminal-held": 1
+      }
+    },
+    "unique_rows": 577,
+    "unsettled": [
+      {
+        "group": "S5",
+        "identity_sha256": "3f2814e5d8a9371e3d2471205c4b7abf5e2e75753bb5fdc5ef33eeb1fae25fc7",
+        "state": "reserved",
+        "forward_intent": true,
+        "forward_observed": true,
+        "terminal_seen": false,
+        "slot_released": false,
+        "usage_present": false
+      },
+      {
+        "group": "S5",
+        "identity_sha256": "f8eea762b50d7bf0642dc2bcc6f4e882aff26f2c422d58ea6db12791dc312ae8",
+        "state": "reserved",
+        "forward_intent": true,
+        "forward_observed": true,
+        "terminal_seen": false,
+        "slot_released": false,
+        "usage_present": false
+      },
+      {
+        "group": "S5",
+        "identity_sha256": "b2e27d38e505df223cd8fc738af84a23115c9eefe50e64c2d8f73058af8ebd44",
+        "state": "terminal-held",
+        "forward_intent": true,
+        "forward_observed": true,
+        "terminal_seen": true,
+        "slot_released": true,
+        "usage_present": false
+      }
+    ],
+    "phase_scope": "Selected Mac qualification ledgers. Some rows postdate the original S5 archive and are separate. Missing usage remains reserved/unsettled. Counts exclude opaque historical/native requests and are not a campaign aggregate or invoice."
+  },
+  "original_history": {
+    "S2": {
+      "ledger": {
+        "commit": "d6a678ff4712ecee2abf8dbcad2a79e613df2dd5",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/execution-ledger.jsonl",
+        "sha256": "d8438dfde0e3a6532712514555b8133973b1194e57f635a4b6b007f91c55c2c7",
+        "bytes": 52375
+      },
+      "records": 97,
+      "physical_attempts": "UNKNOWN_WHERE_ORIGINAL_RECEIPTS_ABSENT",
+      "scope": "Ledger events include overlapping snapshots, not physical send counts."
+    },
+    "S3": {
+      "ledger": {
+        "commit": "68fca8e90c3150416e4e7ef8410df1cc42ee9d1b",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/execution-ledger.jsonl",
+        "sha256": "1c1d4392413b374573faa7d3b6c4b9fa3cfb3a26c9a2e5e50afe9df226862423",
+        "bytes": 3400
+      },
+      "physical_attempt_fields": {
+        "UNKNOWN": 4,
+        "FIELD_ABSENT": 2
+      },
+      "scope": "Four UNKNOWN fields, two absent. Six documentary events are not six observed physical attempts."
+    },
+    "earlier_pilot": {
+      "receipt": {
+        "commit": "7389fb4585e7c340290e17537b4554ab31962f3c",
+        "path": "modules/atlas/docs/design/genesis-campaign-results/accounting-inventory-summary-v1.json",
+        "sha256": "556eaba345894c1c395baffb67eeac7aeca347e52f36e600f52f7299e5c32edc",
+        "bytes": 3301
+      },
+      "scope": "Top-level *.dispatch.json files in the preserved layered-pilot campaign directory; not every original campaign or provider request.",
+      "logical_requests": 120,
+      "paired_results": 114,
+      "original_missing_results": 6,
+      "physical_attempts": "UNRECONCILED"
+    }
+  },
+  "remaining": [
+    "Original historical execution envelopes with verifiable authorization and per-attempt durable pre-forward reservation; retry predecessor and terminal outcome or evidence of applicable unresolved disposition.",
+    "For S5, original terminal usage or conforming terminal disposition for the three existing guarded reservations, preserving the reservations where there is no qualifying terminal evidence."
+  ],
+  "new_provider_calls": 0,
+  "new_workflow_dispatches": 0
+}

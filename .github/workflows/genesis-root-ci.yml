@@ -1,0 +1,366 @@
+name: genesis-root-ci
+
+on:
+  push:
+    branches: [genesis-root-ci]
+    paths: [.github/workflows/genesis-root-ci.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: genesis-root-ci
+  cancel-in-progress: false
+
+env:
+  DEV_BASE: 27b465eb273559dfa0bea15485d6b4b3e11ab351
+  ROOT_SOURCE: 9e8a172bbb3cb1c0539fdd0c2c070c0b119e2f41
+  OVERLAY_TREE: 1835608a23b5fd5d6b5a0e6dc7a48a28fd8bf085
+  OVERLAY_COUNT: '172'
+  INTEGRATION: modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration
+  RUNTIME_PIN: 34da8aa2aa2685324894aa3f8c52cfcf6d525b12
+  OLD_PRODUCER_PROOF_PIN: db9b4235022c4df32fe3bfd4faeea8adcd69abb7
+  DELTA_CANDIDATE_DIGEST: 5aec8b24a3220ef99e81f1371c90b84db57deb4381eaf7151879ec44766776f1
+  PRODUCT_PROOF: a9a2b55d1247b572fef91a2b118e883aaf4088c5
+  CANDIDATE_PATH: review-20261129/candidate.json
+  CANDIDATE_DIGEST: 2f2a502d92e8cecad186f7a0bd596aa10a660af5a689e4bfb839e9facfffe7cd
+  GENERATION: ed6fc33024ea2b529aacb0eb3085c99cc753cb206d720a65ea24ef13dd052df8
+
+jobs:
+  integrated-root:
+    name: Exact integrated ROOT delta
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Admit exactly the dev-descended ROOT preview
+        run: |
+          set -euo pipefail
+          test "$GITHUB_SHA" = "$(git rev-parse HEAD)"
+          test "$DEV_BASE" = "$(git show --no-patch --format='%P' HEAD)"
+          test "$GITHUB_REF_NAME" = genesis-root-ci
+          test "$GITHUB_EVENT_NAME" = push
+          test "$DEV_BASE" = "$(git merge-base HEAD origin/dev)"
+          test "$OVERLAY_TREE" = "$(git rev-parse "HEAD:$INTEGRATION")"
+          for ref in "$ROOT_SOURCE" "$RUNTIME_PIN" "$PRODUCT_PROOF" "$OLD_PRODUCER_PROOF_PIN"; do
+            git cat-file -e "$ref^{commit}" || git fetch --no-tags origin "$ref"
+          done
+          test "$OVERLAY_TREE" = "$(git rev-parse "$ROOT_SOURCE:$INTEGRATION")"
+          git diff --check "$DEV_BASE" HEAD
+          evidence="$RUNNER_TEMP/genesis-integrated-root-evidence"
+          mkdir "$evidence"
+          git diff --name-status --no-renames "$DEV_BASE" HEAD > "$evidence/preview-paths.tsv"
+          python3 - "$evidence/preview-paths.tsv" <<'PY'
+          import os, pathlib, sys
+          rows = [line.split('\t') for line in pathlib.Path(sys.argv[1]).read_text().splitlines()]
+          workflow = ['A', '.github/workflows/genesis-root-ci.yml']
+          assert rows.count(workflow) == 1, rows
+          rows.remove(workflow)
+          assert len(rows) == int(os.environ['OVERLAY_COUNT']), len(rows)
+          assert all(mode == 'A' and path.startswith(os.environ['INTEGRATION'] + '/') for mode, path in rows), rows
+          PY
+          # The exact installed Genesis entrypoint and woven snapshot stayed unchanged since the qualified build.
+          git diff --exit-code "$PRODUCT_PROOF" HEAD -- \
+            apps/cli/script/genesis apps/cli/script/build.ts apps/cli/src/commands/commands.ts \
+            apps/cli/src/commands/handlers/genesis.ts modules/atlas/boundary \
+            modules/atlas/packages modules/atlas/package-lock.json
+          git diff --exit-code "$OLD_PRODUCER_PROOF_PIN" "$RUNTIME_PIN" -- \
+            modules/atlas/packages/adapter-io/src modules/atlas/packages/adapter-io/test/genesis-native-recovery.test.ts \
+            modules/atlas/packages/knowledge/src modules/atlas/packages/kernel/src modules/atlas/scripts/genesis-native.ts
+          # Record unrelated dev deltas separately for an auditable reuse boundary.
+          git diff --stat "$PRODUCT_PROOF" "$DEV_BASE" > "$evidence/dev-since-pr-1759.stat"
+          git show --no-patch --format='head %H%ntree %T%nparent %P' HEAD > "$evidence/source.txt"
+          printf 'GENESIS_EPIC_EVIDENCE=%s\n' "$evidence" >> "$GITHUB_ENV"
+
+      - uses: ./.github/actions/setup-bun
+        with:
+          install-flags: --ignore-scripts
+
+      - name: Check applicable Atlas boundary type and generation gates
+        working-directory: modules/atlas/boundary
+        run: |
+          set -euo pipefail
+          bun typecheck 2>&1 | tee "$GENESIS_EPIC_EVIDENCE/boundary-typecheck.log"
+          bun run check:generated 2>&1 | tee "$GENESIS_EPIC_EVIDENCE/boundary-generated.log"
+
+      - name: Typecheck the Atlas package used by the preview
+        working-directory: modules/atlas
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          bun typecheck 2>&1 | tee "$GENESIS_EPIC_EVIDENCE/atlas-typecheck.log"
+
+      - name: Run repository guards with the current dev rule base
+        run: |
+          set -euo pipefail
+          bun run check:guards --base origin/dev 2>&1 | tee "$GENESIS_EPIC_EVIDENCE/repo-guards.log"
+
+      - name: Recompute membership addresses with the pinned Atlas kernel
+        run: |
+          set -euo pipefail
+          scratch="$RUNNER_TEMP/genesis-pinned-membership"
+          mkdir -p "$scratch/kernel/src"
+          ln -s "$GITHUB_WORKSPACE/modules/atlas/node_modules" "$scratch/node_modules"
+          for module in canonical encoder brand; do
+            git show "$RUNTIME_PIN:modules/atlas/packages/kernel/src/$module.ts" > "$scratch/kernel/src/$module.ts"
+          done
+          jq -Sc '.packages["node_modules/@noble/hashes"]' modules/atlas/package-lock.json > "$scratch/current-hash-lock.json"
+          git show "$RUNTIME_PIN:modules/atlas/package-lock.json" | jq -Sc '.packages["node_modules/@noble/hashes"]' > "$scratch/pinned-hash-lock.json"
+          cmp "$scratch/current-hash-lock.json" "$scratch/pinned-hash-lock.json"
+          cat > "$scratch/check.ts" <<'TS'
+          import { id } from "./kernel/src/canonical.ts"
+          const oracle = await Bun.file(process.argv[2]).json()
+          const encoder = new TextEncoder()
+          const addresses = Object.fromEntries(Object.entries(oracle.lanes).map(([lane, spec]) => [lane,
+            Object.fromEntries(Object.entries(spec.members).map(([phase, names]) => {
+              if (phase !== "base" && phase !== "add" && phase !== "remove") throw new Error("Unexpected phase")
+              if (!Array.isArray(names) || new Set(names).size !== names.length || JSON.stringify(names.toSorted()) !== JSON.stringify(names))
+                throw new Error("Unordered or duplicate members")
+              if (names.some(name => !name.startsWith(spec.root + "/"))) throw new Error("Member left the frozen scope")
+              const bytes = Array.from(encoder.encode(names.join("\0")))
+              return [phase, { kind: "present", version: id({ kind: "ownership-membership", version: 2, bytes }) }]
+            }))
+          ]))
+          await Bun.write(process.argv[3], JSON.stringify(addresses, null, 2) + "\n")
+          TS
+          bun "$scratch/check.ts" "$INTEGRATION/delta-20261129/oracle-frozen.json" "$GENESIS_EPIC_EVIDENCE/membership-canonical.json"
+
+      - name: Verify candidate custody and scope of reused proofs
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import gzip, hashlib, json, os, pathlib, subprocess
+
+          def sha(body):
+              return hashlib.sha256(body).hexdigest()
+
+          def git(*args):
+              return subprocess.check_output(['git', *args])
+
+          def read(path):
+              return json.loads(pathlib.Path(path).read_text())
+
+          root = pathlib.Path(os.environ['INTEGRATION'])
+          raw_candidate = (root / os.environ['CANDIDATE_PATH']).read_bytes()
+          assert sha(raw_candidate) == os.environ['CANDIDATE_DIGEST']
+          candidate = json.loads(raw_candidate)
+          assert candidate['generation'] == os.environ['GENERATION']
+          assert candidate['runtime'] == os.environ['RUNTIME_PIN']
+          assert len(candidate['governed_manifests']) == 5
+          runtime = read('apps/cli/script/genesis/runtime.json')
+          assert runtime['revision'] == candidate['runtime']
+          assert sha(gzip.decompress(pathlib.Path('apps/cli/script/genesis/runtime.js.gz').read_bytes())) == runtime['sha256']
+          for field in ('adapter', 'format', 'io', 'binding'):
+              path = 'modules/atlas/packages/adapter-io/src/genesis-native' + ('' if field == 'adapter' else f'-{field}') + '.ts'
+              assert sha(git('show', f"{runtime['revision']}:{path}")) == runtime['implementation'][field]
+          focused = read(root / 'review-20261129/g2-current-focused-ci.json')
+          assert focused['runtime_sha'] == runtime['revision'] and focused['pass_count'] == 9
+          for path, digest in focused['test_file_sha256'].items():
+              assert sha(git('show', f"{runtime['revision']}:modules/atlas/{path}")) == digest
+          expected_controls = {'HO-06', 'HO-08', 'RB-03', 'RB-04', 'RB-05', 'RB-06', 'RB-07', 'RB-12', 'RB-16'}
+          assert {case['id'] for case in focused['cases']} == expected_controls
+          rebuild = read(root / 'u1-rollback-20261129/hosted-ci-receipt.json')
+          repair = read(root / 'u1-rollback-20261129/hosted-pointer-repair-receipt.json')
+          install = read(root / 'runtime-dev-20261129/integration-receipt.json')
+          assert rebuild['result'] == repair['result'] == 'PASS'
+          assert rebuild['run']['id'] == 46283991611 and repair['run']['id'] == 46286920558
+          assert install['hosted_run'] == 46291735197 and focused['run_id'] == 46302797194
+          for key in ('provider_dispatches', 'ledger_replays', 'merge_performed'):
+              assert not focused[key]
+
+          recovery_dir = 'modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/resume-20261128/runtime-qualification/evidence'
+          old_pin = os.environ['OLD_PRODUCER_PROOF_PIN']
+          old_capture = json.loads(git('show', f"{runtime['revision']}:{recovery_dir}/common-ci.capture.json"))
+          old_excerpt = git('show', f"{runtime['revision']}:{recovery_dir}/common-controls-excerpts.md").decode()
+          assert old_capture['run_id'] == 43343953480 and old_capture['runtime_revision'] == old_pin
+          assert old_capture['job_id'] == 131618674434
+          assert '✓ NR1-03 stale transport, scope rebinding and old approval cannot replace the new accepted scope' in old_excerpt
+
+          delta = root / 'delta-20261129'
+          raw_delta = (delta / 'candidate.json').read_bytes()
+          assert sha(raw_delta) == os.environ['DELTA_CANDIDATE_DIGEST']
+          identity = json.loads(raw_delta)
+          assert identity['schema'] == 'genesis-exact-root-delta-candidate/v1'
+          assert identity['generation_under_amendment'] == candidate['generation']
+          assert identity['prior_candidate_sha256'] == sha(raw_candidate)
+          assert identity['runtime'] == runtime['revision']
+          assert identity['candidate_binding_status'] == 'EXACT_INPUT_VECTORS_AWAITING_ACTUAL_DUAL_JUDGMENT'
+          assert identity['global_merge_authorized'] is False
+          assert sha((root / 'owner-historical-exception-20261129.json').read_bytes()) == identity['owner_historical_exception_sha256']
+          roots = {
+              'S2': 'packages/app-shell/src/orchestra/chapters/rag-studio',
+              'S4': 'modules/continuity/src/v2',
+              'S5': 'apps/cli/src/services',
+          }
+          phases = ('base', 'add', 'remove', 'exact-current-file-removal')
+          evidence_names = {
+              'oracle-frozen.json', 'native-binding-vectors.json', 'membership-staged.json',
+              'review-packet.json', 'ledger-reconciliation.json',
+              *(f'{lane}/{phase}-proof.json' for lane in roots for phase in phases),
+          }
+          assert set(identity['file_sha256']) == evidence_names
+          assert {p.relative_to(delta).as_posix() for p in delta.rglob('*') if p.is_file()} == evidence_names | {'candidate.json'}
+          for path, digest in identity['file_sha256'].items():
+              assert sha((delta / path).read_bytes()) == digest, path
+          oracle = read(delta / 'oracle-frozen.json')
+          vectors = read(delta / 'native-binding-vectors.json')
+          staged = read(delta / 'membership-staged.json')
+          packet = read(delta / 'review-packet.json')
+          ledger = read(delta / 'ledger-reconciliation.json')
+          assert oracle['schema'] == 'genesis-exact-membership-oracle/v1'
+          assert vectors['schema'] == 'genesis-membership-binding-vectors/v1'
+          assert staged['schema'] == 'genesis-membership-staged-checkpoint/v1'
+          assert packet['schema'] == 'genesis-membership-binding-review-packet/v1'
+          assert oracle['generation'] == packet['selected_generation'] == candidate['generation']
+          assert oracle['runtime'] == packet['runtime'] == runtime['revision']
+          assert oracle['source_pin'] == packet['source_revision'] == identity['source_baseline']
+          assert oracle['root'] == packet['exact_root_commit'] == identity['previous_root']
+          assert set(oracle['lanes']) == set(packet['lanes']) == set(staged['lanes']) == set(roots)
+          hashes = identity['file_sha256']
+          assert vectors['oracle_sha256'] == staged['oracle_sha256'] == packet['oracle_sha256'] == hashes['oracle-frozen.json']
+          assert staged['native_vectors_sha256'] == packet['full_entry_vector_attachment_sha256'] == hashes['native-binding-vectors.json']
+          assert staged['review_packet_sha256'] == hashes['review-packet.json']
+          assert staged['status'] == 'AWAITING_AUTHENTIC_J1_J2'
+          assert staged['prior_generation_intact'] is True and staged['governed_rebuild'] is False
+          assert staged['new_provider_sends'] == staged['historical_provider_sends_replayed'] == 0
+          assert staged['stage_counts'] == {'candidates': 6, 'candidates_returned_to_exact_base_on_remove': 3, 'new_member_deltas': 3}
+          by_case = {row['id']: row for row in vectors['candidates']}
+          assert len(vectors['candidates']) == len(by_case) == 6
+          assert set(by_case) == {f'{lane}-{phase}' for lane in roots for phase in ('base', 'add')}
+          assert len({row['candidate_id'] for row in by_case.values()}) == 6
+          assert set(vectors['remove_reuses_exact_base']) == set(roots)
+          memberships = read(pathlib.Path(os.environ['GENESIS_EPIC_EVIDENCE']) / 'membership-canonical.json')
+          assert set(memberships) == set(roots)
+          selection = {row['scope']: row['manifest'] for row in candidate['governed_manifests']}
+          checked_cases = {}
+          for lane, scope_root in roots.items():
+              spec = oracle['lanes'][lane]
+              bound = staged['lanes'][lane]
+              assert bound == packet['lanes'][lane]
+              assert spec['root'] == bound['scope_root'] == scope_root
+              assert bound['prior_manifest'] == spec['manifest'] == selection[spec['scope']]
+              assert bound['prior_candidate'] == spec['candidate']
+              assert bound['scope'] == spec['scope'] and bound['owner_key'] == spec['artifact']
+              assert bound['retained_result'] == spec['historical_result']
+              assert bound['retained_body_sha256'] == spec['historical_body_sha256']
+              assert bound['recipe_sha256'] == spec['recipe_sha256'] and bound['verifier_sha256'] == spec['verifier_sha256']
+              assert bound['native_plan_expected_affected_after_binding'] == spec['expected_affected']
+              assert bound['expected_parity_recipe_executions_per_transition'] == spec['expected_executed_on_parity'] == [spec['artifact']]
+              assert spec['leaf'] == bound['leaf_added_and_reverted'] == f'{scope_root}/genesis-membership-proof.ts'
+              leaf = spec['leaf_exact_text'].encode()
+              assert sha(leaf) == spec['leaf_sha256'] == bound['leaf_sha256']
+              leaf_blob = subprocess.check_output(['git', 'hash-object', '--stdin'], input=leaf).decode().strip()
+              assert leaf_blob == spec['leaf_git_blob'] == bound['leaf_git_blob']
+              assert all(line.strip().startswith('//') for line in spec['leaf_exact_text'].splitlines() if line.strip())
+              assert bound['members_digest'] == {key: row['version'] for key, row in memberships[lane].items()}
+              assert bound['original_members'] == spec['members']['base']
+              assert sorted(bound['original_members'] + [spec['leaf']]) == spec['members']['add']
+              assert spec['members']['remove'] == spec['members']['base']
+              before, after = (by_case[f'{lane}-{phase}'] for phase in ('base', 'add'))
+              assert before['contract'] == after['contract'] == spec['historical_contract']
+              assert before['criteria'] == after['criteria']
+              for row, checkpoint in zip((before, after), bound['staged_exact_new_bindings'], strict=True):
+                  assert row['entry_count'] == len(row['entries'])
+                  assert len({entry['key'] for entry in row['entries']}) == row['entry_count']
+                  entry_bytes = json.dumps(row['entries'], ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()
+                  assert sha(entry_bytes) == row['entry_vector_sha256']
+                  assert checkpoint == {key: row[key] for key in checkpoint}
+                  assert len(row['prepared_sha256']) == 64
+              entries_base = {row['key']: row for row in before['entries']}
+              entries_add = {row['key']: row for row in after['entries']}
+              assert entries_base.keys() == entries_add.keys()
+              assert [key for key in entries_base if entries_base[key] != entries_add[key]] == [spec['artifact']]
+              assert entries_base[spec['artifact']]['result'] == entries_add[spec['artifact']]['result'] == spec['historical_result']
+              assert bound['structurally_untouched_other_artifact_payloads_inputs_results'] == len(entries_base) - 1
+              assert before['candidate_id'] == bound['remove_reuses_exact_base_candidate'] == vectors['remove_reuses_exact_base'][lane]
+              for phase in phases:
+                  path = f'{lane}/{phase}-proof.json'
+                  assert bound['evidence_sha256'][phase] == hashes[path]
+                  proof = read(delta / path)
+                  assert proof['action'] == phase
+                  if phase == 'exact-current-file-removal':
+                      old = spec['existing_file_control']
+                      assert proof['live_path'] == old['file']
+                      assert proof['plan']['manifest'] == spec['manifest']
+                      assert sorted(proof['plan']['affected']) == sorted(old['affected'])
+                      assert sorted(row['artifact'] for row in proof['plan']['changes']) == sorted(old['direct'])
+                      assert {row['input'] for row in proof['plan']['changes']} == {'file:' + old['file']}
+                      assert proof['guarded']['kind'] == 'hold' and proof['guarded']['reason'] == 'ownership-input-unavailable'
+                      assert proof['model_calls'] == 0
+                      continue
+                  row = after if phase == 'add' else before
+                  assert proof['schema'] == 'genesis-membership-staged-native/v1'
+                  assert proof['candidate'] == row['candidate_id'] and proof['exact_old_manifest'] == spec['manifest']
+                  assert proof['source_head'] == (spec['added_commit'] if phase == 'add' else oracle['source_pin'])
+                  assert proof['membership'] == memberships[lane][phase]
+                  assert proof['source_observation']['kind'] == ('present' if phase == 'add' else 'absent')
+                  assert proof['native_effective_input_vector_matches'] is True
+                  assert proof['exact_old_plan'] == {'changed': [], 'affected': []}
+                  assert proof['selected_entry'] == (entries_add if phase == 'add' else entries_base)[spec['artifact']]
+                  assert proof['parity_result'] == spec['historical_result']
+                  assert proof['expected_affected_after_binding'] == spec['expected_affected']
+                  assert proof['expected_executed_after_binding'] == spec['expected_executed_on_parity']
+                  assert proof['held_invalid_prior_review_control']['reason'] == 'ownership-review'
+                  assert proof['stages'] == {'status': 'STAGED_AWAITING_EXACT_AUTHENTIC_PAIR', 'publication': False,
+                                             'production_generation_switch': False, 'model_calls': 0}
+              checked_cases[lane] = {'base': before['candidate_id'], 'add': after['candidate_id'],
+                                     'remove': before['candidate_id'], 'staged_native_proof_digests': bound['evidence_sha256']}
+          assert ledger['schema'] == 'genesis-root-prospective-ledger-reconciliation/v1'
+          assert ledger['candidate_generation'] == candidate['generation']
+          assert ledger['runtime_in_candidate'] == runtime['revision']
+          summary = ledger['summary']
+          assert summary['physical_sends'] == summary['reserved_before_send'] == summary['terminally_settled'] == 10
+          assert summary['unresolved_current'] == summary['historical_replays'] == summary['new_calls_for_audit'] == 0
+          assert summary['historical_s5_reserves_preserved'] == 3 and summary['historical_s5_settled'] == 0
+
+          receipt = {
+              'schema': 'genesis-integrated-root-focused-ci/v1',
+              'result': 'PASS_EXACT_PREVIEW_APPLICABLE_GATES',
+              'head': os.environ['GITHUB_SHA'],
+              'tree': git('rev-parse', 'HEAD^{tree}').decode().strip(),
+              'dev_base': os.environ['DEV_BASE'],
+              'root': os.environ['ROOT_SOURCE'],
+              'overlay_tree': os.environ['OVERLAY_TREE'],
+              'generation': candidate['generation'],
+              'candidate_sha256': sha(raw_candidate),
+              'delta_candidate_sha256': sha(raw_delta),
+              'frozen_delta_file_sha256': hashes,
+              'verified_delta_cases': checked_cases,
+              'native_membership_addresses_recomputed': 9,
+              'ledger_criterion_disposition': ledger['criterion_disposition']['state'],
+              'old_producer_control': {
+                  'run': 43343953480, 'job': 131618674434, 'case': 'NR1-03',
+                  'scope': 'Obsolete schema, scope reassignment and old approval refused by the equivalent native paths.',
+                  'log_capture_sha256': old_capture['file']['sha256'],
+              },
+              'runtime': runtime,
+              'run_id': int(os.environ['GITHUB_RUN_ID']),
+              'attempt': int(os.environ['GITHUB_RUN_ATTEMPT']),
+              'gates_executed': ['exact-preview-path-boundary', 'atlas-typecheck', 'atlas-boundary-typecheck',
+                                 'atlas-boundary-check-generated', 'repo-guards', 'candidate-and-reused-receipt-identity',
+                                 'staged-membership-binding-vectors-and-native-addresses'],
+              'reused_runs': [46283991611, 46286920558, 46291735197, 46302797194, 43343953480],
+              'unrun_gates': ['org-wide epic matrices', 'provider-backed campaign cases',
+                              'fresh CLI package build/install', 'governed publication and committed membership rebuild on the exact Mac corpus'],
+              'membership_scope': 'Six staged vectors, nine canonical membership addresses and three exact remove-to-base relations. Publication and rebuild receipts are separate.',
+              'provider_dispatches': 0, 'ledger_replays': 0, 'merge_performed': False,
+          }
+          target = pathlib.Path(os.environ['GENESIS_EPIC_EVIDENCE']) / 'integrated-root-receipt.json'
+          target.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + '\n')
+          PY
+
+      - name: Preserve exact candidate and gate receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-integrated-root-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/genesis-integrated-root-evidence
+          if-no-files-found: error
+          retention-days: 30

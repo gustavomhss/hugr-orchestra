@@ -1,0 +1,54 @@
+{
+  "schema": "genesis-root-selector-repair-hosted-verified/v1",
+  "result": "PASS",
+  "selector_sha256": "12b6ca88aa2c4294f0caf8e7e825cead46bdbdd7046abc32db5150b72b203fcf",
+  "qualification_summary": "Build Linux do seletor reparado exato. Uma fixture isolada fez dois commits reais pelo adapter governado com replace, confirmou uma única reivindicação corrente com recibo válido e releu o sidecar histórico preservado. A operação com os cinco manifestos reais tem recibo independente.",
+  "run": {
+    "id": 46286920558,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46286920558",
+    "attempt": 1,
+    "job_id": 141421552609,
+    "platform": "ubuntu-24.04"
+  },
+  "all_new_run_ids": [
+    46286920558
+  ],
+  "repository": "gustavomhss/hugr-orchestra",
+  "branch": "genesis-s2-ci",
+  "head": "fc505c8b3f16518e3a980ec4a1eb257446d635ca",
+  "tree": "de5947922bac7780ca0f1b9953819f0cdd7d65c7",
+  "runtime_sha": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "selector_bundle_sha256": "5f048b948ce7beb1ef06e4d2e0af6fb04d915e2f000139d25c82f217f274c84e",
+  "prior_passes_reused": 46283991611,
+  "governed_replacement_fixture": {
+    "schema": "genesis-governed-replace-fixture/v1",
+    "result": "PASS",
+    "commits": [
+      {
+        "generation": "37b06f5f1a08b3a772c67555d01e7175c8f07b72d778200e0eb08d260f1a5ea4",
+        "cas": "639097821ccd959adbbf3e7b39bd6f3267306720f9441050653f0b1b3886da94"
+      },
+      {
+        "generation": "b3a4bde52f00a8b5478a65551748dd6a93ff99f77a573a674bb624d245f8fd77",
+        "cas": "02eff4e88714de11fafbd579e1190c33863d3e8cc7c96396547c47c0a4100884"
+      }
+    ],
+    "active_claim_count": 1,
+    "generations": [
+      2,
+      1
+    ],
+    "historical_sidecar_preserved": true,
+    "scope": "Synthetic isolated source through real compose, governed emit, projection and CAS receipt readers"
+  },
+  "artifact": {
+    "id": 15320920640,
+    "sha256": "b2b1f0cc88809f65c42a554aad6df5e1206a8b18437f9e411db5c3edc3ef9b9b",
+    "bytes": 2126,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46286920558/artifacts/15320920640",
+    "verified_download": true
+  },
+  "provider_dispatches": 0,
+  "ledger_replays": 0,
+  "merge_performed": false
+}

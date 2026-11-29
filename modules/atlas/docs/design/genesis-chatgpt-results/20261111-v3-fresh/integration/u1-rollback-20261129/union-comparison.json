@@ -1,0 +1,35 @@
+{
+  "affected_s3_direct_receipts": [
+    "s3-l1-integrations"
+  ],
+  "artifacts": 190,
+  "changed_observations": {
+    "file:apps/desktop/src/main/owned-serve.ts": {
+      "after": {
+        "orchestra.interfaces": "28122bb812879a0d74055dfa877571edd7d3b8ab8cce137ee743fb680b388fd2",
+        "orchestra.s3.agents": "8438b7fcd603f55886652df2da8e3f1316d156edb4aea7012bcd40d49db2ac83"
+      },
+      "before": {
+        "orchestra.interfaces": "8438b7fcd603f55886652df2da8e3f1316d156edb4aea7012bcd40d49db2ac83",
+        "orchestra.s3.agents": "8438b7fcd603f55886652df2da8e3f1316d156edb4aea7012bcd40d49db2ac83"
+      }
+    }
+  },
+  "changed_results": [
+    "s2.l1.desktop-web",
+    "s2.l2.desktop-web",
+    "s2.l3.desktop-web"
+  ],
+  "root_global_candidate_compatible": false,
+  "same_input_key_set": true,
+  "schema": "genesis-root-s2-current-u1-cas-union-comparison/v1",
+  "source_conflicts": {},
+  "source_input_keys": 8888,
+  "successor_conflicts": {
+    "file:apps/desktop/src/main/owned-serve.ts": {
+      "orchestra.interfaces": "28122bb812879a0d74055dfa877571edd7d3b8ab8cce137ee743fb680b388fd2",
+      "orchestra.s3.agents": "8438b7fcd603f55886652df2da8e3f1316d156edb4aea7012bcd40d49db2ac83"
+    }
+  },
+  "successor_input_keys": 8888
+}

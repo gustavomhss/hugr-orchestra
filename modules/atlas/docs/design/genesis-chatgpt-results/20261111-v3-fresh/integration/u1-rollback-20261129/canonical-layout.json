@@ -1,0 +1,140 @@
+{
+  "schema": "s2-u1-native-order-preflight/v1",
+  "baseline_candidate": "e59490a968311b5ec8dbc4236e9b5f54d013b8f738ca9808f8daa667c001ff10",
+  "previous_candidate": "3e4fdc61fce8b537921553ec33b7b25d2b7fe644e356884da4cf734a56782ea6",
+  "corrected_candidate": "a359547d490a7ac676eb9ef718bfed7b4339b3d3a8e908544dc93c3d5dea5b93",
+  "live_input_count": 629,
+  "proof": "Actual observeOwnershipInput and effectiveInputs on the current changed source, plus verified prior receipt, dependency sets and prospective native result identity.",
+  "entries": [
+    {
+      "key": "s2.l1.desktop-web",
+      "touched": true,
+      "old_candidate_vector": "b85c82dc4a16b993842a312665d4c4a8dd77012b1bfa820a0c6fe2afc20a0c5d",
+      "canonical_candidate_vector": "d2cf0a481114e9e16d392dd3a1577614545f97682de3072cdf6d9b01804765a7",
+      "actual_executor_vector": "d2cf0a481114e9e16d392dd3a1577614545f97682de3072cdf6d9b01804765a7",
+      "ordered_hash_changes": true,
+      "result": "27e2092e4bd578d34bb0cd3011b95728d4b628920c7e4909915c43142e49b0b1",
+      "previous_artifact": "94122f9f2e50ddcb296795d4474866603e67d929d1f6e0d9cb67482ebd46ef36"
+    },
+    {
+      "key": "s2.l1.app-session",
+      "touched": false,
+      "old_candidate_vector": "d2340538beccaee1f20d74a5e5a5ca22ba053e54307af8ba9f74218ad9529053",
+      "canonical_candidate_vector": "d2340538beccaee1f20d74a5e5a5ca22ba053e54307af8ba9f74218ad9529053",
+      "actual_executor_vector": "96da3ca09e66f2a0cf12cf0d1b916333ae4ce1a099de42e2c9ebcdb1c2e98ce7",
+      "ordered_hash_changes": false,
+      "result": "bd941c743b39c01f52b2d089cff1feb71ee8780bc1235ca09920c3227bc62384",
+      "previous_artifact": "65ea5a63ab1962ab88744547b8fbad60c4ca19c00752f68b3159245241a5e191"
+    },
+    {
+      "key": "s2.l1.design-tui",
+      "touched": false,
+      "old_candidate_vector": "6ecb0462e50fc590111e063dbb13d6bbf42a0fcff0c61a2e4f0f01a4174d5778",
+      "canonical_candidate_vector": "6ecb0462e50fc590111e063dbb13d6bbf42a0fcff0c61a2e4f0f01a4174d5778",
+      "actual_executor_vector": "09ba2bc3c9f5031f9df7b58c5f8209810405b54f1024797917dbab926d4187e7",
+      "ordered_hash_changes": false,
+      "result": "7baaa859ebb117874e48253430260b915f4a711a26764d694039de68fba7b031",
+      "previous_artifact": "6ed20f0ee1823122a8ad44c43984972f6c58b67339f82649d6ac8b9a74e63469"
+    },
+    {
+      "key": "s2.l2.desktop-web",
+      "touched": true,
+      "old_candidate_vector": "b48bebf1cd1e08c813ab746bbc5fdf75494cb9d61f4ece3e4bae2b77e6a258f6",
+      "canonical_candidate_vector": "671394af21f794e694fd5f52eff9dddc9a743ddf6fb12ab445125b876af39de1",
+      "actual_executor_vector": "671394af21f794e694fd5f52eff9dddc9a743ddf6fb12ab445125b876af39de1",
+      "ordered_hash_changes": true,
+      "result": "1d2cf9188ccd39cc5657fb24763b8d46e0b14f9688870b34599b89d2b9f5028c",
+      "previous_artifact": "91d7724ed01c664f8437378f64b863e802f11b7c423f1dfc686d79558c7d1d6d"
+    },
+    {
+      "key": "s2.l2.app-session",
+      "touched": false,
+      "old_candidate_vector": "4367b578bfa62c8c128792a1d12c9608c7bbf1714b7b50321217d8547b0cc461",
+      "canonical_candidate_vector": "4367b578bfa62c8c128792a1d12c9608c7bbf1714b7b50321217d8547b0cc461",
+      "actual_executor_vector": "53b720eb9e30bafae7cc35d1fb362d097e42a10aba1c0007ab6c59874d918c98",
+      "ordered_hash_changes": false,
+      "result": "2ed52ec5baba4777c763e17aedf3460a8ea6df4c3717d94a05852c6da0482a25",
+      "previous_artifact": "dbc83f5660d49c288c89209a86568effa6926b3ebeb611d710390b1f06a476c2"
+    },
+    {
+      "key": "s2.l2.design-tui",
+      "touched": false,
+      "old_candidate_vector": "5ea2aeefd3a36e507f122f4ddbedbaf3145c4cdaae2edefa169540e0182cd9b3",
+      "canonical_candidate_vector": "5ea2aeefd3a36e507f122f4ddbedbaf3145c4cdaae2edefa169540e0182cd9b3",
+      "actual_executor_vector": "1875d99a5d37b6b4438f79eee61df979327c10fa9c7c529211fb4871b2f9d4b9",
+      "ordered_hash_changes": false,
+      "result": "3cc5e2635468df6e73e1b1f592d0f7b706152354530402358181031f41aecd68",
+      "previous_artifact": "9ab32dec4e917a1aad88a41af879640a3f602dd3738a03ea0f78497d6f46a7a2"
+    },
+    {
+      "key": "s2.l3.desktop-web",
+      "touched": true,
+      "old_candidate_vector": "ecc08453b9fc7aeee3f7c447736d576feedc4c87d8bcfad2d3cff6fe3445600d",
+      "canonical_candidate_vector": "16fc33a59422d27cb4664c187b46371a686bbfa779a1a285680ccc43bab6a860",
+      "actual_executor_vector": "16fc33a59422d27cb4664c187b46371a686bbfa779a1a285680ccc43bab6a860",
+      "ordered_hash_changes": true,
+      "result": "c768aa20472961222be3ab3f95d23b5ae030b9981e1717db16af3aa2a3f65702",
+      "previous_artifact": "21cfec7d78e780c5f21af8557d40b327896624c40fe15db08ef4f945c14aa4ee"
+    },
+    {
+      "key": "s2.l3.app-session",
+      "touched": true,
+      "old_candidate_vector": "a30145969207796c19531d9ba9801d2d018c39ec05d2c0149c717aa4fee59f57",
+      "canonical_candidate_vector": "54e03e5628168945fa65943696565ac8f31e32e89ae325212e9f8a501e301591",
+      "actual_executor_vector": "54e03e5628168945fa65943696565ac8f31e32e89ae325212e9f8a501e301591",
+      "ordered_hash_changes": true,
+      "result": "95268fdd6bff548362c5a6236a6b6dc16727852dd63b3ff1ddfd7c07331c3fd0",
+      "previous_artifact": "0317501ec150275622afeb9b6d87fb1dca7a09f40319bd32e3451b1c27635687"
+    },
+    {
+      "key": "s2.l3.design-tui",
+      "touched": true,
+      "old_candidate_vector": "18dc0ed24aab6dae2960f9b5e91855abd8945dd81d99baf844f4705f5d940a3c",
+      "canonical_candidate_vector": "9a9a87c4ae98eb46a3b4a5fc6f977e75a7d83f6efcec288f7852f30af8f92177",
+      "actual_executor_vector": "9a9a87c4ae98eb46a3b4a5fc6f977e75a7d83f6efcec288f7852f30af8f92177",
+      "ordered_hash_changes": true,
+      "result": "3f77baa25cad0ef21847bff3f325478dba06f69c23dae9094c6ee02e83c2d509",
+      "previous_artifact": "533bfbc22c9ead751ce0a04f279f4354485728a4b8a3d446707530d3bcc3d535"
+    },
+    {
+      "key": "s2.l4.desktop-web",
+      "touched": true,
+      "old_candidate_vector": "1713407e9be6e11479c795e08a9dbe458f44efb1b87d83bbcd8b660f9c6b25be",
+      "canonical_candidate_vector": "209b7a1b117e92004b96bd3441de4a52ca3c7428e984ab8140728abcd4a2be22",
+      "actual_executor_vector": "209b7a1b117e92004b96bd3441de4a52ca3c7428e984ab8140728abcd4a2be22",
+      "ordered_hash_changes": true,
+      "result": "26ba4e10f4ead5c9443b7d9804b7b7c8aa9d7166350e08f3453748e0695a3199",
+      "previous_artifact": "a2dae555b99a9d47f8d50b51b8663a3f1009d20f001611e8cebf38c8cd59512f"
+    },
+    {
+      "key": "s2.l4.design-tui",
+      "touched": true,
+      "old_candidate_vector": "81c431a499250d4b7d06ab4a60af52a0f1d4991dcf08b4ec8e58a008d02a3291",
+      "canonical_candidate_vector": "2c7e12e76a615284dd687720c9e17dd471af2b9ef6081bde81cf34b47036b45e",
+      "actual_executor_vector": "2c7e12e76a615284dd687720c9e17dd471af2b9ef6081bde81cf34b47036b45e",
+      "ordered_hash_changes": true,
+      "result": "7a0e27eedc2a116172417159aedfdddf428f2609db8b9104c55012a0926f6629",
+      "previous_artifact": "6beace1f2562848a915a159ac20798ae6e6191ff02f1401e90583bbc1bb19c58"
+    },
+    {
+      "key": "s2.l4.app-session",
+      "touched": true,
+      "old_candidate_vector": "ac4fa002dca9379d308c875de968bbfdb70d31055ea8b5b12da3531740d00e60",
+      "canonical_candidate_vector": "6cf9911371dbf8d8f1222cdc200ae6fe46960211dc54bba8d6b8be052ba06035",
+      "actual_executor_vector": "6cf9911371dbf8d8f1222cdc200ae6fe46960211dc54bba8d6b8be052ba06035",
+      "ordered_hash_changes": true,
+      "result": "8e0368888768de4c6c1e134e47cdc60d12f544fe311152bfb9f4621a264dac0a",
+      "previous_artifact": "7adf41d439a47bb88786f2c69aa15315e2fe9d6bd96c9e6751207aaa2a672004"
+    },
+    {
+      "key": "s2.l4.entry",
+      "touched": true,
+      "old_candidate_vector": "ce7b3d5e7ac854c3007554bd92b4db4a6ba86161b3c43562b49ed13e757a3c1c",
+      "canonical_candidate_vector": "60a1fe7754883ddab10db23ccdf6c6e7464af359ef911339cbc8fccf1e2799de",
+      "actual_executor_vector": "60a1fe7754883ddab10db23ccdf6c6e7464af359ef911339cbc8fccf1e2799de",
+      "ordered_hash_changes": true,
+      "result": "060600df54eb14bab6b17a278bd952afdb1b6bb8999e0dbe2d889d97401a7ff1",
+      "previous_artifact": "1207d11e5571f555636241fa2beb79445348a93ffcfefb0556f092357f81e979"
+    }
+  ]
+}

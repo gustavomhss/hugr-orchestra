@@ -1,0 +1,17 @@
+{"check":"carrier","scope":"orchestra.interfaces","manifest":"c3a999d3dd5337b557ddf60cf64c9360cb876bd5a599117c50b6a0dddda68259"}
+{"check":"carrier","scope":"orchestra.s1","manifest":"0d16554eacd7cc2c1536aaeb160bb1c6f7098eb746375dbfb078f7b375396b7e"}
+{"check":"carrier","scope":"s5-isolated-20261129","manifest":"31dfbda4adf70be676c6274e02bc61134f6375361f12e3d8b46dc8a5d9dcee99"}
+{"check":"carrier","scope":"orchestra.s3.agents","manifest":"f66aab3e1fff1f681978bcbbe8f5c3e736db3c7bef0223400c2cc07d1337bfc4"}
+{"check":"carrier","scope":"atlas-continuity-rag-genesis","manifest":"1e3bfc98a0b0bb0ea03b8482d4285396491a85329b28f6e1f3970912325cb2c3"}
+55 |   const projection = store.loadProjection()
+56 |   const rows = [...(projection?.current.values() ?? [])].filter(row => row.scope === scope && row.slot === "ownership")
+57 |   if (rows.length === 0) return { generation: null }
+58 |   if (rows.length !== 1) throw new Error("root selection ambiguous")
+59 |   const prepared = prepareClaimReceipts(store, rows[0]!)
+60 |   if ("rejected" in prepared) throw new Error(prepared.rejected)
+                                             ^
+error: invalid claim receipt: every claim requires its own matching CAS fact, place and optional answer
+      at carrier (/private/tmp/orchestra-s5-runtime-prepare/modules/atlas/scripts/genesis-root-isolated-parallel.ts:60:41)
+      at /private/tmp/orchestra-s5-runtime-prepare/modules/atlas/scripts/genesis-root-isolated-parallel.ts:183:37
+
+Bun v1.3.14 (macOS x64)

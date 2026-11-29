@@ -1,0 +1,25 @@
+{
+  "schema": "genesis-isolated-native-runtime-install/v1",
+  "state": "PINNED_ATLAS_CONTRIBUTOR_RUNTIME_INSTALL_AND_READ_PASS",
+  "source_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "os": "Darwin",
+  "arch": "x86_64",
+  "install": "git archive exact modules/atlas into a fresh prefix; npm ci offline; bun typecheck; bun scripts/genesis-native.ts read",
+  "package_lock_sha256": "4c803d72c912cc528f2bc2e66eb4be5cccf5f5461066b2c73af5eb2192cd20c1",
+  "implementation_hashes": {
+    "adapter": "07c8103ef3809ff6d91e8678fa4193e397706a93f7705fc990aaa29d32d44a84",
+    "format": "fe68c090812df6c15fc2dab9d36ec79315e8198908bc7e8570859454da600e21",
+    "io": "04d04c1ad64d5f8f916d5416df650d23e13aba997ad19baf78e6ec32e9397983",
+    "binding": "ef424a0b5bdb9590f48b8b21b418de1aa033189578790c0bb93a92e1c1d38021"
+  },
+  "read_receipt": {
+    "manifest": "96f735525c18d4d77f43af003cd9f9bbbc2766f3ee78b147bf2fecd422e9cdd2",
+    "result": "95268fdd6bff548362c5a6236a6b6dc16727852dd63b3ff1ddfd7c07331c3fd0",
+    "receipt": "4fa37335ac69825d8f109acb4eb938a3893f54848646cb44aaee3341ce418e35",
+    "historical": false
+  },
+  "read_body_sha256": "7611e2ddfb015b2538a2d38a174d383e47bac7e2879e83f9622146ed30cf80b7",
+  "orchestra_dev_cli_proof": false,
+  "product_test_suites_run": false,
+  "new_provider_calls": 0
+}
