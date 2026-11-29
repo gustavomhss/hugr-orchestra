@@ -2,6 +2,7 @@
 //! plays the supervisor on the other end of a real socketpair (Unix) or named pipe (Windows), so every
 //! outcome is driven by frames, never by sleeps.
 
+mod batch;
 mod channel;
 mod deadlines;
 mod frames;

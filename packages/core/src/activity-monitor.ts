@@ -8,6 +8,7 @@ import { ActivityFootprintHypothesis } from "./activity-footprint-hypothesis"
 
 const FINISHED_KEPT = 32
 const INVENTORY_LIMIT = 256
+const REGISTRY_LIMIT = 256
 const CONTROL_MEMBER = /^([1-9][0-9]{0,9}):([1-9][0-9]{0,19})$/
 
 export type InventoryObservation = {
@@ -53,7 +54,7 @@ export function make(now: () => number = Date.now, platform: NodeJS.Platform = p
   const entries = new Map<string, Entry>()
   const calls = new Map<string, Entry>()
   const cpu = ActivityCPU.make()
-  const status = { instanceID: crypto.randomUUID(), retired: 0, closure: 0 }
+  const status = { instanceID: crypto.randomUUID(), retired: 0, closure: 0, registryEpoch: 0 }
 
   const retire = () => {
     const closed = [...entries.values()]
@@ -61,6 +62,7 @@ export function make(now: () => number = Date.now, platform: NodeJS.Platform = p
       .sort((a, b) => (a.closed ?? 0) - (b.closed ?? 0))
     closed.slice(0, Math.max(0, closed.length - FINISHED_KEPT)).forEach((entry) => {
       entries.delete(entry.record.recordID)
+      status.registryEpoch++
       if (entry.callKey && calls.get(entry.callKey) === entry) calls.delete(entry.callKey)
       collected.unregister(entry)
       status.retired++
@@ -70,6 +72,7 @@ export function make(now: () => number = Date.now, platform: NodeJS.Platform = p
   // Collection means the observation handle is unavailable, never proof that the native tree exited.
   // Retire such metadata even when no Monitor window is open; the observer must not accumulate dead handles.
   const collected = new FinalizationRegistry<Entry>((entry) => {
+    status.registryEpoch++
     invalidateFootprint(entry)
     entry.record = { ...entry.record, state: "unknown", inspectionFailed: true }
     entry.closed ??= ++status.closure
@@ -169,6 +172,95 @@ export function make(now: () => number = Date.now, platform: NodeJS.Platform = p
     })
   }
 
+  async function inventory(recordID: string): Promise<InventorySnapshot | undefined> {
+    const entry = entries.get(recordID)
+    const child = entry?.child.deref()
+    const treeID = entry?.record.supervisorID
+    if (!entry || !child || !treeID || entry.rootSettled || child.treeId !== treeID) return
+    entry.inspections++
+    const result = (complete: boolean, proof: InventorySnapshot["proof"], observations: InventoryObservation[] = []): InventorySnapshot => ({
+      recordID,
+      treeID,
+      observedAt: now(),
+      platform,
+      complete,
+      proof,
+      observations,
+    })
+    const sameTree = () => entries.get(recordID) === entry && entry.child.deref() === child && !entry.rootSettled && child.treeId === treeID
+    try {
+      // Windows enumerates the Job. Linux attests only the member of an isolated
+      // leaf, whose supervisor verifies a single process before returning its identity.
+      const isolated = platform === "linux" && treeID.startsWith("isolated:")
+      if (platform !== "win32" && !isolated) return result(false, "unavailable")
+      const native = child as Child & {
+        controlMembers?: () => Promise<readonly string[]>
+        observeProcesses?: () => Promise<ActivityMonitor.Member[]>
+      }
+      if (!native.controlMembers || !native.observeProcesses) return result(false, "unavailable")
+      const before = await native.controlMembers()
+      if (!sameTree()) return result(false, "unavailable")
+      if (before.length > INVENTORY_LIMIT) return result(false, "limit")
+      const identities = before.map((id) => {
+        const match = CONTROL_MEMBER.exec(id)
+        return match ? { id, pid: Number(match[1]) } : undefined
+      })
+      if (isolated && (identities.length !== 1 || identities[0]?.pid !== child.pid))
+        return result(false, "invalid-observation")
+      if (!before.length || identities.some((identity) => !identity) ||
+        new Set(identities.flatMap((identity) => identity ? [identity.pid] : [])).size !== identities.length)
+        return result(false, "invalid-observation")
+      const members = await native.observeProcesses()
+      const after = await native.controlMembers()
+      if (!sameTree()) return result(false, "unavailable")
+      if (after.length > INVENTORY_LIMIT) return result(false, "limit")
+      if (!sameIdentities(before, after)) return result(false, "membership-changed")
+      if (members.length !== identities.length || members.some((member) =>
+        !Number.isSafeInteger(member.pid) || member.pid <= 0 ||
+        (member.parentPid !== null && (!Number.isSafeInteger(member.parentPid) || member.parentPid <= 0)) ||
+        typeof member.name !== "string" || !member.name.trim()) ||
+        new Set(members.map((member) => member.pid)).size !== members.length)
+        return result(false, "invalid-observation")
+      const byPID = new Map(members.map((member) => [member.pid, member]))
+      const observations = identities.flatMap((identity) => {
+        if (!identity) return []
+        const member = byPID.get(identity.pid)
+        return member ? [{ id: identity.id, pid: member.pid, parentPid: member.parentPid, name: member.name }] : []
+      })
+      if (observations.length !== identities.length || observations.some((observation) =>
+        observation.parentPid !== null && !byPID.has(observation.parentPid)))
+        return result(false, "invalid-observation")
+      return result(true, "stable-control-membership", observations)
+    } catch {
+      return result(false, "unavailable")
+    } finally {
+      entry.inspections--
+      retire()
+    }
+  }
+
+  /** Manual observation of this monitor's registry only, never an owner or native fence proof. */
+  async function localInventory(): Promise<{
+    instanceID: string
+    registryEpoch: number
+    coverage: "local-observed-registry"
+    proof: "stable-registry" | "unavailable"
+    records: readonly InventorySnapshot[]
+  }> {
+    const epoch = status.registryEpoch
+    const unavailable = () => ({ instanceID: status.instanceID, registryEpoch: epoch,
+      coverage: "local-observed-registry" as const, proof: "unavailable" as const, records: [] })
+    if (!Number.isSafeInteger(epoch) || entries.size > REGISTRY_LIMIT) return unavailable()
+    const snapshot = [...entries.values()]
+    if (snapshot.some((entry) => entry.rootSettled || !entry.child.deref() || !entry.record.supervisorID)) return unavailable()
+    const records = await Promise.all(snapshot.map((entry) => inventory(entry.record.recordID)))
+    if (epoch !== status.registryEpoch || entries.size !== snapshot.length || snapshot.some((entry) =>
+      entries.get(entry.record.recordID) !== entry || entry.rootSettled || !entry.child.deref()) ||
+      records.some((record) => !record || !record.complete)) return unavailable()
+    return { instanceID: status.instanceID, registryEpoch: epoch, coverage: "local-observed-registry", proof: "stable-registry",
+      records: records.filter((record): record is InventorySnapshot => record !== undefined) }
+  }
+
   return {
     observe(child: Child, executable: string, owner: string, provenance?: ProcessProvenance.Info) {
       // An older installed addon has no getter. Absence never becomes a PID or an observation UUID.
@@ -208,9 +300,11 @@ export function make(now: () => number = Date.now, platform: NodeJS.Platform = p
         calls.set(callKey, entry)
       }
       entries.set(entry.record.recordID, entry)
+      status.registryEpoch++
       collected.register(child, entry, entry)
       // Root exit is not tree exit. Membership remains an explicitly requested reading.
       const rootExited = () => {
+        status.registryEpoch++
         entry.rootSettled = true
         invalidateFootprint(entry)
         entry.record = { ...entry.record, state: "unknown" }
@@ -305,72 +399,8 @@ export function make(now: () => number = Date.now, platform: NodeJS.Platform = p
         return
       }
     },
-    async inventory(recordID: string): Promise<InventorySnapshot | undefined> {
-      const entry = entries.get(recordID)
-      const child = entry?.child.deref()
-      const treeID = entry?.record.supervisorID
-      if (!entry || !child || !treeID || entry.rootSettled || child.treeId !== treeID) return
-      entry.inspections++
-      const result = (complete: boolean, proof: InventorySnapshot["proof"], observations: InventoryObservation[] = []): InventorySnapshot => ({
-        recordID,
-        treeID,
-        observedAt: now(),
-        platform,
-        complete,
-        proof,
-        observations,
-      })
-      const sameTree = () => entries.get(recordID) === entry && entry.child.deref() === child && !entry.rootSettled && child.treeId === treeID
-      try {
-        // Windows enumerates the Job. Linux attests only the member of an isolated
-        // leaf, whose supervisor verifies a single process before returning its identity.
-        const isolated = platform === "linux" && treeID.startsWith("isolated:")
-        if (platform !== "win32" && !isolated) return result(false, "unavailable")
-        const native = child as Child & {
-          controlMembers?: () => Promise<readonly string[]>
-          observeProcesses?: () => Promise<ActivityMonitor.Member[]>
-        }
-        if (!native.controlMembers || !native.observeProcesses) return result(false, "unavailable")
-        const before = await native.controlMembers()
-        if (!sameTree()) return result(false, "unavailable")
-        if (before.length > INVENTORY_LIMIT) return result(false, "limit")
-        const identities = before.map((id) => {
-          const match = CONTROL_MEMBER.exec(id)
-          return match ? { id, pid: Number(match[1]) } : undefined
-        })
-        if (isolated && (identities.length !== 1 || identities[0]?.pid !== child.pid))
-          return result(false, "invalid-observation")
-        if (!before.length || identities.some((identity) => !identity) ||
-          new Set(identities.flatMap((identity) => identity ? [identity.pid] : [])).size !== identities.length)
-          return result(false, "invalid-observation")
-        const members = await native.observeProcesses()
-        const after = await native.controlMembers()
-        if (!sameTree()) return result(false, "unavailable")
-        if (after.length > INVENTORY_LIMIT) return result(false, "limit")
-        if (!sameIdentities(before, after)) return result(false, "membership-changed")
-        if (members.length !== identities.length || members.some((member) =>
-          !Number.isSafeInteger(member.pid) || member.pid <= 0 ||
-          (member.parentPid !== null && (!Number.isSafeInteger(member.parentPid) || member.parentPid <= 0)) ||
-          typeof member.name !== "string" || !member.name.trim()) ||
-          new Set(members.map((member) => member.pid)).size !== members.length)
-          return result(false, "invalid-observation")
-        const byPID = new Map(members.map((member) => [member.pid, member]))
-        const observations = identities.flatMap((identity) => {
-          if (!identity) return []
-          const member = byPID.get(identity.pid)
-          return member ? [{ id: identity.id, pid: member.pid, parentPid: member.parentPid, name: member.name }] : []
-        })
-        if (observations.length !== identities.length || observations.some((observation) =>
-          observation.parentPid !== null && !byPID.has(observation.parentPid)))
-          return result(false, "invalid-observation")
-        return result(true, "stable-control-membership", observations)
-      } catch {
-        return result(false, "unavailable")
-      } finally {
-        entry.inspections--
-        retire()
-      }
-    },
+    inventory,
+    localInventory,
     async inspect(recordID: string) {
       const entry = entries.get(recordID)
       if (!entry) return
@@ -392,6 +422,7 @@ export const observe = monitor.observe
 export const snapshot = monitor.snapshot
 export const inspect = monitor.inspect
 export const inventory = monitor.inventory
+export const localInventory = monitor.localInventory
 export const complete = monitor.complete
 export const control = monitor.control
 

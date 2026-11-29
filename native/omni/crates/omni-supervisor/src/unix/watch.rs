@@ -23,6 +23,9 @@ pub(super) struct HostWatch {
     /// pidfd (Linux) or kqueue (macOS) that becomes readable when the host exits.
     event: Option<OwnedFd>,
     remote: bool,
+    /// Kernel credential snapshot from the same accepted socket as the remote pidfd.
+    #[cfg(target_os = "linux")]
+    peer: Option<libc::ucred>,
 }
 
 impl HostWatch {
@@ -32,11 +35,13 @@ impl HostWatch {
             host,
             event: arm_event(host),
             remote: false,
+            #[cfg(target_os = "linux")]
+            peer: None,
         }
     }
 
     #[cfg(target_os = "linux")]
-    pub(super) fn remote(event: OwnedFd) -> io::Result<HostWatch> {
+    pub(super) fn remote(peer: libc::ucred, event: OwnedFd) -> io::Result<HostWatch> {
         if pidfd_ready(&event)? {
             return Err(io::Error::other("peer already exited"));
         }
@@ -44,7 +49,19 @@ impl HostWatch {
             host: 0,
             event: Some(event),
             remote: true,
+            peer: Some(peer),
         })
+    }
+
+    /// The socket connector's credential snapshot while its kernel-pinned process is live.
+    /// This does not identify subsequent users of a transferred socket or exclude privileged writers.
+    #[cfg(target_os = "linux")]
+    pub(super) fn live_peer(&self) -> Option<&libc::ucred> {
+        let peer = self.peer.as_ref()?;
+        if pidfd_ready(self.event.as_ref()?).unwrap_or(true) {
+            return None;
+        }
+        Some(peer)
     }
 
     pub(super) fn event_fd(&self) -> Option<RawFd> {
@@ -60,7 +77,7 @@ impl HostWatch {
     pub(super) fn gone(&self, event_fired: bool) -> bool {
         if self.remote {
             #[cfg(target_os = "linux")]
-            return event_fired || self.event.as_ref().is_none_or(|fd| pidfd_ready(fd).unwrap_or(true));
+            return event_fired || self.live_peer().is_none();
             #[cfg(not(target_os = "linux"))]
             return true;
         }

@@ -2,13 +2,16 @@ import { randomUUID } from "node:crypto"
 import { createServer } from "node:net"
 import { request } from "node:http"
 import { Option } from "effect"
+import type { ActivityStopQueryAuthority } from "@orchestra/core/activity-stop-query-authority"
 import { ActivityArm } from "@orchestra/schema/activity-arm"
 import { ActivityStop } from "@orchestra/schema/activity-stop"
+import { ActivityStopQuery } from "@orchestra/schema/activity-stop-query"
 import { ActivityEmpty } from "@orchestra/schema/activity-empty"
 import { ActivityFreeze } from "@orchestra/schema/activity-freeze"
 import { ActivityApply } from "@orchestra/schema/activity-apply"
 import { ActivityRestore } from "@orchestra/schema/activity-restore"
 import type { ActivityApplyClient, ActivityArmClient, ActivityEmptyClient, ActivityFreezeClient, ActivityRestoreClient, ActivityStopClient } from "./activity-arm-ipc"
+import type { ActivityStopQueryConfirmationSession } from "./activity-stop-query-confirmation"
 import type { Readable } from "node:stream"
 import { ActivityPrivateChannel } from "@orchestra/schema/activity-private-channel"
 import { clearActivityCustodyEnvironment, type ActivityCustody } from "./activity-custody"
@@ -42,6 +45,7 @@ const OUTPUT_SEGMENT = 4096
 export async function startOwnedServe(options: {
   logger: Logger
   privateActivityApproval?: boolean
+  privateActivityHumanID?: string
   custody?: ActivityCustody
   custodyRequired?: boolean
   /** The CLI executable, then any arguments before `serve`. */
@@ -67,7 +71,7 @@ export async function startOwnedServe(options: {
   const state = {
     child: undefined as DesktopOmni.Spawned | undefined,
     activity: undefined as Promise<ActivityCustody["signer"] | undefined> | undefined,
-    activitySession: undefined as object | undefined,
+    activitySession: undefined as { readonly id: string } | undefined,
     stopping: false,
     killed: false,
     failures: 0,
@@ -89,11 +93,13 @@ export async function startOwnedServe(options: {
       env, cwd: options.cwd, stdin: options.privateActivityApproval ? "pipe" : "closed", graceMs: TREE_GRACE,
     })
     state.child = child
-    state.activitySession = {}
+    state.activitySession = { id: randomUUID() }
     state.activity = undefined
     if (options.privateActivityApproval) {
       const secret = crypto.getRandomValues(new Uint8Array(32))
-      const frame = ActivityPrivateChannel.frame(secret)
+      const frame = options.privateActivityHumanID
+        ? ActivityPrivateChannel.frame(secret, state.activitySession.id, options.privateActivityHumanID)
+        : ActivityPrivateChannel.frame(secret)
       state.activity = ActivityPrivateChannel.signer(secret).catch(() => undefined).finally(() => {
         secret.fill(0)
       })
@@ -453,6 +459,99 @@ export async function startOwnedServe(options: {
     }
   }
 
+  // Main-only seam. Keep it out of IPC/preload until a sidecar adapter can authenticate this proof domain.
+  const openActivityStopQueryConfirmation = (): ActivityStopQueryConfirmationSession | undefined => {
+    const child = state.child
+    const activity = state.activity
+    const session = state.activitySession
+    if (!child || !activity || !session || !options.privateActivityHumanID || state.stopping) return undefined
+    const current = () => state.child === child && state.activity === activity && state.activitySession === session && !state.stopping
+    const post = async (endpoint: ActivityPrivateChannel.ArmPath, body: string, signal?: AbortSignal) => {
+      const deadline = AbortSignal.any([...(signal ? [signal] : []), AbortSignal.timeout(3000)])
+      const valid = () => current() && !deadline.aborted
+      return (async () => {
+        const signer = await activity
+        if (!signer || !valid() || Buffer.byteLength(body) > ActivityPrivateChannel.maxBodyBytes) return undefined
+        const nonce = ActivityPrivateChannel.applyNonce()
+        const mac = await signer.signArm("arm-request", endpoint, nonce, body)
+        if (!valid()) return undefined
+        const reply = await new Promise<{ body: string; mac: string | undefined }>((resolve, reject) => {
+          const req = request({ hostname: HOSTNAME, port, path: endpoint, method: "POST", agent: false, signal: deadline, headers: {
+            "content-type": "application/json", "content-length": Buffer.byteLength(body),
+            [ActivityPrivateChannel.nonceHeader]: nonce, [ActivityPrivateChannel.macHeader]: mac,
+          } }, (response) => {
+            if (response.statusCode !== 200) { response.destroy(); reject(new Error("Invalid response")); return }
+            const chunks: Buffer[] = []
+            let size = 0
+            response.on("data", (chunk: Buffer) => {
+              size += chunk.length
+              if (size > ActivityPrivateChannel.maxBodyBytes) { response.destroy(new Error("Response too large")); return }
+              chunks.push(chunk)
+            })
+            response.on("error", reject)
+            response.on("end", () => {
+              try {
+                resolve({ body: new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(Buffer.concat(chunks)),
+                  mac: response.headers[ActivityPrivateChannel.macHeader] as string | undefined })
+              } catch (error) { reject(error) }
+            })
+          })
+          req.on("error", reject)
+          req.end(body)
+        })
+        if (!valid() || !await signer.verifyArm("arm-response", endpoint, nonce, reply.mac ?? null, reply.body) || !valid()) return undefined
+        return JSON.parse(reply.body) as unknown
+      })().catch(() => undefined)
+    }
+    return {
+      isCurrent: current,
+      humanID: options.privateActivityHumanID,
+      sidecarSessionID: session.id,
+      async preview(input, signal) {
+        const decoded = ActivityStopQuery.decodePreviewRequest({ ownerID: input.ownerID, instanceID: session.id, query: input.query })
+        if (Option.isNone(decoded)) return undefined
+        const result = ActivityStopQuery.decodePreview(await post(ActivityPrivateChannel.stopQueryPreviewPath, JSON.stringify(decoded.value), signal))
+        return Option.isSome(result) && current() ? result.value : undefined
+      },
+      async confirm(input, signal) {
+        const decoded = ActivityStopQuery.decodeConfirmation(input)
+        if (Option.isNone(decoded)) return undefined
+        const result = ActivityStopQuery.decodeResult(await post(ActivityPrivateChannel.stopQueryConfirmPath, JSON.stringify(decoded.value), signal))
+        return Option.isSome(result) && current() ? result.value : undefined
+      },
+      async verifyProof(input, endpoint) {
+        if (!current()) return false
+        const signer = await activity
+        if (!signer || !current()) return false
+        return signer.verifyArm("arm-request", endpoint, input.nonce, input.mac, input.body)
+      },
+      async affirm(input: { readonly preview: ActivityStopQueryAuthority.Preview; readonly humanID: string }) {
+        if (!current() || input.humanID !== options.privateActivityHumanID || !validHumanID(input.humanID) || !Number.isSafeInteger(input.preview.expiresAt) ||
+          input.preview.expiresAt <= Date.now() || input.preview.expiresAt > Date.now() + 60_000) return undefined
+        const signer = await activity
+        if (!signer || !current() || input.preview.expiresAt <= Date.now()) return undefined
+        const nonce = ActivityPrivateChannel.nonce()
+        const body = JSON.stringify({
+          version: "orchestra.activity.stop-query-human.v1",
+          sidecarSessionID: session.id,
+          decision: "affirmative",
+          humanID: input.humanID,
+          preview: structuredClone(input.preview),
+        })
+        if (Buffer.byteLength(body) > ActivityPrivateChannel.maxBodyBytes) return undefined
+        const mac = await signer.signArm("arm-request", ActivityPrivateChannel.stopQueryHumanPath, nonce, body)
+        if (!current() || input.preview.expiresAt <= Date.now()) return undefined
+        return {
+          token: input.preview.token,
+          humanID: input.humanID,
+          proof: { version: "orchestra.activity.stop-query-human.v1", sidecarSessionID: session.id, nonce, body, mac },
+          selected: structuredClone(input.preview.selected),
+          kept: structuredClone(input.preview.kept),
+        }
+      },
+    }
+  }
+
   const openActivityEmpty = (): ActivityEmptyClient | undefined => {
     if (process.platform === "linux") {
       const client = openCustodyActivity("empty")
@@ -611,7 +710,12 @@ export async function startOwnedServe(options: {
     }
   }
 
-  return { url, username: "orchestra", password, listener: { stop }, health: { wait: health }, probeActivityApproval, openActivityArm, openActivityStop, openActivityEmpty, openActivityFreeze, openActivityApply, openActivityRestore }
+  return { url, username: "orchestra", password, listener: { stop }, health: { wait: health }, probeActivityApproval, openActivityArm,
+    openActivityStop, openActivityStopQueryConfirmation, openActivityEmpty, openActivityFreeze, openActivityApply, openActivityRestore }
+}
+
+function validHumanID(value: unknown): value is string {
+  return typeof value === "string" && value.length > 0 && value.length <= 160 && value.trim() === value
 }
 
 /** The server a launch uses, from `ORCHESTRA_SIDECAR`: the desktop-owned child unless "shared" asks for the shared daemon. */
