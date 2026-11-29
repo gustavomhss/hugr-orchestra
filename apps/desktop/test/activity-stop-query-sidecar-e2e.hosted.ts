@@ -47,7 +47,7 @@ async function parent() {
   await mkdir(root, { mode: 0o700 })
   await chown(root, uid, gid)
   await mkdir(build, { mode: 0o755 })
-  for (const dir of ["repositories", "worktrees", "omni"]) await mkdir(join(custodyRoot, dir), { mode: 0o700 })
+  for (const dir of ["repositories", "worktrees", "quarantine", "omni"]) await mkdir(join(custodyRoot, dir), { mode: 0o700 })
   await writeFile(join(custodyRoot, "registrations.json"), "[]", { mode: 0o600 })
   const addon = join(custodyRoot, "omni", "libhugr_omni_node.so")
   const supervisor = join(custodyRoot, "omni", "hugr-omni-supervisor")
