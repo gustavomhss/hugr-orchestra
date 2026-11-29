@@ -5,6 +5,7 @@ import os from "node:os"
 import path from "node:path"
 import { Effect, Fiber, Option, Scope } from "effect"
 import { AppProcess } from "@orchestra/core/process"
+import { ProcessProvenance } from "@orchestra/core/process-provenance"
 import { CodeIndexShard } from "@orchestra/core/research-toolkit/code-index/shard"
 import { ReviewTools } from "@orchestra/core/review/tools"
 import { ReviewAnalyze } from "@orchestra/core/review-toolkit/analyze"
@@ -45,12 +46,17 @@ export const shareCopies = <E, R>(
   make: Effect.Effect<{ readonly head: ReviewScratch.Snapshot; readonly base: ReviewScratch.Snapshot }, E, R>,
 ) => Effect.gen(function* () {
   const scope = yield* Scope.Scope
+  // The owner's shutdown interrupts and joins the producer before this child scope removes its files.
+  const resources = yield* Scope.fork(scope)
+  const provenance = yield* ProcessProvenance.Current
+  const owner = yield* ProcessProvenance.Owner
   const start = yield* Effect.cached(make.pipe(
-    Effect.provideService(Scope.Scope, scope),
+    Effect.provideService(Scope.Scope, resources),
+    Effect.provideService(ProcessProvenance.Current, provenance),
+    Effect.provideService(ProcessProvenance.Owner, owner),
     Effect.forkIn(scope, { uninterruptible: false }),
-    Effect.uninterruptible,
   ))
-  return start.pipe(Effect.flatMap(Fiber.join))
+  return start.pipe(Effect.uninterruptible, Effect.flatMap(Fiber.join))
 })
 
 /** The binding a review Session holds until the review's scope closes. Scratch copies are made once, for verifiers. */

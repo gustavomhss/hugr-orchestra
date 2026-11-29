@@ -8,6 +8,7 @@ import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
 import { LayerNode } from "@orchestra/core/effect/layer-node"
 import { GitCli } from "@orchestra/core/git-cli"
 import { AppProcess } from "@orchestra/core/process"
+import { ProcessProvenance } from "@orchestra/core/process-provenance"
 import { ReviewProbe } from "@orchestra/core/review-toolkit/probe"
 import { ReviewScratch } from "@orchestra/core/review-toolkit/scratch-copy"
 import { ReviewTools } from "@orchestra/core/review/tools"
@@ -56,16 +57,21 @@ it.live("keeps shared scratch acquisition alive after its first reader cancels",
     const made = yield* seeded
     const started = yield* Deferred.make<void>()
     const release = yield* Deferred.make<void>()
+    const owner = { sessionID: "review", agentID: "maestro", tool: "maestro_request_review", callID: "review-call" }
     const roots = yield* Effect.scoped(Effect.gen(function* () {
       const read = yield* ReviewBindingV2.shareCopies(Effect.gen(function* () {
+        expect(yield* ProcessProvenance.Current).toEqual(owner)
         yield* Deferred.succeed(started, undefined)
         yield* Deferred.await(release)
         return yield* Effect.all({
           head: ReviewScratch.create({ worktree: made.worktree, revision: made.full }),
           base: ReviewScratch.create({ worktree: made.worktree, revision: made.full }),
         }, { concurrency: 1 })
-      }))
-      const first = yield* Effect.forkChild(read)
+      })).pipe(Effect.provideService(ProcessProvenance.Current, owner))
+      const first = yield* read.pipe(
+        Effect.provideService(ProcessProvenance.Current, { ...owner, tool: "code_locate", callID: "lens-call" }),
+        Effect.forkChild,
+      )
       yield* Deferred.await(started)
       yield* Fiber.interrupt(first)
       yield* Deferred.succeed(release, undefined)
@@ -77,6 +83,28 @@ it.live("keeps shared scratch acquisition alive after its first reader cancels",
       return [copies.head.root, copies.base.root]
     }))
     expect(roots.every((root) => !existsSync(root))).toBe(true)
+  }),
+)
+
+it.live("interrupts shared acquisition before removing its scratch files on owner shutdown", () =>
+  Effect.gen(function* () {
+    expectSpawn(import.meta.path)
+    const made = yield* seeded
+    const created = yield* Deferred.make<string>()
+    const presentOnInterrupt = yield* Deferred.make<boolean>()
+    const root = yield* Effect.scoped(Effect.gen(function* () {
+      const read = yield* ReviewBindingV2.shareCopies(Effect.gen(function* () {
+        const snapshot = yield* ReviewScratch.create({ worktree: made.worktree, revision: made.full })
+        yield* Deferred.succeed(created, snapshot.root)
+        return yield* Effect.never.pipe(Effect.onInterrupt(() =>
+          Deferred.succeed(presentOnInterrupt, existsSync(path.join(snapshot.root, file))),
+        ))
+      }))
+      yield* Effect.forkChild(read)
+      return yield* Deferred.await(created)
+    }))
+    expect(yield* Deferred.await(presentOnInterrupt)).toBe(true)
+    expect(existsSync(root)).toBe(false)
   }),
 )
 
