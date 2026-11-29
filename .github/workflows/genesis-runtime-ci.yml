@@ -1,0 +1,103 @@
+name: genesis-runtime-ci
+
+on:
+  push:
+    branches: [genesis-runtime-ci]
+    paths: [.github/workflows/genesis-runtime-ci.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: genesis-runtime-ci
+  cancel-in-progress: false
+
+env:
+  TARGET: linux-x64-baseline
+  RUNTIME_PIN: 34da8aa2aa2685324894aa3f8c52cfcf6d525b12
+
+jobs:
+  installed-linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Admit the exact candidate and runtime reference
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = genesis-runtime-ci
+          test "$GITHUB_EVENT_NAME" = push
+          test "$GITHUB_SHA" = "$(git rev-parse HEAD)"
+          git cat-file -e "$RUNTIME_PIN^{commit}" || git fetch --no-tags origin "$RUNTIME_PIN"
+          evidence="$RUNNER_TEMP/genesis-installed-evidence"
+          mkdir "$evidence"
+          git show --no-patch --format='head %H%ntree %T%nparents %P' HEAD > "$evidence/source.txt"
+          printf 'runtime %s\nrun %s\nattempt %s\n' "$RUNTIME_PIN" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$evidence/source.txt"
+          {
+            printf 'EVIDENCE_DIR=%s\n' "$evidence"
+            printf 'VERSION=%s\n' "$(jq -er .version apps/cli/package.json)"
+          } >> "$GITHUB_ENV"
+
+      - uses: ./.github/actions/setup-bun
+      - uses: ./.github/actions/ripgrep
+      - uses: ./.github/actions/omni-binaries
+      - uses: ./.github/actions/models-snapshot
+        id: catalog
+        with:
+          version: ${{ env.VERSION }}
+
+      - name: Build the Linux release binary and companions
+        working-directory: apps/cli
+        env:
+          ORCHESTRA_VERSION: ${{ env.VERSION }}
+          ORCHESTRA_CHANNEL: latest
+          ORCHESTRA_RELEASE_BUILD: '1'
+          MODELS_DEV_API_JSON: ${{ runner.temp }}/models-dev/models-api.json
+          MODELS_DEV_API_SHA256: ${{ steps.catalog.outputs.sha256 }}
+        run: |
+          set -euo pipefail
+          bun script/runtime-proof.ts --target "$TARGET" --host
+          bun script/build.ts --single --skip-install --target "$TARGET"
+          sha256sum "dist/cli-$TARGET/bin/orchestra" "dist/cli-$TARGET/bin/orchestra-genesis" > "$EVIDENCE_DIR/built-binary-sha256.txt"
+
+      - name: Pack and install the production-shaped npm artifacts
+        run: |
+          set -euo pipefail
+          release="$RUNNER_TEMP/genesis-release"
+          assembled="$RUNNER_TEMP/genesis-assembled"
+          mkdir "$EVIDENCE_DIR/npm"
+          bun apps/cli/script/release.ts payload --version "$VERSION" --target "$TARGET" --out "$release"
+          bun apps/cli/script/release.ts assemble --version "$VERSION" --payloads "$release/payloads" \
+            --archives "$release/archives" --base-url https://example.invalid --out "$assembled"
+          npm pack "$assembled/npm/cli" "$assembled/npm/cli-$TARGET" --pack-destination "$EVIDENCE_DIR/npm"
+          platform="humanguardrail-cli-$TARGET-$VERSION.tgz"
+          launcher="humanguardrail-cli-$VERSION.tgz"
+          (cd "$EVIDENCE_DIR/npm" && sha256sum "$platform" "$launcher") > "$EVIDENCE_DIR/npm-sha256.txt"
+          install="$RUNNER_TEMP/genesis-install"
+          npm install --prefix "$install" --no-audit --no-fund --offline --omit=optional \
+            "$EVIDENCE_DIR/npm/$platform" "$EVIDENCE_DIR/npm/$launcher"
+          for unit in orchestra orchestra-genesis; do
+            cmp "apps/cli/dist/cli-$TARGET/bin/$unit" "$install/node_modules/@humanguardrail/cli-$TARGET/bin/$unit"
+          done
+          printf 'GENESIS_INSTALL_DIR=%s\n' "$install" >> "$GITHUB_ENV"
+
+      - name: Smoke the installed CLI through prepare, publish, index and read
+        run: |
+          set -euo pipefail
+          python3 apps/cli/test/genesis-installed-smoke.py "$GENESIS_INSTALL_DIR" "$GITHUB_WORKSPACE" "$EVIDENCE_DIR"
+
+      - name: Preserve exact installed-binary evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-installed-linux-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/genesis-installed-evidence
+          if-no-files-found: error
+          retention-days: 30
