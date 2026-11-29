@@ -734,7 +734,7 @@ async function runPackagedActivity(input: {
         const action = step < 2 ? "move file" : step < 4 ? "restore file" : "confirm activity attestation"
         const modal = await waitFor("visible native " + action + " controls", async () => {
           const image = await westonPng(input.window)
-          const location = await nativeActivityButton(image, mode)
+          const location = await nativeActivityButton(image, action, mode)
           return location && { image, location }
         })
         const before = priorPlacements[step]
@@ -749,10 +749,8 @@ async function runPackagedActivity(input: {
         } finally {
           observed.close()
         }
-        if (mode === "confirm") {
-          const type = step < 2 ? "move" : step < 4 ? "restore" : "attestation"
-          await writeFile(join(input.evidenceDir, "monitor-native-" + type + ".png"), modal.image)
-        }
+        const type = step < 2 ? "move" : step < 4 ? "restore" : "attestation"
+        await writeFile(join(input.evidenceDir, "monitor-native-" + type + "-" + mode + ".png"), modal.image)
         await run("xdotool", ["mousemove", "--window", input.window, String(modal.location.x),
           String(modal.location.y), "sleep", "0.2", "click", "1"])
         if (step === 5) {
@@ -1557,23 +1555,28 @@ async function westonPng(window: string) {
   return png
 }
 
-async function readWestonText(image: Uint8Array, format: "txt" | "tsv") {
-  const ocr = Bun.spawn(["tesseract", "stdin", "stdout", "--psm", "11", format], { stdin: image, stdout: "pipe", stderr: "ignore" })
+async function readWestonText(image: Uint8Array, format: "txt" | "tsv", segmentation = "11") {
+  const ocr = Bun.spawn(["tesseract", "stdin", "stdout", "--psm", segmentation, format], { stdin: image, stdout: "pipe", stderr: "ignore" })
   const output = await new Response(ocr.stdout).text()
   assert.equal(await ocr.exited, 0, "could not read the hosted Wayland display")
   return output
 }
 
-async function nativeActivityButton(image: Buffer, mode: "cancel" | "confirm") {
+async function nativeActivityButton(image: Buffer, label: string, mode: "cancel" | "confirm") {
   const width = image.readUInt32BE(16)
   const height = image.readUInt32BE(20)
-  const convert = Bun.spawn(["convert", "png:-", "-colorspace", "Gray", "-depth", "8", "gray:-"], {
+  const convert = Bun.spawn(["convert", "png:-", "-depth", "8", "rgb:-"], {
     stdin: image, stdout: "pipe", stderr: "inherit",
   })
   const pixels = new Uint8Array(await new Response(convert.stdout).arrayBuffer())
   assert.equal(await convert.exited, 0, "could not locate the native dialog")
-  assert.equal(pixels.length, width * height)
-  const bright = (x: number, y: number) => pixels[y * width + x]! >= 215
+  assert.equal(pixels.length, width * height * 3)
+  const bright = (x: number, y: number) => {
+    const i = (y * width + x) * 3
+    const low = Math.min(pixels[i]!, pixels[i + 1]!, pixels[i + 2]!)
+    const high = Math.max(pixels[i]!, pixels[i + 1]!, pixels[i + 2]!)
+    return low >= 225 && high - low <= 8
+  }
   // GTK draws a light dialog with two equal-width buttons in a 44px footer. Weston itself is dark.
   // Find the bottom edge and click inside the selected half of the actual visible window.
   for (let y = height - 30; y > 135; y--) {
@@ -1588,8 +1591,19 @@ async function nativeActivityButton(image: Buffer, mode: "cancel" | "confirm") {
       // The border between the two buttons interrupts the footer by a few pixels.
       if (start < 0 || (x < width && x - last <= 6)) continue
       const span = last - start + 1
-      if (span >= 450 && span < width * 0.85 && bright(start + 40, y - 20) && bright(last - 40, y - 20)) {
-        return { x: Math.round(start + span * (mode === "confirm" ? 0.75 : 0.25)), y: y - 20 }
+      if (span >= 450 && span <= 950 && bright(start + 40, y - 20) && bright(last - 40, y - 20)) {
+        const region = String(span) + "x38+" + start + "+" + (y - 37)
+        const crop = Bun.spawn(["convert", "png:-", "-crop", region, "+repage", "-resize", "200%", "png:-"], {
+          stdin: image, stdout: "pipe", stderr: "inherit",
+        })
+        const footer = new Uint8Array(await new Response(crop.stdout).arrayBuffer())
+        assert.equal(await crop.exited, 0, "could not isolate the native dialog footer")
+        const text = (await readWestonText(footer, "txt", "7")).trim().replace(/\s+/g, " ").toLowerCase()
+        if (text === "cancel " + label) {
+          return { x: Math.round(start + span * (mode === "confirm" ? 0.75 : 0.25)), y: y - 20 }
+        }
+        // One text read per frame is enough. Lower rows can match the underlying renderer.
+        return undefined
       }
       start = -1
     }
