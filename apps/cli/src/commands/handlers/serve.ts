@@ -11,6 +11,7 @@ import { Context, Effect, Layer, Option, Scope } from "effect"
 import { HttpRouter, HttpServer } from "effect/unstable/http"
 import { createServer } from "node:http"
 import { writeSync } from "node:fs"
+import { Readable } from "node:stream"
 import path from "node:path"
 import { WebUi } from "@orchestra/server/web-ui"
 import { createRoutes } from "@orchestra/server/routes"
@@ -88,7 +89,6 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
   // Capture the per-launch credentials before an installation can start subprocesses.
   const launchPassword = process.env.ORCHESTRA_SERVER_PASSWORD
   const isolation = Flag.ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES
-  const stopQueryEnabled = input.privateActivityOwnedStopQuery === true
   delete process.env.ORCHESTRA_ACTIVITY_STOP_QUERY
   delete process.env.ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES
   delete process.env.ORCHESTRA_SERVER_PASSWORD
@@ -99,6 +99,26 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
       (input.installation && Option.isSome(input.installation))) {
       return yield* Effect.fail(new Error("Activity private channel requires an unregistered loopback server and explicit port"))
     }
+    const { ActivityStopBootstrap } = yield* Effect.promise(() => import("@orchestra/core/activity-stop-bootstrap"))
+    const { authenticateStopBootstrap, readActivityBootstrap } = yield* Effect.promise(() => import("./stop-credential-client"))
+    const memoryProtected = process.platform === "linux" && Boolean(isolation?.trim()) ? yield* Effect.promise(async () => {
+      const { Omni } = await import("@orchestra/core/omni")
+      return Omni.protectProcessMemory().catch(() => false)
+    }) : false
+    const raw = yield* Effect.tryPromise((signal) => readActivityBootstrap(process.stdin, signal))
+    const bootstrap = yield* Effect.try({
+      try: () => ActivityStopBootstrap.decode(raw),
+      catch: () => new Error("Invalid Activity bootstrap"),
+    }).pipe(Effect.onError(() => Effect.sync(() => { raw.fill(0) })))
+    const frame = bootstrap?.frame ?? Uint8Array.from(raw)
+    raw.fill(0)
+    yield* Effect.addFinalizer(() => Effect.sync(() => { frame.fill(0) }))
+    const installedStop = bootstrap && memoryProtected
+      ? yield* Effect.tryPromise((signal) => authenticateStopBootstrap(bootstrap, signal))
+      : undefined
+    if (bootstrap && !installedStop)
+      return yield* Effect.fail(new Error("Activity Stop bootstrap was refused by the custody broker"))
+    const stopQueryEnabled = Boolean(installedStop) || input.privateActivityOwnedStopQuery === true
     const { ActivityPrivateChannelServer } = yield* Effect.promise(
       () => import("@orchestra/server/activity-private-channel"),
     )
@@ -137,15 +157,19 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
       const { ActivityStopQueryComposition } = yield* Effect.promise(() => import("@orchestra/core/activity-stop-query-composition"))
       const factory: ActivityPrivateChannelServer.StopQueryFactory = ({ sidecarSessionID, humanID, authorizeHuman }) => {
         if (cohort.value) throw new Error("Activity Stop query cohort already bound")
+        if (installedStop && (installedStop.sidecarSessionID !== sidecarSessionID || installedStop.humanID !== humanID))
+          throw new Error("Activity Stop bootstrap identity changed")
         const owned = ActivityStopOwnedCohort.make(database, { ownerID: humanID, instanceID: sidecarSessionID })
         cohort.value = owned
         return ActivityStopQueryComposition.make(database, { source: { acquire: owned.acquire, inventory: owned.inventory },
-          authorizeHuman, stopBatch: owned.stopSelectedBatch })
+          authorizeHuman: installedStop ? async (approval) => await authorizeHuman(approval) && await installedStop.authorizeHuman(approval)
+            : authorizeHuman,
+          stopBatch: owned.stopSelectedBatch })
       }
       return factory
     }) : input.privateActivityStopQuery
     const extension = yield* Effect.tryPromise({
-      try: (signal) => ActivityPrivateChannelServer.acquire(process.stdin, signal, arm, stop, custody, freeze, apply,
+      try: (signal) => ActivityPrivateChannelServer.acquire(Readable.from([Buffer.from(frame)]), signal, arm, stop, custody, freeze, apply,
         undefined, undefined, stopQuery),
       catch: () => new Error("Activity private channel startup failed"),
     })

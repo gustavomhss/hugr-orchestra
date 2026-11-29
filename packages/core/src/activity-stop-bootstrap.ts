@@ -10,6 +10,7 @@ const decoder = new TextDecoder("utf-8", { fatal: true })
 const tokenLength = 64
 const socketLimit = 107
 export const maxBytes = prefix.length + 2 + tokenLength + socketLimit + ActivityPrivateChannel.sessionFrameBytes
+export const consumePath = ActivityPrivateChannel.stopCredentialConsumePath
 
 /** The broker token travels only in the inherited bootstrap pipe. */
 export function encode(input: { frame: Uint8Array; socketPath: string; token: string }) {
