@@ -90,6 +90,9 @@ export const migrations = (
     import("./migration/20261128173821_activity_apply"),
     import("./migration/20261128212640_activity_restore"),
     import("./migration/20261128223845_activity_empty_ledger"),
+    import("./migration/20261128230000_activity_attestation_ledger"),
     import("./migration/20261129001315_activity_stop_reservation"),
+    import("./migration/20261129003452_artifact_worktree_placement"),
+    import("./migration/20261129011534_artifact_revision_placement"),
   ])
 ).map((module) => module.default) satisfies DatabaseMigration.Migration[]
