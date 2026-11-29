@@ -808,6 +808,20 @@ async function child() {
     )
     assert.equal(substituted, undefined, "object identity substitution must fail before any native dialog")
     assert.equal(nativeResponses.length, 0)
+    await writeFile(join(session, "next-dialog.json"), JSON.stringify({ step: ++step, mode: "cancel", attestation: true }))
+    await window.webContents.executeJavaScript(`([...document.querySelectorAll("button")].find((button) => button.textContent === "Open native confirmation")).click()`)
+    await waitFor("cancelled Monitor attestation", async () => await window!.webContents.executeJavaScript(
+      `document.body.textContent.includes("The claim could not be recorded or verified")`,
+    ))
+    assert.equal(nativeResponses[step - 1]?.response, 0)
+    assert.equal(nativeResponses[step - 1]?.options.defaultId, 0)
+    assert.equal(nativeResponses[step - 1]?.options.cancelId, 0)
+    assert.equal(attestation, undefined, "cancelling must not record a receipt")
+    assert.ok(!attestationTrace.some((entry) => entry.startsWith("authorize:")), "cancelling must not authorize")
+    await window.webContents.executeJavaScript(`([...document.querySelectorAll("button")].find((button) => button.textContent === "Check claim")).click()`)
+    await waitFor("rechecked Monitor attestation", async () => await window!.webContents.executeJavaScript(
+      `Boolean([...document.querySelectorAll("button")].find((button) => button.textContent === "Open native confirmation"))`,
+    ))
     await writeFile(join(session, "next-dialog.json"), JSON.stringify({ step: ++step, mode: "confirm", attestation: true }))
     await window.webContents.executeJavaScript(`([...document.querySelectorAll("button")].find((button) => button.textContent === "Open native confirmation")).click()`)
     await waitFor("Monitor attestation receipt", async () => await window!.webContents.executeJavaScript(
