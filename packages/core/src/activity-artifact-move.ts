@@ -14,12 +14,12 @@ const hashPattern = /^[a-f0-9]{64}$/
 
 export type Authority = {
   readonly paths: (ref: { registrationID: string; hash: string; bytes: number }) => { original: string; moved: string } | undefined
-  readonly observe: (ref: { registrationID: string; hash: string; bytes: number }) => Promise<{
+  readonly observe: (ref: { registrationID: string; hash: string; bytes: number }, check: "claimants" | "placement") => Promise<{
     original: string | null
     moved: string | null
     claimant: "absent" | "present" | "unknown"
   } | undefined>
-  /** Must pin the captured dev:ino, exclude claimants, require one mount, rename exclusively, and fsync both directories. */
+  /** Must pin the captured dev:ino, require one mount, rename exclusively, and fsync both directories. */
   readonly rename: (ref: { registrationID: string; hash: string; bytes: number }, identity: string, restore: boolean) =>
     Promise<"accepted" | "refused" | "unknown">
 }
@@ -40,7 +40,7 @@ export function make(database: Database.Interface, authority: Authority, now = D
       )).get())
       const paths = safePaths(authority.paths(input), input.hash)
       if (!paths) return undefined
-      const observed = await authority.observe(input).catch(() => undefined)
+      const observed = await authority.observe(input, "placement").catch(() => undefined)
       if (existing) {
         const currentIdentity = existing.state === "Moved" ? observed?.moved : observed?.original
         const otherLocation = existing.state === "Moved" ? observed?.original : observed?.moved
@@ -113,7 +113,7 @@ export function make(database: Database.Interface, authority: Authority, now = D
       const blockers = await run(database.db.select({ preview_id: ActivityArtifactMoveAttemptTable.preview_id })
         .from(ActivityArtifactMoveAttemptTable).where(unresolvedOverlap(row, paths)).get())
       if (blockers) return undefined
-      const observed = await authority.observe(ref).catch(() => undefined)
+      const observed = await authority.observe(ref, "claimants").catch(() => undefined)
       const source = input.direction === "move" ? observed?.original : observed?.moved
       const destination = input.direction === "move" ? observed?.moved : observed?.original
       if (!observed || observed.claimant !== "absent" || !row.identity || source !== row.identity || destination !== null) return undefined
@@ -161,7 +161,7 @@ export function make(database: Database.Interface, authority: Authority, now = D
       const ref = toRef(item)
       const expected = item.identity
       if (!expected) return settle("Unknown")
-      const before = await authority.observe(ref).catch(() => undefined)
+      const before = await authority.observe(ref, "claimants").catch(() => undefined)
       if (!before) return settle("Unknown")
       const beforeSource = preview.direction === "move" ? before.original : before.moved
       const beforeDestination = preview.direction === "move" ? before.moved : before.original
@@ -170,15 +170,15 @@ export function make(database: Database.Interface, authority: Authority, now = D
       const moved = await authority.rename(ref, expected, preview.direction === "restore").catch(() => "unknown" as const)
       if (moved === "unknown") return settle("Unknown")
       if (moved === "refused") {
-        const unchanged = await authority.observe(ref).catch(() => undefined)
+        const unchanged = await authority.observe(ref, "placement").catch(() => undefined)
         const unchangedSource = preview.direction === "move" ? unchanged?.original : unchanged?.moved
         const unchangedDestination = preview.direction === "move" ? unchanged?.moved : unchanged?.original
-        return settle(unchanged?.claimant === "absent" && unchangedSource === expected && unchangedDestination === null ? "Refused" : "Unknown")
+        return settle(unchangedSource === expected && unchangedDestination === null ? "Refused" : "Unknown")
       }
-      const after = await authority.observe(ref).catch(() => undefined)
+      const after = await authority.observe(ref, "placement").catch(() => undefined)
       const afterSource = preview.direction === "move" ? after?.original : after?.moved
       const afterDestination = preview.direction === "move" ? after?.moved : after?.original
-      if (!after || after.claimant !== "absent" || afterSource !== null || afterDestination !== expected) return settle("Unknown")
+      if (afterSource !== null || afterDestination !== expected) return settle("Unknown")
       const receipt: ActivityMove.Receipt = {
         item: { ...toItem(item), generation: nextGeneration(item.generation), state: preview.direction === "move" ? "Moved" : "Restored" },
         reclaimedBytes: 0,

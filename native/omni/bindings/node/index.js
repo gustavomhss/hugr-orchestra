@@ -319,26 +319,22 @@ function spawn(command, args, options) {
 function run(command, args, options) {
   return later(() => start("run", command, args, options));
 }
-function quarantineOperation(name) {
-  return (...args) => later(() => {
-    const native = load();
-    if (typeof native[name] !== "function") throw new Error("Quarantine primitive unavailable: " + name);
-    return native[name](...args);
-  });
-}
+const quarantineOperation = (name) => (...args) => later(() => {
+  const native = load();
+  if (typeof native[name] !== "function") throw new Error("Quarantine primitive unavailable: " + name);
+  return native[name](...args);
+});
 const quarantineProtectedAvailable = (root) => later(async () => {
   const native = load();
-  if (typeof native.quarantineProtectedAvailable !== "function") return false;
-  return (await native.quarantineProtectedAvailable(root)) === true;
+  return typeof native.quarantineProtectedAvailable === "function" && (await native.quarantineProtectedAvailable(root)) === true;
 });
-const quarantineProtectedInspect = (root, path) => later(async () => {
+const protectedInspection = (name, unavailable, invalid, identity) => (...args) => later(async () => {
   const native = load();
-  if (typeof native.quarantineProtectedInspect !== "function") throw new Error("Quarantine primitive unavailable: quarantineProtectedInspect");
-  const value = await native.quarantineProtectedInspect(root, path);
-  if (value === null || (typeof value === "string" && /^[0-9]+:[0-9]+$/.test(value))) return value;
-  throw new Error("Invalid protected quarantine inspection result");
+  if (typeof native[name] !== "function") throw new Error(unavailable);
+  const value = await native[name](...args);
+  if (value === null || (typeof value === "string" && identity.test(value))) return value;
+  throw new Error(invalid);
 });
-const quarantineProtectedOccupied = quarantineOperation("quarantineProtectedOccupied");
 const quarantineProtectedMutation = (name) => (...args) => later(async () => {
   const native = load();
   if (typeof native[name] !== "function") return "unknown";
@@ -350,10 +346,8 @@ const quarantineProtectedRestore = quarantineProtectedMutation("quarantineProtec
 const quarantineProtectedDisposeBatch = quarantineProtectedMutation("quarantineProtectedDisposeBatch");
 const quarantineProtectedRestoreAvailable = () => typeof load().quarantineProtectedRestore === "function";
 const quarantineProtectedDisposeBatchAvailable = () => typeof load().quarantineProtectedDisposeBatch === "function";
-
 // Only an admitted custody host can use these operations. Copy bytes before scheduling native work.
 const protectedBlobAvailable = () => ["protectedBlobIdentity", "protectedBlobPublish", "protectedBlobRead"].every((name) => typeof load()[name] === "function");
-const protectedBlobIdentity = quarantineOperation("protectedBlobIdentity");
 const protectedBlobPublish = (root, component, identity, hash, data) => {
   if (!(data instanceof Uint8Array) || data.byteLength > 16 * 1024 * 1024) return Promise.reject(new Error("Invalid protected blob data"));
   const captured = Buffer.from(data);
@@ -365,44 +359,21 @@ const protectedBlobPublish = (root, component, identity, hash, data) => {
     return value === "stored" || value === "existing" ? value : "unknown";
   });
 };
-const protectedBlobRead = (root, component, identity, hash, bytes) => later(async () => {
+const protectedBlobReader = (name, unavailable) => (root, component, identity, hash, bytes) => later(async () => {
   const native = load();
-  if (typeof native.protectedBlobRead !== "function") throw new Error("Protected blob primitive unavailable");
+  if (typeof native[name] !== "function") throw new Error(unavailable);
   if (!Number.isSafeInteger(bytes) || bytes < 0 || bytes > 16 * 1024 * 1024 || !/^[a-f0-9]{64}$/.test(hash)) throw new Error("Invalid protected blob input");
-  const data = await native.protectedBlobRead(root, component, identity, hash, bytes);
+  const data = await native[name](root, component, identity, hash, bytes);
   if (!Buffer.isBuffer(data) || data.length !== bytes || require("node:crypto").createHash("sha256").update(data).digest("hex") !== hash) throw new Error("Invalid protected blob contents");
   return Buffer.from(data);
 });
 const protectedBlobMoveAvailable = () => ["protectedBlobMoveInspect", "protectedBlobMoveRead", "protectedBlobMoveRename"].every((name) => typeof load()[name] === "function");
-const protectedBlobMoveInspect = (...args) => later(async () => {
-  const native = load();
-  if (typeof native.protectedBlobMoveInspect !== "function") throw new Error("Protected blob move unavailable");
-  const value = await native.protectedBlobMoveInspect(...args);
-  if (value === null || (typeof value === "string" && /^[0-9]+:[1-9][0-9]*$/.test(value))) return value;
-  throw new Error("Invalid protected blob inspection result");
-});
-const protectedBlobMoveRename = quarantineProtectedMutation("protectedBlobMoveRename");
-const protectedBlobMoveRead = (root, component, identity, hash, bytes) => later(async () => {
-  const native = load();
-  if (typeof native.protectedBlobMoveRead !== "function") throw new Error("Protected blob move unavailable");
-  if (!Number.isSafeInteger(bytes) || bytes < 0 || bytes > 16 * 1024 * 1024 || !/^[a-f0-9]{64}$/.test(hash)) throw new Error("Invalid protected blob input");
-  const data = await native.protectedBlobMoveRead(root, component, identity, hash, bytes);
-  if (!Buffer.isBuffer(data) || data.length !== bytes || require("node:crypto").createHash("sha256").update(data).digest("hex") !== hash) throw new Error("Invalid protected blob contents");
-  return Buffer.from(data);
-});
-const quarantineIdentity = quarantineOperation("quarantineIdentity");
-const quarantineInspect = quarantineOperation("quarantineInspect");
-const quarantineRename = quarantineOperation("quarantineRename");
-const quarantineRenameExclusive = quarantineOperation("quarantineRenameExclusive");
-const quarantineDispose = quarantineOperation("quarantineDispose");
-const quarantineDisposeBatch = quarantineOperation("quarantineDisposeBatch");
 const quarantineRenameExclusiveAvailable = () => typeof load().quarantineRenameExclusive === "function";
 const quarantineDisposeAvailable = () => typeof load().quarantineDispose === "function";
 const quarantineDisposeBatchAvailable = () => typeof load().quarantineDisposeBatch === "function";
 const protectProcessMemory = () => load().protectProcessMemory?.() === true;
 const socketPeerIdentity = (fd) => Number.isSafeInteger(fd) && fd >= 0 ? load().socketPeerIdentity?.(fd) : undefined;
 const socketPeerAvailable = () => load().socketPeerAvailable?.() === true && typeof load().socketPeerIdentity === "function";
-
 // Orchestra supplies an authorized source and owns the private destination and cancellation lifetime.
 const reviewHistoryProject = (repository, destination, sha256, milliseconds, signal) => later(() => {
   const native = load();
@@ -410,11 +381,19 @@ const reviewHistoryProject = (repository, destination, sha256, milliseconds, sig
   return native.reviewHistoryProject(repository, destination, sha256, milliseconds, cancelOf(signal));
 });
 module.exports = {
-  reviewHistoryProject, protectedBlobAvailable, protectedBlobIdentity, protectedBlobPublish, protectedBlobRead,
-  protectedBlobMoveAvailable, protectedBlobMoveInspect, protectedBlobMoveRead, protectedBlobMoveRename,
-  quarantineProtectedAvailable, quarantineProtectedInspect, quarantineProtectedOccupied, quarantineProtectedRename, quarantineProtectedRestore, quarantineProtectedRestoreAvailable,
+  reviewHistoryProject, protectedBlobAvailable, protectedBlobPublish, protectedBlobMoveAvailable,
+  protectedBlobIdentity: quarantineOperation("protectedBlobIdentity"),
+  protectedBlobRead: protectedBlobReader("protectedBlobRead", "Protected blob primitive unavailable"),
+  protectedBlobMoveRead: protectedBlobReader("protectedBlobMoveRead", "Protected blob move unavailable"),
+  protectedBlobMoveRename: quarantineProtectedMutation("protectedBlobMoveRename"),
+  protectedBlobMoveInspect: protectedInspection("protectedBlobMoveInspect", "Protected blob move unavailable", "Invalid protected blob inspection result", /^[0-9]+:[1-9][0-9]*$/),
+  quarantineProtectedInspect: protectedInspection("quarantineProtectedInspect", "Quarantine primitive unavailable: quarantineProtectedInspect", "Invalid protected quarantine inspection result", /^[0-9]+:[0-9]+$/),
+  quarantineProtectedOccupied: quarantineOperation("quarantineProtectedOccupied"),
+  quarantineProtectedAvailable, quarantineProtectedRename, quarantineProtectedRestore, quarantineProtectedRestoreAvailable,
   quarantineProtectedDisposeBatch, quarantineProtectedDisposeBatchAvailable,
-  quarantineDisposeBatch, quarantineDisposeBatchAvailable,
-  run, spawn, configure, OmniError, protectProcessMemory, socketPeerIdentity, socketPeerAvailable, quarantineIdentity, quarantineInspect, quarantineRename,
-  quarantineDispose, quarantineDisposeAvailable, quarantineRenameExclusive, quarantineRenameExclusiveAvailable,
+  quarantineIdentity: quarantineOperation("quarantineIdentity"), quarantineInspect: quarantineOperation("quarantineInspect"),
+  quarantineRename: quarantineOperation("quarantineRename"), quarantineRenameExclusive: quarantineOperation("quarantineRenameExclusive"),
+  quarantineDispose: quarantineOperation("quarantineDispose"), quarantineDisposeBatch: quarantineOperation("quarantineDisposeBatch"),
+  quarantineDisposeAvailable, quarantineDisposeBatchAvailable, quarantineRenameExclusiveAvailable,
+  run, spawn, configure, OmniError, protectProcessMemory, socketPeerIdentity, socketPeerAvailable,
 };

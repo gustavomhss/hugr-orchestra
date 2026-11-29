@@ -26,7 +26,7 @@ export function open(root: string, native: Omni.ProtectedBlob, pins: readonly Ar
   }
   const service = make({
     paths,
-    async observe(input) {
+    async observe(input, check) {
       const pin = registrations.get(input.registrationID)
       const location = paths(input)
       if (!pin || !location) return undefined
@@ -39,8 +39,8 @@ export function open(root: string, native: Omni.ProtectedBlob, pins: readonly Ar
       if (!!before.original === !!before.moved) return undefined
       const data = await (before.original ? native.read(target) : moveRead(target))
       if (data.byteLength !== input.bytes || ArtifactBlobs.hash(data) !== input.hash) return undefined
-      const claimant = await ActivityArmProof.inspectArtifactClaims(location.original, location.moved,
-        [before.original ?? before.moved!], AbortSignal.timeout(4_000))
+      const claimant = check === "claimants" ? await ActivityArmProof.inspectArtifactClaims(location.original, location.moved,
+        [before.original ?? before.moved!], AbortSignal.timeout(4_000)) : "unknown"
       const after = await inspect()
       return before.original === after.original && before.moved === after.moved ? { ...after, claimant } : undefined
     },
@@ -51,7 +51,7 @@ export function open(root: string, native: Omni.ProtectedBlob, pins: readonly Ar
     },
   })
 
-  // Validated publications, reads and move confirmations share the same custody lease.
+  // Hold the custody lease across the claimant scan, rename and physical readback to exclude broker-mediated access.
   let tail = Promise.resolve()
   let pending = 0
   function exclusively<T>(operation: () => Promise<T>): Promise<T> {
