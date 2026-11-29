@@ -52,7 +52,7 @@ export function handler(secret: Uint8Array, provider: CapabilityArtifacts.Worktr
           : await provider.read({ registrationID: id, hash, bytes: Number(bytes) })
         if (result.byteLength > limit) return reject()
         const signature = mac(key, ["response", operation, id, hash, nonce, result.byteLength, digest(result)])
-        return new Response(result, { status: 200, headers: { "cache-control": "no-store", "content-length": result.byteLength.toString(), "x-artifact-mac": signature } })
+        return new Response(Uint8Array.from(result), { status: 200, headers: { "cache-control": "no-store", "content-length": result.byteLength.toString(), "x-artifact-mac": signature } })
       } catch {
         return new Response(null, { status: 409, headers: { "cache-control": "no-store" } })
       }
@@ -80,7 +80,7 @@ export function client(secret: Uint8Array, send: (request: Request) => Promise<R
     const response = await send(new Request("http://localhost" + path, { method: "POST", headers: {
       "content-length": length, "x-artifact-operation": operation, "x-artifact-registration": id,
       "x-artifact-hash": hash, "x-artifact-nonce": nonce, "x-artifact-bytes": bytes.toString(), "x-artifact-mac": signature,
-    }, ...(body.byteLength ? { body } : {}) }))
+    }, ...(body.byteLength ? { body: Uint8Array.from(body) } : {}) }))
     if (response.status !== 200) throw new Error("Artifact custody unavailable")
     const responseLength = response.headers.get("content-length") ?? ""
     if (!/^(0|[1-9][0-9]*)$/.test(responseLength) || Number(responseLength) > limit ||

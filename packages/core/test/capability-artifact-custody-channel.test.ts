@@ -11,7 +11,7 @@ test("authenticated custody client publishes and reads through protected provide
   let calls = 0
   const provider = await ArtifactProtectedWorktree.open({
     async identity() { return "1:42" },
-    async publish(input) { calls++; saved = input.data; return "stored" },
+    async publish(input) { calls++; saved = Uint8Array.from(input.data); return "stored" },
     async read() { calls++; return saved },
   }, [{ registrationID: "registered", worktreeComponent: "worktree", expectedIdentity: "1:42" }])
   const handler = ArtifactCustodyChannel.handler(key, provider)

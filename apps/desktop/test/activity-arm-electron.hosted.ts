@@ -10,6 +10,7 @@ import type { ActivityApply } from "@orchestra/schema/activity-apply"
 import type { ActivityRestore } from "@orchestra/schema/activity-restore"
 import type { ActivityEmpty } from "@orchestra/schema/activity-empty"
 import { ActivityPrivateChannel } from "@orchestra/schema/activity-private-channel"
+import { ArtifactCustodyChannel } from "@orchestra/core/capability/artifact/custody-channel"
 import type { MessageBoxOptions } from "electron"
 
 const desktop = process.cwd()
@@ -132,7 +133,7 @@ async function parent() {
     }
     await run("git", ["init", "-q", main])
     await chmod(main, 0o700)
-    await writeFile(join(main, ".gitignore"), "/.turbo/\n/node_modules/\n")
+    await writeFile(join(main, ".gitignore"), "/.turbo/\n/node_modules/\n/.orchestra-artifacts/\n")
     await writeFile(join(main, ".gitattributes"), "*.fixture filter=activity\n")
     await writeFile(join(main, "tracked.fixture"), "tracked fixture\n")
     await run("git", ["-C", main, "add", ".gitignore", ".gitattributes", "tracked.fixture"])
@@ -220,10 +221,39 @@ async function parent() {
     await run("git", ["-C", main, "config", "filter.activity.clean", "tee .activity-filter-ran"])
     await refuseBroker("custody must refuse repository-configured commands")
     await run("git", ["-C", main, "config", "--unset", "filter.activity.clean"])
+    await mkdir(join(worktree, ".orchestra-artifacts"), { mode: 0o700 })
+    const treeIdentity = await lstat(worktree, { bigint: true })
+    const custodyRegistrationID = createHash("sha256").update(JSON.stringify([projectID, "repository", "worktree", copyPairID])).digest("hex")
+    await writeFile(join(root, "artifact-registrations.json"), JSON.stringify([{
+      custodyRegistrationID, registrationID: "installed-artifact", worktreeComponent: "worktree",
+      expectedIdentity: `${treeIdentity.dev}:${treeIdentity.ino}`,
+    }]), { mode: 0o600, flag: "wx" })
     const broker = launchBroker(frame)
     brokers.push(broker)
     await ready()
     assert.equal(await processUID(broker.pid), 0, "the dedicated custody process must hold the root authority")
+    const artifactKey = ActivityPrivateChannel.keyFromFrame(frame)
+    assert.ok(artifactKey)
+    const artifact = ArtifactCustodyChannel.client(artifactKey, (incoming) => artifactUnixRequest(socketPath, incoming))
+    artifactKey.fill(0)
+    // Do not send a body: unauthenticated clients must be rejected before taking the artifact slot.
+    await new Promise<void>((resolve, reject) => {
+      const slow = request({ socketPath, path: "/_orchestra-artifact-custody/v1", method: "POST", agent: false,
+        signal: AbortSignal.timeout(3_000), headers: { "content-length": String(16 * 1024 * 1024) } }, (response) => {
+        assert.equal(response.statusCode, 403)
+        response.resume()
+        response.once("end", () => { slow.destroy(); resolve() })
+      })
+      slow.once("error", reject)
+      slow.flushHeaders()
+    })
+    for (const content of ["%PDF-1.7\n%%EOF\n", "label,value\nsample,42\n"]) {
+      const data = new TextEncoder().encode(content)
+      const hash = createHash("sha256").update(data).digest("hex")
+      assert.equal(await artifact.publish({ registrationID: "installed-artifact", hash, data }), "published")
+      assert.deepEqual(await artifact.read({ registrationID: "installed-artifact", hash, bytes: data.length }), data)
+    }
+    console.log("Installed custody broker: authenticated PDF/CSV and slow unauthorized admission verified")
     await refuseBroker("a second broker must not reserve the same root", join(runtime, "duplicate.sock"))
     const inspect = async () => await signed(ActivityPrivateChannel.inspectArmPath) as ActivityArm.PlanSnapshot
     const initial = await waitFor("registered object to qualify", async () => {
@@ -916,3 +946,21 @@ if (process.argv.includes("--activity-arm-child"))
   })
 else
   void parent().catch((error) => { console.error(error); process.exitCode = 1 })
+
+async function artifactUnixRequest(socketPath: string, incoming: Request) {
+  const body = Buffer.from(await incoming.arrayBuffer())
+  return await new Promise<Response>((resolve, reject) => {
+    const outgoing = request({ socketPath, path: new URL(incoming.url).pathname, method: "POST", agent: false,
+      signal: AbortSignal.timeout(15_000), headers: Object.fromEntries(incoming.headers) }, (response) => {
+      const chunks: Buffer[] = []
+      response.on("data", (chunk: Buffer) => chunks.push(chunk))
+      response.once("error", reject)
+      response.once("end", () => resolve(new Response(Buffer.concat(chunks), {
+        status: response.statusCode, headers: Object.fromEntries(Object.entries(response.headers)
+          .flatMap(([name, value]) => typeof value === "string" ? [[name, value]] : [])),
+      })))
+    })
+    outgoing.once("error", reject)
+    outgoing.end(body)
+  })
+}
