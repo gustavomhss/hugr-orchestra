@@ -667,6 +667,25 @@ async function runPackagedActivity(input: {
   readArtifact: () => Promise<Uint8Array>; readState: () => Promise<ActivityMove.Snapshot>;
 }) {
   const { exercisePackagedMonitor } = await import("./activity-packaged-ui.hosted")
+  const { Database } = await import("bun:sqlite")
+  const source = join(input.worktree, ".orchestra-artifacts", input.artifactHash)
+  const destination = join(input.worktree, ".orchestra-artifacts-moved", input.artifactHash)
+  const initial = await lstat(source, { bigint: true })
+  const identity = `${initial.dev}:${initial.ino}`
+  const priorPlacements = ["Original", "Original", "Moved", "Moved"] as const
+  const placements = ["Original", "Moved", "Moved", "Restored"] as const
+  const dialogEvidence: { mode: "cancel" | "confirm"; placement?: string; identity?: string }[] = []
+
+  async function verifyPlacement(placement: "Original" | "Moved" | "Restored") {
+    await waitFor(`packaged artifact ${placement}`, async () => {
+      const state = await input.readState()
+      return state.items.find((item) => item.hash === input.artifactHash && item.state === placement)
+    })
+    const held = await lstat(placement === "Moved" ? destination : source, { bigint: true })
+    assert.equal(`${held.dev}:${held.ino}`, identity)
+    await assert.rejects(lstat(placement === "Moved" ? source : destination), { code: "ENOENT" })
+  }
+
   const app = Bun.spawn([python, "-c", input.launcher, input.credential, String(input.uid), String(input.gid), input.executable,
     "--ozone-platform=wayland", "--disable-gpu", "--remote-debugging-address=127.0.0.1", "--remote-debugging-port=0"], {
     cwd: input.home, stdout: "inherit", stderr: "pipe", env: {
@@ -683,12 +702,6 @@ async function runPackagedActivity(input: {
       diagnostics.port ??= /DevTools listening on ws:\/\/127\.0\.0\.1:(\d+)\//.exec(diagnostics.tail)?.[1]
     }
   })()
-  const source = join(input.worktree, ".orchestra-artifacts", input.artifactHash)
-  const destination = join(input.worktree, ".orchestra-artifacts-moved", input.artifactHash)
-  const initial = await lstat(source, { bigint: true })
-  const identity = `${initial.dev}:${initial.ino}`
-  const placements = ["Original", "Moved", "Moved", "Restored"] as const
-  const dialogEvidence: { mode: "cancel" | "confirm"; placement?: string; identity?: string }[] = []
   try {
     const port = await waitFor("isolated packaged Electron renderer endpoint", async () => {
       if (app.exitCode !== null || app.signalCode !== null) throw new Error(`Packaged Desktop exited: ${diagnostics.tail}`)
@@ -714,23 +727,28 @@ async function runPackagedActivity(input: {
           previous = frame
           return painted
         })
+        const before = priorPlacements[step]
+        if (before) await verifyPlacement(before)
+        const observed = new Database(input.database, { readonly: true })
+        try {
+          const moves = observed.query("SELECT COUNT(*) AS count FROM activity_artifact_move_attempt WHERE hash = ?")
+            .get(input.artifactHash) as { count: number }
+          const claims = observed.query("SELECT COUNT(*) AS count FROM activity_attestation_ledger").get() as { count: number }
+          assert.equal(moves.count, Math.min(2, Math.floor(step / 2)), "Move/Restore require the next native confirmation")
+          assert.equal(claims.count, 0, "attestation must remain unrecorded until affirmative native input")
+        } finally {
+          observed.close()
+        }
         await run("xdotool", mode === "cancel" ? ["key", "Escape"] : ["key", "Tab", "Return"])
         const placement = placements[step]
         if (placement) {
-          await waitFor(`packaged artifact ${placement}`, async () => {
-            const state = await input.readState()
-            return state.items.find((item) => item.hash === input.artifactHash && item.state === placement)
-          })
-          const held = await lstat(placement === "Moved" ? destination : source, { bigint: true })
-          assert.equal(`${held.dev}:${held.ino}`, identity)
-          await assert.rejects(lstat(placement === "Moved" ? source : destination), { code: "ENOENT" })
+          await verifyPlacement(placement)
           assert.equal(createHash("sha256").update(await input.readArtifact()).digest("hex"), input.artifactHash)
         }
         dialogEvidence.push({ mode, ...(placement ? { placement, identity } : {}) })
       },
     })
     assert.equal(dialogEvidence.length, 6)
-    const { Database } = await import("bun:sqlite")
     const db = new Database(input.database, { readonly: true })
     try {
       const ledger = db.query("SELECT outcome, receipt FROM activity_artifact_move_attempt WHERE hash = ? ORDER BY started_at").all(input.artifactHash) as { outcome: string; receipt: string }[]
