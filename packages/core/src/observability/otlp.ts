@@ -1,5 +1,6 @@
-import { Layer } from "effect"
-import { OtlpLogger } from "effect/unstable/observability"
+import { type Duration, Layer } from "effect"
+import { FetchHttpClient, type Headers } from "effect/unstable/http"
+import { OtlpLogger, OtlpMetrics, OtlpSerialization } from "effect/unstable/observability"
 import { Flag } from "../flag/flag"
 import { InstallationChannel, InstallationVersion } from "../installation/version"
 import { runID } from "./shared"
@@ -50,6 +51,26 @@ export function resource(): { serviceName: string; serviceVersion: string; attri
 export function loggers() {
   if (!endpoint) return []
   return [OtlpLogger.make({ url: `${endpoint}/v1/logs`, resource: resource(), headers })]
+}
+
+/** The server root owns this scoped exporter; it snapshots the inherited Effect metric registry. */
+export function metricsLayer(options: {
+  readonly endpoint?: string
+  readonly headers?: Headers.Input
+  readonly exportInterval?: Duration.Input
+  readonly shutdownTimeout?: Duration.Input
+} = { endpoint, headers }) {
+  if (!options.endpoint) return Layer.empty
+  return OtlpMetrics.layer({
+    url: `${options.endpoint.replace(/\/+$/, "")}/v1/metrics`,
+    resource: resource(),
+    headers: options.headers,
+    exportInterval: options.exportInterval,
+    shutdownTimeout: options.shutdownTimeout,
+  }).pipe(
+    Layer.provide(OtlpSerialization.layerJson),
+    Layer.provide(FetchHttpClient.layer),
+  )
 }
 
 export async function tracingLayer() {

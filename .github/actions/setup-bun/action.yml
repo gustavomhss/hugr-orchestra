@@ -51,6 +51,11 @@ runs:
       shell: bash
       run: echo "dir=$(bun pm cache)" >> "$GITHUB_OUTPUT"
 
+    - name: Validate dependency manifests against lockfile
+      if: inputs.allow-lockfile-update != 'true'
+      shell: bash
+      run: bun --no-install ./packages/script/src/ci-install-lock.ts
+
     - name: Compute install identity
       id: inputs
       shell: bash

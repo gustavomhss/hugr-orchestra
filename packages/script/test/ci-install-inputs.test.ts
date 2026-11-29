@@ -9,6 +9,7 @@ test("installation identity changes with every tracked installer input and exclu
   try {
     const files = ["package.json", "bun.lock", "packages/core/package.json", "apps/desktop/package.json", "modules/atlas/package.json",
       "bunfig.toml", "patches/native.patch", "packages/core/script/fix-node-pty.ts", "modules/atlas/scripts/fix-scip-types.mjs",
+      "packages/script/src/ci-install-lock.ts",
       ".github/actions/setup-bun/action.yml", ".husky/pre-commit", "node_modules/some-package/package.json"]
     for (const file of files) {
       await mkdir(dirname(join(root, file)), { recursive: true })

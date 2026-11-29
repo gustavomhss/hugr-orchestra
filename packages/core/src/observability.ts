@@ -22,3 +22,7 @@ export const layer = Layer.unwrap(
 )
 
 export const node = LayerNode.make({ name: "observability", layer, deps: [] })
+
+export const metricsLayer = Otlp.metricsLayer
+// Keep metrics out of the auxiliary ManagedRuntime layer above: the server's application graph owns one exporter.
+export const metricsNode = LayerNode.make({ name: "observability.metrics", layer: metricsLayer(), deps: [] })

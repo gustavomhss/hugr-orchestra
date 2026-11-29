@@ -8,7 +8,8 @@ export function installationKey(root: string, files: ReadonlyArray<string>, tool
     if (file.split("/").includes("node_modules")) return false
     return /(^|\/)(package\.json|bunfig\.toml|\.npmrc|bun\.lockb?)$/.test(file) ||
       file.startsWith("patches/") || file.startsWith(".husky/") || file.startsWith(".github/actions/setup-bun/") ||
-      /(^|\/)scripts?\/.*\.(?:[cm]?[jt]s|json|sh|ps1)$/.test(file) || file === "packages/script/src/ci-install-inputs.ts"
+      /(^|\/)scripts?\/.*\.(?:[cm]?[jt]s|json|sh|ps1)$/.test(file) ||
+      ["packages/script/src/ci-install-inputs.ts", "packages/script/src/ci-install-lock.ts"].includes(file)
   }).sort()
   if (!selected.includes("package.json") || !selected.includes("bun.lock")) throw new Error("INSTALL_INPUTS_INCOMPLETE")
   const digest = createHash("sha256").update(`install-v1\0${toolchain}\0`)

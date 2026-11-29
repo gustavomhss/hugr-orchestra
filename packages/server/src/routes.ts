@@ -14,6 +14,7 @@ import { Board } from "@orchestra/core/board/board"
 import { FSUtil } from "@orchestra/core/fs-util"
 import { AppProcess } from "@orchestra/core/process"
 import { Npm } from "@orchestra/core/npm"
+import { Observability } from "@orchestra/core/observability"
 import { GitCli } from "@orchestra/core/git-cli"
 import { Global } from "@orchestra/core/global"
 import { Installation } from "@orchestra/core/installation/service"
@@ -60,6 +61,7 @@ import type { CapabilityConnectionSetupContract } from "@orchestra/core/capabili
 const applicationServices = LayerNode.group([
   Database.node,
   EventV2.node,
+  Observability.metricsNode,
   httpClient,
   ToolOutputStore.cleanupNode,
   ResearchArtifacts.node,

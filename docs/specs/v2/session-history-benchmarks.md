@@ -54,6 +54,47 @@ metric and must not be described as measured heap use. Run a single dimension in
 fresh process when attributing memory changes to an individual case; a matrix in
 one process may retain allocator pages from earlier cases.
 
+## Adopted ENG-11 component objectives
+
+On 2026-11-29 the audit integrator adopted the following objectives for ENG-11 A4,
+using the historical baseline and the implemented 32 MiB cache budget. The original
+audit acceptance wording remains unchanged in the engineering ledger. These are
+engineering objectives for the measured component; the remediation does not assign
+a numeric product or provider end-to-end latency objective.
+
+| Objective | Measurement and eligibility | Acceptance |
+| --- | --- | --- |
+| Bounded retained cache cost | Core's `runnerCacheStats().retainedBytes`, after a cache update has completed | At most `32 * 1024 * 1024` estimated bytes. Histories exceeding the entire budget are returned without being retained. |
+| Decode only the mutable boundary and new rows on a hit | Difference in `decodedRows` for a read whose window remains cached, with unchanged baseline and compaction identity | At most one previous boundary row plus the new rows returned after that boundary. |
+| Claude no-work selection avoids a p95 regression | Warm p95 of `already-delivered-host-turn`, paired baseline/candidate on the same runner with the same harness and workload | Candidate p95 is at most its paired baseline in each of the nine matrix cells, with 40 warm samples per variant per cell. |
+
+The retained-byte budget is a stable payload-cost estimate. It does not cap process
+RSS, measured heap, temporary arrays, or history held by a caller. Functional tests
+exercise growth, shrinkage, eviction and an oversized history; benchmark snapshots
+also record the observed retained cost. Keep actual RSS and heap beside these values.
+
+The decode objective applies to cache hits. A cache miss, eviction, baseline change
+or compaction change can require the full window. Report these cases and their
+latency rather than treating every repeated read as a hit. In the fixed-size fixture,
+if all active windows fit and remain retained, total decoded rows after the cold pass
+must increase by at most the number of warm reads because no rows are appended.
+`slice`/`concat` still copy prefix references, so the whole warm read has an O(H)
+array-copy cost even when decode and byte accounting follow only the delta.
+
+The final Core matrix uses the balanced 40/5/1-pass plan for 1/8/40 active Sessions,
+giving 40 warm samples in every cell. Preserve the first Core matrix, including its
+three-pass plan and any slower results; do not compare its separate runners as though
+they were a paired before/after experiment. The final Core report lists every warm
+p95 regression against its own paired historical baseline. Core latency is a reported
+tradeoff of bounded caching and cost accounting, without a newly invented latency gate.
+
+The Claude objective is a fixture-level non-regression gate. The initial cursor
+migration remains a separate reported cost. Reusing earlier Claude evidence requires
+identical host, delivery and harness blobs and retains the earlier source/run identity.
+The nine-cell p95 measurements do not estimate a production latency distribution.
+A product latency SLO would additionally need an adopted real workload, measurement
+window, population, service boundary and latency budget.
+
 ## Actions invocation
 
 Use a checkout with the baseline commit available, frozen dependencies installed,

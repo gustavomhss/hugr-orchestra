@@ -2,10 +2,10 @@
 import { readFileSync, readdirSync } from "node:fs"
 import { join } from "node:path"
 import { expect } from "vitest"
+import type { CurrentNode } from "@atlas/knowledge"
 
-type Row = { nodeKey: string; contentHash: string; claimNorm: string; derivedAt?: string }
-type Event = { id: string; nodeKey: string; contentHash: string; payload: { seat: string; row: Row } }
-type Projection = { gen: number; current: Array<[string, Row]>; knowledgeExports?: Event[] }
+type Event = { id: string; nodeKey: string; contentHash: string; payload: { seat: string; row: CurrentNode } }
+type Projection = { gen: number; current: Array<[string, CurrentNode]>; knowledgeExports?: Event[] }
 
 /** One uncontended write publishes a row plus its export intention, then acknowledges that exact event.
  *  Counting only the first generation would reject the recovery protocol; accepting any count would hide
@@ -36,7 +36,7 @@ export function expectKnowledgePublication(
   expect(event.nodeKey).toBe(event.payload.row.nodeKey)
   expect(event.contentHash).toBe(event.payload.row.contentHash)
   expect(event.payload.seat).toBe(expected.seat)
-  expect(event.payload.row.claimNorm).toBe(expected.claim)
+  expect(event.payload.row.claims).toStrictEqual([expected.claim])
   const row = new Map(committed.current).get(event.nodeKey)
   expect(row).toBeDefined()
   const { derivedAt: _stamp, ...persistedRow } = row!
