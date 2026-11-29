@@ -89,5 +89,13 @@
     "new_live_route": "PASS",
     "historical_physical_attempts": "UNKNOWN",
     "whole_domain": "HOLD"
+  },
+  "strict_historical_accounting_audit": {
+    "status": "HOLD_HISTORICAL_ACCOUNTING",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/historical-accounting-audit.md",
+    "sha256": "b4b9effb8833accfac27ec66059b870e064e0101859bac92d0785e8172dc63ad",
+    "missing_evidence": "Contemporaneous authorized envelope, per-attempt pre-forward reservation, retry lineage and disposition from the original executor.",
+    "new_provider_calls": 0,
+    "merge_performed": false
   }
 }
