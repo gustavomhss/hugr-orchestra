@@ -89,9 +89,13 @@ test("an entered provider keeps its holder and completes its turn without interr
     expect(f.calls.rebind).toBe(0)
     yield* provider.release
     const settled = yield* Fiber.join(running).pipe(Effect.timeout("5 seconds"))
-    // The provider finishes normally; the fixture's zero retry budget then parks its unreviewed workflow.
+    // The provider finishes normally, then the review preflight holds the unreviewed workflow before grading.
     expect(Exit.isFailure(settled)).toBe(true)
-    if (Exit.isFailure(settled)) expect(Cause.pretty(settled.cause)).toContain("WORKFLOW_TRANSITION_ESCALATE")
+    if (Exit.isFailure(settled)) {
+      const hold = Cause.squash(settled.cause)
+      expect(hold).toBeInstanceOf(RelayWorkflowBinding.Held)
+      expect(hold).toMatchObject({ reason: "WORKFLOW_COLD_REVIEW_MISSING" })
+    }
     const replies = (yield* f.sessions.messages({ sessionID: f.old.id })).filter((message) => message.type === "assistant")
     expect(replies.some((message) => message.finish === "stop")).toBe(true)
     expect(f.calls.completed).toEqual([f.old.id])
