@@ -1,36 +1,62 @@
-import { deepStrictEqual, equal, ok } from "node:assert/strict"
+import { deepStrictEqual, equal, ok, throws } from "node:assert/strict"
 import { Database } from "bun:sqlite"
-import { Effect } from "effect"
+import { Effect, Layer, Schema } from "effect"
+import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
+import { GitCli } from "@orchestra/core/git-cli"
+import { Project } from "@orchestra/core/project"
 import { RelayWorkflowBinding } from "@orchestra/core/relay-workflow-binding"
 import { AuthoringStore } from "@orchestra/relay/authoring/store"
-import { Project } from "@orchestra/core/project"
+import { MaestroEvent } from "@orchestra/schema/maestro-event"
+import type { RelaySprint } from "@orchestra/schema/relay-sprint"
+import { GovernanceRecordsV2 } from "../../src/v2/governance/records"
 import { WorkflowRelayV2 } from "../../src/v2/workflow/relay"
 
 const input = Bun.argv[2]
 const authoring = Bun.argv[3]
 const nativeDB = Bun.argv[4]
 const planID = Bun.argv[5]
-if (process.env.GITHUB_ACTIONS !== "true" || process.env.RUNNER_OS !== "Linux" ||
-    process.platform !== "linux" || !input || !authoring || !nativeDB)
-  throw new Error("A verified Actions Linux checkout and copied authoring store are required.")
+const expectedSession = Bun.argv[6]
+if (
+  process.env.GITHUB_ACTIONS !== "true" || process.env.RUNNER_OS !== "Linux" ||
+  process.platform !== "linux" || !input || !authoring || !nativeDB
+) throw new Error("A verified Actions Linux checkout and copied authoring store are required.")
+if (Boolean(planID) !== Boolean(expectedSession) || Bun.argv.length > 7)
+  throw new Error("Pass both the native plan ID and its expected Session ID, or omit both for preflight.")
 
-const manifest = await Bun.file(input).json()
-ok(/^[a-f0-9]{40}$/.test(manifest.head) && /^[a-f0-9]{40}$/.test(manifest.tree))
-equal(manifest.originalSource, "e1efeec56ffc06ecfadfd902911f1a42d6de13fd")
-equal(manifest.originalTest, "58d6e3c06a221e6ff4cdde12e36c7f2bdaa92e17")
-equal(manifest.guardBase, "d9785b747627c52e97b7647e94872973fb840c80")
-equal(manifest.worktree, "/home/runner/work/hugr-orchestra/hugr-orchestra")
+const sha = Schema.String.check(Schema.isPattern(/^[a-f0-9]{40}$/))
+const manifest = Schema.decodeUnknownSync(Schema.Struct({
+  head: sha,
+  tree: sha,
+  originalSource: sha,
+  originalTest: sha,
+  guardBase: sha,
+  worktree: Schema.String,
+}))(await Bun.file(input).json(), { onExcessProperty: "error" })
+const worktree = "/home/runner/work/hugr-orchestra/hugr-orchestra"
+const originalSource = "e1efeec56ffc06ecfadfd902911f1a42d6de13fd"
+const originalTest = "58d6e3c06a221e6ff4cdde12e36c7f2bdaa92e17"
+const guardBase = "d9785b747627c52e97b7647e94872973fb840c80"
+const writePaths = ["packages/tui/src/util/error.ts", "packages/tui/test/util/error.test.ts"]
+equal(manifest.worktree, worktree)
+equal(manifest.originalSource, originalSource)
+equal(manifest.originalTest, originalTest)
+equal(manifest.guardBase, guardBase)
+
+const gitLayer = AppNodeBuilder.build(GitCli.node) as Layer.Layer<GitCli.Service>
+await verifyCheckout()
+
 const projectID = Project.ID.make("6d2de99a197af9c167f4291bc31321b4dd341c0c")
 const documentID = "894f3fb3-d039-4286-95b0-bc612a133ea1"
 const parameters = {
   SOL_PLAN_HEAD: manifest.head,
   SOL_PLAN_TREE: manifest.tree,
-  SOL_BASE_SOURCE_BLOB: manifest.originalSource,
-  SOL_BASE_TEST_BLOB: manifest.originalTest,
-  SOL_GUARD_BASE: manifest.guardBase,
-  SOL_WORKTREE: manifest.worktree,
+  SOL_BASE_SOURCE_BLOB: originalSource,
+  SOL_BASE_TEST_BLOB: originalTest,
+  SOL_GUARD_BASE: guardBase,
+  SOL_WORKTREE: worktree,
 }
-const writePaths = ["packages/tui/src/util/error.ts", "packages/tui/test/util/error.test.ts"]
+
+const nativeBinding = planID && expectedSession ? readNativeBinding(planID, expectedSession) : undefined
 const materialized = await Effect.runPromise(RelayWorkflowBinding.acquire({
   projectID,
   documentID,
@@ -44,31 +70,36 @@ const materialized = await Effect.runPromise(RelayWorkflowBinding.acquire({
   },
 }))
 const publication = materialized.definition.publication
+equal(publication.projectID, projectID)
+equal(publication.documentID, documentID)
 equal(publication.activeVersionID, "ccb17349-52dd-41a1-ab0b-a87e673b80c4")
 equal(publication.livePublicationChecksum, "88cf3683a770f2d90d7a3b85f10ca15e7244feddf2c02f59977b149fbcca0a56")
 equal(publication.immutableVersionBodyChecksum, "2dbd699ea7e0be4e7ff74732143dd271549a00fd2586aebbf5bbf73e685ebc6a")
 deepStrictEqual(materialized.definition.parameters, parameters)
 deepStrictEqual(materialized.definition.writePaths, writePaths)
-deepStrictEqual(materialized.sprint.work_packages.map((step) => ({ id: step.id, controls: (step.checklist ?? []).map((control) => control.id) })), [
-  { id: "candidate.contract", controls: [] },
-  { id: "candidate.prepare", controls: ["git-pin-and-exact-overlay"] },
-  { id: "acceptance.verify", controls: ["tui-typecheck", "repo-guards", "diagnostic-regression-judge", "package-verification", "cold-review"] },
-])
-const terminal = materialized.sprint.work_packages.at(-1)?.checklist
-ok(terminal)
-deepStrictEqual(terminal.map((control) => control.host_check ?? (control.judge ? "judge" : "command")),
-  ["command", "command", "judge", "package-verification", "cold-review"])
-if (planID) {
-  using db = new Database(nativeDB, { readonly: true, strict: true })
-  const entry = db.query<{ data: string; aggregate_id: string }, [string]>("select data, aggregate_id from event where id = ?").get(planID)
-  equal(entry?.aggregate_id, "ses_ddcdd167effe1eV28PIu3oGtEJ")
-  ok(entry)
-  deepStrictEqual(JSON.parse(entry.data).workflowBinding, materialized.definition)
-}
+deepStrictEqual(materialized.definition.resolvedSkills, [])
+equal(materialized.definition.knowledge, undefined)
+verifySprint(materialized.sprint)
+deepStrictEqual(materialized.bytes, Buffer.from(JSON.stringify(materialized.sprint)))
+deepStrictEqual(materialized.definition.materialization, {
+  schemaIdentifier: "RelaySprint.Sprint",
+  digest: "a4638baede7d8abd5e4831edd96478ac6f85d2982f97e4936b7476dcf9d3c634",
+  byteLength: 25388,
+})
+equal(RelayWorkflowBinding.digest(materialized.bytes), materialized.definition.materialization.digest)
+equal(materialized.bytes.length, materialized.definition.materialization.byteLength)
+if (nativeBinding) deepStrictEqual(nativeBinding, materialized.definition)
+const negativeControls = process.env.ORCHESTRA_SOL_MATERIALIZATION_NEGATIVE === "1"
+  ? verifyRejectedChanges(materialized.sprint)
+  : []
+await verifyCheckout()
+
 console.log(JSON.stringify({
   result: "PASS",
-  method: "Read-only exact published Relay acquisition through the installed Orchestra binding code",
+  method: "Read-only exact checkout and published Relay acquisition through the installed Orchestra binding code",
   nativePlanCompared: planID ?? null,
+  nativeSessionCompared: expectedSession ?? null,
+  negativeControls,
   definition: materialized.definition,
   controls: materialized.sprint.work_packages.map((step) => ({
     id: step.id,
@@ -76,3 +107,92 @@ console.log(JSON.stringify({
   })),
   actions: { run: process.env.GITHUB_RUN_ID, attempt: process.env.GITHUB_RUN_ATTEMPT, job: process.env.ORCHESTRA_REVIEW_CI_JOB_ID },
 }))
+
+function verifyCheckout() {
+  return Effect.runPromise(Effect.gen(function* () {
+    const cli = yield* GitCli.Service
+    const git = (args: string[]) => cli.run(args, { cwd: worktree }).pipe(Effect.map((result) => {
+      ok(result.exitCode === 0 && !result.truncated, `Cannot verify Git state with ${args[0]}`)
+      return result.text().trim()
+    }))
+    equal(yield* git(["rev-parse", "--show-toplevel"]), worktree, "Canonical Git worktree root mismatch")
+    equal(yield* git(["rev-parse", "HEAD"]), manifest.head, "Checkout HEAD does not match the manifest")
+    equal(yield* git(["rev-parse", "HEAD^{tree}"]), manifest.tree, "Checkout tree does not match the manifest")
+    ok((yield* git(["status", "--porcelain=v1", "--untracked-files=all", "--ignore-submodules=none"])) === "",
+      "Canonical checkout contains staged, unstaged or visible untracked changes")
+    equal(yield* git(["merge-base", guardBase, "HEAD"]), guardBase, "Pinned guard base is not an ancestor")
+    const expectedBlobs = [originalSource, originalTest].join("\n")
+    for (const revision of ["HEAD", guardBase]) {
+      equal(yield* git(["rev-parse", ...writePaths.map((file) => `${revision}:${file}`)]), expectedBlobs,
+        "Pinned original blobs do not match")
+    }
+    equal(yield* git(["hash-object", "--no-filters", "--", ...writePaths]), expectedBlobs,
+      "The checkout does not contain the original file bytes")
+  }).pipe(Effect.provide(gitLayer)))
+}
+
+function readNativeBinding(id: string, sessionID: string) {
+  ok(nativeDB)
+  using db = new Database(nativeDB, { readonly: true, strict: true })
+  const entry = db.query<{ data: string; type: string; project_id: string }, [string, string]>(
+    "select event.data, event.type, session.project_id from event join session on session.id = event.aggregate_id " +
+    "where event.id = ? and event.aggregate_id = ?",
+  ).get(id, sessionID)
+  ok(entry, "Native plan does not belong to the expected Session")
+  equal(entry.project_id, projectID, "Native Session does not belong to the isolated project")
+  equal(entry.type, "maestro.plan_revision.recorded.3")
+  const plan = Schema.decodeUnknownSync(MaestroEvent.PlanRevision.RecordedV3.data)(JSON.parse(entry.data),
+    { onExcessProperty: "error" })
+  equal(plan.id, id)
+  equal(plan.sessionID, sessionID)
+  const { id: revisionID, revisionHash, createdAt: _, ...body } = plan
+  equal(revisionID, `evt_maestro_plan_revision_${revisionHash}`)
+  equal(GovernanceRecordsV2.hash(body), revisionHash)
+  ok(plan.workflowBinding, "Native plan does not carry a workflow binding")
+  return plan.workflowBinding
+}
+
+function verifySprint(sprint: RelaySprint.Sprint) {
+  const last = sprint.work_packages.at(-1)
+  ok(last?.checklist)
+  // Host additions are checked against literal bodies, independently of the runtime controls passed to acquisition.
+  deepStrictEqual(last.checklist.slice(-2), [
+    { id: "package-verification", host_check: "package-verification" },
+    { id: "cold-review", host_check: "cold-review" },
+  ])
+  const authored = {
+    ...sprint,
+    work_packages: [...sprint.work_packages.slice(0, -1), { ...last, checklist: last.checklist.slice(0, -2) }],
+  }
+  const canonical = JSON.stringify(authored, (_, value: unknown) =>
+    value && typeof value === "object" && !Array.isArray(value)
+      ? Object.fromEntries(Object.keys(value).sort().map((key) => [key, Reflect.get(value, key)]))
+      : value)
+  // This digest is from the immutable authored compiled Sprint export, before either host control is attached.
+  equal(RelayWorkflowBinding.digest(Buffer.from(canonical)),
+    "059b18da01eafba3caec0d5d82606c0d9797aafbf8df0d773d277a086d32b402",
+    "Materialized authored Sprint differs from the approved compiled Sprint")
+}
+
+function verifyRejectedChanges(sprint: RelaySprint.Sprint) {
+  const last = sprint.work_packages.at(-1)
+  const originalChecklist = last?.checklist
+  ok(last && originalChecklist)
+  const otherCommand = originalChecklist.find((control) => control.id === "repo-guards")?.cmd
+  ok(otherCommand)
+  const changes: ReadonlyArray<readonly [string, string, (control: RelaySprint.Control) => RelaySprint.Control]> = [
+    ["judge-lost-blocking", "diagnostic-regression-judge", ({ blocking: _, ...control }) => control],
+    ["judge-lost-diff", "diagnostic-regression-judge", (control) => ({ ...control, diff: false })],
+    ["judge-context-changed", "diagnostic-regression-judge", (control) => ({ ...control, context: writePaths })],
+    ["terminal-command-swapped", "tui-typecheck", (control) => ({ ...control, cmd: otherCommand })],
+  ]
+  return changes.map(([name, id, change]) => {
+    ok(originalChecklist.some((control) => control.id === id))
+    const checklist = originalChecklist.map((control) => control.id === id ? change(control) : control)
+    throws(() => verifySprint({
+      ...sprint,
+      work_packages: [...sprint.work_packages.slice(0, -1), { ...last, checklist }],
+    }), /Materialized authored Sprint differs/)
+    return name
+  })
+}
