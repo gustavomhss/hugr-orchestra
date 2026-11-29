@@ -9,7 +9,7 @@ import { LayerNode } from "@orchestra/core/effect/layer-node"
 import { EventV2 } from "@orchestra/core/event"
 import { FSUtil } from "@orchestra/core/fs-util"
 import { Watcher } from "@orchestra/core/filesystem/watcher"
-import { WindowsWatcher } from "@orchestra/core/filesystem/windows-watcher"
+import { WindowsWatcher } from "../../src/filesystem/windows-watcher"
 import { Location } from "@orchestra/core/location"
 import { AbsolutePath } from "@orchestra/core/schema"
 import { location } from "../fixture/location"
@@ -208,7 +208,7 @@ function ready(directory: string) {
 }
 
 describeWatcher("Watcher", () => {
-  it.live("releases subscriptions while writes remain in flight", () =>
+  it.live("releases subscriptions with pending file notifications", () =>
     Effect.forEach(
       Array.from({ length: 25 }, (_, index) => index),
       (index) => withTmp(
@@ -229,6 +229,33 @@ describeWatcher("Watcher", () => {
       { discard: true },
     ),
     30_000,
+  )
+
+  it.live("publishes rename and replacement-save events", () =>
+    withTmp(
+      (directory) => Effect.gen(function* () {
+        const fs = yield* FSUtil.Service
+        const original = path.join(directory, "before.txt")
+        const renamed = path.join(directory, "after.txt")
+        const replacement = path.join(directory, "replacement.txt")
+        yield* ready(directory)
+        yield* nextUpdate((event) => event.file === original, fs.writeFileString(original, "original"))
+        const removed = yield* wait((event) => event.file === original && event.event === "unlink")
+        yield* nextUpdate(
+          (event) => event.file === renamed && event.event === "add",
+          fs.rename(original, renamed),
+        )
+        yield* Deferred.await(removed.deferred)
+        yield* Fiber.interrupt(removed.fiber)
+        yield* fs.writeFileString(replacement, "replacement")
+        yield* nextUpdate(
+          (event) => event.file === renamed && (event.event === "add" || event.event === "change"),
+          fs.rename(replacement, renamed),
+        )
+        expect(yield* fs.readFileString(renamed)).toBe("replacement")
+      }),
+      { git: true },
+    ),
   )
 
   it.live("publishes root create, update, and delete events", () =>
