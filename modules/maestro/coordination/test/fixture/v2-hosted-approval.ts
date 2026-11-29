@@ -215,12 +215,12 @@ export function withHostedApproval<A, E, R>(use: (fixture: HostedApprovalFixture
   return Effect.scoped(Effect.gen(function* () {
     const directory = yield* worktree
     const receipts = yield* worktree
-    return yield* setup(directory, receipts).pipe(Effect.provide(Layer.mergeAll(
+    return yield* setup(directory, receipts).pipe(Effect.flatMap(use), Effect.provide(Layer.mergeAll(
       toolsLayer(directory),
       Layer.mock(SkillV2.Service, { list: () => Effect.succeed([]) }),
       Layer.mock(AgentV2.Service, {
         get: (id) => Effect.succeed(id === AgentV2.defaultID ? AgentV2.Info.empty(id) : undefined),
       }),
-    )), Effect.flatMap(use))
+    )))
   }))
 }
