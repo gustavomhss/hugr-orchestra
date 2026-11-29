@@ -143,7 +143,7 @@ export async function launch(args: readonly string[]) {
       maxHeaderSize: 8_192,
     }, (input, output) => {
       const isArtifact = input.url === "/_orchestra-artifact-custody/v1"
-      const admitted = isArtifact && artifactHandler && input.method === "POST"
+      const admitted = isArtifact && input.method === "POST"
         ? artifactHandler.admit(new Request("http://localhost" + input.url, { method: "POST", headers: requestHeaders(input) }))
         : undefined
       if (isArtifact && !admitted) {
