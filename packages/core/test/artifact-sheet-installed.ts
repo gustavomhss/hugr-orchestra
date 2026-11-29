@@ -38,7 +38,7 @@ import { Tool } from "../src/tool/tool"
 export async function createInstalledSheet(input: { root: string; directory: string; repository: string; projectID: string; registrationID: string; provider: WorktreeProvider }) {
   const directory = AbsolutePath.make(input.directory)
   const projectID = Project.ID.make(input.projectID)
-  const location = Location.Service.of({ directory, project: { id: projectID, directory: AbsolutePath.make(input.repository) }, vcs: "git" })
+  const location = Location.Service.of({ directory, project: { id: projectID, directory: AbsolutePath.make(input.repository) } })
   const host = Layer.mergeAll(
     Layer.succeed(Location.Service, location),
     Global.layerWith({ data: join(input.root, "data"), config: join(input.root, "config"), state: join(input.root, "state"),
