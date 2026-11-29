@@ -38,6 +38,7 @@ test("the empty Trees ledger measures the declared cache only on explicit reques
     expect(cacheAction()).toBeUndefined()
     app.filter("")
     app.button("Read cache usage").click()
+    app.select("Cache")
     expect(text(app.host.querySelector('[role="tab"][aria-selected="true"]')!)).toBe("Cache")
     ;(await app.call(0, "GET", cachePath)).respond(snapshot({ records: [] }))
     await until("declared cache reading", () => {

@@ -196,10 +196,12 @@ export async function mount(initialLocale: Locale = "en") {
     panel,
     tabs,
     switchServer: (name: string) => setActive(server(name)),
-    select(name: string) {
+    async select(name: "Docker" | "IN/OUT" | "Quarantine") {
       const tab = tabs().find((item) => item.textContent?.trim() === name)
       if (!tab) throw new Error("Activity tab missing: " + name)
       tab.click()
+      const control = name === "Quarantine" ? '[role="status"]' : "button"
+      await until(name + " panel mounted", () => panel().querySelector(control) !== null)
     },
     button(label: string) {
       const buttons = [...panel().querySelectorAll<HTMLButtonElement>("button")]
