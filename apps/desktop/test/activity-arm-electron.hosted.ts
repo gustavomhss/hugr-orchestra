@@ -16,6 +16,7 @@ import { ArtifactCustodyChannel } from "@orchestra/core/capability/artifact/cust
 import { createArtifactWorkbook, verifyArtifactWorkbook } from "../../../packages/core/test/artifact-xlsx-fixture"
 import type { MessageBoxOptions } from "electron"
 import { fakeLLM, provider } from "../../../native/omni/campaign/fake-llm"
+import { redactLog } from "../src/main/log-redact"
 
 const desktop = process.cwd()
 const projectID = "activity-fixture"
@@ -689,9 +690,10 @@ async function runPackagedActivity(input: {
   const app = Bun.spawn([python, "-c", input.launcher, input.credential, String(input.uid), String(input.gid), input.executable,
     "--ozone-platform=wayland", "--disable-gpu", "--remote-debugging-address=127.0.0.1", "--remote-debugging-port=0"], {
     cwd: input.home, stdout: "inherit", stderr: "pipe", env: {
-      PATH: process.env.PATH, HOME: input.home, LANG: "C.UTF-8", DBUS_SESSION_BUS_ADDRESS: process.env.DBUS_SESSION_BUS_ADDRESS,
+      PATH: process.env.PATH, HOME: input.home, TMPDIR: input.home, LANG: "C.UTF-8", DBUS_SESSION_BUS_ADDRESS: process.env.DBUS_SESSION_BUS_ADDRESS,
       XDG_SESSION_TYPE: "wayland", XDG_RUNTIME_DIR: input.home, WAYLAND_DISPLAY: input.wayland, GDK_BACKEND: "wayland",
-      ORCHESTRA_INHERIT_CREDENTIALS: "0", ORCHESTRA_DISABLE_MODELS_FETCH: "1", ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "strict",
+      ORCHESTRA_TEST_ONBOARDING: "1", ORCHESTRA_INHERIT_CREDENTIALS: "0", ORCHESTRA_DISABLE_MODELS_FETCH: "1",
+      ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "strict", ORCHESTRA_PRINT_LOGS: "1", ORCHESTRA_LOG_LEVEL: "INFO",
       ORCHESTRA_ACTIVITY_CUSTODY_SOCKET: input.socketPath, ORCHESTRA_ACTIVITY_CUSTODY_FD: "42",
     },
   })
@@ -772,7 +774,17 @@ async function runPackagedActivity(input: {
       db.close()
     }
   } catch (error) {
-    console.error("Packaged Desktop diagnostics", diagnostics.tail.replace(/ws:\/\/127\.0\.0\.1:[^\s]+/g, "[loopback DevTools]"))
+    console.error("Packaged Desktop diagnostics", redactLog(diagnostics.tail.replace(/ws:\/\/127\.0\.0\.1:[^\s]+/g, "[loopback DevTools]")))
+    const profiles = await readdir(input.home)
+    for (const profile of profiles.filter((name) => /^orchestra-onboarding-[a-f0-9-]+$/.test(name))) {
+      const logs = join(input.home, profile, "desktop", "logs")
+      const run = (await readdir(logs).catch(() => [])).sort().at(-1)
+      if (!run) continue
+      for (const name of ["main.log", "server.log", "renderer.log"]) {
+        const body = await readFile(join(logs, run, name), "utf8").catch(() => undefined)
+        if (body) console.error(`Packaged Desktop ${name}`, redactLog(body.split("\n").slice(-26).join("\n")))
+      }
+    }
     throw error
   } finally {
     if (app.exitCode === null && app.signalCode === null) app.kill("SIGTERM")

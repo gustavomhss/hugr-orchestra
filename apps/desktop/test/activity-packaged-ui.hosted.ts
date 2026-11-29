@@ -125,10 +125,12 @@ export async function exercisePackagedMonitor(input: {
     const extensionToggle = 'nav#orchestra-navigation button[aria-controls="orchestra-advanced-navigation"]'
     const monitorButton = '#orchestra-advanced-navigation button[aria-label="Monitor"]'
     const navigationToggle = 'button[aria-controls="orchestra-navigation"][aria-expanded="false"]'
-    const navigation = await waitFor("normal desktop sidebar", () => evaluate<"visible" | "hidden">(`(() => {
+    const navigation = await waitFor("normal desktop sidebar", () => evaluate<"visible" | "hidden" | "failed">(`(() => {
+      if (document.body.innerText.includes("An error occurred while starting the local server.")) return "failed"
       if (!${select(extensionToggle)}) return
       return ${select(extensionToggle)}.getClientRects().length ? "visible" : "hidden"
     })()`), 120_000)
+    if (navigation === "failed") throw new Error("Packaged Desktop reported a local server startup failure")
     if (navigation === "hidden") await click("reveal desktop navigation", select(navigationToggle))
     if (await evaluate<boolean>(`${select(extensionToggle)}.getAttribute("aria-expanded") === "false"`)) {
       await click("open Extensions navigation group", select(extensionToggle))
