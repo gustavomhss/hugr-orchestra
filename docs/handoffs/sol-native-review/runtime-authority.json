@@ -1,100 +1,183 @@
 {
   "role": "Deployment qualification for the isolated Actions Linux campaign. The separate case checkout supplies the TUI baseline and published workflow. Native Orchestra executes from this pinned runtime checkout.",
-  "runtimeCommit": "47fb1584853a01cef6e0b51ff14b30f021898ba5",
+  "runtimeCommit": "5a29cb3540c9192616a0fa8d70d3d2347d2b1abb",
   "runtimeBranch": "sol-held-resume",
-  "priorRuntime": "4bca5bb45f046cf0adbc004dddb22222a6d51e18",
+  "priorRuntime": "47fb1584853a01cef6e0b51ff14b30f021898ba5",
   "guardBase": "d9785b747627c52e97b7647e94872973fb840c80",
   "relayVersion": "ccb17349-52dd-41a1-ab0b-a87e673b80c4",
   "hostQualification": [
     {
       "path": "packages/core/src/research-toolkit/probe/snapshot.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/47fb1584853a01cef6e0b51ff14b30f021898ba5/packages/core/src/research-toolkit/probe/snapshot.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/5a29cb3540c9192616a0fa8d70d3d2347d2b1abb/packages/core/src/research-toolkit/probe/snapshot.ts",
       "requirement": "Literal large Git blobs materialize through Git unpack-file inside owned scratch, preserving the immutable tree, bytes and full analyzer/probe coverage without enlarging Omni buffers or touching the source checkout."
     },
     {
       "path": "modules/maestro/coordination/src/v2/workflow/host.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/47fb1584853a01cef6e0b51ff14b30f021898ba5/modules/maestro/coordination/src/v2/workflow/host.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/5a29cb3540c9192616a0fa8d70d3d2347d2b1abb/modules/maestro/coordination/src/v2/workflow/host.ts",
       "requirement": "Only the already-authorized Task resumes the exact held assistant reply under exclusive child execution. The hosted preflight binds package proof to the active code-review ID and signed payload digest, enforces fixed named JUnit before Relay grading, and rejects a competing reply."
     },
     {
       "path": "packages/core/src/tool/task.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/47fb1584853a01cef6e0b51ff14b30f021898ba5/packages/core/src/tool/task.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/5a29cb3540c9192616a0fa8d70d3d2347d2b1abb/packages/core/src/tool/task.ts",
       "requirement": "Task rechecks agent, model and its permission, then passes the original completed assistant reply through ordinary governance settlement without admitting another provider prompt for the hosted completion."
     },
     {
       "path": "modules/maestro/coordination/src/v2/workflow/records.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/47fb1584853a01cef6e0b51ff14b30f021898ba5/modules/maestro/coordination/src/v2/workflow/records.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/5a29cb3540c9192616a0fa8d70d3d2347d2b1abb/modules/maestro/coordination/src/v2/workflow/records.ts",
       "requirement": "First durable hosted hold records exact step, reply, validation, tree and a new unpredictable challenge. A later same-position reply cannot inherit that hold."
     },
     {
       "path": "modules/maestro/coordination/src/v2/workflow/settlement.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/47fb1584853a01cef6e0b51ff14b30f021898ba5/modules/maestro/coordination/src/v2/workflow/settlement.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/5a29cb3540c9192616a0fa8d70d3d2347d2b1abb/modules/maestro/coordination/src/v2/workflow/settlement.ts",
       "requirement": "Strict hosted verification checks the effective plan receipt and challenge-bearing signed C, admits only the active exact-Tree code APPROVE, tests with checkout read-only, validates nested Bun file/describe/testcase counters, paths and exact identities, and retains exact report bytes outside the checkout."
     },
     {
       "path": "packages/core/src/review-toolkit/repo-ci.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/47fb1584853a01cef6e0b51ff14b30f021898ba5/packages/core/src/review-toolkit/repo-ci.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/5a29cb3540c9192616a0fa8d70d3d2347d2b1abb/packages/core/src/review-toolkit/repo-ci.ts",
       "requirement": "Exact native C uses a trusted signed attempt/job, named package test identities and holdChallenge. Native JUnit is kept in a protected host directory keyed by its SHA-256 for independent verification."
     },
     {
       "path": "modules/maestro/coordination/src/v2/workflow/index-identity.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/47fb1584853a01cef6e0b51ff14b30f021898ba5/modules/maestro/coordination/src/v2/workflow/index-identity.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/5a29cb3540c9192616a0fa8d70d3d2347d2b1abb/modules/maestro/coordination/src/v2/workflow/index-identity.ts",
       "requirement": "Native hosted admission pins the canonical Git index bytes; the host checks their identity before advancing or settling the approved arm."
     },
     {
       "path": "packages/schema/src/maestro-event.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/47fb1584853a01cef6e0b51ff14b30f021898ba5/packages/schema/src/maestro-event.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/5a29cb3540c9192616a0fa8d70d3d2347d2b1abb/packages/schema/src/maestro-event.ts",
       "requirement": "The native package proof binds original reply, signed review digest, exact report hash, Actions workflow run, actual job ID and run attempt."
     },
     {
       "path": "modules/maestro/coordination/test/v2-workflow-hosted-resume.test.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/47fb1584853a01cef6e0b51ff14b30f021898ba5/modules/maestro/coordination/test/v2-workflow-hosted-resume.test.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/5a29cb3540c9192616a0fa8d70d3d2347d2b1abb/modules/maestro/coordination/test/v2-workflow-hosted-resume.test.ts",
       "requirement": "The real hosted Task/Relay control stopped wrong challenge, incomplete signed C, index-only change and nonapproved review; valid C returned the original assistant reply without another prompt or provider turn."
+    },
+    {
+      "path": "modules/maestro/coordination/src/v2/tools/approval.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/5a29cb3540c9192616a0fa8d70d3d2347d2b1abb/modules/maestro/coordination/src/v2/tools/approval.ts",
+      "requirement": "Recheck exact current signed plan evidence at actual durable presentation or replay immediately after intervening I/O."
+    },
+    {
+      "path": "modules/maestro/coordination/src/v2/workflow/git-authority.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/5a29cb3540c9192616a0fa8d70d3d2347d2b1abb/modules/maestro/coordination/src/v2/workflow/git-authority.ts",
+      "requirement": "Exact effective Git order and immutable guard-base commitment/ancestry, with fail-closed host checkpoints."
+    },
+    {
+      "path": "modules/maestro/coordination/src/v2/workflow/native-job.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/5a29cb3540c9192616a0fa8d70d3d2347d2b1abb/modules/maestro/coordination/src/v2/workflow/native-job.ts",
+      "requirement": "Official GitHub API independent attribution for actual Actions run, job and attempt before hosted package/Relay."
+    },
+    {
+      "path": "modules/maestro/coordination/test/v2-workflow-approval-hosted.test.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/5a29cb3540c9192616a0fa8d70d3d2347d2b1abb/modules/maestro/coordination/test/v2-workflow-approval-hosted.test.ts",
+      "requirement": "Real native presentation tool control exercising cross-I/O receipt mutation, withdrawal, same-output order drift, and exact restored presentation."
+    },
+    {
+      "path": "modules/maestro/coordination/test/v2-atlas-closure.test.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/5a29cb3540c9192616a0fa8d70d3d2347d2b1abb/modules/maestro/coordination/test/v2-atlas-closure.test.ts",
+      "requirement": "Actual native Atlas fixture reads, requiring HOLD for a complete fresh same-blob ancestor and PASS for the exact landed source."
+    },
+    {
+      "path": "docs/handoffs/sol-native-review/verify-candidate-diagnostic.sh",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/5a29cb3540c9192616a0fa8d70d3d2347d2b1abb/docs/handoffs/sol-native-review/verify-candidate-diagnostic.sh",
+      "requirement": "Recover exact script bytes from this pin and independently recompute SHA-256 before exact C execution and signing."
+    },
+    {
+      "path": "modules/maestro/coordination/test/fixture/verify-sol-atlas-closure.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/5a29cb3540c9192616a0fa8d70d3d2347d2b1abb/modules/maestro/coordination/test/fixture/verify-sol-atlas-closure.ts",
+      "requirement": "Consume actual native unit response and separately read exact landed commit and both changed and baseline blob identities."
     }
   ],
   "actions": [
     {
-      "purpose": "Focused Maestro tests and contradictory nested JUnit control",
-      "run": 46232453181,
-      "job": 141251052781,
+      "sourceSHA": "5a29cb3540c9192616a0fa8d70d3d2347d2b1abb",
+      "actualCheckoutSHA": "71728bd97df2a29774c13d778dab72a2cbd401f9",
+      "parentSHA": "5a29cb3540c9192616a0fa8d70d3d2347d2b1abb",
+      "checkoutTree": "f8f6a1779d13ffc5d6ef2258efe1d65679994402",
+      "workflowBlob": "5a150416421cff3b3f4886fc6304568d259256ba",
+      "completeTreeChanges": [
+        "A .ci-run.json"
+      ],
+      "generatedRequestSHA256": "a98f68054526bec9ad5838e0dba83ce5f2a2d960c01409103026aa04fe06703f",
+      "generatedRequest": {
+        "package": "maestro",
+        "packageSelector": "packages/maestro",
+        "directory": "modules/maestro/coordination",
+        "runner": "bun",
+        "args": [
+          "./test/v2-workflow-approval-hosted.test.ts",
+          "./test/v2-atlas-closure.test.ts",
+          "./test/v2-workflow-hosted-resume.test.ts",
+          "./test/v2-workflow-package-ci.test.ts",
+          "./test/v2-workflow-host.test.ts",
+          "./test/v2-workflow-review.test.ts",
+          "./test/v2-workflow-transfer.test.ts",
+          "--timeout",
+          "150000"
+        ],
+        "env": {}
+      },
+      "run": 46281145808,
+      "job": 141403366352,
       "attempt": 1,
-      "status": "PASS",
-      "checkoutSHA": "1732072cdccda81c54c7a1840982b37e218dd66c",
-      "sourceSHA": "47fb1584853a01cef6e0b51ff14b30f021898ba5",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46232453181/job/141251052781",
+      "result": "PASS",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46281145808/job/141403366352",
       "verifiedResults": [
-        "(pass) rejects a contradictory nested Bun suite even when the document totals agree [1.83ms]",
-        " 33 pass",
+        "(pass) native approval fences hosted evidence and same-output Git order drift at presentation [679.25ms]",
+        "(pass) SOL Atlas closure holds on a fresh same-blob ancestor and passes on the exact landing [254.19ms]",
+        "(pass) rejects a contradictory nested Bun suite even when the document totals agree [1.58ms]",
+        "omni positive control [a74c2801051b0011240b95d41de98cae]: pass (declared: 19 test(s) in test/v2-workflow-approval-hosted.test.ts, test/v2-atlas-closure.test.ts, test/v2-workflow-package-ci.test.ts, test/v2-workflow-review.test.ts, test/v2-workflow-transfer.test.ts); 589 omni spawn(s), 0 delegated.",
+        " 35 pass",
         " 1 skip",
-        " 0 fail",
-        "omni positive control [9aafafc01e90d288cfd4e53f7c31f7c4]: pass (declared: 17 test(s) in test/v2-workflow-package-ci.test.ts, test/v2-workflow-review.test.ts, test/v2-workflow-transfer.test.ts); 463 omni spawn(s), 0 delegated."
-      ]
+        " 0 fail"
+      ],
+      "purpose": "Focused maestro on exact runtime bytes and verified generated request"
     },
     {
-      "purpose": "Core runtime focused tests and large literal scratch regression",
-      "run": 46232453307,
-      "job": 141251053050,
+      "sourceSHA": "5a29cb3540c9192616a0fa8d70d3d2347d2b1abb",
+      "actualCheckoutSHA": "a5be1e04ed6c7e7646ba05b9479b1343c01d5400",
+      "parentSHA": "5a29cb3540c9192616a0fa8d70d3d2347d2b1abb",
+      "checkoutTree": "c981c045c3448162fff2df6e806baeec186762df",
+      "workflowBlob": "5a150416421cff3b3f4886fc6304568d259256ba",
+      "completeTreeChanges": [
+        "A .ci-run.json"
+      ],
+      "generatedRequestSHA256": "eb292ed72301e365cb9c2a1a7fc42a4d2a4de23d2f4e0b068fef07adfcb53da5",
+      "generatedRequest": {
+        "package": "core",
+        "packageSelector": "packages/core",
+        "directory": "packages/core",
+        "runner": "bun",
+        "args": [
+          "./test/review-toolkit/repo-ci.test.ts",
+          "./test/task-governance.test.ts",
+          "./test/relay-workflow-evaluator.test.ts",
+          "./test/review-toolkit/probe.test.ts",
+          "--timeout",
+          "150000"
+        ],
+        "env": {}
+      },
+      "run": 46281145801,
+      "job": 141403366629,
       "attempt": 1,
-      "status": "PASS",
-      "checkoutSHA": "16acaa29ebb9bfc05dabd2d790f56b1add5e7bf4",
-      "sourceSHA": "47fb1584853a01cef6e0b51ff14b30f021898ba5",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46232453307/job/141251053050",
+      "result": "PASS",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46281145801/job/141403366629",
       "verifiedResults": [
-        "omni positive control [1ef7437ce92177fb3506c87f44ef378e]: pass (declared: 8 test(s) in test/review-toolkit/probe.test.ts); 75 omni spawn(s), 0 delegated.",
+        "omni positive control [a5e28ce78793d74de52e28ec70b42c63]: pass (declared: 8 test(s) in test/review-toolkit/probe.test.ts); 75 omni spawn(s), 0 delegated.",
         " 30 pass",
         " 1 skip",
         " 0 fail"
-      ]
+      ],
+      "purpose": "Focused core on exact runtime bytes and verified generated request"
     },
     {
-      "purpose": "Whole workspace typecheck",
-      "run": 46232453645,
-      "job": 141251057341,
+      "run": 46281138495,
+      "job": 141403346623,
       "attempt": 1,
+      "sourceSHA": "5a29cb3540c9192616a0fa8d70d3d2347d2b1abb",
+      "checkoutSHA": "5a29cb3540c9192616a0fa8d70d3d2347d2b1abb",
       "status": "PASS",
-      "checkoutSHA": "47fb1584853a01cef6e0b51ff14b30f021898ba5",
-      "sourceSHA": "47fb1584853a01cef6e0b51ff14b30f021898ba5",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46232453645/job/141251057341",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46281138495/job/141403346623",
       "verifiedResults": [
         " Tasks:    31 successful, 31 total"
       ]
@@ -215,36 +298,52 @@
     "judgeCalled": false
   },
   "nativeTerminalControl": {
-    "run": 46224329396,
-    "job": 141225858435,
+    "run": 46274741567,
+    "job": 141383334996,
     "attempt": 1,
-    "sourceSHA": "47fb1584853a01cef6e0b51ff14b30f021898ba5",
-    "result": "PASS",
-    "tests": 1,
-    "failed": 0,
-    "expectations": 46,
-    "omniSpawns": 152,
-    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46224329396/job/141225858435",
-    "fixture": "modules/maestro/coordination/test/v2-workflow-hosted-resume.test.ts",
-    "scope": "Actual Linux process using real Task orchestration and Relay arm, synthetic authorization and test input, no model or semantic judge claimed.",
-    "observed": [
-      "Initial native WORKFLOW_CODE_REVIEW_REQUIRED and durable original reply.",
-      "Hosted FIX_FIRST, wrong signed C challenge, and valid signed C with incomplete case list each held before package checking and Relay advancement.",
-      "Rewrite of index bytes with cached diff empty held the real arm with stable disposition.",
-      "Valid C completed the original held reply exactly once with no new prompt row or provider turn.",
-      "Native package proof attributed the retained JUnit and held reply to exact Actions run, job and attempt."
+    "sourceSHA": "5a29cb3540c9192616a0fa8d70d3d2347d2b1abb",
+    "status": "PASS",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46274741567/job/141383334996",
+    "scope": "Real installed Task, Relay, Git and hosted receipt path using synthetic authorizations and candidate fixture. No model or semantic judge used for the fixture.",
+    "verifiedResults": [
+      "Exact runtime 5a29cb3540c9192616a0fa8d70d3d2347d2b1abb, real native Actions 46274741567/job 141383334996 attempt 1",
+      "PASS: real GitHub job, run and attempt accepted; wrong attempt and synthetic job rejected.",
+      "omni positive control: pass (declared: 1 test(s) in test/v2-workflow-hosted-resume.test.ts); 321 omni spawn(s), 0 delegated.",
+      "(pass) hosted Task preserves the held reply across invalid evidence and settles exactly once with valid C [20888.51ms]",
+      " 1 pass",
+      " 0 fail",
+      " 77 expect() calls",
+      "Ran 1 test across 1 file. [22.35s]",
+      "(pass) native approval fences hosted evidence and same-output Git order drift at presentation [854.19ms]",
+      "(pass) SOL Atlas closure holds on a fresh same-blob ancestor and passes on the exact landing [335.30ms]",
+      "omni positive control: pass (declared: 2 test(s) in test/v2-workflow-approval-hosted.test.ts, test/v2-atlas-closure.test.ts); 126 omni spawn(s), 0 delegated.",
+      " 2 pass",
+      " 0 fail",
+      " 36 expect() calls"
+    ],
+    "computedFixtureAssertions": "77 expect() calls",
+    "checkedBeforeRelay": [
+      "No ordinary prompt for wrong active attempt or ledger; stale captured checkout view rejected",
+      "Competing completed reply cannot obtain package proof or advance",
+      "Git order changed even with identical listing and guard object unavailable hold before settlement",
+      "Guard object removed during package authorization prevents durable package proof and Relay transition",
+      "Exact valid proof settles once, then replay returns original reply with no second provider, prompt, proof or Relay advance",
+      "Actual numeric Actions job attested independently; wrong attempt and synthetic ID refused"
     ]
   },
   "latestNativeReview": {
     "verdict": "FIX_FIRST",
-    "receipt": "evt_maestro_review_8d5b385da39575af9cb3f38a2f57317c64c34c5e4aaf3e5ae8320d9cec87a3b1",
-    "wrapper": "evt_22615e6630012vQNJZBLya5uqX",
+    "receipt": "evt_maestro_review_be3ff8fe2ed9bec89020a424220d97fb880fdd022ed973f1f59b2fa876c5bd9f",
+    "wrapper": "evt_227f36be20013XUCrfQFYYEb3V",
     "findings": [
-      "C1/C3 authenticate current pre-presentation plan receipt",
-      "C6 original ledger-bound reply",
-      "C7 native hold challenge and signed independent case oracle",
-      "C8 exact-C read-only control before signing",
-      "C41 intrinsic Git order"
+      "C1/C2 native presentation boundary",
+      "C3/C4 exact effective Git order",
+      "C6/C7 original reply and durable replay",
+      "C10 exact landed Atlas",
+      "C15/C31 real Actions job/run/attempt",
+      "C17 pre-grade guard ancestry",
+      "C24 exact focused source parity",
+      "C43 pinned candidate script bytes"
     ]
   },
   "caseProofContract": {
@@ -267,5 +366,83 @@
       "PASS C41: reversing config changed only the listing; pinned /dev/null restored intrinsic order for the exact published command",
       "Active isolated case git config diff.orderFile=/dev/null; exact runtime 47fb1584853a01cef6e0b51ff14b30f021898ba5; Actions 46224329396 job 141225858435 attempt 1"
     ]
+  },
+  "priorFocusedSnapshotParity": [
+    {
+      "sourceSHA": "47fb1584853a01cef6e0b51ff14b30f021898ba5",
+      "actualCheckoutSHA": "1732072cdccda81c54c7a1840982b37e218dd66c",
+      "parentSHA": "47fb1584853a01cef6e0b51ff14b30f021898ba5",
+      "checkoutTree": "7a64a5d6c353a18dd63d2cb797cd79bb0412c82b",
+      "workflowBlob": "5a150416421cff3b3f4886fc6304568d259256ba",
+      "completeTreeChanges": [
+        "A .ci-run.json"
+      ],
+      "generatedRequestSHA256": "5aa122b79eaf0946fa506247c6d3c81778c1037f8f1efe7cc01fadab3070fdf6",
+      "generatedRequest": {
+        "package": "maestro",
+        "packageSelector": "packages/maestro",
+        "directory": "modules/maestro/coordination",
+        "runner": "bun",
+        "args": [
+          "./test/v2-workflow-hosted-resume.test.ts",
+          "./test/v2-workflow-package-ci.test.ts",
+          "./test/v2-workflow-host.test.ts",
+          "./test/v2-workflow-review.test.ts",
+          "./test/v2-workflow-transfer.test.ts",
+          "--timeout",
+          "150000"
+        ],
+        "env": {}
+      },
+      "run": 46232453181,
+      "job": 141251052781,
+      "attempt": 1,
+      "result": "PASS",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46232453181/job/141251052781"
+    },
+    {
+      "sourceSHA": "47fb1584853a01cef6e0b51ff14b30f021898ba5",
+      "actualCheckoutSHA": "16acaa29ebb9bfc05dabd2d790f56b1add5e7bf4",
+      "parentSHA": "47fb1584853a01cef6e0b51ff14b30f021898ba5",
+      "checkoutTree": "795bbf9fc8bfcd93540fc94b873553678fca7533",
+      "workflowBlob": "5a150416421cff3b3f4886fc6304568d259256ba",
+      "completeTreeChanges": [
+        "A .ci-run.json"
+      ],
+      "generatedRequestSHA256": "1cf22a1627d0eb09c90162607ceea28afcf38c05492ba3f431ace9346a068b1a",
+      "generatedRequest": {
+        "package": "core",
+        "packageSelector": "packages/core",
+        "directory": "packages/core",
+        "runner": "bun",
+        "args": [
+          "./test/review-toolkit/repo-ci.test.ts",
+          "./test/task-governance.test.ts",
+          "./test/relay-workflow-evaluator.test.ts",
+          "./test/review-toolkit/probe.test.ts",
+          "--timeout",
+          "120000"
+        ],
+        "env": {}
+      },
+      "run": 46232453307,
+      "job": 141251053050,
+      "attempt": 1,
+      "result": "PASS",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46232453307/job/141251053050"
+    }
+  ],
+  "exactCandidateDiagnosticScript": {
+    "source": "https://github.com/gustavomhss/hugr-orchestra/blob/5a29cb3540c9192616a0fa8d70d3d2347d2b1abb/docs/handoffs/sol-native-review/verify-candidate-diagnostic.sh",
+    "sha256": "4b1b2b11e9c95b142cbcd2cf59987283992518993cbe48f222f1ae330af9fc8c",
+    "mustRehashBeforeCandidateMode": true
+  },
+  "currentRuntimeQualification": {
+    "runtimeCommit": "5a29cb3540c9192616a0fa8d70d3d2347d2b1abb",
+    "guardResult": "guards: 78 rules, 89 changed paths, 0 gate and 1 warn findings, 0 errors.",
+    "officialSnapshotParity": "See actions and priorFocusedSnapshotParity in this authority.",
+    "nativeTaskEvidence": "See nativeTerminalControl in this authority.",
+    "supersededWrapper": "evt_227f36be20013XUCrfQFYYEb3V",
+    "atlasVerifierSHA256": "405cef0ab3ca202b4270061a198d038950b03d1b3fd09fe8c0c0058899e529e2"
   }
 }
