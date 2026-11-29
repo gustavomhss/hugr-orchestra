@@ -18,7 +18,14 @@ import "./activity.css"
 
 export default function ActivityPage(_props: ChapterPageProps) {
   const language = useLanguage()
-  const [state, setState] = createStore({ tab: "Trees" as Tab, query: "" })
+  const [state, setState] = createStore({ tab: "Trees" as Tab, query: "", measureOnMount: false })
+  let panel: HTMLDivElement | undefined
+
+  function readCache() {
+    setState({ tab: "Cache", measureOnMount: true })
+    panel?.focus()
+  }
+
   const diskRoot = (): ActivityMonitor.DiskRootID | undefined =>
     state.tab === "Cache"
       ? "cache"
@@ -50,7 +57,7 @@ export default function ActivityPage(_props: ChapterPageProps) {
               tabindex={state.tab === name ? 0 : -1}
               aria-selected={state.tab === name}
               aria-controls="activity-panel"
-              onClick={() => setState("tab", name)}
+              onClick={() => setState({ tab: name, measureOnMount: false })}
             >
               {name}
             </button>
@@ -67,15 +74,15 @@ export default function ActivityPage(_props: ChapterPageProps) {
           onInput={(event) => setState("query", event.currentTarget.value)}
         />
       </div>
-      <div id="activity-panel" role="tabpanel" aria-labelledby={`activity-tab-${tabs.indexOf(state.tab)}`} tabindex={0}>
+      <div ref={panel} id="activity-panel" role="tabpanel" aria-labelledby={`activity-tab-${tabs.indexOf(state.tab)}`} tabindex={0}>
         <Show when={diskRoot()} keyed>
-          {(rootID) => <ActivityDisk rootID={rootID} query={state.query} />}
+          {(rootID) => <ActivityDisk rootID={rootID} query={state.query} measureOnMount={state.measureOnMount} />}
         </Show>
         <Show when={state.tab === "Cache"}>
           <ActivityExternalCaches query={state.query} />
         </Show>
         <Show when={state.tab === "Trees"}>
-          <ActivityTrees query={state.query} />
+          <ActivityTrees query={state.query} onReadCache={readCache} />
         </Show>
         <Show
           when={

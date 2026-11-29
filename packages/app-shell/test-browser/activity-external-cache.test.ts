@@ -28,6 +28,35 @@ const read = (line: Element) => {
   return button
 }
 
+test("the empty Trees ledger measures the declared cache only on explicit request", async () => {
+  const app = await mount()
+  try {
+    const cacheAction = () => [...app.panel().querySelectorAll("button")].find((button) => text(button) === "Read cache usage")
+    await until("cache action on empty Trees", () => Boolean(cacheAction()))
+    expect(app.diskCalls).toEqual([])
+    app.filter("missing")
+    expect(cacheAction()).toBeUndefined()
+    app.filter("")
+    app.button("Read cache usage").click()
+    expect(text(app.host.querySelector('[role="tab"][aria-selected="true"]')!)).toBe("Cache")
+    ;(await app.call(0, "GET", cachePath)).respond(snapshot({ records: [] }))
+    await until("declared cache reading", () => {
+      const line = row(app.panel(), "/fixture/orchestra-cache")
+      return !!line && column(line, "Logical") === "321 B"
+    })
+    expect(app.diskCalls).toEqual(["POST /api/activity/disk/cache/read"])
+
+    app.select("Temporary")
+    await until("cached Temporary request", () => app.diskCalls.length === 2)
+    app.select("Cache")
+    ;(await app.call(1, "GET", cachePath)).respond(snapshot({ records: [] }))
+    await until("cached Cache request", () => app.diskCalls.length === 3)
+    expect(app.diskCalls.slice(1)).toEqual(["GET /api/activity/disk", "GET /api/activity/disk"])
+  } finally {
+    app.dispose()
+  }
+})
+
 test("Cache reports unavailable external cache inventory on entry", async () => {
   const app = await mount()
   try {

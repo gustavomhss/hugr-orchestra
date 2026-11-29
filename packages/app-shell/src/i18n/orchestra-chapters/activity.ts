@@ -61,6 +61,7 @@ export const ACTIVITY_COPY = {
   "orchestra.monitor.worktreeAttempt": "Latest attempt · Age {{age}} · Gaps {{issues}}",
   "orchestra.monitor.diskSource": "Source: node.fs.lstat · declared Orchestra roots",
   "orchestra.monitor.measureDisk": "Read disk usage",
+  "orchestra.monitor.measureCache": "Read cache usage",
   "orchestra.monitor.diskCount": "Declared roots: {{count}}",
   "orchestra.monitor.bytes": "{{count}} B",
   "orchestra.monitor.diskFailed":
@@ -306,6 +307,7 @@ export const ACTIVITY_COPY_BR: Record<keyof typeof ACTIVITY_COPY, string> = {
   "orchestra.monitor.worktreeAttempt": "Última tentativa · Idade {{age}} · Lacunas {{issues}}",
   "orchestra.monitor.diskSource": "Fonte: node.fs.lstat · raízes declaradas do Orchestra",
   "orchestra.monitor.measureDisk": "Ler uso de disco",
+  "orchestra.monitor.measureCache": "Ler uso do cache",
   "orchestra.monitor.diskCount": "Raízes declaradas: {{count}}",
   "orchestra.monitor.bytes": "{{count}} B",
   "orchestra.monitor.diskFailed":

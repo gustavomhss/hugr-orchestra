@@ -12,7 +12,7 @@ import { applySnapshot } from "./snapshot"
 
 const columns = ["process", "owner", "state", "pid", "supervisorID", "members", "footprint", "memoryLimit", "age"] as const
 
-export function ActivityTrees(props: { query: string }) {
+export function ActivityTrees(props: { query: string; onReadCache?: () => void }) {
   const language = useLanguage()
   const sdk = useServerSDK()
   const platform = usePlatform()
@@ -292,6 +292,11 @@ export function ActivityTrees(props: { query: string }) {
               <strong>
                 {language.t(props.query.trim() ? "orchestra.monitor.filterMiss" : "orchestra.monitor.noObserved")}
               </strong>
+              <Show when={!props.query.trim() && !state.failure && props.onReadCache}>
+                <button type="button" class="mx-btn" onClick={props.onReadCache}>
+                  {language.t("orchestra.monitor.measureCache")}
+                </button>
+              </Show>
             </div>
           }
         >

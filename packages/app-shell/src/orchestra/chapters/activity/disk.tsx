@@ -7,7 +7,7 @@ import { sampleAnchor } from "./reading"
 
 const columns = ["path", "owner", "logical", "unique", "proof", "state", "age"] as const
 
-export function ActivityDisk(props: { rootID: ActivityMonitor.DiskRootID; query: string }) {
+export function ActivityDisk(props: { rootID: ActivityMonitor.DiskRootID; query: string; measureOnMount?: boolean }) {
   const language = useLanguage()
   const sdk = useServerSDK()
   const [state, setState] = createStore({
@@ -69,7 +69,7 @@ export function ActivityDisk(props: { rootID: ActivityMonitor.DiskRootID; query:
     if (!controller.signal.aborted) setState("busy", false)
   }
   onMount(() => {
-    void refresh(false)
+    void refresh(props.measureOnMount === true)
     const tick = setInterval(() => setState("now", performance.now()), 1000)
     onCleanup(() => clearInterval(tick))
   })

@@ -66,6 +66,7 @@ export async function mount(initialLocale: Locale = "en") {
   const localeCookie = document.cookie.split("; ").find((cookie) => cookie.startsWith("oc_locale="))
   const host = document.body.appendChild(document.createElement("div"))
   const calls: ReturnType<typeof intercepted>[] = []
+  const diskCalls: string[] = []
   const unexpected: string[] = []
   let treesRead = false
   const transport = Object.assign(
@@ -81,7 +82,17 @@ export async function mount(initialLocale: Locale = "en") {
         return call.response
       }
       if (pathname === "/api/activity/disk" && request.method === "GET") {
+        diskCalls.push("GET " + pathname)
         return Promise.resolve(Response.json({ instanceID: "disk", readAt: 3000, source: "node.fs.lstat", roots: [] }))
+      }
+      if (pathname === "/api/activity/disk/cache/read" && request.method === "POST") {
+        diskCalls.push("POST " + pathname)
+        return Promise.resolve(Response.json({
+          instanceID: "disk",
+          readAt: 3000,
+          source: "node.fs.lstat",
+          roots: [{ id: "cache", path: "/fixture/orchestra-cache", logical: { bytes: 321, sampledAt: 1000 } }],
+        }))
       }
       if (pathname === "/api/activity" && request.method === "GET" && !treesRead) {
         treesRead = true
@@ -147,6 +158,7 @@ export async function mount(initialLocale: Locale = "en") {
   return {
     host,
     calls,
+    diskCalls,
     panel,
     tabs,
     switchServer: (name: string) => setActive(server(name)),
