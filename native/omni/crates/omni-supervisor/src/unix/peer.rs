@@ -16,20 +16,25 @@ pub(super) fn host_watch(args: &crate::Args, isolation: Option<&Isolation>) -> s
     if !isolation.distinct_from(peer.uid, peer.gid)? {
         return Err(std::io::Error::other("isolation identity overlaps desktop peer"));
     }
-    HostWatch::remote(fd)
+    HostWatch::remote(peer, fd)
 }
 
 fn authenticate(uid: u32) -> std::io::Result<(libc::ucred, OwnedFd)> {
+    // SAFETY: geteuid takes no arguments.
+    if unsafe { libc::geteuid() } != 0 {
+        return Err(std::io::Error::other("isolated supervisor must be root"));
+    }
+    authenticate_socket(0, uid)
+}
+
+fn authenticate_socket(socket: libc::c_int, uid: u32) -> std::io::Result<(libc::ucred, OwnedFd)> {
     use std::os::fd::FromRawFd;
-    // SAFETY: geteuid and getsockopt use a valid fd and writable credential storage.
+    // SAFETY: getsockopt uses a valid fd and writable credential storage.
     unsafe {
-        if libc::geteuid() != 0 {
-            return Err(std::io::Error::other("isolated supervisor must be root"));
-        }
         let mut peer: libc::ucred = std::mem::zeroed();
         let mut len = std::mem::size_of::<libc::ucred>() as libc::socklen_t;
         if libc::getsockopt(
-            0,
+            socket,
             libc::SOL_SOCKET,
             libc::SO_PEERCRED,
             (&raw mut peer).cast(),
@@ -44,7 +49,7 @@ fn authenticate(uid: u32) -> std::io::Result<(libc::ucred, OwnedFd)> {
         // Linux SO_PEERPIDFD returns a pidfd pinned to the socket peer (no PID reuse race).
         let mut fd: libc::c_int = -1;
         let mut size = std::mem::size_of::<libc::c_int>() as libc::socklen_t;
-        if libc::getsockopt(0, libc::SOL_SOCKET, 77, (&raw mut fd).cast(), &raw mut size) != 0 {
+        if libc::getsockopt(socket, libc::SOL_SOCKET, 77, (&raw mut fd).cast(), &raw mut size) != 0 {
             return Err(std::io::Error::last_os_error());
         }
         if size as usize != std::mem::size_of::<libc::c_int>() || fd < 0 {
@@ -70,4 +75,31 @@ pub(super) fn excludes_group(gid: u32) -> std::io::Result<bool> {
     }
     groups.truncate(bytes / std::mem::size_of::<libc::gid_t>());
     Ok(!groups.contains(&gid))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::HostWatch;
+    use super::authenticate_socket;
+    use std::os::fd::AsRawFd;
+    use std::os::unix::net::UnixStream;
+
+    #[test]
+    fn credential_snapshot_and_pidfd_are_retained_together() {
+        // SAFETY: geteuid takes no arguments.
+        let uid = unsafe { libc::geteuid() };
+        if uid == 0 {
+            return;
+        }
+        let (socket, _peer) = UnixStream::pair().unwrap();
+        let (identity, fd) = authenticate_socket(socket.as_raw_fd(), uid).unwrap();
+        let watch = HostWatch::remote(identity, fd).unwrap();
+        let retained = watch.live_peer().unwrap();
+        assert_eq!(retained.uid, uid);
+        // SAFETY: getpid takes no arguments.
+        assert_eq!(retained.pid, unsafe { libc::getpid() });
+        assert!(authenticate_socket(socket.as_raw_fd(), uid.wrapping_add(1)).is_err());
+        assert!(!watch.gone(false));
+        assert!(watch.gone(true));
+    }
 }
