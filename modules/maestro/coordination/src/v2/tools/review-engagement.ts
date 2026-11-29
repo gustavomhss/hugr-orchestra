@@ -24,6 +24,7 @@ import { ReviewEngagementPolicyV2 } from "../workflow/review-engagement-policy"
 import { ReviewEngagementReportV2 } from "../workflow/review-engagement-report"
 import { ReviewScopedProbeV2 } from "../workflow/review-scoped-probe"
 import { ReviewEngagementSourceV2 } from "../workflow/review-engagement-source"
+import { ReviewComplianceRunV2 } from "../workflow/review-compliance-run"
 import { ReviewFanoutV2 } from "../workflow/review-fanout"
 import type { ReviewVariantValidationV2 } from "../workflow/review-variant-validation"
 import { ReviewVariantsV2 } from "../workflow/review-variants"
@@ -153,6 +154,19 @@ function perform(params: ReviewEngagementPolicyV2.Input, input: Input, parent: S
       ...(historyCoverage ? { historyCoverage } : {}),
       budget: admitted.budget, source, active, authority, policy: Effect.suspend(() => variantPolicy ? Effect.succeed(variantPolicy)
         : Effect.fail(failure("engagement-evidence-corrupt", "variant policy has not been pinned by the host"))) })
+    const selection = params.complianceChecks
+    const priorReportID = params.compliancePriorReportID
+    const complianceChecks = selection ? yield* Effect.gen(function* () {
+      const prior = priorReportID ? yield* Effect.gen(function* () {
+        const view = yield* store.lookup(parent, priorReportID)
+        if (!view) return yield* failure("engagement-compliance-prior-unavailable", "prior report is outside this review")
+        if (view.terminal.value.source?.commit === source.commit)
+          return yield* failure("engagement-compliance-revision-unchanged", "reevaluation requires a new captured revision")
+        return yield* ReviewComplianceRunV2.prior(artifacts, view, selection)
+      }) : undefined
+      return yield* ReviewComplianceRunV2.run({ selection, git, worktree, source, collector,
+        processes: input.processes, fs: input.services.atlas.fs, ...(prior ? { prior } : {}) })
+    }) : undefined
     const files = source.files.map((file) => file.path)
     const settings = yield* input.settings(parent.projectID)
     const batches = yield* ReviewPrecisionStore.history().pipe(Effect.provideService(Database.Service, input.database),
@@ -266,6 +280,7 @@ function perform(params: ReviewEngagementPolicyV2.Input, input: Input, parent: S
     if (ran.status !== "ran") return yield* failure("engagement-unaddressed", "unexpected first-round state")
     const report = yield* ReviewEngagementReportV2.completed({ input: params, inputHash: identity.inputHash,
       sessionID: lead, budget: admitted.budget, source, variantCoverage: "host",
+      ...(complianceChecks ? { complianceChecks } : {}),
       ...(historyCoverage ? { historyCoverage } : {}), notExamined: yield* collector.gaps() }, {
       reply: ran.reply, expected: { routing: ran.routing, scope, checkFacts: ran.checkFacts,
         ...(ReviewRouting.tier(ran.routing) === "quick" ? {} : { confirmed: ran.confirmed }) }, read,

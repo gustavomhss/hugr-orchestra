@@ -4,14 +4,18 @@ import { Effect, Schema } from "effect"
 import { AgentV2 } from "@orchestra/core/agent"
 import type { PermissionV2 } from "@orchestra/core/permission"
 import { AppProcess } from "@orchestra/core/process"
-import { ReviewKubeconformPrepare } from "@orchestra/core/review-toolkit/index"
+import { ReviewKubeconformPrepare, ReviewKyvernoPrepare } from "@orchestra/core/review-toolkit/index"
+import { ReviewAxeRuntime } from "@orchestra/core/review-toolkit/axe-runtime"
+import { ReviewOrtEval } from "@orchestra/core/review-toolkit/ort-eval"
 import { ReviewLocalTools } from "@orchestra/core/review-toolkit/local-tools"
 import { ToolSafetySandboxRuntime } from "@orchestra/core/tool-safety-sandbox-runtime"
 import { Tool } from "@orchestra/core/tool/tool"
 import type { MaestroToolGate } from "./gate"
 
 export const name = "maestro_prepare_review_checks"
-const Input = Schema.Struct({ tools: Schema.Array(Schema.Literals(["shfmt", "cargo-machete", "kubeconform"])).check(Schema.isMinLength(1), Schema.isMaxLength(2)) })
+const Input = Schema.Struct({ tools: Schema.Array(Schema.Literals([
+  "shfmt", "cargo-machete", "kubeconform", "opa", "kyverno", "ort", "axe-core",
+])).check(Schema.isMinLength(1), Schema.isMaxLength(2)) })
 
 /** Explicit owner preparation, kept outside every analysis path and in this host process. */
 export function tools(input: {
@@ -21,7 +25,7 @@ export function tools(input: {
 }) {
   return {
     [name]: Tool.make({
-      description: "Prepare up to two pinned local review tools from shfmt, cargo-machete and kubeconform, and their read sandbox. Maestro only, on an explicit owner request. This asks for one-time permission before downloads, licence notices and version probes. Linux x64 only; repeat shfmt/cargo-machete preparation after a host restart. Kubeconform preparation does not enable analysis.",
+      description: "On an explicit owner request, Maestro may prepare up to two pinned local review tools and the read sandbox. Supported tools are shfmt, cargo-machete, kubeconform, opa, kyverno, ort and axe-core. This asks for one-time permission for preparation and downloads. Linux x64 only. Repeat preparation after a host restart when a runtime reports itself unprepared.",
       input: Input,
       output: Schema.String,
       execute: (params, context) => Effect.gen(function* () {
@@ -38,8 +42,19 @@ export function tools(input: {
         const runtime = yield* ToolSafetySandboxRuntime.ready()
         if ("reason" in runtime) return JSON.stringify({ status: "not-run", reason: runtime.reason, tools: [] })
         const prepared = yield* Effect.forEach(requested, (tool) => Effect.gen(function* () {
-          const result = tool === "kubeconform" ? yield* ReviewKubeconformPrepare.prepare() : yield* ReviewLocalTools.prepare(tool)
-          return { tool, ...result }
+          switch (tool) {
+            case "kubeconform": return { tool, ...yield* ReviewKubeconformPrepare.prepare() }
+            case "kyverno": return { tool, ...yield* ReviewKyvernoPrepare.prepare() }
+            case "ort": {
+              const result = yield* ReviewOrtEval.prepare()
+              return { tool, ok: result.status === "ready", ...result }
+            }
+            case "axe-core": {
+              const result = yield* ReviewAxeRuntime.prepare()
+              return { tool, ok: result.status === "prepared", ...result }
+            }
+            default: return { tool, ...yield* ReviewLocalTools.prepare(tool) }
+          }
         }), { concurrency: 1 })
         return JSON.stringify({ status: prepared.every((result) => result.ok) ? "ready" : "not-run", tools: prepared })
       }).pipe(Effect.provideService(AppProcess.Service, input.processes)),
