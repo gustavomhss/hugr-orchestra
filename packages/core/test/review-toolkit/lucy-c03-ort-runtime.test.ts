@@ -38,5 +38,9 @@ it.live.skipIf(process.env.ORCHESTRA_TEST_C03_ORT_RUNTIME !== "true")(
     const missing = yield* ReviewOrtEval.run({ document: document([]) })
     expect(clean.status, JSON.stringify(clean)).toBe("pass")
     expect(missing.status, JSON.stringify(missing)).toBe("fail")
-    if (missing.status === "fail") expect(missing.messages).toContain("Dependency has no concluded or declared license.")
+    if (clean.status === "pass" && missing.status === "fail") {
+      expect(missing.messages).toContain("Dependency has no concluded or declared license.")
+      expect(ReviewOrtEval.replay(document([]), clean.raw).status).toBe("acquisition-error")
+      expect(ReviewOrtEval.replay(document(["MIT"]), missing.raw).status).toBe("acquisition-error")
+    }
   }), 900_000)

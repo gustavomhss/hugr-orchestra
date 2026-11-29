@@ -60,7 +60,7 @@ export const run = Effect.fn("ReviewOpaEval.run")(function* (request: Request) {
   const policySha256 = digest(policy)
   const documentSha256 = digest(document)
   if (policySha256 !== request.policy.sha256 || !policy.equals(Buffer.from(HOST_POLICY))) return skipped("opa-policy-unapproved")
-  if (Option.isNone(Schema.decodeUnknownOption(Input)(document.toString("utf8")))) return skipped("opa-document-invalid")
+  if (!parseDocument(document)) return skipped("opa-document-invalid")
   const prepared = yield* ReviewLocalTools.locate("opa")
   if (!prepared.ok) return skipped(prepared.reason)
   const projection = yield* Effect.acquireRelease(
@@ -89,8 +89,8 @@ export const run = Effect.fn("ReviewOpaEval.run")(function* (request: Request) {
     matches(path.join(root, "policy.rego"), policy), matches(path.join(root, "input.json"), document),
   ]).then((files) => files.every(Boolean), () => false))
   if (!unchanged) return failed("opa-projection-changed", raw)
-  const settled = settle(raw)
-  if (settled.status === "acquisition-error") return settled
+  const settled = replay(document, raw)
+  if (settled.status !== "pass" && settled.status !== "fail") return settled
   return { ...settled, input: { policySha256, documentSha256 }, runtime: prepared.identity } satisfies Result
 }, Effect.scoped)
 
@@ -105,6 +105,29 @@ export function settle(raw: ResearchProcess.Outcome): Settlement {
   const messages = output.value.result[0].expressions[0].value
   if (messages.some((message) => message.trim().length === 0)) return failed("opa-output-invalid", raw)
   return { status: messages.length ? "fail" : "pass", messages: [...messages].sort(), raw }
+}
+
+/** Bind retained OPA output to the only admitted policy and the actual captured JSON bytes. */
+export function replay(document: Uint8Array, raw: ResearchProcess.Outcome) {
+  if (!document.byteLength || document.byteLength > LIMIT) return skipped("opa-input-size-invalid")
+  const input = parseDocument(document)
+  if (!input) return skipped("opa-document-invalid")
+  const result = settle(raw)
+  if (result.status === "acquisition-error") return result
+  const owner = input.owner
+  // Go's strings.TrimSpace uses Unicode White_Space, which includes NEL and excludes U+FEFF.
+  const missing = typeof owner !== "string" || /^\p{White_Space}*$/u.test(owner)
+  const expected = missing ? ["owner is missing or empty"] : []
+  if (result.messages.length !== expected.length || result.messages.some((message, i) => message !== expected[i]))
+    return failed("opa-document-result-mismatch", raw)
+  return result
+}
+
+function parseDocument(bytes: Uint8Array) {
+  try {
+    const input = Schema.decodeUnknownOption(Input)(new TextDecoder("utf-8", { fatal: true }).decode(bytes))
+    return Option.isSome(input) ? input.value : undefined
+  } catch { return undefined }
 }
 
 function skipped(reason: string) {

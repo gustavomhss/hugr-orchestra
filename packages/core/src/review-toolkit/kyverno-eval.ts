@@ -34,7 +34,8 @@ spec:
 `
 const LIMIT = 1024 * 1024
 const Resource = Schema.Struct({ apiVersion: Schema.Literal("v1"), kind: Schema.Literal("ConfigMap"),
-  metadata: Schema.Struct({ name: Schema.String, namespace: Schema.optional(Schema.String), uid: Schema.optional(Schema.String) }) })
+  metadata: Schema.Struct({ name: Schema.String, namespace: Schema.optional(Schema.String), uid: Schema.optional(Schema.String),
+    labels: Schema.optional(Schema.Record(Schema.String, Schema.String)) }) })
 const Report = Schema.fromJsonString(Schema.Struct({ kind: Schema.Literal("ClusterReport"),
   results: Schema.Tuple([Schema.Struct({ source: Schema.Literal("KyvernoValidatingPolicy"), policy: Schema.Literal("require-label"), result: Schema.Literals(["pass", "fail"]),
     message: Schema.optional(Schema.String), description: Schema.optional(Schema.String),
@@ -85,8 +86,8 @@ export const run = Effect.fn("ReviewKyvernoEval.run")(function* (request: Reques
     matches(path.join(root, "policy.yaml"), policy), matches(path.join(root, "resource.yaml"), document),
   ]).then((files) => files.every(Boolean), () => false))
   if (!unchanged) return failed("kyverno-projection-changed", raw)
-  const settled = settle(raw, { name: resource.metadata.name, namespace: resource.metadata.namespace ?? "" })
-  if (settled.status === "acquisition-error") return settled
+  const settled = replay(document, raw)
+  if (settled.status !== "pass" && settled.status !== "fail") return settled
   return { ...settled, input: { policySha256, documentSha256: digest(document) }, runtime: prepared.identity } satisfies Result
 }, Effect.scoped)
 
@@ -95,7 +96,11 @@ export function replay(document: Uint8Array, raw: ResearchProcess.Outcome) {
   if (!document.byteLength || document.byteLength > LIMIT) return skipped("kyverno-input-size-invalid")
   const resource = parseResource(document)
   if (!resource) return skipped("kyverno-document-invalid")
-  return settle(raw, { name: resource.metadata.name, namespace: resource.metadata.namespace ?? "" })
+  const result = settle(raw, { name: resource.metadata.name, namespace: resource.metadata.namespace || "default" })
+  if (result.status === "acquisition-error") return result
+  const expected = Object.hasOwn(resource.metadata.labels ?? {}, "team") ? "pass" : "fail"
+  if (result.status !== expected) return failed("kyverno-document-result-mismatch", raw)
+  return result
 }
 
 /** Replay only the pinned policy-report response against its captured ConfigMap identity. */

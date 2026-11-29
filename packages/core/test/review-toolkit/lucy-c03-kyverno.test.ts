@@ -40,13 +40,16 @@ it.live.skipIf(process.env.ORCHESTRA_TEST_C03_NATIVE !== "true" || process.platf
   if (!prepared.ok) throw new Error(`Kyverno preparation refused: ${prepared.reason}`)
   const pass = yield* scoped(ReviewKyvernoEval.run({ policy: { data: policy, sha256 }, document: resource("  labels:\n    team: platform\n") }))
   const fail = yield* scoped(ReviewKyvernoEval.run({ policy: { data: policy, sha256 }, document: resource("") }))
-  expect(pass.status, JSON.stringify(pass)).toBe("pass")
-  expect(fail.status, JSON.stringify(fail)).toEqual("fail")
+  const diagnostic = (result: typeof pass) => "raw" in result
+    ? `${result.status}: ${"reason" in result ? result.reason : ""}; stdout=${result.raw.stdout.data.toString("utf8").slice(0, 4096)}; stderr=${result.raw.stderr.data.toString("utf8").slice(0, 4096)}`
+    : JSON.stringify(result)
+  expect(pass.status, diagnostic(pass)).toBe("pass")
+  expect(fail.status, diagnostic(fail)).toEqual("fail")
   if (pass.status !== "pass" || fail.status !== "fail") return
   expect(pass.input.policySha256).toBe(sha256)
   expect(fail.input.policySha256).toBe(sha256)
   expect(fail.messages.join(" ")).toContain("team label required")
-  expect(pass.runtime.integrity).toEqual(prepared.identity.integrity)
+  expect(prepared.identity.integrity).toBe(pass.runtime.integrity)
 }), 600_000)
 
 // OpenReports v0.2.1 serializes its Subjects field as "resources".
@@ -54,14 +57,21 @@ test("Kyverno retained report settlement binds exactly one policy and resource",
   const raw = (result: "pass" | "fail", name = "demo", skip = 0) => {
     const stdout = Buffer.from(JSON.stringify({ kind: "ClusterReport", results: [{ source: "KyvernoValidatingPolicy",
       policy: "require-label", result, message: result === "fail" ? "team label required" : "",
-      resources: [{ apiVersion: "v1", kind: "ConfigMap", name }] }],
+      resources: [{ apiVersion: "v1", kind: "ConfigMap", name, namespace: "default" }] }],
       summary: { pass: result === "pass" ? 1 : 0, fail: result === "fail" ? 1 : 0, warn: 0, error: 0, skip } }))
     return { exitCode: result === "pass" ? 0 : 1, durationMs: 1, timedOut: false, overflow: false, memoryExceeded: false,
       stdout: { data: stdout, bytes: stdout.length, truncated: false }, stderr: { data: Buffer.alloc(0), bytes: 0, truncated: false } }
   }
-  const binding = { name: "demo", namespace: "" }
+  const binding = { name: "demo", namespace: "default" }
   expect(ReviewKyvernoEval.settle(raw("pass"), binding).status).toBe("pass")
   expect(ReviewKyvernoEval.settle(raw("fail"), binding).status).toBe("fail")
   expect(ReviewKyvernoEval.settle(raw("pass", "other"), binding).status).toBe("acquisition-error")
   expect(ReviewKyvernoEval.settle(raw("pass", "demo", 1), binding).status).toBe("acquisition-error")
+  const present = resource("  labels:\n    team: platform\n")
+  const missing = resource("")
+  expect(ReviewKyvernoEval.replay(present, raw("pass")).status).toBe("pass")
+  expect(ReviewKyvernoEval.replay(missing, raw("fail")).status).toBe("fail")
+  expect(ReviewKyvernoEval.replay(missing, raw("pass")).status).toBe("acquisition-error")
+  expect(ReviewKyvernoEval.replay(present, raw("fail")).status).toBe("acquisition-error")
+  expect(ReviewKyvernoEval.replay(resource("  labels:\n    team: [invalid]\n"), raw("pass")).status).toBe("not-run")
 })

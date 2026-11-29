@@ -1,4 +1,4 @@
-import { expect } from "bun:test"
+import { expect, test } from "bun:test"
 import { createHash } from "node:crypto"
 import path from "node:path"
 import { mkdir, realpath, writeFile } from "node:fs/promises"
@@ -162,3 +162,20 @@ qualify("C03 pinned upstream policy CLIs distinguish clean, denial and invalid i
     console.log(`C03 ${name} ${key}: ${process.platform === "linux" ? "product-read-sandbox" : "host-cli-only"}, clean=${clean.exitCode} denial=${denial.exitCode} invalid=${invalid.exitCode}`)
   }
 }), 600_000)
+
+test("OPA replay rejects swapped documents and follows Go Unicode whitespace semantics", () => {
+  const raw = (messages: string[]) => {
+    const stdout = Buffer.from(JSON.stringify({ result: [{ expressions: [{ text: ReviewOpaEval.QUERY, value: messages }] }] }))
+    return { exitCode: 0, durationMs: 0, timedOut: false, overflow: false, memoryExceeded: false,
+      stdout: { data: stdout, bytes: stdout.length, truncated: false }, stderr: { data: Buffer.alloc(0), bytes: 0, truncated: false } }
+  }
+  const clean = raw([])
+  const denial = raw(["owner is missing or empty"])
+  expect(ReviewOpaEval.replay(pass, clean).status).toBe("pass")
+  expect(ReviewOpaEval.replay(deny, denial).status).toBe("fail")
+  expect(ReviewOpaEval.replay(deny, clean).status).toBe("acquisition-error")
+  expect(ReviewOpaEval.replay(pass, denial).status).toBe("acquisition-error")
+  expect(ReviewOpaEval.replay(Buffer.from(JSON.stringify({ owner: "\u0085\u00a0" })), denial).status).toBe("fail")
+  expect(ReviewOpaEval.replay(Buffer.from(JSON.stringify({ owner: "\ufeff" })), clean).status).toBe("pass")
+  expect(ReviewOpaEval.replay(Buffer.from([0xff]), clean).status).toBe("not-run")
+})

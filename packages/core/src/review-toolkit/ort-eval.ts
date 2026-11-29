@@ -8,6 +8,7 @@ import path from "node:path"
 import { Effect } from "effect"
 import { ResearchProcess } from "../research-toolkit/process"
 import { ToolSafetySandbox } from "../tool-safety-sandbox"
+import { ToolSafetySandboxRuntime } from "../tool-safety-sandbox-runtime"
 import { ReviewOrtJava } from "./ort-java"
 import { ReviewOrtPayload } from "./ort-payload"
 import { ReviewOrtProjection } from "./ort-projection"
@@ -32,7 +33,7 @@ let ready: { root: string; java: string; javaFiles: readonly ReviewOrtJava.Entry
 /** Host-only acquisition. No project input, downloads or project configuration enter a review execution. */
 export const prepare = Effect.fn("ReviewOrtEval.prepare")(function* () {
   if (process.platform !== "linux" || process.arch !== "x64") return unavailable("ort-platform-unsupported")
-  const root = yield* Effect.promise(() => mkdtemp(path.join(tmpdir(), "orchestra-ort-host-")).then(realpath).catch(() => undefined))
+  const root = yield* Effect.promise(() => mkdtemp(path.join(tmpdir(), "orchestra-ort-host-")).then((made) => realpath(made)).catch(() => undefined))
   if (!root) return unavailable("ort-preparation-directory-unavailable")
   const previous = ready
   ready = undefined
@@ -66,7 +67,7 @@ export const run = Effect.fn("ReviewOrtEval.run")(function* (request: { readonly
   if (!runtime) return unavailable("ort-runtime-unprepared")
   if (!(yield* Effect.promise(() => matches(runtime)))) return unavailable("ort-runtime-changed")
   const root = yield* Effect.acquireRelease(
-    Effect.promise(() => mkdtemp(path.join(tmpdir(), "orchestra-ort-input-")).then(realpath).catch(() => undefined)),
+    Effect.promise(() => mkdtemp(path.join(tmpdir(), "orchestra-ort-input-")).then((made) => realpath(made)).catch(() => undefined)),
     (directory) => directory ? Effect.promise(() => rm(directory, { recursive: true, force: true })) : Effect.void,
   )
   if (!root) return unavailable("ort-projection-unavailable")
@@ -75,6 +76,9 @@ export const run = Effect.fn("ReviewOrtEval.run")(function* (request: { readonly
     writeFile(path.join(root, "policy.rules.kts"), RULE, { flag: "wx", mode: 0o400 }),
   ]).then(() => true, () => false))
   if (!written) return unavailable("ort-projection-unavailable")
+  const sandbox = yield* ToolSafetySandboxRuntime.resolve(false)
+  if (sandbox.reason !== undefined || !(yield* ToolSafetySandboxRuntime.seccomp(sandbox.directory)))
+    return unavailable("ort-sandbox-unavailable")
   const raw = yield* Effect.scoped(Effect.gen(function* () {
     const launch = yield* ToolSafetySandbox.confine({ command: runtime.java,
       args: ["-Xmx1024m", "--add-opens=java.base/java.io=ALL-UNNAMED", "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED",
@@ -82,6 +86,9 @@ export const run = Effect.fn("ReviewOrtEval.run")(function* (request: { readonly
         "evaluate", "--ort-file", path.join(root, "input.json"), "--rules-file", path.join(root, "policy.rules.kts")],
       cwd: root, env: { PATH: "/usr/bin:/bin", HOME: root, USERPROFILE: root, ORT_CONFIG_DIR: root, LANG: "C.UTF-8" },
       write: [], acquire: false })
+    const prefix = process.versions.bun ? ["--no-env-file", "--config=/dev/null", ToolSafetySandboxRuntime.cli(sandbox.directory)] :
+      [ToolSafetySandboxRuntime.cli(sandbox.directory)]
+    if (launch.command !== process.execPath || prefix.some((arg, index) => launch.args[index] !== arg)) return undefined
     const scratch = launch.env.TMPDIR
     if (!scratch) return undefined
     const env = Object.fromEntries(Object.entries(launch.env).filter((entry): entry is [string, string] => entry[1] !== undefined))
@@ -105,8 +112,12 @@ export function replay(document: Uint8Array, raw: ResearchProcess.Outcome) {
     raw.stdout.bytes !== raw.stdout.data.byteLength || raw.stderr.bytes !== raw.stderr.data.byteLength)
     return { status: "acquisition-error" as const, reason: "ort-evaluation-incomplete", raw }
   const stdout = raw.stdout.data.toString("utf8")
-  const status = raw.exitCode === 0 && stdout.includes("No rule violations have been found.") ? "pass" :
-    raw.exitCode === 2 && stdout.includes("MISSING_LICENSE") ? "fail" : undefined
+  const missing = ReviewOrtProjection.missing(projection)
+  const reported = stdout.match(/The following (\d+) rule violations have been found:/)
+  const status = missing === 0 && raw.exitCode === 0 && stdout.includes("No rule violations have been found.") &&
+    !stdout.includes("MISSING_LICENSE") ? "pass" :
+    missing !== undefined && missing > 0 && raw.exitCode === 2 && stdout.includes("MISSING_LICENSE") &&
+    reported !== null && Number(reported[1]) === missing ? "fail" : undefined
   if (!status) return { status: "acquisition-error" as const, reason: "ort-output-invalid", raw }
   return { status, messages: status === "fail" ? ["Dependency has no concluded or declared license."] : [], raw,
     input: { documentSha256: hash(document), policySha256: POLICY_SHA256, projectionSha256: hash(projection) }, runtime: RUNTIME }

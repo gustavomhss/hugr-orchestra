@@ -11,9 +11,22 @@ import { testEffect } from "../lib/effect"
 const it = testEffect(LayerNode.compile(LayerNode.group([FSUtil.node, AppProcess.node])))
 
 it.live("axe runtime rejects source markup rather than treating it as a document", () => Effect.gen(function* () {
-  const outcome = yield* ReviewAxeRuntime.run({ document: Buffer.from('<img src=x onerror=alert(1)>') })
+  const document = Buffer.from('<img src=x onerror=alert(1)>')
+  expect(ReviewAxeRuntime.images(document)).toBeUndefined()
+  const outcome = yield* ReviewAxeRuntime.run({ document })
   expect(outcome.status).toBe("not-run")
-  if (outcome.status === "not-run") expect(outcome.reason).toBe("invalid-image-metadata")
+  if (outcome.status === "not-run") expect(outcome.reason).toBe(
+    process.platform === "linux" && process.arch === "x64" ? "invalid-image-metadata" : "unsupported-host",
+  )
+}))
+
+it.live("axe runtime explicitly refuses a valid document on unsupported hosts", () => Effect.gen(function* () {
+  const document = Buffer.from(JSON.stringify({ images: [{ alt: "Blue square" }] }))
+  expect(ReviewAxeRuntime.images(document)).toEqual([{ alt: "Blue square" }])
+  if (process.platform === "linux" && process.arch === "x64") return
+  const outcome = yield* ReviewAxeRuntime.run({ document })
+  expect(outcome.status).toBe("not-run")
+  if (outcome.status === "not-run") expect(outcome.reason).toBe("unsupported-host")
 }))
 
 it.live.skipIf(process.env.ORCHESTRA_TEST_C03_NATIVE !== "true" || process.platform !== "linux" || process.arch !== "x64")("axe browser product sandbox detects missing alt in rendered fixed metadata", () => Effect.gen(function* () {

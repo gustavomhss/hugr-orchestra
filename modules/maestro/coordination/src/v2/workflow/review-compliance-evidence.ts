@@ -61,9 +61,7 @@ export function read(bytes: Uint8Array, source: ReviewEngagementReportV2.Source,
       require(proof.outcome.runtime.version === runtime.version && proof.outcome.runtime.target === runtime.target &&
         proof.outcome.runtime.integrity === runtime.integrity && proof.outcome.policySha256 === pinned.policySha256,
       "compliance policy or runtime differs")
-      if (proof.tool === "opa") Schema.decodeUnknownSync(Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown)))(
-        new TextDecoder("utf-8", { fatal: true }).decode(document))
-      const observed = proof.tool === "opa" ? ReviewOpaEval.settle(captured)
+      const observed = proof.tool === "opa" ? ReviewOpaEval.replay(document, captured)
         : proof.tool === "kyverno" ? ReviewKyvernoEval.replay(document, captured)
         : proof.tool === "ort" ? ReviewOrtEval.replay(document, captured) : ReviewAxeRuntime.replay(document, captured)
       require((observed.status === "pass" || observed.status === "fail") && observed.status === proof.outcome.status &&

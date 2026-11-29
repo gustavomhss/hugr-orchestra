@@ -37,3 +37,11 @@ export function project(document: Uint8Array) {
     },
   }))
 }
+
+/** Count only the facts admitted by the projection, independent of the evaluator's stdout. */
+export function missing(projection: Uint8Array) {
+  const decoded = Schema.decodeUnknownOption(Input)(new TextDecoder().decode(projection))
+  if (Option.isNone(decoded)) return
+  return decoded.value.analyzer.result.packages.filter((item) =>
+    item.concluded_license == null && item.declared_licenses.length === 0).length
+}
