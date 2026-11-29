@@ -89,6 +89,8 @@ export async function launch(args: readonly string[]) {
   const { ActivityPrivateChannel } = await import("@orchestra/schema/activity-private-channel")
   const { ArtifactCustodyChannel } = await import("@orchestra/core/capability/artifact/custody-channel")
   const { ArtifactProtectedWorktree } = await import("@orchestra/core/capability/artifact/protected-worktree")
+  const { ActivityArtifactMove } = await import("@orchestra/core/activity-artifact-move")
+  const { ActivityArtifactMoveLinux } = await import("@orchestra/core/activity-artifact-move-linux")
   const { LayerNode } = await import("@orchestra/core/effect/layer-node")
   const { AppProcess } = await import("@orchestra/core/process")
   const { Database } = await import("@orchestra/core/database/database")
@@ -218,9 +220,14 @@ export async function launch(args: readonly string[]) {
       }
       : undefined
     const nativeBlob = yield* Effect.promise(() => Omni.protectedBlobLinux(root))
+    const artifactMove: { current?: ReturnType<typeof ActivityArtifactMoveLinux.open> } = {}
     const artifact = nativeBlob ? yield* Effect.tryPromise(() => ArtifactProtectedWorktree.openProvisioned(root, nativeBlob,
       config.registrations.map((item) => ({ registrationID: item.registrationID, worktreeComponent: path.basename(item.worktree),
-        projectID: item.projectID, directory: item.worktree, repository: item.repository })))) : undefined
+        projectID: item.projectID, directory: item.worktree, repository: item.repository })), (pins) => {
+        artifactMove.current = ActivityArtifactMoveLinux.open(root, nativeBlob, pins,
+          (authority) => ActivityArtifactMove.make(database, authority))
+        return artifactMove.current?.store ?? nativeBlob
+      })) : undefined
     const frame = yield* Effect.tryPromise((signal) => readCredential(process.stdin, signal, ActivityPrivateChannel.frameBytes))
     const secret = ActivityPrivateChannel.keyFromFrame(frame)
     if (!secret) return yield* Effect.fail(new Error("Invalid activity custody credential"))
@@ -253,6 +260,7 @@ export async function launch(args: readonly string[]) {
       undefined,
       readPeer ? stopCredential : undefined,
       attestation,
+      artifactMove.current,
       checkoutPairs,
     ))
     let artifactQueue = Promise.resolve()

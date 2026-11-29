@@ -12,8 +12,9 @@ import { ActivityStopQuery } from "@orchestra/schema/activity-stop-query"
 import { ActivityEmpty } from "@orchestra/schema/activity-empty"
 import { ActivityFreeze } from "@orchestra/schema/activity-freeze"
 import { ActivityApply } from "@orchestra/schema/activity-apply"
+import { ActivityMove } from "@orchestra/schema/activity-move"
 import { ActivityRestore } from "@orchestra/schema/activity-restore"
-import type { ActivityApplyClient, ActivityArmClient, ActivityEmptyClient, ActivityFreezeClient, ActivityRestoreClient, ActivityStopClient } from "./activity-arm-ipc"
+import type { ActivityApplyClient, ActivityArmClient, ActivityEmptyClient, ActivityFreezeClient, ActivityRestoreClient, ActivityMoveClient, ActivityStopClient } from "./activity-arm-ipc"
 import type { ActivityAttestationClient } from "./activity-attestation-ipc"
 import type { ActivityStopQueryConfirmationSession } from "./activity-stop-query-confirmation"
 import type { Readable } from "node:stream"
@@ -352,11 +353,11 @@ export async function startOwnedServe(options: {
     })().catch(() => false)
   }
 
-  const openCustodyActivity = (kind: "arm" | "apply" | "restore" | "empty") => {
+  const openCustodyActivity = (kind: "arm" | "apply" | "restore" | "empty" | "move") => {
     const session = state.activitySession
     const activity = state.activity
     const custody = options.custody
-    if ((kind === "restore" || kind === "empty") && !custody) return undefined
+    if ((kind === "restore" || kind === "empty" || kind === "move") && !custody) return undefined
     if (!session || state.stopping || (!custody && (options.custodyRequired || !activity))) return undefined
     const current = () => state.activitySession === session && !state.stopping
     const address = custody ? { socketPath: custody.socketPath } : { hostname: HOSTNAME, port }
@@ -468,6 +469,30 @@ export async function startOwnedServe(options: {
         const decoded = ActivityApply.decodeConfirm(input)
         if (Option.isNone(decoded)) return undefined
         const result = ActivityApply.decodeReceipt(await client.post(ActivityPrivateChannel.applyConfirmPath, JSON.stringify(decoded.value), signal))
+        return Option.isSome(result) && client.current() ? result.value : undefined
+      },
+    }
+  }
+
+  const openActivityMove = (): ActivityMoveClient | undefined => {
+    const client = openCustodyActivity("move")
+    if (!client) return undefined
+    return {
+      isCurrent: client.current,
+      async read(request, signal) {
+        const result = ActivityMove.decodeSnapshot(await client.post(ActivityPrivateChannel.moveStatePath, JSON.stringify(request), signal))
+        return Option.isSome(result) && client.current() ? result.value : undefined
+      },
+      async preview(input, signal) {
+        const decoded = ActivityMove.decodePreviewRequest(input)
+        if (Option.isNone(decoded)) return undefined
+        const result = ActivityMove.decodePreview(await client.post(ActivityPrivateChannel.movePreviewPath, JSON.stringify(decoded.value), signal))
+        return Option.isSome(result) && client.current() ? result.value : undefined
+      },
+      async confirm(input, signal) {
+        const decoded = ActivityMove.decodeConfirmRequest(input)
+        if (Option.isNone(decoded)) return undefined
+        const result = ActivityMove.decodeReceipt(await client.post(ActivityPrivateChannel.moveConfirmPath, JSON.stringify(decoded.value), signal))
         return Option.isSome(result) && client.current() ? result.value : undefined
       },
     }
@@ -867,7 +892,7 @@ export async function startOwnedServe(options: {
   }
 
   return { url, username: "orchestra", password, listener: { stop }, health: { wait: health }, probeActivityApproval, openActivityArm,
-    openActivityStop, openActivityStopQueryConfirmation, openActivityEmpty, openActivityFreeze, openActivityApply, openActivityRestore, openActivityAttestation }
+    openActivityStop, openActivityStopQueryConfirmation, openActivityEmpty, openActivityFreeze, openActivityApply, openActivityRestore, openActivityMove, openActivityAttestation }
 }
 
 function validHumanID(value: unknown): value is string {
