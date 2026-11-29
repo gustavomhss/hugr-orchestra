@@ -25,12 +25,10 @@ test("private attestation requires exact Main signature, consumes approval once,
   }
   let approved = false
   let persisted = 0
-  const service: ActivityAttestationPreview.Interface = {
-    preview: (input) => Effect.succeed(ActivityAttestation.sameRequest(input, request) ? preview : undefined),
-    approve: (previewID, authorization) => Effect.tryPromise(async () => {
-      if (approved || previewID !== preview.previewID || typeof authorization !== "object" || authorization === null ||
-        !("signature" in authorization) || typeof authorization.signature !== "string" ||
-        !await signer.verifyAttestation(preview, authorization.signature)) return undefined
+  const service = (verifyBootstrapApproval: ActivityAttestationPreview.BootstrapVerifier): ActivityAttestationPreview.Interface => ({
+    preview: () => Effect.succeed(preview),
+    approve: (previewID, authorization) => Effect.gen(function* () {
+      if (approved || previewID !== preview.previewID || !yield* verifyBootstrapApproval(preview, authorization)) return undefined
       approved = true
       return {} as ActivityAttestationPreview.ApprovedConfirmation
     }),
@@ -39,10 +37,10 @@ test("private attestation requires exact Main signature, consumes approval once,
       persisted++
       return receipt
     }),
-  }
+  })
   const channel = await ActivityPrivateChannelServer.acquire(
     Readable.from([Buffer.from(frame)]), new AbortController().signal, undefined, undefined, undefined, undefined, undefined,
-    undefined, undefined, service,
+    undefined, undefined, undefined, service,
   )
   frame.fill(0)
   const send = async (endpoint: ActivityPrivateChannel.ArmPath, body: string) => {

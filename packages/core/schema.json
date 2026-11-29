@@ -1,17 +1,13 @@
 {
   "version": "7",
   "dialect": "sqlite",
-  "id": "3924cd21-ad77-475e-9fce-8afefc81cee5",
+  "id": "5c56aec1-d4db-4298-904b-f32437d71612",
   "prevIds": [
-    "c26fdaef-dda7-405b-8601-864b27cb1516"
+    "00000000-0000-0000-0000-000000000000"
   ],
   "ddl": [
     {
       "name": "activity_action_ledger",
-      "entityType": "tables"
-    },
-    {
-      "name": "activity_attestation_ledger",
       "entityType": "tables"
     },
     {
@@ -20,6 +16,10 @@
     },
     {
       "name": "activity_arm",
+      "entityType": "tables"
+    },
+    {
+      "name": "activity_attestation_ledger",
       "entityType": "tables"
     },
     {
@@ -39,7 +39,23 @@
       "entityType": "tables"
     },
     {
+      "name": "activity_stop_reservation",
+      "entityType": "tables"
+    },
+    {
+      "name": "activity_stop_reservation_target",
+      "entityType": "tables"
+    },
+    {
       "name": "activity_suspension_ledger",
+      "entityType": "tables"
+    },
+    {
+      "name": "artifact_worktree_opt_in",
+      "entityType": "tables"
+    },
+    {
+      "name": "artifact_worktree_placement",
       "entityType": "tables"
     },
     {
@@ -324,66 +340,6 @@
       "autoincrement": false,
       "default": null,
       "generated": null,
-      "name": "receipt_id",
-      "entityType": "columns",
-      "table": "activity_attestation_ledger"
-    },
-    {
-      "type": "text",
-      "notNull": true,
-      "autoincrement": false,
-      "default": null,
-      "generated": null,
-      "name": "approval_id",
-      "entityType": "columns",
-      "table": "activity_attestation_ledger"
-    },
-    {
-      "type": "text",
-      "notNull": true,
-      "autoincrement": false,
-      "default": null,
-      "generated": null,
-      "name": "target_id",
-      "entityType": "columns",
-      "table": "activity_attestation_ledger"
-    },
-    {
-      "type": "text",
-      "notNull": true,
-      "autoincrement": false,
-      "default": null,
-      "generated": null,
-      "name": "generation",
-      "entityType": "columns",
-      "table": "activity_attestation_ledger"
-    },
-    {
-      "type": "text",
-      "notNull": true,
-      "autoincrement": false,
-      "default": null,
-      "generated": null,
-      "name": "kind",
-      "entityType": "columns",
-      "table": "activity_attestation_ledger"
-    },
-    {
-      "type": "text",
-      "notNull": true,
-      "autoincrement": false,
-      "default": null,
-      "generated": null,
-      "name": "receipt",
-      "entityType": "columns",
-      "table": "activity_attestation_ledger"
-    },
-    {
-      "type": "text",
-      "notNull": false,
-      "autoincrement": false,
-      "default": null,
-      "generated": null,
       "name": "target_id",
       "entityType": "columns",
       "table": "activity_action_ledger"
@@ -557,6 +513,66 @@
       "name": "snapshot",
       "entityType": "columns",
       "table": "activity_arm"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "receipt_id",
+      "entityType": "columns",
+      "table": "activity_attestation_ledger"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "approval_id",
+      "entityType": "columns",
+      "table": "activity_attestation_ledger"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "target_id",
+      "entityType": "columns",
+      "table": "activity_attestation_ledger"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "generation",
+      "entityType": "columns",
+      "table": "activity_attestation_ledger"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "kind",
+      "entityType": "columns",
+      "table": "activity_attestation_ledger"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "receipt",
+      "entityType": "columns",
+      "table": "activity_attestation_ledger"
     },
     {
       "type": "text",
@@ -874,6 +890,106 @@
       "autoincrement": false,
       "default": null,
       "generated": null,
+      "name": "reservation_id",
+      "entityType": "columns",
+      "table": "activity_stop_reservation"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "owner_id",
+      "entityType": "columns",
+      "table": "activity_stop_reservation"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "instance_id",
+      "entityType": "columns",
+      "table": "activity_stop_reservation"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "human_id",
+      "entityType": "columns",
+      "table": "activity_stop_reservation"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "phase",
+      "entityType": "columns",
+      "table": "activity_stop_reservation"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "reservation_id",
+      "entityType": "columns",
+      "table": "activity_stop_reservation_target"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "target_id",
+      "entityType": "columns",
+      "table": "activity_stop_reservation_target"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "tree_id",
+      "entityType": "columns",
+      "table": "activity_stop_reservation_target"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "generation",
+      "entityType": "columns",
+      "table": "activity_stop_reservation_target"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "members",
+      "entityType": "columns",
+      "table": "activity_stop_reservation_target"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
       "name": "tree_id",
       "entityType": "columns",
       "table": "activity_suspension_ledger"
@@ -947,6 +1063,86 @@
       "name": "owner_incarnation",
       "entityType": "columns",
       "table": "activity_suspension_ledger"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "registration_id",
+      "entityType": "columns",
+      "table": "artifact_worktree_opt_in"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "artifact_id",
+      "entityType": "columns",
+      "table": "artifact_worktree_placement"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "revision",
+      "entityType": "columns",
+      "table": "artifact_worktree_placement"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "registration_id",
+      "entityType": "columns",
+      "table": "artifact_worktree_placement"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "project_id",
+      "entityType": "columns",
+      "table": "artifact_worktree_placement"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "directory",
+      "entityType": "columns",
+      "table": "artifact_worktree_placement"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "hash",
+      "entityType": "columns",
+      "table": "artifact_worktree_placement"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "generation",
+      "entityType": "columns",
+      "table": "artifact_worktree_placement"
     },
     {
       "type": "text",
@@ -4442,6 +4638,16 @@
       "type": "text",
       "notNull": true,
       "autoincrement": false,
+      "default": "'global'",
+      "generated": null,
+      "name": "placement",
+      "entityType": "columns",
+      "table": "capability_artifact"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
       "default": null,
       "generated": null,
       "name": "metadata",
@@ -7645,6 +7851,21 @@
     },
     {
       "columns": [
+        "reservation_id"
+      ],
+      "tableTo": "activity_stop_reservation",
+      "columnsTo": [
+        "reservation_id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "nameExplicit": false,
+      "name": "fk_activity_stop_reservation_target_reservation_id_activity_stop_reservation_reservation_id_fk",
+      "entityType": "fks",
+      "table": "activity_stop_reservation_target"
+    },
+    {
+      "columns": [
         "project_id"
       ],
       "tableTo": "project",
@@ -8519,6 +8740,16 @@
     },
     {
       "columns": [
+        "artifact_id",
+        "revision"
+      ],
+      "nameExplicit": false,
+      "name": "artifact_worktree_placement_pk",
+      "entityType": "pks",
+      "table": "artifact_worktree_placement"
+    },
+    {
+      "columns": [
         "id",
         "revision"
       ],
@@ -8752,6 +8983,15 @@
     },
     {
       "columns": [
+        "receipt_id"
+      ],
+      "nameExplicit": false,
+      "name": "activity_attestation_ledger_pk",
+      "table": "activity_attestation_ledger",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
         "reservation_id"
       ],
       "nameExplicit": false,
@@ -8779,11 +9019,29 @@
     },
     {
       "columns": [
+        "reservation_id"
+      ],
+      "nameExplicit": false,
+      "name": "activity_stop_reservation_pk",
+      "table": "activity_stop_reservation",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
         "tree_id"
       ],
       "nameExplicit": false,
       "name": "activity_suspension_ledger_pk",
       "table": "activity_suspension_ledger",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "registration_id"
+      ],
+      "nameExplicit": false,
+      "name": "artifact_worktree_opt_in_pk",
+      "table": "artifact_worktree_opt_in",
       "entityType": "pks"
     },
     {
@@ -9257,6 +9515,20 @@
     {
       "columns": [
         {
+          "value": "approval_id",
+          "isExpression": false
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "origin": "manual",
+      "name": "activity_attestation_ledger_approval_id_idx",
+      "entityType": "indexes",
+      "table": "activity_attestation_ledger"
+    },
+    {
+      "columns": [
+        {
           "value": "reservation_id",
           "isExpression": false
         },
@@ -9271,6 +9543,24 @@
       "name": "activity_empty_member_reservation_target_idx",
       "entityType": "indexes",
       "table": "activity_empty_member"
+    },
+    {
+      "columns": [
+        {
+          "value": "reservation_id",
+          "isExpression": false
+        },
+        {
+          "value": "target_id",
+          "isExpression": false
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "origin": "manual",
+      "name": "activity_stop_reservation_target_idx",
+      "entityType": "indexes",
+      "table": "activity_stop_reservation_target"
     },
     {
       "columns": [
@@ -10264,29 +10554,6 @@
       "name": "project_directory_registration_id_nonempty",
       "entityType": "checks",
       "table": "project_directory"
-    },
-    {
-      "columns": [
-        "receipt_id"
-      ],
-      "nameExplicit": false,
-      "name": "activity_attestation_ledger_pk",
-      "table": "activity_attestation_ledger",
-      "entityType": "pks"
-    },
-    {
-      "columns": [
-        {
-          "value": "approval_id",
-          "isExpression": false
-        }
-      ],
-      "isUnique": true,
-      "where": null,
-      "origin": "manual",
-      "name": "activity_attestation_ledger_approval_id_idx",
-      "entityType": "indexes",
-      "table": "activity_attestation_ledger"
     }
   ],
   "renames": []

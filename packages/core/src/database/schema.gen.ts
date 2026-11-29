@@ -13,19 +13,6 @@ export default {
         );
       `)
       yield* tx.run(`
-        CREATE TABLE \`activity_attestation_ledger\` (
-          \`receipt_id\` text PRIMARY KEY,
-          \`approval_id\` text NOT NULL,
-          \`target_id\` text NOT NULL,
-          \`generation\` text NOT NULL,
-          \`kind\` text NOT NULL,
-          \`receipt\` text NOT NULL
-        );
-      `)
-      yield* tx.run(
-        `CREATE UNIQUE INDEX \`activity_attestation_ledger_approval_id_idx\` ON \`activity_attestation_ledger\` (\`approval_id\`);`,
-      )
-      yield* tx.run(`
         CREATE TABLE \`activity_apply\` (
           \`preview_id\` text PRIMARY KEY,
           \`approval_id\` text NOT NULL,
@@ -46,6 +33,16 @@ export default {
           \`approved_at\` integer NOT NULL,
           \`receipt\` text NOT NULL,
           \`snapshot\` text NOT NULL
+        );
+      `)
+      yield* tx.run(`
+        CREATE TABLE \`activity_attestation_ledger\` (
+          \`receipt_id\` text PRIMARY KEY,
+          \`approval_id\` text NOT NULL,
+          \`target_id\` text NOT NULL,
+          \`generation\` text NOT NULL,
+          \`kind\` text NOT NULL,
+          \`receipt\` text NOT NULL
         );
       `)
       yield* tx.run(`
@@ -97,6 +94,25 @@ export default {
         );
       `)
       yield* tx.run(`
+        CREATE TABLE \`activity_stop_reservation\` (
+          \`reservation_id\` text PRIMARY KEY,
+          \`owner_id\` text NOT NULL,
+          \`instance_id\` text NOT NULL,
+          \`human_id\` text NOT NULL,
+          \`phase\` text NOT NULL
+        );
+      `)
+      yield* tx.run(`
+        CREATE TABLE \`activity_stop_reservation_target\` (
+          \`reservation_id\` text NOT NULL,
+          \`target_id\` text NOT NULL,
+          \`tree_id\` text NOT NULL,
+          \`generation\` text NOT NULL,
+          \`members\` text NOT NULL,
+          CONSTRAINT \`fk_activity_stop_reservation_target_reservation_id_activity_stop_reservation_reservation_id_fk\` FOREIGN KEY (\`reservation_id\`) REFERENCES \`activity_stop_reservation\`(\`reservation_id\`)
+        );
+      `)
+      yield* tx.run(`
         CREATE TABLE \`activity_suspension_ledger\` (
           \`tree_id\` text PRIMARY KEY,
           \`generation\` text NOT NULL,
@@ -106,6 +122,23 @@ export default {
           \`uncertain\` text NOT NULL,
           \`pending\` text,
           \`owner_incarnation\` text
+        );
+      `)
+      yield* tx.run(`
+        CREATE TABLE \`artifact_worktree_opt_in\` (
+          \`registration_id\` text PRIMARY KEY
+        );
+      `)
+      yield* tx.run(`
+        CREATE TABLE \`artifact_worktree_placement\` (
+          \`artifact_id\` text NOT NULL,
+          \`revision\` integer NOT NULL,
+          \`registration_id\` text NOT NULL,
+          \`project_id\` text NOT NULL,
+          \`directory\` text NOT NULL,
+          \`hash\` text NOT NULL,
+          \`generation\` integer NOT NULL,
+          CONSTRAINT \`artifact_worktree_placement_pk\` PRIMARY KEY(\`artifact_id\`, \`revision\`)
         );
       `)
       yield* tx.run(`
@@ -603,6 +636,7 @@ export default {
           \`hash\` text NOT NULL,
           \`bytes\` integer NOT NULL,
           \`verification\` text NOT NULL,
+          \`placement\` text DEFAULT 'global' NOT NULL,
           \`metadata\` text NOT NULL,
           \`time_created\` integer NOT NULL,
           CONSTRAINT \`capability_artifact_pk\` PRIMARY KEY(\`id\`, \`revision\`)
@@ -1110,7 +1144,13 @@ export default {
         `CREATE UNIQUE INDEX \`activity_arm_target_generation_idx\` ON \`activity_arm\` (\`target_id\`,\`generation\`);`,
       )
       yield* tx.run(
+        `CREATE UNIQUE INDEX \`activity_attestation_ledger_approval_id_idx\` ON \`activity_attestation_ledger\` (\`approval_id\`);`,
+      )
+      yield* tx.run(
         `CREATE UNIQUE INDEX \`activity_empty_member_reservation_target_idx\` ON \`activity_empty_member\` (\`reservation_id\`,\`target_id\`);`,
+      )
+      yield* tx.run(
+        `CREATE UNIQUE INDEX \`activity_stop_reservation_target_idx\` ON \`activity_stop_reservation_target\` (\`reservation_id\`,\`target_id\`);`,
       )
       yield* tx.run(
         `CREATE INDEX \`project_checkpoint_project_time_id_idx\` ON \`project_checkpoint\` (\`project_id\`,\`time_created\`,\`id\`);`,

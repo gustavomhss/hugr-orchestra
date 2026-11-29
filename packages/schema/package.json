@@ -14,6 +14,7 @@
     "./activity-stop": "./src/activity-stop.ts",
     "./activity-attestation": "./src/activity-attestation.ts",
     "./activity-private-channel": "./src/activity-private-channel.ts",
+    "./activity-stop-query": "./src/activity-stop-query.ts",
     ".": "./src/index.ts",
     "./actions": "./src/actions.ts",
     "./actions/command": "./src/actions/command.ts",

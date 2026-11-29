@@ -20,6 +20,7 @@ export type Preview = {
 
 /** Opaque capability minted only after the injected Native Desktop approval verifier accepts a preview. */
 export type ApprovedConfirmation = { readonly [confirmationBrand]: true }
+export type BootstrapVerifier = (preview: Preview, authorization: unknown) => Effect.Effect<boolean, unknown>
 
 type Evidence = {
   readonly target: ActivityActionLedger.Target
