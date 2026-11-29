@@ -512,6 +512,11 @@ const main = Effect.gen(function* () {
           return startOwnedServe({
             logger,
             privateActivityApproval: app.isPackaged,
+            ...(app.isPackaged && process.platform === "linux" && process.getuid?.() && process.geteuid?.() && custody &&
+              env.value.ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES?.trim() ? {
+                privateActivityHumanID: `desktop-local-uid-${process.getuid()}`,
+                privateActivityOwnerID: `desktop-local-uid-${process.getuid()}`,
+              } : {}),
             custody,
             custodyRequired,
             command: [binary.value],
