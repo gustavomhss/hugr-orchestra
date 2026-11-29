@@ -95,6 +95,15 @@ async function parent() {
     assert.ok(await key.verifyArm("arm-response", endpoint, nonce, response.mac, response.body))
     return JSON.parse(response.body)
   }
+  const signedBody = async (endpoint: ActivityPrivateChannel.ArmPath, body: string, key = signer) => {
+    const nonce = ActivityPrivateChannel.nonce()
+    const response = await unixRequest(socketPath, endpoint, body, {
+      [ActivityPrivateChannel.nonceHeader]: nonce,
+      [ActivityPrivateChannel.macHeader]: await key.signArm("arm-request", endpoint, nonce, body),
+    })
+    if (response.status !== 200 || !await key.verifyArm("arm-response", endpoint, nonce, response.mac, response.body)) return undefined
+    return response.body
+  }
   const probe = async (key: typeof signer) => {
     const nonce = ActivityPrivateChannel.nonce()
     const response = await unixRequest(socketPath, ActivityPrivateChannel.path, "", {
@@ -256,6 +265,13 @@ async function parent() {
     const broker = launchBroker(frame)
     brokers.push(broker)
     await ready()
+    const rawAttestationRequest = await readFile(join(session, "attestation-request.json"), "utf8")
+    const rawAttestationBody = await signedBody(ActivityPrivateChannel.attestPreviewPath, rawAttestationRequest)
+    const rawAttestationPreview = rawAttestationBody === undefined ? undefined : ActivityAttestation.decodePreview(JSON.parse(rawAttestationBody))
+    await writeFile(join(session, "attestation-raw-stage.json"), JSON.stringify({
+      transport: rawAttestationBody === undefined ? "unavailable" : "verified",
+      intake: rawAttestationPreview?._tag === "Some" ? "preview" : "not-preview",
+    }))
     assert.equal(await processUID(broker.pid), 0, "the dedicated custody process must hold the root authority")
     await refuseBroker("a second broker must not reserve the same root", join(runtime, "duplicate.sock"))
     const inspect = async () => await signed(ActivityPrivateChannel.inspectArmPath) as ActivityArm.PlanSnapshot
@@ -640,7 +656,10 @@ async function child() {
     await writeFile(join(session, "attestation-stage.json"), JSON.stringify({
       stages: attestationTrace, nativeDialogCount: nativeResponses.length, expectedDialogCount: step,
     }))
-    assert.ok(attestation, JSON.stringify({ stages: attestationTrace, nativeDialogCount: nativeResponses.length, expectedDialogCount: step }))
+    assert.ok(attestation, JSON.stringify({
+      stages: attestationTrace, nativeDialogCount: nativeResponses.length, expectedDialogCount: step,
+      raw: JSON.parse(await readFile(join(session, "attestation-raw-stage.json"), "utf8")),
+    }))
     const attestationDialog = nativeResponses[step - 1]!
     assert.equal(attestationDialog.response, 1)
     assert.equal(attestationDialog.options.title, "Confirm activity attestation")
