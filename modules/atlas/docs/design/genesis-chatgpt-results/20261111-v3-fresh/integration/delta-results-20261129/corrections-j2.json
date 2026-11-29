@@ -1,0 +1,269 @@
+{
+  "role": "Genesis ROOT independent final reviewer J2",
+  "candidate_sha256": "5aec8b24a3220ef99e81f1371c90b84db57deb4381eaf7151879ec44766776f1",
+  "packet_sha256": "c5ca690c2d79be4c863765ede0defb38939d3f20c905064800a075527352ebfa",
+  "prior_judgment_sha256": "b1724b391bb1a8c285729b5377957a447f2ff7165d1eac892958c9dc31efc1a2",
+  "verdict": "FIX_FIRST",
+  "coverage_decisions": {
+    "corrected_cases": [
+      {
+        "id": "S5-2-10",
+        "verdict": "PASS",
+        "basis": "The selected excerpt and decision match the frozen save conditions and distinguish reuse from current execution and input completeness."
+      },
+      {
+        "id": "S1-2-23",
+        "verdict": "PASS",
+        "basis": "The selected spans support the frozen object/version, dependent HOLD, qualified reuse, pertinent receipt and concrete-owner routing."
+      },
+      {
+        "id": "S1-2-11",
+        "verdict": "PASS",
+        "basis": "The selected spans and decision preserve outcome uncertainty, avoid repeating the write, reconcile the exact destination resource and retain the client identity."
+      },
+      {
+        "id": "S1-2-19",
+        "verdict": "PASS",
+        "basis": "The decision matches the frozen prohibition on substitute acquisition and invisible reacquisition and distinguishes equal prose from unchanged authority and validity."
+      },
+      {
+        "id": "S1-2-16",
+        "verdict": "PASS",
+        "basis": "The additional selected spans support caller selection, dispatch settlement, schema-error mapping and the absence of an automatic provider turn."
+      },
+      {
+        "id": "S1-2-17",
+        "verdict": "PASS",
+        "basis": "The selected spans support the auto-mode live-service risk, replay matching and consumption, and the distinct internal socket-helper ordering."
+      }
+    ],
+    "reuse_48": {
+      "verdict": "HOLD",
+      "basis": "The delta supplies substantially more result, receipt, answer and paired-review cross-check information, but assertions of byte verification are not the actual historical and current bytes. Whole-body digest matches are useful binding evidence, not independent verification of unavailable underlying files. Several retained records lack the answer or exact read binding, and some paired findings do not match the supplied answer.",
+      "nine_disputed_byte_equivalence": {
+        "verdict": "HOLD",
+        "ids": [
+          "platform200:b-01",
+          "platform200:b-04",
+          "platform200:b-05",
+          "s3-l1-maestro",
+          "s3-l1-relay",
+          "s3-l2-integrations",
+          "s3-l2-maestro",
+          "s3-l2-relay",
+          "s3-l3-flows"
+        ],
+        "reason": "Each provides a historical excerpt digest, current full-body digest and claimed span, but neither byte sequence nor independently reproducible span-hash output is supplied. Different full-body and excerpt hashes are not themselves a contradiction."
+      },
+      "specific_crosscheck_blockers": [
+        {
+          "id": "S2-I1D-cdfdecb17f32",
+          "reason": "The result digest in the supplied answer differs from the current result binding; the paired reviews mention a typo and operator verification, but the underlying operator receipt is not supplied."
+        },
+        {
+          "id": "S2-I3A-cdfdecb17f32",
+          "reason": "The supplied answer is empty despite paired PASS findings; its old read binding also lacks an exact span or prior-body digest."
+        },
+        {
+          "id": "S2-I3U-cdfdecb17f32",
+          "reason": "The old read binding lacks an exact span or prior-body digest; its present answer and paired findings do not establish byte compatibility."
+        },
+        {
+          "id": "S2-I3D-cdfdecb17f32",
+          "reason": "The old read binding lacks an exact span or prior-body digest, and paired reviews refer to original/addendum content not fully present in the supplied answer."
+        },
+        {
+          "id": "S1-O6-b5c4da5e7785",
+          "reason": "Both paired reviews attribute specific decodeAndExecute and dispatcher statements to the supplied answer, but those statements do not appear in that answer."
+        },
+        {
+          "id": "S3-C2-6c7c9c0c55fd, S3-C3-109c7260d7fa, S3-C4-d0017049c86b",
+          "reason": "Original and addendum are identified by digests and paths but their response bodies are not supplied; paired PASS summaries do not establish the missing content or excerpt equivalence."
+        }
+      ]
+    },
+    "unchanged_prior_conclusions": "Retained from the predecessor judgment except as explicitly updated here; inherited evidence was not re-reviewed."
+  },
+  "changed_criteria": [
+    {
+      "id": "AC-01",
+      "status": "FIX_FIRST",
+      "reason": "Six corrected answers address their frozen fallback findings, but all-case accepted support remains unestablished because reuse blockers remain."
+    },
+    {
+      "id": "AC-02",
+      "status": "FIX_FIRST",
+      "reason": "Corrected direct-use omissions are addressed, but disputed reused answers and cross-checks prevent complete acceptance."
+    },
+    {
+      "id": "AC-03",
+      "status": "FIX_FIRST",
+      "reason": "Six supplied corrections pass against their displayed excerpts and fallback expectations; 48-row reuse cannot yet be accepted as a complete set."
+    },
+    {
+      "id": "AC-05",
+      "status": "HOLD",
+      "reason": "Staged parity and expected identity preservation do not demonstrate the complete exact-candidate installed reuse matrix or actual post-binding execution."
+    },
+    {
+      "id": "AC-06",
+      "status": "HOLD",
+      "reason": "The delta specifies per-lane membership, expected closures, an inert add/revert and required-file removal holds. It does not supply independently inspectable full vectors and verifier proof or an actual installed post-binding rebuild/readback; fixed-scope approval is not shown."
+    },
+    {
+      "id": "AC-08",
+      "status": "HOLD",
+      "reason": "The ten recent sends are reported reconciled within five envelopes, not the required demonstrated shared cross-stage run envelope. The current delta's subsequent terminal settlement is not yet evidenced."
+    },
+    {
+      "id": "AC-09",
+      "status": "HOLD",
+      "reason": "Integrated CI is admitted for execution, not completed; workflow scope and branch-protection enforcement remain separate."
+    },
+    {
+      "id": "AC-10",
+      "status": "HOLD",
+      "reason": "No new exact protected-baseline comparison or completed integrated migration/readback is provided."
+    },
+    {
+      "id": "CC-2",
+      "status": "FIX_FIRST",
+      "reason": "The six corrections improve direct use, but the complete retained reuse set remains unverified."
+    },
+    {
+      "id": "CC-4",
+      "status": "HOLD",
+      "reason": "Expected membership transitions and staged reviews are not actual installed end-to-end rebuild and readback."
+    },
+    {
+      "id": "CC-6",
+      "status": "HOLD",
+      "reason": "Prospective global shared authority and current terminal reconciliation remain open."
+    },
+    {
+      "id": "SC-2",
+      "status": "HOLD",
+      "reason": "The delta does not establish complete frozen read/context-bound traces for all required cases."
+    },
+    {
+      "id": "SC-3",
+      "status": "HOLD",
+      "reason": "Expected affected sets and parity execution counts require actual installed observations and full AC-05/06 controls."
+    },
+    {
+      "id": "SC-4",
+      "status": "HOLD",
+      "reason": "Separate complete lifecycle accounting and the applicable shared approved envelope remain unproven; currency remains UNKNOWN."
+    },
+    {
+      "id": "QS-5",
+      "status": "FIX_FIRST",
+      "reason": "Corrected-case semantic evidence is improved, but unavailable bytes, inconsistent cross-checks and unexecuted mechanical controls prevent the fixed evidence bar."
+    },
+    {
+      "id": "QS-6",
+      "status": "HOLD",
+      "reason": "No retroactive common envelope can be inferred from aggregation of separate waves."
+    },
+    {
+      "id": "DOD-4",
+      "status": "HOLD",
+      "reason": "The exact integrated epic is planned; do not report tests, typechecks, generated parity or guards as passed without mechanical receipts."
+    },
+    {
+      "id": "DOD-5",
+      "status": "HOLD",
+      "reason": "Historical exception preserves UNKNOWN and three unsettled S5 reservations; the prospective shared-run gap and delta settlement remain open."
+    },
+    {
+      "id": "DOD-7",
+      "status": "PENDING_OWNER",
+      "reason": "Owner acceptance and governed integration remain pending; production activation is separately unauthorized."
+    }
+  ],
+  "exact_binding_approvals": [
+    {
+      "id": "S2-base",
+      "candidate_id": "b04c339213375eca7dc898045bbd7a038b2678a610ddb176ecb9a0bff36d619c",
+      "contract": "9f3829c9ebdd70aa303b9eb1f167bda77adf2f3b1988e98a973205d712ddfce2",
+      "entry_count": 13,
+      "entry_vector_sha256": "d4774b613f8c2ddda52693e048927f6beb4278429aed7978e3c303b728f37985",
+      "criteria_count": 11,
+      "criteria_sha256": "252e7bd8e7e8059f6471f5c2d478ed19532003e092bef5b911306aa763649c73",
+      "verdict": "HOLD"
+    },
+    {
+      "id": "S2-add",
+      "candidate_id": "f6f731f0c4af15e34472799de1297b853ea0c8721410d0acedf1403092a990d5",
+      "contract": "9f3829c9ebdd70aa303b9eb1f167bda77adf2f3b1988e98a973205d712ddfce2",
+      "entry_count": 13,
+      "entry_vector_sha256": "42f2c85e5c105c759420f449985c975ca54bb8fb20b3a89abc5a46a45a6d3198",
+      "criteria_count": 11,
+      "criteria_sha256": "252e7bd8e7e8059f6471f5c2d478ed19532003e092bef5b911306aa763649c73",
+      "verdict": "HOLD"
+    },
+    {
+      "id": "S4-base",
+      "candidate_id": "910f21060910cbc2889eea06fd5191d273eb68e32114fd9c995c5dc36fa0b096",
+      "contract": "e4a13883dcfc3ca2e8eacef3d36ca69ac2c46e010ce886a4bf3df19ed54a07d2",
+      "entry_count": 15,
+      "entry_vector_sha256": "a070dcdc979fb391345c0f42d473786af314a501f5f04b6909798bdb22626b9f",
+      "criteria_count": 11,
+      "criteria_sha256": "505586c7b296b3a94960b35ec7acd7a4cf894143a831f2de15ac4f1afe7fc211",
+      "verdict": "HOLD"
+    },
+    {
+      "id": "S4-add",
+      "candidate_id": "b1af58caf0479a97b8bd656c2ed35026e62190e33ecd900f0c9361c6539e9f3c",
+      "contract": "e4a13883dcfc3ca2e8eacef3d36ca69ac2c46e010ce886a4bf3df19ed54a07d2",
+      "entry_count": 15,
+      "entry_vector_sha256": "654bcf307edb20d7ae58b600a5bbb5cee91a293a70a17a97034618562bccb506",
+      "criteria_count": 11,
+      "criteria_sha256": "505586c7b296b3a94960b35ec7acd7a4cf894143a831f2de15ac4f1afe7fc211",
+      "verdict": "HOLD"
+    },
+    {
+      "id": "S5-base",
+      "candidate_id": "ed5cdd21217c1dc489462efe2a0b265d80edc9c1e290c32986fee7845c8a6353",
+      "contract": "ef277f21bb3d897774223cf2735ed6d90b3eb1b10ca3019aa7fb2e2a330284c9",
+      "entry_count": 82,
+      "entry_vector_sha256": "3323165bb9e429a19c829ac35679b3f8c8ab9352b3ffcb400bbddb975a2607e2",
+      "criteria_count": 141,
+      "criteria_sha256": "deff550239a2eb552d4f14fed08fdb7c1986176cd5fa1ed8cdb484def89f993c",
+      "verdict": "HOLD"
+    },
+    {
+      "id": "S5-add",
+      "candidate_id": "2eb313fe548d6174e33522e71affe0908587bfa3df057b1ec8a786d082576655",
+      "contract": "ef277f21bb3d897774223cf2735ed6d90b3eb1b10ca3019aa7fb2e2a330284c9",
+      "entry_count": 82,
+      "entry_vector_sha256": "2201465c070eb5c402359b4102e0c90c703b1fdb1ccc8f164520641e7be205be",
+      "criteria_count": 141,
+      "criteria_sha256": "deff550239a2eb552d4f14fed08fdb7c1986176cd5fa1ed8cdb484def89f993c",
+      "verdict": "HOLD"
+    }
+  ],
+  "mandatory_findings": [
+    {
+      "criterion": "AC-03",
+      "finding": "Supply the actual byte-bound historical excerpts and current spans, and resolve the specifically identified missing or inconsistent answer, receipt and paired-review records. Do not treat claimed verification or a digest alone as independently observed bytes."
+    },
+    {
+      "criterion": "AC-06",
+      "finding": "Provide the complete exact entry vectors, frozen criterion lists, verifier and source/dependency identity evidence needed to review each requested binding. Confirm whether S5's two listed members are the complete registered services-root membership; if not, identify every disputed member and disposition rather than silently excluding it. Demonstrate actual installed add/revert rebuild, expected versus observed affected sets and guarded readback, or provide an applicable owner-approved fixed-scope disposition."
+    },
+    {
+      "criterion": "AC-08",
+      "finding": "Produce contemporaneous common run authority and enforcement covering applicable production, evaluation and retries, or an applicable explicit owner amendment. Reconcile this delta's actual terminal usage when available. Preserve historical UNKNOWN, all three original S5 reservations and zero settled original attempts; do not replay or claim retroactive authorization."
+    },
+    {
+      "criterion": "AC-09 and DOD-4",
+      "finding": "Provide exact-candidate integrated CI and mechanical readback receipts, including actual entry-point controls and unrun gates. Report branch-protection enforcement separately from workflow results."
+    },
+    {
+      "criterion": "Native publication",
+      "finding": "These are staged governed reviews, not publication. Before native publish, obtain two distinct real judgments approving each exact candidate, contract, criterion set and entry vector, plus applicable policy, actor, ratification and provenance approvals. Reprepare against current inputs; changed bindings require new judgments. This J2 response approves none of the six vectors and is not a rebuild, publication or settlement receipt."
+    }
+  ],
+  "owner_acceptance": "PENDING"
+}

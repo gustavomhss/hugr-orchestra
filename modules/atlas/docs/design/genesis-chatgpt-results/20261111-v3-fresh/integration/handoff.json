@@ -16,11 +16,11 @@
       "byte_length": 3759
     }
   },
-  "recorded_at": "2026-11-29T16:58:50.413119-03:00",
-  "observed_branch_head": "048aa4269169734761922668505734e005913b49",
-  "supersedes": "048aa4269169734761922668505734e005913b49",
+  "recorded_at": "2026-11-29T17:46:40.812838-03:00",
+  "observed_branch_head": "9e8a172bbb3cb1c0539fdd0c2c070c0b119e2f41",
+  "supersedes": "9e8a172bbb3cb1c0539fdd0c2c070c0b119e2f41",
   "kind": "root-owner-historical-accounting-exception",
-  "completion_state": "FINAL_REVIEW_FIX_FIRST",
+  "completion_state": "SCOPED_TECHNICAL_GATES_VERIFIED_PENDING_OWNER_LEDGER",
   "candidate_revision": null,
   "local_obligations_open": [],
   "selected_slices": {
@@ -67,13 +67,10 @@
   },
   "global_integration": {
     "owner": "ROOT",
-    "status": "FINAL_REVIEW_FIX_FIRST",
+    "status": "SCOPED_TECHNICAL_GATES_VERIFIED_PENDING_OWNER_LEDGER",
     "open_gates": [
-      "G1_PROSPECTIVE_RECONCILIATION",
-      "G2",
-      "G4",
-      "G5",
-      "G6"
+      "G1_CURRENT_SHARED_ENVELOPE",
+      "G6_OWNER_ACCEPTANCE"
     ],
     "historical_accounting": "OWNER_EXCEPTION_UNKNOWN_AND_HELD_PRESERVED",
     "ready_to_land": false,
@@ -217,7 +214,7 @@
       "sha256": "e6ec54fd13ffa2963aaf8141904ef313d6860303567c0dd77dbf52624e0f444b",
       "byte_length": 2240
     },
-    "owner_acceptance": "PENDING_TECHNICAL_CLOSEOUT",
+    "owner_acceptance": "PENDING",
     "final_review_checkpoint": {
       "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/review-20261129/status.json",
       "sha256": "4a125f77d3f802ea79fe02bed15b7948d0d995dbeae7b5d3a773088cd985b4d0",
@@ -232,7 +229,23 @@
       "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/review-20261129/candidate.json",
       "sha256": "2f2a502d92e8cecad186f7a0bd596aa10a660af5a689e4bfb839e9facfffe7cd",
       "byte_length": 5958
-    }
+    },
+    "delta_final_receipt": {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/delta-results-20261129/status.json",
+      "sha256": "b1df149554470884f8d9007c3677b75e4ba45993bebf2a99d890ccc68ebfb7fb",
+      "byte_length": 4309
+    },
+    "delta_focus_ci": {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/delta-results-20261129/integrated-ci.json",
+      "sha256": "44975476dad252ff5b44bb23374f2cb517bda36cac8501141ad4548929a7f9ae",
+      "byte_length": 6846
+    },
+    "union_rebind_proposal": {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/delta-results-20261129/union-rebind-proposal.json",
+      "sha256": "dcd1f70bac902175faa6bc3f796fc446c0a28b686699f52caf2a5f60365b8923",
+      "byte_length": 7080
+    },
+    "verified_isolated_successor": "efbd46f321ca0b5775186383c919070011b2a9ca8768a07af12211effc933cbf"
   },
   "owner_disposition": "Exceção autorizada só para custódia do ledger histórico. Preservar UNKNOWN e as três reservas originais da S5. Zero reenvios.",
   "worklist": {

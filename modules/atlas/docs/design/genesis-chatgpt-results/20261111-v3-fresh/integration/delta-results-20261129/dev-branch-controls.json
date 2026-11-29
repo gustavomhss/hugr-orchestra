@@ -1,0 +1,22 @@
+{
+  "dev_head": "27b465eb273559dfa0bea15485d6b4b3e11ab351",
+  "legacy": {
+    "enabled": false,
+    "required_status_checks": {
+      "enforcement_level": "off",
+      "contexts": [],
+      "checks": []
+    }
+  },
+  "active_rules": [
+    {
+      "type": "non_fast_forward",
+      "ruleset_id": 25919324
+    },
+    {
+      "type": "deletion",
+      "ruleset_id": 25919324
+    }
+  ],
+  "separate_from_hosted_conclusion": true
+}

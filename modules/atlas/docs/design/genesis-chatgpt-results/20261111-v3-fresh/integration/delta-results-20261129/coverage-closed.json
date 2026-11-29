@@ -1,0 +1,42 @@
+{
+  "schema": "genesis-corrected-coverage-dual-disposition/v1",
+  "candidate_sha256": "5aec8b24a3220ef99e81f1371c90b84db57deb4381eaf7151879ec44766776f1",
+  "status": "AC03_SCOPED_CORRECTIONS_ACCEPTED",
+  "native_direct_reads": 166,
+  "base_new_unique_cases": 118,
+  "reused_direct_use_cases": 48,
+  "original_case_passes_reused": 39,
+  "fixed_six_dual_pass": [
+    "S1-2-11",
+    "S1-2-16",
+    "S1-2-17",
+    "S1-2-19",
+    "S1-2-23",
+    "S5-2-10"
+  ],
+  "nine_retained_literal_reads_dual_pass": [
+    "platform200:b-01",
+    "platform200:b-04",
+    "platform200:b-05",
+    "s3-l1-maestro",
+    "s3-l1-relay",
+    "s3-l2-integrations",
+    "s3-l2-maestro",
+    "s3-l2-relay",
+    "s3-l3-flows"
+  ],
+  "limited_existing_discrepancies_and_custody": {
+    "input_sha256": "54d71c8044f80b2eb9783ee751c2e960d19300ec5e52af6f43a12610481113c6",
+    "prior_O6_uses_core_tools": false,
+    "alternate_exact_pass_core_tools": "S1-O9",
+    "retained_S2_case_digest_typo": "S2-I1D"
+  },
+  "s3_original_three_followup_pass": [
+    "S3-C2-6c7c9c0c55fd",
+    "S3-C3-109c7260d7fa",
+    "S3-C4-d0017049c86b"
+  ],
+  "new_consumer_execution_in_current_turn": 0,
+  "historical_replays": 0,
+  "preserve_other_prior_scope": true
+}

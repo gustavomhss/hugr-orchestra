@@ -1,0 +1,44 @@
+{
+  "role": "J1",
+  "candidate_sha256": "58f22f33d51223cff17d9b61f05aa6c8af81ad5f535e6574edc3656e7aea5404",
+  "packet_sha256": "3029cc3c30a19f1fb1083f6b47b696a42db68d498792d8021d7351f57db98b1c",
+  "prior_judgment_sha256": "c13d211ff852cf90bf7b1a4e74f372842915d26a345989c0296a06aa73f88390",
+  "exact_binding_approvals": [
+    {
+      "id": "S2-base",
+      "candidate_id": "6ee403a4074f5b8baf6518216d427592478def27d5ea416e314321d86715ae55",
+      "contract": "9f3829c9ebdd70aa303b9eb1f167bda77adf2f3b1988e98a973205d712ddfce2",
+      "entry_count": 13,
+      "entry_vector_sha256": "8156371b394e22b048ebc7b210541c79294513f24a201e4eb29e50f5ef1f41ab",
+      "criteria_count": 11,
+      "criteria_sha256": "252e7bd8e7e8059f6471f5c2d478ed19532003e092bef5b911306aa763649c73",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S4-base",
+      "candidate_id": "610ba14cf6ec2ddfbc7fe7a74475272d4883a742726ee98c55ff4db0bbfd6661",
+      "contract": "e4a13883dcfc3ca2e8eacef3d36ca69ac2c46e010ce886a4bf3df19ed54a07d2",
+      "entry_count": 15,
+      "entry_vector_sha256": "5a67c590dcd3ad29592c6ac73f1f5fb551cdbaa2248f669caa92c79b2b894c44",
+      "criteria_count": 11,
+      "criteria_sha256": "505586c7b296b3a94960b35ec7acd7a4cf894143a831f2de15ac4f1afe7fc211",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S5-base",
+      "candidate_id": "ecc85522ee4296fcd29106466e24891d78aa46a6a90c9e03b6ad33b59c8c2578",
+      "contract": "ef277f21bb3d897774223cf2735ed6d90b3eb1b10ca3019aa7fb2e2a330284c9",
+      "entry_count": 82,
+      "entry_vector_sha256": "bf07933bb51eec1f1dcf63ccfddb3aa1b55e05c9ae7beeed9153094c1b86d947",
+      "criteria_count": 141,
+      "criteria_sha256": "deff550239a2eb552d4f14fed08fdb7c1986176cd5fa1ed8cdb484def89f993c",
+      "verdict": "PASS"
+    }
+  ],
+  "verdict": "PASS",
+  "mandatory_findings": [
+    "Each PASS explicitly accepts all inherited runtime binding criteria for the exact stated vector and authorizes only isolated native admission of that exact candidate.",
+    "The supplied evidence identifies distinct per-scope recipe paths, unchanged observed recipe versions and selected result identities, retained contracts and criteria, and certified unchanged bindings for the other artifacts. No inconsistency beyond the declared path, checkout identity and resulting selected input identities is identified.",
+    "This is a documentary scoped decision; hashes were not independently recomputed. New active projections have not been run. Owner acceptance and global merge remain pending."
+  ]
+}

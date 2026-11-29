@@ -1,0 +1,28 @@
+{
+  "role": "J2",
+  "candidate_sha256": "5aec8b24a3220ef99e81f1371c90b84db57deb4381eaf7151879ec44766776f1",
+  "packet_sha256": "31f642ccd88d0b444e0d4b0190af3e3df113be2ba688bb2b03d47ad7014811a2",
+  "prior_judgment_sha256": "bc4a9b8f619d192a07b6182ee678a5797680d0cca05092231b4c4063cfc11143",
+  "cases": [
+    {
+      "id": "S3-C2-6c7c9c0c55fd",
+      "verdict": "PASS",
+      "reason": "The supplied original and addendum correspond to the component paths, stated digests, host messages and timestamps in the effective record. Both paired original review entries identify that effective digest and report PASS with no findings. The addendum supplies the per-tool-use-id check detail; no identity or paired-judgment mismatch is apparent."
+    },
+    {
+      "id": "S3-C3-109c7260d7fa",
+      "verdict": "PASS",
+      "reason": "The supplied original and addendum correspond to the component paths, stated digests, host messages and timestamps in the effective record. Both paired original review entries identify that effective digest and report PASS with no findings. The addendum distinguishes the seat runtime payload from repo-only maintenance skills; no identity or paired-judgment mismatch is apparent."
+    },
+    {
+      "id": "S3-C4-d0017049c86b",
+      "verdict": "PASS",
+      "reason": "The supplied original and addendum correspond to the component paths, stated digests, host messages and timestamps in the effective record. Both paired original review entries identify that effective digest and report PASS with no findings. The addendum distinguishes relay verify exit 2 from the Python ledger verifier's exit 2; no identity or paired-judgment mismatch is apparent."
+    }
+  ],
+  "verdict": "PASS",
+  "mandatory_findings": [
+    "The three S3 answer-custody findings are closed within the requested scope. The component and effective digests are stated bindings in the supplied evidence; they were not independently recomputed here.",
+    "This scoped decision does not assert global or owner approval and leaves all other prior dispositions unchanged."
+  ]
+}
