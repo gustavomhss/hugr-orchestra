@@ -110,7 +110,9 @@ export async function launch(args: readonly string[]) {
     const frame = yield* Effect.tryPromise((signal) => readCredential(process.stdin, signal, ActivityPrivateChannel.frameBytes))
     const secret = ActivityPrivateChannel.keyFromFrame(frame)
     if (!secret) return yield* Effect.fail(new Error("Invalid activity custody credential"))
-    const artifactHandler = artifact ? ArtifactCustodyChannel.handler(secret, artifact) : undefined
+    const artifactKey = ArtifactCustodyChannel.deriveKey(secret)
+    const artifactHandler = artifact ? ArtifactCustodyChannel.handler(artifactKey, artifact) : undefined
+    artifactKey.fill(0)
     secret.fill(0)
     const input = Readable.from([Buffer.from(frame)])
     frame.fill(0)

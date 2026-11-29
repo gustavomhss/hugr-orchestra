@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test"
+import { ActivityPrivateChannel } from "@orchestra/schema/activity-private-channel"
 import { ArtifactBlobs } from "../src/capability/artifact/blob"
 import { ArtifactCustodyChannel } from "../src/capability/artifact/custody-channel"
 import { ArtifactProtectedWorktree } from "../src/capability/artifact/protected-worktree"
@@ -35,4 +36,16 @@ test("authenticated custody client publishes and reads through protected provide
   await expect(client.read({ registrationID: "foreign", hash, bytes: data.length })).rejects.toThrow()
   expect(calls).toBe(2)
   server.stop(true)
+})
+
+test("derived artifact capability cannot sign Activity requests", async () => {
+  const root = crypto.getRandomValues(new Uint8Array(32))
+  const artifact = ArtifactCustodyChannel.deriveKey(root)
+  expect(artifact).not.toEqual(root)
+  expect(artifact).toEqual(ArtifactCustodyChannel.deriveKey(root))
+  const owner = await ActivityPrivateChannel.signer(root)
+  const derived = await ActivityPrivateChannel.signer(artifact)
+  const nonce = ActivityPrivateChannel.nonce()
+  const signature = await derived.signArm("arm-request", ActivityPrivateChannel.confirmPath, nonce, "{}")
+  expect(await owner.verifyArm("arm-request", ActivityPrivateChannel.confirmPath, nonce, signature, "{}")).toBe(false)
 })

@@ -41,6 +41,8 @@ import { BodyLimit } from "./body-limit"
 import { corsLayer } from "./cors"
 import { hostPolicyLayer } from "./host-policy"
 import { handlers } from "./handlers"
+import { ArtifactWorktreeProvider } from "./handlers/capability-artifacts"
+import type { CapabilityArtifacts } from "@orchestra/core/capability/artifact/index"
 import { authorizationLayer } from "./middleware/authorization"
 import { schemaErrorLayer } from "./middleware/schema-error"
 import { layer } from "./middleware/node-request-cancellation"
@@ -88,6 +90,7 @@ const applicationServices = LayerNode.group([
 ])
 
 export interface Options {
+  readonly artifact?: CapabilityArtifacts.WorktreeProvider
   readonly httpExtensions?: readonly HttpExtension[]
   readonly password?: string
   /** Product contributions the application composes (apps/cli `CliHost.contributions`); sdk-next passes none. */
@@ -134,6 +137,7 @@ function makeRoutes<AuthError, AuthServices>(
 
   const api = HttpApiBuilder.layer(Api, { openapiPath: "/openapi.json" }).pipe(
     Layer.provide(handlers),
+    Layer.provide(Layer.succeed(ArtifactWorktreeProvider, options.artifact)),
     Layer.provide(merged.references),
     Layer.provide(sessionLocationLayer),
     Layer.provide(inboxLocationLayer),

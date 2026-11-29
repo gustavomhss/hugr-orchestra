@@ -13,6 +13,7 @@ import { ActivityRestore } from "@orchestra/schema/activity-restore"
 import type { ActivityApplyClient, ActivityArmClient, ActivityEmptyClient, ActivityFreezeClient, ActivityRestoreClient, ActivityStopClient } from "./activity-arm-ipc"
 import type { ActivityStopQueryConfirmationSession } from "./activity-stop-query-confirmation"
 import type { Readable } from "node:stream"
+import { ArtifactBootstrap } from "@orchestra/core/capability/artifact/bootstrap"
 import { ActivityPrivateChannel } from "@orchestra/schema/activity-private-channel"
 import { clearActivityCustodyEnvironment, type ActivityCustody } from "./activity-custody"
 import { DesktopOmni } from "./omni-process"
@@ -103,7 +104,8 @@ export async function startOwnedServe(options: {
       state.activity = ActivityPrivateChannel.signer(secret).catch(() => undefined).finally(() => {
         secret.fill(0)
       })
-      child.stdin.end(frame, () => { frame.fill(0) })
+      const bootstrap = options.custody ? ArtifactBootstrap.encode(frame, options.custody.artifactKey, options.custody.socketPath) : frame
+      child.stdin.end(bootstrap, () => { bootstrap.fill(0); frame.fill(0) })
     }
     // Created at launch so a stop that lands between "exit" and "close" still waits for the drain.
     state.closed = new Promise<void>((resolve) => child.once("close", () => resolve()))

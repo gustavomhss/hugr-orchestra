@@ -12,13 +12,18 @@ import { ServerContentTicket } from "../capability-content-ticket"
 import { RequestAuthority, capabilityError } from "../middleware/capability-authorization"
 import { ServerOperator } from "../operator"
 
+export const ArtifactWorktreeProvider = Context.Reference<CapabilityArtifacts.WorktreeProvider | undefined>(
+  "@orchestra/ServerArtifactWorktreeProvider", { defaultValue: () => undefined },
+)
+
 export const CapabilityArtifactsHandler = HttpApiBuilder.group(Api, "server.capability.artifacts", (handlers) =>
   Effect.gen(function* () {
     const operators = yield* ServerOperator.Service
     const database = yield* Database.Service
     const tickets = yield* ServerContentTicket.Service
+    const worktree = yield* ArtifactWorktreeProvider
     // Built once per handler layer, never per request.
-    const management = yield* CapabilityArtifactManagement.make({ operators }).pipe(
+    const management = yield* CapabilityArtifactManagement.make({ operators, artifacts: { worktree } }).pipe(
       Effect.provideService(Database.Service, database),
     )
     return handlers
@@ -55,7 +60,8 @@ export const CapabilityContentHandler = HttpApiBuilder.group(Api, "server.capabi
     const operators = yield* ServerOperator.Service
     const database = yield* Database.Service
     const tickets = yield* ServerContentTicket.Service
-    const management = yield* CapabilityArtifactManagement.make({ operators }).pipe(
+    const worktree = yield* ArtifactWorktreeProvider
+    const management = yield* CapabilityArtifactManagement.make({ operators, artifacts: { worktree } }).pipe(
       Effect.provideService(Database.Service, database),
     )
     return handlers.handleRaw("capability.content.read", ({ params, headers }) => {

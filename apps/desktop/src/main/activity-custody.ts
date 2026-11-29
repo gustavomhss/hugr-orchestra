@@ -1,6 +1,7 @@
 import { closeSync, fstatSync, readSync } from "node:fs"
 import { isAbsolute } from "node:path"
 import { Omni } from "@orchestra/core/omni"
+import { ArtifactCustodyChannel } from "@orchestra/core/capability/artifact/custody-channel"
 import { ActivityPrivateChannel } from "@orchestra/schema/activity-private-channel"
 
 const SOCKET = "ORCHESTRA_ACTIVITY_CUSTODY_SOCKET"
@@ -9,6 +10,7 @@ const FD = "ORCHESTRA_ACTIVITY_CUSTODY_FD"
 export type ActivityCustody = {
   socketPath: string
   signer: Awaited<ReturnType<typeof ActivityPrivateChannel.signer>>
+  artifactKey: Uint8Array
 }
 
 export function activityCustodyConfigured() {
@@ -37,8 +39,9 @@ export async function loadActivityCustody(enabled = true): Promise<ActivityCusto
   const secret = await readCredential(fd, enabled && activityCustodyWayland() &&
     !!socketPath && isAbsolute(socketPath) && !socketPath.includes("\0"))
   if (!socketPath || !secret) return undefined
+  const artifactKey = ArtifactCustodyChannel.deriveKey(secret)
   return ActivityPrivateChannel.signer(secret)
-    .then((signer) => ({ socketPath, signer }), () => undefined)
+    .then((signer) => ({ socketPath, signer, artifactKey }), () => { artifactKey.fill(0); return undefined })
     .finally(() => secret.fill(0))
 }
 

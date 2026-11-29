@@ -12,6 +12,12 @@ const mac = (key: Uint8Array, values: readonly (string | number)[]) =>
   createHmac("sha256", key).update(JSON.stringify(["orchestra-artifact-custody-v1", ...values])).digest("hex")
 const equal = (a: string, b: string) => hex.test(a) && hex.test(b) && timingSafeEqual(Buffer.from(a, "hex"), Buffer.from(b, "hex"))
 
+/** Derive a capability that can sign artifact requests but cannot sign Activity operations. */
+export function deriveKey(secret: Uint8Array) {
+  if (secret.byteLength !== 32) throw new Error("Invalid custody key")
+  return new Uint8Array(createHmac("sha256", secret).update("orchestra-artifact-custody-key-v1").digest())
+}
+
 /** The secret is supplied only by the trusted process supervising the custody service. */
 export function handler(secret: Uint8Array, provider: CapabilityArtifacts.WorktreeProvider) {
   if (secret.byteLength !== 32) throw new Error("Invalid artifact custody key")

@@ -10,6 +10,11 @@ import { SessionV2 } from "@orchestra/core/session"
 import { Context, Effect, Layer, Option, Scope } from "effect"
 import { HttpRouter, HttpServer } from "effect/unstable/http"
 import { createServer } from "node:http"
+import { Readable } from "node:stream"
+import { ArtifactBootstrap } from "@orchestra/core/capability/artifact/bootstrap"
+import { CapabilityTools } from "@orchestra/core/capability/tools"
+import type { CapabilityArtifacts } from "@orchestra/core/capability/artifact/index"
+import { artifactCustodyClient } from "./artifact-custody-client"
 import { writeSync } from "node:fs"
 import path from "node:path"
 import { WebUi } from "@orchestra/server/web-ui"
@@ -89,6 +94,7 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
   delete process.env.ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES
   delete process.env.ORCHESTRA_SERVER_PASSWORD
   delete process.env.ORCHESTRA_SERVER_USERNAME
+  const artifact = { provider: undefined as CapabilityArtifacts.WorktreeProvider | undefined }
   const privateExtension = input.activityApprovalStdin ? yield* Effect.gen(function* () {
     if (input.hostname !== "127.0.0.1" || Option.isNone(input.port) || !Number.isInteger(input.port.value) ||
       input.port.value < 1 || input.port.value > 65_535 || input.register ||
@@ -125,11 +131,34 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
       const { ActivityFreezeService } = yield* Effect.promise(() => import("@orchestra/core/activity-freeze-service"))
       return ActivityFreezeService.make(database)
     }) : undefined
+    const protectedMemory = process.platform === "linux" ? yield* Effect.promise(async () => {
+      const { Omni } = await import("@orchestra/core/omni")
+      return Omni.protectProcessMemory().catch(() => false)
+    }) : false
+    const raw = yield* Effect.tryPromise({ try: () => readPrivateBootstrap(process.stdin),
+      catch: () => new Error("Activity private channel startup failed") })
+    const bootstrap = yield* Effect.try({ try: () => ArtifactBootstrap.decode(raw), catch: () => {
+      raw.fill(0)
+      return new Error("Invalid artifact bootstrap")
+    } })
+    if (bootstrap && !protectedMemory) {
+      raw.fill(0)
+      bootstrap.key.fill(0)
+      bootstrap.activity.fill(0)
+      return yield* Effect.fail(new Error("Artifact custody requires protected process memory"))
+    }
+    if (bootstrap) {
+      artifact.provider = artifactCustodyClient(bootstrap.key, bootstrap.socket)
+      bootstrap.key.fill(0)
+    }
+    const frame = bootstrap?.activity ?? Uint8Array.from(raw)
+    raw.fill(0)
     const extension = yield* Effect.tryPromise({
-      try: (signal) => ActivityPrivateChannelServer.acquire(process.stdin, signal, arm, stop, custody, freeze, apply,
+      try: (signal) => ActivityPrivateChannelServer.acquire(Readable.from([Buffer.from(frame)]), signal, arm, stop, custody, freeze, apply,
         undefined, undefined, input.privateActivityStopQuery),
       catch: () => new Error("Activity private channel startup failed"),
     })
+    frame.fill(0)
     if (process.platform === "linux" && isolation !== undefined) {
       const { OmniSpawner } = yield* Effect.promise(() => import("@orchestra/core/omni-spawner"))
       const unbind = yield* Effect.try({
@@ -157,8 +186,8 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
       )
       const allowedHosts = listenerHosts(input.hostname, input.allowedHosts)
       const bindHost = httpExtensions && input.hostname === "localhost" ? "127.0.0.1" : input.hostname
-      const listening = yield* listen(bindHost, input.port, password, hosts(), root, allowedHosts, input.cors,
-        privateExtension ? [...(httpExtensions ?? []), privateExtension] : httpExtensions, httpExtensions !== undefined)
+      const listening = yield* listen(bindHost, input.port, password, hosts(artifact.provider), root, allowedHosts, input.cors,
+        privateExtension ? [...(httpExtensions ?? []), privateExtension] : httpExtensions, httpExtensions !== undefined, artifact.provider)
       const address = listening.address
       // Closing the server waits for every open connection, and the event stream never ends on its own. Scope
       // finalizers run in reverse, so this drops the connections before the server closes.
@@ -215,10 +244,11 @@ function listen(
   cors?: ReadonlyArray<string>,
   httpExtensions?: readonly HttpExtension[],
   installation = false,
+  artifact?: CapabilityArtifacts.WorktreeProvider,
 ) {
-  if (Option.isSome(port)) return bind(hostname, port.value, password, host, root, allowedHosts, cors, httpExtensions, installation)
+  if (Option.isSome(port)) return bind(hostname, port.value, password, host, root, allowedHosts, cors, httpExtensions, installation, artifact)
   const next = (port: number): ReturnType<typeof bind> =>
-    bind(hostname, port, password, host, root, allowedHosts, cors, httpExtensions, installation).pipe(
+    bind(hostname, port, password, host, root, allowedHosts, cors, httpExtensions, installation, artifact).pipe(
       Effect.catch((error) => (port === 65_535 || !addressInUse(error) ? Effect.fail(error) : next(port + 1))),
     )
   return next(4096)
@@ -234,11 +264,12 @@ function bind(
   cors?: ReadonlyArray<string>,
   httpExtensions?: readonly HttpExtension[],
   installation = false,
+  artifact?: CapabilityArtifacts.WorktreeProvider,
 ) {
   return Effect.gen(function* () {
     const server = yield* serveTransport(installation)
     return yield* Layer.build(
-      HttpRouter.serve(createRoutes({ password, host, webRoot: root, cors, allowedHosts, httpExtensions }), {
+      HttpRouter.serve(createRoutes({ password, host, webRoot: root, cors, allowedHosts, httpExtensions, artifact }), {
         disableListenLog: true,
         disableLogger: true,
       }).pipe(
@@ -273,6 +304,23 @@ export function serveTransport(installation: boolean) {
 }
 
 // The Dock tools exist only when the desktop that owns this child handed it a Dock channel.
-function hosts() {
-  return ProductHost.contributions(AppDockSocket.fromEnv())
+function hosts(artifact?: CapabilityArtifacts.WorktreeProvider) {
+  return [...ProductHost.contributions(AppDockSocket.fromEnv()), ...(artifact ? [{ id: "artifact-custody",
+    replacements: [[CapabilityTools.node, CapabilityTools.makeNode({ worktree: artifact })] as const] }] : [])]
+}
+
+async function readPrivateBootstrap(input: Readable) {
+  const chunks: Buffer[] = []
+  let bytes = 0
+  const timeout = setTimeout(() => input.destroy(new Error("Private bootstrap timed out")), 5_000)
+  try {
+    for await (const chunk of input) {
+      if (!Buffer.isBuffer(chunk) || (bytes += chunk.length) > 1024) throw new Error("Invalid private bootstrap")
+      chunks.push(chunk)
+    }
+    return new Uint8Array(Buffer.concat(chunks))
+  } finally {
+    clearTimeout(timeout)
+    chunks.forEach((chunk) => chunk.fill(0))
+  }
 }
