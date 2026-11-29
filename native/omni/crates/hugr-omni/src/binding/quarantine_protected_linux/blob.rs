@@ -331,7 +331,6 @@ fn read_at(parent: &OwnedFd, dev: (u64, u64), digest: &str, bytes: usize) -> io:
     Ok(data)
 }
 
-
 fn optional_moved_directory(worktree: &OwnedFd, dev: (u64, u64)) -> io::Result<Option<OwnedFd>> {
     match super::child(worktree, ".orchestra-artifacts-moved", dev) {
         Ok(directory) => Ok(Some(directory)),
