@@ -1,0 +1,20 @@
+{
+  "verdict": "PASS",
+  "packet_sha256": "7bcb6f2b500a31ef7cb625796fa9b8b4e0fb2b7c26263a63edfa54a269081f10",
+  "members": [
+    {
+      "key": "s1.l2.runtime-ownership",
+      "body_sha256": "aafac31bec0f6830bed0bf0dc5496dacd9284422c2cedad3872beddd9a17a9be",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The exact body identifies the assigned key and L2 scope and provides maintenance decisions across runtime, economy and boundaries without claiming operational execution or acceptance.",
+        "All four declared direct dependencies match the supplied exact predecessor digests and have two-judge acceptance evidence. Navigation references are not treated as additional build ownership.",
+        "The runtime synthesis preserves the asynchronous PTY eviction policy, conditional replay behavior, exact-environment qualification, collector eligibility and unresolved WebSocket limit; it also retains the terminal skill's two-surface and generation obligations as NOT_RUN.",
+        "The economy and boundary claims preserve distinctions between reservation, terminal evidence and settlement; staged Atlas candidates and promotion; Relay verdict and durable record; and MoveSession effects and caller quiescence.",
+        "The revised synthesis retains the recovered original's substantive operating guidance while removing stale inventory counts and predecessor binding claims and correcting the documented PTY and Atlas-route qualifications. Source knowledge remains separate from execution and later Atlas gates."
+      ]
+    }
+  ],
+  "mandatory_findings": []
+}

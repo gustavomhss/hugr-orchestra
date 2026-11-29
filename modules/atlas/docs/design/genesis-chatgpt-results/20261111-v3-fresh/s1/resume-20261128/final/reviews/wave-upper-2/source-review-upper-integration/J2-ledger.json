@@ -1,0 +1,69 @@
+{
+  "role": "J2",
+  "stage": "eval",
+  "snapshot": "9668cda70ff17c07bdfc65d0dce485da9465a43ded97c1862b6be8f077715a40",
+  "prompt_sha256": "14c6c328e845da8d59adaaa00243ab8b793b9a9e3dbbdbb7bfd67258c1e59473",
+  "packet_sha256": "9668cda70ff17c07bdfc65d0dce485da9465a43ded97c1862b6be8f077715a40",
+  "reserved_oracle_sha256": "def870637df6df26d7bb648d6b673a51221b9908eb97318909cfbf2c923902aa",
+  "role_isolation": "independent stateless Responses API request, store=false",
+  "envelope": {
+    "envelopeId": "genesis-s1-s1-upper-exact-level-2",
+    "authorityId": "owner-s1-final-qualification-subscription-oauth",
+    "scope": "New bounded S1 units and independent evaluations only",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "route": "http",
+    "stages": [
+      "prod",
+      "eval"
+    ],
+    "limits": {
+      "attempts": 4,
+      "inFlight": 2
+    },
+    "retryPolicy": {
+      "maxRetries": 0,
+      "statuses": []
+    }
+  },
+  "attempt": {
+    "envelopeId": "genesis-s1-s1-upper-exact-level-2",
+    "logicalRequestId": "S1-source-review-upper-integration-J2",
+    "ordinal": 1
+  },
+  "passed": true,
+  "wire": {
+    "sent": 1,
+    "bodyDigest": "7494a3650c564c0f4765943f4426965a850c48bb1a88cbffcd732f694e9070bd",
+    "preForward": {
+      "state": "reserved",
+      "body_digest": "7494a3650c564c0f4765943f4426965a850c48bb1a88cbffcd732f694e9070bd",
+      "forward_intent": 1,
+      "forward_observed": 0
+    },
+    "status": 200,
+    "terminal": "response.completed",
+    "responseId": "resp_06875d3f3fa8051c016b0bc253239c87d2aee78e7875260295",
+    "providerModel": "gpt-6.1-terra"
+  },
+  "outcomes": [
+    "economy-grant"
+  ],
+  "ledger": {
+    "state": "settled",
+    "route": "http",
+    "protocol": "responses",
+    "body_digest": "7494a3650c564c0f4765943f4426965a850c48bb1a88cbffcd732f694e9070bd",
+    "evidence_digest": "ef178175b48e94156326cfecdd8ba528e3f4f60a2c60b00ed7b26ba725d1018f",
+    "terminal": true,
+    "forward_observed": true,
+    "usage": {
+      "inputTokens": 5482,
+      "outputTokens": 341,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 0
+    }
+  },
+  "output_sha256": "c305b921026a7d5340840bc93398c72cbaa6108667476304908da03d3dfb9d90",
+  "output": "{\n  \"verdict\": \"PASS\",\n  \"packet_sha256\": \"9668cda70ff17c07bdfc65d0dce485da9465a43ded97c1862b6be8f077715a40\",\n  \"members\": [\n    {\n      \"key\": \"s1.subslice02.integration.l3\",\n      \"body_sha256\": \"5b6007dfcc857a0c8e049fa5ee1976e94e609022ae85a04f60eaaa2813749a4b\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The exact L3 body addresses the frozen cross-component flow and Libraries’ N01 host/plugin/capability responsibility boundary. Its change-propagation steps give concrete diagnostic decisions and identify evidence to inspect.\",\n        \"Both declared direct predecessors match the supplied body digests and have exact J1 and J2 PASS decisions. The promoted distinctions are supported by their bodies; navigation links do not require inferred ownership.\",\n        \"The handoff distinguishes host composition and authority from library interfaces, catalog discovery from leaf authorization, and local ToolRuntime calls from Core loop ownership. It retains uncertainty about concrete host composition, unread leaves and remote effects.\",\n        \"The frozen need has no existing body to recover. The body introduces no stale package counts, predecessor bindings or implied acceptances.\",\n        \"The body presents documentary guidance rather than tested execution or later Atlas-gate acceptance; it calls for independent evidence of installation and host topology.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": []\n}"
+}

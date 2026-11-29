@@ -1,0 +1,29 @@
+{
+  "verdict": "PASS",
+  "packet_sha256": "a7e945774e4af3deffe5e7a52f5ad6aae35f2e1f913952d413d343851c343725",
+  "members": [
+    {
+      "key": "s1.core.capability",
+      "body_sha256": "5ee66e805a1a8f51007f2c4462adb1f013115e5becdf1c654bda80b89172f4fd",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The current body resolves the previous blocker: it distinguishes post-dispatch outcome_unknown from interruption, which retains its Effect cause and still requires reconciliation, consistent with the native MCP README lines 100–106.",
+        "The supplied invocation and policy excerpts support the issued-frame, persistence, deny-floor and commitMany descriptions. The body confines those guarantees to the native capability boundary.",
+        "The registration, scheduler-port, transport-contract and artifact/process-guide excerpts support the scoped descriptions and their stated verification limits. The body does not claim operation execution or runtime success."
+      ]
+    },
+    {
+      "key": "s1.core.extensions",
+      "body_sha256": "72b8de263f7d980dbbcfc6e586110a19b1a35d6d0d9bc43a73050056ad2c25eb",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The current body resolves the plugin-ordering blocker: plugin.ts lines 86–88, 125–133 and 187–200 distinguish standalone flushing before Added from boot's deferred shared flush.",
+        "The newly supplied integration.ts lines 536–558 establish that cancellation removes a pending attempt and closes its scope; lines 367–387 support expiry cleanup.",
+        "The supplied State, integration, MCP, skill, agent and plugin README excerpts support the scoped source descriptions and limits. The body distinguishes these observations from live connection, installation and test execution."
+      ]
+    }
+  ],
+  "mandatory_findings": []
+}

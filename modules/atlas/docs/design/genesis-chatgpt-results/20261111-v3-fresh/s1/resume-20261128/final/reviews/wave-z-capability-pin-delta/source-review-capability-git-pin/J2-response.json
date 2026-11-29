@@ -1,0 +1,19 @@
+{
+  "verdict": "PASS",
+  "packet_sha256": "4eef7a7941debfab4ebfc62da7d07aaf640ca7e1b64a51b0ca19b9b82550b6d9",
+  "members": [
+    {
+      "key": "s1.subslice02.capability-completion",
+      "body_sha256": "c97fa6532f7a380090725c57bd1791978258612a80b621889ffe86abdef4df18",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The C01–C28 indexed paths and line ranges have corresponding numbered literal excerpts and scoped manifest rows. Their revision, path, SHA-256 and Git blob identifiers match the supplied source-pin roster; the frozen criteria state that the printed tree rows were independently checked against the raw Git objects and blob envelopes.",
+        "The scoped family rows distinguish newly read ranges, historical rereads, captured-but-unread sources, deferred unread leaves and tests not run. The body expressly disclaims reading all 170 paths and preserves source-specific follow-up obligations.",
+        "The policy excerpt supports the 16-permit commitMany limit and revalidation of persisted binding and current denies. Service execution and MCP excerpts support the distinction between local authorization, remote submission, conservative unknown outcomes and later projection.",
+        "The body limits its claims to static documentary observations, preserves unread implementation boundaries, and does not claim runtime execution, provider availability or whole-population semantic acceptance."
+      ]
+    }
+  ],
+  "mandatory_findings": []
+}

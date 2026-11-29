@@ -1,0 +1,20 @@
+{
+  "verdict": "PASS",
+  "packet_sha256": "9668cda70ff17c07bdfc65d0dce485da9465a43ded97c1862b6be8f077715a40",
+  "members": [
+    {
+      "key": "s1.subslice02.integration.l3",
+      "body_sha256": "5b6007dfcc857a0c8e049fa5ee1976e94e609022ae85a04f60eaaa2813749a4b",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The exact L3 body addresses the frozen flow need: it delineates host, plugin, tool and capability responsibilities and gives concrete impact checks for changes.",
+        "Both declared direct predecessors match the supplied body digests and have exact J1 and J2 PASS decisions. Navigation entries do not imply additional build ownership.",
+        "The accepted predecessor bodies support the distinctions between catalog discovery and leaf authority, registry identity and settlement, host-owned authorization, and CodeMode’s runtime and validation boundaries.",
+        "The body directs the maintainer to retain remote outcome evidence and treats an unobserved effect as unknown. It explicitly requires independent evidence for actual installation, unread leaves and host topology.",
+        "The frozen need has no existing body to recover. The body introduces no stale package counts or implied acceptance and makes no product execution or later Atlas-gate claim."
+      ]
+    }
+  ],
+  "mandatory_findings": []
+}

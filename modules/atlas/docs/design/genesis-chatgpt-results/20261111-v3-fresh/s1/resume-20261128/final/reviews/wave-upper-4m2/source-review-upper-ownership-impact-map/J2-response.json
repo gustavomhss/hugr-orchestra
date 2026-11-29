@@ -1,0 +1,21 @@
+{
+  "verdict": "PASS",
+  "packet_sha256": "c62872950fbe91c10884e7633c795fb382dfd316e56beae6d5af4c4e3aeb02fc",
+  "members": [
+    {
+      "key": "s1.l3.ownership-impact-map",
+      "body_sha256": "7c5d80d7fefbd788c2573f7c2d57c0f645a67814999086a53aad81bd428bf2fe",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The exact body identifies the assigned key and baseline and fulfills the L3 ownership need with a change-to-owner matrix, cross-boundary maintenance guidance, and a procedure for distinguishing build dependencies from navigation.",
+        "The 13 declared direct dependencies match the supplied predecessor keys and body digests and have supplied dual-acceptance evidence. The accepted bodies support the promoted Session, authority, automation, research, runtime, API, library, configuration, stream, generation, and storage distinctions.",
+        "The revised map preserves the recovered original's substantive ownership and impact method while replacing its obsolete eight-input bindings and package counts. It retains the recovered original separately by path and digest and does not imply acceptance of the revised body or downstream gates.",
+        "The map gives concrete operating decisions while preserving material limits: admission is not remote completion, live SSE is not durable replay, catalog discovery is not authority, PTY exact mode does not preclude explicit shell integration, and recorder fixtures are not current execution evidence.",
+        "The impact procedure preserves the distinction between changed documentary inputs, semantic changes, stale availability observations, and unavailable evidence. It calls for HOLD where evidence is unavailable and permits propagation to stop only on validated equivalence under current dependencies.",
+        "The body identifies its authorship as documentary, states that product and test execution did not provide evidence for it, and leaves consumption, operational receipts, and Atlas gates to their own evidence."
+      ]
+    }
+  ],
+  "mandatory_findings": []
+}

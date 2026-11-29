@@ -1,0 +1,19 @@
+{
+  "verdict": "PASS",
+  "packet_sha256": "4eef7a7941debfab4ebfc62da7d07aaf640ca7e1b64a51b0ca19b9b82550b6d9",
+  "members": [
+    {
+      "key": "s1.subslice02.capability-completion",
+      "body_sha256": "c97fa6532f7a380090725c57bd1791978258612a80b621889ffe86abdef4df18",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The indexed C01–C28 paths and ranges have corresponding numbered literal excerpts and scoped manifest rows at the stated revision. The supplied verified Git roster matches their path, Git blob and SHA-256 identifiers; the frozen criteria specify independent exact Git preimage checking.",
+        "The literals support the principal distinctions between issued frames, persisted invocation state, policy permits, durable admission, remote outcome and later materialization. In particular, C02 limits commitMany to 16 permits, and C10–C12 distinguish the approved host selection from transport dispatch and conservative timeout classification.",
+        "The scoped family rows distinguish deferred unread sources, captured-only sources, historical rereads and new targeted reads, with follow-up obligations. The body does not claim semantic acceptance of the entire population.",
+        "The body retains explicit limits on unread implementations, provider outcomes and runtime execution; this decision is confined to the exact documentary body and the supplied evidence."
+      ]
+    }
+  ],
+  "mandatory_findings": []
+}

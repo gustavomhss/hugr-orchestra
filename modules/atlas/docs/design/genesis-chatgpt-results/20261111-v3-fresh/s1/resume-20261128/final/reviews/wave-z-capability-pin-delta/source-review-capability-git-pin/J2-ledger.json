@@ -1,0 +1,69 @@
+{
+  "role": "J2",
+  "stage": "eval",
+  "snapshot": "4eef7a7941debfab4ebfc62da7d07aaf640ca7e1b64a51b0ca19b9b82550b6d9",
+  "prompt_sha256": "66dd1317e3f7c34e7a408338a26434586105c6cb584f4cec9d0a8d19af357ffa",
+  "packet_sha256": "4eef7a7941debfab4ebfc62da7d07aaf640ca7e1b64a51b0ca19b9b82550b6d9",
+  "reserved_oracle_sha256": "e4ac265ffd88790927c1c69d1858ec287d2115849978ac528399f022e2473d73",
+  "role_isolation": "independent stateless Responses API request, store=false",
+  "envelope": {
+    "envelopeId": "genesis-s1-s1-capability-provenance-final-delta",
+    "authorityId": "owner-s1-final-qualification-subscription-oauth",
+    "scope": "New bounded S1 units and independent evaluations only",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "route": "http",
+    "stages": [
+      "prod",
+      "eval"
+    ],
+    "limits": {
+      "attempts": 2,
+      "inFlight": 2
+    },
+    "retryPolicy": {
+      "maxRetries": 0,
+      "statuses": []
+    }
+  },
+  "attempt": {
+    "envelopeId": "genesis-s1-s1-capability-provenance-final-delta",
+    "logicalRequestId": "S1-source-review-capability-git-pin-J2",
+    "ordinal": 1
+  },
+  "passed": true,
+  "wire": {
+    "sent": 1,
+    "bodyDigest": "247ffcfb291622906043abae07d62b7ac320a3ea71443bac4f495cde62c25116",
+    "preForward": {
+      "state": "reserved",
+      "body_digest": "247ffcfb291622906043abae07d62b7ac320a3ea71443bac4f495cde62c25116",
+      "forward_intent": 1,
+      "forward_observed": 0
+    },
+    "status": 200,
+    "terminal": "response.completed",
+    "responseId": "resp_0bbdf613243a84f9016b0bc18db81c87d290b2c2e629e32705",
+    "providerModel": "gpt-6.1-terra"
+  },
+  "outcomes": [
+    "economy-grant"
+  ],
+  "ledger": {
+    "state": "settled",
+    "route": "http",
+    "protocol": "responses",
+    "body_digest": "247ffcfb291622906043abae07d62b7ac320a3ea71443bac4f495cde62c25116",
+    "evidence_digest": "7b020105d3c4228cea38b5c1bb741fa57264d62d07db4a80dfc27c0650846dbf",
+    "terminal": true,
+    "forward_observed": true,
+    "usage": {
+      "inputTokens": 112361,
+      "outputTokens": 347,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 0
+    }
+  },
+  "output_sha256": "b9e6e2e831949ec5d5cd5f631993eae2a2ffaa95e4b605a1507dc0af30cf9f68",
+  "output": "{\n  \"verdict\": \"PASS\",\n  \"packet_sha256\": \"4eef7a7941debfab4ebfc62da7d07aaf640ca7e1b64a51b0ca19b9b82550b6d9\",\n  \"members\": [\n    {\n      \"key\": \"s1.subslice02.capability-completion\",\n      \"body_sha256\": \"c97fa6532f7a380090725c57bd1791978258612a80b621889ffe86abdef4df18\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The C01–C28 indexed paths and line ranges have corresponding numbered literal excerpts and scoped manifest rows. Their revision, path, SHA-256 and Git blob identifiers match the supplied source-pin roster; the frozen criteria state that the printed tree rows were independently checked against the raw Git objects and blob envelopes.\",\n        \"The scoped family rows distinguish newly read ranges, historical rereads, captured-but-unread sources, deferred unread leaves and tests not run. The body expressly disclaims reading all 170 paths and preserves source-specific follow-up obligations.\",\n        \"The policy excerpt supports the 16-permit commitMany limit and revalidation of persisted binding and current denies. Service execution and MCP excerpts support the distinction between local authorization, remote submission, conservative unknown outcomes and later projection.\",\n        \"The body limits its claims to static documentary observations, preserves unread implementation boundaries, and does not claim runtime execution, provider availability or whole-population semantic acceptance.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": []\n}"
+}

@@ -1,0 +1,69 @@
+{
+  "role": "J1",
+  "stage": "eval",
+  "snapshot": "a7e945774e4af3deffe5e7a52f5ad6aae35f2e1f913952d413d343851c343725",
+  "prompt_sha256": "c62e09d1efe37eb6a8c22b31c2bf5de7eba979929e1dd7edb53ad66353cc7f0b",
+  "packet_sha256": "a7e945774e4af3deffe5e7a52f5ad6aae35f2e1f913952d413d343851c343725",
+  "reserved_oracle_sha256": "4553fce4e6310742d560e0c3f88ffe6ee00f06090bef27059d39cb991555417d",
+  "role_isolation": "independent stateless Responses API request, store=false",
+  "envelope": {
+    "envelopeId": "genesis-s1-s1-corrected-evidence-qualification-v3",
+    "authorityId": "owner-s1-final-qualification-subscription-oauth",
+    "scope": "New bounded S1 units and independent evaluations only",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "route": "http",
+    "stages": [
+      "prod",
+      "eval"
+    ],
+    "limits": {
+      "attempts": 16,
+      "inFlight": 2
+    },
+    "retryPolicy": {
+      "maxRetries": 0,
+      "statuses": []
+    }
+  },
+  "attempt": {
+    "envelopeId": "genesis-s1-s1-corrected-evidence-qualification-v3",
+    "logicalRequestId": "S1-source-review-core-delta-J1",
+    "ordinal": 1
+  },
+  "passed": true,
+  "wire": {
+    "sent": 1,
+    "bodyDigest": "96d2b5ba7fbbf4d7c24ca159d95272969ae569de038fa793b296b33bd2e7fe93",
+    "preForward": {
+      "state": "reserved",
+      "body_digest": "96d2b5ba7fbbf4d7c24ca159d95272969ae569de038fa793b296b33bd2e7fe93",
+      "forward_intent": 1,
+      "forward_observed": 0
+    },
+    "status": 200,
+    "terminal": "response.completed",
+    "responseId": "resp_0def5389c049036a016b0bc01a0b0887d2abf8fcf2ea573a59",
+    "providerModel": "gpt-6.1-terra"
+  },
+  "outcomes": [
+    "economy-grant"
+  ],
+  "ledger": {
+    "state": "settled",
+    "route": "http",
+    "protocol": "responses",
+    "body_digest": "96d2b5ba7fbbf4d7c24ca159d95272969ae569de038fa793b296b33bd2e7fe93",
+    "evidence_digest": "ee7f9c61799fb78acca4aa6f6a9744f94acf5463305f203666f949e6484e9ece",
+    "terminal": true,
+    "forward_observed": true,
+    "usage": {
+      "inputTokens": 26674,
+      "outputTokens": 465,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 0
+    }
+  },
+  "output_sha256": "3163ce5347723d78cb8c757f5ad9d4177cd388996c9369c7a5c5160e245a81cd",
+  "output": "{\n  \"verdict\": \"PASS\",\n  \"packet_sha256\": \"a7e945774e4af3deffe5e7a52f5ad6aae35f2e1f913952d413d343851c343725\",\n  \"members\": [\n    {\n      \"key\": \"s1.core.capability\",\n      \"body_sha256\": \"5ee66e805a1a8f51007f2c4462adb1f013115e5becdf1c654bda80b89172f4fd\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The current body resolves the previous blocker: it distinguishes post-dispatch outcome_unknown from interruption, which retains its Effect cause and still requires reconciliation, consistent with the native MCP README lines 100–106.\",\n        \"The supplied invocation and policy excerpts support the issued-frame, persistence, deny-floor and commitMany descriptions. The body confines those guarantees to the native capability boundary.\",\n        \"The registration, scheduler-port, transport-contract and artifact/process-guide excerpts support the scoped descriptions and their stated verification limits. The body does not claim operation execution or runtime success.\"\n      ]\n    },\n    {\n      \"key\": \"s1.core.extensions\",\n      \"body_sha256\": \"72b8de263f7d980dbbcfc6e586110a19b1a35d6d0d9bc43a73050056ad2c25eb\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The current body resolves the plugin-ordering blocker: plugin.ts lines 86–88, 125–133 and 187–200 distinguish standalone flushing before Added from boot's deferred shared flush.\",\n        \"The newly supplied integration.ts lines 536–558 establish that cancellation removes a pending attempt and closes its scope; lines 367–387 support expiry cleanup.\",\n        \"The supplied State, integration, MCP, skill, agent and plugin README excerpts support the scoped source descriptions and limits. The body distinguishes these observations from live connection, installation and test execution.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": []\n}"
+}

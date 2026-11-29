@@ -1,0 +1,52 @@
+{
+  "verdict": "FIX-FIRST",
+  "packet_sha256": "88483bd60356084304b8f9ae14fb7ad63f171dda3ff731ea2999d48982c79efa",
+  "members": [
+    {
+      "key": "s1.l3.ownership-impact-map",
+      "body_sha256": "f23c470e33a38a48db33c4054b7af509507af65e97fb4d228cbff2096ebac1ba",
+      "verdict": "FIX-FIRST",
+      "mandatory_findings": [
+        {
+          "claim": "The map is built over exactly eight accepted L2 inputs.",
+          "evidence": "The declared dependency list contains nine distinct bodies: [C] comprises two bodies, and [X] is s1.subslice05.integration.l3, an L3. The body repeats both “oito L2” and “exatamente esses oito.”",
+          "action": "Correct the input count and layers throughout, including the introductory and build-dependency statements, while retaining the exact declared predecessor identities."
+        },
+        {
+          "claim": "The recovered map's substantive technical synthesis and source attribution remain valid under the replacement predecessor bindings.",
+          "evidence": "The recovered original attributes its detailed claims to eight differently named, pinned bodies and their sections. The revised body substitutes new keys but retains citations such as [X, “Do programa”/“OpenAPI”/“SQLite”/“Recorder”] and [C, “Location”/“Uma operação”/“Reutilização”]. The supplied replacement X is a short integration L3 without those sections or the detailed OpenAPI, transaction and recorder claims; the two supplied C bodies are automation and research flows and do not supply all of the cited Location/configuration and reuse claims. For example, the map states that OpenAPI serializes/authenticates through host capability and that a generic SQL adapter offers savepoint and cleanup behavior, but the declared X body does not establish those details.",
+          "action": "Reconcile each retained technical claim and citation against the exact replacement bodies. Add the appropriately accepted direct predecessors and exact bindings where needed, or narrow/remove unsupported claims and preserve their limitations; do not treat transitive or navigation references as direct evidence."
+        },
+        {
+          "claim": "Research verifies identity and placement rather than source truth.",
+          "evidence": "The accepted research-flow distinguishes verified locator/address and identity from propositional truth. It separately describes placement and access checks; it does not generally establish that research verifies the truth or correctness of source placement.",
+          "action": "State the narrower supported locator/address and identity checks and retain the explicit limitation that they do not establish propositional truth."
+        }
+      ],
+      "evidence": [
+        "The frozen need requires reuse of the recovered ownership map, reconciliation across all five subslices, and separation of actual build dependencies from navigation.",
+        "The exact declared dependency digests match the supplied predecessor records, which carry dual acceptance evidence; that acceptance does not by itself support claims absent from the exact bodies.",
+        "The map supplies practical ownership and invalidation guidance and explicitly separates documentary knowledge from product execution and later gates, but its stale count/layer and replacement-source fidelity prevent acceptance."
+      ]
+    },
+    {
+      "key": "s1.subslice05.ownership.l4",
+      "body_sha256": "7f1b6d4ab4d3c7bc1c9c83cef75d1fdc2f433b50c1020ab6ef886a62ec4886e7",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The exact body addresses the frozen Libraries maintenance purpose through owner selection, diagnostic evidence, change impact, abstention, and the three assigned maintenance scenarios.",
+        "Both declared direct predecessors match supplied body digests and have exact dual acceptance evidence. The additional storage predecessor supports the specific executeStream and recorder-mode guidance; navigation does not imply additional build ownership.",
+        "The maintenance scenarios preserve the public contract's source-change, semantic-authority-change, and non-code/membership distinctions, including released Atlas and exact-artifact proof requirements and HOLD for unsupported branches.",
+        "The body distinguishes source, fixture, test read and execution receipt, retains metadata-only and unconfirmed-composition limits, and states that the maintenance recipes still require execution and receipts.",
+        "The frozen need identifies no recovered original for this member; no product execution or later Atlas gate success is asserted."
+      ]
+    }
+  ],
+  "mandatory_findings": [
+    {
+      "member": "s1.l3.ownership-impact-map",
+      "action": "Correct the stale predecessor count and layer claims and reconcile retained technical claims and citations with the exact accepted replacement predecessors before acceptance."
+    }
+  ]
+}

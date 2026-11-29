@@ -1,0 +1,20 @@
+{
+  "verdict": "PASS",
+  "packet_sha256": "aede72dd366602a64ed512a3632242e5e174caa4d16a1dccbedc0f4f0c416c2c",
+  "members": [
+    {
+      "key": "s1.l4.safe-change",
+      "body_sha256": "1dfc5d41cbc5fc54019337052efe7beeff8fe695b81e41f23760c40adb715e09",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The exact body identifies the assigned key, L4 procedure and pinned baseline. Its change tracks, verification plans, exit conditions and abstentions support the frozen Session maintenance purpose.",
+        "All ten declared direct predecessors match the supplied body digests and have documented dual acceptance. Navigation references are not treated as additional build ownership.",
+        "The accepted code-generation predecessor supports the stated command and authority for public Protocol or Server HttpApi changes. The persistence predecessor supports the qualified EventV2 replay ordering, including the divergent-old-sequence and non-strict-other-owner cases.",
+        "The procedure preserves the recovered original's substantive change, evidence and upkeep guidance while replacing obsolete predecessor references and avoiding stale package counts, bindings and implied acceptance.",
+        "The body distinguishes documentary source knowledge and prospective checks from execution, runtime evidence, publication and later Atlas gates. It retains uncertainty around remote effects, recovery, authorization and missing evidence."
+      ]
+    }
+  ],
+  "mandatory_findings": []
+}

@@ -1,0 +1,20 @@
+{
+  "verdict": "PASS",
+  "packet_sha256": "2559865972714082dcc4f929dadf99281e4b91a68ca7f509bb077fc68d866e52",
+  "members": [
+    {
+      "key": "s1.subslice01.session-state-completion",
+      "body_sha256": "63e94f9f51888a6da00033ebc5c02c76ba24da2a1671b50bc3b57174691920a6",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The current body corrects the previous exclusive truncation claim: the pinned compaction excerpt applies the helper to both completed tool-result content and shell output, while leaving arguments and errors outside that helper.",
+        "The supplied path-by-path disposition records provide source identities, read depths, ranges, purposes and limits for the assigned population. Test, harness and generated rows remain distinguished from executed tests or individual runtime verification. The shared frozen population is 2,236 paths with the specified path hash; this supplement claims only its 197-path portion.",
+        "New pinned migration and runner excerpts support the material backup, migration, governance-before-promotion, request-materialization, workflow-narrowing and drain claims. The original transported excerpts support the other scoped boundary distinctions, including destructive migrations, archive behavior, nested transaction handling and hosted-call confinement.",
+        "The Session admission and execution baselines are carried predecessor decisions, not reopened votes. The supplement's new integration claims are supported by the supplied runner and related source excerpts; it does not claim crash continuation, a durable execution lease or exactly-once external side effects.",
+        "The body treats tests as source rather than execution, records the move/epoch discrepancy, and preserves limits on external hosts, imported owners, restore, schema equivalence and downstream review. Architecture-wide dependency and client-generation coverage is outside this Session supplement's scope."
+      ]
+    }
+  ],
+  "mandatory_findings": []
+}

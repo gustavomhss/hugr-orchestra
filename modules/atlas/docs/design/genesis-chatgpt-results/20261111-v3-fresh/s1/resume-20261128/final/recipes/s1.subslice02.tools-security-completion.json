@@ -1,0 +1,17 @@
+{
+  "unit": "s1.subslice02.tools-security-completion",
+  "correction": "Exact documentary source findings addressed in the dual Terra review replies",
+  "source_revision": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+  "new_body_sha256": "ea7b09e4a88d3e0d1670b6fa2a2ec91bc14e5dd7da30a26735a2da9e4bc48089",
+  "original_body_sha256": "12c5f838030d624ba23071adefabbee9a317c6f6191a693a825a8d2c38f2ceb8",
+  "decision_refs": [
+    {
+      "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/reviews/wave-targeted-evidence/source-review-tool-provenance-scope/J1-response.json",
+      "sha256": "71ceb911ea47b7d1a115f98145abd93fc6f4337a059eb26fdcbdd71517f0ed80"
+    },
+    {
+      "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/reviews/wave-targeted-evidence/source-review-tool-provenance-scope/J2-response.json",
+      "sha256": "4a0419afa498e6e70b74baa1e96c066641cf64b3fa51b90397fcee60b10462e5"
+    }
+  ]
+}

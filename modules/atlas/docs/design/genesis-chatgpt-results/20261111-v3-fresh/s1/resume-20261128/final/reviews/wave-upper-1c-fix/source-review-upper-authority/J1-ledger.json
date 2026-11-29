@@ -1,0 +1,69 @@
+{
+  "role": "J1",
+  "stage": "eval",
+  "snapshot": "1133215b2a8c23f462ea91be84eb3dfa029092b2034812dbbf6dd9461dcdb142",
+  "prompt_sha256": "2a7d6cfd7d2e1f5a5c12f332cbde099df405d0fc3b4a0c350a6e6d44613009d5",
+  "packet_sha256": "1133215b2a8c23f462ea91be84eb3dfa029092b2034812dbbf6dd9461dcdb142",
+  "reserved_oracle_sha256": "def870637df6df26d7bb648d6b673a51221b9908eb97318909cfbf2c923902aa",
+  "role_isolation": "independent stateless Responses API request, store=false",
+  "envelope": {
+    "envelopeId": "genesis-s1-s1-upper-exact-level-1c-fix",
+    "authorityId": "owner-s1-final-qualification-subscription-oauth",
+    "scope": "New bounded S1 units and independent evaluations only",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "route": "http",
+    "stages": [
+      "prod",
+      "eval"
+    ],
+    "limits": {
+      "attempts": 2,
+      "inFlight": 2
+    },
+    "retryPolicy": {
+      "maxRetries": 0,
+      "statuses": []
+    }
+  },
+  "attempt": {
+    "envelopeId": "genesis-s1-s1-upper-exact-level-1c-fix",
+    "logicalRequestId": "S1-source-review-upper-authority-J1",
+    "ordinal": 1
+  },
+  "passed": true,
+  "wire": {
+    "sent": 1,
+    "bodyDigest": "5d5aabf5224e56ebfa61a14901357369e1e22b38050475423fa50f357a5ea394",
+    "preForward": {
+      "state": "reserved",
+      "body_digest": "5d5aabf5224e56ebfa61a14901357369e1e22b38050475423fa50f357a5ea394",
+      "forward_intent": 1,
+      "forward_observed": 0
+    },
+    "status": 200,
+    "terminal": "response.completed",
+    "responseId": "resp_0b51cfe7bdf010bd016b0bc1ffba4c87d28676ddc7fcad41e2",
+    "providerModel": "gpt-6.1-terra"
+  },
+  "outcomes": [
+    "economy-grant"
+  ],
+  "ledger": {
+    "state": "settled",
+    "route": "http",
+    "protocol": "responses",
+    "body_digest": "5d5aabf5224e56ebfa61a14901357369e1e22b38050475423fa50f357a5ea394",
+    "evidence_digest": "19f349456ff2b943829e45de68ed7b220d361c5ee5c330e9b1506780a3fdcd10",
+    "terminal": true,
+    "forward_observed": true,
+    "usage": {
+      "inputTokens": 21356,
+      "outputTokens": 316,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 0
+    }
+  },
+  "output_sha256": "42c0729b816b439a76d41c2c31ae45f10ed0857d17a5213c7bde90256a9e273d",
+  "output": "{\n  \"verdict\": \"PASS\",\n  \"packet_sha256\": \"1133215b2a8c23f462ea91be84eb3dfa029092b2034812dbbf6dd9461dcdb142\",\n  \"members\": [\n    {\n      \"key\": \"s1.subslice02.authority.l2\",\n      \"body_sha256\": \"27d7cc16e08f55ac91dea6eebffcb24335a4cba7e41b778497656c8774797aa9\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The body addresses the frozen L2 component need: local authority distinctions and practical diagnosis across tools, permissions, plugins and capabilities.\",\n        \"All seven direct predecessors have matching declared digests and exact J1 and J2 PASS decisions. Navigation links do not require inferred ownership.\",\n        \"The accepted tools and security bodies support the distinction between catalog discovery, captured registry identity, leaf permission, safety wrapping and Session policy surfaces.\",\n        \"The extensions sources support the qualified standalone-versus-batch reload ordering; the capability sources support persisted invocation revalidation, the native commitMany boundary and reconciliation of ambiguous remote outcomes.\",\n        \"The body abstains from treating an announcement or established connection as execution evidence. It makes no product execution or later-gate acceptance claim. The frozen need has no existing body to preserve.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": []\n}"
+}

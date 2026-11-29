@@ -1,0 +1,69 @@
+{
+  "role": "J2",
+  "stage": "eval",
+  "snapshot": "3b560623a961135fc66b4da5e7c2083de003de116272226fcbcd32a4397cbd1f",
+  "prompt_sha256": "9b80d528d8e9ac86c96cd8dcb28bf96c71312781898566321762a0367ca11b9a",
+  "packet_sha256": "3b560623a961135fc66b4da5e7c2083de003de116272226fcbcd32a4397cbd1f",
+  "reserved_oracle_sha256": "674b24c3b87b362a207e0892da3a6d70f737e7b64bdf4ddf5d9023be953d66fa",
+  "role_isolation": "independent stateless Responses API request, store=false",
+  "envelope": {
+    "envelopeId": "genesis-s1-s1-runtime-ripgrep-final-delta",
+    "authorityId": "owner-s1-final-qualification-subscription-oauth",
+    "scope": "New bounded S1 units and independent evaluations only",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "route": "http",
+    "stages": [
+      "prod",
+      "eval"
+    ],
+    "limits": {
+      "attempts": 1,
+      "inFlight": 2
+    },
+    "retryPolicy": {
+      "maxRetries": 0,
+      "statuses": []
+    }
+  },
+  "attempt": {
+    "envelopeId": "genesis-s1-s1-runtime-ripgrep-final-delta",
+    "logicalRequestId": "S1-source-review-ripgrep-literals-J2",
+    "ordinal": 1
+  },
+  "passed": true,
+  "wire": {
+    "sent": 1,
+    "bodyDigest": "f46b682594ee8eee80b2cf20680a5c907600606080297b87c504ed0c97023203",
+    "preForward": {
+      "state": "reserved",
+      "body_digest": "f46b682594ee8eee80b2cf20680a5c907600606080297b87c504ed0c97023203",
+      "forward_intent": 1,
+      "forward_observed": 0
+    },
+    "status": 200,
+    "terminal": "response.completed",
+    "responseId": "resp_0c8f13779173c948016b0bc1586f2087d2909a89762190e6d4",
+    "providerModel": "gpt-6.1-terra"
+  },
+  "outcomes": [
+    "economy-grant"
+  ],
+  "ledger": {
+    "state": "settled",
+    "route": "http",
+    "protocol": "responses",
+    "body_digest": "f46b682594ee8eee80b2cf20680a5c907600606080297b87c504ed0c97023203",
+    "evidence_digest": "6792075531ba6c52f46b46142c61079ff9ac84567ea684d99ff20309e9561b0e",
+    "terminal": true,
+    "forward_observed": true,
+    "usage": {
+      "inputTokens": 20178,
+      "outputTokens": 344,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 0
+    }
+  },
+  "output_sha256": "51fa2c70947cdb16f43ab35be3159e9c913552a44fa52309ab728e57dc5aea97",
+  "output": "{\n  \"verdict\": \"PASS\",\n  \"packet_sha256\": \"3b560623a961135fc66b4da5e7c2083de003de116272226fcbcd32a4397cbd1f\",\n  \"members\": [\n    {\n      \"key\": \"s1.subslice01.runtime-models-economy-completion\",\n      \"body_sha256\": \"b508a88285219a8afac0066e5ef80eda06d8397c266dfb6e9294311d74fc659a\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The assigned body retains the digest identified in the prior J2 decision. It distinguishes source inspection from execution, marks tests NOT_RUN, and does not assert product execution or acceptance.\",\n        \"The supplied binary.ts supports the stated acquisition order, retry and timeout controls, archive SHA-256 check, staging, version inspection and lack of per-call rehashing. Packaged builds do not download; source runs check PATH and the cached binary before downloading.\",\n        \"The supplied release.ts defines the pinned release and platform-specific archive and executable digests. bundle.ts checks both archive and executable pins, stages the bundle, and permits signature verification for executables whose bytes changed through signing rather than trusting the adjacent manifest as authority.\",\n        \"The prior J2 binary-acquisition evidence gap is resolved for this exact body. These conclusions concern the supplied source, not evidence that a download, installation, signature check or test was executed.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": []\n}"
+}

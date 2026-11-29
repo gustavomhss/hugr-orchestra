@@ -1,0 +1,193 @@
+{
+  "key": "s1.l3.session-provider-flow",
+  "layer": 3,
+  "need": "flow",
+  "purpose": "Reconcile the recovered cross-component flow against accepted current Session, provider and authority contracts.",
+  "source_revision": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+  "frozen_public_scope": {
+    "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/selected/upper-obligations.json",
+    "sha256": "29b5a96d5d4704d83872a05071cf6b6fb5f81dc6607190341f32f6c171f3cbf8"
+  },
+  "reserved_cases_excluded": true,
+  "predecessors": [
+    {
+      "key": "s1.subslice01.session-lifecycle.l2",
+      "body_sha256": "4fe8542015f2639ae9089b9e6c7a35bb5091acc47d968b39f4e67764674264e9",
+      "bytes": 3917,
+      "verdict": "verified exact dual Terra OAuth; qualification only",
+      "decision_evidence": [
+        {
+          "role": "J1",
+          "verdict": "PASS",
+          "response_sha256": "fe3ddf08b8878c8efeaccfe0ab4eefadfc1202ef128bffff39878b9d635ab2a3",
+          "ledger_receipt_sha256": "4eaea9e7143c80b9272e4e88e54f3aa94c08cc00b76172350d009f0eb7beecd5",
+          "findings": [],
+          "review_evidence": [
+            "The body connects admission, local execution, context, configuration and persistence to change and diagnosis decisions, matching the frozen L2 flow need. There is no existing body to preserve.",
+            "All seven direct dependencies have matching supplied body digests and documented dual acceptance. Navigation links are not treated as additional build predecessors.",
+            "Admission and execution predecessors support the distinction between durable input, promotion, advisory wake, process-local ownership and remote results. The body does not promote these into crash recovery or exactly-once guarantees.",
+            "Context, configuration, persistence and state-completion predecessors support the diagnostic boundaries and cautions on unavailable context, selected history, migration custody, transaction scope and separate cleanup failures.",
+            "The body identifies its evidence as pinned source and documentary bodies, treats documented tests as validation routes, and calls for separately captured remote gate output rather than claiming execution or later-gate acceptance."
+          ]
+        },
+        {
+          "role": "J2",
+          "verdict": "PASS",
+          "response_sha256": "f4f66c3aa7e597f4e52d9469f76d9b685667700fda0217596334d86cf190d319",
+          "ledger_receipt_sha256": "c120dcfa718020a90d3b1a02df8a5c0d727024025bce36dff22ed3265aff0c7e",
+          "findings": [],
+          "review_evidence": [
+            "The body addresses the frozen L2 flow purpose: it connects admission, local execution, context, configuration and persistence to concrete change and diagnosis decisions.",
+            "All seven declared direct predecessors have matching body digests and supplied dual acceptance evidence. Their scoped bodies support the promoted lifecycle claims; navigation links are not treated as ownership evidence.",
+            "The body distinguishes durable admission from promotion and remote results, process-local ownership from cross-process guarantees, and source-derived mechanisms from execution, recovery and external-effect evidence.",
+            "The member is a new body: the frozen need lists no existing body to preserve. The body does not carry forward stale package counts, bindings or implied acceptances.",
+            "No product execution or later gate success is claimed; the body calls for targeted verification and remote gate evidence when authorized."
+          ]
+        }
+      ],
+      "body": null
+    },
+    {
+      "key": "s1.subslice02.authority.l2",
+      "body_sha256": "27d7cc16e08f55ac91dea6eebffcb24335a4cba7e41b778497656c8774797aa9",
+      "bytes": 2967,
+      "verdict": "verified exact dual Terra OAuth; qualification only",
+      "decision_evidence": [
+        {
+          "role": "J1",
+          "verdict": "PASS",
+          "response_sha256": "42c0729b816b439a76d41c2c31ae45f10ed0857d17a5213c7bde90256a9e273d",
+          "ledger_receipt_sha256": "1111de6830371e2be09a5539afd9b36ed3ab4c81fe8e705c2ccef9f6e22b19a1",
+          "findings": [],
+          "review_evidence": [
+            "The body addresses the frozen L2 component need: local authority distinctions and practical diagnosis across tools, permissions, plugins and capabilities.",
+            "All seven direct predecessors have matching declared digests and exact J1 and J2 PASS decisions. Navigation links do not require inferred ownership.",
+            "The accepted tools and security bodies support the distinction between catalog discovery, captured registry identity, leaf permission, safety wrapping and Session policy surfaces.",
+            "The extensions sources support the qualified standalone-versus-batch reload ordering; the capability sources support persisted invocation revalidation, the native commitMany boundary and reconciliation of ambiguous remote outcomes.",
+            "The body abstains from treating an announcement or established connection as execution evidence. It makes no product execution or later-gate acceptance claim. The frozen need has no existing body to preserve."
+          ]
+        },
+        {
+          "role": "J2",
+          "verdict": "PASS",
+          "response_sha256": "aae6e5414063489e5539d27177918af4b757a41e2fae00dac58634e813f599a5",
+          "ledger_receipt_sha256": "9f2aea4d59bbd88ae25ea9d9e299c80e20c986f6fb0239b514ce9ded5116f411",
+          "findings": [],
+          "review_evidence": [
+            "The exact body addresses the frozen L2 component purpose: it connects tool registration and settlement, permission surfaces, plugin lifetime and capability authority to practical diagnostic decisions.",
+            "All seven declared direct predecessors have matching body digests and supplied J1 and J2 PASS receipts. Their bodies support the promoted distinctions; navigation entries do not require inferred ownership.",
+            "The body preserves the separation between typed and dynamic tools, configured permission and Session rules used by the runner, standalone and batched plugin reloads, and native capability authorization versus arbitrary plugins.",
+            "Its MCP guidance distinguishes post-dispatch outcome_unknown from interruption retaining its Effect cause, and directs reconciliation before retrying an ambiguous mutation. It does not treat cleanup as proof of no remote effect.",
+            "The diagnostic guidance calls for settlement and leaf-result evidence and abstains from claiming execution on the basis of announcement or connection alone. No tested behavior or later Atlas gate is asserted.",
+            "The frozen need has no existing body to recover; the reviewed body does not introduce stale package counts, predecessor bindings or implied acceptances."
+          ]
+        }
+      ],
+      "body": null
+    },
+    {
+      "key": "s1.l2.runtime-ownership",
+      "body_sha256": "aafac31bec0f6830bed0bf0dc5496dacd9284422c2cedad3872beddd9a17a9be",
+      "bytes": 9630,
+      "verdict": "verified exact dual Terra OAuth; qualification only",
+      "decision_evidence": [
+        {
+          "role": "J1",
+          "verdict": "PASS",
+          "response_sha256": "d284bdb595f3fab2cc9cb448774267a7fb35d76ff79c26007c4479c589e621c5",
+          "ledger_receipt_sha256": "d3dcd277bb56921b38e3c770b3150444c884fcdf00e6909a4099bde972463af7",
+          "findings": [],
+          "review_evidence": [
+            "The exact body identifies the assigned key and L2 scope and provides maintenance decisions across runtime, economy and boundaries without claiming operational execution or acceptance.",
+            "All four declared direct dependencies match the supplied exact predecessor digests and have two-judge acceptance evidence. Navigation references are not treated as additional build ownership.",
+            "The runtime synthesis preserves the asynchronous PTY eviction policy, conditional replay behavior, exact-environment qualification, collector eligibility and unresolved WebSocket limit; it also retains the terminal skill's two-surface and generation obligations as NOT_RUN.",
+            "The economy and boundary claims preserve distinctions between reservation, terminal evidence and settlement; staged Atlas candidates and promotion; Relay verdict and durable record; and MoveSession effects and caller quiescence.",
+            "The revised synthesis retains the recovered original's substantive operating guidance while removing stale inventory counts and predecessor binding claims and correcting the documented PTY and Atlas-route qualifications. Source knowledge remains separate from execution and later Atlas gates."
+          ]
+        },
+        {
+          "role": "J2",
+          "verdict": "PASS",
+          "response_sha256": "8f9ca448fe4adfac52df9ec2471179e5cad9df22d93566fb8abef2ba82839a20",
+          "ledger_receipt_sha256": "2a53880d9cbf88f72d426c91c45b0f04bd5b3b97e970411945028bcb663996d8",
+          "findings": [],
+          "review_evidence": [
+            "The exact body declares the assigned key, prospective L2 layer and baseline, and supports the documented runtime-ownership maintenance purpose with an operating roadmap and explicit abstentions.",
+            "All four direct dependency keys and body digests match supplied predecessor records with two-judge acceptance evidence. Navigation links are not treated as build ownership or acceptance.",
+            "The revised body preserves the recovered synthesis while removing the stale export and population counts, entry binding and implied acceptance; it corrects the PTY eviction, replay and activation qualifications and retains the source's stated Atlas mining identity without asserting promotion.",
+            "The accepted predecessors support the scoped composition, process, PTY, economy and boundary claims. The body distinguishes source-derived contracts and normative maintenance obligations from tests, product execution, provider use and later Atlas gates."
+          ]
+        }
+      ],
+      "body": null
+    },
+    {
+      "key": "s1.subslice05.llm-contracts.l2",
+      "body_sha256": "5a65c4a80bf142d54a5e7eab30718090975d7d0e8d10cd6119340dfc134ed814",
+      "bytes": 8399,
+      "verdict": "TWO_JUDGE_PASS_SEMANTIC_L2",
+      "decision_evidence": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/judgments/responses/l01a-j1-v1.md",
+          "sha256": "8e6b754269ca4c695aa18e2e780e1a0907e50f129b43506a80b834fc277659fd"
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/judgments/responses/l01a-j2-v1.md",
+          "sha256": "ac5e9c755506371a8354fc0bfcb5e2348c4c0e7804494a5c1257d544e3c7f748"
+        }
+      ],
+      "body": null
+    },
+    {
+      "key": "s1.core.tools",
+      "body_sha256": "338e9c518fe457475f26988d440659531651c0886a3f56bf117bc955b27a1787",
+      "bytes": 5492,
+      "verdict": "verified exact dual Terra OAuth; qualification only",
+      "decision_evidence": [
+        {
+          "role": "J1",
+          "verdict": "PASS",
+          "response_sha256": "92835c7aa30a96b9b4bf994f6d32e34b78a56ebb38345f034543f9c1533bbefc",
+          "ledger_receipt_sha256": "03f6c2e622b51429b6df64a048833f88cd87cbfd3007aac15c39ba63c61878a6",
+          "findings": [],
+          "review_evidence": [
+            "The revised body distinguishes application map replacement from Location token-scoped registration and explicitly preserves the conflict with the nested tool AGENTS. The supplied application-tools.ts lines 42–51 and registry.ts lines 243–260 support that correction.",
+            "The supplied registry, tool, output-store, read and apply-patch excerpts support the scoped dispatch, permission, output-retention and representative leaf claims. The body records follow-up needs and does not claim tool execution or tests.",
+            "Population, session recovery and package-architecture baseline decisions are outside this member's delta scope; no predecessor re-vote is implied."
+          ]
+        },
+        {
+          "role": "J2",
+          "verdict": "PASS",
+          "response_sha256": "10a61a2eed8d1a668ebda78ff578b0b4749a0a08986a62a971aca124b80bf667",
+          "ledger_receipt_sha256": "5795124361bdbb113434350026610f52296849709f8133007396a8f23db9ec78",
+          "findings": [],
+          "review_evidence": [
+            "The revised body separates application map replacement from Location token-scoped registration and preserves the conflict with the nested tool AGENTS. application-tools.ts lines 42–51 and registry.ts lines 243–260 support that distinction.",
+            "The supplied registry, tool, output-store and representative leaf excerpts support the scoped settlement and output claims. The body identifies remaining leaf and Lean follow-up and does not claim execution or testing."
+          ]
+        }
+      ],
+      "body": null
+    },
+    {
+      "key": "s1.core.session-execution",
+      "body_sha256": "470ddb1eacfe7294071893968d7de999c90ea98cb0fd48c48e0730ded51d1663",
+      "bytes": 4574,
+      "verdict": "REUSED_EXACT_BODY_ACCEPTANCE",
+      "decision_evidence": [
+        {
+          "sha256": "a32b7bec928315cdd77f7fdb32909f5ee5d316eb576816a1cce9985b632d8ff7",
+          "commit": "9fd024a34e76d2e9328e1f793ef1f69fbf606e51",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/01-sessions/judgments/a1-config-v1-j1.json"
+        },
+        {
+          "sha256": "fd2dd0e2d76379e7d4e128b1fa1e77ce81cf95dd8bc5ef18051475f641187349",
+          "commit": "9fd024a34e76d2e9328e1f793ef1f69fbf606e51",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/01-sessions/judgments/a1-config-v1-j2.json"
+        }
+      ],
+      "body": null
+    }
+  ]
+}

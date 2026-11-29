@@ -1,0 +1,69 @@
+{
+  "role": "J1",
+  "stage": "eval",
+  "snapshot": "4eef7a7941debfab4ebfc62da7d07aaf640ca7e1b64a51b0ca19b9b82550b6d9",
+  "prompt_sha256": "59e222cb20323ea5822d42b73a10d41afbcfe4a8db7efd424df405a729b68bc2",
+  "packet_sha256": "4eef7a7941debfab4ebfc62da7d07aaf640ca7e1b64a51b0ca19b9b82550b6d9",
+  "reserved_oracle_sha256": "e4ac265ffd88790927c1c69d1858ec287d2115849978ac528399f022e2473d73",
+  "role_isolation": "independent stateless Responses API request, store=false",
+  "envelope": {
+    "envelopeId": "genesis-s1-s1-capability-provenance-final-delta",
+    "authorityId": "owner-s1-final-qualification-subscription-oauth",
+    "scope": "New bounded S1 units and independent evaluations only",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "route": "http",
+    "stages": [
+      "prod",
+      "eval"
+    ],
+    "limits": {
+      "attempts": 2,
+      "inFlight": 2
+    },
+    "retryPolicy": {
+      "maxRetries": 0,
+      "statuses": []
+    }
+  },
+  "attempt": {
+    "envelopeId": "genesis-s1-s1-capability-provenance-final-delta",
+    "logicalRequestId": "S1-source-review-capability-git-pin-J1",
+    "ordinal": 1
+  },
+  "passed": true,
+  "wire": {
+    "sent": 1,
+    "bodyDigest": "55aa803a67feb161dfca266ce82b200b9ddd9dac737825f3cf60e7c6db76457b",
+    "preForward": {
+      "state": "reserved",
+      "body_digest": "55aa803a67feb161dfca266ce82b200b9ddd9dac737825f3cf60e7c6db76457b",
+      "forward_intent": 1,
+      "forward_observed": 0
+    },
+    "status": 200,
+    "terminal": "response.completed",
+    "responseId": "resp_08bbd2b9aff7b11b016b0bc185895c87d2924e2065dc9abc0d",
+    "providerModel": "gpt-6.1-terra"
+  },
+  "outcomes": [
+    "economy-grant"
+  ],
+  "ledger": {
+    "state": "settled",
+    "route": "http",
+    "protocol": "responses",
+    "body_digest": "55aa803a67feb161dfca266ce82b200b9ddd9dac737825f3cf60e7c6db76457b",
+    "evidence_digest": "dfc46220a77401485239eeaf53d19f5372f2a3b01fa39edf3fa46624aefe5a8a",
+    "terminal": true,
+    "forward_observed": true,
+    "usage": {
+      "inputTokens": 112363,
+      "outputTokens": 344,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 0
+    }
+  },
+  "output_sha256": "33b4ff561389659e864b415270a6ffa2c780069c02843e3820bba8d27cc30efc",
+  "output": "{\n  \"verdict\": \"PASS\",\n  \"packet_sha256\": \"4eef7a7941debfab4ebfc62da7d07aaf640ca7e1b64a51b0ca19b9b82550b6d9\",\n  \"members\": [\n    {\n      \"key\": \"s1.subslice02.capability-completion\",\n      \"body_sha256\": \"c97fa6532f7a380090725c57bd1791978258612a80b621889ffe86abdef4df18\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The indexed C01–C28 paths and ranges have corresponding numbered literal excerpts and scoped manifest rows at the stated revision. The supplied verified Git roster matches their path, Git blob and SHA-256 identifiers; the frozen criteria specify independent exact Git preimage checking.\",\n        \"The literals support the principal distinctions between issued frames, persisted invocation state, policy permits, durable admission, remote outcome and later materialization. In particular, C02 limits commitMany to 16 permits, and C10–C12 distinguish the approved host selection from transport dispatch and conservative timeout classification.\",\n        \"The scoped family rows distinguish deferred unread sources, captured-only sources, historical rereads and new targeted reads, with follow-up obligations. The body does not claim semantic acceptance of the entire population.\",\n        \"The body retains explicit limits on unread implementations, provider outcomes and runtime execution; this decision is confined to the exact documentary body and the supplied evidence.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": []\n}"
+}

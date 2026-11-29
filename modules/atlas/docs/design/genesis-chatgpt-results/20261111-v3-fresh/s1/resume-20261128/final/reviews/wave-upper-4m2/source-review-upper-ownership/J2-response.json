@@ -1,0 +1,20 @@
+{
+  "verdict": "PASS",
+  "packet_sha256": "a8741e94ba3f262312d1467bfe0be8619393b8774e5b9774ffe5623fea632bf6",
+  "members": [
+    {
+      "key": "s1.subslice02.ownership.l4",
+      "body_sha256": "04413e4b430a8b8040de8028adb7426ddc2459fc8e8c83f68df301b2cd7fed55",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The exact L4 body addresses the operational need: it routes diagnosis by registry identity, effective policy, transport, executing leaf and independently observed effect; it keeps unconfirmed effects unknown.",
+        "All three declared direct predecessors match the supplied body digests and have exact J1 and J2 PASS decisions. Their bodies support the promoted authority, integration and output-boundary distinctions. Navigation entries do not establish additional build ownership.",
+        "The M1 and M2 recipes preserve the public contract’s case identities and provide concrete source inputs, dependent-impact checks, stale-binding rejection, an independent control, exact restoration and readback. The body identifies these as recipes requiring separate execution and acceptance evidence.",
+        "Installation, OAuth and interrupted MCP guidance retains the standalone-versus-batch distinction and does not equate cleanup or local termination with absence of a remote effect. Output guidance distinguishes producer capture, generic limiting and Lean projection without promising recovery of the original.",
+        "The frozen need has no existing body to recover. The body introduces no stale package count, binding or implied acceptance, and expressly leaves universal sandboxing, local validation and cross-OS protection open. It claims neither product execution nor later Atlas-gate acceptance."
+      ]
+    }
+  ],
+  "mandatory_findings": []
+}

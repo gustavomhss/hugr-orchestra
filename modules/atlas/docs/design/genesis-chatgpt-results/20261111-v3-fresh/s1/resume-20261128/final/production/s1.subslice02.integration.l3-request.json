@@ -1,0 +1,85 @@
+{
+  "key": "s1.subslice02.integration.l3",
+  "layer": 3,
+  "need": "flow",
+  "purpose": "Cross-component impact and the N01 host/plugin/capability responsibility boundary requested by Libraries.",
+  "source_revision": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+  "frozen_public_scope": {
+    "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/selected/upper-obligations.json",
+    "sha256": "29b5a96d5d4704d83872a05071cf6b6fb5f81dc6607190341f32f6c171f3cbf8"
+  },
+  "reserved_cases_excluded": true,
+  "predecessors": [
+    {
+      "key": "s1.subslice02.authority.l2",
+      "body_sha256": "27d7cc16e08f55ac91dea6eebffcb24335a4cba7e41b778497656c8774797aa9",
+      "bytes": 2967,
+      "verdict": "verified exact dual Terra OAuth; qualification only",
+      "decision_evidence": [
+        {
+          "role": "J1",
+          "verdict": "PASS",
+          "response_sha256": "42c0729b816b439a76d41c2c31ae45f10ed0857d17a5213c7bde90256a9e273d",
+          "ledger_receipt_sha256": "1111de6830371e2be09a5539afd9b36ed3ab4c81fe8e705c2ccef9f6e22b19a1",
+          "findings": [],
+          "review_evidence": [
+            "The body addresses the frozen L2 component need: local authority distinctions and practical diagnosis across tools, permissions, plugins and capabilities.",
+            "All seven direct predecessors have matching declared digests and exact J1 and J2 PASS decisions. Navigation links do not require inferred ownership.",
+            "The accepted tools and security bodies support the distinction between catalog discovery, captured registry identity, leaf permission, safety wrapping and Session policy surfaces.",
+            "The extensions sources support the qualified standalone-versus-batch reload ordering; the capability sources support persisted invocation revalidation, the native commitMany boundary and reconciliation of ambiguous remote outcomes.",
+            "The body abstains from treating an announcement or established connection as execution evidence. It makes no product execution or later-gate acceptance claim. The frozen need has no existing body to preserve."
+          ]
+        },
+        {
+          "role": "J2",
+          "verdict": "PASS",
+          "response_sha256": "aae6e5414063489e5539d27177918af4b757a41e2fae00dac58634e813f599a5",
+          "ledger_receipt_sha256": "9f2aea4d59bbd88ae25ea9d9e299c80e20c986f6fb0239b514ce9ded5116f411",
+          "findings": [],
+          "review_evidence": [
+            "The exact body addresses the frozen L2 component purpose: it connects tool registration and settlement, permission surfaces, plugin lifetime and capability authority to practical diagnostic decisions.",
+            "All seven declared direct predecessors have matching body digests and supplied J1 and J2 PASS receipts. Their bodies support the promoted distinctions; navigation entries do not require inferred ownership.",
+            "The body preserves the separation between typed and dynamic tools, configured permission and Session rules used by the runner, standalone and batched plugin reloads, and native capability authorization versus arbitrary plugins.",
+            "Its MCP guidance distinguishes post-dispatch outcome_unknown from interruption retaining its Effect cause, and directs reconciliation before retrying an ambiguous mutation. It does not treat cleanup as proof of no remote effect.",
+            "The diagnostic guidance calls for settlement and leaf-result evidence and abstains from claiming execution on the basis of announcement or connection alone. No tested behavior or later Atlas gate is asserted.",
+            "The frozen need has no existing body to recover; the reviewed body does not introduce stale package counts, predecessor bindings or implied acceptances."
+          ]
+        }
+      ],
+      "body": null
+    },
+    {
+      "key": "s1.subslice05.extension-contracts.l2",
+      "body_sha256": "59a9f41829855df521efcaf45ff42026f4bf0ff5c227a99a42624808e399d00e",
+      "bytes": 9532,
+      "verdict": "verified exact dual Terra OAuth; qualification only",
+      "decision_evidence": [
+        {
+          "role": "J1",
+          "verdict": "PASS",
+          "response_sha256": "597960fd0f01b1ffcba00a3f23352c86ba21ae9a04abbcb3303cb9f07a881fbe",
+          "ledger_receipt_sha256": "f7cc0dd422e842a11c2ea0410e9f3136644c4395d5487e8f1633bf66bfc8398c",
+          "findings": [],
+          "review_evidence": [
+            "The exact accepted P1–P3 bodies support the plugin, CodeMode and OpenAPI distinctions, including host-owned authorization and the limits of JSON Schema validation.",
+            "The shared pinned population index supplies the frozen 2,236-entry count and path hash, the 323-entry library scope, and path-level depth and disposition records. The body retains the 39 metadata-only entries and relevant follow-up boundaries.",
+            "The body does not claim installation, tool execution, network access or runtime success."
+          ]
+        },
+        {
+          "role": "J2",
+          "verdict": "PASS",
+          "response_sha256": "395b424a999903d6b1807b13688fa1d8effbcfdf370bfe781748c4ae917689f4",
+          "ledger_receipt_sha256": "bb2bbcc89b6a8dac75b30f76b3d0b497a92b9448527fc9a36becb8dbee34d7ea",
+          "findings": [],
+          "review_evidence": [
+            "The supplied exact P1–P3 bodies and bounded batch acceptance records support the attributed plugin, CodeMode and OpenAPI contracts without re-reviewing the predecessors.",
+            "The body preserves host authorization, interpreter coverage, unread fixtures, response and execution limits; it does not claim installation, network or runtime success.",
+            "The accepted C-batch coverage decisions report the shared 323 memberships, grouped dispositions and 39 metadata-only entries. Whole-union closure remains a separate gate."
+          ]
+        }
+      ],
+      "body": null
+    }
+  ]
+}

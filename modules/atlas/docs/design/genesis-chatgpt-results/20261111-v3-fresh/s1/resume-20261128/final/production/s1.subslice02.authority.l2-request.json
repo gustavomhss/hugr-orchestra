@@ -1,0 +1,250 @@
+{
+  "key": "s1.subslice02.authority.l2",
+  "layer": 2,
+  "need": "component",
+  "purpose": "Local understanding of the accepted tool, permission, plugin and capability contracts; direct L2 authority use.",
+  "source_revision": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+  "frozen_public_scope": {
+    "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/selected/upper-obligations.json",
+    "sha256": "29b5a96d5d4704d83872a05071cf6b6fb5f81dc6607190341f32f6c171f3cbf8"
+  },
+  "reserved_cases_excluded": true,
+  "predecessors": [
+    {
+      "key": "s1.core.tools",
+      "body_sha256": "338e9c518fe457475f26988d440659531651c0886a3f56bf117bc955b27a1787",
+      "bytes": 5492,
+      "verdict": "verified exact dual Terra OAuth; qualification only",
+      "decision_evidence": [
+        {
+          "role": "J1",
+          "verdict": "PASS",
+          "response_sha256": "92835c7aa30a96b9b4bf994f6d32e34b78a56ebb38345f034543f9c1533bbefc",
+          "ledger_receipt_sha256": "03f6c2e622b51429b6df64a048833f88cd87cbfd3007aac15c39ba63c61878a6",
+          "findings": [],
+          "review_evidence": [
+            "The revised body distinguishes application map replacement from Location token-scoped registration and explicitly preserves the conflict with the nested tool AGENTS. The supplied application-tools.ts lines 42–51 and registry.ts lines 243–260 support that correction.",
+            "The supplied registry, tool, output-store, read and apply-patch excerpts support the scoped dispatch, permission, output-retention and representative leaf claims. The body records follow-up needs and does not claim tool execution or tests.",
+            "Population, session recovery and package-architecture baseline decisions are outside this member's delta scope; no predecessor re-vote is implied."
+          ]
+        },
+        {
+          "role": "J2",
+          "verdict": "PASS",
+          "response_sha256": "10a61a2eed8d1a668ebda78ff578b0b4749a0a08986a62a971aca124b80bf667",
+          "ledger_receipt_sha256": "5795124361bdbb113434350026610f52296849709f8133007396a8f23db9ec78",
+          "findings": [],
+          "review_evidence": [
+            "The revised body separates application map replacement from Location token-scoped registration and preserves the conflict with the nested tool AGENTS. application-tools.ts lines 42–51 and registry.ts lines 243–260 support that distinction.",
+            "The supplied registry, tool, output-store and representative leaf excerpts support the scoped settlement and output claims. The body identifies remaining leaf and Lean follow-up and does not claim execution or testing."
+          ]
+        }
+      ],
+      "body": null
+    },
+    {
+      "key": "s1.core.security",
+      "body_sha256": "dd6e7372b2c26c8c05435db8a55dfa05cd42813a9f105f48dc8b5d702bacbbcf",
+      "bytes": 7043,
+      "verdict": "verified exact dual Terra OAuth; qualification only",
+      "decision_evidence": [
+        {
+          "role": "J1",
+          "verdict": "PASS",
+          "response_sha256": "85587cf4381cb94bb5619d549db487db371389aea5f0308956c9acc33c6104e3",
+          "ledger_receipt_sha256": "078f02c5c4b9ff9d548ff764b35dabaf8878a6ec5d00f86d3f6c3a69956975ad",
+          "findings": [],
+          "review_evidence": [
+            "The supplemental permission.ts literal defines missingAgentPermissions as a wildcard action and resource rule with effect deny. The configured method returns that fallback when agent resolution yields no agent, and the supplied evaluate and evaluateInput excerpts establish how it is applied.",
+            "The supplemental runner/llm.ts literal shows effectiveRules built from agent permissions and SessionStore.permissions, passed to tools.materialize alongside hidden step-tool rules, and included in the capability invocation context.",
+            "The prior per-role decisions support the remaining reviewed distinctions and verification limits within the scoped body. No execution or product/runtime acceptance is asserted."
+          ]
+        },
+        {
+          "role": "J2",
+          "verdict": "PASS",
+          "response_sha256": "fe24c689a16f2041734df1731d9c9463692a11a2a3126aa0c611709984d87554",
+          "ledger_receipt_sha256": "09dfe264e6c4338e56c8a4f029aef4eba1217b1e1fa3daf85fb7f3b764bedc01",
+          "findings": [],
+          "review_evidence": [
+            "The supplemental permission.ts literal defines missingAgentPermissions as a wildcard action/resource deny, shows configured returning it when agent resolution yields no agent, and shows wildcard rule matching in evaluate. This resolves the prior deny-all evidence gap.",
+            "The supplemental runner/llm.ts literals show effectiveRules combining agent permissions and SessionStore.permissions, passing those rules to tools.materialize alongside hidden step-tool rules, and including them in CapabilityInvocation context. This resolves the prior materialization evidence gap.",
+            "The prior same-scope evidence decisions support the remaining inspected security distinctions and verification limits. This decision does not assert execution, product or runtime acceptance."
+          ]
+        }
+      ],
+      "body": null
+    },
+    {
+      "key": "s1.core.capability",
+      "body_sha256": "5ee66e805a1a8f51007f2c4462adb1f013115e5becdf1c654bda80b89172f4fd",
+      "bytes": 4599,
+      "verdict": "verified exact dual Terra OAuth; qualification only",
+      "decision_evidence": [
+        {
+          "role": "J1",
+          "verdict": "PASS",
+          "response_sha256": "3163ce5347723d78cb8c757f5ad9d4177cd388996c9369c7a5c5160e245a81cd",
+          "ledger_receipt_sha256": "6943018855abd090710ac33d1d9b2532eab77b6e2c0265f57c1d8d9285f1f047",
+          "findings": [],
+          "review_evidence": [
+            "The current body resolves the previous blocker: it distinguishes post-dispatch outcome_unknown from interruption, which retains its Effect cause and still requires reconciliation, consistent with the native MCP README lines 100–106.",
+            "The supplied invocation and policy excerpts support the issued-frame, persistence, deny-floor and commitMany descriptions. The body confines those guarantees to the native capability boundary.",
+            "The registration, scheduler-port, transport-contract and artifact/process-guide excerpts support the scoped descriptions and their stated verification limits. The body does not claim operation execution or runtime success."
+          ]
+        },
+        {
+          "role": "J2",
+          "verdict": "PASS",
+          "response_sha256": "3074a0e2d4eed272a1c1125ad0d1f304152f3727fca91597a55c9745b9ba821a",
+          "ledger_receipt_sha256": "b81c6e5f5ef27e9efea5f002d26bb5ab7d162d6df4c3d712fdaffb41aa68c102",
+          "findings": [],
+          "review_evidence": [
+            "The current body distinguishes post-dispatch outcome_unknown from interruption retaining its Effect cause and requiring reconciliation, consistent with the native MCP README lines 100–106.",
+            "The supplied invocation and policy excerpts support the scoped frame, persistence, deny-floor and commit descriptions. The body distinguishes documented transport constraints and source observations from runtime verification."
+          ]
+        }
+      ],
+      "body": null
+    },
+    {
+      "key": "s1.core.extensions",
+      "body_sha256": "72b8de263f7d980dbbcfc6e586110a19b1a35d6d0d9bc43a73050056ad2c25eb",
+      "bytes": 5133,
+      "verdict": "verified exact dual Terra OAuth; qualification only",
+      "decision_evidence": [
+        {
+          "role": "J1",
+          "verdict": "PASS",
+          "response_sha256": "3163ce5347723d78cb8c757f5ad9d4177cd388996c9369c7a5c5160e245a81cd",
+          "ledger_receipt_sha256": "6943018855abd090710ac33d1d9b2532eab77b6e2c0265f57c1d8d9285f1f047",
+          "findings": [],
+          "review_evidence": [
+            "The current body resolves the plugin-ordering blocker: plugin.ts lines 86–88, 125–133 and 187–200 distinguish standalone flushing before Added from boot's deferred shared flush.",
+            "The newly supplied integration.ts lines 536–558 establish that cancellation removes a pending attempt and closes its scope; lines 367–387 support expiry cleanup.",
+            "The supplied State, integration, MCP, skill, agent and plugin README excerpts support the scoped source descriptions and limits. The body distinguishes these observations from live connection, installation and test execution."
+          ]
+        },
+        {
+          "role": "J2",
+          "verdict": "PASS",
+          "response_sha256": "3074a0e2d4eed272a1c1125ad0d1f304152f3727fca91597a55c9745b9ba821a",
+          "ledger_receipt_sha256": "b81c6e5f5ef27e9efea5f002d26bb5ab7d162d6df4c3d712fdaffb41aa68c102",
+          "findings": [],
+          "review_evidence": [
+            "The current body distinguishes standalone installation from boot publication before the shared flush, consistent with plugin.ts lines 86–88, 125–133 and 187–205.",
+            "The newly supplied integration.ts lines 536–558 show cancellation removing a pending attempt and closing its scope; lines 367–387 support expiry cleanup.",
+            "The body scopes its claims to registration and source observations, identifies delegated mechanisms as follow-up needs, and does not claim live execution."
+          ]
+        }
+      ],
+      "body": null
+    },
+    {
+      "key": "s1.subslice02.tools-security-completion",
+      "body_sha256": "ea7b09e4a88d3e0d1670b6fa2a2ec91bc14e5dd7da30a26735a2da9e4bc48089",
+      "bytes": 14154,
+      "verdict": "verified exact dual Terra OAuth; qualification only",
+      "decision_evidence": [
+        {
+          "role": "J1",
+          "verdict": "PASS",
+          "response_sha256": "71ceb911ea47b7d1a115f98145abd93fc6f4337a059eb26fdcbdd71517f0ed80",
+          "ledger_receipt_sha256": "45a94190cc2e34503c2dd66461f7b664d05aba4394ee500cb9e92478f5ed99ae",
+          "findings": [],
+          "review_evidence": [
+            "The revised body limits its source discussion to selected inspected paths and no longer claims independently verified full-byte, hash, blob and capture-receipt reconciliation.",
+            "It no longer claims a complete 424-path disposition inventory or asserts cross-slice population acceptance; omitted leaves require targeted reading.",
+            "It treats earlier Core bodies as provenance without asserting their acceptance status or an unsupported capabilities-complement cross-reference.",
+            "The supplied permission and output-store literals support the configured-deny ordering and the distinction between empty content and file-only content. The paginated-read literal supports the per-line truncation distinction.",
+            "The prior J1 evidence supports the retained write/edit, physical-path and Lean-gate distinctions. The body does not infer execution or product acceptance."
+          ]
+        },
+        {
+          "role": "J2",
+          "verdict": "PASS",
+          "response_sha256": "4a0419afa498e6e70b74baa1e96c066641cf64b3fa51b90397fcee60b10462e5",
+          "ledger_receipt_sha256": "32f4b2860d9ed744d4d9a5655863a69f831b5f53ecf640a716e33b2601e096d0",
+          "findings": [],
+          "review_evidence": [
+            "The body narrows provenance to selected source observations and does not assert complete byte/hash/blob reconciliation, full population closure, or the prior unsupported historical-candidate status and capabilities cross-reference.",
+            "The supplied permission literal supports the configured-agent rules and deny-before-saved-rules distinction. The output-store literal distinguishes empty content from file-only content, and the read-filesystem literal supports the paginated per-line boundary.",
+            "The body retains the earlier corrections and distinguishes static inspection from execution, generic output limiting from Lean processing, and Bash-specific boundaries from universal process guarantees."
+          ]
+        }
+      ],
+      "body": null
+    },
+    {
+      "key": "s1.subslice02.extensions-completion",
+      "body_sha256": "801e4fb6ab4847fe1161ccc6037b4cce81ac090800312378fc678ce12ee6c796",
+      "bytes": 12543,
+      "verdict": "verified exact dual Terra OAuth; qualification only",
+      "decision_evidence": [
+        {
+          "role": "J1",
+          "verdict": "PASS",
+          "response_sha256": "71ceb911ea47b7d1a115f98145abd93fc6f4337a059eb26fdcbdd71517f0ed80",
+          "ledger_receipt_sha256": "45a94190cc2e34503c2dd66461f7b664d05aba4394ee500cb9e92478f5ed99ae",
+          "findings": [],
+          "review_evidence": [
+            "The revised body restricts its MCP description to the ordinary Location route and directs the reader to the native-capability owner rather than asserting the previously unsupported capabilities-host properties.",
+            "It no longer claims independently verified full-file hash and blob bindings or whole-population reconciliation. Unread leaves remain outside its claims.",
+            "The supplied plugin literal supports the distinction between standalone reload settlement and deferred boot flushing. The skill-discovery literal supports the narrower origin and relative-path checks.",
+            "The supplied MCP literal supports dynamic tool registration and permission assertion for the ordinary route; the body does not promote static reading into runtime success.",
+            "The prior J1 evidence supports the retained OAuth callback distinction and the separation of saved credentials from a pending in-memory authorization flow."
+          ]
+        },
+        {
+          "role": "J2",
+          "verdict": "PASS",
+          "response_sha256": "4a0419afa498e6e70b74baa1e96c066641cf64b3fa51b90397fcee60b10462e5",
+          "ledger_receipt_sha256": "32f4b2860d9ed744d4d9a5655863a69f831b5f53ecf640a716e33b2601e096d0",
+          "findings": [],
+          "review_evidence": [
+            "The unsupported affirmative description of the capabilities MCP host is replaced by a direction to consult its owner; the body confines its demonstrated MCP claims to the ordinary Location route.",
+            "The provenance and population language no longer asserts independently verified complete-byte bindings or whole-population reconciliation.",
+            "The plugin literal supports immediate standalone reload settlement versus deferred boot flush; the skill literal supports the narrowed origin and relative-path checks; and the MCP literal supports the dynamic-tool permission and call boundary.",
+            "The body retains the OAuth callback qualification and distinguishes stored credentials from a live pending flow, without claiming execution, universal sandboxing or rollback."
+          ]
+        }
+      ],
+      "body": null
+    },
+    {
+      "key": "s1.subslice02.capability-completion",
+      "body_sha256": "c97fa6532f7a380090725c57bd1791978258612a80b621889ffe86abdef4df18",
+      "bytes": 16925,
+      "verdict": "verified exact dual Terra OAuth; qualification only",
+      "decision_evidence": [
+        {
+          "role": "J1",
+          "verdict": "PASS",
+          "response_sha256": "33b4ff561389659e864b415270a6ffa2c780069c02843e3820bba8d27cc30efc",
+          "ledger_receipt_sha256": "c55bba51f5edf3af0d2c4ad5dbdbdebba20de138867ef1ee4f65edf559330024",
+          "findings": [],
+          "review_evidence": [
+            "The indexed C01–C28 paths and ranges have corresponding numbered literal excerpts and scoped manifest rows at the stated revision. The supplied verified Git roster matches their path, Git blob and SHA-256 identifiers; the frozen criteria specify independent exact Git preimage checking.",
+            "The literals support the principal distinctions between issued frames, persisted invocation state, policy permits, durable admission, remote outcome and later materialization. In particular, C02 limits commitMany to 16 permits, and C10–C12 distinguish the approved host selection from transport dispatch and conservative timeout classification.",
+            "The scoped family rows distinguish deferred unread sources, captured-only sources, historical rereads and new targeted reads, with follow-up obligations. The body does not claim semantic acceptance of the entire population.",
+            "The body retains explicit limits on unread implementations, provider outcomes and runtime execution; this decision is confined to the exact documentary body and the supplied evidence."
+          ]
+        },
+        {
+          "role": "J2",
+          "verdict": "PASS",
+          "response_sha256": "b9e6e2e831949ec5d5cd5f631993eae2a2ffaa95e4b605a1507dc0af30cf9f68",
+          "ledger_receipt_sha256": "cc6e7f6c11561f01547adb3da65df36195bfae39981c46b847e2b3fa129d9e0e",
+          "findings": [],
+          "review_evidence": [
+            "The C01–C28 indexed paths and line ranges have corresponding numbered literal excerpts and scoped manifest rows. Their revision, path, SHA-256 and Git blob identifiers match the supplied source-pin roster; the frozen criteria state that the printed tree rows were independently checked against the raw Git objects and blob envelopes.",
+            "The scoped family rows distinguish newly read ranges, historical rereads, captured-but-unread sources, deferred unread leaves and tests not run. The body expressly disclaims reading all 170 paths and preserves source-specific follow-up obligations.",
+            "The policy excerpt supports the 16-permit commitMany limit and revalidation of persisted binding and current denies. Service execution and MCP excerpts support the distinction between local authorization, remote submission, conservative unknown outcomes and later projection.",
+            "The body limits its claims to static documentary observations, preserves unread implementation boundaries, and does not claim runtime execution, provider availability or whole-population semantic acceptance."
+          ]
+        }
+      ],
+      "body": null
+    }
+  ]
+}

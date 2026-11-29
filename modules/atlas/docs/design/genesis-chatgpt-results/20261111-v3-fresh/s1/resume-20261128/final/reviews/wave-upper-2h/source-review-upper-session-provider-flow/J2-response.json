@@ -1,0 +1,21 @@
+{
+  "verdict": "PASS",
+  "packet_sha256": "5b390d10e7da054700918a987001618b318198a14adc13a3390f04d9f620374e",
+  "members": [
+    {
+      "key": "s1.l3.session-provider-flow",
+      "body_sha256": "07b4766a1d95dce78204b53febafc523cc46e0264733b793a7b8f7cd330eb7ee",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The exact body addresses the assigned L3 cross-component flow: it reconciles Session admission and execution, provider turns, tool authority and settlement, and economic evidence into concrete change and incident decisions.",
+        "All six declared direct build predecessors match supplied body digests and have documented dual acceptance. Their scoped bodies support the promoted claims; the navigation-only integration link is not treated as an ownership or build dependency.",
+        "The body preserves the recovered original's substantive operating distinctions, including input, local execution and tool invocation identities; context chronology; local versus provider-executed calls; partial effects; and reconciliation before ambiguous retries. It does not carry forward stale package counts, predecessor bindings or implied acceptances.",
+        "The source-supported boundaries remain qualified: process-local coordination is not a distributed lease, ExecutionHost does not automatically inherit ordinary-turn guarantees, catalog presence is not authorization, and transport failure is not proof of absent remote effect.",
+        "Provider preparation, final-route authentication, terminal evidence and economic settlement are kept distinct. The body directs maintainers to seek route-specific and destination evidence rather than claiming credential validation, remote compatibility or known usage.",
+        "The synthesis explicitly disclaims product execution, retries, provider changes, maintenance and Atlas consumption, and does not promote source-derived contracts into tested behavior or later-gate acceptance."
+      ]
+    }
+  ],
+  "mandatory_findings": []
+}

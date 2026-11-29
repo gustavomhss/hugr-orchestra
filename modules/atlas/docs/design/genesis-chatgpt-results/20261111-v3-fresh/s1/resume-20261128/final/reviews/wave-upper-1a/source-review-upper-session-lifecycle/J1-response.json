@@ -1,0 +1,20 @@
+{
+  "verdict": "PASS",
+  "packet_sha256": "07cb53c68ac0397a67eb3b6ee79bf3cd91cc5cb1185e12735df66cc1da9288fc",
+  "members": [
+    {
+      "key": "s1.subslice01.session-lifecycle.l2",
+      "body_sha256": "4fe8542015f2639ae9089b9e6c7a35bb5091acc47d968b39f4e67764674264e9",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The body connects admission, local execution, context, configuration and persistence to change and diagnosis decisions, matching the frozen L2 flow need. There is no existing body to preserve.",
+        "All seven direct dependencies have matching supplied body digests and documented dual acceptance. Navigation links are not treated as additional build predecessors.",
+        "Admission and execution predecessors support the distinction between durable input, promotion, advisory wake, process-local ownership and remote results. The body does not promote these into crash recovery or exactly-once guarantees.",
+        "Context, configuration, persistence and state-completion predecessors support the diagnostic boundaries and cautions on unavailable context, selected history, migration custody, transaction scope and separate cleanup failures.",
+        "The body identifies its evidence as pinned source and documentary bodies, treats documented tests as validation routes, and calls for separately captured remote gate output rather than claiming execution or later-gate acceptance."
+      ]
+    }
+  ],
+  "mandatory_findings": []
+}

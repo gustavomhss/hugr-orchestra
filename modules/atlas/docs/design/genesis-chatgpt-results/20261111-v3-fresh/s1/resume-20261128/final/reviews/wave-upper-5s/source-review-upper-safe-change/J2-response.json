@@ -1,0 +1,20 @@
+{
+  "verdict": "PASS",
+  "packet_sha256": "aede72dd366602a64ed512a3632242e5e174caa4d16a1dccbedc0f4f0c416c2c",
+  "members": [
+    {
+      "key": "s1.l4.safe-change",
+      "body_sha256": "1dfc5d41cbc5fc54019337052efe7beeff8fe695b81e41f23760c40adb715e09",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The exact body identifies the assigned key, L4 procedure and pinned baseline, and addresses the Session maintenance need through concrete change, verification, escalation and abstention decisions.",
+        "All ten declared direct predecessor keys and digests match supplied records with dual acceptance evidence. Their scoped bodies support the promoted Session, API generation, persistence, runtime, recorder and ownership distinctions; navigation links are not treated as additional build ownership.",
+        "The procedure preserves the recovered original’s substantive four-track safe-change guidance and upkeep method while replacing stale predecessor bindings and package-count implications. The recovered original is separately supplied with its path and digest.",
+        "The generation command and its public Protocol or Server HttpApi trigger are supported by the accepted codegen and integrated-impact bodies. The detailed EventV2 replay ordering and its owner and gap qualifications match the accepted persistence body.",
+        "The body requires evidence for affected behavior, preserves unknown remote effects and partial failures, and directs reconciliation before retry. It does not claim product execution, completed maintenance, binding, publication or later Atlas gate success."
+      ]
+    }
+  ],
+  "mandatory_findings": []
+}

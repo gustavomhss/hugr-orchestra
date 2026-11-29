@@ -1,0 +1,69 @@
+{
+  "role": "J2",
+  "stage": "eval",
+  "snapshot": "57d44defb70b3be6554bf03bbb2ebf751af8a213fe3466d53bc27728118f885a",
+  "prompt_sha256": "12531771723b7b2131d59ef8370ab38ea462cc367a4986acea6cda5134be5e9d",
+  "packet_sha256": "57d44defb70b3be6554bf03bbb2ebf751af8a213fe3466d53bc27728118f885a",
+  "reserved_oracle_sha256": "a31fd16b4941689cebc1f5a989a6d2819d8606b2cc0a770c08ccb4802efc232f",
+  "role_isolation": "independent stateless Responses API request, store=false",
+  "envelope": {
+    "envelopeId": "genesis-s1-s1-targeted-known-finding-closure-v4",
+    "authorityId": "owner-s1-final-qualification-subscription-oauth",
+    "scope": "New bounded S1 units and independent evaluations only",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "route": "http",
+    "stages": [
+      "prod",
+      "eval"
+    ],
+    "limits": {
+      "attempts": 6,
+      "inFlight": 2
+    },
+    "retryPolicy": {
+      "maxRetries": 0,
+      "statuses": []
+    }
+  },
+  "attempt": {
+    "envelopeId": "genesis-s1-s1-targeted-known-finding-closure-v4",
+    "logicalRequestId": "S1-source-review-tool-provenance-scope-J2",
+    "ordinal": 1
+  },
+  "passed": true,
+  "wire": {
+    "sent": 1,
+    "bodyDigest": "75373d33c421c5e574119c5d62ea0a1766100c0105fc0f1d0d0826e578873068",
+    "preForward": {
+      "state": "reserved",
+      "body_digest": "75373d33c421c5e574119c5d62ea0a1766100c0105fc0f1d0d0826e578873068",
+      "forward_intent": 1,
+      "forward_observed": 0
+    },
+    "status": 200,
+    "terminal": "response.completed",
+    "responseId": "resp_0e71c213078d8428016b0bc14193a487d2a9b07dcf2da032f2",
+    "providerModel": "gpt-6.1-terra"
+  },
+  "outcomes": [
+    "economy-grant"
+  ],
+  "ledger": {
+    "state": "settled",
+    "route": "http",
+    "protocol": "responses",
+    "body_digest": "75373d33c421c5e574119c5d62ea0a1766100c0105fc0f1d0d0826e578873068",
+    "evidence_digest": "638baa13a326dcaf85c643f582e7ad85c08697792a51b326bd483e1c6ba95fe8",
+    "terminal": true,
+    "forward_observed": true,
+    "usage": {
+      "inputTokens": 23317,
+      "outputTokens": 1178,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 0
+    }
+  },
+  "output_sha256": "4a0419afa498e6e70b74baa1e96c066641cf64b3fa51b90397fcee60b10462e5",
+  "output": "{\n  \"verdict\": \"REQUEST_EVIDENCE\",\n  \"packet_sha256\": \"57d44defb70b3be6554bf03bbb2ebf751af8a213fe3466d53bc27728118f885a\",\n  \"members\": [\n    {\n      \"key\": \"s1.subslice02.tools-security-completion\",\n      \"body_sha256\": \"ea7b09e4a88d3e0d1670b6fa2a2ec91bc14e5dd7da30a26735a2da9e4bc48089\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The body narrows provenance to selected source observations and does not assert complete byte/hash/blob reconciliation, full population closure, or the prior unsupported historical-candidate status and capabilities cross-reference.\",\n        \"The supplied permission literal supports the configured-agent rules and deny-before-saved-rules distinction. The output-store literal distinguishes empty content from file-only content, and the read-filesystem literal supports the paginated per-line boundary.\",\n        \"The body retains the earlier corrections and distinguishes static inspection from execution, generic output limiting from Lean processing, and Bash-specific boundaries from universal process guarantees.\"\n      ]\n    },\n    {\n      \"key\": \"s1.subslice02.extensions-completion\",\n      \"body_sha256\": \"801e4fb6ab4847fe1161ccc6037b4cce81ac090800312378fc678ce12ee6c796\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The unsupported affirmative description of the capabilities MCP host is replaced by a direction to consult its owner; the body confines its demonstrated MCP claims to the ordinary Location route.\",\n        \"The provenance and population language no longer asserts independently verified complete-byte bindings or whole-population reconciliation.\",\n        \"The plugin literal supports immediate standalone reload settlement versus deferred boot flush; the skill literal supports the narrowed origin and relative-path checks; and the MCP literal supports the dynamic-tool permission and call boundary.\",\n        \"The body retains the OAuth callback qualification and distinguishes stored credentials from a live pending flow, without claiming execution, universal sandboxing or rollback.\"\n      ]\n    },\n    {\n      \"key\": \"s1.subslice02.capability-completion\",\n      \"body_sha256\": \"c97fa6532f7a380090725c57bd1791978258612a80b621889ffe86abdef4df18\",\n      \"verdict\": \"REQUEST_EVIDENCE\",\n      \"mandatory_findings\": [\n        {\n          \"criterion\": \"L1-FIDELITY\",\n          \"claim\": \"The cited source observations are verified at the stated revision, including the operational claims about invocation, service execution, artifacts, process control, scheduler, runtime and media.\",\n          \"evidence\": \"The current packet supplies literals for policy.ts and the MCP README, but not the previously referenced C01–C28 excerpts or capture and pin-verification records. The body continues to assert direct static reading and detailed source facts across those files. Narrowing the catalog's role does not establish the numerous observations for which no supporting literal is present in this packet.\",\n          \"action\": \"Supply the applicable pinned source excerpts and evidence connecting them to the stated revision for the asserted observations, or narrow the body to observations supported by the supplied evidence and explicitly qualify the remainder as unverified. Full raw source is not required for deferred or metadata-only leaves.\"\n        },\n        {\n          \"criterion\": \"L1-POPULATION\",\n          \"claim\": \"Coverage distinguishes unread, captured-only, historical-reread and newly read sources, with outstanding follow-up needs.\",\n          \"evidence\": \"The body disclaims reading all 170 capability paths, but asserts that coverage makes these specific distinctions. The packet provides no disposition records for this revision and no underlying coverage record to verify that assertion.\",\n          \"action\": \"Provide the applicable scoped disposition records supporting the stated categories and follow-ups, or qualify the coverage-record assertion as unverified. Do not promote it to a whole-population acceptance claim.\"\n        }\n      ],\n      \"evidence\": [\n        \"The policy literal supports the limit of 16 permits per commitMany call, private permit membership, binding checks and current-deny revalidation.\",\n        \"The MCP README supports bounded transport, no OAuth discovery or retry, and conservative treatment of ambiguous remote outcomes. It does not independently establish all transport implementation claims or the other indexed source observations.\",\n        \"The body no longer asserts that the historical capability candidate lacked acceptance and expressly disclaims runtime execution.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": [\n    {\n      \"member\": \"s1.subslice02.capability-completion\",\n      \"criterion\": \"L1-FIDELITY\",\n      \"claim\": \"Detailed source observations across C01–C28 are verified at the stated revision.\",\n      \"evidence\": \"Only policy.ts and the MCP README literals are supplied for this member; the earlier cited source excerpts and pin-verification records do not travel in this packet.\",\n      \"action\": \"Supply applicable pinned excerpts and revision-binding evidence, or narrow and qualify the unsupported observations.\"\n    },\n    {\n      \"member\": \"s1.subslice02.capability-completion\",\n      \"criterion\": \"L1-POPULATION\",\n      \"claim\": \"The coverage record distinguishes the stated reading and disposition categories.\",\n      \"evidence\": \"No current scoped disposition records are supplied to verify the asserted distinctions.\",\n      \"action\": \"Supply the applicable scoped disposition records and follow-ups, or qualify the assertion as unverified.\"\n    }\n  ]\n}"
+}

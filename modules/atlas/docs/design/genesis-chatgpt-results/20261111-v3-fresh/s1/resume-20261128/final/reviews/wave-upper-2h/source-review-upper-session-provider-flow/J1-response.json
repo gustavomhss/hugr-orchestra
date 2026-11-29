@@ -1,0 +1,21 @@
+{
+  "verdict": "PASS",
+  "packet_sha256": "5b390d10e7da054700918a987001618b318198a14adc13a3390f04d9f620374e",
+  "members": [
+    {
+      "key": "s1.l3.session-provider-flow",
+      "body_sha256": "07b4766a1d95dce78204b53febafc523cc46e0264733b793a7b8f7cd330eb7ee",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The exact body addresses the assigned L3 cross-component flow: it connects Session admission and execution, provider turns, tool authority, settlement and economic evidence to concrete maintenance and incident decisions.",
+        "All six declared direct predecessor keys and body digests match supplied records with documented dual acceptance. Navigation references are not treated as additional build ownership.",
+        "The accepted Session, execution, provider and authority bodies support the distinctions between durable admission and advancement, process-local ownership, ordinary and hosted turns, caller-selected local calls, stale tool identity, leaf permission and native capability revalidation.",
+        "The runtime and tools predecessors support the separation of reservation, remote terminal and settlement, as well as partial patch effects and the distinction between contextual preview and original capture. The body directs reconciliation of ambiguous external mutations rather than assuming no effect.",
+        "The revised body preserves the recovered original's substantive cross-boundary purpose and operating guidance without carrying forward stale package counts, bindings or implied acceptances. It identifies the original as provenance and the direct factual and synthesis predecessors by key.",
+        "The body states its documentary scope, preserves material host, permission, sandbox, recovery, accounting and coverage limits, and does not claim product execution, maintenance execution or Atlas consumption."
+      ]
+    }
+  ],
+  "mandatory_findings": []
+}

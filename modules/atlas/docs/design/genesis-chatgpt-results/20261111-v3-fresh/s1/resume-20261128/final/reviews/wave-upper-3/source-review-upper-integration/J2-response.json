@@ -1,0 +1,20 @@
+{
+  "verdict": "PASS",
+  "packet_sha256": "6471121ece989e134affed452321fb16ec08ca6dc6eae8b50492a36606247b31",
+  "members": [
+    {
+      "key": "s1.subslice05.integration.l3",
+      "body_sha256": "b457f8adf377bde19f577a9aeddcac8d2ef7c41b37d1b9c4491741f8b6a7cbe5",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The exact body addresses the frozen Libraries L3 flow need by connecting LLM, extension, storage, replay and configuration boundaries to concrete diagnostic and maintenance decisions.",
+        "All five declared direct predecessors match the supplied accepted body digests and have evidence of dual semantic acceptance. Their bodies support the claims promoted at this layer; navigation does not imply additional build ownership.",
+        "The body preserves distinctions between declared interfaces and actual host composition, provider configuration and the effective executor, library SQLite and Core persistence, and the inspected decoder and published schema.",
+        "It retains operational uncertainty for unknown outcomes, unobserved deployments, metadata-only sources, unconfirmed composition and limited fixtures. It does not present documentary evidence as product execution or an Atlas gate.",
+        "The frozen need has no existing body to recover; the body introduces no stale package counts, bindings or implied acceptances."
+      ]
+    }
+  ],
+  "mandatory_findings": []
+}

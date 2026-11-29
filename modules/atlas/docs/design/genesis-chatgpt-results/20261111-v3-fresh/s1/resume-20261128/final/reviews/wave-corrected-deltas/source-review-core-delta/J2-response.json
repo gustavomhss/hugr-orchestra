@@ -1,0 +1,28 @@
+{
+  "verdict": "PASS",
+  "packet_sha256": "a7e945774e4af3deffe5e7a52f5ad6aae35f2e1f913952d413d343851c343725",
+  "members": [
+    {
+      "key": "s1.core.capability",
+      "body_sha256": "5ee66e805a1a8f51007f2c4462adb1f013115e5becdf1c654bda80b89172f4fd",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The current body distinguishes post-dispatch outcome_unknown from interruption retaining its Effect cause and requiring reconciliation, consistent with the native MCP README lines 100–106.",
+        "The supplied invocation and policy excerpts support the scoped frame, persistence, deny-floor and commit descriptions. The body distinguishes documented transport constraints and source observations from runtime verification."
+      ]
+    },
+    {
+      "key": "s1.core.extensions",
+      "body_sha256": "72b8de263f7d980dbbcfc6e586110a19b1a35d6d0d9bc43a73050056ad2c25eb",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The current body distinguishes standalone installation from boot publication before the shared flush, consistent with plugin.ts lines 86–88, 125–133 and 187–205.",
+        "The newly supplied integration.ts lines 536–558 show cancellation removing a pending attempt and closing its scope; lines 367–387 support expiry cleanup.",
+        "The body scopes its claims to registration and source observations, identifies delegated mechanisms as follow-up needs, and does not claim live execution."
+      ]
+    }
+  ],
+  "mandatory_findings": []
+}

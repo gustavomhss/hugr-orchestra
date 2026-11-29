@@ -1,0 +1,69 @@
+{
+  "role": "J2",
+  "stage": "eval",
+  "snapshot": "6471121ece989e134affed452321fb16ec08ca6dc6eae8b50492a36606247b31",
+  "prompt_sha256": "3f7507e2c345aecb92f449dae4ffaec6fd85d7a03c021d5c4eb4db109126d8b1",
+  "packet_sha256": "6471121ece989e134affed452321fb16ec08ca6dc6eae8b50492a36606247b31",
+  "reserved_oracle_sha256": "def870637df6df26d7bb648d6b673a51221b9908eb97318909cfbf2c923902aa",
+  "role_isolation": "independent stateless Responses API request, store=false",
+  "envelope": {
+    "envelopeId": "genesis-s1-s1-upper-exact-level-3",
+    "authorityId": "owner-s1-final-qualification-subscription-oauth",
+    "scope": "New bounded S1 units and independent evaluations only",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "route": "http",
+    "stages": [
+      "prod",
+      "eval"
+    ],
+    "limits": {
+      "attempts": 4,
+      "inFlight": 2
+    },
+    "retryPolicy": {
+      "maxRetries": 0,
+      "statuses": []
+    }
+  },
+  "attempt": {
+    "envelopeId": "genesis-s1-s1-upper-exact-level-3",
+    "logicalRequestId": "S1-source-review-upper-integration-J2",
+    "ordinal": 1
+  },
+  "passed": true,
+  "wire": {
+    "sent": 1,
+    "bodyDigest": "9242d7c8d727804a91895392a9902ae9b4c8dd925cbde3d75c2817cbb65f30bc",
+    "preForward": {
+      "state": "reserved",
+      "body_digest": "9242d7c8d727804a91895392a9902ae9b4c8dd925cbde3d75c2817cbb65f30bc",
+      "forward_intent": 1,
+      "forward_observed": 0
+    },
+    "status": 200,
+    "terminal": "response.completed",
+    "responseId": "resp_0ee252621e58577a016b0bc292507887d2b4b01160bcc37d0f",
+    "providerModel": "gpt-6.1-terra"
+  },
+  "outcomes": [
+    "economy-grant"
+  ],
+  "ledger": {
+    "state": "settled",
+    "route": "http",
+    "protocol": "responses",
+    "body_digest": "9242d7c8d727804a91895392a9902ae9b4c8dd925cbde3d75c2817cbb65f30bc",
+    "evidence_digest": "702f17efa5e45c28aaedcc84e4e4cd8efd23fe5bb4d90150e538dd59be68e6e2",
+    "terminal": true,
+    "forward_observed": true,
+    "usage": {
+      "inputTokens": 14555,
+      "outputTokens": 333,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 0
+    }
+  },
+  "output_sha256": "9993194a352c061938e6078c893278a79a6ef8ef6f706fe76ed51b15d796e19a",
+  "output": "{\n  \"verdict\": \"PASS\",\n  \"packet_sha256\": \"6471121ece989e134affed452321fb16ec08ca6dc6eae8b50492a36606247b31\",\n  \"members\": [\n    {\n      \"key\": \"s1.subslice05.integration.l3\",\n      \"body_sha256\": \"b457f8adf377bde19f577a9aeddcac8d2ef7c41b37d1b9c4491741f8b6a7cbe5\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The exact body addresses the frozen Libraries L3 flow need by connecting LLM, extension, storage, replay and configuration boundaries to concrete diagnostic and maintenance decisions.\",\n        \"All five declared direct predecessors match the supplied accepted body digests and have evidence of dual semantic acceptance. Their bodies support the claims promoted at this layer; navigation does not imply additional build ownership.\",\n        \"The body preserves distinctions between declared interfaces and actual host composition, provider configuration and the effective executor, library SQLite and Core persistence, and the inspected decoder and published schema.\",\n        \"It retains operational uncertainty for unknown outcomes, unobserved deployments, metadata-only sources, unconfirmed composition and limited fixtures. It does not present documentary evidence as product execution or an Atlas gate.\",\n        \"The frozen need has no existing body to recover; the body introduces no stale package counts, bindings or implied acceptances.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": []\n}"
+}

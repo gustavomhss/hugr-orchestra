@@ -1,0 +1,69 @@
+{
+  "role": "J2",
+  "stage": "eval",
+  "snapshot": "5b390d10e7da054700918a987001618b318198a14adc13a3390f04d9f620374e",
+  "prompt_sha256": "a7d140f6b5b13f4c5d840a70e1ea6f091c464757dc7d970ef4fdf0b3c36a7f7a",
+  "packet_sha256": "5b390d10e7da054700918a987001618b318198a14adc13a3390f04d9f620374e",
+  "reserved_oracle_sha256": "def870637df6df26d7bb648d6b673a51221b9908eb97318909cfbf2c923902aa",
+  "role_isolation": "independent stateless Responses API request, store=false",
+  "envelope": {
+    "envelopeId": "genesis-s1-s1-upper-exact-level-2h",
+    "authorityId": "owner-s1-final-qualification-subscription-oauth",
+    "scope": "New bounded S1 units and independent evaluations only",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "route": "http",
+    "stages": [
+      "prod",
+      "eval"
+    ],
+    "limits": {
+      "attempts": 2,
+      "inFlight": 2
+    },
+    "retryPolicy": {
+      "maxRetries": 0,
+      "statuses": []
+    }
+  },
+  "attempt": {
+    "envelopeId": "genesis-s1-s1-upper-exact-level-2h",
+    "logicalRequestId": "S1-source-review-upper-session-provider-flow-J2",
+    "ordinal": 1
+  },
+  "passed": true,
+  "wire": {
+    "sent": 1,
+    "bodyDigest": "d6cc425d33fa6e2e63259648094db3fa2628a87c2c7330fc14caac4f43e4101c",
+    "preForward": {
+      "state": "reserved",
+      "body_digest": "d6cc425d33fa6e2e63259648094db3fa2628a87c2c7330fc14caac4f43e4101c",
+      "forward_intent": 1,
+      "forward_observed": 0
+    },
+    "status": 200,
+    "terminal": "response.completed",
+    "responseId": "resp_07820f53a235128b016b0bc3387b9087d2a0d7474e84015d2a",
+    "providerModel": "gpt-6.1-terra"
+  },
+  "outcomes": [
+    "economy-grant"
+  ],
+  "ledger": {
+    "state": "settled",
+    "route": "http",
+    "protocol": "responses",
+    "body_digest": "d6cc425d33fa6e2e63259648094db3fa2628a87c2c7330fc14caac4f43e4101c",
+    "evidence_digest": "5ffbe2f3210308afbc7c0ee73ffdb022fcd380076966bd50b1da8d7bf25a4c3f",
+    "terminal": true,
+    "forward_observed": true,
+    "usage": {
+      "inputTokens": 16417,
+      "outputTokens": 418,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 0
+    }
+  },
+  "output_sha256": "243685d37a1e1560407b7d171df688a494d82aecd42d58a72fdb0ca46250dd03",
+  "output": "{\n  \"verdict\": \"PASS\",\n  \"packet_sha256\": \"5b390d10e7da054700918a987001618b318198a14adc13a3390f04d9f620374e\",\n  \"members\": [\n    {\n      \"key\": \"s1.l3.session-provider-flow\",\n      \"body_sha256\": \"07b4766a1d95dce78204b53febafc523cc46e0264733b793a7b8f7cd330eb7ee\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The exact body addresses the assigned L3 cross-component flow: it reconciles Session admission and execution, provider turns, tool authority and settlement, and economic evidence into concrete change and incident decisions.\",\n        \"All six declared direct build predecessors match supplied body digests and have documented dual acceptance. Their scoped bodies support the promoted claims; the navigation-only integration link is not treated as an ownership or build dependency.\",\n        \"The body preserves the recovered original's substantive operating distinctions, including input, local execution and tool invocation identities; context chronology; local versus provider-executed calls; partial effects; and reconciliation before ambiguous retries. It does not carry forward stale package counts, predecessor bindings or implied acceptances.\",\n        \"The source-supported boundaries remain qualified: process-local coordination is not a distributed lease, ExecutionHost does not automatically inherit ordinary-turn guarantees, catalog presence is not authorization, and transport failure is not proof of absent remote effect.\",\n        \"Provider preparation, final-route authentication, terminal evidence and economic settlement are kept distinct. The body directs maintainers to seek route-specific and destination evidence rather than claiming credential validation, remote compatibility or known usage.\",\n        \"The synthesis explicitly disclaims product execution, retries, provider changes, maintenance and Atlas consumption, and does not promote source-derived contracts into tested behavior or later-gate acceptance.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": []\n}"
+}

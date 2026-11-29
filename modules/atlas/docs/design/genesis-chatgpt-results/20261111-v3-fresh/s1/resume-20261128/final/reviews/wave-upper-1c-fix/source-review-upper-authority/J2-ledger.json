@@ -1,0 +1,69 @@
+{
+  "role": "J2",
+  "stage": "eval",
+  "snapshot": "1133215b2a8c23f462ea91be84eb3dfa029092b2034812dbbf6dd9461dcdb142",
+  "prompt_sha256": "5c40ea1d5765711e112f88460e0973ae303c1728dc526646f4f8db7d80fa0163",
+  "packet_sha256": "1133215b2a8c23f462ea91be84eb3dfa029092b2034812dbbf6dd9461dcdb142",
+  "reserved_oracle_sha256": "def870637df6df26d7bb648d6b673a51221b9908eb97318909cfbf2c923902aa",
+  "role_isolation": "independent stateless Responses API request, store=false",
+  "envelope": {
+    "envelopeId": "genesis-s1-s1-upper-exact-level-1c-fix",
+    "authorityId": "owner-s1-final-qualification-subscription-oauth",
+    "scope": "New bounded S1 units and independent evaluations only",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "route": "http",
+    "stages": [
+      "prod",
+      "eval"
+    ],
+    "limits": {
+      "attempts": 2,
+      "inFlight": 2
+    },
+    "retryPolicy": {
+      "maxRetries": 0,
+      "statuses": []
+    }
+  },
+  "attempt": {
+    "envelopeId": "genesis-s1-s1-upper-exact-level-1c-fix",
+    "logicalRequestId": "S1-source-review-upper-authority-J2",
+    "ordinal": 1
+  },
+  "passed": true,
+  "wire": {
+    "sent": 1,
+    "bodyDigest": "5432ffb63da10261223a56f37aa19214f9151c7a0592c8261139ffb0ece4b738",
+    "preForward": {
+      "state": "reserved",
+      "body_digest": "5432ffb63da10261223a56f37aa19214f9151c7a0592c8261139ffb0ece4b738",
+      "forward_intent": 1,
+      "forward_observed": 0
+    },
+    "status": 200,
+    "terminal": "response.completed",
+    "responseId": "resp_0f2d90fbdacda4d8016b0bc206e8dc87d2870fe31a4cb6c908",
+    "providerModel": "gpt-6.1-terra"
+  },
+  "outcomes": [
+    "economy-grant"
+  ],
+  "ledger": {
+    "state": "settled",
+    "route": "http",
+    "protocol": "responses",
+    "body_digest": "5432ffb63da10261223a56f37aa19214f9151c7a0592c8261139ffb0ece4b738",
+    "evidence_digest": "42b0d77fb221897bc27b4fa0dc4354ceb26296721db5ed382d503828590d501f",
+    "terminal": true,
+    "forward_observed": true,
+    "usage": {
+      "inputTokens": 21354,
+      "outputTokens": 370,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 0
+    }
+  },
+  "output_sha256": "aae6e5414063489e5539d27177918af4b757a41e2fae00dac58634e813f599a5",
+  "output": "{\n  \"verdict\": \"PASS\",\n  \"packet_sha256\": \"1133215b2a8c23f462ea91be84eb3dfa029092b2034812dbbf6dd9461dcdb142\",\n  \"members\": [\n    {\n      \"key\": \"s1.subslice02.authority.l2\",\n      \"body_sha256\": \"27d7cc16e08f55ac91dea6eebffcb24335a4cba7e41b778497656c8774797aa9\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The exact body addresses the frozen L2 component purpose: it connects tool registration and settlement, permission surfaces, plugin lifetime and capability authority to practical diagnostic decisions.\",\n        \"All seven declared direct predecessors have matching body digests and supplied J1 and J2 PASS receipts. Their bodies support the promoted distinctions; navigation entries do not require inferred ownership.\",\n        \"The body preserves the separation between typed and dynamic tools, configured permission and Session rules used by the runner, standalone and batched plugin reloads, and native capability authorization versus arbitrary plugins.\",\n        \"Its MCP guidance distinguishes post-dispatch outcome_unknown from interruption retaining its Effect cause, and directs reconciliation before retrying an ambiguous mutation. It does not treat cleanup as proof of no remote effect.\",\n        \"The diagnostic guidance calls for settlement and leaf-result evidence and abstains from claiming execution on the basis of announcement or connection alone. No tested behavior or later Atlas gate is asserted.\",\n        \"The frozen need has no existing body to recover; the reviewed body does not introduce stale package counts, predecessor bindings or implied acceptances.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": []\n}"
+}

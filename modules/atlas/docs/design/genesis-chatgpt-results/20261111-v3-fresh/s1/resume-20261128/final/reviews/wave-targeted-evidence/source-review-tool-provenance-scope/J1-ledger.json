@@ -1,0 +1,69 @@
+{
+  "role": "J1",
+  "stage": "eval",
+  "snapshot": "57d44defb70b3be6554bf03bbb2ebf751af8a213fe3466d53bc27728118f885a",
+  "prompt_sha256": "c8b7707935deff72d0e072d9dd22130ff9e7104fdc57a2a6a5015cf54cb2053d",
+  "packet_sha256": "57d44defb70b3be6554bf03bbb2ebf751af8a213fe3466d53bc27728118f885a",
+  "reserved_oracle_sha256": "a31fd16b4941689cebc1f5a989a6d2819d8606b2cc0a770c08ccb4802efc232f",
+  "role_isolation": "independent stateless Responses API request, store=false",
+  "envelope": {
+    "envelopeId": "genesis-s1-s1-targeted-known-finding-closure-v4",
+    "authorityId": "owner-s1-final-qualification-subscription-oauth",
+    "scope": "New bounded S1 units and independent evaluations only",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "route": "http",
+    "stages": [
+      "prod",
+      "eval"
+    ],
+    "limits": {
+      "attempts": 6,
+      "inFlight": 2
+    },
+    "retryPolicy": {
+      "maxRetries": 0,
+      "statuses": []
+    }
+  },
+  "attempt": {
+    "envelopeId": "genesis-s1-s1-targeted-known-finding-closure-v4",
+    "logicalRequestId": "S1-source-review-tool-provenance-scope-J1",
+    "ordinal": 1
+  },
+  "passed": true,
+  "wire": {
+    "sent": 1,
+    "bodyDigest": "532d4b4e8f825e953bdd7dbc16d44187709005e131f404b09fd7faf94f940111",
+    "preForward": {
+      "state": "reserved",
+      "body_digest": "532d4b4e8f825e953bdd7dbc16d44187709005e131f404b09fd7faf94f940111",
+      "forward_intent": 1,
+      "forward_observed": 0
+    },
+    "status": 200,
+    "terminal": "response.completed",
+    "responseId": "resp_05e9fa698c0c4d5e016b0bc127591487d29110b89727203d23",
+    "providerModel": "gpt-6.1-terra"
+  },
+  "outcomes": [
+    "economy-grant"
+  ],
+  "ledger": {
+    "state": "settled",
+    "route": "http",
+    "protocol": "responses",
+    "body_digest": "532d4b4e8f825e953bdd7dbc16d44187709005e131f404b09fd7faf94f940111",
+    "evidence_digest": "eeeb38a83c625083f08feb05ae338f09911e9f1a9668b52c9f8d515ace75b10f",
+    "terminal": true,
+    "forward_observed": true,
+    "usage": {
+      "inputTokens": 23319,
+      "outputTokens": 1275,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 282
+    }
+  },
+  "output_sha256": "71ceb911ea47b7d1a115f98145abd93fc6f4337a059eb26fdcbdd71517f0ed80",
+  "output": "{\n  \"verdict\": \"REQUEST_EVIDENCE\",\n  \"packet_sha256\": \"57d44defb70b3be6554bf03bbb2ebf751af8a213fe3466d53bc27728118f885a\",\n  \"members\": [\n    {\n      \"key\": \"s1.subslice02.tools-security-completion\",\n      \"body_sha256\": \"ea7b09e4a88d3e0d1670b6fa2a2ec91bc14e5dd7da30a26735a2da9e4bc48089\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The revised body limits its source discussion to selected inspected paths and no longer claims independently verified full-byte, hash, blob and capture-receipt reconciliation.\",\n        \"It no longer claims a complete 424-path disposition inventory or asserts cross-slice population acceptance; omitted leaves require targeted reading.\",\n        \"It treats earlier Core bodies as provenance without asserting their acceptance status or an unsupported capabilities-complement cross-reference.\",\n        \"The supplied permission and output-store literals support the configured-deny ordering and the distinction between empty content and file-only content. The paginated-read literal supports the per-line truncation distinction.\",\n        \"The prior J1 evidence supports the retained write/edit, physical-path and Lean-gate distinctions. The body does not infer execution or product acceptance.\"\n      ]\n    },\n    {\n      \"key\": \"s1.subslice02.extensions-completion\",\n      \"body_sha256\": \"801e4fb6ab4847fe1161ccc6037b4cce81ac090800312378fc678ce12ee6c796\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The revised body restricts its MCP description to the ordinary Location route and directs the reader to the native-capability owner rather than asserting the previously unsupported capabilities-host properties.\",\n        \"It no longer claims independently verified full-file hash and blob bindings or whole-population reconciliation. Unread leaves remain outside its claims.\",\n        \"The supplied plugin literal supports the distinction between standalone reload settlement and deferred boot flushing. The skill-discovery literal supports the narrower origin and relative-path checks.\",\n        \"The supplied MCP literal supports dynamic tool registration and permission assertion for the ordinary route; the body does not promote static reading into runtime success.\",\n        \"The prior J1 evidence supports the retained OAuth callback distinction and the separation of saved credentials from a pending in-memory authorization flow.\"\n      ]\n    },\n    {\n      \"key\": \"s1.subslice02.capability-completion\",\n      \"body_sha256\": \"c97fa6532f7a380090725c57bd1791978258612a80b621889ffe86abdef4df18\",\n      \"verdict\": \"REQUEST_EVIDENCE\",\n      \"mandatory_findings\": [\n        {\n          \"criterion\": \"L1-FIDELITY\",\n          \"claim\": \"The indexed capability source observations are attributed to revision 1cde2ff7a71bcf7aecb5d030917b577165135d38, with the capture catalogue offered for reconstructing provenance.\",\n          \"evidence\": \"The prior J1 decision required either exact captured bytes and pin-to-blob verification records or an explicit qualification that source-pin and byte/blob agreement was unverified. The current packet supplies selected literals and prior decisions, not the complete captured bytes or underlying pin-to-blob records; the body does not explicitly qualify source-pin agreement as unverified.\",\n          \"action\": \"Provide verifiable captured bytes and applicable pin-to-blob and capture records for the indexed source claims, or explicitly qualify source-pin and full-byte/blob agreement as unverified while retaining the narrower observations supported by the supplied excerpts.\"\n        }\n      ],\n      \"evidence\": [\n        \"The policy literal supports the corrected limit of 16 permits per commitMany call and the persisted-state and deny revalidation described in the body.\",\n        \"The prior J1 evidence supports the corrected distinction between transport host checks and path/query supplied by the host selection.\",\n        \"The revised body does not claim integral reading of the capability population or assert cross-slice population acceptance; it retains specific unread implementation boundaries.\",\n        \"The body preserves the historical candidate as provenance without certifying its acceptance status and does not claim runtime execution.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": [\n    {\n      \"member\": \"s1.subslice02.capability-completion\",\n      \"criterion\": \"L1-FIDELITY\",\n      \"action\": \"Provide the source-pin and capture verification evidence, or explicitly qualify source-pin and full-byte/blob agreement as unverified.\"\n    }\n  ]\n}"
+}

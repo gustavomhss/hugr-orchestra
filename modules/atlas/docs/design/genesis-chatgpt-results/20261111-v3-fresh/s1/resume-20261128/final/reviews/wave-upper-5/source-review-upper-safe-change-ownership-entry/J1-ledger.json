@@ -1,0 +1,69 @@
+{
+  "role": "J1",
+  "stage": "eval",
+  "snapshot": "53bac05e1fcd9ee53341bbe31b496cab9f9b168a59a350e3be5d15cf54a268fe",
+  "prompt_sha256": "1f446f762dd52a4b77df52129192531c40c456eeb7b7dfc0d94e4fee7dec859e",
+  "packet_sha256": "53bac05e1fcd9ee53341bbe31b496cab9f9b168a59a350e3be5d15cf54a268fe",
+  "reserved_oracle_sha256": "def870637df6df26d7bb648d6b673a51221b9908eb97318909cfbf2c923902aa",
+  "role_isolation": "independent stateless Responses API request, store=false",
+  "envelope": {
+    "envelopeId": "genesis-s1-s1-upper-exact-level-5",
+    "authorityId": "owner-s1-final-qualification-subscription-oauth",
+    "scope": "New bounded S1 units and independent evaluations only",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "route": "http",
+    "stages": [
+      "prod",
+      "eval"
+    ],
+    "limits": {
+      "attempts": 2,
+      "inFlight": 2
+    },
+    "retryPolicy": {
+      "maxRetries": 0,
+      "statuses": []
+    }
+  },
+  "attempt": {
+    "envelopeId": "genesis-s1-s1-upper-exact-level-5",
+    "logicalRequestId": "S1-source-review-upper-safe-change-ownership-entry-J1",
+    "ordinal": 1
+  },
+  "passed": true,
+  "wire": {
+    "sent": 1,
+    "bodyDigest": "35960b4a2da49769f4996192463825630fc593f0b30f5471c277e99b7725601c",
+    "preForward": {
+      "state": "reserved",
+      "body_digest": "35960b4a2da49769f4996192463825630fc593f0b30f5471c277e99b7725601c",
+      "forward_intent": 1,
+      "forward_observed": 0
+    },
+    "status": 200,
+    "terminal": "response.completed",
+    "responseId": "resp_0b4f997375e556d2016b0bc423ea9887d28a6ca7a544066727",
+    "providerModel": "gpt-6.1-terra"
+  },
+  "outcomes": [
+    "economy-grant"
+  ],
+  "ledger": {
+    "state": "settled",
+    "route": "http",
+    "protocol": "responses",
+    "body_digest": "35960b4a2da49769f4996192463825630fc593f0b30f5471c277e99b7725601c",
+    "evidence_digest": "a470c9d11a1f50c4fc405dd030a86d668d4962988a223c363efb19577b1c9c5c",
+    "terminal": true,
+    "forward_observed": true,
+    "usage": {
+      "inputTokens": 48361,
+      "outputTokens": 524,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 0
+    }
+  },
+  "output_sha256": "5096a0f099c054d65cc40576dbbcf2852c086d67c26b58305b032cc9c899435c",
+  "output": "{\n  \"verdict\": \"PASS\",\n  \"packet_sha256\": \"53bac05e1fcd9ee53341bbe31b496cab9f9b168a59a350e3be5d15cf54a268fe\",\n  \"members\": [\n    {\n      \"key\": \"s1.l4.safe-change\",\n      \"body_sha256\": \"99f2b5235f5eefb722fc72a9ec44b2c81b17411bd4386d89ce44e4fc644e6d1f\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The exact body addresses the assigned L4 Session maintenance need with concrete change routes, verification obligations, stop conditions and abstentions.\",\n        \"All ten declared direct predecessor keys and digests match supplied records with dual acceptance. The accepted bodies support the promoted Session, API generation, persistence, runtime and evidence boundaries.\",\n        \"The recovered procedure’s substantive maintenance guidance is retained while obsolete predecessor bindings and package-count claims are removed. The EventV2 guidance directs investigation of the applicable branches rather than asserting an incomplete replay order.\",\n        \"Source-derived guidance is distinguished from executed generation, tests, maintenance and product behavior; runtime, consumer and Atlas gates remain separate.\"\n      ]\n    },\n    {\n      \"key\": \"s1.l4.ownership-entry\",\n      \"body_sha256\": \"22f59f0b4935ad6ffbceca24fe6e83d50031479c0b34e06b9805479dad1ecd65\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The exact body fulfills the assigned L4 union-entry need with a finite object-to-owner routing table, specific handoff evidence, escalation and abstention decisions across the selected subslices.\",\n        \"All eight declared direct predecessor keys and digests match supplied records with dual acceptance. Navigation, including the sibling safe-change procedure, is not treated as inferred build ownership or acceptance.\",\n        \"The recovered entry’s substantive routing purpose is preserved without carrying forward obsolete package counts or implied bindings and acceptances. Its five-subslice description does not claim that navigational depth establishes semantic coverage.\",\n        \"The body separates observed facts, source inference, proposed procedures and pending checks, and does not claim product execution, current availability or later Atlas-gate success.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": []\n}"
+}

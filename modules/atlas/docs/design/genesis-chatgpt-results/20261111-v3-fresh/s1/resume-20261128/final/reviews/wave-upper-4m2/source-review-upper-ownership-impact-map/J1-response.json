@@ -1,0 +1,21 @@
+{
+  "verdict": "PASS",
+  "packet_sha256": "c62872950fbe91c10884e7633c795fb382dfd316e56beae6d5af4c4e3aeb02fc",
+  "members": [
+    {
+      "key": "s1.l3.ownership-impact-map",
+      "body_sha256": "7c5d80d7fefbd788c2573f7c2d57c0f645a67814999086a53aad81bd428bf2fe",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The exact body identifies the assigned key and baseline and fulfills the L3 ownership need through a five-subslice change map, concrete review owners, evidence boundaries and an impact procedure that distinguishes build dependencies from navigation.",
+        "The 13 declared direct dependencies match the supplied predecessor body digests and have documented dual acceptance. Their bodies support the promoted claims about Session, authority, automation, research, runtime, API, libraries, configuration, generation, streams and recording.",
+        "The synthesis retains the recovered map’s substantive maintenance purpose and principal cross-boundary guidance without carrying forward its stale eight-predecessor bindings, package counts or implied acceptances. The recovered original and its provenance are supplied separately.",
+        "The body preserves material limitations, including admission versus remote outcome, live versus durable events, configured permission versus Session rules, PTY environment qualifications, distinct persistence and recorder contracts, and staging versus promotion.",
+        "Its propagation guidance compares the validated consumer-visible result, including authority, validity, gaps and evidence identity, and keeps unavailable dependent evidence in HOLD; it does not treat navigation as a build dependency.",
+        "Source-derived mechanisms and maintenance instructions are distinguished from executed tests, product behavior, consumer use and later Atlas gates."
+      ]
+    }
+  ],
+  "mandatory_findings": []
+}

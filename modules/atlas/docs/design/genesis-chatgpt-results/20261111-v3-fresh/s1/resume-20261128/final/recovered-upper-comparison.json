@@ -1,0 +1,292 @@
+{
+  "schema": "genesis-s1-unselected-recovered-comparison/v1",
+  "originals": [
+    {
+      "original": "s1.l3.persistence-evidence-failures",
+      "sha256": "de4c070a6c99b11cbe5e8a85403769fd388da53215233a02774c3a1869e4f3a2",
+      "original_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/recovered-upper/bodies/s1.l3.persistence-evidence-failures.md",
+      "disposition": "original retained; frozen selected package uses the reviewed current synthesis",
+      "sections": [
+        {
+          "retained_original_section": "1. Quatro perguntas que “tem registro” não responde sozinho",
+          "current_destinations": [
+            {
+              "key": "s1.subslice01.session-lifecycle.l2",
+              "body_sha256": "4fe8542015f2639ae9089b9e6c7a35bb5091acc47d968b39f4e67764674264e9",
+              "accepted_current_corpus": true
+            },
+            {
+              "key": "s1.subslice05.integration.l3",
+              "body_sha256": "b457f8adf377bde19f577a9aeddcac8d2ef7c41b37d1b9c4491741f8b6a7cbe5",
+              "accepted_current_corpus": true
+            }
+          ],
+          "replacement_scope": "operating decision and linked limitations; old numbers, recency and historic acceptance stay historical"
+        },
+        {
+          "retained_original_section": "2. Separar atomicidade local de continuidade do trabalho",
+          "current_destinations": [
+            {
+              "key": "s1.subslice01.session-lifecycle.l2",
+              "body_sha256": "4fe8542015f2639ae9089b9e6c7a35bb5091acc47d968b39f4e67764674264e9",
+              "accepted_current_corpus": true
+            },
+            {
+              "key": "s1.subslice05.storage-evidence.l2",
+              "body_sha256": "00d7d75ec6663c382bc8655c6b993d9da29dc4a205691a5f5158c882e1672d40",
+              "accepted_current_corpus": true
+            }
+          ],
+          "replacement_scope": "operating decision and linked limitations; old numbers, recency and historic acceptance stay historical"
+        },
+        {
+          "retained_original_section": "3. Replay de domínio, de transporte e de terminal não têm a mesma igualdade",
+          "current_destinations": [
+            {
+              "key": "s1.l3.ownership-impact-map",
+              "body_sha256": "7c5d80d7fefbd788c2573f7c2d57c0f645a67814999086a53aad81bd428bf2fe",
+              "accepted_current_corpus": true
+            },
+            {
+              "key": "s1.subslice05.storage-evidence.l2",
+              "body_sha256": "00d7d75ec6663c382bc8655c6b993d9da29dc4a205691a5f5158c882e1672d40",
+              "accepted_current_corpus": true
+            },
+            {
+              "key": "s1.l2.runtime-ownership",
+              "body_sha256": "aafac31bec0f6830bed0bf0dc5496dacd9284422c2cedad3872beddd9a17a9be",
+              "accepted_current_corpus": true
+            }
+          ],
+          "replacement_scope": "operating decision and linked limitations; old numbers, recency and historic acceptance stay historical"
+        },
+        {
+          "retained_original_section": "4. Falha ou cancelamento local não prova não execução remota",
+          "current_destinations": [
+            {
+              "key": "s1.l3.session-provider-flow",
+              "body_sha256": "07b4766a1d95dce78204b53febafc523cc46e0264733b793a7b8f7cd330eb7ee",
+              "accepted_current_corpus": true
+            },
+            {
+              "key": "s1.l2.runtime-ownership",
+              "body_sha256": "aafac31bec0f6830bed0bf0dc5496dacd9284422c2cedad3872beddd9a17a9be",
+              "accepted_current_corpus": true
+            }
+          ],
+          "replacement_scope": "operating decision and linked limitations; old numbers, recency and historic acceptance stay historical"
+        },
+        {
+          "retained_original_section": "5. Preparar investigação sem transformar lacuna em gravação nova",
+          "current_destinations": [
+            {
+              "key": "s1.l4.safe-change",
+              "body_sha256": "1dfc5d41cbc5fc54019337052efe7beeff8fe695b81e41f23760c40adb715e09",
+              "accepted_current_corpus": true
+            },
+            {
+              "key": "s1.subslice05.ownership.l4",
+              "body_sha256": "7f1b6d4ab4d3c7bc1c9c83cef75d1fdc2f433b50c1020ab6ef886a62ec4886e7",
+              "accepted_current_corpus": true
+            }
+          ],
+          "replacement_scope": "operating decision and linked limitations; old numbers, recency and historic acceptance stay historical"
+        },
+        {
+          "retained_original_section": "6. Atualidade, recorte e truncamento produzem ausências diferentes",
+          "current_destinations": [
+            {
+              "key": "s1.subslice01.session-lifecycle.l2",
+              "body_sha256": "4fe8542015f2639ae9089b9e6c7a35bb5091acc47d968b39f4e67764674264e9",
+              "accepted_current_corpus": true
+            },
+            {
+              "key": "s1.l3.ownership-impact-map",
+              "body_sha256": "7c5d80d7fefbd788c2573f7c2d57c0f645a67814999086a53aad81bd428bf2fe",
+              "accepted_current_corpus": true
+            },
+            {
+              "key": "s1.subslice05.storage-evidence.l2",
+              "body_sha256": "00d7d75ec6663c382bc8655c6b993d9da29dc4a205691a5f5158c882e1672d40",
+              "accepted_current_corpus": true
+            }
+          ],
+          "replacement_scope": "operating decision and linked limitations; old numbers, recency and historic acceptance stay historical"
+        },
+        {
+          "retained_original_section": "7. Recuperação e migração: não ultrapassar a transação que existe",
+          "current_destinations": [
+            {
+              "key": "s1.subslice01.session-state-completion",
+              "body_sha256": "63e94f9f51888a6da00033ebc5c02c76ba24da2a1671b50bc3b57174691920a6",
+              "accepted_current_corpus": true
+            },
+            {
+              "key": "s1.subslice05.storage-evidence.l2",
+              "body_sha256": "00d7d75ec6663c382bc8655c6b993d9da29dc4a205691a5f5158c882e1672d40",
+              "accepted_current_corpus": true
+            }
+          ],
+          "replacement_scope": "operating decision and linked limitations; old numbers, recency and historic acceptance stay historical"
+        },
+        {
+          "retained_original_section": "8. Limites herdados e estado desta produção",
+          "current_destinations": [
+            {
+              "key": "s1.l4.ownership-entry",
+              "body_sha256": "22f59f0b4935ad6ffbceca24fe6e83d50031479c0b34e06b9805479dad1ecd65",
+              "accepted_current_corpus": true
+            },
+            {
+              "key": "s1.subslice05.ownership.l4",
+              "body_sha256": "7f1b6d4ab4d3c7bc1c9c83cef75d1fdc2f433b50c1020ab6ef886a62ec4886e7",
+              "accepted_current_corpus": true
+            }
+          ],
+          "replacement_scope": "operating decision and linked limitations; old numbers, recency and historic acceptance stay historical"
+        }
+      ]
+    },
+    {
+      "original": "s1.l4.diagnosis-maintenance",
+      "sha256": "8ab87cd4bbebb0cb902e3b59657237a6b42b015f0376fa921385bd6d13f9e493",
+      "original_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/recovered-upper/bodies/s1.l4.diagnosis-maintenance.md",
+      "disposition": "original retained; frozen selected package uses the reviewed current synthesis",
+      "sections": [
+        {
+          "retained_original_section": "Referências de decisão",
+          "current_destinations": [
+            {
+              "key": "s1.l4.ownership-entry",
+              "body_sha256": "22f59f0b4935ad6ffbceca24fe6e83d50031479c0b34e06b9805479dad1ecd65",
+              "accepted_current_corpus": true
+            },
+            {
+              "key": "s1.l3.ownership-impact-map",
+              "body_sha256": "7c5d80d7fefbd788c2573f7c2d57c0f645a67814999086a53aad81bd428bf2fe",
+              "accepted_current_corpus": true
+            }
+          ],
+          "replacement_scope": "operating decision and linked limitations; old numbers, recency and historic acceptance stay historical"
+        },
+        {
+          "retained_original_section": "1. Abrir o caso sem produzir efeitos novos",
+          "current_destinations": [
+            {
+              "key": "s1.l4.ownership-entry",
+              "body_sha256": "22f59f0b4935ad6ffbceca24fe6e83d50031479c0b34e06b9805479dad1ecd65",
+              "accepted_current_corpus": true
+            },
+            {
+              "key": "s1.l4.safe-change",
+              "body_sha256": "1dfc5d41cbc5fc54019337052efe7beeff8fe695b81e41f23760c40adb715e09",
+              "accepted_current_corpus": true
+            }
+          ],
+          "replacement_scope": "operating decision and linked limitations; old numbers, recency and historic acceptance stay historical"
+        },
+        {
+          "retained_original_section": "2. Escolher o ramo pela última fronteira comprovada",
+          "current_destinations": [
+            {
+              "key": "s1.l4.ownership-entry",
+              "body_sha256": "22f59f0b4935ad6ffbceca24fe6e83d50031479c0b34e06b9805479dad1ecd65",
+              "accepted_current_corpus": true
+            },
+            {
+              "key": "s1.subslice02.ownership.l4",
+              "body_sha256": "04413e4b430a8b8040de8028adb7426ddc2459fc8e8c83f68df301b2cd7fed55",
+              "accepted_current_corpus": true
+            },
+            {
+              "key": "s1.subslice05.ownership.l4",
+              "body_sha256": "7f1b6d4ab4d3c7bc1c9c83cef75d1fdc2f433b50c1020ab6ef886a62ec4886e7",
+              "accepted_current_corpus": true
+            },
+            {
+              "key": "s1.l3.session-provider-flow",
+              "body_sha256": "07b4766a1d95dce78204b53febafc523cc46e0264733b793a7b8f7cd330eb7ee",
+              "accepted_current_corpus": true
+            }
+          ],
+          "replacement_scope": "operating decision and linked limitations; old numbers, recency and historic acceptance stay historical"
+        },
+        {
+          "retained_original_section": "3. Discrepâncias de cliente, configuração e coordenação",
+          "current_destinations": [
+            {
+              "key": "s1.l3.ownership-impact-map",
+              "body_sha256": "7c5d80d7fefbd788c2573f7c2d57c0f645a67814999086a53aad81bd428bf2fe",
+              "accepted_current_corpus": true
+            },
+            {
+              "key": "s1.subslice01.session-lifecycle.l2",
+              "body_sha256": "4fe8542015f2639ae9089b9e6c7a35bb5091acc47d968b39f4e67764674264e9",
+              "accepted_current_corpus": true
+            },
+            {
+              "key": "s1.l4.ownership-entry",
+              "body_sha256": "22f59f0b4935ad6ffbceca24fe6e83d50031479c0b34e06b9805479dad1ecd65",
+              "accepted_current_corpus": true
+            }
+          ],
+          "replacement_scope": "operating decision and linked limitations; old numbers, recency and historic acceptance stay historical"
+        },
+        {
+          "retained_original_section": "4. Usar teste ou fixture como evidência, não como substituto do incidente",
+          "current_destinations": [
+            {
+              "key": "s1.l4.safe-change",
+              "body_sha256": "1dfc5d41cbc5fc54019337052efe7beeff8fe695b81e41f23760c40adb715e09",
+              "accepted_current_corpus": true
+            },
+            {
+              "key": "s1.subslice02.ownership.l4",
+              "body_sha256": "04413e4b430a8b8040de8028adb7426ddc2459fc8e8c83f68df301b2cd7fed55",
+              "accepted_current_corpus": true
+            },
+            {
+              "key": "s1.subslice05.ownership.l4",
+              "body_sha256": "7f1b6d4ab4d3c7bc1c9c83cef75d1fdc2f433b50c1020ab6ef886a62ec4886e7",
+              "accepted_current_corpus": true
+            }
+          ],
+          "replacement_scope": "operating decision and linked limitations; old numbers, recency and historic acceptance stay historical"
+        },
+        {
+          "retained_original_section": "5. Fechar a investigação e manter conhecimento utilizável",
+          "current_destinations": [
+            {
+              "key": "s1.l4.safe-change",
+              "body_sha256": "1dfc5d41cbc5fc54019337052efe7beeff8fe695b81e41f23760c40adb715e09",
+              "accepted_current_corpus": true
+            },
+            {
+              "key": "s1.l4.ownership-entry",
+              "body_sha256": "22f59f0b4935ad6ffbceca24fe6e83d50031479c0b34e06b9805479dad1ecd65",
+              "accepted_current_corpus": true
+            }
+          ],
+          "replacement_scope": "operating decision and linked limitations; old numbers, recency and historic acceptance stay historical"
+        },
+        {
+          "retained_original_section": "6. Limites que acompanham cada uso",
+          "current_destinations": [
+            {
+              "key": "s1.l4.safe-change",
+              "body_sha256": "1dfc5d41cbc5fc54019337052efe7beeff8fe695b81e41f23760c40adb715e09",
+              "accepted_current_corpus": true
+            },
+            {
+              "key": "s1.l4.ownership-entry",
+              "body_sha256": "22f59f0b4935ad6ffbceca24fe6e83d50031479c0b34e06b9805479dad1ecd65",
+              "accepted_current_corpus": true
+            }
+          ],
+          "replacement_scope": "operating decision and linked limitations; old numbers, recency and historic acceptance stay historical"
+        }
+      ]
+    }
+  ],
+  "counts_changed": false
+}

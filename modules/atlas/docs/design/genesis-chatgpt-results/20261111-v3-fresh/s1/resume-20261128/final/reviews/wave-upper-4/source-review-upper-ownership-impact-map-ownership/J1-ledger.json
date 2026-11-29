@@ -1,0 +1,69 @@
+{
+  "role": "J1",
+  "stage": "eval",
+  "snapshot": "88483bd60356084304b8f9ae14fb7ad63f171dda3ff731ea2999d48982c79efa",
+  "prompt_sha256": "24a8950748a8f5f118c98d2c23f671173bd3baca1914e5cf1c38e0134058b3ae",
+  "packet_sha256": "88483bd60356084304b8f9ae14fb7ad63f171dda3ff731ea2999d48982c79efa",
+  "reserved_oracle_sha256": "def870637df6df26d7bb648d6b673a51221b9908eb97318909cfbf2c923902aa",
+  "role_isolation": "independent stateless Responses API request, store=false",
+  "envelope": {
+    "envelopeId": "genesis-s1-s1-upper-exact-level-4",
+    "authorityId": "owner-s1-final-qualification-subscription-oauth",
+    "scope": "New bounded S1 units and independent evaluations only",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "route": "http",
+    "stages": [
+      "prod",
+      "eval"
+    ],
+    "limits": {
+      "attempts": 2,
+      "inFlight": 2
+    },
+    "retryPolicy": {
+      "maxRetries": 0,
+      "statuses": []
+    }
+  },
+  "attempt": {
+    "envelopeId": "genesis-s1-s1-upper-exact-level-4",
+    "logicalRequestId": "S1-source-review-upper-ownership-impact-map-ownership-J1",
+    "ordinal": 1
+  },
+  "passed": true,
+  "wire": {
+    "sent": 1,
+    "bodyDigest": "df2717438efadf21b3bbfd4aea099e6fc6140904808b865ac8a131689c16cdc5",
+    "preForward": {
+      "state": "reserved",
+      "body_digest": "df2717438efadf21b3bbfd4aea099e6fc6140904808b865ac8a131689c16cdc5",
+      "forward_intent": 1,
+      "forward_observed": 0
+    },
+    "status": 200,
+    "terminal": "response.completed",
+    "responseId": "resp_079939ea3682ecbb016b0bc30b18e487d2a7ff2f6d957e389f",
+    "providerModel": "gpt-6.1-terra"
+  },
+  "outcomes": [
+    "economy-grant"
+  ],
+  "ledger": {
+    "state": "settled",
+    "route": "http",
+    "protocol": "responses",
+    "body_digest": "df2717438efadf21b3bbfd4aea099e6fc6140904808b865ac8a131689c16cdc5",
+    "evidence_digest": "84cd835b9e298ade15a923089a9452704ef2243800ba8a35c57a3240061653ee",
+    "terminal": true,
+    "forward_observed": true,
+    "usage": {
+      "inputTokens": 36767,
+      "outputTokens": 1017,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 0
+    }
+  },
+  "output_sha256": "11c0c7647e6743667283e279ea1e0407b270b21e17f6f293fdc2f736c0c11a16",
+  "output": "{\n  \"verdict\": \"FIX-FIRST\",\n  \"packet_sha256\": \"88483bd60356084304b8f9ae14fb7ad63f171dda3ff731ea2999d48982c79efa\",\n  \"members\": [\n    {\n      \"key\": \"s1.l3.ownership-impact-map\",\n      \"body_sha256\": \"f23c470e33a38a48db33c4054b7af509507af65e97fb4d228cbff2096ebac1ba\",\n      \"verdict\": \"FIX-FIRST\",\n      \"mandatory_findings\": [\n        {\n          \"claim\": \"The map is built over exactly eight accepted L2 inputs.\",\n          \"evidence\": \"The declared dependency list contains nine distinct bodies: [C] comprises two bodies, and [X] is s1.subslice05.integration.l3, an L3. The body repeats both “oito L2” and “exatamente esses oito.”\",\n          \"action\": \"Correct the input count and layers throughout, including the introductory and build-dependency statements, while retaining the exact declared predecessor identities.\"\n        },\n        {\n          \"claim\": \"The recovered map's substantive technical synthesis and source attribution remain valid under the replacement predecessor bindings.\",\n          \"evidence\": \"The recovered original attributes its detailed claims to eight differently named, pinned bodies and their sections. The revised body substitutes new keys but retains citations such as [X, “Do programa”/“OpenAPI”/“SQLite”/“Recorder”] and [C, “Location”/“Uma operação”/“Reutilização”]. The supplied replacement X is a short integration L3 without those sections or the detailed OpenAPI, transaction and recorder claims; the two supplied C bodies are automation and research flows and do not supply all of the cited Location/configuration and reuse claims. For example, the map states that OpenAPI serializes/authenticates through host capability and that a generic SQL adapter offers savepoint and cleanup behavior, but the declared X body does not establish those details.\",\n          \"action\": \"Reconcile each retained technical claim and citation against the exact replacement bodies. Add the appropriately accepted direct predecessors and exact bindings where needed, or narrow/remove unsupported claims and preserve their limitations; do not treat transitive or navigation references as direct evidence.\"\n        },\n        {\n          \"claim\": \"Research verifies identity and placement rather than source truth.\",\n          \"evidence\": \"The accepted research-flow distinguishes verified locator/address and identity from propositional truth. It separately describes placement and access checks; it does not generally establish that research verifies the truth or correctness of source placement.\",\n          \"action\": \"State the narrower supported locator/address and identity checks and retain the explicit limitation that they do not establish propositional truth.\"\n        }\n      ],\n      \"evidence\": [\n        \"The frozen need requires reuse of the recovered ownership map, reconciliation across all five subslices, and separation of actual build dependencies from navigation.\",\n        \"The exact declared dependency digests match the supplied predecessor records, which carry dual acceptance evidence; that acceptance does not by itself support claims absent from the exact bodies.\",\n        \"The map supplies practical ownership and invalidation guidance and explicitly separates documentary knowledge from product execution and later gates, but its stale count/layer and replacement-source fidelity prevent acceptance.\"\n      ]\n    },\n    {\n      \"key\": \"s1.subslice05.ownership.l4\",\n      \"body_sha256\": \"7f1b6d4ab4d3c7bc1c9c83cef75d1fdc2f433b50c1020ab6ef886a62ec4886e7\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The exact body addresses the frozen Libraries maintenance purpose through owner selection, diagnostic evidence, change impact, abstention, and the three assigned maintenance scenarios.\",\n        \"Both declared direct predecessors match supplied body digests and have exact dual acceptance evidence. The additional storage predecessor supports the specific executeStream and recorder-mode guidance; navigation does not imply additional build ownership.\",\n        \"The maintenance scenarios preserve the public contract's source-change, semantic-authority-change, and non-code/membership distinctions, including released Atlas and exact-artifact proof requirements and HOLD for unsupported branches.\",\n        \"The body distinguishes source, fixture, test read and execution receipt, retains metadata-only and unconfirmed-composition limits, and states that the maintenance recipes still require execution and receipts.\",\n        \"The frozen need identifies no recovered original for this member; no product execution or later Atlas gate success is asserted.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": [\n    {\n      \"member\": \"s1.l3.ownership-impact-map\",\n      \"action\": \"Correct the stale predecessor count and layer claims and reconcile retained technical claims and citations with the exact accepted replacement predecessors before acceptance.\"\n    }\n  ]\n}"
+}

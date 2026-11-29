@@ -1,0 +1,69 @@
+{
+  "role": "J1",
+  "stage": "eval",
+  "snapshot": "c62872950fbe91c10884e7633c795fb382dfd316e56beae6d5af4c4e3aeb02fc",
+  "prompt_sha256": "b9dd71d201f34962ea0663e56ec0856fd252299d833660fb2d8e3bb3fa9a1b6c",
+  "packet_sha256": "c62872950fbe91c10884e7633c795fb382dfd316e56beae6d5af4c4e3aeb02fc",
+  "reserved_oracle_sha256": "def870637df6df26d7bb648d6b673a51221b9908eb97318909cfbf2c923902aa",
+  "role_isolation": "independent stateless Responses API request, store=false",
+  "envelope": {
+    "envelopeId": "genesis-s1-s1-upper-exact-level-4m2",
+    "authorityId": "owner-s1-final-qualification-subscription-oauth",
+    "scope": "New bounded S1 units and independent evaluations only",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "route": "http",
+    "stages": [
+      "prod",
+      "eval"
+    ],
+    "limits": {
+      "attempts": 4,
+      "inFlight": 2
+    },
+    "retryPolicy": {
+      "maxRetries": 0,
+      "statuses": []
+    }
+  },
+  "attempt": {
+    "envelopeId": "genesis-s1-s1-upper-exact-level-4m2",
+    "logicalRequestId": "S1-source-review-upper-ownership-impact-map-J1",
+    "ordinal": 1
+  },
+  "passed": true,
+  "wire": {
+    "sent": 1,
+    "bodyDigest": "50d040bd7abcb968e6318037da3b6b5e168166a35e247a66b32eeccab9db935e",
+    "preForward": {
+      "state": "reserved",
+      "body_digest": "50d040bd7abcb968e6318037da3b6b5e168166a35e247a66b32eeccab9db935e",
+      "forward_intent": 1,
+      "forward_observed": 0
+    },
+    "status": 200,
+    "terminal": "response.completed",
+    "responseId": "resp_08c97e3f69aa2f0e016b0bc3fb842887d2961d6cc29d1e3a40",
+    "providerModel": "gpt-6.1-terra"
+  },
+  "outcomes": [
+    "economy-grant"
+  ],
+  "ledger": {
+    "state": "settled",
+    "route": "http",
+    "protocol": "responses",
+    "body_digest": "50d040bd7abcb968e6318037da3b6b5e168166a35e247a66b32eeccab9db935e",
+    "evidence_digest": "597a312a0d34e1625f7ea310fe9111060a0688274d05ab2afcee8ccbc0784761",
+    "terminal": true,
+    "forward_observed": true,
+    "usage": {
+      "inputTokens": 38961,
+      "outputTokens": 405,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 0
+    }
+  },
+  "output_sha256": "305bda5bb336e462d51a4a1b75e760cfce08f1dba6739c15309f5d67efdf65ab",
+  "output": "{\n  \"verdict\": \"PASS\",\n  \"packet_sha256\": \"c62872950fbe91c10884e7633c795fb382dfd316e56beae6d5af4c4e3aeb02fc\",\n  \"members\": [\n    {\n      \"key\": \"s1.l3.ownership-impact-map\",\n      \"body_sha256\": \"7c5d80d7fefbd788c2573f7c2d57c0f645a67814999086a53aad81bd428bf2fe\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The exact body identifies the assigned key and baseline and fulfills the L3 ownership need through a five-subslice change map, concrete review owners, evidence boundaries and an impact procedure that distinguishes build dependencies from navigation.\",\n        \"The 13 declared direct dependencies match the supplied predecessor body digests and have documented dual acceptance. Their bodies support the promoted claims about Session, authority, automation, research, runtime, API, libraries, configuration, generation, streams and recording.\",\n        \"The synthesis retains the recovered map’s substantive maintenance purpose and principal cross-boundary guidance without carrying forward its stale eight-predecessor bindings, package counts or implied acceptances. The recovered original and its provenance are supplied separately.\",\n        \"The body preserves material limitations, including admission versus remote outcome, live versus durable events, configured permission versus Session rules, PTY environment qualifications, distinct persistence and recorder contracts, and staging versus promotion.\",\n        \"Its propagation guidance compares the validated consumer-visible result, including authority, validity, gaps and evidence identity, and keeps unavailable dependent evidence in HOLD; it does not treat navigation as a build dependency.\",\n        \"Source-derived mechanisms and maintenance instructions are distinguished from executed tests, product behavior, consumer use and later Atlas gates.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": []\n}"
+}

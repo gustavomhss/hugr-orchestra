@@ -1,0 +1,69 @@
+{
+  "role": "J2",
+  "stage": "eval",
+  "snapshot": "a7e945774e4af3deffe5e7a52f5ad6aae35f2e1f913952d413d343851c343725",
+  "prompt_sha256": "bf5248177b40a2f09ea8c6cc1d09541878639f223b49b966d4d2c5e86cf451bf",
+  "packet_sha256": "a7e945774e4af3deffe5e7a52f5ad6aae35f2e1f913952d413d343851c343725",
+  "reserved_oracle_sha256": "4553fce4e6310742d560e0c3f88ffe6ee00f06090bef27059d39cb991555417d",
+  "role_isolation": "independent stateless Responses API request, store=false",
+  "envelope": {
+    "envelopeId": "genesis-s1-s1-corrected-evidence-qualification-v3",
+    "authorityId": "owner-s1-final-qualification-subscription-oauth",
+    "scope": "New bounded S1 units and independent evaluations only",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "route": "http",
+    "stages": [
+      "prod",
+      "eval"
+    ],
+    "limits": {
+      "attempts": 16,
+      "inFlight": 2
+    },
+    "retryPolicy": {
+      "maxRetries": 0,
+      "statuses": []
+    }
+  },
+  "attempt": {
+    "envelopeId": "genesis-s1-s1-corrected-evidence-qualification-v3",
+    "logicalRequestId": "S1-source-review-core-delta-J2",
+    "ordinal": 1
+  },
+  "passed": true,
+  "wire": {
+    "sent": 1,
+    "bodyDigest": "09d880036780e0c906a6176dea92240d6bff01a9f5a3d34a4f2356f2ecbc03af",
+    "preForward": {
+      "state": "reserved",
+      "body_digest": "09d880036780e0c906a6176dea92240d6bff01a9f5a3d34a4f2356f2ecbc03af",
+      "forward_intent": 1,
+      "forward_observed": 0
+    },
+    "status": 200,
+    "terminal": "response.completed",
+    "responseId": "resp_0324ba82b30dae7e016b0bc023bea887d28d6a401ee269d700",
+    "providerModel": "gpt-6.1-terra"
+  },
+  "outcomes": [
+    "economy-grant"
+  ],
+  "ledger": {
+    "state": "settled",
+    "route": "http",
+    "protocol": "responses",
+    "body_digest": "09d880036780e0c906a6176dea92240d6bff01a9f5a3d34a4f2356f2ecbc03af",
+    "evidence_digest": "8df77fb5e3de1e6be9af7eec077df616e22e3114b4236842ffc74bfaa3cd530d",
+    "terminal": true,
+    "forward_observed": true,
+    "usage": {
+      "inputTokens": 26672,
+      "outputTokens": 404,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 0
+    }
+  },
+  "output_sha256": "3074a0e2d4eed272a1c1125ad0d1f304152f3727fca91597a55c9745b9ba821a",
+  "output": "{\n  \"verdict\": \"PASS\",\n  \"packet_sha256\": \"a7e945774e4af3deffe5e7a52f5ad6aae35f2e1f913952d413d343851c343725\",\n  \"members\": [\n    {\n      \"key\": \"s1.core.capability\",\n      \"body_sha256\": \"5ee66e805a1a8f51007f2c4462adb1f013115e5becdf1c654bda80b89172f4fd\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The current body distinguishes post-dispatch outcome_unknown from interruption retaining its Effect cause and requiring reconciliation, consistent with the native MCP README lines 100–106.\",\n        \"The supplied invocation and policy excerpts support the scoped frame, persistence, deny-floor and commit descriptions. The body distinguishes documented transport constraints and source observations from runtime verification.\"\n      ]\n    },\n    {\n      \"key\": \"s1.core.extensions\",\n      \"body_sha256\": \"72b8de263f7d980dbbcfc6e586110a19b1a35d6d0d9bc43a73050056ad2c25eb\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The current body distinguishes standalone installation from boot publication before the shared flush, consistent with plugin.ts lines 86–88, 125–133 and 187–205.\",\n        \"The newly supplied integration.ts lines 536–558 show cancellation removing a pending attempt and closing its scope; lines 367–387 support expiry cleanup.\",\n        \"The body scopes its claims to registration and source observations, identifies delegated mechanisms as follow-up needs, and does not claim live execution.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": []\n}"
+}

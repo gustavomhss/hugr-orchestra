@@ -1,0 +1,69 @@
+{
+  "role": "J2",
+  "stage": "eval",
+  "snapshot": "7bcb6f2b500a31ef7cb625796fa9b8b4b0fb2b7c26263a63edfa54a269081f10",
+  "prompt_sha256": "8310a08d25a31deb819febaa0718266d6eb2590df0a290f9cc73b62cdb32fa71",
+  "packet_sha256": "7bcb6f2b500a31ef7cb625796fa9b8b4b0fb2b7c26263a63edfa54a269081f10",
+  "reserved_oracle_sha256": "def870637df6df26d7bb648d6b673a51221b9908eb97318909cfbf2c923902aa",
+  "role_isolation": "independent stateless Responses API request, store=false",
+  "envelope": {
+    "envelopeId": "genesis-s1-s1-upper-exact-level-1b-final",
+    "authorityId": "owner-s1-final-qualification-subscription-oauth",
+    "scope": "New bounded S1 units and independent evaluations only",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "route": "http",
+    "stages": [
+      "prod",
+      "eval"
+    ],
+    "limits": {
+      "attempts": 2,
+      "inFlight": 2
+    },
+    "retryPolicy": {
+      "maxRetries": 0,
+      "statuses": []
+    }
+  },
+  "attempt": {
+    "envelopeId": "genesis-s1-s1-upper-exact-level-1b-final",
+    "logicalRequestId": "S1-source-review-upper-runtime-ownership-J2",
+    "ordinal": 1
+  },
+  "passed": true,
+  "wire": {
+    "sent": 1,
+    "bodyDigest": "9bd188aead8cdca90977e660948d5996b838146bcc306b91e4e67a9c7b4cba4c",
+    "preForward": {
+      "state": "reserved",
+      "body_digest": "9bd188aead8cdca90977e660948d5996b838146bcc306b91e4e67a9c7b4cba4c",
+      "forward_intent": 1,
+      "forward_observed": 0
+    },
+    "status": 200,
+    "terminal": "response.completed",
+    "responseId": "resp_094ab31ebc8c6f66016b0bc22dedf087d284dd843544671250",
+    "providerModel": "gpt-6.1-terra"
+  },
+  "outcomes": [
+    "economy-grant"
+  ],
+  "ledger": {
+    "state": "settled",
+    "route": "http",
+    "protocol": "responses",
+    "body_digest": "9bd188aead8cdca90977e660948d5996b838146bcc306b91e4e67a9c7b4cba4c",
+    "evidence_digest": "bb1d8580134f3c4b52d91bd23bf724f817e782d440d7f22c9b30ddbaf064e8ff",
+    "terminal": true,
+    "forward_observed": true,
+    "usage": {
+      "inputTokens": 23636,
+      "outputTokens": 319,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 0
+    }
+  },
+  "output_sha256": "8f9ca448fe4adfac52df9ec2471179e5cad9df22d93566fb8abef2ba82839a20",
+  "output": "{\n  \"verdict\": \"PASS\",\n  \"packet_sha256\": \"7bcb6f2b500a31ef7cb625796fa9b8b4b0fb2b7c26263a63edfa54a269081f10\",\n  \"members\": [\n    {\n      \"key\": \"s1.l2.runtime-ownership\",\n      \"body_sha256\": \"aafac31bec0f6830bed0bf0dc5496dacd9284422c2cedad3872beddd9a17a9be\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The exact body declares the assigned key, prospective L2 layer and baseline, and supports the documented runtime-ownership maintenance purpose with an operating roadmap and explicit abstentions.\",\n        \"All four direct dependency keys and body digests match supplied predecessor records with two-judge acceptance evidence. Navigation links are not treated as build ownership or acceptance.\",\n        \"The revised body preserves the recovered synthesis while removing the stale export and population counts, entry binding and implied acceptance; it corrects the PTY eviction, replay and activation qualifications and retains the source's stated Atlas mining identity without asserting promotion.\",\n        \"The accepted predecessors support the scoped composition, process, PTY, economy and boundary claims. The body distinguishes source-derived contracts and normative maintenance obligations from tests, product execution, provider use and later Atlas gates.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": []\n}"
+}

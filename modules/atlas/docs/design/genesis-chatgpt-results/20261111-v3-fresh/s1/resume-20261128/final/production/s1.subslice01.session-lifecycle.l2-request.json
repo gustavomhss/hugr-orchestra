@@ -1,0 +1,164 @@
+{
+  "key": "s1.subslice01.session-lifecycle.l2",
+  "layer": 2,
+  "need": "flow",
+  "purpose": "Connect accepted admission, execution, state, context, persistence and configuration contracts for local change and diagnosis.",
+  "source_revision": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+  "frozen_public_scope": {
+    "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/selected/upper-obligations.json",
+    "sha256": "29b5a96d5d4704d83872a05071cf6b6fb5f81dc6607190341f32f6c171f3cbf8"
+  },
+  "reserved_cases_excluded": true,
+  "predecessors": [
+    {
+      "key": "s1.core.session-admission",
+      "body_sha256": "2535bba77505ed74e7dc2759dce815c8e9684e68e2f0a10fa75f9813192e7ae1",
+      "bytes": 4261,
+      "verdict": "REUSED_EXACT_BODY_ACCEPTANCE",
+      "decision_evidence": [
+        {
+          "sha256": "a32b7bec928315cdd77f7fdb32909f5ee5d316eb576816a1cce9985b632d8ff7",
+          "commit": "9fd024a34e76d2e9328e1f793ef1f69fbf606e51",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/01-sessions/judgments/a1-config-v1-j1.json"
+        },
+        {
+          "sha256": "fd2dd0e2d76379e7d4e128b1fa1e77ce81cf95dd8bc5ef18051475f641187349",
+          "commit": "9fd024a34e76d2e9328e1f793ef1f69fbf606e51",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/01-sessions/judgments/a1-config-v1-j2.json"
+        }
+      ],
+      "body": null
+    },
+    {
+      "key": "s1.core.session-execution",
+      "body_sha256": "470ddb1eacfe7294071893968d7de999c90ea98cb0fd48c48e0730ded51d1663",
+      "bytes": 4574,
+      "verdict": "REUSED_EXACT_BODY_ACCEPTANCE",
+      "decision_evidence": [
+        {
+          "sha256": "a32b7bec928315cdd77f7fdb32909f5ee5d316eb576816a1cce9985b632d8ff7",
+          "commit": "9fd024a34e76d2e9328e1f793ef1f69fbf606e51",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/01-sessions/judgments/a1-config-v1-j1.json"
+        },
+        {
+          "sha256": "fd2dd0e2d76379e7d4e128b1fa1e77ce81cf95dd8bc5ef18051475f641187349",
+          "commit": "9fd024a34e76d2e9328e1f793ef1f69fbf606e51",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/01-sessions/judgments/a1-config-v1-j2.json"
+        }
+      ],
+      "body": null
+    },
+    {
+      "key": "s1.core.context",
+      "body_sha256": "94e04589d726a017c3cbeb8f758d5d23aae773733597a15ea5236e8e1288aea7",
+      "bytes": 5909,
+      "verdict": "REUSED_EXACT_BODY_ACCEPTANCE",
+      "decision_evidence": [
+        {
+          "sha256": "a32b7bec928315cdd77f7fdb32909f5ee5d316eb576816a1cce9985b632d8ff7",
+          "commit": "9fd024a34e76d2e9328e1f793ef1f69fbf606e51",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/01-sessions/judgments/a1-config-v1-j1.json"
+        },
+        {
+          "sha256": "fd2dd0e2d76379e7d4e128b1fa1e77ce81cf95dd8bc5ef18051475f641187349",
+          "commit": "9fd024a34e76d2e9328e1f793ef1f69fbf606e51",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/01-sessions/judgments/a1-config-v1-j2.json"
+        }
+      ],
+      "body": null
+    },
+    {
+      "key": "s1.core.persistence",
+      "body_sha256": "0b43f9bd316aca25361f934e63723f2aa6220a3deb97a4447266fbbc5d350762",
+      "bytes": 5290,
+      "verdict": "REUSED_EXACT_BODY_ACCEPTANCE",
+      "decision_evidence": [
+        {
+          "sha256": "a32b7bec928315cdd77f7fdb32909f5ee5d316eb576816a1cce9985b632d8ff7",
+          "commit": "9fd024a34e76d2e9328e1f793ef1f69fbf606e51",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/01-sessions/judgments/a1-config-v1-j1.json"
+        },
+        {
+          "sha256": "fd2dd0e2d76379e7d4e128b1fa1e77ce81cf95dd8bc5ef18051475f641187349",
+          "commit": "9fd024a34e76d2e9328e1f793ef1f69fbf606e51",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/01-sessions/judgments/a1-config-v1-j2.json"
+        }
+      ],
+      "body": null
+    },
+    {
+      "key": "s1.core.configuration",
+      "body_sha256": "eed22f8ddd9f3fdad18b39cfb8e52ca5f412bad8b21de10fef58ce113ba60ab1",
+      "bytes": 4414,
+      "verdict": "REUSED_EXACT_BODY_ACCEPTANCE",
+      "decision_evidence": [
+        {
+          "sha256": "53172bb65049c344b0af72a6bc0c063a78207bf73e8feedc79f8ce8971096d63",
+          "commit": "9fd024a34e76d2e9328e1f793ef1f69fbf606e51",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/01-sessions/judgments/config-v2-j1.json"
+        },
+        {
+          "sha256": "dfde36a7c76031d4364703b4e8971d8d20828932656efe0ad4cea60d9c9a29f0",
+          "commit": "9fd024a34e76d2e9328e1f793ef1f69fbf606e51",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/01-sessions/judgments/config-v2-j2.json"
+        }
+      ],
+      "body": null
+    },
+    {
+      "key": "s1.api.session-contract",
+      "body_sha256": "22b526a2423572f2bbc17f3bfccd2eb0ea8f7fb16f2215bb0904f1cc5c2125bc",
+      "bytes": 5155,
+      "verdict": "REUSED_EXACT_BODY_ACCEPTANCE",
+      "decision_evidence": [
+        {
+          "sha256": "286c3d6b49e62c9de7b3b3bf81930b5ed29afc9b05305075b8c49947b2f70892",
+          "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/judgments/response-05-j1.md"
+        },
+        {
+          "sha256": "81e4b95ac933d8e7b4bf1766389173fc1e943c61da460f342c198c8725d6055b",
+          "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/judgments/response-05-j2.md"
+        }
+      ],
+      "body": null
+    },
+    {
+      "key": "s1.subslice01.session-state-completion",
+      "body_sha256": "63e94f9f51888a6da00033ebc5c02c76ba24da2a1671b50bc3b57174691920a6",
+      "bytes": 25545,
+      "verdict": "verified exact dual Terra OAuth; qualification only",
+      "decision_evidence": [
+        {
+          "role": "J2",
+          "verdict": "PASS",
+          "response_sha256": "befa6bd72fbfe9b64a4ee9a7b2dff5d680532395b5e86b7fdd0e8781e3e66343",
+          "ledger_receipt_sha256": "e71763681ce4ccd8f287590606d6e792b1f6fea31db8e4673b09aba430f19629",
+          "findings": [],
+          "review_evidence": [
+            "The current body corrects the previous exclusive truncation claim: the pinned compaction excerpt applies the helper to both completed tool-result content and shell output, while leaving arguments and errors outside that helper.",
+            "The supplied path-by-path disposition records provide source identities, read depths, ranges, purposes and limits for the assigned population. Test, harness and generated rows remain distinguished from executed tests or individual runtime verification. The shared frozen population is 2,236 paths with the specified path hash; this supplement claims only its 197-path portion.",
+            "New pinned migration and runner excerpts support the material backup, migration, governance-before-promotion, request-materialization, workflow-narrowing and drain claims. The original transported excerpts support the other scoped boundary distinctions, including destructive migrations, archive behavior, nested transaction handling and hosted-call confinement.",
+            "The Session admission and execution baselines are carried predecessor decisions, not reopened votes. The supplement's new integration claims are supported by the supplied runner and related source excerpts; it does not claim crash continuation, a durable execution lease or exactly-once external side effects.",
+            "The body treats tests as source rather than execution, records the move/epoch discrepancy, and preserves limits on external hosts, imported owners, restore, schema equivalence and downstream review. Architecture-wide dependency and client-generation coverage is outside this Session supplement's scope."
+          ]
+        },
+        {
+          "role": "J1",
+          "verdict": "PASS",
+          "response_sha256": "8bb792fea2569a23e67e441d4d4b05ec03a2fbbc5aa9a5f13df3f5873cb45ff3",
+          "ledger_receipt_sha256": "391e93e4eb3c9903a772d01409c65d451222e153fa409d9679cc351e9020acd5",
+          "findings": [],
+          "review_evidence": [
+            "The supplied llm.ts lines 427–580 show publication of the provider event before local tool-child execution, waiting for tool fibers, snapshot collection, Step.Ended publication, and subsequent afterStep and workflow settlement.",
+            "The normalize_storage_paths literal identifies the affected project and session columns and their conditional separator normalization. The supplemental disposition names those objects and preserves the predicates’ scope.",
+            "The compaction literal shows truncation of both completed tool-result content and shell output. The supplemental disposition explicitly corrects the earlier exclusive characterization while retaining the original row bytes.",
+            "The earlier scoped checks and prior evidence decisions are carried; preserved predecessor PASSes are not re-voted. This decision accepts the exact scoped supplement and supplied corrections, not product execution or runtime acceptance."
+          ]
+        }
+      ],
+      "body": null
+    }
+  ]
+}

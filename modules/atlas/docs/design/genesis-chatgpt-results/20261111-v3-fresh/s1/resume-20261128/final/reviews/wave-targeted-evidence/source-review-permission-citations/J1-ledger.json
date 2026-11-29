@@ -1,0 +1,69 @@
+{
+  "role": "J1",
+  "stage": "eval",
+  "snapshot": "135e9c9a85f83f34da84814594c77cc99ec029491d30a7598d22c832d1ba3b77",
+  "prompt_sha256": "fbbfbbab17f863fde08dda181607388d5baaac260d2c4aed324ea506e31c00f0",
+  "packet_sha256": "135e9c9a85f83f34da84814594c77cc99ec029491d30a7598d22c832d1ba3b77",
+  "reserved_oracle_sha256": "a31fd16b4941689cebc1f5a989a6d2819d8606b2cc0a770c08ccb4802efc232f",
+  "role_isolation": "independent stateless Responses API request, store=false",
+  "envelope": {
+    "envelopeId": "genesis-s1-s1-targeted-known-finding-closure-v4",
+    "authorityId": "owner-s1-final-qualification-subscription-oauth",
+    "scope": "New bounded S1 units and independent evaluations only",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "route": "http",
+    "stages": [
+      "prod",
+      "eval"
+    ],
+    "limits": {
+      "attempts": 6,
+      "inFlight": 2
+    },
+    "retryPolicy": {
+      "maxRetries": 0,
+      "statuses": []
+    }
+  },
+  "attempt": {
+    "envelopeId": "genesis-s1-s1-targeted-known-finding-closure-v4",
+    "logicalRequestId": "S1-source-review-permission-citations-J1",
+    "ordinal": 1
+  },
+  "passed": true,
+  "wire": {
+    "sent": 1,
+    "bodyDigest": "9cef2faf16e2e40084213c44311c14677aa48e3f4a166b51f859f63f010f66f8",
+    "preForward": {
+      "state": "reserved",
+      "body_digest": "9cef2faf16e2e40084213c44311c14677aa48e3f4a166b51f859f63f010f66f8",
+      "forward_intent": 1,
+      "forward_observed": 0
+    },
+    "status": 200,
+    "terminal": "response.completed",
+    "responseId": "resp_019f1e19a5a05818016b0bc11a7c3c87d2ac14c2bdc0e206df",
+    "providerModel": "gpt-6.1-terra"
+  },
+  "outcomes": [
+    "economy-grant"
+  ],
+  "ledger": {
+    "state": "settled",
+    "route": "http",
+    "protocol": "responses",
+    "body_digest": "9cef2faf16e2e40084213c44311c14677aa48e3f4a166b51f859f63f010f66f8",
+    "evidence_digest": "ea5e55635571e9f174b0298da4d3192bb15d095133f9cc38eb5c1dac35749bbd",
+    "terminal": true,
+    "forward_observed": true,
+    "usage": {
+      "inputTokens": 4904,
+      "outputTokens": 275,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 0
+    }
+  },
+  "output_sha256": "85587cf4381cb94bb5619d549db487db371389aea5f0308956c9acc33c6104e3",
+  "output": "{\n  \"verdict\": \"PASS\",\n  \"packet_sha256\": \"135e9c9a85f83f34da84814594c77cc99ec029491d30a7598d22c832d1ba3b77\",\n  \"members\": [\n    {\n      \"key\": \"s1.core.security\",\n      \"body_sha256\": \"dd6e7372b2c26c8c05435db8a55dfa05cd42813a9f105f48dc8b5d702bacbbcf\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The supplemental permission.ts literal defines missingAgentPermissions as a wildcard action and resource rule with effect deny. The configured method returns that fallback when agent resolution yields no agent, and the supplied evaluate and evaluateInput excerpts establish how it is applied.\",\n        \"The supplemental runner/llm.ts literal shows effectiveRules built from agent permissions and SessionStore.permissions, passed to tools.materialize alongside hidden step-tool rules, and included in the capability invocation context.\",\n        \"The prior per-role decisions support the remaining reviewed distinctions and verification limits within the scoped body. No execution or product/runtime acceptance is asserted.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": []\n}"
+}

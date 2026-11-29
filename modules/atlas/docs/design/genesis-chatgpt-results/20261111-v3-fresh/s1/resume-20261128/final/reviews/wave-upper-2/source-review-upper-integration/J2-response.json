@@ -1,0 +1,20 @@
+{
+  "verdict": "PASS",
+  "packet_sha256": "9668cda70ff17c07bdfc65d0dce485da9465a43ded97c1862b6be8f077715a40",
+  "members": [
+    {
+      "key": "s1.subslice02.integration.l3",
+      "body_sha256": "5b6007dfcc857a0c8e049fa5ee1976e94e609022ae85a04f60eaaa2813749a4b",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The exact L3 body addresses the frozen cross-component flow and Libraries’ N01 host/plugin/capability responsibility boundary. Its change-propagation steps give concrete diagnostic decisions and identify evidence to inspect.",
+        "Both declared direct predecessors match the supplied body digests and have exact J1 and J2 PASS decisions. The promoted distinctions are supported by their bodies; navigation links do not require inferred ownership.",
+        "The handoff distinguishes host composition and authority from library interfaces, catalog discovery from leaf authorization, and local ToolRuntime calls from Core loop ownership. It retains uncertainty about concrete host composition, unread leaves and remote effects.",
+        "The frozen need has no existing body to recover. The body introduces no stale package counts, predecessor bindings or implied acceptances.",
+        "The body presents documentary guidance rather than tested execution or later Atlas-gate acceptance; it calls for independent evidence of installation and host topology."
+      ]
+    }
+  ],
+  "mandatory_findings": []
+}

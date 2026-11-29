@@ -1,0 +1,57 @@
+{
+  "verdict": "REQUEST_EVIDENCE",
+  "packet_sha256": "26c6c3feb7fc7422901e889a4684f41cc4e8d7359face95949c1e068e23fa269",
+  "members": [
+    {
+      "key": "s1.core.security",
+      "body_sha256": "dd6e7372b2c26c8c05435db8a55dfa05cd42813a9f105f48dc8b5d702bacbbcf",
+      "verdict": "REQUEST_EVIDENCE",
+      "mandatory_findings": [
+        {
+          "criterion": "L1-FIDELITY",
+          "claim": "An absent resolved agent receives deny-all.",
+          "evidence": "The pinned permission.ts excerpt at lines 146–153 returns missingAgentPermissions when agent resolution fails, but neither supplied excerpt defines that fallback. Its policy effect remains unestablished.",
+          "action": "Supply the pinned definition of missingAgentPermissions and any supporting matching semantics, or qualify the claim to identify the fallback without asserting deny-all."
+        },
+        {
+          "criterion": "L1-FIDELITY",
+          "claim": "The runner builds agent rules plus SessionStore.permissions for materialization and capability context.",
+          "evidence": "The supplied runner/llm.ts lines 195–201 construct effectiveRules, and lines 289–305 pass them into CapabilityInvocation context around materialization.settle. The supplied bytes do not show a materialization call receiving those rules.",
+          "action": "Supply the pinned materialization call and its permission arguments, or remove or qualify the materialization-specific assertion."
+        }
+      ],
+      "evidence": [
+        "The current body retains the previous exact digest; the newly supplied numbered excerpts do not resolve either listed evidentiary gap.",
+        "The supplied sources support the selected-agent versus Session-rule distinction, saved-allow precedence, same-Session rejection discrepancy, conditional sandbox behavior and terminal wrap ordering.",
+        "The body distinguishes source inspection from execution and records security verification limits. Population, session recovery and package-architecture baseline decisions are outside this member's delta scope."
+      ]
+    },
+    {
+      "key": "s1.core.tools",
+      "body_sha256": "338e9c518fe457475f26988d440659531651c0886a3f56bf117bc955b27a1787",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The revised body distinguishes application map replacement from Location token-scoped registration and explicitly preserves the conflict with the nested tool AGENTS. The supplied application-tools.ts lines 42–51 and registry.ts lines 243–260 support that correction.",
+        "The supplied registry, tool, output-store, read and apply-patch excerpts support the scoped dispatch, permission, output-retention and representative leaf claims. The body records follow-up needs and does not claim tool execution or tests.",
+        "Population, session recovery and package-architecture baseline decisions are outside this member's delta scope; no predecessor re-vote is implied."
+      ]
+    }
+  ],
+  "mandatory_findings": [
+    {
+      "member": "s1.core.security",
+      "criterion": "L1-FIDELITY",
+      "claim": "An absent resolved agent receives deny-all.",
+      "evidence": "The supplied pinned excerpts reference missingAgentPermissions but do not define it.",
+      "action": "Provide its pinned definition and necessary matching semantics, or qualify the claim."
+    },
+    {
+      "member": "s1.core.security",
+      "criterion": "L1-FIDELITY",
+      "claim": "Effective agent and Session rules are used for materialization.",
+      "evidence": "The supplied runner excerpts show construction of the rules and their use in capability context, but not their use as materialization arguments.",
+      "action": "Provide the pinned materialization call and permission arguments, or remove or qualify that assertion."
+    }
+  ]
+}

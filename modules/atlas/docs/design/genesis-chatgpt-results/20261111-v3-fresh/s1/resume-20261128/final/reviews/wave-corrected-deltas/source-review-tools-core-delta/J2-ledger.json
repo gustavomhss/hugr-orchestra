@@ -1,0 +1,69 @@
+{
+  "role": "J2",
+  "stage": "eval",
+  "snapshot": "26c6c3feb7fc7422901e889a4684f41cc4e8d7359face95949c1e068e23fa269",
+  "prompt_sha256": "0b05ecbcaf0013f153b4d0599ff1a1bc572dffaaabb3b1ec90d770421c0ef207",
+  "packet_sha256": "26c6c3feb7fc7422901e889a4684f41cc4e8d7359face95949c1e068e23fa269",
+  "reserved_oracle_sha256": "4553fce4e6310742d560e0c3f88ffe6ee00f06090bef27059d39cb991555417d",
+  "role_isolation": "independent stateless Responses API request, store=false",
+  "envelope": {
+    "envelopeId": "genesis-s1-s1-corrected-evidence-qualification-v3",
+    "authorityId": "owner-s1-final-qualification-subscription-oauth",
+    "scope": "New bounded S1 units and independent evaluations only",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "route": "http",
+    "stages": [
+      "prod",
+      "eval"
+    ],
+    "limits": {
+      "attempts": 16,
+      "inFlight": 2
+    },
+    "retryPolicy": {
+      "maxRetries": 0,
+      "statuses": []
+    }
+  },
+  "attempt": {
+    "envelopeId": "genesis-s1-s1-corrected-evidence-qualification-v3",
+    "logicalRequestId": "S1-source-review-tools-core-delta-J2",
+    "ordinal": 1
+  },
+  "passed": true,
+  "wire": {
+    "sent": 1,
+    "bodyDigest": "cab63e2403834b5884d7d91c043d8b1b197977c6c2f6d703af2b84e9d6b05205",
+    "preForward": {
+      "state": "reserved",
+      "body_digest": "cab63e2403834b5884d7d91c043d8b1b197977c6c2f6d703af2b84e9d6b05205",
+      "forward_intent": 1,
+      "forward_observed": 0
+    },
+    "status": 200,
+    "terminal": "response.completed",
+    "responseId": "resp_032de3adc4526232016b0bc02adebc87d29593a26f02c3431d",
+    "providerModel": "gpt-6.1-terra"
+  },
+  "outcomes": [
+    "economy-grant"
+  ],
+  "ledger": {
+    "state": "settled",
+    "route": "http",
+    "protocol": "responses",
+    "body_digest": "cab63e2403834b5884d7d91c043d8b1b197977c6c2f6d703af2b84e9d6b05205",
+    "evidence_digest": "b2af45d8de850e6eaf95a09fb451bcf654e2d0cc967a08af95ca056887282732",
+    "terminal": true,
+    "forward_observed": true,
+    "usage": {
+      "inputTokens": 41097,
+      "outputTokens": 758,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 0
+    }
+  },
+  "output_sha256": "10a61a2eed8d1a668ebda78ff578b0b4749a0a08986a62a971aca124b80bf667",
+  "output": "{\n  \"verdict\": \"REQUEST_EVIDENCE\",\n  \"packet_sha256\": \"26c6c3feb7fc7422901e889a4684f41cc4e8d7359face95949c1e068e23fa269\",\n  \"members\": [\n    {\n      \"key\": \"s1.core.security\",\n      \"body_sha256\": \"dd6e7372b2c26c8c05435db8a55dfa05cd42813a9f105f48dc8b5d702bacbbcf\",\n      \"verdict\": \"REQUEST_EVIDENCE\",\n      \"mandatory_findings\": [\n        {\n          \"criterion\": \"L1-FIDELITY\",\n          \"claim\": \"An absent resolved agent receives deny-all.\",\n          \"evidence\": \"The pinned permission.ts lines 146–153 return missingAgentPermissions when resolution yields no agent, but the supplied source excerpts do not define that fallback. Its policy effect remains unestablished.\",\n          \"action\": \"Provide the pinned definition and any supporting matching evidence, or qualify the claim as an unverified fallback effect.\"\n        },\n        {\n          \"criterion\": \"L1-FIDELITY\",\n          \"claim\": \"The runner builds agent rules plus SessionStore.permissions for materialization and capability context.\",\n          \"evidence\": \"runner/llm.ts lines 195–201 construct effectiveRules and lines 289–305 pass them to CapabilityInvocation.withContext while settling a materialization. The supplied excerpts do not show a materialization call receiving those rules.\",\n          \"action\": \"Provide the pinned materialization call and its permission arguments, or remove or qualify the materialization-specific assertion.\"\n        }\n      ],\n      \"evidence\": [\n        \"The supplied permission, sandbox, terminal, credential and normative excerpts support the documented distinctions and discrepancies within their shown scope.\",\n        \"The body distinguishes source inspection from execution and records confinement, secret-recognition and per-leaf policy verification limits.\"\n      ]\n    },\n    {\n      \"key\": \"s1.core.tools\",\n      \"body_sha256\": \"338e9c518fe457475f26988d440659531651c0886a3f56bf117bc955b27a1787\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The revised body separates application map replacement from Location token-scoped registration and preserves the conflict with the nested tool AGENTS. application-tools.ts lines 42–51 and registry.ts lines 243–260 support that distinction.\",\n        \"The supplied registry, tool, output-store and representative leaf excerpts support the scoped settlement and output claims. The body identifies remaining leaf and Lean follow-up and does not claim execution or testing.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": [\n    {\n      \"member\": \"s1.core.security\",\n      \"criterion\": \"L1-FIDELITY\",\n      \"claim\": \"The missing-agent fallback is deny-all.\",\n      \"evidence\": \"The supplied pinned excerpt references missingAgentPermissions but does not define it.\",\n      \"action\": \"Supply its pinned definition and supporting evidence, or qualify the policy-effect claim.\"\n    },\n    {\n      \"member\": \"s1.core.security\",\n      \"criterion\": \"L1-FIDELITY\",\n      \"claim\": \"The merged rules are used for materialization.\",\n      \"evidence\": \"The supplied runner excerpts establish construction and capability-context use, but do not show the materialization call or its permission arguments.\",\n      \"action\": \"Supply that pinned call or remove or qualify the materialization-specific assertion.\"\n    }\n  ]\n}"
+}

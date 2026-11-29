@@ -1,0 +1,69 @@
+{
+  "role": "J2",
+  "stage": "eval",
+  "snapshot": "2559865972714082dcc4f929dadf99281e4b91a68ca7f509bb077fc68d866e52",
+  "prompt_sha256": "e466c1e6f36c1181d55945625d51795abc27047890d0242cd43a862bdbdb3b24",
+  "packet_sha256": "2559865972714082dcc4f929dadf99281e4b91a68ca7f509bb077fc68d866e52",
+  "reserved_oracle_sha256": "4553fce4e6310742d560e0c3f88ffe6ee00f06090bef27059d39cb991555417d",
+  "role_isolation": "independent stateless Responses API request, store=false",
+  "envelope": {
+    "envelopeId": "genesis-s1-s1-corrected-evidence-qualification-v3",
+    "authorityId": "owner-s1-final-qualification-subscription-oauth",
+    "scope": "New bounded S1 units and independent evaluations only",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "route": "http",
+    "stages": [
+      "prod",
+      "eval"
+    ],
+    "limits": {
+      "attempts": 16,
+      "inFlight": 2
+    },
+    "retryPolicy": {
+      "maxRetries": 0,
+      "statuses": []
+    }
+  },
+  "attempt": {
+    "envelopeId": "genesis-s1-s1-corrected-evidence-qualification-v3",
+    "logicalRequestId": "S1-source-review-session-state-delta-J2",
+    "ordinal": 1
+  },
+  "passed": true,
+  "wire": {
+    "sent": 1,
+    "bodyDigest": "432bd74ac16ab9aabb478e6f796dd44385ae4a0dcb7125317c5cf163a82f178a",
+    "preForward": {
+      "state": "reserved",
+      "body_digest": "432bd74ac16ab9aabb478e6f796dd44385ae4a0dcb7125317c5cf163a82f178a",
+      "forward_intent": 1,
+      "forward_observed": 0
+    },
+    "status": 200,
+    "terminal": "response.completed",
+    "responseId": "resp_0a73c455e99e193c016b0bc04b57d887d2a89abd91590e2b29",
+    "providerModel": "gpt-6.1-terra"
+  },
+  "outcomes": [
+    "economy-grant"
+  ],
+  "ledger": {
+    "state": "settled",
+    "route": "http",
+    "protocol": "responses",
+    "body_digest": "432bd74ac16ab9aabb478e6f796dd44385ae4a0dcb7125317c5cf163a82f178a",
+    "evidence_digest": "bba8184ee0a06cf0d5ae1f3cf6cbd599936bd9b1ee6bc915378dbc66667252c7",
+    "terminal": true,
+    "forward_observed": true,
+    "usage": {
+      "inputTokens": 101361,
+      "outputTokens": 430,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 0
+    }
+  },
+  "output_sha256": "befa6bd72fbfe9b64a4ee9a7b2dff5d680532395b5e86b7fdd0e8781e3e66343",
+  "output": "{\n  \"verdict\": \"PASS\",\n  \"packet_sha256\": \"2559865972714082dcc4f929dadf99281e4b91a68ca7f509bb077fc68d866e52\",\n  \"members\": [\n    {\n      \"key\": \"s1.subslice01.session-state-completion\",\n      \"body_sha256\": \"63e94f9f51888a6da00033ebc5c02c76ba24da2a1671b50bc3b57174691920a6\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The current body corrects the previous exclusive truncation claim: the pinned compaction excerpt applies the helper to both completed tool-result content and shell output, while leaving arguments and errors outside that helper.\",\n        \"The supplied path-by-path disposition records provide source identities, read depths, ranges, purposes and limits for the assigned population. Test, harness and generated rows remain distinguished from executed tests or individual runtime verification. The shared frozen population is 2,236 paths with the specified path hash; this supplement claims only its 197-path portion.\",\n        \"New pinned migration and runner excerpts support the material backup, migration, governance-before-promotion, request-materialization, workflow-narrowing and drain claims. The original transported excerpts support the other scoped boundary distinctions, including destructive migrations, archive behavior, nested transaction handling and hosted-call confinement.\",\n        \"The Session admission and execution baselines are carried predecessor decisions, not reopened votes. The supplement's new integration claims are supported by the supplied runner and related source excerpts; it does not claim crash continuation, a durable execution lease or exactly-once external side effects.\",\n        \"The body treats tests as source rather than execution, records the move/epoch discrepancy, and preserves limits on external hosts, imported owners, restore, schema equivalence and downstream review. Architecture-wide dependency and client-generation coverage is outside this Session supplement's scope.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": []\n}"
+}

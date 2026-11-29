@@ -1,0 +1,69 @@
+{
+  "verdict": "REQUEST_EVIDENCE",
+  "packet_sha256": "57d44defb70b3be6554bf03bbb2ebf751af8a213fe3466d53bc27728118f885a",
+  "members": [
+    {
+      "key": "s1.subslice02.tools-security-completion",
+      "body_sha256": "ea7b09e4a88d3e0d1670b6fa2a2ec91bc14e5dd7da30a26735a2da9e4bc48089",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The body narrows provenance to selected source observations and does not assert complete byte/hash/blob reconciliation, full population closure, or the prior unsupported historical-candidate status and capabilities cross-reference.",
+        "The supplied permission literal supports the configured-agent rules and deny-before-saved-rules distinction. The output-store literal distinguishes empty content from file-only content, and the read-filesystem literal supports the paginated per-line boundary.",
+        "The body retains the earlier corrections and distinguishes static inspection from execution, generic output limiting from Lean processing, and Bash-specific boundaries from universal process guarantees."
+      ]
+    },
+    {
+      "key": "s1.subslice02.extensions-completion",
+      "body_sha256": "801e4fb6ab4847fe1161ccc6037b4cce81ac090800312378fc678ce12ee6c796",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The unsupported affirmative description of the capabilities MCP host is replaced by a direction to consult its owner; the body confines its demonstrated MCP claims to the ordinary Location route.",
+        "The provenance and population language no longer asserts independently verified complete-byte bindings or whole-population reconciliation.",
+        "The plugin literal supports immediate standalone reload settlement versus deferred boot flush; the skill literal supports the narrowed origin and relative-path checks; and the MCP literal supports the dynamic-tool permission and call boundary.",
+        "The body retains the OAuth callback qualification and distinguishes stored credentials from a live pending flow, without claiming execution, universal sandboxing or rollback."
+      ]
+    },
+    {
+      "key": "s1.subslice02.capability-completion",
+      "body_sha256": "c97fa6532f7a380090725c57bd1791978258612a80b621889ffe86abdef4df18",
+      "verdict": "REQUEST_EVIDENCE",
+      "mandatory_findings": [
+        {
+          "criterion": "L1-FIDELITY",
+          "claim": "The cited source observations are verified at the stated revision, including the operational claims about invocation, service execution, artifacts, process control, scheduler, runtime and media.",
+          "evidence": "The current packet supplies literals for policy.ts and the MCP README, but not the previously referenced C01–C28 excerpts or capture and pin-verification records. The body continues to assert direct static reading and detailed source facts across those files. Narrowing the catalog's role does not establish the numerous observations for which no supporting literal is present in this packet.",
+          "action": "Supply the applicable pinned source excerpts and evidence connecting them to the stated revision for the asserted observations, or narrow the body to observations supported by the supplied evidence and explicitly qualify the remainder as unverified. Full raw source is not required for deferred or metadata-only leaves."
+        },
+        {
+          "criterion": "L1-POPULATION",
+          "claim": "Coverage distinguishes unread, captured-only, historical-reread and newly read sources, with outstanding follow-up needs.",
+          "evidence": "The body disclaims reading all 170 capability paths, but asserts that coverage makes these specific distinctions. The packet provides no disposition records for this revision and no underlying coverage record to verify that assertion.",
+          "action": "Provide the applicable scoped disposition records supporting the stated categories and follow-ups, or qualify the coverage-record assertion as unverified. Do not promote it to a whole-population acceptance claim."
+        }
+      ],
+      "evidence": [
+        "The policy literal supports the limit of 16 permits per commitMany call, private permit membership, binding checks and current-deny revalidation.",
+        "The MCP README supports bounded transport, no OAuth discovery or retry, and conservative treatment of ambiguous remote outcomes. It does not independently establish all transport implementation claims or the other indexed source observations.",
+        "The body no longer asserts that the historical capability candidate lacked acceptance and expressly disclaims runtime execution."
+      ]
+    }
+  ],
+  "mandatory_findings": [
+    {
+      "member": "s1.subslice02.capability-completion",
+      "criterion": "L1-FIDELITY",
+      "claim": "Detailed source observations across C01–C28 are verified at the stated revision.",
+      "evidence": "Only policy.ts and the MCP README literals are supplied for this member; the earlier cited source excerpts and pin-verification records do not travel in this packet.",
+      "action": "Supply applicable pinned excerpts and revision-binding evidence, or narrow and qualify the unsupported observations."
+    },
+    {
+      "member": "s1.subslice02.capability-completion",
+      "criterion": "L1-POPULATION",
+      "claim": "The coverage record distinguishes the stated reading and disposition categories.",
+      "evidence": "No current scoped disposition records are supplied to verify the asserted distinctions.",
+      "action": "Supply the applicable scoped disposition records and follow-ups, or qualify the assertion as unverified."
+    }
+  ]
+}

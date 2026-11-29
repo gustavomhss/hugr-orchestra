@@ -1,0 +1,65 @@
+{
+  "verdict": "REQUEST_EVIDENCE",
+  "packet_sha256": "57fd3d07bb7c4013a44a9b03651e7a2789cae699a68514ec1b1d2d62d0a7ead4",
+  "members": [
+    {
+      "key": "s1.subslice05.extension-contracts.l2",
+      "body_sha256": "59a9f41829855df521efcaf45ff42026f4bf0ff5c227a99a42624808e399d00e",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The supplied exact P1–P3 bodies and bounded batch acceptance records support the attributed plugin, CodeMode and OpenAPI contracts without re-reviewing the predecessors.",
+        "The body preserves host authorization, interpreter coverage, unread fixtures, response and execution limits; it does not claim installation, network or runtime success.",
+        "The accepted C-batch coverage decisions report the shared 323 memberships, grouped dispositions and 39 metadata-only entries. Whole-union closure remains a separate gate."
+      ]
+    },
+    {
+      "key": "s1.subslice05.storage-evidence.l2",
+      "body_sha256": "00d7d75ec6663c382bc8655c6b993d9da29dc4a205691a5f5158c882e1672d40",
+      "verdict": "REQUEST_EVIDENCE",
+      "mandatory_findings": [
+        {
+          "claim": "C1 is an accepted exact predecessor supporting the Core migration and durable-event bridge.",
+          "evidence": "The exact C1 body and its digest are supplied, but the quoted C1 judgment lines show unkeyed PASS values and do not identify the persistence body or its digest. The claimed accepted index is not supplied.",
+          "action": "Provide the accepted index or decision excerpts explicitly binding both required acceptance decisions to s1.core.persistence and body SHA-256 0b43f9bd316aca25361f934e63723f2aa6220a3deb97a4447266fbbc5d350762."
+        }
+      ],
+      "evidence": [
+        "The supplied P1–P3 bodies and bounded C-batch acceptance decisions support the generic SQLite, recorder and LLM recording attributions.",
+        "The C1 body substantively describes the bridge as synthesized, but its exact accepted lineage is not established by the supplied decision excerpts.",
+        "The body retains transaction-finalization, socket chronology, unread-fixture and NOT_RUN boundaries. The supplied C-batch acceptance records and population rows support bounded coverage reuse, not runtime proof or whole-union closure."
+      ]
+    },
+    {
+      "key": "s1.subslice05.intent-authority.l2",
+      "body_sha256": "6a11153074477b25fcc7e10bb40946ef36208449cee279b061bb71dd5880d6f9",
+      "verdict": "REQUEST_EVIDENCE",
+      "mandatory_findings": [
+        {
+          "claim": "C1 and C2 are both accepted exact predecessors for the decoder-versus-published-schema comparison.",
+          "evidence": "Both exact bodies are supplied and C2 section A states the comparison, but the quoted judgment lines contain unkeyed PASS values with no body digests. C2 also says the inspected history had no preserved dual acceptance for the inherited exact configuration body. The asserted accepted index is not included. The supplied config.ts excerpt shows Config.Info fields, not the excess-property decoder or closed published schema.",
+          "action": "Provide the accepted index or keyed decision excerpts binding the required acceptance decisions to C1 SHA-256 eed22f8ddd9f3fdad18b39cfb8e52ca5f412bad8b21de10fef58ce113ba60ab1 and C2 SHA-256 555549f9971e6b6d8c8edd4799841e3f54259c9289b399da0eeb84336a896b13; alternatively provide traceable acceptance and applicable pinned decoder, schema and publisher excerpts sufficient for the stated comparison."
+        }
+      ],
+      "evidence": [
+        "The supplied exact P1–P2 bodies and bounded C-batch acceptance decisions support the documentary-intent distinctions.",
+        "C2 section A supports the content of the narrow configuration comparison as source-level synthesis, while explicitly reserving regeneration, equality and freshness; its exact acceptance linkage remains to be demonstrated.",
+        "The body preserves metadata-only, generated-output ownership and NOT_RUN limits. Whole-union closure and runtime proof remain separate gates."
+      ]
+    }
+  ],
+  "mandatory_findings": [
+    {
+      "member": "s1.subslice05.storage-evidence.l2",
+      "claim": "The exact acceptance of the Core persistence predecessor is not verifiable from the supplied unkeyed decision excerpts.",
+      "evidence": "The claimed accepted index is absent and the quoted PASS lines do not bind to the persistence key or digest.",
+      "action": "Supply keyed acceptance or index evidence for the exact C1 body."
+    },
+    {
+      "member": "s1.subslice05.intent-authority.l2",
+      "claim": "The exact acceptance of both configuration predecessors is not verifiable from the supplied unkeyed decision excerpts.",
+      "evidence": "The claimed accepted index is absent; C2 describes missing preserved dual acceptance for the inherited configuration body in the inspected history; the supplied source excerpt does not establish the decisive decoder/schema comparison.",
+      "action": "Supply keyed acceptance or index evidence for both exact bodies, or traceable acceptance and applicable pinned excerpts for the comparison."
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "verdict": "REQUEST_EVIDENCE",
+  "packet_sha256": "57d44defb70b3be6554bf03bbb2ebf751af8a213fe3466d53bc27728118f885a",
+  "members": [
+    {
+      "key": "s1.subslice02.tools-security-completion",
+      "body_sha256": "ea7b09e4a88d3e0d1670b6fa2a2ec91bc14e5dd7da30a26735a2da9e4bc48089",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The revised body limits its source discussion to selected inspected paths and no longer claims independently verified full-byte, hash, blob and capture-receipt reconciliation.",
+        "It no longer claims a complete 424-path disposition inventory or asserts cross-slice population acceptance; omitted leaves require targeted reading.",
+        "It treats earlier Core bodies as provenance without asserting their acceptance status or an unsupported capabilities-complement cross-reference.",
+        "The supplied permission and output-store literals support the configured-deny ordering and the distinction between empty content and file-only content. The paginated-read literal supports the per-line truncation distinction.",
+        "The prior J1 evidence supports the retained write/edit, physical-path and Lean-gate distinctions. The body does not infer execution or product acceptance."
+      ]
+    },
+    {
+      "key": "s1.subslice02.extensions-completion",
+      "body_sha256": "801e4fb6ab4847fe1161ccc6037b4cce81ac090800312378fc678ce12ee6c796",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The revised body restricts its MCP description to the ordinary Location route and directs the reader to the native-capability owner rather than asserting the previously unsupported capabilities-host properties.",
+        "It no longer claims independently verified full-file hash and blob bindings or whole-population reconciliation. Unread leaves remain outside its claims.",
+        "The supplied plugin literal supports the distinction between standalone reload settlement and deferred boot flushing. The skill-discovery literal supports the narrower origin and relative-path checks.",
+        "The supplied MCP literal supports dynamic tool registration and permission assertion for the ordinary route; the body does not promote static reading into runtime success.",
+        "The prior J1 evidence supports the retained OAuth callback distinction and the separation of saved credentials from a pending in-memory authorization flow."
+      ]
+    },
+    {
+      "key": "s1.subslice02.capability-completion",
+      "body_sha256": "c97fa6532f7a380090725c57bd1791978258612a80b621889ffe86abdef4df18",
+      "verdict": "REQUEST_EVIDENCE",
+      "mandatory_findings": [
+        {
+          "criterion": "L1-FIDELITY",
+          "claim": "The indexed capability source observations are attributed to revision 1cde2ff7a71bcf7aecb5d030917b577165135d38, with the capture catalogue offered for reconstructing provenance.",
+          "evidence": "The prior J1 decision required either exact captured bytes and pin-to-blob verification records or an explicit qualification that source-pin and byte/blob agreement was unverified. The current packet supplies selected literals and prior decisions, not the complete captured bytes or underlying pin-to-blob records; the body does not explicitly qualify source-pin agreement as unverified.",
+          "action": "Provide verifiable captured bytes and applicable pin-to-blob and capture records for the indexed source claims, or explicitly qualify source-pin and full-byte/blob agreement as unverified while retaining the narrower observations supported by the supplied excerpts."
+        }
+      ],
+      "evidence": [
+        "The policy literal supports the corrected limit of 16 permits per commitMany call and the persisted-state and deny revalidation described in the body.",
+        "The prior J1 evidence supports the corrected distinction between transport host checks and path/query supplied by the host selection.",
+        "The revised body does not claim integral reading of the capability population or assert cross-slice population acceptance; it retains specific unread implementation boundaries.",
+        "The body preserves the historical candidate as provenance without certifying its acceptance status and does not claim runtime execution."
+      ]
+    }
+  ],
+  "mandatory_findings": [
+    {
+      "member": "s1.subslice02.capability-completion",
+      "criterion": "L1-FIDELITY",
+      "action": "Provide the source-pin and capture verification evidence, or explicitly qualify source-pin and full-byte/blob agreement as unverified."
+    }
+  ]
+}

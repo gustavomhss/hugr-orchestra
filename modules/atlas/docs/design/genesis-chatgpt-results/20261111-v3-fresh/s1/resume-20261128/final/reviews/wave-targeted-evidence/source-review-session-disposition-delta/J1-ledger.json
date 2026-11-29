@@ -1,0 +1,69 @@
+{
+  "role": "J1",
+  "stage": "eval",
+  "snapshot": "ca0c9fd9a65d944720663bc4698ea6ea65d841efc309a03b8bbb6f2988431dd4",
+  "prompt_sha256": "37426568f9bb0e41a5ce4a554eeec51f4e9d6aa68458c7af0e9768e4834a9ec1",
+  "packet_sha256": "ca0c9fd9a65d944720663bc4698ea6ea65d841efc309a03b8bbb6f2988431dd4",
+  "reserved_oracle_sha256": "a31fd16b4941689cebc1f5a989a6d2819d8606b2cc0a770c08ccb4802efc232f",
+  "role_isolation": "independent stateless Responses API request, store=false",
+  "envelope": {
+    "envelopeId": "genesis-s1-s1-targeted-known-finding-closure-v4",
+    "authorityId": "owner-s1-final-qualification-subscription-oauth",
+    "scope": "New bounded S1 units and independent evaluations only",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "route": "http",
+    "stages": [
+      "prod",
+      "eval"
+    ],
+    "limits": {
+      "attempts": 6,
+      "inFlight": 2
+    },
+    "retryPolicy": {
+      "maxRetries": 0,
+      "statuses": []
+    }
+  },
+  "attempt": {
+    "envelopeId": "genesis-s1-s1-targeted-known-finding-closure-v4",
+    "logicalRequestId": "S1-source-review-session-disposition-delta-J1",
+    "ordinal": 1
+  },
+  "passed": true,
+  "wire": {
+    "sent": 1,
+    "bodyDigest": "b9a2d0cb1fb2c0ffe412e41ea563f6785b6122e4e14cf4ffb95b59fce76e9243",
+    "preForward": {
+      "state": "reserved",
+      "body_digest": "b9a2d0cb1fb2c0ffe412e41ea563f6785b6122e4e14cf4ffb95b59fce76e9243",
+      "forward_intent": 1,
+      "forward_observed": 0
+    },
+    "status": 200,
+    "terminal": "response.completed",
+    "responseId": "resp_0356803857b5784b016b0bc11ad7f487d28656e76bd7bda3a1",
+    "providerModel": "gpt-6.1-terra"
+  },
+  "outcomes": [
+    "economy-grant"
+  ],
+  "ledger": {
+    "state": "settled",
+    "route": "http",
+    "protocol": "responses",
+    "body_digest": "b9a2d0cb1fb2c0ffe412e41ea563f6785b6122e4e14cf4ffb95b59fce76e9243",
+    "evidence_digest": "972bdda2c0a11035c41aa3498e37451e829f6f594be92237beb5bbffbc6f087a",
+    "terminal": true,
+    "forward_observed": true,
+    "usage": {
+      "inputTokens": 9924,
+      "outputTokens": 315,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 0
+    }
+  },
+  "output_sha256": "8bb792fea2569a23e67e441d4d4b05ec03a2fbbc5aa9a5f13df3f5873cb45ff3",
+  "output": "{\n  \"verdict\": \"PASS\",\n  \"packet_sha256\": \"ca0c9fd9a65d944720663bc4698ea6ea65d841efc309a03b8bbb6f2988431dd4\",\n  \"members\": [\n    {\n      \"key\": \"s1.subslice01.session-state-completion\",\n      \"body_sha256\": \"63e94f9f51888a6da00033ebc5c02c76ba24da2a1671b50bc3b57174691920a6\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The supplied llm.ts lines 427–580 show publication of the provider event before local tool-child execution, waiting for tool fibers, snapshot collection, Step.Ended publication, and subsequent afterStep and workflow settlement.\",\n        \"The normalize_storage_paths literal identifies the affected project and session columns and their conditional separator normalization. The supplemental disposition names those objects and preserves the predicates’ scope.\",\n        \"The compaction literal shows truncation of both completed tool-result content and shell output. The supplemental disposition explicitly corrects the earlier exclusive characterization while retaining the original row bytes.\",\n        \"The earlier scoped checks and prior evidence decisions are carried; preserved predecessor PASSes are not re-voted. This decision accepts the exact scoped supplement and supplied corrections, not product execution or runtime acceptance.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": []\n}"
+}

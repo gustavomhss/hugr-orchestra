@@ -1,0 +1,19 @@
+{
+  "verdict": "PASS",
+  "packet_sha256": "6471121ece989e134affed452321fb16ec08ca6dc6eae8b50492a36606247b31",
+  "members": [
+    {
+      "key": "s1.subslice05.integration.l3",
+      "body_sha256": "b457f8adf377bde19f577a9aeddcac8d2ef7c41b37d1b9c4491741f8b6a7cbe5",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The exact body addresses the frozen Libraries L3 flow need with cross-domain boundaries and concrete diagnostic and maintenance decisions.",
+        "All five declared direct predecessors match the supplied body digests and have evidence of dual acceptance. Their bodies support the promoted LLM, extension, storage, configuration and host-authority distinctions.",
+        "The body distinguishes declared interfaces and documentary mechanisms from actual host composition, physical provider routing, fixture confirmation and observed execution. It directs unknown outcomes to the operation owner rather than resolving them by inference.",
+        "The frozen need has no existing body to recover. The body introduces no stale package counts, predecessor bindings or implied acceptances, and makes no runtime or later Atlas-gate success claim."
+      ]
+    }
+  ],
+  "mandatory_findings": []
+}

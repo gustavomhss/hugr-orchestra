@@ -1,0 +1,55 @@
+{
+  "verdict": "REQUEST_EVIDENCE",
+  "packet_sha256": "26c6c3feb7fc7422901e889a4684f41cc4e8d7359face95949c1e068e23fa269",
+  "members": [
+    {
+      "key": "s1.core.security",
+      "body_sha256": "dd6e7372b2c26c8c05435db8a55dfa05cd42813a9f105f48dc8b5d702bacbbcf",
+      "verdict": "REQUEST_EVIDENCE",
+      "mandatory_findings": [
+        {
+          "criterion": "L1-FIDELITY",
+          "claim": "An absent resolved agent receives deny-all.",
+          "evidence": "The pinned permission.ts lines 146–153 return missingAgentPermissions when resolution yields no agent, but the supplied source excerpts do not define that fallback. Its policy effect remains unestablished.",
+          "action": "Provide the pinned definition and any supporting matching evidence, or qualify the claim as an unverified fallback effect."
+        },
+        {
+          "criterion": "L1-FIDELITY",
+          "claim": "The runner builds agent rules plus SessionStore.permissions for materialization and capability context.",
+          "evidence": "runner/llm.ts lines 195–201 construct effectiveRules and lines 289–305 pass them to CapabilityInvocation.withContext while settling a materialization. The supplied excerpts do not show a materialization call receiving those rules.",
+          "action": "Provide the pinned materialization call and its permission arguments, or remove or qualify the materialization-specific assertion."
+        }
+      ],
+      "evidence": [
+        "The supplied permission, sandbox, terminal, credential and normative excerpts support the documented distinctions and discrepancies within their shown scope.",
+        "The body distinguishes source inspection from execution and records confinement, secret-recognition and per-leaf policy verification limits."
+      ]
+    },
+    {
+      "key": "s1.core.tools",
+      "body_sha256": "338e9c518fe457475f26988d440659531651c0886a3f56bf117bc955b27a1787",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The revised body separates application map replacement from Location token-scoped registration and preserves the conflict with the nested tool AGENTS. application-tools.ts lines 42–51 and registry.ts lines 243–260 support that distinction.",
+        "The supplied registry, tool, output-store and representative leaf excerpts support the scoped settlement and output claims. The body identifies remaining leaf and Lean follow-up and does not claim execution or testing."
+      ]
+    }
+  ],
+  "mandatory_findings": [
+    {
+      "member": "s1.core.security",
+      "criterion": "L1-FIDELITY",
+      "claim": "The missing-agent fallback is deny-all.",
+      "evidence": "The supplied pinned excerpt references missingAgentPermissions but does not define it.",
+      "action": "Supply its pinned definition and supporting evidence, or qualify the policy-effect claim."
+    },
+    {
+      "member": "s1.core.security",
+      "criterion": "L1-FIDELITY",
+      "claim": "The merged rules are used for materialization.",
+      "evidence": "The supplied runner excerpts establish construction and capability-context use, but do not show the materialization call or its permission arguments.",
+      "action": "Supply that pinned call or remove or qualify the materialization-specific assertion."
+    }
+  ]
+}

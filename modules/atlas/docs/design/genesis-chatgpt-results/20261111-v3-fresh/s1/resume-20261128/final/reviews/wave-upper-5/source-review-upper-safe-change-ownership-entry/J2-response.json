@@ -1,0 +1,46 @@
+{
+  "verdict": "FIX-FIRST",
+  "packet_sha256": "53bac05e1fcd9ee53341bbe31b496cab9f9b168a59a350e3be5d15cf54a268fe",
+  "members": [
+    {
+      "key": "s1.l4.safe-change",
+      "body_sha256": "99f2b5235f5eefb722fc72a9ec44b2c81b17411bd4386d89ce44e4fc644e6d1f",
+      "verdict": "FIX-FIRST",
+      "mandatory_findings": [
+        {
+          "claim": "The EventV2 maintenance instruction replaces the recovered replay branch order with a general instruction to check owner, equality and gaps.",
+          "evidence": "The recovered original explicitly preserves strict-owner check → old-sequence reconciliation → non-strict owner return → applicable gap check. The accepted exact s1.core.persistence predecessor explains that a new discontinuous sequence from another owner in non-strict replay returns before gap validation, while an old divergent sequence fails before that return. Section 2, track D.1 of the revised body does not retain that decision-critical ordering.",
+          "action": "Restore the qualified branch order and its consequences, including that the gap check applies only after the earlier branches, while retaining the source-level and non-execution limitations."
+        },
+        {
+          "claim": "The public-contract generation instruction broadens the source authority beyond its documented scope.",
+          "evidence": "Track A says to execute generation for an alteration of the public contract. The exact s1.api.codegen predecessor states the root requirement for public Protocol or Server HttpApi changes; s1.subslice04.integrated-impact similarly qualifies it as pertinent public Protocol/Server HttpApi changes.",
+          "action": "Identify the Protocol/Server HttpApi scope of the mandatory generation requirement and leave other cases to the applicable owner and recipe, without implying generation was executed."
+        }
+      ],
+      "evidence": [
+        "All ten declared direct predecessor keys and digests have supplied exact dual-acceptance records; those predecessor decisions are not reopened.",
+        "The recovered procedure's Session, authority, persistence and abstention framework is substantially retained, and stale predecessor counts and implied bindings are removed.",
+        "The body distinguishes documentary guidance from execution and subsequent runtime, publication and Atlas gates."
+      ]
+    },
+    {
+      "key": "s1.l4.ownership-entry",
+      "body_sha256": "22f59f0b4935ad6ffbceca24fe6e83d50031479c0b34e06b9805479dad1ecd65",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The exact L4 body satisfies the union entry need through a finite object-to-owner routing table, follow-on readings, stopping conditions and evidence requests across the selected domains.",
+        "All eight declared direct predecessor keys and digests have supplied exact dual-acceptance records. Navigation, including the safe-change sibling, is not represented as an additional build acceptance or ownership claim.",
+        "The revised entry preserves the recovered routing and handoff purpose while removing stale package counts and predecessor bindings. It retains evidence-depth limits and does not claim that the entry itself is bound or operationally consumed.",
+        "Source-derived distinctions, illustrative handoffs, pending verification and later runtime or publication receipts remain separate."
+      ]
+    }
+  ],
+  "mandatory_findings": [
+    {
+      "member": "s1.l4.safe-change",
+      "action": "Correct the EventV2 replay ordering and narrow the mandatory code-generation instruction to the documented authority, then obtain review of the corrected exact body."
+    }
+  ]
+}

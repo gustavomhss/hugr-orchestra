@@ -1,0 +1,18 @@
+{
+  "verdict": "PASS",
+  "packet_sha256": "135e9c9a85f83f34da84814594c77cc99ec029491d30a7598d22c832d1ba3b77",
+  "members": [
+    {
+      "key": "s1.core.security",
+      "body_sha256": "dd6e7372b2c26c8c05435db8a55dfa05cd42813a9f105f48dc8b5d702bacbbcf",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The supplemental permission.ts literal defines missingAgentPermissions as a wildcard action and resource rule with effect deny. The configured method returns that fallback when agent resolution yields no agent, and the supplied evaluate and evaluateInput excerpts establish how it is applied.",
+        "The supplemental runner/llm.ts literal shows effectiveRules built from agent permissions and SessionStore.permissions, passed to tools.materialize alongside hidden step-tool rules, and included in the capability invocation context.",
+        "The prior per-role decisions support the remaining reviewed distinctions and verification limits within the scoped body. No execution or product/runtime acceptance is asserted."
+      ]
+    }
+  ],
+  "mandatory_findings": []
+}

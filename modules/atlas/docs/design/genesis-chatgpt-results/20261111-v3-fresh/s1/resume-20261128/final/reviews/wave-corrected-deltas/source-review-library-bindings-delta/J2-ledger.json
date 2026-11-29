@@ -1,0 +1,69 @@
+{
+  "role": "J2",
+  "stage": "eval",
+  "snapshot": "d9a484869e3bdb86c9ef930bf508ed43833188b1b6ff9c847b64527f00804664",
+  "prompt_sha256": "ed365d12156ac739d7dc25f76b5b6fd78d8e7227d852f23d5e7cf0a66400427a",
+  "packet_sha256": "d9a484869e3bdb86c9ef930bf508ed43833188b1b6ff9c847b64527f00804664",
+  "reserved_oracle_sha256": "4553fce4e6310742d560e0c3f88ffe6ee00f06090bef27059d39cb991555417d",
+  "role_isolation": "independent stateless Responses API request, store=false",
+  "envelope": {
+    "envelopeId": "genesis-s1-s1-corrected-evidence-qualification-v3",
+    "authorityId": "owner-s1-final-qualification-subscription-oauth",
+    "scope": "New bounded S1 units and independent evaluations only",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "route": "http",
+    "stages": [
+      "prod",
+      "eval"
+    ],
+    "limits": {
+      "attempts": 16,
+      "inFlight": 2
+    },
+    "retryPolicy": {
+      "maxRetries": 0,
+      "statuses": []
+    }
+  },
+  "attempt": {
+    "envelopeId": "genesis-s1-s1-corrected-evidence-qualification-v3",
+    "logicalRequestId": "S1-source-review-library-bindings-delta-J2",
+    "ordinal": 1
+  },
+  "passed": true,
+  "wire": {
+    "sent": 1,
+    "bodyDigest": "5af75c1392b44ea51fd12e9d639c845563091159e3d80b7fd3b0a3947af18545",
+    "preForward": {
+      "state": "reserved",
+      "body_digest": "5af75c1392b44ea51fd12e9d639c845563091159e3d80b7fd3b0a3947af18545",
+      "forward_intent": 1,
+      "forward_observed": 0
+    },
+    "status": 200,
+    "terminal": "response.completed",
+    "responseId": "resp_044e4ff4890135f9016b0bc047720c87d2b7653723d4a06d0e",
+    "providerModel": "gpt-6.1-terra"
+  },
+  "outcomes": [
+    "economy-grant"
+  ],
+  "ledger": {
+    "state": "settled",
+    "route": "http",
+    "protocol": "responses",
+    "body_digest": "5af75c1392b44ea51fd12e9d639c845563091159e3d80b7fd3b0a3947af18545",
+    "evidence_digest": "4650c56a519fbbd24887a3ed4779772f12a707ab099ff413c9d0d7d1e644b244",
+    "terminal": true,
+    "forward_observed": true,
+    "usage": {
+      "inputTokens": 44120,
+      "outputTokens": 698,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 0
+    }
+  },
+  "output_sha256": "fbd4a6a3ef0df8eecc10a35ba8cdc30e9eca02f2c1f10c30968092f707e686df",
+  "output": "{\n  \"verdict\": \"PASS\",\n  \"packet_sha256\": \"d9a484869e3bdb86c9ef930bf508ed43833188b1b6ff9c847b64527f00804664\",\n  \"members\": [\n    {\n      \"key\": \"s1.subslice05.extension-contracts.l2\",\n      \"body_sha256\": \"59a9f41829855df521efcaf45ff42026f4bf0ff5c227a99a42624808e399d00e\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The exact accepted P1–P3 bodies support the scoped plugin, CodeMode and OpenAPI distinctions. The synthesis retains host authorization, validation, timeout and unread-source boundaries without claiming execution or installation.\",\n        \"The shared population evidence supplies the frozen 2,236-entry count and path hash, the 323-path library allocation, and path-level dispositions. The body preserves the 39 metadata-only entries and explicit follow-up limits. This is scoped documentary reuse, not whole-union semantic review.\"\n      ]\n    },\n    {\n      \"key\": \"s1.subslice05.storage-evidence.l2\",\n      \"body_sha256\": \"00d7d75ec6663c382bc8655c6b993d9da29dc4a205691a5f5158c882e1672d40\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The supplied C1 index entry binds persistence body SHA-256 0b43f9bd316aca25361f934e63723f2aa6220a3deb97a4447266fbbc5d350762 to both PASS decisions, resolving the previous exact-lineage blocker. Its accepted body supports the limited Core migration and durable-event bridge.\",\n        \"P1–P3 support the generic transaction, recorder and harness distinctions. The body distinguishes source behavior from executed database, replay and provider outcomes.\",\n        \"The shared population evidence connects the 323 library paths to the frozen count and path hash and supplies depth dispositions; the body retains the 39 metadata-only entries and follow-up boundaries.\"\n      ]\n    },\n    {\n      \"key\": \"s1.subslice05.intent-authority.l2\",\n      \"body_sha256\": \"6a11153074477b25fcc7e10bb40946ef36208449cee279b061bb71dd5880d6f9\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The supplied index entries bind the exact C1 and C2 body digests to both PASS decisions, resolving the prior acceptance-lineage blocker. C2 section A supports the narrow decoder, schema and publication comparison.\",\n        \"Pinned config.ts lines 166–171 explicitly show onExcessProperty set to ignore. The accepted C2 and P2 bodies identify the captured Config.Info schema as closed and describe the publisher paths; no regeneration or output equality is inferred.\",\n        \"The shared population evidence supplies the frozen population linkage and library path dispositions. The body preserves metadata-only status, generated-output ownership and NOT_RUN limitations.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": []\n}"
+}

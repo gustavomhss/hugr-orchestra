@@ -1,0 +1,19 @@
+{
+  "verdict": "PASS",
+  "packet_sha256": "7bcb6f2b500a31ef7cb625796fa9b8b4b0fb2b7c26263a63edfa54a269081f10",
+  "members": [
+    {
+      "key": "s1.l2.runtime-ownership",
+      "body_sha256": "aafac31bec0f6830bed0bf0dc5496dacd9284422c2cedad3872beddd9a17a9be",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The exact body declares the assigned key, prospective L2 layer and baseline, and supports the documented runtime-ownership maintenance purpose with an operating roadmap and explicit abstentions.",
+        "All four direct dependency keys and body digests match supplied predecessor records with two-judge acceptance evidence. Navigation links are not treated as build ownership or acceptance.",
+        "The revised body preserves the recovered synthesis while removing the stale export and population counts, entry binding and implied acceptance; it corrects the PTY eviction, replay and activation qualifications and retains the source's stated Atlas mining identity without asserting promotion.",
+        "The accepted predecessors support the scoped composition, process, PTY, economy and boundary claims. The body distinguishes source-derived contracts and normative maintenance obligations from tests, product execution, provider use and later Atlas gates."
+      ]
+    }
+  ],
+  "mandatory_findings": []
+}

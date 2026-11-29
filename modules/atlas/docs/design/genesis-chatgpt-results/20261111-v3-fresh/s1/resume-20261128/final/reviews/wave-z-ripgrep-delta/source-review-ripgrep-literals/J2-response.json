@@ -1,0 +1,19 @@
+{
+  "verdict": "PASS",
+  "packet_sha256": "3b560623a961135fc66b4da5e7c2083de003de116272226fcbcd32a4397cbd1f",
+  "members": [
+    {
+      "key": "s1.subslice01.runtime-models-economy-completion",
+      "body_sha256": "b508a88285219a8afac0066e5ef80eda06d8397c266dfb6e9294311d74fc659a",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The assigned body retains the digest identified in the prior J2 decision. It distinguishes source inspection from execution, marks tests NOT_RUN, and does not assert product execution or acceptance.",
+        "The supplied binary.ts supports the stated acquisition order, retry and timeout controls, archive SHA-256 check, staging, version inspection and lack of per-call rehashing. Packaged builds do not download; source runs check PATH and the cached binary before downloading.",
+        "The supplied release.ts defines the pinned release and platform-specific archive and executable digests. bundle.ts checks both archive and executable pins, stages the bundle, and permits signature verification for executables whose bytes changed through signing rather than trusting the adjacent manifest as authority.",
+        "The prior J2 binary-acquisition evidence gap is resolved for this exact body. These conclusions concern the supplied source, not evidence that a download, installation, signature check or test was executed."
+      ]
+    }
+  ],
+  "mandatory_findings": []
+}

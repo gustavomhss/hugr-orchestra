@@ -1,0 +1,39 @@
+{
+  "verdict": "PASS",
+  "packet_sha256": "d9a484869e3bdb86c9ef930bf508ed43833188b1b6ff9c847b64527f00804664",
+  "members": [
+    {
+      "key": "s1.subslice05.extension-contracts.l2",
+      "body_sha256": "59a9f41829855df521efcaf45ff42026f4bf0ff5c227a99a42624808e399d00e",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The exact accepted P1–P3 bodies support the scoped plugin, CodeMode and OpenAPI distinctions. The synthesis retains host authorization, validation, timeout and unread-source boundaries without claiming execution or installation.",
+        "The shared population evidence supplies the frozen 2,236-entry count and path hash, the 323-path library allocation, and path-level dispositions. The body preserves the 39 metadata-only entries and explicit follow-up limits. This is scoped documentary reuse, not whole-union semantic review."
+      ]
+    },
+    {
+      "key": "s1.subslice05.storage-evidence.l2",
+      "body_sha256": "00d7d75ec6663c382bc8655c6b993d9da29dc4a205691a5f5158c882e1672d40",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The supplied C1 index entry binds persistence body SHA-256 0b43f9bd316aca25361f934e63723f2aa6220a3deb97a4447266fbbc5d350762 to both PASS decisions, resolving the previous exact-lineage blocker. Its accepted body supports the limited Core migration and durable-event bridge.",
+        "P1–P3 support the generic transaction, recorder and harness distinctions. The body distinguishes source behavior from executed database, replay and provider outcomes.",
+        "The shared population evidence connects the 323 library paths to the frozen count and path hash and supplies depth dispositions; the body retains the 39 metadata-only entries and follow-up boundaries."
+      ]
+    },
+    {
+      "key": "s1.subslice05.intent-authority.l2",
+      "body_sha256": "6a11153074477b25fcc7e10bb40946ef36208449cee279b061bb71dd5880d6f9",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The supplied index entries bind the exact C1 and C2 body digests to both PASS decisions, resolving the prior acceptance-lineage blocker. C2 section A supports the narrow decoder, schema and publication comparison.",
+        "Pinned config.ts lines 166–171 explicitly show onExcessProperty set to ignore. The accepted C2 and P2 bodies identify the captured Config.Info schema as closed and describe the publisher paths; no regeneration or output equality is inferred.",
+        "The shared population evidence supplies the frozen population linkage and library path dispositions. The body preserves metadata-only status, generated-output ownership and NOT_RUN limitations."
+      ]
+    }
+  ],
+  "mandatory_findings": []
+}

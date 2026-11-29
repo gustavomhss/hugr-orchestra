@@ -1,0 +1,124 @@
+{
+  "key": "s1.subslice02.ownership.l4",
+  "layer": 4,
+  "need": "operational",
+  "purpose": "Local ownership, safe change, operational diagnosis, two assigned maintenance cases and explicit abstention.",
+  "source_revision": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+  "frozen_public_scope": {
+    "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/selected/upper-obligations.json",
+    "sha256": "29b5a96d5d4704d83872a05071cf6b6fb5f81dc6607190341f32f6c171f3cbf8"
+  },
+  "reserved_cases_excluded": true,
+  "predecessors": [
+    {
+      "key": "s1.subslice02.authority.l2",
+      "body_sha256": "27d7cc16e08f55ac91dea6eebffcb24335a4cba7e41b778497656c8774797aa9",
+      "bytes": 2967,
+      "verdict": "verified exact dual Terra OAuth; qualification only",
+      "decision_evidence": [
+        {
+          "role": "J1",
+          "verdict": "PASS",
+          "response_sha256": "42c0729b816b439a76d41c2c31ae45f10ed0857d17a5213c7bde90256a9e273d",
+          "ledger_receipt_sha256": "1111de6830371e2be09a5539afd9b36ed3ab4c81fe8e705c2ccef9f6e22b19a1",
+          "findings": [],
+          "review_evidence": [
+            "The body addresses the frozen L2 component need: local authority distinctions and practical diagnosis across tools, permissions, plugins and capabilities.",
+            "All seven direct predecessors have matching declared digests and exact J1 and J2 PASS decisions. Navigation links do not require inferred ownership.",
+            "The accepted tools and security bodies support the distinction between catalog discovery, captured registry identity, leaf permission, safety wrapping and Session policy surfaces.",
+            "The extensions sources support the qualified standalone-versus-batch reload ordering; the capability sources support persisted invocation revalidation, the native commitMany boundary and reconciliation of ambiguous remote outcomes.",
+            "The body abstains from treating an announcement or established connection as execution evidence. It makes no product execution or later-gate acceptance claim. The frozen need has no existing body to preserve."
+          ]
+        },
+        {
+          "role": "J2",
+          "verdict": "PASS",
+          "response_sha256": "aae6e5414063489e5539d27177918af4b757a41e2fae00dac58634e813f599a5",
+          "ledger_receipt_sha256": "9f2aea4d59bbd88ae25ea9d9e299c80e20c986f6fb0239b514ce9ded5116f411",
+          "findings": [],
+          "review_evidence": [
+            "The exact body addresses the frozen L2 component purpose: it connects tool registration and settlement, permission surfaces, plugin lifetime and capability authority to practical diagnostic decisions.",
+            "All seven declared direct predecessors have matching body digests and supplied J1 and J2 PASS receipts. Their bodies support the promoted distinctions; navigation entries do not require inferred ownership.",
+            "The body preserves the separation between typed and dynamic tools, configured permission and Session rules used by the runner, standalone and batched plugin reloads, and native capability authorization versus arbitrary plugins.",
+            "Its MCP guidance distinguishes post-dispatch outcome_unknown from interruption retaining its Effect cause, and directs reconciliation before retrying an ambiguous mutation. It does not treat cleanup as proof of no remote effect.",
+            "The diagnostic guidance calls for settlement and leaf-result evidence and abstains from claiming execution on the basis of announcement or connection alone. No tested behavior or later Atlas gate is asserted.",
+            "The frozen need has no existing body to recover; the reviewed body does not introduce stale package counts, predecessor bindings or implied acceptances."
+          ]
+        }
+      ],
+      "body": null
+    },
+    {
+      "key": "s1.subslice02.integration.l3",
+      "body_sha256": "5b6007dfcc857a0c8e049fa5ee1976e94e609022ae85a04f60eaaa2813749a4b",
+      "bytes": 2451,
+      "verdict": "verified exact dual Terra OAuth; qualification only",
+      "decision_evidence": [
+        {
+          "role": "J1",
+          "verdict": "PASS",
+          "response_sha256": "84032da2b294f8da0e353270cce8ae32de9c108c9977445fa7d5d94fc3308cec",
+          "ledger_receipt_sha256": "2aab04eae8d0b2cb93decedd7443db78071a54d25a2183b29fd8f7d61037f8d6",
+          "findings": [],
+          "review_evidence": [
+            "The exact L3 body addresses the frozen flow need: it delineates host, plugin, tool and capability responsibilities and gives concrete impact checks for changes.",
+            "Both declared direct predecessors match the supplied body digests and have exact J1 and J2 PASS decisions. Navigation entries do not imply additional build ownership.",
+            "The accepted predecessor bodies support the distinctions between catalog discovery and leaf authority, registry identity and settlement, host-owned authorization, and CodeMode’s runtime and validation boundaries.",
+            "The body directs the maintainer to retain remote outcome evidence and treats an unobserved effect as unknown. It explicitly requires independent evidence for actual installation, unread leaves and host topology.",
+            "The frozen need has no existing body to recover. The body introduces no stale package counts or implied acceptance and makes no product execution or later Atlas-gate claim."
+          ]
+        },
+        {
+          "role": "J2",
+          "verdict": "PASS",
+          "response_sha256": "c305b921026a7d5340840bc93398c72cbaa6108667476304908da03d3dfb9d90",
+          "ledger_receipt_sha256": "3bb5ee0e4801594dfcd4dafdcddfd8d62e9fb7325af013a65864a9eec1a185b1",
+          "findings": [],
+          "review_evidence": [
+            "The exact L3 body addresses the frozen cross-component flow and Libraries’ N01 host/plugin/capability responsibility boundary. Its change-propagation steps give concrete diagnostic decisions and identify evidence to inspect.",
+            "Both declared direct predecessors match the supplied body digests and have exact J1 and J2 PASS decisions. The promoted distinctions are supported by their bodies; navigation links do not require inferred ownership.",
+            "The handoff distinguishes host composition and authority from library interfaces, catalog discovery from leaf authorization, and local ToolRuntime calls from Core loop ownership. It retains uncertainty about concrete host composition, unread leaves and remote effects.",
+            "The frozen need has no existing body to recover. The body introduces no stale package counts, predecessor bindings or implied acceptances.",
+            "The body presents documentary guidance rather than tested execution or later Atlas-gate acceptance; it calls for independent evidence of installation and host topology."
+          ]
+        }
+      ],
+      "body": null
+    },
+    {
+      "key": "s1.subslice02.tools-security-completion",
+      "body_sha256": "ea7b09e4a88d3e0d1670b6fa2a2ec91bc14e5dd7da30a26735a2da9e4bc48089",
+      "bytes": 14154,
+      "verdict": "verified exact dual Terra OAuth; qualification only",
+      "decision_evidence": [
+        {
+          "role": "J1",
+          "verdict": "PASS",
+          "response_sha256": "71ceb911ea47b7d1a115f98145abd93fc6f4337a059eb26fdcbdd71517f0ed80",
+          "ledger_receipt_sha256": "45a94190cc2e34503c2dd66461f7b664d05aba4394ee500cb9e92478f5ed99ae",
+          "findings": [],
+          "review_evidence": [
+            "The revised body limits its source discussion to selected inspected paths and no longer claims independently verified full-byte, hash, blob and capture-receipt reconciliation.",
+            "It no longer claims a complete 424-path disposition inventory or asserts cross-slice population acceptance; omitted leaves require targeted reading.",
+            "It treats earlier Core bodies as provenance without asserting their acceptance status or an unsupported capabilities-complement cross-reference.",
+            "The supplied permission and output-store literals support the configured-deny ordering and the distinction between empty content and file-only content. The paginated-read literal supports the per-line truncation distinction.",
+            "The prior J1 evidence supports the retained write/edit, physical-path and Lean-gate distinctions. The body does not infer execution or product acceptance."
+          ]
+        },
+        {
+          "role": "J2",
+          "verdict": "PASS",
+          "response_sha256": "4a0419afa498e6e70b74baa1e96c066641cf64b3fa51b90397fcee60b10462e5",
+          "ledger_receipt_sha256": "32f4b2860d9ed744d4d9a5655863a69f831b5f53ecf640a716e33b2601e096d0",
+          "findings": [],
+          "review_evidence": [
+            "The body narrows provenance to selected source observations and does not assert complete byte/hash/blob reconciliation, full population closure, or the prior unsupported historical-candidate status and capabilities cross-reference.",
+            "The supplied permission literal supports the configured-agent rules and deny-before-saved-rules distinction. The output-store literal distinguishes empty content from file-only content, and the read-filesystem literal supports the paginated per-line boundary.",
+            "The body retains the earlier corrections and distinguishes static inspection from execution, generic output limiting from Lean processing, and Bash-specific boundaries from universal process guarantees."
+          ]
+        }
+      ],
+      "body": null
+    }
+  ]
+}

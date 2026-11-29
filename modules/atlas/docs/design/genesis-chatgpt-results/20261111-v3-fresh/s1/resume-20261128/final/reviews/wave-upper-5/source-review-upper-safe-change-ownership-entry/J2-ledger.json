@@ -1,0 +1,69 @@
+{
+  "role": "J2",
+  "stage": "eval",
+  "snapshot": "53bac05e1fcd9ee53341bbe31b496cab9f9b168a59a350e3be5d15cf54a268fe",
+  "prompt_sha256": "65aa89b592f3de7455cd158bbe11226d12dd120510687b87cbd8874d93909ac1",
+  "packet_sha256": "53bac05e1fcd9ee53341bbe31b496cab9f9b168a59a350e3be5d15cf54a268fe",
+  "reserved_oracle_sha256": "def870637df6df26d7bb648d6b673a51221b9908eb97318909cfbf2c923902aa",
+  "role_isolation": "independent stateless Responses API request, store=false",
+  "envelope": {
+    "envelopeId": "genesis-s1-s1-upper-exact-level-5",
+    "authorityId": "owner-s1-final-qualification-subscription-oauth",
+    "scope": "New bounded S1 units and independent evaluations only",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "route": "http",
+    "stages": [
+      "prod",
+      "eval"
+    ],
+    "limits": {
+      "attempts": 2,
+      "inFlight": 2
+    },
+    "retryPolicy": {
+      "maxRetries": 0,
+      "statuses": []
+    }
+  },
+  "attempt": {
+    "envelopeId": "genesis-s1-s1-upper-exact-level-5",
+    "logicalRequestId": "S1-source-review-upper-safe-change-ownership-entry-J2",
+    "ordinal": 1
+  },
+  "passed": true,
+  "wire": {
+    "sent": 1,
+    "bodyDigest": "5a45aedbfcb5508a9bfe08c19e50c6c0a5f2e25fa1f17c647b719db73305b77a",
+    "preForward": {
+      "state": "reserved",
+      "body_digest": "5a45aedbfcb5508a9bfe08c19e50c6c0a5f2e25fa1f17c647b719db73305b77a",
+      "forward_intent": 1,
+      "forward_observed": 0
+    },
+    "status": 200,
+    "terminal": "response.completed",
+    "responseId": "resp_071bd5b4e5b945c9016b0bc42ee5ac87d2b647ed2801c17781",
+    "providerModel": "gpt-6.1-terra"
+  },
+  "outcomes": [
+    "economy-grant"
+  ],
+  "ledger": {
+    "state": "settled",
+    "route": "http",
+    "protocol": "responses",
+    "body_digest": "5a45aedbfcb5508a9bfe08c19e50c6c0a5f2e25fa1f17c647b719db73305b77a",
+    "evidence_digest": "0d5265c1cf374dd889a56a701e49e9372f354e4d0a6915efe3efca9c99a6de5a",
+    "terminal": true,
+    "forward_observed": true,
+    "usage": {
+      "inputTokens": 48359,
+      "outputTokens": 789,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 0
+    }
+  },
+  "output_sha256": "1db4e8a50600cb60b5ab707fa0d4124c4dde1e0ef141a62deb75319e3f89c1f9",
+  "output": "{\n  \"verdict\": \"FIX-FIRST\",\n  \"packet_sha256\": \"53bac05e1fcd9ee53341bbe31b496cab9f9b168a59a350e3be5d15cf54a268fe\",\n  \"members\": [\n    {\n      \"key\": \"s1.l4.safe-change\",\n      \"body_sha256\": \"99f2b5235f5eefb722fc72a9ec44b2c81b17411bd4386d89ce44e4fc644e6d1f\",\n      \"verdict\": \"FIX-FIRST\",\n      \"mandatory_findings\": [\n        {\n          \"claim\": \"The EventV2 maintenance instruction replaces the recovered replay branch order with a general instruction to check owner, equality and gaps.\",\n          \"evidence\": \"The recovered original explicitly preserves strict-owner check → old-sequence reconciliation → non-strict owner return → applicable gap check. The accepted exact s1.core.persistence predecessor explains that a new discontinuous sequence from another owner in non-strict replay returns before gap validation, while an old divergent sequence fails before that return. Section 2, track D.1 of the revised body does not retain that decision-critical ordering.\",\n          \"action\": \"Restore the qualified branch order and its consequences, including that the gap check applies only after the earlier branches, while retaining the source-level and non-execution limitations.\"\n        },\n        {\n          \"claim\": \"The public-contract generation instruction broadens the source authority beyond its documented scope.\",\n          \"evidence\": \"Track A says to execute generation for an alteration of the public contract. The exact s1.api.codegen predecessor states the root requirement for public Protocol or Server HttpApi changes; s1.subslice04.integrated-impact similarly qualifies it as pertinent public Protocol/Server HttpApi changes.\",\n          \"action\": \"Identify the Protocol/Server HttpApi scope of the mandatory generation requirement and leave other cases to the applicable owner and recipe, without implying generation was executed.\"\n        }\n      ],\n      \"evidence\": [\n        \"All ten declared direct predecessor keys and digests have supplied exact dual-acceptance records; those predecessor decisions are not reopened.\",\n        \"The recovered procedure's Session, authority, persistence and abstention framework is substantially retained, and stale predecessor counts and implied bindings are removed.\",\n        \"The body distinguishes documentary guidance from execution and subsequent runtime, publication and Atlas gates.\"\n      ]\n    },\n    {\n      \"key\": \"s1.l4.ownership-entry\",\n      \"body_sha256\": \"22f59f0b4935ad6ffbceca24fe6e83d50031479c0b34e06b9805479dad1ecd65\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The exact L4 body satisfies the union entry need through a finite object-to-owner routing table, follow-on readings, stopping conditions and evidence requests across the selected domains.\",\n        \"All eight declared direct predecessor keys and digests have supplied exact dual-acceptance records. Navigation, including the safe-change sibling, is not represented as an additional build acceptance or ownership claim.\",\n        \"The revised entry preserves the recovered routing and handoff purpose while removing stale package counts and predecessor bindings. It retains evidence-depth limits and does not claim that the entry itself is bound or operationally consumed.\",\n        \"Source-derived distinctions, illustrative handoffs, pending verification and later runtime or publication receipts remain separate.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": [\n    {\n      \"member\": \"s1.l4.safe-change\",\n      \"action\": \"Correct the EventV2 replay ordering and narrow the mandatory code-generation instruction to the documented authority, then obtain review of the corrected exact body.\"\n    }\n  ]\n}"
+}

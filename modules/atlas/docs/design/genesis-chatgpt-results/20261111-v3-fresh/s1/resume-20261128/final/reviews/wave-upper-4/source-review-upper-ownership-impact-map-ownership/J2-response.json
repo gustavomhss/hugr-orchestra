@@ -1,0 +1,46 @@
+{
+  "verdict": "FIX-FIRST",
+  "packet_sha256": "88483bd60356084304b8f9ae14fb7ad63f171dda3ff731ea2999d48982c79efa",
+  "members": [
+    {
+      "key": "s1.l3.ownership-impact-map",
+      "body_sha256": "f23c470e33a38a48db33c4054b7af509507af65e97fb4d228cbff2096ebac1ba",
+      "verdict": "FIX-FIRST",
+      "mandatory_findings": [
+        {
+          "claim": "The revised map builds on exactly eight accepted L2 inputs, represented by eight abbreviations.",
+          "evidence": "The declared build dependencies contain nine distinct bodies, including two bodies under [C] and the L3 bodies s1.subslice04.integrated-impact and s1.subslice05.integration.l3. The opening, section heading and subsequent derivation statement retain the recovered package's eight-L2 count.",
+          "action": "Replace the stale count and layer characterization throughout with the exact nine-body dependency set, while keeping the eight navigation abbreviations distinct from the number and layers of build predecessors."
+        },
+        {
+          "claim": "The recovered synthesis's material authority and operating qualifications remain supported by the replacement predecessors.",
+          "evidence": "The retained text attributes configuration/Location, shell-wrapper confinement, plugin loader/disposal, OpenAPI and recorder-specific claims to [C], [T] and [X]. The replacement [C] bodies address automation and research, [T] is a shorter authority synthesis, and [X] is a short integration synthesis; the supplied bodies do not establish several of those retained specifics. In particular, [X] does not supply the stated OpenAPI skips/TODOs, JSON Schema versus full Effect codec claim, or recorder finalizer exception.",
+          "action": "Trace each retained material claim to an exact accepted predecessor that actually supports it; declare any additional direct build predecessor with exact dual acceptance, or narrow/remove the unsupported claim and explicitly retain the corresponding unknown."
+        }
+      ],
+      "evidence": [
+        "All nine declared dependency keys and digests have supplied predecessor acceptance records; navigation is not itself treated as build ownership.",
+        "The body retains substantive recovered operating guidance, distinguishes documentary build from navigation, and expressly disclaims execution and later-gate results.",
+        "The stale predecessor count and unsupported replacement citations can misdirect maintenance and create false confidence in security and replay decisions."
+      ]
+    },
+    {
+      "key": "s1.subslice05.ownership.l4",
+      "body_sha256": "7f1b6d4ab4d3c7bc1c9c83cef75d1fdc2f433b50c1020ab6ef886a62ec4886e7",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The exact body supports the frozen Libraries L4 maintenance purpose with a sequence for identifying the owner, diagnosing the evidence, evaluating change and abstaining where composition or execution is not established.",
+        "Both declared direct predecessors match supplied exact body digests and have dual acceptance; their bodies support the promoted integration, SQLite and recorder guidance. Navigation links do not imply additional build ownership.",
+        "The three named maintenance scenarios preserve the public contract's distinction between source change, authority change with unchanged prose, and non-code or membership changes, and require separately observed Atlas results and receipts.",
+        "The body distinguishes source, fixture and test descriptions from execution; it warns that automatic recording with a missing cassette can contact a live service. No recovered original is assigned to this member and no later gate success is claimed."
+      ]
+    }
+  ],
+  "mandatory_findings": [
+    {
+      "member": "s1.l3.ownership-impact-map",
+      "action": "Correct the stale eight-L2 predecessor characterization and reconcile retained technical claims with the exact accepted replacement bodies before accepting this exact map."
+    }
+  ]
+}

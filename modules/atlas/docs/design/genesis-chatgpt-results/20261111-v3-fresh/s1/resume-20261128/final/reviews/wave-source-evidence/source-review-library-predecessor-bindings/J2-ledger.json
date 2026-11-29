@@ -1,0 +1,69 @@
+{
+  "role": "J2",
+  "stage": "eval",
+  "snapshot": "57fd3d07bb7c4013a44a9b03651e7a2789cae699a68514ec1b1d2d62d0a7ead4",
+  "prompt_sha256": "21c83523026322461bb62b2dbe1506206f12ff3fa8a68edda2b85234bea8255e",
+  "packet_sha256": "57fd3d07bb7c4013a44a9b03651e7a2789cae699a68514ec1b1d2d62d0a7ead4",
+  "reserved_oracle_sha256": "9420f20a985c0b8609f869f6b8c6f816dd3730f1d1a0eb2ae32cf9e4a40fdc21",
+  "role_isolation": "independent stateless Responses API request, store=false",
+  "envelope": {
+    "envelopeId": "genesis-s1-s1-exact-remaining-evidence-v2",
+    "authorityId": "owner-s1-final-qualification-subscription-oauth",
+    "scope": "New bounded S1 units and independent evaluations only",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "route": "http",
+    "stages": [
+      "prod",
+      "eval"
+    ],
+    "limits": {
+      "attempts": 16,
+      "inFlight": 2
+    },
+    "retryPolicy": {
+      "maxRetries": 0,
+      "statuses": []
+    }
+  },
+  "attempt": {
+    "envelopeId": "genesis-s1-s1-exact-remaining-evidence-v2",
+    "logicalRequestId": "S1-source-review-library-predecessor-bindings-J2",
+    "ordinal": 1
+  },
+  "passed": true,
+  "wire": {
+    "sent": 1,
+    "bodyDigest": "75c02c785bf2f05687cd963c603e25fbb5f54e2d58901841ffcb397047570e94",
+    "preForward": {
+      "state": "reserved",
+      "body_digest": "75c02c785bf2f05687cd963c603e25fbb5f54e2d58901841ffcb397047570e94",
+      "forward_intent": 1,
+      "forward_observed": 0
+    },
+    "status": 200,
+    "terminal": "response.completed",
+    "responseId": "resp_053b7717109cd3df016b0bbf2337d487d2b5ac83484ebe4da3",
+    "providerModel": "gpt-6.1-terra"
+  },
+  "outcomes": [
+    "economy-grant"
+  ],
+  "ledger": {
+    "state": "settled",
+    "route": "http",
+    "protocol": "responses",
+    "body_digest": "75c02c785bf2f05687cd963c603e25fbb5f54e2d58901841ffcb397047570e94",
+    "evidence_digest": "9429428105ee245f7079326511f67a80c1023e5a156482d0cd2567593adf43e6",
+    "terminal": true,
+    "forward_observed": true,
+    "usage": {
+      "inputTokens": 42021,
+      "outputTokens": 1331,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 104
+    }
+  },
+  "output_sha256": "395b424a999903d6b1807b13688fa1d8effbcfdf370bfe781748c4ae917689f4",
+  "output": "{\n  \"verdict\": \"REQUEST_EVIDENCE\",\n  \"packet_sha256\": \"57fd3d07bb7c4013a44a9b03651e7a2789cae699a68514ec1b1d2d62d0a7ead4\",\n  \"members\": [\n    {\n      \"key\": \"s1.subslice05.extension-contracts.l2\",\n      \"body_sha256\": \"59a9f41829855df521efcaf45ff42026f4bf0ff5c227a99a42624808e399d00e\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The supplied exact P1–P3 bodies and bounded batch acceptance records support the attributed plugin, CodeMode and OpenAPI contracts without re-reviewing the predecessors.\",\n        \"The body preserves host authorization, interpreter coverage, unread fixtures, response and execution limits; it does not claim installation, network or runtime success.\",\n        \"The accepted C-batch coverage decisions report the shared 323 memberships, grouped dispositions and 39 metadata-only entries. Whole-union closure remains a separate gate.\"\n      ]\n    },\n    {\n      \"key\": \"s1.subslice05.storage-evidence.l2\",\n      \"body_sha256\": \"00d7d75ec6663c382bc8655c6b993d9da29dc4a205691a5f5158c882e1672d40\",\n      \"verdict\": \"REQUEST_EVIDENCE\",\n      \"mandatory_findings\": [\n        {\n          \"claim\": \"C1 is an accepted exact predecessor supporting the Core migration and durable-event bridge.\",\n          \"evidence\": \"The exact C1 body and its digest are supplied, but the quoted C1 judgment lines show unkeyed PASS values and do not identify the persistence body or its digest. The claimed accepted index is not supplied.\",\n          \"action\": \"Provide the accepted index or decision excerpts explicitly binding both required acceptance decisions to s1.core.persistence and body SHA-256 0b43f9bd316aca25361f934e63723f2aa6220a3deb97a4447266fbbc5d350762.\"\n        }\n      ],\n      \"evidence\": [\n        \"The supplied P1–P3 bodies and bounded C-batch acceptance decisions support the generic SQLite, recorder and LLM recording attributions.\",\n        \"The C1 body substantively describes the bridge as synthesized, but its exact accepted lineage is not established by the supplied decision excerpts.\",\n        \"The body retains transaction-finalization, socket chronology, unread-fixture and NOT_RUN boundaries. The supplied C-batch acceptance records and population rows support bounded coverage reuse, not runtime proof or whole-union closure.\"\n      ]\n    },\n    {\n      \"key\": \"s1.subslice05.intent-authority.l2\",\n      \"body_sha256\": \"6a11153074477b25fcc7e10bb40946ef36208449cee279b061bb71dd5880d6f9\",\n      \"verdict\": \"REQUEST_EVIDENCE\",\n      \"mandatory_findings\": [\n        {\n          \"claim\": \"C1 and C2 are both accepted exact predecessors for the decoder-versus-published-schema comparison.\",\n          \"evidence\": \"Both exact bodies are supplied and C2 section A states the comparison, but the quoted judgment lines contain unkeyed PASS values with no body digests. C2 also says the inspected history had no preserved dual acceptance for the inherited exact configuration body. The asserted accepted index is not included. The supplied config.ts excerpt shows Config.Info fields, not the excess-property decoder or closed published schema.\",\n          \"action\": \"Provide the accepted index or keyed decision excerpts binding the required acceptance decisions to C1 SHA-256 eed22f8ddd9f3fdad18b39cfb8e52ca5f412bad8b21de10fef58ce113ba60ab1 and C2 SHA-256 555549f9971e6b6d8c8edd4799841e3f54259c9289b399da0eeb84336a896b13; alternatively provide traceable acceptance and applicable pinned decoder, schema and publisher excerpts sufficient for the stated comparison.\"\n        }\n      ],\n      \"evidence\": [\n        \"The supplied exact P1–P2 bodies and bounded C-batch acceptance decisions support the documentary-intent distinctions.\",\n        \"C2 section A supports the content of the narrow configuration comparison as source-level synthesis, while explicitly reserving regeneration, equality and freshness; its exact acceptance linkage remains to be demonstrated.\",\n        \"The body preserves metadata-only, generated-output ownership and NOT_RUN limits. Whole-union closure and runtime proof remain separate gates.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": [\n    {\n      \"member\": \"s1.subslice05.storage-evidence.l2\",\n      \"claim\": \"The exact acceptance of the Core persistence predecessor is not verifiable from the supplied unkeyed decision excerpts.\",\n      \"evidence\": \"The claimed accepted index is absent and the quoted PASS lines do not bind to the persistence key or digest.\",\n      \"action\": \"Supply keyed acceptance or index evidence for the exact C1 body.\"\n    },\n    {\n      \"member\": \"s1.subslice05.intent-authority.l2\",\n      \"claim\": \"The exact acceptance of both configuration predecessors is not verifiable from the supplied unkeyed decision excerpts.\",\n      \"evidence\": \"The claimed accepted index is absent; C2 describes missing preserved dual acceptance for the inherited configuration body in the inspected history; the supplied source excerpt does not establish the decisive decoder/schema comparison.\",\n      \"action\": \"Supply keyed acceptance or index evidence for both exact bodies, or traceable acceptance and applicable pinned excerpts for the comparison.\"\n    }\n  ]\n}"
+}

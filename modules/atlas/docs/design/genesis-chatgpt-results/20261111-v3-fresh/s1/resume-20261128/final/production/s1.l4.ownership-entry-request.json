@@ -1,0 +1,258 @@
+{
+  "key": "s1.l4.ownership-entry",
+  "layer": 4,
+  "need": "entry",
+  "purpose": "Reuse recovered entry, expose a useful finite navigation across the complete selected union without counting depth as semantic coverage.",
+  "source_revision": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+  "frozen_public_scope": {
+    "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/selected/upper-obligations.json",
+    "sha256": "29b5a96d5d4704d83872a05071cf6b6fb5f81dc6607190341f32f6c171f3cbf8"
+  },
+  "reserved_cases_excluded": true,
+  "predecessors": [
+    {
+      "key": "s1.l3.session-provider-flow",
+      "body_sha256": "07b4766a1d95dce78204b53febafc523cc46e0264733b793a7b8f7cd330eb7ee",
+      "bytes": 8170,
+      "verdict": "verified exact dual Terra OAuth; qualification only",
+      "decision_evidence": [
+        {
+          "role": "J1",
+          "verdict": "PASS",
+          "response_sha256": "e4fe5ad483dbce8ddbf0bd8cc8453c10861c88dcc5984406aed4340f0a928244",
+          "ledger_receipt_sha256": "421758135326977fe4fa11f4366964724deb8bad922cef827e430f5148ff187d",
+          "findings": [],
+          "review_evidence": [
+            "The exact body addresses the assigned L3 cross-component flow: it connects Session admission and execution, provider turns, tool authority, settlement and economic evidence to concrete maintenance and incident decisions.",
+            "All six declared direct predecessor keys and body digests match supplied records with documented dual acceptance. Navigation references are not treated as additional build ownership.",
+            "The accepted Session, execution, provider and authority bodies support the distinctions between durable admission and advancement, process-local ownership, ordinary and hosted turns, caller-selected local calls, stale tool identity, leaf permission and native capability revalidation.",
+            "The runtime and tools predecessors support the separation of reservation, remote terminal and settlement, as well as partial patch effects and the distinction between contextual preview and original capture. The body directs reconciliation of ambiguous external mutations rather than assuming no effect.",
+            "The revised body preserves the recovered original's substantive cross-boundary purpose and operating guidance without carrying forward stale package counts, bindings or implied acceptances. It identifies the original as provenance and the direct factual and synthesis predecessors by key.",
+            "The body states its documentary scope, preserves material host, permission, sandbox, recovery, accounting and coverage limits, and does not claim product execution, maintenance execution or Atlas consumption."
+          ]
+        },
+        {
+          "role": "J2",
+          "verdict": "PASS",
+          "response_sha256": "243685d37a1e1560407b7d171df688a494d82aecd42d58a72fdb0ca46250dd03",
+          "ledger_receipt_sha256": "8aaeeb3d0ac68c10f83aecb3ccb9f0d9d94aed1d31995f1685c447e913a87029",
+          "findings": [],
+          "review_evidence": [
+            "The exact body addresses the assigned L3 cross-component flow: it reconciles Session admission and execution, provider turns, tool authority and settlement, and economic evidence into concrete change and incident decisions.",
+            "All six declared direct build predecessors match supplied body digests and have documented dual acceptance. Their scoped bodies support the promoted claims; the navigation-only integration link is not treated as an ownership or build dependency.",
+            "The body preserves the recovered original's substantive operating distinctions, including input, local execution and tool invocation identities; context chronology; local versus provider-executed calls; partial effects; and reconciliation before ambiguous retries. It does not carry forward stale package counts, predecessor bindings or implied acceptances.",
+            "The source-supported boundaries remain qualified: process-local coordination is not a distributed lease, ExecutionHost does not automatically inherit ordinary-turn guarantees, catalog presence is not authorization, and transport failure is not proof of absent remote effect.",
+            "Provider preparation, final-route authentication, terminal evidence and economic settlement are kept distinct. The body directs maintainers to seek route-specific and destination evidence rather than claiming credential validation, remote compatibility or known usage.",
+            "The synthesis explicitly disclaims product execution, retries, provider changes, maintenance and Atlas consumption, and does not promote source-derived contracts into tested behavior or later-gate acceptance."
+          ]
+        }
+      ],
+      "body": null
+    },
+    {
+      "key": "s1.subslice04.integrated-impact",
+      "body_sha256": "ba532f772f8f2f08be5938caf3ba9856c6f185e79d18fb0ed9d016b9d176f0bd",
+      "bytes": 13657,
+      "verdict": "REUSED_EXACT_BODY_ACCEPTANCE",
+      "decision_evidence": [
+        {
+          "sha256": "30a8227400efa0ce174b0f077b7d369b8e31d1abcd075f6450e704a7bdfa4d5a",
+          "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/judgments/10-j1-resolution.md"
+        },
+        {
+          "sha256": "a13430fd02614a76c01a3d5e558690c7dcd674c201d704651051b5dd08d80b35",
+          "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/judgments/10-j2-resolution.md"
+        }
+      ],
+      "body": null
+    },
+    {
+      "key": "s1.subslice01.session-lifecycle.l2",
+      "body_sha256": "4fe8542015f2639ae9089b9e6c7a35bb5091acc47d968b39f4e67764674264e9",
+      "bytes": 3917,
+      "verdict": "verified exact dual Terra OAuth; qualification only",
+      "decision_evidence": [
+        {
+          "role": "J1",
+          "verdict": "PASS",
+          "response_sha256": "fe3ddf08b8878c8efeaccfe0ab4eefadfc1202ef128bffff39878b9d635ab2a3",
+          "ledger_receipt_sha256": "4eaea9e7143c80b9272e4e88e54f3aa94c08cc00b76172350d009f0eb7beecd5",
+          "findings": [],
+          "review_evidence": [
+            "The body connects admission, local execution, context, configuration and persistence to change and diagnosis decisions, matching the frozen L2 flow need. There is no existing body to preserve.",
+            "All seven direct dependencies have matching supplied body digests and documented dual acceptance. Navigation links are not treated as additional build predecessors.",
+            "Admission and execution predecessors support the distinction between durable input, promotion, advisory wake, process-local ownership and remote results. The body does not promote these into crash recovery or exactly-once guarantees.",
+            "Context, configuration, persistence and state-completion predecessors support the diagnostic boundaries and cautions on unavailable context, selected history, migration custody, transaction scope and separate cleanup failures.",
+            "The body identifies its evidence as pinned source and documentary bodies, treats documented tests as validation routes, and calls for separately captured remote gate output rather than claiming execution or later-gate acceptance."
+          ]
+        },
+        {
+          "role": "J2",
+          "verdict": "PASS",
+          "response_sha256": "f4f66c3aa7e597f4e52d9469f76d9b685667700fda0217596334d86cf190d319",
+          "ledger_receipt_sha256": "c120dcfa718020a90d3b1a02df8a5c0d727024025bce36dff22ed3265aff0c7e",
+          "findings": [],
+          "review_evidence": [
+            "The body addresses the frozen L2 flow purpose: it connects admission, local execution, context, configuration and persistence to concrete change and diagnosis decisions.",
+            "All seven declared direct predecessors have matching body digests and supplied dual acceptance evidence. Their scoped bodies support the promoted lifecycle claims; navigation links are not treated as ownership evidence.",
+            "The body distinguishes durable admission from promotion and remote results, process-local ownership from cross-process guarantees, and source-derived mechanisms from execution, recovery and external-effect evidence.",
+            "The member is a new body: the frozen need lists no existing body to preserve. The body does not carry forward stale package counts, bindings or implied acceptances.",
+            "No product execution or later gate success is claimed; the body calls for targeted verification and remote gate evidence when authorized."
+          ]
+        }
+      ],
+      "body": null
+    },
+    {
+      "key": "s1.subslice05.integration.l3",
+      "body_sha256": "b457f8adf377bde19f577a9aeddcac8d2ef7c41b37d1b9c4491741f8b6a7cbe5",
+      "bytes": 2602,
+      "verdict": "verified exact dual Terra OAuth; qualification only",
+      "decision_evidence": [
+        {
+          "role": "J1",
+          "verdict": "PASS",
+          "response_sha256": "185f52d111c01da7bd6cb19839f3338b6b7f250bcf2f57f615405169dd59728a",
+          "ledger_receipt_sha256": "9236b99fd7a6f0e954a5cb37f1cddfcb1af2e9cb67a16e8eb22fdd337a7ad898",
+          "findings": [],
+          "review_evidence": [
+            "The exact body addresses the frozen Libraries L3 flow need with cross-domain boundaries and concrete diagnostic and maintenance decisions.",
+            "All five declared direct predecessors match the supplied body digests and have evidence of dual acceptance. Their bodies support the promoted LLM, extension, storage, configuration and host-authority distinctions.",
+            "The body distinguishes declared interfaces and documentary mechanisms from actual host composition, physical provider routing, fixture confirmation and observed execution. It directs unknown outcomes to the operation owner rather than resolving them by inference.",
+            "The frozen need has no existing body to recover. The body introduces no stale package counts, predecessor bindings or implied acceptances, and makes no runtime or later Atlas-gate success claim."
+          ]
+        },
+        {
+          "role": "J2",
+          "verdict": "PASS",
+          "response_sha256": "9993194a352c061938e6078c893278a79a6ef8ef6f706fe76ed51b15d796e19a",
+          "ledger_receipt_sha256": "613f1347cb714c80edcebb21792d48d67d536ed8ef90acb11a69b715651aac20",
+          "findings": [],
+          "review_evidence": [
+            "The exact body addresses the frozen Libraries L3 flow need by connecting LLM, extension, storage, replay and configuration boundaries to concrete diagnostic and maintenance decisions.",
+            "All five declared direct predecessors match the supplied accepted body digests and have evidence of dual semantic acceptance. Their bodies support the claims promoted at this layer; navigation does not imply additional build ownership.",
+            "The body preserves distinctions between declared interfaces and actual host composition, provider configuration and the effective executor, library SQLite and Core persistence, and the inspected decoder and published schema.",
+            "It retains operational uncertainty for unknown outcomes, unobserved deployments, metadata-only sources, unconfirmed composition and limited fixtures. It does not present documentary evidence as product execution or an Atlas gate.",
+            "The frozen need has no existing body to recover; the body introduces no stale package counts, bindings or implied acceptances."
+          ]
+        }
+      ],
+      "body": null
+    },
+    {
+      "key": "s1.l3.ownership-impact-map",
+      "body_sha256": "7c5d80d7fefbd788c2573f7c2d57c0f645a67814999086a53aad81bd428bf2fe",
+      "bytes": 9192,
+      "verdict": "verified exact dual Terra OAuth; qualification only",
+      "decision_evidence": [
+        {
+          "role": "J1",
+          "verdict": "PASS",
+          "response_sha256": "305bda5bb336e462d51a4a1b75e760cfce08f1dba6739c15309f5d67efdf65ab",
+          "ledger_receipt_sha256": "317942cc0bb66ac7716e445eb880f44d9c5c2754f41925b4178392412d295705",
+          "findings": [],
+          "review_evidence": [
+            "The exact body identifies the assigned key and baseline and fulfills the L3 ownership need through a five-subslice change map, concrete review owners, evidence boundaries and an impact procedure that distinguishes build dependencies from navigation.",
+            "The 13 declared direct dependencies match the supplied predecessor body digests and have documented dual acceptance. Their bodies support the promoted claims about Session, authority, automation, research, runtime, API, libraries, configuration, generation, streams and recording.",
+            "The synthesis retains the recovered map’s substantive maintenance purpose and principal cross-boundary guidance without carrying forward its stale eight-predecessor bindings, package counts or implied acceptances. The recovered original and its provenance are supplied separately.",
+            "The body preserves material limitations, including admission versus remote outcome, live versus durable events, configured permission versus Session rules, PTY environment qualifications, distinct persistence and recorder contracts, and staging versus promotion.",
+            "Its propagation guidance compares the validated consumer-visible result, including authority, validity, gaps and evidence identity, and keeps unavailable dependent evidence in HOLD; it does not treat navigation as a build dependency.",
+            "Source-derived mechanisms and maintenance instructions are distinguished from executed tests, product behavior, consumer use and later Atlas gates."
+          ]
+        },
+        {
+          "role": "J2",
+          "verdict": "PASS",
+          "response_sha256": "bbd202f3fea0e279b89dfebbf9926d0b0192e892275e05af2b59cd81d4244ffb",
+          "ledger_receipt_sha256": "6d9a2813c36be72601d00e8b88627d7721a92ad4ac843846edf1a13c25e02931",
+          "findings": [],
+          "review_evidence": [
+            "The exact body identifies the assigned key and baseline and fulfills the L3 ownership need with a change-to-owner matrix, cross-boundary maintenance guidance, and a procedure for distinguishing build dependencies from navigation.",
+            "The 13 declared direct dependencies match the supplied predecessor keys and body digests and have supplied dual-acceptance evidence. The accepted bodies support the promoted Session, authority, automation, research, runtime, API, library, configuration, stream, generation, and storage distinctions.",
+            "The revised map preserves the recovered original's substantive ownership and impact method while replacing its obsolete eight-input bindings and package counts. It retains the recovered original separately by path and digest and does not imply acceptance of the revised body or downstream gates.",
+            "The map gives concrete operating decisions while preserving material limits: admission is not remote completion, live SSE is not durable replay, catalog discovery is not authority, PTY exact mode does not preclude explicit shell integration, and recorder fixtures are not current execution evidence.",
+            "The impact procedure preserves the distinction between changed documentary inputs, semantic changes, stale availability observations, and unavailable evidence. It calls for HOLD where evidence is unavailable and permits propagation to stop only on validated equivalence under current dependencies.",
+            "The body identifies its authorship as documentary, states that product and test execution did not provide evidence for it, and leaves consumption, operational receipts, and Atlas gates to their own evidence."
+          ]
+        }
+      ],
+      "body": null
+    },
+    {
+      "key": "s1.l2.runtime-ownership",
+      "body_sha256": "aafac31bec0f6830bed0bf0dc5496dacd9284422c2cedad3872beddd9a17a9be",
+      "bytes": 9630,
+      "verdict": "verified exact dual Terra OAuth; qualification only",
+      "decision_evidence": [
+        {
+          "role": "J1",
+          "verdict": "PASS",
+          "response_sha256": "d284bdb595f3fab2cc9cb448774267a7fb35d76ff79c26007c4479c589e621c5",
+          "ledger_receipt_sha256": "d3dcd277bb56921b38e3c770b3150444c884fcdf00e6909a4099bde972463af7",
+          "findings": [],
+          "review_evidence": [
+            "The exact body identifies the assigned key and L2 scope and provides maintenance decisions across runtime, economy and boundaries without claiming operational execution or acceptance.",
+            "All four declared direct dependencies match the supplied exact predecessor digests and have two-judge acceptance evidence. Navigation references are not treated as additional build ownership.",
+            "The runtime synthesis preserves the asynchronous PTY eviction policy, conditional replay behavior, exact-environment qualification, collector eligibility and unresolved WebSocket limit; it also retains the terminal skill's two-surface and generation obligations as NOT_RUN.",
+            "The economy and boundary claims preserve distinctions between reservation, terminal evidence and settlement; staged Atlas candidates and promotion; Relay verdict and durable record; and MoveSession effects and caller quiescence.",
+            "The revised synthesis retains the recovered original's substantive operating guidance while removing stale inventory counts and predecessor binding claims and correcting the documented PTY and Atlas-route qualifications. Source knowledge remains separate from execution and later Atlas gates."
+          ]
+        },
+        {
+          "role": "J2",
+          "verdict": "PASS",
+          "response_sha256": "8f9ca448fe4adfac52df9ec2471179e5cad9df22d93566fb8abef2ba82839a20",
+          "ledger_receipt_sha256": "2a53880d9cbf88f72d426c91c45b0f04bd5b3b97e970411945028bcb663996d8",
+          "findings": [],
+          "review_evidence": [
+            "The exact body declares the assigned key, prospective L2 layer and baseline, and supports the documented runtime-ownership maintenance purpose with an operating roadmap and explicit abstentions.",
+            "All four direct dependency keys and body digests match supplied predecessor records with two-judge acceptance evidence. Navigation links are not treated as build ownership or acceptance.",
+            "The revised body preserves the recovered synthesis while removing the stale export and population counts, entry binding and implied acceptance; it corrects the PTY eviction, replay and activation qualifications and retains the source's stated Atlas mining identity without asserting promotion.",
+            "The accepted predecessors support the scoped composition, process, PTY, economy and boundary claims. The body distinguishes source-derived contracts and normative maintenance obligations from tests, product execution, provider use and later Atlas gates."
+          ]
+        }
+      ],
+      "body": null
+    },
+    {
+      "key": "s1.subslice03.research-flow",
+      "body_sha256": "f2c19caaa501ea0e135cbbfb4768b4bd68c4e729e5545cb5f80e45c655f52ab7",
+      "bytes": 17124,
+      "verdict": "REUSED_EXACT_BODY_ACCEPTANCE",
+      "decision_evidence": [
+        {
+          "sha256": "488cc1430936a338edb5075ce43e24a059f0667804fcecbd61ef3bd0a55eb7d7",
+          "commit": "2e5b1ff067c85c66647492a9d27af5d535d4cd7e",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/03-automation/judgments/derived/derived-research-flow-v3/j1-response.md"
+        },
+        {
+          "sha256": "3a8274022dc6bf53c8e95e00b9bd4e327885848a87dc9622ea73805cc2815f47",
+          "commit": "2e5b1ff067c85c66647492a9d27af5d535d4cd7e",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/03-automation/judgments/derived/derived-research-flow-v3/j2-response.md"
+        }
+      ],
+      "body": null
+    },
+    {
+      "key": "s1.subslice03.automation-flow",
+      "body_sha256": "64d97f6da72c92a00ad8e3d91e20a42fd360dbedb502733c0548746462442287",
+      "bytes": 16570,
+      "verdict": "REUSED_EXACT_BODY_ACCEPTANCE",
+      "decision_evidence": [
+        {
+          "sha256": "e690c904584be5efe3021e5ae3d8a8683c9de1d85e3851714cb321f7339f61ba",
+          "commit": "2e5b1ff067c85c66647492a9d27af5d535d4cd7e",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/03-automation/judgments/derived/derived-automation-flow-v3-delta/j1-response.md"
+        },
+        {
+          "sha256": "793452cf4731dc118de5e9b7cc0c5359c9278daedd76b18e86ae9377abade175",
+          "commit": "2e5b1ff067c85c66647492a9d27af5d535d4cd7e",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/03-automation/judgments/derived/derived-automation-flow-v3-delta/j2-response.md"
+        }
+      ],
+      "body": null
+    }
+  ]
+}

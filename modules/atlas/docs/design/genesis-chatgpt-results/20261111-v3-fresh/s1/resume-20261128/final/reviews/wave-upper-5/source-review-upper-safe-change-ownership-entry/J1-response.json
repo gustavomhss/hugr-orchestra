@@ -1,0 +1,31 @@
+{
+  "verdict": "PASS",
+  "packet_sha256": "53bac05e1fcd9ee53341bbe31b496cab9f9b168a59a350e3be5d15cf54a268fe",
+  "members": [
+    {
+      "key": "s1.l4.safe-change",
+      "body_sha256": "99f2b5235f5eefb722fc72a9ec44b2c81b17411bd4386d89ce44e4fc644e6d1f",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The exact body addresses the assigned L4 Session maintenance need with concrete change routes, verification obligations, stop conditions and abstentions.",
+        "All ten declared direct predecessor keys and digests match supplied records with dual acceptance. The accepted bodies support the promoted Session, API generation, persistence, runtime and evidence boundaries.",
+        "The recovered procedure’s substantive maintenance guidance is retained while obsolete predecessor bindings and package-count claims are removed. The EventV2 guidance directs investigation of the applicable branches rather than asserting an incomplete replay order.",
+        "Source-derived guidance is distinguished from executed generation, tests, maintenance and product behavior; runtime, consumer and Atlas gates remain separate."
+      ]
+    },
+    {
+      "key": "s1.l4.ownership-entry",
+      "body_sha256": "22f59f0b4935ad6ffbceca24fe6e83d50031479c0b34e06b9805479dad1ecd65",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The exact body fulfills the assigned L4 union-entry need with a finite object-to-owner routing table, specific handoff evidence, escalation and abstention decisions across the selected subslices.",
+        "All eight declared direct predecessor keys and digests match supplied records with dual acceptance. Navigation, including the sibling safe-change procedure, is not treated as inferred build ownership or acceptance.",
+        "The recovered entry’s substantive routing purpose is preserved without carrying forward obsolete package counts or implied bindings and acceptances. Its five-subslice description does not claim that navigational depth establishes semantic coverage.",
+        "The body separates observed facts, source inference, proposed procedures and pending checks, and does not claim product execution, current availability or later Atlas-gate success."
+      ]
+    }
+  ],
+  "mandatory_findings": []
+}

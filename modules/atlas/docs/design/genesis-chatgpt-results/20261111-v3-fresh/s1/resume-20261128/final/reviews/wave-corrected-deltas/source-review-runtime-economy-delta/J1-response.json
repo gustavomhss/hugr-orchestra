@@ -1,0 +1,20 @@
+{
+  "verdict": "PASS",
+  "packet_sha256": "3c7824c49e0e2634c55238f626ad851da98b89fbba55990d992922e149f634c1",
+  "members": [
+    {
+      "key": "s1.subslice01.runtime-models-economy-completion",
+      "body_sha256": "b508a88285219a8afac0066e5ef80eda06d8397c266dfb6e9294311d74fc659a",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The individual disposition projection supplies path, blob and SHA-256 identities, reading depths, ranges, dispositions and claim limits for the assigned subslice. It distinguishes source reads from declaration-only and family-disposition rows; it does not turn metadata-only rows into semantic reads.",
+        "The newly supplied provider literals substantiate the previously identified Bedrock, Azure, Vertex, OpenAI, Cloudflare, Copilot, GitLab, OpenCode, Dynamic and compatible-provider examples within their stated scope. Provider registration remains distinct from native Session support.",
+        "The retained executor and admission literals support the qualified numeric-validation, HTTP error, terminal and settlement distinctions. The PTY and terminal-skill literals support the scoped replay, asynchronous retention, exact-creation and maintenance claims.",
+        "The body explicitly preserves partial-read and family follow-up needs, treats tests as NOT_RUN, and does not claim runtime success, automatic crash continuation, distributed Session ownership or universal economic-guard adoption.",
+        "This decision covers only the exact submitted supplement and its assigned 235-path subslice. It neither re-votes predecessor bodies nor certifies whole-population closure, architecture or Session claims outside this member's scope."
+      ]
+    }
+  ],
+  "mandatory_findings": []
+}

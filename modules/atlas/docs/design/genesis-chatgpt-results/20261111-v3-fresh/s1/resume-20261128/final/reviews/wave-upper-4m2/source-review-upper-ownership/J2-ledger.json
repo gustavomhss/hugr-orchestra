@@ -1,0 +1,69 @@
+{
+  "role": "J2",
+  "stage": "eval",
+  "snapshot": "a8741e94ba3f262312d1467bfe0be8619393b8774e5b9774ffe5623fea632bf6",
+  "prompt_sha256": "84b7045640f5a541fb9a1f7ea28a4a29a0703a8142bfb062910797ef0cb120f1",
+  "packet_sha256": "a8741e94ba3f262312d1467bfe0be8619393b8774e5b9774ffe5623fea632bf6",
+  "reserved_oracle_sha256": "def870637df6df26d7bb648d6b673a51221b9908eb97318909cfbf2c923902aa",
+  "role_isolation": "independent stateless Responses API request, store=false",
+  "envelope": {
+    "envelopeId": "genesis-s1-s1-upper-exact-level-4m2",
+    "authorityId": "owner-s1-final-qualification-subscription-oauth",
+    "scope": "New bounded S1 units and independent evaluations only",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "route": "http",
+    "stages": [
+      "prod",
+      "eval"
+    ],
+    "limits": {
+      "attempts": 4,
+      "inFlight": 2
+    },
+    "retryPolicy": {
+      "maxRetries": 0,
+      "statuses": []
+    }
+  },
+  "attempt": {
+    "envelopeId": "genesis-s1-s1-upper-exact-level-4m2",
+    "logicalRequestId": "S1-source-review-upper-ownership-J2",
+    "ordinal": 1
+  },
+  "passed": true,
+  "wire": {
+    "sent": 1,
+    "bodyDigest": "8b1923b37f8c7d31bfeb4ad5f3a12d0e51cd4a529ef9d7fec488da7bf5e464a1",
+    "preForward": {
+      "state": "reserved",
+      "body_digest": "8b1923b37f8c7d31bfeb4ad5f3a12d0e51cd4a529ef9d7fec488da7bf5e464a1",
+      "forward_intent": 1,
+      "forward_observed": 0
+    },
+    "status": 200,
+    "terminal": "response.completed",
+    "responseId": "resp_062de836c7cf3eda016b0bc403ba0887d28425880660aee998",
+    "providerModel": "gpt-6.1-terra"
+  },
+  "outcomes": [
+    "economy-grant"
+  ],
+  "ledger": {
+    "state": "settled",
+    "route": "http",
+    "protocol": "responses",
+    "body_digest": "8b1923b37f8c7d31bfeb4ad5f3a12d0e51cd4a529ef9d7fec488da7bf5e464a1",
+    "evidence_digest": "3e24c2582d3b726b0797d23a88aa302d29d295da0b130629d82e921e946228ca",
+    "terminal": true,
+    "forward_observed": true,
+    "usage": {
+      "inputTokens": 9720,
+      "outputTokens": 400,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 0
+    }
+  },
+  "output_sha256": "14d589577afa27a6bd920798711ec1d40012e2d8be7fc3afadbccfe10a6bfcfd",
+  "output": "{\n  \"verdict\": \"PASS\",\n  \"packet_sha256\": \"a8741e94ba3f262312d1467bfe0be8619393b8774e5b9774ffe5623fea632bf6\",\n  \"members\": [\n    {\n      \"key\": \"s1.subslice02.ownership.l4\",\n      \"body_sha256\": \"04413e4b430a8b8040de8028adb7426ddc2459fc8e8c83f68df301b2cd7fed55\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The exact L4 body addresses the operational need: it routes diagnosis by registry identity, effective policy, transport, executing leaf and independently observed effect; it keeps unconfirmed effects unknown.\",\n        \"All three declared direct predecessors match the supplied body digests and have exact J1 and J2 PASS decisions. Their bodies support the promoted authority, integration and output-boundary distinctions. Navigation entries do not establish additional build ownership.\",\n        \"The M1 and M2 recipes preserve the public contract’s case identities and provide concrete source inputs, dependent-impact checks, stale-binding rejection, an independent control, exact restoration and readback. The body identifies these as recipes requiring separate execution and acceptance evidence.\",\n        \"Installation, OAuth and interrupted MCP guidance retains the standalone-versus-batch distinction and does not equate cleanup or local termination with absence of a remote effect. Output guidance distinguishes producer capture, generic limiting and Lean projection without promising recovery of the original.\",\n        \"The frozen need has no existing body to recover. The body introduces no stale package count, binding or implied acceptance, and expressly leaves universal sandboxing, local validation and cross-OS protection open. It claims neither product execution nor later Atlas-gate acceptance.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": []\n}"
+}

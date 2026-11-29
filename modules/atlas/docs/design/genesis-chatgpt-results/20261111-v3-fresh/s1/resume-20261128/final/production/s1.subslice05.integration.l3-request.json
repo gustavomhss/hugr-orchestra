@@ -1,0 +1,167 @@
+{
+  "key": "s1.subslice05.integration.l3",
+  "layer": 3,
+  "need": "flow",
+  "purpose": "Existing frozen Libraries queue; R2 cross-domain dependencies must be accepted before authorship.",
+  "source_revision": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+  "frozen_public_scope": {
+    "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/selected/upper-obligations.json",
+    "sha256": "29b5a96d5d4704d83872a05071cf6b6fb5f81dc6607190341f32f6c171f3cbf8"
+  },
+  "reserved_cases_excluded": true,
+  "predecessors": [
+    {
+      "key": "s1.subslice05.llm-contracts.l2",
+      "body_sha256": "5a65c4a80bf142d54a5e7eab30718090975d7d0e8d10cd6119340dfc134ed814",
+      "bytes": 8399,
+      "verdict": "TWO_JUDGE_PASS_SEMANTIC_L2",
+      "decision_evidence": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/judgments/responses/l01a-j1-v1.md",
+          "sha256": "8e6b754269ca4c695aa18e2e780e1a0907e50f129b43506a80b834fc277659fd"
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/judgments/responses/l01a-j2-v1.md",
+          "sha256": "ac5e9c755506371a8354fc0bfcb5e2348c4c0e7804494a5c1257d544e3c7f748"
+        }
+      ],
+      "body": null
+    },
+    {
+      "key": "s1.subslice05.extension-contracts.l2",
+      "body_sha256": "59a9f41829855df521efcaf45ff42026f4bf0ff5c227a99a42624808e399d00e",
+      "bytes": 9532,
+      "verdict": "verified exact dual Terra OAuth; qualification only",
+      "decision_evidence": [
+        {
+          "role": "J1",
+          "verdict": "PASS",
+          "response_sha256": "597960fd0f01b1ffcba00a3f23352c86ba21ae9a04abbcb3303cb9f07a881fbe",
+          "ledger_receipt_sha256": "f7cc0dd422e842a11c2ea0410e9f3136644c4395d5487e8f1633bf66bfc8398c",
+          "findings": [],
+          "review_evidence": [
+            "The exact accepted P1–P3 bodies support the plugin, CodeMode and OpenAPI distinctions, including host-owned authorization and the limits of JSON Schema validation.",
+            "The shared pinned population index supplies the frozen 2,236-entry count and path hash, the 323-entry library scope, and path-level depth and disposition records. The body retains the 39 metadata-only entries and relevant follow-up boundaries.",
+            "The body does not claim installation, tool execution, network access or runtime success."
+          ]
+        },
+        {
+          "role": "J2",
+          "verdict": "PASS",
+          "response_sha256": "395b424a999903d6b1807b13688fa1d8effbcfdf370bfe781748c4ae917689f4",
+          "ledger_receipt_sha256": "bb2bbcc89b6a8dac75b30f76b3d0b497a92b9448527fc9a36becb8dbee34d7ea",
+          "findings": [],
+          "review_evidence": [
+            "The supplied exact P1–P3 bodies and bounded batch acceptance records support the attributed plugin, CodeMode and OpenAPI contracts without re-reviewing the predecessors.",
+            "The body preserves host authorization, interpreter coverage, unread fixtures, response and execution limits; it does not claim installation, network or runtime success.",
+            "The accepted C-batch coverage decisions report the shared 323 memberships, grouped dispositions and 39 metadata-only entries. Whole-union closure remains a separate gate."
+          ]
+        }
+      ],
+      "body": null
+    },
+    {
+      "key": "s1.subslice05.storage-evidence.l2",
+      "body_sha256": "00d7d75ec6663c382bc8655c6b993d9da29dc4a205691a5f5158c882e1672d40",
+      "bytes": 10414,
+      "verdict": "verified exact dual Terra OAuth; qualification only",
+      "decision_evidence": [
+        {
+          "role": "J1",
+          "verdict": "PASS",
+          "response_sha256": "597960fd0f01b1ffcba00a3f23352c86ba21ae9a04abbcb3303cb9f07a881fbe",
+          "ledger_receipt_sha256": "f7cc0dd422e842a11c2ea0410e9f3136644c4395d5487e8f1633bf66bfc8398c",
+          "findings": [],
+          "review_evidence": [
+            "The supplied C1 index entry binds the exact persistence body digest to ACCEPTED_BY_SAME_NATIVE_PAIR and identifies both PASS decisions. Its body supports the narrowly stated Core migration and durable-event bridge.",
+            "The accepted P1–P3 bodies support the generic transaction, recorder and LLM harness distinctions. The shared population index provides the scoped path dispositions and frozen-population reference.",
+            "The body distinguishes source-level mechanisms from migration, replay, provider and other runtime execution; it preserves the socket and unread-fixture limits."
+          ]
+        },
+        {
+          "role": "J2",
+          "verdict": "PASS",
+          "response_sha256": "fbd4a6a3ef0df8eecc10a35ba8cdc30e9eca02f2c1f10c30968092f707e686df",
+          "ledger_receipt_sha256": "7273760c31ecbc7ff0dc1197d0b8b5454c1330510756d159e3dc6e9cfa9b637f",
+          "findings": [],
+          "review_evidence": [
+            "The supplied C1 index entry binds persistence body SHA-256 0b43f9bd316aca25361f934e63723f2aa6220a3deb97a4447266fbbc5d350762 to both PASS decisions, resolving the previous exact-lineage blocker. Its accepted body supports the limited Core migration and durable-event bridge.",
+            "P1–P3 support the generic transaction, recorder and harness distinctions. The body distinguishes source behavior from executed database, replay and provider outcomes.",
+            "The shared population evidence connects the 323 library paths to the frozen count and path hash and supplies depth dispositions; the body retains the 39 metadata-only entries and follow-up boundaries."
+          ]
+        }
+      ],
+      "body": null
+    },
+    {
+      "key": "s1.subslice05.intent-authority.l2",
+      "body_sha256": "6a11153074477b25fcc7e10bb40946ef36208449cee279b061bb71dd5880d6f9",
+      "bytes": 10351,
+      "verdict": "verified exact dual Terra OAuth; qualification only",
+      "decision_evidence": [
+        {
+          "role": "J1",
+          "verdict": "PASS",
+          "response_sha256": "597960fd0f01b1ffcba00a3f23352c86ba21ae9a04abbcb3303cb9f07a881fbe",
+          "ledger_receipt_sha256": "f7cc0dd422e842a11c2ea0410e9f3136644c4395d5487e8f1633bf66bfc8398c",
+          "findings": [],
+          "review_evidence": [
+            "The supplied index entries bind both exact C1 and C2 digests to ACCEPTED_BY_SAME_NATIVE_PAIR and identify both PASS decisions. C2 section A supports the scoped decoder, published-schema and publication-path comparison.",
+            "The pinned config.ts excerpt explicitly supplies onExcessProperty: \"ignore\"; the accepted schema evidence describes the closed Config.Info object. The body reserves output equality, freshness and regeneration.",
+            "The shared population index provides the 323-entry scope, path-level dispositions and frozen-population reference. The body retains metadata-only, generated-output ownership and NOT_RUN limits."
+          ]
+        },
+        {
+          "role": "J2",
+          "verdict": "PASS",
+          "response_sha256": "fbd4a6a3ef0df8eecc10a35ba8cdc30e9eca02f2c1f10c30968092f707e686df",
+          "ledger_receipt_sha256": "7273760c31ecbc7ff0dc1197d0b8b5454c1330510756d159e3dc6e9cfa9b637f",
+          "findings": [],
+          "review_evidence": [
+            "The supplied index entries bind the exact C1 and C2 body digests to both PASS decisions, resolving the prior acceptance-lineage blocker. C2 section A supports the narrow decoder, schema and publication comparison.",
+            "Pinned config.ts lines 166–171 explicitly show onExcessProperty set to ignore. The accepted C2 and P2 bodies identify the captured Config.Info schema as closed and describe the publisher paths; no regeneration or output equality is inferred.",
+            "The shared population evidence supplies the frozen population linkage and library path dispositions. The body preserves metadata-only status, generated-output ownership and NOT_RUN limitations."
+          ]
+        }
+      ],
+      "body": null
+    },
+    {
+      "key": "s1.subslice02.integration.l3",
+      "body_sha256": "5b6007dfcc857a0c8e049fa5ee1976e94e609022ae85a04f60eaaa2813749a4b",
+      "bytes": 2451,
+      "verdict": "verified exact dual Terra OAuth; qualification only",
+      "decision_evidence": [
+        {
+          "role": "J1",
+          "verdict": "PASS",
+          "response_sha256": "84032da2b294f8da0e353270cce8ae32de9c108c9977445fa7d5d94fc3308cec",
+          "ledger_receipt_sha256": "2aab04eae8d0b2cb93decedd7443db78071a54d25a2183b29fd8f7d61037f8d6",
+          "findings": [],
+          "review_evidence": [
+            "The exact L3 body addresses the frozen flow need: it delineates host, plugin, tool and capability responsibilities and gives concrete impact checks for changes.",
+            "Both declared direct predecessors match the supplied body digests and have exact J1 and J2 PASS decisions. Navigation entries do not imply additional build ownership.",
+            "The accepted predecessor bodies support the distinctions between catalog discovery and leaf authority, registry identity and settlement, host-owned authorization, and CodeMode’s runtime and validation boundaries.",
+            "The body directs the maintainer to retain remote outcome evidence and treats an unobserved effect as unknown. It explicitly requires independent evidence for actual installation, unread leaves and host topology.",
+            "The frozen need has no existing body to recover. The body introduces no stale package counts or implied acceptance and makes no product execution or later Atlas-gate claim."
+          ]
+        },
+        {
+          "role": "J2",
+          "verdict": "PASS",
+          "response_sha256": "c305b921026a7d5340840bc93398c72cbaa6108667476304908da03d3dfb9d90",
+          "ledger_receipt_sha256": "3bb5ee0e4801594dfcd4dafdcddfd8d62e9fb7325af013a65864a9eec1a185b1",
+          "findings": [],
+          "review_evidence": [
+            "The exact L3 body addresses the frozen cross-component flow and Libraries’ N01 host/plugin/capability responsibility boundary. Its change-propagation steps give concrete diagnostic decisions and identify evidence to inspect.",
+            "Both declared direct predecessors match the supplied body digests and have exact J1 and J2 PASS decisions. The promoted distinctions are supported by their bodies; navigation links do not require inferred ownership.",
+            "The handoff distinguishes host composition and authority from library interfaces, catalog discovery from leaf authorization, and local ToolRuntime calls from Core loop ownership. It retains uncertainty about concrete host composition, unread leaves and remote effects.",
+            "The frozen need has no existing body to recover. The body introduces no stale package counts, predecessor bindings or implied acceptances.",
+            "The body presents documentary guidance rather than tested execution or later Atlas-gate acceptance; it calls for independent evidence of installation and host topology."
+          ]
+        }
+      ],
+      "body": null
+    }
+  ]
+}

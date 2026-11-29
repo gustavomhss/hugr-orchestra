@@ -1,0 +1,40 @@
+{
+  "verdict": "PASS",
+  "packet_sha256": "d9a484869e3bdb86c9ef930bf508ed43833188b1b6ff9c847b64527f00804664",
+  "members": [
+    {
+      "key": "s1.subslice05.extension-contracts.l2",
+      "body_sha256": "59a9f41829855df521efcaf45ff42026f4bf0ff5c227a99a42624808e399d00e",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The exact accepted P1–P3 bodies support the plugin, CodeMode and OpenAPI distinctions, including host-owned authorization and the limits of JSON Schema validation.",
+        "The shared pinned population index supplies the frozen 2,236-entry count and path hash, the 323-entry library scope, and path-level depth and disposition records. The body retains the 39 metadata-only entries and relevant follow-up boundaries.",
+        "The body does not claim installation, tool execution, network access or runtime success."
+      ]
+    },
+    {
+      "key": "s1.subslice05.storage-evidence.l2",
+      "body_sha256": "00d7d75ec6663c382bc8655c6b993d9da29dc4a205691a5f5158c882e1672d40",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The supplied C1 index entry binds the exact persistence body digest to ACCEPTED_BY_SAME_NATIVE_PAIR and identifies both PASS decisions. Its body supports the narrowly stated Core migration and durable-event bridge.",
+        "The accepted P1–P3 bodies support the generic transaction, recorder and LLM harness distinctions. The shared population index provides the scoped path dispositions and frozen-population reference.",
+        "The body distinguishes source-level mechanisms from migration, replay, provider and other runtime execution; it preserves the socket and unread-fixture limits."
+      ]
+    },
+    {
+      "key": "s1.subslice05.intent-authority.l2",
+      "body_sha256": "6a11153074477b25fcc7e10bb40946ef36208449cee279b061bb71dd5880d6f9",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The supplied index entries bind both exact C1 and C2 digests to ACCEPTED_BY_SAME_NATIVE_PAIR and identify both PASS decisions. C2 section A supports the scoped decoder, published-schema and publication-path comparison.",
+        "The pinned config.ts excerpt explicitly supplies onExcessProperty: \"ignore\"; the accepted schema evidence describes the closed Config.Info object. The body reserves output equality, freshness and regeneration.",
+        "The shared population index provides the 323-entry scope, path-level dispositions and frozen-population reference. The body retains metadata-only, generated-output ownership and NOT_RUN limits."
+      ]
+    }
+  ],
+  "mandatory_findings": []
+}

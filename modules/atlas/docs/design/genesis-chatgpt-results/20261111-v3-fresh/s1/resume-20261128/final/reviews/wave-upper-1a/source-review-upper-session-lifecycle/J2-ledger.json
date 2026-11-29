@@ -1,0 +1,69 @@
+{
+  "role": "J2",
+  "stage": "eval",
+  "snapshot": "07cb53c68ac0397a67eb3b6ee79bf3cd91cc5cb1185e12735df66cc1da9288fc",
+  "prompt_sha256": "8e62e1b50c104c821db3c0cf9f60246a14419fa25c7b237661234d2e6df954d7",
+  "packet_sha256": "07cb53c68ac0397a67eb3b6ee79bf3cd91cc5cb1185e12735df66cc1da9288fc",
+  "reserved_oracle_sha256": "def870637df6df26d7bb648d6b673a51221b9908eb97318909cfbf2c923902aa",
+  "role_isolation": "independent stateless Responses API request, store=false",
+  "envelope": {
+    "envelopeId": "genesis-s1-s1-upper-exact-level-1a",
+    "authorityId": "owner-s1-final-qualification-subscription-oauth",
+    "scope": "New bounded S1 units and independent evaluations only",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "route": "http",
+    "stages": [
+      "prod",
+      "eval"
+    ],
+    "limits": {
+      "attempts": 2,
+      "inFlight": 2
+    },
+    "retryPolicy": {
+      "maxRetries": 0,
+      "statuses": []
+    }
+  },
+  "attempt": {
+    "envelopeId": "genesis-s1-s1-upper-exact-level-1a",
+    "logicalRequestId": "S1-source-review-upper-session-lifecycle-J2",
+    "ordinal": 1
+  },
+  "passed": true,
+  "wire": {
+    "sent": 1,
+    "bodyDigest": "a75de6b91fdf423a3e73b2f4121c64ee4e0c7f52bb636c2f6e21c4f74b860cf6",
+    "preForward": {
+      "state": "reserved",
+      "body_digest": "a75de6b91fdf423a3e73b2f4121c64ee4e0c7f52bb636c2f6e21c4f74b860cf6",
+      "forward_intent": 1,
+      "forward_observed": 0
+    },
+    "status": 200,
+    "terminal": "response.completed",
+    "responseId": "resp_0a5436ed1555ae77016b0bc16df0c087d2a7e428de3e251ee0",
+    "providerModel": "gpt-6.1-terra"
+  },
+  "outcomes": [
+    "economy-grant"
+  ],
+  "ledger": {
+    "state": "settled",
+    "route": "http",
+    "protocol": "responses",
+    "body_digest": "a75de6b91fdf423a3e73b2f4121c64ee4e0c7f52bb636c2f6e21c4f74b860cf6",
+    "evidence_digest": "4f216b3f83f3aaf35278b26d23ccde78e6f053614dd7e2f743afcf51850a1102",
+    "terminal": true,
+    "forward_observed": true,
+    "usage": {
+      "inputTokens": 16616,
+      "outputTokens": 321,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 0
+    }
+  },
+  "output_sha256": "f4f66c3aa7e597f4e52d9469f76d9b685667700fda0217596334d86cf190d319",
+  "output": "{\n  \"verdict\": \"PASS\",\n  \"packet_sha256\": \"07cb53c68ac0397a67eb3b6ee79bf3cd91cc5cb1185e12735df66cc1da9288fc\",\n  \"members\": [\n    {\n      \"key\": \"s1.subslice01.session-lifecycle.l2\",\n      \"body_sha256\": \"4fe8542015f2639ae9089b9e6c7a35bb5091acc47d968b39f4e67764674264e9\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The body addresses the frozen L2 flow purpose: it connects admission, local execution, context, configuration and persistence to concrete change and diagnosis decisions.\",\n        \"All seven declared direct predecessors have matching body digests and supplied dual acceptance evidence. Their scoped bodies support the promoted lifecycle claims; navigation links are not treated as ownership evidence.\",\n        \"The body distinguishes durable admission from promotion and remote results, process-local ownership from cross-process guarantees, and source-derived mechanisms from execution, recovery and external-effect evidence.\",\n        \"The member is a new body: the frozen need lists no existing body to preserve. The body does not carry forward stale package counts, bindings or implied acceptances.\",\n        \"No product execution or later gate success is claimed; the body calls for targeted verification and remote gate evidence when authorized.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": []\n}"
+}

@@ -1,0 +1,19 @@
+{
+  "verdict": "PASS",
+  "packet_sha256": "ca0c9fd9a65d944720663bc4698ea6ea65d841efc309a03b8bbb6f2988431dd4",
+  "members": [
+    {
+      "key": "s1.subslice01.session-state-completion",
+      "body_sha256": "63e94f9f51888a6da00033ebc5c02c76ba24da2a1671b50bc3b57174691920a6",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The supplied llm.ts lines 427–580 show publication of the provider event before local tool-child execution, waiting for tool fibers, snapshot collection, Step.Ended publication, and subsequent afterStep and workflow settlement.",
+        "The normalize_storage_paths literal identifies the affected project and session columns and their conditional separator normalization. The supplemental disposition names those objects and preserves the predicates’ scope.",
+        "The compaction literal shows truncation of both completed tool-result content and shell output. The supplemental disposition explicitly corrects the earlier exclusive characterization while retaining the original row bytes.",
+        "The earlier scoped checks and prior evidence decisions are carried; preserved predecessor PASSes are not re-voted. This decision accepts the exact scoped supplement and supplied corrections, not product execution or runtime acceptance."
+      ]
+    }
+  ],
+  "mandatory_findings": []
+}

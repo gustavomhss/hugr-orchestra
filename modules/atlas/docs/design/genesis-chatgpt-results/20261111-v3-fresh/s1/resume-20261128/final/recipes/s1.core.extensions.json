@@ -1,0 +1,17 @@
+{
+  "unit": "s1.core.extensions",
+  "correction": "Exact documentary source findings addressed in the dual Terra review replies",
+  "source_revision": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+  "new_body_sha256": "72b8de263f7d980dbbcfc6e586110a19b1a35d6d0d9bc43a73050056ad2c25eb",
+  "original_body_sha256": "1adfea6dc88bb969fb2c9232c82b81ae917e8112a9d0993273733450891984d4",
+  "decision_refs": [
+    {
+      "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/reviews/wave-corrected-deltas/source-review-core-delta/J1-response.json",
+      "sha256": "3163ce5347723d78cb8c757f5ad9d4177cd388996c9369c7a5c5160e245a81cd"
+    },
+    {
+      "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/reviews/wave-corrected-deltas/source-review-core-delta/J2-response.json",
+      "sha256": "3074a0e2d4eed272a1c1125ad0d1f304152f3727fca91597a55c9745b9ba821a"
+    }
+  ]
+}
