@@ -1,0 +1,883 @@
+{
+  "stage": "wave-corrected-deltas",
+  "capture_time_brasilia": "2026-11-29T03:04:43.374276-03:00",
+  "settled": 12,
+  "records": [
+    {
+      "ledger": {
+        "role": "J1",
+        "stage": "eval",
+        "snapshot": "a7e945774e4af3deffe5e7a52f5ad6aae35f2e1f913952d413d343851c343725",
+        "prompt_sha256": "c62e09d1efe37eb6a8c22b31c2bf5de7eba979929e1dd7edb53ad66353cc7f0b",
+        "packet_sha256": "a7e945774e4af3deffe5e7a52f5ad6aae35f2e1f913952d413d343851c343725",
+        "reserved_oracle_sha256": "4553fce4e6310742d560e0c3f88ffe6ee00f06090bef27059d39cb991555417d",
+        "role_isolation": "independent stateless Responses API request, store=false",
+        "envelope": {
+          "envelopeId": "genesis-s1-s1-corrected-evidence-qualification-v3",
+          "authorityId": "owner-s1-final-qualification-subscription-oauth",
+          "scope": "New bounded S1 units and independent evaluations only",
+          "provider": "openai",
+          "model": "gpt-6.1-terra",
+          "route": "http",
+          "stages": [
+            "prod",
+            "eval"
+          ],
+          "limits": {
+            "attempts": 16,
+            "inFlight": 2
+          },
+          "retryPolicy": {
+            "maxRetries": 0,
+            "statuses": []
+          }
+        },
+        "attempt": {
+          "envelopeId": "genesis-s1-s1-corrected-evidence-qualification-v3",
+          "logicalRequestId": "S1-source-review-core-delta-J1",
+          "ordinal": 1
+        },
+        "passed": true,
+        "wire": {
+          "sent": 1,
+          "bodyDigest": "96d2b5ba7fbbf4d7c24ca159d95272969ae569de038fa793b296b33bd2e7fe93",
+          "preForward": {
+            "state": "reserved",
+            "body_digest": "96d2b5ba7fbbf4d7c24ca159d95272969ae569de038fa793b296b33bd2e7fe93",
+            "forward_intent": 1,
+            "forward_observed": 0
+          },
+          "status": 200,
+          "terminal": "response.completed",
+          "responseId": "resp_0def5389c049036a016b0bc01a0b0887d2abf8fcf2ea573a59",
+          "providerModel": "gpt-6.1-terra"
+        },
+        "outcomes": [
+          "economy-grant"
+        ],
+        "ledger": {
+          "state": "settled",
+          "route": "http",
+          "protocol": "responses",
+          "body_digest": "96d2b5ba7fbbf4d7c24ca159d95272969ae569de038fa793b296b33bd2e7fe93",
+          "evidence_digest": "ee7f9c61799fb78acca4aa6f6a9744f94acf5463305f203666f949e6484e9ece",
+          "terminal": true,
+          "forward_observed": true,
+          "usage": {
+            "inputTokens": 26674,
+            "outputTokens": 465,
+            "cachedInputTokens": 0,
+            "reasoningTokens": 0
+          }
+        },
+        "output_sha256": "3163ce5347723d78cb8c757f5ad9d4177cd388996c9369c7a5c5160e245a81cd",
+        "output": "{\n  \"verdict\": \"PASS\",\n  \"packet_sha256\": \"a7e945774e4af3deffe5e7a52f5ad6aae35f2e1f913952d413d343851c343725\",\n  \"members\": [\n    {\n      \"key\": \"s1.core.capability\",\n      \"body_sha256\": \"5ee66e805a1a8f51007f2c4462adb1f013115e5becdf1c654bda80b89172f4fd\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The current body resolves the previous blocker: it distinguishes post-dispatch outcome_unknown from interruption, which retains its Effect cause and still requires reconciliation, consistent with the native MCP README lines 100–106.\",\n        \"The supplied invocation and policy excerpts support the issued-frame, persistence, deny-floor and commitMany descriptions. The body confines those guarantees to the native capability boundary.\",\n        \"The registration, scheduler-port, transport-contract and artifact/process-guide excerpts support the scoped descriptions and their stated verification limits. The body does not claim operation execution or runtime success.\"\n      ]\n    },\n    {\n      \"key\": \"s1.core.extensions\",\n      \"body_sha256\": \"72b8de263f7d980dbbcfc6e586110a19b1a35d6d0d9bc43a73050056ad2c25eb\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The current body resolves the plugin-ordering blocker: plugin.ts lines 86–88, 125–133 and 187–200 distinguish standalone flushing before Added from boot's deferred shared flush.\",\n        \"The newly supplied integration.ts lines 536–558 establish that cancellation removes a pending attempt and closes its scope; lines 367–387 support expiry cleanup.\",\n        \"The supplied State, integration, MCP, skill, agent and plugin README excerpts support the scoped source descriptions and limits. The body distinguishes these observations from live connection, installation and test execution.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": []\n}"
+      },
+      "receipt_sha256": "6943018855abd090710ac33d1d9b2532eab77b6e2c0265f57c1d8d9285f1f047",
+      "exact_response": "{\n  \"verdict\": \"PASS\",\n  \"packet_sha256\": \"a7e945774e4af3deffe5e7a52f5ad6aae35f2e1f913952d413d343851c343725\",\n  \"members\": [\n    {\n      \"key\": \"s1.core.capability\",\n      \"body_sha256\": \"5ee66e805a1a8f51007f2c4462adb1f013115e5becdf1c654bda80b89172f4fd\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The current body resolves the previous blocker: it distinguishes post-dispatch outcome_unknown from interruption, which retains its Effect cause and still requires reconciliation, consistent with the native MCP README lines 100–106.\",\n        \"The supplied invocation and policy excerpts support the issued-frame, persistence, deny-floor and commitMany descriptions. The body confines those guarantees to the native capability boundary.\",\n        \"The registration, scheduler-port, transport-contract and artifact/process-guide excerpts support the scoped descriptions and their stated verification limits. The body does not claim operation execution or runtime success.\"\n      ]\n    },\n    {\n      \"key\": \"s1.core.extensions\",\n      \"body_sha256\": \"72b8de263f7d980dbbcfc6e586110a19b1a35d6d0d9bc43a73050056ad2c25eb\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The current body resolves the plugin-ordering blocker: plugin.ts lines 86–88, 125–133 and 187–200 distinguish standalone flushing before Added from boot's deferred shared flush.\",\n        \"The newly supplied integration.ts lines 536–558 establish that cancellation removes a pending attempt and closes its scope; lines 367–387 support expiry cleanup.\",\n        \"The supplied State, integration, MCP, skill, agent and plugin README excerpts support the scoped source descriptions and limits. The body distinguishes these observations from live connection, installation and test execution.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": []\n}"
+    },
+    {
+      "ledger": {
+        "role": "J2",
+        "stage": "eval",
+        "snapshot": "a7e945774e4af3deffe5e7a52f5ad6aae35f2e1f913952d413d343851c343725",
+        "prompt_sha256": "bf5248177b40a2f09ea8c6cc1d09541878639f223b49b966d4d2c5e86cf451bf",
+        "packet_sha256": "a7e945774e4af3deffe5e7a52f5ad6aae35f2e1f913952d413d343851c343725",
+        "reserved_oracle_sha256": "4553fce4e6310742d560e0c3f88ffe6ee00f06090bef27059d39cb991555417d",
+        "role_isolation": "independent stateless Responses API request, store=false",
+        "envelope": {
+          "envelopeId": "genesis-s1-s1-corrected-evidence-qualification-v3",
+          "authorityId": "owner-s1-final-qualification-subscription-oauth",
+          "scope": "New bounded S1 units and independent evaluations only",
+          "provider": "openai",
+          "model": "gpt-6.1-terra",
+          "route": "http",
+          "stages": [
+            "prod",
+            "eval"
+          ],
+          "limits": {
+            "attempts": 16,
+            "inFlight": 2
+          },
+          "retryPolicy": {
+            "maxRetries": 0,
+            "statuses": []
+          }
+        },
+        "attempt": {
+          "envelopeId": "genesis-s1-s1-corrected-evidence-qualification-v3",
+          "logicalRequestId": "S1-source-review-core-delta-J2",
+          "ordinal": 1
+        },
+        "passed": true,
+        "wire": {
+          "sent": 1,
+          "bodyDigest": "09d880036780e0c906a6176dea92240d6bff01a9f5a3d34a4f2356f2ecbc03af",
+          "preForward": {
+            "state": "reserved",
+            "body_digest": "09d880036780e0c906a6176dea92240d6bff01a9f5a3d34a4f2356f2ecbc03af",
+            "forward_intent": 1,
+            "forward_observed": 0
+          },
+          "status": 200,
+          "terminal": "response.completed",
+          "responseId": "resp_0324ba82b30dae7e016b0bc023bea887d28d6a401ee269d700",
+          "providerModel": "gpt-6.1-terra"
+        },
+        "outcomes": [
+          "economy-grant"
+        ],
+        "ledger": {
+          "state": "settled",
+          "route": "http",
+          "protocol": "responses",
+          "body_digest": "09d880036780e0c906a6176dea92240d6bff01a9f5a3d34a4f2356f2ecbc03af",
+          "evidence_digest": "8df77fb5e3de1e6be9af7eec077df616e22e3114b4236842ffc74bfaa3cd530d",
+          "terminal": true,
+          "forward_observed": true,
+          "usage": {
+            "inputTokens": 26672,
+            "outputTokens": 404,
+            "cachedInputTokens": 0,
+            "reasoningTokens": 0
+          }
+        },
+        "output_sha256": "3074a0e2d4eed272a1c1125ad0d1f304152f3727fca91597a55c9745b9ba821a",
+        "output": "{\n  \"verdict\": \"PASS\",\n  \"packet_sha256\": \"a7e945774e4af3deffe5e7a52f5ad6aae35f2e1f913952d413d343851c343725\",\n  \"members\": [\n    {\n      \"key\": \"s1.core.capability\",\n      \"body_sha256\": \"5ee66e805a1a8f51007f2c4462adb1f013115e5becdf1c654bda80b89172f4fd\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The current body distinguishes post-dispatch outcome_unknown from interruption retaining its Effect cause and requiring reconciliation, consistent with the native MCP README lines 100–106.\",\n        \"The supplied invocation and policy excerpts support the scoped frame, persistence, deny-floor and commit descriptions. The body distinguishes documented transport constraints and source observations from runtime verification.\"\n      ]\n    },\n    {\n      \"key\": \"s1.core.extensions\",\n      \"body_sha256\": \"72b8de263f7d980dbbcfc6e586110a19b1a35d6d0d9bc43a73050056ad2c25eb\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The current body distinguishes standalone installation from boot publication before the shared flush, consistent with plugin.ts lines 86–88, 125–133 and 187–205.\",\n        \"The newly supplied integration.ts lines 536–558 show cancellation removing a pending attempt and closing its scope; lines 367–387 support expiry cleanup.\",\n        \"The body scopes its claims to registration and source observations, identifies delegated mechanisms as follow-up needs, and does not claim live execution.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": []\n}"
+      },
+      "receipt_sha256": "b81c6e5f5ef27e9efea5f002d26bb5ab7d162d6df4c3d712fdaffb41aa68c102",
+      "exact_response": "{\n  \"verdict\": \"PASS\",\n  \"packet_sha256\": \"a7e945774e4af3deffe5e7a52f5ad6aae35f2e1f913952d413d343851c343725\",\n  \"members\": [\n    {\n      \"key\": \"s1.core.capability\",\n      \"body_sha256\": \"5ee66e805a1a8f51007f2c4462adb1f013115e5becdf1c654bda80b89172f4fd\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The current body distinguishes post-dispatch outcome_unknown from interruption retaining its Effect cause and requiring reconciliation, consistent with the native MCP README lines 100–106.\",\n        \"The supplied invocation and policy excerpts support the scoped frame, persistence, deny-floor and commit descriptions. The body distinguishes documented transport constraints and source observations from runtime verification.\"\n      ]\n    },\n    {\n      \"key\": \"s1.core.extensions\",\n      \"body_sha256\": \"72b8de263f7d980dbbcfc6e586110a19b1a35d6d0d9bc43a73050056ad2c25eb\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The current body distinguishes standalone installation from boot publication before the shared flush, consistent with plugin.ts lines 86–88, 125–133 and 187–205.\",\n        \"The newly supplied integration.ts lines 536–558 show cancellation removing a pending attempt and closing its scope; lines 367–387 support expiry cleanup.\",\n        \"The body scopes its claims to registration and source observations, identifies delegated mechanisms as follow-up needs, and does not claim live execution.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": []\n}"
+    },
+    {
+      "ledger": {
+        "role": "J1",
+        "stage": "eval",
+        "snapshot": "d9a484869e3bdb86c9ef930bf508ed43833188b1b6ff9c847b64527f00804664",
+        "prompt_sha256": "45afaf98b0fd1d580ad1d8d322b7119657ed8857832417fa6c79d457f9e096f7",
+        "packet_sha256": "d9a484869e3bdb86c9ef930bf508ed43833188b1b6ff9c847b64527f00804664",
+        "reserved_oracle_sha256": "4553fce4e6310742d560e0c3f88ffe6ee00f06090bef27059d39cb991555417d",
+        "role_isolation": "independent stateless Responses API request, store=false",
+        "envelope": {
+          "envelopeId": "genesis-s1-s1-corrected-evidence-qualification-v3",
+          "authorityId": "owner-s1-final-qualification-subscription-oauth",
+          "scope": "New bounded S1 units and independent evaluations only",
+          "provider": "openai",
+          "model": "gpt-6.1-terra",
+          "route": "http",
+          "stages": [
+            "prod",
+            "eval"
+          ],
+          "limits": {
+            "attempts": 16,
+            "inFlight": 2
+          },
+          "retryPolicy": {
+            "maxRetries": 0,
+            "statuses": []
+          }
+        },
+        "attempt": {
+          "envelopeId": "genesis-s1-s1-corrected-evidence-qualification-v3",
+          "logicalRequestId": "S1-source-review-library-bindings-delta-J1",
+          "ordinal": 1
+        },
+        "passed": true,
+        "wire": {
+          "sent": 1,
+          "bodyDigest": "2667d7c01683511bb337747ea854d84166ec9527a524f52196dcae8ae97ea593",
+          "preForward": {
+            "state": "reserved",
+            "body_digest": "2667d7c01683511bb337747ea854d84166ec9527a524f52196dcae8ae97ea593",
+            "forward_intent": 1,
+            "forward_observed": 0
+          },
+          "status": 200,
+          "terminal": "response.completed",
+          "responseId": "resp_08450f69033ca610016b0bc03a304487d29cef00c4d03fbf1f",
+          "providerModel": "gpt-6.1-terra"
+        },
+        "outcomes": [
+          "economy-grant"
+        ],
+        "ledger": {
+          "state": "settled",
+          "route": "http",
+          "protocol": "responses",
+          "body_digest": "2667d7c01683511bb337747ea854d84166ec9527a524f52196dcae8ae97ea593",
+          "evidence_digest": "890c0cc88532b302bc3c7647c7eb67de58d6d317f3fa4a3b69d78f184e2191f9",
+          "terminal": true,
+          "forward_observed": true,
+          "usage": {
+            "inputTokens": 44122,
+            "outputTokens": 658,
+            "cachedInputTokens": 0,
+            "reasoningTokens": 0
+          }
+        },
+        "output_sha256": "597960fd0f01b1ffcba00a3f23352c86ba21ae9a04abbcb3303cb9f07a881fbe",
+        "output": "{\n  \"verdict\": \"PASS\",\n  \"packet_sha256\": \"d9a484869e3bdb86c9ef930bf508ed43833188b1b6ff9c847b64527f00804664\",\n  \"members\": [\n    {\n      \"key\": \"s1.subslice05.extension-contracts.l2\",\n      \"body_sha256\": \"59a9f41829855df521efcaf45ff42026f4bf0ff5c227a99a42624808e399d00e\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The exact accepted P1–P3 bodies support the plugin, CodeMode and OpenAPI distinctions, including host-owned authorization and the limits of JSON Schema validation.\",\n        \"The shared pinned population index supplies the frozen 2,236-entry count and path hash, the 323-entry library scope, and path-level depth and disposition records. The body retains the 39 metadata-only entries and relevant follow-up boundaries.\",\n        \"The body does not claim installation, tool execution, network access or runtime success.\"\n      ]\n    },\n    {\n      \"key\": \"s1.subslice05.storage-evidence.l2\",\n      \"body_sha256\": \"00d7d75ec6663c382bc8655c6b993d9da29dc4a205691a5f5158c882e1672d40\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The supplied C1 index entry binds the exact persistence body digest to ACCEPTED_BY_SAME_NATIVE_PAIR and identifies both PASS decisions. Its body supports the narrowly stated Core migration and durable-event bridge.\",\n        \"The accepted P1–P3 bodies support the generic transaction, recorder and LLM harness distinctions. The shared population index provides the scoped path dispositions and frozen-population reference.\",\n        \"The body distinguishes source-level mechanisms from migration, replay, provider and other runtime execution; it preserves the socket and unread-fixture limits.\"\n      ]\n    },\n    {\n      \"key\": \"s1.subslice05.intent-authority.l2\",\n      \"body_sha256\": \"6a11153074477b25fcc7e10bb40946ef36208449cee279b061bb71dd5880d6f9\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The supplied index entries bind both exact C1 and C2 digests to ACCEPTED_BY_SAME_NATIVE_PAIR and identify both PASS decisions. C2 section A supports the scoped decoder, published-schema and publication-path comparison.\",\n        \"The pinned config.ts excerpt explicitly supplies onExcessProperty: \\\"ignore\\\"; the accepted schema evidence describes the closed Config.Info object. The body reserves output equality, freshness and regeneration.\",\n        \"The shared population index provides the 323-entry scope, path-level dispositions and frozen-population reference. The body retains metadata-only, generated-output ownership and NOT_RUN limits.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": []\n}"
+      },
+      "receipt_sha256": "f7cc0dd422e842a11c2ea0410e9f3136644c4395d5487e8f1633bf66bfc8398c",
+      "exact_response": "{\n  \"verdict\": \"PASS\",\n  \"packet_sha256\": \"d9a484869e3bdb86c9ef930bf508ed43833188b1b6ff9c847b64527f00804664\",\n  \"members\": [\n    {\n      \"key\": \"s1.subslice05.extension-contracts.l2\",\n      \"body_sha256\": \"59a9f41829855df521efcaf45ff42026f4bf0ff5c227a99a42624808e399d00e\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The exact accepted P1–P3 bodies support the plugin, CodeMode and OpenAPI distinctions, including host-owned authorization and the limits of JSON Schema validation.\",\n        \"The shared pinned population index supplies the frozen 2,236-entry count and path hash, the 323-entry library scope, and path-level depth and disposition records. The body retains the 39 metadata-only entries and relevant follow-up boundaries.\",\n        \"The body does not claim installation, tool execution, network access or runtime success.\"\n      ]\n    },\n    {\n      \"key\": \"s1.subslice05.storage-evidence.l2\",\n      \"body_sha256\": \"00d7d75ec6663c382bc8655c6b993d9da29dc4a205691a5f5158c882e1672d40\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The supplied C1 index entry binds the exact persistence body digest to ACCEPTED_BY_SAME_NATIVE_PAIR and identifies both PASS decisions. Its body supports the narrowly stated Core migration and durable-event bridge.\",\n        \"The accepted P1–P3 bodies support the generic transaction, recorder and LLM harness distinctions. The shared population index provides the scoped path dispositions and frozen-population reference.\",\n        \"The body distinguishes source-level mechanisms from migration, replay, provider and other runtime execution; it preserves the socket and unread-fixture limits.\"\n      ]\n    },\n    {\n      \"key\": \"s1.subslice05.intent-authority.l2\",\n      \"body_sha256\": \"6a11153074477b25fcc7e10bb40946ef36208449cee279b061bb71dd5880d6f9\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The supplied index entries bind both exact C1 and C2 digests to ACCEPTED_BY_SAME_NATIVE_PAIR and identify both PASS decisions. C2 section A supports the scoped decoder, published-schema and publication-path comparison.\",\n        \"The pinned config.ts excerpt explicitly supplies onExcessProperty: \\\"ignore\\\"; the accepted schema evidence describes the closed Config.Info object. The body reserves output equality, freshness and regeneration.\",\n        \"The shared population index provides the 323-entry scope, path-level dispositions and frozen-population reference. The body retains metadata-only, generated-output ownership and NOT_RUN limits.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": []\n}"
+    },
+    {
+      "ledger": {
+        "role": "J2",
+        "stage": "eval",
+        "snapshot": "d9a484869e3bdb86c9ef930bf508ed43833188b1b6ff9c847b64527f00804664",
+        "prompt_sha256": "ed365d12156ac739d7dc25f76b5b6fd78d8e7227d852f23d5e7cf0a66400427a",
+        "packet_sha256": "d9a484869e3bdb86c9ef930bf508ed43833188b1b6ff9c847b64527f00804664",
+        "reserved_oracle_sha256": "4553fce4e6310742d560e0c3f88ffe6ee00f06090bef27059d39cb991555417d",
+        "role_isolation": "independent stateless Responses API request, store=false",
+        "envelope": {
+          "envelopeId": "genesis-s1-s1-corrected-evidence-qualification-v3",
+          "authorityId": "owner-s1-final-qualification-subscription-oauth",
+          "scope": "New bounded S1 units and independent evaluations only",
+          "provider": "openai",
+          "model": "gpt-6.1-terra",
+          "route": "http",
+          "stages": [
+            "prod",
+            "eval"
+          ],
+          "limits": {
+            "attempts": 16,
+            "inFlight": 2
+          },
+          "retryPolicy": {
+            "maxRetries": 0,
+            "statuses": []
+          }
+        },
+        "attempt": {
+          "envelopeId": "genesis-s1-s1-corrected-evidence-qualification-v3",
+          "logicalRequestId": "S1-source-review-library-bindings-delta-J2",
+          "ordinal": 1
+        },
+        "passed": true,
+        "wire": {
+          "sent": 1,
+          "bodyDigest": "5af75c1392b44ea51fd12e9d639c845563091159e3d80b7fd3b0a3947af18545",
+          "preForward": {
+            "state": "reserved",
+            "body_digest": "5af75c1392b44ea51fd12e9d639c845563091159e3d80b7fd3b0a3947af18545",
+            "forward_intent": 1,
+            "forward_observed": 0
+          },
+          "status": 200,
+          "terminal": "response.completed",
+          "responseId": "resp_044e4ff4890135f9016b0bc047720c87d2b7653723d4a06d0e",
+          "providerModel": "gpt-6.1-terra"
+        },
+        "outcomes": [
+          "economy-grant"
+        ],
+        "ledger": {
+          "state": "settled",
+          "route": "http",
+          "protocol": "responses",
+          "body_digest": "5af75c1392b44ea51fd12e9d639c845563091159e3d80b7fd3b0a3947af18545",
+          "evidence_digest": "4650c56a519fbbd24887a3ed4779772f12a707ab099ff413c9d0d7d1e644b244",
+          "terminal": true,
+          "forward_observed": true,
+          "usage": {
+            "inputTokens": 44120,
+            "outputTokens": 698,
+            "cachedInputTokens": 0,
+            "reasoningTokens": 0
+          }
+        },
+        "output_sha256": "fbd4a6a3ef0df8eecc10a35ba8cdc30e9eca02f2c1f10c30968092f707e686df",
+        "output": "{\n  \"verdict\": \"PASS\",\n  \"packet_sha256\": \"d9a484869e3bdb86c9ef930bf508ed43833188b1b6ff9c847b64527f00804664\",\n  \"members\": [\n    {\n      \"key\": \"s1.subslice05.extension-contracts.l2\",\n      \"body_sha256\": \"59a9f41829855df521efcaf45ff42026f4bf0ff5c227a99a42624808e399d00e\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The exact accepted P1–P3 bodies support the scoped plugin, CodeMode and OpenAPI distinctions. The synthesis retains host authorization, validation, timeout and unread-source boundaries without claiming execution or installation.\",\n        \"The shared population evidence supplies the frozen 2,236-entry count and path hash, the 323-path library allocation, and path-level dispositions. The body preserves the 39 metadata-only entries and explicit follow-up limits. This is scoped documentary reuse, not whole-union semantic review.\"\n      ]\n    },\n    {\n      \"key\": \"s1.subslice05.storage-evidence.l2\",\n      \"body_sha256\": \"00d7d75ec6663c382bc8655c6b993d9da29dc4a205691a5f5158c882e1672d40\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The supplied C1 index entry binds persistence body SHA-256 0b43f9bd316aca25361f934e63723f2aa6220a3deb97a4447266fbbc5d350762 to both PASS decisions, resolving the previous exact-lineage blocker. Its accepted body supports the limited Core migration and durable-event bridge.\",\n        \"P1–P3 support the generic transaction, recorder and harness distinctions. The body distinguishes source behavior from executed database, replay and provider outcomes.\",\n        \"The shared population evidence connects the 323 library paths to the frozen count and path hash and supplies depth dispositions; the body retains the 39 metadata-only entries and follow-up boundaries.\"\n      ]\n    },\n    {\n      \"key\": \"s1.subslice05.intent-authority.l2\",\n      \"body_sha256\": \"6a11153074477b25fcc7e10bb40946ef36208449cee279b061bb71dd5880d6f9\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The supplied index entries bind the exact C1 and C2 body digests to both PASS decisions, resolving the prior acceptance-lineage blocker. C2 section A supports the narrow decoder, schema and publication comparison.\",\n        \"Pinned config.ts lines 166–171 explicitly show onExcessProperty set to ignore. The accepted C2 and P2 bodies identify the captured Config.Info schema as closed and describe the publisher paths; no regeneration or output equality is inferred.\",\n        \"The shared population evidence supplies the frozen population linkage and library path dispositions. The body preserves metadata-only status, generated-output ownership and NOT_RUN limitations.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": []\n}"
+      },
+      "receipt_sha256": "7273760c31ecbc7ff0dc1197d0b8b5454c1330510756d159e3dc6e9cfa9b637f",
+      "exact_response": "{\n  \"verdict\": \"PASS\",\n  \"packet_sha256\": \"d9a484869e3bdb86c9ef930bf508ed43833188b1b6ff9c847b64527f00804664\",\n  \"members\": [\n    {\n      \"key\": \"s1.subslice05.extension-contracts.l2\",\n      \"body_sha256\": \"59a9f41829855df521efcaf45ff42026f4bf0ff5c227a99a42624808e399d00e\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The exact accepted P1–P3 bodies support the scoped plugin, CodeMode and OpenAPI distinctions. The synthesis retains host authorization, validation, timeout and unread-source boundaries without claiming execution or installation.\",\n        \"The shared population evidence supplies the frozen 2,236-entry count and path hash, the 323-path library allocation, and path-level dispositions. The body preserves the 39 metadata-only entries and explicit follow-up limits. This is scoped documentary reuse, not whole-union semantic review.\"\n      ]\n    },\n    {\n      \"key\": \"s1.subslice05.storage-evidence.l2\",\n      \"body_sha256\": \"00d7d75ec6663c382bc8655c6b993d9da29dc4a205691a5f5158c882e1672d40\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The supplied C1 index entry binds persistence body SHA-256 0b43f9bd316aca25361f934e63723f2aa6220a3deb97a4447266fbbc5d350762 to both PASS decisions, resolving the previous exact-lineage blocker. Its accepted body supports the limited Core migration and durable-event bridge.\",\n        \"P1–P3 support the generic transaction, recorder and harness distinctions. The body distinguishes source behavior from executed database, replay and provider outcomes.\",\n        \"The shared population evidence connects the 323 library paths to the frozen count and path hash and supplies depth dispositions; the body retains the 39 metadata-only entries and follow-up boundaries.\"\n      ]\n    },\n    {\n      \"key\": \"s1.subslice05.intent-authority.l2\",\n      \"body_sha256\": \"6a11153074477b25fcc7e10bb40946ef36208449cee279b061bb71dd5880d6f9\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The supplied index entries bind the exact C1 and C2 body digests to both PASS decisions, resolving the prior acceptance-lineage blocker. C2 section A supports the narrow decoder, schema and publication comparison.\",\n        \"Pinned config.ts lines 166–171 explicitly show onExcessProperty set to ignore. The accepted C2 and P2 bodies identify the captured Config.Info schema as closed and describe the publisher paths; no regeneration or output equality is inferred.\",\n        \"The shared population evidence supplies the frozen population linkage and library path dispositions. The body preserves metadata-only status, generated-output ownership and NOT_RUN limitations.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": []\n}"
+    },
+    {
+      "ledger": {
+        "role": "J1",
+        "stage": "eval",
+        "snapshot": "3c7824c49e0e2634c55238f626ad851da98b89fbba55990d992922e149f634c1",
+        "prompt_sha256": "31dc946b360fa35bb28f78f3b2de7e3bf6d6e491a78701a8c2c987a2c6483a52",
+        "packet_sha256": "3c7824c49e0e2634c55238f626ad851da98b89fbba55990d992922e149f634c1",
+        "reserved_oracle_sha256": "4553fce4e6310742d560e0c3f88ffe6ee00f06090bef27059d39cb991555417d",
+        "role_isolation": "independent stateless Responses API request, store=false",
+        "envelope": {
+          "envelopeId": "genesis-s1-s1-corrected-evidence-qualification-v3",
+          "authorityId": "owner-s1-final-qualification-subscription-oauth",
+          "scope": "New bounded S1 units and independent evaluations only",
+          "provider": "openai",
+          "model": "gpt-6.1-terra",
+          "route": "http",
+          "stages": [
+            "prod",
+            "eval"
+          ],
+          "limits": {
+            "attempts": 16,
+            "inFlight": 2
+          },
+          "retryPolicy": {
+            "maxRetries": 0,
+            "statuses": []
+          }
+        },
+        "attempt": {
+          "envelopeId": "genesis-s1-s1-corrected-evidence-qualification-v3",
+          "logicalRequestId": "S1-source-review-runtime-economy-delta-J1",
+          "ordinal": 1
+        },
+        "passed": true,
+        "wire": {
+          "sent": 1,
+          "bodyDigest": "b8332fb37f66df82a7043259d3d96c82976401c9ffeb174c694dac0c3c9f2d6e",
+          "preForward": {
+            "state": "reserved",
+            "body_digest": "b8332fb37f66df82a7043259d3d96c82976401c9ffeb174c694dac0c3c9f2d6e",
+            "forward_intent": 1,
+            "forward_observed": 0
+          },
+          "status": 200,
+          "terminal": "response.completed",
+          "responseId": "resp_08d4b31da4129902016b0bc055a0fc87d2b8ff9bf1e1b38252",
+          "providerModel": "gpt-6.1-terra"
+        },
+        "outcomes": [
+          "economy-grant"
+        ],
+        "ledger": {
+          "state": "settled",
+          "route": "http",
+          "protocol": "responses",
+          "body_digest": "b8332fb37f66df82a7043259d3d96c82976401c9ffeb174c694dac0c3c9f2d6e",
+          "evidence_digest": "1a112bd3d145974c02655ca5f0b108c120b5f09869ae2043d70fdce48c67f28c",
+          "terminal": true,
+          "forward_observed": true,
+          "usage": {
+            "inputTokens": 65669,
+            "outputTokens": 398,
+            "cachedInputTokens": 0,
+            "reasoningTokens": 0
+          }
+        },
+        "output_sha256": "be52eb149b463629de8b1bbc54ff265a5a1968eb82c87984ee113aec35437f78",
+        "output": "{\n  \"verdict\": \"PASS\",\n  \"packet_sha256\": \"3c7824c49e0e2634c55238f626ad851da98b89fbba55990d992922e149f634c1\",\n  \"members\": [\n    {\n      \"key\": \"s1.subslice01.runtime-models-economy-completion\",\n      \"body_sha256\": \"b508a88285219a8afac0066e5ef80eda06d8397c266dfb6e9294311d74fc659a\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The individual disposition projection supplies path, blob and SHA-256 identities, reading depths, ranges, dispositions and claim limits for the assigned subslice. It distinguishes source reads from declaration-only and family-disposition rows; it does not turn metadata-only rows into semantic reads.\",\n        \"The newly supplied provider literals substantiate the previously identified Bedrock, Azure, Vertex, OpenAI, Cloudflare, Copilot, GitLab, OpenCode, Dynamic and compatible-provider examples within their stated scope. Provider registration remains distinct from native Session support.\",\n        \"The retained executor and admission literals support the qualified numeric-validation, HTTP error, terminal and settlement distinctions. The PTY and terminal-skill literals support the scoped replay, asynchronous retention, exact-creation and maintenance claims.\",\n        \"The body explicitly preserves partial-read and family follow-up needs, treats tests as NOT_RUN, and does not claim runtime success, automatic crash continuation, distributed Session ownership or universal economic-guard adoption.\",\n        \"This decision covers only the exact submitted supplement and its assigned 235-path subslice. It neither re-votes predecessor bodies nor certifies whole-population closure, architecture or Session claims outside this member's scope.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": []\n}"
+      },
+      "receipt_sha256": "9da26e1a1ebaf0ba3de4a6f3208a88d167fa73755fc9c3f270cbeb346438e7f7",
+      "exact_response": "{\n  \"verdict\": \"PASS\",\n  \"packet_sha256\": \"3c7824c49e0e2634c55238f626ad851da98b89fbba55990d992922e149f634c1\",\n  \"members\": [\n    {\n      \"key\": \"s1.subslice01.runtime-models-economy-completion\",\n      \"body_sha256\": \"b508a88285219a8afac0066e5ef80eda06d8397c266dfb6e9294311d74fc659a\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The individual disposition projection supplies path, blob and SHA-256 identities, reading depths, ranges, dispositions and claim limits for the assigned subslice. It distinguishes source reads from declaration-only and family-disposition rows; it does not turn metadata-only rows into semantic reads.\",\n        \"The newly supplied provider literals substantiate the previously identified Bedrock, Azure, Vertex, OpenAI, Cloudflare, Copilot, GitLab, OpenCode, Dynamic and compatible-provider examples within their stated scope. Provider registration remains distinct from native Session support.\",\n        \"The retained executor and admission literals support the qualified numeric-validation, HTTP error, terminal and settlement distinctions. The PTY and terminal-skill literals support the scoped replay, asynchronous retention, exact-creation and maintenance claims.\",\n        \"The body explicitly preserves partial-read and family follow-up needs, treats tests as NOT_RUN, and does not claim runtime success, automatic crash continuation, distributed Session ownership or universal economic-guard adoption.\",\n        \"This decision covers only the exact submitted supplement and its assigned 235-path subslice. It neither re-votes predecessor bodies nor certifies whole-population closure, architecture or Session claims outside this member's scope.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": []\n}"
+    },
+    {
+      "ledger": {
+        "role": "J2",
+        "stage": "eval",
+        "snapshot": "3c7824c49e0e2634c55238f626ad851da98b89fbba55990d992922e149f634c1",
+        "prompt_sha256": "f1a439970bae7717a24546135f1946f633e1e50af417319424220f56940d4b1a",
+        "packet_sha256": "3c7824c49e0e2634c55238f626ad851da98b89fbba55990d992922e149f634c1",
+        "reserved_oracle_sha256": "4553fce4e6310742d560e0c3f88ffe6ee00f06090bef27059d39cb991555417d",
+        "role_isolation": "independent stateless Responses API request, store=false",
+        "envelope": {
+          "envelopeId": "genesis-s1-s1-corrected-evidence-qualification-v3",
+          "authorityId": "owner-s1-final-qualification-subscription-oauth",
+          "scope": "New bounded S1 units and independent evaluations only",
+          "provider": "openai",
+          "model": "gpt-6.1-terra",
+          "route": "http",
+          "stages": [
+            "prod",
+            "eval"
+          ],
+          "limits": {
+            "attempts": 16,
+            "inFlight": 2
+          },
+          "retryPolicy": {
+            "maxRetries": 0,
+            "statuses": []
+          }
+        },
+        "attempt": {
+          "envelopeId": "genesis-s1-s1-corrected-evidence-qualification-v3",
+          "logicalRequestId": "S1-source-review-runtime-economy-delta-J2",
+          "ordinal": 1
+        },
+        "passed": true,
+        "wire": {
+          "sent": 1,
+          "bodyDigest": "6718235c76b31dbf37845d0ff08170be45d41d693f766b747761609dd8c7ee5b",
+          "preForward": {
+            "state": "reserved",
+            "body_digest": "6718235c76b31dbf37845d0ff08170be45d41d693f766b747761609dd8c7ee5b",
+            "forward_intent": 1,
+            "forward_observed": 0
+          },
+          "status": 200,
+          "terminal": "response.completed",
+          "responseId": "resp_0803b13acb9df082016b0bc05e445887d2a7aa9dd64db99ed7",
+          "providerModel": "gpt-6.1-terra"
+        },
+        "outcomes": [
+          "economy-grant"
+        ],
+        "ledger": {
+          "state": "settled",
+          "route": "http",
+          "protocol": "responses",
+          "body_digest": "6718235c76b31dbf37845d0ff08170be45d41d693f766b747761609dd8c7ee5b",
+          "evidence_digest": "d7907fa7a31a0a6c74fa6abc374d4b0b1fb5dc9c6e5c969243135869a6101bea",
+          "terminal": true,
+          "forward_observed": true,
+          "usage": {
+            "inputTokens": 65667,
+            "outputTokens": 752,
+            "cachedInputTokens": 0,
+            "reasoningTokens": 0
+          }
+        },
+        "output_sha256": "9e49b141a8331ab61046d7bc623109ac82c52d9b54feab340df918748eb40087",
+        "output": "{\n  \"verdict\": \"REQUEST_EVIDENCE\",\n  \"packet_sha256\": \"3c7824c49e0e2634c55238f626ad851da98b89fbba55990d992922e149f634c1\",\n  \"members\": [\n    {\n      \"key\": \"s1.subslice01.runtime-models-economy-completion\",\n      \"body_sha256\": \"b508a88285219a8afac0066e5ef80eda06d8397c266dfb6e9294311d74fc659a\",\n      \"verdict\": \"REQUEST_EVIDENCE\",\n      \"mandatory_findings\": [\n        {\n          \"id\": \"J2-F01\",\n          \"criterion\": \"L1-FIDELITY; L1-POPULATION\",\n          \"claim\": \"The body makes specific operational claims across its assigned sources and asserts per-source reading depths. The new disposition projection establishes substantially more identity and depth metadata, but does not by itself verify the underlying source content or every material operational claim.\",\n          \"evidence\": \"The packet supplies individual paths, blob and SHA256 values, declared ranges, dispositions and limits, plus new literals supporting the previously identified Bedrock, Azure, Vertex, OpenAI and several other provider claims. However, the projected rows are metadata rather than the captured source bytes, and source literals for other material claims remain absent. For example, §6 states that Format.file can return true after a matched formatter fails and is only logged, and describes inode and symlink rechecks; the packet supplies the format/format.ts and format/formatter.ts identity and declared full-read rows but not their source content. Likewise, §5.3 makes specific ripgrep binary acquisition and archive verification claims without the corresponding source literals. The earlier dossier is represented by headings rather than the E01–E68 excerpts themselves.\",\n          \"action\": \"Supply pinned source captures or sufficiently precise excerpts for the remaining material claims and evidence of the asserted read depths, including the format and ripgrep examples; alternatively narrow the exact body to claims supported by the supplied captures and retain explicit family follow-up needs. Bind any revised body to a new digest.\"\n        }\n      ],\n      \"evidence\": [\n        \"The individual disposition projection includes path, Git blob, SHA256, declared depth, ranges, disposition and claim limit, with a stated match to the frozen owner inventory. Metadata-only test and support dispositions are not treated as individual semantic reviews.\",\n        \"New provider literals substantiate the previously singled-out Bedrock, Azure and Vertex distinctions and the OpenAI OAuth paths; they do not establish every provider or other family claim.\",\n        \"The supplied economy literals distinguish HTTP error observation from terminal release, finite-integer settlement validation from safe-integer parsing and later reservation checks, and buffered response inspection from transparent incremental streaming.\",\n        \"The supplied PTY and terminal-skill literals support the qualified retention, replay, exact-creation and two-surface/generation statements. They also preserve the unresolved slow WebSocket reader risk.\",\n        \"The body confines its claims to this 235-source supplement, distinguishes source inspection from execution, marks tests NOT_RUN, and does not certify inherited bodies or close the whole-population, session or architecture predecessor gates.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": [\n    {\n      \"member\": \"s1.subslice01.runtime-models-economy-completion\",\n      \"finding_id\": \"J2-F01\",\n      \"action\": \"Provide pinned source evidence for the remaining material claims and asserted depths, or narrow the exact body and preserve explicit follow-up.\"\n    }\n  ]\n}"
+      },
+      "receipt_sha256": "f232653d3d2780b8fd69de8b0092d5aac6a223b2b7e16e875fbfc28cbbf64f57",
+      "exact_response": "{\n  \"verdict\": \"REQUEST_EVIDENCE\",\n  \"packet_sha256\": \"3c7824c49e0e2634c55238f626ad851da98b89fbba55990d992922e149f634c1\",\n  \"members\": [\n    {\n      \"key\": \"s1.subslice01.runtime-models-economy-completion\",\n      \"body_sha256\": \"b508a88285219a8afac0066e5ef80eda06d8397c266dfb6e9294311d74fc659a\",\n      \"verdict\": \"REQUEST_EVIDENCE\",\n      \"mandatory_findings\": [\n        {\n          \"id\": \"J2-F01\",\n          \"criterion\": \"L1-FIDELITY; L1-POPULATION\",\n          \"claim\": \"The body makes specific operational claims across its assigned sources and asserts per-source reading depths. The new disposition projection establishes substantially more identity and depth metadata, but does not by itself verify the underlying source content or every material operational claim.\",\n          \"evidence\": \"The packet supplies individual paths, blob and SHA256 values, declared ranges, dispositions and limits, plus new literals supporting the previously identified Bedrock, Azure, Vertex, OpenAI and several other provider claims. However, the projected rows are metadata rather than the captured source bytes, and source literals for other material claims remain absent. For example, §6 states that Format.file can return true after a matched formatter fails and is only logged, and describes inode and symlink rechecks; the packet supplies the format/format.ts and format/formatter.ts identity and declared full-read rows but not their source content. Likewise, §5.3 makes specific ripgrep binary acquisition and archive verification claims without the corresponding source literals. The earlier dossier is represented by headings rather than the E01–E68 excerpts themselves.\",\n          \"action\": \"Supply pinned source captures or sufficiently precise excerpts for the remaining material claims and evidence of the asserted read depths, including the format and ripgrep examples; alternatively narrow the exact body to claims supported by the supplied captures and retain explicit family follow-up needs. Bind any revised body to a new digest.\"\n        }\n      ],\n      \"evidence\": [\n        \"The individual disposition projection includes path, Git blob, SHA256, declared depth, ranges, disposition and claim limit, with a stated match to the frozen owner inventory. Metadata-only test and support dispositions are not treated as individual semantic reviews.\",\n        \"New provider literals substantiate the previously singled-out Bedrock, Azure and Vertex distinctions and the OpenAI OAuth paths; they do not establish every provider or other family claim.\",\n        \"The supplied economy literals distinguish HTTP error observation from terminal release, finite-integer settlement validation from safe-integer parsing and later reservation checks, and buffered response inspection from transparent incremental streaming.\",\n        \"The supplied PTY and terminal-skill literals support the qualified retention, replay, exact-creation and two-surface/generation statements. They also preserve the unresolved slow WebSocket reader risk.\",\n        \"The body confines its claims to this 235-source supplement, distinguishes source inspection from execution, marks tests NOT_RUN, and does not certify inherited bodies or close the whole-population, session or architecture predecessor gates.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": [\n    {\n      \"member\": \"s1.subslice01.runtime-models-economy-completion\",\n      \"finding_id\": \"J2-F01\",\n      \"action\": \"Provide pinned source evidence for the remaining material claims and asserted depths, or narrow the exact body and preserve explicit follow-up.\"\n    }\n  ]\n}"
+    },
+    {
+      "ledger": {
+        "role": "J1",
+        "stage": "eval",
+        "snapshot": "2559865972714082dcc4f929dadf99281e4b91a68ca7f509bb077fc68d866e52",
+        "prompt_sha256": "d4b202ad7337be51230cbabae7ead1840bd5062162c74786d7d65a087cb4d2a6",
+        "packet_sha256": "2559865972714082dcc4f929dadf99281e4b91a68ca7f509bb077fc68d866e52",
+        "reserved_oracle_sha256": "4553fce4e6310742d560e0c3f88ffe6ee00f06090bef27059d39cb991555417d",
+        "role_isolation": "independent stateless Responses API request, store=false",
+        "envelope": {
+          "envelopeId": "genesis-s1-s1-corrected-evidence-qualification-v3",
+          "authorityId": "owner-s1-final-qualification-subscription-oauth",
+          "scope": "New bounded S1 units and independent evaluations only",
+          "provider": "openai",
+          "model": "gpt-6.1-terra",
+          "route": "http",
+          "stages": [
+            "prod",
+            "eval"
+          ],
+          "limits": {
+            "attempts": 16,
+            "inFlight": 2
+          },
+          "retryPolicy": {
+            "maxRetries": 0,
+            "statuses": []
+          }
+        },
+        "attempt": {
+          "envelopeId": "genesis-s1-s1-corrected-evidence-qualification-v3",
+          "logicalRequestId": "S1-source-review-session-state-delta-J1",
+          "ordinal": 1
+        },
+        "passed": true,
+        "wire": {
+          "sent": 1,
+          "bodyDigest": "cbf885f6de3707305ec157f30162e5cd7e5b056aa14d5ff16da5d6adcb1cbcd9",
+          "preForward": {
+            "state": "reserved",
+            "body_digest": "cbf885f6de3707305ec157f30162e5cd7e5b056aa14d5ff16da5d6adcb1cbcd9",
+            "forward_intent": 1,
+            "forward_observed": 0
+          },
+          "status": 200,
+          "terminal": "response.completed",
+          "responseId": "resp_02840eb8a04b8104016b0bc03a333087d2b38ba8c422c5bd14",
+          "providerModel": "gpt-6.1-terra"
+        },
+        "outcomes": [
+          "economy-grant"
+        ],
+        "ledger": {
+          "state": "settled",
+          "route": "http",
+          "protocol": "responses",
+          "body_digest": "cbf885f6de3707305ec157f30162e5cd7e5b056aa14d5ff16da5d6adcb1cbcd9",
+          "evidence_digest": "b6ce65dfaa55f6660843770f530c53930e60684ea18607b88e4e4145f0b7f110",
+          "terminal": true,
+          "forward_observed": true,
+          "usage": {
+            "inputTokens": 101363,
+            "outputTokens": 808,
+            "cachedInputTokens": 0,
+            "reasoningTokens": 0
+          }
+        },
+        "output_sha256": "1ece99995b5adc119fee55df12b13d0f9c33eba8b0bec6fea04de896a662caa8",
+        "output": "{\n  \"verdict\": \"REQUEST_EVIDENCE\",\n  \"packet_sha256\": \"2559865972714082dcc4f929dadf99281e4b91a68ca7f509bb077fc68d866e52\",\n  \"members\": [\n    {\n      \"key\": \"s1.subslice01.session-state-completion\",\n      \"body_sha256\": \"63e94f9f51888a6da00033ebc5c02c76ba24da2a1671b50bc3b57174691920a6\",\n      \"verdict\": \"REQUEST_EVIDENCE\",\n      \"mandatory_findings\": [\n        {\n          \"criterion\": \"L1-FIDELITY\",\n          \"claim\": \"The runner publishes a complete local tool call before child execution, waits for settlement, and emits the final Step.Ended after settlement and snapshot collection.\",\n          \"evidence\": \"The new llm.ts literal establishes request construction and the settlement function at lines 174–307, and the drain at lines 585–682. The supplied original excerpt covers lines 271–288 and 358–426, but the decisive provider-stream and final-settlement control flow at lines 427–580 remains absent. A disposition record and source anchor describe those lines but do not show their source bytes.\",\n          \"action\": \"Supply the pinned llm.ts provider-stream and settlement excerpts, including publication, child start, waiting and Step.Ended ordering, or narrow the affected claims to the supplied evidence.\"\n        },\n        {\n          \"criterion\": \"L1-FIDELITY and L1-POPULATION\",\n          \"claim\": \"Every one of the 197 paths has an individual disposition with useful contract, evidence and limits, and all 72 migration dispositions identify their schema objects and purpose.\",\n          \"evidence\": \"The new path records substantially improve identities, read depths and test routes, but the normalize_storage_paths migration record has the empty purpose 'Historical ordered schema/data evolution: ' and no identified objects. The compaction.ts disposition still says 'completed-tool-output-only truncation', while the pinned literal also applies the helper to shell output. These records do not fully support the body's uniform disposition claim.\",\n          \"action\": \"Correct the compaction disposition and supply a concrete object/purpose disposition for normalize_storage_paths, grounded in its pinned source; reconcile the ledger with the exact body.\"\n        }\n      ],\n      \"evidence\": [\n        \"The revised body correctly identifies both completed tool-result content and shell output as uses of the truncation helper; compaction.ts lines 105–142 support that correction.\",\n        \"The new migration.ts literal supports the empty/existing database branches, backup-before-pending-migration and immediate per-migration transaction distinctions.\",\n        \"The new runner excerpt supports governance before promotion, context initialization, request construction, final-step tool disabling and workflow refusal before registry settlement.\",\n        \"The population records identify generated and test-source depths and mark tests NOT_RUN. Shared whole-population counts and hash are scope facts; this decision does not certify whole-union closure.\",\n        \"The accepted admission, execution, persistence and context predecessors are carried scope and have not been re-voted. Architecture-wide authorities and client generation are outside this supplement's stated Session scope.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": [\n    {\n      \"member\": \"s1.subslice01.session-state-completion\",\n      \"criterion\": \"L1-FIDELITY\",\n      \"action\": \"Provide the missing pinned provider-stream and final-settlement control flow, or narrow the corresponding claims.\"\n    },\n    {\n      \"member\": \"s1.subslice01.session-state-completion\",\n      \"criterion\": \"L1-FIDELITY and L1-POPULATION\",\n      \"action\": \"Correct the compaction disposition and establish the normalize_storage_paths migration's individual object and purpose disposition.\"\n    }\n  ]\n}"
+      },
+      "receipt_sha256": "a7f69482ebd9909ea193699969907ca37b483de2b856e979747858434fed15b5",
+      "exact_response": "{\n  \"verdict\": \"REQUEST_EVIDENCE\",\n  \"packet_sha256\": \"2559865972714082dcc4f929dadf99281e4b91a68ca7f509bb077fc68d866e52\",\n  \"members\": [\n    {\n      \"key\": \"s1.subslice01.session-state-completion\",\n      \"body_sha256\": \"63e94f9f51888a6da00033ebc5c02c76ba24da2a1671b50bc3b57174691920a6\",\n      \"verdict\": \"REQUEST_EVIDENCE\",\n      \"mandatory_findings\": [\n        {\n          \"criterion\": \"L1-FIDELITY\",\n          \"claim\": \"The runner publishes a complete local tool call before child execution, waits for settlement, and emits the final Step.Ended after settlement and snapshot collection.\",\n          \"evidence\": \"The new llm.ts literal establishes request construction and the settlement function at lines 174–307, and the drain at lines 585–682. The supplied original excerpt covers lines 271–288 and 358–426, but the decisive provider-stream and final-settlement control flow at lines 427–580 remains absent. A disposition record and source anchor describe those lines but do not show their source bytes.\",\n          \"action\": \"Supply the pinned llm.ts provider-stream and settlement excerpts, including publication, child start, waiting and Step.Ended ordering, or narrow the affected claims to the supplied evidence.\"\n        },\n        {\n          \"criterion\": \"L1-FIDELITY and L1-POPULATION\",\n          \"claim\": \"Every one of the 197 paths has an individual disposition with useful contract, evidence and limits, and all 72 migration dispositions identify their schema objects and purpose.\",\n          \"evidence\": \"The new path records substantially improve identities, read depths and test routes, but the normalize_storage_paths migration record has the empty purpose 'Historical ordered schema/data evolution: ' and no identified objects. The compaction.ts disposition still says 'completed-tool-output-only truncation', while the pinned literal also applies the helper to shell output. These records do not fully support the body's uniform disposition claim.\",\n          \"action\": \"Correct the compaction disposition and supply a concrete object/purpose disposition for normalize_storage_paths, grounded in its pinned source; reconcile the ledger with the exact body.\"\n        }\n      ],\n      \"evidence\": [\n        \"The revised body correctly identifies both completed tool-result content and shell output as uses of the truncation helper; compaction.ts lines 105–142 support that correction.\",\n        \"The new migration.ts literal supports the empty/existing database branches, backup-before-pending-migration and immediate per-migration transaction distinctions.\",\n        \"The new runner excerpt supports governance before promotion, context initialization, request construction, final-step tool disabling and workflow refusal before registry settlement.\",\n        \"The population records identify generated and test-source depths and mark tests NOT_RUN. Shared whole-population counts and hash are scope facts; this decision does not certify whole-union closure.\",\n        \"The accepted admission, execution, persistence and context predecessors are carried scope and have not been re-voted. Architecture-wide authorities and client generation are outside this supplement's stated Session scope.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": [\n    {\n      \"member\": \"s1.subslice01.session-state-completion\",\n      \"criterion\": \"L1-FIDELITY\",\n      \"action\": \"Provide the missing pinned provider-stream and final-settlement control flow, or narrow the corresponding claims.\"\n    },\n    {\n      \"member\": \"s1.subslice01.session-state-completion\",\n      \"criterion\": \"L1-FIDELITY and L1-POPULATION\",\n      \"action\": \"Correct the compaction disposition and establish the normalize_storage_paths migration's individual object and purpose disposition.\"\n    }\n  ]\n}"
+    },
+    {
+      "ledger": {
+        "role": "J2",
+        "stage": "eval",
+        "snapshot": "2559865972714082dcc4f929dadf99281e4b91a68ca7f509bb077fc68d866e52",
+        "prompt_sha256": "e466c1e6f36c1181d55945625d51795abc27047890d0242cd43a862bdbdb3b24",
+        "packet_sha256": "2559865972714082dcc4f929dadf99281e4b91a68ca7f509bb077fc68d866e52",
+        "reserved_oracle_sha256": "4553fce4e6310742d560e0c3f88ffe6ee00f06090bef27059d39cb991555417d",
+        "role_isolation": "independent stateless Responses API request, store=false",
+        "envelope": {
+          "envelopeId": "genesis-s1-s1-corrected-evidence-qualification-v3",
+          "authorityId": "owner-s1-final-qualification-subscription-oauth",
+          "scope": "New bounded S1 units and independent evaluations only",
+          "provider": "openai",
+          "model": "gpt-6.1-terra",
+          "route": "http",
+          "stages": [
+            "prod",
+            "eval"
+          ],
+          "limits": {
+            "attempts": 16,
+            "inFlight": 2
+          },
+          "retryPolicy": {
+            "maxRetries": 0,
+            "statuses": []
+          }
+        },
+        "attempt": {
+          "envelopeId": "genesis-s1-s1-corrected-evidence-qualification-v3",
+          "logicalRequestId": "S1-source-review-session-state-delta-J2",
+          "ordinal": 1
+        },
+        "passed": true,
+        "wire": {
+          "sent": 1,
+          "bodyDigest": "432bd74ac16ab9aabb478e6f796dd44385ae4a0dcb7125317c5cf163a82f178a",
+          "preForward": {
+            "state": "reserved",
+            "body_digest": "432bd74ac16ab9aabb478e6f796dd44385ae4a0dcb7125317c5cf163a82f178a",
+            "forward_intent": 1,
+            "forward_observed": 0
+          },
+          "status": 200,
+          "terminal": "response.completed",
+          "responseId": "resp_0a73c455e99e193c016b0bc04b57d887d2a89abd91590e2b29",
+          "providerModel": "gpt-6.1-terra"
+        },
+        "outcomes": [
+          "economy-grant"
+        ],
+        "ledger": {
+          "state": "settled",
+          "route": "http",
+          "protocol": "responses",
+          "body_digest": "432bd74ac16ab9aabb478e6f796dd44385ae4a0dcb7125317c5cf163a82f178a",
+          "evidence_digest": "bba8184ee0a06cf0d5ae1f3cf6cbd599936bd9b1ee6bc915378dbc66667252c7",
+          "terminal": true,
+          "forward_observed": true,
+          "usage": {
+            "inputTokens": 101361,
+            "outputTokens": 430,
+            "cachedInputTokens": 0,
+            "reasoningTokens": 0
+          }
+        },
+        "output_sha256": "befa6bd72fbfe9b64a4ee9a7b2dff5d680532395b5e86b7fdd0e8781e3e66343",
+        "output": "{\n  \"verdict\": \"PASS\",\n  \"packet_sha256\": \"2559865972714082dcc4f929dadf99281e4b91a68ca7f509bb077fc68d866e52\",\n  \"members\": [\n    {\n      \"key\": \"s1.subslice01.session-state-completion\",\n      \"body_sha256\": \"63e94f9f51888a6da00033ebc5c02c76ba24da2a1671b50bc3b57174691920a6\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The current body corrects the previous exclusive truncation claim: the pinned compaction excerpt applies the helper to both completed tool-result content and shell output, while leaving arguments and errors outside that helper.\",\n        \"The supplied path-by-path disposition records provide source identities, read depths, ranges, purposes and limits for the assigned population. Test, harness and generated rows remain distinguished from executed tests or individual runtime verification. The shared frozen population is 2,236 paths with the specified path hash; this supplement claims only its 197-path portion.\",\n        \"New pinned migration and runner excerpts support the material backup, migration, governance-before-promotion, request-materialization, workflow-narrowing and drain claims. The original transported excerpts support the other scoped boundary distinctions, including destructive migrations, archive behavior, nested transaction handling and hosted-call confinement.\",\n        \"The Session admission and execution baselines are carried predecessor decisions, not reopened votes. The supplement's new integration claims are supported by the supplied runner and related source excerpts; it does not claim crash continuation, a durable execution lease or exactly-once external side effects.\",\n        \"The body treats tests as source rather than execution, records the move/epoch discrepancy, and preserves limits on external hosts, imported owners, restore, schema equivalence and downstream review. Architecture-wide dependency and client-generation coverage is outside this Session supplement's scope.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": []\n}"
+      },
+      "receipt_sha256": "e71763681ce4ccd8f287590606d6e792b1f6fea31db8e4673b09aba430f19629",
+      "exact_response": "{\n  \"verdict\": \"PASS\",\n  \"packet_sha256\": \"2559865972714082dcc4f929dadf99281e4b91a68ca7f509bb077fc68d866e52\",\n  \"members\": [\n    {\n      \"key\": \"s1.subslice01.session-state-completion\",\n      \"body_sha256\": \"63e94f9f51888a6da00033ebc5c02c76ba24da2a1671b50bc3b57174691920a6\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The current body corrects the previous exclusive truncation claim: the pinned compaction excerpt applies the helper to both completed tool-result content and shell output, while leaving arguments and errors outside that helper.\",\n        \"The supplied path-by-path disposition records provide source identities, read depths, ranges, purposes and limits for the assigned population. Test, harness and generated rows remain distinguished from executed tests or individual runtime verification. The shared frozen population is 2,236 paths with the specified path hash; this supplement claims only its 197-path portion.\",\n        \"New pinned migration and runner excerpts support the material backup, migration, governance-before-promotion, request-materialization, workflow-narrowing and drain claims. The original transported excerpts support the other scoped boundary distinctions, including destructive migrations, archive behavior, nested transaction handling and hosted-call confinement.\",\n        \"The Session admission and execution baselines are carried predecessor decisions, not reopened votes. The supplement's new integration claims are supported by the supplied runner and related source excerpts; it does not claim crash continuation, a durable execution lease or exactly-once external side effects.\",\n        \"The body treats tests as source rather than execution, records the move/epoch discrepancy, and preserves limits on external hosts, imported owners, restore, schema equivalence and downstream review. Architecture-wide dependency and client-generation coverage is outside this Session supplement's scope.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": []\n}"
+    },
+    {
+      "ledger": {
+        "role": "J1",
+        "stage": "eval",
+        "snapshot": "26c6c3feb7fc7422901e889a4684f41cc4e8d7359face95949c1e068e23fa269",
+        "prompt_sha256": "bf5760d075ba99887d24a9d924231fe410f455f0210e963bf15db998e18f70e2",
+        "packet_sha256": "26c6c3feb7fc7422901e889a4684f41cc4e8d7359face95949c1e068e23fa269",
+        "reserved_oracle_sha256": "4553fce4e6310742d560e0c3f88ffe6ee00f06090bef27059d39cb991555417d",
+        "role_isolation": "independent stateless Responses API request, store=false",
+        "envelope": {
+          "envelopeId": "genesis-s1-s1-corrected-evidence-qualification-v3",
+          "authorityId": "owner-s1-final-qualification-subscription-oauth",
+          "scope": "New bounded S1 units and independent evaluations only",
+          "provider": "openai",
+          "model": "gpt-6.1-terra",
+          "route": "http",
+          "stages": [
+            "prod",
+            "eval"
+          ],
+          "limits": {
+            "attempts": 16,
+            "inFlight": 2
+          },
+          "retryPolicy": {
+            "maxRetries": 0,
+            "statuses": []
+          }
+        },
+        "attempt": {
+          "envelopeId": "genesis-s1-s1-corrected-evidence-qualification-v3",
+          "logicalRequestId": "S1-source-review-tools-core-delta-J1",
+          "ordinal": 1
+        },
+        "passed": true,
+        "wire": {
+          "sent": 1,
+          "bodyDigest": "4b83d198ecd4c355312c082b026f324701eb6fcde577181a3de5c839203e245f",
+          "preForward": {
+            "state": "reserved",
+            "body_digest": "4b83d198ecd4c355312c082b026f324701eb6fcde577181a3de5c839203e245f",
+            "forward_intent": 1,
+            "forward_observed": 0
+          },
+          "status": 200,
+          "terminal": "response.completed",
+          "responseId": "resp_0f163edd97f2288a016b0bc01a1e6487d2a2a19ea15dea2a1f",
+          "providerModel": "gpt-6.1-terra"
+        },
+        "outcomes": [
+          "economy-grant"
+        ],
+        "ledger": {
+          "state": "settled",
+          "route": "http",
+          "protocol": "responses",
+          "body_digest": "4b83d198ecd4c355312c082b026f324701eb6fcde577181a3de5c839203e245f",
+          "evidence_digest": "5e1c2aa8f7c2755a2129aea2264532c9b63d51d7110421209ffe988a4df20829",
+          "terminal": true,
+          "forward_observed": true,
+          "usage": {
+            "inputTokens": 41099,
+            "outputTokens": 851,
+            "cachedInputTokens": 0,
+            "reasoningTokens": 0
+          }
+        },
+        "output_sha256": "92835c7aa30a96b9b4bf994f6d32e34b78a56ebb38345f034543f9c1533bbefc",
+        "output": "{\n  \"verdict\": \"REQUEST_EVIDENCE\",\n  \"packet_sha256\": \"26c6c3feb7fc7422901e889a4684f41cc4e8d7359face95949c1e068e23fa269\",\n  \"members\": [\n    {\n      \"key\": \"s1.core.security\",\n      \"body_sha256\": \"dd6e7372b2c26c8c05435db8a55dfa05cd42813a9f105f48dc8b5d702bacbbcf\",\n      \"verdict\": \"REQUEST_EVIDENCE\",\n      \"mandatory_findings\": [\n        {\n          \"criterion\": \"L1-FIDELITY\",\n          \"claim\": \"An absent resolved agent receives deny-all.\",\n          \"evidence\": \"The pinned permission.ts excerpt at lines 146–153 returns missingAgentPermissions when agent resolution fails, but neither supplied excerpt defines that fallback. Its policy effect remains unestablished.\",\n          \"action\": \"Supply the pinned definition of missingAgentPermissions and any supporting matching semantics, or qualify the claim to identify the fallback without asserting deny-all.\"\n        },\n        {\n          \"criterion\": \"L1-FIDELITY\",\n          \"claim\": \"The runner builds agent rules plus SessionStore.permissions for materialization and capability context.\",\n          \"evidence\": \"The supplied runner/llm.ts lines 195–201 construct effectiveRules, and lines 289–305 pass them into CapabilityInvocation context around materialization.settle. The supplied bytes do not show a materialization call receiving those rules.\",\n          \"action\": \"Supply the pinned materialization call and its permission arguments, or remove or qualify the materialization-specific assertion.\"\n        }\n      ],\n      \"evidence\": [\n        \"The current body retains the previous exact digest; the newly supplied numbered excerpts do not resolve either listed evidentiary gap.\",\n        \"The supplied sources support the selected-agent versus Session-rule distinction, saved-allow precedence, same-Session rejection discrepancy, conditional sandbox behavior and terminal wrap ordering.\",\n        \"The body distinguishes source inspection from execution and records security verification limits. Population, session recovery and package-architecture baseline decisions are outside this member's delta scope.\"\n      ]\n    },\n    {\n      \"key\": \"s1.core.tools\",\n      \"body_sha256\": \"338e9c518fe457475f26988d440659531651c0886a3f56bf117bc955b27a1787\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The revised body distinguishes application map replacement from Location token-scoped registration and explicitly preserves the conflict with the nested tool AGENTS. The supplied application-tools.ts lines 42–51 and registry.ts lines 243–260 support that correction.\",\n        \"The supplied registry, tool, output-store, read and apply-patch excerpts support the scoped dispatch, permission, output-retention and representative leaf claims. The body records follow-up needs and does not claim tool execution or tests.\",\n        \"Population, session recovery and package-architecture baseline decisions are outside this member's delta scope; no predecessor re-vote is implied.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": [\n    {\n      \"member\": \"s1.core.security\",\n      \"criterion\": \"L1-FIDELITY\",\n      \"claim\": \"An absent resolved agent receives deny-all.\",\n      \"evidence\": \"The supplied pinned excerpts reference missingAgentPermissions but do not define it.\",\n      \"action\": \"Provide its pinned definition and necessary matching semantics, or qualify the claim.\"\n    },\n    {\n      \"member\": \"s1.core.security\",\n      \"criterion\": \"L1-FIDELITY\",\n      \"claim\": \"Effective agent and Session rules are used for materialization.\",\n      \"evidence\": \"The supplied runner excerpts show construction of the rules and their use in capability context, but not their use as materialization arguments.\",\n      \"action\": \"Provide the pinned materialization call and permission arguments, or remove or qualify that assertion.\"\n    }\n  ]\n}"
+      },
+      "receipt_sha256": "03f6c2e622b51429b6df64a048833f88cd87cbfd3007aac15c39ba63c61878a6",
+      "exact_response": "{\n  \"verdict\": \"REQUEST_EVIDENCE\",\n  \"packet_sha256\": \"26c6c3feb7fc7422901e889a4684f41cc4e8d7359face95949c1e068e23fa269\",\n  \"members\": [\n    {\n      \"key\": \"s1.core.security\",\n      \"body_sha256\": \"dd6e7372b2c26c8c05435db8a55dfa05cd42813a9f105f48dc8b5d702bacbbcf\",\n      \"verdict\": \"REQUEST_EVIDENCE\",\n      \"mandatory_findings\": [\n        {\n          \"criterion\": \"L1-FIDELITY\",\n          \"claim\": \"An absent resolved agent receives deny-all.\",\n          \"evidence\": \"The pinned permission.ts excerpt at lines 146–153 returns missingAgentPermissions when agent resolution fails, but neither supplied excerpt defines that fallback. Its policy effect remains unestablished.\",\n          \"action\": \"Supply the pinned definition of missingAgentPermissions and any supporting matching semantics, or qualify the claim to identify the fallback without asserting deny-all.\"\n        },\n        {\n          \"criterion\": \"L1-FIDELITY\",\n          \"claim\": \"The runner builds agent rules plus SessionStore.permissions for materialization and capability context.\",\n          \"evidence\": \"The supplied runner/llm.ts lines 195–201 construct effectiveRules, and lines 289–305 pass them into CapabilityInvocation context around materialization.settle. The supplied bytes do not show a materialization call receiving those rules.\",\n          \"action\": \"Supply the pinned materialization call and its permission arguments, or remove or qualify the materialization-specific assertion.\"\n        }\n      ],\n      \"evidence\": [\n        \"The current body retains the previous exact digest; the newly supplied numbered excerpts do not resolve either listed evidentiary gap.\",\n        \"The supplied sources support the selected-agent versus Session-rule distinction, saved-allow precedence, same-Session rejection discrepancy, conditional sandbox behavior and terminal wrap ordering.\",\n        \"The body distinguishes source inspection from execution and records security verification limits. Population, session recovery and package-architecture baseline decisions are outside this member's delta scope.\"\n      ]\n    },\n    {\n      \"key\": \"s1.core.tools\",\n      \"body_sha256\": \"338e9c518fe457475f26988d440659531651c0886a3f56bf117bc955b27a1787\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The revised body distinguishes application map replacement from Location token-scoped registration and explicitly preserves the conflict with the nested tool AGENTS. The supplied application-tools.ts lines 42–51 and registry.ts lines 243–260 support that correction.\",\n        \"The supplied registry, tool, output-store, read and apply-patch excerpts support the scoped dispatch, permission, output-retention and representative leaf claims. The body records follow-up needs and does not claim tool execution or tests.\",\n        \"Population, session recovery and package-architecture baseline decisions are outside this member's delta scope; no predecessor re-vote is implied.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": [\n    {\n      \"member\": \"s1.core.security\",\n      \"criterion\": \"L1-FIDELITY\",\n      \"claim\": \"An absent resolved agent receives deny-all.\",\n      \"evidence\": \"The supplied pinned excerpts reference missingAgentPermissions but do not define it.\",\n      \"action\": \"Provide its pinned definition and necessary matching semantics, or qualify the claim.\"\n    },\n    {\n      \"member\": \"s1.core.security\",\n      \"criterion\": \"L1-FIDELITY\",\n      \"claim\": \"Effective agent and Session rules are used for materialization.\",\n      \"evidence\": \"The supplied runner excerpts show construction of the rules and their use in capability context, but not their use as materialization arguments.\",\n      \"action\": \"Provide the pinned materialization call and permission arguments, or remove or qualify that assertion.\"\n    }\n  ]\n}"
+    },
+    {
+      "ledger": {
+        "role": "J2",
+        "stage": "eval",
+        "snapshot": "26c6c3feb7fc7422901e889a4684f41cc4e8d7359face95949c1e068e23fa269",
+        "prompt_sha256": "0b05ecbcaf0013f153b4d0599ff1a1bc572dffaaabb3b1ec90d770421c0ef207",
+        "packet_sha256": "26c6c3feb7fc7422901e889a4684f41cc4e8d7359face95949c1e068e23fa269",
+        "reserved_oracle_sha256": "4553fce4e6310742d560e0c3f88ffe6ee00f06090bef27059d39cb991555417d",
+        "role_isolation": "independent stateless Responses API request, store=false",
+        "envelope": {
+          "envelopeId": "genesis-s1-s1-corrected-evidence-qualification-v3",
+          "authorityId": "owner-s1-final-qualification-subscription-oauth",
+          "scope": "New bounded S1 units and independent evaluations only",
+          "provider": "openai",
+          "model": "gpt-6.1-terra",
+          "route": "http",
+          "stages": [
+            "prod",
+            "eval"
+          ],
+          "limits": {
+            "attempts": 16,
+            "inFlight": 2
+          },
+          "retryPolicy": {
+            "maxRetries": 0,
+            "statuses": []
+          }
+        },
+        "attempt": {
+          "envelopeId": "genesis-s1-s1-corrected-evidence-qualification-v3",
+          "logicalRequestId": "S1-source-review-tools-core-delta-J2",
+          "ordinal": 1
+        },
+        "passed": true,
+        "wire": {
+          "sent": 1,
+          "bodyDigest": "cab63e2403834b5884d7d91c043d8b1b197977c6c2f6d703af2b84e9d6b05205",
+          "preForward": {
+            "state": "reserved",
+            "body_digest": "cab63e2403834b5884d7d91c043d8b1b197977c6c2f6d703af2b84e9d6b05205",
+            "forward_intent": 1,
+            "forward_observed": 0
+          },
+          "status": 200,
+          "terminal": "response.completed",
+          "responseId": "resp_032de3adc4526232016b0bc02adebc87d29593a26f02c3431d",
+          "providerModel": "gpt-6.1-terra"
+        },
+        "outcomes": [
+          "economy-grant"
+        ],
+        "ledger": {
+          "state": "settled",
+          "route": "http",
+          "protocol": "responses",
+          "body_digest": "cab63e2403834b5884d7d91c043d8b1b197977c6c2f6d703af2b84e9d6b05205",
+          "evidence_digest": "b2af45d8de850e6eaf95a09fb451bcf654e2d0cc967a08af95ca056887282732",
+          "terminal": true,
+          "forward_observed": true,
+          "usage": {
+            "inputTokens": 41097,
+            "outputTokens": 758,
+            "cachedInputTokens": 0,
+            "reasoningTokens": 0
+          }
+        },
+        "output_sha256": "10a61a2eed8d1a668ebda78ff578b0b4749a0a08986a62a971aca124b80bf667",
+        "output": "{\n  \"verdict\": \"REQUEST_EVIDENCE\",\n  \"packet_sha256\": \"26c6c3feb7fc7422901e889a4684f41cc4e8d7359face95949c1e068e23fa269\",\n  \"members\": [\n    {\n      \"key\": \"s1.core.security\",\n      \"body_sha256\": \"dd6e7372b2c26c8c05435db8a55dfa05cd42813a9f105f48dc8b5d702bacbbcf\",\n      \"verdict\": \"REQUEST_EVIDENCE\",\n      \"mandatory_findings\": [\n        {\n          \"criterion\": \"L1-FIDELITY\",\n          \"claim\": \"An absent resolved agent receives deny-all.\",\n          \"evidence\": \"The pinned permission.ts lines 146–153 return missingAgentPermissions when resolution yields no agent, but the supplied source excerpts do not define that fallback. Its policy effect remains unestablished.\",\n          \"action\": \"Provide the pinned definition and any supporting matching evidence, or qualify the claim as an unverified fallback effect.\"\n        },\n        {\n          \"criterion\": \"L1-FIDELITY\",\n          \"claim\": \"The runner builds agent rules plus SessionStore.permissions for materialization and capability context.\",\n          \"evidence\": \"runner/llm.ts lines 195–201 construct effectiveRules and lines 289–305 pass them to CapabilityInvocation.withContext while settling a materialization. The supplied excerpts do not show a materialization call receiving those rules.\",\n          \"action\": \"Provide the pinned materialization call and its permission arguments, or remove or qualify the materialization-specific assertion.\"\n        }\n      ],\n      \"evidence\": [\n        \"The supplied permission, sandbox, terminal, credential and normative excerpts support the documented distinctions and discrepancies within their shown scope.\",\n        \"The body distinguishes source inspection from execution and records confinement, secret-recognition and per-leaf policy verification limits.\"\n      ]\n    },\n    {\n      \"key\": \"s1.core.tools\",\n      \"body_sha256\": \"338e9c518fe457475f26988d440659531651c0886a3f56bf117bc955b27a1787\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The revised body separates application map replacement from Location token-scoped registration and preserves the conflict with the nested tool AGENTS. application-tools.ts lines 42–51 and registry.ts lines 243–260 support that distinction.\",\n        \"The supplied registry, tool, output-store and representative leaf excerpts support the scoped settlement and output claims. The body identifies remaining leaf and Lean follow-up and does not claim execution or testing.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": [\n    {\n      \"member\": \"s1.core.security\",\n      \"criterion\": \"L1-FIDELITY\",\n      \"claim\": \"The missing-agent fallback is deny-all.\",\n      \"evidence\": \"The supplied pinned excerpt references missingAgentPermissions but does not define it.\",\n      \"action\": \"Supply its pinned definition and supporting evidence, or qualify the policy-effect claim.\"\n    },\n    {\n      \"member\": \"s1.core.security\",\n      \"criterion\": \"L1-FIDELITY\",\n      \"claim\": \"The merged rules are used for materialization.\",\n      \"evidence\": \"The supplied runner excerpts establish construction and capability-context use, but do not show the materialization call or its permission arguments.\",\n      \"action\": \"Supply that pinned call or remove or qualify the materialization-specific assertion.\"\n    }\n  ]\n}"
+      },
+      "receipt_sha256": "5795124361bdbb113434350026610f52296849709f8133007396a8f23db9ec78",
+      "exact_response": "{\n  \"verdict\": \"REQUEST_EVIDENCE\",\n  \"packet_sha256\": \"26c6c3feb7fc7422901e889a4684f41cc4e8d7359face95949c1e068e23fa269\",\n  \"members\": [\n    {\n      \"key\": \"s1.core.security\",\n      \"body_sha256\": \"dd6e7372b2c26c8c05435db8a55dfa05cd42813a9f105f48dc8b5d702bacbbcf\",\n      \"verdict\": \"REQUEST_EVIDENCE\",\n      \"mandatory_findings\": [\n        {\n          \"criterion\": \"L1-FIDELITY\",\n          \"claim\": \"An absent resolved agent receives deny-all.\",\n          \"evidence\": \"The pinned permission.ts lines 146–153 return missingAgentPermissions when resolution yields no agent, but the supplied source excerpts do not define that fallback. Its policy effect remains unestablished.\",\n          \"action\": \"Provide the pinned definition and any supporting matching evidence, or qualify the claim as an unverified fallback effect.\"\n        },\n        {\n          \"criterion\": \"L1-FIDELITY\",\n          \"claim\": \"The runner builds agent rules plus SessionStore.permissions for materialization and capability context.\",\n          \"evidence\": \"runner/llm.ts lines 195–201 construct effectiveRules and lines 289–305 pass them to CapabilityInvocation.withContext while settling a materialization. The supplied excerpts do not show a materialization call receiving those rules.\",\n          \"action\": \"Provide the pinned materialization call and its permission arguments, or remove or qualify the materialization-specific assertion.\"\n        }\n      ],\n      \"evidence\": [\n        \"The supplied permission, sandbox, terminal, credential and normative excerpts support the documented distinctions and discrepancies within their shown scope.\",\n        \"The body distinguishes source inspection from execution and records confinement, secret-recognition and per-leaf policy verification limits.\"\n      ]\n    },\n    {\n      \"key\": \"s1.core.tools\",\n      \"body_sha256\": \"338e9c518fe457475f26988d440659531651c0886a3f56bf117bc955b27a1787\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The revised body separates application map replacement from Location token-scoped registration and preserves the conflict with the nested tool AGENTS. application-tools.ts lines 42–51 and registry.ts lines 243–260 support that distinction.\",\n        \"The supplied registry, tool, output-store and representative leaf excerpts support the scoped settlement and output claims. The body identifies remaining leaf and Lean follow-up and does not claim execution or testing.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": [\n    {\n      \"member\": \"s1.core.security\",\n      \"criterion\": \"L1-FIDELITY\",\n      \"claim\": \"The missing-agent fallback is deny-all.\",\n      \"evidence\": \"The supplied pinned excerpt references missingAgentPermissions but does not define it.\",\n      \"action\": \"Supply its pinned definition and supporting evidence, or qualify the policy-effect claim.\"\n    },\n    {\n      \"member\": \"s1.core.security\",\n      \"criterion\": \"L1-FIDELITY\",\n      \"claim\": \"The merged rules are used for materialization.\",\n      \"evidence\": \"The supplied runner excerpts establish construction and capability-context use, but do not show the materialization call or its permission arguments.\",\n      \"action\": \"Supply that pinned call or remove or qualify the materialization-specific assertion.\"\n    }\n  ]\n}"
+    },
+    {
+      "ledger": {
+        "role": "J1",
+        "stage": "eval",
+        "snapshot": "33c4bb2425b3ab2bb089cb7c918f38a7512884558e4abc131c268ebf33c8235d",
+        "prompt_sha256": "95dcbbab178f5a8cc45e4b06aea988f53f9955175c4fffd4dd64512b3486bd4d",
+        "packet_sha256": "33c4bb2425b3ab2bb089cb7c918f38a7512884558e4abc131c268ebf33c8235d",
+        "reserved_oracle_sha256": "4553fce4e6310742d560e0c3f88ffe6ee00f06090bef27059d39cb991555417d",
+        "role_isolation": "independent stateless Responses API request, store=false",
+        "envelope": {
+          "envelopeId": "genesis-s1-s1-corrected-evidence-qualification-v3",
+          "authorityId": "owner-s1-final-qualification-subscription-oauth",
+          "scope": "New bounded S1 units and independent evaluations only",
+          "provider": "openai",
+          "model": "gpt-6.1-terra",
+          "route": "http",
+          "stages": [
+            "prod",
+            "eval"
+          ],
+          "limits": {
+            "attempts": 16,
+            "inFlight": 2
+          },
+          "retryPolicy": {
+            "maxRetries": 0,
+            "statuses": []
+          }
+        },
+        "attempt": {
+          "envelopeId": "genesis-s1-s1-corrected-evidence-qualification-v3",
+          "logicalRequestId": "S1-source-review-tools-security-delta-J1",
+          "ordinal": 1
+        },
+        "passed": true,
+        "wire": {
+          "sent": 1,
+          "bodyDigest": "06f8382c336d7dfc615a392cd51b11be2e7fe25daded44f182934c760351ff87",
+          "preForward": {
+            "state": "reserved",
+            "body_digest": "06f8382c336d7dfc615a392cd51b11be2e7fe25daded44f182934c760351ff87",
+            "forward_intent": 1,
+            "forward_observed": 0
+          },
+          "status": 200,
+          "terminal": "response.completed",
+          "responseId": "resp_04b8e27a4ba602d0016b0bc05594b087d2abeef8d5df1d506c",
+          "providerModel": "gpt-6.1-terra"
+        },
+        "outcomes": [
+          "economy-grant"
+        ],
+        "ledger": {
+          "state": "settled",
+          "route": "http",
+          "protocol": "responses",
+          "body_digest": "06f8382c336d7dfc615a392cd51b11be2e7fe25daded44f182934c760351ff87",
+          "evidence_digest": "4252e042c739eb0a8bd414e68bc632ca9c0385b3298ec06fa45be06d4d8c071f",
+          "terminal": true,
+          "forward_observed": true,
+          "usage": {
+            "inputTokens": 75239,
+            "outputTokens": 791,
+            "cachedInputTokens": 0,
+            "reasoningTokens": 0
+          }
+        },
+        "output_sha256": "bb5a25778cfe5476279cdd618199cc71a098581359c58a3c3178f73583af39c1",
+        "output": "{\n  \"verdict\": \"REQUEST_EVIDENCE\",\n  \"packet_sha256\": \"33c4bb2425b3ab2bb089cb7c918f38a7512884558e4abc131c268ebf33c8235d\",\n  \"members\": [\n    {\n      \"key\": \"s1.subslice02.tools-security-completion\",\n      \"body_sha256\": \"0aa92463bc9608303dc313be3bf9fd21497443b2d54f7817aa35c2fb0e9a1416\",\n      \"verdict\": \"REQUEST_EVIDENCE\",\n      \"mandatory_findings\": [\n        {\n          \"criterion\": \"L1-FIDELITY\",\n          \"claim\": \"The indexed source captures are traceable through source-manifest.json and reading-confirmation.json, including source bytes, SHA-256, Git blobs and reading status.\",\n          \"evidence\": \"The packet now supplies associated manifest rows, blob identifiers, byte lengths, reading ranges and selected excerpts. It does not supply the complete captured file bytes or the underlying capture and verification receipts needed to independently check the claimed byte/hash/blob and source-pin agreement. The rows are evidence of recorded provenance, not independent verification of those bindings.\",\n          \"action\": \"Provide verifiable complete captured byte payloads and the applicable source-pin and capture receipts, or narrow the body’s provenance claim to the records and excerpts actually available.\"\n        },\n        {\n          \"criterion\": \"L1-POPULATION\",\n          \"claim\": \"The 424 assigned paths have individual dispositions in the coverage file.\",\n          \"evidence\": \"The supplied read-record projection contains many scoped rows with dispositions and follow-ups, but it is not the complete 424-row coverage inventory. The source-map scope reports 2,236 unique entries, the frozen path hash and partition counts, but does not provide the population paths or complete scoped coverage bytes needed to verify uniqueness, membership and every disposition.\",\n          \"action\": \"Provide the full 424-row coverage inventory and frozen population/path-hash reconciliation, including family follow-ups, or explicitly qualify the completeness claim as unverified.\"\n        },\n        {\n          \"criterion\": \"L1-FIDELITY; lineage\",\n          \"claim\": \"The historical candidates remain unaccepted proposals, and a separate capabilities complement details frame validation.\",\n          \"evidence\": \"The current packet supplies neither acceptance/lineage records establishing the candidates’ status nor the capabilities-complement body establishing the cross-reference. The separate-predecessor-deliveries flag alone does not establish either claim.\",\n          \"action\": \"Provide the applicable lineage and complement evidence, or mark these status and cross-reference claims as unverified.\"\n        }\n      ],\n      \"evidence\": [\n        \"The prior ToolOutputStore correction is present: tool-output-store.ts lines 167–175 distinguish empty content from file-only content.\",\n        \"The prior read correction is present: read.ts lines 42–47 and read-filesystem.ts lines 245–293 distinguish whole-file text from paginated per-line truncation.\",\n        \"The supplied excerpts support the documented process-local conditional-write boundary, post-approval edit read, physical-path race limitation, and distinction between the Lean projection and summary gates.\",\n        \"The body distinguishes static source reading from product execution and does not claim test, provider or consumer success.\",\n        \"L1-SESSION and L1-ARCH are outside this complementary tools/security body’s stated scope; this decision does not re-review accepted predecessors.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": [\n    {\n      \"member\": \"s1.subslice02.tools-security-completion\",\n      \"action\": \"Resolve the remaining provenance, population-completeness and lineage evidence gaps, or explicitly narrow the corresponding claims as described in the member findings.\"\n    }\n  ]\n}"
+      },
+      "receipt_sha256": "dca8eb4a25fe35d83635563fbd4d9ae94b6e91691d0ef3076c643a1907285c7e",
+      "exact_response": "{\n  \"verdict\": \"REQUEST_EVIDENCE\",\n  \"packet_sha256\": \"33c4bb2425b3ab2bb089cb7c918f38a7512884558e4abc131c268ebf33c8235d\",\n  \"members\": [\n    {\n      \"key\": \"s1.subslice02.tools-security-completion\",\n      \"body_sha256\": \"0aa92463bc9608303dc313be3bf9fd21497443b2d54f7817aa35c2fb0e9a1416\",\n      \"verdict\": \"REQUEST_EVIDENCE\",\n      \"mandatory_findings\": [\n        {\n          \"criterion\": \"L1-FIDELITY\",\n          \"claim\": \"The indexed source captures are traceable through source-manifest.json and reading-confirmation.json, including source bytes, SHA-256, Git blobs and reading status.\",\n          \"evidence\": \"The packet now supplies associated manifest rows, blob identifiers, byte lengths, reading ranges and selected excerpts. It does not supply the complete captured file bytes or the underlying capture and verification receipts needed to independently check the claimed byte/hash/blob and source-pin agreement. The rows are evidence of recorded provenance, not independent verification of those bindings.\",\n          \"action\": \"Provide verifiable complete captured byte payloads and the applicable source-pin and capture receipts, or narrow the body’s provenance claim to the records and excerpts actually available.\"\n        },\n        {\n          \"criterion\": \"L1-POPULATION\",\n          \"claim\": \"The 424 assigned paths have individual dispositions in the coverage file.\",\n          \"evidence\": \"The supplied read-record projection contains many scoped rows with dispositions and follow-ups, but it is not the complete 424-row coverage inventory. The source-map scope reports 2,236 unique entries, the frozen path hash and partition counts, but does not provide the population paths or complete scoped coverage bytes needed to verify uniqueness, membership and every disposition.\",\n          \"action\": \"Provide the full 424-row coverage inventory and frozen population/path-hash reconciliation, including family follow-ups, or explicitly qualify the completeness claim as unverified.\"\n        },\n        {\n          \"criterion\": \"L1-FIDELITY; lineage\",\n          \"claim\": \"The historical candidates remain unaccepted proposals, and a separate capabilities complement details frame validation.\",\n          \"evidence\": \"The current packet supplies neither acceptance/lineage records establishing the candidates’ status nor the capabilities-complement body establishing the cross-reference. The separate-predecessor-deliveries flag alone does not establish either claim.\",\n          \"action\": \"Provide the applicable lineage and complement evidence, or mark these status and cross-reference claims as unverified.\"\n        }\n      ],\n      \"evidence\": [\n        \"The prior ToolOutputStore correction is present: tool-output-store.ts lines 167–175 distinguish empty content from file-only content.\",\n        \"The prior read correction is present: read.ts lines 42–47 and read-filesystem.ts lines 245–293 distinguish whole-file text from paginated per-line truncation.\",\n        \"The supplied excerpts support the documented process-local conditional-write boundary, post-approval edit read, physical-path race limitation, and distinction between the Lean projection and summary gates.\",\n        \"The body distinguishes static source reading from product execution and does not claim test, provider or consumer success.\",\n        \"L1-SESSION and L1-ARCH are outside this complementary tools/security body’s stated scope; this decision does not re-review accepted predecessors.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": [\n    {\n      \"member\": \"s1.subslice02.tools-security-completion\",\n      \"action\": \"Resolve the remaining provenance, population-completeness and lineage evidence gaps, or explicitly narrow the corresponding claims as described in the member findings.\"\n    }\n  ]\n}"
+    },
+    {
+      "ledger": {
+        "role": "J2",
+        "stage": "eval",
+        "snapshot": "33c4bb2425b3ab2bb089cb7c918f38a7512884558e4abc131c268ebf33c8235d",
+        "prompt_sha256": "b9342289656590733400f9c5b241db32a2252ac08b40f59d2749ee459dae312c",
+        "packet_sha256": "33c4bb2425b3ab2bb089cb7c918f38a7512884558e4abc131c268ebf33c8235d",
+        "reserved_oracle_sha256": "4553fce4e6310742d560e0c3f88ffe6ee00f06090bef27059d39cb991555417d",
+        "role_isolation": "independent stateless Responses API request, store=false",
+        "envelope": {
+          "envelopeId": "genesis-s1-s1-corrected-evidence-qualification-v3",
+          "authorityId": "owner-s1-final-qualification-subscription-oauth",
+          "scope": "New bounded S1 units and independent evaluations only",
+          "provider": "openai",
+          "model": "gpt-6.1-terra",
+          "route": "http",
+          "stages": [
+            "prod",
+            "eval"
+          ],
+          "limits": {
+            "attempts": 16,
+            "inFlight": 2
+          },
+          "retryPolicy": {
+            "maxRetries": 0,
+            "statuses": []
+          }
+        },
+        "attempt": {
+          "envelopeId": "genesis-s1-s1-corrected-evidence-qualification-v3",
+          "logicalRequestId": "S1-source-review-tools-security-delta-J2",
+          "ordinal": 1
+        },
+        "passed": true,
+        "wire": {
+          "sent": 1,
+          "bodyDigest": "107b7f4dfcc8f243988f35512fc4485afd69a72b86ed5b1b67b9e2b6be72e85c",
+          "preForward": {
+            "state": "reserved",
+            "body_digest": "107b7f4dfcc8f243988f35512fc4485afd69a72b86ed5b1b67b9e2b6be72e85c",
+            "forward_intent": 1,
+            "forward_observed": 0
+          },
+          "status": 200,
+          "terminal": "response.completed",
+          "responseId": "resp_05a4496685c290cb016b0bc065707087d2ae8a05a35897c507",
+          "providerModel": "gpt-6.1-terra"
+        },
+        "outcomes": [
+          "economy-grant"
+        ],
+        "ledger": {
+          "state": "settled",
+          "route": "http",
+          "protocol": "responses",
+          "body_digest": "107b7f4dfcc8f243988f35512fc4485afd69a72b86ed5b1b67b9e2b6be72e85c",
+          "evidence_digest": "dfab3a5c902da0cf375ae88a26e38571bb078100b28fabd88ea044cb29a12883",
+          "terminal": true,
+          "forward_observed": true,
+          "usage": {
+            "inputTokens": 75237,
+            "outputTokens": 931,
+            "cachedInputTokens": 0,
+            "reasoningTokens": 0
+          }
+        },
+        "output_sha256": "26846b74780bc3c509f9ebea91f6d7e51be39607d3542b83db7464fe6172bf20",
+        "output": "{\n  \"verdict\": \"REQUEST_EVIDENCE\",\n  \"packet_sha256\": \"33c4bb2425b3ab2bb089cb7c918f38a7512884558e4abc131c268ebf33c8235d\",\n  \"members\": [\n    {\n      \"key\": \"s1.subslice02.tools-security-completion\",\n      \"body_sha256\": \"0aa92463bc9608303dc313be3bf9fd21497443b2d54f7817aa35c2fb0e9a1416\",\n      \"verdict\": \"REQUEST_EVIDENCE\",\n      \"mandatory_findings\": [\n        {\n          \"criterion\": \"L1-FIDELITY\",\n          \"claim\": \"The indexed source facts are traceable to captured bytes at the pin, with SHA-256, Git blob, byte length, capture and reading records separated.\",\n          \"evidence\": \"The new manifest rows supply matching revision, blob, SHA-256, lengths and reading-range assertions for the cited files, and selected excerpts support substantial claims. The packet does not supply complete captured bytes or the referenced capture receipts and complete reading records, so the claimed byte/hash/blob and pin reconciliation cannot be independently verified from this packet.\",\n          \"action\": \"Supply the exact captured payloads and applicable capture and reading records sufficient to verify the cited files against the source pin, or narrow the provenance claim to the supplied evidence.\"\n        },\n        {\n          \"criterion\": \"L1-POPULATION\",\n          \"claim\": \"All 424 assigned paths have individual dispositions in the coverage file.\",\n          \"evidence\": \"The packet supplies a scoped projection with individual rows and follow-ups, plus summary counts and the frozen path hash. It does not supply the complete 424-row coverage inventory or the complete 2,236-path population bytes needed to verify completeness, uniqueness, partition membership and the frozen path hash. Metadata-only rows need not become new source reads.\",\n          \"action\": \"Provide the complete scoped coverage inventory and population/path-hash reconciliation, including family follow-ups, or qualify the completeness claim.\"\n        },\n        {\n          \"criterion\": \"L1-FIDELITY; lineage\",\n          \"claim\": \"The historical candidates remain unaccepted proposals, and a separate capabilities complement details frame validation.\",\n          \"evidence\": \"The current body retains these assertions, but the supplied packet contains neither applicable acceptance or lineage records nor the capabilities-complement body establishing the cross-reference.\",\n          \"action\": \"Provide the applicable lineage and complement evidence, or explicitly mark the status and cross-reference as unverified.\"\n        }\n      ],\n      \"evidence\": [\n        \"The two previous concrete source errors are corrected: tool-output-store.ts lines 169–175 distinguish empty content from file-only content, and read.ts lines 44–45 and read-filesystem.ts lines 245–293 distinguish paginated line truncation from whole-file reading.\",\n        \"The new manifest rows and source excerpts materially improve provenance and support the documented permission, write/edit, physical-path, registry, capture and Lean boundaries, but they do not themselves establish the missing byte-level reconciliation.\",\n        \"model-projection.ts lines 30–37 and lean-output.ts lines 173–193 support the distinction between the shell projection gate and the separate summary path.\",\n        \"The body expressly limits its claims to static source reading and does not infer product execution, tests, provider calls or consumer success.\",\n        \"L1-SESSION and L1-ARCH are outside this complementary tools/security scope; accepted predecessor coverage is not re-voted. The runtime discussion distinguishes Bash-specific boundaries from MCP and arbitrary plugin processes.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": [\n    {\n      \"member\": \"s1.subslice02.tools-security-completion\",\n      \"criterion\": \"L1-FIDELITY\",\n      \"action\": \"Establish the cited source byte/hash/blob and pin reconciliation, or narrow the provenance claim.\"\n    },\n    {\n      \"member\": \"s1.subslice02.tools-security-completion\",\n      \"criterion\": \"L1-POPULATION\",\n      \"action\": \"Establish the complete scoped inventory and frozen population reconciliation, or qualify the completeness claim.\"\n    },\n    {\n      \"member\": \"s1.subslice02.tools-security-completion\",\n      \"criterion\": \"L1-FIDELITY; lineage\",\n      \"action\": \"Establish the historical status and capabilities-complement cross-reference, or mark them unverified.\"\n    }\n  ]\n}"
+      },
+      "receipt_sha256": "dbf24df9d98bf9ae48f281b48e6db932ff050790b431e906f29d633ced842b9e",
+      "exact_response": "{\n  \"verdict\": \"REQUEST_EVIDENCE\",\n  \"packet_sha256\": \"33c4bb2425b3ab2bb089cb7c918f38a7512884558e4abc131c268ebf33c8235d\",\n  \"members\": [\n    {\n      \"key\": \"s1.subslice02.tools-security-completion\",\n      \"body_sha256\": \"0aa92463bc9608303dc313be3bf9fd21497443b2d54f7817aa35c2fb0e9a1416\",\n      \"verdict\": \"REQUEST_EVIDENCE\",\n      \"mandatory_findings\": [\n        {\n          \"criterion\": \"L1-FIDELITY\",\n          \"claim\": \"The indexed source facts are traceable to captured bytes at the pin, with SHA-256, Git blob, byte length, capture and reading records separated.\",\n          \"evidence\": \"The new manifest rows supply matching revision, blob, SHA-256, lengths and reading-range assertions for the cited files, and selected excerpts support substantial claims. The packet does not supply complete captured bytes or the referenced capture receipts and complete reading records, so the claimed byte/hash/blob and pin reconciliation cannot be independently verified from this packet.\",\n          \"action\": \"Supply the exact captured payloads and applicable capture and reading records sufficient to verify the cited files against the source pin, or narrow the provenance claim to the supplied evidence.\"\n        },\n        {\n          \"criterion\": \"L1-POPULATION\",\n          \"claim\": \"All 424 assigned paths have individual dispositions in the coverage file.\",\n          \"evidence\": \"The packet supplies a scoped projection with individual rows and follow-ups, plus summary counts and the frozen path hash. It does not supply the complete 424-row coverage inventory or the complete 2,236-path population bytes needed to verify completeness, uniqueness, partition membership and the frozen path hash. Metadata-only rows need not become new source reads.\",\n          \"action\": \"Provide the complete scoped coverage inventory and population/path-hash reconciliation, including family follow-ups, or qualify the completeness claim.\"\n        },\n        {\n          \"criterion\": \"L1-FIDELITY; lineage\",\n          \"claim\": \"The historical candidates remain unaccepted proposals, and a separate capabilities complement details frame validation.\",\n          \"evidence\": \"The current body retains these assertions, but the supplied packet contains neither applicable acceptance or lineage records nor the capabilities-complement body establishing the cross-reference.\",\n          \"action\": \"Provide the applicable lineage and complement evidence, or explicitly mark the status and cross-reference as unverified.\"\n        }\n      ],\n      \"evidence\": [\n        \"The two previous concrete source errors are corrected: tool-output-store.ts lines 169–175 distinguish empty content from file-only content, and read.ts lines 44–45 and read-filesystem.ts lines 245–293 distinguish paginated line truncation from whole-file reading.\",\n        \"The new manifest rows and source excerpts materially improve provenance and support the documented permission, write/edit, physical-path, registry, capture and Lean boundaries, but they do not themselves establish the missing byte-level reconciliation.\",\n        \"model-projection.ts lines 30–37 and lean-output.ts lines 173–193 support the distinction between the shell projection gate and the separate summary path.\",\n        \"The body expressly limits its claims to static source reading and does not infer product execution, tests, provider calls or consumer success.\",\n        \"L1-SESSION and L1-ARCH are outside this complementary tools/security scope; accepted predecessor coverage is not re-voted. The runtime discussion distinguishes Bash-specific boundaries from MCP and arbitrary plugin processes.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": [\n    {\n      \"member\": \"s1.subslice02.tools-security-completion\",\n      \"criterion\": \"L1-FIDELITY\",\n      \"action\": \"Establish the cited source byte/hash/blob and pin reconciliation, or narrow the provenance claim.\"\n    },\n    {\n      \"member\": \"s1.subslice02.tools-security-completion\",\n      \"criterion\": \"L1-POPULATION\",\n      \"action\": \"Establish the complete scoped inventory and frozen population reconciliation, or qualify the completeness claim.\"\n    },\n    {\n      \"member\": \"s1.subslice02.tools-security-completion\",\n      \"criterion\": \"L1-FIDELITY; lineage\",\n      \"action\": \"Establish the historical status and capabilities-complement cross-reference, or mark them unverified.\"\n    }\n  ]\n}"
+    }
+  ]
+}

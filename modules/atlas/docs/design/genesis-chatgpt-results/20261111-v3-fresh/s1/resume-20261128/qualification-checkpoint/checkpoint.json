@@ -1,0 +1,242 @@
+{
+  "schema": "genesis-s1-qualification-checkpoint/v1",
+  "state": "IN_PROGRESS",
+  "observed_at_brasilia": "2026-11-29T03:04:43.374276-03:00",
+  "branch": "genesis-core-resume",
+  "baseline": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+  "state_scope": "S1 only. Original branch and intake retained. No Atlas publication recorded by this checkpoint.",
+  "accepted_existing_preserved": 46,
+  "pending_previous_count": 12,
+  "new_dual_acceptance_at_checkpoint": [
+    "s1.core.capability",
+    "s1.core.extensions",
+    "s1.core.tools",
+    "s1.subslice05.extension-contracts.l2",
+    "s1.subslice05.intent-authority.l2",
+    "s1.subslice05.storage-evidence.l2"
+  ],
+  "drafted_11_upper_artifacts": [
+    {
+      "key": "s1.l2.runtime-ownership",
+      "state": "PROVISIONAL_BODY_PENDING_ACCEPTED_PREDECESSORS_OR_DUAL_REVIEW",
+      "sha256": "a80068edb64e1adf848a2d6e6aecd4c902e61d4c34efbaa0322fd5d46402a44f",
+      "body_path": "drafts/s1.l2.runtime-ownership.md",
+      "frozen_layer": 2,
+      "frozen_need": "component",
+      "historical_original_preserved": "s1.l2.runtime-ownership"
+    },
+    {
+      "key": "s1.subslice01.session-lifecycle.l2",
+      "state": "PROVISIONAL_BODY_PENDING_ACCEPTED_PREDECESSORS_OR_DUAL_REVIEW",
+      "sha256": "4fe8542015f2639ae9089b9e6c7a35bb5091acc47d968b39f4e67764674264e9",
+      "body_path": "drafts/s1.subslice01.session-lifecycle.l2.md",
+      "frozen_layer": 2,
+      "frozen_need": "flow",
+      "historical_original_preserved": null
+    },
+    {
+      "key": "s1.l3.session-provider-flow",
+      "state": "PROVISIONAL_BODY_PENDING_ACCEPTED_PREDECESSORS_OR_DUAL_REVIEW",
+      "sha256": "5c036af825813996341dc1cd16283f39a7a75dddd41af4b3c5fb5d620e74046a",
+      "body_path": "drafts/s1.l3.session-provider-flow.md",
+      "frozen_layer": 3,
+      "frozen_need": "flow",
+      "historical_original_preserved": "s1.l3.session-provider-flow"
+    },
+    {
+      "key": "s1.l4.safe-change",
+      "state": "PROVISIONAL_BODY_PENDING_ACCEPTED_PREDECESSORS_OR_DUAL_REVIEW",
+      "sha256": "df12de7cffc234b176e21f3929946920b70e22d7fe1ca0777635fb95e4ea24bc",
+      "body_path": "drafts/s1.l4.safe-change.md",
+      "frozen_layer": 4,
+      "frozen_need": "maintenance",
+      "historical_original_preserved": "s1.l4.safe-change"
+    },
+    {
+      "key": "s1.subslice02.authority.l2",
+      "state": "PROVISIONAL_BODY_PENDING_ACCEPTED_PREDECESSORS_OR_DUAL_REVIEW",
+      "sha256": "adc80a4770380d8d88bb57540dbebad22b557dfee0dab207c3341510b6495cc0",
+      "body_path": "drafts/s1.subslice02.authority.l2.md",
+      "frozen_layer": 2,
+      "frozen_need": "component",
+      "historical_original_preserved": null
+    },
+    {
+      "key": "s1.subslice02.integration.l3",
+      "state": "PROVISIONAL_BODY_PENDING_ACCEPTED_PREDECESSORS_OR_DUAL_REVIEW",
+      "sha256": "5b6007dfcc857a0c8e049fa5ee1976e94e609022ae85a04f60eaaa2813749a4b",
+      "body_path": "drafts/s1.subslice02.integration.l3.md",
+      "frozen_layer": 3,
+      "frozen_need": "flow",
+      "historical_original_preserved": null
+    },
+    {
+      "key": "s1.subslice02.ownership.l4",
+      "state": "PROVISIONAL_BODY_PENDING_ACCEPTED_PREDECESSORS_OR_DUAL_REVIEW",
+      "sha256": "91e8159aeccf7a1c8eedf8cae11856ecebbd387e8720fb9dd4d784cec91fa0ea",
+      "body_path": "drafts/s1.subslice02.ownership.l4.md",
+      "frozen_layer": 4,
+      "frozen_need": "operational",
+      "historical_original_preserved": null
+    },
+    {
+      "key": "s1.subslice05.integration.l3",
+      "state": "PROVISIONAL_BODY_PENDING_ACCEPTED_PREDECESSORS_OR_DUAL_REVIEW",
+      "sha256": "b457f8adf377bde19f577a9aeddcac8d2ef7c41b37d1b9c4491741f8b6a7cbe5",
+      "body_path": "drafts/s1.subslice05.integration.l3.md",
+      "frozen_layer": 3,
+      "frozen_need": "flow",
+      "historical_original_preserved": null
+    },
+    {
+      "key": "s1.subslice05.ownership.l4",
+      "state": "PROVISIONAL_BODY_PENDING_ACCEPTED_PREDECESSORS_OR_DUAL_REVIEW",
+      "sha256": "17046f2c5e72080d44e63c1beac28f1c55742edb3d842227c141d9ff5390b0ba",
+      "body_path": "drafts/s1.subslice05.ownership.l4.md",
+      "frozen_layer": 4,
+      "frozen_need": "maintenance",
+      "historical_original_preserved": null
+    },
+    {
+      "key": "s1.l3.ownership-impact-map",
+      "state": "PROVISIONAL_BODY_PENDING_ACCEPTED_PREDECESSORS_OR_DUAL_REVIEW",
+      "sha256": "f23c470e33a38a48db33c4054b7af509507af65e97fb4d228cbff2096ebac1ba",
+      "body_path": "drafts/s1.l3.ownership-impact-map.md",
+      "frozen_layer": 3,
+      "frozen_need": "ownership",
+      "historical_original_preserved": "s1.l3.ownership-impact-map"
+    },
+    {
+      "key": "s1.l4.ownership-entry",
+      "state": "PROVISIONAL_BODY_PENDING_ACCEPTED_PREDECESSORS_OR_DUAL_REVIEW",
+      "sha256": "bf83bdc9e50bf23ee30d2aa6eaab0a2bfb26dc0fdfe260049f924205928b5b5d",
+      "body_path": "drafts/s1.l4.ownership-entry.md",
+      "frozen_layer": 4,
+      "frozen_need": "entry",
+      "historical_original_preserved": "s1.l4.ownership-entry"
+    }
+  ],
+  "revised_candidates": [
+    {
+      "key": "s1.core.capability",
+      "previous_sha256": "a5d40d013b3976a612a53acb7999ea498c32c71bff5f7acb276f1ddc3be95e7a",
+      "selected_sha256": "5ee66e805a1a8f51007f2c4462adb1f013115e5becdf1c654bda80b89172f4fd",
+      "selected_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/qualification-checkpoint/corrections/s1.core.capability.md",
+      "state": "EXACT_DUAL_PASS"
+    },
+    {
+      "key": "s1.core.extensions",
+      "previous_sha256": "1adfea6dc88bb969fb2c9232c82b81ae917e8112a9d0993273733450891984d4",
+      "selected_sha256": "72b8de263f7d980dbbcfc6e586110a19b1a35d6d0d9bc43a73050056ad2c25eb",
+      "selected_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/qualification-checkpoint/corrections/s1.core.extensions.md",
+      "state": "EXACT_DUAL_PASS"
+    },
+    {
+      "key": "s1.core.tools",
+      "previous_sha256": "ed668009ad400bf61adee3f1d497c59f91c9932b1730642816659ddbf2978e23",
+      "selected_sha256": "338e9c518fe457475f26988d440659531651c0886a3f56bf117bc955b27a1787",
+      "selected_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/qualification-checkpoint/corrections/s1.core.tools.md",
+      "state": "EXACT_DUAL_PASS"
+    },
+    {
+      "key": "s1.subslice01.runtime-models-economy-completion",
+      "previous_sha256": "c1b2e02eca65e7de23d8302c92a5b3f1e0b3670efbbb8318e215e4f956521f20",
+      "selected_sha256": "b508a88285219a8afac0066e5ef80eda06d8397c266dfb6e9294311d74fc659a",
+      "selected_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/producers/completion-v2/body.md",
+      "state": "PENDING_DUAL_REVIEW"
+    },
+    {
+      "key": "s1.subslice01.session-state-completion",
+      "previous_sha256": "2621a48ba336ad17db711b556ee65a62fe527221052b1736452460bbe661efa7",
+      "selected_sha256": "63e94f9f51888a6da00033ebc5c02c76ba24da2a1671b50bc3b57174691920a6",
+      "selected_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/qualification-checkpoint/corrections/s1.subslice01.session-state-completion.md",
+      "state": "PENDING_DUAL_REVIEW"
+    },
+    {
+      "key": "s1.subslice02.tools-security-completion",
+      "previous_sha256": "12c5f838030d624ba23071adefabbee9a317c6f6191a693a825a8d2c38f2ceb8",
+      "selected_sha256": "0aa92463bc9608303dc313be3bf9fd21497443b2d54f7817aa35c2fb0e9a1416",
+      "selected_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/qualification-checkpoint/corrections/s1.subslice02.tools-security-completion.md",
+      "state": "PENDING_DUAL_REVIEW"
+    },
+    {
+      "key": "s1.subslice02.extensions-completion",
+      "previous_sha256": "ba632793c4d1843e5c71baa6e342cd18641fb5a1e600d64085fa1f41f6030f43",
+      "selected_sha256": "04ab2cfab04f8c80c33d7c2b6c841414996d50348497686b35bb00212ad00e19",
+      "selected_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/qualification-checkpoint/corrections/s1.subslice02.extensions-completion.md",
+      "state": "PENDING_DUAL_REVIEW"
+    },
+    {
+      "key": "s1.subslice02.capability-completion",
+      "previous_sha256": "cf6c36fde73bb6c191cb4d8e7b3bf82b121009b3390c16b1941667c1d40dac89",
+      "selected_sha256": "6a95545ef60cd195faea8f81d5201ce717670de62e8dd8c8550eeb3c9d79ceb8",
+      "selected_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/qualification-checkpoint/corrections/s1.subslice02.capability-completion.md",
+      "state": "PENDING_DUAL_REVIEW"
+    }
+  ],
+  "atlas_input_capture": {
+    "runtime_pin": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+    "initial_verified_pinned_captures": 2098,
+    "recovered_implicit_original_git_inputs": [
+      {
+        "revision": "70234d541a9a3539935ef16f19e33c8f2d5f30ec",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/delegation-20261114/01-sessions/sources.jsonl",
+        "sha256": "5f97e58cc82a12b24c148e473ba354b35a02c1bb54560c23c92f8e9c9e73333e",
+        "git_blob_sha": "aeb3e47aebf2551d4927af484383b98a0344141e",
+        "byte_length": 142721
+      },
+      {
+        "revision": "a2a5de03d7b1034373eb877d8f03c4cecc772dde",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/01-sessions/judgments/acceptance-index.json",
+        "sha256": "814d3767f780b5ebcecc42d963f27c4e4100e9fd9a3cb10bfdfa8899cc44de43",
+        "git_blob_sha": "6513c3d0f01923e5512fc910a4d5809ef1bf11c7",
+        "byte_length": 7733
+      },
+      {
+        "revision": "a2a5de03d7b1034373eb877d8f03c4cecc772dde",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/01-sessions/producers/config-project/public-contract-v1.json",
+        "sha256": "f84ef5ef4bf8104988275e73837c13fd6128e2cbe4e901440e62baadc6288029",
+        "git_blob_sha": "b1168c4f833f870cc58d5d690024a5580ae2062d",
+        "byte_length": 2295
+      },
+      {
+        "revision": "a2a5de03d7b1034373eb877d8f03c4cecc772dde",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/01-sessions/producers/config-project/recipe.json",
+        "sha256": "fa13cbfa01149c9e9b97b302d48238dfa7e278ade7fdedc016b7682e95abd08a",
+        "git_blob_sha": "f93799ea8ddc8b1c4835a5c6dcca9a6c01ad3690",
+        "byte_length": 2297
+      },
+      {
+        "revision": "eb0758c3a521087310e1e91e3f3998e7e3fa41d5",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/contracts/public.json",
+        "sha256": "7dcc9df0003b99722b18538fab1e45adb3ac60e6697397677200feddce40909e",
+        "git_blob_sha": "c4a2b3b359be69ffe54ae6a4ecf8c9b04a859b8d",
+        "byte_length": 10021
+      },
+      {
+        "revision": "eb0758c3a521087310e1e91e3f3998e7e3fa41d5",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/receipts/historical-frame.json",
+        "sha256": "9603edf9ae95b650cc29a584bce7a5a85c7234c949d407e2f6c17d5b2941c9cb",
+        "git_blob_sha": "78ed5e3ba1341e27761ad430dfd9383c913c9b7c",
+        "byte_length": 931
+      }
+    ],
+    "source_population_assigned": 2236,
+    "state": "Exact documentary inputs reconciled in separate temporary worktree. Atlas candidate/approval and new publication not yet established."
+  },
+  "ledger": {
+    "provider": "OpenAI",
+    "authentication": "OAuth subscription",
+    "model": "gpt-6.1-terra",
+    "settled_calls_in_snapshot": 38,
+    "usage_from_settlement": {
+      "inputTokens": 1811438,
+      "outputTokens": 34290,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 383
+    },
+    "new_pair": "Two isolated review roles per reviewed packet, not the historic persistent judges",
+    "replayed_accepted_artifacts": 0
+  },
+  "merge": false
+}
