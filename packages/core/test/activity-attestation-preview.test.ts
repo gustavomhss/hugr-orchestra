@@ -97,10 +97,14 @@ test("R17 approval is one-shot and rejects a wrong target or statement", async (
   expect(await Effect.runPromise(f.service.approve(preview!.previewID, {
     ...approvalFor(preview!), targetID: "session:neighbor",
   }))).toBeUndefined()
-  expect(await Effect.runPromise(f.service.approve(preview!.previewID, {
-    ...approvalFor(preview!), statement: "I approve something else.",
+  const secondPreview = await Effect.runPromise(f.service.preview(request()))
+  expect(secondPreview).toBeDefined()
+  expect(await Effect.runPromise(f.service.approve(secondPreview!.previewID, {
+    ...approvalFor(secondPreview!), statement: "I approve something else.",
   }))).toBeUndefined()
-  const capability = await Effect.runPromise(f.service.approve(preview!.previewID, approvalFor(preview!)))
+  const thirdPreview = await Effect.runPromise(f.service.preview(request()))
+  expect(thirdPreview).toBeDefined()
+  const capability = await Effect.runPromise(f.service.approve(thirdPreview!.previewID, approvalFor(thirdPreview!)))
   expect(capability).toBeDefined()
   expect(await Effect.runPromise(f.service.confirm(capability!))).toBeDefined()
   expect(await Effect.runPromise(f.service.confirm(capability!))).toBeUndefined()
