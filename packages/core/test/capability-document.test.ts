@@ -374,6 +374,15 @@ describe("native worktree artifact composition", () => {
         : { format: "csv", operation: "create", rows: [["Name", "Value"], ["A", "1"]], delimiter: ",", header: true }
       if (kind === "pdf")
         expect((yield* f.invoke(f.tools.document_edit, input).pipe(Effect.flip)).message).toContain("artifact_unavailable")
+      const beforeFailure = yield* f.database.db.select().from(CapabilityArtifactTable)
+      const brokenProvider = { ...provider, async read() { return new Uint8Array([1, 2, 3]) } }
+      const brokenOptions = { ...options, worktree: brokenProvider }
+      const brokenDocuments = yield* CapabilityDocuments.make(brokenOptions)
+      const brokenSheets = yield* CapabilitySheets.make(brokenOptions)
+      const brokenTool = kind === "pdf" ? brokenDocuments.document_edit : brokenSheets.sheet_edit
+      expect((yield* f.invoke(brokenTool, input).pipe(Effect.flip)).message).toContain("artifact_corrupt")
+      expect(yield* f.database.db.select().from(CapabilityArtifactTable)).toEqual(beforeFailure)
+      expect(data.size).toBeGreaterThan(0) // A failed readback cannot undo an already published blob.
       const output = yield* f.invoke(tool, input)
       const revision = ref(output)
       expect((yield* placement.resolve(revision)).state).toBe("worktree")

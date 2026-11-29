@@ -42,7 +42,9 @@ export type Input = {
 }
 
 // A host supplies an authority backed by a durable protected registration/identity pin.
-// Neither a path nor a model argument can construct this authority.
+// Neither a path nor a model argument can construct this authority. Publication may succeed before
+// readback or SQL commit fails, leaving an untracked blob. A production provider must enforce bounded
+// orphan storage and safe recovery/cleanup; this interface does not roll filesystem writes back.
 export type WorktreeProvider = {
   readonly publish: (input: { registrationID: string; hash: string; data: Uint8Array }) => Promise<"published" | "existing">
   readonly read: (input: { registrationID: string; hash: string; bytes: number }) => Promise<Uint8Array>
