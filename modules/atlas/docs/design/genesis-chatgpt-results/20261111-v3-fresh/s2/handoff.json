@@ -1,6 +1,6 @@
 {
   "schema": "genesis-s2-blocked-handoff/v1",
-  "recorded_at": "2026-11-11T21:47:44.251236+00:00",
+  "recorded_at": "2026-11-29T02:09:31.759841-03:00",
   "campaign": "20261111-v1",
   "protocol_epoch": "parallel-v3-fresh",
   "results_epoch": "20261111-v3-fresh",
@@ -10,9 +10,9 @@
   "branch": "genesis-fresh-s2",
   "source_revision": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
   "protocol_revision": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
-  "candidate_revision": "e3a8ab8cf56dbff1ee91272df51ffa398d882aa1",
-  "artifact_revision": null,
-  "observed_branch_head": "ac972ff8dc1126b02f8a16f3942a142e417039ed",
+  "candidate_revision": "9b0188b2be5ea69638dff8a44e3e931b4d6d8b10",
+  "artifact_revision": "7c2f6ab74a13b2a38330ca5b2891b754a53e7781",
+  "observed_branch_head": "c30cf9cccdc9f9532bef81244172d5b7e513e927",
   "native_package_sha256": "9356cefcb4a1db413e67869a855fd082536476fb18ff7784dde39f051e9b407b",
   "package": {
     "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/native-package.json",
@@ -71,9 +71,10 @@
     "sha256": "131278c71dd42659f760137a733aa1a21f1f622d84135df4ff93619bd348ec20"
   },
   "local_gate_matrix": {
-    "path": "evidence/final-local-gates.json",
-    "byte_length": 7237,
-    "sha256": "048339c263babefcd20f66e04ce48670d684f33333679ccef7235efaeb592336"
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/freeze-reconciliation.json",
+    "sha256": "0494a43dc53f947e1f55ffe4c3e5dcf88b7b75666b0a33af9c07e6b96d32b772",
+    "byte_length": 9256,
+    "commit": "7c2f6ab74a13b2a38330ca5b2891b754a53e7781"
   },
   "completion_state": "INCOMPLETE_BLOCKED",
   "delivery_complete": false,
@@ -335,137 +336,19 @@
   },
   "local_obligations_open": [
     {
-      "id": "G-RUNTIME",
-      "state": "FAIL",
-      "applicability": "Complete exact S2 native package and mandatory inputs.",
-      "existing_evidence": [
-        "evidence/native-final-prepare/prepare-execution-receipt.json",
-        "evidence/native-final-input-cap-diagnosis.json",
-        "evidence/final-return-remote-recheck/readback-receipt.json"
-      ],
-      "remaining": "Authorized pinned compatible S4 implementation with relevant proof; new isolated exact-package prepare. Preserve mandatory complete inputs, failed attempt and partial CAS. Establish current input/membership observation without fabricated Git HEAD.",
-      "blocked_by": [
-        "B-RUNTIME"
-      ]
-    },
-    {
-      "id": "G-BINDING",
-      "state": "NOT_RUN",
-      "applicability": "Exact native candidate, independent binding decisions and governed Atlas reader publication.",
-      "existing_evidence": [
-        "evidence/native-final-prepare/prepare-execution-receipt.json"
-      ],
-      "remaining": "Actual candidate_id/binding_id, both exact same-pair runtime binding decisions and authorized publication receipts. No candidate exists from the failed prepare.",
-      "blocked_by": [
-        "B-RUNTIME"
-      ]
-    },
-    {
-      "id": "G-CONSUMERS",
-      "state": "NOT_RUN",
-      "applicability": "All fourteen frozen S2-C and S2-I consumer cases.",
-      "existing_evidence": [
-        "requests/consumer-question-deck.json",
-        "oracles/ownership-v1.json",
-        "oracles/layers-addendum.json"
-      ],
-      "remaining": "Fresh Atlas-only contexts, actual index/read traces, exact versions, bounded reads and independent evaluation; preserve consumer isolation from source/oracles.",
-      "blocked_by": [
-        "B-RUNTIME",
-        "G-BINDING"
-      ]
-    },
-    {
-      "id": "G-UPDATE",
-      "state": "NOT_RUN_EXPECTATION_VALIDATED_ONLY",
-      "applicability": "S2-U1 and compatible local-use maintenance controls.",
-      "existing_evidence": [
-        "oracles/update-final-graph-expectation.json",
-        "evidence/u1-final-binding/receipt.json",
-        "judgments/final-closure-r1/j1.json",
-        "judgments/final-closure-r1/j2.json"
-      ],
-      "remaining": "Actual mutation, invalidation, restoration, reuse and proposer-call comparison. Bind existing frozen intent and explicitly missing concrete mutation/observable definitions before execution. Validate expected potential closure without assuming nine interpretation calls. Bind common controls for add/remove, intent/recipe, missing input/edge, authority/validity/gap, receipt refresh and unchanged-result stopping.",
-      "blocked_by": [
-        "B-RUNTIME",
-        "G-BINDING"
-      ]
-    },
-    {
-      "id": "G-RECOVERY",
-      "state": "HOLD",
-      "applicability": "S2 coherence, stale-current refusal, rollback, durable resume and independent valid scope.",
-      "existing_evidence": [
-        "evidence/final-closure-support/s4-observations-full.json",
-        "evidence/s4-discovery-r3/support/ci-summary.json"
-      ],
-      "remaining": "Relevant compatible common-control bindings and S2 local-use proof on an actual exact candidate. S4 sample is not S2 execution.",
-      "blocked_by": [
-        "B-RUNTIME",
-        "G-BINDING"
-      ]
-    },
-    {
-      "id": "G-CI",
-      "state": "HOLD",
-      "applicability": "Required S2 final-payload remote gates; exact implementation compatibility.",
-      "existing_evidence": [
-        "evidence/ci-final-readbacks/run-43065851373.json",
-        "evidence/ci-final-readbacks/run-43077975153.json",
-        "evidence/guards-remote-plan.json",
-        "verification/guards.test.ts"
-      ],
-      "remaining": "Actual authorized S2 payload and applicable GitHub Actions results. S4 run43065851373 failed at e3a; run43077975153 passed at7102. Neither is S2 final-payload CI. Do not transfer the different candidate verdict.",
-      "blocked_by": [
-        "B-RUNTIME",
-        "B-PUBLICATION"
-      ]
-    },
-    {
-      "id": "G-PROVENANCE",
-      "state": "LOCAL_RECORDS_RECONCILED_WITH_DECLARED_LIMITS",
-      "applicability": "Current observable requests/responses, transport corrections, source/body provenance and accounting.",
-      "existing_evidence": [
-        "evidence/final-usage-delta/reconciled-01/observable-usage-delta.json",
-        "evidence/final-closure-response-preservation.json",
-        "evidence/original-preservation-final.json",
-        "execution-ledger.jsonl"
-      ],
-      "remaining": "Retain missing original activation envelopes, nonexhaustive source/support/provider totals, UNKNOWN telemetry and historical GLOBAL_UNRECONCILED. Applicable shared route/reservation/adapter guarantee remains unevidenced; current scoped bookkeeping is complete through the named receipts.",
-      "blocked_by": [
-        "B-SHARED-ACCOUNTING-GUARANTEE"
-      ]
-    },
-    {
-      "id": "G-PUBLICATION",
-      "state": "BLOCKED_AUTOMATIC_APPROVAL",
-      "applicability": "Public GitHub payload P, separate handoff seal H, leased branch update and exact readback.",
-      "existing_evidence": [
-        "evidence/archive-publication-rejection.json",
-        "evidence/remote-publication-rejection.json",
-        "evidence/final-repository-metadata.json"
-      ],
-      "remaining": "Explicit informed authorization for the complete concrete public-disclosure package, or an authorized safer destination. Then fresh HEAD B, P descendant of B, H descendant of P, expected_sha=B/force:false, exact readback. No retry before authorization.",
-      "blocked_by": [
-        "B-PUBLICATION"
-      ]
-    },
-    {
       "id": "G-CLOSURE",
-      "state": "INCOMPLETE_BLOCKED",
-      "applicability": "All eight local completion requirements in pinned completion.md.",
-      "existing_evidence": [
-        "evidence/final-criterion-matrix.json",
-        "evidence/final-closure-response-preservation.json",
-        "work.md",
-        "handoff.json",
-        "evidence/final-record-correction-resolution.json"
-      ],
-      "remaining": "Operational gates remain open. Both actual record corrections are satisfied; exact complete export is verified by the external receipt. DELIVERY_COMPLETE remains false.",
-      "blocked_by": [
-        "B-RUNTIME",
-        "B-PUBLICATION",
-        "B-SHARED-ACCOUNTING-GUARANTEE"
+      "state": "BLOCKED",
+      "scope": "S2 final local closure across the applicable rows of the fixed 50-ID matrix",
+      "missing_evidence": "A criterion-by-criterion concordance of the final exact adopted bodies and operational receipts with the two independent original reviewer decisions, including decisions on any applicable rows still uncovered. The last whole-local matrix explicitly records HOLD. The later independent opinions prove 11 exact binding criteria and scoped consumers; they do not issue a verdict on all local obligations.",
+      "reopen_only_on": "A durable exact-scope independent pair decision or a complete verifiable mapping to already existing exact-scope pair decisions for the remaining local obligations.",
+      "retained_evidence": [
+        "historical_criterion_matrix",
+        "historical_final_j1",
+        "historical_final_j2",
+        "binding",
+        "publication",
+        "evaluation",
+        "maintenance"
       ]
     }
   ],
@@ -569,7 +452,14 @@
       "production activation"
     ]
   },
-  "supersedes": null,
+  "supersedes": {
+    "handoff_revision": "c30cf9cccdc9f9532bef81244172d5b7e513e927",
+    "historical_local_gate_matrix": {
+      "path": "evidence/final-local-gates.json",
+      "byte_length": 7237,
+      "sha256": "048339c263babefcd20f66e04ce48670d684f33333679ccef7235efaeb592336"
+    }
+  },
   "preservation": {
     "path": "evidence/original-preservation-final.json",
     "byte_length": 1989,
@@ -676,44 +566,36 @@
     }
   },
   "isolated_evaluation_complete": true,
-  "completion_scope": "Isolated evaluation passed all 14 consumers and S2-U1. Exact native binding passed both reviewers. Governed publication and readback of all 13 entries passed in hosted isolated Atlas.",
+  "completion_scope": "All 14 frozen consumers and S2-U1 retain PASS. Exact binding, governed publication, and exact current readback of 13 entries are verified in isolated Atlas. The final applicable local criterion-to-pair concordance remains blocked under G-CLOSURE.",
   "current_domain_reconciliation": {
-    "recorded_at": "2026-11-28",
-    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/S2-RECONCILIATION-20261128.md",
-    "sha256": "20b1c47a640738efe51ebe544f8d6b06dddd9ecb49a7df73d7d14574511b238a",
-    "supersedes_execution_states_in": "local_obligations_open",
-    "isolated_evaluation_state": "PASS_IN_ISOLATED_EVALUATION",
-    "candidate": "158157183989b67a7a9f90e9a5b6b0dba87780c690178ca0adf4d19b73720294",
-    "manifest": "4d0259e852fe237d1f6e56680d08771fff21a1a3b6fddbad64bca8b3b6269763",
-    "open_s2_domain_obligation": "ordinary governed publication and exact readback",
-    "separate_disclosure_block": "private full archive publication remains unauthorized and rejected",
-    "completion_state": "INCOMPLETE_BLOCKED",
-    "delivery_complete": false,
-    "global_integration_owner": "ROOT",
-    "checkpoint_artifact_revision": "0fd74acc99b001fa6dc37bc5d2cc4790a9ae1bb6"
+    "state": "BLOCKED",
+    "operational_scope": "PASS_ISOLATED_ATLAS",
+    "receipt": {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/freeze-reconciliation.json",
+      "sha256": "0494a43dc53f947e1f55ffe4c3e5dcf88b7b75666b0a33af9c07e6b96d32b772",
+      "byte_length": 9256,
+      "commit": "7c2f6ab74a13b2a38330ca5b2891b754a53e7781"
+    },
+    "supersedes_prior_gate_states_at": "c30cf9cccdc9f9532bef81244172d5b7e513e927",
+    "artifacts_read_back": 13,
+    "consumer_passes": 14,
+    "maintenance_pass": "S2-U1",
+    "remaining_local_gate": "G-CLOSURE",
+    "model_rounds": "FROZEN",
+    "new_provider_calls": 0,
+    "merge_performed": false
   },
   "ordinary_publication_followup": {
-    "checkpoint_artifact_revision": "b556c3f0732821623426f968996d52656861a5f9",
-    "state": "PREPARED_BINDING_HOLD",
+    "state": "PUBLISHED_AND_READ_BACK_IN_ISOLATED_ATLAS",
     "candidate_id": "8ee634b7c09d59b3f077a66bfe762735cb40fb970639259ba802130cb090de15",
-    "contract": "9f3829c9ebdd70aa303b9eb1f167bda77adf2f3b1988e98a973205d712ddfce2",
-    "runtime": "9b0188b2be5ea69638dff8a44e3e931b4d6d8b10",
-    "preparation": {
-      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/governed-publication/prepare-receipt.json",
-      "sha256": "3edd5ddc50c7c89fdad03fd52b1f4105294e47506adbef1f7c7a76d7755bec7e"
+    "manifest": "c89d352b66d3788c80a428d86304139af19b645287190aa8b0508ad12b9c322c",
+    "run_id": 46205751528,
+    "readback_count": 13,
+    "receipt": {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/governed-publication/publication-readback-receipt.json",
+      "sha256": "07e1480ecab7aa5cf2c09412aba0937d9e2f739d5f0574e56c6f68badbe1ce5d"
     },
-    "binding_review": {
-      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/governed-publication/binding-decisions.json",
-      "sha256": "cd738a5dc8dfce13eba1b241dc4527b50a65c281a092877235a134330266aa9d"
-    },
-    "prepared_run": 46201904983,
-    "matched_evaluated_results": 13,
-    "observed_inputs": 629,
-    "ordinary_atlas_publication": "NOT_RUN",
-    "ordinary_current_readback": "NOT_RUN",
-    "isolated_consumer_passes_reused": 14,
-    "isolated_maintenance_run_reused": 46173202455,
-    "remaining": "Second paired native binding PASS required. Existing HOLD concerns missing proof for shared AC-08 reservations/retries/concurrency."
+    "prior_checkpoint": "c30cf9cccdc9f9532bef81244172d5b7e513e927"
   },
   "ac08_followup": {
     "artifact_revision": "e129a112402bbd6cdb3d65b60e6d64c888265bf5",
