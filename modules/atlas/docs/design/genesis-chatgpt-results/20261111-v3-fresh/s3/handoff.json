@@ -6,11 +6,11 @@
   "session": "s3",
   "execution_id": "s3-v5r2-close-20261128",
   "branch": "genesis-s3-resume",
-  "observed_branch_head": "c8f59eac24bb5deb4f2f17d8c1babb7c96e7ccdb",
+  "observed_branch_head": "ba6714a5ca27059171cd5d9d575d741bb1a4ca7b",
   "source_revision": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
   "protocol_revision": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
   "candidate_revision": "9b0188b2be5ea69638dff8a44e3e931b4d6d8b10",
-  "artifact_revision": "d96fb961c88121e00fcf67a5cd6833e74d6739db",
+  "artifact_revision": "73a17fe324db9acdd84c8041105e77caab2f6501",
   "completion_state": "DELIVERY_COMPLETE",
   "completion_scope": "S3 local acceptance of the exact adopted package, with the final six criteria approved by both persistent reviewers after live route qualification. ROOT retains unresolved original historical accounting and global integration.",
   "work": {
@@ -19,7 +19,24 @@
   },
   "ledger": {
     "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/execution-ledger.jsonl",
-    "sha256": "1c1d4392413b374573faa7d3b6c4b9fa3cfb3a26c9a2e5e50afe9df226862423"
+    "sha256": "866040dcaa660beccba77dd05dc14b558b21e95613ae92ed8d991550b2646423",
+    "historical_segment": {
+      "commit": "68fca8e90c3150416e4e7ef8410df1cc42ee9d1b",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/execution-ledger.jsonl",
+      "sha256": "1c1d4392413b374573faa7d3b6c4b9fa3cfb3a26c9a2e5e50afe9df226862423",
+      "events": 6
+    },
+    "current_settlement": {
+      "execution_ledger_record": "local-ledger-closure-verified",
+      "logical_request_id": "S3-AC08-FULL-ROUTE-20261128",
+      "settlement_state": "settled",
+      "reviewed_disposition": "PASS_SAME_PAIR",
+      "new_provider_calls_in_reconciliation": 0,
+      "receipt": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/full-route-qualification.json",
+        "sha256": "81b469e8bb0635509e5cce366e222c0ddc20e853f45e67bf0dabac8cae0e5e32"
+      }
+    }
   },
   "package": {
     "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/native-package.v5r2-reviewed.json",
@@ -69,7 +86,8 @@
   },
   "merge_performed": false,
   "supersedes": {
-    "handoff_revision": "c8f59eac24bb5deb4f2f17d8c1babb7c96e7ccdb"
+    "handoff_revision": "ba6714a5ca27059171cd5d9d575d741bb1a4ca7b",
+    "prior_artifact_revision": "d96fb961c88121e00fcf67a5cd6833e74d6739db"
   },
   "ac08_followup": {
     "artifact_revision": "c8968a9db0743a5aa3719d374067a15499bee597",
