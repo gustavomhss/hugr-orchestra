@@ -83,3 +83,33 @@ test("legacy global revisions survive the placement migration", async () => {
     expect(yield* ArtifactWorktreePlacement.make(database).resolve(ref)).toEqual({ state: "global" })
   }).pipe(Effect.provide(Database.layerFromPath(filename))))
 })
+
+test("protected destination keeps the global session owner and requires the exact registered path", async () => {
+  await using directory = await tmpdir()
+  await Effect.runPromise(Effect.gen(function* () {
+    const database = yield* Database.Service
+    const placement = ArtifactWorktreePlacement.make(database)
+    const projectID = Project.ID.make("protected-project")
+    const worktree = AbsolutePath.make(path.join(directory.path, "worktree"))
+    const owner = { projectID: Project.ID.global, location: { directory: worktree }, sessionID: SessionID.create(), agentID: Agent.ID.make("actor") }
+    yield* database.db.insert(ProjectTable).values({ id: projectID, vcs: "git", worktree: AbsolutePath.make(directory.path), sandboxes: [] }).run()
+    yield* database.db.insert(ProjectDirectoryTable).values({ project_id: projectID, directory: worktree,
+      registration_id: "protected-registration", strategy: "git_worktree" }).run()
+    const candidate = yield* database.db.transaction((tx) => placement.candidate(tx, owner))
+    expect(candidate).toEqual({ id: "protected-registration", projectID })
+    expect(yield* database.db.transaction((tx) => placement.candidate(tx, { ...owner,
+      location: { directory: AbsolutePath.make(path.join(directory.path, "other")) } }))).toBeUndefined()
+    expect(yield* database.db.transaction((tx) => placement.candidate(tx, { ...owner,
+      projectID: Project.ID.make("foreign-project") }))).toBeUndefined()
+    expect(yield* database.db.transaction((tx) => placement.admit(tx, candidate!.id, owner))).toBe(true)
+    const ref = Capability.ArtifactRef.make({ id: Capability.ArtifactID.create(), revision: 0 })
+    yield* database.db.insert(CapabilityArtifactTable).values({ ...ref, kind: "sheet", mime: "text/csv", hash: "b".repeat(64), bytes: 1,
+      verification: "verified", metadata: {}, owner, placement: "worktree", producer: { sessionID: owner.sessionID,
+        agentID: owner.agentID, assistantMessageID: SessionMessage.ID.create(), callID: "call" } }).run()
+    expect(yield* database.db.transaction((tx) => placement.bind(tx, ref, candidate!.id))).toBe(true)
+    expect(yield* placement.resolve(ref)).toMatchObject({ state: "worktree", registrationID: candidate!.id, projectID, directory: worktree })
+    yield* database.db.update(ProjectDirectoryTable).set({ registration_id: "replacement" })
+      .where(eq(ProjectDirectoryTable.registration_id, candidate!.id)).run()
+    expect(yield* placement.resolve(ref)).toEqual({ state: "unavailable" })
+  }).pipe(Effect.provide(Database.layerFromPath(path.join(directory.path, "protected.sqlite")))))
+})

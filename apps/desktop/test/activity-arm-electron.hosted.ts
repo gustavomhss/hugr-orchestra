@@ -50,7 +50,8 @@ async function parent() {
   const worktree = join(root, "worktrees", "worktree")
   const source = join(worktree, ".turbo")
   const emptySource = join(worktree, "node_modules")
-  const cli = join(desktop, "../cli/src/index.ts")
+  const installedCli = join(dirname(compiledCli!), "orchestra")
+  assert.ok(await Bun.file(installedCli).exists(), "installed Orchestra CLI must be built alongside custody")
   const omni = join(root, "omni")
   const custodyCli = join(omni, "orchestra-activity-custody")
   const nativeAddon = join(omni, "libhugr_omni_node.so")
@@ -383,7 +384,7 @@ os.execv(sys.argv[4], sys.argv[4:])
         PATH: process.env.PATH, DBUS_SESSION_BUS_ADDRESS: process.env.DBUS_SESSION_BUS_ADDRESS,
         HUGR_OMNI_ADDON: addon, HUGR_OMNI_SUPERVISOR: supervisor,
         HOME: session, ACTIVITY_ARM_UID: String(uid), ACTIVITY_ARM_SESSION: session, ACTIVITY_ARM_ROOT: root,
-        ACTIVITY_ARM_PRELOAD: preload.outputs[0].path, ACTIVITY_ARM_BUN: process.execPath, ACTIVITY_ARM_CLI: cli,
+        ACTIVITY_ARM_PRELOAD: preload.outputs[0].path, ACTIVITY_ARM_INSTALLED_CLI: installedCli,
         ACTIVITY_ARM_OUTER_X11: outer,
         XDG_SESSION_TYPE: "wayland", WAYLAND_DISPLAY: wayland, GDK_BACKEND: "wayland", XDG_RUNTIME_DIR: session,
         ORCHESTRA_ACTIVITY_CUSTODY_SOCKET: socketPath, ORCHESTRA_ACTIVITY_CUSTODY_FD: "42",
@@ -413,8 +414,8 @@ os.execv(sys.argv[4], sys.argv[4:])
       emptyApply: ActivityApply.Receipt
       empty: ActivityEmpty.Receipt
     }
-    const { Database: SQLite } = await import("bun:sqlite")
-    const sidecarDB = new SQLite(join(session, "sidecar.sqlite"), { readonly: true })
+    const sidecarSQLite = await import("bun:sqlite")
+    const sidecarDB = new sidecarSQLite.Database(join(session, "sidecar.sqlite"), { readonly: true })
     const placement = sidecarDB.query(`SELECT a.id, a.revision, a.hash, a.bytes, a.owner, p.registration_id, p.project_id, p.directory
       FROM capability_artifact a JOIN artifact_worktree_placement p ON a.id = p.artifact_id AND a.revision = p.revision`).get() as
       { id: string; revision: number; hash: string; bytes: number; owner: string; registration_id: string; project_id: string; directory: string }
@@ -582,7 +583,7 @@ async function child() {
     model: "test/test-model", default_agent: "campaign", agent: { campaign: { mode: "primary", permission: { "*": "allow" } } },
     permission: { "*": "allow" }, plugin: [], formatter: false, share: "disabled" }))
   const owned = await startOwnedServe({
-    command: [process.env.ACTIVITY_ARM_BUN!, process.env.ACTIVITY_ARM_CLI!], cwd: session,
+    command: [process.env.ACTIVITY_ARM_INSTALLED_CLI!], cwd: session,
     env: { PATH: process.env.PATH ?? "", HOME: session, ORCHESTRA_TEST_HOME: session, ORCHESTRA_DB: join(session, "sidecar.sqlite"),
       ORCHESTRA_CONFIG_DIR: join(session, "config"), ORCHESTRA_DISABLE_MODELS_FETCH: "1", ORCHESTRA_EXPERIMENTAL_DISABLE_FILEWATCHER: "true",
       ORCHESTRA_INHERIT_CREDENTIALS: "0", ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "strict",
