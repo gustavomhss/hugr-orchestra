@@ -219,6 +219,46 @@ export default {
         );
       `)
       yield* tx.run(`
+        CREATE TABLE \`session_execution_attempt\` (
+          \`id\` text PRIMARY KEY,
+          \`session_id\` text NOT NULL,
+          \`phase\` text NOT NULL,
+          \`step\` integer NOT NULL,
+          \`terminal\` integer DEFAULT false NOT NULL,
+          \`started_at\` integer NOT NULL,
+          \`dispatched_at\` integer,
+          \`finished_at\` integer,
+          \`reason\` text,
+          \`resolution\` text,
+          \`note\` text,
+          CONSTRAINT \`fk_session_execution_attempt_session_id_session_id_fk\` FOREIGN KEY (\`session_id\`) REFERENCES \`session\`(\`id\`) ON DELETE CASCADE
+        );
+      `)
+      yield* tx.run(`
+        CREATE TABLE \`session_execution_state\` (
+          \`session_id\` text PRIMARY KEY,
+          \`attempt_id\` text,
+          \`review_attempt_id\` text,
+          \`next_step\` integer,
+          \`next_terminal\` integer DEFAULT false NOT NULL,
+          CONSTRAINT \`fk_session_execution_state_session_id_session_id_fk\` FOREIGN KEY (\`session_id\`) REFERENCES \`session\`(\`id\`) ON DELETE CASCADE
+        );
+      `)
+      yield* tx.run(`
+        CREATE TABLE \`session_execution_tool\` (
+          \`attempt_id\` text NOT NULL,
+          \`call_id\` text NOT NULL,
+          \`name\` text NOT NULL,
+          \`executor\` text NOT NULL,
+          \`assistant_message_id\` text,
+          \`outcome\` text DEFAULT 'unknown' NOT NULL,
+          \`source\` text,
+          \`evidence\` text,
+          CONSTRAINT \`session_execution_tool_pk\` PRIMARY KEY(\`attempt_id\`, \`call_id\`),
+          CONSTRAINT \`fk_session_execution_tool_attempt_id_session_execution_attempt_id_fk\` FOREIGN KEY (\`attempt_id\`) REFERENCES \`session_execution_attempt\`(\`id\`) ON DELETE CASCADE
+        );
+      `)
+      yield* tx.run(`
         CREATE TABLE \`account_state\` (
           \`id\` integer PRIMARY KEY,
           \`active_account_id\` text,
@@ -379,6 +419,7 @@ export default {
           \`tree_sha\` text NOT NULL,
           \`commit_sha\` text,
           \`outcome\` text NOT NULL,
+          \`receipt\` text,
           \`url\` text,
           \`failing\` text NOT NULL,
           \`started_at\` integer NOT NULL,
@@ -1034,6 +1075,7 @@ export default {
           \`delivery\` text NOT NULL,
           \`admitted_seq\` integer NOT NULL,
           \`promoted_seq\` integer,
+          \`wake_requested\` integer DEFAULT false NOT NULL,
           \`time_created\` integer NOT NULL,
           CONSTRAINT \`fk_session_input_session_id_session_id_fk\` FOREIGN KEY (\`session_id\`) REFERENCES \`session\`(\`id\`) ON DELETE CASCADE
         );
@@ -1131,6 +1173,15 @@ export default {
       )
       yield* tx.run(`CREATE INDEX \`meeting_session_idx\` ON \`meeting\` (\`session_id\`);`)
       yield* tx.run(
+        `CREATE INDEX \`session_execution_attempt_session_idx\` ON \`session_execution_attempt\` (\`session_id\`);`,
+      )
+      yield* tx.run(
+        `CREATE INDEX \`session_execution_attempt_phase_idx\` ON \`session_execution_attempt\` (\`phase\`,\`session_id\`);`,
+      )
+      yield* tx.run(
+        `CREATE UNIQUE INDEX \`session_execution_open_attempt_idx\` ON \`session_execution_attempt\` (\`session_id\`) WHERE "session_execution_attempt"."phase" in ('preparing', 'dispatching', 'held');`,
+      )
+      yield* tx.run(
         `CREATE UNIQUE INDEX \`actions_operation_location_binding_client_idx\` ON \`actions_operation\` (\`location_key\`,\`binding_id\`,\`client_id\`);`,
       )
       yield* tx.run(
@@ -1184,6 +1235,9 @@ export default {
       )
       yield* tx.run(`CREATE INDEX \`part_message_id_id_idx\` ON \`part\` (\`message_id\`,\`id\`);`)
       yield* tx.run(`CREATE INDEX \`part_session_idx\` ON \`part\` (\`session_id\`);`)
+      yield* tx.run(
+        `CREATE INDEX \`session_input_wake_pending_idx\` ON \`session_input\` (\`wake_requested\`,\`promoted_seq\`,\`session_id\`);`,
+      )
       yield* tx.run(
         `CREATE INDEX \`session_input_session_pending_delivery_seq_idx\` ON \`session_input\` (\`session_id\`,\`promoted_seq\`,\`delivery\`,\`admitted_seq\`);`,
       )

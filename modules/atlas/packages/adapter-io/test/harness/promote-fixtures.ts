@@ -118,7 +118,7 @@ export function makePromoteFixture(): PromoteFixture {
       return cas.get(h as unknown as string)
     },
     commitProjection(decide) {
-      const decision = decide(persists.length > 0 ? persists[persists.length - 1]! : emptyStore())
+      const decision = decide(persists.length > 0 ? persists[persists.length - 1]! : emptyStore(), [])
       if (decision.next === undefined) return { settled: true, out: decision.out }
       for (const obj of decision.put ?? []) store.put(obj as CasObject)
       persists.push(decision.next)

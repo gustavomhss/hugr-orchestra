@@ -15,6 +15,7 @@ import { SessionExecution } from "@orchestra/core/session/execution"
 import { SessionExecutionLocal } from "@orchestra/core/session/execution/local"
 import { SessionInputTable } from "@orchestra/core/session/sql"
 import { SessionSubagentModels } from "@orchestra/core/session/subagent-models"
+import { SessionRecoveryControl } from "@orchestra/core/session/recovery-control"
 import { SessionProcess } from "@orchestra/core/session-process"
 import { TaskBackground } from "@orchestra/core/tool/task-background"
 import { expectSpawn } from "@orchestra/core/test/fixture/omni-expect"
@@ -40,7 +41,7 @@ import { SessionLocationMiddleware, sessionLocationLayer } from "../src/middlewa
 const services = AppNodeBuilder.build(
   LayerNode.group([
     Database.node, LocationServiceMap.node, AppProcess.node, FSUtil.node, SessionV2.node,
-    SessionExecution.node, SessionSubagentModels.node, SessionProcess.node, MoveSession.node, TaskBackground.node,
+    SessionExecution.node, SessionSubagentModels.node, SessionRecoveryControl.node, SessionProcess.node, MoveSession.node, TaskBackground.node,
   ]),
   [
     [Database.node, Database.layerFromPath(":memory:")],

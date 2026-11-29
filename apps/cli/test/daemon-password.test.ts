@@ -1,5 +1,5 @@
 import fs from "fs/promises"
-import { describe, expect, test } from "bun:test"
+import { beforeEach, describe, expect, test } from "bun:test"
 import { mkdtemp } from "fs/promises"
 import { tmpdir } from "os"
 import path from "path"
@@ -36,12 +36,54 @@ const watched = (renames: Array<{ from: string; mode: number }>, plant?: (file: 
 const password = (renames: Array<{ from: string; mode: number }>, value: string, plant?: (file: string) => Promise<void>) =>
   Effect.gen(function* () {
     const daemon = yield* Daemon.Service
-    return yield* daemon.password(value)
+    return yield* daemon.rotatePassword(value)
   }).pipe(Effect.provide(Daemon.layer.pipe(Layer.provide(watched(renames, plant)))), Effect.runPromise)
 
 const posix = test.skipIf(process.platform === "win32")
 
 describe("daemon password file", () => {
+  beforeEach(async () => {
+    await fs.rm(passwordFile, { force: true })
+  })
+
+  test("concurrent initializers publish one complete credential and read the winner", async () => {
+    const gate = Promise.withResolvers<void>()
+    const arrived: string[] = []
+    const initialize = () => Effect.gen(function* () {
+      const daemon = yield* Daemon.Service
+      return yield* daemon.password()
+    }).pipe(Effect.provide(Daemon.layer.pipe(Layer.provide(watched([], async (file) => {
+      arrived.push(file)
+      if (arrived.length === 20) gate.resolve()
+      await gate.promise
+    })))), Effect.runPromise)
+    const values = await Promise.all(Array.from({ length: 20 }, initialize))
+    expect(arrived).toHaveLength(20)
+    expect(new Set(values).size).toBe(1)
+    expect(values[0]).toHaveLength(43)
+    expect(await Bun.file(passwordFile).text()).toBe(values[0]!)
+    expect((await fs.readdir(Global.Path.state)).filter((name) => name.endsWith(".tmp"))).toEqual([])
+    if (process.platform !== "win32") expect((await fs.stat(passwordFile)).mode & 0o777).toBe(0o600)
+    expect(await initialize()).toBe(values[0]!)
+  })
+
+  test("a read failure other than absence cannot replace the credential", async () => {
+    await fs.mkdir(Global.Path.state, { recursive: true })
+    await fs.writeFile(passwordFile, "kept", { mode: 0o600 })
+    const failingRead = Layer.effect(FileSystem.FileSystem, Effect.gen(function* () {
+      const real = yield* FileSystem.FileSystem
+      return FileSystem.FileSystem.of({
+        ...real,
+        readFileString: (file, ...options) => real.readFileString(file === passwordFile ? Global.Path.state : file, ...options),
+      })
+    })).pipe(Layer.provide(NodeFileSystem.layer))
+    await expect(Effect.gen(function* () {
+      const daemon = yield* Daemon.Service
+      return yield* daemon.password()
+    }).pipe(Effect.provide(Daemon.layer.pipe(Layer.provide(failingRead))), Effect.runPromise)).rejects.toThrow()
+    expect(await Bun.file(passwordFile).text()).toBe("kept")
+  })
+
   test("is written through a random temp name and replaced whole", async () => {
     const renames: Array<{ from: string; mode: number }> = []
     await password(renames, "first")

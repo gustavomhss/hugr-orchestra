@@ -44,7 +44,7 @@
 // real `git merge`. A `.gitattributes` pattern binds only below the directory that holds it: a consumer
 // storing its Memory anywhere else must carry the same two lines there (Orchestra's root file does).
 
-import { appendFileSync, mkdirSync, readdirSync, readFileSync } from "node:fs"
+import { appendFileSync, closeSync, fsyncSync, mkdirSync, openSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 import { combine, createLog, isContentKeyed } from "@atlas/kernel"
 import type { Event, EventLog } from "@atlas/kernel"
@@ -93,7 +93,7 @@ export interface DurableLog {
   /** Fold the tracked file into an event log. Total — a missing file is an empty log, not an error. */
   read(): LogRead
   /** Append one content-keyed event. Idempotent by content id: the same event twice folds to one. */
-  append(event: Event): void
+  append(event: Event, durable?: boolean): void
 }
 
 /**
@@ -151,7 +151,7 @@ export function createDurableLog(path: string, keyed: LineKeyed = isContentKeyed
     return { log: snapshot, rejected }
   }
 
-  function append(event: Event): void {
+  function append(event: Event, durable = false): void {
     if (!keyed(event)) {
       // A line that is not content-keyed would be rejected by this module's own reader, so writing one
       // would mean writing data that can never be read back — a silent black hole with an exit code of 0.
@@ -160,6 +160,18 @@ export function createDurableLog(path: string, keyed: LineKeyed = isContentKeyed
       throw new Error("durable-log: refusing to append a line its own reader would reject (KERNEL-12c)")
     }
     mkdirSync(dirname(path), { recursive: true })
+    if (durable) {
+      const fd = openSync(path, "a", 0o600)
+      try {
+        // A leading separator isolates a prefix left by an interrupted prior append. The pending
+        // export keeps the same event id, so a completed duplicate still folds to one outcome.
+        writeFileSync(fd, `\n${JSON.stringify(event)}\n`)
+        fsyncSync(fd)
+      } finally {
+        closeSync(fd)
+      }
+      return
+    }
     appendFileSync(path, `${JSON.stringify(event)}\n`, { flag: "a" })
   }
 

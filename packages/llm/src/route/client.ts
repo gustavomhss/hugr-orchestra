@@ -3,6 +3,7 @@ import * as Option from "effect/Option"
 import { Auth, type Auth as AuthDef } from "./auth"
 import { Endpoint, type EndpointPatch } from "./endpoint"
 import { RequestExecutor } from "./executor"
+import { RequestAdmission } from "./admission"
 import type { Framing } from "./framing"
 import { HttpTransport } from "./transport"
 import type { Transport, TransportRuntime } from "./transport"
@@ -442,6 +443,7 @@ export const layer: Layer.Layer<Service, never, RequestExecutor.Service> = Layer
     const stream = streamRequestWith({
       http: yield* RequestExecutor.Service,
       webSocket: Option.getOrUndefined(yield* Effect.serviceOption(WebSocketExecutor.Service)),
+      admission: Option.getOrUndefined(yield* Effect.serviceOption(RequestAdmission.Service)) ?? RequestAdmission.make(),
     })
     return Service.of({ prepare: prepareWith as Interface["prepare"], stream, generate: generateWith(stream) })
   }),

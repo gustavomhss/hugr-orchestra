@@ -16,7 +16,7 @@ export type FileDiffInfo = {
 
 /**
  * The assistant and user members of the session-message union, not the schema's own message shapes (their
- * content parts carry no id).
+ * legacy content parts may omit an id).
  */
 export type SessionMessageAssistant = Extract<WireSessionMessageInfo, { type: "assistant" }>
 export type SessionMessageUser = Extract<WireSessionMessageInfo, { type: "user" }>

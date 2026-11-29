@@ -17,13 +17,18 @@ import { appendFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "
 import { dirname, join } from "node:path"
 import type { Hash } from "@atlas/contracts"
 import type { MemoryRecord } from "@atlas/memory"
-import { appendKnowledge, readKnowledge } from "./knowledge-log.js"
-import { legacyLogPath, memberMemoryPath, projectLogPath } from "./layout.js"
+import type { StoreProjection } from "@atlas/knowledge"
+import { readKnowledge } from "./knowledge-log.js"
+import { knowledgeEvent } from "./knowledge-entry.js"
+import { sameReplayRow } from "./knowledge-replay-binding.js"
+import { publishKnowledgeEvent, recoverKnowledgeExports } from "./knowledge-publication.js"
+import { blobsDir, legacyLogPath, memberMemoryPath, projectLogPath } from "./layout.js"
 import { CAS_REL } from "./okf-store.js"
 import { loadPolicy } from "./policy.js"
 import { headSha } from "./run-git.js"
-import { createDiskStore, rehydrateProjection } from "./store.js"
+import { createDiskStore } from "./store.js"
 import { gitSidecarTrust } from "./store-provenance.js"
+import { readSidecarSet } from "./sidecar.js"
 
 /** How many lines each legacy log moved, how many memory lines stayed because they name no owner and kind, and how
  *  many projection rows were exported to the knowledge logs. */
@@ -47,19 +52,42 @@ export function migrateLayout(repoPath: string): LayoutMigration {
 }
 
 function exportKnowledge(repoPath: string): number {
-  const disk = createDiskStore(join(repoPath, CAS_REL), () => headSha(repoPath), gitSidecarTrust(repoPath))
+  const casPath = join(repoPath, CAS_REL)
+  const trusted = gitSidecarTrust(repoPath)
+  const disk = createDiskStore(casPath, () => headSha(repoPath), trusted)
+  const initial = readSidecarSet(dirname(casPath), "projection", trusted)
+  if (initial.untrusted || initial.unreadable) throw new Error("atlas: cannot export an unavailable local knowledge store")
+  if (initial.identity === "current") recoverKnowledgeExports(repoPath, disk)
+  if (initial.identity !== "current" && (initial.knowledgeExports?.length ?? 0) > 0)
+    throw new Error("atlas: restore the store's identity schema before recovering its pending knowledge exports")
   const logged = readKnowledge(repoPath).rows
+  const portable = createDiskStore(blobsDir(repoPath))
   const scopes = loadPolicy(repoPath).authz.scopes
   const at = new Date().toISOString()
-  const rows = [...rehydrateProjection(disk).current.values()].filter(
-    (row) => JSON.stringify(logged.get(row.nodeKey)?.row) !== JSON.stringify(row),
-  )
-  rows.forEach((row) => {
-    const actors = row.scope !== undefined && Object.prototype.hasOwnProperty.call(scopes, row.scope) ? scopes[row.scope] : undefined
-    const seat = actors?.length === 1 && actors[0] !== undefined ? actors[0] : "maestro"
-    appendKnowledge(repoPath, { seat, row, at, source: { migrated: true } }, disk.get(row.contentHash as Hash))
+  const eventsFor = (projection: StoreProjection) => [...projection.current.values()].flatMap((row) => {
+      const existing = logged.get(row.nodeKey)
+      const same = sameReplayRow(existing?.row, row)
+      if (same && portable.get(row.contentHash as Hash) !== undefined) return []
+      if (same && existing !== undefined) return [knowledgeEvent(existing)]
+      const actors = row.scope !== undefined && Object.prototype.hasOwnProperty.call(scopes, row.scope) ? scopes[row.scope] : undefined
+      const seat = actors?.length === 1 && actors[0] !== undefined ? actors[0] : "maestro"
+      return [knowledgeEvent({ seat, row, at, source: { migrated: true } })]
   })
-  return rows.length
+  // Layout migration historically exports old-schema rows as claims without rewriting their local
+  // projection. Keep that read-only compatibility; never stamp an old store current just to add an outbox.
+  if (initial.identity !== "current" && initial.projection !== undefined) {
+    const events = eventsFor(initial.projection)
+    events.forEach((event) => publishKnowledgeEvent(repoPath, event, disk.get(event.contentHash)))
+    return events.length
+  }
+  const scheduled = disk.commitProjection((projection, pending) => {
+    const events = eventsFor(projection)
+    return events.length === 0 ? { out: 0 } : { out: events.length, next: projection,
+      knowledgeExports: [...new Map([...pending, ...events].map((event) => [event.id, event])).values()] }
+  })
+  if (!scheduled.settled) throw new Error(`atlas: cannot schedule legacy knowledge exports (${scheduled.refusal})`)
+  recoverKnowledgeExports(repoPath, disk)
+  return scheduled.out
 }
 
 function migrateMemory(repoPath: string): { readonly moved: number; readonly kept: number } {

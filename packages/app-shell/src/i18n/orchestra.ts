@@ -1,3 +1,4 @@
+import { HISTORY_RECOVERY_COPY, HISTORY_RECOVERY_COPY_BR } from "./orchestra-chapters/history-recovery"
 import { HOME_COPY, HOME_COPY_BR } from "./orchestra-chapters/home"
 import { SHELL_COPY, SHELL_COPY_BR } from "./orchestra-chapters/shell"
 import { MCP_COPY, MCP_COPY_BR } from "./orchestra-chapters/mcp"
@@ -394,6 +395,7 @@ export const ORCHESTRA_COPY = {
   // English base for every locale; Portuguese is layered on top through ORCHESTRA_COPY_BR (Actions: ActionsCopy.dictBr).
   ...ActionsCopy.dict,
   ...SESSION_RECOVERY_COPY,
+  ...HISTORY_RECOVERY_COPY,
   ...DESKTOP_RECOVERY_COPY,
   ...FRONTEND_RECOVERY_COPY,
 }
@@ -743,6 +745,7 @@ export const ORCHESTRA_COPY_BR: Partial<Record<keyof typeof ORCHESTRA_COPY, stri
   ...BOARD_MONEY_COPY_BR,
   ...ActionsCopy.dictBr,
   ...SESSION_RECOVERY_COPY_BR,
+  ...HISTORY_RECOVERY_COPY_BR,
   ...DESKTOP_RECOVERY_COPY_BR,
   ...FRONTEND_RECOVERY_COPY_BR,
 }

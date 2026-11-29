@@ -27,6 +27,7 @@ import { SessionProcess } from "@orchestra/core/session-process"
 import { MoveSession } from "@orchestra/core/control-plane/move-session"
 import { TaskBackground } from "@orchestra/core/tool/task-background"
 import { SessionSubagentModels } from "@orchestra/core/session/subagent-models"
+import { SessionRecoveryControl } from "@orchestra/core/session/recovery-control"
 import { SessionExecution } from "@orchestra/core/session/execution"
 import { LocationServiceMap } from "@orchestra/core/location-service-map"
 import { SessionExecutionLocal } from "@orchestra/core/session/execution/local"
@@ -65,6 +66,7 @@ const applicationServices = LayerNode.group([
   SessionV2.node,
   SessionExecution.node,
   SessionSubagentModels.node,
+  SessionRecoveryControl.node,
   SessionProcess.node,
   MoveSession.node,
   TaskBackground.node,

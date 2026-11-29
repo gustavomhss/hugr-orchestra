@@ -1,6 +1,7 @@
 import { YAML } from "bun"
 import { describe, expect, test } from "bun:test"
 import path from "node:path"
+import { mkdir, rm, writeFile } from "node:fs/promises"
 import { Effect, Option, Schema } from "effect"
 import { ChildProcess } from "effect/unstable/process"
 import { LayerNode } from "../src/effect/layer-node"
@@ -60,14 +61,14 @@ describe("setup-bun cache architecture repair", () => {
       expect(architectureCollisions(rows)).toEqual([])
       rows.forEach((row) => {
         expect(row.outputs).toEqual({
-          bun: `${row.os}-${row.arch}-bun-v3-${hash}`,
-          modules: `${row.os}-${row.arch}-modules-v4-${hash}`,
+          bun: `${row.os}-${row.arch}-bun-v4-${hash}`,
+          modules: `${row.os}-${row.arch}-modules-v5-${hash}`,
         })
         const prefixes = expand(text(bunRestore.with?.["restore-keys"], "BUN_RESTORE_PREFIX_MISSING"), row)
           .trim()
           .split(/\r?\n/)
           .map((line) => line.trim())
-        expect(prefixes).toEqual([`${row.os}-${row.arch}-bun-v3-`])
+        expect(prefixes).toEqual([`${row.os}-${row.arch}-bun-v4-`])
         prefixes.forEach((prefix) => {
           expect(row.outputs.bun.startsWith(prefix)).toBe(true)
           rows
@@ -95,6 +96,40 @@ echo "modules=\${{ runner.os }}-modules-v1-\${{ hashFiles('bun.lock', 'patches/*
         "CACHE_ARCH_COLLISION bun: Windows/X64 and Windows/ARM64",
         "CACHE_ARCH_COLLISION modules: Windows/X64 and Windows/ARM64",
       ])
+    }),
+  )
+
+  it.live("the real warm and cold action commands reject an incoherent workspace lock without rewriting it", () =>
+    Effect.gen(function* () {
+      expectSpawn(import.meta.path)
+      const app = yield* AppProcess.Service
+      const directory = yield* Effect.acquireRelease(Effect.promise(tmpdir), (directory) => Effect.promise(() => directory[Symbol.asyncDispose]()))
+      const manifest = { name: "frozen-fixture", private: true, workspaces: ["packages/*"], dependencies: { "@fixture/a": "workspace:*" } }
+      yield* Effect.promise(async () => {
+        await writeFile(path.join(directory.path, "package.json"), JSON.stringify(manifest))
+        for (const name of ["a", "b"]) {
+          await mkdir(path.join(directory.path, "packages", name), { recursive: true })
+          await writeFile(path.join(directory.path, "packages", name, "package.json"), JSON.stringify({ name: `@fixture/${name}`, version: "1.0.0" }))
+        }
+      })
+      yield* app.run(ChildProcess.make(process.execPath, ["install", "--ignore-scripts"], { cwd: directory.path })).pipe(Effect.flatMap(AppProcess.requireSuccess))
+      const lock = yield* Effect.promise(() => Bun.file(path.join(directory.path, "bun.lock")).text())
+      const steps = yield* Effect.promise(loadSteps)
+      const warm = text(requireStep(steps, "name", "Validate the lockfile on an installed-tree hit").run, "WARM_VALIDATION_MISSING")
+      const cold = text(requireStep(steps, "name", "Install dependencies").run, "COLD_INSTALL_MISSING").replaceAll("${{ inputs.install-flags }}", "")
+      const run = (script: string) => app.run(ChildProcess.make(bash(), ["--noprofile", "--norc", "-e", "-o", "pipefail", "-c", script], {
+        cwd: directory.path, env: { ...process.env, RUNNER_OS: "Linux", ALLOW_LOCKFILE_UPDATE: "false" },
+      }))
+      expect((yield* run(warm)).exitCode).toBe(0)
+      yield* Effect.promise(() => writeFile(path.join(directory.path, "package.json"), JSON.stringify({ ...manifest, dependencies: { ...manifest.dependencies, "@fixture/b": "workspace:*" } })))
+      const hit = yield* run(warm)
+      expect(hit.exitCode).not.toBe(0)
+      expect(`${hit.stdout}${hit.stderr}`).toMatch(/frozen|lockfile/i)
+      yield* Effect.promise(() => rm(path.join(directory.path, "node_modules"), { recursive: true, force: true }))
+      const miss = yield* run(cold)
+      expect(miss.exitCode).not.toBe(0)
+      expect(`${miss.stdout}${miss.stderr}`).toMatch(/frozen|lockfile/i)
+      expect(yield* Effect.promise(() => Bun.file(path.join(directory.path, "bun.lock")).text())).toBe(lock)
     }),
   )
 
@@ -150,6 +185,7 @@ function expand(source: string, runner: { os: string; arch: string }) {
         return runner.os
       case "runner.arch":
         return runner.arch
+      case "steps.inputs.outputs.hash":
       case "hashFiles('bun.lock')":
       case "hashFiles('bun.lock', 'patches/**', 'package.json')":
         return hash
@@ -170,13 +206,9 @@ function runEmitter(script: string, runner: { os: string; arch: string }) {
     )
     const output = path.join(directory.path, "github-output")
     // Git Bash on hosted Windows, not the WSL launcher. Forward slashes make GITHUB_OUTPUT usable by Git Bash.
-    const bash =
-      process.platform === "win32"
-        ? path.join(process.env.ProgramFiles ?? "C:\\Program Files", "Git", "bin", "bash.exe")
-        : text(Bun.which("bash") ?? undefined, "CACHE_BASH_MISSING")
     const result = yield* app
       .run(
-        ChildProcess.make(bash, ["--noprofile", "--norc", "-e", "-o", "pipefail", "-c", expand(script, runner)], {
+        ChildProcess.make(bash(), ["--noprofile", "--norc", "-e", "-o", "pipefail", "-c", expand(script, runner)], {
           cwd: directory.path,
           env: {
             ...process.env,
@@ -195,6 +227,12 @@ function runEmitter(script: string, runner: { os: string; arch: string }) {
     })
     return { ...runner, outputs }
   })
+}
+
+function bash() {
+  return process.platform === "win32"
+    ? path.join(process.env.ProgramFiles ?? "C:\\Program Files", "Git", "bin", "bash.exe")
+    : text(Bun.which("bash") ?? undefined, "CACHE_BASH_MISSING")
 }
 
 function parseOutputs(source: string) {

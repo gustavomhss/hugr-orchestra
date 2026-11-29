@@ -9,12 +9,14 @@ import type { SystemContext } from "../../system-context/index"
 import type { ToolOutputStore } from "../../tool-output-store"
 import type { SessionSubagentModels } from "../subagent-models"
 import type { ModelExecution } from "../../model-execution"
+import type { SessionRecovery } from "../recovery"
 
 /** A staged undo must be committed by replacement admission or cleared before an explicit continuation. */
 export class BusyError extends Schema.TaggedErrorClass<BusyError>()("Session.BusyError", { sessionID: SessionSchema.ID }) {}
 
 export type RunError =
   | BusyError
+  | SessionRecovery.RequiredError
   | LLMError
   | SessionRunnerModel.Error
   | ModelExecution.ExecutionUnavailableError

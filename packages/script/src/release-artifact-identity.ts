@@ -52,6 +52,8 @@ export async function verifyReleaseArtifacts(root: string, receipt: unknown, exp
   const validation = object(actual.validation)
   if (actual.schemaVersion !== 1 || validation.result !== "pass" || !Array.isArray(actual.files))
     throw new Error("Invalid validation receipt")
+  if (typeof actual.modelsSnapshotSha256 !== "string" || !/^[a-f0-9]{64}$/.test(actual.modelsSnapshotSha256))
+    throw new Error("Missing models snapshot identity")
   if (validation.appVersion !== wanted.version || validation.cliVersion !== wanted.version)
     throw new Error("Runtime version mismatch")
   const version = wanted.version

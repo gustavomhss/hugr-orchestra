@@ -259,8 +259,8 @@ function shellPart(sessionID: string, message: SessionMessageShell): ToolPart {
   }
 }
 
-export function sessionMessagePartID(messageID: string, type: "text" | "reasoning", ordinal: number) {
-  return `${messageID}:${type}:${ordinal}`
+export function sessionMessagePartID(messageID: string, type: "text" | "reasoning", ordinal: number, canonical?: string) {
+  return canonical ?? `${messageID}:${type}:${ordinal}`
 }
 
 function userMessage(
@@ -350,12 +350,12 @@ function assistantParts(sessionID: string, message: SessionMessageAssistant): Pa
   const ordinals = { text: 0, reasoning: 0 }
   return message.content.flatMap((content): Part[] => {
     if (content.type === "text") {
-      const part = textPart(sessionID, message.id, ordinals.text++, content.text)
+      const part = textPart(sessionID, message.id, ordinals.text++, content.text, undefined, content.id)
       return content.text.trim() ? [part] : []
     }
     if (content.type === "reasoning") {
       const part: Part = {
-        id: sessionMessagePartID(message.id, "reasoning", ordinals.reasoning++),
+        id: sessionMessagePartID(message.id, "reasoning", ordinals.reasoning++, content.id),
         sessionID,
         messageID: message.id,
         type: "reasoning",
@@ -372,9 +372,9 @@ function assistantParts(sessionID: string, message: SessionMessageAssistant): Pa
   })
 }
 
-function textPart(sessionID: string, messageID: string, ordinal: number, text: string, synthetic?: boolean): Part {
+function textPart(sessionID: string, messageID: string, ordinal: number, text: string, synthetic?: boolean, canonical?: string): Part {
   return {
-    id: sessionMessagePartID(messageID, "text", ordinal),
+    id: sessionMessagePartID(messageID, "text", ordinal, canonical),
     sessionID,
     messageID,
     type: "text",

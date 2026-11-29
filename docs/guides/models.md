@@ -2,6 +2,14 @@
 
 Which model providers Orchestra can use and how they are routed, plus Claude mode, which runs Orchestra on Claude Code with your Claude subscription. Read this when choosing or connecting a model.
 
+## Concurrent requests
+
+Orchestra admits up to eight native provider requests at once for the same endpoint and credential. Additional requests
+wait in order, with a bounded queue; cancelling a Session releases its waiting or active request slot. Other credentials
+can continue independently. Claude Code has a separate eight-turn allowance for its signed-in engine account.
+If a provider asks Orchestra to wait before retrying, Orchestra respects that full delay. A full waiting queue is reported
+as an admission error, without sending another request to the provider.
+
 ## Providers
 
 - About 30 built-in provider plugins. Model catalog from models.dev, with an offline snapshot built in. Reasoning level per model.

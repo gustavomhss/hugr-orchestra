@@ -5,9 +5,10 @@ import { layer as sqliteLayer } from "#sqlite"
 import { Context, Effect, Layer, Option } from "effect"
 import { SqlClient } from "effect/unstable/sql/SqlClient"
 import { createHash, randomUUID } from "crypto"
+import { realpath } from "node:fs/promises"
 import { Global } from "../global"
 import { Flag } from "../flag/flag"
-import { isAbsolute, join, resolve } from "path"
+import { isAbsolute, join } from "path"
 import { DatabaseMigration } from "./migration"
 import { makeGlobalNode } from "../effect/app-node"
 
@@ -18,6 +19,8 @@ export interface Interface {
   db: DatabaseShape
   /** Stable store namespace; in-memory databases intentionally receive independent identities. */
   storageID?: string
+  /** Canonical opened file, or the exact memory URI. Execution ownership must not infer liveness from storageID. */
+  filename?: string
   /** Captures this database's actual SQL client's ambient transaction key. */
   inTransaction?: Effect.Effect<boolean>
 }
@@ -41,9 +44,12 @@ const layer = Layer.effect(
     yield* DatabaseMigration.apply(db)
 
     const filename = yield* Filename
-    return { db, inTransaction: Effect.serviceOption(client.transactionService).pipe(Effect.map(Option.isSome)),
+    const files = yield* client.unsafe<{ name: string; file: string }>("PRAGMA database_list")
+    const opened = files.find((entry) => entry.name === "main")?.file
+    const canonical = opened ? yield* Effect.promise(() => realpath(opened)) : filename
+    return { db, filename: canonical, inTransaction: Effect.serviceOption(client.transactionService).pipe(Effect.map(Option.isSome)),
       storageID: filename === ":memory:" ? randomUUID()
-      : createHash("sha256").update(resolve(filename)).digest("hex") }
+      : createHash("sha256").update(canonical).digest("hex") }
   }).pipe(Effect.orDie),
 )
 

@@ -47,7 +47,7 @@ import { publishCas } from "./cas-publication.js"
 import { readSidecarSet } from "./sidecar.js"
 import type { SidecarTrust } from "./store-provenance.js"
 import { commitSidecar, persistSidecar } from "./sidecar-commit.js"
-import type { CommitDecision, CommitResult, SidecarBase, SidecarCtx } from "./sidecar.js"
+import type { CommitDecision, CommitResult, ProjectionDecision, SidecarBase, SidecarCtx } from "./sidecar.js"
 
 /** A filesystem path to the on-disk CAS root (D4: value files at `<casPath>/<h[0:2]>/<h>`). */
 export type CasPath = string
@@ -126,7 +126,7 @@ export interface DiskStore extends StoreApi {
    *
    * `settled:false` is a VISIBLE refusal (contended, or an unreadable sidecar), never a silent no-op.
    */
-  commitProjection<T>(decide: (projection: StoreProjection) => CommitDecision<T>): CommitResult<T>
+  commitProjection<T>(decide: ProjectionDecision<T>): CommitResult<T>
   /** The SAME primitive over the candidate sidecar (ADR-0008) — one implementation, different file, so the
    *  two cannot drift in atomicity any more than they can in totality. THE ONLY staging door: `mine` adopted
    *  it (`cli/src/mine.ts`), and the weaker `persistStaging`/`loadStaging` pair it replaced has been deleted
@@ -287,7 +287,7 @@ export function createDiskStore(
       }
     },
 
-    commitProjection<T>(decide: (projection: StoreProjection) => CommitDecision<T>): CommitResult<T> {
+    commitProjection<T>(decide: ProjectionDecision<T>): CommitResult<T> {
       // The CAS door handed to the commit is THIS store's own `put`, so the bytes a decision depends on are
       // durable before the generation that references them is linked into existence.
       return commitSidecar(

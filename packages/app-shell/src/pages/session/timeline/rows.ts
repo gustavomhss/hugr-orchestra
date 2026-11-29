@@ -124,8 +124,7 @@ export namespace Timeline {
     return turns
   }
 
-  // The part store keeps each message's parts sorted by id for binary search, and V2 text and reasoning
-  // ids are synthesized (`<message>:text:<n>`), so id order is not content order. Rows follow the
+  // Identity order is not content order. Canonical IDs (or legacy ordinal IDs) follow the
   // assistant message's own content order; only assistant messages have one.
   export function contentOrder(message: SessionMessageInfo) {
     if (message.type !== "assistant") return
@@ -135,7 +134,7 @@ export namespace Timeline {
         (content, index) =>
           [
             content.type === "text" || content.type === "reasoning"
-              ? sessionMessagePartID(message.id, content.type, ordinals[content.type]++)
+              ? sessionMessagePartID(message.id, content.type, ordinals[content.type]++, content.id)
               : content.id,
             index,
           ] as const,

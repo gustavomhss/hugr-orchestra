@@ -540,7 +540,7 @@ const layer = Layer.effect(
               prompt,
               ...(notes.length === 0 ? {} : { promptContext: { reminders: [...notes] } }),
               delivery,
-            }, options?.beforeCommit).pipe(
+            }, options?.beforeCommit, input.resume !== false).pipe(
               Effect.catchCause((cause) => {
                 const reason = cause.reasons.length === 1 ? cause.reasons[0] : undefined
                 return reason?._tag === "Die" && reason.defect instanceof SessionInput.LifecycleConflict

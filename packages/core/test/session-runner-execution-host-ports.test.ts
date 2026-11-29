@@ -141,6 +141,13 @@ const answer = (text = "ok") => [
   LLMEvent.stepFinish({ index: 0, reason: "stop" }),
 ]
 
+// The scripted host reports the same terminal call evidence an SDK stream must provide after authorization.
+const receipts = (calls: ReadonlyArray<{ id: string; name: string; failed?: boolean }>) => calls.flatMap((call) => [
+  LLMEvent.toolCall({ id: call.id, name: call.name, input: {}, providerExecuted: true }),
+  LLMEvent.toolResult({ id: call.id, name: call.name, result: call.failed
+    ? { type: "error", value: "Tool failed" } : { type: "text", value: "ok" }, providerExecuted: true }),
+])
+
 const hosted = Effect.gen(function* () {
   yield* Harness.setupAt(root)
   profile.current = undefined
@@ -221,7 +228,7 @@ describe("SessionRunner execution host ports", () => {
           seen.confined = yield* bash.pipe(Effect.exit)
           profile.current = undefined
           seen.open = yield* bash.pipe(Effect.exit)
-          return answer()
+          return [...receipts([{ id: "w1", name: "write" }, { id: "p", name: "TodoWrite" }, { id: "sh", name: "bash" }]), ...answer()]
         })
       yield* send(sessions, "go")
 
@@ -269,7 +276,7 @@ describe("SessionRunner execution host ports", () => {
           const guarded = yield* write("w3").pipe(Effect.exit)
           seen.guarded = guarded
           seen.blocked = Exit.isSuccess(guarded) ? yield* (guarded.value.after?.({ succeeded: true, response: { written: true } }) ?? Effect.void).pipe(Effect.exit) : undefined
-          return answer()
+          return [...receipts([{ id: "w1", name: "write" }, { id: "w2", name: "write", failed: true }, { id: "w3", name: "write" }]), ...answer()]
         }).pipe(Effect.orDie)
       yield* send(sessions, "go")
 
@@ -309,7 +316,7 @@ describe("SessionRunner execution host ports", () => {
             if (!authorization.after) throw new Error("Missing hosted result callback")
             settled.push(await Effect.runPromiseExit(authorization.after({ succeeded: true, response: { text } }), { signal }))
           }
-          return answer()
+          return [...receipts([{ id: "verify-alpha", name: "read" }, { id: "verify-beta", name: "read" }]), ...answer()]
         })
       yield* send(sessions, "Verify results")
 

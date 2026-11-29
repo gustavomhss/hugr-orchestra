@@ -173,6 +173,21 @@ describe("coalesceServerEvents", () => {
 
     expect(result.map((event) => event.payload.id)).toEqual(["1", "2", "evt_end", "3"])
   })
+
+  test("coalesces by canonical part ID and keeps legacy ordinal deltas separate", () => {
+    const canonical = (id: string, partID: string, delta: string) => queued(adaptServerEvent({
+      id, created: 1, type: "session.text.delta", location: { directory: "/repo" },
+      data: { sessionID: "ses", assistantMessageID: "msg", partID, delta },
+    } as ClientEvent))
+    const result = coalesceServerEvents([
+      canonical("1", "A", "a"), canonical("2", "A", "b"), canonical("3", "B", "c"),
+      queued(textDelta("4", "legacy")), canonical("5", "B", "d"),
+    ])
+    expect(result.map((item) => item.payload.current)).toMatchObject([
+      { data: { partID: "A", delta: "ab" } }, { data: { partID: "B", delta: "c" } },
+      { data: { ordinal: 0, delta: "legacy" } }, { data: { partID: "B", delta: "d" } },
+    ])
+  })
 })
 
 describe("createServerEventReader", () => {

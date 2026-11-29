@@ -30,6 +30,20 @@ A fully consumed stream must end with a normalized `finish` or `provider-error` 
 
 WebSocket receive buffering is bounded to 128 messages. When a stalled consumer lets the queue overflow, the stream reports a transport failure and closes the socket with code 1011; frames are never silently dropped.
 
+HTTP and WebSocket streams share `RequestAdmission` within an LLM client: eight active requests per provider, endpoint
+origin and credential, with queues of up to 128 per identity and 1,024 total. The native runner supplies a host-owned
+`RequestAdmission.Caller` for each Session: queued callers take turns, each caller retains FIFO order, and one caller
+can queue at most sixteen requests by default. This identity does not split the credential quota and is never sent
+to the provider. Requests without a caller retain ordinary FIFO order. Slots last through response consumption
+and release on failure or cancellation. Queue overflow is an explicit admission error, before transport execution.
+Authentication fingerprints stay private; diagnostics contain only aggregate counts. AWS request signatures and Session
+affinity headers do not create separate quotas. Embedders can supply `RequestAdmission.Service` with `make(limits)` to share
+one queue across client layers or choose measured deployment limits. Custom transports should use the runtime admission
+service around their full stream, as the built-in transports do.
+
+Retryable HTTP status failures respect the provider's complete `Retry-After` delay. Exponential backoff limits apply only
+when the provider supplies no delay; consumed streams and uncertain side effects are never retried by this layer.
+
 ## Entry points
 
 - `@orchestra/llm`: `LLM.request`, `LLMClient` (`generate`, `stream`, `prepare`), `Tool`, `ToolRuntime`, the canonical schema classes (`Message`, `Model`, `LLMEvent`, ...).

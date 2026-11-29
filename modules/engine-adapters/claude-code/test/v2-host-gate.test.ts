@@ -79,6 +79,30 @@ const connectMcp = async (options: Options) => {
 }
 const plainTool = (name: string) => new ToolDefinition({ name, description: name, inputSchema: { type: "object", properties: {} } })
 
+test("a terminal turn denies every tool at both SDK gates without authorizing or asking", async () => {
+  const seen: string[] = []
+  during = async (options) => {
+    expect(options.tools).toEqual([])
+    expect(options.mcpServers).toBeUndefined()
+    for (const tool of ["Bash", "Read", "Write", "ToolSearch", "AskUserQuestion", "TodoWrite", "mcp__orchestra__task", "future-tool"]) {
+      expect(await pre(options, tool, {}, `terminal-${tool}`)).toMatchObject({
+        hookSpecificOutput: { permissionDecision: "deny", permissionDecisionReason: expect.stringContaining("maximum agent steps") },
+      })
+      expect(await permissionCall(options, tool, {}, `terminal-${tool}`)).toMatchObject({ behavior: "deny" })
+    }
+  }
+  const events = await collect(turnOf({
+    terminal: true,
+    tools: [plainTool("task")],
+    authorize: () => Effect.sync(() => { seen.push("authorize"); return {} }),
+    question: () => Effect.sync(() => { seen.push("question"); return [] }),
+    execute: () => Effect.sync(() => { seen.push("execute"); return { result: { type: "text" as const, value: "unexpected" } } }),
+  }))
+  expect(seen).toEqual([])
+  expect(events.filter(LLMEvent.is.stepFinish)).toMatchObject([{ reason: "stop" }])
+  expect(events.filter(LLMEvent.is.providerError)).toEqual([])
+})
+
 test("a call that never reaches MCP does not hand its tool_use id to the next call of the tool", async () => {
   const executed: string[] = []
   const run = () =>

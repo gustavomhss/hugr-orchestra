@@ -29,7 +29,7 @@ import { AT, HOLDS, freshWorkspace, policyOf, reasonOf } from "./door-regression
 import type { Workspace } from "./door-regression-support.js"
 import type { DiskStore } from "../src/store.js"
 import type { StoreProjection } from "@atlas/knowledge"
-import type { CommitDecision, CommitResult } from "../src/sidecar.js"
+import type { CommitResult, ProjectionDecision } from "../src/sidecar.js"
 
 // Two units in DIFFERENT files — the sound `depends-on` edge is file→file (D-e), so the endpoints differ.
 const A = "src/payments/charge.ts::charge"
@@ -212,10 +212,10 @@ describe("#99 R4 — torn-write: seal (row) + witness (CAS) are published atomic
     let attempts = 0
     const store: DiskStore = {
       ...real,
-      commitProjection<T>(decide: (p: StoreProjection) => CommitDecision<T>): CommitResult<T> {
-        return real.commitProjection<T>((p) => {
+      commitProjection<T>(decide: ProjectionDecision<T>): CommitResult<T> {
+        return real.commitProjection<T>((p, pending) => {
           attempts += 1
-          const decision = decide(p)
+          const decision = decide(p, pending)
           // A rival publishes generation 2 on the first attempt only (the door targets generation 1).
           if (attempts === 1 && (decision as { next?: unknown }).next !== undefined) {
             real.persistProjection((decision as { next: StoreProjection }).next)

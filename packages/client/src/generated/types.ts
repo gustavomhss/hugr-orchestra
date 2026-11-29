@@ -546,6 +546,150 @@ export type SessionsGetOutput = {
   }
 }["data"]
 
+export type SessionsRecoveryInput = { readonly sessionID: { readonly sessionID: string }["sessionID"] }
+
+export type SessionsRecoveryOutput = {
+  readonly data: {
+    readonly sessionID: string
+    readonly state: "idle" | "pending" | "running" | "held"
+    readonly wakePending: boolean
+    readonly continuation?: { readonly step: number; readonly terminal: boolean }
+    readonly attempt?: {
+      readonly id: string
+      readonly phase: "preparing" | "dispatching" | "settled" | "held" | "resolved"
+      readonly step: number
+      readonly terminal: boolean
+      readonly startedAt: number
+      readonly dispatchedAt?: number
+      readonly finishedAt?: number
+      readonly reason?: string
+      readonly resolution?: "stop" | "summarize"
+      readonly note?: string
+      readonly tools: ReadonlyArray<{
+        readonly callID: string
+        readonly name: string
+        readonly executor: "orchestra" | "host" | "provider"
+        readonly outcome: "succeeded" | "failed" | "unknown"
+        readonly source?: "runtime" | "operator"
+        readonly evidence?: string
+      }>
+    }
+    readonly review?: {
+      readonly id: string
+      readonly phase: "preparing" | "dispatching" | "settled" | "held" | "resolved"
+      readonly step: number
+      readonly terminal: boolean
+      readonly startedAt: number
+      readonly dispatchedAt?: number
+      readonly finishedAt?: number
+      readonly reason?: string
+      readonly resolution?: "stop" | "summarize"
+      readonly note?: string
+      readonly tools: ReadonlyArray<{
+        readonly callID: string
+        readonly name: string
+        readonly executor: "orchestra" | "host" | "provider"
+        readonly outcome: "succeeded" | "failed" | "unknown"
+        readonly source?: "runtime" | "operator"
+        readonly evidence?: string
+      }>
+    }
+  }
+}["data"]
+
+export type SessionsReconcileRecoveryInput = {
+  readonly sessionID: { readonly sessionID: string }["sessionID"]
+  readonly attemptID: {
+    readonly attemptID: string
+    readonly action: "stop" | "summarize"
+    readonly note: string
+    readonly tools: ReadonlyArray<{
+      readonly callID: string
+      readonly outcome: "succeeded" | "failed" | "unknown"
+      readonly evidence: string
+    }>
+  }["attemptID"]
+  readonly action: {
+    readonly attemptID: string
+    readonly action: "stop" | "summarize"
+    readonly note: string
+    readonly tools: ReadonlyArray<{
+      readonly callID: string
+      readonly outcome: "succeeded" | "failed" | "unknown"
+      readonly evidence: string
+    }>
+  }["action"]
+  readonly note: {
+    readonly attemptID: string
+    readonly action: "stop" | "summarize"
+    readonly note: string
+    readonly tools: ReadonlyArray<{
+      readonly callID: string
+      readonly outcome: "succeeded" | "failed" | "unknown"
+      readonly evidence: string
+    }>
+  }["note"]
+  readonly tools: {
+    readonly attemptID: string
+    readonly action: "stop" | "summarize"
+    readonly note: string
+    readonly tools: ReadonlyArray<{
+      readonly callID: string
+      readonly outcome: "succeeded" | "failed" | "unknown"
+      readonly evidence: string
+    }>
+  }["tools"]
+}
+
+export type SessionsReconcileRecoveryOutput = {
+  readonly data: {
+    readonly sessionID: string
+    readonly state: "idle" | "pending" | "running" | "held"
+    readonly wakePending: boolean
+    readonly continuation?: { readonly step: number; readonly terminal: boolean }
+    readonly attempt?: {
+      readonly id: string
+      readonly phase: "preparing" | "dispatching" | "settled" | "held" | "resolved"
+      readonly step: number
+      readonly terminal: boolean
+      readonly startedAt: number
+      readonly dispatchedAt?: number
+      readonly finishedAt?: number
+      readonly reason?: string
+      readonly resolution?: "stop" | "summarize"
+      readonly note?: string
+      readonly tools: ReadonlyArray<{
+        readonly callID: string
+        readonly name: string
+        readonly executor: "orchestra" | "host" | "provider"
+        readonly outcome: "succeeded" | "failed" | "unknown"
+        readonly source?: "runtime" | "operator"
+        readonly evidence?: string
+      }>
+    }
+    readonly review?: {
+      readonly id: string
+      readonly phase: "preparing" | "dispatching" | "settled" | "held" | "resolved"
+      readonly step: number
+      readonly terminal: boolean
+      readonly startedAt: number
+      readonly dispatchedAt?: number
+      readonly finishedAt?: number
+      readonly reason?: string
+      readonly resolution?: "stop" | "summarize"
+      readonly note?: string
+      readonly tools: ReadonlyArray<{
+        readonly callID: string
+        readonly name: string
+        readonly executor: "orchestra" | "host" | "provider"
+        readonly outcome: "succeeded" | "failed" | "unknown"
+        readonly source?: "runtime" | "operator"
+        readonly evidence?: string
+      }>
+    }
+  }
+}["data"]
+
 export type SessionsArchiveInput = {
   readonly sessionID: { readonly sessionID: string }["sessionID"]
   readonly archived: { readonly archived: boolean }["archived"]

@@ -19,6 +19,10 @@ import type {
   SessionsActiveOutput,
   SessionsGetInput,
   SessionsGetOutput,
+  SessionsRecoveryInput,
+  SessionsRecoveryOutput,
+  SessionsReconcileRecoveryInput,
+  SessionsReconcileRecoveryOutput,
   SessionsArchiveInput,
   SessionsArchiveOutput,
   SessionsRenameInput,
@@ -901,6 +905,34 @@ export function make(options: ClientOptions) {
             path: `/api/session/${encodeURIComponent(input.sessionID)}`,
             successStatus: 200,
             declaredStatuses: [404, 400, 401],
+            empty: false,
+          },
+          requestOptions,
+        ).then((value) => value.data),
+      recovery: (input: SessionsRecoveryInput, requestOptions?: RequestOptions) =>
+        request<{ readonly data: SessionsRecoveryOutput }>(
+          {
+            method: "GET",
+            path: `/api/session/${encodeURIComponent(input.sessionID)}/recovery`,
+            successStatus: 200,
+            declaredStatuses: [404, 400, 401],
+            empty: false,
+          },
+          requestOptions,
+        ).then((value) => value.data),
+      reconcileRecovery: (input: SessionsReconcileRecoveryInput, requestOptions?: RequestOptions) =>
+        request<{ readonly data: SessionsReconcileRecoveryOutput }>(
+          {
+            method: "POST",
+            path: `/api/session/${encodeURIComponent(input.sessionID)}/recovery/reconcile`,
+            body: {
+              attemptID: input["attemptID"],
+              action: input["action"],
+              note: input["note"],
+              tools: input["tools"],
+            },
+            successStatus: 200,
+            declaredStatuses: [404, 409, 400, 401],
             empty: false,
           },
           requestOptions,

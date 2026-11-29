@@ -151,7 +151,8 @@ function currentDeltaKey(event: CurrentDelta) {
   if (event.type === "session.tool.input.delta")
     return `${event.type}:${event.data.sessionID}:${event.data.assistantMessageID}:${event.data.callID}`
   if (event.type === "session.compaction.delta") return `${event.type}:${event.data.sessionID}`
-  return `${event.type}:${event.data.sessionID}:${event.data.assistantMessageID}:${event.data.ordinal}`
+  return JSON.stringify([event.type, event.data.sessionID, event.data.assistantMessageID,
+    event.data.partID ? ["id", event.data.partID] : ["ordinal", event.data.ordinal]])
 }
 
 function currentDeltaFragment(event: CurrentDelta) {

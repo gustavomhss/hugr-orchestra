@@ -595,6 +595,38 @@ const narrowed = Effect.gen(function* () {
 })
 
 describe("SessionRunner with a scoped Session", () => {
+  claude.effect("an unscoped hosted terminal turn refuses built-ins before permission or tool charging", () =>
+    Effect.gen(function* () {
+      yield* Harness.setup
+      hosted.tools.length = 0
+      hosted.scopes.length = 0
+      hosted.settled.length = 0
+      hosted.refused.length = 0
+      const agents = yield* AgentV2.Service
+      yield* agents.transform((draft) => draft.update(AgentV2.defaultID, (agent) => {
+        agent.engine = "claude-code"
+        agent.mode = "primary"
+        agent.steps = 1
+      }))
+      const session = yield* SessionV2.Service
+      yield* session.prompt({ sessionID: runnerSessionID, prompt: Prompt.make({ text: "Finish" }), resume: false })
+      yield* session.resume(runnerSessionID)
+      expect(hosted.tools).toEqual([[]])
+      expect(hosted.scopes).toEqual([undefined])
+      expect(hosted.settled).toEqual([
+        { type: "error", value: "Tools are disabled after the maximum agent steps" },
+        { type: "error", value: "Tools are disabled after the maximum agent steps" },
+      ])
+      expect(hosted.refused).toEqual(["ToolSafety.Denied", "ToolSafety.Denied", "ToolSafety.Denied"])
+      const store = yield* SessionStore.Service
+      expect(yield* store.scope(runnerSessionID)).toBeUndefined()
+      hosted.tools.length = 0
+      hosted.scopes.length = 0
+      hosted.settled.length = 0
+      hosted.refused.length = 0
+    }),
+  )
+
   native.effect("advertises only scoped tools, refuses the rest, and makes the turn after the budget its last", () =>
     Effect.gen(function* () {
       const store = yield* narrowed

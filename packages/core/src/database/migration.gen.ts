@@ -91,5 +91,8 @@ export const migrations = (
     import("./migration/20261128212640_activity_restore"),
     import("./migration/20261128223845_activity_empty_ledger"),
     import("./migration/20261129001315_activity_stop_reservation"),
+    import("./migration/20261129012113_board_check_receipt"),
+    import("./migration/20261129015306_session_execution_recovery"),
+    import("./migration/20261130000000_hold_interrupted_sessions"),
   ])
 ).map((module) => module.default) satisfies DatabaseMigration.Migration[]

@@ -20,6 +20,7 @@ import { executionStatus, sessionSelection, sessionUsage } from "./server-event-
 import { keepTranscript } from "./server-session-transcript"
 import { eventSessionID, projectSessionManagementEvent } from "./session-management-state"
 import { createSessionRecovery } from "./session-recovery"
+import { createHistoryRecovery, type HistoryRecoveryState } from "./session-history-recovery"
 
 type MessageApi = ServerApi["message"]
 
@@ -63,7 +64,7 @@ type TodoRead = (sessionID: string) => Promise<readonly { content: string; statu
 export function createServerSession(
   sessionApi: Pick<ServerApi["session"], "get" | "message">,
   messageApi: MessageApi,
-  options: { retry?: typeof retry; todo: TodoRead },
+  options: { retry?: typeof retry; todo: TodoRead; historyRecovery?: { delays: readonly number[]; backgroundDelay: number } },
 ) {
   const [data, setData] = createStore({
     info: {} as Record<string, AppSession | undefined>,
@@ -122,6 +123,7 @@ export function createServerSession(
   const generations = new Map<string, object>()
   if (getOwner()) onCleanup(() => {
     lifetime.disposed = true
+    historyRecovery.dispose()
     generations.clear()
     inflight.clear()
     trailing.clear()
@@ -134,6 +136,7 @@ export function createServerSession(
     complete: {} as Record<string, boolean | undefined>,
     loading: {} as Record<string, boolean | undefined>,
     at: {} as Record<string, number | undefined>,
+    resync: {} as Record<string, HistoryRecoveryState | undefined>,
   })
 
   const indexWireMessage = (message: Message) => {
@@ -325,6 +328,7 @@ export function createServerSession(
       statusChanged(sessionID, true)
       busyOwners.delete(sessionID)
       dropped.add(sessionID)
+      historyRecovery.forget(sessionID)
       generations.delete(sessionID)
       clearOptimistic(sessionID)
       requests.delete(sessionID)
@@ -621,19 +625,21 @@ export function createServerSession(
     const active = recovery.generation(sessionID)
     const read = () => runInflight(inflight, sessionID, async () => {
       const cached = data.message[sessionID] !== undefined && meta.limit[sessionID] !== undefined
-      if (cached && data.info[sessionID] && !options?.force) return
+      const dirty = historyRecovery.token(sessionID)
+      if (cached && data.info[sessionID] && !options?.force && dirty === undefined) return
       // A rejected metadata read must not release ownership while history is still on the wire.
       const results = await Promise.allSettled([
         recovery.resolve(sessionID, options).catch((error: unknown) => {
           if (generations.get(sessionID) !== active && error instanceof DOMException && error.name === "AbortError") return
           throw error
         }),
-        cached && !options?.force
+        cached && !options?.force && dirty === undefined
           ? Promise.resolve()
           : loadMessages(sessionID, options?.messageLimit ?? meta.limit[sessionID] ?? initialMessagePageSize),
       ])
       const failure = results.find((result) => result.status === "rejected")
       if (failure?.status === "rejected") throw failure.reason
+      if (generations.get(sessionID) === active) historyRecovery.complete(sessionID, dirty)
     })
     const pending = inflight.get(sessionID)
     if (!options?.force || !pending) return read()
@@ -647,9 +653,17 @@ export function createServerSession(
     return task
   }
 
+  const historyRecovery = createHistoryRecovery({
+    read: (sessionID) => sync(sessionID, { force: true }),
+    owner: (sessionID) => generations.get(sessionID),
+    changed: (sessionID, state) => setMeta("resync", sessionID, state),
+    ...options.historyRecovery,
+  })
+
   const prefetch = async (sessionID: string, limit: number) => {
     if (lifetime.disposed) return
     touch(sessionID)
+    if (meta.resync[sessionID]) return sync(sessionID, { force: true })
     const active = recovery.generation(sessionID)
     await inflight.get(sessionID)
     if (lifetime.disposed || generations.get(sessionID) !== active) return
@@ -902,6 +916,7 @@ export function createServerSession(
         const decoded = decodeSessionLifecycleEvent(event)
         if (decoded?.type !== "deleted") return
         statusChanged(decoded.sessionID, true)
+        historyRecovery.forget(decoded.sessionID)
         recovery.forget(decoded.sessionID)
         infoSeen.delete(decoded.sessionID)
         setData(
@@ -1008,15 +1023,23 @@ export function createServerSession(
       },
     },
     sync,
+    resync(sessionIDs: readonly string[]) {
+      if (lifetime.disposed) return Promise.resolve()
+      sessionIDs.forEach((sessionID) => recovery.generation(sessionID))
+      return historyRecovery.mark(sessionIDs)
+    },
+    retryResync: historyRecovery.retry,
+    resyncState: (sessionID: string) => meta.resync[sessionID],
     prefetch,
     shouldPrefetch(sessionID: string, limit: number) {
+      if (meta.resync[sessionID]) return true
       if (data.message[sessionID] === undefined) return true
       if (Date.now() - (meta.at[sessionID] ?? 0) > 15_000) return true
       if (meta.complete[sessionID]) return false
       return (meta.limit[sessionID] ?? 0) <= limit
     },
     fresh(sessionID: string, ttl: number) {
-      return Date.now() - (meta.at[sessionID] ?? 0) <= ttl
+      return !meta.resync[sessionID] && Date.now() - (meta.at[sessionID] ?? 0) <= ttl
     },
     optimistic: {
       add(input: { sessionID: string; message: Message; parts: Part[] }) {
@@ -1086,6 +1109,7 @@ export function createServerSession(
       },
     },
     evict(sessionID: string) {
+      historyRecovery.forget(sessionID)
       if (protectedSessions().has(sessionID)) return
       seen.delete(sessionID)
       evict([sessionID])

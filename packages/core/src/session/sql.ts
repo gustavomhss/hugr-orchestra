@@ -164,11 +164,14 @@ export const SessionInputTable = sqliteTable(
     delivery: text().$type<SessionInput.Delivery>().notNull(),
     admitted_seq: integer().notNull(),
     promoted_seq: integer(),
+    // Local scheduling intent, deliberately absent from the replayable prompt contract.
+    wake_requested: integer({ mode: "boolean" }).notNull().default(false),
     time_created: integer()
       .notNull()
       .$default(() => Date.now()),
   },
   (table) => [
+    index("session_input_wake_pending_idx").on(table.wake_requested, table.promoted_seq, table.session_id),
     index("session_input_session_pending_delivery_seq_idx").on(
       table.session_id,
       table.promoted_seq,

@@ -5,6 +5,7 @@ import { Effect, Schema } from "effect"
 import { CapabilityPolicyFixture } from "./fixture/capability-policy"
 import { ProcessControlFixture } from "./fixture/capability-process-control"
 import { testEffect } from "./lib/effect"
+import { ToolSafety } from "../src/tool-safety"
 
 const it = testEffect(ProcessControlFixture.layer)
 const allow = ProcessControlFixture.allow
@@ -55,6 +56,34 @@ it.live("pty and denied bash permission create no job and no process", () => Eff
   expect(yield* f.count(s.context.sessionID)).toBe(0)
   expect(registry.live().size).toBe(running)
   expect(yield* s.output({ action: "list" })).toEqual({ action: "list", items: [] })
+}))
+
+it.live("process_control applies the host grant before narrowing the child environment", () => Effect.gen(function* () {
+  const f = yield* ProcessControlFixture.setup
+  const s = yield* f.session()
+  const names = ["ORCHESTRA_TEST_GRANTED_CONNECTION", "ORCHESTRA_TEST_HIDDEN_CONNECTION"] as const
+  yield* Effect.acquireUseRelease(Effect.sync(() => {
+    const previous = names.map((name) => process.env[name])
+    process.env[names[0]] = "sentinel-granted"
+    process.env[names[1]] = "sentinel-hidden"
+    return previous
+  }), () => Effect.gen(function* () {
+    const started = yield* s.output({ action: "start", argv: child(`console.log(JSON.stringify({
+      granted: process.env.ORCHESTRA_TEST_GRANTED_CONNECTION === "sentinel-granted",
+      hidden: process.env.ORCHESTRA_TEST_HIDDEN_CONNECTION !== undefined,
+      explicit: process.env.CUSTOM_API_KEY === "command-bound"
+    }))`), env: { CUSTOM_API_KEY: "command-bound" } }).pipe(
+      Effect.provideService(ToolSafety.RuntimeProfile, { environment: { inherit: [names[0]] } }))
+    if (started.action !== "start") throw new Error("expected start")
+    yield* f.durable(started.status.process.id, "completed")
+    const result = yield* s.output({ action: "log", id: started.status.process.id, cursor: 0 })
+    if (result.action !== "log") throw new Error("expected log")
+    expect(JSON.parse(result.chunk.text)).toEqual({ granted: true, hidden: false, explicit: true })
+    expect(process.env[names[1]]).toBe("sentinel-hidden")
+  }), (previous) => Effect.sync(() => names.forEach((name, index) => {
+    if (previous[index] === undefined) delete process.env[name]
+    else process.env[name] = previous[index]
+  })))
 }))
 
 it.live("foreign and unknown IDs fail identically; transfer moves only child to parent", () => Effect.gen(function* () {

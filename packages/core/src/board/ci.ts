@@ -3,16 +3,16 @@ export * as BoardCi from "./ci"
 import fs from "fs/promises"
 import os from "os"
 import path from "path"
-import { and, eq } from "drizzle-orm"
+import { eq } from "drizzle-orm"
 import { Clock, Effect, Option, Schema } from "effect"
 import { ChildProcess } from "effect/unstable/process"
 import { Board } from "@orchestra/schema/board"
 import type { AppProcess } from "../process"
 import { which } from "../util/which"
 import type { BoardGithub } from "./github"
-import { global } from "./queue-lanes"
-import { affected, AUTHOR } from "./queue-shared"
 import type { BoardQueue } from "./queue"
+import { plan, receipt, selected } from "./ci-scope"
+import { compatible, makeWorkflowChecks } from "./ci-workflow"
 import { BoardCheckTable } from "./sql"
 import { loadIssue, loadProject, NotFoundError, RefusedError, worktree } from "./shared"
 import type { IssueRow, ProjectRow, Tx } from "./shared"
@@ -34,7 +34,11 @@ export const UNTOUCHED = "none: no workspace package affected"
 
 export type Contract = {
   readonly base: string
-  readonly scoped: { readonly tests: string | null; readonly workflows: ReadonlyArray<string> }
+  readonly scoped: {
+    readonly tests: string | null
+    readonly workflows: ReadonlyArray<string>
+    readonly receipts?: Readonly<Record<string, { readonly input: string; readonly inputs?: Readonly<Record<string, string>>; readonly jobs: ReadonlyArray<string> }>>
+  }
   readonly full: {
     readonly label: string | null
     readonly checks: ReadonlyArray<string>
@@ -74,7 +78,10 @@ const Positive = Schema.Int.check(Schema.isGreaterThan(0))
 const File = Schema.Struct({
   base: Schema.optional(Schema.String),
   scoped: Schema.optional(
-    Schema.Struct({ tests: Schema.optional(Schema.NullOr(Schema.String)), workflows: Schema.optional(Schema.Array(Schema.String)) }),
+    Schema.Struct({
+      tests: Schema.optional(Schema.NullOr(Schema.String)), workflows: Schema.optional(Schema.Array(Schema.String)),
+      receipts: Schema.optional(Schema.Record(Schema.String, Schema.Struct({ input: Schema.String, inputs: Schema.optional(Schema.Record(Schema.String, Schema.String)), jobs: Schema.Array(Schema.String) }))),
+    }),
   ),
   full: Schema.optional(
     Schema.Struct({
@@ -108,16 +115,11 @@ const File = Schema.Struct({
 const decodeFile = Schema.decodeUnknownResult(Schema.fromJsonString(File))
 const Rules = Schema.Array(Schema.Struct({ type: Schema.String }))
 const decodeRules = Schema.decodeUnknownOption(Schema.fromJsonString(Rules))
-const Branch = Schema.Struct({ commit: Schema.Struct({ sha: Schema.String, commit: Schema.Struct({ tree: Schema.Struct({ sha: Schema.String }) }) }) })
-const decodeBranch = Schema.decodeUnknownOption(Schema.fromJsonString(Branch))
-const Runs = Schema.Array(
-  Schema.Struct({ headSha: Schema.String, status: Schema.String, conclusion: Schema.String, url: Schema.String, createdAt: Schema.String }),
-)
-const decodeRuns = Schema.decodeUnknownOption(Schema.fromJsonString(Runs))
 
 const RUN_URL = /https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/actions\/runs\/\d+/g
 
 export function make(deps: Deps) {
+  const workflows = makeWorkflowChecks(deps)
   const git = (cwd: string, args: ReadonlyArray<string>, env?: Record<string, string>) =>
     deps.proc
       .run(
@@ -149,7 +151,7 @@ export function make(deps: Deps) {
     const file = decoded.success
     return {
       base: file.base ?? base,
-      scoped: { tests: file.scoped?.tests ?? null, workflows: file.scoped?.workflows ?? [] },
+      scoped: { tests: file.scoped?.tests ?? null, workflows: file.scoped?.workflows ?? [], receipts: file.scoped?.receipts ?? {} },
       full: { label: file.full?.label ?? null, checks: file.full?.checks ?? [], control: file.full?.control ?? null },
       bundle: {
         size: file.bundle?.size ?? 4,
@@ -236,8 +238,16 @@ export function make(deps: Deps) {
     readonly cwd: string
     readonly argv: ReadonlyArray<string>
     readonly tree: string
+    readonly receipt: Board.CheckReceipt
   }) {
     const startedAt = yield* Clock.currentTimeMillis
+    const commit = yield* git(input.cwd, ["rev-parse", "HEAD"])
+    const pending = {
+      id: Board.CheckID.create(), issue_id: input.issue.id, attempt: input.issue.attempts, kind: "scoped" as const,
+      command: input.argv.join(" "), tree_sha: input.tree, commit_sha: commit.code === 0 ? commit.out : null,
+      outcome: "pending" as const, receipt: input.receipt, url: null, failing: [], started_at: startedAt, ended_at: null,
+    }
+    yield* insert(pending)
     const executable = which(input.argv[0] ?? "", deps.env ?? process.env) ?? input.argv[0] ?? ""
     const result = yield* deps.proc
       .run(ChildProcess.make(executable, input.argv.slice(1), { cwd: input.cwd, env: deps.env, extendEnv: true, stdin: "ignore" }), {
@@ -247,120 +257,26 @@ export function make(deps: Deps) {
       })
       .pipe(Effect.result)
     const output = result._tag === "Success" ? (result.success.output?.toString("utf8") ?? "") : ""
+    const after = yield* snapshot(input.cwd).pipe(Effect.result)
+    const changed = after._tag === "Failure" || after.success !== input.tree
     const outcome: Board.CheckOutcome =
-      result._tag === "Failure" ? "error" : result.success.exitCode === 0 ? "pass" : "fail"
-    const commit = yield* git(input.cwd, ["rev-parse", "HEAD"])
+      changed || result._tag === "Failure" ? "error" : result.success.exitCode === 0 ? "pass" : "fail"
     const row = {
-      id: Board.CheckID.create(),
-      issue_id: input.issue.id,
-      attempt: input.issue.attempts,
-      kind: "scoped" as const,
-      command: input.argv.join(" "),
-      tree_sha: input.tree,
-      commit_sha: commit.code === 0 ? commit.out : null,
+      ...pending,
       outcome,
       url: output.match(RUN_URL)?.at(-1) ?? null,
-      failing: result._tag === "Failure" ? [result.failure.message] : outcome === "fail" ? failing(output) : [],
-      started_at: startedAt,
+      failing: changed ? ["The worktree changed during the scoped command; its result cannot prove the requested tree."]
+        : result._tag === "Failure" ? [result.failure.message] : outcome === "fail" ? failing(output) : [],
       ended_at: yield* Clock.currentTimeMillis,
     }
-    yield* insert(row)
+    yield* deps.quiet((tx) => tx.update(BoardCheckTable).set(row).where(eq(BoardCheckTable.id, row.id)).run())
     return row
-  })
-
-  // The workspace packages a card's tree changes against base, by turbo's affected set: the root `//` alone is no
-  // package, and a file the lanes call global counts as one. Undefined when turbo cannot tell.
-  const packages = Effect.fnUntraced(function* (cwd: string, tree: string, terms: Contract) {
-    const base = yield* git(cwd, ["merge-base", "HEAD", `origin/${terms.base}`])
-    const from = base.code === 0 ? base.out : (yield* git(cwd, ["merge-base", "HEAD", terms.base])).out
-    // turbo compares commits, so the tree, which may hold uncommitted edits, gets a commit of its own that no ref keeps.
-    const to = (yield* git(cwd, [...AUTHOR, "commit-tree", tree, "-p", "HEAD", "-m", "ci_run tree"])).out
-    if (!from || !to) return undefined
-    const files = (yield* git(cwd, ["diff", "--name-only", from, to])).out.split("\n").filter(Boolean)
-    if (terms.lanes && global(files, terms.lanes.global)) return ["the whole repository"]
-    return (yield* affected(deps, cwd, from, to))?.filter((name) => name !== "//")
-  })
-
-  /** Dispatches each workflow once per pushed tree, and settles pending dispatches from `gh run list`. */
-  const workflows = Effect.fnUntraced(function* (input: {
-    readonly project: ProjectRow
-    readonly issue: IssueRow
-    readonly files: ReadonlyArray<string>
-    readonly dispatch: boolean
-    readonly notes: string[]
-  }) {
-    if (input.files.length === 0) return
-    const repo = input.project.github_repo
-    if (!repo || !input.issue.branch) {
-      input.notes.push("The contract's workflows need a GitHub repository and a branch; none was dispatched.")
-      return
-    }
-    const known = yield* rows(input.issue.id)
-    yield* Effect.forEach(
-      known.filter((row) => row.kind === "workflow" && row.outcome === "pending"),
-      (row) => settle(repo, input.issue.branch ?? "", row),
-    )
-    if (!input.dispatch) return
-    const head = yield* deps.gh(["api", `repos/${repo}/branches/${input.issue.branch}`])
-    const branch = head.exitCode === 0 ? Option.getOrUndefined(decodeBranch(head.stdout)) : undefined
-    if (!branch) {
-      input.notes.push(`${input.issue.branch} is not pushed, so the contract's workflows wait for the push.`)
-      return
-    }
-    const tree = branch.commit.commit.tree.sha
-    const fresh = input.files.filter(
-      (file) => !known.some((row) => row.kind === "workflow" && row.command === file && row.tree_sha === tree && row.outcome !== "error"),
-    )
-    yield* Effect.forEach(fresh, (file) =>
-      Effect.gen(function* () {
-        const startedAt = yield* Clock.currentTimeMillis
-        const sent = yield* deps.gh(["workflow", "run", file, "--ref", input.issue.branch ?? "", "-R", repo])
-        yield* insert({
-          id: Board.CheckID.create(),
-          issue_id: input.issue.id,
-          attempt: input.issue.attempts,
-          kind: "workflow",
-          command: file,
-          tree_sha: tree,
-          commit_sha: branch.commit.sha,
-          outcome: sent.exitCode === 0 ? "pending" : "error",
-          url: null,
-          failing: sent.exitCode === 0 ? [] : [sent.stderr.trim() || `gh workflow run ${file} failed`],
-          started_at: startedAt,
-          ended_at: sent.exitCode === 0 ? null : startedAt,
-        })
-      }),
-    )
-  })
-
-  const settle = Effect.fnUntraced(function* (repo: string, branch: string, row: typeof BoardCheckTable.$inferSelect) {
-    const listed = yield* deps.gh([
-      "run", "list", "-R", repo, "--workflow", row.command, "--branch", branch, "--event", "workflow_dispatch",
-      "--json", "headSha,status,conclusion,url,createdAt", "--limit", "20",
-    ])
-    // A dispatch returns no run id: the run is the newest one on the dispatched commit created after the dispatch.
-    const run = Option.getOrElse(decodeRuns(listed.stdout), () => []).find(
-      (item) => item.headSha === row.commit_sha && Date.parse(item.createdAt) >= row.started_at - 60_000,
-    )
-    if (!run) return
-    if (run.status !== "completed") {
-      if (row.url !== run.url) yield* deps.quiet((tx) => tx.update(BoardCheckTable).set({ url: run.url }).where(eq(BoardCheckTable.id, row.id)).run())
-      return
-    }
-    const outcome: Board.CheckOutcome =
-      run.conclusion === "success" ? "pass" : run.conclusion === "failure" || run.conclusion === "timed_out" ? "fail" : "error"
-    yield* deps.quiet((tx) =>
-      tx
-        .update(BoardCheckTable)
-        .set({ outcome, url: run.url, failing: outcome === "pass" ? [] : [row.command], ended_at: Date.now() })
-        .where(and(eq(BoardCheckTable.id, row.id), eq(BoardCheckTable.outcome, "pending")))
-        .run(),
-    )
   })
 
   return {
     contract,
     snapshot,
+    workflows,
     run: Effect.fnUntraced(function* (input: Board.CiRunInput) {
       const found = yield* deps.quiet((tx) =>
         Effect.gen(function* () {
@@ -374,6 +290,9 @@ export function make(deps: Deps) {
       const terms = yield* contract(found.directory, found.project)
       const cwd = yield* cardWorktree(found.directory, found.issue, ref)
       const tree = yield* snapshot(cwd)
+      const source = yield* git(cwd, ["rev-parse", "HEAD"])
+      if (source.code !== 0) return yield* new RefusedError({ message: `Could not identify ${ref}'s source commit.` })
+      const scope = yield* plan(deps, cwd, tree, "HEAD", terms)
       const notes: string[] = []
       const dispatch = input.run !== false
 
@@ -385,48 +304,39 @@ export function make(deps: Deps) {
               ? "No .orchestra/ci.json and no required checks: the scoped gate is land's verification only."
               : "The contract has no scoped.tests command.",
         )
-      // A contract that tests per package and a card that changes none, such as a docs-only card: nothing is there to
-      // test, so the ledger records an explicit `none` check instead of refusing or running the whole suite.
-      const bare = terms.scoped.tests?.includes("{package}") === true && !input.package
-      if (bare) {
-        const touched = yield* packages(cwd, tree, terms)
-        if (touched === undefined)
-          return yield* new RefusedError({ message: `The contract's scoped.tests needs \`package\` for ${ref}, and turbo could not tell which packages it changes.` })
-        if (touched.length > 0)
-          return yield* new RefusedError({ message: `The contract's scoped.tests needs \`package\` for ${ref}: it changes ${touched.join(", ")}.` })
-        notes.push(`${ref} changes no workspace package, so there is nothing to test: the scoped tests record \`${UNTOUCHED}\`.`)
-        const done = (yield* rows(found.issue.id)).some((row) => row.kind === "scoped" && row.tree_sha === tree && row.command === UNTOUCHED)
-        if (dispatch && !done) {
-          const now = yield* Clock.currentTimeMillis
-          yield* insert({
-            id: Board.CheckID.create(),
-            issue_id: found.issue.id,
-            attempt: found.issue.attempts,
-            kind: "scoped",
-            command: UNTOUCHED,
-            tree_sha: tree,
-            commit_sha: null,
-            outcome: "pass",
-            url: null,
-            failing: [],
-            started_at: now,
-            ended_at: now,
-          })
+      if (terms.scoped.tests !== null && scope) {
+        notes.push(`Required scoped obligations for this tree: ${scope.required.join(", ") || "none (no affected workspace)"}. Each package obligation needs its complete configured test command; file-filtered runs remain diagnostic.`)
+        if (input.files?.length) notes.push("Selected files will be retained in the receipt, but do not prove a whole-package obligation.")
+      }
+      if (dispatch && terms.scoped.tests !== null && scope) {
+        const name = terms.scoped.tests.includes("{package}") ? yield* selected(scope, input.package, ref) : "repository"
+        const untouched = scope.required.length === 0
+        const argv = untouched ? [] : yield* command(terms.scoped.tests, input, ref)
+        const key = untouched ? UNTOUCHED : argv.join(" ")
+        const done = (yield* rows(found.issue.id)).some((row) =>
+          row.kind === "scoped" && row.tree_sha === tree && row.command === key && row.outcome === "pass" &&
+          row.receipt?.kind === "scoped" && row.receipt.planSha === scope.planSha,
+        )
+        if (untouched) notes.push(`${ref} changes no workspace package, so there is nothing to test: the scoped tests record \`${UNTOUCHED}\`.`)
+        if (!done) {
+          const evidence = receipt(scope, name, input.files ?? [])
+          if (!untouched) yield* runTests({ issue: found.issue, cwd, argv, tree, receipt: evidence })
+          if (untouched) {
+            const now = yield* Clock.currentTimeMillis
+            yield* insert({
+              id: Board.CheckID.create(), issue_id: found.issue.id, attempt: found.issue.attempts, kind: "scoped",
+              command: UNTOUCHED, tree_sha: tree, commit_sha: null, outcome: "pass", receipt: evidence,
+              url: null, failing: [], started_at: now, ended_at: now,
+            })
+          }
         }
       }
-      if (terms.scoped.tests !== null && !bare) {
-        const argv = yield* command(terms.scoped.tests, input, ref)
-        const done = (yield* rows(found.issue.id)).some(
-          (row) => row.kind === "scoped" && row.tree_sha === tree && row.command === argv.join(" ") && row.outcome !== "error",
-        )
-        if (dispatch && !done) yield* runTests({ issue: found.issue, cwd, argv, tree })
-      }
-      yield* workflows({ project: found.project, issue: found.issue, files: terms.scoped.workflows, dispatch, notes })
+      yield* workflows({ project: found.project, issue: found.issue, terms, dispatch, notes })
 
       const checks = (yield* rows(found.issue.id)).filter((row) => row.tree_sha === tree).sort((a, b) => a.started_at - b.started_at)
       return {
         tree,
-        state: state(checks, terms),
+        state: state(checks, terms, scope, source.out),
         checks: checks.map(toCheck),
         notes,
       } satisfies Board.CiRunResult
@@ -444,12 +354,24 @@ export type Error = NotFoundError | RefusedError
 export function state(
   rows: ReadonlyArray<typeof BoardCheckTable.$inferSelect>,
   terms: Pick<Contract, "scoped">,
+  scope?: { readonly planSha: string; readonly required: ReadonlyArray<string> },
+  sourceSha?: string,
 ): Board.ScopedState {
-  const latest = [...new Map(rows.toSorted((a, b) => a.started_at - b.started_at).map((row) => [`${row.kind}:${row.command}`, row])).values()]
+  const latest = [...new Map(rows.toSorted((a, b) => a.started_at - b.started_at || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
+    .map((row) => [`${row.kind}:${row.command}`, row])).values()]
   if (latest.some((row) => row.outcome === "fail")) return "scoped-red"
   if (terms.scoped.tests === null && terms.scoped.workflows.length === 0) return null
-  const tests = terms.scoped.tests === null || latest.some((row) => row.kind === "scoped" && row.outcome === "pass")
-  const flows = terms.scoped.workflows.every((file) => latest.some((row) => row.kind === "workflow" && row.command === file && row.outcome === "pass"))
+  const scoped = latest.filter((row) => row.kind === "scoped" && row.receipt?.kind === "scoped" && row.receipt.planSha === scope?.planSha)
+  const tests = terms.scoped.tests === null || !!scope && (
+    scope.required.length === 0
+      ? scoped.some((row) => row.command === UNTOUCHED && row.outcome === "pass")
+      : scope.required.every((name) => scoped.some((row) => row.outcome === "pass" && row.receipt?.kind === "scoped" && row.receipt.package === name && row.receipt.files.length === 0))
+  )
+  if (scoped.some((row) => row.outcome === "error" || row.outcome === "pending")) return null
+  const flows = terms.scoped.workflows.every((file) => latest.some((row) => row.kind === "workflow" && row.command === file && row.outcome === "pass" &&
+    row.commit_sha === sourceSha &&
+    row.receipt?.kind === "workflow" && row.receipt.runId !== null && row.receipt.runAttempt !== null && row.receipt.artifact !== null &&
+    compatible(row.receipt, file, row.tree_sha, terms.scoped.receipts?.[file])))
   return tests && flows ? "scoped-green" : null
 }
 
@@ -516,5 +438,6 @@ function toCheck(row: typeof BoardCheckTable.$inferSelect): Board.Check {
     failing: row.failing,
     startedAt: row.started_at,
     endedAt: row.ended_at,
+    receipt: row.receipt,
   }
 }

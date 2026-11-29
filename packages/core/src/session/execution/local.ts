@@ -6,11 +6,16 @@ import { SessionRunner } from "../runner"
 import { SessionSchema } from "../schema"
 import { SessionStore } from "../store"
 import { SessionExecution } from "../execution"
+import { Database } from "../../database/database"
+import { SessionExecutionFence } from "./fence"
+import { SessionRecovery } from "../recovery"
 
 /** Current-process routing for implicit-local Locations. Future remote placement belongs here. */
 const layer = Layer.effect(
   SessionExecution.Service,
   Effect.gen(function* () {
+    yield* SessionExecutionFence.Service
+    const database = yield* Database.Service
     const store = yield* SessionStore.Service
     const locations = yield* LocationServiceMap.Service
     const coordinator = yield* SessionRunCoordinator.make<
@@ -40,6 +45,8 @@ const layer = Layer.effect(
       }),
     })
 
+    // The Location map waits for the completed global context before acquiring a runner for these wakes.
+    for (const sessionID of yield* SessionRecovery.recover(database.db)) yield* coordinator.wake(sessionID)
     return SessionExecution.Service.of({
       active: coordinator.active,
       interrupt: coordinator.interrupt,
@@ -62,7 +69,7 @@ const layer = Layer.effect(
 export const node = makeGlobalNode({
   service: SessionExecution.Service,
   layer,
-  deps: [SessionStore.node, LocationServiceMap.node],
+  deps: [SessionStore.node, LocationServiceMap.node, Database.node, SessionExecutionFence.node],
 })
 
 export * as SessionExecutionLocal from "./local"

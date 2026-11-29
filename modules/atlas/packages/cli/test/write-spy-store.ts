@@ -104,7 +104,7 @@ export function createWriteSpyStore(): WriteSpyHarness {
     // WRITES record the attempt and throw — a planner MUST reach none of these (AUTHOR-2 / PROP-AUTH-2).
     put: (_obj: CasObject): Hash => record("put"),
     persistProjection: (_p: StoreProjection): void => record("persistProjection"),
-    commitProjection: (_d: (p: StoreProjection) => unknown): never => record("commitProjection"),
+    commitProjection: (): never => record("commitProjection"),
     commitStaging: (_d: (p: StoreProjection) => unknown): never => record("commitStaging"),
   } as DiskStore
 

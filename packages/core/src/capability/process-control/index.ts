@@ -16,6 +16,7 @@ import { ToolSafety } from "../../tool-safety"
 import { ToolSafetyCommands } from "../../tool-safety-commands"
 import { ToolSafetyGit } from "../../tool-safety-git"
 import { ToolSafetySandbox } from "../../tool-safety-sandbox"
+import { ToolEnvironment } from "../../tool-environment"
 import { CapabilityInvocation } from "../invocation"
 import { CapabilityJobs } from "../job"
 import { CapabilityJobTable } from "../sql"
@@ -81,20 +82,24 @@ export const make = (options: { jobs: CapabilityProcessContract.Jobs }) => Effec
     yield* permission.assert({ action: "bash", resources: [display], save: [display],
       sessionID: context.sessionID, agent: context.agent, source })
     if ((yield* fs.stat(target.canonical)).type !== "Directory") return yield* failure("unsupported_operation")
-    const explicit = input.env ?? {}
-    const env = { ...ToolSafetySandbox.environment(), ...explicit }
+    const explicit = yield* Effect.try({
+      try: () => ToolEnvironment.command(input.env ?? {}),
+      catch: () => new ToolSafety.Denied({ reason: "sandbox-environment-invalid-command" }),
+    })
     const profile = yield* ToolSafety.RuntimeProfile
+    const inherited = yield* Effect.try({
+      try: () => ToolSafetySandbox.environment(process.env, profile?.environment?.inherit),
+      catch: () => new ToolSafety.Denied({ reason: "sandbox-environment-invalid-grants" }),
+    })
+    const env = { ...inherited, ...explicit }
     yield* ToolSafetyGit.before({ command: display, directory: location.directory,
       projectDirectory: location.project.directory === "/" ? location.directory : location.project.directory,
       cwd: target.canonical, env, managedPaths: profile?.managedPaths, neverTouch: profile?.neverTouch,
     }).pipe(Effect.provideService(FSUtil.Service, fs), Effect.provideService(AppProcess.Service, appProcess))
     const command = ChildProcess.make(input.argv[0] ?? "", input.argv.slice(1), { cwd: target.canonical, env,
       extendEnv: false, stdin: "pipe", detached: process.platform !== "win32", forceKillAfter: Duration.seconds(3) })
-    // wrap re-filters credential-like names; explicitly bound entries it dropped are restored, sandbox overrides win.
-    const prepare = (next: ChildProcess.Command) => ToolSafetySandbox.wrap(next).pipe(
-      Effect.map((wrapped) => wrapped._tag !== "StandardCommand" ? wrapped : ChildProcess.make(wrapped.command, wrapped.args, {
-        ...wrapped.options, extendEnv: false, env: { ...Object.fromEntries(Object.entries(explicit)
-          .filter(([key]) => wrapped.options.env?.[key] === undefined)), ...wrapped.options.env } })),
+    // Bind only these explicit values before confinement. Never restore removed runtime hooks on the host launcher.
+    const prepare = (next: ChildProcess.Command) => ToolSafetySandbox.wrap(next, { commandEnvironment: explicit }).pipe(
       Effect.provideService(FSUtil.Service, fs), Effect.provideService(ToolSafety.RuntimeProfile, profile),
       Effect.provideService(ToolSafety.NativeContext, native))
     // Durable intent through running and the spawn are one indivisible step: no running job without a process attempt.

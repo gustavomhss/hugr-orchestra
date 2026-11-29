@@ -92,7 +92,8 @@ it.live("child environment scrubs ORCHESTRA_AUTH_CONTENT without changing owner 
     const owner = { ORCHESTRA_AUTH_CONTENT: '{"provider":"credential"}', GOMODCACHE: "owner-mod", GOCACHE: "owner-build", SAFE: "yes" }
     const before = { ...owner }
     const child = ToolSafetySandbox.environment(owner)
-    expect(child).toEqual({ GOMODCACHE: "owner-mod", GOCACHE: "owner-build", SAFE: "yes" })
+    expect(child).toEqual({ GOMODCACHE: "owner-mod", GOCACHE: "owner-build" })
+    expect(ToolSafetySandbox.environment(owner, ["SAFE"])).toEqual({ GOMODCACHE: "owner-mod", GOCACHE: "owner-build", SAFE: "yes" })
     expect(owner).toEqual(before)
   }),
 )

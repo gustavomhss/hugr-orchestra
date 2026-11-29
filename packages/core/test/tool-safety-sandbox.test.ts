@@ -50,7 +50,9 @@ live("real backend permits physical cwd writes, dependency reads and child-only 
     const baseline = yield* f.processes.run(ordinary)
     expect(baseline.exitCode).toBe(0)
     yield* f.fs.remove(path.join(f.root, "allowed"))
-    const wrapped = yield* ToolSafetySandbox.wrap(input).pipe(Effect.provideService(ToolSafety.RuntimeProfile, { requireSandbox: true, writeRoots: [alias] }),
+    const wrapped = yield* ToolSafetySandbox.wrap(input).pipe(Effect.provideService(ToolSafety.RuntimeProfile, {
+      requireSandbox: true, writeRoots: [alias], environment: { inherit: ["SAFE"] },
+    }),
       Effect.provideService(ToolSafety.NativeContext, { directory: f.root }))
     expect(yield* f.fs.exists(path.join(f.root, "allowed"))).toBe(false)
     const result = yield* f.processes.run(wrapped, { timeout: "5 seconds" })
@@ -82,7 +84,9 @@ live("real descendants and shell redirection cannot write outside roots, through
     yield* Effect.forEach(targets, (target) => Effect.gen(function* () { expect(yield* f.fs.exists(target)).toBe(false) }), { discard: true })
     const shell = yield* ToolSafetySandbox.wrap(ChildProcess.make('printf changed > "$OUTSIDE"', [], {
       cwd: f.root, shell: true, env: { OUTSIDE: targets[0] }, extendEnv: true,
-    })).pipe(Effect.provideService(ToolSafety.RuntimeProfile, { sandbox: { enabled: true }, writeRoots: [f.root] }),
+    })).pipe(Effect.provideService(ToolSafety.RuntimeProfile, {
+      sandbox: { enabled: true }, writeRoots: [f.root], environment: { inherit: ["OUTSIDE"] },
+    }),
       Effect.provideService(ToolSafety.NativeContext, { directory: f.root }))
     expect((yield* f.processes.run(shell, { timeout: "5 seconds" })).exitCode).not.toBe(0)
     expect(yield* f.fs.exists(targets[0])).toBe(false)

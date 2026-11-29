@@ -24,6 +24,7 @@ import { SessionMessage } from "@orchestra/core/session/message"
 import { SessionRunCoordinator } from "@orchestra/core/session/run-coordinator"
 import { SessionStore } from "@orchestra/core/session/store"
 import { SessionSubagentModels } from "@orchestra/core/session/subagent-models"
+import { SessionRecoveryControl } from "@orchestra/core/session/recovery-control"
 import { SessionProcess } from "@orchestra/core/session-process"
 import { TaskBackground } from "@orchestra/core/tool/task-background"
 import { Tool } from "@orchestra/core/tool/tool"
@@ -161,7 +162,7 @@ function server(execution: Layer.Layer<SessionExecution.Service>) {
       SessionStore.node,
       SessionExecution.node,
       SessionV2.node,
-      SessionSubagentModels.node,
+      SessionSubagentModels.node, SessionRecoveryControl.node,
       SessionProcess.node,
       MoveSession.node,
       TaskBackground.node,

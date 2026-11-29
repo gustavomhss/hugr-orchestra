@@ -172,9 +172,38 @@ linux(
     for (const tag of [`v${fixture.version}`, `desktop-v${fixture.version}`]) {
       expect(state.releases[tag].draft).toBe(false)
       expect(state.releases[tag].assets["VALIDATION.json"].digest).toBe(`sha256:${fixture.receiptSha256}`)
+      expect(state.releases[tag].assets["models-api.json"].digest).toBe(`sha256:${fixture.receipt.modelsSnapshotSha256}`)
+      expect(state.releases[tag].assets["models-inputs.json"]).toBeDefined()
     }
   },
 )
+
+for (const mismatch of ["catalog", "unstable", "missing-shard"]) {
+  linux(`release promotion refuses ${mismatch} evidence before any publication mutation`, async () => {
+    expectSpawn(import.meta.path)
+    await using tmp = await tmpdir()
+    const fixture = await releaseFixture(join(tmp.path, mismatch))
+    const env = await fixture.environment()
+    if (mismatch === "catalog") await writeFile(join(env.RUNNER_TEMP, "models-desktop/models-api.json"), '{"changed":true}')
+    const file = join(env.RUNNER_TEMP, "qualification/stability/e2e-stability-linux-1of1/stability.json")
+    if (mismatch === "unstable") {
+      const evidence = JSON.parse(await readFile(file, "utf8"))
+      evidence.origin.result = "unstable"
+      await writeFile(file, JSON.stringify(evidence))
+    }
+    if (mismatch === "missing-shard") {
+      const scope = join(env.RUNNER_TEMP, "qualification/test-scope.json")
+      await writeFile(scope, JSON.stringify({ ...JSON.parse(await readFile(scope, "utf8")), e2eShards: 2 }))
+    }
+    let failed: string | undefined
+    for (const step of (await workflow("release-promote")).jobs.promote.steps ?? []) {
+      if (!step.run) continue
+      if ((await fixture.shell(step.run, env)).exitCode !== 0) { failed = step.name; break }
+    }
+    expect(failed).toBe(mismatch === "catalog" ? "Verify the exact bytes approved by installed-app validation" : "Require complete clean E2E qualification")
+    expect(mutations(await fixture.read())).toEqual([])
+  })
+}
 
 linux("M9 actual npm shell resumes after one platform was published and a later platform failed", async () => {
   expectSpawn(import.meta.path)

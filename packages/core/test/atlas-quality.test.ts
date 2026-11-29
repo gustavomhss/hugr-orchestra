@@ -2,6 +2,7 @@ import { expect, test } from "bun:test"
 import path from "node:path"
 import os from "node:os"
 import { mkdtemp, rm } from "node:fs/promises"
+import type { Writable } from "node:stream"
 import { Effect, Option, Schema } from "effect"
 import { ChildProcess } from "effect/unstable/process"
 import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
@@ -37,13 +38,13 @@ test.skipIf(!selected(request))("hosted standalone Atlas quality lane", async ()
       Effect.gen(function* () {
         const remaining = Math.min(maximumMs, 870_000 - (performance.now() - started))
         if (remaining <= 0) return yield* Effect.die(new Error("Atlas qualification budget exhausted"))
-        yield* Effect.promise(() => Bun.write(Bun.stdout, `atlas quality stage: ${stage}\n`))
+        yield* Effect.promise(() => writeOutput(process.stdout, `atlas quality stage: ${stage}\n`))
         const result = yield* proc.run(ChildProcess.make(program, args, {
           cwd, env: { CI: "true", GITHUB_ACTIONS: "true", ...env }, extendEnv: true,
         }), { timeout: remaining, maxOutputBytes: 4 * 1024 * 1024, maxErrorBytes: 4 * 1024 * 1024 })
         // Preserve actual nested suite summaries and failures; qualification never accepts truncated output.
-        yield* Effect.promise(() => Bun.write(Bun.stdout, result.stdout))
-        yield* Effect.promise(() => Bun.write(Bun.stderr, result.stderr))
+        yield* Effect.promise(() => writeOutput(process.stdout, result.stdout))
+        yield* Effect.promise(() => writeOutput(process.stderr, result.stderr))
         expect(result.stdoutTruncated, stage).toBe(false)
         expect(result.stderrTruncated, stage).toBe(false)
         expect(result.outputTruncated ?? false, stage).toBe(false)
@@ -53,8 +54,12 @@ test.skipIf(!selected(request))("hosted standalone Atlas quality lane", async ()
       })
     expect((yield* command("snapshot", "git", ["rev-parse", "HEAD"], root, 15_000)).trim()).toBe(snapshot)
     // The Own snapshot gate proves Git ancestry. test:ci checkouts are shallow, unlike the epic Atlas lane.
-    if ((yield* command("history", "git", ["rev-parse", "--is-shallow-repository"], root, 15_000)).trim() === "true")
-      yield* command("history-fetch", "git", ["fetch", "--no-tags", "--unshallow", "origin"], root, 120_000)
+    if ((yield* command("history", "git", ["rev-parse", "--is-shallow-repository"], root, 15_000)).trim() === "true") {
+      // Complete this immutable snapshot's ancestry, not every branch of the remote. The Own gate still
+      // verifies that its pinned source revision is an ancestor and that every referenced blob is exact.
+      yield* command("history-fetch", "git", ["fetch", "--no-tags", "--unshallow", "origin", snapshot], root, 120_000)
+      expect((yield* command("history-complete", "git", ["rev-parse", "--is-shallow-repository"], root, 15_000)).trim()).toBe("false")
+    }
     const atlas = path.join(root, "modules/atlas")
     yield* command("install", "npm", ["ci", "--no-audit", "--no-fund"], atlas, 240_000)
     yield* command("typecheck", "npm", ["run", "typecheck"], atlas, 240_000)
@@ -77,6 +82,14 @@ test.skipIf(!selected(request))("hosted standalone Atlas quality lane", async ()
   }).pipe(Effect.scoped, Effect.provide(AppNodeBuilder.build(AppProcess.node))))
   expect(performance.now() - started).toBeLessThan(900_000)
 }, 900_000)
+
+// Node's stream callback waits for the Actions pipe to accept the entire captured output, including
+// backpressure. Bun.write on these non-blocking descriptors can stall while flushing a large buffer.
+function writeOutput(stream: Writable, content: string | Uint8Array): Promise<void> {
+  return new Promise((resolve, reject) => {
+    stream.write(content, (error) => error ? reject(error) : resolve())
+  })
+}
 
 function selected(value: unknown) {
   if (typeof value !== "object" || value === null || !("args" in value) || !Array.isArray(value.args) ||

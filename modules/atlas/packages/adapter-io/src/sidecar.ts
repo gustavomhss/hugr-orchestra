@@ -64,6 +64,8 @@ import type { AbstainedWire } from "./sidecar-abstained.js"
 import type { SidecarTrust } from "./store-provenance.js"
 import { classifyIdentity } from "./identity-schema.js"
 import type { IdentityVerdict } from "./identity-schema.js"
+import { knowledgeExportsFromWire } from "./knowledge-entry.js"
+import type { KnowledgeExport } from "./knowledge-entry.js"
 
 /** The two mutable sidecars (ADR-0008): governed knowledge, and the explorer's CANDIDATE store. They share
  *  ONE implementation so their totality AND their atomicity cannot drift apart; they differ ONLY here. */
@@ -83,6 +85,8 @@ export type SidecarBase = "projection" | "staging"
 export interface WireProjection {
   readonly current: ReadonlyArray<readonly [string, CurrentNode]>
   readonly cas: readonly string[]
+  /** Pending portable events share the governed row's atomic generation; absent on older stores. */
+  readonly knowledgeExports?: readonly KnowledgeExport[]
   /** ADR-0015 D3 / #99b — the durable honest-ABSTENTION ledger (`StoreProjection.abstained`), Map as an
    *  entry-array exactly like `current`, keyed by `negationKey`. The N2 door's round-trip obligation (the
    *  frozen seam header names it): without it an abstention does not survive restart and #202 stays open.
@@ -119,7 +123,14 @@ export interface CommitDecision<T> {
   readonly out: T
   readonly next?: StoreProjection
   readonly put?: readonly unknown[]
+  /** Adapter-owned export ledger replacement. Omission carries the current ledger forward unchanged. */
+  readonly knowledgeExports?: readonly KnowledgeExport[]
 }
+
+export type ProjectionDecision<T> = (
+  projection: StoreProjection,
+  pendingExports: readonly KnowledgeExport[],
+) => CommitDecision<T>
 
 /** Why a commit did not settle. All three are VISIBLE refusals the door reports — never a silent no-op.
  *  `contended`  — MAX_ATTEMPTS generations were published under this writer; the store is alive, this
@@ -273,7 +284,7 @@ function isKeyedEntry(e: unknown): e is readonly [string, CurrentNode] {
  * "the store is empty", which is the change that disarms leg 2: the
  * caller below tries the PREVIOUS generation, and a write refuses outright rather than starting from empty.
  */
-function readOne(path: string): { projection: StoreProjection; gen: number; identity: unknown } | undefined {
+function readOne(path: string): { projection: StoreProjection; gen: number; identity: unknown; knowledgeExports: readonly KnowledgeExport[] } | undefined {
   let raw: string
   try {
     raw = readFileSync(path, "utf8")
@@ -294,6 +305,8 @@ function readOne(path: string): { projection: StoreProjection; gen: number; iden
   // the one producer in the system that can mint a `StoreProjection` violating its own representation
   // invariant. See `isKeyedEntry` for the measured bypass.
   if (!wire.current.every(isKeyedEntry)) return undefined
+  const knowledgeExports = knowledgeExportsFromWire(wire.knowledgeExports)
+  if (knowledgeExports === undefined) return undefined
   try {
     // N11: carry the watermark back only when a STRING was persisted (a non-string wire value ⇒ omit ⇒
     // "unknown", the conservative reader default). Same discipline for `gen`: a non-finite/negative value
@@ -309,6 +322,7 @@ function readOne(path: string): { projection: StoreProjection; gen: number; iden
       projection: { current: new Map(wire.current), cas: new Set(wire.cas), ...builtAt, ...abstained },
       gen,
       identity: wire.identity,
+      knowledgeExports,
     }
   } catch {
     return undefined // malformed entries (e.g. a non-[k,v] element)
@@ -323,6 +337,7 @@ function readOne(path: string): { projection: StoreProjection; gen: number; iden
  *                 must not (leg 2). */
 export interface SidecarRead {
   readonly projection: StoreProjection | undefined
+  readonly knowledgeExports?: readonly KnowledgeExport[]
   readonly top: number
   readonly unreadable: boolean
   /** The durable store is COMMITTED (`store-provenance.ts`). `projection` is forced to `undefined`, so a
@@ -383,6 +398,7 @@ export function readSidecarSet(dir: string, base: SidecarBase, trusted?: Sidecar
       return {
         ...withIdentity(hit.identity),
         projection: hit.projection,
+        knowledgeExports: hit.knowledgeExports,
         top: top!,
         unreadable: false,
         untrusted: false,
@@ -396,6 +412,7 @@ export function readSidecarSet(dir: string, base: SidecarBase, trusted?: Sidecar
     return {
       ...withIdentity(legacy.identity),
       projection: legacy.projection,
+      knowledgeExports: legacy.knowledgeExports,
       top: Math.max(top ?? 0, legacy.gen),
       unreadable: false,
       untrusted: false,

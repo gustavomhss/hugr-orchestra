@@ -2,7 +2,7 @@ export * as ExecutionHost from "./execution-host"
 
 import type { LLMError, LLMEvent, ToolDefinition } from "@orchestra/llm"
 import { eq, sql } from "drizzle-orm"
-import { Context, Effect, Layer, type Stream } from "effect"
+import { Context, Effect, Layer, Semaphore, type Stream } from "effect"
 import type { AgentV2 } from "../../agent"
 import type { Database } from "../../database/database"
 import { makeLocationNode } from "../../effect/app-node"
@@ -37,8 +37,12 @@ export interface Turn {
   readonly instructionFiles?: ReadonlyArray<string>
   /** Projected history the runner reloaded for this turn. */
   readonly history: ReadonlyArray<SessionMessage.Message>
+  /** Stable aggregate sequences for incremental host delivery; absent only for legacy embedding adapters. */
+  readonly historyEntries?: ReadonlyArray<{ readonly seq: number; readonly message: SessionMessage.Message }>
   /** The agent's permission-filtered Orchestra tools, narrowed to the Session's scope, for the host to offer its engine. */
   readonly tools: ReadonlyArray<ToolDefinition>
+  /** Final provider turn: no Orchestra or engine tool may execute, regardless of its ordinary permission. */
+  readonly terminal?: boolean
   /**
    * The Session's scope, when the host that created it narrowed it. The host derives its engine's allow-list from it;
    * `execute` and `authorize` enforce it and count its budget either way.
@@ -64,6 +68,8 @@ export interface Turn {
   readonly authorize: (input: {
     readonly callID: string
     readonly tool: string
+    /** The host's canonical projected name when it differs from the engine's authorization name. */
+    readonly projectedName?: string
     readonly action: string
     readonly resources: ReadonlyArray<string>
     /** The engine's original filesystem target; the runner resolves it in the current Location before permission. */
@@ -132,6 +138,8 @@ export interface Authorization {
   /** Installed hooks to settle once the engine's built-in returns. The response is untrusted tool data. */
   readonly after?: (outcome: ToolSafety.HostedOutcome) => Effect.Effect<ReadonlyArray<string>, ToolSafety.Denied>
 }
+
+export const TERMINAL_TOOLS = "Tools are disabled after the maximum agent steps. Finish with a final response."
 
 /** A steer promoted into the Session while the turn ran. */
 export interface Steer {
@@ -221,10 +229,11 @@ export const engineForSelection = Effect.fn("ExecutionHost.engineForSelection")(
 })
 
 /**
- * Read-modify-write of one `session.metadata` key. The Session's drain serializes this key's writers; the write
+ * Read-modify-write of one `session.metadata` key. Callbacks within this turn serialize through one permit; the write
  * touches only this key in SQL, so a Session scope's counts (`SessionStore.charge`) written meanwhile are kept.
  */
 export function state(db: Database.Interface["db"], sessionID: SessionSchema.ID, key: string): Turn["state"] {
+  const updates = Semaphore.makeUnsafe(1)
   const read = db
     .select({ metadata: SessionTable.metadata })
     .from(SessionTable)
@@ -237,7 +246,7 @@ export function state(db: Database.Interface["db"], sessionID: SessionSchema.ID,
   return {
     get: read,
     update: (fn) =>
-      read.pipe(
+      updates.withPermit(read.pipe(
         Effect.flatMap((value) => {
           const next = fn(value)
           const metadata = sql`coalesce(${SessionTable.metadata}, '{}')`
@@ -254,6 +263,6 @@ export function state(db: Database.Interface["db"], sessionID: SessionSchema.ID,
             .pipe(Effect.orDie)
         }),
         Effect.asVoid,
-      ),
+      )),
   }
 }

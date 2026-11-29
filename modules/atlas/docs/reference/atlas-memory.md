@@ -157,11 +157,22 @@ certified. This validation does not authenticate the writer or change the deferr
 
 The CAS (`cas/`) and the projection stay local. What travels for Knowledge is each door's outcome: one line per
 row a settled commit produced or changed, under the seat that wrote it, plus a copy of the row's CAS object under
-`blobs/`. The fold keeps the latest line per node key by `(at, contentHash)`. At boot a trusted store replays the
+`blobs/`. A new write retains its exact export event in the same local projection generation as the changed row.
+The exporter atomically publishes and hash-verifies the blob before appending and syncing the event. Only then
+does a projection CAS acknowledge that event id. A failed export reports `committed-pending-export`; startup
+resumes the original event, actor, timestamp and source, even when a newer row has replaced it. The pending
+ledger stays local with the projection and is not authority to replay knowledge. `atlas migrate-layout` uses
+the same exporter and repairs invalid portable blobs without replacing an existing event's identity.
+
+The fold preserves a logged descendant over its ancestor; unrelated lines use `(at, contentHash)`. At boot a
+trusted store first drains pending exports, then replays the
 lines it does not have yet (`packages/adapter-io/src/knowledge-replay.ts`). A line is a claim, not authority:
 replay applies a row only when its fact is `seal:'proven'`, its seat is in the row's scope under
 `.atlas/policy.json`, and it re-proves against the current checkout. Every other row is staged as a candidate
 for ratify. A row whose blob is absent, or whose bytes hash to something else, is counted as missing.
+Replay checks its observed incumbent again inside every commit attempt. If another writer advanced the row
+after planning, replay preserves that successor even when its export has not happened yet. See
+[Knowledge publication](knowledge-publication.md) for commit boundaries and recovery behavior.
 
 ## Invariants
 

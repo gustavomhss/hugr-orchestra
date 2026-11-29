@@ -2,7 +2,8 @@
   "base": "dev",
   "scoped": {
     "tests": "bun run test:ci {package} {files}",
-    "workflows": ["typecheck.yml"]
+    "workflows": ["typecheck.yml"],
+    "receipts": { "typecheck.yml": { "input": "orchestra_request", "inputs": { "packages": "" }, "jobs": ["typecheck"] } }
   },
   "full": {
     "label": "epic",

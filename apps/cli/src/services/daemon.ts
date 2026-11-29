@@ -16,7 +16,8 @@ export interface Interface {
   readonly startOn: (port: number) => Effect.Effect<string, Error>
   readonly status: () => Effect.Effect<string | undefined>
   readonly stop: () => Effect.Effect<void, unknown>
-  readonly password: (value?: string) => Effect.Effect<string, unknown>
+  readonly password: () => Effect.Effect<string, unknown>
+  readonly rotatePassword: (value: string) => Effect.Effect<string, unknown>
   readonly register: (address: HttpServer.Address) => Effect.Effect<void, unknown, Scope.Scope>
 }
 
@@ -46,19 +47,25 @@ export const layer = Layer.effect(
     const passwordFile = path.join(directory, "password")
     const decodeRegistration = Schema.decodeUnknownEffect(Schema.fromJsonString(Registration))
 
-    const password = Effect.fn("cli.daemon.password")(function* (value?: string) {
-      const existing = yield* fs.readFileString(passwordFile).pipe(Effect.catch(() => Effect.succeed(undefined)))
-      if (value === undefined && existing) return existing
-
-      // Keep one private credential across server restarts so discovered clients
-      // can reconnect without exposing a password flag or environment variable.
-      const generated = value ?? randomBytes(32).toString("base64url")
-      // A random name opened with `wx` fails on a planted file or symlink instead of following it.
+    const readPassword = fs.readFileString(passwordFile).pipe(
+      Effect.flatMap((value) => value.length > 0 ? Effect.succeed(value) : Effect.fail(new Error("password-empty"))),
+    )
+    const password = Effect.fn("cli.daemon.password")(function* () {
+      const existing = yield* readPassword.pipe(Effect.catchReason("PlatformError", "NotFound", () => Effect.succeed(undefined)))
+      if (existing !== undefined) return existing
+      const generated = randomBytes(32).toString("base64url")
       const temp = `${passwordFile}.${randomUUID()}.tmp`
       yield* fs.makeDirectory(directory, { recursive: true })
-      yield* fs.writeFileString(temp, generated, { flag: "wx", mode: 0o600 })
-      yield* fs.rename(temp, passwordFile).pipe(Effect.tapError(() => fs.remove(temp).pipe(Effect.ignore)))
-      return generated
+      // Publish complete private bytes once. A losing initializer reads the winner rather than
+      // replacing a credential another server may already have loaded.
+      return yield* Effect.acquireUseRelease(
+        fs.writeFileString(temp, generated, { flag: "wx", mode: 0o600 }),
+        () => fs.link(temp, passwordFile).pipe(
+          Effect.catchReason("PlatformError", "AlreadyExists", () => Effect.void),
+          Effect.andThen(readPassword),
+        ),
+        () => fs.remove(temp).pipe(Effect.ignore),
+      )
     })
 
     const registration = Effect.fnUntraced(function* () {
@@ -219,6 +226,19 @@ export const layer = Layer.effect(
       yield* fs.remove(file).pipe(Effect.ignore)
     })
 
+    const rotatePassword = Effect.fn("cli.daemon.rotatePassword")(function* (value: string) {
+      if (value.length === 0) return yield* Effect.fail(new Error("password-empty"))
+      yield* stop()
+      yield* fs.makeDirectory(directory, { recursive: true })
+      const temp = `${passwordFile}.${randomUUID()}.tmp`
+      yield* Effect.acquireUseRelease(
+        fs.writeFileString(temp, value, { flag: "wx", mode: 0o600 }),
+        () => fs.rename(temp, passwordFile),
+        () => fs.remove(temp).pipe(Effect.ignore),
+      )
+      return value
+    })
+
     const register = Effect.fn("cli.daemon.register")(function* (address: HttpServer.Address) {
       const id = randomUUID()
       const temp = file + "." + id + ".tmp"
@@ -243,7 +263,7 @@ export const layer = Layer.effect(
       )
     })
 
-    return Service.of({ client, transport, start, startOn, status, stop, password, register })
+    return Service.of({ client, transport, start, startOn, status, stop, password, rotatePassword, register })
   }),
 )
 

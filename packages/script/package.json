@@ -25,6 +25,8 @@
     "./spawn-imports": "./src/spawn-imports.ts",
     "./omni": "./src/omni.ts",
     "./desktop-feed": "./src/desktop-feed.ts",
-    "./tree-sitter-prebuilds": "./src/tree-sitter-prebuilds.ts"
+    "./tree-sitter-prebuilds": "./src/tree-sitter-prebuilds.ts",
+    "./models-snapshot": "./src/models-snapshot.ts",
+    "./test-stability": "./src/test-stability.ts"
   }
 }

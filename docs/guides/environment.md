@@ -10,6 +10,27 @@ Switches that change what Orchestra does on the network or what it writes to dis
 | `ORCHESTRA_SERVER_PASSWORD` | Basic-auth password for `serve` and `web`. Read once at startup and then removed from the process environment, so MCP servers, language servers and terminals the server starts never see it. |
 | `ORCHESTRA_LOG_LEVEL` | `DEBUG`, `INFO` (default), `WARN` or `ERROR`. |
 
+## Environment inherited by tool commands
+
+Shell tools, tool prehooks, language servers and formatters receive a minimum environment: executable paths,
+home and temporary directories, locale, terminal settings, toolchain paths and certificate settings. Generic
+variables such as `DATABASE_URL`, `CONNSTR` and custom credentials are omitted unless the native host grants
+their exact names. Provider adapters and the Orchestra server keep their own environment.
+
+An embedding host can pass `ToolSafety.RuntimeProfile` with `environment: { inherit: ["DATABASE_URL"] }`
+to authorize that variable for a tool execution. Grants contain at most 64 exact variable names. Wildcards and
+runtime preload hooks such as `NODE_OPTIONS` or `LD_PRELOAD` are rejected. Project preferences and model tool
+arguments cannot grant this capability. A project `.env` file remains a separate source that the project's own
+application may read under its filesystem permissions.
+
+Explicit values passed to `process_control` or a Relay check are scoped to that command. They do not grant access
+to values in the parent environment. Runtime preload hooks are refused before any host launcher or Git preflight
+runs. Grants match names exactly on Linux and macOS, and case-insensitively on Windows.
+
+When migrating an integration, grant only the names required by the command. Debug logs list inherited grant
+names and omitted names; they never print the values. Credential-bearing proxy URLs are omitted by default
+and require the same explicit host grant if the command needs them.
+
 ## The .env editor
 
 The **.env** page in the sidebar's Advanced group edits a project's `.env` file. Its description reads **Your project's environment keys. Open, edit, and download a .env file.** It is separate from the switches above: those configure Orchestra, and this page edits the file your own project reads.

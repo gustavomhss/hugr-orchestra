@@ -40,7 +40,7 @@ import type { CasObject } from "@atlas/kernel"
 import { createDiskStore } from "../src/store.js"
 import type { DiskStore } from "../src/store.js"
 import { genPath, readSidecarSet } from "../src/sidecar.js"
-import type { CommitDecision, CommitResult, SidecarBase, SidecarCtx } from "../src/sidecar.js"
+import type { CommitResult, ProjectionDecision, SidecarBase, SidecarCtx } from "../src/sidecar.js"
 import { IDENTITY_SCHEMA } from "../src/identity-schema.js"
 import { commitSidecar } from "../src/sidecar-commit.js"
 import { createGovernedEmit } from "../src/governed-emit.js"
@@ -219,10 +219,10 @@ describe("#108 — the governed EMIT door across the same superseded publish", (
     let attempts = 0
     const store: DiskStore = {
       ...real,
-      commitProjection<T>(decide: (p: StoreProjection) => CommitDecision<T>): CommitResult<T> {
-        return real.commitProjection<T>((p) => {
+      commitProjection<T>(decide: ProjectionDecision<T>): CommitResult<T> {
+        return real.commitProjection<T>((p, pending) => {
           attempts += 1
-          const decision = decide(p)
+          const decision = decide(p, pending)
           // A rival publishes on top of the generation this attempt is about to link — the same shape that
           // made `mine` disown a staged row. The door's first commit targets generation 1, so the rival is 2.
           if (attempts === 1 && decision.next !== undefined)

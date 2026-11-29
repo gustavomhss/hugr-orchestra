@@ -30,7 +30,7 @@ export function reconcileActiveSessionStatuses(
  * server's current list; without it (the read failed) statuses stay as they are.
  */
 export function resyncAfterReconnect(
-  session: Pick<ServerSession, "data" | "setStatus" | "sync" | "open">,
+  session: Pick<ServerSession, "data" | "setStatus" | "resync" | "open">,
   active?: SessionActiveOutput,
   touched?: ReadonlySet<string>,
   removed?: ReadonlySet<string>,
@@ -41,11 +41,9 @@ export function resyncAfterReconnect(
   if (active) reconcileActiveSessionStatuses(session, active, touched)
   // A session that was never loaded has nothing stale; it loads when opened.
   const loaded = [...wasBusy, ...Object.keys(active ?? {})].filter((sessionID) => session.data.message[sessionID] !== undefined)
-  return Promise.all(
-    [...new Set([...session.open(), ...loaded])].filter((sessionID) => !removed?.has(sessionID)).map((sessionID) =>
-      session.sync(sessionID, { force: true }).catch(() => undefined),
-    ),
-  ).then(() => undefined)
+  return session.resync(
+    [...new Set([...session.open(), ...loaded])].filter((sessionID) => !removed?.has(sessionID)),
+  )
 }
 
 /** A session the server deleted: drop it from the home index and close its tabs, as an archive does. */
