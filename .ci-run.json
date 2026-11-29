@@ -1,1 +1,0 @@
-{"package":"desktop","packageSelector":"packages/desktop","directory":"apps/desktop","runner":"bun","args":["./src/main/activity-attestation-ipc.test.ts","--timeout","120000"],"env":{}}
