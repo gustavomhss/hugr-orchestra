@@ -1,0 +1,61 @@
+{
+  "role": "Deployment qualification for the isolated Actions Linux campaign. The separate case checkout supplies the TUI baseline and published workflow. Native Orchestra executes from this pinned runtime checkout.",
+  "runtimeCommit": "bb9a0c233d57ff3089f9011a89fda2eddf06fad0",
+  "runtimeBranch": "sol-cold-review",
+  "priorRuntime": "c1d34776050d33e1f8fa9efaf885c7ab15bd6ddb",
+  "guardBase": "d9785b747627c52e97b7647e94872973fb840c80",
+  "relayVersion": "ccb17349-52dd-41a1-ab0b-a87e673b80c4",
+  "hostQualification": [
+    {
+      "path": "modules/maestro/coordination/src/v2/workflow/settlement.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/bb9a0c233d57ff3089f9011a89fda2eddf06fad0/modules/maestro/coordination/src/v2/workflow/settlement.ts#L54-L84",
+      "requirement": "The host stops before the arm transition on missing, stale and failed cold-review acquisition. The no-code-receipt hold is durable and is the handoff for C. A captured failure on the native cold-review preflight never spends a Relay retry."
+    },
+    {
+      "path": "modules/maestro/coordination/src/v2/workflow/settlement.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/bb9a0c233d57ff3089f9011a89fda2eddf06fad0/modules/maestro/coordination/src/v2/workflow/settlement.ts#L291-L369",
+      "requirement": "Scoped package verification derives the named test path, invokes Bun from its package, passes real Linux Actions CI markers and validates exact JUnit case paths and counts."
+    },
+    {
+      "path": "modules/maestro/coordination/src/v2/tools/review.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/bb9a0c233d57ff3089f9011a89fda2eddf06fad0/modules/maestro/coordination/src/v2/tools/review.ts#L328-L334",
+      "requirement": "The trusted operator presents external C via ReviewRepoCI.capture. On code review the native artifact head is the result tree object. No receipt property belongs in the tool submission. Signed C requires job and workflow conclusions success on the same run and attempt."
+    },
+    {
+      "path": "packages/core/src/review-toolkit/repo-ci.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/bb9a0c233d57ff3089f9011a89fda2eddf06fad0/packages/core/src/review-toolkit/repo-ci.ts#L44-L86",
+      "requirement": "Match the canonical Actions root, verify the envelope outside the checkout and match exact result tree and approved base. The operator signs no C for the active validation before the terminal review HOLD."
+    },
+    {
+      "path": "modules/maestro/coordination/src/v2/workflow/review.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/bb9a0c233d57ff3089f9011a89fda2eddf06fad0/modules/maestro/coordination/src/v2/workflow/review.ts#L177-L207",
+      "requirement": "Code-review receipt lookup checks hostedChecksDigest against the currently captured signed evidence. Do not accept an earlier or unrelated review."
+    }
+  ],
+  "actions": [
+    {
+      "status": "PASS",
+      "attempt": 1,
+      "operation": "three exact Maestro tests",
+      "run": 46217883661,
+      "job": 141205972669,
+      "cleanupJob": 141206263444,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46217883661/job/141205972669",
+      "sourceSHA": "bb9a0c233d57ff3089f9011a89fda2eddf06fad0",
+      "snapshotSHA": "682b14126b7da8a8c11d1efb58f59769be178299",
+      "passes": 20,
+      "failures": 0
+    },
+    {
+      "status": "PASS",
+      "attempt": 1,
+      "operation": "whole-workspace typecheck",
+      "run": 46217632111,
+      "job": 141205203095,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46217632111/job/141205203095",
+      "sourceSHA": "bb9a0c233d57ff3089f9011a89fda2eddf06fad0",
+      "tasksPassed": 31
+    }
+  ],
+  "workspaceCustody": "Use a single-purpose candidate checkout. At terminal HOLD, prohibit every other writer to the worktree and hosted receipt location until the exact resumed settlement ends. Verify candidate tree and held Task identity before C, native review and resume. Any drift, missing approval or unverifiable proof holds. No tests outside GitHub Actions Linux."
+}
