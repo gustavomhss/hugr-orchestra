@@ -4,34 +4,53 @@ on:
   workflow_dispatch:
     inputs:
       source_sha:
-        description: Exact source of the retained Mac Intel bundle
+        description: Exact dev commit to package for the Mac demonstration
         required: true
         type: string
 
 permissions:
   contents: read
-  actions: read
 
 jobs:
   mac-preview:
-    name: Read the local cache in the retained Mac Intel Desktop
+    name: Package current dev for Mac Intel
     runs-on: macos-15-intel
-    timeout-minutes: 12
+    timeout-minutes: 35
     defaults:
       run:
         shell: bash
     steps:
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+      - name: Checkout the requested source
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          bun-version: 1.3.14
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+          ref: ${{ inputs.source_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Setup Bun
+        uses: ./.github/actions/setup-bun
+        with:
+          install-flags: --frozen-lockfile
+      - name: Prepare exact-source Omni
+        uses: ./.github/actions/omni-binaries
+      - name: Build actual macOS Desktop side by side
+        working-directory: apps/desktop
+        env:
+          DESKTOP_PR_HEAD: ${{ inputs.source_sha }}
+        run: bun test/omni-smoke/build.ts
+      - name: Archive app bundle and build provenance
+        working-directory: apps/desktop
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/activity-monitor"
+          ditto -c -k --sequesterRsrc --keepParent 'dist/mac/HuGR Orchestra Beta.app' "$RUNNER_TEMP/activity-monitor/orchestra-mac-intel.zip"
+          cp .omni-desktop-evidence/build.json "$RUNNER_TEMP/activity-monitor/"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: activity-monitor-mac-intel
-          run-id: 46315041937
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/activity-monitor
-      - name: Extract the retained app bundle
-        run: ditto -x -k "$RUNNER_TEMP/activity-monitor/orchestra-mac-intel.zip" "$RUNNER_TEMP/activity-monitor"
+          path: ${{ runner.temp }}/activity-monitor/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
       - name: Measure startup and read the declared cache in packaged Desktop
         env:
           SOURCE_SHA: ${{ inputs.source_sha }}
@@ -44,9 +63,6 @@ jobs:
           const evidence = process.cwd()
           const build = await Bun.file(join(evidence, "build.json")).json()
           assert.equal(build.sourceSHA, process.env.SOURCE_SHA)
-          const bundle = join(evidence, "HuGR Orchestra Beta.app/Contents")
-          build.resources = join(bundle, "Resources")
-          build.executable = join(bundle, "MacOS/HuGR Orchestra Beta")
           const versionManifest = await Bun.file(join(build.resources, "cli/manifest.json")).json()
           const binary = versionManifest.artifacts.find((entry: { target: string }) => entry.target === "darwin-x64-baseline")
           assert.ok(binary)
@@ -152,6 +168,12 @@ jobs:
               const sidebarReadyMs = Math.round(performance.now() - started)
               if (expanded === "false") await click("Extensions toggle", extensions)
               await click("Monitor", `document.querySelector('#orchestra-advanced-navigation button[aria-label="Monitor"]')`)
+              const hostCPU = await waitFor("real host CPU on first Monitor visit", () => evaluate<string>(`(() => {
+                const row = document.querySelector('.activity-cpu');
+                const value = row?.querySelector('strong')?.textContent.trim();
+                return value?.includes('%') && row?.textContent.includes('node.os.cpus') ? value : undefined;
+              })()`), 25_000)
+              console.log(`Packaged Monitor showed host CPU ${hostCPU} before any manual reading`)
               assert.equal(requests.length, 0)
               await click("Read cache usage", '[...document.querySelectorAll("#activity-panel button")].find((button) => button.textContent.trim() === "Read cache usage")')
               const readingRequest = await waitFor("explicit disk request", async () => requests.find((entry) => entry.request.method === "POST"), 20_000).catch(async (error) => {
@@ -188,7 +210,7 @@ jobs:
               assert.deepEqual(requests.map((entry) => `${entry.request.method} ${entry.path}`), ["POST /api/activity/disk/cache/read"])
               const picture = await send<{ data: string }>("Page.captureScreenshot", { format: "png", captureBeyondViewport: false })
               await Bun.write(join(evidence, "monitor-mac-cache.png"), Buffer.from(picture.data, "base64"))
-              await Bun.write(join(evidence, "mac-first-use.json"), JSON.stringify({ source: build.sourceSHA, versionMs, sidebarReadyMs, cacheBytes: reading.observedBytes, state: reading.state, entries: reading.entries, issueCount: reading.issueCount, requests: requests.map((entry) => `${entry.request.method} ${entry.path}`) }, null, 2))
+              await Bun.write(join(evidence, "mac-first-use.json"), JSON.stringify({ source: build.sourceSHA, versionMs, sidebarReadyMs, hostCPU, cacheBytes: reading.observedBytes, state: reading.state, entries: reading.entries, issueCount: reading.issueCount, requests: requests.map((entry) => `${entry.request.method} ${entry.path}`) }, null, 2))
               console.log(`Packaged Desktop sidebar ready in ${sidebarReadyMs} ms and cache returned ${reading.observedBytes} B (${reading.state}, ${reading.entries} entries, ${reading.issueCount} gaps)`)
             } finally {
               socket.close()
