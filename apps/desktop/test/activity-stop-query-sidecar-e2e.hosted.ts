@@ -219,7 +219,7 @@ async function child() {
     assert.equal(await window.webContents.executeJavaScript(`window.api.stopActivityQuery(window.fixtureServer, "query-selected")`), undefined,
       "default native button must cancel")
     const details = await readFile(join(root, "query-dialog-detail.txt"), "utf8")
-    for (const value of ["ENTERING STOP", "KEPT OUT", "query-selected", "query-kept", selected.recordID, kept.recordID,
+    for (const value of ["Scope: owned isolated activity cohort", "ENTERING STOP", "KEPT OUT", "query-selected", "query-kept", selected.recordID, kept.recordID,
       preview.selected[0]!.treeID, preview.kept[0]!.treeID, ...preview.selected[0]!.members, ...preview.kept[0]!.members])
       assert.ok(details.includes(value), `native query dialog must show ${value}`)
     assert.equal(reservations().length, 0, "cancel must not reserve a batch")
