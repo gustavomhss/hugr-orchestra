@@ -242,16 +242,19 @@ export function createMainWindow(id: string = randomUUID(), splash = false) {
   registerWindow(win, id)
   registerAppDockWindow(win)
   wireFullscreen(win)
-  loadWindow(win, splash ? "index.html?splash" : "index.html")
-  wireZoom(win)
 
   const show = () => {
-    if (!win.isDestroyed() && !win.isVisible()) win.show()
+    if (win.isDestroyed()) return
+    win.removeListener("ready-to-show", show)
+    win.webContents.removeListener("did-finish-load", show)
+    if (!win.isVisible()) win.show()
   }
   win.once("ready-to-show", show)
   // Wayland can withhold the first frame while the window is hidden. Show the loaded splash in that case.
   if (process.platform === "linux") win.webContents.once("did-finish-load", show)
 
+  loadWindow(win, splash ? "index.html?splash" : "index.html")
+  wireZoom(win)
   return win
 }
 
