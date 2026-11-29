@@ -9,6 +9,7 @@ import { LayerNode } from "@orchestra/core/effect/layer-node"
 import { EventV2 } from "@orchestra/core/event"
 import { FSUtil } from "@orchestra/core/fs-util"
 import { Watcher } from "@orchestra/core/filesystem/watcher"
+import { WindowsWatcher } from "../../src/filesystem/windows-watcher"
 import { Location } from "@orchestra/core/location"
 import { AbsolutePath } from "@orchestra/core/schema"
 import { location } from "../fixture/location"
@@ -20,6 +21,35 @@ const describeWatcher = Watcher.hasNativeBinding() ? describe : describe.skip
 type WatcherEvent = { file: string; event: "add" | "change" | "unlink" }
 
 const it = testEffect(AppNodeBuilder.build(LayerNode.group([FSUtil.node, EventV2.node])))
+
+test.skipIf(process.platform !== "win32")("Windows watcher preserves ignores and closes concurrent subscriptions", async () => {
+  await using tmp = await tmpdir()
+  const events: { path: string; type: string }[] = []
+  const changed = Promise.withResolvers<void>()
+  const allowed = path.join(tmp.path, "pkg", "build", "source.txt")
+  const hidden = ["blocked/file.txt", "pkg/node_modules/dependency.js", "output.log", "private/file.txt"]
+  await fs.mkdir(path.dirname(allowed), { recursive: true })
+  await Promise.all(hidden.map((file) => fs.mkdir(path.dirname(path.join(tmp.path, file)), { recursive: true })))
+  const subscription = await WindowsWatcher.subscribe(tmp.path, (error, batch) => {
+    if (error) return changed.reject(error)
+    events.push(...batch)
+    if (batch.some((item) => item.path === allowed)) changed.resolve()
+  }, { ignore: ["BLOCKED", "**/node_modules/**", "**/*.log", path.join(tmp.path, "private")] })
+  try {
+    await Promise.all(hidden.map((file) => fs.writeFile(path.join(tmp.path, file), "ignored")))
+    await fs.writeFile(allowed, "source")
+    await changed.promise
+    await Promise.all([subscription.unsubscribe(), subscription.unsubscribe()])
+    expect(events.length).toBeGreaterThan(0)
+    expect(events.every((event) => event.path === allowed)).toBe(true)
+    const count = events.length
+    await fs.writeFile(allowed, "after close")
+    await Bun.sleep(100)
+    expect(events).toHaveLength(count)
+  } finally {
+    await subscription.unsubscribe()
+  }
+})
 
 test("closes pending watcher subscriptions after they resolve", async () => {
   let resolve: (subscription: { unsubscribe: () => Promise<void> }) => void = () => {}
@@ -84,7 +114,7 @@ function provide(directory: string, vcs?: Location.Interface["vcs"]) {
 
 function withTmp<A, E, R>(
   f: (directory: string, vcs?: Location.Interface["vcs"]) => Effect.Effect<A, E, R>,
-  options?: { git?: boolean; init?: (directory: string) => Promise<void> },
+  options?: { git?: boolean; init?: (directory: string) => Promise<void>; directory?: (directory: string) => string },
 ) {
   return Effect.acquireRelease(
     Effect.promise(async () => {
@@ -100,7 +130,10 @@ function withTmp<A, E, R>(
       return { tmp, vcs: { type: "git" as const, store: AbsolutePath.make(path.join(tmp.path, ".git")) } }
     }),
     ({ tmp }) => Effect.promise(() => tmp[Symbol.asyncDispose]()),
-  ).pipe(Effect.flatMap(({ tmp, vcs }) => f(tmp.path, vcs).pipe(provide(tmp.path, vcs))))
+  ).pipe(Effect.flatMap(({ tmp, vcs }) => {
+    const directory = options?.directory?.(tmp.path) ?? tmp.path
+    return f(directory, vcs).pipe(provide(directory, vcs))
+  }))
 }
 
 function wait(check: (event: WatcherEvent) => boolean) {
@@ -178,6 +211,86 @@ function ready(directory: string) {
 }
 
 describeWatcher("Watcher", () => {
+  it.live.skipIf(process.platform !== "win32")("watches CRUD and Git HEAD through a junction root", () =>
+    withTmp(
+      (alias) => Effect.gen(function* () {
+        const afs = yield* FSUtil.Service
+        const directory = yield* Effect.promise(() => fs.realpath(alias))
+        yield* Effect.addFinalizer(() => Effect.promise(() => fs.unlink(alias)))
+        yield* ready(alias)
+        const file = path.join(alias, "through-junction.txt")
+        for (const item of [
+          { event: "add" as const, trigger: afs.writeFileString(file, "a") },
+          { event: "change" as const, trigger: afs.writeFileString(file, "b") },
+          { event: "unlink" as const, trigger: afs.remove(file) },
+        ]) {
+          expect(yield* nextUpdate((event) => event.file === file && event.event === item.event, item.trigger))
+            .toEqual({ file, event: item.event })
+        }
+        const head = path.join(directory, ".git", "HEAD")
+        yield* nextUpdate(
+          (event) => event.file === head,
+          afs.readFileString(head).pipe(Effect.flatMap((text) => afs.writeFileString(head, text))),
+        )
+      }),
+      {
+        git: true,
+        init: async (directory) => { await fs.symlink(directory, `${directory}-junction`, "junction") },
+        directory: (directory) => `${directory}-junction`,
+      },
+    ),
+  )
+
+  it.live("releases subscriptions with pending file notifications", () =>
+    Effect.forEach(
+      Array.from({ length: 25 }, (_, index) => index),
+      (index) => withTmp(
+        (directory) => Effect.gen(function* () {
+          const fs = yield* FSUtil.Service
+          yield* ready(directory)
+          const writer = yield* fs.writeFileString(path.join(directory, "racing.txt"), String(index)).pipe(
+            Effect.andThen(Effect.yieldNow),
+            Effect.forever,
+            Effect.forkScoped,
+          )
+          yield* Effect.yieldNow
+          // The scope closes the subscriptions while native notifications can still be pending.
+          yield* Fiber.interrupt(writer)
+        }),
+        { git: true },
+      ).pipe(Effect.scoped),
+      { discard: true },
+    ),
+    30_000,
+  )
+
+  it.live("publishes rename and replacement-save events", () =>
+    withTmp(
+      (directory) => Effect.gen(function* () {
+        const fs = yield* FSUtil.Service
+        const original = path.join(directory, "before.txt")
+        const renamed = path.join(directory, "after.txt")
+        const replacement = path.join(directory, "replacement.txt")
+        yield* ready(directory)
+        yield* nextUpdate((event) => event.file === original, fs.writeFileString(original, "original"))
+        const removed = yield* wait((event) => event.file === original && event.event === "unlink")
+        yield* nextUpdate(
+          (event) => event.file === renamed && event.event === "add",
+          fs.rename(original, renamed),
+        )
+        yield* Deferred.await(removed.deferred)
+        yield* Fiber.interrupt(removed.fiber)
+        yield* fs.writeFileString(replacement, "replacement")
+        yield* nextUpdate(
+          (event) => event.file === renamed && (event.event === "add" || event.event === "change"),
+          fs.rename(replacement, renamed),
+        )
+        expect(yield* fs.readFileString(renamed)).toBe("replacement")
+      }),
+      { git: true },
+    ),
+  )
+
   it.live("publishes root create, update, and delete events", () =>
     withTmp(
       (directory) =>
