@@ -6,9 +6,14 @@ import { HttpRouter, HttpServer } from "effect/unstable/http"
 import { dockerResult } from "../activity-docker-process-fixture"
 import { parse } from "./assertions"
 import { exerciseProbeDirectory } from "./environment"
+import { recoveryFixture } from "./recovery-fixture"
 import type { ActiveScenario, BackendApp, CallResult, CaptureMode, RequestSpec } from "./types"
 
-export type ExerciseApp = BackendApp & { readonly dispose: () => Promise<void>; ready?: Promise<void> }
+export type ExerciseApp = BackendApp & {
+  readonly dispose: () => Promise<void>
+  readonly holdRecovery: ReturnType<typeof recoveryFixture>["hold"]
+  ready?: Promise<void>
+}
 
 const credentials = { username: "orchestra", password: "secret" }
 const dockerArgs = ["container", "ls", "--all", "--no-trunc", "--size", "--format", "json"]
@@ -44,15 +49,18 @@ const STREAM_CHUNK_DEADLINE_MS = 10_000
  * Basic auth on; without one the server runs open, as it does for a local desktop.
  */
 export function makeApp(options: { auth: boolean; docker?: boolean }): ExerciseApp {
+  const recovery = recoveryFixture()
   const web = HttpRouter.toWebHandler(
     createRoutes({
       password: options.auth ? credentials.password : undefined,
-      host: options.docker ? [{ id: "docker-http-fixture", replacements: [[AppProcess.node, exerciseProcess]] }] : undefined,
+      host: [recovery.contribution,
+        ...(options.docker ? [{ id: "docker-http-fixture", replacements: [[AppProcess.node, exerciseProcess]] as const }] : [])],
     }).pipe(Layer.provide(HttpServer.layerServices)),
     { disableLogger: true, memoMap: Layer.makeMemoMapUnsafe() },
   )
   return {
     dispose: web.dispose,
+    holdRecovery: recovery.hold,
     request: (input, init) =>
       web.handler(
         input instanceof Request ? input : new Request(new URL(input, "http://localhost"), init),

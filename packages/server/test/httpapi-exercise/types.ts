@@ -56,7 +56,7 @@ export type BackendApp = {
 export type SessionInfo = { id: string }
 export type ProjectInfo = { id: string; directory: string }
 
-/** Effect-native helpers available while setting up and asserting a scenario. Every helper goes through the HTTP API. */
+/** Effect-native helpers for HTTP setup/assertions, plus explicit journal evidence for interrupted-execution fixtures. */
 export type ScenarioContext = {
   directory: string | undefined
   headers: (extra?: Record<string, string>) => Record<string, string>
@@ -64,7 +64,10 @@ export type ScenarioContext = {
   /** Creates a session in the scenario directory (`POST /api/session`). The V2 create payload has no title. */
   session: (input?: { title?: string }) => Effect.Effect<SessionInfo>
   /** Sends one request in the scenario's Location and returns it unjudged. */
-  observe: (method: Lowercase<Method> | Method, path: string, body?: unknown) => Effect.Effect<CallResult>
+  observe: (method: Lowercase<Method> | Method, path: string, body?: unknown,
+    auth?: "missing" | "invalid") => Effect.Effect<CallResult>
+  /** Leave a dispatched tool without a result in this application's real journal; never invent a success receipt. */
+  holdRecovery: (sessionID: string) => Effect.Effect<{ attemptID: string; callID: string }>
   /** Resolves the scenario directory's project (`GET /api/location`). */
   project: () => Effect.Effect<ProjectInfo>
 }

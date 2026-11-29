@@ -102,7 +102,7 @@ export const before = Effect.fn("ToolSafetyGit.before")(function* (input: {
     }
     if (tokens[0] === "command") {
       tokens.shift()
-      if (tokens[0] === "-p") tokens.shift()
+      if (tokens.at(0) === "-p") tokens.shift()
     }
     if (tokens[0] === "cd") {
       if (tokens.length !== 2) return yield* new ToolSafety.Denied({ reason: "git-hygiene-cwd-unparsed" })

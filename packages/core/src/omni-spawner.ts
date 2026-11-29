@@ -104,7 +104,7 @@ export const make = Effect.fnUntraced(function* (input: {
     const reason = unsupported(command)
     if (reason === undefined && command._tag === "StandardCommand") {
       const cwd = yield* input.cwd(command.options)
-      const currentIsolate = activityIsolationRequested(command)
+      const currentIsolate = ActivityIsolationPolicy.activityIsolationRequested(command)
       if (isolate && !currentIsolate) return yield* PlatformError.badArgument({
         module: "ChildProcess",
         method: "spawn",

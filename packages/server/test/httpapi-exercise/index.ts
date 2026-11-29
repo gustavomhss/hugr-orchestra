@@ -57,6 +57,7 @@ import { credentialScenarios } from "./credential"
 import { activityScenarios } from "./activity"
 import { sessionActivityScenarios } from "./session-activity"
 import { sessionOperationScenarios } from "./session-operations"
+import { sessionRecoveryScenarios } from "./session-recovery"
 import { ragStudioScenarios } from "./rag-studio"
 
 export const scenarios: Scenario[] = [
@@ -87,6 +88,7 @@ export const scenarios: Scenario[] = [
   ...activityScenarios,
   ...sessionActivityScenarios,
   ...sessionOperationScenarios,
+  ...sessionRecoveryScenarios,
   ...projectScenarios,
   ...ragStudioScenarios,
   http.protected

@@ -55,7 +55,10 @@ type Disk = {
   readonly get: (hash: string) => unknown
   readonly commitProjection: <T>(decide: (projection: Projection, pending: readonly { readonly payload: Entry }[]) => Decision<T>) => Commit<T>
 }
-type Entry = { readonly seat: string; readonly row: Row; readonly at: string; readonly base?: string }
+type Entry = {
+  readonly seat: string; readonly row: Row; readonly at: string; readonly base?: string
+  readonly source?: Readonly<Record<string, unknown>>
+}
 type Api = {
   readonly createDiskStore: (casPath: string) => Disk
   readonly rehydrateProjection: (disk: Disk) => Projection

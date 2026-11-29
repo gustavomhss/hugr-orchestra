@@ -3,9 +3,41 @@ import fs from "node:fs/promises"
 import { expect } from "bun:test"
 import { Effect, Fiber } from "effect"
 import { PermissionV2 } from "@orchestra/core/permission"
+import { SessionRecovery } from "@orchestra/core/session/recovery"
+import { Harness } from "@orchestra/core/test/session-runner-harness"
 import { HostFilesystem } from "./fixture/host-filesystem"
 
 const filesystem = HostFilesystem.make()
+
+filesystem.it.live("a completed filesystem effect without its SDK result remains held and cannot run again", () =>
+  Effect.gen(function* () {
+    const sessions = yield* filesystem.setup(filesystem.denyExternal)
+    filesystem.state.during = async (options) => {
+      await filesystem.gates(options, {
+        tool: "Write", args: Object.freeze(filesystem.fileInput("Write", filesystem.paths.insideFile)),
+        id: "missing-result", effect: filesystem.write(filesystem.paths.insideFile), withholdResult: true,
+      })
+    }
+    const error = yield* filesystem.run.pipe(Effect.flip)
+    expect(error).toBeInstanceOf(SessionRecovery.RequiredError)
+    expect(filesystem.state.scenarioCompleted).toBe(true)
+    expect(filesystem.state.effects).toBe(1)
+    expect(yield* Effect.promise(() => Bun.file(filesystem.paths.insideFile).text())).toBe("SDK EFFECT")
+    const held = yield* filesystem.recovery
+    expect(held.state).toBe("held")
+    expect(held.attempt?.phase).toBe("held")
+    expect(held.attempt?.reason).toBe("tool-outcome-unknown")
+    expect(held.attempt?.tools).toEqual([
+      { callID: "missing-result", name: "write", executor: "host", outcome: "unknown" },
+    ])
+    expect(yield* sessions.resume(Harness.sessionID).pipe(Effect.flip)).toMatchObject({
+      _tag: "SessionRecovery.RequiredError", attemptID: held.attempt?.id,
+    })
+    expect(filesystem.state.options).toHaveLength(1)
+    expect(filesystem.state.effects).toBe(1)
+    expect(yield* filesystem.recovery).toEqual(held)
+  }),
+)
 
 for (const tool of ["Read", "Write", "Glob", "Grep"]) {
   filesystem.it.live(`${tool} refuses a relative escape even when external and action permissions allow`, () =>
