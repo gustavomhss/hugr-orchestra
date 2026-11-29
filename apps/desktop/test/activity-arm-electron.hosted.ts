@@ -231,9 +231,11 @@ async function parent() {
     const withoutArtifactRegistration = launchBroker(absentFrame)
     brokers.push(withoutArtifactRegistration)
     await ready(absentSigner)
-    const absentKey = ActivityPrivateChannel.keyFromFrame(absentFrame)
+    const absentRootKey = ActivityPrivateChannel.keyFromFrame(absentFrame)
     absentFrame.fill(0)
-    assert.ok(absentKey)
+    assert.ok(absentRootKey)
+    const absentKey = ArtifactCustodyChannel.deriveKey(absentRootKey)
+    absentRootKey.fill(0)
     const absentArtifact = ArtifactCustodyChannel.client(absentKey, (incoming) => artifactUnixRequest(socketPath, incoming))
     absentKey.fill(0)
     await assert.rejects(() => absentArtifact.publish({ registrationID: "installed-artifact", hash: xlsxHash, data: xlsx }),
