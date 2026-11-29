@@ -9,6 +9,7 @@ on:
       - omni-stop-proof
     paths:
       - "native/omni/**"
+      - ".github/workflows/omni.yml"
   pull_request:
     types: [opened, synchronize, reopened, labeled]
     paths:
