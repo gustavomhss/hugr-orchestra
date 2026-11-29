@@ -313,6 +313,7 @@ const layer = Layer.effect(
                   binding: bound.binding,
                   settlement,
                   agentID: bound.executionSessionID,
+                  ...(packet ? { skipJudgesAfterFailedCommand: true } : {}),
                   revalidate: () => Effect.gen(function* () {
                     yield* placement.revalidate
                     yield* placement.verifyIndex()
