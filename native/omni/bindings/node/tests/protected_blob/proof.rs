@@ -36,5 +36,12 @@ pub fn run() {
     std::fs::set_permissions(base.join("worktrees/registered"), std::fs::Permissions::from_mode(0o700)).unwrap();
     assert_eq!(std::fs::read(outside.join("sentinel")).unwrap(), b"preserved");
     assert_eq!(blob::read(&root, "registered", &identity, digest, 5).unwrap(), b"hello");
+    let registered = base.join("worktrees/registered");
+    std::fs::rename(&registered, base.join("worktrees/retired")).unwrap();
+    std::fs::create_dir(&registered).unwrap();
+    std::fs::set_permissions(&registered, std::fs::Permissions::from_mode(0o700)).unwrap();
+    assert!(blob::read(&root, "registered", &identity, digest, 5).is_err());
+    assert!(blob::publish(&root, "registered", &identity, digest, b"hello").is_err());
+    assert_eq!(std::fs::read(base.join("worktrees/retired/.orchestra-artifacts").join(digest)).unwrap(), b"hello");
     std::fs::remove_dir_all(base).unwrap();
 }
