@@ -1,7 +1,7 @@
 import { constants, type Stats } from "node:fs"
 import { chmod, lstat, mkdir, open, readFile, statfs, unlink } from "node:fs/promises"
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http"
-import type { Socket } from "node:net"
+import Net, { type Socket } from "node:net"
 import path from "node:path"
 
 const usage = "orchestra-activity-custody --root <absolute path> --socket </run/.../custody.sock>"
@@ -122,65 +122,67 @@ export async function launch(args: readonly string[]) {
       readPeer ? stopCredential : undefined,
     ))
     if (readPeer) {
-      const stopConnections = new Map<object, {
-        readonly peer: { pid: number; startTicks: string }
-        readonly timer: ReturnType<typeof setTimeout>
-        readonly chunks: Uint8Array[]
-        size: number
-        busy: boolean
-      }>()
+      const stopConnections = new Set<Socket>()
       const stopTasks = new Set<Promise<void>>()
-      const stopServer = yield* Effect.try(() => Bun.listen({
-        unix: stopPath,
-        socket: {
-          open(connection) {
-            const peer = readPeer(connection.fd)
-            if (!peer || stopConnections.size >= 32) { connection.end("0"); return }
-            const timer = setTimeout(() => connection.terminate(), 5_000)
-            stopConnections.set(connection, { peer, timer, chunks: [], size: 0, busy: false })
-          },
-          data(connection, bytes) {
-            const state = stopConnections.get(connection)
-            if (!state || state.busy) return
-            state.size += bytes.length
-            if (state.size > 1024) { state.busy = true; connection.end("0"); return }
-            state.chunks.push(Uint8Array.from(bytes))
-            const newline = bytes.indexOf(10)
-            if (newline < 0) return
-            state.busy = true
-            if (newline !== bytes.length - 1) { connection.end("0"); return }
-            const task = (async () => {
-              try {
-                const text = new TextDecoder("utf-8", { fatal: true }).decode(Buffer.concat(state.chunks))
-                const request = ActivityStopCredential.decodeConsume(JSON.parse(text.slice(0, -1)))
-                const accepted = request && await stopCredential.consume(request, state.peer)
-                connection.end(accepted ? "1" : "0")
-              } catch {
-                connection.end("0")
-              }
-            })().finally(() => stopTasks.delete(task))
-            stopTasks.add(task)
-          },
-          close(connection) {
-            const state = stopConnections.get(connection)
-            if (!state) return
-            clearTimeout(state.timer)
-            stopConnections.delete(connection)
-          },
-          error(connection) { connection.terminate() },
-        },
-      }))
+      const stopServer = Net.createServer({ allowHalfOpen: true }, (connection) => {
+        connection.on("error", () => connection.destroy())
+        if (stopConnections.size >= 32) { connection.destroy(); return }
+        // Bun exposes the descriptor on the raw net socket handle before HTTP wraps it.
+        const handle: unknown = Reflect.get(connection, "_handle")
+        const fd: unknown = (handle && typeof handle === "object" ? Reflect.get(handle, "fd") : undefined)
+          ?? Reflect.get(connection, "fd")
+        const peer = typeof fd === "number" && Number.isInteger(fd) && fd >= 0 ? readPeer(fd) : undefined
+        if (!peer) { connection.destroy(); return }
+        const chunks: Buffer[] = []
+        let size = 0
+        const timer = setTimeout(() => connection.destroy(), 5_000)
+        stopConnections.add(connection)
+        connection.once("close", () => {
+          clearTimeout(timer)
+          stopConnections.delete(connection)
+        })
+        connection.on("data", (bytes: Buffer) => {
+          size += bytes.length
+          if (size > 1024) { connection.destroy(); return }
+          chunks.push(bytes)
+        })
+        connection.once("end", () => {
+          if (connection.destroyed) return
+          const task = (async () => {
+            try {
+              const text = new TextDecoder("utf-8", { fatal: true }).decode(Buffer.concat(chunks))
+              if (text.indexOf("\n") !== text.length - 1 || text.length === 0) { connection.end("0"); return }
+              const request = ActivityStopCredential.decodeConsume(JSON.parse(text.slice(0, -1)))
+              const accepted = request && await stopCredential.consume(request, peer)
+              connection.end(accepted ? "1" : "0")
+            } catch {
+              connection.end("0")
+            }
+          })().finally(() => stopTasks.delete(task))
+          stopTasks.add(task)
+        })
+      })
       const stopIdentity: { value?: Stats } = {}
       yield* Effect.addFinalizer(() => Effect.promise(async () => {
-        stopServer.stop(true)
-        for (const state of stopConnections.values()) clearTimeout(state.timer)
+        const closing = new Promise<void>((resolve) => { stopServer.close(() => resolve()) })
+        stopConnections.forEach((connection) => connection.destroy())
+        await closing
         await Promise.allSettled(stopTasks)
         const current = await missingOrStat(stopPath)
         if (current && stopIdentity.value && current.dev === stopIdentity.value.dev && current.ino === stopIdentity.value.ino && current.isSocket())
           await unlink(stopPath)
       }))
-      stopIdentity.value = yield* Effect.tryPromise(() => lstat(stopPath))
-      yield* Effect.tryPromise(() => chmod(stopPath, 0o666))
+      yield* Effect.tryPromise(async () => {
+        await new Promise<void>((resolve, reject) => {
+          stopServer.once("error", reject)
+          stopServer.listen(stopPath, () => {
+            stopServer.off("error", reject)
+            resolve()
+          })
+        })
+        stopIdentity.value = await lstat(stopPath)
+        await chmod(stopPath, 0o666)
+      }).pipe(Effect.uninterruptible)
     }
     const connections = new Set<Socket>()
     const requests = new Set<Promise<void>>()

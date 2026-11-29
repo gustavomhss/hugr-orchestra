@@ -46,7 +46,7 @@ export async function authenticateStopBootstrap(
       let acceptance: boolean | undefined
       const abort = () => outgoing.destroy()
       deadline.addEventListener("abort", abort, { once: true })
-      outgoing.once("connect", () => outgoing.write(body))
+      outgoing.once("connect", () => outgoing.end(body))
       outgoing.on("data", (bytes: Buffer) => {
         if (acceptance !== undefined || bytes.length !== 1 || bytes[0] !== 0x31) {
           acceptance = false
