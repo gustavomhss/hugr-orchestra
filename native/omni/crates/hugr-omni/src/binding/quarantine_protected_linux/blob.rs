@@ -8,8 +8,11 @@ use std::ffi::CString;
 use std::fs::File;
 use std::io::{self, Read, Write};
 use std::os::fd::{AsRawFd, FromRawFd, OwnedFd};
+use std::path::PathBuf;
 
 const LIMIT: usize = 16 * 1024 * 1024;
+const STORE_LIMIT: u64 = 256 * 1024 * 1024;
+const STORE_ENTRIES: usize = 4096;
 
 /// The host must persist this identity with the approved registration before use.
 pub fn worktree_identity(root_path: &str, worktree_component: &str) -> io::Result<String> {
@@ -47,6 +50,29 @@ pub fn publish(
     let artifacts = super::child(&worktree, ".orchestra-artifacts", dev)?;
     let root_id = super::identity(&root, dev)?;
     let artifacts_id = super::identity(&artifacts, dev)?;
+    // flock on the pinned directory serializes publishers across processes without adding a
+    // persistent lock file to the object namespace.
+    // SAFETY: artifacts is a live directory descriptor; flock only changes its advisory lock.
+    if unsafe { libc::flock(artifacts.as_raw_fd(), libc::LOCK_EX) } != 0 {
+        return Err(io::Error::last_os_error());
+    }
+    let (stored_bytes, stored_entries) = census(&artifacts, dev)?;
+    if existing(&artifacts, dev, digest, data)? {
+        // SAFETY: artifacts is the live directory descriptor whose entry was inspected above.
+        if unsafe { libc::fsync(artifacts.as_raw_fd()) } != 0
+            || !same_location(root_path, worktree_component, dev, &root_id, expected, &artifacts_id)
+        {
+            return Ok(Publication::Unknown);
+        }
+        return Ok(Publication::Existing);
+    }
+    if stored_entries >= STORE_ENTRIES
+        || stored_bytes
+            .checked_add(data.len() as u64)
+            .is_none_or(|n| n > STORE_LIMIT)
+    {
+        return Err(super::error("protected blob store quota exceeded"));
+    }
     // SAFETY: artifacts is a pinned protected directory; O_TMPFILE creates an unnamed regular file there.
     let fd = unsafe {
         libc::openat(
@@ -175,6 +201,72 @@ fn directories(root_path: &str, worktree_component: &str) -> io::Result<(OwnedFd
     let worktrees = super::child(&root, "worktrees", dev)?;
     let worktree = super::child(&worktrees, worktree_component, dev)?;
     Ok((root, worktrees, dev, worktree))
+}
+
+fn existing(parent: &OwnedFd, dev: (u64, u64), digest: &str, data: &[u8]) -> io::Result<bool> {
+    match read_at(parent, dev, digest, data.len()) {
+        Ok(existing) if existing == data => Ok(true),
+        Ok(_) => Err(super::error("occupied blob differs")),
+        Err(error) if error.kind() == io::ErrorKind::NotFound => Ok(false),
+        Err(error) => Err(error),
+    }
+}
+
+fn census(parent: &OwnedFd, dev: (u64, u64)) -> io::Result<(u64, usize)> {
+    let path = PathBuf::from(format!("/proc/self/fd/{}", parent.as_raw_fd()));
+    let mut bytes = 0u64;
+    let mut entries = 0usize;
+    for entry in std::fs::read_dir(path)? {
+        let entry = entry?;
+        let name = entry.file_name();
+        let Some(name) = name.to_str() else {
+            return Err(super::error("unsafe blob store entry"));
+        };
+        if !valid_digest(name) {
+            return Err(super::error("unsafe blob store entry"));
+        }
+        entries += 1;
+        if entries > STORE_ENTRIES {
+            return Err(super::error("protected blob store entry limit exceeded"));
+        }
+        let file = read_metadata_at(parent, dev, name)?;
+        bytes = bytes
+            .checked_add(file)
+            .ok_or_else(|| super::error("protected blob store size overflow"))?;
+    }
+    Ok((bytes, entries))
+}
+
+fn read_metadata_at(parent: &OwnedFd, dev: (u64, u64), digest: &str) -> io::Result<u64> {
+    let name = CString::new(digest).map_err(|_| super::error("invalid digest"))?;
+    // SAFETY: parent is pinned; O_NOFOLLOW rejects a symlink and O_NONBLOCK avoids special-file hangs.
+    let fd = unsafe {
+        libc::openat(
+            parent.as_raw_fd(),
+            name.as_ptr(),
+            libc::O_RDONLY | libc::O_NOFOLLOW | libc::O_NONBLOCK | libc::O_CLOEXEC,
+        )
+    };
+    if fd < 0 {
+        return Err(io::Error::last_os_error());
+    }
+    // SAFETY: openat returned a newly owned descriptor.
+    let file = unsafe { OwnedFd::from_raw_fd(fd) };
+    super::stat(&file, true, Some(dev.0))?;
+    if super::mount(&file)? != dev.1 {
+        return Err(super::error("mount boundary"));
+    }
+    let metadata = File::from(file).metadata()?;
+    use std::os::unix::fs::MetadataExt;
+    if !metadata.is_file()
+        || metadata.uid() != 0
+        || metadata.mode() & 0o777 != 0o400
+        || metadata.nlink() != 1
+        || metadata.len() > LIMIT as u64
+    {
+        return Err(super::error("invalid blob store entry"));
+    }
+    Ok(metadata.len())
 }
 
 fn read_at(parent: &OwnedFd, dev: (u64, u64), digest: &str, bytes: usize) -> io::Result<Vec<u8>> {
