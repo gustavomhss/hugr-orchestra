@@ -15,23 +15,29 @@ export function make(input: {
 }): Parameters<typeof ActivityStopQueryAuthority.make>[0]["authorizeHuman"] {
   const secret = new Uint8Array(input.secret)
   const now = input.now ?? Date.now
+  const expectedHumanID = input.humanID
+  const expectedSessionID = input.sidecarSessionID
   return async ({ humanID, proof, preview }) => {
-    if (secret.length !== 32 || !validHuman(input.humanID) || humanID !== input.humanID ||
-      (input.sidecarSessionID !== undefined && !sessionID.test(input.sidecarSessionID)) ||
+    if (secret.length !== 32 || !validHuman(expectedHumanID) || humanID !== expectedHumanID ||
+      (expectedSessionID !== undefined && !sessionID.test(expectedSessionID)) ||
       !proof || typeof proof !== "object" || Array.isArray(proof)) return false
-    const candidate = proof as { version?: unknown; sidecarSessionID?: unknown; nonce?: unknown; body?: unknown; mac?: unknown }
+    const supplied = proof as { version?: unknown; sidecarSessionID?: unknown; nonce?: unknown; body?: unknown; mac?: unknown }
+    const candidate = { version: supplied.version, sidecarSessionID: supplied.sidecarSessionID,
+      nonce: supplied.nonce, body: supplied.body, mac: supplied.mac }
     if (candidate.version !== version || typeof candidate.sidecarSessionID !== "string" || !sessionID.test(candidate.sidecarSessionID) ||
-      (input.sidecarSessionID !== undefined && candidate.sidecarSessionID !== input.sidecarSessionID) ||
+      (expectedSessionID !== undefined && candidate.sidecarSessionID !== expectedSessionID) ||
       typeof candidate.nonce !== "string" || typeof candidate.mac !== "string" || typeof candidate.body !== "string" ||
       Buffer.byteLength(candidate.body, "utf8") > ActivityPrivateChannel.maxBodyBytes) return false
     const current = now()
-    if (!Number.isSafeInteger(current) || !Number.isSafeInteger(preview.expiresAt) ||
-      preview.expiresAt <= current || preview.expiresAt > current + 60_000) return false
+    const expiresAt = preview.expiresAt
+    if (!Number.isSafeInteger(current) || !Number.isSafeInteger(expiresAt) ||
+      expiresAt <= current || expiresAt > current + 60_000) return false
     try {
+      const expectedBody = JSON.stringify({ version, sidecarSessionID: candidate.sidecarSessionID,
+        decision: "affirmative", humanID, preview })
       const signer = await ActivityPrivateChannel.signer(secret)
       if (!await signer.verifyArm("arm-request", ActivityPrivateChannel.stopQueryHumanPath, candidate.nonce, candidate.mac, candidate.body)) return false
-      return candidate.body === JSON.stringify({ version, sidecarSessionID: candidate.sidecarSessionID,
-        decision: "affirmative", humanID, preview }) && now() < preview.expiresAt
+      return candidate.body === expectedBody && now() < expiresAt
     } catch {
       return false
     }
