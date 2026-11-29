@@ -19,6 +19,8 @@ export const check = Effect.fn("WorkflowGitAuthority.check")(function* (
     )
 
   const orderFile = process.env.ORCHESTRA_REVIEW_CI_DIFF_ORDER_FILE
+  if (input.guardBase !== undefined && !orderFile)
+    return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_GIT_ORDER_CHANGED" })
   if (orderFile !== undefined) {
     const effective = yield* run(["config", "--get", "diff.orderFile"])
     if (!orderFile || effective.exitCode !== 0 || effective.truncated || effective.text() !== `${orderFile}\n`)

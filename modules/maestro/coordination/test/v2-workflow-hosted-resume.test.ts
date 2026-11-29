@@ -88,6 +88,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string) {
     ORCHESTRA_REVIEW_CI_PUBLIC_KEY: key.publicKey.export({ format: "der", type: "spki" }).toString("base64"),
     ORCHESTRA_REVIEW_CI_DIFF_ORDER_FILE: "/dev/null",
     ORCHESTRA_REVIEW_CI_GUARD_BASE: "",
+    ORCHESTRA_REVIEW_CI_REPOSITORY: process.env.ORCHESTRA_REVIEW_CI_REPOSITORY ?? "",
   }
   yield* Effect.acquireRelease(
     Effect.sync(() => {
@@ -343,12 +344,18 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string) {
     }
     const planListing = yield* command("diff", "--name-status", base, head)
     expect(planListing).toBe(`M\t${candidateFile}\nM\t${companionFile}`)
+    const expectUnadmittedOrder = Effect.gen(function* () {
+      expect(yield* command("diff", "--name-status", base, head)).toBe(planListing)
+      const result = yield* workflow.admit(bound, false).pipe(Effect.exit)
+      if (!Exit.isFailure(result)) return yield* Effect.die("Expected Git order policy to hold admission")
+      expect(Cause.squash(result.cause)).toMatchObject({ reason: "WORKFLOW_GIT_ORDER_CHANGED" })
+      expect(yield* WorkflowRecordsV2.read(database.db, child.id)).toBeUndefined()
+    })
+    delete process.env.ORCHESTRA_REVIEW_CI_DIFF_ORDER_FILE
+    yield* expectUnadmittedOrder
+    process.env.ORCHESTRA_REVIEW_CI_DIFF_ORDER_FILE = env.ORCHESTRA_REVIEW_CI_DIFF_ORDER_FILE
     yield* command("config", "--local", "--unset", "diff.orderFile")
-    expect(yield* command("diff", "--name-status", base, head)).toBe(planListing)
-    const beforeAdmission = yield* workflow.admit(bound, false).pipe(Effect.exit)
-    if (!Exit.isFailure(beforeAdmission)) return yield* Effect.die("Expected Git order drift to hold admission")
-    expect(Cause.squash(beforeAdmission.cause)).toMatchObject({ reason: "WORKFLOW_GIT_ORDER_CHANGED" })
-    expect(yield* WorkflowRecordsV2.read(database.db, child.id)).toBeUndefined()
+    yield* expectUnadmittedOrder
     yield* command("config", "--local", "diff.orderFile", "/dev/null")
     yield* workflow.admit(bound, false)
     admission.bind = ({ input, parent: caller }) => {
@@ -415,8 +422,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string) {
     const expectResumeHold = (suffix: string, reason: string) => invoke(suffix).pipe(Effect.tap((outcome) =>
       Effect.sync(() => expect(outcome.result).toMatchObject({ type: "error", value: expect.stringContaining(reason) })),
     ))
-    const verifyHeld = (suffix: string, reason: string) => Effect.gen(function* () {
-      yield* expectResumeHold(suffix, reason)
+    const expectUnadvanced = Effect.gen(function* () {
       expect(yield* current()).toMatchObject({
         position: previous.position, attempt: previous.attempt, ledgerSeq: previous.ledgerSeq, state: previous.state,
       })
@@ -424,6 +430,9 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string) {
       expect(yield* admittedRows()).toEqual(admitted)
       expect(calls).toMatchObject({ provider: 1, package: [], transition: 0, reply: undefined })
     })
+    const verifyHeld = (suffix: string, reason: string) => expectResumeHold(suffix, reason).pipe(
+      Effect.andThen(expectUnadvanced),
+    )
     yield* supplyC(hold.challenge, testCases, "FIX_FIRST")
     yield* verifyHeld("fix_first", WorkflowReviewV2.NOT_APPROVED)
     const wrongChallenge = `${hold.challenge[0] === "0" ? "1" : "0"}${hold.challenge.slice(1)}`
@@ -456,6 +465,16 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string) {
     yield* Effect.promise(() => rm(retry))
     expect((yield* current()).attempt).toBe(previous.attempt)
     const candidateListing = yield* command("diff", "--name-status", head)
+    delete process.env.ORCHESTRA_REVIEW_CI_DIFF_ORDER_FILE
+    expect(yield* command("diff", "--name-status", head)).toBe(candidateListing)
+    yield* expectResumeHold("order_pin_missing", "WORKFLOW_GIT_ORDER_CHANGED")
+    process.env.ORCHESTRA_REVIEW_CI_DIFF_ORDER_FILE = env.ORCHESTRA_REVIEW_CI_DIFF_ORDER_FILE
+    yield* expectUnadvanced
+    delete process.env.ORCHESTRA_REVIEW_CI_REPOSITORY
+    yield* verifyHeld("repository_pin_missing", "WORKFLOW_HOSTED_PACKAGE_JOB_UNVERIFIED")
+    process.env.ORCHESTRA_REVIEW_CI_REPOSITORY = "fixture/unrelated"
+    yield* verifyHeld("repository_pin_changed", "WORKFLOW_HOSTED_PACKAGE_JOB_UNVERIFIED")
+    process.env.ORCHESTRA_REVIEW_CI_REPOSITORY = env.ORCHESTRA_REVIEW_CI_REPOSITORY
     const sameOrder = path.join(root, "same-order")
     yield* Effect.promise(() => writeFile(sameOrder, `${writePaths.join("\n")}\n`))
     yield* command("config", "--local", "diff.orderFile", sameOrder)
