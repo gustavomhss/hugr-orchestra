@@ -75,11 +75,16 @@ export async function createPersistentEventStream() {
       heartbeats.forEach(clearInterval)
       heartbeats.clear()
       closing = new Promise<void>((resolve, reject) => {
-        const closed = [...sockets].map((socket) => new Promise<void>((done) => socket.once("close", done)))
+        // A response's close event can follow the socket/server events; retain ownership until all settle.
+        const closed = [
+          ...[...responses].map((response) => new Promise<void>((done) => response.once("close", done))),
+          ...[...sockets].map((socket) => new Promise<void>((done) => socket.once("close", done))),
+        ]
         server.close((error) => {
           if (error) return reject(error)
           void Promise.all(closed).then(() => resolve(), reject)
         })
+        responses.forEach((response) => response.destroy())
         sockets.forEach((socket) => socket.destroy())
       })
       return closing

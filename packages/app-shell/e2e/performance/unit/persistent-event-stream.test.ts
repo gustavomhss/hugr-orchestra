@@ -43,8 +43,12 @@ test("benchmark SSE detects duplicate connections instead of silently accepting 
     expect(stream.snapshot()).toMatchObject({ connections: 2, peak: 2, active: 2 })
     expect(() => stream.assertSingleConnection()).toThrow("must keep one SSE connection")
   } finally {
-    abort.abort()
-    await stream.close()
+    // Exercise scope-owned shutdown while both clients still have live response bodies.
+    try {
+      await stream.close()
+    } finally {
+      abort.abort()
+    }
   }
   expect(stream.snapshot()).toMatchObject({ active: 0, sockets: 0, heartbeats: 0, listening: false })
 })
