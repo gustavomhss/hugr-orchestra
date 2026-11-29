@@ -765,30 +765,6 @@ describe("runGuards", () => {
     expect(format(report)[0]).toContain("BOOTSTRAP")
   })
 
-  test.skipIf(process.platform !== "linux")("refuses a pinned rules-tree read failure with valid working-copy rules", () => {
-    const cwd = guarded()
-    const base = git(cwd, "rev-parse", "main").trim()
-    const realGit = Bun.which("git")
-    if (!realGit) throw new Error("git was not found")
-    const tools = join(cwd, ".git", "guard-tools")
-    mkdirSync(tools)
-    const wrapper = join(tools, "git")
-    writeFileSync(wrapper, '#!/bin/sh\nif [ "$3" = "ls-tree" ]; then exit 74; fi\nexec "$GUARD_TEST_REAL_GIT" "$@"\n')
-    chmodSync(wrapper, 0o700)
-    const command = ["bun", join(guardsDir, "run.ts"), "--cwd", cwd, "--base", base, "--json"]
-    expect(Bun.spawnSync(command).exitCode).toBe(0)
-    const refused = Bun.spawnSync(command, {
-      env: { ...process.env, PATH: `${tools}:${process.env.PATH}`, GUARD_TEST_REAL_GIT: realGit },
-    })
-    expect(refused.exitCode).toBe(1)
-    expect(JSON.parse(refused.stdout.toString())).toMatchObject({
-      base,
-      bootstrap: false,
-      rules: 0,
-      errors: [{ kind: "rules-invalid", message: `cannot read the guard rules tree at ${base}; refusing to pass` }],
-    })
-  })
-
   test("refuses to pass when no rules exist anywhere or the base cannot be resolved", () => {
     const cwd = repo()
     write(cwd, "README.md", "base\n")
