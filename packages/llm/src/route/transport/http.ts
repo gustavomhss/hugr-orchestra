@@ -1,6 +1,7 @@
 import { Cause, Duration, Effect, Stream } from "effect"
 import { Headers, HttpClientRequest } from "effect/unstable/http"
 import { Auth } from "../auth"
+import { RequestAdmission } from "../admission"
 import { render as renderEndpoint } from "../endpoint"
 import { Framing, type Framing as FramingDef } from "../framing"
 import type { Transport, TransportPrepareInput } from "./index"
@@ -129,7 +130,7 @@ export const httpJson = <Body, Frame>(input: HttpJsonInput<Body, Frame>): HttpJs
       })),
     ),
   frames: (prepared, request, runtime) =>
-    Stream.unwrap(
+    RequestAdmission.gate(Stream.unwrap(
       runtime.http
         .execute(prepared.request)
         .pipe(
@@ -166,7 +167,7 @@ export const httpJson = <Body, Frame>(input: HttpJsonInput<Body, Frame>): HttpJs
             ),
           ),
         ),
-    ),
+    ), runtime.admission, { provider: request.model.provider, url: prepared.request.url, headers: prepared.request.headers }),
 })
 
 export const sseJson = {

@@ -212,7 +212,10 @@ test("native scope and strict-mode mutations of real source fail by exact path",
     [sidecarWorkflow, "ORCHESTRA_OMNI_CONTROL: declared", "ORCHESTRA_OMNI_CONTROL: suite", "OMNI_SIDECAR_SCOPE"],
     [sidecarWorkflow, "  desktop-linux-sidecar:", "  another-job:", "OMNI_SIDECAR_SCOPE"],
     [sidecarWorkflow, "permissions:", "env:\n  ORCHESTRA_OMNI_CONTROL: declared\n\npermissions:", "OMNI_SIDECAR_SCOPE"],
+    [sidecarWorkflow, "ORCHESTRA_OMNI_CONTROL,ORCHESTRA_ACTIVITY_SIDECAR_CI", "ORCHESTRA_ACTIVITY_SIDECAR_CI", "OMNI_SIDECAR_SCOPE"],
+    [sidecarWorkflow, "ORCHESTRA_OMNI_CONTROL,ORCHESTRA_ACTIVITY_SIDECAR_CI", "ORCHESTRA_OMNI_CONTROL,ORCHESTRA_OMNI_CONTROL,ORCHESTRA_ACTIVITY_SIDECAR_CI", "OMNI_SIDECAR_SCOPE"],
     [sidecarWorkflow, "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: strict", 'ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "1"', "OMNI_SIDECAR_STRICT"],
+    [sidecarWorkflow, "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER,ORCHESTRA_OMNI_CONTROL", "ORCHESTRA_OMNI_CONTROL", "OMNI_SIDECAR_STRICT"],
     [sidecarWorkflow, "permissions:", 'env:\n  ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "0"\n\npermissions:', "OMNI_SIDECAR_STRICT"],
     ...["suite", "off"].map((value) => [musl, "ORCHESTRA_OMNI_CONTROL=declared", `ORCHESTRA_OMNI_CONTROL=${value}`, "OMNI_MUSL_ASSIGNMENTS"]),
     [musl, "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER=strict", "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER=1", "OMNI_MUSL_ASSIGNMENTS"],
@@ -269,17 +272,23 @@ function inspectNativeAssignments(sources: Record<string, string>, guest: string
     requireScope(sources[file]?.trim(), `OMNI_ASSIGNMENTS_SOURCE_EMPTY: ${file}`),
   )
   const omniWorkflow = YAML.parse(sources[sidecarWorkflow]) as {
-    jobs?: Record<string, { env?: Record<string, unknown> }>
+    jobs?: Record<string, { env?: Record<string, unknown>; steps?: { name?: string; run?: string }[] }>
   }
-  const sidecar = omniWorkflow?.jobs?.["desktop-linux-sidecar"]?.env
+  const sidecarJob = omniWorkflow?.jobs?.["desktop-linux-sidecar"]
+  const sidecar = sidecarJob?.env
+  const stopSteps = sidecarJob?.steps?.filter((step) => step.name === "Prove real protected Desktop Stop by Query") ?? []
+  const preserve = stopSteps.length === 1 ? stopSteps[0]?.run?.match(/sudo --preserve-env=([^\s]+)/g) ?? [] : []
+  const preserved = preserve.length === 1 ? preserve[0].slice("sudo --preserve-env=".length).split(",") : []
   requireScope(
     sidecar?.ORCHESTRA_OMNI_CONTROL === ALLOWED_ASSIGNMENTS[sidecarWorkflow].ORCHESTRA_OMNI_CONTROL &&
-      sources[sidecarWorkflow].match(scopeVariable)?.length === 1,
+      preserved.filter((name) => name === "ORCHESTRA_OMNI_CONTROL").length === 1 &&
+      sources[sidecarWorkflow].match(scopeVariable)?.length === 2,
     `OMNI_SIDECAR_SCOPE: ${sidecarWorkflow}`,
   )
   requireScope(
     sidecar?.ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER === ALLOWED_ASSIGNMENTS[sidecarWorkflow].ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER &&
-      sources[sidecarWorkflow].match(spawnerVariable)?.length === 1,
+      preserved.filter((name) => name === "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER").length === 1 &&
+      sources[sidecarWorkflow].match(spawnerVariable)?.length === 2,
     `OMNI_SIDECAR_STRICT: ${sidecarWorkflow}`,
   )
   const workflow = ".github/workflows/distribution-bundle.yml"

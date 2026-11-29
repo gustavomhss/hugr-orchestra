@@ -13,11 +13,15 @@ let harness: Awaited<ReturnType<typeof KnowledgeWriterOrder.make>>
 beforeAll(async () => { harness = await KnowledgeWriterOrder.make() }, 60_000)
 afterAll(() => harness?.dispose())
 
-for (const clocks of ["inverted", "equal"] as const) {
-  it.live(`L5 independent writers: late G1 log preserves G2 with ${clocks} clocks`, Effect.gen(function* () {
+for (const [publication, clocks] of [
+  ["legacy", "inverted"], ["legacy", "equal"],
+  ["recoverable", "inverted"], ["recoverable", "equal"],
+] as const) {
+  const scenario = publication === "legacy" ? "late G1 log" : "G2 recovering the suspended G1 export"
+  it.live(`L5 independent writers: ${scenario} preserves G2 with ${clocks} clocks`, Effect.gen(function* () {
     expectSpawn(import.meta.path)
     const proc = yield* AppProcess.Service
-    const f = harness.fresh()
+    const f = harness.fresh(publication)
     const ordered = [harness.fact("first candidate"), harness.fact("second candidate")]
       .sort((a, b) => a.row.contentHash < b.row.contentHash ? 1 : a.row.contentHash > b.row.contentHash ? -1 : 0)
     expect(ordered[0].row.contentHash > ordered[1].row.contentHash,
@@ -35,20 +39,25 @@ for (const clocks of ["inverted", "equal"] as const) {
     yield* Effect.gen(function* () {
       const left = yield* proc.run(g1.command, { timeout: "30 seconds", maxOutputBytes: 4096, maxErrorBytes: 16_384 })
         .pipe(Effect.forkScoped)
-      const committed = yield* KnowledgeWriterOrder.waitForFile(f.committed)
+      const committed = yield* KnowledgeWriterOrder.waitForFile(f.committed, left)
       expect(committed.row).toEqual(first)
       expect(committed.pid).not.toBe(process.pid)
       expect(existsSync(g1.logged)).toBe(false)
       expect(harness.api.rehydrateProjection(harness.api.createDiskStore(f.cas)).current.get(first.nodeKey)).toEqual(first)
+      expect(harness.pending(f.cas).map((event) => event.payload)).toEqual(publication === "legacy" ? [] : [
+        { seat: "backend", row: first, at: firstAt, source: {} },
+      ])
       const right = yield* proc.run(g2.command, { timeout: "30 seconds", maxOutputBytes: 4096, maxErrorBytes: 16_384 })
         .pipe(Effect.forkScoped)
-      const logged = yield* KnowledgeWriterOrder.waitForFile(g2.logged)
+      const logged = yield* KnowledgeWriterOrder.waitForFile(g2.logged, right)
       expect(logged.row).toEqual(second)
       expect(logged.before).toEqual(first)
       expect(logged.pid).not.toBe(committed.pid)
       expect(logged.pid).not.toBe(process.pid)
       expect(existsSync(g1.logged)).toBe(false)
-      expect(harness.entries(f.repo, first.nodeKey).map((entry) => entry.row)).toEqual([second])
+      expect(harness.entries(f.repo, first.nodeKey).map((entry) => entry.row))
+        .toEqual(publication === "legacy" ? [second] : [first, second])
+      expect(harness.pending(f.cas)).toEqual([])
       yield* Effect.sync(() => KnowledgeWriterOrder.release(f.release))
       const exits = yield* Effect.all([Fiber.join(left), Fiber.join(right)])
       exits.forEach((result) => {
@@ -84,11 +93,23 @@ for (const clocks of ["inverted", "equal"] as const) {
       expect(current).toEqual(second)
       expect(fold.rejected).toBe(0)
       expect(fold.rows.get(first.nodeKey)?.row).toEqual(second)
-      expect(entries).toEqual([
-        expect.objectContaining({ seat: "backend", row: second, at: secondAt, base: JSON.stringify(first) }),
-        expect.objectContaining({ seat: "backend", row: first, at: firstAt }),
-      ])
-      expect(entries[1].base).toBeUndefined()
+      if (publication === "legacy") {
+        // Preserve the original adversary: the older writer really appends after its successor.
+        expect(entries).toEqual([
+          expect.objectContaining({ seat: "backend", row: second, at: secondAt, base: JSON.stringify(first) }),
+          expect.objectContaining({ seat: "backend", row: first, at: firstAt }),
+        ])
+        expect(entries[1].base).toBeUndefined()
+      }
+      if (publication === "recoverable") {
+        // G2 recovered both retained events while G1 was suspended. G1's resumption must not append
+        // a new event or revert G2, and the original G1 clock remains despite G2 doing the export.
+        expect(entries).toEqual([
+          expect.objectContaining({ seat: "backend", row: first, at: firstAt, source: {} }),
+          expect.objectContaining({ seat: "backend", row: second, at: secondAt, source: {}, base: JSON.stringify(first) }),
+        ])
+        expect(entries[0].base).toBeUndefined()
+      }
       expect(localReplay).toEqual({ applied: 0, staged: 0, missing: 0, rejected: 0 })
       expect(afterReplay).toEqual(second)
       expect(localAgain).toEqual({ applied: 0, staged: 0, missing: 0, rejected: 0 })

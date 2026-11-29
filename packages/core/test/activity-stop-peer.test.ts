@@ -3,14 +3,14 @@ import { mkdtemp, rm } from "node:fs/promises"
 import { createServer, createConnection } from "node:net"
 import { tmpdir } from "node:os"
 import path from "node:path"
-import { Omni } from "../src/omni"
+import { ActivityStopPeer } from "../src/activity-stop-peer"
 
 test.skipIf(process.platform !== "linux" || process.getuid?.() === 0)(
   "reads a real Bun Unix socket peer and rejects an invalid descriptor",
   async () => {
     const directory = await mkdtemp(path.join(tmpdir(), "activity-peer-"))
     const socket = path.join(directory, "peer.sock")
-    const readPeer = await Omni.socketPeerIdentityReader()
+    const readPeer = await ActivityStopPeer.reader()
     expect(readPeer).toBeDefined()
     const server = createServer()
     try {

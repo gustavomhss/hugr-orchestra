@@ -1,0 +1,2427 @@
+{
+  "schemaVersion": 1,
+  "acceptanceScope": [
+    "ENG-08-A3",
+    "ENG-08-A4"
+  ],
+  "source": {
+    "sourceLocal": "f48fd76170faf527a630af2bd7c4a3fbf256d6eb",
+    "sourceRemote": "4efe874edf4d99b3c6ffc703c1078aa92f02f4c5",
+    "sourceTree": "00d96be5263605d343fd15317ecb315396b393c6",
+    "snapshotTree": "677680271d9cd1a9026425378bdfba235b633e34"
+  },
+  "snapshotSha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74",
+  "version": "0.0.0",
+  "sign": false,
+  "publish": false,
+  "workflowOverlay": {
+    "paths": [
+      ".github/workflows/release-cli.yml",
+      ".github/workflows/release-desktop.yml"
+    ],
+    "validation": {
+      "staticOnly": true,
+      "buildsOrTestsExecuted": false,
+      "sourceTreeVerified": "00d96be5263605d343fd15317ecb315396b393c6",
+      "snapshotTree": "677680271d9cd1a9026425378bdfba235b633e34",
+      "onlyOverlayPaths": [
+        ".github/workflows/release-cli.yml",
+        ".github/workflows/release-desktop.yml"
+      ],
+      "modelsProducerActionByteIdentical": true,
+      "canonicalTestCiByteIdentical": true,
+      "workflows": {
+        "cli": {
+          "yamlParse": "pass",
+          "bashSyntaxSteps": 14,
+          "unchangedPowerShellSteps": 1,
+          "manualDispatchPreserved": true,
+          "jobMatricesBudgetsPermissionsAndSigningConditionsPreserved": true,
+          "releaseTargets": [
+            "linux-x64-baseline",
+            "linux-arm64",
+            "darwin-arm64",
+            "darwin-x64-baseline",
+            "windows-x64-baseline",
+            "windows-arm64",
+            "linux-x64-baseline-musl",
+            "linux-arm64-musl"
+          ],
+          "jobBudgets": {
+            "plan": 5,
+            "models": 5,
+            "build": 60,
+            "build-musl": 90,
+            "assemble": 20
+          },
+          "pushBranches": [
+            "qa-eng08-20261129-f48fd-cli-acquire",
+            "qa-eng08-20261129-f48fd-cli-rebuild-from-*"
+          ]
+        },
+        "desktop": {
+          "yamlParse": "pass",
+          "bashSyntaxSteps": 14,
+          "unchangedPowerShellSteps": 1,
+          "manualDispatchPreserved": true,
+          "jobMatricesBudgetsPermissionsAndSigningConditionsPreserved": true,
+          "releaseTargets": [
+            "mac-arm64",
+            "mac-x64",
+            "win-x64",
+            "win-arm64",
+            "linux-x64"
+          ],
+          "jobBudgets": {
+            "plan": 5,
+            "models": 5,
+            "guest-omni": null,
+            "guest-tree-sitter": null,
+            "windows-cli": 30,
+            "build": 120,
+            "feed": 20
+          },
+          "pushBranches": [
+            "qa-eng08-20261129-f48fd-desktop-from-*"
+          ]
+        }
+      }
+    },
+    "diffSha256": "0bd10dd2f31cd147cb22d40e6ebd791898d0db412813173987cd5f991fd369d1",
+    "durableBytes": {
+      "native-workflows.patch": {
+        "path": "evidence/release-models-overlays/native-workflows.patch",
+        "bytes": 8580,
+        "sha256": "0bd10dd2f31cd147cb22d40e6ebd791898d0db412813173987cd5f991fd369d1"
+      },
+      "feed-only.yml": {
+        "path": "evidence/release-models-overlays/feed-only.yml",
+        "bytes": 8822,
+        "sha256": "bb1ee3d4ad0a04c809cef503ef809167d7c3220e4a664fc6c5ad06872cc25303"
+      },
+      "feed-only.patch": {
+        "path": "evidence/release-models-overlays/feed-only.patch",
+        "bytes": 9018,
+        "sha256": "be871b658512c9fb9f060da07af676dc7399a3940b4cb12c8275b0ea47482e8b"
+      }
+    }
+  },
+  "scheduling": [
+    {
+      "phase": "cli-acquire",
+      "ref": "refs/heads/qa-eng08-20261129-f48fd-cli-acquire",
+      "workflow": ".github/workflows/release-cli.yml",
+      "releaseTargets": 8,
+      "modelsSourceRun": ""
+    },
+    {
+      "phase": "desktop-retained",
+      "refTemplate": "refs/heads/qa-eng08-20261129-f48fd-desktop-from-<CLI_ACQUIRE_RUN_ID>",
+      "workflow": ".github/workflows/release-desktop.yml",
+      "releaseTargets": 5,
+      "modelsSourceRun": "CLI_ACQUIRE_RUN_ID",
+      "dependsOn": "CLI acquire models job succeeds and its original artifact is verified; native CLI jobs may still run"
+    },
+    {
+      "phase": "cli-rebuild-retained",
+      "refTemplate": "refs/heads/qa-eng08-20261129-f48fd-cli-rebuild-from-<CLI_ACQUIRE_RUN_ID>",
+      "workflow": ".github/workflows/release-cli.yml",
+      "releaseTargets": 8,
+      "modelsSourceRun": "CLI_ACQUIRE_RUN_ID",
+      "dependsOn": "CLI acquire workflow succeeds, including all eight release targets and assemble"
+    }
+  ],
+  "retainedInputBytes": {
+    "models-api.json": {
+      "bytes": 6890569,
+      "sha256": "3d30d9b588dbb5300ac3e37d3bc198df4a327ee136be034db85ff527854aaa1d",
+      "identicalAcrossThreeRuns": true
+    },
+    "models-inputs.json": {
+      "bytes": 314,
+      "sha256": "b598481ff5fef7940aad4de41625f5ba7932cf89f4e8008b822856c4e294673c",
+      "identicalAcrossThreeRuns": true
+    }
+  },
+  "phases": {
+    "cli-acquire": {
+      "schemaVersion": 1,
+      "phase": "cli-acquire",
+      "run": {
+        "id": 46221218625,
+        "name": "release-cli",
+        "path": ".github/workflows/release-cli.yml",
+        "event": "push",
+        "head_sha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74",
+        "head_branch": "qa-eng08-20261129-f48fd-cli-acquire",
+        "run_attempt": 1,
+        "run_number": 31,
+        "workflow_id": 386211777,
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46221218625",
+        "created_at": "2026-11-29T03:37:39Z",
+        "updated_at": "2026-11-29T03:54:22Z",
+        "run_started_at": "2026-11-29T03:37:39Z",
+        "tree": "677680271d9cd1a9026425378bdfba235b633e34"
+      },
+      "expectedReleaseTargets": [
+        "linux-x64-baseline",
+        "linux-arm64",
+        "darwin-arm64",
+        "darwin-x64-baseline",
+        "windows-x64-baseline",
+        "windows-arm64",
+        "linux-x64-baseline-musl",
+        "linux-arm64-musl"
+      ],
+      "targetCount": 8,
+      "allReleaseTargetsSuccessful": true,
+      "allTargetCatalogDigestsEqual": true,
+      "modelsSnapshotSha256": "3d30d9b588dbb5300ac3e37d3bc198df4a327ee136be034db85ff527854aaa1d",
+      "modelsArtifact": {
+        "artifact": {
+          "id": 15294012555,
+          "node_id": "MDg6QXJ0aWZhY3QxNTI5NDAxMjU1NQ==",
+          "name": "models-dev-snapshot",
+          "size_in_bytes": 725813,
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15294012555",
+          "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15294012555/zip",
+          "expired": false,
+          "digest": "sha256:159df15a05e7f456fb4036524deb573a28375a60fc7369e3b568f72491ae0e8a",
+          "created_at": "2026-11-29T03:38:30Z",
+          "updated_at": "2026-11-29T03:38:30Z",
+          "expires_at": "2026-12-29T03:38:30Z",
+          "workflow_run": {
+            "id": 46221218625,
+            "repository_id": 1405035578,
+            "head_repository_id": 1405035578,
+            "head_branch": "qa-eng08-20261129-f48fd-cli-acquire",
+            "head_sha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74"
+          }
+        },
+        "runId": 46221218625,
+        "snapshotSha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74",
+        "archiveSha256Verified": "159df15a05e7f456fb4036524deb573a28375a60fc7369e3b568f72491ae0e8a",
+        "catalogBytes": 6890569,
+        "catalogSha256Verified": "3d30d9b588dbb5300ac3e37d3bc198df4a327ee136be034db85ff527854aaa1d",
+        "modelsManifest": {
+          "schemaVersion": 1,
+          "sourceSha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74",
+          "version": "0.0.0",
+          "lockfileSha256": "64cefe9c4e770ad7c85591bd30f6fab8f406f86cc0c240fd2ddd811b723ad0b9",
+          "bunVersion": "1.3.14",
+          "modelsSnapshotSha256": "3d30d9b588dbb5300ac3e37d3bc198df4a327ee136be034db85ff527854aaa1d"
+        }
+      },
+      "targets": [
+        {
+          "target": "linux-x64-baseline",
+          "jobId": 141216334853,
+          "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46221218625/job/141216334853",
+          "runAttempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-29T03:40:30Z",
+          "completedAt": "2026-11-29T03:41:30Z",
+          "modelsSnapshotSha256": "3d30d9b588dbb5300ac3e37d3bc198df4a327ee136be034db85ff527854aaa1d",
+          "catalogObservationCount": 1,
+          "packOutput": {
+            "target": "linux-x64-baseline",
+            "archive": "orchestra-0.0.0-linux-x64-baseline.tar.gz",
+            "sha256": "0bdf3408a3761541f4441f3ff7418e6f88d1c67ffe83a8e0c128374888513439"
+          },
+          "artifact": {
+            "id": 15294111694,
+            "node_id": "MDg6QXJ0aWZhY3QxNTI5NDExMTY5NA==",
+            "name": "release-archive-linux-x64-baseline",
+            "size_in_bytes": 90885868,
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15294111694",
+            "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15294111694/zip",
+            "expired": false,
+            "digest": "sha256:c287c27ed72e44c1620ed2e703beb92bf53b4b447fdbefd1a542addaa99d473c",
+            "created_at": "2026-11-29T03:41:28Z",
+            "updated_at": "2026-11-29T03:41:28Z",
+            "expires_at": "2027-02-27T03:37:39Z",
+            "workflow_run": {
+              "id": 46221218625,
+              "repository_id": 1405035578,
+              "head_repository_id": 1405035578,
+              "head_branch": "qa-eng08-20261129-f48fd-cli-acquire",
+              "head_sha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74"
+            }
+          },
+          "archiveZipDigestEvidence": "Original GitHub artifact metadata matched to the completed job upload log; native ZIP was not downloaded locally",
+          "log": {
+            "name": "build-linux-x64-baseline-141216334853.log",
+            "sha256": "e9f59ca94165a8914ae6432fcaf0487e374cc2c8253467f4a8bd905b930ea81c",
+            "bytes": 59285
+          },
+          "attempts": [
+            {
+              "id": 141216334853,
+              "run_attempt": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46221218625/job/141216334853"
+            }
+          ]
+        },
+        {
+          "target": "linux-arm64",
+          "jobId": 141216334788,
+          "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46221218625/job/141216334788",
+          "runAttempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-29T03:39:09Z",
+          "completedAt": "2026-11-29T03:40:47Z",
+          "modelsSnapshotSha256": "3d30d9b588dbb5300ac3e37d3bc198df4a327ee136be034db85ff527854aaa1d",
+          "catalogObservationCount": 1,
+          "packOutput": {
+            "target": "linux-arm64",
+            "archive": "orchestra-0.0.0-linux-arm64.tar.gz",
+            "sha256": "cd7c2a4c7cd2a1f9b2688b83bb806e26250ace90d17064af612fb41b0ca7f0fb"
+          },
+          "artifact": {
+            "id": 15294221233,
+            "node_id": "MDg6QXJ0aWZhY3QxNTI5NDIyMTIzMw==",
+            "name": "release-archive-linux-arm64",
+            "size_in_bytes": 90322304,
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15294221233",
+            "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15294221233/zip",
+            "expired": false,
+            "digest": "sha256:b1885e88114b03d9e26fcdb00ec39537c39dc25027b5709b0c20c9cf268964b6",
+            "created_at": "2026-11-29T03:40:44Z",
+            "updated_at": "2026-11-29T03:40:44Z",
+            "expires_at": "2027-02-27T03:37:39Z",
+            "workflow_run": {
+              "id": 46221218625,
+              "repository_id": 1405035578,
+              "head_repository_id": 1405035578,
+              "head_branch": "qa-eng08-20261129-f48fd-cli-acquire",
+              "head_sha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74"
+            }
+          },
+          "archiveZipDigestEvidence": "Original GitHub artifact metadata matched to the completed job upload log; native ZIP was not downloaded locally",
+          "log": {
+            "name": "build-linux-arm64-141216334788.log",
+            "sha256": "5428c3973cc2655513e36224d8afacf700f99ea409512692702fa935b78392ba",
+            "bytes": 74066
+          },
+          "attempts": [
+            {
+              "id": 141216334788,
+              "run_attempt": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46221218625/job/141216334788"
+            }
+          ]
+        },
+        {
+          "target": "darwin-arm64",
+          "jobId": 141216334750,
+          "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46221218625/job/141216334750",
+          "runAttempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-29T03:40:49Z",
+          "completedAt": "2026-11-29T03:43:03Z",
+          "modelsSnapshotSha256": "3d30d9b588dbb5300ac3e37d3bc198df4a327ee136be034db85ff527854aaa1d",
+          "catalogObservationCount": 1,
+          "packOutput": {
+            "target": "darwin-arm64",
+            "archive": "orchestra-0.0.0-darwin-arm64.tar.gz",
+            "sha256": "77e8746943309c8d5c5d342dd3f0c3d397e424353bb9dde83556c3e5b5f5aa09"
+          },
+          "artifact": {
+            "id": 15293663905,
+            "node_id": "MDg6QXJ0aWZhY3QxNTI5MzY2MzkwNQ==",
+            "name": "release-archive-darwin-arm64",
+            "size_in_bytes": 40035238,
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15293663905",
+            "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15293663905/zip",
+            "expired": false,
+            "digest": "sha256:a804895a1922e6af2a9edcb5ffe5f5d5821b454e14ba83f9071a4fe45ca50cb6",
+            "created_at": "2026-11-29T03:42:58Z",
+            "updated_at": "2026-11-29T03:42:58Z",
+            "expires_at": "2027-02-27T03:37:39Z",
+            "workflow_run": {
+              "id": 46221218625,
+              "repository_id": 1405035578,
+              "head_repository_id": 1405035578,
+              "head_branch": "qa-eng08-20261129-f48fd-cli-acquire",
+              "head_sha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74"
+            }
+          },
+          "archiveZipDigestEvidence": "Original GitHub artifact metadata matched to the completed job upload log; native ZIP was not downloaded locally",
+          "log": {
+            "name": "build-darwin-arm64-141216334750.log",
+            "sha256": "b67ca79f547b1c4d4c3a2c8851c17ec883333f56e2054b4a530e9ec53a430022",
+            "bytes": 74505
+          },
+          "attempts": [
+            {
+              "id": 141216334750,
+              "run_attempt": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46221218625/job/141216334750"
+            }
+          ]
+        },
+        {
+          "target": "darwin-x64-baseline",
+          "jobId": 141216334738,
+          "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46221218625/job/141216334738",
+          "runAttempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-29T03:40:04Z",
+          "completedAt": "2026-11-29T03:46:17Z",
+          "modelsSnapshotSha256": "3d30d9b588dbb5300ac3e37d3bc198df4a327ee136be034db85ff527854aaa1d",
+          "catalogObservationCount": 1,
+          "packOutput": {
+            "target": "darwin-x64-baseline",
+            "archive": "orchestra-0.0.0-darwin-x64-baseline.tar.gz",
+            "sha256": "da34fe3b8476a22b501920c5e5b73c641d58d894aea675a94bc3f24cb057243b"
+          },
+          "artifact": {
+            "id": 15293684163,
+            "node_id": "MDg6QXJ0aWZhY3QxNTI5MzY4NDE2Mw==",
+            "name": "release-archive-darwin-x64-baseline",
+            "size_in_bytes": 42587418,
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15293684163",
+            "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15293684163/zip",
+            "expired": false,
+            "digest": "sha256:6be55183cd568a94168026af2a1076dabb8a718294db45ab46536ba162b6cb56",
+            "created_at": "2026-11-29T03:46:11Z",
+            "updated_at": "2026-11-29T03:46:11Z",
+            "expires_at": "2027-02-27T03:37:39Z",
+            "workflow_run": {
+              "id": 46221218625,
+              "repository_id": 1405035578,
+              "head_repository_id": 1405035578,
+              "head_branch": "qa-eng08-20261129-f48fd-cli-acquire",
+              "head_sha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74"
+            }
+          },
+          "archiveZipDigestEvidence": "Original GitHub artifact metadata matched to the completed job upload log; native ZIP was not downloaded locally",
+          "log": {
+            "name": "build-darwin-x64-baseline-141216334738.log",
+            "sha256": "915ac6bf147ba39cb0b3acc1a5b2153b7dc262da8f071783029ea4588b0d1e20",
+            "bytes": 75692
+          },
+          "attempts": [
+            {
+              "id": 141216334738,
+              "run_attempt": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46221218625/job/141216334738"
+            }
+          ]
+        },
+        {
+          "target": "windows-x64-baseline",
+          "jobId": 141216334839,
+          "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46221218625/job/141216334839",
+          "runAttempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-29T03:38:39Z",
+          "completedAt": "2026-11-29T03:42:49Z",
+          "modelsSnapshotSha256": "3d30d9b588dbb5300ac3e37d3bc198df4a327ee136be034db85ff527854aaa1d",
+          "catalogObservationCount": 1,
+          "packOutput": {
+            "target": "windows-x64-baseline",
+            "archive": "orchestra-0.0.0-windows-x64-baseline.tar.gz",
+            "sha256": "6849c025d04a1e5733184ba33e3bf0b4d6bd33dd9b2c21e8cb8861c67c974d3a"
+          },
+          "artifact": {
+            "id": 15293922156,
+            "node_id": "MDg6QXJ0aWZhY3QxNTI5MzkyMjE1Ng==",
+            "name": "release-archive-windows-x64-baseline",
+            "size_in_bytes": 54675629,
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15293922156",
+            "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15293922156/zip",
+            "expired": false,
+            "digest": "sha256:931a2368e9a35f730d29b795a88e95abde07ae3cf5fc88738e35a0fdc36b5241",
+            "created_at": "2026-11-29T03:42:45Z",
+            "updated_at": "2026-11-29T03:42:45Z",
+            "expires_at": "2027-02-27T03:37:39Z",
+            "workflow_run": {
+              "id": 46221218625,
+              "repository_id": 1405035578,
+              "head_repository_id": 1405035578,
+              "head_branch": "qa-eng08-20261129-f48fd-cli-acquire",
+              "head_sha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74"
+            }
+          },
+          "archiveZipDigestEvidence": "Original GitHub artifact metadata matched to the completed job upload log; native ZIP was not downloaded locally",
+          "log": {
+            "name": "build-windows-x64-baseline-141216334839.log",
+            "sha256": "33f86a075fad9e05b0711d1350af22b902a324ee910dc358915d27dbee31726e",
+            "bytes": 65939
+          },
+          "attempts": [
+            {
+              "id": 141216334839,
+              "run_attempt": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46221218625/job/141216334839"
+            }
+          ]
+        },
+        {
+          "target": "windows-arm64",
+          "jobId": 141216334829,
+          "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46221218625/job/141216334829",
+          "runAttempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-29T03:39:07Z",
+          "completedAt": "2026-11-29T03:49:20Z",
+          "modelsSnapshotSha256": "3d30d9b588dbb5300ac3e37d3bc198df4a327ee136be034db85ff527854aaa1d",
+          "catalogObservationCount": 1,
+          "packOutput": {
+            "target": "windows-arm64",
+            "archive": "orchestra-0.0.0-windows-arm64.tar.gz",
+            "sha256": "19bbd5f81168daf709f310563b5ca4d908d98895a966b17de325b8651bc051ec"
+          },
+          "artifact": {
+            "id": 15294675371,
+            "node_id": "MDg6QXJ0aWZhY3QxNTI5NDY3NTM3MQ==",
+            "name": "release-archive-windows-arm64",
+            "size_in_bytes": 52750144,
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15294675371",
+            "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15294675371/zip",
+            "expired": false,
+            "digest": "sha256:cf4fde735e88154991038d1f79bc1f5e6003e517ada4c45c4ec4407295780e98",
+            "created_at": "2026-11-29T03:49:14Z",
+            "updated_at": "2026-11-29T03:49:14Z",
+            "expires_at": "2027-02-27T03:37:39Z",
+            "workflow_run": {
+              "id": 46221218625,
+              "repository_id": 1405035578,
+              "head_repository_id": 1405035578,
+              "head_branch": "qa-eng08-20261129-f48fd-cli-acquire",
+              "head_sha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74"
+            }
+          },
+          "archiveZipDigestEvidence": "Original GitHub artifact metadata matched to the completed job upload log; native ZIP was not downloaded locally",
+          "log": {
+            "name": "build-windows-arm64-141216334829.log",
+            "sha256": "6d49e3b5108bc6ed25b75b30eb454eb68ee0fa28af77e3e88506cac003dcbff1",
+            "bytes": 75549
+          },
+          "attempts": [
+            {
+              "id": 141216334829,
+              "run_attempt": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46221218625/job/141216334829"
+            }
+          ]
+        },
+        {
+          "target": "linux-x64-baseline-musl",
+          "jobId": 141216334746,
+          "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46221218625/job/141216334746",
+          "runAttempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-29T03:40:13Z",
+          "completedAt": "2026-11-29T03:43:11Z",
+          "modelsSnapshotSha256": "3d30d9b588dbb5300ac3e37d3bc198df4a327ee136be034db85ff527854aaa1d",
+          "catalogObservationCount": 1,
+          "packOutput": {
+            "target": "linux-x64-baseline-musl",
+            "archive": "orchestra-0.0.0-linux-x64-baseline-musl.tar.gz",
+            "sha256": "2f970fef4ca06294c1b8a5e87d4d1bb6307bd048d8e82b598c28e8c6a398b298"
+          },
+          "artifact": {
+            "id": 15293983379,
+            "node_id": "MDg6QXJ0aWZhY3QxNTI5Mzk4MzM3OQ==",
+            "name": "release-archive-linux-x64-baseline-musl",
+            "size_in_bytes": 92044004,
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15293983379",
+            "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15293983379/zip",
+            "expired": false,
+            "digest": "sha256:1f32e25c0ccb21370ea2013c1efeb5bcbeac40825c40351ed23a3ac1e591c5cb",
+            "created_at": "2026-11-29T03:43:08Z",
+            "updated_at": "2026-11-29T03:43:08Z",
+            "expires_at": "2027-02-27T03:37:39Z",
+            "workflow_run": {
+              "id": 46221218625,
+              "repository_id": 1405035578,
+              "head_repository_id": 1405035578,
+              "head_branch": "qa-eng08-20261129-f48fd-cli-acquire",
+              "head_sha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74"
+            }
+          },
+          "archiveZipDigestEvidence": "Original GitHub artifact metadata matched to the completed job upload log; native ZIP was not downloaded locally",
+          "log": {
+            "name": "build-linux-x64-baseline-musl-141216334746.log",
+            "sha256": "e23d5b299cfc251a001e6168ce79aa0716b990b5364ad9fe0a1f9be96ea1fa3e",
+            "bytes": 61923
+          },
+          "attempts": [
+            {
+              "id": 141216334746,
+              "run_attempt": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46221218625/job/141216334746"
+            }
+          ]
+        },
+        {
+          "target": "linux-arm64-musl",
+          "jobId": 141216334744,
+          "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46221218625/job/141216334744",
+          "runAttempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-29T03:38:50Z",
+          "completedAt": "2026-11-29T03:41:56Z",
+          "modelsSnapshotSha256": "3d30d9b588dbb5300ac3e37d3bc198df4a327ee136be034db85ff527854aaa1d",
+          "catalogObservationCount": 1,
+          "packOutput": {
+            "target": "linux-arm64-musl",
+            "archive": "orchestra-0.0.0-linux-arm64-musl.tar.gz",
+            "sha256": "45a50e7d634f02609c331e2b06dc3119574be90a410f963e2f72afb34be3e0fd"
+          },
+          "artifact": {
+            "id": 15294191483,
+            "node_id": "MDg6QXJ0aWZhY3QxNTI5NDE5MTQ4Mw==",
+            "name": "release-archive-linux-arm64-musl",
+            "size_in_bytes": 91212129,
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15294191483",
+            "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15294191483/zip",
+            "expired": false,
+            "digest": "sha256:ab117e45a9f821da5b446849d2f498c42cedcd5ade1f4823dcf4a832ec0720fa",
+            "created_at": "2026-11-29T03:41:54Z",
+            "updated_at": "2026-11-29T03:41:54Z",
+            "expires_at": "2027-02-27T03:37:39Z",
+            "workflow_run": {
+              "id": 46221218625,
+              "repository_id": 1405035578,
+              "head_repository_id": 1405035578,
+              "head_branch": "qa-eng08-20261129-f48fd-cli-acquire",
+              "head_sha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74"
+            }
+          },
+          "archiveZipDigestEvidence": "Original GitHub artifact metadata matched to the completed job upload log; native ZIP was not downloaded locally",
+          "log": {
+            "name": "build-linux-arm64-musl-141216334744.log",
+            "sha256": "19a653fc82631374acc8261a67b91b2b9bfc9a0099a65886a9c46b6d44a5fd48",
+            "bytes": 62112
+          },
+          "attempts": [
+            {
+              "id": 141216334744,
+              "run_attempt": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46221218625/job/141216334744"
+            }
+          ]
+        }
+      ],
+      "assemble": {
+        "jobId": 141218789293,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46221218625/job/141218789293",
+        "conclusion": "success",
+        "artifact": {
+          "id": 15294725857,
+          "node_id": "MDg6QXJ0aWZhY3QxNTI5NDcyNTg1Nw==",
+          "name": "release-assembled",
+          "size_in_bytes": 1127680357,
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15294725857",
+          "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15294725857/zip",
+          "expired": false,
+          "digest": "sha256:8a4e98dd5b4b910b13207691cff6c7cb00d09bc80e868f254bf849f119baa277",
+          "created_at": "2026-11-29T03:54:17Z",
+          "updated_at": "2026-11-29T03:54:17Z",
+          "expires_at": "2027-02-27T03:37:39Z",
+          "workflow_run": {
+            "id": 46221218625,
+            "repository_id": 1405035578,
+            "head_repository_id": 1405035578,
+            "head_branch": "qa-eng08-20261129-f48fd-cli-acquire",
+            "head_sha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74"
+          }
+        }
+      },
+      "failedJobs": [],
+      "scope": "Eight actual release CLI targets; excludes the four extra builder targets. Actual builds and packaging in Actions; offline evidence analysis only."
+    },
+    "desktop": {
+      "schemaVersion": 1,
+      "phase": "desktop",
+      "run": {
+        "id": 46221529683,
+        "name": "release-desktop",
+        "path": ".github/workflows/release-desktop.yml",
+        "event": "push",
+        "head_sha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74",
+        "head_branch": "qa-eng08-20261129-f48fd-desktop-from-46221218625",
+        "run_attempt": 1,
+        "run_number": 36,
+        "workflow_id": 388027248,
+        "status": "completed",
+        "conclusion": "failure",
+        "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46221529683",
+        "created_at": "2026-11-29T03:41:51Z",
+        "updated_at": "2026-11-29T04:17:51Z",
+        "run_started_at": "2026-11-29T03:41:51Z",
+        "tree": "677680271d9cd1a9026425378bdfba235b633e34"
+      },
+      "expectedReleaseTargets": [
+        "mac-arm64",
+        "mac-x64",
+        "win-x64",
+        "win-arm64",
+        "linux-x64"
+      ],
+      "targetCount": 5,
+      "allReleaseTargetsSuccessful": true,
+      "allTargetCatalogDigestsEqual": true,
+      "modelsSnapshotSha256": "3d30d9b588dbb5300ac3e37d3bc198df4a327ee136be034db85ff527854aaa1d",
+      "modelsArtifact": {
+        "artifact": {
+          "id": 15293647688,
+          "node_id": "MDg6QXJ0aWZhY3QxNTI5MzY0NzY4OA==",
+          "name": "models-dev-snapshot",
+          "size_in_bytes": 725813,
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15293647688",
+          "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15293647688/zip",
+          "expired": false,
+          "digest": "sha256:c68616f5fde69452848aaabb8b79064c4bfae963a7b0d3001dacd89728d3997d",
+          "created_at": "2026-11-29T03:44:36Z",
+          "updated_at": "2026-11-29T03:44:36Z",
+          "expires_at": "2026-12-29T03:44:34Z",
+          "workflow_run": {
+            "id": 46221529683,
+            "repository_id": 1405035578,
+            "head_repository_id": 1405035578,
+            "head_branch": "qa-eng08-20261129-f48fd-desktop-from-46221218625",
+            "head_sha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74"
+          }
+        },
+        "runId": 46221529683,
+        "snapshotSha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74",
+        "sourceLocal": "f48fd76170faf527a630af2bd7c4a3fbf256d6eb",
+        "archiveSha256Verified": "c68616f5fde69452848aaabb8b79064c4bfae963a7b0d3001dacd89728d3997d",
+        "catalogBytes": 6890569,
+        "catalogSha256Verified": "3d30d9b588dbb5300ac3e37d3bc198df4a327ee136be034db85ff527854aaa1d",
+        "fixedSourceLockMatch": true,
+        "fixedSourceBunMatch": true,
+        "modelsManifest": {
+          "schemaVersion": 1,
+          "sourceSha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74",
+          "version": "0.0.0",
+          "lockfileSha256": "64cefe9c4e770ad7c85591bd30f6fab8f406f86cc0c240fd2ddd811b723ad0b9",
+          "bunVersion": "1.3.14",
+          "modelsSnapshotSha256": "3d30d9b588dbb5300ac3e37d3bc198df4a327ee136be034db85ff527854aaa1d"
+        },
+        "files": {
+          "models-api.json": {
+            "bytes": 6890569,
+            "sha256": "3d30d9b588dbb5300ac3e37d3bc198df4a327ee136be034db85ff527854aaa1d"
+          },
+          "models-inputs.json": {
+            "bytes": 314,
+            "sha256": "b598481ff5fef7940aad4de41625f5ba7932cf89f4e8008b822856c4e294673c"
+          }
+        }
+      },
+      "windowsCliProducer": {
+        "jobId": 141219578088,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46221529683/job/141219578088",
+        "targets": [
+          "windows-x64-baseline",
+          "windows-arm64",
+          "linux-arm64",
+          "linux-x64-baseline"
+        ],
+        "modelsSnapshotSha256": "3d30d9b588dbb5300ac3e37d3bc198df4a327ee136be034db85ff527854aaa1d",
+        "artifact": {
+          "id": 15294169401,
+          "node_id": "MDg6QXJ0aWZhY3QxNTI5NDE2OTQwMQ==",
+          "name": "windows-cli",
+          "size_in_bytes": 224754339,
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15294169401",
+          "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15294169401/zip",
+          "expired": false,
+          "digest": "sha256:8a2d3399c8b19a8299674995753d9ae7618f34ff8d958c5e3185edf1ff181828",
+          "created_at": "2026-11-29T03:54:42Z",
+          "updated_at": "2026-11-29T03:54:42Z",
+          "expires_at": "2027-02-27T03:41:51Z",
+          "workflow_run": {
+            "id": 46221529683,
+            "repository_id": 1405035578,
+            "head_repository_id": 1405035578,
+            "head_branch": "qa-eng08-20261129-f48fd-desktop-from-46221218625",
+            "head_sha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74"
+          }
+        },
+        "logSha256": "36fde540d753d2efbeea6c12a7408c54c90d870146feab50c3cca559aafb6625"
+      },
+      "targets": [
+        {
+          "target": "mac-arm64",
+          "jobId": 141220010857,
+          "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46221529683/job/141220010857",
+          "status": "completed",
+          "conclusion": "success",
+          "modelsSnapshotSha256": "3d30d9b588dbb5300ac3e37d3bc198df4a327ee136be034db85ff527854aaa1d",
+          "binding": "Real CLI compiler invocation within Desktop prebuild",
+          "directGeneratorObservations": 1,
+          "artifact": {
+            "id": 15294836533,
+            "node_id": "MDg6QXJ0aWZhY3QxNTI5NDgzNjUzMw==",
+            "name": "desktop-mac-arm64",
+            "size_in_bytes": 685859829,
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15294836533",
+            "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15294836533/zip",
+            "expired": false,
+            "digest": "sha256:2873eb10b592aa146cea929a43553281d964ec58ce20cfac5b512878608a6ceb",
+            "created_at": "2026-11-29T04:02:28Z",
+            "updated_at": "2026-11-29T04:02:28Z",
+            "expires_at": "2026-12-13T04:02:17Z",
+            "workflow_run": {
+              "id": 46221529683,
+              "repository_id": 1405035578,
+              "head_repository_id": 1405035578,
+              "head_branch": "qa-eng08-20261129-f48fd-desktop-from-46221218625",
+              "head_sha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74"
+            }
+          },
+          "archiveZipDigestEvidence": "Original GitHub artifact metadata matched to the completed job upload log; installer ZIP was not downloaded locally",
+          "log": {
+            "name": "build-mac-arm64-141220010857.log",
+            "sha256": "cf2fd2ee9c02ea04fb1a36a00adf20e9a4e70e7fa84aee382e3b834a0a429d3c",
+            "bytes": 311095
+          },
+          "attempts": [
+            {
+              "id": 141220010857,
+              "run_attempt": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46221529683/job/141220010857"
+            }
+          ]
+        },
+        {
+          "target": "mac-x64",
+          "jobId": 141220010846,
+          "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46221529683/job/141220010846",
+          "status": "completed",
+          "conclusion": "success",
+          "modelsSnapshotSha256": "3d30d9b588dbb5300ac3e37d3bc198df4a327ee136be034db85ff527854aaa1d",
+          "binding": "Real CLI compiler invocation within Desktop prebuild",
+          "directGeneratorObservations": 1,
+          "artifact": {
+            "id": 15295520019,
+            "node_id": "MDg6QXJ0aWZhY3QxNTI5NTUyMDAxOQ==",
+            "name": "desktop-mac-x64",
+            "size_in_bytes": 709567877,
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15295520019",
+            "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15295520019/zip",
+            "expired": false,
+            "digest": "sha256:859f9a61e81bb9acd30eea50793462fdfd50707933490682d89a65a09caf6717",
+            "created_at": "2026-11-29T04:11:25Z",
+            "updated_at": "2026-11-29T04:11:25Z",
+            "expires_at": "2026-12-13T04:11:09Z",
+            "workflow_run": {
+              "id": 46221529683,
+              "repository_id": 1405035578,
+              "head_repository_id": 1405035578,
+              "head_branch": "qa-eng08-20261129-f48fd-desktop-from-46221218625",
+              "head_sha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74"
+            }
+          },
+          "archiveZipDigestEvidence": "Original GitHub artifact metadata matched to the completed job upload log; installer ZIP was not downloaded locally",
+          "log": {
+            "name": "build-mac-x64-141220010846.log",
+            "sha256": "cf8d6d33ebad35d3bf00174084b27c5f11cb5c5bdb4c780a8120ba3742239315",
+            "bytes": 311254
+          },
+          "attempts": [
+            {
+              "id": 141220010846,
+              "run_attempt": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46221529683/job/141220010846"
+            }
+          ]
+        },
+        {
+          "target": "win-x64",
+          "jobId": 141220010898,
+          "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46221529683/job/141220010898",
+          "status": "completed",
+          "conclusion": "success",
+          "modelsSnapshotSha256": "3d30d9b588dbb5300ac3e37d3bc198df4a327ee136be034db85ff527854aaa1d",
+          "binding": "Same-run windows-cli producer with four observed CLI compilations; original artifact digest appears in the installer job download log",
+          "directGeneratorObservations": 0,
+          "artifact": {
+            "id": 15294228886,
+            "node_id": "MDg6QXJ0aWZhY3QxNTI5NDIyODg4Ng==",
+            "name": "desktop-win-x64",
+            "size_in_bytes": 374052305,
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15294228886",
+            "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15294228886/zip",
+            "expired": false,
+            "digest": "sha256:ffc3ac1fcf513886acc3490885d4712e59004a6ca88fc270b965c47d8a6cbefc",
+            "created_at": "2026-11-29T04:05:21Z",
+            "updated_at": "2026-11-29T04:05:21Z",
+            "expires_at": "2026-12-13T04:05:18Z",
+            "workflow_run": {
+              "id": 46221529683,
+              "repository_id": 1405035578,
+              "head_repository_id": 1405035578,
+              "head_branch": "qa-eng08-20261129-f48fd-desktop-from-46221218625",
+              "head_sha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74"
+            }
+          },
+          "archiveZipDigestEvidence": "Original GitHub artifact metadata matched to the completed job upload log; installer ZIP was not downloaded locally",
+          "log": {
+            "name": "build-win-x64-141220010898.log",
+            "sha256": "93b94a5b25b27df7997ac5263d6ea06f6e2fa794f73df556c0efaab5db1347b8",
+            "bytes": 289886
+          },
+          "attempts": [
+            {
+              "id": 141220010898,
+              "run_attempt": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46221529683/job/141220010898"
+            }
+          ]
+        },
+        {
+          "target": "win-arm64",
+          "jobId": 141220010859,
+          "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46221529683/job/141220010859",
+          "status": "completed",
+          "conclusion": "success",
+          "modelsSnapshotSha256": "3d30d9b588dbb5300ac3e37d3bc198df4a327ee136be034db85ff527854aaa1d",
+          "binding": "Same-run windows-cli producer with four observed CLI compilations; original artifact digest appears in the installer job download log",
+          "directGeneratorObservations": 0,
+          "artifact": {
+            "id": 15294214926,
+            "node_id": "MDg6QXJ0aWZhY3QxNTI5NDIxNDkyNg==",
+            "name": "desktop-win-arm64",
+            "size_in_bytes": 360420584,
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15294214926",
+            "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15294214926/zip",
+            "expired": false,
+            "digest": "sha256:c5af12ec1e70189ad3191b68dd94ea844d05570eaef8f6a1e54d29db91af20ad",
+            "created_at": "2026-11-29T04:17:03Z",
+            "updated_at": "2026-11-29T04:17:03Z",
+            "expires_at": "2026-12-13T04:16:56Z",
+            "workflow_run": {
+              "id": 46221529683,
+              "repository_id": 1405035578,
+              "head_repository_id": 1405035578,
+              "head_branch": "qa-eng08-20261129-f48fd-desktop-from-46221218625",
+              "head_sha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74"
+            }
+          },
+          "archiveZipDigestEvidence": "Original GitHub artifact metadata matched to the completed job upload log; installer ZIP was not downloaded locally",
+          "log": {
+            "name": "build-win-arm64-141220010859.log",
+            "sha256": "60d7e82d25315035e0c0f2a17fbd9be59bddc714acb2f5a84fe19227df82cb59",
+            "bytes": 299913
+          },
+          "attempts": [
+            {
+              "id": 141220010859,
+              "run_attempt": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46221529683/job/141220010859"
+            }
+          ]
+        },
+        {
+          "target": "linux-x64",
+          "jobId": 141220010860,
+          "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46221529683/job/141220010860",
+          "status": "completed",
+          "conclusion": "success",
+          "modelsSnapshotSha256": "3d30d9b588dbb5300ac3e37d3bc198df4a327ee136be034db85ff527854aaa1d",
+          "binding": "Real CLI compiler invocation within Desktop prebuild",
+          "directGeneratorObservations": 1,
+          "artifact": {
+            "id": 15294772090,
+            "node_id": "MDg6QXJ0aWZhY3QxNTI5NDc3MjA5MA==",
+            "name": "desktop-linux-x64",
+            "size_in_bytes": 933925909,
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15294772090",
+            "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15294772090/zip",
+            "expired": false,
+            "digest": "sha256:70bea57748e8dca545e170d76918f23e8eedba0269a5d313cf982bf700782608",
+            "created_at": "2026-11-29T04:03:51Z",
+            "updated_at": "2026-11-29T04:03:51Z",
+            "expires_at": "2026-12-13T04:03:42Z",
+            "workflow_run": {
+              "id": 46221529683,
+              "repository_id": 1405035578,
+              "head_repository_id": 1405035578,
+              "head_branch": "qa-eng08-20261129-f48fd-desktop-from-46221218625",
+              "head_sha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74"
+            }
+          },
+          "archiveZipDigestEvidence": "Original GitHub artifact metadata matched to the completed job upload log; installer ZIP was not downloaded locally",
+          "log": {
+            "name": "build-linux-x64-141220010860.log",
+            "sha256": "910d5330dc18c4b1c6daaddb2ec3ecc439c6acc03b3c27f1dd98b3e6fd7f3497",
+            "bytes": 300271
+          },
+          "attempts": [
+            {
+              "id": 141220010860,
+              "run_attempt": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46221529683/job/141220010860"
+            }
+          ]
+        }
+      ],
+      "feed": {
+        "jobId": 141225203299,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46221529683/job/141225203299",
+        "conclusion": "failure",
+        "artifact": null,
+        "error": "Cannot find module '@orchestra/script/desktop-feed'",
+        "cause": "The original feed job installed Bun without workspace dependencies",
+        "savedLogSha256": "b294b49e18aa5a1b9b588ffb7e9fc0620fb48b4d2b3f63a5e5a0f0f4dadd1023"
+      },
+      "failedJobs": [
+        {
+          "id": 141225203299,
+          "name": "feed",
+          "run_attempt": 1,
+          "status": "completed",
+          "conclusion": "failure",
+          "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46221529683/job/141225203299"
+        }
+      ],
+      "scope": "Five actual Desktop installer targets, with frozen model provenance through direct CLI builds or the same-run prebuilt Windows/WSL CLI producer."
+    },
+    "cli-rebuild": {
+      "schemaVersion": 1,
+      "phase": "cli-rebuild",
+      "run": {
+        "id": 46222445257,
+        "name": "release-cli",
+        "path": ".github/workflows/release-cli.yml",
+        "event": "push",
+        "head_sha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74",
+        "head_branch": "qa-eng08-20261129-f48fd-cli-rebuild-from-46221218625",
+        "run_attempt": 1,
+        "run_number": 32,
+        "workflow_id": 386211777,
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46222445257",
+        "created_at": "2026-11-29T03:54:37Z",
+        "updated_at": "2026-11-29T04:10:56Z",
+        "run_started_at": "2026-11-29T03:54:37Z",
+        "tree": "677680271d9cd1a9026425378bdfba235b633e34"
+      },
+      "expectedReleaseTargets": [
+        "linux-x64-baseline",
+        "linux-arm64",
+        "darwin-arm64",
+        "darwin-x64-baseline",
+        "windows-x64-baseline",
+        "windows-arm64",
+        "linux-x64-baseline-musl",
+        "linux-arm64-musl"
+      ],
+      "targetCount": 8,
+      "allReleaseTargetsSuccessful": true,
+      "allTargetCatalogDigestsEqual": true,
+      "modelsSnapshotSha256": "3d30d9b588dbb5300ac3e37d3bc198df4a327ee136be034db85ff527854aaa1d",
+      "modelsArtifact": {
+        "artifact": {
+          "id": 15294925267,
+          "node_id": "MDg6QXJ0aWZhY3QxNTI5NDkyNTI2Nw==",
+          "name": "models-dev-snapshot",
+          "size_in_bytes": 725813,
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15294925267",
+          "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15294925267/zip",
+          "expired": false,
+          "digest": "sha256:3f48cde97531b542a7de37f77e0244928f8e80dc4b99f5cd6cfdfab6f86fd6f3",
+          "created_at": "2026-11-29T03:55:02Z",
+          "updated_at": "2026-11-29T03:55:02Z",
+          "expires_at": "2026-12-29T03:55:01Z",
+          "workflow_run": {
+            "id": 46222445257,
+            "repository_id": 1405035578,
+            "head_repository_id": 1405035578,
+            "head_branch": "qa-eng08-20261129-f48fd-cli-rebuild-from-46221218625",
+            "head_sha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74"
+          }
+        },
+        "runId": 46222445257,
+        "snapshotSha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74",
+        "sourceLocal": "f48fd76170faf527a630af2bd7c4a3fbf256d6eb",
+        "archiveSha256Verified": "3f48cde97531b542a7de37f77e0244928f8e80dc4b99f5cd6cfdfab6f86fd6f3",
+        "catalogBytes": 6890569,
+        "catalogSha256Verified": "3d30d9b588dbb5300ac3e37d3bc198df4a327ee136be034db85ff527854aaa1d",
+        "fixedSourceLockMatch": true,
+        "fixedSourceBunMatch": true,
+        "modelsManifest": {
+          "schemaVersion": 1,
+          "sourceSha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74",
+          "version": "0.0.0",
+          "lockfileSha256": "64cefe9c4e770ad7c85591bd30f6fab8f406f86cc0c240fd2ddd811b723ad0b9",
+          "bunVersion": "1.3.14",
+          "modelsSnapshotSha256": "3d30d9b588dbb5300ac3e37d3bc198df4a327ee136be034db85ff527854aaa1d"
+        },
+        "files": {
+          "models-api.json": {
+            "bytes": 6890569,
+            "sha256": "3d30d9b588dbb5300ac3e37d3bc198df4a327ee136be034db85ff527854aaa1d"
+          },
+          "models-inputs.json": {
+            "bytes": 314,
+            "sha256": "b598481ff5fef7940aad4de41625f5ba7932cf89f4e8008b822856c4e294673c"
+          }
+        }
+      },
+      "targets": [
+        {
+          "target": "linux-x64-baseline",
+          "jobId": 141220077589,
+          "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46222445257/job/141220077589",
+          "runAttempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-29T03:55:06Z",
+          "completedAt": "2026-11-29T03:56:10Z",
+          "modelsSnapshotSha256": "3d30d9b588dbb5300ac3e37d3bc198df4a327ee136be034db85ff527854aaa1d",
+          "catalogObservationCount": 1,
+          "packOutput": {
+            "target": "linux-x64-baseline",
+            "archive": "orchestra-0.0.0-linux-x64-baseline.tar.gz",
+            "sha256": "5ba95ff13386862384214ac0cd2128e2a21c707d5eb4affeb88c19735ffb8a35"
+          },
+          "artifact": {
+            "id": 15294780874,
+            "node_id": "MDg6QXJ0aWZhY3QxNTI5NDc4MDg3NA==",
+            "name": "release-archive-linux-x64-baseline",
+            "size_in_bytes": 90885620,
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15294780874",
+            "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15294780874/zip",
+            "expired": false,
+            "digest": "sha256:6f5c6e6593cb4ac5b76f29c5d41625ea1a2a767d7bcd5572e04e564036a60a89",
+            "created_at": "2026-11-29T03:56:08Z",
+            "updated_at": "2026-11-29T03:56:08Z",
+            "expires_at": "2027-02-27T03:54:37Z",
+            "workflow_run": {
+              "id": 46222445257,
+              "repository_id": 1405035578,
+              "head_repository_id": 1405035578,
+              "head_branch": "qa-eng08-20261129-f48fd-cli-rebuild-from-46221218625",
+              "head_sha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74"
+            }
+          },
+          "archiveZipDigestEvidence": "Original GitHub artifact metadata matched to the completed job upload log; native ZIP was not downloaded locally",
+          "log": {
+            "name": "build-linux-x64-baseline-141220077589.log",
+            "sha256": "9fcc13d21ca6bcb1f015ed77feaeab5058c771eaef7c8ecf9b9a23eb4cd567c9",
+            "bytes": 59206
+          },
+          "attempts": [
+            {
+              "id": 141220077589,
+              "run_attempt": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46222445257/job/141220077589"
+            }
+          ]
+        },
+        {
+          "target": "linux-arm64",
+          "jobId": 141220077511,
+          "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46222445257/job/141220077511",
+          "runAttempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-29T03:55:17Z",
+          "completedAt": "2026-11-29T03:56:57Z",
+          "modelsSnapshotSha256": "3d30d9b588dbb5300ac3e37d3bc198df4a327ee136be034db85ff527854aaa1d",
+          "catalogObservationCount": 1,
+          "packOutput": {
+            "target": "linux-arm64",
+            "archive": "orchestra-0.0.0-linux-arm64.tar.gz",
+            "sha256": "9a8a80ac8997e2a0a3db2f31c3f975835f71aa9535071901e0f3e0539d05024f"
+          },
+          "artifact": {
+            "id": 15294437523,
+            "node_id": "MDg6QXJ0aWZhY3QxNTI5NDQzNzUyMw==",
+            "name": "release-archive-linux-arm64",
+            "size_in_bytes": 90321964,
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15294437523",
+            "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15294437523/zip",
+            "expired": false,
+            "digest": "sha256:8815272db0722345dcc09e4b3fb9f1f38fc5b086d1f4eed7094c3deed5fdce75",
+            "created_at": "2026-11-29T03:56:55Z",
+            "updated_at": "2026-11-29T03:56:55Z",
+            "expires_at": "2027-02-27T03:54:37Z",
+            "workflow_run": {
+              "id": 46222445257,
+              "repository_id": 1405035578,
+              "head_repository_id": 1405035578,
+              "head_branch": "qa-eng08-20261129-f48fd-cli-rebuild-from-46221218625",
+              "head_sha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74"
+            }
+          },
+          "archiveZipDigestEvidence": "Original GitHub artifact metadata matched to the completed job upload log; native ZIP was not downloaded locally",
+          "log": {
+            "name": "build-linux-arm64-141220077511.log",
+            "sha256": "fd7414550234cfc57f1c4f1fff858813a1f9dcb5062485a91ba0b51261240fec",
+            "bytes": 74104
+          },
+          "attempts": [
+            {
+              "id": 141220077511,
+              "run_attempt": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46222445257/job/141220077511"
+            }
+          ]
+        },
+        {
+          "target": "darwin-arm64",
+          "jobId": 141220077585,
+          "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46222445257/job/141220077585",
+          "runAttempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-29T03:57:04Z",
+          "completedAt": "2026-11-29T03:59:20Z",
+          "modelsSnapshotSha256": "3d30d9b588dbb5300ac3e37d3bc198df4a327ee136be034db85ff527854aaa1d",
+          "catalogObservationCount": 1,
+          "packOutput": {
+            "target": "darwin-arm64",
+            "archive": "orchestra-0.0.0-darwin-arm64.tar.gz",
+            "sha256": "5f383b66ed95a2686771a1e3efa367221e03c9c6f7f51db14952528f114afc9a"
+          },
+          "artifact": {
+            "id": 15293923811,
+            "node_id": "MDg6QXJ0aWZhY3QxNTI5MzkyMzgxMQ==",
+            "name": "release-archive-darwin-arm64",
+            "size_in_bytes": 40035670,
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15293923811",
+            "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15293923811/zip",
+            "expired": false,
+            "digest": "sha256:acaac29ee8030fe87e6896ab7d3966c2bcaa5dc94eedbb2aebc78555cccb08df",
+            "created_at": "2026-11-29T03:59:15Z",
+            "updated_at": "2026-11-29T03:59:15Z",
+            "expires_at": "2027-02-27T03:54:37Z",
+            "workflow_run": {
+              "id": 46222445257,
+              "repository_id": 1405035578,
+              "head_repository_id": 1405035578,
+              "head_branch": "qa-eng08-20261129-f48fd-cli-rebuild-from-46221218625",
+              "head_sha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74"
+            }
+          },
+          "archiveZipDigestEvidence": "Original GitHub artifact metadata matched to the completed job upload log; native ZIP was not downloaded locally",
+          "log": {
+            "name": "build-darwin-arm64-141220077585.log",
+            "sha256": "ee561551a9088e8621e36292937c8aa02c9649e39a0cf1fc6877b2e11d44cf4a",
+            "bytes": 73993
+          },
+          "attempts": [
+            {
+              "id": 141220077585,
+              "run_attempt": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46222445257/job/141220077585"
+            }
+          ]
+        },
+        {
+          "target": "darwin-x64-baseline",
+          "jobId": 141220077467,
+          "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46222445257/job/141220077467",
+          "runAttempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-29T03:55:14Z",
+          "completedAt": "2026-11-29T03:58:52Z",
+          "modelsSnapshotSha256": "3d30d9b588dbb5300ac3e37d3bc198df4a327ee136be034db85ff527854aaa1d",
+          "catalogObservationCount": 1,
+          "packOutput": {
+            "target": "darwin-x64-baseline",
+            "archive": "orchestra-0.0.0-darwin-x64-baseline.tar.gz",
+            "sha256": "da6c1256dc2a03dd99e2e3f1f6673e5b385e9ade4a6ac4388a24d19ce9d33ac3"
+          },
+          "artifact": {
+            "id": 15293519434,
+            "node_id": "MDg6QXJ0aWZhY3QxNTI5MzUxOTQzNA==",
+            "name": "release-archive-darwin-x64-baseline",
+            "size_in_bytes": 42587184,
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15293519434",
+            "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15293519434/zip",
+            "expired": false,
+            "digest": "sha256:94164773419230219df5ae4e8220257ee097d9c8e3a5a368741c038f2db89422",
+            "created_at": "2026-11-29T03:58:48Z",
+            "updated_at": "2026-11-29T03:58:48Z",
+            "expires_at": "2027-02-27T03:54:37Z",
+            "workflow_run": {
+              "id": 46222445257,
+              "repository_id": 1405035578,
+              "head_repository_id": 1405035578,
+              "head_branch": "qa-eng08-20261129-f48fd-cli-rebuild-from-46221218625",
+              "head_sha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74"
+            }
+          },
+          "archiveZipDigestEvidence": "Original GitHub artifact metadata matched to the completed job upload log; native ZIP was not downloaded locally",
+          "log": {
+            "name": "build-darwin-x64-baseline-141220077467.log",
+            "sha256": "297c60eaa8c78d06dd2110e7c694286af972b6dc7727068bf28ff0ae05798b1a",
+            "bytes": 74928
+          },
+          "attempts": [
+            {
+              "id": 141220077467,
+              "run_attempt": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46222445257/job/141220077467"
+            }
+          ]
+        },
+        {
+          "target": "windows-x64-baseline",
+          "jobId": 141220077505,
+          "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46222445257/job/141220077505",
+          "runAttempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-29T03:55:06Z",
+          "completedAt": "2026-11-29T03:59:34Z",
+          "modelsSnapshotSha256": "3d30d9b588dbb5300ac3e37d3bc198df4a327ee136be034db85ff527854aaa1d",
+          "catalogObservationCount": 1,
+          "packOutput": {
+            "target": "windows-x64-baseline",
+            "archive": "orchestra-0.0.0-windows-x64-baseline.tar.gz",
+            "sha256": "4ae8670d87f8a1b05a4ed24e1e3c383617f65705891baea1c873cd5e9171db36"
+          },
+          "artifact": {
+            "id": 15294409213,
+            "node_id": "MDg6QXJ0aWZhY3QxNTI5NDQwOTIxMw==",
+            "name": "release-archive-windows-x64-baseline",
+            "size_in_bytes": 54675436,
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15294409213",
+            "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15294409213/zip",
+            "expired": false,
+            "digest": "sha256:5d1f61f309b23fed500b043d599c573c26f5a863da73407b4eb83badfaaefd58",
+            "created_at": "2026-11-29T03:59:30Z",
+            "updated_at": "2026-11-29T03:59:30Z",
+            "expires_at": "2027-02-27T03:54:37Z",
+            "workflow_run": {
+              "id": 46222445257,
+              "repository_id": 1405035578,
+              "head_repository_id": 1405035578,
+              "head_branch": "qa-eng08-20261129-f48fd-cli-rebuild-from-46221218625",
+              "head_sha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74"
+            }
+          },
+          "archiveZipDigestEvidence": "Original GitHub artifact metadata matched to the completed job upload log; native ZIP was not downloaded locally",
+          "log": {
+            "name": "build-windows-x64-baseline-141220077505.log",
+            "sha256": "dc175a9187f4ab60f3b55cd7732586e81b9302063566a10103bf1ce9221cc25a",
+            "bytes": 66127
+          },
+          "attempts": [
+            {
+              "id": 141220077505,
+              "run_attempt": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46222445257/job/141220077505"
+            }
+          ]
+        },
+        {
+          "target": "windows-arm64",
+          "jobId": 141220077514,
+          "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46222445257/job/141220077514",
+          "runAttempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-29T03:55:06Z",
+          "completedAt": "2026-11-29T04:04:59Z",
+          "modelsSnapshotSha256": "3d30d9b588dbb5300ac3e37d3bc198df4a327ee136be034db85ff527854aaa1d",
+          "catalogObservationCount": 1,
+          "packOutput": {
+            "target": "windows-arm64",
+            "archive": "orchestra-0.0.0-windows-arm64.tar.gz",
+            "sha256": "a36a18d471e1a06c33a83000468a72beab8c3b799bf106a504ca55d2fddccaca"
+          },
+          "artifact": {
+            "id": 15294941424,
+            "node_id": "MDg6QXJ0aWZhY3QxNTI5NDk0MTQyNA==",
+            "name": "release-archive-windows-arm64",
+            "size_in_bytes": 52750367,
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15294941424",
+            "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15294941424/zip",
+            "expired": false,
+            "digest": "sha256:19b9b08ccb5258bf35a9341239a4fef89134ab3a72a5a7455271f25a6a54e344",
+            "created_at": "2026-11-29T04:04:53Z",
+            "updated_at": "2026-11-29T04:04:53Z",
+            "expires_at": "2027-02-27T03:54:37Z",
+            "workflow_run": {
+              "id": 46222445257,
+              "repository_id": 1405035578,
+              "head_repository_id": 1405035578,
+              "head_branch": "qa-eng08-20261129-f48fd-cli-rebuild-from-46221218625",
+              "head_sha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74"
+            }
+          },
+          "archiveZipDigestEvidence": "Original GitHub artifact metadata matched to the completed job upload log; native ZIP was not downloaded locally",
+          "log": {
+            "name": "build-windows-arm64-141220077514.log",
+            "sha256": "6951594ac2103d0455d4bfa8f216edaa3f506ef3a551445ccca5b0b2761e8aa8",
+            "bytes": 75784
+          },
+          "attempts": [
+            {
+              "id": 141220077514,
+              "run_attempt": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46222445257/job/141220077514"
+            }
+          ]
+        },
+        {
+          "target": "linux-x64-baseline-musl",
+          "jobId": 141220077381,
+          "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46222445257/job/141220077381",
+          "runAttempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-29T03:55:06Z",
+          "completedAt": "2026-11-29T03:58:31Z",
+          "modelsSnapshotSha256": "3d30d9b588dbb5300ac3e37d3bc198df4a327ee136be034db85ff527854aaa1d",
+          "catalogObservationCount": 1,
+          "packOutput": {
+            "target": "linux-x64-baseline-musl",
+            "archive": "orchestra-0.0.0-linux-x64-baseline-musl.tar.gz",
+            "sha256": "349ce56c75208408b717137265fa70f442c1d9704a9f22348a4b49ebfcd939d7"
+          },
+          "artifact": {
+            "id": 15294851040,
+            "node_id": "MDg6QXJ0aWZhY3QxNTI5NDg1MTA0MA==",
+            "name": "release-archive-linux-x64-baseline-musl",
+            "size_in_bytes": 92044077,
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15294851040",
+            "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15294851040/zip",
+            "expired": false,
+            "digest": "sha256:5ad2fe7344777cd6de54b060f89c89fa0f011c2870155e21a3d4fccc96bdabd0",
+            "created_at": "2026-11-29T03:58:29Z",
+            "updated_at": "2026-11-29T03:58:29Z",
+            "expires_at": "2027-02-27T03:54:37Z",
+            "workflow_run": {
+              "id": 46222445257,
+              "repository_id": 1405035578,
+              "head_repository_id": 1405035578,
+              "head_branch": "qa-eng08-20261129-f48fd-cli-rebuild-from-46221218625",
+              "head_sha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74"
+            }
+          },
+          "archiveZipDigestEvidence": "Original GitHub artifact metadata matched to the completed job upload log; native ZIP was not downloaded locally",
+          "log": {
+            "name": "build-linux-x64-baseline-musl-141220077381.log",
+            "sha256": "59ad943f1c1716d8a579fbb5aba9a5f96f2a7016f775d66ccc8b7f56404f00fc",
+            "bytes": 63840
+          },
+          "attempts": [
+            {
+              "id": 141220077381,
+              "run_attempt": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46222445257/job/141220077381"
+            }
+          ]
+        },
+        {
+          "target": "linux-arm64-musl",
+          "jobId": 141220077385,
+          "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46222445257/job/141220077385",
+          "runAttempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-29T03:55:23Z",
+          "completedAt": "2026-11-29T03:58:24Z",
+          "modelsSnapshotSha256": "3d30d9b588dbb5300ac3e37d3bc198df4a327ee136be034db85ff527854aaa1d",
+          "catalogObservationCount": 1,
+          "packOutput": {
+            "target": "linux-arm64-musl",
+            "archive": "orchestra-0.0.0-linux-arm64-musl.tar.gz",
+            "sha256": "cba1d4ff32903d6c84f2730e528429906c4ab3a6be8503b8af6ad45946b004d1"
+          },
+          "artifact": {
+            "id": 15294169861,
+            "node_id": "MDg6QXJ0aWZhY3QxNTI5NDE2OTg2MQ==",
+            "name": "release-archive-linux-arm64-musl",
+            "size_in_bytes": 91212138,
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15294169861",
+            "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15294169861/zip",
+            "expired": false,
+            "digest": "sha256:df2fdba97cf6b4af5731768f2fb483ab2785544ebff2d96c2319e1b74b0442d5",
+            "created_at": "2026-11-29T03:58:22Z",
+            "updated_at": "2026-11-29T03:58:22Z",
+            "expires_at": "2027-02-27T03:54:37Z",
+            "workflow_run": {
+              "id": 46222445257,
+              "repository_id": 1405035578,
+              "head_repository_id": 1405035578,
+              "head_branch": "qa-eng08-20261129-f48fd-cli-rebuild-from-46221218625",
+              "head_sha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74"
+            }
+          },
+          "archiveZipDigestEvidence": "Original GitHub artifact metadata matched to the completed job upload log; native ZIP was not downloaded locally",
+          "log": {
+            "name": "build-linux-arm64-musl-141220077385.log",
+            "sha256": "8efc3d89d614136ff09656fca437264f77e3a3d12a6910b33173da8539fb2d34",
+            "bytes": 62228
+          },
+          "attempts": [
+            {
+              "id": 141220077385,
+              "run_attempt": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46222445257/job/141220077385"
+            }
+          ]
+        }
+      ],
+      "assemble": {
+        "jobId": 141222319616,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46222445257/job/141222319616",
+        "conclusion": "success",
+        "artifact": {
+          "id": 15294539534,
+          "node_id": "MDg6QXJ0aWZhY3QxNTI5NDUzOTUzNA==",
+          "name": "release-assembled",
+          "size_in_bytes": 1127681206,
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15294539534",
+          "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15294539534/zip",
+          "expired": false,
+          "digest": "sha256:3f495f331bd6420b7ef2771d080c7426f8481d767dc80e68663924edb8f6f06c",
+          "created_at": "2026-11-29T04:10:53Z",
+          "updated_at": "2026-11-29T04:10:53Z",
+          "expires_at": "2027-02-27T03:54:37Z",
+          "workflow_run": {
+            "id": 46222445257,
+            "repository_id": 1405035578,
+            "head_repository_id": 1405035578,
+            "head_branch": "qa-eng08-20261129-f48fd-cli-rebuild-from-46221218625",
+            "head_sha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74"
+          }
+        }
+      },
+      "failedJobs": [],
+      "scope": "Eight actual release CLI targets; excludes the four extra builder targets. Actual builds and packaging in Actions; offline evidence analysis only."
+    }
+  },
+  "nativeArchiveComparisons": [
+    {
+      "target": "linux-x64-baseline",
+      "initial": {
+        "target": "linux-x64-baseline",
+        "archive": "orchestra-0.0.0-linux-x64-baseline.tar.gz",
+        "sha256": "0bdf3408a3761541f4441f3ff7418e6f88d1c67ffe83a8e0c128374888513439"
+      },
+      "rebuilt": {
+        "target": "linux-x64-baseline",
+        "archive": "orchestra-0.0.0-linux-x64-baseline.tar.gz",
+        "sha256": "5ba95ff13386862384214ac0cd2128e2a21c707d5eb4affeb88c19735ffb8a35"
+      },
+      "archiveSha256Equal": false
+    },
+    {
+      "target": "linux-arm64",
+      "initial": {
+        "target": "linux-arm64",
+        "archive": "orchestra-0.0.0-linux-arm64.tar.gz",
+        "sha256": "cd7c2a4c7cd2a1f9b2688b83bb806e26250ace90d17064af612fb41b0ca7f0fb"
+      },
+      "rebuilt": {
+        "target": "linux-arm64",
+        "archive": "orchestra-0.0.0-linux-arm64.tar.gz",
+        "sha256": "9a8a80ac8997e2a0a3db2f31c3f975835f71aa9535071901e0f3e0539d05024f"
+      },
+      "archiveSha256Equal": false
+    },
+    {
+      "target": "darwin-arm64",
+      "initial": {
+        "target": "darwin-arm64",
+        "archive": "orchestra-0.0.0-darwin-arm64.tar.gz",
+        "sha256": "77e8746943309c8d5c5d342dd3f0c3d397e424353bb9dde83556c3e5b5f5aa09"
+      },
+      "rebuilt": {
+        "target": "darwin-arm64",
+        "archive": "orchestra-0.0.0-darwin-arm64.tar.gz",
+        "sha256": "5f383b66ed95a2686771a1e3efa367221e03c9c6f7f51db14952528f114afc9a"
+      },
+      "archiveSha256Equal": false
+    },
+    {
+      "target": "darwin-x64-baseline",
+      "initial": {
+        "target": "darwin-x64-baseline",
+        "archive": "orchestra-0.0.0-darwin-x64-baseline.tar.gz",
+        "sha256": "da34fe3b8476a22b501920c5e5b73c641d58d894aea675a94bc3f24cb057243b"
+      },
+      "rebuilt": {
+        "target": "darwin-x64-baseline",
+        "archive": "orchestra-0.0.0-darwin-x64-baseline.tar.gz",
+        "sha256": "da6c1256dc2a03dd99e2e3f1f6673e5b385e9ade4a6ac4388a24d19ce9d33ac3"
+      },
+      "archiveSha256Equal": false
+    },
+    {
+      "target": "windows-x64-baseline",
+      "initial": {
+        "target": "windows-x64-baseline",
+        "archive": "orchestra-0.0.0-windows-x64-baseline.tar.gz",
+        "sha256": "6849c025d04a1e5733184ba33e3bf0b4d6bd33dd9b2c21e8cb8861c67c974d3a"
+      },
+      "rebuilt": {
+        "target": "windows-x64-baseline",
+        "archive": "orchestra-0.0.0-windows-x64-baseline.tar.gz",
+        "sha256": "4ae8670d87f8a1b05a4ed24e1e3c383617f65705891baea1c873cd5e9171db36"
+      },
+      "archiveSha256Equal": false
+    },
+    {
+      "target": "windows-arm64",
+      "initial": {
+        "target": "windows-arm64",
+        "archive": "orchestra-0.0.0-windows-arm64.tar.gz",
+        "sha256": "19bbd5f81168daf709f310563b5ca4d908d98895a966b17de325b8651bc051ec"
+      },
+      "rebuilt": {
+        "target": "windows-arm64",
+        "archive": "orchestra-0.0.0-windows-arm64.tar.gz",
+        "sha256": "a36a18d471e1a06c33a83000468a72beab8c3b799bf106a504ca55d2fddccaca"
+      },
+      "archiveSha256Equal": false
+    },
+    {
+      "target": "linux-x64-baseline-musl",
+      "initial": {
+        "target": "linux-x64-baseline-musl",
+        "archive": "orchestra-0.0.0-linux-x64-baseline-musl.tar.gz",
+        "sha256": "2f970fef4ca06294c1b8a5e87d4d1bb6307bd048d8e82b598c28e8c6a398b298"
+      },
+      "rebuilt": {
+        "target": "linux-x64-baseline-musl",
+        "archive": "orchestra-0.0.0-linux-x64-baseline-musl.tar.gz",
+        "sha256": "349ce56c75208408b717137265fa70f442c1d9704a9f22348a4b49ebfcd939d7"
+      },
+      "archiveSha256Equal": false
+    },
+    {
+      "target": "linux-arm64-musl",
+      "initial": {
+        "target": "linux-arm64-musl",
+        "archive": "orchestra-0.0.0-linux-arm64-musl.tar.gz",
+        "sha256": "45a50e7d634f02609c331e2b06dc3119574be90a410f963e2f72afb34be3e0fd"
+      },
+      "rebuilt": {
+        "target": "linux-arm64-musl",
+        "archive": "orchestra-0.0.0-linux-arm64-musl.tar.gz",
+        "sha256": "cba1d4ff32903d6c84f2730e528429906c4ab3a6be8503b8af6ad45946b004d1"
+      },
+      "archiveSha256Equal": false
+    }
+  ],
+  "desktopFeed": {
+    "originalFailure": {
+      "jobId": 141225203299,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46221529683/job/141225203299",
+      "conclusion": "failure",
+      "artifact": null,
+      "error": "Cannot find module '@orchestra/script/desktop-feed'",
+      "cause": "The original feed job installed Bun without workspace dependencies",
+      "savedLogSha256": "b294b49e18aa5a1b9b588ffb7e9fc0620fb48b4d2b3f63a5e5a0f0f4dadd1023"
+    },
+    "recovery": {
+      "run": {
+        "id": 46225531225,
+        "name": "qa-eng08-desktop-feed",
+        "node_id": "WFR_kwLOU78kOs8AAAAKw0GhWQ",
+        "head_branch": "qa-eng08-20261129-feed-r14",
+        "head_sha": "c034c8ccc7c80d954889e8a8a00d11dce98780c0",
+        "path": ".github/workflows/qa-eng08-desktop-feed.yml",
+        "display_title": "ci: qualify desktop feed recovery against retained native installers",
+        "run_number": 1,
+        "event": "push",
+        "status": "completed",
+        "conclusion": "success",
+        "workflow_id": 434311880,
+        "check_suite_id": 125045138287,
+        "check_suite_node_id": "CS_kwDOU78kOs8AAAAdHUVjbw",
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46225531225",
+        "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46225531225",
+        "pull_requests": [],
+        "created_at": "2026-11-29T04:36:14Z",
+        "updated_at": "2026-11-29T04:37:44Z",
+        "actor": {
+          "login": "gustavomhss",
+          "id": 228147811,
+          "node_id": "U_kgDODZlCYw",
+          "avatar_url": "https://avatars.githubusercontent.com/u/228147811?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/gustavomhss",
+          "html_url": "https://github.com/gustavomhss",
+          "followers_url": "https://api.github.com/users/gustavomhss/followers",
+          "following_url": "https://api.github.com/users/gustavomhss/following{/other_user}",
+          "gists_url": "https://api.github.com/users/gustavomhss/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/gustavomhss/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/gustavomhss/subscriptions",
+          "organizations_url": "https://api.github.com/users/gustavomhss/orgs",
+          "repos_url": "https://api.github.com/users/gustavomhss/repos",
+          "events_url": "https://api.github.com/users/gustavomhss/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/gustavomhss/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "run_attempt": 1,
+        "referenced_workflows": [],
+        "run_started_at": "2026-11-29T04:36:14Z",
+        "triggering_actor": {
+          "login": "gustavomhss",
+          "id": 228147811,
+          "node_id": "U_kgDODZlCYw",
+          "avatar_url": "https://avatars.githubusercontent.com/u/228147811?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/gustavomhss",
+          "html_url": "https://github.com/gustavomhss",
+          "followers_url": "https://api.github.com/users/gustavomhss/followers",
+          "following_url": "https://api.github.com/users/gustavomhss/following{/other_user}",
+          "gists_url": "https://api.github.com/users/gustavomhss/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/gustavomhss/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/gustavomhss/subscriptions",
+          "organizations_url": "https://api.github.com/users/gustavomhss/orgs",
+          "repos_url": "https://api.github.com/users/gustavomhss/repos",
+          "events_url": "https://api.github.com/users/gustavomhss/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/gustavomhss/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "jobs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46225531225/jobs",
+        "logs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46225531225/logs",
+        "check_suite_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/check-suites/125045138287",
+        "artifacts_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46225531225/artifacts",
+        "cancel_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46225531225/cancel",
+        "rerun_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46225531225/rerun",
+        "previous_attempt_url": null,
+        "workflow_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/workflows/434311880",
+        "head_commit": {
+          "id": "c034c8ccc7c80d954889e8a8a00d11dce98780c0",
+          "tree_id": "7f0aa59276d1d500d606c1eaed6ac81be7472ba4",
+          "message": "ci: qualify desktop feed recovery against retained native installers\n\nTemporary ENG-08 snapshot. Version 0.0.0; no signing or publication.\nPreserve original run 46221529683 failure and validate immutable producer artifacts.",
+          "timestamp": "2026-11-29T04:36:07Z",
+          "author": {
+            "name": "gustavomhss",
+            "email": "gmhelmold@gmail.com"
+          },
+          "committer": {
+            "name": "gustavomhss",
+            "email": "gmhelmold@gmail.com"
+          }
+        },
+        "repository": {
+          "id": 1405035578,
+          "node_id": "R_kgDOU78kOg",
+          "name": "hugr-orchestra",
+          "full_name": "gustavomhss/hugr-orchestra",
+          "private": false,
+          "owner": {
+            "login": "gustavomhss",
+            "id": 228147811,
+            "node_id": "U_kgDODZlCYw",
+            "avatar_url": "https://avatars.githubusercontent.com/u/228147811?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/gustavomhss",
+            "html_url": "https://github.com/gustavomhss",
+            "followers_url": "https://api.github.com/users/gustavomhss/followers",
+            "following_url": "https://api.github.com/users/gustavomhss/following{/other_user}",
+            "gists_url": "https://api.github.com/users/gustavomhss/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/gustavomhss/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/gustavomhss/subscriptions",
+            "organizations_url": "https://api.github.com/users/gustavomhss/orgs",
+            "repos_url": "https://api.github.com/users/gustavomhss/repos",
+            "events_url": "https://api.github.com/users/gustavomhss/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/gustavomhss/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "html_url": "https://github.com/gustavomhss/hugr-orchestra",
+          "description": "HuGR Orchestra (canonical)",
+          "fork": false,
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra",
+          "forks_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/forks",
+          "keys_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/keys{/key_id}",
+          "collaborators_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/collaborators{/collaborator}",
+          "teams_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/teams",
+          "hooks_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/hooks",
+          "issue_events_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/issues/events{/number}",
+          "events_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/events",
+          "assignees_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/assignees{/user}",
+          "branches_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/branches{/branch}",
+          "tags_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/tags",
+          "blobs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/tags{/sha}",
+          "git_refs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/refs{/sha}",
+          "trees_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees{/sha}",
+          "statuses_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/statuses/{sha}",
+          "languages_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/languages",
+          "stargazers_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/stargazers",
+          "contributors_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/contributors",
+          "subscribers_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/subscribers",
+          "subscription_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/subscription",
+          "commits_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits{/sha}",
+          "git_commits_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/commits{/sha}",
+          "comments_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/comments{/number}",
+          "issue_comment_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/issues/comments{/number}",
+          "contents_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/contents/{+path}",
+          "compare_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/compare/{base}...{head}",
+          "merges_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/merges",
+          "archive_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/{archive_format}{/ref}",
+          "downloads_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/downloads",
+          "issues_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/issues{/number}",
+          "pulls_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/pulls{/number}",
+          "milestones_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/milestones{/number}",
+          "notifications_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/notifications{?since,all,participating}",
+          "labels_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/labels{/name}",
+          "releases_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/releases{/id}",
+          "deployments_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/deployments"
+        },
+        "head_repository": {
+          "id": 1405035578,
+          "node_id": "R_kgDOU78kOg",
+          "name": "hugr-orchestra",
+          "full_name": "gustavomhss/hugr-orchestra",
+          "private": false,
+          "owner": {
+            "login": "gustavomhss",
+            "id": 228147811,
+            "node_id": "U_kgDODZlCYw",
+            "avatar_url": "https://avatars.githubusercontent.com/u/228147811?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/gustavomhss",
+            "html_url": "https://github.com/gustavomhss",
+            "followers_url": "https://api.github.com/users/gustavomhss/followers",
+            "following_url": "https://api.github.com/users/gustavomhss/following{/other_user}",
+            "gists_url": "https://api.github.com/users/gustavomhss/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/gustavomhss/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/gustavomhss/subscriptions",
+            "organizations_url": "https://api.github.com/users/gustavomhss/orgs",
+            "repos_url": "https://api.github.com/users/gustavomhss/repos",
+            "events_url": "https://api.github.com/users/gustavomhss/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/gustavomhss/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "html_url": "https://github.com/gustavomhss/hugr-orchestra",
+          "description": "HuGR Orchestra (canonical)",
+          "fork": false,
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra",
+          "forks_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/forks",
+          "keys_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/keys{/key_id}",
+          "collaborators_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/collaborators{/collaborator}",
+          "teams_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/teams",
+          "hooks_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/hooks",
+          "issue_events_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/issues/events{/number}",
+          "events_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/events",
+          "assignees_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/assignees{/user}",
+          "branches_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/branches{/branch}",
+          "tags_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/tags",
+          "blobs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/tags{/sha}",
+          "git_refs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/refs{/sha}",
+          "trees_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees{/sha}",
+          "statuses_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/statuses/{sha}",
+          "languages_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/languages",
+          "stargazers_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/stargazers",
+          "contributors_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/contributors",
+          "subscribers_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/subscribers",
+          "subscription_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/subscription",
+          "commits_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits{/sha}",
+          "git_commits_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/commits{/sha}",
+          "comments_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/comments{/number}",
+          "issue_comment_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/issues/comments{/number}",
+          "contents_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/contents/{+path}",
+          "compare_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/compare/{base}...{head}",
+          "merges_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/merges",
+          "archive_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/{archive_format}{/ref}",
+          "downloads_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/downloads",
+          "issues_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/issues{/number}",
+          "pulls_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/pulls{/number}",
+          "milestones_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/milestones{/number}",
+          "notifications_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/notifications{?since,all,participating}",
+          "labels_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/labels{/name}",
+          "releases_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/releases{/id}",
+          "deployments_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/deployments"
+        }
+      },
+      "job": {
+        "id": 141229619593,
+        "run_id": 46225531225,
+        "workflow_name": "qa-eng08-desktop-feed",
+        "head_branch": "qa-eng08-20261129-feed-r14",
+        "run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46225531225",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOU78kOs8AAAAg4fD5iQ",
+        "head_sha": "c034c8ccc7c80d954889e8a8a00d11dce98780c0",
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/jobs/141229619593",
+        "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46225531225/job/141229619593",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-11-29T04:36:14Z",
+        "started_at": "2026-11-29T04:36:16Z",
+        "completed_at": "2026-11-29T04:37:43Z",
+        "name": "feed",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-11-29T04:36:16Z",
+            "completed_at": "2026-11-29T04:36:18Z"
+          },
+          {
+            "name": "Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-11-29T04:36:18Z",
+            "completed_at": "2026-11-29T04:36:25Z"
+          },
+          {
+            "name": "Verify original installer producers and immutable artifact identities",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-11-29T04:36:25Z",
+            "completed_at": "2026-11-29T04:36:31Z"
+          },
+          {
+            "name": "Run ./.github/actions/setup-bun",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-11-29T04:36:31Z",
+            "completed_at": "2026-11-29T04:37:23Z"
+          },
+          {
+            "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-11-29T04:37:23Z",
+            "completed_at": "2026-11-29T04:37:33Z"
+          },
+          {
+            "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-11-29T04:37:33Z",
+            "completed_at": "2026-11-29T04:37:33Z"
+          },
+          {
+            "name": "Assemble and verify the update feed and checksums",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-11-29T04:37:33Z",
+            "completed_at": "2026-11-29T04:37:40Z"
+          },
+          {
+            "name": "Retain the qualification producer receipt",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-11-29T04:37:40Z",
+            "completed_at": "2026-11-29T04:37:40Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-11-29T04:37:40Z",
+            "completed_at": "2026-11-29T04:37:41Z"
+          },
+          {
+            "name": "Post Run ./.github/actions/setup-bun",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-11-29T04:37:41Z",
+            "completed_at": "2026-11-29T04:37:41Z"
+          },
+          {
+            "name": "Post Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18,
+            "started_at": "2026-11-29T04:37:41Z",
+            "completed_at": "2026-11-29T04:37:41Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19,
+            "started_at": "2026-11-29T04:37:41Z",
+            "completed_at": "2026-11-29T04:37:41Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/check-runs/141229619593",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1000081286,
+        "runner_name": "GitHub Actions 1000081286",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      "source": {
+        "sourceLocal": "a8fe83b9f9c3d31e17398fec7219b5b4f0c2a54a",
+        "sourceRemote": "10c1baaf9d20bbd184344d99384e4a24a08b6c3f",
+        "sourceTree": "5f154632606d98c30d5bba64036cb1b83d81c112",
+        "snapshotTree": "7f0aa59276d1d500d606c1eaed6ac81be7472ba4"
+      },
+      "artifact": {
+        "id": 15295238117,
+        "node_id": "MDg6QXJ0aWZhY3QxNTI5NTIzODExNw==",
+        "name": "release-desktop-feed",
+        "size_in_bytes": 3467,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15295238117",
+        "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15295238117/zip",
+        "expired": false,
+        "digest": "sha256:5c48ddabf144d145d582a1940cdc47484731f5e881f1e3902fafb00af4a21bc7",
+        "created_at": "2026-11-29T04:37:41Z",
+        "updated_at": "2026-11-29T04:37:41Z",
+        "expires_at": "2026-12-13T04:37:40Z",
+        "workflow_run": {
+          "id": 46225531225,
+          "repository_id": 1405035578,
+          "head_repository_id": 1405035578,
+          "head_branch": "qa-eng08-20261129-feed-r14",
+          "head_sha": "c034c8ccc7c80d954889e8a8a00d11dce98780c0"
+        }
+      },
+      "proof": {
+        "producerRun": 46221529683,
+        "producerSha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74",
+        "producerWorkflow": ".github/workflows/release-desktop.yml",
+        "producerConclusion": "failure",
+        "failedFeedJob": 141225203299,
+        "version": "0.0.0",
+        "jobs": [
+          {
+            "id": 141220010857,
+            "name": "build (mac-arm64)",
+            "run_id": 46221529683,
+            "head_sha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74"
+          },
+          {
+            "id": 141220010846,
+            "name": "build (mac-x64)",
+            "run_id": 46221529683,
+            "head_sha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74"
+          },
+          {
+            "id": 141220010898,
+            "name": "build (win-x64)",
+            "run_id": 46221529683,
+            "head_sha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74"
+          },
+          {
+            "id": 141220010859,
+            "name": "build (win-arm64)",
+            "run_id": 46221529683,
+            "head_sha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74"
+          },
+          {
+            "id": 141220010860,
+            "name": "build (linux-x64)",
+            "run_id": 46221529683,
+            "head_sha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74"
+          }
+        ],
+        "artifacts": [
+          {
+            "id": 15294836533,
+            "name": "desktop-mac-arm64",
+            "digest": "sha256:2873eb10b592aa146cea929a43553281d964ec58ce20cfac5b512878608a6ceb",
+            "size_in_bytes": 685859829
+          },
+          {
+            "id": 15295520019,
+            "name": "desktop-mac-x64",
+            "digest": "sha256:859f9a61e81bb9acd30eea50793462fdfd50707933490682d89a65a09caf6717",
+            "size_in_bytes": 709567877
+          },
+          {
+            "id": 15294228886,
+            "name": "desktop-win-x64",
+            "digest": "sha256:ffc3ac1fcf513886acc3490885d4712e59004a6ca88fc270b965c47d8a6cbefc",
+            "size_in_bytes": 374052305
+          },
+          {
+            "id": 15294214926,
+            "name": "desktop-win-arm64",
+            "digest": "sha256:c5af12ec1e70189ad3191b68dd94ea844d05570eaef8f6a1e54d29db91af20ad",
+            "size_in_bytes": 360420584
+          },
+          {
+            "id": 15294772090,
+            "name": "desktop-linux-x64",
+            "digest": "sha256:70bea57748e8dca545e170d76918f23e8eedba0269a5d313cf982bf700782608",
+            "size_in_bytes": 933925909
+          },
+          {
+            "id": 15294548240,
+            "name": "latest-yml-aarch64-apple-darwin",
+            "digest": "sha256:00a8b85776793ccc992aa35c497ca3e00cf9a5a0a536b10f3a3a28367f4e6431",
+            "size_in_bytes": 438
+          },
+          {
+            "id": 15295245913,
+            "name": "latest-yml-x86_64-apple-darwin",
+            "digest": "sha256:d920dbb0e8fd2f10229c4b371c6742ec304dedee948dfb12a569ca11ff59ef3d",
+            "size_in_bytes": 437
+          },
+          {
+            "id": 15294094143,
+            "name": "latest-yml-x86_64-pc-windows-msvc",
+            "digest": "sha256:f6e8d0ef31cb27cfdb262f75d836750267e8d2bc641542920adcae4fc298ecd1",
+            "size_in_bytes": 346
+          },
+          {
+            "id": 15295375699,
+            "name": "latest-yml-aarch64-pc-windows-msvc",
+            "digest": "sha256:a5a8c0ce350d1ad7017321bf894c930399dcfef02c00351d198ec0455e1e423c",
+            "size_in_bytes": 345
+          },
+          {
+            "id": 15294986127,
+            "name": "latest-yml-x86_64-unknown-linux-gnu",
+            "digest": "sha256:17ac75ccb6e3f89315870cb8a01bbd0c3ecf842258a9501f7a01aab34c291f59",
+            "size_in_bytes": 558
+          }
+        ],
+        "qualificationSha": "c034c8ccc7c80d954889e8a8a00d11dce98780c0",
+        "qualificationRun": "46225531225",
+        "fixedSource": "10c1baaf9d20bbd184344d99384e4a24a08b6c3f",
+        "fixedSourceTree": "5f154632606d98c30d5bba64036cb1b83d81c112",
+        "sign": false,
+        "publish": false,
+        "originalFailurePreserved": true
+      },
+      "staticValidation": {
+        "staticOnly": true,
+        "testsOrBuildsExecuted": false,
+        "yamlParse": "pass",
+        "bashSyntax": "pass",
+        "canonicalFeedCommandByteIdentical": true,
+        "canonicalHelperBlobsUnchangedFromNativeSource": true,
+        "jobMinutes": 20,
+        "sourceTree": "5f154632606d98c30d5bba64036cb1b83d81c112",
+        "snapshotTree": "7f0aa59276d1d500d606c1eaed6ac81be7472ba4",
+        "onlyOverlayPath": ".github/workflows/qa-eng08-desktop-feed.yml",
+        "nativeProducer": {
+          "producerRun": 46221529683,
+          "producerSha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74",
+          "producerWorkflow": ".github/workflows/release-desktop.yml",
+          "producerConclusion": "failure",
+          "failedFeedJob": 141225203299,
+          "version": "0.0.0",
+          "jobs": [
+            {
+              "id": 141220010857,
+              "name": "build (mac-arm64)",
+              "run_id": 46221529683,
+              "head_sha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74"
+            },
+            {
+              "id": 141220010846,
+              "name": "build (mac-x64)",
+              "run_id": 46221529683,
+              "head_sha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74"
+            },
+            {
+              "id": 141220010898,
+              "name": "build (win-x64)",
+              "run_id": 46221529683,
+              "head_sha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74"
+            },
+            {
+              "id": 141220010859,
+              "name": "build (win-arm64)",
+              "run_id": 46221529683,
+              "head_sha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74"
+            },
+            {
+              "id": 141220010860,
+              "name": "build (linux-x64)",
+              "run_id": 46221529683,
+              "head_sha": "224958f6a04ec4340ce2defa4b5cf247a3d57f74"
+            }
+          ],
+          "artifacts": [
+            {
+              "id": 15294836533,
+              "name": "desktop-mac-arm64",
+              "digest": "sha256:2873eb10b592aa146cea929a43553281d964ec58ce20cfac5b512878608a6ceb",
+              "size_in_bytes": 685859829
+            },
+            {
+              "id": 15295520019,
+              "name": "desktop-mac-x64",
+              "digest": "sha256:859f9a61e81bb9acd30eea50793462fdfd50707933490682d89a65a09caf6717",
+              "size_in_bytes": 709567877
+            },
+            {
+              "id": 15294228886,
+              "name": "desktop-win-x64",
+              "digest": "sha256:ffc3ac1fcf513886acc3490885d4712e59004a6ca88fc270b965c47d8a6cbefc",
+              "size_in_bytes": 374052305
+            },
+            {
+              "id": 15294214926,
+              "name": "desktop-win-arm64",
+              "digest": "sha256:c5af12ec1e70189ad3191b68dd94ea844d05570eaef8f6a1e54d29db91af20ad",
+              "size_in_bytes": 360420584
+            },
+            {
+              "id": 15294772090,
+              "name": "desktop-linux-x64",
+              "digest": "sha256:70bea57748e8dca545e170d76918f23e8eedba0269a5d313cf982bf700782608",
+              "size_in_bytes": 933925909
+            },
+            {
+              "id": 15294548240,
+              "name": "latest-yml-aarch64-apple-darwin",
+              "digest": "sha256:00a8b85776793ccc992aa35c497ca3e00cf9a5a0a536b10f3a3a28367f4e6431",
+              "size_in_bytes": 438
+            },
+            {
+              "id": 15295245913,
+              "name": "latest-yml-x86_64-apple-darwin",
+              "digest": "sha256:d920dbb0e8fd2f10229c4b371c6742ec304dedee948dfb12a569ca11ff59ef3d",
+              "size_in_bytes": 437
+            },
+            {
+              "id": 15294094143,
+              "name": "latest-yml-x86_64-pc-windows-msvc",
+              "digest": "sha256:f6e8d0ef31cb27cfdb262f75d836750267e8d2bc641542920adcae4fc298ecd1",
+              "size_in_bytes": 346
+            },
+            {
+              "id": 15295375699,
+              "name": "latest-yml-aarch64-pc-windows-msvc",
+              "digest": "sha256:a5a8c0ce350d1ad7017321bf894c930399dcfef02c00351d198ec0455e1e423c",
+              "size_in_bytes": 345
+            },
+            {
+              "id": 15294986127,
+              "name": "latest-yml-x86_64-unknown-linux-gnu",
+              "digest": "sha256:17ac75ccb6e3f89315870cb8a01bbd0c3ecf842258a9501f7a01aab34c291f59",
+              "size_in_bytes": 558
+            }
+          ]
+        },
+        "payloadArtifacts": [
+          {
+            "id": 15294836533,
+            "name": "desktop-mac-arm64",
+            "digest": "sha256:2873eb10b592aa146cea929a43553281d964ec58ce20cfac5b512878608a6ceb",
+            "size_in_bytes": 685859829
+          },
+          {
+            "id": 15295520019,
+            "name": "desktop-mac-x64",
+            "digest": "sha256:859f9a61e81bb9acd30eea50793462fdfd50707933490682d89a65a09caf6717",
+            "size_in_bytes": 709567877
+          },
+          {
+            "id": 15294228886,
+            "name": "desktop-win-x64",
+            "digest": "sha256:ffc3ac1fcf513886acc3490885d4712e59004a6ca88fc270b965c47d8a6cbefc",
+            "size_in_bytes": 374052305
+          },
+          {
+            "id": 15294214926,
+            "name": "desktop-win-arm64",
+            "digest": "sha256:c5af12ec1e70189ad3191b68dd94ea844d05570eaef8f6a1e54d29db91af20ad",
+            "size_in_bytes": 360420584
+          },
+          {
+            "id": 15294772090,
+            "name": "desktop-linux-x64",
+            "digest": "sha256:70bea57748e8dca545e170d76918f23e8eedba0269a5d313cf982bf700782608",
+            "size_in_bytes": 933925909
+          }
+        ],
+        "feedArtifacts": [
+          {
+            "id": 15294548240,
+            "name": "latest-yml-aarch64-apple-darwin",
+            "digest": "sha256:00a8b85776793ccc992aa35c497ca3e00cf9a5a0a536b10f3a3a28367f4e6431",
+            "size_in_bytes": 438
+          },
+          {
+            "id": 15295245913,
+            "name": "latest-yml-x86_64-apple-darwin",
+            "digest": "sha256:d920dbb0e8fd2f10229c4b371c6742ec304dedee948dfb12a569ca11ff59ef3d",
+            "size_in_bytes": 437
+          },
+          {
+            "id": 15294094143,
+            "name": "latest-yml-x86_64-pc-windows-msvc",
+            "digest": "sha256:f6e8d0ef31cb27cfdb262f75d836750267e8d2bc641542920adcae4fc298ecd1",
+            "size_in_bytes": 346
+          },
+          {
+            "id": 15295375699,
+            "name": "latest-yml-aarch64-pc-windows-msvc",
+            "digest": "sha256:a5a8c0ce350d1ad7017321bf894c930399dcfef02c00351d198ec0455e1e423c",
+            "size_in_bytes": 345
+          },
+          {
+            "id": 15294986127,
+            "name": "latest-yml-x86_64-unknown-linux-gnu",
+            "digest": "sha256:17ac75ccb6e3f89315870cb8a01bbd0c3ecf842258a9501f7a01aab34c291f59",
+            "size_in_bytes": 558
+          }
+        ]
+      },
+      "savedJobLogSha256": "d8b30cc33419d07a9f64f589de84c62c00d5c1889dfe6676a76fc7fabf06c2f6",
+      "feedContents": {
+        "latest.yml": "version: 0.0.0\nfiles:\n  - url: https://github.com/gustavomhss/hugr-orchestra/releases/download/desktop-v0.0.0/orchestra-desktop-win-arm64.exe\n    sha512: KVj7GpnJ6ZwOkqU0uYxCvUlMGfNbfYqGOpLbEnCHHbeKFH0DOaoYujPZ2k5th/eZsxHhRxuqnK5pplwQi7XkJA==\n    size: 360045141\n  - url: https://github.com/gustavomhss/hugr-orchestra/releases/download/desktop-v0.0.0/orchestra-desktop-win-x64.exe\n    sha512: /jqDX7x/Y+rpzPChmolGFlJGzwy7TIVROTSR/fFopRkkSU7GUywK09uYXf+M+oGShk9bXmSc27Ob3eN5kSN0pQ==\n    size: 373660571\nreleaseDate: '2026-11-29T04:16:52.257Z'\n",
+        "latest-mac.yml": "version: 0.0.0\nfiles:\n  - url: https://github.com/gustavomhss/hugr-orchestra/releases/download/desktop-v0.0.0/orchestra-desktop-mac-arm64.zip\n    sha512: 4WmrRx1amzcIHlqzkeEyOzYCC+JZDC913GqS/grpv5VebabMMYjEVcMqQzFaKW6wJ5gMFKycIN/KzQxUKPA0pQ==\n    size: 342414640\n  - url: https://github.com/gustavomhss/hugr-orchestra/releases/download/desktop-v0.0.0/orchestra-desktop-mac-arm64.dmg\n    sha512: F4nA7t8zPNNaqszbYDPOyaEh5JZkBBiheAXt9v8AFCYkZ0/iJQvi8I2o10ushJl4BjfgQvOKCzzAaurRY42mGg==\n    size: 342729461\n  - url: https://github.com/gustavomhss/hugr-orchestra/releases/download/desktop-v0.0.0/orchestra-desktop-mac-x64.zip\n    sha512: XC8KnG3W9zI8MxORMnu7v5mYlbXDZh5ZkFa/jOx5h8NguVRF9NLYaKMHIz67RAsG7IbJ3LBKLisik5mR8xf3FQ==\n    size: 354318247\n  - url: https://github.com/gustavomhss/hugr-orchestra/releases/download/desktop-v0.0.0/orchestra-desktop-mac-x64.dmg\n    sha512: 1pVeU1OqGK54LnopHaO/81Z+8PNqeCIaJN5z+dtOwOb8L6FFIDOzGmiRZbpi/ThU6CdHVTd9rZFGeuAGKmZ7eg==\n    size: 354507087\nreleaseDate: '2026-11-29T04:02:15.271Z'\n",
+        "latest-linux.yml": "version: 0.0.0\nfiles:\n  - url: https://github.com/gustavomhss/hugr-orchestra/releases/download/desktop-v0.0.0/orchestra-desktop-linux-x86_64.AppImage\n    sha512: carnnelPIb8szJicooMduW4AzksqZVkrHHNbk5gvhd2Bxc4zEKCwcvhFTMKZQ9+x/AVMA2py0HHPCGDHiySk2g==\n    size: 381033734\n    blockMapSize: 396570\n  - url: https://github.com/gustavomhss/hugr-orchestra/releases/download/desktop-v0.0.0/orchestra-desktop-linux-amd64.deb\n    sha512: RKc3Z6kbEl5JcTu2uuFAQ6UFLE9vGGHGX6w3XJSqdBWPWrhmINq+L7StYbyqFbvRnMLxIZF+jLsQGCNSbEcP/g==\n    size: 294538724\n  - url: https://github.com/gustavomhss/hugr-orchestra/releases/download/desktop-v0.0.0/orchestra-desktop-linux-x86_64.rpm\n    sha512: regwcOoTBihilupmMsMSaLP7kWrAO2I9Py15DpqbTabpVgx32pcdOtBrrkCil4KgymKsc/DvtvQK/4l7QtdwXQ==\n    size: 258352941\nreleaseDate: '2026-11-29T04:03:42.429Z'\n",
+        "SHA256SUMS": "c635eb4c8cc5a84a0006591afbc9b59bd2a4a1567fc967a7b7404ed9684d070f  orchestra-desktop-mac-arm64.dmg\n8482d281eef0cf796f69c59bc3d5cc4bc6841e9ab52ee10b09212f82e45f5b72  orchestra-desktop-mac-x64.dmg\ndeec8ec3d8d5c6a85f6f614438e36eed8506a46bf8b61d6a0a758cb2de40f93f  orchestra-desktop-mac-arm64.zip\nfe98a4116476a3276f614cb89536d55723681ed01a5b05070c407ca586fed213  orchestra-desktop-mac-x64.zip\nf3ae724bd536b91ba33b973eeaee399c73f3477090877ef34623daeb0ca69218  orchestra-desktop-win-arm64.exe\nd0f45846f69f66a47d998524b1f5478a3feac6e9985e42b29ad7b8a182e2cffb  orchestra-desktop-win-x64.exe\ne0405243f2202e1c7b248ac4b966fd5de4998f4b189b9087d7f63b21c9665ff1  orchestra-desktop-linux-x86_64.AppImage\nd78bd90dbc1789ecb8a26e3012f63d5e987d0432570d306912c2bc2759705742  orchestra-desktop-linux-amd64.deb\nae0340d6d0bcef82a7407b0526c9bdc192b9d471621c5cf4ee757da658223517  orchestra-desktop-linux-x86_64.rpm\n"
+      },
+      "projectTestsRunLocally": false,
+      "qualificationScope": "Canonical feed job only; immutable original installer artifacts; original Desktop workflow remains failure; no recompilation/signing/publication."
+    },
+    "metadata": {
+      "artifact": {
+        "id": 15295238117,
+        "node_id": "MDg6QXJ0aWZhY3QxNTI5NTIzODExNw==",
+        "name": "release-desktop-feed",
+        "size_in_bytes": 3467,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15295238117",
+        "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15295238117/zip",
+        "expired": false,
+        "digest": "sha256:5c48ddabf144d145d582a1940cdc47484731f5e881f1e3902fafb00af4a21bc7",
+        "created_at": "2026-11-29T04:37:41Z",
+        "updated_at": "2026-11-29T04:37:41Z",
+        "expires_at": "2026-12-13T04:37:40Z",
+        "workflow_run": {
+          "id": 46225531225,
+          "repository_id": 1405035578,
+          "head_repository_id": 1405035578,
+          "head_branch": "qa-eng08-20261129-feed-r14",
+          "head_sha": "c034c8ccc7c80d954889e8a8a00d11dce98780c0"
+        }
+      },
+      "runId": 46225531225,
+      "snapshot": "c034c8ccc7c80d954889e8a8a00d11dce98780c0",
+      "zipBytes": 3467,
+      "verifiedZipSha256": "5c48ddabf144d145d582a1940cdc47484731f5e881f1e3902fafb00af4a21bc7",
+      "files": {
+        "SHA256SUMS": {
+          "bytes": 889,
+          "sha256": "b0e83625babdfc4fe8c5b44d7f7e1b6022dc057bb471c8c8fc5b28ff6feca158"
+        },
+        "latest-linux.yml": {
+          "bytes": 823,
+          "sha256": "b33646b570d2d3224c6fabb2b965d33e6633866ed24dc6fc5b755ac2fa5dd7e9"
+        },
+        "latest-mac.yml": {
+          "bytes": 1022,
+          "sha256": "db2d38b3ce59fae1d92b7f177654a0352a55d4bf283fffab2466a69192aca8ef"
+        },
+        "latest.yml": {
+          "bytes": 542,
+          "sha256": "f88ed13bb9ad0af9164967b898b0dad150edc25bcb2894a85fe52f7632458b3c"
+        },
+        "qualification-producer.json": {
+          "bytes": 3416,
+          "sha256": "50703c65218985827b697010ece386d7bddeb738abefaba0a974190e9e064f48"
+        }
+      }
+    },
+    "sha256Sums": "c635eb4c8cc5a84a0006591afbc9b59bd2a4a1567fc967a7b7404ed9684d070f  orchestra-desktop-mac-arm64.dmg\n8482d281eef0cf796f69c59bc3d5cc4bc6841e9ab52ee10b09212f82e45f5b72  orchestra-desktop-mac-x64.dmg\ndeec8ec3d8d5c6a85f6f614438e36eed8506a46bf8b61d6a0a758cb2de40f93f  orchestra-desktop-mac-arm64.zip\nfe98a4116476a3276f614cb89536d55723681ed01a5b05070c407ca586fed213  orchestra-desktop-mac-x64.zip\nf3ae724bd536b91ba33b973eeaee399c73f3477090877ef34623daeb0ca69218  orchestra-desktop-win-arm64.exe\nd0f45846f69f66a47d998524b1f5478a3feac6e9985e42b29ad7b8a182e2cffb  orchestra-desktop-win-x64.exe\ne0405243f2202e1c7b248ac4b966fd5de4998f4b189b9087d7f63b21c9665ff1  orchestra-desktop-linux-x86_64.AppImage\nd78bd90dbc1789ecb8a26e3012f63d5e987d0432570d306912c2bc2759705742  orchestra-desktop-linux-amd64.deb\nae0340d6d0bcef82a7407b0526c9bdc192b9d471621c5cf4ee757da658223517  orchestra-desktop-linux-x86_64.rpm\n"
+  },
+  "componentNegativeProof": {
+    "boardR5RunId": 46220235302,
+    "boardR5JobId": 141213050321,
+    "boardR5Snapshot": "cb1ae926cd4b4ffe948c9b65d11985b0f3815ebc",
+    "boardR5SourceLocal": "3de4734899e2b7a80b7361aef68bfc74a2e12a76",
+    "nativeSourceLocal": "f48fd76170faf527a630af2bd7c4a3fbf256d6eb",
+    "identicalBlobs": [
+      {
+        "path": "apps/cli/script/generate.ts",
+        "blob": "756a2fe90f7cc4b08bfb9a044b51ac619803c1fb"
+      },
+      {
+        "path": "packages/script/src/models-snapshot.ts",
+        "blob": "b5dfa6f5320c1db24d07b21273fcb33c677bae3a"
+      },
+      {
+        "path": "packages/core/test/release-models-snapshot.test.ts",
+        "blob": "09e4bba09e98153d5bfcca6575d4588e0cfc3e47"
+      }
+    ],
+    "logSha256": "c6e0ffb122e0ab73a7c080bb089fe4331f0b565fa5f98c72f89f2937c113d236",
+    "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46220235302",
+    "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46220235302/job/141213050321",
+    "scope": "Real generator subprocess: distinct unreachable configured endpoints, absent or missing input file and changed expected digest. These were separate component cases, not a mutation of the public endpoint during the native matrix."
+  },
+  "sourceBoundary": "Native builds apply to production source f48fd76170faf527a630af2bd7c4a3fbf256d6eb / remote4efe874edf4d99b3c6ffc703c1078aa92f02f4c5 plus two temporary workflow overlays. The corrected feed-only qualification uses source a8fe83b9f9c3d31e17398fec7219b5b4f0c2a54a / remote10c1baaf9d20bbd184344d99384e4a24a08b6c3f and the original immutable Desktop artifacts; its feed helper and canonical verification script are unchanged. Other later direct-install A1 enforcement, app-shell gates and dev818aed integration have their own focused/full qualification; native receipts do not automatically cover those additions.",
+  "historicalFailures": "Retained separately in evidence/qualification-runs.json. All attempts/jobs collected for these three native runs are preserved in the phase receipts; no earlier red result is overwritten.",
+  "artifactVerification": "All three model artifact ZIPs and the desktop feed ZIP were downloaded and checked against GitHub artifact digests before parsing. Large native/installer ZIP digests are original GitHub metadata corroborated by completed upload logs; these ZIPs were not downloaded locally."
+}

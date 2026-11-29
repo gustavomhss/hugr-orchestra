@@ -82,7 +82,25 @@ jobs:
           name: test-scope
           path: ${{ runner.temp }}/qualification
       - name: Require the full test scope
-        run: jq -e --arg sha "$SOURCE_SHA" '.sourceSha == $sha and .packages == ""' "$RUNNER_TEMP/qualification/test-scope.json"
+        run: jq -e --arg sha "$SOURCE_SHA" --argjson run "$FULL_RUN_ID" '.sourceSha == $sha and .runId == $run and .packages == ""' "$RUNNER_TEMP/qualification/test-scope.json"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.full_run }}
+          pattern: e2e-stability-*
+          path: ${{ runner.temp }}/qualification/stability
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.cli_run }}
+          name: models-dev-snapshot
+          path: ${{ runner.temp }}/models-cli
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.desktop_run }}
+          name: models-dev-snapshot
+          path: ${{ runner.temp }}/models-desktop
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           github-token: ${{ github.token }}
@@ -105,8 +123,33 @@ jobs:
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
         with:
           bun-version-file: package.json
+      - name: Require complete clean E2E qualification
+        run: |
+          bun --eval '
+          import { readdir, readFile } from "node:fs/promises";
+          import { requireStableQualification } from "./packages/script/src/test-stability.ts";
+          const root = process.env.RUNNER_TEMP + "/qualification";
+          const scope = JSON.parse(await readFile(root + "/test-scope.json", "utf8"));
+          if (!Number.isSafeInteger(scope.e2eShards) || scope.e2eShards < 1 || !Array.isArray(scope.e2ePlatforms) ||
+              scope.e2ePlatforms.length === 0 || !scope.e2ePlatforms.includes("linux") ||
+              scope.e2ePlatforms.some(platform => !["linux", "windows"].includes(platform)) ||
+              new Set(scope.e2ePlatforms).size !== scope.e2ePlatforms.length) throw Error("E2E_QUALIFICATION_PLAN_INVALID");
+          const shards = scope.e2ePlatforms.flatMap(platform => Array.from({ length: scope.e2eShards }, (_, i) => `e2e-${platform}-${i + 1}of${scope.e2eShards}`));
+          const directories = await readdir(root + "/stability");
+          const receipts = await Promise.all(directories.map(async name => JSON.parse(await readFile(root + "/stability/" + name + "/stability.json", "utf8"))));
+          requireStableQualification(receipts, { sourceSha: process.env.SOURCE_SHA, runId: Number(process.env.FULL_RUN_ID), shards });'
       - name: Verify the exact bytes approved by installed-app validation
         run: |
+          set -euo pipefail
+          bun --eval '
+          import { verifyReleaseModels } from "./packages/script/src/models-snapshot.ts";
+          const root = process.env.RUNNER_TEMP;
+          const receipt = await Bun.file(root + "/validated/VALIDATION.json").json();
+          verifyReleaseModels({ cli: await Bun.file(root + "/models-cli/models-api.json").bytes(),
+            cliManifest: await Bun.file(root + "/models-cli/models-inputs.json").json(),
+            desktop: await Bun.file(root + "/models-desktop/models-api.json").bytes(),
+            desktopManifest: await Bun.file(root + "/models-desktop/models-inputs.json").json(),
+            sourceSha: process.env.SOURCE_SHA, version: process.env.VERSION, modelsSnapshotSha256: receipt.modelsSnapshotSha256 });'
           bun --eval 'import { verifyReleaseArtifacts } from "./packages/script/src/release-artifact-identity.ts"; const root=process.env.RUNNER_TEMP+"/validated"; const receipt=await Bun.file(root+"/VALIDATION.json").json(); await verifyReleaseArtifacts(root,receipt,{version:process.env.VERSION,sourceSha:process.env.SOURCE_SHA,repository:process.env.GITHUB_REPOSITORY,cliRunId:Number(process.env.CLI_RUN_ID),desktopRunId:Number(process.env.DESKTOP_RUN_ID),qualificationRunId:Number(process.env.QUALIFICATION_RUN_ID)});'
       - name: Refuse newer or ambiguous desktop feed state before mutation
         run: |
@@ -204,7 +247,7 @@ jobs:
           for kind in cli desktop; do
             if [ "$kind" = cli ]; then tag="v$VERSION"; title="Orchestra CLI $VERSION"; files=("$root"/cli/*.tar.gz "$root/cli/SHA256SUMS" "$root/cli/install.sh"); else
               tag="desktop-v$VERSION"; title="HuGR Orchestra $VERSION"; files=("$root"/desktop/* "$root/feed/SHA256SUMS"); fi
-            files+=("$root/VALIDATION.json")
+            files+=("$root/VALIDATION.json" "$RUNNER_TEMP/models-cli/models-api.json" "$RUNNER_TEMP/models-cli/models-inputs.json")
             if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
               gh release create "$tag" --repo "$GITHUB_REPOSITORY" --verify-tag --draft --latest=false --title "$title" \
                 --notes "Validated source $SOURCE_SHA. Exact artifact identities and runtime checks are in VALIDATION.json. Signing status is established by the retained candidate validation evidence."

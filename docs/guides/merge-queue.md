@@ -2,6 +2,54 @@
 
 Maestro tests each card before it lands. The merge queue is being built in steps; this page grows with it.
 
+## Scoped CI receipts
+
+`ci_run` derives a coverage plan from the card's exact tree and the base-owned CI contract. For a `{package}`
+command, each affected workspace needs a passing receipt for its complete configured command; selecting an unrelated
+package cannot satisfy the plan. The receipt records the exact selected files, package, base and plan digest. File-filtered
+runs remain useful diagnostics and do not prove a package obligation. No file exclusions are inferred from an agent's
+choice. A documentation-only change records the explicit `none: no workspace package affected` result.
+
+Global paths make the required coverage every testable workspace, but `ci_run` still executes only the explicitly
+selected package. It reports insufficiency instead of silently launching a full repository suite. Broad qualification
+remains once per epic. `run: false` reports the plan and current evidence without requiring a package selection. Queue
+admission recomputes the plan on the PR tree; receipts for another tree, base or contract do not prove its obligations.
+Scoped attempts are recorded as pending before execution. A changed worktree at completion invalidates that attempt;
+its successful exit cannot establish green for the earlier tree.
+
+A workflow must opt into exact dispatch identity before it can satisfy `scoped.workflows`. Configure each supported
+workflow in `scoped.receipts`, for example:
+
+```json
+{
+  "scoped": {
+    "workflows": ["typecheck.yml"],
+    "receipts": {
+      "typecheck.yml": { "input": "orchestra_request", "inputs": { "packages": "" }, "jobs": ["typecheck"] }
+    }
+  }
+}
+```
+
+The workflow declares that optional string input and uses its exact value as `run-name` for these dispatches. Other
+dispatches can retain their normal title. `inputs` declares the effective semantic inputs; these are explicitly sent
+alongside the nonce, so a changed workflow default cannot silently change the request. `jobs` lists exact required job
+names, including each expected matrix member.
+
+After the required checks succeed, the workflow invokes `.github/actions/ci-receipt` with the actual inputs and required
+job list. It independently hashes the workflow filename, source commit, tree, request input, semantic inputs and jobs,
+refuses a different requested scope, and uploads an attempt-specific completion artifact. A matrix workflow emits this
+receipt from a successful aggregate job after its required matrix. That job must also appear in `jobs`. Consumer
+workflows must implement the same protocol before advertising the capability; an unsupported workflow is reported as
+unprovable without sending undeclared inputs.
+
+A previous run on the same SHA is never implicitly reused. The retained receipt identifies the request, scope digest,
+source commit, run ID, attempt, completed jobs and the exact artifact ID/SHA256. Admission requires one nonexpired,
+run-bound artifact with the producer-computed scope name and all declared jobs successful. A rerun is reconciled before
+queue admission and remains pending until its own evidence is complete. Refresh errors clear a previous green claim.
+An unacknowledged request expires after fifteen minutes; an explicit `ci_run` can then issue a new identity. Legacy
+checks and expired artifacts require fresh evidence.
+
 ## Tell Maestro how your project runs CI
 
 Put `.orchestra/ci.json` on your base branch. Maestro reads it from there, so a change to it goes through a PR like
@@ -10,7 +58,11 @@ any other change.
 ```json
 {
   "base": "dev",
-  "scoped": { "tests": "bun run test:ci {package} {files}", "workflows": ["typecheck.yml"] },
+  "scoped": {
+    "tests": "bun run test:ci {package} {files}",
+    "workflows": ["typecheck.yml"],
+    "receipts": { "typecheck.yml": { "input": "orchestra_request", "inputs": { "packages": "" }, "jobs": ["typecheck"] } }
+  },
   "full": { "label": "epic", "checks": ["typecheck", "test"] },
   "bundle": { "size": 4, "max": 16, "waitMinutes": 45, "onBaseMoved": "retest" },
   "budget": { "jobs": 20 },

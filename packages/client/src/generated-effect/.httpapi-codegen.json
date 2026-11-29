@@ -12,6 +12,7 @@
   "client-error.ts",
   "client.ts",
   "index.ts",
+  "models.ts",
   "research.ts",
   "schedules.ts"
 ]

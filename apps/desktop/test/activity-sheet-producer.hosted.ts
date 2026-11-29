@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { lstat } from "node:fs/promises"
-import { artifactCustodyClient } from "../../cli/src/commands/handlers/artifact-custody-client"
-import { createInstalledSheet } from "../../../packages/core/test/artifact-sheet-installed"
+import { artifactCustodyClient } from "@orchestra/core/capability/artifact/custody-client"
+import { createInstalledSheet } from "@orchestra/core/test/artifact-sheet-installed"
 
 const [root, directory, repository, projectID, registrationID, socket, uidText] = Bun.argv.slice(-7)
 assert.ok(root && directory && repository && projectID && registrationID && socket && uidText)

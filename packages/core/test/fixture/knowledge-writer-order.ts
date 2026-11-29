@@ -5,8 +5,9 @@ import { existsSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSyn
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
-import { Effect } from "effect"
+import { Effect, Fiber } from "effect"
 import { ChildProcess } from "effect/unstable/process"
+import type { AppProcess } from "@orchestra/core/process"
 
 type Grounding = {
   readonly entries: readonly {
@@ -52,9 +53,12 @@ type Commit<T> = { readonly settled: true; readonly out: T } | { readonly settle
 type Disk = {
   readonly put: (fact: Fact) => string
   readonly get: (hash: string) => unknown
-  readonly commitProjection: <T>(decide: (projection: Projection) => Decision<T>) => Commit<T>
+  readonly commitProjection: <T>(decide: (projection: Projection, pending: readonly { readonly payload: Entry }[]) => Decision<T>) => Commit<T>
 }
-type Entry = { readonly seat: string; readonly row: Row; readonly at: string; readonly base?: string }
+type Entry = {
+  readonly seat: string; readonly row: Row; readonly at: string; readonly base?: string
+  readonly source?: Readonly<Record<string, unknown>>
+}
 type Api = {
   readonly createDiskStore: (casPath: string) => Disk
   readonly rehydrateProjection: (disk: Disk) => Projection
@@ -94,7 +98,7 @@ async function build(root: string) {
   const entry = path.join(root, "entry.ts")
   await Bun.write(entry, [
     `export { createDiskStore, rehydrateProjection } from ${JSON.stringify(path.join(packages, "adapter-io/src/store.ts"))}`,
-    `export { withKnowledgeLog, readKnowledge } from ${JSON.stringify(path.join(packages, "adapter-io/src/knowledge-log.ts"))}`,
+    `export { withKnowledgeLog, readKnowledge, appendKnowledge } from ${JSON.stringify(path.join(packages, "adapter-io/src/knowledge-log.ts"))}`,
     `export { replayKnowledge } from ${JSON.stringify(path.join(packages, "adapter-io/src/knowledge-replay.ts"))}`,
     `export { knowledgeShardPath } from ${JSON.stringify(path.join(packages, "adapter-io/src/layout.ts"))}`,
     `export { id } from ${JSON.stringify(path.join(packages, "kernel/src/index.ts"))}`,
@@ -121,7 +125,7 @@ async function build(root: string) {
   await Bun.write(bundle, output)
   const loaded: unknown = await import(pathToFileURL(bundle).href)
   if (typeof loaded !== "object" || loaded === null) throw new Error("Knowledge writer exports unavailable")
-  ;["createDiskStore", "rehydrateProjection", "withKnowledgeLog", "readKnowledge", "replayKnowledge", "id", "knowledgeShardPath",
+  ;["createDiskStore", "rehydrateProjection", "withKnowledgeLog", "readKnowledge", "appendKnowledge", "replayKnowledge", "id", "knowledgeShardPath",
     "nodeKey", "primaryAnchorId", "familyOf", "claimNormOf", "resolveWriteIdentity"]
     .forEach((name) => expect(typeof Reflect.get(loaded, name), name).toBe("function"))
   const api = loaded as Api
@@ -137,25 +141,24 @@ const publish = (file, value) => {
   renameSync(temporary, file);
 };
 const raw = api.createDiskStore(input.cas);
-const instrumented = {
-  ...raw,
-  commitProjection(decide) {
-    const result = raw.commitProjection(decide);
-    if (input.role === "G1" && result.settled) {
-      assert(JSON.stringify(api.rehydrateProjection(raw).current.get(input.row.nodeKey)) === JSON.stringify(input.row), "G1 must be actually published before its barrier");
-      publish(input.committed, { pid: process.pid, row: input.row });
-      const deadline = Date.now() + 20000;
-      const pause = new Int32Array(new SharedArrayBuffer(4));
-      while (!existsSync(input.release)) {
-        assert(Date.now() < deadline, "G1 release barrier timed out");
-        Atomics.wait(pause, 0, 0, 10);
-      }
-      assert(readFileSync(input.release, "utf8") === "G2_LOGGED", "G1 needs the parent's acknowledged G2 log release");
-    }
-    return result;
-  },
+const afterCommit = () => {
+  assert(JSON.stringify(api.rehydrateProjection(raw).current.get(input.row.nodeKey)) === JSON.stringify(input.row), "G1 must be actually published before its barrier");
+  publish(input.committed, { pid: process.pid, row: input.row });
+  const deadline = Date.now() + 20000;
+  const pause = new Int32Array(new SharedArrayBuffer(4));
+  while (!existsSync(input.release)) {
+    assert(Date.now() < deadline, "G1 release barrier timed out");
+    Atomics.wait(pause, 0, 0, 10);
+  }
+  assert(readFileSync(input.release, "utf8") === "G2_LOGGED", "G1 needs the parent's acknowledged G2 log release");
 };
-const writer = api.withKnowledgeLog(instrumented, { repoPath: input.repo, seat: "backend", source: {}, now: () => input.at });
+// A legacy writer commits first and appends later without retaining an export intention. Exercise that
+// supported log history with the real doors; a current writer instead retains the event in its commit.
+const legacy = input.role === "G1" && input.publication === "legacy";
+const writer = legacy ? raw : api.withKnowledgeLog(raw, {
+  repoPath: input.repo, seat: "backend", source: {}, now: () => input.at,
+  ...(input.role === "G1" ? { afterCommit } : {}),
+});
 const result = writer.commitProjection((projection) => {
   const observed = projection.current.get(input.row.nodeKey);
   assert(JSON.stringify(observed) === JSON.stringify(input.before), input.role + " must observe the exact preceding generation inside its real decision");
@@ -167,9 +170,13 @@ const result = writer.commitProjection((projection) => {
   };
 });
 assert(result.settled, input.role + " real projection commit was refused");
+if (legacy) {
+  afterCommit();
+  api.appendKnowledge(input.repo, { seat: "backend", row: input.row, at: input.at, source: {} }, raw.get(input.row.contentHash));
+}
 assert(JSON.stringify(writer.get(input.row.contentHash)) === JSON.stringify(input.fact), "writer must read back its actual CAS bytes");
 const shard = api.knowledgeShardPath(input.repo, "backend", input.row.nodeKey);
-const entries = readFileSync(shard, "utf8").trim().split("\\n").map((line) => JSON.parse(line).payload);
+const entries = readFileSync(shard, "utf8").split("\\n").filter((line) => line.trim().length > 0).map((line) => JSON.parse(line).payload);
 assert(entries.some((entry) => JSON.stringify(entry.row) === JSON.stringify(input.row) && entry.at === input.at), "writer must finish its actual log append before acknowledging");
 publish(input.logged, { pid: process.pid, ...result.out });
 process.stdout.write(JSON.stringify({ role: input.role, pid: process.pid, logged: true }) + "\\n");
@@ -195,13 +202,13 @@ process.stdout.write(JSON.stringify({ role: input.role, pid: process.pid, logged
         slot: fact.predicateSlot, tier: fact.tier, seal: fact.seal }
       return { fact, row }
     },
-    fresh() {
+    fresh(publication: "legacy" | "recoverable") {
       const repo = mkdtempSync(path.join(root, "repo-"))
       const control = mkdtempSync(path.join(root, "control-"))
-      return { repo, control, cas: path.join(repo, ".atlas", "cas"),
+      return { repo, control, publication, cas: path.join(repo, ".atlas", "cas"),
         committed: path.join(control, "G1_COMMITTED"), release: path.join(control, "release") }
     },
-    participant(f: { repo: string; control: string; cas: string; committed: string; release: string }, role: "G1" | "G2",
+    participant(f: { repo: string; control: string; cas: string; committed: string; release: string; publication: "legacy" | "recoverable" }, role: "G1" | "G2",
       fact: Fact, row: Row, at: string, before?: Row) {
       const logged = path.join(f.control, `${role}_LOGGED`)
       return { logged, command: ChildProcess.make(process.execPath,
@@ -209,22 +216,38 @@ process.stdout.write(JSON.stringify({ role: input.role, pid: process.pid, logged
         { cwd: f.repo, stdin: "ignore", stdout: "pipe", stderr: "pipe" }) }
     },
     entries(repo: string, key: string) {
-      return readFileSync(api.knowledgeShardPath(repo, "backend", key), "utf8").trim().split("\n")
+      // Durable appends separate records from a possible torn prefix with blank lines. Ignore only
+      // those separators: malformed nonempty JSON still fails this independent log-order observation.
+      return readFileSync(api.knowledgeShardPath(repo, "backend", key), "utf8").split("\n").filter((line) => line.trim().length > 0)
         .map((line) => JSON.parse(line) as { payload: Entry }).map((event) => event.payload)
+    },
+    pending(cas: string) {
+      const result = api.createDiskStore(cas).commitProjection((_projection, pending) => ({ out: pending }))
+      if (!result.settled) throw new Error(`Knowledge writer pending read refused: ${result.refusal}`)
+      return result.out
     },
     dispose: () => rmSync(root, { recursive: true, force: true }),
   }
 }
 
-export function waitForFile(file: string) {
-  return Effect.gen(function* () {
+export function waitForFile(file: string, participant?: Fiber.Fiber<AppProcess.RunResult, AppProcess.AppProcessError>) {
+  const read = () => JSON.parse(readFileSync(file, "utf8")) as { pid: number; row: Row; before?: Row | null }
+  const wait = Effect.gen(function* () {
     const deadline = Date.now() + 15_000
     while (!existsSync(file)) {
       if (Date.now() >= deadline) return yield* Effect.die(new Error(`Knowledge writer barrier timed out: ${path.basename(file)}`))
       yield* Effect.sleep("10 millis")
     }
-    return JSON.parse(readFileSync(file, "utf8")) as { pid: number; row: Row; before?: Row | null }
+    return read()
   })
+  if (participant === undefined) return wait
+  // A failed child cannot reach its barrier. Surface its captured error immediately instead of hiding
+  // it behind the unchanged barrier deadline; joining here does not interrupt the participant itself.
+  return Effect.raceFirst(wait, Fiber.join(participant).pipe(Effect.map((result) => {
+    expect(result.exitCode, result.stderr.toString()).toBe(0)
+    expect(existsSync(file), `Writer exited without ${path.basename(file)}: ${result.stdout.toString()}`).toBe(true)
+    return read()
+  })))
 }
 
 export function release(file: string) {

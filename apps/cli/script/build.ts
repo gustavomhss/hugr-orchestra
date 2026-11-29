@@ -5,6 +5,7 @@ import { lstat, realpath, rm } from "fs/promises"
 import path from "path"
 import { namedTargets } from "./targets"
 import { WorkspacePaths } from "@orchestra/script/workspace-paths"
+import { validateInstallLock } from "@orchestra/script/ci-install-lock"
 
 const binary = "orchestra"
 
@@ -34,6 +35,7 @@ const targets = targetArgs.length
 
 // Validate before loading build-time snapshots/dependencies or replacing any artifact.
 const workspace = WorkspacePaths.make(import.meta.dir)
+const installInputs = validateInstallLock(workspace.root)
 const dir = workspace.module("cli")
 process.chdir(dir)
 const { Script } = await import("@orchestra/script")
@@ -69,7 +71,10 @@ if (!ripgrep) console.warn(`${RipgrepBundle.BUNDLED}=false: no ripgrep bundled, 
 for (const build of builds.filter((build) => ripgrep && !RipgrepBundle.key(build.item)))
   console.warn(`${build.name}: ripgrep publishes no build for this target, none bundled`)
 
-if (!skipInstall) await $`bun install --frozen-lockfile --os="*" --cpu="*"`
+if (!skipInstall) {
+  await $`bun install --frozen-lockfile --os="*" --cpu="*"`
+  if (validateInstallLock(workspace.root) !== installInputs) throw new Error("FROZEN_LOCKFILE_INPUT_CHANGED")
+}
 
 // After the install, which owns node_modules, and before any build: a target whose bindings this host cannot provide
 // stops here with the named error.

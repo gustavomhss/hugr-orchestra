@@ -131,11 +131,13 @@ type SessionMessageProviderState = {
 }
 
 type SessionMessageAssistantText = {
+  id?: string
   type: "text"
   text: string
 }
 
 type SessionMessageAssistantReasoning = {
+  id?: string
   type: "reasoning"
   text: string
   state?: SessionMessageProviderState

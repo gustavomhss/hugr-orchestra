@@ -84,8 +84,8 @@ export const run = Effect.fn("ReviewOrtEval.run")(function* (request: { readonly
       args: ["-Xmx1024m", "--add-opens=java.base/java.io=ALL-UNNAMED", "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED",
         "-XX:-UseBASE64Intrinsics", "-cp", path.join(runtime.root, "ort/lib/*"), "org.ossreviewtoolkit.cli.OrtMainKt",
         "evaluate", "--ort-file", path.join(root, "input.json"), "--rules-file", path.join(root, "policy.rules.kts")],
-      cwd: root, env: { PATH: "/usr/bin:/bin", HOME: root, USERPROFILE: root, ORT_CONFIG_DIR: root, LANG: "C.UTF-8" },
-      write: [], acquire: false })
+      cwd: root, env: { PATH: "/usr/bin:/bin", HOME: root, USERPROFILE: root, LANG: "C.UTF-8" },
+      commandEnvironment: { ORT_CONFIG_DIR: root }, write: [], acquire: false })
     // confine prefixes Bun flags itself, and its pinned launcher also carries the same flags.
     const prefix = process.versions.bun ? ["--no-env-file", "--config=/dev/null", "--no-env-file", "--config=/dev/null",
       ToolSafetySandboxRuntime.cli(sandbox.directory)] : [ToolSafetySandboxRuntime.cli(sandbox.directory)]

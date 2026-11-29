@@ -9,8 +9,8 @@ inputs:
     required: true
 outputs:
   hit:
-    description: "'true' when the same inputs already passed"
-    value: ${{ steps.lookup.outputs.cache-hit }}
+    description: "'true' only when the same inputs have a validated clean stability receipt"
+    value: ${{ steps.validate.outputs.hit }}
   key:
     description: "Cache key to save after a pass; empty when the inputs could not be hashed"
     value: ${{ steps.key.outputs.key }}
@@ -30,7 +30,8 @@ runs:
           echo "::warning::Could not hash the inputs of $TASK; running the tests"
           exit 0
         fi
-        echo "key=tests-passed-v1-${{ runner.os }}-${{ inputs.name }}-$hash-${{ hashFiles('package.json', 'bun.lock', 'bunfig.toml', 'tsconfig.json', 'turbo.json', 'patches/**', '.github/workflows/test.yml', '.github/actions/**') }}" >> "$GITHUB_OUTPUT"
+        [ -n "$hash" ] && [ "$hash" != undefined ] || { echo "::warning::Test input hash is empty; running the tests"; exit 0; }
+        echo "key=tests-passed-v2-${{ runner.os }}-${{ inputs.name }}-$hash-${{ hashFiles('package.json', 'bun.lock', 'bunfig.toml', 'tsconfig.json', 'turbo.json', 'patches/**', '.github/workflows/test.yml', '.github/actions/**', 'packages/script/src/test-stability.ts') }}" >> "$GITHUB_OUTPUT"
 
     - name: Look up a previous pass
       id: lookup
@@ -39,4 +40,24 @@ runs:
       with:
         path: .tests-passed
         key: ${{ steps.key.outputs.key }}
-        lookup-only: true
+
+    - name: Validate clean pass identity
+      id: validate
+      if: steps.lookup.outputs.cache-hit == 'true'
+      shell: bash
+      env:
+        PASS_KEY: ${{ steps.key.outputs.key }}
+        PASS_SHARD: ${{ inputs.name }}
+      run: |
+        node --input-type=module <<'NODE'
+        import { appendFileSync, readFileSync, rmSync } from 'node:fs'
+        import { cachedPass } from './packages/script/src/test-stability.ts'
+        try {
+          cachedPass(JSON.parse(readFileSync('.tests-passed/stability.json', 'utf8')), process.env.PASS_KEY, process.env.PASS_SHARD)
+          appendFileSync(process.env.GITHUB_OUTPUT, 'hit=true\n')
+        } catch (error) {
+          console.warn(`::warning::Ignoring an unproved previous pass: ${error.message}`)
+          rmSync('.tests-passed/stability.json', { force: true })
+          appendFileSync(process.env.GITHUB_OUTPUT, 'hit=false\n')
+        }
+        NODE

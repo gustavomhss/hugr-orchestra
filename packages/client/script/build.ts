@@ -6,6 +6,7 @@ import { fileURLToPath } from "url"
 
 const contract = compile(ClientApi, { groupNames, endpointNames, omitEndpoints })
 const splitGroups = new Set([
+  "models",
   "research",
   "schedules",
   "actionsBindings",

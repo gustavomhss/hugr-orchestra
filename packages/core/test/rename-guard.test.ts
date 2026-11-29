@@ -63,7 +63,7 @@ describe("rename guard", () => {
           (entry) =>
             !files.some(
               (file) =>
-                (!entry.paths || entry.paths.test(file.file)) && [...file.text.matchAll(entry.pattern)].length > 0,
+                (!entry.paths || entry.paths.test(file.file)) && file.text.search(entry.pattern) !== -1,
             ),
         )
         .map((entry) => `${entry.pattern.source} (${entry.reason})`),
@@ -105,6 +105,20 @@ describe("rename guard", () => {
       expect(oldNames(other, line)).toEqual([`${other}:1: ${line}`])
       expect(oldNames(file, changed)).toEqual([`${file}:1: ${changed}`])
       expect(oldNames(file, `${line}\nOpenCode UI`)).toEqual([`${file}:2: OpenCode UI`])
+    }
+    const captures = [
+      ["ci-v1", "17:12:38.3627063"],
+      ["ci-r1", "17:37:49.4876101"],
+      ["ci-r1b", "17:41:33.6302437"],
+    ]
+    for (const [run, timestamp] of captures) {
+      const line = checkout.replace("17:41:33.6302437", timestamp)
+      const file = `${archive}/runtime/${run}/job-output.txt`
+      expect(oldNames(file, line)).toEqual([])
+      for (const [other] of captures.filter(([candidate]) => candidate !== run)) {
+        const otherFile = `${archive}/runtime/${other}/job-output.txt`
+        expect(oldNames(otherFile, line)).toEqual([`${otherFile}:1: ${line}`])
+      }
     }
   })
 

@@ -23,6 +23,7 @@ import {
   UnknownProviderReason,
 } from "../schema"
 import { isContextOverflow } from "../provider-error"
+import { RequestMetrics } from "./metrics"
 
 export interface Interface {
   readonly execute: (
@@ -282,6 +283,7 @@ const statusError =
   (response: HttpClientResponse.HttpClientResponse) =>
     Effect.gen(function* () {
       if (response.status < 400) return response
+      yield* RequestMetrics.providerError("http_status")
       const body = yield* response.text.pipe(Effect.catch(() => Effect.void))
       const headers = normalizedHeaders(response.headers)
       const retryAfter = retryAfterMs(headers)
@@ -346,7 +348,8 @@ const toHttpError = (redactedNames: ReadonlyArray<string | RegExp>) => (error: u
 }
 
 const retryDelay = (error: LLMError, attempt: number) => {
-  if (error.retryAfterMs !== undefined) return Effect.succeed(Math.min(error.retryAfterMs, MAX_DELAY_MS))
+  // The provider's not-before is authoritative; MAX_DELAY_MS bounds only our own exponential backoff.
+  if (error.retryAfterMs !== undefined) return Effect.succeed(error.retryAfterMs)
   return Random.nextBetween(
     Math.min(BASE_DELAY_MS * 2 ** attempt * 0.8, MAX_DELAY_MS),
     Math.min(BASE_DELAY_MS * 2 ** attempt * 1.2, MAX_DELAY_MS),
@@ -361,7 +364,9 @@ const retryStatusFailures = <A, R>(
   Effect.catchTag(effect, "LLM.Error", (error): Effect.Effect<A, LLMError, R> => {
     if (!error.retryable || retries <= 0) return Effect.fail(error)
     return retryDelay(error, attempt).pipe(
-      Effect.flatMap((delay) => Effect.sleep(delay)),
+      Effect.flatMap((delay) => RequestMetrics.wait(
+        error.reason._tag === "RateLimit" ? "rate_limit" : "provider_retry", Effect.sleep(delay),
+      )),
       Effect.flatMap(() => retryStatusFailures(effect, retries - 1, attempt + 1)),
     )
   })

@@ -13,9 +13,9 @@ import type { ActivityAttestation } from "@orchestra/schema/activity-attestation
 import type { ActivityMove } from "@orchestra/schema/activity-move"
 import { ActivityPrivateChannel } from "@orchestra/schema/activity-private-channel"
 import { ArtifactCustodyChannel } from "@orchestra/core/capability/artifact/custody-channel"
-import { createArtifactWorkbook, verifyArtifactWorkbook } from "../../../packages/core/test/artifact-xlsx-fixture"
+import { createArtifactWorkbook, verifyArtifactWorkbook } from "@orchestra/core/test/artifact-xlsx-fixture"
 import type { MessageBoxOptions } from "electron"
-import { fakeLLM, provider } from "../../../native/omni/campaign/fake-llm"
+import { fakeLLM, provider } from "@orchestra/omni-campaign/lib"
 
 const desktop = process.cwd()
 const projectID = "activity-fixture"

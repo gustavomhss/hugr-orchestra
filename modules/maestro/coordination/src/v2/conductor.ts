@@ -1,6 +1,6 @@
 export * as ConductorV2 from "./conductor"
 
-import { Effect } from "effect"
+import { Effect, Exit } from "effect"
 import { AgentV2 } from "@orchestra/core/agent"
 import type { Snapshot } from "@orchestra/core/snapshot"
 import { ToolSafety } from "@orchestra/core/tool-safety"
@@ -8,7 +8,7 @@ import { Seats } from "../seats"
 
 // Maestro conducts; seats investigate and build. These limits hold Maestro to that in both engines: every Maestro call
 // passes ToolSafety.run, natively around the tool and in Claude mode around the host's authorization, so each check
-// runs before the call and each count after it succeeds. A budget lasts one drain: the runner's `session-idle` event
+// reserves before the call and retains the count only if it succeeds. A budget lasts one drain: the runner's `session-idle` event
 // clears it, and a restart starts a fresh one.
 
 export const READS = 10
@@ -35,8 +35,11 @@ const MERGE = /(^|[\s;&|(])gh\s+pr\s+merge\b/
 
 type Budget = {
   reads: number
+  generation: number
   /** `board_read` stamps this drain, by project. A key is a project read; its numbers are issue reads. */
   readonly stamps: Map<string, Set<number>>
+  readonly revisions: Map<string, number>
+  readonly writing: Set<string>
   /** The worktree when Maestro first edited or ran a shell this drain, and at its latest such call. */
   baseline?: Snapshot.ID
   last?: Snapshot.ID
@@ -50,64 +53,93 @@ export function make(snapshot: Snapshot.Interface) {
   const budget = (sessionID: string) => {
     const known = budgets.get(sessionID)
     if (known) return known
-    const made: Budget = { reads: 0, stamps: new Map(), over: false, locked: false }
+    const made: Budget = { reads: 0, generation: 0, stamps: new Map(), revisions: new Map(), writing: new Set(), over: false, locked: false }
     budgets.set(sessionID, made)
     return made
   }
 
   /** Runs `call` for Maestro inside the limits; any other agent's call runs as it is. */
   const run = <A, E, R>(input: ToolSafety.Invocation, call: Effect.Effect<A, E | ToolSafety.Denied, R>) =>
-    Effect.gen(function* () {
-      if (input.agent !== AgentV2.defaultID) return yield* call
+    Effect.uninterruptibleMask((restore) => Effect.gen(function* () {
+      if (input.agent !== AgentV2.defaultID) return yield* restore(call)
       const state = budget(input.sessionID)
       const args = input.args && typeof input.args === "object" ? (input.args as Record<string, unknown>) : {}
-      yield* board(state, input.tool, args)
-      if (input.tool === "bash" && typeof args.command === "string" && MERGE.test(args.command))
-        return yield* new ToolSafety.Denied({ reason: "maestro-merge", detail: "Queue the card with board_queue; the host merges it." })
-      if (READ_TOOLS.has(input.tool) && state.reads >= READS) {
-        const research = Seats.research()
-        return yield* new ToolSafety.Denied({
-          reason: "maestro-read-budget",
-          detail: `Maestro made ${READS} reads since its last dispatch. Investigation goes to ${research ? `\`${research.id}\`` : "a research agent"}: dispatch it with task.`,
-        })
-      }
-      if (input.tool === "bash" || WRITE_TOOLS.has(input.tool)) yield* writes(state, input.tool)
-      const value = yield* call
-      if (READ_TOOLS.has(input.tool)) state.reads++
-      if (input.tool === "task" && args.background !== true) state.reads = 0
-      if (input.tool === "board_read" && typeof args.project === "string") {
-        const read = state.stamps.get(args.project) ?? new Set<number>()
-        if (typeof args.issue === "number") read.add(args.issue)
-        state.stamps.set(args.project, read)
-      }
       const written = BOARD_WRITES[input.tool]
       const project = written ? args[written] : undefined
-      if (typeof project === "string") state.stamps.delete(project)
-      return value
-    })
+      const reading = input.tool === "board_read" && typeof args.project === "string" ? args.project : undefined
+      const reservation = yield* Effect.suspend(() => {
+        const denied = board(state, input.tool, args)
+        if (denied) return Effect.fail(denied)
+        if (input.tool === "bash" && typeof args.command === "string" && MERGE.test(args.command))
+          return Effect.fail(new ToolSafety.Denied({ reason: "maestro-merge", detail: "Queue the card with board_queue; the host merges it." }))
+        if (READ_TOOLS.has(input.tool) && state.reads >= READS) {
+          const research = Seats.research()
+          return Effect.fail(new ToolSafety.Denied({
+            reason: "maestro-read-budget",
+            detail: `Maestro made ${READS} reads since its last dispatch. Investigation goes to ${research ? `\`${research.id}\`` : "a research agent"}: dispatch it with task.`,
+          }))
+        }
+        const stamp = typeof project === "string" ? state.stamps.get(project) : undefined
+        if (typeof project === "string") {
+          state.stamps.delete(project)
+          state.writing.add(project)
+          state.revisions.set(project, (state.revisions.get(project) ?? 0) + 1)
+        }
+        if (READ_TOOLS.has(input.tool)) state.reads++
+        return Effect.succeed({
+          generation: state.generation,
+          stamp,
+          revision: reading === undefined ? undefined : state.revisions.get(reading) ?? 0,
+          concurrentWrite: reading !== undefined && state.writing.has(reading),
+        })
+      })
+      return yield* restore(Effect.gen(function* () {
+        if (input.tool === "bash" || WRITE_TOOLS.has(input.tool)) yield* writes(state, input.tool)
+        return yield* call
+      })).pipe(Effect.onExit((exit) => Effect.sync(() => {
+        if (budgets.get(input.sessionID) !== state) return
+        if (typeof project === "string") {
+          state.writing.delete(project)
+          // A failed write consumes no authority; no other write can enter while its stamp is reserved.
+          if (Exit.isFailure(exit) && reservation.stamp) state.stamps.set(project, reservation.stamp)
+        }
+        if (Exit.isFailure(exit)) {
+          if (READ_TOOLS.has(input.tool) && state.generation === reservation.generation) state.reads--
+          return
+        }
+        if (input.tool === "task" && args.background !== true) {
+          state.reads = 0
+          state.generation++
+        }
+        // A read overlapping a write may describe either side of that write; it grants no new authority.
+        if (reading === undefined || reservation.concurrentWrite || state.writing.has(reading) ||
+          reservation.revision !== (state.revisions.get(reading) ?? 0)) return
+        const read = state.stamps.get(reading) ?? new Set<number>()
+        if (typeof args.issue === "number") read.add(args.issue)
+        state.stamps.set(reading, read)
+      })))
+    }))
 
   // A board write needs a `board_read` of that project since its last write this drain; reading an issue counts. A task
   // naming a card needs that issue read — a project-only read does not — and does not itself drop the stamps. The check
-  // runs before the call; stamps drop only after a write succeeds.
+  // and stamp reservation are atomic. A failed/cancelled write releases its reservation.
   const board = (state: Budget, tool: string, args: Record<string, unknown>) => {
     const field = BOARD_WRITES[tool]
     const project = field ? args[field] : undefined
     if (typeof project === "string" && !state.stamps.has(project)) return unread(project)
-    if (tool !== "task" || typeof args.card !== "string") return Effect.void
+    if (tool !== "task" || typeof args.card !== "string") return
     const at = args.card.indexOf("-")
     const key = args.card.slice(0, at)
     const issue = Number(args.card.slice(at + 1))
-    if (state.stamps.get(key)?.has(issue)) return Effect.void
+    if (state.stamps.get(key)?.has(issue)) return
     return unread(key, issue)
   }
 
   const unread = (project: string, issue?: number) =>
-    Effect.fail(
-      new ToolSafety.Denied({
+    new ToolSafety.Denied({
         reason: "maestro-board-unread",
         detail: `Read the board first: call board_read with project ${JSON.stringify(project)}${issue === undefined ? "" : ` and issue ${issue}`}, then retry.`,
-      }),
-    )
+      })
 
   // Git decides what changed, whatever wrote it. The worktree is measured before each Maestro edit or shell, so the
   // call that crosses the limit stands and the next one is refused. Without snapshots (no git, or `snapshots: false`)

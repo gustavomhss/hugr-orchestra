@@ -34,7 +34,7 @@ export const locate = Effect.fn("ReviewPackRuff.locate")(function* () {
   return { absent: "ruff absent" }
 })
 
-// ResearchProcess.environment keeps RUFF_* and PYTHONPATH. This adapter removes them; it does not change the shared sanitizer.
+// Keep Ruff's exclusions explicit on top of the shared minimum environment.
 export function environment(input: NodeJS.ProcessEnv = process.env): Record<string, string> {
   return Object.fromEntries(Object.entries(ResearchProcess.environment(input)).filter(([key]) => {
     const upper = key.toUpperCase()

@@ -10,8 +10,8 @@ import path from "node:path"
 
 const it = testEffect(AppNodeBuilder.build(AppProcess.node))
 
-it.live(
-  "model.execution has a real exerciser scenario in coverage, auth and effect modes",
+for (const scenario of ["model.execution", "session.recovery"]) it.live(
+  `${scenario} has a real exerciser scenario in coverage, auth and effect modes`,
   () =>
     Effect.gen(function* () {
       expectSpawn(import.meta.path)
@@ -31,7 +31,7 @@ it.live(
               "--mode",
               mode,
               "--include",
-              "v2.model.execution",
+              `v2.${scenario}`,
               "--fail-on-missing",
               "--fail-on-skip",
             ],
@@ -55,7 +55,7 @@ it.live(
           stdout: result.stdout.toString(),
           stderr: result.stderr.toString(),
         }).toMatchObject({ exitCode: 0 })
-        expect(result.stdout.toString()).toContain("v2.model.execution")
+        expect(result.stdout.toString()).toContain(`v2.${scenario}`)
       }
     }),
   120_000,

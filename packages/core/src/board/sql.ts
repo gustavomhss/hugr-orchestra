@@ -253,6 +253,7 @@ export const BoardCheckTable = sqliteTable(
     tree_sha: text().notNull(),
     commit_sha: text(),
     outcome: text().$type<Board.CheckOutcome>().notNull(),
+    receipt: text({ mode: "json" }).$type<Board.CheckReceipt>(),
     url: text(),
     failing: text({ mode: "json" }).$type<string[]>().notNull(),
     started_at: integer().notNull(),

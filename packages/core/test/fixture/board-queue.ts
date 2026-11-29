@@ -6,6 +6,8 @@ import { pathToFileURL } from "url"
 import { and, asc, eq } from "drizzle-orm"
 import { Effect } from "effect"
 import { Board } from "@orchestra/core/board/board"
+import { BoardCi } from "@orchestra/core/board/ci"
+import { plan, receipt } from "../../src/board/ci-scope"
 import type { BoardRecord } from "@orchestra/core/board/record"
 import { BoardActivityTable, BoardBundleTable, BoardCheckTable, BoardIssueTable, BoardNoteTable, BoardProjectTable, BoardQueueTable } from "@orchestra/core/board/sql"
 import { Credential } from "@orchestra/core/credential"
@@ -139,14 +141,14 @@ const RENDER: BoardRecord.Port = {
   trailer: (trailer) => `WP: ${trailer.WP}\nAttempt: ${trailer.Attempt}`,
 }
 
-const build = (env?: NodeJS.ProcessEnv) =>
+const build = (env?: NodeJS.ProcessEnv, affected?: BoardCi.Deps["affected"]) =>
   testEffect(
-    AppNodeBuilder.build(LayerNode.group([Board.node, Database.node, EventV2.node, Credential.node]), [
+    AppNodeBuilder.build(LayerNode.group([Board.node, Database.node, EventV2.node, Credential.node, AppProcess.node]), [
       [
         Board.node,
         makeGlobalNode({
           service: Board.Service,
-          layer: Board.layerWith({ gh, record: RENDER, env }),
+          layer: Board.layerWith({ gh, record: RENDER, env, affected }),
           deps: [Database.node, EventV2.node, Credential.node, AppProcess.node, Global.node],
         }),
       ],
@@ -154,6 +156,10 @@ const build = (env?: NodeJS.ProcessEnv) =>
   )
 
 export const it = build()
+
+// The scoped rerun scenarios model the one package named by GROUPED, without an installed workspace.
+const scopedAffected = () => Effect.succeed(["@orchestra/ui"])
+export const scopedIt = build(undefined, scopedAffected)
 
 // A `bun` on PATH that answers turbo's dry run with whatever `affected.json` holds, so a test picks the affected set without a workspace.
 // It writes the parents of the commit it ran on and that commit's files to `turbo-head.txt`, so a test sees which tree
@@ -170,8 +176,19 @@ function syncDir() {
 }
 
 // The queue with lanes: `affected` stands in for turbo, mapping every changed `packages/<name>/` path to `<name>`.
+const laneAffected = (directory: string, from: string, to: string) =>
+  Effect.promise(async () =>
+    [
+      ...new Set(
+        (await Bun.$`git -C ${directory} diff --name-only ${from}...${to}`.quiet().text())
+          .split("\n")
+          .flatMap((file) => file.match(/^packages\/([^/]+)\//)?.slice(1) ?? []),
+      ),
+    ].toSorted(),
+  )
+
 export const laneIt = testEffect(
-  AppNodeBuilder.build(LayerNode.group([Board.node, Database.node, EventV2.node, Credential.node]), [
+  AppNodeBuilder.build(LayerNode.group([Board.node, Database.node, EventV2.node, Credential.node, AppProcess.node]), [
     [
       Board.node,
       makeGlobalNode({
@@ -179,16 +196,7 @@ export const laneIt = testEffect(
         layer: Board.layerWith({
           gh,
           record: RENDER,
-          affected: (directory, from, to) =>
-            Effect.promise(async () =>
-              [
-                ...new Set(
-                  (await Bun.$`git -C ${directory} diff --name-only ${from}...${to}`.quiet().text())
-                    .split("\n")
-                    .flatMap((file) => file.match(/^packages\/([^/]+)\//)?.slice(1) ?? []),
-                ),
-              ].toSorted(),
-            ),
+          affected: laneAffected,
         }),
         deps: [Database.node, EventV2.node, Credential.node, AppProcess.node, Global.node],
       }),
@@ -199,7 +207,10 @@ export const laneIt = testEffect(
 export const RECORD = { intent: "Say hello.", decisions: "None worth noting.", not_covered: "Nothing.", risk: { level: "low" as const } }
 
 
-type Repo = { readonly root: string; readonly directory: string; readonly key: string; readonly remote: Remote }
+type Repo = {
+  readonly root: string; readonly directory: string; readonly key: string; readonly remote: Remote
+  readonly affected: NonNullable<BoardCi.Deps["affected"]>
+}
 
 // A repository on main with a contract that bundles two cards, pushed to a bare origin GitHub knows as acme/<key>.
 // With `lanes`, base also carries a `turbo.json` (the workspace graph lanes need) and union-merged `.atlas` logs.
@@ -235,7 +246,7 @@ export function repository(key: string, size = 2, full?: object, scoped?: "scrip
       .pipe(Effect.orDie)
     const board = yield* Board.Service
     yield* board.project({ key, name: key, repo: made.directory, github_repo: `acme/${key}`, reason: "Start." })
-    return made
+    return { ...made, affected: lanes ? laneAffected : scopedAffected }
   })
 }
 
@@ -333,28 +344,35 @@ export function row(repo: Repo, number: number) {
   })
 }
 
-// A scoped pass on the card's head tree, which `queue` requires when the contract has `scoped.tests`.
+// Seed the prior scoped qualification whose later full-gate failure these queue scenarios diagnose.
+// Git, the base-owned contract and receipt planning are real; only the prior pass outcome is fixture data.
 export function passed(repo: Repo, number: number) {
   return Effect.gen(function* () {
     const tree = yield* Effect.promise(async () => (await Bun.$`git -C ${repo.directory} rev-parse card-${number}^{tree}`.quiet().text()).trim())
     const found = yield* row(repo, number)
     const database = yield* Database.Service
-    yield* database.db
-      .insert(BoardCheckTable)
-      .values({
-        id: CheckID.create(),
-        issue_id: found.issue.id,
-        attempt: 1,
-        kind: "scoped",
-        command: "bun test a",
-        tree_sha: tree,
-        outcome: "pass",
-        failing: [],
-        started_at: 0,
-        ended_at: 120_000,
-      })
-      .run()
-      .pipe(Effect.orDie)
+    const project = yield* database.db.select().from(BoardProjectTable).where(eq(BoardProjectTable.key, repo.key)).get().pipe(Effect.orDie)
+    if (!project) return yield* Effect.die("The scoped fixture has no board project.")
+    const proc = yield* AppProcess.Service
+    const deps = {
+      proc, gh, affected: repo.affected,
+      quiet: (work) => database.db.transaction(work, { behavior: "immediate" }).pipe(Effect.orDie),
+    } satisfies BoardCi.Deps
+    const terms = yield* BoardCi.make(deps).contract(repo.directory, project)
+    const scope = yield* plan(deps, repo.directory, tree, `card-${number}`, terms)
+    if (!scope || !terms.scoped.tests || scope.required.length === 0)
+      return yield* Effect.die("The scoped fixture must have a complete, nonempty package plan.")
+    const template = terms.scoped.tests
+    return yield* Effect.forEach(scope.required, (name) => Effect.gen(function* () {
+      const proof = receipt(scope, name, [])
+      const check = {
+        id: CheckID.create(), issue_id: found.issue.id, attempt: found.issue.attempts, kind: "scoped" as const,
+        command: (yield* BoardCi.command(template, { package: name }, `${repo.key}-${number}`)).join(" "),
+        tree_sha: tree, outcome: "pass" as const, receipt: proof, failing: [], started_at: 0, ended_at: 120_000,
+      }
+      yield* database.db.insert(BoardCheckTable).values(check).run().pipe(Effect.orDie)
+      return check
+    }))
   })
 }
 

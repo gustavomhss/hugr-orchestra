@@ -1,7 +1,52 @@
 import { expect, test } from "bun:test"
 import { createVirtualizer, defaultRangeExtractor, Virtualizer } from "@tanstack/solid-virtual"
-import { createRoot, createSignal } from "solid-js"
+import { createRoot, createSignal, onCleanup } from "solid-js"
 import { filterVirtualIndexes } from "@/pages/session/timeline/virtual-items"
+import { createBottomAnchoredResize } from "@/pages/session/timeline/resize-anchor"
+
+test("the timeline stays pinned when its last row shrinks 45px and then grows before scroll observation", async () => {
+  const timeline = resizingTimeline()
+  try {
+    expect(timeline.viewport.scrollTop).toBe(3670)
+    timeline.resizeItem(4, 768)
+    // Native end anchoring already carried the shrink into the cached offset.
+    // Reapplying -45 here used to land at 3580, leaving a 45px bottom gap.
+    expect(timeline.virtualizer.scrollOffset).toBe(3625)
+    expect(timeline.viewport.scrollTop).toBe(3625)
+    await Promise.resolve()
+    expect(timeline.viewport.scrollHeight).toBe(4096)
+    expect(timeline.viewport.scrollHeight - timeline.viewport.clientHeight - timeline.viewport.scrollTop).toBe(0)
+
+    timeline.resizeItem(4, 813)
+    timeline.resizeItem(4, 858)
+    await Promise.resolve()
+    expect(timeline.viewport.scrollTop).toBe(3715)
+    expect(timeline.viewport.scrollHeight - timeline.viewport.clientHeight - timeline.viewport.scrollTop).toBe(0)
+  } finally {
+    timeline.dispose()
+  }
+})
+
+test.each(["gesture", "owner", "cleanup"] as const)(
+  "a %s change before the resize microtask preserves the new scroll position",
+  async (change) => {
+    const timeline = resizingTimeline()
+    try {
+      timeline.resizeItem(4, 768)
+      const writes = timeline.writes.length
+      if (change === "gesture") timeline.state.gesture = true
+      if (change === "owner") timeline.state.session = "other-session"
+      if (change === "cleanup") timeline.dispose()
+      timeline.viewport.scrollTop = 3400
+      await Promise.resolve()
+
+      expect(timeline.viewport.scrollTop).toBe(3400)
+      expect(timeline.writes.length).toBe(writes)
+    } finally {
+      timeline.dispose()
+    }
+  },
+)
 
 test("end anchoring survives consecutive resizes when the first scroll write is clamped", () => {
   const writes: { offset: number; adjustments?: number }[] = []
@@ -110,3 +155,48 @@ test("stale pinned indexes do not produce missing virtual items after count shri
     dispose()
   })
 })
+
+function resizingTimeline() {
+  return createRoot((dispose) => {
+    const viewport = document.createElement("div")
+    document.body.append(viewport)
+    onCleanup(() => viewport.remove())
+    const state = { session: "owned-session", gesture: false }
+    const writes: number[] = []
+    const virtualizer = new Virtualizer<HTMLDivElement, HTMLDivElement>({
+      count: 5,
+      estimateSize: (index) => (index === 4 ? 813 : 800),
+      initialOffset: 3670,
+      initialRect: { width: 400, height: 471 },
+      scrollMargin: 64,
+      paddingEnd: 64,
+      anchorTo: "end",
+      scrollEndThreshold: 80,
+      getScrollElement: () => viewport,
+      // Keep scroll delivery pending: real resizeItem and scrollToEnd must agree
+      // even before a browser scroll event reconciles the native DOM offset.
+      observeElementRect: () => {},
+      observeElementOffset: () => {},
+      scrollToFn: (offset, options) => {
+        viewport.scrollTop = Math.max(
+          0,
+          Math.min(viewport.scrollHeight - viewport.clientHeight, offset + (options.adjustments ?? 0)),
+        )
+        writes.push(viewport.scrollTop)
+      },
+    })
+    Object.defineProperties(viewport, {
+      clientHeight: { value: 471 },
+      scrollHeight: { get: () => virtualizer.options.scrollMargin + virtualizer.getTotalSize() },
+    })
+    viewport.scrollTop = 3670
+    virtualizer.scrollElement = viewport
+    virtualizer.getVirtualItems()
+    virtualizer.shouldAdjustScrollPositionOnItemSizeChange = () => false
+    const resizeItem = createBottomAnchoredResize(
+      virtualizer,
+      () => viewport.isConnected && state.session === "owned-session" && !state.gesture,
+    )
+    return { viewport, virtualizer, resizeItem, state, writes, dispose }
+  })
+}

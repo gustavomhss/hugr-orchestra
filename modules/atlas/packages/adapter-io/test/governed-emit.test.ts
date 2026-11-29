@@ -285,7 +285,7 @@ describe("COMPOSE-A — createGovernedEmit (truth-door · authz · upsert · dur
       // Ordering below is copied from harness/governed-fixtures.ts: put-before-publish, and a decision with
       // no `next` writes nothing.
       commitProjection(decide) {
-        const decision = decide(persists.length > 0 ? persists[persists.length - 1]! : emptyStore())
+        const decision = decide(persists.length > 0 ? persists[persists.length - 1]! : emptyStore(), [])
         if (decision.next === undefined) return { settled: true, out: decision.out }
         for (const obj of decision.put ?? []) this.put(obj as CasObject)
         persists.push(decision.next)

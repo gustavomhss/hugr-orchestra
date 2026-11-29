@@ -14,16 +14,19 @@ filesystem.it.live(
           tool: "Bash",
           args: Object.freeze({ command: "echo fixture" }),
           id: "bash-unchanged",
+          effect: async () => "fixture",
         })
         await filesystem.gates(options, {
           tool: "WebSearch",
           args: Object.freeze({ query: "fixture" }),
           id: "search-unchanged",
+          effect: async () => [],
         })
         await filesystem.gates(options, {
           tool: "WebFetch",
           args: Object.freeze({ url: "https://fixture.invalid" }),
           id: "fetch-unchanged",
+          effect: async () => "fixture response",
         })
       }
       yield* filesystem.run
@@ -125,12 +128,14 @@ filesystem.it.live(
             tool: mapping.tool,
             args: inputs[index],
             id: `transport-${mapping.tool}`,
+            effect: async () => "scripted mapping result",
           })
         for (const mapping of filesystem.searchTools)
           await filesystem.gates(options, {
             tool: mapping.tool,
             args: Object.freeze({ pattern: mapping.pattern }),
             id: `transport-${mapping.tool}`,
+            effect: async () => [],
           })
       }
       yield* filesystem.run

@@ -54,8 +54,8 @@ export type RevertState = Revert.State
 
 export { ListAnchor }
 // Public through the session entry so product modules need no deep import (R7).
-export { SessionStore }
-export { SessionInput }
+export { SessionStore, SessionInput }
+export { SessionRecoveryControl } from "./session/recovery-control"
 export { SessionLegacyImport } from "./session/legacy-import"
 export { SessionActivity } from "./session/activity"
 export { LeanProfilePreferences } from "./session/lean-profile-preferences"
@@ -579,7 +579,7 @@ const layer = Layer.effect(
               prompt,
               ...(notes.length === 0 ? {} : { promptContext: { reminders: [...notes] } }),
               delivery,
-            }, options?.beforeCommit).pipe(
+            }, options?.beforeCommit, input.resume !== false).pipe(
               Effect.catchCause((cause) => {
                 const reason = cause.reasons.length === 1 ? cause.reasons[0] : undefined
                 return reason?._tag === "Die" && reason.defect instanceof SessionInput.LifecycleConflict

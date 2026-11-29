@@ -34,8 +34,21 @@ it.live.skipIf(process.env.ORCHESTRA_TEST_C03_ORT_RUNTIME !== "true")(
     expect(jail).toBeTruthy()
     const ready = yield* ReviewOrtEval.prepare()
     expect(ready.status).toBe("ready")
-    const clean = yield* ReviewOrtEval.run({ document: document(["MIT"]) })
-    const missing = yield* ReviewOrtEval.run({ document: document([]) })
+    const processes = yield* AppProcess.Service
+    const configurationPins: boolean[] = []
+    const observed: AppProcess.Interface = {
+      ...processes,
+      spawn: (command) => {
+        if (command._tag === "StandardCommand" && command.args.includes("org.ossreviewtoolkit.cli.OrtMainKt")) {
+          configurationPins.push(typeof command.options.cwd === "string" &&
+            command.options.env?.ORT_CONFIG_DIR === command.options.cwd)
+        }
+        return processes.spawn(command)
+      },
+    }
+    const clean = yield* ReviewOrtEval.run({ document: document(["MIT"]) }).pipe(Effect.provideService(AppProcess.Service, observed))
+    const missing = yield* ReviewOrtEval.run({ document: document([]) }).pipe(Effect.provideService(AppProcess.Service, observed))
+    expect(configurationPins).toEqual([true, true])
     expect(clean.status, JSON.stringify(clean)).toBe("pass")
     expect(missing.status, JSON.stringify(missing)).toBe("fail")
     if (clean.status === "pass" && missing.status === "fail") {

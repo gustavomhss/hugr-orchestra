@@ -45,6 +45,7 @@ import { makeFixtureRepo, runAtlas } from "../src/harness.js"
 import type { FixtureRepo } from "../src/harness.js"
 import { ACTOR, RATIFIER, invLines, scopedPolicy } from "./support.js"
 import { draftFact } from "./support.js"
+import { expectKnowledgePublication } from "./publication-evidence.js"
 
 const SRC = "export function greet(name: string): string {\n  return `hi ${name}`;\n}\n"
 
@@ -111,10 +112,11 @@ function emitRaw(name: string, fact: Record<string, unknown>): ReturnType<typeof
 
 describe("S29 — a fact whose predicateSlot is outside the closed 13", () => {
   it("CONTROL: an IN-VOCABULARY slot is ACCEPTED and goes durable — the refusal below discriminates", () => {
+    const before = generations()
     const run = emitRaw("control", factWithSlot("invariant", "greet returns a greeting"))
     expect(run.exitCode).toBe(0)
     expect(run.stdout).toContain("status: ok")
-    expect(generations()).toStrictEqual(["projection.1.json"])
+    expectKnowledgePublication(repo.repoPath, before, { seat: ACTOR, claim: "greet returns a greeting" })
   })
 
   it("an OUT-OF-VOCABULARY slot is REFUSED at exit 2, nothing persisted (RED before #152: exit 0, accepted)", () => {
@@ -167,7 +169,7 @@ describe("S29 — a fact whose predicateSlot is outside the closed 13", () => {
     const run = emitRaw("noslot", factWithSlot(undefined, "greet takes one argument"))
     expect(run.exitCode).toBe(0)
     expect(run.stdout).toContain("status: ok")
-    expect(generations().length).toBe(before.length + 1) // it DID go durable
+    expectKnowledgePublication(repo.repoPath, before, { seat: ACTOR, claim: "greet takes one argument" })
     // and it is not an accident of the fixture: the field really is absent on the wire.
     expect("predicateSlot" in factWithSlot(undefined, "x")).toBe(false)
   })

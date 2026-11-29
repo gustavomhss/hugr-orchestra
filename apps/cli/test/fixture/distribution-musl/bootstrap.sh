@@ -31,7 +31,9 @@ git -C /proof/source checkout --detach "$2"
 [ "$(git -C /proof/source rev-parse HEAD)" = "$2" ] || fail MUSL_SOURCE_HEAD_MISMATCH
 [ "$(git -C /proof/source rev-parse 'HEAD^{tree}')" = "$3" ] || fail MUSL_SOURCE_TREE_MISMATCH
 cd /proof/source
+bun --no-install ./packages/script/src/ci-install-lock.ts
 bun install --frozen-lockfile --ignore-scripts
+git diff --exit-code -- ':(glob)**/package.json' package.json ':(glob)**/bun.lock' bun.lock ':(glob)**/bun.lockb' bun.lockb
 # Verify Bun's actual running ELF, loaded libc, Node's running ABI and native
 # kernel CPU before entering producer boundary. Guest mode creates no Docker.
 bun --eval 'import { linuxRuntimeLibc } from "./packages/script/src/tree-sitter-prebuilds.ts"; const identity = linuxRuntimeLibc(); if (identity.kind !== "musl" || process.versions.bun !== "1.3.14") throw new Error("MUSL_BOOTSTRAP_BUN_ABI_MISMATCH"); console.log(JSON.stringify(identity))' > /proof/evidence/bun-runtime.json

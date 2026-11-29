@@ -68,21 +68,27 @@ jobs:
         with:
           node-version: "24"
 
+      - name: Plan the shards
+        id: plan
+        run: node packages/script/src/test-plan.ts plan
+
       - name: Record qualification scope
         env:
           TEST_INPUTS: ${{ toJSON(inputs) }}
+          E2E_SHARDS: ${{ steps.plan.outputs.e2e_shards }}
         run: |
           jq -n --arg sha "$GITHUB_SHA" --argjson inputs "$TEST_INPUTS" \
-            '{sourceSha: $sha, packages: ($inputs.packages // "")}' > test-scope.json
+            --argjson run "$GITHUB_RUN_ID" --argjson attempt "$GITHUB_RUN_ATTEMPT" --argjson shards "$E2E_SHARDS" \
+            '{sourceSha: $sha, runId: $run, runAttempt: $attempt, packages: ($inputs.packages // ""),
+              cold: ($inputs.cold // false), e2eShards: $shards,
+              e2ePlatforms: (if $inputs.windows_e2e then ["linux", "windows"] else ["linux"] end)}' > test-scope.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: test-scope
           path: test-scope.json
           if-no-files-found: error
-
-      - name: Plan the shards
-        id: plan
-        run: node packages/script/src/test-plan.ts plan
+          overwrite: true
+          retention-days: 30
 
   atlas-scope:
     if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'epic'
@@ -412,11 +418,12 @@ jobs:
             echo "shard $PART tests lane packages: ${lane[*]}"
             filters=("${lane[@]/#/--filter=}")
           fi
-          # Windows App's unit command and browser wrapper have separate clocks. Calling the wrapper
+          # App's unit command and browser wrapper have separate clocks. Calling the wrapper
           # directly avoids test:browser's fixed ./test-browser argument expanding every file in every shard.
           if [ -n "$APP_MODE" ]; then
             if [ "$APP_MODE" = "unit" ]; then
               GITHUB_ACTIONS=false bun turbo run test:unit --filter=@orchestra/app --only --log-order=stream
+              (cd packages/app-shell && GITHUB_ACTIONS=false bun run test:benchmark-transport)
               exit 0
             fi
             mapfile -t files < <(bun packages/script/src/test-plan.ts shard packages/app-shell "$(tr '[:upper:]' '[:lower:]' <<< "$RUNNER_OS")" "${APP_BROWSER_SHARD%/*}" "${APP_BROWSER_SHARD#*/}")
@@ -707,6 +714,8 @@ jobs:
     timeout-minutes: 15
     env:
       PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.playwright-browsers
+      PLAYWRIGHT_STABILITY_REPORT: ${{ github.workspace }}/.tests-passed/stability.json
+      PLAYWRIGHT_STABILITY_SHARD: e2e-${{ matrix.settings.name }}-${{ matrix.shard }}of${{ needs.plan.outputs.e2e_shards }}
     defaults:
       run:
         shell: bash
@@ -715,6 +724,12 @@ jobs:
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          # Keep the cache verifier available on hits; Playwright extraction also needs this patch version.
+          node-version: "24.15"
 
       # e2e drives the app shell package; its Turbo hash covers the shell plus every workspace dependency.
       - name: Check for a previous pass
@@ -725,16 +740,11 @@ jobs:
           task: "@orchestra/app#test"
           name: e2e-${{ matrix.settings.name }}-${{ matrix.shard }}of${{ needs.plan.outputs.e2e_shards }}
 
-      - name: Setup Node
-        if: steps.previous.outputs.hit != 'true'
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          # Playwright 1.59 hangs while extracting Chromium with Node 24.16.
-          node-version: "24.15"
-
       - name: Setup Bun
         if: steps.previous.outputs.hit != 'true'
         uses: ./.github/actions/setup-bun
+        with:
+          node-version: "24.15"
 
       # Tests find rg on PATH and must never download it (packages/core/src/ripgrep/binary.ts).
       - name: ripgrep
@@ -830,12 +840,44 @@ jobs:
             packages/app-shell/e2e/test-results
             packages/app-shell/e2e/playwright-report
 
-      - name: Record the pass
-        if: steps.previous.outputs.hit != 'true' && steps.previous.outputs.key != ''
-        run: mkdir -p .tests-passed && echo "${{ github.sha }}" > .tests-passed/sha
+      - name: Record stability and reuse origin
+        if: always()
+        id: stability
+        env:
+          PASS_KEY: ${{ steps.previous.outputs.key }}
+          PASS_REUSED: ${{ steps.previous.outputs.hit == 'true' }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+          import { cleanReceipt } from './packages/script/src/test-stability.ts'
+          const origin = JSON.parse(readFileSync(process.env.PLAYWRIGHT_STABILITY_REPORT, 'utf8'))
+          const reused = process.env.PASS_REUSED === 'true'
+          if (!reused) {
+            origin.inputKey = process.env.PASS_KEY ?? ''
+            writeFileSync(process.env.PLAYWRIGHT_STABILITY_REPORT, JSON.stringify(origin, null, 2) + '\n')
+          }
+          const clean = origin.result === 'clean'
+          if (clean) cleanReceipt(origin)
+          const evidence = { schemaVersion: 1, sourceSha: process.env.GITHUB_SHA,
+            runId: Number(process.env.GITHUB_RUN_ID), runAttempt: Number(process.env.GITHUB_RUN_ATTEMPT),
+            shard: process.env.PLAYWRIGHT_STABILITY_SHARD, inputKey: process.env.PASS_KEY ?? '', reused, origin }
+          mkdirSync('.e2e-evidence', { recursive: true })
+          writeFileSync('.e2e-evidence/stability.json', JSON.stringify(evidence, null, 2) + '\n')
+          appendFileSync(process.env.GITHUB_OUTPUT, `clean=${clean}\n`)
+          NODE
 
-      - name: Save the pass
-        if: steps.previous.outputs.hit != 'true' && steps.previous.outputs.key != ''
+      - name: Retain stability receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: e2e-stability-${{ matrix.settings.name }}-${{ matrix.shard }}of${{ needs.plan.outputs.e2e_shards }}
+          path: .e2e-evidence/stability.json
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 30
+
+      - name: Save the clean pass
+        if: steps.stability.outputs.clean == 'true' && steps.previous.outputs.hit != 'true' && steps.previous.outputs.key != ''
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: .tests-passed

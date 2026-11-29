@@ -5,6 +5,8 @@
 // shortcut — this module imports NO `@atlas/*` product code; it spawns the built `dist/**/bin.js` and
 // speaks the wire protocols. Highest user fidelity. Everything is portable (`os.tmpdir()`, `process.execPath`,
 // no machine-specific path). Pure I/O plumbing — the stories own the assertions.
+// The bounded Node probe also drives compiled crash fixtures; its signal result distinguishes an actual
+// process kill from an exception or a fixture that never reached its intended boundary.
 
 import { execFileSync, spawnSync } from "node:child_process"
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
@@ -202,6 +204,18 @@ export function runAtlas(repoPath: string, argv: string[], env?: Readonly<Record
     stdout: res.stdout ?? "",
     stderr: res.stderr ?? "",
     exitCode: res.status ?? 1,
+  }
+}
+
+/** Execute a repository-owned compiled probe through this existing standalone process boundary. */
+export function runNodeProbe(entry: string, args: readonly string[], cwd: string) {
+  const result = spawnSync(process.execPath, [entry, ...args], {
+    cwd, encoding: "utf8", timeout: 30_000, maxBuffer: 1024 * 1024,
+  })
+  return {
+    stdout: result.stdout ?? "", stderr: result.stderr ?? "",
+    exitCode: result.status, signal: result.signal,
+    ...(result.error === undefined ? {} : { error: result.error.message }),
   }
 }
 

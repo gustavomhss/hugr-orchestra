@@ -48,7 +48,7 @@ No server and no database of its own. What Atlas knows is stored in append-only 
 | Property | How |
 | --- | --- |
 | Only durable records travel | The working store (`cas/`, `projection*.json`, `staging*.json`) and the code index are local caches ignored by git. Atlas refuses to serve a store that arrived by commit, because a commit skips every write door. |
-| A fresh clone rebuilds itself | On start, Atlas replays the committed logs into a new local projection. A fact sealed as proven is re-proven against this checkout's code index (as `atlas verify-store` does): kept if it holds, dropped and reported if not. Every other line returns as a candidate held for ratification, whoever committed it. Replay is idempotent. |
+| A fresh clone rebuilds itself | On start, Atlas replays the committed logs into a new local projection. A fact sealed as proven is re-proven against this checkout's code index (as `atlas verify-store` does): applied if it holds under the local policy; otherwise held as a candidate for ratification. Replay is idempotent and preserves a successor committed while replay was preparing. |
 | Nothing is overwritten | Append records are keyed by their content hash and decision receipts are created once per proposal. State folds the validated records; superseded memory is archived, not deleted, and forgetting hides it from the active view only. |
 | Append logs merge by union | `.gitattributes` sets `merge=union` on append-only `.atlas/**/*.jsonl` and the fold dedupes. Joint Memory decision receipts override that driver: divergent decisions on the same proposal conflict and require resolution. GitHub's server-side merge ignores custom merge drivers, which is why the merge queue merges locally and fast-forwards. |
 | Public repositories keep hashes only | Card messages, decisions and continuity chunks keep only their hashes. Visibility is read from the GitHub remote, never configured; any doubt counts as public. |
@@ -58,6 +58,13 @@ Atlas validates a local cached object before reusing it. A truncated or corrupt 
 content on the next write or replay; valid entries are kept. A write that cannot publish and read back the complete
 object is refused before its projection advances. During replay, unavailable content is counted as missing and cannot
 become knowledge or a candidate until it can be restored. The existing scope and reproof checks still apply.
+
+Knowledge writes retain a pending export with the local commit. Atlas publishes the complete portable blob
+before its log event and resumes unfinished exports on the next start. If a disk or permission failure interrupts
+export, the error says the knowledge is **committed locally** and export is pending. After fixing that failure,
+start Atlas again: recovery keeps the original writer, event and provenance. The working projection must remain
+available until recovery completes. `atlas migrate-layout` can also repair an invalid portable blob from the
+local CAS while preserving the event already in the log.
 
 A new decision on a memory proposal publishes one immutable receipt at
 `.atlas/project/memory-decisions/<proposal-id>.jsonl`. An indexed receipt makes the decision and its scanned Memory

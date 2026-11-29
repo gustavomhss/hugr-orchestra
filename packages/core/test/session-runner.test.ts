@@ -1,18 +1,12 @@
+import { SessionRunnerFixture } from "./session-runner-fixture"
 import { describe, expect } from "bun:test"
 import { DEFAULT_MAX_STEPS } from "@orchestra/core/session/runner/max-steps"
 import {
-  LLMClient,
   LLMError,
   LLMEvent,
-  Model,
-  TransportReason,
   InvalidRequestReason,
-  type LLMClientShape,
-  type LLMRequest,
 } from "@orchestra/llm"
-import * as OpenAIChat from "@orchestra/llm/protocols/openai-chat"
 import { Database } from "@orchestra/core/database/database"
-import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
 import { EventV2 } from "@orchestra/core/event"
 import { PermissionV2 } from "@orchestra/core/permission"
 import { EventTable } from "@orchestra/core/event/sql"
@@ -24,10 +18,11 @@ import { SessionEvent } from "@orchestra/core/session/event"
 import { SessionInput } from "@orchestra/core/session/input"
 import { SessionMessage } from "@orchestra/core/session/message"
 import { Prompt } from "@orchestra/core/session/prompt"
-import { SessionProjector } from "@orchestra/core/session/projector"
 import { SessionExecution } from "@orchestra/core/session/execution"
+import { SessionRecovery } from "@orchestra/core/session/recovery"
+import { SessionRecoveryControl } from "@orchestra/core/session/recovery-control"
+import { SessionExecutionToolTable } from "../src/session/recovery.sql"
 import { SessionRunner } from "@orchestra/core/session/runner"
-import { SessionRunnerModel } from "@orchestra/core/session/runner/model"
 import { ToolRegistry } from "@orchestra/core/tool/registry"
 import { ApplicationTools } from "@orchestra/core/tool/application-tools"
 import { AgentV2 } from "@orchestra/core/agent"
@@ -40,206 +35,36 @@ import {
 } from "@orchestra/core/session/sql"
 import { SessionStore } from "@orchestra/core/session/store"
 import { SystemContext } from "@orchestra/core/system-context"
-import { SystemContextRegistry } from "@orchestra/core/system-context/registry"
-import { SkillGuidance } from "@orchestra/core/skill/guidance"
 import { ModelV2 } from "@orchestra/core/model"
 import { Location } from "@orchestra/core/location"
 import { ProviderV2 } from "@orchestra/core/provider"
-import { Cause, DateTime, Deferred, Effect, Exit, Fiber, Layer, Option, Schema, Stream } from "effect"
+import { Cause, DateTime, Deferred, Effect, Exit, Fiber, Option, Schema, Stream } from "effect"
 import { asc, eq } from "drizzle-orm"
 import {
-  Harness,
   fragmentFixture,
   insertSession,
   otherSessionID,
-  recoveryModel,
   sessionID,
   type FragmentKind,
 } from "./session-runner-harness"
 
-const requests: LLMRequest[] = []
-let response: LLMEvent[] = []
-let responses: LLMEvent[][] | undefined
-let responseStream: Stream.Stream<LLMEvent, LLMError> | undefined
-let streamGate: Deferred.Deferred<void> | undefined
-let streamStarted: Deferred.Deferred<void> | undefined
-let streamFailure: LLMError | undefined
-let toolExecutionGate: Deferred.Deferred<void> | undefined
-let toolExecutionsStarted: Deferred.Deferred<void> | undefined
-let toolExecutionsReady = 5
-let activeToolExecutions = 0
-let maxActiveToolExecutions = 0
-const client = Layer.succeed(
-  LLMClient.Service,
-  LLMClient.Service.of({
-    prepare: () => Effect.die("unused"),
-    stream: ((request: LLMRequest) => {
-      requests.push(request)
-      if (responseStream) {
-        const stream = responseStream
-        responseStream = undefined
-        return stream
-      }
-      const events = streamFailure
-        ? Stream.fail(streamFailure)
-        : Stream.fromIterable(responses === undefined ? response : (responses.shift() ?? []))
-      if (!streamGate) return events
-      return Stream.unwrap(
-        (streamStarted ? Deferred.succeed(streamStarted, undefined) : Effect.void).pipe(
-          Effect.andThen(Deferred.await(streamGate)),
-          Effect.as(events),
-        ),
-      )
-    }) as unknown as LLMClientShape["stream"],
-    generate: () => Effect.die("unused"),
-  }),
-)
-const model = Model.make({ id: "fake-model", provider: "fake", route: OpenAIChat.route })
-const replacementModel = Model.make({ id: "replacement", provider: "fake", route: OpenAIChat.route })
-const compactModel = Model.make({
-  id: "compact",
-  provider: "fake",
-  route: OpenAIChat.route.with({ limits: { context: 4_000, output: 50 } }),
-})
-const authorizations: Tool.Context[] = []
-const executions: string[] = []
-const echo = Layer.effectDiscard(
-  ToolRegistry.Service.use((registry) =>
-    registry.register({
-      echo: Tool.make({
-        description: "Echo text",
-        input: Schema.Struct({ text: Schema.String }),
-        output: Schema.Struct({ text: Schema.String }),
-        toModelOutput: ({ output }) => [{ type: "text", text: output.text }],
-        execute: ({ text }, context) =>
-          Effect.gen(function* () {
-            authorizations.push(context)
-            executions.push(text)
-            activeToolExecutions++
-            maxActiveToolExecutions = Math.max(maxActiveToolExecutions, activeToolExecutions)
-            if (activeToolExecutions === toolExecutionsReady && toolExecutionsStarted) {
-              yield* Deferred.succeed(toolExecutionsStarted, undefined)
-            }
-            if (toolExecutionGate) yield* Deferred.await(toolExecutionGate)
-            return { text }
-          }).pipe(Effect.ensuring(Effect.sync(() => activeToolExecutions--))),
-      }),
-      defect: Tool.make({
-        description: "Fail unexpectedly",
-        input: Schema.Struct({}),
-        output: Schema.Struct({}),
-        execute: () => Effect.die("unexpected tool defect"),
-      }),
-    }),
-  ),
-)
-let modelResolveHook = Effect.void
-let currentModel = model
-const models = SessionRunnerModel.layerWith((session) =>
-  modelResolveHook.pipe(Effect.as(session.model?.id === "replacement" ? replacementModel : currentModel)),
-)
-const systemContextKey = SystemContext.Key.make("test/context")
-let systemBaseline = "Initial context"
-let systemRemoved = false
-let systemUnavailable = false
-let systemLoadHook = Effect.void
-const skillBaselines = new Map<AgentV2.ID, string>()
-const systemContext = Layer.effectDiscard(
-  SystemContextRegistry.Service.pipe(
-    Effect.flatMap((registry) =>
-      registry.register({
-        key: systemContextKey,
-        load: Effect.sync(() =>
-          SystemContext.combine(
-            systemRemoved
-              ? []
-              : [
-                  SystemContext.make({
-                    key: systemContextKey,
-                    codec: Schema.toCodecJson(Schema.String),
-                    load: systemLoadHook.pipe(
-                      Effect.andThen(
-                        Effect.sync(() => (systemUnavailable ? SystemContext.unavailable : systemBaseline)),
-                      ),
-                    ),
-                    baseline: String,
-                    update: (_previous, current) => current,
-                    removed: () => "System context source removed: test/context",
-                  }),
-                ],
-          ),
-        ),
-      }),
-    ),
-  ),
-).pipe(Layer.provideMerge(AppNodeBuilder.build(SystemContextRegistry.node)))
-const skillGuidance = Layer.mock(SkillGuidance.Service, {
-  load: (agent) =>
-    Effect.succeed(
-      skillBaselines.has(agent.id)
-        ? SystemContext.make({
-            key: SystemContext.Key.make("test/skill-guidance"),
-            codec: Schema.toCodecJson(Schema.String),
-            load: Effect.succeed(skillBaselines.get(agent.id)!),
-            baseline: String,
-            update: (_previous, current) => current,
-            removed: () => "Skill guidance removed",
-          })
-        : SystemContext.empty,
-    ),
-})
-const it = Harness.make({ client, models, echo, systemContext, skillGuidance })
-
-const setup = Effect.gen(function* () {
-  response = []
-  systemBaseline = "Initial context"
-  systemRemoved = false
-  systemUnavailable = false
-  systemLoadHook = Effect.void
-  modelResolveHook = Effect.void
-  currentModel = model
-  skillBaselines.clear()
-  responses = undefined
-  streamFailure = undefined
-  responseStream = undefined
-  streamGate = undefined
-  streamStarted = undefined
-  toolExecutionGate = undefined
-  toolExecutionsStarted = undefined
-  toolExecutionsReady = 5
-  activeToolExecutions = 0
-  maxActiveToolExecutions = 0
-  yield* Harness.setup
-})
-
-const providerUnavailable = () =>
-  new LLMError({
-    module: "test",
-    method: "stream",
-    reason: new TransportReason({ message: "Provider unavailable" }),
-  })
-
-const setupOverflowRecovery = Effect.gen(function* () {
-  yield* setup
-  const session = yield* SessionV2.Service
-  response = fragmentFixture("text", "text-earlier", ["Earlier answer"]).completeEvents
-  yield* session.prompt({
-    sessionID,
-    prompt: Prompt.make({ text: "Earlier question ".repeat(700) }),
-    resume: false,
-  })
-  yield* session.resume(sessionID)
-  currentModel = recoveryModel
-  requests.length = 0
-  return session
-})
-
-const messageTexts = (request: LLMRequest, role: "user" | "system") =>
-  request.messages.flatMap((message) =>
-    message.role === role ? message.content.flatMap((content) => (content.type === "text" ? [content.text] : [])) : [],
-  )
-const userTexts = (request: LLMRequest) => messageTexts(request, "user")
-const systemTexts = (request: LLMRequest) => messageTexts(request, "system")
+const runnerFixture = SessionRunnerFixture.create()
+const {
+  requests,
+  model,
+  replacementModel,
+  compactModel,
+  authorizations,
+  executions,
+  skillBaselines,
+  it,
+  setup,
+  providerUnavailable,
+  expectUnknownToolHold,
+  setupOverflowRecovery,
+  userTexts,
+  systemTexts,
+} = runnerFixture
 
 const replaySessionProjection = (id: SessionV2.ID) =>
   Effect.gen(function* () {
@@ -283,7 +108,7 @@ const verifyEphemeralDeltas = (kind: FragmentKind) =>
     const events = yield* EventV2.Service
     const live = yield* events.subscribe(fixture.delta).pipe(Stream.take(32), Stream.runCollect, Effect.forkScoped)
     yield* Effect.yieldNow
-    response = fixture.completeEvents
+    runnerFixture.response = fixture.completeEvents
 
     yield* session.resume(sessionID)
 
@@ -311,7 +136,7 @@ const verifyPartialFlushOnFailure = (kind: FragmentKind) =>
     const fixture = fragmentFixture(kind, fragmentID(kind, "partial"), ["Partial"])
     const failure = providerUnavailable()
     yield* session.prompt({ sessionID, prompt: Prompt.make({ text: prompt }), resume: false })
-    responseStream = Stream.concat(Stream.fromIterable(fixture.partialEvents), Stream.fail(failure))
+    runnerFixture.responseStream = Stream.concat(Stream.fromIterable(fixture.partialEvents), Stream.fail(failure))
 
     expect(yield* session.resume(sessionID).pipe(Effect.flip)).toBe(failure)
     expect(yield* session.context(sessionID)).toMatchObject([
@@ -333,7 +158,7 @@ const verifyPartialFlushOnInterruption = (kind: FragmentKind) =>
     const fixture = fragmentFixture(kind, fragmentID(kind, "interrupted"), ["Partial"])
     const streamed = yield* Deferred.make<void>()
     yield* session.prompt({ sessionID, prompt: Prompt.make({ text: prompt }), resume: false })
-    responseStream = Stream.concat(
+    runnerFixture.responseStream = Stream.concat(
       Stream.fromIterable(fixture.partialEvents),
       Stream.fromEffect(Deferred.succeed(streamed, undefined)).pipe(Stream.flatMap(() => Stream.never)),
     )
@@ -377,7 +202,7 @@ describe("SessionRunnerLLM", () => {
         }),
       })
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Use application context" }), resume: false })
-      responses = [
+      runnerFixture.responses = [
         [
           LLMEvent.stepStart({ index: 0 }),
           LLMEvent.toolCall({ id: "call-application", name: "application_context", input: { query: "hello" } }),
@@ -419,10 +244,10 @@ describe("SessionRunnerLLM", () => {
       yield* setup
       const session = yield* SessionV2.Service
       requests.length = 0
-      responses = undefined
-      streamGate = undefined
-      streamStarted = undefined
-      response = []
+      runnerFixture.responses = undefined
+      runnerFixture.streamGate = undefined
+      runnerFixture.streamStarted = undefined
+      runnerFixture.response = []
 
       const message = yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Run automatically" }) })
       // The prompt's wake is advisory: the drain runs on its own fiber, so wait for its provider turn.
@@ -443,10 +268,10 @@ describe("SessionRunnerLLM", () => {
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Second" }), resume: false })
 
       requests.length = 0
-      responses = undefined
-      streamGate = undefined
-      streamStarted = undefined
-      response = []
+      runnerFixture.responses = undefined
+      runnerFixture.streamGate = undefined
+      runnerFixture.streamStarted = undefined
+      runnerFixture.response = []
       yield* session.resume(sessionID)
 
       expect(requests).toHaveLength(1)
@@ -466,7 +291,7 @@ describe("SessionRunnerLLM", () => {
       const session = yield* SessionV2.Service
       const { db } = yield* Database.Service
       const messageID = SessionMessage.ID.create()
-      systemUnavailable = true
+      runnerFixture.systemUnavailable = true
       yield* session.prompt({ id: messageID, sessionID, prompt: Prompt.make({ text: "First" }), resume: false })
       requests.length = 0
 
@@ -484,7 +309,7 @@ describe("SessionRunnerLLM", () => {
           .get(),
       ).toBeUndefined()
 
-      systemUnavailable = false
+      runnerFixture.systemUnavailable = false
       yield* session.prompt({ id: messageID, sessionID, prompt: Prompt.make({ text: "First" }) })
       while (requests.length < 1) yield* Effect.yieldNow
 
@@ -501,7 +326,7 @@ describe("SessionRunnerLLM", () => {
       const { db } = yield* Database.Service
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "First" }), resume: false })
       requests.length = 0
-      response = []
+      runnerFixture.response = []
       yield* session.resume(sessionID)
 
       yield* events.publish(SessionEvent.Moved, {
@@ -525,7 +350,7 @@ describe("SessionRunnerLLM", () => {
       const session = yield* SessionV2.Service
       const { db } = yield* Database.Service
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "First" }), resume: false })
-      response = []
+      runnerFixture.response = []
       yield* session.resume(sessionID)
       yield* db
         .update(SessionContextEpochTable)
@@ -551,9 +376,9 @@ describe("SessionRunnerLLM", () => {
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "First" }), resume: false })
 
       requests.length = 0
-      response = []
+      runnerFixture.response = []
       yield* session.resume(sessionID)
-      systemBaseline = "Changed context"
+      runnerFixture.systemBaseline = "Changed context"
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Second" }), resume: false })
       yield* session.resume(sessionID)
 
@@ -592,7 +417,7 @@ describe("SessionRunnerLLM", () => {
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "First" }), resume: false })
 
       requests.length = 0
-      response = fragmentFixture("text", "text-default", ["Done"]).completeEvents
+      runnerFixture.response = fragmentFixture("text", "text-default", ["Done"]).completeEvents
       yield* session.resume(sessionID)
 
       expect(requests.at(-1)?.system.map((part) => part.text)).toEqual(["Maestro instructions", "Initial context"])
@@ -618,7 +443,7 @@ describe("SessionRunnerLLM", () => {
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "First" }), resume: false })
 
       requests.length = 0
-      response = fragmentFixture("text", "text-reviewer", ["Done"]).completeEvents
+      runnerFixture.response = fragmentFixture("text", "text-reviewer", ["Done"]).completeEvents
       yield* session.resume(sessionID)
 
       expect(requests.at(-1)?.system.map((part) => part.text)).toEqual(["Reviewer instructions", "Initial context"])
@@ -647,7 +472,7 @@ describe("SessionRunnerLLM", () => {
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "First" }), resume: false })
 
       requests.length = 0
-      response = fragmentFixture("text", "text-selected", ["Done"]).completeEvents
+      runnerFixture.response = fragmentFixture("text", "text-selected", ["Done"]).completeEvents
       yield* session.resume(sessionID)
 
       expect(requests.at(-1)?.system.map((part) => part.text)).toEqual(["Reviewer instructions", "Initial context"])
@@ -664,7 +489,7 @@ describe("SessionRunnerLLM", () => {
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "First" }), resume: false })
 
       requests.length = 0
-      response = []
+      runnerFixture.response = []
       yield* session.resume(sessionID)
       skillBaselines.set(AgentV2.ID.make("reviewer"), "Reviewer skills")
       yield* events.publish(SessionEvent.AgentSwitched, {
@@ -692,7 +517,7 @@ describe("SessionRunnerLLM", () => {
       skillBaselines.set(AgentV2.ID.make("maestro"), "Maestro skills")
       skillBaselines.set(AgentV2.ID.make("reviewer"), "Reviewer skills")
       let switched = false
-      systemLoadHook = Effect.suspend(() => {
+      runnerFixture.systemLoadHook = Effect.suspend(() => {
         if (switched) return Effect.void
         switched = true
         return events
@@ -707,7 +532,7 @@ describe("SessionRunnerLLM", () => {
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "First" }), resume: false })
 
       requests.length = 0
-      response = []
+      runnerFixture.response = []
       yield* session.resume(sessionID)
 
       expect(requests.map((request) => request.system.map((part) => part.text))).toEqual([
@@ -722,7 +547,7 @@ describe("SessionRunnerLLM", () => {
       const session = yield* SessionV2.Service
       const events = yield* EventV2.Service
       let switched = false
-      modelResolveHook = Effect.suspend(() => {
+      runnerFixture.modelResolveHook = Effect.suspend(() => {
         if (switched) return Effect.void
         switched = true
         return events
@@ -737,7 +562,7 @@ describe("SessionRunnerLLM", () => {
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "First" }), resume: false })
 
       requests.length = 0
-      response = []
+      runnerFixture.response = []
       yield* session.resume(sessionID)
       expect(requests.map((request) => request.model)).toEqual([model])
       expect(requests.map((request) => request.system.map((part) => part.text))).toEqual([["Initial context"]])
@@ -751,9 +576,9 @@ describe("SessionRunnerLLM", () => {
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "First" }), resume: false })
 
       requests.length = 0
-      response = []
+      runnerFixture.response = []
       yield* session.resume(sessionID)
-      systemRemoved = true
+      runnerFixture.systemRemoved = true
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Second" }), resume: false })
       yield* session.resume(sessionID)
 
@@ -773,9 +598,9 @@ describe("SessionRunnerLLM", () => {
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "First" }), resume: false })
 
       requests.length = 0
-      response = []
+      runnerFixture.response = []
       yield* session.resume(sessionID)
-      systemBaseline = "Changed context"
+      runnerFixture.systemBaseline = "Changed context"
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Second" }), resume: false })
       yield* session.resume(sessionID)
       yield* events.publish(SessionEvent.ModelSwitched, {
@@ -784,7 +609,7 @@ describe("SessionRunnerLLM", () => {
         timestamp: DateTime.makeUnsafe(1),
         model: { id: ModelV2.ID.make("replacement"), providerID: ProviderV2.ID.make("fake") },
       })
-      systemBaseline = "Replacement context"
+      runnerFixture.systemBaseline = "Replacement context"
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Third" }), resume: false })
       yield* session.resume(sessionID)
 
@@ -818,7 +643,7 @@ describe("SessionRunnerLLM", () => {
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "First" }), resume: false })
 
       requests.length = 0
-      response = []
+      runnerFixture.response = []
       yield* session.resume(sessionID)
       yield* events.publish(SessionEvent.ModelSwitched, {
         sessionID,
@@ -826,11 +651,11 @@ describe("SessionRunnerLLM", () => {
         timestamp: DateTime.makeUnsafe(1),
         model: { id: ModelV2.ID.make("replacement"), providerID: ProviderV2.ID.make("fake") },
       })
-      systemUnavailable = true
+      runnerFixture.systemUnavailable = true
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Second" }), resume: false })
       yield* session.resume(sessionID)
-      systemUnavailable = false
-      systemBaseline = "Replacement context"
+      runnerFixture.systemUnavailable = false
+      runnerFixture.systemBaseline = "Replacement context"
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Third" }), resume: false })
       yield* session.resume(sessionID)
 
@@ -850,7 +675,7 @@ describe("SessionRunnerLLM", () => {
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "First" }), resume: false })
 
       requests.length = 0
-      response = []
+      runnerFixture.response = []
       yield* session.resume(sessionID)
       const compactionID = SessionMessage.ID.create()
       yield* events.publish(SessionEvent.Compaction.Started, {
@@ -867,7 +692,7 @@ describe("SessionRunnerLLM", () => {
         text: "summary",
         recent: "",
       })
-      systemBaseline = "Replacement context"
+      runnerFixture.systemBaseline = "Replacement context"
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Second" }), resume: false })
       yield* session.resume(sessionID)
 
@@ -885,7 +710,7 @@ describe("SessionRunnerLLM", () => {
     Effect.gen(function* () {
       yield* setup
       const session = yield* SessionV2.Service
-      response = fragmentFixture("text", "text-first", ["Earlier answer"]).completeEvents
+      runnerFixture.response = fragmentFixture("text", "text-first", ["Earlier answer"]).completeEvents
       yield* session.prompt({
         sessionID,
         prompt: Prompt.make({ text: "Earlier question ".repeat(180) }),
@@ -893,9 +718,9 @@ describe("SessionRunnerLLM", () => {
       })
       yield* session.resume(sessionID)
 
-      currentModel = compactModel
+      runnerFixture.currentModel = compactModel
       requests.length = 0
-      responses = [
+      runnerFixture.responses = [
         fragmentFixture("text", "text-summary", ["## Objective\n- Preserve the task"]).completeEvents,
         fragmentFixture("text", "text-final", ["Continued"]).completeEvents,
       ]
@@ -931,7 +756,7 @@ describe("SessionRunnerLLM", () => {
 
       requests.length = 0
       executions.length = 0
-      responses = [
+      runnerFixture.responses = [
         fragmentFixture("text", "text-summary-2", ["## Objective\n- Preserve the updated task"]).completeEvents,
         fragmentFixture("text", "text-final-2", ["Continued again"]).completeEvents,
       ]
@@ -960,13 +785,13 @@ describe("SessionRunnerLLM", () => {
       const session = yield* SessionV2.Service
       const earlier = `EARLIER_BOUNDARY ${"a".repeat(3_000)} EARLIER_END`
       const recent = `RECENT_BOUNDARY ${"b".repeat(3_000)} RECENT_END`
-      response = fragmentFixture("text", "text-earlier", ["Earlier answer"]).completeEvents
+      runnerFixture.response = fragmentFixture("text", "text-earlier", ["Earlier answer"]).completeEvents
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: earlier }), resume: false })
       yield* session.resume(sessionID)
 
-      currentModel = compactModel
+      runnerFixture.currentModel = compactModel
       requests.length = 0
-      responses = [
+      runnerFixture.responses = [
         fragmentFixture("text", "text-summary", ["## Objective\n- Preserve the task"]).completeEvents,
         fragmentFixture("text", "text-final", ["Continued"]).completeEvents,
       ]
@@ -990,14 +815,14 @@ describe("SessionRunnerLLM", () => {
     Effect.gen(function* () {
       yield* setup
       const session = yield* SessionV2.Service
-      response = fragmentFixture("text", "text-earlier", ["Earlier answer"]).completeEvents
+      runnerFixture.response = fragmentFixture("text", "text-earlier", ["Earlier answer"]).completeEvents
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Earlier question" }), resume: false })
       yield* session.resume(sessionID)
 
       const oversized = `OVERSIZED_BOUNDARY ${"x".repeat(4_500)} OVERSIZED_END`
-      currentModel = compactModel
+      runnerFixture.currentModel = compactModel
       requests.length = 0
-      responses = [
+      runnerFixture.responses = [
         fragmentFixture("text", "text-summary", ["## Objective\n- Preserve the task"]).completeEvents,
         fragmentFixture("text", "text-final", ["Continued"]).completeEvents,
       ]
@@ -1018,7 +843,7 @@ describe("SessionRunnerLLM", () => {
   it.effect("forces one compaction and retries after provider context overflow", () =>
     Effect.gen(function* () {
       const session = yield* setupOverflowRecovery
-      responses = [
+      runnerFixture.responses = [
         [
           LLMEvent.stepStart({ index: 0 }),
           LLMEvent.providerError({ message: "prompt too long", classification: "context-overflow" }),
@@ -1051,7 +876,7 @@ describe("SessionRunnerLLM", () => {
         LLMEvent.stepStart({ index: 0 }),
         LLMEvent.providerError({ message: "prompt too long", classification: "context-overflow" }),
       ]
-      responses = [
+      runnerFixture.responses = [
         overflow(),
         fragmentFixture("text", "text-summary", ["## Objective\n- Recover once"]).completeEvents,
         overflow(),
@@ -1070,7 +895,7 @@ describe("SessionRunnerLLM", () => {
   it.effect("recovers once from a raw context overflow failure", () =>
     Effect.gen(function* () {
       const session = yield* setupOverflowRecovery
-      responseStream = Stream.fail(
+      runnerFixture.responseStream = Stream.fail(
         new LLMError({
           module: "test",
           method: "stream",
@@ -1080,7 +905,7 @@ describe("SessionRunnerLLM", () => {
           }),
         }),
       )
-      responses = [
+      runnerFixture.responses = [
         fragmentFixture("text", "text-summary", ["## Objective\n- Recover raw overflow"]).completeEvents,
         fragmentFixture("text", "text-final", ["Recovered"]).completeEvents,
       ]
@@ -1098,7 +923,7 @@ describe("SessionRunnerLLM", () => {
   it.effect("publishes the original overflow when recovery summarization fails", () =>
     Effect.gen(function* () {
       const session = yield* setupOverflowRecovery
-      responses = [
+      runnerFixture.responses = [
         [LLMEvent.providerError({ message: "prompt too long", classification: "context-overflow" })],
         [LLMEvent.providerError({ message: "summary unavailable" })],
       ]
@@ -1118,23 +943,23 @@ describe("SessionRunnerLLM", () => {
   it.effect("interrupts overflow recovery while the summary provider is running", () =>
     Effect.gen(function* () {
       const session = yield* setupOverflowRecovery
-      responses = [
+      runnerFixture.responses = [
         [LLMEvent.providerError({ message: "prompt too long", classification: "context-overflow" })],
         fragmentFixture("text", "text-summary", ["## Objective\n- Interrupted"]).completeEvents,
       ]
       const firstGate = yield* Deferred.make<void>()
       const summaryGate = yield* Deferred.make<void>()
-      streamGate = firstGate
+      runnerFixture.streamGate = firstGate
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Continue" }), resume: false })
       const run = yield* session.resume(sessionID).pipe(Effect.forkChild)
       while (requests.length < 1) yield* Effect.yieldNow
-      streamGate = summaryGate
+      runnerFixture.streamGate = summaryGate
       yield* Deferred.succeed(firstGate, undefined)
       while (requests.length < 2) yield* Effect.yieldNow
 
       yield* session.interrupt(sessionID)
       expect(yield* Fiber.await(run)).toMatchObject({ _tag: "Failure" })
-      streamGate = undefined
+      runnerFixture.streamGate = undefined
       expect(requests).toHaveLength(2)
       expect((yield* session.context(sessionID)).some((message) => message.type === "compaction")).toBe(false)
     }),
@@ -1148,9 +973,9 @@ describe("SessionRunnerLLM", () => {
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "First" }), resume: false })
 
       requests.length = 0
-      response = []
+      runnerFixture.response = []
       yield* session.resume(sessionID)
-      systemBaseline = "Changed context"
+      runnerFixture.systemBaseline = "Changed context"
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Second" }), resume: false })
       yield* session.resume(sessionID)
       const compactionID = SessionMessage.ID.create()
@@ -1168,7 +993,7 @@ describe("SessionRunnerLLM", () => {
         text: "summary",
         recent: "",
       })
-      systemUnavailable = true
+      runnerFixture.systemUnavailable = true
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Third" }), resume: false })
       yield* session.resume(sessionID)
 
@@ -1184,10 +1009,10 @@ describe("SessionRunnerLLM", () => {
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Use tools" }), resume: false })
 
       requests.length = 0
-      responses = undefined
-      streamGate = undefined
-      streamStarted = undefined
-      response = [
+      runnerFixture.responses = undefined
+      runnerFixture.streamGate = undefined
+      runnerFixture.streamStarted = undefined
+      runnerFixture.response = [
         LLMEvent.stepStart({ index: 0 }),
         LLMEvent.reasoningStart({ id: "reasoning-1" }),
         LLMEvent.reasoningDelta({ id: "reasoning-1", text: "Think" }),
@@ -1284,9 +1109,9 @@ describe("SessionRunnerLLM", () => {
       requests.length = 0
       authorizations.length = 0
       executions.length = 0
-      streamGate = undefined
-      streamStarted = undefined
-      responses = [
+      runnerFixture.streamGate = undefined
+      runnerFixture.streamStarted = undefined
+      runnerFixture.responses = [
         [
           LLMEvent.stepStart({ index: 0 }),
           LLMEvent.toolCall({ id: "call-echo", name: "echo", input: { text: "hello" } }),
@@ -1341,7 +1166,7 @@ describe("SessionRunnerLLM", () => {
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Echo this" }), resume: false })
 
       requests.length = 0
-      responses = [
+      runnerFixture.responses = [
         [
           LLMEvent.stepStart({ index: 0 }),
           LLMEvent.toolCall({ id: "call-echo", name: "echo", input: { text: "hello" } }),
@@ -1354,19 +1179,19 @@ describe("SessionRunnerLLM", () => {
           LLMEvent.finish({ reason: "stop" }),
         ],
       ]
-      toolExecutionGate = yield* Deferred.make<void>()
-      toolExecutionsStarted = yield* Deferred.make<void>()
-      toolExecutionsReady = 1
+      runnerFixture.toolExecutionGate = yield* Deferred.make<void>()
+      runnerFixture.toolExecutionsStarted = yield* Deferred.make<void>()
+      runnerFixture.toolExecutionsReady = 1
       const run = yield* Effect.forkChild(session.resume(sessionID))
-      yield* Deferred.await(toolExecutionsStarted)
+      yield* Deferred.await(runnerFixture.toolExecutionsStarted)
       yield* events.publish(SessionEvent.ModelSwitched, {
         sessionID,
         messageID: SessionMessage.ID.create(),
         timestamp: DateTime.makeUnsafe(1),
         model: { id: ModelV2.ID.make("replacement"), providerID: ProviderV2.ID.make("fake") },
       })
-      systemBaseline = "Replacement context"
-      yield* Deferred.succeed(toolExecutionGate, undefined)
+      runnerFixture.systemBaseline = "Replacement context"
+      yield* Deferred.succeed(runnerFixture.toolExecutionGate, undefined)
       yield* Fiber.join(run)
 
       expect(requests.map((request) => request.model)).toEqual([model, replacementModel])
@@ -1385,7 +1210,7 @@ describe("SessionRunnerLLM", () => {
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Think first" }), resume: false })
 
       requests.length = 0
-      response = [
+      runnerFixture.response = [
         LLMEvent.stepStart({ index: 0 }),
         LLMEvent.reasoningStart({ id: "reasoning-anthropic" }),
         LLMEvent.reasoningDelta({ id: "reasoning-anthropic", text: "Signed thought" }),
@@ -1421,7 +1246,7 @@ describe("SessionRunnerLLM", () => {
       ])
 
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Continue" }), resume: false })
-      response = []
+      runnerFixture.response = []
       yield* session.resume(sessionID)
 
       expect(requests[1]?.messages[1]?.content).toEqual([
@@ -1442,7 +1267,7 @@ describe("SessionRunnerLLM", () => {
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Search first" }), resume: false })
 
       requests.length = 0
-      response = [
+      runnerFixture.response = [
         LLMEvent.stepStart({ index: 0 }),
         LLMEvent.toolCall({
           id: "hosted-search",
@@ -1465,7 +1290,7 @@ describe("SessionRunnerLLM", () => {
       yield* replaySessionProjection(sessionID)
 
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Continue" }), resume: false })
-      response = []
+      runnerFixture.response = []
       yield* session.resume(sessionID)
 
       expect(requests[1]?.messages.map((message) => message.role)).toEqual(["user", "assistant", "user"])
@@ -1498,11 +1323,11 @@ describe("SessionRunnerLLM", () => {
 
       requests.length = 0
       executions.length = 0
-      toolExecutionGate = yield* Deferred.make<void>()
-      toolExecutionsStarted = yield* Deferred.make<void>()
+      runnerFixture.toolExecutionGate = yield* Deferred.make<void>()
+      runnerFixture.toolExecutionsStarted = yield* Deferred.make<void>()
       const providerGate = yield* Deferred.make<void>()
-      response = []
-      responses = undefined
+      runnerFixture.response = []
+      runnerFixture.responses = undefined
       const initial = Stream.fromIterable([
         LLMEvent.stepStart({ index: 0 }),
         ...Array.from({ length: 5 }, (_, index) =>
@@ -1513,17 +1338,17 @@ describe("SessionRunnerLLM", () => {
         LLMEvent.stepFinish({ index: 0, reason: "tool-calls" }),
         LLMEvent.finish({ reason: "tool-calls" }),
       ])
-      streamGate = undefined
-      responseStream = Stream.concat(
+      runnerFixture.streamGate = undefined
+      runnerFixture.responseStream = Stream.concat(
         initial,
         Stream.fromEffect(Deferred.await(providerGate)).pipe(Stream.flatMap(() => final)),
       )
 
       const run = yield* session.resume(sessionID).pipe(Effect.forkChild)
-      yield* Deferred.await(toolExecutionsStarted)
+      yield* Deferred.await(runnerFixture.toolExecutionsStarted)
 
       expect(executions).toHaveLength(5)
-      expect(maxActiveToolExecutions).toBe(5)
+      expect(runnerFixture.maxActiveToolExecutions).toBe(5)
       expect(yield* session.context(sessionID)).toMatchObject([
         { type: "user", text: "Echo five times" },
         {
@@ -1540,13 +1365,13 @@ describe("SessionRunnerLLM", () => {
       yield* Effect.yieldNow
       expect(requests).toHaveLength(1)
 
-      yield* Deferred.succeed(toolExecutionGate, undefined)
+      yield* Deferred.succeed(runnerFixture.toolExecutionGate, undefined)
       yield* Fiber.join(run)
-      toolExecutionGate = undefined
-      toolExecutionsStarted = undefined
+      runnerFixture.toolExecutionGate = undefined
+      runnerFixture.toolExecutionsStarted = undefined
 
       expect(executions).toHaveLength(5)
-      expect(maxActiveToolExecutions).toBe(5)
+      expect(runnerFixture.maxActiveToolExecutions).toBe(5)
       expect(requests).toHaveLength(2)
     }),
   )
@@ -1559,7 +1384,7 @@ describe("SessionRunnerLLM", () => {
 
       requests.length = 0
       executions.length = 0
-      responses = [
+      runnerFixture.responses = [
         [
           LLMEvent.stepStart({ index: 0 }),
           LLMEvent.toolCall({ id: "tool_0", name: "echo", input: { text: "first" } }),
@@ -1646,8 +1471,8 @@ describe("SessionRunnerLLM", () => {
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Run once" }), resume: false })
 
       requests.length = 0
-      responses = undefined
-      response = [
+      runnerFixture.responses = undefined
+      runnerFixture.response = [
         LLMEvent.stepStart({ index: 0 }),
         LLMEvent.textStart({ id: "text-once" }),
         LLMEvent.textDelta({ id: "text-once", text: "Once" }),
@@ -1655,20 +1480,20 @@ describe("SessionRunnerLLM", () => {
         LLMEvent.stepFinish({ index: 0, reason: "stop" }),
         LLMEvent.finish({ reason: "stop" }),
       ]
-      streamGate = yield* Deferred.make<void>()
-      streamStarted = yield* Deferred.make<void>()
+      runnerFixture.streamGate = yield* Deferred.make<void>()
+      runnerFixture.streamStarted = yield* Deferred.make<void>()
 
       const first = yield* session.resume(sessionID).pipe(Effect.forkChild)
-      yield* Deferred.await(streamStarted)
+      yield* Deferred.await(runnerFixture.streamStarted)
       const second = yield* session.resume(sessionID).pipe(Effect.forkChild)
       yield* Effect.yieldNow
 
       expect(requests).toHaveLength(1)
-      yield* Deferred.succeed(streamGate, undefined)
+      yield* Deferred.succeed(runnerFixture.streamGate, undefined)
       yield* Fiber.join(first)
       yield* Fiber.join(second)
-      streamGate = undefined
-      streamStarted = undefined
+      runnerFixture.streamGate = undefined
+      runnerFixture.streamStarted = undefined
 
       expect(requests).toHaveLength(1)
       expect(yield* session.context(sessionID)).toMatchObject([
@@ -1685,7 +1510,7 @@ describe("SessionRunnerLLM", () => {
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Start working" }), resume: false })
 
       requests.length = 0
-      responses = [
+      runnerFixture.responses = [
         [
           LLMEvent.stepStart({ index: 0 }),
           LLMEvent.stepFinish({ index: 0, reason: "stop" }),
@@ -1697,16 +1522,16 @@ describe("SessionRunnerLLM", () => {
           LLMEvent.finish({ reason: "stop" }),
         ],
       ]
-      streamGate = yield* Deferred.make<void>()
-      streamStarted = yield* Deferred.make<void>()
+      runnerFixture.streamGate = yield* Deferred.make<void>()
+      runnerFixture.streamStarted = yield* Deferred.make<void>()
 
       const first = yield* session.resume(sessionID).pipe(Effect.forkChild)
-      yield* Deferred.await(streamStarted)
+      yield* Deferred.await(runnerFixture.streamStarted)
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Change direction" }) })
-      yield* Deferred.succeed(streamGate, undefined)
+      yield* Deferred.succeed(runnerFixture.streamGate, undefined)
       yield* Fiber.join(first)
-      streamGate = undefined
-      streamStarted = undefined
+      runnerFixture.streamGate = undefined
+      runnerFixture.streamStarted = undefined
       yield* Effect.yieldNow
 
       expect(requests).toHaveLength(2)
@@ -1728,7 +1553,7 @@ describe("SessionRunnerLLM", () => {
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Start working" }), resume: false })
 
       requests.length = 0
-      responses = [
+      runnerFixture.responses = [
         [
           LLMEvent.stepStart({ index: 0 }),
           LLMEvent.toolCall({ id: "call-echo", name: "echo", input: { text: "hello" } }),
@@ -1746,20 +1571,20 @@ describe("SessionRunnerLLM", () => {
           LLMEvent.finish({ reason: "stop" }),
         ],
       ]
-      streamGate = yield* Deferred.make<void>()
-      streamStarted = yield* Deferred.make<void>()
+      runnerFixture.streamGate = yield* Deferred.make<void>()
+      runnerFixture.streamStarted = yield* Deferred.make<void>()
 
       const first = yield* session.resume(sessionID).pipe(Effect.forkChild)
-      yield* Deferred.await(streamStarted)
+      yield* Deferred.await(runnerFixture.streamStarted)
       yield* session.prompt({
         sessionID,
         prompt: Prompt.make({ text: "Wait until continuation ends" }),
         delivery: "queue",
       })
-      yield* Deferred.succeed(streamGate, undefined)
+      yield* Deferred.succeed(runnerFixture.streamGate, undefined)
       yield* Fiber.join(first)
-      streamGate = undefined
-      streamStarted = undefined
+      runnerFixture.streamGate = undefined
+      runnerFixture.streamStarted = undefined
 
       expect(requests).toHaveLength(3)
       expect(userTexts(requests[0]!)).toEqual(["Start working"])
@@ -1768,7 +1593,7 @@ describe("SessionRunnerLLM", () => {
     }),
   )
 
-  it.effect("preserves durable queued input for a later wake after interruption", () =>
+  it.effect("preserves durable queued input for the recorded wake after interruption", () =>
     Effect.gen(function* () {
       yield* setup
       const session = yield* SessionV2.Service
@@ -1776,7 +1601,7 @@ describe("SessionRunnerLLM", () => {
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Interrupt current work" }), resume: false })
 
       requests.length = 0
-      responses = [
+      runnerFixture.responses = [
         [],
         [
           LLMEvent.stepStart({ index: 0 }),
@@ -1784,30 +1609,31 @@ describe("SessionRunnerLLM", () => {
           LLMEvent.finish({ reason: "stop" }),
         ],
       ]
-      streamGate = yield* Deferred.make<void>()
-      streamStarted = yield* Deferred.make<void>()
+      runnerFixture.streamGate = yield* Deferred.make<void>()
+      runnerFixture.streamStarted = yield* Deferred.make<void>()
 
       const run = yield* session.resume(sessionID).pipe(Effect.forkChild)
-      yield* Deferred.await(streamStarted)
+      yield* Deferred.await(runnerFixture.streamStarted)
       yield* session.prompt({
         sessionID,
         prompt: Prompt.make({ text: "Run after interrupt" }),
         delivery: "queue",
       })
+      expect(yield* SessionInput.hasPending(db, sessionID, "queue")).toBe(true)
       yield* session.interrupt(sessionID)
       expect(yield* Fiber.await(run)).toMatchObject({ _tag: "Failure" })
       expect(requests).toHaveLength(1)
-      expect(yield* SessionInput.hasPending(db, sessionID, "queue")).toBe(true)
-      const resumed = yield* session.resume(sessionID).pipe(Effect.forkChild)
+      // The admission's wake survives interruption. A new forced resume could race its completion and start a third turn.
       while (requests.length < 2) yield* Effect.yieldNow
-      yield* Deferred.succeed(streamGate, undefined)
-      yield* Fiber.join(resumed)
-      streamGate = undefined
-      streamStarted = undefined
+      yield* Deferred.succeed(runnerFixture.streamGate, undefined)
+      yield* session.wait(sessionID)
+      runnerFixture.streamGate = undefined
+      runnerFixture.streamStarted = undefined
 
       expect(requests).toHaveLength(2)
       expect(userTexts(requests[0]!)).toEqual(["Interrupt current work"])
       expect(userTexts(requests[1]!)).toEqual(["Interrupt current work", "Run after interrupt"])
+      expect(yield* SessionInput.hasPending(db, sessionID, "queue")).toBe(false)
     }),
   )
 
@@ -1819,7 +1645,7 @@ describe("SessionRunnerLLM", () => {
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Interrupt current work" }), resume: false })
 
       requests.length = 0
-      responses = [
+      runnerFixture.responses = [
         [],
         [
           LLMEvent.stepStart({ index: 0 }),
@@ -1827,11 +1653,11 @@ describe("SessionRunnerLLM", () => {
           LLMEvent.finish({ reason: "stop" }),
         ],
       ]
-      streamGate = yield* Deferred.make<void>()
-      streamStarted = yield* Deferred.make<void>()
+      runnerFixture.streamGate = yield* Deferred.make<void>()
+      runnerFixture.streamStarted = yield* Deferred.make<void>()
 
       const run = yield* session.resume(sessionID).pipe(Effect.forkChild)
-      yield* Deferred.await(streamStarted)
+      yield* Deferred.await(runnerFixture.streamStarted)
       yield* session.prompt({
         sessionID,
         prompt: Prompt.make({ text: "Steer after interrupt" }),
@@ -1843,10 +1669,10 @@ describe("SessionRunnerLLM", () => {
 
       const resumed = yield* session.resume(sessionID).pipe(Effect.forkChild)
       while (requests.length < 2) yield* Effect.yieldNow
-      yield* Deferred.succeed(streamGate, undefined)
+      yield* Deferred.succeed(runnerFixture.streamGate, undefined)
       yield* Fiber.join(resumed)
-      streamGate = undefined
-      streamStarted = undefined
+      runnerFixture.streamGate = undefined
+      runnerFixture.streamStarted = undefined
 
       expect(requests).toHaveLength(2)
       expect(userTexts(requests[0]!)).toEqual(["Interrupt current work"])
@@ -1866,13 +1692,13 @@ describe("SessionRunnerLLM", () => {
         const failure = providerUnavailable()
         yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Initial work" }), resume: false })
         requests.length = 0
-        response = [
+        runnerFixture.response = [
           LLMEvent.stepStart({ index: 0 }),
           LLMEvent.stepFinish({ index: 0, reason: "stop" }),
           LLMEvent.finish({ reason: "stop" }),
         ]
-        if (scenario === "failing successor") streamFailure = providerUnavailable()
-        responseStream = Stream.unwrap(
+        if (scenario === "failing successor") runnerFixture.streamFailure = providerUnavailable()
+        runnerFixture.responseStream = Stream.unwrap(
           Deferred.succeed(started, undefined).pipe(
             Effect.andThen(Deferred.await(release)),
             Effect.as(Stream.fail(failure)),
@@ -1922,7 +1748,7 @@ describe("SessionRunnerLLM", () => {
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Start working" }), resume: false })
 
       requests.length = 0
-      responses = [
+      runnerFixture.responses = [
         [
           LLMEvent.stepStart({ index: 0 }),
           LLMEvent.stepFinish({ index: 0, reason: "stop" }),
@@ -1939,17 +1765,17 @@ describe("SessionRunnerLLM", () => {
           LLMEvent.finish({ reason: "stop" }),
         ],
       ]
-      streamGate = yield* Deferred.make<void>()
-      streamStarted = yield* Deferred.make<void>()
+      runnerFixture.streamGate = yield* Deferred.make<void>()
+      runnerFixture.streamStarted = yield* Deferred.make<void>()
 
       const first = yield* session.resume(sessionID).pipe(Effect.forkChild)
-      yield* Deferred.await(streamStarted)
+      yield* Deferred.await(runnerFixture.streamStarted)
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Queue first" }), delivery: "queue" })
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Queue second" }), delivery: "queue" })
-      yield* Deferred.succeed(streamGate, undefined)
+      yield* Deferred.succeed(runnerFixture.streamGate, undefined)
       yield* Fiber.join(first)
-      streamGate = undefined
-      streamStarted = undefined
+      runnerFixture.streamGate = undefined
+      runnerFixture.streamStarted = undefined
 
       expect(requests).toHaveLength(3)
       expect(userTexts(requests[0]!)).toEqual(["Start working"])
@@ -1971,7 +1797,7 @@ describe("SessionRunnerLLM", () => {
       })
 
       requests.length = 0
-      responses = [
+      runnerFixture.responses = [
         [
           LLMEvent.stepStart({ index: 0 }),
           LLMEvent.stepFinish({ index: 0, reason: "stop" }),
@@ -1999,7 +1825,7 @@ describe("SessionRunnerLLM", () => {
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Start working" }), resume: false })
 
       requests.length = 0
-      responses = [
+      runnerFixture.responses = [
         [
           LLMEvent.stepStart({ index: 0 }),
           LLMEvent.stepFinish({ index: 0, reason: "stop" }),
@@ -2023,20 +1849,20 @@ describe("SessionRunnerLLM", () => {
       ]
       const firstGate = yield* Deferred.make<void>()
       const secondGate = yield* Deferred.make<void>()
-      streamGate = firstGate
+      runnerFixture.streamGate = firstGate
 
       const first = yield* session.resume(sessionID).pipe(Effect.forkChild)
       while (requests.length < 1) yield* Effect.yieldNow
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Queue first" }), delivery: "queue" })
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Queue second" }), delivery: "queue" })
-      streamGate = secondGate
+      runnerFixture.streamGate = secondGate
       yield* Deferred.succeed(firstGate, undefined)
       while (requests.length < 2) yield* Effect.yieldNow
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Steer before next queued input" }) })
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Also steer before next queued input" }) })
       yield* Deferred.succeed(secondGate, undefined)
       yield* Fiber.join(first)
-      streamGate = undefined
+      runnerFixture.streamGate = undefined
 
       expect(requests).toHaveLength(4)
       expect(userTexts(requests[0]!)).toEqual(["Start working"])
@@ -2064,7 +1890,7 @@ describe("SessionRunnerLLM", () => {
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Start working" }), resume: false })
 
       requests.length = 0
-      responses = [
+      runnerFixture.responses = [
         [
           LLMEvent.stepStart({ index: 0 }),
           LLMEvent.stepFinish({ index: 0, reason: "stop" }),
@@ -2076,17 +1902,17 @@ describe("SessionRunnerLLM", () => {
           LLMEvent.finish({ reason: "stop" }),
         ],
       ]
-      streamGate = yield* Deferred.make<void>()
-      streamStarted = yield* Deferred.make<void>()
+      runnerFixture.streamGate = yield* Deferred.make<void>()
+      runnerFixture.streamStarted = yield* Deferred.make<void>()
 
       const first = yield* session.resume(sessionID).pipe(Effect.forkChild)
-      yield* Deferred.await(streamStarted)
+      yield* Deferred.await(runnerFixture.streamStarted)
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "First steer" }) })
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Second steer" }) })
-      yield* Deferred.succeed(streamGate, undefined)
+      yield* Deferred.succeed(runnerFixture.streamGate, undefined)
       yield* Fiber.join(first)
-      streamGate = undefined
-      streamStarted = undefined
+      runnerFixture.streamGate = undefined
+      runnerFixture.streamStarted = undefined
       yield* Effect.yieldNow
 
       expect(requests).toHaveLength(2)
@@ -2104,21 +1930,21 @@ describe("SessionRunnerLLM", () => {
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Start working" }), resume: false })
 
       requests.length = 0
-      responses = undefined
-      response = []
-      streamFailure = providerUnavailable()
-      streamGate = yield* Deferred.make<void>()
-      streamStarted = yield* Deferred.make<void>()
+      runnerFixture.responses = undefined
+      runnerFixture.response = []
+      runnerFixture.streamFailure = providerUnavailable()
+      runnerFixture.streamGate = yield* Deferred.make<void>()
+      runnerFixture.streamStarted = yield* Deferred.make<void>()
 
       const first = yield* session.resume(sessionID).pipe(Effect.forkChild)
-      yield* Deferred.await(streamStarted)
+      yield* Deferred.await(runnerFixture.streamStarted)
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Recover with this" }) })
-      yield* Deferred.succeed(streamGate, undefined)
-      expect(yield* Fiber.join(first).pipe(Effect.flip)).toBe(streamFailure)
+      yield* Deferred.succeed(runnerFixture.streamGate, undefined)
+      expect(yield* Fiber.join(first).pipe(Effect.flip)).toBe(runnerFixture.streamFailure)
 
-      streamFailure = undefined
-      streamGate = undefined
-      streamStarted = undefined
+      runnerFixture.streamFailure = undefined
+      runnerFixture.streamGate = undefined
+      runnerFixture.streamStarted = undefined
       yield* Effect.yieldNow
 
       expect(requests).toHaveLength(2)
@@ -2165,7 +1991,7 @@ describe("SessionRunnerLLM", () => {
         provider: { executed: false },
       })
       requests.length = 0
-      response = []
+      runnerFixture.response = []
       yield* session.resume(sessionID)
 
       expect(requests).toHaveLength(1)
@@ -2258,11 +2084,11 @@ describe("SessionRunnerLLM", () => {
         messages.some((message) => message.type === "assistant" && message.id === messageID)
       expect(inWindow(yield* store.context(sessionID), assistantMessageID)).toBe(false)
       requests.length = 0
-      response = []
-      streamGate = yield* Deferred.make<void>()
-      streamStarted = yield* Deferred.make<void>()
+      runnerFixture.response = []
+      runnerFixture.streamGate = yield* Deferred.make<void>()
+      runnerFixture.streamStarted = yield* Deferred.make<void>()
       const resumed = yield* session.resume(sessionID).pipe(Effect.forkChild)
-      yield* Deferred.await(streamStarted)
+      yield* Deferred.await(runnerFixture.streamStarted)
       const interrupted = {
         type: "tool",
         state: { status: "error", error: { type: "unknown", message: "Tool execution interrupted" } },
@@ -2274,10 +2100,10 @@ describe("SessionRunnerLLM", () => {
       })
       expect(JSON.stringify(requests)).not.toContain("call-hidden")
       expect(JSON.stringify(requests)).toContain("call-window")
-      yield* Deferred.succeed(streamGate, undefined)
+      yield* Deferred.succeed(runnerFixture.streamGate, undefined)
       yield* Fiber.join(resumed)
-      streamGate = undefined
-      streamStarted = undefined
+      runnerFixture.streamGate = undefined
+      runnerFixture.streamStarted = undefined
 
       const window = yield* store.context(sessionID)
       expect(inWindow(window, assistantMessageID)).toBe(false)
@@ -2361,7 +2187,7 @@ describe("SessionRunnerLLM", () => {
         provider: { executed: true, metadata: { openai: { itemId: "call-hosted-interrupted" } } },
       })
       requests.length = 0
-      response = []
+      runnerFixture.response = []
       yield* session.resume(sessionID)
 
       expect(requests).toHaveLength(1)
@@ -2405,7 +2231,7 @@ describe("SessionRunnerLLM", () => {
         name: "echo",
       })
       requests.length = 0
-      response = []
+      runnerFixture.response = []
       yield* session.resume(sessionID)
 
       expect(requests).toHaveLength(1)
@@ -2450,7 +2276,7 @@ describe("SessionRunnerLLM", () => {
       expect(yield* session.resume(sessionID).pipe(Effect.catchDefect(Effect.succeed))).toBe(defect)
       fail = false
       requests.length = 0
-      response = [
+      runnerFixture.response = [
         LLMEvent.stepStart({ index: 0 }),
         LLMEvent.stepFinish({ index: 0, reason: "stop" }),
         LLMEvent.finish({ reason: "stop" }),
@@ -2494,13 +2320,13 @@ describe("SessionRunnerLLM", () => {
       yield* session.prompt({ sessionID: otherSessionID, prompt: Prompt.make({ text: "Run second" }), resume: false })
 
       requests.length = 0
-      responses = undefined
-      response = []
-      streamGate = yield* Deferred.make<void>()
-      streamStarted = yield* Deferred.make<void>()
+      runnerFixture.responses = undefined
+      runnerFixture.response = []
+      runnerFixture.streamGate = yield* Deferred.make<void>()
+      runnerFixture.streamStarted = yield* Deferred.make<void>()
 
       const first = yield* session.resume(sessionID).pipe(Effect.forkChild)
-      yield* Deferred.await(streamStarted)
+      yield* Deferred.await(runnerFixture.streamStarted)
       const second = yield* session.resume(otherSessionID).pipe(Effect.forkChild)
       yield* Effect.yieldNow
 
@@ -2509,11 +2335,11 @@ describe("SessionRunnerLLM", () => {
         sessionID,
         otherSessionID,
       ])
-      yield* Deferred.succeed(streamGate, undefined)
+      yield* Deferred.succeed(runnerFixture.streamGate, undefined)
       yield* Fiber.join(first)
       yield* Fiber.join(second)
-      streamGate = undefined
-      streamStarted = undefined
+      runnerFixture.streamGate = undefined
+      runnerFixture.streamStarted = undefined
     }),
   )
 
@@ -2588,25 +2414,25 @@ describe("SessionRunnerLLM", () => {
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Retry after failure" }), resume: false })
 
       requests.length = 0
-      responses = undefined
-      response = []
-      streamFailure = providerUnavailable()
-      streamGate = yield* Deferred.make<void>()
-      streamStarted = yield* Deferred.make<void>()
+      runnerFixture.responses = undefined
+      runnerFixture.response = []
+      runnerFixture.streamFailure = providerUnavailable()
+      runnerFixture.streamGate = yield* Deferred.make<void>()
+      runnerFixture.streamStarted = yield* Deferred.make<void>()
 
       const first = yield* session.resume(sessionID).pipe(Effect.forkChild)
-      yield* Deferred.await(streamStarted)
+      yield* Deferred.await(runnerFixture.streamStarted)
       const second = yield* session.resume(sessionID).pipe(Effect.forkChild)
       yield* Effect.yieldNow
 
       expect(requests).toHaveLength(1)
-      yield* Deferred.succeed(streamGate, undefined)
+      yield* Deferred.succeed(runnerFixture.streamGate, undefined)
       const [firstExit, secondExit] = yield* Effect.all([Fiber.await(first), Fiber.await(second)])
       expect(secondExit).toEqual(firstExit)
 
-      streamFailure = undefined
-      streamGate = undefined
-      streamStarted = undefined
+      runnerFixture.streamFailure = undefined
+      runnerFixture.streamGate = undefined
+      runnerFixture.streamStarted = undefined
       yield* session.resume(sessionID)
       expect(requests).toHaveLength(2)
     }),
@@ -2619,7 +2445,7 @@ describe("SessionRunnerLLM", () => {
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Call missing" }), resume: false })
 
       requests.length = 0
-      responses = [
+      runnerFixture.responses = [
         [
           LLMEvent.stepStart({ index: 0 }),
           LLMEvent.toolCall({ id: "call-missing", name: "missing", input: {} }),
@@ -2635,8 +2461,8 @@ describe("SessionRunnerLLM", () => {
           LLMEvent.finish({ reason: "stop" }),
         ],
       ]
-      streamGate = undefined
-      streamStarted = undefined
+      runnerFixture.streamGate = undefined
+      runnerFixture.streamStarted = undefined
 
       yield* session.resume(sessionID)
 
@@ -2655,17 +2481,21 @@ describe("SessionRunnerLLM", () => {
         },
         { type: "assistant", finish: "stop", content: [{ type: "text", id: "text-after-error", text: "Recovered" }] },
       ])
+      const database = yield* Database.Service
+      expect(yield* database.db.select({ outcome: SessionExecutionToolTable.outcome, source: SessionExecutionToolTable.source })
+        .from(SessionExecutionToolTable).where(eq(SessionExecutionToolTable.call_id, "call-missing")).get().pipe(Effect.orDie))
+        .toEqual({ outcome: "failed", source: "runtime" })
     }),
   )
 
-  it.effect("returns unexpected local tool defects to the model and continues", () =>
+  it.effect("holds unexpected local tool defects until explicit review before continuing", () =>
     Effect.gen(function* () {
       yield* setup
       const session = yield* SessionV2.Service
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Call defect" }), resume: false })
 
       requests.length = 0
-      responses = [
+      runnerFixture.responses = [
         [
           LLMEvent.stepStart({ index: 0 }),
           LLMEvent.toolCall({ id: "call-defect", name: "defect", input: {} }),
@@ -2682,10 +2512,8 @@ describe("SessionRunnerLLM", () => {
         ],
       ]
 
-      yield* session.resume(sessionID)
-
-      expect(requests).toHaveLength(2)
-      expect(requests[1]?.messages.map((message) => message.role)).toEqual(["user", "assistant", "tool"])
+      expect(yield* session.resume(sessionID).pipe(Effect.flip)).toBeInstanceOf(SessionRecovery.RequiredError)
+      expect(requests).toHaveLength(1)
       expect(yield* session.context(sessionID)).toMatchObject([
         { type: "user", text: "Call defect" },
         {
@@ -2701,7 +2529,19 @@ describe("SessionRunnerLLM", () => {
             },
           ],
         },
-        { type: "assistant", finish: "stop", content: [{ type: "text", text: "Recovered" }] },
+      ])
+      const attempt = yield* expectUnknownToolHold("call-defect")
+      const control = yield* SessionRecoveryControl.Service
+      yield* control.reconcile(sessionID, { attemptID: attempt.id, action: "stop", note: "Reviewed the unexpected tool defect",
+        tools: [{ callID: "call-defect", outcome: "unknown", evidence: "The invocation exited without a declared settlement" }] })
+      yield* session.resume(sessionID)
+      expect(requests).toHaveLength(2)
+      expect(requests[1]?.messages.map((message) => message.role)).toEqual(["user", "assistant", "tool", "user"])
+      expect((yield* session.context(sessionID)).at(-1)).toMatchObject({
+        type: "assistant", finish: "stop", content: [{ type: "text", text: "Recovered" }],
+      })
+      expect((yield* control.get(sessionID)).review?.tools).toMatchObject([
+        { callID: "call-defect", outcome: "unknown", source: "operator" },
       ])
     }),
   )
@@ -2725,7 +2565,7 @@ describe("SessionRunnerLLM", () => {
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Call blocked" }), resume: false })
 
       requests.length = 0
-      responses = [
+      runnerFixture.responses = [
         [
           LLMEvent.stepStart({ index: 0 }),
           LLMEvent.toolCall({ id: "call-blocked", name: "blocked", input: {} }),
@@ -2771,7 +2611,7 @@ describe("SessionRunnerLLM", () => {
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Call declined" }), resume: false })
 
       requests.length = 0
-      response = [
+      runnerFixture.response = [
         LLMEvent.stepStart({ index: 0 }),
         LLMEvent.toolCall({ id: "call-declined", name: "declined", input: {} }),
         LLMEvent.stepFinish({ index: 0, reason: "tool-calls" }),
@@ -2829,7 +2669,7 @@ describe("SessionRunnerLLM", () => {
       })
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Ask a question" }), resume: false })
       requests.length = 0
-      response = [
+      runnerFixture.response = [
         LLMEvent.stepStart({ index: 0 }),
         LLMEvent.toolCall({ id: "call-question", name: "rejected", input: {} }),
         LLMEvent.stepFinish({ index: 0, reason: "tool-calls" }),
@@ -2880,7 +2720,7 @@ describe("SessionRunnerLLM", () => {
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Call corrected" }), resume: false })
 
       requests.length = 0
-      responses = [
+      runnerFixture.responses = [
         [
           LLMEvent.stepStart({ index: 0 }),
           LLMEvent.toolCall({ id: "call-corrected", name: "corrected", input: {} }),
@@ -2928,7 +2768,7 @@ describe("SessionRunnerLLM", () => {
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Ask then stop" }), resume: false })
 
       requests.length = 0
-      responses = [
+      runnerFixture.responses = [
         [
           LLMEvent.stepStart({ index: 0 }),
           LLMEvent.toolCall({ id: "call-question", name: "question", input: {} }),
@@ -2972,8 +2812,8 @@ describe("SessionRunnerLLM", () => {
       const session = yield* SessionV2.Service
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Settle before failing" }), resume: false })
       const failure = providerUnavailable()
-      toolExecutionGate = yield* Deferred.make<void>()
-      responseStream = Stream.concat(
+      runnerFixture.toolExecutionGate = yield* Deferred.make<void>()
+      runnerFixture.responseStream = Stream.concat(
         Stream.fromIterable([
           LLMEvent.stepStart({ index: 0 }),
           LLMEvent.toolCall({ id: "call-before-failure", name: "echo", input: { text: "settle" } }),
@@ -2984,9 +2824,9 @@ describe("SessionRunnerLLM", () => {
       const run = yield* session.resume(sessionID).pipe(Effect.forkChild)
       while (executions.length === 0) yield* Effect.yieldNow
       yield* Effect.yieldNow
-      yield* Deferred.succeed(toolExecutionGate, undefined)
+      yield* Deferred.succeed(runnerFixture.toolExecutionGate, undefined)
       expect(yield* Fiber.join(run).pipe(Effect.flip)).toBe(failure)
-      toolExecutionGate = undefined
+      runnerFixture.toolExecutionGate = undefined
 
       expect(yield* session.context(sessionID)).toMatchObject([
         { type: "user", text: "Settle before failing" },
@@ -3006,8 +2846,8 @@ describe("SessionRunnerLLM", () => {
       const session = yield* SessionV2.Service
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Interrupt blocked tool" }), resume: false })
       executions.length = 0
-      toolExecutionGate = yield* Deferred.make<void>()
-      responseStream = Stream.concat(
+      runnerFixture.toolExecutionGate = yield* Deferred.make<void>()
+      runnerFixture.responseStream = Stream.concat(
         Stream.fromIterable([
           LLMEvent.stepStart({ index: 0 }),
           LLMEvent.toolCall({ id: "call-before-interrupt", name: "echo", input: { text: "blocked" } }),
@@ -3018,7 +2858,7 @@ describe("SessionRunnerLLM", () => {
       const run = yield* session.resume(sessionID).pipe(Effect.forkChild)
       while (executions.length === 0) yield* Effect.yieldNow
       yield* session.interrupt(sessionID)
-      toolExecutionGate = undefined
+      runnerFixture.toolExecutionGate = undefined
 
       expect(yield* Fiber.await(run)).toMatchObject({ _tag: "Failure" })
       yield* session.interrupt(sessionID)
@@ -3043,10 +2883,17 @@ describe("SessionRunnerLLM", () => {
         { type: "assistant", content: [{ type: "tool", id: "call-before-interrupt", state: { status: "error" } }] },
       ])
       requests.length = 0
-      responseStream = undefined
-      response = []
+      runnerFixture.responseStream = undefined
+      runnerFixture.response = []
+      const attempt = yield* expectUnknownToolHold("call-before-interrupt")
+      const control = yield* SessionRecoveryControl.Service
+      yield* control.reconcile(sessionID, { attemptID: attempt.id, action: "stop", note: "Reviewed interrupted local execution",
+        tools: [{ callID: "call-before-interrupt", outcome: "unknown", evidence: "Interruption supplied no result for the invoked tool" }] })
       yield* session.resume(sessionID)
-      expect(requests[0]?.messages.map((message) => message.role)).toEqual(["user", "assistant", "tool"])
+      expect(requests[0]?.messages.map((message) => message.role)).toEqual(["user", "assistant", "tool", "user"])
+      expect((yield* control.get(sessionID)).review?.tools).toMatchObject([
+        { callID: "call-before-interrupt", outcome: "unknown", source: "operator" },
+      ])
     }),
   )
 
@@ -3056,16 +2903,16 @@ describe("SessionRunnerLLM", () => {
       const session = yield* SessionV2.Service
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Interrupt provider" }), resume: false })
       requests.length = 0
-      response = []
-      streamGate = yield* Deferred.make<void>()
-      streamStarted = yield* Deferred.make<void>()
+      runnerFixture.response = []
+      runnerFixture.streamGate = yield* Deferred.make<void>()
+      runnerFixture.streamStarted = yield* Deferred.make<void>()
 
       const run = yield* session.resume(sessionID).pipe(Effect.forkChild)
-      yield* Deferred.await(streamStarted)
+      yield* Deferred.await(runnerFixture.streamStarted)
       yield* session.interrupt(sessionID)
       const exit = yield* Fiber.await(run)
-      streamGate = undefined
-      streamStarted = undefined
+      runnerFixture.streamGate = undefined
+      runnerFixture.streamStarted = undefined
 
       expect(Exit.isFailure(exit) && Cause.hasInterruptsOnly(exit.cause)).toBeTrue()
       expect(requests).toHaveLength(1)
@@ -3079,8 +2926,8 @@ describe("SessionRunnerLLM", () => {
       const session = yield* SessionV2.Service
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Interrupt tool settlement" }), resume: false })
       executions.length = 0
-      toolExecutionGate = yield* Deferred.make<void>()
-      response = [
+      runnerFixture.toolExecutionGate = yield* Deferred.make<void>()
+      runnerFixture.response = [
         LLMEvent.stepStart({ index: 0 }),
         LLMEvent.toolCall({ id: "call-await-interrupt", name: "echo", input: { text: "blocked" } }),
         LLMEvent.stepFinish({ index: 0, reason: "tool-calls" }),
@@ -3091,7 +2938,7 @@ describe("SessionRunnerLLM", () => {
       const run = yield* runner.run({ sessionID, force: true }).pipe(Effect.forkChild)
       while (executions.length === 0) yield* Effect.yieldNow
       yield* Fiber.interrupt(run)
-      toolExecutionGate = undefined
+      runnerFixture.toolExecutionGate = undefined
 
       expect(yield* Fiber.await(run)).toMatchObject({ _tag: "Failure" })
       expect(yield* session.context(sessionID)).toMatchObject([
@@ -3118,7 +2965,7 @@ describe("SessionRunnerLLM", () => {
 
       requests.length = 0
       executions.length = 0
-      responses = Array.from({ length: DEFAULT_MAX_STEPS + 5 }, (_, index) => [
+      runnerFixture.responses = Array.from({ length: DEFAULT_MAX_STEPS + 5 }, (_, index) => [
         LLMEvent.stepStart({ index: 0 }),
         LLMEvent.toolCall({ id: `call-loop-${index}`, name: "echo", input: { text: "again" } }),
         LLMEvent.stepFinish({ index: 0, reason: "tool-calls" }),
@@ -3150,7 +2997,7 @@ describe("SessionRunnerLLM", () => {
 
       requests.length = 0
       executions.length = 0
-      responses = [
+      runnerFixture.responses = [
         [
           LLMEvent.stepStart({ index: 0 }),
           LLMEvent.toolCall({ id: "call-terminal", name: "echo", input: { text: "done" } }),
@@ -3198,7 +3045,7 @@ describe("SessionRunnerLLM", () => {
 
       requests.length = 0
       executions.length = 0
-      responses = [
+      runnerFixture.responses = [
         [
           LLMEvent.stepStart({ index: 0 }),
           LLMEvent.toolCall({ id: "call-before-steer", name: "echo", input: { text: "before" } }),
@@ -3217,16 +3064,16 @@ describe("SessionRunnerLLM", () => {
           LLMEvent.finish({ reason: "stop" }),
         ],
       ]
-      streamGate = yield* Deferred.make<void>()
-      streamStarted = yield* Deferred.make<void>()
+      runnerFixture.streamGate = yield* Deferred.make<void>()
+      runnerFixture.streamStarted = yield* Deferred.make<void>()
 
       const run = yield* session.resume(sessionID).pipe(Effect.forkChild)
-      yield* Deferred.await(streamStarted)
+      yield* Deferred.await(runnerFixture.streamStarted)
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Change direction" }) })
-      yield* Deferred.succeed(streamGate, undefined)
+      yield* Deferred.succeed(runnerFixture.streamGate, undefined)
       yield* Fiber.join(run)
-      streamGate = undefined
-      streamStarted = undefined
+      runnerFixture.streamGate = undefined
+      runnerFixture.streamStarted = undefined
 
       expect(requests).toHaveLength(3)
       expect(requests[1]?.toolChoice).toBeUndefined()
@@ -3243,10 +3090,10 @@ describe("SessionRunnerLLM", () => {
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Fail durably" }), resume: false })
 
       requests.length = 0
-      responses = undefined
-      streamGate = undefined
-      streamStarted = undefined
-      response = [LLMEvent.stepStart({ index: 0 }), LLMEvent.providerError({ message: "Provider unavailable" })]
+      runnerFixture.responses = undefined
+      runnerFixture.streamGate = undefined
+      runnerFixture.streamStarted = undefined
+      runnerFixture.response = [LLMEvent.stepStart({ index: 0 }), LLMEvent.providerError({ message: "Provider unavailable" })]
 
       yield* session.resume(sessionID)
 
@@ -3265,7 +3112,7 @@ describe("SessionRunnerLLM", () => {
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Fail before step" }), resume: false })
 
       requests.length = 0
-      response = [LLMEvent.providerError({ message: "Provider unavailable" })]
+      runnerFixture.response = [LLMEvent.providerError({ message: "Provider unavailable" })]
 
       yield* session.resume(sessionID)
 
@@ -3284,7 +3131,7 @@ describe("SessionRunnerLLM", () => {
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Fail after output" }), resume: false })
 
       requests.length = 0
-      response = [
+      runnerFixture.response = [
         LLMEvent.stepStart({ index: 0 }),
         LLMEvent.textStart({ id: "text-partial" }),
         LLMEvent.textDelta({ id: "text-partial", text: "Partial" }),
@@ -3312,7 +3159,7 @@ describe("SessionRunnerLLM", () => {
       const session = yield* SessionV2.Service
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Fail raw stream durably" }), resume: false })
       const failure = providerUnavailable()
-      responseStream = Stream.fail(failure)
+      runnerFixture.responseStream = Stream.fail(failure)
 
       expect(yield* session.resume(sessionID).pipe(Effect.flip)).toBe(failure)
       yield* replaySessionProjection(sessionID)
@@ -3335,7 +3182,7 @@ describe("SessionRunnerLLM", () => {
 
       requests.length = 0
       const executionCount = executions.length
-      response = [
+      runnerFixture.response = [
         LLMEvent.stepStart({ index: 0 }),
         LLMEvent.toolCall({ id: "call-before-provider-error", name: "echo", input: { text: "settled" } }),
         LLMEvent.providerError({ message: "Provider unavailable" }),
@@ -3355,7 +3202,7 @@ describe("SessionRunnerLLM", () => {
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Fail hosted tool durably" }), resume: false })
 
       requests.length = 0
-      response = [
+      runnerFixture.response = [
         LLMEvent.stepStart({ index: 0 }),
         LLMEvent.toolCall({
           id: "call-hosted-provider-error",
@@ -3366,8 +3213,7 @@ describe("SessionRunnerLLM", () => {
         LLMEvent.providerError({ message: "Provider unavailable" }),
       ]
 
-      yield* session.resume(sessionID)
-
+      expect(yield* session.resume(sessionID).pipe(Effect.flip)).toBeInstanceOf(SessionRecovery.RequiredError)
       expect(requests).toHaveLength(1)
       expect(yield* session.context(sessionID)).toMatchObject([
         { type: "user", text: "Fail hosted tool durably" },
@@ -3376,6 +3222,7 @@ describe("SessionRunnerLLM", () => {
           content: [{ type: "tool", id: "call-hosted-provider-error", state: { status: "error" } }],
         },
       ])
+      yield* expectUnknownToolHold("call-hosted-provider-error")
     }),
   )
 
@@ -3384,7 +3231,7 @@ describe("SessionRunnerLLM", () => {
       yield* setup
       const session = yield* SessionV2.Service
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Fail hosted tool at EOF" }), resume: false })
-      response = [
+      runnerFixture.response = [
         LLMEvent.stepStart({ index: 0 }),
         LLMEvent.toolCall({
           id: "call-hosted-eof",
@@ -3394,13 +3241,14 @@ describe("SessionRunnerLLM", () => {
         }),
       ]
 
-      yield* session.resume(sessionID)
+      expect(yield* session.resume(sessionID).pipe(Effect.flip)).toBeInstanceOf(SessionRecovery.RequiredError)
       yield* replaySessionProjection(sessionID)
 
       expect(yield* session.context(sessionID)).toMatchObject([
         { type: "user", text: "Fail hosted tool at EOF" },
         { type: "assistant", content: [{ type: "tool", id: "call-hosted-eof", state: { status: "error" } }] },
       ])
+      yield* expectUnknownToolHold("call-hosted-eof")
     }),
   )
 
@@ -3414,7 +3262,7 @@ describe("SessionRunnerLLM", () => {
         resume: false,
       })
       const failure = providerUnavailable()
-      responseStream = Stream.concat(
+      runnerFixture.responseStream = Stream.concat(
         Stream.fromIterable([
           LLMEvent.stepStart({ index: 0 }),
           LLMEvent.toolCall({
@@ -3447,10 +3295,10 @@ describe("SessionRunnerLLM", () => {
       const session = yield* SessionV2.Service
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Two blocks" }), resume: false })
 
-      responses = undefined
-      streamGate = undefined
-      streamStarted = undefined
-      response = [
+      runnerFixture.responses = undefined
+      runnerFixture.streamGate = undefined
+      runnerFixture.streamStarted = undefined
+      runnerFixture.response = [
         LLMEvent.stepStart({ index: 0 }),
         LLMEvent.textStart({ id: "text-1" }),
         LLMEvent.textStart({ id: "text-2" }),
@@ -3493,10 +3341,10 @@ describe("SessionRunnerLLM", () => {
     Effect.gen(function* () {
       yield* setup
       const session = yield* SessionV2.Service
-      responses = undefined
-      streamGate = undefined
-      streamStarted = undefined
-      response = [LLMEvent.textStart({ id: "text-1" }), LLMEvent.textStart({ id: "text-1" })]
+      runnerFixture.responses = undefined
+      runnerFixture.streamGate = undefined
+      runnerFixture.streamStarted = undefined
+      runnerFixture.response = [LLMEvent.textStart({ id: "text-1" }), LLMEvent.textStart({ id: "text-1" })]
 
       expect(yield* session.resume(sessionID).pipe(Effect.catchDefect(Effect.succeed))).toBe(
         "Duplicate text start: text-1",
@@ -3510,10 +3358,10 @@ describe("SessionRunnerLLM", () => {
       const session = yield* SessionV2.Service
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Call provider tool" }), resume: false })
 
-      responses = undefined
-      streamGate = undefined
-      streamStarted = undefined
-      response = [
+      runnerFixture.responses = undefined
+      runnerFixture.streamGate = undefined
+      runnerFixture.streamStarted = undefined
+      runnerFixture.response = [
         LLMEvent.stepStart({ index: 0 }),
         LLMEvent.toolInputStart({ id: "call-parsed", name: "web_search" }),
         LLMEvent.toolInputDelta({ id: "call-parsed", name: "web_search", text: '{"query":"hello"}' }),
@@ -3521,7 +3369,7 @@ describe("SessionRunnerLLM", () => {
         LLMEvent.toolCall({ id: "call-parsed", name: "web_search", input: { query: "hello" }, providerExecuted: true }),
       ]
 
-      yield* session.resume(sessionID)
+      expect(yield* session.resume(sessionID).pipe(Effect.flip)).toBeInstanceOf(SessionRecovery.RequiredError)
 
       expect(yield* session.context(sessionID)).toMatchObject([
         { type: "user", text: "Call provider tool" },
@@ -3530,6 +3378,7 @@ describe("SessionRunnerLLM", () => {
           content: [{ type: "tool", id: "call-parsed", state: { status: "error", input: { query: "hello" } } }],
         },
       ])
+      yield* expectUnknownToolHold("call-parsed")
     }),
   )
 
@@ -3537,10 +3386,10 @@ describe("SessionRunnerLLM", () => {
     Effect.gen(function* () {
       yield* setup
       const session = yield* SessionV2.Service
-      responses = undefined
-      streamGate = undefined
-      streamStarted = undefined
-      response = [LLMEvent.toolInputDelta({ id: "call-1", name: "read", text: "{}" })]
+      runnerFixture.responses = undefined
+      runnerFixture.streamGate = undefined
+      runnerFixture.streamStarted = undefined
+      runnerFixture.response = [LLMEvent.toolInputDelta({ id: "call-1", name: "read", text: "{}" })]
 
       expect(yield* session.resume(sessionID).pipe(Effect.catchDefect(Effect.succeed))).toBe(
         "Tool input delta before start: call-1",

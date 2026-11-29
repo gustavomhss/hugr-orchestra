@@ -229,22 +229,23 @@ export function createV2SessionReducer() {
       case "session.text.started":
         return updateAssistant(source, event.data.assistantMessageID, sessionID, (item) => ({
           ...item,
-          content: insertOrdinal(item.content, "text", event.data.ordinal, { type: "text", text: "" }),
+          content: insertContent(item.content, "text", event.data, { type: "text", id: event.data.partID, text: "" }),
         }))
       case "session.text.delta":
-        return updateContent(source, event.data.assistantMessageID, sessionID, "text", event.data.ordinal, (item) => ({
+        return updateContent(source, event.data.assistantMessageID, sessionID, "text", event.data, (item) => ({
           ...item,
           text: item.text + event.data.delta,
         }))
       case "session.text.ended":
-        return updateContent(source, event.data.assistantMessageID, sessionID, "text", event.data.ordinal, (item) => ({
+        return updateContent(source, event.data.assistantMessageID, sessionID, "text", event.data, (item) => ({
           ...item,
           text: event.data.text,
         }))
       case "session.reasoning.started":
         return updateAssistant(source, event.data.assistantMessageID, sessionID, (item) => ({
           ...item,
-          content: insertOrdinal(item.content, "reasoning", event.data.ordinal, {
+          content: insertContent(item.content, "reasoning", event.data, {
+            id: event.data.partID,
             type: "reasoning",
             text: "",
             state: event.data.state,
@@ -257,7 +258,7 @@ export function createV2SessionReducer() {
           event.data.assistantMessageID,
           sessionID,
           "reasoning",
-          event.data.ordinal,
+          event.data,
           (item) => ({
             ...item,
             text: item.text + event.data.delta,
@@ -269,7 +270,7 @@ export function createV2SessionReducer() {
           event.data.assistantMessageID,
           sessionID,
           "reasoning",
-          event.data.ordinal,
+          event.data,
           (item) => ({
             ...item,
             text: event.data.text,
@@ -504,17 +505,22 @@ function updateContent<T extends "text" | "reasoning">(
   messageID: string,
   sessionID: string,
   type: T,
-  ordinal: number,
+  identity: { partID?: string; ordinal?: number },
   apply: (
     item: Extract<Assistant["content"][number], { type: T }>,
   ) => Extract<Assistant["content"][number], { type: T }>,
 ) {
   return updateAssistant(source, messageID, sessionID, (assistant) => {
     let index = -1
+    const content = identity.partID
+      ? insertContent(assistant.content, type, identity, { type, id: identity.partID, text: "" })
+      : assistant.content
     return {
       ...assistant,
-      content: assistant.content.map((item) => {
-        if (item.type !== type || ++index !== ordinal) return item
+      content: content.map((item) => {
+        if (item.type !== type) return item
+        index++
+        if (identity.partID ? item.id !== identity.partID : item.id !== undefined || index !== identity.ordinal) return item
         return apply(item as Extract<Assistant["content"][number], { type: T }>)
       }),
     }
@@ -536,13 +542,19 @@ function updateTool(
   }))
 }
 
-function insertOrdinal<T extends Assistant["content"][number]["type"]>(
+function insertContent(
   source: Assistant["content"],
-  type: T,
-  ordinal: number,
-  item: Extract<Assistant["content"][number], { type: T }>,
-) {
+  type: "text" | "reasoning",
+  identity: { partID?: string; ordinal?: number },
+  item: Extract<Assistant["content"][number], { type: "text" | "reasoning" }>,
+): Assistant["content"] {
+  if (identity.partID) {
+    if (source.some((content) => content.type === type && content.id === identity.partID)) return source
+    return [...source, item]
+  }
+  // Legacy ordinals never alias canonical parts. An identity-free event cannot mutate the projection.
+  if (identity.ordinal === undefined || !Number.isSafeInteger(identity.ordinal) || identity.ordinal < 0) return source
   const matches = source.filter((content) => content.type === type)
-  if (matches[ordinal]) return source
+  if (matches[identity.ordinal]) return source
   return [...source, item]
 }

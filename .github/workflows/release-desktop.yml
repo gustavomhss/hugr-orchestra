@@ -9,6 +9,10 @@ on:
         description: Stable X.Y.Z
         required: true
         type: string
+      cli_run:
+        description: release-cli run supplying this candidate's retained models snapshot
+        required: true
+        type: string
       sign:
         description: Sign and notarize with the release environment's secrets
         type: boolean
@@ -23,6 +27,7 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
+  actions: read
   contents: read
 
 defaults:
@@ -48,6 +53,25 @@ jobs:
           fi
           [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "RELEASE_VERSION_INVALID: $VERSION" >&2; exit 1; }
 
+  models:
+    needs: [plan]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      sha256: ${{ steps.models.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version-file: package.json
+      - uses: ./.github/actions/models-snapshot
+        id: models
+        with:
+          version: ${{ inputs.version }}
+          source-run: ${{ inputs.cli_run }}
+
   # A Windows desktop bundles its own CLI and the Linux CLIs its WSL guests run (scripts/cli-staging.ts). Bun on
   # Windows cannot cross-compile the Linux CLIs, so a Linux producer builds all three, as omni-desktop-smoke.yml does,
   # with the omni pairs and tree-sitter bundles built on their own hosts, and hands them to the Windows build as
@@ -63,7 +87,7 @@ jobs:
       targets: '["linux-arm64","win32-x64","win32-arm64"]'
 
   windows-cli:
-    needs: [guest-omni, guest-tree-sitter]
+    needs: [guest-omni, guest-tree-sitter, models]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -103,6 +127,10 @@ jobs:
         with:
           name: tree-sitter-win32-arm64
           path: ${{ runner.temp }}/tree-sitter-artifacts/win32-arm64
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: models-dev-snapshot
+          path: ${{ runner.temp }}/models-dev
       # The desktop packages the prod channel at the release version; its CLIs must match.
       - name: Build and export the Windows bundle's three CLIs
         env:
@@ -110,6 +138,9 @@ jobs:
           TREE_SITTER_ARTIFACTS: ${{ runner.temp }}/tree-sitter-artifacts
           ORCHESTRA_CHANNEL: prod
           ORCHESTRA_VERSION: ${{ env.VERSION }}
+          ORCHESTRA_RELEASE_BUILD: "1"
+          MODELS_DEV_API_JSON: ${{ runner.temp }}/models-dev/models-api.json
+          MODELS_DEV_API_SHA256: ${{ needs.models.outputs.sha256 }}
         run: |
           set -euo pipefail
           # download-artifact transfers file bytes, not Unix execute bits; the CLI build refuses a non-executable supervisor.
@@ -144,7 +175,7 @@ jobs:
 
   build:
     name: build (${{ matrix.os }}-${{ matrix.arch }})
-    needs: [plan, windows-cli]
+    needs: [plan, windows-cli, models]
     runs-on: ${{ matrix.host }}
     # Only a signed build reads the release environment's secrets.
     environment: ${{ inputs.sign == true && 'release' || '' }}
@@ -162,6 +193,8 @@ jobs:
           - { host: windows-11-arm, os: win, arch: arm64, omni: win32-arm64-msvc, target: aarch64-pc-windows-msvc, builder: "--win --arm64" }
           - { host: ubuntu-24.04, os: linux, arch: x64, omni: linux-x64-gnu, target: x86_64-unknown-linux-gnu, builder: --linux }
     env:
+      ORCHESTRA_RELEASE_BUILD: "1"
+      MODELS_DEV_API_SHA256: ${{ needs.models.outputs.sha256 }}
       SIGN: ${{ inputs.sign == true }}
       ORCHESTRA_CHANNEL: prod
       ORCHESTRA_VERSION: ${{ inputs.version }}
@@ -176,6 +209,14 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           persist-credentials: false
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: models-dev-snapshot
+          path: ${{ runner.temp }}/models-dev
+
+      - name: Bind the retained catalog path
+        run: printf 'MODELS_DEV_API_JSON=%s/models-dev/models-api.json\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
 
       - name: Require the signing secrets
         if: env.SIGN == 'true' && runner.os != 'Linux'
@@ -382,9 +423,7 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           persist-credentials: false
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-        with:
-          bun-version-file: package.json
+      - uses: ./.github/actions/setup-bun
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           pattern: desktop-*

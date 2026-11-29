@@ -4,8 +4,7 @@ import { describe, expect, test } from "bun:test"
 import { Effect, Layer } from "effect"
 import { HttpClient, HttpClientResponse } from "effect/unstable/http"
 import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
-import { LayerNodePlatform } from "@orchestra/core/effect/app-node-platform"
-import { LayerNode } from "@orchestra/core/effect/layer-node"
+import { HttpGuardedClient } from "../src/effect/http-guarded-client"
 import { Global } from "@orchestra/core/global"
 import { SkillDiscovery } from "@orchestra/core/skill/discovery"
 import { tmpdir } from "./fixture/tmpdir"
@@ -20,9 +19,7 @@ async function pull(
 ) {
   const tmp = cache ?? (await tmpdir())
   const requests: string[] = []
-  const http = Layer.succeed(
-    HttpClient.HttpClient,
-    HttpClient.make((request) =>
+  const http = HttpClient.make((request) =>
       Effect.sync(() => requests.push(request.url)).pipe(
         Effect.map(() => {
           const location = redirects[request.url]
@@ -34,10 +31,11 @@ async function pull(
           )
         }),
       ),
-    ),
   )
   const skillDiscoveryLayer = AppNodeBuilder.build(SkillDiscovery.node, [
-    [LayerNodePlatform.httpClient, http],
+    [HttpGuardedClient.node, Layer.succeed(HttpGuardedClient.GuardedFetch, {
+      makeSession: () => HttpGuardedClient.makeSessionValue({ client: http }),
+    })],
     [Global.node, Global.layerWith({ cache: tmp.path })],
   ])
   const directories = await Effect.runPromise(

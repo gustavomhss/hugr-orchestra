@@ -5,7 +5,7 @@ import fs from "node:fs/promises"
 import { mkdirSync, mkdtempSync, realpathSync, rmSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { afterAll, expect } from "bun:test"
-import type { HookInput, Options } from "@anthropic-ai/claude-agent-sdk"
+import type { HookInput, Options, SDKMessage } from "@anthropic-ai/claude-agent-sdk"
 import { Effect, Fiber, Layer, Queue, Schema } from "effect"
 import { AgentV2 } from "@orchestra/core/agent"
 import { Database } from "@orchestra/core/database/database"
@@ -19,6 +19,7 @@ import { AppProcess } from "@orchestra/core/process"
 import { SessionV2 } from "@orchestra/core/session"
 import { SessionExecution } from "@orchestra/core/session/execution"
 import { Prompt } from "@orchestra/core/session/prompt"
+import { SessionRecovery } from "@orchestra/core/session/recovery"
 import { ExecutionHost } from "@orchestra/core/session/runner"
 import { SessionRunnerModel } from "@orchestra/core/session/runner/model"
 import { SkillGuidance } from "@orchestra/core/skill/guidance"
@@ -67,6 +68,8 @@ export function make() {
     options: [] as Options[],
     inputs: [] as Parameters<ExecutionHost.Turn["authorize"]>[0][],
     results: [] as Result[],
+    frames: [] as SDKMessage[],
+    completed: [] as string[],
     observed: [] as string[],
     safetyArgs: [] as unknown[],
     effects: 0,
@@ -95,6 +98,7 @@ export function make() {
           const first = await scripted.next()
           await state.during(options)
           state.scenarioCompleted = true
+          yield* state.frames
           if (!first.done) yield first.value
           yield* scripted
         })()
@@ -192,6 +196,8 @@ export function make() {
       state.options.length = 0
       state.inputs.length = 0
       state.results.length = 0
+      state.frames.length = 0
+      state.completed.length = 0
       state.observed.length = 0
       state.safetyArgs.length = 0
       state.effects = 0
@@ -250,6 +256,11 @@ export function make() {
       return sessions
     })
 
+  const recovery = Effect.gen(function* () {
+    const database = yield* Database.Service
+    return yield* SessionRecovery.status(database.db, Harness.sessionID)
+  })
+
   const run = Effect.gen(function* () {
     const sessions = yield* SessionV2.Service
     yield* sessions.prompt({
@@ -263,6 +274,12 @@ export function make() {
     expect(state.options[0].settingSources).toEqual(["project"])
     expect(state.options[0].permissionMode).toBe("default")
     expect(state.options[0].systemPrompt).toMatchObject({ type: "preset", preset: "claude_code" })
+    const status = yield* recovery
+    expect(status.state).toBe("idle")
+    expect(status.attempt?.phase).toBe("settled")
+    expect(status.attempt?.tools.filter((tool) => tool.outcome === "succeeded").map((tool) => tool.callID).toSorted())
+      .toEqual(state.completed.toSorted())
+    expect(status.attempt?.tools.every((tool) => tool.source === "runtime" && tool.outcome !== "unknown")).toBe(true)
   })
 
   const decodeHook = Schema.decodeUnknownSync(
@@ -279,6 +296,7 @@ export function make() {
       order?: "hook-first" | "sdk-first"
       signal?: AbortSignal
       effect?: () => Promise<unknown>
+      withholdResult?: boolean
     },
   ) {
     const hook = options.hooks?.PreToolUse?.[0]?.hooks[0]
@@ -309,8 +327,36 @@ export function make() {
       decodeSdk(result.sdk).behavior === "allow"
     state.results.push({ ...result, allow: allowed })
     if (allowed) {
-      await input.effect?.()
+      if (!input.effect) throw new Error("An allowed SDK call requires an explicit fixture effect")
+      state.frames.push({
+        type: "assistant", session_id: "filesystem-sdk", parent_tool_use_id: null, uuid: crypto.randomUUID(),
+        message: {
+          id: `message-${input.id}`, type: "message", role: "assistant", model: "filesystem-fixture", container: null,
+          context_management: null,
+          content: [{ type: "tool_use", id: input.id, name: input.tool, input: input.args }],
+          stop_reason: "tool_use", stop_sequence: null,
+          usage: { input_tokens: 1, output_tokens: 1, cache_creation_input_tokens: 0, cache_read_input_tokens: 0,
+            cache_creation: null, server_tool_use: null, service_tier: "standard" },
+        },
+      })
+      const response = await input.effect()
       state.effects++
+      const after = options.hooks?.PostToolUse?.[0]?.hooks[0]
+      if (!after) throw new Error("Actual host did not install the tool completion hook")
+      await after({
+        hook_event_name: "PostToolUse", tool_name: input.tool, tool_input: input.args, tool_use_id: input.id,
+        session_id: "filesystem-sdk", transcript_path: "", cwd: paths.inside, tool_response: response,
+      }, input.id, { signal })
+      // Completion reaches recovery through the real SDK frame parser and journal publisher, never authorization alone.
+      if (!input.withholdResult) {
+        state.frames.push({
+          type: "user", session_id: "filesystem-sdk", parent_tool_use_id: null, uuid: crypto.randomUUID(),
+          message: { role: "user", content: [{ type: "tool_result", tool_use_id: input.id,
+            content: typeof response === "string" ? response : JSON.stringify(response ?? null), is_error: false }] },
+          tool_use_result: response,
+        })
+        state.completed.push(input.id)
+      }
     }
     return result
   }
@@ -328,12 +374,17 @@ export function make() {
 
   const write = (target: string) => async () => {
     await Bun.write(target, "SDK EFFECT")
+    return "SDK EFFECT"
   }
   const read = (target: string) => async () => {
-    state.observed.push(await Bun.file(target).text())
+    const text = await Bun.file(target).text()
+    state.observed.push(text)
+    return text
   }
   const search = (target: string) => async () => {
-    state.observed.push(...(await fs.readdir(target)))
+    const entries = await fs.readdir(target)
+    state.observed.push(...entries)
+    return entries
   }
 
   const nextRequest = <A, E>(queue: Effect.Success<typeof requests>, running: Fiber.Fiber<A, E>) =>
@@ -381,6 +432,7 @@ export function make() {
     it,
     setup,
     run,
+    recovery,
     gates,
     requests,
     nextRequest,

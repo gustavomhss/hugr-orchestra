@@ -30,6 +30,35 @@ A fully consumed stream must end with a normalized `finish` or `provider-error` 
 
 WebSocket receive buffering is bounded to 128 messages. When a stalled consumer lets the queue overflow, the stream reports a transport failure and closes the socket with code 1011; frames are never silently dropped.
 
+HTTP and WebSocket streams share `RequestAdmission` within an LLM client: eight active requests per provider, endpoint
+origin and credential, with queues of up to 128 per identity and 1,024 total. The native runner supplies a host-owned
+`RequestAdmission.Caller` for each Session: queued callers take turns, each caller retains FIFO order, and one caller
+can queue at most sixteen requests by default. This identity does not split the credential quota and is never sent
+to the provider. Requests without a caller retain ordinary FIFO order. Slots last through response consumption
+and release on failure or cancellation. Queue overflow is an explicit admission error, before transport execution.
+Authentication fingerprints stay private; diagnostics contain only aggregate counts. AWS request signatures and Session
+affinity headers do not create separate quotas. Embedders can supply `RequestAdmission.Service` with `make(limits)` to share
+one queue across client layers or choose measured deployment limits. Custom transports should use the runtime admission
+service around their full stream, as the built-in transports do.
+
+Retryable HTTP status failures respect the provider's complete `Retry-After` delay. Exponential backoff limits apply only
+when the provider supplies no delay; consumed streams and uncertain side effects are never retried by this layer.
+
+Request diagnostics also emit Effect-native metrics into the current `Metric.MetricRegistry`:
+
+| Metric | Meaning and fixed attributes |
+| --- | --- |
+| `orchestra.llm.request.wait.duration` | Histogram in milliseconds (`time_unit=milliseconds`). `kind` is `capacity` for a queued admission, `rate_limit` for an HTTP rate-limit retry, or `provider_retry` for another retryable HTTP failure. `outcome` is `completed`, `cancelled`, or `failed`. |
+| `orchestra.llm.provider.errors` | Counter for each HTTP error response (`source=http_status`), including each failed retry attempt, and each normalized provider-error event (`source=stream`). |
+
+Wait durations record elapsed time when waiting ends, including partial waits on cancellation. They exclude identity
+hashing, immediately admitted requests, response consumption, and a retry that was never scheduled. Queue rejection,
+local validation, transport failure without a provider response, and caller cancellation do not count as provider errors.
+HTTP failures propagated through the stream are counted only at the HTTP boundary. Metrics never label provider,
+model, endpoint, request, credential, or Session identity; ambient metric attributes are cleared for these emissions.
+Consumers can read `Metric.snapshot` or attach their Effect metric exporter to the same registry. Emitting metrics does
+not change retry eligibility, retry limits, credential quotas, or caller fairness.
+
 ## Entry points
 
 - `@orchestra/llm`: `LLM.request`, `LLMClient` (`generate`, `stream`, `prepare`), `Tool`, `ToolRuntime`, the canonical schema classes (`Message`, `Model`, `LLMEvent`, ...).

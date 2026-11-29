@@ -186,6 +186,41 @@ describe("makePinnedClient", () => {
       await new Promise<void>((resolve) => server.close(() => resolve()))
     }
   }, 30_000)
+
+  test("request and shared pull budgets admit bytes before transport buffering", async () => {
+    const server = createServer((_request, response) => {
+      response.writeHead(200, { "content-type": "application/octet-stream" })
+      response.end(Buffer.alloc(256 * 1024))
+    })
+    await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve))
+    const bound = server.address()
+    if (!bound || typeof bound === "string") throw new Error("missing address")
+    const admitted = { bytes: 0 }
+    try {
+      const client = makePinnedClient(() => "direct", async () => [address("127.0.0.1")], {
+        maximumBytes: 256 * 1024,
+        charge: (bytes) => {
+          if (admitted.bytes + bytes > 256 * 1024) return new Error("shared-budget-exhausted")
+          admitted.bytes += bytes
+        },
+      })
+      const results = await Promise.all(Array.from({ length: 4 }, () => Effect.runPromise(
+        client.execute(HttpClientRequest.get(`http://pinned.local:${bound.port}/`)).pipe(Effect.exit))))
+      expect(results.some((result) => result._tag === "Failure")).toBe(true)
+      expect(results.some((result) => String(result).includes("shared-budget-exhausted"))).toBe(true)
+      expect(admitted.bytes).toBeGreaterThan(0)
+      expect(admitted.bytes).toBeLessThanOrEqual(256 * 1024)
+      const small = makePinnedClient(() => "direct", async () => [address("127.0.0.1")], {
+        maximumBytes: 1024, tooLarge: () => new Error("file-budget-exhausted"),
+      })
+      expect(String(await Effect.runPromise(small.execute(
+        HttpClientRequest.get(`http://pinned.local:${bound.port}/`)).pipe(Effect.exit))))
+        .toContain("file-budget-exhausted")
+    } finally {
+      server.closeAllConnections()
+      await new Promise<void>((resolve) => server.close(() => resolve()))
+    }
+  }, 30_000)
 })
 
 describe("beyond loopback", () => {
@@ -273,7 +308,7 @@ describe("beyond loopback", () => {
     }
   }, 30_000)
 
-  test("closing the session releases the proxy hold when an IP request is cancelled before headers", async () => {
+  test("closing an IP request never changes the process proxy environment", async () => {
     const stuck = await ipWithoutHeaders()
     const previous = {
       HTTP_PROXY: process.env.HTTP_PROXY,
@@ -291,8 +326,8 @@ describe("beyond loopback", () => {
     const fiber = Effect.runFork(session.client.execute(HttpClientRequest.get(`http://127.0.0.1:${stuck.port}/`)))
     try {
       await stuck.connected
-      expect(process.env.NO_PROXY).toBe("*")
-      expect(process.env.no_proxy).toBe("*")
+      expect(process.env.NO_PROXY).toBe("example.test")
+      expect(process.env.no_proxy).toBe("example.test")
       await Effect.runPromise(session.close)
       expect(process.env.NO_PROXY).toBe("example.test")
       expect(process.env.no_proxy).toBe("example.test")
@@ -306,7 +341,7 @@ describe("beyond loopback", () => {
     }
   }, 30_000)
 
-  test("interrupting an IP request releases the proxy hold before headers", async () => {
+  test("interrupting an IP request preserves the process proxy environment", async () => {
     const stuck = await ipWithoutHeaders()
     const previous = {
       HTTP_PROXY: process.env.HTTP_PROXY,
@@ -322,8 +357,8 @@ describe("beyond loopback", () => {
     const fiber = Effect.runFork(client.execute(HttpClientRequest.get(`http://127.0.0.1:${stuck.port}/`)))
     try {
       await stuck.connected
-      expect(process.env.NO_PROXY).toBe("*")
-      expect(process.env.no_proxy).toBe("*")
+      expect(process.env.NO_PROXY).toBe("example.test")
+      expect(process.env.no_proxy).toBe("example.test")
       await Effect.runPromise(Fiber.interrupt(fiber))
       expect(process.env.NO_PROXY).toBe("example.test")
       expect(process.env.no_proxy).toBe("example.test")
@@ -337,7 +372,7 @@ describe("beyond loopback", () => {
     }
   }, 30_000)
 
-  test("an IP dial releases the proxy hold", async () => {
+  test("an IP dial is direct without changing proxy settings", async () => {
     const server = createServer((_request, response) => {
       response.writeHead(200, { "content-type": "text/plain" })
       response.end("ip")

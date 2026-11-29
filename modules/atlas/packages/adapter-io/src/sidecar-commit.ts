@@ -22,7 +22,9 @@ import { emptyStore } from "@atlas/knowledge"
 import type { StoreProjection } from "@atlas/knowledge"
 import { generations, genPath, mirrorPath, readSidecarSet } from "./sidecar.js"
 import { abstainedToWire } from "./sidecar-abstained.js"
-import type { CommitDecision, CommitResult, SidecarBase, SidecarCtx, WireProjection } from "./sidecar.js"
+import type { CommitResult, ProjectionDecision, SidecarBase, SidecarCtx, WireProjection } from "./sidecar.js"
+import type { KnowledgeExport } from "./knowledge-entry.js"
+import { knowledgeExportsFromWire } from "./knowledge-entry.js"
 import { IDENTITY_SCHEMA, refuseForeignIdentityWrite } from "./identity-schema.js"
 import { stampGeneration } from "./freshness-watermark.js"
 
@@ -90,6 +92,7 @@ function publish(
   projection: StoreProjection,
   gen: number,
   prev: StoreProjection | undefined,
+  knowledgeExports: readonly KnowledgeExport[],
 ): PublishOutcome {
   const builtAt = ctx.headSha?.()
   const wire: WireProjection = {
@@ -97,6 +100,7 @@ function publish(
     // row keeps its own, older stamp. `builtAt` below stays for back-compat and is no longer load-bearing.
     current: stampGeneration(projection.current, prev?.current, builtAt),
     cas: [...projection.cas],
+    ...(knowledgeExports.length === 0 ? {} : { knowledgeExports }),
     // #99b — the ABSTENTION ledger (sidecar-abstained.ts), an entry-array like `current`, present ONLY when
     // non-empty so a store with none round-trips byte-identically. Not a fact: no freshness stamp, never CAS.
     ...abstainedToWire(projection.abstained),
@@ -270,7 +274,7 @@ export class UnaddressableCasObjectError extends Error {
  * contended attempt — and it must be the WHOLE governed decision, gates included, since re-publishing a
  * decision made against a stale snapshot is the confused-deputy bypass the header describes.
  */
-export function commitSidecar<T>(ctx: SidecarCtx, decide: (p: StoreProjection) => CommitDecision<T>): CommitResult<T> {
+export function commitSidecar<T>(ctx: SidecarCtx, decide: ProjectionDecision<T>): CommitResult<T> {
   return commitLoop(ctx, decide, true)
 }
 
@@ -280,7 +284,7 @@ export function commitSidecar<T>(ctx: SidecarCtx, decide: (p: StoreProjection) =
  *  whole pass) over a file its own decision does not depend on. */
 function commitLoop<T>(
   ctx: SidecarCtx,
-  decide: (p: StoreProjection) => CommitDecision<T>,
+  decide: ProjectionDecision<T>,
   guardUnreadable: boolean,
 ): CommitResult<T> {
   for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
@@ -310,8 +314,14 @@ function commitLoop<T>(
     refuseForeignIdentityWrite(read)
     if (guardUnreadable && read.unreadable) return { settled: false, refusal: "unreadable" }
     const snapshot = read.projection ?? emptyStore()
-    const decision = decide(snapshot)
+    const pendingExports = read.knowledgeExports ?? []
+    const decision = decide(snapshot, pendingExports)
     if (decision.next === undefined) return { settled: true, out: decision.out } // governed refusal: no write
+    if (ctx.base === "staging" && decision.knowledgeExports !== undefined)
+      throw new Error("atlas: staging cannot publish knowledge export intentions")
+    const knowledgeExports = decision.knowledgeExports ?? pendingExports
+    if (decision.knowledgeExports !== undefined && knowledgeExportsFromWire(knowledgeExports) === undefined)
+      throw new Error("atlas: refusing malformed knowledge export intentions")
     // CAS bytes FIRST, then the projection that references them. Idempotent by content address, so a retry
     // re-putting the same object writes nothing new; a failing `put` (disk-full/permission) throws BEFORE
     // any sidecar byte, so the sidecar can never reference a hash whose bytes are absent.
@@ -375,14 +385,14 @@ function commitLoop<T>(
     // against?" question the unreadable/corrupt-fallback paths ask. The churn win is unaffected: only the
     // very first abstaining site of a fresh run still publishes (an empty generation); every later site reads a
     // defined head and skips.
-    if (decision.next === read.projection) return { settled: true, out: decision.out }
+    if (decision.next === read.projection && knowledgeExports === pendingExports) return { settled: true, out: decision.out }
     // `superseded` SETTLES. The decision's bytes are durable (see {@link PublishOutcome}), so the ONLY
     // honest answers are this call's own `out` — the one belonging to the attempt that actually published —
     // or a re-run that cannot see it wrote. Re-running is what produced a truthful `next` and a false `out`.
     // `read.projection` is handed on as the PREVIOUS generation so the per-row watermark can tell a row this
     // decision produced from one it merely carried forward. It is the same snapshot `decide` just ran over,
     // so on a retry the comparison is re-made against the NEW snapshot — never a stale baseline.
-    if (publish(ctx, decision.next, read.top + 1, read.projection) !== "lost") {
+    if (publish(ctx, decision.next, read.top + 1, read.projection, knowledgeExports) !== "lost") {
       return { settled: true, out: decision.out }
     }
   }

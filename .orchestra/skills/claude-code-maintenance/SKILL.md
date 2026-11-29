@@ -27,7 +27,7 @@ Background: `modules/engine-adapters/claude-code/README.md`, `docs/specs/claude-
 - In `decide()`, a `maestro_*` tool is refused until its session has loaded `maestro-run-governed` through `mcp__orchestra__skill`. Excluded: `maestro_arsenal_*` and `maestro_workflows`.
 - The loaded flag (`governed`, a set of session ids) is set only when the skill call returns without an error, in the MCP handler after execution.
 - The set is created inside `make`, so it belongs to one host, never to the process. It must outlive a turn: every turn is a new Claude Code process on the same Orchestra session, and the gate means "this session has loaded the playbook", not "this turn". A compaction does not reopen the gate.
-- The host gets no signal when a session ends, so the set is bounded (`GOVERNED_SESSIONS`, oldest dropped first). A session dropped that way just loads the playbook again: the gate fails closed. Do not move the flag into `turn.state`: `state.update` is a non-atomic read-modify-write, and the MCP handler would race the frame handler's updates (`delivered`, `checklist`) and lose them.
+- The host gets no signal when a session ends, so the set is bounded (`GOVERNED_SESSIONS`, oldest dropped first). A session dropped that way just loads the playbook again: the gate fails closed. Keep this process-owned flag out of durable `turn.state`. State updates are serialized within a turn so independent archive/frame callbacks merge against the latest persisted metadata.
 - The check runs before the call-id registration. A refused call never reaches the MCP handler, so registering it first would leave its id queued for the next call of that name.
 - The flag lives in host memory. A restart resets it, and the model reloads the playbook.
 
@@ -38,6 +38,10 @@ Background: `modules/engine-adapters/claude-code/README.md`, `docs/specs/claude-
 - The test in `v2-host-gate.test.ts` covers different arguments (the hash), identical ones (the release, driven with `pump`) and a request whose arguments differ from the hook's (the name fallback). The same file pins the host-scoped governed set and the uncached abort. `v2-host.test.ts` is over the godfile cap: add new host tests to the gate file or a new one, not there.
 
 ## Permission decisions
+
+- `turn.terminal` disables every tool before permission, including ToolSearch and AskUserQuestion. The SDK receives
+  `tools: []`, no Orchestra MCP server, and both PreToolUse and canUseTool refuse calls. The runner independently
+  refuses built-in authorization and Orchestra execution; a permissive settings rule cannot reopen the final turn.
 
 - `decisions` caches one settled decision per `toolUseID`, so the hook and `canUseTool` do not ask the owner twice. A refusal that came from an abort (`signal.aborted` when the check was cut short) is not cached: the entry is removed and the next ask, including a caller already waiting on it with a live signal, decides afresh. Other defects still cache `UNCHECKED` and fail closed.
 - Renaming the playbook means changing the gate, `maestro.txt` and the playbook's name together. No test links the three: the gate test in `v2-host.test.ts` pins the literal name, and nothing checks `maestro.txt`, so update all three by hand.
@@ -62,7 +66,9 @@ Background: `modules/engine-adapters/claude-code/README.md`, `docs/specs/claude-
 - Installed hooks settle through `Authorization.after` once per authorized `tool_use_id`. Successful `PostToolUse`
   calls pass `tool_response` as data to Relay Verify; `PostToolUseFailure` preserves before notes. Keep the original
   result available when a hook fails. MCP calls still settle through the runner.
-- Mid-session System Context changes reach Claude Code: `system` history messages not yet in `delivered` join the `UserPromptSubmit` hook text after the baseline. Record their ids only when the hook sent them, never when the prompt was merely handed. The compaction recall carries the baseline plus every update.
+- Mid-session System Context changes reach Claude Code: undelivered `system` history messages join the `UserPromptSubmit` hook text after the baseline. Record their ids only when the hook sent them, never when the prompt was merely handed. The compaction recall carries the baseline plus every update.
+- `delivery.ts` uses a Set for membership and a durable aggregate-sequence cursor with out-of-order ID exceptions. The cursor advances only across acknowledged replayable messages; unsent system updates fence it. Compaction may remove the old anchor ID without resetting the cursor. Production passes `historyEntries`; legacy embeddings without sequences retain the old delivered-ID representation. A corrupt cursor fails closed. Acknowledgements must merge the value supplied to `state.update`, not an earlier captured state.
+- Hosted performance scripts cover 1k/10k/50k histories and 1/8/40 sessions. `script/benchmark-delivery.ts` emits migration time, p50/p95, RSS and persisted-state bytes; core's `script/benchmark-session-history.ts` measures real SQLite projections and cache decode/cost counters. Do not invent speedups from complexity alone.
 - Maestro may call only Claude Code tools mapped in `PERMISSIONS` plus the bookkeeping set `MAESTRO_BOOKKEEPING` (todos, task list, plan mode, shell output); any other built-in is refused in `decide()` before `turn.authorize`. Maestro's conductor limits (`modules/maestro/coordination/src/v2/conductor.ts`) run inside `turn.authorize`, which wraps authorization only, so in Claude mode a call counts once it is authorized and the write budget is measured on the worktree, not on the tool's input.
 - Maestro's routing comes from the `<team>` System Context block (`modules/maestro/coordination/src/v2/team-source.ts`), which reaches Claude Code through the same path. The Maestro note in `host/options.ts` points at that list; use stable seat ids and roles in tool-specific guidance, never configurable display names.
 

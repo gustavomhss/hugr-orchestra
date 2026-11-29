@@ -18,7 +18,7 @@ import { Readable } from "node:stream"
 import { ArtifactBootstrap } from "@orchestra/core/capability/artifact/bootstrap"
 import { CapabilityTools } from "@orchestra/core/capability/tools"
 import type { CapabilityArtifacts } from "@orchestra/core/capability/artifact/index"
-import { artifactCustodyClient } from "./artifact-custody-client"
+import { artifactCustodyClient } from "@orchestra/core/capability/artifact/custody-client"
 import { writeSync } from "node:fs"
 import path from "node:path"
 import { WebUi } from "@orchestra/server/web-ui"
@@ -216,9 +216,9 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
       yield* Effect.addFinalizer(() => Effect.promise(unbind))
     }
     if (process.platform === "linux" && isolation !== undefined) {
-      const { OmniSpawner } = yield* Effect.promise(() => import("@orchestra/core/omni-spawner"))
+      const { ActivityIsolationPolicy } = yield* Effect.promise(() => import("@orchestra/core/activity-isolation-policy"))
       const unbind = yield* Effect.try({
-        try: () => OmniSpawner.bindActivityIsolation(isolation),
+        try: () => ActivityIsolationPolicy.bindActivityIsolation(isolation),
         catch: () => new Error("Invalid ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES configuration"),
       })
       yield* Effect.addFinalizer(() => Effect.sync(unbind))
@@ -228,7 +228,7 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
   const start = (wait: Effect.Effect<void>) =>
     withInstallation(input, (httpExtensions) => Effect.gen(function* () {
       const daemon = yield* Daemon.Service
-      const password = launchPassword || (yield* daemon.password())
+      const password = launchPassword || (yield* daemon.listenerPassword())
       const root = yield* Effect.promise(() => webRoot())
       // Legacy transcripts on this database are copied to V2 before the server answers: a Session is eligible only
       // while it has no V2 message, so a prompt reaching an old Session first would skip its history forever.

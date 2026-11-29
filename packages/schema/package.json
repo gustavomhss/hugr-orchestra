@@ -104,6 +104,7 @@
     "./schema": "./src/schema.ts",
     "./server-event": "./src/server-event.ts",
     "./session": "./src/session.ts",
+    "./session-recovery": "./src/session-recovery.ts",
     "./session-compaction-event": "./src/session-compaction-event.ts",
     "./session-delivery": "./src/session-delivery.ts",
     "./session-event": "./src/session-event.ts",

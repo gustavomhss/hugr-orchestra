@@ -1,6 +1,8 @@
 import type { Page } from "@playwright/test"
 import { base64Encode } from "@orchestra/core/util/encode"
 import { mockOrchestraServer } from "../../utils/mock-server"
+import { registerPageResource } from "../page-resources"
+import { createPersistentEventStream } from "./persistent-event-stream"
 import { fixture, pageMessages } from "./session-timeline-stress.fixture"
 
 export async function installTimelineSettings(page: Page) {
@@ -18,14 +20,14 @@ export async function installTimelineSettings(page: Page) {
   })
 }
 
-export function mockStressTimeline(
+export async function mockStressTimeline(
   page: Page,
   input?: {
     onMessages?: (input: { sessionID: string; before?: string; phase: "start" | "end" }) => void
     vcsDiff?: unknown[]
   },
 ) {
-  return mockOrchestraServer(page, {
+  await mockOrchestraServer(page, {
     sessions: fixture.sessions,
     provider: fixture.provider,
     directory: fixture.directory,
@@ -33,6 +35,17 @@ export function mockStressTimeline(
     pageMessages,
     onMessages: input?.onMessages,
     vcsDiff: input?.vcsDiff,
+  })
+  const events = await createPersistentEventStream()
+  registerPageResource(page, async () => {
+    await events.close()
+    events.assertSingleConnection()
+  })
+  // Registered after the finite general mock so only this benchmark uses the real, persistent transport.
+  await page.route((url) => url.origin === new URL(stressServer()).origin &&
+    ["/api/event", "/global/event", "/event"].includes(url.pathname), (route) => {
+    const requested = new URL(route.request().url())
+    return route.continue({ url: `${events.origin}${requested.pathname}${requested.search}` })
   })
 }
 

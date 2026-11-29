@@ -34,6 +34,8 @@ export function fakeDaemon(baseUrl: string) {
     status: () => Effect.succeed(baseUrl),
     stop: () => Effect.void,
     password: () => Effect.succeed("test"),
+    listenerPassword: () => Effect.succeed("test"),
+    rotatePassword: (value: string) => Effect.succeed(value),
     register: () => Effect.void,
   } satisfies Daemon.Interface
 }

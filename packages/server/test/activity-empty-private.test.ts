@@ -4,8 +4,8 @@ import path from "node:path"
 import { Readable } from "node:stream"
 import { Effect, Option } from "effect"
 import { ActivityQuarantineCustody } from "@orchestra/core/activity-quarantine-custody"
+import { ActivityQuarantineNative } from "@orchestra/core/activity-quarantine-native"
 import { Database } from "@orchestra/core/database/database"
-import { Omni } from "@orchestra/core/omni"
 import { tmpdir } from "@orchestra/core/test/fixture/tmpdir"
 import { ActivityEmpty } from "@orchestra/schema/activity-empty"
 import { ActivityPrivateChannel } from "@orchestra/schema/activity-private-channel"
@@ -15,7 +15,7 @@ test.skipIf(process.platform !== "win32")("signed empty disposes only the confir
   await using directory = await tmpdir()
   await Effect.runPromise(Effect.gen(function* () {
     const database = yield* Database.Service
-    const native = yield* Effect.promise(Omni.quarantine)
+    const native = yield* Effect.promise(ActivityQuarantineNative.quarantine)
     if (!native) throw new Error("missing native quarantine")
     const custody = ActivityQuarantineCustody.make(database)
     const setup = async (id: string) => {
@@ -115,7 +115,7 @@ test.skipIf(process.platform !== "win32")("another custody instance cannot empty
   const filename = path.join(directory.path, "activity.sqlite")
   await Effect.runPromise(Effect.gen(function* () {
     const owner = ActivityQuarantineCustody.make(yield* Database.Service)
-    const native = yield* Effect.promise(Omni.quarantine)
+    const native = yield* Effect.promise(ActivityQuarantineNative.quarantine)
     if (!native) throw new Error("missing native quarantine")
     const move = async (custody: ActivityQuarantineCustody.Interface, id: string) => {
       const originalPath = path.join(directory.path, id + "-original")

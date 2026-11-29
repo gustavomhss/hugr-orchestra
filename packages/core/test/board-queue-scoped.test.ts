@@ -4,13 +4,41 @@ import path from "path"
 import { desc, eq } from "drizzle-orm"
 import { Effect } from "effect"
 import { Board } from "@orchestra/core/board/board"
-import { BoardBundleTable, BoardFlakeTable, BoardIssueTable, BoardProjectTable } from "@orchestra/core/board/sql"
+import { BoardBundleTable, BoardCheckTable, BoardFlakeTable, BoardIssueTable, BoardProjectTable } from "@orchestra/core/board/sql"
 import { Database } from "@orchestra/core/database/database"
 import { git } from "./fixture/git"
-import { GROUPED, RECORD, bundleStatuses, card, commit, it, notes, passed, repository, row, runs, stage } from "./fixture/board-queue"
+import { GROUPED, RECORD, bundleStatuses, card, commit, it, notes, passed, repository, row, runs, scopedIt, stage } from "./fixture/board-queue"
 
 describe("BoardQueue", () => {
-  it.live("a scoped rerun that fails on the head and passes on base ejects the card without probing base", () =>
+  scopedIt.live("queue admission requires whole-package evidence for the current plan", () =>
+    Effect.gen(function* () {
+      const board = yield* Board.Service
+      const repo = yield* repository("QCP", 1, undefined, "script")
+      yield* card(repo, "QCP", 1, "a.txt")
+      const checks = yield* passed(repo, 1)
+      expect(checks).toHaveLength(1)
+      const check = checks[0]!
+      if (check.receipt.kind !== "scoped") return yield* Effect.die("The scoped fixture must record scoped evidence.")
+      const proof = check.receipt
+      expect(proof.required).toEqual(["@orchestra/ui"])
+      expect(proof.files).toEqual([])
+      const database = yield* Database.Service
+
+      for (const receipt of [null, { ...proof, files: ["test/a.test.ts"] }, { ...proof, planSha: "0".repeat(64) }]) {
+        yield* database.db.update(BoardCheckTable).set({ receipt }).where(eq(BoardCheckTable.id, check.id)).run().pipe(Effect.orDie)
+        const refused = yield* board.queue({ project: "QCP", number: 1, reason: "Needs complete evidence." }).pipe(Effect.flip)
+        expect(refused.message).toContain("not scoped-green on its PR head")
+        expect(yield* stage(repo, 1)).toBe("review")
+      }
+
+      yield* database.db.update(BoardCheckTable).set({ receipt: proof }).where(eq(BoardCheckTable.id, check.id)).run().pipe(Effect.orDie)
+      const queued = yield* board.queue({ project: "QCP", number: 1, reason: "Verified whole-package evidence." })
+      expect(queued.state).toBe("scoped-green")
+      expect(yield* stage(repo, 1)).toBe("queue")
+    }),
+  )
+
+  scopedIt.live("a scoped rerun that fails on the head and passes on base ejects the card without probing base", () =>
     Effect.gen(function* () {
       const board = yield* Board.Service
       const repo = yield* repository("QSC", 1, undefined, "script")
@@ -28,7 +56,7 @@ describe("BoardQueue", () => {
     }),
   )
 
-  it.live("a scoped rerun that fails twice on base blames base, not the card", () =>
+  scopedIt.live("a scoped rerun that fails twice on base blames base, not the card", () =>
     Effect.gen(function* () {
       const board = yield* Board.Service
       const repo = yield* repository("QSB", 1, undefined, "script")
@@ -51,7 +79,7 @@ describe("BoardQueue", () => {
     }),
   )
 
-  it.live("a red base is bisected to its culprit, gets a fix card, and only the fix rides until it merges", () =>
+  scopedIt.live("a red base is bisected to its culprit, gets a fix card, and only the fix rides until it merges", () =>
     Effect.gen(function* () {
       const board = yield* Board.Service
       const repo = yield* repository("QBF", 1, undefined, "script")
@@ -114,7 +142,7 @@ describe("BoardQueue", () => {
     }),
   )
 
-  it.live("a red whose tests pass three scoped reruns of the head is flaky, kept open and recorded", () =>
+  scopedIt.live("a red whose tests pass three scoped reruns of the head is flaky, kept open and recorded", () =>
     Effect.gen(function* () {
       const board = yield* Board.Service
       const repo = yield* repository("QSF", 1, undefined, "script")
@@ -141,7 +169,7 @@ describe("BoardQueue", () => {
     }),
   )
 
-  it.live("a member that fails F alone is ejected and the rest are rebuilt", () =>
+  scopedIt.live("a member that fails F alone is ejected and the rest are rebuilt", () =>
     Effect.gen(function* () {
       const board = yield* Board.Service
       const repo = yield* repository("QIS", 3, undefined, "script")
@@ -169,7 +197,7 @@ describe("BoardQueue", () => {
     }),
   )
 
-  it.live("halving finds the member whose addition turns the prefix red", () =>
+  scopedIt.live("halving finds the member whose addition turns the prefix red", () =>
     Effect.gen(function* () {
       const board = yield* Board.Service
       const repo = yield* repository("QIH", 3, undefined, "script")
@@ -191,7 +219,7 @@ describe("BoardQueue", () => {
     }),
   )
 
-  it.live("a bundle red after two rebuilds dissolves and holds its cards until Maestro releases one", () =>
+  scopedIt.live("a bundle red after two rebuilds dissolves and holds its cards until Maestro releases one", () =>
     Effect.gen(function* () {
       const board = yield* Board.Service
       const repo = yield* repository("QHD", 3, undefined, "script")
@@ -219,7 +247,7 @@ describe("BoardQueue", () => {
     }),
   )
 
-  it.live("Maestro merges a flaky bundle as tested", () =>
+  scopedIt.live("Maestro merges a flaky bundle as tested", () =>
     Effect.gen(function* () {
       const board = yield* Board.Service
       const repo = yield* repository("QVM", 1, undefined, "script")
@@ -239,7 +267,7 @@ describe("BoardQueue", () => {
     }),
   )
 
-  it.live("Maestro retries a flaky bundle into a new one", () =>
+  scopedIt.live("Maestro retries a flaky bundle into a new one", () =>
     Effect.gen(function* () {
       const board = yield* Board.Service
       const repo = yield* repository("QVR", 1, undefined, "script")

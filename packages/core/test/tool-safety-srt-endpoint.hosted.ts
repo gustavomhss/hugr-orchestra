@@ -109,7 +109,10 @@ const sandboxFor = (port: number) =>
     // The backend seat's shell also confines reads: its work directory, the toolkit and the host toolchain only.
     const confined = { ...profile, sandbox: { ...profile.sandbox, readRoots: [work, root] } } satisfies ToolSafety.Profile
     const sandboxed = (script: string, env?: Record<string, string>, reads = false) => Effect.scoped(Effect.gen(function* () {
-      const command = yield* ToolSafetySandbox.wrap(ChildProcess.make("/bin/sh", ["-c", script], { cwd: work, env })).pipe(
+      // BackendToolkit.prepare binds these values to the verified toolkit; they are not ambient inheritance grants.
+      const command = yield* ToolSafetySandbox.wrap(ChildProcess.make("/bin/sh", ["-c", script], { cwd: work }), {
+        commandEnvironment: env,
+      }).pipe(
         Effect.provideService(ToolSafety.RuntimeProfile, reads ? confined : profile),
         Effect.provideService(ToolSafety.NativeContext, { directory: work }),
       )

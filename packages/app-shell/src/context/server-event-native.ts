@@ -12,27 +12,11 @@ type NativeEvent = {
 
 /**
  * Translates the Orchestra V2 `session.next.*` stream into the bundled client's session events, which the
- * timeline reducer consumes. Text and reasoning parts carry stable IDs on V2 but positional ordinals in the
- * bundled contract, so each part ID gets the next ordinal of its kind within its assistant message.
+ * timeline reducer consumes. Canonical text and reasoning IDs survive this boundary, including when
+ * this connection opens after earlier parts were already captured by an HTTP snapshot.
  * Tool success keeps its own decoder in `adaptServerEvent`; events with no bundled counterpart pass through.
  */
 export function createNativeEventAdapter() {
-  const ordinals = new Map<string, number>()
-  const ordinal = (data: Record<string, unknown>, kind: "text" | "reasoning", id: unknown) => {
-    const key = `${data.assistantMessageID}\n${kind}\n${id}`
-    const known = ordinals.get(key)
-    if (known !== undefined) return known
-    const prefix = `${data.assistantMessageID}\n${kind}\n`
-    const next = Array.from(ordinals.keys()).filter((item) => item.startsWith(prefix)).length
-    ordinals.set(key, next)
-    return next
-  }
-  // Parts never stream after their step settles, so a settled message's ordinals can go.
-  const forget = (data: Record<string, unknown>) =>
-    Array.from(ordinals.keys())
-      .filter((item) => item.startsWith(`${data.assistantMessageID}\n`))
-      .forEach((item) => ordinals.delete(item))
-
   return (input: { type: string }): ClientEvent | undefined => {
     if (!input.type.startsWith("session.next.")) return
     const event = input as NativeEvent
@@ -95,7 +79,6 @@ export function createNativeEventAdapter() {
           snapshot: data.snapshot,
         })
       case "session.next.step.ended":
-        forget(data)
         return translated("session.step.ended", {
           ...step,
           finish: data.finish,
@@ -105,38 +88,37 @@ export function createNativeEventAdapter() {
           files: data.files,
         })
       case "session.next.step.failed":
-        forget(data)
         return translated("session.step.failed", { ...step, error: data.error })
       case "session.next.text.started":
-        return translated("session.text.started", { ...step, ordinal: ordinal(data, "text", data.textID) })
+        return translated("session.text.started", { ...step, partID: data.textID })
       case "session.next.text.delta":
         return translated("session.text.delta", {
           ...step,
-          ordinal: ordinal(data, "text", data.textID),
+          partID: data.textID,
           delta: data.delta,
         })
       case "session.next.text.ended":
         return translated("session.text.ended", {
           ...step,
-          ordinal: ordinal(data, "text", data.textID),
+          partID: data.textID,
           text: data.text,
         })
       case "session.next.reasoning.started":
         return translated("session.reasoning.started", {
           ...step,
-          ordinal: ordinal(data, "reasoning", data.reasoningID),
+          partID: data.reasoningID,
           state: data.providerMetadata,
         })
       case "session.next.reasoning.delta":
         return translated("session.reasoning.delta", {
           ...step,
-          ordinal: ordinal(data, "reasoning", data.reasoningID),
+          partID: data.reasoningID,
           delta: data.delta,
         })
       case "session.next.reasoning.ended":
         return translated("session.reasoning.ended", {
           ...step,
-          ordinal: ordinal(data, "reasoning", data.reasoningID),
+          partID: data.reasoningID,
           text: data.text,
           state: data.providerMetadata,
         })

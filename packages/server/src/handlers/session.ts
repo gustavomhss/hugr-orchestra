@@ -1,4 +1,4 @@
-import { SessionTodo, SessionV2 } from "@orchestra/core/session"
+import { SessionRecoveryControl, SessionTodo, SessionV2 } from "@orchestra/core/session"
 import { SessionProcess } from "@orchestra/core/session-process"
 import { MoveSession } from "@orchestra/core/control-plane/move-session"
 import { TaskBackground } from "@orchestra/core/tool/task-background"
@@ -49,6 +49,7 @@ export const SessionHandler = HttpApiBuilder.group(Api, "server.session", (handl
   Effect.gen(function* () {
     const session = yield* SessionV2.Service
     const subagentModels = yield* SessionSubagentModels.Service
+    const recovery = yield* SessionRecoveryControl.Service
     const appProcess = yield* AppProcess.Service
     const sessionProcess = yield* SessionProcess.Service
     const fs = yield* FSUtil.Service
@@ -92,6 +93,18 @@ export const SessionHandler = HttpApiBuilder.group(Api, "server.session", (handl
     )
 
     return handlers
+      .handle("session.recovery", Effect.fn(function* (ctx) {
+        return { data: yield* recovery.get(ctx.params.sessionID).pipe(Effect.catchTag("SessionRecovery.NotFoundError", (error) =>
+          new SessionNotFoundError({ sessionID: error.sessionID, message: `Session not found: ${error.sessionID}` }))) }
+      }))
+      .handle("session.reconcileRecovery", Effect.fn(function* (ctx) {
+        return { data: yield* recovery.reconcile(ctx.params.sessionID, ctx.payload).pipe(Effect.catchTags({
+          "SessionRecovery.NotFoundError": (error) => new SessionNotFoundError({ sessionID: error.sessionID, message: `Session not found: ${error.sessionID}` }),
+          "SessionRecovery.ConflictError": (error) => error.reason === "invalid-review" || error.reason === "incomplete-receipts"
+            ? Effect.fail(new InvalidRequestError({ field: "review", message: `Recovery review rejected: ${error.reason}` }))
+            : Effect.fail(new ConflictError({ resource: error.sessionID, message: `Recovery review rejected: ${error.reason}` })),
+        })) }
+      }))
       .handle("session.getSubagentModels", Effect.fn(function* (ctx) {
         return { data: yield* policyResult(subagentModels.get(ctx.params.sessionID)) }
       }))

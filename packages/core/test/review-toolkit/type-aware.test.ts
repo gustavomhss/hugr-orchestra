@@ -5,9 +5,11 @@ import { Effect } from "effect"
 import { BackendToolkit } from "../../src/backend-toolkit"
 import { LayerNode } from "../../src/effect/layer-node"
 import { AppProcess } from "../../src/process"
+import { ResearchProcess } from "../../src/research-toolkit/process"
 import { ReviewCatalog } from "../../src/review/catalog"
 import { ReviewAnalyze } from "../../src/review-toolkit/analyze"
 import { ReviewTypeAware } from "../../src/review-toolkit/type-aware"
+import { ToolSafetySandbox } from "../../src/tool-safety-sandbox"
 import { expectSpawn } from "../fixture/omni-expect"
 import { git } from "../fixture/git"
 import { tmpdir } from "../fixture/tmpdir"
@@ -54,6 +56,34 @@ live("this repository cites typecheck.yml and does not run typed lint", () =>
       id: "oxlint-type-aware", pack: "oxlint-type-aware", version: "1.91.0", lane: "build",
       status: "not-run", reason: ReviewAnalyze.TYPECHECK_CI, workspaceExecuted: false,
     })
+  }),
+)
+
+live("confined analyzer bindings preserve the host pin without inheriting ambient overrides", () =>
+  Effect.gen(function* () {
+    expectSpawn(import.meta.path)
+    const made = yield* repo(FLOATING)
+    const node = yield* ToolSafetySandbox.available("node")
+    if (!node) return yield* Effect.die("Node runtime is required for the confined environment witness")
+    const env = { ...ResearchProcess.environment(), OXLINT_TSGOLINT_PATH: "ambient-tool-sentinel", UNBOUND_SECRET: "ambient-secret-sentinel" }
+    const script = "process.stdout.write(JSON.stringify({pin:process.env.OXLINT_TSGOLINT_PATH,secret:process.env.UNBOUND_SECRET}))"
+    const run = (commandEnvironment?: Readonly<Record<string, string>>) => Effect.scoped(Effect.gen(function* () {
+      const launch = yield* ToolSafetySandbox.confine({
+        command: node, args: ["-e", script], cwd: made.root, env, commandEnvironment, acquire: false,
+      })
+      return yield* ResearchProcess.run({
+        command: launch.command, args: launch.args, cwd: made.root,
+        env: Object.fromEntries(Object.entries(launch.env).filter((entry): entry is [string, string] => entry[1] !== undefined)),
+        timeoutMs: 5_000, maxBytes: 4_096,
+      })
+    }))
+    const unbound = yield* run()
+    expect(unbound.exitCode).toBe(0)
+    expect(JSON.parse(unbound.stdout.data.toString())).toEqual({})
+    const bound = yield* run({ OXLINT_TSGOLINT_PATH: "/host-owned/tsgolint" })
+    expect(bound.exitCode).toBe(0)
+    expect(JSON.parse(bound.stdout.data.toString())).toEqual({ pin: "/host-owned/tsgolint" })
+    expect(env.OXLINT_TSGOLINT_PATH).toBe("ambient-tool-sentinel")
   }),
 )
 

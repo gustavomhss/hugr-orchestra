@@ -59,7 +59,11 @@ jobs:
 
       # As the release lanes and Nix install: the core package's install script does not run.
       - name: Install without lifecycle scripts
-        run: bun install --frozen-lockfile --ignore-scripts
+        shell: bash
+        run: |
+          bun --no-install ./packages/script/src/ci-install-lock.ts
+          bun install --frozen-lockfile --ignore-scripts
+          git diff --exit-code -- ':(glob)**/package.json' package.json ':(glob)**/bun.lock' bun.lock ':(glob)**/bun.lockb' bun.lockb
 
       - name: Export the bundle
         run: bun packages/script/src/tree-sitter-prebuilds-cli.ts "${TARGET%-*}" "${TARGET#*-}" --out "$RUNNER_TEMP/tree-sitter"

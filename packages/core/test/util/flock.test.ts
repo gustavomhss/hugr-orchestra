@@ -5,6 +5,7 @@ import path from "path"
 import os from "os"
 import { Flock } from "@orchestra/core/util/flock"
 import { Hash } from "@orchestra/core/util/hash"
+import { Effect } from "effect"
 
 type Msg = {
   key: string
@@ -17,6 +18,7 @@ type Msg = {
   ready?: string
   active?: string
   done?: string
+  exclusive?: boolean
 }
 
 const root = path.join(import.meta.dir, "../..")
@@ -88,13 +90,13 @@ function spawnWorker(msg: Msg) {
   })
 }
 
-async function stopWorker(proc: ReturnType<typeof spawnWorker>) {
+async function stopWorker(proc: ReturnType<typeof spawnWorker>, signal: NodeJS.Signals = "SIGTERM") {
   if (proc.exitCode !== null || proc.signalCode !== null) return
 
   const closed = new Promise<void>((resolve) => proc.once("close", () => resolve()))
 
   if (process.platform !== "win32" || !proc.pid) {
-    proc.kill()
+    proc.kill(signal)
     await closed
     return
   }
@@ -112,6 +114,107 @@ async function stopWorker(proc: ReturnType<typeof spawnWorker>) {
 async function readJson<T>(p: string): Promise<T> {
   return JSON.parse(await fs.readFile(p, "utf8"))
 }
+
+function exclusive<A>(key: string, input: Flock.ExclusiveOptions, body: () => Promise<A>, signal?: AbortSignal) {
+  return Effect.runPromise(Effect.gen(function* () {
+    yield* Flock.exclusive(key, input)
+    return yield* Effect.promise(body)
+  }).pipe(Effect.scoped), { signal })
+}
+
+describe("util.flock.exclusive", () => {
+  test("serializes independent processes and retains its inode after release", async () => {
+    await using tmp = await tmpdir()
+    const dir = path.join(tmp.path, "locks")
+    const key = "exclusive:contention"
+    const active = path.join(tmp.path, "active")
+    const done = path.join(tmp.path, "done")
+    const output = await Promise.all(Array.from({ length: 4 }, () => run({
+      key, dir, active, done, exclusive: true, holdMs: 30, timeoutMs: 10_000,
+    })))
+    expect(output.map((result) => result.stderr.toString())).toEqual(["", "", "", ""])
+    expect(output.map((result) => result.code)).toEqual([0, 0, 0, 0])
+    expect((await fs.readFile(done, "utf8")).trim().split("\n")).toHaveLength(4)
+    const file = path.join(dir, `${Hash.fast(key)}.exclusive.sqlite`)
+    const before = await fs.stat(file)
+    await exclusive(key, { dir }, async () => expect((await fs.stat(file)).ino).toBe(before.ino))
+    expect((await fs.stat(file)).ino).toBe(before.ino)
+  }, 15_000)
+
+  test.skipIf(process.platform !== "linux")("a paused live owner never expires; a crash releases the same inode", async () => {
+    await using tmp = await tmpdir()
+    const dir = path.join(tmp.path, "locks")
+    const key = "exclusive:paused"
+    const ready = path.join(tmp.path, "ready")
+    const proc = spawnWorker({ key, dir, ready, exclusive: true, holdMs: 30_000 })
+    try {
+      await wait(ready, 8_000)
+      if (!proc.pid) throw new Error("Missing worker pid")
+      process.kill(proc.pid, "SIGSTOP")
+      const file = path.join(dir, `${Hash.fast(key)}.exclusive.sqlite`)
+      const before = await fs.stat(file)
+      // Make every on-disk freshness signal much older than the legacy heartbeat lease. A live
+      // process cannot run a heartbeat while stopped, but its OS lock must remain authoritative.
+      const old = new Date(Date.now() - 3_600_000)
+      await fs.utimes(file, old, old)
+      await fs.utimes(dir, old, old)
+      const waits: Flock.WaitEvent[] = []
+      await expect(exclusive(key, { dir, timeoutMs: 150, baseDelayMs: 10, maxDelayMs: 20,
+        onWait: (event) => { waits.push(event) } }, async () => {
+        throw new Error("A live paused owner lost exclusion")
+      })).rejects.toThrow("exclusive-lock-unavailable")
+      expect(waits.length).toBeGreaterThan(0)
+      expect(() => process.kill(proc.pid!, 0)).not.toThrow()
+      expect((await fs.stat(file)).ino).toBe(before.ino)
+      await stopWorker(proc, "SIGKILL")
+      expect(await exclusive(key, { dir, timeoutMs: 1_000 }, async () => "recovered")).toBe("recovered")
+      expect((await fs.stat(file)).ino).toBe(before.ino)
+    } finally {
+      await stopWorker(proc, "SIGKILL")
+    }
+  }, 15_000)
+
+  test("cancels a contended wait without releasing the owner's lock", async () => {
+    await using tmp = await tmpdir()
+    const dir = path.join(tmp.path, "locks")
+    const key = "exclusive:cancel"
+    const ready = Promise.withResolvers<void>()
+    const release = Promise.withResolvers<void>()
+    const owner = exclusive(key, { dir }, async () => { ready.resolve(); await release.promise })
+    await ready.promise
+    const waited = Promise.withResolvers<void>()
+    const abort = new AbortController()
+    const waiting = exclusive(key, { dir, onWait: () => waited.resolve() }, async () => "unexpected", abort.signal)
+    try {
+      await waited.promise
+      abort.abort()
+      await expect(waiting).rejects.toThrow()
+      await expect(exclusive(key, { dir, timeoutMs: 100 }, async () => "unexpected"))
+        .rejects.toThrow("exclusive-lock-unavailable")
+    } finally {
+      abort.abort()
+      release.resolve()
+      await owner
+    }
+    expect(await exclusive(key, { dir }, async () => "next owner")).toBe("next owner")
+  })
+
+  test("bounds an asynchronous wait observer and fails closed on a corrupt lock without retry", async () => {
+    await using tmp = await tmpdir()
+    const dir = path.join(tmp.path, "locks")
+    const key = "exclusive:deadline"
+    await exclusive(key, { dir }, async () => {
+      await expect(exclusive(key, { dir, timeoutMs: 100, onWait: () => new Promise<void>(() => {}) },
+        async () => "unexpected")).rejects.toThrow("exclusive-lock-unavailable")
+    })
+    const file = path.join(dir, `${Hash.fast("exclusive:corrupt")}.exclusive.sqlite`)
+    await fs.writeFile(file, "not a SQLite database")
+    const waits: Flock.WaitEvent[] = []
+    await expect(exclusive("exclusive:corrupt", { dir, onWait: (event) => { waits.push(event) } },
+      async () => "unexpected")).rejects.toThrow("exclusive-lock-unavailable")
+    expect(waits).toEqual([])
+  })
+})
 
 describe("util.flock", () => {
   test("enforces mutual exclusion under process contention", async () => {

@@ -7,6 +7,7 @@ import { and, asc, desc, eq, inArray, isNotNull, isNull, ne, notInArray } from "
 import { Clock, Effect } from "effect"
 import { Board } from "@orchestra/schema/board"
 import { BoardCi } from "./ci"
+import { plan } from "./ci-scope"
 import { BoardLedger } from "./ledger"
 import {
   BoardAttemptTable,
@@ -128,6 +129,8 @@ export function make(deps: Deps) {
     const directory = found.success.directory
     const contract = yield* deps.contract(directory, project).pipe(Effect.mapError((error) => new RefusedError({ message: error.message })))
     const pr = yield* head(directory, project.github_repo, issue.pr_number)
+    const scope = yield* plan(deps, directory, pr.tree, pr.sha, contract)
+    yield* BoardCi.make(deps).workflows({ project, issue, terms: contract, dispatch: false, notes: [] })
     const checks = yield* deps.quiet((tx) =>
       tx
         .select()
@@ -135,7 +138,7 @@ export function make(deps: Deps) {
         .where(and(eq(BoardCheckTable.issue_id, issue.id), eq(BoardCheckTable.tree_sha, pr.tree)))
         .all(),
     )
-    const state = BoardCi.state(checks, contract)
+    const state = BoardCi.state(checks, contract, scope, pr.sha)
     if (state === "scoped-red") return yield* new RefusedError({ message: `${ref} is scoped-red on its PR head; fix it before queueing.` })
     const required = contract.scoped.tests !== null || contract.scoped.workflows.length > 0
     if (required && state !== "scoped-green")
@@ -150,6 +153,10 @@ export function make(deps: Deps) {
           return yield* new RefusedError({ message: `${ref} changed while it was being checked; try again.` })
         const review = BoardReviewReceipts.refusal(yield* BoardReviewReceipts.forIssue(tx, issue.id))
         if (review) return yield* new RefusedError({ message: `${ref} ${review}` })
+        const latest = yield* tx.select().from(BoardCheckTable)
+          .where(and(eq(BoardCheckTable.issue_id, issue.id), eq(BoardCheckTable.tree_sha, pr.tree))).all()
+        if (required && BoardCi.state(latest, contract, scope, pr.sha) !== "scoped-green")
+          return yield* new RefusedError({ message: `${ref}'s scoped evidence changed while it was being checked; run ci_run again.` })
         yield* tx
           .insert(BoardQueueTable)
           .values({ issue_id: issue.id, project_id: project.id, head_sha: pr.sha, urgent: input.urgent ?? false, flush: input.flush ?? false, queued_at: now })
