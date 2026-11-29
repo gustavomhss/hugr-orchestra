@@ -1,6 +1,5 @@
 import assert from "node:assert/strict"
-import { createServer } from "node:http"
-import { spawn } from "node:child_process"
+import { createServer, request } from "node:http"
 import { chmod, chown, copyFile, lstat, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { dirname, join } from "node:path"
@@ -163,6 +162,7 @@ async function child() {
   const { registerActivityArmIpc } = await import("../src/main/activity-arm-ipc")
   const { startOwnedServe } = await import("../src/main/owned-serve")
   const { loadActivityCustody } = await import("../src/main/activity-custody")
+  const { DesktopOmni } = await import("../src/main/omni-process")
   const custody = await loadActivityCustody()
   assert.ok(custody, "root-owned inherited credential must load in ordinary Desktop Main")
   assert.ok(process.versions.electron, "this proof must run in the real Electron main process")
@@ -194,26 +194,58 @@ async function child() {
   await Promise.all([mkdir(fixtureEnv.HOME), mkdir(fixtureEnv.ORCHESTRA_CONFIG_DIR), mkdir(join(root, "electron-user-data"))])
   childStage = "reject-self-minted-bootstrap"
   const { ActivityStopBootstrap } = await import("@orchestra/core/activity-stop-bootstrap")
+  const { ActivityStopLocalTrust } = await import("@orchestra/core/activity-stop-local-trust")
+  const attackerSession = crypto.randomUUID()
+  const humanID = "desktop-fixture-user"
   const forgedSecret = crypto.getRandomValues(new Uint8Array(32))
-  const forgedFrame = ActivityPrivateChannel.frame(forgedSecret, crypto.randomUUID(), "desktop-fixture-user")
+  const forgedFrame = ActivityPrivateChannel.frame(forgedSecret, attackerSession, humanID)
   forgedSecret.fill(0)
-  const forged = ActivityStopBootstrap.encode({ frame: forgedFrame, socketPath: custody.socketPath, token: "a".repeat(64) })
-  const attacker = spawn(bun, [fixtureCLI, "serve", "--hostname", "127.0.0.1", "--port", "39019"], {
-    stdio: ["pipe", "pipe", "pipe"], env: { ...process.env, ...fixtureEnv }, cwd: "/tmp",
+  const attack = async (token: string) => {
+    const forged = ActivityStopBootstrap.encode({ frame: forgedFrame, socketPath: custody.socketPath, token })
+    const attacker = DesktopOmni.spawn(bun, [fixtureCLI, "serve", "--hostname", "127.0.0.1", "--port", "39019"], {
+      stdin: "pipe", env: { ...process.env, ...fixtureEnv }, cwd: "/tmp",
+    })
+    let output = ""
+    attacker.stdout.on("data", (chunk: Buffer) => { output += chunk.toString() })
+    attacker.stderr.on("data", (chunk: Buffer) => { output += chunk.toString() })
+    const timer = setTimeout(() => attacker.kill("SIGKILL"), 20_000)
+    const status = new Promise<number | null>((resolve, reject) => {
+      attacker.once("error", reject)
+      attacker.once("close", resolve)
+    })
+    attacker.stdin.end(forged)
+    assert.notEqual(await status, 0, "same-UID attacker bootstrap must be rejected")
+    clearTimeout(timer)
+    assert.match(output, /Activity Stop bootstrap was refused/)
+    forged.fill(0)
+  }
+  await attack("a".repeat(64))
+  const startTicks = await ActivityStopLocalTrust.processBirth(process.pid)
+  assert.ok(startTicks)
+  const body = JSON.stringify({ sidecarSessionID: attackerSession, pid: process.pid, startTicks,
+    previewDigest: ActivityStopBootstrap.bootstrapDigest({ sidecarSessionID: attackerSession, humanID }), expiresAt: Date.now() + 60_000 })
+  const endpoint = ActivityPrivateChannel.stopCredentialIssuePath
+  const nonce = ActivityPrivateChannel.applyNonce()
+  const mac = await custody.signer.signArm("arm-request", endpoint, nonce, body)
+  const issued = await new Promise<{ status: number | undefined; body: string; mac: string | undefined }>((resolve, reject) => {
+    const outgoing = request({ socketPath: custody.socketPath, path: endpoint, method: "POST", headers: {
+      "content-type": "application/json", "content-length": Buffer.byteLength(body),
+      [ActivityPrivateChannel.nonceHeader]: nonce, [ActivityPrivateChannel.macHeader]: mac,
+    } }, (response) => {
+      let value = ""
+      response.on("data", (chunk: Buffer) => { value += chunk.toString() })
+      response.on("end", () => resolve({ status: response.statusCode, body: value,
+        mac: response.headers[ActivityPrivateChannel.macHeader] as string | undefined }))
+      response.on("error", reject)
+    })
+    outgoing.on("error", reject)
+    outgoing.end(body)
   })
-  let attackerOutput = ""
-  attacker.stdout.on("data", (chunk: Buffer) => { attackerOutput += chunk.toString() })
-  attacker.stderr.on("data", (chunk: Buffer) => { attackerOutput += chunk.toString() })
-  const attackerTimer = setTimeout(() => attacker.kill("SIGKILL"), 20_000)
-  const attackerStatus = new Promise<number | null>((resolve, reject) => {
-    attacker.once("error", reject)
-    attacker.once("close", resolve)
-  })
-  attacker.stdin.end(forged)
-  assert.notEqual(await attackerStatus, 0, "same-UID self-minted V2 bootstrap must be rejected")
-  clearTimeout(attackerTimer)
-  assert.match(attackerOutput, /Activity Stop bootstrap was refused/)
-  forged.fill(0)
+  assert.equal(issued.status, 200)
+  assert.ok(await custody.signer.verifyArm("arm-response", endpoint, nonce, issued.mac ?? null, issued.body))
+  const token: unknown = JSON.parse(issued.body).token
+  assert.ok(ActivityStopBootstrap.validToken(token))
+  await attack(token)
   forgedFrame.fill(0)
   childStage = "start-owned-server"
   app.setPath("userData", join(root, "electron-user-data"))
@@ -329,7 +361,7 @@ async function child() {
     const result = {
       status: "pass", selected: { member: selected, identity: selectedIdentity },
       kept: { member: kept, identity: keptIdentity },
-      queryDialogCancelNoReservation: true, querySubmitted: true, sameUidForgedBootstrapRejected: true,
+      queryDialogCancelNoReservation: true, querySubmitted: true, sameUidForgedBootstrapRejected: true, validTokenWrongPeerRejected: true,
       selectedExitedAfterConfirmation: true, keptResponsiveAfterStop: true,
       reservation: rows[0], desktopUID: process.getuid?.(), sidecarUID: report.uid,
     }
