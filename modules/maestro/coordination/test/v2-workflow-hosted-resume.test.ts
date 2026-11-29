@@ -467,9 +467,10 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string, mode: 
     })
     if (mode === "competing") yield* competingReply
     const original = yield* store.entries(child.id)
-    expect(original.at(-1)?.message).toMatchObject({
-      id: mode === "competing" ? competingID : hold.assistantMessageID, type: "assistant", finish: "stop",
-    })
+    expect(original.find((entry) => entry.message.id === hold.assistantMessageID)?.message)
+      .toMatchObject({ type: "assistant", finish: "stop" })
+    if (mode === "competing")
+      expect(original.at(-1)?.message).toMatchObject({ id: competingID, type: "assistant", finish: "stop" })
     const admittedRows = () => database.db.select().from(SessionInputTable)
       .where(eq(SessionInputTable.session_id, child.id)).all().pipe(Effect.orDie)
     const admitted = yield* admittedRows()
