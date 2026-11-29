@@ -5,6 +5,7 @@ import fs from "node:fs/promises"
 import path from "node:path"
 import { Effect } from "effect"
 import { SqlClient } from "effect/unstable/sql"
+import { SqlError, UnknownError } from "effect/unstable/sql/SqlError"
 import { Research } from "@orchestra/schema/research"
 import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
 import { LayerNode } from "@orchestra/core/effect/layer-node"
@@ -71,6 +72,51 @@ const refusal = <A, R>(effect: Effect.Effect<A, Research.Error, R>) => effect.pi
   onFailure: (error) => error.code,
   onSuccess: () => "unexpected-success" as const,
 }))
+
+it.live("readOnly revalidates the prepared snapshot after a SQLite vnode invalidation", () => {
+  expectSpawn(import.meta.path)
+  return Effect.gen(function* () {
+    const made = yield* fixture
+    yield* CodeIndexStore.write(made.plan.dir, made.meta, content())
+    for (const scenario of [
+      { name: "SQLiteError", code: "SQLITE_IOERR_VNODE", errno: 6922, failures: 1, attempts: 2 },
+      { name: "SQLiteError", code: "SQLITE_IOERR_VNODE", errno: 6922, failures: 3, attempts: 3 },
+      { name: "SQLiteError", code: "SQLITE_IOERR_READ", errno: 266, failures: 1, attempts: 1 },
+      { name: "Error", code: "SQLITE_IOERR_VNODE", errno: 6922, failures: 1, attempts: 1 },
+    ]) {
+      // Bun owns the native exception and its read-only fields. Inject its cause shape into the real reader.
+      const native = Object.assign(new Error("SQLITE_IOERR_VNODE 6922"), {
+        name: scenario.name, code: scenario.code, errno: scenario.errno,
+      })
+      let plans = 0
+      let validations = 0
+      const git: CodeIndexShard.Git = {
+        run: (args, stdin) => Effect.gen(function* () {
+          const bytes = yield* made.captured.run(args, stdin)
+          if (args[0] === "rev-parse" && args.includes("--git-common-dir")) plans += 1
+          // This is inside the real shard transaction, after metadata validation.
+          if (args[0] === "cat-file" && stdin?.split("\n").includes(made.blob)) {
+            validations += 1
+            if (validations <= scenario.failures) return yield* Effect.die(new SqlError({
+              reason: new UnknownError({ cause: native, message: "Failed to execute statement" }),
+            }))
+          }
+          return bytes
+        }),
+      }
+      const query = CodeIndexQuery.run({ ...made.query, git }, { op: "symbols", name: "capturedSymbol" })
+      if (scenario.attempts > scenario.failures) {
+        const result = yield* query
+        expect(result.hits.map((hit) => hit.via?.name)).toEqual(["capturedSymbol"])
+        expect(result.basis.basis.commit).toBe(made.commit)
+      } else {
+        expect(yield* refusal(query)).toBe("index_unavailable")
+      }
+      expect([plans, validations]).toEqual([scenario.attempts, scenario.attempts])
+    }
+    expect(made.calls).toEqual({ extract: 0, overlay: 0 })
+  })
+})
 
 it.live("readOnly accepts the planned identity and captured document bytes without an executable producer", () => {
   expectSpawn(import.meta.path)

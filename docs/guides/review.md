@@ -186,7 +186,7 @@ recovery. Do not change inputs merely to bypass that hold.
 
 ## Independent engagement reports
 
-Ask Maestro for an audit, diligence or artifact report over committed files. For example:
+Ask Maestro for an audit, diligence, artifact or compliance report over committed files. For example:
 
 ```json
 {
@@ -228,11 +228,21 @@ persists `cancelled`; cancelling a concurrent waiter leaves the owner running. A
 outcome. If the process ended before publishing one, the first retry fails closed as `engagement-interrupted`
 (or records expiry if the original deadline passed); it does not resume a provider with a fresh budget.
 
-The engagement route exposes captured CODE and scoped analyzer pages. Native file reads, Atlas context,
-history and general verifier probes remain outside engagement scope. Reports record their coverage gaps.
+The engagement route exposes captured CODE and scoped analyzer pages. Audit and diligence leads can also
+request Git history for an exact file in the captured source. They can show, log, blame or search changes
+along the captured commit's ancestry. Reports record unavailable history and any output or traversal limits.
 Diligence reports can qualify a host-run TypeScript probe for an eligible contract finding.
-Compliance requests refuse before source capture. Artifact behavioral evaluation remains unexamined
-without owner permission. Those limits remain open even when an individual report completes successfully.
+For compliance, use `"profile": "compliance"` and name the framework and controls in the brief. Lucy
+uses Deep and returns captured evidence, findings with confidence, and a `report.humanDecisions` list.
+Each entry is pending and records the question, why it needs human judgment, and an optional finding ID.
+Use the list to resolve ownership, interpretation or missing evidence outside the review. The report
+carries no certification or developer scores. Its coverage lists OPA, Kyverno, ORT and axe-core as
+unexamined. The compliance lead can load the cyber, AI Act, accessibility, licensing and evidence
+skills relevant to the brief alongside the existing privacy and controls guidance. Missing source text,
+applicability and reporting questions go in the pending list. Compliance runs no audit variants.
+A fix review rechecks selected findings and preserves the predecessor report, including its pending decisions.
+
+Artifact behavioral evaluation remains unexamined without owner permission.
 
 ### Retesting findings after a fix
 
@@ -459,9 +469,9 @@ latest retained analysis rather than the earlier run.
 
 Governed and PR review raw CODE, probe and history output stays in the review's OS-managed temporary analysis cache
 after its Sessions and scratch copies close. Newly completed independent engagements additionally retain their
-required CODE and analysis evidence in the durable receipt described above. For eligible diligence findings on
-Linux x64, the scoped TypeScript probe also retains its diagnostic and compiler outcome. History and general
-verifier probes remain outside independent engagement scope.
+required CODE and analysis evidence in the durable receipt described above. Audit and diligence reports
+retain completed history evidence in that receipt. For eligible diligence findings on Linux x64, the scoped
+TypeScript probe also retains its diagnostic and compiler outcome.
 
 A card states its limits; it never claims "no problems" for anything it did not look at.
 

@@ -40,8 +40,8 @@ pub(super) const DRAIN: Duration = Duration::from_secs(1);
 /// Who reads the output.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum Claim {
-    /// Nobody yet.
-    Free,
+    /// Nobody yet. A pending native collection reserves its bounded capacity before the readers start.
+    Free(Option<usize>),
     /// `output()` or `lines()`.
     Attached,
     /// `collect(max)`: `max + 1` bytes per stream fit, so a drop can only happen above the limit.
@@ -53,7 +53,7 @@ pub(super) enum Claim {
 impl Claim {
     fn budget(self) -> usize {
         match self {
-            Claim::Free => UNATTACHED,
+            Claim::Free(cap) => cap.map_or(UNATTACHED, |max| max.saturating_add(1)),
             Claim::Attached => ATTACHED,
             Claim::Collecting(max) => max.saturating_add(1),
             Claim::Detached => 0,
@@ -178,7 +178,7 @@ pub(super) struct Shared {
 
 impl Shared {
     /// `streams[i]` labels slot `i`; `open[i]` is false for a source that does not exist (merged stderr).
-    pub(super) fn new(text: bool, streams: [Stream; 2], open: [bool; 2]) -> Shared {
+    pub(super) fn new(text: bool, streams: [Stream; 2], open: [bool; 2], collection_limit: Option<usize>) -> Shared {
         let slot = |i: usize| Slot {
             open: open[i],
             queued: 0,
@@ -189,7 +189,7 @@ impl Shared {
             state: Mutex::new(State {
                 queue: VecDeque::new(),
                 slots: [slot(0), slot(1)],
-                claim: Claim::Free,
+                claim: Claim::Free(collection_limit),
                 ended: false,
                 cut: false,
                 closed: false,
@@ -209,7 +209,7 @@ impl Shared {
     /// Takes the single consumer.
     pub(super) fn claim(&self, claim: Claim) -> Result<(), Error> {
         let mut st = self.lock();
-        if st.claim != Claim::Free {
+        if !matches!(st.claim, Claim::Free(_)) {
             return Err(Error::output_claimed());
         }
         st.claim = claim;
@@ -270,7 +270,7 @@ impl Shared {
         {
             let mut guard = self.lock();
             let st = &mut *guard;
-            if !st.cut && matches!(st.claim, Claim::Free | Claim::Attached) {
+            if !st.cut && matches!(st.claim, Claim::Free(_) | Claim::Attached) {
                 for (slot, s) in st.slots.iter_mut().enumerate().filter(|(_, s)| s.open) {
                     let lost = std::mem::take(&mut s.lost);
                     st.queue.push_back(Item {

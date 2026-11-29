@@ -183,6 +183,23 @@ export async function quarantineBatch(): Promise<DisposeBatch | undefined> {
   }
 }
 
+/** Copies a host-authorized Git store into a private scratch directory. The caller joins finished before cleanup. */
+export async function reviewHistoryProjection(
+  repository: string, destination: string, sha256: boolean, milliseconds: number, signal?: AbortSignal,
+) {
+  const binding = await load() as Binding & {
+    reviewHistoryProject?: (repository: string, destination: string, sha256: boolean, milliseconds: number,
+      signal: AbortSignal) => Promise<string | null | undefined>
+  }
+  if (typeof binding.reviewHistoryProject !== "function") throw new Error("History projection primitive unavailable")
+  const controller = new AbortController()
+  return {
+    finished: binding.reviewHistoryProject(repository, destination, sha256, milliseconds,
+      signal ? AbortSignal.any([signal, controller.signal]) : controller.signal),
+    cancel: () => controller.abort(),
+  }
+}
+
 async function open(): Promise<Binding> {
   const found = locate()
   const binding: Configurable = await import("hugr-omni").catch((cause: unknown) => {

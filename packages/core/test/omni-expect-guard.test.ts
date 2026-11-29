@@ -37,7 +37,7 @@ const root = path.resolve(import.meta.dir, "../../..")
 const cliArtifactFFI =
   "reaches ArtifactNativeWindows only through script/artifact-native.ts artifactWindowsFFI(): one cached omni compile per process, on win32-arm64 only, declared by fixture/artifact-native-windows-controls.ts"
 
-// Files that drive the surface but declare no spawn, each with its reason. Shrink-only: a stale entry fails.
+// Files that reach the surface but declare no spawn, each with its reason. A stale entry fails.
 const ledger: Record<string, string> = {
   "apps/cli/test/artifact-abi.test.ts": cliArtifactFFI,
   "apps/cli/test/artifact-case-alias.test.ts": cliArtifactFFI,
@@ -52,8 +52,16 @@ const ledger: Record<string, string> = {
   "apps/cli/test/export-artifacts.test.ts": cliArtifactFFI,
   "native/omni/campaign/test/omni-campaign-inventory.test.ts":
     "tests the omni campaign's process inventory; it reaches the surface only through native/omni/campaign helpers, and its own processes start through node:child_process",
+  "packages/core/test/activity-isolation-policy.test.ts":
+    "classifies command descriptions through OmniSpawner.activityIsolationRequested without executing them",
+  "packages/core/test/activity-quarantine-empty.test.ts":
+    "uses Omni.quarantine for in-process filesystem inspection and disposal",
   "packages/core/test/omni-loader.test.ts":
     "unit tests of the loader, the counters (which it takes back) and the verdict; its process-tree case spawns through node:child_process on purpose",
+  "packages/core/test/review-toolkit/scoped-history-acquisition.test.ts":
+    "uses Omni.reviewHistoryProjection for in-process native Git object-store copying and validation",
+  "packages/server/test/activity-empty-private.test.ts":
+    "exercises the signed private handler with in-process native quarantine filesystem operations",
   "apps/desktop/src/main/omni-appcontainer.test.ts":
     "builds the AppContainer command for the supervisor and asserts its arguments; it spawns nothing",
 }

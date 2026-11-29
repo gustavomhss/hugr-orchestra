@@ -375,8 +375,8 @@ function fromOmni(method: string, err: unknown, command: ChildProcess.Command) {
 }
 
 /**
- * AppProcess.run through omni's own collection (R2-1), for a command that needs neither streaming nor a cap: omni
- * collects in native code, so an event-loop stall cannot cost output. The caller checks collectable() first.
+ * AppProcess.run through omni's own collection (R2-1), without streaming or partial-output limits. Omni collects in
+ * native code, so an event-loop stall cannot cost output. The caller checks collectable() first.
  */
 export const collect = Effect.fnUntraced(function* (
   omni: Binding,
@@ -387,6 +387,7 @@ export const collect = Effect.fnUntraced(function* (
     timeout?: Duration.Input
     stdin?: string | Uint8Array
     maxRssBytes?: number
+    maxOutputBytes?: number
   },
 ) {
   const run = program(command)
@@ -403,7 +404,7 @@ export const collect = Effect.fnUntraced(function* (
         text: false,
         input: options.stdin,
         mergeStderr: options.combineOutput,
-        maxOutputBytes: Number.MAX_SAFE_INTEGER,
+        maxOutputBytes: options.maxOutputBytes ?? Number.MAX_SAFE_INTEGER,
         timeoutMs: millis(options.timeout),
         maxRssBytes: options.maxRssBytes,
         signal: signal ? AbortSignal.any([interrupt, signal]) : interrupt,
@@ -423,13 +424,15 @@ export const collect = Effect.fnUntraced(function* (
   return { exitCode: result.exitCode, stdout: Buffer.from(result.stdout), stderr: Buffer.from(result.stderr) }
 })
 
-/** Whether AppProcess.run can use collect(): a plain command with no cap, no inspect hook and no streamed stdin. */
+/** Native collection supports a shared hard cap, no inspect hook and no streamed stdin. */
 export function collectable(
   command: ChildProcess.Command,
-  options?: { inspect?: unknown; maxOutputBytes?: number; maxErrorBytes?: number; stdin?: unknown },
+  options?: { inspect?: unknown; maxOutputBytes?: number; maxErrorBytes?: number; requireCompleteOutput?: boolean; stdin?: unknown },
 ): command is ChildProcess.StandardCommand {
   if (command._tag !== "StandardCommand" || unsupported(command) !== undefined) return false
-  if (options?.inspect || options?.maxOutputBytes !== undefined || options?.maxErrorBytes !== undefined) return false
+  if (options?.inspect) return false
+  if ((options?.maxOutputBytes !== undefined || options?.maxErrorBytes !== undefined) &&
+    (!options.requireCompleteOutput || options.maxOutputBytes !== options.maxErrorBytes)) return false
   if (options?.stdin !== undefined && typeof options.stdin !== "string" && !(options.stdin instanceof Uint8Array))
     return false
   return (["stdin", "stdout", "stderr"] as const).every((key) => kind(command.options[key]) === "pipe")

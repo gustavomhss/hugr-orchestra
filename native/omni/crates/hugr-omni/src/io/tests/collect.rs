@@ -4,7 +4,9 @@ use std::io::{self, Write};
 use std::time::{Duration, Instant};
 
 use super::super::queue::{DRAIN, UNATTACHED};
-use super::{LIMIT, MIB, after_first_poll, bare, bounded, child, pattern, runtime, write_and_close};
+use super::{
+    LIMIT, MIB, Pumps, Source, after_first_poll, bare, bounded, child, pattern, pipe, runtime, write_and_close,
+};
 use crate::error::{Error, ErrorCode};
 use crate::types::{Data, Stream};
 
@@ -22,6 +24,21 @@ fn collect_keeps_everything_to_the_end() {
     let got = bounded(&rt, collect).unwrap();
     assert!(got.stdout == Data::Bytes(data), "stdout differs");
     assert_eq!((got.stderr, got.over_limit), (Data::Bytes(b"E".to_vec()), None));
+    assert_eq!(pumps.dropped().stdout, 0);
+}
+
+#[test]
+fn collect_keeps_output_written_before_the_claim() {
+    let rt = runtime();
+    let (stdout, writer) = pipe();
+    let cap = 4 * MIB;
+    let pumps = Pumps::start(rt.handle(), Source::Pipes { stdout, stderr: None }, false, Some(cap)).unwrap();
+    let data = pattern(3 * MIB);
+    write_and_close(writer, data.clone());
+    bounded(&rt, pumps.ended());
+    let got = bounded(&rt, pumps.collect(cap, LIMIT)).unwrap();
+    assert!(got.stdout == Data::Bytes(data), "stdout differs");
+    assert!(got.failed.is_none());
     assert_eq!(pumps.dropped().stdout, 0);
 }
 
