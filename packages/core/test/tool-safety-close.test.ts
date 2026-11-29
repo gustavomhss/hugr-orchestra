@@ -97,12 +97,19 @@ it.live("tool-child inheritance strips credential names/values without mutating 
     const processes = yield* AppProcess.Service
     expect(yield* ToolSafetySandbox.available("node")).not.toBeNull()
     const inherited = { PATH: process.env.PATH, FIXTURE_SECRET_TOKEN: "fixture-private", SAFE: "ordinary" }
-    const command = yield* ToolSafetySandbox.wrap(ChildProcess.make(process.execPath, ["-e",
+    const requested = ChildProcess.make(process.execPath, ["-e",
       "process.stdout.write(JSON.stringify({secret:process.env.FIXTURE_SECRET_TOKEN,safe:process.env.SAFE}))"],
-    { cwd: tmp.path, env: inherited, extendEnv: true }))
+    { cwd: tmp.path, env: inherited, extendEnv: true })
+    const command = yield* ToolSafetySandbox.wrap(requested)
     const result = yield* processes.run(command)
-    expect(JSON.parse(result.stdout.toString())).toEqual({ safe: "ordinary" })
+    expect(JSON.parse(result.stdout.toString())).toEqual({})
+    const granted = yield* ToolSafetySandbox.wrap(requested).pipe(
+      Effect.provideService(ToolSafety.RuntimeProfile, { environment: { inherit: ["SAFE"] } }),
+    )
+    const permitted = yield* processes.run(granted)
+    expect(JSON.parse(permitted.stdout.toString())).toEqual({ safe: "ordinary" })
     expect(inherited.FIXTURE_SECRET_TOKEN).toBe("fixture-private")
+    expect(inherited.SAFE).toBe("ordinary")
     const script = `
       const { Effect } = await import(${JSON.stringify(import.meta.resolve("effect"))});
       const { ChildProcess } = await import(${JSON.stringify(import.meta.resolve("effect/unstable/process"))});
@@ -110,10 +117,12 @@ it.live("tool-child inheritance strips credential names/values without mutating 
       const { LayerNode } = await import(${JSON.stringify(new URL("../src/effect/layer-node.ts", import.meta.url).href)});
       const { FSUtil } = await import(${JSON.stringify(new URL("../src/fs-util.ts", import.meta.url).href)});
       const { AppProcess } = await import(${JSON.stringify(new URL("../src/process.ts", import.meta.url).href)});
+      const { ToolSafety } = await import(${JSON.stringify(new URL("../src/tool-safety.ts", import.meta.url).href)});
       const { ToolSafetySandbox } = await import(${JSON.stringify(new URL("../src/tool-safety-sandbox.ts", import.meta.url).href)});
       const result = await Effect.gen(function* () {
         const processes = yield* AppProcess.Service;
-        const command = yield* ToolSafetySandbox.wrap(ChildProcess.make(process.execPath, ["-e", "process.stdout.write(JSON.stringify({secret:!!process.env.FIXTURE_SECRET_TOKEN,safe:process.env.SAFE}))"], {extendEnv:true}));
+        const command = yield* ToolSafetySandbox.wrap(ChildProcess.make(process.execPath, ["-e", "process.stdout.write(JSON.stringify({secret:!!process.env.FIXTURE_SECRET_TOKEN,safe:process.env.SAFE}))"], {extendEnv:true})).pipe(
+          Effect.provideService(ToolSafety.RuntimeProfile, { environment: { inherit: ["SAFE"] } }));
         return yield* processes.run(command);
       }).pipe(Effect.scoped, Effect.provide(AppNodeBuilder.build(LayerNode.group([FSUtil.node, AppProcess.node]))), Effect.runPromise);
       process.stdout.write(JSON.stringify({child:JSON.parse(result.stdout.toString()),providerParentPreserved:!!process.env.FIXTURE_SECRET_TOKEN}));

@@ -9,15 +9,18 @@ import { ProbeTypecheck } from "../src/research-toolkit/probe/typecheck"
 import { tmpdir } from "./fixture/tmpdir"
 
 describe("T-P1 sanitized environment", () => {
-  test("drops git, node and guard switches and secrets; pins git to no config, prompt or locks", () => {
-    const env = ResearchProcess.environment({
+  test("inherits only operational context; drops git, node and guard switches and secrets", () => {
+    const input = {
       PATH: "/usr/bin", GIT_DIR: "/elsewhere", GIT_ASKPASS: "x", NODE_OPTIONS: "--require evil", NODE_PATH: "/x",
       ORCHESTRA_LOCAL_TESTS: "1", CI: "true", GITHUB_TOKEN: "secret", SAFE: "kept",
-    })
+    }
+    const env = ResearchProcess.environment(input)
     expect(env).toEqual({
-      PATH: "/usr/bin", SAFE: "kept",
+      PATH: "/usr/bin",
       GIT_OPTIONAL_LOCKS: "0", GIT_TERMINAL_PROMPT: "0", GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_NOSYSTEM: "1",
     })
+    expect(input.SAFE).toBe("kept")
+    expect(input.GITHUB_TOKEN).toBe("secret")
   })
 })
 

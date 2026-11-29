@@ -95,11 +95,25 @@ const layer = Layer.effect(
     // local catalog remains allowed, while a public catalog cannot redirect a download into a private network.
     const get = (url: string, limit: number, tooLarge: () => Error, charge?: (bytes: number) => Error | undefined) =>
       Effect.scoped(Effect.gen(function* () {
-        const session = guarded.makeSession({ responseBudget: { maximumBytes: limit, tooLarge, charge } })
+        const admission = { refused: false }
+        const session = guarded.makeSession({ responseBudget: {
+          maximumBytes: limit,
+          tooLarge: () => {
+            admission.refused = true
+            return tooLarge()
+          },
+          charge: charge && ((bytes) => {
+            const error = charge(bytes)
+            if (error) admission.refused = true
+            return error
+          }),
+        } })
         yield* Effect.addFinalizer(() => session.close)
         const client = session.client.pipe(HttpClient.retryTransient({
           retryOn: "errors-and-responses", times: 2,
-          schedule: Schedule.exponential(200).pipe(Schedule.jittered),
+          // A body/admission refusal is permanent even when the transport wraps it
+          // as an HTTP error. Preserve transient retries without redownloading it.
+          schedule: Schedule.exponential(200).pipe(Schedule.jittered, Schedule.while(() => !admission.refused)),
         }))
         const response = yield* HttpRedirect.followGuarded(HttpClientRequest.get(url), {
           session: { ...session, client },

@@ -79,6 +79,7 @@ describe("remote skill acquisition through actual SkillV2.list", () => {
     f.files.set("deploy/SKILL.md", sizedMarkdown("deploy", SkillDiscovery.MAX_FILE_BYTES + 1))
     expect(await f.list()).toEqual([])
     expect(f.requests.map((item) => item.file)).toContain("deploy/SKILL.md")
+    expect(f.requests.filter((item) => item.file === "deploy/SKILL.md")).toHaveLength(1)
   })
 
   test.each(["headers", "no-eof", "trickle"] as const)("H14: the default complete-get deadline refuses %s and cancels the actual TCP peer", async (mode) => {
