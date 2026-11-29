@@ -6,6 +6,7 @@ import os from "os"
 import path from "path"
 import { pathToFileURL } from "url"
 import { parseArgs } from "util"
+import { SchemaLayout } from "./schema-layout"
 
 const root = path.resolve(import.meta.dirname, "../../..")
 const snapshot = path.join(root, "packages/core/schema.json")
@@ -89,7 +90,7 @@ async function check() {
       (await Bun.file(boardSchema).text()) !== (await formatTypescript(renderBoardSchema(await generatedSql(full))))
     ) {
       throw new Error(
-        "Board project database schema is missing or stale. Run `bun script/migration.ts` from packages/core.",
+        "Board database schema is missing or stale. Run `bun script/migration.ts` from packages/core.",
       )
     }
 
@@ -150,19 +151,15 @@ ${renderStatements(sql)}
 }
 
 function renderSchema(sql: string) {
-  const board = boardProjectStatement(sql)
   return `import { Effect } from "effect"
 import type { DatabaseMigration } from "./migration"
-import boardProject from "./schema-board.gen"
+import board from "./schema-board.gen"
 
 export default {
   up(tx) {
     return Effect.gen(function* () {
-${sql
-  .split("--> statement-breakpoint")
-  .map((statement) => statement.trim())
-  .filter(Boolean)
-  .map((statement) => (statement === board ? "      yield* boardProject.up(tx)" : renderRun(statement)))
+${SchemaLayout.plan(sql)
+  .map((part) => part.phase ? `      yield* board.${part.phase}(tx)` : part.statements.map(renderRun).join("\n"))
   .join("\n")}
     })
   },
@@ -170,26 +167,17 @@ ${sql
 `
 }
 
-function boardProjectStatement(sql: string) {
-  const statements = sql
-    .split("--> statement-breakpoint")
-    .map((statement) => statement.trim())
-    .filter((statement) => statement.startsWith("CREATE TABLE `board_project` ("))
-  if (statements.length !== 1) throw new Error(`Expected one board_project table statement, found ${statements.length}`)
-  return statements[0]
-}
-
 function renderBoardSchema(sql: string) {
   return `import { Effect } from "effect"
 import type { DatabaseMigration } from "./migration"
 
 export default {
-  up(tx) {
+${SchemaLayout.plan(sql).filter((part) => part.phase).map((part) => `  ${part.phase}(tx) {
     return Effect.gen(function* () {
-${renderRun(boardProjectStatement(sql))}
+${part.statements.map(renderRun).join("\n")}
     })
-  },
-} satisfies Omit<DatabaseMigration.Migration, "id">
+  },`).join("\n")}
+} satisfies Record<"tables" | "indexes", DatabaseMigration.Migration["up"]>
 `
 }
 

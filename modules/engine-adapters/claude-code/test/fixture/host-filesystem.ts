@@ -332,6 +332,7 @@ export function make() {
         type: "assistant", session_id: "filesystem-sdk", parent_tool_use_id: null, uuid: crypto.randomUUID(),
         message: {
           id: `message-${input.id}`, type: "message", role: "assistant", model: "filesystem-fixture", container: null,
+          context_management: null,
           content: [{ type: "tool_use", id: input.id, name: input.tool, input: input.args }],
           stop_reason: "tool_use", stop_sequence: null,
           usage: { input_tokens: 1, output_tokens: 1, cache_creation_input_tokens: 0, cache_read_input_tokens: 0,

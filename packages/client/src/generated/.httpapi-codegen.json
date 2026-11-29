@@ -37,6 +37,8 @@
   "client.ts",
   "errors.ts",
   "index.ts",
+  "models-types.ts",
+  "models.ts",
   "request.ts",
   "research-types.ts",
   "research.ts",

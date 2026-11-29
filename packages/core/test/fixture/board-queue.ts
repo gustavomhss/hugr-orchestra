@@ -143,7 +143,7 @@ const RENDER: BoardRecord.Port = {
 
 const build = (env?: NodeJS.ProcessEnv, affected?: BoardCi.Deps["affected"]) =>
   testEffect(
-    AppNodeBuilder.build(LayerNode.group([Board.node, Database.node, EventV2.node, Credential.node]), [
+    AppNodeBuilder.build(LayerNode.group([Board.node, Database.node, EventV2.node, Credential.node, AppProcess.node]), [
       [
         Board.node,
         makeGlobalNode({
@@ -188,7 +188,7 @@ const laneAffected = (directory: string, from: string, to: string) =>
   )
 
 export const laneIt = testEffect(
-  AppNodeBuilder.build(LayerNode.group([Board.node, Database.node, EventV2.node, Credential.node]), [
+  AppNodeBuilder.build(LayerNode.group([Board.node, Database.node, EventV2.node, Credential.node, AppProcess.node]), [
     [
       Board.node,
       makeGlobalNode({

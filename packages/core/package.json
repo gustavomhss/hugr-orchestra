@@ -42,6 +42,7 @@
     "./activity-stop-query-authority": "./src/activity-stop-query-authority.ts",
     "./activity-stop-query-composition": "./src/activity-stop-query-composition.ts",
     "./activity-stop-owned-cohort": "./src/activity-stop-owned-cohort.ts",
+    "./activity-stop-peer": "./src/activity-stop-peer.ts",
     "./activity-stop-query-human": "./src/activity-stop-query-human.ts",
     "./activity-stop-local-trust": "./src/activity-stop-local-trust.ts",
     "./activity-stop-bootstrap": "./src/activity-stop-bootstrap.ts",

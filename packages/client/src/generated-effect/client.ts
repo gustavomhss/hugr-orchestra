@@ -5,6 +5,7 @@ import { HttpApiClient } from "effect/unstable/httpapi"
 import { ClientApi } from "../contract"
 import { mapClientError } from "./client-error"
 import { adaptGroup4 } from "./research"
+import { adaptGroup6 } from "./models"
 import { adaptGroup35 } from "./schedules"
 import { adaptGroup36 } from "./actionsBindings"
 import { adaptGroup37 } from "./actionsOperations"
@@ -620,43 +621,6 @@ const Endpoint5_0 = (raw: RawClient["server.message"]) => (input: Endpoint5_0Inp
   }).pipe(Effect.mapError(mapClientError))
 
 const adaptGroup5 = (raw: RawClient["server.message"]) => ({ list: Endpoint5_0(raw) })
-
-type Endpoint6_0Request = Parameters<RawClient["server.model"]["model.list"]>[0]
-type Endpoint6_0Input = { readonly location?: Endpoint6_0Request["query"]["location"] }
-const Endpoint6_0 = (raw: RawClient["server.model"]) => (input?: Endpoint6_0Input) =>
-  raw["model.list"]({
-    query: { ...(input?.["location"] === undefined ? {} : { location: input?.["location"] }) },
-  }).pipe(Effect.mapError(mapClientError))
-
-type Endpoint6_1Request = Parameters<RawClient["server.model"]["model.default"]>[0]
-type Endpoint6_1Input = { readonly location?: Endpoint6_1Request["query"]["location"] }
-const Endpoint6_1 = (raw: RawClient["server.model"]) => (input?: Endpoint6_1Input) =>
-  raw["model.default"]({
-    query: { ...(input?.["location"] === undefined ? {} : { location: input?.["location"] }) },
-  }).pipe(Effect.mapError(mapClientError))
-
-type Endpoint6_2Request = Parameters<RawClient["server.model"]["model.execution"]>[0]
-type Endpoint6_2Input = {
-  readonly location?: Endpoint6_2Request["query"]["location"]
-  readonly context: Endpoint6_2Request["payload"]["context"]
-  readonly model?: Endpoint6_2Request["payload"]["model"]
-  readonly command?: Endpoint6_2Request["payload"]["command"]
-}
-const Endpoint6_2 = (raw: RawClient["server.model"]) => (input: Endpoint6_2Input) =>
-  raw["model.execution"]({
-    query: { ...(input["location"] === undefined ? {} : { location: input["location"] }) },
-    payload: {
-      context: input["context"],
-      ...(input["model"] === undefined ? {} : { model: input["model"] }),
-      ...(input["command"] === undefined ? {} : { command: input["command"] }),
-    },
-  }).pipe(Effect.mapError(mapClientError))
-
-const adaptGroup6 = (raw: RawClient["server.model"]) => ({
-  list: Endpoint6_0(raw),
-  default: Endpoint6_1(raw),
-  execution: Endpoint6_2(raw),
-})
 
 type Endpoint7_0Request = Parameters<RawClient["server.provider"]["provider.list"]>[0]
 type Endpoint7_0Input = { readonly location?: Endpoint7_0Request["query"]["location"] }
