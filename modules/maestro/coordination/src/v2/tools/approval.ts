@@ -158,6 +158,13 @@ export function tools(input: { readonly services: MaestroChainTools.Services; re
                 headSHA: record.headSHA,
                 guardBase,
               }).pipe(Effect.mapError((error) => MaestroToolGate.hold(error.reason, error.detail ?? error.reason)))
+            yield* WorkflowGitAuthority.checkApprovalWorktree(services.atlas.git, {
+              worktree: review.artifact.worktree,
+              headSHA: record.headSHA,
+            }).pipe(Effect.mapError((error) => MaestroToolGate.hold(
+              error.reason,
+              "Hosted approval requires a clean checkout at the signed review's exact commit.",
+            )))
           })
           const validationHash = MaestroReviewRecords.hash(validation)
           const canonicalTaskHash = taskHash({

@@ -41,3 +41,44 @@ export const check = Effect.fn("WorkflowGitAuthority.check")(function* (
   if (ancestry.exitCode !== 0 || ancestry.truncated)
     return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_GUARD_BASE_UNAVAILABLE" })
 })
+
+/** Match hosted approval to the committed checkout. Atlas Memory is part of this check. */
+export const checkApprovalWorktree = Effect.fn("WorkflowGitAuthority.checkApprovalWorktree")(function* (
+  git: GitCli.Interface,
+  input: { readonly worktree: string; readonly headSHA: string },
+) {
+  if (process.env.ORCHESTRA_REVIEW_CI_REQUIRED !== "1" || process.env.ORCHESTRA_REVIEW_CI_WORKTREE !== input.worktree)
+    return
+
+  const unavailable = () => new RelayWorkflowBinding.Held({ reason: "WORKFLOW_APPROVAL_WORKTREE_UNAVAILABLE" })
+  const run = (args: readonly string[]) =>
+    git.run(["--no-optional-locks", "--no-replace-objects", ...args], {
+      cwd: input.worktree,
+      extendEnv: false,
+      env: {
+        PATH: process.env.PATH ?? "/usr/bin:/bin",
+        GIT_CONFIG_GLOBAL: "/dev/null",
+        GIT_CONFIG_NOSYSTEM: "1",
+        GIT_TERMINAL_PROMPT: "0",
+      },
+      maxOutputBytes: 8 * 1024 * 1024,
+    }).pipe(Effect.flatMap((result) =>
+      result.exitCode !== 0 || result.truncated || result.stderr.length
+        ? Effect.fail(unavailable())
+        : Effect.succeed(result.text()),
+    ))
+
+  const root = yield* run(["rev-parse", "--show-toplevel"])
+  if (root !== `${input.worktree}\n` || !oid.test(input.headSHA)) return yield* unavailable()
+  const entries = yield* run(["ls-files", "-v", "-z"])
+  // These index flags let Git suppress tracked changes, so an empty status would not prove cleanliness.
+  if (entries.split("\0").some((entry) => /^[a-zS] /.test(entry))) return yield* unavailable()
+  const status = yield* run([
+    "-c", "core.untrackedCache=false", "status", "--porcelain=v1", "--untracked-files=all",
+    "--ignore-submodules=none", "--no-renames", "-z",
+  ])
+  if (status !== "") return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_APPROVAL_WORKTREE_DIRTY" })
+  const head = yield* run(["rev-parse", "--verify", "HEAD"])
+  if (head !== `${input.headSHA}\n`)
+    return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_APPROVAL_WORKTREE_HEAD_CHANGED" })
+})

@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
 import { createHash, generateKeyPairSync, sign } from "node:crypto"
 import { writeFileSync } from "node:fs"
-import { readFile, unlink, writeFile } from "node:fs/promises"
+import { mkdir, readFile, unlink, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { and, eq } from "drizzle-orm"
 import { Effect, Exit, Layer, Tracer } from "effect"
@@ -58,6 +58,8 @@ const exercise = Effect.fn("HostedApprovalFixture.exercise")(function* (director
   yield* command("init", "-q", "-b", "dev")
   yield* command("config", "diff.orderFile", "/dev/null")
   yield* Effect.promise(async () => {
+    await mkdir(path.join(directory, ".atlas"))
+    await writeFile(path.join(directory, ".atlas", "memory.jsonl"), "{}\n")
     await writeFile(path.join(directory, "source.ts"), "export const source = 0\n")
     await writeFile(path.join(directory, "test.ts"), "export const value = 0\n")
   })
@@ -136,7 +138,7 @@ const exercise = Effect.fn("HostedApprovalFixture.exercise")(function* (director
   const revisionHash = GovernanceRecordsV2.hash(plan)
   const planRevisionID = EventV2.ID.make(`evt_maestro_plan_revision_${revisionHash}`)
   const contextHash = GovernanceRecordsV2.hash(current)
-  const workCard = "fixture work card"
+  const workCard = `fixture work card\n${HostedPlanProof.checkID}: ${exactDigest}`
   yield* events.publish(MaestroEvent.PlanRevision.RecordedV3, {
     ...plan, id: planRevisionID, revisionHash, createdAt: 1,
   }, { id: planRevisionID })
@@ -243,29 +245,54 @@ const exercise = Effect.fn("HostedApprovalFixture.exercise")(function* (director
 
   const source = path.join(directory, "source.ts")
   const sourceBefore = yield* Effect.promise(() => readFile(source))
+  const memory = path.join(directory, ".atlas", "memory.jsonl")
+  const memoryBefore = yield* Effect.promise(() => readFile(memory))
+  const untracked = path.join(directory, ".atlas", "orientation.jsonl")
   const receiptBefore = yield* Effect.promise(() => readFile(receiptFile))
-  const rejectFinalLookupDrift = (presentationCount: number) => Effect.gen(function* () {
-    const lookedUp: unknown[] = []
-    // Apply the write as the second real signed lookup completes, before its caller checks the checkout again.
-    const tracer = Tracer.make({ span: (options) => new class extends Tracer.NativeSpan {
-      override end(time: bigint, exit: Exit.Exit<unknown, unknown>) {
-        super.end(time, exit)
-        if (this.name !== "MaestroReviewRecords.findReview" || !Exit.isSuccess(exit)) return
-        lookedUp.push(exit.value)
-        if (lookedUp.length === 2) writeFileSync(source, "export const source = 200\n")
-      }
-    }(options) })
-    expect((yield* Effect.flip(present.pipe(Effect.withTracer(tracer)))).message).toContain("Approval presentation context is stale")
-    expect(lookedUp).toEqual([approvingReview, approvingReview])
-    expect(yield* Effect.promise(() => readFile(receiptFile))).toEqual(receiptBefore)
-    expect(yield* command("rev-parse", "HEAD")).toBe(head)
-    expect(yield* command("rev-parse", "HEAD^{tree}")).toBe(tree)
-    expect(yield* command("config", "--get", "diff.orderFile")).toBe("/dev/null")
-    expect(yield* command("status", "--porcelain=v1")).toBe("M source.ts")
-    expect(yield* records).toHaveLength(presentationCount)
-    yield* Effect.promise(() => writeFile(source, sourceBefore))
-    expect(yield* GovernanceEvidenceV2.current(git, directory)).toEqual(current)
-  })
+  const mutations = [
+    {
+      file: source, contents: "export const source = 200\n", expectedStatus: "M source.ts",
+      expectedError: "Approval presentation context is stale",
+      restore: () => writeFile(source, sourceBefore),
+    },
+    {
+      file: memory, contents: '{}\n{"note":"new memory"}\n', expectedStatus: "M .atlas/memory.jsonl",
+      expectedError: "WORKFLOW_APPROVAL_WORKTREE_DIRTY",
+      restore: () => writeFile(memory, memoryBefore),
+    },
+    {
+      file: untracked, contents: '{"note":"new untracked orientation"}\n', expectedStatus: "?? .atlas/orientation.jsonl",
+      expectedError: "WORKFLOW_APPROVAL_WORKTREE_DIRTY",
+      restore: () => unlink(untracked),
+    },
+  ]
+  const rejectFinalLookupDrift = (presentationCount: number) => Effect.forEach(mutations, (mutation) =>
+    Effect.gen(function* () {
+      const lookedUp: unknown[] = []
+      // Apply the write as the second real signed lookup completes, before its caller checks the checkout again.
+      const tracer = Tracer.make({ span: (options) => new class extends Tracer.NativeSpan {
+        override end(time: bigint, exit: Exit.Exit<unknown, unknown>) {
+          super.end(time, exit)
+          if (this.name !== "MaestroReviewRecords.findReview" || !Exit.isSuccess(exit)) return
+          lookedUp.push(exit.value)
+          if (lookedUp.length === 2) writeFileSync(mutation.file, mutation.contents)
+        }
+      }(options) })
+      expect((yield* Effect.flip(present.pipe(Effect.withTracer(tracer)))).message).toContain(mutation.expectedError)
+      expect(lookedUp).toEqual([approvingReview, approvingReview])
+      expect(yield* Effect.promise(() => readFile(receiptFile))).toEqual(receiptBefore)
+      expect(yield* command("rev-parse", "HEAD")).toBe(head)
+      expect(yield* command("rev-parse", "HEAD^{tree}")).toBe(tree)
+      expect(yield* command("config", "--get", "diff.orderFile")).toBe("/dev/null")
+      expect(yield* command("status", "--porcelain=v1", "--untracked-files=all")).toBe(mutation.expectedStatus)
+      expect(yield* records).toHaveLength(presentationCount)
+      if (mutation.file !== source)
+        expect(yield* GovernanceEvidenceV2.current(git, directory)).toEqual(current)
+      yield* Effect.promise(mutation.restore)
+      expect(yield* command("status", "--porcelain=v1", "--untracked-files=all")).toBe("")
+      expect(yield* GovernanceEvidenceV2.current(git, directory)).toEqual(current)
+    }),
+  )
 
   yield* rejectMissingGuard(0)
   yield* rejectFinalLookupDrift(0)
