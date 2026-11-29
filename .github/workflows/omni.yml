@@ -28,6 +28,10 @@ on:
         description: Run unprivileged Linux Desktop native approval through the privileged file custody broker
         type: boolean
         default: false
+      desktop_activity_demo:
+        description: Record both Linux Desktop fixtures and assemble the Activity Monitor demonstration
+        type: boolean
+        default: false
       test_filter:
         description: "Passed to cargo test (rerun one suspect test)"
         type: string
@@ -188,9 +192,28 @@ jobs:
             sudo apt-get install -y -qq weston
           fi
           export ACTIVITY_ARM_UID="$(id -u)" ACTIVITY_ARM_GID="$(id -g)"
+          export ACTIVITY_DESKTOP_DEMO="${{ inputs.desktop_activity_demo && '1' || '0' }}"
+          export ACTIVITY_DEMO_DIR="$RUNNER_TEMP/desktop-activity-capture"
+          fixture=("$(command -v bun)" run ./test/activity-stop-query-sidecar-e2e.hosted.ts)
+          if [[ "$ACTIVITY_DESKTOP_DEMO" == 1 ]]; then
+            if ! command -v ffmpeg >/dev/null; then
+              sudo apt-get update -qq
+              sudo apt-get install -y -qq ffmpeg
+            fi
+            fixture=(bash "$GITHUB_WORKSPACE/.github/scripts/record-activity-demo.sh" stop "${fixture[@]}")
+          fi
           dbus-run-session -- timeout -k 10s 4m \
-            sudo --preserve-env=ACTIVITY_ARM_UID,ACTIVITY_ARM_GID,ACTIVITY_CUSTODY_CLI,CI,DBUS_SESSION_BUS_ADDRESS,HUGR_OMNI_ADDON,HUGR_OMNI_SUPERVISOR,ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER,ORCHESTRA_OMNI_CONTROL,ORCHESTRA_ACTIVITY_SIDECAR_CI,ORCHESTRA_ACTIVITY_SIDECAR_WORKLOAD_UID \
-            xvfb-run -a -s '-screen 0 1280x920x24 -nolisten tcp' "$(command -v bun)" run ./test/activity-stop-query-sidecar-e2e.hosted.ts
+            sudo --preserve-env=ACTIVITY_ARM_UID,ACTIVITY_ARM_GID,ACTIVITY_CUSTODY_CLI,CI,DBUS_SESSION_BUS_ADDRESS,HUGR_OMNI_ADDON,HUGR_OMNI_SUPERVISOR,ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER,ORCHESTRA_OMNI_CONTROL,ORCHESTRA_ACTIVITY_SIDECAR_CI,ORCHESTRA_ACTIVITY_SIDECAR_WORKLOAD_UID,ACTIVITY_DESKTOP_DEMO,ACTIVITY_DEMO_DIR \
+            xvfb-run -a -s '-screen 0 1280x920x24 -nolisten tcp' "${fixture[@]}"
+      - name: Keep the authenticated Stop capture for assembly
+        if: inputs.desktop_activity_demo
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: activity-monitor-capture-stop
+          path: ${{ runner.temp }}/desktop-activity-capture
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 2
       - name: Collect supervisor diagnostics and remove the fixture
         if: always() && env.ACTIVITY_OMNI_UNIT != ''
         shell: bash
@@ -257,8 +280,61 @@ jobs:
         run: |
           export ACTIVITY_ARM_UID="$(id -u)" ACTIVITY_ARM_GID="$(id -g)"
           test "$ACTIVITY_ARM_UID" -ne 0
+          export ACTIVITY_DESKTOP_DEMO="${{ inputs.desktop_activity_demo && '1' || '0' }}"
+          export ACTIVITY_DEMO_DIR="$RUNNER_TEMP/desktop-activity-capture"
+          fixture=("$(command -v bun)" run ./test/activity-arm-electron.hosted.ts)
+          if [[ "$ACTIVITY_DESKTOP_DEMO" == 1 ]]; then
+            if ! command -v ffmpeg >/dev/null; then
+              sudo apt-get update -qq
+              sudo apt-get install -y -qq ffmpeg
+            fi
+            fixture=(bash "$GITHUB_WORKSPACE/.github/scripts/record-activity-demo.sh" custody "${fixture[@]}")
+          fi
           # Only Weston and the fixture input driver receive the root-owned outer X11 credential.
           # Electron receives only the nested Wayland display and runs as the runner account.
           dbus-run-session -- timeout -k 10s 4m \
-            sudo --preserve-env=ACTIVITY_ARM_UID,ACTIVITY_ARM_GID,ACTIVITY_CUSTODY_CLI,CI,DBUS_SESSION_BUS_ADDRESS,HUGR_OMNI_ADDON,HUGR_OMNI_SUPERVISOR \
-            xvfb-run -a -s '-screen 0 1280x920x24 -nolisten tcp' "$(command -v bun)" run ./test/activity-arm-electron.hosted.ts
+            sudo --preserve-env=ACTIVITY_ARM_UID,ACTIVITY_ARM_GID,ACTIVITY_CUSTODY_CLI,CI,DBUS_SESSION_BUS_ADDRESS,HUGR_OMNI_ADDON,HUGR_OMNI_SUPERVISOR,ACTIVITY_DESKTOP_DEMO,ACTIVITY_DEMO_DIR \
+            xvfb-run -a -s '-screen 0 1280x920x24 -nolisten tcp' "${fixture[@]}"
+      - name: Keep the authenticated custody capture for assembly
+        if: inputs.desktop_activity_demo
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: activity-monitor-capture-custody
+          path: ${{ runner.temp }}/desktop-activity-capture
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 2
+
+  desktop-activity-demo:
+    if: github.event_name == 'workflow_dispatch' && inputs.desktop_activity_demo
+    needs: [desktop-linux-sidecar, desktop-activity-arm]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ inputs.ref || '' }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: activity-monitor-capture-stop
+          path: ${{ runner.temp }}/capture/stop
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: activity-monitor-capture-custody
+          path: ${{ runner.temp }}/capture/custody
+      - name: Assemble and verify all three video chapters
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          python3 .github/scripts/assemble-activity-demo.py "$RUNNER_TEMP/capture" "$RUNNER_TEMP/activity-monitor-desktop"
+      - name: Publish Activity Monitor Desktop demonstration
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: activity-monitor-desktop
+          path: ${{ runner.temp }}/activity-monitor-desktop
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14

@@ -15,6 +15,7 @@ import { ArtifactCustodyChannel } from "@orchestra/core/capability/artifact/cust
 import { createArtifactWorkbook, verifyArtifactWorkbook } from "../../../packages/core/test/artifact-xlsx-fixture"
 import type { MessageBoxOptions } from "electron"
 import { fakeLLM, provider } from "../../../native/omni/campaign/fake-llm"
+import { activityDemoPage, saveActivityDemoEvents, showActivityDemoStage } from "./activity-desktop-demo.hosted"
 
 const desktop = process.cwd()
 const projectID = "activity-fixture"
@@ -421,6 +422,7 @@ os.execv(sys.argv[4], sys.argv[4:])
         PATH: process.env.PATH, DBUS_SESSION_BUS_ADDRESS: process.env.DBUS_SESSION_BUS_ADDRESS,
         HUGR_OMNI_ADDON: addon, HUGR_OMNI_SUPERVISOR: supervisor,
         HOME: session, ACTIVITY_ARM_UID: String(uid), ACTIVITY_ARM_SESSION: session, ACTIVITY_ARM_ROOT: root,
+        ACTIVITY_DESKTOP_DEMO: process.env.ACTIVITY_DESKTOP_DEMO,
         ACTIVITY_ARM_PRELOAD: preload.outputs[0].path, ACTIVITY_ARM_INSTALLED_CLI: installedCli,
         ACTIVITY_ARM_OUTER_X11: outer,
         XDG_SESSION_TYPE: "wayland", WAYLAND_DISPLAY: wayland, GDK_BACKEND: "wayland", XDG_RUNTIME_DIR: session,
@@ -429,10 +431,29 @@ os.execv(sys.argv[4], sys.argv[4:])
     })
     const controller = new AbortController()
     const dialogs = handleDialogs(session, source, emptySource, join(root, "quarantine"), original, electronChild.pid, uid, westonWindow, controller.signal)
+    const demoReadback = process.env.ACTIVITY_DESKTOP_DEMO === "1" ? (async () => {
+      await waitFor("Electron demo protected workbook readback request",
+        () => lstat(join(session, "demo-readback-request")).catch(() => undefined), 100_000)
+      const { Database } = await import("bun:sqlite")
+      const db = new Database(join(session, "sidecar.sqlite"), { readonly: true })
+      const result = db.query(`SELECT a.id, a.revision, a.hash, a.bytes, p.registration_id
+        FROM capability_artifact a JOIN artifact_worktree_placement p ON a.id = p.artifact_id AND a.revision = p.revision`).get() as
+        { id: string; revision: number; hash: string; bytes: number; registration_id: string }
+      db.close()
+      assert.ok(result, "the real sidecar sheet_edit must pin an artifact before the demo can show it")
+      assert.equal(result.registration_id, "installed-artifact")
+      const workbook = await artifact.read({ registrationID: result.registration_id, hash: result.hash, bytes: result.bytes })
+      assert.deepEqual(workbook, Uint8Array.from(await readFile(join(worktree, ".orchestra-artifacts", result.hash))))
+      await verifyArtifactWorkbook(workbook)
+      await writeFile(join(session, "demo-readback-verified.json"), JSON.stringify({
+        ref: `${result.id}@${result.revision}`, hash: result.hash, bytes: result.bytes, registration: result.registration_id,
+      }), { flag: "wx" })
+    })() : Promise.resolve()
     const timer = setTimeout(() => electronChild.kill("SIGKILL"), 180_000)
     try {
-      const status = await Promise.race([electronChild.exited, dialogs])
+      const status = await Promise.race([electronChild.exited, dialogs, demoReadback.then(() => electronChild.exited)])
       assert.equal(status, 0, "the ordinary user Electron fixture failed")
+      await demoReadback
     } finally {
       clearTimeout(timer)
       controller.abort()
@@ -553,6 +574,7 @@ os.execv(sys.argv[4], sys.argv[4:])
     } finally {
       db.close()
     }
+    await saveActivityDemoEvents(session, "custody")
     process.stdout.write(JSON.stringify({
       status: "pass", custodyUID: 0, desktopUID: uid, sidecarUID: uid, rendererSandbox: true, nativeWayland: true,
       outerX11Denied: true, exclusiveRoot: true,
@@ -612,7 +634,9 @@ async function child() {
   app.setPath("userData", join(session, "electron"))
   app.on("window-all-closed", () => {})
   await app.whenReady()
-  const page = createServer((_req, response) => response.writeHead(200, { "content-type": "text/html" }).end("<!doctype html><title>Activity arm fixture</title>"))
+  const demo = process.env.ACTIVITY_DESKTOP_DEMO === "1"
+  const page = createServer((_req, response) => response.writeHead(200, { "content-type": "text/html" })
+    .end(demo ? activityDemoPage("Custódia de atividade") : "<!doctype html><title>Activity arm fixture</title>"))
   await new Promise<void>((resolve, reject) => { page.once("error", reject); page.listen(0, "127.0.0.1", resolve) })
   const address = page.address()
   if (!address || typeof address === "string") throw new Error("Could not start renderer")
@@ -640,6 +664,11 @@ async function child() {
     logger: { log() {}, error() {} }, write() {},
   })
   let window: InstanceType<typeof BrowserWindow> | undefined
+  const createWindow = () => new BrowserWindow({
+    show: true,
+    ...(demo ? { width: 1100, height: 760 } : {}),
+    webPreferences: { preload: process.env.ACTIVITY_ARM_PRELOAD!, sandbox: true, nodeIntegration: false, contextIsolation: true },
+  })
   try {
     await owned.health.wait
     assert.ok(await waitFor("protected Stop confirmation alongside artifact custody", async () =>
@@ -664,6 +693,19 @@ async function child() {
     assert.equal(created.status, 200, `session create HTTP ${created.status}`)
     const sessionInfo = (await created.json() as { data: { id: string; projectID: string; location: { directory: string } } }).data
     assert.equal(sessionInfo.location.directory, protectedDirectory)
+    if (demo) {
+      window = createWindow()
+      await window.loadURL(rendererURL)
+      await showActivityDemoStage(window, session, "move-start", {
+        label: "MOVE · PRODUTOR XLSX",
+        title: "Gerar planilha na worktree protegida",
+        detail: "A sessão foi criada no sidecar compilado. O prompt aciona a ferramenta sheet_edit.",
+        facts: [
+          { label: "Sessão", value: sessionInfo.id },
+          { label: "Ferramenta", value: "sheet_edit · XLSX" },
+        ],
+      })
+    }
     const prompted = await api(`/api/session/${sessionInfo.id}/prompt`, "POST", { prompt: { text: "Create the workbook." }, resume: true })
     assert.ok(prompted.ok, `protected session prompt HTTP ${prompted.status}`)
     await waitFor("native sheet_edit in the installed sidecar", async () => {
@@ -674,6 +716,23 @@ async function child() {
         part.type === "tool" && part.name === "sheet_edit" && part.state?.status === "completed") || undefined
     }, 60_000)
     console.log("Protected sidecar native sheet_edit completed")
+    if (window) {
+      await writeFile(join(session, "demo-readback-request"), "", { flag: "wx" })
+      await waitFor("parent verified protected XLSX readback", () => lstat(join(session, "demo-readback-verified.json")).catch(() => undefined))
+      const demoArtifact = JSON.parse(await readFile(join(session, "demo-readback-verified.json"), "utf8")) as
+        { ref: string; hash: string; bytes: number; registration: string }
+      await showActivityDemoStage(window, session, "move-result", {
+        label: "MOVE · PRODUTOR XLSX · VERIFICADO",
+        title: "Planilha relida pelo broker",
+        detail: "A releitura devolveu os mesmos bytes do arquivo protegido. A planilha reabriu com os valores e estilos esperados.",
+        facts: [
+          { label: "Referência fixada", value: demoArtifact.ref },
+          { label: "Registro protegido", value: demoArtifact.registration },
+          { label: "SHA-256 verificado", value: demoArtifact.hash },
+          { label: "Bytes", value: String(demoArtifact.bytes) },
+        ],
+      })
+    }
     await writeFile(join(session, "sheet-session.json"), JSON.stringify(sessionInfo))
 
 
@@ -738,8 +797,10 @@ async function child() {
       }),
     }
     registerActivityAttestationIpc({ ipcMain, BrowserWindow, dialog: nativeDialog, rendererDevURL: rendererURL, getOwned: () => attestationOwned })
-    window = new BrowserWindow({ show: true, webPreferences: { preload: process.env.ACTIVITY_ARM_PRELOAD!, sandbox: true, nodeIntegration: false, contextIsolation: true } })
-    await window.loadURL(rendererURL)
+    if (!window) {
+      window = createWindow()
+      await window.loadURL(rendererURL)
+    }
     assert.equal(await window.webContents.executeJavaScript("typeof process"), "undefined")
     const rendererStatus = await readFile(`/proc/${window.webContents.getOSProcessId()}/status`, "utf8")
     const rendererSandbox = /^Seccomp:\s+2$/m.test(rendererStatus) && /^NoNewPrivs:\s+1$/m.test(rendererStatus)
@@ -777,6 +838,16 @@ async function child() {
     )
     assert.equal(substituted, undefined, "object identity substitution must fail before any native dialog")
     assert.equal(nativeResponses.length, 0)
+    await showActivityDemoStage(window, session, "attest-start", {
+      label: "ATESTAR · CONFIRMAÇÃO",
+      title: "Prévia assinada e confirmação nativa",
+      detail: "Demonstração com fixture controlada. O preload IPC envia o pedido real; o processo valida a prévia assinada e pede confirmação em diálogo nativo.",
+      facts: [
+        { label: "Diretório", value: attestationRequest.directory },
+        { label: "Commits", value: String(attestationRequest.commitSHAs.length) },
+        { label: "Alvo", value: attestationRequest.target.targetID },
+      ],
+    })
     await writeFile(join(session, "next-dialog.json"), JSON.stringify({ step: ++step, mode: "confirm", attestation: true }))
     const attestation = await window.webContents.executeJavaScript(
       `window.api.attestActivityObject(${JSON.stringify(owned.url)}, ${JSON.stringify(attestationRequest)})`,
@@ -797,6 +868,16 @@ async function child() {
     assert.deepEqual(shownRequest.commitSHAs, attestationRequest.commitSHAs)
     assert.equal(shownRequest.phrase, attestationRequest.phrase)
     assert.ok(shownRequest.target.generation, "the native dialog must show the live refreshed generation")
+    await showActivityDemoStage(window, session, "attest-result", {
+      label: "ATESTAR · REGISTRADO",
+      title: "Atestação confirmada",
+      detail: "Demonstração com fixture controlada. Recibo retornado pela IPC real após prévia assinada e confirmação nativa.",
+      facts: [
+        { label: "Recibo", value: attestation.receiptID },
+        { label: "Objeto", value: attestation.objectIdentity },
+        { label: "Tipo", value: attestation.kind },
+      ],
+    })
     assert.equal(await arm("cancel", target), undefined)
     assert.equal((await state()).custodyPlan?.approvals.length, 0, "cancelling Arm must leave no receipt")
     const stale = await armClient.preview({ targets: [{ targetID: target.targetID, generation: target.generation }] })
@@ -982,7 +1063,7 @@ async function handleDialogs(session: string, source: string, emptySource: strin
       await writeFile(join(session, "source-restored"), "")
     }
     const next = await readFile(join(session, "dialog.json"), "utf8").then(
-      (body) => JSON.parse(body) as { step: number; mode: "cancel" | "change" | "confirm"; apply?: boolean; restore?: boolean; empty?: boolean; destination?: string },
+      (body) => JSON.parse(body) as { step: number; mode: "cancel" | "change" | "confirm"; apply?: boolean; restore?: boolean; empty?: boolean; attestation?: boolean; destination?: string },
       (error: NodeJS.ErrnoException) => { if (error.code !== "ENOENT") throw error },
     )
     if (next && next.step > handled) {
@@ -1042,6 +1123,7 @@ async function handleDialogs(session: string, source: string, emptySource: strin
         assert.equal(`${held.dev}:${held.ino}`, emptyIdentity, "Empty cancellation must preserve the quarantined inode")
         assert.equal(await readFile(join(next.destination, "nested", "payload"), "utf8"), "nested custody fixture\n")
       }
+      if (next.attestation && process.env.ACTIVITY_DESKTOP_DEMO === "1") await delay(2_500)
       await run("xdotool", next.mode === "cancel" ? ["key", "Return"] : ["key", "Tab", "Return"])
       handled = next.step
     }

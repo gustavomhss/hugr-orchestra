@@ -6,6 +6,7 @@ import { dirname, join } from "node:path"
 import { createRequire } from "node:module"
 import { setTimeout as delay } from "node:timers/promises"
 import { ActivityPrivateChannel } from "@orchestra/schema/activity-private-channel"
+import { activityDemoPage, saveActivityDemoEvents, showActivityDemoStage } from "./activity-desktop-demo.hosted"
 
 type FixtureReport = {
   controlPort: number
@@ -149,6 +150,7 @@ os.execv(sys.argv[4], sys.argv[4:])`
     assert.ok(result.selected)
     assert.ok(result.kept)
     assert.equal(result.querySubmitted, true)
+    await saveActivityDemoEvents(root, "stop")
     process.stdout.write(`${JSON.stringify(result)}\n`)
   } finally {
     weston?.kill("SIGTERM")
@@ -257,7 +259,7 @@ async function child() {
   await app.whenReady()
   app.on("window-all-closed", () => {})
 
-  const page = createServer((_request, response) => response.writeHead(200, { "content-type": "text/html" }).end(`<!doctype html>
+  const page = createServer((_request, response) => response.writeHead(200, { "content-type": "text/html" }).end(process.env.ACTIVITY_DESKTOP_DEMO === "1" ? `${activityDemoPage("Parada de atividade por consulta")}<script>window.fixtureServer = "";</script>` : `<!doctype html>
     <meta charset="utf-8"><title>Activity freeze IPC fixture</title>
     <button id="read">Read member</button><button id="freeze">Freeze member</button>
     <script>
@@ -303,8 +305,8 @@ async function child() {
       return dialog.showMessageBox(dialogWindow, options)
     } }, rendererDevURL: rendererURL, getOwned: () => owned })
     window = new BrowserWindow({
-      width: 800,
-      height: 600,
+      width: process.env.ACTIVITY_DESKTOP_DEMO === "1" ? 1100 : 800,
+      height: process.env.ACTIVITY_DESKTOP_DEMO === "1" ? 760 : 600,
       show: true,
       webPreferences: { preload, sandbox: true, nodeIntegration: false, contextIsolation: true },
     })
@@ -344,6 +346,16 @@ async function child() {
     console.log("Protected Stop preview contains the enrolled selected and kept members")
     assert.equal(preview.selected.length, 1)
     assert.equal(preview.kept.length, 1)
+    await showActivityDemoStage(window, root, "stop-start", {
+      label: "Fixture Electron · interface de demonstração",
+      title: "Parar a atividade selecionada",
+      detail: "A consulta será enviada pelo preload e IPC reais. Primeiro, vamos cancelar a confirmação nativa.",
+      facts: [
+        { label: "Consulta", value: "query-selected" },
+        { label: "PID selecionado", value: String(selected.pid) },
+        { label: "PID preservado", value: String(kept.pid) },
+      ],
+    })
     assert.equal(await window.webContents.executeJavaScript(`window.api.stopActivityQuery(window.fixtureServer, "query-selected")`), undefined,
       "default native button must cancel")
     const details = await readFile(join(root, "query-dialog-detail.txt"), "utf8")
@@ -352,6 +364,16 @@ async function child() {
       assert.ok(details.includes(value), `native query dialog must show ${value}`)
     assert.equal(reservations().length, 0, "cancel must not reserve a batch")
     assert.equal((await control(report.controlPort, "query-selected", "after-cancel\n")).result, "after-cancel\n")
+    await showActivityDemoStage(window, root, "stop-cancelled", {
+      label: "Fixture Electron · interface de demonstração",
+      title: "Cancelamento confirmado",
+      detail: "Nenhuma reserva foi criada e a atividade selecionada continuou respondendo. Agora vamos confirmar a mesma consulta.",
+      facts: [
+        { label: "Consulta", value: "query-selected" },
+        { label: "Reservas após cancelar", value: String(reservations().length) },
+        { label: "PID selecionado", value: String(selected.pid) },
+      ],
+    })
     const submitted = await window.webContents.executeJavaScript(`window.api.stopActivityQuery(window.fixtureServer, "query-selected")`)
     assert.equal(submitted, "submitted")
     const rows = reservations()
@@ -378,6 +400,19 @@ async function child() {
       selectedExitedAfterConfirmation: true, keptResponsiveAfterStop: true, freshPreviewAfterExit: true,
       reservation: rows[0], desktopUID: process.getuid?.(), sidecarUID: report.uid,
     }
+    await showActivityDemoStage(window, root, "stop-result", {
+      label: "Fixture Electron · interface de demonstração",
+      title: "Resultado da confirmação",
+      detail: "A atividade selecionada terminou; a preservada respondeu e apareceu em uma nova prévia.",
+      facts: [
+        { label: "PID selecionado", value: `${selected.pid} · encerrado` },
+        { label: "Cancelamento", value: "Sem reserva; atividade respondeu" },
+        { label: "Reserva confirmada", value: `${rows.length} · ${String(rows[0]?.phase)}` },
+        { label: "PID preservado", value: `${kept.pid} · respondeu` },
+        { label: "Nova prévia", value: "query-kept · 1 selecionado" },
+      ],
+    })
+    if (process.env.ACTIVITY_DESKTOP_DEMO === "1") await delay(2_000)
     await writeFile(reportPath, JSON.stringify(result))
     childStage = "completed"
     completed = true
@@ -430,6 +465,7 @@ async function handleNativeDialogs(stopping: () => boolean, root: string) {
           previous = frame
           return painted ? true : undefined
         }, "native Stop dialog to paint")
+        if (process.env.ACTIVITY_DESKTOP_DEMO === "1") await delay(2_000)
         await runCommand("xdotool", request.button === "default" ? ["key", "Return"] : ["key", "Tab", "Return"])
         handledStep = request.step
       }
