@@ -23,6 +23,7 @@ import { GovernanceRecordsV2 } from "../src/v2/governance/records"
 import { MaestroSeats } from "../src/v2/seats-service"
 import { MaestroApprovalTools } from "../src/v2/tools/approval"
 import { MaestroToolGate } from "../src/v2/tools/gate"
+import { HostedPlanProof } from "../src/v2/tools/hosted-plan-proof"
 import { MaestroReviewRecords } from "../src/v2/tools/review-records"
 import { session, toolsLayer, worktree } from "./fixture/v2-governance"
 
@@ -35,7 +36,17 @@ const exercise = Effect.fn("HostedApprovalFixture.exercise")(function* (director
   const fs = yield* FSUtil.Service
   const skills = yield* SkillV2.Service
   const agents = yield* AgentV2.Service
-  const services = { db: database.db, store, events, atlas: { config, git, fs, skills } }
+  const fault: { duringWorkflow?: Effect.Effect<void>; duringContextRead?: Effect.Effect<void> } = {}
+  const approvalGit: GitCli.Interface = {
+    ...git,
+    run: (args, options) => Effect.suspend(() => {
+      const read = git.run(args, options)
+      if (args[0] === "rev-parse" && args[1] === "HEAD" && fault.duringContextRead)
+        return fault.duringContextRead.pipe(Effect.andThen(read))
+      return read
+    }),
+  }
+  const services = { db: database.db, store, events, atlas: { config, git: approvalGit, fs, skills } }
   const command = (...args: string[]) =>
     git.run(["-c", "user.name=Fixture", "-c", "user.email=fixture@example.com", "-c", "commit.gpgsign=false", ...args], {
       cwd: directory,
@@ -99,6 +110,7 @@ const exercise = Effect.fn("HostedApprovalFixture.exercise")(function* (director
   })))
   const exactDigest = createHash("sha256").update(bytes).digest("hex")
   const signedLF = Buffer.concat([bytes, Buffer.from("\n")])
+  const alternateDigest = createHash("sha256").update(signedLF).digest("hex")
   yield* publish(bytes)
 
   const sessionID = yield* session({ directory, agent: "maestro" })
@@ -137,17 +149,17 @@ const exercise = Effect.fn("HostedApprovalFixture.exercise")(function* (director
   const validation = yield* events.publish(MaestroEvent.Validation.RecordedV3, {
     ...shared, planRevisionID, contextRecordID, contextHash, reviewBaseSHA: base, workCardID: "fixture-card", workCard,
     actor: MaestroReviewRecords.actor(info, "maestro"), validatorID: "maestro", validatorVersion: "fixture",
-    checks: [{ id: "guard", status: "PASS", detail: "fixture" }], outcome: "VALID",
+    checks: [{ id: HostedPlanProof.checkID, status: "PASS", detail: exactDigest }], outcome: "VALID",
   }, { id: validationRecordID })
-  yield* events.publish(MaestroEvent.Review.ReceivedV2, {
+  const recordReview = (hostedChecksDigest: string) => events.publish(MaestroEvent.Review.ReceivedV2, {
     ...shared, validationRecordID, actor: MaestroReviewRecords.actor(info, "lucy"), reviewerID: "lucy",
     reviewMethodVersion: "review-v2/plan/standard", verdict: "APPROVE", findings: [], stage: "plan",
-    hostedChecksDigest: exactDigest,
+    hostedChecksDigest,
     artifact: { workCardHash: shared.workCardHash, sha256: "d".repeat(64), baseSHA: base, headSHA: head,
       worktree: directory, changedPaths: ["source.ts", "test.ts"] },
   })
+  yield* recordReview(exactDigest)
 
-  const fault: { duringWorkflow?: Effect.Effect<void> } = {}
   const definition = MaestroApprovalTools.tools({
     services, gate: MaestroToolGate.make(agents, MaestroSeats.make(["backend", "lucy"])),
     verifyWorkflow: () => Effect.suspend(() => fault.duringWorkflow ?? Effect.void),
@@ -169,9 +181,18 @@ const exercise = Effect.fn("HostedApprovalFixture.exercise")(function* (director
 
   yield* publish(signedLF)
   const resigned = yield* Effect.promise(() => ReviewRepoCI.capture({ worktree: directory, head, base }))
-  expect(resigned).toMatchObject({ digest: createHash("sha256").update(signedLF).digest("hex") })
+  expect(resigned).toMatchObject({ digest: alternateDigest })
   expect((yield* Effect.flip(present)).message).toBe("Approval presentation requires lucy APPROVE")
   expect(yield* records).toHaveLength(0)
+
+  yield* recordReview(alternateDigest)
+  expect(yield* MaestroReviewRecords.findReview(services, sessionID, validationRecordID)).toMatchObject({
+    verdict: "APPROVE",
+    hostedChecksDigest: alternateDigest,
+  })
+  expect((yield* Effect.flip(present)).message).toContain("WORKFLOW_HOSTED_PLAN_PAYLOAD_MISMATCH")
+  expect(yield* records).toHaveLength(0)
+  yield* recordReview(exactDigest)
 
   for (const mutation of [publish(signedLF), Effect.promise(() => unlink(receiptFile))]) {
     yield* publish(bytes)
@@ -179,26 +200,45 @@ const exercise = Effect.fn("HostedApprovalFixture.exercise")(function* (director
     expect((yield* Effect.flip(present)).message).toBe("Approval presentation requires the same current lucy APPROVE")
     expect(yield* records).toHaveLength(0)
   }
-  delete fault.duringWorkflow
   yield* publish(bytes)
+  fault.duringWorkflow = command("commit", "--allow-empty", "-q", "-m", "move checkout HEAD").pipe(Effect.asVoid, Effect.orDie)
+  expect((yield* Effect.flip(present)).message).toContain("Approval presentation context is stale")
+  expect(yield* command("rev-parse", "HEAD")).not.toBe(head)
+  expect(yield* command("rev-parse", "HEAD^{tree}")).toBe(tree)
+  expect(yield* records).toHaveLength(0)
+  yield* command("update-ref", "HEAD", head)
+
   const order = yield* command("diff", "--name-status", base, head)
   const drift = path.join(receipts, "same-order")
   yield* Effect.promise(() => writeFile(drift, "source.ts\ntest.ts\n"))
-  fault.duringWorkflow = command("config", "diff.orderFile", drift).pipe(Effect.asVoid, Effect.orDie)
-  expect((yield* Effect.flip(present)).message).toContain("WORKFLOW_GIT_ORDER_CHANGED")
-  expect(yield* command("diff", "--name-status", base, head)).toBe(order)
-  expect(yield* records).toHaveLength(0)
+  const driftOrder = command("config", "diff.orderFile", drift).pipe(Effect.asVoid, Effect.orDie)
+  const driftDuringContextRead = Effect.sync(() => {
+    fault.duringContextRead = driftOrder
+  })
+  for (const mutation of [driftOrder, driftDuringContextRead]) {
+    fault.duringWorkflow = mutation
+    expect((yield* Effect.flip(present)).message).toContain("WORKFLOW_GIT_ORDER_CHANGED")
+    expect(yield* command("diff", "--name-status", base, head)).toBe(order)
+    expect(yield* records).toHaveLength(0)
+    delete fault.duringContextRead
+    yield* command("config", "diff.orderFile", "/dev/null")
+  }
 
   delete fault.duringWorkflow
-  yield* command("config", "diff.orderFile", "/dev/null")
   const rendered = yield* present
   expect(rendered.content).toEqual([{ type: "text", text: expect.stringContaining("Maestro plan approval") }])
   expect(yield* records).toHaveLength(1)
   fault.duringWorkflow = publish(signedLF)
   expect((yield* Effect.flip(present)).message).toBe("Approval presentation requires the same current lucy APPROVE")
   expect(yield* records).toHaveLength(1)
-  delete fault.duringWorkflow
   yield* publish(bytes)
+  fault.duringWorkflow = driftDuringContextRead
+  expect((yield* Effect.flip(present)).message).toContain("WORKFLOW_GIT_ORDER_CHANGED")
+  expect(yield* command("diff", "--name-status", base, head)).toBe(order)
+  expect(yield* records).toHaveLength(1)
+  delete fault.duringContextRead
+  delete fault.duringWorkflow
+  yield* command("config", "diff.orderFile", "/dev/null")
   expect(yield* present).toEqual(rendered)
   expect(yield* records).toHaveLength(1)
 })

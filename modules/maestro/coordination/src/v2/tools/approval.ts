@@ -26,6 +26,7 @@ import { GovernanceRecordsV2 } from "../governance/records"
 import { WorkflowGitAuthority } from "../workflow/git-authority"
 import { MaestroChainTools } from "./chain"
 import { MaestroToolGate } from "./gate"
+import { HostedPlanProof } from "./hosted-plan-proof"
 import { MaestroReviewRecords } from "./review-records"
 
 export const names = {
@@ -124,19 +125,39 @@ export function tools(input: { readonly services: MaestroChainTools.Services; re
           const review = yield* MaestroReviewRecords.findReview(services, context.sessionID, validation.id)
           if (review?.verdict !== "APPROVE")
             return yield* new Tool.Failure({ message: "Approval presentation requires lucy APPROVE" })
-          // A workflow plan presents only while its publication still materializes the approved bytes (the earlier runtime's revalidate).
           const workflowBinding = plan.revision === "v3" ? plan.workflowBinding : undefined
+          const guardBase = workflowBinding?.parameters.SOL_GUARD_BASE
+          const hostedDigest = HostedPlanProof.digest(validation.checks)
+          if (!hostedDigest && HostedPlanProof.required(review.artifact.worktree, guardBase))
+            return yield* MaestroToolGate.hold(
+              "WORKFLOW_HOSTED_PLAN_PAYLOAD_MISSING",
+              "Validation requires the exact signed plan payload digest.",
+            )
+          const assertHostedPin = (receipt: typeof review) =>
+            !hostedDigest || ("hostedChecksDigest" in receipt && receipt.hostedChecksDigest === hostedDigest)
+              ? Effect.void
+              : Effect.fail(MaestroToolGate.hold(
+                  "WORKFLOW_HOSTED_PLAN_PAYLOAD_MISMATCH",
+                  "The current review does not attest the validation's signed plan payload.",
+                ))
+          yield* assertHostedPin(review)
+          // A workflow plan presents only while its publication still materializes the approved bytes (the earlier runtime's revalidate).
           if (workflowBinding) yield* input.verifyWorkflow(session, plan.id)
           const assertCurrent = Effect.gen(function* () {
+            const latest = yield* MaestroReviewRecords.findReview(services, context.sessionID, validation.id)
+            if (latest?.verdict !== "APPROVE" || latest.id !== review.id)
+              return yield* new Tool.Failure({ message: "Approval presentation requires the same current lucy APPROVE" })
+            yield* assertHostedPin(latest)
+            if (!(yield* GovernanceEvidenceV2.contextIsCurrent(services, record)))
+              return yield* new Tool.Failure({
+                message: `Approval presentation context is stale: ${MaestroChainTools.STALE_CONTEXT_NEXT_STEP}`,
+              })
             if (workflowBinding)
               yield* WorkflowGitAuthority.check(services.atlas.git, {
                 worktree: review.artifact.worktree,
                 headSHA: record.headSHA,
-                guardBase: workflowBinding.parameters.SOL_GUARD_BASE,
+                guardBase,
               }).pipe(Effect.mapError((error) => MaestroToolGate.hold(error.reason, error.detail ?? error.reason)))
-            const latest = yield* MaestroReviewRecords.findReview(services, context.sessionID, validation.id)
-            if (latest?.verdict !== "APPROVE" || latest.id !== review.id)
-              return yield* new Tool.Failure({ message: "Approval presentation requires the same current lucy APPROVE" })
           })
           const validationHash = MaestroReviewRecords.hash(validation)
           const canonicalTaskHash = taskHash({
