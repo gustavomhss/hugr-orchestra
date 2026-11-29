@@ -107,12 +107,15 @@ for (const at of ["lens", "verify"] as const) {
     expectSpawn(import.meta.path)
     return Effect.runPromise(run((root) => {
       const entry = at === "lens" ? "lucy-lens-correctness-logic" : "lucy-review-prove-property"
+      const agents = "lucy-lens-security-agents"
       const provider = script((brief) => [code,
         ...(brief.includes(`name="${entry}"`)
           ? [{ id: "own-entry", name: "skill", input: { name: entry } }] : []),
         { id: "forensics", name: "skill", input: { name: "lucy-audit-forensics" } },
         { id: "audit", name: "skill", input: { name: "lucy-audit" } },
-        { id: "security", name: "skill", input: { name: "lucy-lens-security-agents" } },
+        { id: "agents", name: "skill", input: { name: agents } },
+        { id: "release", name: "skill", input: { name: "lucy-lens-security-release" } },
+        { id: "compliance", name: "skill", input: { name: "lucy-audit-compliance" } },
         { id: "history", name: "review_history", input: { op: "show", path: sourcePath } },
       ], Effect.void, { at, quote: true })
       return root.open((host) => Effect.gen(function* () {
@@ -121,6 +124,7 @@ for (const at of ["lens", "verify"] as const) {
         expect(report.status).toBe("completed")
         expect(provider.started.size).toBeGreaterThan(0)
         let own = 0
+        let security = 0
         for (const id of provider.started) {
           expect(id).not.toBe(report.sessionID)
           yield* completed(host, id, code.id)
@@ -136,10 +140,18 @@ for (const at of ["lens", "verify"] as const) {
             expect(scope.held).toContain(entry)
             own += 1
           }
-          for (const name of ["forensics", "audit", "security", "history"])
+          if (scope?.scope.skills.entry === "lucy-lens-security") {
+            expect((yield* completed(host, id, "agents")).text).toContain(`name="${agents}"`)
+            expect(scope.held).toContain(agents)
+            security += 1
+          } else {
+            expect(events.find((event) => event.toolCallID === "agents")?.state.status).toBe("error")
+          }
+          for (const name of ["forensics", "audit", "release", "compliance", "history"])
             expect(events.find((event) => event.toolCallID === name)?.state.status).toBe("error")
         }
         expect(own).toBeGreaterThan(0)
+        if (at === "lens") expect(security).toBeGreaterThan(0)
       }), variantAdapter(provider.stream))
     }))
   }, 150_000)
