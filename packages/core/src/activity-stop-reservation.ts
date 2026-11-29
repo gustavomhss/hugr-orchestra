@@ -37,6 +37,7 @@ export function make(database: Database.Interface) {
             row.observation.kind !== "tree" || row.observation.identity !== target.treeID ||
             !row.observation.eligible.includes("stop-query") || !row.observation.members.length ||
             new Set(row.observation.members).size !== row.observation.members.length ||
+            row.observation.members.some((member) => !/^[1-9][0-9]{0,9}:[1-9][0-9]{0,19}$/.test(member)) ||
             target.members.some((member) => !row.observation.members.includes(member))) return undefined
           const mark = yield* tx.select().from(ActivitySuspensionLedgerTable).where(eq(ActivitySuspensionLedgerTable.tree_id, target.recordID)).get()
           if (mark && (mark.pending || mark.uncertain.length || !["partial", "resumed", "refused"].includes(mark.phase))) return undefined
@@ -46,6 +47,7 @@ export function make(database: Database.Interface) {
               JSON.stringify([...row.observation.members].filter((member) => !mark.suspended.includes(member)).sort()) !== JSON.stringify(target.members)) return undefined
           } else if ((mark && (mark.suspended.length || mark.uncertain.length)) ||
             JSON.stringify([...row.observation.members].sort()) !== JSON.stringify(target.members)) return undefined
+          if (held.some((item) => item.members.some((member) => row.observation.members.includes(member)))) return undefined
           if (existing.some((item) => item.target === target.recordID || item.tree === target.treeID ||
             !Array.isArray(item.members) || item.members.some((member) => row.observation.members.includes(member)))) return undefined
           held.push({ target_id: target.recordID, tree_id: target.treeID, generation: target.generation, members: [...row.observation.members] })
