@@ -1,0 +1,99 @@
+name: Lucy 0.3.8 original-artifact acceptance
+on:
+  push:
+    branches: [lucy-038-install]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  runtime:
+    name: Original ${{ github.ref_name == 'lucy-038-cli-proof-disabled' && 'CLI' || 'Desktop' }} on ${{ matrix.host }}
+    runs-on: ${{ matrix.host }}
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { host: ubuntu-24.04, target: linux-x64-baseline, desktop: desktop-linux-x64 }
+          - { host: macos-15, target: darwin-arm64, desktop: desktop-mac-arm64 }
+          - { host: windows-2022, target: windows-x64-baseline, desktop: desktop-win-x64 }
+    defaults:
+      run:
+        shell: bash
+    env:
+      SOURCE_SHA: 1339fa1137370c8d09771bde6d88d9aeebd114b3
+      SOURCE_TREE: 970bbd2568b40c0badd09b1b7116314954d2aada
+      PROOF_PRODUCT: ${{ github.ref_name == 'lucy-038-cli-proof-disabled' && 'cli' || 'desktop' }}
+      VERSION: '0.3.8'
+      CLI_RUN_ID: '46310837417'
+      DESKTOP_RUN_ID: '46310983093'
+      TARGET: ${{ matrix.target }}
+      DESKTOP_ARTIFACT: ${{ matrix.desktop }}
+    steps:
+      - name: Set the isolated validation directory
+        run: printf 'VALIDATION_DIR=%s/lucy-release-validation\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Require frozen source and exact original artifact producers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse "$GITHUB_SHA^")" = "$SOURCE_SHA"
+          test "$(git rev-parse "$SOURCE_SHA^{tree}")" = "$SOURCE_TREE"
+          unexpected=$(git diff --name-only "$SOURCE_SHA" HEAD | grep -vE '^(\.github/workflows/release-runtime-smoke\.yml|apps/desktop/test/release-candidate/(install-assets\.py|lucy-cli-proof\.ts))$' || true)
+          test -z "$unexpected"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/release-$VERSION" --jq .object.sha)" = "$SOURCE_SHA"
+          assert_producer() {
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$1" | jq -e \
+              --arg sha "$SOURCE_SHA" --arg repo "$GITHUB_REPOSITORY" --arg branch "release-$VERSION" --arg workflow ".github/workflows/$2.yml" --arg product "$2" \
+              '.head_sha == $sha and .head_repository.full_name == $repo and .head_branch == $branch and .path == $workflow and .event == "workflow_dispatch" and
+               (if $product == "release-cli" then .status == "completed" and .conclusion == "success" else true end)' >/dev/null
+          }
+          assert_producer "$CLI_RUN_ID" release-cli
+          if [ "$PROOF_PRODUCT" = desktop ]; then
+            assert_producer "$DESKTOP_RUN_ID" release-desktop
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$DESKTOP_RUN_ID/jobs?per_page=100" | jq -e \
+              --arg name "build (${DESKTOP_ARTIFACT#desktop-})" \
+              'any(.jobs[]; .name == $name and .status == "completed" and .conclusion == "success")' >/dev/null
+          fi
+      - uses: ./.github/actions/setup-bun
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ env.CLI_RUN_ID }}
+          name: release-archive-${{ matrix.target }}
+          path: ${{ env.VALIDATION_DIR }}/cli-original
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: env.PROOF_PRODUCT == 'desktop'
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ env.DESKTOP_RUN_ID }}
+          name: ${{ matrix.desktop }}
+          path: ${{ env.VALIDATION_DIR }}/desktop-original
+      - name: Prepare the downloaded artifacts and launch Desktop when selected
+        id: install
+        run: |
+          set -euo pipefail
+          if [ "$RUNNER_OS" = Linux ] && [ "$PROOF_PRODUCT" = desktop ]; then
+            xvfb-run -a python apps/desktop/test/release-candidate/install-assets.py
+          else
+            python apps/desktop/test/release-candidate/install-assets.py
+          fi
+      - name: Validate the native roster and embedded Lucy skills from the original artifact
+        if: ${{ !cancelled() && (steps.install.outcome == 'success' || steps.install.outcome == 'failure') }}
+        run: bun apps/desktop/test/release-candidate/lucy-cli-proof.ts
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: lucy-${{ env.PROOF_PRODUCT }}-${{ matrix.target }}
+          path: |
+            ${{ env.VALIDATION_DIR }}/lucy-cli-proof.json
+            ${{ env.VALIDATION_DIR }}/desktop-launch.json
+          if-no-files-found: error
+          retention-days: 30
