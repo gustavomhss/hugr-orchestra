@@ -274,6 +274,7 @@ async function respond(
   handler: (request: Request) => Promise<Response | undefined> | Response | undefined,
   maxBodyBytes: number,
 ) {
+  if (output.destroyed || input.socket.destroyed) return
   const abort = new AbortController()
   output.once("close", () => abort.abort())
   try {
