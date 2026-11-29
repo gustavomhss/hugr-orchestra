@@ -64,3 +64,57 @@ export async function open(native: ProtectedStore, registrations: readonly Pin[]
     },
   }
 }
+
+/** Read only administrator-persisted mappings from the already protected custody root. */
+export async function openProvisioned(root: string, native: ProtectedStore, admitted: readonly string[]): Promise<CapabilityArtifacts.WorktreeProvider | undefined> {
+  const { constants } = await import("node:fs")
+  const fs = await import("node:fs/promises")
+  const path = await import("node:path")
+  const directory = await fs.open(root, constants.O_RDONLY | constants.O_DIRECTORY | constants.O_NOFOLLOW)
+  try {
+    const parent = await directory.stat()
+    if (!parent.isDirectory() || parent.uid !== 0 || (parent.mode & 0o077) !== 0)
+      throw new Error("Unprotected artifact custody root")
+    const file = await fs.open(path.join(root, "artifact-registrations.json"),
+      constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK).catch((error: NodeJS.ErrnoException) => {
+      if (error.code === "ENOENT") return undefined
+      throw error
+    })
+    if (!file) return undefined
+    try {
+      const info = await file.stat()
+      if (!info.isFile() || info.uid !== 0 || (info.mode & 0o077) !== 0 || info.nlink !== 1 ||
+        info.dev !== parent.dev || info.size > 16 * 1024)
+        throw new Error("Unprotected artifact custody registrations")
+      const bytes = Buffer.alloc(info.size + 1)
+      let offset = 0
+      while (offset < bytes.length) {
+        const read = await file.read(bytes, offset, bytes.length - offset, null)
+        if (!read.bytesRead) break
+        offset += read.bytesRead
+      }
+      if (offset !== info.size) throw new Error("Artifact custody registrations changed")
+      const value: unknown = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes.subarray(0, offset)))
+      if (!Array.isArray(value) || value.some((item) => !item || typeof item !== "object" ||
+        Object.keys(item).sort().join(",") !== "expectedIdentity,registrationID,worktreeComponent" ||
+        typeof item.registrationID !== "string" || typeof item.worktreeComponent !== "string" ||
+        typeof item.expectedIdentity !== "string")) throw new Error("Invalid artifact custody registrations")
+      if (value.some((item) => !admitted.includes(item.worktreeComponent)))
+        throw new Error("Artifact custody registration is not admitted")
+      const current = await directory.stat()
+      const reopened = await fs.open(root, constants.O_RDONLY | constants.O_DIRECTORY | constants.O_NOFOLLOW)
+      try {
+        const actual = await reopened.stat()
+        if (actual.dev !== current.dev || actual.ino !== current.ino)
+          throw new Error("Artifact custody root changed")
+      } finally {
+        await reopened.close()
+      }
+      return await open(native, value as Pin[])
+    } finally {
+      await file.close()
+    }
+  } finally {
+    await directory.close()
+  }
+}
