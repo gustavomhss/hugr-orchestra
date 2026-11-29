@@ -1,5 +1,6 @@
 import assert from "node:assert/strict"
 import { createServer } from "node:http"
+import { spawn } from "node:child_process"
 import { chmod, chown, copyFile, lstat, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { dirname, join } from "node:path"
@@ -197,17 +198,21 @@ async function child() {
   const forgedFrame = ActivityPrivateChannel.frame(forgedSecret, crypto.randomUUID(), "desktop-fixture-user")
   forgedSecret.fill(0)
   const forged = ActivityStopBootstrap.encode({ frame: forgedFrame, socketPath: custody.socketPath, token: "a".repeat(64) })
-  const attacker = Bun.spawn([bun, fixtureCLI, "serve", "--hostname", "127.0.0.1", "--port", "39019"], {
-    stdin: "pipe", stdout: "pipe", stderr: "pipe", env: { ...process.env, ...fixtureEnv }, cwd: "/tmp",
+  const attacker = spawn(bun, [fixtureCLI, "serve", "--hostname", "127.0.0.1", "--port", "39019"], {
+    stdio: ["pipe", "pipe", "pipe"], env: { ...process.env, ...fixtureEnv }, cwd: "/tmp",
+  })
+  let attackerOutput = ""
+  attacker.stdout.on("data", (chunk: Buffer) => { attackerOutput += chunk.toString() })
+  attacker.stderr.on("data", (chunk: Buffer) => { attackerOutput += chunk.toString() })
+  const attackerTimer = setTimeout(() => attacker.kill("SIGKILL"), 20_000)
+  const attackerStatus = new Promise<number | null>((resolve, reject) => {
+    attacker.once("error", reject)
+    attacker.once("close", resolve)
   })
   attacker.stdin.end(forged)
-  const attackerOutput = new Response(attacker.stdout).text()
-  const attackerError = new Response(attacker.stderr).text()
-  const attackerTimer = setTimeout(() => attacker.kill("SIGKILL"), 20_000)
-  const attackerStatus = await attacker.exited
+  assert.notEqual(await attackerStatus, 0, "same-UID self-minted V2 bootstrap must be rejected")
   clearTimeout(attackerTimer)
-  assert.notEqual(attackerStatus, 0, "same-UID self-minted V2 bootstrap must be rejected")
-  assert.match((await attackerOutput) + (await attackerError), /Activity Stop bootstrap was refused/)
+  assert.match(attackerOutput, /Activity Stop bootstrap was refused/)
   forged.fill(0)
   forgedFrame.fill(0)
   childStage = "start-owned-server"
