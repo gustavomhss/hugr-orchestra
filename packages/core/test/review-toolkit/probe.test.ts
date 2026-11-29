@@ -65,6 +65,27 @@ async function image(root: string, prefix = ""): Promise<string[]> {
   return nested.flat().sort()
 }
 
+it.live("a commit snapshot retains every byte of a blob larger than Omni's default output buffer", () =>
+  Effect.gen(function* () {
+    expectSpawn(import.meta.path)
+    const fixture = yield* repo
+    const bytes = Buffer.alloc(1024 * 1024 + 218790)
+    bytes[bytes.length - 1] = 0xff
+    yield* Effect.promise(async () => {
+      await writeFile(path.join(fixture.root, "asset.bin"), bytes)
+      await git(fixture.root, "add", "asset.bin")
+      await git(fixture.root, "commit", "-q", "-m", "large binary asset")
+    })
+    yield* Effect.scoped(Effect.gen(function* () {
+      const copy = yield* ReviewScratch.create({ worktree: fixture.root, revision: "HEAD" })
+      const retained = yield* Effect.promise(() => readFile(path.join(copy.root, "asset.bin")))
+      expect(retained.equals(bytes)).toBe(true)
+      expect((yield* Effect.promise(() => readdir(copy.scratch))).some((entry) => entry.startsWith(".merge_file_"))).toBe(false)
+    }))
+    expect((yield* Effect.promise(() => readdir(fixture.root))).some((entry) => entry.startsWith(".merge_file_"))).toBe(false)
+  }), 120_000,
+)
+
 live("regress fails before and passes after, reverting the hunk only in the copy; the worktree stays byte-identical", () =>
   Effect.gen(function* () {
     expectSpawn(import.meta.path)

@@ -88,7 +88,8 @@ const layer = Layer.effect(
         readonly relay: Relay.Interface
         readonly revalidate: Effect.Effect<Effect.Success<ReturnType<typeof RelayWorkflowBinding.revalidate>>, RelayWorkflowBinding.Held>
         readonly checks: ReadonlyMap<string, Effect.Effect<WorkflowSettlementV2.Outcome, unknown>>
-        readonly coldReview: (target?: RelayArm.WorkflowReviewTarget | null) => Effect.Effect<WorkflowSettlementV2.Outcome & { readonly hosted?: HostedReview }, unknown>
+        readonly coldReview: (target?: RelayArm.WorkflowReviewTarget | null, challenge?: string) =>
+          Effect.Effect<WorkflowSettlementV2.Outcome & { readonly hosted?: HostedReview }, unknown>
         readonly verifyPackage: (expectedCases?: readonly RelayArm.WorkflowTestCase[]) => Effect.Effect<Effect.Success<ReturnType<typeof WorkflowSettlementV2.verification>>, unknown>
         readonly host: Pick<WorkflowSettlementV2.Binding, "projectID" | "sessionID" | "directory">
       }) => Effect.Effect<A, E>,

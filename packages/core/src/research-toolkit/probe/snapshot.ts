@@ -2,7 +2,7 @@ export * as ProbeSnapshot from "./snapshot"
 
 import path from "path"
 import { constants } from "fs"
-import { chmod, copyFile, lstat, mkdir, readlink, realpath, symlink, writeFile } from "fs/promises"
+import { chmod, copyFile, lstat, mkdir, readFile, readlink, realpath, symlink, unlink, writeFile } from "fs/promises"
 import { Effect } from "effect"
 import { FSUtil } from "../../fs-util"
 import { ResearchProcess } from "../process"
@@ -50,7 +50,7 @@ export const create = Effect.fn("ProbeSnapshot.create")(function* (input: {
 })
 
 /** Literal blobs of a commit or tree: archive attributes must not omit or rewrite reviewed bytes. */
-const commit = Effect.fnUntraced(function* (repo: string, root: string, revision: string, input: { maxBytes: number }) {
+const commit = Effect.fnUntraced(function* (repo: string, root: string, revision: string, input: { maxBytes: number; scratch: string }) {
   const hash = (yield* ResearchProcess.git(repo, ["rev-parse", "--verify", "--end-of-options", `${revision}^{tree}`]).pipe(
     Effect.mapError(() => denied(`snapshot-revision-unknown: ${revision}`)))).toString("utf8").trim()
   if (!/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(hash)) return yield* denied("snapshot-tree-invalid")
@@ -81,12 +81,20 @@ const commit = Effect.fnUntraced(function* (repo: string, root: string, revision
     return yield* denied("snapshot-tree-path-conflict")
   if (!Number.isSafeInteger(input.maxBytes) || input.maxBytes < 0 || entries.reduce((sum, entry) => sum + entry.size, 0) > input.maxBytes)
     return yield* denied("snapshot-exceeds-scratch-cap")
+  // Omni keeps bounded output before the listener attaches. Git can materialize a large literal blob in owned scratch.
+  const largeBlob = 512 * 1024
+  const gitDir = entries.some((entry) => entry.size > largeBlob)
+    ? (yield* ResearchProcess.git(repo, ["rev-parse", "--absolute-git-dir"]).pipe(Effect.mapError(fail))).toString("utf8").trimEnd()
+    : undefined
+  if (gitDir !== undefined && !path.isAbsolute(gitDir)) return yield* denied("snapshot-git-dir-invalid")
   yield* Effect.promise(() => mkdir(root))
   // Create every parent before any links, including aliases on case-insensitive filesystems.
   yield* Effect.forEach(entries.filter((entry) => !entry.gitlink), (entry) =>
     Effect.promise(() => mkdir(path.dirname(entry.target), { recursive: true })), { concurrency: 8, discard: true })
   const materialize = (entry: (typeof entries)[number]) => Effect.gen(function* () {
-    const blob = yield* ResearchProcess.git(repo, ["cat-file", "blob", entry.hash]).pipe(Effect.mapError(fail))
+    const blob = entry.size > largeBlob && gitDir
+      ? yield* unpack(input.scratch, gitDir, entry.hash, entry.size)
+      : yield* ResearchProcess.git(repo, ["cat-file", "blob", entry.hash]).pipe(Effect.mapError(fail))
     if (blob.length !== entry.size) return yield* denied(`snapshot-blob-size-mismatch: ${entry.path}`)
     if (entry.mode === "120000" && (blob.length === 0 || blob.includes(0)))
       return yield* denied(`snapshot-symlink-invalid: ${entry.path}`)
@@ -99,6 +107,21 @@ const commit = Effect.fnUntraced(function* (repo: string, root: string, revision
   yield* Effect.forEach(entries.filter((entry) => !entry.gitlink && entry.mode !== "120000"), materialize, { concurrency: 8, discard: true })
   yield* Effect.forEach(entries.filter((entry) => entry.mode === "120000"), materialize, { concurrency: 8, discard: true })
   return { revision: hash, dirtyDigest: undefined, paths: entries.map((entry) => entry.path) }
+})
+
+const unpack = Effect.fnUntraced(function* (scratch: string, gitDir: string, hash: string, size: number) {
+  const output = yield* ResearchProcess.git(scratch, [`--git-dir=${gitDir}`, "unpack-file", hash]).pipe(Effect.mapError(fail))
+  const name = output.toString("utf8").trim()
+  if (!/^\.merge_file_[A-Za-z0-9]+$/.test(name)) return yield* denied("snapshot-unpacked-name-invalid")
+  const file = path.join(scratch, name)
+  return yield* Effect.tryPromise({
+    try: async () => {
+      const stat = await lstat(file)
+      if (!stat.isFile() || stat.size !== size) throw new Error("unexpected unpacked file size or type")
+      return await readFile(file)
+    },
+    catch: () => denied("snapshot-unpacked-blob-invalid"),
+  }).pipe(Effect.ensuring(Effect.promise(() => unlink(file).catch(() => undefined))))
 })
 
 /** File clones (clonefile on APFS, reflink where the filesystem has it, else a copy) of the tracked and unignored files. */
