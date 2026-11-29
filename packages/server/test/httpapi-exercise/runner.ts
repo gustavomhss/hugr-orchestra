@@ -128,7 +128,8 @@ function scenarioContext(app: ExerciseApp, directory: string | undefined, authen
         if (!directory) throw new Error("scenario needs a project directory")
         return Bun.write(`${directory}/${name}`, content)
       }).pipe(Effect.asVoid),
-    observe: (method, path, body) =>
+    holdRecovery: app.holdRecovery,
+    observe: (method, path, body, auth) =>
       Effect.promise(async () =>
         capture(
           await app.request(
@@ -136,7 +137,8 @@ function scenarioContext(app: ExerciseApp, directory: string | undefined, authen
               method: method.toUpperCase(),
               headers: {
                 ...(body === undefined ? {} : { "content-type": "application/json" }),
-                ...(authenticated ? { authorization: basic() } : {}),
+                ...(auth === "invalid" ? { authorization: `Basic ${Buffer.from("orchestra:invalid-fixture-password").toString("base64")}` }
+                  : authenticated && auth !== "missing" ? { authorization: basic() } : {}),
               },
               body: body === undefined ? undefined : JSON.stringify(body),
             }),

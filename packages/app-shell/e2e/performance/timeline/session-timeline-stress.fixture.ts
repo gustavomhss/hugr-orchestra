@@ -21,15 +21,19 @@ const words = [
   "vector",
 ]
 
-const sourceID = "ses_smoke_source"
-const targetID = "ses_smoke_target"
-const childID = "ses_smoke_child"
+const sourceID = "ses_smoke_source" as const
+const targetID = "ses_smoke_target" as const
+const childID = "ses_smoke_child" as const
 const directory = "C:/Orchestra/SmokeProject"
 const projectID = "proj_smoke_timeline"
 const model = { providerID: "opencode", modelID: "claude-opus-4-6", variant: "max" }
 
 type MessageInfo = Record<string, unknown> & { id: string; role: "user" | "assistant" }
-type MessagePart = Record<string, unknown> & { id: string; type: string; text?: string; tool?: string }
+type MessagePart = Record<string, unknown> & { id: string; text?: string; tool?: string } & (
+  | { type: "text" | "reasoning"; text: string }
+  | { type: "tool"; tool: string }
+  | { type: "step-start" | "step-finish" | "patch" }
+)
 type Message = { info: MessageInfo; parts: MessagePart[] }
 
 function lorem(seed: number, length: number) {

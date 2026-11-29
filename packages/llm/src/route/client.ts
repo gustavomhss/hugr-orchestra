@@ -3,6 +3,8 @@ import * as Option from "effect/Option"
 import { Auth, type Auth as AuthDef } from "./auth"
 import { Endpoint, type EndpointPatch } from "./endpoint"
 import { RequestExecutor } from "./executor"
+import { RequestAdmission } from "./admission"
+import { RequestMetrics } from "./metrics"
 import type { Framing } from "./framing"
 import { HttpTransport } from "./transport"
 import type { Transport, TransportRuntime } from "./transport"
@@ -296,7 +298,7 @@ function makeFromTransport<Body, Prepared, Frame, Event, State>(
             Stream.tap((event) =>
               Effect.sync(() => {
                 if (LLMEvent.is.finish(event) || LLMEvent.is.providerError(event)) terminal.seen = true
-              }),
+              }).pipe(Effect.andThen(LLMEvent.is.providerError(event) ? RequestMetrics.providerError("stream") : Effect.void)),
             ),
             Stream.concat(
               Stream.suspend(() =>
@@ -442,6 +444,7 @@ export const layer: Layer.Layer<Service, never, RequestExecutor.Service> = Layer
     const stream = streamRequestWith({
       http: yield* RequestExecutor.Service,
       webSocket: Option.getOrUndefined(yield* Effect.serviceOption(WebSocketExecutor.Service)),
+      admission: Option.getOrUndefined(yield* Effect.serviceOption(RequestAdmission.Service)) ?? RequestAdmission.make(),
     })
     return Service.of({ prepare: prepareWith as Interface["prepare"], stream, generate: generateWith(stream) })
   }),

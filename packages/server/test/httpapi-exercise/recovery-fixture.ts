@@ -1,0 +1,32 @@
+import { Database } from "@orchestra/core/database/database"
+import type { Host } from "@orchestra/core/host"
+import { SessionRecovery } from "@orchestra/core/session/recovery"
+import { SessionSchema } from "@orchestra/core/session/schema"
+import { Effect, Exit, Layer } from "effect"
+import { check } from "./assertions"
+
+/** Seeds durable evidence through the real journal; no route, recovery service or response is replaced. */
+export function recoveryFixture() {
+  const state: { database?: Database.Interface } = {}
+  const contribution: Host.Contribution = {
+    id: "httpapi-recovery-evidence",
+    // The root supplies this very Database to the handlers and the execution coordinator as well.
+    references: Layer.effectDiscard(Effect.gen(function* () {
+      state.database = yield* Database.Service
+    })),
+  }
+  return {
+    contribution,
+    hold: (id: string) => Effect.gen(function* () {
+      check(state.database !== undefined, "recovery seed requires an initialized HTTP application")
+      const db = state.database.db
+      const attempt = yield* SessionRecovery.begin(db, SessionSchema.ID.make(id), 1)
+      yield* SessionRecovery.dispatch(db, attempt)
+      const callID = "httpapi-unobserved-call"
+      yield* SessionRecovery.tool(db, attempt, { callID, name: "external_write", executor: "host" })
+      check(yield* SessionRecovery.finish(db, attempt, Exit.fail("fixture interrupted before receiving a tool result")),
+        "the real journal must retain a hold for the unobserved tool")
+      return { attemptID: attempt.id, callID }
+    }).pipe(Effect.orDie),
+  }
+}

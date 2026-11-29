@@ -14,6 +14,7 @@ import { Board } from "@orchestra/core/board/board"
 import { FSUtil } from "@orchestra/core/fs-util"
 import { AppProcess } from "@orchestra/core/process"
 import { Npm } from "@orchestra/core/npm"
+import { Observability } from "@orchestra/core/observability"
 import { GitCli } from "@orchestra/core/git-cli"
 import { Global } from "@orchestra/core/global"
 import { Installation } from "@orchestra/core/installation/service"
@@ -22,7 +23,7 @@ import { Host } from "@orchestra/core/host"
 import { PermissionSaved } from "@orchestra/core/permission/saved"
 import { PtyTicket } from "@orchestra/core/pty/ticket"
 import { ScheduledTask } from "@orchestra/core/scheduled-task"
-import { SessionV2 } from "@orchestra/core/session"
+import { SessionRecoveryControl, SessionV2 } from "@orchestra/core/session"
 import { SessionProcess } from "@orchestra/core/session-process"
 import { MoveSession } from "@orchestra/core/control-plane/move-session"
 import { TaskBackground } from "@orchestra/core/tool/task-background"
@@ -61,12 +62,14 @@ import type { CapabilityConnectionSetupContract } from "@orchestra/core/capabili
 const applicationServices = LayerNode.group([
   Database.node,
   EventV2.node,
+  Observability.metricsNode,
   httpClient,
   ToolOutputStore.cleanupNode,
   ResearchArtifacts.node,
   SessionV2.node,
   SessionExecution.node,
   SessionSubagentModels.node,
+  SessionRecoveryControl.node,
   SessionProcess.node,
   MoveSession.node,
   TaskBackground.node,

@@ -3,7 +3,9 @@ import os from "os"
 import { randomBytes, randomUUID } from "crypto"
 import { mkdir, readFile, rm, stat, utimes, writeFile } from "fs/promises"
 import { Hash } from "./hash"
-import { Effect } from "effect"
+import { Context, Effect, Exit, Layer, Scope } from "effect"
+import { SqlClient } from "effect/unstable/sql/SqlClient"
+import { classifySqliteError } from "effect/unstable/sql/SqlError"
 
 export type FlockGlobal = {
   state: string
@@ -47,6 +49,68 @@ export namespace Flock {
     maxDelayMs?: number
     onWait?: Wait
   }
+
+  export type ExclusiveOptions = Pick<Options, "dir" | "timeoutMs" | "baseDelayMs" | "maxDelayMs" | "onWait">
+
+  /**
+   * A scoped OS lock for critical sections that must survive a paused owner. SQLite owns a dedicated,
+   * stable inode: no heartbeat, stale eviction or unlink. Interrupting the acquiring fiber cancels its
+   * bounded wait; closing the caller's scope rolls back before closing the connection.
+   */
+  export const exclusive = Effect.fn("Flock.exclusive")(function* (key: string, input: ExclusiveOptions = {}) {
+    const timeout = input.timeoutMs ?? defaultOpts.timeoutMs
+    const baseDelay = input.baseDelayMs ?? defaultOpts.baseDelayMs
+    const maxDelay = input.maxDelayMs ?? defaultOpts.maxDelayMs
+    if (![timeout, baseDelay, maxDelay].every((value) => Number.isFinite(value) && value > 0))
+      return yield* Effect.fail(new Error("exclusive-lock-unavailable"))
+
+    const scope = yield* Effect.acquireRelease(Scope.make("sequential"), (scope, exit) => Scope.close(scope, exit))
+    return yield* Effect.gen(function* () {
+      const dir = input.dir ?? root()
+      yield* Effect.tryPromise(() => mkdir(dir, { recursive: true, mode: 0o700 }))
+      // Keep the SQLite driver out of ordinary directory-lock callers, and honor the Bun/Node condition.
+      const { layer } = yield* Effect.tryPromise(() => import("#sqlite"))
+      const services = yield* Layer.buildWithScope(layer({
+        filename: path.join(dir, `${Hash.fast(key)}.exclusive.sqlite`), disableWAL: true,
+      }), scope)
+      const sql = Context.get(services, SqlClient)
+      yield* sql.unsafe("PRAGMA busy_timeout = 0")
+      const attempt = sql.unsafe("PRAGMA journal_mode = DELETE").pipe(
+        Effect.andThen(sql.unsafe("BEGIN EXCLUSIVE")),
+        Effect.as(true),
+        Effect.catchCause((cause) => {
+          // The Node driver can throw while preparing a statement. Retry only SQLite's actual lock
+          // codes in either channel; corruption, permissions and programming failures must fail closed.
+          const busy = cause.reasons.length > 0 && cause.reasons.every((reason) =>
+            reason._tag === "Fail" ? reason.error.reason._tag === "LockTimeoutError"
+              : reason._tag === "Die" && classifySqliteError(reason.defect)._tag === "LockTimeoutError")
+          return busy ? Effect.succeed(false) : Effect.failCause(cause)
+        }),
+      )
+      const started = mono()
+      let count = 0
+      let delay = baseDelay
+      while (!(yield* attempt)) {
+        count += 1
+        const ms = jitter(delay)
+        yield* Effect.tryPromise(() => Promise.resolve(input.onWait?.({
+          key, attempt: count, delay: ms, waited: mono() - started,
+        })))
+        yield* Effect.sleep(ms)
+        delay = Math.min(maxDelay, Math.floor(delay * 1.7))
+      }
+      // Registered after the connection's scope, so rollback runs first even when a caller fails.
+      yield* Scope.addFinalizer(scope, sql.unsafe("ROLLBACK").pipe(
+        Effect.catchCause(() => Effect.die(new Error("exclusive-lock-release-failed"))),
+      ))
+    }).pipe(
+      Effect.timeout(timeout),
+      Effect.catchCause((cause) => cause.reasons.some((reason) => reason._tag === "Interrupt")
+        ? Effect.failCause(cause)
+        : Effect.fail(new Error("exclusive-lock-unavailable"))),
+      Effect.onExit((exit) => Exit.isFailure(exit) ? Scope.close(scope, exit) : Effect.void),
+    )
+  })
 
   type Opts = {
     staleMs: number

@@ -4,7 +4,7 @@ import { lstat, mkdtemp } from "fs/promises"
 import path from "path"
 import { Effect } from "effect"
 import type { ActivityQuarantineCustody } from "./activity-quarantine-custody"
-import { Omni } from "./omni"
+import { ActivityQuarantineNative } from "./activity-quarantine-native"
 
 const MAX_BYTES = 16 * 1024 * 1024
 let custody: {
@@ -30,7 +30,7 @@ export function eligible(bytes: number) {
 export async function capture(file: string) {
   const binding = custody
   if (!binding) return undefined
-  const native = await Omni.quarantine().catch(() => undefined)
+  const native = await ActivityQuarantineNative.quarantine().catch(() => undefined)
   if (!native?.quarantineRenameExclusive) return undefined
   const stat = await lstat(file).catch(() => undefined)
   if (!stat?.isFile() || stat.nlink !== 1 || stat.size > MAX_BYTES) return undefined

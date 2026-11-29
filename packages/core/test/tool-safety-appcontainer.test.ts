@@ -304,6 +304,8 @@ windows("an exact endpoint grant reaches only its upstream, through the broker, 
     expect(built.exitCode, built.stderr.toString()).toBe(0)
     const profile = {
       requireSandbox: true, writeRoots: [f.workspace],
+      // These two fixture inputs are explicit grants; arbitrary command environment stays omitted.
+      environment: { inherit: ["ORCHESTRA_DIALER_TEST_ADDRESS", "ORCHESTRA_DIALER_TEST_OTHER"] },
       sandbox: { enabled: true, allowedLoopbackEndpoints: [{ directory: f.workspace, host: "127.0.0.1" as const, port: granted }] },
     } satisfies ToolSafety.Profile
     // Through pwsh, as the shell tool runs a toolkit engine.

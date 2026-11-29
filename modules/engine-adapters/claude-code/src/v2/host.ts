@@ -21,6 +21,7 @@ import { ClaudeCodeOutput } from "./output"
 import { ClaudeCodeRecord } from "./record"
 import { ClaudeCodeEvents } from "./events"
 import { ClaudeCodeContext } from "./context"
+import { ClaudeCodeDelivery } from "./delivery"
 import { settleHook, type Decision } from "./tool-hooks"
 
 export const ID = "claude-code"
@@ -169,14 +170,11 @@ export const make = Effect.gen(function* () {
           yield* Effect.promise(() => tails.get(turn.session.id)?.done ?? Promise.resolve())
           const stored = yield* turn.state.get
           const state = ClaudeCodeTranscript.record(stored) ? stored : {}
-          const delivered = Array.isArray(state.delivered) ? state.delivered.filter((id) => typeof id === "string") : []
-          const pending = turn.history.flatMap((message) =>
-            ["user", "synthetic", "shell", "compaction"].includes(message.type) && !delivered.includes(message.id) ? [message] : [],
-          )
+          const delivery = ClaudeCodeDelivery.select(turn, state)
+          const pending = delivery.pending
           // System Context changes published after the baseline (`ContextUpdated`) reach history as `system` messages;
           // the baseline alone would leave Claude Code on the session's first context until a compaction.
-          const updates = turn.history.flatMap((message) => (message.type === "system" ? [message] : []))
-          const unsent = updates.filter((message) => !delivered.includes(message.id))
+          const unsent = delivery.unsent
           const lowered = yield* Effect.try({ try: () => pending.flatMap(ClaudeCodeContext.input), catch: (error) => error }).pipe(Effect.result)
           if (lowered._tag === "Failure") return Stream.make(LLMEvent.providerError({ message: String(lowered.failure) }))
           const prompt = ClaudeCodeContext.prompt(lowered.success)
@@ -187,7 +185,7 @@ export const make = Effect.gen(function* () {
           // billing) leaves the prompt to be sent again.
           const progress = { handed: false, answered: false, resulted: false }
           // `turn.tools` is already narrowed to the Session's scope by the runner.
-          const served = turn.tools.filter((tool) => !ClaudeHostOptions.UNSERVED.has(tool.name))
+          const served = turn.terminal ? [] : turn.tools.filter((tool) => !ClaudeHostOptions.UNSERVED.has(tool.name))
           const scope = turn.scope
           // The question never reaches `authorize`; Orchestra names it `question`.
           const outside = (tool: string) =>
@@ -224,6 +222,7 @@ export const make = Effect.gen(function* () {
             // Never rejects: a defect, a throw or an abort in Orchestra's own check refuses the call (fail closed).
             const made: Promise<Decision> = Promise.resolve()
               .then((): Decision | Promise<Decision> => {
+                if (turn.terminal) return { allow: false, reason: ExecutionHost.TERMINAL_TOOLS }
                 if (ClaudeHostOptions.SUBAGENT_TOOLS.includes(tool)) return { allow: false, reason: SUBAGENTS_REFUSED }
                 // An agent whose rules deny `*` still reaches the Orchestra tools it holds, which sit behind ToolSearch.
                 if (tool === TOOL_SEARCH) return { allow: true }
@@ -247,6 +246,7 @@ export const make = Effect.gen(function* () {
                   turn.authorize({
                     callID: toolUseID,
                     tool,
+                    projectedName: ClaudeCodeRecord.shown(tool, input).name,
                     ...permission(tool, input, turn.session.location.directory),
                     filesystem,
                     safety: safetyCall(tool, input),
@@ -284,7 +284,7 @@ export const make = Effect.gen(function* () {
           const gate: HookCallback = (input, _toolUseID, options) => {
             if (input.hook_event_name !== "PreToolUse") return Promise.resolve({})
             // The question needs the owner, so it is left to `canUseTool`, where its answers can be returned.
-            if (input.tool_name === "AskUserQuestion") return Promise.resolve({})
+            if (!turn.terminal && input.tool_name === "AskUserQuestion") return Promise.resolve({})
             const args = ClaudeCodeTranscript.record(input.tool_input) ? input.tool_input : {}
             return decide(input.tool_name, args, input.tool_use_id, options.signal).then((decision) => ({
               hookSpecificOutput: decision.allow
@@ -297,6 +297,7 @@ export const make = Effect.gen(function* () {
             }))
           }
           const canUseTool: CanUseTool = (tool, input, options) => {
+            if (turn.terminal) return Promise.resolve({ behavior: "deny" as const, message: ExecutionHost.TERMINAL_TOOLS })
             if (tool === "AskUserQuestion" && outside(tool)) return Promise.resolve({ behavior: "deny" as const, message: OUTSIDE_SCOPE })
             if (tool === "AskUserQuestion") return ask(input, options.toolUseID, options.signal)
             return decide(tool, input, options.toolUseID, options.signal).then((decision) =>
@@ -323,7 +324,7 @@ export const make = Effect.gen(function* () {
               (text) => text,
               () => undefined,
             ).then((text) => {
-              const joined = [contextText, ...updates.map((message) => message.text), text].filter(Boolean).join("\n\n")
+              const joined = [contextText, ...delivery.updates.map((message) => message.text), text].filter(Boolean).join("\n\n")
               return joined ? { hookSpecificOutput: { hookEventName: "SessionStart" as const, additionalContext: joined } } : {}
             })
           }
@@ -335,11 +336,7 @@ export const make = Effect.gen(function* () {
             return Effect.runPromise(
               turn.memory.archive({ summary: input.compact_summary, trigger: input.trigger, nativeSessionID: input.session_id, messageID }).pipe(
                 Effect.andThen(Effect.sync(() => owned.add(messageID))),
-                Effect.andThen(turn.state.update((value) => {
-                  const record = ClaudeCodeTranscript.record(value) ? value : {}
-                  const prior = Array.isArray(record.delivered) ? record.delivered : []
-                  return { ...record, delivered: [...new Set([...prior, ...owned])] }
-                })),
+                Effect.andThen(turn.state.update((value) => delivery.acknowledge(value, owned))),
                 // Once published, ownership must be saved even if the hook's caller is cancelled between these writes.
                 Effect.uninterruptible,
               ),
@@ -355,9 +352,8 @@ export const make = Effect.gen(function* () {
           const failure: { uuid?: string; message?: string } = {}
           const deliver = (sessionId: string) =>
             turn.state.update((value) => ({
-              ...(ClaudeCodeTranscript.record(value) ? value : {}),
+              ...delivery.acknowledge(value, [...pending.map((item) => item.id), ...owned, ...consumed, ...(context.updated ? unsent.map((item) => item.id) : [])]),
               sessionId,
-              delivered: [...new Set([...delivered, ...pending.map((item) => item.id), ...owned, ...consumed, ...(context.updated ? unsent.map((item) => item.id) : [])])],
               ...(context.sent ? { contextHash } : {}),
             }))
           // The reasoning picker's level, when it is one Claude Code accepts.
@@ -383,6 +379,7 @@ export const make = Effect.gen(function* () {
             settingSources: [...ClaudeHostOptions.SETTING_SOURCES],
             settings: ClaudeHostOptions.instructionSettings(turn.instructionFiles),
             permissionMode: "default",
+            ...(turn.terminal ? { tools: [] } : {}),
             canUseTool,
             hooks: {
               PreToolUse: [{ hooks: [gate] }],
@@ -423,15 +420,10 @@ export const make = Effect.gen(function* () {
               // A taken prompt that was answered, or whose turn ended without a result, is in Claude Code's transcript.
               const settle = Effect.suspend(() =>
                 progress.handed && (progress.answered || !progress.resulted)
-                  ? turn.state.update((value) => {
-                      const record = ClaudeCodeTranscript.record(value) ? value : {}
-                      const prior = Array.isArray(record.delivered) ? record.delivered : []
-                      return {
-                        ...record,
-                        delivered: [...new Set([...prior, ...pending.map((item) => item.id), ...owned, ...consumed, ...(context.updated ? unsent.map((item) => item.id) : [])])],
+                  ? turn.state.update((value) => ({
+                        ...delivery.acknowledge(value, [...pending.map((item) => item.id), ...owned, ...consumed, ...(context.updated ? unsent.map((item) => item.id) : [])]),
                         ...(context.sent ? { contextHash } : {}),
-                      }
-                    })
+                    }))
                   : Effect.void,
               )
               if (!live.keep) return stopped(live, turn, "the provider turn ended before completion; closing its query may stop this work").pipe(

@@ -4,6 +4,36 @@ import type { ActivityQuarantine } from "./activity-quarantine"
 import { ActivityQuarantineExecutor } from "./activity-quarantine-executor"
 import { Omni } from "./omni"
 
+export type Quarantine = {
+  quarantineInspect: (path: string) => Promise<string | null>
+  quarantineRename: (source: string, destination: string, identity: string) => Promise<string>
+  quarantineRenameExclusive?: (source: string, destination: string, identity: string) => Promise<string | null>
+  quarantineDispose?: (path: string, identity: string) => Promise<void>
+}
+
+/** Private hooks from the bundled Windows addon. A missing capability refuses the operation. */
+export async function quarantine(): Promise<Quarantine | undefined> {
+  if (process.platform !== "win32") return undefined
+  const binding = await Omni.load()
+  if ("quarantineInspect" in binding && typeof binding.quarantineInspect === "function" &&
+    "quarantineRename" in binding && typeof binding.quarantineRename === "function") {
+    const native = binding as typeof binding & Quarantine & {
+      quarantineDisposeAvailable?: () => boolean
+      quarantineRenameExclusiveAvailable?: () => boolean
+    }
+    return {
+      quarantineInspect: native.quarantineInspect,
+      quarantineRename: native.quarantineRename,
+      ...(typeof native.quarantineDispose === "function" &&
+        typeof native.quarantineDisposeAvailable === "function" && native.quarantineDisposeAvailable()
+        ? { quarantineDispose: native.quarantineDispose } : {}),
+      ...(typeof native.quarantineRenameExclusive === "function" &&
+        typeof native.quarantineRenameExclusiveAvailable === "function" && native.quarantineRenameExclusiveAvailable()
+        ? { quarantineRenameExclusive: native.quarantineRenameExclusive } : {}),
+    }
+  }
+}
+
 /** Acquired only from the server's durable registration while new claims are excluded. */
 export type Lease = Readonly<{
   originalPath: string
@@ -24,7 +54,7 @@ export async function execute(
   transition: ActivityQuarantine.Transition,
 ) {
   if (transition === "empty") return "Refused"
-  const native = await Omni.quarantine().catch(() => undefined)
+  const native = await quarantine().catch(() => undefined)
   if (!native) return "Refused"
   const captured = { ...target }
   const lease = await acquire(captured, transition).catch(() => undefined)
@@ -67,7 +97,7 @@ export async function executeEmpty(
   targets: readonly ActivityQuarantineExecutor.Target[],
   currentRows: Parameters<typeof ActivityQuarantine.emptyTargets>[0],
 ) {
-  const native = await Omni.quarantine().catch(() => undefined)
+  const native = await quarantine().catch(() => undefined)
   if (!native?.quarantineDispose) return "Refused"
   const dispose = native.quarantineDispose
   const leases = new Map<string, Lease>()
@@ -101,7 +131,7 @@ export async function executeEmpty(
   }
 }
 
-async function inspect(native: Omni.Quarantine, path: string): Promise<ActivityQuarantine.Reading> {
+async function inspect(native: Quarantine, path: string): Promise<ActivityQuarantine.Reading> {
   const identity = await native.quarantineInspect(path).catch(() => undefined)
   if (identity === null) return { state: "absent" }
   return identity ? { state: "present", identity } : { state: "unavailable" }

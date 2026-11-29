@@ -1,0 +1,932 @@
+{
+  "schemaVersion": 1,
+  "collectedAt": "2026-11-29T07:01:48.137Z",
+  "repository": "gustavomhss/hugr-orchestra",
+  "dispatch": {
+    "schemaVersion": 1,
+    "purpose": "Production follow/smoke regression qualification after the timeline resize repair",
+    "sourceLocal": "3828f8dfe81aa1be5d3436541e7eb84d9a5c383f",
+    "sourceRemote": "7e4abbbf262d03e1e52433a087ca274a23a890b8",
+    "sourceTree": "dbaec606b39e2a5b281520fde26757d53e3d38b9",
+    "snapshotTree": "0c6845447e7b4748cd4bc6de10b73b00561cc59f",
+    "manifest": "/workspace/scratch/87763334b064/publish/ui-follow-3828f8df/manifest.json",
+    "request": "/workspace/scratch/87763334b064/publish/ui-follow-3828f8df/request.json",
+    "validation": "/workspace/scratch/87763334b064/publish/ui-follow-3828f8df/validation.json",
+    "branch": "ci-run-linux-eng-ui-follow-3828f8df",
+    "hosts": [
+      "ubuntu-24.04"
+    ],
+    "selectedFiles": [
+      "e2e/regression/session-timeline-follow.spec.ts",
+      "e2e/smoke/session-timeline.spec.ts"
+    ],
+    "identity": [
+      {
+        "path": "packages/app-shell/e2e/regression/session-timeline-follow.spec.ts",
+        "gitBlob": "049841cf1bdc6431a4d2f8980e71303e2efa153b",
+        "sha256": "aa96ce7da141fd305ecd0e947be6dd1031d908fae7d798e8b6851fb5b9ce0f37"
+      },
+      {
+        "path": "packages/app-shell/e2e/smoke/session-timeline.spec.ts",
+        "gitBlob": "f275e8675ef321a5d31397fe6b8c0b89f5131068",
+        "sha256": "c36104d7a7eb7905909ec429ec6e68c02ea9db235e15c3052f4a2157ef41e652"
+      },
+      {
+        "path": "packages/app-shell/e2e/playwright.production.config.ts",
+        "gitBlob": "84dbab99cf1d6d28b2f1b3ba7e688809b0eb74d1",
+        "sha256": "3e56c9dff35df9188bfeabe79d5a1093f64ae5c582f0132d2f3486a8ea84a7d1"
+      },
+      {
+        "path": "packages/app-shell/playwright.config.ts",
+        "gitBlob": "588ed489cca8ec4d55f97d27c8b24dd5bb0b56bd",
+        "sha256": "75653cee9b72d1694707064bb21e8579ee60bd0e1ce7c550e9564f7c007cab43"
+      },
+      {
+        "path": ".github/workflows/test-ci.yml",
+        "gitBlob": "34f571b51869b039d0504605960549032bc84877",
+        "sha256": "30b4208140665d714aa65944a3d66c46106979d29296d4aa486c269617d01d5d"
+      }
+    ],
+    "workers": 1,
+    "retries": 0,
+    "repeatEach": 1,
+    "originalScenarioTimeoutsPreserved": true,
+    "canonicalJobMinutes": 45,
+    "harnessOverlays": [],
+    "testsExecutedLocally": false,
+    "published": true,
+    "qualificationBoundary": "Separate from the 6-case/90-trial matched benchmark; preserves the complete R28 production source and original production E2E config.",
+    "snapshotSHA": "f2d1c4fd941c9152cc17c5210021bff169ff35c8",
+    "publishedAt": "2026-11-29T06:56:36.059Z",
+    "publication": {
+      "branch": "ci-run-linux-eng-ui-follow-3828f8df"
+    }
+  },
+  "run": {
+    "id": 46235730251,
+    "name": "test-ci",
+    "node_id": "WFR_kwLOU78kOs8AAAAKw91BSw",
+    "head_branch": "ci-run-linux-eng-ui-follow-3828f8df",
+    "head_sha": "f2d1c4fd941c9152cc17c5210021bff169ff35c8",
+    "path": ".github/workflows/test-ci.yml",
+    "display_title": "test(app): qualify production timeline follow and cached scrolling",
+    "run_number": 8733,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "workflow_id": 375813162,
+    "check_suite_id": 125072472253,
+    "check_suite_node_id": "CS_kwDOU78kOs8AAAAdHuZ4vQ",
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46235730251",
+    "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46235730251",
+    "pull_requests": [],
+    "created_at": "2026-11-29T06:56:37Z",
+    "updated_at": "2026-11-29T07:01:25Z",
+    "actor": {
+      "login": "gustavomhss",
+      "id": 228147811,
+      "node_id": "U_kgDODZlCYw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/228147811?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/gustavomhss",
+      "html_url": "https://github.com/gustavomhss",
+      "followers_url": "https://api.github.com/users/gustavomhss/followers",
+      "following_url": "https://api.github.com/users/gustavomhss/following{/other_user}",
+      "gists_url": "https://api.github.com/users/gustavomhss/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/gustavomhss/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/gustavomhss/subscriptions",
+      "organizations_url": "https://api.github.com/users/gustavomhss/orgs",
+      "repos_url": "https://api.github.com/users/gustavomhss/repos",
+      "events_url": "https://api.github.com/users/gustavomhss/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/gustavomhss/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "run_attempt": 1,
+    "referenced_workflows": [],
+    "run_started_at": "2026-11-29T06:56:37Z",
+    "triggering_actor": {
+      "login": "gustavomhss",
+      "id": 228147811,
+      "node_id": "U_kgDODZlCYw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/228147811?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/gustavomhss",
+      "html_url": "https://github.com/gustavomhss",
+      "followers_url": "https://api.github.com/users/gustavomhss/followers",
+      "following_url": "https://api.github.com/users/gustavomhss/following{/other_user}",
+      "gists_url": "https://api.github.com/users/gustavomhss/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/gustavomhss/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/gustavomhss/subscriptions",
+      "organizations_url": "https://api.github.com/users/gustavomhss/orgs",
+      "repos_url": "https://api.github.com/users/gustavomhss/repos",
+      "events_url": "https://api.github.com/users/gustavomhss/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/gustavomhss/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "jobs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46235730251/jobs",
+    "logs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46235730251/logs",
+    "check_suite_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/check-suites/125072472253",
+    "artifacts_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46235730251/artifacts",
+    "cancel_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46235730251/cancel",
+    "rerun_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46235730251/rerun",
+    "previous_attempt_url": null,
+    "workflow_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/workflows/375813162",
+    "head_commit": {
+      "id": "f2d1c4fd941c9152cc17c5210021bff169ff35c8",
+      "tree_id": "0c6845447e7b4748cd4bc6de10b73b00561cc59f",
+      "message": "test(app): qualify production timeline follow and cached scrolling\n\nComplete source 7e4abbbf262d03e1e52433a087ca274a23a890b8, tree dbaec606b39e2a5b281520fde26757d53e3d38b9.\nSelect the existing session-timeline-follow and session-timeline smoke specs in the original production config.\nOne worker, zero retries, one repetition; existing assertions, scenario deadlines, current canonical workflow and Omni controls preserved.\nSeparate regression qualification from the 6-case/90-trial matched benchmark. No harness or production overlay.",
+      "timestamp": "2026-11-29T06:56:31Z",
+      "author": {
+        "name": "gustavomhss",
+        "email": "gmhelmold@gmail.com"
+      },
+      "committer": {
+        "name": "gustavomhss",
+        "email": "gmhelmold@gmail.com"
+      }
+    },
+    "repository": {
+      "id": 1405035578,
+      "node_id": "R_kgDOU78kOg",
+      "name": "hugr-orchestra",
+      "full_name": "gustavomhss/hugr-orchestra",
+      "private": false,
+      "owner": {
+        "login": "gustavomhss",
+        "id": 228147811,
+        "node_id": "U_kgDODZlCYw",
+        "avatar_url": "https://avatars.githubusercontent.com/u/228147811?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/gustavomhss",
+        "html_url": "https://github.com/gustavomhss",
+        "followers_url": "https://api.github.com/users/gustavomhss/followers",
+        "following_url": "https://api.github.com/users/gustavomhss/following{/other_user}",
+        "gists_url": "https://api.github.com/users/gustavomhss/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/gustavomhss/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/gustavomhss/subscriptions",
+        "organizations_url": "https://api.github.com/users/gustavomhss/orgs",
+        "repos_url": "https://api.github.com/users/gustavomhss/repos",
+        "events_url": "https://api.github.com/users/gustavomhss/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/gustavomhss/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/gustavomhss/hugr-orchestra",
+      "description": "HuGR Orchestra (canonical)",
+      "fork": false,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra",
+      "forks_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/forks",
+      "keys_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/teams",
+      "hooks_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/hooks",
+      "issue_events_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/events",
+      "assignees_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/tags",
+      "blobs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/languages",
+      "stargazers_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/stargazers",
+      "contributors_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/contributors",
+      "subscribers_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/subscribers",
+      "subscription_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/subscription",
+      "commits_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/merges",
+      "archive_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/downloads",
+      "issues_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/labels{/name}",
+      "releases_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/deployments"
+    },
+    "head_repository": {
+      "id": 1405035578,
+      "node_id": "R_kgDOU78kOg",
+      "name": "hugr-orchestra",
+      "full_name": "gustavomhss/hugr-orchestra",
+      "private": false,
+      "owner": {
+        "login": "gustavomhss",
+        "id": 228147811,
+        "node_id": "U_kgDODZlCYw",
+        "avatar_url": "https://avatars.githubusercontent.com/u/228147811?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/gustavomhss",
+        "html_url": "https://github.com/gustavomhss",
+        "followers_url": "https://api.github.com/users/gustavomhss/followers",
+        "following_url": "https://api.github.com/users/gustavomhss/following{/other_user}",
+        "gists_url": "https://api.github.com/users/gustavomhss/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/gustavomhss/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/gustavomhss/subscriptions",
+        "organizations_url": "https://api.github.com/users/gustavomhss/orgs",
+        "repos_url": "https://api.github.com/users/gustavomhss/repos",
+        "events_url": "https://api.github.com/users/gustavomhss/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/gustavomhss/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/gustavomhss/hugr-orchestra",
+      "description": "HuGR Orchestra (canonical)",
+      "fork": false,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra",
+      "forks_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/forks",
+      "keys_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/teams",
+      "hooks_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/hooks",
+      "issue_events_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/events",
+      "assignees_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/tags",
+      "blobs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/languages",
+      "stargazers_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/stargazers",
+      "contributors_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/contributors",
+      "subscribers_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/subscribers",
+      "subscription_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/subscription",
+      "commits_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/merges",
+      "archive_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/downloads",
+      "issues_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/labels{/name}",
+      "releases_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/deployments"
+    }
+  },
+  "jobs": [
+    {
+      "id": 141261216054,
+      "run_id": 46235730251,
+      "workflow_name": "test-ci",
+      "head_branch": "ci-run-linux-eng-ui-follow-3828f8df",
+      "run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46235730251",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOU78kOs8AAAAg49MZNg",
+      "head_sha": "f2d1c4fd941c9152cc17c5210021bff169ff35c8",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/jobs/141261216054",
+      "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46235730251/job/141261216054",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-29T06:56:37Z",
+      "started_at": "2026-11-29T06:56:40Z",
+      "completed_at": "2026-11-29T07:01:15Z",
+      "name": "test (ubuntu-24.04)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T06:56:41Z",
+          "completed_at": "2026-11-29T06:56:43Z"
+        },
+        {
+          "name": "Checkout repository",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T06:56:43Z",
+          "completed_at": "2026-11-29T06:56:49Z"
+        },
+        {
+          "name": "Assert Linux ARM64",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 3,
+          "started_at": "2026-11-29T06:56:49Z",
+          "completed_at": "2026-11-29T06:56:49Z"
+        },
+        {
+          "name": "Assert macOS arm64",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-11-29T06:56:49Z",
+          "completed_at": "2026-11-29T06:56:49Z"
+        },
+        {
+          "name": "Setup request validator Node",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T06:56:49Z",
+          "completed_at": "2026-11-29T06:56:53Z"
+        },
+        {
+          "name": "Read request",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T06:56:53Z",
+          "completed_at": "2026-11-29T06:56:53Z"
+        },
+        {
+          "name": "Setup Java for the ORT evaluator fixture",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7,
+          "started_at": "2026-11-29T06:56:53Z",
+          "completed_at": "2026-11-29T06:56:53Z"
+        },
+        {
+          "name": "Fetch source history for Script fixtures",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8,
+          "started_at": "2026-11-29T06:56:53Z",
+          "completed_at": "2026-11-29T06:56:53Z"
+        },
+        {
+          "name": "Setup Bun",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-11-29T06:56:53Z",
+          "completed_at": "2026-11-29T06:57:37Z"
+        },
+        {
+          "name": "ripgrep",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-11-29T06:57:37Z",
+          "completed_at": "2026-11-29T06:57:37Z"
+        },
+        {
+          "name": "Setup Playwright Node",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-11-29T06:57:37Z",
+          "completed_at": "2026-11-29T06:57:37Z"
+        },
+        {
+          "name": "Install Chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-11-29T06:57:37Z",
+          "completed_at": "2026-11-29T06:58:00Z"
+        },
+        {
+          "name": "Linux sandbox dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-11-29T06:58:00Z",
+          "completed_at": "2026-11-29T06:58:05Z"
+        },
+        {
+          "name": "Setup Python",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 14,
+          "started_at": "2026-11-29T06:58:05Z",
+          "completed_at": "2026-11-29T06:58:05Z"
+        },
+        {
+          "name": "Install Python test dependencies",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 15,
+          "started_at": "2026-11-29T06:58:05Z",
+          "completed_at": "2026-11-29T06:58:05Z"
+        },
+        {
+          "name": "Configure git identity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T06:58:05Z",
+          "completed_at": "2026-11-29T06:58:05Z"
+        },
+        {
+          "name": "Export requested environment",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T06:58:05Z",
+          "completed_at": "2026-11-29T06:58:05Z"
+        },
+        {
+          "name": "omni binaries",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-11-29T06:58:05Z",
+          "completed_at": "2026-11-29T06:58:06Z"
+        },
+        {
+          "name": "Rust toolchain (rust-toolchain.toml)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 19,
+          "started_at": "2026-11-29T06:58:06Z",
+          "completed_at": "2026-11-29T06:58:06Z"
+        },
+        {
+          "name": "Omni control nonce",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-11-29T06:58:06Z",
+          "completed_at": "2026-11-29T06:58:06Z"
+        },
+        {
+          "name": "Run tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-11-29T06:58:06Z",
+          "completed_at": "2026-11-29T07:01:12Z"
+        },
+        {
+          "name": "Upload Client generation qualification evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 22,
+          "started_at": "2026-11-29T07:01:12Z",
+          "completed_at": "2026-11-29T07:01:12Z"
+        },
+        {
+          "name": "Upload Atlas boundary qualification evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 23,
+          "started_at": "2026-11-29T07:01:12Z",
+          "completed_at": "2026-11-29T07:01:12Z"
+        },
+        {
+          "name": "Upload configuration schema qualification evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 24,
+          "started_at": "2026-11-29T07:01:12Z",
+          "completed_at": "2026-11-29T07:01:12Z"
+        },
+        {
+          "name": "Upload Lean dashboard previews (extension)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 25,
+          "started_at": "2026-11-29T07:01:12Z",
+          "completed_at": "2026-11-29T07:01:12Z"
+        },
+        {
+          "name": "Upload Playwright evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26,
+          "started_at": "2026-11-29T07:01:12Z",
+          "completed_at": "2026-11-29T07:01:13Z"
+        },
+        {
+          "name": "Post Setup Playwright Node",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 49,
+          "started_at": "2026-11-29T07:01:13Z",
+          "completed_at": "2026-11-29T07:01:13Z"
+        },
+        {
+          "name": "Post Setup Bun",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 50,
+          "started_at": "2026-11-29T07:01:13Z",
+          "completed_at": "2026-11-29T07:01:13Z"
+        },
+        {
+          "name": "Post Setup request validator Node",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 51,
+          "started_at": "2026-11-29T07:01:13Z",
+          "completed_at": "2026-11-29T07:01:13Z"
+        },
+        {
+          "name": "Post Checkout repository",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 52,
+          "started_at": "2026-11-29T07:01:13Z",
+          "completed_at": "2026-11-29T07:01:14Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 53,
+          "started_at": "2026-11-29T07:01:14Z",
+          "completed_at": "2026-11-29T07:01:14Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/check-runs/141261216054",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000082020,
+      "runner_name": "GitHub Actions 1000082020",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141262249831,
+      "run_id": 46235730251,
+      "workflow_name": "test-ci",
+      "head_branch": "ci-run-linux-eng-ui-follow-3828f8df",
+      "run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46235730251",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOU78kOs8AAAAg4-LfZw",
+      "head_sha": "f2d1c4fd941c9152cc17c5210021bff169ff35c8",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/jobs/141262249831",
+      "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46235730251/job/141262249831",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-29T07:01:15Z",
+      "started_at": "2026-11-29T07:01:18Z",
+      "completed_at": "2026-11-29T07:01:24Z",
+      "name": "cleanup",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T07:01:19Z",
+          "completed_at": "2026-11-29T07:01:19Z"
+        },
+        {
+          "name": "Delete the snapshot branch",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T07:01:19Z",
+          "completed_at": "2026-11-29T07:01:23Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T07:01:23Z",
+          "completed_at": "2026-11-29T07:01:23Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/check-runs/141262249831",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000082030,
+      "runner_name": "GitHub Actions 1000082030",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15299946495,
+      "node_id": "MDg6QXJ0aWZhY3QxNTI5OTk0NjQ5NQ==",
+      "name": "playwright-ubuntu-24.04-1",
+      "size_in_bytes": 263218,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15299946495",
+      "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15299946495/zip",
+      "expired": false,
+      "digest": "sha256:fde2ea79a5c8187ef884d6b989fcc05f47ed65d29d8392f72753e845bc098de3",
+      "created_at": "2026-11-29T07:01:13Z",
+      "updated_at": "2026-11-29T07:01:13Z",
+      "expires_at": "2026-12-06T07:01:12Z",
+      "workflow_run": {
+        "id": 46235730251,
+        "repository_id": 1405035578,
+        "head_repository_id": 1405035578,
+        "head_branch": "ci-run-linux-eng-ui-follow-3828f8df",
+        "head_sha": "f2d1c4fd941c9152cc17c5210021bff169ff35c8"
+      }
+    }
+  ],
+  "artifactVerification": {
+    "id": 15299946495,
+    "sha256": "fde2ea79a5c8187ef884d6b989fcc05f47ed65d29d8392f72753e845bc098de3",
+    "bytes": 263218,
+    "matchedGitHubDigest": true
+  },
+  "request": {
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/regression/session-timeline-follow.spec.ts",
+        "e2e/smoke/session-timeline.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/playwright.production.config.ts"
+    },
+    "platform": "linux",
+    "arch": "x64",
+    "sha": "f2d1c4fd941c9152cc17c5210021bff169ff35c8"
+  },
+  "stats": {
+    "startTime": "2026-11-29T06:58:09.553Z",
+    "duration": 182645.237,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "cases": [
+    {
+      "id": "a7d535977437374ab9d5-94739a5877acdb8d3903",
+      "file": "regression/session-timeline-follow.spec.ts",
+      "title": "follows a growing reply, stops after the user scrolls up, and resumes at the bottom",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 5574,
+          "retry": 0,
+          "errors": [],
+          "startTime": "2026-11-29T06:58:55.058Z"
+        }
+      ]
+    },
+    {
+      "id": "aed062077f37bb2a11e5-929a0da37c6fcbdbdfbd",
+      "file": "smoke/session-timeline.spec.ts",
+      "title": "keeps the visible message fixed while prepending history",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 15742,
+          "retry": 0,
+          "errors": [],
+          "startTime": "2026-11-29T06:59:00.920Z"
+        }
+      ]
+    },
+    {
+      "id": "aed062077f37bb2a11e5-8608a216f9ef2da5d551",
+      "file": "smoke/session-timeline.spec.ts",
+      "title": "preserves the timeline gap above the composer",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2143,
+          "retry": 0,
+          "errors": [],
+          "startTime": "2026-11-29T06:59:16.674Z"
+        }
+      ]
+    },
+    {
+      "id": "aed062077f37bb2a11e5-c2aa06450b1268b9a9da",
+      "file": "smoke/session-timeline.spec.ts",
+      "title": "paints cached session tabs at the latest message",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 3039,
+          "retry": 0,
+          "errors": [],
+          "startTime": "2026-11-29T06:59:18.831Z"
+        }
+      ]
+    },
+    {
+      "id": "aed062077f37bb2a11e5-4293ce7cb96267ec8b5f",
+      "file": "smoke/session-timeline.spec.ts",
+      "title": "paints a cold session tab at the latest message",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2461,
+          "retry": 0,
+          "errors": [],
+          "startTime": "2026-11-29T06:59:21.900Z"
+        }
+      ]
+    },
+    {
+      "id": "aed062077f37bb2a11e5-3267db2192a34744c8ac",
+      "file": "smoke/session-timeline.spec.ts",
+      "title": "renders seeded timeline in order while paging through history",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 107549,
+          "retry": 0,
+          "errors": [],
+          "startTime": "2026-11-29T06:59:24.389Z"
+        }
+      ]
+    }
+  ],
+  "playwright": {
+    "version": "1.59.1",
+    "workers": 1,
+    "reporter": [
+      [
+        "html"
+      ],
+      [
+        "line"
+      ],
+      [
+        "json"
+      ],
+      [
+        "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/utils/flaky-reporter.ts"
+      ]
+    ],
+    "projects": [
+      {
+        "outputDir": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "bundle": "production",
+          "ci": {
+            "commitHref": "https://github.com/gustavomhss/hugr-orchestra/commit/f2d1c4fd941c9152cc17c5210021bff169ff35c8",
+            "commitHash": "f2d1c4fd941c9152cc17c5210021bff169ff35c8",
+            "buildHref": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46235730251"
+          },
+          "gitCommit": {
+            "shortHash": "f2d1c4fd",
+            "hash": "f2d1c4fd941c9152cc17c5210021bff169ff35c8",
+            "subject": "test(app): qualify production timeline follow and cached scrolling",
+            "body": "test(app): qualify production timeline follow and cached scrolling\n\nComplete source 7e4abbbf262d03e1e52433a087ca274a23a890b8, tree dbaec606b39e2a5b281520fde26757d53e3d38b9.\nSelect the existing session-timeline-follow and session-timeline smoke specs in the original production config.\nOne worker, zero retries, one repetition; existing assertions, scenario deadlines, current canonical workflow and Omni controls preserved.\nSeparate regression qualification from the 6-case/90-trial matched benchmark. No harness or production overlay.",
+            "author": {
+              "name": "gustavomhss",
+              "email": "gmhelmold@gmail.com",
+              "time": 1795935391000
+            },
+            "committer": {
+              "name": "gustavomhss",
+              "email": "gmhelmold@gmail.com",
+              "time": 1795935391000
+            },
+            "branch": "ci-run-linux-eng-ui-follow-3828f8df"
+          },
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e",
+        "testIgnore": [
+          "compliance/**",
+          "performance/**"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ]
+  },
+  "stability": {
+    "schemaVersion": 1,
+    "result": "clean",
+    "admitted": true,
+    "executed": 6,
+    "skipped": 0,
+    "flaky": 0,
+    "retried": 0,
+    "attempts": 6,
+    "unapproved": [],
+    "cases": [
+      {
+        "id": "a7d535977437374ab9d5-94739a5877acdb8d3903",
+        "file": "e2e/regression/session-timeline-follow.spec.ts",
+        "title": "follows a growing reply, stops after the user scrolls up, and resumes at the bottom",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "aed062077f37bb2a11e5-929a0da37c6fcbdbdfbd",
+        "file": "e2e/smoke/session-timeline.spec.ts",
+        "title": "smoke: session timeline > keeps the visible message fixed while prepending history",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "aed062077f37bb2a11e5-8608a216f9ef2da5d551",
+        "file": "e2e/smoke/session-timeline.spec.ts",
+        "title": "smoke: session timeline > preserves the timeline gap above the composer",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "aed062077f37bb2a11e5-c2aa06450b1268b9a9da",
+        "file": "e2e/smoke/session-timeline.spec.ts",
+        "title": "smoke: session timeline > paints cached session tabs at the latest message",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "aed062077f37bb2a11e5-4293ce7cb96267ec8b5f",
+        "file": "e2e/smoke/session-timeline.spec.ts",
+        "title": "smoke: session timeline > paints a cold session tab at the latest message",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "aed062077f37bb2a11e5-3267db2192a34744c8ac",
+        "file": "e2e/smoke/session-timeline.spec.ts",
+        "title": "smoke: session timeline > renders seeded timeline in order while paging through history",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      }
+    ],
+    "sourceSha": "f2d1c4fd941c9152cc17c5210021bff169ff35c8",
+    "runId": 46235730251,
+    "runAttempt": 1,
+    "shard": "local"
+  },
+  "runtimeVersions": {
+    "runner": "2.338.2",
+    "bun": "1.3.14",
+    "chromiumInstalled": "147.0.7727.15",
+    "image": "ubuntu-24.04",
+    "imageVersion": "20261122.23.1",
+    "nodeSetup": "v24.15.0",
+    "playwright": "1.59.1"
+  },
+  "files": {
+    "test-ci-evidence/playwright-runtime.json": {
+      "sha256": "aaf896950ad1df13039991c48994b98ee454203fbd684b536b3192d331306d60",
+      "bytes": 12879
+    },
+    "test-ci-evidence/playwright-selection.json": {
+      "sha256": "8b76fa79182d8b65c5802e1bf9ac59bf672ca10bf0b7bed9246573aa6d64f3c6",
+      "bytes": 6709
+    },
+    "test-ci-evidence/benchmark-runtime.json": {
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "bytes": 2
+    },
+    "test-ci-evidence/request.json": {
+      "sha256": "3183319b74b59cc3d14885d754ee82df766d486bc65dcc2458de1e4f928a5556",
+      "bytes": 375
+    },
+    "packages/app-shell/e2e/test-results/stability.json": {
+      "sha256": "a733a600e5d58e2bc50133d6b7c4af17bc701f78720b1237b6add1349153c0a7",
+      "bytes": 2077
+    }
+  },
+  "log": {
+    "bytes": 102397,
+    "sha256": "6e804895796ee83d2d833879af7bcea466bc2e865e146bbc3ddb2c24f34a8375"
+  },
+  "allRetriesZero": true,
+  "qualified": true,
+  "testsExecutedLocally": false,
+  "scope": "Original production follow/smoke E2E selection, without benchmark harness overlays"
+}

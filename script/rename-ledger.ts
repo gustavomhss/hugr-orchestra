@@ -221,9 +221,21 @@ export const protectedStrings: Protected[] = [
   },
   {
     pattern:
-      /^2026-11-11T(?:17:12:38\.3627063|17:37:49\.4876101|17:41:33\.6302437)Z  \* \[new branch\] {12}v2-parity-opencode {6}-> origin\/v2-parity-opencode$/gm,
-    paths: /^modules\/atlas\/docs\/design\/genesis-chatgpt-results\/20261111-v3-fresh\/s4\/runtime\/ci-(?:v1|r1b?)\/job-output\.txt$/,
-    reason: "historical S4 runtime logs retain the captured checkout output",
+      /^2026-11-11T17:12:38\.3627063Z  \* \[new branch\] {12}v2-parity-opencode {6}-> origin\/v2-parity-opencode$/gm,
+    paths: /^modules\/atlas\/docs\/design\/genesis-chatgpt-results\/20261111-v3-fresh\/s4\/runtime\/ci-v1\/job-output\.txt$/,
+    reason: "historical S4 ci-v1 runtime log retains its exact captured checkout output",
+  },
+  {
+    pattern:
+      /^2026-11-11T17:37:49\.4876101Z  \* \[new branch\] {12}v2-parity-opencode {6}-> origin\/v2-parity-opencode$/gm,
+    paths: /^modules\/atlas\/docs\/design\/genesis-chatgpt-results\/20261111-v3-fresh\/s4\/runtime\/ci-r1\/job-output\.txt$/,
+    reason: "historical S4 ci-r1 runtime log retains its exact captured checkout output",
+  },
+  {
+    pattern:
+      /^2026-11-11T17:41:33\.6302437Z  \* \[new branch\] {12}v2-parity-opencode {6}-> origin\/v2-parity-opencode$/gm,
+    paths: /^modules\/atlas\/docs\/design\/genesis-chatgpt-results\/20261111-v3-fresh\/s4\/runtime\/ci-r1b\/job-output\.txt$/,
+    reason: "historical S4 ci-r1b runtime log retains its exact captured checkout output",
   },
 
   // Unrelated words

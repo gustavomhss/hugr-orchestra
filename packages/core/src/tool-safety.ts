@@ -27,6 +27,8 @@ export type Profile = {
   readonly neverTouch?: ReadonlyArray<string>
   readonly askBefore?: ReadonlyArray<string>
   readonly managedPaths?: ReadonlyArray<string>
+  /** Exact inherited variable names, granted by the native host for this tool/project. Never tool arguments. */
+  readonly environment?: { readonly inherit: ReadonlyArray<string> }
   readonly sandbox?: {
     readonly enabled: boolean
     readonly allowedDomains?: ReadonlyArray<string>
@@ -283,6 +285,14 @@ const remediations: ReadonlyArray<readonly [RegExp, string]> = [
   [
     /^shell-read-sandbox-unavailable: /,
     "This agent's commands run only inside the OS sandbox that confines what they read, and this host could not start it, so the command did not run. Do not run it another way; report the reason to the owner.",
+  ],
+  [
+    /^sandbox-environment-invalid-grants$/,
+    "The host environment grant must name at most 64 exact variables and cannot enable runtime preload hooks. Ask the native host owner to correct the grant; tool arguments and project preferences cannot grant environment access.",
+  ],
+  [
+    /^sandbox-environment-invalid-command$/,
+    "The command environment contains an invalid name, value or runtime preload hook. Correct the command variables; they cannot change the host launcher before confinement.",
   ],
   [
     /^(?:required-process-sandbox-unavailable|sandbox-.+)$/,

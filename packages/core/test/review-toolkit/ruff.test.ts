@@ -55,13 +55,15 @@ describe("Ruff report policy (synthetic process outcomes)", () => {
   })
 })
 
-test("Ruff adapter removes hostile Ruff and Python environment", () => {
+test("the shared minimum and Ruff adapter remove hostile Ruff and Python environment", () => {
   const dirty = {
     PATH: "/usr/bin", RUFF_OUTPUT_FILE: "/outside/report", RUFF_OUTPUT_FORMAT: "text",
     RUFF_CACHE_DIR: "/outside/cache", PYTHONPATH: "/outside/python", rUfF_extra: "hostile", pythonpath: "hostile",
   }
-  expect(ResearchProcess.environment(dirty).RUFF_OUTPUT_FILE).toBe(dirty.RUFF_OUTPUT_FILE)
+  expect(ResearchProcess.environment(dirty).RUFF_OUTPUT_FILE).toBeUndefined()
+  expect(ResearchProcess.environment(dirty).PATH).toBe(dirty.PATH)
   const env = ReviewPackRuff.environment(dirty)
   expect(env.PATH).toBe("/usr/bin")
   for (const key of ["RUFF_OUTPUT_FILE", "RUFF_OUTPUT_FORMAT", "RUFF_CACHE_DIR", "PYTHONPATH", "rUfF_extra", "pythonpath"]) expect(env[key]).toBeUndefined()
+  expect(dirty.RUFF_OUTPUT_FILE).toBe("/outside/report")
 })

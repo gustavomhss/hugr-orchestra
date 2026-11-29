@@ -1,5 +1,5 @@
 import { request } from "node:http"
-import { ArtifactCustodyChannel } from "@orchestra/core/capability/artifact/custody-channel"
+import { ArtifactCustodyChannel } from "./custody-channel"
 
 /** This private client is constructed only from the protected inherited desktop bootstrap. */
 export function artifactCustodyClient(key: Uint8Array, socketPath: string) {

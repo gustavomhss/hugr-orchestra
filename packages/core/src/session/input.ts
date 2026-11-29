@@ -13,6 +13,7 @@ import { SessionMessage } from "./message"
 import { Prompt } from "./prompt"
 import { SessionSchema } from "./schema"
 import { SessionInputTable, SessionMessageTable } from "./sql"
+import { SessionRecovery } from "./recovery"
 
 type DatabaseService = Database.Interface["db"]
 
@@ -56,14 +57,19 @@ export const admit = Effect.fn("SessionInput.admit")(function* (
     readonly delivery: Delivery
   },
   beforeCommit?: Effect.Effect<void>,
+  wakeRequested = false,
 ) {
   const existing = yield* find(db, input.id)
   if (existing !== undefined) {
     if (!equivalent(existing, input)) return yield* Effect.die(new LifecycleConflict({ id: input.id }))
+    if (wakeRequested) yield* SessionRecovery.requestInput(db, input.id)
     return existing
   }
   const historical = yield* reconcileHistorical(db, input)
-  if (historical !== undefined) return historical
+  if (historical !== undefined) {
+    if (wakeRequested) yield* SessionRecovery.requestInput(db, input.id)
+    return historical
+  }
   const timestamp = yield* DateTime.now
   return yield* events
     .publish(SessionEvent.PromptAdmitted, {
@@ -73,7 +79,10 @@ export const admit = Effect.fn("SessionInput.admit")(function* (
       prompt: input.prompt,
       promptContext: input.promptContext,
       delivery: input.delivery,
-    }, beforeCommit ? { commit: () => beforeCommit } : undefined)
+    }, beforeCommit || wakeRequested ? { commit: () => Effect.gen(function* () {
+      if (beforeCommit) yield* beforeCommit
+      if (wakeRequested) yield* SessionRecovery.requestInput(db, input.id)
+    }) } : undefined)
     .pipe(
       Effect.flatMap((event) =>
         event.durable === undefined
@@ -88,7 +97,8 @@ export const admit = Effect.fn("SessionInput.admit")(function* (
         if (cause.reasons.length !== 1 || cause.reasons[0]?._tag !== "Die") return Effect.failCause(cause)
         return find(db, input.id).pipe(
           Effect.flatMap((stored) =>
-            stored && equivalent(stored, input) ? Effect.succeed(stored) : Effect.failCause(cause),
+            stored && equivalent(stored, input) ? (wakeRequested ? SessionRecovery.requestInput(db, input.id) : Effect.void)
+              .pipe(Effect.as(stored)) : Effect.failCause(cause),
           ),
         )
       }),

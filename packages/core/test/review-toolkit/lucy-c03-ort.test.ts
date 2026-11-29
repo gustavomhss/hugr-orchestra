@@ -30,15 +30,15 @@ qualify("ORT 99.3.0 evaluates trusted offline fixtures or names an unsupported p
     if (!javaHome) return
     const temp = yield* Effect.acquireRelease(Effect.promise(() => tmpdir()), (value) => Effect.promise(() => value[Symbol.asyncDispose]()))
     const java = path.join(javaHome, "bin", process.platform === "win32" ? "java.exe" : "java")
-    const env = { PATH: process.env.PATH ?? "", JAVA_HOME: javaHome, HOME: temp.path, USERPROFILE: temp.path,
-      ORT_CONFIG_DIR: temp.path, LANG: "C.UTF-8" }
+    const env = { PATH: process.env.PATH ?? "", JAVA_HOME: javaHome, HOME: temp.path, USERPROFILE: temp.path, LANG: "C.UTF-8" }
     const version = yield* ResearchProcess.run({ command: java, args: ["-version"], cwd: temp.path, env, timeoutMs: 30_000, maxBytes: 16_384 })
     const versionText = version.stderr.data.toString("utf8") + version.stdout.data.toString("utf8")
     expect(version.exitCode).toBe(0)
     expect(versionText).toMatch(/version "25\.0\.5\.1(?:[+\"])/)
     console.log(`lucy-c03-ort java=${versionText.split(/\r?\n/)[0]} platform=${process.platform}-${process.arch}`)
     if (process.platform === "win32") {
-      const denied = yield* Effect.scoped(ToolSafetySandbox.confine({ command: java, args: [], cwd: temp.path, env, acquire: false }).pipe(Effect.flip))
+      const denied = yield* Effect.scoped(ToolSafetySandbox.confine({ command: java, args: [], cwd: temp.path, env,
+        commandEnvironment: { ORT_CONFIG_DIR: temp.path }, acquire: false }).pipe(Effect.flip))
       expect(denied.reason).toBe("sandbox-platform-unsupported: win32")
       return
     }
@@ -60,10 +60,12 @@ qualify("ORT 99.3.0 evaluates trusted offline fixtures or names an unsupported p
         // Runtime flags of the tagged ORT distribution, without evaluating its shell launcher.
         args: ["-Xmx1024m", "--add-opens=java.base/java.io=ALL-UNNAMED", "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED",
           "-XX:-UseBASE64Intrinsics", "-cp", path.join(payload.directory, "*"), "org.ossreviewtoolkit.cli.OrtMainKt", "evaluate",
-          "--ort-file", input, "--rules-file", fixture("rules.kts")], cwd: temp.path, env, write: [], acquire: false })
+          "--ort-file", input, "--rules-file", fixture("rules.kts")], cwd: temp.path, env,
+        commandEnvironment: { ORT_CONFIG_DIR: temp.path }, write: [], acquire: false })
       const scratch = launch.env.TMPDIR
       if (!scratch) throw new Error("ORT sandbox scratch unavailable")
       const childEnv = Object.fromEntries(Object.entries(launch.env).filter((entry): entry is [string, string] => entry[1] !== undefined))
+      expect(childEnv.ORT_CONFIG_DIR).toBe(temp.path)
       // Both JVM system properties and ORT's own runtime data stay in the sandbox's disposable writable directory.
       return yield* ResearchProcess.run({ command: launch.command, args: launch.args, cwd: temp.path,
         env: { ...childEnv, ORT_DATA_DIR: scratch, JDK_JAVA_OPTIONS: `"-Djava.io.tmpdir=${scratch}" "-Duser.home=${scratch}"` },

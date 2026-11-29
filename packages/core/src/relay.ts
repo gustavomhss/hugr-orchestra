@@ -232,7 +232,7 @@ const layer = Layer.effect(
               return yield* new GateShell.Unavailable({ reason: "missing" })
             const argv = GateShell.argv(input.program)
             const native = yield* ToolSafety.NativeContext
-            // The sandbox follows the caller's ToolSafety profile; it also scrubs credential-shaped names and values.
+            // Params are bound values for this command, never grants to inherit similarly named host variables.
             const command = yield* ToolSafetySandbox.wrap(
               ChildProcess.make(argv[0], argv.slice(1), {
                 cwd: input.cwd,
@@ -241,7 +241,7 @@ const layer = Layer.effect(
                 stdin: "ignore",
                 // Untrappable, and sent to the whole group when the timeout interrupts the run.
                 killSignal: "SIGKILL",
-              }),
+              }), { commandEnvironment: env },
             ).pipe(
               Effect.provideService(FSUtil.Service, fs),
               Effect.provideService(ToolSafety.NativeContext, native ?? { directory: input.cwd }),
@@ -442,7 +442,7 @@ const layer = Layer.effect(
           extendEnv: false,
           stdin: "ignore",
           killSignal: "SIGKILL",
-        }),
+        }), { commandEnvironment: env },
       ).pipe(
         Effect.provideService(FSUtil.Service, fs),
         Effect.provideService(ToolSafety.NativeContext, native ?? { directory: location.directory }),

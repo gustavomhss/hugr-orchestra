@@ -51,6 +51,7 @@ import { reverifyStore, makeScopeHasDocs, driftPairsOf, danglingOf, type DocExis
 import { createDiskStore } from "./store.js"
 import { HITS_REL, storeHits } from "./hits-log.js"
 import { withKnowledgeLog } from "./knowledge-log.js"
+import { KnowledgePublicationError, recoverKnowledgeExports } from "./knowledge-publication.js"
 import { replayKnowledge } from "./knowledge-replay.js"
 import { gitStoreProvenance, type SidecarTrust } from "./store-provenance.js"
 import { buildReadAccess, trackedProvableAdvisory } from "./read-access.js"
@@ -255,9 +256,19 @@ export function composeRuntime(repoPath: string): ComposedRuntime {
   // serve re-prove proven test-vacuities (#249); reused below so producer + BOTH replay sites scan ONE `testUnitsOf` (#186/N10).
   const tvFeed = buildTestVacuityFeed(rawTree, axes)
   // A clone REPLAYS the logged commits of `store` here (`knowledge-replay.ts`): trusted store only, before drift.
-  if (provenance() === "trusted")
+  if (provenance() === "trusted") {
+    try {
+      recoverKnowledgeExports(repoPath, disk)
+    } catch (error) {
+      if (!(error instanceof KnowledgePublicationError)) throw error
+      // Export failure leaves its ledger intact. Serving already-held knowledge must not depend on a
+      // writable portable log; foreign/unreadable store handling remains owned by the existing readers.
+      console.error(`atlas: knowledge export ${JSON.stringify({ status: error.status, phase: error.phase,
+        ...(error.pending === undefined ? {} : { pending: error.pending }) })}`)
+    }
     replayKnowledge(repoPath, disk, policy, (node, fact) =>
       reverifyStore([{ node, fact }], verifyFactLeg, docExists, scopeHasDocs, tvFeed.replay).reProven === 1)
+  }
   // `driftPairs` carries each fact ALONGSIDE its own `CurrentNode` (`reverify` needs `node.primaryAnchor` for
   // the anchor-binding check, #199); `driftFacts` is the same pairing's `.fact` projection — ONE store read.
   const driftPairs = driftPairsOf(store)

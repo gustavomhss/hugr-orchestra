@@ -115,6 +115,8 @@ export async function releaseFixture(directory: string, version = "0.3.6") {
   }
   await put("feed/SHA256SUMS", "original desktop checksums")
   const sourceSha = "a".repeat(40)
+  const catalog = JSON.stringify({ fixture: { id: "fixture", name: "Fixture", env: [], models: {} } })
+  const models = { schemaVersion: 1, sourceSha, version, lockfileSha256: "b".repeat(64), bunVersion: "1.3.14", modelsSnapshotSha256: sha256(catalog) }
   const receipt = {
     schemaVersion: 1,
     version,
@@ -123,6 +125,7 @@ export async function releaseFixture(directory: string, version = "0.3.6") {
     desktopRunId: 22,
     qualificationRunId: 33,
     fullRunId: 44,
+    modelsSnapshotSha256: models.modelsSnapshotSha256,
     validation: { result: "pass", appVersion: version, cliVersion: version },
     files,
   }
@@ -181,7 +184,18 @@ export async function releaseFixture(directory: string, version = "0.3.6") {
     for (const path of ["cli", "desktop", "feed"])
       await cp(join(source, path), join(temporary, "validated", path), { recursive: true })
     await mkdir(join(temporary, "qualification"))
-    await writeFile(join(temporary, "qualification", "test-scope.json"), JSON.stringify({ sourceSha, packages: "" }))
+    await writeFile(join(temporary, "qualification", "test-scope.json"), JSON.stringify({ sourceSha, packages: "", runId: 44, runAttempt: 1, e2eShards: 1, e2ePlatforms: ["linux"] }))
+    const identity = { sourceSha, runId: 44, runAttempt: 1, shard: "e2e-linux-1of1" }
+    const origin = { schemaVersion: 1, ...identity, result: "clean", admitted: true, executed: 1, skipped: 0, flaky: 0, retried: 0, attempts: 1,
+      unapproved: [], cases: [{ id: "fixture", file: "fixture.spec.ts", title: "fixture", critical: true, outcome: "expected", attempts: 1 }] }
+    const evidence = join(temporary, "qualification/stability/e2e-stability-linux-1of1")
+    await mkdir(evidence, { recursive: true })
+    await writeFile(join(evidence, "stability.json"), JSON.stringify({ schemaVersion: 1, ...identity, inputKey: "", reused: false, origin }))
+    for (const name of ["models-cli", "models-desktop"]) {
+      await mkdir(join(temporary, name))
+      await writeFile(join(temporary, name, "models-api.json"), catalog)
+      await writeFile(join(temporary, name, "models-inputs.json"), JSON.stringify(models))
+    }
     await mkdir(join(temporary, "home"))
     return {
       PATH: `${bin}:${process.env.PATH ?? "/usr/bin:/bin"}`,
@@ -216,7 +230,7 @@ export async function releaseFixture(directory: string, version = "0.3.6") {
       Effect.gen(function* () {
         const process = yield* AppProcess.Service
         return yield* process.run(
-          ChildProcess.make("bash", [file], {
+          ChildProcess.make("bash", ["--noprofile", "--norc", "-e", "-o", "pipefail", file], {
             cwd: repositoryRoot,
             env,
             extendEnv: false,
@@ -246,7 +260,7 @@ export async function releaseFixture(directory: string, version = "0.3.6") {
       if (!step.run) continue
       const script = join(env.RUNNER_TEMP, `crash-step-${randomUUID()}.sh`)
       await writeFile(script, step.run)
-      const child = omni.spawn("bash", [script], {
+      const child = omni.spawn("bash", ["--noprofile", "--norc", "-e", "-o", "pipefail", script], {
         cwd: repositoryRoot,
         env: Omni.childEnv(env, {}),
         inheritEnv: false,

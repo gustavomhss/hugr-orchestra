@@ -11,6 +11,8 @@ import { AppProcess } from "@orchestra/core/process"
 import { FSUtil } from "@orchestra/core/fs-util"
 import { SessionV2 } from "@orchestra/core/session"
 import { SessionSubagentModels } from "@orchestra/core/session/subagent-models"
+import { SessionRecoveryControl } from "@orchestra/core/session/recovery-control"
+import { SessionRecovery } from "@orchestra/core/session/recovery"
 import { SessionExecution } from "@orchestra/core/session/execution"
 import { makeSessionGroup, SessionsCursor } from "../../protocol/src/groups/session"
 import { SchemaErrorMiddleware } from "../../protocol/src/middleware/schema-error"
@@ -29,7 +31,7 @@ import { SessionLocationMiddleware, sessionLocationLayer } from "../../server/sr
 import { schemaErrorLayer } from "../../server/src/middleware/schema-error"
 
 const services = AppNodeBuilder.build(
-  LayerNode.group([Database.node, LocationServiceMap.node, AppProcess.node, FSUtil.node, SessionV2.node, SessionExecution.node, SessionSubagentModels.node, SessionProcess.node, MoveSession.node, TaskBackground.node]),
+  LayerNode.group([Database.node, LocationServiceMap.node, AppProcess.node, FSUtil.node, SessionV2.node, SessionExecution.node, SessionSubagentModels.node, SessionRecoveryControl.node, SessionProcess.node, MoveSession.node, TaskBackground.node]),
   [[SessionExecution.node, SessionExecution.noopLayer]],
 )
 // Serve the actual Session group, handler and middleware over TCP; other API groups are outside this fixture.
@@ -63,6 +65,34 @@ const request = (path: string, init?: RequestInit) => {
 }
 const post = (path: string, body: unknown) =>
   request(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+
+it.live("recovery HTTP preserves a hold after stale or incomplete reviews and returns explicit unknown evidence after stop", () =>
+  Effect.gen(function* () {
+    expectSpawn(import.meta.path)
+    const tmp = yield* Effect.acquireRelease(Effect.promise(() => tmpdir()), (tmp) => Effect.promise(() => tmp[Symbol.asyncDispose]()))
+    const processes = yield* AppProcess.Service
+    yield* processes.run(ChildProcess.make("git", ["init"], { cwd: tmp.path })).pipe(Effect.flatMap(AppProcess.requireSuccess))
+    const created = (yield* HttpClientResponse.schemaBodyJson(Info)(yield* post("/api/session", { location: { directory: tmp.path } }))).data
+    const database = yield* Database.Service
+    const attempt = yield* SessionRecovery.begin(database.db, created.id, 1)
+    yield* SessionRecovery.dispatch(database.db, attempt)
+    yield* SessionRecovery.tool(database.db, attempt, { callID: "unknown", name: "write", executor: "host" })
+    yield* SessionRecovery.recover(database.db)
+    const url = `/api/session/${created.id}/recovery`
+    const response = Schema.Struct({ data: SessionRecovery.Status })
+    expect((yield* HttpClientResponse.schemaBodyJson(response)(yield* request(url))).data.state).toBe("held")
+    expect((yield* post(`${url}/reconcile`, { attemptID: "stale", action: "stop", note: "Reviewed", tools: [] })).status).toBe(409)
+    expect((yield* post(`${url}/reconcile`, { attemptID: attempt.id, action: "stop", note: "Reviewed", tools: [] })).status).toBe(400)
+    expect((yield* post(`${url}/reconcile`, { attemptID: attempt.id, action: "retry", note: "Reviewed", tools: [] })).status).toBe(400)
+    expect((yield* HttpClientResponse.schemaBodyJson(response)(yield* request(url))).data.state).toBe("held")
+    const stopped = yield* post(`${url}/reconcile`, { attemptID: attempt.id, action: "stop", note: "Could not establish external state",
+      tools: [{ callID: "unknown", outcome: "unknown", evidence: "Remote system unavailable" }] })
+    expect(stopped.status).toBe(200)
+    expect((yield* HttpClientResponse.schemaBodyJson(response)(stopped)).data).toMatchObject({ state: "idle", review: {
+      id: attempt.id, phase: "resolved", resolution: "stop", tools: [{ callID: "unknown", outcome: "unknown", source: "operator" }],
+    } })
+  }),
+)
 
 it.live(
   "real HTTP archive CRUD preserves direct reads and durable history; missing and malformed writes fail",

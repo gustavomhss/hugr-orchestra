@@ -32,7 +32,9 @@ export type SessionTextStarted = {
     data: {
         sessionID: string;
         assistantMessageID: string;
-        ordinal: number;
+        /** Canonical identity from V2. Ordinal is supported only for legacy events. */
+        partID?: string;
+        ordinal?: number;
     };
 };
 export type SessionTextEnded = {
@@ -51,7 +53,9 @@ export type SessionTextEnded = {
     data: {
         sessionID: string;
         assistantMessageID: string;
-        ordinal: number;
+        /** Canonical identity from V2. Ordinal is supported only for legacy events. */
+        partID?: string;
+        ordinal?: number;
         text: string;
     };
 };
@@ -169,7 +173,9 @@ export type SessionTextDelta = {
     data: {
         sessionID: string;
         assistantMessageID: string;
-        ordinal: number;
+        /** Canonical identity from V2. Ordinal is supported only for legacy events. */
+        partID?: string;
+        ordinal?: number;
         delta: string;
     };
 };
@@ -184,7 +190,9 @@ export type SessionReasoningDelta = {
     data: {
         sessionID: string;
         assistantMessageID: string;
-        ordinal: number;
+        /** Canonical identity from V2. Ordinal is supported only for legacy events. */
+        partID?: string;
+        ordinal?: number;
         delta: string;
     };
 };
@@ -249,7 +257,9 @@ export type SessionReasoningStarted = {
     data: {
         sessionID: string;
         assistantMessageID: string;
-        ordinal: number;
+        /** Canonical identity from V2. Ordinal is supported only for legacy events. */
+        partID?: string;
+        ordinal?: number;
         state?: SessionMessageProviderState3;
     };
 };
@@ -269,7 +279,9 @@ export type SessionReasoningEnded = {
     data: {
         sessionID: string;
         assistantMessageID: string;
-        ordinal: number;
+        /** Canonical identity from V2. Ordinal is supported only for legacy events. */
+        partID?: string;
+        ordinal?: number;
         text: string;
         state?: SessionMessageProviderState4;
     };

@@ -80,6 +80,7 @@ async function fixture(releaseVersion = version) {
   }
   const receipt = {
     schemaVersion: 1,
+    modelsSnapshotSha256: "c".repeat(64),
     ...expected,
     version: releaseVersion,
     validation: { result: "pass", appVersion: releaseVersion, cliVersion: releaseVersion },
@@ -115,6 +116,8 @@ test("rejects malformed receipt schemas and expected identities", async () => {
     { ...receipt, schemaVersion: 2 },
     { ...receipt, files: null },
     { ...receipt, files: [null] },
+    { ...receipt, modelsSnapshotSha256: undefined },
+    { ...receipt, modelsSnapshotSha256: "not-a-digest" },
   ]) {
     await expect(verifyReleaseArtifacts(root, invalid, expected)).rejects.toThrow()
   }

@@ -1,6 +1,8 @@
 import { YAML } from "bun"
 import { describe, expect, test } from "bun:test"
 import path from "node:path"
+import { copyFile, mkdir, rm, writeFile } from "node:fs/promises"
+import { createHash, randomUUID } from "node:crypto"
 import { Effect, Option, Schema } from "effect"
 import { ChildProcess } from "effect/unstable/process"
 import { LayerNode } from "../src/effect/layer-node"
@@ -14,6 +16,7 @@ const Step = Schema.Struct({
   name: Schema.optional(Schema.String),
   id: Schema.optional(Schema.String),
   shell: Schema.optional(Schema.String),
+  if: Schema.optional(Schema.String),
   run: Schema.optional(Schema.String),
   uses: Schema.optional(Schema.String),
   with: Schema.optional(Schema.Record(Schema.String, Schema.String)),
@@ -60,14 +63,14 @@ describe("setup-bun cache architecture repair", () => {
       expect(architectureCollisions(rows)).toEqual([])
       rows.forEach((row) => {
         expect(row.outputs).toEqual({
-          bun: `${row.os}-${row.arch}-bun-v3-${hash}`,
-          modules: `${row.os}-${row.arch}-modules-v4-${hash}`,
+          bun: `${row.os}-${row.arch}-bun-v4-${hash}`,
+          modules: `${row.os}-${row.arch}-modules-v5-${hash}`,
         })
         const prefixes = expand(text(bunRestore.with?.["restore-keys"], "BUN_RESTORE_PREFIX_MISSING"), row)
           .trim()
           .split(/\r?\n/)
           .map((line) => line.trim())
-        expect(prefixes).toEqual([`${row.os}-${row.arch}-bun-v3-`])
+        expect(prefixes).toEqual([`${row.os}-${row.arch}-bun-v4-`])
         prefixes.forEach((prefix) => {
           expect(row.outputs.bun.startsWith(prefix)).toBe(true)
           rows
@@ -95,6 +98,187 @@ echo "modules=\${{ runner.os }}-modules-v1-\${{ hashFiles('bun.lock', 'patches/*
         "CACHE_ARCH_COLLISION bun: Windows/X64 and Windows/ARM64",
         "CACHE_ARCH_COLLISION modules: Windows/X64 and Windows/ARM64",
       ])
+    }),
+  )
+
+  it.live("the checked-out repository satisfies the real read-only lock preflight", () =>
+    Effect.gen(function* () {
+      expectSpawn(import.meta.path)
+      const app = yield* AppProcess.Service
+      const root = path.resolve(import.meta.dir, "../../..")
+      const before = yield* Effect.promise(() => Promise.all(["package.json", "bun.lock"].map((file) => Bun.file(path.join(root, file)).text())))
+      const steps = yield* Effect.promise(loadSteps)
+      const preflight = text(requireStep(steps, "name", "Validate dependency manifests against lockfile").run, "LOCK_PREFLIGHT_MISSING")
+      const result = yield* app.run(ChildProcess.make(bash(), ["--noprofile", "--norc", "-e", "-o", "pipefail", "-c", preflight], { cwd: root }))
+      expect(result.exitCode, `${result.stdout}${result.stderr}`).toBe(0)
+      expect(yield* Effect.promise(() => Promise.all(["package.json", "bun.lock"].map((file) => Bun.file(path.join(root, file)).text())))).toEqual(before)
+    }),
+  )
+
+  it.live("the real warm and cold action commands reject unrecorded root and workspace edges without rewriting the lock", () =>
+    Effect.gen(function* () {
+      expectSpawn(import.meta.path)
+      const app = yield* AppProcess.Service
+      const directory = yield* Effect.acquireRelease(Effect.promise(tmpdir), (directory) => Effect.promise(() => directory[Symbol.asyncDispose]()))
+      const manifest = { name: "frozen-fixture", private: true, workspaces: ["packages/*"], dependencies: { "@fixture/a": "workspace:*" } }
+      const workspace = { name: "@fixture/a", version: "1.0.0" }
+      yield* Effect.promise(async () => {
+        await writeFile(path.join(directory.path, "package.json"), JSON.stringify(manifest))
+        for (const name of ["a", "b"]) {
+          await mkdir(path.join(directory.path, "packages", name), { recursive: true })
+          await writeFile(path.join(directory.path, "packages", name, "package.json"), JSON.stringify({ name: `@fixture/${name}`, version: "1.0.0" }))
+        }
+        await mkdir(path.join(directory.path, "packages/script/src"), { recursive: true })
+        await copyFile(new URL("../../script/src/ci-install-lock.ts", import.meta.url), path.join(directory.path, "packages/script/src/ci-install-lock.ts"))
+      })
+      yield* app.run(ChildProcess.make(process.execPath, ["install", "--ignore-scripts"], { cwd: directory.path })).pipe(Effect.flatMap(AppProcess.requireSuccess))
+      const lock = yield* Effect.promise(() => Bun.file(path.join(directory.path, "bun.lock")).text())
+      const steps = yield* Effect.promise(loadSteps)
+      const validation = requireStep(steps, "name", "Validate dependency manifests against lockfile")
+      expect(validation.if).toBe("inputs.allow-lockfile-update != 'true'")
+      expect(steps.indexOf(validation)).toBeLessThan(steps.indexOf(requireStep(steps, "id", "modules-cache")))
+      expect(steps.indexOf(validation)).toBeLessThan(steps.indexOf(requireStep(steps, "name", "Install dependencies")))
+      const preflight = text(validation.run, "LOCK_PREFLIGHT_MISSING")
+      const warm = text(requireStep(steps, "name", "Validate the lockfile on an installed-tree hit").run, "WARM_VALIDATION_MISSING")
+      const cold = text(requireStep(steps, "name", "Install dependencies").run, "COLD_INSTALL_MISSING").replaceAll("${{ inputs.install-flags }}", "")
+      const run = (script: string) => app.run(ChildProcess.make(bash(), ["--noprofile", "--norc", "-e", "-o", "pipefail", "-c", script], {
+        cwd: directory.path, env: { ...process.env, RUNNER_OS: "Linux", ALLOW_LOCKFILE_UPDATE: "false" },
+      }))
+      for (const edit of [
+        { file: "package.json", content: { ...manifest, dependencies: { ...manifest.dependencies, "@fixture/b": "workspace:*" } } },
+        { file: "packages/a/package.json", content: { ...workspace, devDependencies: { "@fixture/b": "workspace:*" } } },
+      ]) {
+        // Execute both real success paths first. A cache miss must materialize the
+        // declared workspace; a check that always fails cannot satisfy this oracle.
+        const warmControl = yield* run(`${preflight}\n${warm}`)
+        expect(warmControl.exitCode, `${warmControl.stdout}${warmControl.stderr}`).toBe(0)
+        yield* Effect.promise(() => rm(path.join(directory.path, "node_modules"), { recursive: true, force: true }))
+        const coldControl = yield* run(`${preflight}\n${cold}`)
+        expect(coldControl.exitCode, `${coldControl.stdout}${coldControl.stderr}`).toBe(0)
+        expect(yield* Effect.promise(() => Bun.file(path.join(directory.path, "node_modules/@fixture/a/package.json")).exists())).toBe(true)
+        expect(yield* Effect.promise(() => Bun.file(path.join(directory.path, "bun.lock")).text())).toBe(lock)
+
+        // Both packages were already resolved. Bun frozen alone can accept this
+        // new edge, but the repository's stricter manifest/lock contract cannot.
+        const changed = JSON.stringify(edit.content)
+        yield* Effect.promise(() => writeFile(path.join(directory.path, edit.file), changed))
+        const hit = yield* run(`${preflight}\n${warm}`)
+        expect(hit.exitCode, `${hit.stdout}${hit.stderr}`).not.toBe(0)
+        expect(`${hit.stdout}${hit.stderr}`).toContain("FROZEN_LOCKFILE_MANIFEST_MISMATCH")
+        expect(yield* Effect.promise(() => Bun.file(path.join(directory.path, "bun.lock")).text())).toBe(lock)
+        expect(yield* Effect.promise(() => Bun.file(path.join(directory.path, edit.file)).text())).toBe(changed)
+        yield* Effect.promise(() => rm(path.join(directory.path, "node_modules"), { recursive: true, force: true }))
+        const miss = yield* run(`${preflight}\n${cold}`)
+        expect(miss.exitCode, `${miss.stdout}${miss.stderr}`).not.toBe(0)
+        expect(`${miss.stdout}${miss.stderr}`).toContain("FROZEN_LOCKFILE_MANIFEST_MISMATCH")
+        expect(yield* Effect.promise(() => Bun.file(path.join(directory.path, "bun.lock")).text())).toBe(lock)
+        expect(yield* Effect.promise(() => Bun.file(path.join(directory.path, edit.file)).text())).toBe(changed)
+        expect(yield* Effect.promise(() => Bun.file(path.join(directory.path, "node_modules/@fixture/a/package.json")).exists())).toBe(false)
+        yield* Effect.promise(async () => {
+          await writeFile(path.join(directory.path, "package.json"), JSON.stringify(manifest))
+          await writeFile(path.join(directory.path, "packages/a/package.json"), JSON.stringify(workspace))
+        })
+      }
+
+      // Closure is checked as well as existing rows: a newly globbed workspace
+      // must not be silently resolved by the installer from an old lockfile.
+      yield* Effect.promise(async () => {
+        await mkdir(path.join(directory.path, "packages/c"), { recursive: true })
+        await writeFile(path.join(directory.path, "packages/c/package.json"), JSON.stringify({ name: "@fixture/c", version: "1.0.0" }))
+      })
+      const added = yield* run(`${preflight}\n${cold}`)
+      expect(added.exitCode, `${added.stdout}${added.stderr}`).not.toBe(0)
+      expect(`${added.stdout}${added.stderr}`).toContain("FROZEN_LOCKFILE_WORKSPACES_MISMATCH")
+      expect(yield* Effect.promise(() => Bun.file(path.join(directory.path, "bun.lock")).text())).toBe(lock)
+    }),
+  )
+
+  it.live("real Bun retains used patches, omits unused patches, and frozen actions reject changed or unrecorded patch references", () =>
+    Effect.gen(function* () {
+      expectSpawn(import.meta.path)
+      const app = yield* AppProcess.Service
+      const directory = yield* Effect.acquireRelease(Effect.promise(tmpdir), (directory) => Effect.promise(() => directory[Symbol.asyncDispose]()))
+      const name = `@lock-fixture/patch-${randomUUID()}`
+      const used = `${name}@1.0.0`
+      const unused = `@lock-fixture/unused-${randomUUID()}@9.9.9`
+      const original = 'module.exports = "before";\n'
+      const patched = 'module.exports = "after";\n'
+      const archive = yield* Effect.promise(() => new Bun.Archive({
+        "package/package.json": JSON.stringify({ name, version: "1.0.0", main: "index.js" }),
+        "package/index.js": original,
+      }, { compress: "gzip" }).blob())
+      const integrity = yield* Effect.promise(async () => `sha512-${createHash("sha512").update(new Uint8Array(await archive.arrayBuffer())).digest("base64")}`)
+      const requests: string[] = []
+      const server = yield* Effect.acquireRelease(Effect.sync(() => Bun.serve({
+        hostname: "127.0.0.1", port: 0,
+        fetch(request) {
+          const url = new URL(request.url)
+          requests.push(decodeURIComponent(url.pathname))
+          if (url.pathname === "/package.tgz") return new Response(archive)
+          if (decodeURIComponent(url.pathname) !== `/${name}`) return new Response("fixture package missing", { status: 404 })
+          return Response.json({ name, "dist-tags": { latest: "1.0.0" }, versions: { "1.0.0": {
+            name, version: "1.0.0", dist: { tarball: `${url.origin}/package.tgz`, integrity },
+          } } })
+        },
+      })), (server) => Effect.promise(() => server.stop(true)))
+      const manifest = { name: "patch-lock-fixture", private: true, dependencies: { [name]: "1.0.0" },
+        patchedDependencies: { [unused]: "patches/unused.patch" } }
+      const complete = { ...manifest, patchedDependencies: { ...manifest.patchedDependencies, [used]: "patches/used.patch" } }
+      yield* Effect.promise(async () => {
+        await mkdir(path.join(directory.path, "patches"), { recursive: true })
+        await mkdir(path.join(directory.path, "packages/script/src"), { recursive: true })
+        await copyFile(new URL("../../script/src/ci-install-lock.ts", import.meta.url), path.join(directory.path, "packages/script/src/ci-install-lock.ts"))
+        await writeFile(path.join(directory.path, "package.json"), JSON.stringify(manifest))
+        await writeFile(path.join(directory.path, ".npmrc"), `@lock-fixture:registry=http://127.0.0.1:${server.port}/\n`)
+        const patch = `diff --git a/index.js b/index.js\n--- a/index.js\n+++ b/index.js\n@@ -1 +1 @@\n-${original}+${patched}`
+        for (const file of ["unused.patch", "used.patch", "changed.patch"]) await writeFile(path.join(directory.path, "patches", file), patch)
+      })
+      const env = { ...process.env, BUN_INSTALL_CACHE_DIR: path.join(directory.path, "bun-cache"),
+        BUN_CONFIG_REGISTRY: `http://127.0.0.1:${server.port}/`, RUNNER_OS: "Linux", ALLOW_LOCKFILE_UPDATE: "false" }
+      const run = (script: string) => app.run(ChildProcess.make(bash(), ["--noprofile", "--norc", "-e", "-o", "pipefail", "-c", script], { cwd: directory.path, env }))
+      const install = () => app.run(ChildProcess.make(process.execPath, ["install", "--ignore-scripts"], { cwd: directory.path, env })).pipe(Effect.flatMap(AppProcess.requireSuccess))
+      const steps = yield* Effect.promise(loadSteps)
+      const preflight = text(requireStep(steps, "name", "Validate dependency manifests against lockfile").run, "LOCK_PREFLIGHT_MISSING")
+      const warm = text(requireStep(steps, "name", "Validate the lockfile on an installed-tree hit").run, "WARM_VALIDATION_MISSING")
+      const cold = text(requireStep(steps, "name", "Install dependencies").run, "COLD_INSTALL_MISSING").replaceAll("${{ inputs.install-flags }}", "")
+      const installed = path.join(directory.path, "node_modules", name, "index.js")
+      const decode = Schema.decodeUnknownSync(Schema.Struct({ patchedDependencies: Schema.optional(Schema.Record(Schema.String, Schema.String)) }))
+
+      yield* install()
+      expect(requests).toContain("/package.tgz")
+      expect(yield* Effect.promise(() => Bun.file(installed).text())).toBe(original)
+      const unpatched = yield* Effect.promise(() => Bun.file(path.join(directory.path, "bun.lock")).text())
+      expect(decode(Bun.JSONC.parse(unpatched)).patchedDependencies ?? {}).toEqual({})
+      const unusedControl = yield* run(preflight)
+      expect(unusedControl.exitCode, `${unusedControl.stdout}${unusedControl.stderr}`).toBe(0)
+      yield* Effect.promise(() => writeFile(path.join(directory.path, "package.json"), JSON.stringify(complete)))
+      const unrecorded = yield* run(`${preflight}\n${warm}`)
+      expect(unrecorded.exitCode, `${unrecorded.stdout}${unrecorded.stderr}`).not.toBe(0)
+      expect(`${unrecorded.stdout}${unrecorded.stderr}`).toContain("FROZEN_LOCKFILE_MANIFEST_MISMATCH: patchedDependencies")
+      expect(yield* Effect.promise(() => Bun.file(path.join(directory.path, "bun.lock")).text())).toBe(unpatched)
+
+      // Only fixture construction resolves and writes this lock. Qualification
+      // below consumes the exact bytes generated by the real pinned installer.
+      yield* install()
+      expect(yield* Effect.promise(() => Bun.file(installed).text())).toBe(patched)
+      const lock = yield* Effect.promise(() => Bun.file(path.join(directory.path, "bun.lock")).text())
+      expect(decode(Bun.JSONC.parse(lock)).patchedDependencies).toEqual({ [used]: "patches/used.patch" })
+      for (const script of [warm, cold]) {
+        if (script === cold) yield* Effect.promise(() => rm(path.join(directory.path, "node_modules"), { recursive: true, force: true }))
+        const control = yield* run(`${preflight}\n${script}`)
+        expect(control.exitCode, `${control.stdout}${control.stderr}`).toBe(0)
+        expect(yield* Effect.promise(() => Bun.file(installed).text())).toBe(patched)
+        const changed = JSON.stringify({ ...complete, patchedDependencies: { ...complete.patchedDependencies, [used]: "patches/changed.patch" } })
+        yield* Effect.promise(() => writeFile(path.join(directory.path, "package.json"), changed))
+        if (script === cold) yield* Effect.promise(() => rm(path.join(directory.path, "node_modules"), { recursive: true, force: true }))
+        const refused = yield* run(`${preflight}\n${script}`)
+        expect(refused.exitCode, `${refused.stdout}${refused.stderr}`).not.toBe(0)
+        expect(`${refused.stdout}${refused.stderr}`).toContain("FROZEN_LOCKFILE_MANIFEST_MISMATCH: patchedDependencies")
+        expect(yield* Effect.promise(() => Bun.file(path.join(directory.path, "bun.lock")).text())).toBe(lock)
+        expect(yield* Effect.promise(() => Bun.file(path.join(directory.path, "package.json")).text())).toBe(changed)
+        if (script === cold) expect(yield* Effect.promise(() => Bun.file(installed).exists())).toBe(false)
+        yield* Effect.promise(() => writeFile(path.join(directory.path, "package.json"), JSON.stringify(complete)))
+      }
     }),
   )
 
@@ -150,6 +334,7 @@ function expand(source: string, runner: { os: string; arch: string }) {
         return runner.os
       case "runner.arch":
         return runner.arch
+      case "steps.inputs.outputs.hash":
       case "hashFiles('bun.lock')":
       case "hashFiles('bun.lock', 'patches/**', 'package.json')":
         return hash
@@ -170,13 +355,9 @@ function runEmitter(script: string, runner: { os: string; arch: string }) {
     )
     const output = path.join(directory.path, "github-output")
     // Git Bash on hosted Windows, not the WSL launcher. Forward slashes make GITHUB_OUTPUT usable by Git Bash.
-    const bash =
-      process.platform === "win32"
-        ? path.join(process.env.ProgramFiles ?? "C:\\Program Files", "Git", "bin", "bash.exe")
-        : text(Bun.which("bash") ?? undefined, "CACHE_BASH_MISSING")
     const result = yield* app
       .run(
-        ChildProcess.make(bash, ["--noprofile", "--norc", "-e", "-o", "pipefail", "-c", expand(script, runner)], {
+        ChildProcess.make(bash(), ["--noprofile", "--norc", "-e", "-o", "pipefail", "-c", expand(script, runner)], {
           cwd: directory.path,
           env: {
             ...process.env,
@@ -195,6 +376,12 @@ function runEmitter(script: string, runner: { os: string; arch: string }) {
     })
     return { ...runner, outputs }
   })
+}
+
+function bash() {
+  return process.platform === "win32"
+    ? path.join(process.env.ProgramFiles ?? "C:\\Program Files", "Git", "bin", "bash.exe")
+    : text(Bun.which("bash") ?? undefined, "CACHE_BASH_MISSING")
 }
 
 function parseOutputs(source: string) {

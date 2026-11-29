@@ -1,7 +1,7 @@
 {
   "version": "7",
   "dialect": "sqlite",
-  "id": "5c56aec1-d4db-4298-904b-f32437d71612",
+  "id": "cdc01819-ef0e-4fb1-8543-3986142b5f9d",
   "prevIds": [
     "00000000-0000-0000-0000-000000000000"
   ],
@@ -11,7 +11,11 @@
       "entityType": "tables"
     },
     {
-      "name": "activity_artifact_move",
+      "name": "activity_apply",
+      "entityType": "tables"
+    },
+    {
+      "name": "activity_arm",
       "entityType": "tables"
     },
     {
@@ -19,11 +23,7 @@
       "entityType": "tables"
     },
     {
-      "name": "activity_apply",
-      "entityType": "tables"
-    },
-    {
-      "name": "activity_arm",
+      "name": "activity_artifact_move",
       "entityType": "tables"
     },
     {
@@ -96,6 +96,18 @@
     },
     {
       "name": "meeting",
+      "entityType": "tables"
+    },
+    {
+      "name": "session_execution_attempt",
+      "entityType": "tables"
+    },
+    {
+      "name": "session_execution_state",
+      "entityType": "tables"
+    },
+    {
+      "name": "session_execution_tool",
       "entityType": "tables"
     },
     {
@@ -521,6 +533,256 @@
       "name": "snapshot",
       "entityType": "columns",
       "table": "activity_arm"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "preview_id",
+      "entityType": "columns",
+      "table": "activity_artifact_move_attempt"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "item_id",
+      "entityType": "columns",
+      "table": "activity_artifact_move_attempt"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "generation",
+      "entityType": "columns",
+      "table": "activity_artifact_move_attempt"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "registration_id",
+      "entityType": "columns",
+      "table": "activity_artifact_move_attempt"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "hash",
+      "entityType": "columns",
+      "table": "activity_artifact_move_attempt"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "direction",
+      "entityType": "columns",
+      "table": "activity_artifact_move_attempt"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "source",
+      "entityType": "columns",
+      "table": "activity_artifact_move_attempt"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "destination",
+      "entityType": "columns",
+      "table": "activity_artifact_move_attempt"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "identity",
+      "entityType": "columns",
+      "table": "activity_artifact_move_attempt"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "started_at",
+      "entityType": "columns",
+      "table": "activity_artifact_move_attempt"
+    },
+    {
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "finished_at",
+      "entityType": "columns",
+      "table": "activity_artifact_move_attempt"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "outcome",
+      "entityType": "columns",
+      "table": "activity_artifact_move_attempt"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "receipt",
+      "entityType": "columns",
+      "table": "activity_artifact_move_attempt"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "id",
+      "entityType": "columns",
+      "table": "activity_artifact_move"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "generation",
+      "entityType": "columns",
+      "table": "activity_artifact_move"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "registration_id",
+      "entityType": "columns",
+      "table": "activity_artifact_move"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "hash",
+      "entityType": "columns",
+      "table": "activity_artifact_move"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "bytes",
+      "entityType": "columns",
+      "table": "activity_artifact_move"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "state",
+      "entityType": "columns",
+      "table": "activity_artifact_move"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "identity",
+      "entityType": "columns",
+      "table": "activity_artifact_move"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "pending_preview_id",
+      "entityType": "columns",
+      "table": "activity_artifact_move"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "pending_direction",
+      "entityType": "columns",
+      "table": "activity_artifact_move"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "pending_source",
+      "entityType": "columns",
+      "table": "activity_artifact_move"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "pending_destination",
+      "entityType": "columns",
+      "table": "activity_artifact_move"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "last_receipt",
+      "entityType": "columns",
+      "table": "activity_artifact_move"
     },
     {
       "type": "text",
@@ -1763,6 +2025,246 @@
       "table": "meeting"
     },
     {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "id",
+      "entityType": "columns",
+      "table": "session_execution_attempt"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "session_id",
+      "entityType": "columns",
+      "table": "session_execution_attempt"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "phase",
+      "entityType": "columns",
+      "table": "session_execution_attempt"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "step",
+      "entityType": "columns",
+      "table": "session_execution_attempt"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": "false",
+      "generated": null,
+      "name": "terminal",
+      "entityType": "columns",
+      "table": "session_execution_attempt"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "started_at",
+      "entityType": "columns",
+      "table": "session_execution_attempt"
+    },
+    {
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "dispatched_at",
+      "entityType": "columns",
+      "table": "session_execution_attempt"
+    },
+    {
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "finished_at",
+      "entityType": "columns",
+      "table": "session_execution_attempt"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "reason",
+      "entityType": "columns",
+      "table": "session_execution_attempt"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "resolution",
+      "entityType": "columns",
+      "table": "session_execution_attempt"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "note",
+      "entityType": "columns",
+      "table": "session_execution_attempt"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "session_id",
+      "entityType": "columns",
+      "table": "session_execution_state"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "attempt_id",
+      "entityType": "columns",
+      "table": "session_execution_state"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "review_attempt_id",
+      "entityType": "columns",
+      "table": "session_execution_state"
+    },
+    {
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "next_step",
+      "entityType": "columns",
+      "table": "session_execution_state"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": "false",
+      "generated": null,
+      "name": "next_terminal",
+      "entityType": "columns",
+      "table": "session_execution_state"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "attempt_id",
+      "entityType": "columns",
+      "table": "session_execution_tool"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "call_id",
+      "entityType": "columns",
+      "table": "session_execution_tool"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "name",
+      "entityType": "columns",
+      "table": "session_execution_tool"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "executor",
+      "entityType": "columns",
+      "table": "session_execution_tool"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "assistant_message_id",
+      "entityType": "columns",
+      "table": "session_execution_tool"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": "'unknown'",
+      "generated": null,
+      "name": "outcome",
+      "entityType": "columns",
+      "table": "session_execution_tool"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "source",
+      "entityType": "columns",
+      "table": "session_execution_tool"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "evidence",
+      "entityType": "columns",
+      "table": "session_execution_tool"
+    },
+    {
       "type": "integer",
       "notNull": false,
       "autoincrement": false,
@@ -2879,6 +3381,16 @@
       "default": null,
       "generated": null,
       "name": "outcome",
+      "entityType": "columns",
+      "table": "board_check"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "receipt",
       "entityType": "columns",
       "table": "board_check"
     },
@@ -7336,6 +7848,16 @@
       "type": "integer",
       "notNull": true,
       "autoincrement": false,
+      "default": "false",
+      "generated": null,
+      "name": "wake_requested",
+      "entityType": "columns",
+      "table": "session_input"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
       "default": null,
       "generated": null,
       "name": "time_created",
@@ -7991,6 +8513,51 @@
       "name": "fk_meeting_session_id_session_id_fk",
       "entityType": "fks",
       "table": "meeting"
+    },
+    {
+      "columns": [
+        "session_id"
+      ],
+      "tableTo": "session",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "nameExplicit": false,
+      "name": "fk_session_execution_attempt_session_id_session_id_fk",
+      "entityType": "fks",
+      "table": "session_execution_attempt"
+    },
+    {
+      "columns": [
+        "session_id"
+      ],
+      "tableTo": "session",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "nameExplicit": false,
+      "name": "fk_session_execution_state_session_id_session_id_fk",
+      "entityType": "fks",
+      "table": "session_execution_state"
+    },
+    {
+      "columns": [
+        "attempt_id"
+      ],
+      "tableTo": "session_execution_attempt",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "nameExplicit": false,
+      "name": "fk_session_execution_tool_attempt_id_session_execution_attempt_id_fk",
+      "entityType": "fks",
+      "table": "session_execution_tool"
     },
     {
       "columns": [
@@ -8778,6 +9345,16 @@
     },
     {
       "columns": [
+        "attempt_id",
+        "call_id"
+      ],
+      "nameExplicit": false,
+      "name": "session_execution_tool_pk",
+      "entityType": "pks",
+      "table": "session_execution_tool"
+    },
+    {
+      "columns": [
         "email",
         "url"
       ],
@@ -8991,6 +9568,24 @@
     },
     {
       "columns": [
+        "preview_id"
+      ],
+      "nameExplicit": false,
+      "name": "activity_artifact_move_attempt_pk",
+      "table": "activity_artifact_move_attempt",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "name": "activity_artifact_move_pk",
+      "table": "activity_artifact_move",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
         "receipt_id"
       ],
       "nameExplicit": false,
@@ -9104,6 +9699,24 @@
       "nameExplicit": false,
       "name": "meeting_pk",
       "table": "meeting",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "name": "session_execution_attempt_pk",
+      "table": "session_execution_attempt",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "session_id"
+      ],
+      "nameExplicit": false,
+      "name": "session_execution_state_pk",
+      "table": "session_execution_state",
       "entityType": "pks"
     },
     {
@@ -9523,6 +10136,24 @@
     {
       "columns": [
         {
+          "value": "registration_id",
+          "isExpression": false
+        },
+        {
+          "value": "hash",
+          "isExpression": false
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "origin": "manual",
+      "name": "activity_artifact_move_registration_hash_idx",
+      "entityType": "indexes",
+      "table": "activity_artifact_move"
+    },
+    {
+      "columns": [
+        {
           "value": "approval_id",
           "isExpression": false
         }
@@ -9651,6 +10282,52 @@
       "name": "meeting_session_idx",
       "entityType": "indexes",
       "table": "meeting"
+    },
+    {
+      "columns": [
+        {
+          "value": "session_id",
+          "isExpression": false
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "origin": "manual",
+      "name": "session_execution_attempt_session_idx",
+      "entityType": "indexes",
+      "table": "session_execution_attempt"
+    },
+    {
+      "columns": [
+        {
+          "value": "phase",
+          "isExpression": false
+        },
+        {
+          "value": "session_id",
+          "isExpression": false
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "origin": "manual",
+      "name": "session_execution_attempt_phase_idx",
+      "entityType": "indexes",
+      "table": "session_execution_attempt"
+    },
+    {
+      "columns": [
+        {
+          "value": "session_id",
+          "isExpression": false
+        }
+      ],
+      "isUnique": true,
+      "where": "\"session_execution_attempt\".\"phase\" in ('preparing', 'dispatching', 'held')",
+      "origin": "manual",
+      "name": "session_execution_open_attempt_idx",
+      "entityType": "indexes",
+      "table": "session_execution_attempt"
     },
     {
       "columns": [
@@ -10231,6 +10908,28 @@
     {
       "columns": [
         {
+          "value": "wake_requested",
+          "isExpression": false
+        },
+        {
+          "value": "promoted_seq",
+          "isExpression": false
+        },
+        {
+          "value": "session_id",
+          "isExpression": false
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "origin": "manual",
+      "name": "session_input_wake_pending_idx",
+      "entityType": "indexes",
+      "table": "session_input"
+    },
+    {
+      "columns": [
+        {
           "value": "session_id",
           "isExpression": false
         },
@@ -10473,24 +11172,6 @@
       "name": "session_project_time_archived_time_created_id_idx",
       "entityType": "indexes",
       "table": "session"
-    },
-    {
-      "columns": [
-        {
-          "value": "registration_id",
-          "isExpression": false
-        },
-        {
-          "value": "hash",
-          "isExpression": false
-        }
-      ],
-      "isUnique": true,
-      "where": null,
-      "origin": "manual",
-      "name": "activity_artifact_move_registration_hash_idx",
-      "entityType": "indexes",
-      "table": "activity_artifact_move"
     },
     {
       "columns": [

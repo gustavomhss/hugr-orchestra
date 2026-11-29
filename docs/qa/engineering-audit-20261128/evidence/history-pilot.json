@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "runId": 46217375107,
+  "jobId": 141204424300,
+  "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46217375107",
+  "scope": "50000 messages; one active Session; controlled module comparison, not a product SLO",
+  "measurements": [
+    {
+      "benchmark": "session-history",
+      "variant": "baseline",
+      "sourceSHA": "7170738e0ac4dc1d43aca87961855e96f5fa4180",
+      "sourceTree": "a691d4772c1ec76cd87992216d5fa9b6f4d27a08",
+      "sourceBlob": "11e9398fcddc9f2eb852d62d524b8101e4dd7a62",
+      "harnessSHA": "12f76cafcc4edfdc2223468890b24e716f8be14c",
+      "harnessTree": "a808600351a94401bfaf5cc4899d2f2dca8bc309",
+      "harnessBlob": "370fc7109c7c038fd72a0e4c63e669bc2350382b",
+      "bun": "1.3.14",
+      "platform": "linux",
+      "arch": "x64",
+      "cpu": "Intel(R) Xeon(R) 6975P-C",
+      "hostMemoryBytes": 16464277504,
+      "rows": 50000,
+      "activeSessions": 1,
+      "passes": 3,
+      "coldSamples": 1,
+      "warmSamples": 3,
+      "coldP50Ms": 432.79244100000005,
+      "coldP95Ms": 432.79244100000005,
+      "warmP50Ms": 2.3656639999999243,
+      "warmP95Ms": 3.418865000000096,
+      "sampledPeakRssBytes": 323788800,
+      "sampledPeakHeapUsedBytes": 77694180,
+      "beforeRssBytes": 249225216,
+      "beforeHeapUsedBytes": 36801586,
+      "retainedRssBytes": 309473280,
+      "retainedHeapUsedBytes": 77694180,
+      "cache": null,
+      "samplesMs": {
+        "cold": [
+          432.79244100000005
+        ],
+        "warm": [
+          3.418865000000096,
+          2.3656639999999243,
+          2.0852050000000872
+        ]
+      }
+    },
+    {
+      "benchmark": "claude-delivery",
+      "scenario": "already-delivered-host-turn",
+      "variant": "baseline",
+      "sourceSHA": "7170738e0ac4dc1d43aca87961855e96f5fa4180",
+      "sourceTree": "a691d4772c1ec76cd87992216d5fa9b6f4d27a08",
+      "sourceBlob": "cec49bcd6127f43923f88369b9875005d02814bf",
+      "harnessSHA": "12f76cafcc4edfdc2223468890b24e716f8be14c",
+      "harnessTree": "a808600351a94401bfaf5cc4899d2f2dca8bc309",
+      "harnessBlob": "ee80ce020e3c3820ee80abd1c549595717922ed2",
+      "bun": "1.3.14",
+      "platform": "linux",
+      "arch": "x64",
+      "cpu": "Intel(R) Xeon(R) 6975P-C",
+      "hostMemoryBytes": 16464277504,
+      "rows": 50000,
+      "activeSessions": 1,
+      "passes": 10,
+      "coldSamples": 1,
+      "warmSamples": 10,
+      "coldP50Ms": 7139.722175000001,
+      "coldP95Ms": 7139.722175000001,
+      "warmP50Ms": 7126.351976999998,
+      "warmP95Ms": 7165.736754000001,
+      "migrationP50Ms": null,
+      "migrationP95Ms": null,
+      "legacyStateBytes": 1188905,
+      "storedStateBytes": 1188905,
+      "sampledPeakRssBytes": 316952576,
+      "sampledPeakHeapUsedBytes": 62832819,
+      "beforeRssBytes": 316952576,
+      "beforeHeapUsedBytes": 59100285,
+      "retainedRssBytes": 288129024,
+      "retainedHeapUsedBytes": 62832819,
+      "samplesMs": {
+        "cold": [
+          7139.722175000001
+        ],
+        "warm": [
+          7140.247708999999,
+          7126.351976999998,
+          7165.736754000001,
+          7113.4406119999985,
+          7145.945098999997,
+          7138.3704849999995,
+          7137.513802000001,
+          7080.823033000001,
+          7124.601049000004,
+          7108.762417000005
+        ],
+        "migrations": []
+      }
+    },
+    {
+      "benchmark": "session-history",
+      "variant": "candidate",
+      "sourceSHA": "12f76cafcc4edfdc2223468890b24e716f8be14c",
+      "sourceTree": "a808600351a94401bfaf5cc4899d2f2dca8bc309",
+      "sourceBlob": "25e7db5479da0684926805b0652a8d0d4c6d9b1d",
+      "harnessSHA": "12f76cafcc4edfdc2223468890b24e716f8be14c",
+      "harnessTree": "a808600351a94401bfaf5cc4899d2f2dca8bc309",
+      "harnessBlob": "370fc7109c7c038fd72a0e4c63e669bc2350382b",
+      "bun": "1.3.14",
+      "platform": "linux",
+      "arch": "x64",
+      "cpu": "Intel(R) Xeon(R) 6975P-C",
+      "hostMemoryBytes": 16464277504,
+      "rows": 50000,
+      "activeSessions": 1,
+      "passes": 3,
+      "coldSamples": 1,
+      "warmSamples": 3,
+      "coldP50Ms": 499.4577989999999,
+      "coldP95Ms": 499.4577989999999,
+      "warmP50Ms": 4.300677000000178,
+      "warmP95Ms": 5.595197999999982,
+      "sampledPeakRssBytes": 305197056,
+      "sampledPeakHeapUsedBytes": 77977845,
+      "beforeRssBytes": 230465536,
+      "beforeHeapUsedBytes": 36313276,
+      "retainedRssBytes": 302260224,
+      "retainedHeapUsedBytes": 77977845,
+      "cache": {
+        "sessions": 1,
+        "retainedBytes": 21555560,
+        "decodedRows": 50003,
+        "decodedBytes": 8139379
+      },
+      "samplesMs": {
+        "cold": [
+          499.4577989999999
+        ],
+        "warm": [
+          5.595197999999982,
+          4.300677000000178,
+          3.745728999999983
+        ]
+      }
+    },
+    {
+      "benchmark": "claude-delivery",
+      "scenario": "already-delivered-host-turn",
+      "variant": "candidate",
+      "sourceSHA": "12f76cafcc4edfdc2223468890b24e716f8be14c",
+      "sourceTree": "a808600351a94401bfaf5cc4899d2f2dca8bc309",
+      "sourceBlob": "9111eae16f2bdb4bc8b04c0dc7663546d05cc3ea",
+      "harnessSHA": "12f76cafcc4edfdc2223468890b24e716f8be14c",
+      "harnessTree": "a808600351a94401bfaf5cc4899d2f2dca8bc309",
+      "harnessBlob": "ee80ce020e3c3820ee80abd1c549595717922ed2",
+      "bun": "1.3.14",
+      "platform": "linux",
+      "arch": "x64",
+      "cpu": "Intel(R) Xeon(R) 6975P-C",
+      "hostMemoryBytes": 16464277504,
+      "rows": 50000,
+      "activeSessions": 1,
+      "passes": 10,
+      "coldSamples": 1,
+      "warmSamples": 10,
+      "coldP50Ms": 2.9578709999999546,
+      "coldP95Ms": 2.9578709999999546,
+      "warmP50Ms": 0.1564099999999371,
+      "warmP95Ms": 0.3093269999999393,
+      "migrationP50Ms": 42.184481000000005,
+      "migrationP95Ms": 42.184481000000005,
+      "legacyStateBytes": 1188905,
+      "storedStateBytes": 58,
+      "sampledPeakRssBytes": 287350784,
+      "sampledPeakHeapUsedBytes": 66406839,
+      "beforeRssBytes": 287088640,
+      "beforeHeapUsedBytes": 66406839,
+      "retainedRssBytes": 285036544,
+      "retainedHeapUsedBytes": 66406839,
+      "samplesMs": {
+        "cold": [
+          2.9578709999999546
+        ],
+        "warm": [
+          0.3093269999999393,
+          0.1987540000000081,
+          0.1503900000000158,
+          0.15587800000002972,
+          0.15941099999997732,
+          0.11411599999996724,
+          0.1366450000000441,
+          0.1607450000000199,
+          0.1631089999999631,
+          0.1564099999999371
+        ],
+        "migrations": [
+          42.184481000000005
+        ]
+      }
+    }
+  ]
+}

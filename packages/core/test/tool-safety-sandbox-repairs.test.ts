@@ -92,7 +92,8 @@ it.live("child environment scrubs ORCHESTRA_AUTH_CONTENT without changing owner 
     const owner = { ORCHESTRA_AUTH_CONTENT: '{"provider":"credential"}', GOMODCACHE: "owner-mod", GOCACHE: "owner-build", SAFE: "yes" }
     const before = { ...owner }
     const child = ToolSafetySandbox.environment(owner)
-    expect(child).toEqual({ GOMODCACHE: "owner-mod", GOCACHE: "owner-build", SAFE: "yes" })
+    expect(child).toEqual({ GOMODCACHE: "owner-mod", GOCACHE: "owner-build" })
+    expect(ToolSafetySandbox.environment(owner, ["SAFE"])).toEqual({ GOMODCACHE: "owner-mod", GOCACHE: "owner-build", SAFE: "yes" })
     expect(owner).toEqual(before)
   }),
 )
@@ -631,8 +632,8 @@ confined("confined generator prepares nested file parents; sibling denied and ca
     yield* Effect.forEach(Object.values(env), (directory) => f.fs.makeDirectory(directory), { discard: true })
     yield* Effect.forEach(Object.values(env), (directory) => f.fs.writeFileString(path.join(directory, "sentinel"), "owner"), { discard: true })
     const command = yield* ToolSafetySandbox.wrap(ChildProcess.make(f.node, ["-e", "const f=require('fs'),p=require('path');f.mkdirSync('gen/nested',{recursive:true});f.writeFileSync('gen/nested/out.ts','generated');let denied=false;try{f.writeFileSync('gen/nested/sibling','bad')}catch(e){denied=['EACCES','EPERM','EROFS'].includes(e.code)};f.writeFileSync(p.join(process.env.GOMODCACHE,'probe'),'module');f.writeFileSync(p.join(process.env.GOCACHE,'probe'),'build');const ownerDenied=[process.env.OWNER_BUILD,process.env.OWNER_MOD].every(dir=>{try{f.writeFileSync(p.join(dir,'sentinel'),'changed');return false}catch(e){if(!['EPERM','EACCES','EROFS'].includes(e.code))throw e;return true}});console.log(JSON.stringify({denied,ownerDenied,go:process.env.GOCACHE,mod:process.env.GOMODCACHE,tmp:process.env.TMPDIR}))"], {
-      cwd: f.directory, env: { ...env, OWNER_BUILD: env.GOCACHE, OWNER_MOD: env.GOMODCACHE },
-    }), { prepareParents: true }).pipe(
+      cwd: f.directory, env,
+    }), { prepareParents: true, commandEnvironment: { OWNER_BUILD: env.GOCACHE, OWNER_MOD: env.GOMODCACHE } }).pipe(
       Effect.provideService(ToolSafety.RuntimeProfile, profile),
       Effect.provideService(ToolSafety.NativeContext, { directory: f.directory }),
     )
@@ -689,12 +690,15 @@ confined("real Go downloads and builds in removable scoped scratch, preserving o
     const owner = { GOCACHE: path.join(f.directory, "owner-build"), GOMODCACHE: path.join(f.directory, "owner-mod") }
     yield* Effect.forEach(Object.values(owner), (directory) => f.fs.makeDirectory(directory), { discard: true })
     yield* Effect.forEach(Object.values(owner), (directory) => f.fs.writeFileString(path.join(directory, "sentinel"), "owner"), { discard: true })
-    const env = { ...owner, GOPROXY: pathToFileURL(path.join(f.directory, "proxy")).href, GOSUMDB: "off", GOTOOLCHAIN: "local", GOTELEMETRY: "off", GOENV: "off", CGO_ENABLED: "0", GOFLAGS: "-trimpath -buildvcs=false -modcacherw=false -modcacherw", GOPRIVATE: "", GONOPROXY: "", GONOSUMDB: "" }
+    // These are producer-bound values for the offline proof, not permission to inherit host credentials
+    // through similarly named variables. Owner cache paths and GOFLAGS still exercise baseline inheritance.
+    const controls = { GOPROXY: pathToFileURL(path.join(f.directory, "proxy")).href, GOSUMDB: "off", GOTOOLCHAIN: "local", GOTELEMETRY: "off", GOENV: "off", CGO_ENABLED: "0", GOPRIVATE: "", GONOPROXY: "", GONOSUMDB: "" }
+    const env = { ...owner, ...controls, GOFLAGS: "-trimpath -buildvcs=false -modcacherw=false -modcacherw" }
     const before = { ...env }
     const scratch = yield* Effect.scoped(Effect.gen(function* () {
       const command = yield* ToolSafetySandbox.wrap(ChildProcess.make(f.node, ["-e", `const c=require('child_process');for(const args of [['mod','download','example.com/scratch'],['build','-mod=mod','-o','gen/deep/out','.']]){const r=c.spawnSync(${JSON.stringify(go)},args,{encoding:'utf8'});if(r.status!==0)throw Error(r.stderr||String(r.error));}console.log(JSON.stringify({go:process.env.GOCACHE,mod:process.env.GOMODCACHE,tmp:process.env.TMPDIR,flags:process.env.GOFLAGS}))`], {
         cwd: f.directory, env,
-      }), { prepareParents: true }).pipe(
+      }), { prepareParents: true, commandEnvironment: controls }).pipe(
         Effect.provideService(ToolSafety.RuntimeProfile, { requireSandbox: true, writeRoots: ["gen/deep/out", "go.sum"], sandbox: { enabled: true, scratch: true } }),
         Effect.provideService(ToolSafety.NativeContext, { directory: f.directory }),
       )

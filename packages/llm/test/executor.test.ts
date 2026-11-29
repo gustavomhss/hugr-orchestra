@@ -355,7 +355,7 @@ describe("RequestExecutor", () => {
     ),
   )
 
-  it.effect("honors Retry-After delta seconds before retrying", () =>
+  it.effect("honors Retry-After beyond the exponential backoff cap without an early request", () =>
     Effect.gen(function* () {
       const attempts = yield* Ref.make(0)
       return yield* Effect.gen(function* () {
@@ -365,7 +365,11 @@ describe("RequestExecutor", () => {
         yield* Effect.yieldNow
         expect(yield* Ref.get(attempts)).toBe(1)
 
-        yield* TestClock.adjust(1_999)
+        yield* TestClock.adjust(10_000)
+        yield* Effect.yieldNow
+        expect(yield* Ref.get(attempts)).toBe(1)
+
+        yield* TestClock.adjust(49_999)
         yield* Effect.yieldNow
         expect(yield* Ref.get(attempts)).toBe(1)
 
@@ -377,7 +381,7 @@ describe("RequestExecutor", () => {
       }).pipe(
         Effect.provide(
           countedResponsesLayer(attempts, [
-            new Response("busy", { status: 503, headers: { "retry-after": "2" } }),
+            new Response("busy", { status: 503, headers: { "retry-after": "60" } }),
             new Response("ok", { status: 200 }),
           ]),
         ),

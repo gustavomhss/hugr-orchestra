@@ -140,7 +140,7 @@ export const node = makeGlobalNode({
           }),
           ci_run: Tool.make({
             description:
-              "Run a card's scoped checks from .orchestra/ci.json on its worktree's current tree and report scoped-green, scoped-red or null. A tree that already has a result is not run again, so a commit that keeps the tree keeps its green. When scoped.tests takes {package} and none is given, a card that changes no workspace package (docs only) records an explicit passing `none: no workspace package affected` check instead of running tests, and a card that changes packages is refused with their names. run: false only reports.",
+              "Run a card's scoped checks from .orchestra/ci.json on its current tree. Report required obligations and scoped-green only when every affected package has a complete passing receipt and every required workflow proves its request, inputs, jobs and current attempt. File selections remain diagnostic and retain exact executed files; they do not prove a whole-package obligation. A docs-only card records an explicit passing none. Global changes report all testable workspace obligations without launching the full repository suite. Passing equivalent scoped commands are reused; failed commands can run again. run: false reports without requiring a package selection.",
             input: CiRunInput,
             output: CiRunResult,
             execute: (input, context) => guard(context, board.ciRun(input)),

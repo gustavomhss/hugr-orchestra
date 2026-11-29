@@ -52,7 +52,10 @@ Orchestra also keeps Maestro conducting rather than doing the work itself, in Cl
 
 - Before it changes the board or sends a teammate to a card, Maestro reads that project's board in the same turn.
 - After ten reads (files, searches, web pages, shell commands) without sending work out, Maestro must hand the
-  investigation to the research teammate.
+  investigation to the research teammate. Calls already running reserve their slots; a failed or cancelled call
+  returns its slot. A settled foreground dispatch starts the next read budget.
+- A board read authorizes one successful board mutation. Concurrent mutations cannot share it, and a read that
+  overlaps a mutation must be refreshed before it authorizes more work.
 - Maestro's own edits stay small: once its changes in a turn pass 20 lines or 2 files, further edits go to the
   teammate that owns the area. This needs snapshots on (the default) in a git project.
 - Maestro never merges a pull request itself; it queues the card and Orchestra merges it.

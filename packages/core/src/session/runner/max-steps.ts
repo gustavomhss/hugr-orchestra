@@ -1,6 +1,8 @@
 /** Provider turns per user input for an agent that sets no `steps`, so an unconfigured seat cannot loop on tools forever. */
 export const DEFAULT_MAX_STEPS = 200
 
+export const RECOVERY_SUMMARY_PROMPT = `An interrupted execution has been explicitly reviewed. This turn may only summarize the recorded evidence and remaining uncertainty. Tools are disabled. Do not repeat any interrupted operation or infer that unknown external effects were absent. Finish with the observations that still need checking and wait for a new user instruction.`
+
 export const MAX_STEPS_PROMPT = `CRITICAL - MAXIMUM STEPS REACHED
 
 The maximum number of steps allowed for this task has been reached. Tools are disabled until next user input. Respond with text only.

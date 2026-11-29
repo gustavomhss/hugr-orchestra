@@ -98,6 +98,8 @@ These follow from Claude Code running the model. None of them changes what you s
 - Built-in reading, editing and shell work still pass Orchestra's authorization gate. Orchestra-specific tools are served
   as `mcp__orchestra__*`, with their permissions settled by Orchestra's runner; selecting Claude Code is not permission
   bypass. See the [host's tool gate](../../modules/engine-adapters/claude-code/src/v2/host.ts#L152-L224).
+- When the agent reaches its provider-turn limit, its final turn can only return a response. Built-in tools, questions,
+  tool discovery and Orchestra tools are all disabled for that turn, even when their usual permissions allow them.
 - Built-in file tools and Glob/Grep search roots use the physical Location for permission checks. An absolute path
   outside it requires `external_directory` approval and permission for the read, edit or search. Relative paths
   that leave the Location and internal aliases that point outside are refused. Internal aliases use the target's
@@ -128,3 +130,13 @@ Design and decisions: `docs/specs/claude-mode/meta-harness.md`.
 Claude mode forwards updated projected system context and supported attachments, including typed document and image tool results. Unsupported or unresolved media returns an error rather than a successful empty result. Engine compaction archives retain their identity so an owned archive is not replayed as fresh user input.
 
 All tracked background completions are delivered before query handoff. Interrupted work receives a pending notice, and input already handed to the engine stays settled even if notification cleanup fails; the failure remains visible.
+
+The delivery record advances through the Session's stored message sequence. Inputs consumed out of order remain individually acknowledged until that sequence catches up, so a long conversation does not retain an ever-growing list of every delivered ID. System updates are acknowledged only after the prompt hook sends them. Compaction and concurrent archive updates preserve these acknowledgements.
+
+The runner retains decoded histories within a 32 MiB estimated payload budget and a maximum of 64 Sessions. A large history is still loaded when needed; one history larger than that budget is not retained between turns. The mutable final row is refreshed on every load. The estimate controls cache retention, rather than claiming to measure the process's total memory.
+
+## Interrupted executions
+
+After an application crash, a Session resumes automatically only when its stored evidence shows it had not dispatched work, or had already settled a turn and was waiting to continue. An interrupted provider request or tool with no conclusive result places the Session on hold. New prompts remain admitted while the hold is reviewed.
+
+The recovery view shows the attempt and known tool outcomes. Reviewing it can stop the old execution or request one summary with all tools disabled. The review keeps an outcome marked unknown when it cannot be verified, and neither choice repeats the interrupted tools or consumes queued prompts. A later explicit prompt can start new work with the review in the conversation.

@@ -20,6 +20,7 @@ import { RelayHook } from "@orchestra/schema/relay-hook"
 import { SessionV2 } from "@orchestra/core/session"
 import { Prompt } from "@orchestra/core/session/prompt"
 import { SessionMessage } from "@orchestra/core/session/message"
+import { SessionRecovery } from "@orchestra/core/session/recovery"
 import { ExecutionHost } from "@orchestra/core/session/runner"
 import { SessionRunnerModel } from "@orchestra/core/session/runner/model"
 import { TodoTable } from "@orchestra/core/session/sql"
@@ -141,6 +142,13 @@ const answer = (text = "ok") => [
   LLMEvent.stepFinish({ index: 0, reason: "stop" }),
 ]
 
+// The scripted host reports the same terminal call evidence an SDK stream must provide after authorization.
+const receipts = (calls: ReadonlyArray<{ id: string; name: string; failed?: boolean }>) => calls.flatMap((call) => [
+  LLMEvent.toolCall({ id: call.id, name: call.name, input: {}, providerExecuted: true }),
+  LLMEvent.toolResult({ id: call.id, name: call.name, result: call.failed
+    ? { type: "error", value: "Tool failed" } : { type: "text", value: "ok" }, providerExecuted: true }),
+])
+
 const hosted = Effect.gen(function* () {
   yield* Harness.setupAt(root)
   profile.current = undefined
@@ -221,7 +229,7 @@ describe("SessionRunner execution host ports", () => {
           seen.confined = yield* bash.pipe(Effect.exit)
           profile.current = undefined
           seen.open = yield* bash.pipe(Effect.exit)
-          return answer()
+          return [...receipts([{ id: "w1", name: "write" }, { id: "p", name: "TodoWrite" }, { id: "sh", name: "bash" }]), ...answer()]
         })
       yield* send(sessions, "go")
 
@@ -269,7 +277,7 @@ describe("SessionRunner execution host ports", () => {
           const guarded = yield* write("w3").pipe(Effect.exit)
           seen.guarded = guarded
           seen.blocked = Exit.isSuccess(guarded) ? yield* (guarded.value.after?.({ succeeded: true, response: { written: true } }) ?? Effect.void).pipe(Effect.exit) : undefined
-          return answer()
+          return [...receipts([{ id: "w1", name: "write" }, { id: "w2", name: "write", failed: true }, { id: "w3", name: "write" }]), ...answer()]
         }).pipe(Effect.orDie)
       yield* send(sessions, "go")
 
@@ -309,7 +317,7 @@ describe("SessionRunner execution host ports", () => {
             if (!authorization.after) throw new Error("Missing hosted result callback")
             settled.push(await Effect.runPromiseExit(authorization.after({ succeeded: true, response: { text } }), { signal }))
           }
-          return answer()
+          return [...receipts([{ id: "verify-alpha", name: "read" }, { id: "verify-beta", name: "read" }]), ...answer()]
         })
       yield* send(sessions, "Verify results")
 
@@ -463,25 +471,42 @@ describe("SessionRunner execution host ports", () => {
   it.effect("retract blanks a superseded attempt's text and fails its unsettled call, and leaves a call that ran", () =>
     Effect.gen(function* () {
       const sessions = yield* hosted
-      script = () =>
-        Effect.succeed([
-          LLMEvent.stepStart({ index: 0 }),
-          LLMEvent.textStart({ id: "old" }),
-          LLMEvent.textDelta({ id: "old", text: "I cannot do that" }),
-          LLMEvent.textEnd({ id: "old" }),
-          LLMEvent.reasoningStart({ id: "think" }),
-          LLMEvent.reasoningDelta({ id: "think", text: "hmm" }),
-          LLMEvent.reasoningEnd({ id: "think" }),
-          LLMEvent.toolCall({ id: "pending", name: "Bash", input: { command: "ls" }, providerExecuted: true }),
-          LLMEvent.toolCall({ id: "ran", name: "Bash", input: { command: "pwd" }, providerExecuted: true }),
-          LLMEvent.toolResult({ id: "ran", name: "Bash", result: { type: "text", value: "/" }, providerExecuted: true }),
-          LLMEvent.retract({ ids: ["old", "think", "pending", "ran"] }),
-          LLMEvent.textStart({ id: "new" }),
-          LLMEvent.textDelta({ id: "new", text: "Here you go" }),
-          LLMEvent.textEnd({ id: "new" }),
-          LLMEvent.stepFinish({ index: 0, reason: "stop" }),
-        ])
-      yield* send(sessions, "go")
+      const starts: string[] = []
+      script = (turn) =>
+        Effect.sync(() => {
+          starts.push(turn.session.id)
+          return [
+            LLMEvent.stepStart({ index: 0 }),
+            LLMEvent.textStart({ id: "old" }),
+            LLMEvent.textDelta({ id: "old", text: "I cannot do that" }),
+            LLMEvent.textEnd({ id: "old" }),
+            LLMEvent.reasoningStart({ id: "think" }),
+            LLMEvent.reasoningDelta({ id: "think", text: "hmm" }),
+            LLMEvent.reasoningEnd({ id: "think" }),
+            LLMEvent.toolCall({ id: "pending", name: "Bash", input: { command: "ls" }, providerExecuted: true }),
+            LLMEvent.toolCall({ id: "ran", name: "Bash", input: { command: "pwd" }, providerExecuted: true }),
+            LLMEvent.toolResult({ id: "ran", name: "Bash", result: { type: "text", value: "/" }, providerExecuted: true }),
+            LLMEvent.retract({ ids: ["old", "think", "pending", "ran"] }),
+            LLMEvent.textStart({ id: "new" }),
+            LLMEvent.textDelta({ id: "new", text: "Here you go" }),
+            LLMEvent.textEnd({ id: "new" }),
+            LLMEvent.stepFinish({ index: 0, reason: "stop" }),
+          ]
+        })
+      const result = yield* send(sessions, "go").pipe(Effect.exit)
+
+      // Retraction changes the transcript, but supplies no receipt for the hosted call's external effects.
+      const database = yield* Database.Service
+      const recovery = yield* SessionRecovery.status(database.db, sessionID)
+      expect(recovery).toMatchObject({ state: "held", attempt: { phase: "held", reason: "tool-outcome-unknown" } })
+      expect(refusal(result)).toMatchObject({ _tag: "SessionRecovery.RequiredError", sessionID, attemptID: recovery.attempt?.id })
+      expect(recovery.attempt?.tools).toHaveLength(2)
+      expect(recovery.attempt?.tools.find((tool) => tool.callID === "pending")).toEqual({
+        callID: "pending", name: "Bash", executor: "host", outcome: "unknown",
+      })
+      expect(recovery.attempt?.tools.find((tool) => tool.callID === "ran")).toEqual({
+        callID: "ran", name: "Bash", executor: "host", outcome: "succeeded", source: "runtime",
+      })
 
       const assistant = (yield* sessions.messages({ sessionID })).find((message) => message.type === "assistant")
       expect(assistant?.type === "assistant" ? assistant.content : []).toMatchObject([
@@ -491,6 +516,11 @@ describe("SessionRunner execution host ports", () => {
         { type: "tool", id: "ran", state: { status: "completed" } },
         { type: "text", id: "new", text: "Here you go" },
       ])
+
+      const resumed = yield* sessions.resume(sessionID).pipe(Effect.exit)
+      expect(refusal(resumed)).toMatchObject({ _tag: "SessionRecovery.RequiredError", sessionID, attemptID: recovery.attempt?.id })
+      expect(starts).toEqual([sessionID])
+      expect(yield* SessionRecovery.status(database.db, sessionID)).toEqual(recovery)
     }),
   )
 

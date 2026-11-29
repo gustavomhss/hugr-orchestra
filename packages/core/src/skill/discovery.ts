@@ -6,7 +6,7 @@ import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/unstab
 import { FSUtil } from "../fs-util"
 import { Global } from "../global"
 import { makeGlobalNode } from "../effect/app-node"
-import { httpClient } from "../effect/app-node-platform"
+import { HttpGuardedClient } from "../effect/http-guarded-client"
 import { AbsolutePath } from "../schema"
 import { collectBoundedBytes, collectBoundedResponseBody } from "../tool/http-body"
 import { HttpRedirect } from "../tool/http-redirect"
@@ -89,21 +89,38 @@ const layer = Layer.effect(
   Effect.gen(function* () {
     const fs = yield* FSUtil.Service
     const global = yield* Global.Service
-    const http = (yield* HttpClient.HttpClient).pipe(
-      HttpClient.retryTransient({
-        retryOn: "errors-and-responses",
-        times: 2,
-        schedule: Schedule.exponential(200).pipe(Schedule.jittered),
-      }),
-    )
+    const guarded = yield* HttpGuardedClient.GuardedFetch
 
-    // Redirects are followed by hand, so a catalog cannot send a download to a local or private address, and the
-    // body is read with a cap, so a catalog cannot fill the disk. This path keeps the generic follow seam: the
-    // webfetch tool is the enforced caller through followGuarded; discovery stays preflight-only (no regression).
+    // Indexes and files share the dial-bound redirect policy and bounded body collector. A configured
+    // local catalog remains allowed, while a public catalog cannot redirect a download into a private network.
     const get = (url: string, limit: number, tooLarge: () => Error, charge?: (bytes: number) => Error | undefined) =>
-      HttpRedirect.follow(http, HttpClientRequest.get(url)).pipe(
-        Effect.flatMap(HttpClientResponse.filterStatusOk),
-        Effect.flatMap((response) => collectBoundedResponseBody(response, limit, tooLarge, charge)),
+      Effect.scoped(Effect.gen(function* () {
+        const admission = { refused: false }
+        const session = guarded.makeSession({ responseBudget: {
+          maximumBytes: limit,
+          tooLarge: () => {
+            admission.refused = true
+            return tooLarge()
+          },
+          charge: charge && ((bytes) => {
+            const error = charge(bytes)
+            if (error) admission.refused = true
+            return error
+          }),
+        } })
+        yield* Effect.addFinalizer(() => session.close)
+        const client = session.client.pipe(HttpClient.retryTransient({
+          retryOn: "errors-and-responses", times: 2,
+          // A body/admission refusal is permanent even when the transport wraps it
+          // as an HTTP error. Preserve transient retries without redownloading it.
+          schedule: Schedule.exponential(200).pipe(Schedule.jittered, Schedule.while(() => !admission.refused)),
+        }))
+        const response = yield* HttpRedirect.followGuarded(HttpClientRequest.get(url), {
+          session: { ...session, client },
+        }).pipe(Effect.flatMap(HttpClientResponse.filterStatusOk))
+        return yield* collectBoundedResponseBody(response, limit, tooLarge,
+          session.bodyAdmission === "transport" ? undefined : charge)
+      })).pipe(
         // One deadline covers redirects, the existing retries, and complete body consumption.
         Effect.timeoutOrElse({ duration: 10_000, orElse: () => Effect.fail(new Error("Skill request timed out")) }),
       )
@@ -285,4 +302,4 @@ const layer = Layer.effect(
   }),
 )
 
-export const node = makeGlobalNode({ service: Service, layer, deps: [httpClient, FSUtil.node, Global.node] })
+export const node = makeGlobalNode({ service: Service, layer, deps: [HttpGuardedClient.node, FSUtil.node, Global.node] })

@@ -64,6 +64,13 @@ function emit(s: DiskStore, site: string, raw: Parameters<typeof fact>[1], scope
   return result.out
 }
 
+/** Use the same canonical reducer and real CAS, with the independent staging sidecar as its destination. */
+function stage(s: DiskStore, site: string, raw: Parameters<typeof fact>[1]): CurrentNode {
+  return emit({ ...s, commitProjection(decide) {
+    return s.commitStaging((p) => decide(p, []))
+  } }, site, raw)
+}
+
 const staged = (s: DiskStore): ReadonlyMap<string, CurrentNode> => {
   const read = s.commitStaging((p) => ({ out: p }))
   return read.settled ? read.out.current : new Map()
@@ -78,7 +85,7 @@ describe("knowledge log", () => {
     // Committing an unchanged projection logs nothing.
     s.commitProjection((p) => ({ out: 0, next: p }))
 
-    const lines = readFileSync(knowledgeShardPath(repo, "backend", keyOf("nk-1")), "utf8").trim().split("\n")
+    const lines = readFileSync(knowledgeShardPath(repo, "backend", keyOf("nk-1")), "utf8").split("\n").filter(Boolean)
     expect(lines).toHaveLength(2)
     const read = readKnowledge(repo)
     expect(read.rejected).toBe(0)
@@ -89,7 +96,7 @@ describe("knowledge log", () => {
 
   it("rejects an edited line and a line filed under another seat", () => {
     const row = emit(store("a"), "nk-2", { claim: "untampered line" })
-    appendKnowledge(repo, { seat: "backend", row, at: "2026-10-28T10:00:00.000Z", source: {} }, undefined)
+    appendKnowledge(repo, { seat: "backend", row, at: "2026-10-28T10:00:00.000Z", source: {} }, fact("nk-2", { claim: "untampered line" }))
     const path = knowledgeShardPath(repo, "backend", keyOf("nk-2"))
     writeFileSync(path, readFileSync(path, "utf8").replace(`"contentHash":"${row.contentHash}"`, '"contentHash":"forged"'))
     appendKnowledge(repo, { seat: "frontend", row, at: "2026-10-28T10:00:00.000Z", source: {} }, undefined)
@@ -200,6 +207,97 @@ describe("migrateLayout knowledge export", () => {
 })
 
 describe("replay order", () => {
+  it.each([false, true])("preserves a staged successor committed after replay planned (initial incumbent: %s)", (existing) => {
+    const writer = withKnowledgeLog(store("writer"), { repoPath: repo, seat: "backend", source: {} })
+    emit(writer, "race", { claimNorm: "logged", seal: "proven" })
+    const clone = store("clone")
+    if (existing) stage(clone, "race", { claimNorm: "initial" })
+    let successor: CurrentNode | undefined
+    const replay = replayKnowledge(repo, clone, policy, () => {
+      successor = stage(clone, "race", { claimNorm: "new" })
+      return false
+    })
+    expect(replay).toEqual({ applied: 0, staged: 0, missing: 0, rejected: 0 })
+    expect(successor).toBeDefined()
+    expect(staged(clone).get(keyOf("race"))).toEqual(successor)
+    expect(readKnowledge(repo).rows.get(keyOf("race"))?.row.contentHash).not.toBe(successor?.contentHash)
+  })
+
+  it.each([false, true])("rechecks the staged incumbent on a CAS retry (initial incumbent: %s)", (existing) => {
+    const writer = withKnowledgeLog(store("writer"), { repoPath: repo, seat: "backend", source: {} })
+    emit(writer, "race", { claimNorm: "logged", seal: "proven" })
+    const clone = store("clone")
+    if (existing) stage(clone, "race", { claimNorm: "initial" })
+    let successor: CurrentNode | undefined
+    let callbacks = 0
+    const racing: DiskStore = { ...clone, commitStaging(decide) {
+      return clone.commitStaging((p) => {
+        callbacks += 1
+        const decision = decide(p)
+        // The initial staging snapshot is a read, not a publication attempt.
+        if (decision.next !== undefined && successor === undefined)
+          successor = stage(clone, "race", { claimNorm: "new" })
+        return decision
+      })
+    } }
+    expect(replayKnowledge(repo, racing, policy, () => false)).toEqual({ applied: 0, staged: 0, missing: 0, rejected: 0 })
+    expect(callbacks).toBe(3) // one snapshot read, the contested write and its fresh CAS retry
+    expect(successor).toBeDefined()
+    expect(staged(clone).get(keyOf("race"))).toEqual(successor)
+  })
+
+  it("still stages an unchanged key when another staged key advances", () => {
+    const writer = withKnowledgeLog(store("writer"), { repoPath: repo, seat: "backend", source: {} })
+    const logged = emit(writer, "replay", { claimNorm: "logged", seal: "proven" })
+    const clone = store("clone")
+    let other: CurrentNode | undefined
+    expect(replayKnowledge(repo, clone, policy, () => {
+      other = stage(clone, "other", { claimNorm: "new" })
+      return false
+    })).toEqual({ applied: 0, staged: 1, missing: 0, rejected: 0 })
+    expect(staged(clone).get(keyOf("replay"))?.contentHash).toBe(logged.contentHash)
+    expect(staged(clone).get(keyOf("other"))).toEqual(other)
+    expect(replayKnowledge(repo, clone, policy, () => false)).toEqual({ applied: 0, staged: 0, missing: 0, rejected: 0 })
+  })
+
+  it("preserves a successor committed after replay planned, even before that successor is logged", () => {
+    const writer = withKnowledgeLog(store("writer"), { repoPath: repo, seat: "backend", source: {} })
+    emit(writer, "race", { claimNorm: "old", seal: "proven" })
+    const clone = store("clone")
+    let successor: CurrentNode | undefined
+    const replay = replayKnowledge(repo, clone, policy, () => {
+      successor = emit(clone, "race", { claimNorm: "new", seal: "proven" })
+      return true
+    })
+    expect(replay).toEqual({ applied: 0, staged: 0, missing: 0, rejected: 0 })
+    expect(successor).toBeDefined()
+    expect(rehydrateProjection(clone).current.get(keyOf("race"))).toEqual(successor)
+    expect(readKnowledge(repo).rows.get(keyOf("race"))?.row.contentHash).not.toBe(successor?.contentHash)
+  })
+
+  it("rechecks the observed incumbent when publication loses a CAS race", () => {
+    const writer = withKnowledgeLog(store("writer"), { repoPath: repo, seat: "backend", source: {} })
+    emit(writer, "race", { claimNorm: "old", seal: "proven" })
+    const clone = store("clone")
+    let successor: CurrentNode | undefined
+    let attempts = 0
+    const racing: DiskStore = {
+      ...clone,
+      commitProjection(decide) {
+        return clone.commitProjection((p, pending) => {
+          attempts += 1
+          const decision = decide(p, pending)
+          if (attempts === 1) successor = emit(clone, "race", { claimNorm: "new", seal: "proven" })
+          return decision
+        })
+      },
+    }
+    expect(replayKnowledge(repo, racing, policy, () => true)).toEqual({ applied: 0, staged: 0, missing: 0, rejected: 0 })
+    expect(attempts).toBe(2)
+    expect(successor).toBeDefined()
+    expect(rehydrateProjection(clone).current.get(keyOf("race"))).toEqual(successor)
+  })
+
   it("keeps the commit that was built on an earlier one when that earlier one is logged later", () => {
     const disk = store("a")
     let later: CurrentNode | undefined

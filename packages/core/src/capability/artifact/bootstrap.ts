@@ -66,7 +66,7 @@ export function decode(input: Uint8Array) {
 }
 
 function validSocket(socket: string) {
-  return socket.startsWith("/run/") && path.resolve(socket) === socket && path.dirname(socket) !== "/run" &&
+  return socket.startsWith("/run/") && path.posix.resolve(socket) === socket && path.posix.dirname(socket) !== "/run" &&
     !socket.includes("\0") && Buffer.byteLength(socket) <= 107
 }
 

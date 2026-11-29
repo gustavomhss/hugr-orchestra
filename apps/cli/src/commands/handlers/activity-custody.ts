@@ -61,6 +61,7 @@ export async function launch(args: readonly string[]) {
   const { runMain } = await import("@effect/platform-node/NodeRuntime")
   const { Context, Effect, Layer, Option } = await import("effect")
   const { Omni } = await import("@orchestra/core/omni")
+  const { ActivityStopPeer } = await import("@orchestra/core/activity-stop-peer")
   const native = Omni.locate()
   for (const file of [path.resolve(native.addon), path.resolve(native.supervisor)]) {
     await protectedParents(path.dirname(file))
@@ -244,7 +245,7 @@ export async function launch(args: readonly string[]) {
     // Limit the signed response to operations provided by this custody process.
     const stopPath = ActivityStopBootstrap.consumeSocketPath(socket)
     const readPeer = Buffer.byteLength(stopPath) <= 107 && !(yield* Effect.tryPromise(() => missingOrStat(stopPath)))
-      ? yield* Effect.promise(() => Omni.socketPeerIdentityReader())
+      ? yield* Effect.promise(() => ActivityStopPeer.reader())
       : undefined
     const stopCredential = ActivityStopCredential.make()
     const extension = yield* Effect.tryPromise((signal) => ActivityPrivateChannelServer.acquire(

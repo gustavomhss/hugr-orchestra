@@ -44,7 +44,7 @@ export function shardCount(seconds: number, target: number, margin: number) {
 // Size from the larger of the measured total and current file weights, scaled by platform overhead.
 export function packageShards(timings: Timings, directory: string, platform: Platform) {
   if (directory === "apps/desktop") return desktopAnchors.length
-  if (directory === "packages/app-shell") return platform === "windows" ? appBrowserAnchors.length : 1
+  if (directory === "packages/app-shell") return appBrowserAnchors.length
   if (directory === "modules/atlas/boundary") return platform === "windows" ? 2 : 1
   if (directory === "modules/maestro/coordination" && platform === "windows") return maestroWindowsBins(timings).length
   const total = timings.totals[directory]?.[platform]
@@ -81,8 +81,9 @@ const UNTIMED_FLOOR = 1
 /** The bins `shard` prints. The floor lives here, so a test of this function is a test of the split CI runs. */
 export function plannedBins(timings: Timings, directory: string, platform: Platform) {
   if (directory === "apps/desktop") return desktopBins(timings, platform)
-  if (directory === "packages/app-shell" && platform === "windows")
-    return balance(weigh(directory, timings.files[`${directory}:${platform}`] ?? {}, 0, UNTIMED_FLOOR), appBrowserAnchors.length, appBrowserAnchors)
+  // Linux browser files use historical Windows weights until Linux cold reports supply their own.
+  if (directory === "packages/app-shell")
+    return balance(weigh(directory, timings.files[`${directory}:${platform}`] ?? timings.files[`${directory}:windows`] ?? {}, 0, UNTIMED_FLOOR), appBrowserAnchors.length, appBrowserAnchors)
   if (directory === "modules/maestro/coordination" && platform === "windows") return maestroWindowsBins(timings)
   const weights = weigh(
     directory,
@@ -174,14 +175,14 @@ export function suiteTimes(xml: string) {
 // Report names carry their package identity; an unknown lane must never be folded into Core timings.
 export function timingReport(report: string) {
   const name = report.replaceAll("\\", "/").split("/").at(-1) ?? ""
-  const match = name.match(/^(linux|windows)-(core-\d+(?:-watcher)?|(?:packages|windows)-desktop-bun-\d+|windows-atlas-\d+|windows-app-browser-\d+|(?:packages|windows)-maestro-\d+)\.xml$/) ??
+  const match = name.match(/^(linux|windows)-(core-\d+(?:-watcher)?|(?:packages|windows)-desktop-bun-\d+|windows-atlas-\d+|(?:packages|windows)-app-browser-\d+|(?:packages|windows)-maestro-\d+)\.xml$/) ??
     name.match(/^(linux)-(core-\d+-(?:codemode-deadline|omni-default-mode))\.xml$/)
   if (!match) return
   const platform: Platform = match[1] === "linux" ? "linux" : "windows"
   const part = match[2]!
   const directory = part.includes("desktop-bun-") ? "apps/desktop"
     : part.startsWith("windows-atlas-") ? "modules/atlas/boundary"
-    : part.startsWith("windows-app-browser-") ? "packages/app-shell"
+    : part.includes("app-browser-") ? "packages/app-shell"
     : part.includes("maestro-") ? "modules/maestro/coordination" : "packages/core"
   return { platform, directory }
 }
@@ -292,6 +293,7 @@ function plan(timings: Timings) {
   // Validate the current Desktop discovery and all three real controls before emitting matrix entries.
   desktopBins(timings, "linux")
   desktopBins(timings, "windows")
+  plannedBins(timings, "packages/app-shell", "linux")
   plannedBins(timings, "packages/app-shell", "windows")
   if (plannedBins(timings, "modules/atlas/boundary", "windows").some((bin) => bin.names.length === 0))
     throw new Error("Windows Boundary selected an empty shard")
@@ -351,12 +353,8 @@ export function packageLanes(name: Platform, host: string) {
     ...extra,
   })
   return [
-    ...(linux
-      ? [lane("app", "app", filters(["app"]), { electron: linux })]
-      : [
-          lane("app-unit", "app unit", filters(["app"]), { appMode: "unit" }),
-          ...[1, 2, 3].map((index) => lane(`app-browser-${index}`, `app browser ${index}/3`, filters(["app"]), { appMode: "browser", appBrowserShard: `${index}/3` })),
-        ]),
+    lane("app-unit", "app unit", filters(["app"]), { appMode: "unit", ...(linux ? { electron: true } : {}) }),
+    ...[1, 2, 3].map((index) => lane(`app-browser-${index}`, `app browser ${index}/3`, filters(["app"]), { appMode: "browser", appBrowserShard: `${index}/3`, ...(linux ? { electron: true } : {}) })),
     ...(linux
       ? [lane("cli", "cli, server, clients", filters(["cli", "server", "sdk-next", "client", "tui", "session-ui"]), { electron: linux })]
       : [

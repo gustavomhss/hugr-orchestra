@@ -19,6 +19,7 @@ import { SessionV2 } from "@orchestra/core/session"
 import { SessionExecution } from "@orchestra/core/session/execution"
 import { SessionEvent } from "@orchestra/core/session/event"
 import { SessionProcess } from "@orchestra/core/session-process"
+import { SessionRecoveryControl } from "@orchestra/core/session/recovery-control"
 import { SessionSubagentModels } from "@orchestra/core/session/subagent-models"
 import { SessionInputTable, SessionMessageTable } from "@orchestra/core/session/sql"
 import { TaskBackground } from "@orchestra/core/tool/task-background"
@@ -89,7 +90,8 @@ await Effect.runPromise(Effect.scoped(Effect.gen(function* () {
   const databaseNode = makeGlobalNode({ service: Database.Service, layer: Layer.succeed(Database.Service, database), deps: [] })
   const context = yield* Layer.build(AppNodeBuilder.build(LayerNode.group([
     Database.node, LocationServiceMap.node, AppProcess.node, FSUtil.node, SessionV2.node,
-    SessionExecution.node, SessionSubagentModels.node, SessionProcess.node, MoveSession.node, TaskBackground.node,
+    SessionExecution.node, SessionRecoveryControl.node, SessionSubagentModels.node, SessionProcess.node,
+    MoveSession.node, TaskBackground.node,
   ]), [[Database.node, databaseNode], [SessionExecution.node, SessionExecution.noopLayer]], [catalogSeed]))
   const sessions = Context.get(context, SessionV2.Service)
   // Recording-only execution leaves admission/SQL/HTTP real without invoking an LLM or claiming tool execution.

@@ -75,6 +75,32 @@ export type ScopedState = typeof ScopedState.Type
 export const AttemptOutcome = Schema.Literals(["merged", "ejected", "failed", "superseded", "cut"])
 export type AttemptOutcome = typeof AttemptOutcome.Type
 
+/** Host-produced identity of the scope actually checked. Legacy rows have no receipt and cannot prove coverage. */
+export const CheckReceipt = Schema.Union([
+  Schema.Struct({
+    kind: Schema.Literal("scoped"),
+    baseSha: Schema.String,
+    planSha: Schema.String,
+    required: Schema.Array(Schema.String),
+    package: Schema.NullOr(Schema.String),
+    files: Schema.Array(Schema.String),
+  }),
+  Schema.Struct({
+    kind: Schema.Literal("workflow"),
+    requestId: Schema.String,
+    requestInput: Schema.String,
+    scopeSha: Schema.String,
+    workflowSha: Schema.String,
+    inputs: Schema.Record(Schema.String, Schema.String),
+    expectedJobs: Schema.Array(Schema.String),
+    runId: Schema.NullOr(PositiveInt),
+    runAttempt: Schema.NullOr(PositiveInt),
+    jobs: Schema.Array(Schema.Struct({ id: PositiveInt, name: Schema.String, conclusion: Schema.NullOr(Schema.String) })),
+    artifact: Schema.NullOr(Schema.Struct({ id: PositiveInt, digest: Schema.String })),
+  }),
+]).annotate({ identifier: "Board.CheckReceipt" })
+export type CheckReceipt = typeof CheckReceipt.Type
+
 /** One pass or fail fact, keyed by the tree it ran on. `board_ci_run` keeps the billing next to it. */
 export const Check = Schema.Struct({
   id: CheckID,
@@ -88,6 +114,7 @@ export const Check = Schema.Struct({
   failing: Schema.Array(Schema.String),
   startedAt: Schema.Finite,
   endedAt: Schema.NullOr(Schema.Finite),
+  receipt: Schema.NullOr(CheckReceipt).pipe(optional),
 }).annotate({ identifier: "Board.Check" })
 export type Check = typeof Check.Type
 

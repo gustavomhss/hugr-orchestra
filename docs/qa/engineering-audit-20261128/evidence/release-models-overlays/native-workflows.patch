@@ -1,0 +1,199 @@
+--- a/.github/workflows/release-cli.yml
++++ b/.github/workflows/release-cli.yml
+@@ -3,6 +3,10 @@
+ # Builds and qualifies original CLI artifacts. Publishing is exclusively release-promote.
+ # sign=true signs before hashing/packing; publish=true is retained only to return migration guidance.
+ on:
++  push:
++    branches:
++      - 'qa-eng08-20261129-f48fd-cli-acquire'
++      - 'qa-eng08-20261129-f48fd-cli-rebuild-from-*'
+   workflow_dispatch:
+     inputs:
+       version:
+@@ -31,16 +35,29 @@
+     shell: bash
+ 
+ env:
+-  VERSION: ${{ inputs.version }}
++  VERSION: ${{ github.event_name == 'push' && '0.0.0' || inputs.version }}
+ 
+ jobs:
+   plan:
+     runs-on: ubuntu-latest
+     timeout-minutes: 5
+-    steps:
++    outputs:
++      source_run: ${{ steps.inputs.outputs.source_run }}
++    steps:
++      - name: Check out the qualification snapshot
++        if: github.event_name == 'push'
++        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
++        with:
++          fetch-depth: 2
++          persist-credentials: false
+       - name: Validate build-only release inputs
+-        env:
+-          PUBLISH: ${{ inputs.publish }}
++        id: inputs
++        env:
++          PUBLISH: ${{ inputs.publish == true }}
++          SIGN: ${{ inputs.sign == true }}
++          SOURCE_RUN: ${{ inputs.models_run }}
++          QA_SOURCE_SHA: 4efe874edf4d99b3c6ffc703c1078aa92f02f4c5
++          QA_SOURCE_TREE: 00d96be5263605d343fd15317ecb315396b393c6
+         run: |
+           set -euo pipefail
+           if [ "$PUBLISH" = true ]; then
+@@ -48,6 +65,30 @@
+             exit 1
+           fi
+           [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "RELEASE_VERSION_INVALID: $VERSION" >&2; exit 1; }
++          if [ "$GITHUB_EVENT_NAME" = push ]; then
++            [ "$GITHUB_REPOSITORY" = gustavomhss/hugr-orchestra ]
++            [ "$GITHUB_REF_TYPE" = branch ]
++            [ "$GITHUB_REF" = "refs/heads/$GITHUB_REF_NAME" ]
++            [ "$VERSION" = 0.0.0 ] && [ "$PUBLISH" = false ] && [ "$SIGN" = false ] && [ -z "$SOURCE_RUN" ]
++            [[ "$GITHUB_SHA" =~ ^[a-f0-9]{40}$ ]]
++            [ "$(git rev-parse HEAD)" = "$GITHUB_SHA" ]
++            [ "$(git rev-list --parents -n 1 HEAD)" = "$GITHUB_SHA $QA_SOURCE_SHA" ]
++            [ "$(git rev-parse "$QA_SOURCE_SHA^{tree}")" = "$QA_SOURCE_TREE" ]
++            expected=$'.github/workflows/release-cli.yml\n.github/workflows/release-desktop.yml'
++            [ "$(git diff --name-only "$QA_SOURCE_SHA" HEAD)" = "$expected" ]
++            if [ "$GITHUB_REF_NAME" = qa-eng08-20261129-f48fd-cli-acquire ]; then
++              SOURCE_RUN=""
++            elif [[ "$GITHUB_REF_NAME" =~ ^qa-eng08-20261129-f48fd-cli-rebuild-from-([1-9][0-9]*)$ ]]; then
++              SOURCE_RUN="${BASH_REMATCH[1]}"
++            else
++              echo "RELEASE_QA_REF_INVALID: $GITHUB_REF_NAME" >&2
++              exit 1
++            fi
++          else
++            [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]
++          fi
++          [[ -z "$SOURCE_RUN" || "$SOURCE_RUN" =~ ^[1-9][0-9]*$ ]] || { echo "RELEASE_QA_SOURCE_RUN_INVALID" >&2; exit 1; }
++          printf 'source_run=%s\n' "$SOURCE_RUN" >> "$GITHUB_OUTPUT"
+ 
+   models:
+     needs: [plan]
+@@ -65,8 +106,8 @@
+       - uses: ./.github/actions/models-snapshot
+         id: models
+         with:
+-          version: ${{ inputs.version }}
+-          source-run: ${{ inputs.models_run }}
++          version: ${{ github.event_name == 'push' && '0.0.0' || inputs.version }}
++          source-run: ${{ needs.plan.outputs.source_run }}
+ 
+   build:
+     name: build (${{ matrix.target }})
+@@ -117,7 +158,7 @@
+       - name: Build the native CLI
+         working-directory: apps/cli
+         env:
+-          ORCHESTRA_VERSION: ${{ inputs.version }}
++          ORCHESTRA_VERSION: ${{ github.event_name == 'push' && '0.0.0' || inputs.version }}
+           ORCHESTRA_CHANNEL: latest
+           MODELS_DEV_API_JSON: ${{ runner.temp }}/models-dev/models-api.json
+           MODELS_DEV_API_SHA256: ${{ needs.models.outputs.sha256 }}
+--- a/.github/workflows/release-desktop.yml
++++ b/.github/workflows/release-desktop.yml
+@@ -3,6 +3,9 @@
+ # Builds prod-channel installers and immutable versioned-target update metadata.
+ # Publishing is exclusively release-promote. sign=true preserves the release environment signing behavior.
+ on:
++  push:
++    branches:
++      - 'qa-eng08-20261129-f48fd-desktop-from-*'
+   workflow_dispatch:
+     inputs:
+       version:
+@@ -35,16 +38,29 @@
+     shell: bash
+ 
+ env:
+-  VERSION: ${{ inputs.version }}
++  VERSION: ${{ github.event_name == 'push' && '0.0.0' || inputs.version }}
+ 
+ jobs:
+   plan:
+     runs-on: ubuntu-latest
+     timeout-minutes: 5
++    outputs:
++      source_run: ${{ steps.inputs.outputs.source_run }}
+     steps:
++      - name: Check out the qualification snapshot
++        if: github.event_name == 'push'
++        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
++        with:
++          fetch-depth: 2
++          persist-credentials: false
+       - name: Validate build-only release inputs
++        id: inputs
+         env:
+           PUBLISH: ${{ inputs.publish == true }}
++          SIGN: ${{ inputs.sign == true }}
++          SOURCE_RUN: ${{ inputs.cli_run }}
++          QA_SOURCE_SHA: 4efe874edf4d99b3c6ffc703c1078aa92f02f4c5
++          QA_SOURCE_TREE: 00d96be5263605d343fd15317ecb315396b393c6
+         run: |
+           set -euo pipefail
+           if [ "$PUBLISH" = true ]; then
+@@ -52,6 +68,28 @@
+             exit 1
+           fi
+           [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "RELEASE_VERSION_INVALID: $VERSION" >&2; exit 1; }
++          if [ "$GITHUB_EVENT_NAME" = push ]; then
++            [ "$GITHUB_REPOSITORY" = gustavomhss/hugr-orchestra ]
++            [ "$GITHUB_REF_TYPE" = branch ]
++            [ "$GITHUB_REF" = "refs/heads/$GITHUB_REF_NAME" ]
++            [ "$VERSION" = 0.0.0 ] && [ "$PUBLISH" = false ] && [ "$SIGN" = false ] && [ -z "$SOURCE_RUN" ]
++            [[ "$GITHUB_SHA" =~ ^[a-f0-9]{40}$ ]]
++            [ "$(git rev-parse HEAD)" = "$GITHUB_SHA" ]
++            [ "$(git rev-list --parents -n 1 HEAD)" = "$GITHUB_SHA $QA_SOURCE_SHA" ]
++            [ "$(git rev-parse "$QA_SOURCE_SHA^{tree}")" = "$QA_SOURCE_TREE" ]
++            expected=$'.github/workflows/release-cli.yml\n.github/workflows/release-desktop.yml'
++            [ "$(git diff --name-only "$QA_SOURCE_SHA" HEAD)" = "$expected" ]
++            if [[ "$GITHUB_REF_NAME" =~ ^qa-eng08-20261129-f48fd-desktop-from-([1-9][0-9]*)$ ]]; then
++              SOURCE_RUN="${BASH_REMATCH[1]}"
++            else
++              echo "RELEASE_QA_REF_INVALID: $GITHUB_REF_NAME" >&2
++              exit 1
++            fi
++          else
++            [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]
++          fi
++          [[ -z "$SOURCE_RUN" || "$SOURCE_RUN" =~ ^[1-9][0-9]*$ ]] || { echo "RELEASE_QA_SOURCE_RUN_INVALID" >&2; exit 1; }
++          printf 'source_run=%s\n' "$SOURCE_RUN" >> "$GITHUB_OUTPUT"
+ 
+   models:
+     needs: [plan]
+@@ -69,8 +107,8 @@
+       - uses: ./.github/actions/models-snapshot
+         id: models
+         with:
+-          version: ${{ inputs.version }}
+-          source-run: ${{ inputs.cli_run }}
++          version: ${{ github.event_name == 'push' && '0.0.0' || inputs.version }}
++          source-run: ${{ needs.plan.outputs.source_run }}
+ 
+   # A Windows desktop bundles its own CLI and the Linux CLIs its WSL guests run (scripts/cli-staging.ts). Bun on
+   # Windows cannot cross-compile the Linux CLIs, so a Linux producer builds all three, as omni-desktop-smoke.yml does,
+@@ -197,7 +235,7 @@
+       MODELS_DEV_API_SHA256: ${{ needs.models.outputs.sha256 }}
+       SIGN: ${{ inputs.sign == true }}
+       ORCHESTRA_CHANNEL: prod
+-      ORCHESTRA_VERSION: ${{ inputs.version }}
++      ORCHESTRA_VERSION: ${{ github.event_name == 'push' && '0.0.0' || inputs.version }}
+       # Read by electron.vite.config.ts into the app: only a signed macOS build installs updates in place.
+       ORCHESTRA_MAC_SIGNED: ${{ inputs.sign == true && matrix.os == 'mac' && 'true' || 'false' }}
+       # sign=false: electron-builder.config.ts drops identity, notarization and Windows signing.
+@@ -440,7 +478,7 @@
+           LATEST_YML_DIR: ${{ runner.temp }}/latest-yml
+           LATEST_YML_OUT: ${{ runner.temp }}/feed
+           LATEST_PAYLOAD_DIR: ${{ runner.temp }}/dist
+-          ORCHESTRA_VERSION: ${{ inputs.version }}
++          ORCHESTRA_VERSION: ${{ github.event_name == 'push' && '0.0.0' || inputs.version }}
+         run: |
+           set -euo pipefail
+           mkdir -p "$LATEST_YML_OUT"

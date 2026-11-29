@@ -60,6 +60,9 @@ export function replayKnowledge(
     if (sameReplayRow(held, entry.row)) return false
     return held === undefined || !knowledgeRegresses(held, entry.row, history)
   })
+  // Staging has its own incumbent and CAS generations. Capture it before reproof can yield a candidate;
+  // a new candidate from another writer must not be overwritten by that earlier replay plan either.
+  const stagingSnapshot = pending.length === 0 ? undefined : disk.commitStaging((p) => ({ out: p }))
   const restored = new Map<string, CasObject | undefined>()
   const descriptions = new Map<string, ReplayFact | undefined>()
   const proofs = new Map<string, boolean>()
@@ -112,23 +115,37 @@ export function replayKnowledge(
   const applied =
     proven.length === 0
       ? undefined
-      : disk.commitProjection((p) => ({
-          out: proven.length,
-          next: withRows(
+      : disk.commitProjection((p) => {
+          // Reproof was planned against `projection`. A writer may have advanced an incumbent before
+          // this callback, including between CAS attempts, without having exported its successor yet.
+          // The captured log ancestry cannot certify replacing that unseen successor: preserve it.
+          const fresh = proven.filter((item) => {
+            const observed = projection.current.get(item.entry.row.nodeKey)
+            const held = p.current.get(item.entry.row.nodeKey)
+            return (observed === undefined ? held === undefined : sameReplayRow(held, observed)) &&
+              !sameReplayRow(held, item.entry.row)
+          })
+          if (fresh.length === 0) return { out: 0 }
+          return { out: fresh.length, next: withRows(
             p,
-            proven.map((item) => {
+            fresh.map((item) => {
               const { derivedAt: _incoming, ...row } = item.entry.row
               return { ...item.entry, row }
             }),
-          ),
-        }))
+          ) }
+        })
   const staged =
     candidates.length === 0
       ? undefined
+      : stagingSnapshot === undefined || !stagingSnapshot.settled
+      ? stagingSnapshot
       : disk.commitStaging((p) => {
-          const fresh = candidates.filter(
-            (item) => !sameReplayRow(p.current.get(item.entry.row.nodeKey), item.entry.row),
-          )
+          const fresh = candidates.filter((item) => {
+            const observed = stagingSnapshot.out.current.get(item.entry.row.nodeKey)
+            const held = p.current.get(item.entry.row.nodeKey)
+            return (observed === undefined ? held === undefined : sameReplayRow(held, observed)) &&
+              !sameReplayRow(held, item.entry.row)
+          })
           return fresh.length === 0
             ? { out: 0 }
             : {

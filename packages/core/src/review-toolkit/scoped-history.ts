@@ -125,6 +125,23 @@ type Change = { oldMode: string; newMode: string; oldOID: string; newOID: string
 type Entry = { commit: string; parents: string[]; timestamp: string; authorID: string; change?: Change; patch: string }
 const META_BYTES = 1024 * 1024
 
+/** Copies authorized Git objects on a filesystem worker; the caller joins finished before scratch cleanup. */
+export async function acquire(
+  repository: string, destination: string, sha256: boolean, milliseconds: number, signal?: AbortSignal,
+) {
+  const binding = await Omni.load() as Awaited<ReturnType<typeof Omni.load>> & {
+    reviewHistoryProject?: (repository: string, destination: string, sha256: boolean, milliseconds: number,
+      signal: AbortSignal) => Promise<string | null | undefined>
+  }
+  if (typeof binding.reviewHistoryProject !== "function") throw new Error("History projection primitive unavailable")
+  const controller = new AbortController()
+  return {
+    finished: binding.reviewHistoryProject(repository, destination, sha256, milliseconds,
+      signal ? AbortSignal.any([signal, controller.signal]) : controller.signal),
+    cancel: () => controller.abort(),
+  }
+}
+
 export const run = Effect.fn("ReviewScopedHistory.run")(function* (input: ReviewHistory.Input, context: Context) {
   const selected = yield* Effect.try({ try: () => selection(input, context.source), catch: caught })
   if (!Schema.is(Digest)(context.inputHash) || !Schema.is(Digest)(context.source.sha256) ||
@@ -149,7 +166,7 @@ export const run = Effect.fn("ReviewScopedHistory.run")(function* (input: Review
     const remaining = Math.max(1, Math.ceil(deadline - (yield* Clock.currentTimeMillis)))
     const refused = yield* Effect.acquireUseRelease(
       Effect.tryPromise({
-        try: () => Omni.reviewHistoryProjection(
+        try: () => acquire(
           context.repository, directory, context.source.commit.length === 64, remaining, context.signal,
         ),
         catch: () => failure("repository-unavailable"),

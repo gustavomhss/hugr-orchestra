@@ -16,6 +16,7 @@ import { AppProcess } from "@orchestra/core/process"
 import { FSUtil } from "@orchestra/core/fs-util"
 import { SessionV2 } from "@orchestra/core/session"
 import { SessionSubagentModels } from "@orchestra/core/session/subagent-models"
+import { SessionRecoveryControl } from "@orchestra/core/session/recovery-control"
 import { SessionExecution } from "@orchestra/core/session/execution"
 import { makeSessionGroup } from "@orchestra/protocol/groups/session"
 import { SchemaErrorMiddleware } from "@orchestra/protocol/middleware/schema-error"
@@ -40,7 +41,7 @@ const services = AppNodeBuilder.build(
     FSUtil.node,
     SessionV2.node,
     SessionExecution.node,
-    SessionSubagentModels.node,
+    SessionSubagentModels.node, SessionRecoveryControl.node,
     SessionProcess.node,
     MoveSession.node,
     TaskBackground.node,

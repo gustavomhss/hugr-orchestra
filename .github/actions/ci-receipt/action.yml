@@ -1,0 +1,46 @@
+name: Scoped CI receipt
+description: Prove the effective workflow input scope after all required checks succeed
+inputs:
+  request:
+    required: true
+    description: Opaque request from the declared workflow input
+  workflow:
+    required: true
+    description: Workflow filename in the CI contract
+  request-input:
+    required: true
+    description: Declared input carrying the request
+  inputs-json:
+    required: true
+    description: All effective semantic workflow inputs, excluding the request itself
+  jobs-json:
+    required: true
+    description: Required job names, including every matrix member
+runs:
+  using: composite
+  steps:
+    - name: Verify effective scope
+      id: receipt
+      shell: bash
+      env:
+        CI_REQUEST: ${{ inputs.request }}
+        CI_WORKFLOW: ${{ inputs.workflow }}
+        CI_REQUEST_INPUT: ${{ inputs.request-input }}
+        CI_INPUTS: ${{ inputs.inputs-json }}
+        CI_JOBS: ${{ inputs.jobs-json }}
+      run: |
+        CI_TREE=$(git rev-parse 'HEAD^{tree}') bun --eval '
+        import { appendFileSync } from "node:fs";
+        import { completion } from "./packages/core/src/board/ci-identity.ts";
+        const result = completion({ request: process.env.CI_REQUEST, workflow: process.env.CI_WORKFLOW,
+          requestInput: process.env.CI_REQUEST_INPUT, inputs: JSON.parse(process.env.CI_INPUTS), jobs: JSON.parse(process.env.CI_JOBS),
+          source: process.env.GITHUB_SHA, tree: process.env.CI_TREE, runId: Number(process.env.GITHUB_RUN_ID), attempt: Number(process.env.GITHUB_RUN_ATTEMPT) });
+        await Bun.write(process.env.RUNNER_TEMP + "/ci-receipt.json", JSON.stringify(result.receipt, null, 2) + "\n");
+        appendFileSync(process.env.GITHUB_OUTPUT, `name=${result.name}\n`);'
+    - name: Retain completion receipt
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      with:
+        name: ${{ steps.receipt.outputs.name }}
+        path: ${{ runner.temp }}/ci-receipt.json
+        if-no-files-found: error
+        retention-days: 30

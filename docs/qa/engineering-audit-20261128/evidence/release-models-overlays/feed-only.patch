@@ -1,0 +1,117 @@
+--- /dev/null
++++ b/.github/workflows/qa-eng08-desktop-feed.yml
+@@ -0,0 +1,114 @@
++name: qa-eng08-desktop-feed
++
++# Temporary qualification overlay. Preserve the original failed run and consume only its immutable installer artifacts.
++on:
++  push:
++    branches:
++      - 'qa-eng08-20261129-feed-r14'
++
++permissions:
++  actions: read
++  contents: read
++
++defaults:
++  run:
++    shell: bash
++
++env:
++  VERSION: "0.0.0"
++
++jobs:
++  feed:
++    runs-on: ubuntu-latest
++    timeout-minutes: 20
++    steps:
++      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
++        with:
++          persist-credentials: false
++          fetch-depth: 2
++      - name: Verify original installer producers and immutable artifact identities
++        env:
++          GH_TOKEN: ${{ github.token }}
++          QA_SOURCE_SHA: 10c1baaf9d20bbd184344d99384e4a24a08b6c3f
++          QA_SOURCE_TREE: 5f154632606d98c30d5bba64036cb1b83d81c112
++        run: |
++          set -euo pipefail
++          [ "$GITHUB_EVENT_NAME" = push ]
++          [ "$GITHUB_REPOSITORY" = gustavomhss/hugr-orchestra ]
++          [ "$GITHUB_REF" = refs/heads/qa-eng08-20261129-feed-r14 ]
++          [ "$VERSION" = 0.0.0 ]
++          [ "$(git rev-parse HEAD)" = "$GITHUB_SHA" ]
++          [ "$(git rev-list --parents -n 1 HEAD)" = "$GITHUB_SHA $QA_SOURCE_SHA" ]
++          [ "$(git rev-parse "$QA_SOURCE_SHA^{tree}")" = "$QA_SOURCE_TREE" ]
++          [ "$(git diff --name-only "$QA_SOURCE_SHA" HEAD)" = .github/workflows/qa-eng08-desktop-feed.yml ]
++          gh api "repos/$GITHUB_REPOSITORY/actions/runs/46221529683" > "$RUNNER_TEMP/feed-producer-run.json"
++          gh api "repos/$GITHUB_REPOSITORY/actions/runs/46221529683/jobs?per_page=100&filter=all" > "$RUNNER_TEMP/feed-producer-jobs.json"
++          gh api "repos/$GITHUB_REPOSITORY/actions/runs/46221529683/artifacts?per_page=100" > "$RUNNER_TEMP/feed-producer-artifacts.json"
++          node <<'FEED_PRODUCER_NODE'
++          const fs = require("node:fs");
++          const path = require("node:path");
++          const expected = {"producerRun":46221529683,"producerSha":"224958f6a04ec4340ce2defa4b5cf247a3d57f74","producerWorkflow":".github/workflows/release-desktop.yml","producerConclusion":"failure","failedFeedJob":141225203299,"version":"0.0.0","jobs":[{"id":141220010857,"name":"build (mac-arm64)","run_id":46221529683,"head_sha":"224958f6a04ec4340ce2defa4b5cf247a3d57f74"},{"id":141220010846,"name":"build (mac-x64)","run_id":46221529683,"head_sha":"224958f6a04ec4340ce2defa4b5cf247a3d57f74"},{"id":141220010898,"name":"build (win-x64)","run_id":46221529683,"head_sha":"224958f6a04ec4340ce2defa4b5cf247a3d57f74"},{"id":141220010859,"name":"build (win-arm64)","run_id":46221529683,"head_sha":"224958f6a04ec4340ce2defa4b5cf247a3d57f74"},{"id":141220010860,"name":"build (linux-x64)","run_id":46221529683,"head_sha":"224958f6a04ec4340ce2defa4b5cf247a3d57f74"}],"artifacts":[{"id":15294836533,"name":"desktop-mac-arm64","digest":"sha256:2873eb10b592aa146cea929a43553281d964ec58ce20cfac5b512878608a6ceb","size_in_bytes":685859829},{"id":15295520019,"name":"desktop-mac-x64","digest":"sha256:859f9a61e81bb9acd30eea50793462fdfd50707933490682d89a65a09caf6717","size_in_bytes":709567877},{"id":15294228886,"name":"desktop-win-x64","digest":"sha256:ffc3ac1fcf513886acc3490885d4712e59004a6ca88fc270b965c47d8a6cbefc","size_in_bytes":374052305},{"id":15294214926,"name":"desktop-win-arm64","digest":"sha256:c5af12ec1e70189ad3191b68dd94ea844d05570eaef8f6a1e54d29db91af20ad","size_in_bytes":360420584},{"id":15294772090,"name":"desktop-linux-x64","digest":"sha256:70bea57748e8dca545e170d76918f23e8eedba0269a5d313cf982bf700782608","size_in_bytes":933925909},{"id":15294548240,"name":"latest-yml-aarch64-apple-darwin","digest":"sha256:00a8b85776793ccc992aa35c497ca3e00cf9a5a0a536b10f3a3a28367f4e6431","size_in_bytes":438},{"id":15295245913,"name":"latest-yml-x86_64-apple-darwin","digest":"sha256:d920dbb0e8fd2f10229c4b371c6742ec304dedee948dfb12a569ca11ff59ef3d","size_in_bytes":437},{"id":15294094143,"name":"latest-yml-x86_64-pc-windows-msvc","digest":"sha256:f6e8d0ef31cb27cfdb262f75d836750267e8d2bc641542920adcae4fc298ecd1","size_in_bytes":346},{"id":15295375699,"name":"latest-yml-aarch64-pc-windows-msvc","digest":"sha256:a5a8c0ce350d1ad7017321bf894c930399dcfef02c00351d198ec0455e1e423c","size_in_bytes":345},{"id":15294986127,"name":"latest-yml-x86_64-unknown-linux-gnu","digest":"sha256:17ac75ccb6e3f89315870cb8a01bbd0c3ecf842258a9501f7a01aab34c291f59","size_in_bytes":558}]};
++          const read = (name) => JSON.parse(fs.readFileSync(path.join(process.env.RUNNER_TEMP, name), "utf8"));
++          const run = read("feed-producer-run.json");
++          const jobs = read("feed-producer-jobs.json");
++          const artifacts = read("feed-producer-artifacts.json");
++          if (run.id !== expected.producerRun || run.head_sha !== expected.producerSha || run.path !== expected.producerWorkflow ||
++              run.head_repository?.full_name !== process.env.GITHUB_REPOSITORY || run.status !== "completed" || run.conclusion !== "failure")
++            throw Error("FEED_PRODUCER_IDENTITY_MISMATCH");
++          if (jobs.total_count !== jobs.jobs.length || artifacts.total_count !== artifacts.artifacts.length)
++            throw Error("FEED_PRODUCER_RESPONSE_INCOMPLETE");
++          if (!expected.jobs.every((item) => jobs.jobs.some((job) => job.id === item.id && job.name === item.name &&
++              job.run_id === expected.producerRun && job.head_sha === expected.producerSha && job.status === "completed" && job.conclusion === "success")))
++            throw Error("FEED_INSTALLER_PRODUCER_NOT_SUCCESSFUL");
++          const failures = jobs.jobs.filter((job) => !["success", "skipped"].includes(job.conclusion));
++          if (failures.length !== 1 || failures[0].id !== expected.failedFeedJob || failures[0].name !== "feed" || failures[0].conclusion !== "failure")
++            throw Error("FEED_PRODUCER_FAILURE_SET_CHANGED");
++          if (!expected.artifacts.every((item) => artifacts.artifacts.filter((artifact) => artifact.id === item.id && artifact.name === item.name &&
++              artifact.digest === item.digest && artifact.size_in_bytes === item.size_in_bytes && !artifact.expired &&
++              artifact.workflow_run?.id === expected.producerRun && artifact.workflow_run?.head_sha === expected.producerSha).length === 1))
++            throw Error("FEED_ORIGINAL_ARTIFACT_IDENTITY_MISMATCH");
++          fs.writeFileSync(path.join(process.env.RUNNER_TEMP, "feed-qualification-producer.json"), JSON.stringify({
++            ...expected, qualificationSha: process.env.GITHUB_SHA, qualificationRun: process.env.GITHUB_RUN_ID,
++            fixedSource: process.env.QA_SOURCE_SHA, fixedSourceTree: process.env.QA_SOURCE_TREE,
++            sign: false, publish: false, originalFailurePreserved: true
++          }, null, 2) + "\n");
++          console.log("FEED_RETAINED_ARTIFACTS_VERIFIED", expected.producerRun, expected.producerSha, expected.artifacts.map((item) => item.id).join(","));
++          FEED_PRODUCER_NODE
++      - uses: ./.github/actions/setup-bun
++      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
++        with:
++          artifact-ids: "15294836533,15295520019,15294228886,15294214926,15294772090"
++          run-id: 46221529683
++          github-token: ${{ github.token }}
++          merge-multiple: true
++          path: ${{ runner.temp }}/dist
++      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
++        with:
++          artifact-ids: "15294548240,15295245913,15294094143,15295375699,15294986127"
++          run-id: 46221529683
++          github-token: ${{ github.token }}
++          path: ${{ runner.temp }}/latest-yml
++      - name: Assemble and verify the update feed and checksums
++        env:
++          LATEST_YML_DIR: ${{ runner.temp }}/latest-yml
++          LATEST_YML_OUT: ${{ runner.temp }}/feed
++          LATEST_PAYLOAD_DIR: ${{ runner.temp }}/dist
++          ORCHESTRA_VERSION: "0.0.0"
++        run: |
++          set -euo pipefail
++          mkdir -p "$LATEST_YML_OUT"
++          bun apps/desktop/scripts/finalize-latest-yml.ts
++          for feed in latest.yml latest-mac.yml latest-linux.yml; do
++            test -s "$LATEST_YML_OUT/$feed" || { echo "RELEASE_FEED_MISSING: $feed" >&2; exit 1; }
++            cat "$LATEST_YML_OUT/$feed"
++          done
++          (cd "$LATEST_PAYLOAD_DIR" && sha256sum -- *.dmg *.zip *.exe *.AppImage *.deb *.rpm) > "$LATEST_YML_OUT/SHA256SUMS"
++          cat "$LATEST_YML_OUT/SHA256SUMS"
++      - name: Retain the qualification producer receipt
++        run: cp "$RUNNER_TEMP/feed-qualification-producer.json" "$RUNNER_TEMP/feed/qualification-producer.json"
++      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
++        with:
++          name: release-desktop-feed
++          path: ${{ runner.temp }}/feed/
++          if-no-files-found: error
++          retention-days: 14

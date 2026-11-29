@@ -18,15 +18,13 @@ import { SandboxParents } from "./sandbox-parents"
 import { SandboxProjectConfig } from "./sandbox-project-config"
 import { Shell } from "./shell"
 import { TcpProxy } from "./tcp-proxy"
+import { ToolEnvironment } from "./tool-environment"
 
 export { toolchain, homeGrants } from "./tool-safety-sandbox-homes"
 
 /** Tool-child environment only. Never applied to provider adapters or the server process. */
-export function environment(input: NodeJS.ProcessEnv = process.env) {
-  return Object.fromEntries(Object.entries(input).filter(([name, value]) =>
-    value !== undefined && !/(?:TOKEN|SECRET|PASSWORD|PASSWD|PRIVATE_KEY|API_KEY|ACCESS_KEY|CREDENTIAL)/i.test(name) &&
-    !["SSH_AUTH_SOCK", "SSH_ASKPASS", "GIT_ASKPASS", "ORCHESTRA_AUTH_CONTENT"].includes(name) &&
-    !/\b(?:AKIA|ASIA)[A-Z0-9]{16}\b|\bgh[pousr]_[A-Za-z0-9]{36,}\b|\bsk_live_[A-Za-z0-9]{20,}\b/.test(value)))
+export function environment(input: NodeJS.ProcessEnv = process.env, inherit: ReadonlyArray<string> = []) {
+  return ToolEnvironment.select(input, inherit).env
 }
 
 /** The macOS seatbelt launcher. A host without it (or with this pointed elsewhere) has no seatbelt sandbox. */
@@ -64,7 +62,9 @@ export const status = Effect.fn("ToolSafetySandbox.status")(function* () {
 export const wrap = Effect.fn("ToolSafetySandbox.wrap")(function* (
   command: ChildProcess.Command,
   /** Native host only, after the shell's permission approval; prehooks must leave this absent. */
-  options?: { readonly prepareParents?: boolean; readonly acquire?: boolean },
+  options?: { readonly prepareParents?: boolean; readonly acquire?: boolean;
+    /** Producer-bound command values; this does not authorize inheritance from the host. */
+    readonly commandEnvironment?: Readonly<Record<string, string>> },
 ): Effect.fn.Return<ChildProcess.Command, ToolSafety.Denied, FSUtil.Service | Scope.Scope> {
   const profile = yield* ToolSafety.RuntimeProfile
   if (command._tag !== "StandardCommand") {
@@ -72,9 +72,19 @@ export const wrap = Effect.fn("ToolSafetySandbox.wrap")(function* (
       return yield* new ToolSafety.Denied({ reason: "sandbox-pipeline-unbound" })
     return ChildProcess.pipeTo(yield* wrap(command.left, options), yield* wrap(command.right, options), command.options)
   }
-  const env = environment(command.options.extendEnv === false
-    ? command.options.env ?? {}
-    : { ...process.env, ...command.options.env })
+  const selected = yield* Effect.try({
+    try: () => ToolEnvironment.select(command.options.extendEnv === false
+      ? command.options.env ?? {}
+      : { ...process.env, ...command.options.env }, profile?.environment?.inherit),
+    catch: () => new ToolSafety.Denied({ reason: "sandbox-environment-invalid-grants" }),
+  })
+  // Migration diagnostics are opt-in through the existing debug logger and never include values.
+  yield* Effect.logDebug("tool environment policy", { granted: selected.granted, omitted: selected.omitted })
+  const explicit = yield* Effect.try({
+    try: () => ToolEnvironment.command(options?.commandEnvironment ?? {}),
+    catch: () => new ToolSafety.Denied({ reason: "sandbox-environment-invalid-command" }),
+  })
+  const env = { ...selected.env, ...explicit }
   const ordinary = ChildProcess.make(command.command, command.args, { ...command.options, env, extendEnv: false })
   const requestedSockets = profile?.sandbox?.allowedUnixSockets
   if (requestedSockets !== undefined && !Array.isArray(requestedSockets))
@@ -379,11 +389,17 @@ export const confine = Effect.fn("ToolSafetySandbox.confine")(function* (input: 
   readonly args: ReadonlyArray<string>
   readonly cwd: string
   readonly env: NodeJS.ProcessEnv
+  /** Values bound by this host-owned invocation, never ambient inheritance grants. */
+  readonly commandEnvironment?: Readonly<Record<string, string>>
   /** Existing files inside `cwd` the program may rewrite in place. */
   readonly write?: ReadonlyArray<string>
   /** Host-only read: a missing runtime is refused without starting or waiting for acquisition. */
   readonly acquire?: boolean
 }) {
+  const explicit = yield* Effect.try({
+    try: () => ToolEnvironment.command(input.commandEnvironment ?? {}),
+    catch: () => new ToolSafety.Denied({ reason: "sandbox-environment-invalid-command" }),
+  })
   if (process.platform !== "darwin" && process.platform !== "linux")
     return yield* new ToolSafety.Denied({ reason: `sandbox-platform-unsupported: ${process.platform}` })
   const sandbox = process.platform === "darwin"
@@ -409,7 +425,7 @@ export const confine = Effect.fn("ToolSafetySandbox.confine")(function* (input: 
   (entry) => io("sandbox-deny-path-acquisition", () => physical(entry)))
   const scratch = yield* temporary("orchestra-confined-")
   const env = {
-    ...environment(input.env), TMPDIR: scratch, TMP: scratch, TEMP: scratch, XDG_CACHE_HOME: path.join(scratch, "cache"),
+    ...environment(input.env), ...explicit, TMPDIR: scratch, TMP: scratch, TEMP: scratch, XDG_CACHE_HOME: path.join(scratch, "cache"),
     GOCACHE: path.join(scratch, "go-build"), CARGO_TARGET_DIR: path.join(scratch, "target"),
   }
   const roots = [scratch, ...write]

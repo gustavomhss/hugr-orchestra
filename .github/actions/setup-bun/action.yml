@@ -1,10 +1,18 @@
 name: "Setup Bun"
 description: "Setup Bun with caching and install dependencies"
 inputs:
+  node-version:
+    description: "Node toolchain used by native dependency installation"
+    required: false
+    default: "24"
   install-flags:
     description: "Additional flags to pass to 'bun install'"
     required: false
     default: ""
+  allow-lockfile-update:
+    description: "Explicit opt-out for jobs whose purpose is updating dependencies; disables installed-tree caching"
+    required: false
+    default: "false"
 runs:
   using: "composite"
   steps:
@@ -13,7 +21,7 @@ runs:
     - name: Setup Node
       uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
       with:
-        node-version: "24"
+        node-version: ${{ inputs.node-version }}
 
     - name: Get baseline download URL
       id: bun-url
@@ -43,24 +51,43 @@ runs:
       shell: bash
       run: echo "dir=$(bun pm cache)" >> "$GITHUB_OUTPUT"
 
-    # Computed once, before install: a hashFiles('**/...') key evaluated after install walks
-    # node_modules (about 70 s on Windows) and can hash files inside it, so save would miss restore.
+    - name: Validate dependency manifests against lockfile
+      if: inputs.allow-lockfile-update != 'true'
+      shell: bash
+      run: bun --no-install ./packages/script/src/ci-install-lock.ts
+
+    - name: Compute install identity
+      id: inputs
+      shell: bash
+      run: |
+        set -euo pipefail
+        git ls-files -z > "$RUNNER_TEMP/orchestra-install-files"
+        INSTALL_BUN_VERSION=$(bun --version) node --input-type=module <<'NODE'
+        import { appendFileSync, readFileSync } from 'node:fs'
+        import { installationKey } from './packages/script/src/ci-install-inputs.ts'
+        const files = readFileSync(process.env.RUNNER_TEMP + '/orchestra-install-files', 'utf8').split('\0').filter(Boolean)
+        const key = installationKey(process.cwd(), files, `bun=${process.env.INSTALL_BUN_VERSION};node=${process.version};abi=${process.versions.modules}`)
+        appendFileSync(process.env.GITHUB_OUTPUT, `hash=${key}\n`)
+        NODE
+
+    # Computed once from tracked paths before restore. Installer code, workspace manifests and toolchains
+    # participate; node_modules never hashes itself, including when this action is invoked twice in a job.
     - name: Compute dependency cache keys
       id: keys
       shell: bash
       run: |
-        echo "bun=${{ runner.os }}-${{ runner.arch }}-bun-v3-${{ hashFiles('bun.lock') }}" >> "$GITHUB_OUTPUT"
-        echo "modules=${{ runner.os }}-${{ runner.arch }}-modules-v4-${{ hashFiles('bun.lock', 'patches/**', 'package.json') }}" >> "$GITHUB_OUTPUT"
+        echo "bun=${{ runner.os }}-${{ runner.arch }}-bun-v4-${{ steps.inputs.outputs.hash }}" >> "$GITHUB_OUTPUT"
+        echo "modules=${{ runner.os }}-${{ runner.arch }}-modules-v5-${{ steps.inputs.outputs.hash }}" >> "$GITHUB_OUTPUT"
 
     # Every platform reuses the installed tree: on Linux a restore takes about 15 s where `bun install` from Bun's
     # package cache took about 50 s, and Windows cannot reuse Bun's package cache at all (see the install step).
     # The key covers everything that shapes node_modules; a partial tree from another lockfile is never restored.
     # Every workspace directory must be listed (native/omni/bindings/node sits one level deeper than the others): a
-    # hit skips install, so an unlisted workspace restores without its links. Bump the modules key version whenever
+    # hit avoids lifecycle scripts, so an unlisted workspace restores without its built outputs. Bump the modules key version whenever
     # this list changes, so no entry saved with the old list is restored.
     - name: Restore node_modules
       id: modules-cache
-      if: inputs.install-flags == ''
+      if: inputs.allow-lockfile-update != 'true' && (inputs.install-flags == '' || inputs.install-flags == '--frozen-lockfile')
       uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
       with:
         path: |
@@ -86,7 +113,12 @@ runs:
         # v3 isolates native architectures and invalidates the old OS-only entries.
         key: ${{ steps.keys.outputs.bun }}
         restore-keys: |
-          ${{ runner.os }}-${{ runner.arch }}-bun-v3-
+          ${{ runner.os }}-${{ runner.arch }}-bun-v4-
+
+    - name: Validate the lockfile on an installed-tree hit
+      if: steps.modules-cache.outputs.cache-hit == 'true'
+      shell: bash
+      run: bun install --frozen-lockfile --ignore-scripts
 
     - name: Install setuptools for distutils compatibility
       run: python3 -m pip install setuptools || pip install setuptools || true
@@ -94,7 +126,12 @@ runs:
 
     - name: Install dependencies
       if: steps.modules-cache.outputs.cache-hit != 'true'
+      env:
+        ALLOW_LOCKFILE_UPDATE: ${{ inputs.allow-lockfile-update }}
       run: |
+        set -euo pipefail
+        frozen=(--frozen-lockfile)
+        if [ "$ALLOW_LOCKFILE_UPDATE" = true ]; then frozen=(); fi
         # Workaround for patched peer variants
         # e.g. ./patches/ for standard-openapi
         # https://github.com/oven-sh/bun/issues/28147
@@ -108,16 +145,21 @@ runs:
           for attempt in 1 2 3 4 5; do
             rm -rf "$cache_dir"
             rm -rf node_modules
-            if bun install --no-cache --cache-dir "$cache_dir" --linker hoisted ${{ inputs.install-flags }}; then
+            if bun install "${frozen[@]}" --no-cache --cache-dir "$cache_dir" --linker hoisted ${{ inputs.install-flags }}; then
               exit 0
             fi
             echo "::warning::bun install attempt $attempt failed on Windows; retrying from an empty cache"
           done
           exit 1
         else
-          bun install ${{ inputs.install-flags }}
+          bun install "${frozen[@]}" ${{ inputs.install-flags }}
         fi
       shell: bash
+
+    - name: Require unchanged dependency manifests and locks
+      if: inputs.allow-lockfile-update != 'true'
+      shell: bash
+      run: git diff --exit-code -- ':(glob)**/package.json' package.json ':(glob)**/bun.lock' bun.lock ':(glob)**/bun.lockb' bun.lockb
 
     # Only dev saves (cache-warm): every other ref can read dev's entries, while a 700 MB copy saved by each
     # test:ci branch pushed the repository past its 10 GB quota and evicted dev's caches.
@@ -129,7 +171,7 @@ runs:
         key: ${{ steps.keys.outputs.bun }}
 
     - name: Save node_modules
-      if: inputs.install-flags == '' && steps.modules-cache.outputs.cache-hit != 'true' && github.ref == 'refs/heads/dev'
+      if: inputs.allow-lockfile-update != 'true' && (inputs.install-flags == '' || inputs.install-flags == '--frozen-lockfile') && steps.modules-cache.outputs.cache-hit != 'true' && github.ref == 'refs/heads/dev'
       uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
       with:
         path: |

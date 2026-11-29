@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-29T06:59:48.832273+00:00",
+  "repository": "gustavomhss/hugr-orchestra",
+  "revision": "R28",
+  "package": "app",
+  "runID": 46235591234,
+  "runAttempt": 1,
+  "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46235591234",
+  "status": "completed",
+  "conclusion": "success",
+  "qualified": true,
+  "source": {
+    "local": "3828f8dfe81aa1be5d3436541e7eb84d9a5c383f",
+    "remote": "7e4abbbf262d03e1e52433a087ca274a23a890b8",
+    "tree": "dbaec606b39e2a5b281520fde26757d53e3d38b9",
+    "snapshot": "9a271ccd5fc164781f5479b686832bf79afa7c5c",
+    "snapshotTree": "b8b34db0dbde4b37656de7987e447b9384926ee3"
+  },
+  "scope": {
+    "selectedFileCount": 3,
+    "request": {
+      "path": "app-request.json",
+      "bytes": 344,
+      "sha256": "f237df32a064c5823e454004fb6a6d7b2319cdcc74791772ea5113c16b691a57"
+    },
+    "jobBudgetMinutes": 45,
+    "allSourceCasesOrFinalHeadCertified": false,
+    "selectedFiles": [
+      "./test-browser/solid-virtual.test.ts",
+      "./src/pages/session/timeline/observe-element-offset.test.ts",
+      "./src/pages/session/timeline/virtual-items.test.ts"
+    ],
+    "repairOf": {
+      "run": 46231373014,
+      "attempt": 1,
+      "source": "b66159465105580613fb8384eb786e26d2a0aa24",
+      "diagnosticRun": 46233968927,
+      "diagnosticQualifying": false
+    },
+    "purpose": "Focused typecheck and regressions for resize bottom anchoring, connected offset observation and virtual indexes. This repairs the regression exposed by candidate benchmark R22 and the later diagnostic; it is not an App recovery repair and does not certify the full-suite/E2E/benchmark jobs.",
+    "browserFixtureRuntime": "Bun with the canonical App browser/Solid conditions and DOM fixture; real-browser end-to-end and performance qualification are separate.",
+    "defaultTimeoutMilliseconds": 30000,
+    "existingCaseTimeoutsPreserved": true
+  },
+  "hosts": [
+    {
+      "host": "windows",
+      "jobID": 141260782038,
+      "jobURL": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46235591234/job/141260782038",
+      "status": "completed",
+      "conclusion": "success",
+      "typecheck": {
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Typecheck App integration repairs",
+            "conclusion": "success"
+          }
+        ],
+        "diagnosticCount": 0,
+        "diagnosticGroups": []
+      },
+      "tests": {
+        "conclusion": "success",
+        "executed": true,
+        "counts": null,
+        "summaries": [
+          {
+            "pass": 11,
+            "fail": 0,
+            "assertions": 18,
+            "skip": 0,
+            "reportedTotal": 11,
+            "files": 2,
+            "duration": "411.00ms",
+            "logLine": 779,
+            "stage": "offset observation and virtual indexes units"
+          },
+          {
+            "pass": 9,
+            "fail": 0,
+            "assertions": 25,
+            "skip": 0,
+            "reportedTotal": 9,
+            "files": 1,
+            "duration": "399.00ms",
+            "logLine": 797,
+            "stage": "Solid virtualizer DOM fixtures"
+          }
+        ],
+        "reportedFailureNames": []
+      },
+      "omniControls": [
+        {
+          "line": 792,
+          "result": "not-applicable",
+          "message": "omni positive control [d08d19a4eec829bf6b0cd30e5440f5d9]: not applicable (focused: no declaring test ran); this run made no omni spawn and delegated none, so it proved nothing about omni."
+        }
+      ],
+      "postJobSteps": [
+        {
+          "name": "Post Setup Bun",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Setup request validator Node",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Checkout repository",
+          "conclusion": "success"
+        }
+      ],
+      "log": {
+        "path": "windows.log",
+        "bytes": 71662,
+        "sha256": "a86facca78de0d33edba598fc2840987d4c53394a940074b82dfe75a9b414317"
+      },
+      "omniScope": "Not applicable: no declaring test, no Omni spawn and no delegated spawn. No native execution claim."
+    },
+    {
+      "host": "linux",
+      "jobID": 141260782284,
+      "jobURL": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46235591234/job/141260782284",
+      "status": "completed",
+      "conclusion": "success",
+      "typecheck": {
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Typecheck App integration repairs",
+            "conclusion": "success"
+          }
+        ],
+        "diagnosticCount": 0,
+        "diagnosticGroups": []
+      },
+      "tests": {
+        "conclusion": "success",
+        "executed": true,
+        "counts": null,
+        "summaries": [
+          {
+            "pass": 11,
+            "fail": 0,
+            "assertions": 18,
+            "skip": 0,
+            "reportedTotal": 11,
+            "files": 2,
+            "duration": "185.00ms",
+            "logLine": 795,
+            "stage": "offset observation and virtual indexes units"
+          },
+          {
+            "pass": 9,
+            "fail": 0,
+            "assertions": 25,
+            "skip": 0,
+            "reportedTotal": 9,
+            "files": 1,
+            "duration": "229.00ms",
+            "logLine": 812,
+            "stage": "Solid virtualizer DOM fixtures"
+          }
+        ],
+        "reportedFailureNames": []
+      },
+      "omniControls": [
+        {
+          "line": 813,
+          "result": "not-applicable",
+          "message": "omni positive control [47778ea6fcc79d294d846d515aa76108]: not applicable (focused: no declaring test ran); this run made no omni spawn and delegated none, so it proved nothing about omni."
+        }
+      ],
+      "postJobSteps": [
+        {
+          "name": "Post Setup Bun",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Setup request validator Node",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Checkout repository",
+          "conclusion": "success"
+        }
+      ],
+      "log": {
+        "path": "linux.log",
+        "bytes": 71439,
+        "sha256": "c7b1ff412268cce33ecf7e2afe362b632265211e532ed6e3fac6599188a4a137"
+      },
+      "omniScope": "Not applicable: no declaring test, no Omni spawn and no delegated spawn. No native execution claim."
+    }
+  ],
+  "cleanup": {
+    "jobID": 141261754401,
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46235591234/job/141261754401",
+    "log": {
+      "path": "cleanup.log",
+      "bytes": 2299,
+      "sha256": "ff4074f3b595c0e04620af034f81297aef1defd057a163758734b80b6cd4d28b"
+    }
+  },
+  "metadata": [
+    {
+      "path": "run.json",
+      "bytes": 12829,
+      "sha256": "ce132fb72fe83d3585970c128a9ea5fac7db2261bb1366847189983a424998ff"
+    },
+    {
+      "path": "jobs.json",
+      "bytes": 13635,
+      "sha256": "1ad89c03cd3af58bd75c7439a082f2960057bfefa29e402bfd4301bfb1e2fecd"
+    },
+    {
+      "path": "dispatch.json",
+      "bytes": 1450,
+      "sha256": "6bb35008e952ad83a98809639cad1bbc5e9dbe9f8a2b28ddbfa310f79765a08a"
+    }
+  ],
+  "method": "Read-only interpretation of existing final metadata and original local logs; no API calls, tests or typechecks. Multiple Bun summaries remain separate and are never silently summed. Skipped steps and cleanup success are not test approvals."
+}

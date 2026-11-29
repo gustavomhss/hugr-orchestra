@@ -19,6 +19,23 @@ key, so the secrets in the copy cannot be read there.
 The desktop app's own live key is protected separately by Electron's safeStorage and is not covered here; see
 [Live meetings](live-meetings.md).
 
+## Daemon service password
+
+`orchestra service password` reads or initializes the local daemon password. Concurrent initializers publish
+one complete, owner-readable credential; later initializers read that winner. An unreadable or empty file is
+reported as an error instead of being replaced. `orchestra service password <value>` is the explicit rotation
+operation: it stops the authenticated daemon, confirms that its process exited, writes a private temporary file
+and replaces the password whole. A failed health check or an unconfirmed stop retains both the password and
+the registration and reports an error. Existing clients need the new password after rotation.
+
+Listeners that use this saved password retain a private process lease from startup through shutdown. Rotation
+and credential acquisition use the same lock between processes, so a new listener waits for a rotation in
+progress and then reads its result. This operating-system lock remains held if its owner pauses; process
+exit releases it without deleting the lock file. A startup can cancel its wait and reports
+`password-lock-unavailable` if it cannot acquire the lock within 30 seconds. Unregistered listeners, including a server launched for a specific port,
+must be stopped before rotation; `password-listener-active` reports that they are still using the credential.
+Listeners with their own per-launch `ORCHESTRA_SERVER_PASSWORD` do not use the saved credential or its lease.
+
 ## Upgrading from a version that stored plaintext
 
 Earlier versions stored these secrets in plaintext. On the first start after upgrading, Orchestra reads every plaintext

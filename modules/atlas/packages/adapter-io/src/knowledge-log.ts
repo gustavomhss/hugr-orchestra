@@ -8,41 +8,28 @@
 //
 // Every line is a kernel `Event` (`durable-log.ts`) whose `id` is `eventId` of the rest, so a torn or edited line is
 // counted, never folded. `at` is in the payload, so the same row written twice at different times is two lines. The
-// fold does not trust that clock for order: a commit is logged AFTER it is visible, so a writer suspended in that
+// fold does not trust that clock for order: older writers logged a commit AFTER it was visible, so a writer suspended in that
 // gap can record an earlier generation with a later timestamp. Each line therefore names the row it replaced
 // (`base`). A line that another logged line was built on loses, even when its timestamp is later or the hashes tie.
 // Among lines that do not extend each other, the latest by `(at, contentHash)` still wins. `seq` and file order
 // still do not: they differ across branches. A line under `members/<seat>/` whose payload names another seat is
 // rejected: a seat appends only to its own folder, so a line elsewhere was moved or forged.
 //
+// New writes retain the exact event in that same projection generation before publishing blob then log; startup
+// resumes pending exports. Recovery keeps the original actor, source, clock and event id, not a new decision.
 // Only rows that a commit PRODUCED are logged. A row a commit removes from the projection is not, so replay cannot
 // remove it either; no door removes a row today (a retraction is a row change, which is logged).
 
-import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs"
-import { dirname, join } from "node:path"
-import { eventId } from "@atlas/kernel"
-import type { Event } from "@atlas/kernel"
-import type { CurrentNode, StoreProjection } from "@atlas/knowledge"
-import type { Hash } from "@atlas/contracts"
-import { createDurableLog, jsonlFiles, readDurableLogs } from "./durable-log.js"
-import { blobPath, knowledgeShardPath, membersDir, segment } from "./layout.js"
+import { readdirSync } from "node:fs"
+import { join } from "node:path"
+import type { CurrentNode } from "@atlas/knowledge"
+import { jsonlFiles, readDurableLogs } from "./durable-log.js"
+import { membersDir, segment } from "./layout.js"
+import { isKnowledgeEntry, knowledgeEvent } from "./knowledge-entry.js"
+import type { KnowledgeEntry, KnowledgeSource } from "./knowledge-entry.js"
+import { publishKnowledgeEvent, recoverKnowledgeExports } from "./knowledge-publication.js"
 import type { DiskStore } from "./store.js"
-
-/** Where an applied row came from: the card and attempt that ran the door, or the one-shot migration. */
-export type KnowledgeSource =
-  | { readonly card?: string; readonly attempt?: string; readonly commit?: string }
-  | { readonly migrated: true }
-
-/** One logged outcome: which seat applied which row, when (ISO-8601 UTC), and from where.
- *  `base` is the identity of the row this commit replaced. Absent on a new key, and on lines written before
- *  the field existed. */
-export interface KnowledgeEntry {
-  readonly seat: string
-  readonly row: CurrentNode
-  readonly at: string
-  readonly source: KnowledgeSource
-  readonly base?: string
-}
+export type { KnowledgeEntry, KnowledgeSource } from "./knowledge-entry.js"
 
 /** Every seat's log folded to one entry per `nodeKey`. `lines` is every accepted line, so replay can see
  *  which row was built on which. `rejected` counts lines that did not verify. */
@@ -53,21 +40,9 @@ export interface KnowledgeRead {
   readonly unreadable?: true
 }
 
-/** Append one applied row to its seat's shard, and copy the row's CAS object once. `blob` is that object. */
+/** Publish a verified portable blob, then its content-keyed event. `blob` may be omitted only if already present. */
 export function appendKnowledge(repoPath: string, entry: KnowledgeEntry, blob: unknown): void {
-  const event: Omit<Event, "id"> = {
-    seq: 0,
-    nodeKey: entry.row.nodeKey as NonNullable<Event["nodeKey"]>,
-    contentHash: entry.row.contentHash as Hash,
-    fresh: true,
-    supersedes: [],
-    payload: entry,
-  }
-  createDurableLog(knowledgeShardPath(repoPath, entry.seat, entry.row.nodeKey)).append({ ...event, id: eventId(event) })
-  const path = blobPath(repoPath, entry.row.contentHash)
-  if (blob === undefined || existsSync(path)) return
-  mkdirSync(dirname(path), { recursive: true })
-  writeFileSync(path, JSON.stringify(blob))
+  publishKnowledgeEvent(repoPath, knowledgeEvent(entry), blob)
 }
 
 export function readKnowledge(repoPath: string): KnowledgeRead {
@@ -78,7 +53,7 @@ export function readKnowledge(repoPath: string): KnowledgeRead {
     const events = [...read.log.values()]
     const entries = events.flatMap((ev) => {
       const entry = ev.payload
-      return isEntry(entry) && segment(entry.seat) === dir && entry.row.nodeKey === ev.nodeKey ? [entry] : []
+      return isKnowledgeEntry(entry) && segment(entry.seat) === dir && entry.row.nodeKey === ev.nodeKey ? [entry] : []
     })
     return { entries, rejected: read.rejected + events.length - entries.length, unreadable: files.unreadable ?? read.unreadable }
   })
@@ -114,46 +89,42 @@ export function withKnowledgeLog(
   },
 ): DiskStore {
   // The card and attempt come from the host, through `ATLAS_CARD` and `ATLAS_ATTEMPT`, unless the caller names them.
-  const source = opts.source ?? {
+  const source: KnowledgeSource = opts.source === undefined ? {
     ...(process.env.ATLAS_CARD === undefined ? {} : { card: process.env.ATLAS_CARD }),
     ...(process.env.ATLAS_ATTEMPT === undefined ? {} : { attempt: process.env.ATLAS_ATTEMPT }),
-  }
+  } : { ...opts.source }
   return {
     ...store,
     commitProjection(decide) {
-      const seen: { before?: StoreProjection; next?: StoreProjection | undefined } = {}
-      const result = store.commitProjection((projection) => {
-        const decision = decide(projection)
-        seen.before = projection
-        seen.next = decision.next
-        return decision
-      })
-      if (!result.settled || seen.before === undefined || seen.next === undefined) return result
-      const before = seen.before
-      const changed = [...seen.next.current.values()].filter(
-        (row) => JSON.stringify(before.current.get(row.nodeKey)) !== JSON.stringify(row),
-      )
-      if (changed.length === 0) return result
-      // The projection is already visible. Capture happened inside the commit; the clock and the append did not.
-      opts.afterCommit?.()
+      // Stable across every retry. The event is committed with the row, so recovery uses these original
+      // bytes even if another actor opens the store or a successor is published before export finishes.
       const at = (opts.now ?? (() => new Date().toISOString()))()
-      changed.forEach((row) => {
-        const prior = before.current.get(row.nodeKey)
-        appendKnowledge(
-          opts.repoPath,
-          { seat: opts.seat, row, at, source, ...(prior === undefined ? {} : { base: rowIdentity(prior) }) },
-          store.get(row.contentHash as Hash),
+      const seen = { changed: false }
+      const result = store.commitProjection((projection, pending) => {
+        const decision = decide(projection, pending)
+        const changed = [...decision.next?.current.values() ?? []].filter(
+          (row) => JSON.stringify(projection.current.get(row.nodeKey)) !== JSON.stringify(row),
         )
+        seen.changed = changed.length > 0
+        if (!seen.changed) return decision
+        const events = changed.map((row) => {
+          const prior = projection.current.get(row.nodeKey)
+          return knowledgeEvent({ seat: opts.seat, row, at, source,
+            ...(prior === undefined ? {} : { base: rowIdentity(prior) }) })
+        })
+        return { ...decision, knowledgeExports: [...new Map([...pending, ...events].map((event) => [event.id, event])).values()] }
       })
+      if (!result.settled || !seen.changed) return result
+      opts.afterCommit?.()
+      recoverKnowledgeExports(opts.repoPath, store)
       return result
     },
   }
 }
-
 const later = (a: KnowledgeEntry, b: KnowledgeEntry): boolean =>
   a.at !== b.at ? a.at > b.at : a.row.contentHash > b.row.contentHash
 
-/** The row without the store's `derivedAt` stamp. That stamp is applied after the log copies the row. */
+/** The row without the store's `derivedAt` stamp, applied after the export intention captures the row. */
 function rowIdentity(row: CurrentNode): string {
   const { derivedAt: _dropped, ...rest } = row
   return JSON.stringify(rest)
@@ -208,15 +179,4 @@ function seatDirs(dir: string): { readonly dirs: readonly string[]; readonly unr
     if ((e as { code?: unknown } | null)?.code === "ENOENT") return { dirs: [] }
     return { dirs: [], unreadable: true }
   }
-}
-
-const isText = (v: unknown): v is string => typeof v === "string" && v.length > 0
-
-function isEntry(v: unknown): v is KnowledgeEntry {
-  if (v === null || typeof v !== "object") return false
-  const o = v as Record<string, unknown>
-  const row = o.row as Partial<CurrentNode> | null | undefined
-  if (typeof o.seat !== "string" || !isText(o.at) || o.source === null || typeof o.source !== "object") return false
-  if ("base" in o && o.base !== undefined && !isText(o.base)) return false
-  return row !== null && typeof row === "object" && isText(row.nodeKey) && isText(row.contentHash)
 }

@@ -56,6 +56,17 @@ it.live("command safety, askBefore and git hygiene apply to process_control star
   yield* refused(f, s.context.sessionID, running)
 }))
 
+it.live("explicit runtime bootstrap variables are refused before git preflight or process admission", () => Effect.gen(function* () {
+  const f = yield* ProcessControlFixture.setup
+  const s = yield* f.session()
+  const running = yield* live
+  for (const name of ["NODE_OPTIONS", "LD_PRELOAD", "BUN_PRELOAD", "BASH_ENV", "PYTHONPATH"]) {
+    const result = yield* s.failure({ action: "start", argv: ["git", "status"], env: { [name]: "fixture" } })
+    expect(result).toContain("sandbox-environment-invalid-command")
+  }
+  yield* refused(f, s.context.sessionID, running)
+}))
+
 it.live("external cwd needs approval, a file cwd is refused, and a failed spawn settles the job failed", () => Effect.gen(function* () {
   const f = yield* ProcessControlFixture.setup
   const s = yield* f.session()

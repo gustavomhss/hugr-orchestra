@@ -50,7 +50,11 @@ const host: ExecutionHost.Interface = {
           const allowed = yield* turn.authorize({ callID: "tu-1", tool: "Bash", action: "bash", resources: ["ls"] }).pipe(Effect.exit)
           const denied = yield* turn.authorize({ callID: "tu-2", tool: "Bash", action: "bash", resources: ["rm -rf /"] }).pipe(Effect.exit)
           seen.push({ tools: turn.tools.map((tool) => tool.name), output: settlement.result, allowed: Exit.isSuccess(allowed), denied: Exit.isFailure(denied) })
-          return Stream.make(LLMEvent.stepStart({ index: 0 }), LLMEvent.stepFinish({ index: 0, reason: "stop" }))
+          return Stream.make(
+            LLMEvent.toolCall({ id: "tu-1", name: "Bash", input: { command: "ls" }, providerExecuted: true }),
+            LLMEvent.toolResult({ id: "tu-1", name: "Bash", result: { type: "text", value: "ok" }, providerExecuted: true }),
+            LLMEvent.stepStart({ index: 0 }), LLMEvent.stepFinish({ index: 0, reason: "stop" }),
+          )
         }
         const users = turn.history.flatMap((message) => (message.type === "user" ? [message.text] : []))
         turns.push({ system: turn.system, users, state: yield* turn.state.get })
@@ -97,6 +101,20 @@ const it = Harness.make({
 })
 
 describe("SessionRunner execution host", () => {
+  it.effect("concurrent host metadata updates preserve every acknowledgement and unrelated keys", () =>
+    Effect.gen(function* () {
+      yield* Harness.setup
+      const database = yield* Database.Service
+      const state = ExecutionHost.state(database.db, sessionID, "claudeCode")
+      yield* state.update(() => ({ sessionId: "kept", count: 0 }))
+      yield* Effect.forEach(Array.from({ length: 100 }), () => state.update((value) => {
+        const record = value && typeof value === "object" ? value as Record<string, unknown> : {}
+        return { ...record, count: Number(record.count ?? 0) + 1 }
+      }), { concurrency: "unbounded" })
+      expect(yield* state.get).toEqual({ sessionId: "kept", count: 100 })
+    }),
+  )
+
   it.effect("runs each turn of a claude-code agent through its host and resumes with the host's state", () =>
     Effect.gen(function* () {
       yield* Harness.setup
@@ -182,6 +200,7 @@ describe("SessionRunner execution host", () => {
             state: { status: "completed" },
             provider: { executed: true, metadata: { orchestra: { executor: "orchestra" } } },
           },
+          { type: "tool", id: "tu-1", name: "Bash", state: { status: "completed" } },
         ],
       })
     }),

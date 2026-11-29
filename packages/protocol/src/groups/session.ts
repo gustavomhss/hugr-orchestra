@@ -1,5 +1,6 @@
 import { SessionMessage } from "@orchestra/schema/session-message"
 import { SessionInput } from "@orchestra/schema/session-input"
+import { SessionRecovery } from "@orchestra/schema/session-recovery"
 import { SessionSubagentModels } from "@orchestra/schema/session-subagent-models"
 import { Permission } from "@orchestra/schema/permission"
 import { PromptInput } from "@orchestra/schema/prompt-input"
@@ -197,6 +198,23 @@ export const makeSessionGroup = <I extends HttpApiMiddleware.AnyId, S>(sessionLo
             description: "Retrieve a session by ID.",
           }),
         ),
+    )
+    .add(
+      HttpApiEndpoint.get("session.recovery", "/api/session/:sessionID/recovery", {
+        params: { sessionID: Session.ID }, success: Schema.Struct({ data: SessionRecovery.Status }), error: SessionNotFoundError,
+      }).middleware(sessionLocationMiddleware).annotateMerge(OpenApi.annotations({
+        identifier: "v2.session.recovery", summary: "Read execution recovery evidence",
+        description: "Read durable attempt and tool evidence, including an explicit hold after interrupted execution.",
+      })),
+    )
+    .add(
+      HttpApiEndpoint.post("session.reconcileRecovery", "/api/session/:sessionID/recovery/reconcile", {
+        params: { sessionID: Session.ID }, payload: SessionRecovery.Reconcile,
+        success: Schema.Struct({ data: SessionRecovery.Status }), error: [SessionNotFoundError, ConflictError, InvalidRequestError],
+      }).middleware(sessionLocationMiddleware).annotateMerge(OpenApi.annotations({
+        identifier: "v2.session.reconcileRecovery", summary: "Review an interrupted execution",
+        description: "Preserve reviewer receipts and stop, or permit one terminal no-tools summary. Never retries interrupted tools or promotes the pending inbox.",
+      })),
     )
     .add(
       HttpApiEndpoint.post("session.archive", "/api/session/:sessionID/archive", {

@@ -1,3 +1,6 @@
+import type { MessageTimelineProps } from "./message-timeline-contract"
+import { HistoryRecoveryNotice } from "./history-recovery-notice"
+import { ExecutionRecoveryNotice } from "./execution-recovery-notice"
 import {
   createEffect,
   createMemo,
@@ -21,7 +24,6 @@ import {
   MessageDivider,
   Part as MessagePart,
   partDefaultOpen,
-  type UserActions,
 } from "@orchestra/session-ui/message-part"
 import { Icon as IconV2 } from "@orchestra/ui/v2/icon"
 import { IconButtonV2 } from "@orchestra/ui/v2/icon-button-v2"
@@ -33,7 +35,7 @@ import { SessionRetry } from "@orchestra/session-ui/session-retry"
 import { isScrollKeyTarget, scrollKey, scrollKeyOwner, ScrollView } from "@orchestra/ui/scroll-view"
 import { TextReveal } from "@orchestra/ui/text-reveal"
 import { TextShimmer } from "@orchestra/ui/text-shimmer"
-import type { AssistantMessage, Part, SnapshotFileDiff, ToolPart, UserMessage } from "@/v2-wire"
+import type { AssistantMessage, Part, ToolPart, UserMessage } from "@/v2-wire"
 
 import { showToast } from "@/utils/toast"
 import { createFrameResizeObserver } from "@/utils/frame-resize-observer"
@@ -53,6 +55,7 @@ import { notifySessionTabsRemoved } from "@/components/titlebar-session-events"
 import { sessionTitle } from "@/utils/session-title"
 import { scheduleConnectedMeasure } from "./measure"
 import { observeElementOffsetReconnectAware } from "./observe-element-offset"
+import { createBottomAnchoredResize } from "./resize-anchor"
 import { createTimelineProjection } from "./projection"
 import { MessageComment, TimelineRow, TimelineRowMap } from "./rows"
 import { useRevealPart } from "../capabilities"
@@ -62,7 +65,6 @@ import { filterVirtualIndexes, timelineOverscan } from "./virtual-items"
 import { errorMessage } from "@/pages/layout/helpers"
 import { agentLabel, OrchestraTurn } from "./orchestra-turn"
 import { SessionHeadActions } from "./session-head-actions"
-import type { ExecutionEvidenceInput } from "../orchestra-evidence"
 import { withoutShellProjections } from "../orchestra-evidence-data"
 import { isTaskTool } from "@orchestra/core/util/task-tool"
 
@@ -120,30 +122,7 @@ function TimelineThinkingRow(props: { reasoningHeading?: string; showReasoningSu
   )
 }
 
-export function MessageTimeline(props: {
-  actions?: UserActions
-  onInitialContentRendered?: () => void
-  scroll: { overflow: boolean; bottom: boolean; jump: boolean }
-  onResumeScroll: () => void
-  setScrollRef: (el: HTMLDivElement | undefined) => void
-  onScheduleScrollState: (el: HTMLDivElement) => void
-  onAutoScrollHandleScroll: () => void
-  onMarkScrollGesture: (target?: EventTarget | null) => void
-  hasScrollGesture: () => boolean
-  onUserScroll: () => void
-  onHistoryScroll: () => void
-  onAutoScrollInteraction: (event: MouseEvent) => void
-  shouldAnchorBottom: () => boolean
-  centered: boolean
-  setContentRef: (el: HTMLDivElement) => void
-  userMessages: UserMessage[]
-  turnDiffs: (userMessageID: string) => SnapshotFileDiff[] | undefined
-  anchor: (id: string) => string
-  setRevealMessage?: (fn: (id: string) => void) => void
-  setScrollToEnd?: (fn: () => void) => void
-  setHistoryAnchor?: (handlers: { capture: () => void; restore: (done: boolean) => void }) => void
-  renderExecutionEvidence?: (input: ExecutionEvidenceInput) => JSX.Element | undefined
-}) {
+export function MessageTimeline(props: MessageTimelineProps) {
   let touchGesture: number | undefined
 
   const navigate = useNavigate()
@@ -374,17 +353,14 @@ export function MessageTimeline(props: {
       )
     },
   })
-  const resizeItem = virtualizer.resizeItem
-  let resizeAnchorScheduled = false
-  const anchorResizedBottom = () => {
-    if (resizeAnchorScheduled || props.hasScrollGesture()) return
-    resizeAnchorScheduled = true
-    queueMicrotask(() => {
-      resizeAnchorScheduled = false
-      if (!props.shouldAnchorBottom() || props.hasScrollGesture()) return
-      virtualizer.scrollToEnd()
-    })
-  }
+  const resizeItem = createBottomAnchoredResize(
+    virtualizer,
+    () =>
+      !!listRoot()?.isConnected &&
+      sessionKey() === ownerSessionKey &&
+      props.shouldAnchorBottom() &&
+      !props.hasScrollGesture(),
+  )
   virtualizer.resizeItem = (index, size) => {
     const item = virtualizer.measurementsCache[index]
     const previous = item ? (virtualizer.itemSizeCache.get(item.key) ?? item.size) : undefined
@@ -406,12 +382,6 @@ export function MessageTimeline(props: {
       })
     }
     resizeItem(index, size)
-    if (root && props.shouldAnchorBottom() && previous !== undefined && index === virtualizer.options.count - 1) {
-      const delta = size - previous
-      if (delta !== 0) virtualizer.scrollToOffset((virtualizer.scrollOffset ?? root.scrollTop) + delta)
-      return
-    }
-    if (root && props.shouldAnchorBottom()) anchorResizedBottom()
   }
   virtualizer.shouldAdjustScrollPositionOnItemSizeChange = (item) => {
     if (props.shouldAnchorBottom()) return false
@@ -1129,6 +1099,10 @@ export function MessageTimeline(props: {
 
   return (
     <div class="relative w-full h-full min-w-0">
+      <div class="absolute top-1 left-2 right-2 z-[65] max-h-[70%] space-y-2 overflow-auto">
+        <HistoryRecoveryNotice sessionID={sessionID()} />
+        <ExecutionRecoveryNotice sessionID={sessionID()} />
+      </div>
       <div
         class="absolute left-1/2 -translate-x-1/2 z-[60] pointer-events-none transition-all duration-200 ease-out"
         classList={{

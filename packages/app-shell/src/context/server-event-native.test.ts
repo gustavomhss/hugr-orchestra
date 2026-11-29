@@ -130,7 +130,7 @@ describe("createNativeEventAdapter", () => {
 
     expect(createNativeEventAdapter()(ended)).toMatchObject({
       type: "session.reasoning.ended",
-      data: { ordinal: 0, text: "thinking", state: providerMetadata },
+      data: { partID: "rsn_a", text: "thinking", state: providerMetadata },
     })
   })
 

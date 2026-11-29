@@ -172,7 +172,7 @@ export function make(database: Database.Interface, options?: { readonly now?: ()
                 return settle(database, reserved.rows, reserved.reservationID, phase)
               }
               try {
-                const native = await Omni.quarantine().catch(() => undefined)
+                const native = await ActivityQuarantineNative.quarantine().catch(() => undefined)
                 const quarantineBatch = await Omni.quarantineBatch().catch(() => undefined)
                 if (!native || !quarantineBatch) {
                   await settleBatch("ready")
@@ -223,7 +223,7 @@ function visibleTarget(row: CustodyRow) {
   }
 }
 
-async function inspect(native: NonNullable<Awaited<ReturnType<typeof Omni.quarantine>>>, path: string) {
+async function inspect(native: ActivityQuarantineNative.Quarantine, path: string) {
   const identity = await native.quarantineInspect(path).catch(() => undefined)
   if (identity === null) return { state: "absent" } as const
   return identity ? { state: "present", identity } as const : { state: "unavailable" } as const

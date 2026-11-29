@@ -20,10 +20,11 @@
     "./index.css": "./src/index.css"
   },
   "scripts": {
-    "typecheck": "tsgo -b",
+    "typecheck": "bun run typecheck:e2e && tsgo -b",
     "typecheck:e2e": "tsgo -p e2e/tsconfig.json",
-    "test": "bun run test:unit && bun run test:browser",
+    "test": "bun run test:unit && bun run test:benchmark-transport && bun run test:browser",
     "test:unit": "bun test --conditions=solid --only-failures --preload ./happydom.ts ./src",
+    "test:benchmark-transport": "bun test ./e2e/performance/unit/persistent-event-stream.test.ts",
     "test:browser": "bun run ../../script/test-browser.ts ./test-browser",
     "test:unit:watch": "bun test --conditions=solid --watch --preload ./happydom.ts ./src",
     "test:e2e": "playwright test",
@@ -38,6 +39,7 @@
   "devDependencies": {
     "@happy-dom/global-registrator": "20.12.0",
     "@orchestra/protocol": "workspace:*",
+    "@orchestra/script": "workspace:*",
     "@orchestra/server": "workspace:*",
     "@playwright/test": "catalog:",
     "@sentry/vite-plugin": "catalog:",

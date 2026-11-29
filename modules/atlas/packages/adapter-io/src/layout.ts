@@ -67,8 +67,10 @@ export const attemptPath = (repoPath: string, card: string, n: number): string =
   join(cardsDir(repoPath), segment(card), "attempts", `a${n}.jsonl`)
 
 /** The committed copy of one CAS object a knowledge row names, so a fresh clone can rebuild the row's bytes. */
+export const blobsDir = (repoPath: string): string => join(atlasDir(repoPath), "blobs")
+
 export const blobPath = (repoPath: string, contentHash: string): string =>
-  join(atlasDir(repoPath), "blobs", segment(contentHash.slice(0, 2)), segment(contentHash))
+  join(blobsDir(repoPath), segment(contentHash.slice(0, 2)), segment(contentHash))
 
 /**
  * One safe path segment from an id the caller does not control. Percent-encoding removes `/` and `\`;

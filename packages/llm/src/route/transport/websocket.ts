@@ -3,6 +3,7 @@ import { Headers } from "effect/unstable/http"
 import { LLMError, TransportReason } from "../../schema"
 import * as HttpTransport from "./http"
 import type { Transport } from "./index"
+import { RequestAdmission } from "../admission"
 
 export interface WebSocketRequest {
   readonly url: string
@@ -267,7 +268,7 @@ export const json = <Body, Message>(input: JsonInput<Body, Message>): JsonTransp
         message: input.encodeMessage(yield* input.toMessage(parts.jsonBody)),
       }
     }),
-  frames: (prepared, _request, runtime) => {
+  frames: (prepared, request, runtime) => {
     const webSocket = runtime.webSocket
     if (!webSocket) {
       return Stream.fail(
@@ -278,7 +279,7 @@ export const json = <Body, Message>(input: JsonInput<Body, Message>): JsonTransp
       )
     }
     const decoder = new TextDecoder()
-    return Stream.unwrap(
+    return RequestAdmission.gate(Stream.unwrap(
       Effect.gen(function* () {
         const connection = yield* Effect.acquireRelease(
           webSocket.open({ url: prepared.url, headers: prepared.headers }),
@@ -287,7 +288,7 @@ export const json = <Body, Message>(input: JsonInput<Body, Message>): JsonTransp
         yield* connection.sendText(prepared.message)
         return connection.messages.pipe(Stream.map((message) => messageText(message, decoder)))
       }),
-    )
+    ), runtime.admission, { provider: request.model.provider, url: prepared.url, headers: prepared.headers })
   },
 })
 
