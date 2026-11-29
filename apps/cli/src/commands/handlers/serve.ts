@@ -173,6 +173,7 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
         undefined, undefined, stopQuery),
       catch: () => new Error("Activity private channel startup failed"),
     })
+    frame.fill(0)
     if (stopQueryEnabled) {
       if (!cohort.value) return yield* Effect.fail(new Error("Activity Stop query requires an authenticated Desktop identity"))
       const { OmniSpawner } = yield* Effect.promise(() => import("@orchestra/core/omni-spawner"))

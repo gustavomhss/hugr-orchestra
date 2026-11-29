@@ -30,17 +30,18 @@ export async function authenticateStopBootstrap(
   bootstrap: NonNullable<ReturnType<typeof ActivityStopBootstrap.decode>>,
   signal: AbortSignal,
 ) {
-  const socket = await ActivityStopLocalTrust.socketIdentity(bootstrap.socketPath)
+  const socketPath = bootstrap.socketPath
+  const socket = await ActivityStopLocalTrust.socketIdentity(socketPath)
   const pid = process.pid
   const startTicks = await ActivityStopLocalTrust.processBirth(pid)
   if (!socket || !startTicks || signal.aborted) return undefined
   const sidecarSessionID = bootstrap.sidecarSessionID
   const humanID = bootstrap.humanID
   const consume = async (token: string, previewDigest: string, deadline: AbortSignal) => {
-    if (deadline.aborted || await ActivityStopLocalTrust.socketIdentity(bootstrap.socketPath) !== socket) return false
+    if (deadline.aborted || await ActivityStopLocalTrust.socketIdentity(socketPath) !== socket) return false
     const body = JSON.stringify({ token, sidecarSessionID, pid, startTicks, previewDigest })
     const accepted = await new Promise<boolean>((resolve) => {
-      const outgoing = request({ socketPath: bootstrap.socketPath, path: ActivityStopBootstrap.consumePath, method: "POST", agent: false,
+      const outgoing = request({ socketPath, path: ActivityStopBootstrap.consumePath, method: "POST", agent: false,
         signal: deadline, headers: { "content-type": "application/json", "content-length": Buffer.byteLength(body) } }, (response) => {
         resolve(response.statusCode === 204)
         response.destroy()
@@ -49,7 +50,7 @@ export async function authenticateStopBootstrap(
       outgoing.end(body)
     })
     return accepted && !deadline.aborted &&
-      await ActivityStopLocalTrust.socketIdentity(bootstrap.socketPath) === socket &&
+      await ActivityStopLocalTrust.socketIdentity(socketPath) === socket &&
       await ActivityStopLocalTrust.processBirth(pid) === startTicks
   }
   if (!await consume(bootstrap.token, ActivityStopBootstrap.bootstrapDigest({ sidecarSessionID, humanID }),
