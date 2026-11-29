@@ -567,6 +567,9 @@ os.execv(sys.argv[4], sys.argv[4:])
     })
     const emptyState = await signed(ActivityPrivateChannel.emptyStatePath, reopenedSigner) as ActivityEmpty.Snapshot
     assert.deepEqual(emptyState, { rows: [], canEmpty: false, partial: false }, "reopened signed Empty state must have no active batch")
+    const reopenedMove = await signed(ActivityPrivateChannel.moveStatePath, reopenedSigner) as ActivityMove.Snapshot
+    assert.deepEqual(reopenedMove.items.find((item) => item.id === report.move.item.id), report.moveRestore.item,
+      "the signed restored placement must survive custody broker restart")
     const restoreNonce = ActivityPrivateChannel.applyNonce()
     const restoreResponse = await unixRequest(socketPath, restoreStatePath, "{}", {
       [ActivityPrivateChannel.nonceHeader]: restoreNonce,
@@ -1126,11 +1129,6 @@ async function child() {
     await verifyArtifactWorkbook(movedBytes)
     await writeFile(join(session, "move-logical-read.json"), JSON.stringify({ status: content.status, hash: item.hash,
       bytes: movedBytes.byteLength, artifactID: artifactRef.id, revision: artifactRef.revision }))
-    assert.equal((await moveAction("restore", "cancel")).state, "Moved")
-    const moveRestore = await moveAction("restore", "confirm")
-    assert.equal(moveRestore.state, "Restored")
-    await writeFile(join(session, "move-ui-proven.json"), "")
-
     await writeFile(join(session, "create-empty-source"), "")
     await waitFor("nested empty fixture", () => lstat(join(session, "empty-source-ready")).catch(() => undefined))
     const emptyTarget = await waitFor("second managed target through Desktop IPC", async () =>
@@ -1183,6 +1181,12 @@ async function child() {
     assert.equal(emptyReceipt.outcome, "Verified")
     assert.deepEqual(emptyReceipt.targets, [{ targetID: emptyTarget.targetID, generation: emptyTarget.generation }])
     assert.deepEqual(await readEmpty(), { rows: [], canEmpty: false, partial: false })
+    assert.equal((await moveState())?.items.find((candidate) => candidate.id === item.id)?.state, "Moved",
+      "emptying quarantine must preserve the moved artifact")
+    assert.equal((await moveAction("restore", "cancel")).state, "Moved")
+    const moveRestore = await moveAction("restore", "confirm")
+    assert.equal(moveRestore.state, "Restored")
+    await writeFile(join(session, "move-ui-proven.json"), "")
     assert.equal(moveReceipts.length, 2, "only accepted native Move and Restore dialogs may reach confirmation")
     await writeFile(join(session, "report.json"), JSON.stringify({ desktopUID, sidecarUID, rendererSandbox, attestation, arm: armReceipt,
       apply: applyReceipt, restore: restoreReceipt, move: moveReceipts[0], moveRestore: moveReceipts[1], emptyArm, emptyApply, empty: emptyReceipt }))
