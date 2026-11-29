@@ -126,12 +126,12 @@ export function ActivityDisk(props: { rootID: ActivityMonitor.DiskRootID; query:
                       <td>{language.t("orchestra.monitor.notCollapsed")}</td>
                       <td>{language.t("orchestra.monitor.unproved")}</td>
                       <td>
-                        <Show when={row().attempt} fallback={language.t("orchestra.monitor.unread")}>
-                          {(attempt) => attempt().state === "complete"
+                        <Show when={row().attempt} keyed fallback={language.t("orchestra.monitor.unread")}>
+                          {(attempt) => attempt.state === "complete"
                             ? language.t("orchestra.monitor.walkComplete")
                             : language.t("orchestra.monitor.walkPartialObserved", {
-                              bytes: attempt().observedBytes,
-                              entries: attempt().entries,
+                              bytes: attempt.observedBytes,
+                              entries: attempt.entries,
                             })}
                         </Show>
                       </td>
