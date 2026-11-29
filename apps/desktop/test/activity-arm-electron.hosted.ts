@@ -11,13 +11,6 @@ import type { ActivityRestore } from "@orchestra/schema/activity-restore"
 import type { ActivityEmpty } from "@orchestra/schema/activity-empty"
 import { ActivityPrivateChannel } from "@orchestra/schema/activity-private-channel"
 import type { MessageBoxOptions } from "electron"
-import { Effect, Layer } from "effect"
-import { ActivityCustodyProvision } from "@orchestra/core/activity-custody-provision"
-import { ActivityActionLedger } from "@orchestra/core/activity-action-ledger"
-import { Database } from "@orchestra/core/database/database"
-import { LayerNode } from "@orchestra/core/effect/layer-node"
-import { Omni } from "@orchestra/core/omni"
-import { AppProcess } from "@orchestra/core/process"
 
 const desktop = process.cwd()
 const projectID = "activity-fixture"
@@ -161,34 +154,8 @@ async function parent() {
     const head = (await new Response(headProcess.stdout).text()).trim()
     assert.equal(await headProcess.exited, 0)
     assert.match(head, /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/)
-    Omni.configure(Omni.locate())
-    const admission = await Effect.runPromise(Effect.gen(function* () {
-      const database = yield* Database.Service
-      const processService = yield* AppProcess.Service
-      const config = yield* ActivityCustodyProvision.read(root, processService)
-      yield* ActivityCustodyProvision.install(database, config.registrations)
-      const registrationID = config.registrations[0]!.registrationID
-      const result = yield* ActivityCustodyProvision.admitCheckout({
-        root, registrationID, commitSHAs: [head],
-      }, database, processService)
-      if (!result) throw new Error("The exact registered checkout commit was not admitted")
-      const ledger = yield* ActivityActionLedger.make
-      const captured = yield* ledger.capture("attest", [{ targetID: result.target.targetID, generation: result.target.generation }])
-      return { registrationID, result, captured }
-    }).pipe(Effect.provide(Layer.merge(
-      Database.layerFromPath(join(root, "admission.sqlite")), LayerNode.compile(AppProcess.node),
-    )), Effect.scoped))
-    assert.equal(admission.result.target.owner, projectID)
-    assert.equal(admission.result.target.members[0], admission.registrationID)
-    assert.equal(admission.result.directory, "worktrees/worktree")
-    assert.equal(admission.result.target.label, admission.result.directory)
-    assert.equal(admission.result.head, head)
-    assert.deepEqual(admission.result.commitSHAs, [head])
-    assert.deepEqual(admission.result.copyWitness, {
-      state: "unavailable", reason: "independent-copy-witness-not-provisioned",
-    })
-    assert.equal(admission.result.approvalEligible, false)
-    assert.equal(admission.captured, undefined, "checkout admission without copy evidence cannot authorize attestation")
+    await (await import("./activity-custody-admission.hosted")).admit({ root, projectID, head })
+    console.log("Activity checkout admission: exact commit observed; copy witness unavailable; approval refused")
     await run("git", ["-C", main, "config", "filter.activity.clean", "tee .activity-filter-ran"])
     await refuseBroker("custody must refuse repository-configured commands")
     await run("git", ["-C", main, "config", "--unset", "filter.activity.clean"])
@@ -230,7 +197,7 @@ async function parent() {
     assert.notEqual(requalified.generation, initial.generation)
 
     const preload = await Bun.build({ entrypoints: [join(desktop, "src/preload/index.ts")], outdir: runtime, naming: "preload.cjs", target: "node", format: "cjs", external: ["electron"] })
-    const hosted = await Bun.build({ entrypoints: [join(desktop, "test/activity-arm-electron.hosted.ts")], outdir: runtime, naming: "main.cjs", target: "node", format: "cjs", external: ["electron", "bun:sqlite"], define: { "import.meta.env.ORCHESTRA_CHANNEL": '"dev"', "import.meta.env.ORCHESTRA_MAC_SIGNED": '"false"' } })
+    const hosted = await Bun.build({ entrypoints: [join(desktop, "test/activity-arm-electron.hosted.ts")], outdir: runtime, naming: "main.cjs", target: "node", format: "cjs", external: ["electron", "bun:sqlite", "./activity-custody-admission.hosted.ts"], define: { "import.meta.env.ORCHESTRA_CHANNEL": '"dev"', "import.meta.env.ORCHESTRA_MAC_SIGNED": '"false"' } })
     assert.ok(preload.success && preload.outputs[0] && hosted.success && hosted.outputs[0], "could not build Electron fixture")
     const entry = hosted.outputs[0].path
     await writeFile(entry, (await readFile(entry, "utf8")).replaceAll(/import\.meta\??\.env/g, "({})"))
