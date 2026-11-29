@@ -109,7 +109,7 @@ export async function launch(args: readonly string[]) {
     const restore = restoreAuthority ? ActivityRestoreService.make(database, { authority: restoreAuthority }) : undefined
     const emptyAuthority = yield* Effect.promise(() => ActivityEmptyLinux.open(root, registeredWorktrees))
     const empty = emptyAuthority ? ActivityEmptyLedger.make(database, { empty: emptyAuthority }) : undefined
-    const actions = yield* ActivityActionLedger.make
+    const actions = yield* ActivityActionLedger.make.pipe(Effect.provideService(Database.Service, database))
     const pairs = config.registrations.reduce((groups, registration) => {
       if (!registration.copyPairID) return groups
       const pair = groups.get(registration.copyPairID) ?? []
