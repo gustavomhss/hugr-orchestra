@@ -1,7 +1,6 @@
 import assert from "node:assert/strict"
 import { createServer, request } from "node:http"
-import { chmod, chown, copyFile, lstat, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises"
-import { tmpdir } from "node:os"
+import { chmod, chown, copyFile, lstat, mkdir, readFile, rm, writeFile } from "node:fs/promises"
 import { dirname, join } from "node:path"
 import { createRequire } from "node:module"
 import { setTimeout as delay } from "node:timers/promises"
@@ -67,7 +66,8 @@ async function parent() {
     stdin: "pipe", stdout: "inherit", stderr: "inherit",
     env: { PATH: process.env.PATH, HOME: custodyRoot, HUGR_OMNI_ADDON: addon, HUGR_OMNI_SUPERVISOR: supervisor },
   })
-  broker.stdin.end(frame)
+  broker.stdin.write(frame)
+  broker.stdin.end()
   let weston: ReturnType<typeof Bun.spawn> | undefined
   try {
     await waitFor(async () => (await lstat(socket).catch(() => undefined))?.isSocket() ? true : undefined, "custody broker socket")
