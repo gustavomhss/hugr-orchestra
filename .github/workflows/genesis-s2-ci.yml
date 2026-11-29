@@ -3,9 +3,7 @@ name: genesis-s2-ci
 on:
   push:
     branches: [genesis-s2-ci]
-    paths:
-      - ".github/workflows/genesis-s2-ci.yml"
-      - "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/g4-ci/repair/**"
+    paths: [.github/workflows/genesis-s2-ci.yml]
 
 permissions:
   contents: read
@@ -15,14 +13,13 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  PARENT_CI: 78b5fc23e6059a68b84eaa452e7ebc075d997775
+  PARENT_CI: fc505c8b3f16518e3a980ec4a1eb257446d635ca
   RUNTIME_SHA: 34da8aa2aa2685324894aa3f8c52cfcf6d525b12
-  REPAIRED_SHA256: 12b6ca88aa2c4294f0caf8e7e825cead46bdbdd7046abc32db5150b72b203fcf
-  PACK: modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/g4-ci/repair
+  RUNTIME_TREE: 4984e7bd23317203b99a1246ea846e1a4853a479
 
 jobs:
-  selector-repair:
-    name: Pinned Atlas selector repair
+  g2-current:
+    name: Nine remaining G2 controls at the runtime pin
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     defaults:
@@ -36,110 +33,98 @@ jobs:
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
-          node-version: "24"
+          node-version: '24'
 
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
         with:
-          bun-version: "1.3.14"
+          bun-version: '1.3.14'
 
-      - name: Admit pinned runtime and exact repair
+      - name: Admit exact CI and runtime trees
         run: |
           set -euo pipefail
-          evidence="$RUNNER_TEMP/genesis-selector-repair-evidence"
-          runtime="$RUNNER_TEMP/genesis-selector-runtime"
-          mkdir "$evidence"
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git show --no-patch --format='%P' HEAD)" = "$PARENT_CI"
-          test "$GITHUB_REF_NAME" = "genesis-s2-ci"
-          test "$GITHUB_EVENT_NAME" = "push"
+          test "$GITHUB_SHA" = "$(git rev-parse HEAD)"
+          test "$PARENT_CI" = "$(git show --no-patch --format='%P' HEAD)"
+          test "$GITHUB_REF_NAME" = genesis-s2-ci
+          test "$GITHUB_EVENT_NAME" = push
+          test "$(git diff --name-only "$PARENT_CI" HEAD)" = .github/workflows/genesis-s2-ci.yml
           git diff --check "$PARENT_CI" HEAD
-          git diff --name-only "$PARENT_CI" HEAD | sort > "$evidence/changed-paths.txt"
-          python3 - "$evidence/changed-paths.txt" <<'PY'
-          import os
-          import pathlib
-          import sys
-          prefix = os.environ["PACK"] + "/"
-          expected = {".github/workflows/genesis-s2-ci.yml", *(prefix + p for p in [
-              "genesis-root-isolated-repaired.ts", "real-governed-replace.ts", "input-sha256.txt",
-          ])}
-          actual = set(pathlib.Path(sys.argv[1]).read_text().splitlines())
-          assert actual == expected, sorted(actual ^ expected)
-          PY
-          (cd "$PACK" && sha256sum --check input-sha256.txt)
-          test "$(sha256sum "$PACK/genesis-root-isolated-repaired.ts" | cut -d ' ' -f 1)" = "$REPAIRED_SHA256"
+          evidence="$RUNNER_TEMP/genesis-g2-current-evidence"
+          runtime="$RUNNER_TEMP/genesis-g2-runtime"
+          mkdir "$evidence"
           git cat-file -e "$RUNTIME_SHA^{commit}" || git fetch --no-tags origin "$RUNTIME_SHA"
           git worktree add --detach "$runtime" "$RUNTIME_SHA"
           test "$(git -C "$runtime" rev-parse HEAD)" = "$RUNTIME_SHA"
+          test "$(git -C "$runtime" rev-parse 'HEAD^{tree}')" = "$RUNTIME_TREE"
           {
             printf 'ATLAS_RUNTIME_DIR=%s\n' "$runtime/modules/atlas"
-            printf 'REPAIR_EVIDENCE_DIR=%s\n' "$evidence"
+            printf 'G2_EVIDENCE=%s\n' "$evidence"
+            printf 'CI_TREE=%s\n' "$(git rev-parse 'HEAD^{tree}')"
           } >> "$GITHUB_ENV"
 
-      - name: Prepare pinned Atlas workspace exports
+      - name: Install and build pinned Atlas workspace exports
         run: |
           set -euo pipefail
           cd "$ATLAS_RUNTIME_DIR"
           npm ci --no-audit --no-fund
-          bun typecheck 2>&1 | tee "$REPAIR_EVIDENCE_DIR/atlas-workspace-build.log"
+          bun typecheck 2>&1 | tee "$G2_EVIDENCE/workspace-build.log"
           test -s packages/knowledge/dist/src/index.js
+          git diff --exit-code
 
-      - name: Build exact repaired selector
+      - name: Run only the nine remaining G2 controls
         run: |
           set -euo pipefail
-          install -m 644 "$PACK/genesis-root-isolated-repaired.ts" "$ATLAS_RUNTIME_DIR/scripts/genesis-root-isolated-repaired.ts"
-          cmp "$PACK/genesis-root-isolated-repaired.ts" "$ATLAS_RUNTIME_DIR/scripts/genesis-root-isolated-repaired.ts"
-          (
-            cd "$ATLAS_RUNTIME_DIR"
-            bun build --target bun --outfile "$RUNNER_TEMP/genesis-root-isolated-repaired.js" scripts/genesis-root-isolated-repaired.ts
-          ) 2>&1 | tee "$REPAIR_EVIDENCE_DIR/selector-build.log"
-          (
-            cd "$RUNNER_TEMP"
-            sha256sum genesis-root-isolated-repaired.js
-          ) > "$REPAIR_EVIDENCE_DIR/selector-build-sha256.txt"
-
-      - name: Exercise real governed replacement and historical sidecars
-        run: |
-          set -euo pipefail
-          install -m 644 "$PACK/real-governed-replace.ts" "$ATLAS_RUNTIME_DIR/scripts/real-governed-replace.ts"
-          (
-            cd "$ATLAS_RUNTIME_DIR"
-            bun scripts/real-governed-replace.ts
-          ) | tee "$REPAIR_EVIDENCE_DIR/governed-replace.json"
-          python3 - "$REPAIR_EVIDENCE_DIR/governed-replace.json" <<'PY'
-          import json
-          import pathlib
-          import sys
-          result = json.loads(pathlib.Path(sys.argv[1]).read_text())
-          assert result["result"] == "PASS" and result["historical_sidecar_preserved"] is True
-          assert len(result["commits"]) == 2 and result["active_claim_count"] == 1
-          PY
-
-      - name: Record repair-only gate scope
-        run: |
-          set -euo pipefail
-          cp "$PACK/input-sha256.txt" "$REPAIR_EVIDENCE_DIR/input-sha256.txt"
+          cd "$ATLAS_RUNTIME_DIR"
+          npx --no-install vitest run \
+            packages/adapter-io/test/ownership-rebuild.test.ts \
+            packages/adapter-io/test/ownership-observe.test.ts \
+            --testNamePattern '\b(?:RB-(?:03|04|05|06|07|12|16)|HO-(?:06|08)) ' \
+            --reporter=default --reporter=json --outputFile="$G2_EVIDENCE/vitest.json"
           python3 - <<'PY'
+          import collections
+          import hashlib
           import json
           import os
           import pathlib
-          evidence = {
-              "schema": "genesis-root-selector-repair-hosted/v1",
-              "commit": os.environ["GITHUB_SHA"],
-              "run_id": os.environ["GITHUB_RUN_ID"],
-              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
-              "runtime_sha": os.environ["RUNTIME_SHA"],
-              "repaired_selector_sha256": os.environ["REPAIRED_SHA256"],
-              "prior_gates_reused": 46283991611,
-              "scope": "Exact repaired selector build. Separate synthetic isolated fixture executes real governed replacement and historical sidecar reads.",
+          import re
+
+          evidence = pathlib.Path(os.environ['G2_EVIDENCE'])
+          report = json.loads((evidence / 'vitest.json').read_text())
+          expected = {*(f'RB-{n}' for n in ('03', '04', '05', '06', '07', '12', '16')), 'HO-06', 'HO-08'}
+          files = {
+              'RB': 'packages/adapter-io/test/ownership-rebuild.test.ts',
+              'HO': 'packages/adapter-io/test/ownership-observe.test.ts',
           }
-          (pathlib.Path(os.environ["REPAIR_EVIDENCE_DIR"]) / "receipt.json").write_text(json.dumps(evidence, indent=2) + "\n")
+          passed = []
+          for group in report['testResults']:
+              for result in group['assertionResults']:
+                  if result['status'] == 'passed':
+                      name = result['fullName']
+                      code = re.search(r'\b(RB|HO)-\d+\b', name)
+                      assert code, name
+                      path = files[code.group(1)]
+                      assert group['name'].endswith('/' + path), group['name']
+                      passed.append({'id': code.group(), 'test': name, 'path': path})
+          assert collections.Counter(row['id'] for row in passed) == collections.Counter(expected), passed
+          assert report['numPassedTests'] == 9 and report['numFailedTests'] == 0 and report['success'] is True
+          receipt = {
+              'schema': 'genesis-g2-current-focused-ci/v1', 'result': 'PASS',
+              'run_id': int(os.environ['GITHUB_RUN_ID']), 'attempt': int(os.environ['GITHUB_RUN_ATTEMPT']),
+              'ci_head': os.environ['GITHUB_SHA'], 'ci_tree': os.environ['CI_TREE'],
+              'runtime_sha': os.environ['RUNTIME_SHA'], 'runtime_tree': os.environ['RUNTIME_TREE'],
+              'test_file_sha256': {path: hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()
+                                   for path in files.values()},
+              'pass_count': 9, 'cases': sorted(passed, key=lambda row: row['id']),
+              'prior_gates_reused': [46283991611, 46286920558],
+              'provider_dispatches': 0, 'ledger_replays': 0, 'merge_performed': False,
+          }
+          (evidence / 'g2-current-focused-ci.json').write_text(json.dumps(receipt, indent=2) + '\n')
           PY
 
-      - name: Preserve hosted repair evidence
+      - name: Preserve source-bound G2 evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: genesis-selector-repair-${{ github.sha }}-${{ github.run_attempt }}
+          name: genesis-g2-current-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/genesis-g2-current-evidence
           if-no-files-found: error
           retention-days: 30
-          path: ${{ runner.temp }}/genesis-selector-repair-evidence
