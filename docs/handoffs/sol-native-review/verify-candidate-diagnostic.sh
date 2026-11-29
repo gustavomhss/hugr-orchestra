@@ -47,10 +47,10 @@ assert_pinned_checkout() {
   git diff --quiet -- "$source_file" "$record_file" "$test_file" &&
     git diff --cached --quiet -- "$source_file" "$record_file" "$test_file" ||
     fail 'The control paths must match the pinned checkout.'
-  [[ $(git hash-object "$test_file") == "$expected_test_blob" ]] ||
+  [[ $(git hash-object --no-filters -- "$test_file") == "$expected_test_blob" ]] ||
     fail 'The test file differs from the expected original or frozen test blob.'
   if [[ $1 == baseline ]]; then
-    [[ $(git hash-object "$source_file") == "$baseline_source_blob" ]] ||
+    [[ $(git hash-object --no-filters -- "$source_file") == "$baseline_source_blob" ]] ||
       fail 'The implementation differs from the qualified baseline blob.'
   fi
 }
@@ -58,7 +58,7 @@ assert_pinned_checkout() {
 assert_pinned_checkout "$1"
 printf 'SOL diagnostics mode=%s run=%s attempt=%s job=%s head=%s tree=%s source=%s test=%s bun=%s\n' \
   "$1" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_JOB" "$expected_head" "$expected_tree" \
-  "$(git hash-object "$source_file")" "$(git hash-object "$test_file")" "$(bun --version)"
+  "$(git hash-object --no-filters -- "$source_file")" "$(git hash-object --no-filters -- "$test_file")" "$(bun --version)"
 
 (
   cd packages/tui
