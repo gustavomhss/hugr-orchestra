@@ -106,6 +106,19 @@ export const recordValidation = Effect.fn("MaestroReviewRecords.recordValidation
     projectID: trusted.session.projectID,
     actor: actor(trusted.session, "maestro"),
   }
+  if (wanted.outcome === "VALID" && HostedPlanProof.configured(trusted.worktree)) {
+    const plan = yield* GovernanceRecordsV2.readPlanRevision(services.db, wanted.planRevisionID)
+    const guardBase = plan?.revision === "v3" ? plan.workflowBinding?.parameters.SOL_GUARD_BASE : undefined
+    if (HostedPlanProof.required(trusted.worktree, guardBase)) {
+      const context = yield* GovernanceRecordsV2.readContext(services.db, wanted.contextRecordID)
+      const active = context && (yield* Effect.promise(() => ReviewRepoCI.capture({
+        worktree: trusted.worktree, base: reviewBaseSHA, head: context.headSHA,
+      })))
+      const digest = active && "digest" in active ? active.digest : undefined
+      if (!HostedPlanProof.matchesCard(wanted.workCard, wanted.checks, digest))
+        return yield* validationRejected("hosted-plan-payload-mismatch")
+    }
+  }
   const id = EventV2.ID.make(`evt_maestro_validation_${hash([input.sessionID, input.workCardID])}`)
   const existing = yield* GovernanceRecordsV2.readValidation(services.db, id)
   if (existing) {
@@ -211,13 +224,14 @@ export const resolveSession = Effect.fn("MaestroReviewRecords.resolveSession")(f
   const toplevel = yield* services.atlas.git.run(["rev-parse", "--show-toplevel"], {
     cwd: session.location.directory,
   })
-  if (toplevel.exitCode !== 0 || !toplevel.text().trim()) return yield* Effect.fail("session-location-mismatch")
+  const worktree = toplevel.text().trim()
+  if (toplevel.exitCode !== 0 || !worktree) return yield* Effect.fail("session-location-mismatch")
   const roots = [project.worktree, ...project.sandboxes]
-  const matches = yield* Effect.forEach(roots, (root) => samePath(root, toplevel.text().trim()))
+  const matches = yield* Effect.forEach(roots, (root) => samePath(root, worktree))
   const root = roots[matches.findIndex(Boolean)]
   if (!root || !(yield* containsPath(root, session.location.directory)))
     return yield* Effect.fail("session-location-mismatch")
-  return { session, root }
+  return { session, root, worktree }
 })
 
 const pathIdentity = Effect.fn("MaestroReviewRecords.pathIdentity")(function* (value: string) {
@@ -321,6 +335,16 @@ export const recordReview = Effect.fn("MaestroReviewRecords.recordReview")(funct
       trusted.root,
     ))
   const artifact = reviewed.artifact
+  if (planRevisionID && HostedPlanProof.configured(trusted.worktree)) {
+    const plan = yield* GovernanceRecordsV2.readPlanRevision(services.db, planRevisionID)
+    const guardBase = plan?.revision === "v3" ? plan.workflowBinding?.parameters.SOL_GUARD_BASE : undefined
+    if (HostedPlanProof.required(trusted.worktree, guardBase)) {
+      const planDigest = stage === "plan" ? input.hostedChecksDigest
+        : planned && "hostedChecksDigest" in planned ? planned.hostedChecksDigest : undefined
+      if (record.workCard !== input.workCard || !HostedPlanProof.matchesCard(record.workCard, record.checks, planDigest))
+        return yield* reviewRejected("hosted-plan-payload-mismatch")
+    }
+  }
   if (stage === "plan") {
     const expectedDigest = HostedPlanProof.digest(record.checks)
     // Scoped finish uses the original host checks. A pin present at admission is still required after reloading validation.

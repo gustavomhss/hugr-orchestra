@@ -342,14 +342,19 @@ export function tools(input: {
           const workflow = plan.revision === "v3" ? plan.workflowBinding : undefined
           const strict = HostedPlanProof.required(worktree, workflow?.parameters.SOL_GUARD_BASE)
           const expected = HostedPlanProof.digest(validation.checks)
-          if (stage === "plan" && (expected || strict) &&
-              (!expected || !repoCI || !("digest" in repoCI) || repoCI.digest !== expected))
+          const active = repoCI && "digest" in repoCI ? repoCI.digest : undefined
+          const planDigest = stage === "plan" ? active
+            : planned && "hostedChecksDigest" in planned ? planned.hostedChecksDigest : undefined
+          const planMatches = strict
+            ? validation.workCard === params.workCard && HostedPlanProof.matchesCard(validation.workCard, validation.checks, planDigest)
+            : stage === "code" || expected === undefined || expected === active
+          if (!planMatches)
             return yield* new Tool.Failure({ message: "ReviewRequestRejected: hosted-plan-payload-mismatch" })
           const authorizeHostedCode = stage === "code" && strict && workflow
             ? hostedCodeReview(services, {
                 host: input.workflowHost, parent, planID: plan.id, workflow, validationID: validation.id, worktree,
                 base: artifact.baseSHA, head: artifact.headSHA,
-                digest: repoCI && "digest" in repoCI ? repoCI.digest : undefined,
+                digest: active,
               })
             : undefined
           if (authorizeHostedCode) yield* authorizeHostedCode

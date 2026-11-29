@@ -54,6 +54,7 @@ function round(hosted?: Effect.Success<ReturnType<typeof hostedFixture>>) {
     let calls = 0
     let created = 0
     let recordHits = 0
+    const card = hosted ? `${workCard}\n${hostedPlanCheck}: ${hosted.digests.original}` : workCard
     const expectedChecks = hosted ? [
       { id: hostedPlanCheck, status: "PASS" as const, detail: hosted.digests.original }, ...validationChecks,
     ] : validationChecks
@@ -103,7 +104,7 @@ function round(hosted?: Effect.Success<ReturnType<typeof hostedFixture>>) {
       if (!method || !routingDigest || !catalogDigest) return yield* Effect.die("finish brief has no host method or digests")
       const base = {
         validationRecordID: /validationRecordID: (\S+)/.exec(prompt)?.[1],
-        workCard, artifact: JSON.parse(line(prompt, "artifact JSON: ") ?? "null"),
+        workCard: card, artifact: JSON.parse(line(prompt, "artifact JSON: ") ?? "null"),
         checks: JSON.parse(line(prompt, "checks JSON: ") ?? "null"),
         reviewMethodVersion: method, routingDigest, catalogDigest, items: outcomes,
       }
@@ -156,6 +157,21 @@ function round(hosted?: Effect.Success<ReturnType<typeof hostedFixture>>) {
             ),
             { discard: true },
           )
+          const differentlyPinnedCard = `${workCard}\n${hostedPlanCheck}: ${hosted.digests.alternate}`
+          yield* Effect.acquireUseRelease(
+            writeValidation({
+              ...row.data, workCard: differentlyPinnedCard,
+              workCardHash: MaestroReviewRecords.workCardHash(differentlyPinnedCard),
+            }),
+            () => Effect.gen(function* () {
+              const refused = yield* call("lucy", "maestro_record_review", {
+                ...submission, workCard: differentlyPinnedCard,
+              }, id)
+              expect(refused).toEqual({ type: "error", text: "MaestroReviewRejected: hosted-plan-payload-mismatch" })
+              expect(yield* receipts()).toHaveLength(0)
+            }),
+            () => writeValidation(row.data),
+          )
           expect((yield* GovernanceRecordsV2.row(db, validationID))?.data).toEqual(row.data)
         }
         const recorded = yield* call("lucy", "maestro_record_review", submission, id)
@@ -206,21 +222,46 @@ function round(hosted?: Effect.Success<ReturnType<typeof hostedFixture>>) {
     if (context.type === "error") return yield* Effect.die(new Error(context.text))
     const contextBindings = requireBindings(context.text, "context")
     if (!contextBindings.contextHash) return yield* Effect.die(`context refused before hash: ${context.text.slice(0, 500)}`)
-    if (hosted) yield* hosted.install("original")
-    const validated = yield* call("maestro", "maestro_record_validation", {
+    const validationInput = {
       planRevisionID: seeded.id, contextRecordID: requireRecordID(contextBindings.contextRecordID, "context"), contextHash: contextBindings.contextHash,
-      projectID, workCardID: "card_round", workCard, routedMemberID: "backend", validatorVersion: "validator-v1", checks: expectedChecks,
-    })
+      projectID, workCardID: "card_round", workCard: card, routedMemberID: "backend", validatorVersion: "validator-v1", checks: expectedChecks,
+    }
+    const substitutedChecks = hosted ? expectedChecks.map((check) =>
+      check.id === hostedPlanCheck ? { ...check, detail: hosted.digests.alternate } : check,
+    ) : expectedChecks
+    if (hosted) {
+      yield* hosted.install("alternate")
+      const refused = yield* call("maestro", "maestro_record_validation", {
+        ...validationInput, workCardID: "card_substituted", checks: substitutedChecks,
+      })
+      expect(refused).toEqual({ type: "error", text: "MaestroValidationRejected: hosted-plan-payload-mismatch" })
+      const validations = yield* db.select().from(EventV2.EventTable)
+        .where(eq(EventV2.EventTable.type, EventV2.versionedType(MaestroEvent.Validation.RecordedV3.type, 3)))
+        .all().pipe(Effect.orDie)
+      expect(validations).toHaveLength(0)
+      yield* hosted.install("original")
+    }
+    const validated = yield* call("maestro", "maestro_record_validation", validationInput)
     const validation = requireBindings(validated.text, "validation")
     const validationRecordID = requireRecordID(validation.validationRecordID, "validation")
     const request = {
-      validationRecordID, workCard, reviewMethodVersion: hosted ? "review-v2/plan/standard" : "review-v2/plan/quick",
+      validationRecordID, workCard: card, reviewMethodVersion: hosted ? "review-v2/plan/standard" : "review-v2/plan/quick",
       tier: hosted ? "standard" : "quick",
     }
     if (hosted) {
       yield* hosted.install("alternate")
       const refused = yield* call("maestro", "maestro_request_review", request)
       expect(refused).toMatchObject({ type: "error", text: expect.stringContaining("hosted-plan-payload-mismatch") })
+      const row = yield* GovernanceRecordsV2.row(db, validationRecordID)
+      if (!row) return yield* Effect.die("No original validation for the request replacement control")
+      const data = Schema.decodeUnknownSync(MaestroEvent.Validation.RecordedV3.data)(row.data)
+      const replacedID = EventV2.ID.make(`evt_maestro_validation_${MaestroReviewRecords.hash([parent, "card_substituted"])}`)
+      // Emulate a substituted VALID record that agrees with the active signed payload and preserves the card bytes.
+      yield* events.publish(MaestroEvent.Validation.RecordedV3, {
+        ...data, workCardID: "card_substituted", checks: substitutedChecks,
+      }, { id: replacedID })
+      const coherent = yield* call("maestro", "maestro_request_review", { ...request, validationRecordID: replacedID })
+      expect(coherent).toEqual({ type: "error", text: "ReviewRequestRejected: hosted-plan-payload-mismatch" })
       expect(created).toBe(0)
       expect(prompts).toHaveLength(0)
       expect(yield* receipts()).toHaveLength(0)
