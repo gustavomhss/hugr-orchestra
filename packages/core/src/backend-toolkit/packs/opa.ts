@@ -29,7 +29,7 @@ export default {
   notices: [{
     url: "https://raw.githubusercontent.com/open-policy-agent/opa/7c0ba9de299900febb624e46c8255fdf97847b12/LICENSE",
     integrity: "sha256-xllut76FgcGL5zbIRvuRc7aezPbvlMUTWJPsVr2Sugg=",
-    filename: "LICENSE",
+    filename: "license.txt",
   }],
   fit: { role: "check", input: "Host-approved Rego policy and a captured JSON document", skills: [] },
 } as const satisfies Pack & { readonly binaryIntegrity: typeof binaryIntegrity }

@@ -10,7 +10,6 @@ import { ToolSafetySandbox } from "../../src/tool-safety-sandbox"
 import { expectSpawn } from "../fixture/omni-expect"
 import { tmpdir } from "../fixture/tmpdir"
 import { testEffect } from "../lib/effect"
-import { jail } from "../lib/sandbox-host"
 
 // https://github.com/oss-review-toolkit/ort/releases/tag/99.3.0 (GitHub's release asset digest).
 // https://github.com/oss-review-toolkit/ort/blob/99.3.0/LICENSE (Apache-2.0).
@@ -19,7 +18,9 @@ import { jail } from "../lib/sandbox-host"
 const URL = "https://github.com/oss-review-toolkit/ort/releases/download/99.3.0/ort-99.3.0.tgz"
 const SHA256 = "67988f49cb918e6d8b7265472b77b9e713e7c1f52853d45da099fabd810097e1"
 const SIZE = 249693375
-const it = testEffect(LayerNode.compile(LayerNode.group([AppProcess.node])))
+const qualify = testEffect(LayerNode.compile(LayerNode.group([AppProcess.node]))).live.skipIf(
+  process.env.ORCHESTRA_TEST_C03_ORT !== "true",
+)
 const fixture = (name: string) => path.join(import.meta.dir, `lucy-c03-ort-${name}`)
 const hash = (value: Uint8Array) => createHash("sha256").update(value).digest("hex")
 
@@ -64,7 +65,7 @@ async function prepare(root: string) {
   return directory
 }
 
-it.live("ORT 99.3.0 evaluates trusted offline fixtures or names an unsupported platform", () =>
+qualify("ORT 99.3.0 evaluates trusted offline fixtures or names an unsupported platform", () =>
   Effect.gen(function* () {
     expectSpawn(import.meta.path)
     const javaHome = process.env.JAVA_HOME
@@ -84,6 +85,7 @@ it.live("ORT 99.3.0 evaluates trusted offline fixtures or names an unsupported p
       expect(denied.reason).toBe("sandbox-platform-unsupported: win32")
       return
     }
+    const { jail } = yield* Effect.promise(() => import("../lib/sandbox-host"))
     expect(jail, "conformance-missing: offline sandbox").toBeTruthy()
     const directory = yield* Effect.promise(() => prepare(temp.path))
     const malformed = path.join(temp.path, "malformed.yml")

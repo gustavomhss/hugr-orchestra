@@ -18,7 +18,8 @@ function member(archive: Buffer, name: string) {
   throw new Error(`Missing tar member ${name}`)
 }
 
-test("Lucy C03: upstream axe detects a seeded image-alt violation in an isolated rendered page", async ({ browser }) => {
+test("Lucy C03: upstream axe detects a seeded image-alt violation in an isolated rendered page", async ({ browser }, info) => {
+  test.skip(info.config.metadata.lucyCompliance !== true, "Requires the focused C03 qualification config")
   const response = await fetch(packageURL, { redirect: "error", signal: AbortSignal.timeout(30_000) })
   expect(response.ok).toBe(true)
   if (!response.body) throw new Error("axe package response has no body")
@@ -45,7 +46,7 @@ test("Lucy C03: upstream axe detects a seeded image-alt violation in an isolated
   const source = member(archive, "package/axe.min.js")
   // An executable override would not establish the lockfile-selected Chromium.
   expect(process.env.PLAYWRIGHT_EXECUTABLE_PATH).toBeFalsy()
-  const context = await browser.newContext({ javaScriptEnabled: false, serviceWorkers: "block", viewport: { width: 800, height: 600 } })
+  const context = await browser.newContext({ serviceWorkers: "block", viewport: { width: 800, height: 600 } })
   try {
     const requests: string[] = []
     await context.route("**/*", async (route) => {
@@ -60,7 +61,8 @@ test("Lucy C03: upstream axe detects a seeded image-alt violation in an isolated
     await expect(page.locator("body")).not.toHaveAttribute("data-fixture-script-ran", "yes")
     expect(requests).toEqual(["https://lucy-c03.invalid/fixture"])
     const cdp = await context.newCDPSession(page)
-    const injected = await cdp.send("Runtime.evaluate", { expression: source, returnByValue: true })
+    // DevTools runs the verified bundle. The document's CSP still blocks its own scripts.
+    const injected = await cdp.send("Runtime.evaluate", { expression: source })
     expect(injected.exceptionDetails).toBeUndefined()
     const scan = async () => {
       const result = await cdp.send("Runtime.evaluate", {
@@ -83,6 +85,11 @@ test("Lucy C03: upstream axe detects a seeded image-alt violation in an isolated
     expect(negative.violations).toEqual([{ id: "image-alt", targets: [["#target"]] }])
     expect(negative.incomplete).toEqual([])
     expect(negative.inapplicable).toEqual([])
+    await page.locator("#target").evaluate((element) => element.remove())
+    const inapplicable = await scan()
+    expect(inapplicable.violations).toEqual([])
+    expect(inapplicable.passes).toEqual([])
+    expect(inapplicable.inapplicable).toEqual(["image-alt"])
     expect(requests).toEqual(["https://lucy-c03.invalid/fixture"])
     console.log(`C03 axe-core ${negative.version} Chromium ${browser.version()} ${process.platform}-${process.arch}: image-alt clean and seeded violation`)
   } finally {

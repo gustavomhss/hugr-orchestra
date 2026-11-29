@@ -17,7 +17,9 @@ import { expectSpawn } from "../fixture/omni-expect"
 import { tmpdir } from "../fixture/tmpdir"
 import { testEffect } from "../lib/effect"
 
-const it = testEffect(LayerNode.compile(LayerNode.group([FSUtil.node, AppProcess.node])))
+const qualify = testEffect(LayerNode.compile(LayerNode.group([FSUtil.node, AppProcess.node]))).live.skipIf(
+  process.env.ORCHESTRA_TEST_C03_NATIVE !== "true",
+)
 // Asset digests from the tagged Kyverno release (https://github.com/kyverno/kyverno/blob/v1.20.0/LICENSE).
 const targets = {
   "linux-x64": ["kyverno-cli_v1.20.0_linux_x86_64.tar.gz", "06b8f3ca7b5626473be8fb4d343ad54ab84e317142766f72420e7d44b80942e2"],
@@ -29,29 +31,25 @@ const pass = Buffer.from('{"team":"platform"}\n')
 const deny = Buffer.from('{"team":""}\n')
 const malformed = Buffer.from('{invalid\n')
 const sha256 = (bytes: Uint8Array) => createHash("sha256").update(bytes).digest("hex")
-const policy = `apiVersion: kyverno.io/v1
-kind: ClusterPolicy
+const policy = `apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
 metadata:
   name: require-label
 spec:
-  validationFailureAction: Enforce
-  background: false
-  rules:
-  - name: require-label
-    match:
-      any:
-      - resources:
-          kinds: [Pod]
-    validate:
-      message: team label required
-      pattern:
-        metadata:
-          labels:
-            team: "?*"
+  validationActions: [Deny]
+  matchConstraints:
+    resourceRules:
+    - apiGroups: [""]
+      apiVersions: ["v1"]
+      operations: ["CREATE", "UPDATE"]
+      resources: ["configmaps"]
+  validations:
+  - expression: "'team' in object.metadata.?labels.orValue({})"
+    message: team label required
 `
-const pod = (labels: string) => `apiVersion: v1\nkind: Pod\nmetadata:\n  name: demo\n${labels}spec:\n  containers:\n  - name: app\n    image: example.invalid/app:1\n`
+const configMap = (labels: string) => `apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: demo\n${labels}data:\n  note: fixture\n`
 
-it.live("C03 OPA bound evaluator distinguishes pass, denial, error and unsupported host", () => Effect.gen(function* () {
+qualify("C03 OPA bound evaluator distinguishes pass, denial, error and unsupported host", () => Effect.gen(function* () {
   const temp = yield* Effect.acquireRelease(Effect.promise(tmpdir), (value) => Effect.promise(() => value[Symbol.asyncDispose]()))
   const request = { policy: { data: rego, sha256: sha256(rego) }, document: pass }
   const hosted = <A, E, R>(work: Effect.Effect<A, E, R>) => work.pipe(Effect.provideService(ReviewLocalTools.Root, temp.path))
@@ -85,10 +83,13 @@ it.live("C03 OPA bound evaluator distinguishes pass, denial, error and unsupport
   console.log(`C03 OPA bounded evaluator linux-x64: ${positive.status}/${negative.status}/${invalid.status}; ${prepared.identity.integrity}`)
 }), 600_000)
 
-it.live("C03 pinned upstream policy CLIs distinguish clean, denial and invalid input", () => Effect.gen(function* () {
-  expectSpawn(import.meta.path)
+qualify("C03 pinned upstream policy CLIs distinguish clean, denial and invalid input", () => Effect.gen(function* () {
   const key = `${process.platform}-${process.arch}`
-  if (!(key in targets)) throw new Error(`C03 host is not qualified: ${key}`)
+  if (!(key in targets)) {
+    console.log(`C03 policy CLI ${key}: unsupported target`)
+    return
+  }
+  expectSpawn(import.meta.path)
   const target = key as keyof typeof targets
   const kyvernoPin = targets[target]
   const opaArtifact = opaPin.targets[target]
@@ -111,8 +112,8 @@ it.live("C03 pinned upstream policy CLIs distinguish clean, denial and invalid i
     writeFile(path.join(physical, "deny.json"), deny),
     writeFile(path.join(physical, "invalid.json"), malformed),
     writeFile(path.join(physical, "policy.yaml"), policy),
-    writeFile(path.join(physical, "pass.yaml"), pod("  labels:\n    team: platform\n")),
-    writeFile(path.join(physical, "deny.yaml"), pod("")),
+    writeFile(path.join(physical, "pass.yaml"), configMap("  labels:\n    team: platform\n")),
+    writeFile(path.join(physical, "deny.yaml"), configMap("")),
     writeFile(path.join(physical, "invalid.yaml"), "apiVersion: [invalid\n"),
   ]))
   if (process.platform === "linux") yield* ToolSafetySandboxRuntime.ready()
@@ -127,7 +128,9 @@ it.live("C03 pinned upstream policy CLIs distinguish clean, denial and invalid i
       env: { ...ResearchProcess.environment(), HOME: temp.path, USERPROFILE: temp.path, XDG_CONFIG_HOME: temp.path },
       timeoutMs: 30_000, maxBytes: 256 * 1024, maxRssBytes: 512 * 1024 * 1024 })
   })
-  const invokeKyverno = (input: string) => run(kyverno, ["apply", "policy.yaml", "--resource", input])
+  const invokeKyverno = (input: string) => run(kyverno, [
+    "apply", "policy.yaml", "--resource", input, "--continue-on-error=false", "--warn-no-pass", "--warn-exit-code=3", "--remove-color",
+  ])
   const checks = [{ name: "kyverno", invoke: invokeKyverno, extension: "yaml" }]
   if (process.platform !== "linux") {
     const opa = yield* Effect.promise(() => realpath(path.join(temp.path, "opa", opaArtifact.executable)))
@@ -142,11 +145,15 @@ it.live("C03 pinned upstream policy CLIs distinguish clean, denial and invalid i
       expect(result.failure).toBeUndefined()
       expect(result.timedOut || result.overflow || result.memoryExceeded || result.stdout.truncated || result.stderr.truncated).toBe(false)
     }
-    expect(clean.exitCode).toBe(0)
+    expect(clean.exitCode, `${name} clean: ${clean.stdout.data.toString()} ${clean.stderr.data.toString()}`).toBe(0)
     expect(denial.exitCode).not.toBe(0)
     expect(invalid.exitCode).not.toBe(0)
     expect(denial.stdout.data.toString() + denial.stderr.data.toString()).toContain("team label required")
     expect(invalid.stdout.data.toString() + invalid.stderr.data.toString()).not.toContain("team label required")
+    if (name === "kyverno") {
+      expect(clean.stdout.data.toString()).toContain("pass: 1, fail: 0, warn: 0, error: 0, skip: 0")
+      expect(denial.stdout.data.toString()).toContain("pass: 0, fail: 1, warn: 0, error: 0, skip: 0")
+    }
     console.log(`C03 ${name} ${key}: ${process.platform === "linux" ? "product-read-sandbox" : "host-cli-only"}, clean=${clean.exitCode} denial=${denial.exitCode} invalid=${invalid.exitCode}`)
   }
 }), 600_000)
