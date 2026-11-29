@@ -4,6 +4,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 
 const workflows = path.join(fileURLToPath(new URL("../../../", import.meta.url)), ".github/workflows")
+const modes = new Set<unknown>([undefined, "read", "none"])
 
 type Workflow = {
   "cache-mode"?: unknown
@@ -32,7 +33,7 @@ test("omni gate keeps its dispatch controls and limits every job's cache mode to
   expect(Object.keys(workflow.jobs ?? {}).sort()).toEqual(["desktop-activity-arm", "desktop-linux-sidecar", "gate"])
   expect(workflow["cache-mode"]).toBe("read")
   for (const job of jobs) {
-    expect([undefined, "read", "none"]).toContain(job["cache-mode"])
+    expect(modes.has(job["cache-mode"])).toBe(true)
     const checkouts = (job.steps ?? []).filter((step) => step.uses?.startsWith("actions/checkout@"))
     expect(checkouts.length).toBeGreaterThan(0)
     for (const checkout of checkouts) {
@@ -51,7 +52,7 @@ test("artifact builds preserve revision inputs and limit cache mode to read", as
   expect(workflow["cache-mode"]).toBe("read")
   const jobs = Object.values(workflow.jobs ?? {})
   expect(jobs.length).toBeGreaterThan(0)
-  for (const job of jobs) expect([undefined, "read", "none"]).toContain(job["cache-mode"])
+  for (const job of jobs) expect(modes.has(job["cache-mode"])).toBe(true)
   const checkouts = Object.values(workflow.jobs ?? {})
     .flatMap((job) => job.steps ?? [])
     .filter((step) => step.uses?.startsWith("actions/checkout@"))
