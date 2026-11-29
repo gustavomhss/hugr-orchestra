@@ -4,6 +4,8 @@ use std::ffi::CString;
 use std::io;
 use std::os::fd::{AsRawFd, FromRawFd, OwnedFd};
 
+/// Bounded blob I/O under a provisioned protected worktree.
+pub mod blob;
 mod dispose;
 pub use dispose::{dispose_protected_batch, preflight_empty};
 
