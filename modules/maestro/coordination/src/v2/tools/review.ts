@@ -213,7 +213,7 @@ export function tools(input: {
     }),
     [names.request]: Tool.make({
       description:
-        'Delegate one read-only cold review to the native cold reviewer (`lucy`). Maestro only. Stage "plan" (default) reviews the plan and its committed spec before approval; stage "code" reviews what the workers committed after it. Kind "pr" reviews local refs. Kind "engagement" requests an independent audit, diligence or artifact report over captured files with a request ID and host time box; it requires no validation and returns no merge verdict. Set fixReview with an original report ID and its finding IDs to retest against a local revision.',
+        'Delegate one read-only cold review to the native cold reviewer (`lucy`). Maestro only. Stage "plan" (default) reviews the plan and its committed spec before approval; stage "code" reviews what the workers committed after it. Kind "pr" reviews local refs. Kind "engagement" requests an independent audit, diligence, artifact or compliance report over captured files with a request ID and host time box; it requires no validation and returns no merge verdict. Compliance includes findings, evidence and pending human decisions. Set fixReview with an original report ID and its finding IDs to retest against a local revision.',
       input: RequestInput,
       output: Schema.String,
       execute: (params, context) =>
