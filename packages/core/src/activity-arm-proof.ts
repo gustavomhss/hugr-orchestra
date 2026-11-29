@@ -25,7 +25,34 @@ export function inspectQuarantine(directory: string, signal?: AbortSignal) {
   return inspectDirectory(parent, name, signal)
 }
 
-async function inspectDirectory(directory: string, name: string, signal?: AbortSignal) {
+/** The custody host supplies an explicitly registered checkout and its exact device/inode. */
+export async function inspectRegisteredCheckout(input: { custodyRoot: string; worktree: string; identity: string }, signal?: AbortSignal) {
+  const parent = path.join(input.custodyRoot, "worktrees")
+  if (process.platform !== "linux" || process.geteuid?.() !== 0 ||
+    !path.isAbsolute(input.custodyRoot) || input.custodyRoot === "/" || path.normalize(input.custodyRoot) !== input.custodyRoot ||
+    path.dirname(input.worktree) !== parent || !/^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$/.test(path.basename(input.worktree)) ||
+    !/^(0|[1-9][0-9]{0,19}):[1-9][0-9]{0,19}$/.test(input.identity)) return undefined
+  const protectedPath = async () => {
+    try {
+      for (let directory = input.worktree;; directory = path.dirname(directory)) {
+        const info = await lstat(directory, { bigint: true })
+        if (!info.isDirectory() || info.uid !== 0n || (info.mode & 0o022n) !== 0n ||
+          (directory === input.custodyRoot && (info.mode & 0o077n) !== 0n) ||
+          (directory === input.worktree && inode(info) !== input.identity)) return false
+        if (directory === "/") return true
+      }
+    } catch {
+      return false
+    }
+  }
+  if (!await protectedPath()) return undefined
+  const proof = await inspectDirectory(parent, path.basename(input.worktree), signal, input.identity)
+  if (!proof || !await protectedPath()) return undefined
+  return { ...proof, isCurrent: async (currentSignal?: AbortSignal) =>
+    await protectedPath() && await proof.isCurrent(currentSignal) }
+}
+
+async function inspectDirectory(directory: string, name: string, signal?: AbortSignal, checkoutIdentity?: string) {
   const uid = process.geteuid?.()
   if (process.platform !== "linux" || uid === undefined || !path.isAbsolute(directory)) return undefined
   try {
@@ -34,9 +61,10 @@ async function inspectDirectory(directory: string, name: string, signal?: AbortS
     if (worktree !== directory) return undefined
     const object = path.join(worktree, name)
     const root = await lstat(worktree, { bigint: true })
-    const tree = await captureTree(object, root, BigInt(uid), signal)
+    const tree = await captureTree(object, root, BigInt(uid), signal, checkoutIdentity)
     if (!tree) return undefined
-    const scan = () => captureUse(worktree, object, tree.inodes, tree.lockPids, signal).catch((error: NodeJS.ErrnoException) => {
+    const scan = () => captureUse(checkoutIdentity === undefined ? worktree : object,
+      object, tree.inodes, tree.lockPids, signal).catch((error: NodeJS.ErrnoException) => {
       if (error.code !== "ENOENT" && error.code !== "ESRCH") throw error
       return undefined
     })
@@ -73,7 +101,7 @@ async function inspectDirectory(directory: string, name: string, signal?: AbortS
   }
 }
 
-async function captureTree(object: string, root: BigIntStats, uid: bigint, signal?: AbortSignal) {
+async function captureTree(object: string, root: BigIntStats, uid: bigint, signal?: AbortSignal, checkoutIdentity?: string) {
   if (!root.isDirectory() || root.uid !== uid) return undefined
   if (!localFilesystems.has((await statfs(object)).type)) return undefined
   const mountInfo = await readProc("/proc/self/mountinfo", 512 * 1024, signal)
@@ -92,7 +120,7 @@ async function captureTree(object: string, root: BigIntStats, uid: bigint, signa
     const entry = await lstat(file, { bigint: true })
     if (entries.size === maxEntries || entry.uid !== uid || entry.dev !== root.dev ||
       (!entry.isDirectory() && !entry.isFile()) || (entry.isFile() && entry.nlink !== 1n) ||
-      (file === object && !entry.isDirectory())) return undefined
+      (file === object && (!entry.isDirectory() || (checkoutIdentity !== undefined && inode(entry) !== checkoutIdentity)))) return undefined
     entries.set(file, identity(entry))
     inodes.add(inode(entry))
     if (entry.isDirectory()) {

@@ -6,6 +6,16 @@ import path from "node:path"
 import type { ActivityActionLedger } from "./activity-action-ledger"
 import type { ActivityAttestationLedger } from "./activity-attestation-ledger"
 
+export type ApprovalRequest = ActivityAttestation.ApprovalRequest
+
+export function decodeApprovalRequest(input: unknown) {
+  return ActivityAttestation.decodeApprovalRequest(input)
+}
+
+export function sameAttestationRequest(left: ActivityAttestation.Request, right: ActivityAttestation.Request) {
+  return ActivityAttestation.sameRequest(left, right)
+}
+
 const confirmationBrand: unique symbol = Symbol("activity-attestation-confirmation")
 
 export type Preview = {
@@ -15,10 +25,12 @@ export type Preview = {
   readonly objectIdentity: string
   readonly statement: string
   readonly expiresAt: number
+  readonly request: ActivityAttestation.Request
 }
 
 /** Opaque capability minted only after the injected Native Desktop approval verifier accepts a preview. */
 export type ApprovedConfirmation = { readonly [confirmationBrand]: true }
+export type BootstrapVerifier = (preview: Preview, authorization: unknown) => Effect.Effect<boolean, unknown>
 
 type Evidence = {
   readonly target: ActivityActionLedger.Target
@@ -64,19 +76,25 @@ export function make(ledger: ActivityAttestationLedger.Interface, options?: {
         if (input.kind === "landed-commits" && (new Set(input.commitSHAs).size !== input.commitSHAs.length || !safeDirectory(input.directory)) ||
           input.kind === "regenerates-directory" && !safeDirectory(input.directory)) return undefined
         const evidence = yield* options.readCurrent(structuredClone(input))
-        if (!evidence || !eligible(input, evidence)) return undefined
+        if (!evidence) return undefined
+        const boundInput = input.kind === "landed-commits" && evidence.target.targetID === input.target.targetID &&
+          evidence.target.identity === input.objectIdentity
+          ? { ...input, target: { targetID: evidence.target.targetID, generation: evidence.target.generation } }
+          : input
+        if (!eligible(boundInput, evidence)) return undefined
         const time = now()
         for (const [id, entry] of entries) if (entry.preview.expiresAt <= time) entries.delete(id)
         if (entries.size >= 64) return undefined
         const preview: Preview = {
           previewID: crypto.randomUUID(),
-          kind: input.kind,
-          target: structuredClone(input.target),
-          objectIdentity: input.objectIdentity,
-          statement: input.phrase,
+          kind: boundInput.kind,
+          target: structuredClone(boundInput.target),
+          objectIdentity: boundInput.objectIdentity,
+          statement: boundInput.phrase,
           expiresAt: time + ttlMs,
+          request: structuredClone(boundInput),
         }
-        const entry = { preview: structuredClone(preview), request: structuredClone(input), evidence: structuredClone(evidence) }
+        const entry = { preview: structuredClone(preview), request: structuredClone(boundInput), evidence: structuredClone(evidence) }
         entries.set(preview.previewID, entry)
         return structuredClone(preview)
       })
@@ -89,6 +107,7 @@ export function make(ledger: ActivityAttestationLedger.Interface, options?: {
           entries.delete(previewID)
           return undefined
         }
+        entries.delete(previewID)
         const current = yield* options.readCurrent(structuredClone(entry.request))
         if (!current || !eligible(entry.request, current) || !sameEvidence(entry.evidence, current)) {
           entries.delete(previewID)
@@ -101,7 +120,6 @@ export function make(ledger: ActivityAttestationLedger.Interface, options?: {
           target: structuredClone(current.target),
         })
         if (!approved || entry.preview.expiresAt <= now()) return undefined
-        entries.delete(previewID)
         const capability = Object.freeze({ [confirmationBrand]: true as const })
         capabilities.set(capability, { ...entry, authorization: structuredClone(authorization) })
         return capability

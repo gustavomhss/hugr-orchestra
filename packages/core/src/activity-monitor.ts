@@ -63,7 +63,7 @@ export function make(now: () => number = Date.now, platform: NodeJS.Platform = p
     closed.slice(0, Math.max(0, closed.length - FINISHED_KEPT)).forEach((entry) => {
       entries.delete(entry.record.recordID)
       status.registryEpoch++
-      if (entry.callKey) calls.delete(entry.callKey)
+      if (entry.callKey && calls.get(entry.callKey) === entry) calls.delete(entry.callKey)
       collected.unregister(entry)
       status.retired++
     })
@@ -294,6 +294,8 @@ export function make(now: () => number = Date.now, platform: NodeJS.Platform = p
         ? `${provenance.sessionID}\0${provenance.assistantMessageID}\0${provenance.tool}\0${provenance.callID}`
         : undefined
       if (callKey) {
+        const previous = calls.get(callKey)
+        if (previous && previous !== entry) previous.callKey = undefined
         entry.callKey = callKey
         calls.set(callKey, entry)
       }

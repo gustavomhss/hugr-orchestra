@@ -330,7 +330,9 @@ export const prepareState = Effect.fn("MaestroArsenal.prepareState")(function* (
 })
 
 /** Native Location registry captures its real project preferences at construction. */
-function profiled<A, E, T extends LayerNode.Tag | undefined>(node: LayerNode.Node<A, E, T>) {
+function profiled<A, E, T extends LayerNode.Tag | undefined>(node: LayerNode.Node<A, E, T>,
+  protectedRegistrations: readonly { directory: string; projectID: string; registrationID: string }[] = [],
+  authorize?: (input: { directory: string; projectID: string; registrationID: string }) => Promise<boolean>) {
   if (!Layer.isLayer(node.implementation)) throw new Error("Native Arsenal registry implementation missing")
   const loader = Layer.effect(
     ToolSafety.RuntimeProfileLoader,
@@ -344,6 +346,8 @@ function profiled<A, E, T extends LayerNode.Tag | undefined>(node: LayerNode.Nod
         fs,
         { directory: location.directory, projectID: location.project.id, stateDirectory },
         host,
+        protectedRegistrations.find((item) => item.directory === location.directory),
+        authorize,
       )
     }).pipe(Effect.orDie),
   )
@@ -356,6 +360,12 @@ function profiled<A, E, T extends LayerNode.Tag | undefined>(node: LayerNode.Nod
 
 export const nativeRegistryNode = profiled(ToolRegistry.nativeNode)
 export const nativeToolsNode = profiled(ToolRegistry.nativeToolsNode)
+/** Trusted host only: broker authorization is rechecked for each native document invocation. */
+export const protectedRegistryNodes = (registrations: readonly { directory: string; projectID: string; registrationID: string }[],
+  authorize: (input: { directory: string; projectID: string; registrationID: string }) => Promise<boolean>) => ({
+  registry: profiled(ToolRegistry.nativeNode, registrations, authorize),
+  tools: profiled(ToolRegistry.nativeToolsNode, registrations, authorize),
+})
 export const nativeSafetyNode = {
   ...ToolSafety.node,
   implementation: Layer.effect(
@@ -394,11 +404,21 @@ export function makeProfileLoader(
   fs: FSUtil.Interface,
   binding: { directory: string; projectID: string; stateDirectory: string },
   host?: ToolSafety.Profile,
+  protectedRegistration?: { directory: string; projectID: string; registrationID: string },
+  authorizeProtected?: (input: { directory: string; projectID: string; registrationID: string }) => Promise<boolean>,
 ) {
   const load = ToolSafetyProfile.makeLoader(fs, binding, host)
   const cache: { stamp?: string } = {}
   const ambient: { profile?: ToolSafety.Profile; load?: ReturnType<typeof ToolSafetyProfile.makeLoader> } = {}
   return Effect.fn("MaestroArsenal.profileSnapshot")(function* () {
+    const tool = yield* ToolSafety.ProfileInvocation
+    const protectedCall = !!protectedRegistration && !!authorizeProtected &&
+      ["document_read", "document_edit", "sheet_read", "sheet_edit"].includes(tool ?? "")
+    if (protectedCall) {
+      const authorized = yield* Effect.tryPromise({ try: () => authorizeProtected!(protectedRegistration!),
+        catch: () => new ToolSafety.Denied({ reason: "profile-protected-binding-unavailable" }) })
+      if (!authorized) return yield* new ToolSafety.Denied({ reason: "profile-protected-binding-unavailable" })
+    }
     const file = path.join(binding.stateDirectory, binding.projectID, "profile", "preferences.json")
     const info = yield* fs.stat(file).pipe(
       Effect.catchReason("PlatformError", "NotFound", () => Effect.succeed(undefined)),
@@ -411,7 +431,8 @@ export function makeProfileLoader(
         ? [info.dev, Option.getOrUndefined(info.ino), String(info.size), Option.getOrUndefined(info.mtime)?.getTime()]
         : ["absent"],
     )
-    if (cache.stamp !== stamp) {
+    const cacheKey = JSON.stringify([stamp, protectedCall])
+    if (cache.stamp !== cacheKey) {
       // Name the untrusted-placement refusal the native snapshot would otherwise report as an opaque invalid snapshot.
       const project = yield* fs.realPath(binding.directory).pipe(Effect.option)
       if (Option.isSome(project) && FSUtil.contains(project.value, binding.stateDirectory))
@@ -422,7 +443,7 @@ export function makeProfileLoader(
       })
       const snapshot = yield* Effect.tryPromise({
         try: () =>
-          Arsenal.readPreferencesSnapshot({
+          (protectedCall ? Arsenal.readProtectedPreferencesSnapshot : Arsenal.readPreferencesSnapshot)({
             ...binding,
             authorize: async (request) => {
               if (request.effect !== "read" || request.commands.length)
@@ -457,9 +478,10 @@ export function makeProfileLoader(
           : ["absent"],
       )
       if (current !== stamp) return yield* new ToolSafety.Denied({ reason: "profile-native-snapshot-changed" })
-      cache.stamp = stamp
+      cache.stamp = cacheKey
     }
     const profile = host ?? (yield* ToolSafety.RuntimeProfile)
+    if (protectedCall) return yield* ToolSafetyProfile.makeLoader(fs, { ...binding, protectedDirectory: true }, profile)()
     if (profile === host) return yield* load()
     if (ambient.profile !== profile || !ambient.load) {
       ambient.profile = profile

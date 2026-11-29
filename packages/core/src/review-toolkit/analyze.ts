@@ -779,6 +779,7 @@ const confined = Effect.fnUntraced(function* (input: {
   readonly cwd: string
   readonly write: ReadonlyArray<string>
   readonly env: Record<string, string>
+  readonly commandEnvironment?: Readonly<Record<string, string>>
   readonly timeoutMs: number
   readonly maxBytes: number
   readonly tailBytes?: number
@@ -787,7 +788,7 @@ const confined = Effect.fnUntraced(function* (input: {
 }) {
   const launch = yield* ToolSafetySandbox.confine({
     command: input.argv[0], args: input.argv.slice(1), cwd: input.cwd, env: input.env, write: input.write,
-    acquire: input.acquire,
+    acquire: input.acquire, commandEnvironment: input.commandEnvironment,
   }).pipe(
     Effect.map((value) => ({ value })),
     Effect.catch((error) => Effect.succeed({ denied: `sandbox: ${error.reason}` })),

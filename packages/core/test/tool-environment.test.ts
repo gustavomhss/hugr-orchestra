@@ -42,6 +42,19 @@ test("grants are exact bounded names and cannot preload code in a launcher", () 
 })
 
 const it = testEffect(LayerNode.compile(LayerNode.group([FSUtil.node, AppProcess.node])))
+it.live("confine rejects launcher bindings before sandbox acquisition", () => Effect.gen(function* () {
+  for (const [name, value] of [
+    ["NODE_OPTIONS", "--require sentinel.cjs"], ["LD_PRELOAD", "sentinel.so"],
+    ["BUN_PRELOAD", "sentinel.ts"], ["BASH_ENV", "sentinel.sh"], ["PYTHONPATH", "sentinel"],
+    ["INVALID-NAME", "sentinel"], ["OXLINT_TSGOLINT_PATH", "bad\0path"],
+  ] as const) {
+    const refused = yield* ToolSafetySandbox.confine({
+      command: "never-start", args: [], cwd: process.cwd(), env: {}, commandEnvironment: { [name]: value }, acquire: false,
+    }).pipe(Effect.flip)
+    expect(refused.reason).toBe("sandbox-environment-invalid-command")
+  }
+}))
+
 it.live("actual tool children receive only the host-granted secret without changing the owner", () => Effect.gen(function* () {
   expectSpawn(import.meta.path)
   const fs = yield* FSUtil.Service

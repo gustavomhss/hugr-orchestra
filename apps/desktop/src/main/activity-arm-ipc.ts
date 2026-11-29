@@ -8,6 +8,7 @@ import { ActivityRestore } from "@orchestra/schema/activity-restore"
 import type { IpcMainInvokeEvent } from "electron"
 import { isRendererOrigin } from "./renderer-origin"
 import { nativeLocale } from "./native-translations"
+import { confirmActivityStopQuery, type ActivityStopQueryConfirmationSession } from "./activity-stop-query-confirmation"
 
 export type ActivityArmClient = {
   isCurrent(): boolean
@@ -58,6 +59,7 @@ export function registerActivityArmIpc(deps: {
     url: string
     openActivityArm: () => ActivityArmClient | undefined
     openActivityStop: () => ActivityStopClient | undefined
+    openActivityStopQueryConfirmation?: () => ActivityStopQueryConfirmationSession | undefined
     openActivityEmpty: () => ActivityEmptyClient | undefined
     openActivityFreeze: () => ActivityFreezeClient | undefined
     openActivityApply?: () => ActivityApplyClient | undefined
@@ -325,6 +327,58 @@ export function registerActivityArmIpc(deps: {
     try {
       const snapshot = await client.read({}, controller.signal)
       return current() ? snapshot : undefined
+    } catch {
+      return undefined
+    } finally {
+      event.sender.removeListener("did-start-navigation", invalidate)
+      event.sender.removeListener("destroyed", invalidate)
+      pending.delete(event.sender.id)
+    }
+  })
+  deps.ipcMain.handle("activity-stop-query-available", async (event: IpcMainInvokeEvent, serverURL: unknown) => {
+    const owned = deps.getOwned()
+    const win = deps.BrowserWindow.fromWebContents(event.sender)
+    const frame = event.senderFrame
+    if (process.platform !== "linux" || !owned || typeof serverURL !== "string" || serverURL !== owned.url ||
+      !win || win.isDestroyed() || win.webContents !== event.sender || !frame || frame !== event.sender.mainFrame ||
+      !isRendererOrigin(frame.url, deps.rendererDevURL)) return false
+    const session = owned.openActivityStopQueryConfirmation?.()
+    if (!session) return false
+    const frameURL = frame.url
+    const available = await (session.isAvailable?.() ?? Promise.resolve(session.isCurrent())).catch(() => false)
+    return available && session.isCurrent() && !win.isDestroyed() && !event.sender.isDestroyed() &&
+      deps.getOwned() === owned && deps.BrowserWindow.fromWebContents(event.sender) === win && win.webContents === event.sender &&
+      event.sender.mainFrame === frame && frame.url === frameURL && isRendererOrigin(frame.url, deps.rendererDevURL)
+  })
+  deps.ipcMain.handle("activity-stop-query", async (event: IpcMainInvokeEvent, serverURL: unknown, query: unknown) => {
+    const owned = deps.getOwned()
+    const win = deps.BrowserWindow.fromWebContents(event.sender)
+    const frame = event.senderFrame
+    if (process.platform !== "linux" || !owned || typeof serverURL !== "string" || serverURL !== owned.url ||
+      typeof query !== "string" || !query.trim() || query.length > 512 || /^\d+$/.test(query.trim()) ||
+      !win || win.isDestroyed() || win.webContents !== event.sender || !frame || frame !== event.sender.mainFrame ||
+      !isRendererOrigin(frame.url, deps.rendererDevURL) || pending.has(event.sender.id)) return undefined
+    const session = owned.openActivityStopQueryConfirmation?.()
+    if (!session) return undefined
+    const controller = new AbortController()
+    const invalidate = () => controller.abort()
+    const frameURL = frame.url
+    pending.add(event.sender.id)
+    event.sender.on("did-start-navigation", invalidate)
+    event.sender.on("destroyed", invalidate)
+    const current = () => !controller.signal.aborted && session.isCurrent() && !win.isDestroyed() && !event.sender.isDestroyed() &&
+      deps.BrowserWindow.fromWebContents(event.sender) === win && win.webContents === event.sender &&
+      event.sender.mainFrame === frame && frame.url === frameURL && isRendererOrigin(frame.url, deps.rendererDevURL) &&
+      deps.getOwned() === owned
+    try {
+      const preview = await session.preview({ ownerID: session.ownerID, query }, controller.signal)
+      if (!current() || !preview || preview.ownerID !== session.ownerID || preview.instanceID !== session.sidecarSessionID ||
+        preview.query !== query.trim().toLowerCase()) return undefined
+      const confirmation = await confirmActivityStopQuery({ window: win, dialog: deps.dialog, session, preview,
+        humanID: session.humanID, isCurrent: current })
+      if (!confirmation || !current()) return undefined
+      const result = await session.confirm(confirmation, controller.signal)
+      return current() ? result : undefined
     } catch {
       return undefined
     } finally {

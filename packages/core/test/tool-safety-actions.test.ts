@@ -37,5 +37,10 @@ it.live("closed action forms preserve existing vocabulary and ordinary command c
     ])
     expect(ToolSafetyCommands.actions("npm publish")).toEqual(["release", "publish"])
     expect(ToolSafetyCommands.actions("printf ordinary")).toEqual([])
+    expect(ToolSafetyCommands.actions("command git push origin main")).toEqual(["push"])
+    expect(ToolSafetyCommands.actions("git \\\npush --force origin")).toEqual(["push"])
+    expect(ToolSafetyCommands.reason("command git push --force origin")).toBe("known-destructive-operation")
+    expect(ToolSafetyCommands.reason("git \\\npush --force origin")).toBe("known-destructive-operation")
+    expect(ToolSafetyCommands.commandForPolicy("command -p git add file")).toBe("git add file")
   }),
 )

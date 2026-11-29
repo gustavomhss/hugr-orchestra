@@ -1,8 +1,11 @@
 // Source: TechLead mcp/src/tools/profile.ts; native host alone owns permission enforcement.
 // Adapted from TechLead a68e7af. Copyright 2026 HuGR Labs. Apache-2.0.
-import { type GovernanceContext, text, requireValue } from "../governance/contracts.ts"
+import { type GovernanceContext, text, requireValue, id } from "../governance/contracts.ts"
 import { createHash } from "node:crypto"
-import { sourceRoot, statePath, readBoundedBytes, updateState } from "../governance/state.ts"
+import { realpath } from "node:fs/promises"
+import { isAbsolute, join, resolve } from "node:path"
+import { inside } from "../engine/acquisition"
+import { sourceRoot, statePath, scopedPath, readBoundedBytes, updateState } from "../governance/state.ts"
 import { type Profile, defaultProfile, validateProfile, PROFILE_QUESTIONS } from "../onboard/profile.ts"
 import type { ToolDef } from "../contract.ts"
 import { profileToolDescriptor } from "../governance/descriptors.ts"
@@ -15,6 +18,23 @@ export async function readPreferences(context: GovernanceContext): Promise<Profi
 export async function readPreferencesSnapshot(context: GovernanceContext) {
   await sourceRoot(context)
   const path = await statePath(context, "profile", "preferences")
+  return readSnapshot(path)
+}
+
+/** Trusted host only: the custody broker has already authenticated this exact protected source. */
+export async function readProtectedPreferencesSnapshot(context: GovernanceContext) {
+  id(context.projectID)
+  requireValue(isAbsolute(context.directory) && resolve(context.directory) === context.directory, "SOURCE_ROOT_NOT_ABSOLUTE")
+  requireValue(isAbsolute(context.stateDirectory), "STATE_ROOT_NOT_ABSOLUTE")
+  await context.authorize({ effect: "read", paths: [context.stateDirectory], commands: [] })
+  const root = await realpath(context.stateDirectory)
+  requireValue(!inside(context.directory, root) && !inside(root, context.directory), "STATE_ROOT_INSIDE_REPOSITORY")
+  const file = await scopedPath(root, join(context.projectID, "profile", "preferences.json"))
+  await context.authorize({ effect: "read", paths: [file], commands: [] })
+  return readSnapshot(file)
+}
+
+async function readSnapshot(path: string) {
   const bytes = await readBoundedBytes(path, true)
   if (bytes === undefined) return { profile: null, path, sourceDigest: null }
   const decode = () => {

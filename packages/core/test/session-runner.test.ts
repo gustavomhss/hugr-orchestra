@@ -26,6 +26,9 @@ import { SessionMessage } from "@orchestra/core/session/message"
 import { Prompt } from "@orchestra/core/session/prompt"
 import { SessionProjector } from "@orchestra/core/session/projector"
 import { SessionExecution } from "@orchestra/core/session/execution"
+import { SessionRecovery } from "@orchestra/core/session/recovery"
+import { SessionRecoveryControl } from "@orchestra/core/session/recovery-control"
+import { SessionExecutionToolTable } from "@orchestra/core/session/recovery.sql"
 import { SessionRunner } from "@orchestra/core/session/runner"
 import { SessionRunnerModel } from "@orchestra/core/session/runner/model"
 import { ToolRegistry } from "@orchestra/core/tool/registry"
@@ -188,7 +191,7 @@ const skillGuidance = Layer.mock(SkillGuidance.Service, {
         : SystemContext.empty,
     ),
 })
-const it = Harness.make({ client, models, echo, systemContext, skillGuidance })
+const it = Harness.make({ client, models, echo, systemContext, skillGuidance, nodes: [SessionRecoveryControl.node] })
 
 const setup = Effect.gen(function* () {
   response = []
@@ -218,6 +221,24 @@ const providerUnavailable = () =>
     method: "stream",
     reason: new TransportReason({ message: "Provider unavailable" }),
   })
+
+const expectUnknownToolHold = Effect.fnUntraced(function* (callID: string) {
+  const session = yield* SessionV2.Service
+  const control = yield* SessionRecoveryControl.Service
+  const recovery = yield* control.get(sessionID)
+  expect(recovery).toMatchObject({ state: "held", attempt: { phase: "held", reason: "tool-outcome-unknown" } })
+  if (!recovery.attempt) return yield* Effect.die("Missing held execution attempt")
+  const tool = recovery.attempt.tools.find((tool) => tool.callID === callID)
+  expect(tool).toMatchObject({ callID, outcome: "unknown" })
+  expect(tool?.source).toBeUndefined()
+  const count = requests.length
+  expect(yield* session.resume(sessionID).pipe(Effect.flip)).toMatchObject({
+    _tag: "SessionRecovery.RequiredError", sessionID, attemptID: recovery.attempt.id,
+  })
+  expect(requests).toHaveLength(count)
+  expect(yield* control.get(sessionID)).toEqual(recovery)
+  return recovery.attempt
+})
 
 const setupOverflowRecovery = Effect.gen(function* () {
   yield* setup
@@ -1768,7 +1789,7 @@ describe("SessionRunnerLLM", () => {
     }),
   )
 
-  it.effect("preserves durable queued input for a later wake after interruption", () =>
+  it.effect("preserves durable queued input for the recorded wake after interruption", () =>
     Effect.gen(function* () {
       yield* setup
       const session = yield* SessionV2.Service
@@ -1794,20 +1815,21 @@ describe("SessionRunnerLLM", () => {
         prompt: Prompt.make({ text: "Run after interrupt" }),
         delivery: "queue",
       })
+      expect(yield* SessionInput.hasPending(db, sessionID, "queue")).toBe(true)
       yield* session.interrupt(sessionID)
       expect(yield* Fiber.await(run)).toMatchObject({ _tag: "Failure" })
       expect(requests).toHaveLength(1)
-      expect(yield* SessionInput.hasPending(db, sessionID, "queue")).toBe(true)
-      const resumed = yield* session.resume(sessionID).pipe(Effect.forkChild)
+      // The admission's wake survives interruption. A new forced resume could race its completion and start a third turn.
       while (requests.length < 2) yield* Effect.yieldNow
       yield* Deferred.succeed(streamGate, undefined)
-      yield* Fiber.join(resumed)
+      yield* session.wait(sessionID)
       streamGate = undefined
       streamStarted = undefined
 
       expect(requests).toHaveLength(2)
       expect(userTexts(requests[0]!)).toEqual(["Interrupt current work"])
       expect(userTexts(requests[1]!)).toEqual(["Interrupt current work", "Run after interrupt"])
+      expect(yield* SessionInput.hasPending(db, sessionID, "queue")).toBe(false)
     }),
   )
 
@@ -2655,10 +2677,14 @@ describe("SessionRunnerLLM", () => {
         },
         { type: "assistant", finish: "stop", content: [{ type: "text", id: "text-after-error", text: "Recovered" }] },
       ])
+      const database = yield* Database.Service
+      expect(yield* database.db.select({ outcome: SessionExecutionToolTable.outcome, source: SessionExecutionToolTable.source })
+        .from(SessionExecutionToolTable).where(eq(SessionExecutionToolTable.call_id, "call-missing")).get().pipe(Effect.orDie))
+        .toEqual({ outcome: "failed", source: "runtime" })
     }),
   )
 
-  it.effect("returns unexpected local tool defects to the model and continues", () =>
+  it.effect("holds unexpected local tool defects until explicit review before continuing", () =>
     Effect.gen(function* () {
       yield* setup
       const session = yield* SessionV2.Service
@@ -2682,10 +2708,8 @@ describe("SessionRunnerLLM", () => {
         ],
       ]
 
-      yield* session.resume(sessionID)
-
-      expect(requests).toHaveLength(2)
-      expect(requests[1]?.messages.map((message) => message.role)).toEqual(["user", "assistant", "tool"])
+      expect(yield* session.resume(sessionID).pipe(Effect.flip)).toBeInstanceOf(SessionRecovery.RequiredError)
+      expect(requests).toHaveLength(1)
       expect(yield* session.context(sessionID)).toMatchObject([
         { type: "user", text: "Call defect" },
         {
@@ -2701,7 +2725,19 @@ describe("SessionRunnerLLM", () => {
             },
           ],
         },
-        { type: "assistant", finish: "stop", content: [{ type: "text", text: "Recovered" }] },
+      ])
+      const attempt = yield* expectUnknownToolHold("call-defect")
+      const control = yield* SessionRecoveryControl.Service
+      yield* control.reconcile(sessionID, { attemptID: attempt.id, action: "stop", note: "Reviewed the unexpected tool defect",
+        tools: [{ callID: "call-defect", outcome: "unknown", evidence: "The invocation exited without a declared settlement" }] })
+      yield* session.resume(sessionID)
+      expect(requests).toHaveLength(2)
+      expect(requests[1]?.messages.map((message) => message.role)).toEqual(["user", "assistant", "tool", "user"])
+      expect((yield* session.context(sessionID)).at(-1)).toMatchObject({
+        type: "assistant", finish: "stop", content: [{ type: "text", text: "Recovered" }],
+      })
+      expect((yield* control.get(sessionID)).review?.tools).toMatchObject([
+        { callID: "call-defect", outcome: "unknown", source: "operator" },
       ])
     }),
   )
@@ -3045,8 +3081,15 @@ describe("SessionRunnerLLM", () => {
       requests.length = 0
       responseStream = undefined
       response = []
+      const attempt = yield* expectUnknownToolHold("call-before-interrupt")
+      const control = yield* SessionRecoveryControl.Service
+      yield* control.reconcile(sessionID, { attemptID: attempt.id, action: "stop", note: "Reviewed interrupted local execution",
+        tools: [{ callID: "call-before-interrupt", outcome: "unknown", evidence: "Interruption supplied no result for the invoked tool" }] })
       yield* session.resume(sessionID)
-      expect(requests[0]?.messages.map((message) => message.role)).toEqual(["user", "assistant", "tool"])
+      expect(requests[0]?.messages.map((message) => message.role)).toEqual(["user", "assistant", "tool", "user"])
+      expect((yield* control.get(sessionID)).review?.tools).toMatchObject([
+        { callID: "call-before-interrupt", outcome: "unknown", source: "operator" },
+      ])
     }),
   )
 
@@ -3366,8 +3409,7 @@ describe("SessionRunnerLLM", () => {
         LLMEvent.providerError({ message: "Provider unavailable" }),
       ]
 
-      yield* session.resume(sessionID)
-
+      expect(yield* session.resume(sessionID).pipe(Effect.flip)).toBeInstanceOf(SessionRecovery.RequiredError)
       expect(requests).toHaveLength(1)
       expect(yield* session.context(sessionID)).toMatchObject([
         { type: "user", text: "Fail hosted tool durably" },
@@ -3376,6 +3418,7 @@ describe("SessionRunnerLLM", () => {
           content: [{ type: "tool", id: "call-hosted-provider-error", state: { status: "error" } }],
         },
       ])
+      yield* expectUnknownToolHold("call-hosted-provider-error")
     }),
   )
 
@@ -3394,13 +3437,14 @@ describe("SessionRunnerLLM", () => {
         }),
       ]
 
-      yield* session.resume(sessionID)
+      expect(yield* session.resume(sessionID).pipe(Effect.flip)).toBeInstanceOf(SessionRecovery.RequiredError)
       yield* replaySessionProjection(sessionID)
 
       expect(yield* session.context(sessionID)).toMatchObject([
         { type: "user", text: "Fail hosted tool at EOF" },
         { type: "assistant", content: [{ type: "tool", id: "call-hosted-eof", state: { status: "error" } }] },
       ])
+      yield* expectUnknownToolHold("call-hosted-eof")
     }),
   )
 
@@ -3521,7 +3565,7 @@ describe("SessionRunnerLLM", () => {
         LLMEvent.toolCall({ id: "call-parsed", name: "web_search", input: { query: "hello" }, providerExecuted: true }),
       ]
 
-      yield* session.resume(sessionID)
+      expect(yield* session.resume(sessionID).pipe(Effect.flip)).toBeInstanceOf(SessionRecovery.RequiredError)
 
       expect(yield* session.context(sessionID)).toMatchObject([
         { type: "user", text: "Call provider tool" },
@@ -3530,6 +3574,7 @@ describe("SessionRunnerLLM", () => {
           content: [{ type: "tool", id: "call-parsed", state: { status: "error", input: { query: "hello" } } }],
         },
       ])
+      yield* expectUnknownToolHold("call-parsed")
     }),
   )
 

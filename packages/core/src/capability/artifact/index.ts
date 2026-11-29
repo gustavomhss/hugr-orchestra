@@ -45,10 +45,8 @@ export type Input = {
 // Neither a path nor a model argument can construct this authority. Publication may succeed before
 // readback or SQL commit fails, leaving an untracked blob. A production provider must enforce bounded
 // orphan storage and safe recovery/cleanup; this interface does not roll filesystem writes back.
-export type WorktreeProvider = {
-  readonly publish: (input: { registrationID: string; hash: string; data: Uint8Array }) => Promise<"published" | "existing">
-  readonly read: (input: { registrationID: string; hash: string; bytes: number }) => Promise<Uint8Array>
-}
+export type { WorktreeProvider } from "./worktree-provider"
+import type { WorktreeProvider } from "./worktree-provider"
 
 export type Options = {
   readonly boundedBytes?: number
@@ -155,7 +153,19 @@ export const make = (options: Options = {}) => Effect.gen(function* () {
     if (used + input.data.byteLength + jsonBytes(input.metadata) > quota) return yield* quotaFailure()
     yield* Effect.forEach(required, (requirement) => checkSelection(tx, context, issued.owner, requirement, credentials))
     // Policy holds actor state before the SQLite writer; GC cannot remove publication before insertion.
-    const registrationID = useWorktree ? yield* settings.placement.selected(tx, issued.owner) : undefined
+    const selected = useWorktree ? yield* settings.placement.selected(tx, issued.owner) : undefined
+    const candidate = useWorktree && !selected && options.worktree?.authorize
+      ? yield* settings.placement.candidate(tx, issued.owner) : undefined
+    const proposed = selected?.id ?? candidate?.id
+    const admitted = proposed && options.worktree?.authorize ? yield* Effect.tryPromise({
+      try: () => options.worktree!.authorize!({ registrationID: proposed,
+        projectID: selected?.projectID ?? candidate?.projectID ?? issued.owner.projectID, directory: issued.owner.location.directory }),
+      catch: () => failure("artifact_unavailable", "Worktree artifact authority is unavailable"),
+    }) : undefined
+    if (selected && admitted === false) return yield* failure("artifact_unavailable", "Worktree artifact registration is unavailable")
+    const registrationID = selected?.id ?? (admitted ? candidate?.id : undefined)
+    if (registrationID && candidate && !(yield* settings.placement.admit(tx, registrationID, issued.owner)))
+      return yield* failure("artifact_unavailable", "Worktree artifact binding changed")
     if (registrationID && !(yield* settings.placement.valid(tx, registrationID, issued.owner)))
       return yield* failure("artifact_unavailable", "Worktree artifact binding changed")
     const hash = registrationID ? yield* settings.publishWorktree(registrationID, input) : yield* blobs.publish(input.data, input.mime)
@@ -200,7 +210,7 @@ export const make = (options: Options = {}) => Effect.gen(function* () {
       const previousPlacement = yield* settings.placement.resolve(ref, tx)
       if (previousPlacement.state === "unavailable") return yield* failure("artifact_unavailable", "Worktree artifact binding is unavailable")
       if (previousPlacement.state === "worktree" && (!useWorktree ||
-        (yield* settings.placement.selected(tx, previous.issued.owner)) !== previousPlacement.registrationID))
+        (yield* settings.placement.selected(tx, previous.issued.owner))?.id !== previousPlacement.registrationID))
         return yield* failure("artifact_unavailable", "Worktree artifact authority is unavailable")
       const latest = yield* tx.select().from(CapabilityArtifactTable).where(eq(CapabilityArtifactTable.id, ref.id))
         .orderBy(desc(CapabilityArtifactTable.revision)).get()

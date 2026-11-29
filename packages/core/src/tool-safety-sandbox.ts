@@ -389,11 +389,17 @@ export const confine = Effect.fn("ToolSafetySandbox.confine")(function* (input: 
   readonly args: ReadonlyArray<string>
   readonly cwd: string
   readonly env: NodeJS.ProcessEnv
+  /** Values bound by this host-owned invocation, never ambient inheritance grants. */
+  readonly commandEnvironment?: Readonly<Record<string, string>>
   /** Existing files inside `cwd` the program may rewrite in place. */
   readonly write?: ReadonlyArray<string>
   /** Host-only read: a missing runtime is refused without starting or waiting for acquisition. */
   readonly acquire?: boolean
 }) {
+  const explicit = yield* Effect.try({
+    try: () => ToolEnvironment.command(input.commandEnvironment ?? {}),
+    catch: () => new ToolSafety.Denied({ reason: "sandbox-environment-invalid-command" }),
+  })
   if (process.platform !== "darwin" && process.platform !== "linux")
     return yield* new ToolSafety.Denied({ reason: `sandbox-platform-unsupported: ${process.platform}` })
   const sandbox = process.platform === "darwin"
@@ -419,7 +425,7 @@ export const confine = Effect.fn("ToolSafetySandbox.confine")(function* (input: 
   (entry) => io("sandbox-deny-path-acquisition", () => physical(entry)))
   const scratch = yield* temporary("orchestra-confined-")
   const env = {
-    ...environment(input.env), TMPDIR: scratch, TMP: scratch, TEMP: scratch, XDG_CACHE_HOME: path.join(scratch, "cache"),
+    ...environment(input.env), ...explicit, TMPDIR: scratch, TMP: scratch, TEMP: scratch, XDG_CACHE_HOME: path.join(scratch, "cache"),
     GOCACHE: path.join(scratch, "go-build"), CARGO_TARGET_DIR: path.join(scratch, "target"),
   }
   const roots = [scratch, ...write]

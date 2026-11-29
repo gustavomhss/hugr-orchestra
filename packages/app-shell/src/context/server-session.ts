@@ -140,6 +140,9 @@ export function createServerSession(
   })
 
   const indexWireMessage = (message: Message) => {
+    // `${id}:assistant` is a projection of a shell or compaction, not a session_message row.
+    // Writing it back makes the next normalize treat it as a real assistant and wipe the summary.
+    if (message.id.endsWith(":assistant")) return
     const current = data.session_message[message.sessionID] ?? []
     // Live traffic targets the newest message, so search from the end.
     if (current.findLast((item) => item.id === message.id)) return

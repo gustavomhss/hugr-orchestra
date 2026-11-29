@@ -198,7 +198,7 @@ export const readDocument = Effect.fn("Config.readDocument")(function* (filepath
   return new Document({ type: "document", path: filepath, info })
 })
 
-const layer = Layer.effect(
+const makeLayer = (protectedDirectories: ReadonlySet<string> = new Set()) => Layer.effect(
   Service,
   Effect.gen(function* () {
     const fs = yield* FSUtil.Service
@@ -225,7 +225,9 @@ const layer = Layer.effect(
     const locationIsGlobal = path.resolve(location.directory) === path.resolve(global.config)
     // Read configuration once when this location opens. Later calls reuse these
     // values until the location is reopened.
-    const discovered = locationIsGlobal
+    // An authenticated custody registration permits native artifacts, not traversal of protected project config.
+    const protectedLocation = protectedDirectories.has(location.directory)
+    const discovered = locationIsGlobal || protectedLocation
       ? []
       : yield* fs
           .up({
@@ -435,10 +437,13 @@ function providerDenial(
   )
 }
 
+const layer = makeLayer()
 export const locationLayer = layer.pipe(Layer.provideMerge(Policy.locationLayer))
 
-export const node = makeLocationNode({
+/** Only a trusted host may supply directories authenticated by its private custody broker. */
+export const makeNode = (protectedDirectories: ReadonlySet<string> = new Set()) => makeLocationNode({
   service: Service,
-  layer,
+  layer: makeLayer(protectedDirectories),
   deps: [FSUtil.node, Global.node, Location.node, Policy.node],
 })
+export const node = makeNode()

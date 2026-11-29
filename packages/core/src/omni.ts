@@ -48,6 +48,23 @@ export async function protectProcessMemory() {
     binding.protectProcessMemory() === true
 }
 
+/** Kernel-authenticated peer identity for a connected Linux Unix socket; missing capability fails closed. */
+export async function socketPeerIdentityReader() {
+  if (process.platform !== "linux") return undefined
+  const binding = await load()
+  if (!("socketPeerAvailable" in binding) || typeof binding.socketPeerAvailable !== "function" ||
+    binding.socketPeerAvailable() !== true || !("socketPeerIdentity" in binding) || typeof binding.socketPeerIdentity !== "function") return undefined
+  const read = binding.socketPeerIdentity
+  return (fd: number) => {
+    if (!Number.isSafeInteger(fd) || fd < 0) return undefined
+    const identity: unknown = read(fd)
+    if (typeof identity !== "string") return undefined
+    const match = /^([1-9][0-9]{0,9}):([1-9][0-9]{0,19})$/.exec(identity)
+    if (!match) return undefined
+    return { pid: Number(match[1]), startTicks: match[2]! }
+  }
+}
+
 export type ProtectedQuarantine = {
   quarantineProtectedInspect: (root: string, file: string) => Promise<string | null>
   quarantineProtectedOccupied?: (root: string, file: string) => Promise<boolean>

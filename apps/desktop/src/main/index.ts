@@ -52,6 +52,7 @@ import { cleanupStoreFiles } from "./store-cleanup"
 import { resolveCliBinary, startBackgroundCli } from "./background-cli"
 import { sidecarMode, startOwnedServe } from "./owned-serve"
 import { registerActivityArmIpc } from "./activity-arm-ipc"
+import { registerActivityAttestationIpc } from "./activity-attestation-ipc"
 import { activityCustodyConfigured, loadActivityCustody } from "./activity-custody"
 import { startDockChannel } from "./dock-channel"
 import { readWslExpectedVersion } from "./cli-version"
@@ -452,6 +453,7 @@ const main = Effect.gen(function* () {
     rendererDevURL: undefined,
     getOwned: () => activityArm.owned,
   })
+  registerActivityAttestationIpc({ ipcMain, BrowserWindow, dialog, rendererDevURL: undefined, getOwned: () => activityArm.owned })
   // Not awaited: the net log took about a second to start, and the server start below does not need it.
   void startNetLog().catch((error) => logger.warn("failed to start net log", error))
 
@@ -509,13 +511,20 @@ const main = Effect.gen(function* () {
           if (binary.status === "rejected") throw binary.reason
           if (env.status === "rejected") throw env.reason
           signal.throwIfAborted()
+          const sidecarEnv: Record<string, string | undefined> = { ...env.value, ...dock.env }
+          const uid = process.getuid?.()
           return startOwnedServe({
             logger,
             privateActivityApproval: app.isPackaged,
+            ...(app.isPackaged && process.platform === "linux" && uid && process.geteuid?.() && custody &&
+              sidecarEnv.ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES?.trim() ? {
+                privateActivityHumanID: `desktop-local-uid-${uid}`,
+                privateActivityOwnerID: `desktop-local-uid-${uid}`,
+              } : {}),
             custody,
             custodyRequired,
             command: [binary.value],
-            env: { ...env.value, ...dock.env },
+            env: sidecarEnv,
             cwd,
             write: (stream, message) =>
               writeLog("server", stream, { message }, stream === "stderr" ? "warn" : "info"),

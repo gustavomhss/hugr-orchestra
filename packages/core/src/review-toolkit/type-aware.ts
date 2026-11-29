@@ -66,7 +66,8 @@ export const run = Effect.fn("ReviewTypeAware.run")(function* (
     argv: command,
     cwd: head.snapshot.root,
     write: [head.snapshot.root],
-    env: environment(head.snapshot.root, binaries.tsgolint),
+    env: environment(head.snapshot.root),
+    commandEnvironment: { OXLINT_TSGOLINT_PATH: binaries.tsgolint },
     timeoutMs: TIMEOUT_MS,
     maxBytes: Probe.Limits.outputBytes,
     tailBytes: Probe.Limits.outputBytes,
@@ -117,7 +118,7 @@ function lookup(catalog: ReviewCatalog.Catalog): ReviewSarif.Lookup {
   }
 }
 
-function environment(root: string, binary: string) {
+function environment(root: string) {
   const base = ResearchProcess.environment()
   const stripped = Object.fromEntries(Object.entries(base).filter(([key]) => !key.toUpperCase().startsWith("OXLINT_")))
   return {
@@ -127,7 +128,6 @@ function environment(root: string, binary: string) {
     TMPDIR: root,
     TMP: root,
     TEMP: root,
-    OXLINT_TSGOLINT_PATH: binary,
   }
 }
 

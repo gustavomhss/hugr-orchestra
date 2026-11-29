@@ -1,8 +1,11 @@
 export * as DocumentWork from "./work"
 
 import { Worker } from "node:worker_threads"
+import { dirname, join } from "node:path"
 import { Capability } from "@orchestra/schema/capability"
 import { Effect, Option, Schema, Semaphore } from "effect"
+
+declare const ORCHESTRA_DOCUMENT_WORKER_BUNDLED: boolean | undefined
 
 export const limits = Object.freeze({ bytes: 8 * 1024 * 1024, pages: 100, cells: 10000, sheets: 20,
   input: 64 * 1024, metadata: 48 * 1024, text: 16000, pixels: 1000000, inflated: 32 * 1024 * 1024, millis: 15000, heapMB: 128 })
@@ -35,7 +38,9 @@ export function run(kind: "pdf" | "sheet", input: unknown, data: readonly Uint8A
   if (new TextEncoder().encode(JSON.stringify(input)).byteLength > limits.input) return Effect.fail(failure("quota_exceeded"))
   const work = Effect.acquireUseRelease(
     Effect.try({ try: () => {
-      const worker = new Worker(new URL("./worker.ts", import.meta.url), {
+      const bundled = typeof ORCHESTRA_DOCUMENT_WORKER_BUNDLED !== "undefined" && ORCHESTRA_DOCUMENT_WORKER_BUNDLED
+      const target = bundled ? join(dirname(Bun.main), "worker.js") : new URL("./worker.ts", import.meta.url)
+      const worker = new Worker(target, {
         workerData: { kind, input, data }, resourceLimits: { maxOldGenerationSizeMb: limits.heapMB, maxYoungGenerationSizeMb: 16 },
       })
       // Bun 1.3.14 segfaults when a worker is terminated while it still transpiles its imports. The worker's first
