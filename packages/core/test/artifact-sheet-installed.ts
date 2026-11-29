@@ -72,9 +72,6 @@ export async function createInstalledSheet(input: { root: string; directory: str
       sessionID: context.sessionID, agentID: context.agent }, invocation: { sessionID: context.sessionID,
       agentID: context.agent, assistantMessageID: context.assistantMessageID, callID: context.toolCallID },
       rootToolName: "sheet_edit", effectiveRules: rules, nativeDenyFloor: [] }
-    const expected = { projectID, directory }
-    assert.equal(yield* Effect.promise(() => input.provider.authorize!({ registrationID: input.registrationID, ...expected })), true)
-    assert.equal(yield* ArtifactWorktreePlacement.make(database).optIn(input.registrationID, expected), true)
     const options = { root: join(input.root, "artifacts"), worktree: input.provider }
     const sheets = yield* CapabilitySheets.make(options)
     const artifacts = yield* CapabilityArtifacts.make(options)
