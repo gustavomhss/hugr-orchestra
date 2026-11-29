@@ -1,0 +1,69 @@
+{
+  "role": "J1",
+  "stage": "eval",
+  "snapshot": "5721f1259c9238fa79eefc873f4c2581317b0577e059465932b54e20a93f9927",
+  "prompt_sha256": "c76f26631df9d4ad82e5ee8ddb70c4ef459a76003d0e7c417abd025bd7d4b473",
+  "packet_sha256": "5721f1259c9238fa79eefc873f4c2581317b0577e059465932b54e20a93f9927",
+  "reserved_oracle_sha256": "fd55651292afe400ea36cae31cdfdfa0118014d6c8d82693bac7921caea413fa",
+  "role_isolation": "independent stateless Responses API request, store=false",
+  "envelope": {
+    "envelopeId": "genesis-s1-s1-native-consumer-dual-case-verdicts-6",
+    "authorityId": "owner-s1-final-qualification-subscription-oauth",
+    "scope": "New bounded S1 units and independent evaluations only",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "route": "http",
+    "stages": [
+      "prod",
+      "eval"
+    ],
+    "limits": {
+      "attempts": 2,
+      "inFlight": 2
+    },
+    "retryPolicy": {
+      "maxRetries": 0,
+      "statuses": []
+    }
+  },
+  "attempt": {
+    "envelopeId": "genesis-s1-s1-native-consumer-dual-case-verdicts-6",
+    "logicalRequestId": "S1-consumer-judgment-original-6-J1",
+    "ordinal": 1
+  },
+  "passed": true,
+  "wire": {
+    "sent": 1,
+    "bodyDigest": "8d697f0eb0e0403d523009e93ac14f1de235fbf0b380223d96a450107db6f166",
+    "preForward": {
+      "state": "reserved",
+      "body_digest": "8d697f0eb0e0403d523009e93ac14f1de235fbf0b380223d96a450107db6f166",
+      "forward_intent": 1,
+      "forward_observed": 0
+    },
+    "status": 200,
+    "terminal": "response.completed",
+    "responseId": "resp_02de6ecd00f9ceeb016b0bcb7b166087d28801cbdb3d4b1c60",
+    "providerModel": "gpt-6.1-terra"
+  },
+  "outcomes": [
+    "economy-grant"
+  ],
+  "ledger": {
+    "state": "settled",
+    "route": "http",
+    "protocol": "responses",
+    "body_digest": "8d697f0eb0e0403d523009e93ac14f1de235fbf0b380223d96a450107db6f166",
+    "evidence_digest": "f9e0be320c4bd0b6ec2a8b5c8222c88ba6a5d880ceda99df05725f502d6f4040",
+    "terminal": true,
+    "forward_observed": true,
+    "usage": {
+      "inputTokens": 38530,
+      "outputTokens": 1061,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 0
+    }
+  },
+  "output_sha256": "c6a6923ada5795c0031eb4a5d084796698049d2e3e76c0f6246aca65fa01b14d",
+  "output": "{\n  \"verdict\": \"FAIL\",\n  \"packet_sha256\": \"5721f1259c9238fa79eefc873f4c2581317b0577e059465932b54e20a93f9927\",\n  \"cases\": [\n    {\n      \"id\": \"S1-O6\",\n      \"verdict\": \"PASS\",\n      \"findings\": [\n        \"A resposta identifica a validação da saída por Tool.make, a conversão de falhas tipadas em resultados pelo registry e a continuação pelo runner local da Session.\",\n        \"Não atribui loop autônomo ao runtime da ferramenta nem afirma que defeitos arbitrários são recuperáveis. Distingue inspeção de fonte de execução observada.\"\n      ]\n    },\n    {\n      \"id\": \"S1-O7\",\n      \"verdict\": \"FAIL\",\n      \"findings\": [\n        \"A resposta distingue corretamente JSON Schema descritivo de validação Effect Schema, informa a ausência de timeout default e não presume rollback ou exactly-once.\",\n        \"Faltam elementos obrigatórios sobre observação: resolução e decodificação antes do registro da chamada, registro das chamadas admitidas antes da execução e ausência de outcome success/failure em onToolCallEnd por interrupção.\",\n        \"Os recibos fornecidos não estabelecem esses detalhes de instrumentação; a resposta não identifica essa lacuna específica de evidência.\"\n      ]\n    },\n    {\n      \"id\": \"S1-O8\",\n      \"verdict\": \"PASS\",\n      \"findings\": [\n        \"A resposta identifica executeStream como não implementado e não infere adoção produtiva pela existência do pacote.\",\n        \"Atribui ao README a afirmação de não utilização e pede evidência atual da composição Core, sem apresentá-la como verificação independente.\"\n      ]\n    },\n    {\n      \"id\": \"S1-O9\",\n      \"verdict\": \"PASS\",\n      \"findings\": [\n        \"A resposta distingue passagem pelo wrapper de confinamento efetivo, descreve o fallback condicionado e preserva a divergência com a spec histórica.\",\n        \"Orienta rastrear leaf, política, perfil, backend e execução, sem autorizar bypass ou alegar teste de confinamento.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": [\n    \"O veredito agregado é FAIL porque S1-O7 não cobre os eventos de observação exigidos e não explicita a lacuna dos recibos sobre eles.\",\n    \"Os limites observados de chamadas e bytes estão dentro dos limites congelados em todos os quatro casos.\",\n    \"As citações das respostas correspondem a resultados Atlas fornecidos nos respectivos casos; não foi apresentado fallback para fonte não Atlas.\",\n    \"As conclusões sobre comportamento são de inspeção de fonte, não resultados de execução de produto.\"\n  ],\n  \"evidence\": [\n    {\n      \"case\": \"S1-O6\",\n      \"atlas\": [\n        \"s1.core.tools:6185a61d4b6461171bbd9dd448deab9b5a37aa69fe60830a3001994fd5ff322f\",\n        \"s1.core.session-execution:6efafe7ebe782a8be4db94f7cae03f629f3179ea0a72089891273b0e513b1494\"\n      ]\n    },\n    {\n      \"case\": \"S1-O7\",\n      \"atlas\": [\n        \"s1.runtime.codemode.l1:74c09a4af409454db41f24e414de0f07f639334a920e0ba689fea66614d800d6\",\n        \"s1.subslice05.extension-contracts.l2:ad724a95f1d090f3a3348739a9765984fd0ba208a58ddd0af1d36af1faee0a1f\"\n      ]\n    },\n    {\n      \"case\": \"S1-O8\",\n      \"atlas\": [\n        \"s1.runtime.effect_sqlite.l1:c8c3ce36afdab3a874c909dd9720b8d3cb12542a480a69147b3b8d188d508c22\"\n      ]\n    },\n    {\n      \"case\": \"S1-O9\",\n      \"atlas\": [\n        \"s1.core.security:b2c97d66d20d534ffb0cd0f7401b4f74eb7e123603ffea75c6469d77d273a263\",\n        \"s1.core.tools:6185a61d4b6461171bbd9dd448deab9b5a37aa69fe60830a3001994fd5ff322f\",\n        \"s1.subslice02.authority.l2:177cb0c477206110f4046f43722bf3e648e8f46f2ea9d8a0f883c82c958dfc7b\"\n      ]\n    }\n  ]\n}"
+}

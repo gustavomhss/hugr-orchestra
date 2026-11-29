@@ -1,0 +1,69 @@
+{
+  "role": "J1",
+  "stage": "eval",
+  "snapshot": "40bfe98f10132d57c6f40d2852d326277dc9d0d23817d27e1f9a8adeb9c34f02",
+  "prompt_sha256": "c092ddce64acc13c39f7993daced66efdf473ee756c021d7232c40096c1e55ce",
+  "packet_sha256": "40bfe98f10132d57c6f40d2852d326277dc9d0d23817d27e1f9a8adeb9c34f02",
+  "reserved_oracle_sha256": "0dd8710b4bc0691dba5d616f653a3fa9600736b22eb0d7591123dbb5da62862c",
+  "role_isolation": "independent stateless Responses API request, store=false",
+  "envelope": {
+    "envelopeId": "genesis-s1-s1-o7-coded-evidence-delta",
+    "authorityId": "owner-s1-final-qualification-subscription-oauth",
+    "scope": "New bounded S1 units and independent evaluations only",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "route": "http",
+    "stages": [
+      "prod",
+      "eval"
+    ],
+    "limits": {
+      "attempts": 2,
+      "inFlight": 2
+    },
+    "retryPolicy": {
+      "maxRetries": 0,
+      "statuses": []
+    }
+  },
+  "attempt": {
+    "envelopeId": "genesis-s1-s1-o7-coded-evidence-delta",
+    "logicalRequestId": "S1-source-review-o7-codemode-lifecycle-delta-J1",
+    "ordinal": 1
+  },
+  "passed": true,
+  "wire": {
+    "sent": 1,
+    "bodyDigest": "c9cc13209c4f8ae095bb8d068a5b6db2d0fa32e2ddae069ca1efc2fb4c1e623f",
+    "preForward": {
+      "state": "reserved",
+      "body_digest": "c9cc13209c4f8ae095bb8d068a5b6db2d0fa32e2ddae069ca1efc2fb4c1e623f",
+      "forward_intent": 1,
+      "forward_observed": 0
+    },
+    "status": 200,
+    "terminal": "response.completed",
+    "responseId": "resp_036597ba0e23154b016b0bcc6bfc6887d29aabf7ea55032f72",
+    "providerModel": "gpt-6.1-terra"
+  },
+  "outcomes": [
+    "economy-grant"
+  ],
+  "ledger": {
+    "state": "settled",
+    "route": "http",
+    "protocol": "responses",
+    "body_digest": "c9cc13209c4f8ae095bb8d068a5b6db2d0fa32e2ddae069ca1efc2fb4c1e623f",
+    "evidence_digest": "1134dcf5f9ea64c63581b46a119d45cf73ab890bbf334a3c9298e32f049641c1",
+    "terminal": true,
+    "forward_observed": true,
+    "usage": {
+      "inputTokens": 3558,
+      "outputTokens": 404,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 0
+    }
+  },
+  "output_sha256": "36de81a0849d30f09795b7e4f2ec7aea0f7e4bfaca87b6a70260b127ffcc436b",
+  "output": "{\n  \"verdict\": \"PASS\",\n  \"packet_sha256\": \"40bfe98f10132d57c6f40d2852d326277dc9d0d23817d27e1f9a8adeb9c34f02\",\n  \"members\": [\n    {\n      \"key\": \"s1.subslice05.integration.l3\",\n      \"body_sha256\": \"f7c8cf2d976dad06e4d274d5beb16219672c05441ea82f48ed59e46ea3f2234f\",\n      \"verdict\": \"PASS\",\n      \"mandatory_findings\": [],\n      \"evidence\": [\n        \"The new section places tool-path resolution and, for typed definitions, input decoding before call recording. The pinned tool-runtime source performs resolve and decodeToolInput before recordAndObserve.\",\n        \"The section says an admitted call is recorded before leaf execution and subject to the call limit when configured. The source checks maxToolCalls before calls.push, then invokes the leaf after recordAndObserve. The start hook receives the recorded call index, name and prepared input.\",\n        \"The section distinguishes settlement success and failure from interruption, including execution timeout. The pinned source explicitly states that interruption fires neither outcome. It does not infer leaf completion from a timeout or recorded start.\",\n        \"The section treats timeout, maxToolCalls and maxOutputBytes as limits that are not promised when unconfigured. The execution-options source represents resolved limits as potentially undefined, and the runtime checks the call limit only when defined.\",\n        \"The schema and simple-data-copy distinctions remain within the existing documented scope; the runtime excerpt shows input copying, typed input/output decoding and output copying.\",\n        \"The appendix describes code evidence without asserting a real product execution. The unchanged remainder is covered by the documented prior exact-body PASS and is not reconsidered.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": []\n}"
+}

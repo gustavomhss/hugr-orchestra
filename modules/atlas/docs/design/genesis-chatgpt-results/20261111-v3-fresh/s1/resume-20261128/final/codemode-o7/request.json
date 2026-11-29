@@ -1,0 +1,19 @@
+{
+  "purpose": "S1-O7, document the exact CodeMode observation and interruption boundary already present at the S1 source pin",
+  "previous_body_sha256": "b457f8adf377bde19f577a9aeddcac8d2ef7c41b37d1b9c4491741f8b6a7cbe5",
+  "source_refs": [
+    {
+      "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "path": "packages/codemode/src/tool-runtime.ts",
+      "git_blob_sha": "f4ccc61d4c49a4f7572906559e5a4e2a11acdec9",
+      "sha256": "4b10bd31a9c10104a0248e8f614cb7274c964eb8efddcce749382361bcd65d20"
+    },
+    {
+      "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "path": "packages/codemode/src/codemode.ts",
+      "git_blob_sha": "14782d7c8aaed7b4647e64f6631459bdd4684a64",
+      "sha256": "3879f24437731883f423bf249e8cf13a4fda3f14a354fc42ab390877c53d7d0d"
+    }
+  ],
+  "do_not_rerun_unaffected": true
+}

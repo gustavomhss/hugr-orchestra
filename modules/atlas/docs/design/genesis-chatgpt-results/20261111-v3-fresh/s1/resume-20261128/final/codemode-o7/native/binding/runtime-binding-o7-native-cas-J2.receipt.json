@@ -1,0 +1,69 @@
+{
+  "role": "J2",
+  "stage": "eval",
+  "snapshot": "5f1fc1803f9a00782fd8377058a6fd5300ff04b521c38957215d35706f8b9c31",
+  "prompt_sha256": "fcd92a3afec8bfe3128ac3ad43fa86f6f18dc7bc38d109b90299991ee56139b0",
+  "packet_sha256": "5f1fc1803f9a00782fd8377058a6fd5300ff04b521c38957215d35706f8b9c31",
+  "reserved_oracle_sha256": "902737ef3a79279bb5c0a73f8d14b91e6e4ae3ce3cb025ba76411d51f7bf641e",
+  "role_isolation": "independent stateless Responses API request, store=false",
+  "envelope": {
+    "envelopeId": "genesis-s1-s1-o7-amended-exact-atlas-bind",
+    "authorityId": "owner-s1-final-qualification-subscription-oauth",
+    "scope": "New bounded S1 units and independent evaluations only",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "route": "http",
+    "stages": [
+      "prod",
+      "eval"
+    ],
+    "limits": {
+      "attempts": 2,
+      "inFlight": 2
+    },
+    "retryPolicy": {
+      "maxRetries": 0,
+      "statuses": []
+    }
+  },
+  "attempt": {
+    "envelopeId": "genesis-s1-s1-o7-amended-exact-atlas-bind",
+    "logicalRequestId": "S1-runtime-binding-o7-native-cas-J2",
+    "ordinal": 1
+  },
+  "passed": true,
+  "wire": {
+    "sent": 1,
+    "bodyDigest": "c530d793b2c32aa35458433927e7d964644f77cbd535cc52cd7069a3fe66ab16",
+    "preForward": {
+      "state": "reserved",
+      "body_digest": "c530d793b2c32aa35458433927e7d964644f77cbd535cc52cd7069a3fe66ab16",
+      "forward_intent": 1,
+      "forward_observed": 0
+    },
+    "status": 200,
+    "terminal": "response.completed",
+    "responseId": "resp_03693700b5e4394c016b0c3a9ea20887d28fe734ebc9f28168",
+    "providerModel": "gpt-6.1-terra"
+  },
+  "outcomes": [
+    "economy-grant"
+  ],
+  "ledger": {
+    "state": "settled",
+    "route": "http",
+    "protocol": "responses",
+    "body_digest": "c530d793b2c32aa35458433927e7d964644f77cbd535cc52cd7069a3fe66ab16",
+    "evidence_digest": "90b529926d6e1292806eb9f84953eafa152ca6769c701729ca0be541aa12fdad",
+    "terminal": true,
+    "forward_observed": true,
+    "usage": {
+      "inputTokens": 58422,
+      "outputTokens": 411,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 0
+    }
+  },
+  "output_sha256": "04cce9ae332857d1aac4afb136a7bc600cf7c94e646c2477505232910cfc5d93",
+  "output": "{\n  \"role\": \"J2\",\n  \"purpose\": \"runtime-import-binding\",\n  \"verdict\": \"PASS\",\n  \"candidate_id\": \"af336d8aef3f04269f9bb966fb7a41bd081b383776a3a0a18d076694b8a08452\",\n  \"contract\": \"3503d5acc84be88be7ec60ed768745bb7d75c9121c62597d9c51788df0af6bc3\",\n  \"criteria_count\": 51,\n  \"entry_count\": 69,\n  \"criteria_digest\": \"ad4d1d54caca76aa4060488395c7dfb53404b6235356ec9452faabb13c402ba3\",\n  \"entries_digest\": \"66825c2a529588244bbacb6bacf7ae29d712c97fa91b3e509efae20524991cbb\",\n  \"all_criteria_covered\": true,\n  \"all_entries_bound\": true,\n  \"mandatory_findings\": [],\n  \"evidence\": [\n    \"The supplied native CAS verification report identifies the exact candidate, contract, frozen criteria and 69 entry result/input pairs, with body identities and reference pointers. The prepare and verification receipts report successful exits.\",\n    \"The prior candidate has paired exact binding approvals under the same contract and criteria digest. The supplied delta identifies one changed documentary body and four dependent input-row changes; the other 68 source decisions are retained.\",\n    \"Paired semantic PASS records identify the changed integration body by its exact SHA-256. The new input and result identities and the dependent rows are represented in the frozen candidate mapping.\",\n    \"This independent vote covers only eligibility for the exact isolated import and these exact frozen lists. The separate peer gate is not decided here. Publication, readback, consumption, product execution and maintenance are not certified.\"\n  ]\n}"
+}

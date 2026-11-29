@@ -1,0 +1,20 @@
+{
+  "role": "J2",
+  "purpose": "runtime-import-binding",
+  "verdict": "PASS",
+  "candidate_id": "af336d8aef3f04269f9bb966fb7a41bd081b383776a3a0a18d076694b8a08452",
+  "contract": "3503d5acc84be88be7ec60ed768745bb7d75c9121c62597d9c51788df0af6bc3",
+  "criteria_count": 51,
+  "entry_count": 69,
+  "criteria_digest": "ad4d1d54caca76aa4060488395c7dfb53404b6235356ec9452faabb13c402ba3",
+  "entries_digest": "66825c2a529588244bbacb6bacf7ae29d712c97fa91b3e509efae20524991cbb",
+  "all_criteria_covered": true,
+  "all_entries_bound": true,
+  "mandatory_findings": [],
+  "evidence": [
+    "The supplied native CAS verification report identifies the exact candidate, contract, frozen criteria and 69 entry result/input pairs, with body identities and reference pointers. The prepare and verification receipts report successful exits.",
+    "The prior candidate has paired exact binding approvals under the same contract and criteria digest. The supplied delta identifies one changed documentary body and four dependent input-row changes; the other 68 source decisions are retained.",
+    "Paired semantic PASS records identify the changed integration body by its exact SHA-256. The new input and result identities and the dependent rows are represented in the frozen candidate mapping.",
+    "This independent vote covers only eligibility for the exact isolated import and these exact frozen lists. The separate peer gate is not decided here. Publication, readback, consumption, product execution and maintenance are not certified."
+  ]
+}

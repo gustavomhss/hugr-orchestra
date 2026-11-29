@@ -1,0 +1,62 @@
+{
+  "manifest": "69e6b9d27a99aab83f1662c3874f9d9c44b075310a1f3da158025fb095eb163f",
+  "case": "S1-05-M3",
+  "state": "PASS_ON_DECLARED_RECIPE_AND_MEMBERSHIP_CONTROLS",
+  "cases": [
+    {
+      "kind": "recipe-input",
+      "input": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/recipes/s1.subslice05.integration.l3.json",
+      "before": "8cd5013ba8ed0e86358fc6cd6d167a56681d9ccc6c7ce8b1a39bb45b1eff4654",
+      "after": "a4bb3bff5faed05d2562535ce1f9225e79586f7d234b605bce6deca89d4ee504",
+      "old_binding": {
+        "kind": "hold",
+        "reason": "ownership-input-changed",
+        "evidence": [
+          "s1.subslice05.integration.l3",
+          "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/recipes/s1.subslice05.integration.l3.json"
+        ]
+      },
+      "unchanged_control": {
+        "key": "s1.core.configuration",
+        "result": "c8c2a2a550cc65e0c296483e349f162a6a88bf1145400c826e1f94f54182485b",
+        "receipt": "ab40ad4bbaf3a8ee516616848531f0efd0bee8b35116c2cafc7e0595c6b065c7",
+        "body_sha256": "eed22f8ddd9f3fdad18b39cfb8e52ca5f412bad8b21de10fef58ce113ba60ab1"
+      },
+      "restored_result": {
+        "key": "s1.subslice05.integration.l3",
+        "result": "f58f98be469ca06577d744b0f09b9aa10c1d03e0c26926781d0c1834da013808",
+        "receipt": "d1173872cda3c8d0f7289e11d4a9011e1385c443b3254f885c327a5ed12db820",
+        "body_sha256": "b457f8adf377bde19f577a9aeddcac8d2ef7c41b37d1b9c4491741f8b6a7cbe5"
+      }
+    },
+    {
+      "kind": "tracked-membership",
+      "input": "members:docs/architecture/phase-plans/70-90-briefs",
+      "artifact": "s1.api.boundaries",
+      "member": "docs/architecture/phase-plans/70-90-briefs/genesis-s1-isolated-membership-proof.md",
+      "before": "c45eeb56399a29ab503f37f8cf13b5757deaf8909a4d75a3e45af5d674381492",
+      "added": "dcf4ec15dc77fc8349377e1ef0dd37db7c021cb46447e2d7b80477a00ed23600",
+      "old_binding": {
+        "kind": "hold",
+        "reason": "ownership-input-changed",
+        "evidence": [
+          "s1.api.boundaries",
+          "members:docs/architecture/phase-plans/70-90-briefs"
+        ]
+      },
+      "unchanged_control": {
+        "key": "s1.core.configuration",
+        "result": "c8c2a2a550cc65e0c296483e349f162a6a88bf1145400c826e1f94f54182485b",
+        "receipt": "ab40ad4bbaf3a8ee516616848531f0efd0bee8b35116c2cafc7e0595c6b065c7",
+        "body_sha256": "eed22f8ddd9f3fdad18b39cfb8e52ca5f412bad8b21de10fef58ce113ba60ab1"
+      },
+      "restored_result": {
+        "key": "s1.api.boundaries",
+        "result": "18bcc17362dc52681ff196d6291161ef4c94232bccabb4f893a81af1f71ea8d7",
+        "receipt": "80f46ca6db6346c5094dbb5fb7988a0e7ca634ae2c45bf3cb31047bf4f0272f1",
+        "body_sha256": "f6b230ed8578b6bd9fdb1e4eaca26892df9355a58fc1f5e2e6a157bffabf7310"
+      }
+    }
+  ],
+  "guide_mutation_recorded_separately": true
+}

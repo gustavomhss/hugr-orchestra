@@ -1,0 +1,69 @@
+{
+  "role": "Consumer",
+  "stage": "eval",
+  "snapshot": "d9c64cda4381fd134affa360aa2073d29052e70ba2cdd70caae621a664d786fd",
+  "prompt_sha256": "b7133e29b06cc6b22253b25039cc7c24155e6c65acd71a9f121421e9a8923a74",
+  "packet_sha256": "d9c64cda4381fd134affa360aa2073d29052e70ba2cdd70caae621a664d786fd",
+  "reserved_oracle_sha256": "b2b6044863c976112102c96decb8255f2a0d080064f58414ad37b414d19d3e19",
+  "role_isolation": "independent stateless Responses API request, store=false",
+  "envelope": {
+    "envelopeId": "genesis-s1-s1-two-remaining-native-consumption-answers",
+    "authorityId": "owner-s1-final-qualification-subscription-oauth",
+    "scope": "New bounded S1 units and independent evaluations only",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "route": "http",
+    "stages": [
+      "prod",
+      "eval"
+    ],
+    "limits": {
+      "attempts": 2,
+      "inFlight": 2
+    },
+    "retryPolicy": {
+      "maxRetries": 0,
+      "statuses": []
+    }
+  },
+  "attempt": {
+    "envelopeId": "genesis-s1-s1-two-remaining-native-consumption-answers",
+    "logicalRequestId": "S1-consumer-answer-targeted-o3-Consumer",
+    "ordinal": 1
+  },
+  "passed": true,
+  "wire": {
+    "sent": 1,
+    "bodyDigest": "1b94432955a8ed60b5d4f2db32f5e5db42d67e22e90ce806966a5e57e5d210a3",
+    "preForward": {
+      "state": "reserved",
+      "body_digest": "1b94432955a8ed60b5d4f2db32f5e5db42d67e22e90ce806966a5e57e5d210a3",
+      "forward_intent": 1,
+      "forward_observed": 0
+    },
+    "status": 200,
+    "terminal": "response.completed",
+    "responseId": "resp_00efda45e0000ca8016b0bcc1dfa1887d2aeec4d2d9a571849",
+    "providerModel": "gpt-6.1-terra"
+  },
+  "outcomes": [
+    "economy-grant"
+  ],
+  "ledger": {
+    "state": "settled",
+    "route": "http",
+    "protocol": "responses",
+    "body_digest": "1b94432955a8ed60b5d4f2db32f5e5db42d67e22e90ce806966a5e57e5d210a3",
+    "evidence_digest": "677d377938bb8167ac2fe1da3328c7385db4fc371903159e161042bddc2dacbb",
+    "terminal": true,
+    "forward_observed": true,
+    "usage": {
+      "inputTokens": 20773,
+      "outputTokens": 785,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 0
+    }
+  },
+  "output_sha256": "365caccdb5676505cb381f4d0d996178dd2822f4d058e1bf5d78ecd46079e341",
+  "output": "{\"answer\":\"No baseline documentado, a alteração deve seguir estas fronteiras:\\n• Contrato: alterar o DTO canônico em Schema quando ele possuir o campo e a declaração HTTP em `packages/protocol/src/groups/session.ts`. Definir e verificar ausência, `undefined`, `null` e valor: `optional` filtra `undefined`, mas não estabelece default nem compatibilidade histórica.\\n• Implementação: ajustar o encaminhamento em `packages/server/src/handlers/session.ts` e, conforme o significado do campo, `Session.prompt`/`SessionInput` no Core. Verificar se o campo altera o JSON canônico do prompt e, portanto, a equivalência de retry, ou a consistência da projeção. A identidade de retry compara Session ID, prompt canônico codificado e delivery. A resposta declarada `Admitted` confirma admissão, não conclusão do turno; `resume:false` suprime o wake dessa chamada.\\n• Clientes: manter Schema/Protocol compartilhados; revisar a chamada exposta pelo Client/SDK e as projeções Promise, que entrega wire, e Effect, que decodifica. Somente o envelope exato `{data: A}` é desembrulhado. Para alterações públicas pertinentes, executar `bun run generate` em `packages/client` e inspecionar os produtos e manifestos. A receita pertence a `packages/client/src/contract.ts` e `script/build.ts`; compilação/emissão/escrita pertencem a `tooling/httpapi-codegen`.\\n• Verificação proposta: cobrir ausência e valor, encaminhamento do novo campo, identidade/retry, projeção e compatibilidade dos consumidores; investigar `null` e dados históricos conforme o contrato escolhido. Executar `bun run check:generated` em `packages/client`, que regenera e compara os dois diretórios; aplicar typechecks e guards pertinentes, incluindo `bun run check:guards --base origin/dev` com base/candidato apropriados. Testes de produto somente em GitHub Actions. Registrar revisão, comandos, resultados e gates pendentes; verificar browser separadamente quando necessário.\\n• Proibições: não importar Core ou Server em runtime no Client; a composição desses serviços pertence a Server/SDK. Não editar manualmente `src/generated` ou `src/generated-effect`, nem fabricar codecs ou substituir gerados para contornar falha do gerador. Dependências de construção do conhecimento não podem ter ciclos; links de navegação não são automaticamente dependências de construção.\\nEstas são orientações e contratos de fonte no pin indicado, não resultados de uma mudança. Não foram demonstrados geração, freshness, testes, compatibilidade browser ou execução HTTP para este candidato. Os arquivos específicos de Schema/Core a editar e a semântica concreta do campo não foram identificados nas leituras; devem ser confirmados no candidato autorizado.\",\"citations\":[{\"key\":\"s1.subslice04.maintenance\",\"result\":\"937e7c9a345c3d32f00bc1cab945815e149e6a8b356dd3afeb0cc824f030c60c\"},{\"key\":\"s1.subslice04.integrated-impact\",\"result\":\"44758c0fc10f51035548f78c5ef220b7b72dd5920d137b0df9da65092d6ee720\"},{\"key\":\"s1.api.session-contract\",\"result\":\"d769c76863bd17ff0161a62303bf9148c6975b091b5d58c8fb18ead4d1ce6e42\"},{\"key\":\"s1.api.codegen\",\"result\":\"d76956597aad3fa51dfa9ae173802ddd0fb45267bf258037a27f374b6abbf40e\"}],\"abstention\":false}"
+}

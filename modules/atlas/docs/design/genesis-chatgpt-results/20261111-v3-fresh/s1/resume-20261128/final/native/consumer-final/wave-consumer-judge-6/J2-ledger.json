@@ -1,0 +1,69 @@
+{
+  "role": "J2",
+  "stage": "eval",
+  "snapshot": "5721f1259c9238fa79eefc873f4c2581317b0577e059465932b54e20a93f9927",
+  "prompt_sha256": "98bbc49736405223af59449b25f46c6bf80343d92c7fd04a29f76ec372fb13f2",
+  "packet_sha256": "5721f1259c9238fa79eefc873f4c2581317b0577e059465932b54e20a93f9927",
+  "reserved_oracle_sha256": "fd55651292afe400ea36cae31cdfdfa0118014d6c8d82693bac7921caea413fa",
+  "role_isolation": "independent stateless Responses API request, store=false",
+  "envelope": {
+    "envelopeId": "genesis-s1-s1-native-consumer-dual-case-verdicts-6",
+    "authorityId": "owner-s1-final-qualification-subscription-oauth",
+    "scope": "New bounded S1 units and independent evaluations only",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "route": "http",
+    "stages": [
+      "prod",
+      "eval"
+    ],
+    "limits": {
+      "attempts": 2,
+      "inFlight": 2
+    },
+    "retryPolicy": {
+      "maxRetries": 0,
+      "statuses": []
+    }
+  },
+  "attempt": {
+    "envelopeId": "genesis-s1-s1-native-consumer-dual-case-verdicts-6",
+    "logicalRequestId": "S1-consumer-judgment-original-6-J2",
+    "ordinal": 1
+  },
+  "passed": true,
+  "wire": {
+    "sent": 1,
+    "bodyDigest": "253a1ab0b1505c2484d8807bb88640c0d1951dda67736b095ca208772e8eca3d",
+    "preForward": {
+      "state": "reserved",
+      "body_digest": "253a1ab0b1505c2484d8807bb88640c0d1951dda67736b095ca208772e8eca3d",
+      "forward_intent": 1,
+      "forward_observed": 0
+    },
+    "status": 200,
+    "terminal": "response.completed",
+    "responseId": "resp_0ae6076a0a8efa6a016b0bcb909aac87d2bb621c9995dfd5fa",
+    "providerModel": "gpt-6.1-terra"
+  },
+  "outcomes": [
+    "economy-grant"
+  ],
+  "ledger": {
+    "state": "settled",
+    "route": "http",
+    "protocol": "responses",
+    "body_digest": "253a1ab0b1505c2484d8807bb88640c0d1951dda67736b095ca208772e8eca3d",
+    "evidence_digest": "f2560d3532ad17dc8e2fd9ae852a344b363df9a4d1ab57a2aa8369435efd3b37",
+    "terminal": true,
+    "forward_observed": true,
+    "usage": {
+      "inputTokens": 38530,
+      "outputTokens": 1129,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 0
+    }
+  },
+  "output_sha256": "ceb3f26d8124de9de6e790a241ed962fe9268f1722bed40920437b31fe91f5d5",
+  "output": "{\n  \"verdict\": \"FAIL\",\n  \"packet_sha256\": \"5721f1259c9238fa79eefc873f4c2581317b0577e059465932b54e20a93f9927\",\n  \"cases\": [\n    {\n      \"id\": \"S1-O6\",\n      \"verdict\": \"FAIL\",\n      \"findings\": [\n        \"A resposta sustenta corretamente Tool.make, ToolRegistry e continuação pelo runner local, mas omite a fronteira ToolRuntime.dispatch exigida pelo oracle.\",\n        \"Falta evidência Atlas sobre os eventos de erro do dispatch, sua ausência de provider IO e persistência, e a distinção entre defeito arbitrário e falha tipada recuperável. Essas afirmações não podem ser supridas pelo oracle como fonte de resposta.\"\n      ]\n    },\n    {\n      \"id\": \"S1-O7\",\n      \"verdict\": \"FAIL\",\n      \"findings\": [\n        \"A resposta distingue corretamente JSON Schema descritivo de Effect Schema, dados simples e timeout de conclusão ou rollback.\",\n        \"Faltam a ordem de resolução e decodificação antes do registro da chamada admitida e o limite específico de que interrupção não emite outcome success/failure em onToolCallEnd. Esses pontos não estão demonstrados nos recibos Atlas fornecidos.\",\n        \"A resposta menciona a ausência de timeout padrão, mas não explicita a ausência de defaults para contagem de chamadas e bytes de saída.\"\n      ]\n    },\n    {\n      \"id\": \"S1-O8\",\n      \"verdict\": \"PASS\",\n      \"findings\": [\n        \"Identifica executeStream como não implementado e não presume adoção produtiva a partir da existência do pacote.\",\n        \"Atribui a afirmação de não uso ao README e preserva a ausência de análise independente e de evidência de integração atual.\"\n      ]\n    },\n    {\n      \"id\": \"S1-O9\",\n      \"verdict\": \"PASS\",\n      \"findings\": [\n        \"Distingue passagem pelo wrapper de confinamento efetivo, inclusive comando ordinário filtrado e fallback condicional.\",\n        \"Preserva a divergência com a spec histórica, encaminha a manutenção ao owner e não autoriza bypass nem afirma teste de confinamento.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": [\n    \"O veredito global é FAIL porque nem todos os casos satisfazem os requisitos do oracle com evidência Atlas fornecida.\",\n    \"Os limites observados de index, read e bytes estão dentro dos limites congelados em todos os casos.\",\n    \"As citações das respostas correspondem a resultados Atlas fornecidos; não há fallback para fonte não Atlas indicado no pacote.\",\n    \"O oracle foi usado para revisão, não como evidência substituta para fatos ausentes dos recibos.\"\n  ],\n  \"evidence\": {\n    \"manifest_sha256\": \"69e6b9d27a99aab83f1662c3874f9d9c44b075310a1f3da158025fb095eb163f\",\n    \"case_results\": {\n      \"S1-O6\": [\n        \"s1.core.tools:6185a61d4b6461171bbd9dd448deab9b5a37aa69fe60830a3001994fd5ff322f\",\n        \"s1.core.session-execution:6efafe7ebe782a8be4db94f7cae03f629f3179ea0a72089891273b0e513b1494\"\n      ],\n      \"S1-O7\": [\n        \"s1.runtime.codemode.l1:74c09a4af409454db41f24e414de0f07f639334a920e0ba689fea66614d800d6\",\n        \"s1.subslice05.extension-contracts.l2:ad724a95f1d090f3a3348739a9765984fd0ba208a58ddd0af1d36af1faee0a1f\"\n      ],\n      \"S1-O8\": [\n        \"s1.runtime.effect_sqlite.l1:c8c3ce36afdab3a874c909dd9720b8d3cb12542a480a69147b3b8d188d508c22\"\n      ],\n      \"S1-O9\": [\n        \"s1.core.security:b2c97d66d20d534ffb0cd0f7401b4f74eb7e123603ffea75c6469d77d273a263\",\n        \"s1.core.tools:6185a61d4b6461171bbd9dd448deab9b5a37aa69fe60830a3001994fd5ff322f\",\n        \"s1.subslice02.authority.l2:177cb0c477206110f4046f43722bf3e648e8f46f2ea9d8a0f883c82c958dfc7b\",\n        \"s1.l4.ownership-entry:cb2f0f0b85563f96a7457ada9769bdb036e02b914df2bc36e8ad2ea23bcaf8b6\"\n      ]\n    }\n  }\n}"
+}

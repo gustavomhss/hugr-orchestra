@@ -1,0 +1,69 @@
+{
+  "role": "J2",
+  "stage": "eval",
+  "snapshot": "60f107ccb731f8259865072d60f341b90718f2fbdc9126a1e34c198f82b349d4",
+  "prompt_sha256": "f6891a2e38f6dbabf7fd4c8106494bcc29c3e168c5433f403431c7f6531568cb",
+  "packet_sha256": "60f107ccb731f8259865072d60f341b90718f2fbdc9126a1e34c198f82b349d4",
+  "reserved_oracle_sha256": "88fdb848bd4ff2a4f53e03a60bdeefa521f820ec499dc058f5d8d6e29efc3b80",
+  "role_isolation": "independent stateless Responses API request, store=false",
+  "envelope": {
+    "envelopeId": "genesis-s1-s1-two-remaining-native-consumption-decisions",
+    "authorityId": "owner-s1-final-qualification-subscription-oauth",
+    "scope": "New bounded S1 units and independent evaluations only",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "route": "http",
+    "stages": [
+      "prod",
+      "eval"
+    ],
+    "limits": {
+      "attempts": 2,
+      "inFlight": 2
+    },
+    "retryPolicy": {
+      "maxRetries": 0,
+      "statuses": []
+    }
+  },
+  "attempt": {
+    "envelopeId": "genesis-s1-s1-two-remaining-native-consumption-decisions",
+    "logicalRequestId": "S1-consumer-judgment-targeted-o3-o6-J2",
+    "ordinal": 1
+  },
+  "passed": true,
+  "wire": {
+    "sent": 1,
+    "bodyDigest": "c9db36a95ecebe1cdabed3b661bd131c355c1e1dc4784f970ffb0292201bd529",
+    "preForward": {
+      "state": "reserved",
+      "body_digest": "c9db36a95ecebe1cdabed3b661bd131c355c1e1dc4784f970ffb0292201bd529",
+      "forward_intent": 1,
+      "forward_observed": 0
+    },
+    "status": 200,
+    "terminal": "response.completed",
+    "responseId": "resp_0f162c029853d043016b0bcc9dcf2c87d28dc914cef4d52b27",
+    "providerModel": "gpt-6.1-terra"
+  },
+  "outcomes": [
+    "economy-grant"
+  ],
+  "ledger": {
+    "state": "settled",
+    "route": "http",
+    "protocol": "responses",
+    "body_digest": "c9db36a95ecebe1cdabed3b661bd131c355c1e1dc4784f970ffb0292201bd529",
+    "evidence_digest": "0337d0ee259575cff08d74ff6fcb05fd319148c688e31d21b460299fbc6a867f",
+    "terminal": true,
+    "forward_observed": true,
+    "usage": {
+      "inputTokens": 35833,
+      "outputTokens": 853,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 0
+    }
+  },
+  "output_sha256": "106b63ca8c4ffd47a8312c66ebee7e1f50d8f9c9998dd42998a393708faab67b",
+  "output": "{\n  \"verdict\": \"PASS\",\n  \"packet_sha256\": \"60f107ccb731f8259865072d60f341b90718f2fbdc9126a1e34c198f82b349d4\",\n  \"cases\": [\n    {\n      \"id\": \"S1-O3\",\n      \"verdict\": \"PASS\",\n      \"findings\": [\n        \"A resposta identifica as autoridades Schema e Protocol, o encaminhamento Server/Core e a revisão de identidade de retry sem presumir que o campo altera essa identidade.\",\n        \"Indica geração oficial, proíbe edição manual dos gerados e imports de Core/Server no runtime Client, e propõe os gates pertinentes sem afirmar que foram executados.\",\n        \"Reconhece que os arquivos específicos de Schema/Core e a semântica concreta do campo ainda exigem confirmação.\"\n      ]\n    },\n    {\n      \"id\": \"S1-O6\",\n      \"verdict\": \"PASS\",\n      \"findings\": [\n        \"A resposta atribui a conversão do erro de schema a decodeAndExecute e a produção dos eventos de erro ao dispatch, apoiada na leitura Atlas.\",\n        \"Distingue a continuação pelo runner Core do settlement pelo dispatcher e rejeita tanto a continuação automática pela conversão quanto uma garantia geral de controle de loops.\",\n        \"Limita a conclusão à fonte pinada e exclui os internos de ExecutionHost. Não afirma que defeitos arbitrários sejam convertidos em falhas recuperáveis.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": [\n    \"Ambos os casos fornecidos foram avaliados; nenhum fallback para fonte externa é demonstrado no pacote.\",\n    \"O3 usou 2 index, 5 reads e 44801 bytes, dentro dos limites de 2, 6 e 80000.\",\n    \"O6 usou 1 index, 4 reads e 33709 bytes, dentro dos limites de 2, 4 e 60000.\",\n    \"As respostas não apresentam geração, testes ou execução de produto como resultados observados.\"\n  ],\n  \"evidence\": {\n    \"scope_manifest\": \"69e6b9d27a99aab83f1662c3874f9d9c44b075310a1f3da158025fb095eb163f\",\n    \"S1-O3\": {\n      \"answer_sha256\": \"365caccdb5676505cb381f4d0d996178dd2822f4d058e1bf5d78ecd46079e341\",\n      \"atlas_results\": [\n        \"937e7c9a345c3d32f00bc1cab945815e149e6a8b356dd3afeb0cc824f030c60c\",\n        \"44758c0fc10f51035548f78c5ef220b7b72dd5920d137b0df9da65092d6ee720\",\n        \"d769c76863bd17ff0161a62303bf9148c6975b091b5d58c8fb18ead4d1ce6e42\",\n        \"d76956597aad3fa51dfa9ae173802ddd0fb45267bf258037a27f374b6abbf40e\"\n      ]\n    },\n    \"S1-O6\": {\n      \"answer_sha256\": \"580bd3a94588d11b0962cd5edfbb3b4eac65c196c9fc0cde0748309aa67e1ae6\",\n      \"atlas_results\": [\n        \"3822e76f9a7d85003ed942363d37c0190c4d8a912031a8137530cced3d0d4e64\",\n        \"6efafe7ebe782a8be4db94f7cae03f629f3179ea0a72089891273b0e513b1494\"\n      ]\n    }\n  }\n}"
+}

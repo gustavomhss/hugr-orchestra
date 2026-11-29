@@ -1,0 +1,883 @@
+{
+  "previous_candidate": "84bc249a3276c3f5bdc22164afdd8d2c56b9bf3b803469f434e01b77a56eaeea",
+  "changed_entries": [
+    {
+      "key": "s1.subslice05.integration.l3",
+      "old": {
+        "key": "s1.subslice05.integration.l3",
+        "artifact": {
+          "kind": "ownership-artifact",
+          "version": 1,
+          "key": "s1.subslice05.integration.l3",
+          "scope": "orchestra.s1",
+          "title": "Composição das bibliotecas e fronteiras de prova",
+          "layer": 3,
+          "need": "flow",
+          "result": "f58f98be469ca06577d744b0f09b9aa10c1d03e0c26926781d0c1834da013808",
+          "navigation": [
+            "s1.subslice05.ownership.l4",
+            "s1.subslice05.llm-contracts.l2",
+            "s1.subslice05.extension-contracts.l2",
+            "s1.subslice05.storage-evidence.l2",
+            "s1.subslice05.intent-authority.l2"
+          ]
+        },
+        "inputs": [
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/05-libraries/producers/l2-resume/bodies/llm-contracts.md",
+            "version": "d4bd08377c9a8d262a89b33fcc936a38ae74797a8b425272673f46288237a4b3"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/05-libraries/producers/l2-resume/bodies/extension-contracts.md",
+            "version": "e3ecf3344513e1a0a95dc9289889d57f8feb9f0992a632924678c6b5110cc9a0"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/05-libraries/producers/l2-resume/bodies/storage-evidence.md",
+            "version": "1e7837c9b5ebc4ff1b53cd36e461ad6005e4a69a5130317ba949e1d0a35b5a73"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/05-libraries/producers/l2-resume/bodies/intent-authority.md",
+            "version": "414cc6ce5ba713c6dc94a968cc1467c3e1fe2b95f049e3313749ae1c5bfe6745"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/recipes/s1.subslice05.integration.l3.json",
+            "version": "8cd5013ba8ed0e86358fc6cd6d167a56681d9ccc6c7ce8b1a39bb45b1eff4654"
+          },
+          {
+            "key": "file:.orchestra/skills/execute-genesis/references/transport.md",
+            "version": "92abbdae0d28c3b36afa049006e959a23347687de3f94c08896d74ea9af376f0"
+          }
+        ],
+        "dependencies": [
+          {
+            "key": "s1.subslice05.llm-contracts.l2",
+            "result": "3822e76f9a7d85003ed942363d37c0190c4d8a912031a8137530cced3d0d4e64"
+          },
+          {
+            "key": "s1.subslice05.extension-contracts.l2",
+            "result": "ad724a95f1d090f3a3348739a9765984fd0ba208a58ddd0af1d36af1faee0a1f"
+          },
+          {
+            "key": "s1.subslice05.storage-evidence.l2",
+            "result": "94f5dcee4da522490a62885098f7c9a648842ed49dff36df36617fc702d346d4"
+          },
+          {
+            "key": "s1.subslice05.intent-authority.l2",
+            "result": "2e682ad0bc831f09d080263e68cb9179539cb958824077304ff4c1813ea4339e"
+          },
+          {
+            "key": "s1.subslice02.integration.l3",
+            "result": "264c60060901dcda5c55f3e1866537abb8bae38b48ea9e4c9a8ef1bf09e18e1a"
+          }
+        ],
+        "inputs_id": "73b09f59c92c59f67d58b1eedf0f818d3cfab37c3e22a9ea5e007ffa49bfd482"
+      },
+      "new": {
+        "key": "s1.subslice05.integration.l3",
+        "artifact": {
+          "kind": "ownership-artifact",
+          "version": 1,
+          "key": "s1.subslice05.integration.l3",
+          "scope": "orchestra.s1",
+          "title": "Composição das bibliotecas e fronteiras de prova",
+          "layer": 3,
+          "need": "flow",
+          "result": "f53e1b44560ca7f33cd01a34b426db873cc5e038f72b21510e4164b1a879efa7",
+          "navigation": [
+            "s1.subslice05.ownership.l4",
+            "s1.subslice05.llm-contracts.l2",
+            "s1.subslice05.extension-contracts.l2",
+            "s1.subslice05.storage-evidence.l2",
+            "s1.subslice05.intent-authority.l2"
+          ]
+        },
+        "inputs": [
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/05-libraries/producers/l2-resume/bodies/llm-contracts.md",
+            "version": "d4bd08377c9a8d262a89b33fcc936a38ae74797a8b425272673f46288237a4b3"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/05-libraries/producers/l2-resume/bodies/extension-contracts.md",
+            "version": "e3ecf3344513e1a0a95dc9289889d57f8feb9f0992a632924678c6b5110cc9a0"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/05-libraries/producers/l2-resume/bodies/storage-evidence.md",
+            "version": "1e7837c9b5ebc4ff1b53cd36e461ad6005e4a69a5130317ba949e1d0a35b5a73"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/05-libraries/producers/l2-resume/bodies/intent-authority.md",
+            "version": "414cc6ce5ba713c6dc94a968cc1467c3e1fe2b95f049e3313749ae1c5bfe6745"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/recipes/s1.subslice05.integration.l3.json",
+            "version": "8cd5013ba8ed0e86358fc6cd6d167a56681d9ccc6c7ce8b1a39bb45b1eff4654"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/codemode-o7/recipe.json",
+            "version": "ff9a1dcf6ff8ee996fe92ff0d4b41b387096c73ca95c77ce1b8725dbb54125ee"
+          },
+          {
+            "key": "file:packages/codemode/src/tool-runtime.ts",
+            "version": "039f1239e318d7270c7baafba96bf7d4e0b952af06a281d2f01d285065077d46"
+          },
+          {
+            "key": "file:packages/codemode/src/codemode.ts",
+            "version": "24813dbbd1086abc7fabf452f0d850f47ea27e1bece9c20fb7e75f9cacfa17c1"
+          },
+          {
+            "key": "file:.orchestra/skills/execute-genesis/references/transport.md",
+            "version": "92abbdae0d28c3b36afa049006e959a23347687de3f94c08896d74ea9af376f0"
+          }
+        ],
+        "dependencies": [
+          {
+            "key": "s1.subslice05.llm-contracts.l2",
+            "result": "3822e76f9a7d85003ed942363d37c0190c4d8a912031a8137530cced3d0d4e64"
+          },
+          {
+            "key": "s1.subslice05.extension-contracts.l2",
+            "result": "ad724a95f1d090f3a3348739a9765984fd0ba208a58ddd0af1d36af1faee0a1f"
+          },
+          {
+            "key": "s1.subslice05.storage-evidence.l2",
+            "result": "94f5dcee4da522490a62885098f7c9a648842ed49dff36df36617fc702d346d4"
+          },
+          {
+            "key": "s1.subslice05.intent-authority.l2",
+            "result": "2e682ad0bc831f09d080263e68cb9179539cb958824077304ff4c1813ea4339e"
+          },
+          {
+            "key": "s1.subslice02.integration.l3",
+            "result": "264c60060901dcda5c55f3e1866537abb8bae38b48ea9e4c9a8ef1bf09e18e1a"
+          }
+        ],
+        "inputs_id": "33c6aae197dc211002ed6c0f95f48785232d81e9dbd7d868949cdd915e2c91f0"
+      }
+    },
+    {
+      "key": "s1.subslice05.ownership.l4",
+      "old": {
+        "key": "s1.subslice05.ownership.l4",
+        "artifact": {
+          "kind": "ownership-artifact",
+          "version": 1,
+          "key": "s1.subslice05.ownership.l4",
+          "scope": "orchestra.s1",
+          "title": "Manutenção e ownership das bibliotecas",
+          "layer": 4,
+          "need": "maintenance",
+          "result": "df8c875b80aa9d06669af8ac9b61a2900ad70f19bdbc61382b448a4a579f3f5a",
+          "navigation": [
+            "s1.subslice05.integration.l3",
+            "s1.runtime.effect_sqlite.l1",
+            "s1.runtime.http_recorder.l1",
+            "s1.runtime.llm_recording.l1"
+          ]
+        },
+        "inputs": [
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/05-libraries/producers/l2-resume/bodies/storage-evidence.md",
+            "version": "1e7837c9b5ebc4ff1b53cd36e461ad6005e4a69a5130317ba949e1d0a35b5a73"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/05-libraries/public-contract.json",
+            "version": "b6c33dedf24a6f5a47ca36a43a7a75b948f651d51726fe3075eb15d3a4ab84d6"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/recipes/s1.subslice05.ownership.l4.json",
+            "version": "f82a0ff1e29f85871e0d9aa4e6b9b9174c4f9f86519ffa6c8d56ecb224a7e65a"
+          },
+          {
+            "key": "file:.orchestra/skills/execute-genesis/references/transport.md",
+            "version": "92abbdae0d28c3b36afa049006e959a23347687de3f94c08896d74ea9af376f0"
+          }
+        ],
+        "dependencies": [
+          {
+            "key": "s1.subslice05.integration.l3",
+            "result": "f58f98be469ca06577d744b0f09b9aa10c1d03e0c26926781d0c1834da013808"
+          },
+          {
+            "key": "s1.subslice05.storage-evidence.l2",
+            "result": "94f5dcee4da522490a62885098f7c9a648842ed49dff36df36617fc702d346d4"
+          }
+        ],
+        "inputs_id": "1334604d8eb9dd9a08170eac40ddcb6eb05bbed5d056413ac018d2f1d49f3483"
+      },
+      "new": {
+        "key": "s1.subslice05.ownership.l4",
+        "artifact": {
+          "kind": "ownership-artifact",
+          "version": 1,
+          "key": "s1.subslice05.ownership.l4",
+          "scope": "orchestra.s1",
+          "title": "Manutenção e ownership das bibliotecas",
+          "layer": 4,
+          "need": "maintenance",
+          "result": "df8c875b80aa9d06669af8ac9b61a2900ad70f19bdbc61382b448a4a579f3f5a",
+          "navigation": [
+            "s1.subslice05.integration.l3",
+            "s1.runtime.effect_sqlite.l1",
+            "s1.runtime.http_recorder.l1",
+            "s1.runtime.llm_recording.l1"
+          ]
+        },
+        "inputs": [
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/05-libraries/producers/l2-resume/bodies/storage-evidence.md",
+            "version": "1e7837c9b5ebc4ff1b53cd36e461ad6005e4a69a5130317ba949e1d0a35b5a73"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/05-libraries/public-contract.json",
+            "version": "b6c33dedf24a6f5a47ca36a43a7a75b948f651d51726fe3075eb15d3a4ab84d6"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/recipes/s1.subslice05.ownership.l4.json",
+            "version": "f82a0ff1e29f85871e0d9aa4e6b9b9174c4f9f86519ffa6c8d56ecb224a7e65a"
+          },
+          {
+            "key": "file:.orchestra/skills/execute-genesis/references/transport.md",
+            "version": "92abbdae0d28c3b36afa049006e959a23347687de3f94c08896d74ea9af376f0"
+          }
+        ],
+        "dependencies": [
+          {
+            "key": "s1.subslice05.integration.l3",
+            "result": "f53e1b44560ca7f33cd01a34b426db873cc5e038f72b21510e4164b1a879efa7"
+          },
+          {
+            "key": "s1.subslice05.storage-evidence.l2",
+            "result": "94f5dcee4da522490a62885098f7c9a648842ed49dff36df36617fc702d346d4"
+          }
+        ],
+        "inputs_id": "c8eced5863d292420a35f24a4d26f91eb13c6ca270387ad0d3659aed21441a46"
+      }
+    },
+    {
+      "key": "s1.l3.ownership-impact-map",
+      "old": {
+        "key": "s1.l3.ownership-impact-map",
+        "artifact": {
+          "kind": "ownership-artifact",
+          "version": 1,
+          "key": "s1.l3.ownership-impact-map",
+          "scope": "orchestra.s1",
+          "title": "Mapa de ownership e propagação de mudanças em S1",
+          "layer": 3,
+          "need": "ownership",
+          "result": "d09ad4f1b695631bf947ec2d4d854110a352db14ca9c723e8beed9890a4ed42a",
+          "navigation": [
+            "s1.subslice01.session-lifecycle.l2",
+            "s1.subslice02.authority.l2",
+            "s1.subslice04.integrated-impact",
+            "s1.subslice03.entry",
+            "s1.subslice05.integration.l3"
+          ]
+        },
+        "inputs": [
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/03-automation/producers/derived-automation-flow/body.md",
+            "version": "24e42e5910398d9d68a0c1b478e9ef8d62fe0f57379abfc08a286266c763a8ae"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/03-automation/producers/derived-research-flow/body.md",
+            "version": "bdaf8887cdf162e308381413708cc0c1cba557105a456fb509aa2121629313e8"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/producers/upper/l2/body.md",
+            "version": "6c99f9296dd55ea49c125b87328383850426fd3913dd35c2b5f1557e1b5b0aee"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/producers/upper/l3/body.md",
+            "version": "21f21d1b6e9f2c92b4f51ed5f040a54f8fdf868f84f9ec2d18be4aaccdc9d90a"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/05-libraries/producers/l2-resume/bodies/llm-contracts.md",
+            "version": "d4bd08377c9a8d262a89b33fcc936a38ae74797a8b425272673f46288237a4b3"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/01-sessions/producers/config-project/bodies/config-project-supplement-v2.md",
+            "version": "5457fb302df76a76b3911e0d96a93530ea132544327afb9b49f1452da784bffa"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/revisions/b-l1-v3/bodies/codegen.md",
+            "version": "2891589c479009cf2f0d5fe780545813c80626f44ef54cc912ff54e2246fb158"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/revisions/local-l1-v4/bodies/stream-contract.md",
+            "version": "9de0b39ae97bc899ad138b2a123ffe88f333f3d1df82ffc31b61b2b5fb46715f"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/05-libraries/producers/l2-resume/bodies/storage-evidence.md",
+            "version": "1e7837c9b5ebc4ff1b53cd36e461ad6005e4a69a5130317ba949e1d0a35b5a73"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/recipes/s1.l3.ownership-impact-map.json",
+            "version": "7f9aa25100124b2fcfe7c577ea95aa6fce34ed8af4a0826a7f1a8b1816c39b76"
+          },
+          {
+            "key": "file:.orchestra/skills/execute-genesis/references/transport.md",
+            "version": "92abbdae0d28c3b36afa049006e959a23347687de3f94c08896d74ea9af376f0"
+          }
+        ],
+        "dependencies": [
+          {
+            "key": "s1.subslice01.session-lifecycle.l2",
+            "result": "9a02fcd1ae01ad91b728531309ea7cd39e5912966f06b053c8a174d08bce4c16"
+          },
+          {
+            "key": "s1.subslice02.authority.l2",
+            "result": "177cb0c477206110f4046f43722bf3e648e8f46f2ea9d8a0f883c82c958dfc7b"
+          },
+          {
+            "key": "s1.subslice03.automation-flow",
+            "result": "6a18d19d775fb2b09ff29ed57091cfd1e8d807579a46ac13be1bae09b6a84b12"
+          },
+          {
+            "key": "s1.subslice03.research-flow",
+            "result": "1848dfb18d7872b7a9b76775f2fd2027a28b39c36e8286d29740b4689758843a"
+          },
+          {
+            "key": "s1.l2.runtime-ownership",
+            "result": "ef48caeff29140c1c15b10b513a018d6ee5e774e99d469879f758a509b3bd915"
+          },
+          {
+            "key": "s1.subslice04.local-contracts",
+            "result": "a5a2df0e7c693a6a8c5e3cd9551dc0c9fec55d0e5cd04fda0e717dbf442c6a91"
+          },
+          {
+            "key": "s1.subslice04.integrated-impact",
+            "result": "44758c0fc10f51035548f78c5ef220b7b72dd5920d137b0df9da65092d6ee720"
+          },
+          {
+            "key": "s1.subslice05.llm-contracts.l2",
+            "result": "3822e76f9a7d85003ed942363d37c0190c4d8a912031a8137530cced3d0d4e64"
+          },
+          {
+            "key": "s1.subslice05.integration.l3",
+            "result": "f58f98be469ca06577d744b0f09b9aa10c1d03e0c26926781d0c1834da013808"
+          },
+          {
+            "key": "s1.subslice01.config-project-supplement",
+            "result": "b6d473b446831827a3d07a7842c29cd9b38e0af759ffe27ac243f1b1ff662f9e"
+          },
+          {
+            "key": "s1.api.codegen",
+            "result": "d76956597aad3fa51dfa9ae173802ddd0fb45267bf258037a27f374b6abbf40e"
+          },
+          {
+            "key": "s1.api.stream-contract",
+            "result": "7b93e830f0bb6fb9a0faac98bd8878764a391e0636196ef5e9092d77bde2b4c1"
+          },
+          {
+            "key": "s1.subslice05.storage-evidence.l2",
+            "result": "94f5dcee4da522490a62885098f7c9a648842ed49dff36df36617fc702d346d4"
+          }
+        ],
+        "inputs_id": "b029b8f560afc907e79e3968126c58ac70d9725dd0a1c0265b5693d32e457311"
+      },
+      "new": {
+        "key": "s1.l3.ownership-impact-map",
+        "artifact": {
+          "kind": "ownership-artifact",
+          "version": 1,
+          "key": "s1.l3.ownership-impact-map",
+          "scope": "orchestra.s1",
+          "title": "Mapa de ownership e propagação de mudanças em S1",
+          "layer": 3,
+          "need": "ownership",
+          "result": "d09ad4f1b695631bf947ec2d4d854110a352db14ca9c723e8beed9890a4ed42a",
+          "navigation": [
+            "s1.subslice01.session-lifecycle.l2",
+            "s1.subslice02.authority.l2",
+            "s1.subslice04.integrated-impact",
+            "s1.subslice03.entry",
+            "s1.subslice05.integration.l3"
+          ]
+        },
+        "inputs": [
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/03-automation/producers/derived-automation-flow/body.md",
+            "version": "24e42e5910398d9d68a0c1b478e9ef8d62fe0f57379abfc08a286266c763a8ae"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/03-automation/producers/derived-research-flow/body.md",
+            "version": "bdaf8887cdf162e308381413708cc0c1cba557105a456fb509aa2121629313e8"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/producers/upper/l2/body.md",
+            "version": "6c99f9296dd55ea49c125b87328383850426fd3913dd35c2b5f1557e1b5b0aee"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/producers/upper/l3/body.md",
+            "version": "21f21d1b6e9f2c92b4f51ed5f040a54f8fdf868f84f9ec2d18be4aaccdc9d90a"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/05-libraries/producers/l2-resume/bodies/llm-contracts.md",
+            "version": "d4bd08377c9a8d262a89b33fcc936a38ae74797a8b425272673f46288237a4b3"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/01-sessions/producers/config-project/bodies/config-project-supplement-v2.md",
+            "version": "5457fb302df76a76b3911e0d96a93530ea132544327afb9b49f1452da784bffa"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/revisions/b-l1-v3/bodies/codegen.md",
+            "version": "2891589c479009cf2f0d5fe780545813c80626f44ef54cc912ff54e2246fb158"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/revisions/local-l1-v4/bodies/stream-contract.md",
+            "version": "9de0b39ae97bc899ad138b2a123ffe88f333f3d1df82ffc31b61b2b5fb46715f"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/05-libraries/producers/l2-resume/bodies/storage-evidence.md",
+            "version": "1e7837c9b5ebc4ff1b53cd36e461ad6005e4a69a5130317ba949e1d0a35b5a73"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/recipes/s1.l3.ownership-impact-map.json",
+            "version": "7f9aa25100124b2fcfe7c577ea95aa6fce34ed8af4a0826a7f1a8b1816c39b76"
+          },
+          {
+            "key": "file:.orchestra/skills/execute-genesis/references/transport.md",
+            "version": "92abbdae0d28c3b36afa049006e959a23347687de3f94c08896d74ea9af376f0"
+          }
+        ],
+        "dependencies": [
+          {
+            "key": "s1.subslice01.session-lifecycle.l2",
+            "result": "9a02fcd1ae01ad91b728531309ea7cd39e5912966f06b053c8a174d08bce4c16"
+          },
+          {
+            "key": "s1.subslice02.authority.l2",
+            "result": "177cb0c477206110f4046f43722bf3e648e8f46f2ea9d8a0f883c82c958dfc7b"
+          },
+          {
+            "key": "s1.subslice03.automation-flow",
+            "result": "6a18d19d775fb2b09ff29ed57091cfd1e8d807579a46ac13be1bae09b6a84b12"
+          },
+          {
+            "key": "s1.subslice03.research-flow",
+            "result": "1848dfb18d7872b7a9b76775f2fd2027a28b39c36e8286d29740b4689758843a"
+          },
+          {
+            "key": "s1.l2.runtime-ownership",
+            "result": "ef48caeff29140c1c15b10b513a018d6ee5e774e99d469879f758a509b3bd915"
+          },
+          {
+            "key": "s1.subslice04.local-contracts",
+            "result": "a5a2df0e7c693a6a8c5e3cd9551dc0c9fec55d0e5cd04fda0e717dbf442c6a91"
+          },
+          {
+            "key": "s1.subslice04.integrated-impact",
+            "result": "44758c0fc10f51035548f78c5ef220b7b72dd5920d137b0df9da65092d6ee720"
+          },
+          {
+            "key": "s1.subslice05.llm-contracts.l2",
+            "result": "3822e76f9a7d85003ed942363d37c0190c4d8a912031a8137530cced3d0d4e64"
+          },
+          {
+            "key": "s1.subslice05.integration.l3",
+            "result": "f53e1b44560ca7f33cd01a34b426db873cc5e038f72b21510e4164b1a879efa7"
+          },
+          {
+            "key": "s1.subslice01.config-project-supplement",
+            "result": "b6d473b446831827a3d07a7842c29cd9b38e0af759ffe27ac243f1b1ff662f9e"
+          },
+          {
+            "key": "s1.api.codegen",
+            "result": "d76956597aad3fa51dfa9ae173802ddd0fb45267bf258037a27f374b6abbf40e"
+          },
+          {
+            "key": "s1.api.stream-contract",
+            "result": "7b93e830f0bb6fb9a0faac98bd8878764a391e0636196ef5e9092d77bde2b4c1"
+          },
+          {
+            "key": "s1.subslice05.storage-evidence.l2",
+            "result": "94f5dcee4da522490a62885098f7c9a648842ed49dff36df36617fc702d346d4"
+          }
+        ],
+        "inputs_id": "fe7e59e8e42e4b61589f3fdb0e976385e181c9795af73afd1bae70f3a21b451e"
+      }
+    },
+    {
+      "key": "s1.l4.safe-change",
+      "old": {
+        "key": "s1.l4.safe-change",
+        "artifact": {
+          "kind": "ownership-artifact",
+          "version": 1,
+          "key": "s1.l4.safe-change",
+          "scope": "orchestra.s1",
+          "title": "Mudança segura em S1: preservar contrato, limitar impacto e exigir a prova certa",
+          "layer": 4,
+          "need": "maintenance",
+          "result": "c2e918a4c8ae110c3b06eb7cfb1760cc83786d98ec16969f79048f4025e1fb11",
+          "navigation": [
+            "s1.l3.session-provider-flow",
+            "s1.subslice02.ownership.l4",
+            "s1.subslice04.maintenance",
+            "s1.subslice05.ownership.l4",
+            "s1.subslice03.automation-maintenance",
+            "s1.subslice03.research-maintenance"
+          ]
+        },
+        "inputs": [
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/producers/upper/l3/body.md",
+            "version": "21f21d1b6e9f2c92b4f51ed5f040a54f8fdf868f84f9ec2d18be4aaccdc9d90a"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/revisions/b-l1-v3/bodies/codegen.md",
+            "version": "2891589c479009cf2f0d5fe780545813c80626f44ef54cc912ff54e2246fb158"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/01-sessions/bodies/persistence.md",
+            "version": "f28438a6290f24584e024bde23f170bdb618f30bbb5d7d4c36cc48302e817459"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/05-libraries/producers/l2-resume/bodies/storage-evidence.md",
+            "version": "1e7837c9b5ebc4ff1b53cd36e461ad6005e4a69a5130317ba949e1d0a35b5a73"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/recipes/s1.l4.safe-change.json",
+            "version": "0bf7df1ebe64b06843e7f7e728cc5a14511a05b415fa61da553c2e710fadd486"
+          },
+          {
+            "key": "file:.orchestra/skills/execute-genesis/references/transport.md",
+            "version": "92abbdae0d28c3b36afa049006e959a23347687de3f94c08896d74ea9af376f0"
+          }
+        ],
+        "dependencies": [
+          {
+            "key": "s1.l3.session-provider-flow",
+            "result": "284c73989be7467c2edd7e63c65e280691bc267aa548fd91bcb4a8323d3249de"
+          },
+          {
+            "key": "s1.subslice04.integrated-impact",
+            "result": "44758c0fc10f51035548f78c5ef220b7b72dd5920d137b0df9da65092d6ee720"
+          },
+          {
+            "key": "s1.subslice01.session-lifecycle.l2",
+            "result": "9a02fcd1ae01ad91b728531309ea7cd39e5912966f06b053c8a174d08bce4c16"
+          },
+          {
+            "key": "s1.subslice05.integration.l3",
+            "result": "f58f98be469ca06577d744b0f09b9aa10c1d03e0c26926781d0c1834da013808"
+          },
+          {
+            "key": "s1.l3.ownership-impact-map",
+            "result": "d09ad4f1b695631bf947ec2d4d854110a352db14ca9c723e8beed9890a4ed42a"
+          },
+          {
+            "key": "s1.l2.runtime-ownership",
+            "result": "ef48caeff29140c1c15b10b513a018d6ee5e774e99d469879f758a509b3bd915"
+          },
+          {
+            "key": "s1.api.codegen",
+            "result": "d76956597aad3fa51dfa9ae173802ddd0fb45267bf258037a27f374b6abbf40e"
+          },
+          {
+            "key": "s1.core.persistence",
+            "result": "8d0515027413ab84dcf2584c9dadbfab9160071c7972800a77eda4e0b87a8a24"
+          },
+          {
+            "key": "s1.subslice01.session-state-completion",
+            "result": "288296819f93c2f07c04cf80bed1d03d77aba9ccb33df4f3e88596ada22f6af7"
+          },
+          {
+            "key": "s1.subslice05.storage-evidence.l2",
+            "result": "94f5dcee4da522490a62885098f7c9a648842ed49dff36df36617fc702d346d4"
+          }
+        ],
+        "inputs_id": "be6be1618486f1b9e67cfbdbd511af147d065c7aaaa15a9d0f0e3553b09f9ddb"
+      },
+      "new": {
+        "key": "s1.l4.safe-change",
+        "artifact": {
+          "kind": "ownership-artifact",
+          "version": 1,
+          "key": "s1.l4.safe-change",
+          "scope": "orchestra.s1",
+          "title": "Mudança segura em S1: preservar contrato, limitar impacto e exigir a prova certa",
+          "layer": 4,
+          "need": "maintenance",
+          "result": "c2e918a4c8ae110c3b06eb7cfb1760cc83786d98ec16969f79048f4025e1fb11",
+          "navigation": [
+            "s1.l3.session-provider-flow",
+            "s1.subslice02.ownership.l4",
+            "s1.subslice04.maintenance",
+            "s1.subslice05.ownership.l4",
+            "s1.subslice03.automation-maintenance",
+            "s1.subslice03.research-maintenance"
+          ]
+        },
+        "inputs": [
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/producers/upper/l3/body.md",
+            "version": "21f21d1b6e9f2c92b4f51ed5f040a54f8fdf868f84f9ec2d18be4aaccdc9d90a"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/revisions/b-l1-v3/bodies/codegen.md",
+            "version": "2891589c479009cf2f0d5fe780545813c80626f44ef54cc912ff54e2246fb158"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/01-sessions/bodies/persistence.md",
+            "version": "f28438a6290f24584e024bde23f170bdb618f30bbb5d7d4c36cc48302e817459"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/05-libraries/producers/l2-resume/bodies/storage-evidence.md",
+            "version": "1e7837c9b5ebc4ff1b53cd36e461ad6005e4a69a5130317ba949e1d0a35b5a73"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/recipes/s1.l4.safe-change.json",
+            "version": "0bf7df1ebe64b06843e7f7e728cc5a14511a05b415fa61da553c2e710fadd486"
+          },
+          {
+            "key": "file:.orchestra/skills/execute-genesis/references/transport.md",
+            "version": "92abbdae0d28c3b36afa049006e959a23347687de3f94c08896d74ea9af376f0"
+          }
+        ],
+        "dependencies": [
+          {
+            "key": "s1.l3.session-provider-flow",
+            "result": "284c73989be7467c2edd7e63c65e280691bc267aa548fd91bcb4a8323d3249de"
+          },
+          {
+            "key": "s1.subslice04.integrated-impact",
+            "result": "44758c0fc10f51035548f78c5ef220b7b72dd5920d137b0df9da65092d6ee720"
+          },
+          {
+            "key": "s1.subslice01.session-lifecycle.l2",
+            "result": "9a02fcd1ae01ad91b728531309ea7cd39e5912966f06b053c8a174d08bce4c16"
+          },
+          {
+            "key": "s1.subslice05.integration.l3",
+            "result": "f53e1b44560ca7f33cd01a34b426db873cc5e038f72b21510e4164b1a879efa7"
+          },
+          {
+            "key": "s1.l3.ownership-impact-map",
+            "result": "d09ad4f1b695631bf947ec2d4d854110a352db14ca9c723e8beed9890a4ed42a"
+          },
+          {
+            "key": "s1.l2.runtime-ownership",
+            "result": "ef48caeff29140c1c15b10b513a018d6ee5e774e99d469879f758a509b3bd915"
+          },
+          {
+            "key": "s1.api.codegen",
+            "result": "d76956597aad3fa51dfa9ae173802ddd0fb45267bf258037a27f374b6abbf40e"
+          },
+          {
+            "key": "s1.core.persistence",
+            "result": "8d0515027413ab84dcf2584c9dadbfab9160071c7972800a77eda4e0b87a8a24"
+          },
+          {
+            "key": "s1.subslice01.session-state-completion",
+            "result": "288296819f93c2f07c04cf80bed1d03d77aba9ccb33df4f3e88596ada22f6af7"
+          },
+          {
+            "key": "s1.subslice05.storage-evidence.l2",
+            "result": "94f5dcee4da522490a62885098f7c9a648842ed49dff36df36617fc702d346d4"
+          }
+        ],
+        "inputs_id": "597b641a3264dc3bf1d953ff01e655e59abd0e84c2737c114b1a14e469aa8507"
+      }
+    },
+    {
+      "key": "s1.l4.ownership-entry",
+      "old": {
+        "key": "s1.l4.ownership-entry",
+        "artifact": {
+          "kind": "ownership-artifact",
+          "version": 1,
+          "key": "s1.l4.ownership-entry",
+          "scope": "orchestra.s1",
+          "title": "Entrada de ownership S1: localizar o dono e a próxima evidência antes de agir",
+          "layer": 4,
+          "need": "entry",
+          "result": "cb2f0f0b85563f96a7457ada9769bdb036e02b914df2bc36e8ad2ea23bcaf8b6",
+          "navigation": [
+            "s1.subslice01.session-lifecycle.l2",
+            "s1.subslice02.authority.l2",
+            "s1.subslice03.entry",
+            "s1.subslice04.integrated-impact",
+            "s1.subslice05.integration.l3",
+            "s1.l2.runtime-ownership",
+            "s1.l4.safe-change",
+            "s1.subslice02.ownership.l4",
+            "s1.subslice05.ownership.l4",
+            "s1.l3.ownership-impact-map",
+            "s1.api.codegen",
+            "s1.runtime.codemode.l1",
+            "s1.runtime.effect_sqlite.l1",
+            "s1.core.security",
+            "s1.core.session-admission",
+            "s1.core.session-execution",
+            "s1.api.session-contract",
+            "s1.api.boundaries",
+            "s1.api.server-edge",
+            "s1.subslice05.extension-contracts.l2",
+            "s1.subslice05.storage-evidence.l2",
+            "s1.core.tools"
+          ]
+        },
+        "inputs": [
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/producers/upper/l3/body.md",
+            "version": "21f21d1b6e9f2c92b4f51ed5f040a54f8fdf868f84f9ec2d18be4aaccdc9d90a"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/03-automation/producers/derived-research-flow/body.md",
+            "version": "bdaf8887cdf162e308381413708cc0c1cba557105a456fb509aa2121629313e8"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/03-automation/producers/derived-automation-flow/body.md",
+            "version": "24e42e5910398d9d68a0c1b478e9ef8d62fe0f57379abfc08a286266c763a8ae"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/recipes/s1.l4.ownership-entry.json",
+            "version": "cc086f1e152fad1607ec2a08623156d997f57d9dd4370dac68e885567c2a4b2e"
+          },
+          {
+            "key": "file:.orchestra/skills/execute-genesis/references/transport.md",
+            "version": "92abbdae0d28c3b36afa049006e959a23347687de3f94c08896d74ea9af376f0"
+          }
+        ],
+        "dependencies": [
+          {
+            "key": "s1.l3.session-provider-flow",
+            "result": "284c73989be7467c2edd7e63c65e280691bc267aa548fd91bcb4a8323d3249de"
+          },
+          {
+            "key": "s1.subslice04.integrated-impact",
+            "result": "44758c0fc10f51035548f78c5ef220b7b72dd5920d137b0df9da65092d6ee720"
+          },
+          {
+            "key": "s1.subslice01.session-lifecycle.l2",
+            "result": "9a02fcd1ae01ad91b728531309ea7cd39e5912966f06b053c8a174d08bce4c16"
+          },
+          {
+            "key": "s1.subslice05.integration.l3",
+            "result": "f58f98be469ca06577d744b0f09b9aa10c1d03e0c26926781d0c1834da013808"
+          },
+          {
+            "key": "s1.l3.ownership-impact-map",
+            "result": "d09ad4f1b695631bf947ec2d4d854110a352db14ca9c723e8beed9890a4ed42a"
+          },
+          {
+            "key": "s1.l2.runtime-ownership",
+            "result": "ef48caeff29140c1c15b10b513a018d6ee5e774e99d469879f758a509b3bd915"
+          },
+          {
+            "key": "s1.subslice03.research-flow",
+            "result": "1848dfb18d7872b7a9b76775f2fd2027a28b39c36e8286d29740b4689758843a"
+          },
+          {
+            "key": "s1.subslice03.automation-flow",
+            "result": "6a18d19d775fb2b09ff29ed57091cfd1e8d807579a46ac13be1bae09b6a84b12"
+          }
+        ],
+        "inputs_id": "f41603db7ce7e409dae42707835c10e8abc034f6941288189ea10f4c975dbaf7"
+      },
+      "new": {
+        "key": "s1.l4.ownership-entry",
+        "artifact": {
+          "kind": "ownership-artifact",
+          "version": 1,
+          "key": "s1.l4.ownership-entry",
+          "scope": "orchestra.s1",
+          "title": "Entrada de ownership S1: localizar o dono e a próxima evidência antes de agir",
+          "layer": 4,
+          "need": "entry",
+          "result": "cb2f0f0b85563f96a7457ada9769bdb036e02b914df2bc36e8ad2ea23bcaf8b6",
+          "navigation": [
+            "s1.subslice01.session-lifecycle.l2",
+            "s1.subslice02.authority.l2",
+            "s1.subslice03.entry",
+            "s1.subslice04.integrated-impact",
+            "s1.subslice05.integration.l3",
+            "s1.l2.runtime-ownership",
+            "s1.l4.safe-change",
+            "s1.subslice02.ownership.l4",
+            "s1.subslice05.ownership.l4",
+            "s1.l3.ownership-impact-map",
+            "s1.api.codegen",
+            "s1.runtime.codemode.l1",
+            "s1.runtime.effect_sqlite.l1",
+            "s1.core.security",
+            "s1.core.session-admission",
+            "s1.core.session-execution",
+            "s1.api.session-contract",
+            "s1.api.boundaries",
+            "s1.api.server-edge",
+            "s1.subslice05.extension-contracts.l2",
+            "s1.subslice05.storage-evidence.l2",
+            "s1.core.tools"
+          ]
+        },
+        "inputs": [
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/producers/upper/l3/body.md",
+            "version": "21f21d1b6e9f2c92b4f51ed5f040a54f8fdf868f84f9ec2d18be4aaccdc9d90a"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/03-automation/producers/derived-research-flow/body.md",
+            "version": "bdaf8887cdf162e308381413708cc0c1cba557105a456fb509aa2121629313e8"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/03-automation/producers/derived-automation-flow/body.md",
+            "version": "24e42e5910398d9d68a0c1b478e9ef8d62fe0f57379abfc08a286266c763a8ae"
+          },
+          {
+            "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/recipes/s1.l4.ownership-entry.json",
+            "version": "cc086f1e152fad1607ec2a08623156d997f57d9dd4370dac68e885567c2a4b2e"
+          },
+          {
+            "key": "file:.orchestra/skills/execute-genesis/references/transport.md",
+            "version": "92abbdae0d28c3b36afa049006e959a23347687de3f94c08896d74ea9af376f0"
+          }
+        ],
+        "dependencies": [
+          {
+            "key": "s1.l3.session-provider-flow",
+            "result": "284c73989be7467c2edd7e63c65e280691bc267aa548fd91bcb4a8323d3249de"
+          },
+          {
+            "key": "s1.subslice04.integrated-impact",
+            "result": "44758c0fc10f51035548f78c5ef220b7b72dd5920d137b0df9da65092d6ee720"
+          },
+          {
+            "key": "s1.subslice01.session-lifecycle.l2",
+            "result": "9a02fcd1ae01ad91b728531309ea7cd39e5912966f06b053c8a174d08bce4c16"
+          },
+          {
+            "key": "s1.subslice05.integration.l3",
+            "result": "f53e1b44560ca7f33cd01a34b426db873cc5e038f72b21510e4164b1a879efa7"
+          },
+          {
+            "key": "s1.l3.ownership-impact-map",
+            "result": "d09ad4f1b695631bf947ec2d4d854110a352db14ca9c723e8beed9890a4ed42a"
+          },
+          {
+            "key": "s1.l2.runtime-ownership",
+            "result": "ef48caeff29140c1c15b10b513a018d6ee5e774e99d469879f758a509b3bd915"
+          },
+          {
+            "key": "s1.subslice03.research-flow",
+            "result": "1848dfb18d7872b7a9b76775f2fd2027a28b39c36e8286d29740b4689758843a"
+          },
+          {
+            "key": "s1.subslice03.automation-flow",
+            "result": "6a18d19d775fb2b09ff29ed57091cfd1e8d807579a46ac13be1bae09b6a84b12"
+          }
+        ],
+        "inputs_id": "766d5e6a2162180dd18cf4ae1c62b4b77570f76de84a04e0707a2f8517387036"
+      }
+    }
+  ],
+  "changed_body_count": 1,
+  "local_runtime_pin": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "previous_observations_exactly_same": 2000,
+  "new_input_keys": [
+    "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/codemode-o7/recipe.json"
+  ],
+  "previous_source_acceptance_retained": 68
+}

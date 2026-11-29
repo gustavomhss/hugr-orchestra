@@ -1,0 +1,38 @@
+{
+  "state": "PASS",
+  "manifest": "e4f81ef014cf23ebe39d1d8d758b926d83f26c50ddf2c747252df05e68f07b87",
+  "previous_manifest": "69e6b9d27a99aab83f1662c3874f9d9c44b075310a1f3da158025fb095eb163f",
+  "scope": "orchestra.s1",
+  "readbacks": [
+    {
+      "key": "s1.subslice05.integration.l3",
+      "result": "f53e1b44560ca7f33cd01a34b426db873cc5e038f72b21510e4164b1a879efa7",
+      "body_sha256": "f7c8cf2d976dad06e4d274d5beb16219672c05441ea82f48ed59e46ea3f2234f",
+      "receipt": "0a4adfd8c1cca0a139048645e49f29d566c5f693fd9cf68e22a249d49d55624c",
+      "body_bytes": 3944
+    },
+    {
+      "key": "s1.runtime.codemode.l1",
+      "result": "74c09a4af409454db41f24e414de0f07f639334a920e0ba689fea66614d800d6",
+      "body_sha256": "be8899d897dec584e7e74c597483dff9417dd1511e00e757e86a05378248487f",
+      "receipt": "1df6ab9c76c1b62a55e4671a77955332aac1c83a22f835ed8885e3ee86e69370",
+      "body_bytes": 3480
+    },
+    {
+      "key": "s1.subslice05.extension-contracts.l2",
+      "result": "ad724a95f1d090f3a3348739a9765984fd0ba208a58ddd0af1d36af1faee0a1f",
+      "body_sha256": "59a9f41829855df521efcaf45ff42026f4bf0ff5c227a99a42624808e399d00e",
+      "receipt": "751a6d62c4f1471e84b524fa71ddfe633c50745252684d92789f4994e9a57c5a",
+      "body_bytes": 9532
+    }
+  ],
+  "affected_targets": [
+    "s1.l3.ownership-impact-map",
+    "s1.l4.ownership-entry",
+    "s1.l4.safe-change",
+    "s1.subslice05.integration.l3",
+    "s1.subslice05.ownership.l4"
+  ],
+  "published_package_69_full_runtime_admission": true,
+  "original_full_native_manifest_readbacks_preserved": 69
+}

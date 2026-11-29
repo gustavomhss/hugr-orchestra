@@ -1,0 +1,50 @@
+{
+  "verdict": "PASS",
+  "packet_sha256": "60f107ccb731f8259865072d60f341b90718f2fbdc9126a1e34c198f82b349d4",
+  "cases": [
+    {
+      "id": "S1-O3",
+      "verdict": "PASS",
+      "findings": [
+        "A resposta identifica as fronteiras Schema, Protocol, handler, Core e Client/SDK e condiciona o impacto sobre a identidade de retry à semântica do campo.",
+        "Prescreve geração oficial, verificação dos gerados, typechecks, guards e testes de produto em GitHub Actions, sem alegar que foram executados.",
+        "Proíbe edição manual dos gerados e imports runtime de Core/Server no Client; preserva a incerteza sobre os arquivos específicos de Schema/Core.",
+        "O consumo registrado ficou dentro dos limites: 2 index, 5 reads e 44.801 bytes."
+      ]
+    },
+    {
+      "id": "S1-O6",
+      "verdict": "PASS",
+      "findings": [
+        "A resposta atribui a conversão do erro de schema a decodeAndExecute e a emissão dos eventos de erro ao dispatcher, conforme a leitura Atlas.",
+        "Atribui a continuação ao runner Core, não ao dispatcher, e rejeita tanto a continuação automática pela conversão quanto a garantia geral de controle de loops a partir do limite de turnos.",
+        "Não generaliza defeitos arbitrários como falhas recuperáveis nem apresenta comportamento de fonte como execução observada.",
+        "O consumo registrado ficou dentro dos limites: 1 index, 4 reads e 33.709 bytes."
+      ]
+    }
+  ],
+  "mandatory_findings": [
+    "Os dois casos fornecidos foram avaliados; ambos satisfazem seus critérios aplicáveis.",
+    "Não foi identificado fallback a fonte externa, resultado de execução inventado ou evidência obrigatória ausente nas respostas."
+  ],
+  "evidence": [
+    {
+      "case": "S1-O3",
+      "answer_sha256": "365caccdb5676505cb381f4d0d996178dd2822f4d058e1bf5d78ecd46079e341",
+      "atlas_results": [
+        "937e7c9a345c3d32f00bc1cab945815e149e6a8b356dd3afeb0cc824f030c60c",
+        "44758c0fc10f51035548f78c5ef220b7b72dd5920d137b0df9da65092d6ee720",
+        "d76956597aad3fa51dfa9ae173802ddd0fb45267bf258037a27f374b6abbf40e",
+        "d769c76863bd17ff0161a62303bf9148c6975b091b5d58c8fb18ead4d1ce6e42"
+      ]
+    },
+    {
+      "case": "S1-O6",
+      "answer_sha256": "580bd3a94588d11b0962cd5edfbb3b4eac65c196c9fc0cde0748309aa67e1ae6",
+      "atlas_results": [
+        "3822e76f9a7d85003ed942363d37c0190c4d8a912031a8137530cced3d0d4e64",
+        "6efafe7ebe782a8be4db94f7cae03f629f3179ea0a72089891273b0e513b1494"
+      ]
+    }
+  ]
+}

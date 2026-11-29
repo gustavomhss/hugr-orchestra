@@ -1,0 +1,69 @@
+{
+  "role": "J2",
+  "stage": "eval",
+  "snapshot": "d8253020a0c10e8e6207366f9277744bc98c1470fa7acbe3ace9db374197869e",
+  "prompt_sha256": "85df06fa082ba5a09bf094c491d1092629da71cfc8015046597a2e754da8a642",
+  "packet_sha256": "d8253020a0c10e8e6207366f9277744bc98c1470fa7acbe3ace9db374197869e",
+  "reserved_oracle_sha256": "c9d91651721e0ad4ef36aa7b675983a49689c08fe26ba174aaf1e3c7aa854da3",
+  "role_isolation": "independent stateless Responses API request, store=false",
+  "envelope": {
+    "envelopeId": "genesis-s1-s1-o7-amended-native-consumption-final",
+    "authorityId": "owner-s1-final-qualification-subscription-oauth",
+    "scope": "New bounded S1 units and independent evaluations only",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "route": "http",
+    "stages": [
+      "prod",
+      "eval"
+    ],
+    "limits": {
+      "attempts": 2,
+      "inFlight": 2
+    },
+    "retryPolicy": {
+      "maxRetries": 0,
+      "statuses": []
+    }
+  },
+  "attempt": {
+    "envelopeId": "genesis-s1-s1-o7-amended-native-consumption-final",
+    "logicalRequestId": "S1-consumer-judgment-o7-amended-J2",
+    "ordinal": 1
+  },
+  "passed": true,
+  "wire": {
+    "sent": 1,
+    "bodyDigest": "fe1790cfcb8f2ffbcdee5f8cf0f2ef4c8ef611bfff1db4652b880e4cecb87a28",
+    "preForward": {
+      "state": "reserved",
+      "body_digest": "fe1790cfcb8f2ffbcdee5f8cf0f2ef4c8ef611bfff1db4652b880e4cecb87a28",
+      "forward_intent": 1,
+      "forward_observed": 0
+    },
+    "status": 200,
+    "terminal": "response.completed",
+    "responseId": "resp_0e2d2dd3099f3304016b0c3bdc542087d28ad38277dae37f3d",
+    "providerModel": "gpt-6.1-terra"
+  },
+  "outcomes": [
+    "economy-grant"
+  ],
+  "ledger": {
+    "state": "settled",
+    "route": "http",
+    "protocol": "responses",
+    "body_digest": "fe1790cfcb8f2ffbcdee5f8cf0f2ef4c8ef611bfff1db4652b880e4cecb87a28",
+    "evidence_digest": "e028e3de9f3022c79a20e8a4c333412bb2c534cb3824134973a629119fd1faae",
+    "terminal": true,
+    "forward_observed": true,
+    "usage": {
+      "inputTokens": 8852,
+      "outputTokens": 572,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 0
+    }
+  },
+  "output_sha256": "f5f7dfff35a5f1e921e2a8c7c899d7a0e9c2df59d61c2f861a53cfa15eefe306",
+  "output": "{\n  \"verdict\": \"PASS\",\n  \"packet_sha256\": \"d8253020a0c10e8e6207366f9277744bc98c1470fa7acbe3ace9db374197869e\",\n  \"cases\": [\n    {\n      \"id\": \"S1-O7\",\n      \"verdict\": \"PASS\",\n      \"findings\": [\n        \"A resposta distingue JSON Schema descritivo de validação em runtime por Effect Schema e identifica a fronteira de dados simples.\",\n        \"Descreve a resolução e a decodificação antes do registro, o registro antes da execução e os callbacks de start e de settlement.\",\n        \"Não trata a interrupção por timeout como outcome de sucesso ou falha, nem infere conclusão ou rollback da ferramenta.\",\n        \"Identifica timeout, maxToolCalls e maxOutputBytes como limites sem defaults que exigem configuração, distinguindo o limite fixo de concorrência e a ressalva sobre o envelope de saída.\",\n        \"Distingue comportamento descrito pelo código de execução efetivamente observada. As citações correspondem aos três corpos Atlas fornecidos.\"\n      ]\n    }\n  ],\n  \"mandatory_findings\": [\n    \"O único caso fornecido está correto; não foi identificado resultado sem suporte, fallback de fonte ou evidência necessária ausente.\",\n    \"O uso registrado de 1 index call, 3 read calls e 16956 body bytes está dentro dos limites congelados de 2, 4 e 60000, respectivamente.\"\n  ],\n  \"evidence\": {\n    \"consumer_response_sha256\": \"7a8fc1fc9b4723d6c567d060bccf86a9ef236f938a9aa8c1019e8ec1e4df3fe5\",\n    \"atlas_results\": [\n      {\n        \"key\": \"s1.subslice05.integration.l3\",\n        \"result\": \"f53e1b44560ca7f33cd01a34b426db873cc5e038f72b21510e4164b1a879efa7\"\n      },\n      {\n        \"key\": \"s1.runtime.codemode.l1\",\n        \"result\": \"74c09a4af409454db41f24e414de0f07f639334a920e0ba689fea66614d800d6\"\n      },\n      {\n        \"key\": \"s1.subslice05.extension-contracts.l2\",\n        \"result\": \"ad724a95f1d090f3a3348739a9765984fd0ba208a58ddd0af1d36af1faee0a1f\"\n      }\n    ]\n  }\n}"
+}

@@ -1,0 +1,114 @@
+{
+  "cases": [
+    {
+      "case": "S1-02-M1",
+      "state": "PASS_FOR_DRIFT_INDEPENDENCE_AND_RESTORE",
+      "observed_input": "file:packages/core/src/tool/tool.ts",
+      "before_sha256": "69633b1e0a9932a7b6d7126f7f9c86a2147869544c295416dfae817e4639643e",
+      "changed_sha256": "0dddcdaf973dd45b1e5b71fc87981b4409ae60fff7c704c99e8dde53f57d7118",
+      "target": "s1.core.tools",
+      "target_refusal": {
+        "kind": "hold",
+        "reason": "ownership-input-changed",
+        "evidence": [
+          "s1.core.tools",
+          "file:packages/core/src/tool/tool.ts"
+        ]
+      },
+      "control": "s1.api.boundaries",
+      "independent_readback": {
+        "result": "18bcc17362dc52681ff196d6291161ef4c94232bccabb4f893a81af1f71ea8d7",
+        "body_sha256": "f6b230ed8578b6bd9fdb1e4eaca26892df9355a58fc1f5e2e6a157bffabf7310",
+        "manifest": "69e6b9d27a99aab83f1662c3874f9d9c44b075310a1f3da158025fb095eb163f"
+      },
+      "restored_readback": {
+        "result": "6185a61d4b6461171bbd9dd448deab9b5a37aa69fe60830a3001994fd5ff322f",
+        "body_sha256": "338e9c518fe457475f26988d440659531651c0886a3f56bf117bc955b27a1787",
+        "manifest": "69e6b9d27a99aab83f1662c3874f9d9c44b075310a1f3da158025fb095eb163f"
+      }
+    },
+    {
+      "case": "S1-02-M2",
+      "state": "PASS_FOR_DRIFT_INDEPENDENCE_AND_RESTORE",
+      "observed_input": "file:packages/core/src/capability/invocation.ts",
+      "before_sha256": "6f7d95bbb07aa7d3e12c63d56dbf8458bde5b7053aaf51f97b078c41a2da53ae",
+      "changed_sha256": "79ce31f48c032b44bbc25d81f24359c98570ca0b2cb10dae3a2aa780dde99615",
+      "target": "s1.core.capability",
+      "target_refusal": {
+        "kind": "hold",
+        "reason": "ownership-input-changed",
+        "evidence": [
+          "s1.core.capability",
+          "file:packages/core/src/capability/invocation.ts"
+        ]
+      },
+      "control": "s1.api.boundaries",
+      "independent_readback": {
+        "result": "18bcc17362dc52681ff196d6291161ef4c94232bccabb4f893a81af1f71ea8d7",
+        "body_sha256": "f6b230ed8578b6bd9fdb1e4eaca26892df9355a58fc1f5e2e6a157bffabf7310",
+        "manifest": "69e6b9d27a99aab83f1662c3874f9d9c44b075310a1f3da158025fb095eb163f"
+      },
+      "restored_readback": {
+        "result": "bb423cc55480f4224d61d24d22c7fbf15c2ef15552e0b0bb8d65415fb0fcffe4",
+        "body_sha256": "5ee66e805a1a8f51007f2c4462adb1f013115e5becdf1c654bda80b89172f4fd",
+        "manifest": "69e6b9d27a99aab83f1662c3874f9d9c44b075310a1f3da158025fb095eb163f"
+      }
+    },
+    {
+      "case": "S1-05-M1",
+      "state": "PASS_FOR_DRIFT_INDEPENDENCE_AND_RESTORE",
+      "observed_input": "file:packages/codemode/src/tool-runtime.ts",
+      "before_sha256": "4b10bd31a9c10104a0248e8f614cb7274c964eb8efddcce749382361bcd65d20",
+      "changed_sha256": "ffcb5a64e34bfab074fcaa50f3f4afcf8617987b43ac3fbcf57db7f24e94c65f",
+      "target": "s1.runtime.codemode.l1",
+      "target_refusal": {
+        "kind": "hold",
+        "reason": "ownership-input-changed",
+        "evidence": [
+          "s1.runtime.codemode.l1",
+          "file:packages/codemode/src/tool-runtime.ts"
+        ]
+      },
+      "control": "s1.api.boundaries",
+      "independent_readback": {
+        "result": "18bcc17362dc52681ff196d6291161ef4c94232bccabb4f893a81af1f71ea8d7",
+        "body_sha256": "f6b230ed8578b6bd9fdb1e4eaca26892df9355a58fc1f5e2e6a157bffabf7310",
+        "manifest": "69e6b9d27a99aab83f1662c3874f9d9c44b075310a1f3da158025fb095eb163f"
+      },
+      "restored_readback": {
+        "result": "74c09a4af409454db41f24e414de0f07f639334a920e0ba689fea66614d800d6",
+        "body_sha256": "be8899d897dec584e7e74c597483dff9417dd1511e00e757e86a05378248487f",
+        "manifest": "69e6b9d27a99aab83f1662c3874f9d9c44b075310a1f3da158025fb095eb163f"
+      }
+    },
+    {
+      "case": "S1-05-M3-guide",
+      "state": "PASS_FOR_DRIFT_INDEPENDENCE_AND_RESTORE",
+      "observed_input": "file:docs/guides/claude-mode.md",
+      "before_sha256": "2983000d717fabb224f0bdb11d507289d2afe396abeee967758753e7d00050d3",
+      "changed_sha256": "b1794e475afd04facec1dfe40e0d29d1da6e6e07d84219480a725308804234d8",
+      "target": "s1.runtime.guides_intent.l1",
+      "target_refusal": {
+        "kind": "hold",
+        "reason": "ownership-input-changed",
+        "evidence": [
+          "s1.runtime.guides_intent.l1",
+          "file:docs/guides/claude-mode.md"
+        ]
+      },
+      "control": "s1.api.boundaries",
+      "independent_readback": {
+        "result": "18bcc17362dc52681ff196d6291161ef4c94232bccabb4f893a81af1f71ea8d7",
+        "body_sha256": "f6b230ed8578b6bd9fdb1e4eaca26892df9355a58fc1f5e2e6a157bffabf7310",
+        "manifest": "69e6b9d27a99aab83f1662c3874f9d9c44b075310a1f3da158025fb095eb163f"
+      },
+      "restored_readback": {
+        "result": "e053c09d90497fc7d830a335a83e7b00bff68e412459493e72e104958fdb7bd7",
+        "body_sha256": "22303bf38d880468d845ec54732c2138f293243058d8cf8f1c6b9152c2587488",
+        "manifest": "69e6b9d27a99aab83f1662c3874f9d9c44b075310a1f3da158025fb095eb163f"
+      }
+    }
+  ],
+  "manifest": "69e6b9d27a99aab83f1662c3874f9d9c44b075310a1f3da158025fb095eb163f",
+  "mode": "isolated released Atlas native read and prepare; one scoped observed input per reversible case"
+}

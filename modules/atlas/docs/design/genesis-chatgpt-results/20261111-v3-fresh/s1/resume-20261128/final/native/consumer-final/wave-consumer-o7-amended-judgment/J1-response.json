@@ -1,0 +1,39 @@
+{
+  "verdict": "PASS",
+  "packet_sha256": "d8253020a0c10e8e6207366f9277744bc98c1470fa7acbe3ace9db374197869e",
+  "cases": [
+    {
+      "id": "S1-O7",
+      "verdict": "PASS",
+      "findings": [
+        "A resposta distingue o JSON Schema descritivo, que não fornece validação genérica em runtime, do Effect Schema, que valida e transforma nos limites declarados.",
+        "Descreve a resolução e a decodificação antes do registro, o registro antes da execução e os callbacks de início e de settlement.",
+        "Não trata a interrupção por timeout como success ou failure no onToolCallEnd, nem infere conclusão da ferramenta, rollback ou exactly-once.",
+        "Identifica timeout, maxToolCalls e maxOutputBytes como limites sem defaults e preserva a ressalva sobre o envelope de saída.",
+        "Distingue a fronteira de dados simples e os comportamentos descritos pelo código de uma execução efetivamente observada."
+      ]
+    }
+  ],
+  "mandatory_findings": [
+    "O único caso fornecido está correto segundo o oracle e os corpos Atlas disponíveis; não há resultado não sustentado, fallback de fonte ou evidência obrigatória ausente.",
+    "O uso informado de Atlas foi de 1 index, 3 reads e 16956 bytes, dentro dos limites congelados de 2, 4 e 60000, respectivamente.",
+    "As três citações do consumidor correspondem aos resultados dos reads exatos fornecidos. O index não retornou corpo e não foi tratado como evidência de conteúdo."
+  ],
+  "evidence": [
+    {
+      "key": "s1.subslice05.integration.l3",
+      "result": "f53e1b44560ca7f33cd01a34b426db873cc5e038f72b21510e4164b1a879efa7",
+      "supports": "Ordem de resolução, decodificação, registro, execução e callbacks; interrupção e limites configuráveis."
+    },
+    {
+      "key": "s1.runtime.codemode.l1",
+      "result": "74c09a4af409454db41f24e414de0f07f639334a920e0ba689fea66614d800d6",
+      "supports": "Distinção entre schemas, fronteira de dados simples, concorrência fixa e ausência de budgets padrão."
+    },
+    {
+      "key": "s1.subslice05.extension-contracts.l2",
+      "result": "ad724a95f1d090f3a3348739a9765984fd0ba208a58ddd0af1d36af1faee0a1f",
+      "supports": "Necessidade de observar validação no handler ou adaptador, limites de timeout e ressalva sobre maxOutputBytes."
+    }
+  ]
+}

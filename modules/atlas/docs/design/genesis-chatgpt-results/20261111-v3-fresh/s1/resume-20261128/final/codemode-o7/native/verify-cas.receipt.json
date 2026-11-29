@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "/private/tmp/orchestra-genesis-close-gmJ7bX/evidence/s1-final-oauth/verify-runtime-binding.mjs",
+    "/private/tmp/orchestra-genesis-close-gmJ7bX/evidence/s1-final-oauth/native-o7/prepared.json"
+  ],
+  "exit": 0,
+  "stdout_sha256": "e94d9ab7304a835a2b45aff63fd0d68a8370b44d5d79c93d3d1bc2aee77fc55e",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

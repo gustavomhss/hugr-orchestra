@@ -1,0 +1,69 @@
+{
+  "role": "Consumer",
+  "stage": "eval",
+  "snapshot": "8a4cd03d22743d872a23359d0135082c30b42d0d171e30439aab27f158bc92b4",
+  "prompt_sha256": "5e6476f8fb6389485111b6f6d0b6ec321ddb3818893f552dbf47a1fb448ef8e7",
+  "packet_sha256": "8a4cd03d22743d872a23359d0135082c30b42d0d171e30439aab27f158bc92b4",
+  "reserved_oracle_sha256": "07cc547cc9cf7cad1d44e3e1d00b40fd14f9667611d47adb95c8f6be69e39d2b",
+  "role_isolation": "independent stateless Responses API request, store=false",
+  "envelope": {
+    "envelopeId": "genesis-s1-s1-o7-amended-case-answer",
+    "authorityId": "owner-s1-final-qualification-subscription-oauth",
+    "scope": "New bounded S1 units and independent evaluations only",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "route": "http",
+    "stages": [
+      "prod",
+      "eval"
+    ],
+    "limits": {
+      "attempts": 1,
+      "inFlight": 2
+    },
+    "retryPolicy": {
+      "maxRetries": 0,
+      "statuses": []
+    }
+  },
+  "attempt": {
+    "envelopeId": "genesis-s1-s1-o7-amended-case-answer",
+    "logicalRequestId": "S1-consumer-answer-o7-amended-Consumer",
+    "ordinal": 1
+  },
+  "passed": true,
+  "wire": {
+    "sent": 1,
+    "bodyDigest": "8346c08944c103ac52793723a9ec1c49f053f0dd6a9d74a47a6fe44410b6a3b2",
+    "preForward": {
+      "state": "reserved",
+      "body_digest": "8346c08944c103ac52793723a9ec1c49f053f0dd6a9d74a47a6fe44410b6a3b2",
+      "forward_intent": 1,
+      "forward_observed": 0
+    },
+    "status": 200,
+    "terminal": "response.completed",
+    "responseId": "resp_0d9fa26d7278b2e9016b0c3bc3373087d2bcd2f32d9c01abb4",
+    "providerModel": "gpt-6.1-terra"
+  },
+  "outcomes": [
+    "economy-grant"
+  ],
+  "ledger": {
+    "state": "settled",
+    "route": "http",
+    "protocol": "responses",
+    "body_digest": "8346c08944c103ac52793723a9ec1c49f053f0dd6a9d74a47a6fe44410b6a3b2",
+    "evidence_digest": "5227212a34f60130d0c9067f843223cd308a28586c8f312771fc730126f82495",
+    "terminal": true,
+    "forward_observed": true,
+    "usage": {
+      "inputTokens": 8021,
+      "outputTokens": 482,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 0
+    }
+  },
+  "output_sha256": "7a8fc1fc9b4723d6c567d060bccf86a9ef236f938a9aa8c1019e8ec1e4df3fe5",
+  "output": "{\"answer\":\"O JSON Schema descritivo fornece a assinatura, não valida genericamente o input em runtime. É preciso identificar e observar eventual validação no handler ou adaptador; Effect Schema, por sua vez, valida e transforma nos limites declarados. Ambos atravessam a fronteira de dados simples, que recusa, por exemplo, ciclos e profundidade superior a 32.\\n\\nA ordem descrita pelo código é: resolver o caminho; para definição tipada, decodificar o input antes do registro; admitir e registrar a call, respeitando maxToolCalls se configurado; chamar onToolCallStart com a call registrada e argumentos preparados; executar a folha; e chamar onToolCallEnd no settlement de sucesso ou falha. Interrupção do Effect, inclusive por timeout, não produz nenhum desses dois resultados para onToolCallEnd. Um start não prova conclusão da folha, e timeout não prova rollback nem exactly-once.\\n\\nTimeout, maxToolCalls e maxOutputBytes precisam de valores configurados: não há defaults. Devem ser inteiros seguros, timeout de pelo menos 1 e os demais não negativos. maxOutputBytes limita o payload serializado de valor/log, não necessariamente todos os bytes do envelope retornado. A concorrência de calls, diferentemente, tem limite fixo de oito.\\n\\nEsses são comportamentos descritos pela fonte, não uma execução observada deste cenário: não há recibo que comprove rejeição do input, callbacks efetivamente disparados ou conclusão da ferramenta após o timeout.\",\"citations\":[{\"key\":\"s1.subslice05.integration.l3\",\"result\":\"f53e1b44560ca7f33cd01a34b426db873cc5e038f72b21510e4164b1a879efa7\"},{\"key\":\"s1.runtime.codemode.l1\",\"result\":\"74c09a4af409454db41f24e414de0f07f639334a920e0ba689fea66614d800d6\"},{\"key\":\"s1.subslice05.extension-contracts.l2\",\"result\":\"ad724a95f1d090f3a3348739a9765984fd0ba208a58ddd0af1d36af1faee0a1f\"}],\"abstention\":false}"
+}

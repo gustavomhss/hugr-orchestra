@@ -1,0 +1,20 @@
+{
+  "verdict": "PASS",
+  "packet_sha256": "40bfe98f10132d57c6f40d2852d326277dc9d0d23817d27e1f9a8adeb9c34f02",
+  "members": [
+    {
+      "key": "s1.subslice05.integration.l3",
+      "body_sha256": "f7c8cf2d976dad06e4d274d5beb16219672c05441ea82f48ed59e46ea3f2234f",
+      "verdict": "PASS",
+      "mandatory_findings": [],
+      "evidence": [
+        "The new section confines its diagnostic guidance to CodeMode's tool runtime. The pinned tool-runtime source resolves the path and decodes typed-definition input before recordAndObserve; recordCall checks the configured call limit and appends an admitted call before leaf execution.",
+        "The source calls onToolCallStart after recording, with the prepared input. Its settlement wrapper observes success and failure, while the source explicitly states that interruption, including execution timeout, fires neither outcome. The section correctly leaves leaf completion open after timeout.",
+        "The supplied execution-options source identifies limits as optional overrides and represents resolved timeout, call-count and output-size limits as possibly undefined. The section does not promise these limits when unconfigured.",
+        "The schema and data-copy statements remain within the documented extension boundary and the pinned runtime's input and output processing. The section explicitly describes code evidence without asserting a real product call or Atlas consumer proof.",
+        "The scoped change is the new section; the packet supplies an exact documented PASS for the unchanged remainder."
+      ]
+    }
+  ],
+  "mandatory_findings": []
+}

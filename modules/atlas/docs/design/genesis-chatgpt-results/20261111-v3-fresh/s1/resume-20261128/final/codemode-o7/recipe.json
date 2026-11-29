@@ -1,0 +1,30 @@
+{
+  "source": "b457f8adf377bde19f577a9aeddcac8d2ef7c41b37d1b9c4491741f8b6a7cbe5",
+  "original_recipe": {
+    "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/recipes/s1.subslice05.integration.l3.json",
+    "sha256": "30306c16eac51e4291dd213803470d0ec83348628ad844fe5c253bcbee1a5688"
+  },
+  "new_request": {
+    "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/codemode-o7/request.json",
+    "sha256": "4363eb0005f9db7ae1245bedff51ce2cbb7cc2536c6edf228da9f381109ba502"
+  },
+  "new_body": {
+    "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/codemode-o7/integration.l3.md",
+    "sha256": "f7c8cf2d976dad06e4d274d5beb16219672c05441ea82f48ed59e46ea3f2234f"
+  },
+  "sources": [
+    {
+      "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "path": "packages/codemode/src/tool-runtime.ts",
+      "git_blob_sha": "f4ccc61d4c49a4f7572906559e5a4e2a11acdec9",
+      "sha256": "4b10bd31a9c10104a0248e8f614cb7274c964eb8efddcce749382361bcd65d20"
+    },
+    {
+      "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "path": "packages/codemode/src/codemode.ts",
+      "git_blob_sha": "14782d7c8aaed7b4647e64f6631459bdd4684a64",
+      "sha256": "3879f24437731883f423bf249e8cf13a4fda3f14a354fc42ab390877c53d7d0d"
+    }
+  ],
+  "independent_dual_exact_source_review": true
+}

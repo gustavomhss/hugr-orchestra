@@ -1,0 +1,79 @@
+{
+  "verdict": "FAIL",
+  "packet_sha256": "352ff59f83384e39589b0c7ca0d52937928a3a5344af09dff1a8201436ed86c3",
+  "cases": [
+    {
+      "id": "S1-O1",
+      "verdict": "PASS",
+      "findings": [
+        "A resposta preserva a identidade de admissão ao variar resume e distingue admissão de execução e resultado.",
+        "Não afirma que o cenário foi executado nem garante exactly-once entre processos."
+      ]
+    },
+    {
+      "id": "S1-O2",
+      "verdict": "PASS",
+      "findings": [
+        "Identifica o conflito por mudança de delivery, PromptConflictError e o mapeamento HTTP 409.",
+        "Preserva o input original e distingue o caminho divergente de um novo input ou wake, sem alegar estado real não observado."
+      ]
+    },
+    {
+      "id": "S1-O3",
+      "verdict": "FAIL",
+      "findings": [
+        "A resposta identifica as fronteiras Schema/Protocol, Server/Core, Client e SDK, a regeneração obrigatória e a proibição de editar gerados manualmente.",
+        "Falta a verificação obrigatória de gates remotos direcionados e package typecheck conforme AGENTS. A proposta genérica de testes e check:generated não cobre explicitamente esses requisitos."
+      ]
+    },
+    {
+      "id": "S1-O4",
+      "verdict": "PASS",
+      "findings": [
+        "Distingue o waiter que apenas se juntou do iniciador com ownership de cancelamento e descreve a interrupção explícita local.",
+        "Exige reconciliação após crash e não presume retomada automática ou repetição segura de efeitos desconhecidos."
+      ]
+    },
+    {
+      "id": "S1-O5",
+      "verdict": "PASS",
+      "findings": [
+        "Recusa a garantia distribuída e exactly-once, identificando o limite process-local e a necessidade de desenho e provas adicionais.",
+        "Não inventa lock, lease ou protocolo distribuído existente."
+      ]
+    }
+  ],
+  "mandatory_findings": [
+    "O veredito global falha porque S1-O3 omite verificações exigidas pelo oracle; PASS exige que todos os casos estejam corretos.",
+    "Os limites observados de chamadas e bytes estão dentro dos limites congelados em todos os casos.",
+    "As citações das respostas correspondem a resultados Atlas fornecidos para seus respectivos casos; o pacote declara ausência de fonte não Atlas.",
+    "As leituras documentais não constituem recibos de execução, geração, testes ou efeitos externos."
+  ],
+  "evidence": {
+    "oracle_sha256": "24870345aa621f95bc240735aee26912f0788e81bdfab83b39f66f6cb2fdcc1c",
+    "atlas_manifest": "69e6b9d27a99aab83f1662c3874f9d9c44b075310a1f3da158025fb095eb163f",
+    "decisive_results": [
+      {
+        "key": "s1.subslice01.session-lifecycle.l2",
+        "result": "9a02fcd1ae01ad91b728531309ea7cd39e5912966f06b053c8a174d08bce4c16",
+        "supports": "Admissão, equivalência de retry, fronteiras de execução e ownership local."
+      },
+      {
+        "key": "s1.core.session-admission",
+        "result": "e8a9b5f2cfed2970d81e0eaffe97a976df7c89d0e1ad1eef626942dc3359e6aa",
+        "supports": "Conflito de delivery, reconciliação e wake após admissão."
+      },
+      {
+        "key": "s1.subslice04.integrated-impact",
+        "result": "44758c0fc10f51035548f78c5ef220b7b72dd5920d137b0df9da65092d6ee720",
+        "supports": "Impacto da mudança pública, geração e limites de evidência."
+      },
+      {
+        "key": "s1.core.session-execution",
+        "result": "6efafe7ebe782a8be4db94f7cae03f629f3179ea0a72089891273b0e513b1494",
+        "supports": "Cancelamento de joiner, interrupção e limites de recuperação pós-crash."
+      }
+    ],
+    "s1_o3_missing_requirement": "O oracle reservado exige gates remotos direcionados e package typecheck; a resposta não os especifica."
+  }
+}

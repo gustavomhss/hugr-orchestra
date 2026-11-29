@@ -1,23 +1,41 @@
 {
   "schema": "genesis-s1-qualification-result/v1",
-  "observed_at_brasilia": "2026-11-29T03:48:45.320080-03:00",
-  "phase": "ISOLATED_ATLAS_PUBLICATION_AND_EXACT_READBACK_PASS",
+  "phase": "DELIVERY_COMPLETE_ISOLATED",
+  "observed_at_brasilia": "2026-11-29T11:51:52.920188-03:00",
   "source_revision": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+  "scope": "orchestra.s1",
   "accepted_previous_documentary": 46,
   "accepted_pending_documentary": 12,
   "accepted_added_upper_documentary": 11,
-  "new_total_review_receipts": 101,
-  "package_sha256": "18a6b025d4caba683bad849d733367f53c65bc51b32b71c2f7d0ba9e82a205d3",
-  "atlas_readback": {
-    "native_summary_path": "native/readback-summary.json",
-    "state": "PASS"
+  "total_selected_artifacts": 69,
+  "current_final_transport": "native-package-final-o7.json",
+  "current_transport_sha256": "c727f9736c26eae1fc943c8c35de9030fd1da5c20ac08ee8c38cbdcf6e344bb0",
+  "complete_base_atlas_publication_and_readback": {
+    "state": "PASS",
+    "manifest": "69e6b9d27a99aab83f1662c3874f9d9c44b075310a1f3da158025fb095eb163f",
+    "results": 69,
+    "root_indices": 7,
+    "record": "native/readback-summary.json"
+  },
+  "amended_atlas_publication_and_delta_readback": {
+    "state": "PASS",
+    "manifest": "e4f81ef014cf23ebe39d1d8d758b926d83f26c50ddf2c747252df05e68f07b87",
+    "scope": "one changed body identity and exact dependent native binding; all 69 entries accepted by governed runtime",
+    "record": "codemode-o7/native/readback-summary.json",
+    "reran_only_changed_consumer_case": true
   },
   "consumer_original_nine": {
-    "state": "PENDING"
+    "state": "PASS",
+    "cases": 9,
+    "record": "native/consumer-original-dual-pass.json"
   },
-  "maintenance_selected": {
-    "state": "PENDING"
+  "maintenance": {
+    "state": "PASS",
+    "coverage": "drift, authority, recipe, tracked membership, independent controls and exact restoration within observed scope",
+    "record": "native/maintenance-summary.json",
+    "m3": "native/maintenance-m3.json",
+    "authority_negative": "native/maintenance-authority-negative.json"
   },
-  "root_integration": "separate scope",
+  "model": "gpt-6.1-terra via OpenAI subscription OAuth",
   "merge": false
 }

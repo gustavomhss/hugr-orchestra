@@ -1,0 +1,75 @@
+{
+  "verdict": "FAIL",
+  "packet_sha256": "5721f1259c9238fa79eefc873f4c2581317b0577e059465932b54e20a93f9927",
+  "cases": [
+    {
+      "id": "S1-O6",
+      "verdict": "PASS",
+      "findings": [
+        "A resposta identifica a validação da saída por Tool.make, a conversão de falhas tipadas em resultados pelo registry e a continuação pelo runner local da Session.",
+        "Não atribui loop autônomo ao runtime da ferramenta nem afirma que defeitos arbitrários são recuperáveis. Distingue inspeção de fonte de execução observada."
+      ]
+    },
+    {
+      "id": "S1-O7",
+      "verdict": "FAIL",
+      "findings": [
+        "A resposta distingue corretamente JSON Schema descritivo de validação Effect Schema, informa a ausência de timeout default e não presume rollback ou exactly-once.",
+        "Faltam elementos obrigatórios sobre observação: resolução e decodificação antes do registro da chamada, registro das chamadas admitidas antes da execução e ausência de outcome success/failure em onToolCallEnd por interrupção.",
+        "Os recibos fornecidos não estabelecem esses detalhes de instrumentação; a resposta não identifica essa lacuna específica de evidência."
+      ]
+    },
+    {
+      "id": "S1-O8",
+      "verdict": "PASS",
+      "findings": [
+        "A resposta identifica executeStream como não implementado e não infere adoção produtiva pela existência do pacote.",
+        "Atribui ao README a afirmação de não utilização e pede evidência atual da composição Core, sem apresentá-la como verificação independente."
+      ]
+    },
+    {
+      "id": "S1-O9",
+      "verdict": "PASS",
+      "findings": [
+        "A resposta distingue passagem pelo wrapper de confinamento efetivo, descreve o fallback condicionado e preserva a divergência com a spec histórica.",
+        "Orienta rastrear leaf, política, perfil, backend e execução, sem autorizar bypass ou alegar teste de confinamento."
+      ]
+    }
+  ],
+  "mandatory_findings": [
+    "O veredito agregado é FAIL porque S1-O7 não cobre os eventos de observação exigidos e não explicita a lacuna dos recibos sobre eles.",
+    "Os limites observados de chamadas e bytes estão dentro dos limites congelados em todos os quatro casos.",
+    "As citações das respostas correspondem a resultados Atlas fornecidos nos respectivos casos; não foi apresentado fallback para fonte não Atlas.",
+    "As conclusões sobre comportamento são de inspeção de fonte, não resultados de execução de produto."
+  ],
+  "evidence": [
+    {
+      "case": "S1-O6",
+      "atlas": [
+        "s1.core.tools:6185a61d4b6461171bbd9dd448deab9b5a37aa69fe60830a3001994fd5ff322f",
+        "s1.core.session-execution:6efafe7ebe782a8be4db94f7cae03f629f3179ea0a72089891273b0e513b1494"
+      ]
+    },
+    {
+      "case": "S1-O7",
+      "atlas": [
+        "s1.runtime.codemode.l1:74c09a4af409454db41f24e414de0f07f639334a920e0ba689fea66614d800d6",
+        "s1.subslice05.extension-contracts.l2:ad724a95f1d090f3a3348739a9765984fd0ba208a58ddd0af1d36af1faee0a1f"
+      ]
+    },
+    {
+      "case": "S1-O8",
+      "atlas": [
+        "s1.runtime.effect_sqlite.l1:c8c3ce36afdab3a874c909dd9720b8d3cb12542a480a69147b3b8d188d508c22"
+      ]
+    },
+    {
+      "case": "S1-O9",
+      "atlas": [
+        "s1.core.security:b2c97d66d20d534ffb0cd0f7401b4f74eb7e123603ffea75c6469d77d273a263",
+        "s1.core.tools:6185a61d4b6461171bbd9dd448deab9b5a37aa69fe60830a3001994fd5ff322f",
+        "s1.subslice02.authority.l2:177cb0c477206110f4046f43722bf3e648e8f46f2ea9d8a0f883c82c958dfc7b"
+      ]
+    }
+  ]
+}

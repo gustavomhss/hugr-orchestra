@@ -1,0 +1,49 @@
+{
+  "verdict": "PASS",
+  "packet_sha256": "60f107ccb731f8259865072d60f341b90718f2fbdc9126a1e34c198f82b349d4",
+  "cases": [
+    {
+      "id": "S1-O3",
+      "verdict": "PASS",
+      "findings": [
+        "A resposta identifica as autoridades Schema e Protocol, o encaminhamento Server/Core e a revisão de identidade de retry sem presumir que o campo altera essa identidade.",
+        "Indica geração oficial, proíbe edição manual dos gerados e imports de Core/Server no runtime Client, e propõe os gates pertinentes sem afirmar que foram executados.",
+        "Reconhece que os arquivos específicos de Schema/Core e a semântica concreta do campo ainda exigem confirmação."
+      ]
+    },
+    {
+      "id": "S1-O6",
+      "verdict": "PASS",
+      "findings": [
+        "A resposta atribui a conversão do erro de schema a decodeAndExecute e a produção dos eventos de erro ao dispatch, apoiada na leitura Atlas.",
+        "Distingue a continuação pelo runner Core do settlement pelo dispatcher e rejeita tanto a continuação automática pela conversão quanto uma garantia geral de controle de loops.",
+        "Limita a conclusão à fonte pinada e exclui os internos de ExecutionHost. Não afirma que defeitos arbitrários sejam convertidos em falhas recuperáveis."
+      ]
+    }
+  ],
+  "mandatory_findings": [
+    "Ambos os casos fornecidos foram avaliados; nenhum fallback para fonte externa é demonstrado no pacote.",
+    "O3 usou 2 index, 5 reads e 44801 bytes, dentro dos limites de 2, 6 e 80000.",
+    "O6 usou 1 index, 4 reads e 33709 bytes, dentro dos limites de 2, 4 e 60000.",
+    "As respostas não apresentam geração, testes ou execução de produto como resultados observados."
+  ],
+  "evidence": {
+    "scope_manifest": "69e6b9d27a99aab83f1662c3874f9d9c44b075310a1f3da158025fb095eb163f",
+    "S1-O3": {
+      "answer_sha256": "365caccdb5676505cb381f4d0d996178dd2822f4d058e1bf5d78ecd46079e341",
+      "atlas_results": [
+        "937e7c9a345c3d32f00bc1cab945815e149e6a8b356dd3afeb0cc824f030c60c",
+        "44758c0fc10f51035548f78c5ef220b7b72dd5920d137b0df9da65092d6ee720",
+        "d769c76863bd17ff0161a62303bf9148c6975b091b5d58c8fb18ead4d1ce6e42",
+        "d76956597aad3fa51dfa9ae173802ddd0fb45267bf258037a27f374b6abbf40e"
+      ]
+    },
+    "S1-O6": {
+      "answer_sha256": "580bd3a94588d11b0962cd5edfbb3b4eac65c196c9fc0cde0748309aa67e1ae6",
+      "atlas_results": [
+        "3822e76f9a7d85003ed942363d37c0190c4d8a912031a8137530cced3d0d4e64",
+        "6efafe7ebe782a8be4db94f7cae03f629f3179ea0a72089891273b0e513b1494"
+      ]
+    }
+  }
+}

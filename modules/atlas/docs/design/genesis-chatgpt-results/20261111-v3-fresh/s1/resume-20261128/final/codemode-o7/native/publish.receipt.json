@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "scripts/genesis-native.ts",
+    "publish",
+    "/private/tmp/orchestra-s1-o7-corpus",
+    "/private/tmp/orchestra-genesis-close-gmJ7bX/evidence/s1-final-oauth/native-o7/prepared.json",
+    "s1-o7-binding/approval.json"
+  ],
+  "exit": 0,
+  "stdout_sha256": "9b9aff843ca5840653ef192c9063322295590028d5d9112a9bc8aefa9cb1a636",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

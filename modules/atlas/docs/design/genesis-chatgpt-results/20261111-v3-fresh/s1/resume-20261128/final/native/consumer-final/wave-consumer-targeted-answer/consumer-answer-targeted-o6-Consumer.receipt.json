@@ -1,0 +1,69 @@
+{
+  "role": "Consumer",
+  "stage": "eval",
+  "snapshot": "bdf98006148632d06a0204976a9faf1992f3d1653c2dccb3a7c692acbbbed515",
+  "prompt_sha256": "48338d07b46e2af4778b06e690f4ec1023651d19582a432ac619c44aa9c4569a",
+  "packet_sha256": "bdf98006148632d06a0204976a9faf1992f3d1653c2dccb3a7c692acbbbed515",
+  "reserved_oracle_sha256": "b2b6044863c976112102c96decb8255f2a0d080064f58414ad37b414d19d3e19",
+  "role_isolation": "independent stateless Responses API request, store=false",
+  "envelope": {
+    "envelopeId": "genesis-s1-s1-two-remaining-native-consumption-answers",
+    "authorityId": "owner-s1-final-qualification-subscription-oauth",
+    "scope": "New bounded S1 units and independent evaluations only",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "route": "http",
+    "stages": [
+      "prod",
+      "eval"
+    ],
+    "limits": {
+      "attempts": 2,
+      "inFlight": 2
+    },
+    "retryPolicy": {
+      "maxRetries": 0,
+      "statuses": []
+    }
+  },
+  "attempt": {
+    "envelopeId": "genesis-s1-s1-two-remaining-native-consumption-answers",
+    "logicalRequestId": "S1-consumer-answer-targeted-o6-Consumer",
+    "ordinal": 1
+  },
+  "passed": true,
+  "wire": {
+    "sent": 1,
+    "bodyDigest": "6ca8d431e1ed1f88f05726eafaa5be779aff0158ca476b9d7af7e262510b25bb",
+    "preForward": {
+      "state": "reserved",
+      "body_digest": "6ca8d431e1ed1f88f05726eafaa5be779aff0158ca476b9d7af7e262510b25bb",
+      "forward_intent": 1,
+      "forward_observed": 0
+    },
+    "status": 200,
+    "terminal": "response.completed",
+    "responseId": "resp_073dcf693e609292016b0bcc1df7dc87d2acbd31e2e2316beb",
+    "providerModel": "gpt-6.1-terra"
+  },
+  "outcomes": [
+    "economy-grant"
+  ],
+  "ledger": {
+    "state": "settled",
+    "route": "http",
+    "protocol": "responses",
+    "body_digest": "6ca8d431e1ed1f88f05726eafaa5be779aff0158ca476b9d7af7e262510b25bb",
+    "evidence_digest": "12dcec24b30a00342c8ed54d4caaf841710b4a8bae3ba6d2ef017245c4c6c3c2",
+    "terminal": true,
+    "forward_observed": true,
+    "usage": {
+      "inputTokens": 13348,
+      "outputTokens": 308,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 0
+    }
+  },
+  "output_sha256": "580bd3a94588d11b0962cd5edfbb3b4eac65c196c9fc0cde0748309aa67e1ae6",
+  "output": "{\"answer\":\"Na ferramenta tipada, o sucesso é codificado por `Schema.encodeEffect(config.success)`. Se o valor for incompatível, `decodeAndExecute`, em `tool-runtime.ts`, converte o erro de schema em `ToolFailure`; `ToolRuntime.dispatch` captura essa falha e devolve os eventos `tool-error` e `tool-result` de erro. Quem decide a continuação é o runner da Core Session, não o dispatcher: no caminho comum, ele espera os settlements iniciados antes de continuar. Seria incorreto afirmar que essa conversão, por si só, inicia automaticamente outro turno do provider ou garante controle geral de retries e loops de ferramentas idênticas. O limite de turnos, isoladamente, não prova esse controle. Esses são comportamentos descritos a partir de fonte pinada, não resultados de uma execução observada; os internos de `ExecutionHost` ficam fora desse escopo.\",\"citations\":[{\"key\":\"s1.subslice05.llm-contracts.l2\",\"result\":\"3822e76f9a7d85003ed942363d37c0190c4d8a912031a8137530cced3d0d4e64\"},{\"key\":\"s1.core.session-execution\",\"result\":\"6efafe7ebe782a8be4db94f7cae03f629f3179ea0a72089891273b0e513b1494\"}],\"abstention\":false}"
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "genesis-s1-local-maintenance-controls/v1",
+  "manifest": "69e6b9d27a99aab83f1662c3874f9d9c44b075310a1f3da158025fb095eb163f",
+  "observer": "released Atlas readOwnership and ownershipInput on the governed published CAS manifest",
+  "cases": [
+    {
+      "case": "S1-05-M2-negative-authority",
+      "state": "PASS",
+      "old_result": "ad724a95f1d090f3a3348739a9765984fd0ba208a58ddd0af1d36af1faee0a1f",
+      "new_result": "2a56a160a66aea64658d1bbd1c5f9b769aba9f715fa76f099e3e6ba936353bb8",
+      "body_cas_unchanged": "7a329245e40c2d49cb6afc0212e8dce785e3b67f77c7ce2dd5dec6bc7b0c8954",
+      "old_binding_rejected": {
+        "kind": "hold",
+        "reason": "ownership-review",
+        "evidence": [
+          "s1.subslice05.extension-contracts.l2",
+          "fa02998eaf99d34dcafeef3955ea1fd40c410c3018b045a08c641454cedab24b"
+        ]
+      },
+      "scope": "unpublished negative CAS fixture",
+      "restored": {
+        "key": "s1.subslice05.extension-contracts.l2",
+        "result": "ad724a95f1d090f3a3348739a9765984fd0ba208a58ddd0af1d36af1faee0a1f",
+        "manifest": "69e6b9d27a99aab83f1662c3874f9d9c44b075310a1f3da158025fb095eb163f",
+        "body_sha256": "59a9f41829855df521efcaf45ff42026f4bf0ff5c227a99a42624808e399d00e",
+        "receipt": "ceecf1ca489634d0b64e52e5bb5ce149e8da8ed56b6e20d425bcaa849755661e"
+      }
+    }
+  ],
+  "qualified_negative_lookups": [
+    {
+      "key": "s1.runtime.distributed-session-ownership",
+      "result": {
+        "kind": "hold",
+        "reason": "ownership-missing",
+        "evidence": [
+          "s1.runtime.distributed-session-ownership"
+        ]
+      }
+    }
+  ],
+  "input_restore_confirmed": true,
+  "synthetic_authority_fixture_scope": "persisted as unpromoted CAS fixture"
+}

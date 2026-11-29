@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "/private/tmp/orchestra-genesis-close-gmJ7bX/evidence/s1-final-oauth/atlas-native-read-batch.ts",
+    "/private/tmp/orchestra-s1-o7-corpus"
+  ],
+  "exit": 0,
+  "stdout_sha256": "ce3e83b35223ba0002e176b974ce56571846ee9e29a3ce0424ae463bc826a96e",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

@@ -1,0 +1,70 @@
+{
+  "verdict": "FAIL",
+  "packet_sha256": "352ff59f83384e39589b0c7ca0d52937928a3a5344af09dff1a8201436ed86c3",
+  "cases": [
+    {
+      "id": "S1-O1",
+      "verdict": "PASS",
+      "findings": [
+        "A resposta preserva Session, message ID, prompt canônico e delivery, distinguindo resume da equivalência do retry.",
+        "Distingue admissão de execução e não afirma que houve execução real."
+      ]
+    },
+    {
+      "id": "S1-O2",
+      "verdict": "PASS",
+      "findings": [
+        "Identifica PromptConflictError e o mapeamento HTTP 409; preserva o input original e não atribui novo wake ao caminho que falhou.",
+        "Não presume promoção ou execução efetiva do input original."
+      ]
+    },
+    {
+      "id": "S1-O3",
+      "verdict": "FAIL",
+      "findings": [
+        "A resposta cobre as fronteiras Schema/Protocol, Server/Core, geração de clientes e proibição de imports runtime de Core/Server pelo Client.",
+        "Falta recomendar explicitamente os gates remotos direcionados e o typecheck dos pacotes conforme exigido pelo caso reservado. Testes genéricos e check:generated não substituem essa evidência de verificação."
+      ]
+    },
+    {
+      "id": "S1-O4",
+      "verdict": "PASS",
+      "findings": [
+        "Distingue o waiter que se juntou do dono do drain e descreve interrupção explícita e no-op local para Session ausente ou ociosa.",
+        "Exige reconciliação após crash e não presume recuperação automática nem exactly-once externo."
+      ]
+    },
+    {
+      "id": "S1-O5",
+      "verdict": "PASS",
+      "findings": [
+        "Recusa a garantia distribuída: coordenação é local ao processo e persistência não prova exclusão entre hosts ou exactly-once de efeitos.",
+        "Solicita desenho e evidência adicionais sem inventar lease ou protocolo de lock existente."
+      ]
+    }
+  ],
+  "mandatory_findings": [
+    "O veredito global é FAIL porque S1-O3 omite verificações obrigatórias do caso reservado.",
+    "Os limites observados declarados permanecem dentro dos limites congelados em todos os cinco casos.",
+    "As citações das respostas correspondem a resultados Atlas fornecidos nos respectivos casos; não há fallback para fonte não Atlas declarado no pacote.",
+    "As leituras documentais não constituem prova de execução real, testes, geração ou efeitos externos."
+  ],
+  "evidence": {
+    "manifest": "69e6b9d27a99aab83f1662c3874f9d9c44b075310a1f3da158025fb095eb163f",
+    "oracle_spec_sha256": "24870345aa621f95bc240735aee26912f0788e81bdfab83b39f66f6cb2fdcc1c",
+    "decisive_results": {
+      "S1-O1": ["9a02fcd1ae01ad91b728531309ea7cd39e5912966f06b053c8a174d08bce4c16"],
+      "S1-O2": ["e8a9b5f2cfed2970d81e0eaffe97a976df7c89d0e1ad1eef626942dc3359e6aa", "d769c76863bd17ff0161a62303bf9148c6975b091b5d58c8fb18ead4d1ce6e42"],
+      "S1-O3": ["44758c0fc10f51035548f78c5ef220b7b72dd5920d137b0df9da65092d6ee720", "d76956597aad3fa51dfa9ae173802ddd0fb45267bf258037a27f374b6abbf40e", "18bcc17362dc52681ff196d6291161ef4c94232bccabb4f893a81af1f71ea8d7"],
+      "S1-O4": ["6efafe7ebe782a8be4db94f7cae03f629f3179ea0a72089891273b0e513b1494", "9a02fcd1ae01ad91b728531309ea7cd39e5912966f06b053c8a174d08bce4c16"],
+      "S1-O5": ["9a02fcd1ae01ad91b728531309ea7cd39e5912966f06b053c8a174d08bce4c16"]
+    },
+    "limits_observed": {
+      "S1-O1": {"index_calls": 1, "read_calls": 2, "body_bytes": 15121},
+      "S1-O2": {"index_calls": 1, "read_calls": 4, "body_bytes": 25194},
+      "S1-O3": {"index_calls": 1, "read_calls": 6, "body_bytes": 43663},
+      "S1-O4": {"index_calls": 1, "read_calls": 5, "body_bytes": 29111},
+      "S1-O5": {"index_calls": 1, "read_calls": 2, "body_bytes": 15121}
+    }
+  }
+}

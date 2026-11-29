@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "scripts/genesis-native.ts",
+    "prepare",
+    "/private/tmp/orchestra-s1-o7-corpus",
+    "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/native-package-final-o7.json",
+    "/private/tmp/orchestra-genesis-close-gmJ7bX/evidence/s1-final-oauth/native-o7/prepared.json"
+  ],
+  "exit": 0,
+  "stdout_sha256": "71da788fd9e4d3eb03b2920fa16c4bf72808466b470c00fc7ee21ee514036e95",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

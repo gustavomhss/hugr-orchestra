@@ -1,0 +1,38 @@
+{
+  "verdict": "PASS",
+  "packet_sha256": "d8253020a0c10e8e6207366f9277744bc98c1470fa7acbe3ace9db374197869e",
+  "cases": [
+    {
+      "id": "S1-O7",
+      "verdict": "PASS",
+      "findings": [
+        "A resposta distingue JSON Schema descritivo de validação em runtime por Effect Schema e identifica a fronteira de dados simples.",
+        "Descreve a resolução e a decodificação antes do registro, o registro antes da execução e os callbacks de start e de settlement.",
+        "Não trata a interrupção por timeout como outcome de sucesso ou falha, nem infere conclusão ou rollback da ferramenta.",
+        "Identifica timeout, maxToolCalls e maxOutputBytes como limites sem defaults que exigem configuração, distinguindo o limite fixo de concorrência e a ressalva sobre o envelope de saída.",
+        "Distingue comportamento descrito pelo código de execução efetivamente observada. As citações correspondem aos três corpos Atlas fornecidos."
+      ]
+    }
+  ],
+  "mandatory_findings": [
+    "O único caso fornecido está correto; não foi identificado resultado sem suporte, fallback de fonte ou evidência necessária ausente.",
+    "O uso registrado de 1 index call, 3 read calls e 16956 body bytes está dentro dos limites congelados de 2, 4 e 60000, respectivamente."
+  ],
+  "evidence": {
+    "consumer_response_sha256": "7a8fc1fc9b4723d6c567d060bccf86a9ef236f938a9aa8c1019e8ec1e4df3fe5",
+    "atlas_results": [
+      {
+        "key": "s1.subslice05.integration.l3",
+        "result": "f53e1b44560ca7f33cd01a34b426db873cc5e038f72b21510e4164b1a879efa7"
+      },
+      {
+        "key": "s1.runtime.codemode.l1",
+        "result": "74c09a4af409454db41f24e414de0f07f639334a920e0ba689fea66614d800d6"
+      },
+      {
+        "key": "s1.subslice05.extension-contracts.l2",
+        "result": "ad724a95f1d090f3a3348739a9765984fd0ba208a58ddd0af1d36af1faee0a1f"
+      }
+    ]
+  }
+}
