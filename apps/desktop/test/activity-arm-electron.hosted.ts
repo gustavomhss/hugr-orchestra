@@ -298,9 +298,9 @@ async function parent() {
     producerKey.fill(0)
     const [producerOutput, producerError] = await Promise.all([new Response(producer.stdout).text(), new Response(producer.stderr).text()])
     assert.equal(await producer.exited, 0, `ordinary UID sheet producer failed: ${producerError}`)
-    const report = JSON.parse(producerOutput.trim().split("\n").at(-1)!) as { uid: number; hash: string; data: string }
-    assert.equal(report.uid, uid)
-    const produced = { hash: report.hash, data: Uint8Array.from(Buffer.from(report.data, "base64")) }
+    const producerReport = JSON.parse(producerOutput.trim().split("\n").at(-1)!) as { uid: number; hash: string; data: string }
+    assert.equal(producerReport.uid, uid)
+    const produced = { hash: producerReport.hash, data: Uint8Array.from(Buffer.from(producerReport.data, "base64")) }
     const returnedProduced = await artifact.read({ registrationID: "installed-artifact", hash: produced.hash, bytes: produced.data.length })
     assert.deepEqual(returnedProduced, produced.data)
     assert.deepEqual(Uint8Array.from(await readFile(join(worktree, ".orchestra-artifacts", produced.hash))), produced.data)
