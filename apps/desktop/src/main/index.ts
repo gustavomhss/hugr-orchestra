@@ -608,8 +608,9 @@ const main = Effect.gen(function* () {
     updateTimer.unref()
     app.once("will-quit", () => clearInterval(updateTimer))
   }
-  if (windows[0]) windows[0].once("ready-to-show", afterFirstShow)
-  if (!windows[0]) afterFirstShow()
+  const first = windows[0]
+  if (!first || (process.platform === "linux" && first.isVisible())) afterFirstShow()
+  else first.once(process.platform === "linux" ? "show" : "ready-to-show", afterFirstShow)
 
   // Returning would interrupt the sidecar boot, which is a child fiber of this one.
   yield* Fiber.await(loadingTask)
