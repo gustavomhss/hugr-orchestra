@@ -208,6 +208,35 @@ function ready(directory: string) {
 }
 
 describeWatcher("Watcher", () => {
+  it.live.skipIf(process.platform !== "win32")("watches CRUD and Git HEAD through a junction root", () =>
+    withTmp(
+      (directory) => Effect.gen(function* () {
+        const afs = yield* FSUtil.Service
+        const alias = `${directory}-junction`
+        yield* Effect.promise(() => fs.symlink(directory, alias, "junction"))
+        yield* Effect.addFinalizer(() => Effect.promise(() => fs.unlink(alias)))
+        yield* Effect.gen(function* () {
+          yield* ready(alias)
+          const file = path.join(alias, "through-junction.txt")
+          for (const item of [
+            { event: "add" as const, trigger: afs.writeFileString(file, "a") },
+            { event: "change" as const, trigger: afs.writeFileString(file, "b") },
+            { event: "unlink" as const, trigger: afs.remove(file) },
+          ]) {
+            expect(yield* nextUpdate((event) => event.file === file && event.event === item.event, item.trigger))
+              .toEqual({ file, event: item.event })
+          }
+          const head = path.join(directory, ".git", "HEAD")
+          yield* nextUpdate(
+            (event) => event.file === head,
+            afs.readFileString(head).pipe(Effect.flatMap((text) => afs.writeFileString(head, text))),
+          )
+        }).pipe(provide(alias, { type: "git", store: AbsolutePath.make(path.join(alias, ".git")) }), Effect.scoped)
+      }),
+      { git: true },
+    ),
+  )
+
   it.live("releases subscriptions with pending file notifications", () =>
     Effect.forEach(
       Array.from({ length: 25 }, (_, index) => index),
