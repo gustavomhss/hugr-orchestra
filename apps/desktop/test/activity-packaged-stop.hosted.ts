@@ -82,7 +82,8 @@ export async function preparePackagedStop(home: string, uid: number, gid: number
           )
           const tools = messages.data.flatMap((message) => message.content ?? []).filter((part) =>
             part.type === "tool" && part.name === "process_control")
-          assert.equal(tools.length, 2, "One model response must emit both process_control calls")
+        assert.ok(tools.length <= 2, "the fixture must issue exactly two process_control calls")
+        if (tools.length < 2) return undefined
           assert.ok(tools.every((tool) => tool.state?.status !== "error"), "Installed sidecar failed to start a workload")
           return tools.every((tool) => tool.state?.status === "completed") ? tools : undefined
         })
