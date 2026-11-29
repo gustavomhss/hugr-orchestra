@@ -23,23 +23,6 @@ type DatabaseService = Database.Interface["db"]
 const decodeMessage = Schema.decodeUnknownSync(SessionMessage.Message)
 const encodeMessage = Schema.encodeSync(SessionMessage.Message)
 
-// The stored row is the schema encoding of the whole message. A SQL fragment would be SQLite's
-// re-serialization, not that encoding. This only skips reading and decoding a message this process just wrote.
-const projected = new WeakMap<object, Map<string, SessionMessage.Message>>()
-
-function remembered(db: object, id: string) {
-  return projected.get(db)?.get(id)
-}
-
-function remember(db: object, message: SessionMessage.Message) {
-  const messages = projected.get(db) ?? new Map<string, SessionMessage.Message>()
-  messages.delete(message.id)
-  messages.set(message.id, message)
-  const oldest = messages.keys().next().value
-  if (messages.size > 8 && oldest !== undefined) messages.delete(oldest)
-  projected.set(db, messages)
-}
-
 export class SessionAlreadyProjected extends Error {}
 
 function run(db: DatabaseService, event: SessionEvent.Event, replay = false) {
@@ -60,10 +43,7 @@ function run(db: DatabaseService, event: SessionEvent.Event, replay = false) {
           ),
         )
         .run()
-        .pipe(
-          Effect.orDie,
-          Effect.tap(() => Effect.sync(() => remember(db, message))),
-        )
+        .pipe(Effect.orDie)
     }
     const appendMessage = (message: SessionMessage.Message) => insertMessage(db, event, message)
     const adapter: SessionMessageUpdater.Adapter = {
@@ -149,8 +129,6 @@ function run(db: DatabaseService, event: SessionEvent.Event, replay = false) {
       },
       getAssistant(messageID) {
         return Effect.gen(function* () {
-          const held = remembered(db, messageID)
-          if (held?.type === "assistant") return held
           const row = yield* db
             .select()
             .from(SessionMessageTable)
@@ -165,9 +143,7 @@ function run(db: DatabaseService, event: SessionEvent.Event, replay = false) {
             .pipe(Effect.orDie)
           if (!row) return
           const message = decodeRow(row)
-          if (message.type !== "assistant") return
-          remember(db, message)
-          return message
+          return message.type === "assistant" ? message : undefined
         })
       },
       getCurrentShell(callID) {
@@ -216,10 +192,7 @@ function insertMessage(db: DatabaseService, event: SessionEvent.Event, message: 
       data,
     })
     .run()
-    .pipe(
-      Effect.orDie,
-      Effect.tap(() => Effect.sync(() => remember(db, message))),
-    )
+    .pipe(Effect.orDie)
 }
 
 const layer = Layer.effectDiscard(

@@ -83,6 +83,31 @@ describe("rename guard", () => {
     expect(kept(evidence)).toBe(false)
   })
 
+  test("historical S4 evidence protects only the captured prompt fields and checkout output", () => {
+    const archive = "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4"
+    const prompts = "modules/atlas/docs/design/genesis-ownership-prompts"
+    const receipt = `"path": "${prompts}/opencode-1.md",`
+    const artifact = `"file:${prompts}/opencode-2.md",`
+    const checkout =
+      "2026-11-11T17:41:33.6302437Z  * [new branch]            v2-parity-opencode      -> origin/v2-parity-opencode"
+    for (const [file, other, line, changed] of [
+      [`${archive}/inventory.json`, `${archive}/other.json`, receipt, receipt.replace('"path"', '"source"')],
+      [`${archive}/producers/l1b/artifacts.json`, `${archive}/inventory.json`, artifact, artifact.replace("-2.md", "-3.md")],
+      [
+        `${archive}/runtime/ci-r1b/job-output.txt`,
+        `${archive}/runtime/ci-r2/job-output.txt`,
+        checkout,
+        checkout.replace("6302437Z", "6302438Z"),
+      ],
+    ]) {
+      expect(kept(file)).toBe(false)
+      expect(oldNames(file, line)).toEqual([])
+      expect(oldNames(other, line)).toEqual([`${other}:1: ${line}`])
+      expect(oldNames(file, changed)).toEqual([`${file}:1: ${changed}`])
+      expect(oldNames(file, `${line}\nOpenCode UI`)).toEqual([`${file}:2: OpenCode UI`])
+    }
+  })
+
   test("flags an unprotected old name in text and in a path, and lets protected strings through", () => {
     expect(kept("packages/x/evidence/opencode.ts")).toBe(false)
     expect(kept("packages/x/opencode.log")).toBe(false)

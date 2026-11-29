@@ -17,32 +17,40 @@ const ids = {
   preview: "44444444-4444-4444-8444-444444444444",
 }
 
-async function seed(database: Database.Interface, targetID = ids.target, applyOutcome: "Out" | "Unknown" | "Refused" = "Out") {
+async function seed(database: Database.Interface, root: string, applyOutcome: "Out" | "Unknown" | "Refused" = "Out") {
+  const source = path.join(root, "source")
+  const destination = path.join(root, "quarantine", "member")
   await Effect.runPromise(Effect.gen(function* () {
     yield* database.db.insert(ActivityArmTable).values({
-      approval_id: ids.approval, target_id: targetID, generation: "1", approved_at: 2,
-      snapshot: { targetID, generation: "1", kind: "object", label: "/source", owner: "owner", identity: "native-id", eligible: ["empty"], members: [], dirty: null },
-      receipt: { approvalID: ids.approval, action: "arm-quarantine", approvedAt: 2, targets: [{ targetID, generation: "1", label: "/source", owner: "owner" }] },
+      approval_id: ids.approval, target_id: ids.target, generation: "1", approved_at: 2,
+      snapshot: { targetID: ids.target, generation: "1", kind: "object", label: source, owner: "owner", identity: "native-id", eligible: ["empty"], members: [], dirty: null },
+      receipt: { approvalID: ids.approval, action: "arm-quarantine", approvedAt: 2, targets: [{ targetID: ids.target, generation: "1", label: source, owner: "owner" }] },
     }).run()
     yield* database.db.insert(ActivityApplyTable).values({
-      preview_id: ids.apply, approval_id: ids.approval, target_id: targetID, generation: "1", confirmed_at: 3,
-      source: "/source", destination: "/quarantine/member", identity: "native-id", outcome: applyOutcome,
+      preview_id: ids.apply, approval_id: ids.approval, target_id: ids.target, generation: "1", confirmed_at: 3,
+      source, destination, identity: "native-id", outcome: applyOutcome,
     }).run()
   }))
+  return { source, destination }
 }
 
 test("preview contains the exact complete distinct active Apply Out set", async () => {
   await using directory = await tmpdir()
   await Effect.runPromise(Effect.gen(function* () {
     const database = yield* Database.Service
-    yield* Effect.promise(() => seed(database))
+    yield* Effect.promise(() => seed(database, directory.path))
+    const request = { approvalID: ids.approval, targetID: ids.target, generation: "1" }
+    const restore = ActivityRestoreService.make(database, { authority: {
+      inspect: () => Effect.succeed("absent"), prepare: () => Effect.die("must be fenced"),
+    } })
+    expect((yield* restore.state()).rows).toMatchObject([{ targetID: ids.target, outcome: "Out" }])
+    expect(yield* restore.preview(request)).toMatchObject(request)
     const ledger = ActivityEmptyLedger.make(database, { now: () => 10, empty: async () => "Unknown" })
     const preview = yield* ledger.preview()
     expect(preview?.targets.map((target) => target.targetID)).toEqual([ids.target])
     expect(yield* ledger.confirm({ previewID: preview!.previewID })).toMatchObject({ outcome: "Unknown", targets: [{ targetID: ids.target }] })
-    const restore = ActivityRestoreService.make(database, { authority: { prepare: () => Effect.die("must be fenced") } })
     expect((yield* restore.state()).rows).toMatchObject([{ targetID: ids.target, outcome: "Unknown" }])
-    expect(yield* restore.preview({ approvalID: ids.approval, targetID: ids.target, generation: "1" })).toBeUndefined()
+    expect(yield* restore.preview(request)).toBeUndefined()
   }).pipe(Effect.provide(Database.layerFromPath(path.join(directory.path, "activity.sqlite"))), Effect.scoped))
 })
 
@@ -50,7 +58,7 @@ test("preview refuses unknown, refused, and incomplete active items", async () =
   await using directory = await tmpdir()
   await Effect.runPromise(Effect.gen(function* () {
     const database = yield* Database.Service
-    yield* Effect.promise(() => seed(database, ids.target, "Unknown"))
+    yield* Effect.promise(() => seed(database, directory.path, "Unknown"))
     const ledger = ActivityEmptyLedger.make(database, { empty: async () => "Unknown" })
     expect(yield* ledger.state()).toMatchObject({ canEmpty: false, rows: [{ phase: "unknown" }] })
     expect(yield* ledger.preview()).toBeUndefined()
@@ -58,7 +66,7 @@ test("preview refuses unknown, refused, and incomplete active items", async () =
   await using second = await tmpdir()
   await Effect.runPromise(Effect.gen(function* () {
     const database = yield* Database.Service
-    yield* Effect.promise(() => seed(database, ids.target, "Refused"))
+    yield* Effect.promise(() => seed(database, second.path, "Refused"))
     const ledger = ActivityEmptyLedger.make(database, { empty: async () => "Unknown" })
     expect(yield* ledger.preview()).toBeUndefined()
     expect(yield* ledger.state()).toMatchObject({ rows: [{ targetID: ids.target, phase: "unknown" }], canEmpty: false })
@@ -69,10 +77,10 @@ test("confirmation reserves the exact binding once and stale membership cannot r
   await using directory = await tmpdir()
   await Effect.runPromise(Effect.gen(function* () {
     const database = yield* Database.Service
-    yield* Effect.promise(() => seed(database))
+    const binding = yield* Effect.promise(() => seed(database, directory.path))
     const ledger = ActivityEmptyLedger.make(database, { now: () => 10, empty: async () => "Unknown" })
     const preview = yield* ledger.preview()
-    yield* database.db.update(ActivityApplyTable).set({ source: "/source/replaced" })
+    yield* database.db.update(ActivityApplyTable).set({ source: path.join(binding.source, "replaced") })
       .where(eq(ActivityApplyTable.target_id, ids.target)).run()
     expect(yield* ledger.confirm({ previewID: preview!.previewID })).toBeUndefined()
     const fresh = yield* ledger.preview()
@@ -92,10 +100,10 @@ test("verified restores are removed from the active set", async () => {
   await using directory = await tmpdir()
   await Effect.runPromise(Effect.gen(function* () {
     const database = yield* Database.Service
-    yield* Effect.promise(() => seed(database))
+    const binding = yield* Effect.promise(() => seed(database, directory.path))
     yield* database.db.insert(ActivityRestoreTable).values({
       preview_id: ids.preview, apply_id: ids.apply, approval_id: ids.approval, target_id: ids.target,
-      generation: "1", confirmed_at: 4, source: "/source", destination: "/quarantine/member",
+      generation: "1", confirmed_at: 4, source: binding.source, destination: binding.destination,
       identity: "native-id", outcome: "Restored",
     }).run()
     const ledger = ActivityEmptyLedger.make(database, { empty: async () => "Unknown" })
@@ -108,7 +116,7 @@ test("an effect without durable settlement remains Unknown", async () => {
   await using directory = await tmpdir()
   await Effect.runPromise(Effect.gen(function* () {
     const database = yield* Database.Service
-    yield* Effect.promise(() => seed(database))
+    yield* Effect.promise(() => seed(database, directory.path))
     yield* database.db.run(sql`CREATE TRIGGER refuse_empty_settlement BEFORE UPDATE OF phase ON activity_empty_batch
       BEGIN SELECT RAISE(ABORT, 'fixture refused the update'); END`)
     const ledger = ActivityEmptyLedger.make(database, { empty: async () => "Verified" })

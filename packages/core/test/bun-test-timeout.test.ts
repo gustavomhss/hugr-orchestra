@@ -56,14 +56,15 @@ it.live("every Bun test package loads the shared guard", () => Effect.gen(functi
   const manifests = new Set(files.filter((file) => file.endsWith("/package.json")).map((file) => path.posix.dirname(file)))
   const configs = [...new Set(files
     .filter((file) => /^(packages|modules|tooling)\/.*\.(test|spec)\.(ts|tsx|js|jsx)$/.test(file))
-    // Atlas's own packages are its npm/Vitest toolchain domain, not Bun test packages; its boundary is.
-    .filter((file) => !file.startsWith("modules/atlas/packages/"))
+    // Atlas runs its own packages with Vitest and keeps captured test sources in docs.
+    .filter((file) => !/^modules\/atlas\/(?:docs|packages)\//.test(file))
     .map((file) => {
       const parts = file.split("/")
       const owner = parts.map((_, index) => parts.slice(0, index).join("/")).findLast((directory) => manifests.has(directory))
       if (!owner) throw new Error(`BUN_TEST_PACKAGE_MISSING:${file}`)
       return `${owner}/bunfig.toml`
     }))]
+  expect(configs).toContain("modules/atlas/boundary/bunfig.toml")
   expect(configs).toContain("modules/capability-assets/bunfig.toml")
   expect(configs).toContain("modules/relay/bunfig.toml")
   expect(configs).toContain("modules/maestro/arsenal/bunfig.toml")

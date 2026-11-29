@@ -209,6 +209,22 @@ export const protectedStrings: Protected[] = [
     paths: /^docs\/audits\/evidence\/m13-and-native-component-gates\.json$/,
     reason: "historical component-gate receipt binds the frozen upstream fixture path to its immutable Git blob",
   },
+  {
+    pattern: /^[ \t]*"path": "modules\/atlas\/docs\/design\/genesis-ownership-prompts\/opencode-[12]\.md",$/gm,
+    paths: /^modules\/atlas\/docs\/design\/genesis-chatgpt-results\/20261111-v3-fresh\/s4\/(?:inventory|source-capture-receipt|producers\/l1b\/(?:artifacts|coverage)|runtime\/baseline-preservation-dce9069)\.json$/,
+    reason: "historical S4 receipts bind the original prompt paths to their captured evidence",
+  },
+  {
+    pattern: /^[ \t]*"file:modules\/atlas\/docs\/design\/genesis-ownership-prompts\/opencode-[12]\.md",$/gm,
+    paths: /^modules\/atlas\/docs\/design\/genesis-chatgpt-results\/20261111-v3-fresh\/s4\/producers\/l1b\/artifacts\.json$/,
+    reason: "historical S4 producer evidence records the original prompt file identifiers",
+  },
+  {
+    pattern:
+      /^2026-11-11T(?:17:12:38\.3627063|17:37:49\.4876101|17:41:33\.6302437)Z  \* \[new branch\] {12}v2-parity-opencode {6}-> origin\/v2-parity-opencode$/gm,
+    paths: /^modules\/atlas\/docs\/design\/genesis-chatgpt-results\/20261111-v3-fresh\/s4\/runtime\/ci-(?:v1|r1b?)\/job-output\.txt$/,
+    reason: "historical S4 runtime logs retain the captured checkout output",
+  },
 
   // Unrelated words
   {

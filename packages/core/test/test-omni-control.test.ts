@@ -1,7 +1,7 @@
 // The omni positive control (script/test-omni-control.ts) as Bun runs it: each case is a real `bun test` over a
 // throwaway directory whose bunfig preloads only the control. Omni.count() stands in for a spawn, so no case needs the
 // addon. The closed source ledger pins request-selected test:ci scope, suite-scoped distribution qualification,
-// and the strict musl guest's declared scope. Native lanes still require their positive spawn controls.
+// and declared scope for the strict Linux Desktop sidecar and musl guest. Native lanes still require their positive spawn controls.
 import { expect, test } from "bun:test"
 import { YAML } from "bun"
 import { mkdtemp, rm } from "node:fs/promises"
@@ -135,12 +135,15 @@ test("legacy rollback checks nothing and says so", async () => {
 // Raw bytes, not a parser: a mention in a comment is a false alarm cleared by reading it, never a miss. Spelling the
 // name in pieces (string concatenation, a computed key) is not detected; that would be deliberate, not an accident.
 const scopeVariable = /ORCHESTRA_OMNI_CONTROL(?![A-Z0-9_])/g
+const spawnerVariable = /ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER(?![A-Z0-9_])/g
+const sidecarWorkflow = ".github/workflows/omni.yml"
 const mentions: Record<string, string> = {
   "script/test-omni-control.ts": "the control reads its scope",
   "packages/core/script/test-browser.ts": "aggregates declared VM receipts while preserving the parent suite scope",
   "packages/core/test/browser-suite-control.test.ts": "qualifies the isolated browser aggregate with real positive and negative child runs",
   ".github/workflows/test-ci.yml": "the Run tests step sets the scope from the request (pinned below)",
   ".github/workflows/test.yml": "the focused hosted sandbox and process-query proofs run single files outside the lanes' suite scope, so they declare",
+  [sidecarWorkflow]: "the focused Linux Desktop sidecar proof runs its declaring supervisor tests in strict mode (pinned below)",
   "turbo.json": "globalEnv keys cached turbo results by the scope (pinned below)",
   ".github/workflows/distribution-bundle.yml": "native qualification requires suite-wide spawns; focused ABI steps declare (pinned below)",
   "apps/cli/test/fixture/distribution-musl/bootstrap.sh": "strict owned musl guest runs its declaring test (pinned below)",
@@ -156,6 +159,7 @@ const mentions: Record<string, string> = {
 const ALLOWED_ASSIGNMENTS = {
   ".github/workflows/test-ci.yml": { ORCHESTRA_OMNI_CONTROL: "${{ steps.request.outputs.omni_control }}" },
   ".github/workflows/distribution-bundle.yml": { ORCHESTRA_OMNI_CONTROL: "suite" },
+  [sidecarWorkflow]: { ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "strict", ORCHESTRA_OMNI_CONTROL: "declared" },
   "apps/cli/test/fixture/distribution-musl/bootstrap.sh": {
     ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "strict",
     ORCHESTRA_OMNI_CONTROL: "declared",
@@ -205,6 +209,11 @@ test("native scope and strict-mode mutations of real source fail by exact path",
   const musl = "apps/cli/test/fixture/distribution-musl/bootstrap.sh"
   const mutations = [
     ...["declared", "off", "0", "1"].map((value) => [workflow, "ORCHESTRA_OMNI_CONTROL: suite", `ORCHESTRA_OMNI_CONTROL: ${value}`, "OMNI_BUNDLE_SCOPE"]),
+    [sidecarWorkflow, "ORCHESTRA_OMNI_CONTROL: declared", "ORCHESTRA_OMNI_CONTROL: suite", "OMNI_SIDECAR_SCOPE"],
+    [sidecarWorkflow, "  desktop-linux-sidecar:", "  another-job:", "OMNI_SIDECAR_SCOPE"],
+    [sidecarWorkflow, "permissions:", "env:\n  ORCHESTRA_OMNI_CONTROL: declared\n\npermissions:", "OMNI_SIDECAR_SCOPE"],
+    [sidecarWorkflow, "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: strict", 'ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "1"', "OMNI_SIDECAR_STRICT"],
+    [sidecarWorkflow, "permissions:", 'env:\n  ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "0"\n\npermissions:', "OMNI_SIDECAR_STRICT"],
     ...["suite", "off"].map((value) => [musl, "ORCHESTRA_OMNI_CONTROL=declared", `ORCHESTRA_OMNI_CONTROL=${value}`, "OMNI_MUSL_ASSIGNMENTS"]),
     [musl, "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER=strict", "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER=1", "OMNI_MUSL_ASSIGNMENTS"],
     [musl, "bun test --preload /proof/source/script/test-omni-control.ts", "bun test", "OMNI_MUSL_COMMAND"],
@@ -259,6 +268,20 @@ function inspectNativeAssignments(sources: Record<string, string>, guest: string
   Object.keys(ALLOWED_ASSIGNMENTS).forEach((file) =>
     requireScope(sources[file]?.trim(), `OMNI_ASSIGNMENTS_SOURCE_EMPTY: ${file}`),
   )
+  const omniWorkflow = YAML.parse(sources[sidecarWorkflow]) as {
+    jobs?: Record<string, { env?: Record<string, unknown> }>
+  }
+  const sidecar = omniWorkflow?.jobs?.["desktop-linux-sidecar"]?.env
+  requireScope(
+    sidecar?.ORCHESTRA_OMNI_CONTROL === ALLOWED_ASSIGNMENTS[sidecarWorkflow].ORCHESTRA_OMNI_CONTROL &&
+      sources[sidecarWorkflow].match(scopeVariable)?.length === 1,
+    `OMNI_SIDECAR_SCOPE: ${sidecarWorkflow}`,
+  )
+  requireScope(
+    sidecar?.ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER === ALLOWED_ASSIGNMENTS[sidecarWorkflow].ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER &&
+      sources[sidecarWorkflow].match(spawnerVariable)?.length === 1,
+    `OMNI_SIDECAR_STRICT: ${sidecarWorkflow}`,
+  )
   const workflow = ".github/workflows/distribution-bundle.yml"
   const bundle = YAML.parse(sources[workflow]) as {
     jobs?: { qualification?: { env?: Record<string, unknown>; steps?: { name?: string; run?: string }[] } }
@@ -284,7 +307,7 @@ function inspectNativeAssignments(sources: Record<string, string>, guest: string
   requireScope(
     /^[ \t]*ORCHESTRA_MUSL_GUEST=owned ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER=strict ORCHESTRA_OMNI_CONTROL=declared \\\r?$/m.test(sources[musl]) &&
       sources[musl].match(scopeVariable)?.length === 1 &&
-      sources[musl].match(/ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER(?![A-Z0-9_])/g)?.length === 1,
+      sources[musl].match(spawnerVariable)?.length === 1,
     `OMNI_MUSL_ASSIGNMENTS: ${musl}`,
   )
   const muslInvocations = sources[musl].match(/^exec env -i(?:[^\n]*\\\r?\n)*[^\n]*/gm) ?? []
