@@ -11,7 +11,7 @@ const workers = Number(process.env.PLAYWRIGHT_WORKERS ?? (process.env.CI ? 1 : 0
 export default defineConfig({
   testDir: "./e2e",
   grepInvert: process.env.ORCHESTRA_CHANNEL === "prod" ? /@development-channel/ : /@production-channel/,
-  testIgnore: process.env.ORCHESTRA_PERFORMANCE === "1" ? "performance/**/*.test.ts" : "performance/**",
+  testIgnore: ["compliance/**", process.env.ORCHESTRA_PERFORMANCE === "1" ? "performance/**/*.test.ts" : "performance/**"],
   outputDir: "./e2e/test-results",
   timeout: 60_000,
   expect: {

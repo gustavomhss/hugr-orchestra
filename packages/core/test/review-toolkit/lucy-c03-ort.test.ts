@@ -92,10 +92,16 @@ qualify("ORT 99.3.0 evaluates trusted offline fixtures or names an unsupported p
     yield* Effect.promise(() => writeFile(malformed, "repository: [\n"))
     const run = (input: string) => Effect.scoped(Effect.gen(function* () {
       const launch = yield* ToolSafetySandbox.confine({ command: java,
-        args: ["-Xmx1024m", "-cp", path.join(directory, "*"), "org.ossreviewtoolkit.cli.OrtMainKt", "evaluate",
+        // Runtime flags of the tagged ORT distribution, without evaluating its shell launcher.
+        args: ["-Xmx1024m", "--add-opens=java.base/java.io=ALL-UNNAMED", "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED",
+          "-XX:-UseBASE64Intrinsics", "-cp", path.join(directory, "*"), "org.ossreviewtoolkit.cli.OrtMainKt", "evaluate",
           "--ort-file", input, "--rules-file", fixture("rules.kts")], cwd: temp.path, env, write: [], acquire: false })
+      const scratch = launch.env.TMPDIR
+      if (!scratch) throw new Error("ORT sandbox scratch unavailable")
+      const childEnv = Object.fromEntries(Object.entries(launch.env).filter((entry): entry is [string, string] => entry[1] !== undefined))
+      // Both JVM system properties and ORT's own runtime data stay in the sandbox's disposable writable directory.
       return yield* ResearchProcess.run({ command: launch.command, args: launch.args, cwd: temp.path,
-        env: Object.fromEntries(Object.entries(launch.env).filter((entry): entry is [string, string] => entry[1] !== undefined)),
+        env: { ...childEnv, ORT_DATA_DIR: scratch, JDK_JAVA_OPTIONS: `"-Djava.io.tmpdir=${scratch}" "-Duser.home=${scratch}"` },
         timeoutMs: 180_000, maxBytes: 1024 * 1024, maxRssBytes: 2 * 1024 * 1024 * 1024 })
     }))
     const clean = yield* run(fixture("input.yml"))
@@ -106,9 +112,9 @@ qualify("ORT 99.3.0 evaluates trusted offline fixtures or names an unsupported p
       expect(outcome.timedOut || outcome.overflow || outcome.memoryExceeded, `${name} incomplete`).toBe(false)
       console.log(`lucy-c03-ort ${name} exit=${outcome.exitCode} stdout-sha256=${hash(outcome.stdout.data)} stderr-sha256=${hash(outcome.stderr.data)}`)
     }
-    expect(clean.exitCode).toBe(0)
+    expect(clean.exitCode, `ORT clean fixture: ${clean.stdout.data.toString("utf8").slice(-2000)}\n${clean.stderr.data.toString("utf8").slice(-3000)}`).toBe(0)
     expect(clean.stdout.data.toString("utf8")).toContain("No rule violations have been found")
-    expect(violation.exitCode).toBe(2)
+    expect(violation.exitCode, `ORT seeded violation: ${violation.stdout.data.toString("utf8").slice(-2000)}\n${violation.stderr.data.toString("utf8").slice(-3000)}`).toBe(2)
     expect(violation.stdout.data.toString("utf8")).toContain("REVIEW_REQUIRED")
     expect(invalid.exitCode).not.toBe(0)
     expect(invalid.stdout.data.toString("utf8")).not.toContain("REVIEW_REQUIRED")

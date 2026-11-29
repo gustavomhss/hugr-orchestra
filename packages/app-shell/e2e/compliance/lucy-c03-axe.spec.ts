@@ -18,8 +18,7 @@ function member(archive: Buffer, name: string) {
   throw new Error(`Missing tar member ${name}`)
 }
 
-test("Lucy C03: upstream axe detects a seeded image-alt violation in an isolated rendered page", async ({ browser }, info) => {
-  test.skip(info.config.metadata.lucyCompliance !== true, "Requires the focused C03 qualification config")
+test("Lucy C03: upstream axe detects a seeded image-alt violation in an isolated rendered page", async ({ browser }) => {
   const response = await fetch(packageURL, { redirect: "error", signal: AbortSignal.timeout(30_000) })
   expect(response.ok).toBe(true)
   if (!response.body) throw new Error("axe package response has no body")
