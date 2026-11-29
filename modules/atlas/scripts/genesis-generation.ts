@@ -10,7 +10,7 @@ import { readSidecarSet } from "../packages/adapter-io/src/sidecar.ts"
 import { gitSidecarTrust } from "../packages/adapter-io/src/store-provenance.ts"
 import { ownershipInput } from "../packages/adapter-io/src/ownership-input.ts"
 import { createOwnershipAccess } from "../packages/adapter-io/src/ownership-access.ts"
-import { phaseFilteredStore } from "../packages/adapter-io/src/ownership-evaluation-policy.ts"
+import { assertEvaluationComposition } from "../packages/adapter-io/src/ownership-evaluation-policy.ts"
 import { deriveGroundingAxes } from "../packages/adapter-io/src/grounding-computer.ts"
 import { walkFileTree } from "../packages/adapter-io/src/fs.ts"
 import { readScipOrEmpty } from "../packages/adapter-io/src/scip.ts"
@@ -143,9 +143,10 @@ function checkMounts(selection: Selection, mounts: ReturnType<typeof parseMounts
 }
 
 function openDonor(domain: Domain, mount: Domain & { root: string }) {
+  assertEvaluationComposition(mount.root)
   const trusted = gitSidecarTrust(mount.root)
   if (!trusted()) throw new Error("Genesis donor provenance refused for " + domain.scope)
-  const disk = phaseFilteredStore(createDiskStore(nativeRoot(join(mount.root, ".atlas", "cas")), undefined, trusted))
+  const disk = createDiskStore(nativeRoot(join(mount.root, ".atlas", "cas")), undefined, trusted)
   const manifest = disk.get(domain.manifest)
   if (!isOwnershipManifest(manifest) || id(manifest) !== domain.manifest || manifest.scope !== domain.scope) {
     throw new Error("Genesis manifest unreadable for " + domain.scope)
