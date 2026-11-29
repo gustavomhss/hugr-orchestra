@@ -359,8 +359,8 @@ os.execv(sys.argv[4], sys.argv[4:])
     })
     assert.ok(persisted.custodyPlan?.approvals.some((item) => JSON.stringify(item.receipt) === JSON.stringify(report.arm)),
       "the reopened signed Plan must contain the native Arm receipt")
-    const { Database } = await import("bun:sqlite")
-    const db = new Database(join(root, "activity-custody.sqlite"), { readonly: true })
+    const SQLite = await import("bun:sqlite")
+    const db = new SQLite.Database(join(root, "activity-custody.sqlite"), { readonly: true })
     try {
       assert.deepEqual(db.query("SELECT receipt FROM activity_arm").all().map((row) => JSON.parse(String((row as { receipt: string }).receipt))), [report.arm, report.emptyArm])
       const saved = db.query("SELECT identity, outcome, source, destination FROM activity_apply WHERE target_id = ? AND generation = ?")
