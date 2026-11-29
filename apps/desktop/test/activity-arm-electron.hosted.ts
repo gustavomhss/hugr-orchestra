@@ -677,7 +677,7 @@ async function runPackagedActivity(input: {
   const destination = join(input.worktree, ".orchestra-artifacts-moved", input.artifactHash)
   const initial = await lstat(source, { bigint: true })
   const identity = `${initial.dev}:${initial.ino}`
-  const actions = ["move", "move", "restore", "restore", "attestation", "attestation", ...(demo ? ["stop", "stop"] : [])]
+  const actions = [...(demo ? ["stop", "stop"] : []), "move", "move", "restore", "restore", "attestation", "attestation"]
   const dialogEvidence: { action: string; mode: "cancel" | "confirm"; placement?: string; identity?: string;
     stop?: { selected: string; kept: string } }[] = []
 
@@ -731,12 +731,12 @@ async function runPackagedActivity(input: {
       return visible.length ? visible : undefined
     }, 90_000)
     console.log("Weston mapped the packaged Desktop", initialViews.map((view) => view.surfaceID))
-    let stop: Awaited<ReturnType<Awaited<ReturnType<typeof preparePackagedStop>>["launch"]>> | undefined
+    const stopState: { witness?: Awaited<ReturnType<NonNullable<typeof stopFixture>["launch"]>> } = {}
     if (demo) video = await startActivityVideo(input.window, join(input.evidenceDir, "activity-monitor-demo.mp4"))
     const renderer = await exercisePackagedMonitor({
       demo,
       ...(stopFixture ? { async prepareStop() {
-        stop = await stopFixture.launch(app.pid)
+        stopState.witness = await stopFixture.launch(app.pid)
         console.log("Installed sidecar enrolled the isolated Stop demonstration workloads")
         return stopFixture.query
       } } : {}),
@@ -765,8 +765,8 @@ async function runPackagedActivity(input: {
           return matches[0] && { view: matches[0], geometry }
         })
         if (type === "stop") {
-          assert.ok(stop)
-          await stop.before()
+          assert.ok(stopState.witness)
+          await stopState.witness.before()
         }
         const before = type === "move" ? "Original" : type === "restore" ? "Moved" : undefined
         if (before) await verifyPlacement(before)
@@ -775,8 +775,8 @@ async function runPackagedActivity(input: {
           const moves = observed.query("SELECT COUNT(*) AS count FROM activity_artifact_move_attempt WHERE hash = ?")
             .get(input.artifactHash) as { count: number }
           const claims = observed.query("SELECT COUNT(*) AS count FROM activity_attestation_ledger").get() as { count: number }
-          assert.equal(moves.count, type === "attestation" || type === "stop" ? 2 : type === "restore" ? 1 : 0, "Move/Restore require the next native confirmation")
-          assert.equal(claims.count, type === "stop" ? 1 : 0, "attestation must remain unrecorded until affirmative native input")
+          assert.equal(moves.count, type === "attestation" ? 2 : type === "restore" ? 1 : 0, "Move/Restore require the next native confirmation")
+          assert.equal(claims.count, 0, "attestation must remain unrecorded until affirmative native input")
         } finally {
           observed.close()
         }
@@ -799,7 +799,7 @@ async function runPackagedActivity(input: {
           })
         }
         console.log("Packaged native dialog", step + 1, "answered via", mode)
-        const outcome = type === "stop" ? await stop?.after(mode) : undefined
+        const outcome = type === "stop" ? await stopState.witness?.after(mode) : undefined
         const placement = mode === "cancel" ? before : type === "move" ? "Moved" : type === "restore" ? "Restored" : undefined
         if (placement) {
           await verifyPlacement(placement)
@@ -826,7 +826,7 @@ async function runPackagedActivity(input: {
       assert.equal(attestation.phrase, input.expectedAttestation.phrase)
       assert.deepEqual(attestation.commitSHAs, input.expectedAttestation.commitSHAs)
       const evidence = { sourceSHA: process.env.ACTIVITY_MOVE_SOURCE_SHA, desktopUID: input.uid, renderer, dialogEvidence,
-        receipts, attestation, ...(stop ? { stop: stop.evidence } : {}) }
+        receipts, attestation, ...(stopState.witness ? { stop: stopState.witness.evidence } : {}) }
       if (video) {
         await video.finish()
         video = undefined

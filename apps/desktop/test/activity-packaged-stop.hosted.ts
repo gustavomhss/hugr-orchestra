@@ -6,18 +6,18 @@ import { fakeLLM, provider } from "@orchestra/omni-campaign/lib"
 import type { ActivityMonitor } from "@orchestra/schema/activity-monitor"
 
 const workloads = [
-  { executable: "sleep", providerID: "test", argv: ["/usr/bin/sleep", "180"] },
-  { executable: "tail", providerID: "demo-keep", argv: ["/usr/bin/tail", "-f", "/dev/null"] },
+  { executable: "sleep", argv: ["/usr/bin/sleep", "180"] },
+  { executable: "tail", argv: ["/usr/bin/tail", "-f", "/dev/null"] },
 ] as const
 
 export async function preparePackagedStop(home: string, uid: number, gid: number) {
   const project = await mkdtemp("/tmp/activity-stop-")
   const config = join(home, "stop-config")
   const report = join(home, "sidecar-report.json")
-  const llms = await Promise.all(workloads.map(async (workload) => ({
-    ...workload, llm: await fakeLLM([{ name: "process_control", args: { action: "start", argv: workload.argv, mode: "pipe" } }]),
+  const llm = await fakeLLM(workloads.map((workload) => ({
+    name: "process_control", args: { action: "start", argv: workload.argv, mode: "pipe" },
   })))
-  const closeProviders = () => llms.forEach(({ llm }) => llm.stop())
+  const closeProviders = () => llm.stop()
   try {
     // The separate workload UID needs to traverse the disposable working directory.
     await chmod(project, 0o755)
@@ -25,7 +25,7 @@ export async function preparePackagedStop(home: string, uid: number, gid: number
     await mkdir(config, { mode: 0o755 })
     await chown(config, uid, gid)
     await writeFile(join(config, "orchestra.json"), JSON.stringify({
-      provider: Object.fromEntries(llms.map(({ providerID, llm }) => [providerID, { ...provider(llm.url).test, id: providerID }])),
+      provider: { test: { ...provider(llm.url).test, id: "test" } },
       model: "test/test-model", default_agent: "campaign",
       agent: { campaign: { mode: "primary", permission: { "*": "allow" } } },
       permission: { "*": "allow" }, plugin: [], formatter: false, share: "disabled",
@@ -68,32 +68,38 @@ export async function preparePackagedStop(home: string, uid: number, gid: number
         assert.ok(response.ok, "Packaged sidecar " + path + " returned HTTP " + response.status)
         return response.json() as Promise<T>
       }
-      async function start(workload: (typeof workloads)[number]) {
+      async function start() {
         const session = await api<{ data: { id: string } }>("/api/session", {
-          agent: "campaign", model: { providerID: workload.providerID, id: "test-model" }, location: { directory: project },
+          agent: "campaign", model: { providerID: "test", id: "test-model" }, location: { directory: project },
         })
         const sessionURL = "/api/session/" + session.data.id
         await api(sessionURL + "/prompt", {
           prompt: { text: "Start the isolated Activity Monitor demonstration workload." }, resume: true,
         })
-        await waitFor("process_control completion for " + workload.executable, async () => {
-          const messages = await api<{ data: { content?: { type: string; name?: string; state?: { status?: string } }[] }[] }>(
+        const completed = await waitFor("both concurrent process_control completions", async () => {
+          const messages = await api<{ data: { content?: { type: string; id?: string; name?: string; state?: { status?: string } }[] }[] }>(
             sessionURL + "/message?order=asc&limit=100",
           )
-          const tool = messages.data.flatMap((message) => message.content ?? []).find((part) =>
+          const tools = messages.data.flatMap((message) => message.content ?? []).filter((part) =>
             part.type === "tool" && part.name === "process_control")
-          assert.notEqual(tool?.state?.status, "error", "Installed sidecar failed to start " + workload.executable)
-          return tool?.state?.status === "completed" ? true : undefined
+          assert.equal(tools.length, 2, "One model response must emit both process_control calls")
+          assert.ok(tools.every((tool) => tool.state?.status !== "error"), "Installed sidecar failed to start a workload")
+          return tools.every((tool) => tool.state?.status === "completed") ? tools : undefined
         })
         const snapshot = await api<ActivityMonitor.Snapshot>("/api/activity")
-        const record = snapshot.records.find((entry) => entry.sessionID === session.data.id && entry.executable === workload.executable)
-        assert.ok(record?.supervisorID?.startsWith("isolated:"), "Workload must belong to the isolated Omni cohort")
-        assert.equal(record.tool, "process_control")
-        assert.equal(record.state, "alive")
-        return record
+        const records = workloads.map((workload) => {
+          const record = snapshot.records.find((entry) => entry.sessionID === session.data.id && entry.executable === workload.executable)
+          assert.ok(record?.supervisorID?.startsWith("isolated:"), "Workload must belong to the isolated Omni cohort")
+          assert.equal(record.tool, "process_control")
+          assert.equal(record.state, "alive")
+          return record
+        })
+        assert.deepEqual(new Set(records.map((record) => record.callID)).size, 2, "Concurrent calls must have distinct call IDs")
+        assert.deepEqual(new Set(completed.map((tool) => tool.id)).size, 2, "Completed tools must have distinct call IDs")
+        assert.deepEqual(new Set(records.map((record) => record.callID)), new Set(completed.map((tool) => tool.id)))
+        return records
       }
-      const selectedRecord = await start(workloads[0])
-      const keptRecord = await start(workloads[1])
+      const [selectedRecord, keptRecord] = await start()
       assert.notEqual(selectedRecord.pid, keptRecord.pid)
       assert.notEqual(selectedRecord.supervisorID, keptRecord.supervisorID)
       const snapshot = await api<ActivityMonitor.Snapshot>("/api/activity")

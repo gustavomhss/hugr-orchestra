@@ -9,6 +9,7 @@ type DialogMode = "cancel" | "confirm"
 const chapter = '[data-component="orchestra-chapter"][data-chapter="activity"]'
 const panel = `${chapter} #activity-panel[role="tabpanel"]`
 const moveSection = `${panel} [data-testid="activity-move-section"]`
+const moveFeedback = `${moveSection} :is([role="status"], [role="alert"])`
 const attestationSection = `${panel} section[aria-label="Attest landed commits"]`
 
 const tabs = [
@@ -209,6 +210,15 @@ export async function exercisePackagedMonitor(input: {
       await dwell()
     }
 
+    const stop = input.prepareStop === undefined ? undefined : await stopTrees(await input.prepareStop())
+    if (stop) {
+      const captured = await screenshot("monitor-stop-submitted.png", button(panel, stopControl))
+      assert.ok(captured, "Expected the packaged Monitor Stop submission screenshot")
+      screenshots.push(captured)
+      await dwell()
+      await setFilter("")
+    }
+
     await click("return to IN/OUT", select(`${chapter} #activity-tab-6`))
     const original = await waitFor("registered XLSX row in its Original state", () => evaluate<{ hash: string; size: string; state: string }>(`(() => {
       const row = ${artifactRow}
@@ -255,14 +265,6 @@ export async function exercisePackagedMonitor(input: {
     screenshots.push(await screenshot("monitor-attestation-recorded.png", select(`${attestationSection} [role="status"]`)))
     await dwell()
 
-    const stop = input.prepareStop === undefined ? undefined : await stopTrees(await input.prepareStop())
-    if (stop) {
-      const captured = await screenshot("monitor-stop-submitted.png", button(panel, stopControl))
-      assert.ok(captured, "Expected the packaged Monitor Stop submission screenshot")
-      screenshots.push(captured)
-      await dwell()
-    }
-
     return {
       rendererURL, tabLabels: labels, panels, screenshots: screenshots.filter((name) => name !== undefined),
       ...(stop ? { stop } : {}),
@@ -273,9 +275,11 @@ export async function exercisePackagedMonitor(input: {
     const startup = await evaluate(`({ url: location.href, width: innerWidth,
       heads: [...document.querySelectorAll("h1,h2,[role=alert]")].map((item) => item.innerText).slice(0, 8),
       statuses: [...document.querySelectorAll('section[aria-label="Attest landed commits"] [role="status"]')].map((item) => item.innerText),
+      moveState: (${artifactRow})?.cells[1]?.innerText,
+      moveFeedback: [...document.querySelectorAll(${JSON.stringify(moveFeedback)})].map((item) => item.innerText).slice(0, 4),
       text: document.body.innerText.slice(0, 900) })`).catch(() => undefined)
     console.error("Packaged Monitor renderer at failure", JSON.stringify(startup))
-    await screenshot("monitor-at-failure.png", "document.body").catch(() => undefined)
+    await screenshot("monitor-at-failure.png", `${select(moveFeedback)} ?? (${artifactRow}) ?? document.body`).catch(() => undefined)
     throw error
   } finally {
     cdp.close()
