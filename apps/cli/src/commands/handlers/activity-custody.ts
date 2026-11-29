@@ -124,7 +124,7 @@ export async function launch(args: readonly string[]) {
     if (readPeer) {
       const stopConnections = new Set<Socket>()
       const stopTasks = new Set<Promise<void>>()
-      const stopServer = Net.createServer({ allowHalfOpen: true }, (connection) => {
+      const stopServer = Net.createServer((connection) => {
         connection.on("error", () => connection.destroy())
         if (stopConnections.size >= 32) { connection.destroy(); return }
         // Bun exposes the descriptor on the raw net socket handle before HTTP wraps it.
@@ -133,34 +133,39 @@ export async function launch(args: readonly string[]) {
           ?? Reflect.get(connection, "fd")
         const peer = typeof fd === "number" && Number.isInteger(fd) && fd >= 0 ? readPeer(fd) : undefined
         if (!peer) { connection.destroy(); return }
-        const chunks: Buffer[] = []
+        const frame = Buffer.alloc(ActivityStopBootstrap.maxConsumeBytes + 2)
         let size = 0
         const timer = setTimeout(() => connection.destroy(), 5_000)
         stopConnections.add(connection)
         connection.once("close", () => {
+          frame.fill(0)
           clearTimeout(timer)
           stopConnections.delete(connection)
         })
-        connection.on("data", (bytes: Buffer) => {
-          size += bytes.length
-          if (size > 1024) { connection.destroy(); return }
-          chunks.push(bytes)
-        })
-        connection.once("end", () => {
-          if (connection.destroyed) return
+        const receive = (bytes: Buffer) => {
+          size += bytes.copy(frame, size, 0, Math.min(bytes.length, frame.length - size))
+          if (size < 2) return
+          const length = frame.readUInt16BE(0)
+          if (length === 0 || length > ActivityStopBootstrap.maxConsumeBytes) { connection.destroy(); return }
+          if (size < 2 + length) return
+          // One length-prefixed request per connection. Close after its decision without reading another frame.
+          connection.off("data", receive)
+          connection.pause()
           const task = (async () => {
             try {
-              const text = new TextDecoder("utf-8", { fatal: true }).decode(Buffer.concat(chunks))
-              if (text.indexOf("\n") !== text.length - 1 || text.length === 0) { connection.end("0"); return }
-              const request = ActivityStopCredential.decodeConsume(JSON.parse(text.slice(0, -1)))
+              const text = new TextDecoder("utf-8", { fatal: true }).decode(frame.subarray(2, 2 + length))
+              const request = ActivityStopCredential.decodeConsume(JSON.parse(text))
               const accepted = request && await stopCredential.consume(request, peer)
               connection.end(accepted ? "1" : "0")
             } catch {
               connection.end("0")
+            } finally {
+              frame.fill(0)
             }
           })().finally(() => stopTasks.delete(task))
           stopTasks.add(task)
-        })
+        }
+        connection.on("data", receive)
       })
       const stopIdentity: { value?: Stats } = {}
       yield* Effect.addFinalizer(() => Effect.promise(async () => {

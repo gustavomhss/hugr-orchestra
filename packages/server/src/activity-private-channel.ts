@@ -170,8 +170,8 @@ export async function acquire(
       const decoded = parseBody(body)
       if (request.signal.aborted) return forbidden()
       if (stopCredentialIssue && stopCredential) {
-        const issue = decodeStopCredential(decoded, false)
-        if (!issue || !("expiresAt" in issue)) return forbidden()
+        const issue = decodeStopCredentialIssue(decoded)
+        if (!issue) return forbidden()
         const token = stopCredential.issue(issue)
         if (!token) return forbidden()
         const json = JSON.stringify({ token })
@@ -235,17 +235,15 @@ export async function acquire(
   }
 }
 
-function decodeStopCredential(value: unknown, consume: boolean): ActivityStopCredential.Issue | ActivityStopCredential.Consume | undefined {
+function decodeStopCredentialIssue(value: unknown): ActivityStopCredential.Issue | undefined {
   if (!value || typeof value !== "object" || Array.isArray(value)) return undefined
   const record = value as Record<string, unknown>
-  const keys = consume ? ["sidecarSessionID", "pid", "startTicks", "previewDigest", "token"] :
-    ["sidecarSessionID", "pid", "startTicks", "previewDigest", "expiresAt"]
+  const keys = ["sidecarSessionID", "pid", "startTicks", "previewDigest", "expiresAt"]
   if (Object.keys(record).length !== keys.length || keys.some((key) => !Object.hasOwn(record, key)) ||
     typeof record.sidecarSessionID !== "string" || typeof record.pid !== "number" || typeof record.startTicks !== "string" ||
     typeof record.previewDigest !== "string") return undefined
   const scope = { sidecarSessionID: record.sidecarSessionID, pid: record.pid, startTicks: record.startTicks,
     previewDigest: record.previewDigest }
-  if (consume) return typeof record.token === "string" ? { ...scope, token: record.token } : undefined
   return typeof record.expiresAt === "number" ? { ...scope, expiresAt: record.expiresAt } : undefined
 }
 

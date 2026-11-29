@@ -10,6 +10,7 @@ const decoder = new TextDecoder("utf-8", { fatal: true })
 const tokenLength = 64
 const socketLimit = 107
 export const maxBytes = prefix.length + 2 + tokenLength + socketLimit + ActivityPrivateChannel.sessionFrameBytes
+export const maxConsumeBytes = 1024
 
 export function consumeSocketPath(issueSocket: string) {
   return `${issueSocket}.stop`

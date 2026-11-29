@@ -39,14 +39,22 @@ export async function authenticateStopBootstrap(
   const humanID = bootstrap.humanID
   const consume = async (token: string, previewDigest: string, deadline: AbortSignal) => {
     if (deadline.aborted || await ActivityStopLocalTrust.socketIdentity(socketPath) !== socket) return false
-    const body = JSON.stringify({ token, sidecarSessionID, pid, startTicks, previewDigest }) + "\n"
+    const payload = Buffer.from(JSON.stringify({ token, sidecarSessionID, pid, startTicks, previewDigest }))
+    if (payload.length > ActivityStopBootstrap.maxConsumeBytes) return false
+    const body = Buffer.alloc(payload.length + 2)
+    body.writeUInt16BE(payload.length, 0)
+    payload.copy(body, 2)
+    payload.fill(0)
     const accepted = await new Promise<boolean>((resolve) => {
-      if (deadline.aborted) return resolve(false)
+      if (deadline.aborted) {
+        body.fill(0)
+        return resolve(false)
+      }
       const outgoing = createConnection(socketPath)
       let acceptance: boolean | undefined
       const abort = () => outgoing.destroy()
       deadline.addEventListener("abort", abort, { once: true })
-      outgoing.once("connect", () => outgoing.end(body))
+      outgoing.once("connect", () => outgoing.write(body, () => body.fill(0)))
       outgoing.on("data", (bytes: Buffer) => {
         if (acceptance !== undefined || bytes.length !== 1 || bytes[0] !== 0x31) {
           acceptance = false
@@ -57,6 +65,7 @@ export async function authenticateStopBootstrap(
       })
       outgoing.once("error", () => { acceptance = false })
       outgoing.once("close", () => {
+        body.fill(0)
         deadline.removeEventListener("abort", abort)
         resolve(acceptance === true)
       })
