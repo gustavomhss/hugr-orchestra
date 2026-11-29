@@ -125,7 +125,7 @@ export function registeredCheckoutSource(input: {
           objectIdentity: checkout.observation.identity!,
           directory: checkout.directory,
         })),
-      } satisfies Omit<Observation, "isCurrent">,
+      } satisfies Omit<Observation, "isCurrent" | "target">,
     }
   })
 
