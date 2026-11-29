@@ -8,6 +8,7 @@ import { ProjectSchema } from "../../project/schema"
 import { ProjectDirectoryTable, ProjectTable } from "../../project/sql"
 import { AbsolutePath } from "../../schema"
 import type { WorktreeProvider } from "./worktree-provider"
+import { ArtifactWorktreeOptInTable } from "./worktree-placement.sql"
 
 type Registration = Awaited<ReturnType<NonNullable<WorktreeProvider["registrations"]>>>[number]
 
@@ -35,6 +36,8 @@ export function install(database: Database.Interface, registrations: readonly Re
       if (!project) yield* tx.insert(ProjectTable).values({ id: projectID, worktree: repository, vcs: "git", sandboxes: [] }).run()
       if (!existing.length) yield* tx.insert(ProjectDirectoryTable).values({ project_id: projectID, directory,
         registration_id: item.registrationID, strategy: "git_worktree", type: "git_worktree" }).run()
+      // A manifest entry is the administrator's explicit opt-in, including before the first publication.
+      yield* tx.insert(ArtifactWorktreeOptInTable).values({ registration_id: item.registrationID }).onConflictDoNothing().run()
     }
   }), { behavior: "immediate" })
 }

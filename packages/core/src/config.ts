@@ -226,7 +226,7 @@ const makeLayer = (protectedDirectories: ReadonlySet<string> = new Set()) => Lay
     // Read configuration once when this location opens. Later calls reuse these
     // values until the location is reopened.
     // An authenticated custody registration permits native artifacts, not traversal of protected project config.
-    const protectedLocation = location.workspaceID === undefined && protectedDirectories.has(location.directory)
+    const protectedLocation = protectedDirectories.has(location.directory)
     const discovered = locationIsGlobal || protectedLocation
       ? []
       : yield* fs

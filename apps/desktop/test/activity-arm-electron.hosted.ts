@@ -589,7 +589,7 @@ async function child() {
     permission: { "*": "allow" }, plugin: [], formatter: false, share: "disabled" }))
   const diagnostics: string[] = []
   const capture = (message: string) => {
-    const tokens = message.match(/config-discovery-failed|EACCES|EPERM|[A-Za-z][A-Za-z0-9_.-]*(?:Error|Exception)|[A-Za-z0-9_./-]+\.ts:\d+:\d+|booting location services/gi) ?? []
+    const tokens = message.match(/native-document-(?:started|authorized|worked|published|failure)|artifact_unavailable|artifact_not_found|artifact_corrupt|invocation_binding_mismatch|invocation_binding_missing|target_denied|unsupported_schema|unsupported_operation|acquisition_failed|outcome_unknown|quota_exceeded|config-discovery-failed|EACCES|EPERM|[A-Za-z][A-Za-z0-9_.-]*(?:Error|Exception)|[A-Za-z0-9_./-]+\.ts:\d+:\d+|booting location services/gi) ?? []
     diagnostics.push(...tokens.slice(0, 8))
     if (diagnostics.length > 40) diagnostics.splice(0, diagnostics.length - 40)
   }
@@ -632,7 +632,7 @@ async function child() {
       const kind = typeof response?._tag === "string" && /^[A-Za-z.]{1,80}$/.test(response._tag) ? response._tag : "unclassified"
       throw new Error(`protected session prompt HTTP ${prompted.status}; kind ${kind}; sidecar kinds: ${diagnostics.join(", ")}`)
     }
-    const sheetObservation = { http: 0, messages: [] as { type?: string; error?: string; parts: { type: string; name?: string; status?: string; error?: string }[] }[] }
+    const sheetObservation = { http: 0, messages: [] as { type?: string; error?: string; parts: { type: string; name?: string; status?: string; error?: string; errorType?: string; errorLength?: number; stateKeys?: string[] }[] }[] }
     await waitFor("native sheet_edit in the installed sidecar", async () => {
       const response = await api(`/api/session/${sessionInfo.id}/message?order=asc&limit=200`)
       sheetObservation.http = response.status
@@ -641,7 +641,10 @@ async function child() {
       sheetObservation.messages = messages.map((message) => ({ type: message.type,
         error: message.error?.type === "unknown" ? ["unknown", ...(message.error.message?.match(/EACCES|EPERM|[A-Za-z][A-Za-z0-9_.-]*(?:Error|Exception)/g) ?? [])].join(":") : undefined,
         parts: (message.content ?? []).map((part) => ({ type: part.type, name: part.name, status: part.state?.status,
-          error: part.state?.error?.message?.match(/Native artifact operation failed|permission_denied|Tool execution failed|artifact_unavailable|artifact_not_found|artifact_corrupt|invocation_binding_mismatch|invocation_binding_missing|target_denied|unsupported_schema|unsupported_operation|acquisition_failed|outcome_unknown|connection_unavailable|authentication_required|authentication_revoked|ambiguous_target|stale_descriptor|quota_exceeded|EACCES|EPERM|ToolSafety|[A-Za-z][A-Za-z0-9_.-]*(?:Error|Exception)/g)?.join(":") })) }))
+          stateKeys: part.state ? Object.keys(part.state).sort() : undefined,
+          errorType: part.state?.error ? typeof part.state.error : undefined,
+          errorLength: typeof part.state?.error?.message === "string" ? part.state.error.message.length : undefined,
+          error: part.state?.error?.message?.match(/Invalid tool input|Tool safety HOLD|Native artifact operation failed|permission_denied|Tool execution failed|artifact_unavailable|artifact_not_found|artifact_corrupt|invocation_binding_mismatch|invocation_binding_missing|target_denied|unsupported_schema|unsupported_operation|acquisition_failed|outcome_unknown|connection_unavailable|authentication_required|authentication_revoked|ambiguous_target|stale_descriptor|quota_exceeded|EACCES|EPERM|ToolSafety|[A-Za-z][A-Za-z0-9_.-]*(?:Error|Exception)/g)?.join(":") })) }))
       const sheet = messages.flatMap((message) => message.content ?? []).find((part) => part.type === "tool" && part.name === "sheet_edit")
       if (sheet?.state?.status === "error") throw new Error("sheet tool failed")
       return sheet?.state?.status === "completed" || undefined

@@ -5,10 +5,12 @@ import { Capability } from "@orchestra/schema/capability"
 import { Project } from "@orchestra/schema/project"
 import { AbsolutePath } from "@orchestra/schema/schema"
 import { SessionID } from "@orchestra/schema/session-id"
+import { WorkspaceID } from "@orchestra/schema/workspace-id"
 import { SessionMessage } from "@orchestra/schema/session-message"
 import { eq, sql } from "drizzle-orm"
 import { Effect } from "effect"
 import { ArtifactWorktreePlacement } from "../src/capability/artifact/worktree-placement"
+import { ArtifactWorktreeProvision } from "../src/capability/artifact/worktree-provision"
 import { ArtifactWorktreePlacementTable } from "../src/capability/artifact/worktree-placement.sql"
 import { CapabilityArtifactTable } from "../src/capability/sql"
 import { Database } from "../src/database/database"
@@ -101,6 +103,8 @@ test("protected destination keeps the global session owner and requires the exac
       location: { directory: AbsolutePath.make(path.join(directory.path, "other")) } }))).toBeUndefined()
     expect(yield* database.db.transaction((tx) => placement.candidate(tx, { ...owner,
       projectID: Project.ID.make("foreign-project") }))).toBeUndefined()
+    expect(yield* database.db.transaction((tx) => placement.candidate(tx, { ...owner,
+      location: { directory: worktree, workspaceID: WorkspaceID.make("wrk_other") } }))).toBeUndefined()
     expect(yield* database.db.transaction((tx) => placement.admit(tx, candidate!.id, owner))).toBe(true)
     const ref = Capability.ArtifactRef.make({ id: Capability.ArtifactID.create(), revision: 0 })
     yield* database.db.insert(CapabilityArtifactTable).values({ ...ref, kind: "sheet", mime: "text/csv", hash: "b".repeat(64), bytes: 1,
@@ -112,4 +116,24 @@ test("protected destination keeps the global session owner and requires the exac
       .where(eq(ProjectDirectoryTable.registration_id, candidate!.id)).run()
     expect(yield* placement.resolve(ref)).toEqual({ state: "unavailable" })
   }).pipe(Effect.provide(Database.layerFromPath(path.join(directory.path, "protected.sqlite")))))
+})
+
+test("authenticated provisioning opts in before first publication and rejects collisions", async () => {
+  await using directory = await tmpdir()
+  await Effect.runPromise(Effect.gen(function* () {
+    const database = yield* Database.Service
+    const placement = ArtifactWorktreePlacement.make(database)
+    const target = { registrationID: "protected-registration", projectID: "protected-project",
+      directory: path.join(directory.path, "worktree"), repository: path.join(directory.path, "repository") }
+    const owner = { projectID: Project.ID.global, location: { directory: AbsolutePath.make(target.directory) },
+      sessionID: SessionID.create(), agentID: Agent.ID.make("actor") }
+    expect(yield* database.db.transaction((tx) => placement.selected(tx, owner))).toBeUndefined()
+    yield* ArtifactWorktreeProvision.install(database, [target])
+    expect(yield* database.db.transaction((tx) => placement.selected(tx, owner)))
+      .toEqual({ id: target.registrationID, projectID: target.projectID })
+    const conflict = yield* ArtifactWorktreeProvision.install(database, [{ ...target, registrationID: "other-registration" }]).pipe(Effect.exit)
+    expect(conflict._tag).toBe("Failure")
+    expect(yield* database.db.transaction((tx) => placement.selected(tx, owner)))
+      .toEqual({ id: target.registrationID, projectID: target.projectID })
+  }).pipe(Effect.provide(Database.layerFromPath(path.join(directory.path, "provision.sqlite")))))
 })

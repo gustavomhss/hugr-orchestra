@@ -92,7 +92,7 @@ const makeLayer = (protectedDirectories: ReadonlySet<string> = new Set()) => Lay
 
     const observe = Effect.fn("InstructionContext.observe")(function* () {
       // Protected custody locations admit native documents but do not expose project instruction files.
-      const protectedLocation = location.workspaceID === undefined && protectedDirectories.has(location.directory)
+      const protectedLocation = protectedDirectories.has(location.directory)
       const start = protectedLocation ? location.directory : yield* fs.resolve(location.directory)
       const stop = protectedLocation ? start : yield* fs.resolve(location.project.directory)
       const turn = yield* SystemContextRegistry.Turn
