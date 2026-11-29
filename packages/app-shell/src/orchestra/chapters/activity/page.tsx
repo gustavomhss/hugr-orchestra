@@ -82,7 +82,9 @@ export default function ActivityPage(_props: ChapterPageProps) {
               tabindex={state.tab === name ? 0 : -1}
               aria-selected={state.tab === name}
               aria-controls="activity-panel"
-              onClick={() => setState({ tab: name, measureOnMount: false })}
+              onClick={() => {
+                if (state.tab !== name) setState({ tab: name, measureOnMount: false })
+              }}
             >
               {name}
             </button>

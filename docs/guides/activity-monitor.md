@@ -1,6 +1,6 @@
 # Activity monitor
 
-Open **Extensions → Monitor**. The page belongs to the selected server and opens without choosing a project.
+In the Orchestra window, open **Extensions → Monitor**. The page belongs to the selected server and opens in **Trees**, even when no project is selected. Each other tab loads when you select it.
 
 **Worktrees** reads that server’s registered Git project directories. Only entries
 recorded with the `git_worktree` strategy appear. It lists paths and project IDs;
