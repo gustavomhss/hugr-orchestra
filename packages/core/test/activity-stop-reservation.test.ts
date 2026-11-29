@@ -97,3 +97,18 @@ test("rejects noncanonical, unauthorized, and inconsistent inputs without reserv
     expect(yield* Effect.promise(() => ledger.reserve(request))).toBeDefined()
   }).pipe(Effect.provide(Database.layerFromPath(path.join(directory.path, "stop.sqlite"))), Effect.scoped))
 })
+
+test("propagates storage errors instead of claiming a reservation or settlement", async () => {
+  await using directory = await tmpdir()
+  await Effect.runPromise(Effect.gen(function* () {
+    const database = yield* Database.Service
+    const actions = yield* ActivityActionLedger.make
+    const target = yield* actions.record(observation("tree-a", "1:1"))
+    const ledger = ActivityStopReservation.make(database)
+    yield* database.db.run("DROP TABLE activity_stop_reservation_target")
+    const request = { scope, humanID: "human", targets: [entry("tree-a", "1:1", target.generation)] }
+    expect(yield* Effect.promise(() => ledger.reserve(request).then(() => false, () => true))).toBe(true)
+    yield* database.db.run("DROP TABLE activity_stop_reservation")
+    expect(yield* Effect.promise(() => ledger.finish("missing", "not-dispatched").then(() => false, () => true))).toBe(true)
+  }).pipe(Effect.provide(Database.layerFromPath(path.join(directory.path, "stop.sqlite"))), Effect.scoped))
+})
