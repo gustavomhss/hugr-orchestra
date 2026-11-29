@@ -17,7 +17,10 @@ for (const profile of ["audit", "diligence"] as const) {
         { id: "compliance", name: "skill", input: { name: "lucy-audit-compliance" } },
         { id: "artifact", name: "skill", input: { name: "lucy-review-artifact" } },
         { id: "variant", name: "skill", input: { name: "lucy-audit-variant" } },
-        ...(profile === "audit" ? [{ id: "diligence", name: "skill", input: { name: "lucy-audit-diligence" } }] : []),
+        ...(profile === "audit" ? [
+          { id: "audit", name: "skill", input: { name: "lucy-audit" } },
+          { id: "diligence", name: "skill", input: { name: "lucy-audit-diligence" } },
+        ] : []),
         { id: "read", name: "read", input: { filePath: sourcePath } },
         { id: "grep", name: "grep", input: { pattern: "sharedValue" } },
         { id: "glob", name: "glob", input: { pattern: "**/*" } },
@@ -37,6 +40,10 @@ for (const profile of ["audit", "diligence"] as const) {
         expect(scope?.scope.tools).toContain("review_history")
         for (const name of ["lucy-audit-compliance", "lucy-review-artifact", "lucy-audit-variant"])
           expect(scope?.scope.skills.allow).not.toContain(name)
+        if (profile === "audit") {
+          expect((yield* completed(host, report.sessionID, "audit")).text).toContain('name="lucy-audit"')
+          expect(scope?.held).toContain("lucy-audit")
+        }
         const events = yield* native(host, report.sessionID)
         for (const id of ["compliance", "artifact", "variant", ...(profile === "audit" ? ["diligence"] : []), "read", "grep", "glob", "atlas"]) {
           const event = events.find((call) => call.toolCallID === id)
@@ -99,9 +106,10 @@ for (const at of ["lens", "verify"] as const) {
   test(`H08 ${at} children preserve their source access and never inherit lead forensics/history`, () => {
     expectSpawn(import.meta.path)
     return Effect.runPromise(run((root) => {
+      const entry = at === "lens" ? "lucy-lens-correctness-logic" : "lucy-review-prove-property"
       const provider = script((brief) => [code,
-        ...(at === "verify" || brief.includes("Stage: hunt, lens correctness-logic,")
-          ? [{ id: "own-leaf", name: "skill", input: { name: "lucy-lens-correctness-logic-invariants" } }] : []),
+        ...(brief.includes(`name="${entry}"`)
+          ? [{ id: "own-entry", name: "skill", input: { name: entry } }] : []),
         { id: "forensics", name: "skill", input: { name: "lucy-audit-forensics" } },
         { id: "audit", name: "skill", input: { name: "lucy-audit" } },
         { id: "security", name: "skill", input: { name: "lucy-lens-security-agents" } },
@@ -112,7 +120,7 @@ for (const at of ["lens", "verify"] as const) {
         const report = decoded(yield* host.invoke(request("child-" + at, "diligence")))
         expect(report.status).toBe("completed")
         expect(provider.started.size).toBeGreaterThan(0)
-        const own = []
+        let own = 0
         for (const id of provider.started) {
           expect(id).not.toBe(report.sessionID)
           yield* completed(host, id, code.id)
@@ -120,15 +128,18 @@ for (const at of ["lens", "verify"] as const) {
           expect(scope?.scope.skills.allow).not.toContain("lucy-audit-forensics")
           expect(scope?.scope.tools).not.toContain("review_history")
           const events = yield* native(host, id)
-          if (events.some((event) => event.toolCallID === "own-leaf")) {
-            expect((yield* completed(host, id, "own-leaf")).text).toContain('name="lucy-lens-correctness-logic-invariants"')
-            expect(scope?.scope.skills.allow).toContain("lucy-lens-correctness-logic-invariants")
-            own.push(id)
+          if (scope?.scope.skills.entry === entry) {
+            const attempt = events.find((event) => event.toolCallID === "own-entry")
+            expect(attempt?.state.status, attempt?.text).toBe("error")
+            expect(attempt?.text).toContain("already in this Session's context")
+            expect(attempt?.providerExecuted).not.toBe(true)
+            expect(scope.held).toContain(entry)
+            own += 1
           }
           for (const name of ["forensics", "audit", "security", "history"])
             expect(events.find((event) => event.toolCallID === name)?.state.status).toBe("error")
         }
-        expect(own.length).toBeGreaterThan(0)
+        expect(own).toBeGreaterThan(0)
       }), variantAdapter(provider.stream))
     }))
   }, 150_000)
