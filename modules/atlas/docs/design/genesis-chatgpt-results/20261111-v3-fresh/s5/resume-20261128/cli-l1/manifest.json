@@ -1,17 +1,17 @@
 {
   "schema": "cli-l1-candidate/v1",
-  "status": "NEW_UNEVALUATED",
+  "status": "PARTIALLY_REVIEWED",
   "baseline_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
   "baseline_tree": "a522a53e5f046f1758151b0f558531bbded04592",
   "source_population": 162,
   "body_provenance": "new candidate, no claim of recovered original or earlier judgment",
-  "review": "requires independent assessment of exact files and criteria",
+  "review": "Role and first entrypoints section passed both reviewers. Remaining sections and whole-body criteria require assessment.",
   "source_receipt": "source observations only, no execution or acceptance",
   "files": [
     {
       "path": "body.md",
-      "byte_length": 13901,
-      "sha256": "373d2b7d9d11d9bd23b76dbf28bb98d885b7088fcec6b44b2f3876c74dd9b10c"
+      "byte_length": 14053,
+      "sha256": "441c7e65f48321dd7641e648645ed51b3d8c8c6f188c763a8bfc94ad4ea471d9"
     },
     {
       "path": "inventory.json",
@@ -31,5 +31,9 @@
     "frozen_before_this_draft": true
   },
   "author_model": "gpt-6.1-terra",
-  "author_agent": "/root/platform_cli_terra"
+  "author_agent": "/root/platform_cli_terra",
+  "partial_review": {
+    "path": "review-role-entrypoints.json",
+    "sha256": "42e6160458c843a26963a9864d32582402c0a18972b104df4f6cbf8b8e8ab7e4"
+  }
 }

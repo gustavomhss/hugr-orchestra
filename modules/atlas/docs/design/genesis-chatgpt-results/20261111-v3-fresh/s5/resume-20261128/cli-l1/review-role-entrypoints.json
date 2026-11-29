@@ -1,0 +1,82 @@
+{
+  "schema": "s5-cli-l1-staged-semantic-review/v1",
+  "baseline": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+  "parent_candidate_commit": "30f3e5edeaf3f3e036cc80be1672f24aef2d5ee0",
+  "previous_body_sha256": "373d2b7d9d11d9bd23b76dbf28bb98d885b7088fcec6b44b2f3876c74dd9b10c",
+  "candidate_body_sha256": "441c7e65f48321dd7641e648645ed51b3d8c8c6f188c763a8bfc94ad4ea471d9",
+  "oracle_sha256": "31c21f38a3c6f9f66228ab0f68cb15373d79a99f7afc50b24b74895a9cc01f0f",
+  "scope": "Role and first entrypoints, its five paragraphs only",
+  "state": "SECTION_PAIRED_PASS",
+  "paragraphs": [
+    {
+      "unit": "1A",
+      "bytes_without_trailing_newline": 809,
+      "sha256": "f14d81681a44087c614a5510d0dcb26a053d28392c01e4e852a8d2d99fecd0ef",
+      "J1": "PASS",
+      "J2": "PASS"
+    },
+    {
+      "unit": "1B",
+      "bytes_without_trailing_newline": 687,
+      "sha256": "2cb211c263bbd987feef711059a781649dbd6776f050efb9a1730cf7384b1d8c",
+      "J1": "PASS",
+      "J2": "PASS"
+    },
+    {
+      "unit": "1C",
+      "bytes_without_trailing_newline": 748,
+      "sha256": "e01fafcbbd03ba4515b0a1e249e086fa97141390dceee972af3eb2df4f189a93",
+      "J1": "PASS",
+      "J2": "PASS"
+    },
+    {
+      "unit": "1D",
+      "bytes_without_trailing_newline": 577,
+      "sha256": "4ac1e3134e317a99c5ce432622c4974719589ad88213cb41e0bdc52224ec6deb",
+      "J1": "PASS",
+      "J2": "PASS"
+    },
+    {
+      "unit": "1E",
+      "bytes_without_trailing_newline": 717,
+      "sha256": "43925432a792912d374433720568656d34632b36cc76b79f507810daeff92733",
+      "J1": "PASS",
+      "J2": "PASS"
+    }
+  ],
+  "original_1a_receipt": "review-batch-1a.json",
+  "revisions": {
+    "1B": {
+      "initial_J1": "FIX-FIRST",
+      "initial_J2": "FIX-FIRST",
+      "previous_paragraph_sha256": "8c8c845d0204561a4d87ff88b865074b3c542e1586906192b8d9ce39be6f88c9",
+      "correction": "Cited R01 and R13 and specified the cases in which the compiled preflight continues or exits."
+    },
+    "1E": {
+      "previous_paragraph_sha256": "1bd0cc6f377b8aca516c63c8c6453e65cec34a8a5c19d3819d63d6e1c65ad821",
+      "correction": "Distinguished attached and local directory input and scoped the exit-code statement to headless execution."
+    }
+  },
+  "reviewers": [
+    {
+      "id": "/root/platform_terra_execution/cli_batch_j1",
+      "1B": "PASS — 1B. As referências agora incluem as fontes do comando de desenvolvimento e do wrapper. O texto distingue a configuração de build da execução e descreve o preflight condicional sem alegar instalação ou execução comprovadas.",
+      "1C": "PASS: R02 sustenta os bindings e a configuração do runtime; o texto distingue esses vínculos dos resultados dos handlers.",
+      "1D": "PASS: R07 sustenta o carregamento dos handlers, os subcomandos e a separação dos requisitos de banco.",
+      "1E": "PASS: R08–R10 sustentam a escolha do transporte, o diretório e o código de saída, sem alegar sucesso no servidor."
+    },
+    {
+      "id": "/root/platform_terra_execution/cli_batch_j2",
+      "1B": "PASS para 1B. As referências agora incluem as fontes do mapeamento e da seleção do executável, e a sequência do preflight está coerente com os trechos fornecidos. O texto distingue observações estáticas de prova de instalação ou execução.",
+      "1C": "PASS: O mapa e a composição do runtime sustentam a descrição e seus limites.",
+      "1D": "PASS: A fonte sustenta o carregamento dos handlers, os requisitos e a distinção sobre o banco.",
+      "1E": "PASS: As fontes sustentam a seleção do transporte, o diretório e o código de saída, sem presumir execução bem-sucedida."
+    }
+  ],
+  "verified_inventory_entries": 162,
+  "verified_source_excerpts": 22,
+  "full_l1_review": "OPEN",
+  "runtime_qualification": "NOT_RUN",
+  "atlas_binding": "NOT_RUN",
+  "merge_performed": false
+}
