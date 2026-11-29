@@ -1,84 +1,84 @@
 {
   "role": "Deployment qualification for the isolated Actions Linux campaign. The separate case checkout supplies the TUI baseline and published workflow. Native Orchestra executes from this pinned runtime checkout.",
-  "runtimeCommit": "10bf7d6c3a993534949ba4b49f00197f282680b8",
+  "runtimeCommit": "4bca5bb45f046cf0adbc004dddb22222a6d51e18",
   "runtimeBranch": "sol-held-resume",
-  "priorRuntime": "e1c589170bec78da0b2678352b0c7054713ac191",
+  "priorRuntime": "10bf7d6c3a993534949ba4b49f00197f282680b8",
   "guardBase": "d9785b747627c52e97b7647e94872973fb840c80",
   "relayVersion": "ccb17349-52dd-41a1-ab0b-a87e673b80c4",
   "hostQualification": [
     {
       "path": "packages/core/src/research-toolkit/probe/snapshot.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/10bf7d6c3a993534949ba4b49f00197f282680b8/packages/core/src/research-toolkit/probe/snapshot.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4bca5bb45f046cf0adbc004dddb22222a6d51e18/packages/core/src/research-toolkit/probe/snapshot.ts",
       "requirement": "Literal large Git blobs materialize through Git unpack-file inside owned scratch, preserving the immutable tree, bytes and full analyzer/probe coverage without enlarging Omni buffers or touching the source checkout."
     },
     {
       "path": "modules/maestro/coordination/src/v2/workflow/host.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/10bf7d6c3a993534949ba4b49f00197f282680b8/modules/maestro/coordination/src/v2/workflow/host.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4bca5bb45f046cf0adbc004dddb22222a6d51e18/modules/maestro/coordination/src/v2/workflow/host.ts",
       "requirement": "Only the already-authorized Task resumes the exact held assistant reply under exclusive child execution. The hosted preflight binds package proof to the active code-review ID and signed payload digest, enforces fixed named JUnit before Relay grading, and rejects a competing reply."
     },
     {
       "path": "packages/core/src/tool/task.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/10bf7d6c3a993534949ba4b49f00197f282680b8/packages/core/src/tool/task.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4bca5bb45f046cf0adbc004dddb22222a6d51e18/packages/core/src/tool/task.ts",
       "requirement": "Task rechecks agent, model and its permission, then passes the original completed assistant reply through ordinary governance settlement without admitting another provider prompt for the hosted completion."
     },
     {
       "path": "modules/maestro/coordination/src/v2/workflow/records.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/10bf7d6c3a993534949ba4b49f00197f282680b8/modules/maestro/coordination/src/v2/workflow/records.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4bca5bb45f046cf0adbc004dddb22222a6d51e18/modules/maestro/coordination/src/v2/workflow/records.ts",
       "requirement": "First durable hosted hold records exact step, reply, validation, tree and a new unpredictable challenge. A later same-position reply cannot inherit that hold."
     },
     {
       "path": "modules/maestro/coordination/src/v2/workflow/settlement.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/10bf7d6c3a993534949ba4b49f00197f282680b8/modules/maestro/coordination/src/v2/workflow/settlement.ts",
-      "requirement": "Strict hosted verification checks the effective plan receipt and challenge-bearing signed C, admits only the active exact-Tree code APPROVE, tests with checkout read-only, rejects report errors or mismatched names, and retains exact report bytes outside the checkout."
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4bca5bb45f046cf0adbc004dddb22222a6d51e18/modules/maestro/coordination/src/v2/workflow/settlement.ts",
+      "requirement": "Strict hosted verification checks the effective plan receipt and challenge-bearing signed C, admits only the active exact-Tree code APPROVE, tests with checkout read-only, validates nested Bun file/describe/testcase counters, paths and exact identities, and retains exact report bytes outside the checkout."
     },
     {
       "path": "packages/core/src/review-toolkit/repo-ci.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/10bf7d6c3a993534949ba4b49f00197f282680b8/packages/core/src/review-toolkit/repo-ci.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/4bca5bb45f046cf0adbc004dddb22222a6d51e18/packages/core/src/review-toolkit/repo-ci.ts",
       "requirement": "Exact native C uses a trusted signed attempt/job, named package test identities and holdChallenge. Native JUnit is kept in a protected host directory keyed by its SHA-256 for independent verification."
     }
   ],
   "actions": [
     {
       "purpose": "Maestro workflow/review/transfer/native package",
-      "run": 46227080130,
-      "job": 141234454577,
+      "run": 46228080869,
+      "job": 141237520659,
       "attempt": 1,
       "status": "PASS",
-      "checkoutSHA": "bb8d4e63e45e5b0f69d305714403d1003c59eebe",
-      "sourceSHA": "10bf7d6c3a993534949ba4b49f00197f282680b8",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46227080130/job/141234454577",
+      "checkoutSHA": "d6dc5da73a631c0a64efabb2b425821e695e7d23",
+      "sourceSHA": "4bca5bb45f046cf0adbc004dddb22222a6d51e18",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46228080869/job/141237520659",
       "verifiedResults": [
+        "omni positive control [eee4880c02931ca9dc4ea7f5e9514938]: pass (declared: 17 test(s) in test/v2-workflow-review.test.ts, test/v2-workflow-transfer.test.ts, test/v2-workflow-package-ci.test.ts); 463 omni spawn(s), 0 delegated.",
         " 32 pass",
-        " 0 fail",
-        "omni positive control [a76429b7c823be2241b5d04db1872e14]: pass (declared: 17 test(s) in test/v2-workflow-review.test.ts, test/v2-workflow-transfer.test.ts, test/v2-workflow-package-ci.test.ts); 463 omni spawn(s), 0 delegated."
+        " 0 fail"
       ]
     },
     {
       "purpose": "Core review scratch, exact signed receipt, Task and Relay",
-      "run": 46227080082,
-      "job": 141234454381,
+      "run": 46228079383,
+      "job": 141237515511,
       "attempt": 1,
       "status": "PASS",
-      "checkoutSHA": "d9fcb4a6cfa8b1f88d7f1ac212d6c705ddd515f1",
-      "sourceSHA": "10bf7d6c3a993534949ba4b49f00197f282680b8",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46227080082/job/141234454381",
+      "checkoutSHA": "ff5338ee2697f2f0a9ea34ec34ab0bc0c5f313df",
+      "sourceSHA": "4bca5bb45f046cf0adbc004dddb22222a6d51e18",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46228079383/job/141237515511",
       "verifiedResults": [
-        "(pass) a commit snapshot retains every byte of a blob larger than Omni's default output buffer [81.55ms]",
+        "(pass) a commit snapshot retains every byte of a blob larger than Omni's default output buffer [177.75ms]",
+        "omni positive control [cb46f58767adb92c939c4be81fd6d108]: pass (declared: 8 test(s) in test/review-toolkit/probe.test.ts); 75 omni spawn(s), 0 delegated.",
         " 30 pass",
         " 1 skip",
-        " 0 fail",
-        "omni positive control [c15acf4b06b674d79161c086da1b5c81]: pass (declared: 8 test(s) in test/review-toolkit/probe.test.ts); 75 omni spawn(s), 0 delegated."
+        " 0 fail"
       ]
     },
     {
       "purpose": "Whole workspace typecheck",
-      "run": 46227033066,
-      "job": 141234306181,
+      "run": 46228080407,
+      "job": 141237521770,
       "attempt": 1,
       "status": "PASS",
-      "checkoutSHA": "10bf7d6c3a993534949ba4b49f00197f282680b8",
-      "sourceSHA": "10bf7d6c3a993534949ba4b49f00197f282680b8",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46227033066/job/141234306181",
+      "checkoutSHA": "4bca5bb45f046cf0adbc004dddb22222a6d51e18",
+      "sourceSHA": "4bca5bb45f046cf0adbc004dddb22222a6d51e18",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46228080407/job/141237521770",
       "verifiedResults": [
         " Tasks:    31 successful, 31 total"
       ]
@@ -152,5 +152,37 @@
   "hostPermission": {
     "action": "workflow_package_verification",
     "toolScope": "Native hosted package verifier only for the fixed generated command running packages/tui/test/util/error.test.ts with a private JUnit path. Generic agent Bash remains denied."
+  },
+  "nativeBaselinePackageControl": {
+    "scope": "actual baseline only",
+    "source": "4bca5bb45f046cf0adbc004dddb22222a6d51e18",
+    "caseHead": "53a1961f486763281a5b67b0fc9b6e189e76d824",
+    "linux": true,
+    "run": 46224329396,
+    "job": 141225858435,
+    "attempt": 1,
+    "packageCases": [
+      {
+        "file": "packages/tui/test/util/error.test.ts",
+        "name": "formats native Error instances"
+      },
+      {
+        "file": "packages/tui/test/util/error.test.ts",
+        "name": "extracts message from record-like values"
+      },
+      {
+        "file": "packages/tui/test/util/error.test.ts",
+        "name": "never returns bare {} for opaque object errors"
+      },
+      {
+        "file": "packages/tui/test/util/error.test.ts",
+        "name": "handles opaque throwables with custom toString"
+      }
+    ],
+    "reportSHA256": "577b2a5841db3d8c3446f664433fabe1f3ab8653c5d763ef4f52cabfb3ab25e3",
+    "retainedReportBytes": 1157,
+    "wrongCaseSet": "RUNNER_TEST_REPORT_CASES_MISMATCH",
+    "candidate": null,
+    "judgeCalled": false
   }
 }
