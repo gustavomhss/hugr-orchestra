@@ -99,7 +99,14 @@ export function make(options: CapabilityArtifactManagementContract.Options) {
         if (!captured.ok) return yield* failure("invalid_input", "Artifact reference is invalid")
         const found = yield* resolve(captured.value.sessionID, captured.value.ref)
         // ArtifactBlobs.read verifies size, SHA-256 and MIME; any mismatch is artifact_corrupt.
-        const data = yield* storage.blobs.read(found.row.hash, found.row.bytes, found.row.mime)
+        const data = yield* db.transaction((tx) => Effect.gen(function* () {
+          const record = yield* tx.select().from(CapabilityArtifactTable).where(and(
+            eq(CapabilityArtifactTable.id, found.row.id), eq(CapabilityArtifactTable.revision, found.row.revision),
+          )).get()
+          if (!record || record.hash !== found.row.hash || record.bytes !== found.row.bytes || record.mime !== found.row.mime ||
+            JSON.stringify(record.owner) !== JSON.stringify(found.row.owner)) return yield* unavailable()
+          return yield* storage.read(record, tx)
+        }), { behavior: "immediate" })
         yield* validate(found.binding, found.target)
         return Object.freeze({ artifact: found.artifact, data })
       })
