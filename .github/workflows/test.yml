@@ -52,7 +52,10 @@ jobs:
   plan:
     if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'epic'
     name: plan
-    runs-on: ubuntu-24.04
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
     timeout-minutes: 5
     outputs:
       unit: ${{ steps.plan.outputs.unit }}
@@ -62,11 +65,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
 
-      # The planner is plain TypeScript run by Node's type stripping, so this job installs nothing else.
-      - name: Setup Node
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - name: Setup the shard runtime
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
         with:
-          node-version: "24"
+          bun-download-url: https://github.com/oven-sh/bun/releases/download/bun-v1.3.14/bun-windows-x64-baseline.zip
 
       - name: Record qualification scope
         env:
@@ -82,7 +84,23 @@ jobs:
 
       - name: Plan the shards
         id: plan
-        run: node packages/script/src/test-plan.ts plan
+        run: |
+          set -euo pipefail
+          bun packages/script/src/test-plan.ts plan
+          planned=$(sed -n 's/^unit=//p' "$GITHUB_OUTPUT" | tail -1)
+          count=$(jq '[.[] | select(.name == "windows" and .shard)] | length' <<< "$planned")
+          selected=""
+          for ((part=1; part<=count; part++)); do
+            files=$(bun packages/script/src/test-plan.ts shard packages/core windows "$part" "$count")
+            if grep -qx 'test/filesystem/watcher.test.ts' <<< "$files"; then
+              test -z "$selected"
+              selected=$(jq -c --arg shard "$part/$count" '[.[] | select(.name == "windows" and .shard == $shard)]' <<< "$planned")
+              printf '%s\n' "$files"
+            fi
+          done
+          test -n "$selected"
+          test "$(jq length <<< "$selected")" = 1
+          echo "unit=$selected" >> "$GITHUB_OUTPUT"
 
   atlas-scope:
     if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'epic'
@@ -213,7 +231,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        host: [ubuntu-24.04, windows-latest]
+        host: [windows-latest]
     runs-on: ${{ matrix.host }}
     timeout-minutes: 30
     steps:
@@ -391,6 +409,15 @@ jobs:
 
       # The job limit is 10 minutes with setup; a failed step still reaches the Turbo cache save. The Windows libs lane
       # ("other packages") carries its documented 12-minute step alongside its 15-minute job.
+      - name: Verify watcher membership on the consuming runtime
+        env:
+          WATCHER_SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          files=$(bun packages/script/src/test-plan.ts shard packages/core windows "${WATCHER_SHARD%/*}" "${WATCHER_SHARD#*/}")
+          grep -qx 'test/filesystem/watcher.test.ts' <<< "$files"
+          echo "watcher membership: test/filesystem/watcher.test.ts in $WATCHER_SHARD"
+
       - name: Run unit tests
         if: matrix.turbo
         timeout-minutes: ${{ matrix.budget && 12 || 8 }}
