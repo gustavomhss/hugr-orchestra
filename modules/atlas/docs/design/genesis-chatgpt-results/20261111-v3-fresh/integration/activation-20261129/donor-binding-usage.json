@@ -1,0 +1,40 @@
+{
+  "schema": "genesis-root-three-donors-shared-envelope/v1",
+  "attempts": 2,
+  "retries": 0,
+  "scope": "New binding of S1/S2/S3 only",
+  "receipts": [
+    {
+      "role": "J1",
+      "provider_route": "OpenAI subscription OAuth",
+      "model": "gpt-6.1-terra",
+      "terminal_usage": {
+        "inputTokens": 28266,
+        "outputTokens": 1002,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 0
+      },
+      "receipt_sha256": "d09e289a21af7cdb10781ebeeb6dc2f0046ff5ce246fc5984dabfa6d31519a2e",
+      "prompt_sha256": "2536288b530e451ae137286dfb2214b41e3705c5af6024d0741a9221a88b6c24",
+      "response_sha256": "148bd248f9b38f00110848805711e2bff812ab3120c13efbbbfc686d6468e6bb",
+      "terminal_sha256": "bc468981742be83579c10cb67bbc87878f47c90163c0a3996f665292116e99af",
+      "physical_attempts": 1
+    },
+    {
+      "role": "J2",
+      "provider_route": "OpenAI subscription OAuth",
+      "model": "gpt-6.1-terra",
+      "terminal_usage": {
+        "inputTokens": 28266,
+        "outputTokens": 1015,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 0
+      },
+      "receipt_sha256": "9e309f1403024101a750e9cd91cb11d461257102c54cc33e02fda392a28d7481",
+      "prompt_sha256": "7100027a44a57d7155e9609817677e10120b0dd2a5c59cf7a7b9f16fb5681a31",
+      "response_sha256": "6815041e6154cb5a3f8c9547dbd8f100df79b6a28188adad5464f65bc7d11eb5",
+      "terminal_sha256": "e0b027e70283d07a8eca602ed77d7dea9449471a43816f593ae80e5da6a893ff",
+      "physical_attempts": 1
+    }
+  ]
+}

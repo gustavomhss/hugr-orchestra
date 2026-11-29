@@ -1,0 +1,45 @@
+{
+  "prior_root_revision": "6692a6f1ce8ce28d48fbb7c0349389b105199d0d",
+  "schema": "genesis-ledger-additional-custody-audit/v1",
+  "originals_searched": 3,
+  "search": {
+    "orchestra_original_date_logs": {
+      "sources_read": 0,
+      "files_with_matching_original_provider_id": 0,
+      "matching_original_provider_ids": 0
+    },
+    "codex_desktop_original_date_logs": {
+      "sources_read": 3,
+      "files_with_matching_original_provider_id": 0,
+      "matching_original_provider_ids": 0
+    },
+    "mac_unified_bun_logs_scoped_original_attempt_times": {
+      "result": "bounded_query_timed_out"
+    },
+    "local_installed_orchestra_database": {
+      "has_attempt_or_envelope_tables": false
+    },
+    "named_downloaded_provider_usage_export_candidates_since_attempts": {
+      "count": 0,
+      "extensions": []
+    },
+    "ac08_live_authorization_custody": {
+      "receipt_sha256": "37492e223ff8052f2990623a0f6b640432d31c0c34a549d4bb7aa9a3d2ede29a",
+      "outcome": "PASS_TWO_NEW_REAL_PROBES",
+      "observed_attempt_states": {
+        "settled": 2
+      },
+      "scope": "two explicitly new probes"
+    }
+  },
+  "wire_custody_limit": "Pinned direct executor collects the complete response body to end, sends Responses with store=false and retains local SQLite evidence and receipt. Its later probes cannot attest earlier requests.",
+  "new_matching_authoritative_receipts": 0,
+  "original_s5_settlements_from_audit": 0,
+  "still_required": [
+    "S5 original complete usage and authorized terminal disposition keyed by original attempt, as applicable",
+    "S2/S3 historical pre-send host authorization, reservation and per-attempt lineage"
+  ],
+  "new_provider_requests": 0,
+  "replays": 0,
+  "ledger_mutations": 0
+}
