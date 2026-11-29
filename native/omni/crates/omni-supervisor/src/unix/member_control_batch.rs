@@ -68,9 +68,12 @@ impl PendingBatch {
     }
 
     pub(super) fn watch(&self, fds: &mut Vec<libc::pollfd>) {
-        fds.extend(self.pins.iter().zip(&self.outcomes).map(|(fd, outcome)| {
-            super::pollfd(if outcome.is_some() { -1 } else { fd.as_raw_fd() }, libc::POLLIN)
-        }));
+        fds.extend(
+            self.pins
+                .iter()
+                .zip(&self.outcomes)
+                .map(|(fd, outcome)| super::pollfd(if outcome.is_some() { -1 } else { fd.as_raw_fd() }, libc::POLLIN)),
+        );
     }
 
     pub(super) fn deadline(&self) -> Instant {
