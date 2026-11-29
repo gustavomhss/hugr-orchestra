@@ -55,6 +55,7 @@ import { notifySessionTabsRemoved } from "@/components/titlebar-session-events"
 import { sessionTitle } from "@/utils/session-title"
 import { scheduleConnectedMeasure } from "./measure"
 import { observeElementOffsetReconnectAware } from "./observe-element-offset"
+import { createBottomAnchoredResize } from "./resize-anchor"
 import { createTimelineProjection } from "./projection"
 import { MessageComment, TimelineRow, TimelineRowMap } from "./rows"
 import { useRevealPart } from "../capabilities"
@@ -352,17 +353,14 @@ export function MessageTimeline(props: MessageTimelineProps) {
       )
     },
   })
-  const resizeItem = virtualizer.resizeItem
-  let resizeAnchorScheduled = false
-  const anchorResizedBottom = () => {
-    if (resizeAnchorScheduled || props.hasScrollGesture()) return
-    resizeAnchorScheduled = true
-    queueMicrotask(() => {
-      resizeAnchorScheduled = false
-      if (!props.shouldAnchorBottom() || props.hasScrollGesture()) return
-      virtualizer.scrollToEnd()
-    })
-  }
+  const resizeItem = createBottomAnchoredResize(
+    virtualizer,
+    () =>
+      !!listRoot()?.isConnected &&
+      sessionKey() === ownerSessionKey &&
+      props.shouldAnchorBottom() &&
+      !props.hasScrollGesture(),
+  )
   virtualizer.resizeItem = (index, size) => {
     const item = virtualizer.measurementsCache[index]
     const previous = item ? (virtualizer.itemSizeCache.get(item.key) ?? item.size) : undefined
@@ -384,12 +382,6 @@ export function MessageTimeline(props: MessageTimelineProps) {
       })
     }
     resizeItem(index, size)
-    if (root && props.shouldAnchorBottom() && previous !== undefined && index === virtualizer.options.count - 1) {
-      const delta = size - previous
-      if (delta !== 0) virtualizer.scrollToOffset((virtualizer.scrollOffset ?? root.scrollTop) + delta)
-      return
-    }
-    if (root && props.shouldAnchorBottom()) anchorResizedBottom()
   }
   virtualizer.shouldAdjustScrollPositionOnItemSizeChange = (item) => {
     if (props.shouldAnchorBottom()) return false
