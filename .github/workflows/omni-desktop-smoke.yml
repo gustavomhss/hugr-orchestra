@@ -37,13 +37,26 @@ jobs:
         env:
           DESKTOP_PR_HEAD: ${{ inputs.source_sha }}
         run: bun test/omni-smoke/build.ts
+      - name: Archive app bundle and build provenance
+        working-directory: apps/desktop
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/activity-monitor"
+          ditto -c -k --sequesterRsrc --keepParent 'dist/mac/HuGR Orchestra Beta.app' "$RUNNER_TEMP/activity-monitor/orchestra-mac-intel.zip"
+          cp .omni-desktop-evidence/build.json "$RUNNER_TEMP/activity-monitor/"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: activity-monitor-mac-intel
+          path: ${{ runner.temp }}/activity-monitor/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
       - name: Measure startup and read the declared cache in packaged Desktop
         working-directory: packages/app-shell
         run: |
           cat > .activity-mac-proof.ts <<'TS'
           import assert from "node:assert/strict"
           import { basename, join } from "node:path"
-          import { chromium, expect } from "@playwright/test"
 
           const evidence = "../../apps/desktop/.omni-desktop-evidence"
           const build = await Bun.file(join(evidence, "build.json")).json()
@@ -67,64 +80,124 @@ jobs:
             env: { ...process.env, ORCHESTRA_TEST_ONBOARDING: "1", ORCHESTRA_DISABLE_MODELS_FETCH: "1" },
             stdout: "inherit", stderr: "inherit",
           })
+          type Target = { type: string; url: string; webSocketDebuggerUrl?: string }
+          type Request = { requestId: string; request: { method: string; url: string } }
+          type Message = { id?: number; method?: string; params?: Request; result?: unknown; error?: { message: string } }
+
+          async function waitFor<T>(label: string, read: () => Promise<T | undefined>, duration = 60_000) {
+            const deadline = performance.now() + duration
+            do {
+              const value = await read()
+              if (value !== undefined) return value
+              await Bun.sleep(100)
+            } while (performance.now() < deadline && desktop.exitCode === null)
+            throw new Error(`Timed out waiting for ${label}`)
+          }
+
           try {
-            const deadline = Date.now() + 120_000
-            while (true) {
-              const response = await fetch(`${endpoint}/json/version`, { signal: AbortSignal.timeout(1_000) }).catch(() => undefined)
-              if (response?.ok) break
-              assert.ok(Date.now() < deadline && desktop.exitCode === null, "Packaged Desktop did not expose DevTools on loopback")
-              await Bun.sleep(150)
+            const target = await waitFor("packaged renderer target", async () => {
+              const response = await fetch(`${endpoint}/json/list`, { signal: AbortSignal.timeout(1_000) }).catch(() => undefined)
+              if (!response?.ok) return
+              const targets: Target[] = await response.json()
+              return targets.find((target) => target.type === "page" && target.url.startsWith("oc://renderer/index.html") && target.webSocketDebuggerUrl)
+            }, 120_000)
+            const url = new URL(target.webSocketDebuggerUrl!)
+            assert.equal(url.protocol, "ws:")
+            assert.equal(url.hostname, "127.0.0.1")
+            assert.equal(url.port, String(port))
+            const socket = new WebSocket(url)
+            const opened = Promise.withResolvers<void>()
+            socket.addEventListener("open", () => opened.resolve(), { once: true })
+            socket.addEventListener("error", () => opened.reject(new Error("Renderer CDP socket failed")), { once: true })
+            const opening = setTimeout(() => opened.reject(new Error("Renderer CDP socket timed out")), 10_000)
+            await opened.promise.finally(() => clearTimeout(opening))
+            try {
+              const requests: (Request & { path: string })[] = []
+              const pending = new Map<number, ReturnType<typeof Promise.withResolvers<unknown>>>()
+              let sequence = 0
+              socket.addEventListener("message", ({ data }) => {
+                const message = JSON.parse(String(data)) as Message
+                if (message.id !== undefined) {
+                  const request = pending.get(message.id)
+                  if (message.error) request?.reject(new Error(message.error.message))
+                  if (!message.error) request?.resolve(message.result)
+                }
+                if (message.method === "Network.requestWillBeSent" && message.params) {
+                  const path = new URL(message.params.request.url).pathname
+                  if (["GET", "POST"].includes(message.params.request.method) && path.startsWith("/api/activity/disk")) requests.push({ ...message.params, path })
+                }
+              })
+              async function send<T>(method: string, params: Record<string, unknown> = {}) {
+                const id = ++sequence
+                const reply = Promise.withResolvers<unknown>()
+                const timeout = setTimeout(() => reply.reject(new Error(`Timed out in CDP ${method}`)), 15_000)
+                pending.set(id, reply)
+                try {
+                  socket.send(JSON.stringify({ id, method, params }))
+                  return await reply.promise as T
+                } finally {
+                  pending.delete(id)
+                  clearTimeout(timeout)
+                }
+              }
+              async function evaluate<T>(expression: string) {
+                const reply = await send<{ result: { value?: T }; exceptionDetails?: unknown }>("Runtime.evaluate", { expression, returnByValue: true })
+                assert.ok(!reply.exceptionDetails, "Renderer evaluation failed")
+                return reply.result.value
+              }
+              async function click(label: string, selector: string) {
+                const position = await waitFor(label, () => evaluate<{ x: number; y: number }>(`(() => {
+                  const button = ${selector};
+                  if (!(button instanceof HTMLButtonElement) || button.disabled || !button.getClientRects().length) return;
+                  button.scrollIntoView({ block: "nearest" });
+                  const bounds = button.getBoundingClientRect();
+                  const x = bounds.left + bounds.width / 2;
+                  const y = bounds.top + bounds.height / 2;
+                  if (!button.contains(document.elementFromPoint(x, y))) return;
+                  return { x, y };
+                })()`))
+                await send("Input.dispatchMouseEvent", { type: "mousePressed", ...position, button: "left", buttons: 1, clickCount: 1 })
+                await send("Input.dispatchMouseEvent", { type: "mouseReleased", ...position, button: "left", buttons: 0, clickCount: 1 })
+              }
+              await send("Network.enable")
+              const extensions = `document.querySelector('nav#orchestra-navigation button[aria-controls="orchestra-advanced-navigation"]')`
+              const expanded = await waitFor("Desktop sidebar", () => evaluate<string>(`${extensions}?.getAttribute("aria-expanded") ?? undefined`), 120_000)
+              const sidebarReadyMs = Math.round(performance.now() - started)
+              if (expanded === "false") await click("Extensions toggle", extensions)
+              await click("Monitor", `document.querySelector('#orchestra-advanced-navigation button[aria-label="Monitor"]')`)
+              assert.equal(requests.length, 0)
+              await click("Read cache usage", '[...document.querySelectorAll("#activity-panel button")].find((button) => button.textContent.trim() === "Read cache usage")')
+              const bytes = await waitFor("completed real cache reading", () => evaluate<number>(`(() => {
+                if (document.querySelector('[role="tab"][aria-selected="true"]')?.textContent.trim() !== "Cache") return;
+                const cell = document.querySelector('#activity-panel .activity-table tbody tr td:nth-child(3)');
+                const match = /^(\\d+) B$/.exec(cell?.textContent.trim() ?? "");
+                return match ? Number(match[1]) : undefined;
+              })()`))
+              assert.ok(Number.isSafeInteger(bytes) && bytes >= 0)
+              assert.deepEqual(requests.map((entry) => `${entry.request.method} ${entry.path}`), ["POST /api/activity/disk/cache/read"])
+              const response = await send<{ body: string; base64Encoded: boolean }>("Network.getResponseBody", { requestId: requests[0]!.requestId })
+              const snapshot = JSON.parse(response.base64Encoded ? Buffer.from(response.body, "base64").toString() : response.body)
+              const cache = snapshot.roots.find((root: { id: string }) => root.id === "cache")
+              assert.equal(cache.attempt.state, "complete")
+              assert.equal(cache.logical.bytes, bytes)
+              const picture = await send<{ data: string }>("Page.captureScreenshot", { format: "png", captureBeyondViewport: false })
+              await Bun.write(join(evidence, "monitor-mac-cache.png"), Buffer.from(picture.data, "base64"))
+              await Bun.write(join(evidence, "mac-first-use.json"), JSON.stringify({ source: build.sourceSHA, versionMs, sidebarReadyMs, cacheBytes: bytes, requests: requests.map((entry) => `${entry.request.method} ${entry.path}`) }, null, 2))
+              console.log(`Packaged Desktop sidebar ready in ${sidebarReadyMs} ms and cache returned ${bytes} B`)
+            } finally {
+              socket.close()
             }
-            const browser = await chromium.connectOverCDP(endpoint)
-            const context = browser.contexts()[0]!
-            const page = context.pages().find((page) => page.url().startsWith("oc://renderer/")) ??
-              await context.waitForEvent("page", { timeout: 60_000 })
-            await page.waitForURL((url) => url.protocol === "oc:" && url.hostname === "renderer", { timeout: 60_000 })
-            const extension = page.getByRole("button", { name: "Extensions", exact: true })
-            await expect(extension).toBeVisible({ timeout: 120_000 })
-            const sidebarReadyMs = Math.round(performance.now() - started)
-            if (await extension.getAttribute("aria-expanded") === "false") await extension.click({ timeout: 30_000 })
-            const requests: string[] = []
-            page.on("request", (request) => {
-              const path = new URL(request.url()).pathname
-              if (path.startsWith("/api/activity/disk")) requests.push(`${request.method()} ${path}`)
-            })
-            await page.getByRole("button", { name: "Monitor", exact: true }).click()
-            const action = page.getByRole("button", { name: "Read cache usage", exact: true })
-            await expect(action).toBeVisible({ timeout: 30_000 })
-            assert.deepEqual(requests, [])
-            const read = page.waitForResponse((response) => response.request().method() === "POST" && new URL(response.url()).pathname === "/api/activity/disk/cache/read")
-            await action.click()
-            const response = await read
-            assert.ok(response.ok(), `Disk read returned HTTP ${response.status()}`)
-            const snapshot = await response.json()
-            const cache = snapshot.roots.find((root: { id: string }) => root.id === "cache")
-            assert.equal(cache.attempt.state, "complete")
-            assert.ok(Number.isSafeInteger(cache.logical.bytes) && cache.logical.bytes >= 0)
-            await expect(page.getByRole("tab", { name: "Cache", exact: true })).toHaveAttribute("aria-selected", "true")
-            await expect(page.getByRole("cell", { name: `${cache.logical.bytes} B`, exact: true })).toBeVisible()
-            assert.deepEqual(requests, ["POST /api/activity/disk/cache/read"])
-            await page.screenshot({ path: join(evidence, "monitor-mac-cache.png") })
-            await Bun.write(join(evidence, "mac-first-use.json"), JSON.stringify({ source: build.sourceSHA, versionMs, sidebarReadyMs, cacheBytes: cache.logical.bytes, requests }, null, 2))
-            console.log(`Packaged Desktop sidebar ready in ${sidebarReadyMs} ms and cache returned ${cache.logical.bytes} B`)
-            await browser.close()
           } finally {
             if (desktop.exitCode === null) desktop.kill()
             await desktop.exited
           }
           TS
           bun .activity-mac-proof.ts
-      - name: Archive app bundle and build provenance
-        working-directory: apps/desktop
-        run: |
-          set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/activity-monitor"
-          ditto -c -k --sequesterRsrc --keepParent 'dist/mac/HuGR Orchestra Beta.app' "$RUNNER_TEMP/activity-monitor/orchestra-mac-intel.zip"
-          cp .omni-desktop-evidence/{build.json,mac-first-use.json,monitor-mac-cache.png} "$RUNNER_TEMP/activity-monitor/"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: activity-monitor-mac-intel
-          path: ${{ runner.temp }}/activity-monitor/
+          name: activity-monitor-mac-first-use-evidence
+          path: |
+            apps/desktop/.omni-desktop-evidence/mac-first-use.json
+            apps/desktop/.omni-desktop-evidence/monitor-mac-cache.png
           if-no-files-found: error
-          compression-level: 0
           retention-days: 7
