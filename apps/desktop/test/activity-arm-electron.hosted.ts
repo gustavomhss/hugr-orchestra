@@ -589,7 +589,8 @@ async function child() {
       ORCHESTRA_INHERIT_CREDENTIALS: "0", ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "strict",
       HUGR_OMNI_ADDON: process.env.HUGR_OMNI_ADDON, HUGR_OMNI_SUPERVISOR: process.env.HUGR_OMNI_SUPERVISOR },
     custody, privateActivityApproval: true, onSpawn: (pid) => { sidecar.pid = pid },
-    logger: { log() {}, error() {} }, write() {},
+    logger: { log() {}, error(message, metadata) { console.error("sidecar:", message, metadata) } },
+    write(stream, message) { console.error(`sidecar ${stream}:`, message) },
   })
   let window: InstanceType<typeof BrowserWindow> | undefined
   try {
@@ -615,7 +616,7 @@ async function child() {
     const sessionInfo = (await created.json() as { data: { id: string; projectID: string; location: { directory: string } } }).data
     assert.equal(sessionInfo.location.directory, protectedDirectory)
     const prompted = await api(`/api/session/${sessionInfo.id}/prompt`, "POST", { prompt: { text: "Create the workbook." }, resume: true })
-    assert.ok(prompted.ok, await prompted.text())
+    assert.ok(prompted.ok, `protected session prompt returned ${prompted.status}: ${await prompted.text()}`)
     await waitFor("native sheet_edit in the installed sidecar", async () => {
       const response = await api(`/api/session/${sessionInfo.id}/message?order=asc&limit=200`)
       if (!response.ok) return undefined
