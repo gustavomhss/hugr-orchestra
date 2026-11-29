@@ -57,7 +57,7 @@ export async function startOwnedServe(options: {
   const port = await freePort()
   const password = randomUUID()
   const url = `http://${HOSTNAME}:${port}`
-  const env = {
+  const env: Record<string, string | undefined> = {
     ...options.env,
     ORCHESTRA_CLIENT: "desktop",
     ORCHESTRA_SERVER_USERNAME: "orchestra",

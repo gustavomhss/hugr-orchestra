@@ -46,6 +46,54 @@ test("compaction describes tool media without embedding base64", () => {
   expect(serialized).not.toContain(base64)
 })
 
+test("a carried prompt measure reuses the unchanged prefix and remeasures when the prefix changes or the budget is near", () => {
+  const estimate = (value: unknown) => JSON.stringify(value).length
+  const request = (messages: { id: string; text: string }[]) => ({
+    system: "system",
+    tools: [] as [],
+    messages: messages.map((message) => ({ id: message.id, role: "user" as const, content: [{ type: "text" as const, text: message.text }] })),
+  })
+  const base = SessionCompaction.measurePrompt(
+    estimate,
+    request([
+      { id: "a", text: "hello" },
+      { id: "b", text: "kept" },
+      { id: "c", text: "tail" },
+    ]),
+    undefined,
+    100_000,
+  )
+  const grown = SessionCompaction.measurePrompt(
+    estimate,
+    request([
+      { id: "a", text: "hello" },
+      { id: "b", text: "kept" },
+      { id: "c", text: "tail" },
+      { id: "d", text: "new" },
+    ]),
+    base.measured,
+    100_000,
+  )
+  expect(grown.measured.messageTokens[0]).toBe(base.measured.messageTokens[0])
+  expect(grown.measured.messageTokens[1]).toBe(base.measured.messageTokens[1])
+  expect(grown.tokens).toBeGreaterThan(base.tokens)
+  const replaced = SessionCompaction.measurePrompt(
+    estimate,
+    request([{ id: "z", text: "other" }]),
+    grown.measured,
+    100_000,
+  )
+  expect(replaced.measured.ids).toEqual(["z"])
+  const whole = request([
+    { id: "a", text: "hello" },
+    { id: "b", text: "kept" },
+    { id: "c", text: "tail" },
+    { id: "d", text: "new" },
+  ])
+  const near = SessionCompaction.measurePrompt(estimate, whole, base.measured, 1)
+  expect(near.tokens).toBe(estimate({ system: whole.system, messages: whole.messages, tools: whole.tools }))
+})
+
 test("usable context is the window minus the reserve, and an input cap lowers it", () => {
   expect(SessionCompaction.usable(undefined, 200_000, 32_000, 20_000)).toBe(168_000)
   expect(SessionCompaction.usable({}, 200_000, 8_000, 20_000)).toBe(180_000)
