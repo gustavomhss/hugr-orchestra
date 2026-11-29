@@ -24,10 +24,12 @@ import { HOST_FACTS, HOST_OUTCOMES, eligibleEntry, fenced, field, line, requireB
 import { briefsBySession, child, host, model, prompts, scripted, time, turn } from "./fixture/lucy-governed-host"
 import { directory, projectID, restoreAlpha, runGit } from "./fixture/lucy-governed-repository"
 
+const hostedPlanCheck = "06-hosted-plan-payload"
+
 test("registered plan APPROVE then code FIX_FIRST keeps the host round when the prior card is forged or absent", () =>
   Effect.runPromise(round()))
 
-test("a Standard round rejects rotated hosted evidence and binds the exact validation details to an accepted receipt", () =>
+test("a Standard round rejects both hosted proof rotation and a recording-time validation pin mismatch", () =>
   Effect.runPromise(Effect.scoped(hostedFixture().pipe(Effect.flatMap(round)))))
 
 function round(hosted?: Effect.Success<ReturnType<typeof hostedFixture>>) {
@@ -53,7 +55,7 @@ function round(hosted?: Effect.Success<ReturnType<typeof hostedFixture>>) {
     let created = 0
     let recordHits = 0
     const expectedChecks = hosted ? [
-      { id: "06-hosted-plan-payload", status: "PASS" as const, detail: hosted.digests.original }, ...validationChecks,
+      { id: hostedPlanCheck, status: "PASS" as const, detail: hosted.digests.original }, ...validationChecks,
     ] : validationChecks
     const receipts = () => db.select().from(EventV2.EventTable)
       .where(eq(EventV2.EventTable.type, EventV2.versionedType(MaestroEvent.Review.ReceivedV2.type, 2)))
@@ -121,6 +123,29 @@ function round(hosted?: Effect.Success<ReturnType<typeof hostedFixture>>) {
           expect(refused).toMatchObject({ type: "error", text: expect.stringContaining("hosted-checks-evidence-mismatch") })
           expect(yield* receipts()).toHaveLength(0)
           yield* hosted.install("original")
+          const validationID = requireRecordID(base.validationRecordID, "Standard finish validation")
+          const row = yield* GovernanceRecordsV2.row(db, validationID)
+          if (!row) return yield* Effect.die("Standard finish has no durable validation row")
+          const validation = Schema.decodeUnknownSync(MaestroEvent.Validation.RecordedV3.data)(row.data)
+          expect(validation.checks).toEqual(expectedChecks)
+          const writeValidation = (data: typeof row.data) => db.update(EventV2.EventTable).set({ data })
+            .where(eq(EventV2.EventTable.id, row.id)).run().pipe(Effect.orDie)
+          const changedChecks = validation.checks.map((check) =>
+            check.id === hostedPlanCheck ? { ...check, detail: hosted.digests.alternate } : check,
+          )
+          // Only this in-memory validation changes. The admitted round and active signed file still agree.
+          yield* Effect.acquireUseRelease(
+            writeValidation({ ...row.data, checks: changedChecks }),
+            () => Effect.gen(function* () {
+              const changed = yield* GovernanceRecordsV2.readValidation(db, validationID)
+              expect(changed?.checks).toEqual(changedChecks)
+              const pinMismatch = yield* call("lucy", "maestro_record_review", submission, id)
+              expect(pinMismatch).toEqual({ type: "error", text: "MaestroReviewRejected: hosted-plan-payload-mismatch" })
+              expect(yield* receipts()).toHaveLength(0)
+            }),
+            () => writeValidation(row.data),
+          )
+          expect((yield* GovernanceRecordsV2.row(db, validationID))?.data).toEqual(row.data)
         }
         const recorded = yield* call("lucy", "maestro_record_review", submission, id)
         if (!recorded.text.startsWith("APPROVE:")) return yield* Effect.die(new Error(recorded.text))
@@ -311,5 +336,5 @@ const hostedFixture = Effect.fn("LucyHostedPlanFixture")(function* () {
     const verified = await ReviewRepoCI.capture({ worktree: directory, base, head })
     expect(verified).toMatchObject({ digest: payload.digest })
   })
-  return { base, install, digests: { original: payloads.original.digest } }
+  return { base, install, digests: { original: payloads.original.digest, alternate: payloads.alternate.digest } }
 })
