@@ -121,7 +121,6 @@ fn batch_decoder_rejects_malformed_frames_before_effects() {
         frame
     }
     for bad in [
-        frame(0x0c, 0, &[]),
         frame(0x0c, u32::MAX, &[]),
         frame(0x0c, 1, &[0; 19]),
         frame(0x0c, 1, &[0; 21]),
@@ -162,4 +161,20 @@ fn batch_decoder_passes_invalid_identities_to_supervisor_for_refusal() {
             frame.len(),
         ))
     );
+}
+
+#[test]
+fn batch_decoder_passes_empty_and_oversize_requests_for_refusal() {
+    for count in [0u32, 65] {
+        let mut body = vec![0x0c];
+        body.extend_from_slice(&1u64.to_le_bytes());
+        body.extend_from_slice(&count.to_le_bytes());
+        body.extend_from_slice(&vec![0; count as usize * 20]);
+        let mut frame = (body.len() as u32).to_le_bytes().to_vec();
+        frame.extend_from_slice(&body);
+        assert_eq!(
+            decode(&frame).unwrap(),
+            Some((Msg::ControlStopBatch { req: 1, targets: vec![] }, frame.len()))
+        );
+    }
 }

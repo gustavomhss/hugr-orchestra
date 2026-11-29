@@ -197,9 +197,16 @@ pub(super) fn encode_batch_results(
 pub(super) fn decode_stop_batch(r: &mut Reader<'_>) -> Result<Msg, ProtoError> {
     let req = r.u64()?;
     let count = r.u32()? as usize;
-    batch_count(count, true)?;
-    if r.remaining() != count * 20 {
+    if count.checked_mul(20) != Some(r.remaining()) {
         return Err(ProtoError("invalid batch target frame length".into()));
+    }
+    if count > MAX_BATCH {
+        for _ in 0..count {
+            r.u64()?;
+            r.u32()?;
+            r.u64()?;
+        }
+        return Ok(Msg::ControlStopBatch { req, targets: Vec::new() });
     }
     let mut targets: Vec<ControlBatchTarget> = Vec::with_capacity(count);
     for _ in 0..count {
