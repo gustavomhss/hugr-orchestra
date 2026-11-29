@@ -27,6 +27,9 @@ on:
         type: string
         default: ""
 
+# Alternate checkout refs must never receive cache publication authority.
+cache-mode: read
+
 permissions:
   contents: read
 
