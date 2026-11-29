@@ -122,7 +122,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     transition: 0, reply: undefined as string | undefined,
   }
   const admission: { bind?: TaskGovernance.Interface["admit"] } = {}
-  const packageControl: { onAuthorize?: () => Promise<void> } = {}
+  const packageControl: { onAuthorize?: Effect.Effect<void> } = {}
   const relayControl = { interruptBeforePending: false }
   const writeCandidate = (suffix: string, value = "1", trailingSpace = "") => Effect.promise(() => Promise.all([
     writeFile(path.join(directory, candidateFile), [
@@ -198,7 +198,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
       authorize: (request) => Effect.gen(function* () {
         if (request.action === "workflow_package_verification") {
           calls.package.push(...request.resources)
-          if (packageControl.onAuthorize) yield* Effect.promise(packageControl.onAuthorize)
+          if (packageControl.onAuthorize) yield* packageControl.onAuthorize
         }
         if (request.action === "bash") throw new Error("Hosted grading must not use the ordinary package route")
       }),
@@ -337,6 +337,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
       snapshot: string
       challenge?: string
       cases?: readonly RelayArm.WorkflowTestCase[]
+      reissued?: boolean
     }) => Effect.promise(async () => {
       const body = Buffer.from(JSON.stringify({
         version: 1, platform: "linux", repository: "fixture/workflow", worktree: directory,
@@ -348,7 +349,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
           run: Number(actionsRun), job: Number(actionsJob), attempt: Number(actionsAttempt),
           testCases: input.cases,
         }],
-      }))
+      }) + (input.reissued ? "\n" : ""))
       await writeFile(path.join(receipts, `${input.head}.json`), JSON.stringify({
         receipt: body.toString("base64"), signature: sign(null, body, key.privateKey).toString("base64"),
       }))
@@ -496,23 +497,26 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     const current = () => workflow.current(bound).pipe(Effect.map((entry) => entry.view))
     const previous = yield* current()
     const codeArtifact = { baseSHA: head, headSHA: result.tree, sha256: result.sha256, changedPaths: result.changedPaths }
-    const supplyC = (challenge: string, cases: readonly RelayArm.WorkflowTestCase[], verdict?: "APPROVE" | "FIX_FIRST") =>
-      proof({ base: head, head: result.tree, tree: result.tree, snapshot, challenge, cases }).pipe(
+    const supplyC = (challenge: string, cases: readonly RelayArm.WorkflowTestCase[], verdict?: "APPROVE" | "FIX_FIRST", reissued = false) =>
+      proof({ base: head, head: result.tree, tree: result.tree, snapshot, challenge, cases, reissued }).pipe(
         Effect.flatMap((digest) => recordReview("code", codeArtifact, digest, verdict)),
       )
     const expectResumeHold = (suffix: string, reason: string) => invoke(suffix).pipe(Effect.tap((outcome) =>
       Effect.sync(() => expect(outcome.result).toMatchObject({ type: "error", value: expect.stringContaining(reason) })),
     ))
-    const expectUnadvanced = Effect.gen(function* () {
-      expect(yield* current()).toMatchObject({
+    const expectUnadvanced = (packageCount = 0) => Effect.gen(function* () {
+      const view = yield* current()
+      expect(view).toMatchObject({
         position: previous.position, attempt: previous.attempt, ledgerSeq: previous.ledgerSeq, state: previous.state,
       })
+      expect(view.pending).toBeUndefined()
       expect(yield* store.entries(child.id)).toEqual(original)
       expect(yield* admittedRows()).toEqual(admitted)
-      expect(calls).toMatchObject({ provider: 1, package: [], judges: [], transition: 0, reply: undefined })
+      expect(calls).toMatchObject({ provider: 1, judges: [], transition: 0, reply: undefined })
+      expect(calls.package).toHaveLength(packageCount)
     })
     const verifyHeld = (suffix: string, reason: string) => expectResumeHold(suffix, reason).pipe(
-      Effect.andThen(expectUnadvanced),
+      Effect.andThen(expectUnadvanced()),
     )
     const definition = MaestroEvent.Task.WorkflowPackageVerifiedV2
     const verifiedPackages = () => database.db.select().from(EventV2.EventTable)
@@ -599,7 +603,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     expect(yield* command("diff", "--name-status", head)).toBe(candidateListing)
     yield* expectResumeHold("order_pin_missing", "WORKFLOW_GIT_ORDER_CHANGED")
     process.env.ORCHESTRA_REVIEW_CI_DIFF_ORDER_FILE = env.ORCHESTRA_REVIEW_CI_DIFF_ORDER_FILE
-    yield* expectUnadvanced
+    yield* expectUnadvanced()
     delete process.env.ORCHESTRA_REVIEW_CI_REPOSITORY
     yield* verifyHeld("repository_pin_missing", "WORKFLOW_HOSTED_PACKAGE_JOB_UNVERIFIED")
     process.env.ORCHESTRA_REVIEW_CI_REPOSITORY = "fixture/unrelated"
@@ -613,13 +617,13 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     yield* expectResumeHold("matching_non_null_order", "WORKFLOW_GIT_ORDER_CHANGED")
     process.env.ORCHESTRA_REVIEW_CI_DIFF_ORDER_FILE = env.ORCHESTRA_REVIEW_CI_DIFF_ORDER_FILE
     yield* command("config", "--local", "diff.orderFile", "/dev/null")
-    yield* expectUnadvanced
+    yield* expectUnadvanced()
     delete process.env.ORCHESTRA_REVIEW_CI_GUARD_BASE
     yield* expectResumeHold("guard_pin_missing", "WORKFLOW_GUARD_BASE_UNAVAILABLE")
     process.env.ORCHESTRA_REVIEW_CI_GUARD_BASE = fixtureRepo.head
     yield* expectResumeHold("guard_pin_alternate_ancestor", "WORKFLOW_GUARD_BASE_UNAVAILABLE")
     process.env.ORCHESTRA_REVIEW_CI_GUARD_BASE = base
-    yield* expectUnadvanced
+    yield* expectUnadvanced()
     const guardObject = path.join(directory, ".git", "objects", base.slice(0, 2), base.slice(2))
     const savedGuardObject = path.join(root, "saved-guard-object")
     yield* Effect.promise(() => rename(guardObject, savedGuardObject))
@@ -638,13 +642,28 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     expect(calls).toMatchObject({ provider: 1, package: [], transition: 0, reply: undefined })
     expect(yield* admittedRows()).toEqual(admitted)
     yield* Effect.promise(() => writeFile(index, originalIndex))
+    const signedC = path.join(receipts, `${result.tree}.json`)
+    const withdrawnC = path.join(root, "withdrawn-code-receipt.json")
+    packageControl.onAuthorize = Effect.promise(() => rename(signedC, withdrawnC))
+    yield* expectResumeHold("c_withdrawn_during_package", "WORKFLOW_HOSTED_PACKAGE_REVIEW_CHANGED")
+    delete packageControl.onAuthorize
+    yield* Effect.promise(() => rename(withdrawnC, signedC))
+    yield* expectUnadvanced(1)
+    expect(yield* verifiedPackages()).toHaveLength(0)
+    // Reissue the exact tree and challenge with a new signed digest and matching code approval during authorization.
+    packageControl.onAuthorize = supplyC(hold.challenge, testCases, "APPROVE", true).pipe(Effect.asVoid, Effect.orDie)
+    yield* expectResumeHold("c_replaced_during_package", "WORKFLOW_HOSTED_PACKAGE_REVIEW_CHANGED")
+    delete packageControl.onAuthorize
+    yield* supplyC(hold.challenge, testCases)
+    yield* expectUnadvanced(2)
+    expect(yield* verifiedPackages()).toHaveLength(0)
     // The runner is already authorized when the pinned Git object disappears. Recheck before the judge or arm advance.
-    packageControl.onAuthorize = () => rename(guardObject, savedGuardObject)
+    packageControl.onAuthorize = Effect.promise(() => rename(guardObject, savedGuardObject))
     yield* expectResumeHold("guard_object_lost_during_package", "WORKFLOW_GUARD_BASE_UNAVAILABLE")
     delete packageControl.onAuthorize
     yield* Effect.promise(() => rename(savedGuardObject, guardObject))
     expect(calls).toMatchObject({ provider: 1, transition: 0, reply: undefined })
-    expect(calls.package).toHaveLength(1)
+    expect(calls.package).toHaveLength(3)
     expect(yield* verifiedPackages()).toHaveLength(0)
     // Stop after the proof insert and before invoking Relay, so there is no pending arm checkpoint to reconcile.
     relayControl.interruptBeforePending = true
@@ -652,7 +671,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     relayControl.interruptBeforePending = false
     const beforeResume = yield* verifiedPackages()
     expect(beforeResume).toHaveLength(1)
-    expect(calls.package).toHaveLength(2)
+    expect(calls.package).toHaveLength(4)
     expect((yield* current()).pending).toBeUndefined()
     expect((yield* current()).ledgerSeq).toBe(previous.ledgerSeq)
     process.env.GITHUB_RUN_ATTEMPT = String(Number(actionsAttempt) + 1)
@@ -661,7 +680,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     )
     expect(yield* verifiedPackages()).toEqual(beforeResume)
     expect(calls).toMatchObject({ provider: 1, judges: [], transition: 0, reply: undefined })
-    expect(calls.package).toHaveLength(2)
+    expect(calls.package).toHaveLength(4)
     const retainedProof = Schema.decodeUnknownSync(definition.data)(beforeResume[0]!.data)
     const retainedReport = path.join(receipts, `package-report-${retainedProof.reportSHA256}.xml`)
     const savedReport = path.join(root, "saved-package-report.xml")
@@ -670,7 +689,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     yield* Effect.promise(() => rename(savedReport, retainedReport))
     expect(yield* verifiedPackages()).toEqual(beforeResume)
     expect(calls).toMatchObject({ provider: 1, judges: [], transition: 0, reply: undefined })
-    expect(calls.package).toHaveLength(2)
+    expect(calls.package).toHaveLength(4)
     const settled = yield* invoke("valid_c")
     expect(settled.result.type).not.toBe("error")
     expect(Schema.decodeUnknownSync(TaskTool.Output)(settled.output?.structured)).toMatchObject({
@@ -678,7 +697,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     })
     expect(calls.reply).toBe(hold.assistantMessageID)
     expect(calls.provider).toBe(1)
-    expect(calls.package).toHaveLength(2)
+    expect(calls.package).toHaveLength(4)
     expect(calls.judges).toEqual([judgeCriterion])
     expect(calls.transition).toBe(1)
     expect((yield* current()).state).toBe("complete")
@@ -698,7 +717,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     })
     expect(calls.reply).toBe(hold.assistantMessageID)
     expect(calls.provider).toBe(1)
-    expect(calls.package).toHaveLength(2)
+    expect(calls.package).toHaveLength(4)
     expect(calls.judges).toEqual([judgeCriterion])
     expect(calls.transition).toBe(1)
     expect(yield* store.entries(child.id)).toEqual(afterCompletion)

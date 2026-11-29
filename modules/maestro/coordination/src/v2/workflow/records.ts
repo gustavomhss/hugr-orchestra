@@ -148,12 +148,16 @@ export const packageVerifiedAt = Effect.fn("WorkflowRecordsV2.packageVerifiedAt"
   return proof
 })
 
-export const recordPackageVerified = Effect.fn("WorkflowRecordsV2.recordPackageVerified")(function* (services: Services, input: PackageProof) {
+export const recordPackageVerified = Effect.fn("WorkflowRecordsV2.recordPackageVerified")(function* (
+  services: Services,
+  input: PackageProof,
+  beforeAppend?: Effect.Effect<void, RelayWorkflowBinding.Held>,
+) {
   const existing = yield* packageVerifiedAt(services.db, input)
   if (!existing) {
     const { position, attempt, ledgerSeq } = input.expected
     const id = `evt_maestro_workflow_package_position_${digest([input.executionSessionID, input.token, position, attempt, ledgerSeq])}`
-    yield* write(services, MaestroEvent.Task.WorkflowPackageVerifiedV2, input, id)
+    yield* write(services, MaestroEvent.Task.WorkflowPackageVerifiedV2, input, id, beforeAppend)
   }
   const recorded = existing ?? (yield* packageVerifiedAt(services.db, input))
   if (!isDeepStrictEqual(recorded, input))
@@ -296,9 +300,12 @@ export const stepFindings = Effect.fn("WorkflowRecordsV2.stepFindings")(function
 })
 
 // A write that loses a race to the same id still holds the record; only a record that is still absent fails.
-const write = <D extends Event.Definition>(services: Services, definition: D, data: Event.Data<D>, id: string) =>
+const write = <D extends Event.Definition>(
+  services: Services, definition: D, data: Event.Data<D>, id: string, beforeAppend?: Effect.Effect<void, RelayWorkflowBinding.Held>,
+) =>
   Effect.gen(function* () {
     if (yield* GovernanceRecordsV2.row(services.db, id)) return
+    if (beforeAppend) yield* beforeAppend
     yield* services.events.publish(definition, data, { id: EventV2.ID.make(id) }).pipe(
       Effect.catchCause((cause) =>
         GovernanceRecordsV2.row(services.db, id).pipe(Effect.flatMap((row) => (row ? Effect.void : Effect.failCause(cause)))),

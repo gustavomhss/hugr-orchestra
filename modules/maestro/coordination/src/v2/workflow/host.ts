@@ -277,6 +277,13 @@ const layer = Layer.effect(
                 return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_CODE_REVIEW_COMPETING_REPLY" })
             }
             const coldReview = placement.coldReview(hold ? hold.target ?? null : undefined, hold?.challenge)
+            const recheckReview = (packet?: { readonly reviewID: string; readonly digest: string }) => coldReview.pipe(
+              Effect.flatMap((result) =>
+                packet && (result.hosted?.reviewID !== packet.reviewID || result.hosted.hostedChecksDigest !== packet.digest)
+                  ? Effect.fail(new RelayWorkflowBinding.Held({ reason: "WORKFLOW_HOSTED_PACKAGE_REVIEW_CHANGED" }))
+                  : Effect.succeed(result),
+              ),
+            )
             const hostedPackage = Effect.gen(function* () {
               if (!hold?.target?.hostedProofRequired) return
               const passed = yield* coldReview
@@ -319,8 +326,23 @@ const layer = Layer.effect(
                   reason: "WORKFLOW_HOSTED_PACKAGE_VERIFICATION_FAILED",
                   detail: verified.reason ?? verified.outcome.status,
                 })
-              yield* placement.verifyGit
-              yield* WorkflowRecordsV2.recordPackageVerified({ db: database.db, events }, { ...identity, ...verified.proof })
+              yield* WorkflowRecordsV2.recordPackageVerified(
+                { db: database.db, events },
+                { ...identity, ...verified.proof },
+                Effect.gen(function* () {
+                  yield* placement.verifyIndex()
+                  yield* placement.verifyGit
+                  // The authorization prompt and command can outlive signed C or its independent approval.
+                  yield* recheckReview(packet).pipe(Effect.mapError((error) =>
+                    error instanceof RelayWorkflowBinding.Held && error.reason === "WORKFLOW_HOSTED_PACKAGE_REVIEW_CHANGED"
+                      ? error
+                      : new RelayWorkflowBinding.Held({
+                        reason: "WORKFLOW_HOSTED_PACKAGE_REVIEW_CHANGED",
+                        detail: error instanceof RelayWorkflowBinding.Held ? error.reason : undefined,
+                      }),
+                  ))
+                }),
+              )
               return packet
             })
             const evaluation = yield* WorkflowSettlementV2.settle({
@@ -334,11 +356,7 @@ const layer = Layer.effect(
               transition: Effect.gen(function* () {
                 const packet = yield* hostedPackage
                 yield* placement.verifyGit
-                const recheck = coldReview.pipe(Effect.flatMap((result) =>
-                  packet && (result.hosted?.reviewID !== packet.reviewID || result.hosted.hostedChecksDigest !== packet.digest)
-                    ? Effect.fail(new RelayWorkflowBinding.Held({ reason: "WORKFLOW_HOSTED_PACKAGE_REVIEW_CHANGED" }))
-                    : Effect.succeed(result),
-                ))
+                const recheck = recheckReview(packet)
                 return yield* placement.relay.transition({
                   token: bound.token,
                   binding: bound.binding,
