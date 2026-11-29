@@ -26,7 +26,7 @@ test("private attestation requires exact Main signature, consumes approval once,
   let approved = false
   let persisted = 0
   const service: ActivityAttestationPreview.Interface = {
-    preview: () => Effect.succeed(preview),
+    preview: (input) => Effect.succeed(ActivityAttestation.sameRequest(input, request) ? preview : undefined),
     approve: (previewID, authorization) => Effect.tryPromise(async () => {
       if (approved || previewID !== preview.previewID || typeof authorization !== "object" || authorization === null ||
         !("signature" in authorization) || typeof authorization.signature !== "string" ||
@@ -63,6 +63,12 @@ test("private attestation requires exact Main signature, consumes approval once,
   expect(returnedPreview._tag).toBe("Some")
   if (returnedPreview._tag === "None") throw new Error("Missing attestation preview")
   const signature = await signer.signAttestation(returnedPreview.value)
+  const reorderedRequest = {
+    phrase: request.phrase, commitSHAs: request.commitSHAs, directory: request.directory,
+    objectIdentity: request.objectIdentity, target: { generation: request.target.generation, targetID: request.target.targetID },
+    kind: request.kind,
+  } satisfies ActivityAttestation.Request
+  expect(await signer.verifyAttestation({ ...returnedPreview.value, request: reorderedRequest }, signature)).toBe(true)
   const authorization = { previewID: preview.previewID, signature }
   const approveResponse = await send(ActivityPrivateChannel.attestApprovePath, JSON.stringify(authorization))
   expect(approveResponse?.reply.status).toBe(200)

@@ -78,7 +78,7 @@ export async function signer(secret: Uint8Array) {
     readonly request: unknown
   }) => encoder.encode(JSON.stringify([
     "orchestra-activity-human-attestation-v1", preview.previewID, preview.kind, preview.target.targetID,
-    preview.target.generation, preview.objectIdentity, preview.statement, preview.expiresAt, preview.request,
+    preview.target.generation, preview.objectIdentity, preview.statement, preview.expiresAt, canonicalJSON(preview.request),
   ]))
   return {
     async sign(direction: Direction, nonce: string) {
@@ -112,4 +112,10 @@ export async function signer(secret: Uint8Array) {
 
 function hex(data: Uint8Array) {
   return Array.from(data, (byte) => byte.toString(16).padStart(2, "0")).join("")
+}
+
+function canonicalJSON(value: unknown): string {
+  if (value === null || typeof value !== "object") return JSON.stringify(value) ?? "null"
+  if (Array.isArray(value)) return "[" + value.map(canonicalJSON).join(",") + "]"
+  return "{" + Object.keys(value).sort().map((key) => JSON.stringify(key) + ":" + canonicalJSON((value as Record<string, unknown>)[key])).join(",") + "}"
 }

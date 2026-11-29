@@ -48,7 +48,7 @@ export function registerActivityAttestationIpc(deps: {
       if (!current() || !preview || preview.expiresAt <= Date.now() || preview.kind !== requestValue.kind ||
         preview.target.targetID !== requestValue.target.targetID || preview.target.generation !== requestValue.target.generation ||
         preview.objectIdentity !== requestValue.objectIdentity || preview.statement !== requestValue.phrase ||
-        JSON.stringify(preview.request) !== JSON.stringify(requestValue)) return undefined
+        !ActivityAttestation.sameRequest(preview.request, requestValue)) return undefined
       const title = nativeLocale() === "br" ? "Confirmar atestação" : "Confirm activity attestation"
       const cancel = nativeLocale() === "br" ? "Cancelar" : "Cancel"
       const result = await deps.dialog.showMessageBox(win, {
@@ -62,10 +62,7 @@ export function registerActivityAttestationIpc(deps: {
       if (!authorization || !current()) return undefined
       if (!await client.approve(preview.previewID, authorization, controller.signal) || !current()) return undefined
       const receipt = await client.confirm(authorization, controller.signal)
-      return current() && receipt && receipt.kind === requestValue.kind &&
-        receipt.target.targetID === requestValue.target.targetID && receipt.target.generation === requestValue.target.generation &&
-        receipt.objectIdentity === requestValue.objectIdentity && receipt.phrase === requestValue.phrase &&
-        receiptMatches(receipt, requestValue) ? receipt : undefined
+      return current() && receipt && ActivityAttestation.sameRequest(receipt, requestValue) ? receipt : undefined
     } catch {
       return undefined
     } finally {
@@ -74,14 +71,4 @@ export function registerActivityAttestationIpc(deps: {
       pending.delete(senderID)
     }
   })
-}
-
-function receiptMatches(receipt: ActivityAttestation.Receipt, request: ActivityAttestation.Request) {
-  if (receipt.kind !== request.kind || receipt.target.targetID !== request.target.targetID ||
-    receipt.target.generation !== request.target.generation || receipt.objectIdentity !== request.objectIdentity ||
-    receipt.phrase !== request.phrase) return false
-  if (request.kind === "landed-commits") return receipt.kind === request.kind && receipt.directory === request.directory &&
-    JSON.stringify(receipt.commitSHAs) === JSON.stringify(request.commitSHAs)
-  if (request.kind === "regenerates-directory") return receipt.kind === request.kind && receipt.directory === request.directory
-  return receipt.kind === request.kind && receipt.cost === request.cost
 }

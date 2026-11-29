@@ -107,3 +107,12 @@ export const decodePreview = Schema.decodeUnknownOption(Preview, { onExcessPrope
 export const decodeApprovalRequest = Schema.decodeUnknownOption(ApprovalRequest, { onExcessProperty: "error" })
 export const decodeConfirmRequest = Schema.decodeUnknownOption(ConfirmRequest, { onExcessProperty: "error" })
 export const decodeReceipt = Schema.decodeUnknownOption(Receipt, { onExcessProperty: "error" })
+
+export function sameRequest(left: Request, right: Request) {
+  if (left.kind !== right.kind || left.target.targetID !== right.target.targetID || left.target.generation !== right.target.generation ||
+    left.objectIdentity !== right.objectIdentity || left.phrase !== right.phrase) return false
+  if (left.kind === "landed-commits" && right.kind === left.kind) return left.directory === right.directory &&
+    left.commitSHAs.length === right.commitSHAs.length && left.commitSHAs.every((sha, index) => sha === right.commitSHAs[index])
+  if (left.kind === "regenerates-directory" && right.kind === left.kind) return left.directory === right.directory
+  return left.kind === "accept-cost" && right.kind === left.kind && left.cost === right.cost
+}
