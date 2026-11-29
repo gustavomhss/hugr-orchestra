@@ -36,6 +36,8 @@ test("only a signed Actions result bound to the host's reviewed project and arti
   expect(await ReviewRepoCI.capture(input, config)).toMatchObject({ receipt })
   expect(await ReviewRepoCI.capture({ ...input, base: "d".repeat(40) }, config)).toHaveProperty("reason")
   expect(await ReviewRepoCI.capture({ ...input, worktree: directory }, config)).toBeUndefined()
+  expect(await ReviewRepoCI.capture({ ...input, worktree: directory }, { ...config, required: true })).toHaveProperty("reason")
+  expect(await ReviewRepoCI.capture(input, { required: true })).toHaveProperty("reason")
   await put(receipt, { ...receipt, checks: [{ ...check, status: "pass" }] })
   expect(await ReviewRepoCI.capture(input, config)).toHaveProperty("reason")
   await put({ ...receipt, checks: [check, check] })

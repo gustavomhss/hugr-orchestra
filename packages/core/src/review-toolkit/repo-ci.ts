@@ -5,6 +5,7 @@ import { constants } from "node:fs"
 import { open, realpath } from "node:fs/promises"
 import path from "node:path"
 import { Schema } from "effect"
+import { RelayArm } from "@orchestra/schema/relay-arm"
 import { FSUtil } from "../fs-util"
 
 const Limit = 128 * 1024
@@ -28,6 +29,7 @@ const Receipt = Schema.Struct({
     run: Positive,
     job: Positive,
     attempt: Positive,
+    testCases: Schema.optional(Schema.Array(RelayArm.WorkflowTestCase).check(Schema.isMinLength(1), Schema.isMaxLength(4096))),
   })),
 })
 const Envelope = Schema.Struct({ receipt: Schema.String, signature: Schema.String })
@@ -37,7 +39,12 @@ const decode = <S extends Schema.Decoder<unknown>>(schema: S) =>
 type Input = { readonly worktree: string; readonly base: string; readonly head?: string }
 export type Captured = NonNullable<Awaited<ReturnType<typeof capture>>>
 
-type Config = { readonly worktree?: string; readonly directory?: string; readonly publicKey?: string }
+type Config = {
+  readonly worktree?: string
+  readonly directory?: string
+  readonly publicKey?: string
+  readonly required?: boolean
+}
 
 const unavailable = { reason: "hosted repository checks require verified Actions evidence for this review" } as const
 
@@ -46,10 +53,11 @@ export async function capture(input: Input, config: Config = {
   worktree: process.env.ORCHESTRA_REVIEW_CI_WORKTREE,
   directory: process.env.ORCHESTRA_REVIEW_CI_DIRECTORY,
   publicKey: process.env.ORCHESTRA_REVIEW_CI_PUBLIC_KEY,
+  required: process.env.ORCHESTRA_REVIEW_CI_REQUIRED === "1",
 }) {
-  if (!config.worktree) return
+  if (!config.worktree) return config.required ? unavailable : undefined
   const root = await realpath(input.worktree).catch(() => undefined)
-  if (root !== config.worktree) return
+  if (root !== config.worktree) return config.required ? unavailable : undefined
   if (!config.directory || !path.isAbsolute(config.directory) || !config.publicKey ||
       !input.head || !Schema.is(GitOID)(input.head)) return unavailable
   const directory = await realpath(config.directory).catch(() => undefined)

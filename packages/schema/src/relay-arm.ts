@@ -79,6 +79,9 @@ export const WorkflowReviewTarget = Schema.Struct({
 })
 export interface WorkflowReviewTarget extends Schema.Schema.Type<typeof WorkflowReviewTarget> {}
 
+export const WorkflowTestCase = Schema.Struct({ file: Schema.NonEmptyString, name: Schema.NonEmptyString })
+export interface WorkflowTestCase extends Schema.Schema.Type<typeof WorkflowTestCase> {}
+
 /**
  * Arm directory layout. `counter`, `retry_*` and `reg_retry` end with LF; every other state file has no trailing LF.
  * Per-WP files are suffixed with `safe(wpID)`: every UTF-8 byte outside `[A-Za-z0-9._-]` becomes `_`.

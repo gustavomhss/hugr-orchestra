@@ -1,6 +1,6 @@
 export * as WorkflowSettlementV2 from "./settlement"
 
-import { randomUUID } from "node:crypto"
+import { createHash, randomUUID } from "node:crypto"
 import path from "node:path"
 import { isDeepStrictEqual } from "node:util"
 import { ToolFailure } from "@orchestra/llm"
@@ -14,6 +14,7 @@ import type { GitCli } from "@orchestra/core/git-cli"
 import { AppProcess } from "@orchestra/core/process"
 import { Relay } from "@orchestra/core/relay"
 import { RelayWorkflowBinding } from "@orchestra/core/relay-workflow-binding"
+import { ReviewRepoCI } from "@orchestra/core/review-toolkit/repo-ci"
 import { ToolSafetySandbox } from "@orchestra/core/tool-safety-sandbox"
 import { MaestroEvent } from "@orchestra/schema/maestro-event"
 import type { RelayArm } from "@orchestra/schema/relay-arm"
@@ -170,7 +171,7 @@ export const adapt =
 export const coldReview = Effect.fn("WorkflowSettlementV2.coldReview")(function* (
   services: { readonly db: Db; readonly git: GitCli.Interface; readonly fs: FSUtil.Interface },
   binding: Binding,
-  expected?: RelayArm.WorkflowReviewTarget,
+  expected?: RelayArm.WorkflowReviewTarget | null,
 ) {
   const rows = yield* services.db
     .select({ id: EventV2.EventTable.id, type: EventV2.EventTable.type, data: EventV2.EventTable.data })
@@ -250,6 +251,11 @@ export const coldReview = Effect.fn("WorkflowSettlementV2.coldReview")(function*
     maxOutputBytes: MAX_DIFF,
   })
   const hostedProofRequired = "hostedChecksDigest" in review && review.hostedChecksDigest !== undefined
+  if (hostedProofRequired && expected === null)
+    return yield* new RelayWorkflowBinding.Held({
+      reason: "WORKFLOW_CODE_REVIEW_TARGET_UNRECORDED",
+      detail: "This hosted hold predates result-tree binding. A new plan round is required to qualify it.",
+    })
   if (result.status === "unchanged" && !expected && !hostedProofRequired) return
   if (result.status !== "ready")
     return yield* new RelayWorkflowBinding.Held({
@@ -264,9 +270,9 @@ export const coldReview = Effect.fn("WorkflowSettlementV2.coldReview")(function*
     return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_CODE_REVIEW_TARGET_MISMATCH" })
   // A hosted qualification must first enter the native hold for this exact target, even if another caller already
   // obtained a receipt. Existing, stale receipts are evidence failures rather than a new code-review handoff.
-  const evidence = hostedProofRequired && !expected
-    ? { status: "missing" } as const
-    : yield* WorkflowReviewV2.receiptState(services.db, binding.sessionID, validation.id, result.tree)
+  const evidence = yield* WorkflowReviewV2.receiptState(services.db, binding.sessionID, validation.id, result.tree)
+  if (hostedProofRequired && !expected && evidence.status !== "missing")
+    return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_CODE_REVIEW_PREMATURE", receiptID: evidence.review.id })
   if (evidence.status === "stale")
     return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_COLD_REVIEW_STALE", receiptID: evidence.review.id })
   if (evidence.status === "missing")
@@ -301,7 +307,9 @@ export const coldReview = Effect.fn("WorkflowSettlementV2.coldReview")(function*
       reason: WorkflowReviewV2.NOT_APPROVED,
       receiptID: code.id,
       reviewTarget: target,
-      detail: `The code review of the workers' result (tree ${result.tree}) is ${code.data.verdict}: ${code.id}. On FIX_FIRST, Maestro resumes this workflow Task with its task_id ${binding.taskID} and exactly the approved dispatch input: the host grades the held step, which spends one retry, and the next attempt carries the recorded findings. A REJECT needs a new plan round.`,
+      detail: hostedProofRequired
+        ? `The hosted code review of tree ${result.tree} returned ${code.data.verdict}: ${code.id}. The gate requires a new reviewed plan round before grading.`
+        : `The code review of the workers' result (tree ${result.tree}) is ${code.data.verdict}: ${code.id}. On FIX_FIRST, Maestro resumes this workflow Task with its task_id ${binding.taskID} and exactly the approved dispatch input: the host grades the held step, which spends one retry, and the next attempt carries the recorded findings. A REJECT needs a new plan round.`,
     })
   if (
     code.data.artifact.baseSHA !== review.artifact.headSHA ||
@@ -309,6 +317,19 @@ export const coldReview = Effect.fn("WorkflowSettlementV2.coldReview")(function*
     (yield* real(code.data.artifact.worktree)) !== binding.worktree
   )
     return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_COLD_REVIEW_STALE" })
+  if (!hostedProofRequired) return
+  const proof = yield* Effect.promise(() => ReviewRepoCI.capture({
+    worktree: code.data.artifact.worktree,
+    base: code.data.artifact.baseSHA,
+    head: code.data.artifact.headSHA,
+  }))
+  if (!proof || !("digest" in proof) || proof.digest !== code.data.hostedChecksDigest ||
+    proof.receipt.tree !== target.resultTree)
+    return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_COLD_REVIEW_HOSTED_PROOF_MISSING", receiptID: code.id })
+  const tests = proof.receipt.checks.find((check) => check.id === "repo:bun run test:ci" && check.status === "pass")?.testCases
+  if (!tests?.length)
+    return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_HOSTED_PACKAGE_CASES_MISSING", receiptID: code.id })
+  return { target, reviewID: code.id, hostedChecksDigest: proof.digest, tests }
 })
 
 /**
@@ -320,7 +341,11 @@ export const verification = Effect.fn("WorkflowSettlementV2.verification")(
   function* (
     directory: string,
     authorize: (command: string) => Effect.Effect<void, unknown>,
-    scope?: { readonly worktree: string; readonly writePaths: readonly string[] },
+    scope?: {
+      readonly worktree: string
+      readonly writePaths: readonly string[]
+      readonly expectedCases?: readonly RelayArm.WorkflowTestCase[]
+    },
   ) {
     const fs = yield* FSUtil.Service
     const processes = yield* AppProcess.Service
@@ -397,13 +422,27 @@ export const verification = Effect.fn("WorkflowSettlementV2.verification")(
       return refused("acquisition-error", "RUNNER_COUNTS_EMPTY_OR_CONTRADICTORY")
     if (focused && !(yield* verificationReportPaths(fs, cwd, focused.files, suites)))
       return refused("acquisition-error", "RUNNER_TEST_REPORT_PATHS_MISMATCH")
+    const root = scope ? yield* fs.realPath(scope.worktree) : cwd
+    const testCases = suites.flatMap((suite) => (suite.testcase ?? []).map((item) => ({
+      file: path.relative(root, path.resolve(cwd, item["@file"])).replaceAll(path.sep, "/"),
+      name: item["@name"],
+    })))
+    const identities = (items: readonly RelayArm.WorkflowTestCase[]) =>
+      items.map((item) => JSON.stringify([item.file, item.name])).toSorted()
+    if (scope?.expectedCases && (!isDeepStrictEqual(identities(scope.expectedCases), identities(testCases)) ||
+      new Set(identities(testCases)).size !== testCases.length))
+      return refused("acquisition-error", "RUNNER_TEST_REPORT_CASES_MISMATCH")
     const outcome: Outcome =
       failed || result.exitCode !== 0
         ? { status: "fail", exitCode: result.exitCode === 0 ? 1 : Math.min(255, Math.max(1, result.exitCode)) }
         : skipped
           ? { status: "skip" }
           : { status: "pass", exitCode: 0 }
-    return { outcome, reason: skipped ? "RUNNER_SKIPPED_CASES" : undefined }
+    return {
+      outcome,
+      reason: skipped ? "RUNNER_SKIPPED_CASES" : undefined,
+      ...(outcome.status === "pass" ? { proof: { testCases, reportSHA256: createHash("sha256").update(bytes).digest("hex") } } : {}),
+    }
   },
   Effect.scoped,
 )

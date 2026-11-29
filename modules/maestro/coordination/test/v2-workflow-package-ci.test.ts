@@ -61,15 +61,26 @@ test("reports results for the nested file", () => expect(process.cwd()).toBe(${J
     yield* fs.writeWithDirs(path.join(cwd, "other/test/candidate.test.ts"), `import { test } from "bun:test"
 test("must not run", () => { throw new Error("unapproved sibling") })
 `)
+    const expectedCases = [
+      { file: selected, name: "runs in the selected package" },
+      { file: nested, name: "reports results for the nested file" },
+    ]
     const result = yield* WorkflowSettlementV2.verification(
       worktree,
       (command) => Effect.sync(() => {
         expect(command).toStartWith(`cd ${JSON.stringify(cwd)} && `)
         expect(command).toContain('"test" "./test/candidate.test.ts" "./test/nested/candidate.spec.ts"')
       }),
-      { worktree, writePaths: ["packages/tui/src/candidate.ts", selected, nested] },
+      { worktree, writePaths: ["packages/tui/src/candidate.ts", selected, nested], expectedCases },
     )
     expect(result.outcome).toEqual({ status: "pass", exitCode: 0 })
+    expect(result).toMatchObject({ proof: { testCases: expectedCases, reportSHA256: expect.stringMatching(/^[0-9a-f]{64}$/) } })
+    const wrongName = yield* WorkflowSettlementV2.verification(worktree, () => Effect.void, {
+      worktree,
+      writePaths: [selected, nested],
+      expectedCases: [expectedCases[0], { file: nested, name: "a different green case" }],
+    })
+    expect(wrongName).toEqual({ outcome: { status: "acquisition-error" }, reason: "RUNNER_TEST_REPORT_CASES_MISMATCH" })
     const partial = yield* WorkflowSettlementV2.verification(worktree, () => Effect.void, {
       worktree,
       writePaths: [selected, empty],

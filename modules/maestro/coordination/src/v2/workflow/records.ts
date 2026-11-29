@@ -1,6 +1,7 @@
 export * as WorkflowRecordsV2 from "./records"
 
 import { createHash } from "node:crypto"
+import { isDeepStrictEqual } from "node:util"
 import { and, desc, eq, inArray, sql } from "drizzle-orm"
 import { Effect, Option, Schema } from "effect"
 import type { Database } from "@orchestra/core/database/database"
@@ -53,10 +54,11 @@ export const recordReviewHeld = Effect.fn("WorkflowRecordsV2.recordReviewHeld")(
     expected,
   }
   if (input.target) {
-    yield* write(services, MaestroEvent.Task.WorkflowReviewHeldV2, { ...record, target: input.target }, id)
-    const found = yield* GovernanceRecordsV2.row(services.db, id)
+    const bound = `evt_maestro_workflow_review_target_${digest([input.executionSessionID, input.token, expected.position, expected.attempt, expected.ledgerSeq])}`
+    yield* write(services, MaestroEvent.Task.WorkflowReviewHeldV2, { ...record, target: input.target }, bound)
+    const found = yield* GovernanceRecordsV2.row(services.db, bound)
     const stored = found ? Option.getOrUndefined(Schema.decodeUnknownOption(MaestroEvent.Task.WorkflowReviewHeldV2.data)(found.data)) : undefined
-    if (!stored || !isDeepStrictEqual(stored.target, input.target))
+    if (!stored || stored.assistantMessageID !== record.assistantMessageID || !isDeepStrictEqual(stored.target, input.target))
       return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_CODE_REVIEW_TARGET_MISMATCH" })
     return
   }
@@ -74,6 +76,13 @@ export const recordReviewFindings = Effect.fn("WorkflowRecordsV2.recordReviewFin
     input,
     `evt_maestro_workflow_review_findings_${digest([input.executionSessionID, input.token, input.expected.position, input.expected.attempt, input.expected.ledgerSeq])}`,
   )
+})
+
+export const recordPackageVerified = Effect.fn("WorkflowRecordsV2.recordPackageVerified")(function* (
+  services: Services,
+  input: Schema.Schema.Type<typeof MaestroEvent.Task.WorkflowPackageVerified.data>,
+) {
+  yield* write(services, MaestroEvent.Task.WorkflowPackageVerified, input, `evt_maestro_workflow_package_verified_${digest(input)}`)
 })
 
 /** Records that an arm moved from an execution Session that never ran a provider turn to the child that took it. */

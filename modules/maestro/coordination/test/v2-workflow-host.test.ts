@@ -218,6 +218,11 @@ test("a retried hold or grade records once, and the newest grade of a step names
         executionSessionID: child, token, settlement, target: { ...reviewTarget, resultTree: "a".repeat(40) },
       }))
       expect(replaced._tag === "Failure" && replaced.failure.reason).toBe("WORKFLOW_CODE_REVIEW_TARGET_MISMATCH")
+      const secondReply = yield* Effect.result(WorkflowRecordsV2.recordReviewHeld(services, {
+        executionSessionID: child, token, settlement: { ...settlement, assistantMessageID: SessionMessage.ID.make("msg_other_reply") },
+        target: reviewTarget,
+      }))
+      expect(secondReply._tag === "Failure" && secondReply.failure.reason).toBe("WORKFLOW_CODE_REVIEW_TARGET_MISMATCH")
       const findings = { executionSessionID: child, token, assistantMessageID: settlement.assistantMessageID, expected: position }
       yield* WorkflowRecordsV2.recordReviewFindings(services, { ...findings, reviewID: "rev_1" })
       yield* WorkflowRecordsV2.recordReviewFindings(services, { ...findings, reviewID: "rev_1" })
