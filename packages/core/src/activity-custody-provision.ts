@@ -421,7 +421,10 @@ function physicalCheckout(registration: Registration) {
         const info = await lstat(directory, { bigint: true })
         if (!info.isDirectory() || info.uid !== 0n || (info.mode & 0o022n) !== 0n)
           throw new Error("Checkout parent is not protected")
-        parents.push([directory, info.dev, info.ino, info.mode, info.mtimeNs, info.ctimeNs].join(":"))
+        // Ancestor timestamps are mutable while the custody broker starts (runtime, DB, and lease files are created
+        // beneath the root). Bind containment to stable identity and protection metadata; checkout metadata below
+        // retains its short-lived mtime/ctime fingerprints for replacement detection.
+        parents.push([directory, info.dev, info.ino, info.mode].join(":"))
         if (directory === path.dirname(directory)) break
       }
     }
