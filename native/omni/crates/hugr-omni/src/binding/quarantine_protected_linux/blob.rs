@@ -56,7 +56,11 @@ pub fn publish(
     if unsafe { libc::flock(artifacts.as_raw_fd(), libc::LOCK_EX) } != 0 {
         return Err(io::Error::last_os_error());
     }
-    let (stored_bytes, stored_entries) = census(&artifacts, dev)?;
+    let moved = moved_directory(&worktree, dev)?;
+    let (original_bytes, original_entries) = census(&artifacts, dev)?;
+    let (moved_bytes, moved_entries) = census(&moved, dev)?;
+    let stored_bytes = original_bytes.checked_add(moved_bytes).ok_or_else(|| super::error("protected blob store size overflow"))?;
+    let stored_entries = original_entries.checked_add(moved_entries).ok_or_else(|| super::error("protected blob store entry overflow"))?;
     if existing(&artifacts, dev, digest, data)? {
         // SAFETY: artifacts is the live directory descriptor whose entry was inspected above.
         if unsafe { libc::fsync(artifacts.as_raw_fd()) } != 0
@@ -314,4 +318,89 @@ fn read_at(parent: &OwnedFd, dev: (u64, u64), digest: &str, bytes: usize) -> io:
         return Err(super::error("blob changed while reading"));
     }
     Ok(data)
+}
+
+
+// The sibling is created only beneath the already pinned, root-owned worktree.
+fn moved_directory(worktree: &OwnedFd, dev: (u64, u64)) -> io::Result<OwnedFd> {
+    let name = c".orchestra-artifacts-moved";
+    // SAFETY: the parent is pinned and the name is a fixed component.
+    if unsafe { libc::mkdirat(worktree.as_raw_fd(), name.as_ptr(), 0o700) } != 0 {
+        let error = io::Error::last_os_error();
+        if error.raw_os_error() != Some(libc::EEXIST) { return Err(error); }
+    } else if unsafe { libc::fsync(worktree.as_raw_fd()) } != 0 {
+        return Err(io::Error::last_os_error());
+    }
+    super::child(worktree, ".orchestra-artifacts-moved", dev)
+}
+
+fn move_context(root_path: &str, component: &str, expected: &str, hash: &str) -> io::Result<(OwnedFd, OwnedFd, OwnedFd, (u64, u64), String, String, String)> {
+    if !valid_digest(hash) { return Err(super::error("invalid blob input")); }
+    let (root, _, dev, worktree) = directories(root_path, component)?;
+    if super::identity(&worktree, dev)? != expected { return Err(super::error("worktree identity changed")); }
+    let artifacts = super::child(&worktree, ".orchestra-artifacts", dev)?;
+    // SAFETY: locking a pinned directory serializes with publication across processes.
+    if unsafe { libc::flock(artifacts.as_raw_fd(), libc::LOCK_EX) } != 0 { return Err(io::Error::last_os_error()); }
+    let moved = moved_directory(&worktree, dev)?;
+    let root_id = super::identity(&root, dev)?;
+    let artifacts_id = super::identity(&artifacts, dev)?;
+    let moved_id = super::identity(&moved, dev)?;
+    Ok((root, artifacts, moved, dev, root_id, artifacts_id, moved_id))
+}
+
+fn move_location(root_path: &str, component: &str, expected: &str, dev: (u64, u64), root_id: &str, artifacts_id: &str, moved_id: &str) -> bool {
+    if !same_location(root_path, component, dev, root_id, expected, artifacts_id) { return false; }
+    (|| -> io::Result<bool> {
+        let (_, _, current_dev, worktree) = directories(root_path, component)?;
+        if current_dev != dev || super::identity(&worktree, dev)? != expected { return Ok(false); }
+        Ok(super::identity(&super::child(&worktree, ".orchestra-artifacts-moved", dev)?, dev)? == moved_id)
+    })().unwrap_or(false)
+}
+
+fn blob_identity(parent: &OwnedFd, dev: (u64, u64), hash: &str) -> io::Result<Option<String>> {
+    let name = CString::new(hash).map_err(|_| super::error("invalid digest"))?;
+    // SAFETY: pinned parent and validated component; refuse symlinks and special-file blocking.
+    let fd = unsafe { libc::openat(parent.as_raw_fd(), name.as_ptr(), libc::O_RDONLY | libc::O_NOFOLLOW | libc::O_NONBLOCK | libc::O_CLOEXEC) };
+    if fd < 0 {
+        let error = io::Error::last_os_error();
+        return if error.kind() == io::ErrorKind::NotFound { Ok(None) } else { Err(error) };
+    }
+    let file = unsafe { OwnedFd::from_raw_fd(fd) };
+    let stat = super::stat(&file, true, Some(dev.0))?;
+    if super::mount(&file)? != dev.1 || stat.st_mode & libc::S_IFMT != libc::S_IFREG || stat.st_mode & 0o777 != 0o400 || stat.st_nlink != 1 || stat.st_size < 0 || stat.st_size as usize > LIMIT {
+        return Err(super::error("invalid blob file"));
+    }
+    Ok(Some(format!("{}:{}", stat.st_dev, stat.st_ino)))
+}
+
+pub fn move_inspect(root: &str, component: &str, expected: &str, hash: &str, moved: bool) -> io::Result<Option<String>> {
+    let (_root, artifacts, destination, dev, root_id, artifacts_id, moved_id) = move_context(root, component, expected, hash)?;
+    let result = blob_identity(if moved { &destination } else { &artifacts }, dev, hash)?;
+    if !move_location(root, component, expected, dev, &root_id, &artifacts_id, &moved_id) { return Err(super::error("protected location changed")); }
+    Ok(result)
+}
+
+pub fn move_read(root: &str, component: &str, expected: &str, hash: &str, bytes: usize) -> io::Result<Vec<u8>> {
+    if bytes > LIMIT { return Err(super::error("invalid blob input")); }
+    let (_root, _artifacts, moved, dev, root_id, artifacts_id, moved_id) = move_context(root, component, expected, hash)?;
+    let data = read_at(&moved, dev, hash, bytes)?;
+    if !move_location(root, component, expected, dev, &root_id, &artifacts_id, &moved_id) { return Err(super::error("protected location changed")); }
+    Ok(data)
+}
+
+pub fn move_rename(root: &str, component: &str, expected: &str, hash: &str, identity: &str, restore: bool) -> &'static str {
+    let Ok((_root, artifacts, moved, dev, root_id, artifacts_id, moved_id)) = move_context(root, component, expected, hash) else { return "refused"; };
+    let (source, destination) = if restore { (&moved, &artifacts) } else { (&artifacts, &moved) };
+    if blob_identity(source, dev, hash).ok().flatten().as_deref() != Some(identity)
+        || !matches!(blob_identity(destination, dev, hash), Ok(None))
+        || !move_location(root, component, expected, dev, &root_id, &artifacts_id, &moved_id) { return "refused"; }
+    let Ok(name) = CString::new(hash) else { return "refused"; };
+    // SAFETY: both directories are pinned on the same mount, and the fixed digest cannot escape either.
+    let result = unsafe { libc::syscall(libc::SYS_renameat2, source.as_raw_fd(), name.as_ptr(), destination.as_raw_fd(), name.as_ptr(), libc::RENAME_NOREPLACE, super::UNUSED_SYSCALL_ARG) };
+    if result != 0 { return "refused"; }
+    // After the rename, any failed durability or identity check is ambiguous to the caller.
+    if unsafe { libc::fsync(source.as_raw_fd()) } != 0 || unsafe { libc::fsync(destination.as_raw_fd()) } != 0
+        || !move_location(root, component, expected, dev, &root_id, &artifacts_id, &moved_id)
+        || blob_identity(destination, dev, hash).ok().flatten().as_deref() != Some(identity) { return "unknown"; }
+    "accepted"
 }

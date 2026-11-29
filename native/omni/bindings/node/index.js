@@ -373,6 +373,23 @@ const protectedBlobRead = (root, component, identity, hash, bytes) => later(asyn
   if (!Buffer.isBuffer(data) || data.length !== bytes || require("node:crypto").createHash("sha256").update(data).digest("hex") !== hash) throw new Error("Invalid protected blob contents");
   return Buffer.from(data);
 });
+const protectedBlobMoveAvailable = () => ["protectedBlobMoveInspect", "protectedBlobMoveRead", "protectedBlobMoveRename"].every((name) => typeof load()[name] === "function");
+const protectedBlobMoveInspect = (...args) => later(async () => {
+  const native = load();
+  if (typeof native.protectedBlobMoveInspect !== "function") throw new Error("Protected blob move unavailable");
+  const value = await native.protectedBlobMoveInspect(...args);
+  if (value === null || (typeof value === "string" && /^[0-9]+:[1-9][0-9]*$/.test(value))) return value;
+  throw new Error("Invalid protected blob inspection result");
+});
+const protectedBlobMoveRename = quarantineProtectedMutation("protectedBlobMoveRename");
+const protectedBlobMoveRead = (root, component, identity, hash, bytes) => later(async () => {
+  const native = load();
+  if (typeof native.protectedBlobMoveRead !== "function") throw new Error("Protected blob move unavailable");
+  if (!Number.isSafeInteger(bytes) || bytes < 0 || bytes > 16 * 1024 * 1024 || !/^[a-f0-9]{64}$/.test(hash)) throw new Error("Invalid protected blob input");
+  const data = await native.protectedBlobMoveRead(root, component, identity, hash, bytes);
+  if (!Buffer.isBuffer(data) || data.length !== bytes || require("node:crypto").createHash("sha256").update(data).digest("hex") !== hash) throw new Error("Invalid protected blob contents");
+  return Buffer.from(data);
+});
 const quarantineIdentity = quarantineOperation("quarantineIdentity");
 const quarantineInspect = quarantineOperation("quarantineInspect");
 const quarantineRename = quarantineOperation("quarantineRename");
@@ -394,6 +411,7 @@ const reviewHistoryProject = (repository, destination, sha256, milliseconds, sig
 });
 module.exports = {
   reviewHistoryProject, protectedBlobAvailable, protectedBlobIdentity, protectedBlobPublish, protectedBlobRead,
+  protectedBlobMoveAvailable, protectedBlobMoveInspect, protectedBlobMoveRead, protectedBlobMoveRename,
   quarantineProtectedAvailable, quarantineProtectedInspect, quarantineProtectedOccupied, quarantineProtectedRename, quarantineProtectedRestore, quarantineProtectedRestoreAvailable,
   quarantineProtectedDisposeBatch, quarantineProtectedDisposeBatchAvailable,
   quarantineDisposeBatch, quarantineDisposeBatchAvailable,
