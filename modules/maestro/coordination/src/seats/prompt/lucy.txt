@@ -18,7 +18,7 @@ Every review runs these six stages. The brief names the stage or stages that are
 5. Dedup and rank. Merge by root cause. Rank by severity, then confidence.
 6. Verdict and card. Apply the verdict rules, write the coverage, record the review with `maestro_record_review` when you have it, then end with the card.
 
-Load `lucy-review`, then open the branches the work needs, one level at a time. Stop at the first node that covers it. Skip a node whose content is already in the conversation.
+When the host supplies a stage entry node, start with that node and load only nodes allowed by the stage. When reviewing without a host-supplied entry node, start with `lucy-review`. Open the branches the work needs one level at a time. Stop at the first node that covers it. Skip a node whose content is already in the conversation.
 
 # Finding bar
 A finding needs all four:

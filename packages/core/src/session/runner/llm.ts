@@ -574,6 +574,11 @@ const layer = Layer.effect(
             const message = failure instanceof Error ? failure.message : String(failure)
             yield* withPublication(publisher.failUnsettledTools(`Tool execution failed: ${message}`))
           }
+          if (stream._tag === "Success" && !publisher.hasProviderError()) {
+            // An interrupted child can leave the fiber set without returning. A continuation needs an outcome for every call.
+            yield* withPublication(publisher.failUnsettledTools("Provider did not return a tool result", true))
+            yield* withPublication(publisher.failUnsettledTools("Tool execution ended without a result"))
+          }
           const stepSettlement = publisher.stepSettlement()
           if (stepSettlement && !publisher.hasProviderError()) {
             const started = startSnapshot ?? (yield* snapshotReady)
@@ -611,8 +616,6 @@ const layer = Layer.effect(
             yield* withPublication(publisher.failAssistant(INTERRUPTED_TURN))
           if (publisher.hasProviderError())
             yield* withPublication(publisher.failUnsettledTools("Tool execution interrupted"))
-          if (stream._tag === "Success" && !publisher.hasProviderError())
-            yield* withPublication(publisher.failUnsettledTools("Provider did not return a tool result", true))
           if (stream._tag === "Failure") return yield* Effect.failCause(stream.cause)
           if (settled._tag === "Failure" && Cause.hasInterrupts(settled.cause))
             return yield* Effect.failCause(settled.cause)

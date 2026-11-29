@@ -1551,6 +1551,50 @@ describe("SessionRunnerLLM", () => {
     }),
   )
 
+  it.effect("records an interrupted local tool alongside a successful sibling before continuing", () =>
+    Effect.gen(function* () {
+      yield* setup
+      const session = yield* SessionV2.Service
+      const registry = yield* ToolRegistry.Service
+      yield* registry.register({
+        canceled: Tool.make({
+          description: "Cancel the tool execution",
+          input: Schema.Struct({}),
+          output: Schema.Struct({}),
+          execute: () => Effect.interrupt,
+        }),
+      })
+      yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Call both tools" }), resume: false })
+
+      requests.length = 0
+      responses = [
+        [
+          LLMEvent.stepStart({ index: 0 }),
+          LLMEvent.toolCall({ id: "call-canceled", name: "canceled", input: {} }),
+          LLMEvent.toolCall({ id: "call-echo", name: "echo", input: { text: "hello" } }),
+          LLMEvent.stepFinish({ index: 0, reason: "tool-calls" }),
+          LLMEvent.finish({ reason: "tool-calls" }),
+        ],
+        [],
+      ]
+      yield* session.resume(sessionID)
+
+      expect(requests).toHaveLength(2)
+      expect(requests[1]?.messages.filter((message) => message.role === "tool").flatMap((message) => message.content))
+        .toMatchObject([
+          { type: "tool-result", id: "call-canceled", resultType: "error" },
+          { type: "tool-result", id: "call-echo", result: { text: "hello" } },
+        ])
+      expect(yield* session.context(sessionID)).toMatchObject([
+        { type: "user" },
+        { type: "assistant", content: [
+          { type: "tool", id: "call-canceled", state: { status: "error" } },
+          { type: "tool", id: "call-echo", state: { status: "completed" } },
+        ] },
+      ])
+    }),
+  )
+
   it.effect("settles repeated provider-local tool call IDs against their owning assistant messages", () =>
     Effect.gen(function* () {
       yield* setup
