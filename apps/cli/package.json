@@ -26,7 +26,6 @@
     "@orchestra/engine-claude-code": "workspace:*",
     "@orchestra/maestro": "workspace:*",
     "@orchestra/server": "workspace:*",
-    "@orchestra/schema": "workspace:*",
     "@orchestra/tui": "workspace:*",
     "@opentui/core": "catalog:",
     "@opentui/solid": "catalog:",

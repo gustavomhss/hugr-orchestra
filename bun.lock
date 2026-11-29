@@ -43,7 +43,6 @@
         "@orchestra/core": "workspace:*",
         "@orchestra/engine-claude-code": "workspace:*",
         "@orchestra/maestro": "workspace:*",
-        "@orchestra/schema": "workspace:*",
         "@orchestra/server": "workspace:*",
         "@orchestra/tui": "workspace:*",
         "@parcel/watcher": "2.5.1",

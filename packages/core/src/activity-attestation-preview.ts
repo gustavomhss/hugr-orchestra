@@ -6,6 +6,16 @@ import path from "node:path"
 import type { ActivityActionLedger } from "./activity-action-ledger"
 import type { ActivityAttestationLedger } from "./activity-attestation-ledger"
 
+export type ApprovalRequest = ActivityAttestation.ApprovalRequest
+
+export function decodeApprovalRequest(input: unknown) {
+  return ActivityAttestation.decodeApprovalRequest(input)
+}
+
+export function sameRequest(left: ActivityAttestation.Request, right: ActivityAttestation.Request) {
+  return ActivityAttestation.sameRequest(left, right)
+}
+
 const confirmationBrand: unique symbol = Symbol("activity-attestation-confirmation")
 
 export type Preview = {

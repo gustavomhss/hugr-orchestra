@@ -79,7 +79,6 @@ export async function launch(args: readonly string[]) {
   const { ActivityCustodyProvision } = await import("@orchestra/core/activity-custody-provision")
   const { ActivityActionLedger } = await import("@orchestra/core/activity-action-ledger")
   const { ActivityArmProof } = await import("@orchestra/core/activity-arm-proof")
-  const { ActivityAttestation } = await import("@orchestra/schema/activity-attestation")
   const { ActivityAttestationLedger } = await import("@orchestra/core/activity-attestation-ledger")
   const attestationPreview = await import("@orchestra/core/activity-attestation-preview")
   const landedEvidence = await import("@orchestra/core/activity-landed-evidence")
@@ -140,15 +139,15 @@ export async function launch(args: readonly string[]) {
     const landed = landedEvidence.ActivityLandedEvidence.make({ actions, source, refreshBeforeCapture: true })
     const attestation: NonNullable<Parameters<typeof ActivityPrivateChannelServer.acquire>[10]> | undefined = sources.size
       ? (verifyBootstrapApproval) => {
-      const accepted = new Map<string, { preview: ActivityAttestationPreview.Preview; authorization: ActivityAttestation.ApprovalRequest }>()
+      const accepted = new Map<string, { preview: ActivityAttestationPreview.Preview; authorization: ActivityAttestationPreview.ApprovalRequest }>()
       const attestations = ActivityAttestationLedger.make(database, {
         verifyCurrent: ({ request }) => Effect.map(landed.readCurrent(request), (current) => current?.proof),
         verifyApproval: ({ request, authorization, target }) => Effect.gen(function* () {
-          const decoded = ActivityAttestation.decodeApprovalRequest(authorization)
+          const decoded = attestationPreview.ActivityAttestationPreview.decodeApprovalRequest(authorization)
           if (Option.isNone(decoded)) return undefined
           const pending = accepted.get(decoded.value.previewID)
           if (!pending || JSON.stringify(pending.authorization) !== JSON.stringify(decoded.value) ||
-            !ActivityAttestation.sameRequest(pending.preview.request, request) ||
+            !attestationPreview.ActivityAttestationPreview.sameRequest(pending.preview.request, request) ||
             pending.preview.target.targetID !== target.targetID || pending.preview.target.generation !== target.generation ||
             pending.preview.objectIdentity !== target.identity) return undefined
           accepted.delete(decoded.value.previewID)
@@ -167,7 +166,7 @@ export async function launch(args: readonly string[]) {
           for (const [previewID, pending] of accepted) {
             if (pending.preview.expiresAt <= Date.now()) accepted.delete(previewID)
           }
-          const decoded = ActivityAttestation.decodeApprovalRequest(authorization)
+          const decoded = attestationPreview.ActivityAttestationPreview.decodeApprovalRequest(authorization)
           if (Option.isNone(decoded) || decoded.value.previewID !== preview.previewID || accepted.size >= 64 ||
             !(yield* verifyBootstrapApproval(preview, authorization))) return false
           accepted.set(preview.previewID, { preview: structuredClone(preview), authorization: decoded.value })
