@@ -54,8 +54,7 @@ export type RevertState = Revert.State
 
 export { ListAnchor }
 // Public through the session entry so product modules need no deep import (R7).
-export { SessionStore }
-export { SessionInput }
+export { SessionStore, SessionInput }
 export { SessionRecoveryControl } from "./session/recovery-control"
 export { SessionLegacyImport } from "./session/legacy-import"
 export { SessionActivity } from "./session/activity"

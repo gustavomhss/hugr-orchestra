@@ -35,6 +35,7 @@ import { renderPresentation } from "../src/approval"
 import { nativeProfiles } from "../src/roster"
 import { MaestroSeatsV2 } from "../src/v2/seats"
 import { MaestroToolsV2 } from "../src/v2/tools"
+import { temporaryCheckRoots, withCheckRoots } from "./fixture/review-check-roots"
 
 const governance = [
   "maestro_record_admission",
@@ -199,29 +200,7 @@ const call = (agent: string, name: string, input: unknown, assistantMessageID = 
     })
   })
 
-const temporaryCheckRoots = (base: string) => ({
-  tools: path.join(base, "review-local-tools"),
-  runtime: path.join(base, "sandbox-runtime"),
-})
-
 const exists = (target: string) => Effect.promise(() => fs.access(target).then(() => true, () => false))
-
-const withCheckRoots = <A, E, R>(
-  effect: Effect.Effect<A, E, R>,
-  roots: ReturnType<typeof temporaryCheckRoots>,
-  dependencies?: ReadonlyArray<string>,
-) =>
-  Effect.gen(function* () {
-    const source = yield* ToolSafetySandboxRuntime.Source
-    return yield* effect.pipe(
-      Effect.provideService(ReviewLocalTools.Root, roots.tools),
-      Effect.provideService(ToolSafetySandboxRuntime.Source, source && {
-        ...source,
-        directory: roots.runtime,
-        ...(dependencies === undefined ? {} : { dependencies }),
-      }),
-    )
-  })
 
 const prepareRequest = (
   roots: ReturnType<typeof temporaryCheckRoots>,
