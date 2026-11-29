@@ -34,8 +34,8 @@ export async function startActivityVideo(window: string, output: string): Promis
 
   const recorder = Bun.spawn([
     "ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin",
-    "-f", "x11grab", "-framerate", "15", "-window_id", window, "-i", display,
-    "-an", "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+    "-f", "x11grab", "-framerate", "12", "-window_id", window, "-i", display,
+    "-an", "-c:v", "libx264", "-preset", "ultrafast", "-threads", "2", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
     "-progress", "pipe:1", "-stats_period", "0.1", output,
   ], { stdin: "pipe", stdout: "pipe", stderr: "ignore", env })
   const reader = recorder.stdout.getReader()

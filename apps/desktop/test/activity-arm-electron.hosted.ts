@@ -677,7 +677,7 @@ async function runPackagedActivity(input: {
   const destination = join(input.worktree, ".orchestra-artifacts-moved", input.artifactHash)
   const initial = await lstat(source, { bigint: true })
   const identity = `${initial.dev}:${initial.ino}`
-  const actions = [...(demo ? ["stop", "stop"] : []), "move", "move", "restore", "restore", "attestation", "attestation"]
+  const actions = ["move", "move", "restore", "restore", "attestation", "attestation", ...(demo ? ["stop", "stop"] : [])]
   const dialogEvidence: { action: string; mode: "cancel" | "confirm"; placement?: string; identity?: string;
     stop?: { selected: string; kept: string } }[] = []
 
@@ -731,13 +731,15 @@ async function runPackagedActivity(input: {
       return visible.length ? visible : undefined
     }, 90_000)
     console.log("Weston mapped the packaged Desktop", initialViews.map((view) => view.surfaceID))
-    const stop = await stopFixture?.launch(app.pid)
-    if (stop) {
-      console.log("Installed sidecar enrolled the isolated Stop demonstration workloads")
-      video = await startActivityVideo(input.window, join(input.evidenceDir, "activity-monitor-demo.mp4"))
-    }
+    let stop: Awaited<ReturnType<Awaited<ReturnType<typeof preparePackagedStop>>["launch"]>> | undefined
+    if (demo) video = await startActivityVideo(input.window, join(input.evidenceDir, "activity-monitor-demo.mp4"))
     const renderer = await exercisePackagedMonitor({
-      demo, stopQuery: stopFixture?.query,
+      demo,
+      ...(stopFixture ? { async prepareStop() {
+        stop = await stopFixture.launch(app.pid)
+        console.log("Installed sidecar enrolled the isolated Stop demonstration workloads")
+        return stopFixture.query
+      } } : {}),
       endpoint: `http://127.0.0.1:${port}`, artifactHash: input.artifactHash,
       async capture(name) {
         const image = await westonPng(input.window)
@@ -773,8 +775,8 @@ async function runPackagedActivity(input: {
           const moves = observed.query("SELECT COUNT(*) AS count FROM activity_artifact_move_attempt WHERE hash = ?")
             .get(input.artifactHash) as { count: number }
           const claims = observed.query("SELECT COUNT(*) AS count FROM activity_attestation_ledger").get() as { count: number }
-          assert.equal(moves.count, type === "attestation" ? 2 : type === "restore" ? 1 : 0, "Move/Restore require the next native confirmation")
-          assert.equal(claims.count, 0, "attestation must remain unrecorded until affirmative native input")
+          assert.equal(moves.count, type === "attestation" || type === "stop" ? 2 : type === "restore" ? 1 : 0, "Move/Restore require the next native confirmation")
+          assert.equal(claims.count, type === "stop" ? 1 : 0, "attestation must remain unrecorded until affirmative native input")
         } finally {
           observed.close()
         }

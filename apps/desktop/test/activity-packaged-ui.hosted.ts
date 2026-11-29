@@ -34,7 +34,7 @@ export async function exercisePackagedMonitor(input: {
   pairID: string
   commitSHAs: readonly string[]
   statement: string
-  stopQuery?: string
+  prepareStop?: () => Promise<string>
   demo?: boolean
   capture: (name: string) => Promise<boolean>
   nativeDialog: (action: DialogAction, mode: DialogMode, trigger: () => Promise<void>) => Promise<void>
@@ -209,15 +209,6 @@ export async function exercisePackagedMonitor(input: {
       await dwell()
     }
 
-    const stop = input.stopQuery === undefined ? undefined : await stopTrees(input.stopQuery)
-    if (stop) {
-      const captured = await screenshot("monitor-stop-submitted.png", button(panel, stopControl))
-      assert.ok(captured, "Expected the packaged Monitor Stop submission screenshot")
-      screenshots.push(captured)
-      await dwell()
-      await setFilter("")
-    }
-
     await click("return to IN/OUT", select(`${chapter} #activity-tab-6`))
     const original = await waitFor("registered XLSX row in its Original state", () => evaluate<{ hash: string; size: string; state: string }>(`(() => {
       const row = ${artifactRow}
@@ -263,6 +254,14 @@ export async function exercisePackagedMonitor(input: {
       evaluate<string>(status(attestationSection, 'text === "Attestation recorded."')))
     screenshots.push(await screenshot("monitor-attestation-recorded.png", select(`${attestationSection} [role="status"]`)))
     await dwell()
+
+    const stop = input.prepareStop === undefined ? undefined : await stopTrees(await input.prepareStop())
+    if (stop) {
+      const captured = await screenshot("monitor-stop-submitted.png", button(panel, stopControl))
+      assert.ok(captured, "Expected the packaged Monitor Stop submission screenshot")
+      screenshots.push(captured)
+      await dwell()
+    }
 
     return {
       rendererURL, tabLabels: labels, panels, screenshots: screenshots.filter((name) => name !== undefined),
