@@ -32,6 +32,7 @@ import { drain } from "./omni-output"
 import { Shell } from "./shell"
 import { ActivityMonitor } from "./activity-monitor"
 import { ProcessProvenance } from "./process-provenance"
+import type { ActivityStopOwnedCohort } from "./activity-stop-owned-cohort"
 
 // The output pump and the drain grace live in omni-output.ts.
 export { DRAIN_GRACE_MS } from "./omni-output"
@@ -54,6 +55,24 @@ export const GapPolicy = Context.Reference<"fail" | "marker">("@orchestra/OmniSp
 export const MemoryCap = Context.Reference<number | undefined>("@orchestra/OmniSpawner/MemoryCap", {
   defaultValue: () => undefined,
 })
+
+let stopCohort: ActivityStopOwnedCohort.Service | undefined
+let closingStopCohort: Promise<void> | undefined
+
+/** Bind only for an authenticated private sidecar's serving lifetime; there is no default cohort. */
+export function bindStopCohort(cohort: ActivityStopOwnedCohort.Service) {
+  if (stopCohort || closingStopCohort) throw new Error("An Activity Monitor stop cohort is already bound")
+  stopCohort = cohort
+  let bound = true
+  return async () => {
+    if (!bound) return
+    bound = false
+    if (stopCohort !== cohort) return
+    stopCohort = undefined
+    closingStopCohort = cohort.close().finally(() => { closingStopCohort = undefined })
+    await closingStopCohort
+  }
+}
 
 /** What a tree that went over its MemoryCap fails with: distinct from a timeout and from an exit code. */
 export class MemoryExceeded extends Error {
@@ -101,8 +120,12 @@ export const make = Effect.fnUntraced(function* (input: {
   const spawn: Spawn = Effect.fnUntraced(function* (command) {
     const isolate = activityIsolationRequested(command)
     const reason = unsupported(command)
-    if (reason === undefined && command._tag === "StandardCommand")
-      return yield* start(omni, command, yield* input.cwd(command.options), isolate)
+    if (reason === undefined && command._tag === "StandardCommand") {
+      const enrollment = isolate ? stopCohort?.beginSpawn() : undefined
+      return yield* start(omni, command, yield* input.cwd(command.options), isolate, enrollment).pipe(
+        Effect.ensuring(Effect.sync(() => enrollment?.abort())),
+      )
+    }
     if (isolate) return yield* PlatformError.badArgument({
       module: "ChildProcess",
       method: "spawn",
@@ -166,6 +189,7 @@ const start = Effect.fnUntraced(function* (
   command: ChildProcess.StandardCommand,
   cwd: string | undefined,
   isolate: boolean,
+  enrollment?: ActivityStopOwnedCohort.SpawnEnrollment,
 ) {
   const opts = command.options
   const run = program(command)
@@ -185,6 +209,7 @@ const start = Effect.fnUntraced(function* (
   const state: { root?: { exitCode: number | null; signal: string | null; reason: string }; ended: boolean } = {
     ended: false,
   }
+  let recordID: string | undefined
   const settle = () => {
     if (!state.root || !state.ended) return
     if (state.root.reason === "memory_exceeded")
@@ -209,7 +234,8 @@ const start = Effect.fnUntraced(function* (
           maxRssBytes,
           stdin: kind(stdinCfg.stream) === "ignore" ? "closed" : "pipe",
         })
-        ActivityMonitor.observe(child, run.file, owner, provenance)
+        enrollment?.spawned(child)
+        recordID = ActivityMonitor.observe(child, run.file, owner, provenance)
         // Claimed now, synchronously, so no output is ever kept under omni's no-consumer budget.
         const output = drain(child.output[Symbol.asyncIterator](), {
           policy,
@@ -243,6 +269,10 @@ const start = Effect.fnUntraced(function* (
         yield* OmniAdoption.release(child, result, { title: describe(command), graceMs })
       }).pipe(Effect.provide(context)),
   )
+  if (enrollment) yield* Effect.tryPromise({
+    try: () => enrollment.enroll(child, { recordID: recordID!, executable: run.file, owner, pid: child.pid }),
+    catch: (error) => toPlatformError("activity stop cohort enrollment", error, command),
+  })
   Omni.count("spawns")
   yield* Effect.logDebug("omni spawn", { event: "omni.spawn", pid: child.pid, command: summarize(command) })
 
