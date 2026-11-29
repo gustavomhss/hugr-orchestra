@@ -335,6 +335,21 @@ export function registerActivityArmIpc(deps: {
       pending.delete(event.sender.id)
     }
   })
+  deps.ipcMain.handle("activity-stop-query-available", async (event: IpcMainInvokeEvent, serverURL: unknown) => {
+    const owned = deps.getOwned()
+    const win = deps.BrowserWindow.fromWebContents(event.sender)
+    const frame = event.senderFrame
+    if (process.platform !== "linux" || !owned || typeof serverURL !== "string" || serverURL !== owned.url ||
+      !win || win.isDestroyed() || win.webContents !== event.sender || !frame || frame !== event.sender.mainFrame ||
+      !isRendererOrigin(frame.url, deps.rendererDevURL)) return false
+    const session = owned.openActivityStopQueryConfirmation?.()
+    if (!session) return false
+    const frameURL = frame.url
+    const available = await (session.isAvailable?.() ?? Promise.resolve(session.isCurrent())).catch(() => false)
+    return available && session.isCurrent() && !win.isDestroyed() && !event.sender.isDestroyed() &&
+      deps.getOwned() === owned && deps.BrowserWindow.fromWebContents(event.sender) === win && win.webContents === event.sender &&
+      event.sender.mainFrame === frame && frame.url === frameURL && isRendererOrigin(frame.url, deps.rendererDevURL)
+  })
   deps.ipcMain.handle("activity-stop-query", async (event: IpcMainInvokeEvent, serverURL: unknown, query: unknown) => {
     const owned = deps.getOwned()
     const win = deps.BrowserWindow.fromWebContents(event.sender)

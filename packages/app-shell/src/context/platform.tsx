@@ -100,6 +100,7 @@ type PlatformBase = {
   applyActivityQuarantine?(serverURL: string, request: ActivityApply.Request): Promise<ActivityApply.Receipt | undefined>
   inspectActivityArm?(serverURL: string): Promise<ActivityArm.PlanSnapshot | undefined>
   armActivityQuarantine?(serverURL: string, request: ActivityArm.Request): Promise<ActivityArm.Receipt | undefined>
+  isActivityStopQueryAvailable?(serverURL: string): Promise<boolean>
   stopActivityQuery?(serverURL: string, query: string): Promise<ActivityStopQuery.Result | undefined>
   stopActivityTree?(serverURL: string, request: ActivityStop.Request): Promise<ActivityStop.Receipt | undefined>
   readActivityQuarantine?(serverURL: string): Promise<ActivityEmpty.Snapshot | undefined>

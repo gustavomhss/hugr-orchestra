@@ -22,6 +22,7 @@ export function ActivityTrees(props: { query: string }) {
     busy: false,
     failure: undefined as "snapshot" | "inspection" | undefined,
     stopping: false,
+    queryAvailability: undefined as { scope: string; available: boolean } | undefined,
     queryResult: undefined as "submitted" | "refused" | "outcome-unknown" | "unavailable" | undefined,
     stopResult: undefined as { scope: string; uncertain: boolean } | undefined,
     receivedAt: performance.now(),
@@ -37,6 +38,7 @@ export function ActivityTrees(props: { query: string }) {
   })
   const controller = new AbortController()
   let freezeRead = 0
+  let availabilityRead = 0
   const age = (sampledAt: number | undefined) => {
     const value = readingAge({
       sampledAt,
@@ -68,8 +70,24 @@ export function ActivityTrees(props: { query: string }) {
     const current = server.current
     return current?.type === "sidecar" && current.variant === "base" ? current.http.url : undefined
   }
+  const queryAvailable = () => {
+    const scope = stopScope()
+    return Boolean(scope && platform.stopActivityQuery && (!platform.isActivityStopQueryAvailable ||
+      (state.queryAvailability?.scope === scope && state.queryAvailability.available)))
+  }
+  async function refreshQueryAvailability() {
+    const scope = stopScope()
+    const read = platform.isActivityStopQueryAvailable
+    const attempt = ++availabilityRead
+    if (!scope || !read || !platform.stopActivityQuery) return
+    const available = await read(scope).catch(() => false)
+    if (!controller.signal.aborted && attempt === availabilityRead && stopScope() === scope)
+      setState("queryAvailability", { scope, available })
+  }
   createEffect(() => {
     const scope = stopScope()
+    setState("queryAvailability", undefined)
+    if (scope) void refreshQueryAvailability()
     if (state.freeze && state.freeze.scope !== scope) setState("freeze", undefined)
   })
 
@@ -99,7 +117,7 @@ export function ActivityTrees(props: { query: string }) {
     const scope = stopScope()
     const request = platform.stopActivityQuery
     const query = props.query.trim()
-    if (!scope || !request || !query || /^\d+$/.test(query) || state.stopping || state.busy) return
+    if (!scope || !request || !queryAvailable() || !query || /^\d+$/.test(query) || state.stopping || state.busy) return
     const client = sdk()
     setState({ stopping: true, queryResult: undefined })
     try {
@@ -194,7 +212,10 @@ export function ActivityTrees(props: { query: string }) {
   onMount(() => {
     void refresh()
     const poll = setInterval(() => {
-      if (!document.hidden) void refresh()
+      if (!document.hidden) {
+        void refresh()
+        void refreshQueryAvailability()
+      }
     }, 2000)
     const tick = setInterval(() => setState("now", performance.now()), 1000)
     onCleanup(() => {
@@ -208,7 +229,7 @@ export function ActivityTrees(props: { query: string }) {
     <div aria-busy={state.busy}>
       <div class="activity-section-heading">
         <p class="mx-note">{language.t("orchestra.monitor.processSource")}</p>
-        <Show when={platform.stopActivityQuery && stopScope()}>
+        <Show when={queryAvailable()}>
           <button type="button" class="mx-btn" disabled={state.busy || state.stopping || !props.query.trim() || /^\d+$/.test(props.query.trim())} onClick={() => void stopQuery()}>
             {language.t("orchestra.monitor.stopQuery")}
           </button>
@@ -217,7 +238,7 @@ export function ActivityTrees(props: { query: string }) {
           {language.t("orchestra.monitor.refresh")}
         </button>
       </div>
-      <Show when={platform.platform === "desktop" && platform.os === "linux" && stopScope() && !platform.stopActivityQuery}>
+      <Show when={platform.platform === "desktop" && platform.os === "linux" && stopScope() && !queryAvailable()}>
         <p class="mx-note" role="status">{language.t("orchestra.monitor.stopQueryUnsupported")}</p>
       </Show>
       <Show when={state.queryResult}>

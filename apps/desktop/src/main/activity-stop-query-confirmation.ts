@@ -5,6 +5,7 @@ import type { BrowserWindow } from "electron"
 
 export type ActivityStopQueryConfirmationSession = {
   isCurrent(): boolean
+  isAvailable?(): Promise<boolean>
   readonly humanID: string
   readonly ownerID: string
   readonly sidecarSessionID: string

@@ -137,6 +137,7 @@ export type ElectronAPI = import("@orchestra/app/app-dock-linux").AppDockLinuxAP
   restoreActivityQuarantine: (serverURL: string, request: ActivityRestore.Request) => Promise<ActivityRestore.Attempt | undefined>
   inspectActivityArm: (serverURL: string) => Promise<ActivityArm.PlanSnapshot | undefined>
   armActivityQuarantine: (serverURL: string, request: ActivityArm.Request) => Promise<ActivityArm.Receipt | undefined>
+  isActivityStopQueryAvailable: (serverURL: string) => Promise<boolean>
   stopActivityQuery: (serverURL: string, query: string) => Promise<ActivityStopQuery.Result | undefined>
   stopActivityTree: (serverURL: string, request: ActivityStop.Request) => Promise<ActivityStop.Receipt | undefined>
   emptyActivityQuarantine: (serverURL: string) => Promise<ActivityEmpty.Receipt | undefined>

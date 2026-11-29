@@ -601,6 +601,7 @@ export async function startOwnedServe(options: {
     }
     return {
       isCurrent: current,
+      isAvailable: trusted,
       humanID: options.privateActivityHumanID,
       ownerID: options.privateActivityOwnerID,
       sidecarSessionID: session.id,
