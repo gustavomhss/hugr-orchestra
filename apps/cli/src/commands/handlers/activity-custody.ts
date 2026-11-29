@@ -19,7 +19,7 @@ export async function launch(args: readonly string[]) {
   const root = args[args.indexOf("--root") + 1]!
   const socket = args[args.indexOf("--socket") + 1]!
   if (!isCanonical(root) || !isCanonical(socket) || !socket.startsWith("/run/") ||
-    path.dirname(socket) === "/run" || Buffer.byteLength(socket + ".stop") > 107)
+    path.dirname(socket) === "/run" || Buffer.byteLength(socket) > 107)
     throw new Error(usage)
 
   await protectedParents(root)
@@ -75,6 +75,7 @@ export async function launch(args: readonly string[]) {
   const { ActivityArmObjects } = await import("@orchestra/core/activity-arm-objects")
   const { ActivityCustodyProvision } = await import("@orchestra/core/activity-custody-provision")
   const { ActivityStopCredential } = await import("@orchestra/core/activity-stop-credential")
+  const { ActivityStopBootstrap } = await import("@orchestra/core/activity-stop-bootstrap")
   const { ActivityPrivateChannelServer } = await import("@orchestra/server/activity-private-channel")
   const { LayerNode } = await import("@orchestra/core/effect/layer-node")
   const { AppProcess } = await import("@orchestra/core/process")
@@ -102,7 +103,10 @@ export async function launch(args: readonly string[]) {
     const emptyAuthority = yield* Effect.promise(() => ActivityEmptyLinux.open(root, registeredWorktrees))
     const empty = emptyAuthority ? ActivityEmptyLedger.make(database, { empty: emptyAuthority }) : undefined
     // Limit the signed response to operations provided by this custody process.
-    const readPeer = yield* Effect.promise(() => Omni.socketPeerIdentityReader())
+    const stopPath = ActivityStopBootstrap.consumeSocketPath(socket)
+    const readPeer = Buffer.byteLength(stopPath) <= 107 && !(yield* Effect.tryPromise(() => missingOrStat(stopPath)))
+      ? yield* Effect.promise(() => Omni.socketPeerIdentityReader())
+      : undefined
     const stopCredential = ActivityStopCredential.make()
     const extension = yield* Effect.tryPromise((signal) => ActivityPrivateChannelServer.acquire(
       process.stdin, signal, arm, undefined, empty, undefined, {
@@ -118,68 +122,65 @@ export async function launch(args: readonly string[]) {
       readPeer ? stopCredential : undefined,
     ))
     if (readPeer) {
-    const stopPath = socket + ".stop"
-    if (yield* Effect.tryPromise(() => missingOrStat(stopPath)))
-      return yield* Effect.fail(new Error("Activity custody Stop socket already exists. The service owner handles stale sockets."))
-    const stopConnections = new Map<object, {
-      readonly peer: { pid: number; startTicks: string }
-      readonly timer: ReturnType<typeof setTimeout>
-      readonly chunks: Uint8Array[]
-      size: number
-      busy: boolean
-    }>()
-    const stopTasks = new Set<Promise<void>>()
-    const stopServer = yield* Effect.try(() => Bun.listen({
-      unix: stopPath,
-      socket: {
-        open(connection) {
-          const peer = readPeer(connection.fd)
-          if (!peer || stopConnections.size >= 32) { connection.end("0"); return }
-          const timer = setTimeout(() => connection.terminate(), 5_000)
-          stopConnections.set(connection, { peer, timer, chunks: [], size: 0, busy: false })
+      const stopConnections = new Map<object, {
+        readonly peer: { pid: number; startTicks: string }
+        readonly timer: ReturnType<typeof setTimeout>
+        readonly chunks: Uint8Array[]
+        size: number
+        busy: boolean
+      }>()
+      const stopTasks = new Set<Promise<void>>()
+      const stopServer = yield* Effect.try(() => Bun.listen({
+        unix: stopPath,
+        socket: {
+          open(connection) {
+            const peer = readPeer(connection.fd)
+            if (!peer || stopConnections.size >= 32) { connection.end("0"); return }
+            const timer = setTimeout(() => connection.terminate(), 5_000)
+            stopConnections.set(connection, { peer, timer, chunks: [], size: 0, busy: false })
+          },
+          data(connection, bytes) {
+            const state = stopConnections.get(connection)
+            if (!state || state.busy) return
+            state.size += bytes.length
+            if (state.size > 1024) { state.busy = true; connection.end("0"); return }
+            state.chunks.push(Uint8Array.from(bytes))
+            const newline = bytes.indexOf(10)
+            if (newline < 0) return
+            state.busy = true
+            if (newline !== bytes.length - 1) { connection.end("0"); return }
+            const task = (async () => {
+              try {
+                const text = new TextDecoder("utf-8", { fatal: true }).decode(Buffer.concat(state.chunks))
+                const request = ActivityStopCredential.decodeConsume(JSON.parse(text.slice(0, -1)))
+                const accepted = request && await stopCredential.consume(request, state.peer)
+                connection.end(accepted ? "1" : "0")
+              } catch {
+                connection.end("0")
+              }
+            })().finally(() => stopTasks.delete(task))
+            stopTasks.add(task)
+          },
+          close(connection) {
+            const state = stopConnections.get(connection)
+            if (!state) return
+            clearTimeout(state.timer)
+            stopConnections.delete(connection)
+          },
+          error(connection) { connection.terminate() },
         },
-        data(connection, bytes) {
-          const state = stopConnections.get(connection)
-          if (!state || state.busy) return
-          state.size += bytes.length
-          if (state.size > 1024) { state.busy = true; connection.end("0"); return }
-          state.chunks.push(Uint8Array.from(bytes))
-          const newline = bytes.indexOf(10)
-          if (newline < 0) return
-          state.busy = true
-          if (newline !== bytes.length - 1) { connection.end("0"); return }
-          const task = (async () => {
-            try {
-              const text = new TextDecoder("utf-8", { fatal: true }).decode(Buffer.concat(state.chunks))
-              const request = ActivityStopCredential.decodeConsume(JSON.parse(text.slice(0, -1)))
-              const accepted = request && await stopCredential.consume(request, state.peer)
-              connection.end(accepted ? "1" : "0")
-            } catch {
-              connection.end("0")
-            }
-          })().finally(() => stopTasks.delete(task))
-          stopTasks.add(task)
-        },
-        close(connection) {
-          const state = stopConnections.get(connection)
-          if (!state) return
-          clearTimeout(state.timer)
-          stopConnections.delete(connection)
-        },
-        error(connection) { connection.terminate() },
-      },
-    }))
-    const stopIdentity: { value?: Stats } = {}
-    yield* Effect.addFinalizer(() => Effect.promise(async () => {
-      stopServer.stop(true)
-      for (const state of stopConnections.values()) clearTimeout(state.timer)
-      await Promise.allSettled(stopTasks)
-      const current = await missingOrStat(stopPath)
-      if (current && stopIdentity.value && current.dev === stopIdentity.value.dev && current.ino === stopIdentity.value.ino && current.isSocket())
-        await unlink(stopPath)
-    }))
-    stopIdentity.value = yield* Effect.tryPromise(() => lstat(stopPath))
-    yield* Effect.tryPromise(() => chmod(stopPath, 0o666))
+      }))
+      const stopIdentity: { value?: Stats } = {}
+      yield* Effect.addFinalizer(() => Effect.promise(async () => {
+        stopServer.stop(true)
+        for (const state of stopConnections.values()) clearTimeout(state.timer)
+        await Promise.allSettled(stopTasks)
+        const current = await missingOrStat(stopPath)
+        if (current && stopIdentity.value && current.dev === stopIdentity.value.dev && current.ino === stopIdentity.value.ino && current.isSocket())
+          await unlink(stopPath)
+      }))
+      stopIdentity.value = yield* Effect.tryPromise(() => lstat(stopPath))
+      yield* Effect.tryPromise(() => chmod(stopPath, 0o666))
     }
     const connections = new Set<Socket>()
     const requests = new Set<Promise<void>>()
