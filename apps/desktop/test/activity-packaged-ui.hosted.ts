@@ -30,6 +30,7 @@ export async function exercisePackagedMonitor(input: {
   artifactHash: string
   pairID: string
   commitSHAs: readonly string[]
+  statement: string
   evidenceDir: string
   nativeDialog: (mode: DialogMode, trigger: () => Promise<void>) => Promise<void>
 }) {
@@ -114,7 +115,7 @@ export async function exercisePackagedMonitor(input: {
     return waitFor("claim bound to the exact commit IDs", () => evaluate<string>(`(() => {
       const confirmation = ${button(attestationSection, "Open native confirmation")}
       const phrase = ${select(`${attestationSection} code`)}?.textContent.trim()
-      if (confirmation && !confirmation.disabled && phrase?.startsWith(${JSON.stringify(`I confirm commits ${input.commitSHAs.join(", ")} have landed in `)})) return phrase
+      if (confirmation && !confirmation.disabled && phrase === ${JSON.stringify(input.statement)}) return phrase
     })()`))
   }
 
@@ -125,7 +126,7 @@ export async function exercisePackagedMonitor(input: {
     const navigation = await waitFor("normal desktop sidebar", () => evaluate<"visible" | "hidden">(`(() => {
       if (!${select(extensionToggle)}) return
       return ${select(extensionToggle)}.getClientRects().length ? "visible" : "hidden"
-    })()`))
+    })()`), 120_000)
     if (navigation === "hidden") await click("reveal desktop navigation", select(navigationToggle))
     if (await evaluate<boolean>(`${select(extensionToggle)}.getAttribute("aria-expanded") === "false"`)) {
       await click("open Extensions navigation group", select(extensionToggle))
@@ -202,6 +203,13 @@ export async function exercisePackagedMonitor(input: {
       artifact: { original, cancelledMove, confirmedMove, cancelledRestore, confirmedRestore, reclaimedBytes: 0 },
       attestation: { pair, commitSHAs: input.commitSHAs, statement, cancelled: cancelledAttestation, recorded },
     }
+  } catch (error) {
+    const startup = await evaluate(`({ url: location.href, width: innerWidth,
+      heads: [...document.querySelectorAll("h1,h2,[role=alert]")].map((item) => item.innerText).slice(0, 8),
+      text: document.body.innerText.slice(0, 900) })`).catch(() => undefined)
+    console.error("Packaged Monitor renderer at failure", JSON.stringify(startup))
+    await screenshot("monitor-at-failure.png", "document.body").catch(() => undefined)
+    throw error
   } finally {
     cdp.close()
   }

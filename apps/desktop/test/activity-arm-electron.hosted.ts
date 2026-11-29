@@ -421,7 +421,7 @@ os.execv(sys.argv[4], sys.argv[4:])
       const attestation = await Bun.file(join(session, "attestation-request.json")).json() as ActivityAttestation.LandedCommits
       await runPackagedActivity({
         executable: packaged, evidenceDir, launcher, credential, uid, gid, home: session, wayland, socketPath, window: westonWindow,
-        worktree, artifactHash: produced.hash, commitSHAs: attestation.commitSHAs,
+        worktree, artifactHash: produced.hash, expectedAttestation: attestation,
         readArtifact: () => artifact.read({ registrationID: "installed-artifact", hash: produced.hash, bytes: produced.data.length }),
         readState: () => signed(ActivityPrivateChannel.moveStatePath) as Promise<ActivityMove.Snapshot>,
         database: join(root, "activity-custody.sqlite"),
@@ -663,7 +663,7 @@ os.execv(sys.argv[4], sys.argv[4:])
 async function runPackagedActivity(input: {
   executable: string; evidenceDir: string; launcher: string; credential: string; uid: number; gid: number;
   home: string; wayland: string; socketPath: string; window: string; worktree: string; artifactHash: string;
-  commitSHAs: readonly string[]; database: string;
+  expectedAttestation: ActivityAttestation.LandedCommits; database: string;
   readArtifact: () => Promise<Uint8Array>; readState: () => Promise<ActivityMove.Snapshot>;
 }) {
   const { exercisePackagedMonitor } = await import("./activity-packaged-ui.hosted")
@@ -710,7 +710,7 @@ async function runPackagedActivity(input: {
     assert.equal(await processUID(app.pid), input.uid, "Packaged Desktop must run with the ordinary fixture UID")
     const renderer = await exercisePackagedMonitor({
       endpoint: `http://127.0.0.1:${port}`, evidenceDir: input.evidenceDir, artifactHash: input.artifactHash,
-      pairID: attestCopyPairID, commitSHAs: input.commitSHAs,
+      pairID: attestCopyPairID, commitSHAs: input.expectedAttestation.commitSHAs, statement: input.expectedAttestation.phrase,
       async nativeDialog(mode, trigger) {
         const step = dialogEvidence.length
         assert.equal(mode, step % 2 === 0 ? "cancel" : "confirm")
@@ -759,13 +759,21 @@ async function runPackagedActivity(input: {
       assert.equal(attestations.length, 1)
       const attestation = JSON.parse(attestations[0]!.receipt) as ActivityAttestation.Receipt
       assert.equal(attestation.kind, "landed-commits")
-      assert.deepEqual(attestation.commitSHAs, input.commitSHAs)
+      assert.equal(attestation.actorKind, "human")
+      assert.equal(attestation.target.targetID, input.expectedAttestation.target.targetID)
+      assert.equal(attestation.objectIdentity, input.expectedAttestation.objectIdentity)
+      assert.equal(attestation.directory, input.expectedAttestation.directory)
+      assert.equal(attestation.phrase, input.expectedAttestation.phrase)
+      assert.deepEqual(attestation.commitSHAs, input.expectedAttestation.commitSHAs)
       const evidence = { sourceSHA: process.env.ACTIVITY_MOVE_SOURCE_SHA, desktopUID: input.uid, renderer, dialogEvidence, receipts, attestation }
       await writeFile(process.env.ACTIVITY_MOVE_EVIDENCE_FILE!, JSON.stringify(evidence, null, 2) + "\n")
       console.log("Packaged Activity Monitor: tab navigation, native Move/Restore and persisted attestation verified")
     } finally {
       db.close()
     }
+  } catch (error) {
+    console.error("Packaged Desktop diagnostics", diagnostics.tail.replace(/ws:\/\/127\.0\.0\.1:[^\s]+/g, "[loopback DevTools]"))
+    throw error
   } finally {
     if (app.exitCode === null && app.signalCode === null) app.kill("SIGTERM")
     if (!await Promise.race([app.exited.then(() => true), delay(8_000, false, { ref: false })])) app.kill("SIGKILL")
