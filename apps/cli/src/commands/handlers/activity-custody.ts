@@ -3,6 +3,7 @@ import { chmod, lstat, mkdir, open, readFile, statfs } from "node:fs/promises"
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http"
 import type { Socket } from "node:net"
 import path from "node:path"
+import { ActivityPrivateChannel } from "@orchestra/schema/activity-private-channel"
 
 const usage = "orchestra-activity-custody --root <absolute path> --socket </run/.../custody.sock>"
 const diskFilesystems = new Set([0xef53, 0x58465342, 0x9123683e]) // ext, XFS, Btrfs
@@ -167,8 +168,9 @@ async function respond(
   const abort = new AbortController()
   output.once("close", () => abort.abort())
   try {
-    const handle: unknown = Reflect.get(input.socket, "_handle")
-    const fd: unknown = handle && typeof handle === "object" ? Reflect.get(handle, "fd") : Reflect.get(input.socket, "fd")
+    const handle: unknown = input.url === ActivityPrivateChannel.stopCredentialConsumePath ? Reflect.get(input.socket, "_handle") : undefined
+    const fd: unknown = handle && typeof handle === "object" ? Reflect.get(handle, "fd") :
+      input.url === ActivityPrivateChannel.stopCredentialConsumePath ? Reflect.get(input.socket, "fd") : undefined
     const peer = typeof fd === "number" && readPeer ? readPeer(fd) : undefined
     const size = input.headers["content-length"]
     if (input.method !== "POST" || !input.url?.startsWith("/") || input.headers["transfer-encoding"] ||
