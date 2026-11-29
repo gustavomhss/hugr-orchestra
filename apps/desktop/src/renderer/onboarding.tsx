@@ -2,14 +2,14 @@ import { useLanguage, useServer, useSettings, useTabs } from "@orchestra/app"
 import { showToast } from "@orchestra/ui/toast"
 import { onMount } from "solid-js"
 
-export function DesktopFirstLaunchOnboarding(props: { initialUrl: string; onLoaded: () => void }) {
+export function DesktopFirstLaunchOnboarding(props: { initialUrl: string }) {
   const language = useLanguage()
   const server = useServer()
   const settings = useSettings()
   const tabs = useTabs()
 
   onMount(() => {
-    void runFirstLaunchOnboarding().finally(props.onLoaded)
+    void runFirstLaunchOnboarding()
   })
 
   async function runFirstLaunchOnboarding() {

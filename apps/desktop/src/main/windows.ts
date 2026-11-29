@@ -185,7 +185,7 @@ export function getLastFocusedWindow() {
 
 export function restoreMainWindows() {
   const ids = registry.persisted()
-  return (ids.length ? ids : [randomUUID()]).map((id) => createMainWindow(id, true))
+  return (ids.length ? ids : [randomUUID()]).map((id) => createMainWindow(id, process.platform !== "darwin"))
 }
 
 export function setDockIcon() {

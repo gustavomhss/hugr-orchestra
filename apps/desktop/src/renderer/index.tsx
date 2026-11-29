@@ -403,7 +403,7 @@ function DesktopRoot(props: { windowState: DesktopWindowState }) {
     return next satisfies Locale
   }
 
-  // Fetch sidecar credentials (available immediately, before health check)
+  // Main releases credentials after the owned sidecar is healthy.
   const [sidecar] = createResource(() => window.api.awaitInitialization())
 
   const [defaultServer] = createResource(() => platform.getDefaultServer?.())
@@ -429,7 +429,6 @@ function DesktopRoot(props: { windowState: DesktopWindowState }) {
   const router = (props: BaseRouterProps) => (
     <DesktopMemoryRouter {...props} windowID={platform.windowID ?? "browser"} />
   )
-  const onboarding = Promise.withResolvers<void>()
 
   function Inner() {
     const language = useLanguage()
@@ -499,13 +498,7 @@ function DesktopRoot(props: { windowState: DesktopWindowState }) {
               servers={servers()}
               checkedServer={checkedLocalServer(initializationData(sidecar, !!recovery()), !!recovery())}
               router={router}
-              startup={onboarding.promise}
-              serverScoped={
-                <DesktopFirstLaunchOnboarding
-                  initialUrl={getLastActiveUrl(platform.windowID ?? "browser")}
-                  onLoaded={onboarding.resolve}
-                />
-              }
+              serverScoped={<DesktopFirstLaunchOnboarding initialUrl={getLastActiveUrl(platform.windowID ?? "browser")} />}
             >
               <Inner />
             </AppInterface>

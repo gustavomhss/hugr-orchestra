@@ -1,4 +1,4 @@
-import { For, Show } from "solid-js"
+import { For, lazy, Show, Suspense } from "solid-js"
 import type { ActivityMonitor } from "@orchestra/schema/activity-monitor"
 import { createStore } from "solid-js/store"
 import { useLanguage } from "@/context/language"
@@ -6,15 +6,40 @@ import type { ChapterPageProps } from "@/orchestra/chapter-route"
 import { tabKeydown } from "@/orchestra/tab-keys"
 import { MxPage } from "../kit"
 import { tabs, type Tab } from "./reading"
-import { ActivityWorktrees } from "./worktrees"
 import { ActivityTrees } from "./trees"
-import { ActivityDisk } from "./disk"
-import { ActivityDocker } from "./docker"
-import { ActivityExternalCaches } from "./external-caches"
-import { ActivityPlan } from "./plan"
-import { ActivityMoveSection } from "./move"
-import { ActivityQuarantine } from "./quarantine"
 import "./activity.css"
+
+const ActivityDisk = lazy(async () => {
+  const { ActivityDisk } = await import("./disk")
+  return { default: ActivityDisk }
+})
+const ActivityDocker = lazy(async () => {
+  const { ActivityDocker } = await import("./docker")
+  return { default: ActivityDocker }
+})
+const ActivityExternalCaches = lazy(async () => {
+  const { ActivityExternalCaches } = await import("./external-caches")
+  return { default: ActivityExternalCaches }
+})
+const ActivityInOut = lazy(async () => {
+  const [{ ActivityPlan }, { ActivityMoveSection }] = await Promise.all([import("./plan"), import("./move")])
+  return {
+    default: (props: { query: string }) => (
+      <>
+        <ActivityPlan query={props.query} />
+        <ActivityMoveSection query={props.query} />
+      </>
+    ),
+  }
+})
+const ActivityQuarantine = lazy(async () => {
+  const { ActivityQuarantine } = await import("./quarantine")
+  return { default: ActivityQuarantine }
+})
+const ActivityWorktrees = lazy(async () => {
+  const { ActivityWorktrees } = await import("./worktrees")
+  return { default: ActivityWorktrees }
+})
 
 export default function ActivityPage(_props: ChapterPageProps) {
   const language = useLanguage()
@@ -75,45 +100,46 @@ export default function ActivityPage(_props: ChapterPageProps) {
         />
       </div>
       <div ref={panel} id="activity-panel" role="tabpanel" aria-labelledby={`activity-tab-${tabs.indexOf(state.tab)}`} tabindex={0}>
-        <Show when={diskRoot()} keyed>
-          {(rootID) => <ActivityDisk rootID={rootID} query={state.query} measureOnMount={state.measureOnMount} />}
-        </Show>
-        <Show when={state.tab === "Cache"}>
-          <ActivityExternalCaches query={state.query} />
-        </Show>
-        <Show when={state.tab === "Trees"}>
-          <ActivityTrees query={state.query} onReadCache={readCache} />
-        </Show>
-        <Show
-          when={
-            state.tab === "Worktrees" ||
-            state.tab === "Docker" ||
-            state.tab === "Trees" ||
-            state.tab === "IN/OUT" ||
-            state.tab === "Quarantine" ||
-            diskRoot()
-          }
-          fallback={
-            <div class="mx-empty" role="status">
-              <strong>{language.t("orchestra.monitor.collectionUnavailable", { category: state.tab })}</strong>
-              <p>{language.t("orchestra.monitor.collectionPending")}</p>
-            </div>
-          }
-        >
-          <Show when={state.tab === "Worktrees"}>
-            <ActivityWorktrees query={state.query} />
+        <Suspense>
+          <Show when={diskRoot()} keyed>
+            {(rootID) => <ActivityDisk rootID={rootID} query={state.query} measureOnMount={state.measureOnMount} />}
           </Show>
-          <Show when={state.tab === "Docker"}>
-            <ActivityDocker query={state.query} />
+          <Show when={state.tab === "Cache"}>
+            <ActivityExternalCaches query={state.query} />
           </Show>
-          <Show when={state.tab === "IN/OUT"}>
-            <ActivityPlan query={state.query} />
-            <ActivityMoveSection query={state.query} />
+          <Show when={state.tab === "Trees"}>
+            <ActivityTrees query={state.query} onReadCache={readCache} />
           </Show>
-          <Show when={state.tab === "Quarantine"}>
-            <ActivityQuarantine query={state.query} />
+          <Show
+            when={
+              state.tab === "Worktrees" ||
+              state.tab === "Docker" ||
+              state.tab === "Trees" ||
+              state.tab === "IN/OUT" ||
+              state.tab === "Quarantine" ||
+              diskRoot()
+            }
+            fallback={
+              <div class="mx-empty" role="status">
+                <strong>{language.t("orchestra.monitor.collectionUnavailable", { category: state.tab })}</strong>
+                <p>{language.t("orchestra.monitor.collectionPending")}</p>
+              </div>
+            }
+          >
+            <Show when={state.tab === "Worktrees"}>
+              <ActivityWorktrees query={state.query} />
+            </Show>
+            <Show when={state.tab === "Docker"}>
+              <ActivityDocker query={state.query} />
+            </Show>
+            <Show when={state.tab === "IN/OUT"}>
+              <ActivityInOut query={state.query} />
+            </Show>
+            <Show when={state.tab === "Quarantine"}>
+              <ActivityQuarantine query={state.query} />
+            </Show>
           </Show>
-        </Show>
+        </Suspense>
       </div>
     </MxPage>
   )

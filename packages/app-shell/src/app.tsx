@@ -467,7 +467,7 @@ export function AppBaseProviders(
 }
 
 function ConnectionGate(
-  props: ParentProps<{ disableHealthCheck?: boolean; checkedServer?: ServerConnection.Key; startup?: Promise<void> }>,
+  props: ParentProps<{ disableHealthCheck?: boolean; checkedServer?: ServerConnection.Key }>,
 ) {
   const server = useServer()
   const checkServerHealth = useCheckServerHealth()
@@ -504,18 +504,6 @@ function ConnectionGate(
   const checking = createMemo(
     () => checkMode() === "blocking" && ["unresolved", "pending"].includes(startupHealthCheck.state),
   )
-  const [startup] = createResource(async () => {
-    if (!props.startup) return true
-    await props.startup.catch((error) => {
-      console.error("[startup] startup gate failed", error)
-    })
-    return true
-  })
-  const startupChecking = createMemo(
-    () => startupHealthCheck.latest === true && ["unresolved", "pending"].includes(startup.state),
-  )
-  const loading = createMemo(() => checking() || startupChecking())
-
   return (
     <>
       <Show when={!checking()}>
@@ -537,7 +525,7 @@ function ConnectionGate(
           {props.children}
         </Show>
       </Show>
-      <Show when={loading()}>
+      <Show when={checking()}>
         <div class="fixed inset-0 z-[9999] bg-background-base" data-tauri-drag-region data-app-loading />
       </Show>
     </>
@@ -562,7 +550,6 @@ export function AppInterface(props: {
   disableHealthCheck?: boolean
   /** A server the host already saw healthy; the first connection check skips it. */
   checkedServer?: ServerConnection.Key
-  startup?: Promise<void>
   serverScoped?: JSX.Element
 }) {
   // The visual new layout lives in the router root so it remains mounted across
@@ -592,7 +579,6 @@ export function AppInterface(props: {
           <ConnectionGate
             disableHealthCheck={props.disableHealthCheck}
             checkedServer={props.checkedServer}
-            startup={props.startup}
           >
             <Dynamic
               component={props.router ?? Router}
