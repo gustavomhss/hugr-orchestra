@@ -233,6 +233,8 @@ jobs:
         run: bun typecheck
       - name: Exercise the artifact Move ledger on GitHub Actions
         working-directory: packages/core
+        env:
+          ORCHESTRA_OMNI_CONTROL: declared
         run: bun test ./test/activity-artifact-move.test.ts
       - name: Build the installed custody CLI
         working-directory: apps/cli
