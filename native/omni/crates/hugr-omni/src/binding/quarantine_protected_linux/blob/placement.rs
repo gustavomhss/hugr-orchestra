@@ -11,14 +11,18 @@ type MoveContext = (OwnedFd, OwnedFd, Option<OwnedFd>, (u64, u64), String, Strin
 // The sibling is created only beneath the already pinned, root-owned worktree.
 fn moved_directory(worktree: &OwnedFd, dev: (u64, u64)) -> io::Result<OwnedFd> {
     let name = c".orchestra-artifacts-moved";
-    // SAFETY: the parent is pinned for both calls, and the name is a fixed component.
+    // SAFETY: the parent is pinned and the name is a fixed component.
     if unsafe { libc::mkdirat(worktree.as_raw_fd(), name.as_ptr(), 0o700) } != 0 {
         let error = io::Error::last_os_error();
         if error.raw_os_error() != Some(libc::EEXIST) {
             return Err(error);
         }
-    } else if unsafe { libc::fsync(worktree.as_raw_fd()) } != 0 {
-        return Err(io::Error::last_os_error());
+    } else {
+        // SAFETY: the newly created directory entry belongs to this live parent descriptor.
+        let synced = unsafe { libc::fsync(worktree.as_raw_fd()) } == 0;
+        if !synced {
+            return Err(io::Error::last_os_error());
+        }
     }
     child(worktree, ".orchestra-artifacts-moved", dev)
 }
@@ -167,8 +171,8 @@ pub fn move_rename(root: &str, component: &str, expected: &str, hash: &str, iden
         return "refused";
     }
     // SAFETY: both live directory descriptors name the parents of the renamed entry.
-    if unsafe { libc::fsync(source.as_raw_fd()) } != 0
-        || unsafe { libc::fsync(destination.as_raw_fd()) } != 0
+    let synced = unsafe { libc::fsync(source.as_raw_fd()) == 0 && libc::fsync(destination.as_raw_fd()) == 0 };
+    if !synced
         || !move_location(root, component, expected, dev, &root_id, &artifacts_id, moved_id.as_deref())
         || blob_identity(destination, dev, hash).ok().flatten().as_deref() != Some(identity)
     {
