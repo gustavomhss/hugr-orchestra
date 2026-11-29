@@ -209,7 +209,7 @@ class Child {
   #exit;
   constructor(native) {
     this.#native = native;
-      this.#exit = native.exited();
+    this.#exit = native.exited();
     this.#exit.catch(() => {}); // a failure is for wait() to report, never an unhandled rejection
   }
   get pid() {
@@ -261,7 +261,7 @@ class Child {
 
   stopSelectedBatch(targets) {
     return later(() => {
-      if (!Array.isArray(targets) || targets.some((target) => !(target?.child instanceof Child)))
+      if (!Array.isArray(targets) || targets.length === 0 || targets.length > 64 || targets.some((target) => !(target?.child instanceof Child)))
         throw new TypeError("targets must contain Child handles");
       return native.stopSelectedBatch(targets.map((target) => target.child.#native), targets.map((target) => target.member));
     });
