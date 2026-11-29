@@ -233,7 +233,7 @@ const layer = Layer.effect(
             start: location.directory,
             stop: location.project.directory,
           })
-          .pipe(Effect.orDie)
+          .pipe(Effect.tapError(() => Effect.logError("config-discovery-failed")), Effect.orDie)
     const directories = [
       globalDirectory,
       ...discovered

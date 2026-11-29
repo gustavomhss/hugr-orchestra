@@ -424,6 +424,11 @@ os.execv(sys.argv[4], sys.argv[4:])
     assert.equal(placement.registration_id, "installed-artifact")
     assert.equal(placement.project_id, projectID)
     assert.equal(placement.directory, worktree)
+    const sessionInfo = JSON.parse(await readFile(join(session, "sheet-session.json"), "utf8")) as { id: string; projectID: string }
+    const owner = JSON.parse(placement.owner) as { sessionID: string; projectID: string; location: { directory: string } }
+    assert.equal(owner.sessionID, sessionInfo.id)
+    assert.equal(owner.projectID, sessionInfo.projectID)
+    assert.equal(owner.location.directory, worktree)
     const sidecarSheet = await artifact.read({ registrationID: placement.registration_id, hash: placement.hash, bytes: placement.bytes })
     assert.deepEqual(sidecarSheet, Uint8Array.from(await readFile(join(worktree, ".orchestra-artifacts", placement.hash))))
     await verifyArtifactWorkbook(sidecarSheet)
@@ -584,7 +589,7 @@ async function child() {
     permission: { "*": "allow" }, plugin: [], formatter: false, share: "disabled" }))
   const diagnostics: string[] = []
   const capture = (message: string) => {
-    const tokens = message.match(/EACCES|EPERM|[A-Za-z][A-Za-z0-9_.-]*(?:Error|Exception)|[A-Za-z0-9_./-]+\.ts:\d+:\d+|booting location services/gi) ?? []
+    const tokens = message.match(/config-discovery-failed|EACCES|EPERM|[A-Za-z][A-Za-z0-9_.-]*(?:Error|Exception)|[A-Za-z0-9_./-]+\.ts:\d+:\d+|booting location services/gi) ?? []
     diagnostics.push(...tokens.slice(0, 8))
     if (diagnostics.length > 40) diagnostics.splice(0, diagnostics.length - 40)
   }
