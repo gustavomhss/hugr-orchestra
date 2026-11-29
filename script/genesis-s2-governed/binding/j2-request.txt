@@ -1,0 +1,7 @@
+Exact reviewer instruction follows. The receipt pin is appended for custody.
+
+Rever delta do runtime-import-binding S2 pelo mesmo J2. Leia /private/tmp/orchestra-genesis-close-gmJ7bX/evidence/ac08-live-authorization/oauth-ledger-receipt.json e se necessário o runner vizinho. Foram duas chamadas reais GPT-6.1 Terra OAuth da assinatura com reserva prévia na guarda Core, uma SQLite, ambas assentadas, zero retries, S2 MATCH, teto de tokens dispensado pelo dono para a rodada. Prova hosted RequestExecutor/retry/concorrência separada. Histórico de calls UNKNOWN. Indique explicitamente se candidato S2 exato pode publicar e fazer readback governado no Atlas isolado, ou qual predicado ainda falta. Preserve os PASS. Não rode novas chamadas/testes nem publique nada.
+
+OAuth receipt SHA-256: 37492e223ff8052f2990623a0f6b640432d31c0c34a549d4bb7aa9a3d2ede29a
+Prepare: GitHub Actions 46201904983
+Prepared SHA-256: cc34fa6ff3a01b3d7f0ab48e9628b85af50609e613cb7e730da6cfab29bdca4b

@@ -1,0 +1,72 @@
+{
+  "outcome": "PASS_TWO_NEW_REAL_PROBES",
+  "auth": "OpenAI ChatGPT plan OAuth app grant and account-specific model catalog verified",
+  "model": "gpt-6.1-terra",
+  "runtime_revision": "9b0188b2be5ea69638dff8a44e3e931b4d6d8b10",
+  "hosted_mechanical_proof": [
+    46202922767,
+    46203111111
+  ],
+  "runner_sha256": "a7ddfb754dac39a6c6ff1c60f892f5913a0e2ec39c4ae965042019cf8cfdbd75",
+  "envelope_id": "genesis-ac08-oauth-s3-s2-attempts-v1",
+  "attempt_limit": 2,
+  "in_flight_limit": 1,
+  "retry_limit": 0,
+  "output_ceiling": null,
+  "total_usage": {
+    "inputTokens": 64,
+    "outputTokens": 11,
+    "cachedInputTokens": 0,
+    "reasoningTokens": 0
+  },
+  "records": [
+    {
+      "slice": "s3",
+      "candidate": "cd55351ed3b9d5cbe1648d0c07570a0bbb24d00e5c5f5af11801f59aa8a96421",
+      "logical_request_id": "ac08-live-s3-oauth-01",
+      "ordinal": 1,
+      "stage": "prod",
+      "body_sha256": "924adb3ecadcdbf8f453decf372f67232745bacc353c2bc3c3c7e088af3e4b8b",
+      "ledger_fingerprint": "8312fb7d924594693a8936349463f0f6774ab76e15e198ec53f90aa4e20ef6be",
+      "terminal_evidence_sha256": "854bfb81d8c8757a78492b509065643743614bd92437f766369f048b7f080203",
+      "provider_response_id_sha256": "8ccc542db2cbcc8f9abd60bda9be9b723a6c1ac47ab35c45ef8b36722163e47c",
+      "state": "settled",
+      "forward_observed": true,
+      "slot_released": true,
+      "output": "RESERVED",
+      "usage": {
+        "inputTokens": 33,
+        "outputTokens": 6,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 0
+      }
+    },
+    {
+      "slice": "s2",
+      "candidate": "8ee634b7c09d59b3f077a66bfe762735cb40fb970639259ba802130cb090de15",
+      "logical_request_id": "ac08-live-s2-oauth-01",
+      "ordinal": 1,
+      "stage": "eval",
+      "body_sha256": "dc9784a36eb19f70d89541d0cc3376469d7aa00db2b403530b3bec780bc5ad02",
+      "ledger_fingerprint": "ff4e05ee13d38f37ecc4a820e6152534a3f77d15c77fe2f26b3aa985e9911d65",
+      "terminal_evidence_sha256": "f98d38defa3f8a55fc29371f3b29d3f0beee14f8d34e4568d5dc157cc538a184",
+      "provider_response_id_sha256": "0968121158f2b7a977a3f8aed6ca205d6c67e3896b72ce22fe1047f374c074d7",
+      "state": "settled",
+      "forward_observed": true,
+      "slot_released": true,
+      "output": "MATCH",
+      "usage": {
+        "inputTokens": 31,
+        "outputTokens": 5,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 0
+      }
+    }
+  ],
+  "scope": [
+    "Owner removed native output-token ceiling for these two route probes.",
+    "Actual Core makeAdmissionGuard over an isolated durable SQLite database and single-send HTTPS delegate. The incremental live probes invoked the guard directly. Hosted evidence carries the separate RequestExecutor retry and concurrence checks.",
+    "Provider issued a Responses ID for both probes. No x-request-id header was reported.",
+    "Historical model usage, attempts, and underlying acceptance runs remain unreconciled. The two probes verify the new route only. No Atlas publication or merge occurred."
+  ]
+}
