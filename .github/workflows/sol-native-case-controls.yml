@@ -1,0 +1,102 @@
+name: SOL corrective case controls
+on:
+  push:
+    branches: [sol-host-probe]
+    paths: [.github/workflows/sol-native-case-controls.yml]
+permissions:
+  contents: read
+jobs:
+  controls:
+    if: github.repository == 'gustavomhss/hugr-orchestra' && github.actor == 'gustavomhss' && github.triggering_actor == 'gustavomhss'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 0739b872b8675412f9d4bc5b8a272310c7f3f9fe
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+      - name: Bind the approved case and frozen test bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 0739b872b8675412f9d4bc5b8a272310c7f3f9fe
+          test "$(git rev-parse 'HEAD^{tree}')" = 140570732395fcb4f72fbc619d79b462e86db4be
+          git fetch --no-write-fetch-head origin b6991a62f930966c26095daacb6bd6efbd7a25eb
+          git cat-file blob d5acaeaed47de9a5500bd62c9887c506f7180ba8 > "$RUNNER_TEMP/frozen-error-test.ts"
+          test "$(git hash-object "$RUNNER_TEMP/frozen-error-test.ts")" = d5acaeaed47de9a5500bd62c9887c506f7180ba8
+      - name: Run prepare controls through the Relay evaluator
+        working-directory: modules/relay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > test/sol-prepare-control.ci.test.ts <<'TYPESCRIPT'
+          import { afterAll, expect, test } from "bun:test"
+          import path from "node:path"
+          import { ArmEvaluate } from "../src/arm/evaluate"
+          import { cleanup, git, repo, run, scratch, TOKEN, write } from "./arm-harness"
+
+          afterAll(cleanup)
+          const source = "packages/tui/src/util/error.ts"
+          const tests = "packages/tui/test/util/error.test.ts"
+          const checkout = process.env.GITHUB_WORKSPACE!
+          const published = await Bun.file(path.join(checkout, "docs/handoffs/sol-native-review/relay-workflow.json")).json()
+          expect(published.publishedVersionID).toBe("ccb17349-52dd-41a1-ab0b-a87e673b80c4")
+          const prepare = published.compiledSprint.work_packages.find((wp: { id: string }) => wp.id === "candidate.prepare")
+          expect(prepare.checklist[0].id).toBe("git-pin-and-exact-overlay")
+          const originalSource = await Bun.file(path.join(checkout, source)).text()
+          const originalTest = await Bun.file(path.join(checkout, tests)).text()
+          const frozenTest = await Bun.file(path.join(process.env.RUNNER_TEMP!, "frozen-error-test.ts")).text()
+
+          for (const overlay of ["valid", "truncated-final-LF", "staged-edit"] as const) {
+            test(`the published prepare gate evaluates ${overlay}`, async () => {
+              const env = await scratch()
+              const [head] = await repo(env, [{ [source]: originalSource, [tests]: originalTest }])
+              const tree = new TextDecoder().decode((await git(env.work, env.home, "rev-parse", "HEAD^{tree}")).stdout).trim()
+              const selected = overlay === "truncated-final-LF" ? frozenTest.slice(0, -1) : frozenTest
+              await write(env.work, { [source]: originalSource + "\n// Synthetic overlay for gate qualification.\n", [tests]: selected })
+              if (overlay === "staged-edit") expect((await git(env.work, env.home, "add", source)).exitCode).toBe(0)
+              await write(env.arm, {
+                "sprint.json": JSON.stringify({ work_packages: [prepare, { id: "acceptance.verify", kind: "gate", checklist: [] }] }),
+                "meta.json": JSON.stringify({ workdir: env.work, project_id: "sol-fixture", session_id: "sol-fixture" }),
+              })
+              const evaluation = await run(env, ArmEvaluate.evaluate({
+                token: TOKEN, mode: "step", blockCap: 0,
+                params: {
+                  SOL_PLAN_HEAD: head, SOL_PLAN_TREE: tree,
+                  SOL_BASE_SOURCE_BLOB: "e1efeec56ffc06ecfadfd902911f1a42d6de13fd",
+                  SOL_BASE_TEST_BLOB: "58d6e3c06a221e6ff4cdde12e36c7f2bdaa92e17",
+                  SOL_GUARD_BASE: head, SOL_WORKTREE: env.work,
+                },
+              }))
+              if (overlay === "valid") {
+                expect(evaluation.outcome).toBe("advance")
+                expect(evaluation.next).toBe("acceptance.verify")
+              } else {
+                expect(evaluation.outcome).toBe("gate-fail")
+                expect(evaluation.wp).toBe("candidate.prepare")
+                expect(evaluation.failing).toContain("git-pin-and-exact-overlay")
+                expect(evaluation.next).toBeUndefined()
+              }
+            })
+          }
+          TYPESCRIPT
+          bun test ./test/sol-prepare-control.ci.test.ts
+      - name: Check the paired explicit-message and custom-coercion behavior
+        working-directory: packages/tui
+        shell: bash
+        run: |
+          set -euo pipefail
+          bun -e '
+          import assert from "node:assert/strict"
+          import { errorMessage } from "./src/util/error"
+          let coercions = 0;
+          const record = {
+            data: { message: "nested explicit diagnostic" },
+            toString() { coercions++; return "custom coercion"; },
+          };
+          assert.equal(errorMessage(record), "nested explicit diagnostic");
+          assert.equal(coercions, 0);
+          assert.equal(errorMessage({ toString() { return "custom coercion"; } }), "custom coercion");
+          console.log("Explicit nested diagnostic has precedence; successful custom coercion remains supported.");
+          '
