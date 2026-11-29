@@ -155,6 +155,16 @@ impl Life {
         self.tree.stop_selected(members).await
     }
 
+    pub(super) async fn stop_selected_batch(
+        targets: &[(&Life, omni_proto::ControlMember)],
+    ) -> Result<Vec<crate::SelectiveStopOutcome>, Error> {
+        let trees = targets
+            .iter()
+            .map(|(life, member)| (&life.tree, *member))
+            .collect::<Vec<_>>();
+        Tree::stop_selected_batch(&trees).await
+    }
+
     pub(super) async fn freeze_member(
         &self,
         member: omni_proto::ControlMember,

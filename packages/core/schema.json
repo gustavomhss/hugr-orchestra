@@ -1,9 +1,9 @@
 {
   "version": "7",
   "dialect": "sqlite",
-  "id": "62cb2f1d-b760-43f4-b238-5f1f0b883e8e",
+  "id": "5c56aec1-d4db-4298-904b-f32437d71612",
   "prevIds": [
-    "3924cd21-ad77-475e-9fce-8afefc81cee5"
+    "00000000-0000-0000-0000-000000000000"
   ],
   "ddl": [
     {
@@ -16,6 +16,10 @@
     },
     {
       "name": "activity_arm",
+      "entityType": "tables"
+    },
+    {
+      "name": "activity_attestation_ledger",
       "entityType": "tables"
     },
     {
@@ -44,6 +48,14 @@
     },
     {
       "name": "activity_suspension_ledger",
+      "entityType": "tables"
+    },
+    {
+      "name": "artifact_worktree_opt_in",
+      "entityType": "tables"
+    },
+    {
+      "name": "artifact_worktree_placement",
       "entityType": "tables"
     },
     {
@@ -501,6 +513,66 @@
       "name": "snapshot",
       "entityType": "columns",
       "table": "activity_arm"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "receipt_id",
+      "entityType": "columns",
+      "table": "activity_attestation_ledger"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "approval_id",
+      "entityType": "columns",
+      "table": "activity_attestation_ledger"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "target_id",
+      "entityType": "columns",
+      "table": "activity_attestation_ledger"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "generation",
+      "entityType": "columns",
+      "table": "activity_attestation_ledger"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "kind",
+      "entityType": "columns",
+      "table": "activity_attestation_ledger"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "receipt",
+      "entityType": "columns",
+      "table": "activity_attestation_ledger"
     },
     {
       "type": "text",
@@ -991,6 +1063,86 @@
       "name": "owner_incarnation",
       "entityType": "columns",
       "table": "activity_suspension_ledger"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "registration_id",
+      "entityType": "columns",
+      "table": "artifact_worktree_opt_in"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "artifact_id",
+      "entityType": "columns",
+      "table": "artifact_worktree_placement"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "revision",
+      "entityType": "columns",
+      "table": "artifact_worktree_placement"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "registration_id",
+      "entityType": "columns",
+      "table": "artifact_worktree_placement"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "project_id",
+      "entityType": "columns",
+      "table": "artifact_worktree_placement"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "directory",
+      "entityType": "columns",
+      "table": "artifact_worktree_placement"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "hash",
+      "entityType": "columns",
+      "table": "artifact_worktree_placement"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "generation",
+      "entityType": "columns",
+      "table": "artifact_worktree_placement"
     },
     {
       "type": "text",
@@ -4479,6 +4631,16 @@
       "default": null,
       "generated": null,
       "name": "verification",
+      "entityType": "columns",
+      "table": "capability_artifact"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": "'global'",
+      "generated": null,
+      "name": "placement",
       "entityType": "columns",
       "table": "capability_artifact"
     },
@@ -8578,6 +8740,16 @@
     },
     {
       "columns": [
+        "artifact_id",
+        "revision"
+      ],
+      "nameExplicit": false,
+      "name": "artifact_worktree_placement_pk",
+      "entityType": "pks",
+      "table": "artifact_worktree_placement"
+    },
+    {
+      "columns": [
         "id",
         "revision"
       ],
@@ -8811,6 +8983,15 @@
     },
     {
       "columns": [
+        "receipt_id"
+      ],
+      "nameExplicit": false,
+      "name": "activity_attestation_ledger_pk",
+      "table": "activity_attestation_ledger",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
         "reservation_id"
       ],
       "nameExplicit": false,
@@ -8852,6 +9033,15 @@
       "nameExplicit": false,
       "name": "activity_suspension_ledger_pk",
       "table": "activity_suspension_ledger",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "registration_id"
+      ],
+      "nameExplicit": false,
+      "name": "artifact_worktree_opt_in_pk",
+      "table": "artifact_worktree_opt_in",
       "entityType": "pks"
     },
     {
@@ -9321,6 +9511,20 @@
       "name": "activity_arm_target_generation_idx",
       "entityType": "indexes",
       "table": "activity_arm"
+    },
+    {
+      "columns": [
+        {
+          "value": "approval_id",
+          "isExpression": false
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "origin": "manual",
+      "name": "activity_attestation_ledger_approval_id_idx",
+      "entityType": "indexes",
+      "table": "activity_attestation_ledger"
     },
     {
       "columns": [

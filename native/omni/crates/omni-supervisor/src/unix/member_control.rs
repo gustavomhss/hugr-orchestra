@@ -77,6 +77,7 @@ pub(super) fn freeze(trees: &mut Trees, req: u64, id: u64, identity: ControlMemb
 pub(super) fn stop(
     trees: &mut Trees,
     pending: &mut PendingStops,
+    watch: &super::watch::HostWatch,
     req: u64,
     id: u64,
     members: Vec<ControlMember>,
@@ -85,26 +86,27 @@ pub(super) fn stop(
     use omni_proto::SelectiveStopOutcome;
     use std::os::fd::AsRawFd;
 
-    let admitted = (|| {
-        if pending.len() >= 64 || pending.contains(id) {
-            return None;
-        }
-        let tree = trees
-            .map
-            .get(&id)
-            .filter(|tree| !tree.released && !tree.gone && tree.exit.is_none() && tree.stop.is_none())?;
-        let [identity] = members.as_slice() else { return None };
-        let pid = i32::try_from(identity.pid).ok()?;
-        if pid != tree.pid || !tree.member.as_ref()?.matches(pid) {
-            return None;
-        }
-        let pin = super::watch::pin_session_member(pid, tree.pid, Some(identity.birth)).ok()??;
-        if !tree.member.as_ref()?.matches(pid) {
-            return None;
-        }
-        Some(pin)
-    })();
-    let Some(pin) = admitted else {
+    let admitted = match members.as_slice() {
+        [member] => admit_batch(
+            trees,
+            pending,
+            watch,
+            &[BatchTarget {
+                tree: id,
+                member: *member,
+            }],
+        ),
+        _ => None,
+    };
+    let Some(mut pins) = admitted else {
+        out.push(Msg::Ack {
+            req,
+            id,
+            result: Ack::Error,
+        });
+        return;
+    };
+    let Some(pin) = pins.pop() else {
         out.push(Msg::Ack {
             req,
             id,
@@ -133,6 +135,57 @@ pub(super) fn stop(
     }
 }
 
+/// One exact member of a tree registered with this supervisor.
+#[cfg(target_os = "linux")]
+#[derive(Clone, Copy)]
+pub(super) struct BatchTarget {
+    pub tree: u64,
+    pub member: ControlMember,
+}
+
+/// Pins every target before allowing the caller to signal any of them.
+#[cfg(target_os = "linux")]
+pub(super) fn admit_batch(
+    trees: &Trees,
+    pending: &PendingStops,
+    watch: &super::watch::HostWatch,
+    targets: &[BatchTarget],
+) -> Option<Vec<std::os::fd::OwnedFd>> {
+    use std::collections::HashSet;
+    if targets.is_empty() || targets.len() > 64 || pending.len().checked_add(targets.len())? > 64 {
+        return None;
+    }
+    let mut ids = HashSet::new();
+    let mut pids = HashSet::new();
+    let mut pins = Vec::with_capacity(targets.len());
+    if targets
+        .iter()
+        .any(|target| !ids.insert(target.tree) || !pids.insert(target.member.pid) || pending.contains(target.tree))
+    {
+        return None;
+    }
+    for target in targets {
+        let tree = trees
+            .map
+            .get(&target.tree)
+            .filter(|tree| !tree.released && !tree.gone && tree.exit.is_none() && tree.stop.is_none())?;
+        let pid = i32::try_from(target.member.pid).ok()?;
+        if pid != tree.pid || !tree.member.as_ref()?.matches(pid) {
+            return None;
+        }
+        pins.push(super::watch::pin_session_member(pid, tree.pid, Some(target.member.birth)).ok()??);
+    }
+    // Recheck every protected leaf after all pidfds are held, before returning any admission.
+    for target in targets {
+        let tree = trees.map.get(&target.tree)?;
+        if !tree.member.as_ref()?.matches(tree.pid) {
+            return None;
+        }
+    }
+    watch.live_peer()?;
+    Some(pins)
+}
+
 #[cfg(target_os = "macos")]
 pub(super) fn list(_: &mut Trees, req: u64, id: u64, out: &mut Vec<Msg>) {
     out.push(Msg::Ack {
@@ -155,7 +208,15 @@ impl super::Sup {
     pub(super) fn control_stop(&mut self, req: u64, id: u64, members: Vec<ControlMember>) {
         #[cfg(target_os = "linux")]
         if self.executable_policy.is_some() {
-            stop(&mut self.trees, &mut self.pending_stop, req, id, members, &mut self.out);
+            stop(
+                &mut self.trees,
+                &mut self.pending_stop,
+                &self.watch,
+                req,
+                id,
+                members,
+                &mut self.out,
+            );
         } else {
             self.out.push(Msg::Ack {
                 req,
@@ -179,6 +240,7 @@ impl super::Sup {
 #[derive(Default)]
 pub(super) struct PendingStops {
     pending: Vec<PendingStop>,
+    pub(super) batches: Vec<super::member_control_batch::PendingBatch>,
 }
 
 #[cfg(target_os = "linux")]
@@ -192,11 +254,11 @@ struct PendingStop {
 #[cfg(target_os = "linux")]
 impl PendingStops {
     pub(super) fn len(&self) -> usize {
-        self.pending.len()
+        self.pending.len() + self.batches.iter().map(|batch| batch.len()).sum::<usize>()
     }
 
     fn contains(&self, id: u64) -> bool {
-        self.pending.iter().any(|pending| pending.id == id)
+        self.pending.iter().any(|pending| pending.id == id) || self.batches.iter().any(|batch| batch.contains(id))
     }
 
     fn push(&mut self, req: u64, id: u64, pidfd: std::os::fd::OwnedFd) {
@@ -210,6 +272,7 @@ impl PendingStops {
 
     pub(super) fn clear(&mut self) {
         self.pending.clear();
+        self.batches.clear();
     }
 
     pub(super) fn watch(&self, fds: &mut Vec<libc::pollfd>) -> (usize, Option<std::time::Instant>) {
@@ -220,11 +283,22 @@ impl PendingStops {
                 .iter()
                 .map(|pending| super::pollfd(pending.pidfd.as_raw_fd(), libc::POLLIN)),
         );
-        (start, self.pending.iter().map(|pending| pending.deadline).min())
+        for batch in &self.batches {
+            batch.watch(fds);
+        }
+        (
+            start,
+            self.pending
+                .iter()
+                .map(|pending| pending.deadline)
+                .chain(self.batches.iter().map(|batch| batch.deadline()))
+                .min(),
+        )
     }
 
     pub(super) fn advance(&mut self, now: std::time::Instant, events: &[i16], out: &mut Vec<Msg>) {
         use omni_proto::SelectiveStopOutcome;
+        let single_count = self.pending.len();
         let mut waiting = Vec::new();
         for (index, pending) in self.pending.drain(..).enumerate() {
             let event = events.get(index).copied().unwrap_or(libc::POLLERR);
@@ -248,47 +322,20 @@ impl PendingStops {
             }
         }
         self.pending = waiting;
+        let mut offset = single_count;
+        self.batches.retain_mut(|batch| {
+            let end = offset + batch.len();
+            let result = batch.advance(now, events.get(offset..end).unwrap_or(&[]));
+            offset = end;
+            if let Some(result) = result {
+                out.push(result);
+                return false;
+            }
+            true
+        });
     }
 }
 
 #[cfg(all(test, target_os = "linux"))]
-mod pending_tests {
-    use super::PendingStops;
-    use omni_proto::{Msg, SelectiveStopOutcome};
-    use std::os::fd::OwnedFd;
-    use std::os::unix::net::UnixStream;
-    use std::time::{Duration, Instant};
-
-    fn descriptor() -> std::io::Result<OwnedFd> {
-        Ok(UnixStream::pair()?.0.into())
-    }
-
-    #[test]
-    fn stop_receipts_are_bounded_and_emitted_once() -> std::io::Result<()> {
-        let mut pending = PendingStops::default();
-        let mut out = Vec::new();
-        pending.push(11, 1, descriptor()?);
-        pending.push(12, 2, descriptor()?);
-        pending.push(13, 3, descriptor()?);
-        let now = Instant::now();
-        pending.pending[2].deadline = now;
-        let mut fds = Vec::new();
-        let (_, deadline) = pending.watch(&mut fds);
-        assert_eq!(fds.len(), 3);
-        assert_eq!(deadline, Some(now));
-        pending.advance(now, &[libc::POLLIN, libc::POLLERR, 0], &mut out);
-        assert!(
-            matches!(&out[0], Msg::ControlResults { req: 11, outcomes, .. } if matches!(outcomes.as_slice(), [SelectiveStopOutcome::Exited]))
-        );
-        assert!(
-            matches!(&out[1], Msg::ControlResults { req: 12, outcomes, .. } if matches!(outcomes.as_slice(), [SelectiveStopOutcome::Unknown]))
-        );
-        assert!(
-            matches!(&out[2], Msg::ControlResults { req: 13, outcomes, .. } if matches!(outcomes.as_slice(), [SelectiveStopOutcome::Unknown]))
-        );
-        pending.advance(now + Duration::from_secs(3), &[], &mut out);
-        assert_eq!(out.len(), 3);
-        assert_eq!(pending.len(), 0);
-        Ok(())
-    }
-}
+#[path = "member_control_tests.rs"]
+mod pending_tests;
