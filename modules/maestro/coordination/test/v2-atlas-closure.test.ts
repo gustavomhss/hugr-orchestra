@@ -18,10 +18,10 @@ import { SkillV2 } from "@orchestra/core/skill"
 import { ToolRegistry } from "@orchestra/core/tool/registry"
 import { ToolOutputStore } from "@orchestra/core/tool-output-store"
 import { DateTime, Effect, Layer } from "effect"
-import { anchor, verifyAtlasClosure } from "../../../../docs/handoffs/sol-native-review/verify-atlas-closure"
 import { expectSpawn } from "../../../../packages/core/test/fixture/omni-expect"
 import { MaestroSeats } from "../src/v2/seats-service"
 import { MaestroAtlasToolV2 } from "../src/v2/tools/atlas"
+import { anchor, verifyAtlasClosure } from "./fixture/verify-sol-atlas-closure"
 
 test("SOL Atlas closure holds on a fresh same-blob ancestor and passes on the exact landing", async () => {
   expectSpawn(import.meta.path)

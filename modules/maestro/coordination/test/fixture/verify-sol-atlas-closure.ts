@@ -4,7 +4,7 @@
 // Provide { body, receipt } from that tool call, with the displayed JSON body parsed and its
 // structured atlasContext receipt preserved. A PASS here addresses only the post-landing Atlas gate.
 //
-// bun docs/handoffs/sol-native-review/verify-atlas-closure.ts PROJECT_ID LANDED_COMMIT BASE_BLOB LANDED_BLOB < native-atlas-read.json
+// bun modules/maestro/coordination/test/fixture/verify-sol-atlas-closure.ts PROJECT_ID LANDED_COMMIT BASE_BLOB LANDED_BLOB < native-atlas-read.json
 
 import { Option, Schema } from "effect"
 
