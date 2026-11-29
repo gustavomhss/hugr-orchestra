@@ -86,8 +86,8 @@ for (const { item, name, omni, omniFiles, treeSitter } of prepared) {
   console.log(`building ${name} (omni ${omni.enabled ? omni.id : "off"})`)
   if (targetArgs.length) await rm(`dist/${name}`, { recursive: true, force: true })
   const options: Bun.BuildConfig = {
-    // The omni preflight runs first and imports ./src/index.ts.
-    entrypoints: ["./src/omni-entry.ts"],
+    // The omni preflight runs first and imports ./src/index.ts. Bun requires workers as explicit compiled entrypoints.
+    entrypoints: ["./src/omni-entry.ts", "../../packages/core/src/capability/document/worker.ts"],
     target: "bun",
     tsconfig: "./tsconfig.json",
     plugins: [plugin],
@@ -97,10 +97,12 @@ for (const { item, name, omni, omniFiles, treeSitter } of prepared) {
     minify: true,
     sourcemap: sourcemapsFlag ? "linked" : "none",
     splitting: true,
+    naming: { entry: "[name].js" },
     // The roster loads the seat skill trees from this virtual module (seat-skill-root.ts) instead of the source checkout.
     files: seatSkills,
     define: {
       ORCHESTRA_SEAT_SKILLS_EMBEDDED: "true",
+      ORCHESTRA_DOCUMENT_WORKER_BUNDLED: "true",
       // Noncompile analysis needs the same native constants as --compile so
       // foreign optional dependency branches disappear before resolution.
       "process.platform": JSON.stringify(item.os),

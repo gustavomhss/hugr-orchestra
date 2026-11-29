@@ -16,7 +16,7 @@ export async function readActivityBootstrap(input: Readable, signal: AbortSignal
       if (!Buffer.isBuffer(chunk)) throw new Error("Invalid Activity bootstrap")
       chunks.push(chunk)
       bytes += chunk.length
-      if (bytes > ActivityStopBootstrap.maxBytes) throw new Error("Invalid Activity bootstrap")
+      if (bytes > 1024) throw new Error("Invalid Activity bootstrap")
     }
     return Buffer.concat(chunks, bytes)
   } finally {

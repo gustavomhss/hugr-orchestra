@@ -34,7 +34,7 @@ import { CapabilityServiceProviders } from "./service/providers"
 import { CapabilitySheets } from "./sheet"
 
 // Stable canonical leaves are registered once per Location. Account resolution and vendor I/O stay first-use.
-export const node = makeLocationNode({
+export const makeNode = (options: CapabilityArtifacts.Options = {}) => makeLocationNode({
   name: "capability/tools",
   layer: Layer.effectDiscard(Effect.gen(function* () {
     const tools = yield* Tools.Service
@@ -49,11 +49,11 @@ export const node = makeLocationNode({
       Effect.catchCauseIf((cause) => !Cause.hasInterrupts(cause), (cause) => Effect.logWarning("process sweep failed", { cause })))
     const processControl = yield* CapabilityProcessControl.make({ jobs })
     const schedule = yield* CapabilitySchedule.make()
-    const artifacts = yield* CapabilityArtifacts.make()
+    const artifacts = yield* CapabilityArtifacts.make(options)
     const channels = yield* CapabilityChannels.make({ connections, jobs, artifacts })
-    const media = yield* CapabilityMedia.make()
-    const documents = yield* CapabilityDocuments.make()
-    const sheets = yield* CapabilitySheets.make()
+    const media = yield* CapabilityMedia.make({ artifacts: options })
+    const documents = yield* CapabilityDocuments.make(options)
+    const sheets = yield* CapabilitySheets.make(options)
     const transport = CapabilityMcp.make()
     const discovery = yield* CapabilityDiscovery.make({ source: { listTools: (selection) => transport.listTools(selection).pipe(
       Effect.map((catalog) => CapabilityServiceProviders.filterCatalog(selection.connection.provider, catalog)),
@@ -67,3 +67,6 @@ export const node = makeLocationNode({
     PermissionV2.node, SessionStore.node, Global.node, FSUtil.node,
     CapabilityProcessRegistry.node, LocationMutation.node, AppProcess.node, ScheduledTaskPort.node],
 })
+
+/** Default host has no worktree custody authority. */
+export const node = makeNode()

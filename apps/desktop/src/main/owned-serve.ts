@@ -17,6 +17,7 @@ import type { ActivityApplyClient, ActivityArmClient, ActivityEmptyClient, Activ
 import type { ActivityAttestationClient } from "./activity-attestation-ipc"
 import type { ActivityStopQueryConfirmationSession } from "./activity-stop-query-confirmation"
 import type { Readable } from "node:stream"
+import { ArtifactBootstrap } from "@orchestra/core/capability/artifact/bootstrap"
 import { ActivityPrivateChannel } from "@orchestra/schema/activity-private-channel"
 import { clearActivityCustodyEnvironment, type ActivityCustody } from "./activity-custody"
 import { DesktopOmni } from "./omni-process"
@@ -156,7 +157,10 @@ export async function startOwnedServe(options: {
       state.activity = ActivityPrivateChannel.signer(secret).catch(() => undefined).finally(() => {
         secret.fill(0)
       })
-      if (!protectedStop) child.stdin.end(frame, () => { frame.fill(0) })
+      if (!protectedStop) {
+        const bootstrap = options.custody ? ArtifactBootstrap.encode(frame, options.custody.artifactKey, options.custody.socketPath) : frame
+        child.stdin.end(bootstrap, () => { bootstrap.fill(0); frame.fill(0) })
+      }
       else {
         const session = state.activitySession
         const custody = options.custody!
@@ -175,10 +179,14 @@ export async function startOwnedServe(options: {
                 previewDigest: ActivityStopBootstrap.bootstrapDigest({ sidecarSessionID: session.id, humanID }), expiresAt: Date.now() + 60_000 }, socketIdentity, current)
               if (!token || !current()) return undefined
               const wrapped = ActivityStopBootstrap.encode({ frame, socketPath: custody.socketPath, token })
-              child.stdin.end(wrapped, () => { wrapped.fill(0) })
+              const bootstrap = ArtifactBootstrap.encode(wrapped, custody.artifactKey, custody.socketPath)
+              child.stdin.end(bootstrap, () => { bootstrap.fill(0); wrapped.fill(0) })
               return { pid, startTicks, socketIdentity }
             })().catch(() => undefined).then((result) => {
-              if (!result && current()) child.stdin.end(frame, () => { frame.fill(0) })
+              if (!result && current()) {
+                const bootstrap = ArtifactBootstrap.encode(frame, custody.artifactKey, custody.socketPath)
+                child.stdin.end(bootstrap, () => { bootstrap.fill(0); frame.fill(0) })
+              }
               else frame.fill(0)
               resolve(result)
               if (result) void (async () => {

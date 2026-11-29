@@ -373,6 +373,12 @@ describe("native worktree artifact composition", () => {
       const tool = kind === "pdf" ? documents.document_edit : sheets.sheet_edit
       const input = kind === "pdf" ? { format: "localpdf", operation: "create", pages: [{ width: 100, height: 100, text: [] }] }
         : { format: "csv", operation: "create", rows: [["Name", "Value"], ["A", "1"]], delimiter: ",", header: true }
+      const deniedOptions = { ...options, worktree: { ...provider, async authorize() { return false } } }
+      const deniedDocuments = yield* CapabilityDocuments.make(deniedOptions)
+      const deniedSheets = yield* CapabilitySheets.make(deniedOptions)
+      const deniedTool = kind === "pdf" ? deniedDocuments.document_edit : deniedSheets.sheet_edit
+      expect((yield* f.invoke(deniedTool, input).pipe(Effect.flip)).message).toContain("artifact_unavailable")
+      expect(yield* f.database.db.select().from(CapabilityArtifactTable)).toHaveLength(0)
       if (kind === "pdf")
         expect((yield* f.invoke(f.tools.document_edit, input).pipe(Effect.flip)).message).toContain("artifact_unavailable")
       const beforeFailure = yield* f.database.db.select().from(CapabilityArtifactTable)

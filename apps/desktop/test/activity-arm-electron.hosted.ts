@@ -11,7 +11,10 @@ import type { ActivityRestore } from "@orchestra/schema/activity-restore"
 import type { ActivityEmpty } from "@orchestra/schema/activity-empty"
 import type { ActivityAttestation } from "@orchestra/schema/activity-attestation"
 import { ActivityPrivateChannel } from "@orchestra/schema/activity-private-channel"
+import { ArtifactCustodyChannel } from "@orchestra/core/capability/artifact/custody-channel"
+import { createArtifactWorkbook, verifyArtifactWorkbook } from "../../../packages/core/test/artifact-xlsx-fixture"
 import type { MessageBoxOptions } from "electron"
+import { fakeLLM, provider } from "../../../native/omni/campaign/fake-llm"
 
 const desktop = process.cwd()
 const projectID = "activity-fixture"
@@ -51,7 +54,8 @@ async function parent() {
   const worktree = join(root, "worktrees", "worktree")
   const source = join(worktree, ".turbo")
   const emptySource = join(worktree, "node_modules")
-  const cli = join(desktop, "../cli/src/index.ts")
+  const installedCli = join(dirname(compiledCli!), "orchestra")
+  assert.ok(await Bun.file(installedCli).exists(), "installed Orchestra CLI must be built alongside custody")
   const omni = join(root, "omni")
   const custodyCli = join(omni, "orchestra-activity-custody")
   const nativeAddon = join(omni, "libhugr_omni_node.so")
@@ -140,7 +144,7 @@ async function parent() {
     }
     await run("git", ["init", "-q", main])
     await chmod(main, 0o700)
-    await writeFile(join(main, ".gitignore"), "/.turbo/\n/node_modules/\n")
+    await writeFile(join(main, ".gitignore"), "/.turbo/\n/node_modules/\n/.orchestra-artifacts/\n")
     await writeFile(join(main, ".gitattributes"), "*.fixture filter=activity\n")
     await writeFile(join(main, "tracked.fixture"), "tracked fixture\n")
     await run("git", ["-C", main, "add", ".gitignore", ".gitattributes", "tracked.fixture"])
@@ -253,10 +257,97 @@ async function parent() {
     await run("git", ["-C", main, "config", "filter.activity.clean", "tee .activity-filter-ran"])
     await refuseBroker("custody must refuse repository-configured commands")
     await run("git", ["-C", main, "config", "--unset", "filter.activity.clean"])
+    await mkdir(join(worktree, ".orchestra-artifacts"), { mode: 0o700 })
+    const xlsx = await createArtifactWorkbook()
+    const xlsxHash = createHash("sha256").update(xlsx).digest("hex")
+    const absentSecret = crypto.getRandomValues(new Uint8Array(32))
+    const absentFrame = ActivityPrivateChannel.frame(absentSecret)
+    const absentSigner = await ActivityPrivateChannel.signer(absentSecret).finally(() => absentSecret.fill(0))
+    const withoutArtifactRegistration = launchBroker(absentFrame)
+    brokers.push(withoutArtifactRegistration)
+    await ready(absentSigner)
+    const absentRootKey = ActivityPrivateChannel.keyFromFrame(absentFrame)
+    absentFrame.fill(0)
+    assert.ok(absentRootKey)
+    const absentKey = ArtifactCustodyChannel.deriveKey(absentRootKey)
+    absentRootKey.fill(0)
+    const absentArtifact = ArtifactCustodyChannel.client(absentKey, (incoming) => artifactUnixRequest(socketPath, incoming))
+    absentKey.fill(0)
+    assert.equal(await absentArtifact.authorize!({ registrationID: "installed-artifact", projectID, directory: worktree }), false)
+    await assert.rejects(() => absentArtifact.publish({ registrationID: "installed-artifact", hash: xlsxHash, data: xlsx }),
+      "without the administrator artifact registration the installed broker must refuse publication")
+    withoutArtifactRegistration.kill("SIGTERM")
+    assert.ok(await Promise.race([withoutArtifactRegistration.exited.then(() => true), delay(15_000, false, { ref: false })]),
+      "custody must release its sockets before the provisioned broker starts")
+    await assert.rejects(lstat(socketPath), { code: "ENOENT" })
+    const treeIdentity = await lstat(worktree, { bigint: true })
+    const custodyRegistrationID = createHash("sha256").update(JSON.stringify([projectID, "repository", "worktree", copyPairID])).digest("hex")
+    await writeFile(join(root, "artifact-registrations.json"), JSON.stringify([{
+      custodyRegistrationID, registrationID: "installed-artifact", worktreeComponent: "worktree",
+      expectedIdentity: `${treeIdentity.dev}:${treeIdentity.ino}`,
+    }]), { mode: 0o600, flag: "wx" })
     const broker = launchBroker(frame)
     brokers.push(broker)
     await ready()
     assert.equal(await processUID(broker.pid), 0, "the dedicated custody process must hold the root authority")
+    const rootKey = ActivityPrivateChannel.keyFromFrame(frame)
+    assert.ok(rootKey)
+    const artifactKey = ArtifactCustodyChannel.deriveKey(rootKey)
+    rootKey.fill(0)
+    const artifact = ArtifactCustodyChannel.client(artifactKey, (incoming) => artifactUnixRequest(socketPath, incoming))
+    artifactKey.fill(0)
+    assert.equal(await artifact.authorize!({ registrationID: "installed-artifact", projectID, directory: worktree }), true)
+    assert.equal(await artifact.authorize!({ registrationID: "installed-artifact", projectID, directory: sibling }), false)
+    assert.deepEqual(await Promise.all(Array.from({ length: 12 }, () =>
+      artifact.authorize!({ registrationID: "installed-artifact", projectID, directory: worktree }))), Array(12).fill(true),
+      "concurrent authenticated sessions must be serialized without a busy refusal")
+    // Do not send a body: unauthenticated clients must be rejected before taking the artifact slot.
+    await new Promise<void>((resolve, reject) => {
+      const slow = request({ socketPath, path: "/_orchestra-artifact-custody/v1", method: "POST", agent: false,
+        signal: AbortSignal.timeout(3_000), headers: { "content-length": String(16 * 1024 * 1024) } }, (response) => {
+        assert.equal(response.statusCode, 403)
+        response.resume()
+        response.once("end", () => { slow.destroy(); resolve() })
+      })
+      slow.once("error", reject)
+      slow.flushHeaders()
+    })
+    for (const content of ["%PDF-1.7\n%%EOF\n", "label,value\nsample,42\n"]) {
+      const data = new TextEncoder().encode(content)
+      const hash = createHash("sha256").update(data).digest("hex")
+      assert.equal(await artifact.publish({ registrationID: "installed-artifact", hash, data }), "published")
+      assert.deepEqual(await artifact.read({ registrationID: "installed-artifact", hash, bytes: data.length }), data)
+    }
+    assert.equal(await artifact.publish({ registrationID: "installed-artifact", hash: xlsxHash, data: xlsx }), "published")
+    const returnedXlsx = await artifact.read({ registrationID: "installed-artifact", hash: xlsxHash, bytes: xlsx.length })
+    assert.deepEqual(returnedXlsx, xlsx)
+    await verifyArtifactWorkbook(returnedXlsx)
+    const producerRoot = join(session, "sheet-producer")
+    await mkdir(producerRoot, { mode: 0o700 })
+    await chown(producerRoot, uid, gid)
+    const producerRootKey = ActivityPrivateChannel.keyFromFrame(frame)
+    assert.ok(producerRootKey)
+    const producerKey = ArtifactCustodyChannel.deriveKey(producerRootKey)
+    producerRootKey.fill(0)
+    const producer = Bun.spawn(["setpriv", "--reuid", String(uid), "--regid", String(gid), "--clear-groups",
+      process.execPath, join(desktop, "test/activity-sheet-producer.hosted.ts"), producerRoot, worktree, main,
+      projectID, "installed-artifact", socketPath, String(uid)], { stdin: "pipe", stdout: "pipe", stderr: "pipe",
+      env: { PATH: process.env.PATH, HOME: producerRoot, CI: "true", HUGR_OMNI_ADDON: addon, HUGR_OMNI_SUPERVISOR: supervisor } })
+    producer.stdin.write(producerKey)
+    producer.stdin.end()
+    producerKey.fill(0)
+    const [producerOutput, producerError] = await Promise.all([new Response(producer.stdout).text(), new Response(producer.stderr).text()])
+    assert.equal(await producer.exited, 0, `ordinary UID sheet producer failed: ${producerError}`)
+    const producerReport = JSON.parse(producerOutput.trim().split("\n").at(-1)!) as { uid: number; hash: string; data: string }
+    assert.equal(producerReport.uid, uid)
+    const produced = { hash: producerReport.hash, data: Uint8Array.from(Buffer.from(producerReport.data, "base64")) }
+    const returnedProduced = await artifact.read({ registrationID: "installed-artifact", hash: produced.hash, bytes: produced.data.length })
+    assert.deepEqual(returnedProduced, produced.data)
+    assert.deepEqual(Uint8Array.from(await readFile(join(worktree, ".orchestra-artifacts", produced.hash))), produced.data)
+    await verifyArtifactWorkbook(returnedProduced)
+    console.log("Installed custody broker: ordinary UID native sheet_edit workbook and metadata verified")
+    await assert.rejects(() => artifact.read({ registrationID: "foreign", hash: xlsxHash, bytes: xlsx.length }))
+    console.log("Installed custody broker: authenticated PDF/CSV/XLSX, XLSX cell metadata, missing and foreign registrations, and slow unauthorized admission verified")
     await refuseBroker("a second broker must not reserve the same root", join(runtime, "duplicate.sock"))
     const inspect = async () => await signed(ActivityPrivateChannel.inspectArmPath) as ActivityArm.PlanSnapshot
     const initial = await waitFor("registered object to qualify", async () => {
@@ -330,7 +421,7 @@ os.execv(sys.argv[4], sys.argv[4:])
         PATH: process.env.PATH, DBUS_SESSION_BUS_ADDRESS: process.env.DBUS_SESSION_BUS_ADDRESS,
         HUGR_OMNI_ADDON: addon, HUGR_OMNI_SUPERVISOR: supervisor,
         HOME: session, ACTIVITY_ARM_UID: String(uid), ACTIVITY_ARM_SESSION: session, ACTIVITY_ARM_ROOT: root,
-        ACTIVITY_ARM_PRELOAD: preload.outputs[0].path, ACTIVITY_ARM_BUN: process.execPath, ACTIVITY_ARM_CLI: cli,
+        ACTIVITY_ARM_PRELOAD: preload.outputs[0].path, ACTIVITY_ARM_INSTALLED_CLI: installedCli,
         ACTIVITY_ARM_OUTER_X11: outer,
         XDG_SESSION_TYPE: "wayland", WAYLAND_DISPLAY: wayland, GDK_BACKEND: "wayland", XDG_RUNTIME_DIR: session,
         ORCHESTRA_ACTIVITY_CUSTODY_SOCKET: socketPath, ORCHESTRA_ACTIVITY_CUSTODY_FD: "42",
@@ -361,6 +452,26 @@ os.execv(sys.argv[4], sys.argv[4:])
       emptyApply: ActivityApply.Receipt
       empty: ActivityEmpty.Receipt
     }
+    const sidecarSQLite = await import("bun:sqlite")
+    const sidecarDB = new sidecarSQLite.Database(join(session, "sidecar.sqlite"), { readonly: true })
+    const placement = sidecarDB.query(`SELECT a.id, a.revision, a.hash, a.bytes, a.owner, p.registration_id, p.project_id, p.directory
+      FROM capability_artifact a JOIN artifact_worktree_placement p ON a.id = p.artifact_id AND a.revision = p.revision`).get() as
+      { id: string; revision: number; hash: string; bytes: number; owner: string; registration_id: string; project_id: string; directory: string }
+    sidecarDB.close()
+    assert.ok(placement)
+    assert.equal(placement.registration_id, "installed-artifact")
+    assert.equal(placement.project_id, projectID)
+    assert.equal(placement.directory, worktree)
+    const sessionInfo = JSON.parse(await readFile(join(session, "sheet-session.json"), "utf8")) as { id: string; projectID: string }
+    const owner = JSON.parse(placement.owner) as { sessionID: string; projectID: string; location: { directory: string } }
+    assert.equal(owner.sessionID, sessionInfo.id)
+    assert.equal(owner.projectID, sessionInfo.projectID)
+    assert.equal(owner.location.directory, worktree)
+    const sidecarSheet = await artifact.read({ registrationID: placement.registration_id, hash: placement.hash, bytes: placement.bytes })
+    assert.deepEqual(sidecarSheet, Uint8Array.from(await readFile(join(worktree, ".orchestra-artifacts", placement.hash))))
+    await verifyArtifactWorkbook(sidecarSheet)
+    console.log(`Installed sidecar sheet_edit: ${JSON.stringify({ ref: { id: placement.id, revision: placement.revision },
+      hash: placement.hash, bytes: placement.bytes, registration: placement.registration_id, project: placement.project_id, directory: placement.directory })}`)
     assert.equal(report.desktopUID, uid)
     assert.equal(report.sidecarUID, uid)
     assert.equal(report.rendererSandbox, true)
@@ -507,8 +618,18 @@ async function child() {
   if (!address || typeof address === "string") throw new Error("Could not start renderer")
   const rendererURL = `http://127.0.0.1:${address.port}`
   const sidecar = { pid: undefined as number | undefined }
+  const llm = await fakeLLM([{ name: "sheet_edit", args: { format: "xlsx", operation: "create", worksheets: [
+    { name: "Custody data", cells: [
+      { address: "A1", value: { kind: "literal", value: "Selected label" }, style: { bold: true, color: "FF123456" } },
+      { address: "B2", value: { kind: "literal", value: "00123" }, style: { numberFormat: "@" } },
+    ] },
+  ] } }])
+  await mkdir(join(session, "config"), { recursive: true })
+  await writeFile(join(session, "config", "orchestra.json"), JSON.stringify({ provider: provider(llm.url),
+    model: "test/test-model", default_agent: "campaign", agent: { campaign: { mode: "primary", permission: { "*": "allow" } } },
+    permission: { "*": "allow" }, plugin: [], formatter: false, share: "disabled" }))
   const owned = await startOwnedServe({
-    command: [process.env.ACTIVITY_ARM_BUN!, process.env.ACTIVITY_ARM_CLI!], cwd: session,
+    command: [process.env.ACTIVITY_ARM_INSTALLED_CLI!], cwd: session,
     env: { PATH: process.env.PATH ?? "", HOME: session, ORCHESTRA_TEST_HOME: session, ORCHESTRA_DB: join(session, "sidecar.sqlite"),
       ORCHESTRA_CONFIG_DIR: join(session, "config"), ORCHESTRA_DISABLE_MODELS_FETCH: "1", ORCHESTRA_EXPERIMENTAL_DISABLE_FILEWATCHER: "true",
       ORCHESTRA_INHERIT_CREDENTIALS: "0", ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "strict",
@@ -532,6 +653,25 @@ async function child() {
     const publicRead = await api("/api/activity/plan")
     assert.equal(publicRead.status, 200)
     assert.equal((await publicRead.json() as ActivityArm.PlanSnapshot).ready.length, 0, "protected targets must never come from the ordinary public API")
+    const protectedDirectory = join(root, "worktrees", "worktree")
+    await assert.rejects(lstat(protectedDirectory), { code: "EACCES" })
+    const created = await api("/api/session", "POST", { agent: "campaign", model: { providerID: "test", id: "test-model" },
+      location: { directory: protectedDirectory } })
+    assert.equal(created.status, 200, `session create HTTP ${created.status}`)
+    const sessionInfo = (await created.json() as { data: { id: string; projectID: string; location: { directory: string } } }).data
+    assert.equal(sessionInfo.location.directory, protectedDirectory)
+    const prompted = await api(`/api/session/${sessionInfo.id}/prompt`, "POST", { prompt: { text: "Create the workbook." }, resume: true })
+    assert.ok(prompted.ok, `protected session prompt HTTP ${prompted.status}`)
+    await waitFor("native sheet_edit in the installed sidecar", async () => {
+      const response = await api(`/api/session/${sessionInfo.id}/message?order=asc&limit=200`)
+      if (!response.ok) return undefined
+      const messages = (await response.json() as { data: { content?: { type: string; name?: string; state?: { status?: string } }[] }[] }).data
+      return messages.flatMap((message) => message.content ?? []).some((part) =>
+        part.type === "tool" && part.name === "sheet_edit" && part.state?.status === "completed") || undefined
+    }, 60_000)
+    console.log("Protected sidecar native sheet_edit completed")
+    await writeFile(join(session, "sheet-session.json"), JSON.stringify(sessionInfo))
+
 
     setNativeTranslations({ locale: "en", messages: {
       ...DESKTOP_NATIVE_ENGLISH,
@@ -562,7 +702,7 @@ async function child() {
     }
     const armClient = owned.openActivityArm()
     const applyClient = owned.openActivityApply()
-    assert.ok(armClient && applyClient)
+    assert.ok(armClient && applyClient, "Desktop Arm/Apply private clients must be available")
     registerActivityArmIpc({ ipcMain, BrowserWindow, dialog: nativeDialog, rendererDevURL: rendererURL, getOwned: () => owned })
     const attestationClient = owned.openActivityAttestation()
     assert.ok(attestationClient)
@@ -811,6 +951,7 @@ async function child() {
   } finally {
     window?.destroy()
     page.close()
+    llm.stop()
     await owned.listener.stop()
   }
 }
@@ -980,8 +1121,8 @@ async function processUID(pid: number) {
   return ids[0]
 }
 
-async function waitFor<T>(description: string, attempt: () => Promise<T | undefined | false>) {
-  const deadline = Date.now() + 15_000
+async function waitFor<T>(description: string, attempt: () => Promise<T | undefined | false>, timeout = 15_000) {
+  const deadline = Date.now() + timeout
   while (Date.now() < deadline) {
     const outcome = await attempt()
     if (outcome) return outcome
@@ -1009,3 +1150,21 @@ if (process.argv.includes("--activity-arm-child"))
   })
 else
   void parent().catch((error) => { console.error(error); process.exitCode = 1 })
+
+async function artifactUnixRequest(socketPath: string, incoming: Request) {
+  const body = Buffer.from(await incoming.arrayBuffer())
+  return await new Promise<Response>((resolve, reject) => {
+    const outgoing = request({ socketPath, path: new URL(incoming.url).pathname, method: "POST", agent: false,
+      signal: AbortSignal.timeout(15_000), headers: Object.fromEntries(incoming.headers) }, (response) => {
+      const chunks: Buffer[] = []
+      response.on("data", (chunk: Buffer) => chunks.push(chunk))
+      response.once("error", reject)
+      response.once("end", () => resolve(new Response(Buffer.concat(chunks), {
+        status: response.statusCode, headers: Object.fromEntries(Object.entries(response.headers)
+          .flatMap(([name, value]) => typeof value === "string" ? [[name, value]] : [])),
+      })))
+    })
+    outgoing.once("error", reject)
+    outgoing.end(body)
+  })
+}
