@@ -180,7 +180,10 @@ const main = Effect.gen(function* () {
     "userData",
     onboardingTestRoot ? join(onboardingTestRoot, "desktop") : join(app.getPath("appData"), appId),
   )
-  if (onboardingTestRoot) app.setPath("sessionData", join(onboardingTestRoot, "session"))
+  if (onboardingTestRoot) {
+    app.setPath("appData", join(onboardingTestRoot, "config"))
+    app.setPath("sessionData", join(onboardingTestRoot, "session"))
+  }
   initializeOldLayoutEligibility(app.getPath("userData"))
   logger = initLogging()
   OmniBoot.setup()

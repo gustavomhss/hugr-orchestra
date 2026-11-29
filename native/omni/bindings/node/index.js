@@ -379,6 +379,32 @@ const quarantineProtectedDisposeBatch = quarantineProtectedMutation("quarantineP
 const quarantineProtectedRestoreAvailable = () => typeof load().quarantineProtectedRestore === "function";
 const quarantineProtectedDisposeBatchAvailable = () => typeof load().quarantineProtectedDisposeBatch === "function";
 
+// The caller is the already admitted custody host. Capture bytes before scheduling native work.
+const protectedBlobAvailable = () => {
+  const native = load();
+  return ["protectedBlobIdentity", "protectedBlobPublish", "protectedBlobRead"].every((name) => typeof native[name] === "function");
+};
+const protectedBlobIdentity = quarantineOperation("protectedBlobIdentity");
+const protectedBlobPublish = (root, component, identity, hash, data) => {
+  if (!(data instanceof Uint8Array) || data.byteLength > 16 * 1024 * 1024) return Promise.reject(new Error("Invalid protected blob data"));
+  const captured = Buffer.from(data);
+  return later(async () => {
+    const native = load();
+    if (typeof native.protectedBlobPublish !== "function") throw new Error("Protected blob primitive unavailable");
+    if (!/^[a-f0-9]{64}$/.test(hash) || require("node:crypto").createHash("sha256").update(captured).digest("hex") !== hash) throw new Error("Invalid protected blob digest");
+    const value = await native.protectedBlobPublish(root, component, identity, hash, captured);
+    return value === "stored" || value === "existing" ? value : "unknown";
+  });
+};
+const protectedBlobRead = (root, component, identity, hash, bytes) => later(async () => {
+  const native = load();
+  if (typeof native.protectedBlobRead !== "function") throw new Error("Protected blob primitive unavailable");
+  if (!Number.isSafeInteger(bytes) || bytes < 0 || bytes > 16 * 1024 * 1024 || !/^[a-f0-9]{64}$/.test(hash)) throw new Error("Invalid protected blob input");
+  const data = await native.protectedBlobRead(root, component, identity, hash, bytes);
+  if (!Buffer.isBuffer(data) || data.length !== bytes || require("node:crypto").createHash("sha256").update(data).digest("hex") !== hash) throw new Error("Invalid protected blob contents");
+  return Buffer.from(data);
+});
+
 const quarantineIdentity = quarantineOperation("quarantineIdentity");
 const quarantineInspect = quarantineOperation("quarantineInspect");
 const quarantineRename = quarantineOperation("quarantineRename");
@@ -392,6 +418,7 @@ const quarantineDisposeBatchAvailable = () => typeof load().quarantineDisposeBat
 const protectProcessMemory = () => load().protectProcessMemory?.() === true;
 
 module.exports = {
+  protectedBlobAvailable, protectedBlobIdentity, protectedBlobPublish, protectedBlobRead,
   quarantineProtectedAvailable, quarantineProtectedInspect, quarantineProtectedOccupied, quarantineProtectedRename, quarantineProtectedRestore, quarantineProtectedRestoreAvailable,
   quarantineProtectedDisposeBatch, quarantineProtectedDisposeBatchAvailable,
   quarantineDisposeBatch, quarantineDisposeBatchAvailable,
