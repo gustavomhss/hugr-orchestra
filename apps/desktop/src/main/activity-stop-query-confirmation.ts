@@ -1,9 +1,14 @@
 import type { ActivityStopQueryAuthority } from "@orchestra/core/activity-stop-query-authority"
 import type { ActivityPrivateChannel } from "@orchestra/schema/activity-private-channel"
+import type { ActivityStopQuery } from "@orchestra/schema/activity-stop-query"
 import type { BrowserWindow } from "electron"
 
 export type ActivityStopQueryConfirmationSession = {
   isCurrent(): boolean
+  readonly humanID: string
+  readonly sidecarSessionID: string
+  preview(input: { readonly ownerID: string; readonly query: string }, signal?: AbortSignal): Promise<ActivityStopQuery.Preview | undefined>
+  confirm(input: ActivityStopQuery.Confirmation, signal?: AbortSignal): Promise<ActivityStopQuery.Result | undefined>
   verifyProof(input: { readonly nonce: string; readonly body: string; readonly mac: string },
     endpoint: typeof ActivityPrivateChannel.stopQueryHumanPath | typeof ActivityPrivateChannel.stopConfirmPath): Promise<boolean>
   affirm(input: { readonly preview: ActivityStopQueryAuthority.Preview; readonly humanID: string }):
@@ -28,7 +33,7 @@ export async function confirmActivityStopQuery(input: {
       Number.isSafeInteger(preview.expiresAt) && Number.isFinite(currentTime) && preview.expiresAt > currentTime &&
       preview.expiresAt <= currentTime + 60_000
   }
-  if (!validHumanID(input.humanID) || !current()) return undefined
+  if (input.humanID !== input.session.humanID || !validHumanID(input.humanID) || !current()) return undefined
   const detail = renderPreview(preview)
   if (!detail || Buffer.byteLength(detail) > 48 * 1024) return undefined
   const response = await input.dialog.showMessageBox(input.window, {
