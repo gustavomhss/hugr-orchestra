@@ -21,6 +21,8 @@ mod isolated;
 #[cfg(target_os = "linux")]
 mod isolated_bootstrap;
 mod member_control;
+#[cfg(target_os = "linux")]
+mod member_control_batch;
 mod observe;
 #[cfg(target_os = "linux")]
 mod peer;
@@ -151,7 +153,7 @@ impl Sup {
             | if sup.isolation.is_some() {
                 omni_proto::INFO_MEMBER_FREEZE
                     | if sup.executable_policy.is_some() {
-                        omni_proto::INFO_SELECTIVE_STOP
+                        omni_proto::INFO_SELECTIVE_STOP | omni_proto::INFO_STOP_BATCH
                     } else {
                         0
                     }
@@ -278,6 +280,28 @@ impl Sup {
     }
     fn handle(&mut self, msg: Msg) -> Result<(), Closed> {
         let msg = match msg {
+            Msg::ControlStopBatch { req, targets } => {
+                #[cfg(target_os = "linux")]
+                self.control_stop_batch(
+                    req,
+                    targets
+                        .into_iter()
+                        .map(|target| member_control::BatchTarget {
+                            tree: target.id,
+                            member: target.member,
+                        })
+                        .collect(),
+                );
+                #[cfg(target_os = "macos")]
+                {
+                    let _ = targets;
+                    self.out.push(Msg::ControlStopBatchResults {
+                        req,
+                        outcomes: Vec::new(),
+                    });
+                }
+                return Ok(());
+            }
             Msg::ControlStop { req, id, members } => {
                 self.control_stop(req, id, members);
                 return Ok(());

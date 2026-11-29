@@ -72,7 +72,7 @@ pub fn supports_member_isolation() -> bool {
 /// The native half of a JS `Child`.
 #[napi]
 pub struct NativeChild {
-    kid: Arc<Kid>,
+    pub(crate) kid: Arc<Kid>,
 }
 
 #[napi]

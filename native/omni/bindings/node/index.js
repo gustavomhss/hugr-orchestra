@@ -1,7 +1,3 @@
-// hugr-omni for Node, Bun and Deno: the surface of index.d.ts over the native addon (bindings/node/src, W13).
-// No process logic lives here (INV-01): every rule is the Rust core's. This file loads the addon, defines OmniError,
-// and adapts the JS idioms to it: async iteration over the output, AbortSignal, `await using`. It installs no signal
-// handler and no exit hook: when the host dies, the supervisor stops its trees (ADR-0005 §9).
 "use strict";
 const { existsSync, readFileSync } = require("node:fs");
 const { join } = require("node:path");
@@ -211,10 +207,8 @@ const asyncDispose = Symbol.asyncDispose ?? Symbol.for("Symbol.asyncDispose");
 class Child {
   #native;
   #exit;
-
   constructor(native) {
     this.#native = native;
-    // Asked once, at spawn, and handed to every wait(): while it is pending, the child holds the event loop.
     this.#exit = native.exited();
     this.#exit.catch(() => {}); // a failure is for wait() to report, never an unhandled rejection
   }
@@ -265,6 +259,13 @@ class Child {
     });
   }
 
+  stopSelectedBatch(targets) {
+    return later(() => {
+      if (!Array.isArray(targets) || targets.length === 0 || targets.length > 64 || targets.some((target) => !(target?.child instanceof Child)))
+        throw new TypeError("targets must contain Child handles");
+      return native.stopSelectedBatch(targets.map((target) => target.child.#native), targets.map((target) => target.member));
+    });
+  }
   observeTree() {
     return later(() => typeof this.#native.observeTree === "function"
       ? this.#native.observeTree()
@@ -275,7 +276,6 @@ class Child {
     return later(() => this.#native.observeProcesses());
   }
 
-  /** `await using`: leaving the scope awaits `stop()`. */
   [asyncDispose]() {
     return this.stop().then(() => undefined);
   }

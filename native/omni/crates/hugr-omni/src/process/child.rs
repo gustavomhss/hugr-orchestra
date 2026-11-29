@@ -131,6 +131,19 @@ impl Child {
         self.inner.life.stop_selected(members).await
     }
 
+    /// Stops exact members from children owned by one live isolated supervisor in one request.
+    /// An empty reply is a refusal before effects; a timeout leaves the effects unknown and must not be retried automatically.
+    /// Outcomes correspond to targets in order. The batch must be nonempty.
+    pub async fn stop_selected_batch(
+        targets: &[(&Child, crate::ControlMember)],
+    ) -> Result<Vec<crate::SelectiveStopOutcome>, Error> {
+        let lives = targets
+            .iter()
+            .map(|(child, member)| (&child.inner.life, *member))
+            .collect::<Vec<_>>();
+        Life::stop_selected_batch(&lives).await
+    }
+
     /// Suspends or resumes one exact process identity without affecting its tree.
     pub async fn freeze_member(
         &self,
