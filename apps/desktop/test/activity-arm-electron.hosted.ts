@@ -101,8 +101,9 @@ async function parent() {
       [ActivityPrivateChannel.nonceHeader]: nonce,
       [ActivityPrivateChannel.macHeader]: await key.signArm("arm-request", endpoint, nonce, body),
     })
-    if (response.status !== 200 || !await key.verifyArm("arm-response", endpoint, nonce, response.mac, response.body)) return undefined
-    return response.body
+    if (response.status !== 200) return { status: `http-${response.status}` as const }
+    if (!await key.verifyArm("arm-response", endpoint, nonce, response.mac, response.body)) return { status: "mac-invalid" as const }
+    return { status: "verified" as const, body: response.body }
   }
   const probe = async (key: typeof signer) => {
     const nonce = ActivityPrivateChannel.nonce()
@@ -267,9 +268,9 @@ async function parent() {
     await ready()
     const rawAttestationRequest = await readFile(join(session, "attestation-request.json"), "utf8")
     const rawAttestationBody = await signedBody(ActivityPrivateChannel.attestPreviewPath, rawAttestationRequest)
-    const rawAttestationPreview = rawAttestationBody === undefined ? undefined : ActivityAttestation.decodePreview(JSON.parse(rawAttestationBody))
+    const rawAttestationPreview = rawAttestationBody.status === "verified" ? ActivityAttestation.decodePreview(JSON.parse(rawAttestationBody.body)) : undefined
     await writeFile(join(session, "attestation-raw-stage.json"), JSON.stringify({
-      transport: rawAttestationBody === undefined ? "unavailable" : "verified",
+      transport: rawAttestationBody.status,
       intake: rawAttestationPreview?._tag === "Some" ? "preview" : "not-preview",
     }))
     assert.equal(await processUID(broker.pid), 0, "the dedicated custody process must hold the root authority")
