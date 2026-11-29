@@ -715,6 +715,8 @@ async function child() {
       ...owned,
       openActivityAttestation: () => ({
         isCurrent: attestationClient.isCurrent,
+        pairs: attestationClient.pairs,
+        bind: attestationClient.bind,
         async preview(...args: Parameters<typeof attestationClient.preview>) {
           const result = await attestationClient.preview(...args)
           attestationTrace.push(`preview:${Boolean(result)}`)
@@ -771,7 +773,20 @@ async function child() {
         `${JSON.stringify(item.label)} — ${JSON.stringify(projectID)}\nID: ${JSON.stringify(item.targetID)}\nGeneration: ${JSON.stringify(item.generation)}`)
       return receipt
     }
-    const attestationRequest = JSON.parse(await readFile(join(session, "attestation-request.json"), "utf8")) as ActivityAttestation.LandedCommits
+    const expectedAttestation = JSON.parse(await readFile(join(session, "attestation-request.json"), "utf8")) as ActivityAttestation.LandedCommits
+    const listed = await window.webContents.executeJavaScript(
+      `window.api.discoverActivityAttestation(${JSON.stringify(owned.url)})`,
+    ) as ActivityAttestation.CheckoutPairs
+    const pair = listed.pairs.find((item) => `landed-checkout-pair:${item.pairID}` === expectedAttestation.target.targetID)
+    assert.ok(pair, "the registered checkout pair must be discoverable through the signed channel")
+    assert.equal(attestationTrace.length, 0, "listing must not create an attestation preview")
+    const attestationRequest = await window.webContents.executeJavaScript(
+      `window.api.discoverActivityAttestation(${JSON.stringify(owned.url)}, ${JSON.stringify({ pairID: "activity-attest-pair", commitSHAs: expectedAttestation.commitSHAs })})`,
+    ) as ActivityAttestation.LandedCommits
+    assert.ok(attestationRequest, "explicit commit claim must receive a read-only live binding")
+    assert.equal(attestationRequest.objectIdentity, expectedAttestation.objectIdentity)
+    assert.equal(attestationRequest.directory, expectedAttestation.directory)
+    assert.equal(attestationTrace.length, 0, "binding must not create an attestation preview")
     const substituted = await window.webContents.executeJavaScript(
       `window.api.attestActivityObject(${JSON.stringify(owned.url)}, ${JSON.stringify({ ...attestationRequest, objectIdentity: "substituted-object" })})`,
     )

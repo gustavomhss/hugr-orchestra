@@ -6,6 +6,8 @@ import { nativeLocale } from "./native-translations"
 
 export type ActivityAttestationClient = {
   isCurrent(): boolean
+  pairs(signal?: AbortSignal): Promise<ActivityAttestation.CheckoutPairs | undefined>
+  bind(claim: ActivityAttestation.CheckoutClaim, signal?: AbortSignal): Promise<ActivityAttestation.LandedCommits | undefined>
   preview(request: ActivityAttestation.Request, signal?: AbortSignal): Promise<ActivityAttestation.Preview | undefined>
   authorize(preview: ActivityAttestation.Preview): Promise<unknown>
   approve(previewID: string, authorization: unknown, signal?: AbortSignal): Promise<unknown>
@@ -20,6 +22,35 @@ export function registerActivityAttestationIpc(deps: {
   getOwned: () => { url: string; openActivityAttestation?: () => ActivityAttestationClient | undefined } | undefined
 }) {
   const pending = new Set<number>()
+  deps.ipcMain.handle("activity-attest-discover", async (event: IpcMainInvokeEvent, serverURL: unknown, claim: unknown) => {
+    const decoded = claim === undefined ? undefined : ActivityAttestation.decodeCheckoutClaim(claim)
+    const owned = deps.getOwned()
+    const win = deps.BrowserWindow.fromWebContents(event.sender)
+    const frame = event.senderFrame
+    if ((decoded && Option.isNone(decoded)) || process.platform !== "linux" || !owned || typeof serverURL !== "string" ||
+      serverURL !== owned.url || !win || win.isDestroyed() || win.webContents !== event.sender || !frame ||
+      frame !== event.sender.mainFrame || !isRendererOrigin(frame.url, deps.rendererDevURL)) return undefined
+    const client = owned.openActivityAttestation?.()
+    if (!client) return undefined
+    const controller = new AbortController()
+    const invalidate = () => controller.abort()
+    const frameURL = frame.url
+    event.sender.on("did-start-navigation", invalidate)
+    event.sender.on("destroyed", invalidate)
+    try {
+      const result = decoded && Option.isSome(decoded) ? await client.bind(decoded.value, controller.signal) : await client.pairs(controller.signal)
+      if (controller.signal.aborted || !client.isCurrent() || win.isDestroyed() || event.sender.isDestroyed() ||
+        deps.BrowserWindow.fromWebContents(event.sender) !== win || win.webContents !== event.sender ||
+        event.sender.mainFrame !== frame || frame.url !== frameURL || !isRendererOrigin(frame.url, deps.rendererDevURL) ||
+        deps.getOwned() !== owned) return undefined
+      return result
+    } catch {
+      return undefined
+    } finally {
+      event.sender.removeListener("did-start-navigation", invalidate)
+      event.sender.removeListener("destroyed", invalidate)
+    }
+  })
   deps.ipcMain.handle("activity-attest", async (event: IpcMainInvokeEvent, serverURL: unknown, request: unknown) => {
     const decoded = ActivityAttestation.decodeRequest(request)
     const owned = deps.getOwned()
