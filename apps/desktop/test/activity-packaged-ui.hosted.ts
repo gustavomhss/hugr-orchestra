@@ -3,11 +3,13 @@ import assert from "node:assert/strict"
 type Target = { type: string; url: string; webSocketDebuggerUrl?: string }
 type Reply = { id?: number; result?: unknown; error?: { message: string } }
 type Evaluation<T> = { result: { value?: T }; exceptionDetails?: { text: string } }
+type DialogAction = "stop" | "move" | "restore" | "attestation"
 type DialogMode = "cancel" | "confirm"
 
 const chapter = '[data-component="orchestra-chapter"][data-chapter="activity"]'
 const panel = `${chapter} #activity-panel[role="tabpanel"]`
 const moveSection = `${panel} [data-testid="activity-move-section"]`
+const moveFeedback = `${moveSection} :is([role="status"], [role="alert"])`
 const attestationSection = `${panel} section[aria-label="Attest landed commits"]`
 
 const tabs = [
@@ -23,6 +25,9 @@ const tabs = [
 
 const moveCancelled = "The operation was cancelled or could not be confirmed. Refresh the state before retrying."
 const attestationCancelled = "The claim could not be recorded or verified, or confirmation was cancelled. Refresh and try again."
+const stopControl = "Stop matching isolated trees…"
+const stopCancelled = "Stop query was cancelled, refused, or unavailable."
+const stopSubmitted = "Stop request submitted. Read members to confirm exit."
 
 export async function exercisePackagedMonitor(input: {
   endpoint: string
@@ -30,8 +35,10 @@ export async function exercisePackagedMonitor(input: {
   pairID: string
   commitSHAs: readonly string[]
   statement: string
+  prepareStop?: () => Promise<string>
+  demo?: boolean
   capture: (name: string) => Promise<boolean>
-  nativeDialog: (mode: DialogMode, trigger: () => Promise<void>) => Promise<void>
+  nativeDialog: (action: DialogAction, mode: DialogMode, trigger: () => Promise<void>) => Promise<void>
 }) {
   const endpoint = new URL(input.endpoint)
   assert.equal(endpoint.protocol, "http:")
@@ -99,9 +106,48 @@ export async function exercisePackagedMonitor(input: {
   const artifactRow = `[...document.querySelectorAll(${JSON.stringify(`${moveSection} [data-testid="activity-move-row"]`)})]
     .find((row) => row.querySelector("code")?.title === ${JSON.stringify(input.artifactHash)})`
 
+  async function dwell() {
+    if (input.demo) await Bun.sleep(1_000)
+  }
+
+  async function setFilter(value: string) {
+    const field = select(`${chapter} input[type="search"][aria-label="Filter"]`)
+    await waitFor("focus the Monitor filter", () => evaluate<boolean>(`(() => {
+      const field = ${field}
+      if (!(field instanceof HTMLInputElement) || field.disabled || !field.getClientRects().length) return
+      field.scrollIntoView({ block: "nearest", behavior: "instant" })
+      field.focus()
+      field.select()
+      if (document.activeElement === field) return true
+    })()`))
+    if (value) await cdp.send("Input.insertText", { text: value })
+    if (!value) {
+      const key = { key: "Backspace", code: "Backspace", windowsVirtualKeyCode: 8 }
+      await cdp.send("Input.dispatchKeyEvent", { type: "keyDown", ...key })
+      await cdp.send("Input.dispatchKeyEvent", { type: "keyUp", ...key })
+    }
+    assert.equal(await evaluate<string>(`${field}?.value`), value)
+  }
+
+  async function stopTrees(query: string) {
+    assert.ok(query.trim() && !/^\d+$/.test(query.trim()), "Stop requires a non-numeric filter query")
+    await click("return to Trees for Stop", select(`${chapter} #activity-tab-0`))
+    await setFilter(query)
+    await dwell()
+    const trigger = () => openNativeConfirmation(stopControl, button(panel, stopControl))
+    await input.nativeDialog("stop", "cancel", trigger)
+    const cancelled = await waitFor("cancelled Stop renderer result", () =>
+      evaluate<string>(status(panel, `text === ${JSON.stringify(stopCancelled)}`)))
+    await dwell()
+    await input.nativeDialog("stop", "confirm", trigger)
+    const submitted = await waitFor("submitted Stop renderer result", () =>
+      evaluate<string>(status(panel, `text === ${JSON.stringify(stopSubmitted)}`)))
+    return { query, cancelled, submitted }
+  }
+
   async function move(direction: "move" | "restore", mode: DialogMode, expectedState: string) {
     const action = direction === "move" ? "activity-move" : "activity-move-restore"
-    await input.nativeDialog(mode, () => openNativeConfirmation(`${direction} control for the exact workbook`,
+    await input.nativeDialog(direction, mode, () => openNativeConfirmation(`${direction} control for the exact workbook`,
       `(${artifactRow})?.querySelector('[data-testid="${action}"]')`))
     const feedback = mode === "cancel"
       ? `text === ${JSON.stringify(moveCancelled)}`
@@ -161,6 +207,16 @@ export async function exercisePackagedMonitor(input: {
       })()`)))
       console.log(`Packaged Monitor displayed ${tab.label}`)
       if (index === 0) screenshots.push(await screenshot("monitor-tabs.png", select(`${chapter} [role="tablist"]`)))
+      await dwell()
+    }
+
+    const stop = input.prepareStop === undefined ? undefined : await stopTrees(await input.prepareStop())
+    if (stop) {
+      const captured = await screenshot("monitor-stop-submitted.png", button(panel, stopControl))
+      assert.ok(captured, "Expected the packaged Monitor Stop submission screenshot")
+      screenshots.push(captured)
+      await dwell()
+      await setFilter("")
     }
 
     await click("return to IN/OUT", select(`${chapter} #activity-tab-6`))
@@ -172,12 +228,15 @@ export async function exercisePackagedMonitor(input: {
       const move = row?.querySelector('[data-testid="activity-move"]')
       if (hash && size && state === "Original" && move && !move.disabled) return { hash, size, state }
     })()`))
+    await dwell()
     const cancelledMove = await move("move", "cancel", "Original")
     const confirmedMove = await move("move", "confirm", "Moved")
     screenshots.push(await screenshot("monitor-xlsx-moved.png", artifactRow))
+    await dwell()
     const cancelledRestore = await move("restore", "cancel", "Moved")
     const confirmedRestore = await move("restore", "confirm", "Restored")
     screenshots.push(await screenshot("monitor-xlsx-restored.png", artifactRow))
+    await dwell()
 
     await click("return to Worktrees", select(`${chapter} #activity-tab-1`))
     await click("Read checkout pairs", button(attestationSection, "Read checkout pairs"))
@@ -195,17 +254,20 @@ export async function exercisePackagedMonitor(input: {
     assert.equal(pair.id, input.pairID)
     const statement = await attestationClaim()
     const confirm = () => openNativeConfirmation("Open native confirmation", button(attestationSection, "Open native confirmation"))
-    await input.nativeDialog("cancel", confirm)
+    await dwell()
+    await input.nativeDialog("attestation", "cancel", confirm)
     const cancelledAttestation = await waitFor("cancelled attestation renderer result", () =>
       evaluate<string>(status(attestationSection, `text === ${JSON.stringify(attestationCancelled)}`)))
     assert.equal(await attestationClaim(), statement, "retry must present the same bound statement")
-    await input.nativeDialog("confirm", confirm)
+    await input.nativeDialog("attestation", "confirm", confirm)
     const recorded = await waitFor("recorded attestation renderer result", () =>
       evaluate<string>(status(attestationSection, 'text === "Attestation recorded."')))
     screenshots.push(await screenshot("monitor-attestation-recorded.png", select(`${attestationSection} [role="status"]`)))
+    await dwell()
 
     return {
       rendererURL, tabLabels: labels, panels, screenshots: screenshots.filter((name) => name !== undefined),
+      ...(stop ? { stop } : {}),
       artifact: { original, cancelledMove, confirmedMove, cancelledRestore, confirmedRestore, reclaimedBytes: 0 },
       attestation: { pair, commitSHAs: input.commitSHAs, statement, cancelled: cancelledAttestation, recorded },
     }
@@ -213,9 +275,11 @@ export async function exercisePackagedMonitor(input: {
     const startup = await evaluate(`({ url: location.href, width: innerWidth,
       heads: [...document.querySelectorAll("h1,h2,[role=alert]")].map((item) => item.innerText).slice(0, 8),
       statuses: [...document.querySelectorAll('section[aria-label="Attest landed commits"] [role="status"]')].map((item) => item.innerText),
+      moveState: (${artifactRow})?.cells[1]?.innerText,
+      moveFeedback: [...document.querySelectorAll(${JSON.stringify(moveFeedback)})].map((item) => item.innerText).slice(0, 4),
       text: document.body.innerText.slice(0, 900) })`).catch(() => undefined)
     console.error("Packaged Monitor renderer at failure", JSON.stringify(startup))
-    await screenshot("monitor-at-failure.png", "document.body").catch(() => undefined)
+    await screenshot("monitor-at-failure.png", `${select(moveFeedback)} ?? (${artifactRow}) ?? document.body`).catch(() => undefined)
     throw error
   } finally {
     cdp.close()

@@ -15,15 +15,26 @@ test("host-enrolled leaves reach one reserved native batch through the complete 
   let members = ["101:9001"]
   const keptMembers = ["202:9002"]
   const dispatched: { child: Child; member: string }[][] = []
+  let observing: number | undefined
+  const control = async (pid: number, current: readonly string[]) => {
+    if (observing !== undefined && observing !== pid) throw new Error("Overlapping native observations")
+    if (observing === pid) observing = undefined
+    else observing = pid
+    await Promise.resolve()
+    return [...current]
+  }
   const child = {
     pid: 101,
     treeId: "isolated:fixture-leaf",
     async controlMembers() {
       if (!members.length) throw new Error("The supervisor has removed the exited tree")
-      return [...members]
+      return control(101, members)
     },
     async processes() { return members.length ? [{ pid: 101, parentPid: null, name: "fixture-worker" }] : [] },
-    async observeProcesses() { return members.length ? [{ pid: 101, parentPid: null, name: "fixture-worker" }] : [] },
+    async observeProcesses() {
+      if (observing !== 101) throw new Error("Observation lacks control membership")
+      return members.length ? [{ pid: 101, parentPid: null, name: "fixture-worker" }] : []
+    },
     async stopSelectedBatch(targets: readonly { readonly child: Child; readonly member: string }[]) {
       dispatched.push([...targets])
       members = []
@@ -33,9 +44,12 @@ test("host-enrolled leaves reach one reserved native batch through the complete 
   const keptChild = {
     pid: 202,
     treeId: "isolated:fixture-kept-leaf",
-    async controlMembers() { return [...keptMembers] },
+    async controlMembers() { return control(202, keptMembers) },
     async processes() { return [{ pid: 202, parentPid: null, name: "unmatched-worker" }] },
-    async observeProcesses() { return [{ pid: 202, parentPid: null, name: "unmatched-worker" }] },
+    async observeProcesses() {
+      if (observing !== 202) throw new Error("Observation lacks control membership")
+      return [{ pid: 202, parentPid: null, name: "unmatched-worker" }]
+    },
     async stopSelectedBatch() { return ["unknown" as const] },
   } as unknown as Child
 
@@ -45,12 +59,12 @@ test("host-enrolled leaves reach one reserved native batch through the complete 
     const inFlight = cohort.beginSpawn()
     inFlight.spawned(child)
     expect(yield* Effect.promise(() => cohort.acquire(scope))).toBeUndefined()
-    yield* Effect.promise(() => inFlight.enroll(child, { recordID: "monitor-leaf", executable: "/fixture/worker",
-      owner: "backend", pid: 101 }))
     const keptFlight = cohort.beginSpawn()
     keptFlight.spawned(keptChild)
-    yield* Effect.promise(() => keptFlight.enroll(keptChild, { recordID: "monitor-kept", executable: "/fixture/other",
-      owner: "backend", pid: 202 }))
+    yield* Effect.promise(() => Promise.all([
+      inFlight.enroll(child, { recordID: "monitor-leaf", executable: "/fixture/worker", owner: "backend", pid: 101 }),
+      keptFlight.enroll(keptChild, { recordID: "monitor-kept", executable: "/fixture/other", owner: "backend", pid: 202 }),
+    ]))
 
     const service = ActivityStopQueryComposition.make(database, {
       source: { acquire: cohort.acquire, inventory: cohort.inventory },
