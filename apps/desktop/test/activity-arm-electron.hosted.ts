@@ -1578,14 +1578,17 @@ async function nativeActivityButton(image: Buffer, mode: "cancel" | "confirm") {
   // Find the bottom edge and click inside the selected half of the actual visible window.
   for (let y = height - 30; y > 135; y--) {
     let start = -1
-    for (let x = 0; x < width; x++) {
-      if (bright(x, y)) {
+    let last = -1
+    for (let x = 0; x <= width; x++) {
+      if (x < width && bright(x, y)) {
         if (start < 0) start = x
+        last = x
         continue
       }
-      if (start < 0) continue
-      const span = x - start
-      if (span >= 450 && span < width * 0.85 && bright(start + 40, y - 20) && bright(x - 40, y - 20)) {
+      // The border between the two buttons interrupts the footer by a few pixels.
+      if (start < 0 || (x < width && x - last <= 6)) continue
+      const span = last - start + 1
+      if (span >= 450 && span < width * 0.85 && bright(start + 40, y - 20) && bright(last - 40, y - 20)) {
         return { x: Math.round(start + span * (mode === "confirm" ? 0.75 : 0.25)), y: y - 20 }
       }
       start = -1
