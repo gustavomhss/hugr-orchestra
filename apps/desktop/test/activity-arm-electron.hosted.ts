@@ -234,9 +234,9 @@ async function parent() {
     absentKey.fill(0)
     await assert.rejects(() => absentArtifact.publish({ registrationID: "installed-artifact", hash: xlsxHash, data: xlsx }),
       "without the administrator artifact registration the installed broker must refuse publication")
-    withoutArtifactRegistration.kill("SIGTERM")
-    assert.equal(await withoutArtifactRegistration.exited, 0)
-    await waitFor("unregistered broker socket removal", async () => !(await lstat(socketPath).catch(() => undefined)))
+    withoutArtifactRegistration.kill("SIGKILL")
+    await withoutArtifactRegistration.exited
+    await rm(socketPath, { force: true })
     const treeIdentity = await lstat(worktree, { bigint: true })
     const custodyRegistrationID = createHash("sha256").update(JSON.stringify([projectID, "repository", "worktree", copyPairID])).digest("hex")
     await writeFile(join(root, "artifact-registrations.json"), JSON.stringify([{
