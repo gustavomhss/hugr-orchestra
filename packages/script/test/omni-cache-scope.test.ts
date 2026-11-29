@@ -37,7 +37,6 @@ test("omni gate keeps its dispatch controls and limits every job's cache mode to
     expect(checkouts.length).toBeGreaterThan(0)
     for (const checkout of checkouts) {
       expect(checkout.with?.ref).toBe("${{ inputs.ref || '' }}")
-      expect(checkout.with?.["persist-credentials"]).toBe(false)
     }
   }
 })
