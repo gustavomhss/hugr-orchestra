@@ -239,10 +239,12 @@ export const createLLMEventPublisher = (events: EventV2.Interface, input: Input)
 
   const failUnsettledTools = Effect.fn("SessionRunner.failUnsettledTools")(function* (
     message: string,
-    hostedOnly = false,
+    source?: "provider" | "app-call",
   ) {
     for (const [callID, tool] of tools) {
-      if (tool.settled || (hostedOnly && !tool.providerExecuted)) continue
+      if (tool.settled) continue
+      if (source === "provider" && !tool.providerExecuted) continue
+      if (source === "app-call" && (tool.providerExecuted || !tool.called)) continue
       tool.settled = true
       yield* events.publish(SessionEvent.Tool.Failed, {
         sessionID: input.sessionID,

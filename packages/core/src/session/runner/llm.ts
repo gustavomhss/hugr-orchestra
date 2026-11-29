@@ -549,7 +549,7 @@ const layer = Layer.effect(
           if (overflowFailure) yield* publish(overflowFailure)
           const llmFailure = failure instanceof LLMError ? failure : undefined
           if (llmFailure && !publisher.hasProviderError()) {
-            yield* withPublication(publisher.failUnsettledTools("Provider did not return a tool result", true))
+            yield* withPublication(publisher.failUnsettledTools("Provider did not return a tool result", "provider"))
             yield* withPublication(publisher.failAssistant(llmFailure.reason.message))
           }
           if (stream._tag === "Failure" && Cause.hasInterrupts(stream.cause)) yield* FiberSet.clear(toolFibers)
@@ -576,8 +576,7 @@ const layer = Layer.effect(
           }
           if (stream._tag === "Success" && !publisher.hasProviderError()) {
             // An interrupted child can leave the fiber set without returning. A continuation needs an outcome for every call.
-            yield* withPublication(publisher.failUnsettledTools("Provider did not return a tool result", true))
-            yield* withPublication(publisher.failUnsettledTools("Tool execution ended without a result"))
+            yield* withPublication(publisher.failUnsettledTools("Tool execution ended without a result", "app-call"))
           }
           const stepSettlement = publisher.stepSettlement()
           if (stepSettlement && !publisher.hasProviderError()) {
@@ -616,6 +615,8 @@ const layer = Layer.effect(
             yield* withPublication(publisher.failAssistant(INTERRUPTED_TURN))
           if (publisher.hasProviderError())
             yield* withPublication(publisher.failUnsettledTools("Tool execution interrupted"))
+          if (stream._tag === "Success" && !publisher.hasProviderError())
+            yield* withPublication(publisher.failUnsettledTools("Provider did not return a tool result", "provider"))
           if (stream._tag === "Failure") return yield* Effect.failCause(stream.cause)
           if (settled._tag === "Failure" && Cause.hasInterrupts(settled.cause))
             return yield* Effect.failCause(settled.cause)

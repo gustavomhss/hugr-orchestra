@@ -1582,7 +1582,11 @@ describe("SessionRunnerLLM", () => {
       expect(requests).toHaveLength(2)
       expect(requests[1]?.messages.filter((message) => message.role === "tool").flatMap((message) => message.content))
         .toMatchObject([
-          { type: "tool-result", id: "call-canceled", result: { type: "error" } },
+          {
+            type: "tool-result",
+            id: "call-canceled",
+            result: { type: "error", value: { error: { message: "Tool execution ended without a result" } } },
+          },
           { type: "tool-result", id: "call-echo", result: { type: "text", value: "hello" } },
         ])
       expect(yield* session.context(sessionID)).toMatchObject([
