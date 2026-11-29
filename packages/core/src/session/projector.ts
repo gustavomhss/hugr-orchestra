@@ -181,9 +181,7 @@ function run(db: DatabaseService, event: SessionEvent.Event, replay = false) {
             .pipe(Effect.orDie)
           if (!row) return
           const message = decodeRow(row)
-          if (message.type !== "assistant") return
-          remember(db, message)
-          return message
+          return message.type === "assistant" ? message : undefined
         })
       },
       getCurrentShell(callID) {

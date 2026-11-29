@@ -5,6 +5,7 @@ const labels = ["Trees", "Worktrees", "Cache", "Docker", "Temporary", "Logs", "I
 const manual = "Read containers"
 const unreadText = "Container inventory has not been read."
 const emptyText = "No containers in the last complete reading."
+const quarantineUnsupported = "Quarantine reading and emptying require Orchestra Desktop on Windows or Linux."
 const rawSize = "7 kB (virtual 91 MB)"
 const alpha = row("container-001", "fixture-alpha", rawSize)
 const beta = row("container-002", "fixture-beta")
@@ -31,7 +32,7 @@ test("A161/S16 uses the eight English tabs, reads IN/OUT, and keeps Quarantine u
     expect(app.button("Refresh").disabled).toBe(false)
     expect(app.panel().querySelectorAll("form, meter, progress")).toHaveLength(0)
     app.select("Quarantine")
-    expect(text(app.panel())).toContain("Quarantine reading and emptying are supported on Windows desktop only.")
+    expect(app.panel().querySelector('[role="status"]')?.textContent?.trim()).toBe(quarantineUnsupported)
     expect(app.panel().querySelectorAll("button, form, meter, progress")).toHaveLength(0)
     expect(app.calls).toHaveLength(1)
   } finally {
@@ -284,7 +285,7 @@ test("A09–A13/A153–A154 category and server changes abort old work and keep 
     expect([...app.panel().querySelectorAll<HTMLButtonElement>("button")].map(text)).toEqual(["Refresh"])
     expect(app.panel().querySelectorAll("a[href], form, [role='button']")).toHaveLength(0)
     app.select("Quarantine")
-    expect(text(app.panel())).toContain("Quarantine reading and emptying are supported on Windows desktop only.")
+    expect(text(app.panel())).toContain(quarantineUnsupported)
     app.select("Docker")
     category.respond(complete("2", [alpha]))
     await Bun.sleep(20)

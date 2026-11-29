@@ -46,7 +46,7 @@ export function packageShards(timings: Timings, directory: string, platform: Pla
   if (directory === "apps/desktop") return desktopAnchors.length
   if (directory === "packages/app-shell") return platform === "windows" ? appBrowserAnchors.length : 1
   if (directory === "modules/atlas/boundary") return platform === "windows" ? 2 : 1
-  if (directory === "modules/maestro/coordination") return platform === "windows" ? maestroWindowsBins(timings).length : 1
+  if (directory === "modules/maestro/coordination" && platform === "windows") return maestroWindowsBins(timings).length
   const total = timings.totals[directory]?.[platform]
   if (total === undefined) return 1
   const weights = weigh(directory, timings.files[`${directory}:${platform}`] ?? {}, total, UNTIMED_FLOOR, timings.reserves?.[`${directory}:${platform}`])
@@ -91,7 +91,16 @@ export function plannedBins(timings: Timings, directory: string, platform: Platf
     UNTIMED_FLOOR,
     timings.reserves?.[`${directory}:${platform}`],
   )
-  return balance(weights, packageShards(timings, directory, platform))
+  const count = packageShards(timings, directory, platform)
+  if (directory !== "modules/maestro/coordination") return balance(weights, count)
+  // Windows is handled above. Seed each Linux bin with a test that declares a real Omni spawn.
+  const anchors = weights.toSorted((a, b) => b.weight - a.weight || a.name.localeCompare(b.name)).filter((entry) => {
+    const source = readFileSync(path.join(root, directory, entry.name), "utf8")
+    return source.includes('from "@orchestra/core/test/fixture/omni-expect"') &&
+      /^[ \t]+expectSpawn\(import\.meta\.path\)[ \t]*\r?$/m.test(source)
+  }).slice(0, count).map((entry) => entry.name)
+  if (anchors.length !== count) throw new Error("Every Linux Maestro shard needs a real Omni spawn control")
+  return balance(weights, count, anchors)
 }
 
 // Currency stays alone: ordinary anchor balancing would put later files into that bin.
@@ -165,14 +174,15 @@ export function suiteTimes(xml: string) {
 // Report names carry their package identity; an unknown lane must never be folded into Core timings.
 export function timingReport(report: string) {
   const name = report.replaceAll("\\", "/").split("/").at(-1) ?? ""
-  const match = name.match(/^(linux|windows)-(core-\d+(?:-watcher)?|(?:packages|windows)-desktop-bun-\d+|windows-atlas-\d+|windows-app-browser-\d+|windows-maestro-\d+)\.xml$/)
+  const match = name.match(/^(linux|windows)-(core-\d+(?:-watcher)?|(?:packages|windows)-desktop-bun-\d+|windows-atlas-\d+|windows-app-browser-\d+|(?:packages|windows)-maestro-\d+)\.xml$/) ??
+    name.match(/^(linux)-(core-\d+-(?:codemode-deadline|omni-default-mode))\.xml$/)
   if (!match) return
   const platform: Platform = match[1] === "linux" ? "linux" : "windows"
   const part = match[2]!
   const directory = part.includes("desktop-bun-") ? "apps/desktop"
     : part.startsWith("windows-atlas-") ? "modules/atlas/boundary"
     : part.startsWith("windows-app-browser-") ? "packages/app-shell"
-    : part.startsWith("windows-maestro-") ? "modules/maestro/coordination" : "packages/core"
+    : part.includes("maestro-") ? "modules/maestro/coordination" : "packages/core"
   return { platform, directory }
 }
 
@@ -285,6 +295,7 @@ function plan(timings: Timings) {
   plannedBins(timings, "packages/app-shell", "windows")
   if (plannedBins(timings, "modules/atlas/boundary", "windows").some((bin) => bin.names.length === 0))
     throw new Error("Windows Boundary selected an empty shard")
+  plannedBins(timings, "modules/maestro/coordination", "linux")
   plannedBins(timings, "modules/maestro/coordination", "windows")
   const linuxCore = packageShards(timings, "packages/core", "linux")
   const windowsCore = packageShards(timings, "packages/core", "windows")
@@ -317,7 +328,7 @@ export function coreShards(name: Platform, host: string, count: number) {
   }))
 }
 
-// Core is sharded by measured time above. Linux keeps its original package/proof lanes. Windows CLI, Server and
+// Core is sharded by measured time above. Linux Maestro has its own clock. Windows CLI, Server and
 // clients have separate clocks after cold 43453802489 exhausted the combined job before CLI started. Boundary's
 // dominant producer file gets one of two bins; Maestro's currency file has its own Windows bin, and the
 // other Maestro files are packed into as many bins as their measured time needs. Process-query and rollback have an independent lane. Package scopes
@@ -325,8 +336,8 @@ export function coreShards(name: Platform, host: string, count: number) {
 // repo gates keep their existing lanes; neither shares a bulk package's clock.
 export function packageLanes(name: Platform, host: string) {
   const linux = name === "linux"
-  const maestroWindows = linux ? 0 : packageShards(readTimings(), "modules/maestro/coordination", "windows")
-  const claimed = ["core", "cli", "app", "server", "sdk-next", "client", "tui", "session-ui", "atlas-boundary", "relay", "desktop", ...(linux ? [] : ["script", "maestro"])].map((entry) => `@orchestra/${entry}`)
+  const maestroShards = packageShards(readTimings(), "modules/maestro/coordination", name)
+  const claimed = ["core", "cli", "app", "server", "sdk-next", "client", "tui", "session-ui", "atlas-boundary", "relay", "desktop", ...(linux ? ["maestro"] : ["script", "maestro"])].map((entry) => `@orchestra/${entry}`)
   // httpapi-codegen is a build-time generator whose tests pin POSIX paths, so it runs on Linux only.
   const excluded = name === "windows" ? [...claimed, "@orchestra/httpapi-codegen"] : claimed
   const filters = (packages: string[]) => packages.map((entry) => `--filter=@orchestra/${entry}`).join(" ")
@@ -362,7 +373,10 @@ export function packageLanes(name: Platform, host: string) {
     lane("relay", "relay", "--filter=@orchestra/relay"),
     ...[1, 2, 3].map((index) => lane(`desktop-bun-${index}`, `desktop Bun ${index}/3`, filters(["desktop"]), { desktop: "bun", desktopShard: `${index}/3`, electron: linux })),
     lane("desktop-node", "desktop Node", filters(["desktop"]), { desktop: "node", electron: linux }),
-    ...(linux ? [] : Array.from({ length: maestroWindows }, (_, index) => lane(`maestro-${index + 1}`, `maestro ${index + 1}/${maestroWindows}`, filters(["maestro"]), { maestroShard: `${index + 1}/${maestroWindows}` }))),
+    ...Array.from({ length: maestroShards }, (_, index) => lane(`maestro-${index + 1}`, `maestro ${index + 1}/${maestroShards}`, filters(["maestro"]), {
+      maestroShard: `${index + 1}/${maestroShards}`,
+      ...(linux ? { electron: true } : {}),
+    })),
     // Windows script remains separate from the libs lane.
     ...(linux ? [] : [
       lane("script", "script", filters(["script"]), { budget: 15 }),
@@ -401,8 +415,8 @@ function e2eShards(timings: Timings) {
   return shardCount(seconds, timings.target.e2e, timings.margin)
 }
 
-// Folds the JUnit reports of a cold run (artifacts `junit-<os>-<part>`, files `<os>-<part>.xml` and the Windows
-// watcher process's `<os>-<part>-watcher.xml`) into the per-file times and the per-platform totals of test-timings.json.
+// Folds shard reports `<os>-<part>.xml` and isolated reports `<os>-<part>-<file>.xml`
+// into the per-file times and per-platform totals of test-timings.json.
 function refresh(timings: Timings, directory: string | undefined) {
   if (!directory) {
     console.error("usage: test-plan.ts refresh <junit directory>")

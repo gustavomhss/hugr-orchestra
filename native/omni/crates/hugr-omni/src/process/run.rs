@@ -66,12 +66,12 @@ pub(crate) async fn run_owned(
     };
     match req.mode {
         Mode::Pipe => {
-            let child = spawn_pipe(&launch, opts)?;
+            let child = spawn_pipe(&launch, opts, Some(opts.max_output_bytes))?;
             on_spawn(super::RunHandle::new(&child));
             drive(&child, feed(&child, opts.input.as_deref()), started, req, opts).await
         }
         Mode::Pty(_) => {
-            let child = spawn_pty(&launch, opts)?;
+            let child = spawn_pty(&launch, opts, Some(opts.max_output_bytes))?;
             on_spawn(super::RunHandle::new(&child));
             drive(&child, ready(None), started, req, opts).await
         }
@@ -98,7 +98,7 @@ async fn drive(
     opts: &Options,
 ) -> Result<RunOutput, Error> {
     let inner = &*child.inner;
-    // Claimed now, right after the spawn: nothing beyond the unattached budget is dropped before it.
+    // Readers were started with the same bounded capacity, including output produced before the claim.
     let mut output = pin!(inner.pumps.collect(opts.max_output_bytes, DRAIN));
     let rt = client::runtime()?.handle();
     let timeout = req.timeout.map(|t| t.saturating_sub(started.elapsed()));

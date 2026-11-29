@@ -47,6 +47,13 @@ export const Question = Schema.Struct({
   reason: Schema.optional(Schema.NonEmptyString),
 })
 
+const HumanDecision = Schema.Struct({
+  status: Schema.Literal("pending"),
+  question: Schema.String.check(Schema.isPattern(/\S/), Schema.isMaxLength(240)),
+  reason: Schema.String.check(Schema.isPattern(/\S/), Schema.isMaxLength(480)),
+  findingID: Schema.optional(Schema.NonEmptyString.check(Schema.isMaxLength(240))),
+})
+
 export interface Card extends Schema.Schema.Type<typeof Card> {}
 export const Card = Schema.Struct({
   outcome: Schema.Literals(["done", "blocked"]),
@@ -64,6 +71,7 @@ export const Card = Schema.Struct({
   }),
   findings: Schema.Array(Finding),
   questions: Schema.Array(Question),
+  humanDecisions: Schema.optional(Schema.Array(HumanDecision).check(Schema.isMaxLength(16))),
   checks: Schema.Array(
     Schema.Struct({
       id: Schema.NonEmptyString,
@@ -103,6 +111,16 @@ export const Card = Schema.Struct({
   risks: Schema.Array(Schema.String),
   nextActions: Schema.Array(Schema.String),
 }).check(
+  Schema.makeFilter((card) => {
+    if (card.profile !== "compliance") return card.humanDecisions === undefined
+      ? undefined : { path: ["humanDecisions"], issue: "human decisions belong to compliance reports" }
+    if (card.verdict !== undefined) return { path: ["verdict"], issue: "a compliance report has no verdict" }
+    if (card.humanDecisions === undefined)
+      return { path: ["humanDecisions"], issue: "a compliance report requires a human decision list" }
+    if (card.humanDecisions.some((item) => item.findingID !== undefined &&
+      !card.findings.some((finding) => finding.id === item.findingID)))
+      return { path: ["humanDecisions"], issue: "a human decision references a missing finding" }
+  }),
   Schema.makeFilter((card) =>
     card.outcome === "blocked" && card.verdict !== undefined
       ? { path: ["verdict"], issue: "a blocked review has no verdict" }
