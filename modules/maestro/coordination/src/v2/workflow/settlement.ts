@@ -425,41 +425,19 @@ export const verification = Effect.fn("WorkflowSettlementV2.verification")(
       return Option.getOrUndefined(Schema.decodeUnknownOption(Document)(parsed))?.testsuites
     }).pipe(Effect.orElseSucceed(() => undefined))
     if (!document) return refused("acquisition-error", "RUNNER_REPORT_INVALID_OR_PARSER_UNAVAILABLE")
-    const suites = document.testsuite
-    const cases = suites.flatMap((suite) =>
-      (suite.testcase ?? []).map((item) => ({
-        assertions: item["@assertions"],
-        status: "skipped" in item ? "skip" : "failure" in item || "error" in item ? "fail" : "pass",
-      })),
-    )
-    const skipped = cases.filter((item) => item.status === "skip").length
-    const failed = cases.filter((item) => item.status === "fail").length
-    if (
-      !suites.length ||
-      !cases.length ||
-      cases.length > 4096 ||
-      (document["@errors"] ?? 0) !== 0 ||
-      document["@tests"] !== cases.length ||
-      document["@skipped"] !== skipped ||
-      document["@failures"] !== failed ||
-      document["@assertions"] !== cases.reduce((total, item) => total + item.assertions, 0) ||
-      suites.some(
-        (suite) =>
-          (suite["@errors"] ?? 0) !== 0 ||
-          suite["@tests"] !== (suite.testcase ?? []).length ||
-          suite["@assertions"] !== (suite.testcase ?? []).reduce((total, item) => total + item["@assertions"], 0) ||
-          suite["@skipped"] !== (suite.testcase ?? []).filter((item) => "skipped" in item).length ||
-          suite["@failures"] !== (suite.testcase ?? []).filter((item) => "failure" in item || "error" in item).length,
-      )
-    )
+    const suites = document.testsuite.map((suite) => reportedSuite(suite))
+    const cases = suites.flatMap((suite) => suite?.cases ?? [])
+    if (!cases.length || suites.some((suite) => suite === undefined) || !reportCountsMatch(document, cases))
       return refused("acquisition-error", "RUNNER_COUNTS_EMPTY_OR_CONTRADICTORY")
     if (focused && !(yield* verificationReportPaths(fs, cwd, focused.files, suites)))
       return refused("acquisition-error", "RUNNER_TEST_REPORT_PATHS_MISMATCH")
     const root = scope ? yield* fs.realPath(scope.worktree) : cwd
-    const testCases = suites.flatMap((suite) => (suite.testcase ?? []).map((item) => ({
+    const failed = cases.filter((item) => "failure" in item || "error" in item).length
+    const skipped = cases.filter((item) => "skipped" in item).length
+    const testCases = cases.map((item) => ({
       file: path.relative(root, path.resolve(cwd, item["@file"])).replaceAll(path.sep, "/"),
       name: item["@name"],
-    })))
+    }))
     const identities = (items: readonly RelayArm.WorkflowTestCase[]) =>
       items.map((item) => JSON.stringify([item.file, item.name])).toSorted()
     if (scope?.expectedCases && (!isDeepStrictEqual(identities(scope.expectedCases), identities(testCases)) ||
@@ -515,16 +493,17 @@ function verificationReportPaths(
   fs: FSUtil.Interface,
   cwd: string,
   files: readonly string[],
-  suites: readonly Schema.Schema.Type<typeof Suite>[],
+  suites: readonly (ReportedSuite | undefined)[],
 ) {
   return Effect.gen(function* () {
     const expected = new Set(files)
     const reported = new Set<string>()
     for (const suite of suites) {
-      const file = suite["@file"] && path.resolve(cwd, suite["@file"])
-      // Bun reports the suite and its cases with paths relative to the runner's package directory.
-      if (!file || !expected.has(file) || !suite.testcase?.length ||
-        suite.testcase.some((testcase) => path.resolve(cwd, testcase["@file"]) !== file)) return false
+      const file = suite?.files[0] && path.resolve(cwd, suite.files[0])
+      // Bun emits relative paths for the file suite, nested describe blocks and their cases.
+      if (!file || !suite || !expected.has(file) || !suite.cases.length ||
+        suite.files.some((pathInReport) => path.resolve(cwd, pathInReport) !== file) ||
+        suite.cases.some((testcase) => path.resolve(cwd, testcase["@file"]) !== file)) return false
       if ((yield* fs.realPath(file)) !== file) return false
       reported.add(file)
     }
@@ -573,7 +552,37 @@ const Suite = Schema.Struct({
   "@skipped": Count,
   "@assertions": Count,
   testcase: Schema.optional(Schema.Array(Case)),
+  testsuite: Schema.optional(Schema.Array(Schema.Unknown)),
 })
+
+type ReportedCase = Schema.Schema.Type<typeof Case>
+type ReportedSuite = { readonly files: readonly string[]; readonly cases: readonly ReportedCase[] }
+
+function reportedSuite(suite: Schema.Schema.Type<typeof Suite>, depth = 0): ReportedSuite | undefined {
+  if (depth >= 32) return
+  const files = suite["@file"] ? [suite["@file"]] : []
+  const cases = [...(suite.testcase ?? [])]
+  for (const raw of suite.testsuite ?? []) {
+    const child = Option.getOrUndefined(Schema.decodeUnknownOption(Suite)(raw))
+    const nested = child && reportedSuite(child, depth + 1)
+    if (!nested || cases.length + nested.cases.length > 4096) return
+    files.push(...nested.files)
+    cases.push(...nested.cases)
+  }
+  if (!reportCountsMatch(suite, cases)) return
+  return { files, cases }
+}
+
+function reportCountsMatch(
+  row: Pick<Schema.Schema.Type<typeof Suite>, "@tests" | "@errors" | "@assertions" | "@skipped" | "@failures">,
+  cases: readonly ReportedCase[],
+) {
+  return cases.length <= 4096 && (row["@errors"] ?? 0) === 0 &&
+    row["@tests"] === cases.length &&
+    row["@assertions"] === cases.reduce((total, item) => total + item["@assertions"], 0) &&
+    row["@skipped"] === cases.filter((item) => "skipped" in item).length &&
+    row["@failures"] === cases.filter((item) => "failure" in item || "error" in item).length
+}
 const Document = Schema.Struct({
   testsuites: Schema.Struct({
     "@errors": Schema.optional(Count),

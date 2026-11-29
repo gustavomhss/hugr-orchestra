@@ -54,8 +54,10 @@ test.skipIf(!actionsLinux)("requires a testcase from every approved exact file i
     yield* fs.writeWithDirs(path.join(worktree, selected), `import { expect, test } from "bun:test"
 test("runs in the selected package", () => expect(process.cwd()).toBe(${JSON.stringify(cwd)}))
 `)
-    yield* fs.writeWithDirs(path.join(worktree, nested), `import { expect, test } from "bun:test"
-test("reports results for the nested file", () => expect(process.cwd()).toBe(${JSON.stringify(cwd)}))
+    yield* fs.writeWithDirs(path.join(worktree, nested), `import { describe, expect, test } from "bun:test"
+describe("outer group", () => describe("inner group", () => {
+  test("reports results for the nested file", () => expect(process.cwd()).toBe(${JSON.stringify(cwd)}))
+}))
 `)
     yield* fs.writeWithDirs(path.join(worktree, empty), 'export {}\n')
     yield* fs.writeWithDirs(path.join(cwd, "other/test/candidate.test.ts"), `import { test } from "bun:test"
