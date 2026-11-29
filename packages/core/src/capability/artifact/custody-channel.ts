@@ -1,0 +1,117 @@
+export * as ArtifactCustodyChannel from "./custody-channel"
+
+import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto"
+import type { CapabilityArtifacts } from "./index"
+
+const path = "/_orchestra-artifact-custody/v1"
+const limit = 16 * 1024 * 1024
+const hex = /^[a-f0-9]{64}$/
+const registration = /^[A-Za-z0-9_-]{1,160}$/
+const digest = (body: Uint8Array) => createHash("sha256").update(body).digest("hex")
+const mac = (key: Uint8Array, values: readonly (string | number)[]) =>
+  createHmac("sha256", key).update(JSON.stringify(["orchestra-artifact-custody-v1", ...values])).digest("hex")
+const equal = (a: string, b: string) => hex.test(a) && hex.test(b) && timingSafeEqual(Buffer.from(a, "hex"), Buffer.from(b, "hex"))
+
+/** The secret is supplied only by the trusted process supervising the custody service. */
+export function handler(secret: Uint8Array, provider: CapabilityArtifacts.WorktreeProvider) {
+  if (secret.byteLength !== 32) throw new Error("Invalid artifact custody key")
+  const key = Uint8Array.from(secret)
+  const seen = new Map<string, number>()
+  let latest = 0
+  return async (request: Request): Promise<Response | undefined> => {
+    const url = new URL(request.url)
+    if (url.pathname !== path) return undefined
+    const reject = () => new Response(null, { status: 403, headers: { "cache-control": "no-store" } })
+    if (request.method !== "POST" || url.search || request.headers.has("origin") || request.headers.has("transfer-encoding")) return reject()
+    const operation = request.headers.get("x-artifact-operation") ?? ""
+    const id = request.headers.get("x-artifact-registration") ?? ""
+    const hash = request.headers.get("x-artifact-hash") ?? ""
+    const nonce = request.headers.get("x-artifact-nonce") ?? ""
+    const length = request.headers.get("content-length") ?? ""
+    const supplied = request.headers.get("x-artifact-mac") ?? ""
+    const bytes = request.headers.get("x-artifact-bytes") ?? ""
+    if (!registration.test(id) || !hex.test(hash) || !hex.test(nonce) || !/^(0|[1-9][0-9]*)$/.test(length) ||
+      !/^(0|[1-9][0-9]*)$/.test(bytes) || Number(length) > limit || Number(bytes) > limit ||
+      !["publish", "read"].includes(operation) || (operation === "read" && Number(length) !== 0) ||
+      (operation === "publish" && length !== bytes)) return reject()
+    latest = Math.max(latest, Date.now())
+    const issued = Number.parseInt(nonce.slice(0, 12), 16)
+    if (issued > latest + 60_000 || issued < latest - 60_000 || seen.has(nonce)) return reject()
+    for (const [value, time] of seen) if (time < latest - 60_000) seen.delete(value)
+    if (seen.size >= 4096) return reject()
+    const bodyDigest = operation === "publish" ? hash : digest(new Uint8Array())
+    if (!equal(supplied, mac(key, ["request", operation, id, hash, nonce, bytes, length, bodyDigest]))) return reject()
+    seen.set(nonce, issued)
+    const body = await readBounded(request, Number(length))
+    if (!body || digest(body) !== bodyDigest) return reject()
+    if (request.signal.aborted) return reject()
+    try {
+      const result = operation === "publish"
+        ? new TextEncoder().encode(await provider.publish({ registrationID: id, hash, data: body }))
+        : await provider.read({ registrationID: id, hash, bytes: Number(bytes) })
+      if (result.byteLength > limit) return reject()
+      const signature = mac(key, ["response", operation, id, hash, nonce, result.byteLength, digest(result)])
+      return new Response(result, { status: 200, headers: { "cache-control": "no-store", "content-length": result.byteLength.toString(), "x-artifact-mac": signature } })
+    } catch {
+      return new Response(null, { status: 409, headers: { "cache-control": "no-store" } })
+    }
+  }
+}
+
+/** Kept in the trusted host; never expose this provider or its secret to a renderer or model. */
+export function client(secret: Uint8Array, send: (request: Request) => Promise<Response>): CapabilityArtifacts.WorktreeProvider {
+  if (secret.byteLength !== 32) throw new Error("Invalid artifact custody key")
+  const key = Uint8Array.from(secret)
+  const call = async (operation: "publish" | "read", id: string, hash: string, bytes: number, body: Uint8Array) => {
+    if (!registration.test(id) || !hex.test(hash) || !Number.isSafeInteger(bytes) || bytes < 0 || bytes > limit || body.byteLength > limit)
+      throw new Error("Invalid artifact custody request")
+    if (operation === "publish" && (body.byteLength !== bytes || digest(body) !== hash))
+      throw new Error("Invalid artifact custody request")
+    const nonce = Date.now().toString(16).padStart(12, "0") + randomBytes(26).toString("hex")
+    const length = body.byteLength.toString()
+    const signature = mac(key, ["request", operation, id, hash, nonce, bytes.toString(), length, digest(body)])
+    const response = await send(new Request("http://localhost" + path, { method: "POST", headers: {
+      "content-length": length, "x-artifact-operation": operation, "x-artifact-registration": id,
+      "x-artifact-hash": hash, "x-artifact-nonce": nonce, "x-artifact-bytes": bytes.toString(), "x-artifact-mac": signature,
+    }, ...(body.byteLength ? { body } : {}) }))
+    if (response.status !== 200) throw new Error("Artifact custody unavailable")
+    const responseLength = response.headers.get("content-length") ?? ""
+    if (!/^(0|[1-9][0-9]*)$/.test(responseLength) || Number(responseLength) > limit ||
+      (operation === "read" && Number(responseLength) !== bytes) || (operation === "publish" && Number(responseLength) > 9))
+      throw new Error("Artifact custody response invalid")
+    const result = await readBounded(response, Number(responseLength))
+    if (!result || !equal(response.headers.get("x-artifact-mac") ?? "", mac(key,
+      ["response", operation, id, hash, nonce, result.byteLength, digest(result)]))) throw new Error("Artifact custody response invalid")
+    return result
+  }
+  return {
+    async publish(input) {
+      const result = new TextDecoder().decode(await call("publish", input.registrationID, input.hash, input.data.byteLength, input.data))
+      if (result !== "published" && result !== "existing") throw new Error("Artifact custody response invalid")
+      return result
+    },
+    async read(input) {
+      const result = await call("read", input.registrationID, input.hash, input.bytes, new Uint8Array())
+      if (digest(result) !== input.hash) throw new Error("Artifact custody response invalid")
+      return result
+    },
+  }
+}
+
+async function readBounded(message: Request | Response, expected: number) {
+  if (!message.body) return expected === 0 ? new Uint8Array() : undefined
+  const reader = message.body.getReader()
+  const result = new Uint8Array(expected)
+  let offset = 0
+  try {
+    while (true) {
+      const chunk = await reader.read()
+      if (chunk.done) return offset === expected ? result : undefined
+      if (offset + chunk.value.byteLength > expected) return undefined
+      result.set(chunk.value, offset)
+      offset += chunk.value.byteLength
+    }
+  } finally {
+    await reader.cancel().catch(() => undefined)
+  }
+}

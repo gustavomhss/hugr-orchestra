@@ -1,0 +1,33 @@
+import { expect, test } from "bun:test"
+import { ArtifactBlobs } from "../src/capability/artifact/blob"
+import { ArtifactCustodyChannel } from "../src/capability/artifact/custody-channel"
+import { ArtifactProtectedWorktree } from "../src/capability/artifact/protected-worktree"
+
+test("authenticated custody client publishes and reads through protected provider, rejecting tampering and replay", async () => {
+  const key = crypto.getRandomValues(new Uint8Array(32))
+  const data = new TextEncoder().encode("name,value\ncoffee,42\n")
+  const hash = ArtifactBlobs.hash(data)
+  let saved = new Uint8Array()
+  let calls = 0
+  const provider = await ArtifactProtectedWorktree.open({
+    async identity() { return "1:42" },
+    async publish(input) { calls++; saved = input.data; return "stored" },
+    async read() { calls++; return saved },
+  }, [{ registrationID: "registered", worktreeComponent: "worktree", expectedIdentity: "1:42" }])
+  const handler = ArtifactCustodyChannel.handler(key, provider)
+  const server = Bun.serve({ hostname: "127.0.0.1", port: 0, fetch: async (request) => (await handler(request)) ?? new Response(null, { status: 404 }) })
+  const send = (request: Request) => fetch(new Request(`http://127.0.0.1:${server.port}/_orchestra-artifact-custody/v1`, request))
+  let captured: Request | undefined
+  const client = ArtifactCustodyChannel.client(key, async (request) => {
+    captured = request.clone()
+    return send(request)
+  })
+  expect(await client.publish({ registrationID: "registered", hash, data })).toBe("published")
+  expect(await client.read({ registrationID: "registered", hash, bytes: data.length })).toEqual(data)
+  expect((await send(captured!.clone())).status).toBe(403)
+  const wrong = ArtifactCustodyChannel.client(crypto.getRandomValues(new Uint8Array(32)), send)
+  await expect(wrong.read({ registrationID: "registered", hash, bytes: data.length })).rejects.toThrow()
+  await expect(client.read({ registrationID: "foreign", hash, bytes: data.length })).rejects.toThrow()
+  expect(calls).toBe(2)
+  server.stop(true)
+})
