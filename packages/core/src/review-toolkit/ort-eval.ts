@@ -124,7 +124,7 @@ export function replay(document: Uint8Array, raw: ResearchProcess.Outcome) {
     reported !== null && Number(reported[1]) === missing ? "fail" : undefined
   if (!status) return { status: "acquisition-error" as const, reason: "ort-output-invalid", raw }
   return { status, messages: status === "fail" ? ["Dependency has no concluded or declared license."] : [], raw,
-    input: { documentSha256: hash(document), policySha256: POLICY_SHA256, projectionSha256: hash(projection) }, runtime: RUNTIME }
+    input: { documentSha256: hash(document), policySha256: POLICY_SHA256, projectionSha256: hash(projection) }, runtime: RUNTIME } as const
 }
 
 function unavailable(reason: string) { return { status: "not-run" as const, reason } }

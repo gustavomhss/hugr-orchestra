@@ -7,9 +7,10 @@ import { ToolSafetySandboxRuntime } from "@orchestra/core/tool-safety-sandbox-ru
 import { ReviewResultV2 } from "../src/v2/governance/review-result"
 import { ReviewFanoutSupportV2 } from "../src/v2/workflow/review-fanout-support"
 import { ReviewEvidenceSchemaV2 } from "../src/v2/workflow/review-engagement-artifact-schema"
+import { ReviewEngagementReportV2 } from "../src/v2/workflow/review-engagement-report"
 import { ReviewComplianceEvidenceV2 } from "../src/v2/workflow/review-compliance-evidence"
-import { fence, reply, run, stage, text, type Controls } from "./fixture/lucy-engagement"
-import { decoded, manifest, readAll, request, type Ctx } from "./fixture/lucy-engagement-artifacts"
+import { fence, reply, run, stage, text, type Controls, type Ctx } from "./fixture/lucy-engagement"
+import { decoded, manifest, readAll, request } from "./fixture/lucy-engagement-artifacts"
 import { commit } from "./fixture/lucy-engagement-artifact-limits"
 
 const config = "src/compliance.json"
@@ -39,7 +40,8 @@ function proof(host: Ctx, output: { readonly type: string; readonly text: string
     const artifact = receipt.artifacts.find((item) => item.artifactID === ref.artifactID)
     if (!artifact) throw new Error("C03 compliance artifact missing")
     expect(artifact.kind).toBe("compliance-check")
-    const evidence = ReviewComplianceEvidenceV2.read((yield* readAll(host, index, artifact)).bytes, report.source, ref)
+    const source = Schema.decodeUnknownSync(ReviewEngagementReportV2.Source)(report.source)
+    const evidence = ReviewComplianceEvidenceV2.read((yield* readAll(host, index, artifact)).bytes, source, ref)
     return { report, raw, ref, evidence }
   })
 }
