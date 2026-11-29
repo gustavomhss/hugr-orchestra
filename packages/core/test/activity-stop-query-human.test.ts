@@ -42,3 +42,12 @@ test("rejects expired, oversized and invalid session proofs", async () => {
   expect(await verify({ humanID: "human", preview, proof: { ...signed, body: "x".repeat(ActivityPrivateChannel.maxBodyBytes + 1) } })).toBe(false)
   expect(await verify({ humanID: "human", preview, proof: { ...signed, sidecarSessionID: "invalid" } })).toBe(false)
 })
+
+test("uses the signed bytes captured before asynchronous verification", async () => {
+  const signed = await proof()
+  const requested = { ...preview, query: "different" }
+  const verify = ActivityStopQueryHuman.make({ secret, humanID: "human", sidecarSessionID, now: () => 1000 })
+  const pending = verify({ humanID: "human", preview: requested, proof: signed })
+  signed.body = JSON.stringify({ version, sidecarSessionID, decision: "affirmative", humanID: "human", preview: requested })
+  expect(await pending).toBe(false)
+})
