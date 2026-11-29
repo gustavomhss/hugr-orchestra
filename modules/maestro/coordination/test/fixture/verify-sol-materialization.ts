@@ -207,7 +207,16 @@ async function verifyRejectedNativeBinding(
       const processes = yield* AppProcess.Service
       return yield* processes.run(ChildProcess.make(process.execPath,
         [import.meta.path, manifestPath, authoringPath, copy, syntheticID, realPlan.sessionID], {
-          env: { ORCHESTRA_SOL_NATIVE_BINDING_NEGATIVE: "0", ORCHESTRA_SOL_MATERIALIZATION_NEGATIVE: "0" },
+          env: {
+            HOME: process.env.HOME,
+            PATH: process.env.PATH,
+            GITHUB_ACTIONS: process.env.GITHUB_ACTIONS,
+            GITHUB_RUN_ID: process.env.GITHUB_RUN_ID,
+            GITHUB_RUN_ATTEMPT: process.env.GITHUB_RUN_ATTEMPT,
+            RUNNER_OS: process.env.RUNNER_OS,
+            ORCHESTRA_REVIEW_CI_JOB_ID: process.env.ORCHESTRA_REVIEW_CI_JOB_ID,
+            GIT_OPTIONAL_LOCKS: "0",
+          },
           stdin: "ignore",
           stdout: "pipe",
           stderr: "pipe",
