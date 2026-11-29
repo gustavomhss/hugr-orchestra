@@ -47,10 +47,9 @@ export type Binding = {
 /**
  * One workflow settlement. A gate that grades the final cold review asks for the code review first: while the
  * workers' result has no code receipt at all, only Maestro can request one, so the hold returns the Task to Maestro
- * before the arm grades, without touching the arm or spending the gate's retry budget. Every other outcome is graded as
- * usual, with one exception: a receipt the authorized resume already graded for this step (`graded`) is never graded
- * again by a settlement; it holds as unaddressed, and only Maestro's next resume grades it again (gradeReviewedHold).
- * `held` durably records either hold before it returns, which is what lets that resume continue this step.
+ * before the arm grades, without touching the arm or spending the gate's retry budget. Review acquisition failures also
+ * stop before grading. A receipt the authorized resume already graded for this step (`graded`) holds as unaddressed
+ * until Maestro's next resume grades it again (gradeReviewedHold). `held` durably records the two resumable holds.
  */
 export const settle = <A, E, R, E2, R2, E3, R3>(input: {
   readonly checklist: ReadonlyArray<{ readonly host_check?: string }> | null | undefined
@@ -60,17 +59,20 @@ export const settle = <A, E, R, E2, R2, E3, R3>(input: {
   readonly transition: Effect.Effect<A, E, R>
 }) =>
   Effect.gen(function* () {
-    if (!input.coldReview || !input.checklist?.some((control) => control.host_check === "cold-review"))
-      return yield* input.transition
+    if (!input.checklist?.some((control) => control.host_check === "cold-review")) return yield* input.transition
+    if (!input.coldReview) return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_COLD_REVIEW_MISSING" })
     const exit = yield* Effect.exit(input.coldReview)
-    const error = Exit.isFailure(exit) ? Cause.squash(exit.cause) : undefined
-    if (!(error instanceof RelayWorkflowBinding.Held)) return yield* input.transition
+    if (Exit.isSuccess(exit)) return yield* input.transition
+    if (Cause.hasInterruptsOnly(exit.cause)) return yield* Effect.interrupt
+    const error = Cause.squash(exit.cause)
+    if (!(error instanceof RelayWorkflowBinding.Held))
+      return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_COLD_REVIEW_ACQUISITION" })
     if (error.reason === WorkflowReviewV2.REQUIRED) {
       yield* input.held
       return yield* Effect.fail(error)
     }
-    if (error.reason !== WorkflowReviewV2.NOT_APPROVED || !error.receiptID || !input.graded) return yield* input.transition
-    if (error.receiptID !== (yield* input.graded)) return yield* input.transition
+    if (error.reason !== WorkflowReviewV2.NOT_APPROVED || !error.receiptID) return yield* Effect.fail(error)
+    if (!input.graded || error.receiptID !== (yield* input.graded)) return yield* input.transition
     yield* input.held
     return yield* new RelayWorkflowBinding.Held({
       reason: WorkflowReviewV2.UNADDRESSED,

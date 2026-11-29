@@ -36,7 +36,7 @@ const paths = { root: "/relay", authoring: "/relay/authoring", arms: "/relay/arm
 const child = SessionSchema.ID.make("ses_child")
 const position = { position: "wp-1", attempt: 1, ledgerSeq: 3 }
 
-const settle = (coldReview: Effect.Effect<unknown, unknown>, graded?: string) => {
+const settle = (coldReview: Effect.Effect<unknown, unknown> | undefined, graded?: string) => {
   const calls: string[] = []
   const settled = WorkflowSettlementV2.settle({
     checklist: reviewed,
@@ -59,6 +59,18 @@ test("a settlement without a code receipt records its hold and never reaches the
   const out = await Effect.runPromise(settle(held(WorkflowReviewV2.REQUIRED)))
   expect(out.calls).toEqual(["held"])
   expect(out.result._tag === "Failure" && out.result.failure.reason).toBe(WorkflowReviewV2.REQUIRED)
+})
+
+test.each([
+  [undefined, "WORKFLOW_COLD_REVIEW_MISSING"],
+  [held("WORKFLOW_COLD_REVIEW_MISSING"), "WORKFLOW_COLD_REVIEW_MISSING"],
+  [held("WORKFLOW_COLD_REVIEW_STALE"), "WORKFLOW_COLD_REVIEW_STALE"],
+  [Effect.fail(new Error("could not read the review tree")), "WORKFLOW_COLD_REVIEW_ACQUISITION"],
+  [held(WorkflowReviewV2.NOT_APPROVED), WorkflowReviewV2.NOT_APPROVED],
+])("a settlement with an unavailable review (%p) stops before grading", async (coldReview, reason) => {
+  const out = await Effect.runPromise(settle(coldReview))
+  expect(out.calls).toEqual([])
+  expect(out.result._tag === "Failure" && out.result.failure.reason).toBe(reason)
 })
 
 test("a receipt the resume already graded holds as unaddressed; a new receipt and a pass reach the arm", async () => {
