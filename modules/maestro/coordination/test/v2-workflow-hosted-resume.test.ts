@@ -2,7 +2,6 @@ import { expect, test } from "bun:test"
 import { createHash, generateKeyPairSync, sign } from "node:crypto"
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises"
 import path from "node:path"
-import { fileURLToPath } from "node:url"
 import { isDeepStrictEqual } from "node:util"
 import { eq } from "drizzle-orm"
 import { Cause, Context, DateTime, Effect, Exit, Layer, Schema, Stream } from "effect"
@@ -230,11 +229,11 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     }))
     yield* Effect.promise(() => writeFile(path.join(directory, "package.json"), "{}"))
     const tui = path.join(directory, "packages/tui")
-    const compiler = fileURLToPath(import.meta.resolve("@typescript/native-preview/bin/tsgo.js"))
+    const compiler = path.resolve(import.meta.dir, "../../../../node_modules/.bin/tsgo")
     yield* Effect.promise(async () => {
       await mkdir(tui, { recursive: true })
       await writeFile(path.join(tui, "package.json"), JSON.stringify({
-        scripts: { typecheck: `bun ${JSON.stringify(compiler)} --noEmit -p tsconfig.json` },
+        scripts: { typecheck: `${JSON.stringify(compiler)} --noEmit -p tsconfig.json` },
       }))
       await writeFile(path.join(tui, "tsconfig.json"), JSON.stringify({
         compilerOptions: { strict: true, types: [] }, files: [path.relative(tui, path.join(directory, companionFile))],
