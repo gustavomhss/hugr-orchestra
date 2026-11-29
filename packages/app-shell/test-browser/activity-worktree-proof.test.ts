@@ -20,6 +20,7 @@ const { ActivityWorktrees }: typeof import("@/orchestra/chapters/activity/worktr
 )
 const { LanguageProvider, useLanguage }: typeof import("@/context/language") = await load("@/context/language")
 const { PlatformProvider }: typeof import("@/context/platform") = await load("@/context/platform")
+const { ServerConnection, ServerProvider }: typeof import("@/context/server") = await load("@/context/server")
 
 async function until(description: string, ready: () => boolean) {
   const deadline = Date.now() + 4_000
@@ -31,7 +32,7 @@ const text = (element: Element) => element.textContent?.trim() ?? ""
 
 test("worktree use proof is explicit and scoped to the selected row", async () => {
   const attributes = ["lang", "dir"].map((name) => [name, document.documentElement.getAttribute(name)] as const)
-  const storage = ["orchestra.global.dat:language", "language.v1"].map((key) => [key, localStorage.getItem(key)] as const)
+  const storage = ["orchestra.global.dat:language", "language.v1", "orchestra.global.dat:server", "server.v3"].map((key) => [key, localStorage.getItem(key)] as const)
   const cookie = document.cookie.split("; ").find((value) => value.startsWith("oc_locale="))
   const host = document.body.appendChild(document.createElement("div"))
   const calls: { request: Request; respond: (value: unknown) => void }[] = []
@@ -54,9 +55,15 @@ test("worktree use proof is explicit and scoped to the selected row", async () =
           locale: "en",
           get children() {
             useLanguage().setLocale("en")
-            return createComponent(sdkContext.Provider, {
-              value: sdk,
-              get children() { return createComponent(ActivityWorktrees, { get query() { return query() } }) },
+            return createComponent(ServerProvider, {
+              defaultServer: ServerConnection.Key.make("http://activity.test"),
+              servers: [{ type: "http", http: { url: "http://activity.test" } }],
+              get children() {
+                return createComponent(sdkContext.Provider, {
+                  value: sdk,
+                  get children() { return createComponent(ActivityWorktrees, { get query() { return query() } }) },
+                })
+              },
             })
           },
         })
