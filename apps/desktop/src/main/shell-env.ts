@@ -1,4 +1,4 @@
-import { spawn, spawnSync } from "node:child_process"
+import { spawn } from "node:child_process"
 import { userInfo } from "node:os"
 import { basename } from "node:path"
 
@@ -31,34 +31,6 @@ export function parseShellEnv(out: Buffer) {
     env[line.slice(0, ix)] = line.slice(ix + 1)
   }
   return env
-}
-
-function probe(shell: string, mode: "-il" | "-l"): Probe {
-  const out = spawnSync(shell, [mode, "-c", "env -0"], {
-    stdio: ["ignore", "pipe", "ignore"],
-    timeout: TIMEOUT,
-    windowsHide: true,
-  })
-
-  const err = out.error as NodeJS.ErrnoException | undefined
-  if (err) {
-    if (err.code === "ETIMEDOUT") return { type: "Timeout" }
-    console.log(`[server] Shell env probe failed for ${shell} ${mode}: ${err.message}`)
-    return { type: "Unavailable" }
-  }
-
-  if (out.status !== 0) {
-    console.log(`[server] Shell env probe exited with non-zero status for ${shell} ${mode}`)
-    return { type: "Unavailable" }
-  }
-
-  const env = parseShellEnv(out.stdout)
-  if (Object.keys(env).length === 0) {
-    console.log(`[server] Shell env probe returned empty env for ${shell} ${mode}`)
-    return { type: "Unavailable" }
-  }
-
-  return { type: "Loaded", value: env }
 }
 
 export function isNushell(shell: string) {
@@ -119,32 +91,6 @@ export async function loadShellEnvAsync(shell: string, logger: ShellEnvLogger) {
     logger.log(`[server] Loaded shell environment with -l (${Object.keys(login.value).length} vars)`)
     return login.value
   }
-  logger.log(`[server] Falling back to app environment: ${shell}`)
-  return null
-}
-
-export function loadShellEnv(shell: string, logger: ShellEnvLogger) {
-  if (isNushell(shell)) {
-    logger.log(`[server] Skipping shell env probe for nushell: ${shell}`)
-    return null
-  }
-
-  const interactive = probe(shell, "-il")
-  if (interactive.type === "Loaded") {
-    logger.log(`[server] Loaded shell environment with -il (${Object.keys(interactive.value).length} vars)`)
-    return interactive.value
-  }
-  if (interactive.type === "Timeout") {
-    logger.log(`[server] Interactive shell env probe timed out: ${shell}`)
-    return null
-  }
-
-  const login = probe(shell, "-l")
-  if (login.type === "Loaded") {
-    logger.log(`[server] Loaded shell environment with -l (${Object.keys(login.value).length} vars)`)
-    return login.value
-  }
-
   logger.log(`[server] Falling back to app environment: ${shell}`)
   return null
 }

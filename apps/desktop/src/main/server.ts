@@ -8,7 +8,7 @@ import { credentialKeyEnv } from "./credential-key-env"
 import { MAC_SIGNED } from "./constants"
 import { getLogger } from "./logging"
 import { ripgrepEnv } from "./ripgrep-env"
-import { getUserShell, loadShellEnv, loadShellEnvAsync } from "./shell-env"
+import { getUserShell, loadShellEnvAsync } from "./shell-env"
 import { getStore } from "./store"
 import { DEFAULT_SERVER_URL_KEY } from "./store-keys"
 
@@ -75,14 +75,6 @@ export function loadDesktopShellEnv(userDataPath: string) {
     Object.assign(process.env, desktopEnv(userDataPath))
     return kept
   })
-}
-
-export function preferAppEnv(userDataPath: string) {
-  const shell = process.platform === "win32" ? null : getUserShell()
-  const shellEnv = shell ? loadShellEnv(shell, getLogger()) : null
-  const kept = acceptShellEnv(shellEnv)
-  Object.assign(process.env, desktopEnv(userDataPath))
-  return kept
 }
 
 /** The per-launch environment of the desktop-owned `orchestra serve`. */

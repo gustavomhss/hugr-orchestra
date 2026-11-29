@@ -1,7 +1,7 @@
 import type { SessionMessageInfo } from "@/session-types"
 import type { AssistantMessage, Message, Part, SessionStatus, SnapshotFileDiff, UserMessage } from "@/v2-wire"
 import { renderable } from "@orchestra/session-ui/message-part"
-import { createMemo, createRoot, mapArray, onCleanup, type Accessor } from "solid-js"
+import { createMemo, createRoot, createSignal, mapArray, onCleanup, type Accessor } from "solid-js"
 import { reuseTimelineRows } from "./row-reconciliation"
 import { Timeline, TimelineRow } from "./rows"
 
@@ -130,35 +130,54 @@ export function createTimelineProjection(input: {
 function partProbe(showReasoning: Accessor<boolean>): Timeline.PartProbe {
   const renderables = new Map<string, Held<boolean>>()
   const headings = new Map<string, Held<string | undefined>>()
+  const stableHeadings = new Map<string, { prefix: string; heading: string }>()
   onCleanup(() => {
     for (const held of renderables.values()) held.dispose()
     for (const held of headings.values()) held.dispose()
     renderables.clear()
     headings.clear()
+    stableHeadings.clear()
   })
   return {
     renderable: (part) =>
       part.type === "text" || part.type === "reasoning"
-        ? memoized(renderables, part, () => renderable(part, showReasoning()))
+        ? memoized(renderables, part, (current) => renderable(current, showReasoning()))
         : renderable(part, showReasoning()),
     reasoningHeading: (part) =>
-      part.type === "reasoning" ? memoized(headings, part, () => Timeline.partHeading(part)) : undefined,
+      part.type === "reasoning"
+        ? memoized(headings, part, (current) => headingFor(stableHeadings, current))
+        : undefined,
   }
 }
 
-type Held<T> = { part: Part; read: Accessor<T>; dispose: () => void }
+function headingFor(cache: Map<string, { prefix: string; heading: string }>, part: Part) {
+  if (part.type !== "reasoning") return
+  const text = part.text
+  const hit = cache.get(part.id)
+  if (hit && text.startsWith(hit.prefix)) return hit.heading
+  const heading = Timeline.partHeading(part)
+  if (heading) cache.set(part.id, { prefix: text, heading })
+  return heading
+}
 
-function memoized<T>(cache: Map<string, Held<T>>, part: Part, compute: () => T) {
+type Held<T> = { read: Accessor<T>; dispose: () => void; set: (part: Part) => void }
+
+function memoized<T>(cache: Map<string, Held<T>>, part: Part, compute: (part: Part) => T) {
   const key = `${part.messageID}\0${part.id}`
   const existing = cache.get(key)
-  if (existing?.part === part) return existing.read()
-  existing?.dispose()
+  if (existing) {
+    existing.set(part)
+    return existing.read()
+  }
   let dispose = () => {}
+  let set = (_next: Part) => {}
   const read = createRoot((done) => {
     dispose = done
-    return createMemo(compute)
+    const [current, setCurrent] = createSignal(part)
+    set = setCurrent
+    return createMemo(() => compute(current()))
   })
-  cache.set(key, { part, read, dispose })
+  cache.set(key, { read, dispose, set })
   return read()
 }
 

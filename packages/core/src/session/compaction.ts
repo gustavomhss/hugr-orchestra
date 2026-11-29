@@ -228,6 +228,16 @@ export function measurePrompt(
   }
 }
 
+const MEASURE_LIMIT = 64
+
+function rememberMeasure(measures: Map<string, PromptMeasure>, sessionID: string, measured: PromptMeasure) {
+  measures.delete(sessionID)
+  measures.set(sessionID, measured)
+  if (measures.size <= MEASURE_LIMIT) return
+  const oldest = measures.keys().next().value
+  if (oldest !== undefined) measures.delete(oldest)
+}
+
 function reusablePrefix(previous: PromptMeasure | undefined, ids: readonly (string | undefined)[]) {
   if (!previous || ids.length < previous.ids.length) return
   const shared = Math.max(0, previous.ids.length - 1)
@@ -367,7 +377,7 @@ export const make = (dependencies: Dependencies) => {
     const output = input.request.generation?.maxTokens ?? input.model.route.defaults.limits?.output ?? 0
     const limit = usable(input.model.route.defaults.limits, context, output, config.buffer)
     const measured = measurePrompt(estimate, input.request, promptMeasures.get(input.sessionID), limit)
-    promptMeasures.set(input.sessionID, measured.measured)
+    rememberMeasure(promptMeasures, input.sessionID, measured.measured)
     if (measured.tokens <= limit) return false
     return yield* compactAfterOverflow(input)
   })
