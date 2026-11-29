@@ -7,6 +7,26 @@ import { ActivityCPU } from "./activity-cpu"
 import { ActivityFootprintHypothesis } from "./activity-footprint-hypothesis"
 
 const FINISHED_KEPT = 32
+const INVENTORY_LIMIT = 256
+const CONTROL_MEMBER = /^([1-9][0-9]{0,9}):([1-9][0-9]{0,19})$/
+
+export type InventoryObservation = {
+  id: string
+  pid: number
+  parentPid: number | null
+  name: string | null
+}
+
+export type InventorySnapshot = {
+  recordID: string
+  treeID: string
+  observedAt: number
+  platform: NodeJS.Platform
+  complete: boolean
+  proof: "stable-control-membership" | "unavailable" | "membership-changed" | "invalid-observation" | "limit"
+  observations: InventoryObservation[]
+}
+
 type Entry = {
   child: WeakRef<Child>
   record: ActivityMonitor.Record
@@ -29,7 +49,7 @@ function invalidateFootprint(entry: Entry) {
 }
 
 /** An observer never owns a child or changes its I/O, stop policy, adoption or lifetime. */
-export function make(now: () => number = Date.now) {
+export function make(now: () => number = Date.now, platform: NodeJS.Platform = process.platform) {
   const entries = new Map<string, Entry>()
   const calls = new Map<string, Entry>()
   const cpu = ActivityCPU.make()
@@ -283,6 +303,72 @@ export function make(now: () => number = Date.now) {
         return
       }
     },
+    async inventory(recordID: string): Promise<InventorySnapshot | undefined> {
+      const entry = entries.get(recordID)
+      const child = entry?.child.deref()
+      const treeID = entry?.record.supervisorID
+      if (!entry || !child || !treeID || entry.rootSettled || child.treeId !== treeID) return
+      entry.inspections++
+      const result = (complete: boolean, proof: InventorySnapshot["proof"], observations: InventoryObservation[] = []): InventorySnapshot => ({
+        recordID,
+        treeID,
+        observedAt: now(),
+        platform,
+        complete,
+        proof,
+        observations,
+      })
+      const sameTree = () => entries.get(recordID) === entry && entry.child.deref() === child && !entry.rootSettled && child.treeId === treeID
+      try {
+        // Windows enumerates the Job. Linux attests only the member of an isolated
+        // leaf, whose supervisor verifies a single process before returning its identity.
+        const isolated = platform === "linux" && treeID.startsWith("isolated:")
+        if (platform !== "win32" && !isolated) return result(false, "unavailable")
+        const native = child as Child & {
+          controlMembers?: () => Promise<readonly string[]>
+          observeProcesses?: () => Promise<ActivityMonitor.Member[]>
+        }
+        if (!native.controlMembers || !native.observeProcesses) return result(false, "unavailable")
+        const before = await native.controlMembers()
+        if (!sameTree()) return result(false, "unavailable")
+        if (before.length > INVENTORY_LIMIT) return result(false, "limit")
+        const identities = before.map((id) => {
+          const match = CONTROL_MEMBER.exec(id)
+          return match ? { id, pid: Number(match[1]) } : undefined
+        })
+        if (isolated && (identities.length !== 1 || identities[0]?.pid !== child.pid))
+          return result(false, "invalid-observation")
+        if (!before.length || identities.some((identity) => !identity) ||
+          new Set(identities.flatMap((identity) => identity ? [identity.pid] : [])).size !== identities.length)
+          return result(false, "invalid-observation")
+        const members = await native.observeProcesses()
+        const after = await native.controlMembers()
+        if (!sameTree()) return result(false, "unavailable")
+        if (after.length > INVENTORY_LIMIT) return result(false, "limit")
+        if (!sameIdentities(before, after)) return result(false, "membership-changed")
+        if (members.length !== identities.length || members.some((member) =>
+          !Number.isSafeInteger(member.pid) || member.pid <= 0 ||
+          (member.parentPid !== null && (!Number.isSafeInteger(member.parentPid) || member.parentPid <= 0)) ||
+          typeof member.name !== "string" || !member.name.trim()) ||
+          new Set(members.map((member) => member.pid)).size !== members.length)
+          return result(false, "invalid-observation")
+        const byPID = new Map(members.map((member) => [member.pid, member]))
+        const observations = identities.flatMap((identity) => {
+          if (!identity) return []
+          const member = byPID.get(identity.pid)
+          return member ? [{ id: identity.id, pid: member.pid, parentPid: member.parentPid, name: member.name }] : []
+        })
+        if (observations.length !== identities.length || observations.some((observation) =>
+          observation.parentPid !== null && !byPID.has(observation.parentPid)))
+          return result(false, "invalid-observation")
+        return result(true, "stable-control-membership", observations)
+      } catch {
+        return result(false, "unavailable")
+      } finally {
+        entry.inspections--
+        retire()
+      }
+    },
     async inspect(recordID: string) {
       const entry = entries.get(recordID)
       if (!entry) return
@@ -303,7 +389,12 @@ const monitor = make()
 export const observe = monitor.observe
 export const snapshot = monitor.snapshot
 export const inspect = monitor.inspect
+export const inventory = monitor.inventory
 export const complete = monitor.complete
 export const control = monitor.control
 
 export const freeze = monitor.freeze
+
+function sameIdentities(left: readonly string[], right: readonly string[]) {
+  return JSON.stringify([...left].sort()) === JSON.stringify([...right].sort())
+}
