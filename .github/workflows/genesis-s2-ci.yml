@@ -1,0 +1,169 @@
+name: genesis-s2-ci
+
+on:
+  push:
+    branches: [genesis-s2-ci]
+    paths:
+      - ".github/workflows/genesis-s2-ci.yml"
+      - "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/g4-ci/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: genesis-s2-ci
+  cancel-in-progress: false
+
+env:
+  ROOT_BASE: 71913cee9fda0f5b865fdc5a3162c5137546a003
+  RUNTIME_SHA: 34da8aa2aa2685324894aa3f8c52cfcf6d525b12
+  GUARD_BASE: a95cf90a21ed9ae51c27820be57a572a87a7a8bd
+  PACK: modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/g4-ci
+
+jobs:
+  focal:
+    name: Pinned Atlas rebuild and generation recovery
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: "1.3.14"
+
+      - name: Admit exact tree and pinned runtime
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/genesis-s2-ci-evidence"
+          runtime="$RUNNER_TEMP/genesis-s2-runtime"
+          mkdir "$evidence"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git show --no-patch --format='%P' HEAD)" = "$ROOT_BASE"
+          test "$GITHUB_REF_NAME" = "genesis-s2-ci"
+          test "$GITHUB_EVENT_NAME" = "push"
+          git diff --check "$ROOT_BASE" HEAD
+          git diff --name-only "$ROOT_BASE" HEAD | sort > "$evidence/changed-paths.txt"
+          python3 - "$evidence/changed-paths.txt" <<'PY'
+          import os
+          import pathlib
+          import sys
+          root = os.environ["PACK"]
+          expected = {".github/workflows/genesis-s2-ci.yml", *(root + "/" + x for x in [
+              "root-activation.ts", "s2-change-rebuild.ts", "input-sha256.txt",
+          ])}
+          actual = set(pathlib.Path(sys.argv[1]).read_text().splitlines())
+          assert actual == expected, sorted(actual ^ expected)
+          PY
+          (cd "$PACK" && sha256sum --check input-sha256.txt)
+          git cat-file -e "$RUNTIME_SHA^{commit}" || git fetch --no-tags origin "$RUNTIME_SHA"
+          git cat-file -e "$GUARD_BASE^{commit}" || git fetch --no-tags origin "$GUARD_BASE"
+          git worktree add --detach "$runtime" "$RUNTIME_SHA"
+          test "$(git -C "$runtime" rev-parse HEAD)" = "$RUNTIME_SHA"
+          {
+            printf 'ATLAS_RUNTIME_DIR=%s\n' "$runtime/modules/atlas"
+            printf 'FOCAL_EVIDENCE_DIR=%s\n' "$evidence"
+          } >> "$GITHUB_ENV"
+
+      - name: Install pinned Atlas dependencies
+        run: |
+          set -euo pipefail
+          cd "$ATLAS_RUNTIME_DIR"
+          npm ci --no-audit --no-fund
+
+      - name: Build exact rebuild and rollback scripts
+        run: |
+          set -euo pipefail
+          for file in s2-change-rebuild.ts root-activation.ts; do
+            install -m 644 "$PACK/$file" "$ATLAS_RUNTIME_DIR/scripts/$file"
+            cmp "$PACK/$file" "$ATLAS_RUNTIME_DIR/scripts/$file"
+          done
+          (
+            cd "$ATLAS_RUNTIME_DIR"
+            bun build --target bun --outdir "$RUNNER_TEMP/genesis-s2-build" \
+              scripts/s2-change-rebuild.ts scripts/root-activation.ts
+          ) 2>&1 | tee "$FOCAL_EVIDENCE_DIR/build.log"
+          (
+            cd "$RUNNER_TEMP/genesis-s2-build"
+            sha256sum root-activation.js s2-change-rebuild.js
+          ) > "$FOCAL_EVIDENCE_DIR/build-sha256.txt"
+          rm "$ATLAS_RUNTIME_DIR/scripts/s2-change-rebuild.ts" "$ATLAS_RUNTIME_DIR/scripts/root-activation.ts"
+
+      - name: Run existing focused rebuild and rollback controls
+        run: |
+          set -euo pipefail
+          cd "$ATLAS_RUNTIME_DIR"
+          npx --no-install vitest run \
+            packages/adapter-io/test/ownership-rebuild.test.ts \
+            packages/adapter-io/test/g3-recovery.test.ts \
+            packages/adapter-io/test/genesis-native-recovery.test.ts \
+            --testNamePattern 'RB-(02|08|13|14|15|19|20) |G3-(01|02|03) |NR1-(02|04) ' \
+            --reporter=default --reporter=json --outputFile="$FOCAL_EVIDENCE_DIR/vitest.json"
+          python3 - "$FOCAL_EVIDENCE_DIR/vitest.json" <<'PY'
+          import collections
+          import json
+          import pathlib
+          import re
+          import sys
+          report = json.loads(pathlib.Path(sys.argv[1]).read_text())
+          cases = collections.Counter()
+          expected = {*(f"RB-{n}" for n in ("02", "08", "13", "14", "15", "19", "20")),
+                      "G3-01", "G3-02", "G3-03", "NR1-02", "NR1-04"}
+          for group in report["testResults"]:
+              for result in group["assertionResults"]:
+                  if result["status"] == "passed":
+                      key = re.search(r"\b(?:RB|G3|NR1)-\d+\b", result["fullName"])
+                      assert key, result["fullName"]
+                      cases[key.group()] += 1
+          assert cases == collections.Counter(expected), dict(cases)
+          assert report["numFailedTests"] == 0 and report["success"] is True
+          pathlib.Path(sys.argv[1]).with_name("controls.json").write_text(
+              json.dumps({"passed": sorted(cases), "count": len(cases)}, indent=2) + "\n")
+          PY
+
+      - name: Run repository guard at pinned dev baseline
+        run: |
+          set -euo pipefail
+          bun run check:guards --base "$GUARD_BASE" 2>&1 | tee "$FOCAL_EVIDENCE_DIR/guards.log"
+
+      - name: Record candidate and all executed gates
+        run: |
+          set -euo pipefail
+          cp "$PACK/input-sha256.txt" "$FOCAL_EVIDENCE_DIR/input-sha256.txt"
+          python3 - <<'PY'
+          import json
+          import os
+          import pathlib
+          folder = pathlib.Path(os.environ["FOCAL_EVIDENCE_DIR"])
+          evidence = {
+              "schema": "genesis-s2-focal-hosted/v1",
+              "commit": os.environ["GITHUB_SHA"],
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "root_base": os.environ["ROOT_BASE"],
+              "runtime_sha": os.environ["RUNTIME_SHA"],
+              "dev_guard_base": os.environ["GUARD_BASE"],
+              "platform": "ubuntu-24.04",
+              "scope": "Exact build of both submitted scripts and selected Atlas runtime controls. Mac corpus proof is separate.",
+          }
+          (folder / "receipt.json").write_text(json.dumps(evidence, indent=2) + "\n")
+          PY
+
+      - name: Preserve hosted evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-s2-ci-${{ github.sha }}-${{ github.run_attempt }}
+          if-no-files-found: error
+          retention-days: 30
+          path: ${{ runner.temp }}/genesis-s2-ci-evidence
