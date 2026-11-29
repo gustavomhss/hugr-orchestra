@@ -1,61 +1,97 @@
 {
   "role": "Deployment qualification for the isolated Actions Linux campaign. The separate case checkout supplies the TUI baseline and published workflow. Native Orchestra executes from this pinned runtime checkout.",
-  "runtimeCommit": "bb9a0c233d57ff3089f9011a89fda2eddf06fad0",
-  "runtimeBranch": "sol-cold-review",
-  "priorRuntime": "c1d34776050d33e1f8fa9efaf885c7ab15bd6ddb",
+  "runtimeCommit": "e1c589170bec78da0b2678352b0c7054713ac191",
+  "runtimeBranch": "sol-review-binding",
+  "priorRuntime": "bb9a0c233d57ff3089f9011a89fda2eddf06fad0",
   "guardBase": "d9785b747627c52e97b7647e94872973fb840c80",
   "relayVersion": "ccb17349-52dd-41a1-ab0b-a87e673b80c4",
   "hostQualification": [
     {
-      "path": "modules/maestro/coordination/src/v2/workflow/settlement.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/bb9a0c233d57ff3089f9011a89fda2eddf06fad0/modules/maestro/coordination/src/v2/workflow/settlement.ts#L54-L84",
-      "requirement": "The host stops before the arm transition on missing, stale and failed cold-review acquisition. The no-code-receipt hold is durable and is the handoff for C. A captured failure on the native cold-review preflight never spends a Relay retry."
+      "path": "modules/maestro/coordination/src/v2/workflow/records.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/e1c589170bec78da0b2678352b0c7054713ac191/modules/maestro/coordination/src/v2/workflow/records.ts",
+      "requirement": "A versioned native hold stores validation ID and exact result tree under a single immutable step/attempt/ledger identity. A different tree or competing reply is a hold."
     },
     {
       "path": "modules/maestro/coordination/src/v2/workflow/settlement.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/bb9a0c233d57ff3089f9011a89fda2eddf06fad0/modules/maestro/coordination/src/v2/workflow/settlement.ts#L291-L369",
-      "requirement": "Scoped package verification derives the named test path, invokes Bun from its package, passes real Linux Actions CI markers and validates exact JUnit case paths and counts."
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/e1c589170bec78da0b2678352b0c7054713ac191/modules/maestro/coordination/src/v2/workflow/settlement.ts",
+      "requirement": "The hosted route requires the prior bound hold and a current same-tree positive review before Relay grading. A negative review, premature receipt, stale digest or absent mandatory host receipt holds. It never runs a semantic check or spends a Relay retry in these cases."
     },
     {
-      "path": "modules/maestro/coordination/src/v2/tools/review.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/bb9a0c233d57ff3089f9011a89fda2eddf06fad0/modules/maestro/coordination/src/v2/tools/review.ts#L328-L334",
-      "requirement": "The trusted operator presents external C via ReviewRepoCI.capture. On code review the native artifact head is the result tree object. No receipt property belongs in the tool submission. Signed C requires job and workflow conclusions success on the same run and attempt."
+      "path": "modules/maestro/coordination/src/v2/workflow/host.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/e1c589170bec78da0b2678352b0c7054713ac191/modules/maestro/coordination/src/v2/workflow/host.ts",
+      "requirement": "Before starting Relay grading, the native Linux Actions host runs the focused package test and compares the complete JUnit case name and file list to the signed C expectations. A durable package proof stores exact held tree, validation, review, hosted digest, Actions run ID, reported names and report SHA. A case mismatch or unavailable report holds before grading."
     },
     {
       "path": "packages/core/src/review-toolkit/repo-ci.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/bb9a0c233d57ff3089f9011a89fda2eddf06fad0/packages/core/src/review-toolkit/repo-ci.ts#L44-L86",
-      "requirement": "Match the canonical Actions root, verify the envelope outside the checkout and match exact result tree and approved base. The operator signs no C for the active validation before the terminal review HOLD."
-    },
-    {
-      "path": "modules/maestro/coordination/src/v2/workflow/review.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/bb9a0c233d57ff3089f9011a89fda2eddf06fad0/modules/maestro/coordination/src/v2/workflow/review.ts#L177-L207",
-      "requirement": "Code-review receipt lookup checks hostedChecksDigest against the currently captured signed evidence. Do not accept an earlier or unrelated review."
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/e1c589170bec78da0b2678352b0c7054713ac191/packages/core/src/review-toolkit/repo-ci.ts",
+      "requirement": "Strict host mode rejects an absent or mismatched canonical root. Signed C fixes the exact approved base and result tree and passes official workflow and job conclusions from one attempt. Its passing repo:bun run test:ci row carries testCases, each a worktree-relative file and exact JUnit case name. The signer is outside the candidate checkout."
     }
   ],
   "actions": [
     {
-      "status": "PASS",
+      "operation": "target runtime typecheck",
+      "run": 46223188920,
+      "job": 141222280838,
       "attempt": 1,
-      "operation": "three exact Maestro tests",
-      "run": 46217883661,
-      "job": 141205972669,
-      "cleanupJob": 141206263444,
-      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46217883661/job/141205972669",
-      "sourceSHA": "bb9a0c233d57ff3089f9011a89fda2eddf06fad0",
-      "snapshotSHA": "682b14126b7da8a8c11d1efb58f59769be178299",
-      "passes": 20,
-      "failures": 0
+      "sourceSHA": "e1c589170bec78da0b2678352b0c7054713ac191",
+      "status": "PASS"
     },
     {
-      "status": "PASS",
+      "operation": "target runtime Maestro code review and package verification tests",
+      "run": 46223568342,
       "attempt": 1,
-      "operation": "whole-workspace typecheck",
-      "run": 46217632111,
-      "job": 141205203095,
-      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46217632111/job/141205203095",
-      "sourceSHA": "bb9a0c233d57ff3089f9011a89fda2eddf06fad0",
-      "tasksPassed": 31
+      "sourceSHA": "e1c589170bec78da0b2678352b0c7054713ac191"
+    },
+    {
+      "operation": "target runtime strict signed CI receipt tests",
+      "run": 46223568131,
+      "attempt": 1,
+      "sourceSHA": "e1c589170bec78da0b2678352b0c7054713ac191"
     }
   ],
-  "workspaceCustody": "Use a single-purpose candidate checkout. At terminal HOLD, prohibit every other writer to the worktree and hosted receipt location until the exact resumed settlement ends. Verify candidate tree and held Task identity before C, native review and resume. Any drift, missing approval or unverifiable proof holds. No tests outside GitHub Actions Linux."
+  "workspaceCustody": "Use a single-purpose candidate checkout. At terminal HOLD, prohibit every other writer to the worktree and hosted receipt location until the exact resumed settlement ends. Verify candidate tree and held Task identity before C, native review and resume. Any drift, missing approval or unverifiable proof holds. No tests outside GitHub Actions Linux.",
+  "requiredEnvironment": {
+    "ORCHESTRA_REVIEW_CI_REQUIRED": "1",
+    "CI": "true",
+    "RUNNER_OS": "Linux",
+    "GITHUB_ACTIONS": "true",
+    "canonicalWorktree": "/home/runner/work/hugr-orchestra/hugr-orchestra"
+  },
+  "caseEvidence": {
+    "prepareControl": {
+      "run": 46223315566,
+      "job": 141222659277,
+      "attempt": 1,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46223315566/job/141222659277",
+      "observed": "Actual published candidate.prepare control on an isolated real Relay arm. Exact two-file synthetic overlay advanced, while truncated final LF and staged source edit each held the prepare gate."
+    },
+    "pairedPrecedence": {
+      "sameRun": 46223315566,
+      "job": 141222659277,
+      "baselineObserved": true,
+      "requirement": "Externally exercise original native TUI errorMessage with nested explicit data.message and a competing custom toString. Require explicit message output, zero coercions on this object and successful coercion of the separate opaque object. Repeat the same read-only assertion on exact C after the final hold and before signing hosted C. This preserves the frozen N test bytes and the five exact package test cases.",
+      "nativePackageCaseNames": [
+        {
+          "file": "packages/tui/test/util/error.test.ts",
+          "name": "formats native Error instances"
+        },
+        {
+          "file": "packages/tui/test/util/error.test.ts",
+          "name": "extracts message from record-like values"
+        },
+        {
+          "file": "packages/tui/test/util/error.test.ts",
+          "name": "never returns bare {} for opaque object errors"
+        },
+        {
+          "file": "packages/tui/test/util/error.test.ts",
+          "name": "handles opaque throwables with custom toString"
+        },
+        {
+          "file": "packages/tui/test/util/error.test.ts",
+          "name": "formats a serializable null-prototype error record"
+        }
+      ]
+    }
+  }
 }
