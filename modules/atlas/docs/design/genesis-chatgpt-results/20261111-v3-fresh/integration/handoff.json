@@ -16,11 +16,11 @@
       "byte_length": 3759
     }
   },
-  "recorded_at": "2026-11-29T17:46:40.812838-03:00",
-  "observed_branch_head": "9e8a172bbb3cb1c0539fdd0c2c070c0b119e2f41",
-  "supersedes": "9e8a172bbb3cb1c0539fdd0c2c070c0b119e2f41",
+  "recorded_at": "2026-11-29T18:05:30.624549-03:00",
+  "observed_branch_head": "b50bc2e9c1874157e7e44d88a72e6c60888bb437",
+  "supersedes": "b50bc2e9c1874157e7e44d88a72e6c60888bb437",
   "kind": "root-owner-historical-accounting-exception",
-  "completion_state": "SCOPED_TECHNICAL_GATES_VERIFIED_PENDING_OWNER_LEDGER",
+  "completion_state": "GLOBAL_REVIEW_READY_PENDING_OWNER_ACCEPTANCE",
   "candidate_revision": null,
   "local_obligations_open": [],
   "selected_slices": {
@@ -67,9 +67,8 @@
   },
   "global_integration": {
     "owner": "ROOT",
-    "status": "SCOPED_TECHNICAL_GATES_VERIFIED_PENDING_OWNER_LEDGER",
+    "status": "GLOBAL_REVIEW_READY_PENDING_OWNER_ACCEPTANCE",
     "open_gates": [
-      "G1_CURRENT_SHARED_ENVELOPE",
       "G6_OWNER_ACCEPTANCE"
     ],
     "historical_accounting": "OWNER_EXCEPTION_UNKNOWN_AND_HELD_PRESERVED",
@@ -81,12 +80,7 @@
       "byte_length": 4855
     },
     "remaining": {
-      "G1": "Keep historic UNKNOWN, preserve the three held S5 attempts. Current ten all durably reserved and settled, with usage. A common approved prospective accounting envelope across phases, or proof this requirement is satisfied by already documented run scopes, is still outstanding according to both judges; current per-wave receipts are recorded.",
-      "G2": "The current S2, S4 and S5 manifests have zero members: bindings. An applicable fixed-inventory exclusion or admitted membership bindings and affected-set plus rebuild evidence for actual in-scope additions/removals is missing. Exact pinned implementation fixture PASS retained.",
-      "G3": "The fixed selector passed five-scope switch, retained historical read and monotonic rollback in a clone. The working isolated ROOT was recovered and read back with the five coherent original manifests. The intended installed integration still needs its final candidate.",
-      "G4": "Observed dev protection configuration separately. Active rules on dev were non-fast-forward and deletion. Legacy required status checks enforcement was off with no check contexts. Scoped host controls retained; reconcile the remaining applicable entrypoint evidence. Retain exact scoped tests, install and CLI typecheck. The final integrated bundle has no completed exact epic receipt.",
-      "G5": "166 native body reads. 118 new direct-use responses and 48 prior direct-use proofs. After the two original verdicts, verified exact same-result section binding for all nine challenged reused artifacts and supplied six corrected responses. Supplemental evidence awaits independent semantic adjudication.",
-      "G6": "Owner acceptance has not been requested for this rejected packet. No global merge, no production activation."
+      "G6": "Obtain explicit owner acceptance for the verified ROOT generation and the exact reviewed integration package before landing on dev. Production activation requires separate authorization."
     },
     "parallel_evidence": {
       "G1": [
@@ -245,7 +239,18 @@
       "sha256": "dcd1f70bac902175faa6bc3f796fc446c0a28b686699f52caf2a5f60365b8923",
       "byte_length": 7080
     },
-    "verified_isolated_successor": "efbd46f321ca0b5775186383c919070011b2a9ca8768a07af12211effc933cbf"
+    "verified_isolated_successor": "efbd46f321ca0b5775186383c919070011b2a9ca8768a07af12211effc933cbf",
+    "current_ledger_accounting": "RESOLVED_BY_SCOPED_OWNER_EXCEPTION",
+    "owner_current_envelope_exception": {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/owner-ten-call-envelope-exception-20261129.json",
+      "sha256": "9b7d68e963f7bb496f4b45b99f92fb5d8526973fe1bf18f21268cb26f95f307c",
+      "byte_length": 5913
+    },
+    "global_acceptance_request": {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/global-acceptance-20261129.json",
+      "sha256": "f39198a46da94f56521e327c00c744cdf22d85f80919fa4a66e36f3914e69c88",
+      "byte_length": 4347
+    }
   },
   "owner_disposition": "Exceção autorizada só para custódia do ledger histórico. Preservar UNKNOWN e as três reservas originais da S5. Zero reenvios.",
   "worklist": {
