@@ -37,6 +37,12 @@ impl Cancel {
     }
 }
 
+impl Cancel {
+    pub(crate) fn token(&self) -> CancellationToken {
+        self.0.clone()
+    }
+}
+
 /// A JS value that should be a `T`; any other value is kept, to be named in the error.
 pub(crate) type Js<'a, T> = Either<T, Unknown<'a>>;
 /// Text (as UTF-8) or bytes, as `write()` and the `input` option take them.

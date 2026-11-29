@@ -6,6 +6,7 @@ import type { PermissionV2 } from "../permission"
 import { AppProcess } from "../process"
 import type { CodeIndex } from "../research-toolkit/code-index/types"
 import { ReviewHistory } from "../review-toolkit/history"
+import { ReviewScopedHistory } from "../review-toolkit/scoped-history"
 import type { ReviewItem } from "../review-toolkit/item"
 import { ReviewProbe } from "../review-toolkit/probe"
 import { Tool } from "../tool/tool"
@@ -72,6 +73,10 @@ export type CodeCapture = {
 export type Binding = {
   /** The repository `review_history` reads. */
   readonly repository: string
+  /** Host-owned scoped history; admission carries the exact binding instance across every await. */
+  readonly history?: (input: ReviewHistory.Input, context: Tool.Context, active: Effect.Effect<void, Tool.Failure>,
+    signal?: AbortSignal) =>
+    Effect.Effect<ReviewHistory.Result, Tool.Failure>
   readonly codeSource?: Effect.Effect<CodeSource, Tool.Failure, Scope.Scope>
   /** Lens children: the Session's lens and `ReviewAnalyze.page` (review-toolkit/analyze.ts) over the review's retained run. */
   readonly analyze?: {
@@ -97,20 +102,21 @@ export type Services = {
 }
 
 // Process-local, as the review's Sessions are: a review runs in the process that drains its Sessions.
-const bindings = new Map<string, { readonly binding: Binding }>()
+const bindings = new Map<string, { readonly binding: Binding; readonly history?: AbortController }>()
 
 /** Binds a review Session for the life of the scope. */
 export const bind = (sessionID: string, binding: Binding) =>
   Effect.acquireRelease(
     Effect.gen(function* () {
       if (bindings.has(sessionID)) return yield* new Tool.Failure({ message: `review Session ${sessionID} is already bound` })
-      const lifetime = { binding }
+      const lifetime = { binding, ...(binding.history ? { history: new AbortController() } : {}) }
       bindings.set(sessionID, lifetime)
       return lifetime
     }),
     (lifetime) =>
       Effect.sync(() => {
         if (bindings.get(sessionID) === lifetime) bindings.delete(sessionID)
+        lifetime.history?.abort()
       }),
   ).pipe(Effect.as(undefined))
 
@@ -212,7 +218,22 @@ export function tools(services: Services) {
       toModelOutput: ({ output }) => [{ type: "text", text: output.output }],
       execute: (input, context) =>
         Effect.gen(function* () {
+          // Capture before permission/gate awaits: a replacement Session binding never revives this invocation.
+          const lifetime = bindings.get(context.sessionID)
+          const active = Effect.suspend(() => lifetime && bindings.get(context.sessionID) === lifetime
+            ? Effect.void : Effect.fail(new Tool.Failure({ message: "engagement-history-binding-closed",
+                metadata: { reason: "engagement-history-binding-closed" } })))
           const binding = yield* bound(names.history, context)
+          yield* active
+          if (binding.history) {
+            const read = yield* binding.history(input, context, active, lifetime?.history?.signal)
+            yield* active
+            if (binding.retain) {
+              yield* binding.retain({ uri: read.uri, text: read.raw })
+              yield* active
+            }
+            return { title: `git ${input.op}`, output: read.text, review: ReviewScopedHistory.settlement(read) }
+          }
           const read = yield* ReviewHistory.run(input, { repository: binding.repository, executionSessionID: context.sessionID }).pipe(
             Effect.provideService(AppProcess.Service, services.processes),
             Effect.mapError((error) => new Tool.Failure({ message: `review_history ${error.code}: ${error.reason}`, error })),

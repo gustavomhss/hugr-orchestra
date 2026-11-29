@@ -1,4 +1,5 @@
-import { readFileSync } from "node:fs"
+import { createHash } from "node:crypto"
+import { existsSync, readFileSync } from "node:fs"
 import path from "node:path"
 
 /**
@@ -6,6 +7,8 @@ import path from "node:path"
  * a new edge to an existing workspace. CI also requires the declared dependency maps
  * and workspace closure to match the committed lock. Keep this bootstrap dependency
  * free: it runs before restoring node_modules and never writes or resolves packages.
+ * Return a digest of the exact owned manifest/lock bytes so callers without Git can
+ * also reject an installer mutation, while permitting coherent uncommitted inputs.
  * See https://bun.sh/docs/pm/cli/install#production-mode for Bun's frozen semantics.
  */
 export function validateInstallLock(root: string) {
@@ -68,6 +71,12 @@ export function validateInstallLock(root: string) {
     throw new Error("FROZEN_LOCKFILE_CATALOGS_MISMATCH")
   }
   for (const name of Object.keys(catalogs)) equalMap(catalogs[name], lockedCatalogs[name], `catalogs ${name}`)
+  const inputs = directories.flatMap((directory) => ["package.json", "bun.lock", "bun.lockb"].map((name) => {
+    const file = directory ? `${directory}/${name}` : name
+    const absolute = path.join(root, file)
+    return [file, existsSync(absolute) ? createHash("sha256").update(readFileSync(absolute)).digest("hex") : null]
+  }))
+  return createHash("sha256").update(JSON.stringify(inputs)).digest("hex")
 }
 
 function record(value: unknown, field: string): Record<string, unknown> {
@@ -96,4 +105,9 @@ function equalMap(actual: unknown, expected: unknown, field: string) {
   }
 }
 
-if (import.meta.main) validateInstallLock(process.cwd())
+if (import.meta.main) {
+  const args = process.argv.slice(2)
+  if (args.length > 1 || (args.length === 1 && args[0] !== "--fingerprint")) throw new Error("FROZEN_LOCKFILE_ARGUMENT_INVALID")
+  const fingerprint = validateInstallLock(process.cwd())
+  if (args[0] === "--fingerprint") console.log(fingerprint)
+}

@@ -175,10 +175,8 @@ function later(start) {
     return Promise.reject(e);
   }
 }
-/**
- * One native cancellation per AbortSignal (one listener per signal, however many runs and children share it). Any other
- * value is left to the addon, which refuses it as `INVALID_ARGUMENT` naming `signal`.
- */
+// Runs and children share one native token and one listener per AbortSignal.
+// The addon refuses other signal values as INVALID_ARGUMENT.
 const cancels = new WeakMap();
 function cancelOf(signal) {
   if (typeof signal !== "object" || signal === null || typeof signal.addEventListener !== "function") return undefined;
@@ -386,8 +384,14 @@ const quarantineDisposeAvailable = () => typeof load().quarantineDispose === "fu
 const quarantineDisposeBatchAvailable = () => typeof load().quarantineDisposeBatch === "function";
 const protectProcessMemory = () => load().protectProcessMemory?.() === true;
 
+// Orchestra supplies an authorized source and owns the private destination and cancellation lifetime.
+const reviewHistoryProject = (repository, destination, sha256, milliseconds, signal) => later(() => {
+  const native = load();
+  if (typeof native.reviewHistoryProject !== "function") throw new Error("History projection primitive unavailable");
+  return native.reviewHistoryProject(repository, destination, sha256, milliseconds, cancelOf(signal));
+});
 module.exports = {
-  protectedBlobAvailable, protectedBlobIdentity, protectedBlobPublish, protectedBlobRead,
+  reviewHistoryProject, protectedBlobAvailable, protectedBlobIdentity, protectedBlobPublish, protectedBlobRead,
   quarantineProtectedAvailable, quarantineProtectedInspect, quarantineProtectedOccupied, quarantineProtectedRename, quarantineProtectedRestore, quarantineProtectedRestoreAvailable,
   quarantineProtectedDisposeBatch, quarantineProtectedDisposeBatchAvailable,
   quarantineDisposeBatch, quarantineDisposeBatchAvailable,

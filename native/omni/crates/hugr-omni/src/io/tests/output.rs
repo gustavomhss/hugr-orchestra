@@ -252,7 +252,7 @@ fn end_delivers_what_the_pipe_still_holds() {
 fn terminal_output_is_one_stream() {
     let rt = runtime();
     let (output, mut writer) = pipe();
-    let pumps = Pumps::start(rt.handle(), Source::Pty { output }, true).unwrap();
+    let pumps = Pumps::start(rt.handle(), Source::Pty { output }, true, None).unwrap();
     writer.write_all(&vec![b'p'; UNATTACHED + 3]).unwrap();
     until(|| pumps.dropped().stdout == 3);
     drop(writer);

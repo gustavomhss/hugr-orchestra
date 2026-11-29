@@ -28,6 +28,7 @@
     "./desktop-feed": "./src/desktop-feed.ts",
     "./tree-sitter-prebuilds": "./src/tree-sitter-prebuilds.ts",
     "./models-snapshot": "./src/models-snapshot.ts",
+    "./ci-install-lock": "./src/ci-install-lock.ts",
     "./test-stability": "./src/test-stability.ts"
   }
 }

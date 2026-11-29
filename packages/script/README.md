@@ -7,11 +7,12 @@ Build, CI and repository tooling library.
 - `src/index.ts` computes the release channel, version and team list (`Script`) for the build scripts in `apps/cli` and `apps/desktop`.
 - `src/workspace-paths.ts`, `src/module-catalog.ts` and `src/module-resolver.ts` find the repository root and resolve workspace modules from `script/module-registry.json`.
 - `src/models-snapshot.ts` binds release catalogs to source, lock, Bun and approved digests; `src/test-stability.ts` validates clean E2E receipts and reuse origins. `src/ci-install-inputs.ts` fingerprints tracked dependency installation inputs.
+- `src/ci-install-lock.ts` validates the owned workspace dependency maps and lock before installation. Its returned digest binds exact manifest/lock bytes for callers without Git and for coherent uncommitted builds.
 - `src/omni.ts` and `src/tree-sitter-prebuilds.ts` hold the shared native-binary steps of the CLI and desktop builds. `src/spawn-imports.ts` is the scanner behind `script/check-spawn-imports.ts`.
 
 ## Public entry points and consumers
 
-- Export keys `.`, `./module-resolver`, `./module-catalog`, `./workspace-paths`, `./spawn-imports`, `./omni`, `./tree-sitter-prebuilds`, `./models-snapshot`, `./test-stability`.
+- Export keys `.`, `./module-resolver`, `./module-catalog`, `./workspace-paths`, `./spawn-imports`, `./omni`, `./tree-sitter-prebuilds`, `./models-snapshot`, `./ci-install-lock`, `./test-stability`.
 - Consumers: `apps/cli`, `apps/desktop`, `script/test-ci-package.ts` and `script/check-spawn-imports.ts`.
 - The root tools `script/check-module-boundaries.ts`, `script/explicit-exports.ts`, `script/compat-facade.ts` and `script/module-readme.ts` share `script/module-architecture.ts`, not this package.
 - Nix resolves `@orchestra/script/*` through `nix/scripts/workspace-paths.json`.

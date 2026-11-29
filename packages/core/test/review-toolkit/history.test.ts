@@ -19,6 +19,9 @@ const repo = Effect.acquireRelease(Effect.promise(async () => {
   const outside = await tmpdir()
   const root = dir.path
   await git(root, "init", "-q")
+  // The byte-for-byte read-only assertion includes .git, so fixture commits must finish without background maintenance.
+  await git(root, "config", "maintenance.auto", "false")
+  await git(root, "config", "gc.auto", "0")
   await git(root, "config", "user.email", "review@example.com")
   await git(root, "config", "user.name", "Review")
   await writeFile(path.join(root, "a.ts"), "export const a = 1\n")
