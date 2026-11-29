@@ -105,7 +105,7 @@ describe("Actions dispatch DOM", () => {
   ;(["github", "gitlab"] as const).forEach((provider) => test(`${provider} dispatch submits the reviewed workflow once and closing the confirmation submits nothing`, async () => {
     const selected = provider === "github" ? workflow : { ...workflow, id: "gitlab:project:1234:pipeline", path: ".gitlab-ci.yml", state: "configured" }
     const ref = "main"
-    const dispatchPath = `/api/actions/workflow/${binding.id}/${selected.id}/dispatch`
+    const dispatchPath = `/api/actions/workflow/${binding.id}/${encodeURIComponent(selected.id)}/dispatch`
     using http = fixture(provider, (request) => {
       if (request.method !== "POST" || new URL(request.url).pathname !== dispatchPath) return
       const prepared = http.receipts.at(-1)
@@ -123,7 +123,8 @@ describe("Actions dispatch DOM", () => {
         ...(provider === "github" ? { triggers: { workflow_dispatch: {} } } : { header: { spec: { inputs: {} } } }) })
       await Bun.sleep(0)
       expect(dialog.open).toBe(true)
-      expect(control(dialog, "#actions-dialog-title").textContent).toBe("orchestra.actions.dispatchWorkflow(CI)")
+      expect(control(dialog, "#actions-dialog-title").textContent).toBe(provider === "github"
+        ? "orchestra.actions.dispatchWorkflow(CI)" : "orchestra.actions.dispatchPipeline")
       expect(control(dialog, "#actions-dialog-detail").textContent).toBe(`orchestra.actions.dispatchDetail.${provider}`)
       expect(control<HTMLInputElement>(dialog, 'input[name="ref"]').value).toBe(ref)
       expect(control<HTMLButtonElement>(dialog, 'button[type="submit"]').disabled).toBe(false)
