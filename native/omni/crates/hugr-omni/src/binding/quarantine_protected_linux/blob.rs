@@ -58,7 +58,7 @@ pub fn publish(root_path: &str, registration: &str, expected: &str, digest: &str
     if linked != 0 {
         let error = io::Error::last_os_error();
         if error.raw_os_error() != Some(libc::EEXIST) {
-            return Err(error);
+            return Ok(Publication::Unknown);
         }
         let existing = read_at(&artifacts, dev, digest, data.len())?;
         if existing != data {
