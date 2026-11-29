@@ -335,18 +335,18 @@ jobs:
           name: activity-monitor-capture-stop
           path: ${{ runner.temp }}/capture/stop
           github-token: ${{ github.token }}
-          run-id: ${{ inputs.desktop_demo_stop_run || github.run_id }}
+          run-id: ${{ inputs.desktop_demo_stop_run > 0 && inputs.desktop_demo_stop_run || github.run_id }}
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: activity-monitor-capture-custody
           path: ${{ runner.temp }}/capture/custody
           github-token: ${{ github.token }}
-          run-id: ${{ inputs.desktop_demo_custody_run || github.run_id }}
+          run-id: ${{ inputs.desktop_demo_custody_run > 0 && inputs.desktop_demo_custody_run || github.run_id }}
       - name: Assemble and verify all three video chapters
         env:
           GH_TOKEN: ${{ github.token }}
-          STOP_RUN: ${{ inputs.desktop_demo_stop_run || github.run_id }}
-          CUSTODY_RUN: ${{ inputs.desktop_demo_custody_run || github.run_id }}
+          STOP_RUN: ${{ inputs.desktop_demo_stop_run > 0 && inputs.desktop_demo_stop_run || github.run_id }}
+          CUSTODY_RUN: ${{ inputs.desktop_demo_custody_run > 0 && inputs.desktop_demo_custody_run || github.run_id }}
         run: |
           if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
             sudo apt-get update -qq
