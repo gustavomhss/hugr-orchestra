@@ -5,6 +5,8 @@ use std::io;
 use std::os::fd::{AsRawFd, FromRawFd, OwnedFd};
 
 mod dispose;
+/// Bounded blob I/O under a provisioned protected worktree.
+pub mod blob;
 pub use dispose::{dispose_protected_batch, preflight_empty};
 
 fn error(message: &str) -> io::Error {
