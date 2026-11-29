@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test"
 import { ActivityPrivateChannel } from "@orchestra/schema/activity-private-channel"
+import { ActivityStopBootstrap } from "../src/activity-stop-bootstrap"
 import { ArtifactBootstrap } from "../src/capability/artifact/bootstrap"
 
 test("private artifact bootstrap preserves Activity frames and rejects malformed paths and lengths", () => {
@@ -16,4 +17,13 @@ test("private artifact bootstrap preserves Activity frames and rejects malformed
   }
   expect(() => ArtifactBootstrap.encode(ActivityPrivateChannel.frame(activityKey), artifactKey, "/tmp/custody.sock")).toThrow()
   expect(ArtifactBootstrap.decode(ActivityPrivateChannel.frame(activityKey))).toBeUndefined()
+})
+
+test("preserves a Stop bootstrap inside the artifact envelope", () => {
+  const frame = ActivityPrivateChannel.frame(new Uint8Array(32).fill(1), "00000000-0000-4000-8000-000000000001", "operator")
+  const stop = ActivityStopBootstrap.encode({ frame, socketPath: "/run/orchestra/custody.sock", token: "a".repeat(64) })
+  const encoded = ArtifactBootstrap.encode(stop, new Uint8Array(32).fill(2), "/run/orchestra/custody.sock")
+  const artifact = ArtifactBootstrap.decode(encoded)
+  expect(artifact).toBeDefined()
+  expect(ActivityStopBootstrap.decode(artifact!.activity)?.frame).toEqual(frame)
 })

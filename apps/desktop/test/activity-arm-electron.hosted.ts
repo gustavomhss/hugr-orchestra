@@ -264,6 +264,9 @@ async function parent() {
     artifactKey.fill(0)
     assert.equal(await artifact.authorize!({ registrationID: "installed-artifact", projectID, directory: worktree }), true)
     assert.equal(await artifact.authorize!({ registrationID: "installed-artifact", projectID, directory: sibling }), false)
+    assert.deepEqual(await Promise.all(Array.from({ length: 12 }, () =>
+      artifact.authorize!({ registrationID: "installed-artifact", projectID, directory: worktree }))), Array(12).fill(true),
+      "concurrent authenticated sessions must be serialized without a busy refusal")
     // Do not send a body: unauthenticated clients must be rejected before taking the artifact slot.
     await new Promise<void>((resolve, reject) => {
       const slow = request({ socketPath, path: "/_orchestra-artifact-custody/v1", method: "POST", agent: false,

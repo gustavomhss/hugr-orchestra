@@ -11,7 +11,7 @@ const encoder = new TextEncoder()
 /** This envelope is sent only on the inherited private pipe, never argv or environment. */
 export function encode(activity: Uint8Array, key: Uint8Array, socket: string) {
   const name = encoder.encode(socket)
-  const checked = ActivityPrivateChannel.keyFromFrame(ActivityStopBootstrap.decode(activity)?.frame ?? activity)
+  const checked = activityKey(activity)
   if (!checked || key.length !== 32 || !validSocket(socket)) {
     checked?.fill(0)
     throw new Error("Invalid artifact bootstrap")
@@ -47,7 +47,14 @@ export function decode(input: Uint8Array) {
       throw new Error("Invalid artifact bootstrap")
     }
   })()
-  const checked = ActivityPrivateChannel.keyFromFrame(ActivityStopBootstrap.decode(activity)?.frame ?? activity)
+  const checked = (() => {
+    try { return activityKey(activity) }
+    catch {
+      activity.fill(0)
+      key.fill(0)
+      throw new Error("Invalid artifact bootstrap")
+    }
+  })()
   if (!checked || !validSocket(socket)) {
     activity.fill(0)
     key.fill(0)
@@ -61,4 +68,13 @@ export function decode(input: Uint8Array) {
 function validSocket(socket: string) {
   return socket.startsWith("/run/") && path.resolve(socket) === socket && path.dirname(socket) !== "/run" &&
     !socket.includes("\0") && Buffer.byteLength(socket) <= 107
+}
+
+function activityKey(activity: Uint8Array) {
+  const stop = ActivityStopBootstrap.decode(activity)
+  try {
+    return ActivityPrivateChannel.keyFromFrame(stop?.frame ?? activity)
+  } finally {
+    stop?.frame.fill(0)
+  }
 }
