@@ -3,7 +3,7 @@ import { createHash, generateKeyPairSync, sign } from "node:crypto"
 import { unlink, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { and, eq } from "drizzle-orm"
-import { Effect } from "effect"
+import { Effect, Layer } from "effect"
 import { AgentV2 } from "@orchestra/core/agent"
 import { Config } from "@orchestra/core/config"
 import { Database } from "@orchestra/core/database/database"
@@ -208,6 +208,9 @@ test.skipIf(process.platform !== "linux")("native approval fences hosted evidenc
   return Effect.runPromise(Effect.scoped(Effect.gen(function* () {
     const directory = yield* worktree
     const receipts = yield* worktree
-    yield* exercise(directory, receipts).pipe(Effect.provide(toolsLayer(directory)))
+    yield* exercise(directory, receipts).pipe(Effect.provide(Layer.mergeAll(
+      toolsLayer(directory),
+      Layer.mock(SkillV2.Service, { list: () => Effect.succeed([]) }),
+    )))
   })))
 })
