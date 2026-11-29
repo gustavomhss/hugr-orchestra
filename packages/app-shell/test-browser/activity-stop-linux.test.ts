@@ -147,16 +147,22 @@ test("Linux Stop appears only after a live unsuspended single-member read", asyn
 
 test("query Stop sends the search text and reports a refusal", async () => {
   const calls: string[] = []
+  const availability = Promise.withResolvers<boolean>()
   const app = mount({
     platform: "desktop", os: "linux", openExternal() {}, restart: async () => {}, notify: async () => {},
+    isActivityStopQueryAvailable: (url) => {
+      expect(url).toBe("http://activity.test")
+      return availability.promise
+    },
     stopActivityQuery: async (_url, query) => { calls.push(query); return "refused" },
   }, "fixture-alpha")
   try {
     ;(await app.call(0, "/api/activity")).respond(snapshot)
-    const button = [...app.host.querySelectorAll("button")].find((item) => text(item) === "Stop matching isolated trees…")
-    expect(button).toBeDefined()
-    await until("query Stop enabled", () => !button!.disabled)
-    button!.click()
+    const button = () => [...app.host.querySelectorAll("button")].find((item) => text(item) === "Stop matching isolated trees…")
+    expect(button()).toBeUndefined()
+    availability.resolve(true)
+    await until("query Stop enabled", () => button()?.disabled === false)
+    button()!.click()
     await until("query refusal", () => calls.length === 1 && app.host.textContent?.includes("cancelled, refused, or unavailable") === true)
     expect(calls).toEqual(["fixture-alpha"])
   } finally {
