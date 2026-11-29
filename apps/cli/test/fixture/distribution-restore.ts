@@ -28,6 +28,16 @@ export async function holdBackLastMigration(file: string) {
   try {
     const last = db.query("SELECT id FROM migration ORDER BY id DESC LIMIT 1").get() as { id: string } | null
     if (!last) throw new Error("ISOLATED_DB_MIGRATION_JOURNAL_EMPTY")
+    if (last.id === "20261130000000_hold_interrupted_sessions") {
+      // An empty execution history is identical before and after this data migration.
+      for (const table of ["session_message", "session_execution_attempt", "session_execution_state", "session_execution_tool"]) {
+        const count = db.query(`SELECT count(*) AS count FROM "${table}"`).get() as { count: number }
+        if (count.count !== 0) throw new Error(`ISOLATED_DB_MIGRATION_UNSUPPORTED_STATE: ${table}`)
+      }
+      db.run("DELETE FROM migration WHERE id = ?", [last.id])
+      db.run("PRAGMA wal_checkpoint(TRUNCATE)")
+      return { id: last.id, table: "session_execution_attempt" }
+    }
     const tables = createdTables(await readFile(migrationSource(last.id), "utf8"))
     if (tables.length !== 1) throw new Error(`ISOLATED_DB_MIGRATION_NOT_ONE_TABLE: ${last.id}`)
     const table = tables[0]!

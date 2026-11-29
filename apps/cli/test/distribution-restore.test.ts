@@ -88,3 +88,27 @@ test("isolated restore refuses a missing, extra, or unnamed backup", async () =>
   await writeFile(`${named}.backup-has space-3`, "x")
   await expect(restoreIsolatedDatabase(named)).rejects.toThrow("ISOLATED_DB_BACKUP_NAME")
 })
+
+test("holding back the data migration accepts only empty execution history", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "isolated-restore-"))
+  const file = join(dir, "proof.sqlite")
+  const db = new Database(file)
+  db.run("CREATE TABLE migration (id text PRIMARY KEY, time_completed integer NOT NULL)")
+  db.run("INSERT INTO migration VALUES ('20261130000000_hold_interrupted_sessions', 1)")
+  for (const table of ["session_message", "session_execution_attempt", "session_execution_state", "session_execution_tool"]) {
+    db.run(`CREATE TABLE "${table}" (id text)`)
+  }
+  db.run("INSERT INTO session_message VALUES ('existing')")
+  db.close()
+  await expect(holdBackLastMigration(file)).rejects.toThrow("ISOLATED_DB_MIGRATION_UNSUPPORTED_STATE")
+  const opened = new Database(file)
+  expect(opened.query("SELECT id FROM migration").get()).toEqual({ id: "20261130000000_hold_interrupted_sessions" })
+  opened.run("DELETE FROM session_message")
+  opened.close()
+  const held = await holdBackLastMigration(file)
+  expect(isolatedMigrationApplied(file, held.id, held.table)).toBe(false)
+  const migrated = new Database(file)
+  migrated.run("INSERT INTO migration VALUES (?, 2)", [held.id])
+  migrated.close()
+  expect(isolatedMigrationApplied(file, held.id, held.table)).toBe(true)
+})

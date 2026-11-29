@@ -210,6 +210,8 @@ test("native scope and strict-mode mutations of real source fail by exact path",
   const mutations = [
     ...["declared", "off", "0", "1"].map((value) => [workflow, "ORCHESTRA_OMNI_CONTROL: suite", `ORCHESTRA_OMNI_CONTROL: ${value}`, "OMNI_BUNDLE_SCOPE"]),
     [sidecarWorkflow, "ORCHESTRA_OMNI_CONTROL: declared", "ORCHESTRA_OMNI_CONTROL: suite", "OMNI_SIDECAR_SCOPE"],
+    [sidecarWorkflow, "  desktop-activity-arm:", "  another-arm-job:", "OMNI_SIDECAR_SCOPE"],
+    [sidecarWorkflow, "run: bun test ./test/activity-artifact-move.test.ts", "run: bun test ./test/other.test.ts", "OMNI_SIDECAR_SCOPE"],
     [sidecarWorkflow, "  desktop-linux-sidecar:", "  another-job:", "OMNI_SIDECAR_SCOPE"],
     [sidecarWorkflow, "permissions:", "env:\n  ORCHESTRA_OMNI_CONTROL: declared\n\npermissions:", "OMNI_SIDECAR_SCOPE"],
     [sidecarWorkflow, "ORCHESTRA_OMNI_CONTROL,ORCHESTRA_ACTIVITY_SIDECAR_CI", "ORCHESTRA_ACTIVITY_SIDECAR_CI", "OMNI_SIDECAR_SCOPE"],
@@ -272,9 +274,11 @@ function inspectNativeAssignments(sources: Record<string, string>, guest: string
     requireScope(sources[file]?.trim(), `OMNI_ASSIGNMENTS_SOURCE_EMPTY: ${file}`),
   )
   const omniWorkflow = YAML.parse(sources[sidecarWorkflow]) as {
-    jobs?: Record<string, { env?: Record<string, unknown>; steps?: { name?: string; run?: string }[] }>
+    jobs?: Record<string, { env?: Record<string, unknown>; steps?: { name?: string; run?: string; env?: Record<string, unknown>; "working-directory"?: string }[] }>
   }
   const sidecarJob = omniWorkflow?.jobs?.["desktop-linux-sidecar"]
+  const moveSteps = omniWorkflow?.jobs?.["desktop-activity-arm"]?.steps?.filter((step) => step.name === "Exercise the artifact Move ledger on GitHub Actions") ?? []
+  const move = moveSteps.length === 1 ? moveSteps[0] : undefined
   const sidecar = sidecarJob?.env
   const stopSteps = sidecarJob?.steps?.filter((step) => step.name === "Prove real protected Desktop Stop by Query") ?? []
   const preserve = stopSteps.length === 1 ? stopSteps[0]?.run?.match(/sudo --preserve-env=([^\s]+)/g) ?? [] : []
@@ -282,7 +286,10 @@ function inspectNativeAssignments(sources: Record<string, string>, guest: string
   requireScope(
     sidecar?.ORCHESTRA_OMNI_CONTROL === ALLOWED_ASSIGNMENTS[sidecarWorkflow].ORCHESTRA_OMNI_CONTROL &&
       preserved.filter((name) => name === "ORCHESTRA_OMNI_CONTROL").length === 1 &&
-      sources[sidecarWorkflow].match(scopeVariable)?.length === 2,
+      move?.env?.ORCHESTRA_OMNI_CONTROL === "declared" &&
+      move?.["working-directory"] === "packages/core" &&
+      move?.run === "bun test ./test/activity-artifact-move.test.ts" &&
+      sources[sidecarWorkflow].match(scopeVariable)?.length === 3,
     `OMNI_SIDECAR_SCOPE: ${sidecarWorkflow}`,
   )
   requireScope(
