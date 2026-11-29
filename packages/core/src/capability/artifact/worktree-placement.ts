@@ -41,7 +41,7 @@ export function make(database: Database.Interface) {
           eq(CapabilityArtifactTable.id, ref.id), eq(CapabilityArtifactTable.revision, ref.revision),
         )).get()
         if (!worktree || !enabled || worktree.directory === worktree.root || !artifact ||
-          !["document", "sheet"].includes(artifact.kind) || artifact.owner.projectID !== worktree.projectID ||
+          !/^[a-f0-9]{64}$/.test(artifact.hash) || !["document", "sheet"].includes(artifact.kind) || artifact.owner.projectID !== worktree.projectID ||
           artifact.owner.location.directory !== worktree.directory || artifact.owner.location.workspaceID !== undefined) return false
         const created = yield* tx.insert(ArtifactWorktreePlacementTable).values({
           artifact_id: ref.id, revision: ref.revision, registration_id: id, project_id: worktree.projectID,

@@ -36,7 +36,7 @@ test("worktree revision binding persists and never falls back when the registrat
     yield* database.db.insert(ProjectTable).values({ id: projectID, vcs: "git", worktree: AbsolutePath.make(directory.path), sandboxes: [] }).run()
     yield* database.db.insert(ProjectDirectoryTable).values({ project_id: projectID, directory: worktree,
       registration_id: "registration-a", strategy: "git_worktree" }).run()
-    yield* database.db.insert(CapabilityArtifactTable).values({ ...ref, kind: "document", mime: "application/pdf", hash: "content-hash", bytes: 1,
+    yield* database.db.insert(CapabilityArtifactTable).values({ ...ref, kind: "document", mime: "application/pdf", hash: "a".repeat(64), bytes: 1,
       verification: "verified", metadata: {}, owner: { projectID, location: { directory: worktree }, sessionID, agentID },
       producer: { sessionID, agentID, assistantMessageID: SessionMessage.ID.create(), callID: "call" } }).run()
     expect(yield* placement.resolve(ref)).toEqual({ state: "global" })
