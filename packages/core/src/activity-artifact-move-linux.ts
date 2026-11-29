@@ -4,6 +4,7 @@ import path from "node:path"
 import type { ActivityArtifactMove } from "./activity-artifact-move"
 import { ActivityArmProof } from "./activity-arm-proof"
 import { ArtifactBlobs } from "./capability/artifact/blob"
+import { matchesMime } from "./capability/artifact/mime"
 import type { ArtifactProtectedWorktree } from "./capability/artifact/protected-worktree"
 import type { Omni } from "./omni"
 
@@ -80,7 +81,8 @@ export function open(root: string, native: Omni.ProtectedBlob, pins: readonly Ar
       if (result === "unknown") return result
       const data = await native.read({ ...request, bytes: record.bytes })
       if (data.byteLength !== record.bytes || ArtifactBlobs.hash(data) !== record.hash) return "unknown"
-      await service.register(record)
+      if ((matchesMime(data, "application/pdf") || matchesMime(data, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")) &&
+        !await service.register(record)) return "unknown"
       return result
     }),
     read: (request) => exclusively(async () => {
@@ -89,7 +91,10 @@ export function open(root: string, native: Omni.ProtectedBlob, pins: readonly Ar
       const placement = await service.placement(record)
       if (placement === "blocked") throw new Error("Artifact custody placement is uncertain")
       if (placement === "moved") return moveRead(request)
-      return native.read(request)
+      const data = await native.read(request)
+      if ((matchesMime(data, "application/pdf") || matchesMime(data, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")) &&
+        ArtifactBlobs.hash(data) === record.hash) await service.register(record)
+      return data
     }),
   }
   return {
