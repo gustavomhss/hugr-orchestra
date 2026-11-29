@@ -12,6 +12,9 @@ export const applyConfirmPath = `${mount}/apply-confirm`
 export const restoreStatePath = `${mount}/restore-state`
 export const restorePreviewPath = `${mount}/restore-preview`
 export const restoreConfirmPath = `${mount}/restore-confirm`
+export const moveStatePath = `${mount}/move-state`
+export const movePreviewPath = `${mount}/move-preview`
+export const moveConfirmPath = `${mount}/move-confirm`
 export const stopPreviewPath = `${mount}/stop-preview`
 export const stopConfirmPath = `${mount}/stop-confirm`
 export const stopQueryHumanPath = `${mount}/stop-query-human`
@@ -113,6 +116,7 @@ export type ArmPath = typeof inspectArmPath | typeof previewPath | typeof confir
   typeof stopCredentialIssuePath |
   typeof applyStatePath | typeof applyPreviewPath | typeof applyConfirmPath |
   typeof restoreStatePath | typeof restorePreviewPath | typeof restoreConfirmPath |
+  typeof moveStatePath | typeof movePreviewPath | typeof moveConfirmPath |
   typeof emptyPreviewPath | typeof emptyConfirmPath | typeof emptyStatePath |
   typeof freezeStatePath | typeof freezePreviewPath | typeof freezeConfirmPath | typeof attestPreviewPath | typeof attestApprovePath | typeof attestConfirmPath
 
