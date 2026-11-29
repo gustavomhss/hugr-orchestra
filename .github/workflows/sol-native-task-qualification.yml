@@ -1,0 +1,71 @@
+name: SOL native hosted Task qualification
+on:
+  push:
+    branches: [sol-host-probe]
+    paths: [.github/workflows/sol-native-task-qualification.yml]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  qualify:
+    if: github.repository == 'gustavomhss/hugr-orchestra' && github.actor == 'gustavomhss' && github.triggering_actor == 'gustavomhss'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    env:
+      ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: strict
+      ORCHESTRA_OMNI_CONTROL: declared
+      GIT_OPTIONAL_LOCKS: 0
+      ORCHESTRA_REVIEW_CI_REPOSITORY: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: e4e9135bc016c75ec50a149acb11e3d1aff99638
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+      - uses: ./.github/actions/omni-binaries
+      - uses: ./.github/actions/ripgrep
+      - name: Install Linux sandbox dependencies
+        run: |
+          set -euo pipefail
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get -o Acquire::Retries=3 install -y -qq bubblewrap socat
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Verify checkout and resolve the exact running job
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = e4e9135bc016c75ec50a149acb11e3d1aff99638
+          test "$(git rev-parse 'HEAD^{tree}')" = 271e21e7c7516818d1b2c9f5b547419e64edd9c8
+          test -z "$(git status --porcelain --untracked-files=all)"
+          job=$(gh api "/repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" |
+            jq -er --arg runner "$RUNNER_NAME" '[.jobs[] | select(.runner_name==$runner and .runner_group_name=="GitHub Actions" and .name=="qualify" and .status=="in_progress" and (.labels|index("ubuntu-24.04")))] | select(length==1) | .[0].id')
+          [[ "$job" =~ ^[1-9][0-9]+$ ]]
+          printf 'ORCHESTRA_REVIEW_CI_JOB_ID=%s\n' "$job" >> "$GITHUB_ENV"
+      - name: Verify hosted Task, approval and Relay command ordering
+        run: |
+          set -euo pipefail
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "github-actions[bot]"
+          printf 'Exact runtime %s, real native Actions %s/job %s attempt %s\n' "$(git rev-parse HEAD)" "$GITHUB_RUN_ID" "$ORCHESTRA_REVIEW_CI_JOB_ID" "$GITHUB_RUN_ATTEMPT"
+          cd modules/maestro/coordination
+          bun -e '
+            import assert from "node:assert/strict"
+            import { Effect, Exit } from "effect"
+            import { WorkflowNativeJob } from "./src/v2/workflow/native-job"
+            const run=process.env.GITHUB_RUN_ID!
+            const job=process.env.ORCHESTRA_REVIEW_CI_JOB_ID!
+            const attempt=process.env.GITHUB_RUN_ATTEMPT!
+            assert.ok(Exit.isSuccess(await Effect.runPromiseExit(WorkflowNativeJob.check({run,job,attempt}))))
+            assert.ok(Exit.isFailure(await Effect.runPromiseExit(WorkflowNativeJob.check({run,job,attempt:String(Number(attempt)+1)}))))
+            assert.ok(Exit.isFailure(await Effect.runPromiseExit(WorkflowNativeJob.check({run,job:"730001",attempt}))))
+            process.env.RUNNER_NAME += " different"
+            assert.ok(Exit.isFailure(await Effect.runPromiseExit(WorkflowNativeJob.check({run,job,attempt}))))
+            console.log("PASS: real GitHub job, run, attempt and executing runner accepted; wrong attempt, synthetic job and mismatched runner rejected.")
+          '
+          bun test ./test/v2-workflow-hosted-resume.test.ts --timeout 150000
+          bun test ./test/v2-workflow-approval-hosted.test.ts ./test/v2-atlas-closure.test.ts ./test/v2-workflow-code-review-request.test.ts --timeout 150000
+          cd ../../relay
+          bun test ./test/arm-guarantees.test.ts --timeout 150000
