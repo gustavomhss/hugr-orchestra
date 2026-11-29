@@ -1,6 +1,10 @@
 import { NodeHttpServer } from "@effect/platform-node"
 import { ClaudeCodeAccount } from "@orchestra/core/claude-code-account"
 import { Credential } from "@orchestra/core/credential"
+import { Config } from "@orchestra/core/config"
+import { InstructionContext } from "@orchestra/core/instruction-context"
+import { MaestroArsenal } from "@orchestra/core/tool/maestro-arsenal"
+import { ToolRegistry } from "@orchestra/core/tool/registry"
 import { Database } from "@orchestra/core/database/database"
 import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
 import { Flag } from "@orchestra/core/flag/flag"
@@ -10,8 +14,12 @@ import { SessionV2 } from "@orchestra/core/session"
 import { Context, Effect, Layer, Option, Scope } from "effect"
 import { HttpRouter, HttpServer } from "effect/unstable/http"
 import { createServer } from "node:http"
-import { writeSync } from "node:fs"
 import { Readable } from "node:stream"
+import { ArtifactBootstrap } from "@orchestra/core/capability/artifact/bootstrap"
+import { CapabilityTools } from "@orchestra/core/capability/tools"
+import type { CapabilityArtifacts } from "@orchestra/core/capability/artifact/index"
+import { artifactCustodyClient } from "./artifact-custody-client"
+import { writeSync } from "node:fs"
 import path from "node:path"
 import { WebUi } from "@orchestra/server/web-ui"
 import { createRoutes } from "@orchestra/server/routes"
@@ -93,6 +101,8 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
   delete process.env.ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES
   delete process.env.ORCHESTRA_SERVER_PASSWORD
   delete process.env.ORCHESTRA_SERVER_USERNAME
+  const artifact = { provider: undefined as CapabilityArtifacts.WorktreeProvider | undefined, directories: new Set<string>(),
+    registrations: [] as { directory: string; projectID: string; registrationID: string }[] }
   const privateExtension = input.activityApprovalStdin ? yield* Effect.gen(function* () {
     if (input.hostname !== "127.0.0.1" || Option.isNone(input.port) || !Number.isInteger(input.port.value) ||
       input.port.value < 1 || input.port.value > 65_535 || input.register ||
@@ -101,17 +111,30 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
     }
     const { ActivityStopBootstrap } = yield* Effect.promise(() => import("@orchestra/core/activity-stop-bootstrap"))
     const { authenticateStopBootstrap, readActivityBootstrap } = yield* Effect.promise(() => import("./stop-credential-client"))
-    const memoryProtected = process.platform === "linux" && Boolean(isolation?.trim()) ? yield* Effect.promise(async () => {
+    const memoryProtected = process.platform === "linux" ? yield* Effect.promise(async () => {
       const { Omni } = await import("@orchestra/core/omni")
       return Omni.protectProcessMemory().catch(() => false)
     }) : false
     const raw = yield* Effect.tryPromise((signal) => readActivityBootstrap(process.stdin, signal))
+    const artifactBootstrap = yield* Effect.try({
+      try: () => ArtifactBootstrap.decode(raw),
+      catch: () => new Error("Invalid artifact bootstrap"),
+    }).pipe(Effect.onError(() => Effect.sync(() => { raw.fill(0) })))
+    if (artifactBootstrap && !memoryProtected) {
+      raw.fill(0)
+      artifactBootstrap.key.fill(0)
+      artifactBootstrap.activity.fill(0)
+      return yield* Effect.fail(new Error("Artifact custody requires protected process memory"))
+    }
+    const activity = artifactBootstrap?.activity ?? Uint8Array.from(raw)
+    raw.fill(0)
+    yield* Effect.addFinalizer(() => Effect.sync(() => { activity.fill(0); artifactBootstrap?.key.fill(0) }))
     const bootstrap = yield* Effect.try({
-      try: () => ActivityStopBootstrap.decode(raw),
+      try: () => ActivityStopBootstrap.decode(activity),
       catch: () => new Error("Invalid Activity bootstrap"),
     }).pipe(Effect.onError(() => Effect.sync(() => { raw.fill(0) })))
-    const frame = bootstrap?.frame ?? Uint8Array.from(raw)
-    raw.fill(0)
+    const frame = bootstrap?.frame ?? Uint8Array.from(activity)
+    activity.fill(0)
     yield* Effect.addFinalizer(() => Effect.sync(() => { frame.fill(0) }))
     const installedStop = bootstrap && memoryProtected
       ? yield* Effect.tryPromise((signal) => authenticateStopBootstrap(bootstrap, signal))
@@ -149,6 +172,15 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
       const { ActivityFreezeService } = yield* Effect.promise(() => import("@orchestra/core/activity-freeze-service"))
       return ActivityFreezeService.make(database)
     }) : undefined
+    if (artifactBootstrap) {
+      artifact.provider = artifactCustodyClient(artifactBootstrap.key, artifactBootstrap.socket)
+      artifactBootstrap.key.fill(0)
+      const { ArtifactWorktreeProvision } = yield* Effect.promise(() => import("@orchestra/core/capability/artifact/worktree-provision"))
+      const registrations = yield* Effect.tryPromise(() => artifact.provider!.registrations!())
+      yield* ArtifactWorktreeProvision.install(database, registrations)
+      registrations.forEach((item) => { artifact.directories.add(item.directory); artifact.registrations.push(item) })
+
+    }
     const cohort = { value: undefined as import("@orchestra/core/activity-stop-owned-cohort").ActivityStopOwnedCohort.Service | undefined }
     if (stopQueryEnabled && (process.platform !== "linux" || !isolation?.trim() || input.privateActivityStopQuery))
       return yield* Effect.fail(new Error("Activity Stop query requires the isolated owned Linux profile"))
@@ -210,8 +242,8 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
       )
       const allowedHosts = listenerHosts(input.hostname, input.allowedHosts)
       const bindHost = httpExtensions && input.hostname === "localhost" ? "127.0.0.1" : input.hostname
-      const listening = yield* listen(bindHost, input.port, password, hosts(), root, allowedHosts, input.cors,
-        privateExtension ? [...(httpExtensions ?? []), privateExtension] : httpExtensions, httpExtensions !== undefined)
+      const listening = yield* listen(bindHost, input.port, password, hosts(artifact.provider, artifact.directories, artifact.registrations), root, allowedHosts, input.cors,
+        privateExtension ? [...(httpExtensions ?? []), privateExtension] : httpExtensions, httpExtensions !== undefined, artifact.provider)
       const address = listening.address
       // Closing the server waits for every open connection, and the event stream never ends on its own. Scope
       // finalizers run in reverse, so this drops the connections before the server closes.
@@ -268,10 +300,11 @@ function listen(
   cors?: ReadonlyArray<string>,
   httpExtensions?: readonly HttpExtension[],
   installation = false,
+  artifact?: CapabilityArtifacts.WorktreeProvider,
 ) {
-  if (Option.isSome(port)) return bind(hostname, port.value, password, host, root, allowedHosts, cors, httpExtensions, installation)
+  if (Option.isSome(port)) return bind(hostname, port.value, password, host, root, allowedHosts, cors, httpExtensions, installation, artifact)
   const next = (port: number): ReturnType<typeof bind> =>
-    bind(hostname, port, password, host, root, allowedHosts, cors, httpExtensions, installation).pipe(
+    bind(hostname, port, password, host, root, allowedHosts, cors, httpExtensions, installation, artifact).pipe(
       Effect.catch((error) => (port === 65_535 || !addressInUse(error) ? Effect.fail(error) : next(port + 1))),
     )
   return next(4096)
@@ -287,11 +320,12 @@ function bind(
   cors?: ReadonlyArray<string>,
   httpExtensions?: readonly HttpExtension[],
   installation = false,
+  artifact?: CapabilityArtifacts.WorktreeProvider,
 ) {
   return Effect.gen(function* () {
     const server = yield* serveTransport(installation)
     return yield* Layer.build(
-      HttpRouter.serve(createRoutes({ password, host, webRoot: root, cors, allowedHosts, httpExtensions }), {
+      HttpRouter.serve(createRoutes({ password, host, webRoot: root, cors, allowedHosts, httpExtensions, artifact }), {
         disableListenLog: true,
         disableLogger: true,
       }).pipe(
@@ -326,6 +360,15 @@ export function serveTransport(installation: boolean) {
 }
 
 // The Dock tools exist only when the desktop that owns this child handed it a Dock channel.
-function hosts() {
-  return ProductHost.contributions(AppDockSocket.fromEnv())
+function hosts(artifact: CapabilityArtifacts.WorktreeProvider | undefined, protectedDirectories: ReadonlySet<string>,
+  registrations: readonly { directory: string; projectID: string; registrationID: string }[]) {
+  if (!artifact) return ProductHost.contributions(AppDockSocket.fromEnv())
+  const profiled = MaestroArsenal.protectedRegistryNodes(registrations, (input) => artifact.authorize!(input))
+  return [...ProductHost.contributions(AppDockSocket.fromEnv()), { id: "artifact-custody",
+    replacements: [[CapabilityTools.node, CapabilityTools.makeNode({ worktree: artifact })] as const,
+      [Config.node, Config.makeNode(protectedDirectories)] as const,
+      [InstructionContext.node, InstructionContext.makeNode(protectedDirectories)] as const,
+      [ToolRegistry.node, profiled.registry] as const, [ToolRegistry.toolsNode, profiled.tools] as const] }]
+
 }
+

@@ -6,6 +6,10 @@ export async function readPreferencesSnapshot(...args: Parameters<typeof import(
   const { readPreferencesSnapshot } = await import("./tools/profile")
   return readPreferencesSnapshot(...args)
 }
+export async function readProtectedPreferencesSnapshot(...args: Parameters<typeof import("./tools/profile").readProtectedPreferencesSnapshot>) {
+  const { readProtectedPreferencesSnapshot } = await import("./tools/profile")
+  return readProtectedPreferencesSnapshot(...args)
+}
 export type { CompletionContract } from "./governance/completion"
 export { ReadDenied } from "./contract"
 export { trustedAsset } from "./engine/trusted-assets"
