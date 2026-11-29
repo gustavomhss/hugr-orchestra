@@ -77,7 +77,8 @@ test("registered plan APPROVE then code FIX_FIRST keeps the host round when the 
         reviewMethodVersion: method, routingDigest, catalogDigest, items: outcomes,
       }
       if (phase === "plan") {
-        const recorded = yield* call("lucy", "maestro_record_review", { ...base, stage: "plan", verdict: "APPROVE", findings: [] }, id)
+        const checks = validationChecks.map((check) => ({ ...check, detail: "Reviewer summarized the verified check." }))
+        const recorded = yield* call("lucy", "maestro_record_review", { ...base, checks, stage: "plan", verdict: "APPROVE", findings: [] }, id)
         if (!recorded.text.startsWith("APPROVE:")) return yield* Effect.die(new Error(recorded.text))
         return
       }
