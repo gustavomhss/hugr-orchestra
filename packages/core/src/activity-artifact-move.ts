@@ -52,7 +52,12 @@ export function make(database: Database.Interface, authority: Authority, now = D
         const previous = yield* tx.select().from(ActivityArtifactMoveTable).where(and(
           eq(ActivityArtifactMoveTable.registration_id, input.registrationID), eq(ActivityArtifactMoveTable.hash, input.hash),
         )).get()
-        if (previous) return previous.bytes === input.bytes ? toItem(previous) : undefined
+        if (previous) {
+          const currentIdentity = previous.state === "Moved" ? observed.moved : observed.original
+          const otherLocation = previous.state === "Moved" ? observed.original : observed.moved
+          return previous.bytes === input.bytes && previous.state !== "Unknown" && previous.identity === currentIdentity &&
+            otherLocation === null ? toItem(previous) : undefined
+        }
         const row = {
           id: crypto.randomUUID(), generation: "1", registration_id: input.registrationID, hash: input.hash,
           bytes: input.bytes, state: "Original" as const, identity: observed.original,
