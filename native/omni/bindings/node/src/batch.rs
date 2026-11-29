@@ -16,7 +16,10 @@ pub fn stop_selected_batch<'env>(
     tokens: Vec<String>,
 ) -> napi::Result<Object<'env>> {
     if children.is_empty() || children.len() > 64 || children.len() != tokens.len() {
-        return Err(napi::Error::new(napi::Status::InvalidArg, "expected 1 to 64 batch targets"));
+        return Err(napi::Error::new(
+            napi::Status::InvalidArg,
+            "expected 1 to 64 batch targets",
+        ));
     }
     let members = tokens
         .into_iter()
@@ -33,7 +36,11 @@ pub fn stop_selected_batch<'env>(
     exec::promise(
         env,
         async move {
-            let targets = kids.iter().zip(members).map(|(kid, member)| (&***kid, member)).collect::<Vec<_>>();
+            let targets = kids
+                .iter()
+                .zip(members)
+                .map(|(kid, member)| (&***kid, member))
+                .collect::<Vec<_>>();
             hugr_omni::Child::stop_selected_batch(&targets).await
         },
         |outcomes| {
