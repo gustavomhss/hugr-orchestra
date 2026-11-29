@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: 64939b4dd59f6df43e8c1df004e6bbb146e43b2f
+          ref: 72235320bac835580f2425cb56f57bd916fee919
           persist-credentials: false
       - uses: ./.github/actions/setup-bun
       - uses: ./.github/actions/omni-binaries
@@ -37,8 +37,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 64939b4dd59f6df43e8c1df004e6bbb146e43b2f
-          test "$(git rev-parse 'HEAD^{tree}')" = 9e476db9c1bd385d50573e6d1e2a3e0f50bee475
+          test "$(git rev-parse HEAD)" = 72235320bac835580f2425cb56f57bd916fee919
+          test "$(git rev-parse 'HEAD^{tree}')" = 623cfd2e4b3b2d3f48faa337e4cc1724c9d55e55
           test -z "$(git status --porcelain --untracked-files=all)"
           job=$(gh api "/repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" |
             jq -er --arg runner "$RUNNER_NAME" '[.jobs[] | select(.runner_name==$runner and .runner_group_name=="GitHub Actions" and .name=="qualify" and .status=="in_progress" and (.labels|index("ubuntu-24.04")))] | select(length==1) | .[0].id')
@@ -76,6 +76,6 @@ jobs:
             console.log("PASS: real GitHub job, run, attempt and executing runner accepted; wrong attempt, synthetic job and mismatched runner rejected.")
           '
           bun test ./test/v2-workflow-hosted-resume.test.ts --timeout 150000
-          bun test ./test/v2-workflow-approval-hosted.test.ts ./test/v2-atlas-closure.test.ts ./test/v2-workflow-code-review-request.test.ts --timeout 150000
+          bun test ./test/v2-workflow-approval-hosted.test.ts ./test/v2-workflow-approval-authority.test.ts ./test/v2-atlas-closure.test.ts ./test/v2-workflow-code-review-request.test.ts ./test/lucy-governed-round.test.ts ./test/v2-hosted-plan-proof.test.ts --timeout 150000
           cd ../../relay
           bun test ./test/arm-guarantees.test.ts --timeout 150000
