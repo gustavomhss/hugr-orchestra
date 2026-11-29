@@ -169,8 +169,8 @@ async function respond(
   output.once("close", () => abort.abort())
   try {
     const handle: unknown = input.url === ActivityPrivateChannel.stopCredentialConsumePath ? Reflect.get(input.socket, "_handle") : undefined
-    const fd: unknown = handle && typeof handle === "object" ? Reflect.get(handle, "fd") :
-      input.url === ActivityPrivateChannel.stopCredentialConsumePath ? Reflect.get(input.socket, "fd") : undefined
+    const handleFD: unknown = handle && typeof handle === "object" ? Reflect.get(handle, "fd") : undefined
+    const fd: unknown = handleFD ?? (input.url === ActivityPrivateChannel.stopCredentialConsumePath ? Reflect.get(input.socket, "fd") : undefined)
     const peer = typeof fd === "number" && readPeer ? readPeer(fd) : undefined
     const size = input.headers["content-length"]
     if (input.method !== "POST" || !input.url?.startsWith("/") || input.headers["transfer-encoding"] ||

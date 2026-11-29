@@ -23,7 +23,8 @@ test.skipIf(process.platform !== "linux" || process.getuid?.() === 0)(
       const peer = await accepted
       try {
         const handle: unknown = Reflect.get(peer, "_handle")
-        const fd: unknown = handle && typeof handle === "object" ? Reflect.get(handle, "fd") : Reflect.get(peer, "fd")
+        const handleFD: unknown = handle && typeof handle === "object" ? Reflect.get(handle, "fd") : undefined
+        const fd: unknown = handleFD ?? Reflect.get(peer, "fd")
         expect(typeof fd).toBe("number")
         const stat = await Bun.file(`/proc/${process.pid}/stat`).text()
         const startTicks = stat.slice(stat.lastIndexOf(")") + 2).trim().split(/\s+/)[19]!
