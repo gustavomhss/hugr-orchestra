@@ -59,7 +59,7 @@ pub fn publish(root_path: &str, registration: &str, expected: &str, digest: &str
         if error.raw_os_error() != Some(libc::EEXIST) {
             return Err(error);
         }
-        let existing = read_at(&artifacts, digest, data.len())?;
+        let existing = read_at(&artifacts, dev, digest, data.len())?;
         if existing != data {
             return Err(super::error("occupied blob differs"));
         }
@@ -82,7 +82,7 @@ pub fn read(root_path: &str, registration: &str, expected: &str, digest: &str, b
         return Err(super::error("worktree identity changed"));
     }
     let artifacts = super::child(&worktree, ".orchestra-artifacts", dev)?;
-    let data = read_at(&artifacts, digest, bytes)?;
+    let data = read_at(&artifacts, dev, digest, bytes)?;
     if super::identity(&worktree, dev)? != expected {
         return Err(super::error("worktree identity changed"));
     }
@@ -104,7 +104,7 @@ fn directories(root_path: &str, registration: &str) -> io::Result<(OwnedFd, Owne
     Ok((root, worktrees, dev, worktree))
 }
 
-fn read_at(parent: &OwnedFd, digest: &str, bytes: usize) -> io::Result<Vec<u8>> {
+fn read_at(parent: &OwnedFd, dev: (u64, u64), digest: &str, bytes: usize) -> io::Result<Vec<u8>> {
     let name = CString::new(digest).map_err(|_| super::error("invalid digest"))?;
     // SAFETY: parent is a pinned protected directory; O_NOFOLLOW refuses a symlink leaf.
     let fd = unsafe { libc::openat(parent.as_raw_fd(), name.as_ptr(), libc::O_RDONLY | libc::O_NOFOLLOW | libc::O_NONBLOCK | libc::O_CLOEXEC) };
@@ -112,7 +112,12 @@ fn read_at(parent: &OwnedFd, digest: &str, bytes: usize) -> io::Result<Vec<u8>> 
         return Err(io::Error::last_os_error());
     }
     // SAFETY: openat returned a new descriptor owned by this file.
-    let mut file = File::from(unsafe { OwnedFd::from_raw_fd(fd) });
+    let owned = unsafe { OwnedFd::from_raw_fd(fd) };
+    super::stat(&owned, true, Some(dev.0))?;
+    if super::mount(&owned)? != dev.1 {
+        return Err(super::error("mount boundary"));
+    }
+    let mut file = File::from(owned);
     let before = file.metadata()?;
     use std::os::unix::fs::MetadataExt;
     if !before.is_file() || before.uid() != 0 || before.mode() & 0o777 != 0o400 || before.nlink() != 1 || before.len() != bytes as u64 {
