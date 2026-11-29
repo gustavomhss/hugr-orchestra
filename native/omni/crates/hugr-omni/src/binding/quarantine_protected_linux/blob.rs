@@ -7,8 +7,8 @@
 use std::ffi::CString;
 use std::fs::File;
 use std::io::{self, Read, Write};
-use std::path::PathBuf;
 use std::os::fd::{AsRawFd, FromRawFd, OwnedFd};
+use std::path::PathBuf;
 
 const LIMIT: usize = 16 * 1024 * 1024;
 const STORE_LIMIT: u64 = 256 * 1024 * 1024;
@@ -66,7 +66,11 @@ pub fn publish(
         }
         return Ok(Publication::Existing);
     }
-    if stored_entries >= STORE_ENTRIES || stored_bytes.checked_add(data.len() as u64).is_none_or(|n| n > STORE_LIMIT) {
+    if stored_entries >= STORE_ENTRIES
+        || stored_bytes
+            .checked_add(data.len() as u64)
+            .is_none_or(|n| n > STORE_LIMIT)
+    {
         return Err(super::error("protected blob store quota exceeded"));
     }
     // SAFETY: artifacts is a pinned protected directory; O_TMPFILE creates an unnamed regular file there.
@@ -215,12 +219,20 @@ fn census(parent: &OwnedFd, dev: (u64, u64)) -> io::Result<(u64, usize)> {
     for entry in std::fs::read_dir(path)? {
         let entry = entry?;
         let name = entry.file_name();
-        let Some(name) = name.to_str() else { return Err(super::error("unsafe blob store entry")); };
-        if !valid_digest(name) { return Err(super::error("unsafe blob store entry")); }
+        let Some(name) = name.to_str() else {
+            return Err(super::error("unsafe blob store entry"));
+        };
+        if !valid_digest(name) {
+            return Err(super::error("unsafe blob store entry"));
+        }
         entries += 1;
-        if entries > STORE_ENTRIES { return Err(super::error("protected blob store entry limit exceeded")); }
+        if entries > STORE_ENTRIES {
+            return Err(super::error("protected blob store entry limit exceeded"));
+        }
         let file = read_metadata_at(parent, dev, name)?;
-        bytes = bytes.checked_add(file).ok_or_else(|| super::error("protected blob store size overflow"))?;
+        bytes = bytes
+            .checked_add(file)
+            .ok_or_else(|| super::error("protected blob store size overflow"))?;
     }
     Ok((bytes, entries))
 }
@@ -228,15 +240,30 @@ fn census(parent: &OwnedFd, dev: (u64, u64)) -> io::Result<(u64, usize)> {
 fn read_metadata_at(parent: &OwnedFd, dev: (u64, u64), digest: &str) -> io::Result<u64> {
     let name = CString::new(digest).map_err(|_| super::error("invalid digest"))?;
     // SAFETY: parent is pinned; O_NOFOLLOW rejects a symlink and O_NONBLOCK avoids special-file hangs.
-    let fd = unsafe { libc::openat(parent.as_raw_fd(), name.as_ptr(), libc::O_RDONLY | libc::O_NOFOLLOW | libc::O_NONBLOCK | libc::O_CLOEXEC) };
-    if fd < 0 { return Err(io::Error::last_os_error()); }
+    let fd = unsafe {
+        libc::openat(
+            parent.as_raw_fd(),
+            name.as_ptr(),
+            libc::O_RDONLY | libc::O_NOFOLLOW | libc::O_NONBLOCK | libc::O_CLOEXEC,
+        )
+    };
+    if fd < 0 {
+        return Err(io::Error::last_os_error());
+    }
     // SAFETY: openat returned a newly owned descriptor.
     let file = unsafe { OwnedFd::from_raw_fd(fd) };
     super::stat(&file, true, Some(dev.0))?;
-    if super::mount(&file)? != dev.1 { return Err(super::error("mount boundary")); }
+    if super::mount(&file)? != dev.1 {
+        return Err(super::error("mount boundary"));
+    }
     let metadata = File::from(file).metadata()?;
     use std::os::unix::fs::MetadataExt;
-    if !metadata.is_file() || metadata.uid() != 0 || metadata.mode() & 0o777 != 0o400 || metadata.nlink() != 1 || metadata.len() > LIMIT as u64 {
+    if !metadata.is_file()
+        || metadata.uid() != 0
+        || metadata.mode() & 0o777 != 0o400
+        || metadata.nlink() != 1
+        || metadata.len() > LIMIT as u64
+    {
         return Err(super::error("invalid blob store entry"));
     }
     Ok(metadata.len())

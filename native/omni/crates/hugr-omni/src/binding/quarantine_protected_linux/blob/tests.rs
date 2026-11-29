@@ -1,6 +1,6 @@
 //! Unit checks for protected blob store limits and names.
 
-use super::{valid_digest, LIMIT, STORE_ENTRIES, STORE_LIMIT};
+use super::{LIMIT, STORE_ENTRIES, STORE_LIMIT, valid_digest};
 
 #[test]
 fn accepts_only_lowercase_sha256_names() {

@@ -41,28 +41,44 @@ pub fn run() {
         std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o400)).unwrap();
     }
     let barrier = std::sync::Arc::new(std::sync::Barrier::new(2));
-    let competitors = [("c".repeat(64), b"winner-a".to_vec()), ("d".repeat(64), b"winner-b".to_vec())];
+    let competitors = [
+        ("c".repeat(64), b"winner-a".to_vec()),
+        ("d".repeat(64), b"winner-b".to_vec()),
+    ];
     let results = std::thread::scope(|scope| {
-        competitors.map(|(name, bytes)| {
-            let barrier = barrier.clone();
-            let identity = identity.clone();
-            let root = root.clone();
-            scope.spawn(move || {
-                barrier.wait();
-                let result = blob::publish(&root, "registered", &identity, &name, &bytes);
-                (name, bytes, result)
+        competitors
+            .map(|(name, bytes)| {
+                let barrier = barrier.clone();
+                let identity = identity.clone();
+                let root = root.clone();
+                scope.spawn(move || {
+                    barrier.wait();
+                    let result = blob::publish(&root, "registered", &identity, &name, &bytes);
+                    (name, bytes, result)
+                })
             })
-        }).map(|handle| handle.join().unwrap())
+            .map(|handle| handle.join().unwrap())
     });
-    let winner = results.iter().find(|(_, _, result)| matches!(result, Ok(Publication::Stored))).unwrap();
+    let winner = results
+        .iter()
+        .find(|(_, _, result)| matches!(result, Ok(Publication::Stored)))
+        .unwrap();
     assert!(results.iter().any(|(_, _, result)| result.is_err()));
-    assert_eq!(blob::publish(&root, "registered", &identity, &winner.0, &winner.1).unwrap(), Publication::Existing);
+    assert_eq!(
+        blob::publish(&root, "registered", &identity, &winner.0, &winner.1).unwrap(),
+        Publication::Existing
+    );
     assert!(blob::publish(&root, "registered", &identity, &"e".repeat(64), b"at-cap").is_err());
 
     // A separate fixture reaches the byte cap with sparse protected orphan files.
     let byte_root = format!("/var/lib/omni-blob-byte-proof-{}", std::process::id());
     let byte_base = std::path::Path::new(&byte_root);
-    for directory in ["", "worktrees", "worktrees/registered", "worktrees/registered/.orchestra-artifacts"] {
+    for directory in [
+        "",
+        "worktrees",
+        "worktrees/registered",
+        "worktrees/registered/.orchestra-artifacts",
+    ] {
         let path = byte_base.join(directory);
         std::fs::create_dir(&path).unwrap();
         std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o700)).unwrap();
@@ -72,7 +88,11 @@ pub fn run() {
         let file = std::fs::File::create(byte_artifacts.join(format!("{:064x}", 0x20000 + index))).unwrap();
         file.set_len(16 * 1024 * 1024).unwrap();
         file.sync_all().unwrap();
-        std::fs::set_permissions(byte_artifacts.join(format!("{:064x}", 0x20000 + index)), std::fs::Permissions::from_mode(0o400)).unwrap();
+        std::fs::set_permissions(
+            byte_artifacts.join(format!("{:064x}", 0x20000 + index)),
+            std::fs::Permissions::from_mode(0o400),
+        )
+        .unwrap();
     }
     let byte_identity = blob::worktree_identity(&byte_root, "registered").unwrap();
     assert!(blob::publish(&byte_root, "registered", &byte_identity, &"f".repeat(64), b"x").is_err());
