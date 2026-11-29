@@ -1,5 +1,6 @@
 import { expect, test as base, type Browser, type Page, type TestInfo } from "@playwright/test"
 import { startChromeTrace } from "./chrome-trace"
+import { closePageResources } from "./page-resources"
 
 type BenchmarkFixtures = {
   report: (metrics: Record<string, unknown>, context?: Record<string, unknown>) => void
@@ -56,14 +57,18 @@ export const benchmark = base.extend<BenchmarkFixtures>({
       await use(page)
     } finally {
       try {
-        await reportPerformancePage(name, diagnostics, testInfo)
-      } finally {
-        if (testInfo.status !== testInfo.expectedStatus) {
-          await testInfo.attach("performance-navigations", {
-            body: JSON.stringify(diagnostics.navigations, null, 2),
-            contentType: "application/json",
-          })
+        try {
+          await reportPerformancePage(name, diagnostics, testInfo)
+        } finally {
+          if (testInfo.status !== testInfo.expectedStatus) {
+            await testInfo.attach("performance-navigations", {
+              body: JSON.stringify(diagnostics.navigations, null, 2),
+              contentType: "application/json",
+            })
+          }
         }
+      } finally {
+        await closePageResources(page)
       }
     }
   },
@@ -110,7 +115,11 @@ export async function withBenchmarkPage<T>(
     try {
       return await run(page)
     } finally {
-      await reportPerformancePage(name, diagnostics, testInfo)
+      try {
+        await reportPerformancePage(name, diagnostics, testInfo)
+      } finally {
+        await closePageResources(page)
+      }
     }
   } finally {
     await context.close()
