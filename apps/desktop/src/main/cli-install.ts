@@ -1,3 +1,4 @@
+import { constants } from "node:fs"
 import { chmod, copyFile, lstat, mkdir, mkdtemp, readdir, rename, rm, writeFile } from "node:fs/promises"
 import { basename, join } from "node:path"
 import { RipgrepBundle } from "@orchestra/core/ripgrep/bundle"
@@ -61,7 +62,8 @@ export async function installCliArtifact(
   await mkdir(directory, { recursive: true })
   if (!(await lstat(directory)).isDirectory()) throw new Error("CLI cache root must be a real directory")
   const staging = await mkdtemp(join(directory, ".install-"))
-  return copyFile(bundled.path, join(staging, artifact.file))
+  // APFS can clone the bundled binary without copying its contents. The staged and published files are still verified.
+  return copyFile(bundled.path, join(staging, artifact.file), process.platform === "darwin" ? constants.COPYFILE_FICLONE : 0)
     .then(async () => {
       if (!target.startsWith("windows-")) await chmod(join(staging, artifact.file), 0o755)
       // The installed binary loads its omni pair, tree-sitter and rg from beside itself, so the bundle's copies move

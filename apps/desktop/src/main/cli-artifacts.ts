@@ -1,5 +1,5 @@
 import { constants } from "node:fs"
-import { cp, lstat, open, realpath } from "node:fs/promises"
+import { cp, lstat, open, realpath, type FileHandle } from "node:fs/promises"
 import { createHash } from "node:crypto"
 import { join, resolve } from "node:path"
 import { copyTreeSitter, requireTreeSitterBundle, treeSitterBundle } from "@orchestra/script/tree-sitter-prebuilds"
@@ -118,7 +118,7 @@ export async function copyCliRipgrep(
 }
 
 export async function readCliManifest(directory: string): Promise<CliArtifactManifest> {
-  const value: unknown = JSON.parse((await readCliFile(directory, "manifest.json")).toString("utf8"))
+  const value: unknown = JSON.parse(await withCliFile(directory, "manifest.json", (handle) => handle.readFile("utf8")))
   if (!value || typeof value !== "object") throw new Error("Invalid CLI manifest")
   const manifest = value as Partial<CliArtifactManifest>
   if (
@@ -163,12 +163,17 @@ export async function verifyCliArtifact(directory: string, target: string): Prom
   const manifest = await readCliManifest(directory)
   const artifact = manifest.artifacts.find((entry) => entry.target === target)
   if (!artifact) throw new Error(`CLI artifact missing for target: ${target}`)
-  if (
-    createHash("sha256")
-      .update(await readCliFile(directory, artifact.file))
-      .digest("hex") !== artifact.sha256
-  )
-    throw new Error(`CLI artifact digest mismatch: ${target}`)
+  const digest = await withCliFile(directory, artifact.file, async (handle) => {
+    const hash = createHash("sha256")
+    // The installed CLI can be hundreds of MiB. Bound the allocation on every verified startup.
+    const buffer = Buffer.allocUnsafe(1024 * 1024)
+    for (;;) {
+      const result = await handle.read(buffer, 0, buffer.length, null)
+      if (result.bytesRead === 0) return hash.digest("hex")
+      hash.update(buffer.subarray(0, result.bytesRead))
+    }
+  })
+  if (digest !== artifact.sha256) throw new Error(`CLI artifact digest mismatch: ${target}`)
   return { path: resolve(directory, artifact.file), version: manifest.version }
 }
 
@@ -181,7 +186,7 @@ async function requireCliFile(directory: string, file: string) {
   return { path, stat }
 }
 
-async function readCliFile(directory: string, file: string) {
+async function withCliFile<A>(directory: string, file: string, read: (handle: FileHandle) => Promise<A>) {
   const input = await requireCliFile(directory, file)
   const handle = await open(input.path, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0))
   return handle
@@ -189,7 +194,7 @@ async function readCliFile(directory: string, file: string) {
     .then(async (stat) => {
       if (!stat.isFile() || stat.dev !== input.stat.dev || stat.ino !== input.stat.ino)
         throw new Error("CLI artifact must be a confined regular file")
-      return handle.readFile()
+      return read(handle)
     })
     .finally(() => handle.close())
 }

@@ -58,8 +58,7 @@ import { errorMessage } from "@/pages/layout/helpers"
 
 import { OrchestraChapterRoute } from "@/orchestra/chapter-route"
 
-// The session and home pages are separate chunks so the entry script parses less before the first paint. A host
-// calls preloadAppRoutes() while it is still waiting for its server, so the route renders without a Suspense pause.
+// The session, draft, and home pages are separate chunks. Desktop can preload the restored page while its server starts.
 const SessionPage = lazy(() => import("@/pages/session").then((module) => ({ default: module.SessionPage })))
 const SessionRouteErrorBoundary = lazy(() =>
   import("@/pages/session").then((module) => ({ default: module.SessionRouteErrorBoundary })),
@@ -70,12 +69,20 @@ const TargetSessionRouteContent = lazy(() =>
 const NewHome = lazy(() => import("@/pages/home").then((module) => ({ default: module.NewHome })))
 const NewSession = lazy(() => import("@/pages/new-session"))
 
-export function preloadAppRoutes() {
-  return Promise.all(
-    [SessionPage, SessionRouteErrorBoundary, TargetSessionRouteContent, NewHome, NewSession].map((route) =>
-      route.preload(),
-    ),
-  )
+const sessionRoutes = [SessionPage, SessionRouteErrorBoundary, TargetSessionRouteContent]
+
+function initialAppRoutes(url: string) {
+  const path = url.split(/[?#]/, 1)[0]!.replace(/\/+$/, "")
+  if (path === "") return [NewHome]
+  if (path === "/new-session") return [NewSession]
+  if (path.startsWith("/orchestra/")) return []
+  if (/^\/(?:[^/]+(?:\/session(?:\/[^/]+)?)?|server\/[^/]+\/session\/[^/]+)$/.test(path)) return sessionRoutes
+  return []
+}
+
+export function preloadAppRoutes(initialUrl?: string) {
+  const routes = initialUrl === undefined ? [...sessionRoutes, NewHome, NewSession] : initialAppRoutes(initialUrl)
+  return Promise.all(routes.map((route) => route.preload()))
 }
 
 const SessionRoute = () => {
