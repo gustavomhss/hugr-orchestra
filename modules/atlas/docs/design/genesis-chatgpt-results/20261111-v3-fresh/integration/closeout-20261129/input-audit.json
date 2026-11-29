@@ -1,0 +1,362 @@
+{
+  "schema": "genesis-root-exact-input-audit/v1",
+  "coverage": {
+    "baseline": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+    "tree": "a522a53e5f046f1758151b0f558531bbded04592",
+    "counts": {
+      "S1": 2236,
+      "S2": 4506,
+      "S3": 4553,
+      "S4": 2220,
+      "S5": 927
+    },
+    "paths_sha256": "2516d9fbc2edc223c10a30359aabc54687eb0871c0f77c35a7e5952fede57b83",
+    "records_sha256": "ac3538da3b3440fe7c7c931aa69ca3be423b39ec56a5b0775b95a1f5b2e7ddab",
+    "count": 14442,
+    "criterion_ids": 50
+  },
+  "runtime": {
+    "head": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+    "implementation": {
+      "adapter": "07c8103ef3809ff6d91e8678fa4193e397706a93f7705fc990aaa29d32d44a84",
+      "format": "fe68c090812df6c15fc2dab9d36ec79315e8198908bc7e8570859454da600e21",
+      "io": "04d04c1ad64d5f8f916d5416df650d23e13aba997ad19baf78e6ec32e9397983",
+      "binding": "ef424a0b5bdb9590f48b8b21b418de1aa033189578790c0bb93a92e1c1d38021"
+    },
+    "accounting_receipt": {
+      "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/resume-20261128/runtime-qualification/ac08/mechanical-receipt.json",
+      "sha256": "a7a35660bdada4d56a17e05d3a56ae1c4629eedc0961bd76bd0297c92c76d648",
+      "bytes": 3759
+    }
+  },
+  "slices": {
+    "S1": {
+      "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+      "candidate_id": "af336d8aef3f04269f9bb966fb7a41bd081b383776a3a0a18d076694b8a08452",
+      "scope": "orchestra.s1",
+      "transport": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/native-package-final-o7.json",
+      "transport_sha256": "c727f9736c26eae1fc943c8c35de9030fd1da5c20ac08ee8c38cbdcf6e344bb0",
+      "artifacts": 69,
+      "observations": 2001,
+      "declared_source_paths": 1896
+    },
+    "S2": {
+      "commit": "d8420d53b4ad568b5e129ef47915fdef433fd3c5",
+      "candidate_id": "8ee634b7c09d59b3f077a66bfe762735cb40fb970639259ba802130cb090de15",
+      "scope": "orchestra.interfaces",
+      "transport": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/native-package.json",
+      "transport_sha256": "664112207d8be5643b0981d9d056292254c5219fe49b46d8c8cbbbab3cfc9a28",
+      "artifacts": 13,
+      "observations": 629,
+      "declared_source_paths": 596
+    },
+    "S3": {
+      "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+      "candidate_id": "cd55351ed3b9d5cbe1648d0c07570a0bbb24d00e5c5f5af11801f59aa8a96421",
+      "scope": "orchestra.s3.agents",
+      "transport": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/native-package.v5r2-reviewed.json",
+      "transport_sha256": "01ee6bb04eb80f6a00197cf104f68d04255ba93cb8bb97c5a8dabfd401ee86b5",
+      "artifacts": 11,
+      "observations": 4647,
+      "declared_source_paths": 263
+    },
+    "S4": {
+      "commit": "1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db",
+      "candidate_id": "10171ee9769ac7ce7013e8e16fbc5064e79a458a9cc65b80a503164e00306253",
+      "scope": "atlas-continuity-rag-genesis",
+      "transport": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/native-package-full15-operational.json",
+      "transport_sha256": "38abeb0ea1b1fa0bd5470535214dbb9fd6e2d41e02eab7509ee56fc60568c638",
+      "artifacts": 15,
+      "observations": 251,
+      "declared_source_paths": 200
+    },
+    "S5": {
+      "commit": "b9a94e462fe89d312be6c0a60cb444e922ae9745",
+      "candidate_id": "42079a1e656b90dc0882f0b603d8dcbb5c4da9ec4bf716ab3c4630eaffcdec9e",
+      "scope": "s5-isolated-20261129",
+      "transport": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/native-final-82-custody-verified.json",
+      "transport_sha256": "e6b61647d132cdcb7be484ded870a4723c4ed21d7db86b15a86923417781bb0c",
+      "artifacts": 82,
+      "observations": 983,
+      "declared_source_paths": 903
+    }
+  },
+  "local_receipts": {
+    "S1": [
+      {
+        "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/result.json",
+        "sha256": "488eeac3d1a25eb3e427f9f68831d26ee50850126852c5397e711f7ed5535d9c",
+        "bytes": 1735
+      },
+      {
+        "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/native-package-final-o7.json",
+        "sha256": "c727f9736c26eae1fc943c8c35de9030fd1da5c20ac08ee8c38cbdcf6e344bb0",
+        "bytes": 1476800
+      },
+      {
+        "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/codemode-o7/native/readback-summary.json",
+        "sha256": "90cee5af3887103177a82114e85652a78d4fcd7dfd4990a3ff7ae2cc0bce299c",
+        "bytes": 1568
+      },
+      {
+        "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/native/consumer-original-dual-pass.json",
+        "sha256": "01270d60dd5a1030354265916514780c08558a7b1ba2bac9b487fc05420aadd5",
+        "bytes": 12575
+      }
+    ],
+    "S2": [
+      {
+        "commit": "d8420d53b4ad568b5e129ef47915fdef433fd3c5",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/handoff.json",
+        "sha256": "816a3519b0b48bf476555bd7b95669fa16a203a0c228e69386704bd1b3b9304c",
+        "bytes": 36166
+      },
+      {
+        "commit": "d8420d53b4ad568b5e129ef47915fdef433fd3c5",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/native-package.json",
+        "sha256": "9356cefcb4a1db413e67869a855fd082536476fb18ff7784dde39f051e9b407b",
+        "bytes": 332594
+      },
+      {
+        "commit": "d6a678ff4712ecee2abf8dbcad2a79e613df2dd5",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/final-local-acceptance.json",
+        "sha256": "29cd8aac5372c22fcace8029abdf27aeb5e0a9e894b0014d792012c0678451a2",
+        "bytes": 34639
+      },
+      {
+        "commit": "d6a678ff4712ecee2abf8dbcad2a79e613df2dd5",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/final-local-review-decisions.json",
+        "sha256": "a15cafd34cf140311901885babff11b253558c35eb1482c8628d04c616f77b30",
+        "bytes": 5527
+      },
+      {
+        "commit": "d8420d53b4ad568b5e129ef47915fdef433fd3c5",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/governed-publication/publication-readback-receipt.json",
+        "sha256": "07e1480ecab7aa5cf2c09412aba0937d9e2f739d5f0574e56c6f68badbe1ce5d",
+        "bytes": 8980
+      }
+    ],
+    "S3": [
+      {
+        "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/handoff.json",
+        "sha256": "8550de87a2fe94acfcfaf92a7f134d4a1df4ec5d26a3369d65195c7e2783ded6",
+        "bytes": 6737
+      },
+      {
+        "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/native-package.v5r2-reviewed.json",
+        "sha256": "01ee6bb04eb80f6a00197cf104f68d04255ba93cb8bb97c5a8dabfd401ee86b5",
+        "bytes": 1165283
+      },
+      {
+        "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/delivery-criteria-full-route.json",
+        "sha256": "5712064c69ff5bb99d739a30859b1a8a1bfb74530437f01eda0edd886a59b797",
+        "bytes": 27769
+      },
+      {
+        "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/consumer-verdicts.json",
+        "sha256": "c2e34406095a3a81c1223b5981af40cf1752492c95038efb474a0c6431144fef",
+        "bytes": 12895
+      },
+      {
+        "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/maintenance-rebuilt/results.json",
+        "sha256": "b8a1869111ff20caa740d6a230f20b82b3ec24c938e8a30e35f85ea6854fce20",
+        "bytes": 7025
+      },
+      {
+        "commit": "68fca8e90c3150416e4e7ef8410df1cc42ee9d1b",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/execution-ledger.jsonl",
+        "sha256": "1c1d4392413b374573faa7d3b6c4b9fa3cfb3a26c9a2e5e50afe9df226862423",
+        "bytes": 3400
+      }
+    ],
+    "S4": [
+      {
+        "commit": "1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/handoff.json",
+        "sha256": "f7f9e7190885eddfc493083c579a5e18022f4906f89809722ad2d9ff91104ea1",
+        "bytes": 22543
+      },
+      {
+        "commit": "88f1ce893b933fb5e7370b5dc248644e45def68e",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/native-package.json",
+        "sha256": "443caac944c273a6066927caddc7b275ef66c037b3125e42c0fe5b620aa6d69b",
+        "bytes": 214050
+      },
+      {
+        "commit": "68eeb1e9bbb40c5954a6af7e8b1409a198aa3840",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/runtime/own-20261128/local-closure.json",
+        "sha256": "53be57bdbcfaaec5d1f2ca5a861c372e495387a68421c6b47ec9232eace4a3fb",
+        "bytes": 1356
+      },
+      {
+        "commit": "1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/runtime/own-20261128/operational-custody.json",
+        "sha256": "3f93b9e0142c86e8cc2ffc85458b1cc953bea323ef42a9fa03626094d494020e",
+        "bytes": 122505
+      },
+      {
+        "commit": "f4cfb1171db8674534edf06ac89e259ac5653830",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/runtime/own-20261128/run-46157343932/prepared.json",
+        "sha256": "e6831efca8f63c3e0aeac092d7f4c14ffd0882b5e7d101683c3cf4773f8ba257",
+        "bytes": 192283
+      }
+    ],
+    "S5": [
+      {
+        "commit": "b9a94e462fe89d312be6c0a60cb444e922ae9745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/s5-atlas-validation-20261129/status.json",
+        "sha256": "4d201ce4dc1bab25f07d1191df48e73c18eb3413606b12f6d8ce2e9b822a3853",
+        "bytes": 32884
+      },
+      {
+        "commit": "b9a94e462fe89d312be6c0a60cb444e922ae9745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/s5-atlas-validation-20261129/binding-observations/status.json",
+        "sha256": "8c900b7ab8545c980551bc6839794231be721c51f3d8f5cd769ac253b5973c61",
+        "bytes": 65668
+      }
+    ]
+  },
+  "union": {
+    "artifacts": 190,
+    "distinct_scopes": 5,
+    "unique_input_keys": 8435,
+    "collisions": [
+      {
+        "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/runtime/maintenance-operation.mjs",
+        "owner": null,
+        "versions": [
+          {
+            "version": "1dd822edf31a310087a344e0cda56d10df16b478ff4447cc5ae522539ea47224",
+            "sha256": "a6a579e6a3978daa9a67f01bce06fda56172334b0e34323e787cba4d5ab9f27f",
+            "slices": [
+              "S4"
+            ]
+          },
+          {
+            "version": "b462b07edb87bea86fd8475a9252007ffadeb9ff1f1efd6a1efade622d34b3c2",
+            "sha256": "aee73eedb6136b0c362a9386fd7928e8d91fbc243626f73134b3ac2a70148ea3",
+            "slices": [
+              "S5"
+            ]
+          }
+        ]
+      }
+    ],
+    "affected_artifact_keys": {
+      "S1": [],
+      "S2": [],
+      "S3": [],
+      "S4": [
+        "S4:L1:atlas-engine",
+        "S4:L1:atlas-host-genesis",
+        "S4:L1:continuity-rag",
+        "S4:L1:coverage-governance",
+        "S4:L1:host-boundaries",
+        "S4:L1:native-runtime-delta",
+        "S4:L1:ownership-boundaries",
+        "S4:L2:atlas-system",
+        "S4:L2:continuity-rag-operations",
+        "S4:L2:genesis-governance",
+        "S4:L3:system-flows",
+        "S4:L4:entry",
+        "S4:L4:maintenance",
+        "S4:L4:operational",
+        "S4:L4:ownership"
+      ],
+      "S5": [
+        "omni393.core.records-01",
+        "omni393.core.records-02",
+        "omni393.core.records-03",
+        "omni393.core.records-04",
+        "omni393.core.records-05",
+        "omni393.core.records-06",
+        "omni393.core.records-07",
+        "omni393.core.records-08",
+        "omni393.core.records-09",
+        "omni393.core.records-10",
+        "omni393.core.records-11",
+        "omni393.core.records-12",
+        "omni393.core.records-13",
+        "omni393.core.records-14",
+        "omni393.core.records-15",
+        "omni393.core.records-16",
+        "omni393.core.records-17",
+        "omni393.core.records-18",
+        "omni393.surface.records-01",
+        "omni393.surface.records-02",
+        "omni393.surface.records-03",
+        "omni393.surface.records-04",
+        "omni393.surface.records-05",
+        "omni393.surface.records-06",
+        "omni393.surface.records-07",
+        "omni393.surface.records-08",
+        "omni393.surface.records-09",
+        "omni393.surface.records-10",
+        "omni393.validation.records-01",
+        "omni393.validation.records-02",
+        "omni393.validation.records-03",
+        "omni393.validation.records-04",
+        "omni393.validation.records-05.shard-01",
+        "omni393.validation.records-05.shard-02",
+        "omni393.validation.records-06.shard-01",
+        "omni393.validation.records-06.shard-02",
+        "omni393.validation.records-07.shard-01",
+        "omni393.validation.records-07.shard-02",
+        "omni393.validation.records-08",
+        "omni393.validation.records-09.shard-01-delta",
+        "omni393.validation.records-09.shard-01-unchanged",
+        "omni393.validation.records-09.shard-02-delta",
+        "omni393.validation.records-10.shard-01-delta",
+        "omni393.validation.records-10.shard-01-unchanged",
+        "omni393.validation.records-10.shard-02-delta",
+        "platform200:a-01",
+        "platform200:a-02",
+        "platform200:a-03",
+        "platform200:a-04",
+        "platform200:a-05",
+        "platform200:a-06",
+        "platform200:b-01",
+        "platform200:b-02",
+        "platform200:b-03",
+        "platform200:b-04",
+        "platform200:b-05",
+        "platform200:b-06",
+        "platform200:b-07",
+        "platform200:c-01",
+        "platform200:c-02",
+        "platform200:c-03",
+        "platform200:c-04",
+        "platform200:c-05",
+        "platform200:c-06",
+        "platform200:c-07",
+        "platform200:c-08",
+        "platform200:entry",
+        "platform200:maintenance",
+        "platform200:manifest",
+        "platform200:ownership",
+        "platform200:relations",
+        "s5.cli.source-l1.adopted",
+        "s5.nix.source-l1",
+        "s5.operational.l2-cli",
+        "s5.operational.l3-cli-omni-impact",
+        "s5.operational.l4-cli-omni-maintenance",
+        "s5.platform-guard-engine.source-l1",
+        "s5.platform-guard-policy.source-l1",
+        "s5.platform-rules-ci-tests.source-l1",
+        "s5.platform-workspace.source-l1",
+        "s5.platform.hosted-ci.source-l1",
+        "s5.platform.rules-deps-safety.source-l1"
+      ]
+    }
+  }
+}

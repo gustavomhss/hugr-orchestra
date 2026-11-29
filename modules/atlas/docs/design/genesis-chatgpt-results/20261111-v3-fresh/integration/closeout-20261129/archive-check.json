@@ -1,0 +1,13 @@
+{
+  "commit": "b9a94e462fe89d312be6c0a60cb444e922ae9745",
+  "status": {
+    "commit": "b9a94e462fe89d312be6c0a60cb444e922ae9745",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/s5-atlas-validation-20261129/binding-observations/status.json",
+    "sha256": "8c900b7ab8545c980551bc6839794231be721c51f3d8f5cd769ac253b5973c61",
+    "bytes": 65668
+  },
+  "bytes": 2481544,
+  "sha256": "3ee945c42f921562b8c7da1ca3cd2957d6ca197dce56b89fb8abbc3611b339dc",
+  "parts": 104,
+  "zip_integrity": "PASS"
+}
