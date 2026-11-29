@@ -21,6 +21,7 @@ use super::diag::{self, Diag};
 use super::members::Members;
 use super::queues::{Inbox, MAX_REPLIES, Outbox};
 
+mod cohort_admission;
 mod job_lifetime;
 mod members;
 mod observe;

@@ -8,17 +8,20 @@ const sessionID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a
 
 /** Verify the desktop-owned child's proof. This does not consume an authority preview token. */
 export function make(input: {
-  readonly secret: Uint8Array
+  readonly secret?: Uint8Array
+  readonly verifier?: Pick<Awaited<ReturnType<typeof ActivityPrivateChannel.signer>>, "verifyArm">
   readonly humanID: string
   readonly sidecarSessionID?: string
   readonly now?: () => number
 }): Parameters<typeof ActivityStopQueryAuthority.make>[0]["authorizeHuman"] {
-  const secret = new Uint8Array(input.secret)
+  const secret = input.secret ? new Uint8Array(input.secret) : undefined
+  const verifier = input.verifier
+  if (!secret && !verifier) throw new Error("Activity query confirmation verifier is required")
   const now = input.now ?? Date.now
   const expectedHumanID = input.humanID
   const expectedSessionID = input.sidecarSessionID
   return async ({ humanID, proof, preview }) => {
-    if (secret.length !== 32 || !validHuman(expectedHumanID) || humanID !== expectedHumanID ||
+    if ((secret && secret.length !== 32) || !validHuman(expectedHumanID) || humanID !== expectedHumanID ||
       (expectedSessionID !== undefined && !sessionID.test(expectedSessionID)) ||
       !proof || typeof proof !== "object" || Array.isArray(proof)) return false
     const supplied = proof as { version?: unknown; sidecarSessionID?: unknown; nonce?: unknown; body?: unknown; mac?: unknown }
@@ -35,7 +38,7 @@ export function make(input: {
     try {
       const expectedBody = JSON.stringify({ version, sidecarSessionID: candidate.sidecarSessionID,
         decision: "affirmative", humanID, preview })
-      const signer = await ActivityPrivateChannel.signer(secret)
+      const signer = verifier ?? await ActivityPrivateChannel.signer(secret!)
       if (!await signer.verifyArm("arm-request", ActivityPrivateChannel.stopQueryHumanPath, candidate.nonce, candidate.mac, candidate.body)) return false
       return candidate.body === expectedBody && now() < expiresAt
     } catch {
