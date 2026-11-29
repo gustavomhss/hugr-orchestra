@@ -264,6 +264,8 @@ describe("test shard planner", () => {
     expect(linuxBins).toHaveLength(1)
     expect(linuxBins[0]?.names.toSorted()).toEqual(files)
     expect(bins[0]?.names).toEqual([currency])
+    const evidence = "test/lucy-fix-review-evidence.test.ts"
+    expect(bins.find((bin) => bin.names.includes(evidence))?.names).toEqual([evidence])
     expect(bins.slice(1).every((bin) => bin.names.length > 0)).toBe(true)
     expect(bins.flatMap((bin) => bin.names).toSorted()).toEqual(files)
     expect(new Set(bins.flatMap((bin) => bin.names)).size).toBe(files.length)

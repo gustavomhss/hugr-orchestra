@@ -4,6 +4,7 @@ import { tmpdir } from "node:os"
 import path from "node:path"
 import { WorkspacePaths } from "../src/workspace-paths"
 
+// The Windows runner starts a fresh Node process and runs several Git commands for each case.
 test("host Atlas projection preserves old/new trees and refuses invalid or ambiguous baseline", async () => {
   const workspace = WorkspacePaths.make(import.meta.dir)
   const directory = await mkdtemp(path.join(tmpdir(), "atlas-baseline-"))
@@ -56,4 +57,4 @@ test("host Atlas projection preserves old/new trees and refuses invalid or ambig
   } finally {
     await rm(directory, { recursive: true, force: true })
   }
-})
+}, 30_000)
