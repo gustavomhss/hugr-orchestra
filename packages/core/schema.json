@@ -1,9 +1,9 @@
 {
   "version": "7",
   "dialect": "sqlite",
-  "id": "3924cd21-ad77-475e-9fce-8afefc81cee5",
+  "id": "4c2523d5-ad2f-40e2-942a-a19e68af9247",
   "prevIds": [
-    "c26fdaef-dda7-405b-8601-864b27cb1516"
+    "3924cd21-ad77-475e-9fce-8afefc81cee5"
   ],
   "ddl": [
     {
@@ -36,6 +36,14 @@
     },
     {
       "name": "activity_suspension_ledger",
+      "entityType": "tables"
+    },
+    {
+      "name": "artifact_worktree_opt_in",
+      "entityType": "tables"
+    },
+    {
+      "name": "artifact_worktree_placement",
       "entityType": "tables"
     },
     {
@@ -883,6 +891,86 @@
       "name": "owner_incarnation",
       "entityType": "columns",
       "table": "activity_suspension_ledger"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "registration_id",
+      "entityType": "columns",
+      "table": "artifact_worktree_opt_in"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "artifact_id",
+      "entityType": "columns",
+      "table": "artifact_worktree_placement"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "revision",
+      "entityType": "columns",
+      "table": "artifact_worktree_placement"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "registration_id",
+      "entityType": "columns",
+      "table": "artifact_worktree_placement"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "project_id",
+      "entityType": "columns",
+      "table": "artifact_worktree_placement"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "directory",
+      "entityType": "columns",
+      "table": "artifact_worktree_placement"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "hash",
+      "entityType": "columns",
+      "table": "artifact_worktree_placement"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "generation",
+      "entityType": "columns",
+      "table": "artifact_worktree_placement"
     },
     {
       "type": "text",
@@ -8455,6 +8543,16 @@
     },
     {
       "columns": [
+        "artifact_id",
+        "revision"
+      ],
+      "nameExplicit": false,
+      "name": "artifact_worktree_placement_pk",
+      "entityType": "pks",
+      "table": "artifact_worktree_placement"
+    },
+    {
+      "columns": [
         "id",
         "revision"
       ],
@@ -8720,6 +8818,15 @@
       "nameExplicit": false,
       "name": "activity_suspension_ledger_pk",
       "table": "activity_suspension_ledger",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "registration_id"
+      ],
+      "nameExplicit": false,
+      "name": "artifact_worktree_opt_in_pk",
+      "table": "artifact_worktree_opt_in",
       "entityType": "pks"
     },
     {
