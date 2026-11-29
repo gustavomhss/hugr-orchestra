@@ -174,7 +174,8 @@ export function suiteTimes(xml: string) {
 // Report names carry their package identity; an unknown lane must never be folded into Core timings.
 export function timingReport(report: string) {
   const name = report.replaceAll("\\", "/").split("/").at(-1) ?? ""
-  const match = name.match(/^(linux|windows)-(core-\d+(?:-watcher)?|(?:packages|windows)-desktop-bun-\d+|windows-atlas-\d+|windows-app-browser-\d+|(?:packages|windows)-maestro-\d+)\.xml$/)
+  const match = name.match(/^(linux|windows)-(core-\d+(?:-watcher)?|(?:packages|windows)-desktop-bun-\d+|windows-atlas-\d+|windows-app-browser-\d+|(?:packages|windows)-maestro-\d+)\.xml$/) ??
+    name.match(/^(linux)-(core-\d+-(?:codemode-deadline|omni-default-mode))\.xml$/)
   if (!match) return
   const platform: Platform = match[1] === "linux" ? "linux" : "windows"
   const part = match[2]!
@@ -414,8 +415,8 @@ function e2eShards(timings: Timings) {
   return shardCount(seconds, timings.target.e2e, timings.margin)
 }
 
-// Folds the JUnit reports of a cold run (artifacts `junit-<os>-<part>`, files `<os>-<part>.xml` and the Windows
-// watcher process's `<os>-<part>-watcher.xml`) into the per-file times and the per-platform totals of test-timings.json.
+// Folds shard reports `<os>-<part>.xml` and isolated reports `<os>-<part>-<file>.xml`
+// into the per-file times and per-platform totals of test-timings.json.
 function refresh(timings: Timings, directory: string | undefined) {
   if (!directory) {
     console.error("usage: test-plan.ts refresh <junit directory>")

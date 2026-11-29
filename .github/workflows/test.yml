@@ -506,6 +506,16 @@ jobs:
                 fi
               done
               files=("${kept[@]}")
+            elif [ "$RUNNER_OS" = "Linux" ]; then
+              # Bun reported unrelated TypeScript as fast-check JS in two builds inside Core 5/16 (run 46215486917).
+              kept=()
+              for file in "${files[@]}"; do
+                case "$file" in
+                  test/codemode-deadline.test.ts|test/omni-default-mode.test.ts) alone+=("./$file") ;;
+                  *) kept+=("$file") ;;
+                esac
+              done
+              files=("${kept[@]}")
             fi
             echo "shard $PART runs ${#files[@]} files"
             printf '%s\n' "${files[@]}" >&2
@@ -522,9 +532,14 @@ jobs:
             if [ -n "${alone[0]:-}" ]; then
               for alone_file in "${alone[@]}"; do
                 echo "shard $PART runs $alone_file in its own process" >&2
+                alone_report=()
+                if [ "$COLD" = "true" ] && [ "$RUNNER_OS" = "Linux" ]; then
+                  alone_name="${alone_file##*/}"
+                  alone_report=(--reporter=junit "--reporter-outfile=$RUNNER_TEMP/junit/linux-$PART-${alone_name%.test.ts}.xml")
+                fi
                 # declared: a file that does not spawn (tool-write) must not fail the suite-wide omni control
                 # (run 43242689800). A file that declares a spawn still has to make one.
-                (cd packages/core && GITHUB_ACTIONS=false ORCHESTRA_OMNI_CONTROL=declared bun test --timeout 30000 --only-failures --preload ./test/file-start.ts "$alone_file") &
+                (cd packages/core && GITHUB_ACTIONS=false ORCHESTRA_OMNI_CONTROL=declared bun test --timeout 30000 --only-failures --preload ./test/file-start.ts "$alone_file" "${alone_report[@]}") &
                 alone_pids+=($!)
               done
             fi

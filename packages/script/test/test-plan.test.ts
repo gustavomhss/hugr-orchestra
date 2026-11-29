@@ -408,7 +408,7 @@ describe("test shard planner", () => {
       "bun turbo test --filter=@orchestra/core --only --log-order=stream -- --preload ./test/file-start.ts \"${files[@]}\" \"${report[@]}\"",
     ])
     expect(code).toContain('cd packages/core && GITHUB_ACTIONS=false ')
-    expect(code).toContain('=declared bun test --timeout 30000 --only-failures --preload ./test/file-start.ts "$alone_file") &')
+    expect(code).toContain('=declared bun test --timeout 30000 --only-failures --preload ./test/file-start.ts "$alone_file" "${alone_report[@]}") &')
     expect(code).toContain('wait "$pid"')
     const waited = code.split('if [ -n "${alone_pids[0]:-}" ]; then')[1]?.split("fi")[0] ?? ""
     expect(waited).toContain('for pid in "${alone_pids[@]}"; do')
@@ -503,6 +503,8 @@ describe("test shard planner", () => {
   test("cold JUnit names retain their package when refreshing timings", () => {
     for (const [report, directory, platform] of [
       ["linux-core-1.xml", "packages/core", "linux"],
+      ["linux-core-5-codemode-deadline.xml", "packages/core", "linux"],
+      ["linux-core-5-omni-default-mode.xml", "packages/core", "linux"],
       ["windows-core-2-watcher.xml", "packages/core", "windows"],
       ["linux-packages-desktop-bun-1.xml", "apps/desktop", "linux"],
       ["windows-windows-desktop-bun-2.xml", "apps/desktop", "windows"],
@@ -517,6 +519,8 @@ describe("test shard planner", () => {
       expect(timingReport(`artifacts\\${report}`)).toEqual({ directory, platform })
     }
     expect(timingReport("windows-windows-unknown-1.xml")).toBeUndefined()
+    expect(timingReport("windows-core-5-codemode-deadline.xml")).toBeUndefined()
+    expect(timingReport("windows-core-5-omni-default-mode.xml")).toBeUndefined()
     expect(timingReport("windows-windows-maestro-1.xml.bak")).toBeUndefined()
     expect(suiteTimes('<testsuite name="modules/maestro/coordination/test/v2-reservation-currency.test.ts" time="243.93"/>')).toEqual([["test/v2-reservation-currency.test.ts", 243.93]])
   })
