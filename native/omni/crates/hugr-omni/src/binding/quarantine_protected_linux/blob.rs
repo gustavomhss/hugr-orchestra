@@ -58,6 +58,7 @@ pub fn publish(
     }
     let (stored_bytes, stored_entries) = census(&artifacts, dev)?;
     if existing(&artifacts, dev, digest, data)? {
+        // SAFETY: artifacts is the live directory descriptor whose entry was inspected above.
         if unsafe { libc::fsync(artifacts.as_raw_fd()) } != 0
             || !same_location(root_path, worktree_component, dev, &root_id, expected, &artifacts_id)
         {
