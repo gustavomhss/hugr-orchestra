@@ -1,0 +1,103 @@
+{
+  "schema": "s5-partial-native-prepare-bundle/v1",
+  "scope": "Partial Omni C01-C09 and Nix source-only units. Not a complete S5 package, binding approval or publication.",
+  "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "source_revision": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+  "corpus": "isolated detached baseline with verified donor and request overlays; separate CAS; no active store touched",
+  "omni": {
+    "donor_commit": "4dfbd1f9226effb0f95f4252135d6836a644ad61",
+    "transport_sha256": "d721650f5d82428254d2e80f788bd511474474f008b352fb340da59e26dd16df",
+    "prepared_sha256": "909813290ae69ffd683b15b29ff5f9182c8451ce375e92466861d35db07b7600",
+    "candidate_id": "49df6495d2331dfccc2cc68abf0f1e47d6d65a361f195de606aa2ef15a8b6418",
+    "artifacts": 9,
+    "records": 84,
+    "observations": 95,
+    "references": 32,
+    "prepare_exit_code": 0,
+    "transformation": "Original navigation to omitted blocked index removed; C01 links C02-C09 to make only this partial selection reachable. Requires separate binding review."
+  },
+  "nix": {
+    "transport_sha256": "1371e56bc44af9b51935a56478c02938ff384ef50b9fbbfea02c6e057a368fd8",
+    "prepared_sha256": "d6afb592fd9ed1e424c7180c64a9457f847dc09305e63cc65c53418c293604d3",
+    "candidate_id": "a832f93ab489bd2d581c2feb634052c1c497653593fe77f5f175cd89f77ec359",
+    "source_paths": 11,
+    "artifacts": 1,
+    "observations": 13,
+    "references": 6,
+    "prepare_exit_code": 0,
+    "semantic_review": "two actual source-only PASS; no binding decision",
+    "private_receipt_hashes": {
+      "producer.receipt.json": {
+        "bytes": 9020,
+        "sha256": "c76760cc7a70373dedd1c86170651f39819a91c20098a88976e326c827d73cb1",
+        "custody": "original local private evidence; provider identifiers omitted"
+      },
+      "J1.receipt.json": {
+        "bytes": 2889,
+        "sha256": "53d9ed37de62081ade243bd28766b31abd9616501fa71876aeebeb372c8b1507",
+        "custody": "original local private evidence; provider identifiers omitted"
+      },
+      "J2.receipt.json": {
+        "bytes": 3046,
+        "sha256": "1652b5319948b1affc2a15c8032eb07cc25c24fd2ba01b82947507b2b1dc297d",
+        "custody": "original local private evidence; provider identifiers omitted"
+      }
+    }
+  },
+  "limits": [
+    "Each native candidate is scoped to the exact partial unit and isolated corpus path; neither proves whole-S5 completeness.",
+    "reference_commit_verification=external-capture-evidence-required; source blobs and donor references checked separately.",
+    "Prepare does not constitute binding approval, policy authorization, publication, read/index proof or production activation.",
+    "Reconstruct UTF-8 file bytes at paths after omni-corpus/ or nix-corpus/ in a fresh isolated baseline; prepared IDs are path-specific and require re-prepare for another root."
+  ],
+  "parts": [
+    {
+      "path": "partial-prepare-part-01.json",
+      "byte_length": 153718,
+      "sha256": "d11b28a961637323e2cc9f22b1e5f342f5eae3399689b286dc512d4dd7db3445",
+      "file_count": 5
+    },
+    {
+      "path": "partial-prepare-part-02.json",
+      "byte_length": 141032,
+      "sha256": "31cbbfa76718f3aac7d92027bd9eed675af7c2dca5ee567149be93c16d37ae91",
+      "file_count": 3
+    },
+    {
+      "path": "partial-prepare-part-03.json",
+      "byte_length": 146354,
+      "sha256": "e990fdb04488b1b6583aa4f742758d707444d3ae789fd90a77360b5fd01fdd74",
+      "file_count": 24
+    },
+    {
+      "path": "partial-prepare-part-04.json",
+      "byte_length": 101857,
+      "sha256": "96c54a719d7b8d69925f23f87372cdc14448c81964d24aae6954ea3f2040a455",
+      "file_count": 4
+    },
+    {
+      "path": "partial-prepare-part-05.json",
+      "byte_length": 100825,
+      "sha256": "d559c172724f17d2ba4bd751812bcac4a2e8438cceb504d3feffa19f394dda3d",
+      "file_count": 1
+    },
+    {
+      "path": "partial-prepare-part-06.json",
+      "byte_length": 100843,
+      "sha256": "37d17eb228a14f3e05fae5058d7951fecfae1cb7b8fc271d24b96eac1c2020a5",
+      "file_count": 1
+    },
+    {
+      "path": "partial-prepare-part-07.json",
+      "byte_length": 131831,
+      "sha256": "ea008b43c8852df3700a93b4216847036f86fb5b73ed85134ee81e5d0201b0bc",
+      "file_count": 2
+    },
+    {
+      "path": "partial-prepare-part-08.json",
+      "byte_length": 111334,
+      "sha256": "8b07fca9c50a7fe1ef91d3bb81ee0a3b9d0c2e2d814f1fd7755b1ef241b75692",
+      "file_count": 2
+    }
+  ]
+}
