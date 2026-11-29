@@ -386,12 +386,13 @@ const quarantineDisposeAvailable = () => typeof load().quarantineDispose === "fu
 const quarantineDisposeBatchAvailable = () => typeof load().quarantineDisposeBatch === "function";
 const protectProcessMemory = () => load().protectProcessMemory?.() === true;
 const socketPeerIdentity = (fd) => Number.isSafeInteger(fd) && fd >= 0 ? load().socketPeerIdentity?.(fd) : undefined;
+const socketPeerAvailable = () => load().socketPeerAvailable?.() === true && typeof load().socketPeerIdentity === "function";
 
 module.exports = {
   protectedBlobAvailable, protectedBlobIdentity, protectedBlobPublish, protectedBlobRead,
   quarantineProtectedAvailable, quarantineProtectedInspect, quarantineProtectedOccupied, quarantineProtectedRename, quarantineProtectedRestore, quarantineProtectedRestoreAvailable,
   quarantineProtectedDisposeBatch, quarantineProtectedDisposeBatchAvailable,
   quarantineDisposeBatch, quarantineDisposeBatchAvailable,
-  run, spawn, configure, OmniError, protectProcessMemory, socketPeerIdentity, quarantineIdentity, quarantineInspect, quarantineRename,
+  run, spawn, configure, OmniError, protectProcessMemory, socketPeerIdentity, socketPeerAvailable, quarantineIdentity, quarantineInspect, quarantineRename,
   quarantineDispose, quarantineDisposeAvailable, quarantineRenameExclusive, quarantineRenameExclusiveAvailable,
 };

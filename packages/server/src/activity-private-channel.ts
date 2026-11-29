@@ -53,7 +53,6 @@ export async function acquire(
   restore?: ActivityRestoreService.Interface,
   stopQuery?: StopQueryFactory,
   stopCredential?: ReturnType<typeof ActivityStopCredential.make>,
-  stopCredentialCaller?: (request: Request) => ActivityStopCredential.Identity | undefined,
 ): Promise<HttpExtension> {
   const frame = new Uint8Array(ActivityPrivateChannel.sessionFrameBytes)
   const channel = await new Promise<{ key: Uint8Array; sidecarSessionID: string | undefined; humanID: string | undefined }>((resolve, reject) => {
@@ -138,17 +137,6 @@ export async function acquire(
         } })
       }
       const endpoint = url.pathname
-      if (endpoint === ActivityPrivateChannel.stopCredentialConsumePath) {
-        if (!stopCredential || !claimCredential || !stopCredentialCaller) return forbidden()
-        const body = await readBody(request)
-        if (body === undefined || request.signal.aborted) return forbidden()
-        const decoded = decodeStopCredential(parseBody(body), true)
-        if (!decoded || !("token" in decoded)) return forbidden()
-        const caller = stopCredentialCaller(request)
-        if (!caller) return forbidden()
-        const accepted = await stopCredential.consume(decoded, caller)
-        return new Response(null, { status: accepted ? 204 : 403, headers: { "cache-control": "no-store" } })
-      }
       const armPath = endpoint === ActivityPrivateChannel.inspectArmPath ||
         endpoint === ActivityPrivateChannel.previewPath || endpoint === ActivityPrivateChannel.confirmPath
       const applyPath = endpoint === ActivityPrivateChannel.applyStatePath ||

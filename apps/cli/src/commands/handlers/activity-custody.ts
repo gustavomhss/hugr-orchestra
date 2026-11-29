@@ -1,5 +1,5 @@
 import { constants, type Stats } from "node:fs"
-import { chmod, lstat, mkdir, open, readFile, statfs } from "node:fs/promises"
+import { chmod, lstat, mkdir, open, readFile, statfs, unlink } from "node:fs/promises"
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http"
 import type { Socket } from "node:net"
 import path from "node:path"
@@ -19,7 +19,7 @@ export async function launch(args: readonly string[]) {
   const root = args[args.indexOf("--root") + 1]!
   const socket = args[args.indexOf("--socket") + 1]!
   if (!isCanonical(root) || !isCanonical(socket) || !socket.startsWith("/run/") ||
-    path.dirname(socket) === "/run" || Buffer.byteLength(socket) > 107)
+    path.dirname(socket) === "/run" || Buffer.byteLength(socket + ".stop") > 107)
     throw new Error(usage)
 
   await protectedParents(root)
@@ -75,7 +75,6 @@ export async function launch(args: readonly string[]) {
   const { ActivityArmObjects } = await import("@orchestra/core/activity-arm-objects")
   const { ActivityCustodyProvision } = await import("@orchestra/core/activity-custody-provision")
   const { ActivityStopCredential } = await import("@orchestra/core/activity-stop-credential")
-  const { ActivityStopBootstrap } = await import("@orchestra/core/activity-stop-bootstrap")
   const { ActivityPrivateChannelServer } = await import("@orchestra/server/activity-private-channel")
   const { LayerNode } = await import("@orchestra/core/effect/layer-node")
   const { AppProcess } = await import("@orchestra/core/process")
@@ -103,8 +102,8 @@ export async function launch(args: readonly string[]) {
     const emptyAuthority = yield* Effect.promise(() => ActivityEmptyLinux.open(root, registeredWorktrees))
     const empty = emptyAuthority ? ActivityEmptyLedger.make(database, { empty: emptyAuthority }) : undefined
     // Limit the signed response to operations provided by this custody process.
-    const peers = new WeakMap<Request, { pid: number; startTicks: string }>()
     const readPeer = yield* Effect.promise(() => Omni.socketPeerIdentityReader())
+    const stopCredential = ActivityStopCredential.make()
     const extension = yield* Effect.tryPromise((signal) => ActivityPrivateChannelServer.acquire(
       process.stdin, signal, arm, undefined, empty, undefined, {
         ...apply,
@@ -116,9 +115,72 @@ export async function launch(args: readonly string[]) {
       (fingerprint) => claimCredential(root, fingerprint),
       restore,
       undefined,
-      ActivityStopCredential.make(),
-      (request) => peers.get(request),
+      readPeer ? stopCredential : undefined,
     ))
+    if (readPeer) {
+    const stopPath = socket + ".stop"
+    if (yield* Effect.tryPromise(() => missingOrStat(stopPath)))
+      return yield* Effect.fail(new Error("Activity custody Stop socket already exists. The service owner handles stale sockets."))
+    const stopConnections = new Map<object, {
+      readonly peer: { pid: number; startTicks: string }
+      readonly timer: ReturnType<typeof setTimeout>
+      readonly chunks: Uint8Array[]
+      size: number
+      busy: boolean
+    }>()
+    const stopTasks = new Set<Promise<void>>()
+    const stopServer = yield* Effect.try(() => Bun.listen({
+      unix: stopPath,
+      socket: {
+        open(connection) {
+          const peer = readPeer(connection.fd)
+          if (!peer || stopConnections.size >= 32) { connection.end("0"); return }
+          const timer = setTimeout(() => connection.terminate(), 5_000)
+          stopConnections.set(connection, { peer, timer, chunks: [], size: 0, busy: false })
+        },
+        data(connection, bytes) {
+          const state = stopConnections.get(connection)
+          if (!state || state.busy) return
+          state.size += bytes.length
+          if (state.size > 1024) { state.busy = true; connection.end("0"); return }
+          state.chunks.push(Uint8Array.from(bytes))
+          const newline = bytes.indexOf(10)
+          if (newline < 0) return
+          state.busy = true
+          if (newline !== bytes.length - 1) { connection.end("0"); return }
+          const task = (async () => {
+            try {
+              const text = new TextDecoder("utf-8", { fatal: true }).decode(Buffer.concat(state.chunks))
+              const request = ActivityStopCredential.decodeConsume(JSON.parse(text.slice(0, -1)))
+              const accepted = request && await stopCredential.consume(request, state.peer)
+              connection.end(accepted ? "1" : "0")
+            } catch {
+              connection.end("0")
+            }
+          })().finally(() => stopTasks.delete(task))
+          stopTasks.add(task)
+        },
+        close(connection) {
+          const state = stopConnections.get(connection)
+          if (!state) return
+          clearTimeout(state.timer)
+          stopConnections.delete(connection)
+        },
+        error(connection) { connection.terminate() },
+      },
+    }))
+    const stopIdentity: { value?: Stats } = {}
+    yield* Effect.addFinalizer(() => Effect.promise(async () => {
+      stopServer.stop(true)
+      for (const state of stopConnections.values()) clearTimeout(state.timer)
+      await Promise.allSettled(stopTasks)
+      const current = await missingOrStat(stopPath)
+      if (current && stopIdentity.value && current.dev === stopIdentity.value.dev && current.ino === stopIdentity.value.ino && current.isSocket())
+        await unlink(stopPath)
+    }))
+    stopIdentity.value = yield* Effect.tryPromise(() => lstat(stopPath))
+    yield* Effect.tryPromise(() => chmod(stopPath, 0o666))
+    }
     const connections = new Set<Socket>()
     const requests = new Set<Promise<void>>()
     const server = createServer({
@@ -127,8 +189,7 @@ export async function launch(args: readonly string[]) {
       connectionsCheckingInterval: 1_000,
       maxHeaderSize: 8_192,
     }, (input, output) => {
-      const task = respond(input, output, extension.handler, ActivityPrivateChannelServer.maxBodyBytes,
-        input.url === ActivityStopBootstrap.consumePath ? readPeer : undefined, peers)
+      const task = respond(input, output, extension.handler, ActivityPrivateChannelServer.maxBodyBytes)
         .finally(() => requests.delete(task))
       requests.add(task)
     })
@@ -163,16 +224,10 @@ async function respond(
   output: ServerResponse,
   handler: (request: Request) => Promise<Response | undefined> | Response | undefined,
   maxBodyBytes: number,
-  readPeer: ((fd: number) => { pid: number; startTicks: string } | undefined) | undefined,
-  peers: WeakMap<Request, { pid: number; startTicks: string }>,
 ) {
   const abort = new AbortController()
   output.once("close", () => abort.abort())
   try {
-    const handle: unknown = readPeer ? Reflect.get(input.socket, "_handle") : undefined
-    const handleFD: unknown = handle && typeof handle === "object" ? Reflect.get(handle, "fd") : undefined
-    const fd: unknown = handleFD ?? (readPeer ? Reflect.get(input.socket, "fd") : undefined)
-    const peer = typeof fd === "number" && readPeer ? readPeer(fd) : undefined
     const size = input.headers["content-length"]
     if (input.method !== "POST" || !input.url?.startsWith("/") || input.headers["transfer-encoding"] ||
       (size !== undefined && (!/^\d+$/.test(size) || Number(size) > maxBodyBytes))) {
@@ -197,9 +252,7 @@ async function respond(
       if (offset !== data.length) throw new Error("Incomplete activity custody request")
       options.body = data
     }
-    const request = new Request("http://localhost" + input.url, options)
-    if (peer) peers.set(request, peer)
-    const response = await handler(request)
+    const response = await handler(new Request("http://localhost" + input.url, options))
     if (abort.signal.aborted) return
     if (!response) {
       output.writeHead(404, { connection: "close", "cache-control": "no-store" }).end()

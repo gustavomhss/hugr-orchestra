@@ -32,6 +32,29 @@ pub fn protect_process_memory() -> bool {
     crate::client::protect_process_memory::protect()
 }
 
+/// Tests Linux peer-pidfd support without requiring a non-root peer.
+#[cfg(target_os = "linux")]
+pub fn socket_peer_available() -> bool {
+    use std::os::fd::{AsRawFd, FromRawFd, OwnedFd};
+    // SAFETY: socketpair writes two owned descriptors; getsockopt writes to the supplied buffers.
+    unsafe {
+        let mut sockets = [-1; 2];
+        if libc::socketpair(libc::AF_UNIX, libc::SOCK_STREAM | libc::SOCK_CLOEXEC, 0, sockets.as_mut_ptr()) != 0 {
+            return false;
+        }
+        let first = OwnedFd::from_raw_fd(sockets[0]);
+        let _second = OwnedFd::from_raw_fd(sockets[1]);
+        let mut pidfd: libc::c_int = -1;
+        let mut size = std::mem::size_of::<libc::c_int>() as libc::socklen_t;
+        if libc::getsockopt(first.as_raw_fd(), libc::SOL_SOCKET, 77, (&raw mut pidfd).cast(), &raw mut size) != 0 {
+            return false;
+        }
+        if pidfd < 0 { return false; }
+        let _pidfd = OwnedFd::from_raw_fd(pidfd);
+        size as usize == std::mem::size_of::<libc::c_int>()
+    }
+}
+
 /// Pins the Unix socket peer while reading its Linux process birth identity.
 #[cfg(target_os = "linux")]
 pub fn socket_peer_identity(fd: i32) -> Option<String> {

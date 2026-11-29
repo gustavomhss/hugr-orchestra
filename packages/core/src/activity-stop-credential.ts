@@ -15,6 +15,18 @@ const sessionID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a
 const digest = /^[0-9a-f]{64}$/
 const ticks = /^[1-9][0-9]{0,19}$/
 
+export function decodeConsume(value: unknown): Consume | undefined {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return undefined
+  const record = value as Record<string, unknown>
+  const keys = ["sidecarSessionID", "pid", "startTicks", "previewDigest", "token"]
+  if (Object.keys(record).length !== keys.length || keys.some((key) => !Object.hasOwn(record, key)) ||
+    typeof record.sidecarSessionID !== "string" || typeof record.pid !== "number" || typeof record.startTicks !== "string" ||
+    typeof record.previewDigest !== "string" || typeof record.token !== "string") return undefined
+  const result = { sidecarSessionID: record.sidecarSessionID, pid: record.pid, startTicks: record.startTicks,
+    previewDigest: record.previewDigest, token: record.token }
+  return validScope(result) && digest.test(result.token) ? result : undefined
+}
+
 /**
  * Broker-local, ephemeral authorization. Only the authenticated Desktop may issue.
  * The transport must independently authenticate `caller`; request-body identity is not proof

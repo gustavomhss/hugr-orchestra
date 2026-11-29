@@ -52,7 +52,8 @@ export async function protectProcessMemory() {
 export async function socketPeerIdentityReader() {
   if (process.platform !== "linux") return undefined
   const binding = await load()
-  if (!("socketPeerIdentity" in binding) || typeof binding.socketPeerIdentity !== "function") return undefined
+  if (!("socketPeerAvailable" in binding) || typeof binding.socketPeerAvailable !== "function" ||
+    binding.socketPeerAvailable() !== true || !("socketPeerIdentity" in binding) || typeof binding.socketPeerIdentity !== "function") return undefined
   const read = binding.socketPeerIdentity
   return (fd: number) => {
     if (!Number.isSafeInteger(fd) || fd < 0) return undefined
