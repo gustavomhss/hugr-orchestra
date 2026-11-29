@@ -354,7 +354,7 @@ jobs:
           fi
           if [[ ! -f "$RUNNER_TEMP/capture/stop/stop.jsonl" && "$STOP_RUN" != "$GITHUB_RUN_ID" ]]; then
             job="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$STOP_RUN/jobs" --jq '.jobs[] | select(.name=="desktop-linux-sidecar") | .id')"
-            gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$job/logs" > "$RUNNER_TEMP/capture/stop/stop.log"
+            gh api --allow-escape-sequences "repos/$GITHUB_REPOSITORY/actions/jobs/$job/logs" > "$RUNNER_TEMP/capture/stop/stop.log"
           fi
           python3 .github/scripts/assemble-activity-demo.py "$RUNNER_TEMP/capture" "$RUNNER_TEMP/activity-monitor-desktop"
       - name: Publish Activity Monitor Desktop demonstration
