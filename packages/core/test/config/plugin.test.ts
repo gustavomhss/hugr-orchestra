@@ -1,5 +1,6 @@
 import path from "path"
-import { cp, mkdir, realpath, symlink } from "fs/promises"
+import { cp, mkdir, realpath } from "fs/promises"
+import { createRequire } from "node:module"
 import { afterAll, beforeAll, describe, expect } from "bun:test"
 import { Effect, Schema } from "effect"
 import { AgentV2 } from "@orchestra/core/agent"
@@ -20,8 +21,7 @@ const it = testEffect(PluginTestLayer)
 const decode = Schema.decodeUnknownSync(Config.Info)
 
 // Admission writes SDK bridges into a plugin's source envelope and into absent ancestor namespaces, so the
-// fixtures run from a temporary tree, never the checkout. Only the Effect plugin gets `effect` installed beside
-// it, like a real plugin: admitting that link inventories its installed namespaces and takes seconds.
+// fixtures run from a temporary tree. The Effect plugin has its own installed dependency closure.
 const tmp = tmpdir()
 const staged = { root: "" }
 const dir = () => path.join(staged.root, "config")
@@ -32,17 +32,12 @@ beforeAll(async () => {
   staged.root = (await tmp).path
   await cp(path.join(import.meta.dir, "../plugin/fixtures"), path.join(staged.root, "plugin", "fixtures"), { recursive: true })
   await cp(path.join(import.meta.dir, "fixtures"), path.join(dir(), "fixtures"), { recursive: true })
-  await mkdir(path.join(staged.root, "effect", "node_modules"), { recursive: true })
+  await mkdir(path.join(staged.root, "effect"), { recursive: true })
   await cp(
     path.join(import.meta.dir, "../plugin/fixtures/config-effect-plugin.ts"),
     path.join(staged.root, "effect", "config-effect-plugin.ts"),
   )
-  await symlink(
-    // Resolve rather than assume packages/core/node_modules/effect: the Windows install hoists it elsewhere.
-    await realpath(path.dirname(Bun.resolveSync("effect/package.json", import.meta.dir))),
-    path.join(staged.root, "effect", "node_modules", "effect"),
-    "junction",
-  )
+  await stageEffectDependencies(path.join(staged.root, "effect", "node_modules"))
 })
 
 afterAll(async () => {
@@ -340,3 +335,35 @@ const waitForAgent = Effect.fnUntraced(function* (agents: AgentV2.Interface, id:
   }
   return yield* Effect.die(`Timed out waiting for agent ${id}`)
 })
+
+async function stageEffectDependencies(destination: string) {
+  // A junction into the checkout admits the checkout's entire hoisted dependency namespace.
+  const sources = new Map([["effect", await realpath(path.dirname(Bun.resolveSync("effect/package.json", import.meta.dir)))]])
+  for (const directory of sources.values()) {
+    const manifest = path.join(directory, "package.json")
+    const info: { dependencies?: Record<string, string>; optionalDependencies?: Record<string, string> } = await Bun.file(manifest).json()
+    const resolve = createRequire(manifest).resolve
+    for (const name of Object.keys({ ...info.dependencies, ...info.optionalDependencies })) {
+      const candidates = resolve.paths(name) ?? []
+      const matches = await Promise.all(candidates.map(async (modules) => {
+        const folder = path.join(modules, name)
+        if (await Bun.file(path.join(folder, "package.json")).exists()) return folder
+      }))
+      const match = matches.find((folder) => folder !== undefined)
+      if (!match) {
+        if (info.optionalDependencies?.[name]) continue
+        throw new Error(`Missing Effect fixture dependency: ${name}`)
+      }
+      const actual = await realpath(match)
+      const previous = sources.get(name)
+      if (previous && previous !== actual) throw new Error(`Effect fixture dependency needs distinct versions: ${name}`)
+      sources.set(name, actual)
+    }
+  }
+  await Promise.all([...sources].map(([name, source]) =>
+    cp(source, path.join(destination, name), {
+      recursive: true,
+      filter: (file) => !path.relative(source, file).split(path.sep).includes("node_modules"),
+    }),
+  ))
+}
