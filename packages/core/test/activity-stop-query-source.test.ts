@@ -43,6 +43,14 @@ describe("stop query source", () => {
     expect(validCalls).toBeGreaterThan(0)
     expect(released).toBe(3)
   })
+  test("refuses the whole batch when any tree inventory does not match", async () => {
+    const read = ActivityStopQuerySource.make({
+      acquire: async () => ({ scope, records: [...records, { ...records[0], recordID: "two", treeID: "tree-two" }],
+        complete: true, valid: async () => true, release: async () => {} }),
+      inventory: async (recordID) => recordID === "one" ? inventory : { ...inventory, recordID: "two" },
+    })
+    expect(await read(scope)).toBeUndefined()
+  })
   test("refuses unavailable leases, missing names and suspended records", async () => {
     const unavailable = ActivityStopQuerySource.make({ acquire: async () => undefined, inventory: async () => inventory })
     expect(await unavailable(scope)).toBeUndefined()
