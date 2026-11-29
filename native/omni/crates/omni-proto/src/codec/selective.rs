@@ -1,6 +1,6 @@
 //! Codec for Windows selective process control messages.
 
-use crate::{ControlMember, FreezeOutcome, Msg, ProtoError, SelectiveStopOutcome};
+use crate::{ControlBatchTarget, ControlMember, FreezeOutcome, Msg, ProtoError, SelectiveStopOutcome};
 
 use super::len;
 use super::wire::{Reader, Writer};
@@ -11,6 +11,9 @@ pub(super) const CONTROL_MEMBERS: u8 = 0x89;
 pub(super) const CONTROL_RESULTS: u8 = 0x8a;
 pub(super) const CONTROL_FREEZE: u8 = 0x0b;
 pub(super) const CONTROL_FREEZE_RESULT: u8 = 0x8b;
+pub(super) const CONTROL_STOP_BATCH: u8 = 0x0c;
+pub(super) const CONTROL_STOP_BATCH_RESULTS: u8 = 0x8c;
+const MAX_BATCH: usize = 64;
 const MAX_MEMBERS: usize = 256;
 
 pub(super) fn encode_list(w: &mut Writer, req: u64, id: u64) {
@@ -157,3 +160,82 @@ fn member_count(r: &mut Reader<'_>, nonempty: bool, item_size: usize) -> Result<
 
 #[cfg(test)]
 mod tests;
+
+// Batch frames are bounded and exact before allocating their decoded vectors.
+pub(super) fn encode_stop_batch(w: &mut Writer, req: u64, targets: &[ControlBatchTarget]) -> Result<(), ProtoError> {
+    batch_count(targets.len(), true)?;
+    for (index, target) in targets.iter().enumerate() {
+        if target.id == 0
+            || target.member.pid == 0
+            || targets[..index]
+                .iter()
+                .any(|earlier| earlier.id == target.id || earlier.member.pid == target.member.pid)
+        {
+            return Err(ProtoError("invalid or duplicate batch target".into()));
+        }
+    }
+    w.u8(CONTROL_STOP_BATCH).u64(req).u32(len(targets.len())?);
+    for target in targets {
+        w.u64(target.id).u32(target.member.pid).u64(target.member.birth);
+    }
+    Ok(())
+}
+
+pub(super) fn encode_batch_results(
+    w: &mut Writer,
+    req: u64,
+    outcomes: &[SelectiveStopOutcome],
+) -> Result<(), ProtoError> {
+    batch_count(outcomes.len(), false)?;
+    w.u8(CONTROL_STOP_BATCH_RESULTS).u64(req).u32(len(outcomes.len())?);
+    for outcome in outcomes {
+        w.bool(*outcome == SelectiveStopOutcome::Exited);
+    }
+    Ok(())
+}
+
+pub(super) fn decode_stop_batch(r: &mut Reader<'_>) -> Result<Msg, ProtoError> {
+    let req = r.u64()?;
+    let count = r.u32()? as usize;
+    batch_count(count, true)?;
+    if r.remaining() != count * 20 {
+        return Err(ProtoError("invalid batch target frame length".into()));
+    }
+    let mut targets: Vec<ControlBatchTarget> = Vec::with_capacity(count);
+    for _ in 0..count {
+        let target = ControlBatchTarget {
+            id: r.u64()?,
+            member: ControlMember {
+                pid: r.u32()?,
+                birth: r.u64()?,
+            },
+        };
+        targets.push(target);
+    }
+    Ok(Msg::ControlStopBatch { req, targets })
+}
+
+pub(super) fn decode_batch_results(r: &mut Reader<'_>) -> Result<Msg, ProtoError> {
+    let req = r.u64()?;
+    let count = r.u32()? as usize;
+    batch_count(count, false)?;
+    if r.remaining() != count {
+        return Err(ProtoError("invalid batch results frame length".into()));
+    }
+    let mut outcomes = Vec::with_capacity(count);
+    for _ in 0..count {
+        outcomes.push(if r.bool()? {
+            SelectiveStopOutcome::Exited
+        } else {
+            SelectiveStopOutcome::Unknown
+        });
+    }
+    Ok(Msg::ControlStopBatchResults { req, outcomes })
+}
+
+fn batch_count(count: usize, nonempty: bool) -> Result<(), ProtoError> {
+    if count > MAX_BATCH || (nonempty && count == 0) {
+        return Err(ProtoError("invalid batch count".into()));
+    }
+    Ok(())
+}
