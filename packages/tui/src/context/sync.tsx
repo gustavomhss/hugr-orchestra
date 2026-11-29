@@ -234,18 +234,15 @@ export const {
     const compacting = new Set<string>()
 
     function projectHistory(sessionID: string, touchedID?: string) {
-      const next = (history.get(sessionID) ?? []).toReversed()
+      const newest = history.get(sessionID) ?? []
       const current = store.message[sessionID]
-      const index = touchedID ? next.findIndex((message) => message.id === touchedID) : -1
-      // A token updates one message. Reconciling the whole list walked every visible row on each delta.
+      // History is newest-first. The store is that list reversed, so a hit near the head is the tail of the store.
+      const newestIndex = touchedID === undefined ? -1 : newest.findIndex((message) => message.id === touchedID)
+      const index = newestIndex < 0 ? -1 : newest.length - 1 - newestIndex
+      const message = newestIndex < 0 ? undefined : newest[newestIndex]
       // Length stays 100 when a new row evicts the oldest, so the index also has to be that same id.
-      if (!current || index < 0 || current.length !== next.length || current[index]?.id !== next[index]?.id) {
-        setStore("message", sessionID, reconcile(next))
-        return
-      }
-      const message = next[index]
-      if (!message) {
-        setStore("message", sessionID, reconcile(next))
+      if (!current || !message || index < 0 || current.length !== newest.length || current[index]?.id !== message.id) {
+        setStore("message", sessionID, reconcile(newest.toReversed()))
         return
       }
       setStore("message", sessionID, index, reconcile(message))
@@ -274,12 +271,18 @@ export const {
       if (!history.has(sessionID) && !hydratingSessions.has(sessionID)) return
       const messages = history.get(sessionID) ?? []
       if (!applyEvent(messages, event)) return
-      history.set(sessionID, messages.slice(0, 100))
+      if (messages.length > 100) messages.length = 100
+      history.set(sessionID, messages)
+      const shellID =
+        event.type === "session.next.shell.ended"
+          ? messages.find((item) => item.type === "shell" && item.callID === event.data.callID)?.id
+          : undefined
       ;(hydratingSessions.get(sessionID) ?? pendingHistoryChanges.get(sessionID))?.add(
-        ("assistantMessageID" in event.data ? event.data.assistantMessageID : undefined) ?? messages[0].id,
+        ("assistantMessageID" in event.data ? event.data.assistantMessageID : undefined) ?? shellID ?? messages[0].id,
       )
       if (store.message[sessionID] === undefined && hydratingSessions.has(sessionID)) return
-      const touched = "assistantMessageID" in event.data ? event.data.assistantMessageID : undefined
+      const touched =
+        shellID ?? ("assistantMessageID" in event.data ? event.data.assistantMessageID : undefined)
       projectHistory(sessionID, touched)
       if (event.type === "session.next.step.ended") void refreshDiff(sessionID)
     }

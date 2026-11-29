@@ -91,15 +91,11 @@ export function make(now: () => number = Date.now, platform: NodeJS.Platform = p
     }
     // Older installed bindings cannot safely perform this observation.
     const timer = { id: undefined as ReturnType<typeof setTimeout> | undefined }
-    entry.sampling = Promise.race([
-      Promise.resolve().then(() => {
-        const tree = child as Child & { observeTree?: () => Promise<{ members: ActivityMonitor.Member[]; physicalFootprintBytes?: number; footprintIdentity?: string }> }
-        return tree.observeTree ? tree.observeTree() : child.observeProcesses().then((members) => ({ members, physicalFootprintBytes: undefined, footprintIdentity: undefined }))
-      }),
-      new Promise<never>((_, reject) => {
-        timer.id = setTimeout(() => reject(new Error("Process observation timed out")), 2000)
-      }),
-    ])
+    const observation = Promise.resolve().then(() => {
+      const tree = child as Child & { observeTree?: () => Promise<{ members: ActivityMonitor.Member[]; physicalFootprintBytes?: number; footprintIdentity?: string }> }
+      return tree.observeTree ? tree.observeTree() : child.observeProcesses().then((members) => ({ members, physicalFootprintBytes: undefined, footprintIdentity: undefined }))
+    })
+    const settled = observation
       .then(
         (observation) => {
           const sampledAt = now()
@@ -147,7 +143,15 @@ export function make(now: () => number = Date.now, platform: NodeJS.Platform = p
         clearTimeout(timer.id)
         entry.sampling = undefined
       })
-    return entry.sampling
+    // The caller may stop waiting. The native walk still owns the slot until it settles,
+    // so a second inspect joins this promise instead of starting another enumeration.
+    entry.sampling = settled
+    return Promise.race([
+      settled,
+      new Promise<void>((resolve) => {
+        timer.id = setTimeout(resolve, 2000)
+      }),
+    ])
   }
 
   function snapshot(): ActivityMonitor.Snapshot {
