@@ -123,7 +123,7 @@ test("authenticated provisioning opts in before first publication and rejects co
   await Effect.runPromise(Effect.gen(function* () {
     const database = yield* Database.Service
     const placement = ArtifactWorktreePlacement.make(database)
-    const target = { registrationID: "protected-registration", projectID: "protected-project",
+    const target = { registrationID: "protected-registration", projectID: Project.ID.make("protected-project"),
       directory: path.join(directory.path, "worktree"), repository: path.join(directory.path, "repository") }
     const owner = { projectID: Project.ID.global, location: { directory: AbsolutePath.make(target.directory) },
       sessionID: SessionID.create(), agentID: Agent.ID.make("actor") }
