@@ -49,10 +49,21 @@ export function isShellTool(tool: string) {
 // The live projection also indexes its synthetic assistant in the message source
 // list. The raw shell already projects that assistant; emitting both duplicates
 // the same part/virtual row identity. Historical real assistants remain intact.
+let shellSource: SessionMessageInfo[] | undefined
+let shellVisible: SessionMessageInfo[] | undefined
+
 export function withoutShellProjections(messages: SessionMessageInfo[]) {
-  const shells = new Set(messages.flatMap((message) => (message.type === "shell" ? [`${message.id}:assistant`] : [])))
-  if (shells.size === 0) return messages
-  return messages.filter((message) => message.type !== "assistant" || !shells.has(message.id))
+  if (messages === shellSource && shellVisible) return shellVisible
+  let shells: Set<string> | undefined
+  for (const message of messages) {
+    if (message.type !== "shell") continue
+    shells ??= new Set()
+    shells.add(`${message.id}:assistant`)
+  }
+  const visible = shells ? messages.filter((message) => message.type !== "assistant" || !shells.has(message.id)) : messages
+  shellSource = messages
+  shellVisible = visible
+  return visible
 }
 
 // The output tab shows the same retained output; parsing reads state.output only

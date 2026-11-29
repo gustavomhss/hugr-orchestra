@@ -36,7 +36,9 @@ test("raw shells project once even when the live bridge also indexes a synthetic
     time: { created: 2 },
   } satisfies SessionMessageInfo
   const source = [assistant, shell, { ...assistant, id: `${shell.id}:assistant` }]
-  expect(withoutShellProjections(source)).toEqual([assistant, shell])
+  const stripped = withoutShellProjections(source)
+  expect(stripped).toEqual([assistant, shell])
+  expect(withoutShellProjections(source)).toBe(stripped)
   const untouched = [assistant]
   expect(withoutShellProjections(untouched)).toBe(untouched)
 })
