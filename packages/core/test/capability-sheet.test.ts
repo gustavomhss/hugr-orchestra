@@ -88,9 +88,10 @@ describe("native XLSX custody producer", () => {
       registration_id: "sheet-custody", strategy: "git_worktree" }).run()
     const saved = new Map<string, Uint8Array>()
     let writes = 0
+    let allowed = false
     const key = crypto.getRandomValues(new Uint8Array(32))
     const handler = ArtifactCustodyChannel.handler(key, {
-      async authorize(input) { return input.registrationID === "sheet-custody" && input.projectID === current.project.id && input.directory === current.directory },
+      async authorize(input) { return allowed && input.registrationID === "sheet-custody" && input.projectID === current.project.id && input.directory === current.directory },
       async publish(input) { writes++; saved.set(input.hash, input.data.slice()); return "published" },
       async read(input) { const bytes = saved.get(input.hash); if (!bytes) throw new Error("missing"); return bytes.slice() },
     })
@@ -101,7 +102,7 @@ describe("native XLSX custody producer", () => {
     const closed = yield* f.invoke(sheets.sheet_edit, tiny)
     expect((yield* ArtifactWorktreePlacement.make(f.database).resolve(ref(closed))).state).toBe("global")
     expect(writes).toBe(0)
-    expect(yield* ArtifactWorktreePlacement.make(f.database).optIn("sheet-custody")).toBe(true)
+    allowed = true
     const created = yield* f.invoke(sheets.sheet_edit, tiny)
     expect((yield* ArtifactWorktreePlacement.make(f.database).resolve(ref(created))).state).toBe("worktree")
     expect(writes).toBe(1)
@@ -109,6 +110,11 @@ describe("native XLSX custody producer", () => {
     const workbook = new Workbook()
     yield* Effect.promise(() => workbook.xlsx.load(new Uint8Array(content.data).buffer))
     expect(workbook.getWorksheet("Data")?.getCell("A2").value).toBe("00123")
+    allowed = false
+    const rejected = yield* f.invoke(sheets.sheet_edit, { format: "xlsx", operation: "edit", artifact: ref(created),
+      expectedRevision: 0, sheet: "Data", cells: [] }).pipe(Effect.flip)
+    expect(rejected.message).toContain("artifact_unavailable")
+    expect(writes).toBe(1)
     const unavailable = yield* CapabilityArtifacts.make({ root: options.root })
     expect(yield* CapabilityInvocation.withContext(f.binding, unavailable.read(f.context, ref(created))).pipe(Effect.flip))
       .toMatchObject({ code: "artifact_unavailable" })

@@ -153,14 +153,21 @@ export const make = (options: Options = {}) => Effect.gen(function* () {
     if (used + input.data.byteLength + jsonBytes(input.metadata) > quota) return yield* quotaFailure()
     yield* Effect.forEach(required, (requirement) => checkSelection(tx, context, issued.owner, requirement, credentials))
     // Policy holds actor state before the SQLite writer; GC cannot remove publication before insertion.
-    const registrationID = useWorktree ? yield* settings.placement.selected(tx, issued.owner) : undefined
+    const selected = useWorktree ? yield* settings.placement.selected(tx, issued.owner) : undefined
+    const candidate = useWorktree && !selected && options.worktree?.authorize
+      ? yield* settings.placement.candidate(tx, issued.owner) : undefined
+    const proposed = selected ?? candidate
+    const admitted = proposed && options.worktree?.authorize ? yield* Effect.tryPromise({
+      try: () => options.worktree!.authorize!({ registrationID: proposed,
+        projectID: issued.owner.projectID, directory: issued.owner.location.directory }),
+      catch: () => failure("artifact_unavailable", "Worktree artifact authority is unavailable"),
+    }) : undefined
+    if (selected && admitted === false) return yield* failure("artifact_unavailable", "Worktree artifact registration is unavailable")
+    const registrationID = selected ?? (admitted ? candidate : undefined)
+    if (registrationID && candidate && !(yield* settings.placement.admit(tx, registrationID, issued.owner)))
+      return yield* failure("artifact_unavailable", "Worktree artifact binding changed")
     if (registrationID && !(yield* settings.placement.valid(tx, registrationID, issued.owner)))
       return yield* failure("artifact_unavailable", "Worktree artifact binding changed")
-    if (registrationID && options.worktree?.authorize) {
-      const allowed = yield* Effect.promise(() => options.worktree!.authorize!({ registrationID,
-        projectID: issued.owner.projectID, directory: issued.owner.location.directory }).catch(() => false))
-      if (!allowed) return yield* failure("artifact_unavailable", "Worktree artifact registration is unavailable")
-    }
     const hash = registrationID ? yield* settings.publishWorktree(registrationID, input) : yield* blobs.publish(input.data, input.mime)
     const record: Record = {
       ...ref, owner: issued.owner, producer: issued.invocation, mime: input.mime, kind: input.kind,

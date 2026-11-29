@@ -35,6 +35,27 @@ export function make(database: Database.Interface) {
         return true
       }), { behavior: "immediate" })
     },
+    candidate(tx: Transaction, owner: Capability.Owner) {
+      return Effect.gen(function* () {
+        if (owner.location.workspaceID !== undefined) return undefined
+        const row = yield* tx.select({ id: ProjectDirectoryTable.registration_id }).from(ProjectDirectoryTable)
+          .innerJoin(ProjectTable, eq(ProjectDirectoryTable.project_id, ProjectTable.id))
+          .where(and(eq(ProjectDirectoryTable.project_id, owner.projectID), eq(ProjectDirectoryTable.directory, owner.location.directory),
+            eq(ProjectDirectoryTable.strategy, "git_worktree"), eq(ProjectTable.vcs, "git"))).get()
+        if (!row?.id) return undefined
+        const worktree = yield* registration(tx, row.id)
+        return worktree && worktree.directory !== worktree.root ? row.id : undefined
+      })
+    },
+    admit(tx: Transaction, id: string, owner: Capability.Owner) {
+      return Effect.gen(function* () {
+        const worktree = yield* registration(tx, id)
+        if (!worktree || worktree.directory === worktree.root || worktree.projectID !== owner.projectID ||
+          worktree.directory !== owner.location.directory || owner.location.workspaceID !== undefined) return false
+        yield* tx.insert(ArtifactWorktreeOptInTable).values({ registration_id: id }).onConflictDoNothing().run()
+        return true
+      })
+    },
     selected(tx: Transaction, owner: Capability.Owner) {
       return Effect.gen(function* () {
         if (owner.location.workspaceID !== undefined) return undefined

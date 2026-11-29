@@ -28,7 +28,7 @@ An artifact marked **Not verified** was seen or acknowledged by the agent, but n
 
 ### Worktree placement
 
-Native PDF and spreadsheet artifacts normally use the installation's private artifact store. On an administrator-managed Linux custody installation, an administrator may explicitly opt a registered Git worktree into protected placement with a root-owned `artifact-registrations.json` entry. The entry must match an admitted custody registration, the project's worktree registration and the pinned worktree identity. The owned desktop server verifies that match with the custody service at startup; newly registered worktrees are picked up on the next start.
+Native PDF and spreadsheet artifacts normally use the installation's private artifact store. On an administrator-managed Linux custody installation, an administrator may explicitly opt a registered Git worktree into protected placement with a root-owned `artifact-registrations.json` entry. The entry must match an admitted custody registration, the project's worktree registration and the pinned worktree identity. The owned desktop server verifies that match with the custody service when a native artifact is published.
 
 This setting applies to new native PDF and spreadsheet revisions. Other artifacts and worktrees without an entry continue to use the private artifact store. If a worktree-bound revision or its custody service becomes unavailable, its content is unavailable until that authority is restored; Orchestra does not substitute a global copy.
 
