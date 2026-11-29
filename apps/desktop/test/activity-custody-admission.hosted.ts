@@ -71,9 +71,11 @@ export async function admit(input: {
         inspectUse: ActivityArmProof.inspectRegisteredCheckout,
       })
       const proof = yield* live.readCurrent(request)
-      const file = await open(path.join(input.root, "worktrees", "worktree", "tracked.fixture"), "r")
+      const file = yield* Effect.acquireRelease(
+        Effect.tryPromise(() => open(path.join(input.root, "worktrees", "worktree", "tracked.fixture"), "r")),
+        (handle) => Effect.promise(() => handle.close()),
+      )
       const inUse = yield* live.readCurrent(request)
-      await file.close()
       const unavailable = ActivityLandedEvidence.makeRegisteredCheckout({
         ...sourceOptions,
         inspectUse: async () => undefined,
