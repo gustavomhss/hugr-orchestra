@@ -10,8 +10,43 @@ import { expectSpawn } from "@orchestra/core/test/fixture/omni-expect"
 import { run, type Ctx } from "./fixture/lucy-engagement"
 import { cache, decoded, digest, receipt, request } from "./fixture/lucy-engagement-artifacts"
 import { accepted, observedVariants } from "./fixture/lucy-variants-assertions"
+import { completed, native } from "./fixture/lucy-history"
 import { data, fullSearch, nativeCalls, nativeSearches, nativeSearchResult, variantScript, type VariantTurn } from "./fixture/lucy-variants"
 import { candidate, hiddenPath, installSources, lineagePath, lineageSource, liveMarker, outsideMarker, pairSource } from "./fixture/lucy-variants-source"
+
+test("H08 variant receives its held entry and refuses lead skills and history in the native Session", () => {
+  expectSpawn(import.meta.path)
+  return Effect.runPromise(run((root) => {
+    const provider = variantScript({ override: (turn) => turn.kind === "variant-proposal" && turn.index === 0
+      ? nativeCalls([
+        { id: "variant_search", name: "code_search", input: fullSearch() },
+        { id: "held", name: "skill", input: { name: "lucy-audit-variant" } },
+        { id: "diligence", name: "skill", input: { name: "lucy-audit-diligence" } },
+        { id: "artifact", name: "skill", input: { name: "lucy-review-artifact" } },
+        { id: "history", name: "review_history", input: { op: "show", path: "src/a.ts" } },
+      ]) : undefined })
+    return root.open((host) => Effect.gen(function* () {
+      const input = request("variant-native-scope")
+      const report = decoded(yield* host.invoke(input))
+      expect(report.status).toBe("completed")
+      expect(provider.proposals).toHaveLength(1)
+      const proposal = provider.proposals[0]
+      expect(proposal.sessionID).not.toBe(report.sessionID)
+      expect(proposal.log.text).toContain('name="lucy-audit-variant"')
+      yield* completed(host, proposal.sessionID, "variant_search")
+      const events = yield* native(host, proposal.sessionID)
+      for (const id of ["held", "diligence", "artifact", "history"]) {
+        const event = events.find((item) => item.toolCallID === id)
+        expect(event?.state.status, event?.text).toBe("error")
+        expect(event?.providerExecuted).not.toBe(true)
+      }
+      expect(events.find((item) => item.toolCallID === "held")?.text).toContain("already in this Session's context")
+      for (const id of ["diligence", "artifact", "history"])
+        expect(events.find((item) => item.toolCallID === id)?.text).toContain("outside this Session's scope")
+      yield* observedVariants(host, input, yield* receipt(host, report))
+    }), { stream: provider.stream })
+  }))
+}, 150_000)
 
 test("three native generations preserve one deterministic lineage, distinct quote regions and captured authority through durable replay", () => {
   expectSpawn(import.meta.path)
