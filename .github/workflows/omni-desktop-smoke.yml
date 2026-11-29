@@ -10,6 +10,10 @@ on:
         description: Run the packaged Linux Activity Monitor proof
         type: boolean
         default: false
+      activity_monitor_demo:
+        description: Record protected Stop, Move, Restore and attestation in the packaged Linux Activity Monitor
+        type: boolean
+        default: false
       lucy_skills_only:
         description: Run the packaged Lucy skills proof instead of the omni lifecycle smokes
         type: boolean
@@ -28,11 +32,11 @@ jobs:
   # Linux producer builds all three, as runtime-products.yml does, with the omni pairs and tree-sitter
   # bundles built on their own hosts, and hands them to the Windows build as ORCHESTRA_CLI_PREBUILT_DIR.
   guest-omni:
-    if: ${{ !inputs.activity_monitor_only }}
+    if: ${{ !inputs.activity_monitor_only && !inputs.activity_monitor_demo }}
     uses: ./.github/workflows/omni-artifacts.yml
 
   guest-tree-sitter:
-    if: ${{ !inputs.activity_monitor_only }}
+    if: ${{ !inputs.activity_monitor_only && !inputs.activity_monitor_demo }}
     uses: ./.github/workflows/tree-sitter-artifacts.yml
     with:
       targets: '["linux-arm64","win32-x64"]'
@@ -209,9 +213,39 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  activity-monitor-core:
+    name: Activity Monitor admission and custody tests
+    if: inputs.activity_monitor_demo
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout exact source
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Setup Bun
+        uses: ./.github/actions/setup-bun
+        with:
+          install-flags: --frozen-lockfile
+      - name: Typecheck Core
+        working-directory: packages/core
+        run: bun typecheck
+      - name: Prove Stop enrollment and Move custody
+        working-directory: packages/core
+        env:
+          ORCHESTRA_OMNI_CONTROL: declared
+        run: >
+          bun test
+          ./test/activity-stop-owned-cohort.test.ts
+          ./test/activity-stop-query-source.test.ts
+          ./test/activity-stop-query-composition.test.ts
+          ./test/activity-arm-proof.test.ts
+          ./test/activity-artifact-move.test.ts
+
   activity-monitor:
     name: Packaged Activity Monitor (Ubuntu 24.04)
-    if: inputs.activity_monitor_only
+    if: inputs.activity_monitor_only || inputs.activity_monitor_demo
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     defaults:
@@ -252,6 +286,54 @@ jobs:
           sudo apt-get install -y -qq --no-install-recommends weston xdotool x11-apps xauth xvfb imagemagick
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
 
+      - name: Provision isolated Omni workloads and the demo recorder
+        if: inputs.activity_monitor_demo
+        run: |
+          set -euo pipefail
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg
+          uid="$(id -u)"
+          test "$uid" -ne 0
+          unit="orchestra-activity-demo-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          cg="/sys/fs/cgroup/$unit"
+          bin="/usr/local/libexec/$unit"
+          socket="/run/orchestra/omni/$uid.sock"
+          sudo install -d -m 0755 -o root -g root /run/orchestra/omni /usr/local/libexec
+          test ! -e "$socket"
+          sudo install -m 0755 -o root -g root "$HUGR_OMNI_SUPERVISOR" "$bin"
+          sudo mkdir "$cg"
+          {
+            echo "ACTIVITY_DEMO_OMNI_UNIT=$unit"
+            echo "ACTIVITY_DEMO_OMNI_CGROUP=$cg"
+            echo "ACTIVITY_PACKAGED_DEMO=1"
+          } >> "$GITHUB_ENV"
+          printf '+pids\n' | sudo tee "$cg/cgroup.subtree_control" >/dev/null
+          sudo tee "/run/systemd/system/$unit.socket" >/dev/null <<EOF
+          [Socket]
+          ListenStream=$socket
+          SocketUser=$uid
+          SocketMode=0600
+          Accept=yes
+          MaxConnections=4
+          RemoveOnStop=yes
+          EOF
+          sudo tee "/run/systemd/system/$unit@.service" >/dev/null <<EOF
+          [Service]
+          Type=exec
+          User=root
+          ExecStart=$bin --isolated-peer-uid $uid
+          StandardInput=socket
+          StandardOutput=journal
+          StandardError=journal
+          NoNewPrivileges=yes
+          Environment=HUGR_OMNI_ISOLATION_ROOT=$cg
+          Environment=HUGR_OMNI_ISOLATION_UID=62000
+          Environment=HUGR_OMNI_ISOLATION_GID=62001
+          Environment=HUGR_OMNI_ISOLATION_EXECUTABLES=/usr/bin/sleep:/usr/bin/tail
+          EOF
+          sudo systemctl daemon-reload
+          sudo systemctl start "$unit.socket"
+          test -S "$socket"
+
       - name: Build the unsigned packaged Desktop
         working-directory: apps/desktop
         run: bun test/omni-smoke/build.ts
@@ -290,8 +372,21 @@ jobs:
           test "$ACTIVITY_ARM_UID" -ne 0
           # The unprivileged Desktop receives the nested Wayland display. Weston and the fixture driver own outer X11.
           dbus-run-session -- timeout -k 10s 10m \
-            sudo --preserve-env=ACTIVITY_PACKAGED_EXECUTABLE,ACTIVITY_PACKAGED_EVIDENCE_DIR,ACTIVITY_CUSTODY_CLI,ACTIVITY_ARM_UID,ACTIVITY_ARM_GID,ACTIVITY_MOVE_EVIDENCE_FILE,ACTIVITY_MOVE_SOURCE_SHA,CI,DBUS_SESSION_BUS_ADDRESS,HUGR_OMNI_ADDON,HUGR_OMNI_SUPERVISOR \
+            sudo --preserve-env=ACTIVITY_PACKAGED_DEMO,ACTIVITY_PACKAGED_EXECUTABLE,ACTIVITY_PACKAGED_EVIDENCE_DIR,ACTIVITY_CUSTODY_CLI,ACTIVITY_ARM_UID,ACTIVITY_ARM_GID,ACTIVITY_MOVE_EVIDENCE_FILE,ACTIVITY_MOVE_SOURCE_SHA,CI,DBUS_SESSION_BUS_ADDRESS,HUGR_OMNI_ADDON,HUGR_OMNI_SUPERVISOR \
             xvfb-run -a -s '-screen 0 1280x920x24 -nolisten tcp' "$(command -v bun)" run ./test/activity-arm-electron.hosted.ts
+
+      - name: Remove the runner's isolated Omni workload service
+        if: always() && env.ACTIVITY_DEMO_OMNI_UNIT != ''
+        run: |
+          sudo journalctl --no-pager -u "$ACTIVITY_DEMO_OMNI_UNIT.socket" -u "$ACTIVITY_DEMO_OMNI_UNIT@*.service" -n 100
+          sudo systemctl stop "$ACTIVITY_DEMO_OMNI_UNIT.socket"
+          for attempt in {1..30}; do
+            if sudo rmdir "$ACTIVITY_DEMO_OMNI_CGROUP" 2>/dev/null; then break; fi
+            if [ "$attempt" -eq 30 ]; then sudo rmdir "$ACTIVITY_DEMO_OMNI_CGROUP"; fi
+            sleep 1
+          done
+          sudo rm -f "/run/systemd/system/$ACTIVITY_DEMO_OMNI_UNIT.socket" "/run/systemd/system/$ACTIVITY_DEMO_OMNI_UNIT@.service" "/usr/local/libexec/$ACTIVITY_DEMO_OMNI_UNIT"
+          sudo systemctl daemon-reload
 
       - name: Preserve packaged Activity Monitor evidence
         if: always()
@@ -303,5 +398,6 @@ jobs:
             ${{ runner.temp }}/activity-packaged/build.json
             ${{ runner.temp }}/activity-packaged/evidence/**/*.json
             ${{ runner.temp }}/activity-packaged/evidence/**/*.png
+            ${{ runner.temp }}/activity-packaged/evidence/activity-monitor-demo.mp4
           if-no-files-found: error
           retention-days: 14

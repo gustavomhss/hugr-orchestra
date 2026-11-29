@@ -41,6 +41,19 @@ export function make(database: Database.Interface, scope: Scope) {
   let pending = 0
   let dispatching = false
   let closed = false
+  let outstanding = 0
+  let tail: Promise<void> = Promise.resolve()
+
+  const intake = <T>(work: () => Promise<T>): Promise<T | undefined> => {
+    if (closed || outstanding >= 64) return Promise.resolve(undefined)
+    outstanding++
+    const result = tail.then(async () => {
+      if (closed) return undefined
+      return work()
+    })
+    tail = result.then(() => {}, () => {}).finally(() => { outstanding-- })
+    return result
+  }
 
   const beginSpawn = () => {
     if (closed || dispatching) throw new Error("Stop cohort is unavailable")
@@ -56,27 +69,31 @@ export function make(database: Database.Interface, scope: Scope) {
         if (settled || (child !== undefined && child !== value)) throw new Error("Stop cohort spawn token is invalid")
         child = value
         try {
-          if (closed || dispatching || !validID(scope.ownerID) || !validID(scope.instanceID) || entries.size >= 64 ||
-            entries.has(metadata.recordID) || !validID(metadata.recordID) || value.treeId.length === 0 ||
-            !Number.isSafeInteger(metadata.pid) || metadata.pid !== value.pid || !metadata.executable.trim() || !metadata.owner.trim())
-            throw new Error("Stop cohort enrollment refused")
-          const before = await observe(value, metadata.recordID)
-          if (!before || before.treeID !== value.treeId) throw new Error("Stop cohort member observation refused")
-          const ledger = await actions
-          if (settled || closed || dispatching) throw new Error("Stop cohort closed during enrollment")
-          const target = await Effect.runPromise(ledger.record({ targetID: metadata.recordID, kind: "tree",
-            label: metadata.executable, owner: metadata.owner, identity: value.treeId, members: before.observations.map((member) => member.id),
-            dirty: null, eligible: ["stop-query", "stop-tree"] }))
-          const after = await observe(value, metadata.recordID)
-          if (settled || closed || !after || after.treeID !== value.treeId || !sameStrings(after.observations.map((member) => member.id),
-            before.observations.map((member) => member.id))) throw new Error("Stop cohort changed during enrollment")
-          const record: Record = { recordID: metadata.recordID, treeID: value.treeId, generation: target.generation,
-            state: "alive", inspectionFailed: false, executable: metadata.executable, owner: metadata.owner,
-            pid: metadata.pid, stoppedMembers: [] }
-          entries.set(record.recordID, { record, child: value })
-          settled = true
-          pending--
-          epoch++
+          const admitted = await intake(async () => {
+            if (settled || closed || dispatching || !validID(scope.ownerID) || !validID(scope.instanceID) || entries.size >= 64 ||
+              entries.has(metadata.recordID) || !validID(metadata.recordID) || value.treeId.length === 0 ||
+              !Number.isSafeInteger(metadata.pid) || metadata.pid !== value.pid || !metadata.executable.trim() || !metadata.owner.trim())
+              throw new Error("Stop cohort enrollment refused")
+            const before = await observe(value, metadata.recordID)
+            if (!before || before.treeID !== value.treeId) throw new Error("Stop cohort member observation refused")
+            const ledger = await actions
+            if (settled || closed || dispatching) throw new Error("Stop cohort closed during enrollment")
+            const target = await Effect.runPromise(ledger.record({ targetID: metadata.recordID, kind: "tree",
+              label: metadata.executable, owner: metadata.owner, identity: value.treeId, members: before.observations.map((member) => member.id),
+              dirty: null, eligible: ["stop-query", "stop-tree"] }))
+            const after = await observe(value, metadata.recordID)
+            if (settled || closed || !after || after.treeID !== value.treeId || !sameStrings(after.observations.map((member) => member.id),
+              before.observations.map((member) => member.id))) throw new Error("Stop cohort changed during enrollment")
+            const record: Record = { recordID: metadata.recordID, treeID: value.treeId, generation: target.generation,
+              state: "alive", inspectionFailed: false, executable: metadata.executable, owner: metadata.owner,
+              pid: metadata.pid, stoppedMembers: [] }
+            entries.set(record.recordID, { record, child: value })
+            settled = true
+            pending--
+            epoch++
+            return true
+          })
+          if (!admitted) throw new Error("Stop cohort enrollment refused")
         } catch (error) {
           if (!settled) {
             settled = true
@@ -104,7 +121,7 @@ export function make(database: Database.Interface, scope: Scope) {
     const capturedEpoch = epoch
     const captured = [...entries.values()]
     const records = captured.map((entry) => structuredClone(entry.record))
-    const valid = () => epoch === capturedEpoch && pending === 0 && unresolved.size === 0 &&
+    const valid = () => !closed && epoch === capturedEpoch && pending === 0 && unresolved.size === 0 &&
       captured.length === entries.size && captured.every((entry) => entries.get(entry.record.recordID) === entry)
     if (!valid()) return
     return {
@@ -113,7 +130,10 @@ export function make(database: Database.Interface, scope: Scope) {
       inventory: async (recordID) => {
         const entry = captured.find((item) => item.record.recordID === recordID)
         if (!entry || !valid()) return
-        const snapshot = await observe(entry.child, recordID)
+        const snapshot = await intake(async () => {
+          if (!valid()) return
+          return observe(entry.child, recordID)
+        })
         if (!snapshot || !valid()) return
         return snapshot
       },
@@ -124,7 +144,12 @@ export function make(database: Database.Interface, scope: Scope) {
   const inventory = async (recordID: string) => {
     const entry = entries.get(recordID)
     if (closed || !entry || pending || unresolved.size) return
-    return observe(entry.child, recordID)
+    return intake(async () => {
+      if (closed || entries.get(recordID) !== entry || pending || unresolved.size) return
+      const snapshot = await observe(entry.child, recordID)
+      if (closed || entries.get(recordID) !== entry || pending || unresolved.size) return
+      return snapshot
+    })
   }
 
   const stopSelectedBatch = async (input: { readonly scope: Scope; readonly humanID: string; readonly query: string;
@@ -168,9 +193,12 @@ export function make(database: Database.Interface, scope: Scope) {
         return [{ child: entry.child, member: target.members[0]! }]
       })
       if (pinned.length !== input.selected.length || epoch !== capturedEpoch) throw new Error("Stop cohort target binding changed")
-      dispatched = true
-      const outcomes = await pinned[0]!.child.stopSelectedBatch(pinned)
-      if (outcomes.length !== pinned.length || outcomes.some((outcome) => outcome !== "exited"))
+      const outcomes = await intake(async () => {
+        if (closed || epoch !== capturedEpoch) return
+        dispatched = true
+        return pinned[0]!.child.stopSelectedBatch(pinned)
+      })
+      if (!outcomes || outcomes.length !== pinned.length || outcomes.some((outcome) => outcome !== "exited"))
         throw new Error("Stop outcome is unknown")
       settled = true
     } finally {
@@ -208,7 +236,7 @@ export function make(database: Database.Interface, scope: Scope) {
       epoch++
     }
     const deadline = Date.now() + 5_000
-    while (dispatching || pending) {
+    while (dispatching || pending || outstanding) {
       if (Date.now() >= deadline) throw new Error("Stop cohort did not quiesce during close")
       await new Promise((resolve) => setTimeout(resolve, 25))
     }

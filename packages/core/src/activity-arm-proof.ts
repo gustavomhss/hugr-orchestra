@@ -28,11 +28,16 @@ export function inspectQuarantine(directory: string, signal?: AbortSignal) {
 /** Called on a digest object whose two locations have been pinned by the protected native store. */
 export async function inspectArtifactClaims(original: string, moved: string, deviceInodes: readonly string[], signal?: AbortSignal) {
   if (process.platform !== "linux" || process.geteuid?.() !== 0) return "unknown"
-  const scan = () => captureUse(original, original, new Set(deviceInodes), new Set(), signal, moved)
-    .catch(() => undefined)
-  const usage = await scan() ?? await scan() ?? await scan()
-  if (!usage) return "unknown"
-  return usage.cwd || usage.git || usage.open || usage.lock || usage.claimant ? "present" : "absent"
+  const inodes = new Set(deviceInodes)
+  // Retry complete inventories, never partial results: unrelated short-lived processes and
+  // descriptors can otherwise make consecutive immediate scans fail together.
+  for (let attempt = 0; attempt < 32 && !signal?.aborted; attempt++) {
+    const usage = await captureUse(original, original, inodes, new Set(), signal, moved).catch(() => undefined)
+    if (signal?.aborted) return "unknown"
+    if (usage) return usage.cwd || usage.git || usage.open || usage.lock || usage.claimant ? "present" : "absent"
+    if (attempt < 31) await Bun.sleep(25)
+  }
+  return "unknown"
 }
 
 /** The custody host supplies an explicitly registered checkout and its exact device/inode. */

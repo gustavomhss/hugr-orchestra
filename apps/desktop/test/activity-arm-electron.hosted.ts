@@ -670,13 +670,16 @@ async function runPackagedActivity(input: {
   const { exercisePackagedMonitor } = await import("./activity-packaged-ui.hosted")
   const { westonViews, nativeDialogGeometry } = await import("./activity-wayland.hosted")
   const { Database } = await import("bun:sqlite")
+  const { preparePackagedStop } = await import("./activity-packaged-stop.hosted")
+  const { startActivityVideo } = await import("./activity-packaged-video.hosted")
+  const demo = process.env.ACTIVITY_PACKAGED_DEMO === "1"
   const source = join(input.worktree, ".orchestra-artifacts", input.artifactHash)
   const destination = join(input.worktree, ".orchestra-artifacts-moved", input.artifactHash)
   const initial = await lstat(source, { bigint: true })
   const identity = `${initial.dev}:${initial.ino}`
-  const priorPlacements = ["Original", "Original", "Moved", "Moved"] as const
-  const placements = ["Original", "Moved", "Moved", "Restored"] as const
-  const dialogEvidence: { mode: "cancel" | "confirm"; placement?: string; identity?: string }[] = []
+  const actions = [...(demo ? ["stop", "stop"] : []), "move", "move", "restore", "restore", "attestation", "attestation"]
+  const dialogEvidence: { action: string; mode: "cancel" | "confirm"; placement?: string; identity?: string;
+    stop?: { selected: string; kept: string } }[] = []
 
   async function verifyPlacement(placement: "Original" | "Moved" | "Restored") {
     await waitFor(`packaged artifact ${placement}`, async () => {
@@ -693,6 +696,8 @@ async function runPackagedActivity(input: {
   // Electron's single-instance socket and the sidecar's sockets must fit the Linux Unix-domain address limit.
   const profileHome = await mkdtemp("/tmp/activity-")
   await chown(profileHome, input.uid, input.gid)
+  const stopFixture = demo ? await preparePackagedStop(profileHome, input.uid, input.gid) : undefined
+  let video: Awaited<ReturnType<typeof startActivityVideo>> | undefined
   const app = Bun.spawn([python, "-c", input.launcher, input.credential, String(input.uid), String(input.gid), input.executable,
     "--ozone-platform=wayland", "--disable-gpu",
     "--remote-debugging-address=127.0.0.1", "--remote-debugging-port=0"], {
@@ -702,6 +707,7 @@ async function runPackagedActivity(input: {
       ORCHESTRA_TEST_ONBOARDING: "1", ORCHESTRA_INHERIT_CREDENTIALS: "0", ORCHESTRA_DISABLE_MODELS_FETCH: "1",
       ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "strict", ORCHESTRA_PRINT_LOGS: "1", ORCHESTRA_LOG_LEVEL: "INFO",
       ORCHESTRA_ACTIVITY_CUSTODY_SOCKET: input.socketPath, ORCHESTRA_ACTIVITY_CUSTODY_FD: "42",
+      ...stopFixture?.env,
     },
   })
   const diagnostics = { tail: "", port: undefined as string | undefined }
@@ -725,7 +731,15 @@ async function runPackagedActivity(input: {
       return visible.length ? visible : undefined
     }, 90_000)
     console.log("Weston mapped the packaged Desktop", initialViews.map((view) => view.surfaceID))
+    const stopState: { witness?: Awaited<ReturnType<NonNullable<typeof stopFixture>["launch"]>> } = {}
+    if (demo) video = await startActivityVideo(input.window, join(input.evidenceDir, "activity-monitor-demo.mp4"))
     const renderer = await exercisePackagedMonitor({
+      demo,
+      ...(stopFixture ? { async prepareStop() {
+        stopState.witness = await stopFixture.launch(app.pid)
+        console.log("Installed sidecar enrolled the isolated Stop demonstration workloads")
+        return stopFixture.query
+      } } : {}),
       endpoint: `http://127.0.0.1:${port}`, artifactHash: input.artifactHash,
       async capture(name) {
         const image = await westonPng(input.window)
@@ -733,15 +747,16 @@ async function runPackagedActivity(input: {
         return true
       },
       pairID: attestCopyPairID, commitSHAs: input.expectedAttestation.commitSHAs, statement: input.expectedAttestation.phrase,
-      async nativeDialog(mode, trigger) {
+      async nativeDialog(type, mode, trigger) {
         const step = dialogEvidence.length
         assert.equal(mode, step % 2 === 0 ? "cancel" : "confirm")
-        assert.ok(step < 6, "only the six selected native dialogs are expected")
+        assert.equal(type, actions[step], "native dialogs must follow the selected monitor actions")
         await run("xdotool", ["windowfocus", "--sync", input.window])
         const baseline = new Set((await views()).map((view) => view.viewID))
         waylandTrace = ""
         await trigger()
-        const action = step < 2 ? "Move file" : step < 4 ? "Restore file" : "Confirm activity attestation"
+        const action = { stop: "Confirm activity Stop query", move: "Move file",
+          restore: "Restore file", attestation: "Confirm activity attestation" }[type]
         const modal = await waitFor("Weston to map native " + action + " dialog", async () => {
           const geometry = nativeDialogGeometry(waylandTrace, action)
           if (!geometry) return undefined
@@ -749,27 +764,30 @@ async function runPackagedActivity(input: {
           assert.ok(matches.length <= 1, "The native dialog must have a unique mapped view")
           return matches[0] && { view: matches[0], geometry }
         })
-        const before = priorPlacements[step]
+        if (type === "stop") {
+          assert.ok(stopState.witness)
+          await stopState.witness.before()
+        }
+        const before = type === "move" ? "Original" : type === "restore" ? "Moved" : undefined
         if (before) await verifyPlacement(before)
         const observed = new Database(input.database, { readonly: true })
         try {
           const moves = observed.query("SELECT COUNT(*) AS count FROM activity_artifact_move_attempt WHERE hash = ?")
             .get(input.artifactHash) as { count: number }
           const claims = observed.query("SELECT COUNT(*) AS count FROM activity_attestation_ledger").get() as { count: number }
-          assert.equal(moves.count, Math.min(2, Math.floor(step / 2)), "Move/Restore require the next native confirmation")
+          assert.equal(moves.count, type === "attestation" ? 2 : type === "restore" ? 1 : 0, "Move/Restore require the next native confirmation")
           assert.equal(claims.count, 0, "attestation must remain unrecorded until affirmative native input")
         } finally {
           observed.close()
         }
-        const type = step < 2 ? "move" : step < 4 ? "restore" : "attestation"
         // xdg window geometry excludes GTK client-side shadows; its two buttons fill the footer.
         const x = Math.round(modal.view.x + modal.geometry.x + modal.geometry.width * (mode === "confirm" ? 0.75 : 0.25))
         const y = modal.view.y + modal.geometry.y + modal.geometry.height - 22
         await writeFile(join(input.evidenceDir, "monitor-native-" + type + "-" + mode + ".png"), await westonPng(input.window))
-        await run("xdotool", ["mousemove", "--window", input.window, String(x), String(y), "sleep", "0.2", "click", "1"])
+        await run("xdotool", ["mousemove", "--window", input.window, String(x), String(y), "sleep", demo ? "1.4" : "0.2", "click", "1"])
         await waitFor("GTK to close the operated dialog", async () =>
           (await views()).some((view) => view.viewID === modal.view.viewID) ? undefined : true)
-        if (step === 5) {
+        if (type === "attestation" && mode === "confirm") {
           await waitFor("persisted attestation after affirmative native input", async () => {
             const ledger = new Database(input.database, { readonly: true })
             try {
@@ -781,15 +799,16 @@ async function runPackagedActivity(input: {
           })
         }
         console.log("Packaged native dialog", step + 1, "answered via", mode)
-        const placement = placements[step]
+        const outcome = type === "stop" ? await stopState.witness?.after(mode) : undefined
+        const placement = mode === "cancel" ? before : type === "move" ? "Moved" : type === "restore" ? "Restored" : undefined
         if (placement) {
           await verifyPlacement(placement)
           assert.equal(createHash("sha256").update(await input.readArtifact()).digest("hex"), input.artifactHash)
         }
-        dialogEvidence.push({ mode, ...(placement ? { placement, identity } : {}) })
+        dialogEvidence.push({ action: type, mode, ...(placement ? { placement, identity } : {}), ...(outcome ? { stop: outcome } : {}) })
       },
     })
-    assert.equal(dialogEvidence.length, 6)
+    assert.equal(dialogEvidence.length, actions.length)
     const db = new Database(input.database, { readonly: true })
     try {
       const ledger = db.query("SELECT outcome, receipt FROM activity_artifact_move_attempt WHERE hash = ? ORDER BY started_at").all(input.artifactHash) as { outcome: string; receipt: string }[]
@@ -806,9 +825,14 @@ async function runPackagedActivity(input: {
       assert.equal(attestation.directory, input.expectedAttestation.directory)
       assert.equal(attestation.phrase, input.expectedAttestation.phrase)
       assert.deepEqual(attestation.commitSHAs, input.expectedAttestation.commitSHAs)
-      const evidence = { sourceSHA: process.env.ACTIVITY_MOVE_SOURCE_SHA, desktopUID: input.uid, renderer, dialogEvidence, receipts, attestation }
+      const evidence = { sourceSHA: process.env.ACTIVITY_MOVE_SOURCE_SHA, desktopUID: input.uid, renderer, dialogEvidence,
+        receipts, attestation, ...(stopState.witness ? { stop: stopState.witness.evidence } : {}) }
+      if (video) {
+        await video.finish()
+        video = undefined
+      }
       await writeFile(process.env.ACTIVITY_MOVE_EVIDENCE_FILE!, JSON.stringify(evidence, null, 2) + "\n")
-      console.log("Packaged Activity Monitor: tab navigation, native Move/Restore and persisted attestation verified")
+      console.log("Packaged Activity Monitor proof verified:", demo ? "Stop, Move, Restore and attestation" : "Move, Restore and attestation")
     } finally {
       db.close()
     }
@@ -832,10 +856,12 @@ async function runPackagedActivity(input: {
     }
     throw error
   } finally {
+    await video?.discard()
     if (app.exitCode === null && app.signalCode === null) app.kill("SIGTERM")
     if (!await Promise.race([app.exited.then(() => true), delay(8_000, false, { ref: false })])) app.kill("SIGKILL")
     await app.exited
     await Promise.race([stderr, delay(4_000)])
+    await stopFixture?.close()
     await rm(profileHome, { recursive: true, force: true })
   }
 }
