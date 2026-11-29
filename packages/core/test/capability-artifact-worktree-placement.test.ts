@@ -11,7 +11,6 @@ import { Effect } from "effect"
 import { ArtifactWorktreePlacement } from "../src/capability/artifact/worktree-placement"
 import { CapabilityArtifactTable } from "../src/capability/sql"
 import { Database } from "../src/database/database"
-import migration from "../src/database/migration/20261129000001_artifact_worktree_placement"
 import { ProjectDirectoryTable, ProjectTable } from "../src/project/sql"
 import { tmpdir } from "./fixture/tmpdir"
 
@@ -28,9 +27,6 @@ test("worktree revision binding persists and never falls back when the registrat
 
   await run(Effect.gen(function* () {
     const database = yield* Database.Service
-    // The generated migration registry is produced by the hosted workflow.
-    const table = yield* database.db.get("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'artifact_worktree_placement'")
-    if (!table) yield* database.db.transaction((tx) => migration.up(tx))
     const placement = ArtifactWorktreePlacement.make(database)
     expect(yield* placement.optIn("missing")).toBe(false)
     yield* database.db.insert(ProjectTable).values({ id: projectID, vcs: "git", worktree: AbsolutePath.make(directory.path), sandboxes: [] }).run()
