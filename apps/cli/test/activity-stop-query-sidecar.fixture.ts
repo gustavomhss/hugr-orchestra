@@ -50,8 +50,8 @@ const fixture = serveForever({
   register: false,
   activityApprovalStdin: true,
   privateActivityOwnedStopQuery: true,
-  privateActivityOwnedStopQueryDiagnostic: async ({ scope, read }) => {
-    readOwnedStopSource = async () => ({ scope, snapshot: await read() })
+  privateActivityOwnedStopQueryDiagnostic: async ({ scope, read, inspect }) => {
+    readOwnedStopSource = async () => ({ scope, snapshot: await read(), inspection: await inspect() })
   },
   onListening: () => Effect.gen(function* () {
     const spawnerLayer = AppNodeBuilder.build(LayerNode.group([CrossSpawnSpawner.node]))

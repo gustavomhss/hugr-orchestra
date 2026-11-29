@@ -48,6 +48,7 @@ export type ServeInput = {
   readonly privateActivityOwnedStopQueryDiagnostic?: (input: {
     readonly scope: { readonly ownerID: string; readonly instanceID: string }
     readonly read: () => Promise<unknown>
+    readonly inspect: () => Promise<unknown>
   }) => Promise<void>
   /** Runs once the server answers, within the serving scope. */
   readonly onListening?: (address: HttpServer.Address, webRoot: string | undefined) => Effect.Effect<void, unknown, ChildProcessSpawner | Scope.Scope>
@@ -148,7 +149,14 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
         const scope = { ownerID: humanID, instanceID: sidecarSessionID }
         const source = ActivityStopQuerySource.make({ database, acquire: owned.acquire, inventory: owned.inventory })
         if (input.privateActivityOwnedStopQueryDiagnostic)
-          void input.privateActivityOwnedStopQueryDiagnostic({ scope, read: () => source(scope) }).catch(() => {})
+          void input.privateActivityOwnedStopQueryDiagnostic({ scope, read: () => source(scope), inspect: async () => {
+            const lease = await owned.acquire(scope)
+            if (!lease) return { lease: false }
+            try {
+              const inventories = await Promise.all(lease.records.map((record) => lease.inventory?.(record.recordID)))
+              return { lease: true, records: lease.records, inventories, valid: await lease.valid() }
+            } finally { await lease.release() }
+          } }).catch(() => {})
         return ActivityStopQueryComposition.make(database, { source: { acquire: owned.acquire, inventory: owned.inventory },
           authorizeHuman, stopBatch: owned.stopSelectedBatch })
       }
