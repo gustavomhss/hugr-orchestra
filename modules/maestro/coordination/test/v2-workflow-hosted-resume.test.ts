@@ -25,6 +25,7 @@ import { Location } from "@orchestra/core/location"
 import { LocationServiceMap } from "@orchestra/core/location-service-map"
 import { ModelV2 } from "@orchestra/core/model"
 import { PermissionV2 } from "@orchestra/core/permission"
+import { AppProcess } from "@orchestra/core/process"
 import { ProviderV2 } from "@orchestra/core/provider"
 import { ReferenceGuidance } from "@orchestra/core/reference/guidance"
 import { Relay } from "@orchestra/core/relay"
@@ -85,7 +86,7 @@ const backend = AgentV2.ID.make("backend")
 // and package verifier. It does not use a real account, customer repository, or approval.
 const fixture = Effect.fn("HostedResumeFixture")(function* (
   root: string,
-  mode: "resume" | "guard-failure" | "typecheck-failure" | "competing" = "resume",
+  mode: "resume" | "guard-failure" | "typecheck-failure" | "competing" | "c-withdrawn" | "approval-withdrawn" = "resume",
 ) {
   const directory = path.join(root, "repo")
   const receipts = path.join(root, "receipts")
@@ -123,6 +124,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
   }
   const admission: { bind?: TaskGovernance.Interface["admit"] } = {}
   const packageControl: { onAuthorize?: Effect.Effect<void> } = {}
+  const processControl: { afterGuard?: Effect.Effect<void> } = {}
   const relayControl = { interruptBeforePending: false }
   const writeCandidate = (suffix: string, value = "1", trailingSpace = "") => Effect.promise(() => Promise.all([
     writeFile(path.join(directory, candidateFile), [
@@ -163,6 +165,20 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
       }),
     }))
   }))
+  const processLayer = AppProcess.node.implementation
+  if (!Layer.isLayer(processLayer)) return yield* Effect.die("AppProcess implementation is not a layer")
+  const processObserved = processLayer.pipe(Layer.flatMap((context) => {
+    const processes = Context.getUnsafe(context, AppProcess.Service)
+    return Layer.succeed(AppProcess.Service, AppProcess.Service.of({
+      ...processes,
+      run: (command, options) => processes.run(command, options).pipe(Effect.tap((result) => {
+        if (!processControl.afterGuard || !result.command.includes(guardCommand)) return Effect.void
+        expect(result.exitCode).toBe(0)
+        // Change authority after the real guard has passed and before its result returns to Relay.
+        return processControl.afterGuard
+      })),
+    }))
+  }))
   const graph = AppNodeBuilder.build(LayerNode.group([
     Database.node, EventV2.node, SessionStore.node, LocationServiceMap.node, GitCli.node,
     SessionV2.node, SessionExecution.node, MaestroWorkflowHostV2.node,
@@ -170,9 +186,11 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     [Database.node, Database.layerFromPath(path.join(root, "session.sqlite"))],
     [SessionExecution.node, SessionExecutionLocal.node],
     [Relay.node, { ...Relay.node, implementation: relayObserved }],
+    [AppProcess.node, { ...AppProcess.node, implementation: processObserved }],
     [RelayJudge.node, Layer.succeed(RelayJudge.Service, {
       config: JudgeConfig.defaults,
       service: {
+        requiresWorktreeEvidence: mode === "c-withdrawn",
         judge: (input) => Effect.sync(() => {
           calls.judges.push(input.criterion)
           return { verdict: "pass", backend: "stub", reason: "fixture passed", available: true }
@@ -286,14 +304,17 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     const child = yield* sessions.create({ id: GovernanceDispatchV2.childSessionID(authorizationID),
       agent: backend, parentID: parent.id, model, location: parent.location })
     const authoring = yield* AuthoringStore.open(relay.paths.root, parent.projectID)
+    const coldReview = { id: "review", host_check: "cold-review" }
+    const terminal = [
+      { id: "tui-typecheck", cmd: typecheckCommand },
+      { id: "repo-guards", cmd: guardCommand },
+      { id: "semantic", judge: judgeCriterion, blocking: true },
+    ]
+    const withdrawDuringGuard = mode === "c-withdrawn" || mode === "approval-withdrawn"
     const authored = yield* AuthoringGraph.project("Hosted workflow fixture", {
       retry_budget: 1,
-      work_packages: [{ id: "work", instructions: dispatchedPrompt, checklist: [
-        { id: "review", host_check: "cold-review" },
-        { id: "tui-typecheck", cmd: typecheckCommand },
-        { id: "repo-guards", cmd: guardCommand },
-        { id: "semantic", judge: judgeCriterion, blocking: true },
-      ] }],
+      work_packages: [{ id: "work", instructions: dispatchedPrompt,
+        checklist: withdrawDuringGuard ? [...terminal, coldReview] : [coldReview, ...terminal] }],
     })
     const saved = yield* authoring.save({ body: authored })
     yield* authoring.publish(saved.id, saved.versionId)
@@ -522,6 +543,34 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     const verifiedPackages = () => database.db.select().from(EventV2.EventTable)
       .where(eq(EventV2.EventTable.type, EventV2.versionedType(definition.type, 2))).all().pipe(Effect.orDie)
     const arm = path.join(relay.paths.arms, token)
+    if (withdrawDuringGuard) {
+      const digest = yield* proof({ base: head, head: result.tree, tree: result.tree, snapshot,
+        challenge: hold.challenge, cases: testCases })
+      yield* recordReview("code", codeArtifact, digest)
+      processControl.afterGuard = mode === "c-withdrawn"
+        ? Effect.promise(() => rename(path.join(receipts, `${result.tree}.json`), path.join(root, "withdrawn.json")))
+        : recordReview("code", codeArtifact, digest, "FIX_FIRST").pipe(Effect.asVoid, Effect.orDie)
+      yield* expectResumeHold(mode, "WORKFLOW_TRANSITION_GATE_FAIL")
+      expect(calls).toMatchObject({ provider: 1, judges: [], transition: 1, reply: undefined })
+      expect(calls.package).toHaveLength(1)
+      expect(yield* verifiedPackages()).toHaveLength(1)
+      const ledger = yield* LedgerRead.entries(path.join(arm, RelayArm.Files.ledger))
+      expect(ledger.filter((entry) => entry.event === "checklist-item").slice(0, 4)).toEqual([
+        expect.objectContaining({ item: "tui-typecheck", verdict: "pass", graded_by: "deterministic" }),
+        expect.objectContaining({ item: "repo-guards", verdict: "pass", graded_by: "deterministic" }),
+        expect.objectContaining({ item: "semantic", verdict: "fail", graded_by: "judge:unavailable(hosted-review)" }),
+        expect.objectContaining({ item: "review", verdict: "fail", host_check: "cold-review" }),
+      ])
+      expect(ledger.at(-1)).toMatchObject({
+        event: "workflow-disposition",
+        checkpoint: { settlement: { assistantMessageID: hold.assistantMessageID, expected: hold.expected } },
+        evaluation: { outcome: "gate-fail", failing: ["semantic", "review"] },
+      })
+      expect((yield* relay.audit(token)).chain_intact).toBe(true)
+      expect(yield* store.entries(child.id)).toEqual(original)
+      expect(yield* admittedRows()).toEqual(admitted)
+      return
+    }
     if (mode === "competing") {
       yield* supplyC(hold.challenge, testCases)
       yield* verifyHeld("real_competing_reply", "WORKFLOW_CODE_REVIEW_COMPETING_REPLY")
@@ -755,4 +804,14 @@ test.skipIf(!actionsLinux)("failing TUI typecheck suppresses the hosted blocking
 test.skipIf(!actionsLinux)("hosted Task refuses another completed reply at its active checkpoint even with valid C", async () => {
   expectSpawn(import.meta.path)
   await Effect.runPromise(Effect.scoped(Effect.flatMap(worktree, (root) => fixture(root, "competing"))))
+}, 120_000)
+
+test.skipIf(!actionsLinux)("a signed C withdrawn by the end of the guard run holds before the blocking judge", async () => {
+  expectSpawn(import.meta.path)
+  await Effect.runPromise(Effect.scoped(Effect.flatMap(worktree, (root) => fixture(root, "c-withdrawn"))))
+}, 120_000)
+
+test.skipIf(!actionsLinux)("a code APPROVE superseded by the end of the guard run holds before the blocking judge", async () => {
+  expectSpawn(import.meta.path)
+  await Effect.runPromise(Effect.scoped(Effect.flatMap(worktree, (root) => fixture(root, "approval-withdrawn"))))
 }, 120_000)

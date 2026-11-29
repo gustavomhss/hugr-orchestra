@@ -106,6 +106,10 @@ or an earlier authored command in the current checklist. Failed controls retain 
 feedback. Current commands and host checks still follow checklist order, and regression verdicts
 are recorded in their usual order without re-running the pregraded commands.
 
+The hosted caller can also revalidate the current review authority immediately before a blocking
+judge invocation. If authority is unavailable, the gate records `judge:unavailable(hosted-review)`
+as a failure on that control without invoking the judge. Checklist host checks still run in place.
+
 `relay_json_string` accepts exactly one JSON string or `null` (the empty optional value); it rejects
 other types and NUL, which Bash cannot represent. Its output variable must be a valid Bash identifier
 outside the reserved `__relay_json_string_*` namespace; reserved names fail without assigning the

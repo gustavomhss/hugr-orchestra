@@ -2,7 +2,7 @@ export * as GateControl from "./control"
 
 import { createHash } from "node:crypto"
 import { readFile, stat } from "node:fs/promises"
-import { Effect, Option, Schema } from "effect"
+import { Effect, Exit, Option, Schema } from "effect"
 import type { RelayLedger } from "@orchestra/schema/relay-ledger"
 import type { RelaySprint } from "@orchestra/schema/relay-sprint"
 import { GateDiff } from "./diff"
@@ -29,6 +29,8 @@ export interface ChecklistInput {
   readonly hostCheck?: "skip" | "fail"
   // An opted-in arm shares this state across the controls of one checklist.
   readonly commandFence?: { failed: boolean }
+  // Hosted authority revalidation runs immediately before invoking a blocking judge.
+  readonly revalidateBlockingJudge?: Effect.Effect<void, unknown>
 }
 
 /** One graded control, before the caller adds `ts`, `arm`, `wp`, `i`, `macro` and `kind`. */
@@ -281,22 +283,26 @@ const grade = (input: ChecklistInput, control: unknown, j: number) =>
       pathspec: scopePaths,
       worktreeEvidence: judge.requiresWorktreeEvidence,
     })
-    const result = (response: JudgeConfig.Response, artifact: Option.Option<string>) => {
-      // Exactly a pass/fail verdict with a NUL-free string backend; anything else is unavailable, never a pass.
-      const backend = response.verdict === "pass" || response.verdict === "fail" ? text(response.backend) : undefined
-      const pass = backend !== undefined && response.verdict === "pass"
-      return graded(
-        pass ? "pass" : "fail",
-        `judge:${backend === undefined ? "unavailable(invalid-response)" : backend || "judge"}(non-independent)`,
-        oracle,
-        blocking && !pass,
-        scope,
-        artifact,
-      )
-    }
+    const assess = (request: JudgeConfig.Input, artifact = Option.none<string>()) =>
+      Effect.gen(function* () {
+        if (blocking && input.revalidateBlockingJudge && Exit.isFailure(yield* Effect.exit(input.revalidateBlockingJudge)))
+          return graded("fail", "judge:unavailable(hosted-review)", oracle, true, scope, artifact)
+        const response = yield* judge.judge(request)
+        // Exactly a pass/fail verdict with a NUL-free string backend; anything else is unavailable, never a pass.
+        const backend = response.verdict === "pass" || response.verdict === "fail" ? text(response.backend) : undefined
+        const pass = backend !== undefined && response.verdict === "pass"
+        return graded(
+          pass ? "pass" : "fail",
+          `judge:${backend === undefined ? "unavailable(invalid-response)" : backend || "judge"}(non-independent)`,
+          oracle,
+          blocking && !pass,
+          scope,
+          request.worktree ? Option.fromUndefinedOr(response.artifact) : artifact,
+        )
+      })
     if (judge.requiresWorktreeEvidence) {
       const git = yield* GateShell.Git
-      const response = yield* judge.judge({
+      return yield* assess({
         criterion,
         files: [],
         worktree: {
@@ -306,7 +312,6 @@ const grade = (input: ChecklistInput, control: unknown, j: number) =>
           ...(wantsDiff ? { gitDiff: computeDiff.pipe(Effect.provideService(GateShell.Git, git)) } : {}),
         },
       })
-      return result(response, Option.fromUndefinedOr(response.artifact))
     }
     const artifact = yield* artifactSha(scopePaths, input.workdir)
     const files = yield* Effect.forEach(names, (name) => readContext(`${input.workdir}/${name}`))
@@ -316,7 +321,7 @@ const grade = (input: ChecklistInput, control: unknown, j: number) =>
       if (Option.isNone(diff)) return graded("fail", "judge:unavailable(no-diff)", oracle, blocking, scope, artifact)
       files.push({ name: GateDiff.NAME, text: newlines(diff.value) })
     }
-    return result(yield* judge.judge({ criterion, files }), artifact)
+    return yield* assess({ criterion, files }, artifact)
   })
 
 function field(value: unknown, key: string): unknown {
