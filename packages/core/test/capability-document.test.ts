@@ -1,5 +1,6 @@
 import { describe, expect } from "bun:test"
 import { ToolCall } from "@orchestra/llm"
+import { randomUUID } from "node:crypto"
 import { Capability } from "@orchestra/schema/capability"
 import { eq } from "drizzle-orm"
 import { Deferred, Effect, Exit, Fiber, Layer, Schema } from "effect"
@@ -9,6 +10,12 @@ import { PDFArray, PDFDict, PDFDocument, PDFName } from "pdf-lib"
 import { AgentV2 } from "../src/agent"
 import { CapabilityArtifacts } from "../src/capability/artifact"
 import { CapabilityDocuments } from "../src/capability/document"
+import { CapabilitySheets } from "../src/capability/sheet"
+import { ArtifactWorktreePlacement } from "../src/capability/artifact/worktree-placement"
+import { ArtifactWorktreePlacementTable } from "../src/capability/artifact/worktree-placement.sql"
+import { CapabilityArtifactManagement } from "../src/capability/artifact/management"
+import { CapabilityOperator } from "../src/capability/operator"
+import { ProjectDirectoryTable, ProjectTable } from "../src/project/sql"
 import { Output } from "../src/capability/document/schema"
 import { DocumentWork } from "../src/capability/document/work"
 import { operate } from "../src/capability/document/pdf"
@@ -46,7 +53,7 @@ const it = testEffect(AppNodeBuilder.build(LayerNode.group([Database.node, Event
   [Location.node, host], [Global.node, host],
 ]))
 const allow: PermissionV2.Ruleset = [{ action: "artifact.*", resource: "*", effect: "allow" },
-  { action: "document_*", resource: "*", effect: "allow" }]
+  { action: "document_*", resource: "*", effect: "allow" }, { action: "sheet_*", resource: "*", effect: "allow" }]
 function fixture(rootToolName = "document_edit") {
   return Effect.gen(function* () {
     const f = yield* CapabilityPolicyFixture.fixture({ name: rootToolName })
@@ -336,4 +343,90 @@ describe("native local PDF canonical tools", () => {
     expect((yield* f.invoke(f.tools.document_edit, { ...create, path: "/secret" }).pipe(Effect.flip)).message).toContain("Invalid tool input")
     expect(yield* f.database.db.select().from(CapabilityArtifactTable)).toHaveLength(1)
   }), 30000)
+})
+
+
+describe("native worktree artifact composition", () => {
+  for (const kind of ["pdf", "sheet"] as const) {
+    it.live(`${kind} publishes and reads only through the opted-in authority`, () => Effect.gen(function* () {
+      const name = kind === "pdf" ? "document_edit" : "sheet_edit"
+      const f = yield* fixture(name)
+      const location = yield* Location.Service
+      yield* f.database.db.update(ProjectTable).set({ vcs: "git", worktree: AbsolutePath.make(join(location.directory, "repository")) })
+        .where(eq(ProjectTable.id, location.project.id)).run()
+      yield* f.database.db.insert(ProjectDirectoryTable).values({ project_id: location.project.id, directory: location.directory,
+        registration_id: "native-placement", strategy: "git_worktree" }).run()
+      const placement = ArtifactWorktreePlacement.make(f.database)
+      expect(yield* placement.optIn("native-placement")).toBe(true)
+      const data = new Map<string, Uint8Array>()
+      const provider: CapabilityArtifacts.WorktreeProvider = {
+        async publish(input) { data.set(input.hash, input.data.slice()); return "published" },
+        async read(input) {
+          const value = data.get(input.hash)
+          if (!value) throw new Error("unavailable")
+          return value.slice()
+        },
+      }
+      const options = { ...f.options, worktree: provider }
+      const documents = yield* CapabilityDocuments.make(options)
+      const sheets = yield* CapabilitySheets.make(options)
+      const tool = kind === "pdf" ? documents.document_edit : sheets.sheet_edit
+      const input = kind === "pdf" ? { format: "localpdf", operation: "create", pages: [{ width: 100, height: 100, text: [] }] }
+        : { format: "csv", operation: "create", rows: [["Name", "Value"], ["A", "1"]], delimiter: ",", header: true }
+      if (kind === "pdf")
+        expect((yield* f.invoke(f.tools.document_edit, input).pipe(Effect.flip)).message).toContain("artifact_unavailable")
+      const beforeFailure = yield* f.database.db.select().from(CapabilityArtifactTable)
+      const brokenProvider = { ...provider, async read() { return new Uint8Array([1, 2, 3]) } }
+      const brokenOptions = { ...options, worktree: brokenProvider }
+      const brokenDocuments = yield* CapabilityDocuments.make(brokenOptions)
+      const brokenSheets = yield* CapabilitySheets.make(brokenOptions)
+      const brokenTool = kind === "pdf" ? brokenDocuments.document_edit : brokenSheets.sheet_edit
+      expect((yield* f.invoke(brokenTool, input).pipe(Effect.flip)).message).toContain("artifact_corrupt")
+      expect(yield* f.database.db.select().from(CapabilityArtifactTable)).toEqual(beforeFailure)
+      expect(data.size).toBeGreaterThan(0) // A failed readback cannot undo an already published blob.
+      const output = yield* f.invoke(tool, input)
+      const revision = ref(output)
+      expect((yield* placement.resolve(revision)).state).toBe("worktree")
+      const artifacts = yield* CapabilityArtifacts.make(options)
+      const model = yield* CapabilityInvocation.withContext(f.binding, artifacts.read(f.context, revision))
+      expect(yield* CapabilityInvocation.withContext(f.binding, artifacts.update(f.context, revision, {
+        data: model.data, kind: model.metadata.kind, mime: model.metadata.mime, verification: "verified", metadata: {},
+      })).pipe(Effect.flip)).toMatchObject({ code: "artifact_unavailable" })
+      const operators = yield* CapabilityOperator.make({ principal: `placement-${randomUUID()}`,
+        scope: { placements: "instance", actions: ["*"] } })
+      const management = yield* CapabilityArtifactManagement.make({ operators, artifacts: options })
+      const content = yield* operators.withRequest(operators.configured, { requestID: randomUUID() },
+        management.content(f.context.sessionID, revision))
+      expect(content.data).toEqual(model.data)
+      const noAuthority = yield* CapabilityArtifacts.make(f.options)
+      expect(yield* CapabilityInvocation.withContext(f.binding, noAuthority.read(f.context, revision)).pipe(Effect.flip))
+        .toMatchObject({ code: "artifact_unavailable" })
+      const noOperatorAuthority = yield* CapabilityArtifactManagement.make({ operators, artifacts: f.options })
+      expect(yield* operators.withRequest(operators.configured, { requestID: randomUUID() },
+        noOperatorAuthority.content(f.context.sessionID, revision)).pipe(Effect.flip)).toMatchObject({ code: "artifact_unavailable" })
+      const bad = { ...options, worktree: { ...provider, async read() { return new Uint8Array([1, 2, 3]) } } }
+      const corrupt = yield* CapabilityArtifacts.make(bad)
+      expect(yield* CapabilityInvocation.withContext(f.binding, corrupt.read(f.context, revision)).pipe(Effect.flip))
+        .toMatchObject({ code: "artifact_corrupt" })
+      yield* artifacts.cleanup()
+      expect((yield* placement.resolve(revision)).state).toBe("worktree")
+      yield* f.database.db.delete(ArtifactWorktreePlacementTable)
+        .where(eq(ArtifactWorktreePlacementTable.artifact_id, revision.id)).run()
+      expect(yield* CapabilityInvocation.withContext(f.binding, artifacts.read(f.context, revision)).pipe(Effect.flip))
+        .toMatchObject({ code: "artifact_unavailable" })
+      expect(yield* f.database.db.transaction((tx) => placement.bind(tx, revision, "native-placement"))).toBe(true)
+      yield* f.database.db.update(CapabilityArtifactTable).set({ placement: "global" })
+        .where(eq(CapabilityArtifactTable.id, revision.id)).run()
+      expect(yield* operators.withRequest(operators.configured, { requestID: randomUUID() },
+        management.content(f.context.sessionID, revision)).pipe(Effect.flip)).toMatchObject({ code: "artifact_unavailable" })
+      yield* f.database.db.update(CapabilityArtifactTable).set({ placement: "worktree" })
+        .where(eq(CapabilityArtifactTable.id, revision.id)).run()
+      yield* f.database.db.update(ProjectDirectoryTable).set({ registration_id: "replacement" })
+        .where(eq(ProjectDirectoryTable.registration_id, "native-placement")).run()
+      expect(yield* CapabilityInvocation.withContext(f.binding, artifacts.read(f.context, revision)).pipe(Effect.flip))
+        .toMatchObject({ code: "artifact_unavailable" })
+      expect(yield* operators.withRequest(operators.configured, { requestID: randomUUID() },
+        management.content(f.context.sessionID, revision)).pipe(Effect.flip)).toMatchObject({ code: "artifact_unavailable" })
+    }))
+  }
 })
