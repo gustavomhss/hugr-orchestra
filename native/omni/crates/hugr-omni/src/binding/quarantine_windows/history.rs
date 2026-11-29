@@ -120,23 +120,19 @@ impl Directory {
                 let next = unsigned(bytes, 0)? as usize;
                 let size = unsigned(bytes, 8)? as usize;
                 let name = bytes.get(12..12 + size).ok_or(Error::Layout)?;
-                if size == 0 || size % 2 != 0 {
+                let (units, remainder) = name.as_chunks::<2>();
+                if units.is_empty() || !remainder.is_empty() {
                     return Err(Error::Layout);
                 }
-                let name = String::from_utf16(
-                    &name
-                        .chunks_exact(2)
-                        .map(|part| u16::from_le_bytes([part[0], part[1]]))
-                        .collect::<Vec<_>>(),
-                )
-                .map_err(|_| Error::Layout)?;
+                let name = String::from_utf16(&units.iter().map(|part| u16::from_le_bytes(*part)).collect::<Vec<_>>())
+                    .map_err(|_| Error::Layout)?;
                 if name != "." && name != ".." {
                     visit(&name)?;
                 }
                 if next == 0 {
                     break;
                 }
-                if next < 12 + size || next % 8 != 0 || next >= bytes.len() {
+                if next < 12 + size || !next.is_multiple_of(8) || next >= bytes.len() {
                     return Err(Error::Layout);
                 }
                 bytes = &bytes[next..];
