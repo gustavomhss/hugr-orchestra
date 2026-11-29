@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test"
 import { createHash, generateKeyPairSync, sign } from "node:crypto"
-import { unlink, writeFile } from "node:fs/promises"
+import { readFile, unlink, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { and, eq } from "drizzle-orm"
 import { Effect, Layer } from "effect"
@@ -225,9 +225,29 @@ const exercise = Effect.fn("HostedApprovalFixture.exercise")(function* (director
   }
 
   delete fault.duringWorkflow
+  const guardObject = path.join(directory, ".git", "objects", base.slice(0, 2), base.slice(2))
+  expect(yield* command("cat-file", "-t", base)).toBe("commit")
+  const guardBytes = yield* Effect.promise(() => readFile(guardObject))
+  const approvingReview = yield* MaestroReviewRecords.findReview(services, sessionID, validationRecordID)
+  expect(approvingReview).toMatchObject({ verdict: "APPROVE", hostedChecksDigest: exactDigest })
+  const rejectMissingGuard = (presentationCount: number) => Effect.gen(function* () {
+    fault.duringWorkflow = Effect.promise(() => unlink(guardObject))
+    expect((yield* Effect.flip(present)).message).toContain("WORKFLOW_GUARD_BASE_UNAVAILABLE")
+    expect(yield* records).toHaveLength(presentationCount)
+    expect(yield* GovernanceEvidenceV2.current(git, directory)).toEqual(current)
+    expect(yield* MaestroReviewRecords.findReview(services, sessionID, validationRecordID)).toEqual(approvingReview)
+    yield* Effect.promise(() => writeFile(guardObject, guardBytes))
+    delete fault.duringWorkflow
+  })
+
+  yield* rejectMissingGuard(0)
   const rendered = yield* present
   expect(rendered.content).toEqual([{ type: "text", text: expect.stringContaining("Maestro plan approval") }])
   expect(yield* records).toHaveLength(1)
+  yield* rejectMissingGuard(1)
+  expect(yield* present).toEqual(rendered)
+  expect(yield* records).toHaveLength(1)
+
   fault.duringWorkflow = publish(signedLF)
   expect((yield* Effect.flip(present)).message).toBe("Approval presentation requires the same current lucy APPROVE")
   expect(yield* records).toHaveLength(1)
