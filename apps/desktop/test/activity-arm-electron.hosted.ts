@@ -825,7 +825,11 @@ async function child() {
     }
     registerActivityAttestationIpc({ ipcMain, BrowserWindow, dialog: nativeDialog, rendererDevURL: rendererURL, getOwned: () => attestationOwned })
     window = new BrowserWindow({ show: true, webPreferences: { preload: process.env.ACTIVITY_ARM_PRELOAD!, sandbox: true, nodeIntegration: false, contextIsolation: true } })
+    window.webContents.on("preload-error", (_event, _path, error) => console.error("Activity Monitor preload failed", error))
+    window.webContents.on("render-process-gone", (_event, details) => console.error("Activity Monitor renderer exited", details))
+    console.log("Activity Monitor Electron window created")
     await window.loadURL(`${rendererURL}?server=${encodeURIComponent(owned.url)}`)
+    console.log("Activity Monitor renderer loaded")
     assert.equal(await window.webContents.executeJavaScript("typeof process"), "undefined")
     const rendererStatus = await readFile(`/proc/${window.webContents.getOSProcessId()}/status`, "utf8")
     const rendererSandbox = /^Seccomp:\s+2$/m.test(rendererStatus) && /^NoNewPrivs:\s+1$/m.test(rendererStatus)
@@ -836,6 +840,7 @@ async function child() {
       await window!.webContents.executeJavaScript(`window.api.readActivityRestore(${JSON.stringify(owned.url)}, ${JSON.stringify(binding)})`) as ActivityRestore.State
     const target = await waitFor("registered target through Desktop IPC", async () => (await inspect())?.ready.find((item) => item.label === source))
     assert.ok((await state()).custodyPlan?.ready.some((item) => item.targetID === target.targetID), "signed Plan must include the protected target")
+    console.log("Activity Monitor signed custody plan read")
 
     let step = 0
     const shown = (mode: "cancel" | "change" | "confirm", title: string, message: string, detail: string) => {
@@ -858,12 +863,14 @@ async function child() {
       return receipt
     }
     const attestationRequest = JSON.parse(await readFile(join(session, "attestation-request.json"), "utf8")) as ActivityAttestation.LandedCommits
+    console.log("Activity Monitor attestation identity check started")
     const substituted = await window.webContents.executeJavaScript(
       `window.api.attestActivityObject(${JSON.stringify(owned.url)}, ${JSON.stringify({ ...attestationRequest, objectIdentity: "substituted-object" })})`,
     )
     assert.equal(substituted, undefined, "object identity substitution must fail before any native dialog")
     assert.equal(nativeResponses.length, 0)
     await writeFile(join(session, "next-dialog.json"), JSON.stringify({ step: ++step, mode: "confirm", attestation: true }))
+    console.log("Activity Monitor attestation confirmation started")
     const attestation = await window.webContents.executeJavaScript(
       `window.api.attestActivityObject(${JSON.stringify(owned.url)}, ${JSON.stringify(attestationRequest)})`,
     ) as ActivityAttestation.Receipt | undefined
@@ -883,6 +890,7 @@ async function child() {
     assert.deepEqual(shownRequest.commitSHAs, attestationRequest.commitSHAs)
     assert.equal(shownRequest.phrase, attestationRequest.phrase)
     assert.ok(shownRequest.target.generation, "the native dialog must show the live refreshed generation")
+    console.log("Activity Monitor attestation confirmed")
     assert.equal(await arm("cancel", target), undefined)
     assert.equal((await state()).custodyPlan?.approvals.length, 0, "cancelling Arm must leave no receipt")
     const stale = await armClient.preview({ targets: [{ targetID: target.targetID, generation: target.generation }] })
@@ -984,6 +992,7 @@ async function child() {
     assert.equal(restoredState.rows.find((item) => item.targetID === request.targetID && item.generation === request.generation)?.outcome, "Restored")
     assert.equal((await state()).results.find((item) => item.targetID === request.targetID && item.generation === request.generation)?.outcome,
       "Out", "Restore must retain the original Apply history")
+    console.log("Activity Monitor protected quarantine round-trip verified")
 
     const moveClient = owned.openActivityMove()
     assert.ok(moveClient, "the installed Linux sidecar must expose protected Move")
@@ -991,12 +1000,14 @@ async function child() {
       `window.api.activityMoveState(${JSON.stringify(owned.url)})`,
     ) as ActivityMove.Snapshot | undefined
     const listedArtifacts = await api(`/api/capability/sessions/${sessionInfo.id}/artifacts?location[directory]=${encodeURIComponent(worktree)}`)
+    console.log(`Activity Monitor authorized artifact list HTTP ${listedArtifacts.status}`)
     assert.equal(listedArtifacts.status, 200, "the published XLSX must be listed through the normal capability API")
     const normalArtifacts = await listedArtifacts.json() as { items: { hash: string; bytes: number }[] }
     const item = await waitFor("real sheet_edit artifact in Activity Monitor IN/OUT", async () =>
       (await moveState())?.items.find((candidate) => candidate.registrationID === "installed-artifact" && candidate.state === "Original" &&
         normalArtifacts.items.some((artifact) => artifact.hash === candidate.hash && artifact.bytes === candidate.bytes)))
     assert.ok(item)
+    console.log("Activity Monitor registered Move item matched the sidecar workbook")
     const artifactSource = join(worktree, ".orchestra-artifacts", item.hash)
     const artifactMoved = join(worktree, ".orchestra-artifacts-moved", item.hash)
     await writeFile(join(session, "move-item.json"), JSON.stringify({ id: item.id, hash: item.hash, bytes: item.bytes,
@@ -1028,6 +1039,7 @@ async function child() {
       assert.ok(String(shownDialog.detail).includes(`ID: ${item.id}`))
     }
     const moveAction = async (direction: ActivityMove.Direction, mode: "cancel" | "confirm") => {
+      console.log(`Activity Monitor ${direction} ${mode} started`)
       await moveUIAction(direction, mode)
       const responded = await waitFor(`native ${direction} dialog response`, async () => nativeResponses[step - 1])
       assert.equal(responded.response, mode === "cancel" ? 0 : 1)
@@ -1123,6 +1135,9 @@ async function child() {
     assert.equal(moveReceipts.length, 2, "only accepted native Move and Restore dialogs may reach confirmation")
     await writeFile(join(session, "report.json"), JSON.stringify({ desktopUID, sidecarUID, rendererSandbox, attestation, arm: armReceipt,
       apply: applyReceipt, restore: restoreReceipt, move: moveReceipts[0], moveRestore: moveReceipts[1], emptyArm, emptyApply, empty: emptyReceipt }))
+  } catch (error) {
+    console.error("Activity Monitor proof failed", error)
+    throw error
   } finally {
     window?.destroy()
     page.close()
@@ -1158,6 +1173,7 @@ async function handleDialogs(session: string, source: string, emptySource: strin
       (error: NodeJS.ErrnoException) => { if (error.code !== "ENOENT") throw error },
     )
     if (next && next.step > handled) {
+      console.log(`Activity Monitor native dialog ${next.step} requested`)
       assert.equal(await processUID(desktopPID), uid, "the Electron main process must run as the ordinary user")
       await run("xdotool", ["windowfocus", "--sync", window])
       const baseline = await westonFrame(window)
@@ -1236,6 +1252,7 @@ async function handleDialogs(session: string, source: string, emptySource: strin
         }
       }
       await run("xdotool", next.mode === "cancel" ? ["key", "Return"] : ["key", "Tab", "Return"])
+      console.log(`Activity Monitor native dialog ${next.step} answered`)
       if (next.move && next.direction && artifactIdentity) {
         const artifact = JSON.parse(await readFile(join(session, "move-item.json"), "utf8")) as { source: string; moved: string }
         const isMoved = next.direction === "move" ? next.mode === "confirm" : next.mode === "cancel"
