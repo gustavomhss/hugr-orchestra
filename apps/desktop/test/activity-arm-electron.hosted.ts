@@ -422,6 +422,7 @@ os.execv(sys.argv[4], sys.argv[4:])
         HUGR_OMNI_ADDON: addon, HUGR_OMNI_SUPERVISOR: supervisor,
         HOME: session, ACTIVITY_ARM_UID: String(uid), ACTIVITY_ARM_SESSION: session, ACTIVITY_ARM_ROOT: root,
         ACTIVITY_ARM_PRELOAD: preload.outputs[0].path, ACTIVITY_ARM_INSTALLED_CLI: installedCli,
+        ACTIVITY_ATTEST_UI_DIR: process.env.ACTIVITY_ATTEST_UI_DIR,
         ACTIVITY_ARM_OUTER_X11: outer,
         XDG_SESSION_TYPE: "wayland", WAYLAND_DISPLAY: wayland, GDK_BACKEND: "wayland", XDG_RUNTIME_DIR: session,
         ORCHESTRA_ACTIVITY_CUSTODY_SOCKET: socketPath, ORCHESTRA_ACTIVITY_CUSTODY_FD: "42",
@@ -612,7 +613,10 @@ async function child() {
   app.setPath("userData", join(session, "electron"))
   app.on("window-all-closed", () => {})
   await app.whenReady()
-  const page = createServer((_req, response) => response.writeHead(200, { "content-type": "text/html" }).end("<!doctype html><title>Activity arm fixture</title>"))
+  const ui = await readFile(join(process.env.ACTIVITY_ATTEST_UI_DIR!, "attestation-ui.js"), "utf8")
+  const page = createServer((request, response) => request.url?.startsWith("/attestation-ui.js")
+    ? response.writeHead(200, { "content-type": "text/javascript" }).end(ui)
+    : response.writeHead(200, { "content-type": "text/html" }).end("<!doctype html><title>Activity arm fixture</title><div id=app></div><script src=/attestation-ui.js></script>"))
   await new Promise<void>((resolve, reject) => { page.once("error", reject); page.listen(0, "127.0.0.1", resolve) })
   const address = page.address()
   if (!address || typeof address === "string") throw new Error("Could not start renderer")
@@ -741,7 +745,7 @@ async function child() {
     }
     registerActivityAttestationIpc({ ipcMain, BrowserWindow, dialog: nativeDialog, rendererDevURL: rendererURL, getOwned: () => attestationOwned })
     window = new BrowserWindow({ show: true, webPreferences: { preload: process.env.ACTIVITY_ARM_PRELOAD!, sandbox: true, nodeIntegration: false, contextIsolation: true } })
-    await window.loadURL(rendererURL)
+    await window.loadURL(`${rendererURL}/?server=${encodeURIComponent(owned.url)}`)
     assert.equal(await window.webContents.executeJavaScript("typeof process"), "undefined")
     const rendererStatus = await readFile(`/proc/${window.webContents.getOSProcessId()}/status`, "utf8")
     const rendererSandbox = /^Seccomp:\s+2$/m.test(rendererStatus) && /^NoNewPrivs:\s+1$/m.test(rendererStatus)
@@ -774,32 +778,43 @@ async function child() {
       return receipt
     }
     const expectedAttestation = JSON.parse(await readFile(join(session, "attestation-request.json"), "utf8")) as ActivityAttestation.LandedCommits
-    const listed = await window.webContents.executeJavaScript(
-      `window.api.discoverActivityAttestation(${JSON.stringify(owned.url)})`,
-    ) as ActivityAttestation.CheckoutPairs
-    const pair = listed.pairs.find((item) => `landed-checkout-pair:${item.pairID}` === expectedAttestation.target.targetID)
-    assert.ok(pair, "the registered checkout pair must be discoverable through the signed channel")
+    await waitFor("Monitor attestation component", async () => await window!.webContents.executeJavaScript(
+      `Boolean([...document.querySelectorAll("button")].find((button) => button.textContent === "Read checkout pairs"))`,
+    ))
+    assert.equal(attestationTrace.length, 0, "mount must not create an attestation preview")
+    await window.webContents.executeJavaScript(`([...document.querySelectorAll("button")].find((button) => button.textContent === "Read checkout pairs")).click()`)
+    await waitFor("registered pair rendered in Monitor", async () => await window!.webContents.executeJavaScript(
+      `Boolean(document.querySelector('option[value="activity-attest-pair"]'))`,
+    ))
     assert.equal(attestationTrace.length, 0, "listing must not create an attestation preview")
+    await window.webContents.executeJavaScript(`(() => {
+      const pair = document.querySelector("select"); pair.value = "activity-attest-pair"; pair.dispatchEvent(new Event("change", { bubbles: true }));
+      const commits = document.querySelector("textarea"); commits.value = ${JSON.stringify(expectedAttestation.commitSHAs.join(" "))}; commits.dispatchEvent(new Event("input", { bubbles: true }));
+      [...document.querySelectorAll("button")].find((button) => button.textContent === "Check claim").click();
+    })()`)
+    await waitFor("bound claim rendered in Monitor", async () => await window!.webContents.executeJavaScript(
+      `Boolean([...document.querySelectorAll("button")].find((button) => button.textContent === "Open native confirmation"))`,
+    ))
+    assert.equal(attestationTrace.length, 0, "binding must not create an attestation preview")
     const attestationRequest = await window.webContents.executeJavaScript(
       `window.api.discoverActivityAttestation(${JSON.stringify(owned.url)}, ${JSON.stringify({ pairID: "activity-attest-pair", commitSHAs: expectedAttestation.commitSHAs })})`,
     ) as ActivityAttestation.LandedCommits
-    assert.ok(attestationRequest, "explicit commit claim must receive a read-only live binding")
     assert.equal(attestationRequest.objectIdentity, expectedAttestation.objectIdentity)
     assert.equal(attestationRequest.directory, expectedAttestation.directory)
-    assert.equal(attestationTrace.length, 0, "binding must not create an attestation preview")
     const substituted = await window.webContents.executeJavaScript(
       `window.api.attestActivityObject(${JSON.stringify(owned.url)}, ${JSON.stringify({ ...attestationRequest, objectIdentity: "substituted-object" })})`,
     )
     assert.equal(substituted, undefined, "object identity substitution must fail before any native dialog")
     assert.equal(nativeResponses.length, 0)
     await writeFile(join(session, "next-dialog.json"), JSON.stringify({ step: ++step, mode: "confirm", attestation: true }))
-    const attestation = await window.webContents.executeJavaScript(
-      `window.api.attestActivityObject(${JSON.stringify(owned.url)}, ${JSON.stringify(attestationRequest)})`,
-    ) as ActivityAttestation.Receipt | undefined
+    await window.webContents.executeJavaScript(`([...document.querySelectorAll("button")].find((button) => button.textContent === "Open native confirmation")).click()`)
+    await waitFor("Monitor attestation receipt", async () => await window!.webContents.executeJavaScript(
+      `document.body.textContent.includes("Attestation recorded.")`,
+    ))
     await writeFile(join(session, "attestation-stage.json"), JSON.stringify({
       stages: attestationTrace, nativeDialogCount: nativeResponses.length, expectedDialogCount: step,
     }))
-    assert.ok(attestation, JSON.stringify({ stages: attestationTrace, nativeDialogCount: nativeResponses.length, expectedDialogCount: step }))
+    assert.ok(attestationTrace.includes("confirm:true"), JSON.stringify({ stages: attestationTrace, nativeDialogCount: nativeResponses.length, expectedDialogCount: step }))
     const attestationDialog = nativeResponses[step - 1]!
     assert.equal(attestationDialog.response, 1)
     assert.equal(attestationDialog.options.title, "Confirm activity attestation")

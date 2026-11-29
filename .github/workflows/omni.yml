@@ -189,7 +189,7 @@ jobs:
           fi
           export ACTIVITY_ARM_UID="$(id -u)" ACTIVITY_ARM_GID="$(id -g)"
           dbus-run-session -- timeout -k 10s 4m \
-            sudo --preserve-env=ACTIVITY_ARM_UID,ACTIVITY_ARM_GID,ACTIVITY_CUSTODY_CLI,CI,DBUS_SESSION_BUS_ADDRESS,HUGR_OMNI_ADDON,HUGR_OMNI_SUPERVISOR,ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER,ORCHESTRA_OMNI_CONTROL,ORCHESTRA_ACTIVITY_SIDECAR_CI,ORCHESTRA_ACTIVITY_SIDECAR_WORKLOAD_UID \
+            sudo --preserve-env=ACTIVITY_ARM_UID,ACTIVITY_ARM_GID,ACTIVITY_CUSTODY_CLI,ACTIVITY_ATTEST_UI_DIR,CI,DBUS_SESSION_BUS_ADDRESS,HUGR_OMNI_ADDON,HUGR_OMNI_SUPERVISOR,ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER,ORCHESTRA_OMNI_CONTROL,ORCHESTRA_ACTIVITY_SIDECAR_CI,ORCHESTRA_ACTIVITY_SIDECAR_WORKLOAD_UID \
             xvfb-run -a -s '-screen 0 1280x920x24 -nolisten tcp' "$(command -v bun)" run ./test/activity-stop-query-sidecar-e2e.hosted.ts
       - name: Collect supervisor diagnostics and remove the fixture
         if: always() && env.ACTIVITY_OMNI_UNIT != ''
@@ -252,6 +252,12 @@ jobs:
           fi
       - name: Enable the Chromium sandbox on the runner
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Build Monitor attestation component fixture
+        working-directory: packages/app-shell
+        run: |
+          export ACTIVITY_ATTEST_UI_DIR="$RUNNER_TEMP/activity-attest-ui"
+          bunx vite build --config test-browser/activity-attestation-hosted.config.ts
+          echo "ACTIVITY_ATTEST_UI_DIR=$ACTIVITY_ATTEST_UI_DIR" >> "$GITHUB_ENV"
       - name: Exercise native approval from an ordinary Desktop and sidecar
         working-directory: apps/desktop
         run: |
@@ -260,5 +266,5 @@ jobs:
           # Only Weston and the fixture input driver receive the root-owned outer X11 credential.
           # Electron receives only the nested Wayland display and runs as the runner account.
           dbus-run-session -- timeout -k 10s 4m \
-            sudo --preserve-env=ACTIVITY_ARM_UID,ACTIVITY_ARM_GID,ACTIVITY_CUSTODY_CLI,CI,DBUS_SESSION_BUS_ADDRESS,HUGR_OMNI_ADDON,HUGR_OMNI_SUPERVISOR \
+            sudo --preserve-env=ACTIVITY_ARM_UID,ACTIVITY_ARM_GID,ACTIVITY_CUSTODY_CLI,ACTIVITY_ATTEST_UI_DIR,CI,DBUS_SESSION_BUS_ADDRESS,HUGR_OMNI_ADDON,HUGR_OMNI_SUPERVISOR \
             xvfb-run -a -s '-screen 0 1280x920x24 -nolisten tcp' "$(command -v bun)" run ./test/activity-arm-electron.hosted.ts
