@@ -38,14 +38,28 @@ fn round_trip(message: Msg, tag: u8) {
 #[test]
 fn batch_round_trips_and_enforces_bounds_and_identity() {
     use crate::{ControlBatchTarget, SelectiveStopOutcome};
-    let targets: Vec<_> = (1..=64).map(|id| ControlBatchTarget {
-        id,
-        member: ControlMember { pid: id as u32, birth: id + 100 },
-    }).collect();
+    let targets: Vec<_> = (1..=64)
+        .map(|id| ControlBatchTarget {
+            id,
+            member: ControlMember {
+                pid: id as u32,
+                birth: id + 100,
+            },
+        })
+        .collect();
     for message in [
-        Msg::ControlStopBatch { req: 1, targets: targets.clone() },
-        Msg::ControlStopBatchResults { req: 1, outcomes: vec![] },
-        Msg::ControlStopBatchResults { req: 1, outcomes: vec![SelectiveStopOutcome::Exited; 64] },
+        Msg::ControlStopBatch {
+            req: 1,
+            targets: targets.clone(),
+        },
+        Msg::ControlStopBatchResults {
+            req: 1,
+            outcomes: vec![],
+        },
+        Msg::ControlStopBatchResults {
+            req: 1,
+            outcomes: vec![SelectiveStopOutcome::Exited; 64],
+        },
     ] {
         let mut frame = Vec::new();
         encode(&message, &mut frame).unwrap();
@@ -57,15 +71,42 @@ fn batch_round_trips_and_enforces_bounds_and_identity() {
         vec![],
         vec![targets[0]; 65],
         invalid,
-        vec![targets[0], ControlBatchTarget { id: 2, member: targets[0].member }],
+        vec![
+            targets[0],
+            ControlBatchTarget {
+                id: 2,
+                member: targets[0].member,
+            },
+        ],
         vec![ControlBatchTarget { id: 0, ..targets[0] }],
-        vec![ControlBatchTarget { member: ControlMember { pid: 0, birth: 1 }, ..targets[0] }],
+        vec![ControlBatchTarget {
+            member: ControlMember { pid: 0, birth: 1 },
+            ..targets[0]
+        }],
     ] {
         let mut out = vec![7];
-        assert!(encode(&Msg::ControlStopBatch { req: 1, targets: invalid }, &mut out).is_err());
+        assert!(
+            encode(
+                &Msg::ControlStopBatch {
+                    req: 1,
+                    targets: invalid
+                },
+                &mut out
+            )
+            .is_err()
+        );
         assert_eq!(out, vec![7]);
     }
-    assert!(encode(&Msg::ControlStopBatchResults { req: 1, outcomes: vec![SelectiveStopOutcome::Unknown; 65] }, &mut Vec::new()).is_err());
+    assert!(
+        encode(
+            &Msg::ControlStopBatchResults {
+                req: 1,
+                outcomes: vec![SelectiveStopOutcome::Unknown; 65]
+            },
+            &mut Vec::new()
+        )
+        .is_err()
+    );
 }
 
 #[test]

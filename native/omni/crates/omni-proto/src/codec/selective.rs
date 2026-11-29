@@ -165,7 +165,12 @@ mod tests;
 pub(super) fn encode_stop_batch(w: &mut Writer, req: u64, targets: &[ControlBatchTarget]) -> Result<(), ProtoError> {
     batch_count(targets.len(), true)?;
     for (index, target) in targets.iter().enumerate() {
-        if target.id == 0 || target.member.pid == 0 || targets[..index].iter().any(|earlier| earlier.id == target.id || earlier.member.pid == target.member.pid) {
+        if target.id == 0
+            || target.member.pid == 0
+            || targets[..index]
+                .iter()
+                .any(|earlier| earlier.id == target.id || earlier.member.pid == target.member.pid)
+        {
             return Err(ProtoError("invalid or duplicate batch target".into()));
         }
     }
@@ -176,7 +181,11 @@ pub(super) fn encode_stop_batch(w: &mut Writer, req: u64, targets: &[ControlBatc
     Ok(())
 }
 
-pub(super) fn encode_batch_results(w: &mut Writer, req: u64, outcomes: &[SelectiveStopOutcome]) -> Result<(), ProtoError> {
+pub(super) fn encode_batch_results(
+    w: &mut Writer,
+    req: u64,
+    outcomes: &[SelectiveStopOutcome],
+) -> Result<(), ProtoError> {
     batch_count(outcomes.len(), false)?;
     w.u8(CONTROL_STOP_BATCH_RESULTS).u64(req).u32(len(outcomes.len())?);
     for outcome in outcomes {
@@ -194,8 +203,19 @@ pub(super) fn decode_stop_batch(r: &mut Reader<'_>) -> Result<Msg, ProtoError> {
     }
     let mut targets: Vec<ControlBatchTarget> = Vec::with_capacity(count);
     for _ in 0..count {
-        let target = ControlBatchTarget { id: r.u64()?, member: ControlMember { pid: r.u32()?, birth: r.u64()? } };
-        if target.id == 0 || target.member.pid == 0 || targets.iter().any(|earlier| earlier.id == target.id || earlier.member.pid == target.member.pid) {
+        let target = ControlBatchTarget {
+            id: r.u64()?,
+            member: ControlMember {
+                pid: r.u32()?,
+                birth: r.u64()?,
+            },
+        };
+        if target.id == 0
+            || target.member.pid == 0
+            || targets
+                .iter()
+                .any(|earlier| earlier.id == target.id || earlier.member.pid == target.member.pid)
+        {
             return Err(ProtoError("invalid or duplicate batch target".into()));
         }
         targets.push(target);
@@ -212,7 +232,11 @@ pub(super) fn decode_batch_results(r: &mut Reader<'_>) -> Result<Msg, ProtoError
     }
     let mut outcomes = Vec::with_capacity(count);
     for _ in 0..count {
-        outcomes.push(if r.bool()? { SelectiveStopOutcome::Exited } else { SelectiveStopOutcome::Unknown });
+        outcomes.push(if r.bool()? {
+            SelectiveStopOutcome::Exited
+        } else {
+            SelectiveStopOutcome::Unknown
+        });
     }
     Ok(Msg::ControlStopBatchResults { req, outcomes })
 }
