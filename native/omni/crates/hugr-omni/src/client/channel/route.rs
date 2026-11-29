@@ -179,7 +179,7 @@ impl Gen {
                 (req, Answer::Failed { code, errno, msg }, None)
             }
             Msg::Ack { req, id, result } => {
-                check(st, req, |w| !matches!(w, Want::Spawn { .. }), Some(id))?;
+                check(st, req, |w| !matches!(w, Want::Spawn { .. } | Want::ControlStopBatch { .. }), Some(id))?;
                 (req, Answer::Ack(result), None)
             }
             Msg::Stopped { req, id } => {
