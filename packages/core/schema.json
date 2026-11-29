@@ -1,9 +1,9 @@
 {
   "version": "7",
   "dialect": "sqlite",
-  "id": "3924cd21-ad77-475e-9fce-8afefc81cee5",
+  "id": "62cb2f1d-b760-43f4-b238-5f1f0b883e8e",
   "prevIds": [
-    "c26fdaef-dda7-405b-8601-864b27cb1516"
+    "3924cd21-ad77-475e-9fce-8afefc81cee5"
   ],
   "ddl": [
     {
@@ -32,6 +32,14 @@
     },
     {
       "name": "activity_restore",
+      "entityType": "tables"
+    },
+    {
+      "name": "activity_stop_reservation",
+      "entityType": "tables"
+    },
+    {
+      "name": "activity_stop_reservation_target",
       "entityType": "tables"
     },
     {
@@ -803,6 +811,106 @@
       "name": "outcome",
       "entityType": "columns",
       "table": "activity_restore"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "reservation_id",
+      "entityType": "columns",
+      "table": "activity_stop_reservation"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "owner_id",
+      "entityType": "columns",
+      "table": "activity_stop_reservation"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "instance_id",
+      "entityType": "columns",
+      "table": "activity_stop_reservation"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "human_id",
+      "entityType": "columns",
+      "table": "activity_stop_reservation"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "phase",
+      "entityType": "columns",
+      "table": "activity_stop_reservation"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "reservation_id",
+      "entityType": "columns",
+      "table": "activity_stop_reservation_target"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "target_id",
+      "entityType": "columns",
+      "table": "activity_stop_reservation_target"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "tree_id",
+      "entityType": "columns",
+      "table": "activity_stop_reservation_target"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "generation",
+      "entityType": "columns",
+      "table": "activity_stop_reservation_target"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "members",
+      "entityType": "columns",
+      "table": "activity_stop_reservation_target"
     },
     {
       "type": "text",
@@ -7581,6 +7689,21 @@
     },
     {
       "columns": [
+        "reservation_id"
+      ],
+      "tableTo": "activity_stop_reservation",
+      "columnsTo": [
+        "reservation_id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "nameExplicit": false,
+      "name": "fk_activity_stop_reservation_target_reservation_id_activity_stop_reservation_reservation_id_fk",
+      "entityType": "fks",
+      "table": "activity_stop_reservation_target"
+    },
+    {
+      "columns": [
         "project_id"
       ],
       "tableTo": "project",
@@ -8715,6 +8838,15 @@
     },
     {
       "columns": [
+        "reservation_id"
+      ],
+      "nameExplicit": false,
+      "name": "activity_stop_reservation_pk",
+      "table": "activity_stop_reservation",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
         "tree_id"
       ],
       "nameExplicit": false,
@@ -9207,6 +9339,24 @@
       "name": "activity_empty_member_reservation_target_idx",
       "entityType": "indexes",
       "table": "activity_empty_member"
+    },
+    {
+      "columns": [
+        {
+          "value": "reservation_id",
+          "isExpression": false
+        },
+        {
+          "value": "target_id",
+          "isExpression": false
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "origin": "manual",
+      "name": "activity_stop_reservation_target_idx",
+      "entityType": "indexes",
+      "table": "activity_stop_reservation_target"
     },
     {
       "columns": [
