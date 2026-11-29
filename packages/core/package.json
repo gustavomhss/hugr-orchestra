@@ -170,6 +170,8 @@
     "./credential/cipher": "./src/credential/cipher.ts",
     "./credential/sql": "./src/credential/sql.ts",
     "./cross-spawn-spawner": "./src/cross-spawn-spawner.ts",
+    "./activity-artifact-move": "./src/activity-artifact-move.ts",
+    "./activity-artifact-move.sql": "./src/activity-artifact-move.sql.ts",
     "./database/database": "./src/database/database.ts",
     "./database/migration": "./src/database/migration.ts",
     "./database/migration.gen": "./src/database/migration.gen.ts",
