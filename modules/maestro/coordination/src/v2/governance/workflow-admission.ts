@@ -152,7 +152,9 @@ export const admit = Effect.fn("WorkflowAdmissionV2.admit")(function* (
     },
   })
   if (input.continuation) yield* scope(services, input.revision.workflowBinding.writePaths, input.authorizationID)
-  yield* input.host.value.admit(bound, input.continuation).pipe(Effect.mapError(held))
+  const host = input.host.value
+  yield* host.admit(bound, input.continuation).pipe(Effect.mapError(held))
+  if (input.continuation) return host.resumeHeld(bound).pipe(Effect.mapError(held))
 })
 
 /** The workflow binding an execution Session holds, or undefined; a binding that does not decode holds. */

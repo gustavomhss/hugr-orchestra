@@ -572,6 +572,15 @@ export namespace Task {
     schema: { ...WorkflowReviewHeld.data.fields, target: RelayArm.WorkflowReviewTarget },
   })
 
+  export const WorkflowReviewHeldV3 = Event.define({
+    type: WorkflowReviewHeld.type,
+    durable: { version: 3, aggregate: "executionSessionID" },
+    schema: {
+      ...WorkflowReviewHeldV2.data.fields,
+      challenge: Schema.String.check(Schema.isPattern(/^[a-f0-9]{32}$/)),
+    },
+  })
+
   /** The exact case-level package verification of a held, reviewed result. Durable only. */
   export const WorkflowPackageVerified = Event.define({
     type: "maestro.task.workflow_package_verified",
@@ -730,5 +739,5 @@ export const Definitions = Event.inventory(
 )
 
 /** Maestro events stored and replayed by the host but never part of the public event surface. */
-export const DurableOnlyDefinitions = Event.inventory(Task.WorkflowReviewHeld, Task.WorkflowReviewHeldV2, Task.WorkflowPackageVerified, Task.WorkflowRebound,
+export const DurableOnlyDefinitions = Event.inventory(Task.WorkflowReviewHeld, Task.WorkflowReviewHeldV2, Task.WorkflowReviewHeldV3, Task.WorkflowPackageVerified, Task.WorkflowRebound,
   Task.WorkflowReviewFindings, Task.ResumeAdmitted)

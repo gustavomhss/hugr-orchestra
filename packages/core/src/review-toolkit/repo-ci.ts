@@ -1,8 +1,8 @@
 export * as ReviewRepoCI from "./repo-ci"
 
-import { createHash, createPublicKey, verify } from "node:crypto"
+import { createHash, createPublicKey, randomUUID, verify } from "node:crypto"
 import { constants } from "node:fs"
-import { open, realpath } from "node:fs/promises"
+import { open, realpath, rename, unlink, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { Schema } from "effect"
 import { RelayArm } from "@orchestra/schema/relay-arm"
@@ -20,6 +20,7 @@ const Receipt = Schema.Struct({
   base: GitOID,
   head: GitOID,
   tree: GitOID,
+  holdChallenge: Schema.optional(Schema.String.check(Schema.isPattern(/^[a-f0-9]{32}$/))),
   checks: Schema.Array(Schema.Struct({
     id: SingleLine,
     invocation: SingleLine,
@@ -91,4 +92,24 @@ export async function current(artifact: { readonly worktree: string; readonly ba
   const captured = await capture({ worktree: artifact.worktree, base: artifact.baseSHA, head: artifact.headSHA })
   if (captured === undefined) return digest === undefined
   return "digest" in captured && captured.digest === digest
+}
+
+/** Keeps the exact passing JUnit bytes in the trusted host directory for independent digest verification. */
+export async function retainPackageReport(worktree: string, bytes: Uint8Array) {
+  const configured = process.env.ORCHESTRA_REVIEW_CI_DIRECTORY
+  if (!configured || !path.isAbsolute(configured) || worktree !== process.env.ORCHESTRA_REVIEW_CI_WORKTREE) return
+  const directory = await realpath(configured).catch(() => undefined)
+  if (!directory || FSUtil.contains(worktree, directory)) return
+  const digest = createHash("sha256").update(bytes).digest("hex")
+  const temporary = path.join(directory, `.package-report-${randomUUID()}`)
+  const report = path.join(directory, `package-report-${digest}.xml`)
+  try {
+    await writeFile(temporary, bytes, { flag: "wx", mode: 0o600 })
+    await rename(temporary, report)
+    return digest
+  } catch {
+    return
+  } finally {
+    await unlink(temporary).catch(() => undefined)
+  }
 }

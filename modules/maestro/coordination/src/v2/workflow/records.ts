@@ -1,6 +1,6 @@
 export * as WorkflowRecordsV2 from "./records"
 
-import { createHash } from "node:crypto"
+import { createHash, randomBytes } from "node:crypto"
 import { isDeepStrictEqual } from "node:util"
 import { and, desc, eq, inArray, sql } from "drizzle-orm"
 import { Effect, Option, Schema } from "effect"
@@ -55,9 +55,15 @@ export const recordReviewHeld = Effect.fn("WorkflowRecordsV2.recordReviewHeld")(
   }
   if (input.target) {
     const bound = `evt_maestro_workflow_review_target_${digest([input.executionSessionID, input.token, expected.position, expected.attempt, expected.ledgerSeq])}`
-    yield* write(services, MaestroEvent.Task.WorkflowReviewHeldV2, { ...record, target: input.target }, bound)
+    if (input.target.hostedProofRequired)
+      yield* write(services, MaestroEvent.Task.WorkflowReviewHeldV3, {
+        ...record, target: input.target, challenge: randomBytes(16).toString("hex"),
+      }, bound)
+    else
+      yield* write(services, MaestroEvent.Task.WorkflowReviewHeldV2, { ...record, target: input.target }, bound)
     const found = yield* GovernanceRecordsV2.row(services.db, bound)
-    const stored = found ? Option.getOrUndefined(Schema.decodeUnknownOption(MaestroEvent.Task.WorkflowReviewHeldV2.data)(found.data)) : undefined
+    const schema = input.target.hostedProofRequired ? MaestroEvent.Task.WorkflowReviewHeldV3.data : MaestroEvent.Task.WorkflowReviewHeldV2.data
+    const stored = found ? Option.getOrUndefined(Schema.decodeUnknownOption(schema)(found.data)) : undefined
     if (!stored || stored.assistantMessageID !== record.assistantMessageID || !isDeepStrictEqual(stored.target, input.target))
       return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_CODE_REVIEW_TARGET_MISMATCH" })
     return
@@ -140,12 +146,15 @@ export const holders = Effect.fn("WorkflowRecordsV2.holders")(function* (db: Db,
 /** The execution Session's held settlements, newest first. */
 export const reviewHolds = Effect.fn("WorkflowRecordsV2.reviewHolds")(function* (db: Db, executionSessionID: string) {
   const type = MaestroEvent.Task.WorkflowReviewHeld.type
-  const result = yield* rows(db, executionSessionID, type, [1, 2])
+  const result = yield* rows(db, executionSessionID, type, [1, 2, 3])
   return result.flatMap((data) => {
+    const challenged = Schema.decodeUnknownOption(MaestroEvent.Task.WorkflowReviewHeldV3.data)(data)
+    if (Option.isSome(challenged)) return [{ ...challenged.value, target: challenged.value.target as RelayArm.WorkflowReviewTarget | undefined,
+      challenge: challenged.value.challenge as string | undefined }]
     const bound = Schema.decodeUnknownOption(MaestroEvent.Task.WorkflowReviewHeldV2.data)(data)
-    if (Option.isSome(bound)) return [{ ...bound.value, target: bound.value.target as RelayArm.WorkflowReviewTarget | undefined }]
+    if (Option.isSome(bound)) return [{ ...bound.value, target: bound.value.target, challenge: undefined }]
     return Option.toArray(Schema.decodeUnknownOption(MaestroEvent.Task.WorkflowReviewHeld.data)(data))
-      .map((legacy) => ({ ...legacy, target: undefined }))
+      .map((legacy) => ({ ...legacy, target: undefined, challenge: undefined }))
   })
 })
 

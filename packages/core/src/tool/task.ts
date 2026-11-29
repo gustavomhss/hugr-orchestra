@@ -195,6 +195,28 @@ const layer = Layer.effectDiscard(
               },
               content: [],
             })
+            const handoff = (text: string) => ({
+              sessionID: child.id,
+              agent: target.id,
+              model: child.model,
+              text,
+              title: child.title,
+              sessionId: child.id,
+              parentSessionId: context.sessionID,
+              agentId: target.id,
+              ...moved,
+            })
+            if (admission.resumeHeld) {
+              yield* policy.assert(child.id, model)
+              yield* revalidateTarget(child)
+              const reply = yield* admission.resumeHeld
+              if (reply) {
+                if (reply.agent !== target.id)
+                  return yield* new ToolFailure({ message: `Task ${child.id} reply agent differs from the recorded child` })
+                const settled = yield* governance.settle({ child, reply, admission, context })
+                return { ...handoff(settled.text), ...(settled.structured === undefined ? {} : { structured: settled.structured }) }
+              }
+            }
             const promptID = taskPromptID(context, child.id)
             // Exact retries retain the delivery admitted by an earlier Task version.
             const recordedInput = yield* SessionInput.find(database.db, promptID)
@@ -216,17 +238,6 @@ const layer = Layer.effectDiscard(
                 : completedReply(yield* sessions.messages({ sessionID: child.id, order: "asc" }), promptID)
             yield* policy.assert(child.id, model)
             yield* revalidateTarget(child)
-            const handoff = (text: string) => ({
-              sessionID: child.id,
-              agent: target.id,
-              model: child.model,
-              text,
-              title: child.title,
-              sessionId: child.id,
-              parentSessionId: context.sessionID,
-              agentId: target.id,
-              ...moved,
-            })
             if (admission.background) {
               // Advisory: the admitted prompt is durable, so a lost wake leaves it for the next drain.
               yield* execution.wake(child.id)
@@ -270,15 +281,7 @@ const layer = Layer.effectDiscard(
             if (brief)
               yield* BoardThread.write(database.db, { id: `bno_${promptID}_r`, issue: brief.issue, kind: settled.blocked ? "question" : "return", author: target.id, body: settled.text, attempt: brief.attempt, sessionID: child.id }).pipe(Effect.orDie)
             return {
-              sessionID: child.id,
-              agent: target.id,
-              model: child.model,
-              text: settled.text,
-              title: child.title,
-              sessionId: child.id,
-              parentSessionId: context.sessionID,
-              agentId: target.id,
-              ...moved,
+              ...handoff(settled.text),
               ...(settled.structured === undefined ? {} : { structured: settled.structured }),
             }
           }).pipe(

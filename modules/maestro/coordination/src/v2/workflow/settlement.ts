@@ -16,6 +16,7 @@ import { Relay } from "@orchestra/core/relay"
 import { RelayWorkflowBinding } from "@orchestra/core/relay-workflow-binding"
 import { ReviewRepoCI } from "@orchestra/core/review-toolkit/repo-ci"
 import { ToolSafetySandbox } from "@orchestra/core/tool-safety-sandbox"
+import { ToolSafety } from "@orchestra/core/tool-safety"
 import { MaestroEvent } from "@orchestra/schema/maestro-event"
 import type { RelayArm } from "@orchestra/schema/relay-arm"
 import { GovernanceRecordsV2 } from "../governance/records"
@@ -172,6 +173,7 @@ export const coldReview = Effect.fn("WorkflowSettlementV2.coldReview")(function*
   services: { readonly db: Db; readonly git: GitCli.Interface; readonly fs: FSUtil.Interface },
   binding: Binding,
   expected?: RelayArm.WorkflowReviewTarget | null,
+  challenge?: string,
 ) {
   const rows = yield* services.db
     .select({ id: EventV2.EventTable.id, type: EventV2.EventTable.type, data: EventV2.EventTable.data })
@@ -230,6 +232,7 @@ export const coldReview = Effect.fn("WorkflowSettlementV2.coldReview")(function*
     { cwd: review.artifact.worktree, maxOutputBytes: MAX_DIFF },
   )
   const real = (value: string) => services.fs.realPath(value).pipe(Effect.orElseSucceed(() => undefined))
+  const hostedChecksDigest = "hostedChecksDigest" in review ? review.hostedChecksDigest : undefined
   // Workers never commit: HEAD stays the plan-reviewed head and their result lives in the working tree.
   if (
     head.exitCode ||
@@ -239,7 +242,8 @@ export const coldReview = Effect.fn("WorkflowSettlementV2.coldReview")(function*
     diff.truncated ||
     !diff.stdout.length ||
     RelayWorkflowBinding.digest(diff.stdout) !== review.artifact.sha256 ||
-    (yield* real(review.artifact.worktree)) !== binding.worktree
+    (yield* real(review.artifact.worktree)) !== binding.worktree ||
+    !(yield* Effect.promise(() => ReviewRepoCI.current(review.artifact, hostedChecksDigest)))
   )
     return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_COLD_REVIEW_STALE" })
   const writePaths = yield* WorkflowReviewV2.writePaths(services.db, binding.planID)
@@ -250,8 +254,8 @@ export const coldReview = Effect.fn("WorkflowSettlementV2.coldReview")(function*
     writePaths,
     maxOutputBytes: MAX_DIFF,
   })
-  const hostedProofRequired = "hostedChecksDigest" in review && review.hostedChecksDigest !== undefined
-  if (hostedProofRequired && expected === null)
+  const hostedProofRequired = hostedChecksDigest !== undefined
+  if (hostedProofRequired && (expected === null || (expected && !challenge)))
     return yield* new RelayWorkflowBinding.Held({
       reason: "WORKFLOW_CODE_REVIEW_TARGET_UNRECORDED",
       detail: "This hosted hold predates result-tree binding. A new plan round is required to qualify it.",
@@ -273,6 +277,13 @@ export const coldReview = Effect.fn("WorkflowSettlementV2.coldReview")(function*
   const evidence = yield* WorkflowReviewV2.receiptState(services.db, binding.sessionID, validation.id, result.tree)
   if (hostedProofRequired && !expected && evidence.status !== "missing")
     return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_CODE_REVIEW_PREMATURE", receiptID: evidence.review.id })
+  if (hostedProofRequired && !expected) {
+    const early = yield* Effect.promise(() => ReviewRepoCI.capture({
+      worktree: binding.worktree, base: review.artifact.headSHA, head: result.tree,
+    }))
+    if (early && "digest" in early)
+      return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_HOSTED_C_PREMATURE" })
+  }
   if (evidence.status === "stale")
     return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_COLD_REVIEW_STALE", receiptID: evidence.review.id })
   if (evidence.status === "missing")
@@ -324,7 +335,7 @@ export const coldReview = Effect.fn("WorkflowSettlementV2.coldReview")(function*
     head: code.data.artifact.headSHA,
   }))
   if (!proof || !("digest" in proof) || proof.digest !== code.data.hostedChecksDigest ||
-    proof.receipt.tree !== target.resultTree)
+    proof.receipt.tree !== target.resultTree || proof.receipt.holdChallenge !== challenge)
     return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_COLD_REVIEW_HOSTED_PROOF_MISSING", receiptID: code.id })
   const tests = proof.receipt.checks.find((check) => check.id === "repo:bun run test:ci" && check.status === "pass")?.testCases
   if (!tests?.length)
@@ -345,6 +356,7 @@ export const verification = Effect.fn("WorkflowSettlementV2.verification")(
       readonly worktree: string
       readonly writePaths: readonly string[]
       readonly expectedCases?: readonly RelayArm.WorkflowTestCase[]
+      readonly hosted?: boolean
     },
   ) {
     const fs = yield* FSUtil.Service
@@ -356,7 +368,10 @@ export const verification = Effect.fn("WorkflowSettlementV2.verification")(
     const focused = selection ? yield* selection : undefined
     if (selection && !focused) return refused("acquisition-error", "RUNNER_TEST_SELECTION_INVALID")
     const cwd = focused?.cwd ?? directory
-    const temporary = yield* fs.makeTempDirectoryScoped({ directory: cwd, prefix: ".arsenal-verification-" })
+    const hosted = scope?.hosted === true
+    const temporary = yield* fs.makeTempDirectoryScoped(hosted
+      ? { prefix: "orchestra-workflow-report-" }
+      : { directory: cwd, prefix: ".arsenal-verification-" })
     const file = path.join(temporary, "junit.xml")
     const args = ["test", ...(focused?.args ?? []), "--timeout", "30000", "--reporter=junit", `--reporter-outfile=${file}`]
     const commandLine = [process.execPath, ...args].map((item) => JSON.stringify(item)).join(" ")
@@ -366,15 +381,26 @@ export const verification = Effect.fn("WorkflowSettlementV2.verification")(
     // The compiled Orchestra CLI must invoke Bun, and the package guard needs GitHub's CI marker on Linux.
     const actionsLinux = process.platform === "linux" && process.env.RUNNER_OS === "Linux" && process.env.GITHUB_RUN_ID
     const env = { BUN_BE_BUN: "1", ...(actionsLinux && process.env.CI === "true" ? { CI: "true" } : {}) }
-    const command = yield* ToolSafetySandbox.wrap(ChildProcess.make(process.execPath, args, { cwd, env, extendEnv: false }))
+    const wrapped = ToolSafetySandbox.wrap(ChildProcess.make(process.execPath, args, { cwd, env, extendEnv: false }))
+    const command = hosted
+      ? yield* wrapped.pipe(
+          Effect.provideService(ToolSafety.NativeContext, { directory: scope.worktree }),
+          Effect.provideService(ToolSafety.RuntimeProfile, {
+            requireSandbox: true,
+            writeRoots: [temporary],
+            sandbox: { enabled: true, readRoots: [scope.worktree], scratch: true },
+          }),
+        )
+      : yield* wrapped
     const result = yield* processes.run(command, { timeout: "55 seconds", maxOutputBytes: 1024, maxErrorBytes: 1024 })
     if (result.stdoutTruncated || result.stderrTruncated) return refused("acquisition-error", "RUNNER_OUTPUT_OVERFLOW")
     const info = yield* fs.stat(file).pipe(Effect.orElseSucceed(() => undefined))
     if (!info) return refused("missing", "RUNNER_REPORT_MISSING")
     if (info.type !== "File" || info.size > 512 * 1024) return refused("acquisition-error", "RUNNER_REPORT_OVERFLOW_OR_TYPE")
     if ((yield* fs.realPath(file)) !== file) return refused("acquisition-error", "RUNNER_REPORT_SYMLINK")
-    const bytes = yield* fs.readFileString(file)
-    if (Buffer.byteLength(bytes, "utf8") !== Number(info.size)) return refused("acquisition-error", "RUNNER_REPORT_CHANGED")
+    const raw = yield* fs.readFile(file)
+    if (raw.byteLength !== Number(info.size)) return refused("acquisition-error", "RUNNER_REPORT_CHANGED")
+    const bytes = new TextDecoder().decode(raw)
     const document = yield* Effect.gen(function* () {
       const { XMLParser, XMLValidator } = yield* Effect.tryPromise(() => import("fast-xml-parser"))
       if (XMLValidator.validate(bytes, { allowBooleanAttributes: false }) !== true) return undefined
@@ -407,12 +433,14 @@ export const verification = Effect.fn("WorkflowSettlementV2.verification")(
       !suites.length ||
       !cases.length ||
       cases.length > 4096 ||
+      (document["@errors"] ?? 0) !== 0 ||
       document["@tests"] !== cases.length ||
       document["@skipped"] !== skipped ||
       document["@failures"] !== failed ||
       document["@assertions"] !== cases.reduce((total, item) => total + item.assertions, 0) ||
       suites.some(
         (suite) =>
+          (suite["@errors"] ?? 0) !== 0 ||
           suite["@tests"] !== (suite.testcase ?? []).length ||
           suite["@assertions"] !== (suite.testcase ?? []).reduce((total, item) => total + item["@assertions"], 0) ||
           suite["@skipped"] !== (suite.testcase ?? []).filter((item) => "skipped" in item).length ||
@@ -438,10 +466,14 @@ export const verification = Effect.fn("WorkflowSettlementV2.verification")(
         : skipped
           ? { status: "skip" }
           : { status: "pass", exitCode: 0 }
+    if (outcome.status !== "pass") return { outcome, reason: skipped ? "RUNNER_SKIPPED_CASES" : undefined }
+    const reportSHA256 = hosted
+      ? yield* Effect.promise(() => ReviewRepoCI.retainPackageReport(root, raw))
+      : createHash("sha256").update(raw).digest("hex")
+    if (!reportSHA256) return refused("acquisition-error", "RUNNER_REPORT_RETENTION_FAILED")
     return {
       outcome,
-      reason: skipped ? "RUNNER_SKIPPED_CASES" : undefined,
-      ...(outcome.status === "pass" ? { proof: { testCases, reportSHA256: createHash("sha256").update(bytes).digest("hex") } } : {}),
+      proof: { testCases, reportSHA256 },
     }
   },
   Effect.scoped,
@@ -530,6 +562,7 @@ const Case = Schema.Struct({
 })
 const Suite = Schema.Struct({
   "@file": Schema.optional(Schema.NonEmptyString),
+  "@errors": Schema.optional(Count),
   "@tests": Count,
   "@failures": Count,
   "@skipped": Count,
@@ -538,6 +571,7 @@ const Suite = Schema.Struct({
 })
 const Document = Schema.Struct({
   testsuites: Schema.Struct({
+    "@errors": Schema.optional(Count),
     "@tests": Count,
     "@failures": Count,
     "@skipped": Count,

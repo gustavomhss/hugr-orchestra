@@ -27,6 +27,8 @@ export interface Admission {
   readonly prompt?: PromptInput.Prompt
   /** Admit and wake the child, then return without waiting for its reply. */
   readonly background?: boolean
+  /** A trusted workflow can finish a held reply after Task has rechecked approval and the child binding. */
+  readonly resumeHeld?: Effect.Effect<SessionMessage.Assistant | undefined, ToolFailure>
   /** Opaque value the governance hands itself from `admit` to `settle`. */
   readonly receipt?: unknown
 }

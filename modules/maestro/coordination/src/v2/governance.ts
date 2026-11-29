@@ -185,8 +185,8 @@ export const make = Effect.gen(function* () {
           ? (yield* WorkflowAdmissionV2.bound(database.db, reservedChild)) !== undefined
           : false
         if (reservedChild) yield* requireReservedChild(reservedChild, snapshot, authorized !== undefined && !continuation)
-        if (workflow && reservedChild)
-          yield* WorkflowAdmissionV2.admit(services, {
+        const resumeHeld = workflow && reservedChild
+          ? yield* WorkflowAdmissionV2.admit(services, {
             ...workflow,
             host,
             parentID: parent.id,
@@ -196,6 +196,7 @@ export const make = Effect.gen(function* () {
             call: admission.context,
             continuation,
           })
+          : undefined
         // Core resumes a `task_id` that is already the child's Session ID; only a resolved logical task names it here.
         const childID = reservedChild ?? (resumed && resumed.id !== input.task_id ? resumed.id : undefined)
         const skillsText = input.authorizationID === undefined
@@ -253,6 +254,7 @@ export const make = Effect.gen(function* () {
           ...(seat?.writeRoots || seat?.research || bound || reserved ? { permissions } : {}),
           ...(text.length > 1 ? { prompt: { text: text.join("\n\n") } } : {}),
           ...(input.background === true ? { background: true } : {}),
+          ...(resumeHeld ? { resumeHeld } : {}),
         }
 
         // The card follows the dispatch, so Maestro's board never waits on Maestro remembering to write it.

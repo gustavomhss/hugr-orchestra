@@ -34,6 +34,18 @@ test("only a signed Actions result bound to the host's reviewed project and arti
 
   await put(receipt)
   expect(await ReviewRepoCI.capture(input, config)).toMatchObject({ receipt })
+  const hosted = {
+    ...receipt,
+    holdChallenge: "1".repeat(32),
+    checks: [{
+      ...check,
+      id: "repo:bun run test:ci",
+      status: "pass",
+      testCases: [{ file: "packages/tui/test/util/error.test.ts", name: "formats the exact approved case" }],
+    }],
+  }
+  await put(hosted)
+  expect(await ReviewRepoCI.capture(input, config)).toMatchObject({ receipt: hosted })
   expect(await ReviewRepoCI.capture({ ...input, base: "d".repeat(40) }, config)).toHaveProperty("reason")
   expect(await ReviewRepoCI.capture({ ...input, worktree: directory }, config)).toBeUndefined()
   expect(await ReviewRepoCI.capture({ ...input, worktree: directory }, { ...config, required: true })).toHaveProperty("reason")

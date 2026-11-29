@@ -43,6 +43,8 @@ export interface Interface extends RelayWorkflowSession.Host {
    * has a FIX_FIRST code review, so the gate spends one retry and the next attempt carries its findings.
    */
   readonly grade: (bound: Bound, settlement: RelayArm.WorkflowSettlement) => Effect.Effect<void, RelayWorkflowBinding.Held>
+  /** Finish a hosted hold after Task checks the exact authorization. */
+  readonly resumeHeld: (bound: Bound) => Effect.Effect<SessionMessage.Assistant | undefined, RelayWorkflowBinding.Held>
   /**
    * Adopts a workflow Task's binding before its child runs (the earlier runtime's WorkflowBinding.adopt): the approved plan must carry
    * the global acceptance checks and bind only checks this host runs; a first dispatch arms the plan's sprint for the
@@ -119,13 +121,13 @@ const layer = Layer.effect(
             taskID: bound.executionSessionID,
             directory,
           }
-          const coldReview = (target?: RelayArm.WorkflowReviewTarget | null) =>
+          const coldReview = (target?: RelayArm.WorkflowReviewTarget | null, challenge?: string) =>
             Effect.gen(function* () {
               const top = yield* git.run(["rev-parse", "--show-toplevel"], { cwd: directory })
               if (top.exitCode || top.truncated)
                 return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_COLD_REVIEW_STALE" })
               const worktree = yield* fs.realPath(top.text().trim())
-              const hosted = yield* WorkflowSettlementV2.coldReview({ db: database.db, git, fs }, { ...binding, worktree }, target)
+              const hosted = yield* WorkflowSettlementV2.coldReview({ db: database.db, git, fs }, { ...binding, worktree }, target, challenge)
               return { status: "pass" as const, exitCode: 0, hosted }
             })
           const verifyPackage = (expectedCases?: readonly RelayArm.WorkflowTestCase[]) =>
@@ -133,7 +135,7 @@ const layer = Layer.effect(
               directory,
               (command) => permission.authorize({
                 sessionID: authority.id,
-                action: "bash",
+                action: expectedCases ? "workflow_package_verification" : "bash",
                 resources: [command],
                 metadata: { completionCheck: true },
               }),
@@ -141,6 +143,7 @@ const layer = Layer.effect(
                 worktree: location.project.directory === "/" ? location.directory : location.project.directory,
                 writePaths,
                 expectedCases,
+                hosted: expectedCases !== undefined,
               },
             ).pipe(
               Effect.provideService(FSUtil.Service, fs),
@@ -185,7 +188,9 @@ const layer = Layer.effect(
             const hold = checklist?.some((control) => control.host_check === "cold-review")
               ? yield* WorkflowRecordsV2.reviewHoldAt(database.db, { ...step, expected: settlement.expected })
               : undefined
-            const coldReview = placement.coldReview(hold ? hold.target ?? null : undefined)
+            if (hold?.target?.hostedProofRequired && hold.assistantMessageID !== settlement.assistantMessageID)
+              return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_CODE_REVIEW_REPLY_MISMATCH" })
+            const coldReview = placement.coldReview(hold ? hold.target ?? null : undefined, hold?.challenge)
             const hostedPackage = Effect.gen(function* () {
               if (!hold?.target?.hostedProofRequired) return
               const passed = yield* coldReview
@@ -210,7 +215,7 @@ const layer = Layer.effect(
                 actionsRunID: run,
                 ...verified.proof,
               })
-              return verified.outcome
+              return { outcome: verified.outcome, reviewID: passed.hosted.reviewID, digest: passed.hosted.hostedChecksDigest }
             })
             const evaluation = yield* WorkflowSettlementV2.settle({
               checklist,
@@ -222,6 +227,11 @@ const layer = Layer.effect(
               graded: regrade ? undefined : WorkflowRecordsV2.graded(database.db, step),
               transition: Effect.gen(function* () {
                 const packet = yield* hostedPackage
+                const recheck = coldReview.pipe(Effect.flatMap((result) =>
+                  packet && (result.hosted?.reviewID !== packet.reviewID || result.hosted.hostedChecksDigest !== packet.digest)
+                    ? Effect.fail(new RelayWorkflowBinding.Held({ reason: "WORKFLOW_HOSTED_PACKAGE_REVIEW_CHANGED" }))
+                    : Effect.succeed(result),
+                ))
                 return yield* placement.relay.transition({
                   token: bound.token,
                   binding: bound.binding,
@@ -230,15 +240,15 @@ const layer = Layer.effect(
                   revalidate: () => Effect.gen(function* () {
                     yield* placement.revalidate
                     if (hold?.target?.hostedProofRequired) {
-                      yield* coldReview.pipe(Effect.mapError((error) => error instanceof RelayWorkflowBinding.Held
+                      yield* recheck.pipe(Effect.mapError((error) => error instanceof RelayWorkflowBinding.Held
                         ? error
                         : new RelayWorkflowBinding.Held({ reason: "WORKFLOW_COLD_REVIEW_ACQUISITION" })))
                     }
                   }),
                   hostChecks: new Map(
                     [...placement.checks].map(([name, check]) => {
-                      const gate = name === "cold-review" ? coldReview :
-                        name === "package-verification" && packet ? Effect.succeed(packet) : check
+                      const gate = name === "cold-review" ? recheck :
+                        name === "package-verification" && packet ? Effect.succeed(packet.outcome) : check
                       return [name, WorkflowSettlementV2.adapt(gate, placement.host)]
                     }),
                   ),
@@ -348,12 +358,16 @@ const layer = Layer.effect(
           if (!continuation || view.state !== "active" || view.pending !== undefined) return
           if (Option.isSome(execution) && (yield* execution.value.active).has(SessionV2.ID.make(bound.executionSessionID)))
             return
+          const expected = { position: view.position, attempt: view.attempt, ledgerSeq: view.ledgerSeq }
+          const hold = yield* WorkflowRecordsV2.reviewHoldAt(database.db, {
+            executionSessionID: bound.executionSessionID, token: bound.token, expected,
+          })
+          if (hold?.target?.hostedProofRequired) return
           // The newest reply settled the current step and held for a code review before the arm graded it: the resume
           // grades it now. A reply a resume already graded runs again without a second grade.
           const reply = (yield* store.entries(SessionV2.ID.make(bound.executionSessionID)))
             .toReversed()
             .find((entry) => entry.message.type === "assistant")?.message.id
-          const expected = { position: view.position, attempt: view.attempt, ledgerSeq: view.ledgerSeq }
           const atStep = (entry: { readonly token: string; readonly assistantMessageID: string; readonly expected: RelayArm.WorkflowPosition }) =>
             entry.token === bound.token && entry.assistantMessageID === reply && isDeepStrictEqual(entry.expected, expected)
           if (!reply || !(yield* WorkflowRecordsV2.reviewHolds(database.db, bound.executionSessionID)).some(atStep)) return
@@ -370,6 +384,41 @@ const layer = Layer.effect(
       admit,
       current,
       settle: (position, settlement) => settle(position, settlement, false),
+      resumeHeld: (bound) =>
+        Effect.gen(function* () {
+          const holds = (yield* WorkflowRecordsV2.reviewHolds(database.db, bound.executionSessionID))
+            .filter((hold) => hold.token === bound.token && hold.target?.hostedProofRequired)
+          if (!holds.length) return
+          if (Option.isNone(execution))
+            return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_EXECUTION_UNAVAILABLE" })
+          const childID = SessionV2.ID.make(bound.executionSessionID)
+          const resumed = yield* execution.value.exclusive(childID, Effect.gen(function* () {
+            const position = yield* current(bound)
+            const view = position.view
+            const expected = view.pending?.settlement.expected ?? {
+              position: view.position, attempt: view.attempt, ledgerSeq: view.ledgerSeq,
+            }
+            const hold = view.state === "complete"
+              ? holds.find((record) => record.expected.position === expected.position)
+              : holds.find((record) => isDeepStrictEqual(record.expected, expected))
+            if (!hold) return
+            const reply = (yield* store.entries(childID)).find((entry) => entry.message.id === hold.assistantMessageID)?.message
+            if (reply?.type !== "assistant" || !reply.time.completed || reply.error)
+              return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_CODE_REVIEW_REPLY_MISSING" })
+            if (view.state === "complete" && !view.pending) return reply
+            const evaluation = yield* settle(position, { assistantMessageID: hold.assistantMessageID, expected }, true)
+            if (evaluation.outcome === "complete") return reply
+            if (evaluation.outcome === "advance") return
+            return yield* new RelayWorkflowBinding.Held({
+              reason: `WORKFLOW_TRANSITION_${evaluation.outcome.toUpperCase().replaceAll("-", "_")}`,
+            })
+          }).pipe(Effect.mapError((error) =>
+            error instanceof RelayWorkflowBinding.Held ? error : new RelayWorkflowBinding.Held({ reason: "WORKFLOW_CODE_REVIEW_REPLY_ACQUISITION" }),
+          )))
+          if (Option.isNone(resumed))
+            return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_EXECUTION_BUSY" })
+          return resumed.value
+        }),
       grade: (bound, settlement) =>
         within(bound, (placement) =>
           Effect.gen(function* () {
@@ -381,7 +430,7 @@ const layer = Layer.effect(
             if (!hold)
               return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_CODE_REVIEW_TARGET_UNRECORDED" })
             yield* WorkflowSettlementV2.gradeReviewedHold({
-              coldReview: placement.coldReview(hold.target ?? null),
+              coldReview: placement.coldReview(hold.target ?? null, hold.challenge),
               verdict: (receiptID) =>
                 WorkflowRecordsV2.review(database.db, receiptID).pipe(Effect.map((review) => review?.verdict)),
               settle: Effect.gen(function* () {
