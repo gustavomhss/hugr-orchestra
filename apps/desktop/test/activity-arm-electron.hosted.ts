@@ -632,17 +632,19 @@ async function child() {
       const kind = typeof response?._tag === "string" && /^[A-Za-z.]{1,80}$/.test(response._tag) ? response._tag : "unclassified"
       throw new Error(`protected session prompt HTTP ${prompted.status}; kind ${kind}; sidecar kinds: ${diagnostics.join(", ")}`)
     }
-    const sheetObservation = { http: 0, messages: [] as { type?: string; error?: string; parts: { type: string; name?: string; status?: string }[] }[] }
+    const sheetObservation = { http: 0, messages: [] as { type?: string; error?: string; parts: { type: string; name?: string; status?: string; error?: string }[] }[] }
     await waitFor("native sheet_edit in the installed sidecar", async () => {
       const response = await api(`/api/session/${sessionInfo.id}/message?order=asc&limit=200`)
       sheetObservation.http = response.status
       if (!response.ok) return undefined
-      const messages = (await response.json() as { data: { type?: string; error?: { type?: string; message?: string }; content?: { type: string; name?: string; state?: { status?: string } }[] }[] }).data
+      const messages = (await response.json() as { data: { type?: string; error?: { type?: string; message?: string }; content?: { type: string; name?: string; state?: { status?: string; error?: { message?: string } } }[] }[] }).data
       sheetObservation.messages = messages.map((message) => ({ type: message.type,
         error: message.error?.type === "unknown" ? ["unknown", ...(message.error.message?.match(/EACCES|EPERM|[A-Za-z][A-Za-z0-9_.-]*(?:Error|Exception)/g) ?? [])].join(":") : undefined,
-        parts: (message.content ?? []).map((part) => ({ type: part.type, name: part.name, status: part.state?.status })) }))
-      return messages.flatMap((message) => message.content ?? []).some((part) =>
-        part.type === "tool" && part.name === "sheet_edit" && part.state?.status === "completed") || undefined
+        parts: (message.content ?? []).map((part) => ({ type: part.type, name: part.name, status: part.state?.status,
+          error: part.state?.error?.message?.match(/Native artifact operation failed|permission_denied|Tool execution failed|artifact_unavailable|artifact_not_found|artifact_corrupt|invocation_binding_mismatch|invocation_binding_missing|target_denied|unsupported_schema|quota_exceeded|EACCES|EPERM|ToolSafety|[A-Za-z][A-Za-z0-9_.-]*(?:Error|Exception)/g)?.join(":") })) }))
+      const sheet = messages.flatMap((message) => message.content ?? []).find((part) => part.type === "tool" && part.name === "sheet_edit")
+      if (sheet?.state?.status === "error") throw new Error("sheet tool failed")
+      return sheet?.state?.status === "completed" || undefined
     }, 60_000).catch(async () => {
       const historyResponse = await api(`/api/session/${sessionInfo.id}/history`)
       const history = historyResponse.ok ? (await historyResponse.json() as { data: { type?: string }[] }).data
