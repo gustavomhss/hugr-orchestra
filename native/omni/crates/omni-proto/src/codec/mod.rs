@@ -69,6 +69,7 @@ pub fn encode(msg: &Msg, out: &mut Vec<u8>) -> Result<(), ProtoError> {
         Msg::ObserveFootprint { req, id } => _ = w.u8(OBSERVE_FOOTPRINT).u64(*req).u64(*id),
         Msg::ControlList { req, id } => selective::encode_list(&mut w, *req, *id),
         Msg::ControlStop { req, id, members } => selective::encode_stop(&mut w, *req, *id, members)?,
+        Msg::ControlStopBatch { req, targets } => selective::encode_stop_batch(&mut w, *req, targets)?,
         Msg::ControlFreeze {
             req,
             id,
@@ -134,6 +135,7 @@ pub fn encode(msg: &Msg, out: &mut Vec<u8>) -> Result<(), ProtoError> {
         }
         Msg::ControlMembers { req, id, members } => selective::encode_members(&mut w, *req, *id, members)?,
         Msg::ControlResults { req, id, outcomes } => selective::encode_results(&mut w, *req, *id, outcomes)?,
+        Msg::ControlStopBatchResults { req, outcomes } => selective::encode_batch_results(&mut w, *req, outcomes)?,
         Msg::ControlFreezeResult { req, id, outcome } => selective::encode_freeze_result(&mut w, *req, *id, *outcome),
         Msg::Ack { req, id, result } => _ = w.u8(ACK).u64(*req).u64(*id).u8(ack(*result)),
     }
@@ -190,6 +192,8 @@ pub fn decode(buf: &[u8]) -> Result<Option<(Msg, usize)>, ProtoError> {
             id: r.u64()?,
         },
         selective::CONTROL_STOP => selective::decode_stop(&mut r)?,
+        selective::CONTROL_STOP_BATCH => selective::decode_stop_batch(&mut r)?,
+        selective::CONTROL_STOP_BATCH_RESULTS => selective::decode_batch_results(&mut r)?,
         selective::CONTROL_FREEZE => selective::decode_freeze(&mut r)?,
         selective::CONTROL_MEMBERS => selective::decode_members(&mut r)?,
         selective::CONTROL_RESULTS => selective::decode_results(&mut r)?,
