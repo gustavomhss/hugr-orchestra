@@ -1,10 +1,11 @@
 import assert from "node:assert/strict"
 import { createServer } from "node:http"
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises"
+import { chmod, chown, copyFile, lstat, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { dirname, join } from "node:path"
 import { createRequire } from "node:module"
 import { setTimeout as delay } from "node:timers/promises"
+import { ActivityPrivateChannel } from "@orchestra/schema/activity-private-channel"
 
 type FixtureReport = {
   controlPort: number
@@ -24,7 +25,7 @@ function requireHostedEnvironment() {
   const required = ["ORCHESTRA_ACTIVITY_SIDECAR_CI", "HUGR_OMNI_ADDON", "HUGR_OMNI_SUPERVISOR", "ORCHESTRA_ACTIVITY_SIDECAR_WORKLOAD_UID"]
   const missing = required.filter((key) => !process.env[key])
   if (process.platform !== "linux" || missing.length || process.env.ORCHESTRA_ACTIVITY_SIDECAR_CI !== "1" || process.env.CI !== "true" ||
-    process.env.ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER !== "strict" || process.getuid?.() === 0)
+    process.env.ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER !== "strict" || process.getuid?.() !== 0 || !process.env.ACTIVITY_CUSTODY_CLI || !process.env.ACTIVITY_ARM_UID || !process.env.ACTIVITY_ARM_GID)
     throw new Error(`Linux sidecar qualification requires the hosted non-root runner, strict Omni, Xvfb, and native runtime; missing=${missing.join(",")}`)
   if (!Bun.which("xdotool"))
     throw new Error("Linux sidecar qualification requires xdotool for real native confirmation controls")
@@ -32,10 +33,45 @@ function requireHostedEnvironment() {
 
 async function parent() {
   requireHostedEnvironment()
-  const root = await mkdtemp(join(tmpdir(), "activity-freeze-sidecar-"))
-  const build = join(root, "build")
-  await mkdir(build)
+  const uid = Number(process.env.ACTIVITY_ARM_UID)
+  const gid = Number(process.env.ACTIVITY_ARM_GID)
+  const id = `activity-stop-${process.pid}`
+  const custodyRoot = join("/var/lib", id)
+  const runtime = join("/run", id)
+  const root = join(runtime, "session")
+  const build = join(runtime, "build")
+  const socket = join(runtime, "custody.sock")
+  const credential = join(custodyRoot, "desktop.credential")
+  const wayland = join(runtime, "wayland.sock")
+  await mkdir(custodyRoot, { mode: 0o700 })
+  await mkdir(runtime, { mode: 0o755 })
+  await mkdir(root, { mode: 0o700 })
+  await chown(root, uid, gid)
+  await mkdir(build, { mode: 0o755 })
+  for (const dir of ["repositories", "worktrees", "omni"]) await mkdir(join(custodyRoot, dir), { mode: 0o700 })
+  await writeFile(join(custodyRoot, "registrations.json"), "[]", { mode: 0o600 })
+  const addon = join(custodyRoot, "omni", "libhugr_omni_node.so")
+  const supervisor = join(custodyRoot, "omni", "hugr-omni-supervisor")
+  const brokerPath = join(custodyRoot, "omni", "orchestra-activity-custody")
+  await copyFile(process.env.HUGR_OMNI_ADDON!, addon)
+  await copyFile(process.env.HUGR_OMNI_SUPERVISOR!, supervisor)
+  await copyFile(process.env.ACTIVITY_CUSTODY_CLI!, brokerPath)
+  await chmod(addon, 0o600)
+  await chmod(supervisor, 0o700)
+  await chmod(brokerPath, 0o700)
+  const secret = crypto.getRandomValues(new Uint8Array(32))
+  const frame = ActivityPrivateChannel.frame(secret)
+  secret.fill(0)
+  await writeFile(credential, frame, { mode: 0o600 })
+  const broker = Bun.spawn([brokerPath, "--root", custodyRoot, "--socket", socket], {
+    stdin: "pipe", stdout: "inherit", stderr: "inherit",
+    env: { PATH: process.env.PATH, HOME: custodyRoot, HUGR_OMNI_ADDON: addon, HUGR_OMNI_SUPERVISOR: supervisor },
+  })
+  broker.stdin.end(frame)
+  let weston: ReturnType<typeof Bun.spawn> | undefined
   try {
+    await waitFor(async () => (await lstat(socket).catch(() => undefined))?.isSocket() ? true : undefined, "custody broker socket")
+    frame.fill(0)
     const electron = createRequire(join(desktopRoot, "package.json")).resolve("electron")
     const preload = await Bun.build({
       entrypoints: [join(desktopRoot, "src/preload/index.ts")], outdir: build,
@@ -56,7 +92,24 @@ async function parent() {
     if (!bunPath) throw new Error("Bun executable was not found on hosted PATH")
     const reportPath = join(root, "sidecar-result.json")
     const fixtureReportPath = join(root, "fixture-report.json")
-    const child = Bun.spawn([electronPath, entry, "activity-freeze-sidecar-e2e-child"], {
+    const westonRuntime = join(runtime, "weston")
+    await mkdir(westonRuntime, { mode: 0o700 })
+    weston = Bun.spawn(["weston", "--backend=x11", "--renderer=pixman", "--no-config", "--idle-time=0",
+      "--width=1280", "--height=900", `--socket=${wayland}`], {
+      stdout: "inherit", stderr: "inherit", env: { ...process.env, XDG_RUNTIME_DIR: westonRuntime, WAYLAND_DISPLAY: undefined },
+    })
+    await waitFor(async () => (await lstat(wayland).catch(() => undefined))?.isSocket() ? true : undefined, "Weston socket")
+    await chmod(wayland, 0o666)
+    const launcher = `import os, sys
+fd = os.open(sys.argv[1], os.O_RDONLY | os.O_NOFOLLOW)
+os.dup2(fd, 42)
+os.set_inheritable(42, True)
+os.setgroups([])
+os.setgid(int(sys.argv[3]))
+os.setuid(int(sys.argv[2]))
+os.execv(sys.argv[4], sys.argv[4:])`
+    const child = Bun.spawn(["/usr/bin/python3", "-c", launcher, credential, String(uid), String(gid), electronPath,
+      "--ozone-platform=wayland", "--disable-gpu", entry, "activity-freeze-sidecar-e2e-child"], {
       stdout: "pipe", stderr: "pipe",
       env: {
         ...process.env,
@@ -67,6 +120,9 @@ async function parent() {
         ORCHESTRA_ACTIVITY_E2E_FIXTURE_CLI: fixtureCLI,
         ORCHESTRA_ACTIVITY_E2E_BUN: bunPath,
         ELECTRON_DISABLE_SECURITY_WARNINGS: "true",
+        HOME: root, XDG_RUNTIME_DIR: root, XDG_SESSION_TYPE: "wayland", WAYLAND_DISPLAY: wayland,
+        GDK_BACKEND: "wayland", DISPLAY: undefined, XAUTHORITY: undefined,
+        ORCHESTRA_ACTIVITY_CUSTODY_SOCKET: socket, ORCHESTRA_ACTIVITY_CUSTODY_FD: "42",
       },
     })
     const stdout = new Response(child.stdout).text()
@@ -91,7 +147,12 @@ async function parent() {
     assert.equal(result.querySubmitted, true)
     process.stdout.write(`${JSON.stringify(result)}\n`)
   } finally {
-    await rm(root, { recursive: true, force: true })
+    weston?.kill("SIGTERM")
+    if (weston) await weston.exited
+    broker.kill("SIGTERM")
+    await broker.exited
+    await rm(runtime, { recursive: true, force: true })
+    await rm(custodyRoot, { recursive: true, force: true })
   }
 }
 
@@ -100,6 +161,9 @@ async function child() {
   const { app, BrowserWindow, dialog, ipcMain } = await import("electron")
   const { registerActivityArmIpc } = await import("../src/main/activity-arm-ipc")
   const { startOwnedServe } = await import("../src/main/owned-serve")
+  const { loadActivityCustody } = await import("../src/main/activity-custody")
+  const custody = await loadActivityCustody()
+  assert.ok(custody, "root-owned inherited credential must load in ordinary Desktop Main")
   assert.ok(process.versions.electron, "this proof must run in the real Electron main process")
   assert.equal(process.platform, "linux")
   assert.notEqual(process.getuid?.(), 0, "the desktop and sidecar run as the unprivileged fixture user")
@@ -127,6 +191,25 @@ async function child() {
     ORCHESTRA_INHERIT_CREDENTIALS: "0",
   }
   await Promise.all([mkdir(fixtureEnv.HOME), mkdir(fixtureEnv.ORCHESTRA_CONFIG_DIR), mkdir(join(root, "electron-user-data"))])
+  childStage = "reject-self-minted-bootstrap"
+  const { ActivityStopBootstrap } = await import("@orchestra/core/activity-stop-bootstrap")
+  const forgedSecret = crypto.getRandomValues(new Uint8Array(32))
+  const forgedFrame = ActivityPrivateChannel.frame(forgedSecret, crypto.randomUUID(), "desktop-fixture-user")
+  forgedSecret.fill(0)
+  const forged = ActivityStopBootstrap.encode({ frame: forgedFrame, socketPath: custody.socketPath, token: "a".repeat(64) })
+  const attacker = Bun.spawn([bun, fixtureCLI, "serve", "--hostname", "127.0.0.1", "--port", "39019"], {
+    stdin: "pipe", stdout: "pipe", stderr: "pipe", env: { ...process.env, ...fixtureEnv }, cwd: "/tmp",
+  })
+  attacker.stdin.end(forged)
+  const attackerOutput = new Response(attacker.stdout).text()
+  const attackerError = new Response(attacker.stderr).text()
+  const attackerTimer = setTimeout(() => attacker.kill("SIGKILL"), 20_000)
+  const attackerStatus = await attacker.exited
+  clearTimeout(attackerTimer)
+  assert.notEqual(attackerStatus, 0, "same-UID self-minted V2 bootstrap must be rejected")
+  assert.match((await attackerOutput) + (await attackerError), /Activity Stop bootstrap was refused/)
+  forged.fill(0)
+  forgedFrame.fill(0)
   childStage = "start-owned-server"
   app.setPath("userData", join(root, "electron-user-data"))
   app.commandLine.appendSwitch("disable-gpu")
@@ -157,7 +240,7 @@ async function child() {
     env: fixtureEnv,
     cwd: "/tmp",
     privateActivityApproval: true,
-    activityStopQueryHarness: true,
+    custody,
     privateActivityHumanID: "desktop-fixture-user",
     privateActivityOwnerID: "desktop-fixture-user",
     write: (_stream, message) => log.push(message),
@@ -208,8 +291,8 @@ async function child() {
         return database.prepare("SELECT r.reservation_id, r.phase, t.target_id, t.tree_id, t.members FROM activity_stop_reservation r JOIN activity_stop_reservation_target t ON t.reservation_id = r.reservation_id").all()
       } finally { database.close() }
     }
-    const session = owned.openActivityStopQueryConfirmation()
-    assert.ok(session, "fixture-owned sidecar must expose the private query session")
+    const session = await waitFor(() => owned.openActivityStopQueryConfirmation(), "protected Stop session")
+    assert.ok(session, "protected sidecar must expose the private query session")
     const preview = await waitFor(async () => {
       const value = await session.preview({ ownerID: session.ownerID, query: "query-selected" })
       return value?.selected.some((item) => item.recordID === selected.recordID) &&
@@ -241,7 +324,7 @@ async function child() {
     const result = {
       status: "pass", selected: { member: selected, identity: selectedIdentity },
       kept: { member: kept, identity: keptIdentity },
-      queryDialogCancelNoReservation: true, querySubmitted: true,
+      queryDialogCancelNoReservation: true, querySubmitted: true, sameUidForgedBootstrapRejected: true,
       selectedExitedAfterConfirmation: true, keptResponsiveAfterStop: true,
       reservation: rows[0], desktopUID: process.getuid?.(), sidecarUID: report.uid,
     }
@@ -284,7 +367,7 @@ async function handleNativeDialogs(stopping: () => boolean, requestPath: string)
       .then((value) => JSON.parse(value) as { step: number; title: string; button: "default" | "confirm" })
       .catch(() => undefined)
     if (request && request.step > handledStep) {
-      const found = await commandOutput("xdotool", ["search", "--name", request.title])
+      const found = await commandOutput("xdotool", ["search", "--onlyvisible", "--class", "^Weston Compositor$"])
       const id = found.status === 0 ? found.stdout.trim().split("\n").at(-1) : undefined
       if (id) {
         await runCommand("xdotool", ["windowfocus", "--sync", id])
