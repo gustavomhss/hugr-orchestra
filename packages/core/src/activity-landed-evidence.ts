@@ -87,11 +87,18 @@ export function registeredCheckoutSource(input: {
     }
     if (checkout.directory !== request.directory || checkout.observation.identity !== request.objectIdentity ||
       JSON.stringify(checkout.commitSHAs) !== JSON.stringify(request.commitSHAs)) return undefined
-    const use = yield* Effect.tryPromise((signal) => input.inspectUse({
-      custodyRoot: input.root,
-      worktree: checkout.primary.worktree,
-      identity: checkout.primary.identity,
-    }, signal)).pipe(Effect.orElseSucceed(() => undefined))
+    const use = yield* Effect.tryPromise(async (signal) => {
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const proof = await input.inspectUse({
+          custodyRoot: input.root,
+          worktree: checkout.primary.worktree,
+          identity: checkout.primary.identity,
+        }, signal)
+        if (proof || signal.aborted) return proof
+        if (attempt < 2) await new Promise((resolve) => setTimeout(resolve, 25))
+      }
+      return undefined
+    }).pipe(Effect.orElseSucceed(() => undefined))
     if (!use?.idle || !use.fingerprint.trim()) return {
       checkout,
       use,
