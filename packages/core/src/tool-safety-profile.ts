@@ -27,6 +27,7 @@ export function makeLoader(fs: FSUtil.Interface, binding: {
   readonly directory: string
   readonly stateDirectory: string
   readonly projectID: string
+  readonly protectedDirectory?: boolean
 }, host?: ToolSafety.Profile) {
   const cache: { version?: string; preferences?: typeof Preferences.Type } = {}
   const hooks: HookCache = {}
@@ -36,10 +37,10 @@ export function makeLoader(fs: FSUtil.Interface, binding: {
     const root = yield* fs.realPath(binding.stateDirectory).pipe(
       Effect.mapError(() => new ToolSafety.Denied({ reason: "profile-state-root-acquisition" })),
     )
-    const directory = yield* fs.realPath(binding.directory).pipe(
+    const directory = binding.protectedDirectory ? binding.directory : yield* fs.realPath(binding.directory).pipe(
       Effect.mapError(() => new ToolSafety.Denied({ reason: "profile-project-root-acquisition" })),
     )
-    if (FSUtil.contains(directory, root)) return yield* new ToolSafety.Denied({ reason: "profile-state-inside-project" })
+    if (FSUtil.contains(directory, root) || (binding.protectedDirectory && FSUtil.contains(root, directory))) return yield* new ToolSafety.Denied({ reason: "profile-state-inside-project" })
     const file = path.join(profileDirectory(root, binding.projectID), "preferences.json")
     const info = yield* fs.stat(file).pipe(
       Effect.catchReason("PlatformError", "NotFound", () => Effect.succeed(undefined)),

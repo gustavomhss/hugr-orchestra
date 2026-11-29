@@ -7,6 +7,7 @@ import { Global } from "@orchestra/core/global"
 import { Location } from "@orchestra/core/location"
 import { MaestroArsenal } from "@orchestra/core/tool/maestro-arsenal"
 import { ToolRegistry } from "@orchestra/core/tool/registry"
+import { ToolSafety } from "@orchestra/core/tool-safety"
 import { testEffect } from "./lib/effect"
 import { executeTool, settleTool, toolIdentity } from "./lib/tool"
 import { hostLayer, maestro, sessionID, setup } from "./maestro-arsenal.test"
@@ -30,6 +31,13 @@ it.live("native managed root keeps OS identity when the assembled SDK re-resolve
     }
     expect(binding.stateDirectory).toBe(yield* Effect.promise(() => realpath(binding.stateDirectory)))
     expect(yield* MaestroArsenal.makeProfileLoader(fs, binding)()).toBeUndefined()
+    const registration = { directory: binding.directory, projectID: "registered-project", registrationID: "registered" }
+    const allowed = MaestroArsenal.makeProfileLoader(fs, binding, undefined, registration, async () => true)
+    expect(yield* allowed().pipe(Effect.provideService(ToolSafety.ProfileInvocation, "sheet_edit"))).toBeUndefined()
+    const denied = MaestroArsenal.makeProfileLoader(fs, binding, undefined, registration, async () => false)
+    expect((yield* denied().pipe(Effect.provideService(ToolSafety.ProfileInvocation, "sheet_edit"), Effect.flip)).reason)
+      .toBe("profile-protected-binding-unavailable")
+    expect(yield* denied().pipe(Effect.provideService(ToolSafety.ProfileInvocation, "bash"))).toBeUndefined()
   }),
 )
 

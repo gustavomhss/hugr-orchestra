@@ -3,6 +3,8 @@ import { ClaudeCodeAccount } from "@orchestra/core/claude-code-account"
 import { Credential } from "@orchestra/core/credential"
 import { Config } from "@orchestra/core/config"
 import { InstructionContext } from "@orchestra/core/instruction-context"
+import { MaestroArsenal } from "@orchestra/core/tool/maestro-arsenal"
+import { ToolRegistry } from "@orchestra/core/tool/registry"
 import { Database } from "@orchestra/core/database/database"
 import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
 import { Flag } from "@orchestra/core/flag/flag"
@@ -96,7 +98,8 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
   delete process.env.ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES
   delete process.env.ORCHESTRA_SERVER_PASSWORD
   delete process.env.ORCHESTRA_SERVER_USERNAME
-  const artifact = { provider: undefined as CapabilityArtifacts.WorktreeProvider | undefined, directories: new Set<string>() }
+  const artifact = { provider: undefined as CapabilityArtifacts.WorktreeProvider | undefined, directories: new Set<string>(),
+    registrations: [] as { directory: string; projectID: string; registrationID: string }[] }
   const privateExtension = input.activityApprovalStdin ? yield* Effect.gen(function* () {
     if (input.hostname !== "127.0.0.1" || Option.isNone(input.port) || !Number.isInteger(input.port.value) ||
       input.port.value < 1 || input.port.value > 65_535 || input.register ||
@@ -155,7 +158,7 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
       const { ArtifactWorktreeProvision } = yield* Effect.promise(() => import("@orchestra/core/capability/artifact/worktree-provision"))
       const registrations = yield* Effect.tryPromise(() => artifact.provider!.registrations!())
       yield* ArtifactWorktreeProvision.install(database, registrations)
-      registrations.forEach((item) => artifact.directories.add(item.directory))
+      registrations.forEach((item) => { artifact.directories.add(item.directory); artifact.registrations.push(item) })
 
     }
     const frame = bootstrap?.activity ?? Uint8Array.from(raw)
@@ -193,7 +196,7 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
       )
       const allowedHosts = listenerHosts(input.hostname, input.allowedHosts)
       const bindHost = httpExtensions && input.hostname === "localhost" ? "127.0.0.1" : input.hostname
-      const listening = yield* listen(bindHost, input.port, password, hosts(artifact.provider, artifact.directories), root, allowedHosts, input.cors,
+      const listening = yield* listen(bindHost, input.port, password, hosts(artifact.provider, artifact.directories, artifact.registrations), root, allowedHosts, input.cors,
         privateExtension ? [...(httpExtensions ?? []), privateExtension] : httpExtensions, httpExtensions !== undefined, artifact.provider)
       const address = listening.address
       // Closing the server waits for every open connection, and the event stream never ends on its own. Scope
@@ -311,11 +314,16 @@ export function serveTransport(installation: boolean) {
 }
 
 // The Dock tools exist only when the desktop that owns this child handed it a Dock channel.
-function hosts(artifact: CapabilityArtifacts.WorktreeProvider | undefined, protectedDirectories: ReadonlySet<string>) {
-  return [...ProductHost.contributions(AppDockSocket.fromEnv()), ...(artifact ? [{ id: "artifact-custody",
+function hosts(artifact: CapabilityArtifacts.WorktreeProvider | undefined, protectedDirectories: ReadonlySet<string>,
+  registrations: readonly { directory: string; projectID: string; registrationID: string }[]) {
+  if (!artifact) return ProductHost.contributions(AppDockSocket.fromEnv())
+  const profiled = MaestroArsenal.protectedRegistryNodes(registrations, (input) => artifact.authorize!(input))
+  return [...ProductHost.contributions(AppDockSocket.fromEnv()), { id: "artifact-custody",
     replacements: [[CapabilityTools.node, CapabilityTools.makeNode({ worktree: artifact })] as const,
       [Config.node, Config.makeNode(protectedDirectories)] as const,
-      [InstructionContext.node, InstructionContext.makeNode(protectedDirectories)] as const] }] : [])]
+      [InstructionContext.node, InstructionContext.makeNode(protectedDirectories)] as const,
+      [ToolRegistry.node, profiled.registry] as const, [ToolRegistry.toolsNode, profiled.tools] as const] }]
+
 }
 
 async function readPrivateBootstrap(input: Readable) {
