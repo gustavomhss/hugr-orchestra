@@ -5,6 +5,7 @@ on:
     paths: [.github/workflows/sol-native-plan-host.yml]
 permissions:
   contents: read
+  actions: read
 jobs:
   campaign:
     if: github.repository == 'gustavomhss/hugr-orchestra' && github.actor == 'gustavomhss' && github.triggering_actor == 'gustavomhss'
@@ -90,11 +91,15 @@ jobs:
         shell: bash
         env:
           ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: strict
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           umask 077
           session="$RUNNER_TEMP/sol-native"
           mkdir -p "$session"/{config,data,state,cache,route}
+          test -n "$GH_TOKEN"
+          printf '%s' "$GH_TOKEN" > "$session/job-api.credential"
+          unset GH_TOKEN
           project=6d2de99a197af9c167f4291bc31321b4dd341c0c
           authoring="$session/data/orchestra/relay/$project"
           mkdir -p "$authoring"
@@ -127,12 +132,12 @@ jobs:
           git fetch --no-tags origin +refs/heads/sol-remediate-relay:refs/remotes/origin/sol-remediate-relay
           git fetch --no-tags origin +refs/heads/sol-remediate-base:refs/remotes/origin/sol-remediate-base
           git symbolic-ref refs/remotes/origin/HEAD refs/remotes/origin/sol-remediate-base
-          git switch --detach 49041e18f59d78643ae85e61946665c34397ac8b
+          git switch --detach 4560c91d1065cc09240d96e227db9be0542f0fe7
           git config --local --replace-all diff.orderFile /dev/null
           export GIT_OPTIONAL_LOCKS=0
           test "$(git merge-base HEAD origin/HEAD)" = a20cdb9e3cdb60c1dba51cd525b1666c59d27a07
-          test "$(git rev-parse HEAD)" = 49041e18f59d78643ae85e61946665c34397ac8b
-          test "$(git rev-parse 'HEAD^{tree}')" = 9bad16780f4f9a039999b9409666eb80fe82b0aa
+          test "$(git rev-parse HEAD)" = 4560c91d1065cc09240d96e227db9be0542f0fe7
+          test "$(git rev-parse 'HEAD^{tree}')" = 3fa2f39cfe216739987aaa7d4305c53ac5bf82d6
           test "$(git merge-base HEAD d9785b747627c52e97b7647e94872973fb840c80)" = d9785b747627c52e97b7647e94872973fb840c80
           test -z "$(git status --porcelain --untracked-files=all)"
           bun install --frozen-lockfile --no-progress
@@ -220,7 +225,7 @@ jobs:
           set -euo pipefail
           probe="$RUNNER_TEMP/sol-host"
           session="$RUNNER_TEMP/sol-native"
-          trap 'kill "$(cat "$probe/tunnel.pid")" "$(cat "$session/orchestra.pid")" 2>/dev/null || true; sudo kill "$(cat "$probe/sshd.pid")" 2>/dev/null || true' EXIT
+          trap 'rm -f "$session/job-api.credential"; kill "$(cat "$probe/tunnel.pid")" "$(cat "$session/orchestra.pid")" 2>/dev/null || true; sudo kill "$(cat "$probe/sshd.pid")" 2>/dev/null || true' EXIT
           for _ in $(seq 1 2810); do
             if [[ -f "$session/finish" ]]; then exit 0; fi
             kill -0 "$(cat "$session/orchestra.pid")" "$(cat "$probe/tunnel.pid")"
