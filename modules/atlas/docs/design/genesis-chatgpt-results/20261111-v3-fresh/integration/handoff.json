@@ -3,7 +3,7 @@
   "protocol_epoch": "parallel-v3-fresh",
   "results_epoch": "20261111-v3-fresh",
   "session": "integration",
-  "execution_id": "df22baa9-7784-4cd0-a66e-91fe1d763753",
+  "execution_id": "c8e9b02d-d929-459e-9cb9-f9d86f60904a",
   "branch": "genesis-fresh-final",
   "source_revision": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
   "protocol_revision": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
@@ -16,11 +16,11 @@
       "byte_length": 3759
     }
   },
-  "recorded_at": "2026-11-29T14:59:03.201134-03:00",
-  "observed_branch_head": "574f75e5c6ee7f77ce59892d0f44dc0d0ef2e56e",
-  "supersedes": "574f75e5c6ee7f77ce59892d0f44dc0d0ef2e56e",
-  "kind": "root-record-installed-runtime-dev",
-  "completion_state": "INCOMPLETE_BLOCKED",
+  "recorded_at": "2026-11-29T16:37:05.934457-03:00",
+  "observed_branch_head": "6829686dbb43f5afecc5a9ca177cca888b39d1fb",
+  "supersedes": "6829686dbb43f5afecc5a9ca177cca888b39d1fb",
+  "kind": "root-owner-historical-accounting-exception",
+  "completion_state": "FINAL_COVERAGE_AND_REVIEW_IN_PROGRESS",
   "candidate_revision": null,
   "local_obligations_open": [],
   "selected_slices": {
@@ -67,16 +67,15 @@
   },
   "global_integration": {
     "owner": "ROOT",
-    "status": "INCOMPLETE_BLOCKED",
+    "status": "FINAL_COVERAGE_AND_REVIEW_IN_PROGRESS",
     "open_gates": [
-      "G1",
       "G2",
       "G3",
       "G4",
       "G5",
       "G6"
     ],
-    "historical_accounting": "UNKNOWN_WHERE_ORIGINAL_RECEIPTS_ABSENT",
+    "historical_accounting": "OWNER_EXCEPTION_UNKNOWN_AND_HELD_PRESERVED",
     "ready_to_land": false,
     "production_activation": "NOT_AUTHORIZED",
     "scoped_candidate": {
@@ -85,12 +84,12 @@
       "byte_length": 4855
     },
     "remaining": {
-      "G1": "Zero of three original S5 reservations settled after the bounded second custody audit. G1 requires original terminal dispositions/usage where applicable and the missing historical pre-forward authorization/reservations/retry lineage.",
+      "G1": "Owner authorized the limited historical custody exception. Preserve all UNKNOWN and all three original S5 reserves. No replays, no historical settlement, no waiver of current controls.",
       "G2": "The original five-scope union is coherent and active in isolation. The reverted S2 timeout drill imposes no S3 change. S2 now has five additional exact planner observations. Carry applicable rebuild and zero-reuse proofs forward by identity on the final installed candidate.",
       "G3": "The fixed selector passed five-scope switch, retained historical read and monotonic rollback in a clone. The working isolated ROOT was recovered and read back with the five coherent original manifests. The intended installed integration still needs its final candidate.",
       "G4": "Standalone dev runtime merged and qualified through installed Linux Ubuntu npm release-shaped CLI. Existing S2 readback also passed on the compiled Darwin companion. Prior migration, rebuild and rollback proof remains reusable within its scope.",
       "G5": "Two isolated cross-scope cases have scoped dual PASS. Preserve the 39 prior local cases. Reconcile remaining direct-use coverage by identity. The formal global verdicts remain downstream of original historical ledger reconciliation.",
-      "G6": "Seal the exact accepted generation and record owner acceptance."
+      "G6": "Record owner acceptance of the exact frozen candidate and both final judgments before any global merge."
     },
     "parallel_evidence": {
       "G1": [
@@ -212,9 +211,15 @@
       "sha256": "f0023c7909b4daaf1fd97299e981dd4f326816dc824e8b6b494e3cfc94bc9c74",
       "byte_length": 1945
     },
-    "runtime_merge_performed": true
+    "runtime_merge_performed": true,
+    "owner_historical_exception": {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/owner-historical-exception-20261129.json",
+      "sha256": "e6ec54fd13ffa2963aaf8141904ef313d6860303567c0dd77dbf52624e0f444b",
+      "byte_length": 2240
+    },
+    "owner_acceptance": "PENDING_EXACT_CANDIDATE"
   },
-  "owner_disposition": "Manter o critério integral",
+  "owner_disposition": "Exceção autorizada só para custódia do ledger histórico. Preservar UNKNOWN e as três reservas originais da S5. Zero reenvios.",
   "worklist": {
     "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/runtime-dev-20261129/README.md",
     "sha256": "f3a396f92f59a1cdb2f0b80056b8663c704a6d2a671f2b6adee226361f804011",
@@ -473,8 +478,8 @@
     },
     {
       "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/execution-ledger.jsonl",
-      "sha256": "d6dc0ffe9f35b345daef292f7afe371cdd958e055421992e4f6e66b034dce170",
-      "byte_length": 14219
+      "sha256": "343fc5c20a6cb8a6fabf680a37a43d33f33865b11ed484f512661db50d686692",
+      "byte_length": 14747
     },
     {
       "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/u1-rollback-20261129/README.md",
@@ -830,10 +835,15 @@
       "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/runtime-dev-20261129/integration-receipt.json",
       "sha256": "f0023c7909b4daaf1fd97299e981dd4f326816dc824e8b6b494e3cfc94bc9c74",
       "byte_length": 1945
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/owner-historical-exception-20261129.json",
+      "sha256": "e6ec54fd13ffa2963aaf8141904ef313d6860303567c0dd77dbf52624e0f444b",
+      "byte_length": 2240
     }
   ],
   "new_provider_calls": 0,
-  "new_workflow_dispatches": 2,
+  "new_workflow_dispatches": 0,
   "merge_performed": false,
   "repository_guard": {
     "base": "300340688058b7ced8997fbeb64eb4d3c84fa117",
