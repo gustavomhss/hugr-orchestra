@@ -96,7 +96,9 @@ it.live("interrupts shared acquisition before removing its scratch files on owne
         const snapshot = yield* ReviewScratch.create({ worktree: made.worktree, revision: made.full })
         return yield* Deferred.succeed(created, snapshot.root).pipe(
           Effect.andThen(Effect.never),
-          Effect.onInterrupt(() => Deferred.succeed(presentOnInterrupt, existsSync(path.join(snapshot.root, file)))),
+          Effect.onInterrupt(() =>
+            Deferred.succeed(presentOnInterrupt, existsSync(path.join(snapshot.root, file))).pipe(Effect.asVoid),
+          ),
         )
       }))
       yield* Effect.forkChild(read)
