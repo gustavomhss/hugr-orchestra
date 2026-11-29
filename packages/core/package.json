@@ -28,6 +28,7 @@
     "./activity-freeze-service": "./src/activity-freeze-service.ts",
     "./activity-action-ledger": "./src/activity-action-ledger.ts",
     "./activity-attestation-ledger": "./src/activity-attestation-ledger.ts",
+    "./activity-arm-proof": "./src/activity-arm-proof.ts",
     "./activity-attestation-preview": "./src/activity-attestation-preview.ts",
     "./activity-landed-evidence": "./src/activity-landed-evidence.ts",
     "./activity-disk": "./src/activity-disk.ts",
