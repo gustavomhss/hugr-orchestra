@@ -12,6 +12,8 @@
 mod boot;
 mod channel;
 mod cmdline;
+#[cfg(test)]
+mod cohort_admission;
 pub(crate) mod container;
 mod create;
 mod diag;
@@ -258,6 +260,10 @@ impl Supervisor {
             },
             Msg::ControlList { req, id } => self.control_list(req, id),
             Msg::ControlStop { req, id, members } => self.control_stop(req, id, members),
+            Msg::ControlStopBatch { req, .. } => Msg::ControlStopBatchResults {
+                req,
+                outcomes: Vec::new(),
+            },
             Msg::List { req, id } => match self.live(id).map(|t| t.list()) {
                 None => Msg::Ack {
                     req,

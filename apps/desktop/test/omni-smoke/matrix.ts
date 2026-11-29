@@ -1,7 +1,8 @@
 // Actual packaged Electron only. Crash/quit assertions precede every emergency signal.
 import { spawn, spawnSync } from "node:child_process"
 import { randomUUID } from "node:crypto"
-import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync, writeFileSync } from "node:fs"
+import { copyFileSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync, renameSync, statSync, writeFileSync } from "node:fs"
+import { tmpdir } from "node:os"
 import path from "node:path"
 import { adoptTree, control, identity, inventoryScope, kill9, matches, members, own, table, until, win, type Identity } from "@orchestra/omni-campaign/lib"
 import { WindowsInventory } from "@orchestra/omni-campaign/windows-inventory"
@@ -13,6 +14,7 @@ import { keychain } from "./keychain"
 type Cell = "main-kill" | "utility-kill" | "quit"
 type Mutation = "legacy" | "forced-kill" | "empty" | "missing-keychain"
 type Diagnostic = "stop-main" | "no-main-native" | "load-only" | "completed-run" | "private-keychain"
+const missingKeychainFallback = "missing keychain selected the isolated credential file fallback"
 
 export async function run(cell: Cell, mutation?: Mutation, diagnostic?: Diagnostic) {
   const manifest = provenance()
@@ -53,7 +55,8 @@ export async function run(cell: Cell, mutation?: Mutation, diagnostic?: Diagnost
     ORCHESTRA_LOG_LEVEL: scratch.env.ORCHESTRA_LOG_LEVEL ?? null,
     scope: trace ? "opt-in --trace-server fixture logging intervention" : "original sanitized fixture environment; trace disabled" }
   const result = { cell, cellID: scratch.trees.main.nonce, mutation: mutation ?? "none", diagnostic,
-    scope: diagnostic ? `diagnostic ${diagnostic} intervention; NOT production shutdown proof` : "actual production shutdown",
+    scope: mutation === "missing-keychain" ? "actual macOS credential fallback at startup"
+      : diagnostic ? `diagnostic ${diagnostic} intervention; NOT production shutdown proof` : "actual production shutdown",
     hostFixture: process.platform === "darwin" ? store ? "real isolated unlocked keychain" : "missing-keychain root mutation" : "native hosted OS", pass: false, error: "", cleanup: false }
   const legacy = { proc: undefined as ReturnType<typeof spawn> | undefined }
   try {
@@ -78,6 +81,18 @@ export async function run(cell: Cell, mutation?: Mutation, diagnostic?: Diagnost
     evidence.hosts = { main, utility, launcher: roots[0], mainSession: rows.find((row) => matches(row, main))?.session, utilitySession: rows.find((row) => matches(row, utility))?.session,
       versions: server.versions, resources: server.resources, userData: server.userData, home: server.home, nonce: server.nonce }
     await until(30_000, "actual Electron visible GUI window/display", () => events(scratch.report).find((event) => event.name === "gui-visible" && event.pid === main.pid && event.windows?.some((window) => window.visible) && event.displays?.length) ?? undefined)
+    if (process.platform === "darwin") {
+      const fallback = onboardingCredentialFallback(server.userData)
+      const mode = fallback && (fallback.mode & 0o7777)
+      evidence.keychainFallback = fallback ? { bytes: fallback.size, mode, regular: fallback.isFile() } : null
+      if (mutation === "missing-keychain") {
+        // The sidecar writes its 32-byte data key as base64 before serving requests.
+        if (!fallback?.isFile() || fallback.size !== 44 || mode !== 0o600)
+          throw new Error("missing keychain did not produce the isolated 0600 credential file")
+        throw new Error(missingKeychainFallback)
+      }
+      if (fallback) throw new Error("private keychain unexpectedly used a credential file fallback")
+    }
     evidence.protocols = await activate(scratch, server, mutation === "legacy")
     if (mutation === "legacy") {
       // Actual defect: second terminal tree bypasses utility ownership via legacy node child_process.
@@ -223,6 +238,21 @@ export async function run(cell: Cell, mutation?: Mutation, diagnostic?: Diagnost
   return record
 }
 
+function onboardingCredentialFallback(userData: string) {
+  const root = path.dirname(userData)
+  const name = path.basename(root)
+  const temp = path.resolve(tmpdir())
+  const canonicalTemp = realpathSync(temp)
+  if (path.basename(userData) !== "desktop" || !/^orchestra-onboarding-[0-9a-f-]{36}$/.test(name) ||
+    (path.dirname(root) !== temp && path.dirname(root) !== canonicalTemp))
+    throw new Error("reported desktop profile is outside its temporary onboarding directory")
+  const canonicalRoot = path.join(canonicalTemp, name)
+  const data = path.join(canonicalRoot, "data", "orchestra")
+  if (realpathSync(userData) !== path.join(canonicalRoot, "desktop") || realpathSync(data) !== data)
+    throw new Error("reported onboarding profile or data directory is redirected")
+  return lstatSync(path.join(data, "credential.key"), { throwIfNoEntry: false })
+}
+
 function preserveLog(source: string | undefined, destination: string) {
   const receipt = { source: source ?? null, destination, status: "missing", bytes: 0, error: source ? "" : "verified desktop report unavailable" }
   if (!source) return receipt
@@ -242,15 +272,14 @@ export async function matrix() {
   const execute = (cell: Cell, mutation?: Mutation, diagnostic?: Diagnostic) => run(cell, mutation, diagnostic)
     .catch((error: unknown) => ({ cell, mutation: mutation ?? "none", diagnostic, pass: false, error: String(error), cleanup: false }))
   const mutations = [await execute("main-kill", "legacy"), await execute("quit", "forced-kill"), await execute("quit", "empty")]
-  // Measured root cause was host keychain authorization, not native child ownership. Remove only the
-  // real host fixture and require the unchanged Mac host-exit gate to reject the actual app.
+  // Verify loss of the macOS host fixture at the credential fallback boundary.
   const rootMutation = process.platform === "darwin" ? await execute("quit", "missing-keychain") : undefined
   const restored = [await execute("main-kill"), await execute("utility-kill"), await execute("quit")]
   const diagnostic = process.argv.includes("--diagnose-main") ? [await execute("quit", undefined, "stop-main"), await execute("quit", undefined, "no-main-native"),
     await execute("quit", undefined, "load-only"), await execute("quit", undefined, "completed-run"), await execute("quit", undefined, "private-keychain")] : []
   const expected = ["legacy unowned tree positive control rejected", "actual app.quit did not prove orderly code-zero exit", "empty required fixtures rejected"]
   const pass = mutations.every((cell, index) => !cell.pass && cell.cleanup && cell.error.includes(expected[index]!)) &&
-    (rootMutation === undefined || !rootMutation.pass && rootMutation.cleanup && rootMutation.error.includes("actual app.quit did not prove orderly code-zero exit")) && restored.every((cell) => cell.pass && cell.cleanup)
+    (rootMutation === undefined || !rootMutation.pass && rootMutation.cleanup && rootMutation.error === `Error: ${missingKeychainFallback}`) && restored.every((cell) => cell.pass && cell.cleanup)
   const summary = { pass, sourceSHA: provenance().sourceSHA, os: process.platform, arch: process.arch, at: new Date().toISOString(), mutations: mutations.map(({ cell, mutation, pass, error, cleanup }) => ({ cell, mutation, pass, error, cleanup })),
     rootMutation: rootMutation && { pass: rootMutation.pass, error: rootMutation.error, cleanup: rootMutation.cleanup },
     restored: restored.map(({ cell, pass, error, cleanup }) => ({ cell, pass, error, cleanup })),

@@ -157,6 +157,12 @@ jobs:
           sudo systemctl daemon-reload
           sudo systemctl start "$unit.socket"
           test -S "$socket"
+      - name: Prove bounded native Stop admission on two isolated leaves
+        working-directory: native/omni
+        run: cargo test -p hugr-omni --test linux_batch_fixture -- --ignored --nocapture
+      - name: Prove the native Node batch bridge
+        working-directory: native/omni/bindings/node
+        run: bun test ./test/linux-stop-batch.hosted.ts
       - name: Verify the supervisor's independent executable policy
         working-directory: apps/desktop
         run: bun test ./test/activity-isolated-supervisor.hosted.ts

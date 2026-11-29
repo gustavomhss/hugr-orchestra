@@ -25,6 +25,8 @@ pub const INFO_FOOTPRINT: u32 = 8;
 pub const INFO_SELECTIVE_STOP: u32 = 16;
 /// `Ready.info` bit: verified member suspension and resumption are supported.
 pub const INFO_MEMBER_FREEZE: u32 = 32;
+/// Supervisor supports bounded selective stop batches.
+pub const INFO_STOP_BATCH: u32 = 64;
 
 /// Result of freezing or resuming a verified member.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -53,6 +55,15 @@ pub struct ControlMember {
     pub pid: u32,
     /// Process creation identity used to reject a recycled process number.
     pub birth: u64,
+}
+
+/// A selected member and its supervisor-owned tree.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct ControlBatchTarget {
+    /// Supervisor-owned tree identifier.
+    pub id: u64,
+    /// Process identity to stop.
+    pub member: ControlMember,
 }
 
 /// What a child gets on stdin or stderr (stdout is always a pipe).
@@ -215,6 +226,13 @@ pub enum Msg {
         /// Exact member identities selected for termination.
         members: Vec<ControlMember>,
     },
+    /// host → supervisor: stop a bounded, ordered batch of process identities.
+    ControlStopBatch {
+        /// Request id.
+        req: u64,
+        /// Nonempty, unique process identities, at most 64.
+        targets: Vec<ControlBatchTarget>,
+    },
     /// host → supervisor: suspend or resume exactly one process identity.
     ControlFreeze {
         /// Correlates the result with this request.
@@ -317,6 +335,13 @@ pub enum Msg {
         /// Tree id.
         id: u64,
         /// One outcome per selected member, ordered as in the request.
+        outcomes: Vec<SelectiveStopOutcome>,
+    },
+    /// supervisor → host: ordered results, or an empty list for refusal before effects.
+    ControlStopBatchResults {
+        /// Request id.
+        req: u64,
+        /// One outcome per target in request order, or empty on refusal.
         outcomes: Vec<SelectiveStopOutcome>,
     },
     /// supervisor → host: outcome of a member freeze request.

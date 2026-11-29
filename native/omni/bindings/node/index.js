@@ -1,11 +1,11 @@
-// Node, Bun and Deno adapter for the Rust addon (W13). The Rust core owns process semantics (INV-01).
-// The supervisor stops its trees when the host dies. This adapter installs no signal or exit hook (ADR-0005 §9).
 "use strict";
-
 const { existsSync, readFileSync } = require("node:fs");
 const { join } = require("node:path");
 
-/** Platform packages by OS/arch/libc. Each holds the addon and supervisor (ADR-0004). */
+/**
+ * The platform packages `hugr-omni-<id>` (ADR-0004), by `<process.platform>-<process.arch>` and, on Linux, the C
+ * library: each holds the addon and, next to it, the supervisor.
+ */
 const PLATFORMS = {
   "win32-x64": "win32-x64-msvc",
   "win32-arm64": "win32-arm64-msvc",
@@ -17,7 +17,12 @@ const PLATFORMS = {
   "linux-arm64-musl": "linux-arm64-musl",
 };
 
-// Detect libc from ldd, then the runtime report's glibcVersionRuntime field. Default to glibc when neither is readable.
+/**
+ * The C library this Linux process runs on, `"glibc"` or `"musl"`, the way napi-rs's loader and detect-libc tell them
+ * apart, without a child process or a dependency: first the text of `/usr/bin/ldd` (glibc's script names the GNU C
+ * Library, Alpine's runs the musl loader); else the diagnostic report, whose `header.glibcVersionRuntime` a glibc runtime
+ * fills (Node, Bun and Deno) and a musl one leaves out (Node and Bun on Alpine, measured). With neither, glibc.
+ */
 function linuxLibc() {
   try {
     const ldd = readFileSync("/usr/bin/ldd", "latin1");
@@ -34,7 +39,6 @@ function linuxLibc() {
   }
   return "glibc";
 }
-
 /** This process's key in PLATFORMS: `<platform>-<arch>`, plus `-<libc>` on Linux. */
 const platformKey = () => `${process.platform}-${process.arch}${process.platform === "linux" ? `-${linuxLibc()}` : ""}`;
 
@@ -44,7 +48,6 @@ function checkoutBuild() {
   const target = process.env.CARGO_TARGET_DIR ?? join(__dirname, "..", "..", "target");
   return ["debug", "release"].map((profile) => join(target, profile, file)).find((path) => existsSync(path));
 }
-
 /** The installed platform package's addon, or `undefined` (none installed, or none for this platform). */
 function platformPackage(id) {
   if (id === undefined) return undefined;
@@ -54,7 +57,6 @@ function platformPackage(id) {
     return undefined; // not installed: a checkout, or the optional dependencies were skipped
   }
 }
-
 /** A path given by `configure()` or a variable: an empty string counts as not given. */
 const given = (path) => (typeof path === "string" && path !== "" ? path : undefined);
 
@@ -81,7 +83,6 @@ function addonPath() {
       "In a checkout, run `cargo build -p hugr-omni-node`; configure({ addon }) or HUGR_OMNI_ADDON sets the path.",
   );
 }
-
 /** What `configure()` was given; `explicit`: it was given a path, so the checkout fallback is off. */
 const config = { addon: undefined, supervisor: undefined, explicit: false };
 /** The loaded addon (lazily: at the first `configure()`, `run()` or `spawn()`) and the path it came from. */
@@ -89,7 +90,6 @@ let native;
 let loadedFrom;
 /** A `run()` or `spawn()` happened: `configure()` is refused from then on. */
 let started = false;
-
 function load() {
   if (native !== undefined) return native;
   const path = addonPath();
@@ -108,7 +108,6 @@ function load() {
   if (supervisor !== undefined) native.configure(supervisor);
   return native;
 }
-
 /** `INVALID_ARGUMENT` from this file (the addon may not be loaded yet). */
 const refused = (message) => new OmniError("INVALID_ARGUMENT", `INVALID_ARGUMENT: ${message}`);
 
@@ -131,7 +130,6 @@ function configure(options) {
   if (native === undefined) load();
   else if (options.supervisor !== undefined) native.configure(options.supervisor);
 }
-
 class OmniError extends Error {
   constructor(code, message, result) {
     super(message);
@@ -140,7 +138,6 @@ class OmniError extends Error {
     if (result != null) this.result = result;
   }
 }
-
 /**
  * `inheritEnv` (default `true`) inherits the environment JS sees, `process.env` (WP-H): under Bun, writes to it reach
  * neither the C environment nor a child otherwise. The addon gets `inheritEnv: false` with that environment merged under
@@ -170,7 +167,6 @@ function withEnv(options = {}) {
   }
   return { ...options, inheritEnv: false, env };
 }
-
 /** A promise for `start()`, which may also throw synchronously (an option refused while the addon converts it). */
 function later(start) {
   try {
@@ -179,9 +175,8 @@ function later(start) {
     return Promise.reject(e);
   }
 }
-
 // Runs and children share one native token and one listener per AbortSignal.
-// The addon handles invalid signal values.
+// The addon refuses other signal values as INVALID_ARGUMENT.
 const cancels = new WeakMap();
 function cancelOf(signal) {
   if (typeof signal !== "object" || signal === null || typeof signal.addEventListener !== "function") return undefined;
@@ -194,7 +189,6 @@ function cancelOf(signal) {
   }
   return cancel;
 }
-
 /** The single output consumer as an async iterable: claimed when iteration starts, detached for good when it ends. */
 const consumer = (child, lines) => ({ [Symbol.asyncIterator]: () => items(child.claim(lines)) });
 
@@ -206,48 +200,37 @@ async function* items(stream) {
     stream.detach();
   }
 }
-
 const asyncDispose = Symbol.asyncDispose ?? Symbol.for("Symbol.asyncDispose");
 
 class Child {
   #native;
   #exit;
-
   constructor(native) {
     this.#native = native;
-    // Asked once, at spawn, and handed to every wait(): while it is pending, the child holds the event loop.
     this.#exit = native.exited();
     this.#exit.catch(() => {}); // a failure is for wait() to report, never an unhandled rejection
   }
-
   get pid() {
     return this.#native.pid;
   }
-
   get treeId() {
     return this.#native.treeId;
   }
-
   get output() {
     return consumer(this.#native, false);
   }
-
   lines() {
     return consumer(this.#native, true);
   }
-
   get droppedBytes() {
     return this.#native.droppedBytes();
   }
-
   write(data) {
     return later(() => this.#native.write(data));
   }
-
   wait() {
     return this.#exit;
   }
-
   stop(options) {
     return later(() => this.#native.stop(options?.graceMs));
   }
@@ -274,6 +257,13 @@ class Child {
     });
   }
 
+  stopSelectedBatch(targets) {
+    return later(() => {
+      if (!Array.isArray(targets) || targets.length === 0 || targets.length > 64 || targets.some((target) => !(target?.child instanceof Child)))
+        throw new TypeError("targets must contain Child handles");
+      return native.stopSelectedBatch(targets.map((target) => target.child.#native), targets.map((target) => target.member));
+    });
+  }
   observeTree() {
     return later(() => typeof this.#native.observeTree === "function"
       ? this.#native.observeTree()
@@ -284,7 +274,6 @@ class Child {
     return later(() => this.#native.observeProcesses());
   }
 
-  /** `await using`: leaving the scope awaits `stop()`. */
   [asyncDispose]() {
     return this.stop().then(() => undefined);
   }
@@ -315,7 +304,6 @@ class PtyChild extends Child {
     this.#native.resize(cols, rows);
   }
 }
-
 function start(method, command, args, options) {
   const native = load();
   started = true;
@@ -324,16 +312,13 @@ function start(method, command, args, options) {
   }
   return native[method](command, args ?? [], withEnv(options), cancelOf(options?.signal));
 }
-
 function spawn(command, args, options) {
   const child = start("spawn", command, args, options);
   return child.isPty ? new PtyChild(child) : new PipeChild(child);
 }
-
 function run(command, args, options) {
   return later(() => start("run", command, args, options));
 }
-
 function quarantineOperation(name) {
   return (...args) => later(() => {
     const native = load();
@@ -341,7 +326,6 @@ function quarantineOperation(name) {
     return native[name](...args);
   });
 }
-
 const quarantineProtectedAvailable = (root) => later(async () => {
   const native = load();
   if (typeof native.quarantineProtectedAvailable !== "function") return false;
@@ -367,13 +351,34 @@ const quarantineProtectedDisposeBatch = quarantineProtectedMutation("quarantineP
 const quarantineProtectedRestoreAvailable = () => typeof load().quarantineProtectedRestore === "function";
 const quarantineProtectedDisposeBatchAvailable = () => typeof load().quarantineProtectedDisposeBatch === "function";
 
+// Only an admitted custody host can use these operations. Copy bytes before scheduling native work.
+const protectedBlobAvailable = () => ["protectedBlobIdentity", "protectedBlobPublish", "protectedBlobRead"].every((name) => typeof load()[name] === "function");
+const protectedBlobIdentity = quarantineOperation("protectedBlobIdentity");
+const protectedBlobPublish = (root, component, identity, hash, data) => {
+  if (!(data instanceof Uint8Array) || data.byteLength > 16 * 1024 * 1024) return Promise.reject(new Error("Invalid protected blob data"));
+  const captured = Buffer.from(data);
+  return later(async () => {
+    const native = load();
+    if (typeof native.protectedBlobPublish !== "function") throw new Error("Protected blob primitive unavailable");
+    if (!/^[a-f0-9]{64}$/.test(hash) || require("node:crypto").createHash("sha256").update(captured).digest("hex") !== hash) throw new Error("Invalid protected blob digest");
+    const value = await native.protectedBlobPublish(root, component, identity, hash, captured);
+    return value === "stored" || value === "existing" ? value : "unknown";
+  });
+};
+const protectedBlobRead = (root, component, identity, hash, bytes) => later(async () => {
+  const native = load();
+  if (typeof native.protectedBlobRead !== "function") throw new Error("Protected blob primitive unavailable");
+  if (!Number.isSafeInteger(bytes) || bytes < 0 || bytes > 16 * 1024 * 1024 || !/^[a-f0-9]{64}$/.test(hash)) throw new Error("Invalid protected blob input");
+  const data = await native.protectedBlobRead(root, component, identity, hash, bytes);
+  if (!Buffer.isBuffer(data) || data.length !== bytes || require("node:crypto").createHash("sha256").update(data).digest("hex") !== hash) throw new Error("Invalid protected blob contents");
+  return Buffer.from(data);
+});
 const quarantineIdentity = quarantineOperation("quarantineIdentity");
 const quarantineInspect = quarantineOperation("quarantineInspect");
 const quarantineRename = quarantineOperation("quarantineRename");
 const quarantineRenameExclusive = quarantineOperation("quarantineRenameExclusive");
 const quarantineDispose = quarantineOperation("quarantineDispose");
 const quarantineDisposeBatch = quarantineOperation("quarantineDisposeBatch");
-
 const quarantineRenameExclusiveAvailable = () => typeof load().quarantineRenameExclusive === "function";
 const quarantineDisposeAvailable = () => typeof load().quarantineDispose === "function";
 const quarantineDisposeBatchAvailable = () => typeof load().quarantineDisposeBatch === "function";
@@ -385,9 +390,8 @@ const reviewHistoryProject = (repository, destination, sha256, milliseconds, sig
   if (typeof native.reviewHistoryProject !== "function") throw new Error("History projection primitive unavailable");
   return native.reviewHistoryProject(repository, destination, sha256, milliseconds, cancelOf(signal));
 });
-
 module.exports = {
-  reviewHistoryProject,
+  reviewHistoryProject, protectedBlobAvailable, protectedBlobIdentity, protectedBlobPublish, protectedBlobRead,
   quarantineProtectedAvailable, quarantineProtectedInspect, quarantineProtectedOccupied, quarantineProtectedRename, quarantineProtectedRestore, quarantineProtectedRestoreAvailable,
   quarantineProtectedDisposeBatch, quarantineProtectedDisposeBatchAvailable,
   quarantineDisposeBatch, quarantineDisposeBatchAvailable,

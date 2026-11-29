@@ -1,10 +1,14 @@
 // Actual product HTTP admission drives write/LSP, bash, MCP stdio and two terminals.
-import { existsSync, readFileSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { BUN, FIXTURES, control, fakeLLM, fileTree, isolated, provider, table, until, win, writeConfig } from "@orchestra/omni-campaign/lib"
 
 export async function fixtures() {
   const scratch = isolated("actual-desktop", {})
+  const userConfig = path.join(scratch.home, "orchestra-user-config")
+  mkdirSync(userConfig)
+  // Authorize only the generated project from the isolated user's config.
+  writeConfig(userConfig, { trusted_projects: [scratch.project] })
   const trees = { main: fileTree(scratch.home), shell: fileTree(scratch.home), terminal: fileTree(scratch.home), terminal2: fileTree(scratch.home), mcpTree: fileTree(scratch.home, 1) }
   const lspNonce = `desktop-lsp-${trees.main.nonce.slice(10)}`
   const mcpNonce = `desktop-mcp-${trees.main.nonce.slice(10)}`
@@ -23,6 +27,7 @@ export async function fixtures() {
   writeConfig(scratch.project, config)
   const report = path.join(scratch.home, "smoke.json")
   const env: Record<string, string> = { ...scratch.env, ORCHESTRA_TEST_ONBOARDING: "1",
+    ORCHESTRA_CONFIG_DIR: userConfig,
     ORCHESTRA_DB: ":memory:", ORCHESTRA_DESKTOP_OMNI_SMOKE: report,
     ORCHESTRA_DESKTOP_OMNI_SMOKE_NONCE: trees.main.nonce, ORCHESTRA_DESKTOP_OMNI_SMOKE_ARGV: JSON.stringify([trees.main.command, ...trees.main.args]) }
   delete env.ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER
