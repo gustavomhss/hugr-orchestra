@@ -435,7 +435,6 @@ test("configured deny refuses preparation without creating runtime or toolkit ca
     }),
   ))
 
-// Cold preparation installs the sandbox runtime and both pinned binaries before probing their identities.
 test("one explicit once prepares both pinned checks and locate sees the same-process identities", () =>
   run(
     Effect.gen(function* () {
