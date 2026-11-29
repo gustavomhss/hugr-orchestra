@@ -22,6 +22,7 @@ import type { ActivityFreeze } from "@orchestra/schema/activity-freeze"
 import type { ActivityArm } from "@orchestra/schema/activity-arm"
 import type { ActivityApply } from "@orchestra/schema/activity-apply"
 import type { ActivityRestore } from "@orchestra/schema/activity-restore"
+import type { ActivityAttestation } from "@orchestra/schema/activity-attestation"
 export type {
   WslDistroProbe,
   WslInstalledDistro,
@@ -137,6 +138,7 @@ export type ElectronAPI = import("@orchestra/app/app-dock-linux").AppDockLinuxAP
   restoreActivityQuarantine: (serverURL: string, request: ActivityRestore.Request) => Promise<ActivityRestore.Attempt | undefined>
   inspectActivityArm: (serverURL: string) => Promise<ActivityArm.PlanSnapshot | undefined>
   armActivityQuarantine: (serverURL: string, request: ActivityArm.Request) => Promise<ActivityArm.Receipt | undefined>
+  attestActivityObject: (serverURL: string, request: ActivityAttestation.Request) => Promise<ActivityAttestation.Receipt | undefined>
   isActivityStopQueryAvailable: (serverURL: string) => Promise<boolean>
   stopActivityQuery: (serverURL: string, query: string) => Promise<ActivityStopQuery.Result | undefined>
   stopActivityTree: (serverURL: string, request: ActivityStop.Request) => Promise<ActivityStop.Receipt | undefined>

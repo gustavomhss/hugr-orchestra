@@ -241,18 +241,20 @@ export const admitCheckout = Effect.fn("ActivityCustodyProvision.admitCheckout")
   }
 })
 
+type CheckoutPairInput = {
+  readonly root: string
+  readonly copyPairID: string
+  readonly primaryRegistrationID: string
+  readonly secondRegistrationID: string
+  readonly commitSHAs: readonly string[]
+}
+
 /**
- * Called only by the administrator-managed custody host after validating the protected root. Records two explicitly
- * paired Git object stores and witnesses their bounded working checkouts. read() refuses alternates and hardlinks.
+ * Reads two explicitly paired Git object stores and witnesses their bounded working checkouts without writing the
+ * action ledger. read() refuses alternates and hardlinks.
  */
-export const admitCheckoutPair = Effect.fn("ActivityCustodyProvision.admitCheckoutPair")(function* (
-  input: {
-    readonly root: string
-    readonly copyPairID: string
-    readonly primaryRegistrationID: string
-    readonly secondRegistrationID: string
-    readonly commitSHAs: readonly string[]
-  },
+export const observeCheckoutPair = Effect.fn("ActivityCustodyProvision.observeCheckoutPair")(function* (
+  input: CheckoutPairInput,
   database: Database.Interface,
   processService: AppProcess.Interface,
 ) {
@@ -341,19 +343,19 @@ export const admitCheckoutPair = Effect.fn("ActivityCustodyProvision.admitChecko
   const currentObjects = yield* Effect.all([
     observeGit(current.value, primary), observeGit(current.value, second),
   ])
-  if (!currentObjects[0] || !currentObjects[1] ||
+  if (currentObjects.length !== objects.length || !currentObjects[0] || !currentObjects[1] ||
     currentObjects[0].head !== objects[0].head || currentObjects[1].head !== objects[1].head ||
     currentObjects.some((observed, index) => observed?.commits.some((sha, commitIndex) =>
       sha !== objects[index]?.commits[commitIndex]))) return undefined
   const currentCheckouts = yield* Effect.all([witness(current.value, primary, objects[0].head), witness(current.value, second, objects[1].head)])
-  if (!currentCheckouts[0] || !currentCheckouts[1] || currentCheckouts.some((checkout, index) =>
+  if (currentCheckouts.length !== checkouts.length || !currentCheckouts[0] || !currentCheckouts[1] || currentCheckouts.some((checkout, index) =>
     checkout?.fingerprint !== checkouts[index]?.fingerprint || checkout?.contentDigest !== checkouts[index]?.contentDigest)) return undefined
   const stillCurrent = yield* Effect.tryPromise(async (signal) =>
     (await checkouts[0]!.isCurrent(signal)) && (await checkouts[1]!.isCurrent(signal)))
     .pipe(Effect.orElseSucceed(() => false))
   if (!stillCurrent) return undefined
   const currentPhysical = yield* Effect.forEach([primary, second], physicalCheckout).pipe(Effect.option)
-  if (currentPhysical._tag === "None" || currentPhysical.value.some((observed, index) =>
+  if (currentPhysical._tag === "None" || currentPhysical.value.length !== physical.value.length || currentPhysical.value.some((observed, index) =>
     observed?.signature !== physical.value[index]?.signature)) return undefined
 
   const directory = path.relative(input.root, primary.worktree).split(path.sep).join("/")
@@ -375,20 +377,37 @@ export const admitCheckoutPair = Effect.fn("ActivityCustodyProvision.admitChecko
     dirty: null,
     eligible: [],
   }
-  const actions = yield* ActivityActionLedger.make.pipe(Effect.provideService(Database.Service, database))
-  const target = yield* actions.record(observation)
   return {
-    target,
+    observation,
+    primary: { projectID: primary.projectID, registrationID: primary.registrationID, worktree: primary.worktree,
+      identity: primaryPhysical.worktreeID, signature: primaryPhysical.signature },
+    second: { projectID: second.projectID, registrationID: second.registrationID, worktree: second.worktree,
+      identity: secondPhysical.worktreeID, signature: secondPhysical.signature },
     directory,
     copyPairID: input.copyPairID,
     commitSHAs,
+    head: objects[0].head,
+    checkoutFingerprints: [checkouts[0].fingerprint, checkouts[1].fingerprint],
+    contentDigest: checkouts[0].contentDigest,
     objectStores: [
       createHash("sha256").update(primaryPhysical.objectsID).digest("hex"),
       createHash("sha256").update(secondPhysical.objectsID).digest("hex"),
     ],
     copyWitness: { state: "verified" as const, head: objects[0].head },
-    approvalEligible: false as const,
   }
+})
+
+/** Records only the read-only, verified pair observation. Live-use proof must separately enable R17. */
+export const admitCheckoutPair = Effect.fn("ActivityCustodyProvision.admitCheckoutPair")(function* (
+  input: CheckoutPairInput,
+  database: Database.Interface,
+  processService: AppProcess.Interface,
+) {
+  const observed = yield* observeCheckoutPair(input, database, processService)
+  if (!observed) return undefined
+  const actions = yield* ActivityActionLedger.make.pipe(Effect.provideService(Database.Service, database))
+  const target = yield* actions.record(observed.observation)
+  return { ...observed, target, approvalEligible: false as const }
 })
 
 type Registration = Effect.Success<ReturnType<typeof read>>["registrations"][number]
@@ -402,7 +421,10 @@ function physicalCheckout(registration: Registration) {
         const info = await lstat(directory, { bigint: true })
         if (!info.isDirectory() || info.uid !== 0n || (info.mode & 0o022n) !== 0n)
           throw new Error("Checkout parent is not protected")
-        parents.push([directory, info.dev, info.ino, info.mode, info.mtimeNs, info.ctimeNs].join(":"))
+        // Ancestor timestamps are mutable while the custody broker starts (runtime, DB, and lease files are created
+        // beneath the root). Bind containment to stable identity and protection metadata; checkout metadata below
+        // retains its short-lived mtime/ctime fingerprints for replacement detection.
+        parents.push([directory, info.dev, info.ino, info.mode].join(":"))
         if (directory === path.dirname(directory)) break
       }
     }

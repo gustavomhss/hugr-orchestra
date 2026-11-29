@@ -60,6 +60,21 @@ export type AcceptCost = typeof AcceptCost.Type
 export const Request = Schema.Union([LandedCommits, RegeneratesDirectory, AcceptCost])
 export type Request = typeof Request.Type
 
+export const Preview = Schema.Struct({
+  previewID: token,
+  kind: Schema.Literals(["landed-commits", "regenerates-directory", "accept-cost"]),
+  target: Binding,
+  objectIdentity,
+  statement: Schema.String.check(Schema.isMinLength(1), Schema.isMaxLength(1200)),
+  expiresAt: Schema.Number.check(Schema.isInt(), Schema.isGreaterThan(0)),
+  request: Request,
+}).annotate({ identifier: "ActivityAttestation.Preview" })
+export type Preview = typeof Preview.Type
+export const ApprovalRequest = Schema.Struct({ previewID: token, signature: Schema.String.check(Schema.isPattern(/^[a-f0-9]{64}$/)) })
+export type ApprovalRequest = typeof ApprovalRequest.Type
+export const ConfirmRequest = Schema.Struct({ previewID: token })
+export type ConfirmRequest = typeof ConfirmRequest.Type
+
 const Approval = Schema.Struct({
   actorID: token,
   actorKind: Schema.Literal("human"),
@@ -88,4 +103,16 @@ export const Receipt = Schema.Union([
 export type Receipt = typeof Receipt.Type
 
 export const decodeRequest = Schema.decodeUnknownOption(Request, { onExcessProperty: "error" })
+export const decodePreview = Schema.decodeUnknownOption(Preview, { onExcessProperty: "error" })
+export const decodeApprovalRequest = Schema.decodeUnknownOption(ApprovalRequest, { onExcessProperty: "error" })
+export const decodeConfirmRequest = Schema.decodeUnknownOption(ConfirmRequest, { onExcessProperty: "error" })
 export const decodeReceipt = Schema.decodeUnknownOption(Receipt, { onExcessProperty: "error" })
+
+export function sameRequest(left: Request, right: Request) {
+  if (left.kind !== right.kind || left.target.targetID !== right.target.targetID || left.target.generation !== right.target.generation ||
+    left.objectIdentity !== right.objectIdentity || left.phrase !== right.phrase) return false
+  if (left.kind === "landed-commits" && right.kind === left.kind) return left.directory === right.directory &&
+    left.commitSHAs.length === right.commitSHAs.length && left.commitSHAs.every((sha, index) => sha === right.commitSHAs[index])
+  if (left.kind === "regenerates-directory" && right.kind === left.kind) return left.directory === right.directory
+  return left.kind === "accept-cost" && right.kind === left.kind && left.cost === right.cost
+}

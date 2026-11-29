@@ -52,6 +52,7 @@ import { cleanupStoreFiles } from "./store-cleanup"
 import { resolveCliBinary, startBackgroundCli } from "./background-cli"
 import { sidecarMode, startOwnedServe } from "./owned-serve"
 import { registerActivityArmIpc } from "./activity-arm-ipc"
+import { registerActivityAttestationIpc } from "./activity-attestation-ipc"
 import { activityCustodyConfigured, loadActivityCustody } from "./activity-custody"
 import { startDockChannel } from "./dock-channel"
 import { readWslExpectedVersion } from "./cli-version"
@@ -452,6 +453,7 @@ const main = Effect.gen(function* () {
     rendererDevURL: undefined,
     getOwned: () => activityArm.owned,
   })
+  registerActivityAttestationIpc({ ipcMain, BrowserWindow, dialog, rendererDevURL: undefined, getOwned: () => activityArm.owned })
   // Not awaited: the net log took about a second to start, and the server start below does not need it.
   void startNetLog().catch((error) => logger.warn("failed to start net log", error))
 

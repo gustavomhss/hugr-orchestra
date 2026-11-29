@@ -10,6 +10,8 @@ import type { ActivityStopQueryAuthority } from "@orchestra/core/activity-stop-q
 import { ActivityStopQueryHuman } from "@orchestra/core/activity-stop-query-human"
 import type { ActivityStopCredential } from "@orchestra/core/activity-stop-credential"
 import type { ActivityQuarantineCustody } from "@orchestra/core/activity-quarantine-custody"
+import type { ActivityAttestationPreview } from "@orchestra/core/activity-attestation-preview"
+import { ActivityAttestation } from "@orchestra/schema/activity-attestation"
 import { ActivityArm } from "@orchestra/schema/activity-arm"
 import { ActivityApply } from "@orchestra/schema/activity-apply"
 import { ActivityRestore } from "@orchestra/schema/activity-restore"
@@ -53,6 +55,7 @@ export async function acquire(
   restore?: ActivityRestoreService.Interface,
   stopQuery?: StopQueryFactory,
   stopCredential?: ReturnType<typeof ActivityStopCredential.make>,
+  attestation?: (verifyBootstrapApproval: ActivityAttestationPreview.BootstrapVerifier) => ActivityAttestationPreview.Interface,
 ): Promise<HttpExtension> {
   const frame = new Uint8Array(ActivityPrivateChannel.sessionFrameBytes)
   const channel = await new Promise<{ key: Uint8Array; sidecarSessionID: string | undefined; humanID: string | undefined }>((resolve, reject) => {
@@ -118,7 +121,13 @@ export async function acquire(
       sidecarSessionID,
     })(input),
   }) : undefined
+  const attestationService = attestation?.((preview, authorization) => {
+    const decoded = ActivityAttestation.decodeApprovalRequest(authorization)
+    if (Option.isNone(decoded) || decoded.value.previewID !== preview.previewID) return Effect.succeed(false)
+    return Effect.promise(() => signer.verifyAttestation(preview, decoded.value.signature))
+  })
   const custodyNonces = new Map<string, number>()
+  const confirmations = new Map<string, { readonly confirmation: ActivityAttestationPreview.ApprovedConfirmation; readonly expiresAt: number }>()
   let latestTime = 0
   return {
     mount: ActivityPrivateChannel.mount,
@@ -150,10 +159,12 @@ export async function acquire(
         endpoint === ActivityPrivateChannel.emptyStatePath
       const freezePath = endpoint === ActivityPrivateChannel.freezeStatePath || endpoint === ActivityPrivateChannel.freezePreviewPath ||
         endpoint === ActivityPrivateChannel.freezeConfirmPath
-      if (!armPath && !applyPath && !restorePath && !stopPath && !stopQueryPath && !stopCredentialIssue && !emptyPath && !freezePath) return forbidden()
+      const attestationPath = endpoint === ActivityPrivateChannel.attestPreviewPath || endpoint === ActivityPrivateChannel.attestApprovePath ||
+        endpoint === ActivityPrivateChannel.attestConfirmPath
+      if (!armPath && !applyPath && !restorePath && !stopPath && !stopQueryPath && !stopCredentialIssue && !emptyPath && !freezePath && !attestationPath) return forbidden()
       if ((armPath && !arm) || (applyPath && !apply) || (restorePath && !restore) || (stopPath && !stop) ||
         (stopQueryPath && !queryAuthority) || (stopCredentialIssue && (!stopCredential || !claimCredential)) ||
-        (emptyPath && !custody) || (freezePath && !freeze)) return forbidden()
+        (emptyPath && !custody) || (freezePath && !freeze) || (attestationPath && !attestationService)) return forbidden()
       const body = await readBody(request)
       if (body === undefined || !nonce || !await signer.verifyArm("arm-request", endpoint, nonce, mac, body)) return forbidden()
       if (applyPath || restorePath || stopQueryPath || stopCredentialIssue || (emptyPath && claimCredential)) {
@@ -211,6 +222,27 @@ export async function acquire(
             return proof !== null && typeof proof === "object" && !Array.isArray(proof) &&
               Reflect.get(proof, "sidecarSessionID") === sidecarSessionID
           }), (input) => Effect.promise(() => queryAuthority.confirm(input)), ActivityStopQuery.decodeResult)
+      ) : attestationPath && attestationService ? (
+        endpoint === ActivityPrivateChannel.attestPreviewPath
+          ? run(decoded, ActivityAttestation.decodeRequest, attestationService.preview, ActivityAttestation.decodePreview)
+          : endpoint === ActivityPrivateChannel.attestApprovePath
+            ? run(decoded, ActivityAttestation.decodeApprovalRequest, (input) => Effect.gen(function* () {
+              const time = Date.now()
+              for (const [id, approval] of confirmations) if (approval.expiresAt <= time) confirmations.delete(id)
+              const capability = yield* attestationService.approve(input.previewID, input)
+              if (!capability || confirmations.has(input.previewID) || confirmations.size >= 64) return false
+              confirmations.set(input.previewID, { confirmation: capability, expiresAt: time + 60_000 })
+              return true
+            }), (result) => result === true ? Option.some(true) : Option.none(), () => "true")
+            : run(decoded, ActivityAttestation.decodeConfirmRequest, (input) => Effect.gen(function* () {
+              const approval = confirmations.get(input.previewID)
+              if (!approval || approval.expiresAt <= Date.now()) {
+                confirmations.delete(input.previewID)
+                return undefined
+              }
+              confirmations.delete(input.previewID)
+              return yield* attestationService.confirm(approval.confirmation)
+            }), ActivityAttestation.decodeReceipt)
       ) : emptyPath && custody ? (
         endpoint === ActivityPrivateChannel.emptyPreviewPath
           ? run(decoded, ActivityEmpty.decodeRequest, () => custody.preview(), ActivityEmpty.decodePreview)
