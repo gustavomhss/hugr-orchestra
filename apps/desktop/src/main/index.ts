@@ -50,7 +50,7 @@ import { registerWslIpcHandlers } from "./wsl/ipc"
 import { spawnWslSidecar } from "./wsl/sidecar"
 import { cleanupStoreFiles } from "./store-cleanup"
 import { resolveCliBinary, startBackgroundCli } from "./background-cli"
-import { activityStopQueryOptions, sidecarMode, startOwnedServe } from "./owned-serve"
+import { sidecarMode, startOwnedServe } from "./owned-serve"
 import { registerActivityArmIpc } from "./activity-arm-ipc"
 import { activityCustodyConfigured, loadActivityCustody } from "./activity-custody"
 import { startDockChannel } from "./dock-channel"
@@ -512,9 +512,6 @@ const main = Effect.gen(function* () {
           return startOwnedServe({
             logger,
             privateActivityApproval: app.isPackaged,
-            ...activityStopQueryOptions({ packaged: app.isPackaged, platform: process.platform,
-              activation: process.env.ORCHESTRA_ACTIVITY_STOP_QUERY, isolation: env.value.ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES,
-              uid: process.getuid?.() }),
             custody,
             custodyRequired,
             command: [binary.value],

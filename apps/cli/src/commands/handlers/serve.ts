@@ -42,6 +42,8 @@ export type ServeInput = {
   readonly allowedHosts?: ReadonlyArray<string>
   /** Internal capability injection only. The command handler leaves this unset until a complete source and fence exist. */
   readonly privateActivityStopQuery?: ActivityPrivateChannelServer.StopQueryFactory
+  /** Internal owned-cohort harness; the ordinary command handler never enables this. */
+  readonly privateActivityOwnedStopQuery?: boolean
   /** Runs once the server answers, within the serving scope. */
   readonly onListening?: (address: HttpServer.Address, webRoot: string | undefined) => Effect.Effect<void, unknown, ChildProcessSpawner | Scope.Scope>
 }
@@ -86,7 +88,7 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
   // Capture the per-launch credentials before an installation can start subprocesses.
   const launchPassword = process.env.ORCHESTRA_SERVER_PASSWORD
   const isolation = Flag.ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES
-  const stopQueryEnabled = process.env.ORCHESTRA_ACTIVITY_STOP_QUERY === "1"
+  const stopQueryEnabled = input.privateActivityOwnedStopQuery === true
   delete process.env.ORCHESTRA_ACTIVITY_STOP_QUERY
   delete process.env.ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES
   delete process.env.ORCHESTRA_SERVER_PASSWORD
