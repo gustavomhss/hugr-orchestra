@@ -1,0 +1,11 @@
+{
+  "args": [
+    "/private/tmp/orchestra-genesis-close-gmJ7bX/evidence/s1-final-oauth/verify-runtime-binding.mjs",
+    "/private/tmp/orchestra-genesis-close-gmJ7bX/evidence/s1-final-oauth/native-final/prepared.json"
+  ],
+  "exit_code": 0,
+  "stdout_sha256": "56a03932fecd81df36c9e315f33b1db50b5ab2ca88161d06a722c76b17e25f84",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "runtime": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "scope": "isolated exact corpus"
+}

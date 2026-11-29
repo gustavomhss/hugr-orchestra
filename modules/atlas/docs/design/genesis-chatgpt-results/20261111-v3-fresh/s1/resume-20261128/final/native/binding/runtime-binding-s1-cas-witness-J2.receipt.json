@@ -1,0 +1,69 @@
+{
+  "role": "J2",
+  "stage": "eval",
+  "snapshot": "96a08bae4df7da790eed0cf9fa7c91ca829d2943505b87fa95a06a3b217f778d",
+  "prompt_sha256": "c1b001eb8ccca157cfa8cfc53a1cd28a1f831c5e8f4aec25a3b9328e4cbcc86e",
+  "packet_sha256": "96a08bae4df7da790eed0cf9fa7c91ca829d2943505b87fa95a06a3b217f778d",
+  "reserved_oracle_sha256": "10acdf48914dedb3b32543e632b7a61f09606e0311af30b0ffeeac1ccae80ebd",
+  "role_isolation": "independent stateless Responses API request, store=false",
+  "envelope": {
+    "envelopeId": "genesis-s1-s1-exact-atlas-runtime-bind-proof",
+    "authorityId": "owner-s1-final-qualification-subscription-oauth",
+    "scope": "New bounded S1 units and independent evaluations only",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "route": "http",
+    "stages": [
+      "prod",
+      "eval"
+    ],
+    "limits": {
+      "attempts": 2,
+      "inFlight": 2
+    },
+    "retryPolicy": {
+      "maxRetries": 0,
+      "statuses": []
+    }
+  },
+  "attempt": {
+    "envelopeId": "genesis-s1-s1-exact-atlas-runtime-bind-proof",
+    "logicalRequestId": "S1-runtime-binding-s1-cas-witness-J2",
+    "ordinal": 1
+  },
+  "passed": true,
+  "wire": {
+    "sent": 1,
+    "bodyDigest": "ef7dca86e73bf3f36623b4310971f85caa6caed90edb970b22427304e7e20058",
+    "preForward": {
+      "state": "reserved",
+      "body_digest": "ef7dca86e73bf3f36623b4310971f85caa6caed90edb970b22427304e7e20058",
+      "forward_intent": 1,
+      "forward_observed": 0
+    },
+    "status": 200,
+    "terminal": "response.completed",
+    "responseId": "resp_0a31effca9ed0826016b0bc55ac6f087d28803d3baa79d8cd7",
+    "providerModel": "gpt-6.1-terra"
+  },
+  "outcomes": [
+    "economy-grant"
+  ],
+  "ledger": {
+    "state": "settled",
+    "route": "http",
+    "protocol": "responses",
+    "body_digest": "ef7dca86e73bf3f36623b4310971f85caa6caed90edb970b22427304e7e20058",
+    "evidence_digest": "b3e217edff22fe44812a54f27579b30d1f39e97b0a45a731fd934ce35fccb346",
+    "terminal": true,
+    "forward_observed": true,
+    "usage": {
+      "inputTokens": 94255,
+      "outputTokens": 376,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 0
+    }
+  },
+  "output_sha256": "0ef36294e654cb70743f745682409d3600e608b00c8a61ab34c75dbe7893bc53",
+  "output": "{\n  \"role\": \"J2\",\n  \"purpose\": \"runtime-import-binding\",\n  \"verdict\": \"PASS\",\n  \"candidate_id\": \"84bc249a3276c3f5bdc22164afdd8d2c56b9bf3b803469f434e01b77a56eaeea\",\n  \"contract\": \"3503d5acc84be88be7ec60ed768745bb7d75c9121c62597d9c51788df0af6bc3\",\n  \"criteria_count\": 51,\n  \"entry_count\": 69,\n  \"criteria_digest\": \"ad4d1d54caca76aa4060488395c7dfb53404b6235356ec9452faabb13c402ba3\",\n  \"entries_digest\": \"d5103ea4dcddaf0fb21f29593dc40895d27a164e1505c68fed8ca2154b0816cf\",\n  \"all_criteria_covered\": true,\n  \"all_entries_bound\": true,\n  \"mandatory_findings\": [],\n  \"evidence\": [\n    \"The supplied native CAS machine report identifies the exact candidate, contract, criteria and entry result/input pairs, with body hashes and preserved reference identities. The prepare and verification receipts report exit code 0 for the isolated exact corpus.\",\n    \"The 46 carried documentary approvals are retained within their stated scopes; the remaining 23 exact bodies have supplied paired source decisions. Their semantic approvals are not represented as runtime or operational approvals.\",\n    \"This independent vote covers only eligibility for the exact frozen isolated import. The peer vote remains subject to the separate gate; publication, readback, consumption, product execution and maintenance are not certified.\"\n  ]\n}"
+}

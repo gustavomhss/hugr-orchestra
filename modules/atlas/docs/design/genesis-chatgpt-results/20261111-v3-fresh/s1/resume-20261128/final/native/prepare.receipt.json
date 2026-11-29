@@ -1,0 +1,14 @@
+{
+  "args": [
+    "scripts/genesis-native.ts",
+    "prepare",
+    "/private/tmp/orchestra-s1-final-corpus",
+    "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/native-package-final.json",
+    "/private/tmp/orchestra-genesis-close-gmJ7bX/evidence/s1-final-oauth/native-final/prepared.json"
+  ],
+  "exit_code": 0,
+  "stdout_sha256": "d49da732351860564c28ff2e84f38a0fb3b17d2cf6743de4f056a551d9c8c9b7",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "runtime": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "scope": "isolated exact corpus"
+}

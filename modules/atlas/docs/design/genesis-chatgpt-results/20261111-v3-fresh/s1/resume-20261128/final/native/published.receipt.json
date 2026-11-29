@@ -1,0 +1,14 @@
+{
+  "args": [
+    "scripts/genesis-native.ts",
+    "publish",
+    "/private/tmp/orchestra-s1-final-corpus",
+    "/private/tmp/orchestra-genesis-close-gmJ7bX/evidence/s1-final-oauth/native-final/prepared.json",
+    "s1-binding/approval.json"
+  ],
+  "exit_code": 0,
+  "stdout_sha256": "f496a5f08e731e74bd5c7687ac5d767b3413239b61757dc1a9ff91c6258e4800",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "runtime": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "scope": "isolated exact corpus"
+}

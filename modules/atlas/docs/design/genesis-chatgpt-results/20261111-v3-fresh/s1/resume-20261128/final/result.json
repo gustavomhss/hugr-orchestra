@@ -1,0 +1,23 @@
+{
+  "schema": "genesis-s1-qualification-result/v1",
+  "observed_at_brasilia": "2026-11-29T03:48:45.320080-03:00",
+  "phase": "ISOLATED_ATLAS_PUBLICATION_AND_EXACT_READBACK_PASS",
+  "source_revision": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+  "accepted_previous_documentary": 46,
+  "accepted_pending_documentary": 12,
+  "accepted_added_upper_documentary": 11,
+  "new_total_review_receipts": 101,
+  "package_sha256": "18a6b025d4caba683bad849d733367f53c65bc51b32b71c2f7d0ba9e82a205d3",
+  "atlas_readback": {
+    "native_summary_path": "native/readback-summary.json",
+    "state": "PASS"
+  },
+  "consumer_original_nine": {
+    "state": "PENDING"
+  },
+  "maintenance_selected": {
+    "state": "PENDING"
+  },
+  "root_integration": "separate scope",
+  "merge": false
+}

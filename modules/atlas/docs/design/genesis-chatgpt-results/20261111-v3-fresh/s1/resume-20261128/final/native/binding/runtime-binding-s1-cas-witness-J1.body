@@ -1,0 +1,19 @@
+{
+  "role": "J1",
+  "purpose": "runtime-import-binding",
+  "verdict": "PASS",
+  "candidate_id": "84bc249a3276c3f5bdc22164afdd8d2c56b9bf3b803469f434e01b77a56eaeea",
+  "contract": "3503d5acc84be88be7ec60ed768745bb7d75c9121c62597d9c51788df0af6bc3",
+  "criteria_count": 51,
+  "entry_count": 69,
+  "criteria_digest": "ad4d1d54caca76aa4060488395c7dfb53404b6235356ec9452faabb13c402ba3",
+  "entries_digest": "d5103ea4dcddaf0fb21f29593dc40895d27a164e1505c68fed8ca2154b0816cf",
+  "all_criteria_covered": true,
+  "all_entries_bound": true,
+  "mandatory_findings": [],
+  "evidence": [
+    "The supplied native CAS verification report identifies the exact candidate and contract, lists the frozen entry result/input pairs and body hashes, and records the preserved references. The prepare and verification receipts report successful exit codes.",
+    "The contract artifact contains the exact frozen criteria list. The supplied evidence binds 46 carried documentary approvals within their stated scopes and 23 additional exact-body decisions to paired J1 and J2 PASS records.",
+    "This decision applies only to eligibility for the exact isolated import. Publication and readback, consumption, maintenance and product execution are not certified. The separate runtime-binding peer vote remains for the applicable gate."
+  ]
+}

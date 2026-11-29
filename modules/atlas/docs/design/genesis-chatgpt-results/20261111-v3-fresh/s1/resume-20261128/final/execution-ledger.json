@@ -1,0 +1,3795 @@
+{
+  "schema": "genesis-s1-oauth-ledger-report/v1",
+  "provider": "OpenAI subscription OAuth",
+  "model": "gpt-6.1-terra",
+  "source_of_accounting": "durable reservation, final wire digest, observed terminal and settlement on the released guarded route",
+  "attempts_in_scope": 101,
+  "transport_settled": 101,
+  "usage": {
+    "inputTokens": 3594154,
+    "outputTokens": 68898,
+    "cachedInputTokens": 0,
+    "reasoningTokens": 1328
+  },
+  "waves": [
+    {
+      "wave": "wave-consumer-pick-1",
+      "exact_settled_or_attempted": [
+        {
+          "role": "Consumer",
+          "receipt_id": "cfc4b93fd9bc89bf5e7d98b044d600385ae84c085a820bccf532d51c4f08b394",
+          "packet_sha256": "cc6e68e0de72c7978d54b437f53dd5be7945cfbd8366b1f814d2ba1c9d28277e",
+          "request_sha256": "322f280ffe9a01fa7b845fedd4ba5b5be7661fa9eec2dd3cb1664d739ff502b0",
+          "response_sha256": "053a1c47889428994ddfc9443772fcb80ea23454459e9df15f6c4b596c3b2e1f",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "39bafe36596c77cd8fab51e4fcd4b829598e042ab4fc5929803c1c1cc6eededb",
+            "evidence_digest": "e51ae1eaf223ee48e9d8b6a4337663e4c8cb5bce692176291d7534989e8fe2f1",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 5022,
+              "outputTokens": 66,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "39bafe36596c77cd8fab51e4fcd4b829598e042ab4fc5929803c1c1cc6eededb",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_092bfd5888f3bfa2016b0bcacc141487d297c979a4eba4b9de"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "Consumer",
+          "receipt_id": "d072e892f6f8cde26de52b50fe24e36dcacb66f64a864e03a5dae0e60124938b",
+          "packet_sha256": "1c9c55918bc6881e94287f19b62dfb35abb5ffb777437a2122db1b90c3e3fee2",
+          "request_sha256": "fa8f3adc6bf242305313d77237b268fcd8b8ad6890d98d746644c4fcefdbb670",
+          "response_sha256": "6a831cd0eaee54db47d8e469e890fb233cca5520b339a20f31b6595205b6f16f",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "0353a244ebdf51ac903610db4bdc57b18e584b189686c03c95cda3a42bd9e445",
+            "evidence_digest": "e9d30541804c95f469fa29af3605b8f20c8f6b52c9d68d80862d539be9a2544b",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 5013,
+              "outputTokens": 84,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "0353a244ebdf51ac903610db4bdc57b18e584b189686c03c95cda3a42bd9e445",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0b8330cdb24028bc016b0bcacc03bc87d29ee91a7f94cc8ce0"
+          },
+          "transport_settled": true
+        }
+      ]
+    },
+    {
+      "wave": "wave-corrected-deltas",
+      "exact_settled_or_attempted": [
+        {
+          "role": "J1",
+          "receipt_id": "ea64beac1abf9e81834c69dc460fc5a3d572e47fe1d81a3add59626fc17ce77e",
+          "packet_sha256": "23f939e6a281d06df9f7f1af77f67777eda8a4f4986c8fc025a20f17b600105c",
+          "request_sha256": "50552ad136fa8a4eff42df47f7820fc5ddbceba38a0a073ee2684aac507f6058",
+          "response_sha256": "7f5f2170f202c81eb3e9a5ecfe864a4246741912f78191edcd23d24c9edae255",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "69decb113f0602e532030a2d5d8cf833ac3cad1de1e38ce25f9adf0a4b0b42df",
+            "evidence_digest": "0534baf41f185961e5ae225be92a34034190c3766132d2ccf1f478e43af7fd6f",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 89837,
+              "outputTokens": 802,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "69decb113f0602e532030a2d5d8cf833ac3cad1de1e38ce25f9adf0a4b0b42df",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_05c1da06b7361ef5016b0bc077ffd887d2b9d254dc5af335ea"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "6d6044b16993fa2ac33d40803a97b4f826ef21906f8f0634e278aa9dee0d0f34",
+          "packet_sha256": "23f939e6a281d06df9f7f1af77f67777eda8a4f4986c8fc025a20f17b600105c",
+          "request_sha256": "4b4ab026e34625f7679e896c4f84622153a3e7358c247658307b0ece7701b255",
+          "response_sha256": "f22e4c08d91f5747807fce4f6159447128e3ea32fd4c044553c98b4574bcb2ce",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "93ad3e2807a50fa480e5182544d2e7f418b7e012d57d57e9016bfef71aebc651",
+            "evidence_digest": "13f95f7ccbd445e8402245612cc3d961e37176db7fca9711be4ad7ef71303214",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 89835,
+              "outputTokens": 815,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "93ad3e2807a50fa480e5182544d2e7f418b7e012d57d57e9016bfef71aebc651",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_00c4c88718beaeca016b0bc0887cdc87d2add194201af02d89"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J1",
+          "receipt_id": "6943018855abd090710ac33d1d9b2532eab77b6e2c0265f57c1d8d9285f1f047",
+          "packet_sha256": "a7e945774e4af3deffe5e7a52f5ad6aae35f2e1f913952d413d343851c343725",
+          "request_sha256": "c62e09d1efe37eb6a8c22b31c2bf5de7eba979929e1dd7edb53ad66353cc7f0b",
+          "response_sha256": "3163ce5347723d78cb8c757f5ad9d4177cd388996c9369c7a5c5160e245a81cd",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "96d2b5ba7fbbf4d7c24ca159d95272969ae569de038fa793b296b33bd2e7fe93",
+            "evidence_digest": "ee7f9c61799fb78acca4aa6f6a9744f94acf5463305f203666f949e6484e9ece",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 26674,
+              "outputTokens": 465,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "96d2b5ba7fbbf4d7c24ca159d95272969ae569de038fa793b296b33bd2e7fe93",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0def5389c049036a016b0bc01a0b0887d2abf8fcf2ea573a59"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "b81c6e5f5ef27e9efea5f002d26bb5ab7d162d6df4c3d712fdaffb41aa68c102",
+          "packet_sha256": "a7e945774e4af3deffe5e7a52f5ad6aae35f2e1f913952d413d343851c343725",
+          "request_sha256": "bf5248177b40a2f09ea8c6cc1d09541878639f223b49b966d4d2c5e86cf451bf",
+          "response_sha256": "3074a0e2d4eed272a1c1125ad0d1f304152f3727fca91597a55c9745b9ba821a",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "09d880036780e0c906a6176dea92240d6bff01a9f5a3d34a4f2356f2ecbc03af",
+            "evidence_digest": "8df77fb5e3de1e6be9af7eec077df616e22e3114b4236842ffc74bfaa3cd530d",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 26672,
+              "outputTokens": 404,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "09d880036780e0c906a6176dea92240d6bff01a9f5a3d34a4f2356f2ecbc03af",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0324ba82b30dae7e016b0bc023bea887d28d6a401ee269d700"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J1",
+          "receipt_id": "c3925e8d74cc88df992b24a7e8d4d9f2e48f0918ae4f118ef0c9b1ebe0764c12",
+          "packet_sha256": "99d4cdd0607b5e574c4a6ba6eeaaa1294698b563949c43e4b704a2216b72b8ad",
+          "request_sha256": "49cfd7a1ff2786cab092d46c45f81d597978d2b3cb593829830ff19e757afb90",
+          "response_sha256": "9d69c2ad78cbbbaff168812bfdcffb72d24e791baaaa90f28bf3fa38b5c4b45d",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "d59a845e4e4a05733d07620aab3891c377015848d9133e5f2ef0bc8ec34381b4",
+            "evidence_digest": "c604c20ff0c6794307d6b7bc52dd0fa84549829928b654ce57d89eef7f3328e3",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 52569,
+              "outputTokens": 881,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "d59a845e4e4a05733d07620aab3891c377015848d9133e5f2ef0bc8ec34381b4",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_029b144a7f72a7b6016b0bc077ca1c87d2aaffbe31f5ecc035"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "a63052169871ef0a262ca1d427d2eab03a8a5dfa9ab215d43f40c06314e8967f",
+          "packet_sha256": "99d4cdd0607b5e574c4a6ba6eeaaa1294698b563949c43e4b704a2216b72b8ad",
+          "request_sha256": "c2d8520e2772dfbaeb2c4ee5ec40df770262896fc53fb2b1b7c5e0361ba34950",
+          "response_sha256": "187cdf8ef31013cedb3a0e16a36607fb839af4dff06d02778414307f4d93fe65",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "b3cb1a0ac104edb3f33e5ffa442c00463194f85eafaafe66e930af61e523efc4",
+            "evidence_digest": "55c6657207a182c881a5e77cc1c52ac28b940777020b637bde8afb7ee89a99ea",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 52567,
+              "outputTokens": 738,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "b3cb1a0ac104edb3f33e5ffa442c00463194f85eafaafe66e930af61e523efc4",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0336ebcb7b039762016b0bc08b22a487d2ad7784dc44585afc"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J1",
+          "receipt_id": "f7cc0dd422e842a11c2ea0410e9f3136644c4395d5487e8f1633bf66bfc8398c",
+          "packet_sha256": "d9a484869e3bdb86c9ef930bf508ed43833188b1b6ff9c847b64527f00804664",
+          "request_sha256": "45afaf98b0fd1d580ad1d8d322b7119657ed8857832417fa6c79d457f9e096f7",
+          "response_sha256": "597960fd0f01b1ffcba00a3f23352c86ba21ae9a04abbcb3303cb9f07a881fbe",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "2667d7c01683511bb337747ea854d84166ec9527a524f52196dcae8ae97ea593",
+            "evidence_digest": "890c0cc88532b302bc3c7647c7eb67de58d6d317f3fa4a3b69d78f184e2191f9",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 44122,
+              "outputTokens": 658,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "2667d7c01683511bb337747ea854d84166ec9527a524f52196dcae8ae97ea593",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_08450f69033ca610016b0bc03a304487d29cef00c4d03fbf1f"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "7273760c31ecbc7ff0dc1197d0b8b5454c1330510756d159e3dc6e9cfa9b637f",
+          "packet_sha256": "d9a484869e3bdb86c9ef930bf508ed43833188b1b6ff9c847b64527f00804664",
+          "request_sha256": "ed365d12156ac739d7dc25f76b5b6fd78d8e7227d852f23d5e7cf0a66400427a",
+          "response_sha256": "fbd4a6a3ef0df8eecc10a35ba8cdc30e9eca02f2c1f10c30968092f707e686df",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "5af75c1392b44ea51fd12e9d639c845563091159e3d80b7fd3b0a3947af18545",
+            "evidence_digest": "4650c56a519fbbd24887a3ed4779772f12a707ab099ff413c9d0d7d1e644b244",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 44120,
+              "outputTokens": 698,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "5af75c1392b44ea51fd12e9d639c845563091159e3d80b7fd3b0a3947af18545",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_044e4ff4890135f9016b0bc047720c87d2b7653723d4a06d0e"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J1",
+          "receipt_id": "9da26e1a1ebaf0ba3de4a6f3208a88d167fa73755fc9c3f270cbeb346438e7f7",
+          "packet_sha256": "3c7824c49e0e2634c55238f626ad851da98b89fbba55990d992922e149f634c1",
+          "request_sha256": "31dc946b360fa35bb28f78f3b2de7e3bf6d6e491a78701a8c2c987a2c6483a52",
+          "response_sha256": "be52eb149b463629de8b1bbc54ff265a5a1968eb82c87984ee113aec35437f78",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "b8332fb37f66df82a7043259d3d96c82976401c9ffeb174c694dac0c3c9f2d6e",
+            "evidence_digest": "1a112bd3d145974c02655ca5f0b108c120b5f09869ae2043d70fdce48c67f28c",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 65669,
+              "outputTokens": 398,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "b8332fb37f66df82a7043259d3d96c82976401c9ffeb174c694dac0c3c9f2d6e",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_08d4b31da4129902016b0bc055a0fc87d2b8ff9bf1e1b38252"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "f232653d3d2780b8fd69de8b0092d5aac6a223b2b7e16e875fbfc28cbbf64f57",
+          "packet_sha256": "3c7824c49e0e2634c55238f626ad851da98b89fbba55990d992922e149f634c1",
+          "request_sha256": "f1a439970bae7717a24546135f1946f633e1e50af417319424220f56940d4b1a",
+          "response_sha256": "9e49b141a8331ab61046d7bc623109ac82c52d9b54feab340df918748eb40087",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "6718235c76b31dbf37845d0ff08170be45d41d693f766b747761609dd8c7ee5b",
+            "evidence_digest": "d7907fa7a31a0a6c74fa6abc374d4b0b1fb5dc9c6e5c969243135869a6101bea",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 65667,
+              "outputTokens": 752,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "6718235c76b31dbf37845d0ff08170be45d41d693f766b747761609dd8c7ee5b",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0803b13acb9df082016b0bc05e445887d2a7aa9dd64db99ed7"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J1",
+          "receipt_id": "a7f69482ebd9909ea193699969907ca37b483de2b856e979747858434fed15b5",
+          "packet_sha256": "2559865972714082dcc4f929dadf99281e4b91a68ca7f509bb077fc68d866e52",
+          "request_sha256": "d4b202ad7337be51230cbabae7ead1840bd5062162c74786d7d65a087cb4d2a6",
+          "response_sha256": "1ece99995b5adc119fee55df12b13d0f9c33eba8b0bec6fea04de896a662caa8",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "cbf885f6de3707305ec157f30162e5cd7e5b056aa14d5ff16da5d6adcb1cbcd9",
+            "evidence_digest": "b6ce65dfaa55f6660843770f530c53930e60684ea18607b88e4e4145f0b7f110",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 101363,
+              "outputTokens": 808,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "cbf885f6de3707305ec157f30162e5cd7e5b056aa14d5ff16da5d6adcb1cbcd9",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_02840eb8a04b8104016b0bc03a333087d2b38ba8c422c5bd14"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "e71763681ce4ccd8f287590606d6e792b1f6fea31db8e4673b09aba430f19629",
+          "packet_sha256": "2559865972714082dcc4f929dadf99281e4b91a68ca7f509bb077fc68d866e52",
+          "request_sha256": "e466c1e6f36c1181d55945625d51795abc27047890d0242cd43a862bdbdb3b24",
+          "response_sha256": "befa6bd72fbfe9b64a4ee9a7b2dff5d680532395b5e86b7fdd0e8781e3e66343",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "432bd74ac16ab9aabb478e6f796dd44385ae4a0dcb7125317c5cf163a82f178a",
+            "evidence_digest": "bba8184ee0a06cf0d5ae1f3cf6cbd599936bd9b1ee6bc915378dbc66667252c7",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 101361,
+              "outputTokens": 430,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "432bd74ac16ab9aabb478e6f796dd44385ae4a0dcb7125317c5cf163a82f178a",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0a73c455e99e193c016b0bc04b57d887d2a89abd91590e2b29"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J1",
+          "receipt_id": "03f6c2e622b51429b6df64a048833f88cd87cbfd3007aac15c39ba63c61878a6",
+          "packet_sha256": "26c6c3feb7fc7422901e889a4684f41cc4e8d7359face95949c1e068e23fa269",
+          "request_sha256": "bf5760d075ba99887d24a9d924231fe410f455f0210e963bf15db998e18f70e2",
+          "response_sha256": "92835c7aa30a96b9b4bf994f6d32e34b78a56ebb38345f034543f9c1533bbefc",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "4b83d198ecd4c355312c082b026f324701eb6fcde577181a3de5c839203e245f",
+            "evidence_digest": "5e1c2aa8f7c2755a2129aea2264532c9b63d51d7110421209ffe988a4df20829",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 41099,
+              "outputTokens": 851,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "4b83d198ecd4c355312c082b026f324701eb6fcde577181a3de5c839203e245f",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0f163edd97f2288a016b0bc01a1e6487d2a2a19ea15dea2a1f"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "5795124361bdbb113434350026610f52296849709f8133007396a8f23db9ec78",
+          "packet_sha256": "26c6c3feb7fc7422901e889a4684f41cc4e8d7359face95949c1e068e23fa269",
+          "request_sha256": "0b05ecbcaf0013f153b4d0599ff1a1bc572dffaaabb3b1ec90d770421c0ef207",
+          "response_sha256": "10a61a2eed8d1a668ebda78ff578b0b4749a0a08986a62a971aca124b80bf667",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "cab63e2403834b5884d7d91c043d8b1b197977c6c2f6d703af2b84e9d6b05205",
+            "evidence_digest": "b2af45d8de850e6eaf95a09fb451bcf654e2d0cc967a08af95ca056887282732",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 41097,
+              "outputTokens": 758,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "cab63e2403834b5884d7d91c043d8b1b197977c6c2f6d703af2b84e9d6b05205",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_032de3adc4526232016b0bc02adebc87d29593a26f02c3431d"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J1",
+          "receipt_id": "dca8eb4a25fe35d83635563fbd4d9ae94b6e91691d0ef3076c643a1907285c7e",
+          "packet_sha256": "33c4bb2425b3ab2bb089cb7c918f38a7512884558e4abc131c268ebf33c8235d",
+          "request_sha256": "95dcbbab178f5a8cc45e4b06aea988f53f9955175c4fffd4dd64512b3486bd4d",
+          "response_sha256": "bb5a25778cfe5476279cdd618199cc71a098581359c58a3c3178f73583af39c1",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "06f8382c336d7dfc615a392cd51b11be2e7fe25daded44f182934c760351ff87",
+            "evidence_digest": "4252e042c739eb0a8bd414e68bc632ca9c0385b3298ec06fa45be06d4d8c071f",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 75239,
+              "outputTokens": 791,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "06f8382c336d7dfc615a392cd51b11be2e7fe25daded44f182934c760351ff87",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_04b8e27a4ba602d0016b0bc05594b087d2abeef8d5df1d506c"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "dbf24df9d98bf9ae48f281b48e6db932ff050790b431e906f29d633ced842b9e",
+          "packet_sha256": "33c4bb2425b3ab2bb089cb7c918f38a7512884558e4abc131c268ebf33c8235d",
+          "request_sha256": "b9342289656590733400f9c5b241db32a2252ac08b40f59d2749ee459dae312c",
+          "response_sha256": "26846b74780bc3c509f9ebea91f6d7e51be39607d3542b83db7464fe6172bf20",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "107b7f4dfcc8f243988f35512fc4485afd69a72b86ed5b1b67b9e2b6be72e85c",
+            "evidence_digest": "dfab3a5c902da0cf375ae88a26e38571bb078100b28fabd88ea044cb29a12883",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 75237,
+              "outputTokens": 931,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "107b7f4dfcc8f243988f35512fc4485afd69a72b86ed5b1b67b9e2b6be72e85c",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_05a4496685c290cb016b0bc065707087d2ae8a05a35897c507"
+          },
+          "transport_settled": true
+        }
+      ]
+    },
+    {
+      "wave": "wave-runtime-bind",
+      "exact_settled_or_attempted": [
+        {
+          "role": "J1",
+          "receipt_id": "d4aee94b949655bc6b7e91672520f7f411cb6493f2028747474b952c567bba0b",
+          "packet_sha256": "ee6a9c48db970a44d55578bd77ece55451cc6d5e99809d6fb6e2cdf79ff801a0",
+          "request_sha256": "5fb0e75861a71edb02b32a6ce7188b957251881f78ad9d4b0ca90fd6acca9e7a",
+          "response_sha256": "c6e5fe8bf0136820529cf187025b5052b8c7bc6ac42eccb7031ef916ed99354a",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "6d10818fee40ace87212e1c373dcec19088fa3fb44f84c7541169b6f3f3fcf83",
+            "evidence_digest": "b53759046aa246b40359647871e3b6e285d9edfe2f5ea8865e0d755880ae598c",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 18175,
+              "outputTokens": 565,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "6d10818fee40ace87212e1c373dcec19088fa3fb44f84c7541169b6f3f3fcf83",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0eed27e20683b464016b0bc4f9dd9487d2b7c50fbba7a375bf"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "2b456fa23fc43f1da4b84616d8035a100b91e32333bbaa2da8a5b37a4e4398cb",
+          "packet_sha256": "ee6a9c48db970a44d55578bd77ece55451cc6d5e99809d6fb6e2cdf79ff801a0",
+          "request_sha256": "7b8599f69f6bfc07d7d441246be22cc076103be58025d9489897176af65b5d7e",
+          "response_sha256": "3bf58b1179cd85953af245733e6acf0faa7b99d8cf0783c89823e2e016b6b03e",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "dc970f25ea372ae853392967f5de5b6ffc7194e6cb6a5d7d5a249a4d893c53e1",
+            "evidence_digest": "092de8d920a5cf0d55e9e1cabdb75c81ebc122d49813866cfd113e64209a3985",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 18175,
+              "outputTokens": 564,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "dc970f25ea372ae853392967f5de5b6ffc7194e6cb6a5d7d5a249a4d893c53e1",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_04f9133879ab5d81016b0bc505605c87d29aee628cca1172fd"
+          },
+          "transport_settled": true
+        }
+      ]
+    },
+    {
+      "wave": "wave-runtime-bind-proof",
+      "exact_settled_or_attempted": [
+        {
+          "role": "J1",
+          "receipt_id": "789ba67965c7da23af711beef9f3986e13a79df53301a374d20cbebed078d9d6",
+          "packet_sha256": "96a08bae4df7da790eed0cf9fa7c91ca829d2943505b87fa95a06a3b217f778d",
+          "request_sha256": "812045d27b3eafa09f0ebf7924fca77462fdd8380041600ac282e73fee66b9e9",
+          "response_sha256": "0d27720314c98105d235802b68a9f04db84f8115d88ba1357514dadfceeb7fb8",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "77181a870f8b0078573e5b1f0e1b2976c21a9a8fea663c482367cc093260bbac",
+            "evidence_digest": "d6f1d76340085796340ab515e709759f026bac1f3dcd0ce7371cf372ae7d479b",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 94255,
+              "outputTokens": 376,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "77181a870f8b0078573e5b1f0e1b2976c21a9a8fea663c482367cc093260bbac",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_09391449d55f8984016b0bc552436c87d2a38a41d1325ea7a9"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "30b3db671cac6708513a49e7b4471b7f0c4eaa767ca7ed8e72beb99ecc96151f",
+          "packet_sha256": "96a08bae4df7da790eed0cf9fa7c91ca829d2943505b87fa95a06a3b217f778d",
+          "request_sha256": "c1b001eb8ccca157cfa8cfc53a1cd28a1f831c5e8f4aec25a3b9328e4cbcc86e",
+          "response_sha256": "0ef36294e654cb70743f745682409d3600e608b00c8a61ab34c75dbe7893bc53",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "ef7dca86e73bf3f36623b4310971f85caa6caed90edb970b22427304e7e20058",
+            "evidence_digest": "b3e217edff22fe44812a54f27579b30d1f39e97b0a45a731fd934ce35fccb346",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 94255,
+              "outputTokens": 376,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "ef7dca86e73bf3f36623b4310971f85caa6caed90edb970b22427304e7e20058",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0a31effca9ed0826016b0bc55ac6f087d28803d3baa79d8cd7"
+          },
+          "transport_settled": true
+        }
+      ]
+    },
+    {
+      "wave": "wave-source-evidence",
+      "exact_settled_or_attempted": [
+        {
+          "role": "J1",
+          "receipt_id": "2c885989fff46ecfa79de5bfb6a36882091530399f2c241a5cebe0bd55aefa94",
+          "packet_sha256": "37678d6a38b11accb7d2a0a9d7329c81893d83cb83fde3d2151f59aade8de4b3",
+          "request_sha256": "2b30f315556812443529db6de3448a087d39cc14f2d67c68427f64733d75917d",
+          "response_sha256": "9a6b33e775ffd8af27d70a08ceadab5e5ad260e3e2b2d4a5414dc181dc95e193",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "f30526c2992188484971d08d80cc66bd2ba3c82575bf11c69581c2ac58f4b2d3",
+            "evidence_digest": "cc78d74e0950c3ef19fbb757227be277ed1e5cc033704bd18792c3cb6a609627",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 75026,
+              "outputTokens": 1027,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 40
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "f30526c2992188484971d08d80cc66bd2ba3c82575bf11c69581c2ac58f4b2d3",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0ef9df11e2e72a77016b0bbf6480e087d29e82ec1d05ad168c"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "1fd95764728523d9ec93c6c4dd020e19357a92dd271a0ce11e163f234db4cfab",
+          "packet_sha256": "37678d6a38b11accb7d2a0a9d7329c81893d83cb83fde3d2151f59aade8de4b3",
+          "request_sha256": "cd6b32a444aed5865e45ce7d8131504690c9b2f9cb738f71788574666642a91a",
+          "response_sha256": "ce60da4e7002f48bf1fc5be5856bb18e6f21cd9967829db40910caecca72b469",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "338bc29bb85ff0dc6a036d73624217039e2b096a4f610c2955ddda59d789a433",
+            "evidence_digest": "185152382ac1aabe24cb67bfaff1a4f19b37645476e88c9cdfa59032c76da93f",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 75024,
+              "outputTokens": 978,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "338bc29bb85ff0dc6a036d73624217039e2b096a4f610c2955ddda59d789a433",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0fe537b3c6c3669c016b0bbf78f5bc87d2b0fced2912dcab64"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J1",
+          "receipt_id": "28209998dc607395ab9612cba94f0f002c11c6a87be655c708720a2a38f65e14",
+          "packet_sha256": "f7b65ca9f9b2ed4a611ea5ad052baf6bc5aacb9f5cf88df627fc4af32f95212a",
+          "request_sha256": "8d6070c56f27ad5cb1100f48da1e4a804173f3d44f9c9e131a60c8c2a702290f",
+          "response_sha256": "cf1621e9117249ec95ba021ad1b2019e53f7e564ad9f4ae808114b9ff71445cf",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "f6b18bf7e7c0d9e4fcd2b29a0e1e0132e19ead9550bbfdde181ae5ad7fa653b7",
+            "evidence_digest": "4ea7b8a472db007e14d57f61ab48152668e1cc459a0125ce4905fb6dbbbdae96",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 25880,
+              "outputTokens": 773,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 68
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "f6b18bf7e7c0d9e4fcd2b29a0e1e0132e19ead9550bbfdde181ae5ad7fa653b7",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0a79f8df59569ee3016b0bbeea61ac87d2bf2a67366c376fd4"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "ac9259ddac16fdbba1fa910d1dd6ef90b84456d13e5ffc98a2b07391a1f25af3",
+          "packet_sha256": "f7b65ca9f9b2ed4a611ea5ad052baf6bc5aacb9f5cf88df627fc4af32f95212a",
+          "request_sha256": "bde61f0d78cc1954ba06b44a90a32de60bdf303115a3c9eb5fc4bd95d5060944",
+          "response_sha256": "c597d2781667281a28e22518cbb3a2c3f4bc2a09ace6a956fd0c91d5a1adb4ca",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "296c5bac80b248966621f22e117607c27a6f577e314c1bf29fa3b561d061509a",
+            "evidence_digest": "23b9cfca2641316fc060a9de44f793a53b9e5ce4134d8c8f5bc2d673aefc2100",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 25878,
+              "outputTokens": 720,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "296c5bac80b248966621f22e117607c27a6f577e314c1bf29fa3b561d061509a",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0ce8a3ac736ca468016b0bbef97cdc87d2a17e8b88f7f20305"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J1",
+          "receipt_id": "704bcc0d5441af8f7044534c811879f9b433bdabf0cb96854df4bb7cb1759f88",
+          "packet_sha256": "860de99e3c703e5f1c883b7789f7a70890d548c1bc01b9c0ee10c3d877a3aa0d",
+          "request_sha256": "a1e5d98da411f29d3eb2215e014ebe1d5d5e8ebc43ddad0b79dad2408bd5ab59",
+          "response_sha256": "6105faff9e4bcf2d07eb854669d5af6c25c3fb5f2c9c51ac177ef09508077261",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "397a50beb56e7795fd67eec4f73de50d80d5da4afe18701016c03ac491b833cf",
+            "evidence_digest": "95a1366c6b442271a479b2b976ec641b5b35a390ec55bcfa4393db2986ff320d",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 38725,
+              "outputTokens": 808,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "397a50beb56e7795fd67eec4f73de50d80d5da4afe18701016c03ac491b833cf",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0adc8905532b7b71016b0bbeea918487d2931e90daca2ec404"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "45d150f58b64ea0f9b98f30fdb18765c597849fa16305b05719072aec4aeef3d",
+          "packet_sha256": "860de99e3c703e5f1c883b7789f7a70890d548c1bc01b9c0ee10c3d877a3aa0d",
+          "request_sha256": "a44c3dd76ffb6ae1216e26910b9198739bddc55d879a1c539d3ff87d19323866",
+          "response_sha256": "dd9eb8b430e6cb890cb3da054e1c858f2c12d626ef57108c8f4aad3c02f3914b",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "990aaac50f2b56b11d6fb5bb2fea671f4173a2738cba25d5793205be886fb860",
+            "evidence_digest": "afca228003f7616abda751817a74b2d20ecf2c986dcd836374f59bb41be05c37",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 38723,
+              "outputTokens": 768,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 60
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "990aaac50f2b56b11d6fb5bb2fea671f4173a2738cba25d5793205be886fb860",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0c8813be2dee01e3016b0bbefb004887d2ab04e1795b80a0ee"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J1",
+          "receipt_id": "9bb691cd0df9ca1dfc251c600e5f8f9d8193ffa0b996f35a4b66f91c85be460b",
+          "packet_sha256": "d9f5a69f717f026c489061b12ec1d75d6a38f5e0a32f0dc5932150544fe417d3",
+          "request_sha256": "7652a6124bf7654df0e52a1157a9483bdc935504904838b43d68cdc5262810f0",
+          "response_sha256": "0a7708cd82e8a3d727d1388a7a612f5bc2cfcca8b6d4fdeea810e3b3be2b49c1",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "763bc60c6233a2e64ece21babf6aadc078aa4d8c1d2d0bbeae44c17ae845cc97",
+            "evidence_digest": "4bbe14aea3330f91354b316898971200425e8d69d506778dd180426105a51bc1",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 43488,
+              "outputTokens": 1019,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "763bc60c6233a2e64ece21babf6aadc078aa4d8c1d2d0bbeae44c17ae845cc97",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0f5eb9d39c476b50016b0bbf6496c087d2a62832803573d9fe"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "c40a8b4927639f50655d13907dab717915ba17ebdc1c1e28316cc53e8ba66f6f",
+          "packet_sha256": "d9f5a69f717f026c489061b12ec1d75d6a38f5e0a32f0dc5932150544fe417d3",
+          "request_sha256": "0e64b9503adca381c24f495137f6f604c3ba5e7e74c327f40a72d15b4406e1db",
+          "response_sha256": "6e1bc962caff9f763bf0167cc3c5da6f34227a35d15fafe83f6d4fff7b4b4742",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "0c80c5c870a7320c71fdbc6b977ba238e4d9fead99a6d5e8b44a28a113884f46",
+            "evidence_digest": "631e0fe5061b643e1617be492e5d09ce1c1c6591bfd8b6a3e9d3df194120fa1c",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 43486,
+              "outputTokens": 758,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "0c80c5c870a7320c71fdbc6b977ba238e4d9fead99a6d5e8b44a28a113884f46",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_053e8f440034cfe3016b0bbf788ad487d29ce0da250edd3069"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J1",
+          "receipt_id": "fd2f60b686ad23d9316e63f69fe5de6b5c2237ea18c373c3e8f68dfa181838d2",
+          "packet_sha256": "57fd3d07bb7c4013a44a9b03651e7a2789cae699a68514ec1b1d2d62d0a7ead4",
+          "request_sha256": "68f938a1430236b77f8eb321d2f27656ae9326755067804145371179e95c0abb",
+          "response_sha256": "f4a710c5fd64be5dfda3c303b8cc65797bd69ab6a22213e3305a4bb93785e17d",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "e2e07abfb29efbdf62f2271fc07a34c1a70e331731b5217c731101b16f0f93f2",
+            "evidence_digest": "252dcb8b0159620be9e4ceef6600678b3abb37b9394b29232271ed9c70f897eb",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 42023,
+              "outputTokens": 1281,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "e2e07abfb29efbdf62f2271fc07a34c1a70e331731b5217c731101b16f0f93f2",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0dcb7621ac7828dd016b0bbf0a9dac87d2a769311437cb2cd3"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "bb2bbcc89b6a8dac75b30f76b3d0b497a92b9448527fc9a36becb8dbee34d7ea",
+          "packet_sha256": "57fd3d07bb7c4013a44a9b03651e7a2789cae699a68514ec1b1d2d62d0a7ead4",
+          "request_sha256": "21c83523026322461bb62b2dbe1506206f12ff3fa8a68edda2b85234bea8255e",
+          "response_sha256": "395b424a999903d6b1807b13688fa1d8effbcfdf370bfe781748c4ae917689f4",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "75c02c785bf2f05687cd963c603e25fbb5f54e2d58901841ffcb397047570e94",
+            "evidence_digest": "9429428105ee245f7079326511f67a80c1023e5a156482d0cd2567593adf43e6",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 42021,
+              "outputTokens": 1331,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 104
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "75c02c785bf2f05687cd963c603e25fbb5f54e2d58901841ffcb397047570e94",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_053b7717109cd3df016b0bbf2337d487d2b5ac83484ebe4da3"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J1",
+          "receipt_id": "9d44453748a7ecc00b3460b42549e5e5718ae3011cd3d1807e5ecb12a053c749",
+          "packet_sha256": "e91672ced4109f7a45fa907a3c5367b723089050060926b0795b753e35c7e09c",
+          "request_sha256": "548a763cbea0871ca3eaa174ddcd84e7c1acbe3c6c4da007e015d565e09c2edf",
+          "response_sha256": "51f30cd327834aed837510dd83ecc52e5ec2cd88883d48640a4a479946194a25",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "2718610c191941827a28a8b824a17543d640d06086dd25b6a6c816384631d019",
+            "evidence_digest": "3521953aaf38b25139ef7be1b5a7bb9843b04d28c54b08b336cd6e093264556b",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 105783,
+              "outputTokens": 598,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "2718610c191941827a28a8b824a17543d640d06086dd25b6a6c816384631d019",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0b64d766f17c34f4016b0bbf3ca5bc87d2bbf7f0239b1a24f1"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "c7cbdd2883f5ab9d2eb36da65f10878572f57f905445f32df26d2f9aa08ff8d5",
+          "packet_sha256": "e91672ced4109f7a45fa907a3c5367b723089050060926b0795b753e35c7e09c",
+          "request_sha256": "c6674d94efc71189a12c4b7ced980041324cee7c3e8ca733e82394cfa9458238",
+          "response_sha256": "cff7c4293b576b3b27769e117225b91ea62b2fcb2104f8e1d2aa7e2de4fe6d6f",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "da6aa4fef8648c1b8206bdd8f76aba2e5a2a658ce46d2b3550b69af7ad385304",
+            "evidence_digest": "84084efae43681a503966ee97c738d5fe31f5eaa5aad0ebc4320033ea45377d1",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 105781,
+              "outputTokens": 693,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "da6aa4fef8648c1b8206bdd8f76aba2e5a2a658ce46d2b3550b69af7ad385304",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0b90c25085002efd016b0bbf49b17487d299486be1bffe54e4"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J1",
+          "receipt_id": "0ea63b1ada8f2a36d2e38f765dd1eaffeeaf432b7c765f19c460e723dd795cbe",
+          "packet_sha256": "8ffa085a80026479fee6d15abe083e9ab9a22415d3d5e63ab0bfe00635d19f08",
+          "request_sha256": "94384c66f20cf70249d3f0b1d5d1fa1da9fd7701065fc4bac9b38997aab732ef",
+          "response_sha256": "cfc727e7ce94ff15e5c03bdec78b050e79b2d48b16cffd602d9b9253c1b099ba",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "00c4b547570778226c645cfe65b9b95f3213dc01701d8d1682ec4d025621e97f",
+            "evidence_digest": "5d6ec6ee99136334050c419000992beced6abc803864f198d4af0a657bba1143",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 72333,
+              "outputTokens": 724,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "00c4b547570778226c645cfe65b9b95f3213dc01701d8d1682ec4d025621e97f",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0c93986eadd19bb2016b0bbf0a442c87d2bba3d55f67ccfbdc"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "36c82da9b7814a3ff8a96d3474c63067944d4698c044b25a6b81414d2c3bf9ab",
+          "packet_sha256": "8ffa085a80026479fee6d15abe083e9ab9a22415d3d5e63ab0bfe00635d19f08",
+          "request_sha256": "26a97b29c950e818e1c466274ab3f073db73f9e9677894c7871c6fcae8cd6e56",
+          "response_sha256": "da65b7cdbbf1ce231af495850c1095ec14fd2550924436b562ab3fe7d0e28691",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "ac963e194935d4b4c50eb539785c1d9d1653796c05aa3499bd47d342f51922a5",
+            "evidence_digest": "10c4a698339e1760e0e75f5c681042ea40c79f787d0a2cea845ea6857e59243e",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 72331,
+              "outputTokens": 939,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "ac963e194935d4b4c50eb539785c1d9d1653796c05aa3499bd47d342f51922a5",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_06afa8dbc31119aa016b0bbf19a08887d28a4278bd81138e82"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J1",
+          "receipt_id": "fe6b70a5aa47cfce2d6a2cf5a0369cd0ddec756bed2361fe929745ce4da7eaba",
+          "packet_sha256": "d10e784aceb081c17443c8280570c0ad59735775dec88652c1ddbbf937ee17f5",
+          "request_sha256": "3e0fd8de666f8938ed87e7ad25998559548385c99c6293e37043764c8e7d5d45",
+          "response_sha256": "151d3e3c68b93b5204370cfbd15cc7d302c3e124b9a2d66c4cf1bfc27c858140",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "b0f41a9846c5ddccd027bd238c471b25e3d78da699fb5fb1367909706193d641",
+            "evidence_digest": "0ef6f63add3f08f25d223184bce4390d3ca9bae5faa3ef392d11067f7a42cb24",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 60134,
+              "outputTokens": 904,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "b0f41a9846c5ddccd027bd238c471b25e3d78da699fb5fb1367909706193d641",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_02190b322cbc6c79016b0bbf3ca46887d2a22e22ce3a188224"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "0ded5bdbe723364d8643e58b3fcf39f135a00c8d2a03dfb4e6bb283d4ee2e170",
+          "packet_sha256": "d10e784aceb081c17443c8280570c0ad59735775dec88652c1ddbbf937ee17f5",
+          "request_sha256": "5b46a5b1914ac33333ee2f93f9be78e05e96684c262eee6a560241637a7a3a22",
+          "response_sha256": "b9f5c2aa22d2ce20e837471d1cdef12b1203f1e114b495c4d21e731c9de1fbb6",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "b16c1f4d40be4e7be954061d78cd47ef0759b72808f857df6576a1db15e9467d",
+            "evidence_digest": "7d461def9b0d7cbfbd539add35a2683fc449a5d890228eb0a85019fdfd954dc3",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 60132,
+              "outputTokens": 1071,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 29
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "b16c1f4d40be4e7be954061d78cd47ef0759b72808f857df6576a1db15e9467d",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0c48b12d3d9d2747016b0bbf4ec09087d29c5bc6db818afaae"
+          },
+          "transport_settled": true
+        }
+      ]
+    },
+    {
+      "wave": "wave-source-inventory",
+      "exact_settled_or_attempted": [
+        {
+          "role": "J1",
+          "receipt_id": "2a5f9b2629ab64153721c0e3bb53d409ef3d98a9789a804fce0d5a15181d3b0e",
+          "packet_sha256": "9b5a74307d98a17b9f0e46ad7724cc87026a8f407465c7a121473931ca310512",
+          "request_sha256": "35dc7d9e80e0954c36885552213221ec714780610e402e3c83c19f7b231dad99",
+          "response_sha256": "a0524deafa80035fc223b7044f44142c9ce3636ab1535d04e7cbb242f318c1fd",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "c17e956f947e51127b8432d419697f0cb7ebb82c82b7566f1c67dd3d1702e35b",
+            "evidence_digest": "314f1e815c4ebad821d90c0ee0b87fae92c5b47e158dd2c0b7c24974fa955e64",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 8964,
+              "outputTokens": 1193,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "c17e956f947e51127b8432d419697f0cb7ebb82c82b7566f1c67dd3d1702e35b",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_07d7c0f5baac46c3016b0bbd65de1487d2a08f724b132e483d"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "e0f13b27d7cf568cdf59307897df382aedd38261d77cd6bd90ee5a0136ed4316",
+          "packet_sha256": "9b5a74307d98a17b9f0e46ad7724cc87026a8f407465c7a121473931ca310512",
+          "request_sha256": "6d980405d4009ea9abf9b360c5b694e0212e118e11b21e69a6eaa1f407b1e83a",
+          "response_sha256": "f90d4c4bf9af93573d6eef7203d213a5535804bdb64986c09689e85de6e00f96",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "30a7ff59b753308e5b3e069ffe1e5a6f3806110caaabfea08a29e6a341a3449c",
+            "evidence_digest": "afc633a934f2e364cba80e3c2d288a2705b99ce679f84c0732139fa572a5c029",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 8962,
+              "outputTokens": 1015,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 49
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "30a7ff59b753308e5b3e069ffe1e5a6f3806110caaabfea08a29e6a341a3449c",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_056f177ee93696ef016b0bbd7cb3c887d29d4e57ebb484b3a8"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J1",
+          "receipt_id": "39c4bd820338b521c0ee835f241dd997b3e0d1dad59760536a26d425d874b819",
+          "packet_sha256": "718f7600bfb6c35e44a9dbb8181c4935b98cbc1df60283575bc27d92d9cd8258",
+          "request_sha256": "458b53e1e7e9b70cee8615c2fe2ca392eb06ba449a0815e43222f0283d6ca455",
+          "response_sha256": "a4277640e2c640fb1060188f44e5f17c5c352d1e7f617d72d64eb1aa9a052e36",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "d0cff90ffffbc137b5ee973ae94970c1dceca0991cf9b949462d0451d481d30d",
+            "evidence_digest": "eb39d0fb94ebedb01e1606837301e0f81fac6873195d3231b00a69a242b4cd9a",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 33265,
+              "outputTokens": 823,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "d0cff90ffffbc137b5ee973ae94970c1dceca0991cf9b949462d0451d481d30d",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0edfb7b87910adc2016b0bbd65ea1c87d2b0cd5235d92cf5b7"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "07b2936deafc6b399613826cb55bce4e0918b2ef70ea5ec79fbd8f00277cb5f0",
+          "packet_sha256": "718f7600bfb6c35e44a9dbb8181c4935b98cbc1df60283575bc27d92d9cd8258",
+          "request_sha256": "5a554d99e932e5c8ca796d700b2f06f53a205c1097302fbff1a10ec54750bdb8",
+          "response_sha256": "3795b1fb93f0f94e3a6ddc1a6988e6df35c48275acd2cd67ae830982529afbe7",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "19029759d8bfb25bef1768725477061a8dfd44fd570077c1e617e8e20bcd09c3",
+            "evidence_digest": "f4a82d6e539af06b8deabcaebe132fb3f87d8c90669498d31a52d7ba8dcc3bdc",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 33263,
+              "outputTokens": 875,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "19029759d8bfb25bef1768725477061a8dfd44fd570077c1e617e8e20bcd09c3",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0576cf8cd422c87e016b0bbd7619b487d2a6873d9d13df826d"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J1",
+          "receipt_id": "1835d4cee658abc236f135b011001e81c4f62e6faf34f3a744815c1c840563ad",
+          "packet_sha256": "73d68482507ed3215e29f7ce174363e8ae861fd8b5d79ae1171f21dfaa632f85",
+          "request_sha256": "93f1375abd99b038f96a9bb70cc2da217bfb811f030e65eaf1335fa7eca28802",
+          "response_sha256": "7b59bf6d3b350549295d49d2c3f54f27b3a4b3106d010b8b19753b4ef569fec8",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "3272cc0b9c49c9ebc4462108b641b0ed0456668efd3a4c1a2699a9c9267b9de7",
+            "evidence_digest": "1a4411fb9b97b3025b8d143e7a4ad89fb92a4ed7240db62fbe25eb15ca8234bb",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 7002,
+              "outputTokens": 735,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "3272cc0b9c49c9ebc4462108b641b0ed0456668efd3a4c1a2699a9c9267b9de7",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_069fcb8921259fd4016b0bbd2d2f5087d286f47a482ddf3ed8"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "75c2610674846c4e3185c174653214d8d2ed5128de210bf9d07f0d3b554bfe24",
+          "packet_sha256": "73d68482507ed3215e29f7ce174363e8ae861fd8b5d79ae1171f21dfaa632f85",
+          "request_sha256": "cadc3f6f4f038db0b324075456b1179d2cfc738dbb643ee01ada76bc51c79c89",
+          "response_sha256": "bfab2d96cb4c4b03622317112f156c4e49f983442fd612aa7b93d62d6e2186cc",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "8952332afd7ee207f80c738b116b7f807cf01ee440128c762f11e74170bcc3f4",
+            "evidence_digest": "fb29f84c5c87c4103a9893a43868b8f29ef6d02eaaacdbbc1d4946495e0db8e1",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 7000,
+              "outputTokens": 762,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 33
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "8952332afd7ee207f80c738b116b7f807cf01ee440128c762f11e74170bcc3f4",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0e3c68f61246156c016b0bbd3cc04c87d282317c258527f16e"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J1",
+          "receipt_id": "c52773a77660726e99dab6511b8dcc3f27298495a9eeeb19bf4f26c5bc0c549c",
+          "packet_sha256": "4c49a471444a50bfb4024594074e9052b9de384e8e4f4b8c8e3040e5eec1c37e",
+          "request_sha256": "b239965988048013c535b14829ae9c930e3944812da32f5accf07074b8394c14",
+          "response_sha256": "e8f2416972ffc93cab602d6b4d4c6009c4b68fba5e951a3337a836513919595a",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "2622860e2befedbc4568bc6c54524d1b0eb973f999d437de6eed70919b5a2ae2",
+            "evidence_digest": "80a8d5c79825825db0b21bc9c125874c8b1b7de9180f24734fa074d7426cc501",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 20735,
+              "outputTokens": 1928,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "2622860e2befedbc4568bc6c54524d1b0eb973f999d437de6eed70919b5a2ae2",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_08c0627b9ecfdfd4016b0bbd9042c887d2a7a0160a0bac74a8"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "cf292a0b1f2d8ef9fdabc2603c1bfc90e734aed158f605dfc2054d4d31098ce0",
+          "packet_sha256": "4c49a471444a50bfb4024594074e9052b9de384e8e4f4b8c8e3040e5eec1c37e",
+          "request_sha256": "15a565fc74f229de42d28d1f68d8ef3bc9c48139c374b73c98688f63f9c61860",
+          "response_sha256": "d9cc68bdf8be2bba296f790ca97f77be4d3a7fd6b9a3ffa916e1ec6a18839443",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "bed8e608033fe701f424e6f513410e5846758bad9c0c7d0a40b6bf5ccb2238fd",
+            "evidence_digest": "06357bf124fcca1c5d7881f96dbcdf27e62999b4f95a3e556e2c7798ec9739b2",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 20733,
+              "outputTokens": 1685,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "bed8e608033fe701f424e6f513410e5846758bad9c0c7d0a40b6bf5ccb2238fd",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_07c30e6d19276dbd016b0bbdb52d6087d2832f9453cb639ac6"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J1",
+          "receipt_id": "e07fd416357901f1ed578ffaa9eaa155877747697c34f6451b2e994959c788c8",
+          "packet_sha256": "b65d756e606b522ac6e098c0b4cdf5b4e795233a23aaae8c8604bd7001deacda",
+          "request_sha256": "02bd6dd2d83e306ae666b5bf980dab8c8509d0e155bd037e99c464a3762c5f57",
+          "response_sha256": "b31bfb0c1ca5750f01a8d6f8608656721d505e779eaedb63a9af30385070a99b",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "97cd0ed77553561ffa75755de77cf6dd7ec6de23df569503d1b7423f950d226d",
+            "evidence_digest": "a832d4a214954208d325fac45fe9b3224515a778bc00df0451c4d27c9a39df26",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 18214,
+              "outputTokens": 1455,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "97cd0ed77553561ffa75755de77cf6dd7ec6de23df569503d1b7423f950d226d",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0b5319b85d965431016b0bbd2d36ac87d2ba6110af1958331a"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "5189ecf86a1f058d9c688ef829d004e64c9171dbeba8946abb1bff8dc8214893",
+          "packet_sha256": "b65d756e606b522ac6e098c0b4cdf5b4e795233a23aaae8c8604bd7001deacda",
+          "request_sha256": "40ab2c6855e453e84e2bf58a7414fb34c510485d001ebacefdfdba76887b16da",
+          "response_sha256": "43dd74a56471d5357655d15b54edcd588145ea4909f48eefb9db90751d58819d",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "4cbec81e040bc88610d20a15d199d6eceb12c68ad0fa21c99a5e09de091ea5bb",
+            "evidence_digest": "99536f973bab2c7e68f0cb23c80c26c6ab283e603f78591d4ea886922a0e5cf5",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 18212,
+              "outputTokens": 1483,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "4cbec81e040bc88610d20a15d199d6eceb12c68ad0fa21c99a5e09de091ea5bb",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_01901a287be1b674016b0bbd48b38087d2950e71c9f22c5ffe"
+          },
+          "transport_settled": true
+        }
+      ]
+    },
+    {
+      "wave": "wave-targeted-evidence",
+      "exact_settled_or_attempted": [
+        {
+          "role": "J1",
+          "receipt_id": "078f02c5c4b9ff9d548ff764b35dabaf8878a6ec5d00f86d3f6c3a69956975ad",
+          "packet_sha256": "135e9c9a85f83f34da84814594c77cc99ec029491d30a7598d22c832d1ba3b77",
+          "request_sha256": "fbbfbbab17f863fde08dda181607388d5baaac260d2c4aed324ea506e31c00f0",
+          "response_sha256": "85587cf4381cb94bb5619d549db487db371389aea5f0308956c9acc33c6104e3",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "9cef2faf16e2e40084213c44311c14677aa48e3f4a166b51f859f63f010f66f8",
+            "evidence_digest": "ea5e55635571e9f174b0298da4d3192bb15d095133f9cc38eb5c1dac35749bbd",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 4904,
+              "outputTokens": 275,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "9cef2faf16e2e40084213c44311c14677aa48e3f4a166b51f859f63f010f66f8",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_019f1e19a5a05818016b0bc11a7c3c87d2ac14c2bdc0e206df"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "09dfe264e6c4338e56c8a4f029aef4eba1217b1e1fa3daf85fb7f3b764bedc01",
+          "packet_sha256": "135e9c9a85f83f34da84814594c77cc99ec029491d30a7598d22c832d1ba3b77",
+          "request_sha256": "e621497c85a4f8843109ce3eb7efe3dd6b0663c42cdaa32dcc96143d3f036c53",
+          "response_sha256": "fe24c689a16f2041734df1731d9c9463692a11a2a3126aa0c611709984d87554",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "7f356fc3fd54926edc73734d8556c95733af88e7e2a6ed33470a80326ecba115",
+            "evidence_digest": "340f75cb06ff49d18b4f22556467caf819c39f6cf43699a718a2d03136c8564d",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 4902,
+              "outputTokens": 284,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "7f356fc3fd54926edc73734d8556c95733af88e7e2a6ed33470a80326ecba115",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_034772cc569b6963016b0bc120ac1487d2a2bcab5f7ffd13b3"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "33ed95af0b9f4c9075a0469a34b5bd553278323f3082318060634cbc4b079e02",
+          "packet_sha256": "cd582441c8bae072edb75eb314f849b0296c4e944e1412798478db5b9f081fac",
+          "request_sha256": "6ed5855c1f33ee1c1b5c1451eabcc9dc15df3086cb62eca0af769d87b6b5d29d",
+          "response_sha256": "db72ee429efbefbe024e21b70ec3bc29c78477c3d9bfca4756ad53c745a897f5",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "dfe08aca8e48efa2bc7ca0fba807a8a7d42b37e977e3c5aea5a9312b7e578882",
+            "evidence_digest": "3cfec904947fb61ec865b9916ef62a2752486271a1e8026ca9dc47b550a6f52e",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 18037,
+              "outputTokens": 644,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 31
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "dfe08aca8e48efa2bc7ca0fba807a8a7d42b37e977e3c5aea5a9312b7e578882",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0b47debc9e644864016b0bc12717a087d2b761393d0f0d5c1b"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J1",
+          "receipt_id": "391e93e4eb3c9903a772d01409c65d451222e153fa409d9679cc351e9020acd5",
+          "packet_sha256": "ca0c9fd9a65d944720663bc4698ea6ea65d841efc309a03b8bbb6f2988431dd4",
+          "request_sha256": "37426568f9bb0e41a5ce4a554eeec51f4e9d6aa68458c7af0e9768e4834a9ec1",
+          "response_sha256": "8bb792fea2569a23e67e441d4d4b05ec03a2fbbc5aa9a5f13df3f5873cb45ff3",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "b9a2d0cb1fb2c0ffe412e41ea563f6785b6122e4e14cf4ffb95b59fce76e9243",
+            "evidence_digest": "972bdda2c0a11035c41aa3498e37451e829f6f594be92237beb5bbffbc6f087a",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 9924,
+              "outputTokens": 315,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "b9a2d0cb1fb2c0ffe412e41ea563f6785b6122e4e14cf4ffb95b59fce76e9243",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0356803857b5784b016b0bc11ad7f487d28656e76bd7bda3a1"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J1",
+          "receipt_id": "45a94190cc2e34503c2dd66461f7b664d05aba4394ee500cb9e92478f5ed99ae",
+          "packet_sha256": "57d44defb70b3be6554bf03bbb2ebf751af8a213fe3466d53bc27728118f885a",
+          "request_sha256": "c8b7707935deff72d0e072d9dd22130ff9e7104fdc57a2a6a5015cf54cb2053d",
+          "response_sha256": "71ceb911ea47b7d1a115f98145abd93fc6f4337a059eb26fdcbdd71517f0ed80",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "532d4b4e8f825e953bdd7dbc16d44187709005e131f404b09fd7faf94f940111",
+            "evidence_digest": "eeeb38a83c625083f08feb05ae338f09911e9f1a9668b52c9f8d515ace75b10f",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 23319,
+              "outputTokens": 1275,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 282
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "532d4b4e8f825e953bdd7dbc16d44187709005e131f404b09fd7faf94f940111",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_05e9fa698c0c4d5e016b0bc127591487d29110b89727203d23"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "32f4b2860d9ed744d4d9a5655863a69f831b5f53ecf640a716e33b2601e096d0",
+          "packet_sha256": "57d44defb70b3be6554bf03bbb2ebf751af8a213fe3466d53bc27728118f885a",
+          "request_sha256": "12531771723b7b2131d59ef8370ab38ea462cc367a4986acea6cda5134be5e9d",
+          "response_sha256": "4a0419afa498e6e70b74baa1e96c066641cf64b3fa51b90397fcee60b10462e5",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "75373d33c421c5e574119c5d62ea0a1766100c0105fc0f1d0d0826e578873068",
+            "evidence_digest": "638baa13a326dcaf85c643f582e7ad85c08697792a51b326bd483e1c6ba95fe8",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 23317,
+              "outputTokens": 1178,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "75373d33c421c5e574119c5d62ea0a1766100c0105fc0f1d0d0826e578873068",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0e71c213078d8428016b0bc14193a487d2a9b07dcf2da032f2"
+          },
+          "transport_settled": true
+        }
+      ]
+    },
+    {
+      "wave": "wave-upper-1a",
+      "exact_settled_or_attempted": [
+        {
+          "role": "J1",
+          "receipt_id": "4eaea9e7143c80b9272e4e88e54f3aa94c08cc00b76172350d009f0eb7beecd5",
+          "packet_sha256": "07cb53c68ac0397a67eb3b6ee79bf3cd91cc5cb1185e12735df66cc1da9288fc",
+          "request_sha256": "0f4afd8dc4c0cd3d86603f16964fc00479eab05941ed967c2e0f39e3bff74820",
+          "response_sha256": "fe3ddf08b8878c8efeaccfe0ab4eefadfc1202ef128bffff39878b9d635ab2a3",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "5314ff4a99eefdb85b27469fb292881952b7e26343a3d2c8d0926259d709d453",
+            "evidence_digest": "423c9ed198a59ff0eeadbb1b7683bb6955b5394879f40906b8ad6399b2170685",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 16618,
+              "outputTokens": 339,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "5314ff4a99eefdb85b27469fb292881952b7e26343a3d2c8d0926259d709d453",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_07f97c836bbbe6d1016b0bc1663a7887d29ba1323c4a066255"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "c120dcfa718020a90d3b1a02df8a5c0d727024025bce36dff22ed3265aff0c7e",
+          "packet_sha256": "07cb53c68ac0397a67eb3b6ee79bf3cd91cc5cb1185e12735df66cc1da9288fc",
+          "request_sha256": "8e62e1b50c104c821db3c0cf9f60246a14419fa25c7b237661234d2e6df954d7",
+          "response_sha256": "f4f66c3aa7e597f4e52d9469f76d9b685667700fda0217596334d86cf190d319",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "a75de6b91fdf423a3e73b2f4121c64ee4e0c7f52bb636c2f6e21c4f74b860cf6",
+            "evidence_digest": "4f216b3f83f3aaf35278b26d23ccde78e6f053614dd7e2f743afcf51850a1102",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 16616,
+              "outputTokens": 321,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "a75de6b91fdf423a3e73b2f4121c64ee4e0c7f52bb636c2f6e21c4f74b860cf6",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0a5436ed1555ae77016b0bc16df0c087d2a7e428de3e251ee0"
+          },
+          "transport_settled": true
+        }
+      ]
+    },
+    {
+      "wave": "wave-upper-1b",
+      "exact_settled_or_attempted": [
+        {
+          "role": "J1",
+          "receipt_id": "a345b2547f39a8a0827d4ea0964b6e937bcd7358a1843b853819140dfbe5cf8a",
+          "packet_sha256": "3f624a8826e8b66a4e8886ef572dbe64f233123b884fc0bbb08a9e4a78f75c2f",
+          "request_sha256": "34ab69ab5b8a1e4d1be06f37ea72792c4b79f4017d266381e8b1fb5da3125a44",
+          "response_sha256": "a58001d38d99fd5d621df6292529ba7a2ffd365d088684e808801a5fb6094d09",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "8ce1d5b52189d9ab8cbacebc0f88996250d990999e89e309cc0b1f8f13214458",
+            "evidence_digest": "1ef5cd331e4cbc34f04abbe93137dc56fc35a6b3e5d982cf6ec030bd333e0463",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 23590,
+              "outputTokens": 858,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "8ce1d5b52189d9ab8cbacebc0f88996250d990999e89e309cc0b1f8f13214458",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_089d686980f3c66c016b0bc195e80087d290c1cd6c438ef4c4"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "899803fc755af2005dd3739a0d41efa0b32679359badb62ec85f2825f0d8d547",
+          "packet_sha256": "3f624a8826e8b66a4e8886ef572dbe64f233123b884fc0bbb08a9e4a78f75c2f",
+          "request_sha256": "c88a6bacae4bbb0a9256b5dff9f4bc29721d3e8d6b1bae3c822fd5c0bd9ea84f",
+          "response_sha256": "4a314dc2eda6048bf34999055cb053bd8e66267e6fe146db3f2e234e9c1527fc",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "e03e89699e73e0ad69417dece2db20767709e1fced0406f456dbf58de5c17b89",
+            "evidence_digest": "d25f0d5d03913661482068a98dc06aa247fe752410fe084cd175ea7a048ad1a2",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 23588,
+              "outputTokens": 745,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "e03e89699e73e0ad69417dece2db20767709e1fced0406f456dbf58de5c17b89",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0033b6d28bda51b9016b0bc1a6bac487d296634e3ec47302fd"
+          },
+          "transport_settled": true
+        }
+      ]
+    },
+    {
+      "wave": "wave-upper-1b-final",
+      "exact_settled_or_attempted": [
+        {
+          "role": "J1",
+          "receipt_id": "d3dcd277bb56921b38e3c770b3150444c884fcdf00e6909a4099bde972463af7",
+          "packet_sha256": "7bcb6f2b500a31ef7cb625796fa9b8b4b0fb2b7c26263a63edfa54a269081f10",
+          "request_sha256": "010095881eccadbdd9a1db7fb6237067791fd074492eb37f2c77d70043de8da2",
+          "response_sha256": "d284bdb595f3fab2cc9cb448774267a7fb35d76ff79c26007c4479c589e621c5",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "7f83eb84dcab62371aa8a36fc6e108fec0e8d0825f94a38e8d369222249dc947",
+            "evidence_digest": "d9b042768b6707fbb6f84cf896dde7a25fb9cc829844a0f4d3d712110ff5e75c",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 23638,
+              "outputTokens": 351,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "7f83eb84dcab62371aa8a36fc6e108fec0e8d0825f94a38e8d369222249dc947",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_065511f401fc56d9016b0bc226010087d29f338625aec73aa2"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "2a53880d9cbf88f72d426c91c45b0f04bd5b3b97e970411945028bcb663996d8",
+          "packet_sha256": "7bcb6f2b500a31ef7cb625796fa9b8b4b0fb2b7c26263a63edfa54a269081f10",
+          "request_sha256": "8310a08d25a31deb819febaa0718266d6eb2590df0a290f9cc73b62cdb32fa71",
+          "response_sha256": "8f9ca448fe4adfac52df9ec2471179e5cad9df22d93566fb8abef2ba82839a20",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "9bd188aead8cdca90977e660948d5996b838146bcc306b91e4e67a9c7b4cba4c",
+            "evidence_digest": "bb1d8580134f3c4b52d91bd23bf724f817e782d440d7f22c9b30ddbaf064e8ff",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 23636,
+              "outputTokens": 319,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "9bd188aead8cdca90977e660948d5996b838146bcc306b91e4e67a9c7b4cba4c",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_094ab31ebc8c6f66016b0bc22dedf087d284dd843544671250"
+          },
+          "transport_settled": true
+        }
+      ]
+    },
+    {
+      "wave": "wave-upper-1b-fix",
+      "exact_settled_or_attempted": [
+        {
+          "role": "J1",
+          "receipt_id": "25adb59177089712e1026fc4926065963795b3b8776fdb1bfdee84439441906e",
+          "packet_sha256": "4eacdb244761021b436be92c71047725838ae08acdd887e126b86bd72c39de03",
+          "request_sha256": "1b52424aeae9ee107fa645014ca20d442050489cb135a0de2d5b6b5867ab2453",
+          "response_sha256": "de67db23071c45f26204ed513e4042ac56352c8ea3fdd4b28bfe414ca9401562",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "7b56f7c1d77287794f4838dcc5b7f036cdded1f2004a78b0163d710cf724a2b0",
+            "evidence_digest": "5c2da2c41d345ddeed996a199c9057625c6f3f2682d27c55bbb7ef191d105746",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 23549,
+              "outputTokens": 348,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "7b56f7c1d77287794f4838dcc5b7f036cdded1f2004a78b0163d710cf724a2b0",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0b3785e2ae979a46016b0bc1e6587487d2832865830a8224ad"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "16ceae91adba4c77d3bf761e14b7b687c3b796c383b0a70a8a16b7953930942e",
+          "packet_sha256": "4eacdb244761021b436be92c71047725838ae08acdd887e126b86bd72c39de03",
+          "request_sha256": "cef41e3c1a7fcfb608571e182ff578a90934ef3fb5900d0c58f43be782571a4d",
+          "response_sha256": "206f22458fbb534e7dea610261bc83585cb97aa3b3b0997160833f9fdc8631db",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "1cfe536200e823f700818d3343aa2f817234d4b7b8ef93bec610b0131c64780f",
+            "evidence_digest": "e4bd1bb27cce6a5b86ff03d95f3cee8b818a24848572745ee98881c4978fcad4",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 23547,
+              "outputTokens": 890,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 264
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "1cfe536200e823f700818d3343aa2f817234d4b7b8ef93bec610b0131c64780f",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0aa784dd6fab8dd7016b0bc1edf60c87d2aa2a4e359faf44e1"
+          },
+          "transport_settled": true
+        }
+      ]
+    },
+    {
+      "wave": "wave-upper-1c",
+      "exact_settled_or_attempted": [
+        {
+          "role": "J1",
+          "receipt_id": "e91047c49765bf71ea0c878a5ee4accc7885944a1a2707864eb073934c2191e7",
+          "packet_sha256": "80b75b80029ae4ddd94c0899d29f056f47e13518637ce3ab066c6e8eeb1e9b46",
+          "request_sha256": "e5d6c83cdbb3bf69d48dd1e9f895dc76fa2e0224805d31b8a4344e2416361ea2",
+          "response_sha256": "40777b673a11b3263d6aab06fb679fc3d2570f299b89f6b791708b4809c6233b",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "aabbe14f6dd96dc4731b6d7cc5756b56b75c119162f6eabd107190a78b4780bc",
+            "evidence_digest": "48a81b81c772ba038ce00b5b84a5513d09cd8210eaf837821c1256ab333fd428",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 21288,
+              "outputTokens": 357,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "aabbe14f6dd96dc4731b6d7cc5756b56b75c119162f6eabd107190a78b4780bc",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_089379434970c79f016b0bc1b5a18c87d2bee72bc7dea93b13"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "b929f793205f61e419f22d8146777e154571c19e9ba987d0ad407f8593679740",
+          "packet_sha256": "80b75b80029ae4ddd94c0899d29f056f47e13518637ce3ab066c6e8eeb1e9b46",
+          "request_sha256": "6adede892897e7bf986313bdf6f502914dfd48c9a6bbb80111401683d24fb946",
+          "response_sha256": "84d1148f3ddabf33128feee728512d337d0021b2ca59569480eba9b478b7496e",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "e9c5c59e12db011864a53a0ad6067baf07dbc4ba319561d27fb93e28c237d213",
+            "evidence_digest": "0c5d0ff95b05e355373b8197a546c81ba2e4fa73d765abf48511d341a7c048b5",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 21286,
+              "outputTokens": 651,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "e9c5c59e12db011864a53a0ad6067baf07dbc4ba319561d27fb93e28c237d213",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0e1df4e9b31dd4de016b0bc1bd283887d295d55eb3324c43be"
+          },
+          "transport_settled": true
+        }
+      ]
+    },
+    {
+      "wave": "wave-upper-1c-fix",
+      "exact_settled_or_attempted": [
+        {
+          "role": "J1",
+          "receipt_id": "1111de6830371e2be09a5539afd9b36ed3ab4c81fe8e705c2ccef9f6e22b19a1",
+          "packet_sha256": "1133215b2a8c23f462ea91be84eb3dfa029092b2034812dbbf6dd9461dcdb142",
+          "request_sha256": "2a7d6cfd7d2e1f5a5c12f332cbde099df405d0fc3b4a0c350a6e6d44613009d5",
+          "response_sha256": "42c0729b816b439a76d41c2c31ae45f10ed0857d17a5213c7bde90256a9e273d",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "5d5aabf5224e56ebfa61a14901357369e1e22b38050475423fa50f357a5ea394",
+            "evidence_digest": "19f349456ff2b943829e45de68ed7b220d361c5ee5c330e9b1506780a3fdcd10",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 21356,
+              "outputTokens": 316,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "5d5aabf5224e56ebfa61a14901357369e1e22b38050475423fa50f357a5ea394",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0b51cfe7bdf010bd016b0bc1ffba4c87d28676ddc7fcad41e2"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "9f2aea4d59bbd88ae25ea9d9e299c80e20c986f6fb0239b514ce9ded5116f411",
+          "packet_sha256": "1133215b2a8c23f462ea91be84eb3dfa029092b2034812dbbf6dd9461dcdb142",
+          "request_sha256": "5c40ea1d5765711e112f88460e0973ae303c1728dc526646f4f8db7d80fa0163",
+          "response_sha256": "aae6e5414063489e5539d27177918af4b757a41e2fae00dac58634e813f599a5",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "5432ffb63da10261223a56f37aa19214f9151c7a0592c8261139ffb0ece4b738",
+            "evidence_digest": "42b0d77fb221897bc27b4fa0dc4354ceb26296721db5ed382d503828590d501f",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 21354,
+              "outputTokens": 370,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "5432ffb63da10261223a56f37aa19214f9151c7a0592c8261139ffb0ece4b738",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0f2d90fbdacda4d8016b0bc206e8dc87d2870fe31a4cb6c908"
+          },
+          "transport_settled": true
+        }
+      ]
+    },
+    {
+      "wave": "wave-upper-2",
+      "exact_settled_or_attempted": [
+        {
+          "role": "J1",
+          "receipt_id": "2aab04eae8d0b2cb93decedd7443db78071a54d25a2183b29fd8f7d61037f8d6",
+          "packet_sha256": "9668cda70ff17c07bdfc65d0dce485da9465a43ded97c1862b6be8f077715a40",
+          "request_sha256": "9cd622c3666767e37c19f22c40b5679a8f03069bf5dfb1bef812d08d8bb99c40",
+          "response_sha256": "84032da2b294f8da0e353270cce8ae32de9c108c9977445fa7d5d94fc3308cec",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "7028edba045c79a361cdadb33241312915e6d1a7af91998b208354792afcc766",
+            "evidence_digest": "4e09148d78211d46d3d414060c1a537cb86db1c876c7be0a0a2ff183dff75c8a",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 5484,
+              "outputTokens": 329,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "7028edba045c79a361cdadb33241312915e6d1a7af91998b208354792afcc766",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0c40807843309af8016b0bc24bee9887d2a52c496f50dbf1d3"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "3bb5ee0e4801594dfcd4dafdcddfd8d62e9fb7325af013a65864a9eec1a185b1",
+          "packet_sha256": "9668cda70ff17c07bdfc65d0dce485da9465a43ded97c1862b6be8f077715a40",
+          "request_sha256": "14c6c328e845da8d59adaaa00243ab8b793b9a9e3dbbdbb7bfd67258c1e59473",
+          "response_sha256": "c305b921026a7d5340840bc93398c72cbaa6108667476304908da03d3dfb9d90",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "7494a3650c564c0f4765943f4426965a850c48bb1a88cbffcd732f694e9070bd",
+            "evidence_digest": "ef178175b48e94156326cfecdd8ba528e3f4f60a2c60b00ed7b26ba725d1018f",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 5482,
+              "outputTokens": 341,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "7494a3650c564c0f4765943f4426965a850c48bb1a88cbffcd732f694e9070bd",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_06875d3f3fa8051c016b0bc253239c87d2aee78e7875260295"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J1",
+          "receipt_id": "978a0ef5fb3f0e07affde3cc5c57e82b5284fc5a28076bf617bc7282c99ee6e7",
+          "packet_sha256": "1d4cac33d4eeffb5c2a306c61192c25b5891970fd335ee8164062c6c6a740211",
+          "request_sha256": "51572d31612c8335dfb702f6e0b5d9690ac3be5d2bef1853f26936f0c174ae82",
+          "response_sha256": "702cc6a72ae94357b97b06e37d79ee0af68b7cbd7504a402475246e4dae9a986",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "6427fc6e7a78a6ec00ef60bce37c392cc94d9c8d6178eeecf00a07e67639be0f",
+            "evidence_digest": "7e743dd5937dc68700f053d2e56274e1e6e891d182a597519260b3d7f777c462",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 13470,
+              "outputTokens": 685,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 55
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "6427fc6e7a78a6ec00ef60bce37c392cc94d9c8d6178eeecf00a07e67639be0f",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0b460b00e771604f016b0bc24c1bbc87d291b86e302529a31c"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "cec8707dbe40616b918250ccaa760c6625a4e476989f44363f9e3984911dc364",
+          "packet_sha256": "1d4cac33d4eeffb5c2a306c61192c25b5891970fd335ee8164062c6c6a740211",
+          "request_sha256": "05014372b80e9098c7f0ecf65aa706199297687574eaf6b0ae242653d06779df",
+          "response_sha256": "9d8924a28d2ea61c712c165331099493576f6a8fa92f180b21b6d2726a5ac360",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "ff7db2ea79df83e85c3d49cfd5c6c34e582b052b1adae0aeede1db98022b5b8d",
+            "evidence_digest": "f86fb5aa0c4cc17e6973a92eb501c647c5736fbdcdf6fa319b81b552970b775a",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 13468,
+              "outputTokens": 808,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 63
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "ff7db2ea79df83e85c3d49cfd5c6c34e582b052b1adae0aeede1db98022b5b8d",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0a054725ee01a797016b0bc259a83c87d2aa22587a705c4b5d"
+          },
+          "transport_settled": true
+        }
+      ]
+    },
+    {
+      "wave": "wave-upper-2f",
+      "exact_settled_or_attempted": [
+        {
+          "role": "J1",
+          "receipt_id": "ba473bef6f59f2ef72c11aca5f1ef6525c001e111e2f6667cb6c8172579443a2",
+          "packet_sha256": "8fed6b7c3051aa2a87ed82bc153b9002a8ce7a952227ae9b310f643f14305233",
+          "request_sha256": "54e461ff85de699947328f36d7d369a583fddc84ef006501788ac101020e703b",
+          "response_sha256": "c89096d13c45f05fd1c24e69114ae082ce0d21c2302d391018a7ee73806da334",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "bc3e1c21fef927912b37b01845235cf5cd36005980f1c921822f402c10ef31b9",
+            "evidence_digest": "670ff582a67d97f3e8e8857d6b718fd72d258c7bfa31567279add275dd210009",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 12206,
+              "outputTokens": 686,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 27
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "bc3e1c21fef927912b37b01845235cf5cd36005980f1c921822f402c10ef31b9",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_029593e80747db58016b0bc2a4dc4087d2b86c3dcfadb9d54a"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "9059096865598a899b79054bf2459dd29de0eb99bd137d1bc6133b51ef710fad",
+          "packet_sha256": "8fed6b7c3051aa2a87ed82bc153b9002a8ce7a952227ae9b310f643f14305233",
+          "request_sha256": "251952f200f8c00370648878a307a5cc67a7e1ac608d446235a8e23722b7375e",
+          "response_sha256": "c1eb524a2994a034729a1928e7ff579f1b24485ce4f8e1d034e020fae4bb250f",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "de9e171132388ceb7269b52b63d3801a26a35045a5538c0388d61f01e75a0959",
+            "evidence_digest": "8df9393e62b65b51903495d06646a3b95dd76f1b339d510c94ced984f61d01e9",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 12204,
+              "outputTokens": 716,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 36
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "de9e171132388ceb7269b52b63d3801a26a35045a5538c0388d61f01e75a0959",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_090bc1c93919772a016b0bc2b23b6887d2841f9c2acfd773ab"
+          },
+          "transport_settled": true
+        }
+      ]
+    },
+    {
+      "wave": "wave-upper-2g",
+      "exact_settled_or_attempted": [
+        {
+          "role": "J1",
+          "receipt_id": "b8431dfe46412144a11560db03a55f0ca30268d8e6a403a0890927620b13f4ea",
+          "packet_sha256": "5d63087f9303b2a4d55c4bad79187a071963b257bc918a5a7946eba31e80b3f8",
+          "request_sha256": "fcc4884e0d4cde15e72a5d95a632bc8988bcbb886eee80c0deb357b62fa59ea2",
+          "response_sha256": "d573658a296ff6eaa00d6fc79c73df60d69b5e64bce239fe5176666fc69a82cf",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "2cf55c3c7a463991a9fcf55f236c214ed6bf4ee60fdeb394910e55881126b1fd",
+            "evidence_digest": "c87690c37611e19a74292b3965609d52fdf80a302e6c25d1aa673b41d5936092",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 15918,
+              "outputTokens": 614,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 36
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "2cf55c3c7a463991a9fcf55f236c214ed6bf4ee60fdeb394910e55881126b1fd",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_087beac823d53be8016b0bc2df787c87d292248e30204cb731"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "afb4c0045b50efe2621e053624b120afa75540e303eaae4191ac9a7368757c2f",
+          "packet_sha256": "5d63087f9303b2a4d55c4bad79187a071963b257bc918a5a7946eba31e80b3f8",
+          "request_sha256": "5e3e950daa08b7114f179cea1dbfbd2781ccf49d7dadc7b00b827cbbd5d2fb22",
+          "response_sha256": "ae47f184de49e1ef853f0166d7dcb96b471e1b3130bf7c108334a4f613764f59",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "d89856fea6665a7487c815ce62f22a0699ba1ae718b8734f6dac3a058be10123",
+            "evidence_digest": "ff4ba27ac676bfc42855df399374ce203df0b60dc0b0cb1cf288c0e2606c7033",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 15916,
+              "outputTokens": 614,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "d89856fea6665a7487c815ce62f22a0699ba1ae718b8734f6dac3a058be10123",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0b07dcb8e94ceb73016b0bc2ebcff887d28ec1f23a2a6f825d"
+          },
+          "transport_settled": true
+        }
+      ]
+    },
+    {
+      "wave": "wave-upper-2h",
+      "exact_settled_or_attempted": [
+        {
+          "role": "J1",
+          "receipt_id": "421758135326977fe4fa11f4366964724deb8bad922cef827e430f5148ff187d",
+          "packet_sha256": "5b390d10e7da054700918a987001618b318198a14adc13a3390f04d9f620374e",
+          "request_sha256": "258f72968748459e114dcef138c54fbc9ff00bdf3a3b4c65a0a61cab526d5904",
+          "response_sha256": "e4fe5ad483dbce8ddbf0bd8cc8453c10861c88dcc5984406aed4340f0a928244",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "67a02c651111af110ac864b254e7961984c61a625469d7a8e2c9292bd1c3f87a",
+            "evidence_digest": "f011ad63cea2ac249bcedbe3af2d9f35127ec458de683258efe9b4b444daf536",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 16419,
+              "outputTokens": 401,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "67a02c651111af110ac864b254e7961984c61a625469d7a8e2c9292bd1c3f87a",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_08eeac727cf1ae13016b0bc32fbc3487d2b4e21aa79a132355"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "8aaeeb3d0ac68c10f83aecb3ccb9f0d9d94aed1d31995f1685c447e913a87029",
+          "packet_sha256": "5b390d10e7da054700918a987001618b318198a14adc13a3390f04d9f620374e",
+          "request_sha256": "a7d140f6b5b13f4c5d840a70e1ea6f091c464757dc7d970ef4fdf0b3c36a7f7a",
+          "response_sha256": "243685d37a1e1560407b7d171df688a494d82aecd42d58a72fdb0ca46250dd03",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "d6cc425d33fa6e2e63259648094db3fa2628a87c2c7330fc14caac4f43e4101c",
+            "evidence_digest": "5ffbe2f3210308afbc7c0ee73ffdb022fcd380076966bd50b1da8d7bf25a4c3f",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 16417,
+              "outputTokens": 418,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "d6cc425d33fa6e2e63259648094db3fa2628a87c2c7330fc14caac4f43e4101c",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_07820f53a235128b016b0bc3387b9087d2a0d7474e84015d2a"
+          },
+          "transport_settled": true
+        }
+      ]
+    },
+    {
+      "wave": "wave-upper-3",
+      "exact_settled_or_attempted": [
+        {
+          "role": "J1",
+          "receipt_id": "9236b99fd7a6f0e954a5cb37f1cddfcb1af2e9cb67a16e8eb22fdd337a7ad898",
+          "packet_sha256": "6471121ece989e134affed452321fb16ec08ca6dc6eae8b50492a36606247b31",
+          "request_sha256": "5dfe0fc97babface680de2dc451d76a35cc6b6b4dca90c57aa59c655682e7e0b",
+          "response_sha256": "185f52d111c01da7bd6cb19839f3338b6b7f250bcf2f57f615405169dd59728a",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "6da804d0ad9a82aff6f2275977138059a1c4f0cc299dd2a9eed24a5b7d8b1a91",
+            "evidence_digest": "b4e6d76684340cdd7b4adb290d0632de300b68f024aae5c77530b010983fde6e",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 14557,
+              "outputTokens": 301,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "6da804d0ad9a82aff6f2275977138059a1c4f0cc299dd2a9eed24a5b7d8b1a91",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_04bdaedfdf6360f3016b0bc28bae3487d294745e416f78836e"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "613f1347cb714c80edcebb21792d48d67d536ed8ef90acb11a69b715651aac20",
+          "packet_sha256": "6471121ece989e134affed452321fb16ec08ca6dc6eae8b50492a36606247b31",
+          "request_sha256": "3f7507e2c345aecb92f449dae4ffaec6fd85d7a03c021d5c4eb4db109126d8b1",
+          "response_sha256": "9993194a352c061938e6078c893278a79a6ef8ef6f706fe76ed51b15d796e19a",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "9242d7c8d727804a91895392a9902ae9b4c8dd925cbde3d75c2817cbb65f30bc",
+            "evidence_digest": "702f17efa5e45c28aaedcc84e4e4cd8efd23fe5bb4d90150e538dd59be68e6e2",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 14555,
+              "outputTokens": 333,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "9242d7c8d727804a91895392a9902ae9b4c8dd925cbde3d75c2817cbb65f30bc",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0ee252621e58577a016b0bc292507887d2b4b01160bcc37d0f"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J1",
+          "receipt_id": "bbac917726ed5231aa3ff884b9e3e9cfc59163ea1b4098162d4f93c61cac6bf3",
+          "packet_sha256": "60b23f1aef3d5036df36c8f6b1655f9dfed99a70aed4d98b7fed31323539fb95",
+          "request_sha256": "bed276df7a3d6b98ab020ed4a223502f386fd373bf2b34453cbcaeab219145ec",
+          "response_sha256": "9940e0892b9126157da644baac2aad38ac9638a4df48311a458a9d5cd968bee5",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "2999ebd36ebe8222d390142c2db483085993d2ad4ecf5bd9c3a67bec775bc1fc",
+            "evidence_digest": "0d804c07f59f258cf06264c60283541412471ba32b6ce144ab2eecc4795949f5",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 7948,
+              "outputTokens": 558,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 69
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "2999ebd36ebe8222d390142c2db483085993d2ad4ecf5bd9c3a67bec775bc1fc",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_019115917fa58b3a016b0bc28b8a1c87d2ab4725bff8dd3ca7"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "dac3d03a1aba0db74b0294aa09cd4973ab4afda3f08cc9e83595b227a2180cae",
+          "packet_sha256": "60b23f1aef3d5036df36c8f6b1655f9dfed99a70aed4d98b7fed31323539fb95",
+          "request_sha256": "6e1021d724685838cb61aee172fa9f7eab17e9b9cfd727c4fd42c77dd8eb5cfe",
+          "response_sha256": "c6e90504636ccc6faab1245d45a93f8453c0801d27028fe629b7438418137f1b",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "3d244915b134e974744fa8932542a8a76817152825292306ca524aab2b368faa",
+            "evidence_digest": "6ef1dc7a94fce63c1f52bf60b4b1038df1a2b04a5050cac0dd66ef80bf83ced0",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 7946,
+              "outputTokens": 578,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "3d244915b134e974744fa8932542a8a76817152825292306ca524aab2b368faa",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_08f7e43d271f4ff6016b0bc296cbe887d2a75bfe4dbeed5987"
+          },
+          "transport_settled": true
+        }
+      ]
+    },
+    {
+      "wave": "wave-upper-3t",
+      "exact_settled_or_attempted": [
+        {
+          "role": "J1",
+          "receipt_id": "30cc479ff67c6d7314c262e85588495af437574e1c3c98e0640954d757fb69c2",
+          "packet_sha256": "e2b73f9e9469c89be45dc9b74587a05168387f7691d8248c9450ab61adc8a185",
+          "request_sha256": "9bb9884774c93b1dc7d7838256786580096e62751ba7df16a90092015b3d345a",
+          "response_sha256": "d178015849013bd8a1ee8b5717cb77cb76b12a7f87b64503b925d92e8f3c05ae",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "4d74dc3a4fbfbac5708ff79bd6ee0952a51bc43287679d460e514110b0d4e39d",
+            "evidence_digest": "3b0d3890f2ee7272fe746a6119075f7b6b9c8e9db4e7f13fa42ac1ce379b8df2",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 9271,
+              "outputTokens": 339,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "4d74dc3a4fbfbac5708ff79bd6ee0952a51bc43287679d460e514110b0d4e39d",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_05cc7f4c4546e723016b0bc2f83ef887d28f5d10a268cea540"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "bcceded03a1067b0d4ee786782c4057e06b089581542a24825e95acb86d8c019",
+          "packet_sha256": "e2b73f9e9469c89be45dc9b74587a05168387f7691d8248c9450ab61adc8a185",
+          "request_sha256": "7be657c14a9ad10a132d9a91088a6688876cac71b1eb00ba993ae8d07de462c6",
+          "response_sha256": "2cd17514035d2a4bf44c6c51a0efbe28fb02246f964c6423df1ef7c9a5452c9f",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "c733fa5d5ca4864853bfee4370454722f1c7586709b7324a195c9da98719663f",
+            "evidence_digest": "5d06a878747c2da249f7f6b7355185318d2dd7c3635fceaa76d00a784984c2a3",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 9269,
+              "outputTokens": 558,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "c733fa5d5ca4864853bfee4370454722f1c7586709b7324a195c9da98719663f",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_04d235c05a30c945016b0bc2ff7c1887d28a02b0761d228bd6"
+          },
+          "transport_settled": true
+        }
+      ]
+    },
+    {
+      "wave": "wave-upper-3u",
+      "exact_settled_or_attempted": [
+        {
+          "role": "J1",
+          "receipt_id": "990258b56049819def549b4ee22401253a0023e0274bf4af3db36e59eb3b681b",
+          "packet_sha256": "73129d9d66e8854c4088a50a955dc690601409c6941b0b5c84a89f18844646d9",
+          "request_sha256": "fd1e9258b98ca261b412bf4b1e267ef70ee34889898fea45c2c1ea7d9988eec5",
+          "response_sha256": "7921daf98bf7193ceaa30eab52c686702c16d43fb164b6673dde50418259d3a4",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "09371e9b3741c279eca04fd8974bdc023d7bae20932a8cdc620b518ebe1d8ebe",
+            "evidence_digest": "c77da874afb8adb7d67e1d6b40b0ba92a6ac8f51d0a9715b7d53546111b26f67",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 9328,
+              "outputTokens": 701,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "09371e9b3741c279eca04fd8974bdc023d7bae20932a8cdc620b518ebe1d8ebe",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_08e8f72fe0e57cdf016b0bc35a29b087d299b5e8c8ce426363"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "c9706a3ab10f1b9e41cf91f286e27d22561e7ea1748abe3eee5cbf05f860bee8",
+          "packet_sha256": "73129d9d66e8854c4088a50a955dc690601409c6941b0b5c84a89f18844646d9",
+          "request_sha256": "0ccbae328d804ad635d368e3308ae861d1b564e6d4103430b17294960ad7aada",
+          "response_sha256": "453da148ab7ed741307dd162e2b473f5bc8527839a9bb9abd292158a2210efb8",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "1697a5f0281a81cf63cd832c0b6720b2e1f1159a2d9716380160b218822116d1",
+            "evidence_digest": "a60954639b1b2453c9cbb1ef0316d47028544986be40157a8612607af8ad2961",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 9326,
+              "outputTokens": 381,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "1697a5f0281a81cf63cd832c0b6720b2e1f1159a2d9716380160b218822116d1",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_035487edbb9cd687016b0bc367e4c087d2b6562b06b87ce280"
+          },
+          "transport_settled": true
+        }
+      ]
+    },
+    {
+      "wave": "wave-upper-4",
+      "exact_settled_or_attempted": [
+        {
+          "role": "J1",
+          "receipt_id": "6e0e25f5b16ae047817142fdc27e23946c307aa9de2fa5e533f0e281a6884895",
+          "packet_sha256": "88483bd60356084304b8f9ae14fb7ad63f171dda3ff731ea2999d48982c79efa",
+          "request_sha256": "24a8950748a8f5f118c98d2c23f671173bd3baca1914e5cf1c38e0134058b3ae",
+          "response_sha256": "11c0c7647e6743667283e279ea1e0407b270b21e17f6f293fdc2f736c0c11a16",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "df2717438efadf21b3bbfd4aea099e6fc6140904808b865ac8a131689c16cdc5",
+            "evidence_digest": "84cd835b9e298ade15a923089a9452704ef2243800ba8a35c57a3240061653ee",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 36767,
+              "outputTokens": 1017,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "df2717438efadf21b3bbfd4aea099e6fc6140904808b865ac8a131689c16cdc5",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_079939ea3682ecbb016b0bc30b18e487d2a7ff2f6d957e389f"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "67303652c6bba147c30912c8c94d64d669a46bb71257e32f75861a8b3bb4f538",
+          "packet_sha256": "88483bd60356084304b8f9ae14fb7ad63f171dda3ff731ea2999d48982c79efa",
+          "request_sha256": "2777cac4334ad71447c512ce77bf2691337484d0837731eb5a27f899ea345b7c",
+          "response_sha256": "7e0f55ad2756fa5136cca0c8adbc89c7fa3325ed914e12a04898d050559e3d72",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "8e1acf97cc20fad1246438f36aa4943792bdd9e8c5c1480934b2733d30c34b4d",
+            "evidence_digest": "f4d9a325628a80cd01a4498f972c98a5f109c76d169e325f266a08cae7e5455d",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 36765,
+              "outputTokens": 850,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "8e1acf97cc20fad1246438f36aa4943792bdd9e8c5c1480934b2733d30c34b4d",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0c2b2e04c04b3e57016b0bc31ee9bc87d28ea572eab48c6522"
+          },
+          "transport_settled": true
+        }
+      ]
+    },
+    {
+      "wave": "wave-upper-4m",
+      "exact_settled_or_attempted": [
+        {
+          "role": "J1",
+          "receipt_id": "c44385a50ec90d3639a7cbc235a651dfb8f5ca3e4f27fdd1b87550ba5a346c45",
+          "packet_sha256": "0112691187b2307fbd889327fafb69883213f5c40a9c6edc492ca6e0a00911bd",
+          "request_sha256": "ca29e75aa209866e15ee0df5795ef23339a12f9895ff6f47e15811ae60f61434",
+          "response_sha256": "7fc750f038d11ad20a0ed82304fd0197ec67bc37676d9ea4b075f17a5fd52a08",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "d849b0b213b7822130cb393ed320267df0a72b542692c206b26f08b1b9ae71eb",
+            "evidence_digest": "699637a817a0ce299956f032e0ab7cd6d4014d28e7148fc8325a81c1fe275c35",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 28434,
+              "outputTokens": 911,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 82
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "d849b0b213b7822130cb393ed320267df0a72b542692c206b26f08b1b9ae71eb",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_097a30917231f6b4016b0bc36ff70c87d2808e8fef2130ab97"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "906e03ca3726c70579319f5592a9d2c07c8abc99fed80a378621c4f91191ef8a",
+          "packet_sha256": "0112691187b2307fbd889327fafb69883213f5c40a9c6edc492ca6e0a00911bd",
+          "request_sha256": "d1554f536e1a78da9921149e4ff440214ce4b1d39a917f9eaeafec80a17eb272",
+          "response_sha256": "ab5525a7ae6fbc62764dcb1ab14d053f7c8d12c5c46f6392c5b787b0d9516e26",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "8702d01754f6ee8bbf7ff7ac81762c05b0c7f3eeaeb6e5606f48f081207d5efd",
+            "evidence_digest": "97f1e291ec72f7d2abe0c0dbd90eec09b9f7b057e3bc444186a4bb96d4d52287",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 28432,
+              "outputTokens": 861,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "8702d01754f6ee8bbf7ff7ac81762c05b0c7f3eeaeb6e5606f48f081207d5efd",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_016e2ce303dd0711016b0bc381c53c87d292c2b9e57c2c9b19"
+          },
+          "transport_settled": true
+        }
+      ]
+    },
+    {
+      "wave": "wave-upper-4m2",
+      "exact_settled_or_attempted": [
+        {
+          "role": "J1",
+          "receipt_id": "1359c2cc0978487f4a5ad97ebecf7f2aad55d142d6d2ecb6f7e6be9a8204f43b",
+          "packet_sha256": "a8741e94ba3f262312d1467bfe0be8619393b8774e5b9774ffe5623fea632bf6",
+          "request_sha256": "a0ccdbec91efd552228e1bfa22bdfc0dde2d7717136508fd3a06af97439b2bed",
+          "response_sha256": "bdd6e52e8dc2917f6ceb989b06436c44c2516557691c9811029da063cb379113",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "6fa7b65f33794c5b7d81d93d8e542c51a0254ccb26b7af7cd6244f63ee2c55a7",
+            "evidence_digest": "0b1ab2ebae53677b8904f76bd9d3d63433d87819fa98e478a9dd686d7d5844f3",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 9722,
+              "outputTokens": 374,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "6fa7b65f33794c5b7d81d93d8e542c51a0254ccb26b7af7cd6244f63ee2c55a7",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_035e0a5e342e64b9016b0bc3fb7b9087d29c1b8e76806c363f"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "450d6514f1abb0b066710a59a205b73e7b8db5b6e7e6a8dd51a53cf78463ac9d",
+          "packet_sha256": "a8741e94ba3f262312d1467bfe0be8619393b8774e5b9774ffe5623fea632bf6",
+          "request_sha256": "84b7045640f5a541fb9a1f7ea28a4a29a0703a8142bfb062910797ef0cb120f1",
+          "response_sha256": "14d589577afa27a6bd920798711ec1d40012e2d8be7fc3afadbccfe10a6bfcfd",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "8b1923b37f8c7d31bfeb4ad5f3a12d0e51cd4a529ef9d7fec488da7bf5e464a1",
+            "evidence_digest": "3e24c2582d3b726b0797d23a88aa302d29d295da0b130629d82e921e946228ca",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 9720,
+              "outputTokens": 400,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "8b1923b37f8c7d31bfeb4ad5f3a12d0e51cd4a529ef9d7fec488da7bf5e464a1",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_062de836c7cf3eda016b0bc403ba0887d28425880660aee998"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J1",
+          "receipt_id": "317942cc0bb66ac7716e445eb880f44d9c5c2754f41925b4178392412d295705",
+          "packet_sha256": "c62872950fbe91c10884e7633c795fb382dfd316e56beae6d5af4c4e3aeb02fc",
+          "request_sha256": "b9dd71d201f34962ea0663e56ec0856fd252299d833660fb2d8e3bb3fa9a1b6c",
+          "response_sha256": "305bda5bb336e462d51a4a1b75e760cfce08f1dba6739c15309f5d67efdf65ab",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "50d040bd7abcb968e6318037da3b6b5e168166a35e247a66b32eeccab9db935e",
+            "evidence_digest": "597a312a0d34e1625f7ea310fe9111060a0688274d05ab2afcee8ccbc0784761",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 38961,
+              "outputTokens": 405,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "50d040bd7abcb968e6318037da3b6b5e168166a35e247a66b32eeccab9db935e",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_08c97e3f69aa2f0e016b0bc3fb842887d2961d6cc29d1e3a40"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "6d9a2813c36be72601d00e8b88627d7721a92ad4ac843846edf1a13c25e02931",
+          "packet_sha256": "c62872950fbe91c10884e7633c795fb382dfd316e56beae6d5af4c4e3aeb02fc",
+          "request_sha256": "688220bb2af4b4046a24df2fbdfca6f468812059cdbd8a0117cdf9f6b0dd3368",
+          "response_sha256": "bbd202f3fea0e279b89dfebbf9926d0b0192e892275e05af2b59cd81d4244ffb",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "d39084bdc0b17b9ce57b09c74c67e768d6eaeacbcd9cf703ee706e079f3b5d34",
+            "evidence_digest": "6cc53bf52aab3cc437ddd1e09634de6207cc2b5448d69bda4bdf755412d9f307",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 38959,
+              "outputTokens": 444,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "d39084bdc0b17b9ce57b09c74c67e768d6eaeacbcd9cf703ee706e079f3b5d34",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_04a0a64e4de2dc86016b0bc40489ac87d2b5f38e9936136460"
+          },
+          "transport_settled": true
+        }
+      ]
+    },
+    {
+      "wave": "wave-upper-4mt",
+      "exact_settled_or_attempted": [
+        {
+          "role": "J1",
+          "receipt_id": "f0e87829fd44dd5e5412cbbe6d4762c353567ee2d289e4f549eeee4a5ecee1e3",
+          "packet_sha256": "dbe2f395d8e5ab286dcb7073565803f30dafad03f8bc2dafb0fb50cbc50b26f2",
+          "request_sha256": "520a31551b5aa2b949bbf67b3d88a8a30b483026c64d6f0552ab62b2ae6ecc15",
+          "response_sha256": "acd657d5ca1b2d47fe72a0ace16eb021d70bc268a7a6ab1c01834b31637a1500",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "2d78d9d4fb22fbe656bc6597fa5dff399cee2051b4f4dc7a86b131ab2b8f2634",
+            "evidence_digest": "e89b0e1a0b26f80b8ce4c522c750020c059b1c3e412c083b63474baa43957c31",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 36210,
+              "outputTokens": 1124,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "2d78d9d4fb22fbe656bc6597fa5dff399cee2051b4f4dc7a86b131ab2b8f2634",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0fa97e4c33efc217016b0bc3a0ade487d29b8356348f3f4cb2"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "e4f0c3e75e57178415ec14070b6d0d1a14af449aeb541e54abc33b208cebe16f",
+          "packet_sha256": "dbe2f395d8e5ab286dcb7073565803f30dafad03f8bc2dafb0fb50cbc50b26f2",
+          "request_sha256": "db5e3c353670b51410b6b1c3aae74bb6994b42d7638477db3660af6412f54677",
+          "response_sha256": "08162624e044be0a9eba8ed7fabdb3a4a93ab45567933855641a1bbad3e88ee0",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "deeb69c01e5d118ddf836248ea8a5f969dd3ffc1f3cbbccd57336d54ef1165e3",
+            "evidence_digest": "9bcda9189b45d17854e1b0989580c300be7db392c690c04eb3a747fa49e2ed64",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 36208,
+              "outputTokens": 708,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "deeb69c01e5d118ddf836248ea8a5f969dd3ffc1f3cbbccd57336d54ef1165e3",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_00125bc31abd6252016b0bc3b6dce087d2be0843bbf3dd77d6"
+          },
+          "transport_settled": true
+        }
+      ]
+    },
+    {
+      "wave": "wave-upper-5",
+      "exact_settled_or_attempted": [
+        {
+          "role": "J1",
+          "receipt_id": "ee297b51b41ce463ad8ac841aee01b062176ad7f108f41bdc1c4f9a70be494c0",
+          "packet_sha256": "53bac05e1fcd9ee53341bbe31b496cab9f9b168a59a350e3be5d15cf54a268fe",
+          "request_sha256": "1f446f762dd52a4b77df52129192531c40c456eeb7b7dfc0d94e4fee7dec859e",
+          "response_sha256": "5096a0f099c054d65cc40576dbbcf2852c086d67c26b58305b032cc9c899435c",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "35960b4a2da49769f4996192463825630fc593f0b30f5471c277e99b7725601c",
+            "evidence_digest": "a470c9d11a1f50c4fc405dd030a86d668d4962988a223c363efb19577b1c9c5c",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 48361,
+              "outputTokens": 524,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "35960b4a2da49769f4996192463825630fc593f0b30f5471c277e99b7725601c",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0b4f997375e556d2016b0bc423ea9887d28a6ca7a544066727"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "803fa5ca41aea4df2efbccc1f9f86face7d97b640acd55d395654495718fa87b",
+          "packet_sha256": "53bac05e1fcd9ee53341bbe31b496cab9f9b168a59a350e3be5d15cf54a268fe",
+          "request_sha256": "65aa89b592f3de7455cd158bbe11226d12dd120510687b87cbd8874d93909ac1",
+          "response_sha256": "1db4e8a50600cb60b5ab707fa0d4124c4dde1e0ef141a62deb75319e3f89c1f9",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "5a45aedbfcb5508a9bfe08c19e50c6c0a5f2e25fa1f17c647b719db73305b77a",
+            "evidence_digest": "0d5265c1cf374dd889a56a701e49e9372f354e4d0a6915efe3efca9c99a6de5a",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 48359,
+              "outputTokens": 789,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "5a45aedbfcb5508a9bfe08c19e50c6c0a5f2e25fa1f17c647b719db73305b77a",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_071bd5b4e5b945c9016b0bc42ee5ac87d2b647ed2801c17781"
+          },
+          "transport_settled": true
+        }
+      ]
+    },
+    {
+      "wave": "wave-upper-5s",
+      "exact_settled_or_attempted": [
+        {
+          "role": "J1",
+          "receipt_id": "d8eae227e8986caa263c59d642db4c5c46abfefa2c1e0dd8513ecc70d3f84c21",
+          "packet_sha256": "aede72dd366602a64ed512a3632242e5e174caa4d16a1dccbedc0f4f0c416c2c",
+          "request_sha256": "7fb53f1d01c25efc7c2b117ea88c9cb3a557e3d4ae6726785b91f91735f0cbd6",
+          "response_sha256": "da5c8e1e30801f0015542643a4d30f2cfc438c63e054a16719bdc5144018b2ca",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "93ca0c01b112e1be3707664009eea49c7fc47f87c368ab3a5bb8a0255a491777",
+            "evidence_digest": "c2b5148681a55abf0a003b576b9c4005076d6396da9e69ab80fff7a37711f969",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 33781,
+              "outputTokens": 336,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "93ca0c01b112e1be3707664009eea49c7fc47f87c368ab3a5bb8a0255a491777",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0cec105dce71d29f016b0bc463c43087d2b19306e2e14ea61e"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "baf5ce1b442f8b7b1da6054e714171f98392073c5b5040c7d2241823ce0c43a7",
+          "packet_sha256": "aede72dd366602a64ed512a3632242e5e174caa4d16a1dccbedc0f4f0c416c2c",
+          "request_sha256": "26a27dc38c721779908894f1db4a6f9b966f2190c2c32e65a86e82d38a78a467",
+          "response_sha256": "3f4e92a641b4c135ede562dc414cd1ca1a3a68ce5c3637b3b2a597bdc727ee6c",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "1d58c1c30cd84a1881430f4cd85dd55e5b42d95b1a1481e550aa05b1bcc0bfef",
+            "evidence_digest": "92f87979fc5810a66bbef56854eebb76f080fea3bb6d9e4de574293f8cacd32c",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 33779,
+              "outputTokens": 366,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "1d58c1c30cd84a1881430f4cd85dd55e5b42d95b1a1481e550aa05b1bcc0bfef",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0369da5a12a2ff8a016b0bc46bb1bc87d2aed1ff58bc28aca0"
+          },
+          "transport_settled": true
+        }
+      ]
+    },
+    {
+      "wave": "wave-z-capability-pin-delta",
+      "exact_settled_or_attempted": [
+        {
+          "role": "J1",
+          "receipt_id": "c55bba51f5edf3af0d2c4ad5dbdbdebba20de138867ef1ee4f65edf559330024",
+          "packet_sha256": "4eef7a7941debfab4ebfc62da7d07aaf640ca7e1b64a51b0ca19b9b82550b6d9",
+          "request_sha256": "59e222cb20323ea5822d42b73a10d41afbcfe4a8db7efd424df405a729b68bc2",
+          "response_sha256": "33b4ff561389659e864b415270a6ffa2c780069c02843e3820bba8d27cc30efc",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "55aa803a67feb161dfca266ce82b200b9ddd9dac737825f3cf60e7c6db76457b",
+            "evidence_digest": "dfc46220a77401485239eeaf53d19f5372f2a3b01fa39edf3fa46624aefe5a8a",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 112363,
+              "outputTokens": 344,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "55aa803a67feb161dfca266ce82b200b9ddd9dac737825f3cf60e7c6db76457b",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_08bbd2b9aff7b11b016b0bc185895c87d2924e2065dc9abc0d"
+          },
+          "transport_settled": true
+        },
+        {
+          "role": "J2",
+          "receipt_id": "cc6e7f6c11561f01547adb3da65df36195bfae39981c46b847e2b3fa129d9e0e",
+          "packet_sha256": "4eef7a7941debfab4ebfc62da7d07aaf640ca7e1b64a51b0ca19b9b82550b6d9",
+          "request_sha256": "66dd1317e3f7c34e7a408338a26434586105c6cb584f4cec9d0a8d19af357ffa",
+          "response_sha256": "b9e6e2e831949ec5d5cd5f631993eae2a2ffaa95e4b605a1507dc0af30cf9f68",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "247ffcfb291622906043abae07d62b7ac320a3ea71443bac4f495cde62c25116",
+            "evidence_digest": "7b020105d3c4228cea38b5c1bb741fa57264d62d07db4a80dfc27c0650846dbf",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 112361,
+              "outputTokens": 347,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "247ffcfb291622906043abae07d62b7ac320a3ea71443bac4f495cde62c25116",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0bbdf613243a84f9016b0bc18db81c87d290b2c2e629e32705"
+          },
+          "transport_settled": true
+        }
+      ]
+    },
+    {
+      "wave": "wave-z-ripgrep-delta",
+      "exact_settled_or_attempted": [
+        {
+          "role": "J2",
+          "receipt_id": "55949f047fa52d051d4c8e656c97692345357d90ca3a95b8adb241734b80ee94",
+          "packet_sha256": "3b560623a961135fc66b4da5e7c2083de003de116272226fcbcd32a4397cbd1f",
+          "request_sha256": "9b80d528d8e9ac86c96cd8dcb28bf96c71312781898566321762a0367ca11b9a",
+          "response_sha256": "51fa2c70947cdb16f43ab35be3159e9c913552a44fa52309ab728e57dc5aea97",
+          "ledger": {
+            "state": "settled",
+            "route": "http",
+            "protocol": "responses",
+            "body_digest": "f46b682594ee8eee80b2cf20680a5c907600606080297b87c504ed0c97023203",
+            "evidence_digest": "6792075531ba6c52f46b46142c61079ff9ac84567ea684d99ff20309e9561b0e",
+            "terminal": true,
+            "forward_observed": true,
+            "usage": {
+              "inputTokens": 20178,
+              "outputTokens": 344,
+              "cachedInputTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "wire": {
+            "sent": 1,
+            "status": 200,
+            "model": "gpt-6.1-terra",
+            "pre_forward": {
+              "state": "reserved",
+              "body_digest": "f46b682594ee8eee80b2cf20680a5c907600606080297b87c504ed0c97023203",
+              "forward_intent": 1,
+              "forward_observed": 0
+            },
+            "terminal": "response.completed",
+            "provider_response_id": "resp_0c8f13779173c948016b0bc1586f2087d2909a89762190e6d4"
+          },
+          "transport_settled": true
+        }
+      ]
+    }
+  ],
+  "model_outcome_is_separate": true,
+  "charge": "subscription and actual invoice amount unobserved",
+  "historical_paid_attempts_outside_current_ledger": "not covered"
+}
