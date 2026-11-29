@@ -1,6 +1,6 @@
 import { lstat, realpath } from "node:fs/promises"
 import path from "node:path"
-import { Effect } from "effect"
+import { Effect, Option } from "effect"
 import { ChildProcess } from "effect/unstable/process"
 import { ChildProcessSpawner } from "effect/unstable/process/ChildProcessSpawner"
 import { Commands } from "../commands"
@@ -19,7 +19,7 @@ export default Runtime.handler(
     }
 
     const spawner = yield* ChildProcessSpawner
-    const args = [input.operation, input.repo, input.input, ...(input.outputOrApproval === undefined ? [] : [input.outputOrApproval])]
+    const args = [input.operation, input.repo, input.input, ...Option.toArray(input.outputOrApproval)]
     const exit = yield* Effect.scoped(
       Effect.gen(function* () {
         const child = yield* spawner.spawn(ChildProcess.make(executable, args, {
