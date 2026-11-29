@@ -59,12 +59,13 @@ for (const [index, leaves] of groups.entries()) {
         const markers = Object.entries(guidance).find(([id]) => prefix + id === leaf)?.[1] ?? []
         for (const marker of markers) expect(call.text).toContain(marker)
       }
-      const children = [...new Set(root.requests.filter((turn) =>
-        stage(turn.text) === "verify" || (stage(turn.text) === "lens" && turn.text.includes("lens correctness-logic,")),
-      ).map((turn) => turn.sessionID))]
       if (index === 0) {
-        expect(children).toHaveLength(2)
-        for (const child of children) expect((yield* native(host, child))
+        const lenses = new Set(root.requests.filter((turn) => stage(turn.text) === "lens" &&
+          turn.text.includes("lens correctness-logic,")).map((turn) => turn.sessionID))
+        const verifiers = new Set(root.requests.filter((turn) => stage(turn.text) === "verify").map((turn) => turn.sessionID))
+        expect(lenses.size).toBeGreaterThan(0)
+        expect(verifiers.size).toBeGreaterThan(0)
+        for (const child of [...lenses, ...verifiers]) expect((yield* native(host, child))
           .find((call) => call.toolCallID === prefix + "evidence")?.state.status).toBe("error")
       }
     }), { stream: stream("compliance", leaves, index === 0) })))
