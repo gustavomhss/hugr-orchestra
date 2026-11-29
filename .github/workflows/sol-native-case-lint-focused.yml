@@ -15,15 +15,15 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 45f84b2b9f07c92ecb43ec23193d9ae098f8973e
+          ref: fe93cb29cfcb6ee829de37f570a66bf6da759b43
           persist-credentials: false
       - uses: ./.github/actions/setup-bun
       - name: Verify the exact case checkout
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 45f84b2b9f07c92ecb43ec23193d9ae098f8973e
-          test "$(git rev-parse 'HEAD^{tree}')" = e1f3ebd5b00b503c707d8610b6fe1f10a48a9d73
+          test "$(git rev-parse HEAD)" = fe93cb29cfcb6ee829de37f570a66bf6da759b43
+          test "$(git rev-parse 'HEAD^{tree}')" = 97b44383ee39067b59a5b093c28b9a8d7cdbfbe9
           test -z "$(git status --porcelain --untracked-files=all)"
           git rev-parse HEAD 'HEAD^{tree}'
       - name: Run case-package lint
