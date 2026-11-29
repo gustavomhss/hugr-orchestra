@@ -25,7 +25,8 @@ function authority(root: string) {
       async observe(input: { registrationID: string; hash: string; bytes: number }) {
         return locations.get(input.hash)
       },
-      async rename(input: { registrationID: string; hash: string; bytes: number }, expectedIdentity: string, restore: boolean) {
+      async rename(input: { registrationID: string; hash: string; bytes: number }, expectedIdentity: string, restore: boolean):
+        ReturnType<ActivityArtifactMove.Authority["rename"]> {
         calls.push(`${restore ? "restore" : "move"}:${input.hash}`)
         const current = locations.get(input.hash)
         if (!current || current.claimant !== "absent") return "refused" as const
