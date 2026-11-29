@@ -223,6 +223,20 @@ async function parent() {
     await refuseBroker("custody must refuse repository-configured commands")
     await run("git", ["-C", main, "config", "--unset", "filter.activity.clean"])
     await mkdir(join(worktree, ".orchestra-artifacts"), { mode: 0o700 })
+    const xlsx = await createArtifactWorkbook()
+    const xlsxHash = createHash("sha256").update(xlsx).digest("hex")
+    const withoutArtifactRegistration = launchBroker(frame)
+    brokers.push(withoutArtifactRegistration)
+    await ready()
+    const absentKey = ActivityPrivateChannel.keyFromFrame(frame)
+    assert.ok(absentKey)
+    const absentArtifact = ArtifactCustodyChannel.client(absentKey, (incoming) => artifactUnixRequest(socketPath, incoming))
+    absentKey.fill(0)
+    await assert.rejects(() => absentArtifact.publish({ registrationID: "installed-artifact", hash: xlsxHash, data: xlsx }),
+      "without the administrator artifact registration the installed broker must refuse publication")
+    withoutArtifactRegistration.kill("SIGTERM")
+    assert.equal(await withoutArtifactRegistration.exited, 0)
+    await waitFor("unregistered broker socket removal", async () => !(await lstat(socketPath).catch(() => undefined)))
     const treeIdentity = await lstat(worktree, { bigint: true })
     const custodyRegistrationID = createHash("sha256").update(JSON.stringify([projectID, "repository", "worktree", copyPairID])).digest("hex")
     await writeFile(join(root, "artifact-registrations.json"), JSON.stringify([{
@@ -256,14 +270,12 @@ async function parent() {
       assert.equal(await artifact.publish({ registrationID: "installed-artifact", hash, data }), "published")
       assert.deepEqual(await artifact.read({ registrationID: "installed-artifact", hash, bytes: data.length }), data)
     }
-    const xlsx = await createArtifactWorkbook()
-    const xlsxHash = createHash("sha256").update(xlsx).digest("hex")
     assert.equal(await artifact.publish({ registrationID: "installed-artifact", hash: xlsxHash, data: xlsx }), "published")
     const returnedXlsx = await artifact.read({ registrationID: "installed-artifact", hash: xlsxHash, bytes: xlsx.length })
     assert.deepEqual(returnedXlsx, xlsx)
     await verifyArtifactWorkbook(returnedXlsx)
     await assert.rejects(() => artifact.read({ registrationID: "foreign", hash: xlsxHash, bytes: xlsx.length }))
-    console.log("Installed custody broker: authenticated PDF/CSV/XLSX, XLSX cell metadata, foreign registration and slow unauthorized admission verified")
+    console.log("Installed custody broker: authenticated PDF/CSV/XLSX, XLSX cell metadata, missing and foreign registrations, and slow unauthorized admission verified")
     await refuseBroker("a second broker must not reserve the same root", join(runtime, "duplicate.sock"))
     const inspect = async () => await signed(ActivityPrivateChannel.inspectArmPath) as ActivityArm.PlanSnapshot
     const initial = await waitFor("registered object to qualify", async () => {
