@@ -1,7 +1,7 @@
 export * as ActivityStopOwnedCohort from "./activity-stop-owned-cohort"
 
 import type { ActivityMonitor } from "./activity-monitor"
-import type { ActivityStopQueryPreview } from "./activity-stop-query-preview"
+import { ActivityStopQueryPreview } from "./activity-stop-query-preview"
 import { ActivityStopQuerySource } from "./activity-stop-query-source"
 import { ActivityActionLedger } from "./activity-action-ledger"
 import { ActivityProcessFence } from "./activity-process-fence"
