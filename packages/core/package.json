@@ -39,6 +39,7 @@
     "./activity-stop-query-composition": "./src/activity-stop-query-composition.ts",
     "./activity-stop-owned-cohort": "./src/activity-stop-owned-cohort.ts",
     "./activity-stop-query-human": "./src/activity-stop-query-human.ts",
+    "./activity-stop-local-trust": "./src/activity-stop-local-trust.ts",
     "./account": "./src/account.ts",
     "./account/sql": "./src/account/sql.ts",
     "./actions": "./src/actions.ts",
