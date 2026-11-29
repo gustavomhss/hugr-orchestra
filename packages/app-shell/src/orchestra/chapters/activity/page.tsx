@@ -12,6 +12,7 @@ import { ActivityDisk } from "./disk"
 import { ActivityDocker } from "./docker"
 import { ActivityExternalCaches } from "./external-caches"
 import { ActivityPlan } from "./plan"
+import { ActivityMoveSection } from "./move"
 import { ActivityQuarantine } from "./quarantine"
 import "./activity.css"
 
@@ -100,6 +101,7 @@ export default function ActivityPage(_props: ChapterPageProps) {
           </Show>
           <Show when={state.tab === "IN/OUT"}>
             <ActivityPlan query={state.query} />
+            <ActivityMoveSection query={state.query} />
           </Show>
           <Show when={state.tab === "Quarantine"}>
             <ActivityQuarantine query={state.query} />

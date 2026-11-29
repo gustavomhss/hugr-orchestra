@@ -1,4 +1,16 @@
 export const ACTIVITY_COPY = {
+  "orchestra.monitor.moveTitle": "Move files",
+  "orchestra.monitor.moveDescription": "Move registered PDF and XLSX files or restore them to their original location. Moving files does not reclaim storage.",
+  "orchestra.monitor.moveUnavailable": "File moves are unavailable for this server.",
+  "orchestra.monitor.moveRefresh": "Refresh files",
+  "orchestra.monitor.moveFailed": "Could not read file move state. Try again.",
+  "orchestra.monitor.moveUnconfirmed": "The operation was cancelled or could not be confirmed. Refresh the state before retrying.",
+  "orchestra.monitor.moveReceipt": "File {{id}} updated. Reclaimed: {{bytes}} bytes.",
+  "orchestra.monitor.moveLoading": "Loading files…",
+  "orchestra.monitor.moveEmpty": "No registered files match this view.",
+  "orchestra.monitor.moveAction": "Move",
+  "orchestra.monitor.moveRestore": "Restore",
+
   "orchestra.monitor.externalTitle": "External caches",
   "orchestra.monitor.externalName": "Name",
   "orchestra.monitor.externalSource": "Source: {{source}} · operator-declared external caches",
@@ -230,6 +242,18 @@ export const ACTIVITY_COPY = {
 }
 
 export const ACTIVITY_COPY_BR: Record<keyof typeof ACTIVITY_COPY, string> = {
+  "orchestra.monitor.moveTitle": "Mover arquivos",
+  "orchestra.monitor.moveDescription": "Mova arquivos PDF e XLSX registrados ou restaure-os ao local original. Mover arquivos não libera armazenamento.",
+  "orchestra.monitor.moveUnavailable": "A movimentação de arquivos está indisponível neste servidor.",
+  "orchestra.monitor.moveRefresh": "Atualizar arquivos",
+  "orchestra.monitor.moveFailed": "Não foi possível ler o estado dos arquivos. Tente novamente.",
+  "orchestra.monitor.moveUnconfirmed": "A operação foi cancelada ou não pôde ser confirmada. Atualize o estado antes de tentar novamente.",
+  "orchestra.monitor.moveReceipt": "Arquivo {{id}} atualizado. Espaço liberado: {{bytes}} bytes.",
+  "orchestra.monitor.moveLoading": "Carregando arquivos…",
+  "orchestra.monitor.moveEmpty": "Nenhum arquivo registrado corresponde a esta visualização.",
+  "orchestra.monitor.moveAction": "Mover",
+  "orchestra.monitor.moveRestore": "Restaurar",
+
   "orchestra.monitor.externalTitle": "Caches externos",
   "orchestra.monitor.externalName": "Nome",
   "orchestra.monitor.externalSource": "Fonte: {{source}} · caches externos declarados pelo operador",

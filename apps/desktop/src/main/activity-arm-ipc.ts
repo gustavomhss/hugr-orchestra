@@ -4,6 +4,7 @@ import { ActivityEmpty } from "@orchestra/schema/activity-empty"
 import { ActivityStop } from "@orchestra/schema/activity-stop"
 import { ActivityFreeze } from "@orchestra/schema/activity-freeze"
 import { ActivityApply } from "@orchestra/schema/activity-apply"
+import { ActivityMove } from "@orchestra/schema/activity-move"
 import { ActivityRestore } from "@orchestra/schema/activity-restore"
 import type { IpcMainInvokeEvent } from "electron"
 import { isRendererOrigin } from "./renderer-origin"
@@ -43,6 +44,13 @@ export type ActivityApplyClient = {
   confirm(request: ActivityApply.Confirm, signal?: AbortSignal): Promise<ActivityApply.Receipt | undefined>
 }
 
+export type ActivityMoveClient = {
+  isCurrent(): boolean
+  read(signal?: AbortSignal): Promise<ActivityMove.Snapshot | undefined>
+  preview(request: ActivityMove.PreviewRequest, signal?: AbortSignal): Promise<ActivityMove.Preview | undefined>
+  confirm(request: { previewID: string }, signal?: AbortSignal): Promise<ActivityMove.Receipt | undefined>
+}
+
 export type ActivityRestoreClient = {
   isCurrent(): boolean
   read(request?: ActivityRestore.Request, signal?: AbortSignal): Promise<ActivityRestore.State | undefined>
@@ -63,10 +71,73 @@ export function registerActivityArmIpc(deps: {
     openActivityEmpty: () => ActivityEmptyClient | undefined
     openActivityFreeze: () => ActivityFreezeClient | undefined
     openActivityApply?: () => ActivityApplyClient | undefined
+    openActivityMove?: () => ActivityMoveClient | undefined
     openActivityRestore?: () => ActivityRestoreClient | undefined
   } | undefined
 }) {
   const pending = new Set<number>()
+  async function withMoveClient<Result>(event: IpcMainInvokeEvent, serverURL: unknown,
+    run: (client: ActivityMoveClient, win: InstanceType<typeof deps.BrowserWindow>, signal: AbortSignal,
+      current: () => boolean) => Promise<Result | undefined>) {
+    const owned = deps.getOwned()
+    const win = deps.BrowserWindow.fromWebContents(event.sender)
+    const frame = event.senderFrame
+    if (process.platform !== "linux" || !owned || typeof serverURL !== "string" || serverURL !== owned.url ||
+      !win || win.isDestroyed() || win.webContents !== event.sender || !frame || frame !== event.sender.mainFrame ||
+      !isRendererOrigin(frame.url, deps.rendererDevURL) || pending.has(event.sender.id)) return undefined
+    const client = owned.openActivityMove?.()
+    if (!client) return undefined
+    const controller = new AbortController()
+    const invalidate = () => controller.abort()
+    const frameURL = frame.url
+    pending.add(event.sender.id)
+    event.sender.on("did-start-navigation", invalidate)
+    event.sender.on("destroyed", invalidate)
+    const current = () => !controller.signal.aborted && client.isCurrent() && !win.isDestroyed() && !event.sender.isDestroyed() &&
+      deps.BrowserWindow.fromWebContents(event.sender) === win && win.webContents === event.sender &&
+      event.sender.mainFrame === frame && frame.url === frameURL && isRendererOrigin(frame.url, deps.rendererDevURL) &&
+      deps.getOwned() === owned
+    try {
+      return await run(client, win, controller.signal, current)
+    } catch {
+      return undefined
+    } finally {
+      event.sender.removeListener("did-start-navigation", invalidate)
+      event.sender.removeListener("destroyed", invalidate)
+      pending.delete(event.sender.id)
+    }
+  }
+  deps.ipcMain.handle("activity-read-move", (event, serverURL: unknown) =>
+    withMoveClient(event, serverURL, async (client, _win, signal, current) => {
+      const snapshot = await client.read(signal)
+      return current() ? snapshot : undefined
+    }))
+  deps.ipcMain.handle("activity-move-item", (event, serverURL: unknown, request: unknown) => {
+    const decoded = ActivityMove.decodePreviewRequest(request)
+    if (Option.isNone(decoded)) return undefined
+    return withMoveClient<ActivityMove.Receipt | "unconfirmed">(event, serverURL, async (client, win, signal, current) => {
+      const snapshot = await client.read(signal)
+      const item = snapshot?.items.find((entry) => entry.id === decoded.value.target.id && entry.generation === decoded.value.target.generation)
+      if (!current() || !item || (decoded.value.direction === "move" ? !["Original", "Restored"].includes(item.state) : item.state !== "Moved")) return undefined
+      const preview = await client.preview(decoded.value, signal)
+      if (!current() || !preview || preview.expiresAt <= Date.now() || preview.direction !== decoded.value.direction ||
+        JSON.stringify(preview.item) !== JSON.stringify(item)) return undefined
+      const restore = preview.direction === "restore"
+      const copy = nativeLocale() === "br"
+        ? { title: restore ? "Restaurar arquivo" : "Mover arquivo", message: restore ? "Restaurar este arquivo ao local original?" : "Mover este arquivo para o destino registrado?", cancel: "Cancelar" }
+        : { title: restore ? "Restore file" : "Move file", message: restore ? "Restore this file to its original location?" : "Move this file to its registered destination?", cancel: "Cancel" }
+      const result = await deps.dialog.showMessageBox(win, {
+        type: "warning", title: copy.title, message: copy.message,
+        detail: `ID: ${literal(item.id)}\nGeneration: ${literal(item.generation)}\nSource: ${literal(preview.source)}\nDestination: ${literal(preview.destination)}`,
+        buttons: [copy.cancel, copy.title], defaultId: 0, cancelId: 0, noLink: true,
+      })
+      if (result.response !== 1 || !current() || preview.expiresAt <= Date.now()) return undefined
+      const receipt = await client.confirm({ previewID: preview.previewID }, signal).catch(() => undefined)
+      return current() && receipt && receipt.item.id === item.id && receipt.item.generation !== item.generation &&
+        receipt.item.registrationID === item.registrationID && receipt.item.hash === item.hash && receipt.item.bytes === item.bytes &&
+        receipt.item.state === (restore ? "Restored" : "Moved") && receipt.reclaimedBytes === 0 ? receipt : "unconfirmed"
+    })
+  })
   async function withRestoreClient<Result>(
     event: IpcMainInvokeEvent,
     serverURL: unknown,
