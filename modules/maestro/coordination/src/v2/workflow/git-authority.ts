@@ -18,8 +18,9 @@ export const check = Effect.fn("WorkflowGitAuthority.check")(function* (
       Effect.mapError(() => new RelayWorkflowBinding.Held({ reason: "WORKFLOW_GIT_AUTHORITY_UNAVAILABLE" })),
     )
 
+  const base = input.guardBase
   const orderFile = process.env.ORCHESTRA_REVIEW_CI_DIFF_ORDER_FILE
-  if (input.guardBase !== undefined && !orderFile)
+  if (base !== undefined && orderFile !== "/dev/null")
     return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_GIT_ORDER_CHANGED" })
   if (orderFile !== undefined) {
     const effective = yield* run(["config", "--get", "diff.orderFile"])
@@ -28,9 +29,8 @@ export const check = Effect.fn("WorkflowGitAuthority.check")(function* (
   }
 
   const pinnedBase = process.env.ORCHESTRA_REVIEW_CI_GUARD_BASE
-  if (pinnedBase !== undefined && (!pinnedBase || pinnedBase !== input.guardBase))
+  if ((base !== undefined || pinnedBase !== undefined) && (!pinnedBase || pinnedBase !== base))
     return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_GUARD_BASE_UNAVAILABLE" })
-  const base = input.guardBase
   if (base === undefined) return
   if (!oid.test(base) || !oid.test(input.headSHA))
     return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_GUARD_BASE_UNAVAILABLE" })
