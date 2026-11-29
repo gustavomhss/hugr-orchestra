@@ -999,7 +999,9 @@ async function child() {
     const moveState = async () => await window!.webContents.executeJavaScript(
       `window.api.activityMoveState(${JSON.stringify(owned.url)})`,
     ) as ActivityMove.Snapshot | undefined
-    const listedArtifacts = await api(`/api/capability/sessions/${sessionInfo.id}/artifacts?location[directory]=${encodeURIComponent(worktree)}`)
+    const artifactURL = `/api/capability/sessions/${sessionInfo.id}/artifacts`
+    const artifactLocation = `location[directory]=${encodeURIComponent(protectedDirectory)}`
+    const listedArtifacts = await api(`${artifactURL}?${artifactLocation}`)
     console.log(`Activity Monitor authorized artifact list HTTP ${listedArtifacts.status}`)
     assert.equal(listedArtifacts.status, 200, "the published XLSX must be listed through the normal capability API")
     const normalArtifacts = await listedArtifacts.json() as { items: { hash: string; bytes: number }[] }
@@ -1008,8 +1010,8 @@ async function child() {
         normalArtifacts.items.some((artifact) => artifact.hash === candidate.hash && artifact.bytes === candidate.bytes)))
     assert.ok(item)
     console.log("Activity Monitor registered Move item matched the sidecar workbook")
-    const artifactSource = join(worktree, ".orchestra-artifacts", item.hash)
-    const artifactMoved = join(worktree, ".orchestra-artifacts-moved", item.hash)
+    const artifactSource = join(protectedDirectory, ".orchestra-artifacts", item.hash)
+    const artifactMoved = join(protectedDirectory, ".orchestra-artifacts-moved", item.hash)
     await writeFile(join(session, "move-item.json"), JSON.stringify({ id: item.id, hash: item.hash, bytes: item.bytes,
       registrationID: item.registrationID, source: artifactSource, moved: artifactMoved }))
     const moveUIAction = async (direction: ActivityMove.Direction, mode: "cancel" | "confirm") => {
@@ -1062,12 +1064,12 @@ async function child() {
     assert.equal((await moveAction("move", "cancel")).state, "Original")
     const movedItem = await moveAction("move", "confirm")
     assert.equal(movedItem.hash, item.hash)
-    const artifactPage = await api(`/api/capability/sessions/${sessionInfo.id}/artifacts?location[directory]=${encodeURIComponent(worktree)}`)
+    const artifactPage = await api(`${artifactURL}?${artifactLocation}`)
     assert.equal(artifactPage.status, 200, "the normal authorized artifact list must remain available after Move")
     const listed = await artifactPage.json() as { items: { artifact: { id: string; revision: number }; hash: string; bytes: number }[] }
     const artifactRef = listed.items.find((entry) => entry.hash === item.hash && entry.bytes === item.bytes)?.artifact
     assert.ok(artifactRef, "the moved workbook must retain its normal capability artifact reference")
-    const content = await api(`/api/capability/sessions/${sessionInfo.id}/artifacts/${artifactRef.id}/${artifactRef.revision}/content?location[directory]=${encodeURIComponent(worktree)}`)
+    const content = await api(`${artifactURL}/${artifactRef.id}/${artifactRef.revision}/content?${artifactLocation}`)
     assert.equal(content.status, 200, "the normal authorized artifact content API must read the workbook after Move")
     const movedBytes = new Uint8Array(await content.arrayBuffer())
     assert.equal(createHash("sha256").update(movedBytes).digest("hex"), item.hash)
