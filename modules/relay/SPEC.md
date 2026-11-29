@@ -100,9 +100,11 @@ no automatic mechanical-first reorder. Each `cmd` runs through Bash `eval` in th
 stdout/stderr are suppressed. Author commands to fail on missing or malformed evidence and provide
 the runner with a separate self-check command for diagnostics. The core supplies no command timeout.
 
-Native hosted transitions can opt in to skip semantic judges that follow a failed authored command
-in the same checklist. A failed or unavailable command still records its failure and preserves its
-feedback. Later commands and host checks continue in declared order.
+Native hosted transitions can opt in to run previously accepted command regressions before grading
+the current checklist. Semantic judges are skipped after a failed or unavailable regression command
+or an earlier authored command in the current checklist. Failed controls retain their verdicts and
+feedback. Current commands and host checks still follow checklist order, and regression verdicts
+are recorded in their usual order without re-running the pregraded commands.
 
 `relay_json_string` accepts exactly one JSON string or `null` (the empty optional value); it rejects
 other types and NUL, which Bash cannot represent. Its output variable must be a valid Bash identifier

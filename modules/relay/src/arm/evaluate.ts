@@ -334,12 +334,16 @@ const settle = (context: Context, gate: Gate) =>
     if (input.revisionGuard && context.revision === undefined)
       context.revision = yield* ArmRound.revision(plan.meta.workdir)
     const round = { ...context.round, revision: context.revision }
-    const graded = yield* ArmRound.grade(round, owner, base, checklist ?? [])
+    const earlier = plan.wps.slice(0, i)
+    const pregraded = round.skipJudgesAfterFailedCommand && i > 0
+      ? yield* ArmRound.commandRegressions(round, context.ledger, earlier)
+      : undefined
+    const graded = yield* ArmRound.grade(round, owner, base, checklist ?? [], pregraded?.failed)
     // A host check this evaluation already ran at its revision is not re-run as a regression of a later gate.
     const ran = new Set([...context.results, ...graded.results].map((result) => result.name))
     const regressed =
-      i > 0 && isFile(context.ledger)
-        ? yield* ArmRound.regressions(round, owner, context.ledger, plan.wps.slice(0, i), ran)
+      i > 0 && (pregraded || isFile(context.ledger))
+        ? yield* ArmRound.regressions(round, owner, context.ledger, earlier, ran, pregraded)
         : { lines: [], failing: [], evidence: [], results: [], unbound: [] }
     const results = [...graded.results, ...regressed.results]
     const unbound = graded.unbound.length + regressed.unbound.length

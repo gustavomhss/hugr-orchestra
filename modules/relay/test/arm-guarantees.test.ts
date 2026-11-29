@@ -172,6 +172,71 @@ describe("hosted command fence", () => {
   })
 })
 
+describe("hosted command regression fence", () => {
+  const orderFile = ".git/check-order"
+  const prepare = `printf 'prepare\\n' >> ${orderFile}; ` +
+    'git cat-file -e "$(cat .git/control-pin)^{commit}" || { printf "prepare pin unavailable\\n" >&2; exit 7; }'
+  const verification = "acceptance.verify"
+  const terminal = ["typecheck", "repo-guards"]
+  const plan = [
+    { id: "candidate.prepare", checklist: [cmd("prepare-git", prepare)] },
+    { id: verification, checklist: [
+      ...terminal.map((name) => cmd(name, `printf '${name}\\n' >> ${orderFile}`)),
+      { id: "semantic", judge: "Read the candidate", blocking: true },
+    ] },
+  ]
+
+  test.each([
+    ["fences the judge after a failing prepare rerun", true, "failed"],
+    ["fences the judge when the prepare rerun cannot start", true, "unavailable"],
+    ["runs the judge after the prepare rerun passes", true, "passed"],
+    ["keeps the ordinary judge-before-rerun execution order", false, "failed"],
+  ] as const)("%s", async (_, fenced, status) => {
+    const arm = await armed(plan, { commits: [{ "source": "fixture\n" }] })
+    const pin = arm.shas[0]!
+    await write(arm.env.work, { ".git/control-pin": `${pin}\n` })
+    expect(await arm.fire()).toMatchObject({ outcome: "advance", wp: "candidate.prepare" })
+    await write(arm.env.work, { [orderFile]: "", ".git/control-pin": `${status === "failed" ? "not-a-commit" : pin}\n` })
+    const order = async () => (await read(path.join(arm.env.work, orderFile))).trim().split("\n")
+    const seen: string[][] = []
+    const judge = Layer.succeed(JudgeConfig.Service, JudgeConfig.Service.of({
+      judge: () => Effect.promise(async () => {
+        seen.push(await order())
+        return { verdict: "pass", backend: "stub", reason: "fixture passed", available: true }
+      }),
+    }))
+    const shell = status === "unavailable" ? GateShell.Service.of({
+      run: (input) => input.program === prepare
+        ? Effect.fail(new GateShell.Unavailable({ reason: "spawn" }))
+        : Effect.succeed({ exitCode: 0 }),
+    }) : undefined
+    const evaluation = await run(arm.env, ArmEvaluate.evaluate({
+      token: TOKEN,
+      skipJudgesAfterFailedCommand: fenced,
+    }), { judge, shell })
+    const pass = status === "passed"
+    const judged = !fenced || pass
+    expect(evaluation).toMatchObject({ outcome: pass ? "complete" : "regression-fail", wp: verification,
+      failing: pass ? [] : ["prepare-git"] })
+    expect(seen).toEqual(judged ? [fenced ? ["prepare", ...terminal] : terminal] : [])
+    if (status !== "unavailable") expect(await order()).toEqual(fenced ? ["prepare", ...terminal] : [...terminal, "prepare"])
+    expect((await entries(arm.env))
+      .filter((entry) => entry.wp === verification && ["checklist-item", "regression-item"].includes(String(entry.event)))
+      .map((entry) => [entry.event, entry.item, entry.verdict])).toEqual([
+      ...[...terminal, ...(judged ? ["semantic"] : [])].map((name) => ["checklist-item", name, "pass"]),
+      ["regression-item", "prepare-git", pass ? "pass" : "fail"],
+    ])
+    if (pass) return
+    const feedback = await arm.file(`feedback_${verification}`)
+    expect(feedback && JSON.parse(feedback)).toMatchObject({ controls: [{
+      id: "prepare-git", command: prepare,
+      ...(status === "unavailable" ? { unavailable: "spawn" } : {
+        exitCode: 7, output: expect.stringContaining("prepare pin unavailable"),
+      }),
+    }] })
+  })
+})
+
 describe("host_check controls", () => {
   const plan = [{ id: "gate", checklist: [host("perm", "permissions"), cmd("after", "true")] }]
 

@@ -58,6 +58,7 @@ export const grade = (
   owner: Owner,
   baseRef: string,
   checklist: ReadonlyArray<unknown>,
+  regressionCommandFailed = false,
 ): Effect.Effect<
   Graded,
   GateControl.PlanError | RelayJson.EncodeError,
@@ -69,7 +70,7 @@ export const grade = (
     const shown: GateControl.Evidence[] = []
     const results: RelayArm.HostCheckResult[] = []
     const unbound: string[] = []
-    const commandFence = input.skipJudgesAfterFailedCommand ? { failed: false } : undefined
+    const commandFence = input.skipJudgesAfterFailedCommand ? { failed: regressionCommandFailed } : undefined
     const envelope = { arm: input.token, wp: owner.wp, i: owner.i, ...labels(owner) }
     yield* Effect.forEach(
       checklist,
@@ -106,6 +107,42 @@ export const grade = (
     return { lines, failing, evidence: shown, results, unbound }
   })
 
+const regressionPlan = (ledger: string, earlier: ReadonlyArray<unknown>) =>
+  Effect.gen(function* () {
+    const entries = yield* LedgerRead.entries(ledger)
+    const accepted = new Set(
+      entries.filter((entry) => entry.event === "checklist-item" && entry.verdict === "pass").map((entry) => entry.item),
+    )
+    const controls = earlier.flatMap((wp) => members(field(wp, "checklist")).map((control) => ({ wp, control })))
+    return { accepted, controls }
+  })
+
+interface CommandRegressions {
+  readonly plan: Effect.Success<ReturnType<typeof regressionPlan>>
+  readonly results: ReadonlyMap<unknown, Result.Result<GateShell.RunResult, GateShell.Unavailable>>
+  readonly failed: boolean
+}
+
+/** Runs accepted earlier command controls before hosted semantic grading. Reuse each result when recording the round. */
+export const commandRegressions = (input: Input, ledger: string, earlier: ReadonlyArray<unknown>) =>
+  Effect.gen(function* () {
+    const plan = yield* regressionPlan(ledger, earlier)
+    const shell = yield* GateShell.Service
+    const results = new Map<unknown, Result.Result<GateShell.RunResult, GateShell.Unavailable>>()
+    for (const { control } of plan.controls) {
+      if (control !== null && !isObject(control))
+        return yield* new Defect({ reason: "an earlier checklist control is not an object" })
+      const host = field(control, "host_check")
+      if (host !== undefined && host !== null) continue
+      const command = acceptedCommand(control, plan.accepted)
+      if (command instanceof Defect) return yield* command
+      if (!command) continue
+      const ran = yield* Effect.result(shell.run({ program: command.cmd, cwd: input.workdir, env: input.params }))
+      results.set(control, ran)
+    }
+    return { plan, results, failed: Array.from(results.values()).some((ran) => !commandPassed(ran)) }
+  })
+
 /**
  * Keep-best: earlier gates' commands are re-run, but only for controls this chain accepted (a recorded pass anywhere
  * on the ledger). A control spliced in behind the cursor was never accepted, so there is nothing to regress. A
@@ -121,18 +158,14 @@ export const regressions = (
   ledger: string,
   earlier: ReadonlyArray<unknown>,
   graded: ReadonlySet<string> = new Set(),
+  pregraded?: CommandRegressions,
 ): Effect.Effect<
   Graded,
   Defect | LedgerRead.ReadError | LedgerRead.Missing | RelayJson.EncodeError,
   GateShell.Service
 > =>
   Effect.gen(function* () {
-    const entries = yield* LedgerRead.entries(ledger)
-    const accepted = new Set(
-      entries
-        .filter((entry) => entry.event === "checklist-item" && entry.verdict === "pass")
-        .map((entry) => entry.item),
-    )
+    const plan = pregraded?.plan ?? (yield* regressionPlan(ledger, earlier))
     const shell = yield* GateShell.Service
     const lines: string[] = []
     const failing: string[] = []
@@ -140,15 +173,14 @@ export const regressions = (
     const results: RelayArm.HostCheckResult[] = []
     const unbound: string[] = []
     // `.checklist[]? | select(.cmd != null)`: a null control has no command; any other non-object breaks the selection.
-    const controls = earlier.flatMap((wp) => members(field(wp, "checklist")).map((control) => ({ wp, control })))
-    for (const { wp, control } of controls) {
+    for (const { wp, control } of plan.controls) {
       if (control !== null && !isObject(control))
         return yield* new Defect({ reason: "an earlier checklist control is not an object" })
       const host = field(control, "host_check")
       if (host !== undefined && host !== null) {
         const id = GateControl.text(field(control, "id"))
         if (id === undefined) return yield* new Defect({ reason: "an earlier control has an invalid id" })
-        if (!accepted.has(id) || graded.has(id)) continue
+        if (!plan.accepted.has(id) || graded.has(id)) continue
         const name = typeof host === "string" ? host : JSON.stringify(host)
         const checked = yield* hostCheck(input, GateControl.text(field(wp, "id")) ?? "", control, name)
         const pass = checked.verdict.verdict === "pass"
@@ -175,15 +207,15 @@ export const regressions = (
         )
         continue
       }
-      const command = field(control, "cmd")
-      if (command === undefined || command === null) continue
-      const id = GateControl.text(field(control, "id"))
-      const cmd = GateControl.text(command)
-      if (id === undefined || cmd === undefined)
-        return yield* new Defect({ reason: "an earlier control has an invalid id or command" })
-      if (cmd === "" || !accepted.has(id)) continue
-      const ran = yield* Effect.result(shell.run({ program: cmd, cwd: input.workdir, env: input.params }))
-      const pass = Result.isSuccess(ran) && ran.success.exitCode === 0
+      const command = acceptedCommand(control, plan.accepted)
+      if (command instanceof Defect) return yield* command
+      if (!command) continue
+      const { id, cmd } = command
+      const ran = pregraded
+        ? pregraded.results.get(control)
+        : yield* Effect.result(shell.run({ program: cmd, cwd: input.workdir, env: input.params }))
+      if (ran === undefined) return yield* new Defect({ reason: "an earlier command was not graded before the checklist" })
+      const pass = commandPassed(ran)
       if (!pass) failing.push(id)
       if (!pass)
         shown.push(
@@ -212,6 +244,20 @@ export const regressions = (
     }
     return { lines, failing, evidence: shown, results, unbound }
   })
+
+function acceptedCommand(control: unknown, accepted: ReadonlySet<unknown>) {
+  const command = field(control, "cmd")
+  if (command === undefined || command === null) return
+  const id = GateControl.text(field(control, "id"))
+  const cmd = GateControl.text(command)
+  if (id === undefined || cmd === undefined)
+    return new Defect({ reason: "an earlier control has an invalid id or command" })
+  if (cmd !== "" && accepted.has(id)) return { id, cmd }
+}
+
+function commandPassed(ran: Result.Result<GateShell.RunResult, GateShell.Unavailable>) {
+  return Result.isSuccess(ran) && ran.success.exitCode === 0
+}
 
 // The revision guard's HEAD (§6): a commit ID read with the sandboxed git, or the round cannot be bound to a revision.
 export const revision = (workdir: string): Effect.Effect<string, Defect, GateShell.Git> =>
