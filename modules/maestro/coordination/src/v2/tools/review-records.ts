@@ -22,6 +22,7 @@ import { ReviewResultV2 } from "../governance/review-result"
 import { WorkflowReviewV2 } from "../workflow/review"
 import type { MaestroChainTools } from "./chain"
 import { ReviewRoundV2 } from "./review-round"
+import { HostedPlanProof } from "./hosted-plan-proof"
 
 // Validation and review receipts. Records are
 // written as the earlier runtime wrote them (same event types, ids, hashes and refusals) and read back through GovernanceRecordsV2.
@@ -320,6 +321,9 @@ export const recordReview = Effect.fn("MaestroReviewRecords.recordReview")(funct
       trusted.root,
     ))
   const artifact = reviewed.artifact
+  const expectedDigest = HostedPlanProof.digest(record.checks)
+  if (stage === "plan" && expectedDigest && expectedDigest !== input.hostedChecksDigest)
+    return yield* reviewRejected("hosted-plan-payload-mismatch")
   if (!(yield* Effect.promise(() => ReviewRepoCI.current(artifact, input.hostedChecksDigest))))
     return yield* reviewRejected("hosted-checks-evidence-mismatch")
   if (record.contextRecordID) {

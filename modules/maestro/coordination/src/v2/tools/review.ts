@@ -40,6 +40,7 @@ import { ReviewArtifactsV2 } from "./review-artifacts"
 import { ReviewAnalysisV2 } from "./review-analysis"
 import { ReviewBindingV2 } from "./review-binding"
 import { MaestroReviewRecords } from "./review-records"
+import { HostedPlanProof } from "./hosted-plan-proof"
 import { ReviewPRRequestV2 } from "./review-pr"
 import { ReviewRoundV2 } from "./review-round"
 import { ReviewChecksV2 } from "../workflow/review-checks"
@@ -155,6 +156,10 @@ export function tools(input: {
   const finishing = new Set<string>()
   const finishAuthority = new Map<string, ReviewFanoutV2.FinishAuthorization>()
   const hostedChecks = new Map<string, string>()
+  const hostValidations = new Map<string, {
+    readonly id: string
+    readonly checks: ReadonlyArray<Schema.Schema.Type<typeof Check>>
+  }>()
   return {
     [names.validation]: Tool.make({
       description: "Record validation evidence for one routed work card. Maestro only.",
@@ -328,6 +333,11 @@ export function tools(input: {
           const repoCI = yield* Effect.promise(() => ReviewRepoCI.capture({
             worktree, base: artifact.baseSHA, head: artifact.headSHA,
           }))
+          const guardBase = plan.revision === "v3" ? plan.workflowBinding?.parameters.SOL_GUARD_BASE : undefined
+          const expected = HostedPlanProof.digest(validation.checks)
+          if (stage === "plan" && (expected || HostedPlanProof.required(worktree, guardBase)) &&
+              (!expected || !repoCI || !("digest" in repoCI) || repoCI.digest !== expected))
+            return yield* new Tool.Failure({ message: "ReviewRequestRejected: hosted-plan-payload-mismatch" })
           // Freeze the Actions evidence alongside the reviewed artifact for every round of analyzer work.
           const hostKey = repoCI === undefined ? "" : `:actions:${"digest" in repoCI ? repoCI.digest : "unavailable"}`
           const lead = leadID(parent.id, params.validationRecordID, stage, ReviewReleaseRequestV2.key(artifact.headSHA + hostKey, release))
@@ -424,6 +434,7 @@ export function tools(input: {
                 if (turn.finish && turn.authorization) {
                   finishing.add(child)
                   finishAuthority.set(child, turn.authorization)
+                  hostValidations.set(child, { id: validation.id, checks: validation.checks })
                   if (repoCI && "digest" in repoCI) hostedChecks.set(child, repoCI.digest)
                 }
                 const failed = yield* execution.resume(child, { interruptOnCancel: true }).pipe(
@@ -432,6 +443,7 @@ export function tools(input: {
                   Effect.ensuring(Effect.sync(() => {
                     finishing.delete(child)
                     finishAuthority.delete(child)
+                    hostValidations.delete(child)
                     hostedChecks.delete(child)
                   })),
                 )
@@ -498,7 +510,7 @@ export function tools(input: {
                   `artifact JSON: ${JSON.stringify({ baseSHA: artifact.baseSHA, headSHA: artifact.headSHA, changedPaths: artifact.changedPaths, sha256: artifact.sha256, worktree })}`,
                   `checks JSON: ${JSON.stringify(validation.checks)}`,
                   `work card (pass it byte for byte as workCard):\n${params.workCard}`,
-                  `Call maestro_record_review exactly once with stage "${stage}", the reviewMethodVersion above, your verdict, the confirmed findings as full finding records each cited on its line, the routingDigest and catalogDigest above, the outcome of every analyzer item read, the exact artifact JSON and the exact checks JSON above.`,
+                  `Call maestro_record_review exactly once with stage "${stage}", the reviewMethodVersion above, your verdict, the confirmed findings as full finding records each cited on its line, the routingDigest and catalogDigest above, the outcome of every analyzer item read, the exact artifact JSON, and the IDs and statuses in the checks JSON above. The host binds the original durable check details.`,
                   "Never edit files or include transcript/model history.",
                 ],
               },
@@ -579,6 +591,11 @@ export function tools(input: {
             hostRouting = authority.routing
             hostExecutionTier = authority.executionTier
           }
+          const hostValidation = hostValidations.get(context.sessionID)
+          const checks = scoped && hostValidation?.id === params.validationRecordID
+            ? HostedPlanProof.evidence(params.checks, hostValidation.checks)
+            : scoped ? undefined : params.checks
+          if (!checks) return yield* new Tool.Failure({ message: "MaestroReviewRejected: check-evidence-mismatch" })
           const digest = hostedChecks.get(context.sessionID)
           const recorded = yield* MaestroReviewRecords.recordReview(services, {
             sessionID: child.parentID,
@@ -588,7 +605,7 @@ export function tools(input: {
             verdict: params.verdict,
             findings: params.findings,
             artifact: params.artifact,
-            checks: params.checks,
+            checks,
             stage: params.stage,
             ...(digest === undefined ? {} : { hostedChecksDigest: digest }),
             ...(params.routingDigest ? { routingDigest: params.routingDigest } : {}),
