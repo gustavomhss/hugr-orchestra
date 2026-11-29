@@ -28,7 +28,7 @@ impl Admitted {
 
 impl Supervisor {
     /// No signal is sent. Each Job must still match the supplied closed snapshot after every handle is open.
-        pub(super) fn admit_cohort(&mut self, cohort: &[TreeSnapshot]) -> io::Result<Admitted> {
+    pub(super) fn admit_cohort(&mut self, cohort: &[TreeSnapshot]) -> io::Result<Admitted> {
         if cohort.is_empty() {
             return Err(io::Error::other("empty control cohort"));
         }
@@ -39,7 +39,9 @@ impl Supervisor {
             if !trees.insert(snapshot.id) || snapshot.members.is_empty() {
                 return Err(io::Error::other("duplicate or empty control tree"));
             }
-            let tree = self.live(snapshot.id).ok_or_else(|| io::Error::other("unknown control tree"))?;
+            let tree = self
+                .live(snapshot.id)
+                .ok_or_else(|| io::Error::other("unknown control tree"))?;
             if tree.gone || tree.stop.is_some() {
                 return Err(io::Error::other("tree is not available for control"));
             }
@@ -53,7 +55,9 @@ impl Supervisor {
             }
         }
         for snapshot in cohort {
-            let tree = self.live(snapshot.id).ok_or_else(|| io::Error::other("unknown control tree"))?;
+            let tree = self
+                .live(snapshot.id)
+                .ok_or_else(|| io::Error::other("unknown control tree"))?;
             if tree.gone || tree.stop.is_some() {
                 return Err(io::Error::other("tree is not available for control"));
             }
@@ -65,7 +69,10 @@ impl Supervisor {
 
 fn require_same(expected: &[selective_stop::Member], actual: &[selective_stop::Member]) -> io::Result<()> {
     let identities = |members: &[selective_stop::Member]| {
-        members.iter().map(|member| (member.pid, member.birth)).collect::<HashSet<_>>()
+        members
+            .iter()
+            .map(|member| (member.pid, member.birth))
+            .collect::<HashSet<_>>()
     };
     if expected.len() != actual.len() || identities(expected) != identities(actual) {
         return Err(io::Error::other("control cohort membership changed"));

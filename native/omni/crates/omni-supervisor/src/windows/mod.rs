@@ -11,9 +11,9 @@
 
 mod boot;
 mod channel;
+mod cmdline;
 #[cfg(test)]
 mod cohort_admission;
-mod cmdline;
 pub(crate) mod container;
 mod create;
 mod diag;
