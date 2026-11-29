@@ -4,7 +4,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { isDeepStrictEqual } from "node:util"
 import { eq } from "drizzle-orm"
-import { Context, DateTime, Effect, Layer, Schema, Stream } from "effect"
+import { Cause, Context, DateTime, Effect, Exit, Layer, Schema, Stream } from "effect"
 import { LLMClient, LLMEvent, ToolFailure } from "@orchestra/llm"
 import { AuthoringGraph } from "@orchestra/relay/authoring/graph"
 import { AuthoringStore } from "@orchestra/relay/authoring/store"
@@ -345,14 +345,17 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string) {
       yield* events.publish(SessionEvent.Tool.Input.Started, { ...common, callID, name: TaskTool.name })
       yield* events.publish(SessionEvent.Tool.Input.Ended, { ...common, callID, text: JSON.stringify(approved) })
       yield* events.publish(SessionEvent.Tool.Called, { ...common, callID, tool: TaskTool.name, input: approved, provider: { executed: false } })
-      const outcome = yield* settleTool(Context.get(context, ToolRegistry.Service), {
+      return yield* settleTool(Context.get(context, ToolRegistry.Service), {
         sessionID: parent.id, agent: AgentV2.defaultID, assistantMessageID, model,
         call: LLMEvent.toolCall({ id: callID, name: TaskTool.name, input: approved }),
-      })
-      expect(calls.taskAuthorization).toBe(authorizations + 1)
-      return outcome
+      }).pipe(Effect.onExit(() => Effect.sync(() => expect(calls.taskAuthorization).toBe(authorizations + 1))))
     })
-    expect(JSON.stringify((yield* invoke("first")).result)).toContain(WorkflowReviewV2.REQUIRED)
+    // The first hold comes from the child's drain. Subsequent holds come through the Task resume hook.
+    const first = yield* invoke("first").pipe(Effect.exit)
+    if (!Exit.isFailure(first)) return yield* Effect.die("Expected the first Task to hold in the child drain")
+    const initialHold = Cause.squash(first.cause)
+    expect(initialHold).toBeInstanceOf(RelayWorkflowBinding.Held)
+    expect(initialHold).toMatchObject({ reason: WorkflowReviewV2.REQUIRED })
     const holds = yield* WorkflowRecordsV2.reviewHolds(database.db, child.id)
     expect(holds).toHaveLength(1)
     const hold = holds[0]
@@ -374,8 +377,11 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string) {
       proof({ base: head, head: result.tree, tree: result.tree, snapshot, challenge, cases }).pipe(
         Effect.flatMap((digest) => recordReview("code", codeArtifact, digest, verdict)),
       )
+    const expectResumeHold = (suffix: string, reason: string) => invoke(suffix).pipe(Effect.tap((outcome) =>
+      Effect.sync(() => expect(outcome.result).toMatchObject({ type: "error", value: expect.stringContaining(reason) })),
+    ))
     const verifyHeld = (suffix: string, reason: string) => Effect.gen(function* () {
-      expect(JSON.stringify((yield* invoke(suffix)).result)).toContain(reason)
+      yield* expectResumeHold(suffix, reason)
       expect(yield* current()).toMatchObject({
         position: previous.position, attempt: previous.attempt, ledgerSeq: previous.ledgerSeq, state: previous.state,
       })
@@ -396,7 +402,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string) {
     yield* command("update-index", "--index-version", "4")
     expect(yield* Effect.promise(() => readFile(index))).not.toEqual(originalIndex)
     expect(yield* command("diff", "--cached", "--name-only", head)).toBe("")
-    expect(JSON.stringify((yield* invoke("index_changed")).result)).toContain("WORKFLOW_INDEX_BYTES_CHANGED")
+    yield* expectResumeHold("index_changed", "WORKFLOW_INDEX_BYTES_CHANGED")
     // Read the arm itself here. The hosted entry point correctly refuses the changed index.
     expect(yield* relay.currentStep(token, bound.binding)).toMatchObject({
       position: previous.position, attempt: previous.attempt, ledgerSeq: previous.ledgerSeq, state: previous.state,
