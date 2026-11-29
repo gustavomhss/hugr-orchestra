@@ -444,7 +444,7 @@ const layer = Layer.effect(
         { concurrency: 2 },
       )
       const candidates = Array.from(new Set([...tracked, ...untracked]))
-      if (!candidates.length) return { skipped: [] }
+      if (!candidates.length) return { skipped: [], changed: false }
       const ignored = input.ignores
         ? new Set(
             (yield* repositoryOperation("refresh", input.ignores, ["check-ignore", "--no-index", "--stdin", "-z"], {
@@ -485,7 +485,7 @@ const layer = Layer.effect(
           ["add", "--all", "--sparse", "--pathspec-from-file=-", "--pathspec-file-nul"],
           { stdin: stage.join("\0") + "\0" },
         )
-      return { skipped }
+      return { skipped, changed: remove.length > 0 || stage.length > 0 }
     })
 
     const ignored = Effect.fn("Git.index.ignored")(function* (input: {
@@ -531,6 +531,8 @@ const layer = Layer.effect(
       return TreeID.make((yield* repositoryOperation("write_tree", repository, ["write-tree"])).text.trim())
     })
 
+    const capturedTrees = new WeakMap<Repository, TreeID>()
+
     const captureTree = Effect.fn("Git.tree.capture")(
       (input: {
         repository: Repository
@@ -541,8 +543,12 @@ const layer = Layer.effect(
         locked(
           input.repository,
           Effect.gen(function* () {
-            yield* Effect.forEach(input.scopes, (scope) => refresh({ ...input, scope }), { discard: true })
-            return yield* writeTree(input.repository)
+            const refreshed = yield* Effect.forEach(input.scopes, (scope) => refresh({ ...input, scope }))
+            const previous = capturedTrees.get(input.repository)
+            if (previous && refreshed.every((item) => !item.changed)) return previous
+            const tree = yield* writeTree(input.repository)
+            capturedTrees.set(input.repository, tree)
+            return tree
           }),
         ),
     )

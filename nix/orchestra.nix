@@ -117,30 +117,33 @@ stdenv.mkDerivation (finalAttrs: {
       exit 1
     }
     compilerInterpreter="$(patchelf --print-interpreter ${bun}/bin/bun)"
-    cliInterpreter="$(patchelf --print-interpreter "$cli")"
-    cliRpath="$(patchelf --print-rpath "$cli")" || {
-      printf 'NIX_DISTRIBUTION_FAILURE:CLI_RPATH_READ_FAILED\n' >&2
-      exit 1
-    }
-    compilerNeeded="$(patchelf --print-needed ${bun}/bin/bun)" || {
-      printf 'NIX_DISTRIBUTION_FAILURE:COMPILER_NEEDED_READ_FAILED\n' >&2
-      exit 1
-    }
-    cliNeeded="$(patchelf --print-needed "$cli")" || {
-      printf 'NIX_DISTRIBUTION_FAILURE:CLI_NEEDED_READ_FAILED\n' >&2
-      exit 1
-    }
-    printf 'CLI_NATIVE_LOADER:expected=%s compiler=%s emitted=%s compilerRpath=%s emittedRpath=%s\n' \
-      "$interpreter" "$compilerInterpreter" "$cliInterpreter" "$rpath" "$cliRpath"
-    [[ -n "$interpreter" &&
-      "$compilerInterpreter" == "$interpreter" &&
-      "$cliInterpreter" == "$interpreter" &&
-      "$cliRpath" == "$rpath" && "$cliNeeded" == "$compilerNeeded" ]] || {
-      printf 'NIX_DISTRIBUTION_FAILURE:CLI_NATIVE_LOADER_MISMATCH\n' >&2
-      exit 1
-    }
+    for cli in "$cli" "apps/cli/dist/cli-${target}/bin/orchestra-genesis"; do
+      cliInterpreter="$(patchelf --print-interpreter "$cli")"
+      cliRpath="$(patchelf --print-rpath "$cli")" || {
+        printf 'NIX_DISTRIBUTION_FAILURE:CLI_RPATH_READ_FAILED\n' >&2
+        exit 1
+      }
+      compilerNeeded="$(patchelf --print-needed ${bun}/bin/bun)" || {
+        printf 'NIX_DISTRIBUTION_FAILURE:COMPILER_NEEDED_READ_FAILED\n' >&2
+        exit 1
+      }
+      cliNeeded="$(patchelf --print-needed "$cli")" || {
+        printf 'NIX_DISTRIBUTION_FAILURE:CLI_NEEDED_READ_FAILED\n' >&2
+        exit 1
+      }
+      printf 'CLI_NATIVE_LOADER:expected=%s compiler=%s emitted=%s compilerRpath=%s emittedRpath=%s\n' \
+        "$interpreter" "$compilerInterpreter" "$cliInterpreter" "$rpath" "$cliRpath"
+      [[ -n "$interpreter" &&
+        "$compilerInterpreter" == "$interpreter" &&
+        "$cliInterpreter" == "$interpreter" &&
+        "$cliRpath" == "$rpath" && "$cliNeeded" == "$compilerNeeded" ]] || {
+        printf 'NIX_DISTRIBUTION_FAILURE:CLI_NATIVE_LOADER_MISMATCH\n' >&2
+        exit 1
+      }
+    done
   '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
     codesign --force --sign - apps/cli/dist/cli-${target}/bin/orchestra
+    codesign --force --sign - apps/cli/dist/cli-${target}/bin/orchestra-genesis
   '' + ''
     runHook postBuild
   '';
@@ -154,6 +157,7 @@ stdenv.mkDerivation (finalAttrs: {
       --version "${finalAttrs.version}" --target ${target}
     # Omni is on by default: core/src/omni.ts resolves both files next to
     # realpath(process.execPath), the real leaf below, never the bin/ wrapper.
+    install -Dm755 apps/cli/dist/cli-${target}/bin/orchestra-genesis "$out/share/orchestra/cli/orchestra-genesis"
     install -Dm755 ${finalAttrs.omni}/hugr-omni-supervisor "$out/share/orchestra/cli/hugr-omni-supervisor"
     install -Dm755 ${finalAttrs.omni}/hugr_omni.node "$out/share/orchestra/cli/hugr_omni.node"
     # maestro-arsenal loads tree-sitter/ beside the same real leaf. The desktop stages a producer

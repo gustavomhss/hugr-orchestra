@@ -84,3 +84,30 @@ Add `.atlas/mine-exclude` to the repository: one pattern per line, `#` for comme
 something excluded by default. A pattern without `/` matches a file name anywhere; one with `/` starts at the
 repository root. Commit the file: the runner only sees what is committed. The job summary lists the rules the run
 applied, yours included.
+
+## Read and publish a prepared Genesis corpus from the installed CLI
+
+The standalone Orchestra CLI distribution also includes the pinned Atlas Genesis package runtime. It allows an operator to prepare
+or publish a transport package, or to index and read its published ownership from a dedicated local corpus.
+Use a separate checkout or worktree with its own Atlas state. Add the explicit opt-in to that corpus before using it.
+
+```sh
+mkdir -p /absolute/path/to/corpus/.atlas
+printf 'orchestra-atlas-genesis/v1\n' > /absolute/path/to/corpus/.atlas/genesis-runtime
+
+orchestra genesis prepare /absolute/path/to/corpus native/package.json /absolute/path/to/candidate.json
+orchestra genesis publish /absolute/path/to/corpus /absolute/path/to/candidate.json native/approval.json
+orchestra genesis index /absolute/path/to/corpus /absolute/path/to/index-query.json
+orchestra genesis read /absolute/path/to/corpus /absolute/path/to/read-query.json
+```
+
+Publication uses the Atlas policy and exact binding approvals in the corpus. The approval file must refer to the
+prepared candidate and its observed input versions. Prepare captures data in the corpus CAS. It leaves publication
+to the governed publish operation. An index query has a `scope` and a `need`. A read query has a `scope`, a `key` and
+`maxBytes`. The command returns JSON, with exit status 2 for a hold or a governed refusal and 1 for invalid inputs
+or an installation error. Keep Git available on PATH for source and worktree observations.
+
+The CLI package installs the Atlas Genesis executable next to `orchestra`. Maintainers regenerate its checked
+source bundle with `bun apps/cli/script/genesis/generate.ts <pinned-checkout>` after running `npm ci` in that checkout's
+`modules/atlas` directory. The generator verifies the checkout and the source fingerprints used by existing Genesis
+bindings. The build checks the generated bundle before compiling the companion for the same target.

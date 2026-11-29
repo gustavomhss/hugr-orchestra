@@ -191,8 +191,8 @@ const layer = Layer.effect(
     // Projects one virtual provider per labeled API-key credential so each
     // key is independently selectable. Unlabeled credentials keep the legacy
     // behavior of merging into the base provider entry.
-    const virtualEntries = Effect.fn("CatalogV2.virtuals")(function* () {
-      const keyed = (yield* credentials.all()).filter(
+    const virtualEntries = Effect.fn("CatalogV2.virtuals")(function* (loaded?: ReadonlyArray<Credential.Info>) {
+      const keyed = (loaded ?? (yield* credentials.all())).filter(
         (credential) => credential.value.type === "key" && credential.label !== "default",
       )
       if (keyed.length === 0) return [] as ProviderRecord[]
@@ -224,9 +224,12 @@ const layer = Layer.effect(
 
     // These take the virtual entries as input so one request reads credentials once
     // instead of once per helper (credentials.all hits the DB and decrypts).
-    const availableProviders = Effect.fn("CatalogV2.provider.availableWith")(function* (virtuals: ProviderRecord[]) {
+    const availableProviders = Effect.fn("CatalogV2.provider.availableWith")(function* (
+      virtuals: ProviderRecord[],
+      loaded?: ReadonlyArray<Credential.Info>,
+    ) {
       const virtualIDs = new Set(virtuals.map((entry) => entry.provider.id))
-      const active = new Map((yield* integrations.list()).map((integration) => [integration.id, integration]))
+      const active = new Map((yield* integrations.list(loaded)).map((integration) => [integration.id, integration]))
       const base = Array.fromIterable(state.get().providers.values()).map((record) => record.provider)
       return [...base, ...virtuals.map((entry) => entry.provider)].filter((provider) => {
         if (virtualIDs.has(provider.id)) return !provider.disabled
@@ -287,8 +290,9 @@ const layer = Layer.effect(
         }),
 
         available: Effect.fn("CatalogV2.model.available")(function* () {
-          const virtuals = yield* virtualEntries()
-          const providers = new Set((yield* availableProviders(virtuals)).map((provider) => provider.id))
+          const loaded = yield* credentials.all()
+          const virtuals = yield* virtualEntries(loaded)
+          const providers = new Set((yield* availableProviders(virtuals, loaded)).map((provider) => provider.id))
           return projectModels(virtuals).filter((model) => providers.has(model.providerID) && model.enabled)
         }),
 

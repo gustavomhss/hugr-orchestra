@@ -1,0 +1,10 @@
+{
+  "revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "sha256": "7ecb593499414df8b9480ce1ce5bafde2a1a4c99ff0cdffe1aadcadbf2c2dfda",
+  "implementation": {
+    "adapter": "07c8103ef3809ff6d91e8678fa4193e397706a93f7705fc990aaa29d32d44a84",
+    "format": "fe68c090812df6c15fc2dab9d36ec79315e8198908bc7e8570859454da600e21",
+    "io": "04d04c1ad64d5f8f916d5416df650d23e13aba997ad19baf78e6ec32e9397983",
+    "binding": "ef424a0b5bdb9590f48b8b21b418de1aa033189578790c0bb93a92e1c1d38021"
+  }
+}

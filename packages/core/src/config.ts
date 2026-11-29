@@ -3,6 +3,7 @@ export * as Config from "./config"
 import { makeLocationNode } from "./effect/app-node"
 import path from "path"
 import { createHash } from "node:crypto"
+import { stat } from "node:fs/promises"
 import { type ParseError, applyEdits, modify, parse, printParseErrorCode } from "jsonc-parser"
 import { Context, Effect, Layer, Option, Schema } from "effect"
 import { Permission } from "@orchestra/schema/permission"
@@ -271,7 +272,19 @@ const makeLayer = (protectedDirectories: ReadonlySet<string> = new Set()) => Lay
         // Global documents are read again so a settings write (`updateGlobal`) reaches the next agent or catalog
         // reload without reopening the location; project documents keep the snapshot taken at open.
         // Policies reload with them, so a disabled provider leaves the catalog on its next reload.
-        const globals = yield* loadDirectory(globalDirectory).pipe(Effect.orDie)
+        const signature = yield* Effect.promise(() =>
+          Promise.all(
+            names.map((name) =>
+              stat(path.join(globalDirectory, name)).then(
+                (info) => `${name}\0${info.mtimeMs}\0${info.size}`,
+                () => `${name}\0missing`,
+              ),
+            ),
+          ).then((parts) => parts.join("|")),
+        )
+        const cached = directoryCache.get(globalDirectory)
+        const globals = cached?.signature === signature ? cached.value : yield* loadDirectory(globalDirectory).pipe(Effect.orDie)
+        if (cached?.signature !== signature) directoryCache.set(globalDirectory, { signature, value: globals })
         const configs = [...globals, ...direct, ...supplementary.slice(1).flat()]
         yield* loadPolicies(configs)
         return configs
@@ -327,6 +340,7 @@ export const updateGlobal = Effect.fn("Config.updateGlobal")(function* (patch: G
   yield* fs.makeDirectory(path.dirname(target.file), { recursive: true }).pipe(Effect.orDie)
   yield* fs.writeAtomic(target.file, next).pipe(Effect.orDie)
   globalCache.delete(path.dirname(target.file))
+  directoryCache.delete(path.dirname(target.file))
 })
 
 /**
@@ -349,6 +363,7 @@ export const readGlobal = Effect.fn("Config.readGlobal")(function* () {
 
 type GlobalSettings = ReturnType<typeof readGlobalDocument>
 const globalCache = new Map<string, { file: string; signature: string; value: GlobalSettings }>()
+const directoryCache = new Map<string, { signature: string; value: Array<Document | Directory> }>()
 
 function readGlobalDocument(text: string) {
   const document = settings(text)

@@ -4,6 +4,7 @@ import { $ } from "bun"
 import { lstat, realpath, rm } from "fs/promises"
 import path from "path"
 import { namedTargets } from "./targets"
+import { buildGenesis } from "./genesis/build"
 import { WorkspacePaths } from "@orchestra/script/workspace-paths"
 import { validateInstallLock } from "@orchestra/script/ci-install-lock"
 
@@ -231,6 +232,10 @@ for (const { item, name, omni, omniFiles, treeSitter } of prepared) {
     }
   }
 
+  await buildGenesis(
+    `bun-${item.target}` as Bun.Build.CompileTarget,
+    `./dist/${name}/bin/orchestra-genesis${item.os === "win32" ? ".exe" : ""}`,
+  )
   copyOmni(omniFiles, `dist/${name}/bin`)
   copyTreeSitter(treeSitter, `dist/${name}/bin/tree-sitter`, item)
   const key = RipgrepBundle.key(item)
@@ -251,6 +256,7 @@ for (const { item, name, omni, omniFiles, treeSitter } of prepared) {
         version: Script.version,
         license: "MIT",
         repository: { type: "git", url: "git+https://github.com/gustavomhss/hugr-orchestra.git" },
+        orchestraGenesis: true,
         os: [item.os],
         cpu: [item.arch],
       },
