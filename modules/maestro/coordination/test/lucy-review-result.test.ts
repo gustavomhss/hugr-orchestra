@@ -265,6 +265,8 @@ describe("stage schemas", () => {
     expect(capped.value.context.acceptance).toEqual([])
     expect(capped.value.context.invariants).toBe("nothing found")
     expect(capped.deviations).toHaveLength(2)
+    expect(ReviewResultV2.parseEntry({ ...record, raise: null })).toMatchObject({ status: "eligible", raise: null })
+    expect(ReviewResultV2.parseEntry({ ...record, raise: "deep" })).toBeUndefined()
     expect(ReviewResultV2.parseEntry({ status: "blocked", blocker: { kind: "intent", reason: "no acceptance" } })).toBeDefined()
     expect(ReviewResultV2.parseEntry({ status: "blocked" })).toBeUndefined()
   })

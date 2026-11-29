@@ -217,8 +217,8 @@ export const EntryRecord = Schema.Union([
       declined: Schema.Array(Schema.Struct({ id: Schema.NonEmptyString, reason: Schema.NonEmptyString })),
       added: Schema.Array(Quoted),
     }),
-    // One step up, with the line that justifies it; the host checks the step against the catalog.
-    raise: Schema.optional(Schema.Struct({ tier: Schema.NonEmptyString, quote: Schema.NonEmptyString })),
+    // A null or omitted value leaves the routed tier in place.
+    raise: Schema.optional(Schema.NullOr(Schema.Struct({ tier: Schema.NonEmptyString, quote: Schema.NonEmptyString }))),
     // The slice plan when the diff is over the tier's slice budget.
     slices: Schema.Array(Schema.Struct({ id: Schema.NonEmptyString, paths: Schema.Array(Schema.NonEmptyString) })),
   }),
