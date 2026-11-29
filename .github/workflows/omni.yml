@@ -6,7 +6,7 @@ name: omni
 on:
   push:
     branches:
-      - dev
+      - omni-stop-proof
     paths:
       - "native/omni/**"
   pull_request:
@@ -88,7 +88,7 @@ jobs:
         run: node scripts/ci.mjs
 
   desktop-linux-sidecar:
-    if: github.event_name == 'workflow_dispatch' && inputs.desktop_linux_sidecar
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.desktop_linux_sidecar)
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
