@@ -127,12 +127,12 @@ jobs:
           git fetch --no-tags origin +refs/heads/sol-remediate-relay:refs/remotes/origin/sol-remediate-relay
           git fetch --no-tags origin +refs/heads/sol-remediate-base:refs/remotes/origin/sol-remediate-base
           git symbolic-ref refs/remotes/origin/HEAD refs/remotes/origin/sol-remediate-base
-          git switch --detach origin/sol-remediate-relay
+          git switch --detach 49041e18f59d78643ae85e61946665c34397ac8b
           git config --local --replace-all diff.orderFile /dev/null
           export GIT_OPTIONAL_LOCKS=0
           test "$(git merge-base HEAD origin/HEAD)" = a20cdb9e3cdb60c1dba51cd525b1666c59d27a07
-          test "$(git rev-parse HEAD)" = 3f2cab627b090ec2327f9a26839cabc53b6b08ea
-          test "$(git rev-parse 'HEAD^{tree}')" = 0398201838bd9944e833c711a61d344448d4fc13
+          test "$(git rev-parse HEAD)" = 49041e18f59d78643ae85e61946665c34397ac8b
+          test "$(git rev-parse 'HEAD^{tree}')" = 9bad16780f4f9a039999b9409666eb80fe82b0aa
           test "$(git merge-base HEAD d9785b747627c52e97b7647e94872973fb840c80)" = d9785b747627c52e97b7647e94872973fb840c80
           test -z "$(git status --porcelain --untracked-files=all)"
           bun install --frozen-lockfile --no-progress
