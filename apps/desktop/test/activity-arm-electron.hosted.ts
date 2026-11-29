@@ -181,6 +181,12 @@ async function parent() {
     await writeFile(join(copyWorktree, "tracked.fixture"), "modified\n")
     await refuseCheckout("modified tracked bytes must be refused")
     await writeFile(join(copyWorktree, "tracked.fixture"), "tracked fixture\n")
+    await run("mount", ["--bind", join(worktree, "tracked.fixture"), join(copyWorktree, "tracked.fixture")])
+    try {
+      await refuseCheckout("a same-device bind-mounted tracked file must be refused")
+    } finally {
+      await run("umount", [join(copyWorktree, "tracked.fixture")])
+    }
     await writeFile(join(copyWorktree, "untracked"), "extra\n")
     await refuseCheckout("untracked entries must be refused")
     await rm(join(copyWorktree, "untracked"))
@@ -756,7 +762,8 @@ async function handleDialogs(session: string, source: string, emptySource: strin
       })
       if (next.mode === "change") {
         await rename(source, `${source}.original`)
-            await writeFile(join(source, "payload"), "replacement\n")
+        await mkdir(source, { mode: 0o700 })
+        await writeFile(join(source, "payload"), "replacement\n")
       }
       if (next.mode === "confirm" && next.apply) {
         const afterCancel = await lstat(source, { bigint: true })

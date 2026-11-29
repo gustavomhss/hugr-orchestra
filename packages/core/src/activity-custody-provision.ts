@@ -328,7 +328,8 @@ export const admitCheckoutPair = Effect.fn("ActivityCustodyProvision.admitChecko
       .pipe(Effect.orElseSucceed(() => undefined))
   })
   const checkouts = yield* Effect.all([witness(initial.value, primary, objects[0].head), witness(initial.value, second, objects[1].head)])
-  if (!checkouts[0] || !checkouts[1]) return undefined
+  if (!checkouts[0] || !checkouts[1] || checkouts[0].contentDigest !== checkouts[1].contentDigest ||
+    [...checkouts[0].inodes].some((inode) => checkouts[1]!.inodes.has(inode))) return undefined
 
   const current = yield* read(input.root, processService).pipe(Effect.option)
   if (current._tag === "None") return undefined
@@ -346,7 +347,7 @@ export const admitCheckoutPair = Effect.fn("ActivityCustodyProvision.admitChecko
       sha !== objects[index]?.commits[commitIndex]))) return undefined
   const currentCheckouts = yield* Effect.all([witness(current.value, primary, objects[0].head), witness(current.value, second, objects[1].head)])
   if (!currentCheckouts[0] || !currentCheckouts[1] || currentCheckouts.some((checkout, index) =>
-    checkout?.fingerprint !== checkouts[index]?.fingerprint)) return undefined
+    checkout?.fingerprint !== checkouts[index]?.fingerprint || checkout?.contentDigest !== checkouts[index]?.contentDigest)) return undefined
   const stillCurrent = yield* Effect.tryPromise(async (signal) =>
     (await checkouts[0]!.isCurrent(signal)) && (await checkouts[1]!.isCurrent(signal)))
     .pipe(Effect.orElseSucceed(() => false))
@@ -367,7 +368,8 @@ export const admitCheckoutPair = Effect.fn("ActivityCustodyProvision.admitChecko
     identity: createHash("sha256").update(JSON.stringify([
       input.copyPairID, primary.registrationID, second.registrationID,
       primaryPhysical.signature, secondPhysical.signature,
-      objects[0].head, objects[1].head, checkouts[0].fingerprint, checkouts[1].fingerprint, commitSHAs.toSorted(),
+      objects[0].head, objects[1].head, checkouts[0].fingerprint, checkouts[1].fingerprint,
+      checkouts[0].contentDigest, commitSHAs.toSorted(),
     ])).digest("hex"),
     members: [primary.registrationID, second.registrationID],
     dirty: null,

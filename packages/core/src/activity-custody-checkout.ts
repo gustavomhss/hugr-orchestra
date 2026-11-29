@@ -2,7 +2,7 @@ export * as ActivityCustodyCheckout from "./activity-custody-checkout"
 
 import { createHash } from "node:crypto"
 import { constants, type BigIntStats } from "node:fs"
-import { lstat, open, opendir, realpath, type FileHandle } from "node:fs/promises"
+import { lstat, open, opendir, readFile, realpath, type FileHandle } from "node:fs/promises"
 import path from "node:path"
 
 const flags = constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK
@@ -26,18 +26,22 @@ export async function inspect(root: string, tree: Buffer, head: string, signal: 
     expected.set(match[3]!, { mode: match[1]!, hash: match[2]! })
   }
   const signatures = new Map<string, string>()
+  const inodes = new Set<string>()
+  const contents: Array<[string, string, string]> = []
   const rootHandle = await open(root, flags | constants.O_DIRECTORY)
   const algorithm = head.length === 40 ? "sha1" : "sha256"
   let entries = 0
   let bytes = 0
   try {
     const rootInfo = await rootHandle.stat({ bigint: true })
-    if (signature(rootInfo) !== signature(await lstat(root, { bigint: true }))) return undefined
+    const mount = await mountID(rootHandle)
+    if (!mount || signature(rootInfo) !== signature(await lstat(root, { bigint: true }))) return undefined
     const visit = async (handle: FileHandle, relative: string): Promise<boolean> => {
       const before = await handle.stat({ bigint: true })
       if (!before.isDirectory() || before.uid !== 0n || (before.mode & 0o022n) !== 0n || before.dev !== rootInfo.dev) return false
       const absolute = path.join(root, relative)
       signatures.set(absolute, signature(before))
+      inodes.add(`${before.dev}:${before.ino}`)
       const directory = await opendir(`/proc/self/fd/${handle.fd}`)
       for await (const entry of directory) {
         signal.throwIfAborted()
@@ -51,7 +55,7 @@ export async function inspect(root: string, tree: Buffer, head: string, signal: 
           if (!Array.from(expected.keys()).some((key) => key.startsWith(name + "/"))) return false
           const child = await open(reference, flags | constants.O_DIRECTORY)
           try {
-            if (signature(await child.stat({ bigint: true })) !== signature(info) || !await visit(child, name)) return false
+            if (await mountID(child) !== mount || signature(await child.stat({ bigint: true })) !== signature(info) || !await visit(child, name)) return false
           } finally { await child.close() }
           continue
         }
@@ -59,8 +63,9 @@ export async function inspect(root: string, tree: Buffer, head: string, signal: 
         if (!wanted || !info.isFile() || info.nlink !== 1n || (info.mode & 0o111n) !== (wanted.mode === "100755" ? 0o111n : 0n) || info.size > BigInt(maxBytes - bytes)) return false
         const file = await open(reference, flags)
         try {
-          if (signature(await file.stat({ bigint: true })) !== signature(info)) return false
+          if (await mountID(file) !== mount || signature(await file.stat({ bigint: true })) !== signature(info)) return false
           const hash = createHash(algorithm).update(`blob ${info.size}\0`)
+          const content = createHash("sha256")
           const buffer = Buffer.allocUnsafe(64 * 1024)
           let remaining = Number(info.size)
           while (remaining) {
@@ -68,28 +73,43 @@ export async function inspect(root: string, tree: Buffer, head: string, signal: 
             const { bytesRead } = await file.read(buffer, 0, Math.min(remaining, buffer.length), null)
             if (!bytesRead) return false
             hash.update(buffer.subarray(0, bytesRead))
+            content.update(buffer.subarray(0, bytesRead))
             remaining -= bytesRead
           }
           if (signature(await file.stat({ bigint: true })) !== signature(info) || hash.digest("hex") !== wanted.hash) return false
+          contents.push([name, wanted.mode, content.digest("hex")])
         } finally { await file.close() }
         bytes += Number(info.size)
         signatures.set(path.join(root, name), signature(info))
+        inodes.add(`${info.dev}:${info.ino}`)
         expected.delete(name)
       }
       return signature(await handle.stat({ bigint: true })) === signature(before)
     }
     if (!await visit(rootHandle, "") || expected.size) return undefined
     return {
-      fingerprint: createHash("sha256").update(JSON.stringify([...signatures])).digest("hex"),
+      fingerprint: createHash("sha256").update(JSON.stringify([...signatures].toSorted(([a], [b]) => a.localeCompare(b)))).digest("hex"),
+      inodes,
+      contentDigest: createHash("sha256").update(JSON.stringify(contents.toSorted(([a], [b]) => a < b ? -1 : a > b ? 1 : 0))).digest("hex"),
       async isCurrent(currentSignal: AbortSignal) {
         for (const [file, identity] of signatures) {
           currentSignal.throwIfAborted()
-          if (signature(await lstat(file, { bigint: true })) !== identity) return false
+          const info = await lstat(file, { bigint: true })
+          if (signature(info) !== identity) return false
+          const handle = await open(file, flags | (info.isDirectory() ? constants.O_DIRECTORY : 0))
+          try {
+            if (await mountID(handle) !== mount || signature(await handle.stat({ bigint: true })) !== identity) return false
+          } finally { await handle.close() }
         }
         return true
       },
     }
   } finally { await rootHandle.close() }
+}
+
+async function mountID(handle: FileHandle) {
+  const info = await readFile(`/proc/self/fdinfo/${handle.fd}`, "utf8")
+  return /^mnt_id:\s*(\d+)$/m.exec(info)?.[1]
 }
 
 function signature(info: BigIntStats) {
