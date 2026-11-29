@@ -239,10 +239,13 @@ test.skipIf(process.platform !== "linux")("hosted code review requires its exact
       Layer.mock(AgentV2.Service, { get: (id) => Effect.succeed(id === AgentV2.defaultID ? AgentV2.Info.empty(id) : undefined) }),
       Layer.mock(SkillV2.Service, { list: () => Effect.succeed([]) }),
       Layer.mock(SessionExecution.Service, {}), Layer.mock(PermissionV2.Service, {}),
-      Layer.mock(SessionV2.Service, { create: (input) => Effect.suspend(() => {
-        created++
-        return Effect.fail(new SessionV2.NotFoundError({ sessionID: input.id ?? SessionV2.ID.make("ses_fixture_lucy") }))
-      }) }),
+      Layer.mock(SessionV2.Service, {
+        create: (input) => Effect.suspend(() => {
+          created++
+          return Effect.fail(new SessionV2.NotFoundError({ sessionID: input.id ?? SessionV2.ID.make("ses_fixture_lucy") }))
+        }),
+        revert: () => Effect.die("Review admission does not revert a Session"),
+      }),
     )))
     expect(created).toBe(1)
   })))
