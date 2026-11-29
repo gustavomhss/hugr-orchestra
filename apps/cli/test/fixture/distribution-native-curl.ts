@@ -105,7 +105,7 @@ export async function qualifyRestored(input: Omit<Parameters<typeof qualify>[0],
   const held = await holdBackLastMigration(file)
   await qualify({ ...input, reopen: true })
   if (!isolatedMigrationApplied(file, held.id, held.table)) throw new Error("ISOLATED_DB_FIRST_MIGRATION_MISSING")
-  await restoreIsolatedDatabase(file)
+  await restoreIsolatedDatabase(file, { requirePin: true })
   if (isolatedMigrationApplied(file, held.id, held.table)) throw new Error("ISOLATED_DB_RESTORE_NOT_HELD")
   await qualify({ ...input, reopen: true })
   if (!isolatedMigrationApplied(file, held.id, held.table)) throw new Error("ISOLATED_DB_RESTORE_NOT_REAPPLIED")

@@ -42,15 +42,17 @@ test("isolated restore verifies the retained snapshot before moving the live dat
   const pre = "pre-migration"
   await writeFile(file, "live")
   await writeFile(join(dir, name), pre)
+  await expect(restoreIsolatedDatabase(file, { requirePin: true })).rejects.toThrow("ISOLATED_DB_BACKUP_MANIFEST")
+  expect(await readFile(file, "utf8")).toBe("live")
   const pin = { id, name, bytes: pre.length, sha256: createHash("sha256").update(pre).digest("hex") }
   await writeFile(`${file}.migration-backups.json`, JSON.stringify({
     version: 1, active: null, currentBaselinePin: { ...pin, sha256: "0".repeat(64) },
   }))
-  await expect(restoreIsolatedDatabase(file)).rejects.toThrow("ISOLATED_DB_BACKUP_IDENTITY")
+  await expect(restoreIsolatedDatabase(file, { requirePin: true })).rejects.toThrow("ISOLATED_DB_BACKUP_IDENTITY")
   expect(await readFile(file, "utf8")).toBe("live")
 
   await writeFile(`${file}.migration-backups.json`, JSON.stringify({ version: 1, active: null, currentBaselinePin: pin }))
-  await restoreIsolatedDatabase(file)
+  await restoreIsolatedDatabase(file, { requirePin: true })
   expect(await readFile(file, "utf8")).toBe(pre)
 })
 

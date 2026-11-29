@@ -18,8 +18,8 @@ const BackupPin = Schema.fromJsonString(Schema.Struct({
 // The documented restore: move the live database and its sidecars aside, then
 // copy the migration backup onto the database path. The caller starts the same
 // CLI afterwards. This does not open the owner's database.
-export async function restoreIsolatedDatabase(file: string) {
-  const snapshot = await onlyBackup(file)
+export async function restoreIsolatedDatabase(file: string, options: { requirePin?: boolean } = {}) {
+  const snapshot = await onlyBackup(file, options.requirePin ?? false)
   if (!(await lstat(snapshot.path)).isFile()) throw new Error("ISOLATED_DB_BACKUP_FILE")
   const bytes = await readFile(snapshot.path)
   const hash = createHash("sha256").update(bytes).digest("hex")
@@ -110,7 +110,7 @@ function createdTables(source: string) {
   return [...source.matchAll(/CREATE TABLE \\`([^`\\]+)\\`/g)].map((match) => match[1]!)
 }
 
-async function onlyBackup(file: string) {
+async function onlyBackup(file: string, requirePin: boolean) {
   const base = basename(file)
   const names = (await readdir(dirname(file))).filter((name) => name.startsWith(`${base}.backup-`)).sort()
   if (names.length !== 1) throw new Error(`ISOLATED_DB_BACKUP_COUNT: ${names.length}`)
@@ -129,6 +129,7 @@ async function onlyBackup(file: string) {
       throw new Error("ISOLATED_DB_BACKUP_NAME")
     return { path, pin }
   }
+  if (requirePin) throw new Error("ISOLATED_DB_BACKUP_MANIFEST")
   const rest = name.slice(`${base}.backup-`.length)
   const split = rest.lastIndexOf("-")
   const from = rest.slice(0, split)
