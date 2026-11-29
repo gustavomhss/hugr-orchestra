@@ -211,6 +211,9 @@ test.skipIf(process.platform !== "linux")("native approval fences hosted evidenc
     yield* exercise(directory, receipts).pipe(Effect.provide(Layer.mergeAll(
       toolsLayer(directory),
       Layer.mock(SkillV2.Service, { list: () => Effect.succeed([]) }),
+      Layer.mock(AgentV2.Service, {
+        get: (id) => Effect.succeed(id === AgentV2.defaultID ? AgentV2.Info.empty(id) : undefined),
+      }),
     )))
   })))
 })
