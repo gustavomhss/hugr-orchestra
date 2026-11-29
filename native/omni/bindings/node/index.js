@@ -43,7 +43,6 @@ function linuxLibc() {
   }
   return "glibc";
 }
-
 /** This process's key in PLATFORMS: `<platform>-<arch>`, plus `-<libc>` on Linux. */
 const platformKey = () => `${process.platform}-${process.arch}${process.platform === "linux" ? `-${linuxLibc()}` : ""}`;
 
@@ -53,7 +52,6 @@ function checkoutBuild() {
   const target = process.env.CARGO_TARGET_DIR ?? join(__dirname, "..", "..", "target");
   return ["debug", "release"].map((profile) => join(target, profile, file)).find((path) => existsSync(path));
 }
-
 /** The installed platform package's addon, or `undefined` (none installed, or none for this platform). */
 function platformPackage(id) {
   if (id === undefined) return undefined;
@@ -63,7 +61,6 @@ function platformPackage(id) {
     return undefined; // not installed: a checkout, or the optional dependencies were skipped
   }
 }
-
 /** A path given by `configure()` or a variable: an empty string counts as not given. */
 const given = (path) => (typeof path === "string" && path !== "" ? path : undefined);
 
@@ -90,7 +87,6 @@ function addonPath() {
       "In a checkout, run `cargo build -p hugr-omni-node`; configure({ addon }) or HUGR_OMNI_ADDON sets the path.",
   );
 }
-
 /** What `configure()` was given; `explicit`: it was given a path, so the checkout fallback is off. */
 const config = { addon: undefined, supervisor: undefined, explicit: false };
 /** The loaded addon (lazily: at the first `configure()`, `run()` or `spawn()`) and the path it came from. */
@@ -116,7 +112,6 @@ function load() {
   if (supervisor !== undefined) native.configure(supervisor);
   return native;
 }
-
 /** `INVALID_ARGUMENT` from this file (the addon may not be loaded yet). */
 const refused = (message) => new OmniError("INVALID_ARGUMENT", `INVALID_ARGUMENT: ${message}`);
 
@@ -139,7 +134,6 @@ function configure(options) {
   if (native === undefined) load();
   else if (options.supervisor !== undefined) native.configure(options.supervisor);
 }
-
 class OmniError extends Error {
   constructor(code, message, result) {
     super(message);
@@ -148,7 +142,6 @@ class OmniError extends Error {
     if (result != null) this.result = result;
   }
 }
-
 /**
  * `inheritEnv` (default `true`) inherits the environment JS sees, `process.env` (WP-H): under Bun, writes to it reach
  * neither the C environment nor a child otherwise. The addon gets `inheritEnv: false` with that environment merged under
@@ -178,7 +171,6 @@ function withEnv(options = {}) {
   }
   return { ...options, inheritEnv: false, env };
 }
-
 /** A promise for `start()`, which may also throw synchronously (an option refused while the addon converts it). */
 function later(start) {
   try {
@@ -187,7 +179,6 @@ function later(start) {
     return Promise.reject(e);
   }
 }
-
 /**
  * One native cancellation per AbortSignal (one listener per signal, however many runs and children share it). Any other
  * value is left to the addon, which refuses it as `INVALID_ARGUMENT` naming `signal`.
@@ -204,7 +195,6 @@ function cancelOf(signal) {
   }
   return cancel;
 }
-
 /** The single output consumer as an async iterable: claimed when iteration starts, detached for good when it ends. */
 const consumer = (child, lines) => ({ [Symbol.asyncIterator]: () => items(child.claim(lines)) });
 
@@ -228,35 +218,27 @@ class Child {
     this.#exit = native.exited();
     this.#exit.catch(() => {}); // a failure is for wait() to report, never an unhandled rejection
   }
-
   get pid() {
     return this.#native.pid;
   }
-
   get treeId() {
     return this.#native.treeId;
   }
-
   get output() {
     return consumer(this.#native, false);
   }
-
   lines() {
     return consumer(this.#native, true);
   }
-
   get droppedBytes() {
     return this.#native.droppedBytes();
   }
-
   write(data) {
     return later(() => this.#native.write(data));
   }
-
   wait() {
     return this.#exit;
   }
-
   stop(options) {
     return later(() => this.#native.stop(options?.graceMs));
   }
