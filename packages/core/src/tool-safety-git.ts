@@ -100,10 +100,7 @@ export const before = Effect.fn("ToolSafetyGit.before")(function* (input: {
       if (/^GIT_/.test(tokens[0])) return yield* new ToolSafety.Denied({ reason: "git-hygiene-placement-environment" })
       tokens.shift()
     }
-    if (tokens[0] === "command") {
-      tokens.shift()
-      if (tokens[0] === "-p") tokens.shift()
-    }
+    if (tokens[0] === "command") tokens.splice(0, tokens[1] === "-p" ? 2 : 1)
     if (tokens[0] === "cd") {
       if (tokens.length !== 2) return yield* new ToolSafety.Denied({ reason: "git-hygiene-cwd-unparsed" })
       placement.cwd = yield* fs.realPath(path.resolve(placement.cwd, tokens[1])).pipe(
