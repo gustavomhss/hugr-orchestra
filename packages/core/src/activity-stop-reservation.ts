@@ -19,7 +19,7 @@ export function make(database: Database.Interface) {
         !Array.isArray(input.targets) || !input.targets.length || input.targets.length > 1024 ||
         input.targets.some((target, index) => !target || !validID(target.recordID) || !validID(target.treeID) || !validID(target.generation) ||
           (index > 0 && input.targets[index - 1]!.recordID >= target.recordID) || !Array.isArray(target.members) ||
-          !target.members.length || target.members.length > 1024 || target.members.some((member, i) =>
+          !target.members.length || target.members.length > 1024 || target.members.some((member: string, i: number) =>
             !/^[1-9][0-9]{0,9}:[1-9][0-9]{0,19}$/.test(member) || (i > 0 && target.members[i - 1]! >= member))) ||
         new Set(input.targets.map((target) => target.treeID)).size !== input.targets.length ||
         new Set(input.targets.flatMap((target) => target.members)).size !== input.targets.flatMap((target) => target.members).length)
