@@ -177,7 +177,7 @@ async function publishSnapshot(directory: string, sourceRevision: string, source
       sourceRevision,
       units: [
         {
-          unit: { level: "file", id: anchor, grounding: null },
+          unit: { level: "module", id: anchor, grounding: sourceBlob },
           sourceBlobs: { [anchor]: sourceBlob },
           pack: {
             unit: "TUI diagnostic fixture.",
