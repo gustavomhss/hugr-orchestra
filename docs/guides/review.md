@@ -237,8 +237,10 @@ uses Deep and returns captured evidence, findings with confidence, and a `report
 Each entry is pending and records the question, why it needs human judgment, and an optional finding ID.
 Use the list to resolve ownership, interpretation or missing evidence outside the review. The report
 carries no certification or developer scores. Its coverage lists OPA, Kyverno, ORT and axe-core as
-unexamined. Compliance runs no audit variants. A fix review rechecks selected findings and preserves
-the predecessor report, including its pending decisions.
+unexamined. The compliance lead can load the cyber, AI Act, accessibility, licensing and evidence
+skills relevant to the brief alongside the existing privacy and controls guidance. Missing source text,
+applicability and reporting questions go in the pending list. Compliance runs no audit variants.
+A fix review rechecks selected findings and preserves the predecessor report, including its pending decisions.
 
 Artifact behavioral evaluation remains unexamined without owner permission.
 

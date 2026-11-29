@@ -144,7 +144,11 @@ export function reportSkills(profile: string): string[] {
   if (profile === "diligence") return ["lucy-audit-diligence", ...REPORT_TECHNIQUES, "lucy-audit-forensics"]
   if (profile === "artifact") return ["lucy-review-artifact"]
   if (profile === "compliance")
-    return ["lucy-audit-compliance", "lucy-audit-compliance-privacy", ...REPORT_TECHNIQUES]
+    return [
+      "lucy-audit-compliance", "lucy-audit-compliance-privacy",
+      "lucy-audit-compliance-cyber", "lucy-audit-compliance-ai-act", "lucy-audit-compliance-accessibility-law",
+      "lucy-audit-compliance-licensing", "lucy-audit-compliance-evidence", ...REPORT_TECHNIQUES,
+    ]
   return []
 }
 
