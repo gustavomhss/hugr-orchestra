@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test"
+import { createHash } from "node:crypto"
 import { mkdtemp, readFile, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
@@ -31,6 +32,28 @@ test("isolated restore accepts a hyphenated migration id", async () => {
   await restoreIsolatedDatabase(file)
 
   expect(await readFile(file, "utf8")).toBe("pre")
+})
+
+test("isolated restore verifies the retained snapshot before moving the live database", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "isolated-restore-"))
+  const file = join(dir, "proof.sqlite")
+  const id = "b1c713de-721a-4bdc-9f80-fe4fb38c775d"
+  const name = `proof.sqlite.backup-${id}`
+  const pre = "pre-migration"
+  await writeFile(file, "live")
+  await writeFile(join(dir, name), pre)
+  await expect(restoreIsolatedDatabase(file, { requirePin: true })).rejects.toThrow("ISOLATED_DB_BACKUP_MANIFEST")
+  expect(await readFile(file, "utf8")).toBe("live")
+  const pin = { id, name, bytes: pre.length, sha256: createHash("sha256").update(pre).digest("hex") }
+  await writeFile(`${file}.migration-backups.json`, JSON.stringify({
+    version: 1, active: null, currentBaselinePin: { ...pin, sha256: "0".repeat(64) },
+  }))
+  await expect(restoreIsolatedDatabase(file, { requirePin: true })).rejects.toThrow("ISOLATED_DB_BACKUP_IDENTITY")
+  expect(await readFile(file, "utf8")).toBe("live")
+
+  await writeFile(`${file}.migration-backups.json`, JSON.stringify({ version: 1, active: null, currentBaselinePin: pin }))
+  await restoreIsolatedDatabase(file, { requirePin: true })
+  expect(await readFile(file, "utf8")).toBe(pre)
 })
 
 test("holding back the last single-table migration leaves that table pending", async () => {
@@ -87,4 +110,19 @@ test("isolated restore refuses a missing, extra, or unnamed backup", async () =>
   await writeFile(named, "live")
   await writeFile(`${named}.backup-has space-3`, "x")
   await expect(restoreIsolatedDatabase(named)).rejects.toThrow("ISOLATED_DB_BACKUP_NAME")
+})
+
+test("holding back the data migration refuses unrelated history before changing the journal", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "isolated-restore-"))
+  const file = join(dir, "proof.sqlite")
+  const db = new Database(file)
+  db.run("CREATE TABLE migration (id text PRIMARY KEY, time_completed integer NOT NULL)")
+  db.run("INSERT INTO migration VALUES ('20261130000000_hold_interrupted_sessions', 1)")
+  db.run("CREATE TABLE session_message (id text)")
+  db.run("INSERT INTO session_message VALUES ('existing')")
+  db.close()
+  await expect(holdBackLastMigration(file)).rejects.toThrow("ISOLATED_DB_MIGRATION_UNSUPPORTED_STATE")
+  const opened = new Database(file)
+  expect(opened.query("SELECT id FROM migration").get()).toEqual({ id: "20261130000000_hold_interrupted_sessions" })
+  opened.close()
 })

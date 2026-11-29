@@ -223,14 +223,13 @@ describe("CatalogV2", () => {
         },
       })
 
-      // One read for the catalog's virtual entries and one inside Integration.list; it used to be three.
       const providers = yield* catalog.provider.available()
-      expect(reads.count).toBe(2)
+      expect(reads.count).toBe(1)
       expect(providers.map((provider) => provider.id)).toEqual([providerID, virtualID])
 
       reads.count = 0
       const models = yield* catalog.model.available()
-      expect(reads.count).toBe(2)
+      expect(reads.count).toBe(1)
       expect(models.map((model) => `${model.providerID}/${model.id}`).sort()).toEqual(
         [`${providerID}/m`, `${virtualID}/m`].sort(),
       )

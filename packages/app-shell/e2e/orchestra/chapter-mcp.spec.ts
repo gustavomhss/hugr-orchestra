@@ -1,4 +1,4 @@
-import { expect, test, type Page, type Response, type Route } from "@playwright/test"
+import { expect, test, type Page, type Request, type Route } from "@playwright/test"
 import { expandAdvanced } from "./compact-navigation.fixture"
 
 const serverA = "http://127.0.0.1:4096"
@@ -41,7 +41,7 @@ function fixture() {
     configError: false,
     loadError: false,
     actionError: false,
-    beforeList: undefined as ((url: URL) => Promise<void>) | undefined,
+    beforeList: undefined as ((url: URL, request: Request) => Promise<void>) | undefined,
     beforeAction: undefined as (() => Promise<void>) | undefined,
   }
 }
@@ -370,31 +370,44 @@ test("same directory and MCP name stay isolated across profiles, including late 
   await expect(row(page, "only-b")).toHaveCount(0)
 
   const listGate = Promise.withResolvers<void>()
-  state.beforeList = (url) => (url.origin === serverA ? listGate.promise : Promise.resolve())
-  const lateLists: Promise<unknown>[] = []
-  const completed = (response: Response) => {
-    if (new URL(response.url()).origin === serverA && new URL(response.url()).pathname === "/api/mcp")
-      lateLists.push(response.finished())
+  const gatedLists = new Map<Request, ReturnType<typeof Promise.withResolvers<"finished" | "failed">>>()
+  const finished = (request: Request) => gatedLists.get(request)?.resolve("finished")
+  const failed = (request: Request) => gatedLists.get(request)?.resolve("failed")
+  page.on("requestfinished", finished)
+  page.on("requestfailed", failed)
+  state.beforeList = (url, request) => {
+    if (url.origin !== serverA) return Promise.resolve()
+    gatedLists.set(request, Promise.withResolvers<"finished" | "failed">())
+    return listGate.promise
   }
-  page.on("response", completed)
-  const previousLists = state.requests.filter(
-    (r) => new URL(r.url).origin === serverA && new URL(r.url).pathname === "/api/mcp",
-  ).length
   await page.reload()
   await expect(page.getByRole("status")).toHaveText("Loading MCP servers…")
+  await expect.poll(() => gatedLists.size).toBeGreaterThan(0)
   await chooseProfile(page, "Profile B")
   await expect(row(page, "only-b")).toBeVisible()
   await expect(row(page, "shared")).toHaveAttribute("data-status", "disabled")
-  const pendingLists =
-    state.requests.filter((r) => new URL(r.url).origin === serverA && new URL(r.url).pathname === "/api/mcp").length -
-    previousLists
-  expect(pendingLists).toBeGreaterThan(0)
+  // Capture only the requests held before the switch; reconnects can issue more lists later.
+  const pendingLists = [...gatedLists.entries()]
+  expect(pendingLists.length).toBeGreaterThan(0)
   state.inventory[serverA] = { "late-a": { status: "failed", error: "Old profile result" } }
   listGate.resolve()
-  // The mock event stream reconnects, so the app may list again after the gate opens; wait for at least the gated lists.
-  await expect.poll(() => lateLists.length).toBeGreaterThanOrEqual(pendingLists)
-  await Promise.all(lateLists)
-  page.off("response", completed)
+  const outcomes = await Promise.all(pendingLists.map(async ([request, completion]) => ({
+    request,
+    outcome: await completion.promise,
+  })))
+  for (const result of outcomes) {
+    if (result.outcome === "failed") expect(result.request.failure()?.errorText).toMatch(/abort|cancel/i)
+    if (result.outcome === "finished") expect((await result.request.response())?.status()).toBe(200)
+  }
+  // Require delivery of a stale payload so cancellation alone cannot satisfy the isolation check.
+  const delivered = outcomes.find((result) => result.outcome === "finished")
+  expect(delivered).toBeDefined()
+  const staleResponse = await delivered!.request.response()
+  expect(await staleResponse!.json()).toMatchObject({
+    data: expect.arrayContaining([{ name: "late-a", status: { status: "failed", error: "Old profile result" } }]),
+  })
+  page.off("requestfinished", finished)
+  page.off("requestfailed", failed)
   await expect(page.locator("[data-mcp-name]")).toHaveCount(2)
   await expect(row(page, "only-b")).toBeVisible()
   await expect(row(page, "late-a")).toHaveCount(0)
@@ -617,7 +630,7 @@ async function setup(page: Page, state: ReturnType<typeof fixture>) {
     if (path === "/api/mcp/entries") return json(route, { location, data: state.entries[url.origin] })
     if (path === "/api/mcp/tools") return json(route, { location, data: state.tools[url.origin] })
     if (path === "/api/mcp") {
-      await state.beforeList?.(url)
+      await state.beforeList?.(url, route.request())
       // A defect is an undeclared 500, which the client reports without a body.
       if (state.loadError) return json(route, { name: "UnknownError", data: { message: "Unexpected" } }, 500)
       return json(route, {

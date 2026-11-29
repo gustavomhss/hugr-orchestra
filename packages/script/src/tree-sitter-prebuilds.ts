@@ -316,7 +316,12 @@ function rebuildPackage(root: string, dir: string, files: string[], machine: num
   // gyp also stamps targets of dependency .gyp files outside the tree (node-addon-api) into the package directory.
   const before = new Set(entries(dir))
   try {
-    const result = spawnSync("node", [gyp, "rebuild", "--release", "--jobs=max"], { cwd: dir, stdio: "inherit" })
+    // This fresh build has no incremental state. MSBuild's C++ file tracker can crash with isolated Windows profiles.
+    const result = spawnSync("node", [gyp, "rebuild", "--release", "--jobs=max"], {
+      cwd: dir,
+      stdio: "inherit",
+      env: process.platform === "win32" ? { ...process.env, TrackFileAccess: "false" } : undefined,
+    })
     if (result.status !== 0)
       throw new Error(`TREE_SITTER_REBUILD_FAILED: node-gyp exited ${result.status} in ${dir}`, { cause: result.error })
     const outputs = nodeFiles(path.join(build, "Release"))

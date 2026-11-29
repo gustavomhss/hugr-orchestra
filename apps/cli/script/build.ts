@@ -4,7 +4,6 @@ import { $ } from "bun"
 import { lstat, realpath, rm } from "fs/promises"
 import path from "path"
 import { namedTargets } from "./targets"
-import { buildGenesis } from "./genesis/build"
 import { WorkspacePaths } from "@orchestra/script/workspace-paths"
 import { validateInstallLock } from "@orchestra/script/ci-install-lock"
 
@@ -45,6 +44,7 @@ const { modelsData } = await import("./generate")
 const { copyOmni, resolveOmni } = await import("@orchestra/script/omni")
 const { copyTreeSitter, resolveTreeSitter } = await import("@orchestra/script/tree-sitter-prebuilds")
 const { RipgrepBundle } = await import("@orchestra/core/ripgrep/bundle")
+const { buildGenesis } = await import("./genesis/build")
 const { leanNotices } = await import("./lean-notices")
 const { packagedSkills } = await import("./packaged-skills")
 const skillTrees = await packagedSkills()

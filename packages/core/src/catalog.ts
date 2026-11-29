@@ -222,19 +222,18 @@ const layer = Layer.effect(
       return entries
     })
 
-    // These take the virtual entries as input so one request reads credentials once
-    // instead of once per helper (credentials.all hits the DB and decrypts).
-    const availableProviders = Effect.fn("CatalogV2.provider.availableWith")(function* (
-      virtuals: ProviderRecord[],
-      loaded?: ReadonlyArray<Credential.Info>,
-    ) {
+    // Use the same credential snapshot for both base and virtual provider availability.
+    const availability = Effect.fn("CatalogV2.availability")(function* () {
+      const loaded = yield* credentials.all()
+      const virtuals = yield* virtualEntries(loaded)
       const virtualIDs = new Set(virtuals.map((entry) => entry.provider.id))
       const active = new Map((yield* integrations.list(loaded)).map((integration) => [integration.id, integration]))
       const base = Array.fromIterable(state.get().providers.values()).map((record) => record.provider)
-      return [...base, ...virtuals.map((entry) => entry.provider)].filter((provider) => {
+      const providers = [...base, ...virtuals.map((entry) => entry.provider)].filter((provider) => {
         if (virtualIDs.has(provider.id)) return !provider.disabled
         return available(provider, active.get(provider.integrationID ?? Integration.ID.make(provider.id)))
       })
+      return { providers, virtuals }
     })
 
     const projectModels = (virtuals: ProviderRecord[]) =>
@@ -268,7 +267,7 @@ const layer = Layer.effect(
         }),
 
         available: Effect.fn("CatalogV2.provider.available")(function* () {
-          return yield* availableProviders(yield* virtualEntries())
+          return (yield* availability()).providers
         }),
       },
 
@@ -290,10 +289,9 @@ const layer = Layer.effect(
         }),
 
         available: Effect.fn("CatalogV2.model.available")(function* () {
-          const loaded = yield* credentials.all()
-          const virtuals = yield* virtualEntries(loaded)
-          const providers = new Set((yield* availableProviders(virtuals, loaded)).map((provider) => provider.id))
-          return projectModels(virtuals).filter((model) => providers.has(model.providerID) && model.enabled)
+          const available = yield* availability()
+          const providerIDs = new Set(available.providers.map((provider) => provider.id))
+          return projectModels(available.virtuals).filter((model) => providerIDs.has(model.providerID) && model.enabled)
         }),
 
         default: Effect.fn("CatalogV2.model.default")(function* () {

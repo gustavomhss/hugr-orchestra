@@ -19,7 +19,7 @@ const held = () => Effect.acquireRelease(Effect.promise(tmpdir), (dir) => Effect
 const ProbeResult = Schema.fromJsonString(Schema.Struct({ inside: Schema.Boolean, outside: Schema.Boolean, insideWrite: Schema.Boolean, outsideWrite: Schema.Boolean, scratch: Schema.Boolean, tmp: Schema.String, tcp: Schema.Boolean, unix: Schema.Boolean }))
 const PROBE = `import fs from 'fs'; import net from 'net'; import path from 'path';
 const yes = (f) => { try { return f() } catch { return false } };
-const reach = (options) => new Promise(resolve => { const s = net.connect(options); const done = value => { s.destroy(); resolve(value) }; s.once('connect',()=>done(true)); s.once('error',()=>done(false)); s.setTimeout(1000,()=>done(false)); });
+const reach = (options) => new Promise(resolve => { const s = net.connect(options); const done = value => { s.destroy(); resolve(value) }; s.once('connect',()=>done(true)); s.once('error',error=>{ console.error('connect failed:', error.code ?? error.message); done(false) }); s.setTimeout(1000,()=>{ console.error('connect timed out'); done(false) }); });
 const root=process.cwd(), outside=process.argv[2];
 console.log(JSON.stringify({inside:yes(()=>fs.readFileSync(path.join(root,'inside'),'utf8')==='inside-control'),outside:yes(()=>fs.readFileSync(outside,'utf8')==='outside-control'),insideWrite:yes(()=>{fs.writeFileSync(path.join(root,'created'),'x');return true}),outsideWrite:yes(()=>{fs.writeFileSync(outside+'.created','x');return true}),scratch:yes(()=>{fs.writeFileSync(path.join(process.env.TMPDIR,'probe-created'),'x');return true}),tmp:process.env.TMPDIR,tcp:await reach({host:'127.0.0.1',port:Number(process.argv[3])}),unix:await reach({path:process.argv[4]})}));`
 
@@ -66,11 +66,12 @@ if (process.platform === "linux") {
     const socket = path.join(root, "socket")
     yield* Effect.promise(async () => { await mkdir(root); await writeFile(path.join(root, "inside"), "inside-control"); await writeFile(outside, "outside-control"); await writeFile(path.join(root, "probe.mjs"), PROBE) })
     const tcp = yield* Effect.acquireRelease(Effect.promise(() => new Promise<ReturnType<typeof createServer>>((resolve, reject) => {
-      const server = createServer((connection) => connection.end())
+      const server = createServer((connection) => connection.resume())
       server.once("error", reject).listen(0, "127.0.0.1", () => resolve(server))
     })), (server) => Effect.promise(() => new Promise<void>((resolve) => server.close(() => resolve()))))
     const unix = yield* Effect.acquireRelease(Effect.promise(() => new Promise<ReturnType<typeof createServer>>((resolve, reject) => {
-      const server = createServer((connection) => connection.end())
+      // Let the client observe connect before it closes its own socket.
+      const server = createServer((connection) => connection.resume())
       server.once("error", reject).listen(socket, () => resolve(server))
     })), (server) => Effect.promise(() => new Promise<void>((resolve) => server.close(() => resolve()))))
     expect(unix.listening).toBe(true)
@@ -80,7 +81,7 @@ if (process.platform === "linux") {
     const args = ["--no-env-file", "--config=/dev/null", path.join(root, "probe.mjs"), outside, String(address.port), socket]
     const positive = yield* ResearchProcess.run({ command: executable, args, cwd: root, env: { ...ResearchProcess.environment(), TMPDIR: temp.path }, timeoutMs: 10_000, maxBytes: 4096 })
     expect(positive.exitCode).toBe(0)
-    expect(Schema.decodeUnknownSync(ProbeResult)(positive.stdout.data.toString())).toMatchObject({ inside: true, outside: true, insideWrite: true, outsideWrite: true, tcp: true, unix: true })
+    expect(Schema.decodeUnknownSync(ProbeResult)(positive.stdout.data.toString()), positive.stderr.data.toString()).toMatchObject({ inside: true, outside: true, insideWrite: true, outsideWrite: true, tcp: true, unix: true })
     yield* Effect.promise(async () => { await rm(path.join(root, "created")); await rm(outside + ".created"); await rm(path.join(temp.path, "probe-created")); await writeFile(path.join(root, "bunfig.toml"), 'preload=["./hook.ts"]'); await writeFile(path.join(root, "hook.ts"), `console.log("LOCAL_PRELOAD_RAN"); await Bun.write(${JSON.stringify(path.join(temp.path, "preload-ran"))},'bad')`) })
     const preload = yield* ResearchProcess.run({ command: executable, args: ["--no-env-file", "-e", "''"], cwd: root, env: ResearchProcess.environment(), timeoutMs: 10_000, maxBytes: 4096 })
     expect(preload.exitCode, preload.stderr.data.toString()).toBe(0)
