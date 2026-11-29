@@ -1,6 +1,6 @@
 import type { ActivityMonitor } from "@orchestra/schema/activity-monitor"
 import type { ActivityFreeze } from "@orchestra/schema/activity-freeze"
-import { For, Show, createEffect, createMemo, onCleanup, onMount } from "solid-js"
+import { For, Show, createEffect, createMemo, on, onCleanup, onMount } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useLanguage } from "@/context/language"
 import { usePlatform } from "@/context/platform"
@@ -39,6 +39,13 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
   const controller = new AbortController()
   let freezeRead = 0
   let availabilityRead = 0
+  let firstSnapshot = true
+  let cpuFollowup: ReturnType<typeof setTimeout> | undefined
+  createEffect(on(sdk, () => {
+    clearTimeout(cpuFollowup)
+    firstSnapshot = true
+    setState({ snapshot: undefined, failure: undefined })
+  }, { defer: true }))
   const age = (sampledAt: number | undefined) => {
     const value = readingAge({
       sampledAt,
@@ -186,22 +193,34 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
 
   async function refresh(recordID?: string) {
     if (state.busy || controller.signal.aborted) return
+    const client = sdk()
     setState("busy", true)
-    await sdk()
+    await client
       .ready.then(() =>
         recordID
-          ? sdk().orchestra.activity.inspect({ recordID }, { signal: controller.signal })
-          : sdk().orchestra.activity.snapshot({ signal: controller.signal }),
+          ? client.orchestra.activity.inspect({ recordID }, { signal: controller.signal })
+          : client.orchestra.activity.snapshot({ signal: controller.signal }),
       )
       .then(
         (snapshot) => {
-          if (controller.signal.aborted) return
+          if (controller.signal.aborted || sdk() !== client) return
+          if (state.snapshot && state.snapshot.instanceID !== snapshot.instanceID) {
+            clearTimeout(cpuFollowup)
+            firstSnapshot = true
+          }
           const receivedAt = performance.now()
           setState(applySnapshot(snapshot))
           setState({ failure: undefined, receivedAt, now: receivedAt })
+          if (recordID || !firstSnapshot) return
+          firstSnapshot = false
+          if (snapshot.cpu || document.hidden) return
+          // The server needs at least 250 ms between cumulative CPU samples.
+          cpuFollowup = setTimeout(() => {
+            if (!document.hidden && sdk() === client && !state.snapshot?.cpu) void refresh()
+          }, 350)
         },
         (error: unknown) => {
-          if (controller.signal.aborted) return
+          if (controller.signal.aborted || sdk() !== client) return
           console.error("[activity] process snapshot read failed", error)
           setState("failure", recordID ? "inspection" : "snapshot")
         },
@@ -223,7 +242,10 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
       clearInterval(tick)
     })
   })
-  onCleanup(() => controller.abort())
+  onCleanup(() => {
+    clearTimeout(cpuFollowup)
+    controller.abort()
+  })
 
   return (
     <div aria-busy={state.busy}>

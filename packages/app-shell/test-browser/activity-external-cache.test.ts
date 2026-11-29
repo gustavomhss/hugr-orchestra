@@ -57,6 +57,41 @@ test("the empty Trees ledger measures the declared cache only on explicit reques
   }
 })
 
+test("partial declared cache readings show observed bytes in the table and preserve the complete total", async () => {
+  const app = await mount()
+  const path = "/fixture/orchestra-cache"
+  const root = { id: "cache", path } as const
+  const attempt = {
+    state: "partial", startedAt: 2_500, sampledAt: 3_000, observedBytes: 64,
+    entries: 3, issueCount: 1, issues: [{ path, reason: "limit" }],
+  } as const
+  const declared = () => row(app.panel(), path)
+  try {
+    app.setCacheRoot({ ...root, attempt })
+    await until("cache action on empty Trees", () => text(app.panel()).includes("Read cache usage"))
+    app.button("Read cache usage").click()
+    ;(await app.call(0, "GET", cachePath)).respond(snapshot({ records: [] }))
+    await until("first partial value in State", () => {
+      const line = declared()
+      return !!line && column(line, "State") === "Partial · Observed bytes 64 B · Entries 3"
+    })
+    expect(column(declared()!, "Logical")).toBe("unread")
+
+    app.setCacheRoot({ ...root, logical: { bytes: 321, sampledAt: 2_000 },
+      attempt: { ...attempt, observedBytes: 128, entries: 5 },
+    })
+    app.button("Read disk usage").click()
+    await until("retry shows observed bytes and previous complete total", () => {
+      const line = declared()
+      return !!line && column(line, "Logical") === "321 B" &&
+        column(line, "State") === "Partial · Observed bytes 128 B · Entries 5"
+    })
+    expect(app.diskCalls).toEqual(["POST /api/activity/disk/cache/read", "POST /api/activity/disk/cache/read"])
+  } finally {
+    app.dispose()
+  }
+})
+
 test("Cache reports unavailable external cache inventory on entry", async () => {
   const app = await mount()
   try {

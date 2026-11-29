@@ -155,6 +155,7 @@ for (const labels of cases) {
         const cpu = text(app.host.querySelector(".activity-cpu")!)
         return cpu.includes(labels.cpu) && cpu.includes(labels.unread)
       })
+      const firstSampleAt = performance.now()
       first.respond(base)
       await until("unread tree rows", () => app.host.querySelectorAll("tbody tr").length === 2)
       const rows = () => [...app.host.querySelectorAll<HTMLTableRowElement>("tbody tr")]
@@ -164,10 +165,11 @@ for (const labels of cases) {
       }
       expect(footprint()).toBe(labels.unread)
       expect(text(app.host.querySelector(".activity-cpu")!)).toContain(labels.unread)
-      const refresh = [...app.host.querySelectorAll("button")].find((button) => text(button) === labels.refresh)!
-      await until("refresh ready", () => !refresh.disabled)
-      refresh.click()
-      ;(await app.call(1, "/api/activity")).respond(measured)
+      const followup = await app.call(1, "/api/activity")
+      const delay = performance.now() - firstSampleAt
+      expect(delay).toBeGreaterThanOrEqual(250)
+      expect(delay).toBeLessThan(1_800)
+      followup.respond(measured)
       await until("host CPU", () => text(app.host.querySelector(".activity-cpu")!).includes("50.0%"))
       expect(text(app.host.querySelector(".activity-cpu")!)).toContain("node.os.cpus")
       expect(text(app.host.querySelector(".activity-cpu")!)).toContain(labels.window)
@@ -220,6 +222,18 @@ for (const labels of cases) {
   })
 }
 
+test("leaving Trees cancels its pending first CPU follow-up", async () => {
+  const app = mount("en")
+  try {
+    ;(await app.call(0, "/api/activity")).respond(base)
+    await until("first snapshot rendered", () => app.host.querySelectorAll("tbody tr").length === 2)
+  } finally {
+    app.dispose()
+  }
+  await Bun.sleep(500)
+  expect(app.calls).toHaveLength(1)
+})
+
 for (const labels of cases) {
   test(`footprint displays the server reading and hypothesis (${labels.locale})`, async () => {
     const app = mount(labels.locale)
@@ -234,7 +248,7 @@ for (const labels of cases) {
         hypothesis: "compatible-with-logical-leak" as const,
       },
     }
-    const reading = { ...base, records: [measuredRecord, base.records[1]!] }
+    const reading = { ...measured, records: [measuredRecord, base.records[1]!] }
     try {
       ;(await app.call(0, "/api/activity")).respond(reading)
       await until("footprint reading", () => app.host.querySelectorAll("tbody tr").length === 2)
@@ -324,7 +338,7 @@ test("the selected Linux member offers suspend and resume after the manual read"
   })
   const button = (scope: ParentNode, name: string) => [...scope.querySelectorAll("button")].find((item) => text(item) === name)
   try {
-    ;(await app.call(0, "/api/activity")).respond(base)
+    ;(await app.call(0, "/api/activity")).respond(measured)
     await until("tree rows", () => app.host.querySelectorAll("details").length === 2)
     const [selected, sibling] = app.host.querySelectorAll<HTMLDetailsElement>("tbody details")
     selected!.querySelector("summary")!.click()

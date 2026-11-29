@@ -68,7 +68,9 @@ export async function mount(initialLocale: Locale = "en") {
   const calls: ReturnType<typeof intercepted>[] = []
   const diskCalls: string[] = []
   const unexpected: string[] = []
-  let treesRead = false
+  let cacheRoot: ActivityMonitor.DiskSnapshot["roots"][number] = {
+    id: "cache", path: "/fixture/orchestra-cache", logical: { bytes: 321, sampledAt: 1_000 },
+  }
   const transport = Object.assign(
     (input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) => {
       const request = new Request(input, init)
@@ -91,11 +93,10 @@ export async function mount(initialLocale: Locale = "en") {
           instanceID: "disk",
           readAt: 3000,
           source: "node.fs.lstat",
-          roots: [{ id: "cache", path: "/fixture/orchestra-cache", logical: { bytes: 321, sampledAt: 1000 } }],
+          roots: [cacheRoot],
         }))
       }
-      if (pathname === "/api/activity" && request.method === "GET" && !treesRead) {
-        treesRead = true
+      if (pathname === "/api/activity" && request.method === "GET") {
         return Promise.resolve(
           Response.json({
             instanceID: "trees",
@@ -104,6 +105,7 @@ export async function mount(initialLocale: Locale = "en") {
             coverage: "server-pipe-spawns",
             retired: 0,
             records: [],
+            cpu: { source: "node.os.cpus", percent: 50, windowMs: 350, sampledAt: 3_000 },
           }),
         )
       }
@@ -161,6 +163,9 @@ export async function mount(initialLocale: Locale = "en") {
     diskCalls,
     panel,
     tabs,
+    setCacheRoot(root: ActivityMonitor.DiskSnapshot["roots"][number]) {
+      cacheRoot = root
+    },
     switchServer: (name: string) => setActive(server(name)),
     select(name: string) {
       const tab = tabs().find((item) => item.textContent?.trim() === name)

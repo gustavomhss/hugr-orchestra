@@ -69,6 +69,8 @@ Select **Read use proof** on a registered worktree to run the available check fo
 
 **Trees** reads the ledger of pipe processes observed through this server process’s Omni spawner since startup. It refreshes the ledger and host CPU reading every two seconds while visible, without querying OS process membership. The initial inventory does not include processes already running before this server started, native collection calls, terminals or desktop processes.
 
+If the first snapshot has no CPU percentage, Trees requests one more snapshot after a short sampling interval. This can display host CPU while the process ledger is still empty.
+
 When the ledger is empty, **Read cache usage** opens Cache and measures the selected server’s declared Orchestra cache directory. Opening Cache through its tab still shows the last reading until you explicitly request a new one.
 
 On Linux Desktop, an owned sidecar with the protected custody service and an isolated executable profile can offer **Stop matching isolated trees…** for a nonempty name filter. The action covers the current sidecar's isolated cohort. A native confirmation shows which members will stop and which will keep running. Cancel leaves both groups running. The action requires a current sidecar and a live custody service. If Omni cannot confirm an exit, Trees reports an uncertain outcome.
@@ -216,7 +218,7 @@ These tabs list the server's declared Orchestra cache directory, temporary direc
 
 Each walk admits up to 10,000 entries, depth 64 and a cooperative two-second budget. Filesystem calls can take longer; the walk checks elapsed time between operations and marks an exceeded budget as partial. Symbolic links, unsupported entries, failures, detected path changes and numeric overflow leave explicit unread scopes. The details list the first 32 scopes and the full issue count. A limit recorded at the root covers all descendants the walk could not finish.
 
-**Logical** holds only the last complete sum of regular-file lengths per path; hardlink paths each contribute their length. Empty, successfully read directories can produce zero. A partial retry shows its observed bytes separately and preserves the prior complete value with its original age. Before any complete reading, Logical and Age remain **unread**. These are metadata reading windows, not atomic filesystem snapshots or cleanup proofs. Changes racing metadata calls cannot be treated as a stable file identity for an action.
+**Logical** holds only the last complete sum of regular-file lengths per path; hardlink paths each contribute their length. Empty, successfully read directories can produce zero. A partial read shows its observed bytes and entry count in the **State** column and preserves the prior complete value with its original age. Before any complete reading, Logical and Age remain **unread**. These are metadata reading windows, not atomic filesystem snapshots or cleanup proofs. Changes racing metadata calls cannot be treated as a stable file identity for an action.
 
 Owner stays empty, Unique stays **not collapsed** and Use check stays **unproved**. These measurements do not establish allocated, unique or reclaimable space. They do not cover external caches, unregistered roots or other temporary files, and do not offer cleanup. The memory ceiling does not see these paths.
 

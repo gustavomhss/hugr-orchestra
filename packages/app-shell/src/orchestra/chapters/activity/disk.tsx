@@ -126,13 +126,14 @@ export function ActivityDisk(props: { rootID: ActivityMonitor.DiskRootID; query:
                       <td>{language.t("orchestra.monitor.notCollapsed")}</td>
                       <td>{language.t("orchestra.monitor.unproved")}</td>
                       <td>
-                        {row().attempt
-                          ? language.t(
-                              row().attempt!.state === "complete"
-                                ? "orchestra.monitor.walkComplete"
-                                : "orchestra.monitor.walkPartial",
-                            )
-                          : language.t("orchestra.monitor.unread")}
+                        <Show when={row().attempt} fallback={language.t("orchestra.monitor.unread")}>
+                          {(attempt) => attempt().state === "complete"
+                            ? language.t("orchestra.monitor.walkComplete")
+                            : language.t("orchestra.monitor.walkPartialObserved", {
+                              bytes: attempt().observedBytes,
+                              entries: attempt().entries,
+                            })}
+                        </Show>
                       </td>
                       <td>{age(state.logicalAnchor)}</td>
                     </tr>
@@ -143,12 +144,17 @@ export function ActivityDisk(props: { rootID: ActivityMonitor.DiskRootID; query:
                 {(attempt) => (
                   <div class="mx-note">
                     <p>
-                      {language.t("orchestra.monitor.walkDetails", {
-                        bytes: attempt().observedBytes,
-                        entries: attempt().entries,
-                        age: age(state.attemptAnchor),
-                        issues: attempt().issueCount,
-                      })}
+                      {attempt().state === "complete"
+                        ? language.t("orchestra.monitor.walkDetails", {
+                          bytes: attempt().observedBytes,
+                          entries: attempt().entries,
+                          age: age(state.attemptAnchor),
+                          issues: attempt().issueCount,
+                        })
+                        : language.t("orchestra.monitor.walkPartialDetails", {
+                          age: age(state.attemptAnchor),
+                          issues: attempt().issueCount,
+                        })}
                     </p>
                     <Show when={attempt().issueCount > 0}>
                       <p>{language.t("orchestra.monitor.gapsLimit")}</p>

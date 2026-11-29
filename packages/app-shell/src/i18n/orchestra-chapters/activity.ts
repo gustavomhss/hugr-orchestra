@@ -70,6 +70,9 @@ export const ACTIVITY_COPY = {
     "Manual metadata walks only: up to 10,000 entries, depth 64 and a cooperative 2-second budget per root. OS I/O can take longer. Logical bytes count file lengths per path, including hardlinks. This is a reading window, not an atomic snapshot, unique space, reclaimable space or a use check. Only named roots are covered; other temporary files remain unread. The memory ceiling does not see paths.",
   "orchestra.monitor.walkComplete": "walk complete",
   "orchestra.monitor.walkPartial": "walk partial",
+  "orchestra.monitor.walkPartialObserved": "Partial · Observed bytes {{bytes}} B · Entries {{entries}}",
+  "orchestra.monitor.walkPartialDetails":
+    "Latest attempt · Age {{age}} · Gaps {{issues}}. Partial observations do not replace the last complete logical reading.",
   "orchestra.monitor.walkDetails":
     "Latest attempt · Observed bytes {{bytes}} B · Entries {{entries}} · Age {{age}} · Gaps {{issues}}. Partial observations do not replace the last complete logical reading.",
   "orchestra.monitor.gapsLimit":
@@ -316,6 +319,9 @@ export const ACTIVITY_COPY_BR: Record<keyof typeof ACTIVITY_COPY, string> = {
     "Caminhadas manuais de metadados: até 10.000 entradas, profundidade 64 e orçamento cooperativo de 2 segundos por raiz. Operações de E/S podem demorar mais. Bytes lógicos contam o tamanho dos arquivos por caminho, incluindo hardlinks. É uma janela de leitura, não um snapshot atômico, espaço único, espaço recuperável ou verificação de uso. Apenas raízes nomeadas são cobertas; outros arquivos temporários continuam não lidos. O teto de memória não vê caminhos.",
   "orchestra.monitor.walkComplete": "caminhada completa",
   "orchestra.monitor.walkPartial": "caminhada parcial",
+  "orchestra.monitor.walkPartialObserved": "Parcial · Bytes observados {{bytes}} B · Entradas {{entries}}",
+  "orchestra.monitor.walkPartialDetails":
+    "Última tentativa · Idade {{age}} · Lacunas {{issues}}. Observações parciais não substituem a última leitura lógica completa.",
   "orchestra.monitor.walkDetails":
     "Última tentativa · Bytes observados {{bytes}} B · Entradas {{entries}} · Idade {{age}} · Lacunas {{issues}}. Observações parciais não substituem a última leitura lógica completa.",
   "orchestra.monitor.gapsLimit":
