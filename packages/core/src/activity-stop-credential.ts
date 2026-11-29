@@ -1,6 +1,7 @@
 export * as ActivityStopCredential from "./activity-stop-credential"
 
 import { randomBytes } from "node:crypto"
+import { ActivityStopLocalTrust } from "./activity-stop-local-trust"
 
 export type Identity = { readonly pid: number; readonly startTicks: string }
 export type Scope = Identity & {
@@ -75,14 +76,5 @@ function validScope(scope: Scope) {
 }
 
 async function isLive(identity: Identity) {
-  if (process.platform !== "linux") return false
-  try {
-    const stat = await Bun.file(`/proc/${identity.pid}/stat`).text()
-    const end = stat.lastIndexOf(")")
-    if (end < 0 || stat.slice(0, stat.indexOf(" ")) !== String(identity.pid)) return false
-    const fields = stat.slice(end + 2).trim().split(/\s+/)
-    return fields.length >= 20 && fields[0] !== "Z" && fields[0] !== "X" && fields[19] === identity.startTicks
-  } catch {
-    return false
-  }
+  return await ActivityStopLocalTrust.processBirth(identity.pid) === identity.startTicks
 }

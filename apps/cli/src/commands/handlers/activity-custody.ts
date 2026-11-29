@@ -3,7 +3,6 @@ import { chmod, lstat, mkdir, open, readFile, statfs } from "node:fs/promises"
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http"
 import type { Socket } from "node:net"
 import path from "node:path"
-import { ActivityPrivateChannel } from "@orchestra/schema/activity-private-channel"
 
 const usage = "orchestra-activity-custody --root <absolute path> --socket </run/.../custody.sock>"
 const diskFilesystems = new Set([0xef53, 0x58465342, 0x9123683e]) // ext, XFS, Btrfs
@@ -76,6 +75,7 @@ export async function launch(args: readonly string[]) {
   const { ActivityArmObjects } = await import("@orchestra/core/activity-arm-objects")
   const { ActivityCustodyProvision } = await import("@orchestra/core/activity-custody-provision")
   const { ActivityStopCredential } = await import("@orchestra/core/activity-stop-credential")
+  const { ActivityStopBootstrap } = await import("@orchestra/core/activity-stop-bootstrap")
   const { ActivityPrivateChannelServer } = await import("@orchestra/server/activity-private-channel")
   const { LayerNode } = await import("@orchestra/core/effect/layer-node")
   const { AppProcess } = await import("@orchestra/core/process")
@@ -127,7 +127,8 @@ export async function launch(args: readonly string[]) {
       connectionsCheckingInterval: 1_000,
       maxHeaderSize: 8_192,
     }, (input, output) => {
-      const task = respond(input, output, extension.handler, ActivityPrivateChannelServer.maxBodyBytes, readPeer, peers)
+      const task = respond(input, output, extension.handler, ActivityPrivateChannelServer.maxBodyBytes,
+        input.url === ActivityStopBootstrap.consumePath ? readPeer : undefined, peers)
         .finally(() => requests.delete(task))
       requests.add(task)
     })
@@ -168,9 +169,9 @@ async function respond(
   const abort = new AbortController()
   output.once("close", () => abort.abort())
   try {
-    const handle: unknown = input.url === ActivityPrivateChannel.stopCredentialConsumePath ? Reflect.get(input.socket, "_handle") : undefined
+    const handle: unknown = readPeer ? Reflect.get(input.socket, "_handle") : undefined
     const handleFD: unknown = handle && typeof handle === "object" ? Reflect.get(handle, "fd") : undefined
-    const fd: unknown = handleFD ?? (input.url === ActivityPrivateChannel.stopCredentialConsumePath ? Reflect.get(input.socket, "fd") : undefined)
+    const fd: unknown = handleFD ?? (readPeer ? Reflect.get(input.socket, "fd") : undefined)
     const peer = typeof fd === "number" && readPeer ? readPeer(fd) : undefined
     const size = input.headers["content-length"]
     if (input.method !== "POST" || !input.url?.startsWith("/") || input.headers["transfer-encoding"] ||
