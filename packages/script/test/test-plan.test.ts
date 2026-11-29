@@ -6,6 +6,7 @@ import { appBrowserAnchors, balance, coreShards, desktopAnchors, desktopBins, de
 const registry: { modules: { kind: string; scope: string; name: string }[] } = JSON.parse(
   readFileSync(new URL("../../../script/module-registry.json", import.meta.url), "utf8"),
 )
+const linuxMaestroShards = packageShards(JSON.parse(readFileSync(new URL("../src/test-timings.json", import.meta.url), "utf8")) as Timings, "modules/maestro/coordination", "linux")
 
 describe("test shard planner", () => {
   test("every core matrix entry uses the default eight-minute step", () => {
@@ -22,6 +23,7 @@ describe("test shard planner", () => {
     const packages = [...registry.modules.filter((entry) => entry.kind === "bun" && entry.scope === ".").map((entry) => entry.name), "@orchestra/future-package"]
     const maestroWindows = packageShards(JSON.parse(readFileSync(new URL("../src/test-timings.json", import.meta.url), "utf8")) as Timings, "modules/maestro/coordination", "windows")
     for (const [platform, host] of [["linux", "ubuntu-24.04"], ["windows", "windows-latest"]] as const) {
+      const maestroShards = platform === "linux" ? linuxMaestroShards : maestroWindows
       const lanes = [
         { part: "core", filters: "--filter=@orchestra/core" },
         ...packageLanes(platform, host),
@@ -33,11 +35,11 @@ describe("test shard planner", () => {
           const included = filters.filter((filter) => !filter.startsWith("!"))
           return (included.length === 0 || included.includes(name)) && !filters.includes(`!${name}`)
         }).map((lane) => lane.part)
-        expect(selected).toHaveLength(name === "@orchestra/desktop" || platform === "windows" && name === "@orchestra/app" ? 4 : platform === "windows" && name === "@orchestra/atlas-boundary" ? 2 : platform === "windows" && name === "@orchestra/maestro" ? maestroWindows : platform === "windows" && name === "@orchestra/httpapi-codegen" ? 0 : 1)
+        expect(selected).toHaveLength(name === "@orchestra/desktop" || platform === "windows" && name === "@orchestra/app" ? 4 : platform === "windows" && name === "@orchestra/atlas-boundary" ? 2 : name === "@orchestra/maestro" ? maestroShards : platform === "windows" && name === "@orchestra/httpapi-codegen" ? 0 : 1)
         if (name === "@orchestra/script")
           expect(selected).toEqual([platform === "linux" ? "packages-libs" : `windows-${name.slice("@orchestra/".length)}`])
         if (name === "@orchestra/maestro")
-          expect(selected).toEqual(platform === "linux" ? ["packages-maestro-1"] : Array.from({ length: maestroWindows }, (_, index) => `windows-maestro-${index + 1}`))
+          expect(selected).toEqual(Array.from({ length: maestroShards }, (_, index) => `${platform === "linux" ? "packages" : "windows"}-maestro-${index + 1}`))
         if (name === "@orchestra/future-package") expect(selected).toEqual([platform === "linux" ? "packages-libs" : "windows-libs"])
       }
     }
@@ -46,7 +48,9 @@ describe("test shard planner", () => {
   test("dedicated lanes preserve package filters and partition Linux HttpApi", () => {
     const linux = packageLanes("linux", "ubuntu-24.04")
     expect(linux.map((lane) => lane.part)).toEqual([
-      "packages-app", "packages-cli", "packages-atlas", "packages-relay", "packages-desktop-bun-1", "packages-desktop-bun-2", "packages-desktop-bun-3", "packages-desktop-node", "packages-maestro-1", "packages-libs", "gates", "httpapi-1", "httpapi-2", "sandbox",
+      "packages-app", "packages-cli", "packages-atlas", "packages-relay", "packages-desktop-bun-1", "packages-desktop-bun-2", "packages-desktop-bun-3", "packages-desktop-node",
+      ...Array.from({ length: linuxMaestroShards }, (_, index) => `packages-maestro-${index + 1}`),
+      "packages-libs", "gates", "httpapi-1", "httpapi-2", "sandbox",
     ])
     expect(linux.filter((lane) => "httpapi" in lane && lane.httpapi).map((lane) => "httpapiShard" in lane ? lane.httpapiShard : undefined)).toEqual(["1/2", "2/2"])
     const windows = packageLanes("windows", "windows-latest") as { part: string; filters?: string; budget?: number }[]
@@ -259,10 +263,14 @@ describe("test shard planner", () => {
     const bins = plannedBins(timings, directory, "windows")
     expect(packageShards(timings, directory, "windows")).toBe(bins.length)
     expect(bins.length).toBeGreaterThan(2)
-    expect(packageShards(timings, directory, "linux")).toBe(1)
     const linuxBins = plannedBins(timings, directory, "linux")
-    expect(linuxBins).toHaveLength(1)
-    expect(linuxBins[0]?.names.toSorted()).toEqual(files)
+    expect(linuxBins).toHaveLength(linuxMaestroShards)
+    expect(linuxBins.length).toBeGreaterThan(1)
+    expect(linuxBins.flatMap((bin) => bin.names).toSorted()).toEqual(files)
+    for (const bin of linuxBins) {
+      expect(bin.seconds * timings.overhead.linux * timings.margin).toBeLessThanOrEqual(timings.target.linux)
+      expect(readFileSync(new URL(`../../../${directory}/${bin.names[0]}`, import.meta.url), "utf8")).toContain("expectSpawn(import.meta.path)")
+    }
     expect(bins[0]?.names).toEqual([currency])
     const evidence = "test/lucy-fix-review-evidence.test.ts"
     expect(bins.find((bin) => bin.names.includes(evidence))?.names).toEqual([evidence])
@@ -318,7 +326,7 @@ describe("test shard planner", () => {
     expect(workflow).toContain("timeout-minutes: ${{ matrix.budget && 12 || 8 }}")
   })
 
-  test("Linux package matrix gives Maestro a dedicated lane within the default budget", () => {
+  test("Linux package matrix gives Maestro dedicated shards within the default budget", () => {
     const common: { name: "linux"; host: string } = { name: "linux", host: "fixture-host" }
     const expected = [
       { ...common, part: "packages-app", label: "app", turbo: true, filters: "--filter=@orchestra/app", electron: true },
@@ -327,7 +335,10 @@ describe("test shard planner", () => {
       { ...common, part: "packages-relay", label: "relay", turbo: true, filters: "--filter=@orchestra/relay" },
       ...[1, 2, 3].map((index) => ({ ...common, part: `packages-desktop-bun-${index}`, label: `desktop Bun ${index}/3`, turbo: true, filters: "--filter=@orchestra/desktop", desktop: "bun", desktopShard: `${index}/3`, electron: true })),
       { ...common, part: "packages-desktop-node", label: "desktop Node", turbo: true, filters: "--filter=@orchestra/desktop", desktop: "node", electron: true },
-      { ...common, part: "packages-maestro-1", label: "maestro 1/1", turbo: true, filters: "--filter=@orchestra/maestro", maestroShard: "1/1", electron: true },
+      ...Array.from({ length: linuxMaestroShards }, (_, index) => ({
+        ...common, part: `packages-maestro-${index + 1}`, label: `maestro ${index + 1}/${linuxMaestroShards}`,
+        turbo: true, filters: "--filter=@orchestra/maestro", maestroShard: `${index + 1}/${linuxMaestroShards}`, electron: true,
+      })),
       { ...common, part: "packages-libs", label: "other packages", turbo: true, filters: "--filter=!@orchestra/core --filter=!@orchestra/cli --filter=!@orchestra/app --filter=!@orchestra/server --filter=!@orchestra/sdk-next --filter=!@orchestra/client --filter=!@orchestra/tui --filter=!@orchestra/session-ui --filter=!@orchestra/atlas-boundary --filter=!@orchestra/relay --filter=!@orchestra/desktop --filter=!@orchestra/maestro", electron: true },
       { ...common, part: "gates", label: "gates, relay", repo_gates: true, relay: true },
       { ...common, part: "httpapi-1", label: "httpapi 1/2", httpapi: true, httpapiShard: "1/2" },
@@ -498,6 +509,7 @@ describe("test shard planner", () => {
       ["windows-windows-atlas-1.xml", "modules/atlas/boundary", "windows"],
       ["windows-windows-app-browser-1.xml", "packages/app-shell", "windows"],
       ["linux-packages-maestro-1.xml", "modules/maestro/coordination", "linux"],
+      ["linux-packages-maestro-5.xml", "modules/maestro/coordination", "linux"],
       ["windows-windows-maestro-1.xml", "modules/maestro/coordination", "windows"],
       ["windows-windows-maestro-2.xml", "modules/maestro/coordination", "windows"],
     ] as const) {

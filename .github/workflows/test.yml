@@ -467,7 +467,7 @@ jobs:
             GITHUB_ACTIONS=false bun turbo test --filter=@orchestra/atlas-boundary --log-order=stream -- "${files[@]/#/./}" "${report[@]}"
             exit 0
           fi
-          # Linux runs Maestro in one dedicated bin. Windows keeps currency alone and packs the remaining files.
+          # Linux balances Maestro by measured time. Windows keeps currency alone and packs the remaining files.
           # Each file belongs to one bin with the package command, bunfig preloads and suite-wide omni proof.
           if [ -n "$MAESTRO_SHARD" ]; then
             mapfile -t files < <(bun packages/script/src/test-plan.ts shard modules/maestro/coordination "$(tr '[:upper:]' '[:lower:]' <<< "$RUNNER_OS")" "${MAESTRO_SHARD%/*}" "${MAESTRO_SHARD#*/}")

@@ -46,7 +46,7 @@ export function packageShards(timings: Timings, directory: string, platform: Pla
   if (directory === "apps/desktop") return desktopAnchors.length
   if (directory === "packages/app-shell") return platform === "windows" ? appBrowserAnchors.length : 1
   if (directory === "modules/atlas/boundary") return platform === "windows" ? 2 : 1
-  if (directory === "modules/maestro/coordination") return platform === "windows" ? maestroWindowsBins(timings).length : 1
+  if (directory === "modules/maestro/coordination" && platform === "windows") return maestroWindowsBins(timings).length
   const total = timings.totals[directory]?.[platform]
   if (total === undefined) return 1
   const weights = weigh(directory, timings.files[`${directory}:${platform}`] ?? {}, total, UNTIMED_FLOOR, timings.reserves?.[`${directory}:${platform}`])
@@ -91,7 +91,16 @@ export function plannedBins(timings: Timings, directory: string, platform: Platf
     UNTIMED_FLOOR,
     timings.reserves?.[`${directory}:${platform}`],
   )
-  return balance(weights, packageShards(timings, directory, platform))
+  const count = packageShards(timings, directory, platform)
+  if (directory !== "modules/maestro/coordination") return balance(weights, count)
+  // Windows is handled above. Seed each Linux bin with a test that declares a real Omni spawn.
+  const anchors = weights.toSorted((a, b) => b.weight - a.weight || a.name.localeCompare(b.name)).filter((entry) => {
+    const source = readFileSync(path.join(root, directory, entry.name), "utf8")
+    return source.includes('from "@orchestra/core/test/fixture/omni-expect"') &&
+      /^[ \t]+expectSpawn\(import\.meta\.path\)[ \t]*\r?$/m.test(source)
+  }).slice(0, count).map((entry) => entry.name)
+  if (anchors.length !== count) throw new Error("Every Linux Maestro shard needs a real Omni spawn control")
+  return balance(weights, count, anchors)
 }
 
 // Currency stays alone: ordinary anchor balancing would put later files into that bin.
@@ -165,7 +174,7 @@ export function suiteTimes(xml: string) {
 // Report names carry their package identity; an unknown lane must never be folded into Core timings.
 export function timingReport(report: string) {
   const name = report.replaceAll("\\", "/").split("/").at(-1) ?? ""
-  const match = name.match(/^(linux|windows)-(core-\d+(?:-watcher)?|(?:packages|windows)-desktop-bun-\d+|windows-atlas-\d+|windows-app-browser-\d+|packages-maestro-1|windows-maestro-\d+)\.xml$/)
+  const match = name.match(/^(linux|windows)-(core-\d+(?:-watcher)?|(?:packages|windows)-desktop-bun-\d+|windows-atlas-\d+|windows-app-browser-\d+|(?:packages|windows)-maestro-\d+)\.xml$/)
   if (!match) return
   const platform: Platform = match[1] === "linux" ? "linux" : "windows"
   const part = match[2]!
@@ -285,6 +294,7 @@ function plan(timings: Timings) {
   plannedBins(timings, "packages/app-shell", "windows")
   if (plannedBins(timings, "modules/atlas/boundary", "windows").some((bin) => bin.names.length === 0))
     throw new Error("Windows Boundary selected an empty shard")
+  plannedBins(timings, "modules/maestro/coordination", "linux")
   plannedBins(timings, "modules/maestro/coordination", "windows")
   const linuxCore = packageShards(timings, "packages/core", "linux")
   const windowsCore = packageShards(timings, "packages/core", "windows")
