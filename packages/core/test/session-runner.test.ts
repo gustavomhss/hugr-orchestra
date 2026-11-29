@@ -1582,15 +1582,18 @@ describe("SessionRunnerLLM", () => {
       expect(requests).toHaveLength(2)
       expect(requests[1]?.messages.filter((message) => message.role === "tool").flatMap((message) => message.content))
         .toMatchObject([
-          { type: "tool-result", id: "call-canceled", resultType: "error" },
-          { type: "tool-result", id: "call-echo", result: { text: "hello" } },
+          { type: "tool-result", id: "call-canceled", result: { type: "error" } },
+          { type: "tool-result", id: "call-echo", result: { type: "text", value: "hello" } },
         ])
       expect(yield* session.context(sessionID)).toMatchObject([
         { type: "user" },
-        { type: "assistant", content: [
-          { type: "tool", id: "call-canceled", state: { status: "error" } },
-          { type: "tool", id: "call-echo", state: { status: "completed" } },
-        ] },
+        {
+          type: "assistant",
+          content: [
+            { type: "tool", id: "call-canceled", state: { status: "error" } },
+            { type: "tool", id: "call-echo", state: { status: "completed" } },
+          ],
+        },
       ])
     }),
   )
