@@ -8,6 +8,8 @@ import { Cause, Context, DateTime, Effect, Exit, Layer, Schema, Stream } from "e
 import { LLMClient, LLMEvent, ToolFailure } from "@orchestra/llm"
 import { AuthoringGraph } from "@orchestra/relay/authoring/graph"
 import { AuthoringStore } from "@orchestra/relay/authoring/store"
+import { JudgeConfig } from "@orchestra/relay/judge/config"
+import { LedgerRead } from "@orchestra/relay/ledger/read"
 import { AgentV2 } from "@orchestra/core/agent"
 import { Catalog } from "@orchestra/core/catalog"
 import { Config } from "@orchestra/core/config"
@@ -26,6 +28,7 @@ import { PermissionV2 } from "@orchestra/core/permission"
 import { ProviderV2 } from "@orchestra/core/provider"
 import { ReferenceGuidance } from "@orchestra/core/reference/guidance"
 import { Relay } from "@orchestra/core/relay"
+import { RelayJudge } from "@orchestra/core/relay-judge"
 import { RelayWorkflowBinding } from "@orchestra/core/relay-workflow-binding"
 import { AbsolutePath } from "@orchestra/core/schema"
 import { SessionStore, SessionV2 } from "@orchestra/core/session"
@@ -71,12 +74,14 @@ const writePaths = [candidateFile, companionFile]
 const testCases = [{ file: candidateFile, name: "first case" }, { file: candidateFile, name: "second case" }]
 const dispatchedPrompt = "Run the fixture change."
 const workerReply = "Completed the controlled workflow turn."
+const guardCommand = 'git diff --check "${SOL_GUARD_BASE:?}" --'
+const judgeCriterion = "The candidate meets the authored quality bar."
 const model = ModelV2.Ref.make({ providerID: ProviderV2.ID.make("workflow-fixture"), id: ModelV2.ID.make("fixture") })
 const backend = AgentV2.ID.make("backend")
 
 // The fixture seeds the authorized boundary, then runs the real Task tool, Session runner, arm, hosted proof reader,
 // and package verifier. It does not use a real account, customer repository, or approval.
-const fixture = Effect.fn("HostedResumeFixture")(function* (root: string) {
+const fixture = Effect.fn("HostedResumeFixture")(function* (root: string, failGuard = false) {
   const directory = path.join(root, "repo")
   const receipts = path.join(root, "receipts")
   const key = generateKeyPairSync("ed25519")
@@ -106,19 +111,20 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string) {
       }
     }),
   )
-  yield* repo(directory).pipe(Effect.provide(AppNodeBuilder.build(GitCli.node)))
+  const fixtureRepo = yield* repo(directory).pipe(Effect.provide(AppNodeBuilder.build(GitCli.node)))
   const calls = {
-    provider: 0, taskAuthorization: 0, package: [] as string[], transition: 0, reply: undefined as string | undefined,
+    provider: 0, taskAuthorization: 0, package: [] as string[], judges: [] as string[],
+    transition: 0, reply: undefined as string | undefined,
   }
   const admission: { bind?: TaskGovernance.Interface["admit"] } = {}
   const packageControl: { onAuthorize?: () => Promise<void> } = {}
-  const writeCandidate = (suffix: string) => Effect.promise(() => Promise.all([
+  const writeCandidate = (suffix: string, companion = suffix) => Effect.promise(() => Promise.all([
     writeFile(path.join(directory, candidateFile), [
       'import { expect, test } from "bun:test"',
       ...testCases.map((item) => `test(${JSON.stringify(item.name)}, () => expect(true).toBe(true))`),
       suffix,
     ].join("\n")),
-    writeFile(path.join(directory, companionFile), `${suffix}\n`),
+    writeFile(path.join(directory, companionFile), `${companion}\n`),
   ]))
   const provider: ExecutionHost.Interface = {
     id: "claude-code",
@@ -126,7 +132,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string) {
     describeModel: () => Effect.succeed({ status: "ready" }),
     stream: () => Stream.unwrap(Effect.gen(function* () {
       calls.provider++
-      yield* writeCandidate("// worker change")
+      yield* writeCandidate("// worker change", failGuard ? "// worker change " : "// worker change")
       return Stream.make(
         LLMEvent.stepStart({ index: 0 }),
         LLMEvent.textStart({ id: "reply" }),
@@ -152,6 +158,15 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string) {
     [Database.node, Database.layerFromPath(path.join(root, "session.sqlite"))],
     [SessionExecution.node, SessionExecutionLocal.node],
     [Relay.node, { ...Relay.node, implementation: relayObserved }],
+    [RelayJudge.node, Layer.succeed(RelayJudge.Service, {
+      config: JudgeConfig.defaults,
+      service: {
+        judge: (input) => Effect.sync(() => {
+          calls.judges.push(input.criterion)
+          return { verdict: "pass", backend: "stub", reason: "fixture passed", available: true }
+        }),
+      },
+    })],
     [ExecutionHost.node, Layer.succeed(ExecutionHost.Service, ExecutionHost.of([provider]))],
     [LayerNodePlatform.llmClient, Layer.succeed(LLMClient.Service, LLMClient.Service.of({
       prepare: () => Effect.die("Unexpected LLM preparation"),
@@ -247,8 +262,12 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string) {
     const child = yield* sessions.create({ agent: backend, parentID: parent.id, model, location: parent.location })
     const authoring = yield* AuthoringStore.open(relay.paths.root, parent.projectID)
     const authored = yield* AuthoringGraph.project("Hosted workflow fixture", {
-      retry_budget: 0,
-      work_packages: [{ id: "work", instructions: dispatchedPrompt, checklist: [{ id: "review", host_check: "cold-review" }] }],
+      retry_budget: 1,
+      work_packages: [{ id: "work", instructions: dispatchedPrompt, checklist: [
+        { id: "review", host_check: "cold-review" },
+        { id: "repo-guards", cmd: guardCommand },
+        { id: "semantic", judge: judgeCriterion, blocking: true },
+      ] }],
     })
     const saved = yield* authoring.save({ body: authored })
     yield* authoring.publish(saved.id, saved.versionId)
@@ -344,19 +363,33 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string) {
     }
     const planListing = yield* command("diff", "--name-status", base, head)
     expect(planListing).toBe(`M\t${candidateFile}\nM\t${companionFile}`)
-    const expectUnadmittedOrder = Effect.gen(function* () {
+    const expectUnadmitted = (reason: string) => Effect.gen(function* () {
       expect(yield* command("diff", "--name-status", base, head)).toBe(planListing)
       const result = yield* workflow.admit(bound, false).pipe(Effect.exit)
-      if (!Exit.isFailure(result)) return yield* Effect.die("Expected Git order policy to hold admission")
-      expect(Cause.squash(result.cause)).toMatchObject({ reason: "WORKFLOW_GIT_ORDER_CHANGED" })
+      if (!Exit.isFailure(result)) return yield* Effect.die(`Expected Git policy to hold admission: ${reason}`)
+      expect(Cause.squash(result.cause)).toMatchObject({ reason })
       expect(yield* WorkflowRecordsV2.read(database.db, child.id)).toBeUndefined()
     })
     delete process.env.ORCHESTRA_REVIEW_CI_DIFF_ORDER_FILE
-    yield* expectUnadmittedOrder
+    yield* expectUnadmitted("WORKFLOW_GIT_ORDER_CHANGED")
     process.env.ORCHESTRA_REVIEW_CI_DIFF_ORDER_FILE = env.ORCHESTRA_REVIEW_CI_DIFF_ORDER_FILE
     yield* command("config", "--local", "--unset", "diff.orderFile")
-    yield* expectUnadmittedOrder
+    yield* expectUnadmitted("WORKFLOW_GIT_ORDER_CHANGED")
+    const sameOrder = path.join(root, "same-order")
+    yield* Effect.promise(() => writeFile(sameOrder, `${writePaths.join("\n")}\n`))
+    yield* command("config", "--local", "diff.orderFile", sameOrder)
+    process.env.ORCHESTRA_REVIEW_CI_DIFF_ORDER_FILE = sameOrder
+    yield* expectUnadmitted("WORKFLOW_GIT_ORDER_CHANGED")
+    process.env.ORCHESTRA_REVIEW_CI_DIFF_ORDER_FILE = env.ORCHESTRA_REVIEW_CI_DIFF_ORDER_FILE
     yield* command("config", "--local", "diff.orderFile", "/dev/null")
+    delete process.env.ORCHESTRA_REVIEW_CI_GUARD_BASE
+    yield* expectUnadmitted("WORKFLOW_GUARD_BASE_UNAVAILABLE")
+    expect(fixtureRepo.head).not.toBe(base)
+    expect(yield* command("cat-file", "-t", fixtureRepo.head)).toBe("commit")
+    yield* command("merge-base", "--is-ancestor", fixtureRepo.head, head)
+    process.env.ORCHESTRA_REVIEW_CI_GUARD_BASE = fixtureRepo.head
+    yield* expectUnadmitted("WORKFLOW_GUARD_BASE_UNAVAILABLE")
+    process.env.ORCHESTRA_REVIEW_CI_GUARD_BASE = base
     yield* workflow.admit(bound, false)
     admission.bind = ({ input, parent: caller }) => {
       if (caller.id !== parent.id || !isDeepStrictEqual(input, approved))
@@ -428,11 +461,43 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string) {
       })
       expect(yield* store.entries(child.id)).toEqual(original)
       expect(yield* admittedRows()).toEqual(admitted)
-      expect(calls).toMatchObject({ provider: 1, package: [], transition: 0, reply: undefined })
+      expect(calls).toMatchObject({ provider: 1, package: [], judges: [], transition: 0, reply: undefined })
     })
     const verifyHeld = (suffix: string, reason: string) => expectResumeHold(suffix, reason).pipe(
       Effect.andThen(expectUnadvanced),
     )
+    const definition = MaestroEvent.Task.WorkflowPackageVerifiedV2
+    const verifiedPackages = () => database.db.select().from(EventV2.EventTable)
+      .where(eq(EventV2.EventTable.type, EventV2.versionedType(definition.type, 2))).all().pipe(Effect.orDie)
+    const arm = path.join(relay.paths.arms, token)
+    if (failGuard) {
+      yield* supplyC(hold.challenge, testCases)
+      yield* expectResumeHold("guard_failed_inside_relay", "WORKFLOW_TRANSITION_GATE_FAIL")
+      expect(calls).toMatchObject({ provider: 1, judges: [], transition: 1, reply: undefined })
+      expect(calls.package).toHaveLength(1)
+      expect(yield* verifiedPackages()).toHaveLength(1)
+      const view = yield* current()
+      expect(view).toMatchObject({ state: "active", position: previous.position, attempt: previous.attempt + 1 })
+      expect(view.pending).toBeUndefined()
+      expect(view.ledgerSeq).toBeGreaterThan(previous.ledgerSeq)
+      const ledger = yield* LedgerRead.entries(path.join(arm, RelayArm.Files.ledger))
+      const verdicts = ledger.filter((entry) => entry.event === "checklist-item")
+      expect(verdicts).toContainEqual(expect.objectContaining({ item: "repo-guards", verdict: "fail", graded_by: "deterministic" }))
+      expect(verdicts.some((entry) => entry.item === "semantic")).toBe(false)
+      expect(ledger.at(-1)).toMatchObject({
+        event: "workflow-disposition", seq: view.ledgerSeq,
+        checkpoint: { settlement: { assistantMessageID: hold.assistantMessageID, expected: hold.expected } },
+        evaluation: { outcome: "gate-fail", failing: ["repo-guards"] },
+      })
+      expect((yield* relay.audit(token)).chain_intact).toBe(true)
+      const feedback = yield* Effect.promise(() => readFile(path.join(arm, `feedback_${previous.wp}`), "utf8"))
+      expect(JSON.parse(feedback)).toMatchObject({ controls: [{
+        id: "repo-guards", command: guardCommand, exitCode: expect.any(Number), output: expect.stringContaining("trailing whitespace"),
+      }] })
+      expect(yield* store.entries(child.id)).toEqual(original)
+      expect(yield* admittedRows()).toEqual(admitted)
+      return
+    }
     yield* supplyC(hold.challenge, testCases, "FIX_FIRST")
     yield* verifyHeld("fix_first", WorkflowReviewV2.NOT_APPROVED)
     const wrongChallenge = `${hold.challenge[0] === "0" ? "1" : "0"}${hold.challenge.slice(1)}`
@@ -453,7 +518,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string) {
     }).pipe(Effect.exit)
     if (!Exit.isFailure(wrongLedger)) return yield* Effect.die("A wrong ledger must never grade the hosted hold")
     expect(Cause.squash(wrongLedger.cause)).toMatchObject({ reason: "WORKFLOW_CODE_REVIEW_POSITION_MISMATCH" })
-    const retry = path.join(relay.paths.arms, token, `retry_${previous.wp}`)
+    const retry = path.join(arm, `retry_${previous.wp}`)
     yield* Effect.promise(() => writeFile(retry, `${previous.attempt + 1}\n`, { flag: "wx" }))
     expect((yield* current()).attempt).toBe(previous.attempt + 1)
     const staleView = yield* workflow.settle(position, {
@@ -475,12 +540,21 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string) {
     process.env.ORCHESTRA_REVIEW_CI_REPOSITORY = "fixture/unrelated"
     yield* verifyHeld("repository_pin_changed", "WORKFLOW_HOSTED_PACKAGE_JOB_UNVERIFIED")
     process.env.ORCHESTRA_REVIEW_CI_REPOSITORY = env.ORCHESTRA_REVIEW_CI_REPOSITORY
-    const sameOrder = path.join(root, "same-order")
-    yield* Effect.promise(() => writeFile(sameOrder, `${writePaths.join("\n")}\n`))
     yield* command("config", "--local", "diff.orderFile", sameOrder)
     expect(yield* command("diff", "--name-status", head)).toBe(candidateListing)
     yield* expectResumeHold("same_output_order_changed", "WORKFLOW_GIT_ORDER_CHANGED")
+    process.env.ORCHESTRA_REVIEW_CI_DIFF_ORDER_FILE = sameOrder
+    expect(yield* command("diff", "--name-status", head)).toBe(candidateListing)
+    yield* expectResumeHold("matching_non_null_order", "WORKFLOW_GIT_ORDER_CHANGED")
+    process.env.ORCHESTRA_REVIEW_CI_DIFF_ORDER_FILE = env.ORCHESTRA_REVIEW_CI_DIFF_ORDER_FILE
     yield* command("config", "--local", "diff.orderFile", "/dev/null")
+    yield* expectUnadvanced
+    delete process.env.ORCHESTRA_REVIEW_CI_GUARD_BASE
+    yield* expectResumeHold("guard_pin_missing", "WORKFLOW_GUARD_BASE_UNAVAILABLE")
+    process.env.ORCHESTRA_REVIEW_CI_GUARD_BASE = fixtureRepo.head
+    yield* expectResumeHold("guard_pin_alternate_ancestor", "WORKFLOW_GUARD_BASE_UNAVAILABLE")
+    process.env.ORCHESTRA_REVIEW_CI_GUARD_BASE = base
+    yield* expectUnadvanced
     const guardObject = path.join(directory, ".git", "objects", base.slice(0, 2), base.slice(2))
     const savedGuardObject = path.join(root, "saved-guard-object")
     yield* Effect.promise(() => rename(guardObject, savedGuardObject))
@@ -499,9 +573,6 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string) {
     expect(calls).toMatchObject({ provider: 1, package: [], transition: 0, reply: undefined })
     expect(yield* admittedRows()).toEqual(admitted)
     yield* Effect.promise(() => writeFile(index, originalIndex))
-    const definition = MaestroEvent.Task.WorkflowPackageVerifiedV2
-    const verifiedPackages = () => database.db.select().from(EventV2.EventTable)
-      .where(eq(EventV2.EventTable.type, EventV2.versionedType(definition.type, 2))).all().pipe(Effect.orDie)
     // The runner is already authorized when the pinned Git object disappears. Recheck before the judge or arm advance.
     packageControl.onAuthorize = () => rename(guardObject, savedGuardObject)
     yield* expectResumeHold("guard_object_lost_during_package", "WORKFLOW_GUARD_BASE_UNAVAILABLE")
@@ -518,8 +589,13 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string) {
     expect(calls.reply).toBe(hold.assistantMessageID)
     expect(calls.provider).toBe(1)
     expect(calls.package).toHaveLength(2)
+    expect(calls.judges).toEqual([judgeCriterion])
     expect(calls.transition).toBe(1)
     expect((yield* current()).state).toBe("complete")
+    expect(yield* LedgerRead.entries(path.join(arm, RelayArm.Files.ledger))).toEqual(expect.arrayContaining([
+      expect.objectContaining({ event: "checklist-item", item: "repo-guards", verdict: "pass", graded_by: "deterministic" }),
+      expect.objectContaining({ event: "checklist-item", item: "semantic", verdict: "pass" }),
+    ]))
     expect(yield* store.entries(child.id)).toEqual(original)
     expect(yield* admittedRows()).toEqual(admitted)
     const repeated = yield* invoke("valid_c_replay")
@@ -530,6 +606,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string) {
     expect(calls.reply).toBe(hold.assistantMessageID)
     expect(calls.provider).toBe(1)
     expect(calls.package).toHaveLength(2)
+    expect(calls.judges).toEqual([judgeCriterion])
     expect(calls.transition).toBe(1)
     expect(yield* store.entries(child.id)).toEqual(original)
     expect(yield* admittedRows()).toEqual(admitted)
@@ -550,5 +627,10 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string) {
 
 test.skipIf(!actionsLinux)("hosted Task preserves the held reply across invalid evidence and settles exactly once with valid C", async () => {
   expectSpawn(import.meta.path)
-  await Effect.runPromise(Effect.scoped(Effect.flatMap(worktree, fixture)))
+  await Effect.runPromise(Effect.scoped(Effect.flatMap(worktree, (root) => fixture(root))))
+}, 120_000)
+
+test.skipIf(!actionsLinux)("valid hosted package reaches Relay but a failing repo guard suppresses its blocking judge", async () => {
+  expectSpawn(import.meta.path)
+  await Effect.runPromise(Effect.scoped(Effect.flatMap(worktree, (root) => fixture(root, true))))
 }, 120_000)
