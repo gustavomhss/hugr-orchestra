@@ -10,6 +10,7 @@ import type { SessionMessage } from "@orchestra/core/session/message"
 import { Tool } from "@orchestra/core/tool/tool"
 import { ReviewEvidenceSchemaV2 } from "./review-engagement-artifact-schema"
 import { ReviewEvidenceValidationV2 } from "./review-engagement-artifact-validation"
+import { ReviewComplianceEvidenceV2 } from "./review-compliance-evidence"
 import { ReviewScopedProbeEvidenceV2 } from "./review-scoped-probe-evidence"
 import { ReviewHistoryEvidenceV2 } from "./review-history-evidence"
 import { ReviewChecksV2 } from "./review-checks"
@@ -67,6 +68,7 @@ export type Storage = {
 export type Host = Pick<Extract<ReviewFanoutV2.Result, { readonly status: "ran" }>, "routing" | "checkFacts" | "outcomes">
 export type Collector = {
   readonly snapshot: () => Effect.Effect<Snapshot, Tool.Failure>
+  readonly compliance: (proof: ReviewComplianceEvidenceV2.Proof) => Effect.Effect<ReviewComplianceEvidenceV2.Reference, Tool.Failure>
   readonly scopedProbe: (proof: ReviewScopedProbeEvidenceV2.Proof) => Effect.Effect<void, Tool.Failure>
   readonly analysis: (input: { readonly routing: ReviewRouting.Record; readonly catalog: ReviewCatalog.Catalog }) => Effect.Effect<ReviewAnalyze.Evidence, Tool.Failure>
   readonly code: (capture: ReviewTools.CodeCapture) => Effect.Effect<void, Tool.Failure>
@@ -109,6 +111,7 @@ export function make(context: Context | FixContext, storage: Storage): Effect.Ef
     const order: string[] = []
     const analyses: Analysis[] = []
     const proofs: ReviewEvidenceSchemaV2.Proof[] = []
+    const compliance = new Map<string, ReviewComplianceEvidenceV2.Reference>()
     const scoped = new Map<string, { readonly reference: ReviewScopedProbeEvidenceV2.Reference; readonly proof: ReviewScopedProbeEvidenceV2.Proof }>()
     const codeInputs = new Map<string, string>()
     const history = new Map<string, {
@@ -306,6 +309,21 @@ export function make(context: Context | FixContext, storage: Storage): Effect.Ef
         return { finalAnalysisOperationID: final.id, operations: captured, artifacts: [...artifacts.values()],
           hostProofs: [...proofs], scopedProbes: [...scoped.values()].map((item) => item.reference), bodies: yield* currentBodies(),
           ...(history.size ? { history: historyReferences() } : {}) }
+      })),
+      compliance: (proof) => checked(Effect.gen(function* () {
+        const proofID = yield* attempt(() => ReviewEvidenceSchemaV2.digest(proof))
+        const previous = compliance.get(proofID)
+        if (previous) return previous
+        if (compliance.size >= 64) return yield* ReviewEvidenceSchemaV2.failure("bound-exceeded", "compliance-check")
+        if ([...compliance.values()].some((item) => item.tool === proof.tool && item.path === proof.path))
+          return yield* ReviewEvidenceSchemaV2.failure("corrupt", "duplicate compliance check")
+        const body = yield* attempt(() => Buffer.from(ReviewEvidenceSchemaV2.canonical(proof)))
+        const provisional = { tool: proof.tool, path: proof.path, status: proof.outcome.status, proofID, artifactID: "0".repeat(64) }
+        yield* attempt(() => ReviewComplianceEvidenceV2.read(body, context.source, provisional))
+        const artifact = yield* add("compliance-check", body, "application/json", ReviewComplianceEvidenceV2.uri(proofID))
+        const reference = { ...provisional, artifactID: artifact.artifactID }
+        compliance.set(proofID, reference)
+        return reference
       })),
       scopedProbe: (proof) => checked(Effect.gen(function* () {
         if (scoped.has(proof.proofID)) return
@@ -513,6 +531,7 @@ export function make(context: Context | FixContext, storage: Storage): Effect.Ef
           artifacts: [...artifacts.values()].sort((a, b) => a.artifactID < b.artifactID ? -1 : a.artifactID > b.artifactID ? 1 : 0),
           citations, hostProofs: [...proofs], notExamined: report.value.notExamined,
           ...(history.size ? { history: historyReferences() } : {}),
+          ...(compliance.size ? { compliance: [...compliance.values()].sort((a, b) => a.proofID < b.proofID ? -1 : 1) } : {}),
           ...(scoped.size ? { scopedProbes: [...scoped.values()].map((item) => item.reference).sort((a, b) => a.proofID < b.proofID ? -1 : 1) } : {}) }
         const bytes = yield* attempt(() => Buffer.from(ReviewEvidenceSchemaV2.canonical(receipt)))
         if (bytes.byteLength > ReviewEvidenceSchemaV2.limits.receipt) return yield* ReviewEvidenceSchemaV2.failure("bound-exceeded", "receipt")

@@ -236,8 +236,17 @@ For compliance, use `"profile": "compliance"` and name the framework and control
 uses Deep and returns captured evidence, findings with confidence, and a `report.humanDecisions` list.
 Each entry is pending and records the question, why it needs human judgment, and an optional finding ID.
 Use the list to resolve ownership, interpretation or missing evidence outside the review. The report
-carries no certification or developer scores. Its coverage lists OPA, Kyverno, ORT and axe-core as
-unexamined. The compliance lead can load the cyber, AI Act, accessibility, licensing and evidence
+carries no certification or developer scores. With `complianceChecks`, select up to one captured path per
+tool using `{ "tool": "opa", "path": "controls/ownership.json" }`. The host checks a nonempty owner with OPA,
+a team label on one Kubernetes ConfigMap with Kyverno, dependency license metadata from an ORT result, and
+the `image-alt` rule on a rendered fixture from bounded image metadata with axe-core. The browser input is
+JSON such as `{"images":[{"alt":"Product photo"},{}]}`. Each control uses a fixed host policy and records its
+outcome and captured evidence reference. Prepare the pinned tools with `maestro_prepare_review_checks` on the
+owner's request. Hosts without the qualified backend record an explicit refusal.
+
+To reevaluate controls, keep their tool and path selections and submit a new captured revision with
+`compliancePriorReportID` and a new request ID in the original Maestro Session. Successful reevaluation
+requires the same runtime and policy. The compliance lead can load the cyber, AI Act, accessibility, licensing and evidence
 skills relevant to the brief alongside the existing privacy and controls guidance. Missing source text,
 applicability and reporting questions go in the pending list. Compliance runs no audit variants.
 A fix review rechecks selected findings and preserves the predecessor report, including its pending decisions.

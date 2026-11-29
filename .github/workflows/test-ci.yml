@@ -76,8 +76,10 @@ jobs:
             platform: process.platform, arch: process.arch, sha: process.env.GITHUB_SHA }))
           const coreFixture = (name) => request.directory === 'packages/core' && request.runner === 'bun' &&
             request.args.includes(`./test/review-toolkit/lucy-c03-${name}.test.ts`)
+          const publicCompliance = request.directory === 'modules/maestro/coordination' && request.runner === 'bun' &&
+            request.args.includes('./test/lucy-c03-public.test.ts')
           appendFileSync(process.env.GITHUB_OUTPUT,
-            `package=${request.package}\ndirectory=${request.directory}\nrunner=${request.runner}\nomni_control=${omniControlScope(request)}\natlas_generated=${isAtlasGeneratedRequest(request)}\nclient_generated=${isClientGeneratedRequest(request)}\nc03_native=${coreFixture('native') || coreFixture('kyverno')}\nc03_ort=${coreFixture('ort')}\n`)
+            `package=${request.package}\ndirectory=${request.directory}\nrunner=${request.runner}\nomni_control=${omniControlScope(request)}\natlas_generated=${isAtlasGeneratedRequest(request)}\nclient_generated=${isClientGeneratedRequest(request)}\nc03_native=${publicCompliance || coreFixture('native') || coreFixture('kyverno') || coreFixture('axe-runtime')}\nc03_ort=${coreFixture('ort')}\nc03_ort_runtime=${coreFixture('ort-runtime')}\n`)
           NODE
 
       - name: Setup Java for the ORT evaluator fixture
@@ -216,6 +218,7 @@ jobs:
           ORCHESTRA_OMNI_CONTROL: ${{ steps.request.outputs.omni_control }}
           ORCHESTRA_TEST_C03_NATIVE: ${{ steps.request.outputs.c03_native }}
           ORCHESTRA_TEST_C03_ORT: ${{ steps.request.outputs.c03_ort }}
+          ORCHESTRA_TEST_C03_ORT_RUNTIME: ${{ steps.request.outputs.c03_ort_runtime }}
           PACKAGE: ${{ steps.request.outputs.package }}
           DIRECTORY: ${{ steps.request.outputs.directory }}
           RUNNER: ${{ steps.request.outputs.runner }}

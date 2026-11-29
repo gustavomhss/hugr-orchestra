@@ -7,6 +7,7 @@ import { ReviewItem } from "@orchestra/core/review-toolkit/item"
 import { Tool } from "@orchestra/core/tool/tool"
 import { ReviewEvidenceSchemaV2 } from "./review-engagement-artifact-schema"
 import type { ReviewEngagementEvidenceV2 } from "./review-engagement-evidence"
+import { ReviewComplianceEvidenceV2 } from "./review-compliance-evidence"
 import { ReviewScopedProbeEvidenceV2 } from "./review-scoped-probe-evidence"
 import { ReviewHistoryEvidenceV2 } from "./review-history-evidence"
 import type { ReviewEngagementReportV2 } from "./review-engagement-report"
@@ -142,6 +143,19 @@ export function read(bytes: Uint8Array, report: ReviewEngagementReportV2.Stored)
   if (receipt.schema === "review-engagement-evidence-v2" && receipt.scopedProbes) {
     for (const probe of receipt.scopedProbes) artifact(probe.artifactID, "scoped-probe")
   }
+  const compliance = receipt.schema === "review-engagement-evidence-v2" ? receipt.compliance ?? [] : []
+  const reportCompliance = value.complianceChecks ?? []
+  ReviewEvidenceSchemaV2.require((receipt.schema === "review-engagement-evidence-v2" && receipt.compliance !== undefined) ===
+    (value.complianceChecks !== undefined) && ReviewEvidenceSchemaV2.same(compliance, reportCompliance), "compliance report references differ")
+  ReviewEvidenceSchemaV2.require(compliance.length <= 64 &&
+    ReviewEvidenceSchemaV2.same(compliance.map((item) => item.proofID), [...new Set(compliance.map((item) => item.proofID))].sort()) &&
+    new Set(compliance.map((item) => item.artifactID)).size === compliance.length &&
+    new Set(compliance.map((item) => `${item.tool}\0${item.path}`)).size === compliance.length,
+  "compliance references are not unique or sorted")
+  for (const reference of compliance) {
+    const descriptor = artifact(reference.artifactID, "compliance-check")
+    ReviewEvidenceSchemaV2.require(descriptor.uri === ReviewComplianceEvidenceV2.uri(reference.proofID), "compliance URI differs")
+  }
   const historyIDs = history.map((reference) => reference.historyID)
   ReviewEvidenceSchemaV2.require(ReviewEvidenceSchemaV2.same(historyIDs, [...new Set(historyIDs)].sort()) &&
     new Set(history.map((reference) => reference.artifactID)).size === history.length,
@@ -170,6 +184,8 @@ export function validate(receipt: ReviewEvidenceSchemaV2.Receipt, report: Review
     ReviewEvidenceSchemaV2.require(Buffer.from(body(citation.artifactID)).equals(Buffer.from(report.value.citations[index].text)), "citation bytes differ")
   const probes = scopedProofs(receipt.schema === "review-engagement-evidence-v2" ? receipt.scopedProbes : undefined,
     source, receipt.artifacts, body)
+  for (const reference of receipt.schema === "review-engagement-evidence-v2" ? receipt.compliance ?? [] : [])
+    ReviewComplianceEvidenceV2.read(body(reference.artifactID), source, reference)
   const history = (receipt.schema === "review-engagement-evidence-v2" ? receipt.history ?? [] : []).map((reference) => {
     const descriptor = receipt.artifacts.find((artifact) => artifact.artifactID === reference.artifactID)
     const validated = ReviewHistoryEvidenceV2.read(body(reference.artifactID, "history"), {

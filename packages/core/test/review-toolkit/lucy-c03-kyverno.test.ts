@@ -1,4 +1,4 @@
-import { expect } from "bun:test"
+import { expect, test } from "bun:test"
 import { createHash } from "node:crypto"
 import { Effect } from "effect"
 import { LayerNode } from "../../src/effect/layer-node"
@@ -41,10 +41,27 @@ it.live.skipIf(process.env.ORCHESTRA_TEST_C03_NATIVE !== "true" || process.platf
   const pass = yield* scoped(ReviewKyvernoEval.run({ policy: { data: policy, sha256 }, document: resource("  labels:\n    team: platform\n") }))
   const fail = yield* scoped(ReviewKyvernoEval.run({ policy: { data: policy, sha256 }, document: resource("") }))
   expect(pass.status, JSON.stringify(pass)).toBe("pass")
-  expect(fail.status, JSON.stringify(fail)).toBe("fail")
+  expect(fail.status, JSON.stringify(fail)).toEqual("fail")
   if (pass.status !== "pass" || fail.status !== "fail") return
   expect(pass.input.policySha256).toBe(sha256)
   expect(fail.input.policySha256).toBe(sha256)
   expect(fail.messages.join(" ")).toContain("team label required")
-  expect(pass.runtime.integrity).toBe(prepared.identity.integrity)
+  expect(pass.runtime.integrity).toEqual(prepared.identity.integrity)
 }), 600_000)
+
+// OpenReports v0.2.1 serializes its Subjects field as "resources".
+test("Kyverno retained report settlement binds exactly one policy and resource", () => {
+  const raw = (result: "pass" | "fail", name = "demo", skip = 0) => {
+    const stdout = Buffer.from(JSON.stringify({ kind: "ClusterReport", results: [{ source: "KyvernoValidatingPolicy",
+      policy: "require-label", result, message: result === "fail" ? "team label required" : "",
+      resources: [{ apiVersion: "v1", kind: "ConfigMap", name }] }],
+      summary: { pass: result === "pass" ? 1 : 0, fail: result === "fail" ? 1 : 0, warn: 0, error: 0, skip } }))
+    return { exitCode: result === "pass" ? 0 : 1, durationMs: 1, timedOut: false, overflow: false, memoryExceeded: false,
+      stdout: { data: stdout, bytes: stdout.length, truncated: false }, stderr: { data: Buffer.alloc(0), bytes: 0, truncated: false } }
+  }
+  const binding = { name: "demo", namespace: "" }
+  expect(ReviewKyvernoEval.settle(raw("pass"), binding).status).toBe("pass")
+  expect(ReviewKyvernoEval.settle(raw("fail"), binding).status).toBe("fail")
+  expect(ReviewKyvernoEval.settle(raw("pass", "other"), binding).status).toBe("acquisition-error")
+  expect(ReviewKyvernoEval.settle(raw("pass", "demo", 1), binding).status).toBe("acquisition-error")
+})

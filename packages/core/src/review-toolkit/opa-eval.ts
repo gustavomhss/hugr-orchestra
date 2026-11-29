@@ -10,7 +10,21 @@ import type { ResearchProcess } from "../research-toolkit/process"
 import { ReviewLocalReadProcess } from "./local-read-process"
 import { ReviewLocalTools } from "./local-tools"
 
+export const RUNTIME = { id: "opa", version: "1.23.0", target: "linux-x64",
+  integrity: "sha256-Wj/irulMNwpc31msyiEB4qSK4X0s+RHUXwr2zdP+Tmo=" } as const
 export const QUERY = "data.lucy.review.deny"
+// Only this host-owned, offline policy is admitted. The caller explicitly selects the JSON document.
+export const HOST_POLICY = `package lucy.review
+
+deny contains "owner is missing or empty" if {
+  not is_string(object.get(input, "owner", null))
+}
+deny contains "owner is missing or empty" if {
+  owner := object.get(input, "owner", null)
+  is_string(owner)
+  trim_space(owner) == ""
+}
+`
 const LIMIT = 1024 * 1024
 const Input = Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown))
 const Output = Schema.fromJsonString(Schema.Struct({
@@ -45,7 +59,7 @@ export const run = Effect.fn("ReviewOpaEval.run")(function* (request: Request) {
   const document = Buffer.from(request.document)
   const policySha256 = digest(policy)
   const documentSha256 = digest(document)
-  if (policySha256 !== request.policy.sha256) return skipped("opa-policy-unapproved")
+  if (policySha256 !== request.policy.sha256 || !policy.equals(Buffer.from(HOST_POLICY))) return skipped("opa-policy-unapproved")
   if (Option.isNone(Schema.decodeUnknownOption(Input)(document.toString("utf8")))) return skipped("opa-document-invalid")
   const prepared = yield* ReviewLocalTools.locate("opa")
   if (!prepared.ok) return skipped(prepared.reason)

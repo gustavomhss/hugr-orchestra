@@ -69,6 +69,11 @@ function authority(view: Terminal, receipt: ReviewEvidenceSchemaV2.Receipt): Rev
   if (view.schema === "review-engagement-state-v2" && receipt.schema === "review-engagement-evidence-v1") return undefined
   if (view.schema !== "review-engagement-state-v3" || receipt.schema !== "review-engagement-evidence-v2" || !view.source)
     throw ReviewEvidenceSchemaV2.failure("corrupt", "receipt version differs from its durable admission")
+  const selection = (view.input.complianceChecks ?? []).map((check) => `${check.tool}\0${check.path}`).sort()
+  const collected = (receipt.compliance ?? []).map((check) => `${check.tool}\0${check.path}`).sort()
+  if (!ReviewEvidenceSchemaV2.same(selection, collected) ||
+    view.input.compliancePriorReportID !== view.terminal.value.compliancePriorReportID)
+    throw ReviewEvidenceSchemaV2.failure("corrupt", "compliance receipt differs from its durable admission")
   return { namespace: view.identity.key, leadID: view.identity.leadID, children: view.children,
     input: view.input, budget: view.budget, source: view.source, journal: view.variants }
 }

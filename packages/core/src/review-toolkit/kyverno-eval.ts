@@ -1,7 +1,8 @@
 export * as ReviewKyvernoEval from "./kyverno-eval"
 
 import { createHash } from "node:crypto"
-import { mkdtemp, realpath, rm, writeFile } from "node:fs/promises"
+import { constants } from "node:fs"
+import { mkdtemp, open, realpath, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { Effect, Option, Schema } from "effect"
@@ -9,6 +10,9 @@ import { parseDocument } from "yaml"
 import type { ResearchProcess } from "../research-toolkit/process"
 import { ReviewLocalReadProcess } from "./local-read-process"
 import { ReviewKyvernoPrepare } from "./kyverno-prepare"
+
+export const RUNTIME = { id: "kyverno", version: "1.20.0", target: "linux-x64",
+  integrity: "sha256-JgVMzUL08e0LDMMYfAkHFIiE8vMLk+aYSaeC5nFO9Ig=" } as const
 
 // This closed capability deliberately admits only this audited, offline policy. Approval of a
 // different digest alone does not authorize Kyverno context, image, registry, or network features.
@@ -32,13 +36,16 @@ const LIMIT = 1024 * 1024
 const Resource = Schema.Struct({ apiVersion: Schema.Literal("v1"), kind: Schema.Literal("ConfigMap"),
   metadata: Schema.Struct({ name: Schema.String, namespace: Schema.optional(Schema.String), uid: Schema.optional(Schema.String) }) })
 const Report = Schema.fromJsonString(Schema.Struct({ kind: Schema.Literal("ClusterReport"),
-  results: Schema.Tuple([Schema.Struct({ policy: Schema.Literal("require-label"), result: Schema.Literals(["pass", "fail"]),
+  results: Schema.Tuple([Schema.Struct({ source: Schema.Literal("KyvernoValidatingPolicy"), policy: Schema.Literal("require-label"), result: Schema.Literals(["pass", "fail"]),
     message: Schema.optional(Schema.String), description: Schema.optional(Schema.String),
-    subjects: Schema.Tuple([Schema.Struct({ apiVersion: Schema.Literal("v1"), kind: Schema.Literal("ConfigMap"), name: Schema.String,
+    resources: Schema.Tuple([Schema.Struct({ apiVersion: Schema.Literal("v1"), kind: Schema.Literal("ConfigMap"), name: Schema.String,
       namespace: Schema.optional(Schema.String) })]) })]),
   summary: Schema.Struct({ pass: Schema.Number, fail: Schema.Number, warn: Schema.Number, error: Schema.Number, skip: Schema.Number }),
 }))
 type Request = { readonly policy: { readonly data: Uint8Array; readonly sha256: string }; readonly document: Uint8Array }
+type Settlement =
+  | { readonly status: "acquisition-error"; readonly reason: string; readonly raw: ResearchProcess.Outcome }
+  | { readonly status: "pass" | "fail"; readonly messages: readonly string[]; readonly raw: ResearchProcess.Outcome }
 type Result =
   | { readonly status: "not-run"; readonly reason: string }
   | { readonly status: "acquisition-error"; readonly reason: string; readonly raw: ResearchProcess.Outcome }
@@ -74,22 +81,52 @@ export const run = Effect.fn("ReviewKyvernoEval.run")(function* (request: Reques
   const current = yield* ReviewKyvernoPrepare.locate()
   const raw = result.outcome
   if (!current.ok || current.identity.executable !== prepared.identity.executable) return failed("kyverno-runtime-changed", raw)
-  if (raw.failure !== undefined || raw.timedOut || raw.memoryExceeded || raw.overflow || raw.stdout.truncated || raw.stderr.truncated)
+  const unchanged = yield* Effect.promise(() => Promise.all([
+    matches(path.join(root, "policy.yaml"), policy), matches(path.join(root, "resource.yaml"), document),
+  ]).then((files) => files.every(Boolean), () => false))
+  if (!unchanged) return failed("kyverno-projection-changed", raw)
+  const settled = settle(raw, { name: resource.metadata.name, namespace: resource.metadata.namespace ?? "" })
+  if (settled.status === "acquisition-error") return settled
+  return { ...settled, input: { policySha256, documentSha256: digest(document) }, runtime: prepared.identity } satisfies Result
+}, Effect.scoped)
+
+/** Replay the same resource admission and exact report binding used by the native run. */
+export function replay(document: Uint8Array, raw: ResearchProcess.Outcome) {
+  if (!document.byteLength || document.byteLength > LIMIT) return skipped("kyverno-input-size-invalid")
+  const resource = parseResource(document)
+  if (!resource) return skipped("kyverno-document-invalid")
+  return settle(raw, { name: resource.metadata.name, namespace: resource.metadata.namespace ?? "" })
+}
+
+/** Replay only the pinned policy-report response against its captured ConfigMap identity. */
+export function settle(raw: ResearchProcess.Outcome, resource: { readonly name: string; readonly namespace: string }): Settlement {
+  if (raw.failure !== undefined || raw.timedOut || raw.memoryExceeded || raw.overflow || raw.stdout.truncated || raw.stderr.truncated ||
+    raw.stdout.bytes !== raw.stdout.data.byteLength || raw.stderr.bytes !== raw.stderr.data.byteLength)
     return failed("kyverno-evaluation-failed", raw)
   const output = Schema.decodeUnknownOption(Report)(raw.stdout.data.toString("utf8"))
   if (Option.isNone(output)) return failed("kyverno-output-invalid", raw)
   const row = output.value.results[0]
-  const subject = row.subjects[0]
+  const subject = row.resources[0]
   const counts = output.value.summary
-  if (subject.name !== resource.metadata.name || (subject.namespace ?? "") !== (resource.metadata.namespace ?? "") ||
+  if (subject.name !== resource.name || (subject.namespace ?? "") !== resource.namespace ||
     counts.warn !== 0 || counts.error !== 0 || counts.skip !== 0 ||
     (row.result === "pass" ? counts.pass !== 1 || counts.fail !== 0 || raw.exitCode !== 0
       : counts.fail !== 1 || counts.pass !== 0 || raw.exitCode !== 1)) return failed("kyverno-output-invalid", raw)
   const message = row.message ?? row.description ?? ""
   if (row.result === "fail" && !message.trim()) return failed("kyverno-output-invalid", raw)
-  return { status: row.result, messages: message ? [message] : [], raw,
-    input: { policySha256, documentSha256: digest(document) }, runtime: prepared.identity } satisfies Result
-}, Effect.scoped)
+  return { status: row.result, messages: message ? [message] : [], raw }
+}
+
+async function matches(file: string, expected: Buffer) {
+  const handle = await open(file, constants.O_RDONLY | constants.O_NOFOLLOW)
+  try {
+    const before = await handle.stat()
+    if (!before.isFile() || before.size !== expected.length || before.nlink !== 1) return false
+    const bytes = Buffer.alloc(expected.length + 1)
+    const read = await handle.read(bytes, 0, bytes.length, 0)
+    return read.bytesRead === expected.length && bytes.subarray(0, read.bytesRead).equals(expected)
+  } finally { await handle.close() }
+}
 
 function parseResource(bytes: Uint8Array) {
   const text = new TextDecoder("utf-8", { fatal: true })

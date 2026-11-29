@@ -26,9 +26,9 @@ const targets = {
   "darwin-arm64": ["kyverno-cli_v1.20.0_darwin_arm64.tar.gz", "9f7e537bdf39ff4f1819d978aec791a4dafa1cfd382f75f53baf422702452149"],
   "win32-x64": ["kyverno-cli_v1.20.0_windows_x86_64.zip", "8f90ecd540b87252eb6d43702bdf2543f7fd026043b4b28de4540338cf247725"],
 } as const
-const rego = Buffer.from('package lucy.review\ndeny contains "team label required" if { input.team == "" }\n')
-const pass = Buffer.from('{"team":"platform"}\n')
-const deny = Buffer.from('{"team":""}\n')
+const rego = Buffer.from(ReviewOpaEval.HOST_POLICY)
+const pass = Buffer.from('{"owner":"platform"}\n')
+const deny = Buffer.from('{"owner":""}\n')
 const malformed = Buffer.from('{invalid\n')
 const sha256 = (bytes: Uint8Array) => createHash("sha256").update(bytes).digest("hex")
 const policy = `apiVersion: policies.kyverno.io/v1
@@ -70,16 +70,21 @@ qualify("C03 OPA bound evaluator distinguishes pass, denial, error and unsupport
   expect(positive).toMatchObject({ status: "pass", messages: [], runtime: prepared.identity,
     input: { policySha256: sha256(rego), documentSha256: sha256(pass) } })
   const negative = yield* hosted(ReviewOpaEval.run({ ...request, document: deny }))
-  expect(negative).toMatchObject({ status: "fail", messages: ["team label required"], runtime: prepared.identity,
+  expect(negative).toMatchObject({ status: "fail", messages: ["owner is missing or empty"], runtime: prepared.identity,
     input: { policySha256: sha256(rego), documentSha256: sha256(deny) } })
+  for (const document of [Buffer.from('{}'), Buffer.from('{"owner":"   "}'), Buffer.from('{"owner":7}')]) {
+    const missing = yield* hosted(ReviewOpaEval.run({ ...request, document }))
+    expect(missing).toMatchObject({ status: "fail", messages: ["owner is missing or empty"],
+      input: { policySha256: sha256(rego), documentSha256: sha256(document) } })
+  }
   expect(yield* hosted(ReviewOpaEval.run({ ...request, document: malformed }))).toEqual({ status: "not-run", reason: "opa-document-invalid" })
   expect(yield* hosted(ReviewOpaEval.run({ ...request, policy: { ...request.policy, data: malformed } })))
     .toEqual({ status: "not-run", reason: "opa-policy-unapproved" })
   const undefinedDecision = Buffer.from("package lucy.review\nallow := true\n")
   expect(yield* hosted(ReviewOpaEval.run({ ...request, policy: { data: undefinedDecision, sha256: sha256(undefinedDecision) } })))
-    .toMatchObject({ status: "acquisition-error", reason: "opa-output-invalid" })
+    .toEqual({ status: "not-run", reason: "opa-policy-unapproved" })
   const invalid = yield* hosted(ReviewOpaEval.run({ ...request, policy: { data: malformed, sha256: sha256(malformed) } }))
-  expect(invalid).toMatchObject({ status: "acquisition-error", reason: "opa-evaluation-failed" })
+  expect(invalid).toEqual({ status: "not-run", reason: "opa-policy-unapproved" })
   console.log(`C03 OPA bounded evaluator linux-x64: ${positive.status}/${negative.status}/${invalid.status}; ${prepared.identity.integrity}`)
 }), 600_000)
 
@@ -148,7 +153,7 @@ qualify("C03 pinned upstream policy CLIs distinguish clean, denial and invalid i
     expect(clean.exitCode, `${name} clean: ${clean.stdout.data.toString()} ${clean.stderr.data.toString()}`).toBe(0)
     expect(denial.exitCode).not.toBe(0)
     expect(invalid.exitCode).not.toBe(0)
-    expect(denial.stdout.data.toString() + denial.stderr.data.toString()).toContain("team label required")
+    expect(denial.stdout.data.toString() + denial.stderr.data.toString()).toContain(name === "opa" ? "owner is missing or empty" : "team label required")
     expect(invalid.stdout.data.toString() + invalid.stderr.data.toString()).not.toContain("team label required")
     if (name === "kyverno") {
       expect(clean.stdout.data.toString()).toContain("pass: 1, fail: 0, warn: 0, error: 0, skip: 0")

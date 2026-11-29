@@ -21,4 +21,4 @@ export default {
   },
   notices: [{ url: "https://raw.githubusercontent.com/kyverno/kyverno/v1.20.0/LICENSE", integrity: "sha256-xx0jnfkXJvxRnG63LTGOxlggYnIysveWIZ6H3PNdCrQ=", filename: "license.txt" }],
   fit: { role: "check", input: "host-approved policy and captured Kubernetes resource", skills: [] },
-} as const satisfies Pack
+} as const satisfies Pack & { readonly binaryIntegrity: { readonly "linux-x64": `sha256-${string}` } }

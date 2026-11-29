@@ -7,6 +7,10 @@ import { ReviewCardV2 } from "./review-card"
 const profiles = ["audit", "diligence", "artifact", "compliance"] as const
 const auditLabels = ["material weakness", "significant deficiency", "deficiency", "observation"] as const
 const diligenceLabels = ["deal-breaker", "price or structure item", "condition or remediation", "observation"] as const
+const ComplianceCheck = Schema.Struct({
+  tool: Schema.Literals(["opa", "kyverno", "ort", "axe-core"]),
+  path: Schema.NonEmptyString,
+}).annotate({ parseOptions: { onExcessProperty: "error" } })
 
 export const Input = Schema.Struct({
   kind: Schema.Literal("engagement"),
@@ -16,6 +20,8 @@ export const Input = Schema.Struct({
   timeBoxMinutes: Schema.Number,
   revision: Schema.optional(Schema.NonEmptyString),
   paths: Schema.optional(Schema.Array(Schema.NonEmptyString)),
+  complianceChecks: Schema.optional(Schema.Array(ComplianceCheck)),
+  compliancePriorReportID: Schema.optional(Schema.NonEmptyString),
   fixReview: Schema.optional(Schema.Struct({
     reportID: Schema.NonEmptyString,
     findingIDs: Schema.Array(Schema.NonEmptyString),
@@ -84,6 +90,8 @@ function inputIssue(value: {
   readonly timeBoxMinutes: number
   readonly revision?: string
   readonly paths?: ReadonlyArray<string>
+  readonly complianceChecks?: ReadonlyArray<typeof ComplianceCheck.Type>
+  readonly compliancePriorReportID?: string
   readonly fixReview?: { readonly reportID: string; readonly findingIDs: ReadonlyArray<string> }
 }): string | undefined {
   if (value.requestID.length > 128) return "request-id"
@@ -92,6 +100,14 @@ function inputIssue(value: {
   if (!Number.isSafeInteger(value.timeBoxMinutes) || value.timeBoxMinutes < 1 || value.timeBoxMinutes > 120) return "time-box"
   if (value.revision !== undefined && revisionIssue(value.revision)) return "revision"
   if (value.paths !== undefined && pathsIssue(value.paths)) return "paths"
+  if (value.complianceChecks !== undefined &&
+    (value.profile !== "compliance" || value.fixReview !== undefined ||
+      value.complianceChecks.length < 1 || value.complianceChecks.length > 4 ||
+      new Set(value.complianceChecks.map((check) => check.tool)).size !== value.complianceChecks.length ||
+      value.complianceChecks.some((check) => check.path === "." || pathIssue(check.path)))) return "compliance-checks"
+  if (value.compliancePriorReportID !== undefined &&
+    (value.complianceChecks === undefined || value.revision === undefined || !/^[0-9a-f]{64}$/.test(value.compliancePriorReportID)))
+    return "compliance-prior"
   if (value.fixReview !== undefined && fixIssue(value.fixReview)) return "fix-review"
   return undefined
 }
