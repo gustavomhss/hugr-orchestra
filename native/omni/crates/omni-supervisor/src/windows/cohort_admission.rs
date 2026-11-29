@@ -10,22 +10,25 @@ use std::os::windows::io::OwnedHandle;
 use super::{Supervisor, selective_stop};
 
 /// An entire Job membership captured by the supervisor, including process creation times.
-#[allow(dead_code)]
 pub(super) struct TreeSnapshot {
     pub id: u64,
     pub members: Vec<selective_stop::Member>,
 }
 
 /// Keeps every admitted identity pinned. Dropping this value performs no process action.
-#[allow(dead_code)]
 pub(super) struct Admitted {
     handles: Vec<OwnedHandle>,
 }
 
+impl Admitted {
+    pub(super) fn len(&self) -> usize {
+        self.handles.len()
+    }
+}
+
 impl Supervisor {
     /// No signal is sent. Each Job must still match the supplied closed snapshot after every handle is open.
-    #[allow(dead_code)]
-    pub(super) fn admit_cohort(&mut self, cohort: &[TreeSnapshot]) -> io::Result<Admitted> {
+        pub(super) fn admit_cohort(&mut self, cohort: &[TreeSnapshot]) -> io::Result<Admitted> {
         if cohort.is_empty() {
             return Err(io::Error::other("empty control cohort"));
         }

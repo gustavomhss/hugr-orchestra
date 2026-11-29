@@ -20,6 +20,7 @@ fn cohort_admission_is_effect_free_and_refuses_drift_or_unowned_trees() {
     };
     let cohort = vec![snapshot(&mut owner, 11), snapshot(&mut owner, 12)];
     let admitted = owner.sup.admit_cohort(&cohort).unwrap();
+    assert_eq!(admitted.len(), 2);
     drop(admitted);
     assert!(first.try_wait().unwrap().is_none());
     assert!(second.try_wait().unwrap().is_none());
