@@ -16,6 +16,7 @@ concurrency:
 
 env:
   ROOT_BASE: 71913cee9fda0f5b865fdc5a3162c5137546a003
+  PRE_SETUP_FIX: c43b1a5d53d187fd51923ea4dfaef35346c5d4ba
   RUNTIME_SHA: 34da8aa2aa2685324894aa3f8c52cfcf6d525b12
   GUARD_BASE: a95cf90a21ed9ae51c27820be57a572a87a7a8bd
   PACK: modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/g4-ci
@@ -49,7 +50,9 @@ jobs:
           runtime="$RUNNER_TEMP/genesis-s2-runtime"
           mkdir "$evidence"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git show --no-patch --format='%P' HEAD)" = "$ROOT_BASE"
+          test "$(git show --no-patch --format='%P' HEAD)" = "$PRE_SETUP_FIX"
+          test "$(git show --no-patch --format='%P' "$PRE_SETUP_FIX")" = "$ROOT_BASE"
+          test "$(git diff --name-only "$PRE_SETUP_FIX" HEAD)" = ".github/workflows/genesis-s2-ci.yml"
           test "$GITHUB_REF_NAME" = "genesis-s2-ci"
           test "$GITHUB_EVENT_NAME" = "push"
           git diff --check "$ROOT_BASE" HEAD
@@ -80,6 +83,13 @@ jobs:
           set -euo pipefail
           cd "$ATLAS_RUNTIME_DIR"
           npm ci --no-audit --no-fund
+
+      - name: Build pinned Atlas workspace exports
+        run: |
+          set -euo pipefail
+          cd "$ATLAS_RUNTIME_DIR"
+          bun typecheck 2>&1 | tee "$FOCAL_EVIDENCE_DIR/atlas-workspace-build.log"
+          test -s packages/knowledge/dist/src/index.js
 
       - name: Build exact rebuild and rollback scripts
         run: |
