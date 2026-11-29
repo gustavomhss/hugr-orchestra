@@ -200,6 +200,10 @@ jobs:
           cargo build --release -p hugr-omni-node
           cp target/release/libhugr_omni_node.so "$RUNNER_TEMP/omni-protected.node"
           sudo node bindings/node/test/protected-linux.cjs "$RUNNER_TEMP/omni-protected.node"
+      - name: Prove worktree artifact placement through the native addon
+        run: |
+          sudo --preserve-env=HUGR_OMNI_SUPERVISOR "$(command -v bun)" run \
+            ./packages/core/test/activity-protected-artifact.hosted.ts "$RUNNER_TEMP/omni-protected.node"
       - name: Typecheck Core
         working-directory: packages/core
         run: bun typecheck
