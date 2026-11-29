@@ -464,6 +464,12 @@ export async function startOwnedServe(options: {
     const current = () => state.child === child && state.activity === activity && state.activitySession === session && !state.stopping
     return {
       isCurrent: current,
+      async verifyProof(input, endpoint) {
+        if (!current()) return false
+        const signer = await activity
+        if (!signer || !current()) return false
+        return signer.verifyArm("arm-request", endpoint, input.nonce, input.mac, input.body)
+      },
       async affirm(input: { readonly preview: ActivityStopQueryAuthority.Preview; readonly humanID: string }) {
         if (!current() || !validHumanID(input.humanID) || !Number.isSafeInteger(input.preview.expiresAt) ||
           input.preview.expiresAt <= Date.now() || input.preview.expiresAt > Date.now() + 60_000) return undefined
@@ -478,7 +484,7 @@ export async function startOwnedServe(options: {
           preview: structuredClone(input.preview),
         })
         if (Buffer.byteLength(body) > ActivityPrivateChannel.maxBodyBytes) return undefined
-        const mac = await signer.signArm("arm-request", ActivityPrivateChannel.stopConfirmPath, nonce, body)
+        const mac = await signer.signArm("arm-request", ActivityPrivateChannel.stopQueryHumanPath, nonce, body)
         if (!current() || input.preview.expiresAt <= Date.now()) return undefined
         return {
           token: input.preview.token,

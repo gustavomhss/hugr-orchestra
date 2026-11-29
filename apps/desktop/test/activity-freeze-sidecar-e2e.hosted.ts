@@ -336,6 +336,12 @@ async function child() {
     assert.equal(proofBody.decision, "affirmative")
     assert.equal(proofBody.humanID, "desktop-user-fixture")
     assert.deepEqual(proofBody.preview, affirmativePreview)
+    const proofSession = owned.openActivityStopQueryConfirmation()!
+    assert.equal(await proofSession.verifyProof({ nonce: proof.nonce!, body: proof.body!, mac: proof.mac! },
+      (await import("@orchestra/schema/activity-private-channel")).ActivityPrivateChannel.stopQueryHumanPath), true)
+    assert.equal(await proofSession.verifyProof({ nonce: proof.nonce!, body: proof.body!, mac: proof.mac! },
+      (await import("@orchestra/schema/activity-private-channel")).ActivityPrivateChannel.stopConfirmPath), false,
+      "query confirmation MAC must not validate in the tree Stop confirmation domain")
     let expiredDialogCalls = 0
     const { confirmActivityStopQuery } = await import("../src/main/activity-stop-query-confirmation")
     const expired = await confirmActivityStopQuery({ window: window!, dialog: { showMessageBox: async () => {
@@ -368,6 +374,7 @@ async function child() {
       siblingResponsiveAfterStop: true,
       queryDialogCancelNoProof: true,
       queryDialogAffirmProofBound: true,
+      queryProofRejectedByTreeStopDomain: true,
       challengeExpiryNoAuthorization: true,
       sessionInvalidationNoAuthorization: true,
       signedPrivateChannel: true,

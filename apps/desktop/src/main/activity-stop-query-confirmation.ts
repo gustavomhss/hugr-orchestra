@@ -1,8 +1,11 @@
 import type { ActivityStopQueryAuthority } from "@orchestra/core/activity-stop-query-authority"
+import type { ActivityPrivateChannel } from "@orchestra/schema/activity-private-channel"
 import type { BrowserWindow } from "electron"
 
 export type ActivityStopQueryConfirmationSession = {
   isCurrent(): boolean
+  verifyProof(input: { readonly nonce: string; readonly body: string; readonly mac: string },
+    endpoint: typeof ActivityPrivateChannel.stopQueryHumanPath | typeof ActivityPrivateChannel.stopConfirmPath): Promise<boolean>
   affirm(input: { readonly preview: ActivityStopQueryAuthority.Preview; readonly humanID: string }):
     Promise<ActivityStopQueryAuthority.Confirmation | undefined>
 }
