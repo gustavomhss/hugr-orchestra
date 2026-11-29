@@ -400,12 +400,21 @@ describe("native worktree artifact composition", () => {
       const noAuthority = yield* CapabilityArtifacts.make(f.options)
       expect(yield* CapabilityInvocation.withContext(f.binding, noAuthority.read(f.context, revision)).pipe(Effect.flip))
         .toMatchObject({ code: "artifact_unavailable" })
+      const noOperatorAuthority = yield* CapabilityArtifactManagement.make({ operators, artifacts: f.options })
+      expect(yield* operators.withRequest(operators.configured, { requestID: randomUUID() },
+        noOperatorAuthority.content(f.context.sessionID, revision)).pipe(Effect.flip)).toMatchObject({ code: "artifact_unavailable" })
       const bad = { ...options, worktree: { ...provider, async read() { return new Uint8Array([1, 2, 3]) } } }
       const corrupt = yield* CapabilityArtifacts.make(bad)
       expect(yield* CapabilityInvocation.withContext(f.binding, corrupt.read(f.context, revision)).pipe(Effect.flip))
         .toMatchObject({ code: "artifact_corrupt" })
       yield* artifacts.cleanup()
       expect((yield* placement.resolve(revision)).state).toBe("worktree")
+      yield* f.database.db.update(ProjectDirectoryTable).set({ registration_id: "replacement" })
+        .where(eq(ProjectDirectoryTable.registration_id, "native-placement")).run()
+      expect(yield* CapabilityInvocation.withContext(f.binding, artifacts.read(f.context, revision)).pipe(Effect.flip))
+        .toMatchObject({ code: "artifact_unavailable" })
+      expect(yield* operators.withRequest(operators.configured, { requestID: randomUUID() },
+        management.content(f.context.sessionID, revision)).pipe(Effect.flip)).toMatchObject({ code: "artifact_unavailable" })
     }))
   }
 })
