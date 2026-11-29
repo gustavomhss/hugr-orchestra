@@ -1,0 +1,266 @@
+{
+  "schema": "genesis-membership-staged-checkpoint/v1",
+  "status": "AWAITING_AUTHENTIC_J1_J2",
+  "oracle_sha256": "28fa5ccd4e07636ef973ef4eb34aaf1d142d898a60c30e0809a8f51c6437f60d",
+  "review_packet_sha256": "265a57f5e791d508637662dc5daebbb585503fc75a3e851330da75f1a2da8aba",
+  "native_vectors_sha256": "2fc398b6fc8bb17dc357b38b212b9766790d545549e917c461e67803dd591211",
+  "prior_generation_intact": true,
+  "new_provider_sends": 0,
+  "historical_provider_sends_replayed": 0,
+  "governed_rebuild": false,
+  "stage_counts": {
+    "candidates": 6,
+    "candidates_returned_to_exact_base_on_remove": 3,
+    "new_member_deltas": 3
+  },
+  "lanes": {
+    "S2": {
+      "scope": "orchestra.interfaces",
+      "prior_manifest": "96f735525c18d4d77f43af003cd9f9bbbc2766f3ee78b147bf2fecd422e9cdd2",
+      "prior_candidate": "e59490a968311b5ec8dbc4236e9b5f54d013b8f738ca9808f8daa667c001ff10",
+      "scope_root": "packages/app-shell/src/orchestra/chapters/rag-studio",
+      "original_members": [
+        "packages/app-shell/src/orchestra/chapters/rag-studio/files.tsx",
+        "packages/app-shell/src/orchestra/chapters/rag-studio/maintain.tsx",
+        "packages/app-shell/src/orchestra/chapters/rag-studio/page.tsx",
+        "packages/app-shell/src/orchestra/chapters/rag-studio/question.tsx"
+      ],
+      "members_digest": {
+        "base": "2bba65d06bcc4a1853f07df6c4f1251eb050a7478e9cbb18db817238954f73a7",
+        "add": "acede85fc0a3f952014f2d42ccbd049f2e4b5c0cb0b0bb6ae79ef2a78cdde99b",
+        "remove": "2bba65d06bcc4a1853f07df6c4f1251eb050a7478e9cbb18db817238954f73a7"
+      },
+      "leaf_added_and_reverted": "packages/app-shell/src/orchestra/chapters/rag-studio/genesis-membership-proof.ts",
+      "leaf_exact_text": "// Genesis ownership membership probe. This source has no runtime entrypoint.\n",
+      "leaf_sha256": "2f9afd56c782298bd5ce4689aeaa5f362c19af09ff3e3791cf25b2bf4ebe8a15",
+      "leaf_git_blob": "773b3fd3d84f4edd9796ee7b5d3869245caa3143",
+      "added_git_commit": "13ba42a0ec98e09c2dafc1885d85067289ee308d",
+      "restored_git_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "owner_key": "s2.l1.app-session",
+      "retained_result": "bd941c743b39c01f52b2d089cff1feb71ee8780bc1235ca09920c3227bc62384",
+      "retained_body_sha256": "67a2787d0813738c8930a23253c9d185933cc228e997d530056cd4fa98b0b16e",
+      "recipe_sha256": "90f610a3488ff45f7a7d622d51a446e56221365845e30db0cefd2f9763103ebd",
+      "verifier_sha256": "291a3da06192a3c619f5473956141712742c76e0c22aed307fac2841fe9c5888",
+      "native_plan_expected_affected_after_binding": [
+        "s2.l1.app-session",
+        "s2.l2.app-session",
+        "s2.l3.app-session",
+        "s2.l3.design-tui",
+        "s2.l3.desktop-web",
+        "s2.l4.app-session",
+        "s2.l4.design-tui",
+        "s2.l4.desktop-web",
+        "s2.l4.entry"
+      ],
+      "expected_parity_recipe_executions_per_transition": [
+        "s2.l1.app-session"
+      ],
+      "structurally_untouched_other_artifact_payloads_inputs_results": 12,
+      "native_old_manifest_on_unbound_add": {
+        "changed": [],
+        "affected": []
+      },
+      "native_holds_old_review_on_changed_binding": "ownership-review",
+      "native_holds_actual_removal_of_prior_required_source": {
+        "path": "packages/app-shell/src/orchestra/chapters/rag-studio/files.tsx",
+        "hold": {
+          "kind": "hold",
+          "reason": "ownership-input-unavailable",
+          "evidence": [
+            "s2.l1.app-session",
+            "file:packages/app-shell/src/orchestra/chapters/rag-studio/files.tsx"
+          ]
+        }
+      },
+      "staged_exact_new_bindings": [
+        {
+          "id": "S2-base",
+          "candidate_id": "b04c339213375eca7dc898045bbd7a038b2678a610ddb176ecb9a0bff36d619c",
+          "contract": "9f3829c9ebdd70aa303b9eb1f167bda77adf2f3b1988e98a973205d712ddfce2",
+          "criteria_count": 11,
+          "criteria_sha256": "252e7bd8e7e8059f6471f5c2d478ed19532003e092bef5b911306aa763649c73",
+          "entry_count": 13,
+          "entry_vector_sha256": "d4774b613f8c2ddda52693e048927f6beb4278429aed7978e3c303b728f37985"
+        },
+        {
+          "id": "S2-add",
+          "candidate_id": "f6f731f0c4af15e34472799de1297b853ea0c8721410d0acedf1403092a990d5",
+          "contract": "9f3829c9ebdd70aa303b9eb1f167bda77adf2f3b1988e98a973205d712ddfce2",
+          "criteria_count": 11,
+          "criteria_sha256": "252e7bd8e7e8059f6471f5c2d478ed19532003e092bef5b911306aa763649c73",
+          "entry_count": 13,
+          "entry_vector_sha256": "42f2c85e5c105c759420f449985c975ca54bb8fb20b3a89abc5a46a45a6d3198"
+        }
+      ],
+      "remove_reuses_exact_base_candidate": "b04c339213375eca7dc898045bbd7a038b2678a610ddb176ecb9a0bff36d619c",
+      "evidence_sha256": {
+        "base": "c66f1c20dac62b2ceaf51751a2680c3b0d70df7894ac07bda05e0c74117fd0c0",
+        "add": "b31b59596bb9744ab4ddc88b6f48fe49027882867db4c2678004b2aa08348543",
+        "remove": "908cdf180ed77cce7728e17206d370c5b3f76856ec43ce97d4feec6e45876bb5",
+        "exact-current-file-removal": "a1f8fb80c9dccc1ff3ee4a5bcfa84ee5f002a425851601296ab395a634edef22"
+      }
+    },
+    "S4": {
+      "scope": "atlas-continuity-rag-genesis",
+      "prior_manifest": "1e3bfc98a0b0bb0ea03b8482d4285396491a85329b28f6e1f3970912325cb2c3",
+      "prior_candidate": "b31a6c40e444dff85d15e7b49aabb96107df26ec3ff224ac36756c672cc4da6a",
+      "scope_root": "modules/continuity/src/v2",
+      "original_members": [
+        "modules/continuity/src/v2/alias.ts",
+        "modules/continuity/src/v2/archive.ts",
+        "modules/continuity/src/v2/index.ts",
+        "modules/continuity/src/v2/masking.ts",
+        "modules/continuity/src/v2/strategy.ts",
+        "modules/continuity/src/v2/tools.ts"
+      ],
+      "members_digest": {
+        "base": "af9ecf04075e09001fe090d329ef54f399989bfb02924f447051279345afe345",
+        "add": "9539e9640ed62efd7ab6e2e1b865c499c6956459e02ecd17976b9d98878ce86b",
+        "remove": "af9ecf04075e09001fe090d329ef54f399989bfb02924f447051279345afe345"
+      },
+      "leaf_added_and_reverted": "modules/continuity/src/v2/genesis-membership-proof.ts",
+      "leaf_exact_text": "// Genesis ownership membership probe. This source has no runtime entrypoint.\n",
+      "leaf_sha256": "2f9afd56c782298bd5ce4689aeaa5f362c19af09ff3e3791cf25b2bf4ebe8a15",
+      "leaf_git_blob": "773b3fd3d84f4edd9796ee7b5d3869245caa3143",
+      "added_git_commit": "83c27003dd24c8416ebe26bdf16cef45b62d1d5f",
+      "restored_git_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "owner_key": "S4:L1:continuity-rag",
+      "retained_result": "e1f4cafd1b57ce658b3c1c237671831b5146b6e4fb30ae34813eabf10f62f0b0",
+      "retained_body_sha256": "2a286b2570b9967c1e78ee14b671f333957a6a54c97427dc24feaec7ccab5b38",
+      "recipe_sha256": "2ae037f701b6394f73203bea3b3e95e3e5279eb3b5c3eded86e4db823ad034c7",
+      "verifier_sha256": "291a3da06192a3c619f5473956141712742c76e0c22aed307fac2841fe9c5888",
+      "native_plan_expected_affected_after_binding": [
+        "S4:L1:continuity-rag",
+        "S4:L2:continuity-rag-operations",
+        "S4:L3:system-flows",
+        "S4:L4:entry",
+        "S4:L4:maintenance",
+        "S4:L4:operational",
+        "S4:L4:ownership"
+      ],
+      "expected_parity_recipe_executions_per_transition": [
+        "S4:L1:continuity-rag"
+      ],
+      "structurally_untouched_other_artifact_payloads_inputs_results": 14,
+      "native_old_manifest_on_unbound_add": {
+        "changed": [],
+        "affected": []
+      },
+      "native_holds_old_review_on_changed_binding": "ownership-review",
+      "native_holds_actual_removal_of_prior_required_source": {
+        "path": "modules/continuity/src/v2/alias.ts",
+        "hold": {
+          "kind": "hold",
+          "reason": "ownership-input-unavailable",
+          "evidence": [
+            "S4:L1:continuity-rag",
+            "file:modules/continuity/src/v2/alias.ts"
+          ]
+        }
+      },
+      "staged_exact_new_bindings": [
+        {
+          "id": "S4-base",
+          "candidate_id": "910f21060910cbc2889eea06fd5191d273eb68e32114fd9c995c5dc36fa0b096",
+          "contract": "e4a13883dcfc3ca2e8eacef3d36ca69ac2c46e010ce886a4bf3df19ed54a07d2",
+          "criteria_count": 11,
+          "criteria_sha256": "505586c7b296b3a94960b35ec7acd7a4cf894143a831f2de15ac4f1afe7fc211",
+          "entry_count": 15,
+          "entry_vector_sha256": "a070dcdc979fb391345c0f42d473786af314a501f5f04b6909798bdb22626b9f"
+        },
+        {
+          "id": "S4-add",
+          "candidate_id": "b1af58caf0479a97b8bd656c2ed35026e62190e33ecd900f0c9361c6539e9f3c",
+          "contract": "e4a13883dcfc3ca2e8eacef3d36ca69ac2c46e010ce886a4bf3df19ed54a07d2",
+          "criteria_count": 11,
+          "criteria_sha256": "505586c7b296b3a94960b35ec7acd7a4cf894143a831f2de15ac4f1afe7fc211",
+          "entry_count": 15,
+          "entry_vector_sha256": "654bcf307edb20d7ae58b600a5bbb5cee91a293a70a17a97034618562bccb506"
+        }
+      ],
+      "remove_reuses_exact_base_candidate": "910f21060910cbc2889eea06fd5191d273eb68e32114fd9c995c5dc36fa0b096",
+      "evidence_sha256": {
+        "base": "369974e5033f6273e19790a9dd0a9d383e2720a79e8d156f868d96028b1cea8e",
+        "add": "6531270a8cfe5b8b6451d50f64ffe44be77117d2d6b434b622bd7584c179ee7f",
+        "remove": "3456b2a8eda12607c33c8c57c0f405d85aa2f5a584e670ff817ae8c3a7170a8b",
+        "exact-current-file-removal": "5d85320593e430c3f6cbabfe8370a58235ced9479fbaa7db2e416865f41bd17c"
+      }
+    },
+    "S5": {
+      "scope": "s5-isolated-20261129",
+      "prior_manifest": "31dfbda4adf70be676c6274e02bc61134f6375361f12e3d8b46dc8a5d9dcee99",
+      "prior_candidate": "42079a1e656b90dc0882f0b603d8dcbb5c4da9ec4bf716ab3c4630eaffcdec9e",
+      "scope_root": "apps/cli/src/services",
+      "original_members": [
+        "apps/cli/src/services/daemon.ts",
+        "apps/cli/src/services/process.ts"
+      ],
+      "members_digest": {
+        "base": "b0209eb9965d84d4b8aa10d71c9ade3be236d3f205aeacb5c24e00830a70f369",
+        "add": "9ebfcd7a315a3f7daa61fe6b75f20e333d40e022f4c0a4b109909cafcf54d1ff",
+        "remove": "b0209eb9965d84d4b8aa10d71c9ade3be236d3f205aeacb5c24e00830a70f369"
+      },
+      "leaf_added_and_reverted": "apps/cli/src/services/genesis-membership-proof.ts",
+      "leaf_exact_text": "// Genesis ownership membership probe. This source has no runtime entrypoint.\n",
+      "leaf_sha256": "2f9afd56c782298bd5ce4689aeaa5f362c19af09ff3e3791cf25b2bf4ebe8a15",
+      "leaf_git_blob": "773b3fd3d84f4edd9796ee7b5d3869245caa3143",
+      "added_git_commit": "b0a68f879c7f407f7755645cd37caddc0b421031",
+      "restored_git_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "owner_key": "s5.cli.source-l1.adopted",
+      "retained_result": "fe51811d72a98bc17321632b2e63d154501e15438c3e3840590fc685db1e0234",
+      "retained_body_sha256": "0f382c3dfecee0b1173f4f9e70702f3b57308dcb3f34137d980a484fa708cd19",
+      "recipe_sha256": "7ab9713c388c8d28e0d2db671caff0d63d37193a953680e8a2cabb978911992a",
+      "verifier_sha256": "291a3da06192a3c619f5473956141712742c76e0c22aed307fac2841fe9c5888",
+      "native_plan_expected_affected_after_binding": [
+        "s5.cli.source-l1.adopted"
+      ],
+      "expected_parity_recipe_executions_per_transition": [
+        "s5.cli.source-l1.adopted"
+      ],
+      "structurally_untouched_other_artifact_payloads_inputs_results": 81,
+      "native_old_manifest_on_unbound_add": {
+        "changed": [],
+        "affected": []
+      },
+      "native_holds_old_review_on_changed_binding": "ownership-review",
+      "native_holds_actual_removal_of_prior_required_source": {
+        "path": "apps/cli/src/services/process.ts",
+        "hold": {
+          "kind": "hold",
+          "reason": "ownership-input-unavailable",
+          "evidence": [
+            "s5.cli.source-l1.adopted",
+            "file:apps/cli/src/services/process.ts"
+          ]
+        }
+      },
+      "staged_exact_new_bindings": [
+        {
+          "id": "S5-base",
+          "candidate_id": "ed5cdd21217c1dc489462efe2a0b265d80edc9c1e290c32986fee7845c8a6353",
+          "contract": "ef277f21bb3d897774223cf2735ed6d90b3eb1b10ca3019aa7fb2e2a330284c9",
+          "criteria_count": 141,
+          "criteria_sha256": "deff550239a2eb552d4f14fed08fdb7c1986176cd5fa1ed8cdb484def89f993c",
+          "entry_count": 82,
+          "entry_vector_sha256": "3323165bb9e429a19c829ac35679b3f8c8ab9352b3ffcb400bbddb975a2607e2"
+        },
+        {
+          "id": "S5-add",
+          "candidate_id": "2eb313fe548d6174e33522e71affe0908587bfa3df057b1ec8a786d082576655",
+          "contract": "ef277f21bb3d897774223cf2735ed6d90b3eb1b10ca3019aa7fb2e2a330284c9",
+          "criteria_count": 141,
+          "criteria_sha256": "deff550239a2eb552d4f14fed08fdb7c1986176cd5fa1ed8cdb484def89f993c",
+          "entry_count": 82,
+          "entry_vector_sha256": "2201465c070eb5c402359b4102e0c90c703b1fdb1ccc8f164520641e7be205be"
+        }
+      ],
+      "remove_reuses_exact_base_candidate": "ed5cdd21217c1dc489462efe2a0b265d80edc9c1e290c32986fee7845c8a6353",
+      "evidence_sha256": {
+        "base": "e45054c3f66e366d2af04b33a38ac10fb630ec27df5b7ede84b6ee366a426ccf",
+        "add": "55795033fa560ded7f250b1c0af5c80cf30c4656d0b6c2f99be31652309c8660",
+        "remove": "e6a4b119c844dcdc6817a1c2a4244397b2e9b12dd9bba2bea83430541dec608f",
+        "exact-current-file-removal": "84afe418da0f9548d9884ee1e8ed4a2b14077efeee5aa7c7100e29a6d86e8eea"
+      }
+    }
+  }
+}
