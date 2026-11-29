@@ -204,7 +204,7 @@ async function child() {
     const reservations = () => {
       const database = new DatabaseSync(fixtureEnv.ORCHESTRA_DB, { readOnly: true })
       try {
-        return database.prepare("SELECT r.reservation_id, r.phase, t.target_id, t.members FROM activity_stop_reservation r JOIN activity_stop_reservation_target t ON t.reservation_id = r.reservation_id").all()
+        return database.prepare("SELECT r.reservation_id, r.phase, t.target_id, t.tree_id, t.members FROM activity_stop_reservation r JOIN activity_stop_reservation_target t ON t.reservation_id = r.reservation_id").all()
       } finally { database.close() }
     }
     const session = owned.openActivityStopQueryConfirmation()
@@ -230,6 +230,8 @@ async function child() {
     assert.equal(rows.length, 1, "one durable reservation and target must be recorded")
     assert.equal(rows[0]?.phase, "submitted")
     assert.equal(rows[0]?.target_id, selected.recordID)
+    assert.equal(rows[0]?.tree_id, preview.selected[0]!.treeID)
+    assert.deepEqual(JSON.parse(String(rows[0]?.members)), preview.selected[0]!.members)
     await waitFor(async () => {
       try { return ["Z", "X"].includes((await readMemberIdentity(selected.pid)).state) ? true : undefined }
       catch { return true }
