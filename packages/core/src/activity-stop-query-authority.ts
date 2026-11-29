@@ -30,7 +30,8 @@ export function make(dependencies: {
   readonly authorizeHuman: (input: { readonly humanID: string; readonly proof: unknown; readonly preview: Preview }) => Promise<boolean>
   readonly reserve: (input: { readonly scope: Scope; readonly humanID: string; readonly targets: Plan["selected"] }) => Promise<string | undefined>
   readonly finish: (reservation: string, outcome: "not-dispatched" | "submitted" | "unknown") => Promise<void>
-  readonly stopBatch: (input: { readonly scope: Scope; readonly humanID: string; readonly targets: Plan["selected"] }) => Promise<void>
+  readonly stopBatch: (input: { readonly scope: Scope; readonly humanID: string; readonly query: string;
+    readonly selected: Plan["selected"]; readonly kept: Plan["kept"] }) => Promise<void>
   readonly now?: () => number
 }) {
   const now = dependencies.now ?? Date.now
@@ -110,7 +111,8 @@ export function make(dependencies: {
           return "refused"
         }
         try {
-          await dependencies.stopBatch({ scope, humanID: input.humanID, targets })
+          await dependencies.stopBatch({ scope, humanID: input.humanID, query: stored.preview.query,
+            selected: structuredClone(stored.preview.selected), kept: structuredClone(stored.preview.kept) })
         } catch {
           await dependencies.finish(reservation, "unknown")
           return "outcome-unknown"
