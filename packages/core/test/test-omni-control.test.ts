@@ -209,7 +209,8 @@ test("native scope and strict-mode mutations of real source fail by exact path",
   const musl = "apps/cli/test/fixture/distribution-musl/bootstrap.sh"
   const mutations = [
     ...["declared", "off", "0", "1"].map((value) => [workflow, "ORCHESTRA_OMNI_CONTROL: suite", `ORCHESTRA_OMNI_CONTROL: ${value}`, "OMNI_BUNDLE_SCOPE"]),
-    [sidecarWorkflow, "ORCHESTRA_OMNI_CONTROL: declared", "ORCHESTRA_OMNI_CONTROL: suite", "OMNI_SIDECAR_SCOPE"],
+    [sidecarWorkflow, "\n      ORCHESTRA_OMNI_CONTROL: declared", "\n      ORCHESTRA_OMNI_CONTROL: suite", "OMNI_SIDECAR_SCOPE"],
+    [sidecarWorkflow, "\n          ORCHESTRA_OMNI_CONTROL: declared", "\n          ORCHESTRA_OMNI_CONTROL: suite", "OMNI_SIDECAR_SCOPE"],
     [sidecarWorkflow, "  desktop-activity-arm:", "  another-arm-job:", "OMNI_SIDECAR_SCOPE"],
     [sidecarWorkflow, "run: bun test ./test/activity-artifact-move.test.ts", "run: bun test ./test/other.test.ts", "OMNI_SIDECAR_SCOPE"],
     [sidecarWorkflow, "  desktop-linux-sidecar:", "  another-job:", "OMNI_SIDECAR_SCOPE"],

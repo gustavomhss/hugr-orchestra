@@ -142,7 +142,7 @@ export interface Interface extends State.Transformable<Draft> {
   /** Returns one integration with its methods and current connections. */
   readonly get: (id: ID) => Effect.Effect<Info | undefined>
   /** Returns all integrations with their methods and current connections. */
-  readonly list: () => Effect.Effect<Info[]>
+  readonly list: (loaded?: ReadonlyArray<Credential.Info>) => Effect.Effect<Info[]>
   readonly connection: {
     /** Returns the active connection for one integration. */
     readonly active: (id: ID) => Effect.Effect<IntegrationConnection.Info | undefined>
