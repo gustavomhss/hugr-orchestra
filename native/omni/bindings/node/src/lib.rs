@@ -16,6 +16,7 @@
 // proof is the TS suite on Node, Bun and Deno): its test build, which `clippy --all-targets` still checks, is empty.
 #![cfg(not(test))]
 
+mod batch;
 mod child;
 mod convert;
 mod error;
