@@ -19,6 +19,7 @@ export type Authority = {
     moved: string | null
     claimant: "absent" | "present" | "unknown"
   } | undefined>
+  /** Must pin the captured dev:ino, exclude claimants, require one mount, rename exclusively, and fsync both directories. */
   readonly rename: (ref: { registrationID: string; hash: string; bytes: number }, identity: string, restore: boolean) =>
     Promise<"accepted" | "refused" | "unknown">
 }
