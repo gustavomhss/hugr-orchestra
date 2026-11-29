@@ -10,6 +10,10 @@ import { ReviewResultV2 } from "../governance/review-result"
 import type { ReviewEngagementEvidenceV2 } from "./review-engagement-evidence"
 import { ReviewEngagementPolicyV2 } from "./review-engagement-policy"
 import type { ReviewEngagementSourceV2 } from "./review-engagement-source"
+import { ReviewComplianceEvidenceV2 } from "./review-compliance-evidence"
+import { canonical, digest } from "./review-engagement-json"
+
+export { canonical, digest } from "./review-engagement-json"
 
 const strict = { onExcessProperty: "error" } as const
 const Digest = Schema.String.check(Schema.isPattern(/^[0-9a-f]{64}$/))
@@ -39,6 +43,8 @@ export const Result = Schema.Struct({
   classifications: Schema.Array(Schema.Struct({ findingID: Schema.NonEmptyString,
     severity: MaestroEvent.Review.Severity, label: Schema.NonEmptyString })),
   notExamined: Schema.Array(Gap), reportID: Digest,
+  complianceChecks: Schema.optional(Schema.Array(ReviewComplianceEvidenceV2.Reference)),
+  compliancePriorReportID: Schema.optional(Digest),
 })
 export type Result = typeof Result.Type
 export type Stored = { readonly value: Result; readonly text: string }
@@ -49,35 +55,14 @@ export type Context = {
   readonly budget: Budget
   readonly source?: ReviewEngagementEvidenceV2.Prepared
   readonly notExamined?: Result["notExamined"]
+  readonly complianceChecks?: readonly ReviewComplianceEvidenceV2.Reference[]
   readonly variantCoverage?: "host"
   /** Fresh audit/diligence reports use collector acknowledgements for historical coverage. */
   readonly historyCoverage?: "host"
 }
 export type Stopped = "cancelled" | "expired" | "failed"
 
-/** Code-unit key ordering, exact array order and JSON-only values; no locale-dependent identity. */
-export function canonical(value: unknown): string {
-  if (value === null || typeof value === "string" || typeof value === "boolean" ||
-    typeof value === "number" && Number.isFinite(value)) return JSON.stringify(value)
-  if (Array.isArray(value)) {
-    const items: string[] = []
-    for (let index = 0; index < value.length; index++) {
-      if (!Object.hasOwn(value, index)) throw new Error("non-JSON engagement array")
-      items.push(canonical(value[index]))
-    }
-    return "[" + items.join(",") + "]"
-  }
-  if (typeof value === "object" && value !== null &&
-    (Object.getPrototypeOf(value) === Object.prototype || Object.getPrototypeOf(value) === null)) {
-    if (Object.getOwnPropertySymbols(value).length) throw new Error("non-JSON engagement value")
-    return "{" + Object.keys(value).sort().map((key) =>
-      JSON.stringify(key) + ":" + canonical(Reflect.get(value, key))).join(",") + "}"
-  }
-  throw new Error("non-JSON engagement value")
-}
-
 const sha256 = (text: string) => createHash("sha256").update(text, "utf8").digest("hex")
-export const digest = (value: unknown) => sha256(canonical(value))
 const failure = (reason: string) => new Tool.Failure({ message: `engagement-report-invalid: ${reason}`,
   metadata: { reason: "engagement-report-invalid" } })
 
@@ -110,6 +95,8 @@ export function completed(context: Context & { readonly source: ReviewEngagement
     }))
     const notExamined = gaps(context, card.coverage.notExamined)
     return seal({ ...base(context), status: "completed", source: context.source,
+      ...(context.complianceChecks?.length ? { complianceChecks: context.complianceChecks } : {}),
+      ...(context.input.compliancePriorReportID ? { compliancePriorReportID: context.input.compliancePriorReportID } : {}),
       report: { ...card, coverage: { ...card.coverage, notExamined } }, citations,
       classifications: card.findings.map((finding) => ({ findingID: finding.id, severity: finding.severity,
         label: ReviewEngagementPolicyV2.severity(context.input.profile, finding.severity) })), notExamined })
@@ -155,6 +142,8 @@ const scope = (source: ReviewEngagementEvidenceV2.Prepared) => ({
 function gaps(context: Context, existing: Result["notExamined"]) {
   const hasHistory = context.input.profile === "audit" || context.input.profile === "diligence"
   const values = [...existing.filter((entry) =>
+    !context.complianceChecks?.some((check) => entry.item.toLowerCase() === `compliance:${check.tool}` ||
+      entry.item === `compliance:${check.tool}:${check.path}`) &&
     !(context.variantCoverage === "host" && entry.item.startsWith("audit:variants")) &&
     !((context.historyCoverage === "host" || !hasHistory) &&
       entry.item === "engagement:history" && entry.reason === "not-built")),
@@ -163,8 +152,11 @@ function gaps(context: Context, existing: Result["notExamined"]) {
     ...(!hasHistory ? [{ item: "engagement:history", reason: "profile-not-applicable" }]
       : context.historyCoverage === "host" ? [] : [{ item: "engagement:history", reason: "not-built" }]),
     { item: "engagement:probe", reason: "not-built" },
-    ...(context.input.profile === "compliance" ? ["OPA", "Kyverno", "ORT", "axe-core"].map((tool) =>
-      ({ item: `compliance:${tool}`, reason: "not-built" })) : []),
+    ...(context.input.profile === "compliance" ? ["OPA", "Kyverno", "ORT", "axe-core"].flatMap((tool) => {
+      const check = context.complianceChecks?.find((entry) => entry.tool === tool.toLowerCase())
+      if (!check) return [{ item: `compliance:${tool}`, reason: "not-built" }]
+      return check.status === "pass" || check.status === "fail" ? [] : [{ item: `compliance:${tool}`, reason: check.status }]
+    }) : []),
     ...(context.input.profile === "audit" && context.variantCoverage !== "host" ? [{ item: "audit:variants", reason: "not-built" }] : []),
     ...(context.input.profile === "artifact" ? [{ item: "artifact:behavioral-eval", reason: "owner-permission" }] : []),
   ]

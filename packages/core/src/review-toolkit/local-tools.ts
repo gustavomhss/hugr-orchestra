@@ -9,12 +9,14 @@ import { Context, Effect } from "effect"
 import { BackendToolkit } from "../backend-toolkit"
 import shfmt from "../backend-toolkit/packs/shfmt"
 import cargoMachete from "../backend-toolkit/packs/cargo-machete"
+import opa from "../backend-toolkit/packs/opa"
 import type { TargetId } from "../backend-toolkit/target"
 import { Global } from "../global"
 import type { AppProcess } from "../process"
 import { ResearchProcess } from "../research-toolkit/process"
 
-export type Tool = "shfmt" | "cargo-machete"
+const pins = { shfmt, "cargo-machete": cargoMachete, opa } as const
+export type Tool = keyof typeof pins
 export type Identity = {
   readonly id: Tool
   readonly version: string
@@ -25,7 +27,7 @@ export type Identity = {
 }
 type Refused = { readonly ok: false; readonly reason: string }
 export type Readiness = { readonly ok: true; readonly identity: Identity } | Refused
-type Host = { pin: typeof shfmt | typeof cargoMachete; target: TargetId; root: string }
+type Host = { pin: (typeof pins)[Tool]; target: TargetId; root: string }
 
 // Root is a private host-owned cache, never a repository or a path writable by untrusted project code.
 export const Root = Context.Reference<string>("@orchestra/ReviewLocalTools/Root", {
@@ -49,11 +51,13 @@ export function prepare(tool: Tool, run: typeof ResearchProcess.run = ResearchPr
     if (acquired instanceof BackendToolkit.NotReady) return unavailable(acquired.reason)
     const result = yield* installed(context.host)
     if (!result.ok) return result
-    const outcome = yield* probe(result.identity.executable, run)
+    const outcome = yield* probe(result.identity.executable, tool, run)
     if (!outcome || outcome.exitCode !== 0 || outcome.failure !== undefined || outcome.timedOut || outcome.overflow || outcome.memoryExceeded || outcome.stdout.truncated || outcome.stderr.truncated)
       return unavailable("host-runtime-unavailable")
-    const expected = tool === "shfmt" ? `v${context.host.pin.version}` : context.host.pin.version
-    if (outcome.stdout.data.toString("utf8").trim() !== expected) return unavailable("host-version-mismatch")
+    const expected = tool === "opa" ? `Version: ${context.host.pin.version}`
+      : tool === "shfmt" ? `v${context.host.pin.version}` : context.host.pin.version
+    const version = outcome.stdout.data.toString("utf8").trim()
+    if ((tool === "opa" ? version.split(/\r?\n/, 1)[0] : version) !== expected) return unavailable("host-version-mismatch")
     const current = yield* installed(context.host)
     if (!current.ok) return current
     if (current.stamp !== result.stamp) return unavailable("host-binary-changed")
@@ -90,11 +94,13 @@ export function environment(home: string, input: NodeJS.ProcessEnv = process.env
 }
 
 const host = Effect.fn("ReviewLocalTools.host")(function* (tool: Tool) {
-  if (tool !== "shfmt" && tool !== "cargo-machete") return unavailable("host-tool-unknown")
+  if (!Object.hasOwn(pins, tool)) return unavailable("host-tool-unknown")
+  if (tool === "opa" && (process.platform !== "linux" || process.arch !== "x64"))
+    return unavailable("host-runtime-unqualified")
   const target = yield* BackendToolkit.Target
   if (!("target" in target) || !HOST_TARGETS.includes(target.target)) return unavailable("host-runtime-unqualified")
   const root = yield* Root
-  const pin = tool === "shfmt" ? shfmt : cargoMachete
+  const pin = pins[tool]
   // Notice/payload changes get a new cache namespace instead of silently trusting an old .complete marker.
   const namespace = createHash("sha256").update(JSON.stringify({ id: pin.id, version: pin.version, target: target.target,
     artifact: pin.targets[target.target], binary: pin.binaryIntegrity[target.target], notices: pin.notices })).digest("hex")
@@ -112,7 +118,8 @@ const installed = Effect.fn("ReviewLocalTools.installed")(function* (context: Ho
   )
   if (!descriptor) return unavailable("host-binary-unavailable")
   const info = yield* Effect.promise(() => descriptor.stat().catch(() => undefined))
-  if (!info?.isFile() || info.nlink !== 1 || info.size > BYTES) return unavailable("host-binary-unavailable")
+  if (!info?.isFile() || info.nlink !== 1 || info.size > (context.pin.id === "opa" ? 2 * BYTES : BYTES))
+    return unavailable("host-binary-unavailable")
   const bytes = Buffer.alloc(info.size + 1)
   const read = yield* Effect.promise(() => descriptor.read(bytes, 0, bytes.length, 0).catch(() => undefined))
   const after = yield* Effect.promise(() => descriptor.stat().catch(() => undefined))
@@ -129,13 +136,13 @@ function stamp(info: Stats) {
   return `${info.dev}:${info.ino}:${info.size}:${info.ctimeMs}:${info.mtimeMs}`
 }
 
-const probe = Effect.fn("ReviewLocalTools.probe")(function* (executable: string, run: typeof ResearchProcess.run) {
+const probe = Effect.fn("ReviewLocalTools.probe")(function* (executable: string, tool: Tool, run: typeof ResearchProcess.run) {
   const home = yield* Effect.acquireRelease(
     Effect.promise(() => mkdtemp(path.join(tmpdir(), "orchestra-host-probe-")).then((made) => realpath(made)).catch(() => undefined)),
     (directory) => directory ? Effect.promise(() => rm(directory, { recursive: true, force: true })) : Effect.void,
   )
   if (!home) return undefined
-  return yield* run({ command: executable, args: ["--version"], cwd: home, env: environment(home),
+  return yield* run({ command: executable, args: [tool === "opa" ? "version" : "--version"], cwd: home, env: environment(home),
     timeoutMs: 5_000, maxBytes: 4096, maxRssBytes: 128 * 1024 * 1024 })
 }, Effect.scoped)
 
