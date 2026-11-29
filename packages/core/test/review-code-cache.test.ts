@@ -1,4 +1,4 @@
-import { SQLiteError } from "bun:sqlite"
+import { Database, SQLiteError } from "bun:sqlite"
 import { expect } from "bun:test"
 import { createHash } from "node:crypto"
 import { existsSync } from "node:fs"
@@ -79,10 +79,17 @@ it.live("readOnly revalidates the prepared snapshot after a SQLite vnode invalid
   return Effect.gen(function* () {
     const made = yield* fixture
     yield* CodeIndexStore.write(made.plan.dir, made.meta, content())
+    const sqliteError = yield* Effect.acquireUseRelease(
+      Effect.sync(() => new Database(":memory:")),
+      (database) => Effect.try({ try: () => database.prepare("SELECT * FROM missing_table"), catch: (error) => error })
+        .pipe(Effect.flip, Effect.orDie),
+      (database) => Effect.sync(() => database.close()),
+    )
+    if (!(sqliteError instanceof SQLiteError)) return yield* Effect.die("fixture did not observe a native SQLite error")
     for (const scenario of [
-      { error: new SQLiteError(), code: "SQLITE_IOERR_VNODE", errno: 6922, failures: 1, attempts: 2 },
-      { error: new SQLiteError(), code: "SQLITE_IOERR_VNODE", errno: 6922, failures: 3, attempts: 3 },
-      { error: new SQLiteError("SQLITE_IOERR_VNODE 6922"), code: "SQLITE_IOERR_READ", errno: 266, failures: 1, attempts: 1 },
+      { error: sqliteError, code: "SQLITE_IOERR_VNODE", errno: 6922, failures: 1, attempts: 2 },
+      { error: sqliteError, code: "SQLITE_IOERR_VNODE", errno: 6922, failures: 3, attempts: 3 },
+      { error: sqliteError, code: "SQLITE_IOERR_READ", errno: 266, failures: 1, attempts: 1 },
       { error: new Error("SQLITE_IOERR_VNODE 6922"), code: "SQLITE_IOERR_VNODE", errno: 6922, failures: 1, attempts: 1 },
     ]) {
       const native = Object.assign(scenario.error, { code: scenario.code, errno: scenario.errno })
