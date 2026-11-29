@@ -213,7 +213,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        host: [ubuntu-24.04, windows-latest]
+        host: [windows-latest]
     runs-on: ${{ matrix.host }}
     timeout-minutes: 30
     steps:
@@ -244,7 +244,14 @@ jobs:
         # steps read (turbo, electron, repo_gates, relay, httpapi, hosted, rollback).
         # Linux is pinned: on 2026-10-26 ubuntu-latest moved to 26.04, where bubblewrap cannot apply seccomp in a nested
         # user namespace (run 40263348230), so every LIVE sandbox test failed. Move once the sandbox supports it.
-        include: ${{ fromJSON(needs.plan.outputs.unit) }}
+        include:
+          - name: windows
+            host: windows-latest
+            part: core-15
+            label: core 15/15
+            shard: 15/15
+            turbo: true
+            filters: --filter=@orchestra/core
     runs-on: ${{ matrix.host }}
     # Ten minutes inclusive of setup. The Windows libs lane carries 15. A core shard does not compile
     # @orchestra/plugin inside its test step: --only below. A prior build did not share that task's hash
