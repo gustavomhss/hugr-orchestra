@@ -62,7 +62,7 @@ export type Request = typeof Request.Type
 
 export const Preview = Schema.Struct({
   previewID: token,
-  kind: Schema.Literal("landed-commits", "regenerates-directory", "accept-cost"),
+  kind: Schema.Literals(["landed-commits", "regenerates-directory", "accept-cost"]),
   target: Binding,
   objectIdentity,
   statement: Schema.String.check(Schema.isMinLength(1), Schema.isMaxLength(1200)),

@@ -63,7 +63,7 @@ test("private attestation requires exact Main signature, consumes approval once,
   if (returnedPreview._tag === "None") throw new Error("Missing attestation preview")
   const signature = await signer.signAttestation(returnedPreview.value)
   const reorderedRequest = {
-    phrase: request.phrase, commitSHAs: request.commitSHAs, directory: request.directory,
+    phrase: request.phrase, directory: request.directory,
     objectIdentity: request.objectIdentity, target: { generation: request.target.generation, targetID: request.target.targetID },
     kind: request.kind,
   } satisfies ActivityAttestation.Request
