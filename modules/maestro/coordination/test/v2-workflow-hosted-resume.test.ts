@@ -1,0 +1,439 @@
+import { expect, test } from "bun:test"
+import { createHash, generateKeyPairSync, sign } from "node:crypto"
+import { mkdir, readFile, writeFile } from "node:fs/promises"
+import path from "node:path"
+import { isDeepStrictEqual } from "node:util"
+import { eq } from "drizzle-orm"
+import { Context, DateTime, Effect, Layer, Schema, Stream } from "effect"
+import { LLMClient, LLMEvent, ToolFailure } from "@orchestra/llm"
+import { AuthoringGraph } from "@orchestra/relay/authoring/graph"
+import { AuthoringStore } from "@orchestra/relay/authoring/store"
+import { AgentV2 } from "@orchestra/core/agent"
+import { Catalog } from "@orchestra/core/catalog"
+import { Config } from "@orchestra/core/config"
+import { ConfigCompaction } from "@orchestra/core/config/compaction"
+import { Database } from "@orchestra/core/database/database"
+import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
+import { LayerNodePlatform } from "@orchestra/core/effect/app-node-platform"
+import { LayerNode } from "@orchestra/core/effect/layer-node"
+import { EventV2 } from "@orchestra/core/event"
+import { GitCli } from "@orchestra/core/git-cli"
+import { Global } from "@orchestra/core/global"
+import { Location } from "@orchestra/core/location"
+import { LocationServiceMap } from "@orchestra/core/location-service-map"
+import { ModelV2 } from "@orchestra/core/model"
+import { PermissionV2 } from "@orchestra/core/permission"
+import { ProviderV2 } from "@orchestra/core/provider"
+import { ReferenceGuidance } from "@orchestra/core/reference/guidance"
+import { Relay } from "@orchestra/core/relay"
+import { RelayWorkflowBinding } from "@orchestra/core/relay-workflow-binding"
+import { AbsolutePath } from "@orchestra/core/schema"
+import { SessionStore, SessionV2 } from "@orchestra/core/session"
+import { SessionEvent } from "@orchestra/core/session/event"
+import { SessionExecution } from "@orchestra/core/session/execution"
+import { SessionExecutionLocal } from "@orchestra/core/session/execution/local"
+import { SessionMessage } from "@orchestra/core/session/message"
+import { ExecutionHost } from "@orchestra/core/session/runner"
+import { SessionRunnerModel } from "@orchestra/core/session/runner/model"
+import { SessionInputTable } from "@orchestra/core/session/sql"
+import { SkillV2 } from "@orchestra/core/skill"
+import { SkillGuidance } from "@orchestra/core/skill/guidance"
+import { Snapshot } from "@orchestra/core/snapshot"
+import { SystemContext, SystemContextRegistry } from "@orchestra/core/system-context"
+import { TaskTool } from "@orchestra/core/tool/task"
+import { TaskGovernance } from "@orchestra/core/tool/task-governance"
+import { ToolRegistry } from "@orchestra/core/tool/registry"
+import { expectSpawn } from "@orchestra/core/test/fixture/omni-expect"
+import { settleTool } from "@orchestra/core/test/lib/tool"
+import { systemContextLayer } from "@orchestra/core/test/session-runner-harness"
+import { MaestroEvent } from "@orchestra/schema/maestro-event"
+import { RelayArm } from "@orchestra/schema/relay-arm"
+import { GovernanceInputV2 } from "../src/v2/governance/input"
+import { GovernanceRecordsV2 } from "../src/v2/governance/records"
+import { MaestroReviewRecords } from "../src/v2/tools/review-records"
+import { MaestroWorkflowHostV2 } from "../src/v2/workflow/host"
+import { WorkflowRecordsV2 } from "../src/v2/workflow/records"
+import { WorkflowRelayV2 } from "../src/v2/workflow/relay"
+import { WorkflowReviewV2 } from "../src/v2/workflow/review"
+import { repo } from "./fixture/lucy-pr-entry"
+import { worktree } from "./fixture/v2-governance"
+
+const actionsLinux = process.platform === "linux" && process.env.GITHUB_ACTIONS === "true" &&
+  process.env.CI === "true" && process.env.RUNNER_OS === "Linux" &&
+  Boolean(process.env.GITHUB_RUN_ID && process.env.GITHUB_RUN_ATTEMPT)
+const candidateFile = "candidate.test.ts"
+const testCases = [{ file: candidateFile, name: "first case" }, { file: candidateFile, name: "second case" }]
+const dispatchedPrompt = "Run the fixture change."
+const workerReply = "Completed the controlled workflow turn."
+const model = ModelV2.Ref.make({ providerID: ProviderV2.ID.make("workflow-fixture"), id: ModelV2.ID.make("fixture") })
+const backend = AgentV2.ID.make("backend")
+
+// The fixture seeds the authorized boundary, then runs the real Task tool, Session runner, arm, hosted proof reader,
+// and package verifier. It does not use a real account, customer repository, or approval.
+const fixture = Effect.fn("HostedResumeFixture")(function* (root: string) {
+  const directory = path.join(root, "repo")
+  const receipts = path.join(root, "receipts")
+  const key = generateKeyPairSync("ed25519")
+  yield* Effect.promise(() => Promise.all([mkdir(directory), mkdir(receipts)]))
+  const env = {
+    ORCHESTRA_REVIEW_CI_DIRECTORY: receipts,
+    ORCHESTRA_REVIEW_CI_REQUIRED: "1",
+    ORCHESTRA_REVIEW_CI_WORKTREE: directory,
+    ORCHESTRA_REVIEW_CI_PUBLIC_KEY: key.publicKey.export({ format: "der", type: "spki" }).toString("base64"),
+    // test:ci supplies genuine Actions runner markers but does not export the numeric job ID.
+    ORCHESTRA_REVIEW_CI_JOB_ID: process.env.ORCHESTRA_REVIEW_CI_JOB_ID ?? "730001",
+  }
+  yield* Effect.acquireRelease(
+    Effect.sync(() => {
+      const previous = Object.fromEntries(Object.keys(env).map((name) => [name, process.env[name]]))
+      Object.assign(process.env, env)
+      return previous
+    }),
+    (previous) => Effect.sync(() => {
+      for (const [name, value] of Object.entries(previous)) {
+        if (value === undefined) {
+          delete process.env[name]
+          continue
+        }
+        process.env[name] = value
+      }
+    }),
+  )
+  yield* repo(directory).pipe(Effect.provide(AppNodeBuilder.build(GitCli.node)))
+  const calls = {
+    provider: 0, taskAuthorization: 0, package: [] as string[], transition: 0, reply: undefined as string | undefined,
+  }
+  const admission: { bind?: TaskGovernance.Interface["admit"] } = {}
+  const writeCandidate = (suffix: string) => Effect.promise(() => writeFile(path.join(directory, candidateFile), [
+    'import { expect, test } from "bun:test"',
+    ...testCases.map((item) => `test(${JSON.stringify(item.name)}, () => expect(true).toBe(true))`),
+    suffix,
+  ].join("\n")))
+  const provider: ExecutionHost.Interface = {
+    id: "claude-code",
+    stateKey: "hosted-workflow-fixture",
+    describeModel: () => Effect.succeed({ status: "ready" }),
+    stream: () => Stream.unwrap(Effect.gen(function* () {
+      calls.provider++
+      yield* writeCandidate("// worker change")
+      return Stream.make(
+        LLMEvent.stepStart({ index: 0 }),
+        LLMEvent.textStart({ id: "reply" }),
+        LLMEvent.textDelta({ id: "reply", text: workerReply }),
+        LLMEvent.textEnd({ id: "reply" }),
+        LLMEvent.stepFinish({ index: 0, reason: "stop" }),
+      )
+    })),
+  }
+  const relayLayer = Relay.node.implementation
+  if (!Layer.isLayer(relayLayer)) return yield* Effect.die("Relay implementation is not a layer")
+  const relayObserved = relayLayer.pipe(Layer.flatMap((context) => {
+    const relay = Context.getUnsafe(context, Relay.Service)
+    return Layer.succeed(Relay.Service, Relay.Service.of({
+      ...relay,
+      transition: (input) => Effect.sync(() => { calls.transition++ }).pipe(Effect.andThen(relay.transition(input))),
+    }))
+  }))
+  const graph = AppNodeBuilder.build(LayerNode.group([
+    Database.node, EventV2.node, SessionStore.node, LocationServiceMap.node, GitCli.node,
+    SessionV2.node, SessionExecution.node, MaestroWorkflowHostV2.node,
+  ]), [
+    [Database.node, Database.layerFromPath(path.join(root, "session.sqlite"))],
+    [SessionExecution.node, SessionExecutionLocal.node],
+    [Relay.node, { ...Relay.node, implementation: relayObserved }],
+    [ExecutionHost.node, Layer.succeed(ExecutionHost.Service, ExecutionHost.of([provider]))],
+    [LayerNodePlatform.llmClient, Layer.succeed(LLMClient.Service, LLMClient.Service.of({
+      prepare: () => Effect.die("Unexpected LLM preparation"),
+      generate: () => Effect.die("Unexpected LLM generation"),
+      stream: () => Stream.die("Expected the controlled execution host"),
+    }))],
+    [SessionRunnerModel.node, SessionRunnerModel.layerWith(() => Effect.die("Hosted turn must not resolve a model"))],
+    [Snapshot.node, Snapshot.noopLayer],
+    [SkillGuidance.node, Layer.succeed(SkillGuidance.Service, { load: () => Effect.succeed(SystemContext.empty) })],
+    [ReferenceGuidance.node, Layer.succeed(ReferenceGuidance.Service, { load: () => Effect.succeed(SystemContext.empty) })],
+    [SkillV2.node, Layer.mock(SkillV2.Service, { list: () => Effect.succeed([]) })],
+    [SystemContextRegistry.node, systemContextLayer],
+    [PermissionV2.node, Layer.mock(PermissionV2.Service, {
+      assert: (request) => Effect.sync(() => {
+        if (request.action === TaskTool.name) calls.taskAuthorization++
+      }),
+      authorize: (request) => Effect.sync(() => {
+        if (request.action === "workflow_package_verification") calls.package.push(...request.resources)
+        if (request.action === "bash") throw new Error("Hosted grading must not use the ordinary package route")
+      }),
+      cancelSession: () => Effect.void,
+    })],
+    [Config.node, Layer.succeed(Config.Service, { entries: () => Effect.succeed([new Config.Document({
+      type: "document", info: new Config.Info({ compaction: new ConfigCompaction.Info({ auto: false }) }),
+    })]) })],
+    [Global.node, Global.layerWith({ home: root, config: path.join(root, ".global"), data: path.join(root, ".data") })],
+    [TaskGovernance.node, Layer.succeed(TaskGovernance.Service, TaskGovernance.Service.of({
+      ...TaskGovernance.allowAll,
+      input: GovernanceInputV2.fields,
+      admit: (input) => admission.bind?.(input) ?? Effect.die("Fixture approval has not been configured"),
+      settle: (input) => {
+        calls.reply = input.reply.id
+        return TaskGovernance.allowAll.settle(input)
+      },
+    }))],
+  ])
+
+  return yield* Effect.gen(function* () {
+    const git = yield* GitCli.Service
+    const command = (...args: string[]) => git.run([
+      "-c", "user.name=Fixture", "-c", "user.email=fixture@example.com", "-c", "commit.gpgsign=false", ...args,
+    ], { cwd: directory }).pipe(Effect.map((result) => {
+      if (result.exitCode || result.truncated) throw new Error(result.stderr.toString())
+      return result.text().trim()
+    }))
+    yield* Effect.promise(() => writeFile(path.join(directory, "package.json"), "{}"))
+    yield* writeCandidate("// fixture baseline")
+    yield* command("add", "package.json", candidateFile)
+    const base = yield* command("commit", "-m", "Add named fixture cases").pipe(
+      Effect.andThen(command("rev-parse", "HEAD")),
+    )
+    yield* writeCandidate("// approved plan tree")
+    yield* command("add", candidateFile)
+    yield* command("commit", "-m", "Record plan-reviewed change")
+    yield* command("update-index", "--index-version", "2")
+    const head = yield* command("rev-parse", "HEAD")
+    const planTree = yield* command("rev-parse", "HEAD^{tree}")
+    const planDiff = yield* git.run([
+      "diff", "--binary", "--full-index", "--no-ext-diff", "--no-renames", "--src-prefix=a/", "--dst-prefix=b/",
+      base, head, "--", ".",
+    ], { cwd: directory })
+    const sessions = yield* SessionV2.Service
+    const database = yield* Database.Service
+    const events = yield* EventV2.Service
+    const store = yield* SessionStore.Service
+    const workflow = yield* MaestroWorkflowHostV2.Service
+    const locations = yield* LocationServiceMap.Service
+    const parent = yield* sessions.create({ agent: AgentV2.defaultID, model, location: Location.Ref.make({ directory: AbsolutePath.make(directory) }) })
+    const context = yield* locations.contextEffect(parent.location)
+    const relay = Context.get(context, Relay.Service)
+    const agents = Context.get(context, AgentV2.Service)
+    const catalog = Context.get(context, Catalog.Service)
+    yield* agents.transform((draft) => draft.update(backend, (agent) => {
+      agent.mode = "subagent"
+      agent.engine = "claude-code"
+      agent.model = model
+    }))
+    yield* catalog.transform((draft) => {
+      draft.model.update(model.providerID, model.id, (entry) => {
+        entry.enabled = true
+        entry.status = "active"
+        entry.api = { type: "aisdk", package: "@ai-sdk/openai", id: model.id }
+        entry.limit = { context: 100_000, output: 1_000 }
+      })
+      draft.model.default.set(model.providerID, model.id)
+    })
+    const child = yield* sessions.create({ agent: backend, parentID: parent.id, model, location: parent.location })
+    const authoring = yield* AuthoringStore.open(relay.paths.root, parent.projectID)
+    const authored = yield* AuthoringGraph.project("Hosted workflow fixture", {
+      retry_budget: 0,
+      work_packages: [{ id: "work", instructions: dispatchedPrompt, checklist: [{ id: "review", host_check: "cold-review" }] }],
+    })
+    const saved = yield* authoring.save({ body: authored })
+    yield* authoring.publish(saved.id, saved.versionId)
+    const acquired = yield* RelayWorkflowBinding.acquire({
+      port: {
+        projectID: parent.projectID,
+        acceptance: WorkflowRelayV2.ACCEPTANCE_CONTROLS,
+        use: (read) => read(authoring),
+        skills: () => Effect.die("No workflow skill selected"),
+      },
+      projectID: parent.projectID, documentID: saved.id, parameters: {}, writePaths: [candidateFile],
+    })
+    const token = Schema.decodeUnknownSync(RelayArm.Token)("hosted-resume")
+    const field = { value: "Prove held reply settlement", source: "maestro" as const }
+    const plan = {
+      sessionID: parent.id, admissionMessageID: "msg_plan_fixture", methodVersion: "fixture-plan", revision: "v3" as const,
+      goal: field, acceptance: [field], scope: [field], constraints: [], reviewRequirement: field, contextRequirement: "PENDING" as const,
+      assumptions: [], risks: [], status: "PROPOSED" as const, workflowBinding: acquired.definition,
+    }
+    const revisionHash = GovernanceRecordsV2.hash(plan)
+    const planRevisionID = EventV2.ID.make(`evt_maestro_plan_revision_${revisionHash}`)
+    yield* events.publish(MaestroEvent.PlanRevision.RecordedV3, {
+      ...plan, id: planRevisionID, revisionHash, createdAt: 1,
+    }, { id: planRevisionID })
+    const shared = {
+      sessionID: parent.id, projectID: parent.projectID, workCardHash: "c".repeat(64), routedMemberID: backend,
+      rosterHash: "fixture-roster", grantHash: "fixture-grant", reviewPolicyHash: "fixture-review-policy",
+    }
+    const validationRecordID = EventV2.ID.make("evt_hosted_fixture_validation")
+    yield* events.publish(MaestroEvent.Validation.RecordedV3, {
+      ...shared, planRevisionID, contextRecordID: "evt_fixture_context", contextHash: "fixture-context",
+      reviewBaseSHA: base, workCardID: "fixture-card", workCard: "Fixture work card",
+      validatorID: "maestro", validatorVersion: "fixture", actor: MaestroReviewRecords.actor(parent, "maestro"),
+      checks: [{ id: "fixture", status: "PASS", detail: "fixture setup" }], outcome: "VALID",
+    }, { id: validationRecordID })
+    const proof = (input: {
+      base: string
+      head: string
+      tree: string
+      snapshot: string
+      challenge?: string
+      cases?: readonly RelayArm.WorkflowTestCase[]
+    }) => Effect.promise(async () => {
+      const body = Buffer.from(JSON.stringify({
+        version: 1, platform: "linux", repository: "fixture/workflow", worktree: directory,
+        base: input.base, head: input.head, tree: input.tree, holdChallenge: input.challenge,
+        expectedPackageCases: input.head === head ? testCases : undefined,
+        checks: [{
+          id: "repo:bun run test:ci", invocation: "bun run test:ci fixture candidate.test.ts --os linux",
+          workflow: "test-ci.yml", status: "pass", snapshot: input.snapshot, run: 730000, job: 730001, attempt: 1,
+          testCases: input.cases,
+        }],
+      }))
+      await writeFile(path.join(receipts, `${input.head}.json`), JSON.stringify({
+        receipt: body.toString("base64"), signature: sign(null, body, key.privateKey).toString("base64"),
+      }))
+      return createHash("sha256").update(body).digest("hex")
+    })
+    const recordReview = (stage: "plan" | "code", artifact: {
+      baseSHA: string; headSHA: string; sha256: string; changedPaths: readonly string[]
+    }, hostedChecksDigest: string, verdict: "APPROVE" | "FIX_FIRST" = "APPROVE") =>
+      events.publish(MaestroEvent.Review.ReceivedV2, {
+        ...shared, validationRecordID, actor: MaestroReviewRecords.actor(parent, "lucy"),
+        stage, verdict, reviewerID: "lucy", reviewMethodVersion: "fixture-review", findings: [], hostedChecksDigest,
+        artifact: { ...artifact, worktree: directory, workCardHash: shared.workCardHash },
+      })
+    const planProof = yield* proof({ base, head, tree: planTree, snapshot: head })
+    yield* recordReview("plan", {
+      baseSHA: base, headSHA: head, sha256: RelayWorkflowBinding.digest(planDiff.stdout), changedPaths: [candidateFile],
+    }, planProof)
+    yield* events.publish(SessionEvent.Tool.Progress, {
+      sessionID: parent.id, assistantMessageID: SessionMessage.ID.make("msg_hosted_arm"), callID: "call_hosted_arm",
+      timestamp: yield* DateTime.now,
+      structured: { nativeArsenal: {
+        source: "native-host", version: 1, kind: "completion-arm", tool: "maestro_arsenal_execute", token,
+        projectID: parent.projectID, directory,
+      } },
+      content: [],
+    })
+    const approved = {
+      description: "Hosted fixture Task", prompt: dispatchedPrompt, subagent_type: backend, task_id: child.id,
+      authorizationID: "evt_fixture_approved",
+      workflow: { documentID: saved.id, planRevisionID, parameters: {} }, writePaths: [candidateFile],
+    }
+    const bound = {
+      executionSessionID: child.id, authorityMessageID: SessionMessage.ID.make("msg_hosted_dispatch"),
+      authorityCallID: "call_hosted_dispatch", token,
+      binding: {
+        definition: acquired.definition, planRevisionID, executionSessionID: child.id, authoritySessionID: parent.id,
+        logicalTaskID: "hosted-fixture-task",
+      },
+    }
+    yield* workflow.admit(bound, false)
+    admission.bind = ({ input, parent: caller }) => {
+      if (caller.id !== parent.id || !isDeepStrictEqual(input, approved))
+        return Effect.fail(new ToolFailure({ message: "Fixture approval does not match the original Task input" }))
+      return Effect.succeed({
+        childID: child.id,
+        resumeHeld: workflow.admit(bound, true).pipe(
+          Effect.andThen(workflow.resumeHeld(bound)),
+          Effect.mapError((error) => new ToolFailure({ message: error.reason })),
+        ),
+      })
+    }
+    const invoke = (suffix: string) => Effect.gen(function* () {
+      const authorizations = calls.taskAuthorization
+      const assistantMessageID = SessionMessage.ID.make(`msg_hosted_${suffix}`)
+      const callID = `call_hosted_${suffix}`
+      const common = { sessionID: parent.id, assistantMessageID, timestamp: yield* DateTime.now }
+      yield* events.publish(SessionEvent.Step.Started, { ...common, agent: AgentV2.defaultID, model })
+      yield* events.publish(SessionEvent.Tool.Input.Started, { ...common, callID, name: TaskTool.name })
+      yield* events.publish(SessionEvent.Tool.Input.Ended, { ...common, callID, text: JSON.stringify(approved) })
+      yield* events.publish(SessionEvent.Tool.Called, { ...common, callID, tool: TaskTool.name, input: approved, provider: { executed: false } })
+      const outcome = yield* settleTool(Context.get(context, ToolRegistry.Service), {
+        sessionID: parent.id, agent: AgentV2.defaultID, assistantMessageID, model,
+        call: LLMEvent.toolCall({ id: callID, name: TaskTool.name, input: approved }),
+      })
+      expect(calls.taskAuthorization).toBe(authorizations + 1)
+      return outcome
+    })
+    expect(JSON.stringify((yield* invoke("first")).result)).toContain(WorkflowReviewV2.REQUIRED)
+    const holds = yield* WorkflowRecordsV2.reviewHolds(database.db, child.id)
+    expect(holds).toHaveLength(1)
+    const hold = holds[0]
+    if (!hold?.challenge || !hold.target) return yield* Effect.die("Expected a native hosted hold with a challenge")
+    const result = yield* WorkflowReviewV2.result(git, { worktree: directory, base: head, writePaths: [candidateFile], maxOutputBytes: 64 * 1024 })
+    if (result.status !== "ready") return yield* Effect.die(`Expected worker result, got ${result.status}`)
+    expect(hold.target.resultTree).toBe(result.tree)
+    const snapshot = yield* command("commit-tree", result.tree, "-p", head, "-m", "Hosted C fixture snapshot")
+    const original = yield* store.entries(child.id)
+    const admittedRows = () => database.db.select().from(SessionInputTable)
+      .where(eq(SessionInputTable.session_id, child.id)).all().pipe(Effect.orDie)
+    const admitted = yield* admittedRows()
+    expect(admitted).toHaveLength(1)
+    expect(original.filter((entry) => entry.message.type === "user")).toHaveLength(1)
+    const current = () => workflow.current(bound).pipe(Effect.map((entry) => entry.view))
+    const previous = yield* current()
+    const codeArtifact = { baseSHA: head, headSHA: result.tree, sha256: result.sha256, changedPaths: result.changedPaths }
+    const supplyC = (challenge: string, cases: readonly RelayArm.WorkflowTestCase[], verdict?: "APPROVE" | "FIX_FIRST") =>
+      proof({ base: head, head: result.tree, tree: result.tree, snapshot, challenge, cases }).pipe(
+        Effect.flatMap((digest) => recordReview("code", codeArtifact, digest, verdict)),
+      )
+    const verifyHeld = (suffix: string, reason: string) => Effect.gen(function* () {
+      expect(JSON.stringify((yield* invoke(suffix)).result)).toContain(reason)
+      expect(yield* current()).toMatchObject({
+        position: previous.position, attempt: previous.attempt, ledgerSeq: previous.ledgerSeq, state: previous.state,
+      })
+      expect(yield* store.entries(child.id)).toEqual(original)
+      expect(yield* admittedRows()).toEqual(admitted)
+      expect(calls).toMatchObject({ provider: 1, package: [], transition: 0, reply: undefined })
+    })
+    yield* supplyC(hold.challenge, testCases, "FIX_FIRST")
+    yield* verifyHeld("fix_first", WorkflowReviewV2.NOT_APPROVED)
+    const wrongChallenge = `${hold.challenge[0] === "0" ? "1" : "0"}${hold.challenge.slice(1)}`
+    yield* supplyC(wrongChallenge, testCases)
+    yield* verifyHeld("wrong_challenge", "WORKFLOW_HOSTED_C_CHALLENGE_MISMATCH")
+    yield* supplyC(hold.challenge, testCases.slice(0, 1))
+    yield* verifyHeld("partial_c", "WORKFLOW_HOSTED_PACKAGE_CASE_ORACLE_MISMATCH")
+    yield* supplyC(hold.challenge, testCases)
+    const index = yield* command("rev-parse", "--path-format=absolute", "--git-path", "index")
+    const originalIndex = yield* Effect.promise(() => readFile(index))
+    yield* command("update-index", "--index-version", "4")
+    expect(yield* Effect.promise(() => readFile(index))).not.toEqual(originalIndex)
+    expect(yield* command("diff", "--cached", "--name-only", head)).toBe("")
+    expect(JSON.stringify((yield* invoke("index_changed")).result)).toContain("WORKFLOW_INDEX_BYTES_CHANGED")
+    // Read the arm itself here. The hosted entry point correctly refuses the changed index.
+    expect(yield* relay.currentStep(token, bound.binding)).toMatchObject({
+      position: previous.position, attempt: previous.attempt, ledgerSeq: previous.ledgerSeq, state: previous.state,
+    })
+    expect(calls).toMatchObject({ provider: 1, package: [], transition: 0, reply: undefined })
+    expect(yield* admittedRows()).toEqual(admitted)
+    yield* Effect.promise(() => writeFile(index, originalIndex))
+    const settled = yield* invoke("valid_c")
+    expect(settled.result.type).not.toBe("error")
+    expect(Schema.decodeUnknownSync(TaskTool.Output)(settled.output?.structured)).toMatchObject({
+      sessionID: child.id, text: workerReply,
+    })
+    expect(calls.reply).toBe(hold.assistantMessageID)
+    expect(calls.provider).toBe(1)
+    expect(calls.package).toHaveLength(1)
+    expect(calls.transition).toBe(1)
+    expect((yield* current()).state).toBe("complete")
+    expect(yield* store.entries(child.id)).toEqual(original)
+    expect(yield* admittedRows()).toEqual(admitted)
+    const records = yield* database.db.select().from(EventV2.EventTable).all().pipe(Effect.orDie)
+    const definition = MaestroEvent.Task.WorkflowPackageVerifiedV2
+    const verified = records.filter((row) => row.type === EventV2.versionedType(definition.type, 2))
+    expect(verified).toHaveLength(1)
+    const packageProof = Schema.decodeUnknownSync(definition.data)(verified[0].data)
+    expect(packageProof).toMatchObject({
+      executionSessionID: child.id, assistantMessageID: hold.assistantMessageID, target: hold.target,
+      actionsRunID: process.env.GITHUB_RUN_ID, actionsJobID: env.ORCHESTRA_REVIEW_CI_JOB_ID,
+      actionsRunAttempt: process.env.GITHUB_RUN_ATTEMPT,
+      testCases,
+    })
+    const report = yield* Effect.promise(() => readFile(path.join(receipts, `package-report-${packageProof.reportSHA256}.xml`)))
+    expect(createHash("sha256").update(report).digest("hex")).toBe(packageProof.reportSHA256)
+    expect(report.toString()).toContain(testCases[1].name)
+  }).pipe(Effect.provide(graph))
+})
+
+test.skipIf(!actionsLinux)("hosted Task preserves the held reply across invalid evidence and settles exactly once with valid C", async () => {
+  expectSpawn(import.meta.path)
+  await Effect.runPromise(Effect.scoped(Effect.flatMap(worktree, fixture)))
+}, 120_000)

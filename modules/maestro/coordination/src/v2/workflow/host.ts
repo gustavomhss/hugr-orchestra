@@ -28,6 +28,7 @@ import { WorkflowRecordsV2 } from "./records"
 import { WorkflowRelayV2 } from "./relay"
 import { WorkflowSettlementV2 } from "./settlement"
 import { WorkflowTransferV2 } from "./transfer"
+import { WorkflowIndexV2 } from "./index-identity"
 
 // Workflow session host. The earlier runtime
 // built one host per armed receipt and kept it in memory; V2 keeps one stateless global host that resolves every call
@@ -87,6 +88,7 @@ const layer = Layer.effect(
       use: (placement: {
         readonly relay: Relay.Interface
         readonly revalidate: Effect.Effect<Effect.Success<ReturnType<typeof RelayWorkflowBinding.revalidate>>, RelayWorkflowBinding.Held>
+        readonly verifyIndex: (initialize?: boolean) => Effect.Effect<void, RelayWorkflowBinding.Held>
         readonly checks: ReadonlyMap<string, Effect.Effect<WorkflowSettlementV2.Outcome, unknown>>
         readonly coldReview: (target?: RelayArm.WorkflowReviewTarget | null, challenge?: string) =>
           Effect.Effect<WorkflowSettlementV2.Outcome & { readonly hosted?: HostedReview }, unknown>
@@ -114,6 +116,15 @@ const layer = Layer.effect(
             atlas: { config, git, fs, skills },
           })
           const directory = authority.location.directory
+          const verifyIndex = Effect.fnUntraced(function* (initialize = false) {
+            if (process.env.ORCHESTRA_REVIEW_CI_REQUIRED !== "1") return
+            const indexSHA256 = yield* WorkflowIndexV2.identity({ git }, directory)
+            yield* WorkflowRecordsV2.verifyIndex({ db: database.db, events }, {
+              executionSessionID: bound.executionSessionID,
+              token: bound.token,
+              indexSHA256,
+            }, initialize)
+          })
           const writePaths = bound.binding.definition.writePaths
           const binding = {
             sessionID: authority.id,
@@ -152,6 +163,7 @@ const layer = Layer.effect(
             )
           return yield* use({
             relay,
+            verifyIndex,
             revalidate: RelayWorkflowBinding.revalidate(port, bound.binding.definition).pipe(
               Effect.mapError((error) =>
                 error instanceof RelayWorkflowBinding.Held
@@ -184,6 +196,7 @@ const layer = Layer.effect(
         return yield* within(bound, (placement) =>
           Effect.gen(function* () {
             const materialized = yield* placement.revalidate
+            yield* placement.verifyIndex()
             const step = { executionSessionID: bound.executionSessionID, token: bound.token, position: current.view.position }
             const checklist = materialized.sprint.work_packages[current.view.index]?.checklist
             const hold = checklist?.some((control) => control.host_check === "cold-review")
@@ -196,7 +209,10 @@ const layer = Layer.effect(
               if (!hold?.target?.hostedProofRequired) return
               const passed = yield* coldReview
               const run = process.env.GITHUB_RUN_ID
+              const job = process.env.ORCHESTRA_REVIEW_CI_JOB_ID
+              const attempt = process.env.GITHUB_RUN_ATTEMPT
               if (!passed.hosted || !run || !/^\d+$/.test(run) || process.env.GITHUB_ACTIONS !== "true" ||
+                !job || !/^[1-9][0-9]*$/.test(job) || !attempt || !/^[1-9][0-9]*$/.test(attempt) ||
                 process.env.CI !== "true" || process.env.RUNNER_OS !== "Linux" || process.platform !== "linux")
                 return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_HOSTED_PACKAGE_PROOF_UNAVAILABLE" })
               const verified = yield* placement.verifyPackage(passed.hosted.tests)
@@ -214,6 +230,8 @@ const layer = Layer.effect(
                 reviewID: passed.hosted.reviewID,
                 hostedChecksDigest: passed.hosted.hostedChecksDigest,
                 actionsRunID: run,
+                actionsJobID: job,
+                actionsRunAttempt: attempt,
                 ...verified.proof,
               })
               return { outcome: verified.outcome, reviewID: passed.hosted.reviewID, digest: passed.hosted.hostedChecksDigest }
@@ -240,6 +258,7 @@ const layer = Layer.effect(
                   agentID: bound.executionSessionID,
                   revalidate: () => Effect.gen(function* () {
                     yield* placement.revalidate
+                      yield* placement.verifyIndex()
                     if (hold?.target?.hostedProofRequired) {
                       yield* recheck.pipe(Effect.mapError((error) => error instanceof RelayWorkflowBinding.Held
                         ? error
@@ -273,6 +292,7 @@ const layer = Layer.effect(
       within(bound, (placement) =>
         Effect.gen(function* () {
           yield* placement.revalidate
+          yield* placement.verifyIndex()
           const view = yield* placement.relay.currentStep(bound.token, bound.binding)
           // The findings of a code review that graded the previous attempt ride after the step's own instructions; the
           // approved Task prompt never changes.
@@ -315,6 +335,7 @@ const layer = Layer.effect(
           const existing = yield* WorkflowRecordsV2.read(database.db, bound.executionSessionID)
           if (existing && (!isDeepStrictEqual(existing.binding, binding) || existing.token !== bound.token))
             return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_TASK_BINDING_MISMATCH" })
+          yield* placement.verifyIndex(!existing)
           const record = { ...bound, binding }
           if (!existing) {
             const arm = {

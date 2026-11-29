@@ -21,6 +21,7 @@ const Receipt = Schema.Struct({
   head: GitOID,
   tree: GitOID,
   holdChallenge: Schema.optional(Schema.String.check(Schema.isPattern(/^[a-f0-9]{32}$/))),
+  expectedPackageCases: Schema.optional(Schema.Array(RelayArm.WorkflowTestCase).check(Schema.isMinLength(1), Schema.isMaxLength(4096))),
   checks: Schema.Array(Schema.Struct({
     id: SingleLine,
     invocation: SingleLine,

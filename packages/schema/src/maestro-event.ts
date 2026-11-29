@@ -599,6 +599,26 @@ export namespace Task {
     },
   })
 
+  export const WorkflowPackageVerifiedV2 = Event.define({
+    type: WorkflowPackageVerified.type,
+    durable: { version: 2, aggregate: "executionSessionID" },
+    schema: {
+      ...WorkflowPackageVerified.data.fields,
+      actionsJobID: Schema.String.check(Schema.isPattern(/^[1-9][0-9]*$/)),
+      actionsRunAttempt: Schema.String.check(Schema.isPattern(/^[1-9][0-9]*$/)),
+    },
+  })
+
+  export const WorkflowIndexPinned = Event.define({
+    type: "maestro.task.workflow_index_pinned",
+    durable: { version: 1, aggregate: "executionSessionID" },
+    schema: {
+      executionSessionID: WorkflowReviewHeld.data.fields.executionSessionID,
+      token: RelayArm.Token,
+      indexSHA256: Schema.String.check(Schema.isPattern(/^[0-9a-f]{64}$/)),
+    },
+  })
+
   // A code review that did not approve graded the held reply `assistantMessageID` on the authorized resume, leaving the
   // step at `expected`. The newest such record of a step names the review whose findings ride every later attempt of it
   // until a new review decides. Durable only, not public.
@@ -739,5 +759,5 @@ export const Definitions = Event.inventory(
 )
 
 /** Maestro events stored and replayed by the host but never part of the public event surface. */
-export const DurableOnlyDefinitions = Event.inventory(Task.WorkflowReviewHeld, Task.WorkflowReviewHeldV2, Task.WorkflowReviewHeldV3, Task.WorkflowPackageVerified, Task.WorkflowRebound,
+export const DurableOnlyDefinitions = Event.inventory(Task.WorkflowReviewHeld, Task.WorkflowReviewHeldV2, Task.WorkflowReviewHeldV3, Task.WorkflowPackageVerified, Task.WorkflowPackageVerifiedV2, Task.WorkflowIndexPinned, Task.WorkflowRebound,
   Task.WorkflowReviewFindings, Task.ResumeAdmitted)

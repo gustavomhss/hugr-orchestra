@@ -242,10 +242,19 @@ export const coldReview = Effect.fn("WorkflowSettlementV2.coldReview")(function*
     diff.truncated ||
     !diff.stdout.length ||
     RelayWorkflowBinding.digest(diff.stdout) !== review.artifact.sha256 ||
-    (yield* real(review.artifact.worktree)) !== binding.worktree ||
-    !(yield* Effect.promise(() => ReviewRepoCI.current(review.artifact, hostedChecksDigest)))
+    (yield* real(review.artifact.worktree)) !== binding.worktree
   )
     return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_COLD_REVIEW_STALE" })
+  const planProof = yield* Effect.promise(() => ReviewRepoCI.capture({
+    worktree: review.artifact.worktree, base: review.artifact.baseSHA, head: review.artifact.headSHA,
+  }))
+  if (planProof === undefined ? hostedChecksDigest !== undefined :
+    !("digest" in planProof) || planProof.digest !== hostedChecksDigest)
+    return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_COLD_REVIEW_STALE" })
+  const hostedProofRequired = hostedChecksDigest !== undefined
+  const expectedCases = planProof && "digest" in planProof ? planProof.receipt.expectedPackageCases : undefined
+  if (hostedProofRequired && (!expectedCases || new Set(packageCaseIDs(expectedCases)).size !== expectedCases.length))
+    return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_PACKAGE_CASE_ORACLE_MISSING" })
   const writePaths = yield* WorkflowReviewV2.writePaths(services.db, binding.planID)
   if (!writePaths) return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_COLD_REVIEW_MISSING" })
   const result = yield* WorkflowReviewV2.result(services.git, {
@@ -254,7 +263,6 @@ export const coldReview = Effect.fn("WorkflowSettlementV2.coldReview")(function*
     writePaths,
     maxOutputBytes: MAX_DIFF,
   })
-  const hostedProofRequired = hostedChecksDigest !== undefined
   if (hostedProofRequired && (expected === null || (expected && !challenge)))
     return yield* new RelayWorkflowBinding.Held({
       reason: "WORKFLOW_CODE_REVIEW_TARGET_UNRECORDED",
@@ -335,12 +343,16 @@ export const coldReview = Effect.fn("WorkflowSettlementV2.coldReview")(function*
     head: code.data.artifact.headSHA,
   }))
   if (!proof || !("digest" in proof) || proof.digest !== code.data.hostedChecksDigest ||
-    proof.receipt.tree !== target.resultTree || proof.receipt.holdChallenge !== challenge)
+    proof.receipt.tree !== target.resultTree)
     return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_COLD_REVIEW_HOSTED_PROOF_MISSING", receiptID: code.id })
+  if (proof.receipt.holdChallenge !== challenge)
+    return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_HOSTED_C_CHALLENGE_MISMATCH", receiptID: code.id })
   const tests = proof.receipt.checks.find((check) => check.id === "repo:bun run test:ci" && check.status === "pass")?.testCases
   if (!tests?.length)
     return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_HOSTED_PACKAGE_CASES_MISSING", receiptID: code.id })
-  return { target, reviewID: code.id, hostedChecksDigest: proof.digest, tests }
+  if (!expectedCases || !samePackageCases(expectedCases, tests))
+    return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_HOSTED_PACKAGE_CASE_ORACLE_MISMATCH", receiptID: code.id })
+  return { target, reviewID: code.id, hostedChecksDigest: proof.digest, tests: expectedCases }
 })
 
 /**
@@ -406,29 +418,10 @@ export const verification = Effect.fn("WorkflowSettlementV2.verification")(
     const raw = yield* fs.readFile(file)
     if (raw.byteLength !== Number(info.size)) return refused("acquisition-error", "RUNNER_REPORT_CHANGED")
     const bytes = new TextDecoder().decode(raw)
-    const document = yield* Effect.gen(function* () {
-      const { XMLParser, XMLValidator } = yield* Effect.tryPromise(() => import("fast-xml-parser"))
-      if (XMLValidator.validate(bytes, { allowBooleanAttributes: false }) !== true) return undefined
-      const parsed = yield* Effect.try({
-        try: () =>
-          new XMLParser({
-            ignoreAttributes: false,
-            attributeNamePrefix: "@",
-            parseTagValue: false,
-            parseAttributeValue: false,
-            trimValues: false,
-            processEntities: false,
-            isArray: (name: string) => name === "testsuite" || name === "testcase",
-          }).parse(bytes),
-        catch: (error) => error,
-      })
-      return Option.getOrUndefined(Schema.decodeUnknownOption(Document)(parsed))?.testsuites
-    }).pipe(Effect.orElseSucceed(() => undefined))
-    if (!document) return refused("acquisition-error", "RUNNER_REPORT_INVALID_OR_PARSER_UNAVAILABLE")
-    const suites = document.testsuite.map((suite) => reportedSuite(suite))
-    const cases = suites.flatMap((suite) => suite?.cases ?? [])
-    if (!cases.length || suites.some((suite) => suite === undefined) || !reportCountsMatch(document, cases))
-      return refused("acquisition-error", "RUNNER_COUNTS_EMPTY_OR_CONTRADICTORY")
+    const parsed = yield* readPackageReport(bytes)
+    if (parsed.status !== "ready") return refused("acquisition-error", parsed.reason)
+    const suites = parsed.suites
+    const cases = parsed.cases
     if (focused && !(yield* verificationReportPaths(fs, cwd, focused.files, suites)))
       return refused("acquisition-error", "RUNNER_TEST_REPORT_PATHS_MISMATCH")
     const root = scope ? yield* fs.realPath(scope.worktree) : cwd
@@ -438,10 +431,7 @@ export const verification = Effect.fn("WorkflowSettlementV2.verification")(
       file: path.relative(root, path.resolve(cwd, item["@file"])).replaceAll(path.sep, "/"),
       name: item["@name"],
     }))
-    const identities = (items: readonly RelayArm.WorkflowTestCase[]) =>
-      items.map((item) => JSON.stringify([item.file, item.name])).toSorted()
-    if (scope?.expectedCases && (!isDeepStrictEqual(identities(scope.expectedCases), identities(testCases)) ||
-      new Set(identities(testCases)).size !== testCases.length))
+    if (scope?.expectedCases && !samePackageCases(scope.expectedCases, testCases))
       return refused("acquisition-error", "RUNNER_TEST_REPORT_CASES_MISMATCH")
     const outcome: Outcome =
       failed || result.exitCode !== 0
@@ -461,6 +451,43 @@ export const verification = Effect.fn("WorkflowSettlementV2.verification")(
   },
   Effect.scoped,
 )
+
+/** Verify the manifest and nested Bun suite counts before accepting any package cases. */
+export const readPackageReport = Effect.fn("WorkflowSettlementV2.readPackageReport")(function* (bytes: string) {
+  const document = yield* Effect.gen(function* () {
+    const { XMLParser, XMLValidator } = yield* Effect.tryPromise(() => import("fast-xml-parser"))
+    if (XMLValidator.validate(bytes, { allowBooleanAttributes: false }) !== true) return undefined
+    const parsed = yield* Effect.try({
+      try: () =>
+        new XMLParser({
+          ignoreAttributes: false,
+          attributeNamePrefix: "@",
+          parseTagValue: false,
+          parseAttributeValue: false,
+          trimValues: false,
+          processEntities: false,
+          isArray: (name: string) => name === "testsuite" || name === "testcase",
+        }).parse(bytes),
+      catch: (error) => error,
+    })
+    return Option.getOrUndefined(Schema.decodeUnknownOption(Document)(parsed))?.testsuites
+  }).pipe(Effect.orElseSucceed(() => undefined))
+  if (!document) return { status: "invalid", reason: "RUNNER_REPORT_INVALID_OR_PARSER_UNAVAILABLE" } as const
+  const suites = document.testsuite.map((suite) => reportedSuite(suite))
+  const cases = suites.flatMap((suite) => suite?.cases ?? [])
+  if (!cases.length || suites.some((suite) => suite === undefined) || !reportCountsMatch(document, cases))
+    return { status: "invalid", reason: "RUNNER_COUNTS_EMPTY_OR_CONTRADICTORY" } as const
+  return { status: "ready", suites, cases } as const
+})
+
+function packageCaseIDs(items: readonly RelayArm.WorkflowTestCase[]) {
+  return items.map((item) => JSON.stringify([item.file, item.name])).toSorted()
+}
+
+function samePackageCases(expected: readonly RelayArm.WorkflowTestCase[], actual: readonly RelayArm.WorkflowTestCase[]) {
+  const observed = packageCaseIDs(actual)
+  return new Set(observed).size === observed.length && isDeepStrictEqual(packageCaseIDs(expected), observed)
+}
 
 function verificationSelection(fs: FSUtil.Interface, worktree: string, files: readonly string[]) {
   return Effect.gen(function* () {

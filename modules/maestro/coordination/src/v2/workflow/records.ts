@@ -86,9 +86,27 @@ export const recordReviewFindings = Effect.fn("WorkflowRecordsV2.recordReviewFin
 
 export const recordPackageVerified = Effect.fn("WorkflowRecordsV2.recordPackageVerified")(function* (
   services: Services,
-  input: Schema.Schema.Type<typeof MaestroEvent.Task.WorkflowPackageVerified.data>,
+  input: Schema.Schema.Type<typeof MaestroEvent.Task.WorkflowPackageVerifiedV2.data>,
 ) {
-  yield* write(services, MaestroEvent.Task.WorkflowPackageVerified, input, `evt_maestro_workflow_package_verified_${digest(input)}`)
+  yield* write(services, MaestroEvent.Task.WorkflowPackageVerifiedV2, input, `evt_maestro_workflow_package_verified_${digest(input)}`)
+})
+
+/** Pin the index once at admission; a resumed arm must still hold those exact bytes. */
+export const verifyIndex = Effect.fn("WorkflowRecordsV2.verifyIndex")(function* (
+  services: Services,
+  input: Schema.Schema.Type<typeof MaestroEvent.Task.WorkflowIndexPinned.data>,
+  initialize: boolean,
+) {
+  const definition = MaestroEvent.Task.WorkflowIndexPinned
+  const id = `evt_maestro_workflow_index_pinned_${digest([input.executionSessionID, input.token])}`
+  if (initialize) yield* write(services, definition, input, id)
+  const found = yield* GovernanceRecordsV2.row(services.db, id)
+  const pinned = found?.type === EventV2.versionedType(definition.type, 1)
+    ? Option.getOrUndefined(Schema.decodeUnknownOption(definition.data)(found.data))
+    : undefined
+  if (!pinned) return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_INDEX_PIN_MISSING" })
+  if (!isDeepStrictEqual(pinned, input))
+    return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_INDEX_BYTES_CHANGED" })
 })
 
 /** Records that an arm moved from an execution Session that never ran a provider turn to the child that took it. */

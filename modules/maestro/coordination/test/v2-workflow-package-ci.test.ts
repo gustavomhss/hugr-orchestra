@@ -91,6 +91,22 @@ test("must not run", () => { throw new Error("unapproved sibling") })
   }))
 })
 
+test("rejects a contradictory nested Bun suite even when the document totals agree", async () => {
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="1" assertions="1" failures="0" skipped="0">
+  <testsuite name="candidate.test.ts" file="candidate.test.ts" tests="1" assertions="1" failures="0" skipped="0">
+    <testsuite name="group" file="candidate.test.ts" tests="1" assertions="1" failures="0" skipped="0">
+      <testcase name="approved case" file="candidate.test.ts" assertions="1" />
+    </testsuite>
+  </testsuite>
+</testsuites>`
+  expect(await Effect.runPromise(WorkflowSettlementV2.readPackageReport(xml))).toMatchObject({ status: "ready" })
+  const broken = xml.replace('name="group" file="candidate.test.ts" tests="1"', 'name="group" file="candidate.test.ts" tests="0"')
+  expect(await Effect.runPromise(WorkflowSettlementV2.readPackageReport(broken))).toEqual({
+    status: "invalid", reason: "RUNNER_COUNTS_EMPTY_OR_CONTRADICTORY",
+  })
+})
+
 test.skipIf(!actionsLinux)("refuses a missing, linked, ambiguous, or cross-package selection before authorization", async () => {
   await run(Effect.gen(function* () {
     const fs = yield* FSUtil.Service
