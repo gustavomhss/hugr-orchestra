@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test"
 import { createHash, generateKeyPairSync, sign } from "node:crypto"
-import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises"
+import { mkdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { isDeepStrictEqual } from "node:util"
 import { eq } from "drizzle-orm"
@@ -57,6 +57,7 @@ import { GovernanceInputV2 } from "../src/v2/governance/input"
 import { GovernanceRecordsV2 } from "../src/v2/governance/records"
 import { MaestroReviewRecords } from "../src/v2/tools/review-records"
 import { MaestroWorkflowHostV2 } from "../src/v2/workflow/host"
+import { WorkflowReceiptCustody } from "../src/v2/workflow/receipt-custody"
 import { WorkflowRecordsV2 } from "../src/v2/workflow/records"
 import { WorkflowRelayV2 } from "../src/v2/workflow/relay"
 import { WorkflowReviewV2 } from "../src/v2/workflow/review"
@@ -123,6 +124,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     transition: 0, reply: undefined as string | undefined,
   }
   const admission: { bind?: TaskGovernance.Interface["admit"] } = {}
+  const gitControl: { afterRun?: (args: string[]) => Effect.Effect<void> } = {}
   const packageControl: { onAuthorize?: Effect.Effect<void> } = {}
   const processControl: { afterGuard?: Effect.Effect<void> } = {}
   const relayControl = { interruptBeforePending: false }
@@ -179,6 +181,15 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
       })),
     }))
   }))
+  const gitLayer = GitCli.node.implementation
+  if (!Layer.isLayer(gitLayer)) return yield* Effect.die("Git implementation is not a layer")
+  const gitObserved = gitLayer.pipe(Layer.flatMap((context) => {
+    const git = Context.getUnsafe(context, GitCli.Service)
+    return Layer.succeed(GitCli.Service, GitCli.Service.of({
+      ...git,
+      run: (args, options) => git.run(args, options).pipe(Effect.tap(() => gitControl.afterRun?.(args) ?? Effect.void)),
+    }))
+  }))
   const graph = AppNodeBuilder.build(LayerNode.group([
     Database.node, EventV2.node, SessionStore.node, LocationServiceMap.node, GitCli.node,
     SessionV2.node, SessionExecution.node, MaestroWorkflowHostV2.node,
@@ -198,6 +209,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
       },
     })],
     [ExecutionHost.node, Layer.succeed(ExecutionHost.Service, ExecutionHost.of([provider]))],
+    [GitCli.node, { ...GitCli.node, implementation: gitObserved }],
     [LayerNodePlatform.llmClient, Layer.succeed(LLMClient.Service, LLMClient.Service.of({
       prepare: () => Effect.die("Unexpected LLM preparation"),
       generate: () => Effect.die("Unexpected LLM generation"),
@@ -714,13 +726,44 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     expect(calls).toMatchObject({ provider: 1, transition: 0, reply: undefined })
     expect(calls.package).toHaveLength(3)
     expect(yield* verifiedPackages()).toHaveLength(0)
+    const custodyLock = path.join(receipts, ".workflow-custody.lock")
+    let driftedInReview = false
+    gitControl.afterRun = (args) => Effect.gen(function* () {
+      if (args[0] !== "diff" || !args.includes("--binary") || !args.includes(result.tree)) return
+      if (!(yield* Effect.promise(() => stat(custodyLock).then((entry) => entry.isDirectory(), () => false)))) return
+      delete gitControl.afterRun
+      // This deliberately bypasses the operator's lock to exercise the Git check after the awaited code review.
+      yield* command("config", "--local", "diff.orderFile", sameOrder)
+      driftedInReview = true
+    })
+    yield* expectResumeHold("git_order_changed_during_final_review", "WORKFLOW_GIT_ORDER_CHANGED")
+    expect(driftedInReview).toBe(true)
+    expect(yield* command("diff", "--name-status", head)).toBe(candidateListing)
+    yield* command("config", "--local", "diff.orderFile", "/dev/null")
+    yield* expectUnadvanced(4)
+    expect(yield* verifiedPackages()).toHaveLength(0)
+
+    let deniedAtAppend = 0
+    yield* events.project(definition, () => Effect.gen(function* () {
+      // Event projectors run after the review callback and before the durable insert.
+      expect(yield* (database.inTransaction ?? Effect.succeed(false))).toBe(true)
+      expect(yield* verifiedPackages()).toHaveLength(0)
+      const attempt = yield* Effect.exit(WorkflowReceiptCustody.hold(directory,
+        Effect.promise(() => rename(signedC, withdrawnC)),
+      ))
+      if (!Exit.isFailure(attempt)) return yield* Effect.die("Custodian withdrew C during package append")
+      expect(Cause.squash(attempt.cause)).toMatchObject({ reason: "WORKFLOW_HOSTED_CUSTODY_BUSY" })
+      deniedAtAppend++
+    }))
     // Stop after the proof insert and before invoking Relay, so there is no pending arm checkpoint to reconcile.
     relayControl.interruptBeforePending = true
     yield* expectResumeHold("proof_written_before_relay_interrupt", "WORKFLOW_FIXTURE_INTERRUPTED_BEFORE_RELAY")
     relayControl.interruptBeforePending = false
     const beforeResume = yield* verifiedPackages()
     expect(beforeResume).toHaveLength(1)
-    expect(calls.package).toHaveLength(4)
+    expect(deniedAtAppend).toBe(1)
+    yield* WorkflowReceiptCustody.hold(directory, Effect.void)
+    expect(calls.package).toHaveLength(5)
     expect((yield* current()).pending).toBeUndefined()
     expect((yield* current()).ledgerSeq).toBe(previous.ledgerSeq)
     process.env.GITHUB_RUN_ATTEMPT = String(Number(actionsAttempt) + 1)
@@ -729,7 +772,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     )
     expect(yield* verifiedPackages()).toEqual(beforeResume)
     expect(calls).toMatchObject({ provider: 1, judges: [], transition: 0, reply: undefined })
-    expect(calls.package).toHaveLength(4)
+    expect(calls.package).toHaveLength(5)
     const retainedProof = Schema.decodeUnknownSync(definition.data)(beforeResume[0]!.data)
     const retainedReport = path.join(receipts, `package-report-${retainedProof.reportSHA256}.xml`)
     const savedReport = path.join(root, "saved-package-report.xml")
@@ -738,7 +781,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     yield* Effect.promise(() => rename(savedReport, retainedReport))
     expect(yield* verifiedPackages()).toEqual(beforeResume)
     expect(calls).toMatchObject({ provider: 1, judges: [], transition: 0, reply: undefined })
-    expect(calls.package).toHaveLength(4)
+    expect(calls.package).toHaveLength(5)
     const settled = yield* invoke("valid_c")
     expect(settled.result.type).not.toBe("error")
     expect(Schema.decodeUnknownSync(TaskTool.Output)(settled.output?.structured)).toMatchObject({
@@ -746,7 +789,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     })
     expect(calls.reply).toBe(hold.assistantMessageID)
     expect(calls.provider).toBe(1)
-    expect(calls.package).toHaveLength(4)
+    expect(calls.package).toHaveLength(5)
     expect(calls.judges).toEqual([judgeCriterion])
     expect(calls.transition).toBe(1)
     expect((yield* current()).state).toBe("complete")
@@ -766,7 +809,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     })
     expect(calls.reply).toBe(hold.assistantMessageID)
     expect(calls.provider).toBe(1)
-    expect(calls.package).toHaveLength(4)
+    expect(calls.package).toHaveLength(5)
     expect(calls.judges).toEqual([judgeCriterion])
     expect(calls.transition).toBe(1)
     expect(yield* store.entries(child.id)).toEqual(afterCompletion)

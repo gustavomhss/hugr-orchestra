@@ -29,6 +29,7 @@ import { WorkflowArmV2 } from "./arm"
 import { WorkflowGitAuthority } from "./git-authority"
 import { WorkflowIndexV2 } from "./index-identity"
 import { WorkflowNativeJob } from "./native-job"
+import { WorkflowReceiptCustody } from "./receipt-custody"
 import { WorkflowRecordsV2 } from "./records"
 import { WorkflowRelayV2 } from "./relay"
 import { WorkflowSettlementV2 } from "./settlement"
@@ -329,19 +330,23 @@ const layer = Layer.effect(
               yield* WorkflowRecordsV2.recordPackageVerified(
                 { db: database.db, events },
                 { ...identity, ...verified.proof },
-                Effect.gen(function* () {
-                  yield* placement.verifyIndex()
-                  yield* placement.verifyGit
-                  // The authorization prompt and command can outlive signed C or its independent approval.
-                  yield* recheckReview(packet).pipe(Effect.mapError((error) =>
-                    error instanceof RelayWorkflowBinding.Held && error.reason === "WORKFLOW_HOSTED_PACKAGE_REVIEW_CHANGED"
-                      ? error
-                      : new RelayWorkflowBinding.Held({
-                        reason: "WORKFLOW_HOSTED_PACKAGE_REVIEW_CHANGED",
-                        detail: error instanceof RelayWorkflowBinding.Held ? error.reason : undefined,
-                      }),
-                  ))
-                }),
+                {
+                  boundary: (transaction) => WorkflowReceiptCustody.hold(placement.host.directory, transaction),
+                  verify: Effect.gen(function* () {
+                    yield* placement.verifyGit
+                    // SQLite fences native review publications, and operator custody covers scoped files until commit.
+                    yield* recheckReview(packet).pipe(Effect.mapError((error) =>
+                      error instanceof RelayWorkflowBinding.Held && error.reason === "WORKFLOW_HOSTED_PACKAGE_REVIEW_CHANGED"
+                        ? error
+                        : new RelayWorkflowBinding.Held({
+                          reason: "WORKFLOW_HOSTED_PACKAGE_REVIEW_CHANGED",
+                          detail: error instanceof RelayWorkflowBinding.Held ? error.reason : undefined,
+                        }),
+                    ))
+                    yield* placement.verifyGit
+                    yield* placement.verifyIndex()
+                  }),
+                },
               )
               return packet
             })
