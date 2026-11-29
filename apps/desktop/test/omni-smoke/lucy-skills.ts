@@ -1,10 +1,11 @@
 // Hosted proof against the actual packaged CLI and the copy installed by desktop's installer.
-import { createHash } from "node:crypto"
-import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promises"
+import { createHash, randomUUID } from "node:crypto"
+import { mkdir, mkdtemp, readFile, realpath, rename, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"
+import { ConfigMarkdown } from "@orchestra/core/config/markdown"
 import { ROOT } from "@orchestra/omni-campaign/lib"
-import { nativeCliTarget, signatureCheck } from "../../src/main/cli-artifacts"
+import { nativeCliTarget, omniCompanions, signatureCheck } from "../../src/main/cli-artifacts"
 import { installCliArtifact } from "../../src/main/cli-install"
 import { logs, provenance } from "./build"
 
@@ -13,13 +14,18 @@ const manifest = provenance()
 const target = nativeCliTarget(process.platform, process.arch)
 const directory = path.join(manifest.resources, "cli")
 const staged = path.join(directory, `orchestra-${target}${process.platform === "win32" ? ".exe" : ""}`)
-const digest = async (file: string) => createHash("sha256").update(await readFile(file)).digest("hex")
+const hash = (bytes: Uint8Array | string) => createHash("sha256").update(bytes).digest("hex")
+const digest = async (file: string) => hash(await readFile(file))
 const expected = [
   ["lucy-audit-compliance", "compliance"],
   ...["cyber", "ai-act", "accessibility-law", "licensing", "evidence", "privacy"].map((leaf) => [`lucy-audit-compliance-${leaf}`, `compliance/${leaf}`]),
   ["lucy-audit-controls", "controls"],
 ] as const
-const source = "packages/lucy-specialist/skills/lucy-audit"
+const source = "packages/lucy-specialist/skills"
+const authored = path.join(ROOT, source)
+const hidden = `${authored}.lucy-proof-${randomUUID()}`
+const stagedOmni = path.join(directory, `omni-${target}`)
+const companions = omniCompanions(target)
 const checks = {
   signature: async (file: string) => {
     const check = signatureCheck(target, file)
@@ -34,6 +40,7 @@ const evidence: Record<string, unknown> = {
   sourceSHA: manifest.sourceSHA, sourceTree: manifest.sourceTree, run: process.env.GITHUB_RUN_ID,
   os: process.platform, arch: process.arch, target, staged, status: "running",
 }
+let moved = false
 try {
   const installed = await installCliArtifact(directory, target, path.join(sandbox, "installed"), checks)
   const stagedHash = await digest(staged)
@@ -42,13 +49,25 @@ try {
   evidence.stagedSha256 = stagedHash
   evidence.installedSha256 = installedHash
   evidence.installed = installed.path
+  const native = await Promise.all(companions.map(async (name) => {
+    const sha256 = await digest(path.join(stagedOmni, name))
+    if (await digest(path.join(path.dirname(installed.path), name)) !== sha256)
+      throw new Error(`Installed CLI companion differs from packaged file: ${name}`)
+    return { name, sha256 }
+  }))
+  evidence.native = native
   const sources = Object.fromEntries(await Promise.all(expected.map(async ([name, relative]) => {
-    const file = `${source}/${relative}/SKILL.md`
-    const sha256 = await digest(path.join(ROOT, file))
+    const file = `${source}/lucy-audit/${relative}/SKILL.md`
+    const bytes = await readFile(path.join(ROOT, file))
+    const sha256 = hash(bytes)
     if (manifest.sourceHashes[file] !== sha256) throw new Error(`Source bytes changed after build: ${file}`)
-    return [name, sha256] as const
+    return [name, { sha256, bodySha256: hash(ConfigMarkdown.parse(bytes.toString("utf8")).content) }] as const
   })))
   evidence.sources = sources
+  // Eliminate checkout fallback for both runtime probes, including compiled imports with absolute build paths.
+  await rename(authored, hidden)
+  moved = true
+  evidence.authoredSourceHidden = true
   const results = []
   for (const [label, binary] of [["staged", staged], ["installed", installed.path]] as const) {
     const home = path.join(sandbox, label)
@@ -65,8 +84,10 @@ try {
       ORCHESTRA_DB: path.join(home, "proof.sqlite"), ORCHESTRA_INHERIT_CREDENTIALS: "0",
       ORCHESTRA_EXPERIMENTAL_DISABLE_FILEWATCHER: "true", ORCHESTRA_DISABLE_MODELS_FETCH: "1",
       ORCHESTRA_PRINT_LOGS: "1",
-      HUGR_OMNI_ADDON: path.join(manifest.resources, "omni", "hugr_omni.node"),
-      HUGR_OMNI_SUPERVISOR: path.join(manifest.resources, "omni", `hugr-omni-supervisor${process.platform === "win32" ? ".exe" : ""}`),
+      ...(label === "staged" ? {
+        HUGR_OMNI_ADDON: path.join(stagedOmni, companions[0]),
+        HUGR_OMNI_SUPERVISOR: path.join(stagedOmni, companions[1]),
+      } : {}),
     }
     const password = Bun.spawn([binary, "service", "password"], { env, cwd: home, stdout: "pipe", stderr: "pipe", timeout: 60_000 })
     const [code, secret, passwordError] = await Promise.all([password.exited, new Response(password.stdout).text(), new Response(password.stderr).text()])
@@ -98,8 +119,10 @@ try {
         const inside = path.relative(cache, file)
         if (!inside || inside.startsWith("..") || path.isAbsolute(inside)) throw new Error(`${name}: runtime file is outside isolated cache: ${file}`)
         const sha256 = await digest(file)
-        if (sha256 !== sources[name]) throw new Error(`${name}: runtime bytes differ from ${relative}/SKILL.md`)
-        entries.push({ name, file, sha256 })
+        if (sha256 !== sources[name].sha256) throw new Error(`${name}: runtime bytes differ from ${relative}/SKILL.md`)
+        const bodySha256 = hash(body.data.content)
+        if (bodySha256 !== sources[name].bodySha256) throw new Error(`${name}: registry body differs from the embedded skill`)
+        entries.push({ name, file, sha256, bodySha256 })
       }
       results.push({ label, entries })
       evidence.results = results
@@ -117,6 +140,7 @@ try {
   evidence.error = error instanceof Error ? error.message : String(error)
   throw error
 } finally {
+  if (moved) await rename(hidden, authored)
   await mkdir(logs, { recursive: true })
   await writeFile(path.join(logs, "lucy-skills.json"), JSON.stringify(evidence, null, 2))
   await rm(sandbox, { recursive: true, force: true })
