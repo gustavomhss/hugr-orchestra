@@ -1,0 +1,16 @@
+name: Activity checkout use proof
+on:
+  push:
+    branches: [attest-use-hosted]
+permissions:
+  contents: read
+jobs:
+  checkout-use:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+      - run: sudo "$(command -v bun)" run packages/core/test/activity-checkout-use.hosted.ts
