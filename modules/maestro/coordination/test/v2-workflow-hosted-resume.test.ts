@@ -51,6 +51,7 @@ import { settleTool } from "@orchestra/core/test/lib/tool"
 import { systemContextLayer } from "@orchestra/core/test/session-runner-harness"
 import { MaestroEvent } from "@orchestra/schema/maestro-event"
 import { RelayArm } from "@orchestra/schema/relay-arm"
+import { GovernanceDispatchV2 } from "../src/v2/governance/dispatch"
 import { GovernanceInputV2 } from "../src/v2/governance/input"
 import { GovernanceRecordsV2 } from "../src/v2/governance/records"
 import { MaestroReviewRecords } from "../src/v2/tools/review-records"
@@ -81,7 +82,7 @@ const backend = AgentV2.ID.make("backend")
 
 // The fixture seeds the authorized boundary, then runs the real Task tool, Session runner, arm, hosted proof reader,
 // and package verifier. It does not use a real account, customer repository, or approval.
-const fixture = Effect.fn("HostedResumeFixture")(function* (root: string, failGuard = false) {
+const fixture = Effect.fn("HostedResumeFixture")(function* (root: string, mode: "resume" | "guard-failure" | "competing" = "resume") {
   const directory = path.join(root, "repo")
   const receipts = path.join(root, "receipts")
   const key = generateKeyPairSync("ed25519")
@@ -118,6 +119,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string, failGu
   }
   const admission: { bind?: TaskGovernance.Interface["admit"] } = {}
   const packageControl: { onAuthorize?: () => Promise<void> } = {}
+  const relayControl = { interruptBeforePending: false }
   const writeCandidate = (suffix: string, companion = suffix) => Effect.promise(() => Promise.all([
     writeFile(path.join(directory, candidateFile), [
       'import { expect, test } from "bun:test"',
@@ -132,7 +134,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string, failGu
     describeModel: () => Effect.succeed({ status: "ready" }),
     stream: () => Stream.unwrap(Effect.gen(function* () {
       calls.provider++
-      yield* writeCandidate("// worker change", failGuard ? "// worker change " : "// worker change")
+      yield* writeCandidate("// worker change", mode === "guard-failure" ? "// worker change " : "// worker change")
       return Stream.make(
         LLMEvent.stepStart({ index: 0 }),
         LLMEvent.textStart({ id: "reply" }),
@@ -148,7 +150,12 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string, failGu
     const relay = Context.getUnsafe(context, Relay.Service)
     return Layer.succeed(Relay.Service, Relay.Service.of({
       ...relay,
-      transition: (input) => Effect.sync(() => { calls.transition++ }).pipe(Effect.andThen(relay.transition(input))),
+      transition: (input) => Effect.gen(function* () {
+        if (relayControl.interruptBeforePending)
+          return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_FIXTURE_INTERRUPTED_BEFORE_RELAY" })
+        calls.transition++
+        return yield* relay.transition(input)
+      }),
     }))
   }))
   const graph = AppNodeBuilder.build(LayerNode.group([
@@ -259,7 +266,9 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string, failGu
       })
       draft.model.default.set(model.providerID, model.id)
     })
-    const child = yield* sessions.create({ agent: backend, parentID: parent.id, model, location: parent.location })
+    const authorizationID = EventV2.ID.make("evt_fixture_approved")
+    const child = yield* sessions.create({ id: GovernanceDispatchV2.childSessionID(authorizationID),
+      agent: backend, parentID: parent.id, model, location: parent.location })
     const authoring = yield* AuthoringStore.open(relay.paths.root, parent.projectID)
     const authored = yield* AuthoringGraph.project("Hosted workflow fixture", {
       retry_budget: 1,
@@ -294,15 +303,16 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string, failGu
     }, { id: planRevisionID })
     const shared = {
       sessionID: parent.id, projectID: parent.projectID, workCardHash: "c".repeat(64), routedMemberID: backend,
-      rosterHash: "fixture-roster", grantHash: "fixture-grant", reviewPolicyHash: "fixture-review-policy",
+      rosterHash: "d".repeat(64), grantHash: "e".repeat(64), reviewPolicyHash: "f".repeat(64),
     }
     const validationRecordID = EventV2.ID.make("evt_hosted_fixture_validation")
-    yield* events.publish(MaestroEvent.Validation.RecordedV3, {
+    const validation = {
       ...shared, planRevisionID, contextRecordID: "evt_fixture_context", contextHash: "fixture-context",
       reviewBaseSHA: base, workCardID: "fixture-card", workCard: "Fixture work card",
-      validatorID: "maestro", validatorVersion: "fixture", actor: MaestroReviewRecords.actor(parent, "maestro"),
-      checks: [{ id: "fixture", status: "PASS", detail: "fixture setup" }], outcome: "VALID",
-    }, { id: validationRecordID })
+      validatorID: "maestro" as const, validatorVersion: "fixture", actor: MaestroReviewRecords.actor(parent, "maestro"),
+      checks: [{ id: "fixture", status: "PASS" as const, detail: "fixture setup" }], outcome: "VALID" as const,
+    }
+    yield* events.publish(MaestroEvent.Validation.RecordedV3, validation, { id: validationRecordID })
     const proof = (input: {
       base: string
       head: string
@@ -329,16 +339,26 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string, failGu
     })
     const recordReview = (stage: "plan" | "code", artifact: {
       baseSHA: string; headSHA: string; sha256: string; changedPaths: readonly string[]
-    }, hostedChecksDigest: string, verdict: "APPROVE" | "FIX_FIRST" = "APPROVE") =>
+    }, hostedChecksDigest: string, verdict: "APPROVE" | "FIX_FIRST" = "APPROVE", id = validationRecordID) =>
       events.publish(MaestroEvent.Review.ReceivedV2, {
-        ...shared, validationRecordID, actor: MaestroReviewRecords.actor(parent, "lucy"),
+        ...shared, validationRecordID: id, actor: MaestroReviewRecords.actor(parent, "lucy"),
         stage, verdict, reviewerID: "lucy", reviewMethodVersion: "fixture-review", findings: [], hostedChecksDigest,
         artifact: { ...artifact, worktree: directory, workCardHash: shared.workCardHash },
       })
     const planProof = yield* proof({ base, head, tree: planTree, snapshot: head })
-    yield* recordReview("plan", {
+    const reviewedPlan = {
       baseSHA: base, headSHA: head, sha256: RelayWorkflowBinding.digest(planDiff.stdout), changedPaths: writePaths,
-    }, planProof)
+    }
+    yield* recordReview("plan", reviewedPlan, planProof)
+    const taskIntentHash = "b".repeat(64)
+    yield* events.publish(MaestroEvent.Authorization.Granted, {
+      ...shared, validationRecordID, taskIntentHash, approvalMessageID: "msg_fixture_approval",
+      actor: MaestroReviewRecords.actor(parent, "maestro"), reviewerID: "lucy", methodVersion: "fixture",
+    }, { id: authorizationID })
+    yield* events.publish(MaestroEvent.Dispatch.ReservedV2, {
+      sessionID: parent.id, projectID: parent.projectID, authorizationID, childSessionID: child.id,
+      routedMemberID: backend, taskIntentHash, permission: [],
+    }, { id: GovernanceDispatchV2.reservationID(authorizationID) })
     yield* events.publish(SessionEvent.Tool.Progress, {
       sessionID: parent.id, assistantMessageID: SessionMessage.ID.make("msg_hosted_arm"), callID: "call_hosted_arm",
       timestamp: yield* DateTime.now,
@@ -350,7 +370,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string, failGu
     })
     const approved = {
       description: "Hosted fixture Task", prompt: dispatchedPrompt, subagent_type: backend, task_id: child.id,
-      authorizationID: "evt_fixture_approved",
+      authorizationID,
       workflow: { documentID: saved.id, planRevisionID, parameters }, writePaths,
     }
     const bound = {
@@ -391,6 +411,9 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string, failGu
     yield* expectUnadmitted("WORKFLOW_GUARD_BASE_UNAVAILABLE")
     process.env.ORCHESTRA_REVIEW_CI_GUARD_BASE = base
     yield* workflow.admit(bound, false)
+    const laterID = EventV2.ID.make("evt_hosted_fixture_later_validation")
+    yield* events.publish(MaestroEvent.Validation.RecordedV3, { ...validation, workCardID: "fixture-later-card" }, { id: laterID })
+    yield* recordReview("plan", reviewedPlan, planProof, "APPROVE", laterID)
     admission.bind = ({ input, parent: caller }) => {
       if (caller.id !== parent.id || !isDeepStrictEqual(input, approved))
         return Effect.fail(new ToolFailure({ message: "Fixture approval does not match the original Task input" }))
@@ -426,20 +449,27 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string, failGu
     expect(holds).toHaveLength(1)
     const hold = holds[0]
     if (!hold?.challenge || !hold.target) return yield* Effect.die("Expected a native hosted hold with a challenge")
+    expect(hold.target.validationRecordID).toBe(validationRecordID)
+    expect(hold.target.validationRecordID).not.toBe(laterID)
     const result = yield* WorkflowReviewV2.result(git, { worktree: directory, base: head, writePaths, maxOutputBytes: 64 * 1024 })
     if (result.status !== "ready") return yield* Effect.die(`Expected worker result, got ${result.status}`)
     expect(hold.target.resultTree).toBe(result.tree)
     const snapshot = yield* command("commit-tree", result.tree, "-p", head, "-m", "Hosted C fixture snapshot")
-    // Seed a competing completed reply in the real Session projection without calling a second provider turn.
-    const competing = { sessionID: child.id, assistantMessageID: SessionMessage.ID.make("msg_competing_hold"),
-      timestamp: yield* DateTime.now }
-    yield* events.publish(SessionEvent.Step.Started, { ...competing, agent: backend, model })
-    yield* events.publish(SessionEvent.Text.Started, { ...competing, textID: "competing" })
-    yield* events.publish(SessionEvent.Text.Ended, { ...competing, textID: "competing", text: "Competing reply at the held step." })
-    yield* events.publish(SessionEvent.Step.Ended, { ...competing, finish: "stop", cost: 0,
-      tokens: { input: 0, output: 0, reasoning: 0, cache: { read: 0, write: 0 } } })
+    const competingID = SessionMessage.ID.make("msg_competing_hold")
+    // Seed a real projected completion without introducing a second provider turn in the fixture.
+    const competingReply = Effect.gen(function* () {
+      const entry = { sessionID: child.id, assistantMessageID: competingID, timestamp: yield* DateTime.now }
+      yield* events.publish(SessionEvent.Step.Started, { ...entry, agent: backend, model })
+      yield* events.publish(SessionEvent.Text.Started, { ...entry, textID: "competing" })
+      yield* events.publish(SessionEvent.Text.Ended, { ...entry, textID: "competing", text: "Competing reply at the held step." })
+      yield* events.publish(SessionEvent.Step.Ended, { ...entry, finish: "stop", cost: 0,
+        tokens: { input: 0, output: 0, reasoning: 0, cache: { read: 0, write: 0 } } })
+    })
+    if (mode === "competing") yield* competingReply
     const original = yield* store.entries(child.id)
-    expect(original.at(-1)?.message).toMatchObject({ id: competing.assistantMessageID, type: "assistant", finish: "stop" })
+    expect(original.at(-1)?.message).toMatchObject({
+      id: mode === "competing" ? competingID : hold.assistantMessageID, type: "assistant", finish: "stop",
+    })
     const admittedRows = () => database.db.select().from(SessionInputTable)
       .where(eq(SessionInputTable.session_id, child.id)).all().pipe(Effect.orDie)
     const admitted = yield* admittedRows()
@@ -470,7 +500,13 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string, failGu
     const verifiedPackages = () => database.db.select().from(EventV2.EventTable)
       .where(eq(EventV2.EventTable.type, EventV2.versionedType(definition.type, 2))).all().pipe(Effect.orDie)
     const arm = path.join(relay.paths.arms, token)
-    if (failGuard) {
+    if (mode === "competing") {
+      yield* supplyC(hold.challenge, testCases)
+      yield* verifyHeld("real_competing_reply", "WORKFLOW_CODE_REVIEW_COMPETING_REPLY")
+      expect(yield* verifiedPackages()).toHaveLength(0)
+      return
+    }
+    if (mode === "guard-failure") {
       yield* supplyC(hold.challenge, testCases)
       yield* expectResumeHold("guard_failed_inside_relay", "WORKFLOW_TRANSITION_GATE_FAIL")
       expect(calls).toMatchObject({ provider: 1, judges: [], transition: 1, reply: undefined })
@@ -505,10 +541,15 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string, failGu
     yield* verifyHeld("wrong_challenge", "WORKFLOW_HOSTED_C_CHALLENGE_MISMATCH")
     yield* supplyC(hold.challenge, testCases.slice(0, 1))
     yield* verifyHeld("partial_c", "WORKFLOW_HOSTED_PACKAGE_CASE_ORACLE_MISMATCH")
+    const wrongNames = testCases.map((entry, index) => index === 1 ? { ...entry, name: "replacement case" } : entry)
+    expect(wrongNames).toHaveLength(testCases.length)
+    yield* supplyC(hold.challenge, wrongNames)
+    yield* verifyHeld("equal_count_wrong_case", "WORKFLOW_HOSTED_PACKAGE_CASE_ORACLE_MISMATCH")
+    expect(yield* verifiedPackages()).toHaveLength(0)
     yield* supplyC(hold.challenge, testCases)
     const position = yield* workflow.current(bound)
     const rejected = yield* workflow.settle(position, {
-      assistantMessageID: competing.assistantMessageID, expected: hold.expected,
+      assistantMessageID: competingID, expected: hold.expected,
     }).pipe(Effect.exit)
     if (!Exit.isFailure(rejected)) return yield* Effect.die("The competing assistant must never grade the hosted hold")
     expect(Cause.squash(rejected.cause)).toMatchObject({ reason: "WORKFLOW_CODE_REVIEW_REPLY_MISMATCH" })
@@ -581,6 +622,31 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string, failGu
     expect(calls).toMatchObject({ provider: 1, transition: 0, reply: undefined })
     expect(calls.package).toHaveLength(1)
     expect(yield* verifiedPackages()).toHaveLength(0)
+    // Stop after the proof insert and before invoking Relay, so there is no pending arm checkpoint to reconcile.
+    relayControl.interruptBeforePending = true
+    yield* expectResumeHold("proof_written_before_relay_interrupt", "WORKFLOW_FIXTURE_INTERRUPTED_BEFORE_RELAY")
+    relayControl.interruptBeforePending = false
+    const beforeResume = yield* verifiedPackages()
+    expect(beforeResume).toHaveLength(1)
+    expect(calls.package).toHaveLength(2)
+    expect((yield* current()).pending).toBeUndefined()
+    expect((yield* current()).ledgerSeq).toBe(previous.ledgerSeq)
+    process.env.GITHUB_RUN_ATTEMPT = String(Number(actionsAttempt) + 1)
+    yield* expectResumeHold("other_attempt_without_recovery_authority", "WORKFLOW_PACKAGE_PROOF_ATTEMPT_CHANGED").pipe(
+      Effect.ensuring(Effect.sync(() => { process.env.GITHUB_RUN_ATTEMPT = actionsAttempt })),
+    )
+    expect(yield* verifiedPackages()).toEqual(beforeResume)
+    expect(calls).toMatchObject({ provider: 1, judges: [], transition: 0, reply: undefined })
+    expect(calls.package).toHaveLength(2)
+    const retainedProof = Schema.decodeUnknownSync(definition.data)(beforeResume[0]!.data)
+    const retainedReport = path.join(receipts, `package-report-${retainedProof.reportSHA256}.xml`)
+    const savedReport = path.join(root, "saved-package-report.xml")
+    yield* Effect.promise(() => rename(retainedReport, savedReport))
+    yield* expectResumeHold("retained_report_missing", "WORKFLOW_PACKAGE_PROOF_REPORT_UNAVAILABLE")
+    yield* Effect.promise(() => rename(savedReport, retainedReport))
+    expect(yield* verifiedPackages()).toEqual(beforeResume)
+    expect(calls).toMatchObject({ provider: 1, judges: [], transition: 0, reply: undefined })
+    expect(calls.package).toHaveLength(2)
     const settled = yield* invoke("valid_c")
     expect(settled.result.type).not.toBe("error")
     expect(Schema.decodeUnknownSync(TaskTool.Output)(settled.output?.structured)).toMatchObject({
@@ -598,6 +664,8 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string, failGu
     ]))
     expect(yield* store.entries(child.id)).toEqual(original)
     expect(yield* admittedRows()).toEqual(admitted)
+    yield* competingReply
+    const afterCompletion = yield* store.entries(child.id)
     const repeated = yield* invoke("valid_c_replay")
     expect(repeated.result.type).not.toBe("error")
     expect(Schema.decodeUnknownSync(TaskTool.Output)(repeated.output?.structured)).toMatchObject({
@@ -608,10 +676,10 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string, failGu
     expect(calls.package).toHaveLength(2)
     expect(calls.judges).toEqual([judgeCriterion])
     expect(calls.transition).toBe(1)
-    expect(yield* store.entries(child.id)).toEqual(original)
+    expect(yield* store.entries(child.id)).toEqual(afterCompletion)
     expect(yield* admittedRows()).toEqual(admitted)
     const verified = yield* verifiedPackages()
-    expect(verified).toHaveLength(1)
+    expect(verified).toEqual(beforeResume)
     const packageProof = Schema.decodeUnknownSync(definition.data)(verified[0].data)
     expect(packageProof).toMatchObject({
       executionSessionID: child.id, assistantMessageID: hold.assistantMessageID, target: hold.target,
@@ -632,5 +700,10 @@ test.skipIf(!actionsLinux)("hosted Task preserves the held reply across invalid 
 
 test.skipIf(!actionsLinux)("valid hosted package reaches Relay but a failing repo guard suppresses its blocking judge", async () => {
   expectSpawn(import.meta.path)
-  await Effect.runPromise(Effect.scoped(Effect.flatMap(worktree, (root) => fixture(root, true))))
+  await Effect.runPromise(Effect.scoped(Effect.flatMap(worktree, (root) => fixture(root, "guard-failure"))))
+}, 120_000)
+
+test.skipIf(!actionsLinux)("hosted Task refuses another completed reply at its active checkpoint even with valid C", async () => {
+  expectSpawn(import.meta.path)
+  await Effect.runPromise(Effect.scoped(Effect.flatMap(worktree, (root) => fixture(root, "competing"))))
 }, 120_000)
