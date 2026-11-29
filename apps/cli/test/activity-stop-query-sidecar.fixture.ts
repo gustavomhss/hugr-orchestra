@@ -48,6 +48,7 @@ const fixture = serveForever({
   port: Option.some(port),
   register: false,
   activityApprovalStdin: true,
+  privateActivityOwnedStopQuery: true,
   onListening: () => Effect.gen(function* () {
     const spawnerLayer = AppNodeBuilder.build(LayerNode.group([CrossSpawnSpawner.node]))
     const spawnerContext = yield* Layer.build(spawnerLayer)
