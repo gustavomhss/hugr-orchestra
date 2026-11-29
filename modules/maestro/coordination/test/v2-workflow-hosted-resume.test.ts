@@ -2,6 +2,7 @@ import { expect, test } from "bun:test"
 import { createHash, generateKeyPairSync, sign } from "node:crypto"
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises"
 import path from "node:path"
+import { fileURLToPath } from "node:url"
 import { isDeepStrictEqual } from "node:util"
 import { eq } from "drizzle-orm"
 import { Cause, Context, DateTime, Effect, Exit, Layer, Schema, Stream } from "effect"
@@ -75,6 +76,7 @@ const writePaths = [candidateFile, companionFile]
 const testCases = [{ file: candidateFile, name: "first case" }, { file: candidateFile, name: "second case" }]
 const dispatchedPrompt = "Run the fixture change."
 const workerReply = "Completed the controlled workflow turn."
+const typecheckCommand = "cd packages/tui && bun typecheck"
 const guardCommand = 'git diff --check "${SOL_GUARD_BASE:?}" --'
 const judgeCriterion = "The candidate meets the authored quality bar."
 const model = ModelV2.Ref.make({ providerID: ProviderV2.ID.make("workflow-fixture"), id: ModelV2.ID.make("fixture") })
@@ -82,7 +84,10 @@ const backend = AgentV2.ID.make("backend")
 
 // The fixture seeds the authorized boundary, then runs the real Task tool, Session runner, arm, hosted proof reader,
 // and package verifier. It does not use a real account, customer repository, or approval.
-const fixture = Effect.fn("HostedResumeFixture")(function* (root: string, mode: "resume" | "guard-failure" | "competing" = "resume") {
+const fixture = Effect.fn("HostedResumeFixture")(function* (
+  root: string,
+  mode: "resume" | "guard-failure" | "typecheck-failure" | "competing" = "resume",
+) {
   const directory = path.join(root, "repo")
   const receipts = path.join(root, "receipts")
   const key = generateKeyPairSync("ed25519")
@@ -120,13 +125,13 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string, mode: 
   const admission: { bind?: TaskGovernance.Interface["admit"] } = {}
   const packageControl: { onAuthorize?: () => Promise<void> } = {}
   const relayControl = { interruptBeforePending: false }
-  const writeCandidate = (suffix: string, companion = suffix) => Effect.promise(() => Promise.all([
+  const writeCandidate = (suffix: string, value = "1", trailingSpace = "") => Effect.promise(() => Promise.all([
     writeFile(path.join(directory, candidateFile), [
       'import { expect, test } from "bun:test"',
       ...testCases.map((item) => `test(${JSON.stringify(item.name)}, () => expect(true).toBe(true))`),
       suffix,
     ].join("\n")),
-    writeFile(path.join(directory, companionFile), `${companion}\n`),
+    writeFile(path.join(directory, companionFile), `export const candidate: number = ${value}\n${suffix}${trailingSpace}\n`),
   ]))
   const provider: ExecutionHost.Interface = {
     id: "claude-code",
@@ -134,7 +139,8 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string, mode: 
     describeModel: () => Effect.succeed({ status: "ready" }),
     stream: () => Stream.unwrap(Effect.gen(function* () {
       calls.provider++
-      yield* writeCandidate("// worker change", mode === "guard-failure" ? "// worker change " : "// worker change")
+      yield* writeCandidate("// worker change", mode === "typecheck-failure" ? '"wrong type"' : "2",
+        mode === "guard-failure" ? " " : "")
       return Stream.make(
         LLMEvent.stepStart({ index: 0 }),
         LLMEvent.textStart({ id: "reply" }),
@@ -223,8 +229,19 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string, mode: 
       return result.text().trim()
     }))
     yield* Effect.promise(() => writeFile(path.join(directory, "package.json"), "{}"))
+    const tui = path.join(directory, "packages/tui")
+    const compiler = fileURLToPath(import.meta.resolve("@typescript/native-preview/bin/tsgo.js"))
+    yield* Effect.promise(async () => {
+      await mkdir(tui, { recursive: true })
+      await writeFile(path.join(tui, "package.json"), JSON.stringify({
+        scripts: { typecheck: `bun ${JSON.stringify(compiler)} --noEmit -p tsconfig.json` },
+      }))
+      await writeFile(path.join(tui, "tsconfig.json"), JSON.stringify({
+        compilerOptions: { strict: true, types: [] }, files: [path.relative(tui, path.join(directory, companionFile))],
+      }))
+    })
     yield* writeCandidate("// fixture baseline")
-    yield* command("add", "package.json", ...writePaths)
+    yield* command("add", "package.json", "packages/tui", ...writePaths)
     const base = yield* command("commit", "-m", "Add named fixture cases").pipe(
       Effect.andThen(command("rev-parse", "HEAD")),
     )
@@ -274,6 +291,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string, mode: 
       retry_budget: 1,
       work_packages: [{ id: "work", instructions: dispatchedPrompt, checklist: [
         { id: "review", host_check: "cold-review" },
+        { id: "tui-typecheck", cmd: typecheckCommand },
         { id: "repo-guards", cmd: guardCommand },
         { id: "semantic", judge: judgeCriterion, blocking: true },
       ] }],
@@ -507,9 +525,11 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string, mode: 
       expect(yield* verifiedPackages()).toHaveLength(0)
       return
     }
-    if (mode === "guard-failure") {
+    if (mode === "guard-failure" || mode === "typecheck-failure") {
+      const typecheckFailed = mode === "typecheck-failure"
+      const failed = typecheckFailed ? "tui-typecheck" : "repo-guards"
       yield* supplyC(hold.challenge, testCases)
-      yield* expectResumeHold("guard_failed_inside_relay", "WORKFLOW_TRANSITION_GATE_FAIL")
+      yield* expectResumeHold(`${failed}_failed_inside_relay`, "WORKFLOW_TRANSITION_GATE_FAIL")
       expect(calls).toMatchObject({ provider: 1, judges: [], transition: 1, reply: undefined })
       expect(calls.package).toHaveLength(1)
       expect(yield* verifiedPackages()).toHaveLength(1)
@@ -519,17 +539,21 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string, mode: 
       expect(view.ledgerSeq).toBeGreaterThan(previous.ledgerSeq)
       const ledger = yield* LedgerRead.entries(path.join(arm, RelayArm.Files.ledger))
       const verdicts = ledger.filter((entry) => entry.event === "checklist-item")
-      expect(verdicts).toContainEqual(expect.objectContaining({ item: "repo-guards", verdict: "fail", graded_by: "deterministic" }))
+      expect(verdicts.filter((entry) => entry.item === "tui-typecheck" || entry.item === "repo-guards")).toEqual([
+        expect.objectContaining({ item: "tui-typecheck", verdict: typecheckFailed ? "fail" : "pass", graded_by: "deterministic" }),
+        expect.objectContaining({ item: "repo-guards", verdict: typecheckFailed ? "pass" : "fail", graded_by: "deterministic" }),
+      ])
       expect(verdicts.some((entry) => entry.item === "semantic")).toBe(false)
       expect(ledger.at(-1)).toMatchObject({
         event: "workflow-disposition", seq: view.ledgerSeq,
         checkpoint: { settlement: { assistantMessageID: hold.assistantMessageID, expected: hold.expected } },
-        evaluation: { outcome: "gate-fail", failing: ["repo-guards"] },
+        evaluation: { outcome: "gate-fail", failing: [failed] },
       })
       expect((yield* relay.audit(token)).chain_intact).toBe(true)
       const feedback = yield* Effect.promise(() => readFile(path.join(arm, `feedback_${previous.wp}`), "utf8"))
       expect(JSON.parse(feedback)).toMatchObject({ controls: [{
-        id: "repo-guards", command: guardCommand, exitCode: expect.any(Number), output: expect.stringContaining("trailing whitespace"),
+        id: failed, command: typecheckFailed ? typecheckCommand : guardCommand, exitCode: expect.any(Number),
+        output: expect.stringContaining(typecheckFailed ? "TS2322" : "trailing whitespace"),
       }] })
       expect(yield* store.entries(child.id)).toEqual(original)
       expect(yield* admittedRows()).toEqual(admitted)
@@ -660,6 +684,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string, mode: 
     expect(calls.transition).toBe(1)
     expect((yield* current()).state).toBe("complete")
     expect(yield* LedgerRead.entries(path.join(arm, RelayArm.Files.ledger))).toEqual(expect.arrayContaining([
+      expect.objectContaining({ event: "checklist-item", item: "tui-typecheck", verdict: "pass", graded_by: "deterministic" }),
       expect.objectContaining({ event: "checklist-item", item: "repo-guards", verdict: "pass", graded_by: "deterministic" }),
       expect.objectContaining({ event: "checklist-item", item: "semantic", verdict: "pass" }),
     ]))
@@ -702,6 +727,11 @@ test.skipIf(!actionsLinux)("hosted Task preserves the held reply across invalid 
 test.skipIf(!actionsLinux)("valid hosted package reaches Relay but a failing repo guard suppresses its blocking judge", async () => {
   expectSpawn(import.meta.path)
   await Effect.runPromise(Effect.scoped(Effect.flatMap(worktree, (root) => fixture(root, "guard-failure"))))
+}, 120_000)
+
+test.skipIf(!actionsLinux)("failing TUI typecheck suppresses the hosted blocking judge even when the following guard passes", async () => {
+  expectSpawn(import.meta.path)
+  await Effect.runPromise(Effect.scoped(Effect.flatMap(worktree, (root) => fixture(root, "typecheck-failure"))))
 }, 120_000)
 
 test.skipIf(!actionsLinux)("hosted Task refuses another completed reply at its active checkpoint even with valid C", async () => {
