@@ -464,6 +464,7 @@ export function MessageTimeline(props: {
     while (timelineCache.size > 16) timelineCache.delete(timelineCache.keys().next().value!)
     if (resizePinFrame !== undefined) cancelAnimationFrame(resizePinFrame)
     if (overscanFrame !== undefined) cancelAnimationFrame(overscanFrame)
+    if (maskFrame !== undefined) cancelAnimationFrame(maskFrame)
     props.setRevealMessage?.(() => {})
     props.setScrollToEnd?.(() => {})
     props.setHistoryAnchor?.({ capture: () => {}, restore: () => {} })
@@ -540,12 +541,17 @@ export function MessageTimeline(props: {
     props.onMarkScrollGesture(event.currentTarget)
   }
 
-  // The approved header is transparent, so rows that scroll under it are masked out, with the mock's
-  // 18px scroll-area fade below it. Mask position is not inherited: moving it restyles no row.
+  // The fade stays on the transcript, pinned to the viewport by the scroll offset. The header is a sibling
+  // above this content, so a mask on the scroll frame would fade the title. One write per frame is the same position.
+  let maskFrame: number | undefined
   const syncContentMask = () => {
-    const root = listRoot()
-    if (!virtualContent || !root) return
-    virtualContent.style.maskPosition = `0 ${root.scrollTop}px`
+    if (maskFrame !== undefined) return
+    maskFrame = requestAnimationFrame(() => {
+      maskFrame = undefined
+      const root = listRoot()
+      if (!virtualContent || !root) return
+      virtualContent.style.maskPosition = `0 ${root.scrollTop}px`
+    })
   }
 
   const handleListScroll = (event: Event & { currentTarget: HTMLDivElement }) => {

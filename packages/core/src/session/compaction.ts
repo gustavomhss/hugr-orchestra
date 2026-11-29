@@ -194,9 +194,66 @@ export const buildPrompt = (input: { readonly previousSummary?: string; readonly
   ].join("\n\n")
 }
 
+export type PromptMeasure = {
+  readonly ids: readonly (string | undefined)[]
+  readonly messageTokens: readonly number[]
+  readonly system: number
+  readonly tools: number
+  readonly structural: number
+}
+
+// The carried total is the last full measurement, plus a fresh measurement of the system, the tools, and the
+// tail from the previous last message. Messages before that tail are reused only when their ids still line up.
+// At 80% of the budget the whole request is measured again, so a drifted sum cannot cross the limit unseen.
+export function measurePrompt(
+  estimate: (value: unknown) => number,
+  request: { readonly system: unknown; readonly tools: unknown; readonly messages: readonly { readonly id?: string }[] },
+  previous: PromptMeasure | undefined,
+  limit: number,
+) {
+  const ids = request.messages.map((message) => message.id)
+  const reusable = reusablePrefix(previous, ids)
+  if (previous === undefined || reusable === undefined) return fullPromptMeasure(estimate, request, ids)
+  const messageTokens = [
+    ...previous.messageTokens.slice(0, reusable),
+    ...request.messages.slice(reusable).map((message) => estimate(message)),
+  ]
+  const system = estimate(request.system)
+  const tools = estimate(request.tools)
+  const parts = system + tools + messageTokens.reduce((sum, tokens) => sum + tokens, 0)
+  if (parts + previous.structural > limit * 0.8) return fullPromptMeasure(estimate, request, ids)
+  return {
+    tokens: parts + previous.structural,
+    measured: { ids, messageTokens, system, tools, structural: previous.structural },
+  }
+}
+
+function reusablePrefix(previous: PromptMeasure | undefined, ids: readonly (string | undefined)[]) {
+  if (!previous || ids.length < previous.ids.length) return
+  const shared = Math.max(0, previous.ids.length - 1)
+  for (let index = 0; index < shared; index++) {
+    if (previous.ids[index] === undefined || previous.ids[index] !== ids[index]) return
+  }
+  return shared
+}
+
+function fullPromptMeasure(
+  estimate: (value: unknown) => number,
+  request: { readonly system: unknown; readonly tools: unknown; readonly messages: readonly { readonly id?: string }[] },
+  ids: readonly (string | undefined)[],
+) {
+  const messageTokens = request.messages.map((message) => estimate(message))
+  const system = estimate(request.system)
+  const tools = estimate(request.tools)
+  const parts = system + tools + messageTokens.reduce((sum, tokens) => sum + tokens, 0)
+  const tokens = estimate({ system: request.system, messages: request.messages, tools: request.tools })
+  return { tokens, measured: { ids, messageTokens, system, tools, structural: tokens - parts } }
+}
+
 export const make = (dependencies: Dependencies) => {
   const config = settings(dependencies.config)
   const estimate = PromptEstimate.make()
+  const promptMeasures = new Map<string, PromptMeasure>()
   const summarize = Effect.fnUntraced(function* (input: Input, reason: "auto" | "manual") {
     const context = input.model.route.defaults.limits?.context
     const output = input.request.generation?.maxTokens ?? input.model.route.defaults.limits?.output ?? 0
@@ -308,11 +365,10 @@ export const make = (dependencies: Dependencies) => {
     const context = input.model.route.defaults.limits?.context
     if (context === undefined || context <= 0) return false
     const output = input.request.generation?.maxTokens ?? input.model.route.defaults.limits?.output ?? 0
-    if (
-      estimate({ system: input.request.system, messages: input.request.messages, tools: input.request.tools }) <=
-      usable(input.model.route.defaults.limits, context, output, config.buffer)
-    )
-      return false
+    const limit = usable(input.model.route.defaults.limits, context, output, config.buffer)
+    const measured = measurePrompt(estimate, input.request, promptMeasures.get(input.sessionID), limit)
+    promptMeasures.set(input.sessionID, measured.measured)
+    if (measured.tokens <= limit) return false
     return yield* compactAfterOverflow(input)
   })
   return {
