@@ -77,26 +77,30 @@ export const run = Effect.fn("ReviewOrtEval.run")(function* (request: { readonly
   ]).then(() => true, () => false))
   if (!written) return unavailable("ort-projection-unavailable")
   const sandbox = yield* ToolSafetySandboxRuntime.resolve(false)
-  if (sandbox.reason !== undefined || !(yield* ToolSafetySandboxRuntime.seccomp(sandbox.directory)))
-    return unavailable("ort-sandbox-unavailable")
-  const raw = yield* Effect.scoped(Effect.gen(function* () {
+  if (sandbox.reason !== undefined) return unavailable(`ort-sandbox: ${sandbox.reason}`)
+  if (!(yield* ToolSafetySandboxRuntime.seccomp(sandbox.directory))) return unavailable("ort-sandbox-seccomp-unavailable")
+  const execution = yield* Effect.scoped(Effect.gen(function* () {
     const launch = yield* ToolSafetySandbox.confine({ command: runtime.java,
       args: ["-Xmx1024m", "--add-opens=java.base/java.io=ALL-UNNAMED", "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED",
         "-XX:-UseBASE64Intrinsics", "-cp", path.join(runtime.root, "ort/lib/*"), "org.ossreviewtoolkit.cli.OrtMainKt",
         "evaluate", "--ort-file", path.join(root, "input.json"), "--rules-file", path.join(root, "policy.rules.kts")],
       cwd: root, env: { PATH: "/usr/bin:/bin", HOME: root, USERPROFILE: root, ORT_CONFIG_DIR: root, LANG: "C.UTF-8" },
       write: [], acquire: false })
-    const prefix = process.versions.bun ? ["--no-env-file", "--config=/dev/null", ToolSafetySandboxRuntime.cli(sandbox.directory)] :
-      [ToolSafetySandboxRuntime.cli(sandbox.directory)]
-    if (launch.command !== process.execPath || prefix.some((arg, index) => launch.args[index] !== arg)) return undefined
+    // confine prefixes Bun flags itself, and its pinned launcher also carries the same flags.
+    const prefix = process.versions.bun ? ["--no-env-file", "--config=/dev/null", "--no-env-file", "--config=/dev/null",
+      ToolSafetySandboxRuntime.cli(sandbox.directory)] : [ToolSafetySandboxRuntime.cli(sandbox.directory)]
+    if (launch.command !== process.execPath || prefix.some((arg, index) => launch.args[index] !== arg))
+      return { kind: "denied", reason: "ort-sandbox-unverified-launcher" } as const
     const scratch = launch.env.TMPDIR
-    if (!scratch) return undefined
+    if (!scratch) return { kind: "denied", reason: "ort-sandbox-scratch-unavailable" } as const
     const env = Object.fromEntries(Object.entries(launch.env).filter((entry): entry is [string, string] => entry[1] !== undefined))
-    return yield* ResearchProcess.run({ command: launch.command, args: launch.args, cwd: root,
+    const outcome = yield* ResearchProcess.run({ command: launch.command, args: launch.args, cwd: root,
       env: { ...env, ORT_DATA_DIR: scratch, JDK_JAVA_OPTIONS: `"-Djava.io.tmpdir=${scratch}" "-Duser.home=${scratch}"` },
       timeoutMs: 180_000, maxBytes: 1024 * 1024, maxRssBytes: 2 * 1024 * 1024 * 1024 })
-  })).pipe(Effect.catch(() => Effect.succeed(undefined)))
-  if (!raw) return unavailable("ort-sandbox-unavailable")
+    return { kind: "completed", outcome } as const
+  })).pipe(Effect.catch((error) => Effect.succeed({ kind: "denied", reason: `ort-sandbox: ${error.reason}` } as const)))
+  if (execution.kind === "denied") return unavailable(execution.reason)
+  const raw = execution.outcome
   if (!(yield* Effect.promise(() => matches(runtime)))) return { status: "acquisition-error" as const, reason: "ort-runtime-changed", raw }
   const unchanged = yield* Effect.promise(() => Promise.all([readFile(path.join(root, "input.json")),
     readFile(path.join(root, "policy.rules.kts"))]).then(([data, policy]) => data.equals(projection) && policy.equals(Buffer.from(RULE)), () => false))

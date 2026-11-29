@@ -5,8 +5,10 @@ import { constants } from "node:fs"
 import { mkdtemp, open, realpath, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"
-import { Effect, Option, Schema } from "effect"
+import { Effect, Option, Schema, Scope } from "effect"
 import { parseDocument } from "yaml"
+import type { AppProcess } from "../process"
+import type { FSUtil } from "../fs-util"
 import type { ResearchProcess } from "../research-toolkit/process"
 import { ReviewLocalReadProcess } from "./local-read-process"
 import { ReviewKyvernoPrepare } from "./kyverno-prepare"
@@ -54,7 +56,7 @@ type Result =
       readonly input: { readonly policySha256: string; readonly documentSha256: string }; readonly runtime: ReviewKyvernoPrepare.Identity }
 
 /** Evaluate exactly one immutable resource under the one locally approved, offline policy. */
-export const run = Effect.fn("ReviewKyvernoEval.run")(function* (request: Request) {
+export const run = Effect.fn("ReviewKyvernoEval.run")(function* (request: Request): Effect.fn.Return<Result, never, AppProcess.Service | FSUtil.Service | Scope.Scope> {
   if (!request.policy.data.byteLength || request.policy.data.byteLength > LIMIT || !request.document.byteLength || request.document.byteLength > LIMIT)
     return skipped("kyverno-input-size-invalid")
   const policy = Buffer.from(request.policy.data)
@@ -87,7 +89,7 @@ export const run = Effect.fn("ReviewKyvernoEval.run")(function* (request: Reques
   ]).then((files) => files.every(Boolean), () => false))
   if (!unchanged) return failed("kyverno-projection-changed", raw)
   const settled = replay(document, raw)
-  if (settled.status !== "pass" && settled.status !== "fail") return settled
+  if (settled.status === "not-run" || settled.status === "acquisition-error") return settled
   return { ...settled, input: { policySha256, documentSha256: digest(document) }, runtime: prepared.identity } satisfies Result
 }, Effect.scoped)
 
