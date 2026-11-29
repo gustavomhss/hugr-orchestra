@@ -3,8 +3,9 @@ export * as CodeIndexStore from "./store"
 import { createHash, randomUUID } from "node:crypto"
 import { readdir, realpath, rename, rm, stat, mkdir } from "node:fs/promises"
 import path from "node:path"
-import { Context, Deferred, Effect, Exit, Layer } from "effect"
+import { Context, Deferred, Effect, Exit, Layer, Schedule } from "effect"
 import { SqlClient } from "effect/unstable/sql"
+import { SqlError } from "effect/unstable/sql/SqlError"
 import { layer } from "#sqlite"
 import { Research } from "@orchestra/schema/research"
 import { CodeIndexRank } from "./rank"
@@ -169,10 +170,27 @@ export const read = <A, E>(dir: string, shardKey: string, effect: Effect.Effect<
 
 export type Reader = <A, E>(effect: Effect.Effect<A, E, SqlClient.SqlClient>) => Effect.Effect<A, Research.Error>
 
+class InvalidatedShard extends Research.Error {}
+
+/** The caller scopes each attempt so the invalidated connection closes before another snapshot opens. */
+export const retryInvalidated = <A, E, R>(attempt: Effect.Effect<A, E, R>) =>
+  attempt.pipe(Effect.retry({
+    while: (error) => error instanceof InvalidatedShard,
+    times: 2,
+    schedule: Schedule.exponential("50 millis"),
+  }))
+
 /** One read-only snapshot for validation and every subsequent query; its owner must keep the scope open. */
 export const open = (dir: string, shardKey: string) => {
-  const unavailable = (cause: unknown) => cause instanceof Research.Error ? cause
-    : new Research.Error({ code: "index_unavailable", message: `Shard ${shardKey} could not be read: ${String(cause)}` })
+  const unavailable = (cause: unknown) => {
+    if (cause instanceof Research.Error) return cause
+    const failure = { code: "index_unavailable" as const, message: `Shard ${shardKey} could not be read: ${String(cause)}` }
+    const native = cause instanceof SqlError ? cause.reason.cause : undefined
+    if (native instanceof Error && native.name === "SQLiteError" && "code" in native && native.code === "SQLITE_IOERR_VNODE" &&
+      "errno" in native && native.errno === 6922)
+      return new InvalidatedShard(failure)
+    return new Research.Error(failure)
+  }
   return Effect.gen(function* () {
     const context = yield* Layer.build(layer({
       filename: file(dir, shardKey), readonly: true, readwrite: false, create: false, disableWAL: true,

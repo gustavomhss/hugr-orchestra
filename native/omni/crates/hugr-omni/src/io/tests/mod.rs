@@ -50,13 +50,13 @@ fn child(rt: &Runtime, text: bool) -> (Pumps, PipeWriter, PipeWriter) {
         stdout: out,
         stderr: Some(err),
     };
-    (Pumps::start(rt.handle(), source, text).unwrap(), out_w, err_w)
+    (Pumps::start(rt.handle(), source, text, None).unwrap(), out_w, err_w)
 }
 
 /// Pumps without reader threads: the test plays the readers (`accept`, `finish`), so the queue holds exactly
 /// what it pushed.
 fn bare(rt: &Runtime) -> (Pumps, Arc<Shared>) {
-    let shared = Arc::new(Shared::new(true, [Stream::Stdout, Stream::Stderr], [true, true]));
+    let shared = Arc::new(Shared::new(true, [Stream::Stdout, Stream::Stderr], [true, true], None));
     let pumps = Pumps {
         shared: Arc::clone(&shared),
         rt: rt.handle().clone(),

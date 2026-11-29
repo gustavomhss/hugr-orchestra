@@ -174,12 +174,12 @@ impl Command {
 
     /// Starts the process with pipes. Fails with `InvalidArgument` if `pty()` was set (use `spawn_pty()`).
     pub fn spawn(&self) -> Result<PipeChild, Error> {
-        process::spawn_pipe(&self.request(self.pty), &self.opts)
+        process::spawn_pipe(&self.request(self.pty), &self.opts, None)
     }
 
     /// Starts the process inside a terminal (the `pty()` size, or 80 x 24).
     pub fn spawn_pty(&self) -> Result<PtyChild, Error> {
-        process::spawn_pty(&self.request(Some(self.pty.unwrap_or_default())), &self.opts)
+        process::spawn_pty(&self.request(Some(self.pty.unwrap_or_default())), &self.opts, None)
     }
 
     /// Runs to completion and returns the exit status with the complete output (contract §6).
