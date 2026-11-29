@@ -14,6 +14,9 @@ export const restorePreviewPath = `${mount}/restore-preview`
 export const restoreConfirmPath = `${mount}/restore-confirm`
 export const stopPreviewPath = `${mount}/stop-preview`
 export const stopConfirmPath = `${mount}/stop-confirm`
+export const stopQueryHumanPath = `${mount}/stop-query-human`
+export const stopQueryPreviewPath = `${mount}/stop-query-preview`
+export const stopQueryConfirmPath = `${mount}/stop-query-confirm`
 export const emptyPreviewPath = `${mount}/empty-preview`
 export const emptyConfirmPath = `${mount}/empty-confirm`
 export const emptyStatePath = `${mount}/empty-state`
@@ -27,20 +30,67 @@ export const macHeader = "x-orchestra-activity-mac"
 const keyBytes = 32
 const encoder = new TextEncoder()
 const prefix = encoder.encode("ORCHESTRA-ACTIVITY-APPROVAL-V1\n")
+const sessionPrefix = encoder.encode("ORCHESTRA-ACTIVITY-APPROVAL-V2\n")
 const hex256 = /^[a-f0-9]{64}$/
+const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
 export const frameBytes = prefix.length + keyBytes
+export const sessionFrameBytes = sessionPrefix.length + keyBytes + 36 + 2 + 160
 
-export function frame(secret: Uint8Array) {
+export function frame(secret: Uint8Array, sidecarSessionID?: string, humanID?: string) {
   if (secret.length !== keyBytes) throw new Error("Invalid activity channel key length")
-  const encoded = new Uint8Array(frameBytes)
-  encoded.set(prefix)
-  encoded.set(secret, prefix.length)
+  if ((sidecarSessionID === undefined) !== (humanID === undefined) ||
+    sidecarSessionID !== undefined && (!uuid.test(sidecarSessionID) || !humanID || !humanID.trim() ||
+      humanID.length > 160 || encoder.encode(humanID).length > 160 || humanID.trim() !== humanID))
+    throw new Error("Invalid activity channel session identity")
+  const human = humanID === undefined ? undefined : encoder.encode(humanID)
+  const encoded = new Uint8Array(human ? sessionPrefix.length + keyBytes + 36 + 2 + human.length : frameBytes)
+  const header = human ? sessionPrefix : prefix
+  encoded.set(header)
+  encoded.set(secret, header.length)
+  if (sidecarSessionID !== undefined && human) {
+    encoded.set(encoder.encode(sidecarSessionID), header.length + keyBytes)
+    new DataView(encoded.buffer).setUint16(header.length + keyBytes + 36, human.length)
+    encoded.set(human, header.length + keyBytes + 38)
+  }
   return encoded
 }
 
 export function keyFromFrame(input: Uint8Array) {
-  if (input.length !== frameBytes || prefix.some((byte, index) => input[index] !== byte)) return undefined
-  return input.slice(prefix.length)
+  if (input.length === frameBytes && prefix.every((byte, index) => input[index] === byte)) return input.slice(prefix.length)
+  if (sessionFrameIdentity(input))
+    return input.slice(sessionPrefix.length, sessionPrefix.length + keyBytes)
+  return undefined
+}
+
+export function sessionIDFromFrame(input: Uint8Array) {
+  if (!sessionFrameIdentity(input)) return undefined
+  return new TextDecoder("utf-8", { fatal: true }).decode(input.subarray(sessionPrefix.length + keyBytes, sessionPrefix.length + keyBytes + 36))
+}
+
+export function humanIDFromFrame(input: Uint8Array) {
+  if (!sessionFrameIdentity(input)) return undefined
+  try {
+    const offset = sessionPrefix.length + keyBytes + 36
+    const length = new DataView(input.buffer, input.byteOffset, input.byteLength).getUint16(offset)
+    return new TextDecoder("utf-8", { fatal: true }).decode(input.subarray(offset + 2, offset + 2 + length))
+  } catch {
+    return undefined
+  }
+}
+
+function sessionFrameIdentity(input: Uint8Array) {
+  if (input.length < sessionPrefix.length + keyBytes + 38 || input.length > sessionFrameBytes ||
+    !sessionPrefix.every((byte, index) => input[index] === byte)) return false
+  try {
+    const offset = sessionPrefix.length + keyBytes
+    const sidecarSessionID = new TextDecoder("utf-8", { fatal: true }).decode(input.subarray(offset, offset + 36))
+    const length = new DataView(input.buffer, input.byteOffset, input.byteLength).getUint16(offset + 36)
+    if (!uuid.test(sidecarSessionID) || length === 0 || length > 160 || input.length !== offset + 38 + length) return false
+    const humanID = new TextDecoder("utf-8", { fatal: true }).decode(input.subarray(offset + 38))
+    return humanID.length > 0 && humanID.length <= 160 && humanID.trim() === humanID
+  } catch {
+    return false
+  }
 }
 
 export function nonce() {
@@ -54,6 +104,7 @@ export function applyNonce() {
 type Direction = "probe-request" | "probe-response"
 export type ArmDirection = "arm-request" | "arm-response"
 export type ArmPath = typeof inspectArmPath | typeof previewPath | typeof confirmPath | typeof stopPreviewPath | typeof stopConfirmPath |
+  typeof stopQueryHumanPath | typeof stopQueryPreviewPath | typeof stopQueryConfirmPath |
   typeof applyStatePath | typeof applyPreviewPath | typeof applyConfirmPath |
   typeof restoreStatePath | typeof restorePreviewPath | typeof restoreConfirmPath |
   typeof emptyPreviewPath | typeof emptyConfirmPath | typeof emptyStatePath |
