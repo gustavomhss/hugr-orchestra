@@ -1,6 +1,6 @@
 {
   "schema": "genesis-s2-blocked-handoff/v1",
-  "recorded_at": "2026-11-29T02:09:31.759841-03:00",
+  "recorded_at": "2026-11-29T02:23:54.092716-03:00",
   "campaign": "20261111-v1",
   "protocol_epoch": "parallel-v3-fresh",
   "results_epoch": "20261111-v3-fresh",
@@ -11,8 +11,8 @@
   "source_revision": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
   "protocol_revision": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
   "candidate_revision": "9b0188b2be5ea69638dff8a44e3e931b4d6d8b10",
-  "artifact_revision": "7c2f6ab74a13b2a38330ca5b2891b754a53e7781",
-  "observed_branch_head": "c30cf9cccdc9f9532bef81244172d5b7e513e927",
+  "artifact_revision": "828abc0c739a52063fa77f51d52c3313e39cfc97",
+  "observed_branch_head": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
   "native_package_sha256": "9356cefcb4a1db413e67869a855fd082536476fb18ff7784dde39f051e9b407b",
   "package": {
     "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/native-package.json",
@@ -338,18 +338,22 @@
     {
       "id": "G-CLOSURE",
       "state": "BLOCKED",
-      "scope": "S2 final local closure across the applicable rows of the fixed 50-ID matrix",
-      "missing_evidence": "A criterion-by-criterion concordance of the final exact adopted bodies and operational receipts with the two independent original reviewer decisions, including decisions on any applicable rows still uncovered. The last whole-local matrix explicitly records HOLD. The later independent opinions prove 11 exact binding criteria and scoped consumers; they do not issue a verdict on all local obligations.",
-      "reopen_only_on": "A durable exact-scope independent pair decision or a complete verifiable mapping to already existing exact-scope pair decisions for the remaining local obligations.",
-      "retained_evidence": [
-        "historical_criterion_matrix",
-        "historical_final_j1",
-        "historical_final_j2",
-        "binding",
-        "publication",
-        "evaluation",
-        "maintenance"
-      ]
+      "scope": "Remaining applicable local clauses for the exact published S2 candidate",
+      "missing_evidence": "Named local applicability and independent decisions for the outstanding update, source authority/preservation, recovery/engineering gates and stage-accounting clauses identified in the concordance. The corresponding final local disposition is absent. The 14 consumer PASS, U1 and ordinary binding/readback are attested in their existing scopes.",
+      "concordance": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/acceptance-concordance.json",
+        "commit": "828abc0c739a52063fa77f51d52c3313e39cfc97",
+        "sha256": "b478f9394f099f9000f071d7f047a517101eb3019f8c7f5c9cb71ba941df8b93",
+        "byte_length": 77244
+      },
+      "missing_groups": [
+        "update",
+        "construction",
+        "recovery_and_gates",
+        "economy",
+        "sealed_local_completion"
+      ],
+      "reopen_only_on": "Exact existing receipts and reviewer decisions covering uncovered clauses, as identified in the concordance."
     }
   ],
   "independent_record_work": {
@@ -453,12 +457,8 @@
     ]
   },
   "supersedes": {
-    "handoff_revision": "c30cf9cccdc9f9532bef81244172d5b7e513e927",
-    "historical_local_gate_matrix": {
-      "path": "evidence/final-local-gates.json",
-      "byte_length": 7237,
-      "sha256": "048339c263babefcd20f66e04ce48670d684f33333679ccef7235efaeb592336"
-    }
+    "handoff_revision": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+    "previous_artifact_revision": "7c2f6ab74a13b2a38330ca5b2891b754a53e7781"
   },
   "preservation": {
     "path": "evidence/original-preservation-final.json",
@@ -566,7 +566,7 @@
     }
   },
   "isolated_evaluation_complete": true,
-  "completion_scope": "All 14 frozen consumers and S2-U1 retain PASS. Exact binding, governed publication, and exact current readback of 13 entries are verified in isolated Atlas. The final applicable local criterion-to-pair concordance remains blocked under G-CLOSURE.",
+  "completion_scope": "The historical pair PASS, the fourteen independently reviewed consumer cases, S2-U1, and the exact governed binding/publication/readback are retained. The 50-criterion concordance names uncovered local clauses and limitations of the reviewer scope. The final whole-local disposition is BLOCKED.",
   "current_domain_reconciliation": {
     "state": "BLOCKED",
     "operational_scope": "PASS_ISOLATED_ATLAS",
@@ -583,7 +583,14 @@
     "remaining_local_gate": "G-CLOSURE",
     "model_rounds": "FROZEN",
     "new_provider_calls": 0,
-    "merge_performed": false
+    "merge_performed": false,
+    "acceptance_concordance": {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/acceptance-concordance.json",
+      "commit": "828abc0c739a52063fa77f51d52c3313e39cfc97",
+      "sha256": "b478f9394f099f9000f071d7f047a517101eb3019f8c7f5c9cb71ba941df8b93",
+      "byte_length": 77244
+    },
+    "new_judgments": 0
   },
   "ordinary_publication_followup": {
     "state": "PUBLISHED_AND_READ_BACK_IN_ISOLATED_ATLAS",
@@ -624,6 +631,30 @@
     "consumer_cases_reused": 14,
     "maintenance_run_reused": 46173202455,
     "production_activation": "NOT_RUN",
+    "merge_performed": false
+  },
+  "acceptance_closure_audit": {
+    "state": "BLOCKED",
+    "artifact": {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/acceptance-concordance.json",
+      "commit": "828abc0c739a52063fa77f51d52c3313e39cfc97",
+      "sha256": "b478f9394f099f9000f071d7f047a517101eb3019f8c7f5c9cb71ba941df8b93",
+      "byte_length": 77244
+    },
+    "summary": {
+      "fixed_criteria": 50,
+      "historical_pair_pass_preserved": 9,
+      "original_consumption_gaps_covered_by_actual_case_pair": 7,
+      "criteria_with_uncleared_clauses_or_pair_scope": 34,
+      "preserved_bodies": 10,
+      "amended_bodies_dual_pass": 3,
+      "dual_pass_consumers": 14,
+      "s2_u1_pass": true,
+      "published_readbacks": 13,
+      "scoped_dual_binding_criteria": 11
+    },
+    "existing_operational_acceptance_preserved": true,
+    "new_provider_calls": 0,
     "merge_performed": false
   }
 }
