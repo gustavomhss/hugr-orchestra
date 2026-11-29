@@ -58,7 +58,7 @@ export async function acquire(
   stopCredential?: ReturnType<typeof ActivityStopCredential.make>,
   attestation?: (verifyBootstrapApproval: ActivityAttestationPreview.BootstrapVerifier) => ActivityAttestationPreview.Interface,
   move?: {
-    readonly state: () => Promise<ActivityMove.Snapshot>
+    readonly state: (cursor?: string) => Promise<ActivityMove.Snapshot>
     readonly preview: (request: ActivityMove.PreviewRequest) => Promise<ActivityMove.Preview | undefined>
     readonly confirm: (request: typeof ActivityMove.ConfirmRequest.Type) => Promise<ActivityMove.Receipt | undefined>
   },
@@ -219,7 +219,7 @@ export async function acquire(
             : run(decoded, ActivityRestore.decodeConfirm, restore.confirm, ActivityRestore.decodeReceipt)
       ) : movePath && move ? (
         endpoint === ActivityPrivateChannel.moveStatePath
-          ? run(decoded, decodeInspect, () => Effect.tryPromise(move.state), ActivityMove.decodeSnapshot)
+          ? run(decoded, ActivityMove.decodeStateRequest, (input) => Effect.tryPromise(() => move.state(input.cursor)), ActivityMove.decodeSnapshot)
           : endpoint === ActivityPrivateChannel.movePreviewPath
             ? run(decoded, ActivityMove.decodePreviewRequest, (input) => Effect.tryPromise(() => move.preview(input)), ActivityMove.decodePreview)
             : run(decoded, ActivityMove.decodeConfirmRequest, (input) => Effect.tryPromise(() => move.confirm(input)), ActivityMove.decodeReceipt)

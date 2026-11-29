@@ -46,7 +46,7 @@ export type ActivityApplyClient = {
 
 export type ActivityMoveClient = {
   isCurrent(): boolean
-  read(signal?: AbortSignal): Promise<ActivityMove.Snapshot | undefined>
+  read(request: ActivityMove.StateRequest, signal?: AbortSignal): Promise<ActivityMove.Snapshot | undefined>
   preview(request: ActivityMove.PreviewRequest, signal?: AbortSignal): Promise<ActivityMove.Preview | undefined>
   confirm(request: { previewID: string }, signal?: AbortSignal): Promise<ActivityMove.Receipt | undefined>
 }
@@ -107,28 +107,30 @@ export function registerActivityArmIpc(deps: {
       pending.delete(event.sender.id)
     }
   }
-  deps.ipcMain.handle("activity-read-move", (event, serverURL: unknown) =>
-    withMoveClient(event, serverURL, async (client, _win, signal, current) => {
-      const snapshot = await client.read(signal)
+  deps.ipcMain.handle("activity-read-move", (event, serverURL: unknown, cursor: unknown) => {
+    const decoded = ActivityMove.decodeStateRequest(cursor === undefined ? {} : { cursor })
+    if (Option.isNone(decoded)) return undefined
+    return withMoveClient(event, serverURL, async (client, _win, signal, current) => {
+      const snapshot = await client.read(decoded.value, signal)
       return current() ? snapshot : undefined
-    }))
+    })
+  })
   deps.ipcMain.handle("activity-move-item", (event, serverURL: unknown, request: unknown) => {
     const decoded = ActivityMove.decodePreviewRequest(request)
     if (Option.isNone(decoded)) return undefined
     return withMoveClient<ActivityMove.Receipt | "unconfirmed">(event, serverURL, async (client, win, signal, current) => {
-      const snapshot = await client.read(signal)
-      const item = snapshot?.items.find((entry) => entry.id === decoded.value.target.id && entry.generation === decoded.value.target.generation)
-      if (!current() || !item || (decoded.value.direction === "move" ? !["Original", "Restored"].includes(item.state) : item.state !== "Moved")) return undefined
       const preview = await client.preview(decoded.value, signal)
+      const item = preview?.item
       if (!current() || !preview || preview.expiresAt <= Date.now() || preview.direction !== decoded.value.direction ||
-        JSON.stringify(preview.item) !== JSON.stringify(item)) return undefined
+        !item || item.id !== decoded.value.target.id || item.generation !== decoded.value.target.generation ||
+        (preview.direction === "move" ? item.state !== "Original" && item.state !== "Restored" : item.state !== "Moved")) return undefined
       const restore = preview.direction === "restore"
       const copy = nativeLocale() === "br"
         ? { title: restore ? "Restaurar arquivo" : "Mover arquivo", message: restore ? "Restaurar este arquivo ao local original?" : "Mover este arquivo para o destino registrado?", cancel: "Cancelar" }
         : { title: restore ? "Restore file" : "Move file", message: restore ? "Restore this file to its original location?" : "Move this file to its registered destination?", cancel: "Cancel" }
       const result = await deps.dialog.showMessageBox(win, {
         type: "warning", title: copy.title, message: copy.message,
-        detail: `ID: ${literal(item.id)}\nGeneration: ${literal(item.generation)}\nSource: ${literal(preview.source)}\nDestination: ${literal(preview.destination)}`,
+        detail: `ID: ${literal(item.id)}\n${literal(item.registrationID)} · ${item.bytes} bytes\n${literal(item.hash)}\n${literal(preview.source)}\n→ ${literal(preview.destination)}`,
         buttons: [copy.cancel, copy.title], defaultId: 0, cancelId: 0, noLink: true,
       })
       if (result.response !== 1 || !current() || preview.expiresAt <= Date.now()) return undefined

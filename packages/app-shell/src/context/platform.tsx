@@ -95,7 +95,7 @@ export type FatalRendererErrorLog = {
 }
 
 type PlatformBase = {
-  activityMoveState?(serverURL: string): Promise<ActivityMove.Snapshot | undefined>
+  activityMoveState?(serverURL: string, cursor?: string): Promise<ActivityMove.Snapshot | undefined>
   activityMoveItem?(serverURL: string, request: ActivityMove.PreviewRequest): Promise<ActivityMove.Receipt | "unconfirmed" | undefined>
   readActivityRestore?(serverURL: string, request?: ActivityRestore.Request): Promise<ActivityRestore.State | undefined>
   restoreActivityQuarantine?(serverURL: string, request: ActivityRestore.Request): Promise<ActivityRestore.Attempt | undefined>

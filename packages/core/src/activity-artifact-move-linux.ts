@@ -81,8 +81,7 @@ export function open(root: string, native: Omni.ProtectedBlob, pins: readonly Ar
       if (result === "unknown") return result
       const data = await native.read({ ...request, bytes: record.bytes })
       if (data.byteLength !== record.bytes || ArtifactBlobs.hash(data) !== record.hash) return "unknown"
-      if ((matchesMime(data, "application/pdf") || matchesMime(data, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")) &&
-        !await service.register(record)) return "unknown"
+      if (eligible(data)) await service.register(record).catch(() => undefined)
       return result
     }),
     read: (request) => exclusively(async () => {
@@ -92,8 +91,7 @@ export function open(root: string, native: Omni.ProtectedBlob, pins: readonly Ar
       if (placement === "blocked") throw new Error("Artifact custody placement is uncertain")
       if (placement === "moved") return moveRead(request)
       const data = await native.read(request)
-      if ((matchesMime(data, "application/pdf") || matchesMime(data, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")) &&
-        ArtifactBlobs.hash(data) === record.hash) await service.register(record)
+      if (eligible(data) && ArtifactBlobs.hash(data) === record.hash) await service.register(record).catch(() => undefined)
       return data
     }),
   }
@@ -103,4 +101,8 @@ export function open(root: string, native: Omni.ProtectedBlob, pins: readonly Ar
     preview: (input: Parameters<typeof service.preview>[0]) => exclusively(() => service.preview(input)),
     confirm: (input: Parameters<typeof service.confirm>[0]) => exclusively(() => service.confirm(input)),
   }
+}
+
+function eligible(data: Uint8Array) {
+  return matchesMime(data, "application/pdf") || matchesMime(data, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
 }

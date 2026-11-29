@@ -7,7 +7,7 @@ import type { useLanguage } from "../src/context/language"
 const platform = {
   platform: "desktop",
   os: "linux",
-  activityMoveState: (url) => window.api.activityMoveState(url),
+  activityMoveState: (url, cursor) => window.api.activityMoveState(url, cursor),
   activityMoveItem: (url, request) => window.api.activityMoveItem(url, request),
 } satisfies Platform
 const language = { t: (key: keyof typeof ACTIVITY_COPY, args?: Record<string, string | number>) =>

@@ -18,8 +18,10 @@ export const Item = Schema.Struct({
   state: Schema.Literals(["Original", "Moved", "Restored", "Unknown"]),
 })
 export type Item = typeof Item.Type
-export const Snapshot = Schema.Struct({ items: Schema.Array(Item) })
+export const Snapshot = Schema.Struct({ items: Schema.Array(Item).check(Schema.isMaxLength(180)), nextCursor: Schema.optionalKey(token) })
 export type Snapshot = typeof Snapshot.Type
+export const StateRequest = Schema.Struct({ cursor: Schema.optionalKey(token) })
+export type StateRequest = typeof StateRequest.Type
 export const PreviewRequest = Schema.Struct({ target: Ref, direction: Direction })
 export type PreviewRequest = typeof PreviewRequest.Type
 export const Preview = Schema.Struct({
@@ -36,6 +38,7 @@ export const Receipt = Schema.Struct({ item: Item, reclaimedBytes: Schema.Litera
 export type Receipt = typeof Receipt.Type
 
 export const decodePreviewRequest = Schema.decodeUnknownOption(PreviewRequest, { onExcessProperty: "error" })
+export const decodeStateRequest = Schema.decodeUnknownOption(StateRequest, { onExcessProperty: "error" })
 export const decodeConfirmRequest = Schema.decodeUnknownOption(ConfirmRequest, { onExcessProperty: "error" })
 export const decodePreview = Schema.decodeUnknownOption(Preview, { onExcessProperty: "error" })
 export const decodeSnapshot = Schema.decodeUnknownOption(Snapshot, { onExcessProperty: "error" })
