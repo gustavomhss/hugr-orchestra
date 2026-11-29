@@ -77,16 +77,27 @@ test("partial declared cache readings show observed bytes in the table and prese
     })
     expect(column(declared()!, "Logical")).toBe("unread")
 
-    app.setCacheRoot({ ...root, logical: { bytes: 321, sampledAt: 2_000 },
-      attempt: { ...attempt, observedBytes: 128, entries: 5 },
+    const logical = { bytes: 321, sampledAt: 3_000 }
+    app.setCacheRoot({ ...root, logical, attempt: {
+      ...attempt, state: "complete", observedBytes: 321, entries: 8, issueCount: 0, issues: [],
+    } })
+    const readDisk = app.button("Read disk usage")
+    await until("declared cache ready for a retry", () => !readDisk.disabled)
+    readDisk.click()
+    await until("complete total before partial retry", () => {
+      const line = declared()
+      return !!line && column(line, "Logical") === "321 B" && column(line, "State") === "walk complete"
     })
-    app.button("Read disk usage").click()
+
+    app.setCacheRoot({ ...root, logical, attempt: { ...attempt, observedBytes: 128, entries: 5 } })
+    await until("declared cache ready for the partial retry", () => !readDisk.disabled)
+    readDisk.click()
     await until("retry shows observed bytes and previous complete total", () => {
       const line = declared()
       return !!line && column(line, "Logical") === "321 B" &&
         column(line, "State") === "Partial · Observed bytes 128 B · Entries 5"
     })
-    expect(app.diskCalls).toEqual(["POST /api/activity/disk/cache/read", "POST /api/activity/disk/cache/read"])
+    expect(app.diskCalls).toEqual(Array(3).fill("POST /api/activity/disk/cache/read"))
   } finally {
     app.dispose()
   }
