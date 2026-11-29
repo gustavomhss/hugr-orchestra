@@ -9,7 +9,7 @@ import type { ActivityArm } from "@orchestra/schema/activity-arm"
 import type { ActivityApply } from "@orchestra/schema/activity-apply"
 import type { ActivityRestore } from "@orchestra/schema/activity-restore"
 import type { ActivityEmpty } from "@orchestra/schema/activity-empty"
-import type { ActivityAttestation } from "@orchestra/schema/activity-attestation"
+import { ActivityAttestation } from "@orchestra/schema/activity-attestation"
 import { ActivityPrivateChannel } from "@orchestra/schema/activity-private-channel"
 import type { MessageBoxOptions } from "electron"
 
