@@ -49,6 +49,8 @@ export async function startOwnedServe(options: {
   privateActivityApproval?: boolean
   privateActivityHumanID?: string
   privateActivityOwnerID?: string
+  /** Internal fixture adapter; never enabled by the packaged Desktop. */
+  activityStopQueryHarness?: boolean
   custody?: ActivityCustody
   custodyRequired?: boolean
   /** The CLI executable, then any arguments before `serve`. */
@@ -550,9 +552,11 @@ export async function startOwnedServe(options: {
     const activity = state.activity
     const session = state.activitySession
     const credential = state.stopCredential
-    if (!child || !activity || !session || !credential || !state.stopReady || !options.privateActivityHumanID || !options.privateActivityOwnerID || state.stopping) return undefined
-    const current = () => state.child === child && state.activity === activity && state.activitySession === session && state.stopReady && !state.stopping
+    const harness = options.activityStopQueryHarness === true && !options.custody && !options.custodyRequired
+    if (!child || !activity || !session || (!harness && (!credential || !state.stopReady)) || !options.privateActivityHumanID || !options.privateActivityOwnerID || state.stopping) return undefined
+    const current = () => state.child === child && state.activity === activity && state.activitySession === session && (harness || state.stopReady) && !state.stopping
     const trusted = async () => {
+      if (harness) return current()
       const binding = await credential
       return Boolean(binding && options.custody && current() &&
         await ActivityStopLocalTrust.socketIdentity(options.custody.socketPath) === binding.socketIdentity &&
@@ -623,11 +627,11 @@ export async function startOwnedServe(options: {
           input.preview.expiresAt <= Date.now() || input.preview.expiresAt > Date.now() + 60_000) return undefined
         const signer = await activity
         const binding = await credential
-        if (!signer || !binding || !current() || input.preview.expiresAt <= Date.now()) return undefined
-        const token = await issueStopCredential({ sidecarSessionID: session.id, pid: binding.pid, startTicks: binding.startTicks,
+        if (!signer || (!harness && !binding) || !current() || input.preview.expiresAt <= Date.now()) return undefined
+        const token = binding ? await issueStopCredential({ sidecarSessionID: session.id, pid: binding.pid, startTicks: binding.startTicks,
           previewDigest: ActivityStopBootstrap.approvalDigest({ sidecarSessionID: session.id, humanID: input.humanID, preview: input.preview }),
-          expiresAt: input.preview.expiresAt }, binding.socketIdentity, current)
-        if (!token || !current() || input.preview.expiresAt <= Date.now()) return undefined
+          expiresAt: input.preview.expiresAt }, binding.socketIdentity, current) : undefined
+        if ((!harness && !token) || !current() || input.preview.expiresAt <= Date.now()) return undefined
         const nonce = ActivityPrivateChannel.nonce()
         const body = JSON.stringify({
           version: "orchestra.activity.stop-query-human.v1",
@@ -642,7 +646,7 @@ export async function startOwnedServe(options: {
         return {
           token: input.preview.token,
           humanID: input.humanID,
-          proof: { version: "orchestra.activity.stop-query-human.v1", sidecarSessionID: session.id, nonce, body, mac, credential: token },
+          proof: { version: "orchestra.activity.stop-query-human.v1", sidecarSessionID: session.id, nonce, body, mac, ...(token ? { credential: token } : {}) },
           selected: structuredClone(input.preview.selected),
           kept: structuredClone(input.preview.kept),
         }

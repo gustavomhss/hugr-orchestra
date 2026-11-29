@@ -158,6 +158,7 @@ async function child() {
     env: fixtureEnv,
     cwd: "/tmp",
     privateActivityApproval: true,
+    activityStopQueryHarness: true,
     privateActivityHumanID: "desktop-user-fixture",
     privateActivityOwnerID: "fixture-owner",
     write: (_stream, message) => log.push(message),
