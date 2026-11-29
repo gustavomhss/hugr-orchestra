@@ -2,6 +2,7 @@ import { NodeHttpServer } from "@effect/platform-node"
 import { ClaudeCodeAccount } from "@orchestra/core/claude-code-account"
 import { Credential } from "@orchestra/core/credential"
 import { Config } from "@orchestra/core/config"
+import { InstructionContext } from "@orchestra/core/instruction-context"
 import { Database } from "@orchestra/core/database/database"
 import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
 import { Flag } from "@orchestra/core/flag/flag"
@@ -313,7 +314,8 @@ export function serveTransport(installation: boolean) {
 function hosts(artifact: CapabilityArtifacts.WorktreeProvider | undefined, protectedDirectories: ReadonlySet<string>) {
   return [...ProductHost.contributions(AppDockSocket.fromEnv()), ...(artifact ? [{ id: "artifact-custody",
     replacements: [[CapabilityTools.node, CapabilityTools.makeNode({ worktree: artifact })] as const,
-      [Config.node, Config.makeNode(protectedDirectories)] as const] }] : [])]
+      [Config.node, Config.makeNode(protectedDirectories)] as const,
+      [InstructionContext.node, InstructionContext.makeNode(protectedDirectories)] as const] }] : [])]
 }
 
 async function readPrivateBootstrap(input: Readable) {
