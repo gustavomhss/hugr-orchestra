@@ -21,6 +21,20 @@ fn batch_admission_refuses_empty_duplicate_unknown_and_oversized_targets() {
     assert!(admit_batch(&trees, &pending, &watch, &[]).is_none());
     assert!(admit_batch(&trees, &pending, &watch, &[target]).is_none());
     assert!(admit_batch(&trees, &pending, &watch, &[target, target]).is_none());
+    assert!(admit_batch(
+        &trees,
+        &pending,
+        &watch,
+        &[target, BatchTarget { tree: 2, member: target.member }],
+    )
+    .is_none());
+    assert!(admit_batch(
+        &trees,
+        &pending,
+        &watch,
+        &[target, BatchTarget { tree: 1, member: ControlMember { pid: 2, birth: 1 } }],
+    )
+    .is_none());
     assert!(admit_batch(&trees, &pending, &watch, &[target; 65]).is_none());
 }
 
