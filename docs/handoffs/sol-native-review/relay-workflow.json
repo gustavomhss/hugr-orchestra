@@ -1,4 +1,46 @@
 {
+  "nativeOperatorQualification": {
+    "scope": "Required committed operator and host qualification gates for native use of the immutable published graph below. This additive operator contract is bound by the exact current plan and work card. It does not author, mutate or publish the Relay document, supply a worker grant, alter compiled controls, or replace required independent review. Apply both sets of requirements. Any failed or unavailable gate returns HOLD.",
+    "findingReceipt": "evt_maestro_review_8d5b385da39575af9cb3f38a2f57317c64c34c5e4aaf3e5ae8320d9cec87a3b1",
+    "findingWrapper": "evt_22615e6630012vQNJZBLya5uqX",
+    "version": 1,
+    "candidate.contract": {
+      "requiredBeforeOwnerPresentation": [
+        "The exact plan-stage Standard review must have a current durable native independent APPROVE for this same VALID validation, byte-identical work card, isolated Session and clean case context. An owner decision cannot substitute for it.",
+        "Before displaying the owner presentation, the native approval tool must re-authenticate the active protected signed plan receipt on the exact review base, worktree and head. Its payload SHA-256 must equal the digest recorded by that exact durable review. Even a valid trusted re-signature of the same JSON with one extra LF has a different digest and must hold. Missing, invalid, unavailable or changed evidence holds before display.",
+        "Recheck the configured same isolated root and intrinsic Git diff ordering. The isolated operator pins effective diff.orderFile to /dev/null; reject config drift before presentation, admission, and any resume. Keep operator-owned Git config outside worker write authority. Do not reorder approved writePaths."
+      ],
+      "implementation": [
+        "https://github.com/gustavomhss/hugr-orchestra/blob/47fb1584853a01cef6e0b51ff14b30f021898ba5/modules/maestro/coordination/src/v2/tools/approval.ts#L121-L129",
+        "https://github.com/gustavomhss/hugr-orchestra/blob/47fb1584853a01cef6e0b51ff14b30f021898ba5/modules/maestro/coordination/src/v2/tools/review-records.ts#L424-L451",
+        "https://github.com/gustavomhss/hugr-orchestra/blob/47fb1584853a01cef6e0b51ff14b30f021898ba5/packages/core/src/review-toolkit/repo-ci.ts#L91-L96"
+      ]
+    },
+    "candidate.prepare": {
+      "orderingControl": "The isolated effective Git config must yield intrinsic source-then-test order under the exact published name-status command. Host pins diff.orderFile to /dev/null while the published bytes and approved ordered paths remain exact. The independent scratch run showed reversed local ordering before this pin and exact source-then-test order after it, with no staged changes. The active isolated root is pinned and clean."
+    },
+    "acceptance.verify": {
+      "exclusiveOriginalReply": "Before native package preflight, package verification, Relay or judge, revalidate the exact original held completed reply and immutable logical Task, Session, dispatch input, validation, ledger index, position, attempt and frozen result tree. The original reply is exclusive and may settle once. A different reply at the same position is insufficient. No new provider turn or admitted prompt may replace the original held reply.",
+      "signedCandidate": "Only after the real native hold is durable and standalone Actions proof is verified, accept trusted C whose top-level holdChallenge equals this hold’s unpredictable exact challenge and whose passing test row has the exact file/name case set from the separately signed immutable plan oracle. Verify active signed digest and current native exact-tree code APPROVE together. A trusted signature, only tree equality or passing totals cannot substitute for either challenge or independent case list.",
+      "beforeSigningC": "On the exact independently verified held C tree, run the separate read-only expanded C control before the trusted operator signs or installs C. Check top-level and nested nonempty explicit messages each beat competing custom toString with zero invocations, opaque custom coercion still works, and exact native Error stack and complete formatted cause stack are preserved. Verify the frozen N test bytes and LF. Missing or failed control holds before signing, native package proof, and judge. The baseline control is real; candidate C remains unrun.",
+      "evidence": "See runtime-authority.json for the independent case list, exact installed source, real native integration fixture, retained package proof, and paired read-only baseline script digest."
+    },
+    "observedControl": {
+      "run": 46224329396,
+      "job": 141225858435,
+      "attempt": 1,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46224329396/job/141225858435",
+      "runtimeCommit": "47fb1584853a01cef6e0b51ff14b30f021898ba5",
+      "runtimeScope": "Actual installed native receipt reader with independent fixture key and protected fixture directory. The code path is the one called by native plan review lookup before approval presentation. The live native approval ledger and trusted receipt were untouched.",
+      "gitScope": "Actual published Git command on a synthetic overlay plus observed effective setting and clean canonical worktree. No native worker or candidate C.",
+      "scriptSHA256": "9eb99e927bad014d6c9b305626829c005bcf3150fa7e8d1eaa48e11f22e1d4c9",
+      "observed": [
+        "PASS C1/C3: native presentation receipt reader rejected unsigned mutation and validly re-signed digest drift; exact bytes restored",
+        "PASS C41: reversing config changed only the listing; pinned /dev/null restored intrinsic order for the exact published command",
+        "Active isolated case git config diff.orderFile=/dev/null; exact runtime 47fb1584853a01cef6e0b51ff14b30f021898ba5; Actions 46224329396 job 141225858435 attempt 1"
+      ]
+    }
+  },
   "projectID": "6d2de99a197af9c167f4291bc31321b4dd341c0c",
   "documentID": "894f3fb3-d039-4286-95b0-bc612a133ea1",
   "publishedVersionID": "ccb17349-52dd-41a1-ab0b-a87e673b80c4",

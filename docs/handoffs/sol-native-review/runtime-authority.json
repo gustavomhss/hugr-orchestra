@@ -237,22 +237,35 @@
   },
   "latestNativeReview": {
     "verdict": "FIX_FIRST",
-    "receipt": "evt_maestro_review_afe32d2fe873b6889a9103987df21a2dc9beafe3647af0728bc836fcd3cd4f99",
+    "receipt": "evt_maestro_review_8d5b385da39575af9cb3f38a2f57317c64c34c5e4aaf3e5ae8320d9cec87a3b1",
+    "wrapper": "evt_22615e6630012vQNJZBLya5uqX",
     "findings": [
-      "C1 challenge",
-      "C2 index identity",
-      "C3 native job/attempt",
-      "C4 independent case expectation",
-      "C5 exact original reply",
-      "C6 nested subtotal",
-      "C17 explicit top-level precedence",
-      "C18 native stack and cause"
+      "C1/C3 authenticate current pre-presentation plan receipt",
+      "C6 original ledger-bound reply",
+      "C7 native hold challenge and signed independent case oracle",
+      "C8 exact-C read-only control before signing",
+      "C41 intrinsic Git order"
     ]
   },
   "caseProofContract": {
-    "nativePlanReceipt": "Independently sign exactly the approved five expectedPackageCases by file and name before plan review. The on-disk receipt content digest is carried in the durable native plan APPROVE.",
-    "nativeCandidateReceipt": "After the original durable host HOLD and exact recorded challenge, attest the actual C attempt, held overlay tree and all five reported names. C must match the independent plan oracle byte-for-byte as case identities.",
+    "nativePlanReceipt": "Independently sign exactly the approved five expectedPackageCases by file and name before plan review. The on-disk receipt content digest is carried in the durable native plan APPROVE. Before presentation, require a real native Standard APPROVE and its currently authenticated signed plan digest. Approval uses MaestroReviewRecords.findReview, which revalidates these active bytes via ReviewRepoCI.current.",
+    "nativeCandidateReceipt": "After the original durable host HOLD and exact recorded challenge, attest the actual C attempt, held overlay tree and all five reported names. C must match the independent plan oracle byte-for-byte as case identities. Run the expanded paired stack/cause and precedence control on the exact held C before signing. Resume only the original bound reply, exclusively and once, without a new prompt/provider turn.",
     "index": "Run operator Git reads without optional locks after admission. Any legitimate or unexpected index byte change holds the case; no recapture during a Task.",
     "job": "The active native Linux process binds actual numeric job ID from Actions API and GITHUB_RUN_ATTEMPT before verification. The direct fixture and report retain the exact scope independently from standalone C."
+  },
+  "presentationAndOrderingControl": {
+    "run": 46224329396,
+    "job": 141225858435,
+    "attempt": 1,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46224329396/job/141225858435",
+    "runtimeCommit": "47fb1584853a01cef6e0b51ff14b30f021898ba5",
+    "runtimeScope": "Actual installed native receipt reader with independent fixture key and protected fixture directory. The code path is the one called by native plan review lookup before approval presentation. The live native approval ledger and trusted receipt were untouched.",
+    "gitScope": "Actual published Git command on a synthetic overlay plus observed effective setting and clean canonical worktree. No native worker or candidate C.",
+    "scriptSHA256": "9eb99e927bad014d6c9b305626829c005bcf3150fa7e8d1eaa48e11f22e1d4c9",
+    "observed": [
+      "PASS C1/C3: native presentation receipt reader rejected unsigned mutation and validly re-signed digest drift; exact bytes restored",
+      "PASS C41: reversing config changed only the listing; pinned /dev/null restored intrinsic order for the exact published command",
+      "Active isolated case git config diff.orderFile=/dev/null; exact runtime 47fb1584853a01cef6e0b51ff14b30f021898ba5; Actions 46224329396 job 141225858435 attempt 1"
+    ]
   }
 }
