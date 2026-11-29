@@ -53,6 +53,10 @@ jobs:
         with:
           version: ${{ env.VERSION }}
 
+      - name: Typecheck the CLI
+        working-directory: apps/cli
+        run: bun typecheck
+
       - name: Build the Linux release binary and companions
         working-directory: apps/cli
         env:
