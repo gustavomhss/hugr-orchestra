@@ -6,9 +6,10 @@ name: omni
 on:
   push:
     branches:
-      - dev
+      - omni-stop-matrix
     paths:
       - "native/omni/**"
+      - ".github/workflows/omni.yml"
   pull_request:
     types: [opened, synchronize, reopened, labeled]
     paths:
@@ -43,7 +44,7 @@ permissions:
 
 jobs:
   gate:
-    if: (github.event_name == 'workflow_dispatch' && !inputs.desktop_linux_sidecar && !inputs.desktop_activity_arm) || (github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'epic'))
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && !inputs.desktop_linux_sidecar && !inputs.desktop_activity_arm) || (github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'epic'))
     name: gate (${{ matrix.os }})
     strategy:
       fail-fast: false
