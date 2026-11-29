@@ -58,6 +58,8 @@ const ledger: Record<string, string> = {
     "uses Omni.quarantine for in-process filesystem inspection and disposal",
   "packages/core/test/omni-loader.test.ts":
     "unit tests of the loader, the counters (which it takes back) and the verdict; its process-tree case spawns through node:child_process on purpose",
+  "packages/core/test/review-toolkit/scoped-history-acquisition.test.ts":
+    "uses Omni.reviewHistoryProjection for in-process native Git object-store copying and validation",
   "packages/server/test/activity-empty-private.test.ts":
     "exercises the signed private handler with in-process native quarantine filesystem operations",
   "apps/desktop/src/main/omni-appcontainer.test.ts":
