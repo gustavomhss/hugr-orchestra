@@ -51,10 +51,10 @@ export async function admit(input: {
     assert.equal(admission.result.objectStores.length, 2)
     assert.notEqual(admission.result.objectStores[0], admission.result.objectStores[1])
     assert.deepEqual(admission.result.copyWitness, {
-      state: "partial", reason: "tracked-checkout-content-not-verified",
+      state: "verified", head: input.head,
     })
     assert.equal(admission.result.approvalEligible, false)
-    assert.equal(admission.captured, undefined, "a partial copy witness cannot authorize attestation")
+    assert.equal(admission.captured, undefined, "a verified copy witness cannot authorize attestation")
   } finally {
     await rm(databaseDirectory, { recursive: true, force: true })
   }
@@ -65,5 +65,5 @@ if (import.meta.main) {
   if (!root || !projectID || !copyProjectID || !copyPairID || !/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(head ?? ""))
     throw new Error("Activity admission fixture requires a registered pair and full commit SHA")
   await admit({ root, projectID, copyProjectID, copyPairID, head })
-  console.log("Activity checkout pair: exact commits in separate stores; checkout contents unverified; approval refused")
+  console.log("Activity checkout pair: verified working checkouts; approval refused")
 }
