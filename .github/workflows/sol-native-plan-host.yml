@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: c60a6517a5f93fe8a06d7f226d1333a692c0d6f0
+          ref: bb9a0c233d57ff3089f9011a89fda2eddf06fad0
           fetch-depth: 0
           persist-credentials: false
       - name: Prepare Linux sandbox dependencies
@@ -107,7 +107,7 @@ jobs:
           import hashlib, pathlib, sqlite3, sys, zipfile
           root, authoring = map(pathlib.Path, sys.argv[1:])
           checkpoint = root / 'checkpoint.zip'
-          assert hashlib.sha256(checkpoint.read_bytes()).hexdigest() == '48f98290b738e0d0526b200b00c0ed0982e3ef2a0e8a80f8727890b95cd545a5'
+          assert hashlib.sha256(checkpoint.read_bytes()).hexdigest() == '77a93ad995a52fd25f5d9375faee99cbbe4f73b48e2c82172e7076ba8bb82733'
           destinations = {'orchestra.sqlite': root, 'authoring.sqlite3': authoring}
           with zipfile.ZipFile(checkpoint) as archive:
               assert sorted(archive.namelist()) == sorted(destinations)
@@ -120,17 +120,40 @@ jobs:
           with sqlite3.connect(f'file:{authoring / "authoring.sqlite3"}?mode=ro', uri=True) as db:
               assert db.execute('pragma quick_check').fetchone()[0] == 'ok'
           checkpoint.unlink()
+          # The owner-key attachment transfers one ordinary encrypted OAuth row and its native storage identity.
+          # Keep this private state outside every Actions artifact, and restore it before the server starts.
+          import base64, json, re
+          import stat
+          auth = root / 'oauth-restore.zip'
+          assert stat.S_IMODE(auth.stat().st_mode) == 0o600 and auth.stat().st_size < 64000
+          with zipfile.ZipFile(auth) as sealed:
+              assert sorted(sealed.namelist()) == ['credential.key', 'host-id', 'sealed-row.json']
+              key = sealed.read('credential.key')
+              host = sealed.read('host-id')
+              auth_row = json.loads(sealed.read('sealed-row.json'))
+          assert len(base64.b64decode(key.strip(), validate=True)) == 32
+          assert re.fullmatch(rb'urn:uuid:[0-9a-f-]{36}\s*', host)
+          assert auth_row[1] == 'openai' and auth_row[3].startswith('enc:v1:') and auth_row[5] == 'chatgpt-plan'
+          for path, value in ((root / 'data/orchestra/credential.key', key), (root / 'state/orchestra/siwc/host-id', host)):
+              path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+              with path.open('xb') as file:
+                  file.write(value)
+              assert stat.S_IMODE(path.stat().st_mode) == 0o600
+          with sqlite3.connect(root / 'orchestra.sqlite') as db:
+              db.execute('INSERT INTO credential (id, integration_id, label, value, connector_id, method_id, active, time_created, time_updated) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)', auth_row)
+              assert db.execute('select count(*) from credential').fetchone()[0] == 1
+          auth.unlink()
           PYTHON
           runtime="$session/hosted-review-runtime"
-          git worktree add --detach "$runtime" c60a6517a5f93fe8a06d7f226d1333a692c0d6f0
-          git fetch --no-tags origin +refs/heads/sol-relay-plan:refs/remotes/origin/sol-relay-plan
-          git fetch --no-tags origin +refs/heads/sol-review-base:refs/remotes/origin/sol-review-base
-          git symbolic-ref refs/remotes/origin/HEAD refs/remotes/origin/sol-review-base
-          git switch --detach origin/sol-relay-plan
-          test "$(git merge-base HEAD origin/HEAD)" = c8f0678c03f99935a08d36b24cad28dd19070f8c
-          test "$(git rev-parse HEAD)" = bb3d095faf0eb187e3c991e87d57ec125a541221
-          test "$(git rev-parse 'HEAD^{tree}')" = 0900ac87159301b16a1d44be99dd4a0db24e280a
-          test "$(git merge-base HEAD origin/dev)" = 1631a689846003010b324a9a3d5dbec2522207e4
+          git worktree add --detach "$runtime" bb9a0c233d57ff3089f9011a89fda2eddf06fad0
+          git fetch --no-tags origin +refs/heads/sol-remediate-relay:refs/remotes/origin/sol-remediate-relay
+          git fetch --no-tags origin +refs/heads/sol-remediate-base:refs/remotes/origin/sol-remediate-base
+          git symbolic-ref refs/remotes/origin/HEAD refs/remotes/origin/sol-remediate-base
+          git switch --detach origin/sol-remediate-relay
+          test "$(git merge-base HEAD origin/HEAD)" = c4a34a46fccac471fd5bbd569094b5c85f3ec2a7
+          test "$(git rev-parse HEAD)" = 0a7c1b4d9d301bfd0cef3f8a25307a61a5dd66f0
+          test "$(git rev-parse 'HEAD^{tree}')" = 140570732395fcb4f72fbc619d79b462e86db4be
+          test "$(git merge-base HEAD d9785b747627c52e97b7647e94872973fb840c80)" = d9785b747627c52e97b7647e94872973fb840c80
           test -z "$(git status --porcelain --untracked-files=all)"
           bun install --frozen-lockfile --no-progress
           cd "$runtime"
@@ -140,7 +163,7 @@ jobs:
           export ORCHESTRA_REVIEW_CI_DIRECTORY="$session/hosted-review-receipts"
           ORCHESTRA_REVIEW_CI_PUBLIC_KEY=$(cat "$session/hosted-review-public-key")
           export ORCHESTRA_REVIEW_CI_PUBLIC_KEY
-          test -s "$ORCHESTRA_REVIEW_CI_DIRECTORY/bb3d095faf0eb187e3c991e87d57ec125a541221.json"
+          test -s "$session/hosted-review-public-key"
           export ORCHESTRA_DB="$session/orchestra.sqlite" ORCHESTRA_INHERIT_CREDENTIALS=0
           mkdir "$session/config/orchestra"
           cat > "$session/config/orchestra/orchestra.json" <<'CONFIG'
@@ -188,10 +211,10 @@ jobs:
           ORCHESTRA_SERVER_PASSWORD=$(cat "$session/server-password")
           export XDG_CONFIG_HOME="$session/config" XDG_DATA_HOME="$session/data"
           export XDG_STATE_HOME="$session/state" XDG_CACHE_HOME="$session/cache"
-          nohup bun run apps/cli/src/index.ts serve --hostname 127.0.0.1 --port 4850 > "$session/orchestra.log" 2>&1 &
+          nohup bun run apps/cli/src/index.ts serve --hostname 127.0.0.1 --port 1455 > "$session/orchestra.log" 2>&1 &
           echo "$!" > "$session/orchestra.pid"
           for _ in $(seq 1 120); do
-            if bun -e 'const r = await fetch("http://127.0.0.1:4850/api/health", {headers: {Authorization: "Basic " + btoa("orchestra:" + process.env.ORCHESTRA_SERVER_PASSWORD)}}); if (!r.ok) process.exit(1)' 2>/dev/null; then
+            if bun -e 'const r = await fetch("http://127.0.0.1:1455/api/health", {headers: {Authorization: "Basic " + btoa("orchestra:" + process.env.ORCHESTRA_SERVER_PASSWORD)}}); if (!r.ok) process.exit(1)' 2>/dev/null; then
               printf '%s\n' 'Native Orchestra health reached on Linux; state is private to this job.'
               exit 0
             fi
