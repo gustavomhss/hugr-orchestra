@@ -1,0 +1,159 @@
+{
+  "encoding": "concatenate ordered base64-decoded parts then unzip",
+  "bytes": 109462,
+  "sha256": "1be7be6cdab7272458d17f58b8e9b3be954833ca16adf5660ba640395b2adaed",
+  "parts": [
+    {
+      "file": "binding-part-01.json",
+      "bytes": 14000,
+      "sha256": "c8aa803bef35ce4307253012289283b11e5eec23f4ffdbdc19efe263e72771e5"
+    },
+    {
+      "file": "binding-part-02.json",
+      "bytes": 14000,
+      "sha256": "9de0579e531827cd4f106559eec543c1e9be9be029b21e958324e680f290bb39"
+    },
+    {
+      "file": "binding-part-03.json",
+      "bytes": 14000,
+      "sha256": "2c0779bbe661e748409e76078fc87eab0b755bb893a3b292697b46014d190695"
+    },
+    {
+      "file": "binding-part-04.json",
+      "bytes": 14000,
+      "sha256": "c3164d6049301f8b0fc045073b744a1f5f3a6ffc575652dc117e872cec883fd8"
+    },
+    {
+      "file": "binding-part-05.json",
+      "bytes": 14000,
+      "sha256": "5c59c41f81b359ada5cd6619a4a0be2295a58e6bde6b208d0e52b6d842dc94cd"
+    },
+    {
+      "file": "binding-part-06.json",
+      "bytes": 14000,
+      "sha256": "89848ff0b0f2331400bab180b753994f0de345584f5b58b7c83f9febce0b7d16"
+    },
+    {
+      "file": "binding-part-07.json",
+      "bytes": 14000,
+      "sha256": "a06241f71f78061963c9b918d1ec92d059804b63eff072af17714e8a1448aa90"
+    },
+    {
+      "file": "binding-part-08.json",
+      "bytes": 11462,
+      "sha256": "e8c5acf3b9a154dd5ce99356596d8528bce256181fc2aa7d08687d28703c3c3d"
+    }
+  ],
+  "members": [
+    {
+      "path": "u1-binding-supplement/oracle.json",
+      "bytes": 487,
+      "sha256": "0b9f5a88e95359c2b3324a447e275a3cc9e93593c0c2a8497385e928a8af637b"
+    },
+    {
+      "path": "u1-binding-supplement/packet.json",
+      "bytes": 42795,
+      "sha256": "5e577398850dfa70e711c2fca3469a5c04db2657197caca27335e2ae95aaa677"
+    },
+    {
+      "path": "u1-binding-supplement/plan.json",
+      "bytes": 572,
+      "sha256": "e098b43eb4db6298b3d121c62ed83d86c3a7fc2d903d53a3db6e14f045a3a3ba"
+    },
+    {
+      "path": "u1-binding-supplement/runtime-binding-s2-u1-supplement-J1.body",
+      "bytes": 3066,
+      "sha256": "e86f6feed9a643d9552a474ba0ed92c17e604bc2bc946db7964da00e45a3c133"
+    },
+    {
+      "path": "u1-binding-supplement/runtime-binding-s2-u1-supplement-J1.request.txt",
+      "bytes": 44779,
+      "sha256": "1d67d3229ef75894227214b11319d9339442d0090b6487f3b518bdafb55565fc"
+    },
+    {
+      "path": "u1-binding-supplement/runtime-binding-s2-u1-supplement-J2.body",
+      "bytes": 2777,
+      "sha256": "950fc215cd9f81185bc0754a0cd7c77b307bbdb8d2cc1f739a4ed66c7b3b126a"
+    },
+    {
+      "path": "u1-binding-supplement/runtime-binding-s2-u1-supplement-J2.request.txt",
+      "bytes": 44779,
+      "sha256": "23dcab4a15efd4ce99dbe0804ea30f9fc74f59d510927a94df8a19a55540ab21"
+    },
+    {
+      "path": "u1-canonical/approval.json",
+      "bytes": 9870,
+      "sha256": "ed3d48979065b4ce3a5bf534554978509f93cbbb3256ce047b20305c36906a65"
+    },
+    {
+      "path": "u1-canonical/oracle.json",
+      "bytes": 465,
+      "sha256": "22674db074f0b63734d30b005f823765728b4b59e86a00b66db3c5dae9f8bf2f"
+    },
+    {
+      "path": "u1-canonical/packet.json",
+      "bytes": 59327,
+      "sha256": "9224331deef2b98b3cd51d268d1f31e209c8102d8b516b442b4f3fdb260a481e"
+    },
+    {
+      "path": "u1-canonical/plan.json",
+      "bytes": 579,
+      "sha256": "a4b7210ec1e93dd59af42fc86b8416f50ed212ed1cff436d8ca269744958115f"
+    },
+    {
+      "path": "u1-canonical/runtime-binding-s2-u1-canonical-J1.body",
+      "bytes": 2544,
+      "sha256": "a3598f0f7868c44f12651339c5895829f9e845cc9d9c2cbf2a69bf70309627ab"
+    },
+    {
+      "path": "u1-canonical/runtime-binding-s2-u1-canonical-J1.request.txt",
+      "bytes": 61289,
+      "sha256": "d50da6665a37634fda00d2ee465cfa1754fdc4bf699a3bbdb417984cc66e9d34"
+    },
+    {
+      "path": "u1-canonical/runtime-binding-s2-u1-canonical-J2.body",
+      "bytes": 2371,
+      "sha256": "c688c35fd253a81277fe479304f6a34f50fac2584c9f7cad169b63eb5948bf12"
+    },
+    {
+      "path": "u1-canonical/runtime-binding-s2-u1-canonical-J2.request.txt",
+      "bytes": 61289,
+      "sha256": "79f9d14d57889fd05a371e2995094eebd38113df260a6894dced4bbfa33828c9"
+    },
+    {
+      "path": "u1-ordinary/oracle.json",
+      "bytes": 561,
+      "sha256": "997b89808b0ad37a60662635e56db9c967f5850687dc994e4795401000c833ee"
+    },
+    {
+      "path": "u1-ordinary/packet.json",
+      "bytes": 14545,
+      "sha256": "d40401f73b285932f1185f960a18c33b7f30f4e6e81f6efdec87957eea998ec2"
+    },
+    {
+      "path": "u1-ordinary/plan.json",
+      "bytes": 554,
+      "sha256": "9404e84ae0ded6b28c744388029f97b7ac660d6f0d5c0f7b33e19f2b9797719b"
+    },
+    {
+      "path": "u1-ordinary/runtime-binding-s2-u1-exact-J1.body",
+      "bytes": 2951,
+      "sha256": "a52bca8a1b1f012902fa4f7efaa40a5d9a1f0a2f3c7409c8356f53f1bc4c1be1"
+    },
+    {
+      "path": "u1-ordinary/runtime-binding-s2-u1-exact-J1.request.txt",
+      "bytes": 16603,
+      "sha256": "09660ed11acf8d79656ebc6b8a4b03a0e064340926249491de29efeabba3cea8"
+    },
+    {
+      "path": "u1-ordinary/runtime-binding-s2-u1-exact-J2.body",
+      "bytes": 2911,
+      "sha256": "0122663031016c71aec210fa403ff0e5eec9b2ce5f9704d788f5561605ef6215"
+    },
+    {
+      "path": "u1-ordinary/runtime-binding-s2-u1-exact-J2.request.txt",
+      "bytes": 16603,
+      "sha256": "e8de3a0f1324302bf1d3a68c2904435f3374472a106b614dd7cf1672b6e08ea5"
+    }
+  ]
+}

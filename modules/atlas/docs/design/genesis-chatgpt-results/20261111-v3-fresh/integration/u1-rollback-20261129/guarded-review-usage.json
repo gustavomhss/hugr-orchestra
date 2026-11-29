@@ -1,0 +1,132 @@
+{
+  "schema": "genesis-s2-u1-guarded-new-review-usage/v1",
+  "provider": "OpenAI subscription OAuth",
+  "model": "gpt-6.1-terra",
+  "scope": "Exact changed-result review, missing binding evidence supplement, then exact runtime canonical input-order binding on the same approved results.",
+  "total_new_physical_attempts": 6,
+  "retries": 0,
+  "prior_ledger_resends": 0,
+  "all_settled": true,
+  "attempts": [
+    {
+      "role": "J1",
+      "phase": "u1-ordinary",
+      "binding": "HOLD",
+      "semantic": "PASS",
+      "candidate": "3e4fdc61fce8b537921553ec33b7b25d2b7fe644e356884da4cf734a56782ea6",
+      "receipts": {
+        "request_sha256": "09660ed11acf8d79656ebc6b8a4b03a0e064340926249491de29efeabba3cea8",
+        "response_sha256": "a52bca8a1b1f012902fa4f7efaa40a5d9a1f0a2f3c7409c8356f53f1bc4c1be1",
+        "ledger_receipt_sha256": "664f28b2f7a385ef018fe7025cde6fab5f14f104e273aa9149cfb3f2239151e5"
+      },
+      "usage": {
+        "inputTokens": 5929,
+        "outputTokens": 838,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 38
+      },
+      "terminal_sha256": "926e205acb6e7cac574c912e8284888db213eab48faa1de56946a1a300bc5230",
+      "physical_sends": 1
+    },
+    {
+      "role": "J2",
+      "phase": "u1-ordinary",
+      "binding": "HOLD",
+      "semantic": "PASS",
+      "candidate": "3e4fdc61fce8b537921553ec33b7b25d2b7fe644e356884da4cf734a56782ea6",
+      "receipts": {
+        "request_sha256": "e8de3a0f1324302bf1d3a68c2904435f3374472a106b614dd7cf1672b6e08ea5",
+        "response_sha256": "0122663031016c71aec210fa403ff0e5eec9b2ce5f9704d788f5561605ef6215",
+        "ledger_receipt_sha256": "77fdc7c3c2d31fa5db777757fd1d3ae1c0fa25b0e004430005a5959f53ad8116"
+      },
+      "usage": {
+        "inputTokens": 5929,
+        "outputTokens": 789,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 0
+      },
+      "terminal_sha256": "f095f3a8456b57e58ca3c085875c64b3cd70b15bdeec9298727e3fff4cdd4342",
+      "physical_sends": 1
+    },
+    {
+      "role": "J1",
+      "phase": "u1-binding-supplement",
+      "binding": "PASS",
+      "semantic": "PASS",
+      "candidate": "3e4fdc61fce8b537921553ec33b7b25d2b7fe644e356884da4cf734a56782ea6",
+      "receipts": {
+        "request_sha256": "1d67d3229ef75894227214b11319d9339442d0090b6487f3b518bdafb55565fc",
+        "response_sha256": "e86f6feed9a643d9552a474ba0ed92c17e604bc2bc946db7964da00e45a3c133",
+        "ledger_receipt_sha256": "055cfbe91acf4aa4fffa875a4838e8749e0d902015271c2c9842401b7104ce3f"
+      },
+      "usage": {
+        "inputTokens": 17316,
+        "outputTokens": 867,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 0
+      },
+      "terminal_sha256": "1bfbb7d76f1cff311f3960d32c36b2f69063e51c3ef36dcc4a7bb3baed89e0a9",
+      "physical_sends": 1
+    },
+    {
+      "role": "J2",
+      "phase": "u1-binding-supplement",
+      "binding": "PASS",
+      "semantic": "PASS",
+      "candidate": "3e4fdc61fce8b537921553ec33b7b25d2b7fe644e356884da4cf734a56782ea6",
+      "receipts": {
+        "request_sha256": "23dcab4a15efd4ce99dbe0804ea30f9fc74f59d510927a94df8a19a55540ab21",
+        "response_sha256": "950fc215cd9f81185bc0754a0cd7c77b307bbdb8d2cc1f739a4ed66c7b3b126a",
+        "ledger_receipt_sha256": "4d90ba2dcbb37f4b6ae08faedbbe52c56b2a4584e4b628fa548f2f4ea0e64485"
+      },
+      "usage": {
+        "inputTokens": 17316,
+        "outputTokens": 769,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 0
+      },
+      "terminal_sha256": "b8f1711bc6c8616d92183748ffb1723af4076f587d745d68f6c5cceaeffd3617",
+      "physical_sends": 1
+    },
+    {
+      "role": "J1",
+      "phase": "u1-canonical",
+      "binding": "PASS",
+      "semantic": "PASS",
+      "candidate": "a359547d490a7ac676eb9ef718bfed7b4339b3d3a8e908544dc93c3d5dea5b93",
+      "receipts": {
+        "request_sha256": "d50da6665a37634fda00d2ee465cfa1754fdc4bf699a3bbdb417984cc66e9d34",
+        "response_sha256": "a3598f0f7868c44f12651339c5895829f9e845cc9d9c2cbf2a69bf70309627ab",
+        "ledger_receipt_sha256": "108771caf51d46e7b99203ce4273c0de9a6c1bffa526b68c995fabd391a00d57"
+      },
+      "usage": {
+        "inputTokens": 23738,
+        "outputTokens": 692,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 0
+      },
+      "terminal_sha256": "653d9e979d7042d47ae9d498e99d63434936e4e3ba39154758b4582e33cbceb4",
+      "physical_sends": 1
+    },
+    {
+      "role": "J2",
+      "phase": "u1-canonical",
+      "binding": "PASS",
+      "semantic": "PASS",
+      "candidate": "a359547d490a7ac676eb9ef718bfed7b4339b3d3a8e908544dc93c3d5dea5b93",
+      "receipts": {
+        "request_sha256": "79f9d14d57889fd05a371e2995094eebd38113df260a6894dced4bbfa33828c9",
+        "response_sha256": "c688c35fd253a81277fe479304f6a34f50fac2584c9f7cad169b63eb5948bf12",
+        "ledger_receipt_sha256": "1adfe2db176c1094b14ae6faa25cc621980a01d248df339176957c5bf7b9f2ab"
+      },
+      "usage": {
+        "inputTokens": 23738,
+        "outputTokens": 641,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 0
+      },
+      "terminal_sha256": "0d2f69d09257e9bc40c72274a51a29e89d892fbebff568c68d5ecabee9196705",
+      "physical_sends": 1
+    }
+  ]
+}

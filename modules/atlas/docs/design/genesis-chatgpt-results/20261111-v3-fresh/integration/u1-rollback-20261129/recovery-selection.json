@@ -1,0 +1,33 @@
+{
+  "kind": "genesis-root-generation",
+  "version": 1,
+  "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "parent": "0bc220d2149b74632382ee43c9c82e11fa5ef5461c9126ea23439de568352ade",
+  "domains": [
+    {
+      "scope": "orchestra.s1",
+      "manifest": "0d16554eacd7cc2c1536aaeb160bb1c6f7098eb746375dbfb078f7b375396b7e",
+      "candidate": "25ab7d6d6a120d6fab3bb018c5bcfe54124c642cfd9e2aa132e8649e8f55b9df"
+    },
+    {
+      "scope": "orchestra.interfaces",
+      "manifest": "96f735525c18d4d77f43af003cd9f9bbbc2766f3ee78b147bf2fecd422e9cdd2",
+      "candidate": "e59490a968311b5ec8dbc4236e9b5f54d013b8f738ca9808f8daa667c001ff10"
+    },
+    {
+      "scope": "orchestra.s3.agents",
+      "manifest": "f66aab3e1fff1f681978bcbbe8f5c3e736db3c7bef0223400c2cc07d1337bfc4",
+      "candidate": "5f36c8886865ce931872d1e04d45017a3c18ad01fb6497cdef97228c5101261e"
+    },
+    {
+      "scope": "atlas-continuity-rag-genesis",
+      "manifest": "1e3bfc98a0b0bb0ea03b8482d4285396491a85329b28f6e1f3970912325cb2c3",
+      "candidate": "b31a6c40e444dff85d15e7b49aabb96107df26ec3ff224ac36756c672cc4da6a"
+    },
+    {
+      "scope": "s5-isolated-20261129",
+      "manifest": "31dfbda4adf70be676c6274e02bc61134f6375361f12e3d8b46dc8a5d9dcee99",
+      "candidate": "42079a1e656b90dc0882f0b603d8dcbb5c4da9ec4bf716ab3c4630eaffcdec9e"
+    }
+  ]
+}
