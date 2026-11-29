@@ -3,10 +3,13 @@
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 use hugr_omni::binding::quarantine_protected_linux as protected_linux;
 use std::os::unix::fs::{PermissionsExt, symlink};
+#[path = "protected_blob/proof.rs"]
+mod protected_blob;
 
 #[test]
 #[ignore = "requires a root-owned fixture on a supported Linux filesystem"]
 fn protected_quarantine() {
+    protected_blob::run();
     let root = format!("/var/lib/omni-quarantine-test-{}", std::process::id());
     let base = std::path::Path::new(&root);
     std::fs::create_dir(base).unwrap();
