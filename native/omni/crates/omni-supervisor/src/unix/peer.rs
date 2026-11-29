@@ -61,8 +61,8 @@ fn authenticate_socket(socket: libc::c_int, uid: u32) -> std::io::Result<(libc::
 
 #[cfg(test)]
 mod tests {
-    use super::authenticate_socket;
     use super::HostWatch;
+    use super::authenticate_socket;
     use std::os::fd::AsRawFd;
     use std::os::unix::net::UnixStream;
 
