@@ -68,7 +68,9 @@ impl PendingBatch {
     }
 
     pub(super) fn watch(&self, fds: &mut Vec<libc::pollfd>) {
-        fds.extend(self.pins.iter().map(|fd| super::pollfd(fd.as_raw_fd(), libc::POLLIN)));
+        fds.extend(self.pins.iter().zip(&self.outcomes).map(|(fd, outcome)| {
+            super::pollfd(if outcome.is_some() { -1 } else { fd.as_raw_fd() }, libc::POLLIN)
+        }));
     }
 
     pub(super) fn deadline(&self) -> Instant {
@@ -117,6 +119,10 @@ mod tests {
             deadline: now + Duration::from_secs(2),
         };
         assert!(batch.advance(now, &[libc::POLLIN, 0]).is_none());
+        let mut fds = Vec::new();
+        batch.watch(&mut fds);
+        assert_eq!(fds[0].fd, -1);
+        assert!(fds[1].fd >= 0);
         let result = batch.advance(now, &[0, libc::POLLERR]);
         assert!(
             matches!(result, Some(Msg::ControlStopBatchResults { req: 17, outcomes }) if outcomes == vec![SelectiveStopOutcome::Exited, SelectiveStopOutcome::Unknown])
