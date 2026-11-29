@@ -7,10 +7,11 @@ import path from "node:path"
 import { Effect, Schema } from "effect"
 import { ChildProcess } from "effect/unstable/process"
 import { Project } from "@orchestra/schema/project"
+import { ActivityActionLedger } from "./activity-action-ledger"
 import { ActivityActionLedgerTable } from "./activity-action-ledger.sql"
 import { ActivityApplyTable } from "./activity-apply.sql"
 import { ActivityArmTable } from "./activity-arm.sql"
-import type { Database } from "./database/database"
+import { Database } from "./database/database"
 import type { AppProcess } from "./process"
 import { ProjectDirectoryTable, ProjectTable } from "./project/sql"
 import { AbsolutePath } from "./schema"
@@ -117,6 +118,99 @@ export const read = Effect.fn("ActivityCustodyProvision.read")(function* (root: 
     },
   }
   return { registrations, git }
+})
+
+export const admitCheckout = Effect.fn("ActivityCustodyProvision.admitCheckout")(function* (
+  input: { readonly root: string; readonly registrationID: string; readonly commitSHAs: readonly string },
+  database: Database.Interface,
+  processService: AppProcess.Interface,
+) {
+  if (!input.registrationID || !input.commitSHAs.length || input.commitSHAs.length > 8 ||
+    new Set(input.commitSHAs).size !== input.commitSHAs.length ||
+    input.commitSHAs.some((sha) => !/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(sha))) return undefined
+
+  const config = yield* read(input.root, processService).pipe(Effect.option)
+  if (config._tag === "None") return undefined
+  const registration = config.value.registrations.find((item) => item.registrationID === input.registrationID)
+  if (!registration) return undefined
+  const saved = yield* database.db.select({
+    registrationID: ProjectDirectoryTable.registration_id,
+    directory: ProjectDirectoryTable.directory,
+    projectID: ProjectDirectoryTable.project_id,
+    root: ProjectTable.worktree,
+  }).from(ProjectDirectoryTable).innerJoin(ProjectTable, eq(ProjectTable.id, ProjectDirectoryTable.project_id))
+    .where(and(
+      eq(ProjectDirectoryTable.registration_id, registration.registrationID),
+      eq(ProjectDirectoryTable.directory, registration.worktree),
+      eq(ProjectDirectoryTable.project_id, registration.projectID),
+      eq(ProjectDirectoryTable.strategy, "git_worktree"),
+      eq(ProjectTable.vcs, "git"),
+      eq(ProjectTable.worktree, registration.repository),
+    )).get()
+  if (!saved || saved.registrationID !== registration.registrationID) return undefined
+
+  const run = (args: readonly string[]) => config.value.git.run(ChildProcess.make("git", args, {
+    cwd: registration.worktree,
+    stdin: "ignore",
+  }), { timeout: "2 seconds", maxOutputBytes: 1024, maxErrorBytes: 1024 })
+  const headResult = yield* run(["rev-parse", "--verify", "HEAD"]).pipe(Effect.option)
+  const head = headResult._tag === "Some" && headResult.value.exitCode === 0 &&
+    !headResult.value.stdoutTruncated && !headResult.value.stderrTruncated && !headResult.value.stderr.length
+    ? decoder.decode(headResult.value.stdout).match(/^([a-f0-9]{40}|[a-f0-9]{64})\n$/)?.[1]
+    : undefined
+  if (!head) return undefined
+
+  const commits = yield* Effect.forEach(input.commitSHAs, (sha) => Effect.gen(function* () {
+    const result = yield* run(["--no-replace-objects", "cat-file", "-t", sha]).pipe(Effect.option)
+    if (result._tag === "None" || result.value.exitCode !== 0 || result.value.stdoutTruncated ||
+      result.value.stderrTruncated || result.value.stderr.length || decoder.decode(result.value.stdout) !== "commit\n")
+      return undefined
+    return sha
+  }))
+  if (commits.some((sha) => !sha)) return undefined
+
+  const current = yield* read(input.root, processService).pipe(Effect.option)
+  if (current._tag === "None" || !current.value.registrations.some((item) =>
+    item.registrationID === registration.registrationID && item.projectID === registration.projectID &&
+    item.repository === registration.repository && item.worktree === registration.worktree)) return undefined
+  const currentHead = yield* current.value.git.run(ChildProcess.make("git", ["rev-parse", "--verify", "HEAD"], {
+    cwd: registration.worktree,
+    stdin: "ignore",
+  }), { timeout: "2 seconds", maxOutputBytes: 1024, maxErrorBytes: 1024 }).pipe(Effect.option)
+  if (currentHead._tag === "None" || currentHead.value.exitCode !== 0 || currentHead.value.stdoutTruncated ||
+    currentHead.value.stderrTruncated || currentHead.value.stderr.length ||
+    decoder.decode(currentHead.value.stdout) !== `${head}\n`) return undefined
+  const currentCommits = yield* Effect.forEach(input.commitSHAs, (sha) => current.value.git.run(ChildProcess.make("git", [
+    "--no-replace-objects", "cat-file", "-t", sha,
+  ], { cwd: registration.worktree, stdin: "ignore" }), {
+    timeout: "2 seconds", maxOutputBytes: 1024, maxErrorBytes: 1024,
+  }).pipe(Effect.option))
+  if (currentCommits.some((result) => result._tag === "None" || result.value.exitCode !== 0 ||
+    result.value.stdoutTruncated || result.value.stderrTruncated || result.value.stderr.length ||
+    decoder.decode(result.value.stdout) !== "commit\n")) return undefined
+
+  const observation: ActivityActionLedger.Observation = {
+    targetID: `landed-checkout:${registration.registrationID}`,
+    kind: "object",
+    label: registration.worktree,
+    owner: registration.projectID,
+    identity: createHash("sha256").update(JSON.stringify([
+      registration.projectID, registration.registrationID, registration.repository, registration.worktree, head,
+    ])).digest("hex"),
+    members: [registration.registrationID],
+    // The custody manifest and Git worktree prove registration and exact object types, not copy multiplicity.
+    dirty: null,
+    eligible: [],
+  }
+  const actions = yield* ActivityActionLedger.make.pipe(Effect.provideService(Database.Service, database))
+  const target = yield* actions.record(observation)
+  return {
+    target,
+    head,
+    commitSHAs: [...input.commitSHAs],
+    copyWitness: { state: "unavailable" as const, reason: "independent-copy-witness-not-provisioned" as const },
+    approvalEligible: false as const,
+  }
 })
 
 type Registrations = Effect.Success<ReturnType<typeof read>>["registrations"]
