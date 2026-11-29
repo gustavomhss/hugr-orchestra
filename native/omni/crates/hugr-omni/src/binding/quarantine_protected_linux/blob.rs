@@ -1,4 +1,5 @@
 //! Blob I/O for root-owned worktrees provisioned by the trusted custody host.
+//! The configured root and all ancestors must be root-owned and protected from untrusted writers.
 //! This module grants no registration authority and is not exposed to model callers.
 use std::ffi::CString;
 use std::fs::File;
@@ -62,6 +63,10 @@ pub fn publish(root_path: &str, registration: &str, expected: &str, digest: &str
         let existing = read_at(&artifacts, dev, digest, data.len())?;
         if existing != data {
             return Err(super::error("occupied blob differs"));
+        }
+        // SAFETY: artifacts is a live directory descriptor, including on a retry after an ambiguous link.
+        if unsafe { libc::fsync(artifacts.as_raw_fd()) } != 0 || super::identity(&worktree, dev).ok().as_deref() != Some(expected) {
+            return Ok(Publication::Unknown);
         }
         return Ok(Publication::Existing);
     }
