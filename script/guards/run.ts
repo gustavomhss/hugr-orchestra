@@ -99,8 +99,9 @@ function loadGuards(cwd: string, baseRef: string, approved: string[]) {
   const base = resolveBase(cwd, baseRef)
   if (!base) return stop(undefined, false, "base-not-found", `cannot resolve a merge-base for ${baseRef}; fetch the target branch or pass --base`)
   const fromBase = tryGit(cwd, ["ls-tree", "-r", "--name-only", base, "--", RULES_DIR])
-  const bootstrap = !fromBase || fromBase.trim().length === 0
-  const source = bootstrap ? diskSource(cwd) : baseSource(cwd, base)
+  if (fromBase === undefined) return stop(base, false, "rules-invalid", `cannot read the guard rules tree at ${base}; refusing to pass`)
+  const bootstrap = fromBase.trim().length === 0
+  const source = bootstrap ? diskSource(cwd) : baseSource(cwd, base, fromBase.split("\n").filter((file) => file.length > 0))
   // Checked before the config so an empty checkout reports the real problem.
   if (source.list().every((file) => !file.endsWith(".toml"))) return stop(base, bootstrap, "no-rules", `no rule files found under ${RULES_DIR}; refusing to pass`)
   const config = loadConfig(source)
@@ -180,10 +181,7 @@ export function format(report: Report) {
 type Source = { list: () => string[]; read: (file: string) => string | undefined }
 
 // Every rule file and the config come out of the base in one `git cat-file --batch` call, not one spawn per file.
-function baseSource(cwd: string, base: string): Source {
-  const rules = (tryGit(cwd, ["ls-tree", "-r", "--name-only", base, "--", RULES_DIR]) ?? "")
-    .split("\n")
-    .filter((file) => file.length > 0)
+function baseSource(cwd: string, base: string, rules: string[]): Source {
   const blobs = readBlobs(cwd, base, [...rules, CONFIG_FILE])
   return { list: () => rules, read: (file) => blobs.get(file) }
 }
