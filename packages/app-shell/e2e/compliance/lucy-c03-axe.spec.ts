@@ -1,25 +1,8 @@
-import { createHash } from "node:crypto"
-import { gunzipSync } from "node:zlib"
+import { ReviewAxeRuntime } from "@orchestra/core/review-toolkit/axe-runtime"
 import { expect, test } from "@playwright/test"
 
-// Unmodified npm axe-core@4.14.1 package, including its MPL-2.0 license.
-const packageURL = "https://registry.npmjs.org/axe-core/-/axe-core-4.14.1.tgz"
-const integrity = "FHfa+lmNjQZfJz1q8wKqIDwC6DExcHt/pkjNQb09a3NPjCKg2rhu5qb2S4r76ASyFNNtuFooJpZe37OgudVGtQ=="
-
-function member(archive: Buffer, name: string) {
-  for (let offset = 0; offset + 512 <= archive.length;) {
-    const header = archive.subarray(offset, offset + 512)
-    const entry = header.subarray(0, 100).toString().replace(/\0.*$/, "")
-    const size = Number.parseInt(header.subarray(124, 136).toString().replace(/\0.*$/, "").trim() || "0", 8)
-    if (entry === name) return archive.subarray(offset + 512, offset + 512 + size).toString()
-    if (!entry || !Number.isSafeInteger(size)) break
-    offset += 512 + Math.ceil(size / 512) * 512
-  }
-  throw new Error(`Missing tar member ${name}`)
-}
-
 test("Lucy C03: upstream axe detects a seeded image-alt violation in an isolated rendered page", async ({ browser }) => {
-  const response = await fetch(packageURL, { redirect: "error", signal: AbortSignal.timeout(30_000) })
+  const response = await fetch(ReviewAxeRuntime.PACKAGE.url, { redirect: "error", signal: AbortSignal.timeout(30_000) })
   expect(response.ok).toBe(true)
   if (!response.body) throw new Error("axe package response has no body")
   const reader = response.body.getReader()
@@ -35,14 +18,9 @@ test("Lucy C03: upstream axe detects a seeded image-alt violation in an isolated
     }
     chunks.push(Buffer.from(chunk.value))
   }
-  const tarball = Buffer.concat(chunks)
-  expect(createHash("sha512").update(tarball).digest("base64")).toBe(integrity)
-  const archive = gunzipSync(tarball)
-  const manifest = JSON.parse(member(archive, "package/package.json"))
-  expect(manifest.version).toBe("4.14.1")
-  expect(manifest.license).toBe("MPL-2.0")
-  expect(member(archive, "package/LICENSE")).toContain("Mozilla Public License, version 2.0")
-  const source = member(archive, "package/axe.min.js")
+  const staged = ReviewAxeRuntime.stage(Buffer.concat(chunks))
+  if (staged.status !== "staged") throw new Error(`axe package failed verification: ${staged.reason}`)
+  const source = Buffer.from(staged.bundle).toString("utf8")
   // An executable override would not establish the lockfile-selected Chromium.
   expect(process.env.PLAYWRIGHT_EXECUTABLE_PATH).toBeFalsy()
   const context = await browser.newContext({ serviceWorkers: "block", viewport: { width: 800, height: 600 } })
@@ -65,7 +43,7 @@ test("Lucy C03: upstream axe detects a seeded image-alt violation in an isolated
     expect(injected.exceptionDetails).toBeUndefined()
     const scan = async () => {
       const result = await cdp.send("Runtime.evaluate", {
-        expression: `axe.run(document, {runOnly: {type: 'rule', values: ['image-alt']}}).then(r => ({version: axe.version, violations: r.violations.map(x => ({id: x.id, targets: x.nodes.map(n => n.target)})), passes: r.passes.map(x => x.id), incomplete: r.incomplete.map(x => x.id), inapplicable: r.inapplicable.map(x => x.id)}))`,
+        expression: `axe.run(document, {runOnly: {type: 'rule', values: ${JSON.stringify(ReviewAxeRuntime.RULES)}}}).then(r => ({version: axe.version, violations: r.violations.map(x => ({id: x.id, targets: x.nodes.map(n => n.target)})), passes: r.passes.map(x => x.id), incomplete: r.incomplete.map(x => x.id), inapplicable: r.inapplicable.map(x => x.id)}))`,
         awaitPromise: true,
         returnByValue: true,
       })
@@ -73,7 +51,7 @@ test("Lucy C03: upstream axe detects a seeded image-alt violation in an isolated
       return result.result.value as { version: string; violations: { id: string; targets: string[][] }[]; passes: string[]; incomplete: string[]; inapplicable: string[] }
     }
     const positive = await scan()
-    expect(positive.version).toBe("4.14.1")
+    expect(positive.version).toBe(staged.package.version)
     expect(positive.violations).toEqual([])
     expect(positive.incomplete).toEqual([])
     expect(positive.inapplicable).toEqual([])

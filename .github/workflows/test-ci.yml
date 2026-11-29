@@ -77,7 +77,7 @@ jobs:
           const coreFixture = (name) => request.directory === 'packages/core' && request.runner === 'bun' &&
             request.args.includes(`./test/review-toolkit/lucy-c03-${name}.test.ts`)
           appendFileSync(process.env.GITHUB_OUTPUT,
-            `package=${request.package}\ndirectory=${request.directory}\nrunner=${request.runner}\nomni_control=${omniControlScope(request)}\natlas_generated=${isAtlasGeneratedRequest(request)}\nclient_generated=${isClientGeneratedRequest(request)}\nc03_native=${coreFixture('native')}\nc03_ort=${coreFixture('ort')}\n`)
+            `package=${request.package}\ndirectory=${request.directory}\nrunner=${request.runner}\nomni_control=${omniControlScope(request)}\natlas_generated=${isAtlasGeneratedRequest(request)}\nclient_generated=${isClientGeneratedRequest(request)}\nc03_native=${coreFixture('native') || coreFixture('kyverno')}\nc03_ort=${coreFixture('ort')}\n`)
           NODE
 
       - name: Setup Java for the ORT evaluator fixture

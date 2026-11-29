@@ -1,11 +1,12 @@
 import { expect } from "bun:test"
 import { createHash } from "node:crypto"
-import { mkdir, writeFile } from "node:fs/promises"
+import { readFile, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { Effect } from "effect"
 import { LayerNode } from "../../src/effect/layer-node"
 import { AppProcess } from "../../src/process"
 import { ResearchProcess } from "../../src/research-toolkit/process"
+import { ReviewOrtPayload } from "../../src/review-toolkit/ort-payload"
 import { ToolSafetySandbox } from "../../src/tool-safety-sandbox"
 import { expectSpawn } from "../fixture/omni-expect"
 import { tmpdir } from "../fixture/tmpdir"
@@ -15,55 +16,11 @@ import { testEffect } from "../lib/effect"
 // https://github.com/oss-review-toolkit/ort/blob/99.3.0/LICENSE (Apache-2.0).
 // https://github.com/oss-review-toolkit/ort/blob/99.3.0/README.md (Java 25 minimum).
 // Input layout and rule API follow the tagged upstream EvaluateCommandTest fixtures.
-const URL = "https://github.com/oss-review-toolkit/ort/releases/download/99.3.0/ort-99.3.0.tgz"
-const SHA256 = "67988f49cb918e6d8b7265472b77b9e713e7c1f52853d45da099fabd810097e1"
-const SIZE = 249693375
 const qualify = testEffect(LayerNode.compile(LayerNode.group([AppProcess.node]))).live.skipIf(
   process.env.ORCHESTRA_TEST_C03_ORT !== "true",
 )
 const fixture = (name: string) => path.join(import.meta.dir, `lucy-c03-ort-${name}`)
 const hash = (value: Uint8Array) => createHash("sha256").update(value).digest("hex")
-
-// Preparation is networked and occurs before the evaluator; the evaluator itself is confined offline.
-async function prepare(root: string) {
-  const response = await fetch(URL, { signal: AbortSignal.timeout(180_000) })
-  if (!response.ok) throw new Error(`ort-acquisition-http-${response.status}`)
-  if (Number(response.headers.get("content-length")) !== SIZE) throw new Error("ort-acquisition-size")
-  if (!response.body) throw new Error("ort-acquisition-body")
-  const reader = response.body.getReader()
-  const chunks: Uint8Array[] = []
-  const digest = createHash("sha256")
-  let size = 0
-  while (true) {
-    const part = await reader.read()
-    if (part.done) break
-    size += part.value.byteLength
-    if (size > SIZE) {
-      await reader.cancel()
-      throw new Error("ort-acquisition-size")
-    }
-    chunks.push(part.value)
-    digest.update(part.value)
-  }
-  if (size !== SIZE || digest.digest("hex") !== SHA256) throw new Error("ort-acquisition-integrity")
-  const bytes = Buffer.concat(chunks, size)
-  const files = await new Bun.Archive(bytes).files()
-  const jars = [...files].filter(([name]) => /^ort-99\.3\.0\/lib\/[^/\\]+\.jar$/.test(name))
-  if (!jars.length || jars.length > 1000) throw new Error("ort-acquisition-jar-layout")
-  const directory = path.join(root, "lib")
-  await mkdir(directory)
-  const seen = new Set<string>()
-  let extracted = 0
-  for (const [name, file] of jars) {
-    const base = path.posix.basename(name)
-    if (seen.has(base) || file.size > 128 * 1024 * 1024) throw new Error("ort-acquisition-jar-invalid")
-    extracted += file.size
-    if (extracted > 1024 * 1024 * 1024) throw new Error("ort-acquisition-extracted-size")
-    seen.add(base)
-    await writeFile(path.join(directory, base), new Uint8Array(await file.arrayBuffer()), { flag: "wx" })
-  }
-  return directory
-}
 
 qualify("ORT 99.3.0 evaluates trusted offline fixtures or names an unsupported platform", () =>
   Effect.gen(function* () {
@@ -87,14 +44,22 @@ qualify("ORT 99.3.0 evaluates trusted offline fixtures or names an unsupported p
     }
     const { jail } = yield* Effect.promise(() => import("../lib/sandbox-host"))
     expect(jail, "conformance-missing: offline sandbox").toBeTruthy()
-    const directory = yield* Effect.promise(() => prepare(temp.path))
+    const payload = yield* Effect.promise(async () => ReviewOrtPayload.stage(await ReviewOrtPayload.download(), temp.path))
+    expect(payload.archiveSha256).toBe(ReviewOrtPayload.SHA256)
+    expect(payload.inventory.length).toBeGreaterThan(0)
+    for (const entry of payload.inventory) {
+      const bytes = yield* Effect.promise(() => readFile(path.join(payload.directory, entry.name)))
+      expect(bytes.byteLength).toBe(entry.bytes)
+      expect(hash(bytes)).toBe(entry.sha256)
+    }
+    console.log(`lucy-c03-ort payload=${payload.archiveSha256} jars=${payload.inventory.length} inventory-sha256=${hash(Buffer.from(JSON.stringify(payload.inventory)))}`)
     const malformed = path.join(temp.path, "malformed.yml")
     yield* Effect.promise(() => writeFile(malformed, "repository: [\n"))
     const run = (input: string) => Effect.scoped(Effect.gen(function* () {
       const launch = yield* ToolSafetySandbox.confine({ command: java,
         // Runtime flags of the tagged ORT distribution, without evaluating its shell launcher.
         args: ["-Xmx1024m", "--add-opens=java.base/java.io=ALL-UNNAMED", "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED",
-          "-XX:-UseBASE64Intrinsics", "-cp", path.join(directory, "*"), "org.ossreviewtoolkit.cli.OrtMainKt", "evaluate",
+          "-XX:-UseBASE64Intrinsics", "-cp", path.join(payload.directory, "*"), "org.ossreviewtoolkit.cli.OrtMainKt", "evaluate",
           "--ort-file", input, "--rules-file", fixture("rules.kts")], cwd: temp.path, env, write: [], acquire: false })
       const scratch = launch.env.TMPDIR
       if (!scratch) throw new Error("ORT sandbox scratch unavailable")

@@ -1,7 +1,8 @@
 export * as ReviewOpaEval from "./opa-eval"
 
 import { createHash } from "node:crypto"
-import { mkdtemp, realpath, rm, writeFile } from "node:fs/promises"
+import { constants } from "node:fs"
+import { mkdtemp, open, realpath, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { Effect, Option, Schema } from "effect"
@@ -14,7 +15,7 @@ const LIMIT = 1024 * 1024
 const Input = Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown))
 const Output = Schema.fromJsonString(Schema.Struct({
   result: Schema.Tuple([Schema.Struct({
-    expressions: Schema.Tuple([Schema.Struct({ value: Schema.Array(Schema.String) })]),
+    expressions: Schema.Tuple([Schema.Struct({ text: Schema.Literal(QUERY), value: Schema.Array(Schema.String) })]),
   })]),
 }))
 
@@ -24,12 +25,16 @@ type Request = {
   readonly document: Uint8Array
 }
 
+type Settlement =
+  | { readonly status: "acquisition-error"; readonly reason: string; readonly raw: ResearchProcess.Outcome }
+  | { readonly status: "pass" | "fail"; readonly messages: readonly string[]; readonly raw: ResearchProcess.Outcome }
+
 type Result =
   | { readonly status: "not-run"; readonly reason: string }
-  | { readonly status: "acquisition-error"; readonly reason: string; readonly raw: ResearchProcess.Outcome }
-  | { readonly status: "pass" | "fail"; readonly messages: readonly string[]; readonly raw: ResearchProcess.Outcome
+  | Extract<Settlement, { status: "acquisition-error" }>
+  | (Extract<Settlement, { status: "pass" | "fail" }> & {
       readonly input: { readonly policySha256: string; readonly documentSha256: string }
-      readonly runtime: ReviewLocalTools.Identity }
+      readonly runtime: ReviewLocalTools.Identity })
 
 /** A local, read-only Rego evaluation after explicit host preparation. The host owns selection and approval. */
 export const run = Effect.fn("ReviewOpaEval.run")(function* (request: Request) {
@@ -39,6 +44,7 @@ export const run = Effect.fn("ReviewOpaEval.run")(function* (request: Request) {
   const policy = Buffer.from(request.policy.data)
   const document = Buffer.from(request.document)
   const policySha256 = digest(policy)
+  const documentSha256 = digest(document)
   if (policySha256 !== request.policy.sha256) return skipped("opa-policy-unapproved")
   if (Option.isNone(Schema.decodeUnknownOption(Input)(document.toString("utf8")))) return skipped("opa-document-invalid")
   const prepared = yield* ReviewLocalTools.locate("opa")
@@ -65,18 +71,27 @@ export const run = Effect.fn("ReviewOpaEval.run")(function* (request: Request) {
   const raw = result.outcome
   if (!current.ok || current.identity.executable !== prepared.identity.executable)
     return failed("opa-runtime-changed", raw)
+  const unchanged = yield* Effect.promise(() => Promise.all([
+    matches(path.join(root, "policy.rego"), policy), matches(path.join(root, "input.json"), document),
+  ]).then((files) => files.every(Boolean), () => false))
+  if (!unchanged) return failed("opa-projection-changed", raw)
+  const settled = settle(raw)
+  if (settled.status === "acquisition-error") return settled
+  return { ...settled, input: { policySha256, documentSha256 }, runtime: prepared.identity } satisfies Result
+}, Effect.scoped)
+
+/** Interpret the completed, retained response for this exact query without starting a process. */
+export function settle(raw: ResearchProcess.Outcome): Settlement {
   if (raw.exitCode !== 0 || raw.failure !== undefined || raw.timedOut || raw.memoryExceeded ||
-    raw.overflow || raw.stdout.truncated || raw.stderr.truncated || raw.stderr.bytes !== 0)
+    raw.overflow || raw.stdout.truncated || raw.stderr.truncated || raw.stdout.bytes !== raw.stdout.data.byteLength ||
+    raw.stderr.bytes !== 0 || raw.stderr.data.byteLength !== 0)
     return failed("opa-evaluation-failed", raw)
   const output = Schema.decodeUnknownOption(Output)(raw.stdout.data.toString("utf8"))
   if (Option.isNone(output)) return failed("opa-output-invalid", raw)
   const messages = output.value.result[0].expressions[0].value
   if (messages.some((message) => message.trim().length === 0)) return failed("opa-output-invalid", raw)
-  return {
-    status: messages.length ? "fail" : "pass", messages: [...messages].sort(), raw,
-    input: { policySha256, documentSha256: digest(document) }, runtime: prepared.identity,
-  } satisfies Result
-}, Effect.scoped)
+  return { status: messages.length ? "fail" : "pass", messages: [...messages].sort(), raw }
+}
 
 function skipped(reason: string) {
   return { status: "not-run", reason } as const satisfies Result
@@ -88,4 +103,17 @@ function failed(reason: string, raw: ResearchProcess.Outcome) {
 
 function digest(data: Uint8Array) {
   return createHash("sha256").update(data).digest("hex")
+}
+
+async function matches(file: string, expected: Buffer) {
+  const handle = await open(file, constants.O_RDONLY | constants.O_NOFOLLOW)
+  try {
+    const before = await handle.stat()
+    if (!before.isFile() || before.size !== expected.length || before.nlink !== 1) return false
+    const bytes = Buffer.alloc(expected.length + 1)
+    const read = await handle.read(bytes, 0, bytes.length, 0)
+    return read.bytesRead === expected.length && bytes.subarray(0, read.bytesRead).equals(expected)
+  } finally {
+    await handle.close()
+  }
 }
