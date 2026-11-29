@@ -447,6 +447,11 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string) {
     const retry = path.join(relay.paths.arms, token, `retry_${previous.wp}`)
     yield* Effect.promise(() => writeFile(retry, `${previous.attempt + 1}\n`, { flag: "wx" }))
     expect((yield* current()).attempt).toBe(previous.attempt + 1)
+    const staleView = yield* workflow.settle(position, {
+      assistantMessageID: SessionMessage.ID.make(hold.assistantMessageID), expected: hold.expected,
+    }).pipe(Effect.exit)
+    if (!Exit.isFailure(staleView)) return yield* Effect.die("A captured view must not authorize a stale hosted attempt")
+    expect(Cause.squash(staleView.cause)).toMatchObject({ reason: "WORKFLOW_CODE_REVIEW_POSITION_MISMATCH" })
     yield* expectResumeHold("wrong_held_attempt", "WORKFLOW_CODE_REVIEW_POSITION_MISMATCH")
     yield* Effect.promise(() => rm(retry))
     expect((yield* current()).attempt).toBe(previous.attempt)

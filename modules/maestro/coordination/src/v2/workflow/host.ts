@@ -245,8 +245,18 @@ const layer = Layer.effect(
             const hold = holds.find((record) => isDeepStrictEqual(record.expected, settlement.expected))
             if (!hold?.target?.hostedProofRequired && holds.some((record) => record.target?.hostedProofRequired))
               return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_CODE_REVIEW_POSITION_MISMATCH" })
-            if (hold?.target?.hostedProofRequired && hold.assistantMessageID !== settlement.assistantMessageID)
-              return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_CODE_REVIEW_REPLY_MISMATCH" })
+            if (hold?.target?.hostedProofRequired) {
+              if (hold.assistantMessageID !== settlement.assistantMessageID)
+                return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_CODE_REVIEW_REPLY_MISMATCH" })
+              const view = yield* placement.relay.currentStep(bound.token, bound.binding)
+              const expected = view.pending?.settlement.expected ?? {
+                position: view.position, attempt: view.attempt, ledgerSeq: view.ledgerSeq,
+              }
+              if (view.state === "complete" || !isDeepStrictEqual(expected, settlement.expected))
+                return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_CODE_REVIEW_POSITION_MISMATCH" })
+              if (view.pending && view.pending.settlement.assistantMessageID !== settlement.assistantMessageID)
+                return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_CODE_REVIEW_REPLY_MISMATCH" })
+            }
             const coldReview = placement.coldReview(hold ? hold.target ?? null : undefined, hold?.challenge)
             const hostedPackage = Effect.gen(function* () {
               if (!hold?.target?.hostedProofRequired) return
