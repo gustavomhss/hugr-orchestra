@@ -1,11 +1,11 @@
 {
   "schema": "genesis-s5-custody-requalification/v1",
-  "state": "SOURCE_REQUALIFIED_ATLAS_IN_PROGRESS",
+  "state": "DELIVERY_COMPLETE",
   "source_revision": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
   "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
   "owner_scope": "Requalify only missing source custody and original pair. Reuse exact prior PASS. Two reviewers with the Terra ChatGPT OAuth route. No merge.",
   "atlas": {
-    "state": "ISOLATED_PREPARE_EXIT_0",
+    "state": "DELIVERY_COMPLETE",
     "candidate_id": "42079a1e656b90dc0882f0b603d8dcbb5c4da9ec4bf716ab3c4630eaffcdec9e",
     "transport_sha256": "e6b61647d132cdcb7be484ded870a4723c4ed21d7db86b15a86923417781bb0c",
     "prepared_sha256": "e2075a6af05e687f9a48f1567cb107ed938d52f34038ebae96c763be391824ca",
@@ -16,11 +16,12 @@
       "OMNI": 393,
       "PLATFORM": 339
     },
-    "binding": "PENDING_SEPARATE_EXACT_CANDIDATE_APPROVAL",
-    "consumer": "NOT_RUN",
-    "maintenance": "NOT_RUN",
-    "publication": "NOT_RUN",
-    "readback": "NOT_RUN"
+    "binding": "PASS_EXACT_DUAL",
+    "consumer": "PASS_4_CASES_DUAL",
+    "maintenance": "PASS_NOOP_AND_SCOPED_CHANGE_IN_SEPARATE_CORPUS",
+    "publication": "PASS_GOVERNED_ISOLATED",
+    "readback": "PASS_82_EXACT_BODIES",
+    "manifest": "31dfbda4adf70be676c6274e02bc61134f6375361f12e3d8b46dc8a5d9dcee99"
   },
   "documentary_partition": {
     "total": 927,
@@ -29,11 +30,7 @@
     "omni_authored": 393,
     "omni_documentary_exclusions": 33
   },
-  "remaining": [
-    "exact dual runtime import binding",
-    "isolated governed publication and readback",
-    "Atlas-only consumers and maintenance validation"
-  ],
+  "remaining": [],
   "previous_full_source_progress_commit": "e672b857497582b1317efa6ee92141144b886ee1",
   "previous_requalification_commit": "072c86ba0f265729d7b17acd430872b40b25c8e7",
   "historic_custody": "CLI historical two semantic PASS preserved. P200 source-tier custody adoption approved by both new reviewers for the earlier exact preview. Unrecovered historical requests and pair are recorded as absent.",
@@ -727,5 +724,6 @@
     ]
   },
   "replay": "Verify each part, join in ascending file order, verify ZIP digest, restore corpus/ files over the prior exact pinned baseline and earlier requalification bundle. validation/replay-map.json pins the byte-equivalent donor and prior closure objects. Evidence contains neither OAuth secrets nor raw database.",
-  "merge_performed": false
+  "merge_performed": false,
+  "verified_closure": "binding-observations/status.json"
 }
