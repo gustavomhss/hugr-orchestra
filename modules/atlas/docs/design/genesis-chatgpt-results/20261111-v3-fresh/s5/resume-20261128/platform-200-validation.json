@@ -1,0 +1,11 @@
+{
+  "source": {
+    "commit": "0af4bcc4bcfcd4d58c5e45a21c319fe10d47b9f3",
+    "bytes": 306274,
+    "sha256": "68005f84c4a0e3ada83b56097ba25b7fd53888ba9dd33d6a45b4333155c40477"
+  },
+  "runtime": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "operation": "validateNativePackage",
+  "verdict": "REJECTED",
+  "error": "native-fields: package"
+}
