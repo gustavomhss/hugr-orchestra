@@ -6,7 +6,15 @@ use std::ffi::CString;
 use std::io;
 use std::os::fd::{AsRawFd, FromRawFd, OwnedFd};
 
-type MoveContext = (OwnedFd, OwnedFd, Option<OwnedFd>, (u64, u64), String, String, Option<String>);
+type MoveContext = (
+    OwnedFd,
+    OwnedFd,
+    Option<OwnedFd>,
+    (u64, u64),
+    String,
+    String,
+    Option<String>,
+);
 
 // The sibling is created only beneath the already pinned, root-owned worktree.
 fn moved_directory(worktree: &OwnedFd, dev: (u64, u64)) -> io::Result<OwnedFd> {
@@ -69,7 +77,12 @@ fn move_location(
             return Ok(false);
         }
         let current = optional_moved_directory(&worktree, dev)?;
-        Ok(current.as_ref().map(|directory| identity(directory, dev)).transpose()?.as_deref() == moved_id)
+        Ok(current
+            .as_ref()
+            .map(|directory| identity(directory, dev))
+            .transpose()?
+            .as_deref()
+            == moved_id)
     })()
     .unwrap_or(false)
 }
@@ -86,7 +99,11 @@ fn blob_identity(parent: &OwnedFd, dev: (u64, u64), hash: &str) -> io::Result<Op
     };
     if fd < 0 {
         let error = io::Error::last_os_error();
-        return if error.kind() == io::ErrorKind::NotFound { Ok(None) } else { Err(error) };
+        return if error.kind() == io::ErrorKind::NotFound {
+            Ok(None)
+        } else {
+            Err(error)
+        };
     }
     // SAFETY: openat returned a newly owned descriptor.
     let file = unsafe { OwnedFd::from_raw_fd(fd) };
@@ -104,7 +121,13 @@ fn blob_identity(parent: &OwnedFd, dev: (u64, u64), hash: &str) -> io::Result<Op
 }
 
 /// Read the inode identity of a protected blob at the selected location, if present.
-pub fn move_inspect(root: &str, component: &str, expected: &str, hash: &str, moved: bool) -> io::Result<Option<String>> {
+pub fn move_inspect(
+    root: &str,
+    component: &str,
+    expected: &str,
+    hash: &str,
+    moved: bool,
+) -> io::Result<Option<String>> {
     let (_root, artifacts, destination, dev, root_id, artifacts_id, moved_id) =
         move_context(root, component, expected, hash, false)?;
     let result = if moved {
@@ -115,7 +138,15 @@ pub fn move_inspect(root: &str, component: &str, expected: &str, hash: &str, mov
     } else {
         blob_identity(&artifacts, dev, hash)?
     };
-    if !move_location(root, component, expected, dev, &root_id, &artifacts_id, moved_id.as_deref()) {
+    if !move_location(
+        root,
+        component,
+        expected,
+        dev,
+        &root_id,
+        &artifacts_id,
+        moved_id.as_deref(),
+    ) {
         return Err(error("protected location changed"));
     }
     Ok(result)
@@ -128,15 +159,35 @@ pub fn move_read(root: &str, component: &str, expected: &str, hash: &str, bytes:
     }
     let (_root, _artifacts, moved, dev, root_id, artifacts_id, moved_id) =
         move_context(root, component, expected, hash, false)?;
-    let data = read_at(moved.as_ref().ok_or_else(|| error("moved blob absent"))?, dev, hash, bytes)?;
-    if !move_location(root, component, expected, dev, &root_id, &artifacts_id, moved_id.as_deref()) {
+    let data = read_at(
+        moved.as_ref().ok_or_else(|| error("moved blob absent"))?,
+        dev,
+        hash,
+        bytes,
+    )?;
+    if !move_location(
+        root,
+        component,
+        expected,
+        dev,
+        &root_id,
+        &artifacts_id,
+        moved_id.as_deref(),
+    ) {
         return Err(error("protected location changed"));
     }
     Ok(data)
 }
 
 /// Relocate the exact protected inode to an empty destination and sync both directories.
-pub fn move_rename(root: &str, component: &str, expected: &str, hash: &str, identity: &str, restore: bool) -> &'static str {
+pub fn move_rename(
+    root: &str,
+    component: &str,
+    expected: &str,
+    hash: &str,
+    identity: &str,
+    restore: bool,
+) -> &'static str {
     let Ok((_root, artifacts, moved, dev, root_id, artifacts_id, moved_id)) =
         move_context(root, component, expected, hash, !restore)
     else {
@@ -145,10 +196,22 @@ pub fn move_rename(root: &str, component: &str, expected: &str, hash: &str, iden
     let Some(moved) = moved else {
         return "refused";
     };
-    let (source, destination) = if restore { (&moved, &artifacts) } else { (&artifacts, &moved) };
+    let (source, destination) = if restore {
+        (&moved, &artifacts)
+    } else {
+        (&artifacts, &moved)
+    };
     if blob_identity(source, dev, hash).ok().flatten().as_deref() != Some(identity)
         || !matches!(blob_identity(destination, dev, hash), Ok(None))
-        || !move_location(root, component, expected, dev, &root_id, &artifacts_id, moved_id.as_deref())
+        || !move_location(
+            root,
+            component,
+            expected,
+            dev,
+            &root_id,
+            &artifacts_id,
+            moved_id.as_deref(),
+        )
     {
         return "refused";
     }
@@ -173,7 +236,15 @@ pub fn move_rename(root: &str, component: &str, expected: &str, hash: &str, iden
     // SAFETY: both live directory descriptors name the parents of the renamed entry.
     let synced = unsafe { libc::fsync(source.as_raw_fd()) == 0 && libc::fsync(destination.as_raw_fd()) == 0 };
     if !synced
-        || !move_location(root, component, expected, dev, &root_id, &artifacts_id, moved_id.as_deref())
+        || !move_location(
+            root,
+            component,
+            expected,
+            dev,
+            &root_id,
+            &artifacts_id,
+            moved_id.as_deref(),
+        )
         || blob_identity(destination, dev, hash).ok().flatten().as_deref() != Some(identity)
     {
         // The rename succeeded, so a durability or identity failure is ambiguous to the caller.

@@ -267,8 +267,14 @@ impl Task for BlobMove {
     type Output = Option<String>;
     type JsValue = Either<String, Null>;
     fn compute(&mut self) -> napi::Result<Self::Output> {
-        quarantine_protected_linux::blob::move_inspect(&self.root, &self.component, &self.expected, &self.hash, self.moved)
-            .map_err(|e| napi::Error::from_reason(e.to_string()))
+        quarantine_protected_linux::blob::move_inspect(
+            &self.root,
+            &self.component,
+            &self.expected,
+            &self.hash,
+            self.moved,
+        )
+        .map_err(|e| napi::Error::from_reason(e.to_string()))
     }
     fn resolve(&mut self, _: Env, value: Self::Output) -> napi::Result<Self::JsValue> {
         Ok(match value {
