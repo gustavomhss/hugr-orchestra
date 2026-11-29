@@ -633,13 +633,17 @@ async function child() {
     env: { PATH: process.env.PATH ?? "", HOME: session, ORCHESTRA_TEST_HOME: session, ORCHESTRA_DB: join(session, "sidecar.sqlite"),
       ORCHESTRA_CONFIG_DIR: join(session, "config"), ORCHESTRA_DISABLE_MODELS_FETCH: "1", ORCHESTRA_EXPERIMENTAL_DISABLE_FILEWATCHER: "true",
       ORCHESTRA_INHERIT_CREDENTIALS: "0", ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "strict",
+      ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES: JSON.stringify(["/usr/bin/cat"]),
       HUGR_OMNI_ADDON: process.env.HUGR_OMNI_ADDON, HUGR_OMNI_SUPERVISOR: process.env.HUGR_OMNI_SUPERVISOR },
-    custody, privateActivityApproval: true, onSpawn: (pid) => { sidecar.pid = pid },
+    custody, privateActivityApproval: true, privateActivityHumanID: "desktop-fixture-user",
+    privateActivityOwnerID: "desktop-fixture-user", onSpawn: (pid) => { sidecar.pid = pid },
     logger: { log() {}, error() {} }, write() {},
   })
   let window: InstanceType<typeof BrowserWindow> | undefined
   try {
     await owned.health.wait
+    assert.ok(await waitFor("protected Stop confirmation alongside artifact custody", async () =>
+      owned.openActivityStopQueryConfirmation()), "the installed sidecar must expose Stop with registered artifacts")
     assert.ok(sidecar.pid, "the real ordinary sidecar must expose its process witness")
     const sidecarUID = await processUID(sidecar.pid)
     assert.equal(sidecarUID, desktopUID)
