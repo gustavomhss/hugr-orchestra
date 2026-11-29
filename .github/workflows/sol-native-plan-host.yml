@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: e1c589170bec78da0b2678352b0c7054713ac191
+          ref: 47fb1584853a01cef6e0b51ff14b30f021898ba5
           fetch-depth: 0
           persist-credentials: false
       - name: Prepare Linux sandbox dependencies
@@ -121,39 +121,18 @@ jobs:
           with sqlite3.connect(f'file:{authoring / "authoring.sqlite3"}?mode=ro', uri=True) as db:
               assert db.execute('pragma quick_check').fetchone()[0] == 'ok'
           checkpoint.unlink()
-          # The owner-key attachment transfers one ordinary encrypted OAuth row and its native storage identity.
-          # Keep this private state outside every Actions artifact, and restore it before the server starts.
-          import base64, json, re
-          import stat
-          auth = root / 'oauth-restore.zip'
-          assert stat.S_IMODE(auth.stat().st_mode) == 0o600 and auth.stat().st_size < 64000
-          with zipfile.ZipFile(auth) as sealed:
-              assert sorted(sealed.namelist()) == ['credential.key', 'host-id', 'sealed-row.json']
-              key = sealed.read('credential.key')
-              host = sealed.read('host-id')
-              auth_row = json.loads(sealed.read('sealed-row.json'))
-          assert len(base64.b64decode(key.strip(), validate=True)) == 32
-          assert re.fullmatch(rb'urn:uuid:[0-9a-f-]{36}\s*', host)
-          assert auth_row[1] == 'openai' and auth_row[3].startswith('enc:v1:') and auth_row[5] == 'chatgpt-plan'
-          for path, value in ((root / 'data/orchestra/credential.key', key), (root / 'state/orchestra/siwc/host-id', host)):
-              path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
-              with path.open('xb') as file:
-                  file.write(value)
-              assert stat.S_IMODE(path.stat().st_mode) == 0o600
-          with sqlite3.connect(root / 'orchestra.sqlite') as db:
-              db.execute('INSERT INTO credential (id, integration_id, label, value, connector_id, method_id, active, time_created, time_updated) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)', auth_row)
-              assert db.execute('select count(*) from credential').fetchone()[0] == 1
-          auth.unlink()
           PYTHON
           runtime="$session/hosted-review-runtime"
-          git worktree add --detach "$runtime" e1c589170bec78da0b2678352b0c7054713ac191
+          git worktree add --detach "$runtime" 47fb1584853a01cef6e0b51ff14b30f021898ba5
           git fetch --no-tags origin +refs/heads/sol-remediate-relay:refs/remotes/origin/sol-remediate-relay
           git fetch --no-tags origin +refs/heads/sol-remediate-base:refs/remotes/origin/sol-remediate-base
           git symbolic-ref refs/remotes/origin/HEAD refs/remotes/origin/sol-remediate-base
           git switch --detach origin/sol-remediate-relay
+          git config --local --replace-all diff.orderFile /dev/null
+          export GIT_OPTIONAL_LOCKS=0
           test "$(git merge-base HEAD origin/HEAD)" = a20cdb9e3cdb60c1dba51cd525b1666c59d27a07
-          test "$(git rev-parse HEAD)" = c841106cbc9df3311845d360c41cfaffe8e89460
-          test "$(git rev-parse 'HEAD^{tree}')" = 78b3d9a2a30e32c50b285983e9621c37e4a2414f
+          test "$(git rev-parse HEAD)" = 3f2cab627b090ec2327f9a26839cabc53b6b08ea
+          test "$(git rev-parse 'HEAD^{tree}')" = 0398201838bd9944e833c711a61d344448d4fc13
           test "$(git merge-base HEAD d9785b747627c52e97b7647e94872973fb840c80)" = d9785b747627c52e97b7647e94872973fb840c80
           test -z "$(git status --porcelain --untracked-files=all)"
           bun install --frozen-lockfile --no-progress
@@ -161,6 +140,9 @@ jobs:
           bun install --frozen-lockfile --no-progress
           mkdir -m 700 -p "$session/hosted-review-receipts"
           export ORCHESTRA_REVIEW_CI_REQUIRED=1
+          ORCHESTRA_REVIEW_CI_JOB_ID=$(cat "$session/actions-job-id")
+          [[ "$ORCHESTRA_REVIEW_CI_JOB_ID" =~ ^[0-9]+$ ]]
+          export ORCHESTRA_REVIEW_CI_JOB_ID
           export ORCHESTRA_REVIEW_CI_WORKTREE="$GITHUB_WORKSPACE"
           export ORCHESTRA_REVIEW_CI_DIRECTORY="$session/hosted-review-receipts"
           ORCHESTRA_REVIEW_CI_PUBLIC_KEY=$(cat "$session/hosted-review-public-key")
@@ -197,7 +179,7 @@ jobs:
           }
           CONFIG
           python3 - "$session/config/orchestra/orchestra.json" "$GITHUB_WORKSPACE" "$project" <<'PYTHON'
-          import json, pathlib, sys
+          import json, pathlib, shutil, sys
           config, worktree, project = pathlib.Path(sys.argv[1]), sys.argv[2], sys.argv[3]
           data = json.loads(config.read_text())
           data["maestro"] = {"atlas":{"projectID":project,"directory":".","sourceDirectory":"."}}
@@ -206,18 +188,14 @@ jobs:
               {"action":"edit","effect":"allow","resource":f"{worktree}/{file}"}
               for file in ("packages/tui/src/util/error.ts", "packages/tui/test/util/error.test.ts")
           ]
+          bun = str(pathlib.Path(shutil.which('bun')).resolve(strict=True))
+          verifier = ' '.join(json.dumps(arg) for arg in (bun,'test','./test/util/error.test.ts',
+              '--timeout','30000','--reporter=junit','--reporter-outfile=/tmp/orchestra-workflow-report-*/junit.xml'))
+          data['agents']['maestro']['permissions'] = [{
+              'action':'workflow_package_verification','effect':'allow',
+              'resource':'cd '+json.dumps(str(pathlib.Path(worktree)/'packages/tui'))+' && '+verifier,
+          }]
           config.write_text(json.dumps(data,indent=2)+"\n")
-          PYTHON
-          test -s "$session/isolation-config.json"
-          python3 - "$session/isolation-config.json" "$session/config/orchestra/orchestra.json" <<'PYTHON'
-          import json,pathlib,sys
-          source,destination=map(pathlib.Path,sys.argv[1:])
-          config=json.loads(source.read_bytes())
-          assert config['agents']['maestro']['engine']=='orchestra'
-          assert config['agents']['maestro']['model']=='openai/gpt-6.2-sol'
-          assert config['agents']['maestro']['variant']=='xhigh'
-          assert config['maestro']['atlas']['projectID']=='6d2de99a197af9c167f4291bc31321b4dd341c0c'
-          destination.write_bytes(source.read_bytes())
           PYTHON
           openssl rand -hex 32 > "$session/server-password"
           export ORCHESTRA_SERVER_PASSWORD
