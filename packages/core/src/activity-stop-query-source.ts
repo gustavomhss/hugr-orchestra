@@ -49,7 +49,9 @@ export function make(dependencies: {
       const before = await readDurableTargets(dependencies.database, recordIDs)
       const readInventory = lease.inventory ?? dependencies.inventory
       if (!readInventory) return
-      const inventories = await Promise.all(registered.map((record) => readInventory(record.recordID)))
+      // Omni admits one control/observation request at a time on a supervisor channel.
+      const inventories: (ActivityMonitor.InventorySnapshot | undefined)[] = []
+      for (const record of registered) inventories.push(await readInventory(record.recordID))
       if (!await lease.valid()) return
       const after = await readDurableTargets(dependencies.database, recordIDs)
       if (!await lease.valid() || JSON.stringify(before) !== JSON.stringify(after)) return
