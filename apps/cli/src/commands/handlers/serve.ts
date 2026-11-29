@@ -15,6 +15,7 @@ import path from "node:path"
 import { WebUi } from "@orchestra/server/web-ui"
 import { createRoutes } from "@orchestra/server/routes"
 import type { HttpExtension } from "@orchestra/server/routes"
+import type { ActivityPrivateChannelServer } from "@orchestra/server/activity-private-channel"
 import { AppDockSocket } from "@orchestra/app-dock/socket-transport"
 import { Commands } from "../commands"
 import { ProductHost } from "../../host"
@@ -39,6 +40,8 @@ export type ServeInput = {
   readonly register: boolean
   readonly cors?: ReadonlyArray<string>
   readonly allowedHosts?: ReadonlyArray<string>
+  /** Internal capability injection only. The command handler leaves this unset until a complete source and fence exist. */
+  readonly privateActivityStopQuery?: ActivityPrivateChannelServer.StopQueryFactory
   /** Runs once the server answers, within the serving scope. */
   readonly onListening?: (address: HttpServer.Address, webRoot: string | undefined) => Effect.Effect<void, unknown, ChildProcessSpawner | Scope.Scope>
 }
@@ -123,7 +126,8 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
       return ActivityFreezeService.make(database)
     }) : undefined
     const extension = yield* Effect.tryPromise({
-      try: (signal) => ActivityPrivateChannelServer.acquire(process.stdin, signal, arm, stop, custody, freeze, apply),
+      try: (signal) => ActivityPrivateChannelServer.acquire(process.stdin, signal, arm, stop, custody, freeze, apply,
+        undefined, undefined, input.privateActivityStopQuery),
       catch: () => new Error("Activity private channel startup failed"),
     })
     if (process.platform === "linux" && isolation !== undefined) {

@@ -59,6 +59,7 @@ export const CapabilityArtifactTable = sqliteTable("capability_artifact", {
   hash: text().notNull(),
   bytes: integer().notNull(),
   verification: text().$type<Capability.Verification>().notNull(),
+  placement: text().$type<"global" | "worktree">().notNull().default("global"),
   metadata: text({ mode: "json" }).$type<Schema.Json>().notNull(),
   time_created: Timestamps.time_created,
 }, (table) => [primaryKey({ columns: [table.id, table.revision] })])

@@ -14,6 +14,8 @@ import type { MessageBoxOptions } from "electron"
 
 const desktop = process.cwd()
 const projectID = "activity-fixture"
+const copyProjectID = "activity-copy-fixture"
+const copyPairID = "activity-fixture-pair"
 const python = "/usr/bin/python3"
 const restoreStatePath = ActivityPrivateChannel.restoreStatePath
 
@@ -120,6 +122,8 @@ async function parent() {
     await mkdir(session, { mode: 0o700 })
     await chown(session, uid, gid)
     const main = join(root, "repositories", "repository")
+    const copyRepository = join(root, "repositories", "repository-copy")
+    const copyWorktree = join(root, "worktrees", "worktree-copy")
     const sibling = join(root, "outside", "sibling")
     for (const path of [root, dirname(main), dirname(worktree), dirname(sibling), join(root, "quarantine")]) {
       if (path !== root) await mkdir(path, { mode: 0o700 })
@@ -135,21 +139,84 @@ async function parent() {
     await run("git", ["-C", main, "-c", "user.email=fixture@example.invalid", "-c", "user.name=Activity fixture", "commit", "-qm", "fixture"])
     await run("git", ["-C", main, "worktree", "add", "--detach", worktree])
     await run("git", ["-C", main, "worktree", "add", "--detach", sibling])
+    await run("git", ["clone", "-q", "--no-hardlinks", main, copyRepository])
+    await chmod(copyRepository, 0o700)
+    await run("git", ["-C", copyRepository, "worktree", "add", "--detach", copyWorktree])
     await utimes(join(worktree, "tracked.fixture"), new Date(), new Date(Date.now() + 30_000))
     await chmod(worktree, 0o700)
     await chmod(sibling, 0o700)
-    await mkdir(source, { mode: 0o700 })
+    await chmod(copyWorktree, 0o700)
     await mkdir(join(sibling, ".turbo"), { mode: 0o700 })
-    await writeFile(join(source, "payload"), "untouched fixture\n", { mode: 0o600 })
-    await writeFile(join(sibling, ".turbo", "payload"), "outside fixture\n", { mode: 0o600 })
-    const original = await lstat(source, { bigint: true })
-    assert.ok(original.isDirectory() && original.uid === 0n && (original.mode & 0o777n) === 0o700n)
     await writeFile(credential, frame, { mode: 0o600, flag: "wx" })
 
     const manifest = join(root, "registrations.json")
     await writeFile(manifest, JSON.stringify([{ projectID, repository: "repository", worktree: "../outside/sibling" }]), { mode: 0o600 })
     await refuseBroker("custody must refuse an outside-root registration")
-    await writeFile(manifest, JSON.stringify([{ projectID, repository: "repository", worktree: "worktree" }]))
+    const registrations = [
+      { projectID, repository: "repository", worktree: "worktree", copyPairID },
+      { projectID: copyProjectID, repository: "repository-copy", worktree: "worktree-copy", copyPairID },
+    ]
+    await writeFile(manifest, JSON.stringify(registrations))
+    const headProcess = Bun.spawn(["git", "-C", worktree, "rev-parse", "--verify", "HEAD"], { stdout: "pipe", stderr: "pipe" })
+    const head = (await new Response(headProcess.stdout).text()).trim()
+    assert.equal(await headProcess.exited, 0)
+    assert.match(head, /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/)
+    const admission = Bun.spawn([process.execPath, join(desktop, "test/activity-custody-admission.hosted.ts"),
+      root, projectID, copyProjectID, copyPairID, head], {
+      stdout: "pipe", stderr: "pipe", env: { ...process.env, ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "strict" },
+    })
+    const [admissionOutput, admissionError] = await Promise.all([
+      new Response(admission.stdout).text(), new Response(admission.stderr).text(),
+    ])
+    assert.equal(await admission.exited, 0, `Activity checkout admission failed: ${admissionError}`)
+    assert.equal(admissionOutput.trim(), "Activity checkout pair: verified working checkouts; approval refused")
+    const refuseCheckout = async (reason: string) => {
+      const attempt = Bun.spawn([process.execPath, join(desktop, "test/activity-custody-admission.hosted.ts"),
+        root, projectID, copyProjectID, copyPairID, head], {
+        stdout: "pipe", stderr: "pipe", env: { ...process.env, ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "strict" },
+      })
+      await Promise.all([new Response(attempt.stdout).text(), new Response(attempt.stderr).text()])
+      assert.notEqual(await attempt.exited, 0, reason)
+    }
+    await writeFile(join(copyWorktree, "tracked.fixture"), "modified\n")
+    await refuseCheckout("modified tracked bytes must be refused")
+    await writeFile(join(copyWorktree, "tracked.fixture"), "tracked fixture\n")
+    await run("mount", ["--bind", join(worktree, "tracked.fixture"), join(copyWorktree, "tracked.fixture")])
+    try {
+      await refuseCheckout("a same-device bind-mounted tracked file must be refused")
+    } finally {
+      await run("umount", [join(copyWorktree, "tracked.fixture")])
+    }
+    await writeFile(join(copyWorktree, "untracked"), "extra\n")
+    await refuseCheckout("untracked entries must be refused")
+    await rm(join(copyWorktree, "untracked"))
+    await mkdir(join(copyWorktree, ".turbo"), { mode: 0o700 })
+    await refuseCheckout("ignored entries must be refused")
+    await rm(join(copyWorktree, ".turbo"), { recursive: true })
+    await mkdir(source, { mode: 0o700 })
+    await writeFile(join(source, "payload"), "untouched fixture\n", { mode: 0o600 })
+    await writeFile(join(sibling, ".turbo", "payload"), "outside fixture\n", { mode: 0o600 })
+    const original = await lstat(source, { bigint: true })
+    assert.ok(original.isDirectory() && original.uid === 0n && (original.mode & 0o777n) === 0o700n)
+    const alternateDirectory = join(copyRepository, ".git", "objects", "info")
+    const alternateFile = join(alternateDirectory, "alternates")
+    await mkdir(alternateDirectory, { mode: 0o700 }).catch((error: NodeJS.ErrnoException) => {
+      if (error.code !== "EEXIST") throw error
+    })
+    try {
+      await writeFile(alternateFile, join(main, ".git", "objects") + "\n", { mode: 0o600, flag: "wx" })
+      const alternateAdmission = Bun.spawn([process.execPath, join(desktop, "test/activity-custody-admission.hosted.ts"),
+        root, projectID, copyProjectID, copyPairID, head], {
+        stdout: "pipe", stderr: "pipe", env: { ...process.env, ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "strict" },
+      })
+      const [alternateOutput, alternateError] = await Promise.all([
+        new Response(alternateAdmission.stdout).text(), new Response(alternateAdmission.stderr).text(),
+      ])
+      assert.notEqual(await alternateAdmission.exited, 0, "a second checkout using an alternate object store must be refused")
+      assert.match(alternateOutput + alternateError, /Unsupported activity custody Git metadata/)
+    } finally {
+      await rm(alternateFile, { force: true })
+    }
     await run("git", ["-C", main, "config", "filter.activity.clean", "tee .activity-filter-ran"])
     await refuseBroker("custody must refuse repository-configured commands")
     await run("git", ["-C", main, "config", "--unset", "filter.activity.clean"])
@@ -320,8 +387,8 @@ os.execv(sys.argv[4], sys.argv[4:])
     })
     assert.ok(persisted.custodyPlan?.approvals.some((item) => JSON.stringify(item.receipt) === JSON.stringify(report.arm)),
       "the reopened signed Plan must contain the native Arm receipt")
-    const { Database } = await import("bun:sqlite")
-    const db = new Database(join(root, "activity-custody.sqlite"), { readonly: true })
+    const SQLite = await import("bun:sqlite")
+    const db = new SQLite.Database(join(root, "activity-custody.sqlite"), { readonly: true })
     try {
       assert.deepEqual(db.query("SELECT receipt FROM activity_arm").all().map((row) => JSON.parse(String((row as { receipt: string }).receipt))), [report.arm, report.emptyArm])
       const saved = db.query("SELECT identity, outcome, source, destination FROM activity_apply WHERE target_id = ? AND generation = ?")
