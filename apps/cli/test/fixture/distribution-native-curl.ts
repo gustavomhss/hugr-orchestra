@@ -100,12 +100,11 @@ export async function qualifyRestored(input: Omit<Parameters<typeof qualify>[0],
   const box = process.platform === "win32" ? input.box.directory.toLowerCase() : input.box.directory
   const database = process.platform === "win32" ? file.toLowerCase() : file
   if (!database.startsWith(box + sep)) throw new Error("ISOLATED_DB_OUTSIDE_SANDBOX")
-  // A fresh open writes no backup. Hold back the last table so the next open of
-  // this installed CLI takes one, then restore that file and open it again.
-  // Health is not the proof: the restored file must lack that table, and the
-  // second open of this same CLI must put the table and journal id back.
+  // Hold back the last migration so the installed CLI creates a backup. The
+  // fixture checks the restored state and the migration evidence on reopening.
   const held = await holdBackLastMigration(file)
   await qualify({ ...input, reopen: true })
+  if (!isolatedMigrationApplied(file, held.id, held.table)) throw new Error("ISOLATED_DB_FIRST_MIGRATION_MISSING")
   await restoreIsolatedDatabase(file)
   if (isolatedMigrationApplied(file, held.id, held.table)) throw new Error("ISOLATED_DB_RESTORE_NOT_HELD")
   await qualify({ ...input, reopen: true })
