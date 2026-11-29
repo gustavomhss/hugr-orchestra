@@ -405,6 +405,10 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
       }
       const reply = yield* runStage(lead, [
         ...body,
+        ...(report && sessionRecord.profile.id === "compliance" ? [
+          "Report captured evidence and confirmed findings with confidence. Do not issue certifications, legal determinations, developer scores, or merge verdicts.",
+          "Include humanDecisions, an array of at most 16 unresolved decisions. Each entry has status: pending, question (up to 240 characters) and reason (up to 480 characters). Use findingID only for an exact confirmed finding in this report. Use an empty array if there are no decisions. Keep unverified observations in questions.",
+        ] : []),
         ...(report ? [`Scope: ${JSON.stringify(input.facts.scope)}`, "The report must omit the verdict property. Return no governed receipt or record call."] : []),
         `reviewMethodVersion: ${method}`,
         `routingDigest: ${ReviewRouting.digest(sessionRecord)}`,

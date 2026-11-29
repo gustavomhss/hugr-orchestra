@@ -228,7 +228,7 @@ export function tools(input: {
                 ...(input.global ? { global: input.global } : {}),
                 settings: (projectID) => reviewSettings(services.db, projectID),
               }
-              if (params.fixReview === undefined || params.profile === "compliance")
+              if (params.fixReview === undefined)
                 return yield* ReviewEngagementRequestV2.run(params, engagement).pipe(Effect.scoped)
               const { ReviewFixRequestV2 } = yield* Effect.promise(() => import("./review-fix-request"))
               return yield* ReviewFixRequestV2.run(params, params.fixReview, engagement, input.permission, context).pipe(Effect.scoped)

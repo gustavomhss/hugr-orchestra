@@ -9,6 +9,8 @@ import { fence, reply, run, sourcePath, sourceText, stage, text, type Controls }
 import { decoded, receipt, request } from "./fixture/lucy-engagement-artifacts"
 import { commit } from "./fixture/lucy-engagement-artifact-limits"
 import { decodedFix, fixedText, fixRequest, fixScript } from "./fixture/lucy-fix-review"
+import { completed, native } from "./fixture/lucy-history"
+import { nativeCalls } from "./fixture/lucy-variants"
 import { fixReceipt } from "./fixture/lucy-fix-review-evidence"
 import { reviewRows } from "./fixture/lucy-pr-entry"
 
@@ -16,7 +18,17 @@ const decision = { status: "pending", question: "Who owns approval of the writte
   reason: "The captured repository does not establish ownership." }
 type Body = Record<string, unknown>
 function script(change: (card: Body) => Body = (card) => card): NonNullable<Controls["stream"]> {
+  const entered = new Set<string>()
   return (log, modelRequest) => {
+    if (stage(log.text) === "entry" && !entered.has(log.sessionID)) {
+      entered.add(log.sessionID)
+      return nativeCalls([
+        { id: "compliance_skill", name: "skill", input: { name: "lucy-audit-compliance" } },
+        { id: "forensics_skill", name: "skill", input: { name: "lucy-audit-forensics" } },
+        { id: "compliance_code", name: "code_search", input: { pattern: "sharedValue" } },
+        { id: "compliance_history", name: "review_history", input: { op: "show", path: sourcePath, rev: "HEAD" } },
+      ])
+    }
     const value = reply(log, modelRequest, { quote: true })
     if (stage(log.text) !== "finish") return text(value)
     const raw = ReviewFanoutSupportV2.block(value, ReviewResultV2.TAG)
@@ -44,6 +56,11 @@ test("C01 registered compliance retains evidence and pending decisions and repla
       expect(finding).toMatchObject({ path: sourcePath, confidence: "high", evidence: { kind: "quote" } })
       expect(JSON.parse(output.text).report.humanDecisions).toEqual([{ ...decision, findingID: finding?.id }])
       expect(report.report).not.toHaveProperty("verdict")
+      expect((yield* completed(host, report.sessionID, "compliance_skill")).text).toContain('name="lucy-audit-compliance"')
+      expect((yield* completed(host, report.sessionID, "compliance_code")).text).toContain("ENGAGEMENT-IN-SCOPE")
+      const calls = yield* native(host, report.sessionID)
+      for (const id of ["forensics_skill", "compliance_history"])
+        expect(calls.find((call) => call.toolCallID === id)?.state.status).toBe("error")
       expect(report.citations).toContainEqual(expect.objectContaining({ path: sourcePath, text: sourceText.trimEnd() }))
       expect(report.budget.deadlineAt - report.budget.startedAt).toBe(300_000)
       expect(report.notExamined).toContainEqual({ item: "engagement:history", reason: "profile-not-applicable" })

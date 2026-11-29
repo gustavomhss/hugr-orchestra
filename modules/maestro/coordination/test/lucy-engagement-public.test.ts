@@ -96,16 +96,13 @@ for (const profile of ["audit", "diligence", "artifact"]) {
   }, 90_000)
 }
 
-test("engagement admission rejects other seats, validation fields, unavailable compliance and premature fix review before child work", () => {
+test("engagement admission rejects other seats, validation fields and premature fix review before child work", () => {
   expectSpawn(import.meta.path)
   return Effect.runPromise(run((root) => root.open((host) => Effect.gen(function* () {
     const before = yield* host.db.select().from(SessionTable).all().pipe(Effect.orDie)
     const requests = root.requests.length
     expect((yield* host.invoke(request("wrong-seat"), "backend")).type).toBe("error")
     expect((yield* host.invoke({ ...request("validation-field"), validationRecordID: "not-an-engagement" })).type).toBe("error")
-    const compliance = yield* host.invoke(request("premature-compliance", "compliance"))
-    expect(compliance.type).toBe("error")
-    expect(compliance.text).toContain("engagement-profile-unavailable")
     const fix = yield* host.invoke({ ...request("premature-fix"), fixReview: { reportID: "a".repeat(64), findingIDs: ["C1"] } })
     expect(fix.type).toBe("error")
     expect(fix.text).toContain("engagement-fix-prior-not-found")
