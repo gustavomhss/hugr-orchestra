@@ -738,14 +738,16 @@ async function runPackagedActivity(input: {
         assert.equal(mode, step % 2 === 0 ? "cancel" : "confirm")
         assert.ok(step < 6, "only the six selected native dialogs are expected")
         await run("xdotool", ["windowfocus", "--sync", input.window])
-        const baseline = new Set((await views()).map((view) => view.surfaceID))
+        const baseline = new Set((await views()).map((view) => view.viewID))
+        waylandTrace = ""
         await trigger()
         const action = step < 2 ? "Move file" : step < 4 ? "Restore file" : "Confirm activity attestation"
         const modal = await waitFor("Weston to map native " + action + " dialog", async () => {
           const geometry = nativeDialogGeometry(waylandTrace, action)
-          if (!geometry || baseline.has(geometry.surfaceID)) return undefined
-          const view = (await views()).find((candidate) => candidate.surfaceID === geometry.surfaceID)
-          return view && { view, geometry }
+          if (!geometry) return undefined
+          const matches = (await views()).filter((view) => !baseline.has(view.viewID) && view.surfaceID === geometry.surfaceID)
+          assert.ok(matches.length <= 1, "The native dialog must have a unique mapped view")
+          return matches[0] && { view: matches[0], geometry }
         })
         const before = priorPlacements[step]
         if (before) await verifyPlacement(before)
@@ -766,7 +768,7 @@ async function runPackagedActivity(input: {
         await writeFile(join(input.evidenceDir, "monitor-native-" + type + "-" + mode + ".png"), await westonPng(input.window))
         await run("xdotool", ["mousemove", "--window", input.window, String(x), String(y), "sleep", "0.2", "click", "1"])
         await waitFor("GTK to close the operated dialog", async () =>
-          (await views()).some((view) => view.surfaceID === modal.view.surfaceID) ? undefined : true)
+          (await views()).some((view) => view.viewID === modal.view.viewID) ? undefined : true)
         if (step === 5) {
           await waitFor("persisted attestation after affirmative native input", async () => {
             const ledger = new Database(input.database, { readonly: true })
@@ -811,6 +813,9 @@ async function runPackagedActivity(input: {
       db.close()
     }
   } catch (error) {
+    console.error("Packaged Desktop Wayland views", await views().catch(() => undefined))
+    const nativeTrace = waylandTrace.split("\n").filter((line) => /\.(get_xdg_surface|get_toplevel|set_title|set_window_geometry)\(/.test(line))
+    console.error("Packaged Desktop Wayland dialogs", redactLog(nativeTrace.slice(-24).join("\n")))
     console.error("Packaged Desktop diagnostics", redactLog(diagnostics.tail.replace(/ws:\/\/127\.0\.0\.1:[^\s]+/g, "[loopback DevTools]")))
     const profiles = await readdir(profileHome)
     for (const profile of profiles.filter((name) => /^orchestra-onboarding-[a-f0-9-]+$/.test(name))) {

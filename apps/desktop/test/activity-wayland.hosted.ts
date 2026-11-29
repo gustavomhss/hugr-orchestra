@@ -16,10 +16,11 @@ export async function westonViews(socket: string, runtime: string, pid: number) 
     const surface = /^\s*View \d+ \(role xdg_toplevel, PID (\d+), surface ID (\d+),/m.exec(view)
     const position = /^\s*position: \((-?\d+), (-?\d+)\) -> \((-?\d+), (-?\d+)\)/m.exec(view)
     if (!surface || Number(surface[1]) !== pid || !position || view.includes("is not mapped!")) return []
+    const viewID = /, (0x[0-9a-f]+)\):/i.exec(view)?.[1]
     const x = Number(position[1])
     const y = Number(position[2])
-    if (Number(position[3]) <= x || Number(position[4]) <= y) return []
-    return [{ surfaceID: Number(surface[2]), x, y }]
+    if (!viewID || Number(position[3]) <= x || Number(position[4]) <= y) return []
+    return [{ viewID, surfaceID: Number(surface[2]), x, y }]
   })
 }
 
