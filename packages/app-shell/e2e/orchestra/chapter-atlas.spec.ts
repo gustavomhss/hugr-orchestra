@@ -232,6 +232,8 @@ test("Atlas looping animations and smooth scrolling stop under reduced motion", 
   await page.emulateMedia({ reducedMotion: "reduce" })
   await setup(page, { atlas: true, requests: [] })
   await openAtlas(page)
+  // Wait for the store view before inserting probes so the loading transition cannot replace them.
+  await expect(page.locator(".atlas-context")).toContainText("project demo")
   // The skeleton, the building spinner and the travel arrow are not on screen in this fixture, so probe them in place.
   await page.locator(".atlas-main").evaluate((main) =>
     main.insertAdjacentHTML(
@@ -239,24 +241,17 @@ test("Atlas looping animations and smooth scrolling stop under reduced motion", 
       `<div class="at-skel" id="probe-skel"></div><div class="at-building"><span class="spin" id="probe-spin"></span></div><div class="at-travel-arrow" id="probe-arrow"></div>`,
     ),
   )
-  const read = () =>
-    page.evaluate(() => ({
-      skeleton: getComputedStyle(document.getElementById("probe-skel")!).animationName,
-      spinner: getComputedStyle(document.getElementById("probe-spin")!).animationName,
-      arrow: getComputedStyle(document.getElementById("probe-arrow")!).animationName,
-      scroll: getComputedStyle(document.querySelector(".atlas-main")!).scrollBehavior,
-    }))
-
-  expect(await read()).toEqual({ skeleton: "none", spinner: "none", arrow: "none", scroll: "auto" })
+  await expect(page.locator("#probe-skel")).toHaveCSS("animation-name", "none")
+  await expect(page.locator("#probe-spin")).toHaveCSS("animation-name", "none")
+  await expect(page.locator("#probe-arrow")).toHaveCSS("animation-name", "none")
+  await expect(page.locator(".atlas-main")).toHaveCSS("scroll-behavior", "auto")
 
   // The same probes run when motion is allowed, so the assertions above cannot pass for another reason.
   await page.emulateMedia({ reducedMotion: "no-preference" })
-  expect(await read()).toEqual({
-    skeleton: "at-shimmer",
-    spinner: "at-spin",
-    arrow: "at-travel-pulse",
-    scroll: "smooth",
-  })
+  await expect(page.locator("#probe-skel")).toHaveCSS("animation-name", "at-shimmer")
+  await expect(page.locator("#probe-spin")).toHaveCSS("animation-name", "at-spin")
+  await expect(page.locator("#probe-arrow")).toHaveCSS("animation-name", "at-travel-pulse")
+  await expect(page.locator(".atlas-main")).toHaveCSS("scroll-behavior", "smooth")
 })
 
 test("the Atlas review tabs move with the arrow keys", async ({ page }) => {
