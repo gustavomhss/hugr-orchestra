@@ -1,9 +1,10 @@
 import { expect, test } from "bun:test"
 import { createHash, generateKeyPairSync, sign } from "node:crypto"
+import { writeFileSync } from "node:fs"
 import { readFile, unlink, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { and, eq } from "drizzle-orm"
-import { Effect, Layer } from "effect"
+import { Effect, Exit, Layer, Tracer } from "effect"
 import { AgentV2 } from "@orchestra/core/agent"
 import { Config } from "@orchestra/core/config"
 import { Database } from "@orchestra/core/database/database"
@@ -240,11 +241,39 @@ const exercise = Effect.fn("HostedApprovalFixture.exercise")(function* (director
     delete fault.duringWorkflow
   })
 
+  const source = path.join(directory, "source.ts")
+  const sourceBefore = yield* Effect.promise(() => readFile(source))
+  const receiptBefore = yield* Effect.promise(() => readFile(receiptFile))
+  const rejectFinalLookupDrift = (presentationCount: number) => Effect.gen(function* () {
+    const lookedUp: unknown[] = []
+    // Apply the write as the second real signed lookup completes, before its caller checks the checkout again.
+    const tracer = Tracer.make({ span: (options) => new class extends Tracer.NativeSpan {
+      override end(time: bigint, exit: Exit.Exit<unknown, unknown>) {
+        super.end(time, exit)
+        if (this.name !== "MaestroReviewRecords.findReview" || !Exit.isSuccess(exit)) return
+        lookedUp.push(exit.value)
+        if (lookedUp.length === 2) writeFileSync(source, "export const source = 200\n")
+      }
+    }(options) })
+    expect((yield* Effect.flip(present.pipe(Effect.withTracer(tracer)))).message).toContain("Approval presentation context is stale")
+    expect(lookedUp).toEqual([approvingReview, approvingReview])
+    expect(yield* Effect.promise(() => readFile(receiptFile))).toEqual(receiptBefore)
+    expect(yield* command("rev-parse", "HEAD")).toBe(head)
+    expect(yield* command("rev-parse", "HEAD^{tree}")).toBe(tree)
+    expect(yield* command("config", "--get", "diff.orderFile")).toBe("/dev/null")
+    expect(yield* command("status", "--porcelain=v1")).toBe("M source.ts")
+    expect(yield* records).toHaveLength(presentationCount)
+    yield* Effect.promise(() => writeFile(source, sourceBefore))
+    expect(yield* GovernanceEvidenceV2.current(git, directory)).toEqual(current)
+  })
+
   yield* rejectMissingGuard(0)
+  yield* rejectFinalLookupDrift(0)
   const rendered = yield* present
   expect(rendered.content).toEqual([{ type: "text", text: expect.stringContaining("Maestro plan approval") }])
   expect(yield* records).toHaveLength(1)
   yield* rejectMissingGuard(1)
+  yield* rejectFinalLookupDrift(1)
   expect(yield* present).toEqual(rendered)
   expect(yield* records).toHaveLength(1)
 
