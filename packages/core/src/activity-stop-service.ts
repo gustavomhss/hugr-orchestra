@@ -63,7 +63,7 @@ export function make(database: Database.Interface, options?: { now?: () => numbe
           treeID: reading.control.identity,
           members: [...reading.members],
         }
-        previews.set(preview.previewID, structuredClone({ preview, mark: reading.mark, inventory: reading.control.members }))
+        previews.set(preview.previewID, structuredClone({ preview, mark: reading.mark, inventory: [...reading.control.members].sort() }))
         return preview
       })
     },
@@ -78,7 +78,7 @@ export function make(database: Database.Interface, options?: { now?: () => numbe
           const reading = yield* read(recordID)
           if (!reading || reading.control.identity !== preview.treeID || reading.target.generation !== preview.target.generation ||
             JSON.stringify(reading.members) !== JSON.stringify(preview.members) ||
-            JSON.stringify(reading.control.members) !== JSON.stringify(stored.inventory) ||
+            JSON.stringify([...reading.control.members].sort()) !== JSON.stringify(stored.inventory) ||
             JSON.stringify(reading.mark) !== JSON.stringify(stored.mark)) return
           const actionLedger = yield* ledger
           if (!(yield* actionLedger.capture("stop-tree", [preview.target])) || now() >= preview.expiresAt) return

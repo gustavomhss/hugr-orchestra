@@ -44,6 +44,24 @@ test("refuses changed membership and replay, and fences parallel and uncertain d
   }).pipe(Effect.provide(Database.layerFromPath(path.join(directory.path, "activity.sqlite"))), Effect.scoped))
 })
 
+test("confirms the same full membership when native enumeration reorders it", async () => {
+  await using directory = await tmpdir()
+  await Effect.runPromise(Effect.gen(function* () {
+    const database = yield* Database.Service
+    const members = ["1:1", "2:2"]
+    const service = ActivityStopService.make(database, { observe: async () => ({
+      identity: "native-tree", label: "worker", owner: "server", members: [...members],
+      stop: async (selected) => selected.map(() => "exited" as const),
+    }) })
+    const preview = yield* service.preview({ recordID })
+    expect(preview?.members).toEqual(["1:1", "2:2"])
+    members.reverse()
+    expect((yield* service.confirm({ previewID: preview!.previewID }))?.outcomes).toEqual([
+      { member: "1:1", state: "exited" }, { member: "2:2", state: "exited" },
+    ])
+  }).pipe(Effect.provide(Database.layerFromPath(path.join(directory.path, "activity.sqlite"))), Effect.scoped))
+})
+
 test("refuses when the registered owner is unavailable", async () => {
   await using directory = await tmpdir()
   await Effect.runPromise(Effect.gen(function* () {
@@ -136,6 +154,7 @@ test("selects a partial stop only with explicit complete selective capability an
     state.members.pop()
     const approved = yield* service.preview({ recordID })
     expect(approved?.members).toEqual(["2:2", "3:3"])
+    state.members.reverse()
     expect((yield* service.confirm({ previewID: approved!.previewID }))?.outcomes).toEqual([
       { member: "2:2", state: "exited" }, { member: "3:3", state: "exited" },
     ])

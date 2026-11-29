@@ -21,6 +21,6 @@ export function select(input: {
     !validMembers(target.members) || !validMembers(mark.suspended) ||
     target.members.some((member) => !inventory.members.includes(member)) ||
     mark.suspended.some((member) => !inventory.members.includes(member))) return
-  const selected = inventory.members.filter((member) => !mark.suspended.includes(member))
+  const selected = inventory.members.filter((member) => !mark.suspended.includes(member)).sort()
   return selected.length ? selected : undefined
 }
