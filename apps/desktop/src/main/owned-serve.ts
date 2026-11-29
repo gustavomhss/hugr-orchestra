@@ -46,6 +46,7 @@ export async function startOwnedServe(options: {
   logger: Logger
   privateActivityApproval?: boolean
   privateActivityHumanID?: string
+  privateActivityOwnerID?: string
   custody?: ActivityCustody
   custodyRequired?: boolean
   /** The CLI executable, then any arguments before `serve`. */
@@ -464,7 +465,7 @@ export async function startOwnedServe(options: {
     const child = state.child
     const activity = state.activity
     const session = state.activitySession
-    if (!child || !activity || !session || !options.privateActivityHumanID || state.stopping) return undefined
+    if (!child || !activity || !session || !options.privateActivityHumanID || !options.privateActivityOwnerID || state.stopping) return undefined
     const current = () => state.child === child && state.activity === activity && state.activitySession === session && !state.stopping
     const post = async (endpoint: ActivityPrivateChannel.ArmPath, body: string, signal?: AbortSignal) => {
       const deadline = AbortSignal.any([...(signal ? [signal] : []), AbortSignal.timeout(3000)])
@@ -506,6 +507,7 @@ export async function startOwnedServe(options: {
     return {
       isCurrent: current,
       humanID: options.privateActivityHumanID,
+      ownerID: options.privateActivityOwnerID,
       sidecarSessionID: session.id,
       async preview(input, signal) {
         const decoded = ActivityStopQuery.decodePreviewRequest({ ownerID: input.ownerID, instanceID: session.id, query: input.query })

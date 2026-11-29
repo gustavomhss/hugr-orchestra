@@ -22,6 +22,7 @@ export function ActivityTrees(props: { query: string }) {
     busy: false,
     failure: undefined as "snapshot" | "inspection" | undefined,
     stopping: false,
+    queryResult: undefined as "submitted" | "refused" | "outcome-unknown" | "unavailable" | undefined,
     stopResult: undefined as { scope: string; uncertain: boolean } | undefined,
     receivedAt: performance.now(),
     now: performance.now(),
@@ -83,6 +84,24 @@ export function ActivityTrees(props: { query: string }) {
       if (receipt && !controller.signal.aborted && stopScope() === scope && sdk() === client) {
         setState("stopResult", { scope, uncertain: receipt.outcomes.some((outcome) => outcome.state === "unknown") })
         await refresh(recordID)
+      }
+    } finally {
+      if (!controller.signal.aborted) setState("stopping", false)
+    }
+  }
+
+  async function stopQuery() {
+    const scope = stopScope()
+    const request = platform.stopActivityQuery
+    const query = props.query.trim()
+    if (!scope || !request || !query || /^\d+$/.test(query) || state.stopping || state.busy) return
+    const client = sdk()
+    setState({ stopping: true, queryResult: undefined })
+    try {
+      const result = await request(scope, query).catch(() => undefined)
+      if (!controller.signal.aborted && stopScope() === scope && sdk() === client) {
+        setState("queryResult", result ?? "unavailable")
+        if (result === "submitted" || result === "outcome-unknown") await refresh()
       }
     } finally {
       if (!controller.signal.aborted) setState("stopping", false)
@@ -184,10 +203,18 @@ export function ActivityTrees(props: { query: string }) {
     <div aria-busy={state.busy}>
       <div class="activity-section-heading">
         <p class="mx-note">{language.t("orchestra.monitor.processSource")}</p>
+        <Show when={platform.stopActivityQuery && stopScope()}>
+          <button type="button" class="mx-btn" disabled={state.busy || state.stopping || !props.query.trim() || /^\d+$/.test(props.query.trim())} onClick={() => void stopQuery()}>
+            {language.t("orchestra.monitor.stopQuery")}
+          </button>
+        </Show>
         <button type="button" class="mx-btn" disabled={state.busy} onClick={() => void refresh()}>
           {language.t("orchestra.monitor.refresh")}
         </button>
       </div>
+      <Show when={state.queryResult}>
+        {(result) => <p role="status">{language.t(result() === "submitted" ? "orchestra.monitor.stopQuerySubmitted" : result() === "outcome-unknown" ? "orchestra.monitor.stopQueryUnknown" : "orchestra.monitor.stopQueryUnavailable")}</p>}
+      </Show>
       <Show when={state.failure}>
         <p class="activity-error" role="alert">
           {language.t(
