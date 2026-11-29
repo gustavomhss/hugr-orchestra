@@ -175,6 +175,25 @@ async function parent() {
     ])
     assert.equal(await admission.exited, 0, `Activity checkout admission failed: ${admissionError}`)
     assert.equal(admissionOutput.trim(), "Activity checkout pair: exact commits in separate stores; checkout contents unverified; approval refused")
+    const alternateDirectory = join(copyRepository, ".git", "objects", "info")
+    const alternateFile = join(alternateDirectory, "alternates")
+    await mkdir(alternateDirectory, { mode: 0o700 }).catch((error: NodeJS.ErrnoException) => {
+      if (error.code !== "EEXIST") throw error
+    })
+    try {
+      await writeFile(alternateFile, join(main, ".git", "objects") + "\n", { mode: 0o600, flag: "wx" })
+      const alternateAdmission = Bun.spawn([process.execPath, join(desktop, "test/activity-custody-admission.hosted.ts"),
+        root, projectID, copyProjectID, copyPairID, head], {
+        stdout: "pipe", stderr: "pipe", env: { ...process.env, ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "strict" },
+      })
+      const [alternateOutput, alternateError] = await Promise.all([
+        new Response(alternateAdmission.stdout).text(), new Response(alternateAdmission.stderr).text(),
+      ])
+      assert.notEqual(await alternateAdmission.exited, 0, "a second checkout using an alternate object store must be refused")
+      assert.match(alternateOutput + alternateError, /Unsupported activity custody Git metadata/)
+    } finally {
+      await rm(alternateFile, { force: true })
+    }
     await run("git", ["-C", main, "config", "filter.activity.clean", "tee .activity-filter-ran"])
     await refuseBroker("custody must refuse repository-configured commands")
     await run("git", ["-C", main, "config", "--unset", "filter.activity.clean"])
