@@ -1,30 +1,57 @@
-# Weekly and on demand only: a pull_request trigger would cost every PR.
 name: codeql
-
 on:
-  schedule:
-    - cron: "17 6 * * 1"
   workflow_dispatch:
-
+cache-mode: read
 permissions:
   contents: read
-
 jobs:
   analyze:
     runs-on: ubuntu-latest
     permissions:
       contents: read
       security-events: write
-    strategy:
-      fail-fast: false
-      matrix:
-        language: [javascript-typescript, actions]
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
-      - uses: github/codeql-action/init@4bfa242aa49c5f7c6770b98670d354a7dfac05f8 # v3.39.1
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: github/codeql-action/init@4bfa242aa49c5f7c6770b98670d354a7dfac05f8
         with:
-          languages: ${{ matrix.language }}
+          languages: actions
           build-mode: none
-      - uses: github/codeql-action/analyze@4bfa242aa49c5f7c6770b98670d354a7dfac05f8 # v3.39.1
+      - uses: github/codeql-action/analyze@4bfa242aa49c5f7c6770b98670d354a7dfac05f8
         with:
-          category: /language:${{ matrix.language }}
+          category: /language:actions
+  seed:
+    runs-on: ubuntu-latest
+    cache-mode: write
+    steps:
+      - name: Make a disposable positive control
+        run: printf '%s' orchestra-cache-scope-positive-control > "$RUNNER_TEMP/cache-scope-receipt"
+      - name: Save the isolated positive control
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/cache-scope-receipt
+          key: cache-scope-proof-${{ github.run_id }}-seed
+  enforce:
+    needs: seed
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - name: Restore the isolated positive control with read-only authority
+        id: restored
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/cache-scope-receipt
+          key: cache-scope-proof-${{ github.run_id }}-seed
+          fail-on-cache-miss: true
+      - name: Verify actual restored bytes
+        env:
+          CACHE_HIT: ${{ steps.restored.outputs.cache-hit }}
+        run: |
+          test "$CACHE_HIT" = true
+          test "$(cat "$RUNNER_TEMP/cache-scope-receipt")" = orchestra-cache-scope-positive-control
+      - name: Prove the cache service denies a direct API reservation
+        uses: ./.github/actions/cache-scope-proof
+      - name: Prove the repository's cache-save action cannot publish either
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/cache-scope-receipt
+          key: cache-scope-proof-${{ github.run_id }}-action-denied

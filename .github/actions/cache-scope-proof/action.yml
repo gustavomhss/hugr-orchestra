@@ -1,0 +1,5 @@
+name: Cache token scope proof
+description: Attempts only a disposable cache reservation with the actual runtime token.
+runs:
+  using: node20
+  main: index.cjs
