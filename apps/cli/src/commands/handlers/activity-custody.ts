@@ -147,7 +147,7 @@ export async function launch(args: readonly string[]) {
           if (Option.isNone(decoded)) return undefined
           const pending = accepted.get(decoded.value.previewID)
           if (!pending || JSON.stringify(pending.authorization) !== JSON.stringify(decoded.value) ||
-            !attestationPreview.ActivityAttestationPreview.sameRequest(pending.preview.request, request) ||
+            !attestationPreview.ActivityAttestationPreview.sameAttestationRequest(pending.preview.request, request) ||
             pending.preview.target.targetID !== target.targetID || pending.preview.target.generation !== target.generation ||
             pending.preview.objectIdentity !== target.identity) return undefined
           accepted.delete(decoded.value.previewID)

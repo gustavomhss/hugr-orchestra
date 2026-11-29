@@ -12,7 +12,7 @@ export function decodeApprovalRequest(input: unknown) {
   return ActivityAttestation.decodeApprovalRequest(input)
 }
 
-export function sameRequest(left: ActivityAttestation.Request, right: ActivityAttestation.Request) {
+export function sameAttestationRequest(left: ActivityAttestation.Request, right: ActivityAttestation.Request) {
   return ActivityAttestation.sameRequest(left, right)
 }
 
