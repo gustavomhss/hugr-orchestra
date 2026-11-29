@@ -3,6 +3,7 @@ import { createStore } from "solid-js/store"
 import { For, Show, createEffect, createMemo, on, onCleanup } from "solid-js"
 import { useLanguage } from "@/context/language"
 import { useServerSDK } from "@/context/server-sdk"
+import { ActivityAttestationSection } from "./attestation"
 import { WorktreeReading } from "./worktree-reading"
 
 const columns = ["path", "project", "owner", "logical", "unique", "proof", "state", "age", "reading"] as const
@@ -281,6 +282,7 @@ export function ActivityWorktrees(props: { query: string }) {
         </Show>
       </Show>
       <p class="mx-note">{language.t("orchestra.monitor.registryLimit")}</p>
+      <ActivityAttestationSection />
     </div>
   )
 }

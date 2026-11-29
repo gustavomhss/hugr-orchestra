@@ -25,6 +25,16 @@ export function inspectQuarantine(directory: string, signal?: AbortSignal) {
   return inspectDirectory(parent, name, signal)
 }
 
+/** Called on a digest object whose two locations have been pinned by the protected native store. */
+export async function inspectArtifactClaims(original: string, moved: string, deviceInodes: readonly string[], signal?: AbortSignal) {
+  if (process.platform !== "linux" || process.geteuid?.() !== 0) return "unknown"
+  const scan = () => captureUse(original, original, new Set(deviceInodes), new Set(), signal, moved)
+    .catch(() => undefined)
+  const usage = await scan() ?? await scan() ?? await scan()
+  if (!usage) return "unknown"
+  return usage.cwd || usage.git || usage.open || usage.lock || usage.claimant ? "present" : "absent"
+}
+
 /** The custody host supplies an explicitly registered checkout and its exact device/inode. */
 export async function inspectRegisteredCheckout(input: { custodyRoot: string; worktree: string; identity: string }, signal?: AbortSignal) {
   const parent = path.join(input.custodyRoot, "worktrees")
@@ -157,7 +167,7 @@ async function lockPID(file: string, entry: BigIntStats) {
   }
 }
 
-async function captureUse(worktree: string, object: string, inodes: ReadonlySet<string>, lockPids: ReadonlySet<string>, signal?: AbortSignal) {
+async function captureUse(worktree: string, object: string, inodes: ReadonlySet<string>, lockPids: ReadonlySet<string>, signal?: AbortSignal, alternate?: string) {
   const mounts = (await readProc("/proc/self/mountinfo", 512 * 1024, signal)).split("\n")
   const proc = mounts.find((line) => line.split(" ")[4] === "/proc")
   if (!proc || !proc.includes(" - proc ") || /\b(hidepid=[^0,\s]|subset=pid)/.test(proc)) return undefined
@@ -189,7 +199,7 @@ async function captureUse(worktree: string, object: string, inodes: ReadonlySet<
       readProc(`${base}/environ`, 256 * 1024, signal),
       readProc(`${base}/maps`, 1024 * 1024, signal),
     ])
-    usage.claimant ||= env.split("\0").some((entry) => entry.includes(object))
+    usage.claimant ||= env.split("\0").some((entry) => entry.includes(object) || alternate !== undefined && entry.includes(alternate))
     usage.open ||= maps.split("\n").filter(Boolean).some((line) => {
       const match = line.match(/^\S+\s+\S+\s+\S+\s+([0-9a-f]+):([0-9a-f]+)\s+(\d+)/i)
       if (!match) throw new Error("Unrecognized process mapping")
@@ -201,6 +211,8 @@ async function captureUse(worktree: string, object: string, inodes: ReadonlySet<
       const cwd = await readlink(`${task}/cwd`)
       usage.cwd ||= within(worktree, cwd) || inodes.has(inode(await stat(`${task}/cwd`, { bigint: true })))
       usage.git ||= gitDirectory(args, cwd, worktree)
+      if (alternate) usage.claimant ||= args.split("\0").some((argument) => argument.includes(object) || argument.includes(alternate) ||
+        path.resolve(cwd, argument) === object || path.resolve(cwd, argument) === alternate)
       const fds = await numbers(`${task}/fd`)
       descriptors += fds.length
       if (descriptors > 65_536) return undefined
@@ -213,7 +225,8 @@ async function captureUse(worktree: string, object: string, inodes: ReadonlySet<
           throw error
         })
         if (!value?.startsWith("/")) continue
-        if (within(object, value.replace(/ \(deleted\)$/, ""))) usage.open = true
+        const location = value.replace(/ \(deleted\)$/, "")
+        if (within(object, location) || alternate && within(alternate, location)) usage.open = true
         if (inodes.has(inode(await stat(reference, { bigint: true })))) usage.open = true
       }
     }

@@ -11,6 +11,14 @@
       "entityType": "tables"
     },
     {
+      "name": "activity_artifact_move",
+      "entityType": "tables"
+    },
+    {
+      "name": "activity_artifact_move_attempt",
+      "entityType": "tables"
+    },
+    {
       "name": "activity_apply",
       "entityType": "tables"
     },
@@ -10878,6 +10886,24 @@
       "name": "session_project_time_archived_time_created_id_idx",
       "entityType": "indexes",
       "table": "session"
+    },
+    {
+      "columns": [
+        {
+          "value": "registration_id",
+          "isExpression": false
+        },
+        {
+          "value": "hash",
+          "isExpression": false
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "origin": "manual",
+      "name": "activity_artifact_move_registration_hash_idx",
+      "entityType": "indexes",
+      "table": "activity_artifact_move"
     },
     {
       "columns": [

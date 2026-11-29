@@ -96,12 +96,19 @@ export type ProtectedBlob = {
   publish: (input: { worktreeComponent: string; expectedIdentity: string; hash: string; data: Uint8Array }) =>
     Promise<"stored" | "existing" | "unknown">
   read: (input: { worktreeComponent: string; expectedIdentity: string; hash: string; bytes: number }) => Promise<Uint8Array>
+  moveInspect?: (input: { worktreeComponent: string; expectedIdentity: string; hash: string; moved: boolean }) => Promise<string | null>
+  moveRead?: (input: { worktreeComponent: string; expectedIdentity: string; hash: string; bytes: number }) => Promise<Uint8Array>
+  moveRename?: (input: { worktreeComponent: string; expectedIdentity: string; hash: string; identity: string; restore: boolean }) => Promise<"accepted" | "refused" | "unknown">
 }
 
 /** The root is supplied only by the previously admitted administrator custody host. */
 export async function protectedBlobLinux(root: string): Promise<ProtectedBlob | undefined> {
   if (process.platform !== "linux" || process.geteuid?.() !== 0) return undefined
   const candidate = await load() as Binding & {
+    protectedBlobMoveAvailable?: () => boolean
+    protectedBlobMoveInspect?: (root: string, component: string, expected: string, hash: string, moved: boolean) => Promise<string | null>
+    protectedBlobMoveRead?: (root: string, component: string, expected: string, hash: string, bytes: number) => Promise<Uint8Array>
+    protectedBlobMoveRename?: (root: string, component: string, expected: string, hash: string, identity: string, restore: boolean) => Promise<"accepted" | "refused" | "unknown">
     protectedBlobAvailable?: () => boolean
     protectedBlobIdentity?: (root: string, component: string) => Promise<string>
     protectedBlobPublish?: (root: string, component: string, identity: string, hash: string, data: Uint8Array) => Promise<"stored" | "existing" | "unknown">
@@ -117,6 +124,11 @@ export async function protectedBlobLinux(root: string): Promise<ProtectedBlob | 
     identity: (input) => identity(root, input.worktreeComponent),
     publish: (input) => publish(root, input.worktreeComponent, input.expectedIdentity, input.hash, input.data),
     read: (input) => read(root, input.worktreeComponent, input.expectedIdentity, input.hash, input.bytes),
+    ...(candidate.protectedBlobMoveAvailable?.() && candidate.protectedBlobMoveInspect && candidate.protectedBlobMoveRead && candidate.protectedBlobMoveRename ? {
+      moveInspect: (input) => candidate.protectedBlobMoveInspect!(root, input.worktreeComponent, input.expectedIdentity, input.hash, input.moved),
+      moveRead: (input) => candidate.protectedBlobMoveRead!(root, input.worktreeComponent, input.expectedIdentity, input.hash, input.bytes),
+      moveRename: (input) => candidate.protectedBlobMoveRename!(root, input.worktreeComponent, input.expectedIdentity, input.hash, input.identity, input.restore),
+    } : {}),
   }
 }
 

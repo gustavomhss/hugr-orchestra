@@ -38,6 +38,9 @@ concurrency:
   group: ${{ (github.event_name != 'pull_request' || github.event.action != 'labeled' || github.event.label.name == 'epic') && format('omni-{0}-{1}', github.event.pull_request.number || inputs.ref || github.ref, inputs.desktop_activity_arm) || format('omni-skip-{0}', github.run_id) }}
   cancel-in-progress: true
 
+# Alternate checkout refs must never receive cache publication authority.
+cache-mode: read
+
 permissions:
   contents: read
 
@@ -231,6 +234,16 @@ jobs:
       - name: Typecheck Core
         working-directory: packages/core
         run: bun typecheck
+      - name: Typecheck changed packages
+        run: |
+          for package in packages/schema packages/server packages/app-shell apps/desktop apps/cli; do
+            (cd "$package" && bun typecheck)
+          done
+      - name: Exercise the artifact Move ledger on GitHub Actions
+        working-directory: packages/core
+        env:
+          ORCHESTRA_OMNI_CONTROL: declared
+        run: bun test ./test/activity-artifact-move.test.ts
       - name: Build the installed custody CLI
         working-directory: apps/cli
         run: |
@@ -250,8 +263,23 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y -qq weston xdotool x11-apps xvfb xauth
           fi
+      - name: Build the production Activity Monitor IN/OUT view
+        working-directory: packages/app-shell
+        run: |
+          export ACTIVITY_MOVE_UI_DIR="$RUNNER_TEMP/activity-move-ui"
+          bunx vite build --config test-browser/activity-move-hosted.config.ts
+          test -s "$ACTIVITY_MOVE_UI_DIR/move-ui.js"
+          echo "ACTIVITY_MOVE_UI_FILE=$ACTIVITY_MOVE_UI_DIR/move-ui.js" >> "$GITHUB_ENV"
+          echo "ACTIVITY_MOVE_EVIDENCE_FILE=$RUNNER_TEMP/activity-move-proof.json" >> "$GITHUB_ENV"
+          echo "ACTIVITY_MOVE_SOURCE_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
       - name: Enable the Chromium sandbox on the runner
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Build Monitor attestation component fixture
+        working-directory: packages/app-shell
+        run: |
+          export ACTIVITY_ATTEST_UI_DIR="$RUNNER_TEMP/activity-attest-ui"
+          bunx vite build --config test-browser/activity-attestation-hosted.config.ts
+          echo "ACTIVITY_ATTEST_UI_DIR=$ACTIVITY_ATTEST_UI_DIR" >> "$GITHUB_ENV"
       - name: Exercise native approval from an ordinary Desktop and sidecar
         working-directory: apps/desktop
         run: |
@@ -260,5 +288,12 @@ jobs:
           # Only Weston and the fixture input driver receive the root-owned outer X11 credential.
           # Electron receives only the nested Wayland display and runs as the runner account.
           dbus-run-session -- timeout -k 10s 4m \
-            sudo --preserve-env=ACTIVITY_ARM_UID,ACTIVITY_ARM_GID,ACTIVITY_CUSTODY_CLI,CI,DBUS_SESSION_BUS_ADDRESS,HUGR_OMNI_ADDON,HUGR_OMNI_SUPERVISOR \
+            sudo --preserve-env=ACTIVITY_ARM_UID,ACTIVITY_ARM_GID,ACTIVITY_CUSTODY_CLI,ACTIVITY_ATTEST_UI_DIR,ACTIVITY_MOVE_UI_FILE,ACTIVITY_MOVE_EVIDENCE_FILE,ACTIVITY_MOVE_SOURCE_SHA,CI,DBUS_SESSION_BUS_ADDRESS,HUGR_OMNI_ADDON,HUGR_OMNI_SUPERVISOR \
             xvfb-run -a -s '-screen 0 1280x920x24 -nolisten tcp' "$(command -v bun)" run ./test/activity-arm-electron.hosted.ts
+      - name: Preserve exact-SHA Activity Monitor Desktop evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: activity-monitor-desktop-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/activity-move-proof.json
+          if-no-files-found: error
+          retention-days: 14

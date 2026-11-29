@@ -90,6 +90,8 @@ export async function launch(args: readonly string[]) {
   const { ActivityPrivateChannel } = await import("@orchestra/schema/activity-private-channel")
   const { ArtifactCustodyChannel } = await import("@orchestra/core/capability/artifact/custody-channel")
   const { ArtifactProtectedWorktree } = await import("@orchestra/core/capability/artifact/protected-worktree")
+  const { ActivityArtifactMove } = await import("@orchestra/core/activity-artifact-move")
+  const { ActivityArtifactMoveLinux } = await import("@orchestra/core/activity-artifact-move-linux")
   const { LayerNode } = await import("@orchestra/core/effect/layer-node")
   const { AppProcess } = await import("@orchestra/core/process")
   const { Database } = await import("@orchestra/core/database/database")
@@ -138,6 +140,42 @@ export async function launch(args: readonly string[]) {
         inspectUse: ActivityArmProof.inspectRegisteredCheckout,
       })] as const]
     }))
+    const checkoutPairs = {
+      list: () => Effect.gen(function* () {
+        const current = yield* ActivityCustodyProvision.read(root, Context.get(processContext, AppProcess.Service))
+        const groups = current.registrations.reduce((result, registration) => {
+          if (!registration.copyPairID) return result
+          const pair = result.get(registration.copyPairID) ?? []
+          pair.push(registration)
+          result.set(registration.copyPairID, pair)
+          return result
+        }, new Map<string, (typeof current.registrations)[number][]>())
+        const pairs = [...groups].flatMap(([pairID, pair]) => {
+          if (pair.length !== 2) return []
+          const sorted = pair.toSorted((left, right) => left.registrationID.localeCompare(right.registrationID))
+          return [{ pairID, primary: path.relative(root, sorted[0]!.worktree), second: path.relative(root, sorted[1]!.worktree) }]
+        })
+        return { pairs: pairs.slice(0, 24), partial: pairs.length > 24 }
+      }),
+      bind: (claim: import("@orchestra/schema/activity-attestation").ActivityAttestation.CheckoutClaim) => Effect.gen(function* () {
+        const current = yield* ActivityCustodyProvision.read(root, Context.get(processContext, AppProcess.Service))
+        const pair = current.registrations.filter((item) => item.copyPairID === claim.pairID)
+          .toSorted((left, right) => left.registrationID.localeCompare(right.registrationID))
+        if (pair.length !== 2) return undefined
+        const checkout = yield* ActivityCustodyProvision.observeCheckoutPair({
+          root, copyPairID: claim.pairID, primaryRegistrationID: pair[0]!.registrationID,
+          secondRegistrationID: pair[1]!.registrationID, commitSHAs: claim.commitSHAs,
+        }, database, Context.get(processContext, AppProcess.Service))
+        if (!checkout?.observation.identity) return undefined
+        return {
+          targetID: checkout.observation.targetID,
+          objectIdentity: checkout.observation.identity,
+          directory: checkout.directory,
+          commitSHAs: claim.commitSHAs,
+          phrase: `I confirm commits ${claim.commitSHAs.join(", ")} have landed in ${checkout.directory}.`,
+        }
+      }),
+    }
     const source: ActivityLandedEvidence.Source = {
       observe(request) {
         return sources.get(request.target.targetID)?.observe(request) ?? Effect.succeed(undefined)
@@ -183,9 +221,14 @@ export async function launch(args: readonly string[]) {
       }
       : undefined
     const nativeBlob = yield* Effect.promise(() => Omni.protectedBlobLinux(root))
+    const artifactMove: { current?: ReturnType<typeof ActivityArtifactMoveLinux.open> } = {}
     const artifact = nativeBlob ? yield* Effect.tryPromise(() => ArtifactProtectedWorktree.openProvisioned(root, nativeBlob,
       config.registrations.map((item) => ({ registrationID: item.registrationID, worktreeComponent: path.basename(item.worktree),
-        projectID: item.projectID, directory: item.worktree, repository: item.repository })))) : undefined
+        projectID: item.projectID, directory: item.worktree, repository: item.repository })), (pins) => {
+        artifactMove.current = ActivityArtifactMoveLinux.open(root, nativeBlob, pins,
+          (authority) => ActivityArtifactMove.make(database, authority))
+        return artifactMove.current?.store ?? nativeBlob
+      })) : undefined
     const frame = yield* Effect.tryPromise((signal) => readCredential(process.stdin, signal, ActivityPrivateChannel.frameBytes))
     const secret = ActivityPrivateChannel.keyFromFrame(frame)
     if (!secret) return yield* Effect.fail(new Error("Invalid activity custody credential"))
@@ -218,6 +261,8 @@ export async function launch(args: readonly string[]) {
       undefined,
       readPeer ? stopCredential : undefined,
       attestation,
+      artifactMove.current,
+      checkoutPairs,
     ))
     let artifactQueue = Promise.resolve()
     let artifactPending = 0

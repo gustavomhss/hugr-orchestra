@@ -253,3 +253,129 @@ pub fn protected_blob_read(
         bytes,
     })
 }
+
+pub struct BlobMove {
+    root: String,
+    component: String,
+    expected: String,
+    hash: String,
+    identity: String,
+    moved: bool,
+    bytes: u32,
+}
+impl Task for BlobMove {
+    type Output = Option<String>;
+    type JsValue = Either<String, Null>;
+    fn compute(&mut self) -> napi::Result<Self::Output> {
+        quarantine_protected_linux::blob::move_inspect(
+            &self.root,
+            &self.component,
+            &self.expected,
+            &self.hash,
+            self.moved,
+        )
+        .map_err(|e| napi::Error::from_reason(e.to_string()))
+    }
+    fn resolve(&mut self, _: Env, value: Self::Output) -> napi::Result<Self::JsValue> {
+        Ok(match value {
+            Some(value) => Either::A(value),
+            None => Either::B(Null),
+        })
+    }
+}
+#[napi]
+pub fn protected_blob_move_inspect(
+    root: String,
+    component: String,
+    expected: String,
+    hash: String,
+    moved: bool,
+) -> AsyncTask<BlobMove> {
+    AsyncTask::new(BlobMove {
+        root,
+        component,
+        expected,
+        hash,
+        moved,
+        identity: String::new(),
+        bytes: 0,
+    })
+}
+
+pub struct BlobMoveRead(BlobMove);
+impl Task for BlobMoveRead {
+    type Output = Vec<u8>;
+    type JsValue = napi::bindgen_prelude::Buffer;
+    fn compute(&mut self) -> napi::Result<Self::Output> {
+        let item = &self.0;
+        quarantine_protected_linux::blob::move_read(
+            &item.root,
+            &item.component,
+            &item.expected,
+            &item.hash,
+            item.bytes as usize,
+        )
+        .map_err(|e| napi::Error::from_reason(e.to_string()))
+    }
+    fn resolve(&mut self, _: Env, value: Self::Output) -> napi::Result<Self::JsValue> {
+        Ok(value.into())
+    }
+}
+#[napi]
+pub fn protected_blob_move_read(
+    root: String,
+    component: String,
+    expected: String,
+    hash: String,
+    bytes: u32,
+) -> AsyncTask<BlobMoveRead> {
+    AsyncTask::new(BlobMoveRead(BlobMove {
+        root,
+        component,
+        expected,
+        hash,
+        bytes,
+        moved: true,
+        identity: String::new(),
+    }))
+}
+
+pub struct BlobMoveRename(BlobMove);
+impl Task for BlobMoveRename {
+    type Output = String;
+    type JsValue = String;
+    fn compute(&mut self) -> napi::Result<String> {
+        let item = &self.0;
+        Ok(quarantine_protected_linux::blob::move_rename(
+            &item.root,
+            &item.component,
+            &item.expected,
+            &item.hash,
+            &item.identity,
+            item.moved,
+        )
+        .to_owned())
+    }
+    fn resolve(&mut self, _: Env, value: String) -> napi::Result<String> {
+        Ok(value)
+    }
+}
+#[napi]
+pub fn protected_blob_move_rename(
+    root: String,
+    component: String,
+    expected: String,
+    hash: String,
+    identity: String,
+    restore: bool,
+) -> AsyncTask<BlobMoveRename> {
+    AsyncTask::new(BlobMoveRename(BlobMove {
+        root,
+        component,
+        expected,
+        hash,
+        identity,
+        moved: restore,
+        bytes: 0,
+    }))
+}

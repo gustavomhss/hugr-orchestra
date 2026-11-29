@@ -29,6 +29,12 @@ new unread row. This registry has no recorded session owner: Owner stays empty
 even when a session is selected. Unique is **not collapsed** and Use check is
 **unproved**. These rows offer no cleanup actions.
 
+### Attest landed commits
+
+In the owned Linux Desktop with a configured custody service, **Attest landed commits** lists administrator-registered checkout pairs. Select **Read checkout pairs**, choose a pair, and enter one to eight full commit IDs separated by spaces or commas. **Check claim** reads the current pair and commit objects without recording an attestation. Review the exact statement and select **Open native confirmation**. The native dialog defaults to Cancel and shows the refreshed binding; only an affirmative confirmation can record a receipt. If the pair or its evidence changes, repeat the check. The attestation records your claim that those commits landed; finding commit objects alone does not prove that claim.
+
+To register a pair, the custody administrator sets the same `copyPairID` on exactly two distinct project, repository and worktree registrations in `registrations.json`. Both checkouts must satisfy the custody service's independent checkout and use checks.
+
 ## Worktree API
 
 Authenticated API clients can request `GET /api/activity/worktrees` to reconcile
@@ -134,6 +140,8 @@ The category names stay in English in both supported languages. Tab through the 
 The web app shows the Desktop requirement in **Quarantine** and leaves its controls unavailable.
 
 **IN/OUT** reads the plan ledger. It displays qualified objects, arm receipts, and any receipts whose recorded evidence has changed. An empty ledger describes what the server has recorded. A partial read leaves the total open.
+
+On a provisioned Linux Desktop, **Move files** lists registered PDF and XLSX files from the custody service. Select **Move** or **Restore** for an eligible file; a native confirmation shows its identity, generation, source and destination. Cancel leaves the file unchanged. The service verifies the result and the list can be refreshed after an uncertain outcome. Moving a file does not reclaim storage, and its receipt reports zero bytes reclaimed. This section is unavailable without the owned sidecar and custody service.
 
 In the owned Linux Desktop, select **Verify objects** to check direct `.turbo` and `node_modules` directories in registered Git worktrees. A candidate needs a complete process reading, a clean tracked worktree, and an ignored copy on a supported local filesystem. Verification requires visibility from the host's initial Linux PID namespace. A standard Desktop account can receive only a partial result when Linux denies access to other processes. Links, active use and incomplete evidence keep the object out of **Ready**. Opening IN/OUT and selecting **Refresh** read the recorded plan.
 

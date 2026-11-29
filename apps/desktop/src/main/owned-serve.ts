@@ -12,8 +12,9 @@ import { ActivityStopQuery } from "@orchestra/schema/activity-stop-query"
 import { ActivityEmpty } from "@orchestra/schema/activity-empty"
 import { ActivityFreeze } from "@orchestra/schema/activity-freeze"
 import { ActivityApply } from "@orchestra/schema/activity-apply"
+import { ActivityMove } from "@orchestra/schema/activity-move"
 import { ActivityRestore } from "@orchestra/schema/activity-restore"
-import type { ActivityApplyClient, ActivityArmClient, ActivityEmptyClient, ActivityFreezeClient, ActivityRestoreClient, ActivityStopClient } from "./activity-arm-ipc"
+import type { ActivityApplyClient, ActivityArmClient, ActivityEmptyClient, ActivityFreezeClient, ActivityRestoreClient, ActivityMoveClient, ActivityStopClient } from "./activity-arm-ipc"
 import type { ActivityAttestationClient } from "./activity-attestation-ipc"
 import type { ActivityStopQueryConfirmationSession } from "./activity-stop-query-confirmation"
 import type { Readable } from "node:stream"
@@ -352,11 +353,11 @@ export async function startOwnedServe(options: {
     })().catch(() => false)
   }
 
-  const openCustodyActivity = (kind: "arm" | "apply" | "restore" | "empty") => {
+  const openCustodyActivity = (kind: "arm" | "apply" | "restore" | "empty" | "move") => {
     const session = state.activitySession
     const activity = state.activity
     const custody = options.custody
-    if ((kind === "restore" || kind === "empty") && !custody) return undefined
+    if ((kind === "restore" || kind === "empty" || kind === "move") && !custody) return undefined
     if (!session || state.stopping || (!custody && (options.custodyRequired || !activity))) return undefined
     const current = () => state.activitySession === session && !state.stopping
     const address = custody ? { socketPath: custody.socketPath } : { hostname: HOSTNAME, port }
@@ -473,6 +474,30 @@ export async function startOwnedServe(options: {
     }
   }
 
+  const openActivityMove = (): ActivityMoveClient | undefined => {
+    const client = openCustodyActivity("move")
+    if (!client) return undefined
+    return {
+      isCurrent: client.current,
+      async read(request, signal) {
+        const result = ActivityMove.decodeSnapshot(await client.post(ActivityPrivateChannel.moveStatePath, JSON.stringify(request), signal))
+        return Option.isSome(result) && client.current() ? result.value : undefined
+      },
+      async preview(input, signal) {
+        const decoded = ActivityMove.decodePreviewRequest(input)
+        if (Option.isNone(decoded)) return undefined
+        const result = ActivityMove.decodePreview(await client.post(ActivityPrivateChannel.movePreviewPath, JSON.stringify(decoded.value), signal))
+        return Option.isSome(result) && client.current() ? result.value : undefined
+      },
+      async confirm(input, signal) {
+        const decoded = ActivityMove.decodeConfirmRequest(input)
+        if (Option.isNone(decoded)) return undefined
+        const result = ActivityMove.decodeReceipt(await client.post(ActivityPrivateChannel.moveConfirmPath, JSON.stringify(decoded.value), signal))
+        return Option.isSome(result) && client.current() ? result.value : undefined
+      },
+    }
+  }
+
   const openActivityRestore = (): ActivityRestoreClient | undefined => {
     const client = openCustodyActivity("restore")
     if (!client) return undefined
@@ -504,6 +529,17 @@ export async function startOwnedServe(options: {
     if (!client) return undefined
     return {
       isCurrent: client.current,
+      async pairs(signal) {
+        const result = ActivityAttestation.decodeCheckoutPairs(await client.post(ActivityPrivateChannel.attestPairsPath, "{}", signal))
+        return Option.isSome(result) && client.current() ? result.value : undefined
+      },
+      async bind(claim, signal) {
+        const decoded = ActivityAttestation.decodeCheckoutClaim(claim)
+        if (Option.isNone(decoded)) return undefined
+        const result = ActivityAttestation.decodeCheckoutBinding(await client.post(ActivityPrivateChannel.attestBindPath, JSON.stringify(decoded.value), signal))
+        return Option.isSome(result) && client.current() && result.value.targetID === `landed-checkout-pair:${claim.pairID}` &&
+          JSON.stringify(result.value.commitSHAs) === JSON.stringify(claim.commitSHAs) ? result.value : undefined
+      },
       async preview(input, signal) {
         const decoded = ActivityAttestation.decodeRequest(input)
         if (Option.isNone(decoded)) return undefined
@@ -856,7 +892,7 @@ export async function startOwnedServe(options: {
   }
 
   return { url, username: "orchestra", password, listener: { stop }, health: { wait: health }, probeActivityApproval, openActivityArm,
-    openActivityStop, openActivityStopQueryConfirmation, openActivityEmpty, openActivityFreeze, openActivityApply, openActivityRestore, openActivityAttestation }
+    openActivityStop, openActivityStopQueryConfirmation, openActivityEmpty, openActivityFreeze, openActivityApply, openActivityRestore, openActivityMove, openActivityAttestation }
 }
 
 function validHumanID(value: unknown): value is string {

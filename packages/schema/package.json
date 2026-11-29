@@ -11,6 +11,7 @@
     "./activity-arm": "./src/activity-arm.ts",
     "./activity-apply": "./src/activity-apply.ts",
     "./activity-restore": "./src/activity-restore.ts",
+    "./activity-move": "./src/activity-move.ts",
     "./activity-stop": "./src/activity-stop.ts",
     "./activity-attestation": "./src/activity-attestation.ts",
     "./activity-private-channel": "./src/activity-private-channel.ts",

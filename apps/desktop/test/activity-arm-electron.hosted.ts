@@ -10,6 +10,7 @@ import type { ActivityApply } from "@orchestra/schema/activity-apply"
 import type { ActivityRestore } from "@orchestra/schema/activity-restore"
 import type { ActivityEmpty } from "@orchestra/schema/activity-empty"
 import type { ActivityAttestation } from "@orchestra/schema/activity-attestation"
+import type { ActivityMove } from "@orchestra/schema/activity-move"
 import { ActivityPrivateChannel } from "@orchestra/schema/activity-private-channel"
 import { ArtifactCustodyChannel } from "@orchestra/core/capability/artifact/custody-channel"
 import { createArtifactWorkbook, verifyArtifactWorkbook } from "@orchestra/core/test/artifact-xlsx-fixture"
@@ -36,7 +37,10 @@ async function parent() {
   const outerAuthority = process.env.XAUTHORITY
   if (process.platform !== "linux" || process.env.CI !== "true" || process.getuid?.() !== 0 ||
     !Number.isSafeInteger(uid) || uid <= 0 || !Number.isSafeInteger(gid) || gid <= 0 ||
-    !addon || !supervisor || !compiledCli || !outerDisplay || !outerAuthority || !Bun.which("xdotool") || !Bun.which("xwd") ||
+    !addon || !supervisor || !compiledCli || !process.env.ACTIVITY_MOVE_UI_FILE || !await Bun.file(process.env.ACTIVITY_MOVE_UI_FILE).exists() ||
+    !process.env.ACTIVITY_ATTEST_UI_DIR || !await Bun.file(join(process.env.ACTIVITY_ATTEST_UI_DIR, "attestation-ui.js")).exists() ||
+    !process.env.ACTIVITY_MOVE_EVIDENCE_FILE || !process.env.ACTIVITY_MOVE_SOURCE_SHA ||
+    !outerDisplay || !outerAuthority || !Bun.which("xdotool") || !Bun.which("xwd") ||
     !Bun.which("weston") || !await Bun.file(python).exists()) {
     throw new Error("Activity proof requires the hosted Weston fixture, an ordinary Desktop UID and GID, and Python")
   }
@@ -421,7 +425,9 @@ os.execv(sys.argv[4], sys.argv[4:])
         PATH: process.env.PATH, DBUS_SESSION_BUS_ADDRESS: process.env.DBUS_SESSION_BUS_ADDRESS,
         HUGR_OMNI_ADDON: addon, HUGR_OMNI_SUPERVISOR: supervisor,
         HOME: session, ACTIVITY_ARM_UID: String(uid), ACTIVITY_ARM_SESSION: session, ACTIVITY_ARM_ROOT: root,
+        ACTIVITY_MOVE_UI_FILE: process.env.ACTIVITY_MOVE_UI_FILE,
         ACTIVITY_ARM_PRELOAD: preload.outputs[0].path, ACTIVITY_ARM_INSTALLED_CLI: installedCli,
+        ACTIVITY_ATTEST_UI_DIR: process.env.ACTIVITY_ATTEST_UI_DIR,
         ACTIVITY_ARM_OUTER_X11: outer,
         XDG_SESSION_TYPE: "wayland", WAYLAND_DISPLAY: wayland, GDK_BACKEND: "wayland", XDG_RUNTIME_DIR: session,
         ORCHESTRA_ACTIVITY_CUSTODY_SOCKET: socketPath, ORCHESTRA_ACTIVITY_CUSTODY_FD: "42",
@@ -448,6 +454,8 @@ os.execv(sys.argv[4], sys.argv[4:])
       arm: ActivityArm.Receipt
       apply: ActivityApply.Receipt
       restore: ActivityRestore.Receipt
+      move: ActivityMove.Receipt
+      moveRestore: ActivityMove.Receipt
       emptyArm: ActivityArm.Receipt
       emptyApply: ActivityApply.Receipt
       empty: ActivityEmpty.Receipt
@@ -458,6 +466,14 @@ os.execv(sys.argv[4], sys.argv[4:])
       FROM capability_artifact a JOIN artifact_worktree_placement p ON a.id = p.artifact_id AND a.revision = p.revision`).get() as
       { id: string; revision: number; hash: string; bytes: number; owner: string; registration_id: string; project_id: string; directory: string }
     sidecarDB.close()
+    const custodyDB = new sidecarSQLite.Database(join(root, "activity-custody.sqlite"), { readonly: true })
+    const moveLedger = custodyDB.query(`SELECT direction, outcome, source, destination, identity
+      FROM activity_artifact_move_attempt WHERE item_id = ? ORDER BY started_at`).all(report.move.item.id) as
+      { direction: string; outcome: string; source: string; destination: string; identity: string }[]
+    const moveState = custodyDB.query(`SELECT generation, registration_id, hash, bytes, state, identity
+      FROM activity_artifact_move WHERE id = ?`).get(report.move.item.id) as
+      { generation: string; registration_id: string; hash: string; bytes: number; state: string; identity: string } | null
+    custodyDB.close()
     assert.ok(placement)
     assert.equal(placement.registration_id, "installed-artifact")
     assert.equal(placement.project_id, projectID)
@@ -475,6 +491,40 @@ os.execv(sys.argv[4], sys.argv[4:])
     assert.equal(report.desktopUID, uid)
     assert.equal(report.sidecarUID, uid)
     assert.equal(report.rendererSandbox, true)
+    assert.equal(report.move.reclaimedBytes, 0, "Move must not reclaim artifact bytes")
+    assert.equal(report.move.item.state, "Moved")
+    assert.equal(report.moveRestore.item.state, "Restored")
+    assert.equal(report.move.item.id, report.moveRestore.item.id)
+    assert.equal(report.move.item.hash, report.moveRestore.item.hash)
+    assert.equal(report.move.reclaimedBytes, 0)
+    assert.equal(report.move.item.generation, "2")
+    assert.equal(report.moveRestore.item.generation, "3")
+    assert.equal(moveState?.generation, report.moveRestore.item.generation)
+    assert.equal(moveState?.registration_id, placement.registration_id)
+    assert.equal(moveState?.hash, placement.hash)
+    assert.equal(moveState?.bytes, placement.bytes)
+    assert.equal(moveState?.state, "Restored")
+    const moveSource = join(worktree, ".orchestra-artifacts", placement.hash)
+    const moveDestination = join(worktree, ".orchestra-artifacts-moved", placement.hash)
+    assert.deepEqual(moveLedger, [
+      { direction: "move", outcome: "Moved", source: moveSource, destination: moveDestination, identity: moveState?.identity },
+      { direction: "restore", outcome: "Restored", source: moveDestination, destination: moveSource, identity: moveState?.identity },
+    ])
+    const moveLogicalRead = JSON.parse(await readFile(join(session, "move-logical-read.json"), "utf8")) as {
+      status: number; hash: string; bytes: number; artifactID: string; revision: number
+    }
+    assert.deepEqual(moveLogicalRead, { status: 200, hash: placement.hash, bytes: placement.bytes,
+      artifactID: placement.id, revision: placement.revision })
+    const movePhysicalProof = JSON.parse(await readFile(join(session, "move-physical-proof.json"), "utf8")) as {
+      direction: ActivityMove.Direction; mode: "cancel" | "confirm"; identity: string; state: string
+    }[]
+    assert.deepEqual(movePhysicalProof.map((entry) => [entry.direction, entry.mode, entry.state]), [
+      ["move", "cancel", "Original"], ["move", "confirm", "Moved"],
+      ["restore", "cancel", "Moved"], ["restore", "confirm", "Restored"],
+    ])
+    assert.ok(movePhysicalProof.every((entry) => entry.identity === moveState?.identity))
+    assert.notEqual(report.move.item.generation, report.moveRestore.item.generation,
+      "each confirmed placement transition must advance the generation")
     const destination = join(root, "quarantine", "q-" + createHash("sha256").update(JSON.stringify([report.apply.targetID, report.apply.generation])).digest("hex"))
     const restored = await lstat(source, { bigint: true })
     assert.ok(restored.isDirectory() && !restored.isSymbolicLink())
@@ -517,6 +567,9 @@ os.execv(sys.argv[4], sys.argv[4:])
     })
     const emptyState = await signed(ActivityPrivateChannel.emptyStatePath, reopenedSigner) as ActivityEmpty.Snapshot
     assert.deepEqual(emptyState, { rows: [], canEmpty: false, partial: false }, "reopened signed Empty state must have no active batch")
+    const reopenedMove = await signed(ActivityPrivateChannel.moveStatePath, reopenedSigner) as ActivityMove.Snapshot
+    assert.deepEqual(reopenedMove.items.find((item) => item.id === report.move.item.id), report.moveRestore.item,
+      "the signed restored placement must survive custody broker restart")
     const restoreNonce = ActivityPrivateChannel.applyNonce()
     const restoreResponse = await unixRequest(socketPath, restoreStatePath, "{}", {
       [ActivityPrivateChannel.nonceHeader]: restoreNonce,
@@ -563,6 +616,22 @@ os.execv(sys.argv[4], sys.argv[4:])
       nativeRestoreCancel: true, nativeRestoreConfirmed: true, restoredInodePreserved: true, reopenedRestored: true, reopenedOut: true,
       nativeEmptyCancel: true, nativeEmptyConfirmed: true, nestedCustodyRemoved: true, reopenedEmpty: true,
       nativeAttestationConfirmed: true, liveCheckoutAndUseVerified: true,
+      activityMonitorMoveCancel: true, activityMonitorMoveConfirmed: true, activityMonitorLogicalReadWhileMoved: true,
+      activityMonitorRestoreCancel: true, activityMonitorRestoredSameInode: true, activityMoveReclaimedBytes: 0,
+    }) + "\n")
+    await writeFile(process.env.ACTIVITY_MOVE_EVIDENCE_FILE!, JSON.stringify({
+      sourceSHA: process.env.ACTIVITY_MOVE_SOURCE_SHA,
+      desktopUID: report.desktopUID,
+      sidecarUID: report.sidecarUID,
+      rendererSandbox: report.rendererSandbox,
+      artifact: { id: placement.id, revision: placement.revision, hash: placement.hash, bytes: placement.bytes,
+        registrationID: placement.registration_id },
+      move: report.move,
+      restore: report.moveRestore,
+      attestation: report.attestation,
+      logicalReadWhileMoved: moveLogicalRead,
+      physical: movePhysicalProof,
+      ledger: moveLedger,
     }) + "\n")
   } finally {
     frame.fill(0)
@@ -612,7 +681,16 @@ async function child() {
   app.setPath("userData", join(session, "electron"))
   app.on("window-all-closed", () => {})
   await app.whenReady()
-  const page = createServer((_req, response) => response.writeHead(200, { "content-type": "text/html" }).end("<!doctype html><title>Activity arm fixture</title>"))
+  const [attestationUI, moveUI] = await Promise.all([
+    readFile(join(process.env.ACTIVITY_ATTEST_UI_DIR!, "attestation-ui.js")),
+    readFile(process.env.ACTIVITY_MOVE_UI_FILE!),
+  ])
+  const page = createServer((request, response) => {
+    const pathname = new URL(request.url ?? "/", "http://127.0.0.1").pathname
+    if (pathname === "/move-ui.js") return response.writeHead(200, { "content-type": "text/javascript" }).end(moveUI)
+    if (pathname === "/attestation-ui.js") return response.writeHead(200, { "content-type": "text/javascript" }).end(attestationUI)
+    response.writeHead(200, { "content-type": "text/html" }).end("<!doctype html><title>Activity Monitor</title><div id=app></div><div id=move-app></div><script src=/attestation-ui.js></script><script src=/move-ui.js></script>")
+  })
   await new Promise<void>((resolve, reject) => { page.once("error", reject); page.listen(0, "127.0.0.1", resolve) })
   const address = page.address()
   if (!address || typeof address === "string") throw new Error("Could not start renderer")
@@ -693,28 +771,50 @@ async function child() {
       "desktop.activity.restore.confirm": "Renderer-supplied Restore confirm",
     } })
     const nativeResponses: { options: MessageBoxOptions; response: number }[] = []
+    const nativeOptions: MessageBoxOptions[] = []
     const nativeDialog = {
       ...dialog,
       showMessageBox: (async (parent: InstanceType<typeof BrowserWindow>, options: MessageBoxOptions) => {
         const next = JSON.parse(await readFile(join(session, "next-dialog.json"), "utf8")) as { step: number }
         await rename(join(session, "next-dialog.json"), join(session, "dialog.json"))
+        nativeOptions.push({ ...options, buttons: options.buttons?.slice() })
         await waitFor("trusted compositor window capture", () => lstat(join(session, `dialog-ready-${next.step}`)).catch(() => undefined))
         const result = await dialog.showMessageBox(parent, options)
         nativeResponses.push({ options: { ...options, buttons: options.buttons?.slice() }, response: result.response })
+        await writeFile(join(session, `dialog-response-${next.step}`), String(result.response))
         return result
       }) as typeof dialog.showMessageBox,
     }
     const armClient = owned.openActivityArm()
     const applyClient = owned.openActivityApply()
     assert.ok(armClient && applyClient, "Desktop Arm/Apply private clients must be available")
-    registerActivityArmIpc({ ipcMain, BrowserWindow, dialog: nativeDialog, rendererDevURL: rendererURL, getOwned: () => owned })
+    const moveReceipts: ActivityMove.Receipt[] = []
+    const ipcOwned = {
+      ...owned,
+      openActivityMove: () => {
+        const client = owned.openActivityMove()
+        if (!client) return undefined
+        return {
+          ...client,
+          async confirm(...args: Parameters<typeof client.confirm>) {
+            const result = await client.confirm(...args)
+            if (result) moveReceipts.push(result)
+            return result
+          },
+        }
+      },
+    }
+    registerActivityArmIpc({ ipcMain, BrowserWindow, dialog: nativeDialog, rendererDevURL: rendererURL, getOwned: () => ipcOwned })
     const attestationClient = owned.openActivityAttestation()
     assert.ok(attestationClient)
     const attestationTrace: string[] = []
+    let attestation: ActivityAttestation.Receipt | undefined
     const attestationOwned = {
       ...owned,
       openActivityAttestation: () => ({
         isCurrent: attestationClient.isCurrent,
+        pairs: attestationClient.pairs,
+        bind: attestationClient.bind,
         async preview(...args: Parameters<typeof attestationClient.preview>) {
           const result = await attestationClient.preview(...args)
           attestationTrace.push(`preview:${Boolean(result)}`)
@@ -732,6 +832,7 @@ async function child() {
         },
         async confirm(...args: Parameters<typeof attestationClient.confirm>) {
           const result = await attestationClient.confirm(...args)
+          attestation = result
           attestationTrace.push(`confirm:${Boolean(result)}`)
           return result
         },
@@ -739,7 +840,11 @@ async function child() {
     }
     registerActivityAttestationIpc({ ipcMain, BrowserWindow, dialog: nativeDialog, rendererDevURL: rendererURL, getOwned: () => attestationOwned })
     window = new BrowserWindow({ show: true, webPreferences: { preload: process.env.ACTIVITY_ARM_PRELOAD!, sandbox: true, nodeIntegration: false, contextIsolation: true } })
-    await window.loadURL(rendererURL)
+    window.webContents.on("preload-error", (_event, _path, error) => console.error("Activity Monitor preload failed", error))
+    window.webContents.on("render-process-gone", (_event, details) => console.error("Activity Monitor renderer exited", details))
+    console.log("Activity Monitor Electron window created")
+    await window.loadURL(`${rendererURL}/?server=${encodeURIComponent(owned.url)}`)
+    console.log("Activity Monitor renderer loaded")
     assert.equal(await window.webContents.executeJavaScript("typeof process"), "undefined")
     const rendererStatus = await readFile(`/proc/${window.webContents.getOSProcessId()}/status`, "utf8")
     const rendererSandbox = /^Seccomp:\s+2$/m.test(rendererStatus) && /^NoNewPrivs:\s+1$/m.test(rendererStatus)
@@ -750,6 +855,7 @@ async function child() {
       await window!.webContents.executeJavaScript(`window.api.readActivityRestore(${JSON.stringify(owned.url)}, ${JSON.stringify(binding)})`) as ActivityRestore.State
     const target = await waitFor("registered target through Desktop IPC", async () => (await inspect())?.ready.find((item) => item.label === source))
     assert.ok((await state()).custodyPlan?.ready.some((item) => item.targetID === target.targetID), "signed Plan must include the protected target")
+    console.log("Activity Monitor signed custody plan read")
 
     let step = 0
     const shown = (mode: "cancel" | "change" | "confirm", title: string, message: string, detail: string) => {
@@ -771,32 +877,73 @@ async function child() {
         `${JSON.stringify(item.label)} — ${JSON.stringify(projectID)}\nID: ${JSON.stringify(item.targetID)}\nGeneration: ${JSON.stringify(item.generation)}`)
       return receipt
     }
-    const attestationRequest = JSON.parse(await readFile(join(session, "attestation-request.json"), "utf8")) as ActivityAttestation.LandedCommits
+    const expectedAttestation = JSON.parse(await readFile(join(session, "attestation-request.json"), "utf8")) as ActivityAttestation.LandedCommits
+    await waitFor("Monitor attestation component", async () => await window!.webContents.executeJavaScript(
+      `Boolean([...document.querySelectorAll("button")].find((button) => button.textContent === "Read checkout pairs"))`,
+    ))
+    assert.equal(attestationTrace.length, 0, "mount must not create an attestation preview")
+    await window.webContents.executeJavaScript(`([...document.querySelectorAll("button")].find((button) => button.textContent === "Read checkout pairs")).click()`)
+    await waitFor("registered pair rendered in Monitor", async () => await window!.webContents.executeJavaScript(
+      `Boolean(document.querySelector('option[value="activity-attest-pair"]'))`,
+    ))
+    assert.equal(attestationTrace.length, 0, "listing must not create an attestation preview")
+    await window.webContents.executeJavaScript(`(() => {
+      const pair = document.querySelector("select"); pair.value = "activity-attest-pair"; pair.dispatchEvent(new Event("change", { bubbles: true }));
+      const commits = document.querySelector("textarea"); commits.value = ${JSON.stringify(expectedAttestation.commitSHAs.join(" "))}; commits.dispatchEvent(new Event("input", { bubbles: true }));
+      [...document.querySelectorAll("button")].find((button) => button.textContent === "Check claim").click();
+    })()`)
+    await waitFor("bound claim rendered in Monitor", async () => await window!.webContents.executeJavaScript(
+      `Boolean([...document.querySelectorAll("button")].find((button) => button.textContent === "Open native confirmation"))`,
+    ))
+    assert.equal(attestationTrace.length, 0, "binding must not create an attestation preview")
+    const attestationRequest = await window.webContents.executeJavaScript(
+      `window.api.discoverActivityAttestation(${JSON.stringify(owned.url)}, ${JSON.stringify({ pairID: "activity-attest-pair", commitSHAs: expectedAttestation.commitSHAs })})`,
+    ) as ActivityAttestation.CheckoutBinding
+    assert.equal(attestationRequest.objectIdentity, expectedAttestation.objectIdentity)
+    assert.equal(attestationRequest.directory, expectedAttestation.directory)
     const substituted = await window.webContents.executeJavaScript(
-      `window.api.attestActivityObject(${JSON.stringify(owned.url)}, ${JSON.stringify({ ...attestationRequest, objectIdentity: "substituted-object" })})`,
+      `window.api.attestActivityCheckout(${JSON.stringify(owned.url)}, ${JSON.stringify({ ...attestationRequest, objectIdentity: "substituted-object" })})`,
     )
     assert.equal(substituted, undefined, "object identity substitution must fail before any native dialog")
     assert.equal(nativeResponses.length, 0)
+    await writeFile(join(session, "next-dialog.json"), JSON.stringify({ step: ++step, mode: "cancel", attestation: true }))
+    await window.webContents.executeJavaScript(`([...document.querySelectorAll("button")].find((button) => button.textContent === "Open native confirmation")).click()`)
+    const cancelledAttestation = await waitFor("native attestation cancellation", async () => nativeResponses[step - 1])
+    assert.equal(cancelledAttestation.response, 0)
+    await waitFor("cancelled Monitor attestation", async () => await window!.webContents.executeJavaScript(
+      `document.body.textContent.includes("The claim could not be recorded or verified")`,
+    ))
+    assert.equal(nativeResponses[step - 1]?.response, 0)
+    assert.equal(nativeResponses[step - 1]?.options.defaultId, 0)
+    assert.equal(nativeResponses[step - 1]?.options.cancelId, 0)
+    assert.equal(attestation, undefined, "cancelling must not record a receipt")
+    assert.ok(!attestationTrace.some((entry) => entry.startsWith("authorize:")), "cancelling must not authorize")
+    await window.webContents.executeJavaScript(`([...document.querySelectorAll("button")].find((button) => button.textContent === "Check claim")).click()`)
+    await waitFor("rechecked Monitor attestation", async () => await window!.webContents.executeJavaScript(
+      `Boolean([...document.querySelectorAll("button")].find((button) => button.textContent === "Open native confirmation"))`,
+    ))
     await writeFile(join(session, "next-dialog.json"), JSON.stringify({ step: ++step, mode: "confirm", attestation: true }))
-    const attestation = await window.webContents.executeJavaScript(
-      `window.api.attestActivityObject(${JSON.stringify(owned.url)}, ${JSON.stringify(attestationRequest)})`,
-    ) as ActivityAttestation.Receipt | undefined
+    await window.webContents.executeJavaScript(`([...document.querySelectorAll("button")].find((button) => button.textContent === "Open native confirmation")).click()`)
+    await waitFor("Monitor attestation receipt", async () => await window!.webContents.executeJavaScript(
+      `document.body.textContent.includes("Attestation recorded.")`,
+    ))
     await writeFile(join(session, "attestation-stage.json"), JSON.stringify({
       stages: attestationTrace, nativeDialogCount: nativeResponses.length, expectedDialogCount: step,
     }))
-    assert.ok(attestation, JSON.stringify({ stages: attestationTrace, nativeDialogCount: nativeResponses.length, expectedDialogCount: step }))
+    assert.ok(attestationTrace.includes("confirm:true"), JSON.stringify({ stages: attestationTrace, nativeDialogCount: nativeResponses.length, expectedDialogCount: step }))
     const attestationDialog = nativeResponses[step - 1]!
     assert.equal(attestationDialog.response, 1)
     assert.equal(attestationDialog.options.title, "Confirm activity attestation")
     assert.deepEqual(attestationDialog.options.buttons, ["Cancel", "Confirm activity attestation"])
     const shownRequest = JSON.parse(String(attestationDialog.options.detail).slice("Request: ".length)) as ActivityAttestation.LandedCommits
-    assert.equal(shownRequest.kind, attestationRequest.kind)
-    assert.equal(shownRequest.target.targetID, attestationRequest.target.targetID)
+    assert.equal(shownRequest.kind, "landed-commits")
+    assert.equal(shownRequest.target.targetID, attestationRequest.targetID)
     assert.equal(shownRequest.objectIdentity, attestationRequest.objectIdentity)
     assert.equal(shownRequest.directory, attestationRequest.directory)
     assert.deepEqual(shownRequest.commitSHAs, attestationRequest.commitSHAs)
     assert.equal(shownRequest.phrase, attestationRequest.phrase)
     assert.ok(shownRequest.target.generation, "the native dialog must show the live refreshed generation")
+    console.log("Activity Monitor attestation confirmed")
     assert.equal(await arm("cancel", target), undefined)
     assert.equal((await state()).custodyPlan?.approvals.length, 0, "cancelling Arm must leave no receipt")
     const stale = await armClient.preview({ targets: [{ targetID: target.targetID, generation: target.generation }] })
@@ -898,6 +1045,93 @@ async function child() {
     assert.equal(restoredState.rows.find((item) => item.targetID === request.targetID && item.generation === request.generation)?.outcome, "Restored")
     assert.equal((await state()).results.find((item) => item.targetID === request.targetID && item.generation === request.generation)?.outcome,
       "Out", "Restore must retain the original Apply history")
+    console.log("Activity Monitor protected quarantine round-trip verified")
+
+    const moveClient = owned.openActivityMove()
+    assert.ok(moveClient, "the installed Linux sidecar must expose protected Move")
+    const moveState = async () => await window!.webContents.executeJavaScript(
+      `window.api.activityMoveState(${JSON.stringify(owned.url)})`,
+    ) as ActivityMove.Snapshot | undefined
+    const artifactURL = `/api/capability/sessions/${sessionInfo.id}/artifacts`
+    const artifactLocation = `location[directory]=${encodeURIComponent(protectedDirectory)}`
+    const listedArtifacts = await api(`${artifactURL}?${artifactLocation}`)
+    console.log(`Activity Monitor authorized artifact list HTTP ${listedArtifacts.status}`)
+    assert.equal(listedArtifacts.status, 200, "the published XLSX must be listed through the normal capability API")
+    const normalArtifacts = await listedArtifacts.json() as { items: { hash: string; bytes: number }[] }
+    const item = await waitFor("real sheet_edit artifact in Activity Monitor IN/OUT", async () =>
+      (await moveState())?.items.find((candidate) => candidate.registrationID === "installed-artifact" && candidate.state === "Original" &&
+        normalArtifacts.items.some((artifact) => artifact.hash === candidate.hash && artifact.bytes === candidate.bytes)))
+    assert.ok(item)
+    console.log("Activity Monitor registered Move item matched the sidecar workbook")
+    const artifactSource = join(protectedDirectory, ".orchestra-artifacts", item.hash)
+    const artifactMoved = join(protectedDirectory, ".orchestra-artifacts-moved", item.hash)
+    await writeFile(join(session, "move-item.json"), JSON.stringify({ id: item.id, hash: item.hash, bytes: item.bytes,
+      registrationID: item.registrationID, source: artifactSource, moved: artifactMoved }))
+    const moveUIAction = async (direction: ActivityMove.Direction, mode: "cancel" | "confirm") => {
+      await writeFile(join(session, "next-dialog.json"), JSON.stringify({ step: ++step, mode, move: true, direction }))
+      const selector = direction === "move" ? "activity-move" : "activity-move-restore"
+      await waitFor(`visible ${direction} button for the sidecar workbook`, () => window!.webContents.executeJavaScript(`(() => {
+        const row = [...document.querySelectorAll('[data-testid="activity-move-row"]')]
+          .find((candidate) => candidate.querySelector("code")?.title === ${JSON.stringify(item.hash)})
+        const button = row?.querySelector('[data-testid="${selector}"]')
+        if (!(button instanceof HTMLButtonElement) || button.disabled) return false
+        if (!row.textContent?.includes(${JSON.stringify(item.registrationID)}) || !row.textContent?.includes(${JSON.stringify(`${item.bytes} bytes`)}))
+          throw new Error("Activity Monitor row must show the exact artifact digest and size")
+        button.click()
+        return true
+      })()`))
+      await waitFor(`native ${direction} dialog fixture`, () => lstat(join(session, `dialog-ready-${step}`)).catch(() => undefined))
+      const shownDialog = nativeOptions[step - 1]!
+      const restore = direction === "restore"
+      const title = restore ? "Restore file" : "Move file"
+      assert.equal(shownDialog.title, title)
+      assert.equal(shownDialog.message, restore
+        ? "Restore this file to its original location?"
+        : "Move this file to its registered destination?")
+      assert.deepEqual(shownDialog.buttons, ["Cancel", title])
+      assert.equal(shownDialog.defaultId, 0)
+      assert.equal(shownDialog.cancelId, 0)
+      assert.ok(String(shownDialog.detail).includes(`ID: ${JSON.stringify(item.id)}`))
+      assert.ok(String(shownDialog.detail).includes(`Source: ${JSON.stringify(restore ? artifactMoved : artifactSource)}`))
+      assert.ok(String(shownDialog.detail).includes(`Destination: ${JSON.stringify(restore ? artifactSource : artifactMoved)}`))
+    }
+    const moveAction = async (direction: ActivityMove.Direction, mode: "cancel" | "confirm") => {
+      console.log(`Activity Monitor ${direction} ${mode} started`)
+      await moveUIAction(direction, mode)
+      const responded = await waitFor(`native ${direction} dialog response`, async () => nativeResponses[step - 1])
+      assert.equal(responded.response, mode === "cancel" ? 0 : 1)
+      if (mode === "confirm") {
+        const feedback = await waitFor("visible zero-reclaim Move receipt", async () => {
+          const text = await window!.webContents.executeJavaScript(`Array.from(document.querySelectorAll('[role="status"]'))
+            .map((node) => node.textContent ?? "").join(" ")`) as string
+          return text.includes(item.id) && text.includes("0") ? text : undefined
+        })
+        assert.match(feedback, /0/)
+      }
+      const latest = await waitFor(`artifact state ${direction}/${mode}`, async () => {
+        const found = (await moveState())?.items.find((candidate) => candidate.id === item.id)
+        const expected = direction === "move" ? mode === "confirm" ? "Moved" : "Original" : mode === "confirm" ? "Restored" : "Moved"
+        return found?.state === expected ? found : undefined
+      })
+      if (mode === "confirm") assert.equal(responded.options.detail?.includes("Source:") ?? false, true)
+      return latest
+    }
+    assert.equal((await moveAction("move", "cancel")).state, "Original")
+    const movedItem = await moveAction("move", "confirm")
+    assert.equal(movedItem.hash, item.hash)
+    const artifactPage = await api(`${artifactURL}?${artifactLocation}`)
+    assert.equal(artifactPage.status, 200, "the normal authorized artifact list must remain available after Move")
+    const listed = await artifactPage.json() as { items: { artifact: { id: string; revision: number }; hash: string; bytes: number }[] }
+    const artifactRef = listed.items.find((entry) => entry.hash === item.hash && entry.bytes === item.bytes)?.artifact
+    assert.ok(artifactRef, "the moved workbook must retain its normal capability artifact reference")
+    const content = await api(`${artifactURL}/${artifactRef.id}/${artifactRef.revision}/content?${artifactLocation}`)
+    assert.equal(content.status, 200, "the normal authorized artifact content API must read the workbook after Move")
+    const movedBytes = new Uint8Array(await content.arrayBuffer())
+    assert.equal(createHash("sha256").update(movedBytes).digest("hex"), item.hash)
+    assert.equal(movedBytes.byteLength, item.bytes)
+    await verifyArtifactWorkbook(movedBytes)
+    await writeFile(join(session, "move-logical-read.json"), JSON.stringify({ status: content.status, hash: item.hash,
+      bytes: movedBytes.byteLength, artifactID: artifactRef.id, revision: artifactRef.revision }))
     await writeFile(join(session, "create-empty-source"), "")
     await waitFor("nested empty fixture", () => lstat(join(session, "empty-source-ready")).catch(() => undefined))
     const emptyTarget = await waitFor("second managed target through Desktop IPC", async () =>
@@ -950,8 +1184,18 @@ async function child() {
     assert.equal(emptyReceipt.outcome, "Verified")
     assert.deepEqual(emptyReceipt.targets, [{ targetID: emptyTarget.targetID, generation: emptyTarget.generation }])
     assert.deepEqual(await readEmpty(), { rows: [], canEmpty: false, partial: false })
+    assert.equal((await moveState())?.items.find((candidate) => candidate.id === item.id)?.state, "Moved",
+      "emptying quarantine must preserve the moved artifact")
+    assert.equal((await moveAction("restore", "cancel")).state, "Moved")
+    const moveRestore = await moveAction("restore", "confirm")
+    assert.equal(moveRestore.state, "Restored")
+    await writeFile(join(session, "move-ui-proven.json"), "")
+    assert.equal(moveReceipts.length, 2, "only accepted native Move and Restore dialogs may reach confirmation")
     await writeFile(join(session, "report.json"), JSON.stringify({ desktopUID, sidecarUID, rendererSandbox, attestation, arm: armReceipt,
-      apply: applyReceipt, restore: restoreReceipt, emptyArm, emptyApply, empty: emptyReceipt }))
+      apply: applyReceipt, restore: restoreReceipt, move: moveReceipts[0], moveRestore: moveReceipts[1], emptyArm, emptyApply, empty: emptyReceipt }))
+  } catch (error) {
+    console.error("Activity Monitor proof failed", error)
+    throw error
   } finally {
     window?.destroy()
     page.close()
@@ -963,6 +1207,8 @@ async function child() {
 async function handleDialogs(session: string, source: string, emptySource: string, quarantine: string, original: { dev: bigint; ino: bigint }, desktopPID: number, uid: number, window: string, signal: AbortSignal) {
   let handled = 0
   let emptyIdentity: string | undefined
+  let artifactIdentity: { dev: bigint; ino: bigint } | undefined
+  const moveProof: { direction: ActivityMove.Direction; mode: "confirm" | "cancel"; identity: string; state: "Original" | "Moved" | "Restored" }[] = []
   while (!signal.aborted) {
     if (await lstat(join(session, "create-empty-source")).catch(() => undefined)) {
       await rm(join(session, "create-empty-source"))
@@ -982,10 +1228,11 @@ async function handleDialogs(session: string, source: string, emptySource: strin
       await writeFile(join(session, "source-restored"), "")
     }
     const next = await readFile(join(session, "dialog.json"), "utf8").then(
-      (body) => JSON.parse(body) as { step: number; mode: "cancel" | "change" | "confirm"; apply?: boolean; restore?: boolean; empty?: boolean; destination?: string },
+      (body) => JSON.parse(body) as { step: number; mode: "cancel" | "change" | "confirm"; apply?: boolean; restore?: boolean; empty?: boolean; move?: boolean; attestation?: boolean; direction?: ActivityMove.Direction; destination?: string },
       (error: NodeJS.ErrnoException) => { if (error.code !== "ENOENT") throw error },
     )
     if (next && next.step > handled) {
+      console.log(`Activity Monitor native dialog ${next.step} requested`)
       assert.equal(await processUID(desktopPID), uid, "the Electron main process must run as the ordinary user")
       await run("xdotool", ["windowfocus", "--sync", window])
       const baseline = await westonFrame(window)
@@ -1042,7 +1289,68 @@ async function handleDialogs(session: string, source: string, emptySource: strin
         assert.equal(`${held.dev}:${held.ino}`, emptyIdentity, "Empty cancellation must preserve the quarantined inode")
         assert.equal(await readFile(join(next.destination, "nested", "payload"), "utf8"), "nested custody fixture\n")
       }
-      await run("xdotool", next.mode === "cancel" ? ["key", "Return"] : ["key", "Tab", "Return"])
+      if (next.move) {
+        assert.ok(next.direction)
+        const artifact = JSON.parse(await readFile(join(session, "move-item.json"), "utf8")) as {
+          source: string; moved: string
+        }
+        const [atSource, atMoved] = await Promise.all([
+          lstat(artifact.source, { bigint: true }).catch(() => undefined),
+          lstat(artifact.moved, { bigint: true }).catch(() => undefined),
+        ])
+        if (next.direction === "move") {
+          assert.ok(atSource?.isFile())
+          artifactIdentity ??= { dev: atSource.dev, ino: atSource.ino }
+          assert.equal(String(atSource.dev) + ":" + String(atSource.ino), String(artifactIdentity.dev) + ":" + String(artifactIdentity.ino))
+          assert.equal(atMoved, undefined, "Move confirmation must precede creation of its destination")
+        } else {
+          assert.equal(atSource, undefined, "Restore confirmation must precede restoration to the original path")
+          assert.ok(atMoved?.isFile())
+          artifactIdentity ??= { dev: atMoved.dev, ino: atMoved.ino }
+          assert.equal(String(atMoved.dev) + ":" + String(atMoved.ino), String(artifactIdentity.dev) + ":" + String(artifactIdentity.ino))
+        }
+      }
+      if (next.attestation && next.mode === "cancel") {
+        // Escape can be retried safely if the compositor has not given keyboard focus to the modal yet.
+        const answered = () => lstat(join(session, `dialog-response-${next.step}`)).catch(() => undefined)
+        await run("xdotool", ["key", "Escape"])
+        if (!await waitFor("attestation cancellation acknowledgement", answered, 1_000).catch(() => undefined)) {
+          await run("xdotool", ["key", "Escape"])
+          await waitFor("attestation cancellation acknowledgement", answered, 5_000)
+        }
+      } else {
+        await run("xdotool", next.mode === "cancel" ? ["key", "Return"] : ["key", "Tab", "Return"])
+      }
+      console.log(`Activity Monitor native dialog ${next.step} answered`)
+      if (next.move && next.direction && artifactIdentity) {
+        const artifact = JSON.parse(await readFile(join(session, "move-item.json"), "utf8")) as { source: string; moved: string }
+        const isMoved = next.direction === "move" ? next.mode === "confirm" : next.mode === "cancel"
+        const placement = await waitFor("physical artifact move outcome", async () => {
+          const [atSource, atMoved] = await Promise.all([
+            lstat(artifact.source, { bigint: true }).catch(() => undefined),
+            lstat(artifact.moved, { bigint: true }).catch(() => undefined),
+          ])
+          const current = isMoved ? atMoved : atSource
+          const absent = isMoved ? atSource : atMoved
+          if (!current || absent || !current.isFile() ||
+            String(current.dev) + ":" + String(current.ino) !== String(artifactIdentity!.dev) + ":" + String(artifactIdentity!.ino)) return undefined
+          return isMoved ? "Moved" as const : next.direction === "restore" && next.mode === "confirm" ? "Restored" as const : "Original" as const
+        })
+        if (next.direction === "move" && next.mode === "confirm") {
+          const logical = await waitFor("normal capability artifact read while moved", async () =>
+            await readFile(join(session, "move-logical-read.json"), "utf8").then((body) => JSON.parse(body) as {
+              hash: string; bytes: number; status: number; artifactID: string; revision: number
+            }, (error: NodeJS.ErrnoException) => { if (error.code !== "ENOENT") throw error }))
+          const item = JSON.parse(await readFile(join(session, "move-item.json"), "utf8")) as { hash: string; bytes: number }
+          assert.equal(logical.status, 200)
+          assert.equal(logical.hash, item.hash)
+          assert.equal(logical.bytes, item.bytes)
+          assert.ok(logical.artifactID && Number.isSafeInteger(logical.revision))
+        }
+        moveProof.push({ direction: next.direction, mode: next.mode === "confirm" ? "confirm" : "cancel",
+          identity: String(artifactIdentity.dev) + ":" + String(artifactIdentity.ino), state: placement })
+        await writeFile(join(session, "move-physical-proof.json"), JSON.stringify(moveProof))
+      }
       handled = next.step
     }
     await delay(75)
