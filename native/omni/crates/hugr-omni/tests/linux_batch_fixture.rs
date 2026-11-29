@@ -10,8 +10,8 @@ fn two_leaves_admit_together_and_refuse_before_effect() {
     assert_eq!(std::env::var("ORCHESTRA_ACTIVITY_SIDECAR_CI").as_deref(), Ok("1"));
     let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
     rt.block_on(async {
-        let first = Command::new("/usr/bin/cat").member_isolation(true).stdin(Stdin::Pipe).spawn().unwrap();
-        let second = Command::new("/usr/bin/cat").member_isolation(true).stdin(Stdin::Pipe).spawn().unwrap();
+        let first = Command::new("/usr/bin/cat").member_isolation(true).cwd("/tmp").stdin(Stdin::Pipe).spawn().unwrap();
+        let second = Command::new("/usr/bin/cat").member_isolation(true).cwd("/tmp").stdin(Stdin::Pipe).spawn().unwrap();
         let outsider = Command::new("/usr/bin/cat").stdin(Stdin::Pipe).spawn().unwrap();
         let one = first.control_members().await.unwrap()[0];
         let two = second.control_members().await.unwrap()[0];
