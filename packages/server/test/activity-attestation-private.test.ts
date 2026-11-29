@@ -28,7 +28,7 @@ test("private attestation requires exact Main signature, consumes approval once,
   const service = (verifyBootstrapApproval: ActivityAttestationPreview.BootstrapVerifier): ActivityAttestationPreview.Interface => ({
     preview: () => Effect.succeed(preview),
     approve: (previewID, authorization) => Effect.gen(function* () {
-      if (approved || previewID !== preview.previewID || !yield* verifyBootstrapApproval(preview, authorization)) return undefined
+      if (approved || previewID !== preview.previewID || !(yield* verifyBootstrapApproval(preview, authorization))) return undefined
       approved = true
       return {} as ActivityAttestationPreview.ApprovedConfirmation
     }),
