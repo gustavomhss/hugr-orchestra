@@ -217,6 +217,9 @@ export function ActivityTrees(props: { query: string }) {
           {language.t("orchestra.monitor.refresh")}
         </button>
       </div>
+      <Show when={platform.platform === "desktop" && platform.os === "linux" && stopScope() && !platform.stopActivityQuery}>
+        <p class="mx-note" role="status">{language.t("orchestra.monitor.stopQueryUnsupported")}</p>
+      </Show>
       <Show when={state.queryResult}>
         {(result) => <p role="status">{language.t(result() === "submitted" ? "orchestra.monitor.stopQuerySubmitted" : result() === "outcome-unknown" ? "orchestra.monitor.stopQueryUnknown" : "orchestra.monitor.stopQueryUnavailable")}</p>}
       </Show>

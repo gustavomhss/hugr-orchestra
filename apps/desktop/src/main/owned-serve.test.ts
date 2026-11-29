@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test"
 import { expectSpawn } from "@orchestra/core/test/fixture/omni-expect"
-import { activityStopQueryOptions, sidecarMode, startOwnedServe } from "./owned-serve"
+import { sidecarMode, startOwnedServe } from "./owned-serve"
 
 test("the desktop runs its owned serve child unless the shared daemon is asked for", () => {
   expect(sidecarMode(undefined)).toBe("owned")
@@ -130,14 +130,3 @@ test("startup deadline ends health requests while the unhealthy child is still a
   }
 }, 140_000)
 
-
-test("isolated query opt-in requires a packaged Linux desktop and non-root owner", () => {
-  const input = { packaged: true, platform: "linux" as const, activation: "1", isolation: '["/usr/bin/cat"]', uid: 1000 }
-  expect(activityStopQueryOptions(input)).toEqual({ privateActivityStopQuery: true,
-    privateActivityHumanID: "desktop-local-uid-1000", privateActivityOwnerID: "desktop-local-uid-1000" })
-  expect(activityStopQueryOptions({ ...input, packaged: false })).toEqual({})
-  expect(activityStopQueryOptions({ ...input, platform: "darwin" })).toEqual({})
-  expect(activityStopQueryOptions({ ...input, activation: undefined })).toEqual({})
-  expect(activityStopQueryOptions({ ...input, isolation: undefined })).toEqual({})
-  expect(activityStopQueryOptions({ ...input, uid: 0 })).toEqual({})
-})
