@@ -243,7 +243,7 @@ export const admitCheckout = Effect.fn("ActivityCustodyProvision.admitCheckout")
 
 /**
  * Called only by the administrator-managed custody host after validating the protected root. Records two explicitly
- * paired Git object stores without claiming complete checkout-copy evidence. read() refuses alternates and hardlinks.
+ * paired Git object stores and witnesses their bounded working checkouts. read() refuses alternates and hardlinks.
  */
 export const admitCheckoutPair = Effect.fn("ActivityCustodyProvision.admitCheckoutPair")(function* (
   input: {
@@ -395,7 +395,7 @@ function physicalCheckout(registration: Registration) {
   return Effect.tryPromise(async () => {
     const parents: string[] = []
     for (const start of [registration.repository, registration.worktree]) {
-      for (let directory = start;; directory = path.dirname(directory)) {
+      for (let directory: string = start;; directory = path.dirname(directory)) {
         if (await realpath(directory) !== directory) throw new Error("Checkout parent is not canonical")
         const info = await lstat(directory, { bigint: true })
         if (!info.isDirectory() || info.uid !== 0n || (info.mode & 0o022n) !== 0n)
