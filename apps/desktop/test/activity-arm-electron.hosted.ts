@@ -641,7 +641,7 @@ async function child() {
       sheetObservation.messages = messages.map((message) => ({ type: message.type,
         error: message.error?.type === "unknown" ? ["unknown", ...(message.error.message?.match(/EACCES|EPERM|[A-Za-z][A-Za-z0-9_.-]*(?:Error|Exception)/g) ?? [])].join(":") : undefined,
         parts: (message.content ?? []).map((part) => ({ type: part.type, name: part.name, status: part.state?.status,
-          error: part.state?.error?.message?.match(/Native artifact operation failed|permission_denied|Tool execution failed|artifact_unavailable|artifact_not_found|artifact_corrupt|invocation_binding_mismatch|invocation_binding_missing|target_denied|unsupported_schema|quota_exceeded|EACCES|EPERM|ToolSafety|[A-Za-z][A-Za-z0-9_.-]*(?:Error|Exception)/g)?.join(":") })) }))
+          error: part.state?.error?.message?.match(/Native artifact operation failed|permission_denied|Tool execution failed|artifact_unavailable|artifact_not_found|artifact_corrupt|invocation_binding_mismatch|invocation_binding_missing|target_denied|unsupported_schema|unsupported_operation|acquisition_failed|outcome_unknown|connection_unavailable|authentication_required|authentication_revoked|ambiguous_target|stale_descriptor|quota_exceeded|EACCES|EPERM|ToolSafety|[A-Za-z][A-Za-z0-9_.-]*(?:Error|Exception)/g)?.join(":") })) }))
       const sheet = messages.flatMap((message) => message.content ?? []).find((part) => part.type === "tool" && part.name === "sheet_edit")
       if (sheet?.state?.status === "error") throw new Error("sheet tool failed")
       return sheet?.state?.status === "completed" || undefined

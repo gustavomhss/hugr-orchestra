@@ -86,8 +86,8 @@ for (const { item, name, omni, omniFiles, treeSitter } of prepared) {
   console.log(`building ${name} (omni ${omni.enabled ? omni.id : "off"})`)
   if (targetArgs.length) await rm(`dist/${name}`, { recursive: true, force: true })
   const options: Bun.BuildConfig = {
-    // The omni preflight runs first and imports ./src/index.ts.
-    entrypoints: ["./src/omni-entry.ts"],
+    // The omni preflight runs first and imports ./src/index.ts. Bun requires workers as explicit compiled entrypoints.
+    entrypoints: ["./src/omni-entry.ts", "../../packages/core/src/capability/document/worker.ts"],
     target: "bun",
     tsconfig: "./tsconfig.json",
     plugins: [plugin],
