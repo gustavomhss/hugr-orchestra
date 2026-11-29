@@ -3,7 +3,7 @@ export * as ActivityLandedEvidence from "./activity-landed-evidence"
 import { ActivityAttestation } from "@orchestra/schema/activity-attestation"
 import { Effect, Option } from "effect"
 import path from "node:path"
-import type { ActivityActionLedger } from "./activity-action-ledger"
+import { ActivityActionLedger } from "./activity-action-ledger"
 import type { ActivityAttestationLedger } from "./activity-attestation-ledger"
 
 export type CommitObject = {
@@ -41,17 +41,20 @@ export interface Interface {
 }
 
 /** No production source is currently wired; the absent-source adapter intentionally refuses every request. */
-export function make(source?: Source): Interface {
+export function make(options?: { readonly actions: Effect.Success<typeof ActivityActionLedger.make>; readonly source: Source }): Interface {
   return {
     readCurrent(request) {
       return Effect.gen(function* () {
-        if (!source || request.kind !== "landed-commits") return undefined
+        if (!options || request.kind !== "landed-commits") return undefined
         const decoded = ActivityAttestation.decodeRequest(request)
         if (Option.isNone(decoded) || decoded.value.kind !== "landed-commits") return undefined
         const input = decoded.value
         if (!safeDirectory(input.directory) || new Set(input.commitSHAs).size !== input.commitSHAs.length) return undefined
-        const observation = yield* source.observe(structuredClone(input))
-        if (!observation || !matches(input, observation)) return undefined
+        const registered = yield* options.actions.capture("attest", [input.target])
+        if (!registered || registered.length !== 1) return undefined
+        const durableTarget = registered[0]
+        const observation = yield* options.source.observe(structuredClone(input))
+        if (!observation || !sameTarget(observation.target, durableTarget) || !matches(input, observation)) return undefined
         if (!(yield* observation.isCurrent())) return undefined
         return {
           target: structuredClone(observation.target),
@@ -70,6 +73,14 @@ export function make(source?: Source): Interface {
       })
     },
   }
+}
+
+function sameTarget(observed: ActivityActionLedger.Target, durable: ActivityActionLedger.Target) {
+  return observed.targetID === durable.targetID && observed.generation === durable.generation &&
+    observed.kind === durable.kind && observed.label === durable.label && observed.owner === durable.owner &&
+    observed.identity === durable.identity && observed.dirty === durable.dirty &&
+    JSON.stringify(observed.members.toSorted()) === JSON.stringify(durable.members.toSorted()) &&
+    JSON.stringify(observed.eligible.toSorted()) === JSON.stringify(durable.eligible.toSorted())
 }
 
 function matches(request: ActivityAttestation.LandedCommits, observation: Observation) {
