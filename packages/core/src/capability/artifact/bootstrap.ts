@@ -1,6 +1,7 @@
 export * as ArtifactBootstrap from "./bootstrap"
 
 import path from "node:path"
+import { ActivityStopBootstrap } from "../../activity-stop-bootstrap"
 import { ActivityPrivateChannel } from "@orchestra/schema/activity-private-channel"
 
 const prefix = new TextEncoder().encode("ORCHESTRA-ARTIFACT-BOOTSTRAP-V1\n")
@@ -10,7 +11,7 @@ const encoder = new TextEncoder()
 /** This envelope is sent only on the inherited private pipe, never argv or environment. */
 export function encode(activity: Uint8Array, key: Uint8Array, socket: string) {
   const name = encoder.encode(socket)
-  const checked = ActivityPrivateChannel.keyFromFrame(activity)
+  const checked = ActivityPrivateChannel.keyFromFrame(ActivityStopBootstrap.decode(activity)?.frame ?? activity)
   if (!checked || key.length !== 32 || !validSocket(socket)) {
     checked?.fill(0)
     throw new Error("Invalid artifact bootstrap")
@@ -34,7 +35,7 @@ export function decode(input: Uint8Array) {
   const activityLength = view.getUint16(prefix.length)
   const socketLength = view.getUint16(prefix.length + 2)
   const offset = prefix.length + 4
-  if (activityLength > ActivityPrivateChannel.sessionFrameBytes || socketLength > 107 ||
+  if (activityLength > ActivityStopBootstrap.maxBytes || socketLength > 107 ||
     input.length !== offset + activityLength + 32 + socketLength) throw new Error("Invalid artifact bootstrap")
   const activity = input.slice(offset, offset + activityLength)
   const key = input.slice(offset + activityLength, offset + activityLength + 32)
@@ -46,7 +47,7 @@ export function decode(input: Uint8Array) {
       throw new Error("Invalid artifact bootstrap")
     }
   })()
-  const checked = ActivityPrivateChannel.keyFromFrame(activity)
+  const checked = ActivityPrivateChannel.keyFromFrame(ActivityStopBootstrap.decode(activity)?.frame ?? activity)
   if (!checked || !validSocket(socket)) {
     activity.fill(0)
     key.fill(0)

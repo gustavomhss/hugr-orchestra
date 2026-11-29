@@ -63,6 +63,8 @@ Select **Read use proof** on a registered worktree to run the available check fo
 
 **Trees** reads the ledger of pipe processes observed through this server process’s Omni spawner since startup. It refreshes the ledger and host CPU reading every two seconds while visible, without querying OS process membership. The initial inventory does not include processes already running before this server started, native collection calls, terminals or desktop processes.
 
+On Linux Desktop, an owned sidecar with the protected custody service and an isolated executable profile can offer **Stop matching isolated trees…** for a nonempty name filter. The action covers the current sidecar's isolated cohort. A native confirmation shows which members will stop and which will keep running. Cancel leaves both groups running. The action requires a current sidecar and a live custody service. If Omni cannot confirm an exit, Trees reports an uncertain outcome.
+
 Each row shows the executable, recorded owner when available, observed state, root PID, member count and reading age. Expand the executable and select **Read members** to request the PIDs and names from the supervisor. This is an explicit OS inventory query; automatic refresh keeps its last result and age. Membership comes from the supervisor. The monitor uses the binding's observation request, whose timeout leaves the supervisor running. An empty sample can be refreshed while its observation handle is available. Root exit alone does not mean the tree is gone. After root exit, a reading with live members reports **alive**. An empty sample leaves the state **unknown** because the observation does not confirm that the supervisor retired the tree.
 
 Expanding a row shows **Hypothesis: insufficient** and **Reachability: unread** while these measurements are unavailable. Expanding alone does not read members; use **Read members** for that explicit request.
@@ -123,11 +125,13 @@ Environment=HUGR_OMNI_ISOLATION_EXECUTABLES=/usr/bin/cat
 
 The supervisor accepts requests only from the configured desktop UID. Processes under that account can request these approved executables with arguments and a working directory. Authorize only commands safe to expose under the dedicated workload identity. The supervisor's list is colon-separated and accepts root-owned executable paths with protected directories and no symlinks. The supervisor starts commands with a fixed `PATH` and `LANG`.
 
-Use a root-owned `/run/orchestra/omni` directory with mode `0755`, then start the socket unit. Launch the packaged Desktop with `ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES` set to a JSON array of exact absolute executable paths. Use the spelling passed in the command, for example `["/usr/bin/cat"]`. The setting applies to direct standard commands admitted by the owned sidecar's Omni spawner. The selected commands require the authenticated supervisor and fail if it is unavailable. An empty array leaves the profile unused.
+Use a root-owned `/run/orchestra/omni` directory with mode `0755`, then start the socket unit. Launch the packaged Desktop with `ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES` set to a JSON array of exact absolute executable paths, such as `["/usr/bin/cat"]`. The setting applies to direct standard commands admitted by the owned sidecar's Omni spawner. The selected commands require the authenticated supervisor and fail if it is unavailable. An empty array leaves the profile unused. To enable Stop by query, use the trusted Desktop launcher and custody service described below. The custody service consumes each approval once and ties it to the current sidecar's process identity.
 
 The category names stay in English in both supported languages. Tab through the category strip once, then use Left/Right, Home or End to select a category.
 
 ## IN/OUT and Quarantine
+
+The web app shows the Desktop requirement in **Quarantine** and leaves its controls unavailable.
 
 **IN/OUT** reads the plan ledger. It displays qualified objects, arm receipts, and any receipts whose recorded evidence has changed. An empty ledger describes what the server has recorded. A partial read leaves the total open.
 

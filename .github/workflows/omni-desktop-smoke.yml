@@ -5,6 +5,11 @@ name: omni-desktop-smoke
 # longer exists). No publishing/signing claims.
 on:
   workflow_dispatch:
+    inputs:
+      lucy_skills_only:
+        description: Run the packaged Lucy skills proof instead of the omni lifecycle smokes
+        type: boolean
+        default: false
 
 concurrency:
   group: omni-desktop-smoke-${{ github.event.pull_request.number || github.ref }}
@@ -162,8 +167,13 @@ jobs:
         working-directory: apps/desktop
         run: bun test/omni-smoke/build.ts
 
+      - name: Lucy skills in packaged and installed CLI
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && inputs.lucy_skills_only }}
+        working-directory: apps/desktop
+        run: bun test/omni-smoke/lucy-skills.ts
+
       - name: Actual packaged Desktop V2/V10, mutants then restored
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && !inputs.lucy_skills_only }}
         working-directory: apps/desktop
         run: |
           # App must discover its own Resources/omni. Environment cannot rescue packaging.
@@ -174,12 +184,12 @@ jobs:
       # (pointed at it as main points the server, and its installed copy) searches with it and never downloads one,
       # each with its mutant (test/omni-smoke/ripgrep.ts).
       - name: Packaged ripgrep, used by the packaged CLI and never downloaded, mutants then restored
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && !inputs.lucy_skills_only }}
         working-directory: apps/desktop
         run: bun test/omni-smoke/ripgrep.ts
 
       - name: Distributables keep the executable bits of the CLI, its rg and omni
-        if: ${{ !cancelled() && steps.build.outcome == 'success' && runner.os != 'Windows' }}
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && !inputs.lucy_skills_only && runner.os != 'Windows' }}
         working-directory: apps/desktop
         run: bun test/omni-smoke/distributables.ts
 

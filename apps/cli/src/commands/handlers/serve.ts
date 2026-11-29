@@ -20,6 +20,7 @@ import { CapabilityTools } from "@orchestra/core/capability/tools"
 import type { CapabilityArtifacts } from "@orchestra/core/capability/artifact/index"
 import { artifactCustodyClient } from "./artifact-custody-client"
 import { writeSync } from "node:fs"
+import { Readable } from "node:stream"
 import path from "node:path"
 import { WebUi } from "@orchestra/server/web-ui"
 import { createRoutes } from "@orchestra/server/routes"
@@ -51,6 +52,8 @@ export type ServeInput = {
   readonly allowedHosts?: ReadonlyArray<string>
   /** Internal capability injection only. The command handler leaves this unset until a complete source and fence exist. */
   readonly privateActivityStopQuery?: ActivityPrivateChannelServer.StopQueryFactory
+  /** Internal owned-cohort harness; the ordinary command handler never enables this. */
+  readonly privateActivityOwnedStopQuery?: boolean
   /** Runs once the server answers, within the serving scope. */
   readonly onListening?: (address: HttpServer.Address, webRoot: string | undefined) => Effect.Effect<void, unknown, ChildProcessSpawner | Scope.Scope>
 }
@@ -95,6 +98,7 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
   // Capture the per-launch credentials before an installation can start subprocesses.
   const launchPassword = process.env.ORCHESTRA_SERVER_PASSWORD
   const isolation = Flag.ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES
+  delete process.env.ORCHESTRA_ACTIVITY_STOP_QUERY
   delete process.env.ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES
   delete process.env.ORCHESTRA_SERVER_PASSWORD
   delete process.env.ORCHESTRA_SERVER_USERNAME
@@ -106,6 +110,39 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
       (input.installation && Option.isSome(input.installation))) {
       return yield* Effect.fail(new Error("Activity private channel requires an unregistered loopback server and explicit port"))
     }
+    const { ActivityStopBootstrap } = yield* Effect.promise(() => import("@orchestra/core/activity-stop-bootstrap"))
+    const { authenticateStopBootstrap, readActivityBootstrap } = yield* Effect.promise(() => import("./stop-credential-client"))
+    const memoryProtected = process.platform === "linux" ? yield* Effect.promise(async () => {
+      const { Omni } = await import("@orchestra/core/omni")
+      return Omni.protectProcessMemory().catch(() => false)
+    }) : false
+    const raw = yield* Effect.tryPromise((signal) => readActivityBootstrap(process.stdin, signal))
+    const artifactBootstrap = yield* Effect.try({
+      try: () => ArtifactBootstrap.decode(raw),
+      catch: () => new Error("Invalid artifact bootstrap"),
+    }).pipe(Effect.onError(() => Effect.sync(() => { raw.fill(0) })))
+    if (artifactBootstrap && !memoryProtected) {
+      raw.fill(0)
+      artifactBootstrap.key.fill(0)
+      artifactBootstrap.activity.fill(0)
+      return yield* Effect.fail(new Error("Artifact custody requires protected process memory"))
+    }
+    const activity = artifactBootstrap?.activity ?? Uint8Array.from(raw)
+    raw.fill(0)
+    yield* Effect.addFinalizer(() => Effect.sync(() => { activity.fill(0); artifactBootstrap?.key.fill(0) }))
+    const bootstrap = yield* Effect.try({
+      try: () => ActivityStopBootstrap.decode(activity),
+      catch: () => new Error("Invalid Activity bootstrap"),
+    }).pipe(Effect.onError(() => Effect.sync(() => { raw.fill(0) })))
+    const frame = bootstrap?.frame ?? Uint8Array.from(activity)
+    activity.fill(0)
+    yield* Effect.addFinalizer(() => Effect.sync(() => { frame.fill(0) }))
+    const installedStop = bootstrap && memoryProtected
+      ? yield* Effect.tryPromise((signal) => authenticateStopBootstrap(bootstrap, signal))
+      : undefined
+    if (bootstrap && !installedStop)
+      return yield* Effect.fail(new Error("Activity Stop bootstrap was refused by the custody broker"))
+    const stopQueryEnabled = Boolean(installedStop) || input.privateActivityOwnedStopQuery === true
     const { ActivityPrivateChannelServer } = yield* Effect.promise(
       () => import("@orchestra/server/activity-private-channel"),
     )
@@ -136,39 +173,49 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
       const { ActivityFreezeService } = yield* Effect.promise(() => import("@orchestra/core/activity-freeze-service"))
       return ActivityFreezeService.make(database)
     }) : undefined
-    const protectedMemory = process.platform === "linux" ? yield* Effect.promise(async () => {
-      const { Omni } = await import("@orchestra/core/omni")
-      return Omni.protectProcessMemory().catch(() => false)
-    }) : false
-    const raw = yield* Effect.tryPromise({ try: () => readPrivateBootstrap(process.stdin),
-      catch: () => new Error("Activity private channel startup failed") })
-    const bootstrap = yield* Effect.try({ try: () => ArtifactBootstrap.decode(raw), catch: () => {
-      raw.fill(0)
-      return new Error("Invalid artifact bootstrap")
-    } })
-    if (bootstrap && !protectedMemory) {
-      raw.fill(0)
-      bootstrap.key.fill(0)
-      bootstrap.activity.fill(0)
-      return yield* Effect.fail(new Error("Artifact custody requires protected process memory"))
-    }
-    if (bootstrap) {
-      artifact.provider = artifactCustodyClient(bootstrap.key, bootstrap.socket)
-      bootstrap.key.fill(0)
+    if (artifactBootstrap) {
+      artifact.provider = artifactCustodyClient(artifactBootstrap.key, artifactBootstrap.socket)
+      artifactBootstrap.key.fill(0)
       const { ArtifactWorktreeProvision } = yield* Effect.promise(() => import("@orchestra/core/capability/artifact/worktree-provision"))
       const registrations = yield* Effect.tryPromise(() => artifact.provider!.registrations!())
       yield* ArtifactWorktreeProvision.install(database, registrations)
       registrations.forEach((item) => { artifact.directories.add(item.directory); artifact.registrations.push(item) })
 
     }
-    const frame = bootstrap?.activity ?? Uint8Array.from(raw)
-    raw.fill(0)
+    const cohort = { value: undefined as import("@orchestra/core/activity-stop-owned-cohort").ActivityStopOwnedCohort.Service | undefined }
+    if (stopQueryEnabled && (process.platform !== "linux" || !isolation?.trim() || input.privateActivityStopQuery))
+      return yield* Effect.fail(new Error("Activity Stop query requires the isolated owned Linux profile"))
+    const stopQuery = stopQueryEnabled ? yield* Effect.gen(function* () {
+      const { ActivityStopOwnedCohort } = yield* Effect.promise(() => import("@orchestra/core/activity-stop-owned-cohort"))
+      const { ActivityStopQueryComposition } = yield* Effect.promise(() => import("@orchestra/core/activity-stop-query-composition"))
+      const factory: ActivityPrivateChannelServer.StopQueryFactory = ({ sidecarSessionID, humanID, authorizeHuman }) => {
+        if (cohort.value) throw new Error("Activity Stop query cohort already bound")
+        if (installedStop && (installedStop.sidecarSessionID !== sidecarSessionID || installedStop.humanID !== humanID))
+          throw new Error("Activity Stop bootstrap identity changed")
+        const owned = ActivityStopOwnedCohort.make(database, { ownerID: humanID, instanceID: sidecarSessionID })
+        cohort.value = owned
+        return ActivityStopQueryComposition.make(database, { source: { acquire: owned.acquire, inventory: owned.inventory },
+          authorizeHuman: installedStop ? async (approval) => await authorizeHuman(approval) && await installedStop.authorizeHuman(approval)
+            : authorizeHuman,
+          stopBatch: owned.stopSelectedBatch })
+      }
+      return factory
+    }) : input.privateActivityStopQuery
     const extension = yield* Effect.tryPromise({
       try: (signal) => ActivityPrivateChannelServer.acquire(Readable.from([Buffer.from(frame)]), signal, arm, stop, custody, freeze, apply,
-        undefined, undefined, input.privateActivityStopQuery),
+        undefined, undefined, stopQuery),
       catch: () => new Error("Activity private channel startup failed"),
     })
     frame.fill(0)
+    if (stopQueryEnabled) {
+      if (!cohort.value) return yield* Effect.fail(new Error("Activity Stop query requires an authenticated Desktop identity"))
+      const { OmniSpawner } = yield* Effect.promise(() => import("@orchestra/core/omni-spawner"))
+      const unbind = yield* Effect.try({
+        try: () => OmniSpawner.bindStopCohort(cohort.value!),
+        catch: () => new Error("Activity Stop query cohort could not be bound"),
+      })
+      yield* Effect.addFinalizer(() => Effect.promise(unbind))
+    }
     if (process.platform === "linux" && isolation !== undefined) {
       const { OmniSpawner } = yield* Effect.promise(() => import("@orchestra/core/omni-spawner"))
       const unbind = yield* Effect.try({
@@ -326,19 +373,3 @@ function hosts(artifact: CapabilityArtifacts.WorktreeProvider | undefined, prote
 
 }
 
-async function readPrivateBootstrap(input: Readable) {
-  const chunks: Buffer[] = []
-  let bytes = 0
-  const timeout = setTimeout(() => input.destroy(new Error("Private bootstrap timed out")), 5_000)
-  try {
-    for await (const chunk of input) {
-      if (!Buffer.isBuffer(chunk)) throw new Error("Invalid private bootstrap")
-      chunks.push(chunk)
-      if ((bytes += chunk.length) > 1024) throw new Error("Invalid private bootstrap")
-    }
-    return new Uint8Array(Buffer.concat(chunks))
-  } finally {
-    clearTimeout(timeout)
-    chunks.forEach((chunk) => chunk.fill(0))
-  }
-}

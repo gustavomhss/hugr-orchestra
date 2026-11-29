@@ -32,3 +32,6 @@ mod protect_process_memory;
 
 #[cfg(target_os = "linux")]
 mod quarantine_protected;
+
+#[cfg(any(target_os = "linux", target_os = "macos", windows))]
+mod review_history;

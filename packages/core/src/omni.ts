@@ -48,6 +48,23 @@ export async function protectProcessMemory() {
     binding.protectProcessMemory() === true
 }
 
+/** Kernel-authenticated peer identity for a connected Linux Unix socket; missing capability fails closed. */
+export async function socketPeerIdentityReader() {
+  if (process.platform !== "linux") return undefined
+  const binding = await load()
+  if (!("socketPeerAvailable" in binding) || typeof binding.socketPeerAvailable !== "function" ||
+    binding.socketPeerAvailable() !== true || !("socketPeerIdentity" in binding) || typeof binding.socketPeerIdentity !== "function") return undefined
+  const read = binding.socketPeerIdentity
+  return (fd: number) => {
+    if (!Number.isSafeInteger(fd) || fd < 0) return undefined
+    const identity: unknown = read(fd)
+    if (typeof identity !== "string") return undefined
+    const match = /^([1-9][0-9]{0,9}):([1-9][0-9]{0,19})$/.exec(identity)
+    if (!match) return undefined
+    return { pid: Number(match[1]), startTicks: match[2]! }
+  }
+}
+
 export type Quarantine = {
   quarantineInspect: (path: string) => Promise<string | null>
   quarantineRename: (source: string, destination: string, identity: string) => Promise<string>
@@ -163,6 +180,23 @@ export async function quarantineBatch(): Promise<DisposeBatch | undefined> {
   return async (items) => {
     const result: unknown = await dispose(items)
     return result === "accepted" || result === "refused" ? result : "unknown"
+  }
+}
+
+/** Copies a host-authorized Git store into a private scratch directory. The caller joins finished before cleanup. */
+export async function reviewHistoryProjection(
+  repository: string, destination: string, sha256: boolean, milliseconds: number, signal?: AbortSignal,
+) {
+  const binding = await load() as Binding & {
+    reviewHistoryProject?: (repository: string, destination: string, sha256: boolean, milliseconds: number,
+      signal: AbortSignal) => Promise<string | null | undefined>
+  }
+  if (typeof binding.reviewHistoryProject !== "function") throw new Error("History projection primitive unavailable")
+  const controller = new AbortController()
+  return {
+    finished: binding.reviewHistoryProject(repository, destination, sha256, milliseconds,
+      signal ? AbortSignal.any([signal, controller.signal]) : controller.signal),
+    cancel: () => controller.abort(),
   }
 }
 

@@ -165,10 +165,16 @@ impl Child {
 
     /// Wires a started tree to its output and input; on failure the tree is killed before the error returns. With
     /// an input, a task settles it with `Closed` once the root exited (contract §9).
-    fn start(rt: &Handle, spawned: Spawned, text: bool, grace: Duration) -> Result<Child, Error> {
+    fn start(
+        rt: &Handle,
+        spawned: Spawned,
+        text: bool,
+        grace: Duration,
+        collection_limit: Option<usize>,
+    ) -> Result<Child, Error> {
         let Spawned { tree, pid, stdio } = spawned;
         let life = Life::new(tree);
-        let (pumps, stdin) = match ends(rt, stdio, text) {
+        let (pumps, stdin) = match ends(rt, stdio, text, collection_limit) {
             Ok(ends) => ends,
             Err(e) => {
                 life.kill();
@@ -205,12 +211,17 @@ impl Drop for Child {
 }
 
 /// Starts draining the output of a started tree and takes its input.
-fn ends(rt: &Handle, stdio: HostStdio, text: bool) -> Result<(Pumps, Option<Stdin>), Error> {
+fn ends(
+    rt: &Handle,
+    stdio: HostStdio,
+    text: bool,
+    collection_limit: Option<usize>,
+) -> Result<(Pumps, Option<Stdin>), Error> {
     let (source, input) = match stdio {
         HostStdio::Pipes { stdin, stdout, stderr } => (Source::Pipes { stdout, stderr }, stdin),
         HostStdio::Pty { output, input } => (Source::Pty { output }, Some(input)),
     };
-    let pumps = Pumps::start(rt, source, text)?;
+    let pumps = Pumps::start(rt, source, text, collection_limit)?;
     match input.map(|sink| Stdin::start(rt, sink)).transpose() {
         Ok(stdin) => Ok((pumps, stdin)),
         Err(e) => {
@@ -271,7 +282,7 @@ impl Deref for PtyChild {
 }
 
 /// Starts a pipe child (`InvalidArgument` if `req.mode` is a terminal).
-pub(crate) fn spawn_pipe(req: &Request, opts: &Options) -> Result<PipeChild, Error> {
+pub(crate) fn spawn_pipe(req: &Request, opts: &Options, collection_limit: Option<usize>) -> Result<PipeChild, Error> {
     if let Mode::Pty(_) = req.mode {
         return Err(Error::pty_needs_spawn_pty());
     }
@@ -279,7 +290,7 @@ pub(crate) fn spawn_pipe(req: &Request, opts: &Options) -> Result<PipeChild, Err
     deadline::refuse_if_cancelled(opts)?;
     let rt = client::runtime()?;
     let spawned = client::spawn(&spec)?;
-    let child = Child::start(rt.handle(), spawned, opts.text, spec.grace)?;
+    let child = Child::start(rt.handle(), spawned, opts.text, spec.grace, collection_limit)?;
     if opts.backpressure {
         child.inner.pumps.hold(); // before anyone can claim the output
     }
@@ -289,7 +300,7 @@ pub(crate) fn spawn_pipe(req: &Request, opts: &Options) -> Result<PipeChild, Err
 }
 
 /// Starts a terminal child.
-pub(crate) fn spawn_pty(req: &Request, opts: &Options) -> Result<PtyChild, Error> {
+pub(crate) fn spawn_pty(req: &Request, opts: &Options, collection_limit: Option<usize>) -> Result<PtyChild, Error> {
     let spec = spawn::prepare(req)?;
     deadline::refuse_if_cancelled(opts)?;
     let rt = client::runtime()?;
@@ -297,7 +308,7 @@ pub(crate) fn spawn_pty(req: &Request, opts: &Options) -> Result<PtyChild, Error
     // `start` returns with the terminal's reader running (`io::Pumps::start`); only then may the held Unix root exec
     // (ADR-0005 R9), or a program that prints and exits at once can lose its output on macOS. An exec failure comes
     // back here; dropping `child` then ends the tree and lets the readers go.
-    let child = Child::start(rt.handle(), spawned, opts.text, spec.grace)?;
+    let child = Child::start(rt.handle(), spawned, opts.text, spec.grace, collection_limit)?;
     child.inner.life.go()?;
     deadline::arm(rt.handle(), &child.inner, req.timeout, opts.cancel.clone());
     memory::arm(rt.handle(), &child.inner, child.pid, req.max_rss_bytes);

@@ -32,6 +32,7 @@ import { drain } from "./omni-output"
 import { Shell } from "./shell"
 import { ActivityMonitor } from "./activity-monitor"
 import { ProcessProvenance } from "./process-provenance"
+import type { ActivityStopOwnedCohort } from "./activity-stop-owned-cohort"
 
 // The output pump and the drain grace live in omni-output.ts.
 export { DRAIN_GRACE_MS } from "./omni-output"
@@ -54,6 +55,25 @@ export const GapPolicy = Context.Reference<"fail" | "marker">("@orchestra/OmniSp
 export const MemoryCap = Context.Reference<number | undefined>("@orchestra/OmniSpawner/MemoryCap", {
   defaultValue: () => undefined,
 })
+
+let stopCohort: ActivityStopOwnedCohort.Service | undefined
+let closingStopCohort: Promise<void> | undefined
+
+/** Bind only for an authenticated private sidecar's serving lifetime; there is no default cohort. */
+export function bindStopCohort(cohort: ActivityStopOwnedCohort.Service) {
+  if (stopCohort || closingStopCohort) throw new Error("An Activity Monitor stop cohort is already bound")
+  stopCohort = cohort
+  let bound = true
+  return async () => {
+    if (!bound) return
+    bound = false
+    if (stopCohort !== cohort) return
+    stopCohort = undefined
+    closingStopCohort = cohort.close()
+    await closingStopCohort
+    closingStopCohort = undefined
+  }
+}
 
 /** What a tree that went over its MemoryCap fails with: distinct from a timeout and from an exit code. */
 export class MemoryExceeded extends Error {
@@ -101,8 +121,20 @@ export const make = Effect.fnUntraced(function* (input: {
   const spawn: Spawn = Effect.fnUntraced(function* (command) {
     const isolate = activityIsolationRequested(command)
     const reason = unsupported(command)
-    if (reason === undefined && command._tag === "StandardCommand")
-      return yield* start(omni, command, yield* input.cwd(command.options), isolate)
+    if (reason === undefined && command._tag === "StandardCommand") {
+      const cwd = yield* input.cwd(command.options)
+      const currentIsolate = activityIsolationRequested(command)
+      if (isolate && !currentIsolate) return yield* PlatformError.badArgument({
+        module: "ChildProcess",
+        method: "spawn",
+        description: "Activity isolation changed during spawn admission",
+      })
+      const cohort = currentIsolate ? stopCohort : undefined
+      const enrollment = cohort?.beginSpawn()
+      return yield* start(omni, command, cwd, currentIsolate, enrollment, cohort).pipe(
+        Effect.ensuring(Effect.sync(() => enrollment?.abort())),
+      )
+    }
     if (isolate) return yield* PlatformError.badArgument({
       module: "ChildProcess",
       method: "spawn",
@@ -166,6 +198,8 @@ const start = Effect.fnUntraced(function* (
   command: ChildProcess.StandardCommand,
   cwd: string | undefined,
   isolate: boolean,
+  enrollment?: ActivityStopOwnedCohort.SpawnEnrollment,
+  cohort?: ActivityStopOwnedCohort.Service,
 ) {
   const opts = command.options
   const run = program(command)
@@ -185,6 +219,7 @@ const start = Effect.fnUntraced(function* (
   const state: { root?: { exitCode: number | null; signal: string | null; reason: string }; ended: boolean } = {
     ended: false,
   }
+  let recordID: string | undefined
   const settle = () => {
     if (!state.root || !state.ended) return
     if (state.root.reason === "memory_exceeded")
@@ -209,7 +244,8 @@ const start = Effect.fnUntraced(function* (
           maxRssBytes,
           stdin: kind(stdinCfg.stream) === "ignore" ? "closed" : "pipe",
         })
-        ActivityMonitor.observe(child, run.file, owner, provenance)
+        enrollment?.spawned(child)
+        recordID = ActivityMonitor.observe(child, run.file, owner, provenance)
         // Claimed now, synchronously, so no output is ever kept under omni's no-consumer budget.
         const output = drain(child.output[Symbol.asyncIterator](), {
           policy,
@@ -241,8 +277,13 @@ const start = Effect.fnUntraced(function* (
         // Not adopted: stop here with the Effect-clock escalation; release()'s own stop is then a no-op.
         else yield* Effect.ignore(stop(child, opts.forceKillAfter, command, immediate))
         yield* OmniAdoption.release(child, result, { title: describe(command), graceMs })
+        if (cohort) yield* Effect.promise(() => cohort.resolve(child))
       }).pipe(Effect.provide(context)),
   )
+  if (enrollment) yield* Effect.tryPromise({
+    try: () => enrollment.enroll(child, { recordID: recordID!, executable: run.file, owner, pid: child.pid }),
+    catch: (error) => fromOmni("activity stop cohort enrollment", error, command),
+  })
   Omni.count("spawns")
   yield* Effect.logDebug("omni spawn", { event: "omni.spawn", pid: child.pid, command: summarize(command) })
 
@@ -251,6 +292,7 @@ const start = Effect.fnUntraced(function* (
       state.root = status
       output.rootExited()
       settle()
+      if (cohort) void cohort.unregister(child)
     },
     (err: unknown) => Deferred.doneUnsafe(exit, Exit.fail(fromOmni("wait", err, command))),
   )
@@ -333,8 +375,8 @@ function fromOmni(method: string, err: unknown, command: ChildProcess.Command) {
 }
 
 /**
- * AppProcess.run through omni's own collection (R2-1), for a command that needs neither streaming nor a cap: omni
- * collects in native code, so an event-loop stall cannot cost output. The caller checks collectable() first.
+ * AppProcess.run through omni's own collection (R2-1), without streaming or partial-output limits. Omni collects in
+ * native code, so an event-loop stall cannot cost output. The caller checks collectable() first.
  */
 export const collect = Effect.fnUntraced(function* (
   omni: Binding,
@@ -345,6 +387,7 @@ export const collect = Effect.fnUntraced(function* (
     timeout?: Duration.Input
     stdin?: string | Uint8Array
     maxRssBytes?: number
+    maxOutputBytes?: number
   },
 ) {
   const run = program(command)
@@ -361,7 +404,7 @@ export const collect = Effect.fnUntraced(function* (
         text: false,
         input: options.stdin,
         mergeStderr: options.combineOutput,
-        maxOutputBytes: Number.MAX_SAFE_INTEGER,
+        maxOutputBytes: options.maxOutputBytes ?? Number.MAX_SAFE_INTEGER,
         timeoutMs: millis(options.timeout),
         maxRssBytes: options.maxRssBytes,
         signal: signal ? AbortSignal.any([interrupt, signal]) : interrupt,
@@ -381,13 +424,15 @@ export const collect = Effect.fnUntraced(function* (
   return { exitCode: result.exitCode, stdout: Buffer.from(result.stdout), stderr: Buffer.from(result.stderr) }
 })
 
-/** Whether AppProcess.run can use collect(): a plain command with no cap, no inspect hook and no streamed stdin. */
+/** Native collection supports a shared hard cap, no inspect hook and no streamed stdin. */
 export function collectable(
   command: ChildProcess.Command,
-  options?: { inspect?: unknown; maxOutputBytes?: number; maxErrorBytes?: number; stdin?: unknown },
+  options?: { inspect?: unknown; maxOutputBytes?: number; maxErrorBytes?: number; requireCompleteOutput?: boolean; stdin?: unknown },
 ): command is ChildProcess.StandardCommand {
   if (command._tag !== "StandardCommand" || unsupported(command) !== undefined) return false
-  if (options?.inspect || options?.maxOutputBytes !== undefined || options?.maxErrorBytes !== undefined) return false
+  if (options?.inspect) return false
+  if ((options?.maxOutputBytes !== undefined || options?.maxErrorBytes !== undefined) &&
+    (!options.requireCompleteOutput || options.maxOutputBytes !== options.maxErrorBytes)) return false
   if (options?.stdin !== undefined && typeof options.stdin !== "string" && !(options.stdin instanceof Uint8Array))
     return false
   return (["stdin", "stdout", "stderr"] as const).every((key) => kind(command.options[key]) === "pipe")

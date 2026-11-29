@@ -56,6 +56,7 @@ export const run = Effect.fn("ReviewFixRequestV2.run")(function* (params: Reques
   const id = ReviewEngagementStoreV2.identity(parent, params)
   const store = ReviewEngagementStoreV2.make(input.database)
   const repository = yield* ReviewEngagementArtifactsV2.make({ database: input.database, fs: input.services.atlas.fs,
+    readMessage: input.services.store.message,
     ...(input.global ? { global: input.global } : {}) })
   const replay = (view: ReviewEngagementStoreV2.FixTerminal) => ReviewFixArtifactsV2.replay(repository, view).pipe(
     Effect.timeoutOrElse({ duration: "60 seconds", orElse: () => Effect.fail(
@@ -145,7 +146,7 @@ function perform(input: Input, parent: SessionSchema.Info, sessions: SessionV2.I
     const batches = yield* ReviewPrecisionStore.history().pipe(Effect.provideService(Database.Service, input.database),
       Effect.mapError(() => failure("engagement-fix-catalog-incompatible", "precision history is unavailable")))
     const catalog = yield* Effect.try({
-      try: () => ReviewPrecisionCatalog.effective({ project: parent.projectID, catalog: ReviewCatalog.current, batches }),
+      try: () => ReviewPrecisionCatalog.effective({ project: parent.projectID, catalog: ReviewCatalog.forEngagement(params.profile), batches }),
       catch: () => failure("engagement-fix-catalog-incompatible", "effective catalog cannot be validated"),
     })
     const tier = catalog.route.tiers.find((item) => item.id === previous.tier.id && item.built)
@@ -243,3 +244,4 @@ function cleanup(execution: SessionExecution.Interface, children: Set<SessionSch
   return Effect.forEach([...children], (child) => execution.interrupt(child, { discardPending: true }),
     { concurrency: "unbounded", discard: true }).pipe(Effect.tap(() => Effect.sync(() => children.clear())))
 }
+
