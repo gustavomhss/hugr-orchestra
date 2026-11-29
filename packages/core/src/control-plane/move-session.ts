@@ -11,10 +11,12 @@ import { SessionEvent } from "../session/event"
 import { SessionSchema } from "../session/schema"
 import { SessionStore } from "../session/store"
 import { AbsolutePath, RelativePath } from "../schema"
+import { WorkspaceID } from "@orchestra/schema/workspace-id"
 import path from "path"
 
 export const Destination = Schema.Struct({
   directory: AbsolutePath,
+  workspaceID: Schema.optional(WorkspaceID),
 }).annotate({ identifier: "MoveSession.Destination" })
 export type Destination = typeof Destination.Type
 
@@ -79,7 +81,29 @@ const layer = Layer.effect(
       const current = yield* sessions.get(input.sessionID)
       if (!current) return yield* new SessionV2.NotFoundError({ sessionID: input.sessionID })
       const directory = AbsolutePath.make(input.destination.directory)
-      if (current.location.directory === directory) return
+      const workspaceID = input.destination.workspaceID ?? current.location.workspaceID
+      const sameDirectory = current.location.directory === directory
+      const sameWorkspace = current.location.workspaceID === workspaceID
+      if (sameDirectory && sameWorkspace) return
+      const moved = {
+        sessionID: input.sessionID,
+        location: Location.Ref.make({
+          directory,
+          ...(workspaceID ? { workspaceID } : {}),
+        }),
+        timestamp: yield* DateTime.now,
+      }
+      if (sameDirectory) {
+        const source = yield* project.resolve(directory)
+        if (current.projectID !== source.id) {
+          return yield* new DestinationProjectMismatchError({ expected: current.projectID, actual: source.id })
+        }
+        yield* events.publish(SessionEvent.Moved, {
+          ...moved,
+          subdirectory: RelativePath.make(path.relative(source.directory, directory).replaceAll("\\", "/")),
+        })
+        return
+      }
 
       const source = yield* project.resolve(current.location.directory)
       const destination = yield* project.resolve(directory)
@@ -105,10 +129,8 @@ const layer = Layer.effect(
       }
 
       yield* events.publish(SessionEvent.Moved, {
-        sessionID: input.sessionID,
-        location: Location.Ref.make({ directory }),
+        ...moved,
         subdirectory: RelativePath.make(path.relative(destination.directory, directory).replaceAll("\\", "/")),
-        timestamp: yield* DateTime.now,
       })
     })
 

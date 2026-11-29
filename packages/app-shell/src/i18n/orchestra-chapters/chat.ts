@@ -16,6 +16,8 @@ export const CHAT_COPY = {
   "orchestra.chat.permission.scope.any": "Always allow every {{tool}} request in this project. Other projects still ask.",
   "orchestra.chat.permission.scope.exact":
     "Always allow only this {{tool}} request in this project. Similar requests still ask.",
+  "orchestra.chat.permission.scope.pattern":
+    "Always allow requests matching this pattern in this project. Other requests still ask.",
   "orchestra.chat.loadFailed.title": "This session could not be loaded",
   "orchestra.chat.loadFailed.description": "The messages did not load. Check the connection to the server, then try again.",
   "orchestra.chat.loadFailed.retry": "Retry",
@@ -113,6 +115,8 @@ export const CHAT_COPY_BR: Record<keyof typeof CHAT_COPY, string> = {
   "orchestra.chat.permission.scope.any": "Sempre permitir todo pedido de {{tool}} neste projeto. Outros projetos ainda pedem.",
   "orchestra.chat.permission.scope.exact":
     "Sempre permitir só este pedido de {{tool}} neste projeto. Pedidos parecidos ainda perguntam.",
+  "orchestra.chat.permission.scope.pattern":
+    "Sempre permitir pedidos que casam com este padrão neste projeto. Outros pedidos ainda perguntam.",
   "orchestra.chat.loadFailed.title": "Não foi possível carregar esta sessão",
   "orchestra.chat.loadFailed.description": "As mensagens não carregaram. Verifique a conexão com o servidor e tente de novo.",
   "orchestra.chat.loadFailed.retry": "Tentar de novo",

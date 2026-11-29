@@ -35,7 +35,9 @@ export function UserMessage(props: {
 }) {
   const ctx = use()
   const local = useLocal()
-  const text = createMemo(() => promptText(props.message))
+  const text = createMemo(() =>
+    props.message.type === "synthetic" ? props.message.text : promptText(props.message),
+  )
   const files = createMemo(() => props.message.files ?? [])
   const { theme } = useTheme()
   const [hover, setHover] = createSignal(false)
@@ -45,7 +47,7 @@ export function UserMessage(props: {
   const metadataVisible = createMemo(() => queued() || ctx.showTimestamps())
 
   return (
-    <Show when={text()}>
+    <Show when={text() || files().length}>
       <box
         id={props.message.id}
         ref={(el: BoxRenderable) => alwaysSeparate.add(el)}

@@ -34,7 +34,7 @@ import { registerResponseDownloadIpc } from "./response-download"
 import { setWindowZoom } from "./window-zoom"
 import { getCaffeinate, setCaffeinate } from "./caffeinate"
 import { openDesktopPath } from "./apps"
-import { absoluteTargetPath, defaultServerKey, rendererStoreName } from "./ipc-validate"
+import { absoluteTargetPath, defaultServerKey, isOpenApp, rendererStoreName } from "./ipc-validate"
 import { registerLiveIpc } from "./live-ipc"
 import type { LiveLoop } from "./live-loop"
 import type { LiveRecoveryPort } from "@orchestra/app/live"
@@ -128,8 +128,14 @@ export function registerIpcHandlers(deps: Deps) {
   handle("set-display-backend", (_event: IpcMainInvokeEvent, backend: string | null) =>
     deps.setDisplayBackend(backend),
   )
-  handle("check-app-exists", (_event: IpcMainInvokeEvent, appName: string) => deps.checkAppExists(appName))
-  handle("resolve-app-path", (_event: IpcMainInvokeEvent, appName: string) => deps.resolveAppPath(appName))
+  handle("check-app-exists", (_event: IpcMainInvokeEvent, appName: string) => {
+    if (!isOpenApp(appName)) throw new Error("Unknown app")
+    return deps.checkAppExists(appName)
+  })
+  handle("resolve-app-path", (_event: IpcMainInvokeEvent, appName: string) => {
+    if (!isOpenApp(appName)) throw new Error("Unknown app")
+    return deps.resolveAppPath(appName)
+  })
   handle("updater-subscribe", (event) => {
     const id = event.sender.id
     updaterSubscriptions.set(

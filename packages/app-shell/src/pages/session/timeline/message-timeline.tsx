@@ -298,10 +298,20 @@ export function MessageTimeline(props: {
       const anchor = prependAnchor
       if (!anchor) return
       const element = root.querySelector<HTMLElement>(`[data-timeline-key="${CSS.escape(anchor.key)}"]`)
-      const delta = element
-        ? element.getBoundingClientRect().top - root.getBoundingClientRect().top - anchor.offset
-        : undefined
-      if (delta !== undefined && Math.abs(delta) > 0.5) {
+      if (!element) {
+        const index = timelineRows().findIndex((row) => TimelineRow.key(row) === anchor.key)
+        if (index >= 0) virtualizer.scrollToIndex(index, { align: "start" })
+        stable = 0
+        frames += 1
+        if (frames >= 180) {
+          if (!prependLoading) prependAnchor = undefined
+          return
+        }
+        prependAnchorFrame = requestAnimationFrame(apply)
+        return
+      }
+      const delta = element.getBoundingClientRect().top - root.getBoundingClientRect().top - anchor.offset
+      if (Math.abs(delta) > 0.5) {
         root.scrollTop += delta
         stable = 0
       } else {

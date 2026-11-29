@@ -5,7 +5,14 @@ export * as ToolSafetyCommands from "./tool-safety-commands"
  * rm/rmdir/remove-item delete (absolute/parent/home targets also removeexternal).
  * Native shell policy remains authoritative for every other spelling.
  */
+/** What the shell runs, for policy: join line continuations and drop a leading `command` before `git`. */
+export function commandForPolicy(command: string) {
+  const unfolded = command.replace(/\\\r?\n/g, "")
+  return unfolded.replace(/(^|[\n;&|])([ \t]*)command[ \t]+(?:-p[ \t]+)?(?=git\b)/g, "$1$2")
+}
+
 export function actions(command: string) {
+  const visible = commandForPolicy(command)
   return [
     ["push", /\bgit\b[^\n;&|]*\bpush\b/],
     ["commit", /\bgit\b[^\n;&|]*\bcommit\b/],
@@ -15,7 +22,7 @@ export function actions(command: string) {
     ["deploy", /\b(?:fly|flyctl|vercel|netlify|wrangler)\s+deploy\b/],
     ["delete", /\b(?:rm|rmdir|remove-item)\b/i],
     ["removeexternal", /\b(?:rm|rmdir|remove-item)\b[^\n;&|]*(?:\s["']?\/|\s["']?\.\.\/|\s["']?~\/)/i],
-  ].flatMap(([action, pattern]) => pattern instanceof RegExp && pattern.test(command) && typeof action === "string" ? [action] : [])
+  ].flatMap(([action, pattern]) => pattern instanceof RegExp && pattern.test(visible) && typeof action === "string" ? [action] : [])
 }
 
 
@@ -49,7 +56,8 @@ const destructive = [
 ]
 const danger = /(?:[\s"'=]|^)(?:\/(?:\/?[\s"']|\/?$|\/\*)|\/\*|(?:\/etc|\/usr|\/bin|\/sbin|\/lib|\/boot|\/System|\/var|\/opt|\/private|\/dev)\b|(?:\/Users|\/home)(?:\/?[\s"']|\/?$|\/\*)|~(?:\/?[\s"']|\/?$|\/\*)|\$HOME\b|\.(?:\/?[\s"']|\/?$|\/\*)|\.\.(?:\/?[\s"']|\/?$|\/\*)|\*(?:[\s"']|$))/
 
-export function reason(command: string) {
+export function reason(input: string) {
+  const command = commandForPolicy(input)
   if (bypass.some((pattern) => pattern.test(command))) return "known-gate-bypass"
   if (destructive.some((pattern) => pattern.test(command))) return "known-destructive-operation"
   const short = [...command.matchAll(/(?<!\S)-([a-zA-Z]+)/g)].map((match) => match[1]).join("")

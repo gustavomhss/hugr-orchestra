@@ -6,6 +6,7 @@ import { ChildProcess } from "effect/unstable/process"
 import { FSUtil } from "./fs-util"
 import { AppProcess } from "./process"
 import { ToolSafety } from "./tool-safety"
+import { ToolSafetyCommands } from "./tool-safety-commands"
 import { ToolSafetySandbox } from "./tool-safety-sandbox"
 
 /** A closed literal POSIX subset, not a shell security parser. Unknown staging placement is a HOLD. */
@@ -61,14 +62,15 @@ export const before = Effect.fn("ToolSafetyGit.before")(function* (input: {
   managedPaths?: ReadonlyArray<string>
   neverTouch?: ReadonlyArray<string>
 }) {
-  if (!/\bgit\b[^\n;&|]*\b(?:add|commit)\b/.test(input.command)) return
+  const command = ToolSafetyCommands.commandForPolicy(input.command)
+  if (!/\bgit\b[^\n;&|]*\b(?:add|commit)\b/.test(command)) return
   const fs = yield* FSUtil.Service
   const processService = yield* AppProcess.Service
   const env = input.env ?? ToolSafetySandbox.environment()
   if (["GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_CONFIG_PARAMETERS", "GIT_CONFIG_COUNT"].some((key) => env[key]))
     return yield* new ToolSafety.Denied({ reason: "git-hygiene-placement-environment" })
   const parsed = yield* Effect.try({
-    try: () => commands(input.command),
+    try: () => commands(command),
     // The parser names the construct it refused; keep that code so the HOLD can say what to change.
     catch: (error) => new ToolSafety.Denied({
       reason: error instanceof Error && error.message.startsWith("git-hygiene-") ? error.message : "git-hygiene-command-acquisition",
@@ -97,6 +99,10 @@ export const before = Effect.fn("ToolSafetyGit.before")(function* (input: {
     while (/^[A-Za-z_][A-Za-z0-9_]*=/.test(tokens[0] ?? "")) {
       if (/^GIT_/.test(tokens[0])) return yield* new ToolSafety.Denied({ reason: "git-hygiene-placement-environment" })
       tokens.shift()
+    }
+    if (tokens[0] === "command") {
+      tokens.shift()
+      if (tokens[0] === "-p") tokens.shift()
     }
     if (tokens[0] === "cd") {
       if (tokens.length !== 2) return yield* new ToolSafety.Denied({ reason: "git-hygiene-cwd-unparsed" })
