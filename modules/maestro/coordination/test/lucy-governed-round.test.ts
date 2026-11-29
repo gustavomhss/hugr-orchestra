@@ -53,7 +53,7 @@ function round(hosted?: Effect.Success<ReturnType<typeof hostedFixture>>) {
     let created = 0
     let recordHits = 0
     const expectedChecks = hosted ? [
-      { id: "06-hosted-plan-payload", status: "PASS", detail: hosted.digests.original }, ...validationChecks,
+      { id: "06-hosted-plan-payload", status: "PASS" as const, detail: hosted.digests.original }, ...validationChecks,
     ] : validationChecks
     const receipts = () => db.select().from(EventV2.EventTable)
       .where(eq(EventV2.EventTable.type, EventV2.versionedType(MaestroEvent.Review.ReceivedV2.type, 2)))
