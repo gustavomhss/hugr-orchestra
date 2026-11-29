@@ -321,9 +321,13 @@ export const recordReview = Effect.fn("MaestroReviewRecords.recordReview")(funct
       trusted.root,
     ))
   const artifact = reviewed.artifact
-  const expectedDigest = HostedPlanProof.digest(record.checks)
-  if (stage === "plan" && expectedDigest && expectedDigest !== input.hostedChecksDigest)
-    return yield* reviewRejected("hosted-plan-payload-mismatch")
+  if (stage === "plan") {
+    const expectedDigest = HostedPlanProof.digest(record.checks)
+    // Scoped finish uses the original host checks. A pin present at admission is still required after reloading validation.
+    const admittedDigest = input.hostRouting && HostedPlanProof.digest(input.checks)
+    if ((expectedDigest || admittedDigest) && (!expectedDigest || expectedDigest !== input.hostedChecksDigest))
+      return yield* reviewRejected("hosted-plan-payload-mismatch")
+  }
   if (!(yield* Effect.promise(() => ReviewRepoCI.current(artifact, input.hostedChecksDigest))))
     return yield* reviewRejected("hosted-checks-evidence-mismatch")
   if (record.contextRecordID) {

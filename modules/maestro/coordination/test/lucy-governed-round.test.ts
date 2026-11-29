@@ -130,20 +130,31 @@ function round(hosted?: Effect.Success<ReturnType<typeof hostedFixture>>) {
           expect(validation.checks).toEqual(expectedChecks)
           const writeValidation = (data: typeof row.data) => db.update(EventV2.EventTable).set({ data })
             .where(eq(EventV2.EventTable.id, row.id)).run().pipe(Effect.orDie)
-          const changedChecks = validation.checks.map((check) =>
-            check.id === hostedPlanCheck ? { ...check, detail: hosted.digests.alternate } : check,
+          const pinWithDetail = (detail: string) => validation.checks.map((check) =>
+            check.id === hostedPlanCheck ? { ...check, detail } : check,
           )
           // Only this in-memory validation changes. The admitted round and active signed file still agree.
-          yield* Effect.acquireUseRelease(
-            writeValidation({ ...row.data, checks: changedChecks }),
-            () => Effect.gen(function* () {
-              const changed = yield* GovernanceRecordsV2.readValidation(db, validationID)
-              expect(changed?.checks).toEqual(changedChecks)
-              const pinMismatch = yield* call("lucy", "maestro_record_review", submission, id)
-              expect(pinMismatch).toEqual({ type: "error", text: "MaestroReviewRejected: hosted-plan-payload-mismatch" })
-              expect(yield* receipts()).toHaveLength(0)
-            }),
-            () => writeValidation(row.data),
+          const faults = {
+            absent: validation.checks.filter((check) => check.id !== hostedPlanCheck),
+            malformed: pinWithDetail("not-a-digest"),
+            alternate: pinWithDetail(hosted.digests.alternate),
+          }
+          yield* Effect.forEach(
+            Object.entries(faults),
+            ([fault, changedChecks]) => Effect.acquireUseRelease(
+              writeValidation({ ...row.data, checks: changedChecks }),
+              () => Effect.gen(function* () {
+                const changed = yield* GovernanceRecordsV2.readValidation(db, validationID)
+                expect(changed?.checks).toEqual(changedChecks)
+                const pinMismatch = yield* call("lucy", "maestro_record_review", submission, id)
+                expect({ fault, ...pinMismatch }).toEqual({
+                  fault, type: "error", text: "MaestroReviewRejected: hosted-plan-payload-mismatch",
+                })
+                expect(yield* receipts()).toHaveLength(0)
+              }),
+              () => writeValidation(row.data),
+            ),
+            { discard: true },
           )
           expect((yield* GovernanceRecordsV2.row(db, validationID))?.data).toEqual(row.data)
         }
