@@ -22,8 +22,9 @@ function authority(root: string) {
     paths,
     authority: {
       paths,
-      async observe(input: { registrationID: string; hash: string; bytes: number }) {
-        return locations.get(input.hash)
+      async observe(input: { registrationID: string; hash: string; bytes: number }, check: "claimants" | "placement") {
+        const location = locations.get(input.hash)
+        return location && (check === "claimants" ? location : { ...location, claimant: "unknown" as const })
       },
       async rename(input: { registrationID: string; hash: string; bytes: number }, expectedIdentity: string, restore: boolean):
         ReturnType<ActivityArtifactMove.Authority["rename"]> {
@@ -93,6 +94,22 @@ test("a claimant appearing after preview is refused before the native effect and
     expect(live.calls).toEqual([])
     expect(await service.placement(ref)).toBe("original")
     expect(await service.preview({ target: { id: registered!.id, generation: "2" }, direction: "move" })).toBeUndefined()
+  }, live))
+})
+
+test("a verified placement remains readable when the process inventory changes after rename", async () => {
+  await using directory = await tmpdir()
+  const live = authority(directory.path)
+  const ref = { registrationID, hash, bytes: 4096 }
+  live.publish(ref)
+  const observe = live.authority.observe
+  live.authority.observe = async (input, check) =>
+    check === "claimants" && live.calls.length ? undefined : observe(input, check)
+  await Effect.runPromise(withService(path.join(directory.path, "activity.sqlite"), async (service) => {
+    const item = await service.register(ref)
+    const preview = await service.preview({ target: { id: item!.id, generation: item!.generation }, direction: "move" })
+    expect(await service.confirm({ previewID: preview!.previewID })).toMatchObject({ item: { state: "Moved" }, reclaimedBytes: 0 })
+    expect(await service.placement(ref)).toBe("moved")
   }, live))
 })
 
