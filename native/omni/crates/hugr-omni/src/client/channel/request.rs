@@ -90,7 +90,10 @@ impl Gen {
                     return Err(Error::observation_pending());
                 }
             }
-            if matches!(want, Want::ControlList | Want::ControlStop { .. } | Want::ControlStopBatch { .. } | Want::ControlFreeze) {
+            if matches!(
+                want,
+                Want::ControlList | Want::ControlStop { .. } | Want::ControlStopBatch { .. } | Want::ControlFreeze
+            ) {
                 let supported = match want {
                     Want::ControlStop { .. } => st.selective_stop,
                     Want::ControlStopBatch { .. } => st.stop_batch,
@@ -103,7 +106,10 @@ impl Gen {
                 if st.pending.values().any(|p| {
                     matches!(
                         p.want,
-                        Want::ControlList | Want::ControlStop { .. } | Want::ControlStopBatch { .. } | Want::ControlFreeze
+                        Want::ControlList
+                            | Want::ControlStop { .. }
+                            | Want::ControlStopBatch { .. }
+                            | Want::ControlFreeze
                     )
                 }) {
                     return Err(Error::selective_pending());

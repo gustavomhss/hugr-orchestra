@@ -286,7 +286,14 @@ impl PendingStops {
         for batch in &self.batches {
             batch.watch(fds);
         }
-        (start, self.pending.iter().map(|pending| pending.deadline).chain(self.batches.iter().map(|batch| batch.deadline())).min())
+        (
+            start,
+            self.pending
+                .iter()
+                .map(|pending| pending.deadline)
+                .chain(self.batches.iter().map(|batch| batch.deadline()))
+                .min(),
+        )
     }
 
     pub(super) fn advance(&mut self, now: std::time::Instant, events: &[i16], out: &mut Vec<Msg>) {
