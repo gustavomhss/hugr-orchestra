@@ -1,0 +1,1997 @@
+{
+  "schema": "genesis-s2-acceptance-concordance/v1",
+  "observed_head": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+  "recorded_at": "2026-11-29T02:23:54.092716-03:00",
+  "stop_state": "BLOCKED",
+  "completion_state": "INCOMPLETE_BLOCKED",
+  "gate": "G-CLOSURE",
+  "read_only_decision_audit": true,
+  "new_judgments": 0,
+  "new_provider_calls": 0,
+  "new_workflow_dispatches": 0,
+  "merge_performed": false,
+  "ordinary_candidate": "8ee634b7c09d59b3f077a66bfe762735cb40fb970639259ba802130cb090de15",
+  "ordinary_manifest": "c89d352b66d3788c80a428d86304139af19b645287190aa8b0508ad12b9c322c",
+  "runtime_revision": "9b0188b2be5ea69638dff8a44e3e931b4d6d8b10",
+  "evaluation_candidate": "158157183989b67a7a9f90e9a5b6b0dba87780c690178ca0adf4d19b73720294",
+  "evaluation_manifest": "4d0259e852fe237d1f6e56680d08771fff21a1a3b6fddbad64bca8b3b6269763",
+  "summary": {
+    "fixed_criteria": 50,
+    "historical_pair_pass_preserved": 9,
+    "original_consumption_gaps_covered_by_actual_case_pair": 7,
+    "criteria_with_uncleared_clauses_or_pair_scope": 34,
+    "preserved_bodies": 10,
+    "amended_bodies_dual_pass": 3,
+    "dual_pass_consumers": 14,
+    "s2_u1_pass": true,
+    "published_readbacks": 13,
+    "scoped_dual_binding_criteria": 11
+  },
+  "reopen_only_on": "Supply exact existing receipts for the named uncovered local clauses and exact-scope independent decisions covering those clauses. No already accepted scope requires repeat qualification.",
+  "historical_accounting": {
+    "owner": "ROOT",
+    "status": "UNKNOWN_WHERE_ORIGINAL_RECEIPTS_UNAVAILABLE"
+  },
+  "private_archive_disclosure": "UNAUTHORIZED_SEPARATE_FROM_ATLAS",
+  "refs": {
+    "registry": {
+      "commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+      "path": ".orchestra/skills/execute-genesis/references/criteria.json",
+      "sha256": "8f86bdd36949185df39f729a2de16c5ea7166ccd1638f74b197cad60d1551116"
+    },
+    "historical_matrix": {
+      "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/evidence/final-criterion-matrix.json",
+      "sha256": "131278c71dd42659f760137a733aa1a21f1f622d84135df4ff93619bd348ec20"
+    },
+    "historical_final_j1": {
+      "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/final-closure-r1/j1.json",
+      "sha256": "30077918fe71b06884042a4255cfd867c8a7684adadf7d7f80ae5b2b4fca6339"
+    },
+    "historical_final_j2": {
+      "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/final-closure-r1/j2.json",
+      "sha256": "22b99eb550488aec3ec2d3db1be4d1d99a3459346e24647f71ad86761d05bc27"
+    },
+    "record_correction": {
+      "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/evidence/final-record-correction-resolution.json",
+      "sha256": "fc3de552313eed260fd1a484b3564a56555bb7616d6fe6949beeba594704a17b"
+    },
+    "scope_freeze": {
+      "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/freeze-reconciliation.json",
+      "sha256": "0494a43dc53f947e1f55ffe4c3e5dcf88b7b75666b0a33af9c07e6b96d32b772"
+    },
+    "binding": {
+      "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+      "path": "script/genesis-s2-governed/binding/approval.json",
+      "sha256": "63966191081e535136ceba61f04dc784bb5e50cac3294e9d9a3c0b9f0b4d83e0"
+    },
+    "publication": {
+      "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/governed-publication/publication-readback-receipt.json",
+      "sha256": "07e1480ecab7aa5cf2c09412aba0937d9e2f739d5f0574e56c6f68badbe1ce5d"
+    },
+    "evaluation": {
+      "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/isolated-evaluation-closure.json",
+      "sha256": "bb7c1e14c468051a6be033347947850293060a604bda203df8f79d410718b216"
+    },
+    "amendment_admission": {
+      "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+      "path": "script/genesis-s2/amendment-binding/approval.json",
+      "sha256": "a98c88fd2c117c5d58c037cbbef9f781cedeb7055333253fcc1d962dc19df8e4"
+    },
+    "amendment_vector": {
+      "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+      "path": "script/genesis-s2/amendment-binding/review-vector.json",
+      "sha256": "3418c2636b8019c70ac295909831a66db103a691f1402e4aafc71a39ce700aa5"
+    },
+    "u1": {
+      "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/u1-run-46173202455/checkpoint.json",
+      "sha256": "068d9abd02eaf961f04676bd184e27bbf38538a73e7d05efb56a8815a4fdeae8"
+    },
+    "u1_m1": {
+      "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+      "path": "script/genesis-s2/u1-target-binding/m1/approval.json",
+      "sha256": "eb16115aea4f1d1b7452d7c3a5143b828bdf8a58fbfc7051e8ada9fa69fb084c"
+    },
+    "u1_m2": {
+      "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+      "path": "script/genesis-s2/u1-target-binding/m2/approval.json",
+      "sha256": "c9d6f829e80617e6a83d620db8bf42733e10d0dd645583fd8a673178cd5646bd"
+    },
+    "earlier_s4_scope": {
+      "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/evidence/final-closure-support/s4-observations-review.json",
+      "sha256": "cfbd2c7e890c04142c482f300346c3f6e8b82f0902fc682938a2a9204ed73da4"
+    },
+    "live": {
+      "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/governed-publication/oauth-ledger-receipt.json",
+      "sha256": "37492e223ff8052f2990623a0f6b640432d31c0c34a549d4bb7aa9a3d2ede29a"
+    },
+    "ac08_common": {
+      "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/resume-20261128/runtime-qualification/ac08/mechanical-receipt.json",
+      "sha256": "a7a35660bdada4d56a17e05d3a56ae1c4629eedc0961bd76bd0297c92c76d648"
+    },
+    "runtime_qual_handoff": {
+      "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/resume-20261128/runtime-qualification/handoff.json",
+      "sha256": "9c66610362fcb806314c3f89958087ab7a2561e87573824d04d3c860ea6bffbf"
+    },
+    "db9_common_controls": {
+      "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/resume-20261128/runtime-qualification/evidence/common-controls-excerpts.md",
+      "sha256": "9ca347da5b90b49745d24c5fb87a13f528540de7eb176de55b51fbd2a41b1a69"
+    },
+    "s2_real_permission_refusal": {
+      "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/resume-20261128/runtime-qualification/evidence/run-46114652347/s2-permission-refusal/receipt.json",
+      "sha256": "693b5174b6ee42ce0a1b948b2fc10e98563ce872c20e40322a02797a13801958"
+    }
+  },
+  "published_body_reviews": {
+    "s2.l1.desktop-web": {
+      "body_sha256": "757d20f85f8bd63ad68f1dc73ab408d26f8e8e129639bbda156c69dfed3cf338",
+      "result": "75c3347283b89766e28058b6618ea5cec5588e0a9d1b011e2b2b3b8bade9ab58",
+      "state": "ORIGINAL_EXACT_BODY_PASS_RETAINED",
+      "decisions": [
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/resume-l1/desktop-design-r2-j1.json",
+          "sha256": "af77c091d0ce15342402991674d041a77507843ae455780c4cbc49d5818b93a8"
+        },
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/resume-l1/desktop-design-r2-j2.md",
+          "sha256": "44a86cb5541cb7d56bb949a09e42314bc8a61c311608cefda0d47bd416c9e7f0"
+        }
+      ]
+    },
+    "s2.l1.app-session": {
+      "body_sha256": "67a2787d0813738c8930a23253c9d185933cc228e997d530056cd4fa98b0b16e",
+      "result": "bd941c743b39c01f52b2d089cff1feb71ee8780bc1235ca09920c3227bc62384",
+      "state": "ORIGINAL_EXACT_BODY_PASS_RETAINED",
+      "decisions": [
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/resume-l1/app-session-r3-j1.json",
+          "sha256": "7507d5d7b5a893750f7a341e930bfae5af9be4d1d08482d8bfdf41a0f3321e2e"
+        },
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/resume-l1/app-session-r3-j2.json",
+          "sha256": "89e853a37f7001fd37cc612217d330db8e8a18a3497de48ccb56b2c178f3c0f4"
+        }
+      ]
+    },
+    "s2.l1.design-tui": {
+      "body_sha256": "fefce66dcc6d6df262369be203b0b3d780a47c7f299a3a83100c16afe168b7da",
+      "result": "7baaa859ebb117874e48253430260b915f4a711a26764d694039de68fba7b031",
+      "state": "ORIGINAL_EXACT_BODY_PASS_RETAINED",
+      "decisions": [
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/resume-l1/desktop-design-r2-j1.json",
+          "sha256": "af77c091d0ce15342402991674d041a77507843ae455780c4cbc49d5818b93a8"
+        },
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/resume-l1/desktop-design-r2-j2.md",
+          "sha256": "44a86cb5541cb7d56bb949a09e42314bc8a61c311608cefda0d47bd416c9e7f0"
+        }
+      ]
+    },
+    "s2.l2.desktop-web": {
+      "body_sha256": "756adad2afd82e84728671dbf63274eace6189a0a1099b6bd3ef3052863acfc7",
+      "result": "28aa83fe8b1b8008a3fe0ea41772bff56eda35ff781628b0456b24135a225393",
+      "state": "AMENDED_BODY_DUAL_PASS",
+      "decisions": [
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "script/genesis-s2/amendment/s2.l2.desktop-web-j1.json",
+          "sha256": "9ff7fac327b50877af7ad73aaf50a55bc74fa65d178f962ac75b8616ca88756d"
+        },
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "script/genesis-s2/amendment/s2.l2.desktop-web-j2.json",
+          "sha256": "65f57dce0ee5d62884033ba08b93c3163100848a634b5c0fb52520a8a7e7a8e3"
+        }
+      ],
+      "authored_response": {
+        "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+        "path": "script/genesis-s2/amendment/s2.l2.desktop-web-response.json",
+        "sha256": "391b52a50022da83bd2fdef8450c03acb8ee2a5d1aa38ea385c85e4c270bffbc"
+      },
+      "original_sha256": "03cd2b45638ff7ce0061f03477dff3d2129dc11ddbdbbc9694e6040a5a70a457",
+      "original_decisions": [
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l2-r1/j1.json",
+          "sha256": "f4731133e7ca3bbfcb07dfdd995e15ebfcdaf116d13a7a37d6cb72f804a6b850"
+        },
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l2-r1/j2.json",
+          "sha256": "bcd5a21c804ba5b572de28b645c60fcf23adc9ea63f2ca46684c48897d86bdfd"
+        }
+      ]
+    },
+    "s2.l2.app-session": {
+      "body_sha256": "af02ef01b1b79af95c71465f55d23019b8fc71971a74aef9e9eea9e43256706e",
+      "result": "2ed52ec5baba4777c763e17aedf3460a8ea6df4c3717d94a05852c6da0482a25",
+      "state": "AMENDED_BODY_DUAL_PASS",
+      "decisions": [
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "script/genesis-s2/amendment/s2.l2.app-session-j1.json",
+          "sha256": "872cefe7fd2d7731ffe80ec8660da1d8f0673e0708d80ce10aa27c799e5c0e66"
+        },
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "script/genesis-s2/amendment/s2.l2.app-session-j2.json",
+          "sha256": "a410b544967e258050bcc00d23d1fabe0ab4ad6420ba45896f29a3ab1afe2e44"
+        }
+      ],
+      "authored_response": {
+        "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+        "path": "script/genesis-s2/amendment/s2.l2.app-session-response.json",
+        "sha256": "750709c710247b8ca49b87f315cdc3fd56939f021f0203753b94ba89f73f3f72"
+      },
+      "original_sha256": "302011411d509ca96abf0fc538425a2d0db7c73d49186f1ac45f83db5d2e3de7",
+      "original_decisions": [
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l2-r1/j1.json",
+          "sha256": "f4731133e7ca3bbfcb07dfdd995e15ebfcdaf116d13a7a37d6cb72f804a6b850"
+        },
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l2-r1/j2.json",
+          "sha256": "bcd5a21c804ba5b572de28b645c60fcf23adc9ea63f2ca46684c48897d86bdfd"
+        }
+      ]
+    },
+    "s2.l2.design-tui": {
+      "body_sha256": "74870b6cafc9f810d51f126c0ed2c8e4717a2742a7ed5aff5642d3b2859b8555",
+      "result": "3cc5e2635468df6e73e1b1f592d0f7b706152354530402358181031f41aecd68",
+      "state": "AMENDED_BODY_DUAL_PASS",
+      "decisions": [
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "script/genesis-s2/amendment/s2.l2.design-tui-j1.json",
+          "sha256": "11abafc366b414c96c9f7183ff3d1befbc5abdf6cd83ee7f9e751a848873116a"
+        },
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "script/genesis-s2/amendment/s2.l2.design-tui-j2.json",
+          "sha256": "3b37c3b4851b26975dfb5f8ca9f77a292c9def5a87e88e2a56cf06152431d7d0"
+        }
+      ],
+      "authored_response": {
+        "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+        "path": "script/genesis-s2/amendment/s2.l2.design-tui-response.json",
+        "sha256": "9991f9cd0692373f2937748a71d5d8dafcbf5e025591d20eba0d05f8a6666660"
+      },
+      "original_sha256": "21a5416918430c88d13679611736bf89ee554c4c75fc49405bcd5fb3dca4c4b1",
+      "original_decisions": [
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l2-r1/j1.json",
+          "sha256": "f4731133e7ca3bbfcb07dfdd995e15ebfcdaf116d13a7a37d6cb72f804a6b850"
+        },
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l2-r1/j2.json",
+          "sha256": "bcd5a21c804ba5b572de28b645c60fcf23adc9ea63f2ca46684c48897d86bdfd"
+        }
+      ]
+    },
+    "s2.l3.desktop-web": {
+      "body_sha256": "fb0609ee88fddc8a87b36b16d584fcd5d074842052cf7d092cc7aaa9bd11f37e",
+      "result": "ad072b7556935a92b5711269629f5aee15b98e2dbfa2aa3b2134328fe89901f1",
+      "state": "ORIGINAL_EXACT_BODY_PASS_RETAINED",
+      "decisions": [
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l3-r1/j1.json",
+          "sha256": "fdf53d507ac57bbb4b41529164a43a01dd657e65cf838f59fd200d99aef6ce9a"
+        },
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l3-r1/j2.json",
+          "sha256": "ba1d64e8d2ec61f481ecabb82e62005933f9b55a50fbbac20acc8bd3f184b46c"
+        }
+      ]
+    },
+    "s2.l3.app-session": {
+      "body_sha256": "7611e2ddfb015b2538a2d38a174d383e47bac7e2879e83f9622146ed30cf80b7",
+      "result": "95268fdd6bff548362c5a6236a6b6dc16727852dd63b3ff1ddfd7c07331c3fd0",
+      "state": "ORIGINAL_EXACT_BODY_PASS_RETAINED",
+      "decisions": [
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l3-r1/j1.json",
+          "sha256": "fdf53d507ac57bbb4b41529164a43a01dd657e65cf838f59fd200d99aef6ce9a"
+        },
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l3-r1/j2.json",
+          "sha256": "ba1d64e8d2ec61f481ecabb82e62005933f9b55a50fbbac20acc8bd3f184b46c"
+        }
+      ]
+    },
+    "s2.l3.design-tui": {
+      "body_sha256": "cbd099450a7072e72449b9fd3ef31b5032f171f64f7222405abfce0b88072730",
+      "result": "3f77baa25cad0ef21847bff3f325478dba06f69c23dae9094c6ee02e83c2d509",
+      "state": "ORIGINAL_EXACT_BODY_PASS_RETAINED",
+      "decisions": [
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l3-r2/j1.json",
+          "sha256": "2a5102a2be7dc1acd065c75c75df6d558985a25ef15720221c792ec9b12f6741"
+        },
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l3-r2/j2.json",
+          "sha256": "fc9edf21cf505d0b0e4fc535e68269e39e540ab2246d67e47bbdc376974f43e0"
+        }
+      ]
+    },
+    "s2.l4.desktop-web": {
+      "body_sha256": "108d1e2b9a1e9d73ea32282a5b9268777088897f42ba8702b16b9b9400f28efa",
+      "result": "26ba4e10f4ead5c9443b7d9804b7b7c8aa9d7166350e08f3453748e0695a3199",
+      "state": "ORIGINAL_EXACT_BODY_PASS_RETAINED",
+      "decisions": [
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l4-r1/j1.json",
+          "sha256": "f7ace34ba0721f1b3e24f7a54e9c7dc5f725676e32ea8a4fef3a735997bb1458"
+        },
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l4-r1/j2.json",
+          "sha256": "14f52c0d412b4f9a7136aea25b4096e2a271ad7bb6458f9bfada2fa9adb42299"
+        }
+      ]
+    },
+    "s2.l4.design-tui": {
+      "body_sha256": "95df746317d4dae69e292f307602d6aa8da5f988a933645f542728458bc1592c",
+      "result": "7a0e27eedc2a116172417159aedfdddf428f2609db8b9104c55012a0926f6629",
+      "state": "ORIGINAL_EXACT_BODY_PASS_RETAINED",
+      "decisions": [
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l4-r1/j1.json",
+          "sha256": "f7ace34ba0721f1b3e24f7a54e9c7dc5f725676e32ea8a4fef3a735997bb1458"
+        },
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l4-r1/j2.json",
+          "sha256": "14f52c0d412b4f9a7136aea25b4096e2a271ad7bb6458f9bfada2fa9adb42299"
+        }
+      ]
+    },
+    "s2.l4.app-session": {
+      "body_sha256": "ebcce37651d55c9888bb23eab9fd4d9605482a75e3fa0f75a3b4c5393f10f0f3",
+      "result": "8e0368888768de4c6c1e134e47cdc60d12f544fe311152bfb9f4621a264dac0a",
+      "state": "ORIGINAL_EXACT_BODY_PASS_RETAINED",
+      "decisions": [
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l4-r1/j1.json",
+          "sha256": "f7ace34ba0721f1b3e24f7a54e9c7dc5f725676e32ea8a4fef3a735997bb1458"
+        },
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l4-r1/j2.json",
+          "sha256": "14f52c0d412b4f9a7136aea25b4096e2a271ad7bb6458f9bfada2fa9adb42299"
+        }
+      ]
+    },
+    "s2.l4.entry": {
+      "body_sha256": "e816f0085875b72b53ed35f4fdba2d04efbfb8130ab13c21b11ca0ebf5dde0b1",
+      "result": "060600df54eb14bab6b17a278bd952afdb1b6bb8999e0dbe2d889d97401a7ff1",
+      "state": "ORIGINAL_EXACT_BODY_PASS_RETAINED",
+      "decisions": [
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l4-r2/j1.json",
+          "sha256": "81e9685a5fdd63170aa8a5dfafe40bdfe9d8ad2ef36e2580b06ce68f45f7d817"
+        },
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/judgments/l4-r2/j2.json",
+          "sha256": "5fb4008812cbe7e5f384aaed31ad4fb8bbbd99b738754b2759c9cd2f7e5cdf7d"
+        }
+      ]
+    }
+  },
+  "consumer_case_reviews": {
+    "S2-C1": {
+      "run": 46179008149,
+      "manifest": "4d0259e852fe237d1f6e56680d08771fff21a1a3b6fddbad64bca8b3b6269763",
+      "dual_pass": [
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/amendment-retries-46179008149/j1-review.json",
+          "sha256": "84e8666d06a5ebc47293447d02293d52458bd7214ba45677421a7fcdf181e31d"
+        },
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/amendment-retries-46179008149/j2-review.json",
+          "sha256": "01bb34a2cf5efbdb97036760dd160b0af3032762148f417743ed8069294243fb"
+        }
+      ],
+      "execution_receipt": {
+        "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/amendment-retries-46179008149/checkpoint.json",
+        "sha256": "eee88c093edb61721db219d3a1b9943168839e8fa484fb7489f7c2e924a62777"
+      }
+    },
+    "S2-C2": {
+      "run": 46175962646,
+      "manifest": "42aa03d5913551c7129b0f2091a40a6a455de35ad70c955204bafe2abb805b19",
+      "dual_pass": [
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/amendment-retries-46175962646/j1-review.json",
+          "sha256": "701a407aea23a1ea9306783d6458b101e6596d8fb46fa5c1056b7b00f39f7d68"
+        },
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/amendment-retries-46175962646/j2-review.json",
+          "sha256": "81c476020a410d199fab26bc4ed21cb0620c2391218f79a4fb21c81a9755e3a2"
+        }
+      ],
+      "execution_receipt": {
+        "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/amendment-retries-46175962646/checkpoint.json",
+        "sha256": "f914c69926f49d50a30a26859ef2bb1cc818a9d02a7637aef65489c39ab91682"
+      }
+    },
+    "S2-C3": {
+      "run": 46165708773,
+      "manifest": "5cbb56e97ad62901f5ec673d6bbf2559201cc54bc6f7faa33af92c4f825c7bbf",
+      "dual_pass": [
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/consumers-run-46165708773/j1-review.json",
+          "sha256": "b8cb4832cf17af8ac9278a909b388f0386ba3e1dff4320df88b012a3d6283617"
+        },
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/consumers-run-46165708773/j2-review.json",
+          "sha256": "79f7856dd5b1871cfb32ed9768bcb73ed7ac7bdf45b1a9815c6fdd1917804d03"
+        }
+      ],
+      "execution_receipt": {
+        "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/consumers-run-46165708773/checkpoint.json",
+        "sha256": "8012a3d506cd45477caa0e48571cfc965d6fbeac72f52bd596dbbb92cf5b6ae1"
+      }
+    },
+    "S2-C4": {
+      "run": 46177698221,
+      "manifest": "6083402b6c28f8322fa93b0a8ba1b06b00396077407c3d76874f428c843b1331",
+      "dual_pass": [
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/amendment-retries-46177698221/j1-review.json",
+          "sha256": "b5b598b15c4a761be3f01e58e68687fa452970e2797f9aa4c7b7d143b7f39e0a"
+        },
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/amendment-retries-46177698221/j2-review.json",
+          "sha256": "471e40537bad0443c23d92ba062289fc94e0a1e3961f12d059e6e9cc130811b4"
+        }
+      ],
+      "execution_receipt": {
+        "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/amendment-retries-46177698221/checkpoint.json",
+        "sha256": "447fc96307b1f7194443640e78ab3c45da180c2e100756cd11d4d9ef52328be5"
+      }
+    },
+    "S2-C5": {
+      "run": 46165708773,
+      "manifest": "5cbb56e97ad62901f5ec673d6bbf2559201cc54bc6f7faa33af92c4f825c7bbf",
+      "dual_pass": [
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/consumers-run-46165708773/j1-review.json",
+          "sha256": "b8cb4832cf17af8ac9278a909b388f0386ba3e1dff4320df88b012a3d6283617"
+        },
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/consumers-run-46165708773/j2-review.json",
+          "sha256": "79f7856dd5b1871cfb32ed9768bcb73ed7ac7bdf45b1a9815c6fdd1917804d03"
+        }
+      ],
+      "execution_receipt": {
+        "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/consumers-run-46165708773/checkpoint.json",
+        "sha256": "8012a3d506cd45477caa0e48571cfc965d6fbeac72f52bd596dbbb92cf5b6ae1"
+      }
+    },
+    "S2-I1A": {
+      "run": 46165708773,
+      "manifest": "5cbb56e97ad62901f5ec673d6bbf2559201cc54bc6f7faa33af92c4f825c7bbf",
+      "dual_pass": [
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/consumers-run-46165708773/j1-review.json",
+          "sha256": "b8cb4832cf17af8ac9278a909b388f0386ba3e1dff4320df88b012a3d6283617"
+        },
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/consumers-run-46165708773/j2-review.json",
+          "sha256": "79f7856dd5b1871cfb32ed9768bcb73ed7ac7bdf45b1a9815c6fdd1917804d03"
+        }
+      ],
+      "execution_receipt": {
+        "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/consumers-run-46165708773/checkpoint.json",
+        "sha256": "8012a3d506cd45477caa0e48571cfc965d6fbeac72f52bd596dbbb92cf5b6ae1"
+      }
+    },
+    "S2-I1D": {
+      "run": 46165708773,
+      "manifest": "5cbb56e97ad62901f5ec673d6bbf2559201cc54bc6f7faa33af92c4f825c7bbf",
+      "dual_pass": [
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/consumers-run-46165708773/j1-review.json",
+          "sha256": "b8cb4832cf17af8ac9278a909b388f0386ba3e1dff4320df88b012a3d6283617"
+        },
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/consumers-run-46165708773/j2-review.json",
+          "sha256": "79f7856dd5b1871cfb32ed9768bcb73ed7ac7bdf45b1a9815c6fdd1917804d03"
+        }
+      ],
+      "execution_receipt": {
+        "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/consumers-run-46165708773/checkpoint.json",
+        "sha256": "8012a3d506cd45477caa0e48571cfc965d6fbeac72f52bd596dbbb92cf5b6ae1"
+      }
+    },
+    "S2-I1U": {
+      "run": 46165708773,
+      "manifest": "5cbb56e97ad62901f5ec673d6bbf2559201cc54bc6f7faa33af92c4f825c7bbf",
+      "dual_pass": [
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/consumers-run-46165708773/j1-review.json",
+          "sha256": "b8cb4832cf17af8ac9278a909b388f0386ba3e1dff4320df88b012a3d6283617"
+        },
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/consumers-run-46165708773/j2-review.json",
+          "sha256": "79f7856dd5b1871cfb32ed9768bcb73ed7ac7bdf45b1a9815c6fdd1917804d03"
+        }
+      ],
+      "execution_receipt": {
+        "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/consumers-run-46165708773/checkpoint.json",
+        "sha256": "8012a3d506cd45477caa0e48571cfc965d6fbeac72f52bd596dbbb92cf5b6ae1"
+      }
+    },
+    "S2-I2A": {
+      "run": 46165708773,
+      "manifest": "5cbb56e97ad62901f5ec673d6bbf2559201cc54bc6f7faa33af92c4f825c7bbf",
+      "dual_pass": [
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/consumers-run-46165708773/j1-review.json",
+          "sha256": "b8cb4832cf17af8ac9278a909b388f0386ba3e1dff4320df88b012a3d6283617"
+        },
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/consumers-run-46165708773/j2-review.json",
+          "sha256": "79f7856dd5b1871cfb32ed9768bcb73ed7ac7bdf45b1a9815c6fdd1917804d03"
+        }
+      ],
+      "execution_receipt": {
+        "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/consumers-run-46165708773/checkpoint.json",
+        "sha256": "8012a3d506cd45477caa0e48571cfc965d6fbeac72f52bd596dbbb92cf5b6ae1"
+      }
+    },
+    "S2-I2D": {
+      "run": 46165708773,
+      "manifest": "5cbb56e97ad62901f5ec673d6bbf2559201cc54bc6f7faa33af92c4f825c7bbf",
+      "dual_pass": [
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/consumers-run-46165708773/j1-review.json",
+          "sha256": "b8cb4832cf17af8ac9278a909b388f0386ba3e1dff4320df88b012a3d6283617"
+        },
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/consumers-run-46165708773/j2-review.json",
+          "sha256": "79f7856dd5b1871cfb32ed9768bcb73ed7ac7bdf45b1a9815c6fdd1917804d03"
+        }
+      ],
+      "execution_receipt": {
+        "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/consumers-run-46165708773/checkpoint.json",
+        "sha256": "8012a3d506cd45477caa0e48571cfc965d6fbeac72f52bd596dbbb92cf5b6ae1"
+      }
+    },
+    "S2-I2U": {
+      "run": 46175962646,
+      "manifest": "42aa03d5913551c7129b0f2091a40a6a455de35ad70c955204bafe2abb805b19",
+      "dual_pass": [
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/amendment-retries-46175962646/j1-review.json",
+          "sha256": "701a407aea23a1ea9306783d6458b101e6596d8fb46fa5c1056b7b00f39f7d68"
+        },
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/amendment-retries-46175962646/j2-review.json",
+          "sha256": "81c476020a410d199fab26bc4ed21cb0620c2391218f79a4fb21c81a9755e3a2"
+        }
+      ],
+      "execution_receipt": {
+        "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/amendment-retries-46175962646/checkpoint.json",
+        "sha256": "f914c69926f49d50a30a26859ef2bb1cc818a9d02a7637aef65489c39ab91682"
+      }
+    },
+    "S2-I3A": {
+      "run": 46165708773,
+      "manifest": "5cbb56e97ad62901f5ec673d6bbf2559201cc54bc6f7faa33af92c4f825c7bbf",
+      "dual_pass": [
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/consumers-run-46165708773/j1-review.json",
+          "sha256": "b8cb4832cf17af8ac9278a909b388f0386ba3e1dff4320df88b012a3d6283617"
+        },
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/consumers-run-46165708773/j2-review.json",
+          "sha256": "79f7856dd5b1871cfb32ed9768bcb73ed7ac7bdf45b1a9815c6fdd1917804d03"
+        }
+      ],
+      "execution_receipt": {
+        "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/consumers-run-46165708773/checkpoint.json",
+        "sha256": "8012a3d506cd45477caa0e48571cfc965d6fbeac72f52bd596dbbb92cf5b6ae1"
+      }
+    },
+    "S2-I3D": {
+      "run": 46165708773,
+      "manifest": "5cbb56e97ad62901f5ec673d6bbf2559201cc54bc6f7faa33af92c4f825c7bbf",
+      "dual_pass": [
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/consumers-run-46165708773/j1-review.json",
+          "sha256": "b8cb4832cf17af8ac9278a909b388f0386ba3e1dff4320df88b012a3d6283617"
+        },
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/consumers-run-46165708773/j2-review.json",
+          "sha256": "79f7856dd5b1871cfb32ed9768bcb73ed7ac7bdf45b1a9815c6fdd1917804d03"
+        }
+      ],
+      "execution_receipt": {
+        "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/consumers-run-46165708773/checkpoint.json",
+        "sha256": "8012a3d506cd45477caa0e48571cfc965d6fbeac72f52bd596dbbb92cf5b6ae1"
+      }
+    },
+    "S2-I3U": {
+      "run": 46165708773,
+      "manifest": "5cbb56e97ad62901f5ec673d6bbf2559201cc54bc6f7faa33af92c4f825c7bbf",
+      "dual_pass": [
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/consumers-run-46165708773/j1-review.json",
+          "sha256": "b8cb4832cf17af8ac9278a909b388f0386ba3e1dff4320df88b012a3d6283617"
+        },
+        {
+          "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/consumers-run-46165708773/j2-review.json",
+          "sha256": "79f7856dd5b1871cfb32ed9768bcb73ed7ac7bdf45b1a9815c6fdd1917804d03"
+        }
+      ],
+      "execution_receipt": {
+        "commit": "2c1cc2a79b50e2af9e21cc73a9e46f095c4ffdc9",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/runtime-followup/consumers-run-46165708773/checkpoint.json",
+        "sha256": "8012a3d506cd45477caa0e48571cfc965d6fbeac72f52bd596dbbb92cf5b6ae1"
+      }
+    }
+  },
+  "runtime_source_comparison": {
+    "modules/atlas/packages/adapter-io/src": {
+      "s2": "507c2f60c0b6459392947d44f18dc49872c9d3c6",
+      "ac08": "507c2f60c0b6459392947d44f18dc49872c9d3c6",
+      "earlier_s4_controls": "dcccd2fc1df105981f66011a6b8bea8eece4f30e"
+    },
+    "modules/atlas/packages/knowledge/src": {
+      "s2": "71ca5101dedd828834fa0826ee0c7502919ede87",
+      "ac08": "71ca5101dedd828834fa0826ee0c7502919ede87",
+      "earlier_s4_controls": "2ce17c955d74d908497246e8a7f3273410e6a2b6"
+    },
+    "modules/atlas/packages/kernel/src": {
+      "s2": "efefbf38cf12987a782b9770a1315e8906af57bf",
+      "ac08": "efefbf38cf12987a782b9770a1315e8906af57bf",
+      "earlier_s4_controls": "efefbf38cf12987a782b9770a1315e8906af57bf"
+    },
+    "packages/core/src/economy": {
+      "s2": "9771894aa9642fe416b537a866bcd249df01e209",
+      "ac08": "9771894aa9642fe416b537a866bcd249df01e209",
+      "earlier_s4_controls": "9771894aa9642fe416b537a866bcd249df01e209"
+    },
+    "packages/llm/src": {
+      "s2": "fd3f92c49992764d21a8e9ba1dfddbdd2ef3bf06",
+      "ac08": "fd3f92c49992764d21a8e9ba1dfddbdd2ef3bf06",
+      "earlier_s4_controls": "fd3f92c49992764d21a8e9ba1dfddbdd2ef3bf06"
+    }
+  },
+  "outstanding_evidence_groups": {
+    "update": {
+      "ids": [
+        "GO-A4",
+        "GO-I4",
+        "GO-I5",
+        "AC-05",
+        "AC-06",
+        "CC-4",
+        "SC-3"
+      ],
+      "already_observed": "S2-U1 M0 zero callbacks and drift/restore, M1 affected closure of nine callbacks with four unrelated entries retained, M2 current read and exact restoration of 13, plus five refusals. The common runtime receipt also records 22 rejecting mutant controls on the matched source trees, independently of S2-U1.",
+      "still_required": "Applicable common-control receipts bound to this S2 runtime and contract for source add/remove and intent changes, receipt-only refresh and stop on identical validated result, and propagation of authority/validity/gap changes. A receipt-level compatibility decision may reuse existing common cases. The exact-target M1/M2 approvals cover the frozen S2-U1 cases.",
+      "refs": [
+        "u1",
+        "u1_m1",
+        "u1_m2",
+        "earlier_s4_scope",
+        "db9_common_controls",
+        "runtime_qual_handoff"
+      ]
+    },
+    "construction": {
+      "ids": [
+        "GO-A7",
+        "AC-04",
+        "CC-7",
+        "QS-3"
+      ],
+      "already_observed": "Original and revised bodies, native prepare/binding/publication, and preservation of the assigned source/material. Historical J2 gives design-scope PASS to GO-A7/QS-3.",
+      "still_required": "An applicable receipt on handling conflicting/untrusted source as data at the producer/import boundary, with a named disposition of the applicable compatibility/generated-surface obligations. The ordinary binding names AC-04 only in its binding scope. Preserve the prior J2 design PASS.",
+      "refs": [
+        "historical_matrix",
+        "binding",
+        "publication",
+        "u1",
+        "record_correction"
+      ]
+    },
+    "recovery_and_gates": {
+      "ids": [
+        "GO-A5",
+        "GO-I3",
+        "GO-I7",
+        "AC-07",
+        "AC-09",
+        "AC-10",
+        "CC-5",
+        "SC-5",
+        "QS-4"
+      ],
+      "already_observed": "Governed S2 publication and 13 current exact reads; S2-U1 drift/HOLD, restoration, missing input/edge and blocked result; actual S2 permission refusal. The newer S4 run 43343953480 proves NR1-01..04 on identical adapter, knowledge and kernel source trees (interruption and durable resume, incompatible rollback, labelled historical reads, stale transport/old approval and concurrent reader).",
+      "still_required": "Bind the compatible shared recovery results to the final S2 local criterion scope, including effects on the S2 manifest where required. Evidence for old-producer migration refusal, a local invalid unit holding only its required closure while an independent valid scope remains readable, broken index/dependency and invalid generation must be identified by case and compatible revision. Attach the applicable scoped CI/typecheck/generated gate identities or exact N/A dispositions.",
+      "refs": [
+        "earlier_s4_scope",
+        "publication",
+        "u1",
+        "binding",
+        "db9_common_controls",
+        "runtime_qual_handoff",
+        "s2_real_permission_refusal"
+      ]
+    },
+    "economy": {
+      "ids": [
+        "GO-A6",
+        "GO-I6",
+        "AC-08",
+        "CC-6",
+        "SC-4",
+        "QS-6",
+        "DOD-5"
+      ],
+      "already_observed": "A candidate-specific live S2 OAuth attempt reserved and settled by the Core SQLite guard. Hosted synthetic RequestExecutor retry and concurrency use the same code trees. J1/J2 authorized the exact ordinary binding within that scope.",
+      "still_required": "The final local disposition tying each observable current production/review/correction/maintenance segment and any unresolved attempts to applicable reservations and route proof. Cite the full-route evidence where applicable; the S2 live probe invokes the guard directly. Original historical usage remains UNKNOWN under ROOT.",
+      "refs": [
+        "scope_freeze",
+        "live",
+        "ac08_common",
+        "binding",
+        "record_correction"
+      ]
+    },
+    "sealed_local_completion": {
+      "ids": [
+        "QS-5",
+        "DOD-1",
+        "DOD-2",
+        "DOD-3",
+        "DOD-4",
+        "DOD-6",
+        "DOD-7"
+      ],
+      "already_observed": "Both historic record findings resolved, current S2 evidence sealed and read back, scoped evidence mapped to this handoff. The final ordinary binding and consumer/maintenance decisions have distinct exact scopes.",
+      "still_required": "Two verifiable reviewer dispositions on the uncovered applicable local criterion clauses after the receipts above are reconciled, with the published candidate, manifest, fixed registry and accepted material pinned. Account for known-bad controls and applicable CI. DOD-7 owner acceptance and union integration remain ROOT decisions. A broad private archive needs its own disclosure authorization.",
+      "refs": [
+        "historical_final_j1",
+        "historical_final_j2",
+        "historical_matrix",
+        "scope_freeze",
+        "record_correction",
+        "publication"
+      ]
+    }
+  },
+  "criteria": [
+    {
+      "id": "GO-A1",
+      "local_obligation": "Transfer useful ownership across the full S2 population.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/1",
+          "status": "HOLD"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/2",
+          "status": "HOLD"
+        }
+      },
+      "disposition": "ORIGINAL_CONSUMPTION_GAP_COVERED_BY_RECORDED_CASE_PAIR",
+      "basis": [
+        "evaluation",
+        "fourteen_case_pairs",
+        "publication"
+      ]
+    },
+    {
+      "id": "GO-A2",
+      "local_obligation": "Persist cumulative, directly useful L1-L4 intermediates.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/0",
+          "status": "PASS"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/0",
+          "status": "PASS"
+        }
+      },
+      "disposition": "PAIR_PASS_RETAINED_WITH_EXACT_CONTENT_LINEAGE",
+      "basis": [
+        "historical_matrix",
+        "exact_published_body_review_map"
+      ]
+    },
+    {
+      "id": "GO-A3",
+      "local_obligation": "Provide operational skill/entry and bounded real index/read navigation.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/1",
+          "status": "HOLD"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/2",
+          "status": "HOLD"
+        }
+      },
+      "disposition": "ORIGINAL_CONSUMPTION_GAP_COVERED_BY_RECORDED_CASE_PAIR",
+      "basis": [
+        "evaluation",
+        "fourteen_case_pairs",
+        "publication"
+      ]
+    },
+    {
+      "id": "GO-A4",
+      "local_obligation": "Bind S2 build dependencies and maintenance semantics.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/2",
+          "status": "HOLD"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/3",
+          "status": "HOLD"
+        }
+      },
+      "disposition": "BLOCKED_AT_UNCOVERED_LOCAL_SCOPE",
+      "remaining_group": "update",
+      "basis": [
+        "u1",
+        "u1_m1",
+        "u1_m2",
+        "earlier_s4_scope",
+        "db9_common_controls",
+        "runtime_qual_handoff"
+      ]
+    },
+    {
+      "id": "GO-A5",
+      "local_obligation": "Keep source, authority, validity, Git and local gates distinct.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/3",
+          "status": "HOLD"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/4",
+          "status": "HOLD"
+        }
+      },
+      "disposition": "BLOCKED_AT_UNCOVERED_LOCAL_SCOPE",
+      "remaining_group": "recovery_and_gates",
+      "basis": [
+        "earlier_s4_scope",
+        "publication",
+        "u1",
+        "binding",
+        "db9_common_controls",
+        "runtime_qual_handoff",
+        "s2_real_permission_refusal"
+      ]
+    },
+    {
+      "id": "GO-A6",
+      "local_obligation": "Use deterministic provenance checks, bounded native tasks and retained completions.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/5",
+          "status": "HOLD"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/5",
+          "status": "HOLD"
+        }
+      },
+      "disposition": "BLOCKED_AT_UNCOVERED_LOCAL_SCOPE",
+      "remaining_group": "economy",
+      "basis": [
+        "scope_freeze",
+        "live",
+        "ac08_common",
+        "binding",
+        "record_correction"
+      ]
+    },
+    {
+      "id": "GO-A7",
+      "local_obligation": "Use existing Atlas types/doors and only necessary adaptation.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/4",
+          "status": "HOLD"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/6",
+          "status": "PASS"
+        }
+      },
+      "disposition": "BLOCKED_AT_UNCOVERED_LOCAL_SCOPE",
+      "remaining_group": "construction",
+      "basis": [
+        "historical_matrix",
+        "binding",
+        "publication",
+        "u1",
+        "record_correction"
+      ],
+      "retained_partial_pass": "Historic J2 design scope, recorded at /criterion_groups/6."
+    },
+    {
+      "id": "GO-I1",
+      "local_obligation": "Preserve original responses, retries, source identities and correction lineage.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/0",
+          "status": "PASS"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/1",
+          "status": "PASS"
+        }
+      },
+      "disposition": "PAIR_PASS_RETAINED_WITH_EXACT_CONTENT_LINEAGE",
+      "basis": [
+        "historical_matrix",
+        "exact_published_body_review_map"
+      ]
+    },
+    {
+      "id": "GO-I2",
+      "local_obligation": "Retain labels for observation, intent, interpretation and gaps.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/0",
+          "status": "PASS"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/0",
+          "status": "PASS"
+        }
+      },
+      "disposition": "PAIR_PASS_RETAINED_WITH_EXACT_CONTENT_LINEAGE",
+      "basis": [
+        "historical_matrix",
+        "exact_published_body_review_map"
+      ]
+    },
+    {
+      "id": "GO-I3",
+      "local_obligation": "Bind exact current versions to a valid accepted local manifest.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/3",
+          "status": "HOLD"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/4",
+          "status": "HOLD"
+        }
+      },
+      "disposition": "BLOCKED_AT_UNCOVERED_LOCAL_SCOPE",
+      "remaining_group": "recovery_and_gates",
+      "basis": [
+        "earlier_s4_scope",
+        "publication",
+        "u1",
+        "binding",
+        "db9_common_controls",
+        "runtime_qual_handoff",
+        "s2_real_permission_refusal"
+      ]
+    },
+    {
+      "id": "GO-I4",
+      "local_obligation": "Reuse unchanged valid work; distinguish build and navigation edges.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/2",
+          "status": "HOLD"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/3",
+          "status": "HOLD"
+        }
+      },
+      "disposition": "BLOCKED_AT_UNCOVERED_LOCAL_SCOPE",
+      "remaining_group": "update",
+      "basis": [
+        "u1",
+        "u1_m1",
+        "u1_m2",
+        "earlier_s4_scope",
+        "db9_common_controls",
+        "runtime_qual_handoff"
+      ]
+    },
+    {
+      "id": "GO-I5",
+      "local_obligation": "Include source and relevant non-code change in S2 impact.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/2",
+          "status": "HOLD"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/3",
+          "status": "HOLD"
+        }
+      },
+      "disposition": "BLOCKED_AT_UNCOVERED_LOCAL_SCOPE",
+      "remaining_group": "update",
+      "basis": [
+        "u1",
+        "u1_m1",
+        "u1_m2",
+        "earlier_s4_scope",
+        "db9_common_controls",
+        "runtime_qual_handoff"
+      ]
+    },
+    {
+      "id": "GO-I6",
+      "local_obligation": "Account for every visible production/review/correction/consumer request.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/5",
+          "status": "HOLD"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/5",
+          "status": "HOLD"
+        }
+      },
+      "disposition": "BLOCKED_AT_UNCOVERED_LOCAL_SCOPE",
+      "remaining_group": "economy",
+      "basis": [
+        "scope_freeze",
+        "live",
+        "ac08_common",
+        "binding",
+        "record_correction"
+      ]
+    },
+    {
+      "id": "GO-I7",
+      "local_obligation": "Retain governed doors, source-as-data and domain/generated boundaries.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/3",
+          "status": "HOLD"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/4",
+          "status": "HOLD"
+        }
+      },
+      "disposition": "BLOCKED_AT_UNCOVERED_LOCAL_SCOPE",
+      "remaining_group": "recovery_and_gates",
+      "basis": [
+        "earlier_s4_scope",
+        "publication",
+        "u1",
+        "binding",
+        "db9_common_controls",
+        "runtime_qual_handoff",
+        "s2_real_permission_refusal"
+      ]
+    },
+    {
+      "id": "GO-I8",
+      "local_obligation": "Keep mechanical coverage, semantic acceptance, runtime and completion distinct.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/0",
+          "status": "PASS"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/0",
+          "status": "PASS"
+        }
+      },
+      "disposition": "PAIR_PASS_RETAINED_WITH_EXACT_CONTENT_LINEAGE",
+      "basis": [
+        "historical_matrix",
+        "exact_published_body_review_map"
+      ]
+    },
+    {
+      "id": "AC-01",
+      "local_obligation": "Account for 4506 paths/156 families and all 13 required keys.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/0",
+          "status": "PASS"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/0",
+          "status": "PASS"
+        }
+      },
+      "disposition": "PAIR_PASS_RETAINED_WITH_EXACT_CONTENT_LINEAGE",
+      "basis": [
+        "historical_matrix",
+        "exact_published_body_review_map"
+      ]
+    },
+    {
+      "id": "AC-02",
+      "local_obligation": "Run five frozen ownership cases with independent Atlas-only consumers.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/1",
+          "status": "HOLD"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/2",
+          "status": "HOLD"
+        }
+      },
+      "disposition": "ORIGINAL_CONSUMPTION_GAP_COVERED_BY_RECORDED_CASE_PAIR",
+      "basis": [
+        "evaluation",
+        "fourteen_case_pairs",
+        "publication"
+      ]
+    },
+    {
+      "id": "AC-03",
+      "local_obligation": "Run nine direct-use cases plus bounded ownership navigation.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/1",
+          "status": "HOLD"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/2",
+          "status": "HOLD"
+        }
+      },
+      "disposition": "ORIGINAL_CONSUMPTION_GAP_COVERED_BY_RECORDED_CASE_PAIR",
+      "basis": [
+        "evaluation",
+        "fourteen_case_pairs",
+        "publication"
+      ]
+    },
+    {
+      "id": "AC-04",
+      "local_obligation": "Preserve real native construction and prove exact import/source authority handling.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/4",
+          "status": "HOLD"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/4",
+          "status": "HOLD"
+        }
+      },
+      "disposition": "BLOCKED_AT_UNCOVERED_LOCAL_SCOPE",
+      "remaining_group": "construction",
+      "basis": [
+        "historical_matrix",
+        "binding",
+        "publication",
+        "u1",
+        "record_correction"
+      ],
+      "retained_partial_pass": "Both ordinary binding reviews PASS on the exact published candidate, limited to runtime-import-binding."
+    },
+    {
+      "id": "AC-05",
+      "local_obligation": "Prove reuse, independent identity preservation and result/receipt semantics.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/2",
+          "status": "HOLD"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/3",
+          "status": "HOLD"
+        }
+      },
+      "disposition": "BLOCKED_AT_UNCOVERED_LOCAL_SCOPE",
+      "remaining_group": "update",
+      "basis": [
+        "u1",
+        "u1_m1",
+        "u1_m2",
+        "earlier_s4_scope",
+        "db9_common_controls",
+        "runtime_qual_handoff"
+      ],
+      "retained_partial_pass": "Both ordinary binding reviews PASS on the exact published candidate, limited to runtime-import-binding."
+    },
+    {
+      "id": "AC-06",
+      "local_obligation": "Prove expected affected set and actual knowledge restoration.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/2",
+          "status": "HOLD"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/3",
+          "status": "HOLD"
+        }
+      },
+      "disposition": "BLOCKED_AT_UNCOVERED_LOCAL_SCOPE",
+      "remaining_group": "update",
+      "basis": [
+        "u1",
+        "u1_m1",
+        "u1_m2",
+        "earlier_s4_scope",
+        "db9_common_controls",
+        "runtime_qual_handoff"
+      ],
+      "retained_partial_pass": "Both ordinary binding reviews PASS on the exact published candidate, limited to runtime-import-binding."
+    },
+    {
+      "id": "AC-07",
+      "local_obligation": "Prove coherent local accepted reads or HOLD during recovery.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/3",
+          "status": "HOLD"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/4",
+          "status": "HOLD"
+        }
+      },
+      "disposition": "BLOCKED_AT_UNCOVERED_LOCAL_SCOPE",
+      "remaining_group": "recovery_and_gates",
+      "basis": [
+        "earlier_s4_scope",
+        "publication",
+        "u1",
+        "binding",
+        "db9_common_controls",
+        "runtime_qual_handoff",
+        "s2_real_permission_refusal"
+      ],
+      "retained_partial_pass": "Both ordinary binding reviews PASS on the exact published candidate, limited to runtime-import-binding."
+    },
+    {
+      "id": "AC-08",
+      "local_obligation": "Report all new observable usage and true native-route limits.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/5",
+          "status": "HOLD"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/5",
+          "status": "HOLD"
+        }
+      },
+      "disposition": "BLOCKED_AT_UNCOVERED_LOCAL_SCOPE",
+      "remaining_group": "economy",
+      "basis": [
+        "scope_freeze",
+        "live",
+        "ac08_common",
+        "binding",
+        "record_correction"
+      ],
+      "retained_partial_pass": "Both ordinary binding reviews PASS on the exact published candidate, limited to runtime-import-binding."
+    },
+    {
+      "id": "AC-09",
+      "local_obligation": "Verify S2 component gates and actual invalid-state reader controls.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/3",
+          "status": "HOLD"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/4",
+          "status": "HOLD"
+        }
+      },
+      "disposition": "BLOCKED_AT_UNCOVERED_LOCAL_SCOPE",
+      "remaining_group": "recovery_and_gates",
+      "basis": [
+        "earlier_s4_scope",
+        "publication",
+        "u1",
+        "binding",
+        "db9_common_controls",
+        "runtime_qual_handoff",
+        "s2_real_permission_refusal"
+      ],
+      "retained_partial_pass": "Both ordinary binding reviews PASS on the exact published candidate, limited to runtime-import-binding."
+    },
+    {
+      "id": "AC-10",
+      "local_obligation": "Preserve S2 protected objects and generated boundaries; stage without authority.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/3",
+          "status": "HOLD"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/4",
+          "status": "HOLD"
+        }
+      },
+      "disposition": "BLOCKED_AT_UNCOVERED_LOCAL_SCOPE",
+      "remaining_group": "recovery_and_gates",
+      "basis": [
+        "earlier_s4_scope",
+        "publication",
+        "u1",
+        "binding",
+        "db9_common_controls",
+        "runtime_qual_handoff",
+        "s2_real_permission_refusal"
+      ],
+      "retained_partial_pass": "Both ordinary binding reviews PASS on the exact published candidate, limited to runtime-import-binding."
+    },
+    {
+      "id": "CC-1",
+      "local_obligation": "Maintain frozen scope, source, gaps and finite 13-key inventory.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/0",
+          "status": "PASS"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/0",
+          "status": "PASS"
+        }
+      },
+      "disposition": "PAIR_PASS_RETAINED_WITH_EXACT_CONTENT_LINEAGE",
+      "basis": [
+        "historical_matrix",
+        "exact_published_body_review_map"
+      ]
+    },
+    {
+      "id": "CC-2",
+      "local_obligation": "Make every required local level persistent and directly reachable.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/1",
+          "status": "HOLD"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/2",
+          "status": "HOLD"
+        }
+      },
+      "disposition": "ORIGINAL_CONSUMPTION_GAP_COVERED_BY_RECORDED_CASE_PAIR",
+      "basis": [
+        "evaluation",
+        "fourteen_case_pairs",
+        "publication"
+      ]
+    },
+    {
+      "id": "CC-3",
+      "local_obligation": "Support purpose, contracts, behavior, decisions, impact and maintenance.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/0",
+          "status": "PASS"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/0",
+          "status": "PASS"
+        }
+      },
+      "disposition": "PAIR_PASS_RETAINED_WITH_EXACT_CONTENT_LINEAGE",
+      "basis": [
+        "historical_matrix",
+        "exact_published_body_review_map"
+      ]
+    },
+    {
+      "id": "CC-4",
+      "local_obligation": "Demonstrate local initial build through incremental maintenance.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/2",
+          "status": "HOLD"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/3",
+          "status": "HOLD"
+        }
+      },
+      "disposition": "BLOCKED_AT_UNCOVERED_LOCAL_SCOPE",
+      "remaining_group": "update",
+      "basis": [
+        "u1",
+        "u1_m1",
+        "u1_m2",
+        "earlier_s4_scope",
+        "db9_common_controls",
+        "runtime_qual_handoff"
+      ]
+    },
+    {
+      "id": "CC-5",
+      "local_obligation": "Use coherent publication, reader verification and compatible recovery.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/3",
+          "status": "HOLD"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/4",
+          "status": "HOLD"
+        }
+      },
+      "disposition": "BLOCKED_AT_UNCOVERED_LOCAL_SCOPE",
+      "remaining_group": "recovery_and_gates",
+      "basis": [
+        "earlier_s4_scope",
+        "publication",
+        "u1",
+        "binding",
+        "db9_common_controls",
+        "runtime_qual_handoff",
+        "s2_real_permission_refusal"
+      ]
+    },
+    {
+      "id": "CC-6",
+      "local_obligation": "Reconcile observed local economics to the actual route guarantee.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/5",
+          "status": "HOLD"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/5",
+          "status": "HOLD"
+        }
+      },
+      "disposition": "BLOCKED_AT_UNCOVERED_LOCAL_SCOPE",
+      "remaining_group": "economy",
+      "basis": [
+        "scope_freeze",
+        "live",
+        "ac08_common",
+        "binding",
+        "record_correction"
+      ]
+    },
+    {
+      "id": "CC-7",
+      "local_obligation": "Dispose of local compatibility, generated surfaces and maintenance guidance.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/4",
+          "status": "HOLD"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/4",
+          "status": "HOLD"
+        }
+      },
+      "disposition": "BLOCKED_AT_UNCOVERED_LOCAL_SCOPE",
+      "remaining_group": "construction",
+      "basis": [
+        "historical_matrix",
+        "binding",
+        "publication",
+        "u1",
+        "record_correction"
+      ]
+    },
+    {
+      "id": "SC-1",
+      "local_obligation": "Pass all frozen local ownership cases without source discovery.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/1",
+          "status": "HOLD"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/2",
+          "status": "HOLD"
+        }
+      },
+      "disposition": "ORIGINAL_CONSUMPTION_GAP_COVERED_BY_RECORDED_CASE_PAIR",
+      "basis": [
+        "evaluation",
+        "fourteen_case_pairs",
+        "publication"
+      ]
+    },
+    {
+      "id": "SC-2",
+      "local_obligation": "Meet frozen routine/deep read limits with real readers.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/1",
+          "status": "HOLD"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/2",
+          "status": "HOLD"
+        }
+      },
+      "disposition": "ORIGINAL_CONSUMPTION_GAP_COVERED_BY_RECORDED_CASE_PAIR",
+      "basis": [
+        "evaluation",
+        "fourteen_case_pairs",
+        "publication"
+      ]
+    },
+    {
+      "id": "SC-3",
+      "local_obligation": "Preserve independent work and expected update closure.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/2",
+          "status": "HOLD"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/3",
+          "status": "HOLD"
+        }
+      },
+      "disposition": "BLOCKED_AT_UNCOVERED_LOCAL_SCOPE",
+      "remaining_group": "update",
+      "basis": [
+        "u1",
+        "u1_m1",
+        "u1_m2",
+        "earlier_s4_scope",
+        "db9_common_controls",
+        "runtime_qual_handoff"
+      ]
+    },
+    {
+      "id": "SC-4",
+      "local_obligation": "Report construction, review, update and read usage separately.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/5",
+          "status": "HOLD"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/5",
+          "status": "HOLD"
+        }
+      },
+      "disposition": "BLOCKED_AT_UNCOVERED_LOCAL_SCOPE",
+      "remaining_group": "economy",
+      "basis": [
+        "scope_freeze",
+        "live",
+        "ac08_common",
+        "binding",
+        "record_correction"
+      ]
+    },
+    {
+      "id": "SC-5",
+      "local_obligation": "Demonstrate coherent local reads and refusal of invalid states.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/3",
+          "status": "HOLD"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/4",
+          "status": "HOLD"
+        }
+      },
+      "disposition": "BLOCKED_AT_UNCOVERED_LOCAL_SCOPE",
+      "remaining_group": "recovery_and_gates",
+      "basis": [
+        "earlier_s4_scope",
+        "publication",
+        "u1",
+        "binding",
+        "db9_common_controls",
+        "runtime_qual_handoff",
+        "s2_real_permission_refusal"
+      ]
+    },
+    {
+      "id": "QS-1",
+      "local_obligation": "Preserve fidelity, disagreement and exact epistemic labels.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/0",
+          "status": "PASS"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/0",
+          "status": "PASS"
+        }
+      },
+      "disposition": "PAIR_PASS_RETAINED_WITH_EXACT_CONTENT_LINEAGE",
+      "basis": [
+        "historical_matrix",
+        "exact_published_body_review_map"
+      ]
+    },
+    {
+      "id": "QS-2",
+      "local_obligation": "Provide concise actionable guides and useful bounded index entries.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/0",
+          "status": "PASS"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/0",
+          "status": "PASS"
+        }
+      },
+      "disposition": "PAIR_PASS_RETAINED_WITH_EXACT_CONTENT_LINEAGE",
+      "basis": [
+        "historical_matrix",
+        "exact_published_body_review_map"
+      ]
+    },
+    {
+      "id": "QS-3",
+      "local_obligation": "Use only justified existing-Atlas mechanisms.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/4",
+          "status": "HOLD"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/6",
+          "status": "PASS"
+        }
+      },
+      "disposition": "BLOCKED_AT_UNCOVERED_LOCAL_SCOPE",
+      "remaining_group": "construction",
+      "basis": [
+        "historical_matrix",
+        "binding",
+        "publication",
+        "u1",
+        "record_correction"
+      ],
+      "retained_partial_pass": "Historic J2 design scope, recorded at /criterion_groups/6."
+    },
+    {
+      "id": "QS-4",
+      "local_obligation": "Retain repository boundaries, generated discipline and safe persistence.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/3",
+          "status": "HOLD"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/4",
+          "status": "HOLD"
+        }
+      },
+      "disposition": "BLOCKED_AT_UNCOVERED_LOCAL_SCOPE",
+      "remaining_group": "recovery_and_gates",
+      "basis": [
+        "earlier_s4_scope",
+        "publication",
+        "u1",
+        "binding",
+        "db9_common_controls",
+        "runtime_qual_handoff",
+        "s2_real_permission_refusal"
+      ]
+    },
+    {
+      "id": "QS-5",
+      "local_obligation": "Use fixed independent semantic bar and actual controls with bounded proof.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/6",
+          "status": "HOLD"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/4",
+          "status": "HOLD"
+        }
+      },
+      "disposition": "BLOCKED_AT_UNCOVERED_LOCAL_SCOPE",
+      "remaining_group": "sealed_local_completion",
+      "basis": [
+        "historical_final_j1",
+        "historical_final_j2",
+        "historical_matrix",
+        "scope_freeze",
+        "record_correction",
+        "publication"
+      ]
+    },
+    {
+      "id": "QS-6",
+      "local_obligation": "Reuse preserved context/completions and record bounded work honestly.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/5",
+          "status": "HOLD"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/5",
+          "status": "HOLD"
+        }
+      },
+      "disposition": "BLOCKED_AT_UNCOVERED_LOCAL_SCOPE",
+      "remaining_group": "economy",
+      "basis": [
+        "scope_freeze",
+        "live",
+        "ac08_common",
+        "binding",
+        "record_correction"
+      ]
+    },
+    {
+      "id": "DOD-1",
+      "local_obligation": "Link every local CC/SC disposition to actual evidence and decisions.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/6",
+          "status": "HOLD"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/7",
+          "status": "HOLD"
+        }
+      },
+      "disposition": "BLOCKED_AT_UNCOVERED_LOCAL_SCOPE",
+      "remaining_group": "sealed_local_completion",
+      "basis": [
+        "historical_final_j1",
+        "historical_final_j2",
+        "historical_matrix",
+        "scope_freeze",
+        "record_correction",
+        "publication"
+      ]
+    },
+    {
+      "id": "DOD-2",
+      "local_obligation": "Review applicable invariants/QS and demonstrate rejecting controls.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/6",
+          "status": "HOLD"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/7",
+          "status": "HOLD"
+        }
+      },
+      "disposition": "BLOCKED_AT_UNCOVERED_LOCAL_SCOPE",
+      "remaining_group": "sealed_local_completion",
+      "basis": [
+        "historical_final_j1",
+        "historical_final_j2",
+        "historical_matrix",
+        "scope_freeze",
+        "record_correction",
+        "publication"
+      ]
+    },
+    {
+      "id": "DOD-3",
+      "local_obligation": "Verify accepted local consumption and end-to-end maintenance/publication use.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/6",
+          "status": "HOLD"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/7",
+          "status": "HOLD"
+        }
+      },
+      "disposition": "BLOCKED_AT_UNCOVERED_LOCAL_SCOPE",
+      "remaining_group": "sealed_local_completion",
+      "basis": [
+        "historical_final_j1",
+        "historical_final_j2",
+        "historical_matrix",
+        "scope_freeze",
+        "record_correction",
+        "publication"
+      ]
+    },
+    {
+      "id": "DOD-4",
+      "local_obligation": "Reconcile actual local scoped gates without promoting unrun gates.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/6",
+          "status": "HOLD"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/7",
+          "status": "HOLD"
+        }
+      },
+      "disposition": "BLOCKED_AT_UNCOVERED_LOCAL_SCOPE",
+      "remaining_group": "sealed_local_completion",
+      "basis": [
+        "historical_final_j1",
+        "historical_final_j2",
+        "historical_matrix",
+        "scope_freeze",
+        "record_correction",
+        "publication"
+      ]
+    },
+    {
+      "id": "DOD-5",
+      "local_obligation": "Reconcile all authorized new visible usage and unresolved requests.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/5",
+          "status": "HOLD"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/7",
+          "status": "HOLD"
+        }
+      },
+      "disposition": "BLOCKED_AT_UNCOVERED_LOCAL_SCOPE",
+      "remaining_group": "economy",
+      "basis": [
+        "scope_freeze",
+        "live",
+        "ac08_common",
+        "binding",
+        "record_correction"
+      ]
+    },
+    {
+      "id": "DOD-6",
+      "local_obligation": "Deliver accurate guides, local compatibility/preservation and complete independent review.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/6",
+          "status": "HOLD"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/7",
+          "status": "HOLD"
+        }
+      },
+      "disposition": "BLOCKED_AT_UNCOVERED_LOCAL_SCOPE",
+      "remaining_group": "sealed_local_completion",
+      "basis": [
+        "historical_final_j1",
+        "historical_final_j2",
+        "historical_matrix",
+        "scope_freeze",
+        "record_correction",
+        "publication"
+      ]
+    },
+    {
+      "id": "DOD-7",
+      "local_obligation": "Report honest local completion and governed sealed transport.",
+      "historical_pair": {
+        "j1": {
+          "group_pointer": "/criterion_groups/6",
+          "status": "HOLD"
+        },
+        "j2": {
+          "group_pointer": "/criterion_groups/7",
+          "status": "HOLD"
+        }
+      },
+      "disposition": "BLOCKED_AT_UNCOVERED_LOCAL_SCOPE",
+      "remaining_group": "sealed_local_completion",
+      "basis": [
+        "historical_final_j1",
+        "historical_final_j2",
+        "historical_matrix",
+        "scope_freeze",
+        "record_correction",
+        "publication"
+      ]
+    }
+  ],
+  "common_runtime_reuse": {
+    "runtime_ci": "db9b4235022c4df32fe3bfd4faeea8adcd69abb7",
+    "s2_runtime": "9b0188b2be5ea69638dff8a44e3e931b4d6d8b10",
+    "exact_source_trees": {
+      "modules/atlas/packages/adapter-io/src": "507c2f60c0b6459392947d44f18dc49872c9d3c6",
+      "modules/atlas/packages/knowledge/src": "71ca5101dedd828834fa0826ee0c7502919ede87",
+      "modules/atlas/packages/kernel/src": "efefbf38cf12987a782b9770a1315e8906af57bf"
+    },
+    "hosted_run": 43343953480,
+    "covered_shared_cases": [
+      "NR1-01",
+      "NR1-02",
+      "NR1-03",
+      "NR1-04",
+      "HO-02"
+    ],
+    "scope": "Compatible source-tree evidence for the listed Atlas common cases. Exact S2-specific effects and reviewer applicability remain tied to the local published candidate."
+  }
+}
