@@ -273,7 +273,9 @@ export function ActivityQuarantine(props: { query: string }) {
           </>}
         </Show>
       </Show>
-      <Show when={supported()}>
+      <Show when={supported()} fallback={
+        <div class="mx-empty" role="status"><strong>{language.t("orchestra.monitor.quarantineUnsupported")}</strong></div>
+      }>
       <>
       <div class="activity-section-heading">
         <p class="mx-note">{language.t("orchestra.monitor.quarantineSource")}</p>
@@ -289,9 +291,6 @@ export function ActivityQuarantine(props: { query: string }) {
           </div>
         </Show>
       </div>
-      <Show when={!supported()}>
-        <div class="mx-empty" role="status"><strong>{language.t("orchestra.monitor.quarantineUnsupported")}</strong></div>
-      </Show>
       <Show when={supported() && !scope()}>
         <div class="mx-empty" role="status"><strong>{language.t("orchestra.monitor.quarantineSidecarUnavailable")}</strong></div>
       </Show>
