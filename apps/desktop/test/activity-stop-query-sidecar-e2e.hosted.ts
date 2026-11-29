@@ -1,4 +1,5 @@
 import assert from "node:assert/strict"
+import { createHash } from "node:crypto"
 import { createServer, request } from "node:http"
 import { chmod, chown, copyFile, lstat, mkdir, readFile, rm, writeFile } from "node:fs/promises"
 import { dirname, join } from "node:path"
@@ -26,8 +27,8 @@ function requireHostedEnvironment() {
   if (process.platform !== "linux" || missing.length || process.env.ORCHESTRA_ACTIVITY_SIDECAR_CI !== "1" || process.env.CI !== "true" ||
     process.env.ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER !== "strict" || process.getuid?.() !== 0 || !process.env.ACTIVITY_CUSTODY_CLI || !process.env.ACTIVITY_ARM_UID || !process.env.ACTIVITY_ARM_GID)
     throw new Error(`Linux sidecar qualification requires the hosted non-root runner, strict Omni, Xvfb, and native runtime; missing=${missing.join(",")}`)
-  if (!Bun.which("xdotool"))
-    throw new Error("Linux sidecar qualification requires xdotool for real native confirmation controls")
+  if (!Bun.which("xdotool") || !Bun.which("xwd"))
+    throw new Error("Linux sidecar qualification requires xdotool and xwd for native confirmation")
 }
 
 async function parent() {
@@ -127,12 +128,16 @@ os.execv(sys.argv[4], sys.argv[4:])`
     const stdout = new Response(child.stdout).text()
     const stderr = new Response(child.stderr).text()
     let dialogsDone = false
-    const dialogs = handleNativeDialogs(() => dialogsDone, join(root, "dialog-request.json"))
+    const dialogs = handleNativeDialogs(() => dialogsDone, root).catch((error: unknown) => {
+      child.kill("SIGKILL")
+      return error
+    })
     const timer = setTimeout(() => child.kill("SIGKILL"), 165_000)
     const status = await child.exited
     clearTimeout(timer)
     dialogsDone = true
-    await dialogs
+    const dialogError = await dialogs
+    if (dialogError) throw dialogError
     if (status !== 0)
       throw new Error(`Electron sidecar fixture failed (${status}):\n${await stderr}\n${await stdout}`)
     const resultText = await readFile(reportPath, "utf8").catch(async (error) => {
@@ -286,6 +291,7 @@ async function child() {
   let dialogStep = 0
   try {
     await owned.health.wait
+    console.log("Protected Stop sidecar accepted its bootstrap")
     childStage = "register-ipc-and-window"
     assert.equal(await owned.probeActivityApproval(), true, "private activity channel must verify its signed stdin challenge")
     registerActivityArmIpc({ ipcMain, BrowserWindow, dialog: { ...dialog, showMessageBox: async (dialogWindow, options) => {
@@ -293,6 +299,7 @@ async function child() {
       await writeFile(join(root, "query-dialog-detail.txt"), options.detail ?? "")
       await writeFile(join(root, "dialog-request.json"), JSON.stringify({ step: dialogStep, title: options.title,
         button: dialogStep === 1 ? "default" : "confirm" }))
+      await waitFor(() => lstat(join(root, `dialog-ready-${dialogStep}`)).catch(() => undefined), "native dialog observer")
       return dialog.showMessageBox(dialogWindow, options)
     } }, rendererDevURL: rendererURL, getOwned: () => owned })
     window = new BrowserWindow({
@@ -334,6 +341,7 @@ async function child() {
       return value?.selected.some((item) => item.recordID === selected.recordID) &&
         value.kept.some((item) => item.recordID === kept.recordID) ? value : undefined
     }, "real isolated cohort enrollment")
+    console.log("Protected Stop preview contains the enrolled selected and kept members")
     assert.equal(preview.selected.length, 1)
     assert.equal(preview.kept.length, 1)
     assert.equal(await window.webContents.executeJavaScript(`window.api.stopActivityQuery(window.fixtureServer, "query-selected")`), undefined,
@@ -396,10 +404,10 @@ async function readMemberIdentity(pid: number) {
   return { pid, state, startTime, uid }
 }
 
-async function handleNativeDialogs(stopping: () => boolean, requestPath: string) {
+async function handleNativeDialogs(stopping: () => boolean, root: string) {
   let handledStep = 0
   while (!stopping()) {
-    const request = await readFile(requestPath, "utf8")
+    const request = await readFile(join(root, "dialog-request.json"), "utf8")
       .then((value) => JSON.parse(value) as { step: number; title: string; button: "default" | "confirm" })
       .catch(() => undefined)
     if (request && request.step > handledStep) {
@@ -407,12 +415,29 @@ async function handleNativeDialogs(stopping: () => boolean, requestPath: string)
       const id = found.status === 0 ? found.stdout.trim().split("\n").at(-1) : undefined
       if (id) {
         await runCommand("xdotool", ["windowfocus", "--sync", id])
+        const baseline = await westonFrame(id)
+        await writeFile(join(root, `dialog-ready-${request.step}`), "", { flag: "wx" })
+        let previous = baseline
+        await waitFor(async () => {
+          const frame = await westonFrame(id)
+          const painted = frame !== baseline && frame === previous
+          previous = frame
+          return painted ? true : undefined
+        }, "native Stop dialog to paint")
         await runCommand("xdotool", request.button === "default" ? ["key", "Return"] : ["key", "Tab", "Return"])
         handledStep = request.step
       }
     }
     await delay(100)
   }
+}
+
+async function westonFrame(window: string) {
+  const capture = Bun.spawn(["xwd", "-silent", "-id", window], { stdout: "pipe", stderr: "inherit" })
+  const image = await new Response(capture.stdout).arrayBuffer()
+  assert.equal(await capture.exited, 0, "could not capture the outer Weston window")
+  assert.ok(image.byteLength > 100_000)
+  return createHash("sha256").update(new Uint8Array(image)).digest("hex")
 }
 
 async function commandOutput(file: string, args: string[]) {

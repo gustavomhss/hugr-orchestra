@@ -108,9 +108,9 @@ jobs:
         run: bun run install-electron
       - name: Install X11 fixture tools
         run: |
-          if ! command -v xdotool >/dev/null || ! command -v xvfb-run >/dev/null; then
+          if ! command -v xdotool >/dev/null || ! command -v xvfb-run >/dev/null || ! command -v xwd >/dev/null; then
             sudo apt-get update -qq
-            sudo apt-get install -y -qq xdotool xvfb
+            sudo apt-get install -y -qq xdotool xvfb x11-apps
           fi
       - name: Enable the Chromium sandbox on the runner
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
