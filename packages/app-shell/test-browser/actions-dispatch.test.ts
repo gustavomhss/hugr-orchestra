@@ -39,14 +39,15 @@ function submit(host: Element) {
 
 /** Render real dialogs; inject only native reads and command submission, never Solid or eligibility. */
 function dialogFixture(options: { dialog?: Dialog; deferred?: boolean; provider?: Actions.ProviderKind; conclusion?: string
-  deny?: "run.retry" | "run.retryFailed"; dir?: "ltr" | "rtl"; dispatchRef?: string; api?: ReturnType<typeof fixture>["api"] } = {}) {
+  deny?: "run.retry" | "run.retryFailed"; dir?: "ltr" | "rtl"; dispatchRef?: string; workflow?: Actions.Workflow; api?: ReturnType<typeof fixture>["api"] } = {}) {
+  const selected = options.workflow ?? workflow
   const [state, setState] = createStore({ ...initial(), binding: { ...binding, provider: options.provider === "gitlab"
     ? { kind: "gitlab" as const, hostname: "gitlab.com", apiOrigin: "https://gitlab.com" } : binding.provider } })
-  setState({ workflows: { status: "ready", value: { items: [{ ...workflow, defaultRef: options.dispatchRef ?? workflow.defaultRef }], capturedAt: 1 } },
+  setState({ workflows: { status: "ready", value: { items: [{ ...selected, defaultRef: options.dispatchRef ?? selected.defaultRef }], capturedAt: 1 } },
     capabilities: { status: "ready", value: (["run.retry", "run.retryFailed"] as const)
       .map((operation) => ({ operation, state: operation === options.deny ? "unavailable" as const : "available" as const, observedAt: 1 })) },
     run: { status: "ready", value: { ...run, conclusion: options.conclusion ?? run.conclusion } },
-    dialog: options.dialog ?? { kind: "dispatch", workflowID: workflow.id } })
+    dialog: options.dialog ?? { kind: "dispatch", workflowID: selected.id } })
   const requests: { workflowID: string; ref: string; signal: AbortSignal; response: ReturnType<typeof deferred<Actions.Graph>> }[] = []
   const submitted: unknown[] = []
   const owner = createRequestOwner()
@@ -101,26 +102,30 @@ function editRef(host: Element, value: string) {
 }
 
 describe("Actions dispatch DOM", () => {
-  test("GitHub dispatch submits the reviewed workflow once and closing the confirmation submits nothing", async () => {
+  ;(["github", "gitlab"] as const).forEach((provider) => test(`${provider} dispatch submits the reviewed workflow once and closing the confirmation submits nothing`, async () => {
+    const selected = provider === "github" ? workflow : { ...workflow, id: "gitlab:project:1234:pipeline", path: ".gitlab-ci.yml", state: "configured" }
     const ref = "main"
-    const dispatchPath = `/api/actions/workflow/${binding.id}/${workflow.id}/dispatch`
-    using http = fixture("github", (request) => {
+    const dispatchPath = `/api/actions/workflow/${binding.id}/${encodeURIComponent(selected.id)}/dispatch`
+    using http = fixture(provider, (request) => {
       if (request.method !== "POST" || new URL(request.url).pathname !== dispatchPath) return
       const prepared = http.receipts.at(-1)
       if (!prepared) throw new Error("Missing prepared dispatch receipt")
       return located({ operation: { ...prepared, state: "accepted", result: { runID: "9101" } } })
     })
-    using scope = dialogFixture({ deferred: true, dispatchRef: ref, api: http.api })
+    using scope = dialogFixture({ provider, workflow: selected, deferred: true, dispatchRef: ref, api: http.api })
     const dialog = control<HTMLDialogElement>(scope.host, "dialog")
     const review = async (index: number) => {
       await Bun.sleep(0)
       expect(scope.requests).toHaveLength(index + 1)
       const inspection = scope.requests[index]
-      expect(inspection).toMatchObject({ workflowID: workflow.id, ref })
-      inspection.response.resolve({ ...graph(ref), triggers: { workflow_dispatch: {} } })
+      expect(inspection).toMatchObject({ workflowID: selected.id, ref })
+      inspection.response.resolve({ ...graph(ref), source: { ...graph(ref).source, path: selected.path },
+        ...(provider === "github" ? { triggers: { workflow_dispatch: {} } } : { header: { spec: { inputs: {} } } }) })
       await Bun.sleep(0)
       expect(dialog.open).toBe(true)
-      expect(control(dialog, "#actions-dialog-title").textContent).toBe("orchestra.actions.dispatchWorkflow(CI)")
+      expect(control(dialog, "#actions-dialog-title").textContent).toBe(provider === "github"
+        ? "orchestra.actions.dispatchWorkflow(CI)" : "orchestra.actions.dispatchPipeline")
+      expect(control(dialog, "#actions-dialog-detail").textContent).toBe(`orchestra.actions.dispatchDetail.${provider}`)
       expect(control<HTMLInputElement>(dialog, 'input[name="ref"]').value).toBe(ref)
       expect(control<HTMLButtonElement>(dialog, 'button[type="submit"]').disabled).toBe(false)
       expect(http.requests).toEqual([])
@@ -133,14 +138,16 @@ describe("Actions dispatch DOM", () => {
     expect(dialog.open).toBe(false)
     expect(scope.submitted).toEqual([])
     expect(http.requests).toEqual([])
+    expect(http.intents).toEqual([])
+    expect(http.receipts).toEqual([])
 
-    scope.model.dialog({ kind: "dispatch", workflowID: workflow.id })
+    scope.model.dialog({ kind: "dispatch", workflowID: selected.id })
     await review(1)
     submit(scope.host)
     submit(scope.host)
     expect(scope.submitted).toHaveLength(1)
     await scope.submission
-    const target = { workflowID: workflow.id, path: workflow.path, ref }
+    const target = { workflowID: selected.id, path: selected.path, ref }
     expect(http.intents).toHaveLength(1)
     expect(http.intents[0]).toMatchObject({
       kind: "workflow.dispatch",
@@ -153,10 +160,10 @@ describe("Actions dispatch DOM", () => {
       ["POST", `/api/actions/operation/${binding.id}`],
       ["POST", dispatchPath],
     ])
-    expect(await http.requests[2].json()).toMatchObject({ id: "aop_native", input: { provider: "github", ref } })
+    expect(await http.requests[2].json()).toMatchObject({ id: "aop_native", input: { provider, ref } })
     expect(scope.state.operation).toMatchObject({ id: "aop_native", target, state: "accepted", result: { runID: "9101" } })
     expect(scope.state.dialog).toBeUndefined()
-  })
+  }))
 
   ;(["ltr", "rtl"] as const).forEach((dir) => test(`${dir}: whitespace-only ref edit preserves typed controls, choices and submitted values`, async () => {
     using scope = dialogFixture({ dir })
