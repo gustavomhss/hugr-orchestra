@@ -39,13 +39,18 @@ test("preview contains the exact complete distinct active Apply Out set", async 
   await Effect.runPromise(Effect.gen(function* () {
     const database = yield* Database.Service
     yield* Effect.promise(() => seed(database, directory.path))
+    const request = { approvalID: ids.approval, targetID: ids.target, generation: "1" }
+    const restore = ActivityRestoreService.make(database, { authority: {
+      inspect: () => Effect.succeed("absent"), prepare: () => Effect.die("must be fenced"),
+    } })
+    expect((yield* restore.state()).rows).toMatchObject([{ targetID: ids.target, outcome: "Out" }])
+    expect(yield* restore.preview(request)).toMatchObject(request)
     const ledger = ActivityEmptyLedger.make(database, { now: () => 10, empty: async () => "Unknown" })
     const preview = yield* ledger.preview()
     expect(preview?.targets.map((target) => target.targetID)).toEqual([ids.target])
     expect(yield* ledger.confirm({ previewID: preview!.previewID })).toMatchObject({ outcome: "Unknown", targets: [{ targetID: ids.target }] })
-    const restore = ActivityRestoreService.make(database, { authority: { prepare: () => Effect.die("must be fenced") } })
     expect((yield* restore.state()).rows).toMatchObject([{ targetID: ids.target, outcome: "Unknown" }])
-    expect(yield* restore.preview({ approvalID: ids.approval, targetID: ids.target, generation: "1" })).toBeUndefined()
+    expect(yield* restore.preview(request)).toBeUndefined()
   }).pipe(Effect.provide(Database.layerFromPath(path.join(directory.path, "activity.sqlite"))), Effect.scoped))
 })
 
