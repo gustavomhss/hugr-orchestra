@@ -1038,7 +1038,9 @@ async function child() {
       assert.deepEqual(shownDialog.buttons, ["Cancel", title])
       assert.equal(shownDialog.defaultId, 0)
       assert.equal(shownDialog.cancelId, 0)
-      assert.ok(String(shownDialog.detail).includes(`ID: ${item.id}`))
+      assert.ok(String(shownDialog.detail).includes(`ID: ${JSON.stringify(item.id)}`))
+      assert.ok(String(shownDialog.detail).includes(`Source: ${JSON.stringify(restore ? artifactMoved : artifactSource)}`))
+      assert.ok(String(shownDialog.detail).includes(`Destination: ${JSON.stringify(restore ? artifactSource : artifactMoved)}`))
     }
     const moveAction = async (direction: ActivityMove.Direction, mode: "cancel" | "confirm") => {
       console.log(`Activity Monitor ${direction} ${mode} started`)
@@ -1152,6 +1154,7 @@ async function handleDialogs(session: string, source: string, emptySource: strin
   let handled = 0
   let emptyIdentity: string | undefined
   let artifactIdentity: { dev: bigint; ino: bigint } | undefined
+  const moveProof: { direction: ActivityMove.Direction; mode: "confirm" | "cancel"; identity: string; state: "Original" | "Moved" | "Restored" }[] = []
   while (!signal.aborted) {
     if (await lstat(join(session, "create-empty-source")).catch(() => undefined)) {
       await rm(join(session, "create-empty-source"))
