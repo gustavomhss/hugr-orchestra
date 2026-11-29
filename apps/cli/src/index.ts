@@ -20,6 +20,7 @@ const Handlers = Runtime.handlers(Commands, {
     list: () => import("./commands/handlers/session/list"),
     delete: () => import("./commands/handlers/session/delete"),
   },
+  genesis: () => import("./commands/handlers/genesis"),
   models: () => import("./commands/handlers/models"),
   upgrade: () => import("./commands/handlers/upgrade"),
   uninstall: () => import("./commands/handlers/uninstall"),
