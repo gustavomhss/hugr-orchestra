@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { createServer, request } from "node:http"
-import { chmod, chown, copyFile, lstat, mkdir, open, readFile, readdir, rename, rm, utimes, writeFile } from "node:fs/promises"
+import { chmod, chown, copyFile, lstat, mkdir, mkdtemp, open, readFile, readdir, rename, rm, utimes, writeFile } from "node:fs/promises"
 import { createHash } from "node:crypto"
 import { createRequire } from "node:module"
 import { dirname, join } from "node:path"
@@ -687,10 +687,13 @@ async function runPackagedActivity(input: {
     await assert.rejects(lstat(placement === "Moved" ? source : destination), { code: "ENOENT" })
   }
 
+  // Electron's single-instance socket and the sidecar's sockets must fit the Linux Unix-domain address limit.
+  const profileHome = await mkdtemp("/tmp/activity-")
+  await chown(profileHome, input.uid, input.gid)
   const app = Bun.spawn([python, "-c", input.launcher, input.credential, String(input.uid), String(input.gid), input.executable,
     "--ozone-platform=wayland", "--disable-gpu", "--remote-debugging-address=127.0.0.1", "--remote-debugging-port=0"], {
-    cwd: input.home, stdout: "inherit", stderr: "pipe", env: {
-      PATH: process.env.PATH, HOME: input.home, TMPDIR: input.home, LANG: "C.UTF-8", DBUS_SESSION_BUS_ADDRESS: process.env.DBUS_SESSION_BUS_ADDRESS,
+    cwd: profileHome, stdout: "inherit", stderr: "pipe", env: {
+      PATH: process.env.PATH, HOME: profileHome, TMPDIR: profileHome, LANG: "C.UTF-8", DBUS_SESSION_BUS_ADDRESS: process.env.DBUS_SESSION_BUS_ADDRESS,
       XDG_SESSION_TYPE: "wayland", XDG_RUNTIME_DIR: input.home, WAYLAND_DISPLAY: input.wayland, GDK_BACKEND: "wayland",
       ORCHESTRA_TEST_ONBOARDING: "1", ORCHESTRA_INHERIT_CREDENTIALS: "0", ORCHESTRA_DISABLE_MODELS_FETCH: "1",
       ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "strict", ORCHESTRA_PRINT_LOGS: "1", ORCHESTRA_LOG_LEVEL: "INFO",
@@ -706,7 +709,7 @@ async function runPackagedActivity(input: {
   })()
   try {
     const port = await waitFor("isolated packaged Electron renderer endpoint", async () => {
-      if (app.exitCode !== null || app.signalCode !== null) throw new Error(`Packaged Desktop exited: ${diagnostics.tail}`)
+      if (app.exitCode !== null || app.signalCode !== null) throw new Error(`Packaged Desktop exited before renderer startup (${app.exitCode ?? app.signalCode})`)
       return diagnostics.port
     }, 120_000)
     assert.equal(await processUID(app.pid), input.uid, "Packaged Desktop must run with the ordinary fixture UID")
@@ -775,9 +778,9 @@ async function runPackagedActivity(input: {
     }
   } catch (error) {
     console.error("Packaged Desktop diagnostics", redactLog(diagnostics.tail.replace(/ws:\/\/127\.0\.0\.1:[^\s]+/g, "[loopback DevTools]")))
-    const profiles = await readdir(input.home)
+    const profiles = await readdir(profileHome)
     for (const profile of profiles.filter((name) => /^orchestra-onboarding-[a-f0-9-]+$/.test(name))) {
-      const logs = join(input.home, profile, "desktop", "logs")
+      const logs = join(profileHome, profile, "desktop", "logs")
       const run = (await readdir(logs).catch(() => [])).sort().at(-1)
       if (!run) continue
       for (const name of ["main.log", "server.log", "renderer.log"]) {
@@ -790,7 +793,8 @@ async function runPackagedActivity(input: {
     if (app.exitCode === null && app.signalCode === null) app.kill("SIGTERM")
     if (!await Promise.race([app.exited.then(() => true), delay(8_000, false, { ref: false })])) app.kill("SIGKILL")
     await app.exited
-    await stderr
+    await Promise.race([stderr, delay(4_000)])
+    await rm(profileHome, { recursive: true, force: true })
   }
 }
 
