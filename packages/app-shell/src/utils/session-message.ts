@@ -346,14 +346,25 @@ function assistantMessage(
   }
 }
 
+function hasVisibleText(text: string) {
+  for (let index = 0; index < text.length; index++) {
+    const code = text.charCodeAt(index)
+    if (code !== 32 && code !== 9 && code !== 10 && code !== 13) return true
+  }
+  return false
+}
+
+const toolParts = new WeakMap<SessionMessageAssistantTool, ToolPart>()
+
 function assistantParts(sessionID: string, message: SessionMessageAssistant): Part[] {
   const ordinals = { text: 0, reasoning: 0 }
   return message.content.flatMap((content): Part[] => {
     if (content.type === "text") {
-      const part = textPart(sessionID, message.id, ordinals.text++, content.text, undefined, content.id)
-      return content.text.trim() ? [part] : []
+      if (!hasVisibleText(content.text)) return []
+      return [textPart(sessionID, message.id, ordinals.text++, content.text, undefined, content.id)]
     }
     if (content.type === "reasoning") {
+      if (!hasVisibleText(content.text)) return []
       const part: Part = {
         id: sessionMessagePartID(message.id, "reasoning", ordinals.reasoning++, content.id),
         sessionID,
@@ -366,10 +377,18 @@ function assistantParts(sessionID: string, message: SessionMessageAssistant): Pa
           end: content.time?.completed,
         },
       }
-      return content.text.trim() ? [part] : []
+      return [part]
     }
-    return [toolPart(sessionID, message.id, content)]
+    return [cachedToolPart(sessionID, message.id, content)]
   })
+}
+
+function cachedToolPart(sessionID: string, messageID: string, tool: SessionMessageAssistantTool) {
+  const cached = toolParts.get(tool)
+  if (cached && cached.sessionID === sessionID && cached.messageID === messageID) return cached
+  const part = toolPart(sessionID, messageID, tool)
+  toolParts.set(tool, part)
+  return part
 }
 
 function textPart(sessionID: string, messageID: string, ordinal: number, text: string, synthetic?: boolean, canonical?: string): Part {

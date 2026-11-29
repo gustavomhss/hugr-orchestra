@@ -1,6 +1,7 @@
 export * as InstructionContext from "./instruction-context"
 
 import { Array, Effect, Layer, Option, Schema } from "effect"
+import { stat } from "node:fs/promises"
 import { basename, dirname, extname, isAbsolute, join, parse, relative, resolve, sep } from "path"
 import { Config } from "./config"
 import { ConfigMarkdown } from "./config/markdown"
@@ -90,6 +91,8 @@ const makeLayer = (protectedDirectories: ReadonlySet<string> = new Set()) => Lay
       }
     })
 
+    let observed: { signature: string; hosted: boolean; files: ReadonlyArray<File> } | undefined
+
     const observe = Effect.fn("InstructionContext.observe")(function* () {
       // Protected custody locations admit native documents but do not expose project instruction files.
       const protectedLocation = protectedDirectories.has(location.directory)
@@ -113,6 +116,18 @@ const makeLayer = (protectedDirectories: ReadonlySet<string> = new Set()) => Lay
       const globalAgents = yield* fs.resolve(join(global.config, "AGENTS.md"))
       const paths = Array.dedupe([globalAgents, ...discovered, ...configured.paths])
       const agents = new Set([globalAgents, ...discovered, ...configured.agents])
+      const signature = (yield* Effect.promise(() =>
+        Promise.all(
+          paths.map((path) =>
+            stat(path).then(
+              (info) => `${path}\0${info.mtimeMs}\0${info.size}`,
+              () => `${path}\0missing`,
+            ),
+          ),
+        ),
+      )).join("\n")
+      const hosted = turn?.hosted === true
+      if (observed?.signature === signature && observed.hosted === hosted) return observed.files
       const files = yield* Effect.forEach(
         paths,
         (path) =>
@@ -134,8 +149,13 @@ const makeLayer = (protectedDirectories: ReadonlySet<string> = new Set()) => Lay
       if (files.some((file, index) => file === undefined && (discovered.has(paths[index]) || configured.paths.includes(paths[index]))))
         return SystemContext.unavailable
       const admitted = files.filter((file): file is File => file !== undefined)
-      if (!turn?.hosted) return admitted
-      return yield* withImports(admitted, [...discoveredFiles, ...configured.aliases], importRoot, global.home, fs)
+      if (!hosted) {
+        observed = { signature, hosted, files: admitted }
+        return admitted
+      }
+      const imported = yield* withImports(admitted, [...discoveredFiles, ...configured.aliases], importRoot, global.home, fs)
+      observed = { signature, hosted, files: imported }
+      return imported
     })
 
     yield* registry.register({

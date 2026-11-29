@@ -50,6 +50,11 @@ function heal(text: string) {
   return remend(text, { linkMode: "text-only" })
 }
 
+function suffixStaysInTail(suffix: string) {
+  if (suffix.includes("\n\n") || suffix.includes("]:")) return false
+  return !/^[ \t]{0,3}(?:#{1,6}[ \t]|[-*+][ \t]|\d+[.)][ \t]|>|```|~~~|---|\*\*\*|___)/m.test(suffix)
+}
+
 export function stream(text: string, live: boolean): Block[] {
   if (!live) return completedProjection(text).blocks
   if (refs(text)) return [{ raw: text, src: heal(text), mode: "live" }] satisfies Block[]
@@ -106,6 +111,10 @@ export function project(previous: Projection | undefined, text: string, live: bo
   if (!previous || !text.startsWith(previous.text)) return { text, blocks: stream(text, live) }
   const tail = previous.blocks.at(-1)
   const suffix = text.slice(previous.text.length)
+  if (tail?.mode === "live" && suffix && suffixStaysInTail(suffix)) {
+    const raw = tail.raw + suffix
+    return { text, blocks: [...previous.blocks.slice(0, -1), { raw, src: heal(raw), mode: "live" }] }
+  }
   if (!suffix || tail?.mode !== "code" || tail.complete || closesFence(tail.raw, suffix))
     return { text, blocks: stream(text, live) }
   return {

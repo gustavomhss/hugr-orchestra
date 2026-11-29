@@ -149,6 +149,15 @@ describe("markdown stream", () => {
     })
   })
 
+  test("appends a token to the open paragraph without relexing frozen blocks", () => {
+    const live = project(undefined, "# Plan\n\nFinished paragraph.\n\nStill writing", true)
+    const next = project(live, `${live.text} more`, true)
+
+    expect(next.blocks[0]).toBe(live.blocks[0])
+    expect(next.blocks[1]).toBe(live.blocks[1])
+    expect(next.blocks[2]).toEqual({ raw: "Still writing more", src: "Still writing more", mode: "live" })
+  })
+
   test("finalizes only the live tail when streaming stops", () => {
     const live = project(undefined, "# Plan\n\nFinished paragraph.\n\n- final item", true)
     const final = project(live, live.text, false)
