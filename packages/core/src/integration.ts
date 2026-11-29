@@ -397,8 +397,8 @@ export const locationLayer = Layer.effect(
         if (!entry) return undefined
         return project(entry, resolveConnections(entry, yield* credentials.list(id)))
       }),
-      list: Effect.fn("Integration.list")(function* () {
-        const saved = Map.groupBy(yield* credentials.all(), (credential) => credential.integrationID)
+      list: Effect.fn("Integration.list")(function* (loaded?: ReadonlyArray<Credential.Info>) {
+        const saved = Map.groupBy(loaded ?? (yield* credentials.all()), (credential) => credential.integrationID)
         return Array.from(state.get().integrations.values(), (entry) =>
           project(entry, resolveConnections(entry, saved.get(entry.ref.id) ?? [])),
         ).toSorted((a, b) => a.name.localeCompare(b.name))
