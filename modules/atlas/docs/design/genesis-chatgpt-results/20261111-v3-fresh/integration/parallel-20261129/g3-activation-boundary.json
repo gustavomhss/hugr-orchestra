@@ -1,0 +1,60 @@
+{
+  "schema": "genesis-root-g3-composition-boundary/v1",
+  "root_revision": "45b6d1a8f60c0f7bf1318581d41217a26230aaef",
+  "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "registry_sha256": "8364183100cd3e613d66c1a9cd3a7ba16ff8ab2509d5377d9f9c67be2e6f66b5",
+  "registry_custody": {
+    "scopes": 5,
+    "artifacts": 190,
+    "observed_input_keys": 8435
+  },
+  "existing_s4_candidate": "b31a6c40e444dff85d15e7b49aabb96107df26ec3ff224ac36756c672cc4da6a",
+  "candidate_relocation": {
+    "changed_fields": [
+      "repo_root"
+    ],
+    "new_diagnostic_identity": "b1f541733ca766772ba99dd744265467f81cd703ad2f37a44e1865ea554e2c73",
+    "published_with_existing_approvals": false,
+    "receipt": {
+      "exit": 1,
+      "stdout": null,
+      "stderr": {
+        "kind": "error",
+        "error": "native-candidate-drift: prepare again and obtain new exact binding decisions"
+      }
+    }
+  },
+  "union_tracker_as_native_prepared": {
+    "exit": 1,
+    "stdout": null,
+    "stderr": {
+      "kind": "error",
+      "error": "native-prepared-schema"
+    }
+  },
+  "concurrent_separate_process_reads": {
+    "accepted_scope": {
+      "scope": "atlas-continuity-rag-genesis",
+      "exit": 0,
+      "kind": "index",
+      "manifest": "1e3bfc98a0b0bb0ea03b8482d4285396491a85329b28f6e1f3970912325cb2c3"
+    },
+    "donor_other_scope_in_same_corpus": {
+      "exit": 2,
+      "stdout": {
+        "kind": "hold",
+        "reason": "ownership-unpublished",
+        "evidence": [
+          "orchestra.s1"
+        ]
+      },
+      "stderr": null
+    }
+  },
+  "original_copied_projection_generations_preserved_by_unchanged_digests": {
+    "projection.json": "1fe7d0462ec8e953000f5f52fdf7d193d68219a2fec10d88728a68a1a99957ec",
+    "projection.1.json": "1fe7d0462ec8e953000f5f52fdf7d193d68219a2fec10d88728a68a1a99957ec"
+  },
+  "scope": "Existing governed one-scope adapter, true donors, no fabricated approvals, no projection writes or activation. This probes relocation refusal and independently reopened scoped visibility, not a combined generation switch.",
+  "remaining": "Add a governed selection record for all five exact scoped manifests at a single CAS/commitProjection boundary, after compatible re-preparation and authority binding for the intended corpus. Declare current only from that selection. On interruption and resume preserve completed CAS work. Verify whole-generation concurrent read, failed transition plus predecessor, stale/foreign rollback refusal, and explicit historical labeling on that same union."
+}
