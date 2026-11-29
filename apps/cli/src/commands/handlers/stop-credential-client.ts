@@ -1,7 +1,7 @@
 import { ActivityStopBootstrap } from "@orchestra/core/activity-stop-bootstrap"
 import { ActivityStopLocalTrust } from "@orchestra/core/activity-stop-local-trust"
 import type { ActivityStopQueryAuthority } from "@orchestra/core/activity-stop-query-authority"
-import { request } from "node:http"
+import { createConnection } from "node:net"
 import type { Readable } from "node:stream"
 
 export async function readActivityBootstrap(input: Readable, signal: AbortSignal) {
@@ -30,7 +30,7 @@ export async function authenticateStopBootstrap(
   bootstrap: NonNullable<ReturnType<typeof ActivityStopBootstrap.decode>>,
   signal: AbortSignal,
 ) {
-  const socketPath = bootstrap.socketPath
+  const socketPath = ActivityStopBootstrap.consumeSocketPath(bootstrap.socketPath)
   const socket = await ActivityStopLocalTrust.socketIdentity(socketPath)
   const pid = process.pid
   const startTicks = await ActivityStopLocalTrust.processBirth(pid)
@@ -39,15 +39,27 @@ export async function authenticateStopBootstrap(
   const humanID = bootstrap.humanID
   const consume = async (token: string, previewDigest: string, deadline: AbortSignal) => {
     if (deadline.aborted || await ActivityStopLocalTrust.socketIdentity(socketPath) !== socket) return false
-    const body = JSON.stringify({ token, sidecarSessionID, pid, startTicks, previewDigest })
+    const body = JSON.stringify({ token, sidecarSessionID, pid, startTicks, previewDigest }) + "\n"
     const accepted = await new Promise<boolean>((resolve) => {
-      const outgoing = request({ socketPath, path: ActivityStopBootstrap.consumePath, method: "POST", agent: false,
-        signal: deadline, headers: { "content-type": "application/json", "content-length": Buffer.byteLength(body) } }, (response) => {
-        resolve(response.statusCode === 204)
-        response.destroy()
+      if (deadline.aborted) return resolve(false)
+      const outgoing = createConnection(socketPath)
+      let acceptance: boolean | undefined
+      const abort = () => outgoing.destroy()
+      deadline.addEventListener("abort", abort, { once: true })
+      outgoing.once("connect", () => outgoing.write(body))
+      outgoing.on("data", (bytes: Buffer) => {
+        if (acceptance !== undefined || bytes.length !== 1 || bytes[0] !== 0x31) {
+          acceptance = false
+          outgoing.destroy()
+          return
+        }
+        acceptance = true
       })
-      outgoing.once("error", () => resolve(false))
-      outgoing.end(body)
+      outgoing.once("error", () => { acceptance = false })
+      outgoing.once("close", () => {
+        deadline.removeEventListener("abort", abort)
+        resolve(acceptance === true)
+      })
     })
     return accepted && !deadline.aborted &&
       await ActivityStopLocalTrust.socketIdentity(socketPath) === socket &&
