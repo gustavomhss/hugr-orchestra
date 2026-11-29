@@ -564,8 +564,36 @@ async function child() {
     const applyClient = owned.openActivityApply()
     assert.ok(armClient && applyClient)
     registerActivityArmIpc({ ipcMain, BrowserWindow, dialog: nativeDialog, rendererDevURL: rendererURL, getOwned: () => owned })
-    assert.ok(owned.openActivityAttestation())
-    registerActivityAttestationIpc({ ipcMain, BrowserWindow, dialog: nativeDialog, rendererDevURL: rendererURL, getOwned: () => owned })
+    const attestationClient = owned.openActivityAttestation()
+    assert.ok(attestationClient)
+    const attestationTrace: string[] = []
+    const attestationOwned = {
+      ...owned,
+      openActivityAttestation: () => ({
+        isCurrent: attestationClient.isCurrent,
+        async preview(...args: Parameters<typeof attestationClient.preview>) {
+          const result = await attestationClient.preview(...args)
+          attestationTrace.push(`preview:${Boolean(result)}`)
+          return result
+        },
+        async authorize(...args: Parameters<typeof attestationClient.authorize>) {
+          const result = await attestationClient.authorize(...args)
+          attestationTrace.push(`authorize:${Boolean(result)}`)
+          return result
+        },
+        async approve(...args: Parameters<typeof attestationClient.approve>) {
+          const result = await attestationClient.approve(...args)
+          attestationTrace.push(`approve:${Boolean(result)}`)
+          return result
+        },
+        async confirm(...args: Parameters<typeof attestationClient.confirm>) {
+          const result = await attestationClient.confirm(...args)
+          attestationTrace.push(`confirm:${Boolean(result)}`)
+          return result
+        },
+      }),
+    }
+    registerActivityAttestationIpc({ ipcMain, BrowserWindow, dialog: nativeDialog, rendererDevURL: rendererURL, getOwned: () => attestationOwned })
     window = new BrowserWindow({ show: true, webPreferences: { preload: process.env.ACTIVITY_ARM_PRELOAD!, sandbox: true, nodeIntegration: false, contextIsolation: true } })
     await window.loadURL(rendererURL)
     assert.equal(await window.webContents.executeJavaScript("typeof process"), "undefined")
@@ -609,7 +637,10 @@ async function child() {
     const attestation = await window.webContents.executeJavaScript(
       `window.api.attestActivityObject(${JSON.stringify(owned.url)}, ${JSON.stringify(attestationRequest)})`,
     ) as ActivityAttestation.Receipt | undefined
-    assert.ok(attestation)
+    await writeFile(join(session, "attestation-stage.json"), JSON.stringify({
+      stages: attestationTrace, nativeDialogCount: nativeResponses.length, expectedDialogCount: step,
+    }))
+    assert.ok(attestation, JSON.stringify({ stages: attestationTrace, nativeDialogCount: nativeResponses.length, expectedDialogCount: step }))
     const attestationDialog = nativeResponses[step - 1]!
     assert.equal(attestationDialog.response, 1)
     assert.equal(attestationDialog.options.title, "Confirm activity attestation")
