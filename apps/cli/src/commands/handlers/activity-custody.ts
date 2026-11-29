@@ -106,7 +106,8 @@ export async function launch(args: readonly string[]) {
     const empty = emptyAuthority ? ActivityEmptyLedger.make(database, { empty: emptyAuthority }) : undefined
     const nativeBlob = yield* Effect.promise(() => Omni.protectedBlobLinux(root))
     const artifact = nativeBlob ? yield* Effect.tryPromise(() => ArtifactProtectedWorktree.openProvisioned(root, nativeBlob,
-      config.registrations.map((item) => ({ registrationID: item.registrationID, worktreeComponent: path.basename(item.worktree) })))) : undefined
+      config.registrations.map((item) => ({ registrationID: item.registrationID, worktreeComponent: path.basename(item.worktree),
+        projectID: item.projectID, directory: item.worktree })))) : undefined
     const frame = yield* Effect.tryPromise((signal) => readCredential(process.stdin, signal, ActivityPrivateChannel.frameBytes))
     const secret = ActivityPrivateChannel.keyFromFrame(frame)
     if (!secret) return yield* Effect.fail(new Error("Invalid activity custody credential"))

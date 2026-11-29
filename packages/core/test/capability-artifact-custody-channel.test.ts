@@ -14,7 +14,7 @@ test("authenticated custody client publishes and reads through protected provide
     async identity() { return "1:42" },
     async publish(input) { calls++; saved = Uint8Array.from(input.data); return "stored" },
     async read() { calls++; return saved },
-  }, [{ registrationID: "registered", worktreeComponent: "worktree", expectedIdentity: "1:42" }])
+  }, [{ registrationID: "registered", worktreeComponent: "worktree", expectedIdentity: "1:42", projectID: "project", directory: "/safe/worktree" }])
   const handler = ArtifactCustodyChannel.handler(key, provider)
   const server = Bun.serve({ hostname: "127.0.0.1", port: 0, fetch: async (request) => (await handler(request)) ?? new Response(null, { status: 404 }) })
   const send = (request: Request) => fetch(new Request(`http://127.0.0.1:${server.port}/_orchestra-artifact-custody/v1`, request))
@@ -23,6 +23,9 @@ test("authenticated custody client publishes and reads through protected provide
     captured = request.clone()
     return send(request)
   })
+  expect(await client.authorize!({ registrationID: "registered", projectID: "project", directory: "/safe/worktree" })).toBe(true)
+  expect(await client.authorize!({ registrationID: "registered", projectID: "project", directory: "/other" })).toBe(false)
+  expect(await client.authorize!({ registrationID: "foreign", projectID: "project", directory: "/safe/worktree" })).toBe(false)
   expect(await client.publish({ registrationID: "registered", hash, data })).toBe("published")
   expect(await client.read({ registrationID: "registered", hash, bytes: data.length })).toEqual(data)
   expect((await send(captured!.clone())).status).toBe(403)

@@ -150,6 +150,16 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
     if (bootstrap) {
       artifact.provider = artifactCustodyClient(bootstrap.key, bootstrap.socket)
       bootstrap.key.fill(0)
+      const { ProjectDirectoryTable } = yield* Effect.promise(() => import("@orchestra/core/project/sql"))
+      const { ArtifactWorktreePlacement } = yield* Effect.promise(() => import("@orchestra/core/capability/artifact/worktree-placement"))
+      const candidates = yield* database.db.select().from(ProjectDirectoryTable)
+      for (const candidate of candidates) {
+        if (candidate.strategy !== "git_worktree" || !candidate.registration_id) continue
+        const expected = { projectID: candidate.project_id, directory: candidate.directory }
+        const admitted = yield* Effect.promise(() => artifact.provider!.authorize!({ registrationID: candidate.registration_id, ...expected })
+          .catch(() => false))
+        if (admitted) yield* ArtifactWorktreePlacement.make(database).optIn(candidate.registration_id, expected)
+      }
     }
     const frame = bootstrap?.activity ?? Uint8Array.from(raw)
     raw.fill(0)
@@ -315,8 +325,9 @@ async function readPrivateBootstrap(input: Readable) {
   const timeout = setTimeout(() => input.destroy(new Error("Private bootstrap timed out")), 5_000)
   try {
     for await (const chunk of input) {
-      if (!Buffer.isBuffer(chunk) || (bytes += chunk.length) > 1024) throw new Error("Invalid private bootstrap")
+      if (!Buffer.isBuffer(chunk)) throw new Error("Invalid private bootstrap")
       chunks.push(chunk)
+      if ((bytes += chunk.length) > 1024) throw new Error("Invalid private bootstrap")
     }
     return new Uint8Array(Buffer.concat(chunks))
   } finally {

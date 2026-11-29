@@ -7,6 +7,8 @@ type Pin = {
   readonly registrationID: string
   readonly worktreeComponent: string
   readonly expectedIdentity: string
+  readonly projectID?: string
+  readonly directory?: string
 }
 
 type BlobRequest = Pick<Pin, "worktreeComponent" | "expectedIdentity"> & { readonly hash: string }
@@ -22,7 +24,7 @@ const maxRegistrations = 8
 /** Construct only in the custody host, with the protected native store and administrator-persisted pins. */
 export async function open(native: ProtectedStore, registrations: readonly Pin[]): Promise<CapabilityArtifacts.WorktreeProvider> {
   if (!registrations.length || registrations.length > maxRegistrations) throw new Error("Invalid artifact custody registrations")
-  const pins = new Map<string, Pick<Pin, "worktreeComponent" | "expectedIdentity">>()
+  const pins = new Map<string, Pin>()
   const components = new Set<string>()
   const identities = new Set<string>()
   for (const pin of registrations) {
@@ -30,7 +32,7 @@ export async function open(native: ProtectedStore, registrations: readonly Pin[]
       !/^(0|[1-9][0-9]{0,19}):[1-9][0-9]{0,19}$/.test(pin.expectedIdentity) || pins.has(pin.registrationID) ||
       components.has(pin.worktreeComponent) || identities.has(pin.expectedIdentity))
       throw new Error("Invalid artifact custody registrations")
-    pins.set(pin.registrationID, { worktreeComponent: pin.worktreeComponent, expectedIdentity: pin.expectedIdentity })
+    pins.set(pin.registrationID, pin)
     components.add(pin.worktreeComponent)
     identities.add(pin.expectedIdentity)
   }
@@ -40,6 +42,11 @@ export async function open(native: ProtectedStore, registrations: readonly Pin[]
   }
 
   return {
+    async authorize(input) {
+      const target = pins.get(input.registrationID)
+      return !!target && target.projectID === input.projectID && target.directory === input.directory &&
+        await native.identity({ worktreeComponent: target.worktreeComponent }) === target.expectedIdentity
+    },
     async publish(input) {
       const target = pins.get(input.registrationID)
       if (!target || !/^[a-f0-9]{64}$/.test(input.hash) || input.data.byteLength > maxBytes)
@@ -66,7 +73,7 @@ export async function open(native: ProtectedStore, registrations: readonly Pin[]
 }
 
 /** Read only administrator-persisted mappings from the already protected custody root. */
-export async function openProvisioned(root: string, native: ProtectedStore, admitted: readonly { registrationID: string; worktreeComponent: string }[]): Promise<CapabilityArtifacts.WorktreeProvider | undefined> {
+export async function openProvisioned(root: string, native: ProtectedStore, admitted: readonly { registrationID: string; worktreeComponent: string; projectID: string; directory: string }[]): Promise<CapabilityArtifacts.WorktreeProvider | undefined> {
   const { constants } = await import("node:fs")
   const fs = await import("node:fs/promises")
   const path = await import("node:path")
@@ -129,7 +136,11 @@ export async function openProvisioned(root: string, native: ProtectedStore, admi
       } finally {
         await reopened.close()
       }
-      return await open(native, value as Pin[])
+      return await open(native, value.map((item) => {
+        const entry = admitted.find((candidate) => candidate.registrationID === item.custodyRegistrationID &&
+          candidate.worktreeComponent === item.worktreeComponent)!
+        return { ...item, projectID: entry.projectID, directory: entry.directory } as Pin
+      }))
     } finally {
       await file.close()
     }

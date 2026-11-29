@@ -26,10 +26,11 @@ export function make(database: Database.Interface) {
       eq(ProjectTable.vcs, "git"))).get()
 
   return {
-    optIn(id: string) {
+    optIn(id: string, expected?: { projectID: string; directory: string }) {
       return database.db.transaction((tx) => Effect.gen(function* () {
         const worktree = yield* registration(tx, id)
-        if (!worktree || worktree.directory === worktree.root) return false
+        if (!worktree || worktree.directory === worktree.root || (expected &&
+          (worktree.projectID !== expected.projectID || worktree.directory !== expected.directory))) return false
         yield* tx.insert(ArtifactWorktreeOptInTable).values({ registration_id: id }).onConflictDoNothing().run()
         return true
       }), { behavior: "immediate" })

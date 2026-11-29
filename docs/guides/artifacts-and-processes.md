@@ -26,6 +26,12 @@ An artifact marked **Not verified** was seen or acknowledged by the agent, but n
 
 **Remove** asks **Remove from this session?**. The artifact leaves this session only; sessions it was shared with keep their copy. If the server refuses, the page says **The server refused the change. Unpin the artifact before removing it.**
 
+### Worktree placement
+
+Native PDF and spreadsheet artifacts normally use the installation's private artifact store. On an administrator-managed Linux custody installation, an administrator may explicitly opt a registered Git worktree into protected placement with a root-owned `artifact-registrations.json` entry. The entry must match an admitted custody registration, the project's worktree registration and the pinned worktree identity. The owned desktop server verifies that match with the custody service at startup; newly registered worktrees are picked up on the next start.
+
+This setting applies to new native PDF and spreadsheet revisions. Other artifacts and worktrees without an entry continue to use the private artifact store. If a worktree-bound revision or its custody service becomes unavailable, its content is unavailable until that authority is restored; Orchestra does not substitute a global copy.
+
 ### When an action fails
 
 The message says what went wrong: **This session is not allowed to change that artifact.**, **The server sent a reply this app could not read.**, or **The request failed. Check the connection and try again.** The last kind is **The change may have been saved. Retry to confirm it.** Choose **Retry**: when the server already has the change, the page reports **Original request reused.** instead of applying it twice.

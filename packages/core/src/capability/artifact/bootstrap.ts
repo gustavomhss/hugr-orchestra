@@ -38,7 +38,14 @@ export function decode(input: Uint8Array) {
     input.length !== offset + activityLength + 32 + socketLength) throw new Error("Invalid artifact bootstrap")
   const activity = input.slice(offset, offset + activityLength)
   const key = input.slice(offset + activityLength, offset + activityLength + 32)
-  const socket = decoder.decode(input.subarray(offset + activityLength + 32))
+  const socket = (() => {
+    try { return decoder.decode(input.subarray(offset + activityLength + 32)) }
+    catch {
+      activity.fill(0)
+      key.fill(0)
+      throw new Error("Invalid artifact bootstrap")
+    }
+  })()
   const checked = ActivityPrivateChannel.keyFromFrame(activity)
   if (!checked || !validSocket(socket)) {
     activity.fill(0)
