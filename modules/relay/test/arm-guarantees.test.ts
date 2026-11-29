@@ -149,7 +149,7 @@ describe("hosted command fence", () => {
     const judge = Layer.succeed(JudgeConfig.Service, JudgeConfig.Service.of({
       judge: (input) => Effect.sync(() => {
         seen.push(input.criterion)
-        return { verdict: "pass", backend: "stub" }
+        return { verdict: "pass", backend: "stub", reason: "fixture passed", available: true }
       }),
     }))
     const evaluation = await run(arm.env, ArmEvaluate.evaluate({
@@ -157,7 +157,7 @@ describe("hosted command fence", () => {
       skipJudgesAfterFailedCommand: fenced,
       params: pin ? { SOL_GUARD_BASE: pin } : {},
     }), { judge })
-    expect(seen).toEqual(calls)
+    expect(seen).toEqual([...calls])
     expect((await entries(arm.env)).filter((entry) => entry.event === "checklist-item").map((entry) => entry.item))
       .toEqual(calls.length ? ["repo-guards", "semantic", "after"] : ["repo-guards", "after"])
     if (pin) {
