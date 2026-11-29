@@ -86,15 +86,30 @@ pub(super) fn stop(
     use std::os::fd::AsRawFd;
 
     let admitted = match members.as_slice() {
-        [member] => admit_batch(trees, pending, &[BatchTarget { tree: id, member: *member }]),
+        [member] => admit_batch(
+            trees,
+            pending,
+            &[BatchTarget {
+                tree: id,
+                member: *member,
+            }],
+        ),
         _ => None,
     };
     let Some(mut pins) = admitted else {
-        out.push(Msg::Ack { req, id, result: Ack::Error });
+        out.push(Msg::Ack {
+            req,
+            id,
+            result: Ack::Error,
+        });
         return;
     };
     let Some(pin) = pins.pop() else {
-        out.push(Msg::Ack { req, id, result: Ack::Error });
+        out.push(Msg::Ack {
+            req,
+            id,
+            result: Ack::Error,
+        });
         return;
     };
     // SAFETY: the pidfd pins the identity just admitted from this supervisor's protected single-member cgroup.
@@ -141,15 +156,17 @@ pub(super) fn admit_batch(
     let mut ids = HashSet::new();
     let mut pids = HashSet::new();
     let mut pins = Vec::with_capacity(targets.len());
-    if targets.iter().any(|target| {
-        !ids.insert(target.tree) || !pids.insert(target.member.pid) || pending.contains(target.tree)
-    }) {
+    if targets
+        .iter()
+        .any(|target| !ids.insert(target.tree) || !pids.insert(target.member.pid) || pending.contains(target.tree))
+    {
         return None;
     }
     for target in targets {
-        let tree = trees.map.get(&target.tree).filter(|tree| {
-            !tree.released && !tree.gone && tree.exit.is_none() && tree.stop.is_none()
-        })?;
+        let tree = trees
+            .map
+            .get(&target.tree)
+            .filter(|tree| !tree.released && !tree.gone && tree.exit.is_none() && tree.stop.is_none())?;
         let pid = i32::try_from(target.member.pid).ok()?;
         if pid != tree.pid || !tree.member.as_ref()?.matches(pid) {
             return None;
@@ -286,8 +303,8 @@ impl PendingStops {
 
 #[cfg(all(test, target_os = "linux"))]
 mod pending_tests {
-    use super::{admit_batch, BatchTarget, PendingStops};
     use super::super::trees::Trees;
+    use super::{BatchTarget, PendingStops, admit_batch};
     use omni_proto::{ControlMember, Msg, SelectiveStopOutcome};
     use std::os::fd::OwnedFd;
     use std::os::unix::net::UnixStream;
@@ -301,11 +318,14 @@ mod pending_tests {
     fn batch_admission_refuses_empty_duplicate_unknown_and_oversized_targets() {
         let trees = Trees::new(true);
         let pending = PendingStops::default();
-        let target = BatchTarget { tree: 1, member: ControlMember { pid: 1, birth: 1 } };
+        let target = BatchTarget {
+            tree: 1,
+            member: ControlMember { pid: 1, birth: 1 },
+        };
         assert!(admit_batch(&trees, &pending, &[]).is_none());
         assert!(admit_batch(&trees, &pending, &[target]).is_none());
         assert!(admit_batch(&trees, &pending, &[target, target]).is_none());
-        assert!(admit_batch(&trees, &pending, &vec![target; 65]).is_none());
+        assert!(admit_batch(&trees, &pending, &[target; 65]).is_none());
     }
 
     #[test]
