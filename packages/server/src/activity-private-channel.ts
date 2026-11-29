@@ -6,12 +6,15 @@ import type { ActivityApplyService } from "@orchestra/core/activity-apply"
 import type { ActivityRestoreService } from "@orchestra/core/activity-restore"
 import type { ActivityFreezeService } from "@orchestra/core/activity-freeze-service"
 import type { ActivityStopService } from "@orchestra/core/activity-stop-service"
+import type { ActivityStopQueryAuthority } from "@orchestra/core/activity-stop-query-authority"
+import { ActivityStopQueryHuman } from "@orchestra/core/activity-stop-query-human"
 import type { ActivityQuarantineCustody } from "@orchestra/core/activity-quarantine-custody"
 import { ActivityArm } from "@orchestra/schema/activity-arm"
 import { ActivityApply } from "@orchestra/schema/activity-apply"
 import { ActivityRestore } from "@orchestra/schema/activity-restore"
 import { ActivityFreeze } from "@orchestra/schema/activity-freeze"
 import { ActivityStop } from "@orchestra/schema/activity-stop"
+import { ActivityStopQuery } from "@orchestra/schema/activity-stop-query"
 import { ActivityEmpty } from "@orchestra/schema/activity-empty"
 import { Effect, Option } from "effect"
 import { ActivityPrivateChannel } from "@orchestra/schema/activity-private-channel"
@@ -19,6 +22,12 @@ import type { Readable } from "node:stream"
 import type { HttpExtension } from "./http-extensions"
 
 export const maxBodyBytes = ActivityPrivateChannel.maxBodyBytes
+
+export type StopQueryFactory = (input: {
+  readonly sidecarSessionID: string
+  readonly humanID: string
+  readonly authorizeHuman: Parameters<typeof ActivityStopQueryAuthority.make>[0]["authorizeHuman"]
+}) => Pick<ReturnType<typeof ActivityStopQueryAuthority.make>, "preview" | "confirm">
 
 function decodeInspect(body: unknown) {
   return body !== null && typeof body === "object" && !Array.isArray(body) && Object.keys(body).length === 0
@@ -41,9 +50,10 @@ export async function acquire(
   apply?: ActivityApplyService.Interface,
   claimCredential?: (fingerprint: string) => Promise<void>,
   restore?: ActivityRestoreService.Interface,
+  stopQuery?: StopQueryFactory,
 ): Promise<HttpExtension> {
-  const frame = new Uint8Array(ActivityPrivateChannel.frameBytes)
-  const key = await new Promise<Uint8Array>((resolve, reject) => {
+  const frame = new Uint8Array(ActivityPrivateChannel.sessionFrameBytes)
+  const channel = await new Promise<{ key: Uint8Array; sidecarSessionID: string | undefined; humanID: string | undefined }>((resolve, reject) => {
     let size = 0
     let finished = false
     const cleanup = () => {
@@ -70,12 +80,16 @@ export async function acquire(
     }
     const end = () => {
       if (finished) return
-      const secret = size === frame.length ? ActivityPrivateChannel.keyFromFrame(frame) : undefined
+      const requestFrame = frame.slice(0, size)
+      const secret = ActivityPrivateChannel.keyFromFrame(requestFrame)
+      const sidecarSessionID = ActivityPrivateChannel.sessionIDFromFrame(requestFrame)
+      const humanID = ActivityPrivateChannel.humanIDFromFrame(requestFrame)
+      requestFrame.fill(0)
       frame.fill(0)
       if (!secret) return fail()
       finished = true
       cleanup()
-      resolve(secret)
+      resolve({ key: secret, sidecarSessionID, humanID })
     }
     const close = () => { if (!input.readableEnded) fail() }
     const timer = setTimeout(fail, 5_000)
@@ -86,10 +100,22 @@ export async function acquire(
     signal.addEventListener("abort", fail, { once: true })
     if (signal.aborted || input.destroyed) fail()
   })
+  const key = channel.key
+  const sidecarSessionID = channel.sidecarSessionID
+  const humanID = channel.humanID
   const signer = await (async () => {
     if (claimCredential) await claimCredential(createHash("sha256").update(key).digest("hex"))
     return ActivityPrivateChannel.signer(key)
   })().finally(() => key.fill(0))
+  const queryAuthority = stopQuery && sidecarSessionID && humanID ? stopQuery({
+    sidecarSessionID,
+    humanID,
+    authorizeHuman: async (input) => input.humanID === humanID && ActivityStopQueryHuman.make({
+      verifier: signer,
+      humanID,
+      sidecarSessionID,
+    })(input),
+  }) : undefined
   const custodyNonces = new Map<string, number>()
   let latestTime = 0
   return {
@@ -116,16 +142,17 @@ export async function acquire(
       const restorePath = endpoint === ActivityPrivateChannel.restoreStatePath ||
         endpoint === ActivityPrivateChannel.restorePreviewPath || endpoint === ActivityPrivateChannel.restoreConfirmPath
       const stopPath = endpoint === ActivityPrivateChannel.stopPreviewPath || endpoint === ActivityPrivateChannel.stopConfirmPath
+      const stopQueryPath = endpoint === ActivityPrivateChannel.stopQueryPreviewPath || endpoint === ActivityPrivateChannel.stopQueryConfirmPath
       const emptyPath = endpoint === ActivityPrivateChannel.emptyPreviewPath || endpoint === ActivityPrivateChannel.emptyConfirmPath ||
         endpoint === ActivityPrivateChannel.emptyStatePath
       const freezePath = endpoint === ActivityPrivateChannel.freezeStatePath || endpoint === ActivityPrivateChannel.freezePreviewPath ||
         endpoint === ActivityPrivateChannel.freezeConfirmPath
-      if (!armPath && !applyPath && !restorePath && !stopPath && !emptyPath && !freezePath) return forbidden()
+      if (!armPath && !applyPath && !restorePath && !stopPath && !stopQueryPath && !emptyPath && !freezePath) return forbidden()
       if ((armPath && !arm) || (applyPath && !apply) || (restorePath && !restore) || (stopPath && !stop) ||
-        (emptyPath && !custody) || (freezePath && !freeze)) return forbidden()
+        (stopQueryPath && !queryAuthority) || (emptyPath && !custody) || (freezePath && !freeze)) return forbidden()
       const body = await readBody(request)
       if (body === undefined || !nonce || !await signer.verifyArm("arm-request", endpoint, nonce, mac, body)) return forbidden()
-      if (applyPath || restorePath || (emptyPath && claimCredential)) {
+      if (applyPath || restorePath || stopQueryPath || (emptyPath && claimCredential)) {
         // Keep the high-water clock even if the wall clock moves backwards, so expired nonces cannot reopen.
         latestTime = Math.max(latestTime, Date.now())
         const issued = Number.parseInt(nonce.slice(0, 12), 16)
@@ -160,6 +187,15 @@ export async function acquire(
         endpoint === ActivityPrivateChannel.stopPreviewPath
           ? run(decoded, ActivityStop.decodeRequest, stop.preview, ActivityStop.decodePreview)
           : run(decoded, ActivityStop.decodeConfirm, stop.confirm, ActivityStop.decodeReceipt)
+      ) : stopQueryPath && queryAuthority && sidecarSessionID ? (
+        endpoint === ActivityPrivateChannel.stopQueryPreviewPath
+          ? run(decoded, (body) => Option.filter(ActivityStopQuery.decodePreviewRequest(body), (value) => value.instanceID === sidecarSessionID),
+            (input) => Effect.promise(() => queryAuthority.preview(input)), ActivityStopQuery.decodePreview)
+          : run(decoded, (body) => Option.filter(ActivityStopQuery.decodeConfirmation(body), (value) => {
+            const proof = value.proof
+            return proof !== null && typeof proof === "object" && !Array.isArray(proof) &&
+              Reflect.get(proof, "sidecarSessionID") === sidecarSessionID
+          }), (input) => Effect.promise(() => queryAuthority.confirm(input)), ActivityStopQuery.decodeResult)
       ) : emptyPath && custody ? (
         endpoint === ActivityPrivateChannel.emptyPreviewPath
           ? run(decoded, ActivityEmpty.decodeRequest, () => custody.preview(), ActivityEmpty.decodePreview)
