@@ -50,7 +50,6 @@ const failure = (reason: string, detail: string) => new Tool.Failure({ message: 
 
 /** In-process admission only. An unfinished record with no live owner never resumes a provider after reopening. */
 export const run = Effect.fn("ReviewEngagementRequestV2.run")(function* (params: ReviewEngagementPolicyV2.Input, input: Input) {
-  if (params.profile === "compliance") return yield* failure("engagement-profile-unavailable", "compliance execution is not built")
   if (Option.isNone(input.sessions) || Option.isNone(input.execution))
     return yield* failure("session-execution-unavailable", "engagement requires native Session execution")
   const sessions = input.sessions.value
@@ -159,7 +158,7 @@ function perform(params: ReviewEngagementPolicyV2.Input, input: Input, parent: S
     const batches = yield* ReviewPrecisionStore.history().pipe(Effect.provideService(Database.Service, input.database),
       Effect.mapError(() => failure("precision-history", "precision history is unavailable")))
     const catalog = yield* Effect.try({
-      try: () => ReviewPrecisionCatalog.effective({ project: parent.projectID, catalog: ReviewCatalog.current, batches }),
+      try: () => ReviewPrecisionCatalog.effective({ project: parent.projectID, catalog: ReviewCatalog.forEngagement(params.profile), batches }),
       catch: (error) => failure("precision-history", error instanceof Error ? error.message : String(error)),
     })
     const cache = `engagement_${identity.key}`

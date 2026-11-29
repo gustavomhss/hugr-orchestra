@@ -5,6 +5,7 @@ import path from "node:path"
 import { Schema } from "effect"
 import { NonNegativeInt, PositiveInt, optional } from "@orchestra/schema/schema"
 import { current } from "./entries"
+import { complianceProfile } from "./phase6"
 
 // The review arsenal as data (design §8.5, plan K5). The host reads it to route, plan packs and offer escalation
 // options; no model ever sees it whole. Every id is an open string validated against this catalog, so a later phase
@@ -189,6 +190,12 @@ export const Catalog = Schema.Struct({
   route: Route,
 })
 export type Catalog = typeof Catalog.Type
+
+/** Compliance is a report-only route. Existing catalog digests remain valid for their original routes. */
+export function forEngagement(profile: string): Catalog {
+  if (profile !== "compliance") return current
+  return { ...current, route: { ...current.route, profiles: [...current.route.profiles, complianceProfile] } }
+}
 
 export type Problem = { readonly kind: string; readonly id: string; readonly at: string }
 

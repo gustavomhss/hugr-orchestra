@@ -153,15 +153,18 @@ const scope = (source: ReviewEngagementEvidenceV2.Prepared) => ({
 })
 
 function gaps(context: Context, existing: Result["notExamined"]) {
+  const hasHistory = context.input.profile === "audit" || context.input.profile === "diligence"
   const values = [...existing.filter((entry) =>
     !(context.variantCoverage === "host" && entry.item.startsWith("audit:variants")) &&
-    !((context.historyCoverage === "host" || context.input.profile === "artifact") &&
+    !((context.historyCoverage === "host" || !hasHistory) &&
       entry.item === "engagement:history" && entry.reason === "not-built")),
     ...(context.notExamined ?? []),
     ...(context.source?.notExamined.map((entry) => ({ item: entry.path, reason: entry.reason })) ?? []),
-    ...(context.input.profile === "artifact" ? [{ item: "engagement:history", reason: "profile-not-applicable" }]
+    ...(!hasHistory ? [{ item: "engagement:history", reason: "profile-not-applicable" }]
       : context.historyCoverage === "host" ? [] : [{ item: "engagement:history", reason: "not-built" }]),
     { item: "engagement:probe", reason: "not-built" },
+    ...(context.input.profile === "compliance" ? ["OPA", "Kyverno", "ORT", "axe-core"].map((tool) =>
+      ({ item: `compliance:${tool}`, reason: "not-built" })) : []),
     ...(context.input.profile === "audit" && context.variantCoverage !== "host" ? [{ item: "audit:variants", reason: "not-built" }] : []),
     ...(context.input.profile === "artifact" ? [{ item: "artifact:behavioral-eval", reason: "owner-permission" }] : []),
   ]
