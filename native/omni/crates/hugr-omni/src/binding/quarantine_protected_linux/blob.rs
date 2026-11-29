@@ -108,7 +108,13 @@ pub fn publish(
 }
 
 /// Read only the exact-size protected regular file; the caller must verify the returned digest and MIME.
-pub fn read(root_path: &str, worktree_component: &str, expected: &str, digest: &str, bytes: usize) -> io::Result<Vec<u8>> {
+pub fn read(
+    root_path: &str,
+    worktree_component: &str,
+    expected: &str,
+    digest: &str,
+    bytes: usize,
+) -> io::Result<Vec<u8>> {
     if bytes > LIMIT || !valid_digest(digest) {
         return Err(super::error("invalid blob input"));
     }
@@ -136,12 +142,14 @@ fn same_location(
 ) -> bool {
     (|| -> io::Result<bool> {
         let (root, _, current_dev, worktree) = directories(root_path, worktree_component)?;
-        if current_dev != dev || super::identity(&root, dev)? != root_id || super::identity(&worktree, dev)? != expected {
+        if current_dev != dev || super::identity(&root, dev)? != root_id || super::identity(&worktree, dev)? != expected
+        {
             return Ok(false);
         }
         let artifacts = super::child(&worktree, ".orchestra-artifacts", dev)?;
         Ok(super::identity(&artifacts, dev)? == artifacts_id)
-    })().unwrap_or(false)
+    })()
+    .unwrap_or(false)
 }
 
 fn valid_digest(value: &str) -> bool {
@@ -152,7 +160,10 @@ fn valid_digest(value: &str) -> bool {
 }
 
 fn directories(root_path: &str, worktree_component: &str) -> io::Result<(OwnedFd, OwnedFd, (u64, u64), OwnedFd)> {
-    if !worktree_component.bytes().next().is_some_and(|byte| byte.is_ascii_alphanumeric())
+    if !worktree_component
+        .bytes()
+        .next()
+        .is_some_and(|byte| byte.is_ascii_alphanumeric())
         || worktree_component.len() > 64
         || !worktree_component
             .bytes()
