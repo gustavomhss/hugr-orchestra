@@ -69,7 +69,7 @@ describe("direct workspace frozen installs", () => {
       const app = yield* AppProcess.Service
       const fixture = yield* workspaceFixture()
       expect(yield* Effect.promise(() => Bun.file(path.join(fixture.path, ".git")).exists())).toBe(false)
-      const source = yield* Effect.promise(() => Bun.file(path.join(root, "nix/node_modules.nix")).text())
+      const source = (yield* Effect.promise(() => Bun.file(path.join(root, "nix/node_modules.nix")).text())).replaceAll("\r\n", "\n")
       const before = source.match(/^    install_inputs=.+$/m)?.[0].trim()
       const after = source.match(/^    \[ "\$install_inputs" = .+\n      printf .+\n      exit 1\n    }/m)?.[0]
       if (!before || !after) throw new Error("NIX_INSTALL_INTEGRITY_COMMAND_MISSING")
@@ -174,7 +174,7 @@ async function directInstallCommands() {
     }
   }
   for (const file of ["apps/cli/distribution/musl-release.sh", "apps/cli/test/fixture/distribution-musl/bootstrap.sh"]) {
-    const lines = (await Bun.file(path.join(root, file)).text()).split("\n")
+    const lines = (await Bun.file(path.join(root, file)).text()).split(/\r?\n/)
     const start = lines.indexOf("bun --no-install ./packages/script/src/ci-install-lock.ts")
     if (start < 0 || !lines[start + 1]?.startsWith("bun install --frozen-lockfile ") ||
       !lines[start + 2]?.startsWith("git diff --exit-code -- ")) throw new Error(`DIRECT_INSTALL_COMMAND_MISSING:${file}`)

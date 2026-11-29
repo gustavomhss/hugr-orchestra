@@ -186,7 +186,7 @@ recovery. Do not change inputs merely to bypass that hold.
 
 ## Independent engagement reports
 
-Ask Maestro for an audit, diligence or artifact report over committed files. For example:
+Ask Maestro for an audit, diligence, artifact or compliance report over committed files. For example:
 
 ```json
 {
@@ -232,8 +232,15 @@ The engagement route exposes captured CODE and scoped analyzer pages. Audit and 
 request Git history for an exact file in the captured source. They can show, log, blame or search changes
 along the captured commit's ancestry. Reports record unavailable history and any output or traversal limits.
 Diligence reports can qualify a host-run TypeScript probe for an eligible contract finding.
-Compliance requests refuse before source capture. Artifact behavioral evaluation remains unexamined
-without owner permission. Those limits remain open even when an individual report completes successfully.
+For compliance, use `"profile": "compliance"` and name the framework and controls in the brief. Lucy
+uses Deep and returns captured evidence, findings with confidence, and a `report.humanDecisions` list.
+Each entry is pending and records the question, why it needs human judgment, and an optional finding ID.
+Use the list to resolve ownership, interpretation or missing evidence outside the review. The report
+carries no certification or developer scores. Its coverage lists OPA, Kyverno, ORT and axe-core as
+unexamined. Compliance runs no audit variants. A fix review rechecks selected findings and preserves
+the predecessor report, including its pending decisions.
+
+Artifact behavioral evaluation remains unexamined without owner permission.
 
 ### Retesting findings after a fix
 

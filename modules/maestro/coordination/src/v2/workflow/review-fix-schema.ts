@@ -13,7 +13,7 @@ const Digest = ReviewVariantSchemaV2.Digest
 const Positive = ReviewVariantSchemaV2.Positive
 const strict = ReviewEvidenceSchemaV2.strict
 
-export const Profile = Schema.Literals(["audit", "diligence", "artifact"])
+export const Profile = Schema.Literals(["audit", "diligence", "artifact", "compliance"])
 export const Tier = Schema.Literals(["quick", "standard", "deep"])
 const Text = Schema.NonEmptyString
 const FindingRef = Schema.Struct({ findingID: Text, findingSha256: Digest })

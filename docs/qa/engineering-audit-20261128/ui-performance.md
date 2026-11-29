@@ -108,6 +108,12 @@ R8 expôs uma fronteira adicional de lifecycle: aguardar o fechamento de socket/
 
 R9 usa Bun 1.3.14 e o mesmo request unitário das rodadas anteriores, incluindo `--timeout 120000`, precedido por `bun run typecheck:e2e`. Sua fonte publicada é `cacefeb65106d99a257c2d72eefde9a05bccbd19`, árvore `3009198c79c206c6767099256b710a00c1099c2d`; snapshot `bf608882e65e7429fdcab370365abd85b697e33a`, árvore `0cb861b7bb6dd64951f15aa19458716ffceb7eeb`. O source ID R9 não substitui os source IDs R6 das medições do navegador.
 
+### Cobertura no gate regular
+
+O script normal `test` do AppShell inclui `test:benchmark-transport`, que executa os dois testes do listener SSE real com os preloads existentes do pacote e sem adicionar timeout. Ele roda entre `test:unit` e `test:browser`; os comandos desses dois scripts permanecem iguais, incluindo o encaminhamento de argumentos ao comando final. O gate regular Linux chama esse `test`. A lane específica de unidades no Windows continua chamando `test:unit`, cujo escopo é `src`.
+
+O script normal `typecheck` executa também `typecheck:e2e`. O comando original `tsgo -b` permanece por último para conservar o destino de argumentos adicionais de typecheck. Esses vínculos tornam as provas parte dos comandos regulares; a qualificação R9 acima continua atribuída ao request explícito que a produziu. A execução integral desses comandos após a integração é registrada separadamente pela campanha.
+
 ## Proveniência das fontes
 
 | Medição | Fonte publicada | Snapshot executado | Árvore do snapshot |
