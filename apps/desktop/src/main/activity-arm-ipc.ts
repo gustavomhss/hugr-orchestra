@@ -130,7 +130,7 @@ export function registerActivityArmIpc(deps: {
         : { title: restore ? "Restore file" : "Move file", message: restore ? "Restore this file to its original location?" : "Move this file to its registered destination?", cancel: "Cancel" }
       const result = await deps.dialog.showMessageBox(win, {
         type: "warning", title: copy.title, message: copy.message,
-        detail: `ID: ${literal(item.id)}\n${literal(item.registrationID)} · ${item.bytes} bytes\n${literal(item.hash)}\n${literal(preview.source)}\n→ ${literal(preview.destination)}`,
+        detail: `ID: ${literal(item.id)}\nGeneration: ${literal(item.generation)}\n${literal(item.registrationID)} · ${item.bytes} bytes\n${literal(item.hash)}\nSource: ${literal(preview.source)}\nDestination: ${literal(preview.destination)}`,
         buttons: [copy.cancel, copy.title], defaultId: 0, cancelId: 0, noLink: true,
       })
       if (result.response !== 1 || !current() || preview.expiresAt <= Date.now()) return undefined
