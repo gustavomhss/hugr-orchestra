@@ -18,11 +18,11 @@ export function handler(secret: Uint8Array, provider: CapabilityArtifacts.Worktr
   const key = Uint8Array.from(secret)
   const seen = new Map<string, number>()
   let latest = 0
-  return async (request: Request): Promise<Response | undefined> => {
+  const reject = () => new Response(null, { status: 403, headers: { "cache-control": "no-store" } })
+  const admit = (request: Request) => {
     const url = new URL(request.url)
     if (url.pathname !== path) return undefined
-    const reject = () => new Response(null, { status: 403, headers: { "cache-control": "no-store" } })
-    if (request.method !== "POST" || url.search || request.headers.has("origin") || request.headers.has("transfer-encoding")) return reject()
+    if (request.method !== "POST" || url.search || request.headers.has("origin") || request.headers.has("transfer-encoding")) return undefined
     const operation = request.headers.get("x-artifact-operation") ?? ""
     const id = request.headers.get("x-artifact-registration") ?? ""
     const hash = request.headers.get("x-artifact-hash") ?? ""
@@ -33,29 +33,36 @@ export function handler(secret: Uint8Array, provider: CapabilityArtifacts.Worktr
     if (!registration.test(id) || !hex.test(hash) || !hex.test(nonce) || !/^(0|[1-9][0-9]*)$/.test(length) ||
       !/^(0|[1-9][0-9]*)$/.test(bytes) || Number(length) > limit || Number(bytes) > limit ||
       !["publish", "read"].includes(operation) || (operation === "read" && Number(length) !== 0) ||
-      (operation === "publish" && length !== bytes)) return reject()
+      (operation === "publish" && length !== bytes)) return undefined
     latest = Math.max(latest, Date.now())
     const issued = Number.parseInt(nonce.slice(0, 12), 16)
-    if (issued > latest + 60_000 || issued < latest - 60_000 || seen.has(nonce)) return reject()
+    if (issued > latest + 60_000 || issued < latest - 60_000 || seen.has(nonce)) return undefined
     for (const [value, time] of seen) if (time < latest - 60_000) seen.delete(value)
-    if (seen.size >= 4096) return reject()
+    if (seen.size >= 4096) return undefined
     const bodyDigest = operation === "publish" ? hash : digest(new Uint8Array())
-    if (!equal(supplied, mac(key, ["request", operation, id, hash, nonce, bytes, length, bodyDigest]))) return reject()
+    if (!equal(supplied, mac(key, ["request", operation, id, hash, nonce, bytes, length, bodyDigest]))) return undefined
     seen.set(nonce, issued)
-    const body = await readBounded(request, Number(length))
-    if (!body || digest(body) !== bodyDigest) return reject()
-    if (request.signal.aborted) return reject()
-    try {
-      const result = operation === "publish"
-        ? new TextEncoder().encode(await provider.publish({ registrationID: id, hash, data: body }))
-        : await provider.read({ registrationID: id, hash, bytes: Number(bytes) })
-      if (result.byteLength > limit) return reject()
-      const signature = mac(key, ["response", operation, id, hash, nonce, result.byteLength, digest(result)])
-      return new Response(result, { status: 200, headers: { "cache-control": "no-store", "content-length": result.byteLength.toString(), "x-artifact-mac": signature } })
-    } catch {
-      return new Response(null, { status: 409, headers: { "cache-control": "no-store" } })
+    return async (request: Request) => {
+      const body = await readBounded(request, Number(length))
+      if (!body || digest(body) !== bodyDigest) return reject()
+      if (request.signal.aborted) return reject()
+      try {
+        const result = operation === "publish"
+          ? new TextEncoder().encode(await provider.publish({ registrationID: id, hash, data: body }))
+          : await provider.read({ registrationID: id, hash, bytes: Number(bytes) })
+        if (result.byteLength > limit) return reject()
+        const signature = mac(key, ["response", operation, id, hash, nonce, result.byteLength, digest(result)])
+        return new Response(result, { status: 200, headers: { "cache-control": "no-store", "content-length": result.byteLength.toString(), "x-artifact-mac": signature } })
+      } catch {
+        return new Response(null, { status: 409, headers: { "cache-control": "no-store" } })
+      }
     }
   }
+  return Object.assign(async (request: Request): Promise<Response | undefined> => {
+    if (new URL(request.url).pathname !== path) return undefined
+    const accepted = admit(request)
+    return accepted ? accepted(request) : reject()
+  }, { admit })
 }
 
 /** Kept in the trusted host; never expose this provider or its secret to a renderer or model. */

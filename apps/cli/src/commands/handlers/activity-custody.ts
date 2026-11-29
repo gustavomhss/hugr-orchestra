@@ -136,13 +136,20 @@ export async function launch(args: readonly string[]) {
       maxHeaderSize: 8_192,
     }, (input, output) => {
       const isArtifact = input.url === "/_orchestra-artifact-custody/v1"
+      const admitted = isArtifact && artifactHandler && input.method === "POST"
+        ? artifactHandler.admit(new Request("http://localhost" + input.url, { method: "POST", headers: requestHeaders(input) }))
+        : undefined
+      if (isArtifact && !admitted) {
+        output.writeHead(403, { connection: "close", "cache-control": "no-store" }).end()
+        return
+      }
       if (isArtifact && artifactBusy) {
         output.writeHead(503, { connection: "close", "cache-control": "no-store" }).end()
         return
       }
       if (isArtifact) artifactBusy = true
-      const task = respond(input, output, isArtifact && artifactHandler ? artifactHandler : extension.handler,
-        isArtifact && artifactHandler ? 16 * 1024 * 1024 : ActivityPrivateChannelServer.maxBodyBytes).finally(() => {
+      const task = respond(input, output, admitted || extension.handler,
+        admitted ? 16 * 1024 * 1024 : ActivityPrivateChannelServer.maxBodyBytes).finally(() => {
         if (isArtifact) artifactBusy = false
         requests.delete(task)
       })
@@ -189,11 +196,7 @@ async function respond(
       output.writeHead(403, { connection: "close", "cache-control": "no-store" }).end()
       return
     }
-    const headers = new Headers()
-    for (const [name, value] of Object.entries(input.headers)) {
-      if (value === undefined) continue
-      for (const item of Array.isArray(value) ? value : [value]) headers.append(name, item)
-    }
+    const headers = requestHeaders(input)
     const options: RequestInit = { method: "POST", headers, signal: abort.signal }
     if (Number(size) > 0) {
       const data = new Uint8Array(Number(size))
@@ -362,4 +365,13 @@ async function readCredential(input: Readable, signal: AbortSignal, size: number
     signal.addEventListener("abort", fail, { once: true })
     if (signal.aborted || input.destroyed) fail()
   })
+}
+
+function requestHeaders(input: IncomingMessage) {
+  const headers = new Headers()
+  for (const [name, value] of Object.entries(input.headers)) {
+    if (value === undefined) continue
+    for (const item of Array.isArray(value) ? value : [value]) headers.append(name, item)
+  }
+  return headers
 }
