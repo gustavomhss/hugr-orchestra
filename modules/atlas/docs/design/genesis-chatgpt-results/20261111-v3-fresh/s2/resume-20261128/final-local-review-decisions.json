@@ -1,0 +1,74 @@
+{
+  "schema": "genesis-s2-local-closure-judgments/v1",
+  "candidate": "8ee634b7c09d59b3f077a66bfe762735cb40fb970639259ba802130cb090de15",
+  "manifest": "c89d352b66d3788c80a428d86304139af19b645287190aa8b0508ad12b9c322c",
+  "qualification_receipt": {
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/final-local-source-ledger-receipt.json",
+    "sha256": "b010fbc6a13f98f490573d00c70449761f86ec327692bff6399d63814a59a2b0",
+    "byte_length": 16358
+  },
+  "prior_criteria_concordance": {
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/acceptance-concordance.json",
+    "commit": "828abc0c739a52063fa77f51d52c3313e39cfc97",
+    "sha256": "b478f9394f099f9000f071d7f047a517101eb3019f8c7f5c9cb71ba941df8b93",
+    "byte_length": 77244
+  },
+  "original_scope_reference": {
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/resume-20261128/final-local-evidence-packet.json",
+    "commit": "11679f433f5f39673ea29e7b06190eaacac73535",
+    "sha256": "5b1fea1da8588708f47f4210a4b8164ab609cd5ab1cddf3ef23774d250bcfc93",
+    "byte_length": 15990
+  },
+  "reviewer_responses": [
+    {
+      "role": "J1",
+      "actual_native_sender": "/root/s2_admission_j1",
+      "dispatch": "same persistent reviewer followup",
+      "returned_text_utf8": "{\"reviewer\":\"J1\",\"candidate\":\"8ee634b7c09d59b3f077a66bfe762735cb40fb970639259ba802130cb090de15\",\"manifest\":\"c89d352b66d3788c80a428d86304139af19b645287190aa8b0508ad12b9c322c\",\"evidence_sha256\":\"b010fbc6a13f98f490573d00c70449761f86ec327692bff6399d63814a59a2b0\",\"groups\":{\"update\":\"PASS\",\"construction\":\"PASS\",\"recovery_and_gates\":\"PASS\",\"economy\":\"PASS\",\"sealed_local_completion\":\"PASS\"},\"verdict\":\"PASS\",\"mandatory_findings\":[\"Mechanical GitHub archival and reread remain; no further model-side procedural work is required. This is local S2 qualification only and does not grant human approval, landing, production activation, or historical reconciliation.\"]}",
+      "sha256_returned_text": "bbf7f7e05bbda15fac1569e59e5e20a427766ad09df15fe839a2b711b5fefec1",
+      "decision": {
+        "reviewer": "J1",
+        "candidate": "8ee634b7c09d59b3f077a66bfe762735cb40fb970639259ba802130cb090de15",
+        "manifest": "c89d352b66d3788c80a428d86304139af19b645287190aa8b0508ad12b9c322c",
+        "evidence_sha256": "b010fbc6a13f98f490573d00c70449761f86ec327692bff6399d63814a59a2b0",
+        "groups": {
+          "update": "PASS",
+          "construction": "PASS",
+          "recovery_and_gates": "PASS",
+          "economy": "PASS",
+          "sealed_local_completion": "PASS"
+        },
+        "verdict": "PASS",
+        "mandatory_findings": [
+          "Mechanical GitHub archival and reread remain; no further model-side procedural work is required. This is local S2 qualification only and does not grant human approval, landing, production activation, or historical reconciliation."
+        ]
+      }
+    },
+    {
+      "role": "J2",
+      "actual_native_sender": "/root/s2_admission_j2",
+      "dispatch": "same persistent reviewer followup",
+      "returned_text_utf8": "{\n  \"reviewer\": \"/root/s2_admission_j2\",\n  \"candidate\": \"8ee634b7c09d59b3f077a66bfe762735cb40fb970639259ba802130cb090de15\",\n  \"manifest\": \"c89d352b66d3788c80a428d86304139af19b645287190aa8b0508ad12b9c322c\",\n  \"evidence_sha256\": \"b010fbc6a13f98f490573d00c70449761f86ec327692bff6399d63814a59a2b0\",\n  \"groups\": {\n    \"update\": \"PASS\",\n    \"construction\": \"PASS\",\n    \"recovery_and_gates\": \"PASS\",\n    \"economy\": \"PASS\",\n    \"sealed_local_completion\": \"PASS\"\n  },\n  \"verdict\": \"PASS\",\n  \"mandatory_findings\": [],\n  \"limits\": \"Local acceptance is conditioned on deterministic GitHub sealing and readback of the exact delta and both final decisions. Historical physical attempts and usage remain UNKNOWN; ROOT retains historical reconciliation, union, human approval and landing. Compatible shared controls are distinct from the actual scoped S2 operations. No production activation is authorized by this decision.\"\n}",
+      "sha256_returned_text": "85c3b498cfcab210a9b2f576c7bc50862444c26cd2308e688fdc638d602a0ef7",
+      "decision": {
+        "reviewer": "/root/s2_admission_j2",
+        "candidate": "8ee634b7c09d59b3f077a66bfe762735cb40fb970639259ba802130cb090de15",
+        "manifest": "c89d352b66d3788c80a428d86304139af19b645287190aa8b0508ad12b9c322c",
+        "evidence_sha256": "b010fbc6a13f98f490573d00c70449761f86ec327692bff6399d63814a59a2b0",
+        "groups": {
+          "update": "PASS",
+          "construction": "PASS",
+          "recovery_and_gates": "PASS",
+          "economy": "PASS",
+          "sealed_local_completion": "PASS"
+        },
+        "verdict": "PASS",
+        "mandatory_findings": [],
+        "limits": "Local acceptance is conditioned on deterministic GitHub sealing and readback of the exact delta and both final decisions. Historical physical attempts and usage remain UNKNOWN; ROOT retains historical reconciliation, union, human approval and landing. Compatible shared controls are distinct from the actual scoped S2 operations. No production activation is authorized by this decision."
+      }
+    }
+  ],
+  "condition": "Both independent reviewers require deterministic GitHub seal and exact readback. No further model-side work remains.",
+  "historical_provider_usage": "UNKNOWN_FOR_ORIGINAL_UNOBSERVED_ATTEMPTS",
+  "merge_performed": false
+}
