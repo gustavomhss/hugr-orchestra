@@ -42,8 +42,10 @@ pub enum Step {
     Alloc(u64),
     AllocChild(u64),
     Escape,
+    EscapeAlloc(u64, u64),
     /// Internal: the descendant started by `escape`.
     Escaped,
+    EscapedAlloc(u64, u64),
     Pidlog(PathBuf),
     Watch(Stream, u64, PathBuf),
     Tty,
@@ -129,7 +131,19 @@ fn step(arg: &str) -> Result<Step, String> {
         "alloc" => Ok(Step::Alloc(number(need()?)?)),
         "alloc-child" => Ok(Step::AllocChild(number(need()?)?)),
         "escape" => bare(Step::Escape),
+        "escape-alloc" => {
+            let (mib, ms) = need()?
+                .split_once(':')
+                .ok_or_else(|| format!("escape-alloc wants <mib>:<ms>: {arg}"))?;
+            Ok(Step::EscapeAlloc(number(mib)?, number(ms)?))
+        }
         "_escaped" => bare(Step::Escaped),
+        "_escaped-alloc" => {
+            let (mib, ms) = need()?
+                .split_once(':')
+                .ok_or_else(|| format!("_escaped-alloc wants <mib>:<ms>: {arg}"))?;
+            Ok(Step::EscapedAlloc(number(mib)?, number(ms)?))
+        }
         "pidlog" => Ok(Step::Pidlog(PathBuf::from(need()?))),
         "watch" => {
             let value = need()?;

@@ -3,6 +3,9 @@ import path from "node:path"
 import { Effect } from "effect"
 import { Database } from "@orchestra/core/database/database"
 import { ActivityStopService } from "../src/activity-stop-service"
+import { ActivityActionLedger } from "../src/activity-action-ledger"
+import { ActivitySuspensionLedger } from "../src/activity-suspension-ledger"
+import { ActivityFreezeService } from "../src/activity-freeze-service"
 import { tmpdir } from "./fixture/tmpdir"
 
 const recordID = "11111111-1111-1111-1111-111111111111"
@@ -47,5 +50,63 @@ test("refuses when the registered owner is unavailable", async () => {
     const database = yield* Database.Service
     const service = ActivityStopService.make(database, { observe: async () => undefined })
     expect(yield* service.preview({ recordID })).toBeUndefined()
+  }).pipe(Effect.provide(Database.layerFromPath(path.join(directory.path, "activity.sqlite"))), Effect.scoped))
+})
+
+test("keeps a durable partial suspension fenced from stop", async () => {
+  await using directory = await tmpdir()
+  await Effect.runPromise(Effect.gen(function* () {
+    const database = yield* Database.Service
+    const actions = yield* ActivityActionLedger.make
+    const marks = ActivitySuspensionLedger.make(database, "suspension-owner")
+    const target = yield* actions.record({ targetID: recordID, kind: "tree", label: "worker", owner: "server",
+      identity: "native-tree", members: ["1:1", "2:2"], dirty: null, eligible: ["suspend", "resume"] })
+    const scope = { treeID: recordID, generation: target.generation }
+    const attempt = yield* marks.beginSuspend({ scope, members: target.members })
+    const mark = yield* marks.settle({ scope, markID: attempt!.markID, attemptID: attempt!.pending!.id,
+      outcomes: [{ memberID: "1:1", effect: "changed" }, { memberID: "2:2", effect: "unchanged" }] })
+    expect(mark).toMatchObject({ phase: "partial", suspended: ["1:1"], uncertain: [] })
+    const calls: string[][] = []
+    const service = ActivityStopService.make(database, { observe: async () => ({
+      identity: "native-tree", label: "worker", owner: "server", members: ["1:1", "2:2"],
+      stop: async (members) => { calls.push([...members]); return members.map(() => "exited" as const) },
+    }) })
+    expect(yield* service.preview({ recordID })).toBeUndefined()
+    expect(yield* marks.read(recordID)).toEqual(mark)
+    expect(calls).toEqual([])
+  }).pipe(Effect.provide(Database.layerFromPath(path.join(directory.path, "activity.sqlite"))), Effect.scoped))
+})
+
+test("serializes stop and freeze confirmations across service instances", async () => {
+  await using directory = await tmpdir()
+  await Effect.runPromise(Effect.gen(function* () {
+    const database = yield* Database.Service
+    const state = { stopReads: 0, stopCalls: 0, release: undefined as (() => void) | undefined }
+    const stop = ActivityStopService.make(database, { observe: async () => {
+      state.stopReads++
+      return { identity: "native-tree", label: "worker", owner: "server", members: ["1:1"],
+        stop: async (members) => { state.stopCalls++; return members.map(() => "exited" as const) } }
+    } })
+    const freeze = ActivityFreezeService.make(database, { observe: async () => ({
+      identity: "native-tree", label: "worker", owner: "server", member: "1:1",
+      apply: async () => {
+        await new Promise<void>((resolve) => { state.release = resolve })
+        return "refused" as const
+      },
+    }) })
+    const stopPreview = yield* stop.preview({ recordID })
+    const freezePreview = yield* freeze.preview({ recordID, action: "suspend" })
+    const pending = Effect.runPromise(freeze.confirm({ previewID: freezePreview!.previewID }))
+    yield* Effect.promise(async () => {
+      while (!state.release) await new Promise((resolve) => setTimeout(resolve, 1))
+    })
+    const reads = state.stopReads
+    expect(yield* stop.confirm({ previewID: stopPreview!.previewID })).toBeUndefined()
+    expect(state.stopReads).toBe(reads)
+    expect(state.stopCalls).toBe(0)
+    state.release?.()
+    expect((yield* Effect.promise(() => pending))?.phase).toBe("refused")
+    const next = yield* stop.preview({ recordID })
+    expect((yield* stop.confirm({ previewID: next!.previewID }))?.outcomes).toEqual([{ member: "1:1", state: "exited" }])
   }).pipe(Effect.provide(Database.layerFromPath(path.join(directory.path, "activity.sqlite"))), Effect.scoped))
 })

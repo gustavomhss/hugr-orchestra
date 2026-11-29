@@ -42,8 +42,7 @@ test.skipIf(process.platform !== "linux" || process.env.ORCHESTRA_ACTIVITY_SIDEC
       expect(await second.controlMembers()).toEqual(other)
       expect(await first.freezeMember(token, "suspend")).toBe("changed")
       const outcomes = await first.stopSelected(members)
-      expect(outcomes).toHaveLength(1)
-      expect(["exited", "unknown"]).toContain(outcomes[0])
+      expect(outcomes).toEqual(["exited"])
       await Promise.race([first.wait(), new Promise((_, reject) => setTimeout(() => reject(new Error("stopped member did not exit")), 5000))])
       expect(await second.controlMembers()).toEqual(other)
     } finally {
