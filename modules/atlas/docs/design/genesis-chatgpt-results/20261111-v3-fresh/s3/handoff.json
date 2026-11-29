@@ -12,7 +12,7 @@
   "candidate_revision": "9b0188b2be5ea69638dff8a44e3e931b4d6d8b10",
   "artifact_revision": "d96fb961c88121e00fcf67a5cd6833e74d6739db",
   "completion_state": "INCOMPLETE_BLOCKED",
-  "completion_scope": "Technical controls, accessible custody and the final pair are recorded. Both final whole-domain verdicts HOLD on shared adapter accounting and enforcement.",
+  "completion_scope": "Technical controls, custody, and the retained cases passed in their recorded scopes. The current OAuth route probe settled. Both final reviewers still hold whole-domain completion on historical accounting.",
   "work": {
     "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/work.md",
     "sha256": "945ecf4cf941b1edb9cbfd1b1c846ae53b8a5baeed8fcab0916a25484857a6da"
@@ -57,7 +57,7 @@
     }
   },
   "local_obligations_open": [
-    "Bind the S4 conformance receipt for shared request reservations, retries, concurrency and fallback refusal. Reconcile to observable authorized S3 usage and return to the same final reviewers. Historical non-observable usage stays UNKNOWN and aggregate reconciliation remains ROOT."
+    "Reconcile historical S3 provider attempts and retries to authoritative prior reservations and usage, or obtain explicit owner disposition of that unavailable historical evidence. The current route probe and hosted control proof are already recorded."
   ],
   "criteria_currently_held": [
     "GO-I6",
@@ -82,5 +82,12 @@
     "mechanical_proof": "PASS_IN_SYNTHETIC_SCOPED_CI",
     "candidate_decision": "DELIVERY_HOLD",
     "owner_scope": "FROZEN_FULL_CRITERION"
+  },
+  "ac08_live_oauth_followup": {
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/s3-oauth-review-delta.json",
+    "sha256": "7309de37d949295621e100cef495afdbf61eced7011cabf3ba18841b6f250418",
+    "new_live_route": "PASS",
+    "historical_physical_attempts": "UNKNOWN",
+    "whole_domain": "HOLD"
   }
 }

@@ -1,0 +1,66 @@
+{
+  "schema": "genesis-s3-oauth-review-delta/v1",
+  "candidate": "cd55351ed3b9d5cbe1648d0c07570a0bbb24d00e5c5f5af11801f59aa8a96421",
+  "manifest": "8f21e321bd7c3b5800636eb88fce87e0e38156de83411bce8247d637517e12f3",
+  "prepared_branch_parent": "783ee6a6437f32b52baa1bb9661f2c0d29bb6e50",
+  "model": "gpt-6.1-terra",
+  "current_oauth_route": "PASS",
+  "reused": {
+    "consumer": 7,
+    "maintenance": 4
+  },
+  "receipt_sha256": "37492e223ff8052f2990623a0f6b640432d31c0c34a549d4bb7aa9a3d2ede29a",
+  "s3_attempt": {
+    "slice": "s3",
+    "candidate": "cd55351ed3b9d5cbe1648d0c07570a0bbb24d00e5c5f5af11801f59aa8a96421",
+    "logical_request_id": "ac08-live-s3-oauth-01",
+    "ordinal": 1,
+    "stage": "prod",
+    "body_sha256": "924adb3ecadcdbf8f453decf372f67232745bacc353c2bc3c3c7e088af3e4b8b",
+    "ledger_fingerprint": "8312fb7d924594693a8936349463f0f6774ab76e15e198ec53f90aa4e20ef6be",
+    "terminal_evidence_sha256": "854bfb81d8c8757a78492b509065643743614bd92437f766369f048b7f080203",
+    "provider_response_id_sha256": "8ccc542db2cbcc8f9abd60bda9be9b723a6c1ac47ab35c45ef8b36722163e47c",
+    "state": "settled",
+    "forward_observed": true,
+    "slot_released": true,
+    "output": "RESERVED",
+    "usage": {
+      "inputTokens": 33,
+      "outputTokens": 6,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 0
+    }
+  },
+  "runtime_revision": "9b0188b2be5ea69638dff8a44e3e931b4d6d8b10",
+  "hosted_mechanical_proof": [
+    46202922767,
+    46203111111
+  ],
+  "output_token_ceiling_for_this_round": null,
+  "historical_physical_attempts_retries_and_usage": "UNKNOWN",
+  "local_delivery": "HOLD",
+  "same_pair_review_summaries": [
+    {
+      "reviewer": "/root/s3_close_j1",
+      "verdict": "HOLD",
+      "pending_criteria": [
+        "GO-I6",
+        "AC-08",
+        "CC-6",
+        "DOD-1",
+        "DOD-2",
+        "DOD-5"
+      ],
+      "rationale": "The live probe used the Core guard directly; the hosted evidence separately verifies RequestExecutor retry and concurrency. The probe does not bind the earlier S3 provider calls to the shared ledger."
+    },
+    {
+      "reviewer": "/root/s3_close_j2",
+      "verdict": "HOLD",
+      "retained_local_pass": [
+        "DOD-5"
+      ],
+      "rationale": "The new route evidence improves AC-08 and CC-6. Historical physical calls and retries remain UNKNOWN. Closure requires their authoritative linkage to the controls or an owner disposition of the unavailable history."
+    }
+  ],
+  "merge_performed": false
+}
