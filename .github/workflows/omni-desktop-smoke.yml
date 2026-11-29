@@ -229,3 +229,21 @@ jobs:
             ${{ runner.temp }}/activity-monitor/monitor-mac-cache.png
           if-no-files-found: error
           retention-days: 7
+
+  first-route:
+    name: Verify the Desktop startup route preloads only Home
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ inputs.source_sha }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+        with:
+          install-flags: --frozen-lockfile
+      - name: Qualify the actual entry with sidecar initialization held
+        working-directory: packages/app-shell
+        run: |
+          bunx playwright install --with-deps chromium
+          bunx playwright test e2e/orchestra/startup-branding.spec.ts --grep initialization --retries=0
