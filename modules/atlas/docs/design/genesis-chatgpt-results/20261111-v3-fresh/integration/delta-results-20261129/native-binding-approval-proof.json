@@ -1,0 +1,30 @@
+{
+  "schema": "genesis-membership-admitted-pair/v1",
+  "shared_packet_sha256": "22b343d76d817025a8c51b59a15cc0118245beb6db5d5d2443610f9e07f66907",
+  "shared_candidate_sha256": "5aec8b24a3220ef99e81f1371c90b84db57deb4381eaf7151879ec44766776f1",
+  "membership_packet_sha256": "265a57f5e791d508637662dc5daebbb585503fc75a3e851330da75f1a2da8aba",
+  "membership_vectors_sha256": "2fc398b6fc8bb17dc357b38b212b9766790d545549e917c461e67803dd591211",
+  "approved_candidates": [
+    "S2-add",
+    "S2-base",
+    "S4-add",
+    "S4-base",
+    "S5-add",
+    "S5-base"
+  ],
+  "held_candidates": [],
+  "responses": {
+    "J1": {
+      "raw_response_sha256": "c13d211ff852cf90bf7b1a4e74f372842915d26a345989c0296a06aa73f88390",
+      "raw_request_sha256": "2a412bfd3f5e97fb539baa90dfb89151b128f25251e5e180934df90ae4ac6bb9",
+      "settled_receipt_sha256": "81ba0b8a51d0b3fcbd14aca1a43f2e230afb943bdea8b153fb703d6e20665599",
+      "prior_judgment_sha256": "c2cb0c719f2dc3e24da4caa0c6dc07f75b6fa34fff4c8c9ecf6da7ccd4ded2cd"
+    },
+    "J2": {
+      "raw_response_sha256": "bc4a9b8f619d192a07b6182ee678a5797680d0cca05092231b4c4063cfc11143",
+      "raw_request_sha256": "fc33178f2f3761900cc87a775eec1df60cf8cdcd1610e83212e2ae86098e6455",
+      "settled_receipt_sha256": "1fa49c0cb8eed86c2c958e8a53f579010117d64d5a2c13753e63adcf0dacb29c",
+      "prior_judgment_sha256": "30a2a0f3928440179f72b10fa7306e0b93d29d72375e02cdbe632ba0cb52da07"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "stderr_utf8": "114 | \n115 | function availableDonor(domain: Domain, index: number) {\n116 |   const mounted = mounts[index]!\n117 |   const native = donor(domain)\n118 |   const selected = native.ownership.index(domain.scope,\"entry\")\n119 |   if (selected.kind !== \"index\" || selected.manifest !== domain.manifest) throw new Error(\"root donor not current: \"+domain.scope)\n                                                                                          ^\nerror: root donor not current: orchestra.interfaces\n      at availableDonor (/private/tmp/orchestra-s5-runtime-prepare/modules/atlas/scripts/genesis-root-isolated-repaired.ts:119:85)\n\nBun v1.3.14 (macOS x64)\n",
+  "stderr_sha256": "88f2d2a1fb8c07284de00c37dcb014f9a5bb3eb10fd5bb6500ce5e3273053050"
+}

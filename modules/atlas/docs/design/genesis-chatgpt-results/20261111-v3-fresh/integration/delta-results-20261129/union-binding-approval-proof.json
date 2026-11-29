@@ -1,0 +1,74 @@
+{
+  "approved_candidates": [
+    "S2-base",
+    "S4-base",
+    "S5-base"
+  ],
+  "held_candidates": [],
+  "shared_packet_sha256": "3029cc3c30a19f1fb1083f6b47b696a42db68d498792d8021d7351f57db98b1c",
+  "shared_candidate_sha256": "58f22f33d51223cff17d9b61f05aa6c8af81ad5f535e6574edc3656e7aea5404",
+  "responses": {
+    "J1": {
+      "raw_response_sha256": "72b5e414f2685aae832c56074c89b3fa45a068ec02f547fd60796314ed8c37da",
+      "raw_request_sha256": "3fcbd2715f1852ba738085e4f9e0ed9c23cf962f8d59bfe0a06746d576034a58",
+      "receipt_sha256": "a9f1dec84a4b10be7dc1385aa98a6faff30226d567c334ec02c71a7223a74655",
+      "envelope": {
+        "envelopeId": "genesis-root-disjoint-recipe-binding-three-path-only",
+        "authorityId": "owner-root-same-reviewers-disjoint-paths-subscription-oauth",
+        "scope": "Two delta-only continuations of the previous independent Genesis ROOT reviewers on the corrected candidate. Historical UNKNOWN and held reservations preserved. No retry.",
+        "provider": "openai",
+        "model": "gpt-6.1-terra",
+        "route": "http",
+        "stages": [
+          "eval"
+        ],
+        "limits": {
+          "attempts": 2,
+          "inFlight": 2
+        },
+        "retryPolicy": {
+          "maxRetries": 0,
+          "statuses": []
+        }
+      },
+      "logical_attempt": "ROOT-DISJOINT-RECIPE-REVIEW-root-global-judgment-rebind-j1-J1",
+      "usage": {
+        "inputTokens": 18301,
+        "outputTokens": 935,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 0
+      }
+    },
+    "J2": {
+      "raw_response_sha256": "6bad0d5c555638a2145a04d5a84777816bda2c932d7e97c8181c37664f00c143",
+      "raw_request_sha256": "66c673a20912699271fb4c15caf816492da7edccd80eed7ec44daffa80acbf9e",
+      "receipt_sha256": "25e52c6b32c8f95f947b2d8c00d1e204fdcf08556f90d872a04c01cfe7bbdb57",
+      "envelope": {
+        "envelopeId": "genesis-root-disjoint-recipe-binding-three-path-only",
+        "authorityId": "owner-root-same-reviewers-disjoint-paths-subscription-oauth",
+        "scope": "Two delta-only continuations of the previous independent Genesis ROOT reviewers on the corrected candidate. Historical UNKNOWN and held reservations preserved. No retry.",
+        "provider": "openai",
+        "model": "gpt-6.1-terra",
+        "route": "http",
+        "stages": [
+          "eval"
+        ],
+        "limits": {
+          "attempts": 2,
+          "inFlight": 2
+        },
+        "retryPolicy": {
+          "maxRetries": 0,
+          "statuses": []
+        }
+      },
+      "logical_attempt": "ROOT-DISJOINT-RECIPE-REVIEW-root-global-judgment-rebind-j2-J2",
+      "usage": {
+        "inputTokens": 18430,
+        "outputTokens": 910,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 0
+      }
+    }
+  }
+}

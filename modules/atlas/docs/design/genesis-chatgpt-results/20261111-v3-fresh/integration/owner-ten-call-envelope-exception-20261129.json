@@ -1,0 +1,123 @@
+{
+  "schema": "genesis-root-owner-ten-call-envelope-exception/v1",
+  "state": "OWNER_EXCEPTION_AUTHORIZED",
+  "recorded_at": "2026-11-29T18:05:30.624549-03:00",
+  "authority": "Direct owner instruction in this Codex conversation.",
+  "owner_instruction": "Boa, agora entendi. Aceito os cinco envelopes pras dez chamadas. Registra a exceção, mantém os UNKNOWN e as três reservas da S5, sem reenvios, e me chama pro aceite antes do merge global.",
+  "root_at_decision": "b50bc2e9c1874157e7e44d88a72e6c60888bb437",
+  "verified_isolated_generation": "efbd46f321ca0b5775186383c919070011b2a9ca8768a07af12211effc933cbf",
+  "scope": "The single-envelope requirement is excepted only for the ten listed original settled attempts. Their five actual envelopes, original reservations, storage identities, terminal usage, and receipts are retained. No retrospective common envelope is asserted.",
+  "envelopes": [
+    {
+      "wave": "ac03-five-groups",
+      "envelope_identity_sha256": "cee61a946013739af82b9c5c1286d4a65ba2e08358b06d62fe98d1c9013890b2",
+      "storage_identity_sha256": "d2e3e13e59df979fb3797516bcf7ff1c01fc009d050e29e4311c212ffc80a18c",
+      "attempt_identity_sha256": [
+        "7d8f5acc8c7ad5a33de2cc8df26b2a9a1e665aa98f40071e7525905ac83371e0",
+        "39fc88a76d185bf30098f91b84483573f2eadc1cc031ac4f4deaf039578d5084",
+        "1046b3a03411d3e1df28f14243e2328ca2045f6daca998f91073437156d94c62",
+        "a42aee470c3791af19805e7b51c3128adc03a7bed78f1db2c75b29f63d6744b8",
+        "19bd29648cfb3ed3b4fa8fce0a73b2e18392f1e8109389d0a61fb9f9f85d8851"
+      ],
+      "physical_sends": 5,
+      "settled_attempt_count": 5
+    },
+    {
+      "wave": "ac03-three-extras",
+      "envelope_identity_sha256": "d9faceb2200f7654d9f8366be0ae2e844758322b32a9ab29a404d57f260fd324",
+      "storage_identity_sha256": "334c71398dffe6ad0357e702cee8103dd7e9149796232766c1cef6af015eb4c5",
+      "attempt_identity_sha256": [
+        "4af911bc9a669c8d95d5c1c25e556edd4357994cd4d785e02b9572ed259e93dd"
+      ],
+      "physical_sends": 1,
+      "settled_attempt_count": 1
+    },
+    {
+      "wave": "ac03-one-binding-correction",
+      "envelope_identity_sha256": "bbca7c770bc796ec300479889df4a71fa6790d493ff32913c036f75687ae4484",
+      "storage_identity_sha256": "080b4f95a3811fddc9af3a9bcc173a6d7b925111932082e84fe9b505c1f01054",
+      "attempt_identity_sha256": [
+        "6921dc0c4b5e241719acb1b00272996bd0ca360c9428a0a18945a4f9d8132130"
+      ],
+      "physical_sends": 1,
+      "settled_attempt_count": 1
+    },
+    {
+      "wave": "ac03-six-required-corrections",
+      "envelope_identity_sha256": "f174db857e4151db9e184a2f0eb95a80c94f6baef16aed25bbca9c60567401ba",
+      "storage_identity_sha256": "47c63eabbbbc621164f742032f7eb2d5cef8b40cc8870db1bb06d65545cb3f1f",
+      "attempt_identity_sha256": [
+        "9eef2432843bd9da84d7e6b942dce07652320b5a2ca8c3d760b825098276a10a"
+      ],
+      "physical_sends": 1,
+      "settled_attempt_count": 1
+    },
+    {
+      "wave": "root-global-final",
+      "envelope_identity_sha256": "313bd0a7679960317b8d9215b9573527f5edea647b60de868cbc806cad98153c",
+      "storage_identity_sha256": "406684d1a515c7fd85813bfacc02d7dbf2748828c8689d9221e7599f37578dc3",
+      "attempt_identity_sha256": [
+        "36ff31bdec8e84455efa6a9379875dd4c06f3a6f04997a223dda5318c8669014",
+        "67eb0d5e4da681dce79afc96bda99d5ae357fea7b2803973d201d2c35ec0041b"
+      ],
+      "physical_sends": 2,
+      "settled_attempt_count": 2
+    }
+  ],
+  "physical_sends_in_exception": 10,
+  "settled_in_exception": 10,
+  "earlier_ten_reconciliation": {
+    "commit": "b50bc2e9c1874157e7e44d88a72e6c60888bb437",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/delta-20261129/ledger-reconciliation.json",
+    "sha256": "2d25e3e0ace444ae20ad615d0aeaff3b4943e8ef03fdd916d7feef0219343f88",
+    "byte_length": 29262
+  },
+  "full_current_reconciliation": {
+    "commit": "b50bc2e9c1874157e7e44d88a72e6c60888bb437",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/delta-results-20261129/new-ledger-closure.json",
+    "sha256": "cd63f4ab85c1955a2afee9cb7cc7ee147de73ff4b6a4e7d5b96b082a4d8b9bce",
+    "byte_length": 15744
+  },
+  "historical_exception": {
+    "commit": "b50bc2e9c1874157e7e44d88a72e6c60888bb437",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/owner-historical-exception-20261129.json",
+    "sha256": "e6ec54fd13ffa2963aaf8141904ef313d6860303567c0dd77dbf52624e0f444b",
+    "byte_length": 2240
+  },
+  "historical_unknowns": "PRESERVED",
+  "historical_s5_reservations": [
+    {
+      "attempt_identity_sha256": "3f2814e5d8a9371e3d2471205c4b7abf5e2e75753bb5fdc5ef33eeb1fae25fc7",
+      "receipt_sha256": "bafd71aaea0d66e776741b98baf6c0b12dd859f9cf3310d77d390483a0e94e83",
+      "ledger_state": "reserved",
+      "http_status": 400,
+      "terminal_observed": false,
+      "usage_present": false
+    },
+    {
+      "attempt_identity_sha256": "f8eea762b50d7bf0642dc2bcc6f4e882aff26f2c422d58ea6db12791dc312ae8",
+      "receipt_sha256": "6bc5ac9181316354c1777e28cf474719cc58d674a511ce8ac45ce462579cc344",
+      "ledger_state": "reserved",
+      "http_status": 400,
+      "terminal_observed": false,
+      "usage_present": false
+    },
+    {
+      "attempt_identity_sha256": "b2e27d38e505df223cd8fc738af84a23115c9eefe50e64c2d8f73058af8ebd44",
+      "receipt_sha256": "9a87f79039c0d71c24bf58ade2b6f10a79d515062ea4d253a14de9099963281b",
+      "ledger_state": "terminal-held",
+      "http_status": 200,
+      "terminal_observed": true,
+      "usage_present": false
+    }
+  ],
+  "historical_s5_settled": 0,
+  "historical_replays": 0,
+  "new_provider_calls": 0,
+  "provider_retries": 0,
+  "physical_ledger_writes": 0,
+  "applies_to_future_calls": false,
+  "global_owner_acceptance": "PENDING",
+  "global_merge_authorized": false,
+  "production_activation_authorized": false
+}

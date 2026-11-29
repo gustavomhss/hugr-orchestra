@@ -1,0 +1,54 @@
+{
+  "schema": "genesis-membership-staged-native/v1",
+  "action": "remove",
+  "candidate": "b04c339213375eca7dc898045bbd7a038b2678a610ddb176ecb9a0bff36d619c",
+  "exact_old_manifest": "96f735525c18d4d77f43af003cd9f9bbbc2766f3ee78b147bf2fecd422e9cdd2",
+  "membership": {
+    "kind": "present",
+    "version": "2bba65d06bcc4a1853f07df6c4f1251eb050a7478e9cbb18db817238954f73a7"
+  },
+  "source_observation": {
+    "kind": "absent"
+  },
+  "exact_old_plan": {
+    "changed": [],
+    "affected": []
+  },
+  "native_effective_input_vector_matches": true,
+  "selected_entry": {
+    "key": "s2.l1.app-session",
+    "inputs": "bce5a97080751c1552a3e8ca22a59286531d867c101dabbcd4bef15b9a1063a7",
+    "result": "bd941c743b39c01f52b2d089cff1feb71ee8780bc1235ca09920c3227bc62384"
+  },
+  "unchanged_entry_binding_count": 12,
+  "parity_result": "bd941c743b39c01f52b2d089cff1feb71ee8780bc1235ca09920c3227bc62384",
+  "expected_affected_after_binding": [
+    "s2.l1.app-session",
+    "s2.l2.app-session",
+    "s2.l3.app-session",
+    "s2.l3.design-tui",
+    "s2.l3.desktop-web",
+    "s2.l4.app-session",
+    "s2.l4.design-tui",
+    "s2.l4.desktop-web",
+    "s2.l4.entry"
+  ],
+  "expected_executed_after_binding": [
+    "s2.l1.app-session"
+  ],
+  "held_invalid_prior_review_control": {
+    "kind": "hold",
+    "reason": "ownership-review",
+    "evidence": [
+      "s2.l1.app-session",
+      "e88507d397c88ff23fa6182105a9fa59bdece0501818dd678cc96fbf6af2009f"
+    ]
+  },
+  "source_head": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+  "stages": {
+    "status": "STAGED_AWAITING_EXACT_AUTHENTIC_PAIR",
+    "publication": false,
+    "production_generation_switch": false,
+    "model_calls": 0
+  }
+}

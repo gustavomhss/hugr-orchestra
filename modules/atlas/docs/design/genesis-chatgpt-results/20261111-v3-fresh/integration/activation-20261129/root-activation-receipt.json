@@ -1,0 +1,160 @@
+{
+  "schema": "genesis-root-governed-isolated-generation-receipt/v1",
+  "recorded_at": "2026-11-29T13:14:25.282585-03:00",
+  "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "revision_under_review": "6692a6f1ce8ce28d48fbb7c0349389b105199d0d",
+  "isolation": "Dedicated ROOT store and prospectively admitted isolated donor scopes. Existing Atlas CAS and governed atlas-emit/commitProjection; path mounts are local. One operator writer; independent readers.",
+  "state": "ACTIVE_ISOLATED",
+  "governed_donors": {
+    "S1": {
+      "candidate_id": "25ab7d6d6a120d6fab3bb018c5bcfe54124c642cfd9e2aa132e8649e8f55b9df",
+      "manifest": "0d16554eacd7cc2c1536aaeb160bb1c6f7098eb746375dbfb078f7b375396b7e",
+      "scope": "orchestra.s1",
+      "governed": true,
+      "stdout_sha256": "3d22491ba670d8049220e76601327cd3bf23fd8ab81661f52eeef6ce67198ad8",
+      "previous_manifest": "e4f81ef014cf23ebe39d1d8d758b926d83f26c50ddf2c747252df05e68f07b87"
+    },
+    "S2": {
+      "candidate_id": "e59490a968311b5ec8dbc4236e9b5f54d013b8f738ca9808f8daa667c001ff10",
+      "manifest": "96f735525c18d4d77f43af003cd9f9bbbc2766f3ee78b147bf2fecd422e9cdd2",
+      "scope": "orchestra.interfaces",
+      "governed": true,
+      "stdout_sha256": "d82096bc7a220c721d063d5e252f8fadede1d0b23195b9038dcf33a58e746590",
+      "previous_manifest": "c89d352b66d3788c80a428d86304139af19b645287190aa8b0508ad12b9c322c"
+    },
+    "S3": {
+      "candidate_id": "5f36c8886865ce931872d1e04d45017a3c18ad01fb6497cdef97228c5101261e",
+      "manifest": "f66aab3e1fff1f681978bcbbe8f5c3e736db3c7bef0223400c2cc07d1337bfc4",
+      "scope": "orchestra.s3.agents",
+      "governed": true,
+      "stdout_sha256": "47baf1fdff6c33b235e8941656e1566417eda6b7fb469849bee054184d0f0b5e",
+      "previous_manifest": "8f21e321bd7c3b5800636eb88fce87e0e38156de83411bce8247d637517e12f3"
+    },
+    "S4": {
+      "candidate_id": "b31a6c40e444dff85d15e7b49aabb96107df26ec3ff224ac36756c672cc4da6a",
+      "manifest": "1e3bfc98a0b0bb0ea03b8482d4285396491a85329b28f6e1f3970912325cb2c3",
+      "scope": "atlas-continuity-rag-genesis",
+      "governed": true,
+      "reused": true
+    },
+    "S5": {
+      "candidate_id": "42079a1e656b90dc0882f0b603d8dcbb5c4da9ec4bf716ab3c4630eaffcdec9e",
+      "manifest": "31dfbda4adf70be676c6274e02bc61134f6375361f12e3d8b46dc8a5d9dcee99",
+      "scope": "s5-isolated-20261129",
+      "governed": true,
+      "reused": true
+    }
+  },
+  "artifact_count": 190,
+  "observed_input_keys": 8888,
+  "cross_scope_version_conflicts": 0,
+  "exact_result_vector_sha256": "3cef552fba237da109b75f78adb3d219b5dfdc7856674b55883a93c38a0ab1b1",
+  "bound_input_vector_sha256": "fed4b3bfadbccaf89ec7b39c10c186a6a083af5fea920923c93e7744d5c31fe7",
+  "activation": {
+    "active_generation": "27361565ef2f541783b8ce16e2de73ca6464a88e9688e929588f2235aac11001",
+    "sidecar_sha256": "796f95dfb94100429c9884b2c17303ef495185002507b13b75bdca1ba75c0e44",
+    "sidecar_generation": 1,
+    "native_governed_emit_receipt": {
+      "emitted": true,
+      "id": "782564ec0e6c7c3682aec18f1daca084a6671e8815314050d377726ce7e2f46e",
+      "nodeKey": "eaa787d42a89d3d145951a0b1b84299067d2229528c0894ecdcce9f4c7da8a86"
+    }
+  },
+  "controls": {
+    "incomplete_generation_refused": {
+      "exit_code": 1,
+      "reason": "root generation shape",
+      "stderr_sha256": "0aba09823057a8facdf1c5c629a8bfb488c790478a1dd0f21ceaee06c0b48b9f"
+    },
+    "stage_read_refused": {
+      "exit_code": 1,
+      "reason": "root generation not published",
+      "stderr_sha256": "12bb13b15511867865b00397d2107c6ebc67a221a9bc06bc06a770ebfe60e490"
+    },
+    "durable_stage_resumed_via_second_process": true,
+    "interruption_before_first_projection": {
+      "generation": "27361565ef2f541783b8ce16e2de73ca6464a88e9688e929588f2235aac11001",
+      "staged_cas_preserved": true,
+      "projected_after_stop": false,
+      "stage_executable_sha256": "9f15e17135dbcdbeb2dfc89a812ffb737e975a065082e0cd8687f3b9722a9d9e",
+      "reason": "Terminated this isolated activation after durable staging and before the first governed projection. Resume uses the same full CAS candidate."
+    },
+    "foreign_donor_refused": {
+      "exit_code": 1,
+      "reason": "root donor pin unavailable",
+      "stderr_sha256": "e9ad297b9c9a5f6e032aed40baf319d1cc0cbe787e1dbfa612d19c4070cf29ec"
+    },
+    "concurrent_process_generations": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "fresh_all_scope_readback": {
+      "generation": "27361565ef2f541783b8ce16e2de73ca6464a88e9688e929588f2235aac11001",
+      "historical": false,
+      "scopes": [
+        {
+          "generation": "27361565ef2f541783b8ce16e2de73ca6464a88e9688e929588f2235aac11001",
+          "historical": false,
+          "scope": "orchestra.s1",
+          "manifest": "0d16554eacd7cc2c1536aaeb160bb1c6f7098eb746375dbfb078f7b375396b7e",
+          "entry": "s1.l4.ownership-entry",
+          "result": "cb2f0f0b85563f96a7457ada9769bdb036e02b914df2bc36e8ad2ea23bcaf8b6"
+        },
+        {
+          "generation": "27361565ef2f541783b8ce16e2de73ca6464a88e9688e929588f2235aac11001",
+          "historical": false,
+          "scope": "orchestra.interfaces",
+          "manifest": "96f735525c18d4d77f43af003cd9f9bbbc2766f3ee78b147bf2fecd422e9cdd2",
+          "entry": "s2.l4.entry",
+          "result": "060600df54eb14bab6b17a278bd952afdb1b6bb8999e0dbe2d889d97401a7ff1"
+        },
+        {
+          "generation": "27361565ef2f541783b8ce16e2de73ca6464a88e9688e929588f2235aac11001",
+          "historical": false,
+          "scope": "orchestra.s3.agents",
+          "manifest": "f66aab3e1fff1f681978bcbbe8f5c3e736db3c7bef0223400c2cc07d1337bfc4",
+          "entry": "s3-l4-entry",
+          "result": "a88d4f52352632883d5bce98f4619a42d71aed1f561c5d816937f0888d4f7e37"
+        },
+        {
+          "generation": "27361565ef2f541783b8ce16e2de73ca6464a88e9688e929588f2235aac11001",
+          "historical": false,
+          "scope": "atlas-continuity-rag-genesis",
+          "manifest": "1e3bfc98a0b0bb0ea03b8482d4285396491a85329b28f6e1f3970912325cb2c3",
+          "entry": "S4:L4:entry",
+          "result": "bed07f339fc621a676bd662154397af94bd66d1190784ecdad0a91ffebc89d78"
+        },
+        {
+          "generation": "27361565ef2f541783b8ce16e2de73ca6464a88e9688e929588f2235aac11001",
+          "historical": false,
+          "scope": "s5-isolated-20261129",
+          "manifest": "31dfbda4adf70be676c6274e02bc61134f6375361f12e3d8b46dc8a5d9dcee99",
+          "entry": "platform200:entry",
+          "result": "b2b4d674b325d99c02cfb9700c801a29e43234aa152d6c6d6bcc983398438058"
+        }
+      ]
+    },
+    "post_commit_idempotence_preserved_exact_projection": true,
+    "wrong_predecessor_refused": {
+      "exit_code": 1,
+      "reason": "root generation predecessor mismatch",
+      "stderr_sha256": "ae78d206653818a78eff554acfd00fd232c3146e42bde03da9e19f5074477e21"
+    },
+    "donor_projections_unchanged_through_root_operation": true
+  },
+  "generation_scope_limit": "One governed pointer activates five independently governed, isolated donor stores. Observed first activation from HOLD, complete readback and idempotent recovery. A successor with changed source, old-generation historical read and full host CI remain separate proofs.",
+  "model_calls_for_root_activation": 0,
+  "production_activation": false,
+  "executable_sha256": "d79423f9d57531f2e0bf61f0c98420fe7dba02a1ed1b5b3ac0b7d9216c411e95"
+}

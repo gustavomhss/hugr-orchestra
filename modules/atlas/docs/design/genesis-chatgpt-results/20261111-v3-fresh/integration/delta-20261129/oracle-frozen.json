@@ -1,0 +1,353 @@
+{
+  "schema": "genesis-exact-membership-oracle/v1",
+  "root": "a3e17c38eece95cd64b8f7ae20afddd09bc28e46",
+  "generation": "ed6fc33024ea2b529aacb0eb3085c99cc753cb206d720a65ea24ef13dd052df8",
+  "runtime": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "source_pin": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+  "lanes": {
+    "S2": {
+      "scope": "orchestra.interfaces",
+      "manifest": "96f735525c18d4d77f43af003cd9f9bbbc2766f3ee78b147bf2fecd422e9cdd2",
+      "candidate": "e59490a968311b5ec8dbc4236e9b5f54d013b8f738ca9808f8daa667c001ff10",
+      "artifact": "s2.l1.app-session",
+      "root": "packages/app-shell/src/orchestra/chapters/rag-studio",
+      "leaf": "packages/app-shell/src/orchestra/chapters/rag-studio/genesis-membership-proof.ts",
+      "leaf_exact_text": "// Genesis ownership membership probe. This source has no runtime entrypoint.\n",
+      "leaf_sha256": "2f9afd56c782298bd5ce4689aeaa5f362c19af09ff3e3791cf25b2bf4ebe8a15",
+      "leaf_git_blob": "773b3fd3d84f4edd9796ee7b5d3869245caa3143",
+      "added_commit": "13ba42a0ec98e09c2dafc1885d85067289ee308d",
+      "restored_checkout": "/private/tmp/genesis-acceptance.oF2XZf/next-rebuild/S2/corpus",
+      "baseline_prepared": "/private/tmp/genesis-root-next/s2/s2-local-prepared.json",
+      "recipe_path": "script/genesis-root-membership/verified-parity.json",
+      "recipe_sha256": "90f610a3488ff45f7a7d622d51a446e56221365845e30db0cefd2f9763103ebd",
+      "verifier_path": "script/genesis-root-membership/verified-parity.ts",
+      "verifier_sha256": "291a3da06192a3c619f5473956141712742c76e0c22aed307fac2841fe9c5888",
+      "members": {
+        "base": [
+          "packages/app-shell/src/orchestra/chapters/rag-studio/files.tsx",
+          "packages/app-shell/src/orchestra/chapters/rag-studio/maintain.tsx",
+          "packages/app-shell/src/orchestra/chapters/rag-studio/page.tsx",
+          "packages/app-shell/src/orchestra/chapters/rag-studio/question.tsx"
+        ],
+        "add": [
+          "packages/app-shell/src/orchestra/chapters/rag-studio/files.tsx",
+          "packages/app-shell/src/orchestra/chapters/rag-studio/genesis-membership-proof.ts",
+          "packages/app-shell/src/orchestra/chapters/rag-studio/maintain.tsx",
+          "packages/app-shell/src/orchestra/chapters/rag-studio/page.tsx",
+          "packages/app-shell/src/orchestra/chapters/rag-studio/question.tsx"
+        ],
+        "remove": [
+          "packages/app-shell/src/orchestra/chapters/rag-studio/files.tsx",
+          "packages/app-shell/src/orchestra/chapters/rag-studio/maintain.tsx",
+          "packages/app-shell/src/orchestra/chapters/rag-studio/page.tsx",
+          "packages/app-shell/src/orchestra/chapters/rag-studio/question.tsx"
+        ]
+      },
+      "transports": {
+        "base": {
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/native-membership-base.json",
+          "sha256": "2e2f2795f8e270a5114f735f6334e2ff2b1f615e41bd55e25bc117acdce7642d"
+        },
+        "add": {
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/native-membership-add.json",
+          "sha256": "cacfc58ef9a69e27d4f54f8f40fe11602a27b79df3351cfdab74899738165fb8"
+        }
+      },
+      "expected_affected": [
+        "s2.l1.app-session",
+        "s2.l2.app-session",
+        "s2.l3.app-session",
+        "s2.l3.design-tui",
+        "s2.l3.desktop-web",
+        "s2.l4.app-session",
+        "s2.l4.design-tui",
+        "s2.l4.desktop-web",
+        "s2.l4.entry"
+      ],
+      "expected_unaffected": [
+        "s2.l1.design-tui",
+        "s2.l1.desktop-web",
+        "s2.l2.design-tui",
+        "s2.l2.desktop-web"
+      ],
+      "expected_executed_on_parity": [
+        "s2.l1.app-session"
+      ],
+      "existing_file_control": {
+        "file": "packages/app-shell/src/orchestra/chapters/rag-studio/files.tsx",
+        "direct": [
+          "s2.l1.app-session"
+        ],
+        "affected": [
+          "s2.l1.app-session",
+          "s2.l2.app-session",
+          "s2.l3.app-session",
+          "s2.l3.design-tui",
+          "s2.l3.desktop-web",
+          "s2.l4.app-session",
+          "s2.l4.design-tui",
+          "s2.l4.desktop-web",
+          "s2.l4.entry"
+        ]
+      },
+      "historical_result": "bd941c743b39c01f52b2d089cff1feb71ee8780bc1235ca09920c3227bc62384",
+      "historical_body_sha256": "67a2787d0813738c8930a23253c9d185933cc228e997d530056cd4fa98b0b16e",
+      "historical_contract": "9f3829c9ebdd70aa303b9eb1f167bda77adf2f3b1988e98a973205d712ddfce2",
+      "root_only_artifact": {
+        "s2.l1.app-session": 4
+      },
+      "review_authority": "Frozen proposal. No new binding decisions, receipts, publication, or generation switch authorized by these files."
+    },
+    "S4": {
+      "scope": "atlas-continuity-rag-genesis",
+      "manifest": "1e3bfc98a0b0bb0ea03b8482d4285396491a85329b28f6e1f3970912325cb2c3",
+      "candidate": "b31a6c40e444dff85d15e7b49aabb96107df26ec3ff224ac36756c672cc4da6a",
+      "artifact": "S4:L1:continuity-rag",
+      "root": "modules/continuity/src/v2",
+      "leaf": "modules/continuity/src/v2/genesis-membership-proof.ts",
+      "leaf_exact_text": "// Genesis ownership membership probe. This source has no runtime entrypoint.\n",
+      "leaf_sha256": "2f9afd56c782298bd5ce4689aeaa5f362c19af09ff3e3791cf25b2bf4ebe8a15",
+      "leaf_git_blob": "773b3fd3d84f4edd9796ee7b5d3869245caa3143",
+      "added_commit": "83c27003dd24c8416ebe26bdf16cef45b62d1d5f",
+      "restored_checkout": "/private/tmp/genesis-acceptance.oF2XZf/next-rebuild/S4/corpus",
+      "baseline_prepared": "/private/tmp/genesis-root-union/s4-root-delta-prepared.json",
+      "recipe_path": "script/genesis-root-membership/verified-parity.json",
+      "recipe_sha256": "2ae037f701b6394f73203bea3b3e95e3e5279eb3b5c3eded86e4db823ad034c7",
+      "verifier_path": "script/genesis-root-membership/verified-parity.ts",
+      "verifier_sha256": "291a3da06192a3c619f5473956141712742c76e0c22aed307fac2841fe9c5888",
+      "members": {
+        "base": [
+          "modules/continuity/src/v2/alias.ts",
+          "modules/continuity/src/v2/archive.ts",
+          "modules/continuity/src/v2/index.ts",
+          "modules/continuity/src/v2/masking.ts",
+          "modules/continuity/src/v2/strategy.ts",
+          "modules/continuity/src/v2/tools.ts"
+        ],
+        "add": [
+          "modules/continuity/src/v2/alias.ts",
+          "modules/continuity/src/v2/archive.ts",
+          "modules/continuity/src/v2/genesis-membership-proof.ts",
+          "modules/continuity/src/v2/index.ts",
+          "modules/continuity/src/v2/masking.ts",
+          "modules/continuity/src/v2/strategy.ts",
+          "modules/continuity/src/v2/tools.ts"
+        ],
+        "remove": [
+          "modules/continuity/src/v2/alias.ts",
+          "modules/continuity/src/v2/archive.ts",
+          "modules/continuity/src/v2/index.ts",
+          "modules/continuity/src/v2/masking.ts",
+          "modules/continuity/src/v2/strategy.ts",
+          "modules/continuity/src/v2/tools.ts"
+        ]
+      },
+      "transports": {
+        "base": {
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/native-membership-base.json",
+          "sha256": "e7c6d94b91ab621ef71d1a68945464ff413702e39f4a87baa0f881a97806fce2"
+        },
+        "add": {
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/native-membership-add.json",
+          "sha256": "c3f0dbe802e63d6827faef4e1ab7f824dee1d9fa8d300efa360bd6c6ed6c85d3"
+        }
+      },
+      "expected_affected": [
+        "S4:L1:continuity-rag",
+        "S4:L2:continuity-rag-operations",
+        "S4:L3:system-flows",
+        "S4:L4:entry",
+        "S4:L4:maintenance",
+        "S4:L4:operational",
+        "S4:L4:ownership"
+      ],
+      "expected_unaffected": [
+        "S4:L1:atlas-engine",
+        "S4:L1:atlas-host-genesis",
+        "S4:L1:coverage-governance",
+        "S4:L1:host-boundaries",
+        "S4:L1:native-runtime-delta",
+        "S4:L1:ownership-boundaries",
+        "S4:L2:atlas-system",
+        "S4:L2:genesis-governance"
+      ],
+      "expected_executed_on_parity": [
+        "S4:L1:continuity-rag"
+      ],
+      "existing_file_control": {
+        "file": "modules/continuity/src/v2/alias.ts",
+        "direct": [
+          "S4:L1:continuity-rag"
+        ],
+        "affected": [
+          "S4:L1:continuity-rag",
+          "S4:L2:continuity-rag-operations",
+          "S4:L3:system-flows",
+          "S4:L4:entry",
+          "S4:L4:maintenance",
+          "S4:L4:operational",
+          "S4:L4:ownership"
+        ]
+      },
+      "historical_result": "e1f4cafd1b57ce658b3c1c237671831b5146b6e4fb30ae34813eabf10f62f0b0",
+      "historical_body_sha256": "2a286b2570b9967c1e78ee14b671f333957a6a54c97427dc24feaec7ccab5b38",
+      "historical_contract": "e4a13883dcfc3ca2e8eacef3d36ca69ac2c46e010ce886a4bf3df19ed54a07d2",
+      "root_only_artifact": {
+        "S4:L1:atlas-host-genesis": 1,
+        "S4:L1:continuity-rag": 6,
+        "S4:L1:host-boundaries": 4
+      },
+      "review_authority": "Frozen proposal. No new binding decisions, receipts, publication, or generation switch authorized by these files."
+    },
+    "S5": {
+      "scope": "s5-isolated-20261129",
+      "manifest": "31dfbda4adf70be676c6274e02bc61134f6375361f12e3d8b46dc8a5d9dcee99",
+      "candidate": "42079a1e656b90dc0882f0b603d8dcbb5c4da9ec4bf716ab3c4630eaffcdec9e",
+      "artifact": "s5.cli.source-l1.adopted",
+      "root": "apps/cli/src/services",
+      "leaf": "apps/cli/src/services/genesis-membership-proof.ts",
+      "leaf_exact_text": "// Genesis ownership membership probe. This source has no runtime entrypoint.\n",
+      "leaf_sha256": "2f9afd56c782298bd5ce4689aeaa5f362c19af09ff3e3791cf25b2bf4ebe8a15",
+      "leaf_git_blob": "773b3fd3d84f4edd9796ee7b5d3869245caa3143",
+      "added_commit": "b0a68f879c7f407f7755645cd37caddc0b421031",
+      "restored_checkout": "/private/tmp/genesis-acceptance.oF2XZf/next-rebuild/S5/corpus",
+      "baseline_prepared": "/private/tmp/orchestra-genesis-close-gmJ7bX/evidence/s5-requal-omni-assembly/prepared-final-82-custody.json",
+      "recipe_path": "script/genesis-root-membership/verified-parity.json",
+      "recipe_sha256": "7ab9713c388c8d28e0d2db671caff0d63d37193a953680e8a2cabb978911992a",
+      "verifier_path": "script/genesis-root-membership/verified-parity.ts",
+      "verifier_sha256": "291a3da06192a3c619f5473956141712742c76e0c22aed307fac2841fe9c5888",
+      "members": {
+        "base": [
+          "apps/cli/src/services/daemon.ts",
+          "apps/cli/src/services/process.ts"
+        ],
+        "add": [
+          "apps/cli/src/services/daemon.ts",
+          "apps/cli/src/services/genesis-membership-proof.ts",
+          "apps/cli/src/services/process.ts"
+        ],
+        "remove": [
+          "apps/cli/src/services/daemon.ts",
+          "apps/cli/src/services/process.ts"
+        ]
+      },
+      "transports": {
+        "base": {
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/native-membership-base.json",
+          "sha256": "76c724f4f3bf978b32ba66e93bb8f30c91d82bf3b769f63ae373d3852f07bb7b"
+        },
+        "add": {
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/native-membership-add.json",
+          "sha256": "6e5e4287123b81b291642181c537d92da3f5141366bf545c9093ac789c1c781a"
+        }
+      },
+      "expected_affected": [
+        "s5.cli.source-l1.adopted"
+      ],
+      "expected_unaffected": [
+        "omni393.core.records-01",
+        "omni393.core.records-02",
+        "omni393.core.records-03",
+        "omni393.core.records-04",
+        "omni393.core.records-05",
+        "omni393.core.records-06",
+        "omni393.core.records-07",
+        "omni393.core.records-08",
+        "omni393.core.records-09",
+        "omni393.core.records-10",
+        "omni393.core.records-11",
+        "omni393.core.records-12",
+        "omni393.core.records-13",
+        "omni393.core.records-14",
+        "omni393.core.records-15",
+        "omni393.core.records-16",
+        "omni393.core.records-17",
+        "omni393.core.records-18",
+        "omni393.surface.records-01",
+        "omni393.surface.records-02",
+        "omni393.surface.records-03",
+        "omni393.surface.records-04",
+        "omni393.surface.records-05",
+        "omni393.surface.records-06",
+        "omni393.surface.records-07",
+        "omni393.surface.records-08",
+        "omni393.surface.records-09",
+        "omni393.surface.records-10",
+        "omni393.validation.records-01",
+        "omni393.validation.records-02",
+        "omni393.validation.records-03",
+        "omni393.validation.records-04",
+        "omni393.validation.records-05.shard-01",
+        "omni393.validation.records-05.shard-02",
+        "omni393.validation.records-06.shard-01",
+        "omni393.validation.records-06.shard-02",
+        "omni393.validation.records-07.shard-01",
+        "omni393.validation.records-07.shard-02",
+        "omni393.validation.records-08",
+        "omni393.validation.records-09.shard-01-delta",
+        "omni393.validation.records-09.shard-01-unchanged",
+        "omni393.validation.records-09.shard-02-delta",
+        "omni393.validation.records-10.shard-01-delta",
+        "omni393.validation.records-10.shard-01-unchanged",
+        "omni393.validation.records-10.shard-02-delta",
+        "platform200:a-01",
+        "platform200:a-02",
+        "platform200:a-03",
+        "platform200:a-04",
+        "platform200:a-05",
+        "platform200:a-06",
+        "platform200:b-01",
+        "platform200:b-02",
+        "platform200:b-03",
+        "platform200:b-04",
+        "platform200:b-05",
+        "platform200:b-06",
+        "platform200:b-07",
+        "platform200:c-01",
+        "platform200:c-02",
+        "platform200:c-03",
+        "platform200:c-04",
+        "platform200:c-05",
+        "platform200:c-06",
+        "platform200:c-07",
+        "platform200:c-08",
+        "platform200:entry",
+        "platform200:maintenance",
+        "platform200:manifest",
+        "platform200:ownership",
+        "platform200:relations",
+        "s5.nix.source-l1",
+        "s5.operational.l2-cli",
+        "s5.operational.l3-cli-omni-impact",
+        "s5.operational.l4-cli-omni-maintenance",
+        "s5.platform-guard-engine.source-l1",
+        "s5.platform-guard-policy.source-l1",
+        "s5.platform-rules-ci-tests.source-l1",
+        "s5.platform-workspace.source-l1",
+        "s5.platform.hosted-ci.source-l1",
+        "s5.platform.rules-deps-safety.source-l1"
+      ],
+      "expected_executed_on_parity": [
+        "s5.cli.source-l1.adopted"
+      ],
+      "existing_file_control": {
+        "file": "apps/cli/src/services/process.ts",
+        "direct": [
+          "s5.cli.source-l1.adopted"
+        ],
+        "affected": [
+          "s5.cli.source-l1.adopted"
+        ]
+      },
+      "historical_result": "fe51811d72a98bc17321632b2e63d154501e15438c3e3840590fc685db1e0234",
+      "historical_body_sha256": "0f382c3dfecee0b1173f4f9e70702f3b57308dcb3f34137d980a484fa708cd19",
+      "historical_contract": "ef277f21bb3d897774223cf2735ed6d90b3eb1b10ca3019aa7fb2e2a330284c9",
+      "root_only_artifact": {
+        "s5.cli.source-l1.adopted": 2,
+        "s5.operational.l3-cli-omni-impact": 1,
+        "s5.operational.l4-cli-omni-maintenance": 1
+      },
+      "review_authority": "Frozen proposal. No new binding decisions, receipts, publication, or generation switch authorized by these files."
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "schema": "genesis-root-verified-five-scope-candidate/v1",
+  "state": "EXACT_SCOPED_INPUT_AND_RESULT_UNION_VERIFIED",
+  "tracked_source_revision": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+  "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "artifact_pointer_sha256": "c4da5e09115e59fcd48610845408078be94d0f49c2838cacabbcd8d838a30849",
+  "artifact_count": 190,
+  "unique_observed_input_keys": 8435,
+  "observed_file_version_conflicts": 0,
+  "domains": {
+    "S1": {
+      "scope": "orchestra.s1",
+      "candidate": "af336d8aef3f04269f9bb966fb7a41bd081b383776a3a0a18d076694b8a08452",
+      "manifest": "e4f81ef014cf23ebe39d1d8d758b926d83f26c50ddf2c747252df05e68f07b87",
+      "artifact_count": 69,
+      "candidate_commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+      "result_map_sha256": "b1e358bc9c1a937666bfe5ca535e731aac9f0a029ff89b9dd885bd390d6b0265",
+      "build_edges": 121,
+      "navigation_edges": 224,
+      "roots": {
+        "entry": "s1.l4.ownership-entry",
+        "ownership": "s1.api.boundaries",
+        "flow": "s1.subslice04.integrated-impact",
+        "component": "s1.subslice04.local-contracts",
+        "evidence": "s1.core.persistence",
+        "maintenance": "s1.subslice04.maintenance",
+        "operational": "s1.subslice03.automation-impact"
+      },
+      "source": "original isolated Atlas CAS, post-O7"
+    },
+    "S2": {
+      "scope": "orchestra.interfaces",
+      "candidate": "8ee634b7c09d59b3f077a66bfe762735cb40fb970639259ba802130cb090de15",
+      "manifest": "c89d352b66d3788c80a428d86304139af19b645287190aa8b0508ad12b9c322c",
+      "artifact_count": 13,
+      "candidate_commit": "d8420d53b4ad568b5e129ef47915fdef433fd3c5",
+      "result_map_sha256": "6b407b5fa4ed3f5d76684b72861627eb07082f45caea916d0785cd7a5810a74d",
+      "build_edges": 32,
+      "navigation_edges": 30,
+      "roots": {
+        "entry": "s2.l4.entry"
+      },
+      "source": "original hosted ZIP; all 13 returned bodies checked by exact hash"
+    },
+    "S3": {
+      "scope": "orchestra.s3.agents",
+      "candidate": "cd55351ed3b9d5cbe1648d0c07570a0bbb24d00e5c5f5af11801f59aa8a96421",
+      "manifest": "8f21e321bd7c3b5800636eb88fce87e0e38156de83411bce8247d637517e12f3",
+      "artifact_count": 11,
+      "candidate_commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+      "result_map_sha256": "4e9f9ceedf230282900da4b9d473482a3617af843fc4742ca41b27b131e4aeeb",
+      "build_edges": 23,
+      "navigation_edges": 27,
+      "roots": {
+        "evidence": "s3-l1-maestro",
+        "component": "s3-l2-maestro",
+        "flow": "s3-l3-flows",
+        "entry": "s3-l4-entry",
+        "ownership": "s3-l4-ownership",
+        "maintenance": "s3-l4-maintenance",
+        "operational": "s3-l4-operational"
+      },
+      "source": "original hosted state TAR, CAS manifests/artifacts/receipts"
+    },
+    "S4": {
+      "scope": "atlas-continuity-rag-genesis",
+      "candidate": "b31a6c40e444dff85d15e7b49aabb96107df26ec3ff224ac36756c672cc4da6a",
+      "manifest": "1e3bfc98a0b0bb0ea03b8482d4285396491a85329b28f6e1f3970912325cb2c3",
+      "artifact_count": 15,
+      "candidate_commit": null,
+      "result_map_sha256": "ca65849ad9b341f74f1378b8568cad9ccf0b6b98a7907100a8c3af3e69432bc1",
+      "build_edges": 37,
+      "navigation_edges": 41,
+      "roots": {
+        "evidence": "S4:L1:ownership-boundaries",
+        "component": "S4:L2:atlas-system",
+        "flow": "S4:L3:system-flows",
+        "entry": "S4:L4:entry",
+        "ownership": "S4:L4:ownership",
+        "maintenance": "S4:L4:maintenance",
+        "operational": "S4:L4:operational"
+      },
+      "source": "new governed Atlas readback and CAS"
+    },
+    "S5": {
+      "scope": "s5-isolated-20261129",
+      "candidate": "42079a1e656b90dc0882f0b603d8dcbb5c4da9ec4bf716ab3c4630eaffcdec9e",
+      "manifest": "31dfbda4adf70be676c6274e02bc61134f6375361f12e3d8b46dc8a5d9dcee99",
+      "artifact_count": 82,
+      "candidate_commit": "b9a94e462fe89d312be6c0a60cb444e922ae9745",
+      "result_map_sha256": "b5bc35bd2d98a2ad97d46862770486d352cc02bf037d1eee466182e5681b2094",
+      "build_edges": 55,
+      "navigation_edges": 181,
+      "roots": {
+        "evidence": "omni393.core.records-01",
+        "entry": "platform200:entry"
+      },
+      "source": "original isolated Atlas CAS"
+    }
+  },
+  "hosted_reuse": {
+    "s2_zip_sha256": "036c45a4f2f4932b6e5bcd8448bfc30cdb13345360ff07bd7ae45256fdf1d783",
+    "s3_state_tar_sha256": "b19f38d2c2f5a7b790e0356822fbf8c33661349d479b760ea26ae4a72510409c"
+  },
+  "tested_scope": "Verified exact published identities, local edges and shared observed input versions from the five scoped candidates. Reused four established publications and substituted only the new S4 binding. This verifies a manifest registry backed by separate scopes; no single governed activation or global semantic verdict was exercised."
+}

@@ -1,0 +1,129 @@
+{
+  "schema": "genesis-delta-verified-witnesses/v1",
+  "format": "tar.gz split into individually encoded RFC4648 parts",
+  "archive_sha256": "d09ab68e5d50d3298ccf81ae6ee612bdbc9aef7d500ac5e4fa49a5e7578c1c4d",
+  "parts": [
+    {
+      "file": "evidence-01.b64",
+      "raw_bytes": 12000,
+      "raw_sha256": "8e5479a84b811516cb759440454b07675f1975b639f4863ebaffbf45ffb1b148"
+    },
+    {
+      "file": "evidence-02.b64",
+      "raw_bytes": 12000,
+      "raw_sha256": "90fcd57125cad2dbd28d0b994793deefb16bf3b3b0efd4c2c9a32ef5064ddb6d"
+    },
+    {
+      "file": "evidence-03.b64",
+      "raw_bytes": 12000,
+      "raw_sha256": "2e0b08bc987233b3e5012ec2a74de2b5adb6c720ff917c9553994bd564736cf1"
+    },
+    {
+      "file": "evidence-04.b64",
+      "raw_bytes": 12000,
+      "raw_sha256": "e9ffb3bde49a5681bc390e2b4e890cf07f0c3429fc5529e0dc8ee7c85203f6fa"
+    },
+    {
+      "file": "evidence-05.b64",
+      "raw_bytes": 12000,
+      "raw_sha256": "d9c583c6fe82035fd3f11ec06fce4f21cc04ce0edb31d61dceefe17089aa4bce"
+    },
+    {
+      "file": "evidence-06.b64",
+      "raw_bytes": 5747,
+      "raw_sha256": "841719310db3b90e60807eee11a7f12c7026ab8f614064ecc3ee17249e76cc34"
+    }
+  ],
+  "members": [
+    {
+      "path": "S2/add-rebuilt-publication.json",
+      "bytes": 4927,
+      "sha256": "9f993e0d4f72b40f7579b7e14a1a9d9ffad201dd78ba1f694c947d2484e00506"
+    },
+    {
+      "path": "S2/add-reviewed-rebuild.json",
+      "bytes": 2165,
+      "sha256": "dfc5e106b0d0098bceb98dbab25e562ae919fd51063f1526ad476a3db66e1fea"
+    },
+    {
+      "path": "S2/post-relocation-base-admitted-native.json",
+      "bytes": 5247,
+      "sha256": "4d4bd1e822e28ed7a1076858759cf6c966dd685dbaaff3e2097f61e3c9c93b54"
+    },
+    {
+      "path": "S2/remove-rebuilt-publication.json",
+      "bytes": 4927,
+      "sha256": "0f486e6056c9e21774da8d7e37f24a53a6760268374ae1a555f026c2f1075c4f"
+    },
+    {
+      "path": "S2/remove-reviewed-rebuild.json",
+      "bytes": 2480,
+      "sha256": "0d41aa348797a6df6ae52c1a000f05cf53260ee1ea3849f494087fe20097153d"
+    },
+    {
+      "path": "S4/add-rebuilt-publication.json",
+      "bytes": 5601,
+      "sha256": "7643d0f6892af67b1ce0d76f76b2f2247ad7f7863448c4b11c6d6d8a3ec6691f"
+    },
+    {
+      "path": "S4/add-reviewed-rebuild.json",
+      "bytes": 2215,
+      "sha256": "380a847f17892fa2457bb61cf9b87b3984915315d14b9a2e293b1667bda2ca97"
+    },
+    {
+      "path": "S4/post-relocation-base-admitted-native.json",
+      "bytes": 5921,
+      "sha256": "17d5b8450bb6e69c6d289d3c111d45342bd036adc8bd42aae79bf959ebae98fb"
+    },
+    {
+      "path": "S4/remove-rebuilt-publication.json",
+      "bytes": 5601,
+      "sha256": "cbb3b424f87011b133c1ab54ef024d805e31f2603a651ef865d95bd0e76d870b"
+    },
+    {
+      "path": "S4/remove-reviewed-rebuild.json",
+      "bytes": 2506,
+      "sha256": "861f95498d601384580dd8cb2cb4f04dfd6c4190d874b56261065a050f037607"
+    },
+    {
+      "path": "S5/add-rebuilt-publication.json",
+      "bytes": 26613,
+      "sha256": "1a5afcafe938cd408afa70b36f409d0b656727981d501850e3a6d3b149e54793"
+    },
+    {
+      "path": "S5/add-reviewed-rebuild.json",
+      "bytes": 4503,
+      "sha256": "079f9b54b576d8b3637c078eb68a7a1afefcefec0c48da11ffd9dea3945093e0"
+    },
+    {
+      "path": "S5/post-relocation-base-admitted-native.json",
+      "bytes": 26933,
+      "sha256": "c41791cda1651db8d5be4739f5c70f1fc4d88b548a4cc0335d6ea32e14de644f"
+    },
+    {
+      "path": "S5/remove-rebuilt-publication.json",
+      "bytes": 26613,
+      "sha256": "89245641b025b00c795856b9140d8d20046e3d9a331e13fc81d6240d061cb6c2"
+    },
+    {
+      "path": "S5/remove-reviewed-rebuild.json",
+      "bytes": 4794,
+      "sha256": "6a9ca44db0922abad874cbb0c02e35f0e155019b3978b8165fd156a26c2a90b6"
+    },
+    {
+      "path": "coverage/held-four-exact.json",
+      "bytes": 47514,
+      "sha256": "54d71c8044f80b2eb9783ee751c2e960d19300ec5e52af6f43a12610481113c6"
+    },
+    {
+      "path": "coverage/held-nine-exact.json",
+      "bytes": 49286,
+      "sha256": "913f7d51338a6dd114cb0bc58e06131beba7f621d090ec9a2c2a006d7793ab56"
+    },
+    {
+      "path": "coverage/s3-last-three-exact.json",
+      "bytes": 26946,
+      "sha256": "fc404431414ad9de9ab606787154b6c46ba2a028b0b44dd41a69c63b08a079b6"
+    }
+  ]
+}

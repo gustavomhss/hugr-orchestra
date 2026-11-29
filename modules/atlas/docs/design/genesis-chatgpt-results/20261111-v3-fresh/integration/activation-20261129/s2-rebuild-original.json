@@ -1,0 +1,84 @@
+{
+  "schema": "genesis-root-s2-ordinary-recovered-rebuild/v1",
+  "scope": "orchestra.interfaces",
+  "state": "PASS_ORDINARY_EXACT_NOOP_REBUILD_AND_IMPACT_CONTROL",
+  "parent_root": "6692a6f1ce8ce28d48fbb7c0349389b105199d0d",
+  "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "original_governed": {
+    "candidate": "8ee634b7c09d59b3f077a66bfe762735cb40fb970639259ba802130cb090de15",
+    "manifest": "c89d352b66d3788c80a428d86304139af19b645287190aa8b0508ad12b9c322c",
+    "implementation": {
+      "adapter": "07c8103ef3809ff6d91e8678fa4193e397706a93f7705fc990aaa29d32d44a84",
+      "format": "fe68c090812df6c15fc2dab9d36ec79315e8198908bc7e8570859454da600e21",
+      "io": "04d04c1ad64d5f8f916d5416df650d23e13aba997ad19baf78e6ec32e9397983",
+      "binding": "ef424a0b5bdb9590f48b8b21b418de1aa033189578790c0bb93a92e1c1d38021"
+    },
+    "origin_receipt_verified_artifacts": 13,
+    "origin_receipt_verified_bindings": 2,
+    "recovered_cas_complete_for_reads": 13,
+    "projection_write": false
+  },
+  "local_prepared": {
+    "id": "e59490a968311b5ec8dbc4236e9b5f54d013b8f738ca9808f8daa667c001ff10",
+    "prepared_sha256": "4043f34cef29c2480d6586c352470b1c8e740d0863dca035da7ef410e45373a3",
+    "changed_fields": [
+      "repo_root"
+    ],
+    "observations": 629,
+    "same_vector": true,
+    "use_of_original_approval_for_local_projection": false
+  },
+  "exact_ordinary_rebuild": {
+    "unchanged": {
+      "kind": "candidate",
+      "manifest": "c89d352b66d3788c80a428d86304139af19b645287190aa8b0508ad12b9c322c",
+      "affected": [],
+      "calls": []
+    },
+    "post_restoration": {
+      "kind": "candidate",
+      "manifest": "c89d352b66d3788c80a428d86304139af19b645287190aa8b0508ad12b9c322c",
+      "affected": [],
+      "calls": []
+    },
+    "mac_corpus_untouched": true
+  },
+  "changed_control": {
+    "target": "file:apps/desktop/src/main/owned-serve.ts",
+    "plan": {
+      "affected": [
+        "s2.l1.desktop-web",
+        "s2.l2.desktop-web",
+        "s2.l3.app-session",
+        "s2.l3.design-tui",
+        "s2.l3.desktop-web",
+        "s2.l4.app-session",
+        "s2.l4.design-tui",
+        "s2.l4.desktop-web",
+        "s2.l4.entry"
+      ],
+      "reused": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui",
+        "s2.l2.app-session",
+        "s2.l2.design-tui"
+      ]
+    },
+    "read_refusal": {
+      "kind": "hold",
+      "reason": "ownership-input-changed",
+      "evidence": [
+        "s2.l1.desktop-web",
+        "file:apps/desktop/src/main/owned-serve.ts"
+      ]
+    },
+    "changed_input_version": "530e5e73d772edd79d2908af8a03a100d1b2ca888395da953d67e126b23316c6",
+    "source_mutation": false,
+    "mode": "isolated observer",
+    "scope_note": "Impact planning and stale read refusal. No changed-candidate refresh or publication is claimed."
+  },
+  "publication": "MAC_CANDIDATE_REQUIRES_SEPARATE_BINDING",
+  "hosted_u1_reuse": "See u1-compatibility.json. Three later L2 results differ; changed-candidate maintenance PASS remains scoped to original evaluation.",
+  "model_dispatches": 0,
+  "product_test_suite_run": false
+}

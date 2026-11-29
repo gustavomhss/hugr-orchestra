@@ -1,0 +1,24 @@
+{
+  "role": "J2",
+  "purpose": "runtime-import-binding",
+  "verdict": "PASS",
+  "candidate_id": "b31a6c40e444dff85d15e7b49aabb96107df26ec3ff224ac36756c672cc4da6a",
+  "contract": "e4a13883dcfc3ca2e8eacef3d36ca69ac2c46e010ce886a4bf3df19ed54a07d2",
+  "criteria_count": 11,
+  "entry_count": 15,
+  "criteria_digest": "2ac97c693f5548157255ff8994ad8ec49e812ae9575b6891066bfccf7868da10",
+  "entries_digest": "6ebb24184b210a2471e56b7d17ca2761a11a57669c423f9b50e40e6dadf8f0c0",
+  "all_criteria_covered": true,
+  "all_entries_bound": true,
+  "mandatory_findings": [
+    "The supplied candidate and contract match the machine-verification record; the contract criteria and all 15 result/input rows match the frozen lists.",
+    "The reported current driver pin, native-source-drift rejection, 15 changed input identities, and preserved result and body identities support the driver-only delta.",
+    "This binding covers only the exact frozen candidate and its 15 results for isolated import on the selected runtime. It does not certify publication, readback, consumption, maintenance, source knowledge bodies, or ROOT global acceptance."
+  ],
+  "evidence": [
+    "Machine-verification record reports all 15 matching result/input pairs and body SHA-256 identities; its transport hash matches the modified transport in the delta record.",
+    "Delta record identifies runtime 34da8aa2aa2685324894aa3f8c52cfcf6d525b12, driver commit 1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db and driver SHA-256 aee73eedb6136b0c362a9386fd7928e8d91fbc243626f73134b3ac2a70148ea3; the negative control reports native-source-drift with exit 1.",
+    "Both supplied prior binding decisions pass the same contract and cover 15 entries; the packet states that the exact result identities and accepted bodies are preserved while inputs change.",
+    "This decision relies on the supplied verification records and prior decision summaries; no independent access to the underlying CAS bodies, Git blobs, or verifier artifacts was available. The supplied digests are reported identifiers, not independently recomputed here."
+  ]
+}

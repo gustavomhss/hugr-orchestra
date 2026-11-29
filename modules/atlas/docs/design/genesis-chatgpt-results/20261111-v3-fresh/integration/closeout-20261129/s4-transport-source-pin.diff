@@ -1,0 +1,30 @@
+--- native-package-full15-operational.json
++++ native-package-full15-root-prepare-only.json
+@@ -3262,10 +3262,10 @@
+           "sha256": "39b0c3ec61242f6d37846e4b419f3aa98349573a37304d6aff69c9a894358ab2"
+         },
+         {
+-          "commit": "c4a2992369f2309cbb5ffb8f166abbd7c3b81a4c",
++          "commit": "1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db",
+           "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/runtime/maintenance-operation.mjs",
+-          "git_blob_sha": "2eb786c3cf96387e0e48d7c558d0d56bdc5dd8f5",
+-          "sha256": "a6a579e6a3978daa9a67f01bce06fda56172334b0e34323e787cba4d5ab9f27f"
++          "git_blob_sha": "3969a515f1b72c2e2f9847aa5764b9f9341bcbca",
++          "sha256": "aee73eedb6136b0c362a9386fd7928e8d91fbc243626f73134b3ac2a70148ea3"
+         },
+         {
+           "commit": "c4a2992369f2309cbb5ffb8f166abbd7c3b81a4c",
+@@ -3435,10 +3435,10 @@
+           "sha256": "fe68c090812df6c15fc2dab9d36ec79315e8198908bc7e8570859454da600e21"
+         },
+         {
+-          "commit": "c4a2992369f2309cbb5ffb8f166abbd7c3b81a4c",
++          "commit": "1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db",
+           "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/runtime/maintenance-operation.mjs",
+-          "git_blob_sha": "2eb786c3cf96387e0e48d7c558d0d56bdc5dd8f5",
+-          "sha256": "a6a579e6a3978daa9a67f01bce06fda56172334b0e34323e787cba4d5ab9f27f"
++          "git_blob_sha": "3969a515f1b72c2e2f9847aa5764b9f9341bcbca",
++          "sha256": "aee73eedb6136b0c362a9386fd7928e8d91fbc243626f73134b3ac2a70148ea3"
+         },
+         {
+           "commit": "c4a2992369f2309cbb5ffb8f166abbd7c3b81a4c",

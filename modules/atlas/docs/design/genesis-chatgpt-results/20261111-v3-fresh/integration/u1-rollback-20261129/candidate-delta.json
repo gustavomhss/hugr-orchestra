@@ -1,0 +1,35 @@
+{
+  "schema": "s2-root-union-u1-delta/v1",
+  "scenario": "Agreed U1 timeout 120 seconds to 150 seconds; isolated only",
+  "source_pin": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+  "source_commit": "88302c87da27bbdcd46a24a16b3a87a78a733717",
+  "source_git_blob": "36746cb9d09f1fea4435d2d51822ebb1a4218b37",
+  "original_source_sha256": "0970f4ddb99c1c004e200443abc54ed5ea38cec098e19ef9aa748b771238dfb5",
+  "changed_source_sha256": "9e1d1a2b77d329251082352b6e66d7f8e9cccd0d339a534999714b9f2f6dcb08",
+  "source_path": "apps/desktop/src/main/owned-serve.ts",
+  "original_patch_sha256": "0cc596dc56a103fa7102d65668b5f2fb0498299d7420efb977f6520f4a026786",
+  "changed_reference_count": 2,
+  "changed_body_count": 3,
+  "examples": [
+    {
+      "key": "s2.l1.desktop-web",
+      "prior_body_sha256": "757d20f85f8bd63ad68f1dc73ab408d26f8e8e129639bbda156c69dfed3cf338",
+      "changed_body_sha256": "a93c5c536094fcb195b8b75f61f829aa7953861f5f99dc2e738d33a15329ebd7",
+      "text_delta": "--- s2.l1.desktop-web-prior\n+++ s2.l1.desktop-web-u1\n@@ -17 +17 @@\n-`startOwnedServe` reserves a loopback port and random password, spawns `serve --hostname … --port …`, redacts the password from output, and retains the last 15 output lines for startup errors. Readiness races authenticated `/api/health`, the first child's exit and a 120-second ceiling. Its local health predicate accepts an HTTP success response; it is not the stricter WSL response/body and wrong-password check described later. `sidecarMode` selects shared mode only for the exact string `shared`. (`M/owned-serve.ts:15–68,94–102,130–141`; `M/owned-serve.test.ts:4–12`.)\n+`startOwnedServe` reserves a loopback port and random password, spawns `serve --hostname … --port …`, redacts the password from output, and retains the last 15 output lines for startup errors. Readiness races authenticated `/api/health`, the first child's exit and a 150-second ceiling. Its local health predicate accepts an HTTP success response; it is not the stricter WSL response/body and wrong-password check described later. `sidecarMode` selects shared mode only for the exact string `shared`. (`M/owned-serve.ts:15–68,94–102,130–141`; `M/owned-serve.test.ts:4–12`.)\n"
+    },
+    {
+      "key": "s2.l2.desktop-web",
+      "prior_body_sha256": "756adad2afd82e84728671dbf63274eace6189a0a1099b6bd3ef3052863acfc7",
+      "changed_body_sha256": "11096947e0b3fcf1cad99378253dfb2b91631085c467294a4f5aba3d17d23b76",
+      "text_delta": "--- s2.l2.desktop-web-prior\n+++ s2.l2.desktop-web-u1\n@@ -13 +13 @@\n-**Instruction and historical rationale:** the startup skill prescribes `userData/global`; its earlier report says a first run can spend about 30 seconds scanning a new unsigned macOS executable. That is historical rationale, not a measurement of this launch. The owned child has distinct outcomes: an exit before health fails immediately, while a live child that never answers is capped at 120 seconds; a 35-second wait alone is therefore still within the configured readiness window. Diagnose through existing logs/process state without restarting an existing app. After local startup failure, renderer recovery considers only configured HTTP(S) connections that pass the health probe, trying the configured preferred URL first and then remaining entries in their stored order; it does not discover arbitrary servers. Startup resolves the CLI and launch environment together before starting the child, while remote recovery is a later renderer path. (`apps/desktop/src/main/owned-serve.ts:16–18,41–48,92–102,135–147`; `apps/desktop/src/renderer/initialization.ts:3–9,12–52`; `apps/desktop/src/main/index.ts:431–475`; `.orchestra/skills/desktop-startup-maintenance/SKILL.md:10–26`; `s2.l1.desktop-web`, **1. Startup, readiness and shutdown**, **3. Host adapters, recovery and native integration**.)\n+**Instruction and historical rationale:** the startup skill prescribes `userData/global`; its earlier report says a first run can spend about 30 seconds scanning a new unsigned macOS executable. That is historical rationale, not a measurement of this launch. The owned child has distinct outcomes: an exit before health fails immediately, while a live child that never answers is capped at 150 seconds; a 35-second wait alone is therefore still within the configured readiness window. Diagnose through existing logs/process state without restarting an existing app. After local startup failure, renderer recovery considers only configured HTTP(S) connections that pass the health probe, trying the configured preferred URL first and then remaining entries in their stored order; it does not discover arbitrary servers. Startup resolves the CLI and launch environment together before starting the child, while remote recovery is a later renderer path. (`apps/desktop/src/main/owned-serve.ts:16–18,41–48,92–102,135–147`; `apps/desktop/src/renderer/initialization.ts:3–9,12–52`; `apps/desktop/src/main/index.ts:431–475`; `.orchestra/skills/desktop-startup-maintenance/SKILL.md:10–26`; `s2.l1.desktop-web`, **1. Startup, readiness and shutdown**, **3. Host adapters, recovery and native integration**.)\n"
+    },
+    {
+      "key": "s2.l3.desktop-web",
+      "prior_body_sha256": "fb0609ee88fddc8a87b36b16d584fcd5d074842052cf7d092cc7aaa9bd11f37e",
+      "changed_body_sha256": "9b32ba16c56b6488d2a27c869ba45b95853fac54eb0d1d0fec0d613e6bd60b62",
+      "text_delta": "--- s2.l3.desktop-web-prior\n+++ s2.l3.desktop-web-u1\n@@ -15 +15 @@\n-| Main → owned CLI → renderer initialization | CLI/environment/cwd and authenticated URL; health races first-child exit and 120-second timeout. Publication follows HTTP success. | Startup/environment/renderer initialization. Compare launch-stage logs and authorized startup-failure coverage; preserve health-before-publication. |\n+| Main → owned CLI → renderer initialization | CLI/environment/cwd and authenticated URL; health races first-child exit and 150-second timeout. Publication follows HTTP success. | Startup/environment/renderer initialization. Compare launch-stage logs and authorized startup-failure coverage; preserve health-before-publication. |\n"
+    }
+  ],
+  "transport_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/native-package-root-u1.json",
+  "transport_sha256": "fb5030831bbefab8d7da361ee2feb6eddcc09756712ef0460cf5805085cf20c8"
+}

@@ -1,0 +1,25 @@
+{
+  "role": "J1",
+  "purpose": "runtime-import-binding",
+  "verdict": "PASS",
+  "candidate_id": "b31a6c40e444dff85d15e7b49aabb96107df26ec3ff224ac36756c672cc4da6a",
+  "contract": "e4a13883dcfc3ca2e8eacef3d36ca69ac2c46e010ce886a4bf3df19ed54a07d2",
+  "criteria_count": 11,
+  "entry_count": 15,
+  "criteria_digest": "2ac97c693f5548157255ff8994ad8ec49e812ae9575b6891066bfccf7868da10",
+  "entries_digest": "6ebb24184b210a2471e56b7d17ca2761a11a57669c423f9b50e40e6dadf8f0c0",
+  "all_criteria_covered": true,
+  "all_entries_bound": true,
+  "mandatory_findings": [
+    "The supplied machine-verification record identifies the exact candidate and contract, reproduces the complete 11-criterion contract vector, and lists all 15 frozen entry, result and input identities.",
+    "The reported driver-only delta pins the current driver and records native-source-drift rejection of the old transport. All 15 before/after input identities changed; the reported result and body identities were preserved.",
+    "This binding covers only the 15 listed results for this candidate on the selected runtime. It does not approve another candidate, source-layer knowledge, prior consumption, ROOT global acceptance, publication, readback, activation or maintenance."
+  ],
+  "evidence": [
+    "Selected runtime: 34da8aa2aa2685324894aa3f8c52cfcf6d525b12; canonical driver commit: 1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db; driver SHA-256: aee73eedb6136b0c362a9386fd7928e8d91fbc243626f73134b3ac2a70148ea3.",
+    "The negative control reports exit 1 with native-source-drift for maintenance-operation.mjs; the delta reports 250 unchanged observations and one changed source observation.",
+    "The modified transport SHA-256 ec63e7c10608a9b33ffe556176c9f1610f41311b8663c6ab8e434bd974c6ee07 agrees between the delta and machine-verification records. The verified entries match the frozen entry vector and carry body SHA-256 identities.",
+    "Two prior independent binding decisions report PASS across all 11 criteria for the prior candidate; the supplied scope states that the 15 exact result identities retained their prior accepted bodies. Those decisions do not themselves approve this new candidate.",
+    "This verdict evaluates the supplied records and reported checks; Git blobs, CAS bodies and verifier artifacts were not independently accessed in this review. Publication and activation are reported NOT_RUN, and no projection read was attempted."
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "schema": "genesis-root-g2-delta-oracle/v1",
+  "root_commit": "45b6d1a8f60c0f7bf1318581d41217a26230aaef",
+  "root_evidence_sha256": "8364183100cd3e613d66c1a9cd3a7ba16ff8ab2509d5377d9f9c67be2e6f66b5",
+  "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "union_artifact_pointer_sha256": "c4da5e09115e59fcd48610845408078be94d0f49c2838cacabbcd8d838a30849",
+  "scopes": {
+    "S2": {
+      "scope": "orchestra.interfaces",
+      "manifest": "96f735525c18d4d77f43af003cd9f9bbbc2766f3ee78b147bf2fecd422e9cdd2",
+      "prepared": "/private/tmp/genesis-root-next/s2/s2-local-prepared.json",
+      "prepared_sha256": "4043f34cef29c2480d6586c352470b1c8e740d0863dca035da7ef410e45373a3"
+    }
+  },
+  "cases": {
+    "code-edit": {
+      "action": "edit",
+      "file": "packages/core/src/atlas.ts",
+      "inputs": [
+        "file:packages/core/src/atlas.ts"
+      ],
+      "expected": {
+        "S2": {
+          "direct_changes": [],
+          "affected": [],
+          "unaffected": [
+            "s2.l1.app-session",
+            "s2.l1.design-tui",
+            "s2.l1.desktop-web",
+            "s2.l2.app-session",
+            "s2.l2.design-tui",
+            "s2.l2.desktop-web",
+            "s2.l3.app-session",
+            "s2.l3.design-tui",
+            "s2.l3.desktop-web",
+            "s2.l4.app-session",
+            "s2.l4.design-tui",
+            "s2.l4.desktop-web",
+            "s2.l4.entry"
+          ]
+        }
+      }
+    },
+    "member-add": {
+      "action": "add",
+      "file": "packages/schema/src/genesis-g2-isolated-observer.txt",
+      "inputs": [
+        "members:packages/schema/src"
+      ],
+      "expected": {
+        "S2": {
+          "direct_changes": [],
+          "affected": [],
+          "unaffected": [
+            "s2.l1.app-session",
+            "s2.l1.design-tui",
+            "s2.l1.desktop-web",
+            "s2.l2.app-session",
+            "s2.l2.design-tui",
+            "s2.l2.desktop-web",
+            "s2.l3.app-session",
+            "s2.l3.design-tui",
+            "s2.l3.desktop-web",
+            "s2.l4.app-session",
+            "s2.l4.design-tui",
+            "s2.l4.desktop-web",
+            "s2.l4.entry"
+          ]
+        }
+      }
+    },
+    "member-remove": {
+      "action": "remove",
+      "file": "packages/schema/src/location.ts",
+      "inputs": [
+        "file:packages/schema/src/location.ts",
+        "members:packages/schema/src"
+      ],
+      "expected": {
+        "S2": {
+          "direct_changes": [],
+          "affected": [],
+          "unaffected": [
+            "s2.l1.app-session",
+            "s2.l1.design-tui",
+            "s2.l1.desktop-web",
+            "s2.l2.app-session",
+            "s2.l2.design-tui",
+            "s2.l2.desktop-web",
+            "s2.l3.app-session",
+            "s2.l3.design-tui",
+            "s2.l3.desktop-web",
+            "s2.l4.app-session",
+            "s2.l4.design-tui",
+            "s2.l4.desktop-web",
+            "s2.l4.entry"
+          ]
+        }
+      }
+    },
+    "intent-doc": {
+      "action": "edit",
+      "file": "AGENTS.md",
+      "inputs": [
+        "file:AGENTS.md"
+      ],
+      "expected": {
+        "S2": {
+          "direct_changes": [
+            {
+              "artifact": "s2.l1.app-session",
+              "input": "file:AGENTS.md"
+            },
+            {
+              "artifact": "s2.l1.design-tui",
+              "input": "file:AGENTS.md"
+            },
+            {
+              "artifact": "s2.l1.desktop-web",
+              "input": "file:AGENTS.md"
+            },
+            {
+              "artifact": "s2.l2.app-session",
+              "input": "file:AGENTS.md"
+            },
+            {
+              "artifact": "s2.l2.design-tui",
+              "input": "file:AGENTS.md"
+            },
+            {
+              "artifact": "s2.l2.desktop-web",
+              "input": "file:AGENTS.md"
+            },
+            {
+              "artifact": "s2.l3.app-session",
+              "input": "file:AGENTS.md"
+            },
+            {
+              "artifact": "s2.l3.design-tui",
+              "input": "file:AGENTS.md"
+            },
+            {
+              "artifact": "s2.l3.desktop-web",
+              "input": "file:AGENTS.md"
+            },
+            {
+              "artifact": "s2.l4.app-session",
+              "input": "file:AGENTS.md"
+            },
+            {
+              "artifact": "s2.l4.design-tui",
+              "input": "file:AGENTS.md"
+            },
+            {
+              "artifact": "s2.l4.desktop-web",
+              "input": "file:AGENTS.md"
+            },
+            {
+              "artifact": "s2.l4.entry",
+              "input": "file:AGENTS.md"
+            }
+          ],
+          "affected": [
+            "s2.l1.app-session",
+            "s2.l1.design-tui",
+            "s2.l1.desktop-web",
+            "s2.l2.app-session",
+            "s2.l2.design-tui",
+            "s2.l2.desktop-web",
+            "s2.l3.app-session",
+            "s2.l3.design-tui",
+            "s2.l3.desktop-web",
+            "s2.l4.app-session",
+            "s2.l4.design-tui",
+            "s2.l4.desktop-web",
+            "s2.l4.entry"
+          ],
+          "unaffected": []
+        }
+      }
+    },
+    "recipe-driver": {
+      "action": "edit",
+      "file": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/runtime/maintenance-operation.mjs",
+      "inputs": [
+        "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/runtime/maintenance-operation.mjs"
+      ],
+      "expected": {
+        "S2": {
+          "direct_changes": [],
+          "affected": [],
+          "unaffected": [
+            "s2.l1.app-session",
+            "s2.l1.design-tui",
+            "s2.l1.desktop-web",
+            "s2.l2.app-session",
+            "s2.l2.design-tui",
+            "s2.l2.desktop-web",
+            "s2.l3.app-session",
+            "s2.l3.design-tui",
+            "s2.l3.desktop-web",
+            "s2.l4.app-session",
+            "s2.l4.design-tui",
+            "s2.l4.desktop-web",
+            "s2.l4.entry"
+          ]
+        }
+      }
+    }
+  },
+  "prior_frozen_oracle_sha256": "fc076a81256cad0c256fc38522f2ebf9efe91822645bcf5999fcb70c829ea710"
+}

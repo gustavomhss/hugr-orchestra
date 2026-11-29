@@ -1,0 +1,78 @@
+{
+  "schema": "genesis-root-global-owner-acceptance-request/v1",
+  "state": "GLOBAL_REVIEW_READY_PENDING_OWNER_ACCEPTANCE",
+  "recorded_at": "2026-11-29T18:05:30.624549-03:00",
+  "reviewed_evidence_head": "b50bc2e9c1874157e7e44d88a72e6c60888bb437",
+  "verified_isolated_generation": "efbd46f321ca0b5775186383c919070011b2a9ca8768a07af12211effc933cbf",
+  "candidate_sha256": "5aec8b24a3220ef99e81f1371c90b84db57deb4381eaf7151879ec44766776f1",
+  "reviewed_runtime": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "target_branch": "dev",
+  "target_snapshot_at_request": "ca274aad503e029de204f13ae60f2979433acdcd",
+  "requested_integration": {
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration",
+    "scope": "Land the reviewed ROOT closure and its custody records on dev. The runtime is already on dev. The verified Atlas generation stays isolated until separately authorized."
+  },
+  "review_and_technical_evidence": {
+    "status.json": {
+      "commit": "b50bc2e9c1874157e7e44d88a72e6c60888bb437",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/delta-results-20261129/status.json",
+      "sha256": "b1df149554470884f8d9007c3677b75e4ba45993bebf2a99d890ccc68ebfb7fb",
+      "byte_length": 4309
+    },
+    "coverage-closed.json": {
+      "commit": "b50bc2e9c1874157e7e44d88a72e6c60888bb437",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/delta-results-20261129/coverage-closed.json",
+      "sha256": "1ad8d8c8cd284bcd8c19994a76894e64ea2472a55880b97b7cdd12e83aa30874",
+      "byte_length": 1210
+    },
+    "native-rebuild-results.json": {
+      "commit": "b50bc2e9c1874157e7e44d88a72e6c60888bb437",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/delta-results-20261129/native-rebuild-results.json",
+      "sha256": "7adb5cabd404a61f4a9748b55161c873dc325c7e1be5c1c4ba1115d72fe6adb3",
+      "byte_length": 6504
+    },
+    "isolated-root-readback.json": {
+      "commit": "b50bc2e9c1874157e7e44d88a72e6c60888bb437",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/delta-results-20261129/isolated-root-readback.json",
+      "sha256": "e567c50b354721439655c6e4d78249fede3321aeb88549def37cc656439b7f85",
+      "byte_length": 4458
+    },
+    "native-binding-approval-proof.json": {
+      "commit": "b50bc2e9c1874157e7e44d88a72e6c60888bb437",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/delta-results-20261129/native-binding-approval-proof.json",
+      "sha256": "68e870a636e1cf3b56375914103a5fce564bf54baab01ea0392dc2fdd3777bd2",
+      "byte_length": 1426
+    },
+    "union-binding-approval-proof.json": {
+      "commit": "b50bc2e9c1874157e7e44d88a72e6c60888bb437",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/delta-results-20261129/union-binding-approval-proof.json",
+      "sha256": "2980dcd4e23fd5df5ab330d0090912273051613d8d9dc8a7099328e8cacc8ec8",
+      "byte_length": 2768
+    },
+    "integrated-ci.json": {
+      "commit": "b50bc2e9c1874157e7e44d88a72e6c60888bb437",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/delta-results-20261129/integrated-ci.json",
+      "sha256": "44975476dad252ff5b44bb23374f2cb517bda36cac8501141ad4548929a7f9ae",
+      "byte_length": 6846
+    }
+  },
+  "ledger_exception": {
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/owner-ten-call-envelope-exception-20261129.json",
+    "sha256": "9b7d68e963f7bb496f4b45b99f92fb5d8526973fe1bf18f21268cb26f95f307c",
+    "byte_length": 5913
+  },
+  "historical_exception": {
+    "commit": "b50bc2e9c1874157e7e44d88a72e6c60888bb437",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/owner-historical-exception-20261129.json",
+    "sha256": "e6ec54fd13ffa2963aaf8141904ef313d6860303567c0dd77dbf52624e0f444b",
+    "byte_length": 2240
+  },
+  "current_shared_envelope_gate": "RESOLVED_BY_SCOPED_OWNER_EXCEPTION",
+  "global_owner_acceptance": "PENDING",
+  "global_merge_authorized": false,
+  "global_merge_performed": false,
+  "production_activation_authorized": false,
+  "open_gates": [
+    "G6_OWNER_ACCEPTANCE"
+  ]
+}

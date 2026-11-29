@@ -1,0 +1,11 @@
+124 |       return {kind:"ready",reviews:reviews.get(input.key)!}
+125 |     return {kind:"hold",reason:"ownership-review",evidence:[input.key,"s2-exact-target-mismatch"]}
+126 |   },
+127 | })
+128 | if (rebuilt.kind!=="candidate" || !isDeepStrictEqual([...rebuilt.affected].sort(),affected) ||
+129 |     !isDeepStrictEqual([...rebuilt.calls].sort(),affected)) throw new Error("S2 changed rebuild failed: "+JSON.stringify(rebuilt))
+                                                                            ^
+error: S2 changed rebuild failed: {"kind":"hold","reason":"ownership-review","evidence":["s2.l1.desktop-web","s2-exact-target-mismatch"]}
+      at /private/tmp/orchestra-s5-runtime-prepare/modules/atlas/scripts/genesis-s2-change-rebuild.ts:129:71
+
+Bun v1.3.14 (macOS x64)

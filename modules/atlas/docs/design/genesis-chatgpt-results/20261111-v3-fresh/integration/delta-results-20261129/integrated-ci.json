@@ -1,0 +1,127 @@
+{
+  "schema": "genesis-integrated-root-focused-ci/v1",
+  "result": "PASS_EXACT_PREVIEW_APPLICABLE_GATES",
+  "head": "7d061680066042ab106e7682985b20842c5d1bd8",
+  "tree": "74b065404f88d05ae1320d67f068d94054b588ed",
+  "dev_base": "27b465eb273559dfa0bea15485d6b4b3e11ab351",
+  "root": "9e8a172bbb3cb1c0539fdd0c2c070c0b119e2f41",
+  "overlay_tree": "1835608a23b5fd5d6b5a0e6dc7a48a28fd8bf085",
+  "generation": "ed6fc33024ea2b529aacb0eb3085c99cc753cb206d720a65ea24ef13dd052df8",
+  "candidate_sha256": "2f2a502d92e8cecad186f7a0bd596aa10a660af5a689e4bfb839e9facfffe7cd",
+  "delta_candidate_sha256": "5aec8b24a3220ef99e81f1371c90b84db57deb4381eaf7151879ec44766776f1",
+  "frozen_delta_file_sha256": {
+    "S2/add-proof.json": "b31b59596bb9744ab4ddc88b6f48fe49027882867db4c2678004b2aa08348543",
+    "S2/base-proof.json": "c66f1c20dac62b2ceaf51751a2680c3b0d70df7894ac07bda05e0c74117fd0c0",
+    "S2/exact-current-file-removal-proof.json": "a1f8fb80c9dccc1ff3ee4a5bcfa84ee5f002a425851601296ab395a634edef22",
+    "S2/remove-proof.json": "908cdf180ed77cce7728e17206d370c5b3f76856ec43ce97d4feec6e45876bb5",
+    "S4/add-proof.json": "6531270a8cfe5b8b6451d50f64ffe44be77117d2d6b434b622bd7584c179ee7f",
+    "S4/base-proof.json": "369974e5033f6273e19790a9dd0a9d383e2720a79e8d156f868d96028b1cea8e",
+    "S4/exact-current-file-removal-proof.json": "5d85320593e430c3f6cbabfe8370a58235ced9479fbaa7db2e416865f41bd17c",
+    "S4/remove-proof.json": "3456b2a8eda12607c33c8c57c0f405d85aa2f5a584e670ff817ae8c3a7170a8b",
+    "S5/add-proof.json": "55795033fa560ded7f250b1c0af5c80cf30c4656d0b6c2f99be31652309c8660",
+    "S5/base-proof.json": "e45054c3f66e366d2af04b33a38ac10fb630ec27df5b7ede84b6ee366a426ccf",
+    "S5/exact-current-file-removal-proof.json": "84afe418da0f9548d9884ee1e8ed4a2b14077efeee5aa7c7100e29a6d86e8eea",
+    "S5/remove-proof.json": "e6a4b119c844dcdc6817a1c2a4244397b2e9b12dd9bba2bea83430541dec608f",
+    "ledger-reconciliation.json": "2d25e3e0ace444ae20ad615d0aeaff3b4943e8ef03fdd916d7feef0219343f88",
+    "membership-staged.json": "8096c809d07e3c1c897c10a5115dd6e3286d89182c2078ae87e89500fde1cf06",
+    "native-binding-vectors.json": "2fc398b6fc8bb17dc357b38b212b9766790d545549e917c461e67803dd591211",
+    "oracle-frozen.json": "28fa5ccd4e07636ef973ef4eb34aaf1d142d898a60c30e0809a8f51c6437f60d",
+    "review-packet.json": "265a57f5e791d508637662dc5daebbb585503fc75a3e851330da75f1a2da8aba"
+  },
+  "verified_delta_cases": {
+    "S2": {
+      "base": "b04c339213375eca7dc898045bbd7a038b2678a610ddb176ecb9a0bff36d619c",
+      "add": "f6f731f0c4af15e34472799de1297b853ea0c8721410d0acedf1403092a990d5",
+      "remove": "b04c339213375eca7dc898045bbd7a038b2678a610ddb176ecb9a0bff36d619c",
+      "staged_native_proof_digests": {
+        "base": "c66f1c20dac62b2ceaf51751a2680c3b0d70df7894ac07bda05e0c74117fd0c0",
+        "add": "b31b59596bb9744ab4ddc88b6f48fe49027882867db4c2678004b2aa08348543",
+        "remove": "908cdf180ed77cce7728e17206d370c5b3f76856ec43ce97d4feec6e45876bb5",
+        "exact-current-file-removal": "a1f8fb80c9dccc1ff3ee4a5bcfa84ee5f002a425851601296ab395a634edef22"
+      }
+    },
+    "S4": {
+      "base": "910f21060910cbc2889eea06fd5191d273eb68e32114fd9c995c5dc36fa0b096",
+      "add": "b1af58caf0479a97b8bd656c2ed35026e62190e33ecd900f0c9361c6539e9f3c",
+      "remove": "910f21060910cbc2889eea06fd5191d273eb68e32114fd9c995c5dc36fa0b096",
+      "staged_native_proof_digests": {
+        "base": "369974e5033f6273e19790a9dd0a9d383e2720a79e8d156f868d96028b1cea8e",
+        "add": "6531270a8cfe5b8b6451d50f64ffe44be77117d2d6b434b622bd7584c179ee7f",
+        "remove": "3456b2a8eda12607c33c8c57c0f405d85aa2f5a584e670ff817ae8c3a7170a8b",
+        "exact-current-file-removal": "5d85320593e430c3f6cbabfe8370a58235ced9479fbaa7db2e416865f41bd17c"
+      }
+    },
+    "S5": {
+      "base": "ed5cdd21217c1dc489462efe2a0b265d80edc9c1e290c32986fee7845c8a6353",
+      "add": "2eb313fe548d6174e33522e71affe0908587bfa3df057b1ec8a786d082576655",
+      "remove": "ed5cdd21217c1dc489462efe2a0b265d80edc9c1e290c32986fee7845c8a6353",
+      "staged_native_proof_digests": {
+        "base": "e45054c3f66e366d2af04b33a38ac10fb630ec27df5b7ede84b6ee366a426ccf",
+        "add": "55795033fa560ded7f250b1c0af5c80cf30c4656d0b6c2f99be31652309c8660",
+        "remove": "e6a4b119c844dcdc6817a1c2a4244397b2e9b12dd9bba2bea83430541dec608f",
+        "exact-current-file-removal": "84afe418da0f9548d9884ee1e8ed4a2b14077efeee5aa7c7100e29a6d86e8eea"
+      }
+    }
+  },
+  "native_membership_addresses_recomputed": 9,
+  "ledger_criterion_disposition": "MATERIAL_HOLD_FOR_GLOBAL_SHARED_RUN_AUTHORITY_AND_ENFORCEMENT",
+  "old_producer_control": {
+    "run": 43343953480,
+    "job": 131618674434,
+    "case": "NR1-03",
+    "scope": "Obsolete schema, scope reassignment and old approval refused by the equivalent native paths.",
+    "log_capture_sha256": "efc3d912bc0ed3cd3d089c290e091bcf28c6d870737e675fd00d4088f0587778"
+  },
+  "runtime": {
+    "revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+    "sha256": "7ecb593499414df8b9480ce1ce5bafde2a1a4c99ff0cdffe1aadcadbf2c2dfda",
+    "implementation": {
+      "adapter": "07c8103ef3809ff6d91e8678fa4193e397706a93f7705fc990aaa29d32d44a84",
+      "format": "fe68c090812df6c15fc2dab9d36ec79315e8198908bc7e8570859454da600e21",
+      "io": "04d04c1ad64d5f8f916d5416df650d23e13aba997ad19baf78e6ec32e9397983",
+      "binding": "ef424a0b5bdb9590f48b8b21b418de1aa033189578790c0bb93a92e1c1d38021"
+    }
+  },
+  "run_id": 46305453630,
+  "attempt": 1,
+  "gates_executed": [
+    "exact-preview-path-boundary",
+    "atlas-typecheck",
+    "atlas-boundary-typecheck",
+    "atlas-boundary-check-generated",
+    "repo-guards",
+    "candidate-and-reused-receipt-identity",
+    "staged-membership-binding-vectors-and-native-addresses"
+  ],
+  "reused_runs": [
+    46283991611,
+    46286920558,
+    46291735197,
+    46302797194,
+    43343953480
+  ],
+  "unrun_gates": [
+    "org-wide epic matrices",
+    "provider-backed campaign cases",
+    "fresh CLI package build/install",
+    "governed publication and committed membership rebuild on the exact Mac corpus"
+  ],
+  "membership_scope": "Six staged vectors, nine canonical membership addresses and three exact remove-to-base relations. Publication and rebuild receipts are separate.",
+  "provider_dispatches": 0,
+  "ledger_replays": 0,
+  "merge_performed": false,
+  "run": {
+    "id": 46305453630,
+    "attempt": 1,
+    "job_id": 141479638649,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46305453630"
+  },
+  "artifact": {
+    "id": 15327283217,
+    "sha256": "9249fef70d6e72f722efbd0e46cdc69ea8a8637cda8c23062d23c00a0f0c6b26",
+    "bytes": 6268,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46305453630/artifacts/15327283217",
+    "verified_download": true
+  },
+  "guard_summary": "guards: 78 rules, 173 changed paths, 0 gate and 0 warn findings, 0 errors."
+}
