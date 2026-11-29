@@ -12,6 +12,7 @@ import { ToolOutputStore } from "@orchestra/core/tool-output-store"
 import { ToolRegistry } from "@orchestra/core/tool/registry"
 import { PermissionV2 } from "@orchestra/core/permission"
 import { Prompt } from "@orchestra/core/session/prompt"
+import { SessionRecovery } from "@orchestra/core/session/recovery"
 import { ExecutionHost } from "@orchestra/core/session/runner"
 import { SessionRunnerModel } from "@orchestra/core/session/runner/model"
 import { SessionScope, SessionStore } from "@orchestra/core/session/store"
@@ -566,17 +567,27 @@ const engine: ExecutionHost.Interface = {
   stream: (turn) =>
     Stream.unwrap(
       Effect.gen(function* () {
+        const completed: LLMEvent[] = []
         hosted.tools.push(turn.tools.map((tool) => tool.name))
         hosted.scopes.push(turn.scope)
         for (const [id, name] of [["h1", "echo"], ["h2", "other"]] as const)
           hosted.settled.push((yield* turn.execute({ id, name, input: { text: id } })).result)
-        for (const [id, tool] of [["h3", "grep"], ["h4", "read"], ["h5", "read"]] as const)
-          hosted.refused.push(
-            yield* turn
-              .authorize({ callID: id, tool, action: tool, resources: ["*"], safety: { tool, args: {} } })
-              .pipe(Effect.match({ onFailure: (error) => ("feedback" in error ? error.feedback : error._tag), onSuccess: () => "allowed" })),
+        for (const [id, tool] of [["h3", "grep"], ["h4", "read"], ["h5", "read"]] as const) {
+          const decision = yield* turn
+            .authorize({ callID: id, tool, action: tool, resources: ["*"], safety: { tool, args: {} } })
+            .pipe(Effect.result)
+          if (decision._tag === "Failure") {
+            hosted.refused.push("feedback" in decision.failure ? decision.failure.feedback : decision.failure._tag)
+            continue
+          }
+          hosted.refused.push("allowed")
+          // A scripted built-in reports its result as the real engine does. Authorization alone is not a receipt.
+          completed.push(
+            LLMEvent.toolCall({ id, name: tool, input: {}, providerExecuted: true }),
+            LLMEvent.toolResult({ id, name: tool, result: { type: "text", value: "Scripted built-in completed" } }),
           )
-        return Stream.make(LLMEvent.stepStart({ index: 0 }), LLMEvent.stepFinish({ index: 0, reason: "stop" }))
+        }
+        return Stream.make(LLMEvent.stepStart({ index: 0 }), ...completed, LLMEvent.stepFinish({ index: 0, reason: "stop" }))
       }),
     ),
 }
@@ -703,6 +714,12 @@ describe("SessionRunner with a scoped Session", () => {
         "allowed",
         "This Session's tool call budget (2) is spent. Finish in your next reply without tools.",
       ])
+      const database = yield* Database.Service
+      const recovery = yield* SessionRecovery.status(database.db, runnerSessionID)
+      expect(recovery.state).toBe("idle")
+      expect(recovery.attempt?.tools.find((tool) => tool.callID === "h4")).toEqual({
+        callID: "h4", name: "read", executor: "host", outcome: "succeeded", source: "runtime",
+      })
       expect(yield* store.scope(runnerSessionID)).toMatchObject({
         toolCalls: 2,
         deviations: [

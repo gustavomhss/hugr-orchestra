@@ -85,13 +85,15 @@ export function make(limits: Limits = DEFAULT_LIMITS): Interface {
       total.queued--
       next.status = "admitted"
       bucket.active++
-      Deferred.doneUnsafe(next.ready, Effect.void)
     }
     if (caller !== undefined) {
       if (queue?.length) bucket.callers.push(caller)
       if (!queue?.length) bucket.queues.delete(caller)
     }
     if (bucket.active === 0 && bucket.queued === 0) buckets.delete(key)
+    // Completing the Deferred can synchronously run and release the admitted waiter. Publish its caller's next
+    // position first, so that reentrant release sees the entire remaining queue instead of stranding its backlog.
+    if (next) Deferred.doneUnsafe(next.ready, Effect.void)
   }
 
   const reserve = (key: string, caller: CallerID) => Effect.uninterruptibleMask((restore) => Effect.suspend(() => {

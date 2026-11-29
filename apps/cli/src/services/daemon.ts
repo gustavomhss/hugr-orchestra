@@ -1,5 +1,6 @@
 import { Global } from "@orchestra/core/global"
 import { InstallationVersion } from "@orchestra/core/installation/version"
+import { Flock } from "@orchestra/core/util/flock"
 import { ClientError, Orchestra } from "@orchestra/client"
 import { ServerAuth } from "@orchestra/server/auth"
 import { Context, Effect, FileSystem, Layer, Option, Schedule, Schema, Scope } from "effect"
@@ -17,6 +18,8 @@ export interface Interface {
   readonly status: () => Effect.Effect<string | undefined>
   readonly stop: () => Effect.Effect<void, unknown>
   readonly password: () => Effect.Effect<string, unknown>
+  /** Retains this process as a credential user until its listener scope has closed. */
+  readonly listenerPassword: () => Effect.Effect<string, unknown, Scope.Scope>
   readonly rotatePassword: (value: string) => Effect.Effect<string, unknown>
   readonly register: (address: HttpServer.Address) => Effect.Effect<void, unknown, Scope.Scope>
 }
@@ -45,12 +48,17 @@ export const layer = Layer.effect(
     const directory = Global.Path.state
     const file = path.join(directory, "server.json")
     const passwordFile = path.join(directory, "password")
+    const listeners = path.join(directory, "password-listeners")
     const decodeRegistration = Schema.decodeUnknownEffect(Schema.fromJsonString(Registration))
+    const credentialLock = <A, E, R>(body: Effect.Effect<A, E, R>) => Effect.scoped(Effect.gen(function* () {
+      yield* Flock.effect("daemon-password", { dir: path.join(directory, "locks") })
+      return yield* body
+    }))
 
     const readPassword = fs.readFileString(passwordFile).pipe(
       Effect.flatMap((value) => value.length > 0 ? Effect.succeed(value) : Effect.fail(new Error("password-empty"))),
     )
-    const password = Effect.fn("cli.daemon.password")(function* () {
+    const getPassword = Effect.fnUntraced(function* () {
       const existing = yield* readPassword.pipe(Effect.catchReason("PlatformError", "NotFound", () => Effect.succeed(undefined)))
       if (existing !== undefined) return existing
       const generated = randomBytes(32).toString("base64url")
@@ -67,20 +75,34 @@ export const layer = Layer.effect(
         () => fs.remove(temp).pipe(Effect.ignore),
       )
     })
+    const password = () => credentialLock(getPassword())
+
+    // A startup publishes its lease before reading the credential. Rotation holds the same mutex,
+    // and cannot replace the bytes while this process is binding or serving, including startOn's
+    // unregistered listeners. Scoped release runs after the listener's later-registered finalizers.
+    const listenerPassword = () => Effect.acquireRelease(
+      credentialLock(Effect.gen(function* () {
+        yield* fs.makeDirectory(listeners, { recursive: true })
+        const lease = path.join(listeners, `${process.pid}-${randomUUID()}.lease`)
+        yield* fs.writeFileString(lease, "", { flag: "wx", mode: 0o600 })
+        return yield* getPassword().pipe(
+          Effect.map((value) => ({ lease, value })),
+          Effect.tapError(() => fs.remove(lease).pipe(Effect.ignore)),
+        )
+      })),
+      ({ lease }) => fs.remove(lease).pipe(Effect.ignore),
+    ).pipe(Effect.map(({ value }) => value))
 
     const registration = Effect.fnUntraced(function* () {
       return yield* fs.readFileString(file).pipe(Effect.flatMap(decodeRegistration))
-    })
-
-    const createClient = Effect.fnUntraced(function* (url: string) {
-      return Orchestra.make({ baseUrl: url, headers: ServerAuth.headers({ password: yield* password() }) })
     })
 
     // Failure messages are fixed reason codes: `service start` reports the last
     // one, so they must never carry server output or the password.
     const healthy = Effect.fnUntraced(function* () {
       const info = yield* registration().pipe(Effect.mapError(() => new Error("registration-unavailable")))
-      const client = yield* createClient(info.url).pipe(Effect.mapError(() => new Error("password-unavailable")))
+      const value = yield* readPassword.pipe(Effect.mapError(() => new Error("password-unavailable")))
+      const client = Orchestra.make({ baseUrl: info.url, headers: ServerAuth.headers({ password: value }) })
       // The client throws on any non-success status where the legacy client resolved without data, so only
       // transport failures stay "unreachable"; every other failure keeps reporting "unhealthy".
       const response = yield* Effect.tryPromise({
@@ -103,17 +125,37 @@ export const layer = Layer.effect(
     const signal = (pid: number, signal: NodeJS.Signals) =>
       Effect.try({ try: () => process.kill(pid, signal), catch: (cause) => cause }).pipe(Effect.ignore)
 
-    const awaitStopped = Effect.fnUntraced(function* (pid: number) {
-      const running = yield* Effect.try({ try: () => process.kill(pid, 0), catch: () => false }).pipe(
-        Effect.orElseSucceed(() => false),
+    const running = (pid: number) => Effect.try({
+      try: () => { process.kill(pid, 0); return true },
+      catch: (cause) => cause,
+    }).pipe(Effect.catch((cause) => (cause as NodeJS.ErrnoException)?.code === "ESRCH"
+      ? Effect.succeed(false) : Effect.fail(new Error("server-state-unavailable"))))
+
+    const activeListeners = Effect.fnUntraced(function* () {
+      const names = yield* fs.readDirectory(listeners).pipe(
+        Effect.catchReason("PlatformError", "NotFound", () => Effect.succeed([])),
       )
-      if (!running) return true
+      return yield* Effect.forEach(names, (name) => Effect.gen(function* () {
+        const match = /^([1-9][0-9]*)-[a-f0-9-]{36}\.lease$/.exec(name)
+        const pid = Number(match?.[1])
+        if (!match || !Number.isSafeInteger(pid)) return yield* Effect.fail(new Error("password-listener-invalid"))
+        if (yield* running(pid)) return pid
+        yield* fs.remove(path.join(listeners, name)).pipe(
+          Effect.catchReason("PlatformError", "NotFound", () => Effect.void),
+        )
+        return undefined
+      })).pipe(Effect.map((pids) => pids.filter((pid) => pid !== undefined)))
+    })
+
+    const awaitStopped = Effect.fnUntraced(function* (pid: number) {
+      if (!(yield* running(pid))) return true
       return yield* Effect.fail(new Error(`Server process ${pid} is still running`))
     })
 
     const stopProcess = Effect.fnUntraced(function* (info: Registration) {
       const current = yield* healthy().pipe(Effect.option)
-      if (Option.isNone(current) || !sameRegistration(current.value, info)) return
+      if (Option.isNone(current) || !sameRegistration(current.value, info))
+        return yield* Effect.fail(new Error("server-stop-unconfirmed"))
 
       yield* signal(info.pid, "SIGTERM")
       const stopped = yield* awaitStopped(info.pid).pipe(
@@ -123,7 +165,8 @@ export const layer = Layer.effect(
       if (Option.isSome(stopped)) return
 
       const latest = yield* healthy().pipe(Effect.option)
-      if (Option.isNone(latest) || !sameRegistration(latest.value, info)) return
+      if (Option.isNone(latest) || !sameRegistration(latest.value, info))
+        return yield* Effect.fail(new Error("server-stop-unconfirmed"))
       yield* signal(info.pid, "SIGKILL")
       yield* awaitStopped(info.pid).pipe(
         Effect.retry(Schedule.spaced("50 millis").pipe(Schedule.both(Schedule.recurs(100)))),
@@ -180,10 +223,15 @@ export const layer = Layer.effect(
 
     const startOn = Effect.fn("cli.daemon.startOn")(function* (port: number) {
       const url = `http://127.0.0.1:${port}`
-      const client = yield* createClient(url).pipe(Effect.mapError((error) => new Error(String(error))))
-      const answering = Effect.tryPromise({
-        try: () => client.health.get({ signal: AbortSignal.timeout(2_000) }),
-        catch: () => new Error("health-unreachable"),
+      // A rotation can finish before the newly launched listener acquires its credential. Every
+      // probe reads the current winner instead of retaining the pre-launch password in one client.
+      const answering = Effect.gen(function* () {
+        const value = yield* password().pipe(Effect.mapError(() => new Error("password-unavailable")))
+        const client = Orchestra.make({ baseUrl: url, headers: ServerAuth.headers({ password: value }) })
+        return yield* Effect.tryPromise({
+          try: () => client.health.get({ signal: AbortSignal.timeout(2_000) }),
+          catch: () => new Error("health-unreachable"),
+        })
       })
       if (Option.isSome(yield* answering.pipe(Effect.option))) return url
       const launched = yield* launch(["serve", "--hostname", "127.0.0.1", "--port", String(port)])
@@ -213,30 +261,44 @@ export const layer = Layer.effect(
       const found = Option.getOrUndefined(existing)
       if (found?.version === InstallationVersion) return found.url
       if (found) return undefined
-      yield* fs.remove(file).pipe(Effect.ignore)
+      // Unavailable health is not evidence that a registered listener stopped.
       return undefined
     })
 
-    const stop = Effect.fn("cli.daemon.stop")(function* () {
-      const existing = yield* healthy().pipe(Effect.option)
+    const registered = () => registration().pipe(
+      Effect.catchReason("PlatformError", "NotFound", () => Effect.succeed(undefined)),
+    )
+    const stopConfirmed = Effect.fnUntraced(function* () {
+      const info = yield* registered()
+      if (!info) return
       // A stale registration may point at a PID that has since been reused by
-      // another process. Only signal the PID after authenticating the server.
-      if (Option.isNone(existing)) return yield* fs.remove(file).pipe(Effect.ignore)
-      yield* stopProcess(existing.value)
-      yield* fs.remove(file).pipe(Effect.ignore)
+      // another process. Only signal it after authenticating; failures retain the registration.
+      if (yield* running(info.pid)) yield* stopProcess(info)
+      const current = yield* registered()
+      if (current && !sameRegistration(current, info))
+        return yield* Effect.fail(new Error("server-registration-changed"))
+      if (current) yield* fs.remove(file)
     })
+    const stop = () => credentialLock(stopConfirmed())
 
     const rotatePassword = Effect.fn("cli.daemon.rotatePassword")(function* (value: string) {
       if (value.length === 0) return yield* Effect.fail(new Error("password-empty"))
-      yield* stop()
-      yield* fs.makeDirectory(directory, { recursive: true })
-      const temp = `${passwordFile}.${randomUUID()}.tmp`
-      yield* Effect.acquireUseRelease(
-        fs.writeFileString(temp, value, { flag: "wx", mode: 0o600 }),
-        () => fs.rename(temp, passwordFile),
-        () => fs.remove(temp).pipe(Effect.ignore),
-      )
-      return value
+      return yield* credentialLock(Effect.gen(function* () {
+        const info = yield* registered()
+        if ((yield* activeListeners()).some((pid) => pid !== info?.pid))
+          return yield* Effect.fail(new Error("password-listener-active"))
+        yield* stopConfirmed()
+        if ((yield* activeListeners()).length > 0)
+          return yield* Effect.fail(new Error("password-listener-active"))
+        yield* fs.makeDirectory(directory, { recursive: true })
+        const temp = `${passwordFile}.${randomUUID()}.tmp`
+        yield* Effect.acquireUseRelease(
+          fs.writeFileString(temp, value, { flag: "wx", mode: 0o600 }),
+          () => fs.rename(temp, passwordFile),
+          () => fs.remove(temp).pipe(Effect.ignore),
+        )
+        return value
+      }))
     })
 
     const register = Effect.fn("cli.daemon.register")(function* (address: HttpServer.Address) {
@@ -263,7 +325,7 @@ export const layer = Layer.effect(
       )
     })
 
-    return Service.of({ client, transport, start, startOn, status, stop, password, rotatePassword, register })
+    return Service.of({ client, transport, start, startOn, status, stop, password, listenerPassword, rotatePassword, register })
   }),
 )
 

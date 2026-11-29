@@ -1,4 +1,5 @@
 import { HistoryRecoveryNotice } from "./history-recovery-notice"
+import { ExecutionRecoveryNotice } from "./execution-recovery-notice"
 import {
   createEffect,
   createMemo,
@@ -1120,7 +1121,10 @@ export function MessageTimeline(props: {
 
   return (
     <div class="relative w-full h-full min-w-0">
-      <HistoryRecoveryNotice sessionID={sessionID()} />
+      <div class="absolute top-1 left-2 right-2 z-[65] max-h-[70%] space-y-2 overflow-auto">
+        <HistoryRecoveryNotice sessionID={sessionID()} />
+        <ExecutionRecoveryNotice sessionID={sessionID()} />
+      </div>
       <div
         class="absolute left-1/2 -translate-x-1/2 z-[60] pointer-events-none transition-all duration-200 ease-out"
         classList={{

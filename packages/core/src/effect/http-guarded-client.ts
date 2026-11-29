@@ -115,15 +115,21 @@ export function makePinnedClient(
       const selected = selectApprovedAddress(hostname, policy, addresses)
       if (!selected.ok) throw new Error(selected.reason)
       // Lazy: importing the HTTP implementation is unnecessary for ordinary application startup.
-      // Bun's bare `undici` module is a compatibility stub. The pinned npm alias loads the actual implementation.
-      const { Agent, buildConnector } = await import("undici-runtime")
+      // The alias avoids Bun's bare-module stub. Load only the pinned transport: Undici's root also
+      // initializes browser APIs that require worker_threads.markAsUncloneable, absent in Bun 1.3.
+      // The request entry is bound directly; no global dispatcher or shared prototype is patched.
+      const [dispatcher, connector, transport] = await Promise.all([
+        import("undici-runtime/lib/dispatcher/agent.js"),
+        import("undici-runtime/lib/core/connect.js"),
+        import("undici-runtime/lib/api/api-request.js"),
+      ])
       controller.signal.throwIfAborted()
-      const connect = buildConnector({ rejectUnauthorized: true, maxCachedSessions: 0, timeout: 30_000 })
-      const agent = new Agent({ connections: 1, connect: (options, callback) => connect({
+      const connect = connector.default({ rejectUnauthorized: true, maxCachedSessions: 0, timeout: 30_000 })
+      const agent = new dispatcher.default({ connections: 1, connect: (options, callback) => connect({
         ...options, hostname: selected.address, servername: hostname,
       }, callback) })
       try {
-        const response = await agent.request({
+        const response = await transport.default.call(agent, {
           origin: url.origin,
           path: url.pathname + url.search,
           method: request.method,

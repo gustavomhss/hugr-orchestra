@@ -78,7 +78,7 @@ runs:
     # package cache took about 50 s, and Windows cannot reuse Bun's package cache at all (see the install step).
     # The key covers everything that shapes node_modules; a partial tree from another lockfile is never restored.
     # Every workspace directory must be listed (native/omni/bindings/node sits one level deeper than the others): a
-    # hit skips install, so an unlisted workspace restores without its links. Bump the modules key version whenever
+    # hit avoids lifecycle scripts, so an unlisted workspace restores without its built outputs. Bump the modules key version whenever
     # this list changes, so no entry saved with the old list is restored.
     - name: Restore node_modules
       id: modules-cache
@@ -113,7 +113,7 @@ runs:
     - name: Validate the lockfile on an installed-tree hit
       if: steps.modules-cache.outputs.cache-hit == 'true'
       shell: bash
-      run: bun install --frozen-lockfile --dry-run --ignore-scripts
+      run: bun install --frozen-lockfile --ignore-scripts
 
     - name: Install setuptools for distutils compatibility
       run: python3 -m pip install setuptools || pip install setuptools || true

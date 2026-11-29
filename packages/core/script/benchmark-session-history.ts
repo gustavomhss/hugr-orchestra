@@ -1,15 +1,34 @@
 import { Effect } from "effect"
+import { createHash } from "node:crypto"
+import { cpus, totalmem } from "node:os"
 import { Database } from "../src/database/database"
 import { ProjectV2 } from "../src/project"
 import { ProjectTable } from "../src/project/sql"
 import { AbsolutePath } from "../src/schema"
-import { SessionHistory } from "../src/session/history"
+import type { entriesForRunner, runnerCacheStats } from "../src/session/history"
 import { SessionMessage } from "../src/session/message"
 import { SessionSchema } from "../src/session/schema"
 import { SessionMessageTable, SessionTable } from "../src/session/sql"
 
-// Run in the hosted performance lane, never as a unit test. Each JSON line is one reproducible scenario.
-// HISTORY_ROWS=1000,10000,50000 HISTORY_SESSIONS=1,8,40 HISTORY_PASSES=3 bun script/benchmark-session-history.ts
+// Run in Actions in a fresh process for each variant. See docs/specs/v2/session-history-benchmarks.md.
+if (process.env.GITHUB_ACTIONS !== "true") throw new Error("History benchmarks run only in GitHub Actions")
+const variant = process.env.BENCHMARK_VARIANT
+if (variant !== "baseline" && variant !== "candidate") throw new Error("BENCHMARK_VARIANT must be baseline or candidate")
+const sourceSHA = process.env.BENCHMARK_SOURCE_SHA
+const sourceTree = process.env.BENCHMARK_SOURCE_TREE
+const harnessSHA = process.env.GITHUB_SHA
+const harnessTree = process.env.BENCHMARK_HARNESS_TREE
+if ([sourceSHA, sourceTree, harnessSHA, harnessTree].some((value) => !value || !/^[a-f0-9]{40}$/.test(value)))
+  throw new Error("Benchmark source and harness commit/tree metadata must be full Git object IDs")
+const moduleURL = new URL(variant === "baseline" ? "../src/session/history.benchmark-baseline.ts" : "../src/session/history.ts", import.meta.url)
+const source = Buffer.from(await Bun.file(moduleURL).arrayBuffer())
+const sourceBlob = createHash("sha1").update(`blob ${source.length}\0`).update(source).digest("hex")
+if (sourceBlob !== process.env.BENCHMARK_SOURCE_BLOB) throw new Error("History source does not match the recorded Git blob")
+const harness = Buffer.from(await Bun.file(import.meta.path).arrayBuffer())
+const provenance = { variant, sourceSHA, sourceTree, sourceBlob, harnessSHA, harnessTree,
+  harnessBlob: createHash("sha1").update(`blob ${harness.length}\0`).update(harness).digest("hex"),
+  bun: Bun.version, platform: process.platform, arch: process.arch, cpu: cpus()[0]?.model, hostMemoryBytes: totalmem() }
+const history: { entriesForRunner: typeof entriesForRunner; runnerCacheStats?: typeof runnerCacheStats } = await import(moduleURL.href)
 const sizes = (process.env.HISTORY_ROWS ?? "1000,10000,50000").split(",").map(Number)
 const sessions = (process.env.HISTORY_SESSIONS ?? "1,8,40").split(",").map(Number)
 const passes = Number(process.env.HISTORY_PASSES ?? "3")
@@ -34,20 +53,30 @@ for (const rows of sizes) {
           }))).run()
         }
       }
-      const rss = { peak: process.memoryUsage().rss }
+      Bun.gc(true)
+      const before = process.memoryUsage()
+      const memory = { sampledPeakRssBytes: before.rss, sampledPeakHeapUsedBytes: before.heapUsed }
       const cold: number[] = []
       const warm: number[] = []
       for (let pass = 0; pass <= passes; pass++) {
         for (const id of ids) {
           const start = performance.now()
-          yield* SessionHistory.entriesForRunner(db, id, -1)
+          const entries = yield* history.entriesForRunner(db, id, -1)
           ;(pass === 0 ? cold : warm).push(performance.now() - start)
-          rss.peak = Math.max(rss.peak, process.memoryUsage().rss)
+          if (entries.length !== rows) throw new Error("History benchmark returned an incomplete window")
+          const usage = process.memoryUsage()
+          memory.sampledPeakRssBytes = Math.max(memory.sampledPeakRssBytes, usage.rss)
+          memory.sampledPeakHeapUsedBytes = Math.max(memory.sampledPeakHeapUsedBytes, usage.heapUsed)
         }
       }
-      return { benchmark: "session-history", rows, activeSessions: count, passes, coldP50Ms: percentile(cold, 0.5),
+      Bun.gc(true)
+      const retained = process.memoryUsage()
+      return { benchmark: "session-history", ...provenance, rows, activeSessions: count, passes,
+        coldSamples: cold.length, warmSamples: warm.length, coldP50Ms: percentile(cold, 0.5),
         coldP95Ms: percentile(cold, 0.95), warmP50Ms: percentile(warm, 0.5), warmP95Ms: percentile(warm, 0.95),
-        peakRssBytes: rss.peak, ...SessionHistory.runnerCacheStats(db) }
+        ...memory, beforeRssBytes: before.rss, beforeHeapUsedBytes: before.heapUsed,
+        retainedRssBytes: retained.rss, retainedHeapUsedBytes: retained.heapUsed,
+        cache: history.runnerCacheStats?.(db) ?? null, samplesMs: { cold, warm } }
     }).pipe(Effect.provide(Database.layerFromPath(":memory:"))))
     console.log(JSON.stringify(result))
     Bun.gc(true)

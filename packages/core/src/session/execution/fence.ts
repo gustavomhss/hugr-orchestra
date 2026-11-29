@@ -10,7 +10,11 @@ import { makeGlobalNode } from "../../effect/app-node"
 
 export class OwnershipError extends Schema.TaggedErrorClass<OwnershipError>()("SessionExecution.OwnershipError", {
   reason: Schema.Literals(["owner-live", "unsupported-store"]),
-}) {}
+}) {
+  override get message() {
+    return `Session execution ownership is unavailable (${this.reason})`
+  }
+}
 
 export class Service extends Context.Service<Service, { readonly identity: string }>()("@orchestra/SessionExecutionFence") {}
 

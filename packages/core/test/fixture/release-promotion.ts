@@ -230,7 +230,7 @@ export async function releaseFixture(directory: string, version = "0.3.6") {
       Effect.gen(function* () {
         const process = yield* AppProcess.Service
         return yield* process.run(
-          ChildProcess.make("bash", [file], {
+          ChildProcess.make("bash", ["--noprofile", "--norc", "-e", "-o", "pipefail", file], {
             cwd: repositoryRoot,
             env,
             extendEnv: false,
@@ -260,7 +260,7 @@ export async function releaseFixture(directory: string, version = "0.3.6") {
       if (!step.run) continue
       const script = join(env.RUNNER_TEMP, `crash-step-${randomUUID()}.sh`)
       await writeFile(script, step.run)
-      const child = omni.spawn("bash", [script], {
+      const child = omni.spawn("bash", ["--noprofile", "--norc", "-e", "-o", "pipefail", script], {
         cwd: repositoryRoot,
         env: Omni.childEnv(env, {}),
         inheritEnv: false,

@@ -1,5 +1,5 @@
 import { expect } from "bun:test"
-import { readFile, writeFile } from "node:fs/promises"
+import { readFile, rm, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { Effect } from "effect"
 import { ChildProcess } from "effect/unstable/process"
@@ -31,31 +31,37 @@ it.live("the real Playwright reporter fails a new retry pass, retains an owned u
       await writeFile(spec, `import { test, expect } from ${JSON.stringify(playwright)}; test("transient", ({}, info) => expect(info.retry).toBe(1));`)
       await writeFile(known, JSON.stringify({ schemaVersion: 1, entries: [] }))
     })
-    const run = () => app.run(ChildProcess.make(node, [cli, "test", "--config", config], {
+    const run = () => Effect.promise(() => rm(report, { force: true })).pipe(Effect.andThen(app.run(ChildProcess.make(node, [cli, "test", "--config", config], {
       cwd: directory.path,
       env: { ...process.env, CI: "true", GITHUB_SHA: "a".repeat(40), GITHUB_RUN_ID: "123", GITHUB_RUN_ATTEMPT: "1",
         GITHUB_STEP_SUMMARY: path.join(directory.path, "summary.md"), PLAYWRIGHT_STABILITY_REPORT: report,
         PLAYWRIGHT_STABILITY_BASELINE: known, PLAYWRIGHT_STABILITY_SHARD: "e2e-linux-1of1" },
-    }))
+    }))))
+    const diagnostic = (result: AppProcess.RunResult) => `Playwright exited ${result.exitCode}\n${result.stdout.toString()}\n${result.stderr.toString()}`
+    const reported = (result: AppProcess.RunResult) => Effect.promise(async () => {
+      expect(await Bun.file(report).exists(), diagnostic(result)).toBe(true)
+      return JSON.parse(await readFile(report, "utf8"))
+    })
     const first = yield* run()
-    expect(first.exitCode).not.toBe(0)
-    const observed = yield* Effect.promise(async () => JSON.parse(await readFile(report, "utf8")))
+    expect(first.exitCode, diagnostic(first)).not.toBe(0)
+    const observed = yield* reported(first)
     expect(observed).toMatchObject({ result: "unstable", admitted: false, executed: 1, flaky: 1, attempts: 2 })
     expect(observed.unapproved).toEqual([observed.cases[0].id])
     yield* Effect.promise(() => writeFile(known, JSON.stringify({ schemaVersion: 1, entries: [{ id: observed.cases[0].id,
       owner: "fixture-owner", reason: "Known transient fixture", expiresAt: new Date(Date.now() + 7 * 86_400_000).toISOString().slice(0, 10) }] })))
     const admitted = yield* run()
-    expect(admitted.exitCode).toBe(0)
-    expect(yield* Effect.promise(async () => JSON.parse(await readFile(report, "utf8")))).toMatchObject({ result: "unstable", admitted: true, flaky: 1, attempts: 2 })
+    expect(admitted.exitCode, diagnostic(admitted)).toBe(0)
+    expect(yield* reported(admitted)).toMatchObject({ result: "unstable", admitted: true, flaky: 1, attempts: 2 })
     yield* Effect.promise(() => writeFile(spec, `import { test, expect } from ${JSON.stringify(playwright)}; test("clean", () => expect(2 + 2).toBe(4));`))
     const clean = yield* run()
-    expect(clean.exitCode).toBe(0)
-    expect(yield* Effect.promise(async () => JSON.parse(await readFile(report, "utf8")))).toMatchObject({ result: "clean", admitted: true, flaky: 0, attempts: 1 })
+    expect(clean.exitCode, diagnostic(clean)).toBe(0)
+    expect(yield* reported(clean)).toMatchObject({ result: "clean", admitted: true, flaky: 0, attempts: 1 })
     yield* Effect.promise(() => writeFile(spec, `import { test, expect } from ${JSON.stringify(playwright)};
       test("clean", () => expect(2 + 2).toBe(4));
-      test("skip on retry", ({}, info) => { test.skip(info.retry > 0); expect(info.retry).toBe(1) });`))
-    expect((yield* run()).exitCode).not.toBe(0)
-    const skippedRetry = yield* Effect.promise(async () => JSON.parse(await readFile(report, "utf8")))
+      test("skip on retry", ({}, info) => { test.skip(info.retry > 0); expect(info.retry).toBe(1) });`)) // guardrail-ignore: js-test-skipped The fixture deliberately skips a retry to prove it cannot produce a clean receipt; this outer regression always runs.
+    const retried = yield* run()
+    expect(retried.exitCode, diagnostic(retried)).not.toBe(0)
+    const skippedRetry = yield* reported(retried)
     expect(skippedRetry.result).not.toBe("clean")
     expect(skippedRetry.attempts).toBe(3)
     expect(skippedRetry.retried).toBe(1)

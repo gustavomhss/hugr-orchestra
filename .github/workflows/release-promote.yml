@@ -140,6 +140,7 @@ jobs:
           requireStableQualification(receipts, { sourceSha: process.env.SOURCE_SHA, runId: Number(process.env.FULL_RUN_ID), shards });'
       - name: Verify the exact bytes approved by installed-app validation
         run: |
+          set -euo pipefail
           bun --eval '
           import { verifyReleaseModels } from "./packages/script/src/models-snapshot.ts";
           const root = process.env.RUNNER_TEMP;
