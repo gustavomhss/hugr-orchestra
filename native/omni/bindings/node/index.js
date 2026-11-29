@@ -316,9 +316,7 @@ function spawn(command, args, options) {
   const child = start("spawn", command, args, options);
   return child.isPty ? new PtyChild(child) : new PipeChild(child);
 }
-function run(command, args, options) {
-  return later(() => start("run", command, args, options));
-}
+const run = (command, args, options) => later(() => start("run", command, args, options));
 const quarantineOperation = (name) => (...args) => later(() => {
   const native = load();
   if (typeof native[name] !== "function") throw new Error("Quarantine primitive unavailable: " + name);
@@ -382,18 +380,21 @@ const reviewHistoryProject = (repository, destination, sha256, milliseconds, sig
 });
 module.exports = {
   reviewHistoryProject, protectedBlobAvailable, protectedBlobPublish, protectedBlobMoveAvailable,
-  protectedBlobIdentity: quarantineOperation("protectedBlobIdentity"),
-  protectedBlobRead: protectedBlobReader("protectedBlobRead", "Protected blob primitive unavailable"),
-  protectedBlobMoveRead: protectedBlobReader("protectedBlobMoveRead", "Protected blob move unavailable"),
-  protectedBlobMoveRename: quarantineProtectedMutation("protectedBlobMoveRename"),
-  protectedBlobMoveInspect: protectedInspection("protectedBlobMoveInspect", "Protected blob move unavailable", "Invalid protected blob inspection result", /^[0-9]+:[1-9][0-9]*$/),
-  quarantineProtectedInspect: protectedInspection("quarantineProtectedInspect", "Quarantine primitive unavailable: quarantineProtectedInspect", "Invalid protected quarantine inspection result", /^[0-9]+:[0-9]+$/),
-  quarantineProtectedOccupied: quarantineOperation("quarantineProtectedOccupied"),
   quarantineProtectedAvailable, quarantineProtectedRename, quarantineProtectedRestore, quarantineProtectedRestoreAvailable,
   quarantineProtectedDisposeBatch, quarantineProtectedDisposeBatchAvailable,
-  quarantineIdentity: quarantineOperation("quarantineIdentity"), quarantineInspect: quarantineOperation("quarantineInspect"),
-  quarantineRename: quarantineOperation("quarantineRename"), quarantineRenameExclusive: quarantineOperation("quarantineRenameExclusive"),
-  quarantineDispose: quarantineOperation("quarantineDispose"), quarantineDisposeBatch: quarantineOperation("quarantineDisposeBatch"),
   quarantineDisposeAvailable, quarantineDisposeBatchAvailable, quarantineRenameExclusiveAvailable,
   run, spawn, configure, OmniError, protectProcessMemory, socketPeerIdentity, socketPeerAvailable,
 };
+module.exports.protectedBlobIdentity = quarantineOperation("protectedBlobIdentity");
+module.exports.protectedBlobRead = protectedBlobReader("protectedBlobRead", "Protected blob primitive unavailable");
+module.exports.protectedBlobMoveRead = protectedBlobReader("protectedBlobMoveRead", "Protected blob move unavailable");
+module.exports.protectedBlobMoveRename = quarantineProtectedMutation("protectedBlobMoveRename");
+module.exports.protectedBlobMoveInspect = protectedInspection("protectedBlobMoveInspect", "Protected blob move unavailable", "Invalid protected blob inspection result", /^[0-9]+:[1-9][0-9]*$/);
+module.exports.quarantineProtectedInspect = protectedInspection("quarantineProtectedInspect", "Quarantine primitive unavailable: quarantineProtectedInspect", "Invalid protected quarantine inspection result", /^[0-9]+:[0-9]+$/);
+module.exports.quarantineProtectedOccupied = quarantineOperation("quarantineProtectedOccupied");
+module.exports.quarantineIdentity = quarantineOperation("quarantineIdentity");
+module.exports.quarantineInspect = quarantineOperation("quarantineInspect");
+module.exports.quarantineRename = quarantineOperation("quarantineRename");
+module.exports.quarantineRenameExclusive = quarantineOperation("quarantineRenameExclusive");
+module.exports.quarantineDispose = quarantineOperation("quarantineDispose");
+module.exports.quarantineDisposeBatch = quarantineOperation("quarantineDisposeBatch");
