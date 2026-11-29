@@ -169,6 +169,9 @@ jobs:
       - name: Exercise the Desktop confirmation and member controls
         working-directory: apps/desktop
         run: xvfb-run -a bun run ./test/activity-freeze-sidecar-e2e.hosted.ts
+      - name: Prove real Desktop Stop by Query
+        working-directory: apps/desktop
+        run: xvfb-run -a bun run ./test/activity-stop-query-sidecar-e2e.hosted.ts
       - name: Collect supervisor diagnostics and remove the fixture
         if: always() && env.ACTIVITY_OMNI_UNIT != ''
         shell: bash
