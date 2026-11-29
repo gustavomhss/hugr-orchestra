@@ -61,6 +61,7 @@ import { WorkflowReceiptCustody } from "../src/v2/workflow/receipt-custody"
 import { WorkflowRecordsV2 } from "../src/v2/workflow/records"
 import { WorkflowRelayV2 } from "../src/v2/workflow/relay"
 import { WorkflowReviewV2 } from "../src/v2/workflow/review"
+import { installHostedGuard, publishedGuardCommand } from "./fixture/hosted-guard"
 import { repo } from "./fixture/lucy-pr-entry"
 import { worktree } from "./fixture/v2-governance"
 
@@ -87,10 +88,12 @@ const backend = AgentV2.ID.make("backend")
 // and package verifier. It does not use a real account, customer repository, or approval.
 const fixture = Effect.fn("HostedResumeFixture")(function* (
   root: string,
-  mode: "resume" | "guard-failure" | "typecheck-failure" | "competing" | "c-withdrawn" | "approval-withdrawn" = "resume",
+  mode: "resume" | "guard-failure" | "typecheck-failure" | "competing" | "c-withdrawn" | "approval-withdrawn" |
+    "pinned-guard" | "guard-bootstrap" = "resume",
 ) {
   const directory = path.join(root, "repo")
   const receipts = path.join(root, "receipts")
+  const usePublishedGuard = mode === "pinned-guard" || mode === "guard-bootstrap"
   const key = generateKeyPairSync("ed25519")
   yield* Effect.promise(() => Promise.all([mkdir(directory), mkdir(receipts)]))
   const env = {
@@ -123,6 +126,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     provider: 0, taskAuthorization: 0, package: [] as string[], judges: [] as string[],
     transition: 0, reply: undefined as string | undefined,
   }
+  const publishedGuardResults: Array<{ readonly exitCode: number; readonly stdout: string }> = []
   const admission: { bind?: TaskGovernance.Interface["admit"] } = {}
   const providerControl: { beforeReply?: Effect.Effect<void> } = {}
   const gitControl: { afterRun?: (args: string[]) => Effect.Effect<void> } = {}
@@ -176,6 +180,8 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     return Layer.succeed(AppProcess.Service, AppProcess.Service.of({
       ...processes,
       run: (command, options) => processes.run(command, options).pipe(Effect.tap((result) => {
+        if (usePublishedGuard && result.command.includes(publishedGuardCommand))
+          publishedGuardResults.push({ exitCode: result.exitCode, stdout: result.stdout.toString("utf8") })
         if (!processControl.afterGuard || !result.command.includes(guardCommand)) return Effect.void
         expect(result.exitCode).toBe(0)
         // Change authority after the real guard has passed and before its result returns to Relay.
@@ -259,7 +265,9 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
       if (result.exitCode || result.truncated) throw new Error(result.stderr.toString())
       return result.text().trim()
     }))
-    yield* Effect.promise(() => writeFile(path.join(directory, "package.json"), "{}"))
+    yield* Effect.promise(() => usePublishedGuard
+      ? installHostedGuard(directory, mode === "guard-bootstrap")
+      : writeFile(path.join(directory, "package.json"), "{}"))
     const tui = path.join(directory, "packages/tui")
     const compiler = path.resolve(import.meta.dir, "../../../../node_modules/.bin/tsgo")
     yield* Effect.promise(async () => {
@@ -272,7 +280,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
       }))
     })
     yield* writeCandidate("// fixture baseline")
-    yield* command("add", "package.json", "packages/tui", ...writePaths)
+    yield* command("add", "package.json", "packages/tui", ...writePaths, ...(usePublishedGuard ? ["script/guards"] : []))
     const base = yield* command("commit", "-m", "Add named fixture cases").pipe(
       Effect.andThen(command("rev-parse", "HEAD")),
     )
@@ -283,7 +291,9 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     yield* command("update-index", "--index-version", "2")
     yield* command("config", "--local", "diff.orderFile", "/dev/null")
     const head = yield* command("rev-parse", "HEAD")
-    const parameters = { SOL_PLAN_HEAD: head, SOL_GUARD_BASE: base }
+    const parameters: Readonly<Record<string, string>> = usePublishedGuard
+      ? { SOL_PLAN_HEAD: head, SOL_GUARD_BASE: base, SOL_WORKTREE: directory }
+      : { SOL_PLAN_HEAD: head, SOL_GUARD_BASE: base }
     const planTree = yield* command("rev-parse", "HEAD^{tree}")
     const planDiff = yield* git.run([
       "diff", "--binary", "--full-index", "--no-ext-diff", "--no-renames", "--src-prefix=a/", "--dst-prefix=b/",
@@ -321,14 +331,14 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     const coldReview = { id: "review", host_check: "cold-review" }
     const terminal = [
       { id: "tui-typecheck", cmd: typecheckCommand },
-      { id: "repo-guards", cmd: guardCommand },
+      { id: "repo-guards", cmd: usePublishedGuard ? publishedGuardCommand : guardCommand },
       { id: "semantic", judge: judgeCriterion, blocking: true },
     ]
     const withdrawDuringGuard = mode === "c-withdrawn" || mode === "approval-withdrawn"
     const authored = yield* AuthoringGraph.project("Hosted workflow fixture", {
       retry_budget: 1,
       work_packages: [{ id: "work", instructions: dispatchedPrompt,
-        checklist: withdrawDuringGuard ? [...terminal, coldReview] : [coldReview, ...terminal] }],
+        checklist: withdrawDuringGuard || usePublishedGuard ? [...terminal, coldReview] : [coldReview, ...terminal] }],
     })
     const saved = yield* authoring.save({ body: authored })
     yield* authoring.publish(saved.id, saved.versionId)
@@ -584,6 +594,51 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     const verifiedPackages = () => database.db.select().from(EventV2.EventTable)
       .where(eq(EventV2.EventTable.type, EventV2.versionedType(definition.type, 2))).all().pipe(Effect.orDie)
     const arm = path.join(relay.paths.arms, token)
+    if (usePublishedGuard) {
+      yield* supplyC(hold.challenge, testCases)
+      const settled = yield* invoke(mode)
+      const bootstrap = mode === "guard-bootstrap"
+      if (bootstrap) {
+        expect(settled.result).toMatchObject({ type: "error", value: expect.stringContaining("WORKFLOW_TRANSITION_GATE_FAIL") })
+        expect(yield* current()).toMatchObject({ state: "active", position: previous.position, attempt: previous.attempt + 1 })
+      } else {
+        expect(settled.result.type).not.toBe("error")
+        expect(Schema.decodeUnknownSync(TaskTool.Output)(settled.output?.structured)).toMatchObject({
+          sessionID: child.id, text: workerReply,
+        })
+        expect((yield* current()).state).toBe("complete")
+      }
+      expect(publishedGuardResults).toEqual([{ exitCode: 0,
+        stdout: expect.stringContaining("guards: 1 rules, 2 changed paths, 0 gate and 0 warn findings, 0 errors."),
+      }])
+      expect(publishedGuardResults[0]?.stdout.includes("BOOTSTRAP: the base has no guard rules yet")).toBe(bootstrap)
+      expect(yield* command("ls-tree", "-r", "--name-only", base, "--", "script/guards/rules"))
+        .toBe("script/guards/rules/conflict-markers.toml")
+      expect(calls).toMatchObject({ provider: 1, judges: bootstrap ? [] : [judgeCriterion], transition: 1,
+        reply: bootstrap ? undefined : hold.assistantMessageID })
+      expect(calls.package).toHaveLength(1)
+      expect(yield* verifiedPackages()).toHaveLength(1)
+      const ledger = yield* LedgerRead.entries(path.join(arm, RelayArm.Files.ledger))
+      expect(ledger).toEqual(expect.arrayContaining([
+        expect.objectContaining({ event: "checklist-item", item: "tui-typecheck", verdict: "pass" }),
+        expect.objectContaining({ event: "checklist-item", item: "repo-guards", verdict: bootstrap ? "fail" : "pass",
+          graded_by: "deterministic", oracle: createHash("sha256").update(publishedGuardCommand).digest("hex") }),
+        expect.objectContaining({ event: "checklist-item", item: "review", verdict: "pass", host_check: "cold-review" }),
+      ]))
+      expect(ledger.some((entry) => entry.event === "checklist-item" && entry.item === "semantic")).toBe(!bootstrap)
+      expect(ledger.at(-1)).toMatchObject({ event: "workflow-disposition",
+        checkpoint: { settlement: { assistantMessageID: hold.assistantMessageID, expected: hold.expected } },
+        evaluation: { outcome: bootstrap ? "gate-fail" : "complete", failing: bootstrap ? ["repo-guards"] : [] },
+      })
+      if (bootstrap) {
+        const feedback = yield* Effect.promise(() => readFile(path.join(arm, `feedback_${previous.wp}`), "utf8"))
+        expect(JSON.parse(feedback)).toMatchObject({ controls: [{ id: "repo-guards", exitCode: 0,
+          output: expect.stringContaining("BOOTSTRAP: the guard runner used the candidate checkout"),
+        }] })
+      }
+      expect((yield* relay.audit(token)).chain_intact).toBe(true)
+      return
+    }
     if (withdrawDuringGuard) {
       const digest = yield* proof({ base: head, head: result.tree, tree: result.tree, snapshot,
         challenge: hold.challenge, cases: testCases })
@@ -892,4 +947,14 @@ test.skipIf(!actionsLinux)("a signed C withdrawn by the end of the guard run hol
 test.skipIf(!actionsLinux)("a code APPROVE superseded by the end of the guard run holds before the blocking judge", async () => {
   expectSpawn(import.meta.path)
   await Effect.runPromise(Effect.scoped(Effect.flatMap(worktree, (root) => fixture(root, "approval-withdrawn"))))
+}, 120_000)
+
+test.skipIf(!actionsLinux)("the published guard using pinned rules reaches the hosted Task judge", async () => {
+  expectSpawn(import.meta.path)
+  await Effect.runPromise(Effect.scoped(Effect.flatMap(worktree, (root) => fixture(root, "pinned-guard"))))
+}, 120_000)
+
+test.skipIf(!actionsLinux)("a pinned rules-tree read failure bootstraps with exit zero and holds the hosted Task before judgment", async () => {
+  expectSpawn(import.meta.path)
+  await Effect.runPromise(Effect.scoped(Effect.flatMap(worktree, (root) => fixture(root, "guard-bootstrap"))))
 }, 120_000)
