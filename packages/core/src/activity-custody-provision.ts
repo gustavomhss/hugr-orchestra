@@ -121,6 +121,7 @@ export const read = Effect.fn("ActivityCustodyProvision.read")(function* (root: 
   return { registrations, git }
 })
 
+/** Persists checkout/object admission evidence only; unavailable copy witnessing keeps it ineligible for action. */
 export const admitCheckout = Effect.fn("ActivityCustodyProvision.admitCheckout")(function* (
   input: { readonly root: string; readonly registrationID: string; readonly commitSHAs: readonly string[] },
   database: Database.Interface,
@@ -135,6 +136,10 @@ export const admitCheckout = Effect.fn("ActivityCustodyProvision.admitCheckout")
   if (config._tag === "None") return undefined
   const registration = config.value.registrations.find((item) => item.registrationID === input.registrationID)
   if (!registration) return undefined
+  const directory = path.relative(input.root, registration.worktree).split(path.sep).join("/")
+  if (!directory || path.posix.isAbsolute(directory) || path.win32.isAbsolute(directory) ||
+    directory.includes("\\") || /[\u0000-\u001f\u007f]/.test(directory) ||
+    directory.split("/").some((part) => !part || part === "." || part === "..")) return undefined
   const saved = yield* database.db.select({
     registrationID: ProjectDirectoryTable.registration_id,
     directory: ProjectDirectoryTable.directory,
@@ -195,7 +200,7 @@ export const admitCheckout = Effect.fn("ActivityCustodyProvision.admitCheckout")
   const observation: ActivityActionLedger.Observation = {
     targetID: `landed-checkout:${registration.registrationID}`,
     kind: "object",
-    label: registration.worktree,
+    label: directory,
     owner: registration.projectID,
     identity: createHash("sha256").update(JSON.stringify([
       registration.projectID, registration.registrationID, registration.repository, registration.worktree, head,
@@ -204,12 +209,14 @@ export const admitCheckout = Effect.fn("ActivityCustodyProvision.admitCheckout")
     members: [registration.registrationID],
     // The custody manifest and Git worktree prove registration and exact object types, not copy multiplicity.
     dirty: null,
+    // This is durable admission evidence, not authorization for a current action.
     eligible: [],
   }
   const actions = yield* ActivityActionLedger.make.pipe(Effect.provideService(Database.Service, database))
   const target = yield* actions.record(observation)
   return {
     target,
+    directory,
     head,
     commitSHAs,
     copyWitness: { state: "unavailable" as const, reason: "independent-copy-witness-not-provisioned" as const },
