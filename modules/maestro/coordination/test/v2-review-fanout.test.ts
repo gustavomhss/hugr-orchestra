@@ -17,6 +17,7 @@ import type { ReviewResultV2 } from "../src/v2/governance/review-result"
 import type { ReviewAnalyze } from "@orchestra/core/review-toolkit/analyze"
 import { MaestroReviewTools } from "../src/v2/tools/review"
 import { ReviewFanoutV2 } from "../src/v2/workflow/review-fanout"
+import { ReviewCardV2 } from "../src/v2/workflow/review-card"
 import { ReviewChecksV2 } from "../src/v2/workflow/review-checks"
 import { worktree } from "./fixture/v2-governance"
 
@@ -306,6 +307,12 @@ test("Standard runs the seven steps in order, each Session with the scope and br
       const finish = brief(h.briefs, "lead:finish")
       const confirmed: { id: string; lenses: string[]; agreement: number }[] = dataBlock(finish, "confirmed findings, as the host merged them")
       expect(confirmed).toMatchObject([{ id: "C1", lenses: ["correctness-logic", "correctness-edges"], agreement: 2 }])
+      const canonical: Omit<ReviewResultV2.Finding, "confidence">[] = dataBlock(finish, "canonical findings for the receipt")
+      expect(canonical.map((finding) => [finding.id, finding.status])).toEqual([["C1", "open"]])
+      expect(finish).not.toContain("Merge the confirmed findings below by root cause")
+      ReviewCardV2.validateFindings(canonical.map((finding) => ({ ...finding, confidence: "medium" as const })), {
+        quick: false, confirmed: result.confirmed,
+      })
 
       // Finish: only confirmed findings, questions (the over-budget candidate included) and coverage reach the lead.
       const questions: { id: string; reason: string }[] = dataBlock(finish, "questions")

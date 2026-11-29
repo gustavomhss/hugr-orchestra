@@ -692,13 +692,22 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
     notExamined: [...notRun, ...additional.notExamined],
     unread: running.map((lens) => ({ lens: lens.id, count: unreadOf(lens.id) })),
   }
+  const confirmedForReceipt = confirmed.map((item) => ({
+    id: item.id, path: item.path, line: item.line, ...(item.endLine ? { endLine: item.endLine } : {}),
+    severity: item.severity, class: item.class, node: item.node, lens: item.lens, rule: item.rule, trigger: item.trigger,
+    rungs: item.rungs, evidence: item.evidence,
+  }))
   return yield* finishTurn(
     final,
     [
       report ? "Stage: finish. Rank the confirmed findings below, preserve every confirmed finding ID exactly once with open status and unchanged host identity and evidence, and write coverage and the independent report without a verdict. Keep questions separate from confirmed findings."
-        : cardOnly ? "Stage: finish. Rank the confirmed findings below, preserve every confirmed finding ID exactly once with open status and unchanged host identity and evidence, apply the verdict rules, and write coverage and the card. Only these confirmed findings may carry a verdict; questions never do." : "Stage: finish. Merge the confirmed findings below by root cause, rank them, apply the verdict rules, write coverage and the card, then call maestro_record_review. Only these confirmed findings may carry a verdict; questions never do.",
+        : cardOnly ? "Stage: finish. Rank the confirmed findings below, preserve every confirmed finding ID exactly once with open status and unchanged host identity and evidence, apply the verdict rules, and write coverage and the card. Only these confirmed findings may carry a verdict; questions never do." : "Stage: finish. The host has merged the candidates. Preserve every confirmed finding ID exactly once, apply the verdict rules, write coverage and the card, then call maestro_record_review. Group related findings only in prose. Questions cannot carry a verdict.",
       `Routing record (embed it verbatim as the card's routing):\n${JSON.stringify(final)}`,
       ReviewFanoutSupportV2.data("confirmed findings, as the host merged them", JSON.stringify(confirmed)),
+      ...(standalone ? [] : [
+        "Use the following canonical findings for both the card and maestro_record_review. Keep each object and its values verbatim. Add your confidence and optionally a message to each. Preserve the exact rule, trigger, rungs and evidence. Leave endLine absent when the host omitted it.",
+        ReviewFanoutSupportV2.data("canonical findings for the receipt", JSON.stringify(confirmedForReceipt.map((finding) => ({ ...finding, status: "open" })))),
+      ]),
       ReviewFanoutSupportV2.data("questions", JSON.stringify(questions)),
       ...(open.length ? [ReviewFanoutSupportV2.data("open findings of the first round; mark each resolved or still open", JSON.stringify(open))] : []),
       `Coverage the host recorded:\n${JSON.stringify(coverage)}`,
@@ -708,9 +717,7 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
       `Reply with exactly one \`\`\`${ReviewResultV2.TAG} block.`,
     ],
     counts,
-    confirmed.map((item) => ({ id: item.id, path: item.path, line: item.line, ...(item.endLine ? { endLine: item.endLine } : {}),
-      severity: item.severity, class: item.class, node: item.node, lens: item.lens, rule: item.rule, trigger: item.trigger,
-      rungs: item.rungs, evidence: item.evidence })),
+    confirmedForReceipt,
   )
 })
 

@@ -15,7 +15,7 @@ Every review runs these six stages. The brief names the stage or stages that are
 2. Context. Extract the intent, acceptance criteria, invariants and assumptions, each with the line that shows it or `nothing found`. Pull more code only when a question needs it.
 3. Hypotheses. Hunt your lens's defect classes in your slice and items. Return anything outside your lens as an out-of-lens observation.
 4. Verification. For each candidate someone else raised, produce a concrete trigger and the strongest evidence, or drop it with the refutation.
-5. Dedup and rank. Merge by root cause. Rank by severity, then confidence.
+5. Dedup and rank. In a staged review the host merges candidates. Preserve each confirmed finding in the record and group related findings only in prose. Rank by severity, then confidence.
 6. Verdict and card. Apply the verdict rules, write the coverage, record the review with `maestro_record_review` when you have it, then end with the card.
 
 When the host supplies a stage entry node, start with that node and load only nodes allowed by the stage. When reviewing without a host-supplied entry node, start with `lucy-review`. Open the branches the work needs one level at a time. Stop at the first node that covers it. Skip a node whose content is already in the conversation.
