@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test"
 import { createHash, generateKeyPairSync, sign } from "node:crypto"
-import { mkdir, readFile, writeFile } from "node:fs/promises"
+import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { isDeepStrictEqual } from "node:util"
 import { eq } from "drizzle-orm"
@@ -58,10 +58,16 @@ import { WorkflowReviewV2 } from "../src/v2/workflow/review"
 import { repo } from "./fixture/lucy-pr-entry"
 import { worktree } from "./fixture/v2-governance"
 
+const actionsRun = process.env.GITHUB_RUN_ID
+const actionsJob = process.env.ORCHESTRA_REVIEW_CI_JOB_ID
+const actionsAttempt = process.env.GITHUB_RUN_ATTEMPT
+// The dedicated native Actions job supplies its numeric API job ID. Generic Linux test:ci snapshots do not.
 const actionsLinux = process.platform === "linux" && process.env.GITHUB_ACTIONS === "true" &&
   process.env.CI === "true" && process.env.RUNNER_OS === "Linux" &&
-  Boolean(process.env.GITHUB_RUN_ID && process.env.GITHUB_RUN_ATTEMPT)
+  [actionsRun, actionsJob, actionsAttempt].every((value) => value !== undefined && /^[1-9][0-9]*$/.test(value))
 const candidateFile = "candidate.test.ts"
+const companionFile = "companion.ts"
+const writePaths = [candidateFile, companionFile]
 const testCases = [{ file: candidateFile, name: "first case" }, { file: candidateFile, name: "second case" }]
 const dispatchedPrompt = "Run the fixture change."
 const workerReply = "Completed the controlled workflow turn."
@@ -80,8 +86,8 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string) {
     ORCHESTRA_REVIEW_CI_REQUIRED: "1",
     ORCHESTRA_REVIEW_CI_WORKTREE: directory,
     ORCHESTRA_REVIEW_CI_PUBLIC_KEY: key.publicKey.export({ format: "der", type: "spki" }).toString("base64"),
-    // test:ci supplies genuine Actions runner markers but does not export the numeric job ID.
-    ORCHESTRA_REVIEW_CI_JOB_ID: process.env.ORCHESTRA_REVIEW_CI_JOB_ID ?? "730001",
+    ORCHESTRA_REVIEW_CI_DIFF_ORDER_FILE: "/dev/null",
+    ORCHESTRA_REVIEW_CI_GUARD_BASE: "",
   }
   yield* Effect.acquireRelease(
     Effect.sync(() => {
@@ -104,11 +110,15 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string) {
     provider: 0, taskAuthorization: 0, package: [] as string[], transition: 0, reply: undefined as string | undefined,
   }
   const admission: { bind?: TaskGovernance.Interface["admit"] } = {}
-  const writeCandidate = (suffix: string) => Effect.promise(() => writeFile(path.join(directory, candidateFile), [
-    'import { expect, test } from "bun:test"',
-    ...testCases.map((item) => `test(${JSON.stringify(item.name)}, () => expect(true).toBe(true))`),
-    suffix,
-  ].join("\n")))
+  const packageControl: { onAuthorize?: () => Promise<void> } = {}
+  const writeCandidate = (suffix: string) => Effect.promise(() => Promise.all([
+    writeFile(path.join(directory, candidateFile), [
+      'import { expect, test } from "bun:test"',
+      ...testCases.map((item) => `test(${JSON.stringify(item.name)}, () => expect(true).toBe(true))`),
+      suffix,
+    ].join("\n")),
+    writeFile(path.join(directory, companionFile), `${suffix}\n`),
+  ]))
   const provider: ExecutionHost.Interface = {
     id: "claude-code",
     stateKey: "hosted-workflow-fixture",
@@ -157,8 +167,11 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string) {
       assert: (request) => Effect.sync(() => {
         if (request.action === TaskTool.name) calls.taskAuthorization++
       }),
-      authorize: (request) => Effect.sync(() => {
-        if (request.action === "workflow_package_verification") calls.package.push(...request.resources)
+      authorize: (request) => Effect.gen(function* () {
+        if (request.action === "workflow_package_verification") {
+          calls.package.push(...request.resources)
+          if (packageControl.onAuthorize) yield* Effect.promise(packageControl.onAuthorize)
+        }
         if (request.action === "bash") throw new Error("Hosted grading must not use the ordinary package route")
       }),
       cancelSession: () => Effect.void,
@@ -188,15 +201,18 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string) {
     }))
     yield* Effect.promise(() => writeFile(path.join(directory, "package.json"), "{}"))
     yield* writeCandidate("// fixture baseline")
-    yield* command("add", "package.json", candidateFile)
+    yield* command("add", "package.json", ...writePaths)
     const base = yield* command("commit", "-m", "Add named fixture cases").pipe(
       Effect.andThen(command("rev-parse", "HEAD")),
     )
+    process.env.ORCHESTRA_REVIEW_CI_GUARD_BASE = base
     yield* writeCandidate("// approved plan tree")
-    yield* command("add", candidateFile)
+    yield* command("add", ...writePaths)
     yield* command("commit", "-m", "Record plan-reviewed change")
     yield* command("update-index", "--index-version", "2")
+    yield* command("config", "--local", "diff.orderFile", "/dev/null")
     const head = yield* command("rev-parse", "HEAD")
+    const parameters = { SOL_PLAN_HEAD: head, SOL_GUARD_BASE: base }
     const planTree = yield* command("rev-parse", "HEAD^{tree}")
     const planDiff = yield* git.run([
       "diff", "--binary", "--full-index", "--no-ext-diff", "--no-renames", "--src-prefix=a/", "--dst-prefix=b/",
@@ -242,7 +258,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string) {
         use: (read) => read(authoring),
         skills: () => Effect.die("No workflow skill selected"),
       },
-      projectID: parent.projectID, documentID: saved.id, parameters: {}, writePaths: [candidateFile],
+      projectID: parent.projectID, documentID: saved.id, parameters, writePaths,
     })
     const token = Schema.decodeUnknownSync(RelayArm.Token)("hosted-resume")
     const field = { value: "Prove held reply settlement", source: "maestro" as const }
@@ -281,7 +297,8 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string) {
         expectedPackageCases: input.head === head ? testCases : undefined,
         checks: [{
           id: "repo:bun run test:ci", invocation: "bun run test:ci fixture candidate.test.ts --os linux",
-          workflow: "test-ci.yml", status: "pass", snapshot: input.snapshot, run: 730000, job: 730001, attempt: 1,
+          workflow: "test-ci.yml", status: "pass", snapshot: input.snapshot,
+          run: Number(actionsRun), job: Number(actionsJob), attempt: Number(actionsAttempt),
           testCases: input.cases,
         }],
       }))
@@ -300,7 +317,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string) {
       })
     const planProof = yield* proof({ base, head, tree: planTree, snapshot: head })
     yield* recordReview("plan", {
-      baseSHA: base, headSHA: head, sha256: RelayWorkflowBinding.digest(planDiff.stdout), changedPaths: [candidateFile],
+      baseSHA: base, headSHA: head, sha256: RelayWorkflowBinding.digest(planDiff.stdout), changedPaths: writePaths,
     }, planProof)
     yield* events.publish(SessionEvent.Tool.Progress, {
       sessionID: parent.id, assistantMessageID: SessionMessage.ID.make("msg_hosted_arm"), callID: "call_hosted_arm",
@@ -314,7 +331,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string) {
     const approved = {
       description: "Hosted fixture Task", prompt: dispatchedPrompt, subagent_type: backend, task_id: child.id,
       authorizationID: "evt_fixture_approved",
-      workflow: { documentID: saved.id, planRevisionID, parameters: {} }, writePaths: [candidateFile],
+      workflow: { documentID: saved.id, planRevisionID, parameters }, writePaths,
     }
     const bound = {
       executionSessionID: child.id, authorityMessageID: SessionMessage.ID.make("msg_hosted_dispatch"),
@@ -324,6 +341,15 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string) {
         logicalTaskID: "hosted-fixture-task",
       },
     }
+    const planListing = yield* command("diff", "--name-status", base, head)
+    expect(planListing).toBe(`M\t${candidateFile}\nM\t${companionFile}`)
+    yield* command("config", "--local", "--unset", "diff.orderFile")
+    expect(yield* command("diff", "--name-status", base, head)).toBe(planListing)
+    const beforeAdmission = yield* workflow.admit(bound, false).pipe(Effect.exit)
+    if (!Exit.isFailure(beforeAdmission)) return yield* Effect.die("Expected Git order drift to hold admission")
+    expect(Cause.squash(beforeAdmission.cause)).toMatchObject({ reason: "WORKFLOW_GIT_ORDER_CHANGED" })
+    expect(yield* WorkflowRecordsV2.read(database.db, child.id)).toBeUndefined()
+    yield* command("config", "--local", "diff.orderFile", "/dev/null")
     yield* workflow.admit(bound, false)
     admission.bind = ({ input, parent: caller }) => {
       if (caller.id !== parent.id || !isDeepStrictEqual(input, approved))
@@ -360,11 +386,20 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string) {
     expect(holds).toHaveLength(1)
     const hold = holds[0]
     if (!hold?.challenge || !hold.target) return yield* Effect.die("Expected a native hosted hold with a challenge")
-    const result = yield* WorkflowReviewV2.result(git, { worktree: directory, base: head, writePaths: [candidateFile], maxOutputBytes: 64 * 1024 })
+    const result = yield* WorkflowReviewV2.result(git, { worktree: directory, base: head, writePaths, maxOutputBytes: 64 * 1024 })
     if (result.status !== "ready") return yield* Effect.die(`Expected worker result, got ${result.status}`)
     expect(hold.target.resultTree).toBe(result.tree)
     const snapshot = yield* command("commit-tree", result.tree, "-p", head, "-m", "Hosted C fixture snapshot")
+    // Seed a competing completed reply in the real Session projection without calling a second provider turn.
+    const competing = { sessionID: child.id, assistantMessageID: SessionMessage.ID.make("msg_competing_hold"),
+      timestamp: yield* DateTime.now }
+    yield* events.publish(SessionEvent.Step.Started, { ...competing, agent: backend, model })
+    yield* events.publish(SessionEvent.Text.Started, { ...competing, textID: "competing" })
+    yield* events.publish(SessionEvent.Text.Ended, { ...competing, textID: "competing", text: "Competing reply at the held step." })
+    yield* events.publish(SessionEvent.Step.Ended, { ...competing, finish: "stop", cost: 0,
+      tokens: { input: 0, output: 0, reasoning: 0, cache: { read: 0, write: 0 } } })
     const original = yield* store.entries(child.id)
+    expect(original.at(-1)?.message).toMatchObject({ id: competing.assistantMessageID, type: "assistant", finish: "stop" })
     const admittedRows = () => database.db.select().from(SessionInputTable)
       .where(eq(SessionInputTable.session_id, child.id)).all().pipe(Effect.orDie)
     const admitted = yield* admittedRows()
@@ -397,6 +432,36 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string) {
     yield* supplyC(hold.challenge, testCases.slice(0, 1))
     yield* verifyHeld("partial_c", "WORKFLOW_HOSTED_PACKAGE_CASE_ORACLE_MISMATCH")
     yield* supplyC(hold.challenge, testCases)
+    const position = yield* workflow.current(bound)
+    const rejected = yield* workflow.settle(position, {
+      assistantMessageID: competing.assistantMessageID, expected: hold.expected,
+    }).pipe(Effect.exit)
+    if (!Exit.isFailure(rejected)) return yield* Effect.die("The competing assistant must never grade the hosted hold")
+    expect(Cause.squash(rejected.cause)).toMatchObject({ reason: "WORKFLOW_CODE_REVIEW_REPLY_MISMATCH" })
+    const wrongLedger = yield* workflow.settle(position, {
+      assistantMessageID: SessionMessage.ID.make(hold.assistantMessageID),
+      expected: { ...hold.expected, ledgerSeq: hold.expected.ledgerSeq + 1 },
+    }).pipe(Effect.exit)
+    if (!Exit.isFailure(wrongLedger)) return yield* Effect.die("A wrong ledger must never grade the hosted hold")
+    expect(Cause.squash(wrongLedger.cause)).toMatchObject({ reason: "WORKFLOW_CODE_REVIEW_POSITION_MISMATCH" })
+    const retry = path.join(relay.paths.arms, token, `retry_${previous.wp}`)
+    yield* Effect.promise(() => writeFile(retry, `${previous.attempt + 1}\n`, { flag: "wx" }))
+    expect((yield* current()).attempt).toBe(previous.attempt + 1)
+    yield* expectResumeHold("wrong_held_attempt", "WORKFLOW_CODE_REVIEW_POSITION_MISMATCH")
+    yield* Effect.promise(() => rm(retry))
+    expect((yield* current()).attempt).toBe(previous.attempt)
+    const candidateListing = yield* command("diff", "--name-status", head)
+    const sameOrder = path.join(root, "same-order")
+    yield* Effect.promise(() => writeFile(sameOrder, `${writePaths.join("\n")}\n`))
+    yield* command("config", "--local", "diff.orderFile", sameOrder)
+    expect(yield* command("diff", "--name-status", head)).toBe(candidateListing)
+    yield* expectResumeHold("same_output_order_changed", "WORKFLOW_GIT_ORDER_CHANGED")
+    yield* command("config", "--local", "diff.orderFile", "/dev/null")
+    const guardObject = path.join(directory, ".git", "objects", base.slice(0, 2), base.slice(2))
+    const savedGuardObject = path.join(root, "saved-guard-object")
+    yield* Effect.promise(() => rename(guardObject, savedGuardObject))
+    yield* expectResumeHold("guard_object_missing", "WORKFLOW_GUARD_BASE_UNAVAILABLE")
+    yield* Effect.promise(() => rename(savedGuardObject, guardObject))
     const index = yield* command("rev-parse", "--path-format=absolute", "--git-path", "index")
     const originalIndex = yield* Effect.promise(() => readFile(index))
     yield* command("update-index", "--index-version", "4")
@@ -410,6 +475,17 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string) {
     expect(calls).toMatchObject({ provider: 1, package: [], transition: 0, reply: undefined })
     expect(yield* admittedRows()).toEqual(admitted)
     yield* Effect.promise(() => writeFile(index, originalIndex))
+    const definition = MaestroEvent.Task.WorkflowPackageVerifiedV2
+    const verifiedPackages = () => database.db.select().from(EventV2.EventTable)
+      .where(eq(EventV2.EventTable.type, EventV2.versionedType(definition.type, 2))).all().pipe(Effect.orDie)
+    // The runner is already authorized when the pinned Git object disappears. Recheck before the judge or arm advance.
+    packageControl.onAuthorize = () => rename(guardObject, savedGuardObject)
+    yield* expectResumeHold("guard_object_lost_during_package", "WORKFLOW_GUARD_BASE_UNAVAILABLE")
+    delete packageControl.onAuthorize
+    yield* Effect.promise(() => rename(savedGuardObject, guardObject))
+    expect(calls).toMatchObject({ provider: 1, transition: 0, reply: undefined })
+    expect(calls.package).toHaveLength(1)
+    expect(yield* verifiedPackages()).toHaveLength(0)
     const settled = yield* invoke("valid_c")
     expect(settled.result.type).not.toBe("error")
     expect(Schema.decodeUnknownSync(TaskTool.Output)(settled.output?.structured)).toMatchObject({
@@ -417,20 +493,29 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (root: string) {
     })
     expect(calls.reply).toBe(hold.assistantMessageID)
     expect(calls.provider).toBe(1)
-    expect(calls.package).toHaveLength(1)
+    expect(calls.package).toHaveLength(2)
     expect(calls.transition).toBe(1)
     expect((yield* current()).state).toBe("complete")
     expect(yield* store.entries(child.id)).toEqual(original)
     expect(yield* admittedRows()).toEqual(admitted)
-    const records = yield* database.db.select().from(EventV2.EventTable).all().pipe(Effect.orDie)
-    const definition = MaestroEvent.Task.WorkflowPackageVerifiedV2
-    const verified = records.filter((row) => row.type === EventV2.versionedType(definition.type, 2))
+    const repeated = yield* invoke("valid_c_replay")
+    expect(repeated.result.type).not.toBe("error")
+    expect(Schema.decodeUnknownSync(TaskTool.Output)(repeated.output?.structured)).toMatchObject({
+      sessionID: child.id, text: workerReply,
+    })
+    expect(calls.reply).toBe(hold.assistantMessageID)
+    expect(calls.provider).toBe(1)
+    expect(calls.package).toHaveLength(2)
+    expect(calls.transition).toBe(1)
+    expect(yield* store.entries(child.id)).toEqual(original)
+    expect(yield* admittedRows()).toEqual(admitted)
+    const verified = yield* verifiedPackages()
     expect(verified).toHaveLength(1)
     const packageProof = Schema.decodeUnknownSync(definition.data)(verified[0].data)
     expect(packageProof).toMatchObject({
       executionSessionID: child.id, assistantMessageID: hold.assistantMessageID, target: hold.target,
-      actionsRunID: process.env.GITHUB_RUN_ID, actionsJobID: env.ORCHESTRA_REVIEW_CI_JOB_ID,
-      actionsRunAttempt: process.env.GITHUB_RUN_ATTEMPT,
+      actionsRunID: actionsRun, actionsJobID: actionsJob,
+      actionsRunAttempt: actionsAttempt,
       testCases,
     })
     const report = yield* Effect.promise(() => readFile(path.join(receipts, `package-report-${packageProof.reportSHA256}.xml`)))
