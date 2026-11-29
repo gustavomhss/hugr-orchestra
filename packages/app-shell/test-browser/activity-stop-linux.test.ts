@@ -35,6 +35,7 @@ const record: ActivityMonitor.Record = {
 const snapshot: ActivityMonitor.Snapshot = {
   instanceID: "monitor-a", readAt: 3_000, source: "orchestra.omni.ledger", coverage: "server-pipe-spawns",
   retired: 0, records: [record],
+  cpu: { source: "node.os.cpus", percent: 50, windowMs: 2_000, sampledAt: 1_000 },
 }
 const inspected: ActivityMonitor.Snapshot = {
   ...snapshot,

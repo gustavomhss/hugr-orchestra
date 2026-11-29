@@ -204,10 +204,6 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
       .then(
         (snapshot) => {
           if (controller.signal.aborted || sdk() !== client) return
-          if (state.snapshot && state.snapshot.instanceID !== snapshot.instanceID) {
-            clearTimeout(cpuFollowup)
-            firstSnapshot = true
-          }
           const receivedAt = performance.now()
           setState(applySnapshot(snapshot))
           setState({ failure: undefined, receivedAt, now: receivedAt })

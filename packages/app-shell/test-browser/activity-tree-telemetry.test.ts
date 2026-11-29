@@ -234,6 +234,19 @@ test("leaving Trees cancels its pending first CPU follow-up", async () => {
   expect(app.calls).toHaveLength(1)
 })
 
+test("an instance change during the cold follow-up waits for the regular poll", async () => {
+  const app = mount("en")
+  try {
+    ;(await app.call(0, "/api/activity")).respond(base)
+    ;(await app.call(1, "/api/activity")).respond({ ...base, instanceID: "monitor-restarted", records: [] })
+    await until("replacement snapshot rendered", () => text(app.host).includes("Observed records: 0"))
+    await Bun.sleep(500)
+    expect(app.calls).toHaveLength(2)
+  } finally {
+    app.dispose()
+  }
+})
+
 for (const labels of cases) {
   test(`footprint displays the server reading and hypothesis (${labels.locale})`, async () => {
     const app = mount(labels.locale)
