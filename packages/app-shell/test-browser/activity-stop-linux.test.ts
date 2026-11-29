@@ -163,3 +163,14 @@ test("query Stop sends the search text and reports a refusal", async () => {
     app.dispose()
   }
 })
+
+test("Linux without a trusted query capability reports it unavailable", async () => {
+  const app = mount({ platform: "desktop", os: "linux", openExternal() {}, restart: async () => {}, notify: async () => {} })
+  try {
+    ;(await app.call(0, "/api/activity")).respond(snapshot)
+    await until("unavailable query message", () => app.host.textContent?.includes("Stop by query is unavailable on this installation.") === true)
+    expect([...app.host.querySelectorAll("button")].some((button) => text(button) === "Stop matching isolated trees…")).toBe(false)
+  } finally {
+    app.dispose()
+  }
+})
