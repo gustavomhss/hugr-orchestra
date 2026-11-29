@@ -17,6 +17,7 @@ const envValues: Record<string, readonly string[]> = {
 }
 const configs = {
   "e2e/playwright.production.config.ts": { prefix: "e2e/", repeat: 1 },
+  "e2e/compliance/playwright.config.ts": { prefix: "e2e/compliance/", repeat: 1 },
   "e2e/performance/playwright.config.ts": { prefix: "e2e/performance/", repeat: 3 },
 }
 

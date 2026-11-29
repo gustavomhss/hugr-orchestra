@@ -75,8 +75,15 @@ jobs:
           writeFileSync('test-ci-evidence/request.json', JSON.stringify({ request,
             platform: process.platform, arch: process.arch, sha: process.env.GITHUB_SHA }))
           appendFileSync(process.env.GITHUB_OUTPUT,
-            `package=${request.package}\ndirectory=${request.directory}\nrunner=${request.runner}\nomni_control=${omniControlScope(request)}\natlas_generated=${isAtlasGeneratedRequest(request)}\nclient_generated=${isClientGeneratedRequest(request)}\n`)
+            `package=${request.package}\ndirectory=${request.directory}\nrunner=${request.runner}\nomni_control=${omniControlScope(request)}\natlas_generated=${isAtlasGeneratedRequest(request)}\nclient_generated=${isClientGeneratedRequest(request)}\nort=${request.directory === 'packages/core' && request.runner === 'bun' && request.args.includes('test/review-toolkit/lucy-c03-ort.test.ts')}\n`)
           NODE
+
+      - name: Setup Java for the ORT evaluator fixture
+        if: steps.request.outputs.ort == 'true'
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "25.0.5.1+2"
 
       - name: Fetch source history for Script fixtures
         if: steps.request.outputs.package == 'script' && steps.request.outputs.runner == 'bun'

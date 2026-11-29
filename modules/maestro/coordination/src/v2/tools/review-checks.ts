@@ -11,7 +11,7 @@ import { Tool } from "@orchestra/core/tool/tool"
 import type { MaestroToolGate } from "./gate"
 
 export const name = "maestro_prepare_review_checks"
-const Input = Schema.Struct({ tools: Schema.Array(Schema.Literals(["shfmt", "cargo-machete", "kubeconform"])).check(Schema.isMinLength(1), Schema.isMaxLength(2)) })
+const Input = Schema.Struct({ tools: Schema.Array(Schema.Literals(["shfmt", "cargo-machete", "kubeconform", "opa"])).check(Schema.isMinLength(1), Schema.isMaxLength(2)) })
 
 /** Explicit owner preparation, kept outside every analysis path and in this host process. */
 export function tools(input: {
@@ -21,7 +21,7 @@ export function tools(input: {
 }) {
   return {
     [name]: Tool.make({
-      description: "Prepare up to two pinned local review tools from shfmt, cargo-machete and kubeconform, and their read sandbox. Maestro only, on an explicit owner request. This asks for one-time permission before downloads, licence notices and version probes. Linux x64 only; repeat shfmt/cargo-machete preparation after a host restart. Kubeconform preparation does not enable analysis.",
+      description: "On an explicit owner request, Maestro may prepare up to two pinned local review tools from shfmt, cargo-machete, kubeconform and opa, and their read sandbox. This asks for one-time permission before downloads, licence notices and version probes. Linux x64 only. Repeat shfmt, cargo-machete and opa preparation after a host restart. Kubeconform and opa preparation only establish runtime readiness for subsequent qualification.",
       input: Input,
       output: Schema.String,
       execute: (params, context) => Effect.gen(function* () {
