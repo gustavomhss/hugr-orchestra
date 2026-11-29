@@ -163,23 +163,33 @@ jobs:
               const snapshot = JSON.parse(response.base64Encoded ? Buffer.from(response.body, "base64").toString() : response.body)
               const cache = snapshot.roots?.find((root: { id: string }) => root.id === "cache")
               console.log("Disk response", JSON.stringify(cache ?? snapshot).slice(0, 2400))
-              assert.equal(cache?.attempt?.state, "complete")
-              const bytes = await waitFor("completed real cache reading", () => evaluate<number>(`(() => {
+              assert.ok(cache?.attempt && ["complete", "partial"].includes(cache.attempt.state))
+              const reading = cache.attempt
+              assert.ok(Number.isSafeInteger(reading.observedBytes) && reading.observedBytes >= 0)
+              assert.ok(Number.isSafeInteger(reading.entries) && reading.entries > 0)
+              if (reading.state === "complete") assert.equal(cache.logical.bytes, reading.observedBytes)
+              if (reading.state === "partial") {
+                assert.equal(cache.logical, undefined)
+                assert.ok(reading.issueCount > 0 && reading.issues.length > 0)
+              }
+              await waitFor("real cache reading rendered with its completeness", () => evaluate<boolean>(`(() => {
                 if (document.querySelector('[role="tab"][aria-selected="true"]')?.textContent.trim() !== "Cache") return;
-                const cell = document.querySelector('#activity-panel .activity-table tbody tr td:nth-child(3)');
-                const match = /^(\\d+) B$/.exec(cell?.textContent.trim() ?? "");
-                return match ? Number(match[1]) : undefined;
+                const panel = document.querySelector('#activity-panel');
+                const cell = panel?.querySelector('.activity-table tbody tr td:nth-child(3)');
+                const logical = ${JSON.stringify(reading.state === "complete" ? `${reading.observedBytes} B` : "unread")};
+                if (cell?.textContent.trim() !== logical) return;
+                const details = panel?.textContent ?? "";
+                return details.includes(${JSON.stringify(`Observed bytes ${reading.observedBytes} B`)}) &&
+                  details.includes(${JSON.stringify(`Gaps ${reading.issueCount}.`)}) ? true : undefined;
               })()`), 15_000).catch(async (error) => {
-                console.error("Renderer disk diagnosis", JSON.stringify({ selected: await evaluate<string>(`document.querySelector('[role="tab"][aria-selected="true"]')?.innerText`), panel: await evaluate<string>(`document.querySelector('#activity-panel')?.innerText?.slice(0, 1600)`) }))
+                console.error("Renderer disk diagnosis", JSON.stringify({ selected: await evaluate<string>(`document.querySelector('[role="tab"][aria-selected="true"]')?.innerText`), panel: await evaluate<string>(`document.querySelector('#activity-panel')?.innerText?.slice(0, 2600)`) }))
                 throw error
               })
-              assert.ok(Number.isSafeInteger(bytes) && bytes >= 0)
               assert.deepEqual(requests.map((entry) => `${entry.request.method} ${entry.path}`), ["POST /api/activity/disk/cache/read"])
-              assert.equal(cache.logical.bytes, bytes)
               const picture = await send<{ data: string }>("Page.captureScreenshot", { format: "png", captureBeyondViewport: false })
               await Bun.write(join(evidence, "monitor-mac-cache.png"), Buffer.from(picture.data, "base64"))
-              await Bun.write(join(evidence, "mac-first-use.json"), JSON.stringify({ source: build.sourceSHA, versionMs, sidebarReadyMs, cacheBytes: bytes, requests: requests.map((entry) => `${entry.request.method} ${entry.path}`) }, null, 2))
-              console.log(`Packaged Desktop sidebar ready in ${sidebarReadyMs} ms and cache returned ${bytes} B`)
+              await Bun.write(join(evidence, "mac-first-use.json"), JSON.stringify({ source: build.sourceSHA, versionMs, sidebarReadyMs, cacheBytes: reading.observedBytes, state: reading.state, entries: reading.entries, issueCount: reading.issueCount, requests: requests.map((entry) => `${entry.request.method} ${entry.path}`) }, null, 2))
+              console.log(`Packaged Desktop sidebar ready in ${sidebarReadyMs} ms and cache returned ${reading.observedBytes} B (${reading.state}, ${reading.entries} entries, ${reading.issueCount} gaps)`)
             } finally {
               socket.close()
             }
