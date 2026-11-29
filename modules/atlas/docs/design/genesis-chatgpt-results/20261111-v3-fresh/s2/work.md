@@ -4,7 +4,7 @@
 
 O [preparo nativo](resume-20261128/governed-publication/prepare-receipt.json) passou no GitHub Actions. Os 13 IDs de resultado e o grafo de dependências coincidem com os da avaliação já aprovada. O pacote tem 629 inputs observados, incluindo as três receitas corrigidas. Os 14 casos de consumo e S2-U1 seguem vinculados aos recibos anteriores.
 
-O [vínculo nativo](resume-20261128/governed-publication/binding-decisions.json) recebeu PASS de J1 e HOLD de J2 em AC-08. Falta a comprovação da reserva compartilhada, incluindo retries e chamadas concorrentes. A publicação e o readback continuam pendentes.
+Os mesmos revisores deram PASS ao vínculo nativo do candidato após receber a [prova da rota OAuth](resume-20261128/governed-publication/oauth-ledger-receipt.json). A [publicação governada](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46205751528) emitiu o manifesto `c89d352b66d3788c80a428d86304139af19b645287190aa8b0508ad12b9c322c` no Atlas isolado. O índice apontou para esse manifesto, e a releitura confirmou **13 de 13** resultados correntes e hashes dos corpos. Os 14 consumidores e S2-U1 foram reaproveitados. [Recibo](resume-20261128/governed-publication/publication-readback-receipt.json)
 
 ## Registro histórico e avaliação isolada
 
