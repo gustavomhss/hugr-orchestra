@@ -94,17 +94,18 @@ printf 'SOL diagnostics mode=%s run=%s attempt=%s job=%s head=%s tree=%s source=
     console.log("PASS: nested explicit message wins with zero coercions and custom coercion remains a fallback")
 
     const cause = new TypeError("inner diagnostic")
-    const outer = new Error("outer diagnostic", { cause })
+    const outer = new RangeError("outer diagnostic", { cause })
     const outerStack = outer.stack
     const causeStack = cause.stack
-    assert.ok(outerStack?.includes("Error: outer diagnostic"))
+    assert.ok(outerStack?.includes("RangeError: outer diagnostic"))
     assert.ok(causeStack?.includes("TypeError: inner diagnostic"))
     const data = errorData(outer)
-    assert.equal(data.type, "Error")
+    assert.equal(data.type, "RangeError")
     assert.equal(data.message, "outer diagnostic")
     assert.equal(data.stack, outerStack)
     assert.equal(data.formatted, outerStack)
     assert.equal(data.cause, causeStack)
+    console.log("PASS C9: errorData preserves the outer native RangeError type")
     console.log("PASS C18: errorData retains the native stack and formats the full native cause stack")
   '
 )
