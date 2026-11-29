@@ -178,6 +178,29 @@ function ready(directory: string) {
 }
 
 describeWatcher("Watcher", () => {
+  it.live("releases subscriptions while writes remain in flight", () =>
+    Effect.forEach(
+      Array.from({ length: 25 }, (_, index) => index),
+      (index) => withTmp(
+        (directory) => Effect.gen(function* () {
+          const fs = yield* FSUtil.Service
+          yield* ready(directory)
+          const writer = yield* fs.writeFileString(path.join(directory, "racing.txt"), String(index)).pipe(
+            Effect.andThen(Effect.yieldNow),
+            Effect.forever,
+            Effect.forkScoped,
+          )
+          yield* Effect.yieldNow
+          // The scope closes the subscriptions while native notifications can still be pending.
+          yield* Fiber.interrupt(writer)
+        }),
+        { git: true },
+      ).pipe(Effect.scoped),
+      { discard: true },
+    ),
+    30_000,
+  )
+
   it.live("publishes root create, update, and delete events", () =>
     withTmp(
       (directory) =>
