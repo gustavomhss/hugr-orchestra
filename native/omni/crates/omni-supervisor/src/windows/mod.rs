@@ -11,6 +11,7 @@
 
 mod boot;
 mod channel;
+mod cohort_admission;
 mod cmdline;
 pub(crate) mod container;
 mod create;

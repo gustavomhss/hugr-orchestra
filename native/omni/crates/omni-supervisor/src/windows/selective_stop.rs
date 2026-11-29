@@ -81,7 +81,7 @@ pub(super) fn stop(job: &OwnedHandle, selected: &[Member]) -> io::Result<Vec<Sel
         .collect())
 }
 
-fn pin(job: &OwnedHandle, member: &Member) -> io::Result<OwnedHandle> {
+pub(super) fn pin(job: &OwnedHandle, member: &Member) -> io::Result<OwnedHandle> {
     // SAFETY: opens a non-inheritable handle; the result is checked for null.
     let handle = unsafe {
         OpenProcess(
