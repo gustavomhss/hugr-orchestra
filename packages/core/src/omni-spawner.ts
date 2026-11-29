@@ -69,8 +69,9 @@ export function bindStopCohort(cohort: ActivityStopOwnedCohort.Service) {
     bound = false
     if (stopCohort !== cohort) return
     stopCohort = undefined
-    closingStopCohort = cohort.close().finally(() => { closingStopCohort = undefined })
+    closingStopCohort = cohort.close()
     await closingStopCohort
+    closingStopCohort = undefined
   }
 }
 
@@ -121,8 +122,10 @@ export const make = Effect.fnUntraced(function* (input: {
     const isolate = activityIsolationRequested(command)
     const reason = unsupported(command)
     if (reason === undefined && command._tag === "StandardCommand") {
-      const enrollment = isolate ? stopCohort?.beginSpawn() : undefined
-      return yield* start(omni, command, yield* input.cwd(command.options), isolate, enrollment).pipe(
+      const cwd = yield* input.cwd(command.options)
+      const cohort = isolate ? stopCohort : undefined
+      const enrollment = cohort?.beginSpawn()
+      return yield* start(omni, command, cwd, isolate, enrollment, cohort).pipe(
         Effect.ensuring(Effect.sync(() => enrollment?.abort())),
       )
     }
@@ -190,6 +193,7 @@ const start = Effect.fnUntraced(function* (
   cwd: string | undefined,
   isolate: boolean,
   enrollment?: ActivityStopOwnedCohort.SpawnEnrollment,
+  cohort?: ActivityStopOwnedCohort.Service,
 ) {
   const opts = command.options
   const run = program(command)
@@ -267,6 +271,7 @@ const start = Effect.fnUntraced(function* (
         // Not adopted: stop here with the Effect-clock escalation; release()'s own stop is then a no-op.
         else yield* Effect.ignore(stop(child, opts.forceKillAfter, command, immediate))
         yield* OmniAdoption.release(child, result, { title: describe(command), graceMs })
+        if (cohort) yield* Effect.promise(() => cohort.resolve(child))
       }).pipe(Effect.provide(context)),
   )
   if (enrollment) yield* Effect.tryPromise({
@@ -281,6 +286,7 @@ const start = Effect.fnUntraced(function* (
       state.root = status
       output.rootExited()
       settle()
+      if (cohort) void cohort.unregister(child)
     },
     (err: unknown) => Deferred.doneUnsafe(exit, Exit.fail(fromOmni("wait", err, command))),
   )

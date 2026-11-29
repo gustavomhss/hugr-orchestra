@@ -4,9 +4,9 @@ import type { ActivityMonitor } from "./activity-monitor"
 import type { ActivityStopQueryPreview } from "./activity-stop-query-preview"
 import { ActivityStopQuerySource } from "./activity-stop-query-source"
 import { ActivityActionLedger } from "./activity-action-ledger"
-import type { Database } from "./database/database"
+import { ActivityProcessFence } from "./activity-process-fence"
+import { Database } from "./database/database"
 import type { Child } from "./omni"
-import { Database as DatabaseService } from "./database/database"
 import { Effect } from "effect"
 
 type Scope = { readonly ownerID: string; readonly instanceID: string }
@@ -35,12 +35,12 @@ const MEMBER = /^([1-9][0-9]{0,9}):([1-9][0-9]{0,19})$/
 export function make(database: Database.Interface, scope: Scope) {
   const entries = new Map<string, Entry>()
   const unresolved = new Set<Child>()
-  const actions = Effect.runPromise(ActivityActionLedger.make.pipe(Effect.provideService(DatabaseService.Service, database)))
+  const pendingRetire = new Set<Child>()
+  const actions = Effect.runPromise(ActivityActionLedger.make.pipe(Effect.provideService(Database.Service, database)))
   let epoch = 0
   let pending = 0
   let dispatching = false
   let closed = false
-  const closeWaiters: (() => void)[] = []
 
   const beginSpawn = () => {
     if (closed || dispatching) throw new Error("Stop cohort is unavailable")
@@ -100,7 +100,6 @@ export function make(database: Database.Interface, scope: Scope) {
     const capturedEpoch = epoch
     const captured = [...entries.values()]
     const records = captured.map((entry) => structuredClone(entry.record))
-    const members = new Map<string, readonly string[]>()
     const valid = () => epoch === capturedEpoch && pending === 0 && unresolved.size === 0 &&
       captured.length === entries.size && captured.every((entry) => entries.get(entry.record.recordID) === entry)
     if (!valid()) return
@@ -112,13 +111,9 @@ export function make(database: Database.Interface, scope: Scope) {
         if (!entry || !valid()) return
         const snapshot = await observe(entry.child, recordID)
         if (!snapshot || !valid()) return
-        members.set(recordID, snapshot.observations.map((member) => member.id))
         return snapshot
       },
-      release: async () => {
-        // The lease is deliberately not retained beyond this read. Dispatch performs a new full read.
-        members.clear()
-      },
+      release: async () => {},
     }
   }
 
@@ -135,7 +130,14 @@ export function make(database: Database.Interface, scope: Scope) {
     dispatching = true
     const capturedEpoch = epoch
     const captured = [...entries.values()]
+    const fenced: string[] = []
+    let dispatched = false
+    let settled = false
     try {
+      for (const entry of captured) {
+        if (!ActivityProcessFence.acquire(entry.record.treeID)) throw new Error("Stop cohort conflicts with another process action")
+        fenced.push(entry.record.treeID)
+      }
       const snapshot = await ActivityStopQuerySource.make({ database, acquire, inventory })(scope)
       if (epoch !== capturedEpoch || !snapshot || captured.length !== entries.size ||
         captured.some((entry) => entries.get(entry.record.recordID) !== entry)) throw new Error("Stop cohort changed before dispatch")
@@ -150,7 +152,7 @@ export function make(database: Database.Interface, scope: Scope) {
       const ledger = await actions
       const durable = await Effect.runPromise(ledger.capture("stop-query", snapshot.records.map((record) => ({
         targetID: record.recordID, generation: record.generation,
-      })))
+      }))))
       if (!durable || durable.length !== snapshot.records.length || durable.some((target, index) =>
         target.targetID !== snapshot.records[index]!.recordID || target.generation !== snapshot.records[index]!.generation ||
         target.identity !== snapshot.records[index]!.treeID || !sameStrings(target.members, snapshot.records[index]!.members.map((member) => member.id))))
@@ -162,18 +164,26 @@ export function make(database: Database.Interface, scope: Scope) {
         return [{ child: entry.child, member: target.members[0]! }]
       })
       if (pinned.length !== input.selected.length || epoch !== capturedEpoch) throw new Error("Stop cohort target binding changed")
+      dispatched = true
       const outcomes = await pinned[0]!.child.stopSelectedBatch(pinned)
       if (outcomes.length !== pinned.length || outcomes.some((outcome) => outcome !== "exited"))
         throw new Error("Stop outcome is unknown")
+      settled = true
     } finally {
+      if (!dispatched || settled) fenced.forEach(ActivityProcessFence.release)
       dispatching = false
       epoch++
-      closeWaiters.splice(0).forEach((resolve) => resolve())
+      const retiring = [...pendingRetire]
+      pendingRetire.clear()
+      await Promise.all(retiring.map((child) => unregister(child)))
     }
   }
 
   const unregister = async (child: Child) => {
-    if (dispatching) return false
+    if (dispatching) {
+      pendingRetire.add(child)
+      return false
+    }
     const entry = [...entries.entries()].find(([, value]) => value.child === child)
     if (!entry) return false
     try {
@@ -181,6 +191,7 @@ export function make(database: Database.Interface, scope: Scope) {
     } catch {
       return false
     }
+    if (dispatching || entries.get(entry[0]) !== entry[1]) return false
     entries.delete(entry[0])
     unresolved.delete(child)
     epoch++
@@ -194,6 +205,7 @@ export function make(database: Database.Interface, scope: Scope) {
     } catch {
       return false
     }
+    if (dispatching || !unresolved.has(child)) return false
     unresolved.delete(child)
     epoch++
     return true
@@ -204,7 +216,20 @@ export function make(database: Database.Interface, scope: Scope) {
       closed = true
       epoch++
     }
-    if (dispatching) await new Promise<void>((resolve) => closeWaiters.push(resolve))
+    const deadline = Date.now() + 5_000
+    while (dispatching || pending) {
+      if (Date.now() >= deadline) throw new Error("Stop cohort did not quiesce during close")
+      await new Promise((resolve) => setTimeout(resolve, 25))
+    }
+    const children = [...entries.values()].map((entry) => entry.child).concat([...unresolved])
+    const remaining = await Promise.all(children.map(async (child) => {
+      try { return (await child.controlMembers()).length }
+      catch { return 1 }
+    }))
+    if (pending || remaining.some((count) => count > 0)) throw new Error("Cannot close a stop cohort with unresolved leaves")
+    entries.clear()
+    unresolved.clear()
+    pendingRetire.clear()
   }
 
   return { beginSpawn, acquire, inventory, stopSelectedBatch, unregister, resolve, close }
