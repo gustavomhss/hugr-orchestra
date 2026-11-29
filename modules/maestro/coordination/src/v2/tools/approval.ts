@@ -28,6 +28,7 @@ import { MaestroChainTools } from "./chain"
 import { MaestroToolGate } from "./gate"
 import { HostedPlanProof } from "./hosted-plan-proof"
 import { MaestroReviewRecords } from "./review-records"
+import { ReviewRoundV2 } from "./review-round"
 
 export const names = {
   present: "maestro_present_approval",
@@ -127,27 +128,43 @@ export function tools(input: { readonly services: MaestroChainTools.Services; re
             return yield* new Tool.Failure({ message: "Approval presentation requires lucy APPROVE" })
           const workflowBinding = plan.revision === "v3" ? plan.workflowBinding : undefined
           const guardBase = workflowBinding?.parameters.SOL_GUARD_BASE
+          const scopedHosted = HostedPlanProof.required(review.artifact.worktree, guardBase)
           const hostedDigest = HostedPlanProof.digest(validation.checks)
-          if (!hostedDigest && HostedPlanProof.required(review.artifact.worktree, guardBase))
+          if (!hostedDigest && scopedHosted)
             return yield* MaestroToolGate.hold(
               "WORKFLOW_HOSTED_PLAN_PAYLOAD_MISSING",
               "Validation requires the exact signed plan payload digest.",
             )
-          const assertHostedPin = (receipt: typeof review) =>
-            !hostedDigest || ("hostedChecksDigest" in receipt && receipt.hostedChecksDigest === hostedDigest)
-              ? Effect.void
-              : Effect.fail(MaestroToolGate.hold(
-                  "WORKFLOW_HOSTED_PLAN_PAYLOAD_MISMATCH",
-                  "The current review does not attest the validation's signed plan payload.",
-                ))
-          yield* assertHostedPin(review)
+          const assertHostedReview = (receipt: typeof review) => Effect.gen(function* () {
+            const activeDigest = "hostedChecksDigest" in receipt ? receipt.hostedChecksDigest : undefined
+            if (hostedDigest && activeDigest !== hostedDigest)
+              return yield* MaestroToolGate.hold(
+                "WORKFLOW_HOSTED_PLAN_PAYLOAD_MISMATCH",
+                "The current review does not attest the validation's signed plan payload.",
+              )
+            if (!scopedHosted) return
+            const round = ReviewRoundV2.read(receipt)
+            if (round.status !== "ok" || round.routing.profile.id !== "plan" || round.executionTier !== "standard")
+              return yield* MaestroToolGate.hold(
+                "WORKFLOW_HOSTED_PLAN_REVIEW_TIER_MISMATCH",
+                "The scoped hosted plan requires a current native Standard plan APPROVE with matching host routing.",
+              )
+            if (!HostedPlanProof.matchesCard(validation.workCard, validation.checks, activeDigest) ||
+                MaestroReviewRecords.workCardHash(validation.workCard) !== validation.workCardHash ||
+                receipt.workCardHash !== validation.workCardHash || receipt.artifact.workCardHash !== validation.workCardHash)
+              return yield* MaestroToolGate.hold(
+                "WORKFLOW_HOSTED_PLAN_WORK_CARD_MISMATCH",
+                "The signed plan payload, review and artifact must match the byte-identical validated work card.",
+              )
+          })
+          yield* assertHostedReview(review)
           // A workflow plan presents only while its publication still materializes the approved bytes (the earlier runtime's revalidate).
           if (workflowBinding) yield* input.verifyWorkflow(session, plan.id)
           const assertCurrent = Effect.gen(function* () {
             const latest = yield* MaestroReviewRecords.findReview(services, context.sessionID, validation.id)
             if (latest?.verdict !== "APPROVE" || latest.id !== review.id)
               return yield* new Tool.Failure({ message: "Approval presentation requires the same current lucy APPROVE" })
-            yield* assertHostedPin(latest)
+            yield* assertHostedReview(latest)
             if (!(yield* GovernanceEvidenceV2.contextIsCurrent(services, record)))
               return yield* new Tool.Failure({
                 message: `Approval presentation context is stale: ${MaestroChainTools.STALE_CONTEXT_NEXT_STEP}`,
