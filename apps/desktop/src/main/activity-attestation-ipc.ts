@@ -51,9 +51,12 @@ export function registerActivityAttestationIpc(deps: {
         !ActivityAttestation.sameRequest(preview.request, requestValue)) return undefined
       const title = nativeLocale() === "br" ? "Confirmar atestação" : "Confirm activity attestation"
       const cancel = nativeLocale() === "br" ? "Cancelar" : "Cancel"
+      const detail = `Request: ${JSON.stringify(preview.request).replace(/\p{Cf}/gu, (character) =>
+        `\\u${character.codePointAt(0)!.toString(16).padStart(4, "0")}`)}`
+      if (Buffer.byteLength(detail) > 48 * 1024) return undefined
       const result = await deps.dialog.showMessageBox(win, {
         type: "warning", title, message: title,
-        detail: `Request: ${JSON.stringify(preview.request)}`,
+        detail,
         buttons: [cancel, title], defaultId: 0, cancelId: 0, noLink: true,
       })
       if (result.response !== 1 || !current() || preview.expiresAt <= Date.now()) return undefined

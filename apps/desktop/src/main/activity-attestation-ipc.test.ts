@@ -12,8 +12,8 @@ test.skipIf(process.platform !== "linux")("R17 attestation uses Main's exact pre
   const event = { sender, senderFrame: frame }
   const request = {
     kind: "landed-commits", target: { targetID: "checkout-1", generation: "3" }, objectIdentity: "inode-77",
-    directory: "packages/core", commitSHAs: ["a".repeat(40)],
-    phrase: ActivityAttestation.landedPhrase(["a".repeat(40)], "packages/core"),
+    directory: "packages/core\u202e", commitSHAs: ["a".repeat(40)],
+    phrase: ActivityAttestation.landedPhrase(["a".repeat(40)], "packages/core\u202e"),
   } satisfies ActivityAttestation.Request
   const preview: ActivityAttestation.Preview = {
     previewID: "preview-51", kind: request.kind, target: request.target, objectIdentity: request.objectIdentity,
@@ -60,7 +60,9 @@ test.skipIf(process.platform !== "linux")("R17 attestation uses Main's exact pre
   expect(state.confirmations).toBe(0)
   state.decision = 1
   expect(await attest(event, url, request)).toEqual(receipt)
-  expect(state.dialogDetail).toContain(JSON.stringify(request))
+  expect(state.dialogDetail.replaceAll("\\u202e", "\u202e")).toBe(`Request: ${JSON.stringify(request)}`)
+  expect(state.dialogDetail).toContain("\\u202e")
+  expect(state.dialogDetail).not.toContain("\u202e")
   expect(state.authorizations).toBe(1)
   expect(state.confirmations).toBe(1)
 })
