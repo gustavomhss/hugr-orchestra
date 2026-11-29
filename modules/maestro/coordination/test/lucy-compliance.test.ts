@@ -27,7 +27,7 @@ function script(change: (card: Body) => Body = (card) => card): NonNullable<Cont
       return nativeCalls([
         { id: "compliance_skill", name: "skill", input: { name: "lucy-audit-compliance" } },
         { id: "forensics_skill", name: "skill", input: { name: "lucy-audit-forensics" } },
-        { id: "cyber_skill", name: "skill", input: { name: "lucy-audit-compliance-cyber" } },
+        { id: "artifact_skill", name: "skill", input: { name: "lucy-review-artifact" } },
         { id: "compliance_code", name: "code_search", input: { pattern: "sharedValue" } },
         { id: "compliance_history", name: "review_history", input: { op: "show", path: sourcePath, rev: "HEAD" } },
       ])
@@ -64,7 +64,7 @@ test("C01 registered compliance retains evidence and pending decisions and repla
       expect(code.text).toContain("ENGAGEMENT-IN-SCOPE")
       expect(code.text).not.toContain("ENGAGEMENT-OUTSIDE")
       const calls = yield* native(host, report.sessionID)
-      for (const id of ["forensics_skill", "cyber_skill", "compliance_history"])
+      for (const id of ["forensics_skill", "artifact_skill", "compliance_history"])
         expect(calls.find((call) => call.toolCallID === id)?.state.status).toBe("error")
       expect(report.citations).toContainEqual(expect.objectContaining({ path: sourcePath, text: sourceText.trimEnd() }))
       expect(report.budget.deadlineAt - report.budget.startedAt).toBe(300_000)
