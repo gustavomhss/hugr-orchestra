@@ -232,8 +232,10 @@ async function parent() {
     brokers.push(broker)
     await ready()
     assert.equal(await processUID(broker.pid), 0, "the dedicated custody process must hold the root authority")
-    const artifactKey = ActivityPrivateChannel.keyFromFrame(frame)
-    assert.ok(artifactKey)
+    const rootKey = ActivityPrivateChannel.keyFromFrame(frame)
+    assert.ok(rootKey)
+    const artifactKey = ArtifactCustodyChannel.deriveKey(rootKey)
+    rootKey.fill(0)
     const artifact = ArtifactCustodyChannel.client(artifactKey, (incoming) => artifactUnixRequest(socketPath, incoming))
     artifactKey.fill(0)
     // Do not send a body: unauthenticated clients must be rejected before taking the artifact slot.
