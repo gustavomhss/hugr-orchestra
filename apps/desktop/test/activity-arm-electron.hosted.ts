@@ -154,7 +154,7 @@ async function parent() {
     const head = (await new Response(headProcess.stdout).text()).trim()
     assert.equal(await headProcess.exited, 0)
     assert.match(head, /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/)
-    await (await import("./activity-custody-admission.hosted")).admit({ root, projectID, head })
+    await (await import(join(desktop, "test/activity-custody-admission.hosted.ts"))).admit({ root, projectID, head })
     console.log("Activity checkout admission: exact commit observed; copy witness unavailable; approval refused")
     await run("git", ["-C", main, "config", "filter.activity.clean", "tee .activity-filter-ran"])
     await refuseBroker("custody must refuse repository-configured commands")
@@ -197,7 +197,7 @@ async function parent() {
     assert.notEqual(requalified.generation, initial.generation)
 
     const preload = await Bun.build({ entrypoints: [join(desktop, "src/preload/index.ts")], outdir: runtime, naming: "preload.cjs", target: "node", format: "cjs", external: ["electron"] })
-    const hosted = await Bun.build({ entrypoints: [join(desktop, "test/activity-arm-electron.hosted.ts")], outdir: runtime, naming: "main.cjs", target: "node", format: "cjs", external: ["electron", "bun:sqlite", "./activity-custody-admission.hosted"], define: { "import.meta.env.ORCHESTRA_CHANNEL": '"dev"', "import.meta.env.ORCHESTRA_MAC_SIGNED": '"false"' } })
+    const hosted = await Bun.build({ entrypoints: [join(desktop, "test/activity-arm-electron.hosted.ts")], outdir: runtime, naming: "main.cjs", target: "node", format: "cjs", external: ["electron", "bun:sqlite"], define: { "import.meta.env.ORCHESTRA_CHANNEL": '"dev"', "import.meta.env.ORCHESTRA_MAC_SIGNED": '"false"' } })
     assert.ok(preload.success && preload.outputs[0] && hosted.success && hosted.outputs[0], "could not build Electron fixture")
     const entry = hosted.outputs[0].path
     await writeFile(entry, (await readFile(entry, "utf8")).replaceAll(/import\.meta\??\.env/g, "({})"))
