@@ -85,31 +85,16 @@ pub(super) fn stop(
     use omni_proto::SelectiveStopOutcome;
     use std::os::fd::AsRawFd;
 
-    let admitted = (|| {
-        if pending.len() >= 64 || pending.contains(id) {
-            return None;
-        }
-        let tree = trees
-            .map
-            .get(&id)
-            .filter(|tree| !tree.released && !tree.gone && tree.exit.is_none() && tree.stop.is_none())?;
-        let [identity] = members.as_slice() else { return None };
-        let pid = i32::try_from(identity.pid).ok()?;
-        if pid != tree.pid || !tree.member.as_ref()?.matches(pid) {
-            return None;
-        }
-        let pin = super::watch::pin_session_member(pid, tree.pid, Some(identity.birth)).ok()??;
-        if !tree.member.as_ref()?.matches(pid) {
-            return None;
-        }
-        Some(pin)
-    })();
-    let Some(pin) = admitted else {
-        out.push(Msg::Ack {
-            req,
-            id,
-            result: Ack::Error,
-        });
+    let admitted = match members.as_slice() {
+        [member] => admit_batch(trees, pending, &[BatchTarget { tree: id, member: *member }]),
+        _ => None,
+    };
+    let Some(mut pins) = admitted else {
+        out.push(Msg::Ack { req, id, result: Ack::Error });
+        return;
+    };
+    let Some(pin) = pins.pop() else {
+        out.push(Msg::Ack { req, id, result: Ack::Error });
         return;
     };
     // SAFETY: the pidfd pins the identity just admitted from this supervisor's protected single-member cgroup.
@@ -131,6 +116,54 @@ pub(super) fn stop(
             outcomes: vec![SelectiveStopOutcome::Unknown],
         });
     }
+}
+
+/// One exact member of a tree registered with this supervisor.
+#[cfg(target_os = "linux")]
+#[derive(Clone, Copy)]
+pub(super) struct BatchTarget {
+    pub tree: u64,
+    pub member: ControlMember,
+}
+
+/// Pins every target before allowing the caller to signal any of them.
+/// The caller must check the isolated peer remains live immediately before signalling.
+#[cfg(target_os = "linux")]
+pub(super) fn admit_batch(
+    trees: &Trees,
+    pending: &PendingStops,
+    targets: &[BatchTarget],
+) -> Option<Vec<std::os::fd::OwnedFd>> {
+    use std::collections::HashSet;
+    if targets.is_empty() || targets.len() > 64 || pending.len().checked_add(targets.len())? > 64 {
+        return None;
+    }
+    let mut ids = HashSet::new();
+    let mut pids = HashSet::new();
+    let mut pins = Vec::with_capacity(targets.len());
+    if targets.iter().any(|target| {
+        !ids.insert(target.tree) || !pids.insert(target.member.pid) || pending.contains(target.tree)
+    }) {
+        return None;
+    }
+    for target in targets {
+        let tree = trees.map.get(&target.tree).filter(|tree| {
+            !tree.released && !tree.gone && tree.exit.is_none() && tree.stop.is_none()
+        })?;
+        let pid = i32::try_from(target.member.pid).ok()?;
+        if pid != tree.pid || !tree.member.as_ref()?.matches(pid) {
+            return None;
+        }
+        pins.push(super::watch::pin_session_member(pid, tree.pid, Some(target.member.birth)).ok()??);
+    }
+    // Recheck every protected leaf after all pidfds are held, before returning any admission.
+    for target in targets {
+        let tree = trees.map.get(&target.tree)?;
+        if !tree.member.as_ref()?.matches(tree.pid) {
+            return None;
+        }
+    }
+    Some(pins)
 }
 
 #[cfg(target_os = "macos")]
@@ -253,14 +286,26 @@ impl PendingStops {
 
 #[cfg(all(test, target_os = "linux"))]
 mod pending_tests {
-    use super::PendingStops;
-    use omni_proto::{Msg, SelectiveStopOutcome};
+    use super::{admit_batch, BatchTarget, PendingStops};
+    use super::super::trees::Trees;
+    use omni_proto::{ControlMember, Msg, SelectiveStopOutcome};
     use std::os::fd::OwnedFd;
     use std::os::unix::net::UnixStream;
     use std::time::{Duration, Instant};
 
     fn descriptor() -> std::io::Result<OwnedFd> {
         Ok(UnixStream::pair()?.0.into())
+    }
+
+    #[test]
+    fn batch_admission_refuses_empty_duplicate_unknown_and_oversized_targets() {
+        let trees = Trees::new(true);
+        let pending = PendingStops::default();
+        let target = BatchTarget { tree: 1, member: ControlMember { pid: 1, birth: 1 } };
+        assert!(admit_batch(&trees, &pending, &[]).is_none());
+        assert!(admit_batch(&trees, &pending, &[target]).is_none());
+        assert!(admit_batch(&trees, &pending, &[target, target]).is_none());
+        assert!(admit_batch(&trees, &pending, &vec![target; 65]).is_none());
     }
 
     #[test]
