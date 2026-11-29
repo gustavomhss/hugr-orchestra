@@ -99,7 +99,7 @@ fn scan(pid: i32, footprint: bool, known: &[(i32, i32)], deadline: Instant) -> O
     let inventory = procs::scan_until(&HashSet::from([pid]), true, Some(deadline))?;
     let mut sample = project(pid, &inventory)?;
     if footprint {
-        sample.footprint = super::footprint::sample(pid, &inventory, known);
+        sample.footprint = super::footprint::sample(pid, &inventory, known, deadline);
     }
     Some(sample)
 }

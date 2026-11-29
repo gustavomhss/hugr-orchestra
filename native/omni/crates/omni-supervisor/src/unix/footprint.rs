@@ -10,7 +10,15 @@ use std::collections::HashSet;
 
 /// Return only a complete, stable sum; membership remains usable when this fails.
 #[cfg(target_os = "macos")]
-pub(super) fn sample(sid: i32, before: &Inventory, known: &[(i32, i32)]) -> Option<(u64, String)> {
+pub(super) fn sample(
+    sid: i32,
+    before: &Inventory,
+    known: &[(i32, i32)],
+    deadline: std::time::Instant,
+) -> Option<(u64, String)> {
+    if std::time::Instant::now() >= deadline {
+        return None;
+    }
     let members = before.members.get(&sid)?;
     if members.is_empty() || members.iter().any(|m| !m.live) || relevant_exiting(sid, known, members, &before.exiting) {
         return None;
@@ -30,7 +38,7 @@ pub(super) fn sample(sid: i32, before: &Inventory, known: &[(i32, i32)]) -> Opti
         }
         readings.push((member.pid, first.1, second.0));
     }
-    let after = procs::scan(&HashSet::from([sid]), false)?;
+    let after = procs::scan_until(&HashSet::from([sid]), false, Some(deadline))?;
     let again = after.members.get(&sid)?;
     if relevant_exiting(sid, known, members, &after.exiting) || relevant_exiting(sid, known, again, &after.exiting) {
         return None;
@@ -55,7 +63,12 @@ pub(super) fn sample(sid: i32, before: &Inventory, known: &[(i32, i32)]) -> Opti
 }
 
 #[cfg(target_os = "linux")]
-pub(super) fn sample(_sid: i32, _before: &Inventory, _known: &[(i32, i32)]) -> Option<(u64, String)> {
+pub(super) fn sample(
+    _sid: i32,
+    _before: &Inventory,
+    _known: &[(i32, i32)],
+    _deadline: std::time::Instant,
+) -> Option<(u64, String)> {
     None
 }
 

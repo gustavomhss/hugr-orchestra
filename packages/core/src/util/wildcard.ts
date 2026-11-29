@@ -2,10 +2,12 @@ export * as Wildcard from "./wildcard"
 
 /**
  * Whole-string glob match: `*` matches any run (newlines included), `?` any one UTF-16 code unit, and every other
- * character is literal. `\` reads as `/` on both sides. A pattern ending in " *" also matches its bare prefix, so
- * "ls *" covers "ls" but not "lstmeval". Case folds on Windows only.
+ * character is literal. A pattern that starts with `literal:` matches the rest by equality, so a saved command
+ * that contains `*` is not a glob. `\` reads as `/` on both sides of a glob. A pattern ending in " *" also matches
+ * its bare prefix, so "ls *" covers "ls" but not "lstmeval". Case folds on Windows only.
  */
 export function match(input: string, pattern: string) {
+  if (pattern.startsWith("literal:")) return input === pattern.slice("literal:".length)
   const fold = process.platform === "win32" ? canonical : (text: string) => text
   const value = fold(input.replaceAll("\\", "/"))
   const normalized = fold(pattern.replaceAll("\\", "/"))

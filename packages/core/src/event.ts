@@ -65,7 +65,7 @@ export type CommitBoundary<A, E, R, E2 = never, R2 = never> =
   (effect: Effect.Effect<A, E, R>) => Effect.Effect<A, E | E2, R | R2>
 
 type PendingNotification = { readonly ticket: EventOrder.Ticket | undefined; readonly notifying: Effect.Effect<void> }
-const TransactionBatch = Context.Reference<{
+export const TransactionBatch = Context.Reference<{
   readonly owner: object
   readonly pending: PendingNotification[]
 } | undefined>("@orchestra/Event/TransactionBatch", { defaultValue: () => undefined })
@@ -460,7 +460,7 @@ export const layerWith = (options?: LayerOptions) =>
                 commitDurableEvent(definition, event as Payload, undefined, commit, persist, true),
                 (committed) => {
                   const result = committedPayload(event as Payload, committed, durable.version)
-                  return { value: result, notifying: notify(result, true) }
+                  return { value: result, notifying: wake(committed.aggregateID).pipe(Effect.andThen(notify(result, true))) }
                 },
               )
               if (published) return published as Payload<D>

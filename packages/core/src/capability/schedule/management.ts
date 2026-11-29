@@ -21,6 +21,26 @@ export type Error = Capability.Failure | ScheduledTaskShared.InvalidError | Sche
 export function make(options: { operators: CapabilityOperatorContract.Interface; schedules: ScheduledTaskCapability.Interface }) {
   const operators = Object.freeze({ ...options.operators })
   const schedules = options.schedules
+  const replay = new Map<string, { id: string; value: unknown }>()
+  const conflict = Symbol("schedule-replay-conflict")
+  const recall = (action: string, key: string | undefined, id: string) => {
+    if (!key) return
+    const hit = replay.get(`${action}\0${key}`)
+    if (!hit) return
+    if (hit.id !== id) return conflict
+    return hit.value
+  }
+  const remember = (action: string, key: string | undefined, id: string, value: unknown) => {
+    if (!key) return
+    const slot = `${action}\0${key}`
+    replay.delete(slot)
+    replay.set(slot, { id, value })
+    while (replay.size > 256) {
+      const oldest = replay.keys().next().value
+      if (oldest === undefined) return
+      replay.delete(oldest)
+    }
+  }
 
   const authorize = (target: CapabilityOperatorContract.Target) => operators.require(target).pipe(
     Effect.catchCauseIf(pureAuthorityRejection, () => Effect.fail(denied())))
@@ -63,23 +83,47 @@ export function make(options: { operators: CapabilityOperatorContract.Interface;
   }
 
   const pause = Effect.fn("CapabilityScheduleOperator.pause")(function* (placement: Placement, id: ScheduledTask.ID) {
-    const resolved = yield* resolve("schedule.pause", placement, id)
-    const check = commitCheck(resolved.binding, resolved.target)
-    return yield* schedules.pause(resolved.owner, id, check.options).pipe(check.normalize)
+    const target = { action: "schedule.pause", placement, resource: { kind: "schedule" as const, id } }
+    const binding = yield* authorize(target)
+    const prior = recall("schedule.pause", binding.idempotencyKey, id)
+    if (prior === conflict) return yield* denied()
+    if (prior !== undefined) return prior as never
+    const found = (yield* schedules.placed(placement)).find((item) => item.schedule.id === id)
+    if (!found) return yield* denied()
+    const check = commitCheck(binding, target)
+    const value = yield* schedules.pause(found.owner, id, check.options).pipe(check.normalize)
+    remember("schedule.pause", binding.idempotencyKey, id, value)
+    return value
   })
 
   // A past once or an exhausted repeat fails as InvalidError; the caller maps it to a conflict.
   const resume = Effect.fn("CapabilityScheduleOperator.resume")(function* (placement: Placement, id: ScheduledTask.ID) {
-    const resolved = yield* resolve("schedule.resume", placement, id)
-    const check = commitCheck(resolved.binding, resolved.target)
-    return yield* schedules.resume(resolved.owner, id, check.options).pipe(check.normalize)
+    const target = { action: "schedule.resume", placement, resource: { kind: "schedule" as const, id } }
+    const binding = yield* authorize(target)
+    const prior = recall("schedule.resume", binding.idempotencyKey, id)
+    if (prior === conflict) return yield* denied()
+    if (prior !== undefined) return prior as never
+    const found = (yield* schedules.placed(placement)).find((item) => item.schedule.id === id)
+    if (!found) return yield* denied()
+    const check = commitCheck(binding, target)
+    const value = yield* schedules.resume(found.owner, id, check.options).pipe(check.normalize)
+    remember("schedule.resume", binding.idempotencyKey, id, value)
+    return value
   })
 
   const remove = Effect.fn("CapabilityScheduleOperator.remove")(function* (placement: Placement, id: ScheduledTask.ID) {
-    const resolved = yield* resolve("schedule.delete", placement, id)
-    const check = commitCheck(resolved.binding, resolved.target)
-    yield* schedules.remove(resolved.owner, id, check.options).pipe(check.normalize)
-    return { id, removed: true as const } satisfies CapabilityScheduleManagement.Removed
+    const target = { action: "schedule.delete", placement, resource: { kind: "schedule" as const, id } }
+    const binding = yield* authorize(target)
+    const prior = recall("schedule.delete", binding.idempotencyKey, id)
+    if (prior === conflict) return yield* denied()
+    if (prior !== undefined) return prior as CapabilityScheduleManagement.Removed
+    const found = (yield* schedules.placed(placement)).find((item) => item.schedule.id === id)
+    if (!found) return yield* denied()
+    const check = commitCheck(binding, target)
+    yield* schedules.remove(found.owner, id, check.options).pipe(check.normalize)
+    const value = { id, removed: true as const } satisfies CapabilityScheduleManagement.Removed
+    remember("schedule.delete", binding.idempotencyKey, id, value)
+    return value
   })
 
   // Deduped on the request idempotency key, so a retry returns the Session the first attempt admitted. Like the

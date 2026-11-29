@@ -129,14 +129,20 @@ const GeminiCandidate = Schema.Struct({
   finishReason: Schema.optional(Schema.String),
 })
 
+const GeminiPromptFeedback = Schema.Struct({
+  blockReason: Schema.optional(Schema.String),
+})
+
 const GeminiEvent = Schema.Struct({
   candidates: optionalArray(GeminiCandidate),
   usageMetadata: Schema.optional(GeminiUsage),
+  promptFeedback: Schema.optional(GeminiPromptFeedback),
 })
 type GeminiEvent = Schema.Schema.Type<typeof GeminiEvent>
 
 interface ParserState {
   readonly finishReason?: string
+  readonly blocked?: boolean
   readonly hasToolCalls: boolean
   readonly nextToolCallId: number
   readonly usage?: Usage
@@ -388,8 +394,9 @@ const finish = (state: ParserState): ReadonlyArray<LLMEvent> =>
               googleMetadata({ thoughtSignature: state.reasoningSignature }),
             )
           : state.lifecycle
+        const mapped = mapFinishReason(state.finishReason, state.hasToolCalls)
         Lifecycle.finish(lifecycle, events, {
-          reason: mapFinishReason(state.finishReason, state.hasToolCalls),
+          reason: state.blocked && mapped === "unknown" ? "content-filter" : mapped,
           usage: state.usage,
         })
         return events
@@ -400,6 +407,12 @@ const step = (state: ParserState, event: GeminiEvent) => {
   const nextState = {
     ...state,
     usage: event.usageMetadata ? (mapUsage(event.usageMetadata) ?? state.usage) : state.usage,
+  }
+  if (event.promptFeedback?.blockReason) {
+    return Effect.succeed([
+      { ...nextState, finishReason: event.promptFeedback.blockReason, blocked: true },
+      [],
+    ] as const)
   }
   const candidate = event.candidates?.[0]
   if (!candidate?.content)

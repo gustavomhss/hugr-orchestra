@@ -126,7 +126,11 @@ export function SessionPermissionDock(props: {
             <span data-slot="permission-spacer" aria-hidden="true" />
             <div data-slot="permission-hint">
               {language.t(
-                value() === "any" ? "orchestra.chat.permission.scope.any" : "orchestra.chat.permission.scope.exact",
+                value() === "any"
+                  ? "orchestra.chat.permission.scope.any"
+                  : value() === "pattern"
+                    ? "orchestra.chat.permission.scope.pattern"
+                    : "orchestra.chat.permission.scope.exact",
                 { tool: toolTitle() },
               )}
             </div>

@@ -387,16 +387,17 @@ export const make = Effect.gen(function* () {
   const before = Effect.fn("ToolSafety.before")(function* (input: Invocation) {
     const args = record(input.args)
     const command = ToolSafetyCommands.command(input.tool, input.args)
-    if (command) {
-      const reason = ToolSafetyCommands.reason(command)
+    const policyCommand = command ? ToolSafetyCommands.commandForPolicy(command) : undefined
+    if (policyCommand) {
+      const reason = ToolSafetyCommands.reason(policyCommand)
       if (reason) return yield* new Denied({ reason })
     }
     const profile = native(yield* RuntimeProfile)
-    if (command && /\bgit\b[^\n;&|]*\b(?:add|commit)\b/.test(command)) {
+    if (policyCommand && /\bgit\b[^\n;&|]*\b(?:add|commit)\b/.test(policyCommand)) {
       if (!input.directory || !fs || !processService)
         return yield* new Denied({ reason: "git-hygiene-native-binding-missing" })
       yield* ToolSafetyGit.before({
-        command,
+        command: policyCommand,
         directory: input.directory,
         projectDirectory: input.projectDirectory,
         cwd: typeof args.workdir === "string" ? args.workdir : typeof args.cwd === "string" ? args.cwd : undefined,

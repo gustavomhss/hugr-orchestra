@@ -1,7 +1,7 @@
 import type { SessionMessageInfo } from "@/session-types"
 import type { AssistantMessage, Message, Part, SessionStatus, SnapshotFileDiff, UserMessage } from "@/v2-wire"
 import { renderable } from "@orchestra/session-ui/message-part"
-import { createMemo, createRoot, mapArray, type Accessor } from "solid-js"
+import { createMemo, createRoot, mapArray, onCleanup, type Accessor } from "solid-js"
 import { reuseTimelineRows } from "./row-reconciliation"
 import { Timeline, TimelineRow } from "./rows"
 
@@ -128,8 +128,14 @@ export function createTimelineProjection(input: {
  * in a memo of its own: a token reruns that memo and nothing downstream unless the answer flips.
  */
 function partProbe(showReasoning: Accessor<boolean>): Timeline.PartProbe {
-  const renderables = new WeakMap<Part, Accessor<boolean>>()
-  const headings = new WeakMap<Part, Accessor<string | undefined>>()
+  const renderables = new Map<string, Held<boolean>>()
+  const headings = new Map<string, Held<string | undefined>>()
+  onCleanup(() => {
+    for (const held of renderables.values()) held.dispose()
+    for (const held of headings.values()) held.dispose()
+    renderables.clear()
+    headings.clear()
+  })
   return {
     renderable: (part) =>
       part.type === "text" || part.type === "reasoning"
@@ -140,13 +146,20 @@ function partProbe(showReasoning: Accessor<boolean>): Timeline.PartProbe {
   }
 }
 
-function memoized<T>(cache: WeakMap<Part, Accessor<T>>, part: Part, compute: () => T) {
-  const existing = cache.get(part)
-  if (existing) return existing()
-  // Rooted on its own: it belongs to the part, not to whichever turn first asked.
-  const memo = createRoot(() => createMemo(compute))
-  cache.set(part, memo)
-  return memo()
+type Held<T> = { part: Part; read: Accessor<T>; dispose: () => void }
+
+function memoized<T>(cache: Map<string, Held<T>>, part: Part, compute: () => T) {
+  const key = `${part.messageID}\0${part.id}`
+  const existing = cache.get(key)
+  if (existing?.part === part) return existing.read()
+  existing?.dispose()
+  let dispose = () => {}
+  const read = createRoot((done) => {
+    dispose = done
+    return createMemo(compute)
+  })
+  cache.set(key, { part, read, dispose })
+  return read()
 }
 
 function sameItems<T>(a: readonly T[], b: readonly T[]) {

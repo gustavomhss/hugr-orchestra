@@ -573,8 +573,12 @@ const isReasoningItem = (
 // Round-trip the full item as the structured result so consumers can extract
 // outputs / sources / status without re-decoding.
 const hostedToolResult = (item: OpenAIResponsesStreamItem) => {
-  const isError = typeof item.error !== "undefined" && item.error !== null
-  return isError ? { type: "error" as const, value: item.error } : { type: "json" as const, value: item }
+  const status = "status" in item ? item.status : undefined
+  const failed = status === "failed" || status === "incomplete"
+  const isError = failed || (typeof item.error !== "undefined" && item.error !== null)
+  return isError
+    ? { type: "error" as const, value: item.error ?? { status } }
+    : { type: "json" as const, value: item }
 }
 
 const hostedToolEvents = (

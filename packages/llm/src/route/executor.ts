@@ -230,9 +230,7 @@ const statusReason = (input: {
   readonly http: HttpContext
 }) => {
   const body = input.http.body ?? ""
-  if (/content[-_\s]?policy|content_filter|safety/i.test(body)) {
-    return new ContentPolicyReason({ message: input.message, http: input.http })
-  }
+  const contentPolicy = /content[-_\s]?policy|content_filter|safety/i.test(body)
   if (input.status === 401) {
     return new AuthenticationReason({ message: input.message, kind: "invalid", http: input.http })
   }
@@ -250,19 +248,6 @@ const statusReason = (input: {
       http: input.http,
     })
   }
-  if (
-    input.status === 400 ||
-    input.status === 404 ||
-    input.status === 409 ||
-    input.status === 413 ||
-    input.status === 422
-  ) {
-    return new InvalidRequestReason({
-      message: input.message,
-      classification: isContextOverflow(body) ? "context-overflow" : undefined,
-      http: input.http,
-    })
-  }
   if (input.status >= 500 || retryableStatus(input.status)) {
     return new ProviderInternalReason({
       message: input.message,
@@ -271,6 +256,24 @@ const statusReason = (input: {
       http: input.http,
     })
   }
+  if (
+    input.status === 400 ||
+    input.status === 404 ||
+    input.status === 409 ||
+    input.status === 413 ||
+    input.status === 422
+  ) {
+    if (isContextOverflow(body)) {
+      return new InvalidRequestReason({
+        message: input.message,
+        classification: "context-overflow",
+        http: input.http,
+      })
+    }
+    if (contentPolicy) return new ContentPolicyReason({ message: input.message, http: input.http })
+    return new InvalidRequestReason({ message: input.message, http: input.http })
+  }
+  if (contentPolicy) return new ContentPolicyReason({ message: input.message, http: input.http })
   return new UnknownProviderReason({ message: input.message, status: input.status, http: input.http })
 }
 

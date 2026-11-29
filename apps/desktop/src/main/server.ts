@@ -39,25 +39,50 @@ export function applyDesktopEnv(userDataPath: string) {
   Object.assign(process.env, desktopEnv(userDataPath))
 }
 
+// Injectors must not ride the login shell into Electron or the sidecar. PATH still does:
+// the owned server needs the user's toolchain. Secrets stay on the sidecar only.
+const SHELL_ENV_BLOCKED = new Set([
+  "NODE_OPTIONS",
+  "NODE_REPL_EXTERNAL_MODULE",
+  "LD_PRELOAD",
+  "LD_LIBRARY_PATH",
+  "DYLD_INSERT_LIBRARIES",
+  "DYLD_LIBRARY_PATH",
+  "DYLD_FRAMEWORK_PATH",
+])
+
+let loginShellEnv: Record<string, string> | null = null
+
+function acceptShellEnv(shellEnv: Record<string, string> | null) {
+  if (!shellEnv) return null
+  const kept: Record<string, string> = {}
+  for (const [key, value] of Object.entries(shellEnv)) {
+    if (SHELL_ENV_BLOCKED.has(key)) continue
+    kept[key] = value
+  }
+  loginShellEnv = kept
+  if (kept.PATH) process.env.PATH = kept.PATH
+  return kept
+}
+
 // The login shell probe blocks the main thread when it is synchronous. Start it before the window,
 // and await it only on the path that spawns the server.
 export function loadDesktopShellEnv(userDataPath: string) {
   const shell = process.platform === "win32" ? null : getUserShell()
   const pending = shell ? loadShellEnvAsync(shell, getLogger()) : Promise.resolve(null)
   return pending.then((shellEnv) => {
-    Object.assign(process.env, { ...shellEnv, ...desktopEnv(userDataPath) })
-    return shellEnv
+    const kept = acceptShellEnv(shellEnv)
+    Object.assign(process.env, desktopEnv(userDataPath))
+    return kept
   })
 }
 
 export function preferAppEnv(userDataPath: string) {
   const shell = process.platform === "win32" ? null : getUserShell()
   const shellEnv = shell ? loadShellEnv(shell, getLogger()) : null
-  Object.assign(process.env, {
-    ...shellEnv,
-    ...desktopEnv(userDataPath),
-  })
-  return shellEnv
+  const kept = acceptShellEnv(shellEnv)
+  Object.assign(process.env, desktopEnv(userDataPath))
+  return kept
 }
 
 /** The per-launch environment of the desktop-owned `orchestra serve`. */
@@ -100,7 +125,9 @@ export function createSidecarEnv(): Record<string, string> {
   const env = Object.fromEntries(
     Object.entries(process.env).flatMap(([key, value]) => (value === undefined ? [] : [[key, value]])),
   )
+  if (loginShellEnv) Object.assign(env, loginShellEnv)
   delete env.DEBUG
+  for (const key of SHELL_ENV_BLOCKED) delete env[key]
   if (process.platform === "linux") delete env.LD_PRELOAD
   return env
 }

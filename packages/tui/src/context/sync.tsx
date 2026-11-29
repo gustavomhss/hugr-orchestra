@@ -238,7 +238,8 @@ export const {
       const current = store.message[sessionID]
       const index = touchedID ? next.findIndex((message) => message.id === touchedID) : -1
       // A token updates one message. Reconciling the whole list walked every visible row on each delta.
-      if (!current || index < 0 || current.length !== next.length) {
+      // Length stays 100 when a new row evicts the oldest, so the index also has to be that same id.
+      if (!current || index < 0 || current.length !== next.length || current[index]?.id !== next[index]?.id) {
         setStore("message", sessionID, reconcile(next))
         return
       }

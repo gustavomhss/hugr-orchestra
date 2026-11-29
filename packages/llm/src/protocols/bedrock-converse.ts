@@ -199,9 +199,13 @@ const BedrockEvent = Schema.Struct({
   ),
   internalServerException: Schema.optional(Schema.Struct({ message: Schema.String })),
   modelStreamErrorException: Schema.optional(Schema.Struct({ message: Schema.String })),
+  modelTimeoutException: Schema.optional(Schema.Struct({ message: Schema.optional(Schema.String) })),
   validationException: Schema.optional(Schema.Struct({ message: Schema.String })),
   throttlingException: Schema.optional(Schema.Struct({ message: Schema.String })),
   serviceUnavailableException: Schema.optional(Schema.Struct({ message: Schema.String })),
+  accessDeniedException: Schema.optional(Schema.Struct({ message: Schema.optional(Schema.String) })),
+  resourceNotFoundException: Schema.optional(Schema.Struct({ message: Schema.optional(Schema.String) })),
+  unrecognizedException: Schema.optional(Schema.Struct({ name: Schema.String, message: Schema.String })),
 })
 type BedrockEvent = Schema.Schema.Type<typeof BedrockEvent>
 
@@ -460,7 +464,7 @@ interface ParserState {
   // Bedrock splits the finish into `messageStop` (carries `stopReason`) and
   // `metadata` (carries usage). Hold the terminal event in state so `onHalt`
   // can emit exactly one finish after both chunks have had a chance to arrive.
-  readonly pendingFinish: { readonly reason: FinishReason; readonly usage?: Usage } | undefined
+  readonly pendingFinish: { readonly reason?: FinishReason; readonly usage?: Usage } | undefined
   readonly hasToolCalls: boolean
   readonly lifecycle: Lifecycle.State
   readonly reasoningSignatures: Readonly<Record<number, string>>
@@ -583,16 +587,34 @@ const step = (state: ParserState, event: BedrockEvent) =>
 
     if (event.metadata) {
       const usage = mapUsage(event.metadata.usage)
-      return [{ ...state, pendingFinish: { reason: state.pendingFinish?.reason ?? "stop", usage } }, []] as const
+      // Usage alone is not a stop. messageStop is the only frame that names the reason.
+      return [{
+        ...state,
+        pendingFinish: { reason: state.pendingFinish?.reason, usage: usage ?? state.pendingFinish?.usage },
+      }, []] as const
     }
 
-    if (event.internalServerException || event.modelStreamErrorException || event.serviceUnavailableException) {
+    if (
+      event.internalServerException ||
+      event.modelStreamErrorException ||
+      event.serviceUnavailableException ||
+      event.modelTimeoutException
+    ) {
       const message =
         event.internalServerException?.message ??
         event.modelStreamErrorException?.message ??
         event.serviceUnavailableException?.message ??
+        event.modelTimeoutException?.message ??
         "Bedrock Converse stream error"
       return [state, [LLMEvent.providerError({ message, retryable: true })]] as const
+    }
+    if (event.accessDeniedException || event.resourceNotFoundException || event.unrecognizedException) {
+      const message =
+        event.accessDeniedException?.message ??
+        event.resourceNotFoundException?.message ??
+        event.unrecognizedException?.message ??
+        "Bedrock Converse stream error"
+      return [state, [LLMEvent.providerError({ message, retryable: false })]] as const
     }
 
     if (event.validationException || event.throttlingException) {
@@ -615,18 +637,16 @@ const step = (state: ParserState, event: BedrockEvent) =>
 
 const framing = BedrockEventStream.framing(ADAPTER)
 
-const onHalt = (state: ParserState): ReadonlyArray<LLMEvent> =>
-  state.pendingFinish
-    ? (() => {
-        const events: LLMEvent[] = []
-        Lifecycle.finish(state.lifecycle, events, {
-          reason:
-            state.pendingFinish.reason === "stop" && state.hasToolCalls ? "tool-calls" : state.pendingFinish.reason,
-          usage: state.pendingFinish.usage,
-        })
-        return events
-      })()
-    : []
+const onHalt = (state: ParserState): ReadonlyArray<LLMEvent> => {
+  const reason = state.pendingFinish?.reason
+  if (!reason) return []
+  const events: LLMEvent[] = []
+  Lifecycle.finish(state.lifecycle, events, {
+    reason: reason === "stop" && state.hasToolCalls ? "tool-calls" : reason,
+    usage: state.pendingFinish?.usage,
+  })
+  return events
+}
 
 // =============================================================================
 // Protocol And Bedrock Route

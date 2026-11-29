@@ -17,8 +17,9 @@ export function wslTerminalArgs(distro?: string | null) {
 }
 
 export function requireWslIpcString(name: string, value: unknown) {
-  if (typeof value === "string" && value.length > 0) return value
-  throw new Error(`Invalid ${name}`)
+  if (typeof value !== "string" || value.length === 0 || value.length > 128) throw new Error(`Invalid ${name}`)
+  if (/[\x00-\x1f]/.test(value) || value.startsWith("-") || value.includes("..")) throw new Error(`Invalid ${name}`)
+  return value
 }
 
 export function requireWslIpcStrings(name: string, value: unknown) {

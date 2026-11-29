@@ -330,7 +330,10 @@ export const SessionHandler = HttpApiBuilder.group(Api, "server.session", (handl
             yield* moveSession
               .moveSession({
                 sessionID: ctx.params.sessionID,
-                destination: { directory: ctx.payload.location.directory },
+                destination: {
+                  directory: ctx.payload.location.directory,
+                  ...(ctx.payload.location.workspaceID ? { workspaceID: ctx.payload.location.workspaceID } : {}),
+                },
                 moveChanges: true,
               })
               .pipe(

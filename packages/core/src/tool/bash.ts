@@ -20,6 +20,7 @@ import { Option } from "effect"
 import { Tools } from "./tools"
 import { ToolSafety } from "../tool-safety"
 import { ToolSafetySandbox } from "../tool-safety-sandbox"
+import { ToolSafetyCommands } from "../tool-safety-commands"
 import { ToolSafetyGit } from "../tool-safety-git"
 import { OutputInspector } from "../output-inspector"
 import { Pty } from "../pty"
@@ -194,10 +195,11 @@ const layer = Layer.effectDiscard(
                 (directory) =>
                   `Command argument references external directory ${path.join(directory, "*").replaceAll("\\", "/")}. Bash runs with host-user filesystem, process, and network authority; this scan is advisory only.`,
               )
+              const policyCommand = ToolSafetyCommands.commandForPolicy(input.command)
               yield* permission.assert({
                 action: name,
-                resources: [input.command],
-                save: [input.command],
+                resources: [policyCommand],
+                save: [`literal:${policyCommand}`],
                 sessionID: context.sessionID,
                 agent: context.agent,
                 source,
@@ -228,7 +230,7 @@ const layer = Layer.effectDiscard(
                 forceKillAfter: Duration.seconds(3),
               })
               const timeout = input.timeout ?? DEFAULT_TIMEOUT_MS
-              yield* ToolSafetyGit.before({ command: input.command, directory: location.directory,
+              yield* ToolSafetyGit.before({ command: policyCommand, directory: location.directory,
                 projectDirectory: Project.isRoot(location.project.directory) ? location.directory : location.project.directory,
                 cwd: target.canonical, env: ToolSafetySandbox.environment(), managedPaths: profile?.managedPaths,
                 neverTouch: profile?.neverTouch,

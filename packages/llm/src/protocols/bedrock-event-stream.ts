@@ -68,6 +68,27 @@ const consumeFrames = (route: string) => (state: FrameBufferState, chunk: Uint8A
         "Failed to parse Bedrock Converse event-stream payload",
       )) as Record<string, unknown>
       delete parsed.p
+      const known = new Set([
+        "contentBlockDelta",
+        "contentBlockStart",
+        "contentBlockStop",
+        "messageStart",
+        "messageStop",
+        "metadata",
+        "internalServerException",
+        "modelStreamErrorException",
+        "modelTimeoutException",
+        "validationException",
+        "throttlingException",
+        "serviceUnavailableException",
+        "accessDeniedException",
+        "resourceNotFoundException",
+      ])
+      if (!known.has(eventType) && eventType.endsWith("Exception")) {
+        const message = typeof parsed.message === "string" ? parsed.message : eventType
+        out.push({ unrecognizedException: { name: eventType, message } })
+        continue
+      }
       out.push({ [eventType]: parsed })
     }
     return [cursor, out] as const

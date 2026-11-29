@@ -4,7 +4,7 @@ import { and, desc, eq, gt, gte, or, sql } from "drizzle-orm"
 import { isDeepStrictEqual } from "node:util"
 import { DateTime, Effect, Layer, Schema } from "effect"
 import { Database } from "../database/database"
-import { EventV2 } from "../event"
+import { EventV2, TransactionBatch } from "../event"
 import { makeGlobalNode } from "../effect/app-node"
 import { SessionEvent } from "./event"
 import { SessionContextEpoch } from "./context-epoch"
@@ -29,6 +29,22 @@ const projected = new WeakMap<object, Map<string, SessionMessage.Message>>()
 
 function remembered(db: object, id: string) {
   return projected.get(db)?.get(id)
+}
+
+function written(result: unknown) {
+  if (result === null || typeof result !== "object" || !("changes" in result)) return true
+  return result.changes !== 0
+}
+
+function rememberCommitted(db: DatabaseService, message: SessionMessage.Message) {
+  return Effect.gen(function* () {
+    const batch = yield* TransactionBatch
+    if (!batch) {
+      remember(db, message)
+      return
+    }
+    batch.pending.push({ ticket: undefined, notifying: Effect.sync(() => remember(db, message)) })
+  })
 }
 
 function remember(db: object, message: SessionMessage.Message) {
@@ -62,7 +78,7 @@ function run(db: DatabaseService, event: SessionEvent.Event, replay = false) {
         .run()
         .pipe(
           Effect.orDie,
-          Effect.tap(() => Effect.sync(() => remember(db, message))),
+          Effect.flatMap((result) => written(result) ? rememberCommitted(db, message) : Effect.void),
         )
     }
     const appendMessage = (message: SessionMessage.Message) => insertMessage(db, event, message)
@@ -218,7 +234,7 @@ function insertMessage(db: DatabaseService, event: SessionEvent.Event, message: 
     .run()
     .pipe(
       Effect.orDie,
-      Effect.tap(() => Effect.sync(() => remember(db, message))),
+      Effect.flatMap((result) => written(result) ? rememberCommitted(db, message) : Effect.void),
     )
 }
 
@@ -399,6 +415,7 @@ const layer = Layer.effectDiscard(
           .pipe(Effect.orDie)
         if (!boundary) return yield* Effect.die(`Revert boundary message not found: ${event.data.messageID}`)
         if (!event.durable) return yield* Effect.die("Revert commit is missing its durable sequence")
+        projected.delete(db)
         yield* SessionContextEpoch.rebaseForRevert(db, event.data.sessionID, event.durable.seq)
         yield* db
           .delete(SessionMessageTable)
