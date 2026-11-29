@@ -1,0 +1,16 @@
+name: omni-stop-semantic-proof
+on:
+  push:
+    branches: [omni-stop-semantic]
+permissions:
+  contents: read
+jobs:
+  semantic:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: native/omni
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - run: cargo test -p omni-proto batch_decoder_passes_invalid_identities_to_supervisor_for_refusal
+      - run: cargo test -p omni-supervisor batch_admission_refuses_empty_duplicate_unknown_and_oversized_targets
