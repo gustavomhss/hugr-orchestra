@@ -85,6 +85,7 @@ const layer = Layer.effect(
         readonly relay: Relay.Interface
         readonly revalidate: Effect.Effect<Effect.Success<ReturnType<typeof RelayWorkflowBinding.revalidate>>, RelayWorkflowBinding.Held>
         readonly checks: ReadonlyMap<string, Effect.Effect<WorkflowSettlementV2.Outcome, unknown>>
+        readonly coldReview: (target?: RelayArm.WorkflowReviewTarget) => Effect.Effect<WorkflowSettlementV2.Outcome, unknown>
         readonly host: Pick<WorkflowSettlementV2.Binding, "projectID" | "sessionID" | "directory">
       }) => Effect.Effect<A, E>,
     ) =>
@@ -116,6 +117,15 @@ const layer = Layer.effect(
             taskID: bound.executionSessionID,
             directory,
           }
+          const coldReview = (target?: RelayArm.WorkflowReviewTarget) =>
+            Effect.gen(function* () {
+              const top = yield* git.run(["rev-parse", "--show-toplevel"], { cwd: directory })
+              if (top.exitCode || top.truncated)
+                return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_COLD_REVIEW_STALE" })
+              const worktree = yield* fs.realPath(top.text().trim())
+              yield* WorkflowSettlementV2.coldReview({ db: database.db, git, fs }, { ...binding, worktree }, target)
+              return { status: "pass" as const, exitCode: 0 }
+            })
           return yield* use({
             relay,
             revalidate: RelayWorkflowBinding.revalidate(port, bound.binding.definition).pipe(
@@ -126,18 +136,9 @@ const layer = Layer.effect(
               ),
             ),
             host: binding,
+            coldReview,
             checks: new Map([
-              [
-                "cold-review",
-                Effect.gen(function* () {
-                  const top = yield* git.run(["rev-parse", "--show-toplevel"], { cwd: directory })
-                  if (top.exitCode || top.truncated)
-                    return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_COLD_REVIEW_STALE" })
-                  const worktree = yield* fs.realPath(top.text().trim())
-                  yield* WorkflowSettlementV2.coldReview({ db: database.db, git, fs }, { ...binding, worktree })
-                  return { status: "pass" as const, exitCode: 0 }
-                }),
-              ],
+              ["cold-review", coldReview()],
               [
                 "package-verification",
                 WorkflowSettlementV2.verification(
@@ -180,12 +181,16 @@ const layer = Layer.effect(
             const materialized = yield* placement.revalidate
             const step = { executionSessionID: bound.executionSessionID, token: bound.token, position: current.view.position }
             const checklist = materialized.sprint.work_packages[current.view.index]?.checklist
+            const hold = checklist?.some((control) => control.host_check === "cold-review")
+              ? yield* WorkflowRecordsV2.reviewHoldAt(database.db, { ...step, expected: settlement.expected })
+              : undefined
+            const coldReview = placement.coldReview(hold?.target)
             const evaluation = yield* WorkflowSettlementV2.settle({
               checklist,
-              coldReview: placement.checks.get("cold-review"),
-              held: WorkflowRecordsV2.recordReviewHeld(
+              coldReview,
+              held: (reason) => WorkflowRecordsV2.recordReviewHeld(
                 { db: database.db, events },
-                { executionSessionID: bound.executionSessionID, token: bound.token, settlement },
+                { executionSessionID: bound.executionSessionID, token: bound.token, settlement, target: reason.reviewTarget },
               ),
               graded: regrade ? undefined : WorkflowRecordsV2.graded(database.db, step),
               transition: placement.relay.transition({
@@ -193,9 +198,18 @@ const layer = Layer.effect(
                 binding: bound.binding,
                 settlement,
                 agentID: bound.executionSessionID,
-                revalidate: () => Effect.asVoid(placement.revalidate),
+                revalidate: () => Effect.gen(function* () {
+                  yield* placement.revalidate
+                  if (hold?.target?.hostedProofRequired) {
+                    yield* coldReview.pipe(Effect.mapError((error) => error instanceof RelayWorkflowBinding.Held
+                      ? error
+                      : new RelayWorkflowBinding.Held({ reason: "WORKFLOW_COLD_REVIEW_ACQUISITION" })))
+                  }
+                }),
                 hostChecks: new Map(
-                  [...placement.checks].map(([name, check]) => [name, WorkflowSettlementV2.adapt(check, placement.host)]),
+                  [...placement.checks].map(([name, check]) => [
+                    name, WorkflowSettlementV2.adapt(name === "cold-review" ? coldReview : check, placement.host),
+                  ]),
                 ),
               }),
             })
@@ -326,28 +340,37 @@ const layer = Layer.effect(
       settle: (position, settlement) => settle(position, settlement, false),
       grade: (bound, settlement) =>
         within(bound, (placement) =>
-          WorkflowSettlementV2.gradeReviewedHold({
-            coldReview: placement.checks.get("cold-review"),
-            verdict: (receiptID) =>
-              WorkflowRecordsV2.review(database.db, receiptID).pipe(Effect.map((review) => review?.verdict)),
-            settle: Effect.gen(function* () {
-              const position = yield* current(bound)
-              return yield* settle(position, settlement, true)
-            }),
-            next: placement.relay.currentStep(bound.token, bound.binding).pipe(
-              Effect.map((view) => ({ position: view.position, attempt: view.attempt, ledgerSeq: view.ledgerSeq })),
-            ),
-            record: (reviewID, expected) =>
-              WorkflowRecordsV2.recordReviewFindings(
-                { db: database.db, events },
-                {
-                  executionSessionID: bound.executionSessionID,
-                  token: bound.token,
-                  reviewID,
-                  assistantMessageID: settlement.assistantMessageID,
-                  expected,
-                },
+          Effect.gen(function* () {
+            const hold = yield* WorkflowRecordsV2.reviewHoldAt(database.db, {
+              executionSessionID: bound.executionSessionID,
+              token: bound.token,
+              expected: settlement.expected,
+            })
+            if (!hold)
+              return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_CODE_REVIEW_TARGET_UNRECORDED" })
+            yield* WorkflowSettlementV2.gradeReviewedHold({
+              coldReview: placement.coldReview(hold.target),
+              verdict: (receiptID) =>
+                WorkflowRecordsV2.review(database.db, receiptID).pipe(Effect.map((review) => review?.verdict)),
+              settle: Effect.gen(function* () {
+                const position = yield* current(bound)
+                return yield* settle(position, settlement, true)
+              }),
+              next: placement.relay.currentStep(bound.token, bound.binding).pipe(
+                Effect.map((view) => ({ position: view.position, attempt: view.attempt, ledgerSeq: view.ledgerSeq })),
               ),
+              record: (reviewID, expected) =>
+                WorkflowRecordsV2.recordReviewFindings(
+                  { db: database.db, events },
+                  {
+                    executionSessionID: bound.executionSessionID,
+                    token: bound.token,
+                    reviewID,
+                    assistantMessageID: settlement.assistantMessageID,
+                    expected,
+                  },
+                ),
+            })
           }),
         ).pipe(
           Effect.mapError((error) =>

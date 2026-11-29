@@ -18,6 +18,8 @@ export class Held extends Schema.TaggedErrorClass<Held>()("RelayWorkflow.Held", 
   detail: Schema.optional(Schema.String),
   /** The durable receipt the hold is about, such as the code review that did not approve, for a host that reads it. */
   receiptID: Schema.optional(Schema.String),
+  /** The code-review target to retain if settlement is held before grading. */
+  reviewTarget: Schema.optional(RelayArm.WorkflowReviewTarget),
 }) {
   override get message() {
     return this.detail === undefined ? `Tool safety HOLD: ${this.reason}` : `Tool safety HOLD: ${this.reason}. ${this.detail}`

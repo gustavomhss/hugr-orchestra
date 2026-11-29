@@ -72,6 +72,13 @@ export const WorkflowSettlement = Schema.Struct({
 }).annotate({ identifier: "RelayArm.WorkflowSettlement" })
 export interface WorkflowSettlement extends Schema.Schema.Type<typeof WorkflowSettlement> {}
 
+export const WorkflowReviewTarget = Schema.Struct({
+  validationRecordID: Schema.NonEmptyString,
+  resultTree: Schema.String.check(Schema.isPattern(/^[0-9a-f]{40}(?:[0-9a-f]{24})?$/)),
+  hostedProofRequired: Schema.Boolean,
+})
+export interface WorkflowReviewTarget extends Schema.Schema.Type<typeof WorkflowReviewTarget> {}
+
 /**
  * Arm directory layout. `counter`, `retry_*` and `reg_retry` end with LF; every other state file has no trailing LF.
  * Per-WP files are suffixed with `safe(wpID)`: every UTF-8 byte outside `[A-Za-z0-9._-]` becomes `_`.

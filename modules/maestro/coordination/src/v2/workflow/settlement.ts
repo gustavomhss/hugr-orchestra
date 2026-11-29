@@ -54,7 +54,7 @@ export type Binding = {
 export const settle = <A, E, R, E2, R2, E3, R3>(input: {
   readonly checklist: ReadonlyArray<{ readonly host_check?: string }> | null | undefined
   readonly coldReview: Effect.Effect<unknown, unknown> | undefined
-  readonly held: Effect.Effect<void, E2, R2>
+  readonly held: (error: RelayWorkflowBinding.Held) => Effect.Effect<void, E2, R2>
   readonly graded: Effect.Effect<string | undefined, E3, R3> | undefined
   readonly transition: Effect.Effect<A, E, R>
 }) =>
@@ -68,15 +68,17 @@ export const settle = <A, E, R, E2, R2, E3, R3>(input: {
     if (!(error instanceof RelayWorkflowBinding.Held))
       return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_COLD_REVIEW_ACQUISITION" })
     if (error.reason === WorkflowReviewV2.REQUIRED) {
-      yield* input.held
+      yield* input.held(error)
       return yield* Effect.fail(error)
     }
+    if (error.reviewTarget?.hostedProofRequired) return yield* Effect.fail(error)
     if (error.reason !== WorkflowReviewV2.NOT_APPROVED || !error.receiptID) return yield* Effect.fail(error)
     if (!input.graded || error.receiptID !== (yield* input.graded)) return yield* input.transition
-    yield* input.held
+    yield* input.held(error)
     return yield* new RelayWorkflowBinding.Held({
       reason: WorkflowReviewV2.UNADDRESSED,
       receiptID: error.receiptID,
+      reviewTarget: error.reviewTarget,
       detail: `The workers' result is still the tree the code review ${error.receiptID} graded, so its findings are unaddressed; no retry was spent. Resume this workflow Task with exactly the approved dispatch input to grade it again (one retry) and run another attempt with the findings, or report to the owner.`,
     })
   })
@@ -112,9 +114,13 @@ export const gradeReviewedHold = <E1, R1, E2, R2, E3, R3, E4, R4>(input: {
   Effect.gen(function* () {
     if (!input.coldReview) return
     const exit = yield* Effect.exit(input.coldReview)
-    const error = Exit.isFailure(exit) ? Cause.squash(exit.cause) : undefined
-    if (!(error instanceof RelayWorkflowBinding.Held) || error.reason !== WorkflowReviewV2.NOT_APPROVED || !error.receiptID)
-      return
+    if (Exit.isSuccess(exit)) return
+    if (Cause.hasInterruptsOnly(exit.cause)) return yield* Effect.interrupt
+    const error = Cause.squash(exit.cause)
+    if (!(error instanceof RelayWorkflowBinding.Held))
+      return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_COLD_REVIEW_ACQUISITION" })
+    if (error.reason !== WorkflowReviewV2.NOT_APPROVED || !error.receiptID) return yield* Effect.fail(error)
+    if (error.reviewTarget?.hostedProofRequired) return yield* Effect.fail(error)
     const receiptID = error.receiptID
     const verdict = yield* input.verdict(receiptID)
     if (verdict === "REJECT")
@@ -164,6 +170,7 @@ export const adapt =
 export const coldReview = Effect.fn("WorkflowSettlementV2.coldReview")(function* (
   services: { readonly db: Db; readonly git: GitCli.Interface; readonly fs: FSUtil.Interface },
   binding: Binding,
+  expected?: RelayArm.WorkflowReviewTarget,
 ) {
   const rows = yield* services.db
     .select({ id: EventV2.EventTable.id, type: EventV2.EventTable.type, data: EventV2.EventTable.data })
@@ -242,7 +249,8 @@ export const coldReview = Effect.fn("WorkflowSettlementV2.coldReview")(function*
     writePaths,
     maxOutputBytes: MAX_DIFF,
   })
-  if (result.status === "unchanged") return
+  const hostedProofRequired = "hostedChecksDigest" in review && review.hostedChecksDigest !== undefined
+  if (result.status === "unchanged" && !expected && !hostedProofRequired) return
   if (result.status !== "ready")
     return yield* new RelayWorkflowBinding.Held({
       reason: "WORKFLOW_COLD_REVIEW_STALE",
@@ -251,14 +259,27 @@ export const coldReview = Effect.fn("WorkflowSettlementV2.coldReview")(function*
           ? `The working tree changes paths outside the approved writePaths ${JSON.stringify(writePaths)}: ${JSON.stringify(result.outside.slice(0, 10))}.`
           : `The workers' result is ${result.status}.`,
     })
-  // The workers' result needs its own code review, bound to this exact tree. Only a result nobody reviewed yet holds
-  // before grading; a FIX_FIRST or REJECT is a graded failure that spends the gate's retry budget.
-  const code = yield* WorkflowReviewV2.receipt(services.db, binding.sessionID, validation.id, result.tree)
-  if (!code)
+  const target = { validationRecordID: validation.id, resultTree: result.tree, hostedProofRequired }
+  if (expected && !isDeepStrictEqual(target, expected))
+    return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_CODE_REVIEW_TARGET_MISMATCH" })
+  // A hosted qualification must first enter the native hold for this exact target, even if another caller already
+  // obtained a receipt. Existing, stale receipts are evidence failures rather than a new code-review handoff.
+  const evidence = hostedProofRequired && !expected
+    ? { status: "missing" } as const
+    : yield* WorkflowReviewV2.receiptState(services.db, binding.sessionID, validation.id, result.tree)
+  if (evidence.status === "stale")
+    return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_COLD_REVIEW_STALE", receiptID: evidence.review.id })
+  if (evidence.status === "missing")
     return yield* new RelayWorkflowBinding.Held({
       reason: WorkflowReviewV2.REQUIRED,
-      detail: `The workers' result (tree ${result.tree}) has no code review. Maestro calls maestro_request_review with stage "code", the approved validationRecordID and its work card, then on APPROVE or FIX_FIRST resumes this workflow Task with its task_id ${binding.taskID} and exactly the approved dispatch input. A REJECT needs a new plan round.`,
+      reviewTarget: target,
+      detail: hostedProofRequired
+        ? `The hosted gate held result tree ${result.tree} for validation ${validation.id}. Acquire and bind hosted checks for this tree, then request code review. Resume Task ${binding.taskID} with exactly the approved dispatch input only after a current APPROVE.`
+        : `The workers' result (tree ${result.tree}) has no code review. Maestro calls maestro_request_review with stage "code", the approved validationRecordID and its work card, then on APPROVE or FIX_FIRST resumes this workflow Task with its task_id ${binding.taskID} and exactly the approved dispatch input. A REJECT needs a new plan round.`,
     })
+  const code = evidence.review
+  if (hostedProofRequired && !code.data.hostedChecksDigest)
+    return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_COLD_REVIEW_HOSTED_PROOF_MISSING", receiptID: code.id })
   if (
     code.data.sessionID !== binding.sessionID ||
     code.data.validationRecordID !== validation.id ||
@@ -279,6 +300,7 @@ export const coldReview = Effect.fn("WorkflowSettlementV2.coldReview")(function*
     return yield* new RelayWorkflowBinding.Held({
       reason: WorkflowReviewV2.NOT_APPROVED,
       receiptID: code.id,
+      reviewTarget: target,
       detail: `The code review of the workers' result (tree ${result.tree}) is ${code.data.verdict}: ${code.id}. On FIX_FIRST, Maestro resumes this workflow Task with its task_id ${binding.taskID} and exactly the approved dispatch input: the host grades the held step, which spends one retry, and the next attempt carries the recorded findings. A REJECT needs a new plan round.`,
     })
   if (

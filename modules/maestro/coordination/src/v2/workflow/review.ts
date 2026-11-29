@@ -177,6 +177,16 @@ export const receipt = Effect.fn("WorkflowReviewV2.receipt")(function* (
   validationRecordID: string,
   tree: string,
 ) {
+  const result = yield* receiptState(db, sessionID, validationRecordID, tree)
+  if (result.status === "current") return result.review
+})
+
+export const receiptState = Effect.fn("WorkflowReviewV2.receiptState")(function* (
+  db: Db,
+  sessionID: string,
+  validationRecordID: string,
+  tree: string,
+) {
   const rows = yield* db
     .select({ id: EventV2.EventTable.id, data: EventV2.EventTable.data })
     .from(EventV2.EventTable)
@@ -203,6 +213,8 @@ export const receipt = Effect.fn("WorkflowReviewV2.receipt")(function* (
         row.data.stage === "code" &&
         row.data.artifact.headSHA === tree,
     )
-  if (review && (yield* Effect.promise(() => ReviewRepoCI.current(review.data.artifact, review.data.hostedChecksDigest))))
-    return review
+  if (!review) return { status: "missing" } as const
+  if (!(yield* Effect.promise(() => ReviewRepoCI.current(review.data.artifact, review.data.hostedChecksDigest))))
+    return { status: "stale", review } as const
+  return { status: "current", review } as const
 })

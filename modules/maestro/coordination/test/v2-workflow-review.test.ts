@@ -299,6 +299,12 @@ test("the cold review reads the newest code-stage receipt for exactly the result
       yield* event("evt_review_code_2", sessionID, type, receipt("code", "tree-1", "APPROVE"))
       expect((yield* WorkflowReviewV2.receipt(database.db, sessionID, "val_1", "tree-1"))?.data.verdict).toBe("APPROVE")
       expect(yield* WorkflowReviewV2.receipt(database.db, sessionID, "val_1", "tree-3")).toBeUndefined()
+      yield* event("evt_review_unverifiable", sessionID, type, {
+        ...receipt("code", "tree-1", "APPROVE"),
+        hostedChecksDigest: "f".repeat(64),
+      })
+      expect((yield* WorkflowReviewV2.receiptState(database.db, sessionID, "val_1", "tree-1")).status).toBe("stale")
+      expect((yield* WorkflowReviewV2.receiptState(database.db, sessionID, "val_1", "tree-3")).status).toBe("missing")
     }),
   ))
 

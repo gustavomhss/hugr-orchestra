@@ -566,6 +566,12 @@ export namespace Task {
   })
   export type WorkflowReviewHeld = typeof WorkflowReviewHeld.Type
 
+  export const WorkflowReviewHeldV2 = Event.define({
+    type: WorkflowReviewHeld.type,
+    durable: { version: 2, aggregate: "executionSessionID" },
+    schema: { ...WorkflowReviewHeld.data.fields, target: RelayArm.WorkflowReviewTarget },
+  })
+
   // A code review that did not approve graded the held reply `assistantMessageID` on the authorized resume, leaving the
   // step at `expected`. The newest such record of a step names the review whose findings ride every later attempt of it
   // until a new review decides. Durable only, not public.
@@ -706,5 +712,5 @@ export const Definitions = Event.inventory(
 )
 
 /** Maestro events stored and replayed by the host but never part of the public event surface. */
-export const DurableOnlyDefinitions = Event.inventory(Task.WorkflowReviewHeld, Task.WorkflowRebound,
+export const DurableOnlyDefinitions = Event.inventory(Task.WorkflowReviewHeld, Task.WorkflowReviewHeldV2, Task.WorkflowRebound,
   Task.WorkflowReviewFindings, Task.ResumeAdmitted)

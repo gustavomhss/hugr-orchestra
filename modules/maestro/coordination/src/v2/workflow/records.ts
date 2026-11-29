@@ -37,20 +37,30 @@ export const read = Effect.fn("WorkflowRecordsV2.read")(function* (db: Db, execu
 /** Records that one settlement held for a code review before the arm graded it; the same reply at the same position records once. */
 export const recordReviewHeld = Effect.fn("WorkflowRecordsV2.recordReviewHeld")(function* (
   services: Services,
-  input: { readonly executionSessionID: SessionSchema.ID; readonly token: RelayArm.Token; readonly settlement: RelayArm.WorkflowSettlement },
+  input: {
+    readonly executionSessionID: SessionSchema.ID
+    readonly token: RelayArm.Token
+    readonly settlement: RelayArm.WorkflowSettlement
+    readonly target?: RelayArm.WorkflowReviewTarget
+  },
 ) {
   const expected = input.settlement.expected
-  yield* write(
-    services,
-    MaestroEvent.Task.WorkflowReviewHeld,
-    {
-      executionSessionID: input.executionSessionID,
-      token: input.token,
-      assistantMessageID: input.settlement.assistantMessageID,
-      expected,
-    },
-    `evt_maestro_workflow_review_held_${digest([input.executionSessionID, input.token, input.settlement.assistantMessageID, expected.position, expected.attempt, expected.ledgerSeq])}`,
-  )
+  const id = `evt_maestro_workflow_review_held_${digest([input.executionSessionID, input.token, input.settlement.assistantMessageID, expected.position, expected.attempt, expected.ledgerSeq])}`
+  const record = {
+    executionSessionID: input.executionSessionID,
+    token: input.token,
+    assistantMessageID: input.settlement.assistantMessageID,
+    expected,
+  }
+  if (input.target) {
+    yield* write(services, MaestroEvent.Task.WorkflowReviewHeldV2, { ...record, target: input.target }, id)
+    const found = yield* GovernanceRecordsV2.row(services.db, id)
+    const stored = found ? Option.getOrUndefined(Schema.decodeUnknownOption(MaestroEvent.Task.WorkflowReviewHeldV2.data)(found.data)) : undefined
+    if (!stored || !isDeepStrictEqual(stored.target, input.target))
+      return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_CODE_REVIEW_TARGET_MISMATCH" })
+    return
+  }
+  yield* write(services, MaestroEvent.Task.WorkflowReviewHeld, record, id)
 })
 
 /** Records that a code review graded the held reply, leaving the step at `expected`; one record per step attempt. */
@@ -120,8 +130,22 @@ export const holders = Effect.fn("WorkflowRecordsV2.holders")(function* (db: Db,
 
 /** The execution Session's held settlements, newest first. */
 export const reviewHolds = Effect.fn("WorkflowRecordsV2.reviewHolds")(function* (db: Db, executionSessionID: string) {
-  return (yield* rows(db, executionSessionID, MaestroEvent.Task.WorkflowReviewHeld.type)).flatMap((data) =>
-    Option.toArray(Schema.decodeUnknownOption(MaestroEvent.Task.WorkflowReviewHeld.data)(data)),
+  const type = MaestroEvent.Task.WorkflowReviewHeld.type
+  const result = yield* rows(db, executionSessionID, type, [1, 2])
+  return result.flatMap((data) => {
+    const bound = Schema.decodeUnknownOption(MaestroEvent.Task.WorkflowReviewHeldV2.data)(data)
+    if (Option.isSome(bound)) return [{ ...bound.value, target: bound.value.target as RelayArm.WorkflowReviewTarget | undefined }]
+    return Option.toArray(Schema.decodeUnknownOption(MaestroEvent.Task.WorkflowReviewHeld.data)(data))
+      .map((legacy) => ({ ...legacy, target: undefined }))
+  })
+})
+
+export const reviewHoldAt = Effect.fn("WorkflowRecordsV2.reviewHoldAt")(function* (
+  db: Db,
+  input: { readonly executionSessionID: string; readonly token: RelayArm.Token; readonly expected: RelayArm.WorkflowPosition },
+) {
+  return (yield* reviewHolds(db, input.executionSessionID)).find(
+    (record) => record.token === input.token && isDeepStrictEqual(record.expected, input.expected),
   )
 })
 
@@ -177,11 +201,14 @@ const write = <D extends Event.Definition>(services: Services, definition: D, da
     )
   })
 
-const rows = (db: Db, executionSessionID: string, type: string) =>
+const rows = (db: Db, executionSessionID: string, type: string, versions: readonly number[] = [1]) =>
   db
     .select({ data: EventV2.EventTable.data })
     .from(EventV2.EventTable)
-    .where(and(eq(EventV2.EventTable.aggregate_id, executionSessionID), eq(EventV2.EventTable.type, EventV2.versionedType(type, 1))))
+    .where(and(eq(EventV2.EventTable.aggregate_id, executionSessionID), inArray(
+      EventV2.EventTable.type,
+      versions.map((version) => EventV2.versionedType(type, version)),
+    )))
     .orderBy(desc(EventV2.EventTable.seq))
     .limit(1024)
     .all()

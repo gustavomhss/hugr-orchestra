@@ -35,13 +35,14 @@ const token = "tok_host"
 const paths = { root: "/relay", authoring: "/relay/authoring", arms: "/relay/arms", hooks: "/relay/hooks", key: "/relay/key" }
 const child = SessionSchema.ID.make("ses_child")
 const position = { position: "wp-1", attempt: 1, ledgerSeq: 3 }
+const reviewTarget = { validationRecordID: "evt_validation", resultTree: "f".repeat(40), hostedProofRequired: true }
 
 const settle = (coldReview: Effect.Effect<unknown, unknown> | undefined, graded?: string) => {
   const calls: string[] = []
   const settled = WorkflowSettlementV2.settle({
     checklist: reviewed,
     coldReview,
-    held: Effect.sync(() => void calls.push("held")),
+    held: () => Effect.sync(() => void calls.push("held")),
     graded: Effect.succeed(graded),
     transition: Effect.sync(() => {
       calls.push("transition")
@@ -85,12 +86,36 @@ test("a receipt the resume already graded holds as unaddressed; a new receipt an
     WorkflowSettlementV2.settle({
       checklist: [{}],
       coldReview: held(WorkflowReviewV2.REQUIRED),
-      held: Effect.die("unreached"),
+      held: () => Effect.die("unreached"),
       graded: undefined,
       transition: Effect.succeed("moved"),
     }),
   )
   expect(unreviewed).toBe("moved")
+})
+
+test("hosted FIX_FIRST stops before grading even when its receipt has not spent a retry", async () => {
+  const failure = new RelayWorkflowBinding.Held({
+    reason: WorkflowReviewV2.NOT_APPROVED,
+    receiptID: "rev_new",
+    reviewTarget,
+  })
+  const out = await Effect.runPromise(settle(Effect.fail(failure)))
+  expect(out.calls).toEqual([])
+  expect(out.result._tag === "Failure" && out.result.failure).toBe(failure)
+  let settled = false
+  const resumed = await Effect.runPromise(Effect.result(WorkflowSettlementV2.gradeReviewedHold({
+    coldReview: Effect.fail(failure),
+    verdict: () => Effect.succeed("FIX_FIRST"),
+    settle: Effect.sync(() => {
+      settled = true
+      return evaluation("gate-fail")
+    }),
+    next: Effect.succeed(position),
+    record: () => Effect.void,
+  })))
+  expect(settled).toBe(false)
+  expect(resumed._tag === "Failure" && resumed.failure).toBe(failure)
 })
 
 test("the authorized resume grades a FIX_FIRST once, holds a REJECT and records the findings at the next attempt", async () => {
@@ -184,9 +209,15 @@ test("a retried hold or grade records once, and the newest grade of a step names
       const settlement = { assistantMessageID: SessionMessage.ID.make("msg_reply"), expected: position }
       const step = { executionSessionID: child, token, position: "wp-1" }
       expect(yield* WorkflowRecordsV2.graded(database.db, step)).toBeUndefined()
-      yield* WorkflowRecordsV2.recordReviewHeld(services, { executionSessionID: child, token, settlement })
-      yield* WorkflowRecordsV2.recordReviewHeld(services, { executionSessionID: child, token, settlement })
+      yield* WorkflowRecordsV2.recordReviewHeld(services, { executionSessionID: child, token, settlement, target: reviewTarget })
+      yield* WorkflowRecordsV2.recordReviewHeld(services, { executionSessionID: child, token, settlement, target: reviewTarget })
       expect(yield* WorkflowRecordsV2.reviewHolds(database.db, child)).toHaveLength(1)
+      expect((yield* WorkflowRecordsV2.reviewHoldAt(database.db, { executionSessionID: child, token, expected: position }))?.target)
+        .toEqual(reviewTarget)
+      const replaced = yield* Effect.result(WorkflowRecordsV2.recordReviewHeld(services, {
+        executionSessionID: child, token, settlement, target: { ...reviewTarget, resultTree: "a".repeat(40) },
+      }))
+      expect(replaced._tag === "Failure" && replaced.failure.reason).toBe("WORKFLOW_CODE_REVIEW_TARGET_MISMATCH")
       const findings = { executionSessionID: child, token, assistantMessageID: settlement.assistantMessageID, expected: position }
       yield* WorkflowRecordsV2.recordReviewFindings(services, { ...findings, reviewID: "rev_1" })
       yield* WorkflowRecordsV2.recordReviewFindings(services, { ...findings, reviewID: "rev_1" })
