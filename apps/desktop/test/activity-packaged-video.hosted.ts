@@ -86,6 +86,8 @@ export async function startActivityVideo(window: string, output: string): Promis
     finish() {
       if (discarded) return Promise.reject(new Error("activity video was discarded"))
       completion ??= (async () => {
+        assert.equal(recorder.exitCode, null, "activity recording must remain live through all four flows")
+        assert.equal(recorder.signalCode, null, "activity recording must remain live through all four flows")
         recorder.kill("SIGINT")
         try {
           await within(recorder.exited, completionTimeout)
@@ -115,7 +117,7 @@ export async function startActivityVideo(window: string, output: string): Promis
         assert.equal(stream?.pix_fmt, "yuv420p", "activity demo video must use yuv420p")
         assert.equal(stream?.width, width, "activity demo video width must match the Weston window")
         assert.equal(stream?.height, height, "activity demo video height must match the Weston window")
-        assert.ok(Number(metadata.format?.duration) >= 2, "activity demo video duration is too short to review")
+        assert.ok(Number(metadata.format?.duration) >= 15, "activity demo video duration is too short to review")
       })().catch(async (error: unknown) => {
         await rm(output, { force: true })
         throw error

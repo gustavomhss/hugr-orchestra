@@ -5,16 +5,19 @@ import { setTimeout as delay } from "node:timers/promises"
 import { fakeLLM, provider } from "@orchestra/omni-campaign/lib"
 import type { ActivityMonitor } from "@orchestra/schema/activity-monitor"
 
-const executables = ["/usr/bin/cat", "/usr/bin/tee"]
+const workloads = [
+  { executable: "sleep", providerID: "test", argv: ["/usr/bin/sleep", "180"] },
+  { executable: "tail", providerID: "demo-keep", argv: ["/usr/bin/tail", "-f", "/dev/null"] },
+] as const
 
 export async function preparePackagedStop(home: string, uid: number, gid: number) {
   const project = await mkdtemp("/tmp/activity-stop-")
   const config = join(home, "stop-config")
   const report = join(home, "sidecar-report.json")
-  const llm = await fakeLLM(executables.map((executable) => ({
-    name: "process_control",
-    args: { action: "start", argv: [executable], mode: "pipe" },
+  const llms = await Promise.all(workloads.map(async (workload) => ({
+    ...workload, llm: await fakeLLM([{ name: "process_control", args: { action: "start", argv: workload.argv, mode: "pipe" } }]),
   })))
+  const closeProviders = () => llms.forEach(({ llm }) => llm.stop())
   try {
     // The separate workload UID needs to traverse the disposable working directory.
     await chmod(project, 0o755)
@@ -22,18 +25,19 @@ export async function preparePackagedStop(home: string, uid: number, gid: number
     await mkdir(config, { mode: 0o755 })
     await chown(config, uid, gid)
     await writeFile(join(config, "orchestra.json"), JSON.stringify({
-      provider: provider(llm.url), model: "test/test-model", default_agent: "campaign",
+      provider: Object.fromEntries(llms.map(({ providerID, llm }) => [providerID, { ...provider(llm.url).test, id: providerID }])),
+      model: "test/test-model", default_agent: "campaign",
       agent: { campaign: { mode: "primary", permission: { "*": "allow" } } },
       permission: { "*": "allow" }, plugin: [], formatter: false, share: "disabled",
     }))
   } catch (error) {
-    llm.stop()
+    closeProviders()
     await rm(project, { recursive: true, force: true })
     throw error
   }
   return {
-    query: "cat",
-    env: { ORCHESTRA_CONFIG_DIR: config, ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES: JSON.stringify(executables),
+    query: "sleep",
+    env: { ORCHESTRA_CONFIG_DIR: config, ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES: JSON.stringify(workloads.map(({ argv }) => argv[0])),
       ORCHESTRA_DESKTOP_OMNI_SMOKE: report },
     async launch(desktopPID: number) {
       const served = await waitFor("owned packaged sidecar report", async () => {
@@ -64,30 +68,38 @@ export async function preparePackagedStop(home: string, uid: number, gid: number
         assert.ok(response.ok, "Packaged sidecar " + path + " returned HTTP " + response.status)
         return response.json() as Promise<T>
       }
-      const session = await api<{ data: { id: string } }>("/api/session", {
-        agent: "campaign", model: { providerID: "test", id: "test-model" }, location: { directory: project },
-      })
-      await api("/api/session/" + session.data.id + "/prompt", {
-        prompt: { text: "Start both isolated Activity Monitor demonstration processes." }, resume: true,
-      })
-      const records = await waitFor("two process_control workloads enrolled by the installed Omni sidecar", async () => {
+      async function start(workload: (typeof workloads)[number]) {
+        const session = await api<{ data: { id: string } }>("/api/session", {
+          agent: "campaign", model: { providerID: workload.providerID, id: "test-model" }, location: { directory: project },
+        })
+        const sessionURL = "/api/session/" + session.data.id
+        await api(sessionURL + "/prompt", {
+          prompt: { text: "Start the isolated Activity Monitor demonstration workload." }, resume: true,
+        })
+        await waitFor("process_control completion for " + workload.executable, async () => {
+          const messages = await api<{ data: { content?: { type: string; name?: string; state?: { status?: string } }[] }[] }>(
+            sessionURL + "/message?order=asc&limit=100",
+          )
+          const tool = messages.data.flatMap((message) => message.content ?? []).find((part) =>
+            part.type === "tool" && part.name === "process_control")
+          assert.notEqual(tool?.state?.status, "error", "Installed sidecar failed to start " + workload.executable)
+          return tool?.state?.status === "completed" ? true : undefined
+        })
         const snapshot = await api<ActivityMonitor.Snapshot>("/api/activity")
-        const isolated = snapshot.records.filter((record) => record.supervisorID?.startsWith("isolated:"))
-        const selected = isolated.find((record) => record.executable === "cat")
-        const kept = isolated.find((record) => record.executable === "tee")
-        if (!selected || !kept) return undefined
-        assert.equal(isolated.length, 2, "the demo must use an exact two-workload cohort")
-        for (const record of [selected, kept]) {
-          assert.equal(record.sessionID, session.data.id)
-          assert.equal(record.tool, "process_control")
-          assert.equal(record.state, "alive")
-        }
-        assert.notEqual(selected.pid, kept.pid)
-        assert.notEqual(selected.supervisorID, kept.supervisorID)
-        return { selected, kept }
-      })
-      const selected = await processWitness(records.selected)
-      const kept = await processWitness(records.kept)
+        const record = snapshot.records.find((entry) => entry.sessionID === session.data.id && entry.executable === workload.executable)
+        assert.ok(record?.supervisorID?.startsWith("isolated:"), "Workload must belong to the isolated Omni cohort")
+        assert.equal(record.tool, "process_control")
+        assert.equal(record.state, "alive")
+        return record
+      }
+      const selectedRecord = await start(workloads[0])
+      const keptRecord = await start(workloads[1])
+      assert.notEqual(selectedRecord.pid, keptRecord.pid)
+      assert.notEqual(selectedRecord.supervisorID, keptRecord.supervisorID)
+      const snapshot = await api<ActivityMonitor.Snapshot>("/api/activity")
+      assert.equal(snapshot.records.filter((record) => record.supervisorID?.startsWith("isolated:")).length, 2)
+      const selected = await processWitness(selectedRecord)
+      const kept = await processWitness(keptRecord)
       const live = async (target: typeof selected) => {
         const stat = await procStat(target.pid)
         return stat?.birth === target.birth && stat.state !== "Z" && stat.state !== "X"
@@ -111,7 +123,7 @@ export async function preparePackagedStop(home: string, uid: number, gid: number
       }
     },
     async close() {
-      llm.stop()
+      closeProviders()
       await rm(project, { recursive: true, force: true })
     },
   }
@@ -134,7 +146,7 @@ async function processWitness(record: ActivityMonitor.Record) {
   const uid = Number(/^Uid:\s+(\d+)/m.exec(status)?.[1])
   assert.equal(uid, 62000, "the workload must be in Omni's dedicated unprivileged UID")
   return { executable: record.executable, recordID: record.recordID, supervisorID: record.supervisorID,
-    pid: record.pid, birth: stat.birth, uid }
+    pid: record.pid, birth: stat.birth, uid, sessionID: record.sessionID, tool: record.tool, callID: record.callID }
 }
 
 async function waitFor<T>(description: string, read: () => Promise<T | undefined>) {
