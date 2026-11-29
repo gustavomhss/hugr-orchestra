@@ -51,7 +51,9 @@ export const layer = Layer.effect(
     const listeners = path.join(directory, "password-listeners")
     const decodeRegistration = Schema.decodeUnknownEffect(Schema.fromJsonString(Registration))
     const credentialLock = <A, E, R>(body: Effect.Effect<A, E, R>) => Effect.scoped(Effect.gen(function* () {
-      yield* Flock.effect("daemon-password", { dir: path.join(directory, "locks") })
+      yield* Flock.exclusive("daemon-password", { dir: path.join(directory, "locks"), timeoutMs: 30_000 }).pipe(
+        Effect.mapError(() => new Error("password-lock-unavailable")),
+      )
       return yield* body
     }))
 
@@ -80,18 +82,21 @@ export const layer = Layer.effect(
     // A startup publishes its lease before reading the credential. Rotation holds the same mutex,
     // and cannot replace the bytes while this process is binding or serving, including startOn's
     // unregistered listeners. Scoped release runs after the listener's later-registered finalizers.
-    const listenerPassword = () => Effect.acquireRelease(
-      credentialLock(Effect.gen(function* () {
+    const listenerPassword = () => Effect.gen(function* () {
+      const listenerScope = yield* Effect.scope
+      return yield* credentialLock(Effect.gen(function* () {
         yield* fs.makeDirectory(listeners, { recursive: true })
         const lease = path.join(listeners, `${process.pid}-${randomUUID()}.lease`)
-        yield* fs.writeFileString(lease, "", { flag: "wx", mode: 0o600 })
-        return yield* getPassword().pipe(
-          Effect.map((value) => ({ lease, value })),
-          Effect.tapError(() => fs.remove(lease).pipe(Effect.ignore)),
-        )
-      })),
-      ({ lease }) => fs.remove(lease).pipe(Effect.ignore),
-    ).pipe(Effect.map(({ value }) => value))
+        // Only publishing the lease is uninterruptible. Waiting for the mutex remains cancelable,
+        // and the lease belongs to the listener scope rather than the short credential-lock scope.
+        yield* Effect.acquireRelease(
+          fs.writeFileString(lease, "", { flag: "wx", mode: 0o600 }),
+          () => fs.remove(lease).pipe(Effect.ignore),
+        ).pipe(Scope.provide(listenerScope))
+        return yield* getPassword().pipe(Effect.onExit((exit) => exit._tag === "Failure"
+          ? fs.remove(lease).pipe(Effect.ignore) : Effect.void))
+      }))
+    })
 
     const registration = Effect.fnUntraced(function* () {
       return yield* fs.readFileString(file).pipe(Effect.flatMap(decodeRegistration))

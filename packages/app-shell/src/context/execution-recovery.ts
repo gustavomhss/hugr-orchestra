@@ -30,7 +30,7 @@ export function createExecutionRecovery(input: {
   const [state, setState] = createStore<State>({
     snapshot: undefined, loading: false, submitting: false, error: undefined, note: "", receipts: [],
   })
-  const lifetime = { disposed: false, generation: 0, read: 0 }
+  const lifetime = { disposed: false, generation: 0, read: 0, refreshPending: false }
   let target: ExecutionRecoverySource | undefined
   let reading: AbortController | undefined
   let writing: AbortController | undefined
@@ -54,7 +54,12 @@ export function createExecutionRecovery(input: {
   }
   const refresh = async () => {
     const source = input.source()
-    if (!source || lifetime.disposed || state.submitting) return false
+    if (!source || lifetime.disposed) return false
+    if (state.submitting) {
+      lifetime.refreshPending = true
+      return false
+    }
+    lifetime.refreshPending = false
     const generation = lifetime.generation
     const read = ++lifetime.read
     reading?.abort()
@@ -115,7 +120,11 @@ export function createExecutionRecovery(input: {
       setState("error", "submit")
       return false
     } finally {
-      if (current(source, generation)) setState("submitting", false)
+      if (current(source, generation)) {
+        setState("submitting", false)
+        // Live status may have changed after the POST captured its response. Do not lose that invalidation.
+        if (lifetime.refreshPending && !state.error) void refresh()
+      }
       if (writing === controller) writing = undefined
     }
   }
@@ -125,11 +134,13 @@ export function createExecutionRecovery(input: {
     if (replaced) {
       lifetime.generation++
       lifetime.read++
+      lifetime.refreshPending = false
       reading?.abort()
       writing?.abort()
       setState({ snapshot: undefined, loading: false, submitting: false, error: undefined, note: "", receipts: [] })
     }
-    if (source) void refresh()
+    // An uncertain POST needs an explicit status refresh even if later live events arrive for this owner.
+    if (source && state.error !== "submit") void refresh()
   }))
   onCleanup(() => {
     lifetime.disposed = true

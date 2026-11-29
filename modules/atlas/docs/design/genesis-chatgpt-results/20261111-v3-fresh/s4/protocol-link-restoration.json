@@ -1,0 +1,288 @@
+{
+  "schema": "atlas-archived-link-restoration/v1",
+  "source_repository": "gustavomhss/hugr-orchestra",
+  "source_revision": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+  "reason": "Restore the relative-link closure omitted when historical protocol sources were copied into producer archives.",
+  "scope": "Navigation repair only. Existing captured bytes, historical manifests, evidence bindings and acceptance claims remain unchanged.",
+  "preserved_captures": [
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/protocol-source/transport.md",
+      "sha256": "02dbf78b9eb76c894d07c9e498704d2260157b7b10d5e1d159a0fd1037e73e3c"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/protocol-source/runtime.md",
+      "sha256": "c0f9c2422eea54343b006a683e788844bfc8d165c905afea8226aef7e98f0237"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/protocol-source/principles.md",
+      "sha256": "f724520d864fff48e11951fa97d54a362517a863ef518bb7b3cb3606b01f3230"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/protocol-source/fatia-4.md",
+      "sha256": "227c4c6067232d3cf0511a539a418e9a1b5ffd3c7f55fd089c5974fbe3a975da"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/protocol-source/SKILL.md",
+      "sha256": "f86523d16180ce06376c1635e1ee2f51f61bf80f620466fdd2cf9821ff720029"
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l2b/transport-contract.md",
+      "sha256": "deaa88e625f4f0bd856e235e9df9616f12fa3d86384e69338c98daac90c70c6f",
+      "historical_difference": "One extra trailing newline, preserved unchanged."
+    }
+  ],
+  "restored_files": [
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/protocol-source/campaign.md",
+      "source_path": ".orchestra/skills/execute-genesis/references/campaign.md",
+      "git_blob_sha": "41a2aded10fbe639d4a0df1c4354da651543c47d",
+      "sha256": "b3cb6324c348ca3fbe92ccf73b2a5e17d36d0822aa3cddeec84c0a9bb2a907bb",
+      "byte_length": 4842
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/protocol-source/completion.md",
+      "source_path": ".orchestra/skills/execute-genesis/references/completion.md",
+      "git_blob_sha": "a843c2c312eefc80ecbad3890764d9d65ce45c43",
+      "sha256": "087428f9cd8e4acfe26ee71e9b97a5db291b1d361fe763d92245b978cada4ffd",
+      "byte_length": 4497
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/protocol-source/criteria.json",
+      "source_path": ".orchestra/skills/execute-genesis/references/criteria.json",
+      "git_blob_sha": "6171f3d23d3e0263e578c04338067ecb8012016d",
+      "sha256": "8f86bdd36949185df39f729a2de16c5ea7166ccd1638f74b197cad60d1551116",
+      "byte_length": 4001
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/protocol-source/fresh-start.md",
+      "source_path": ".orchestra/skills/execute-genesis/references/fresh-start.md",
+      "git_blob_sha": "ca485b25e43293a309c5489279dce80ce1441ed0",
+      "sha256": "c5168fade744fd3809aeec6c48b22b85914c5257a0b7dd5b9dfcbb6c4c3b2166",
+      "byte_length": 4983
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/protocol-source/handoffs.md",
+      "source_path": ".orchestra/skills/execute-genesis/references/handoffs.md",
+      "git_blob_sha": "e6dda45da04f507bab745b67b5b053fcf19be32b",
+      "sha256": "1ba5b2fe687bf7677675f00b23515e28f9fcb575f7ab6894ebb89267b8d69513",
+      "byte_length": 6282
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/protocol-source/judging.md",
+      "source_path": ".orchestra/skills/execute-genesis/references/judging.md",
+      "git_blob_sha": "452dc16776f84a6b0010dafa217564fc6411f183",
+      "sha256": "c820270ed2d777777be8794980658f3fcfe6e59cfa05ccac197280c56035f0bb",
+      "byte_length": 5787
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/protocol-source/orchestration.md",
+      "source_path": ".orchestra/skills/execute-genesis/references/orchestration.md",
+      "git_blob_sha": "4ffd37ea0015eb1d7529e23a2762aa2cec3dc8ac",
+      "sha256": "b9c6b6cb8b67b4ff546c99aa62041657482a74f11822514e37e2dbbc755cbbcb",
+      "byte_length": 4408
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/protocol-source/parallel-partition.json",
+      "source_path": ".orchestra/skills/execute-genesis/references/parallel-partition.json",
+      "git_blob_sha": "cdd2fba881059af6152371b417d8a791d8090a9f",
+      "sha256": "c8ade6470889a801b000583cfbb8f121482ec9ba1f2c4c72c539513723801d07",
+      "byte_length": 13725
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/protocol-source/references/campaign.md",
+      "source_path": ".orchestra/skills/execute-genesis/references/campaign.md",
+      "git_blob_sha": "41a2aded10fbe639d4a0df1c4354da651543c47d",
+      "sha256": "b3cb6324c348ca3fbe92ccf73b2a5e17d36d0822aa3cddeec84c0a9bb2a907bb",
+      "byte_length": 4842
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/protocol-source/references/completion.md",
+      "source_path": ".orchestra/skills/execute-genesis/references/completion.md",
+      "git_blob_sha": "a843c2c312eefc80ecbad3890764d9d65ce45c43",
+      "sha256": "087428f9cd8e4acfe26ee71e9b97a5db291b1d361fe763d92245b978cada4ffd",
+      "byte_length": 4497
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/protocol-source/references/criteria.json",
+      "source_path": ".orchestra/skills/execute-genesis/references/criteria.json",
+      "git_blob_sha": "6171f3d23d3e0263e578c04338067ecb8012016d",
+      "sha256": "8f86bdd36949185df39f729a2de16c5ea7166ccd1638f74b197cad60d1551116",
+      "byte_length": 4001
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/protocol-source/references/fatia-1.md",
+      "source_path": ".orchestra/skills/execute-genesis/references/fatia-1.md",
+      "git_blob_sha": "78482ad7c72ec275fadb26ebece1c30bc1e5ccb9",
+      "sha256": "152429602222695674fe42b029e8d8d83c974c0369d6c441eccfa0cacfeba7ae",
+      "byte_length": 3987
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/protocol-source/references/fatia-2.md",
+      "source_path": ".orchestra/skills/execute-genesis/references/fatia-2.md",
+      "git_blob_sha": "75eb60566ac43b84f9fc90de3506cb1c8c6fe51d",
+      "sha256": "716620ec26a7a253ae77760940ff74a871ea83f08d77a6321c3de73482b390eb",
+      "byte_length": 3921
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/protocol-source/references/fatia-3.md",
+      "source_path": ".orchestra/skills/execute-genesis/references/fatia-3.md",
+      "git_blob_sha": "c9ed9ba1de32d4a60af8177103cf66745d51e2ab",
+      "sha256": "6cb2f61b7e5351b09de55e56e09c2a12943fcfe6b1ea5a5841a660e486f3fcb9",
+      "byte_length": 3933
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/protocol-source/references/fatia-4.md",
+      "source_path": ".orchestra/skills/execute-genesis/references/fatia-4.md",
+      "git_blob_sha": "ec4698de9d693688a280d729d29b10cea02ef4ee",
+      "sha256": "227c4c6067232d3cf0511a539a418e9a1b5ffd3c7f55fd089c5974fbe3a975da",
+      "byte_length": 4911
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/protocol-source/references/fatia-5.md",
+      "source_path": ".orchestra/skills/execute-genesis/references/fatia-5.md",
+      "git_blob_sha": "9151d0c026ad59bf53f220007774a08fc2a98a4b",
+      "sha256": "0258382587f5f7a0ccd8dcdc677daffcc22c9700485ab0a9d89493ca19c309bd",
+      "byte_length": 3962
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/protocol-source/references/fresh-start.md",
+      "source_path": ".orchestra/skills/execute-genesis/references/fresh-start.md",
+      "git_blob_sha": "ca485b25e43293a309c5489279dce80ce1441ed0",
+      "sha256": "c5168fade744fd3809aeec6c48b22b85914c5257a0b7dd5b9dfcbb6c4c3b2166",
+      "byte_length": 4983
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/protocol-source/references/handoffs.md",
+      "source_path": ".orchestra/skills/execute-genesis/references/handoffs.md",
+      "git_blob_sha": "e6dda45da04f507bab745b67b5b053fcf19be32b",
+      "sha256": "1ba5b2fe687bf7677675f00b23515e28f9fcb575f7ab6894ebb89267b8d69513",
+      "byte_length": 6282
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/protocol-source/references/integration.md",
+      "source_path": ".orchestra/skills/execute-genesis/references/integration.md",
+      "git_blob_sha": "e9bd813f08eaad30e829c27e0f73ff0e3aef602d",
+      "sha256": "cd4c606b7242d5290d736c28d44aa233279189ef72f7862d15c2c8c284ff9492",
+      "byte_length": 3240
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/protocol-source/references/judging.md",
+      "source_path": ".orchestra/skills/execute-genesis/references/judging.md",
+      "git_blob_sha": "452dc16776f84a6b0010dafa217564fc6411f183",
+      "sha256": "c820270ed2d777777be8794980658f3fcfe6e59cfa05ccac197280c56035f0bb",
+      "byte_length": 5787
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/protocol-source/references/orchestration.md",
+      "source_path": ".orchestra/skills/execute-genesis/references/orchestration.md",
+      "git_blob_sha": "4ffd37ea0015eb1d7529e23a2762aa2cec3dc8ac",
+      "sha256": "b9c6b6cb8b67b4ff546c99aa62041657482a74f11822514e37e2dbbc755cbbcb",
+      "byte_length": 4408
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/protocol-source/references/parallel-partition.json",
+      "source_path": ".orchestra/skills/execute-genesis/references/parallel-partition.json",
+      "git_blob_sha": "cdd2fba881059af6152371b417d8a791d8090a9f",
+      "sha256": "c8ade6470889a801b000583cfbb8f121482ec9ba1f2c4c72c539513723801d07",
+      "byte_length": 13725
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/protocol-source/references/principles.md",
+      "source_path": ".orchestra/skills/execute-genesis/references/principles.md",
+      "git_blob_sha": "3b4122705ef4ae4bda66fe7b5be4c93d55d32765",
+      "sha256": "f724520d864fff48e11951fa97d54a362517a863ef518bb7b3cb3606b01f3230",
+      "byte_length": 6010
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/protocol-source/references/runtime.md",
+      "source_path": ".orchestra/skills/execute-genesis/references/runtime.md",
+      "git_blob_sha": "0e0f1607003ff49946ed7a155c268b31239930e6",
+      "sha256": "c0f9c2422eea54343b006a683e788844bfc8d165c905afea8226aef7e98f0237",
+      "byte_length": 10217
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/protocol-source/references/transport.md",
+      "source_path": ".orchestra/skills/execute-genesis/references/transport.md",
+      "git_blob_sha": "e9a98619f3b0759ead0287fa54fe3ef2f22137d5",
+      "sha256": "02dbf78b9eb76c894d07c9e498704d2260157b7b10d5e1d159a0fd1037e73e3c",
+      "byte_length": 8478
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l2b/campaign.md",
+      "source_path": ".orchestra/skills/execute-genesis/references/campaign.md",
+      "git_blob_sha": "41a2aded10fbe639d4a0df1c4354da651543c47d",
+      "sha256": "b3cb6324c348ca3fbe92ccf73b2a5e17d36d0822aa3cddeec84c0a9bb2a907bb",
+      "byte_length": 4842
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l2b/completion.md",
+      "source_path": ".orchestra/skills/execute-genesis/references/completion.md",
+      "git_blob_sha": "a843c2c312eefc80ecbad3890764d9d65ce45c43",
+      "sha256": "087428f9cd8e4acfe26ee71e9b97a5db291b1d361fe763d92245b978cada4ffd",
+      "byte_length": 4497
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l2b/criteria.json",
+      "source_path": ".orchestra/skills/execute-genesis/references/criteria.json",
+      "git_blob_sha": "6171f3d23d3e0263e578c04338067ecb8012016d",
+      "sha256": "8f86bdd36949185df39f729a2de16c5ea7166ccd1638f74b197cad60d1551116",
+      "byte_length": 4001
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l2b/fresh-start.md",
+      "source_path": ".orchestra/skills/execute-genesis/references/fresh-start.md",
+      "git_blob_sha": "ca485b25e43293a309c5489279dce80ce1441ed0",
+      "sha256": "c5168fade744fd3809aeec6c48b22b85914c5257a0b7dd5b9dfcbb6c4c3b2166",
+      "byte_length": 4983
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l2b/handoffs.md",
+      "source_path": ".orchestra/skills/execute-genesis/references/handoffs.md",
+      "git_blob_sha": "e6dda45da04f507bab745b67b5b053fcf19be32b",
+      "sha256": "1ba5b2fe687bf7677675f00b23515e28f9fcb575f7ab6894ebb89267b8d69513",
+      "byte_length": 6282
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l2b/judging.md",
+      "source_path": ".orchestra/skills/execute-genesis/references/judging.md",
+      "git_blob_sha": "452dc16776f84a6b0010dafa217564fc6411f183",
+      "sha256": "c820270ed2d777777be8794980658f3fcfe6e59cfa05ccac197280c56035f0bb",
+      "byte_length": 5787
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l2b/orchestration.md",
+      "source_path": ".orchestra/skills/execute-genesis/references/orchestration.md",
+      "git_blob_sha": "4ffd37ea0015eb1d7529e23a2762aa2cec3dc8ac",
+      "sha256": "b9c6b6cb8b67b4ff546c99aa62041657482a74f11822514e37e2dbbc755cbbcb",
+      "byte_length": 4408
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l2b/parallel-partition.json",
+      "source_path": ".orchestra/skills/execute-genesis/references/parallel-partition.json",
+      "git_blob_sha": "cdd2fba881059af6152371b417d8a791d8090a9f",
+      "sha256": "c8ade6470889a801b000583cfbb8f121482ec9ba1f2c4c72c539513723801d07",
+      "byte_length": 13725
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l2b/principles.md",
+      "source_path": ".orchestra/skills/execute-genesis/references/principles.md",
+      "git_blob_sha": "3b4122705ef4ae4bda66fe7b5be4c93d55d32765",
+      "sha256": "f724520d864fff48e11951fa97d54a362517a863ef518bb7b3cb3606b01f3230",
+      "byte_length": 6010
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l2b/runtime.md",
+      "source_path": ".orchestra/skills/execute-genesis/references/runtime.md",
+      "git_blob_sha": "0e0f1607003ff49946ed7a155c268b31239930e6",
+      "sha256": "c0f9c2422eea54343b006a683e788844bfc8d165c905afea8226aef7e98f0237",
+      "byte_length": 10217
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l2b/transport.md",
+      "source_path": ".orchestra/skills/execute-genesis/references/transport.md",
+      "git_blob_sha": "e9a98619f3b0759ead0287fa54fe3ef2f22137d5",
+      "sha256": "02dbf78b9eb76c894d07c9e498704d2260157b7b10d5e1d159a0fd1037e73e3c",
+      "byte_length": 8478
+    }
+  ]
+}

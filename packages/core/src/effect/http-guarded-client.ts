@@ -1,3 +1,4 @@
+/// <reference path="./undici-direct.d.ts" />
 export * as HttpGuardedClient from "./http-guarded-client"
 
 import dns from "node:dns/promises"

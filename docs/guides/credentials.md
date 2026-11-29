@@ -30,7 +30,9 @@ the registration and reports an error. Existing clients need the new password af
 
 Listeners that use this saved password retain a private process lease from startup through shutdown. Rotation
 and credential acquisition use the same lock between processes, so a new listener waits for a rotation in
-progress and then reads its result. Unregistered listeners, including a server launched for a specific port,
+progress and then reads its result. This operating-system lock remains held if its owner pauses; process
+exit releases it without deleting the lock file. A startup can cancel its wait and reports
+`password-lock-unavailable` if it cannot acquire the lock within 30 seconds. Unregistered listeners, including a server launched for a specific port,
 must be stopped before rotation; `password-listener-active` reports that they are still using the credential.
 Listeners with their own per-launch `ORCHESTRA_SERVER_PASSWORD` do not use the saved credential or its lease.
 

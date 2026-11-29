@@ -97,8 +97,12 @@ test("an unconfirmed POST is never automatically retried and requires fresh stat
     const submitted = control.controller.submit("stop")
     const call = await control.request(1)
     const review = Schema.decodeUnknownSync(SessionRecovery.Reconcile)(await call.request.json())
+    control.status("busy")
+    control.status("idle")
     call.response.reject(new Error("connection lost after sending review"))
     expect(await submitted).toBe(false)
+    expect(control.controller.state.error).toBe("submit")
+    control.status("busy")
     expect(control.controller.state.error).toBe("submit")
     expect(control.controller.canSubmit()).toBe(false)
     expect(await control.controller.submit("stop")).toBe(false)
@@ -109,6 +113,33 @@ test("an unconfirmed POST is never automatically retried and requires fresh stat
     expect(control.controller.state.snapshot?.review?.id).toBe("attempt_a")
     expect(control.controller.state.error).toBeUndefined()
     expect(control.calls.filter((call) => call.request.method === "POST")).toHaveLength(1)
+  } finally { control.dispose() }
+})
+
+test("status changes during a confirmed review trigger one fresh read of a later held attempt", async () => {
+  const control = fixture()
+  try {
+    answer(await control.request(0), held())
+    await observe(() => control.controller.state.snapshot?.state === "held")
+    completeReview(control)
+    const submitted = control.controller.submit("stop")
+    const call = await control.request(1)
+    const review = Schema.decodeUnknownSync(SessionRecovery.Reconcile)(await call.request.json())
+    const accepted = resolved(held(), review)
+    // The POST captured its result before a later admitted turn started and became held.
+    control.status("busy")
+    control.status("idle")
+    expect(control.calls).toHaveLength(2)
+    answer(call, accepted)
+    expect(await submitted).toBe(true)
+    answer(await control.request(2), { ...held("ses_a", "attempt_b"), review: accepted.review })
+    await observe(() => control.controller.state.snapshot?.attempt?.id === "attempt_b")
+    expect(control.controller.state.snapshot?.review?.id).toBe("attempt_a")
+    expect(control.controller.state.note).toBe("")
+    expect(control.controller.state.receipts.every((item) => item.outcome === "" && item.evidence === "")).toBe(true)
+    expect(control.controller.canSubmit()).toBe(false)
+    expect(control.calls.map((call) => call.request.method)).toEqual(["GET", "POST", "GET"])
+    expect(control.confirmed).toEqual(["ses_a"])
   } finally { control.dispose() }
 })
 
@@ -144,6 +175,8 @@ test.each(["reconnect", "dispose"] as const)("a pending review cannot publish af
     const submitted = control.controller.submit("stop")
     const call = await control.request(1)
     const review = Schema.decodeUnknownSync(SessionRecovery.Reconcile)(await call.request.json())
+    control.status("busy")
+    control.status("idle")
     if (change === "dispose") control.dispose()
     if (change === "reconnect") {
       control.reconnect()
@@ -154,6 +187,7 @@ test.each(["reconnect", "dispose"] as const)("a pending review cannot publish af
     answer(call, resolved(held(), review))
     expect(await submitted).toBe(false)
     expect(control.confirmed).toEqual([])
+    expect(control.calls).toHaveLength(change === "reconnect" ? 3 : 2)
     if (change === "reconnect") expect(control.controller.state.snapshot?.attempt?.id).toBe("after_reconnect")
   } finally { control.dispose() }
 })

@@ -45,8 +45,8 @@ export const make = (options: CapabilityArtifacts.Options = {}) => Effect.gen(fu
         const value: CapabilityArtifacts.Input = { ...file, kind: kind === "pdf" ? "document" : "sheet", verification: "verified" }
         // Trusted producer requirements: Artifact rechecks native and artifact permits under the SAME actor/SQL writer.
         const requirements = [{ action: name, resources }]
-        return yield* snapshot.update ? artifacts.update(context, snapshot.update, value, requirements)
-          : artifacts.publish(context, value, requirements)
+        return yield* snapshot.update ? artifacts.updateNative(context, snapshot.update, value, requirements)
+          : artifacts.publishNative(context, value, requirements)
       }).pipe(Effect.result)
       if (outcome._tag === "Failure") {
         if (!publication.refs.length) return yield* Effect.fail(outcome.failure)

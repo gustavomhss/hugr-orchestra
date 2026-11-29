@@ -35,7 +35,7 @@ export function ExecutionRecoveryPanel(props: { controller: ExecutionRecoveryCon
     failed: "session.execution.outcome.failed",
   }[value] as "session.execution.outcome.unknown" | "session.execution.outcome.succeeded" | "session.execution.outcome.failed")
   return <Show when={state.error || held() || state.snapshot?.review}>
-    <section data-slot="session-execution-recovery" aria-label={language.t("session.execution.title")}
+    <section data-slot="session-execution-recovery" aria-label={language.t(held() ? "session.execution.title" : state.error ? "session.execution.loadFailed" : "session.execution.reviewed")}
       class="rounded-lg border border-v2-border-border-base bg-v2-background-bg-base p-3 text-sm text-v2-text-text-base shadow-sm">
       <Show when={state.loading}>
         <p role="status" aria-live="polite">{language.t("session.execution.loading")}</p>

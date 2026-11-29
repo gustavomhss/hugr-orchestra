@@ -36,6 +36,16 @@ export default {
         );
       `)
       yield* tx.run(`
+        CREATE TABLE \`activity_attestation_ledger\` (
+          \`receipt_id\` text PRIMARY KEY,
+          \`approval_id\` text NOT NULL,
+          \`target_id\` text NOT NULL,
+          \`generation\` text NOT NULL,
+          \`kind\` text NOT NULL,
+          \`receipt\` text NOT NULL
+        );
+      `)
+      yield* tx.run(`
         CREATE TABLE \`activity_empty_batch\` (
           \`reservation_id\` text PRIMARY KEY,
           \`preview_id\` text NOT NULL UNIQUE,
@@ -112,6 +122,23 @@ export default {
           \`uncertain\` text NOT NULL,
           \`pending\` text,
           \`owner_incarnation\` text
+        );
+      `)
+      yield* tx.run(`
+        CREATE TABLE \`artifact_worktree_opt_in\` (
+          \`registration_id\` text PRIMARY KEY
+        );
+      `)
+      yield* tx.run(`
+        CREATE TABLE \`artifact_worktree_placement\` (
+          \`artifact_id\` text NOT NULL,
+          \`revision\` integer NOT NULL,
+          \`registration_id\` text NOT NULL,
+          \`project_id\` text NOT NULL,
+          \`directory\` text NOT NULL,
+          \`hash\` text NOT NULL,
+          \`generation\` integer NOT NULL,
+          CONSTRAINT \`artifact_worktree_placement_pk\` PRIMARY KEY(\`artifact_id\`, \`revision\`)
         );
       `)
       yield* tx.run(`
@@ -650,6 +677,7 @@ export default {
           \`hash\` text NOT NULL,
           \`bytes\` integer NOT NULL,
           \`verification\` text NOT NULL,
+          \`placement\` text DEFAULT 'global' NOT NULL,
           \`metadata\` text NOT NULL,
           \`time_created\` integer NOT NULL,
           CONSTRAINT \`capability_artifact_pk\` PRIMARY KEY(\`id\`, \`revision\`)
@@ -1156,6 +1184,9 @@ export default {
       )
       yield* tx.run(
         `CREATE UNIQUE INDEX \`activity_arm_target_generation_idx\` ON \`activity_arm\` (\`target_id\`,\`generation\`);`,
+      )
+      yield* tx.run(
+        `CREATE UNIQUE INDEX \`activity_attestation_ledger_approval_id_idx\` ON \`activity_attestation_ledger\` (\`approval_id\`);`,
       )
       yield* tx.run(
         `CREATE UNIQUE INDEX \`activity_empty_member_reservation_target_idx\` ON \`activity_empty_member\` (\`reservation_id\`,\`target_id\`);`,

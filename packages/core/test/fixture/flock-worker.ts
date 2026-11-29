@@ -1,5 +1,6 @@
 import fs from "fs/promises"
 import { Flock } from "@orchestra/core/util/flock"
+import { Effect } from "effect"
 
 type Msg = {
   key: string
@@ -12,6 +13,7 @@ type Msg = {
   ready?: string
   active?: string
   done?: string
+  exclusive?: boolean
 }
 
 function sleep(ms: number) {
@@ -55,6 +57,13 @@ async function job(input: Msg) {
 
 async function main() {
   const msg = input()
+
+  if (msg.exclusive) return Effect.gen(function* () {
+    yield* Flock.exclusive(msg.key, {
+      dir: msg.dir, timeoutMs: msg.timeoutMs, baseDelayMs: msg.baseDelayMs, maxDelayMs: msg.maxDelayMs,
+    })
+    yield* Effect.promise(() => job(msg))
+  }).pipe(Effect.scoped, Effect.runPromise)
 
   await Flock.withLock(msg.key, () => job(msg), {
     dir: msg.dir,

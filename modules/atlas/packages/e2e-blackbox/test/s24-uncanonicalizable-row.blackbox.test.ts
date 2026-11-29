@@ -28,6 +28,7 @@ import { makeFixtureRepo, mcpSession, runAtlas } from "../src/harness.js"
 import type { FixtureRepo } from "../src/harness.js"
 import { draftFact } from "./support.js"
 import { ACTOR, RATIFIER, scopedPolicy } from "./support.js"
+import { expectKnowledgePublication } from "./publication-evidence.js"
 
 const SRC = "export function greet(name: string): string {\n  return `hi ${name}`;\n}\n"
 
@@ -109,10 +110,11 @@ describe("S24 — a fact carrying a value Atlas cannot canonicalize", () => {
   })
 
   it("CONTROL: the same fact WITHOUT the violation is ACCEPTED and goes durable — the refusals discriminate", () => {
+    const before = generations()
     const run = emitRaw("control", factWith({}))
     expect(run.exitCode).toBe(0)
     expect(run.stdout).toContain("status: ok")
-    expect(generations()).toStrictEqual(["projection.1.json"])
+    expectKnowledgePublication(repo.repoPath, before, { seat: ACTOR, claim: "greet returns a greeting" })
   })
 
   it("a FLOAT is refused with the canonicalizer's own named reason, and nothing new goes durable", () => {
@@ -154,6 +156,7 @@ describe("S24 — a fact carrying a value Atlas cannot canonicalize", () => {
   })
 
   it("the SAME refusal, with the SAME discriminant, arrives over real MCP stdio", async () => {
+    const before = generations()
     const session = await mcpSession(repo.repoPath)
     try {
       const res = (await session.client.callTool({
@@ -167,6 +170,6 @@ describe("S24 — a fact carrying a value Atlas cannot canonicalize", () => {
     } finally {
       await session.close()
     }
-    expect(generations()).toStrictEqual(["projection.1.json"])
+    expect(generations()).toStrictEqual(before)
   }, 60000)
 })

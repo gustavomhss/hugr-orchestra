@@ -412,6 +412,14 @@ export async function mockOrchestraServer(page: Page, config: MockServerConfig) 
         },
       })
 
+    const recoveryMatch = path.match(/^\/api\/session\/([^/]+)\/recovery$/)
+    if (recoveryMatch && route.request().method() === "GET") {
+      const sessionID = recoveryMatch[1]!
+      if (!config.sessions.some((session) => session.id === sessionID))
+        return json(route, { error: "Session not found" }, undefined, 404)
+      return json(route, { data: { sessionID, state: "idle", wakePending: false } })
+    }
+
     const currentSessionMatch = path.match(/^\/api\/session\/([^/]+)$/)
     if (currentSessionMatch) {
       const session = config.sessions.find((item) => item.id === currentSessionMatch[1])

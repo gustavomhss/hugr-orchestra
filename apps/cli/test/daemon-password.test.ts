@@ -121,7 +121,11 @@ describe("daemon password file", () => {
       const server = yield* Effect.acquireRelease(
         Effect.sync(() => Bun.serve({ hostname: "127.0.0.1", port: 0, fetch: (request) =>
           new Response(null, { status: request.headers.get("x-fixture-password") === value ? 204 : 401 }) })),
-        (server) => Effect.sync(() => server.stop(true)),
+        (server) => Effect.promise(async () => {
+          const leases = await fs.readdir(path.join(Global.Path.state, "password-listeners"))
+          server.stop(true)
+          expect(leases).toHaveLength(1)
+        }),
       )
       const rotated = yield* daemon.rotatePassword("replacement").pipe(Effect.exit)
       expect(rotated._tag).toBe("Failure")
@@ -145,9 +149,14 @@ describe("daemon password file", () => {
       await release.promise
     })
     await entered.promise
-    const acquire = Flock.acquire
-    // Observe the real filesystem lock's contention callback; do not replace its acquisition decision.
-    const observer = spyOn(Flock, "acquire").mockImplementation((key, options = {}) => acquire(key, {
+    const lockDir = path.join(Global.Path.state, "locks")
+    const lockFiles = (await fs.readdir(lockDir)).filter((file) => file.endsWith(".exclusive.sqlite"))
+    expect(lockFiles).toHaveLength(1)
+    const old = new Date(Date.now() - 3_600_000)
+    await fs.utimes(path.join(lockDir, lockFiles[0]!), old, old)
+    const acquire = Flock.exclusive
+    // Observe the real SQLite lock's contention callback; do not replace its acquisition decision.
+    const observer = spyOn(Flock, "exclusive").mockImplementation((key, options = {}) => acquire(key, {
       ...options, onWait: async (event) => {
         waited.resolve()
         await options.onWait?.(event)
@@ -169,6 +178,73 @@ describe("daemon password file", () => {
       observer.mockRestore()
     }
   }, 15_000)
+
+  test("canceling startup while rotation holds the mutex leaves no listener lease", async () => {
+    await password([], "before")
+    const entered = Promise.withResolvers<void>()
+    const release = Promise.withResolvers<void>()
+    const waited = Promise.withResolvers<void>()
+    const rotating = password([], "after", async (file) => {
+      if (!file.endsWith(".tmp")) return
+      entered.resolve()
+      await release.promise
+    })
+    await entered.promise
+    const acquire = Flock.exclusive
+    const observer = spyOn(Flock, "exclusive").mockImplementation((key, options = {}) => acquire(key, {
+      ...options, onWait: () => waited.resolve(),
+    }))
+    const abort = new AbortController()
+    const starting = Effect.runPromise(Effect.gen(function* () {
+      const daemon = yield* Daemon.Service
+      return yield* daemon.listenerPassword()
+    }).pipe(Effect.scoped, Effect.provide(Daemon.layer), Effect.provide(NodeFileSystem.layer)), { signal: abort.signal })
+    try {
+      await waited.promise
+      abort.abort()
+      await expect(starting).rejects.toThrow()
+      const leases = await fs.readdir(path.join(Global.Path.state, "password-listeners")).catch((error: NodeJS.ErrnoException) => {
+        if (error.code === "ENOENT") return []
+        throw error
+      })
+      expect(leases).toEqual([])
+      expect(await Bun.file(passwordFile).text()).toBe("before")
+    } finally {
+      abort.abort()
+      release.resolve()
+      await Promise.allSettled([rotating, starting])
+      observer.mockRestore()
+    }
+    expect(await Bun.file(passwordFile).text()).toBe("after")
+  }, 15_000)
+
+  test("lock acquisition failures use a fixed reason without the supplied credential", async () => {
+    await password([], "kept")
+    const acquire = Flock.exclusive
+    const entered = Promise.withResolvers<void>()
+    const release = Promise.withResolvers<void>()
+    const owner = Effect.gen(function* () {
+      yield* acquire("daemon-password", { dir: path.join(Global.Path.state, "locks") })
+      entered.resolve()
+      yield* Effect.promise(() => release.promise)
+    }).pipe(Effect.scoped, Effect.runPromise)
+    await entered.promise
+    const observer = spyOn(Flock, "exclusive").mockImplementation((key, options = {}) => acquire(key, {
+      ...options, timeoutMs: 100,
+    }))
+    try {
+      const failure = await password([], "must-not-appear-in-error").catch((error: unknown) => error)
+      expect(failure).toBeInstanceOf(Error)
+      if (!(failure instanceof Error)) throw new Error("Expected a fixed credential-lock failure")
+      expect(failure.message).toBe("password-lock-unavailable")
+      expect(await Bun.file(passwordFile).text()).toBe("kept")
+    } finally {
+      release.resolve()
+      await owner
+      observer.mockRestore()
+    }
+    expect(await password([], "after")).toBe("after")
+  })
 
   test("is written through a random temp name and replaced whole", async () => {
     const renames: Array<{ from: string; mode: number }> = []
