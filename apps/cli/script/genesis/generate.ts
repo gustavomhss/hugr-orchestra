@@ -27,6 +27,9 @@ for (const [file, , expected] of Object.values(files)) {
 }
 
 const script = path.join(source, "scripts/genesis-native.ts")
+const selection = path.resolve(import.meta.dir, "../../../../modules/atlas/scripts/genesis-generation.ts")
+const fence = path.join(path.dirname(selection), "genesis-generation-fence.ts")
+const emitter = path.join(adapterDir, "governed-emit.ts")
 const io = path.join(adapterDir, files.io[0])
 const scratch = await mkdtemp(path.join(tmpdir(), "orchestra-genesis-"))
 try {
@@ -36,14 +39,25 @@ try {
     'import { decodeNativeUtf8, nativeRoot, readNativeFile } from ' + JSON.stringify(io),
     'try {',
     '  const root = nativeRoot(process.argv[3])',
+    '  if (process.argv[2]?.startsWith("generation-")) {',
+    '    const { runGenesisGeneration } = await import(' + JSON.stringify(selection) + ')',
+    '    try {',
+    '      console.log(JSON.stringify(runGenesisGeneration(root, ' + JSON.stringify(revision) + ', [process.argv[2], ...process.argv.slice(4)])))',
+    '    } catch (error) {',
+    '      console.error(JSON.stringify({kind:"error",error:error instanceof Error ? error.message : String(error)}))',
+    '      process.exitCode = 1',
+    '    }',
+    '  } else {',
     '  const marker = decodeNativeUtf8(readNativeFile(nativeRoot(join(root, ".atlas")), "genesis-runtime", 64))',
     '  if (marker !== "orchestra-atlas-genesis/v1\\n") throw new Error("Invalid Genesis isolation marker")',
     '  await import(' + JSON.stringify(script) + ')',
+    '  }',
     '} catch (error) {',
     '  console.error(JSON.stringify({kind:"error",error:"Genesis requires an isolated root with .atlas/genesis-runtime",detail:error instanceof Error ? error.message : String(error)}))',
     '  process.exitCode = 1',
     '}',
   ].join("\n"))
+  let fenced = false
   const result = await Bun.build({
     entrypoints: [entry],
     target: "bun",
@@ -55,6 +69,21 @@ try {
         builder.onResolve({ filter: /^@atlas\/[a-z-]+$/ }, ({ path: name }) => ({
           path: path.join(source, "packages", name.slice("@atlas/".length), "src/index.ts"),
         }))
+        builder.onResolve({ filter: /^\.\.\/packages\// }, ({ path: name, importer }) => {
+          if (importer === selection || importer === fence) return { path: path.resolve(source, "scripts", name) }
+        })
+        builder.onLoad({ filter: /governed-emit\.ts$/ }, async ({ path: file }) => {
+          if (file !== emitter) return undefined
+          const input = await Bun.file(file).text()
+          const transaction = "committed = deps.store.commitProjection<EmitOut>((projection) => {"
+          if (input.split(transaction).length !== 2) throw new Error("Genesis projection fence seam changed")
+          fenced = true
+          return {
+            contents: `import { generationFence } from ${JSON.stringify(fence)}\n` + input.replace(transaction,
+              transaction + '\n        if (generationFence.getStore()?.(projection) === false) return { out: { emitted: false, rejected: "genesis-predecessor-mismatch" } }'),
+            loader: "ts",
+          }
+        })
         builder.onLoad({ filter: /genesis-native\.ts$/ }, async ({ path: file }) => {
           if (file !== path.join(adapterDir, files.adapter[0])) return undefined
           let contents = await Bun.file(file).text()
@@ -72,6 +101,7 @@ try {
   if (!result.success || result.outputs.length !== 1) {
     throw new Error("Genesis runtime bundle must be self-contained", { cause: result.logs })
   }
+  if (!fenced) throw new Error("Genesis projection fence was omitted from the bundle")
   const bytes = new Uint8Array(await result.outputs[0].arrayBuffer())
   await Bun.write(new URL("./runtime.js.gz", import.meta.url), Bun.gzipSync(bytes, { level: 9 }))
   await Bun.write(new URL("./runtime.json", import.meta.url), JSON.stringify({
