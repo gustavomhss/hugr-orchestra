@@ -14,6 +14,7 @@ import type { GitCli } from "@orchestra/core/git-cli"
 import { AppProcess } from "@orchestra/core/process"
 import { Relay } from "@orchestra/core/relay"
 import { RelayWorkflowBinding } from "@orchestra/core/relay-workflow-binding"
+import { ReviewBoundedFile } from "@orchestra/core/review-toolkit/bounded-file"
 import { ReviewRepoCI } from "@orchestra/core/review-toolkit/repo-ci"
 import { ToolSafetySandbox } from "@orchestra/core/tool-safety-sandbox"
 import { ToolSafety } from "@orchestra/core/tool-safety"
@@ -40,6 +41,7 @@ export type Binding = {
   readonly sessionID: string
   readonly projectID: string
   readonly planID: string
+  readonly validationRecordID?: string
   readonly taskID: string
   readonly directory: string
   /** The placement's Git worktree root, already resolved through symlinks. */
@@ -175,19 +177,8 @@ export const coldReview = Effect.fn("WorkflowSettlementV2.coldReview")(function*
   expected?: RelayArm.WorkflowReviewTarget | null,
   challenge?: string,
 ) {
-  const rows = yield* services.db
-    .select({ id: EventV2.EventTable.id, type: EventV2.EventTable.type, data: EventV2.EventTable.data })
-    .from(EventV2.EventTable)
-    .where(eq(EventV2.EventTable.aggregate_id, binding.sessionID))
-    .orderBy(desc(EventV2.EventTable.seq))
-    .all()
-    .pipe(Effect.orDie)
-  const selected = rows.find(
-    (row) =>
-      [1, 2, 3].some((version) => row.type === EventV2.versionedType(MaestroEvent.Validation.Recorded.type, version)) &&
-      Option.getOrUndefined(Schema.decodeUnknownOption(PlanReference)(row.data))?.planRevisionID === binding.planID,
-  )
-  const validation = selected ? yield* GovernanceRecordsV2.readValidation(services.db, selected.id) : undefined
+  const validationRecordID = binding.validationRecordID ?? (yield* legacyPlanValidation(services.db, binding))
+  const validation = validationRecordID ? yield* GovernanceRecordsV2.readValidation(services.db, validationRecordID) : undefined
   const review = validation ? yield* MaestroReviewRecords.findReview(services, binding.sessionID, validation.id) : undefined
   const session = { id: binding.sessionID, projectID: binding.projectID }
   if (
@@ -355,6 +346,34 @@ export const coldReview = Effect.fn("WorkflowSettlementV2.coldReview")(function*
   return { target, reviewID: code.id, hostedChecksDigest: proof.digest, tests: expectedCases }
 })
 
+const legacyPlanValidation = Effect.fn("WorkflowSettlementV2.legacyPlanValidation")(function* (db: Db, binding: Binding) {
+  if (process.env.ORCHESTRA_REVIEW_CI_REQUIRED === "1" && process.env.ORCHESTRA_REVIEW_CI_WORKTREE === binding.worktree)
+    return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_DISPATCH_VALIDATION_UNVERIFIED" })
+  const rows = yield* db.select({ id: EventV2.EventTable.id, type: EventV2.EventTable.type, data: EventV2.EventTable.data })
+    .from(EventV2.EventTable).where(eq(EventV2.EventTable.aggregate_id, binding.sessionID))
+    .orderBy(desc(EventV2.EventTable.seq)).all().pipe(Effect.orDie)
+  return rows.find((row) =>
+    [1, 2, 3].some((version) => row.type === EventV2.versionedType(MaestroEvent.Validation.Recorded.type, version)) &&
+    Option.getOrUndefined(Schema.decodeUnknownOption(PlanReference)(row.data))?.planRevisionID === binding.planID,
+  )?.id
+})
+
+/** A durable proof can resume a pre-Relay interruption only while its protected raw passing JUnit remains exact. */
+export const verifyRetainedPackage = Effect.fn("WorkflowSettlementV2.verifyRetainedPackage")(function* (
+  fs: FSUtil.Interface,
+  worktree: string,
+  reportSHA256: string,
+) {
+  const unavailable = () => new RelayWorkflowBinding.Held({ reason: "WORKFLOW_PACKAGE_PROOF_REPORT_UNAVAILABLE" })
+  const configured = process.env.ORCHESTRA_REVIEW_CI_DIRECTORY
+  if (!configured || !path.isAbsolute(configured) || worktree !== process.env.ORCHESTRA_REVIEW_CI_WORKTREE ||
+    !/^[a-f0-9]{64}$/.test(reportSHA256)) return yield* unavailable()
+  const directory = yield* fs.realPath(configured).pipe(Effect.orElseSucceed(() => undefined))
+  if (!directory || FSUtil.contains(worktree, directory)) return yield* unavailable()
+  const report = yield* ReviewBoundedFile.read(directory, `package-report-${reportSHA256}.xml`, 512 * 1024, () => Effect.void)
+  if (!report.ok || createHash("sha256").update(report.bytes).digest("hex") !== reportSHA256) return yield* unavailable()
+})
+
 /**
  * The global package-verification check: the fixed native Bun test runner in the placement, sandboxed, with a JUnit
  * report whose counts must agree with its cases; a zero exit alone is not execution evidence. `authorize` asks for the
@@ -484,7 +503,7 @@ function packageCaseIDs(items: readonly RelayArm.WorkflowTestCase[]) {
   return items.map((item) => JSON.stringify([item.file, item.name])).toSorted()
 }
 
-function samePackageCases(expected: readonly RelayArm.WorkflowTestCase[], actual: readonly RelayArm.WorkflowTestCase[]) {
+export function samePackageCases(expected: readonly RelayArm.WorkflowTestCase[], actual: readonly RelayArm.WorkflowTestCase[]) {
   const observed = packageCaseIDs(actual)
   return new Set(observed).size === observed.length && isDeepStrictEqual(packageCaseIDs(expected), observed)
 }

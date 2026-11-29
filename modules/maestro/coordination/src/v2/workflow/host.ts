@@ -49,6 +49,12 @@ const CompletedDisposition = Schema.decodeUnknownOption(Schema.Struct({
   evaluation: RelayArm.Evaluation,
 }))
 
+function completedReply(message: SessionMessage.Message | undefined): message is SessionMessage.Assistant {
+  return message?.type === "assistant" && !!message.time.completed && !message.error && !!message.finish &&
+    !["tool-calls", "unknown", "error", "content-filter"].includes(message.finish) &&
+    !message.content.some((part) => part.type === "tool" && !part.provider?.executed)
+}
+
 const completedSettlement = Effect.fn("MaestroWorkflowHostV2.completedSettlement")(function* (
   relay: Relay.Interface,
   bound: Bound,
@@ -177,7 +183,12 @@ const layer = Layer.effect(
               if (top.exitCode || top.truncated)
                 return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_COLD_REVIEW_STALE" })
               const worktree = yield* fs.realPath(top.text().trim())
-              const hosted = yield* WorkflowSettlementV2.coldReview({ db: database.db, git, fs }, { ...binding, worktree }, target, challenge)
+              const validationRecordID = process.env.ORCHESTRA_REVIEW_CI_REQUIRED === "1" &&
+                process.env.ORCHESTRA_REVIEW_CI_WORKTREE === worktree
+                ? yield* WorkflowRecordsV2.dispatchValidation(database.db, bound, authority.projectID)
+                : undefined
+              const hosted = yield* WorkflowSettlementV2.coldReview({ db: database.db, git, fs },
+                { ...binding, worktree, validationRecordID }, target, challenge)
               return { status: "pass" as const, exitCode: 0, hosted }
             })
           const verifyPackage = (expectedCases?: readonly RelayArm.WorkflowTestCase[]) =>
@@ -256,6 +267,14 @@ const layer = Layer.effect(
                 return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_CODE_REVIEW_POSITION_MISMATCH" })
               if (view.pending && view.pending.settlement.assistantMessageID !== settlement.assistantMessageID)
                 return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_CODE_REVIEW_REPLY_MISMATCH" })
+              const entries = yield* store.entries(SessionV2.ID.make(bound.executionSessionID))
+              const original = entries.find((entry) => entry.message.id === hold.assistantMessageID)
+              if (!original || !completedReply(original.message))
+                return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_CODE_REVIEW_REPLY_MISSING" })
+              // While this checkpoint is active, a later completed reply can compete for it. Earlier sequential replies
+              // and a completed arm's signed disposition do not participate in the open checkpoint.
+              if (entries.some((entry) => entry.seq > original.seq && completedReply(entry.message)))
+                return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_CODE_REVIEW_COMPETING_REPLY" })
             }
             const coldReview = placement.coldReview(hold ? hold.target ?? null : undefined, hold?.challenge)
             const hostedPackage = Effect.gen(function* () {
@@ -268,16 +287,7 @@ const layer = Layer.effect(
                 !job || !/^[1-9][0-9]*$/.test(job) || !attempt || !/^[1-9][0-9]*$/.test(attempt) ||
                 process.env.CI !== "true" || process.env.RUNNER_OS !== "Linux" || process.platform !== "linux")
                 return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_HOSTED_PACKAGE_PROOF_UNAVAILABLE" })
-              yield* WorkflowNativeJob.check({ run, job, attempt })
-              yield* placement.verifyGit
-              const verified = yield* placement.verifyPackage(passed.hosted.tests)
-              if (verified.outcome.status !== "pass" || !("proof" in verified) || !verified.proof)
-                return yield* new RelayWorkflowBinding.Held({
-                  reason: "WORKFLOW_HOSTED_PACKAGE_VERIFICATION_FAILED",
-                  detail: verified.reason ?? verified.outcome.status,
-                })
-              yield* placement.verifyGit
-              yield* WorkflowRecordsV2.recordPackageVerified({ db: database.db, events }, {
+              const identity = {
                 executionSessionID: bound.executionSessionID,
                 token: bound.token,
                 assistantMessageID: settlement.assistantMessageID,
@@ -288,9 +298,30 @@ const layer = Layer.effect(
                 actionsRunID: run,
                 actionsJobID: job,
                 actionsRunAttempt: attempt,
-                ...verified.proof,
-              })
-              return { outcome: verified.outcome, reviewID: passed.hosted.reviewID, digest: passed.hosted.hostedChecksDigest }
+              }
+              const previous = yield* WorkflowRecordsV2.packageVerifiedAt(database.db, identity)
+              if (previous && (previous.actionsRunID !== run || previous.actionsJobID !== job || previous.actionsRunAttempt !== attempt))
+                return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_PACKAGE_PROOF_ATTEMPT_CHANGED" })
+              yield* WorkflowNativeJob.check({ run, job, attempt })
+              yield* placement.verifyGit
+              const packet = { outcome: { status: "pass" as const, exitCode: 0 }, reviewID: identity.reviewID, digest: identity.hostedChecksDigest }
+              if (previous) {
+                const { reportSHA256, testCases, ...recorded } = previous
+                if (!isDeepStrictEqual(recorded, identity) || !WorkflowSettlementV2.samePackageCases(testCases, passed.hosted.tests))
+                  return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_PACKAGE_PROOF_CONFLICT" })
+                const worktree = yield* fs.realPath(placement.host.directory)
+                yield* WorkflowSettlementV2.verifyRetainedPackage(fs, worktree, reportSHA256)
+                return packet
+              }
+              const verified = yield* placement.verifyPackage(passed.hosted.tests)
+              if (verified.outcome.status !== "pass" || !("proof" in verified) || !verified.proof)
+                return yield* new RelayWorkflowBinding.Held({
+                  reason: "WORKFLOW_HOSTED_PACKAGE_VERIFICATION_FAILED",
+                  detail: verified.reason ?? verified.outcome.status,
+                })
+              yield* placement.verifyGit
+              yield* WorkflowRecordsV2.recordPackageVerified({ db: database.db, events }, { ...identity, ...verified.proof })
+              return packet
             })
             const evaluation = yield* WorkflowSettlementV2.settle({
               checklist,
@@ -489,7 +520,7 @@ const layer = Layer.effect(
             if (replay && replay.assistantMessageID !== hold.assistantMessageID)
               return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_CODE_REVIEW_REPLY_MISMATCH" })
             const reply = (yield* store.entries(childID)).find((entry) => entry.message.id === hold.assistantMessageID)?.message
-            if (reply?.type !== "assistant" || !reply.time.completed || reply.error)
+            if (!completedReply(reply))
               return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_CODE_REVIEW_REPLY_MISSING" })
             if (closed) return reply
             const evaluation = yield* settle(position, { assistantMessageID: hold.assistantMessageID, expected }, true)
