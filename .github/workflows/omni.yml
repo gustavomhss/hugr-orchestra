@@ -36,6 +36,10 @@ on:
         description: Optional prior run containing the verified custody demo capture
         type: number
         default: 0
+      desktop_demo_stop_run:
+        description: Optional prior run containing the verified Stop demo capture
+        type: number
+        default: 0
       test_filter:
         description: "Passed to cargo test (rerun one suspect test)"
         type: string
@@ -43,7 +47,7 @@ on:
 
 concurrency:
   # Non-epic label events skip the job; give them their own group so they cannot cancel a real run.
-  group: ${{ (github.event_name != 'pull_request' || github.event.action != 'labeled' || github.event.label.name == 'epic') && format('omni-{0}-{1}', github.event.pull_request.number || inputs.ref || github.ref, inputs.desktop_activity_arm) || format('omni-skip-{0}', github.run_id) }}
+  group: ${{ (github.event_name != 'pull_request' || github.event.action != 'labeled' || github.event.label.name == 'epic') && format('omni-{0}-{1}-{2}', github.event.pull_request.number || inputs.ref || github.ref, inputs.desktop_activity_arm, inputs.desktop_demo_stop_run || 0) || format('omni-skip-{0}', github.run_id) }}
   cancel-in-progress: true
 
 permissions:
@@ -96,7 +100,7 @@ jobs:
         run: node scripts/ci.mjs
 
   desktop-linux-sidecar:
-    if: github.event_name == 'workflow_dispatch' && (inputs.desktop_linux_sidecar || inputs.desktop_activity_demo)
+    if: github.event_name == 'workflow_dispatch' && (inputs.desktop_linux_sidecar || (inputs.desktop_activity_demo && inputs.desktop_demo_stop_run == 0))
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
@@ -314,7 +318,7 @@ jobs:
           retention-days: 2
 
   desktop-activity-demo:
-    if: always() && github.event_name == 'workflow_dispatch' && inputs.desktop_activity_demo && needs.desktop-linux-sidecar.result == 'success' && (needs.desktop-activity-arm.result == 'success' || inputs.desktop_demo_custody_run > 0)
+    if: always() && github.event_name == 'workflow_dispatch' && inputs.desktop_activity_demo && (needs.desktop-linux-sidecar.result == 'success' || inputs.desktop_demo_stop_run > 0) && (needs.desktop-activity-arm.result == 'success' || inputs.desktop_demo_custody_run > 0)
     needs: [desktop-linux-sidecar, desktop-activity-arm]
     runs-on: ubuntu-24.04
     permissions:
@@ -330,6 +334,8 @@ jobs:
         with:
           name: activity-monitor-capture-stop
           path: ${{ runner.temp }}/capture/stop
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.desktop_demo_stop_run || github.run_id }}
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: activity-monitor-capture-custody
@@ -337,10 +343,18 @@ jobs:
           github-token: ${{ github.token }}
           run-id: ${{ inputs.desktop_demo_custody_run || github.run_id }}
       - name: Assemble and verify all three video chapters
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STOP_RUN: ${{ inputs.desktop_demo_stop_run || github.run_id }}
+          CUSTODY_RUN: ${{ inputs.desktop_demo_custody_run || github.run_id }}
         run: |
           if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
             sudo apt-get update -qq
             sudo apt-get install -y -qq ffmpeg
+          fi
+          if [[ ! -f "$RUNNER_TEMP/capture/stop/stop.jsonl" && "$STOP_RUN" != "$GITHUB_RUN_ID" ]]; then
+            job="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$STOP_RUN/jobs" --jq '.jobs[] | select(.name=="desktop-linux-sidecar") | .id')"
+            gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$job/logs" > "$RUNNER_TEMP/capture/stop/stop.log"
           fi
           python3 .github/scripts/assemble-activity-demo.py "$RUNNER_TEMP/capture" "$RUNNER_TEMP/activity-monitor-desktop"
       - name: Publish Activity Monitor Desktop demonstration

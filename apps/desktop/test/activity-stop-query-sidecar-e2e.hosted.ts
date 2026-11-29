@@ -447,7 +447,7 @@ async function readMemberIdentity(pid: number) {
 
 async function handleNativeDialogs(stopping: () => boolean, root: string) {
   let handledStep = 0
-  while (!stopping()) {
+  while (handledStep < 2 && !stopping()) {
     const request = await readFile(join(root, "dialog-request.json"), "utf8")
       .then((value) => JSON.parse(value) as { step: number; title: string; button: "default" | "confirm" })
       .catch(() => undefined)
@@ -469,6 +469,7 @@ async function handleNativeDialogs(stopping: () => boolean, root: string) {
         await runCommand("xdotool", request.button === "default" ? ["key", "Return"] : ["key", "Tab", "Return"])
         if (process.env.ACTIVITY_DESKTOP_DEMO === "1") console.log(`Native Stop input sent for dialog ${request.step}`)
         handledStep = request.step
+        if (handledStep === 2) return
       }
     }
     await delay(100)

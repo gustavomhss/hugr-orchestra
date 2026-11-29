@@ -2,9 +2,11 @@
 
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
+from datetime import datetime
 from pathlib import Path
 
 
@@ -17,6 +19,29 @@ def duration(path):
 
 def ffmpeg(*args):
     subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-y", *map(str, args)], check=True)
+
+
+def scene_events(path, capture, base):
+    timeline = path / f"{capture}.jsonl"
+    if timeline.exists():
+        return {
+            event["marker"]: (event["at"] - base) / 1000
+            for event in map(json.loads, timeline.read_text().splitlines())
+        }
+    # The observer may time out after the Electron subprocess has proven every effect.
+    # Recover its scene timestamps only from a log that contains the successful proof.
+    log = (path / "stop.log").read_text(encoding="utf-8-sig")
+    report = re.search(r'(\{"status":"pass","selected":.*\})', log)
+    proof = json.loads(report[1]) if report else {}
+    if not all(proof.get(key) is True for key in (
+        "queryDialogCancelNoReservation", "querySubmitted", "selectedExitedAfterConfirmation",
+        "keptResponsiveAfterStop", "freshPreviewAfterExit",
+    )):
+        raise ValueError("No successful native Stop proof in the recovery run")
+    return {
+        marker: datetime.fromisoformat(instant).timestamp() - base / 1000
+        for instant, marker in re.findall(r'([0-9T:.\-]+Z)[^\n]*Activity demo scene: (stop-[a-z]+)', log)
+    }
 
 
 def main():
@@ -36,10 +61,7 @@ def main():
             path = source / capture
             recording = path / f"{capture}.mp4"
             base = int((path / f"{capture}.started").read_text())
-            events = {}
-            for line in (path / f"{capture}.jsonl").read_text().splitlines():
-                event = json.loads(line)
-                events[event["marker"]] = (event["at"] - base) / 1000
+            events = scene_events(path, capture, base)
             start = max(0, events[f"{scene}-start"] - 0.2)
             result = events[f"{scene}-result"]
             end = min(duration(recording), result + 1.7)
@@ -74,7 +96,8 @@ def main():
         "As telas identificam o recorte demonstrado pela fixture.\n"
         "Move mostra a geração e releitura do XLSX na worktree protegida.\n"
         "Atestação mostra a prévia e o recibo de um par de checkouts registrados.\n"
-        f"GitHub Actions {os.environ['GITHUB_RUN_ID']} · commit {os.environ['GITHUB_SHA']}\n"
+        f"Montagem no GitHub Actions {os.environ['GITHUB_RUN_ID']} · commit {os.environ['GITHUB_SHA']}\n"
+        f"Stop gravado em {os.environ['STOP_RUN']} · Move e atestação gravados em {os.environ['CUSTODY_RUN']}\n"
     )
 
 
