@@ -160,7 +160,9 @@ impl Task for BlobIdentity {
         quarantine_protected_linux::blob::worktree_identity(&self.root, &self.component)
             .map_err(|e| napi::Error::from_reason(e.to_string()))
     }
-    fn resolve(&mut self, _: Env, value: String) -> napi::Result<String> { Ok(value) }
+    fn resolve(&mut self, _: Env, value: String) -> napi::Result<String> {
+        Ok(value)
+    }
 }
 #[napi]
 pub fn protected_blob_identity(root: String, component: String) -> AsyncTask<BlobIdentity> {
@@ -180,18 +182,35 @@ impl Task for BlobPublish {
     fn compute(&mut self) -> napi::Result<String> {
         use quarantine_protected_linux::blob::{self, Publication};
         blob::publish(&self.root, &self.component, &self.identity, &self.hash, &self.data)
-            .map(|result| match result {
-                Publication::Stored => "stored",
-                Publication::Existing => "existing",
-                Publication::Unknown => "unknown",
-            }.to_owned())
+            .map(|result| {
+                match result {
+                    Publication::Stored => "stored",
+                    Publication::Existing => "existing",
+                    Publication::Unknown => "unknown",
+                }
+                .to_owned()
+            })
             .map_err(|e| napi::Error::from_reason(e.to_string()))
     }
-    fn resolve(&mut self, _: Env, value: String) -> napi::Result<String> { Ok(value) }
+    fn resolve(&mut self, _: Env, value: String) -> napi::Result<String> {
+        Ok(value)
+    }
 }
 #[napi]
-pub fn protected_blob_publish(root: String, component: String, identity: String, hash: String, data: napi::bindgen_prelude::Buffer) -> AsyncTask<BlobPublish> {
-    AsyncTask::new(BlobPublish { root, component, identity, hash, data: data.to_vec() })
+pub fn protected_blob_publish(
+    root: String,
+    component: String,
+    identity: String,
+    hash: String,
+    data: napi::bindgen_prelude::Buffer,
+) -> AsyncTask<BlobPublish> {
+    AsyncTask::new(BlobPublish {
+        root,
+        component,
+        identity,
+        hash,
+        data: data.to_vec(),
+    })
 }
 
 pub struct BlobRead {
@@ -205,12 +224,32 @@ impl Task for BlobRead {
     type Output = Vec<u8>;
     type JsValue = napi::bindgen_prelude::Buffer;
     fn compute(&mut self) -> napi::Result<Vec<u8>> {
-        quarantine_protected_linux::blob::read(&self.root, &self.component, &self.identity, &self.hash, self.bytes as usize)
-            .map_err(|e| napi::Error::from_reason(e.to_string()))
+        quarantine_protected_linux::blob::read(
+            &self.root,
+            &self.component,
+            &self.identity,
+            &self.hash,
+            self.bytes as usize,
+        )
+        .map_err(|e| napi::Error::from_reason(e.to_string()))
     }
-    fn resolve(&mut self, _: Env, value: Vec<u8>) -> napi::Result<Self::JsValue> { Ok(value.into()) }
+    fn resolve(&mut self, _: Env, value: Vec<u8>) -> napi::Result<Self::JsValue> {
+        Ok(value.into())
+    }
 }
 #[napi]
-pub fn protected_blob_read(root: String, component: String, identity: String, hash: String, bytes: u32) -> AsyncTask<BlobRead> {
-    AsyncTask::new(BlobRead { root, component, identity, hash, bytes })
+pub fn protected_blob_read(
+    root: String,
+    component: String,
+    identity: String,
+    hash: String,
+    bytes: u32,
+) -> AsyncTask<BlobRead> {
+    AsyncTask::new(BlobRead {
+        root,
+        component,
+        identity,
+        hash,
+        bytes,
+    })
 }
