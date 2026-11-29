@@ -25,6 +25,8 @@ pub const INFO_FOOTPRINT: u32 = 8;
 pub const INFO_SELECTIVE_STOP: u32 = 16;
 /// `Ready.info` bit: verified member suspension and resumption are supported.
 pub const INFO_MEMBER_FREEZE: u32 = 32;
+/// Supervisor supports bounded selective stop batches.
+pub const INFO_STOP_BATCH: u32 = 64;
 
 /// Result of freezing or resuming a verified member.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
