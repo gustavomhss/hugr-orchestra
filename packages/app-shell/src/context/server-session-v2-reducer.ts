@@ -469,7 +469,13 @@ function update(
   id: string,
   apply: (item: SessionMessageInfo) => SessionMessageInfo,
 ) {
-  return source.map((item) => (item.id === id ? apply(item) : item))
+  const index = source.findIndex((item) => item.id === id)
+  if (index < 0) return source.slice()
+  const next = source.slice()
+  const item = source[index]
+  if (!item) return next
+  next[index] = apply(item)
+  return next
 }
 
 function updateMessage<T extends SessionMessageInfo>(

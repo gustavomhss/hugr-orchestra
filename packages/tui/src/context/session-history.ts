@@ -69,7 +69,7 @@ export function applyEvent(messages: SessionMessage[], event: Event) {
       return true
     case "session.next.shell.ended": {
       const match = messages.find((item) => item.type === "shell" && item.callID === event.data.callID)
-      if (match?.type !== "shell") return true
+      if (match?.type !== "shell") return false
       match.output = event.data.output
       match.time.completed = event.data.timestamp
       return true
@@ -138,11 +138,9 @@ export function applyEvent(messages: SessionMessage[], event: Event) {
         state: { status: "pending", input: "" },
       })
       return true
-    case "session.next.tool.input.delta": {
-      const match = tool(assistant(messages, event.data.assistantMessageID), event.data.callID)
-      if (match?.state.status === "pending") match.state.input += event.data.delta
-      return true
-    }
+    case "session.next.tool.input.delta":
+      // Pending input is not rendered. tool.input.ended and tool.called replace it.
+      return false
     case "session.next.tool.input.ended": {
       const match = tool(assistant(messages, event.data.assistantMessageID), event.data.callID)
       if (match?.state.status === "pending") match.state.input = event.data.text
