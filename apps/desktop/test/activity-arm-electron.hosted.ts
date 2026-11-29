@@ -243,9 +243,10 @@ async function parent() {
     assert.equal(await absentArtifact.authorize!({ registrationID: "installed-artifact", projectID, directory: worktree }), false)
     await assert.rejects(() => absentArtifact.publish({ registrationID: "installed-artifact", hash: xlsxHash, data: xlsx }),
       "without the administrator artifact registration the installed broker must refuse publication")
-    withoutArtifactRegistration.kill("SIGKILL")
-    await withoutArtifactRegistration.exited
-    await rm(socketPath, { force: true })
+    withoutArtifactRegistration.kill("SIGTERM")
+    assert.ok(await Promise.race([withoutArtifactRegistration.exited.then(() => true), delay(15_000, false, { ref: false })]),
+      "custody must release its sockets before the provisioned broker starts")
+    await assert.rejects(lstat(socketPath), { code: "ENOENT" })
     const treeIdentity = await lstat(worktree, { bigint: true })
     const custodyRegistrationID = createHash("sha256").update(JSON.stringify([projectID, "repository", "worktree", copyPairID])).digest("hex")
     await writeFile(join(root, "artifact-registrations.json"), JSON.stringify([{
