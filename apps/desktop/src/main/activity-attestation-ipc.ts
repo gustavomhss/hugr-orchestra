@@ -45,10 +45,14 @@ export function registerActivityAttestationIpc(deps: {
     try {
       const requestValue = decoded.value
       const preview = await client.preview(requestValue, controller.signal)
+      const previewRequest = preview?.request
       if (!current() || !preview || preview.expiresAt <= Date.now() || preview.kind !== requestValue.kind ||
-        preview.target.targetID !== requestValue.target.targetID || preview.target.generation !== requestValue.target.generation ||
-        preview.objectIdentity !== requestValue.objectIdentity || preview.statement !== requestValue.phrase ||
-        !ActivityAttestation.sameRequest(preview.request, requestValue)) return undefined
+        !previewRequest || preview.target.targetID !== previewRequest.target.targetID ||
+        preview.target.generation !== previewRequest.target.generation ||
+        preview.target.targetID !== requestValue.target.targetID ||
+        preview.objectIdentity !== requestValue.objectIdentity || previewRequest.objectIdentity !== requestValue.objectIdentity ||
+        preview.statement !== requestValue.phrase || previewRequest.phrase !== requestValue.phrase ||
+        !sameClaimExceptGeneration(previewRequest, requestValue)) return undefined
       const title = nativeLocale() === "br" ? "Confirmar atestação" : "Confirm activity attestation"
       const cancel = nativeLocale() === "br" ? "Cancelar" : "Cancel"
       const detail = `Request: ${JSON.stringify(preview.request).replace(/\p{Cf}/gu, (character) =>
@@ -65,7 +69,7 @@ export function registerActivityAttestationIpc(deps: {
       if (!authorization || !current()) return undefined
       if (!await client.approve(preview.previewID, authorization, controller.signal) || !current()) return undefined
       const receipt = await client.confirm(authorization, controller.signal)
-      return current() && receipt && ActivityAttestation.sameRequest(receipt, requestValue) ? receipt : undefined
+      return current() && receipt && ActivityAttestation.sameRequest(receipt, previewRequest) ? receipt : undefined
     } catch {
       return undefined
     } finally {
@@ -74,4 +78,11 @@ export function registerActivityAttestationIpc(deps: {
       pending.delete(senderID)
     }
   })
+}
+
+function sameClaimExceptGeneration(left: ActivityAttestation.Request, right: ActivityAttestation.Request) {
+  if (left.kind !== right.kind) return false
+  if (left.kind !== "landed-commits" || right.kind !== "landed-commits")
+    return ActivityAttestation.sameRequest(left, right)
+  return ActivityAttestation.sameRequest({ ...left, target: right.target }, right)
 }

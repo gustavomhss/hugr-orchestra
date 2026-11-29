@@ -15,12 +15,13 @@ test.skipIf(process.platform !== "linux")("R17 attestation uses Main's exact pre
     directory: "packages/core\u202e", commitSHAs: ["a".repeat(40)],
     phrase: ActivityAttestation.landedPhrase(["a".repeat(40)], "packages/core\u202e"),
   } satisfies ActivityAttestation.Request
+  const previewRequest = { ...request, target: { ...request.target, generation: "4" } } satisfies ActivityAttestation.Request
   const preview: ActivityAttestation.Preview = {
-    previewID: "preview-51", kind: request.kind, target: request.target, objectIdentity: request.objectIdentity,
-    statement: request.phrase, expiresAt: Date.now() + 30_000, request,
+    previewID: "preview-51", kind: request.kind, target: previewRequest.target, objectIdentity: request.objectIdentity,
+    statement: request.phrase, expiresAt: Date.now() + 30_000, request: previewRequest,
   }
   const receipt: ActivityAttestation.Receipt = {
-    ...request, receiptID: "receipt-51", actorID: "desktop-main", actorKind: "human", approvalID: "approval-51",
+    ...previewRequest, receiptID: "receipt-51", actorID: "desktop-main", actorKind: "human", approvalID: "approval-51",
     approvedAt: Date.now(), authorizationDigest: "b".repeat(64),
   }
   const state = { decision: 0, authorizations: 0, confirmations: 0, dialogDetail: "" }
@@ -30,7 +31,7 @@ test.skipIf(process.platform !== "linux")("R17 attestation uses Main's exact pre
       isCurrent: () => true,
       preview: async (input: ActivityAttestation.Request) => JSON.stringify(input) === JSON.stringify(request) ? preview : undefined,
       authorize: async (input: ActivityAttestation.Preview) => {
-        expect(input.request).toEqual(request)
+        expect(input.request).toEqual(previewRequest)
         return { previewID: input.previewID, signature: "c".repeat(64) }
       },
       approve: async (previewID: string, authorization: unknown) => {
@@ -60,7 +61,7 @@ test.skipIf(process.platform !== "linux")("R17 attestation uses Main's exact pre
   expect(state.confirmations).toBe(0)
   state.decision = 1
   expect(await attest(event, url, request)).toEqual(receipt)
-  expect(state.dialogDetail.replaceAll("\\u202e", "\u202e")).toBe(`Request: ${JSON.stringify(request)}`)
+  expect(state.dialogDetail.replaceAll("\\u202e", "\u202e")).toBe(`Request: ${JSON.stringify(previewRequest)}`)
   expect(state.dialogDetail).toContain("\\u202e")
   expect(state.dialogDetail).not.toContain("\u202e")
   expect(state.authorizations).toBe(1)

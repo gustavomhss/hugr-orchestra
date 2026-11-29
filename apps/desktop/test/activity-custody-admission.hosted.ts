@@ -1,11 +1,16 @@
 import assert from "node:assert/strict"
-import { mkdtemp, rm } from "node:fs/promises"
+import { eq } from "drizzle-orm"
+import { open, mkdtemp, rm } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { Effect, Layer } from "effect"
 import { ActivityActionLedger } from "@orchestra/core/activity-action-ledger"
+import { ActivityArmProof } from "@orchestra/core/activity-arm-proof"
+import { ActivityAttestation } from "@orchestra/schema/activity-attestation"
 import { ActivityCustodyProvision } from "@orchestra/core/activity-custody-provision"
+import { ActivityLandedEvidence } from "@orchestra/core/activity-landed-evidence"
 import { Database } from "@orchestra/core/database/database"
+import { ActivityActionLedgerTable } from "@orchestra/core/activity-action-ledger.sql"
 import { LayerNode } from "@orchestra/core/effect/layer-node"
 import { Omni } from "@orchestra/core/omni"
 import { AppProcess } from "@orchestra/core/process"
@@ -38,7 +43,43 @@ export async function admit(input: {
       if (!result) throw new Error("The explicitly linked independent checkout pair was not admitted")
       const ledger = yield* ActivityActionLedger.make
       const captured = yield* ledger.capture("attest", [{ targetID: result.target.targetID, generation: result.target.generation }])
-      return { primary, second, result, captured }
+      const commitSHAs = [ActivityAttestation.CommitSHA.make(input.head)]
+      const request: ActivityAttestation.LandedCommits = {
+        kind: "landed-commits",
+        target: { targetID: result.target.targetID, generation: result.target.generation },
+        objectIdentity: result.target.identity!,
+        directory: result.directory,
+        commitSHAs,
+        phrase: ActivityAttestation.landedPhrase(commitSHAs, result.directory),
+      }
+      const sourceOptions = {
+        root: input.root,
+        copyPairID: input.copyPairID,
+        primaryRegistrationID: primary.registrationID,
+        secondRegistrationID: second.registrationID,
+        database,
+        processService,
+        actions: ledger,
+      }
+      const live = ActivityLandedEvidence.makeRegisteredCheckout({
+        ...sourceOptions,
+        inspectUse: ActivityArmProof.inspectRegisteredCheckout,
+      })
+      const proof = yield* live.readCurrent(request)
+      const file = await open(path.join(input.root, "worktrees", "worktree", "tracked.fixture"), "r")
+      const inUse = yield* live.readCurrent(request)
+      await file.close()
+      const unavailable = ActivityLandedEvidence.makeRegisteredCheckout({
+        ...sourceOptions,
+        inspectUse: async () => undefined,
+      })
+      const refused = yield* unavailable.readCurrent(request)
+      const currentTarget = yield* database.db.select({ generation: ActivityActionLedgerTable.generation })
+        .from(ActivityActionLedgerTable).where(eq(ActivityActionLedgerTable.target_id, result.target.targetID)).get()
+      const afterRefusal = currentTarget
+        ? yield* ledger.capture("attest", [{ targetID: result.target.targetID, generation: currentTarget.generation }])
+        : undefined
+      return { primary, second, result, captured, proof, inUse, refused, afterRefusal }
     }).pipe(Effect.provide(Layer.merge(
       Database.layerFromPath(path.join(databaseDirectory, "admission.sqlite")), LayerNode.compile(AppProcess.node),
     )), Effect.scoped))
@@ -55,6 +96,13 @@ export async function admit(input: {
     })
     assert.equal(admission.result.approvalEligible, false)
     assert.equal(admission.captured, undefined, "a verified copy witness cannot authorize attestation")
+    assert.equal(admission.proof?.proof.active, false)
+    assert.equal(admission.proof?.proof.snapshotState, "has-commits")
+    assert.equal(admission.proof?.proof.copyProof?.multiplicity, "multiple")
+    assert.equal(admission.proof?.proof.objectIdentity, admission.result.target.identity)
+    assert.equal(admission.inUse, undefined, "a real open file in the registered checkout must refuse R17")
+    assert.equal(admission.refused, undefined, "missing live-use proof must refuse the R17 reader")
+    assert.equal(admission.afterRefusal, undefined, "a failed live-use scan must clear attest eligibility")
   } finally {
     await rm(databaseDirectory, { recursive: true, force: true })
   }

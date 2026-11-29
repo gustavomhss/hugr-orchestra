@@ -74,6 +74,22 @@ test("R17 preview expires and cannot be approved after its deadline", async () =
   expect(await Effect.runPromise(f.service.approve(preview!.previewID, approvalFor(preview!)))).toBeUndefined()
 })
 
+test("R17 preview echoes the live generation while keeping the selected object and claim exact", async () => {
+  const f = harness()
+  const submitted = request("session:one", "3")
+  f.setEvidence({
+    ...evidence(),
+    target: { ...evidence().target, generation: "5" },
+  })
+  const preview = await Effect.runPromise(f.service.preview(submitted))
+  expect(preview).toMatchObject({
+    target: { targetID: submitted.target.targetID, generation: "5" },
+    request: { ...submitted, target: { targetID: submitted.target.targetID, generation: "5" } },
+    objectIdentity: submitted.objectIdentity,
+    statement: submitted.phrase,
+  })
+})
+
 test("R17 approval is one-shot and rejects a wrong target or statement", async () => {
   const f = harness()
   const preview = await Effect.runPromise(f.service.preview(request()))

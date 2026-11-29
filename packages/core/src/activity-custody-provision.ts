@@ -241,18 +241,20 @@ export const admitCheckout = Effect.fn("ActivityCustodyProvision.admitCheckout")
   }
 })
 
+type CheckoutPairInput = {
+  readonly root: string
+  readonly copyPairID: string
+  readonly primaryRegistrationID: string
+  readonly secondRegistrationID: string
+  readonly commitSHAs: readonly string[]
+}
+
 /**
- * Called only by the administrator-managed custody host after validating the protected root. Records two explicitly
- * paired Git object stores and witnesses their bounded working checkouts. read() refuses alternates and hardlinks.
+ * Reads two explicitly paired Git object stores and witnesses their bounded working checkouts without writing the
+ * action ledger. read() refuses alternates and hardlinks.
  */
-export const admitCheckoutPair = Effect.fn("ActivityCustodyProvision.admitCheckoutPair")(function* (
-  input: {
-    readonly root: string
-    readonly copyPairID: string
-    readonly primaryRegistrationID: string
-    readonly secondRegistrationID: string
-    readonly commitSHAs: readonly string[]
-  },
+export const observeCheckoutPair = Effect.fn("ActivityCustodyProvision.observeCheckoutPair")(function* (
+  input: CheckoutPairInput,
   database: Database.Interface,
   processService: AppProcess.Interface,
 ) {
@@ -375,20 +377,37 @@ export const admitCheckoutPair = Effect.fn("ActivityCustodyProvision.admitChecko
     dirty: null,
     eligible: [],
   }
-  const actions = yield* ActivityActionLedger.make.pipe(Effect.provideService(Database.Service, database))
-  const target = yield* actions.record(observation)
   return {
-    target,
+    observation,
+    primary: { projectID: primary.projectID, registrationID: primary.registrationID, worktree: primary.worktree,
+      identity: primaryPhysical.worktreeID, signature: primaryPhysical.signature },
+    second: { projectID: second.projectID, registrationID: second.registrationID, worktree: second.worktree,
+      identity: secondPhysical.worktreeID, signature: secondPhysical.signature },
     directory,
     copyPairID: input.copyPairID,
     commitSHAs,
+    head: objects[0].head,
+    checkoutFingerprints: [checkouts[0].fingerprint, checkouts[1].fingerprint],
+    contentDigest: checkouts[0].contentDigest,
     objectStores: [
       createHash("sha256").update(primaryPhysical.objectsID).digest("hex"),
       createHash("sha256").update(secondPhysical.objectsID).digest("hex"),
     ],
     copyWitness: { state: "verified" as const, head: objects[0].head },
-    approvalEligible: false as const,
   }
+})
+
+/** Records only the read-only, verified pair observation. Live-use proof must separately enable R17. */
+export const admitCheckoutPair = Effect.fn("ActivityCustodyProvision.admitCheckoutPair")(function* (
+  input: CheckoutPairInput,
+  database: Database.Interface,
+  processService: AppProcess.Interface,
+) {
+  const observed = yield* observeCheckoutPair(input, database, processService)
+  if (!observed) return undefined
+  const actions = yield* ActivityActionLedger.make.pipe(Effect.provideService(Database.Service, database))
+  const target = yield* actions.record(observed.observation)
+  return { ...observed, target, approvalEligible: false as const }
 })
 
 type Registration = Effect.Success<ReturnType<typeof read>>["registrations"][number]
