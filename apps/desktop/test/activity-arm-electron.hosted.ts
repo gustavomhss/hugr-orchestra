@@ -267,11 +267,20 @@ async function parent() {
     brokers.push(broker)
     await ready()
     const rawAttestationRequest = await readFile(join(session, "attestation-request.json"), "utf8")
+    const rawRequest = JSON.parse(rawAttestationRequest) as ActivityAttestation.LandedCommits
+    const rawPlan = await signed(ActivityPrivateChannel.inspectArmPath) as { ready?: readonly {
+      targetID: string; generation: string; identity?: string; commitSHAs?: readonly string[]
+    }[] } | undefined
+    const rawTarget = rawPlan?.ready?.find((item) => item.targetID === rawRequest.target.targetID)
     const rawAttestationBody = await signedBody(ActivityPrivateChannel.attestPreviewPath, rawAttestationRequest)
     const rawAttestationPreview = rawAttestationBody.status === "verified" ? ActivityAttestation.decodePreview(JSON.parse(rawAttestationBody.body)) : undefined
     await writeFile(join(session, "attestation-raw-stage.json"), JSON.stringify({
       transport: rawAttestationBody.status,
       intake: rawAttestationPreview?._tag === "Some" ? "preview" : "not-preview",
+      targetPresent: Boolean(rawTarget),
+      generationMatch: rawTarget?.generation === rawRequest.target.generation,
+      identityMatch: rawTarget?.identity === rawRequest.objectIdentity,
+      commitCount: rawRequest.commitSHAs.length,
     }))
     assert.equal(await processUID(broker.pid), 0, "the dedicated custody process must hold the root authority")
     await refuseBroker("a second broker must not reserve the same root", join(runtime, "duplicate.sock"))
