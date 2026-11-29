@@ -74,6 +74,7 @@ export async function launch(args: readonly string[]) {
   const { ActivityArmLedger } = await import("@orchestra/core/activity-arm")
   const { ActivityArmObjects } = await import("@orchestra/core/activity-arm-objects")
   const { ActivityCustodyProvision } = await import("@orchestra/core/activity-custody-provision")
+  const { ActivityStopCredential } = await import("@orchestra/core/activity-stop-credential")
   const { ActivityPrivateChannelServer } = await import("@orchestra/server/activity-private-channel")
   const { LayerNode } = await import("@orchestra/core/effect/layer-node")
   const { AppProcess } = await import("@orchestra/core/process")
@@ -111,6 +112,8 @@ export async function launch(args: readonly string[]) {
       },
       (fingerprint) => claimCredential(root, fingerprint),
       restore,
+      undefined,
+      ActivityStopCredential.make(),
     ))
     const connections = new Set<Socket>()
     const requests = new Set<Promise<void>>()

@@ -8,6 +8,7 @@ import type { ActivityFreezeService } from "@orchestra/core/activity-freeze-serv
 import type { ActivityStopService } from "@orchestra/core/activity-stop-service"
 import type { ActivityStopQueryAuthority } from "@orchestra/core/activity-stop-query-authority"
 import { ActivityStopQueryHuman } from "@orchestra/core/activity-stop-query-human"
+import type { ActivityStopCredential } from "@orchestra/core/activity-stop-credential"
 import type { ActivityQuarantineCustody } from "@orchestra/core/activity-quarantine-custody"
 import { ActivityArm } from "@orchestra/schema/activity-arm"
 import { ActivityApply } from "@orchestra/schema/activity-apply"
@@ -51,6 +52,7 @@ export async function acquire(
   claimCredential?: (fingerprint: string) => Promise<void>,
   restore?: ActivityRestoreService.Interface,
   stopQuery?: StopQueryFactory,
+  stopCredential?: ReturnType<typeof ActivityStopCredential.make>,
 ): Promise<HttpExtension> {
   const frame = new Uint8Array(ActivityPrivateChannel.sessionFrameBytes)
   const channel = await new Promise<{ key: Uint8Array; sidecarSessionID: string | undefined; humanID: string | undefined }>((resolve, reject) => {
@@ -135,6 +137,17 @@ export async function acquire(
         } })
       }
       const endpoint = url.pathname
+      if (endpoint === ActivityPrivateChannel.stopCredentialConsumePath) {
+        if (!stopCredential || !claimCredential) return forbidden()
+        const body = await readBody(request)
+        if (body === undefined || request.signal.aborted) return forbidden()
+        const decoded = decodeStopCredential(parseBody(body), true)
+        if (!decoded || !("token" in decoded)) return forbidden()
+        // This is a bearer capability, not kernel-authenticated peer identity. The client must
+        // keep it inside the protected Desktop/sidecar channel and authenticate this broker socket.
+        const accepted = await stopCredential.consume(decoded, { pid: decoded.pid, startTicks: decoded.startTicks })
+        return new Response(null, { status: accepted ? 204 : 403, headers: { "cache-control": "no-store" } })
+      }
       const armPath = endpoint === ActivityPrivateChannel.inspectArmPath ||
         endpoint === ActivityPrivateChannel.previewPath || endpoint === ActivityPrivateChannel.confirmPath
       const applyPath = endpoint === ActivityPrivateChannel.applyStatePath ||
@@ -143,16 +156,18 @@ export async function acquire(
         endpoint === ActivityPrivateChannel.restorePreviewPath || endpoint === ActivityPrivateChannel.restoreConfirmPath
       const stopPath = endpoint === ActivityPrivateChannel.stopPreviewPath || endpoint === ActivityPrivateChannel.stopConfirmPath
       const stopQueryPath = endpoint === ActivityPrivateChannel.stopQueryPreviewPath || endpoint === ActivityPrivateChannel.stopQueryConfirmPath
+      const stopCredentialIssue = endpoint === ActivityPrivateChannel.stopCredentialIssuePath
       const emptyPath = endpoint === ActivityPrivateChannel.emptyPreviewPath || endpoint === ActivityPrivateChannel.emptyConfirmPath ||
         endpoint === ActivityPrivateChannel.emptyStatePath
       const freezePath = endpoint === ActivityPrivateChannel.freezeStatePath || endpoint === ActivityPrivateChannel.freezePreviewPath ||
         endpoint === ActivityPrivateChannel.freezeConfirmPath
-      if (!armPath && !applyPath && !restorePath && !stopPath && !stopQueryPath && !emptyPath && !freezePath) return forbidden()
+      if (!armPath && !applyPath && !restorePath && !stopPath && !stopQueryPath && !stopCredentialIssue && !emptyPath && !freezePath) return forbidden()
       if ((armPath && !arm) || (applyPath && !apply) || (restorePath && !restore) || (stopPath && !stop) ||
-        (stopQueryPath && !queryAuthority) || (emptyPath && !custody) || (freezePath && !freeze)) return forbidden()
+        (stopQueryPath && !queryAuthority) || (stopCredentialIssue && (!stopCredential || !claimCredential)) ||
+        (emptyPath && !custody) || (freezePath && !freeze)) return forbidden()
       const body = await readBody(request)
       if (body === undefined || !nonce || !await signer.verifyArm("arm-request", endpoint, nonce, mac, body)) return forbidden()
-      if (applyPath || restorePath || stopQueryPath || (emptyPath && claimCredential)) {
+      if (applyPath || restorePath || stopQueryPath || stopCredentialIssue || (emptyPath && claimCredential)) {
         // Keep the high-water clock even if the wall clock moves backwards, so expired nonces cannot reopen.
         latestTime = Math.max(latestTime, Date.now())
         const issued = Number.parseInt(nonce.slice(0, 12), 16)
@@ -165,6 +180,17 @@ export async function acquire(
       }
       const decoded = parseBody(body)
       if (request.signal.aborted) return forbidden()
+      if (stopCredentialIssue && stopCredential) {
+        const issue = decodeStopCredential(decoded, false)
+        if (!issue || !("expiresAt" in issue)) return forbidden()
+        const token = stopCredential.issue(issue)
+        if (!token) return forbidden()
+        const json = JSON.stringify({ token })
+        return new Response(json, { status: 200, headers: {
+          "cache-control": "no-store", "content-type": "application/json",
+          [ActivityPrivateChannel.macHeader]: await signer.signArm("arm-response", endpoint, nonce, json),
+        } })
+      }
       const operation = armPath && arm ? (
         endpoint === ActivityPrivateChannel.inspectArmPath
           ? arm.inspect && run(decoded, decodeInspect, arm.inspect, ActivityArm.decodePlanSnapshot, encodeInspection)
@@ -218,6 +244,20 @@ export async function acquire(
       } })
     },
   }
+}
+
+function decodeStopCredential(value: unknown, consume: boolean): ActivityStopCredential.Issue | ActivityStopCredential.Consume | undefined {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return undefined
+  const record = value as Record<string, unknown>
+  const keys = consume ? ["sidecarSessionID", "pid", "startTicks", "previewDigest", "token"] :
+    ["sidecarSessionID", "pid", "startTicks", "previewDigest", "expiresAt"]
+  if (Object.keys(record).length !== keys.length || keys.some((key) => !Object.hasOwn(record, key)) ||
+    typeof record.sidecarSessionID !== "string" || typeof record.pid !== "number" || typeof record.startTicks !== "string" ||
+    typeof record.previewDigest !== "string") return undefined
+  const scope = { sidecarSessionID: record.sidecarSessionID, pid: record.pid, startTicks: record.startTicks,
+    previewDigest: record.previewDigest }
+  if (consume) return typeof record.token === "string" ? { ...scope, token: record.token } : undefined
+  return typeof record.expiresAt === "number" ? { ...scope, expiresAt: record.expiresAt } : undefined
 }
 
 

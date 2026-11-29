@@ -41,6 +41,7 @@
     "./activity-stop-query-human": "./src/activity-stop-query-human.ts",
     "./activity-stop-local-trust": "./src/activity-stop-local-trust.ts",
     "./activity-stop-bootstrap": "./src/activity-stop-bootstrap.ts",
+    "./activity-stop-credential": "./src/activity-stop-credential.ts",
     "./account": "./src/account.ts",
     "./account/sql": "./src/account/sql.ts",
     "./actions": "./src/actions.ts",
