@@ -48,6 +48,7 @@ pub(super) enum Want {
     ObserveFootprint,
     ControlList,
     ControlStop { count: usize },
+    ControlStopBatch { count: usize },
     ControlFreeze,
     Release,
 }
@@ -64,6 +65,7 @@ impl Want {
             Want::ObserveFootprint => "ObserveFootprint",
             Want::ControlList => "ControlList",
             Want::ControlStop { .. } => "ControlStop",
+            Want::ControlStopBatch { .. } => "ControlStopBatch",
             Want::ControlFreeze => "ControlFreeze",
             Want::Release => "Release",
         }
@@ -140,6 +142,7 @@ struct State {
     observes: bool,
     footprints: bool,
     selective_stop: bool,
+    stop_batch: bool,
     member_freeze: bool,
     hello: Option<mpsc::SyncSender<()>>,
     pending: HashMap<u64, Pending>,

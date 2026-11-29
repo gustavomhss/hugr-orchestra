@@ -344,3 +344,39 @@ fn selective_stop_preserves_explicit_outcomes() {
     );
     assert!(sup.alive());
 }
+
+#[test]
+fn batch_stop_requires_capability_without_closing_old_channel() {
+    let (sup, _peer) = pair(BOUND);
+    let result = block(sup.ask(super::super::channel::Want::ControlStopBatch { count: 1 }, 0, super::super::channel::Class::Normal, |req| Msg::ControlStopBatch {
+        req,
+        targets: vec![omni_proto::ControlBatchTarget { id: 1, member: omni_proto::ControlMember { pid: 1, birth: 10 } }],
+    }));
+    assert!(result.is_err());
+    assert!(sup.alive());
+}
+
+#[test]
+fn batch_stop_routes_ordered_results_and_explicit_refusal() {
+    let ready = Msg::Ready { version: omni_proto::VERSION, pid: 4242, info: omni_proto::INFO_STOP_BATCH };
+    let (sup, mut peer) = connect(1, BOUND, &ready);
+    let sup = sup.expect("start");
+    for outcomes in [vec![omni_proto::SelectiveStopOutcome::Exited, omni_proto::SelectiveStopOutcome::Unknown], vec![]] {
+        let caller = {
+            let sup = sup.clone();
+            std::thread::spawn(move || block(sup.ask(super::super::channel::Want::ControlStopBatch { count: 2 }, 0, super::super::channel::Class::Normal, |req| Msg::ControlStopBatch {
+                req,
+                targets: vec![
+                    omni_proto::ControlBatchTarget { id: 1, member: omni_proto::ControlMember { pid: 1, birth: 10 } },
+                    omni_proto::ControlBatchTarget { id: 2, member: omni_proto::ControlMember { pid: 2, birth: 20 } },
+                ],
+            })))
+        };
+        let Msg::ControlStopBatch { req, targets } = peer.recv() else { panic!("expected batch") };
+        assert_eq!(targets.iter().map(|target| target.id).collect::<Vec<_>>(), vec![1, 2]);
+        peer.send(&Msg::ControlStopBatchResults { req, outcomes: outcomes.clone() });
+        let result = caller.join().unwrap().unwrap();
+        assert!(matches!(result, super::super::channel::Answer::ControlResults(actual) if actual == outcomes));
+        assert!(sup.alive());
+    }
+}
