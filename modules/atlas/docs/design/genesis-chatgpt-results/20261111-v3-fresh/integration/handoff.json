@@ -16,13 +16,13 @@
       "byte_length": 3759
     }
   },
-  "recorded_at": "2026-11-29T12:06:44.355026-03:00",
-  "observed_branch_head": "7389fb4585e7c340290e17537b4554ab31962f3c",
+  "recorded_at": "2026-11-29T12:19:14.497287-03:00",
+  "observed_branch_head": "f7491c48c1db2081ff9f7d82282c45614865e724",
   "supersedes": {
-    "commit": "7389fb4585e7c340290e17537b4554ab31962f3c",
+    "commit": "f7491c48c1db2081ff9f7d82282c45614865e724",
     "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/handoff.json"
   },
-  "kind": "root-exact-union-reconciliation",
+  "kind": "root-s4-binding-and-s5-receipt-reconciliation",
   "completion_state": "INCOMPLETE_BLOCKED",
   "candidate_revision": null,
   "local_obligations_open": [],
@@ -48,8 +48,13 @@
     "S4": {
       "commit": "1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db",
       "scope": "atlas-continuity-rag-genesis",
-      "candidate": "10171ee9769ac7ce7013e8e16fbc5064e79a458a9cc65b80a503164e00306253",
-      "local_delivery_complete": true
+      "candidate": "b31a6c40e444dff85d15e7b49aabb96107df26ec3ff224ac36756c672cc4da6a",
+      "local_delivery_complete": true,
+      "binding": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/rebind-20261129/s4-rebound-readback.json",
+        "sha256": "716af965d4766b1951abefe089011fdb2613fe0b6340c1ae448aee868e4d7430",
+        "byte_length": 8706
+      }
     },
     "S5": {
       "commit": "b9a94e462fe89d312be6c0a60cb444e922ae9745",
@@ -71,13 +76,26 @@
     ],
     "historical_accounting": "UNKNOWN_WHERE_ORIGINAL_RECEIPTS_ABSENT",
     "ready_to_land": false,
-    "production_activation": "NOT_AUTHORIZED"
+    "production_activation": "NOT_AUTHORIZED",
+    "scoped_candidate": {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/rebind-20261129/union-check.json",
+      "sha256": "8364183100cd3e613d66c1a9cd3a7ba16ff8ab2509d5377d9f9c67be2e6f66b5",
+      "byte_length": 4855
+    },
+    "remaining": {
+      "G1": "Three S5 usage dispositions and original reservations for unreconciled historical calls remain open. No S5 replay.",
+      "G2": "S4-only bindings complete and observed version conflict removed. Exact whole-union rebuild and reuse remain unproven.",
+      "G3": "Cross-scope independent reader/driver drift control passed. Single governed union activation, interruption/resume and rollback controls remain unproven.",
+      "G4": "Exact whole-union host/CI/migration controls remain open.",
+      "G5": "Global consumer evidence and paired ROOT decisions remain open.",
+      "G6": "Final global seal and owner acceptance remain open."
+    }
   },
   "owner_disposition": "Manter o critério integral",
   "worklist": {
-    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/closeout-20261129/README.md",
-    "sha256": "dd863f84070a3125374cfe762f4eebb352eddbf5202e56d94522d4cac3d7b5f2",
-    "byte_length": 3578
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/rebind-20261129/README.md",
+    "sha256": "337f26f8a0a6a4d25cd0eaffed629381437fbf9720d19f96b0eacd44269249ea",
+    "byte_length": 2620
   },
   "payload": [
     {
@@ -116,12 +134,62 @@
       "byte_length": 1688
     },
     {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/rebind-20261129/README.md",
+      "sha256": "337f26f8a0a6a4d25cd0eaffed629381437fbf9720d19f96b0eacd44269249ea",
+      "byte_length": 2620
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/rebind-20261129/new-s4-review-usage.json",
+      "sha256": "e6a0e22a028238bd587eb6495aa2a92160abd26abb85b25aff816740b227a3a4",
+      "byte_length": 1533
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/rebind-20261129/root-s4-binding/J1-request.txt",
+      "sha256": "305a059814838ad7ee2fabee4f2a97eda131f37eca067970e6685c001fdfe2ed",
+      "byte_length": 34803
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/rebind-20261129/root-s4-binding/J1-response.json",
+      "sha256": "df1ecb27fb784f85edd96db1b497471255959ffb1a0caf30fc30aeba96ccaebb",
+      "byte_length": 2433
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/rebind-20261129/root-s4-binding/J2-request.txt",
+      "sha256": "8b8d82cff9e92961c3f1b154f0033dc89c583d16534f3326a16638d6ae0a3e52",
+      "byte_length": 34803
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/rebind-20261129/root-s4-binding/J2-response.json",
+      "sha256": "c2da51de4e4a2be4a002c6d2d903ad7343647f26fca45d756fee01e61c061c83",
+      "byte_length": 2086
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/rebind-20261129/root-s4-binding/approval.json",
+      "sha256": "1e82f2166746646ae7cda61ea0fa1fdad75f4481104f29299fc24409035c8172",
+      "byte_length": 10844
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/rebind-20261129/s4-rebound-readback.json",
+      "sha256": "716af965d4766b1951abefe089011fdb2613fe0b6340c1ae448aee868e4d7430",
+      "byte_length": 8706
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/rebind-20261129/s5-original-receipts.json",
+      "sha256": "d92ba69dee01717d3a5bc0fd8e8c0206a600216512fe3e922673ad002c2282fe",
+      "byte_length": 4735
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/rebind-20261129/union-check.json",
+      "sha256": "8364183100cd3e613d66c1a9cd3a7ba16ff8ab2509d5377d9f9c67be2e6f66b5",
+      "byte_length": 4855
+    },
+    {
       "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/execution-ledger.jsonl",
-      "sha256": "790e211a52e66a3a4dc21add291e85a52f36a0f1862dc80a5479e365081c796d",
-      "byte_length": 9232
+      "sha256": "1ffa9ef40e5505a7de596669e29a2c3be2bd496eb0ad597676a1a3fbbcf62706",
+      "byte_length": 10057
     }
   ],
-  "new_provider_calls": 0,
+  "new_provider_calls": 2,
   "new_workflow_dispatches": 0,
   "merge_performed": false,
   "repository_guard": {
