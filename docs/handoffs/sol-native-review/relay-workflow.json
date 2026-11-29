@@ -1,36 +1,37 @@
 {
   "nativeOperatorQualification": {
     "scope": "Required committed operator and host qualification gates for native use of the immutable published graph below. This additive operator contract is bound by the exact current plan and work card. It does not author, mutate or publish the Relay document, supply a worker grant, alter compiled controls, or replace required independent review. Apply both sets of requirements. Any failed or unavailable gate returns HOLD.",
-    "findingReceipt": "evt_maestro_review_be3ff8fe2ed9bec89020a424220d97fb880fdd022ed973f1f59b2fa876c5bd9f",
-    "findingWrapper": "evt_227f36be20013XUCrfQFYYEb3V",
-    "version": 2,
+    "findingReceipt": null,
+    "findingWrapper": "evt_2282c5d33001vCxskpmV4fNb8d",
+    "version": 3,
     "candidate.contract": {
       "requiredBeforeOwnerPresentation": [
-        "The exact plan-stage Standard review must have a current durable native independent APPROVE for this same VALID validation, byte-identical work card, isolated Session and clean case context. An owner decision cannot substitute for it.",
-        "Before displaying the owner presentation, the native approval tool must re-authenticate the active protected signed plan receipt on the exact review base, worktree and head. Its payload SHA-256 must equal the digest recorded by that exact durable review. Even a valid trusted re-signature of the same JSON with one extra LF has a different digest and must hold. Missing, invalid, unavailable or changed evidence holds before display.",
-        "Recheck the configured same isolated root and intrinsic Git diff ordering. The isolated operator pins effective diff.orderFile to /dev/null; reject config drift before presentation, admission, and any resume. Keep operator-owned Git config outside worker write authority. Do not reorder approved writePaths.",
-        "The exact native presentation tool verifies current approved runtime workflow, resolves all awaited durable lookups, then rechecks Git authority and the same trusted plan-stage APPROVE digest immediately before recording or replay-rendering. Keep exclusive receipt-custodian authority through that boundary. An out-of-protocol storage writer is not an operator path. A real isolated Tool.settle regression refused a valid re-signature with one extra LF and an in-flight replacement/withdrawal without a durable or rendered presentation, then presented once under restored bytes."
+        "The exact current Standard plan review must be a durable independent native APPROVE for the same VALID validation and byte-identical work card, including a mandatory named validation row 06-hosted-plan-payload. This row has status PASS and detail equal to the exact lowercase SHA-256 of the operator-approved protected signed plan payload. A matching review digest alone cannot substitute for that fixed validation pin.",
+        "Native review admission and recording require current authenticated plan evidence to match the immutable validation pin. Native approval checks the current signed independent APPROVE against the exact fixed pin before presentation or replay. An otherwise APPROVE record for another well-signed payload still holds.",
+        "After resolving intervening authority and reading the final signed APPROVE, re-read the actual current clean canonical checkout context and Git HEAD, then recheck mandatory exact effective diff.orderFile=/dev/null and the verified immutable guard-base authority, immediately before emitting or replaying the presentation. The authorized custodian serializes worktree/Git metadata and plan-receipt writes relative to this checkpoint. Outside-of-protocol writers have no authority.",
+        "The scoped native host binds review to the recorded validation ID, requires review submission to match check identities and statuses, and supplies the exact durable validation details. A rephrased detail never becomes proof. Independent findings, methodology, analyzer outcomes and verdict still come from the native reviewer and must pass normal validation."
       ],
       "implementation": [
-        "https://github.com/gustavomhss/hugr-orchestra/blob/5a29cb3540c9192616a0fa8d70d3d2347d2b1abb/modules/maestro/coordination/src/v2/tools/approval.ts",
-        "https://github.com/gustavomhss/hugr-orchestra/blob/5a29cb3540c9192616a0fa8d70d3d2347d2b1abb/modules/maestro/coordination/src/v2/tools/review-records.ts",
-        "https://github.com/gustavomhss/hugr-orchestra/blob/5a29cb3540c9192616a0fa8d70d3d2347d2b1abb/packages/core/src/review-toolkit/repo-ci.ts",
-        "https://github.com/gustavomhss/hugr-orchestra/blob/5a29cb3540c9192616a0fa8d70d3d2347d2b1abb/modules/maestro/coordination/src/v2/workflow/git-authority.ts"
+        "https://github.com/gustavomhss/hugr-orchestra/blob/79a4ff33aa4b85f4209ffd8695bc13d9db3b50c3/modules/maestro/coordination/src/v2/tools/hosted-plan-proof.ts",
+        "https://github.com/gustavomhss/hugr-orchestra/blob/79a4ff33aa4b85f4209ffd8695bc13d9db3b50c3/modules/maestro/coordination/src/v2/tools/approval.ts",
+        "https://github.com/gustavomhss/hugr-orchestra/blob/79a4ff33aa4b85f4209ffd8695bc13d9db3b50c3/modules/maestro/coordination/src/v2/tools/review.ts",
+        "https://github.com/gustavomhss/hugr-orchestra/blob/79a4ff33aa4b85f4209ffd8695bc13d9db3b50c3/modules/maestro/coordination/src/v2/tools/review-records.ts",
+        "https://github.com/gustavomhss/hugr-orchestra/blob/79a4ff33aa4b85f4209ffd8695bc13d9db3b50c3/modules/maestro/coordination/src/v2/workflow/git-authority.ts"
       ]
     },
     "candidate.prepare": {
-      "orderingControl": "The isolated effective Git config must yield intrinsic source-then-test order under the exact published name-status command. Host pins diff.orderFile to /dev/null while the published bytes and approved ordered paths remain exact. The independent scratch run showed reversed local ordering before this pin and exact source-then-test order after it, with no staged changes. The active isolated root is pinned and clean. The deployed Git authority checks the exact effective value at actual presentation, admission, continuation and pre-grade boundaries when the host pins it. Unset or source-then-test same-output drift holds before the scope advances. Hosted tests ran the actual presentation and Task paths with that same-output fault."
+      "orderingControl": "The scoped strict workflow requires ORCHESTRA_REVIEW_CI_DIFF_ORDER_FILE=/dev/null. Missing, empty, or other effective order holds under native presentation, admission, resume and pre-grade checks, even if Git shows the exact intrinsic source-then-test order. The runtime also requires the separately pinned immutable guard base. The fixture exercised the real Task and publisher routes."
     },
     "acceptance.verify": {
       "exclusiveOriginalReply": "Before native package preflight, package verification, Relay or judge, revalidate the exact original held completed reply and immutable logical Task, Session, dispatch input, validation, ledger index, position, attempt and frozen result tree. The original reply is exclusive and may settle once. A different reply at the same position is insufficient. No new provider turn or admitted prompt may replace the original held reply. Hosted durable history that does not match the current Relay position, attempt or ledger is an explicit HOLD, including stale captured views. Competing completed replies hold. Replaying an already settled exact checkpoint returns the original reply from the durable completed arm and creates no second package proof, transition, prompt or provider turn.",
       "signedCandidate": "Only after the real native hold is durable and standalone Actions proof is verified, accept trusted C whose top-level holdChallenge equals this hold’s unpredictable exact challenge and whose passing test row has the exact file/name case set from the separately signed immutable plan oracle. Verify active signed digest and current native exact-tree code APPROVE together. A trusted signature, only tree equality or passing totals cannot substitute for either challenge or independent case list.",
-      "beforeSigningC": "On the exact independently verified held C tree, run the separate read-only expanded C control before the trusted operator signs or installs C. Check top-level and nested nonempty explicit messages each beat competing custom toString with zero invocations, opaque custom coercion still works, and exact native Error stack and complete formatted cause stack are preserved. Verify the frozen N test bytes and LF. Missing or failed control holds before signing, native package proof, and judge. The baseline control is real; candidate C remains unrun. Retrieve the exact immutable script at docs/handoffs/sol-native-review/verify-candidate-diagnostic.sh from the installed runtime commit. Rehash its bytes to 4b1b2b11e9c95b142cbcd2cf59987283992518993cbe48f222f1ae330af9fc8c before invoking candidate mode with the exact immutable C commit and held result tree; a substitute or mismatch holds before signing.",
+      "beforeSigningC": "On the exact independently verified held C tree, run the separate read-only expanded C control before the trusted operator signs or installs C. Check top-level and nested nonempty explicit messages each beat competing custom toString with zero invocations, opaque custom coercion still works, and exact native Error stack and complete formatted cause stack are preserved. Verify the frozen N test bytes and LF. Missing or failed control holds before signing, native package proof, and judge. The baseline control is real; candidate C remains unrun. Retrieve the exact immutable script at docs/handoffs/sol-native-review/verify-candidate-diagnostic.sh from the installed runtime commit. Rehash its bytes to 4d3e3600ba90329f376a44e73ad794d16e4bbd36b635fec5e649779f1534b87c before invoking candidate mode with the exact immutable C commit and held result tree; a substitute or mismatch holds before signing. Verify the literal test working-file Git object with git hash-object --no-filters, so a normalized clean Git view cannot substitute for the exact frozen file. The hosted control kept the filtered hash equal while CRLF drift made the literal hash different and the script stopped before running Bun.",
       "evidence": "See runtime-authority.json for the independent case list, exact installed source, real native integration fixture, retained package proof, and paired read-only baseline script digest.",
-      "candidateControlSource": "https://github.com/gustavomhss/hugr-orchestra/blob/5a29cb3540c9192616a0fa8d70d3d2347d2b1abb/docs/handoffs/sol-native-review/verify-candidate-diagnostic.sh",
-      "preGradeGitAuthority": "Use the exact immutable SOL_GUARD_BASE. The native host verifies its object is a readable commit and is an ancestor of the pinned plan head before hosted package checking and under the arm before Relay evaluation, including after package work. Missing object, wrong pin, ancestry failure or Git order drift holds before the judge. Real Linux controls removed and restored that exact fixture commit and observed no Relay transition, prompt or model turn on the refused route.",
-      "nativeActionsIdentity": "Confirm actual native package run, job and attempt with GitHub Actions public job metadata. The host reconciles the actual workflow run, job ID and attempt against the official job endpoint, requires an active Ubuntu job, and rejects a wrong attempt or synthetic ID before package proof. Native JUnit identity stays independent of candidate C Github job.",
+      "candidateControlSource": "https://github.com/gustavomhss/hugr-orchestra/blob/79a4ff33aa4b85f4209ffd8695bc13d9db3b50c3/docs/handoffs/sol-native-review/verify-candidate-diagnostic.sh",
+      "preGradeGitAuthority": "Use the exact immutable SOL_GUARD_BASE. The native host verifies its object is a readable commit and is an ancestor of the pinned plan head before hosted package checking and under the arm before Relay evaluation, including after package work. Missing object, wrong pin, ancestry failure or Git order drift holds before the judge. Real Linux controls removed and restored that exact fixture commit and observed no Relay transition, prompt or model turn on the refused route. Hosted native terminal Relay opts in to suppress later semantic checks after any failed authored deterministic command. This remains fail-closed if the guard object disappears after host Git preflight and the actual repo-guards command fails. Record the failed command and nonpass disposition with no judge call. Ordinary Relay default is preserved.",
+      "nativeActionsIdentity": "ORCHESTRA_REVIEW_CI_REPOSITORY=gustavomhss/hugr-orchestra is mandatory for hosted package verification, matching GITHUB_REPOSITORY. Reconcile exact native run/job/attempt against the official GitHub job endpoint and active Ubuntu status before package proof. Missing or mismatched repo, incorrect job or attempt, unavailable verification or wrong mode holds before package/Relay. Candidate official C retains separate proof.",
       "exactLandedAtlasClosure": "After separately authorized real integration, use the pinned operator verifier over the actual fresh untruncated native atlas_context response and independently read landed Git IDs. Unit and receipt both name the exact landed revision, current Own coverage is COMPLETE and FRESH, currentBlobsChecked is true, and sourceAnchor is the same changed blob as the landed Git object and differs from B. A same-blob ancestor receipt holds even when the native unit read is complete/current/fresh.",
-      "atlasVerifierSource": "https://github.com/gustavomhss/hugr-orchestra/blob/5a29cb3540c9192616a0fa8d70d3d2347d2b1abb/modules/maestro/coordination/test/fixture/verify-sol-atlas-closure.ts"
+      "atlasVerifierSource": "https://github.com/gustavomhss/hugr-orchestra/blob/79a4ff33aa4b85f4209ffd8695bc13d9db3b50c3/modules/maestro/coordination/test/fixture/verify-sol-atlas-closure.ts"
     },
     "observedControl": {
       "run": 46224329396,
@@ -47,16 +48,18 @@
         "Active isolated case git config diff.orderFile=/dev/null; exact runtime 47fb1584853a01cef6e0b51ff14b30f021898ba5; Actions 46224329396 job 141225858435 attempt 1"
       ],
       "newHostedQualification": {
-        "runtimeCommit": "5a29cb3540c9192616a0fa8d70d3d2347d2b1abb",
-        "record": "runtime-authority.json#/currentRuntimeQualification",
-        "nativeTaskRun": 46274741567,
-        "nativeTaskJob": 141383334996,
-        "ciRuns": [
-          46281145808,
-          46281145801,
-          46281138495
-        ]
+        "runtimeCommit": "79a4ff33aa4b85f4209ffd8695bc13d9db3b50c3",
+        "runtimeAuthority": "runtime-authority.json#/currentRuntimeQualification",
+        "realNativeLinuxRun": 46274741567,
+        "job": 141383334996,
+        "attempt": 1,
+        "qualificationScope": "Isolated controlled tests. Owner presentation, actual worker, candidate and actual semantic judge are pending."
       }
+    },
+    "reviewRecordingAttempt": {
+      "call": "evt_22829362d001N5ut4U7r9yPk3c",
+      "error": "MaestroReviewRejected: check-evidence-mismatch",
+      "attemptedVerdict": "FIX_FIRST"
     }
   },
   "projectID": "6d2de99a197af9c167f4291bc31321b4dd341c0c",
