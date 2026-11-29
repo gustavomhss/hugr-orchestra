@@ -106,7 +106,6 @@ export function registeredCheckoutSource(input: {
       checkout,
       use,
       observation: {
-        target: checkout.observation,
         objectIdentity: checkout.observation.identity!,
         directory: { path: checkout.directory, kind: "directory" as const },
         copyProof: {
