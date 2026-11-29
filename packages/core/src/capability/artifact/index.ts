@@ -87,7 +87,7 @@ export const storage = Effect.fn("CapabilityArtifacts.storage")(function* (optio
       catch: () => failure("artifact_unavailable", "Worktree artifact read failed"),
     })
     if (!(data instanceof Uint8Array)) return yield* failure("artifact_corrupt", "Worktree artifact is corrupt")
-    const captured = data.slice()
+    const captured = Uint8Array.from(data)
     if (captured.byteLength !== record.bytes || ArtifactBlobs.hash(captured) !== record.hash ||
       !matchesMime(captured, record.mime)) return yield* failure("artifact_corrupt", "Worktree artifact is corrupt")
     return captured
@@ -102,7 +102,7 @@ export const storage = Effect.fn("CapabilityArtifacts.storage")(function* (optio
     if (!worktree) return yield* failure("artifact_unavailable", "Worktree artifact authority is unavailable")
     const hash = ArtifactBlobs.hash(input.data)
     const outcome = yield* Effect.tryPromise({
-      try: () => worktree.publish({ registrationID, hash, data: input.data.slice() }),
+      try: () => worktree.publish({ registrationID, hash, data: Uint8Array.from(input.data) }),
       catch: () => failure("artifact_unavailable", "Worktree artifact publication failed"),
     })
     if (outcome !== "published" && outcome !== "existing")

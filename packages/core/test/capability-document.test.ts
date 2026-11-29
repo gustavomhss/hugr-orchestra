@@ -12,6 +12,7 @@ import { CapabilityArtifacts } from "../src/capability/artifact"
 import { CapabilityDocuments } from "../src/capability/document"
 import { CapabilitySheets } from "../src/capability/sheet"
 import { ArtifactWorktreePlacement } from "../src/capability/artifact/worktree-placement"
+import { ArtifactWorktreePlacementTable } from "../src/capability/artifact/worktree-placement.sql"
 import { CapabilityArtifactManagement } from "../src/capability/artifact/management"
 import { CapabilityOperator } from "../src/capability/operator"
 import { ProjectDirectoryTable, ProjectTable } from "../src/project/sql"
@@ -409,6 +410,17 @@ describe("native worktree artifact composition", () => {
         .toMatchObject({ code: "artifact_corrupt" })
       yield* artifacts.cleanup()
       expect((yield* placement.resolve(revision)).state).toBe("worktree")
+      yield* f.database.db.delete(ArtifactWorktreePlacementTable)
+        .where(eq(ArtifactWorktreePlacementTable.artifact_id, revision.id)).run()
+      expect(yield* CapabilityInvocation.withContext(f.binding, artifacts.read(f.context, revision)).pipe(Effect.flip))
+        .toMatchObject({ code: "artifact_unavailable" })
+      expect(yield* f.database.db.transaction((tx) => placement.bind(tx, revision, "native-placement"))).toBe(true)
+      yield* f.database.db.update(CapabilityArtifactTable).set({ placement: "global" })
+        .where(eq(CapabilityArtifactTable.id, revision.id)).run()
+      expect(yield* operators.withRequest(operators.configured, { requestID: randomUUID() },
+        management.content(f.context.sessionID, revision)).pipe(Effect.flip)).toMatchObject({ code: "artifact_unavailable" })
+      yield* f.database.db.update(CapabilityArtifactTable).set({ placement: "worktree" })
+        .where(eq(CapabilityArtifactTable.id, revision.id)).run()
       yield* f.database.db.update(ProjectDirectoryTable).set({ registration_id: "replacement" })
         .where(eq(ProjectDirectoryTable.registration_id, "native-placement")).run()
       expect(yield* CapabilityInvocation.withContext(f.binding, artifacts.read(f.context, revision)).pipe(Effect.flip))

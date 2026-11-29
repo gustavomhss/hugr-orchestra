@@ -1,9 +1,9 @@
 {
   "version": "7",
   "dialect": "sqlite",
-  "id": "4c2523d5-ad2f-40e2-942a-a19e68af9247",
+  "id": "49332d91-a914-421f-9ff3-7b4bf6cecc76",
   "prevIds": [
-    "3924cd21-ad77-475e-9fce-8afefc81cee5"
+    "4c2523d5-ad2f-40e2-942a-a19e68af9247"
   ],
   "ddl": [
     {
@@ -4459,6 +4459,16 @@
       "default": null,
       "generated": null,
       "name": "verification",
+      "entityType": "columns",
+      "table": "capability_artifact"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": "'global'",
+      "generated": null,
+      "name": "placement",
       "entityType": "columns",
       "table": "capability_artifact"
     },

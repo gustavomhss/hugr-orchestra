@@ -607,6 +607,7 @@ export default {
           \`hash\` text NOT NULL,
           \`bytes\` integer NOT NULL,
           \`verification\` text NOT NULL,
+          \`placement\` text DEFAULT 'global' NOT NULL,
           \`metadata\` text NOT NULL,
           \`time_created\` integer NOT NULL,
           CONSTRAINT \`capability_artifact_pk\` PRIMARY KEY(\`id\`, \`revision\`)
