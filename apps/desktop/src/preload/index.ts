@@ -28,6 +28,7 @@ const api: ElectronAPI = {
   restoreActivityQuarantine: (serverURL, request) => ipcRenderer.invoke("activity-restore-quarantine", serverURL, request),
   inspectActivityArm: (serverURL) => ipcRenderer.invoke("activity-inspect-arm", serverURL),
   armActivityQuarantine: (serverURL, request) => ipcRenderer.invoke("activity-arm-quarantine", serverURL, request),
+  attestActivityObject: (serverURL, request) => ipcRenderer.invoke("activity-attest", serverURL, request),
   stopActivityTree: (serverURL, request) => ipcRenderer.invoke("activity-stop-tree", serverURL, request),
   emptyActivityQuarantine: (serverURL) => ipcRenderer.invoke("activity-empty-quarantine", serverURL),
   readActivityQuarantine: (serverURL) => ipcRenderer.invoke("activity-read-quarantine", serverURL),

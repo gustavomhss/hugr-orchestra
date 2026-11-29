@@ -15,6 +15,7 @@ export type Preview = {
   readonly objectIdentity: string
   readonly statement: string
   readonly expiresAt: number
+  readonly request: ActivityAttestation.Request
 }
 
 /** Opaque capability minted only after the injected Native Desktop approval verifier accepts a preview. */
@@ -75,6 +76,7 @@ export function make(ledger: ActivityAttestationLedger.Interface, options?: {
           objectIdentity: input.objectIdentity,
           statement: input.phrase,
           expiresAt: time + ttlMs,
+          request: structuredClone(input),
         }
         const entry = { preview: structuredClone(preview), request: structuredClone(input), evidence: structuredClone(evidence) }
         entries.set(preview.previewID, entry)

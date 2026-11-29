@@ -7,6 +7,8 @@ import type { ActivityRestoreService } from "@orchestra/core/activity-restore"
 import type { ActivityFreezeService } from "@orchestra/core/activity-freeze-service"
 import type { ActivityStopService } from "@orchestra/core/activity-stop-service"
 import type { ActivityQuarantineCustody } from "@orchestra/core/activity-quarantine-custody"
+import type { ActivityAttestationPreview } from "@orchestra/core/activity-attestation-preview"
+import { ActivityAttestation } from "@orchestra/schema/activity-attestation"
 import { ActivityArm } from "@orchestra/schema/activity-arm"
 import { ActivityApply } from "@orchestra/schema/activity-apply"
 import { ActivityRestore } from "@orchestra/schema/activity-restore"
@@ -41,6 +43,7 @@ export async function acquire(
   apply?: ActivityApplyService.Interface,
   claimCredential?: (fingerprint: string) => Promise<void>,
   restore?: ActivityRestoreService.Interface,
+  attestation?: ActivityAttestationPreview.Interface,
 ): Promise<HttpExtension> {
   const frame = new Uint8Array(ActivityPrivateChannel.frameBytes)
   const key = await new Promise<Uint8Array>((resolve, reject) => {
@@ -91,6 +94,7 @@ export async function acquire(
     return ActivityPrivateChannel.signer(key)
   })().finally(() => key.fill(0))
   const custodyNonces = new Map<string, number>()
+  const confirmations = new Map<string, ActivityAttestationPreview.ApprovedConfirmation>()
   let latestTime = 0
   return {
     mount: ActivityPrivateChannel.mount,
@@ -120,9 +124,11 @@ export async function acquire(
         endpoint === ActivityPrivateChannel.emptyStatePath
       const freezePath = endpoint === ActivityPrivateChannel.freezeStatePath || endpoint === ActivityPrivateChannel.freezePreviewPath ||
         endpoint === ActivityPrivateChannel.freezeConfirmPath
-      if (!armPath && !applyPath && !restorePath && !stopPath && !emptyPath && !freezePath) return forbidden()
+      const attestationPath = endpoint === ActivityPrivateChannel.attestPreviewPath || endpoint === ActivityPrivateChannel.attestApprovePath ||
+        endpoint === ActivityPrivateChannel.attestConfirmPath
+      if (!armPath && !applyPath && !restorePath && !stopPath && !emptyPath && !freezePath && !attestationPath) return forbidden()
       if ((armPath && !arm) || (applyPath && !apply) || (restorePath && !restore) || (stopPath && !stop) ||
-        (emptyPath && !custody) || (freezePath && !freeze)) return forbidden()
+        (emptyPath && !custody) || (freezePath && !freeze) || (attestationPath && !attestation)) return forbidden()
       const body = await readBody(request)
       if (body === undefined || !nonce || !await signer.verifyArm("arm-request", endpoint, nonce, mac, body)) return forbidden()
       if (applyPath || restorePath || (emptyPath && claimCredential)) {
@@ -172,6 +178,22 @@ export async function acquire(
           : endpoint === ActivityPrivateChannel.freezePreviewPath
             ? run(decoded, ActivityFreeze.decodeRequest, freeze.preview, ActivityFreeze.decodePreview)
             : run(decoded, ActivityFreeze.decodeConfirm, freeze.confirm, ActivityFreeze.decodeReceipt)
+      ) : attestationPath && attestation ? (
+        endpoint === ActivityPrivateChannel.attestPreviewPath
+          ? run(decoded, ActivityAttestation.decodeRequest, attestation.preview, ActivityAttestation.decodePreview)
+          : endpoint === ActivityPrivateChannel.attestApprovePath
+            ? run(decoded, ActivityAttestation.decodeApprovalRequest, (input) => Effect.gen(function* () {
+              const capability = yield* attestation.approve(input.previewID, { previewID: input.previewID, signature: input.signature })
+              if (!capability || confirmations.has(input.previewID) || confirmations.size >= 64) return false
+              confirmations.set(input.previewID, capability)
+              return true
+            }), (result) => result === true ? Option.some(true) : Option.none(), () => "true")
+            : run(decoded, ActivityAttestation.decodeConfirmRequest, (input) => Effect.gen(function* () {
+              const confirmation = confirmations.get(input.previewID)
+              if (!confirmation) return undefined
+              confirmations.delete(input.previewID)
+              return yield* attestation.confirm(confirmation)
+            }), ActivityAttestation.decodeReceipt)
       ) : undefined
       if (!operation) return forbidden()
       const json = await Effect.runPromise(operation, { signal: request.signal }).catch(() => undefined)

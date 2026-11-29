@@ -3,12 +3,14 @@ import { createServer } from "node:net"
 import { request } from "node:http"
 import { Option } from "effect"
 import { ActivityArm } from "@orchestra/schema/activity-arm"
+import { ActivityAttestation } from "@orchestra/schema/activity-attestation"
 import { ActivityStop } from "@orchestra/schema/activity-stop"
 import { ActivityEmpty } from "@orchestra/schema/activity-empty"
 import { ActivityFreeze } from "@orchestra/schema/activity-freeze"
 import { ActivityApply } from "@orchestra/schema/activity-apply"
 import { ActivityRestore } from "@orchestra/schema/activity-restore"
 import type { ActivityApplyClient, ActivityArmClient, ActivityEmptyClient, ActivityFreezeClient, ActivityRestoreClient, ActivityStopClient } from "./activity-arm-ipc"
+import type { ActivityAttestationClient } from "./activity-attestation-ipc"
 import type { Readable } from "node:stream"
 import { ActivityPrivateChannel } from "@orchestra/schema/activity-private-channel"
 import { clearActivityCustodyEnvironment, type ActivityCustody } from "./activity-custody"
@@ -394,6 +396,37 @@ export async function startOwnedServe(options: {
     }
   }
 
+  const openActivityAttestation = (): ActivityAttestationClient | undefined => {
+    const client = openCustodyActivity("arm")
+    if (!client) return undefined
+    return {
+      isCurrent: client.current,
+      async preview(input, signal) {
+        const decoded = ActivityAttestation.decodeRequest(input)
+        if (Option.isNone(decoded)) return undefined
+        const result = ActivityAttestation.decodePreview(await client.post(ActivityPrivateChannel.attestPreviewPath, JSON.stringify(decoded.value), signal))
+        return Option.isSome(result) && client.current() ? result.value : undefined
+      },
+      async authorize(preview) {
+        const signer = await state.activity
+        if (!signer || !client.current()) return undefined
+        return { previewID: preview.previewID, signature: await signer.signAttestation(preview) }
+      },
+      async approve(previewID, authorization, signal) {
+        const decoded = ActivityAttestation.decodeApprovalRequest(authorization)
+        if (Option.isNone(decoded) || decoded.value.previewID !== previewID) return undefined
+        return client.post(ActivityPrivateChannel.attestApprovePath, JSON.stringify(decoded.value), signal)
+      },
+      async confirm(confirmation, signal) {
+        const decoded = ActivityAttestation.decodeApprovalRequest(confirmation)
+        if (Option.isNone(decoded)) return undefined
+        const result = ActivityAttestation.decodeReceipt(await client.post(ActivityPrivateChannel.attestConfirmPath,
+          JSON.stringify({ previewID: decoded.value.previewID }), signal))
+        return Option.isSome(result) && client.current() ? result.value : undefined
+      },
+    }
+  }
+
   const openActivityStop = (): ActivityStopClient | undefined => {
     if (process.platform !== "win32" &&
       !(process.platform === "linux" && Boolean(env.ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES?.trim()))) return undefined
@@ -611,7 +644,7 @@ export async function startOwnedServe(options: {
     }
   }
 
-  return { url, username: "orchestra", password, listener: { stop }, health: { wait: health }, probeActivityApproval, openActivityArm, openActivityStop, openActivityEmpty, openActivityFreeze, openActivityApply, openActivityRestore }
+  return { url, username: "orchestra", password, listener: { stop }, health: { wait: health }, probeActivityApproval, openActivityArm, openActivityStop, openActivityEmpty, openActivityFreeze, openActivityApply, openActivityRestore, openActivityAttestation }
 }
 
 /** The server a launch uses, from `ORCHESTRA_SIDECAR`: the desktop-owned child unless "shared" asks for the shared daemon. */
