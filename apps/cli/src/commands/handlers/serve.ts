@@ -86,6 +86,8 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
   // Capture the per-launch credentials before an installation can start subprocesses.
   const launchPassword = process.env.ORCHESTRA_SERVER_PASSWORD
   const isolation = Flag.ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES
+  const stopQueryEnabled = process.env.ORCHESTRA_ACTIVITY_STOP_QUERY === "1"
+  delete process.env.ORCHESTRA_ACTIVITY_STOP_QUERY
   delete process.env.ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES
   delete process.env.ORCHESTRA_SERVER_PASSWORD
   delete process.env.ORCHESTRA_SERVER_USERNAME
@@ -125,9 +127,24 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
       const { ActivityFreezeService } = yield* Effect.promise(() => import("@orchestra/core/activity-freeze-service"))
       return ActivityFreezeService.make(database)
     }) : undefined
+    const cohort = { value: undefined as import("@orchestra/core/activity-stop-owned-cohort").ActivityStopOwnedCohort.Service | undefined }
+    if (stopQueryEnabled && (process.platform !== "linux" || !isolation?.trim() || input.privateActivityStopQuery))
+      return yield* Effect.fail(new Error("Activity Stop query requires the isolated owned Linux profile"))
+    const stopQuery = stopQueryEnabled ? yield* Effect.gen(function* () {
+      const { ActivityStopOwnedCohort } = yield* Effect.promise(() => import("@orchestra/core/activity-stop-owned-cohort"))
+      const { ActivityStopQueryComposition } = yield* Effect.promise(() => import("@orchestra/core/activity-stop-query-composition"))
+      const factory: ActivityPrivateChannelServer.StopQueryFactory = ({ sidecarSessionID, humanID, authorizeHuman }) => {
+        if (cohort.value) throw new Error("Activity Stop query cohort already bound")
+        const owned = ActivityStopOwnedCohort.make(database, { ownerID: humanID, instanceID: sidecarSessionID })
+        cohort.value = owned
+        return ActivityStopQueryComposition.make(database, { source: { acquire: owned.acquire, inventory: owned.inventory },
+          authorizeHuman, stopBatch: owned.stopSelectedBatch })
+      }
+      return factory
+    }) : input.privateActivityStopQuery
     const extension = yield* Effect.tryPromise({
       try: (signal) => ActivityPrivateChannelServer.acquire(process.stdin, signal, arm, stop, custody, freeze, apply,
-        undefined, undefined, input.privateActivityStopQuery),
+        undefined, undefined, stopQuery),
       catch: () => new Error("Activity private channel startup failed"),
     })
     if (process.platform === "linux" && isolation !== undefined) {
@@ -137,6 +154,15 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
         catch: () => new Error("Invalid ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES configuration"),
       })
       yield* Effect.addFinalizer(() => Effect.sync(unbind))
+    }
+    if (stopQueryEnabled) {
+      if (!cohort.value) return yield* Effect.fail(new Error("Activity Stop query requires an authenticated Desktop identity"))
+      const { OmniSpawner } = yield* Effect.promise(() => import("@orchestra/core/omni-spawner"))
+      const unbind = yield* Effect.try({
+        try: () => OmniSpawner.bindStopCohort(cohort.value!),
+        catch: () => new Error("Activity Stop query cohort could not be bound"),
+      })
+      yield* Effect.addFinalizer(() => Effect.promise(unbind))
     }
     return extension
   }) : undefined

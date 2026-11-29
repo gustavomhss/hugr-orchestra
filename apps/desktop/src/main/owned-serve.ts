@@ -42,11 +42,26 @@ const FAILURE_TAIL = 15
 // UTF-16 units: even four-byte code points fit within a 16 KiB emitted segment.
 const OUTPUT_SEGMENT = 4096
 
+/** Only a provisioned, packaged Linux Desktop may opt its own sidecar into this profile. */
+export function activityStopQueryOptions(input: {
+  packaged: boolean
+  platform: NodeJS.Platform
+  activation: string | undefined
+  isolation: string | undefined
+  uid: number | undefined
+}) {
+  if (!input.packaged || input.platform !== "linux" || input.activation !== "1" || !input.isolation?.trim() ||
+    !Number.isSafeInteger(input.uid) || input.uid === undefined || input.uid <= 0) return {}
+  const owner = `desktop-local-uid-${input.uid}`
+  return { privateActivityStopQuery: true, privateActivityHumanID: owner, privateActivityOwnerID: owner }
+}
+
 export async function startOwnedServe(options: {
   logger: Logger
   privateActivityApproval?: boolean
   privateActivityHumanID?: string
   privateActivityOwnerID?: string
+  privateActivityStopQuery?: boolean
   custody?: ActivityCustody
   custodyRequired?: boolean
   /** The CLI executable, then any arguments before `serve`. */
@@ -69,6 +84,10 @@ export async function startOwnedServe(options: {
     ORCHESTRA_SERVER_PASSWORD: password,
   }
   clearActivityCustodyEnvironment(env)
+  delete env.ORCHESTRA_ACTIVITY_STOP_QUERY
+  if (process.platform === "linux" && options.privateActivityApproval && options.privateActivityStopQuery &&
+    options.privateActivityHumanID && options.privateActivityOwnerID === options.privateActivityHumanID &&
+    env.ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES?.trim()) env.ORCHESTRA_ACTIVITY_STOP_QUERY = "1"
   const state = {
     child: undefined as DesktopOmni.Spawned | undefined,
     activity: undefined as Promise<ActivityCustody["signer"] | undefined> | undefined,
