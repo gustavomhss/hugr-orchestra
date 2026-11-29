@@ -3,7 +3,6 @@
 // and adapts the JS idioms to it: async iteration over the output, AbortSignal, `await using`. It installs no signal
 // handler and no exit hook: when the host dies, the supervisor stops its trees (ADR-0005 §9).
 "use strict";
-
 const { existsSync, readFileSync } = require("node:fs");
 const { join } = require("node:path");
 
@@ -99,7 +98,6 @@ let native;
 let loadedFrom;
 /** A `run()` or `spawn()` happened: `configure()` is refused from then on. */
 let started = false;
-
 function load() {
   if (native !== undefined) return native;
   const path = addonPath();
@@ -218,7 +216,6 @@ async function* items(stream) {
     stream.detach();
   }
 }
-
 const asyncDispose = Symbol.asyncDispose ?? Symbol.for("Symbol.asyncDispose");
 
 class Child {
@@ -327,7 +324,6 @@ class PtyChild extends Child {
     this.#native.resize(cols, rows);
   }
 }
-
 function start(method, command, args, options) {
   const native = load();
   started = true;
@@ -336,16 +332,13 @@ function start(method, command, args, options) {
   }
   return native[method](command, args ?? [], withEnv(options), cancelOf(options?.signal));
 }
-
 function spawn(command, args, options) {
   const child = start("spawn", command, args, options);
   return child.isPty ? new PtyChild(child) : new PipeChild(child);
 }
-
 function run(command, args, options) {
   return later(() => start("run", command, args, options));
 }
-
 function quarantineOperation(name) {
   return (...args) => later(() => {
     const native = load();
@@ -353,7 +346,6 @@ function quarantineOperation(name) {
     return native[name](...args);
   });
 }
-
 const quarantineProtectedAvailable = (root) => later(async () => {
   const native = load();
   if (typeof native.quarantineProtectedAvailable !== "function") return false;
@@ -379,11 +371,8 @@ const quarantineProtectedDisposeBatch = quarantineProtectedMutation("quarantineP
 const quarantineProtectedRestoreAvailable = () => typeof load().quarantineProtectedRestore === "function";
 const quarantineProtectedDisposeBatchAvailable = () => typeof load().quarantineProtectedDisposeBatch === "function";
 
-// The caller is the already admitted custody host. Capture bytes before scheduling native work.
-const protectedBlobAvailable = () => {
-  const native = load();
-  return ["protectedBlobIdentity", "protectedBlobPublish", "protectedBlobRead"].every((name) => typeof native[name] === "function");
-};
+// Only an admitted custody host can use these operations. Copy bytes before scheduling native work.
+const protectedBlobAvailable = () => ["protectedBlobIdentity", "protectedBlobPublish", "protectedBlobRead"].every((name) => typeof load()[name] === "function");
 const protectedBlobIdentity = quarantineOperation("protectedBlobIdentity");
 const protectedBlobPublish = (root, component, identity, hash, data) => {
   if (!(data instanceof Uint8Array) || data.byteLength > 16 * 1024 * 1024) return Promise.reject(new Error("Invalid protected blob data"));
@@ -404,14 +393,12 @@ const protectedBlobRead = (root, component, identity, hash, bytes) => later(asyn
   if (!Buffer.isBuffer(data) || data.length !== bytes || require("node:crypto").createHash("sha256").update(data).digest("hex") !== hash) throw new Error("Invalid protected blob contents");
   return Buffer.from(data);
 });
-
 const quarantineIdentity = quarantineOperation("quarantineIdentity");
 const quarantineInspect = quarantineOperation("quarantineInspect");
 const quarantineRename = quarantineOperation("quarantineRename");
 const quarantineRenameExclusive = quarantineOperation("quarantineRenameExclusive");
 const quarantineDispose = quarantineOperation("quarantineDispose");
 const quarantineDisposeBatch = quarantineOperation("quarantineDisposeBatch");
-
 const quarantineRenameExclusiveAvailable = () => typeof load().quarantineRenameExclusive === "function";
 const quarantineDisposeAvailable = () => typeof load().quarantineDispose === "function";
 const quarantineDisposeBatchAvailable = () => typeof load().quarantineDisposeBatch === "function";
