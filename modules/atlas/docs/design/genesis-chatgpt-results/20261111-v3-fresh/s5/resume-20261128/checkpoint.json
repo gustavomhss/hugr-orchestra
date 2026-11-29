@@ -30,17 +30,23 @@
   "cli": {
     "original_body_bytes": 12877,
     "custody": "Original body and private transport records unavailable in checked Git objects. Existing descriptions are retained as references.",
-    "next": "Review the new exact CLI L1 candidate with two independent judges; retain the original unlocated body as a separate custody gap.",
+    "next": "Carry the accepted CLI L1 bytes into the next complete S5 native package. The preserved historical L4-only prepare does not bind this body.",
     "new_candidate": {
       "path": "cli-l1/manifest.json",
-      "state": "NEW_UNEVALUATED",
+      "state": "SOURCE_ONLY_PAIRED_PASS",
       "source_population": 162,
-      "body_sha256": "373d2b7d9d11d9bd23b76dbf28bb98d885b7088fcec6b44b2f3876c74dd9b10c",
+      "body_sha256": "0f382c3dfecee0b1173f4f9e70702f3b57308dcb3f34137d980a484fa708cd19",
       "oracle_chronology": {
         "sha256": "31c21f38a3c6f9f66228ab0f68cb15373d79a99f7afc50b24b74895a9cc01f0f",
         "evidence": "Local execution log records the oracle digest at 2026-11-28T15:15:11.761Z, before the candidate producer dispatch at 2026-11-28T15:15:17.928Z. Private transport is retained in its original custody; chronology is not a judgment.",
-        "scope": "Pre-production freeze chronology only; independent review and runtime binding remain outstanding."
-      }
+        "scope": "Pre-production freeze chronology only. The later paired source review has its own exact-body receipt."
+      },
+      "initial_body_sha256": "373d2b7d9d11d9bd23b76dbf28bb98d885b7088fcec6b44b2f3876c74dd9b10c",
+      "source_review": {
+        "path": "cli-l1/review-source-only.json",
+        "sha256": "ed6f9c39f84cbc2311e0d657d3faf188c1fe58d2ccb5e450f64436f117fd71aa"
+      },
+      "native_binding": "NOT_RUN_FOR_THIS_BODY"
     }
   },
   "platform": {

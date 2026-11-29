@@ -1,0 +1,72 @@
+{
+  "schema": "s5-cli-l1-source-review/v1",
+  "state": "SOURCE_ONLY_PAIRED_PASS",
+  "parent_commit": "5e16bb85bb18eccded3acccf3eb4d806e86afd3e",
+  "source_revision": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+  "source_tree": "a522a53e5f046f1758151b0f558531bbded04592",
+  "candidate_body_sha256": "0f382c3dfecee0b1173f4f9e70702f3b57308dcb3f34137d980a484fa708cd19",
+  "body_bytes": 14317,
+  "source_receipt_sha256": "c8f93e3d69215f8b49694aea45af8c3bb6d73aa214ae5544cb8619d15d27b8c8",
+  "inventory_sha256": "4f76af7a6bfa576c5663a526e4e98dbdc7948954a6282b10bd35da3185a61d21",
+  "oracle_sha256": "31c21f38a3c6f9f66228ab0f68cb15373d79a99f7afc50b24b74895a9cc01f0f",
+  "coverage": {
+    "inventory_paths": 162,
+    "verified_literal_excerpts": 31,
+    "prior_entrypoint_paragraphs_reused": 5
+  },
+  "previously_approved": {
+    "path": "review-role-entrypoints.json",
+    "sha256": "42e6160458c843a26963a9864d32582402c0a18972b104df4f6cbf8b8e8ab7e4"
+  },
+  "review_rounds": [
+    {
+      "candidate_body_sha256": "ee5021010356611c93bd19a99859c489b9e0d470b2df4b19e42d076e100f5a64",
+      "J1": {
+        "CONFIG": "REQUEST_EVIDENCE",
+        "COMMAND": "PASS",
+        "TARGET": "PASS",
+        "DIST": "FIX-FIRST",
+        "NAV": "PASS",
+        "preamble": "REQUEST_EVIDENCE"
+      },
+      "J2": {
+        "CONFIG": "PASS",
+        "COMMAND": "PASS",
+        "TARGET": "PASS",
+        "DIST": "FIX-FIRST",
+        "NAV": "REQUEST_EVIDENCE"
+      }
+    },
+    {
+      "candidate_body_sha256": "0f382c3dfecee0b1173f4f9e70702f3b57308dcb3f34137d980a484fa708cd19",
+      "changes": "Distinguished POSIX installer targets from the actual release workflow matrices. Reframed NAV as source navigation with explicit import witnesses. Supplied the exact stop registration code, source tree identity and inventory counts.",
+      "J1": {
+        "reviewer": "/root/platform_terra_execution/cli_batch_j1",
+        "verdict": "PASS",
+        "scope": "source-only L1",
+        "mandatory_findings_open": 0,
+        "rationale": "The supplemental evidence resolves the CONFIG and preamble findings. The DIST wording identifies the release workflow matrices precisely."
+      },
+      "J2": {
+        "reviewer": "/root/platform_terra_execution/cli_batch_j2",
+        "verdict": "PASS",
+        "scope": "source-only CLI L1",
+        "mandatory_findings_open": 0,
+        "rationale": "DIST compares the installer targets to the release workflow. NAV is supported by the supplied additional excerpts and inventory."
+      }
+    }
+  ],
+  "installer_only_targets": [
+    "darwin-x64",
+    "linux-x64",
+    "linux-x64-musl"
+  ],
+  "outside_scope": {
+    "binary_build": "NOT_RUN",
+    "installation": "NOT_RUN",
+    "hosted_cli_execution": "NOT_RUN",
+    "atlas_binding": "NOT_RUN",
+    "registry_publication": "NOT_RUN"
+  },
+  "merge_performed": false
+}

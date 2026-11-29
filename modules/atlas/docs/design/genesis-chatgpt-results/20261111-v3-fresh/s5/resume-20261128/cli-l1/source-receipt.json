@@ -334,6 +334,132 @@
           "git_blob": "10fcad136597cabdf7f3557067220f6c613d2f05"
         }
       ]
+    },
+    {
+      "ref": "R22",
+      "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "path": "apps/cli/distribution/install.sh",
+      "git_blob": "c9cd872894a894587b23cbe4ff2fc4ce9c113688",
+      "source_sha256": "77d2263c6f909ad76b66ffe86ee4beaca4cbe8897ce495e7516a94ae014616a7",
+      "source_bytes": 22170,
+      "lines": [
+        90,
+        136
+      ],
+      "excerpt_sha256": "e9cefdd0326f17456b1a405b30ae8143874691ea86f91b1463c6355780a6038a",
+      "excerpt": "prefix= version= target= archive= digest= rollback=\nwhile [ \"$#\" -gt 0 ]; do\n  [ \"$#\" -ge 2 ] || fail 'every option requires a value'\n  case \"$1\" in\n    --prefix) [ -z \"$prefix\" ] || fail 'duplicate prefix'; prefix=$2 ;;\n    --version) [ -z \"$version\" ] || fail 'duplicate version'; version=$2 ;;\n    --target) [ -z \"$target\" ] || fail 'duplicate target'; target=$2 ;;\n    --archive) [ -z \"$archive\" ] || fail 'duplicate archive'; archive=$2 ;;\n    --sha256) [ -z \"$digest\" ] || fail 'duplicate digest'; digest=$2 ;;\n    --rollback) [ -z \"$rollback\" ] || fail 'duplicate rollback'; rollback=$2 ;;\n    *) fail 'unknown option' ;;\n  esac\n  shift 2\ndone\ncase \"$prefix\" in /*) ;; *) fail 'prefix must be absolute' ;; esac\n[ \"$prefix\" != / ] || fail 'root prefix refused'\ncase \"$prefix\" in */|*//*|*/./*|*/../*|*/.|*/..) fail 'prefix must be normalized' ;; esac\nif [ -n \"$rollback\" ]; then\n  [ -z \"$version$archive$digest\" ] || fail 'rollback cannot include install options'\n  version=$rollback\nelse\n  [ -n \"$archive\" ] && [ \"${#digest}\" -eq 64 ] || fail 'archive and exact SHA-256 required'\n  case \"$digest\" in *[!0-9a-fA-F]*) fail 'invalid SHA-256' ;; esac\n  digest=$(printf '%s' \"$digest\" | tr A-F a-f)\nfi\ncase \"$version\" in ''|[!0-9A-Za-z]*|*[!0-9A-Za-z._+-]*|*..*) fail 'unsafe version' ;; esac\ncase \"$target\" in\n  linux-arm64|linux-x64|linux-x64-baseline|linux-arm64-musl|linux-x64-musl|linux-x64-baseline-musl|darwin-arm64|darwin-x64|darwin-x64-baseline) ;;\n  *) fail 'unsupported POSIX target' ;;\nesac\nos=${target%%-*}; cpu=${target#*-}; cpu=${cpu%%-*}\nhost=$(uname -s)\ncase \"$host\" in Linux) host_os=linux ;; Darwin) host_os=darwin ;; *) fail 'unsupported host' ;; esac\ncase \"$(uname -m)\" in x86_64|amd64) host_cpu=x64 ;; arm64|aarch64) host_cpu=arm64 ;; *) fail 'unsupported host CPU' ;; esac\n[ \"$os-$cpu\" = \"$host_os-$host_cpu\" ] || fail 'target does not match host OS/CPU'\n# Inspect this running shell, not an ldd command's exit status or a loader merely\n# present on disk. A static shell, unreadable/unknown maps, compatibility libc or\n# mixed libc cannot establish an ABI. No prefix or lock has been touched here.\nif [ \"$os\" = linux ]; then\n  host_libc=$(linux_host_libc \"$cpu\" \"$$\") || exit 1\n  case \"$host_libc\" in glibc|musl) ;; *) fail 'cannot determine Linux host libc from loaded process' ;; esac\n  case \"$target\" in *-musl) target_libc=musl ;; *) target_libc=glibc ;; esac\n  [ \"$host_libc\" = \"$target_libc\" ] || fail 'target does not match host libc'\nfi\nif command -v sha256sum >/dev/null 2>&1; then hash() { sha256sum \"$1\" | cut -d ' ' -f 1; }\nelif command -v shasum >/dev/null 2>&1; then hash() { shasum -a 256 \"$1\" | cut -d ' ' -f 1; }\nelse fail 'sha256sum or shasum required'; fi\n"
+    },
+    {
+      "ref": "R22",
+      "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "path": "apps/cli/distribution/install.sh",
+      "git_blob": "c9cd872894a894587b23cbe4ff2fc4ce9c113688",
+      "source_sha256": "77d2263c6f909ad76b66ffe86ee4beaca4cbe8897ce495e7516a94ae014616a7",
+      "source_bytes": 22170,
+      "lines": [
+        374,
+        400
+      ],
+      "excerpt_sha256": "01fa35d692cf9bb443025d6e70eaca9d9d7d7f0f48bca313726510f90963e275",
+      "excerpt": "destination=\"$prefix/versions/$version-$target\"\nif [ -z \"$rollback\" ]; then\n  case \"$archive\" in\n    https://*) curl --fail --silent --show-error --proto '=https' --proto-redir '=https' --tlsv1.2 --location \"$archive\" -o \"$stage/archive\" ;;\n    *://*) fail 'only HTTPS URLs supported' ;;\n    *) case \"$archive\" in /*) ;; *) archive=\"$PWD/$archive\" ;; esac\n       [ -f \"$archive\" ] && [ \"$(hash \"$archive\")\" = \"$digest\" ] || fail 'archive checksum mismatch'; cp \"$archive\" \"$stage/archive\" ;;\n  esac\n  [ \"$(hash \"$stage/archive\")\" = \"$digest\" ] || fail 'archive checksum mismatch'\n  tar -tf \"$stage/archive\" > \"$stage/list\"\n  safe_paths \"$stage/list\"\n  tar -tvf \"$stage/archive\" > \"$stage/types\"\n  awk 'substr($0,1,1)!=\"-\" && substr($0,1,1)!=\"d\" {exit 1}' \"$stage/types\" || fail 'unsafe archive entry type'\n  [ \"$(wc -l < \"$stage/list\")\" = \"$(wc -l < \"$stage/types\")\" ] || fail 'ambiguous archive listing'\n  mkdir \"$stage/payload\"\n  tar -xf \"$stage/archive\" -C \"$stage/payload\"\n  restore_stage_dirs \"$stage\" || fail 'stage permission restoration failed'\n  verify \"$stage/payload\"\n  if [ -e \"$destination\" ] || [ -L \"$destination\" ]; then\n    verify \"$destination\"\n    cmp -s \"$stage/payload/checksums.sha256\" \"$destination/checksums.sha256\" || fail 'immutable version conflict'\n  else mv \"$stage/payload\" \"$destination\"; fi\nelse verify \"$destination\"; fi\n[ -L \"$prefix/bin/orchestra\" ] || ln -s ../current/bin/orchestra \"$prefix/bin/orchestra\"\nln -s \"versions/$version-$target\" \"$stage/current\"\n# BSD and GNU mv need different flags to replace a directory symlink itself.\ncase \"$host\" in Darwin) mv -fh \"$stage/current\" \"$prefix/current\" ;; Linux) mv -fT \"$stage/current\" \"$prefix/current\" ;; esac\n"
+    },
+    {
+      "ref": "R23",
+      "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "path": "apps/cli/script/distribution-npm.ts",
+      "git_blob": "c9011bd06e2ef53d0bd1586b80e873716471189a",
+      "source_sha256": "e5ef3d08cbdcea1d0d7a45c3949bd65dd4c7ac36e74606ec2e70a3b61c03fce4",
+      "source_bytes": 12969,
+      "lines": [
+        12,
+        27
+      ],
+      "excerpt_sha256": "9df1eb11f1b6f0db7d03c1f070fbb3182a1b6888edd87de375c6020d02e87053",
+      "excerpt": "// bytes/identity checks do not protect against authorized concurrent rewrites.\n// Shares docs/specs/runtime-closure/PRODUCER-BOUNDARY.md, including owned-path cleanup.\nexport async function prepareNpmDistribution(input: { payloads: string[]; out: string }) {\n  if (!input.payloads.length) throw new Error(\"At least one verified payload is required\")\n  if ([...input.payloads, input.out].some((path) => !path || path.includes(\"\\0\") || path.split(/[\\\\/]/).includes(\"..\")))\n    throw new Error(\"Unsafe npm distribution location\")\n  if (process.platform === \"win32\") {\n    const { requireOrdinaryWindowsPath } = await import(\"./artifact-windows-root\")\n    ;[...input.payloads, input.out].forEach(requireOrdinaryWindowsPath)\n  }\n  const manifests = []\n  for (const payload of input.payloads) manifests.push(await verifyDistribution(payload))\n  const version = manifests[0]!.version\n  if (manifests.some((manifest) => manifest.version !== version)) throw new Error(\"Payload versions do not match\")\n  const targets = manifests.map((manifest) => manifest.target)\n  if (new Set(targets).size !== targets.length) throw new Error(\"Duplicate payload target\")\n"
+    },
+    {
+      "ref": "R23",
+      "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "path": "apps/cli/script/distribution-npm.ts",
+      "git_blob": "c9011bd06e2ef53d0bd1586b80e873716471189a",
+      "source_sha256": "e5ef3d08cbdcea1d0d7a45c3949bd65dd4c7ac36e74606ec2e70a3b61c03fce4",
+      "source_bytes": 12969,
+      "lines": [
+        108,
+        121
+      ],
+      "excerpt_sha256": "21f078363c377bab525cc362b72011f062a61dd45e3f5163d80b4348fc695f21",
+      "excerpt": "    // before packing so installation preserves the generated wrapper bytes.\n    expected.set(\"cli/bin/orchestra.cjs\", {\n      bytes: Buffer.from(launcher.get(\"orchestra.cjs\")!.bytes.toString(\"utf8\").replace(/^#!([^\\r\\n]*)\\r\\n/, \"#!$1\\n\")),\n      executable: process.platform !== \"win32\",\n    })\n    // The wrapper is the package people install and read, so it carries the repository licence and notice.\n    for (const notice of [\"LICENSE\", \"NOTICE\"])\n      expected.set(`cli/${notice}`, { bytes: Buffer.from(await Bun.file(resolve(import.meta.dirname, \"../../..\", notice)).bytes()), executable: false })\n    expected.set(\"cli/package.json\", { bytes: Buffer.from(JSON.stringify({\n      name: \"@humanguardrail/cli\", version, type: \"module\", license: \"MIT\", repository: repository(),\n      bin: { orchestra: \"./bin/orchestra.cjs\" }, files: [\"bin/orchestra.cjs\", \"LICENSE\", \"NOTICE\"], engines: { node: \">=22\" },\n      optionalDependencies: Object.fromEntries(targets.toSorted().map((target) => [`@humanguardrail/cli-${target}`, version])),\n    }, null, 2)), executable: false })\n    const requireSame = async () => {\n"
+    },
+    {
+      "ref": "R24",
+      "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "path": ".github/workflows/release-cli.yml",
+      "git_blob": "84d12627da5287bea983a759ef4c9553213f2265",
+      "source_sha256": "f3f190c160b884c57e38451792de676f53e9d01f970f4ae8ad59cfe0d8428a4f",
+      "source_bytes": 19743,
+      "lines": [
+        92,
+        99
+      ],
+      "excerpt_sha256": "c3b51c8723f1779626adda0225c244ba468bd2cb3d20539f547945fa09abe62b",
+      "excerpt": "      matrix:\n        include:\n          - { host: ubuntu-latest, target: linux-x64-baseline }\n          - { host: ubuntu-24.04-arm, target: linux-arm64 }\n          - { host: macos-14, target: darwin-arm64 }\n          - { host: macos-15-intel, target: darwin-x64-baseline }\n          - { host: windows-latest, target: windows-x64-baseline }\n          - { host: windows-11-arm, target: windows-arm64 }\n"
+    },
+    {
+      "ref": "R24",
+      "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "path": ".github/workflows/release-cli.yml",
+      "git_blob": "84d12627da5287bea983a759ef4c9553213f2265",
+      "source_sha256": "f3f190c160b884c57e38451792de676f53e9d01f970f4ae8ad59cfe0d8428a4f",
+      "source_bytes": 19743,
+      "lines": [
+        249,
+        259
+      ],
+      "excerpt_sha256": "6df9af46ddd396c3cdd6eb75a9ee645995115e614a17c447fbae61416208e1fb",
+      "excerpt": "      fail-fast: true\n      matrix:\n        include:\n          - host: ubuntu-latest\n            target: linux-x64-baseline-musl\n            cpu: x86_64\n            image: docker.io/library/rust@sha256:ddcfc394ea1f26b4363936ff59ee69c8eedb7b72146477c844d73b85031880ea\n          - host: ubuntu-24.04-arm\n            target: linux-arm64-musl\n            cpu: aarch64\n            image: docker.io/library/rust@sha256:484dce463db97ee3b9c3dbeb82ac48408091573ec2da1ce9ccd84c823642779a\n"
+    },
+    {
+      "ref": "R24",
+      "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "path": ".github/workflows/release-cli.yml",
+      "git_blob": "84d12627da5287bea983a759ef4c9553213f2265",
+      "source_sha256": "f3f190c160b884c57e38451792de676f53e9d01f970f4ae8ad59cfe0d8428a4f",
+      "source_bytes": 19743,
+      "lines": [
+        344,
+        356
+      ],
+      "excerpt_sha256": "a559f90f0891d5bb33e03b2f986e1b75a0ee363ab31d80c02d053b8a2bfd10d6",
+      "excerpt": "  # A publish runs the full distribution bundle at the release SHA.\n  qualify:\n    if: inputs.publish\n    uses: ./.github/workflows/distribution-bundle.yml\n\n  publish:\n    if: inputs.publish\n    needs: [assemble, qualify]\n    runs-on: ubuntu-latest\n    timeout-minutes: 30\n    environment: release\n    permissions:\n      contents: write\n"
+    },
+    {
+      "ref": "R24",
+      "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "path": ".github/workflows/release-cli.yml",
+      "git_blob": "84d12627da5287bea983a759ef4c9553213f2265",
+      "source_sha256": "f3f190c160b884c57e38451792de676f53e9d01f970f4ae8ad59cfe0d8428a4f",
+      "source_bytes": 19743,
+      "lines": [
+        373,
+        387
+      ],
+      "excerpt_sha256": "92015f72472b9ed744049edbe1560bb25c17ec6c044417fff4c6dc5ea19a5f7f",
+      "excerpt": "          set -euo pipefail\n          [ -n \"${NODE_AUTH_TOKEN:-}\" ] || { echo \"RELEASE_NPM_TOKEN_MISSING\" >&2; exit 1; }\n          for package in assembled/npm-packs/humanguardrail-cli-*-\"$VERSION\".tgz; do npm publish \"$package\" --access public --provenance; done\n          npm publish \"assembled/npm-packs/humanguardrail-cli-$VERSION.tgz\" --access public --provenance\n      - name: Create the GitHub release\n        env:\n          GH_TOKEN: ${{ github.token }}\n          SIGN: ${{ inputs.sign }}\n        run: |\n          set -euo pipefail\n          SIGNING_NOTE=\"macOS binaries are signed and notarized; Windows binaries are signed.\"\n          if [ \"$SIGN\" != true ]; then SIGNING_NOTE=\"These binaries are not signed. The installers above never trip Gatekeeper or SmartScreen; a binary downloaded here in a browser can.\"; fi\n          gh release create \"v$VERSION\" --repo \"$GITHUB_REPOSITORY\" --target \"$GITHUB_SHA\" --title \"Orchestra CLI $VERSION\" \\\n            --notes \"Install with \\`npm install -g @humanguardrail/cli\\` or \\`install.sh\\` with an archive and its SHA-256 from SHA256SUMS. $SIGNING_NOTE\" \\\n            assembled/*.tar.gz assembled/SHA256SUMS assembled/install.sh\n"
+    },
+    {
+      "ref": "R25",
+      "commit": "89f3fa7bc9bc05d01fe7849a98a3f0aa7aeb4566",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/checkpoint.json",
+      "git_blob": "4231229fa2228027b5c01942890551f73451c629",
+      "source_sha256": "b82c0c71a7b380a5aba9b4c91b3924db8d9734c5f37aefdf9a9f824b546384b8",
+      "source_bytes": 1484,
+      "lines": [
+        1,
+        14
+      ],
+      "excerpt_sha256": "59b78bf9024d9cc1b43f2801d4fadc59a8c8ddc8ffd207157082b1d936517624",
+      "excerpt": "{\n  \"completion_state\": \"INCOMPLETE_BLOCKED\",\n  \"source_revision\": \"1cde2ff7a71bcf7aecb5d030917b577165135d38\",\n  \"population\": {\n    \"total\": 927,\n    \"cli\": 162,\n    \"omni\": 426,\n    \"platform\": 339\n  },\n  \"preserved\": {\n    \"source_map\": {\n      \"path\": \"source-map.json\",\n      \"sha256\": \"ffb441271b9962cb578c763f68ee8c2126ea12ce5a1cd354e43996866031eda3\",\n      \"byte_length\": 222371\n"
     }
   ]
 }

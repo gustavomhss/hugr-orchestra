@@ -1,17 +1,17 @@
 {
   "schema": "cli-l1-candidate/v1",
-  "status": "PARTIALLY_REVIEWED",
+  "status": "SOURCE_ONLY_PAIRED_PASS",
   "baseline_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
   "baseline_tree": "a522a53e5f046f1758151b0f558531bbded04592",
   "source_population": 162,
   "body_provenance": "new candidate, no claim of recovered original or earlier judgment",
-  "review": "Role and first entrypoints section passed both reviewers. Remaining sections and whole-body criteria require assessment.",
+  "review": "Both reviewers approved the exact CLI L1 source-only artifact. The release, runtime and Atlas gates are separate.",
   "source_receipt": "source observations only, no execution or acceptance",
   "files": [
     {
       "path": "body.md",
-      "byte_length": 14053,
-      "sha256": "441c7e65f48321dd7641e648645ed51b3d8c8c6f188c763a8bfc94ad4ea471d9"
+      "byte_length": 14317,
+      "sha256": "0f382c3dfecee0b1173f4f9e70702f3b57308dcb3f34137d980a484fa708cd19"
     },
     {
       "path": "inventory.json",
@@ -20,8 +20,8 @@
     },
     {
       "path": "source-receipt.json",
-      "byte_length": 91869,
-      "sha256": "d4b20d923c17ab7b286a8733381950b842cfe30cb88d054c171cf7f96bed3561"
+      "byte_length": 106229,
+      "sha256": "c8f93e3d69215f8b49694aea45af8c3bb6d73aa214ae5544cb8619d15d27b8c8"
     }
   ],
   "oracle": {
@@ -35,5 +35,9 @@
   "partial_review": {
     "path": "review-role-entrypoints.json",
     "sha256": "42e6160458c843a26963a9864d32582402c0a18972b104df4f6cbf8b8e8ab7e4"
+  },
+  "source_review": {
+    "path": "review-source-only.json",
+    "sha256": "ed6f9c39f84cbc2311e0d657d3faf188c1fe58d2ccb5e450f64436f117fd71aa"
   }
 }
