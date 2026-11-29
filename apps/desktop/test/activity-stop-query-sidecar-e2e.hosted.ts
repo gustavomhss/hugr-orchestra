@@ -213,7 +213,16 @@ async function child() {
       const value = await session.preview({ ownerID: session.ownerID, query: "query-selected" })
       return value?.selected.some((item) => item.recordID === selected.recordID) &&
         value.kept.some((item) => item.recordID === kept.recordID) ? value : undefined
-    }, "real isolated cohort enrollment")
+    }, "real isolated cohort enrollment").catch(async (error) => {
+      const database = new DatabaseSync(fixtureEnv.ORCHESTRA_DB, { readOnly: true })
+      try {
+        const targets = database.prepare("SELECT target_id, generation, observation FROM activity_action_ledger").all()
+        const response = await fetch(`${owned.url}/api/activity`, {
+          headers: { authorization: `Basic ${Buffer.from(`${owned.username}:${owned.password}`).toString("base64")}` },
+        })
+        throw new Error(`${String(error)}; report=${JSON.stringify(report)}; targets=${JSON.stringify(targets)}; snapshot=${await response.text()}; sidecar=${log.join("\n")}`)
+      } finally { database.close() }
+    })
     assert.equal(preview.selected.length, 1)
     assert.equal(preview.kept.length, 1)
     assert.equal(await window.webContents.executeJavaScript(`window.api.stopActivityQuery(window.fixtureServer, "query-selected")`), undefined,
