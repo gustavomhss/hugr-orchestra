@@ -1,9 +1,9 @@
 //! Blob I/O for root-owned worktrees provisioned by the trusted custody host.
 //! The configured root and all ancestors must be root-owned and protected from untrusted writers.
-//! This module grants no worktree_component authority and is not exposed to model callers.
+//! This module grants no registration authority and is not exposed to model callers.
 //! The trusted host must serialize administrative root, worktree and artifact-directory rotation
 //! with each operation; reopening names detects rotation but is not an atomic name/inode lock.
-//! The component is resolved from a persisted worktree_component by the trusted host, not the caller.
+//! The component is resolved from a persisted registration by the trusted host, not the caller.
 use std::ffi::CString;
 use std::fs::File;
 use std::io::{self, Read, Write};
@@ -152,13 +152,13 @@ fn valid_digest(value: &str) -> bool {
 }
 
 fn directories(root_path: &str, worktree_component: &str) -> io::Result<(OwnedFd, OwnedFd, (u64, u64), OwnedFd)> {
-    if worktree_component.is_empty()
-        || worktree_component.len() > 128
+    if !worktree_component.bytes().next().is_some_and(|byte| byte.is_ascii_alphanumeric())
+        || worktree_component.len() > 64
         || !worktree_component
             .bytes()
-            .all(|byte| byte.is_ascii_alphanumeric() || byte == b'-' || byte == b'_')
+            .all(|byte| byte.is_ascii_alphanumeric() || byte == b'-' || byte == b'_' || byte == b'.')
     {
-        return Err(super::error("invalid worktree_component"));
+        return Err(super::error("invalid worktree component"));
     }
     let (root, dev) = super::root(root_path)?;
     let worktrees = super::child(&root, "worktrees", dev)?;
