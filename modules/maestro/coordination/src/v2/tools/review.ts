@@ -4,6 +4,7 @@ export { analysisStore, rawArtifactPath, reviewBinding } from "./review-binding"
 export { analyzeLane } from "./review-analysis"
 
 import { createHash } from "node:crypto"
+import { isDeepStrictEqual } from "node:util"
 import { and, desc, eq } from "drizzle-orm"
 import { Cause, Context, Effect, Layer, Option, Schema } from "effect"
 import { AgentV2 } from "@orchestra/core/agent"
@@ -25,11 +26,14 @@ import { ReviewReleaseRequestV2 } from "./review-release"
 import { ReviewProbe } from "@orchestra/core/review-toolkit/probe"
 import { ReviewScratch } from "@orchestra/core/review-toolkit/scratch-copy"
 import { AppProcess } from "@orchestra/core/process"
+import type { RelayWorkflowSession } from "@orchestra/core/relay-workflow-session"
 import { SessionSchema, type SessionV2 } from "@orchestra/core/session"
 import { SessionExecution } from "@orchestra/core/session/execution"
+import { SessionTable } from "@orchestra/core/session/sql"
 import { TaskTool } from "@orchestra/core/tool/task"
 import { Tool } from "@orchestra/core/tool/tool"
 import { MaestroEvent } from "@orchestra/schema/maestro-event"
+import type { RelayArm } from "@orchestra/schema/relay-arm"
 import { SessionMessage } from "@orchestra/schema/session-message"
 import { validateWorkContract, workContractSections, type WorkContractValidation } from "../../work-contract"
 import { GovernanceEvidenceV2 } from "../governance/evidence"
@@ -43,6 +47,7 @@ import { MaestroReviewRecords } from "./review-records"
 import { HostedPlanProof } from "./hosted-plan-proof"
 import { ReviewPRRequestV2 } from "./review-pr"
 import { ReviewRoundV2 } from "./review-round"
+import { WorkflowRecordsV2 } from "../workflow/records"
 import { ReviewChecksV2 } from "../workflow/review-checks"
 import { ReviewCardV2 } from "../workflow/review-card"
 import { ReviewFanoutV2 } from "../workflow/review-fanout"
@@ -142,6 +147,7 @@ export function tools(input: {
   readonly permission: PermissionV2.Interface
   readonly sessions: Option.Option<SessionV2.Interface>
   readonly execution: Option.Option<SessionExecution.Interface>
+  readonly workflowHost?: Option.Option<Pick<RelayWorkflowSession.Host, "current">>
   readonly database?: Database.Interface
   readonly global?: Global.Interface
   // Seams over the review toolkit and the seat's stage tool sets; the defaults are the running build's.
@@ -333,11 +339,20 @@ export function tools(input: {
           const repoCI = yield* Effect.promise(() => ReviewRepoCI.capture({
             worktree, base: artifact.baseSHA, head: artifact.headSHA,
           }))
-          const guardBase = plan.revision === "v3" ? plan.workflowBinding?.parameters.SOL_GUARD_BASE : undefined
+          const workflow = plan.revision === "v3" ? plan.workflowBinding : undefined
+          const strict = HostedPlanProof.required(worktree, workflow?.parameters.SOL_GUARD_BASE)
           const expected = HostedPlanProof.digest(validation.checks)
-          if (stage === "plan" && (expected || HostedPlanProof.required(worktree, guardBase)) &&
+          if (stage === "plan" && (expected || strict) &&
               (!expected || !repoCI || !("digest" in repoCI) || repoCI.digest !== expected))
             return yield* new Tool.Failure({ message: "ReviewRequestRejected: hosted-plan-payload-mismatch" })
+          const authorizeHostedCode = stage === "code" && strict && workflow
+            ? hostedCodeReview(services, {
+                host: input.workflowHost, parent, planID: plan.id, workflow, validationID: validation.id, worktree,
+                base: artifact.baseSHA, head: artifact.headSHA,
+                digest: repoCI && "digest" in repoCI ? repoCI.digest : undefined,
+              })
+            : undefined
+          if (authorizeHostedCode) yield* authorizeHostedCode
           // Freeze the Actions evidence alongside the reviewed artifact for every round of analyzer work.
           const hostKey = repoCI === undefined ? "" : `:actions:${"digest" in repoCI ? repoCI.digest : "unavailable"}`
           const lead = leadID(parent.id, params.validationRecordID, stage, ReviewReleaseRequestV2.key(artifact.headSHA + hostKey, release))
@@ -373,12 +388,12 @@ export function tools(input: {
           // stage needs the workers' result to still be the exact tree under review.
           const current =
             planned && scope
-              ? yield* ReviewArtifactsV2.codeArtifact(git, worktree, artifact.baseSHA, scope).pipe(
+              ? ReviewArtifactsV2.codeArtifact(git, worktree, artifact.baseSHA, scope).pipe(
                   Effect.map((next) => next.headSHA === artifact.headSHA),
                   Effect.orElseSucceed(() => false),
                 )
-              : yield* GovernanceEvidenceV2.contextIsCurrent(services, record)
-          if (!current) return "LUCY_ERROR: Error: Review context changed before provider execution"
+              : GovernanceEvidenceV2.contextIsCurrent(services, record)
+          if (!(yield* current)) return "LUCY_ERROR: Error: Review context changed before provider execution"
           const requestID = `bno_review_${lead}_${stage}_${card?.id ?? "unlinked"}`
           const attempt = card ? yield* BoardThread.association(services.db, requestID, card.id).pipe(Effect.orDie) : null
           const sessionID = (key: string) =>
@@ -396,10 +411,17 @@ export function tools(input: {
             ).pipe(Effect.provideService(AppProcess.Service, input.processes)),
           )
           const binding = ReviewBindingV2.reviewBinding({ worktree, diff, cache, lenses: leadLenses, ledger, copies, processes: input.processes })
+          // Analyzers and lead setup can yield before the first provider runs. Recheck both admission boundaries.
+          const authorizeLead = authorizeHostedCode && Effect.gen(function* () {
+            if (!(yield* current))
+              return yield* MaestroToolGate.hold("WORKFLOW_CODE_REVIEW_TARGET_MISMATCH", "The held result tree changed before review.")
+            yield* authorizeHostedCode
+          })
           const port: ReviewFanoutV2.Port = {
             create: (child) =>
-              sessions
-                .create({
+              Effect.gen(function* () {
+                if (child.role === "lead" && authorizeLead) yield* authorizeLead
+                return yield* sessions.create({
                   id: sessionID(child.key),
                   // Children hang under the lead; only the lead answers to Maestro's Session and may record.
                   parentID: child.role === "lead" ? parent.id : lead,
@@ -422,9 +444,11 @@ export function tools(input: {
                     : Effect.void),
                   Effect.map((created) => created.id),
                   Effect.mapError(() => new Tool.Failure({ message: `Session ${parent.id} is not available` })),
-                ),
+                )
+              }),
             run: (child, brief, turn) =>
               Effect.gen(function* () {
+                if (child === lead && turn.key === "entry" && authorizeLead) yield* authorizeLead
                 const promptID = SessionMessage.ID.make(`msg_lucy_review_${sha256(`${child}\0${turn.key}`)}`)
                 yield* sessions
                   .prompt({ id: promptID, sessionID: child, prompt: { text: brief }, delivery: "queue", resume: false })
@@ -619,6 +643,58 @@ export function tools(input: {
     }),
   }
 }
+
+const hostedCodeReview = Effect.fn("MaestroReviewTools.hostedCodeReview")(function* (
+  services: MaestroChainTools.Services,
+  input: {
+    readonly host: Option.Option<Pick<RelayWorkflowSession.Host, "current">> | undefined
+    readonly parent: SessionSchema.Info
+    readonly planID: string
+    readonly workflow: RelayArm.WorkflowDefinition
+    readonly validationID: string
+    readonly worktree: string
+    readonly base: string
+    readonly head: string
+    readonly digest: string | undefined
+  },
+) {
+  const host = input.host && Option.getOrUndefined(input.host)
+  if (!host) return yield* MaestroToolGate.hold("WORKFLOW_NATIVE_HOST_UNBOUND", "The current workflow hold cannot be verified.")
+  const children = yield* services.db.select({ id: SessionTable.id }).from(SessionTable).where(and(
+    eq(SessionTable.parent_id, input.parent.id), eq(SessionTable.project_id, input.parent.projectID),
+  )).all().pipe(Effect.orDie)
+  const matching = yield* Effect.forEach(children, (child) => Effect.gen(function* () {
+    const bound = yield* WorkflowRecordsV2.read(services.db, child.id).pipe(Effect.orElseSucceed(() => undefined))
+    if (!bound || bound.binding.authoritySessionID !== input.parent.id || bound.binding.planRevisionID !== input.planID ||
+        !isDeepStrictEqual(bound.binding.definition, input.workflow)) return
+    const holdsTarget = (hold: Effect.Success<ReturnType<typeof WorkflowRecordsV2.reviewHolds>>[number]) =>
+      hold.executionSessionID === child.id && hold.token === bound.token && !!hold.challenge &&
+      hold.target?.hostedProofRequired && hold.target.validationRecordID === input.validationID && hold.target.resultTree === input.head
+    if (!(yield* WorkflowRecordsV2.reviewHolds(services.db, child.id)).some(holdsTarget)) return
+    const authorized = yield* WorkflowRecordsV2.dispatchValidation(services.db, bound, input.parent.projectID)
+      .pipe(Effect.orElseSucceed(() => undefined))
+    if (authorized !== input.validationID) return
+    const current = yield* host.current(bound).pipe(Effect.orElseSucceed(() => undefined))
+    if (!current || current.token !== bound.token || !isDeepStrictEqual(current.binding, bound.binding) || current.view.state !== "active") return
+    const expected = { position: current.view.position, attempt: current.view.attempt, ledgerSeq: current.view.ledgerSeq }
+    const hold = yield* WorkflowRecordsV2.reviewHoldAt(services.db, { executionSessionID: child.id, token: bound.token, expected })
+    if (!hold || !holdsTarget(hold)) return
+    const pending = current.view.pending?.settlement
+    if (pending && (pending.assistantMessageID !== hold.assistantMessageID || !isDeepStrictEqual(pending.expected, expected))) return
+    const reply = (yield* services.store.entries(child.id).pipe(Effect.orElseSucceed(() => [])))
+      .findLast((entry) => entry.message.type === "assistant")?.message
+    if (reply?.type !== "assistant" || reply.id !== hold.assistantMessageID || !reply.time.completed || reply.error) return
+    return hold
+  }))
+  const holds = matching.filter((hold) => hold !== undefined)
+  if (holds.length !== 1)
+    return yield* MaestroToolGate.hold("WORKFLOW_CODE_REVIEW_TARGET_UNRECORDED", "The exact authorized workflow result has no single current native review hold.")
+  const proof = yield* Effect.promise(() => ReviewRepoCI.capture({ worktree: input.worktree, base: input.base, head: input.head }))
+  if (!proof || !("digest" in proof) || proof.digest !== input.digest || proof.receipt.tree !== input.head)
+    return yield* MaestroToolGate.hold("WORKFLOW_COLD_REVIEW_HOSTED_PROOF_MISSING", "The held result requires the same authenticated hosted C payload.")
+  if (proof.receipt.holdChallenge !== holds[0].challenge)
+    return yield* MaestroToolGate.hold("WORKFLOW_HOSTED_C_CHALLENGE_MISMATCH", "The hosted C payload does not attest the active native hold challenge.")
+})
 
 function workCardRejection(contract: Extract<WorkContractValidation, { status: "HOLD" }>) {
   const offending = contract.reasons.map(

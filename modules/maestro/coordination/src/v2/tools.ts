@@ -51,6 +51,7 @@ import { MaestroReviewEvidenceTools } from "./tools/review-engagement-evidence"
 import { MaestroWorkflowDraftTools } from "./tools/workflow-draft"
 import { MaestroWorkflowTools } from "./tools/workflows"
 import { WorkflowArmV2 } from "./workflow/arm"
+import { MaestroWorkflowHostV2 } from "./workflow/host"
 import { WorkflowRelayV2 } from "./workflow/relay"
 
 /**
@@ -122,6 +123,7 @@ const layer = Layer.effectDiscard(
           permission,
           sessions: yield* GovernanceBackgroundV2.Sessions,
           execution: yield* MaestroReviewTools.Execution,
+          workflowHost: yield* MaestroWorkflowHostV2.Capture,
           processes: yield* AppProcess.Service,
         }),
         ...MaestroReviewCheckTools.tools({ gate, permission, processes: yield* AppProcess.Service }),
@@ -218,6 +220,7 @@ export const node = makeLocationNode({
     SkillV2.node,
     GovernanceBackgroundV2.sessionsNode,
     MaestroReviewTools.executionNode,
+    MaestroWorkflowHostV2.captureNode,
     ArsenalObservations.node,
     ResearchAllowance.node,
     ResearchRecords.node,
