@@ -158,7 +158,11 @@ export const run = Effect.fn("CodeIndexQuery.run")(function* (ctx: Context, inpu
     },
   }
   return result
-}, Effect.scoped)
+}, (attempt, ctx) => {
+  const query = Effect.scoped(attempt)
+  // Apple's SQLite can invalidate an open vnode. Reopen and revalidate the whole prepared snapshot.
+  return ctx.readOnly ? CodeIndexStore.retryInvalidated(query) : query
+})
 
 // Every path the caller names is resolved against the worktree; one that leaves it is reference_invalid (J2.12).
 function normalize(root: string, query: CodeIndex.CodeQuery): CodeIndex.CodeQuery | undefined {
