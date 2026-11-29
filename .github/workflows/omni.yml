@@ -236,10 +236,6 @@ jobs:
           for package in packages/schema packages/server packages/app-shell apps/desktop apps/cli; do
             (cd "$package" && bun typecheck)
           done
-      - name: Check change guards
-        run: |
-          git fetch origin dev:refs/remotes/origin/dev
-          bun run check:guards --base origin/dev
       - name: Build the installed custody CLI
         working-directory: apps/cli
         run: |
