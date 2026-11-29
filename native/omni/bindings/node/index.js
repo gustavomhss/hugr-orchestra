@@ -220,7 +220,6 @@ const asyncDispose = Symbol.asyncDispose ?? Symbol.for("Symbol.asyncDispose");
 class Child {
   #native;
   #exit;
-
   constructor(native) {
     this.#native = native;
       this.#exit = native.exited();
@@ -288,7 +287,6 @@ class Child {
       return native.stopSelectedBatch(targets.map((target) => target.child.#native), targets.map((target) => target.member));
     });
   }
-
   observeTree() {
     return later(() => typeof this.#native.observeTree === "function"
       ? this.#native.observeTree()
