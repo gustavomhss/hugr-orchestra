@@ -627,6 +627,7 @@
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1",
     "bun-pty": "0.4.9",
+    "chokidar": "3.6.0",
     "clawpdf": "0.3.2",
     "cross-spawn": "catalog:",
     "diff": "catalog:",
