@@ -74,3 +74,26 @@ test("validates the complete batch and the durable partial complement within the
     expect(yield* Effect.promise(() => ledger.finish(retry!, "invalid" as "unknown").then(() => false, () => true))).toBe(true)
   }).pipe(Effect.provide(Database.layerFromPath(path.join(directory.path, "stop.sqlite"))), Effect.scoped))
 })
+
+test("rejects noncanonical, unauthorized, and inconsistent inputs without reserving other targets", async () => {
+  await using directory = await tmpdir()
+  await Effect.runPromise(Effect.gen(function* () {
+    const database = yield* Database.Service
+    const actions = yield* ActivityActionLedger.make
+    const a = yield* actions.record(observation("tree-a", "1:1"))
+    const b = yield* actions.record({ ...observation("tree-b", "2:2"), eligible: ["suspend"] })
+    const ledger = ActivityStopReservation.make(database)
+    const item = entry("tree-a", "1:1", a.generation)
+    const request = { scope, humanID: "human", targets: [item] }
+    for (const invalid of [
+      { ...request, humanID: " " },
+      { ...request, targets: [{ ...item, generation: "2" }] },
+      { ...request, targets: [{ ...item, members: ["1:1", "1:1"] }] },
+      { ...request, targets: [{ ...item, members: ["9:9"] }] },
+      { ...request, targets: [entry("tree-b", "2:2", b.generation), item] },
+      { ...request, targets: [item, entry("tree-b", "2:2", b.generation)] },
+      { ...request, targets: [item, item] },
+    ]) expect(yield* Effect.promise(() => ledger.reserve(invalid))).toBeUndefined()
+    expect(yield* Effect.promise(() => ledger.reserve(request))).toBeDefined()
+  }).pipe(Effect.provide(Database.layerFromPath(path.join(directory.path, "stop.sqlite"))), Effect.scoped))
+})
