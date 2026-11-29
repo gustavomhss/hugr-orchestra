@@ -294,7 +294,8 @@ async function parent() {
       process.execPath, join(desktop, "test/activity-sheet-producer.hosted.ts"), producerRoot, worktree, main,
       projectID, "installed-artifact", socketPath, String(uid)], { stdin: "pipe", stdout: "pipe", stderr: "pipe",
       env: { PATH: process.env.PATH, HOME: producerRoot, CI: "true", HUGR_OMNI_ADDON: addon, HUGR_OMNI_SUPERVISOR: supervisor } })
-    producer.stdin.end(producerKey)
+    producer.stdin.write(producerKey)
+    producer.stdin.end()
     producerKey.fill(0)
     const [producerOutput, producerError] = await Promise.all([new Response(producer.stdout).text(), new Response(producer.stderr).text()])
     assert.equal(await producer.exited, 0, `ordinary UID sheet producer failed: ${producerError}`)
