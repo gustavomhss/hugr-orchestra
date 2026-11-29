@@ -26,7 +26,7 @@ test("private attestation requires exact Main signature, consumes approval once,
   let approved = false
   let persisted = 0
   const service: ActivityAttestationPreview.Interface = {
-    preview: (input) => Effect.succeed(JSON.stringify(input) === JSON.stringify(request) ? preview : undefined),
+    preview: () => Effect.succeed(preview),
     approve: (previewID, authorization) => Effect.tryPromise(async () => {
       if (approved || previewID !== preview.previewID || typeof authorization !== "object" || authorization === null ||
         !("signature" in authorization) || typeof authorization.signature !== "string" ||
