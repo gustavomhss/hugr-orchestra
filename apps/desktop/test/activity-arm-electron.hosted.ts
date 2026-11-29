@@ -693,7 +693,7 @@ async function runPackagedActivity(input: {
   const profileHome = await mkdtemp("/tmp/activity-")
   await chown(profileHome, input.uid, input.gid)
   const app = Bun.spawn([python, "-c", input.launcher, input.credential, String(input.uid), String(input.gid), input.executable,
-    "--ozone-platform=wayland", "--use-gl=angle", "--use-angle=swiftshader",
+    "--ozone-platform=wayland", "--disable-gpu",
     "--remote-debugging-address=127.0.0.1", "--remote-debugging-port=0"], {
     cwd: profileHome, stdout: "inherit", stderr: "pipe", env: {
       PATH: process.env.PATH, HOME: profileHome, TMPDIR: profileHome, LANG: "C.UTF-8", DBUS_SESSION_BUS_ADDRESS: process.env.DBUS_SESSION_BUS_ADDRESS,
@@ -719,7 +719,10 @@ async function runPackagedActivity(input: {
     const renderer = await exercisePackagedMonitor({
       endpoint: `http://127.0.0.1:${port}`, artifactHash: input.artifactHash,
       async capture(name) {
-        await writeFile(join(input.evidenceDir, name), await westonPng(input.window))
+        const image = await westonPng(input.window)
+        if (name !== "monitor-at-failure.png" && !/\bMonitor\b/i.test(await readWestonText(image, "txt"))) return false
+        await writeFile(join(input.evidenceDir, name), image)
+        return true
       },
       pairID: attestCopyPairID, commitSHAs: input.expectedAttestation.commitSHAs, statement: input.expectedAttestation.phrase,
       async nativeDialog(mode, trigger) {
@@ -751,7 +754,7 @@ async function runPackagedActivity(input: {
           await writeFile(join(input.evidenceDir, "monitor-native-" + type + ".png"), modal.image)
         }
         await run("xdotool", ["mousemove", "--window", input.window, String(modal.location.x),
-          String(modal.location.y), "click", "1"])
+          String(modal.location.y), "sleep", "0.2", "click", "1"])
         if (step === 5) {
           await waitFor("persisted attestation after affirmative native input", async () => {
             const ledger = new Database(input.database, { readonly: true })
@@ -1554,10 +1557,15 @@ async function westonPng(window: string) {
   return png
 }
 
-async function nativeActivityButton(image: Uint8Array, label: string, mode: "cancel" | "confirm") {
-  const ocr = Bun.spawn(["tesseract", "stdin", "stdout", "--psm", "11", "tsv"], { stdin: image, stdout: "pipe", stderr: "ignore" })
+async function readWestonText(image: Uint8Array, format: "txt" | "tsv") {
+  const ocr = Bun.spawn(["tesseract", "stdin", "stdout", "--psm", "11", format], { stdin: image, stdout: "pipe", stderr: "ignore" })
   const output = await new Response(ocr.stdout).text()
-  assert.equal(await ocr.exited, 0, "could not read the native dialog controls")
+  assert.equal(await ocr.exited, 0, "could not read the hosted Wayland display")
+  return output
+}
+
+async function nativeActivityButton(image: Uint8Array, label: string, mode: "cancel" | "confirm") {
+  const output = await readWestonText(image, "tsv")
   const words = output.split("\n").flatMap((line) => {
     const fields = line.split("\t")
     const word = fields[11]?.trim()

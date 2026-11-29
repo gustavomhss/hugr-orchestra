@@ -30,7 +30,7 @@ export async function exercisePackagedMonitor(input: {
   pairID: string
   commitSHAs: readonly string[]
   statement: string
-  capture: (name: string) => Promise<void>
+  capture: (name: string) => Promise<boolean>
   nativeDialog: (mode: DialogMode, trigger: () => Promise<void>) => Promise<void>
 }) {
   const endpoint = new URL(input.endpoint)
@@ -74,13 +74,18 @@ export async function exercisePackagedMonitor(input: {
     await cdp.send("Input.dispatchMouseEvent", { type: "mouseReleased", ...position, button: "left", buttons: 0, clickCount: 1 })
   }
 
+  async function openNativeConfirmation(description: string, expression: string) {
+    await waitFor(description, () => evaluate<boolean>('(() => { const button = ' + expression +
+      '; if (!(button instanceof HTMLButtonElement) || button.disabled) return; button.click(); return true })()'))
+  }
+
   async function screenshot(name: string, focus: string) {
     await evaluate(`(() => {
       const section = ${focus}
       section?.scrollIntoView({ block: "center", behavior: "instant" })
     })()`)
     await Bun.sleep(150)
-    return input.capture(name).then(() => name, (error: unknown) => {
+    return input.capture(name).then((captured) => captured ? name : undefined, (error: unknown) => {
       console.warn(`Packaged screenshot ${name} unavailable`, error)
       return undefined
     })
@@ -96,7 +101,7 @@ export async function exercisePackagedMonitor(input: {
 
   async function move(direction: "move" | "restore", mode: DialogMode, expectedState: string) {
     const action = direction === "move" ? "activity-move" : "activity-move-restore"
-    await input.nativeDialog(mode, () => click(`${direction} control for the exact workbook`,
+    await input.nativeDialog(mode, () => openNativeConfirmation(`${direction} control for the exact workbook`,
       `(${artifactRow})?.querySelector('[data-testid="${action}"]')`))
     const feedback = mode === "cancel"
       ? `text === ${JSON.stringify(moveCancelled)}`
@@ -189,7 +194,7 @@ export async function exercisePackagedMonitor(input: {
     })()`))
     assert.equal(pair.id, input.pairID)
     const statement = await attestationClaim()
-    const confirm = () => click("Open native confirmation", button(attestationSection, "Open native confirmation"))
+    const confirm = () => openNativeConfirmation("Open native confirmation", button(attestationSection, "Open native confirmation"))
     await input.nativeDialog("cancel", confirm)
     const cancelledAttestation = await waitFor("cancelled attestation renderer result", () =>
       evaluate<string>(status(attestationSection, `text === ${JSON.stringify(attestationCancelled)}`)))
