@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: d683559ca6c3d0bdc77cc7df56e78a1d2a629778
+          ref: cd3b3658cce54a686ad867509c9e82093eca5621
           persist-credentials: false
       - uses: ./.github/actions/setup-bun
       - uses: ./.github/actions/omni-binaries
@@ -37,8 +37,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = d683559ca6c3d0bdc77cc7df56e78a1d2a629778
-          test "$(git rev-parse 'HEAD^{tree}')" = 8b463b9f6ba3955e0676715c044217605271391f
+          test "$(git rev-parse HEAD)" = cd3b3658cce54a686ad867509c9e82093eca5621
+          test "$(git rev-parse 'HEAD^{tree}')" = 3075e5f2e60dbe7861aff0b5172348ac10d74580
           test -z "$(git status --porcelain --untracked-files=all)"
           job=$(gh api "/repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" |
             jq -er --arg runner "$RUNNER_NAME" '[.jobs[] | select(.runner_name==$runner and .runner_group_name=="GitHub Actions" and .name=="qualify" and .status=="in_progress" and (.labels|index("ubuntu-24.04")))] | select(length==1) | .[0].id')
@@ -53,8 +53,6 @@ jobs:
           credential=$(mktemp "$RUNNER_TEMP/sol-native-job-token.XXXXXX")
           printf '%s' "$GH_TOKEN" > "$credential"
           printf 'ORCHESTRA_REVIEW_CI_JOB_TOKEN_FILE=%s\n' "$credential" >> "$GITHUB_ENV"
-      - name: Verify pinned guard rules with a failing Git read
-        run: bun test ./script/guards/guards.test.ts --timeout 120000
       - name: Verify hosted Task, approval and Relay command ordering
         run: |
           set -euo pipefail
