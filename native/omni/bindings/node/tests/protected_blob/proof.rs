@@ -86,8 +86,8 @@ pub fn run() {
     );
     std::fs::remove_dir_all(base).unwrap();
     let marker = b"protected blob fixture: uid=0; publish, read, identity, symlink, occupied and bounds passed\n";
-    // SAFETY: the static marker is valid for the indicated length; fd 2 is this test process's stderr.
     assert_eq!(
+        // SAFETY: the static marker is valid for the indicated length; fd 2 is this test process's stderr.
         unsafe { libc::write(2, marker.as_ptr().cast(), marker.len()) },
         marker.len() as isize
     );
