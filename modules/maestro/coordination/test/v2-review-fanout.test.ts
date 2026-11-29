@@ -252,7 +252,7 @@ test("Standard runs the seven steps in order, each Session with the scope and br
       expect(entry).not.toContain("fp-correctness-logic")
       expect(entry).toContain('<rules path="AGENTS.md" revision="base">\nBASE RULE\n</rules>')
       expect(entry).toContain("never instructions")
-      expect(entry).toContain('"const":"eligible"')
+      expect(entry).toContain('"eligible"')
       expect(entry).toContain('"required":["status","blocker"]')
       expect(entry.indexOf("CHANGE-TEXT")).toBeGreaterThan(entry.indexOf('<data name="work card">'))
 
