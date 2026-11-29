@@ -234,6 +234,7 @@ test.skipIf(process.platform !== "linux")("hosted code review requires its exact
     const directory = yield* worktree
     const receipts = yield* worktree
     let created = 0
+    const unusedRevert = () => Effect.die("Review admission does not revert a Session")
     yield* exercise(directory, receipts).pipe(Effect.provide(Layer.mergeAll(
       toolsLayer(directory), AppNodeBuilder.build(AppProcess.node),
       Layer.mock(AgentV2.Service, { get: (id) => Effect.succeed(id === AgentV2.defaultID ? AgentV2.Info.empty(id) : undefined) }),
@@ -244,7 +245,7 @@ test.skipIf(process.platform !== "linux")("hosted code review requires its exact
           created++
           return Effect.fail(new SessionV2.NotFoundError({ sessionID: input.id ?? SessionV2.ID.make("ses_fixture_lucy") }))
         }),
-        revert: () => Effect.die("Review admission does not revert a Session"),
+        revert: { stage: unusedRevert, clear: unusedRevert, commit: unusedRevert },
       }),
     )))
     expect(created).toBe(1)
