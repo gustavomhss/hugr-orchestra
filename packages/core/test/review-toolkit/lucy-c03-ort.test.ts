@@ -62,10 +62,10 @@ qualify("ORT 99.3.0 evaluates trusted offline fixtures or names an unsupported p
           "-XX:-UseBASE64Intrinsics", "-cp", path.join(payload.directory, "*"), "org.ossreviewtoolkit.cli.OrtMainKt", "evaluate",
           "--ort-file", input, "--rules-file", fixture("rules.kts")], cwd: temp.path, env,
         commandEnvironment: { ORT_CONFIG_DIR: temp.path }, write: [], acquire: false })
-      expect(launch.env.ORT_CONFIG_DIR).toBe(temp.path)
       const scratch = launch.env.TMPDIR
       if (!scratch) throw new Error("ORT sandbox scratch unavailable")
       const childEnv = Object.fromEntries(Object.entries(launch.env).filter((entry): entry is [string, string] => entry[1] !== undefined))
+      expect(childEnv.ORT_CONFIG_DIR).toBe(temp.path)
       // Both JVM system properties and ORT's own runtime data stay in the sandbox's disposable writable directory.
       return yield* ResearchProcess.run({ command: launch.command, args: launch.args, cwd: temp.path,
         env: { ...childEnv, ORT_DATA_DIR: scratch, JDK_JAVA_OPTIONS: `"-Djava.io.tmpdir=${scratch}" "-Duser.home=${scratch}"` },
