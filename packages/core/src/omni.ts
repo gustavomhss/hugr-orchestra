@@ -121,6 +121,35 @@ export async function quarantineLinuxProtected(root: string): Promise<ProtectedQ
   }
 }
 
+export type ProtectedBlob = {
+  identity: (input: { worktreeComponent: string }) => Promise<string>
+  publish: (input: { worktreeComponent: string; expectedIdentity: string; hash: string; data: Uint8Array }) =>
+    Promise<"stored" | "existing" | "unknown">
+  read: (input: { worktreeComponent: string; expectedIdentity: string; hash: string; bytes: number }) => Promise<Uint8Array>
+}
+
+/** The root is supplied only by the previously admitted administrator custody host. */
+export async function protectedBlobLinux(root: string): Promise<ProtectedBlob | undefined> {
+  if (process.platform !== "linux" || process.geteuid?.() !== 0) return undefined
+  const candidate = await load() as Binding & {
+    protectedBlobAvailable?: () => boolean
+    protectedBlobIdentity?: (root: string, component: string) => Promise<string>
+    protectedBlobPublish?: (root: string, component: string, identity: string, hash: string, data: Uint8Array) => Promise<"stored" | "existing" | "unknown">
+    protectedBlobRead?: (root: string, component: string, identity: string, hash: string, bytes: number) => Promise<Uint8Array>
+  }
+  if (typeof candidate.protectedBlobAvailable !== "function" || !candidate.protectedBlobAvailable() ||
+    typeof candidate.protectedBlobIdentity !== "function" || typeof candidate.protectedBlobPublish !== "function" ||
+    typeof candidate.protectedBlobRead !== "function") return undefined
+  const identity = candidate.protectedBlobIdentity
+  const publish = candidate.protectedBlobPublish
+  const read = candidate.protectedBlobRead
+  return {
+    identity: (input) => identity(root, input.worktreeComponent),
+    publish: (input) => publish(root, input.worktreeComponent, input.expectedIdentity, input.hash, input.data),
+    read: (input) => read(root, input.worktreeComponent, input.expectedIdentity, input.hash, input.bytes),
+  }
+}
+
 type DisposeBatch = (items: readonly { path: string; identity: string }[]) => Promise<"accepted" | "refused" | "unknown">
 
 /** The supported native operation pins the whole batch before disposing any item. */

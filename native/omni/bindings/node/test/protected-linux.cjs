@@ -1,6 +1,7 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
+const crypto = require("node:crypto");
 const native = require("../index.js");
 native.configure({ addon: process.argv[2] });
 
@@ -12,6 +13,18 @@ native.configure({ addon: process.argv[2] });
     for (const dir of ["worktrees", "worktrees/one", "worktrees/one/.turbo", "quarantine"]) {
       fs.mkdirSync(path.join(root, dir), { mode: 0o700 });
     }
+    fs.mkdirSync(path.join(root, "worktrees/one/.orchestra-artifacts"), { mode: 0o700 });
+    assert.equal(native.protectedBlobAvailable(), true);
+    const pin = await native.protectedBlobIdentity(root, "one");
+    const data = Buffer.from("hello");
+    const hash = crypto.createHash("sha256").update(data).digest("hex");
+    assert.equal(await native.protectedBlobPublish(root, "one", pin, hash, data), "stored");
+    assert.equal(await native.protectedBlobPublish(root, "one", pin, hash, data), "existing");
+    assert.deepEqual(await native.protectedBlobRead(root, "one", pin, hash, 5), data);
+    await assert.rejects(native.protectedBlobPublish(root, "one", pin, hash, Buffer.from("other")));
+    await assert.rejects(native.protectedBlobRead(root, "one", pin, hash, 4));
+    await assert.rejects(native.protectedBlobRead(root, "one", "0:0", hash, 5));
+    await assert.rejects(native.protectedBlobRead(root, "one", pin, hash, 16 * 1024 * 1024 + 1));
     const source = path.join(root, "worktrees/one/.turbo");
     const destination = path.join(root, "quarantine", "q-" + "d".repeat(64));
     fs.writeFileSync(path.join(source, "retained"), "content");
