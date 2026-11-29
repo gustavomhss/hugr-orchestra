@@ -1,7 +1,10 @@
 export * as WorkflowNativeJob from "./native-job"
 
 import { Effect, Option, Schema } from "effect"
+import { lstat } from "node:fs/promises"
+import path from "node:path"
 import { RelayWorkflowBinding } from "@orchestra/core/relay-workflow-binding"
+import { ReviewBoundedFile } from "@orchestra/core/review-toolkit/bounded-file"
 
 const decodeJob = Schema.decodeUnknownOption(Schema.Struct({
   id: Schema.Int,
@@ -34,10 +37,25 @@ export const check = Effect.fn("WorkflowNativeJob.check")(function* (input: JobI
     !/^[1-9]\d*$/.test(input.job)
   ) return yield* unavailable
 
+  const headers = new Headers({ Accept: "application/vnd.github+json" })
+  const tokenFile = process.env.ORCHESTRA_REVIEW_CI_JOB_TOKEN_FILE
+  if (tokenFile !== undefined) {
+    const temporary = process.env.RUNNER_TEMP
+    if (!temporary || !path.isAbsolute(temporary) || !path.isAbsolute(tokenFile)) return yield* unavailable
+    const relative = path.relative(temporary, tokenFile)
+    const credential = yield* ReviewBoundedFile.read(temporary, relative, 1024, () => Effect.void)
+    if (!credential.ok) return yield* unavailable
+    const info = yield* Effect.tryPromise({ try: () => lstat(tokenFile), catch: () => unavailable })
+    if (!info.isFile() || (info.mode & 0o077) !== 0) return yield* unavailable
+    const token = new TextDecoder().decode(credential.bytes).trim()
+    if (!/^[A-Za-z0-9_.-]{20,1024}$/.test(token)) return yield* unavailable
+    headers.set("Authorization", `Bearer ${token}`)
+  }
+
   const actual = yield* Effect.tryPromise({
     try: async () => {
       const response = await fetch(`https://api.github.com/repos/${repository}/actions/jobs/${input.job}`, {
-        headers: { Accept: "application/vnd.github+json" },
+        headers,
         redirect: "error",
         signal: AbortSignal.timeout(8_000),
       })
