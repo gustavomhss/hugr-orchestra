@@ -37,7 +37,7 @@ describe("test shard planner", () => {
         if (name === "@orchestra/script")
           expect(selected).toEqual([platform === "linux" ? "packages-libs" : `windows-${name.slice("@orchestra/".length)}`])
         if (name === "@orchestra/maestro")
-          expect(selected).toEqual(platform === "linux" ? ["packages-libs"] : Array.from({ length: maestroWindows }, (_, index) => `windows-maestro-${index + 1}`))
+          expect(selected).toEqual(platform === "linux" ? ["packages-maestro-1"] : Array.from({ length: maestroWindows }, (_, index) => `windows-maestro-${index + 1}`))
         if (name === "@orchestra/future-package") expect(selected).toEqual([platform === "linux" ? "packages-libs" : "windows-libs"])
       }
     }
@@ -46,7 +46,7 @@ describe("test shard planner", () => {
   test("dedicated lanes preserve package filters and partition Linux HttpApi", () => {
     const linux = packageLanes("linux", "ubuntu-24.04")
     expect(linux.map((lane) => lane.part)).toEqual([
-      "packages-app", "packages-cli", "packages-atlas", "packages-relay", "packages-desktop-bun-1", "packages-desktop-bun-2", "packages-desktop-bun-3", "packages-desktop-node", "packages-libs", "gates", "httpapi-1", "httpapi-2", "sandbox",
+      "packages-app", "packages-cli", "packages-atlas", "packages-relay", "packages-desktop-bun-1", "packages-desktop-bun-2", "packages-desktop-bun-3", "packages-desktop-node", "packages-maestro-1", "packages-libs", "gates", "httpapi-1", "httpapi-2", "sandbox",
     ])
     expect(linux.filter((lane) => "httpapi" in lane && lane.httpapi).map((lane) => "httpapiShard" in lane ? lane.httpapiShard : undefined)).toEqual(["1/2", "2/2"])
     const windows = packageLanes("windows", "windows-latest") as { part: string; filters?: string; budget?: number }[]
@@ -250,7 +250,7 @@ describe("test shard planner", () => {
     expect(workflow).toContain("timeout-minutes: ${{ matrix.budget && 12 || 8 }}")
   })
 
-  test("Windows Maestro keeps currency alone and covers every other discovered file exactly once", () => {
+  test("Maestro covers every discovered file once and Windows keeps currency alone", () => {
     const timings = JSON.parse(readFileSync(new URL("../src/test-timings.json", import.meta.url), "utf8")) as Timings
     const directory = "modules/maestro/coordination"
     const files = [...new Bun.Glob("**/*.test.ts").scanSync({ cwd: fileURLToPath(new URL("../../../modules/maestro/coordination/test/", import.meta.url)), onlyFiles: true })]
@@ -260,6 +260,9 @@ describe("test shard planner", () => {
     expect(packageShards(timings, directory, "windows")).toBe(bins.length)
     expect(bins.length).toBeGreaterThan(2)
     expect(packageShards(timings, directory, "linux")).toBe(1)
+    const linuxBins = plannedBins(timings, directory, "linux")
+    expect(linuxBins).toHaveLength(1)
+    expect(linuxBins[0]?.names.toSorted()).toEqual(files)
     expect(bins[0]?.names).toEqual([currency])
     expect(bins.slice(1).every((bin) => bin.names.length > 0)).toBe(true)
     expect(bins.flatMap((bin) => bin.names).toSorted()).toEqual(files)
@@ -313,7 +316,7 @@ describe("test shard planner", () => {
     expect(workflow).toContain("timeout-minutes: ${{ matrix.budget && 12 || 8 }}")
   })
 
-  test("Linux package matrix remains exactly the pre-split contract", () => {
+  test("Linux package matrix gives Maestro a dedicated lane within the default budget", () => {
     const common: { name: "linux"; host: string } = { name: "linux", host: "fixture-host" }
     const expected = [
       { ...common, part: "packages-app", label: "app", turbo: true, filters: "--filter=@orchestra/app", electron: true },
@@ -322,7 +325,8 @@ describe("test shard planner", () => {
       { ...common, part: "packages-relay", label: "relay", turbo: true, filters: "--filter=@orchestra/relay" },
       ...[1, 2, 3].map((index) => ({ ...common, part: `packages-desktop-bun-${index}`, label: `desktop Bun ${index}/3`, turbo: true, filters: "--filter=@orchestra/desktop", desktop: "bun", desktopShard: `${index}/3`, electron: true })),
       { ...common, part: "packages-desktop-node", label: "desktop Node", turbo: true, filters: "--filter=@orchestra/desktop", desktop: "node", electron: true },
-      { ...common, part: "packages-libs", label: "other packages", turbo: true, filters: "--filter=!@orchestra/core --filter=!@orchestra/cli --filter=!@orchestra/app --filter=!@orchestra/server --filter=!@orchestra/sdk-next --filter=!@orchestra/client --filter=!@orchestra/tui --filter=!@orchestra/session-ui --filter=!@orchestra/atlas-boundary --filter=!@orchestra/relay --filter=!@orchestra/desktop", electron: true },
+      { ...common, part: "packages-maestro-1", label: "maestro 1/1", turbo: true, filters: "--filter=@orchestra/maestro", maestroShard: "1/1", electron: true },
+      { ...common, part: "packages-libs", label: "other packages", turbo: true, filters: "--filter=!@orchestra/core --filter=!@orchestra/cli --filter=!@orchestra/app --filter=!@orchestra/server --filter=!@orchestra/sdk-next --filter=!@orchestra/client --filter=!@orchestra/tui --filter=!@orchestra/session-ui --filter=!@orchestra/atlas-boundary --filter=!@orchestra/relay --filter=!@orchestra/desktop --filter=!@orchestra/maestro", electron: true },
       { ...common, part: "gates", label: "gates, relay", repo_gates: true, relay: true },
       { ...common, part: "httpapi-1", label: "httpapi 1/2", httpapi: true, httpapiShard: "1/2" },
       { ...common, part: "httpapi-2", label: "httpapi 2/2", httpapi: true, httpapiShard: "2/2" },
@@ -491,6 +495,7 @@ describe("test shard planner", () => {
       ["windows-windows-desktop-bun-2.xml", "apps/desktop", "windows"],
       ["windows-windows-atlas-1.xml", "modules/atlas/boundary", "windows"],
       ["windows-windows-app-browser-1.xml", "packages/app-shell", "windows"],
+      ["linux-packages-maestro-1.xml", "modules/maestro/coordination", "linux"],
       ["windows-windows-maestro-1.xml", "modules/maestro/coordination", "windows"],
       ["windows-windows-maestro-2.xml", "modules/maestro/coordination", "windows"],
     ] as const) {

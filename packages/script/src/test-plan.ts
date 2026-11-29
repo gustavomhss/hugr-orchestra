@@ -165,14 +165,14 @@ export function suiteTimes(xml: string) {
 // Report names carry their package identity; an unknown lane must never be folded into Core timings.
 export function timingReport(report: string) {
   const name = report.replaceAll("\\", "/").split("/").at(-1) ?? ""
-  const match = name.match(/^(linux|windows)-(core-\d+(?:-watcher)?|(?:packages|windows)-desktop-bun-\d+|windows-atlas-\d+|windows-app-browser-\d+|windows-maestro-\d+)\.xml$/)
+  const match = name.match(/^(linux|windows)-(core-\d+(?:-watcher)?|(?:packages|windows)-desktop-bun-\d+|windows-atlas-\d+|windows-app-browser-\d+|packages-maestro-1|windows-maestro-\d+)\.xml$/)
   if (!match) return
   const platform: Platform = match[1] === "linux" ? "linux" : "windows"
   const part = match[2]!
   const directory = part.includes("desktop-bun-") ? "apps/desktop"
     : part.startsWith("windows-atlas-") ? "modules/atlas/boundary"
     : part.startsWith("windows-app-browser-") ? "packages/app-shell"
-    : part.startsWith("windows-maestro-") ? "modules/maestro/coordination" : "packages/core"
+    : part.includes("maestro-") ? "modules/maestro/coordination" : "packages/core"
   return { platform, directory }
 }
 
@@ -317,7 +317,7 @@ export function coreShards(name: Platform, host: string, count: number) {
   }))
 }
 
-// Core is sharded by measured time above. Linux keeps its original package/proof lanes. Windows CLI, Server and
+// Core is sharded by measured time above. Linux Maestro has its own clock. Windows CLI, Server and
 // clients have separate clocks after cold 43453802489 exhausted the combined job before CLI started. Boundary's
 // dominant producer file gets one of two bins; Maestro's currency file has its own Windows bin, and the
 // other Maestro files are packed into as many bins as their measured time needs. Process-query and rollback have an independent lane. Package scopes
@@ -325,8 +325,8 @@ export function coreShards(name: Platform, host: string, count: number) {
 // repo gates keep their existing lanes; neither shares a bulk package's clock.
 export function packageLanes(name: Platform, host: string) {
   const linux = name === "linux"
-  const maestroWindows = linux ? 0 : packageShards(readTimings(), "modules/maestro/coordination", "windows")
-  const claimed = ["core", "cli", "app", "server", "sdk-next", "client", "tui", "session-ui", "atlas-boundary", "relay", "desktop", ...(linux ? [] : ["script", "maestro"])].map((entry) => `@orchestra/${entry}`)
+  const maestroShards = packageShards(readTimings(), "modules/maestro/coordination", name)
+  const claimed = ["core", "cli", "app", "server", "sdk-next", "client", "tui", "session-ui", "atlas-boundary", "relay", "desktop", ...(linux ? ["maestro"] : ["script", "maestro"])].map((entry) => `@orchestra/${entry}`)
   // httpapi-codegen is a build-time generator whose tests pin POSIX paths, so it runs on Linux only.
   const excluded = name === "windows" ? [...claimed, "@orchestra/httpapi-codegen"] : claimed
   const filters = (packages: string[]) => packages.map((entry) => `--filter=@orchestra/${entry}`).join(" ")
@@ -362,7 +362,10 @@ export function packageLanes(name: Platform, host: string) {
     lane("relay", "relay", "--filter=@orchestra/relay"),
     ...[1, 2, 3].map((index) => lane(`desktop-bun-${index}`, `desktop Bun ${index}/3`, filters(["desktop"]), { desktop: "bun", desktopShard: `${index}/3`, electron: linux })),
     lane("desktop-node", "desktop Node", filters(["desktop"]), { desktop: "node", electron: linux }),
-    ...(linux ? [] : Array.from({ length: maestroWindows }, (_, index) => lane(`maestro-${index + 1}`, `maestro ${index + 1}/${maestroWindows}`, filters(["maestro"]), { maestroShard: `${index + 1}/${maestroWindows}` }))),
+    ...Array.from({ length: maestroShards }, (_, index) => lane(`maestro-${index + 1}`, `maestro ${index + 1}/${maestroShards}`, filters(["maestro"]), {
+      maestroShard: `${index + 1}/${maestroShards}`,
+      ...(linux ? { electron: true } : {}),
+    })),
     // Windows script remains separate from the libs lane.
     ...(linux ? [] : [
       lane("script", "script", filters(["script"]), { budget: 15 }),
