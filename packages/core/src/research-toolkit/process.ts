@@ -88,10 +88,22 @@ export const run = Effect.fn("ResearchProcess.run")(function* (input: {
 
 /** A host-side git read with the sanitized environment; non-zero exit fails with its stderr. */
 export const git = Effect.fn("ResearchProcess.git")(function* (cwd: string, args: ReadonlyArray<string>) {
-  const outcome = yield* run({ command: "git", args: ["-C", cwd, ...args], cwd, env: environment(), timeoutMs: 120_000, maxBytes: 256 * 1024 * 1024 })
+  const processes = yield* AppProcess.Service
+  const argv = ["-C", cwd, ...args]
+  const env = environment()
+  const maxBytes = 256 * 1024 * 1024
+  const command = `git ${args.join(" ")}`
+  if (processes.omniEnabled) {
+    const result = yield* processes.run(ChildProcess.make("git", argv, { cwd, env, extendEnv: false }), {
+      timeout: "120 seconds", maxOutputBytes: maxBytes, maxErrorBytes: maxBytes, requireCompleteOutput: true,
+    }).pipe(Effect.mapError((error) => new Failed({ command, detail: error.message })))
+    if (result.exitCode === 0) return result.stdout
+    return yield* new Failed({ command, detail: result.stderr.toString("utf8").trim() })
+  }
+  const outcome = yield* run({ command: "git", args: argv, cwd, env, timeoutMs: 120_000, maxBytes })
   if (outcome.exitCode === 0) return outcome.stdout.data
   return yield* new Failed({
-    command: `git ${args.join(" ")}`,
+    command,
     detail: outcome.failure ?? (outcome.timedOut ? "timed out" : outcome.overflow ? "output cap" : outcome.stderr.data.toString("utf8").trim()),
   })
 })

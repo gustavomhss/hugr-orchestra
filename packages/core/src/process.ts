@@ -28,6 +28,8 @@ export interface RunOptions {
   readonly combineOutput?: boolean
   readonly maxOutputBytes?: number
   readonly maxErrorBytes?: number
+  /** Refuse incomplete output. Equal per-stream caps can be enforced by Omni's native collector. */
+  readonly requireCompleteOutput?: boolean
   readonly signal?: AbortSignal
   readonly timeout?: Duration.Input
   /**
@@ -243,7 +245,13 @@ export const layerWith = (mode: typeof Flag.ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER)
             ),
           )
         : timed
-      return aborted.pipe(Effect.catch((cause) => Effect.fail(wrapError(description, cause))))
+      return aborted.pipe(
+        Effect.flatMap((result) => options?.requireCompleteOutput &&
+          (result.stdoutTruncated || result.stderrTruncated || result.outputTruncated)
+          ? Effect.fail(new AppProcessError({ command: description, cause: new Error("Output limit exceeded") }))
+          : Effect.succeed(result)),
+        Effect.catch((cause) => Effect.fail(wrapError(description, cause))),
+      )
     }
 
     const collect = (omni: OmniSpawner.Binding, command: ChildProcess.StandardCommand, options?: RunOptions) => {
@@ -254,6 +262,7 @@ export const layerWith = (mode: typeof Flag.ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER)
         signal: options?.signal,
         timeout: options?.timeout,
         maxRssBytes: options?.maxRssBytes,
+        maxOutputBytes: options?.maxOutputBytes,
         stdin: typeof stdin === "string" || stdin instanceof Uint8Array ? stdin : undefined,
       }).pipe(
         Effect.map((result) =>
