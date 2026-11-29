@@ -299,6 +299,29 @@ describe("test shard planner", () => {
     for (const name of heavyNames) expect(packed.find((bin) => bin.names.includes(name))?.names.filter((file) => heavyNames.includes(file))).toEqual([name])
   })
 
+  test("Windows Maestro reserves observed integration work before packing the remaining files", () => {
+    const timings = JSON.parse(readFileSync(new URL("../src/test-timings.json", import.meta.url), "utf8")) as Timings
+    const directory = "modules/maestro/coordination"
+    const key = `${directory}:windows`
+    const weights = weigh(directory, timings.files[key] ?? {}, timings.totals[directory]?.windows ?? 0, 1, timings.reserves?.[key])
+    // Run 46229013596 streamed the full-job intervals; 46233370484 completed the two
+    // interrupted files. The original jobs retain their cancelled status.
+    for (const [file, seconds] of [
+      ["test/lucy-compliance.test.ts", 60.1],
+      ["test/lucy-history-bounds.test.ts", 147.9],
+      ["test/lucy-history-public.test.ts", 95.1],
+      ["test/lucy-history-quota.test.ts", 107.3],
+      ["test/lucy-fix-review-evidence.test.ts", 310.9],
+      ["test/lucy-pr-entry.test.ts", 6.2],
+    ] as const) expect(weights.find((entry) => entry.name === file)?.weight).toBeGreaterThanOrEqual(seconds)
+    const bins = plannedBins(timings, directory, "windows")
+    expect(bins.length).toBeGreaterThan(8)
+    expect(fitsWindowsTarget(timings, bins.slice(1))).toBe(true)
+    // Do not add spare lanes: the next smaller complement cannot meet the existing target.
+    const smaller = balance(weights.filter((entry) => entry.name !== "test/v2-reservation-currency.test.ts"), bins.length - 2)
+    expect(fitsWindowsTarget(timings, smaller)).toBe(false)
+  })
+
   test("Windows Maestro lanes keep the package command, exact paths and unchanged execution budgets", () => {
     const lanes = packageLanes("windows", "fixture-host") as { part: string; filters?: string; maestroShard?: string; shard?: string; turbo?: boolean; budget?: number }[]
     const shards = lanes.filter((lane) => lane.maestroShard)
