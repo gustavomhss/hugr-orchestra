@@ -8,7 +8,9 @@ use std::mem;
 use std::sync::Arc;
 use std::time::Instant;
 
-use omni_proto::{Exit, INFO_FOOTPRINT, INFO_MEMBER_FREEZE, INFO_OBSERVE, INFO_SELECTIVE_STOP, INFO_STOP_BATCH, Msg, VERSION, decode};
+use omni_proto::{
+    Exit, INFO_FOOTPRINT, INFO_MEMBER_FREEZE, INFO_OBSERVE, INFO_SELECTIVE_STOP, INFO_STOP_BATCH, Msg, VERSION, decode,
+};
 use tokio::sync::watch;
 
 use super::{Answer, Gen, Life, LifeTx, State, Waiter, Want, deliver};
@@ -179,7 +181,12 @@ impl Gen {
                 (req, Answer::Failed { code, errno, msg }, None)
             }
             Msg::Ack { req, id, result } => {
-                check(st, req, |w| !matches!(w, Want::Spawn { .. } | Want::ControlStopBatch { .. }), Some(id))?;
+                check(
+                    st,
+                    req,
+                    |w| !matches!(w, Want::Spawn { .. } | Want::ControlStopBatch { .. }),
+                    Some(id),
+                )?;
                 (req, Answer::Ack(result), None)
             }
             Msg::Stopped { req, id } => {
@@ -214,7 +221,12 @@ impl Gen {
                 (req, Answer::ControlResults(outcomes), None)
             }
             Msg::ControlStopBatchResults { req, outcomes } => {
-                check(st, req, |w| matches!(w, Want::ControlStopBatch { count } if outcomes.is_empty() || count == outcomes.len()), None)?;
+                check(
+                    st,
+                    req,
+                    |w| matches!(w, Want::ControlStopBatch { count } if outcomes.is_empty() || count == outcomes.len()),
+                    None,
+                )?;
                 (req, Answer::ControlResults(outcomes), None)
             }
             Msg::ControlFreezeResult { req, id, outcome } => {
@@ -270,7 +282,10 @@ impl Gen {
                 })
             };
             if let Some((want, budget, Some(waiter))) = missed {
-                let error = if matches!(want, Want::ControlList | Want::ControlStop { .. } | Want::ControlStopBatch { .. } | Want::ControlFreeze) {
+                let error = if matches!(
+                    want,
+                    Want::ControlList | Want::ControlStop { .. } | Want::ControlStopBatch { .. } | Want::ControlFreeze
+                ) {
                     Error::selective_timed_out(budget)
                 } else {
                     Error::observation_timed_out(budget)

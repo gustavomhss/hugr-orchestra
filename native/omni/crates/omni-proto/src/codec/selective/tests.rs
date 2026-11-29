@@ -125,11 +125,41 @@ fn batch_decoder_rejects_malformed_frames_before_effects() {
         frame(0x0c, u32::MAX, &[]),
         frame(0x0c, 1, &[0; 19]),
         frame(0x0c, 1, &[0; 21]),
-        frame(0x0c, 1, &[0; 20]),
         frame(0x8c, 65, &[]),
         frame(0x8c, 1, &[2]),
         frame(0x8c, 0, &[0]),
     ] {
         assert!(decode(&bad).is_err());
     }
+}
+
+#[test]
+fn batch_decoder_passes_invalid_identities_to_supervisor_for_refusal() {
+    use crate::ControlBatchTarget;
+    let mut body = vec![0x0c];
+    body.extend_from_slice(&1u64.to_le_bytes());
+    body.extend_from_slice(&2u32.to_le_bytes());
+    for _ in 0..2 {
+        body.extend_from_slice(&0u64.to_le_bytes());
+        body.extend_from_slice(&0u32.to_le_bytes());
+        body.extend_from_slice(&1u64.to_le_bytes());
+    }
+    let mut frame = (body.len() as u32).to_le_bytes().to_vec();
+    frame.extend_from_slice(&body);
+    assert_eq!(
+        decode(&frame).unwrap(),
+        Some((
+            Msg::ControlStopBatch {
+                req: 1,
+                targets: vec![
+                    ControlBatchTarget {
+                        id: 0,
+                        member: ControlMember { pid: 0, birth: 1 },
+                    };
+                    2
+                ],
+            },
+            frame.len(),
+        ))
+    );
 }

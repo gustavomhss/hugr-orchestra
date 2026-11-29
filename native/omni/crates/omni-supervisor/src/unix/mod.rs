@@ -282,14 +282,23 @@ impl Sup {
         let msg = match msg {
             Msg::ControlStopBatch { req, targets } => {
                 #[cfg(target_os = "linux")]
-                self.control_stop_batch(req, targets.into_iter().map(|target| member_control::BatchTarget {
-                    tree: target.id,
-                    member: target.member,
-                }).collect());
+                self.control_stop_batch(
+                    req,
+                    targets
+                        .into_iter()
+                        .map(|target| member_control::BatchTarget {
+                            tree: target.id,
+                            member: target.member,
+                        })
+                        .collect(),
+                );
                 #[cfg(target_os = "macos")]
                 {
                     let _ = targets;
-                    self.out.push(Msg::ControlStopBatchResults { req, outcomes: Vec::new() });
+                    self.out.push(Msg::ControlStopBatchResults {
+                        req,
+                        outcomes: Vec::new(),
+                    });
                 }
                 return Ok(());
             }

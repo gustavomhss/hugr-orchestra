@@ -210,14 +210,6 @@ pub(super) fn decode_stop_batch(r: &mut Reader<'_>) -> Result<Msg, ProtoError> {
                 birth: r.u64()?,
             },
         };
-        if target.id == 0
-            || target.member.pid == 0
-            || targets
-                .iter()
-                .any(|earlier| earlier.id == target.id || earlier.member.pid == target.member.pid)
-        {
-            return Err(ProtoError("invalid or duplicate batch target".into()));
-        }
         targets.push(target);
     }
     Ok(Msg::ControlStopBatch { req, targets })
