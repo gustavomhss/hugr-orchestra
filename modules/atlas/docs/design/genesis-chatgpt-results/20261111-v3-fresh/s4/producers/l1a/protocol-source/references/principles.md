@@ -1,0 +1,1 @@
+[Referência original do protocolo Genesis: `principles.md`](https://github.com/gustavomhss/hugr-orchestra/blob/ee2521a5b966bd505cc95bd1c733e09e12f33531/.orchestra/skills/execute-genesis/references/principles.md)
