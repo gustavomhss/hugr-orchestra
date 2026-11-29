@@ -51,6 +51,13 @@ pub fn run() {
     symlink(outside.join("sentinel"), artifacts.join(&linked)).unwrap();
     assert!(blob::read(&root, "registered", &identity, &linked, 9).is_err());
     assert!(blob::publish(&root, "registered", &identity, &linked, b"preserved").is_err());
+    let retired_artifacts = base.join("worktrees/registered/retired-artifacts");
+    std::fs::rename(&artifacts, &retired_artifacts).unwrap();
+    symlink(&outside, &artifacts).unwrap();
+    assert!(blob::read(&root, "registered", &identity, digest, 5).is_err());
+    assert!(blob::publish(&root, "registered", &identity, digest, b"hello").is_err());
+    std::fs::remove_file(&artifacts).unwrap();
+    std::fs::rename(&retired_artifacts, &artifacts).unwrap();
     symlink(&outside, base.join("worktrees/linked")).unwrap();
     assert!(blob::worktree_identity(&root, "linked").is_err());
     assert!(blob::read(&root, "linked", &identity, digest, 5).is_err());
@@ -78,5 +85,7 @@ pub fn run() {
         b"hello"
     );
     std::fs::remove_dir_all(base).unwrap();
-    eprintln!("protected blob fixture: uid=0; publish, read, identity, symlink, occupied and bounds passed");
+    let marker = b"protected blob fixture: uid=0; publish, read, identity, symlink, occupied and bounds passed\n";
+    // SAFETY: the static marker is valid for the indicated length; fd 2 is this test process's stderr.
+    assert_eq!(unsafe { libc::write(2, marker.as_ptr().cast(), marker.len()) }, marker.len() as isize);
 }
