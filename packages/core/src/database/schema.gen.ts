@@ -36,13 +36,20 @@ export default {
         );
       `)
       yield* tx.run(`
-        CREATE TABLE \`activity_attestation_ledger\` (
-          \`receipt_id\` text PRIMARY KEY,
-          \`approval_id\` text NOT NULL,
-          \`target_id\` text NOT NULL,
+        CREATE TABLE \`activity_artifact_move_attempt\` (
+          \`preview_id\` text PRIMARY KEY,
+          \`item_id\` text NOT NULL,
           \`generation\` text NOT NULL,
-          \`kind\` text NOT NULL,
-          \`receipt\` text NOT NULL
+          \`registration_id\` text NOT NULL,
+          \`hash\` text NOT NULL,
+          \`direction\` text NOT NULL,
+          \`source\` text NOT NULL,
+          \`destination\` text NOT NULL,
+          \`identity\` text,
+          \`started_at\` integer NOT NULL,
+          \`finished_at\` integer,
+          \`outcome\` text NOT NULL,
+          \`receipt\` text
         );
       `)
       yield* tx.run(`
@@ -61,24 +68,14 @@ export default {
           \`last_receipt\` text
         );
       `)
-      yield* tx.run(
-        `CREATE UNIQUE INDEX \`activity_artifact_move_registration_hash_idx\` ON \`activity_artifact_move\` (\`registration_id\`, \`hash\`);`,
-      )
       yield* tx.run(`
-        CREATE TABLE \`activity_artifact_move_attempt\` (
-          \`preview_id\` text PRIMARY KEY,
-          \`item_id\` text NOT NULL,
+        CREATE TABLE \`activity_attestation_ledger\` (
+          \`receipt_id\` text PRIMARY KEY,
+          \`approval_id\` text NOT NULL,
+          \`target_id\` text NOT NULL,
           \`generation\` text NOT NULL,
-          \`registration_id\` text NOT NULL,
-          \`hash\` text NOT NULL,
-          \`direction\` text NOT NULL,
-          \`source\` text NOT NULL,
-          \`destination\` text NOT NULL,
-          \`identity\` text,
-          \`started_at\` integer NOT NULL,
-          \`finished_at\` integer,
-          \`outcome\` text NOT NULL,
-          \`receipt\` text
+          \`kind\` text NOT NULL,
+          \`receipt\` text NOT NULL
         );
       `)
       yield* tx.run(`
@@ -922,6 +919,9 @@ export default {
       )
       yield* tx.run(
         `CREATE UNIQUE INDEX \`activity_arm_target_generation_idx\` ON \`activity_arm\` (\`target_id\`,\`generation\`);`,
+      )
+      yield* tx.run(
+        `CREATE UNIQUE INDEX \`activity_artifact_move_registration_hash_idx\` ON \`activity_artifact_move\` (\`registration_id\`,\`hash\`);`,
       )
       yield* tx.run(
         `CREATE UNIQUE INDEX \`activity_attestation_ledger_approval_id_idx\` ON \`activity_attestation_ledger\` (\`approval_id\`);`,
