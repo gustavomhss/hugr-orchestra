@@ -3,6 +3,10 @@ name: release-cli
 # Builds and qualifies original CLI artifacts. Publishing is exclusively release-promote.
 # sign=true signs before hashing/packing; publish=true is retained only to return migration guidance.
 on:
+  push:
+    branches:
+      - 'qa-eng08-20261129-f48fd-cli-acquire'
+      - 'qa-eng08-20261129-f48fd-cli-rebuild-from-*'
   workflow_dispatch:
     inputs:
       version:
@@ -31,16 +35,29 @@ defaults:
     shell: bash
 
 env:
-  VERSION: ${{ inputs.version }}
+  VERSION: ${{ github.event_name == 'push' && '0.0.0' || inputs.version }}
 
 jobs:
   plan:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    outputs:
+      source_run: ${{ steps.inputs.outputs.source_run }}
     steps:
+      - name: Check out the qualification snapshot
+        if: github.event_name == 'push'
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 2
+          persist-credentials: false
       - name: Validate build-only release inputs
+        id: inputs
         env:
-          PUBLISH: ${{ inputs.publish }}
+          PUBLISH: ${{ inputs.publish == true }}
+          SIGN: ${{ inputs.sign == true }}
+          SOURCE_RUN: ${{ inputs.models_run }}
+          QA_SOURCE_SHA: 4efe874edf4d99b3c6ffc703c1078aa92f02f4c5
+          QA_SOURCE_TREE: 00d96be5263605d343fd15317ecb315396b393c6
         run: |
           set -euo pipefail
           if [ "$PUBLISH" = true ]; then
@@ -48,6 +65,30 @@ jobs:
             exit 1
           fi
           [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "RELEASE_VERSION_INVALID: $VERSION" >&2; exit 1; }
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            [ "$GITHUB_REPOSITORY" = gustavomhss/hugr-orchestra ]
+            [ "$GITHUB_REF_TYPE" = branch ]
+            [ "$GITHUB_REF" = "refs/heads/$GITHUB_REF_NAME" ]
+            [ "$VERSION" = 0.0.0 ] && [ "$PUBLISH" = false ] && [ "$SIGN" = false ] && [ -z "$SOURCE_RUN" ]
+            [[ "$GITHUB_SHA" =~ ^[a-f0-9]{40}$ ]]
+            [ "$(git rev-parse HEAD)" = "$GITHUB_SHA" ]
+            [ "$(git rev-list --parents -n 1 HEAD)" = "$GITHUB_SHA $QA_SOURCE_SHA" ]
+            [ "$(git rev-parse "$QA_SOURCE_SHA^{tree}")" = "$QA_SOURCE_TREE" ]
+            expected=$'.github/workflows/release-cli.yml\n.github/workflows/release-desktop.yml'
+            [ "$(git diff --name-only "$QA_SOURCE_SHA" HEAD)" = "$expected" ]
+            if [ "$GITHUB_REF_NAME" = qa-eng08-20261129-f48fd-cli-acquire ]; then
+              SOURCE_RUN=""
+            elif [[ "$GITHUB_REF_NAME" =~ ^qa-eng08-20261129-f48fd-cli-rebuild-from-([1-9][0-9]*)$ ]]; then
+              SOURCE_RUN="${BASH_REMATCH[1]}"
+            else
+              echo "RELEASE_QA_REF_INVALID: $GITHUB_REF_NAME" >&2
+              exit 1
+            fi
+          else
+            [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]
+          fi
+          [[ -z "$SOURCE_RUN" || "$SOURCE_RUN" =~ ^[1-9][0-9]*$ ]] || { echo "RELEASE_QA_SOURCE_RUN_INVALID" >&2; exit 1; }
+          printf 'source_run=%s\n' "$SOURCE_RUN" >> "$GITHUB_OUTPUT"
 
   models:
     needs: [plan]
@@ -65,8 +106,8 @@ jobs:
       - uses: ./.github/actions/models-snapshot
         id: models
         with:
-          version: ${{ inputs.version }}
-          source-run: ${{ inputs.models_run }}
+          version: ${{ github.event_name == 'push' && '0.0.0' || inputs.version }}
+          source-run: ${{ needs.plan.outputs.source_run }}
 
   build:
     name: build (${{ matrix.target }})
@@ -117,7 +158,7 @@ jobs:
       - name: Build the native CLI
         working-directory: apps/cli
         env:
-          ORCHESTRA_VERSION: ${{ inputs.version }}
+          ORCHESTRA_VERSION: ${{ github.event_name == 'push' && '0.0.0' || inputs.version }}
           ORCHESTRA_CHANNEL: latest
           MODELS_DEV_API_JSON: ${{ runner.temp }}/models-dev/models-api.json
           MODELS_DEV_API_SHA256: ${{ needs.models.outputs.sha256 }}
