@@ -150,6 +150,18 @@ async function parent() {
     await writeFile(manifest, JSON.stringify([{ projectID, repository: "repository", worktree: "../outside/sibling" }]), { mode: 0o600 })
     await refuseBroker("custody must refuse an outside-root registration")
     await writeFile(manifest, JSON.stringify([{ projectID, repository: "repository", worktree: "worktree" }]))
+    const headProcess = Bun.spawn(["git", "-C", worktree, "rev-parse", "--verify", "HEAD"], { stdout: "pipe", stderr: "pipe" })
+    const head = (await new Response(headProcess.stdout).text()).trim()
+    assert.equal(await headProcess.exited, 0)
+    assert.match(head, /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/)
+    const admission = Bun.spawn([process.execPath, join(desktop, "test/activity-custody-admission.hosted.ts"), root, projectID, head], {
+      stdout: "pipe", stderr: "pipe", env: { ...process.env, ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "strict" },
+    })
+    const [admissionOutput, admissionError] = await Promise.all([
+      new Response(admission.stdout).text(), new Response(admission.stderr).text(),
+    ])
+    assert.equal(await admission.exited, 0, `Activity checkout admission failed: ${admissionError}`)
+    assert.equal(admissionOutput.trim(), "Activity checkout admission: exact commit observed; copy witness unavailable; approval refused")
     await run("git", ["-C", main, "config", "filter.activity.clean", "tee .activity-filter-ran"])
     await refuseBroker("custody must refuse repository-configured commands")
     await run("git", ["-C", main, "config", "--unset", "filter.activity.clean"])
@@ -320,8 +332,8 @@ os.execv(sys.argv[4], sys.argv[4:])
     })
     assert.ok(persisted.custodyPlan?.approvals.some((item) => JSON.stringify(item.receipt) === JSON.stringify(report.arm)),
       "the reopened signed Plan must contain the native Arm receipt")
-    const { Database } = await import("bun:sqlite")
-    const db = new Database(join(root, "activity-custody.sqlite"), { readonly: true })
+    const SQLite = await import("bun:sqlite")
+    const db = new SQLite.Database(join(root, "activity-custody.sqlite"), { readonly: true })
     try {
       assert.deepEqual(db.query("SELECT receipt FROM activity_arm").all().map((row) => JSON.parse(String((row as { receipt: string }).receipt))), [report.arm, report.emptyArm])
       const saved = db.query("SELECT identity, outcome, source, destination FROM activity_apply WHERE target_id = ? AND generation = ?")
