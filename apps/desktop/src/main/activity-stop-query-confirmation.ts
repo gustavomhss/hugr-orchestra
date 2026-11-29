@@ -5,7 +5,9 @@ import type { BrowserWindow } from "electron"
 
 export type ActivityStopQueryConfirmationSession = {
   isCurrent(): boolean
+  isAvailable?(): Promise<boolean>
   readonly humanID: string
+  readonly ownerID: string
   readonly sidecarSessionID: string
   preview(input: { readonly ownerID: string; readonly query: string }, signal?: AbortSignal): Promise<ActivityStopQuery.Preview | undefined>
   confirm(input: ActivityStopQuery.Confirmation, signal?: AbortSignal): Promise<ActivityStopQuery.Result | undefined>
@@ -33,7 +35,10 @@ export async function confirmActivityStopQuery(input: {
       Number.isSafeInteger(preview.expiresAt) && Number.isFinite(currentTime) && preview.expiresAt > currentTime &&
       preview.expiresAt <= currentTime + 60_000
   }
-  if (input.humanID !== input.session.humanID || !validHumanID(input.humanID) || !current()) return undefined
+  if (input.humanID !== input.session.humanID || !validHumanID(input.humanID) || !current() ||
+    preview.ownerID !== input.session.ownerID || preview.instanceID !== input.session.sidecarSessionID ||
+    [...preview.selected, ...preview.kept].some((entry) => entry.members.length !== entry.memberNames.length ||
+      entry.members.some((member, index) => entry.memberNames[index]?.id !== member || !entry.memberNames[index]?.name.trim()))) return undefined
   const detail = renderPreview(preview)
   if (!detail || Buffer.byteLength(detail) > 48 * 1024) return undefined
   const response = await input.dialog.showMessageBox(input.window, {
@@ -57,6 +62,7 @@ export async function confirmActivityStopQuery(input: {
 
 function renderPreview(preview: ActivityStopQueryAuthority.Preview) {
   return [
+    "Scope: owned isolated activity cohort",
     `Owner: ${literal(preview.ownerID)}`,
     `Sidecar session: ${literal(preview.instanceID)}`,
     `Challenge: ${literal(preview.token)}`,

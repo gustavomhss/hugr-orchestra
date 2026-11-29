@@ -23,7 +23,7 @@ function fixture() {
     authorizeHuman: async ({ humanID, proof }) => authorized && humanID === "human" && proof === "verified",
     reserve: async () => "reservation",
     finish: async () => {},
-    stopBatch: async ({ targets }) => { calls++; batches.push(targets.flatMap((target) => [...target.members])) },
+    stopBatch: async ({ selected }) => { calls++; batches.push(selected.flatMap((target) => [...target.members])) },
     now: () => clock,
   })
   return { service, setSnapshot: (next: ActivityStopQueryPreview.Snapshot) => { current = next },
