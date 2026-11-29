@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: e4e9135bc016c75ec50a149acb11e3d1aff99638
+          ref: 64939b4dd59f6df43e8c1df004e6bbb146e43b2f
           persist-credentials: false
       - uses: ./.github/actions/setup-bun
       - uses: ./.github/actions/omni-binaries
@@ -37,16 +37,26 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = e4e9135bc016c75ec50a149acb11e3d1aff99638
-          test "$(git rev-parse 'HEAD^{tree}')" = 271e21e7c7516818d1b2c9f5b547419e64edd9c8
+          test "$(git rev-parse HEAD)" = 64939b4dd59f6df43e8c1df004e6bbb146e43b2f
+          test "$(git rev-parse 'HEAD^{tree}')" = 9e476db9c1bd385d50573e6d1e2a3e0f50bee475
           test -z "$(git status --porcelain --untracked-files=all)"
           job=$(gh api "/repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" |
             jq -er --arg runner "$RUNNER_NAME" '[.jobs[] | select(.runner_name==$runner and .runner_group_name=="GitHub Actions" and .name=="qualify" and .status=="in_progress" and (.labels|index("ubuntu-24.04")))] | select(length==1) | .[0].id')
           [[ "$job" =~ ^[1-9][0-9]+$ ]]
           printf 'ORCHESTRA_REVIEW_CI_JOB_ID=%s\n' "$job" >> "$GITHUB_ENV"
+      - name: Provide read-only job authority to the native verifier
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          umask 077
+          credential=$(mktemp "$RUNNER_TEMP/sol-native-job-token.XXXXXX")
+          printf '%s' "$GH_TOKEN" > "$credential"
+          printf 'ORCHESTRA_REVIEW_CI_JOB_TOKEN_FILE=%s\n' "$credential" >> "$GITHUB_ENV"
       - name: Verify hosted Task, approval and Relay command ordering
         run: |
           set -euo pipefail
+          trap 'rm -f "$ORCHESTRA_REVIEW_CI_JOB_TOKEN_FILE"' EXIT
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git config --global user.name "github-actions[bot]"
           printf 'Exact runtime %s, real native Actions %s/job %s attempt %s\n' "$(git rev-parse HEAD)" "$GITHUB_RUN_ID" "$ORCHESTRA_REVIEW_CI_JOB_ID" "$GITHUB_RUN_ATTEMPT"
