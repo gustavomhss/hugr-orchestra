@@ -380,7 +380,12 @@ export const verification = Effect.fn("WorkflowSettlementV2.verification")(
       return refused("acquisition-error", "RUNNER_TEST_SELECTION_CHANGED")
     // The compiled Orchestra CLI must invoke Bun, and the package guard needs GitHub's CI marker on Linux.
     const actionsLinux = process.platform === "linux" && process.env.RUNNER_OS === "Linux" && process.env.GITHUB_RUN_ID
-    const env = { BUN_BE_BUN: "1", ...(actionsLinux && process.env.CI === "true" ? { CI: "true" } : {}) }
+    const env = {
+      BUN_BE_BUN: "1",
+      ...(actionsLinux && process.env.CI === "true" ? { CI: "true" } : {}),
+      // The hosted Linux jail has to find its system tools without inheriting the agent's environment.
+      ...(hosted && actionsLinux ? { PATH: "/usr/bin:/bin" } : {}),
+    }
     const wrapped = ToolSafetySandbox.wrap(ChildProcess.make(process.execPath, args, { cwd, env, extendEnv: false }))
     const command = hosted
       ? yield* wrapped.pipe(
