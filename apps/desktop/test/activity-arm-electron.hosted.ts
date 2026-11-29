@@ -582,6 +582,12 @@ async function child() {
   await writeFile(join(session, "config", "orchestra.json"), JSON.stringify({ provider: provider(llm.url),
     model: "test/test-model", default_agent: "campaign", agent: { campaign: { mode: "primary", permission: { "*": "allow" } } },
     permission: { "*": "allow" }, plugin: [], formatter: false, share: "disabled" }))
+  const diagnostics: string[] = []
+  const capture = (message: string) => {
+    const tokens = message.match(/EACCES|EPERM|[A-Za-z][A-Za-z0-9_.-]*(?:Error|Exception)|[A-Za-z0-9_./-]+\.ts:\d+:\d+|booting location services/gi) ?? []
+    diagnostics.push(...tokens.slice(0, 8))
+    if (diagnostics.length > 40) diagnostics.splice(0, diagnostics.length - 40)
+  }
   const owned = await startOwnedServe({
     command: [process.env.ACTIVITY_ARM_INSTALLED_CLI!], cwd: session,
     env: { PATH: process.env.PATH ?? "", HOME: session, ORCHESTRA_TEST_HOME: session, ORCHESTRA_DB: join(session, "sidecar.sqlite"),
@@ -589,8 +595,8 @@ async function child() {
       ORCHESTRA_INHERIT_CREDENTIALS: "0", ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "strict",
       HUGR_OMNI_ADDON: process.env.HUGR_OMNI_ADDON, HUGR_OMNI_SUPERVISOR: process.env.HUGR_OMNI_SUPERVISOR },
     custody, privateActivityApproval: true, onSpawn: (pid) => { sidecar.pid = pid },
-    logger: { log() {}, error(message, metadata) { console.error("sidecar:", message, metadata) } },
-    write(stream, message) { console.error(`sidecar ${stream}:`, message) },
+    logger: { log() {}, error(message) { capture(message) } },
+    write(_stream, message) { capture(message) },
   })
   let window: InstanceType<typeof BrowserWindow> | undefined
   try {
@@ -612,11 +618,15 @@ async function child() {
     await assert.rejects(lstat(protectedDirectory), { code: "EACCES" })
     const created = await api("/api/session", "POST", { agent: "campaign", model: { providerID: "test", id: "test-model" },
       location: { directory: protectedDirectory } })
-    assert.equal(created.status, 200, await created.clone().text())
+    assert.equal(created.status, 200, `session create HTTP ${created.status}; sidecar kinds: ${diagnostics.join(", ")}`)
     const sessionInfo = (await created.json() as { data: { id: string; projectID: string; location: { directory: string } } }).data
     assert.equal(sessionInfo.location.directory, protectedDirectory)
     const prompted = await api(`/api/session/${sessionInfo.id}/prompt`, "POST", { prompt: { text: "Create the workbook." }, resume: true })
-    assert.ok(prompted.ok, `protected session prompt returned ${prompted.status}: ${await prompted.text()}`)
+    if (!prompted.ok) {
+      const response = await prompted.json().catch(() => undefined) as { _tag?: unknown } | undefined
+      const kind = typeof response?._tag === "string" && /^[A-Za-z.]{1,80}$/.test(response._tag) ? response._tag : "unclassified"
+      throw new Error(`protected session prompt HTTP ${prompted.status}; kind ${kind}; sidecar kinds: ${diagnostics.join(", ")}`)
+    }
     await waitFor("native sheet_edit in the installed sidecar", async () => {
       const response = await api(`/api/session/${sessionInfo.id}/message?order=asc&limit=200`)
       if (!response.ok) return undefined
@@ -624,6 +634,7 @@ async function child() {
       return messages.flatMap((message) => message.content ?? []).some((part) =>
         part.type === "tool" && part.name === "sheet_edit" && part.state?.status === "completed") || undefined
     })
+    console.log("Protected sidecar native sheet_edit completed")
     await writeFile(join(session, "sheet-session.json"), JSON.stringify(sessionInfo))
 
 
@@ -656,7 +667,7 @@ async function child() {
     }
     const armClient = owned.openActivityArm()
     const applyClient = owned.openActivityApply()
-    assert.ok(armClient && applyClient)
+    assert.ok(armClient && applyClient, "Desktop Arm/Apply private clients must be available")
     registerActivityArmIpc({ ipcMain, BrowserWindow, dialog: nativeDialog, rendererDevURL: rendererURL, getOwned: () => owned })
     window = new BrowserWindow({ show: true, webPreferences: { preload: process.env.ACTIVITY_ARM_PRELOAD!, sandbox: true, nodeIntegration: false, contextIsolation: true } })
     await window.loadURL(rendererURL)
