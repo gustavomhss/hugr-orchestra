@@ -4,6 +4,7 @@ import { createHash } from "node:crypto"
 import { constants } from "node:fs"
 import { lstat, open, opendir } from "node:fs/promises"
 import path from "node:path"
+import { and, eq } from "drizzle-orm"
 import { Effect, Schema } from "effect"
 import { ChildProcess } from "effect/unstable/process"
 import { Project } from "@orchestra/schema/project"
@@ -121,13 +122,14 @@ export const read = Effect.fn("ActivityCustodyProvision.read")(function* (root: 
 })
 
 export const admitCheckout = Effect.fn("ActivityCustodyProvision.admitCheckout")(function* (
-  input: { readonly root: string; readonly registrationID: string; readonly commitSHAs: readonly string },
+  input: { readonly root: string; readonly registrationID: string; readonly commitSHAs: readonly string[] },
   database: Database.Interface,
   processService: AppProcess.Interface,
 ) {
-  if (!input.registrationID || !input.commitSHAs.length || input.commitSHAs.length > 8 ||
-    new Set(input.commitSHAs).size !== input.commitSHAs.length ||
-    input.commitSHAs.some((sha) => !/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(sha))) return undefined
+  const commitSHAs = [...input.commitSHAs]
+  if (!input.registrationID || !commitSHAs.length || commitSHAs.length > 8 ||
+    new Set(commitSHAs).size !== commitSHAs.length ||
+    commitSHAs.some((sha) => !/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(sha))) return undefined
 
   const config = yield* read(input.root, processService).pipe(Effect.option)
   if (config._tag === "None") return undefined
@@ -160,7 +162,8 @@ export const admitCheckout = Effect.fn("ActivityCustodyProvision.admitCheckout")
     : undefined
   if (!head) return undefined
 
-  const commits = yield* Effect.forEach(input.commitSHAs, (sha) => Effect.gen(function* () {
+  if (commitSHAs.some((sha) => sha.length !== head.length)) return undefined
+  const commits = yield* Effect.forEach(commitSHAs, (sha) => Effect.gen(function* () {
     const result = yield* run(["--no-replace-objects", "cat-file", "-t", sha]).pipe(Effect.option)
     if (result._tag === "None" || result.value.exitCode !== 0 || result.value.stdoutTruncated ||
       result.value.stderrTruncated || result.value.stderr.length || decoder.decode(result.value.stdout) !== "commit\n")
@@ -180,7 +183,7 @@ export const admitCheckout = Effect.fn("ActivityCustodyProvision.admitCheckout")
   if (currentHead._tag === "None" || currentHead.value.exitCode !== 0 || currentHead.value.stdoutTruncated ||
     currentHead.value.stderrTruncated || currentHead.value.stderr.length ||
     decoder.decode(currentHead.value.stdout) !== `${head}\n`) return undefined
-  const currentCommits = yield* Effect.forEach(input.commitSHAs, (sha) => current.value.git.run(ChildProcess.make("git", [
+  const currentCommits = yield* Effect.forEach(commitSHAs, (sha) => current.value.git.run(ChildProcess.make("git", [
     "--no-replace-objects", "cat-file", "-t", sha,
   ], { cwd: registration.worktree, stdin: "ignore" }), {
     timeout: "2 seconds", maxOutputBytes: 1024, maxErrorBytes: 1024,
@@ -196,6 +199,7 @@ export const admitCheckout = Effect.fn("ActivityCustodyProvision.admitCheckout")
     owner: registration.projectID,
     identity: createHash("sha256").update(JSON.stringify([
       registration.projectID, registration.registrationID, registration.repository, registration.worktree, head,
+      commitSHAs.toSorted(),
     ])).digest("hex"),
     members: [registration.registrationID],
     // The custody manifest and Git worktree prove registration and exact object types, not copy multiplicity.
@@ -207,7 +211,7 @@ export const admitCheckout = Effect.fn("ActivityCustodyProvision.admitCheckout")
   return {
     target,
     head,
-    commitSHAs: [...input.commitSHAs],
+    commitSHAs,
     copyWitness: { state: "unavailable" as const, reason: "independent-copy-witness-not-provisioned" as const },
     approvalEligible: false as const,
   }
