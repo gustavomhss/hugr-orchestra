@@ -40,9 +40,14 @@ impl Tree {
         }
     }
 
-    pub(crate) async fn stop_selected_batch(targets: &[(&Tree, ControlMember)]) -> Result<Vec<crate::SelectiveStopOutcome>, Error> {
+    pub(crate) async fn stop_selected_batch(
+        targets: &[(&Tree, ControlMember)],
+    ) -> Result<Vec<crate::SelectiveStopOutcome>, Error> {
         let Some((first, _)) = targets.first() else {
-            return Err(Error::new(crate::error::ErrorCode::InvalidArgument, "batch must contain at least one target"));
+            return Err(Error::new(
+                crate::error::ErrorCode::InvalidArgument,
+                "batch must contain at least one target",
+            ));
         };
         first.sup.home()?;
         #[cfg(target_os = "linux")]
@@ -50,14 +55,34 @@ impl Tree {
         #[cfg(not(target_os = "linux"))]
         let isolated = false;
         if !isolated || !first.sup.alive() || targets.iter().any(|(tree, _)| !Arc::ptr_eq(&first.sup, &tree.sup)) {
-            return Err(Error::new(crate::error::ErrorCode::InvalidArgument, "batch targets must belong to the same live isolated supervisor"));
+            return Err(Error::new(
+                crate::error::ErrorCode::InvalidArgument,
+                "batch targets must belong to the same live isolated supervisor",
+            ));
         }
-        let members = targets.iter().map(|(tree, member)| ControlBatchTarget { id: tree.id, member: *member }).collect();
-        let answer = first.sup.ask(Want::ControlStopBatch { count: targets.len() }, 0, Class::Normal, |req| Msg::ControlStopBatch { req, targets: members }).await?;
+        let members = targets
+            .iter()
+            .map(|(tree, member)| ControlBatchTarget {
+                id: tree.id,
+                member: *member,
+            })
+            .collect();
+        let answer = first
+            .sup
+            .ask(
+                Want::ControlStopBatch { count: targets.len() },
+                0,
+                Class::Normal,
+                |req| Msg::ControlStopBatch { req, targets: members },
+            )
+            .await?;
         first.sup.home()?;
         match answer {
             Answer::ControlResults(outcomes) if !outcomes.is_empty() => Ok(outcomes),
-            Answer::ControlResults(_) => Err(Error::new(crate::error::ErrorCode::Io, "batch stop refused before effects")),
+            Answer::ControlResults(_) => Err(Error::new(
+                crate::error::ErrorCode::Io,
+                "batch stop refused before effects",
+            )),
             other => Err(first.refused("ControlStopBatch", &other)),
         }
     }

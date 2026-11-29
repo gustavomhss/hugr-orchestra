@@ -344,4 +344,3 @@ fn selective_stop_preserves_explicit_outcomes() {
     );
     assert!(sup.alive());
 }
-
