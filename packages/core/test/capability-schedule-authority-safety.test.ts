@@ -198,8 +198,9 @@ describe("H8 direct safety", () => {
     const checks = { n: 0 }
     const first = yield* f.tasks.capability.run(f.owner, task.id, "direct-manual", { beforeCommit: Effect.sync(() => { checks.n++ }) })
     expect(yield* Queue.take(f.providerEntries)).toBe(first.sessionID)
-    yield* f.execution.resume(first.sessionID)
+    yield* f.waitForDrain(first.sessionID)
     const retry = yield* f.tasks.capability.run(f.owner, task.id, "direct-manual", { beforeCommit: Effect.die("Started replay must skip guard") })
+    yield* f.waitForDrain(first.sessionID)
     expect(checks.n).toBe(3)
     expect(retry).toEqual({ ...first, reused: true })
     expect((yield* f.rows).runs).toHaveLength(1)
@@ -321,7 +322,7 @@ describe("H8 direct safety", () => {
     const started = yield* tasks.capability.run(f.owner, task.id, "wake-failed")
     expect(calls.n).toBe(1)
     expect(yield* Queue.take(f.providerEntries)).toBe(started.sessionID)
-    yield* f.execution.resume(started.sessionID)
+    yield* f.waitForDrain(started.sessionID)
     const rows = yield* f.rows
     expect(rows.inputs.filter((row) => row.session_id === started.sessionID)).toHaveLength(1)
     expect(rows.runs[0]).toMatchObject({ state: "started", session_id: started.sessionID, error: null })
