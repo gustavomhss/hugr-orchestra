@@ -1,0 +1,679 @@
+{
+  "schema": "genesis-s5-closure-observation/v1",
+  "state": "INCOMPLETE_BLOCKED",
+  "source_revision": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+  "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "atlas": {
+    "scope": "s5-combined-partial-source",
+    "native_prepare_exit_code": 0,
+    "candidate_id": "9bc09de9995813df64a03934180be1066b0925661d4fbaecea4bf9e8bd251126",
+    "ready_artifacts": 12,
+    "observations": 163,
+    "partial_source_paths": {
+      "omni": 84,
+      "nix": 11,
+      "platform_new": 54
+    },
+    "binding": "NOT_RUN",
+    "publication": "NOT_RUN",
+    "prepared": {
+      "bytes": 138285,
+      "sha256": "bfd8b3206e4c7357aa460e439b87201d65c46ffa23ac7a21b97753d098c05abf"
+    },
+    "transport": {
+      "bytes": 154481,
+      "sha256": "14a0063dadb9409298b7aec9b02b94f498331578e5342a296e3388de521a8e2f"
+    }
+  },
+  "recovered": {
+    "cli_body": {
+      "bytes": 14317,
+      "sha256": "0f382c3dfecee0b1173f4f9e70702f3b57308dcb3f34137d980a484fa708cd19"
+    },
+    "cli_j1_original": {
+      "bytes": 395,
+      "sha256": "b1dfa7526a921093f84b2bf248e64930c2a90e1f5f6c54a7396a4cee995d1cd6"
+    },
+    "cli_j2_original": {
+      "bytes": 420,
+      "sha256": "5deea7c6a290380467e2446cf50c788ac28d6c56d3dafae461073a2e292b016e"
+    },
+    "cli_visible_producer_response": {
+      "path": "custody/cli-producer-final-visible.txt",
+      "bytes": 641,
+      "sha256": "82e2559845cdfc9cad4677b434db636e2d53a570f8dba14b0818d556d821f673",
+      "scope": "initial CLI body only; does not authorize final body transport"
+    },
+    "platform_200": "Original run located; read throttled. Exact donor body and documentary summary are preserved by the existing transport catalog. No byte-verified materialization of private requests, recipe, oracle or decisions."
+  },
+  "remaining": {
+    "cli": "Exact final recipe/request/response association still unavailable; original final two decisions are recovered.",
+    "platform_200": "Retrieve original file-backed requests, recipe, oracle and decision bytes. Preserve all documentary PASS.",
+    "omni": "Preserve original C10 FIX-FIRST until the same pair reviews its corrected body. 309 original records lack available formal paired evidence in the published matrix; the new C29 unit is separate.",
+    "platform": "74 paths remaining outside the 200 documentary paths, 11 Nix paths and 54 new reviewed/prepared paths as of V2. Workspace and rules CI/tests have outstanding revision requirements.",
+    "closure": "Complete L1–L4, same-pair decisions, native binding and scoped Atlas validation are still required for the full S5."
+  },
+  "ledger_runs": {
+    "wave-platform": [
+      {
+        "logical_request_id": "S5-platform-workspace-producer",
+        "state": "settled",
+        "forward_observed": true,
+        "terminal": true,
+        "usage": {
+          "inputTokens": 13705,
+          "outputTokens": 1310,
+          "cachedInputTokens": 0,
+          "reasoningTokens": 0
+        }
+      },
+      {
+        "logical_request_id": "S5-platform-hosted-ci-producer",
+        "state": "settled",
+        "forward_observed": true,
+        "terminal": true,
+        "usage": {
+          "inputTokens": 33463,
+          "outputTokens": 2203,
+          "cachedInputTokens": 0,
+          "reasoningTokens": 0
+        }
+      },
+      {
+        "logical_request_id": "S5-platform-workspace-J1",
+        "state": "settled",
+        "forward_observed": true,
+        "terminal": true,
+        "usage": {
+          "inputTokens": 15642,
+          "outputTokens": 418,
+          "cachedInputTokens": 0,
+          "reasoningTokens": 0
+        }
+      },
+      {
+        "logical_request_id": "S5-platform-hosted-ci-J1",
+        "state": "settled",
+        "forward_observed": true,
+        "terminal": true,
+        "usage": {
+          "inputTokens": 36828,
+          "outputTokens": 525,
+          "cachedInputTokens": 0,
+          "reasoningTokens": 0
+        }
+      },
+      {
+        "logical_request_id": "S5-platform-workspace-J2",
+        "state": "settled",
+        "forward_observed": true,
+        "terminal": true,
+        "usage": {
+          "inputTokens": 15644,
+          "outputTokens": 626,
+          "cachedInputTokens": 0,
+          "reasoningTokens": 0
+        }
+      },
+      {
+        "logical_request_id": "S5-platform-hosted-ci-J2",
+        "state": "settled",
+        "forward_observed": true,
+        "terminal": true,
+        "usage": {
+          "inputTokens": 36830,
+          "outputTokens": 509,
+          "cachedInputTokens": 0,
+          "reasoningTokens": 0
+        }
+      }
+    ],
+    "wave-rules": [
+      {
+        "logical_request_id": "S5-platform-rules-ci-tests-producer",
+        "state": "settled",
+        "forward_observed": true,
+        "terminal": true,
+        "usage": {
+          "inputTokens": 17304,
+          "outputTokens": 2936,
+          "cachedInputTokens": 0,
+          "reasoningTokens": 0
+        }
+      },
+      {
+        "logical_request_id": "S5-platform-rules-deps-safety-producer",
+        "state": "settled",
+        "forward_observed": true,
+        "terminal": true,
+        "usage": {
+          "inputTokens": 17381,
+          "outputTokens": 2926,
+          "cachedInputTokens": 0,
+          "reasoningTokens": 0
+        }
+      },
+      {
+        "logical_request_id": "S5-platform-rules-deps-safety-J1",
+        "state": "settled",
+        "forward_observed": true,
+        "terminal": true,
+        "usage": {
+          "inputTokens": 21475,
+          "outputTokens": 245,
+          "cachedInputTokens": 0,
+          "reasoningTokens": 0
+        }
+      },
+      {
+        "logical_request_id": "S5-platform-rules-ci-tests-J1",
+        "state": "settled",
+        "forward_observed": true,
+        "terminal": true,
+        "usage": {
+          "inputTokens": 21487,
+          "outputTokens": 344,
+          "cachedInputTokens": 0,
+          "reasoningTokens": 88
+        }
+      },
+      {
+        "logical_request_id": "S5-platform-rules-deps-safety-J2",
+        "state": "settled",
+        "forward_observed": true,
+        "terminal": true,
+        "usage": {
+          "inputTokens": 21477,
+          "outputTokens": 271,
+          "cachedInputTokens": 0,
+          "reasoningTokens": 0
+        }
+      },
+      {
+        "logical_request_id": "S5-platform-rules-ci-tests-J2",
+        "state": "settled",
+        "forward_observed": true,
+        "terminal": true,
+        "usage": {
+          "inputTokens": 21489,
+          "outputTokens": 405,
+          "cachedInputTokens": 0,
+          "reasoningTokens": 50
+        }
+      }
+    ],
+    "wave-omni": [
+      {
+        "logical_request_id": "S5-omni-c29-lifecycle-new-producer",
+        "state": "settled",
+        "forward_observed": true,
+        "terminal": true,
+        "usage": {
+          "inputTokens": 13899,
+          "outputTokens": 2400,
+          "cachedInputTokens": 0,
+          "reasoningTokens": 0
+        }
+      }
+    ],
+    "wave-omni-continuation": [],
+    "wave-guard-engine": [],
+    "wave-resume": []
+  },
+  "auth_followup": {
+    "state": "CANCELLED_BEFORE_INFERENCE",
+    "observed_provider_error": "cancelled",
+    "physical_sends": 0,
+    "pending_operations": [
+      "C29 last source and two reviews",
+      "Platform guard engine",
+      "Platform guard policy"
+    ]
+  },
+  "reconstruction": "Materialize the previous partial-native-prepare bundle first. Decode each base64 part in numeric order, verify each SHA-256 and the concatenated ZIP, then overlay the new corpus/ files into a fresh isolated baseline before repeating prepare.",
+  "reused_bundle_commit": "ebc686857215873025064eb7dc676ff12f7ad18a",
+  "archive": {
+    "format": "zip",
+    "bytes": 331480,
+    "sha256": "52dbba1f1f88df47797f60a1b367fb2a48b56ae6915e60786c6daf8e80d3fd0c",
+    "files": [
+      {
+        "archive_path": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni393-core-records-01.body",
+        "sha256": "88d3b68a0f9744b2351d7930c5e4cdfe0b7db86d6c8a2d7a2597a0f8c18aac34",
+        "bytes": 21914
+      },
+      {
+        "archive_path": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni393-core-records-02.body",
+        "sha256": "8c6515b455eba0637b66a6999c83c7c80b2a0624720680034e62d5b450c2f913",
+        "bytes": 26792
+      },
+      {
+        "archive_path": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni393-core-records-03.body",
+        "sha256": "8ab72d5a47eeac42eaca7bfc0b2a43af3d4a466c07f90fd35c71048f299f6b4e",
+        "bytes": 26992
+      },
+      {
+        "archive_path": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni393-core-records-04.body",
+        "sha256": "755803f84794922bcbeab91ab1fc9535b78eac04c4b0ab86bcf277b96114e819",
+        "bytes": 44635
+      },
+      {
+        "archive_path": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni393-core-records-05.body",
+        "sha256": "2e1caa9eab8be2675a8090c14bf4ebf37443d63bdb957c56ece2ffacdcd2a0d4",
+        "bytes": 24363
+      },
+      {
+        "archive_path": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni393-core-records-06.body",
+        "sha256": "875f5ca4644377acdfa957bd48562d58fbdcd1020b73966f423fb4fc67204752",
+        "bytes": 43456
+      },
+      {
+        "archive_path": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni393-core-records-07.body",
+        "sha256": "1ea62bd5a74a8e5230ac3c1d0ac7478c03f8bb22bdf0d7f11dbc5e3be2e94c25",
+        "bytes": 44585
+      },
+      {
+        "archive_path": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni393-core-records-08.body",
+        "sha256": "71a5233928ea5aa4eadd749a55b40510e83c881629eb004edcee24034b0b940c",
+        "bytes": 44509
+      },
+      {
+        "archive_path": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni393-core-records-09.body",
+        "sha256": "53e546b5c1a628577bbaa136a4c2349f084668afd371318138cc4f0f0bd7fdc6",
+        "bytes": 42813
+      },
+      {
+        "archive_path": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/s5-nix-source-l1.body",
+        "sha256": "5f279fae491ba63e353d1aed1fa6a5c78937984afccbde3ee0c3fc74f54efbf6",
+        "bytes": 6806
+      },
+      {
+        "archive_path": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/s5-platform-hosted-ci.body",
+        "sha256": "da627ec51b6c561bafe7b570557cb2b8eef67d47dab0576766ecfbb90f01543b",
+        "bytes": 8906
+      },
+      {
+        "archive_path": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/s5-platform-rules-deps-safety.body",
+        "sha256": "3992fc1fe31b490469a21c450e1a0a17416fdec3f7272afee1afd3363b714d86",
+        "bytes": 11264
+      },
+      {
+        "archive_path": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/composite-oracles-v2.json",
+        "sha256": "ced35e686312833835aba0bc68d059a7faf955d3356b4f84dd6b0d3c1fa52562",
+        "bytes": 1216
+      },
+      {
+        "archive_path": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/hosted-ci/platform-hosted-ci-J1.body",
+        "sha256": "6817f08da980676955c9c20bb3af40645f868a2d48671675fbcab0629c4f4548",
+        "bytes": 2076
+      },
+      {
+        "archive_path": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/hosted-ci/platform-hosted-ci-J2.body",
+        "sha256": "002056e82acb5e76a6bf4ce8b6b80c47b089bd7c3d64c7e0c688510dd92baa96",
+        "bytes": 2111
+      },
+      {
+        "archive_path": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/hosted-ci/platform-hosted-ci-oracle.json",
+        "sha256": "e9be37f1fa7268f91fa8aa2c0379fa79bd6a190aca32b289aca50193c7bea598",
+        "bytes": 4952
+      },
+      {
+        "archive_path": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/hosted-ci/platform-hosted-ci-producer.body",
+        "sha256": "da627ec51b6c561bafe7b570557cb2b8eef67d47dab0576766ecfbb90f01543b",
+        "bytes": 8906
+      },
+      {
+        "archive_path": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/hosted-ci/platform-hosted-ci-producer.request.txt",
+        "sha256": "0e2315969d6abf2d4d986ffee83357031edce0b55e983258f2dcf9ad0eb02a12",
+        "bytes": 120776
+      },
+      {
+        "archive_path": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/native-combined-partial-v2.json",
+        "sha256": "14a0063dadb9409298b7aec9b02b94f498331578e5342a296e3388de521a8e2f",
+        "bytes": 154481
+      },
+      {
+        "archive_path": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/rules-deps-safety/platform-rules-deps-safety-J1.body",
+        "sha256": "cf081fffad0aba952afd538ad60e8f382049d63bd06fb6bf7270c04afada0e76",
+        "bytes": 1185
+      },
+      {
+        "archive_path": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/rules-deps-safety/platform-rules-deps-safety-J2.body",
+        "sha256": "e4ff8a66f1dcf5f04f9fdaa26270042691573130c7ae26de1eb4b318f1406099",
+        "bytes": 1279
+      },
+      {
+        "archive_path": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/rules-deps-safety/platform-rules-deps-safety-oracle.json",
+        "sha256": "7c8896ef2b4323a76370db4e3848ad1ebdcce61dbf554a9d1bdea403975db8b7",
+        "bytes": 4397
+      },
+      {
+        "archive_path": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/rules-deps-safety/platform-rules-deps-safety-producer.body",
+        "sha256": "3992fc1fe31b490469a21c450e1a0a17416fdec3f7272afee1afd3363b714d86",
+        "bytes": 11264
+      },
+      {
+        "archive_path": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/rules-deps-safety/platform-rules-deps-safety-producer.request.txt",
+        "sha256": "c92e7047f03f4c987109181cfcca07a6bcba3e6a7e5e3ca0a1cb22a1ebf4b25b",
+        "bytes": 57543
+      },
+      {
+        "archive_path": "custody/cli-initial-body.md",
+        "sha256": "373d2b7d9d11d9bd23b76dbf28bb98d885b7088fcec6b44b2f3876c74dd9b10c",
+        "bytes": 13901
+      },
+      {
+        "archive_path": "custody/cli-initial-generate.py",
+        "sha256": "e0eb4df6c90dde2fd59aa2386f5db0da9f532b771cfa4bc43d505d3cde27c57d",
+        "bytes": 5332
+      },
+      {
+        "archive_path": "custody/cli-initial-manifest.json",
+        "sha256": "c3548776cdc387e2a141cb3f1cc4f73641e94335da40b1e958b839c309e65d8c",
+        "bytes": 1101
+      },
+      {
+        "archive_path": "custody/cli-j1-final-1.txt",
+        "sha256": "b1dfa7526a921093f84b2bf248e64930c2a90e1f5f6c54a7396a4cee995d1cd6",
+        "bytes": 395
+      },
+      {
+        "archive_path": "custody/cli-j2-final-1.txt",
+        "sha256": "5deea7c6a290380467e2446cf50c788ac28d6c56d3dafae461073a2e292b016e",
+        "bytes": 420
+      },
+      {
+        "archive_path": "custody/cli-producer-final-visible.txt",
+        "sha256": "82e2559845cdfc9cad4677b434db636e2d53a570f8dba14b0818d556d821f673",
+        "bytes": 641
+      },
+      {
+        "archive_path": "ledger/wave-omni/omni-c29-lifecycle-new-producer.receipt.json",
+        "sha256": "be0e1140a53533c5e6d7fcacf6635b0be0126407b5acb3574b04bf18bee48813",
+        "bytes": 2226
+      },
+      {
+        "archive_path": "ledger/wave-platform/platform-hosted-ci-J1.receipt.json",
+        "sha256": "c22a275a9ceda455edf4a1f664299a5600b2c60aa17f8198b5b5fd64d6cf20c9",
+        "bytes": 2215
+      },
+      {
+        "archive_path": "ledger/wave-platform/platform-hosted-ci-J2.receipt.json",
+        "sha256": "df0b54a758645fcdb1471aa52e3c9d3fce96bb7adf7468ef753dbf28c2737d6a",
+        "bytes": 2215
+      },
+      {
+        "archive_path": "ledger/wave-platform/platform-hosted-ci-producer.receipt.json",
+        "sha256": "e71b0e165bb31de6e0a2b2817838ed490eca3285d3f33c80052bd6c3fa87cf4a",
+        "bytes": 2228
+      },
+      {
+        "archive_path": "ledger/wave-platform/platform-workspace-J1.receipt.json",
+        "sha256": "5fbad09b55df8d5f68bdba1c585961733d81e3c0abb12cc0a9ce4302847ad548",
+        "bytes": 2215
+      },
+      {
+        "archive_path": "ledger/wave-platform/platform-workspace-J2.receipt.json",
+        "sha256": "3e3e0e43977a6b36afc807077aeda487846c856c6aa052bf456edd5a558dafee",
+        "bytes": 2215
+      },
+      {
+        "archive_path": "ledger/wave-platform/platform-workspace-producer.receipt.json",
+        "sha256": "d61c44f9f10aa3df383c82bd696ca0fbde2bc8e396e96beefdeb9ed106a0c54b",
+        "bytes": 2228
+      },
+      {
+        "archive_path": "ledger/wave-rules/platform-rules-ci-tests-J1.receipt.json",
+        "sha256": "1e41f00df31952d09d1ef9f1020b26eb192bfac437f4b48f950316ca20dc2bbb",
+        "bytes": 2215
+      },
+      {
+        "archive_path": "ledger/wave-rules/platform-rules-ci-tests-J2.receipt.json",
+        "sha256": "415527a18275d607c2b84264a0074b3c4fa456223447fe70d9f0916e0ff093b4",
+        "bytes": 2215
+      },
+      {
+        "archive_path": "ledger/wave-rules/platform-rules-ci-tests-producer.receipt.json",
+        "sha256": "374f8799117f1d6555ab126c1e5b3976c96e8c52b6bdb6ae8f6e3951184829b8",
+        "bytes": 2227
+      },
+      {
+        "archive_path": "ledger/wave-rules/platform-rules-deps-safety-J1.receipt.json",
+        "sha256": "c2137d8d9b04678e98e11a79c83b7c80b0136bef649c55632cdff4ca8102ecf1",
+        "bytes": 2217
+      },
+      {
+        "archive_path": "ledger/wave-rules/platform-rules-deps-safety-J2.receipt.json",
+        "sha256": "88aca9d927aeb2903ced927a7e7c46660143fde42e02ceb2d16267e0aea1d445",
+        "bytes": 2217
+      },
+      {
+        "archive_path": "ledger/wave-rules/platform-rules-deps-safety-producer.receipt.json",
+        "sha256": "7b757923fbc1d07f7c0a6461748c10899fea9ca6c0f310934fffaac50f0dc157",
+        "bytes": 2230
+      },
+      {
+        "archive_path": "open/platform-rules-ci-tests/platform-rules-ci-tests-J1.body",
+        "sha256": "e2db1f4d394c86fc8bd3f1a106b13226ab901df00229f73b7d09082a318eff62",
+        "bytes": 1194
+      },
+      {
+        "archive_path": "open/platform-rules-ci-tests/platform-rules-ci-tests-J2.body",
+        "sha256": "4edca3b8bd2abe8efbdd681396facb4b54fbd0b224bad5f22576020e8699a715",
+        "bytes": 1748
+      },
+      {
+        "archive_path": "open/platform-rules-ci-tests/platform-rules-ci-tests-corrected.body",
+        "sha256": "1fa6e1bba3bf08a59deead667191db8930fc3803849df6236f32bbdceb576ae0",
+        "bytes": 11053
+      },
+      {
+        "archive_path": "open/platform-rules-ci-tests/platform-rules-ci-tests-producer.body",
+        "sha256": "e486b706123db8bbe2eeef1ae08efaaa3156638ddfec4991386a05776427b582",
+        "bytes": 10799
+      },
+      {
+        "archive_path": "open/platform-rules-ci-tests/platform-rules-ci-tests-source-inventory.json",
+        "sha256": "8cf180aeab573a7c95a2af9a372fc4fd911fb94dda0ad444a40c1075e695c2b9",
+        "bytes": 10942
+      },
+      {
+        "archive_path": "open/platform-workspace/platform-workspace-J1.body",
+        "sha256": "9d103ff97591539a725b14057e6dd76fb65fb1848b8c8b5bb5b6561173982c94",
+        "bytes": 1948
+      },
+      {
+        "archive_path": "open/platform-workspace/platform-workspace-J2.body",
+        "sha256": "71b922f433fe69a402650b7f7c573b3dbe6f215639b5125a2fd5d180a4592488",
+        "bytes": 2992
+      },
+      {
+        "archive_path": "open/platform-workspace/platform-workspace-corrected.body",
+        "sha256": "77a1a3ade9810fe029ce02e48162c1aaa0349a9ccba2c9f8447c186ac8a82b03",
+        "bytes": 8304
+      },
+      {
+        "archive_path": "open/platform-workspace/platform-workspace-producer.body",
+        "sha256": "c05b896e7de4ddbb9d351f3b44554d63ecb3e7e7e72f70fdc6dca69985852943",
+        "bytes": 6062
+      },
+      {
+        "archive_path": "open/wave-omni-continuation/settled-prefix.body",
+        "sha256": "d87007ec4e41dfa21aa0175476fe6649b1e05095b921e1136603e85c6ff55d13",
+        "bytes": 8977
+      },
+      {
+        "archive_path": "open/wave-omni/omni-c29-lifecycle-new-producer.body",
+        "sha256": "55c30ac9925dc76b7d4949e1b4c2493f286d6af0d976c56efb0308c1471afd17",
+        "bytes": 9060
+      },
+      {
+        "archive_path": "validation/assembly-manifest.json",
+        "sha256": "724e7d9490dbadcf75256727b4c74a5996fb70450c33bfc4d41a8c03d3ccf91b",
+        "bytes": 47694
+      },
+      {
+        "archive_path": "validation/combined-prepared-v2.json",
+        "sha256": "bfd8b3206e4c7357aa460e439b87201d65c46ffa23ac7a21b97753d098c05abf",
+        "bytes": 138285
+      },
+      {
+        "archive_path": "validation/composite-oracles-v2.json",
+        "sha256": "ced35e686312833835aba0bc68d059a7faf955d3356b4f84dd6b0d3c1fa52562",
+        "bytes": 1216
+      },
+      {
+        "archive_path": "validation/native-combined-partial-v2.json",
+        "sha256": "14a0063dadb9409298b7aec9b02b94f498331578e5342a296e3388de521a8e2f",
+        "bytes": 154481
+      }
+    ],
+    "parts": [
+      {
+        "file": "bundle-01.json",
+        "encoded_file": {
+          "bytes": 29475,
+          "sha256": "000fb1a34324bf78b8ccd05c56863602d57b6a65db019c935120289bbed85159"
+        },
+        "decoded_bytes": 22000,
+        "decoded_sha256": "b474f631b8a57b9baeb4e1d7e36c5c344a06e36b34b7dfd7a011ae79ba801c3c"
+      },
+      {
+        "file": "bundle-02.json",
+        "encoded_file": {
+          "bytes": 29475,
+          "sha256": "3c63f24308541ebd03ff243f7852230a9b53c4e073fc4f2f188476cf17448ebb"
+        },
+        "decoded_bytes": 22000,
+        "decoded_sha256": "0f491b79c401ab8b5d1728c9019484a2bd301dbf7e01885a1c661cc470438f67"
+      },
+      {
+        "file": "bundle-03.json",
+        "encoded_file": {
+          "bytes": 29475,
+          "sha256": "58ecc41622c7c43cf0329dcd7bbee94f87616c4fbf0e280028bfa002d430c8e7"
+        },
+        "decoded_bytes": 22000,
+        "decoded_sha256": "a964ace4c2cb14a9e5ec940b04f5ff63f1fa92986e8885de2feb9e3af1a35afc"
+      },
+      {
+        "file": "bundle-04.json",
+        "encoded_file": {
+          "bytes": 29475,
+          "sha256": "a08f37ba073b10f144d537612488e6e12ac5a241911f47c527c2ea9c1e18aec7"
+        },
+        "decoded_bytes": 22000,
+        "decoded_sha256": "94cd0189c3f46ec753fe3cd233d62d6d830d0cb28b87c6c1e0b9aadc484b4b31"
+      },
+      {
+        "file": "bundle-05.json",
+        "encoded_file": {
+          "bytes": 29475,
+          "sha256": "c0b75d1548d39aa19bc3cdb8a22ead07de31f18c95008c941a10eefe6751cd84"
+        },
+        "decoded_bytes": 22000,
+        "decoded_sha256": "6db110e4698bff35fef956ce029cad664041ddbf03902e01526a9ee4ff87e862"
+      },
+      {
+        "file": "bundle-06.json",
+        "encoded_file": {
+          "bytes": 29475,
+          "sha256": "0debc1472e8a2fba7d077dea19866b9ce47a7f8e67ec0c3bbdd8f6820d0703e3"
+        },
+        "decoded_bytes": 22000,
+        "decoded_sha256": "d5e89aa1c31ffa1f6eddbe98f56cdb17aeec5116df9eadec4dcccf572fea89f3"
+      },
+      {
+        "file": "bundle-07.json",
+        "encoded_file": {
+          "bytes": 29475,
+          "sha256": "7e49a5d2f187f95e747da2711e4103a499fbf51b3afb47f5f7725dab76373ec3"
+        },
+        "decoded_bytes": 22000,
+        "decoded_sha256": "bb0ac86ba2dda3f18bf06875afa983460158a6f0bfd207726f60ff01edb0bd1e"
+      },
+      {
+        "file": "bundle-08.json",
+        "encoded_file": {
+          "bytes": 29475,
+          "sha256": "a4cd46430c6d2851e34d4006e4cd8180dea02cdeaae8bc63b41b6c2a36afd3f2"
+        },
+        "decoded_bytes": 22000,
+        "decoded_sha256": "eff7d3d319150b235e9617e564cdbf5913d30cdf3d8d645e9650c47ae40f2142"
+      },
+      {
+        "file": "bundle-09.json",
+        "encoded_file": {
+          "bytes": 29475,
+          "sha256": "30a5205445dcc568397c511610cde736633a23013c14b66ad2f0773012876767"
+        },
+        "decoded_bytes": 22000,
+        "decoded_sha256": "c8fd3e6df74e3dff8806aa0882af1d364ca273b95b5086e3a8e648eb3520ed33"
+      },
+      {
+        "file": "bundle-10.json",
+        "encoded_file": {
+          "bytes": 29475,
+          "sha256": "7ab17e2f54284547fc1c8011bef26da2aa7ec87f6654b7113b04b976d67eb8f9"
+        },
+        "decoded_bytes": 22000,
+        "decoded_sha256": "d6d8a2e76d37f4a00b46c0e9255b9233c52509832a81539cc55456b845fac190"
+      },
+      {
+        "file": "bundle-11.json",
+        "encoded_file": {
+          "bytes": 29475,
+          "sha256": "e7838da695a5882b2dbda096c60d7c7f547298f47b322d9882fcb774658abfb3"
+        },
+        "decoded_bytes": 22000,
+        "decoded_sha256": "c9ee0d6f279b09b29701c0207e094ea2948c63e8a8d898e04b31cd078b35ae7a"
+      },
+      {
+        "file": "bundle-12.json",
+        "encoded_file": {
+          "bytes": 29475,
+          "sha256": "95dfa4561f8ca922a8dc0cca7898ab9accf29482232ca31ed3007e860711c8c7"
+        },
+        "decoded_bytes": 22000,
+        "decoded_sha256": "a8cbd76862db0808a041997d62f8867dcd91cec5d06c66d06df199130de5a556"
+      },
+      {
+        "file": "bundle-13.json",
+        "encoded_file": {
+          "bytes": 29475,
+          "sha256": "ccf7a92199677a94a21193647988cd3a2f2993dc482659152cc1ef9b1492c25f"
+        },
+        "decoded_bytes": 22000,
+        "decoded_sha256": "30992af16934d955a61f65725ff8e945f9808fe68ef0be376f324a741f79e4a7"
+      },
+      {
+        "file": "bundle-14.json",
+        "encoded_file": {
+          "bytes": 29475,
+          "sha256": "5578e825c4a14d8a04bf728f40668614e618e45e6826e6b6ef396152f91f539f"
+        },
+        "decoded_bytes": 22000,
+        "decoded_sha256": "2e67e018287a75094d7dc37a04321a828e2ba7735fc3640fc4d07a3a7ad8f0b5"
+      },
+      {
+        "file": "bundle-15.json",
+        "encoded_file": {
+          "bytes": 29475,
+          "sha256": "30b23fe96061389dbfd6a78cf5e9d007751f4e54b4413d2e60af6a1b78638455"
+        },
+        "decoded_bytes": 22000,
+        "decoded_sha256": "349aa2ccdc24f97f23483e47327ec6ae52ca2d18f1a84217382aea7f09c80ebd"
+      },
+      {
+        "file": "bundle-16.json",
+        "encoded_file": {
+          "bytes": 2114,
+          "sha256": "2ff3a736160dca213e4b2b0b01f55557efb920bf179fb05fd54788ffa5bfc51b"
+        },
+        "decoded_bytes": 1480,
+        "decoded_sha256": "b8a3a695c6a9143e0e8dffd89f4b1aa00f4c868bae749ca40d7d3d76ba355283"
+      }
+    ]
+  },
+  "merge_performed": false
+}
