@@ -2,7 +2,7 @@ export * as ActivityCustodyProvision from "./activity-custody-provision"
 
 import { createHash } from "node:crypto"
 import { constants } from "node:fs"
-import { lstat, open, opendir } from "node:fs/promises"
+import { lstat, open, opendir, realpath } from "node:fs/promises"
 import path from "node:path"
 import { and, eq } from "drizzle-orm"
 import { Effect, Schema } from "effect"
@@ -22,6 +22,7 @@ const Manifest = Schema.Array(Schema.Struct({
   projectID: Project.ID.check(Schema.isPattern(/^[^\u0000-\u001f\u007f]{1,128}$/)),
   repository: component,
   worktree: component,
+  copyPairID: Schema.optional(component),
 }))
 const decodeManifest = Schema.decodeUnknownSync(Schema.fromJsonString(Manifest), { onExcessProperty: "error" })
 const decoder = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true })
@@ -48,6 +49,18 @@ export const read = Effect.fn("ActivityCustodyProvision.read")(function* (root: 
   })
   if (manifest.length > 8 || new Set(manifest.map((item) => item.worktree)).size !== manifest.length)
     return yield* Effect.fail(new Error("Activity custody registrations require at most eight distinct worktrees"))
+  const copyPairs = new Map<string, (typeof manifest)[number][]>()
+  for (const item of manifest) {
+    if (!item.copyPairID) continue
+    const pair = copyPairs.get(item.copyPairID) ?? []
+    pair.push(item)
+    copyPairs.set(item.copyPairID, pair)
+  }
+  if ([...copyPairs.values()].some((pair) => pair.length !== 2 ||
+    new Set(pair.map((item) => item.projectID)).size !== 2 ||
+    new Set(pair.map((item) => item.repository)).size !== 2 ||
+    new Set(pair.map((item) => item.worktree)).size !== 2))
+    return yield* Effect.fail(new Error("Explicit checkout copy pairs require exactly two distinct project registrations"))
 
   const repositories = new Map<string, string>()
   const authorized = new Map<string, { gitDir: string; common: string }>()
@@ -99,7 +112,10 @@ export const read = Effect.fn("ActivityCustodyProvision.read")(function* (root: 
     authorized.set(worktree, { gitDir: admin, common })
     return {
       projectID: item.projectID, repository, worktree,
-      registrationID: createHash("sha256").update(JSON.stringify([item.projectID, item.repository, item.worktree])).digest("hex"),
+      ...(item.copyPairID ? { copyPairID: item.copyPairID } : {}),
+      registrationID: createHash("sha256").update(JSON.stringify(item.copyPairID
+        ? [item.projectID, item.repository, item.worktree, item.copyPairID]
+        : [item.projectID, item.repository, item.worktree])).digest("hex"),
     }
   }))
 
@@ -223,6 +239,161 @@ export const admitCheckout = Effect.fn("ActivityCustodyProvision.admitCheckout")
     approvalEligible: false as const,
   }
 })
+
+/** Records two independently provisioned Git object stores without claiming complete checkout-copy evidence. */
+export const admitCheckoutPair = Effect.fn("ActivityCustodyProvision.admitCheckoutPair")(function* (
+  input: {
+    readonly root: string
+    readonly copyPairID: string
+    readonly primaryRegistrationID: string
+    readonly secondRegistrationID: string
+    readonly commitSHAs: readonly string[]
+  },
+  database: Database.Interface,
+  processService: AppProcess.Interface,
+) {
+  const commitSHAs = [...input.commitSHAs]
+  if (!input.copyPairID || !input.primaryRegistrationID || !input.secondRegistrationID ||
+    input.primaryRegistrationID === input.secondRegistrationID || !commitSHAs.length || commitSHAs.length > 8 ||
+    new Set(commitSHAs).size !== commitSHAs.length ||
+    commitSHAs.some((sha) => !/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(sha))) return undefined
+
+  const initial = yield* read(input.root, processService).pipe(Effect.option)
+  if (initial._tag === "None") return undefined
+  const primary = initial.value.registrations.find((item) => item.registrationID === input.primaryRegistrationID)
+  const second = initial.value.registrations.find((item) => item.registrationID === input.secondRegistrationID)
+  if (!primary || !second || primary.copyPairID !== input.copyPairID || second.copyPairID !== input.copyPairID ||
+    primary.projectID === second.projectID || primary.repository === second.repository || primary.worktree === second.worktree)
+    return undefined
+
+  const saved = yield* Effect.forEach([primary, second], (registration) => database.db.select({
+    registrationID: ProjectDirectoryTable.registration_id,
+    directory: ProjectDirectoryTable.directory,
+    projectID: ProjectDirectoryTable.project_id,
+    root: ProjectTable.worktree,
+  }).from(ProjectDirectoryTable).innerJoin(ProjectTable, eq(ProjectTable.id, ProjectDirectoryTable.project_id))
+    .where(and(
+      eq(ProjectDirectoryTable.registration_id, registration.registrationID),
+      eq(ProjectDirectoryTable.directory, registration.worktree),
+      eq(ProjectDirectoryTable.project_id, registration.projectID),
+      eq(ProjectDirectoryTable.strategy, "git_worktree"),
+      eq(ProjectTable.vcs, "git"),
+      eq(ProjectTable.worktree, registration.repository),
+    )).get())
+  if (saved.some((row, index) => !row || row.registrationID !== [primary, second][index]?.registrationID)) return undefined
+
+  const physical = yield* Effect.forEach([primary, second], physicalCheckout).pipe(Effect.option)
+  if (physical._tag === "None") return undefined
+  const [primaryPhysical, secondPhysical] = physical.value
+  if (!primaryPhysical || !secondPhysical ||
+    [primaryPhysical.repositoryID, primaryPhysical.worktreeID, primaryPhysical.commonID, primaryPhysical.adminID,
+      primaryPhysical.objectsID].some((id) => [secondPhysical.repositoryID, secondPhysical.worktreeID,
+      secondPhysical.commonID, secondPhysical.adminID, secondPhysical.objectsID].includes(id)))
+    return undefined
+
+  const observeGit = (config: NonNullable<typeof initial.value>, registration: typeof primary) => Effect.gen(function* () {
+    const run = (args: readonly string[]) => config.git.run(ChildProcess.make("git", args, {
+      cwd: registration.worktree,
+      stdin: "ignore",
+    }), { timeout: "2 seconds", maxOutputBytes: 1024, maxErrorBytes: 1024 })
+    const headResult = yield* run(["rev-parse", "--verify", "HEAD"]).pipe(Effect.option)
+    const head = headResult._tag === "Some" && headResult.value.exitCode === 0 &&
+      !headResult.value.stdoutTruncated && !headResult.value.stderrTruncated && !headResult.value.stderr.length
+      ? decoder.decode(headResult.value.stdout).match(/^([a-f0-9]{40}|[a-f0-9]{64})\n$/)?.[1]
+      : undefined
+    if (!head || commitSHAs.some((sha) => sha.length !== head.length)) return undefined
+    const commits = yield* Effect.forEach(commitSHAs, (sha) => run(["--no-replace-objects", "cat-file", "-t", sha])
+      .pipe(Effect.option, Effect.map((result) => result._tag === "Some" && result.value.exitCode === 0 &&
+        !result.value.stdoutTruncated && !result.value.stderrTruncated && !result.value.stderr.length &&
+        decoder.decode(result.value.stdout) === "commit\n" ? sha : undefined)))
+    return commits.some((sha) => !sha) ? undefined : { head, commits }
+  })
+  const objects = yield* Effect.all([
+    observeGit(initial.value, primary), observeGit(initial.value, second),
+  ])
+  if (!objects[0] || !objects[1] || objects[0].head.length !== objects[1].head.length ||
+    objects[0].commits.some((sha, index) => sha !== objects[1]?.commits[index])) return undefined
+
+  const current = yield* read(input.root, processService).pipe(Effect.option)
+  if (current._tag === "None") return undefined
+  const currentPair = current.value.registrations.filter((item) => item.copyPairID === input.copyPairID)
+  if (currentPair.length !== 2 ||
+    !currentPair.some((item) => item.registrationID === primary.registrationID && item.worktree === primary.worktree) ||
+    !currentPair.some((item) => item.registrationID === second.registrationID && item.worktree === second.worktree))
+    return undefined
+  const currentObjects = yield* Effect.all([
+    observeGit(current.value, primary), observeGit(current.value, second),
+  ])
+  if (!currentObjects[0] || !currentObjects[1] ||
+    currentObjects[0].head !== objects[0].head || currentObjects[1].head !== objects[1].head ||
+    currentObjects.some((observed, index) => observed?.commits.some((sha, commitIndex) =>
+      sha !== objects[index]?.commits[commitIndex]))) return undefined
+  const currentPhysical = yield* Effect.forEach([primary, second], physicalCheckout).pipe(Effect.option)
+  if (currentPhysical._tag === "None" || currentPhysical.value.some((observed, index) =>
+    observed?.signature !== physical.value[index]?.signature)) return undefined
+
+  const directory = path.relative(input.root, primary.worktree).split(path.sep).join("/")
+  if (!directory || path.posix.isAbsolute(directory) || path.win32.isAbsolute(directory) ||
+    directory.includes("\\") || /[\u0000-\u001f\u007f]/.test(directory) ||
+    directory.split("/").some((part) => !part || part === "." || part === "..")) return undefined
+  const observation: ActivityActionLedger.Observation = {
+    targetID: `landed-checkout-pair:${input.copyPairID}`,
+    kind: "object",
+    label: directory,
+    owner: primary.projectID,
+    identity: createHash("sha256").update(JSON.stringify([
+      input.copyPairID, primary.registrationID, second.registrationID,
+      primaryPhysical.signature, secondPhysical.signature,
+      objects[0].head, objects[1].head, commitSHAs.toSorted(),
+    ])).digest("hex"),
+    members: [primary.registrationID, second.registrationID],
+    dirty: null,
+    eligible: [],
+  }
+  const actions = yield* ActivityActionLedger.make.pipe(Effect.provideService(Database.Service, database))
+  const target = yield* actions.record(observation)
+  return {
+    target,
+    directory,
+    copyPairID: input.copyPairID,
+    commitSHAs,
+    objectStores: [
+      createHash("sha256").update(primaryPhysical.objectsID).digest("hex"),
+      createHash("sha256").update(secondPhysical.objectsID).digest("hex"),
+    ],
+    copyWitness: { state: "partial" as const, reason: "tracked-checkout-content-not-verified" as const },
+    approvalEligible: false as const,
+  }
+})
+
+type Registration = Effect.Success<ReturnType<typeof read>>["registrations"][number]
+
+function physicalCheckout(registration: Registration) {
+  return Effect.tryPromise(async () => {
+    const common = path.join(registration.repository, ".git")
+    const dotGit = path.join(registration.worktree, ".git")
+    const link = /^gitdir: ([^\r\n]+)\n?$/.exec(await readProtectedFile(dotGit, 4096))?.[1]
+    const admin = link && path.resolve(registration.worktree, link)
+    if (!admin || path.dirname(admin) !== path.join(common, "worktrees"))
+      throw new Error("Registered worktree admin directory is unavailable")
+    const directories = [registration.repository, registration.worktree, common, admin, path.join(common, "objects")]
+    const identities = await Promise.all(directories.map(async (directory) => {
+      if (await realpath(directory) !== directory) throw new Error("Registered checkout directory is not canonical")
+      const info = await lstat(directory, { bigint: true })
+      if (!info.isDirectory() || info.uid !== 0n || (info.mode & 0o022n) !== 0n)
+        throw new Error("Registered checkout metadata directory is not protected")
+      return [info.dev, info.ino, info.mode, info.mtimeNs, info.ctimeNs].join(":")
+    }))
+    return {
+      repositoryID: identities[0]!,
+      worktreeID: identities[1]!,
+      commonID: identities[2]!,
+      adminID: identities[3]!,
+      objectsID: identities[4]!,
+      signature: JSON.stringify([directories, identities]),
+    }
+  })
+}
 
 type Registrations = Effect.Success<ReturnType<typeof read>>["registrations"]
 
