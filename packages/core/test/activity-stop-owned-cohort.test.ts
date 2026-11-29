@@ -18,7 +18,11 @@ test("host-enrolled leaves reach one reserved native batch through the complete 
   const child = {
     pid: 101,
     treeId: "isolated:fixture-leaf",
-    async controlMembers() { return [...members] },
+    async controlMembers() {
+      if (!members.length) throw new Error("The supervisor has removed the exited tree")
+      return [...members]
+    },
+    async processes() { return members.length ? [{ pid: 101, parentPid: null, name: "fixture-worker" }] : [] },
     async observeProcesses() { return members.length ? [{ pid: 101, parentPid: null, name: "fixture-worker" }] : [] },
     async stopSelectedBatch(targets: readonly { readonly child: Child; readonly member: string }[]) {
       dispatched.push([...targets])
@@ -30,6 +34,7 @@ test("host-enrolled leaves reach one reserved native batch through the complete 
     pid: 202,
     treeId: "isolated:fixture-kept-leaf",
     async controlMembers() { return [...keptMembers] },
+    async processes() { return [{ pid: 202, parentPid: null, name: "unmatched-worker" }] },
     async observeProcesses() { return [{ pid: 202, parentPid: null, name: "unmatched-worker" }] },
     async stopSelectedBatch() { return ["unknown" as const] },
   } as unknown as Child
@@ -63,6 +68,10 @@ test("host-enrolled leaves reach one reserved native batch through the complete 
     expect(dispatched[0]?.map((target) => target.member)).toEqual(["101:9001"])
     expect(dispatched[0]?.[0]?.child).toBe(child)
     expect(dispatched[0]?.some((target) => target.child === keptChild)).toBe(false)
+    expect(yield* Effect.promise(() => cohort.unregister(child))).toBe(true)
+    const next = yield* Effect.promise(() => service.preview({ ...scope, query: "unmatched-worker" }))
+    expect(next?.selected.map((item) => item.recordID)).toEqual(["monitor-kept"])
+    expect(next?.kept).toEqual([])
   }).pipe(Effect.provide(Database.layerFromPath(databasePath)), Effect.scoped))
 })
 
@@ -74,6 +83,7 @@ test("failed enrollment poisons leases until the actual child is observed empty"
     pid: 102,
     treeId: "isolated:failed-leaf",
     async controlMembers() { return [...members] },
+    async processes() { return members.length ? [{ pid: 102, parentPid: null, name: "worker" }] : [] },
     async observeProcesses() { return [{ pid: 999, parentPid: null, name: "different-process" }] },
     async stopSelectedBatch() { return ["unknown" as const] },
   } as unknown as Child
@@ -90,4 +100,30 @@ test("failed enrollment poisons leases until the actual child is observed empty"
     expect(yield* Effect.promise(() => cohort.resolve(child))).toBe(true)
     expect(yield* Effect.promise(() => cohort.acquire(scope))).toBeUndefined()
   }).pipe(Effect.provide(Database.layerFromPath(databasePath)), Effect.scoped))
+})
+
+test("aborting asynchronous enrollment releases its intake exactly once", async () => {
+  await using directory = await tmpdir()
+  const observed = Promise.withResolvers<readonly []>()
+  const child = {
+    pid: 103,
+    treeId: "isolated:aborted-leaf",
+    controlMembers: () => observed.promise,
+    async observeProcesses() { return [] },
+    async processes() { return [] },
+  } as unknown as Child
+
+  await Effect.runPromise(Effect.gen(function* () {
+    const database = yield* Database.Service
+    const cohort = ActivityStopOwnedCohort.make(database, scope)
+    const flight = cohort.beginSpawn()
+    flight.spawned(child)
+    const enrollment = flight.enroll(child, { recordID: "aborted-leaf", executable: "worker", owner: "backend", pid: 103 })
+    const refused = enrollment.then(() => false, () => true)
+    flight.abort()
+    observed.resolve([])
+    expect(yield* Effect.promise(() => refused)).toBe(true)
+    expect(yield* Effect.promise(() => cohort.resolve(child))).toBe(true)
+    yield* Effect.promise(() => cohort.close())
+  }).pipe(Effect.provide(Database.layerFromPath(path.join(directory.path, "aborted-stop.sqlite"))), Effect.scoped))
 })

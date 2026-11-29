@@ -63,12 +63,12 @@ export function make(database: Database.Interface, scope: Scope) {
           const before = await observe(value, metadata.recordID)
           if (!before || before.treeID !== value.treeId) throw new Error("Stop cohort member observation refused")
           const ledger = await actions
-          if (closed || dispatching) throw new Error("Stop cohort closed during enrollment")
+          if (settled || closed || dispatching) throw new Error("Stop cohort closed during enrollment")
           const target = await Effect.runPromise(ledger.record({ targetID: metadata.recordID, kind: "tree",
             label: metadata.executable, owner: metadata.owner, identity: value.treeId, members: before.observations.map((member) => member.id),
             dirty: null, eligible: ["stop-query", "stop-tree"] }))
           const after = await observe(value, metadata.recordID)
-          if (closed || !after || after.treeID !== value.treeId || !sameStrings(after.observations.map((member) => member.id),
+          if (settled || closed || !after || after.treeID !== value.treeId || !sameStrings(after.observations.map((member) => member.id),
             before.observations.map((member) => member.id))) throw new Error("Stop cohort changed during enrollment")
           const record: Record = { recordID: metadata.recordID, treeID: value.treeId, generation: target.generation,
             state: "alive", inspectionFailed: false, executable: metadata.executable, owner: metadata.owner,
@@ -78,10 +78,12 @@ export function make(database: Database.Interface, scope: Scope) {
           pending--
           epoch++
         } catch (error) {
-          settled = true
-          pending--
-          unresolved.add(value)
-          epoch++
+          if (!settled) {
+            settled = true
+            pending--
+            unresolved.add(value)
+            epoch++
+          }
           throw error
         }
       },
@@ -96,7 +98,9 @@ export function make(database: Database.Interface, scope: Scope) {
   }
 
   const acquire = async (requested: Scope): Promise<ActivityStopQuerySource.Lease | undefined> => {
-    if (closed || !sameScope(scope, requested) || pending || unresolved.size || !entries.size) return
+    if (closed || !sameScope(scope, requested) || pending) return
+    if (!dispatching) await Promise.all([...pendingRetire].map(unregister).concat([...unresolved].map(resolve)))
+    if (closed || pending || unresolved.size || !entries.size) return
     const capturedEpoch = epoch
     const captured = [...entries.values()]
     const records = captured.map((entry) => structuredClone(entry.record))
@@ -173,38 +177,25 @@ export function make(database: Database.Interface, scope: Scope) {
       if (!dispatched || settled) fenced.forEach(ActivityProcessFence.release)
       dispatching = false
       epoch++
-      const retiring = [...pendingRetire]
-      pendingRetire.clear()
-      await Promise.all(retiring.map((child) => unregister(child)))
+      await Promise.all([...pendingRetire].map(unregister))
     }
   }
 
   const unregister = async (child: Child) => {
-    if (dispatching) {
-      pendingRetire.add(child)
-      return false
-    }
     const entry = [...entries.entries()].find(([, value]) => value.child === child)
     if (!entry) return false
-    try {
-      if ((await child.controlMembers()).length !== 0) return false
-    } catch {
-      return false
-    }
+    pendingRetire.add(child)
+    if (dispatching || !await treeEmpty(child)) return false
     if (dispatching || entries.get(entry[0]) !== entry[1]) return false
     entries.delete(entry[0])
+    pendingRetire.delete(child)
     unresolved.delete(child)
     epoch++
     return true
   }
 
   const resolve = async (child: Child) => {
-    if (dispatching || !unresolved.has(child)) return false
-    try {
-      if ((await child.controlMembers()).length !== 0) return false
-    } catch {
-      return false
-    }
+    if (dispatching || !unresolved.has(child) || !await treeEmpty(child)) return false
     if (dispatching || !unresolved.has(child)) return false
     unresolved.delete(child)
     epoch++
@@ -222,17 +213,20 @@ export function make(database: Database.Interface, scope: Scope) {
       await new Promise((resolve) => setTimeout(resolve, 25))
     }
     const children = [...entries.values()].map((entry) => entry.child).concat([...unresolved])
-    const remaining = await Promise.all(children.map(async (child) => {
-      try { return (await child.controlMembers()).length }
-      catch { return 1 }
-    }))
-    if (pending || remaining.some((count) => count > 0)) throw new Error("Cannot close a stop cohort with unresolved leaves")
+    const empty = await Promise.all(children.map(treeEmpty))
+    if (pending || empty.some((value) => !value)) throw new Error("Cannot close a stop cohort with unresolved leaves")
     entries.clear()
     unresolved.clear()
     pendingRetire.clear()
   }
 
   return { beginSpawn, acquire, inventory, stopSelectedBatch, unregister, resolve, close }
+}
+
+async function treeEmpty(child: Child) {
+  // Omni's tree inventory distinguishes a gone tree from an incomplete or lost observation.
+  try { return (await child.processes()).length === 0 }
+  catch { return false }
 }
 
 function named(target: ActivityStopQueryPreview.Entry | ActivityStopQueryPreview.Kept,
