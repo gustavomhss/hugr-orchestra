@@ -99,7 +99,7 @@ async function child() {
   childStage = "load-electron"
   const { app, BrowserWindow, dialog, ipcMain } = await import("electron")
   const { registerActivityArmIpc } = await import("../src/main/activity-arm-ipc")
-  const { startOwnedServe, activityStopQueryOptions } = await import("../src/main/owned-serve")
+  const { startOwnedServe } = await import("../src/main/owned-serve")
   assert.ok(process.versions.electron, "this proof must run in the real Electron main process")
   assert.equal(process.platform, "linux")
   assert.notEqual(process.getuid?.(), 0, "the desktop and sidecar run as the unprivileged fixture user")
@@ -157,8 +157,8 @@ async function child() {
     env: fixtureEnv,
     cwd: "/tmp",
     privateActivityApproval: true,
-    ...activityStopQueryOptions({ packaged: true, platform: "linux", activation: "1",
-      isolation: fixtureEnv.ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES, uid: process.getuid?.() }),
+    privateActivityHumanID: "desktop-fixture-user",
+    privateActivityOwnerID: "desktop-fixture-user",
     write: (_stream, message) => log.push(message),
   })
   let window: InstanceType<typeof BrowserWindow> | undefined
@@ -208,7 +208,7 @@ async function child() {
       } finally { database.close() }
     }
     const session = owned.openActivityStopQueryConfirmation()
-    assert.ok(session, "installed startup configuration must expose the private query session")
+    assert.ok(session, "fixture-owned sidecar must expose the private query session")
     const preview = await waitFor(async () => {
       const value = await session.preview({ ownerID: session.ownerID, query: "query-selected" })
       return value?.selected.some((item) => item.recordID === selected.recordID) &&
