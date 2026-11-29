@@ -632,12 +632,23 @@ async function child() {
       const kind = typeof response?._tag === "string" && /^[A-Za-z.]{1,80}$/.test(response._tag) ? response._tag : "unclassified"
       throw new Error(`protected session prompt HTTP ${prompted.status}; kind ${kind}; sidecar kinds: ${diagnostics.join(", ")}`)
     }
+    const sheetObservation = { http: 0, messages: [] as { type?: string; error?: string; parts: { type: string; name?: string; status?: string }[] }[] }
     await waitFor("native sheet_edit in the installed sidecar", async () => {
       const response = await api(`/api/session/${sessionInfo.id}/message?order=asc&limit=200`)
+      sheetObservation.http = response.status
       if (!response.ok) return undefined
-      const messages = (await response.json() as { data: { content?: { type: string; name?: string; state?: { status?: string } }[] }[] }).data
+      const messages = (await response.json() as { data: { type?: string; error?: { type?: string; message?: string }; content?: { type: string; name?: string; state?: { status?: string } }[] }[] }).data
+      sheetObservation.messages = messages.map((message) => ({ type: message.type,
+        error: message.error?.type === "unknown" ? ["unknown", ...(message.error.message?.match(/EACCES|EPERM|[A-Za-z][A-Za-z0-9_.-]*(?:Error|Exception)/g) ?? [])].join(":") : undefined,
+        parts: (message.content ?? []).map((part) => ({ type: part.type, name: part.name, status: part.state?.status })) }))
       return messages.flatMap((message) => message.content ?? []).some((part) =>
         part.type === "tool" && part.name === "sheet_edit" && part.state?.status === "completed") || undefined
+    }, 60_000).catch(async () => {
+      const historyResponse = await api(`/api/session/${sessionInfo.id}/history`)
+      const history = historyResponse.ok ? (await historyResponse.json() as { data: { type?: string }[] }).data
+        .map((event) => event.type).filter((type) => typeof type === "string" && /^[A-Za-z0-9_.-]{1,100}$/.test(type)) : []
+      throw new Error(`sheet_edit not observed: ${JSON.stringify({ ...sheetObservation, historyStatus: historyResponse.status, history,
+        providerRequests: llm.seen, sheetOffered: llm.offered.some((names) => names.includes("sheet_edit")), diagnostics })}`)
     })
     console.log("Protected sidecar native sheet_edit completed")
     await writeFile(join(session, "sheet-session.json"), JSON.stringify(sessionInfo))
@@ -1035,8 +1046,8 @@ async function processUID(pid: number) {
   return ids[0]
 }
 
-async function waitFor<T>(description: string, attempt: () => Promise<T | undefined | false>) {
-  const deadline = Date.now() + 15_000
+async function waitFor<T>(description: string, attempt: () => Promise<T | undefined | false>, timeout = 15_000) {
+  const deadline = Date.now() + timeout
   while (Date.now() < deadline) {
     const outcome = await attempt()
     if (outcome) return outcome
