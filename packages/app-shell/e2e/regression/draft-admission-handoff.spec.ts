@@ -183,39 +183,47 @@ test("new edit during admission moves to the session composer unsent until delib
 })
 
 test("closing admitting draft tears down its owner and stays Home on a late creation receipt", async ({ page }) => {
-  const fixture = await setup(page)
+  const transport = await installSseTransport(page, { server })
   const gate = Promise.withResolvers<void>()
-  fixture.createGate = gate.promise
-  const original = await page.locator(composer).elementHandle()
-  if (!original) throw new Error("Missing draft composer")
-  await page.locator(editor).fill("closed draft must not dispatch")
-  const request = page.waitForRequest((request) => new URL(request.url()).pathname === "/api/session" && request.method() === "POST")
-  const response = page.waitForResponse((response) => new URL(response.url()).pathname === "/api/session" && response.request().method() === "POST")
-  await page.locator(submit).click()
-  const sent = await request
-  await expect(page.locator(composer)).toHaveAttribute("data-prompt-admitting", "true")
-  fixture.rejectPrompts = true
-  await page.locator(draftTab).getByRole("button", { name: "Close tab", exact: true }).click()
-  // The composer still holds the text while it is admitted, so closing asks before discarding it.
-  await page.getByRole("dialog").getByRole("button", { name: "Discard draft", exact: true }).click()
-  await expect(page.locator(draftTab)).toHaveCount(0)
-  expect(await original.evaluate((element) => element.isConnected)).toBe(false)
-  // Desktop tab close selects within the current profile; B's tab is deliberately hidden here.
-  await expect(page).toHaveURL("/")
-  await expect(page.locator('[data-component="orchestra-home"]')).toBeVisible()
-  gate.resolve()
-  const created = await response
-  expect(created.request()).toBe(sent)
-  expect(created.status()).toBe(200)
-  expect(await created.json()).toMatchObject({ data: { id: sessionID, location: { directory } } })
-  await expect(page).toHaveURL("/")
-  await selectProfile(page, "draft-handoff-b")
-  await expect(page).toHaveURL(otherURL)
-  await expect(page.getByRole("heading", { name: "Other server session", exact: true })).toBeVisible()
-  // Closing deletes the source observer. Unit disposal/remount proof awaits its actual finally and checks zero dispatches.
-  // This browser case claims teardown and late-receipt UI behavior; unexpected prompt routes fail explicitly below.
-  expect(fixture.creates).toHaveLength(1)
-  await expect(page).toHaveURL(otherURL)
+  try {
+    const fixture = await setup(page)
+    fixture.createGate = gate.promise
+    const original = await page.locator(composer).elementHandle()
+    if (!original) throw new Error("Missing draft composer")
+    await page.locator(editor).fill("closed draft must not dispatch")
+    const request = page.waitForRequest((request) => new URL(request.url()).pathname === "/api/session" && request.method() === "POST")
+    const response = page.waitForResponse((response) => new URL(response.url()).pathname === "/api/session" && response.request().method() === "POST")
+    expect((await transport.connections()).map((connection) => ({ path: connection.path, endedAt: connection.endedAt })))
+      .toEqual([{ path: "/api/event", endedAt: undefined }])
+    await page.locator(submit).click()
+    const sent = await request
+    await expect(page.locator(composer)).toHaveAttribute("data-prompt-admitting", "true")
+    fixture.rejectPrompts = true
+    await page.locator(draftTab).getByRole("button", { name: "Close tab", exact: true }).click()
+    // The composer still holds the text while it is admitted, so closing asks before discarding it.
+    await page.getByRole("dialog").getByRole("button", { name: "Discard draft", exact: true }).click()
+    await expect(page.locator(draftTab)).toHaveCount(0)
+    expect(await original.evaluate((element) => element.isConnected)).toBe(false)
+    // Desktop tab close selects within the current profile; B's tab is deliberately hidden here.
+    await expect(page).toHaveURL("/")
+    await expect(page.locator('[data-component="orchestra-home"]')).toBeVisible()
+    gate.resolve()
+    const created = await response
+    expect(created.request()).toBe(sent)
+    expect(created.status()).toBe(200)
+    expect(await created.json()).toMatchObject({ data: { id: sessionID, location: { directory } } })
+    await expect(page).toHaveURL("/")
+    await selectProfile(page, "draft-handoff-b")
+    await expect(page).toHaveURL(otherURL)
+    await expect(page.getByRole("heading", { name: "Other server session", exact: true })).toBeVisible()
+    // Closing deletes the source observer. Unit disposal/remount proof awaits its actual finally and checks zero dispatches.
+    // This browser case claims teardown and late-receipt UI behavior; unexpected prompt routes fail explicitly below.
+    expect(fixture.creates).toHaveLength(1)
+    await expect(page).toHaveURL(otherURL)
+  } finally {
+    gate.resolve()
+    await transport.close()
+  }
 })
 
 test("server A to B to A remount cannot resurrect late creation; explicit retry adopts it", async ({ page }) => {

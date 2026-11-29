@@ -137,6 +137,7 @@ test("legacy rollback checks nothing and says so", async () => {
 const scopeVariable = /ORCHESTRA_OMNI_CONTROL(?![A-Z0-9_])/g
 const spawnerVariable = /ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER(?![A-Z0-9_])/g
 const sidecarWorkflow = ".github/workflows/omni.yml"
+const activityWorkflow = ".github/workflows/omni-desktop-smoke.yml"
 const mentions: Record<string, string> = {
   "script/test-omni-control.ts": "the control reads its scope",
   "packages/core/script/test-browser.ts": "aggregates declared VM receipts while preserving the parent suite scope",
@@ -144,6 +145,7 @@ const mentions: Record<string, string> = {
   ".github/workflows/test-ci.yml": "the Run tests step sets the scope from the request (pinned below)",
   ".github/workflows/test.yml": "the focused hosted sandbox and process-query proofs run single files outside the lanes' suite scope, so they declare",
   [sidecarWorkflow]: "the focused Linux Desktop sidecar proof runs its declaring supervisor tests in strict mode (pinned below)",
+  [activityWorkflow]: "the focused Activity Monitor Stop and Move proof runs declaring Core tests (pinned below)",
   "turbo.json": "globalEnv keys cached turbo results by the scope (pinned below)",
   ".github/workflows/distribution-bundle.yml": "native qualification requires suite-wide spawns; focused ABI steps declare (pinned below)",
   "apps/cli/test/fixture/distribution-musl/bootstrap.sh": "strict owned musl guest runs its declaring test (pinned below)",
@@ -160,6 +162,7 @@ const ALLOWED_ASSIGNMENTS = {
   ".github/workflows/test-ci.yml": { ORCHESTRA_OMNI_CONTROL: "${{ steps.request.outputs.omni_control }}" },
   ".github/workflows/distribution-bundle.yml": { ORCHESTRA_OMNI_CONTROL: "suite" },
   [sidecarWorkflow]: { ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "strict", ORCHESTRA_OMNI_CONTROL: "declared" },
+  [activityWorkflow]: { ORCHESTRA_OMNI_CONTROL: "declared" },
   "apps/cli/test/fixture/distribution-musl/bootstrap.sh": {
     ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "strict",
     ORCHESTRA_OMNI_CONTROL: "declared",
@@ -220,6 +223,13 @@ test("native scope and strict-mode mutations of real source fail by exact path",
     [sidecarWorkflow, "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: strict", 'ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "1"', "OMNI_SIDECAR_STRICT"],
     [sidecarWorkflow, "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER,ORCHESTRA_OMNI_CONTROL", "ORCHESTRA_OMNI_CONTROL", "OMNI_SIDECAR_STRICT"],
     [sidecarWorkflow, "permissions:", 'env:\n  ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "0"\n\npermissions:', "OMNI_SIDECAR_STRICT"],
+    [activityWorkflow, "ORCHESTRA_OMNI_CONTROL: declared", "ORCHESTRA_OMNI_CONTROL: suite", "OMNI_ACTIVITY_SCOPE"],
+    [activityWorkflow, "  activity-monitor-core:", "  other-monitor-job:", "OMNI_ACTIVITY_SCOPE"],
+    [activityWorkflow, "Prove Stop enrollment and Move custody", "Another custody step", "OMNI_ACTIVITY_SCOPE"],
+    [activityWorkflow, "working-directory: packages/core\n        env:", "working-directory: packages/script\n        env:", "OMNI_ACTIVITY_SCOPE"],
+    [activityWorkflow, "./test/activity-artifact-move.test.ts", "./test/other.test.ts", "OMNI_ACTIVITY_SCOPE"],
+    [activityWorkflow, "permissions:", "env:\n  ORCHESTRA_OMNI_CONTROL: declared\n\npermissions:", "OMNI_ACTIVITY_SCOPE"],
+    [activityWorkflow, "permissions:", 'env:\n  ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "0"\n\npermissions:', "OMNI_ACTIVITY_SCOPE"],
     ...["suite", "off"].map((value) => [musl, "ORCHESTRA_OMNI_CONTROL=declared", `ORCHESTRA_OMNI_CONTROL=${value}`, "OMNI_MUSL_ASSIGNMENTS"]),
     [musl, "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER=strict", "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER=1", "OMNI_MUSL_ASSIGNMENTS"],
     [musl, "bun test --preload /proof/source/script/test-omni-control.ts", "bun test", "OMNI_MUSL_COMMAND"],
@@ -298,6 +308,24 @@ function inspectNativeAssignments(sources: Record<string, string>, guest: string
       preserved.filter((name) => name === "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER").length === 1 &&
       sources[sidecarWorkflow].match(spawnerVariable)?.length === 2,
     `OMNI_SIDECAR_STRICT: ${sidecarWorkflow}`,
+  )
+  const activity = YAML.parse(sources[activityWorkflow]) as typeof omniWorkflow
+  const custodySteps = activity?.jobs?.["activity-monitor-core"]?.steps?.filter((step) => step.name === "Prove Stop enrollment and Move custody") ?? []
+  const custody = custodySteps.length === 1 ? custodySteps[0] : undefined
+  requireScope(
+    custody?.env?.ORCHESTRA_OMNI_CONTROL === ALLOWED_ASSIGNMENTS[activityWorkflow].ORCHESTRA_OMNI_CONTROL &&
+      custody?.["working-directory"] === "packages/core" &&
+      custody?.run?.trim() === [
+        "bun test",
+        "./test/activity-stop-owned-cohort.test.ts",
+        "./test/activity-stop-query-source.test.ts",
+        "./test/activity-stop-query-composition.test.ts",
+        "./test/activity-arm-proof.test.ts",
+        "./test/activity-artifact-move.test.ts",
+      ].join(" ") &&
+      sources[activityWorkflow].match(scopeVariable)?.length === 1 &&
+      !sources[activityWorkflow].match(spawnerVariable),
+    `OMNI_ACTIVITY_SCOPE: ${activityWorkflow}`,
   )
   const workflow = ".github/workflows/distribution-bundle.yml"
   const bundle = YAML.parse(sources[workflow]) as {
