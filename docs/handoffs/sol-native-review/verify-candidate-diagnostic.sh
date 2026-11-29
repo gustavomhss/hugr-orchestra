@@ -49,10 +49,12 @@ assert_pinned_checkout() {
     fail 'The control paths must match the pinned checkout.'
   [[ $(git hash-object --no-filters -- "$test_file") == "$expected_test_blob" ]] ||
     fail 'The test file differs from the expected original or frozen test blob.'
-  if [[ $1 == baseline ]]; then
-    [[ $(git hash-object --no-filters -- "$source_file") == "$baseline_source_blob" ]] ||
-      fail 'The implementation differs from the qualified baseline blob.'
-  fi
+  local expected_source_blob
+  expected_source_blob=$(git rev-parse "$expected_head:$source_file")
+  [[ $1 != baseline || $expected_source_blob == "$baseline_source_blob" ]] ||
+    fail 'The pinned baseline tree does not contain the qualified source blob.'
+  [[ $(git hash-object --no-filters -- "$source_file") == "$expected_source_blob" ]] ||
+    fail 'The implementation differs from the literal source blob in the pinned tree.'
 }
 
 assert_pinned_checkout "$1"
