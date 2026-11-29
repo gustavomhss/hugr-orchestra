@@ -10,6 +10,7 @@ test.skipIf(process.platform !== "linux")("custody issues only authenticated, si
   const channel = await ActivityPrivateChannelServer.acquire(
     Readable.from([Buffer.from(ActivityPrivateChannel.frame(secret))]), new AbortController().signal,
     undefined, undefined, undefined, undefined, undefined, async () => {}, undefined, undefined, ActivityStopCredential.make(),
+    () => ({ pid: process.pid, startTicks: stat.slice(stat.lastIndexOf(")") + 2).trim().split(/\s+/)[19]! }),
   )
   const stat = await Bun.file(`/proc/${process.pid}/stat`).text()
   const scope = { sidecarSessionID: crypto.randomUUID(), pid: process.pid,

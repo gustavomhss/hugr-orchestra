@@ -102,6 +102,8 @@ export async function launch(args: readonly string[]) {
     const emptyAuthority = yield* Effect.promise(() => ActivityEmptyLinux.open(root, registeredWorktrees))
     const empty = emptyAuthority ? ActivityEmptyLedger.make(database, { empty: emptyAuthority }) : undefined
     // Limit the signed response to operations provided by this custody process.
+    const peers = new WeakMap<Request, { pid: number; startTicks: string }>()
+    const readPeer = yield* Effect.promise(() => Omni.socketPeerIdentityReader())
     const extension = yield* Effect.tryPromise((signal) => ActivityPrivateChannelServer.acquire(
       process.stdin, signal, arm, undefined, empty, undefined, {
         ...apply,
@@ -114,6 +116,7 @@ export async function launch(args: readonly string[]) {
       restore,
       undefined,
       ActivityStopCredential.make(),
+      (request) => peers.get(request),
     ))
     const connections = new Set<Socket>()
     const requests = new Set<Promise<void>>()
@@ -123,7 +126,8 @@ export async function launch(args: readonly string[]) {
       connectionsCheckingInterval: 1_000,
       maxHeaderSize: 8_192,
     }, (input, output) => {
-      const task = respond(input, output, extension.handler, ActivityPrivateChannelServer.maxBodyBytes).finally(() => requests.delete(task))
+      const task = respond(input, output, extension.handler, ActivityPrivateChannelServer.maxBodyBytes, readPeer, peers)
+        .finally(() => requests.delete(task))
       requests.add(task)
     })
     server.maxConnections = 32
@@ -157,10 +161,15 @@ async function respond(
   output: ServerResponse,
   handler: (request: Request) => Promise<Response | undefined> | Response | undefined,
   maxBodyBytes: number,
+  readPeer: ((fd: number) => { pid: number; startTicks: string } | undefined) | undefined,
+  peers: WeakMap<Request, { pid: number; startTicks: string }>,
 ) {
   const abort = new AbortController()
   output.once("close", () => abort.abort())
   try {
+    const handle: unknown = Reflect.get(input.socket, "_handle")
+    const fd: unknown = handle && typeof handle === "object" ? Reflect.get(handle, "fd") : Reflect.get(input.socket, "fd")
+    const peer = typeof fd === "number" && readPeer ? readPeer(fd) : undefined
     const size = input.headers["content-length"]
     if (input.method !== "POST" || !input.url?.startsWith("/") || input.headers["transfer-encoding"] ||
       (size !== undefined && (!/^\d+$/.test(size) || Number(size) > maxBodyBytes))) {
@@ -185,7 +194,9 @@ async function respond(
       if (offset !== data.length) throw new Error("Incomplete activity custody request")
       options.body = data
     }
-    const response = await handler(new Request("http://localhost" + input.url, options))
+    const request = new Request("http://localhost" + input.url, options)
+    if (peer) peers.set(request, peer)
+    const response = await handler(request)
     if (abort.signal.aborted) return
     if (!response) {
       output.writeHead(404, { connection: "close", "cache-control": "no-store" }).end()
