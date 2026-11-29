@@ -1,9 +1,9 @@
 {
   "nativeOperatorQualification": {
     "scope": "Required committed operator and host qualification gates for native use of the immutable published graph below. This additive operator contract is bound by the exact current plan and work card. It does not author, mutate or publish the Relay document, supply a worker grant, alter compiled controls, or replace required independent review. Apply both sets of requirements. Any failed or unavailable gate returns HOLD.",
-    "findingReceipt": "evt_maestro_review_56c6e95f92110d01c49c3194cb80e6bd040439329f50e139b79d23bdb44d48a7",
-    "findingWrapper": "evt_228b582ba0014ytMl7Zq713owh",
-    "version": 5,
+    "findingReceipt": "evt_maestro_review_8a46b13dbd9ef06d8d050c8fe1d678e95504e453f9e541a55e3272e3c5966aa8",
+    "findingWrapper": "evt_228f3e9af001eeujU1I9SSJMH6",
+    "version": 6,
     "candidate.contract": {
       "requiredBeforeOwnerPresentation": [
         "The exact current Standard plan review must be a durable independent native APPROVE for the same VALID validation and byte-identical work card, including a mandatory named validation row 06-hosted-plan-payload. This row has status PASS and detail equal to the exact lowercase SHA-256 of the operator-approved protected signed plan payload. A matching review digest alone cannot substitute for that fixed validation pin.",
@@ -13,7 +13,10 @@
         "The corrective source uses actual native request and record-review tools against a validly re-signed alternate plan payload. Each independently rejects an alternate digest outside the fixed named native check, and exact restored bytes allow the current Standard recorded verdict. Rewording the claims does not change the immutable ledger reached by the accepted receipt validationRecordID.",
         "The hosted presentation fixture removes the readable loose guard object after awaited workflow validation, with the exact current checkout and signed review still present. Initial presentation refuses with no durable event, replay refuses before returning a presentation, and the same request succeeds when the exact guard object is restored.",
         "The independent test of the native record-review boundary holds the real active signed receipt and native review round digest equal while the tested durable validation check row 06 alone differs. The actual recorder rejects that separate immutable pin mismatch and writes no review. Restoring the exact row enables the same genuine Standard review.",
-        "On the actual native strict code-review request, resolve one eligible current durably held Task checkpoint with the same admitted validation, child, arm token, active position/attempt/ledger, result tree and nonempty challenge before Lucy fanout. Require the authentic current C payload to bind that exact challenge and tree. An otherwise signed same-tree overlay before hold, wrong or stale hold, or alternate challenge cannot request code review."
+        "On the actual native strict code-review request, resolve one eligible current durably held Task checkpoint with the same admitted validation, child, arm token, active position/attempt/ledger, result tree and nonempty challenge before Lucy fanout. Require the authentic current C payload to bind that exact challenge and tree. An otherwise signed same-tree overlay before hold, wrong or stale hold, or alternate challenge cannot request code review.",
+        "The real hosted presentation test adds tracked dirty-only drift at completion of the final actual signed APPROVE lookup, preserving head, signed receipt and effective Git order. Actual tool first presentation records no event and replay returns no rendered presentation. Restoring exact bytes permits the same request.",
+        "The native Standard recording fixture holds the original active proof and review round equal. A missing, malformed or changed row 06 in the test validation refuses the native recorder with hosted-plan-payload-mismatch, leaves zero durable receipts and restores exact bytes before the paired success.",
+        "Use the native read-only Relay binding of this exact published version from the isolated project authoring store. Independently derive the six resolved input values from the actual clean checkout and immutable guard pin. Match ordered write paths and three work packages. The terminal controls are tui-typecheck, repo-guards, diagnostic-regression-judge, package-verification and cold-review, in that order, exactly once each. Once Maestro records the plan, compare the durable native definition to that complete materialization."
       ],
       "implementation": [
         "https://github.com/gustavomhss/hugr-orchestra/blob/45914fcfca1a1220b4df1b84b313abaf66eb0c07/modules/maestro/coordination/src/v2/tools/hosted-plan-proof.ts",
@@ -25,18 +28,97 @@
       ]
     },
     "candidate.prepare": {
-      "orderingControl": "Strict hosted case authority requires literal /dev/null in ORCHESTRA_REVIEW_CI_DIFF_ORDER_FILE and effective Git diff.orderFile. An identically ordered alternate file in both settings is rejected by native admission and resume. Missing, empty, or different protected values fail closed. The bound SOL_GUARD_BASE must match the separately required existing protected ORCHESTRA_REVIEW_CI_GUARD_BASE, even if an alternate supplied ancestor is readable."
+      "orderingControl": "Strict hosted case authority requires literal /dev/null in ORCHESTRA_REVIEW_CI_DIFF_ORDER_FILE and effective Git diff.orderFile. An identically ordered alternate file in both settings is rejected by native admission and resume. Missing, empty, or different protected values fail closed. The bound SOL_GUARD_BASE must match the separately required existing protected ORCHESTRA_REVIEW_CI_GUARD_BASE, even if an alternate supplied ancestor is readable.",
+      "officialControls": {
+        "observedCaseHead": "fe93cb29cfcb6ee829de37f570a66bf6da759b43",
+        "observedCaseTree": "97b44383ee39067b59a5b093c28b9a8d7cdbfbe9",
+        "protectedCaseProofSHA256": "3b2b5f705b868750c80704b982ceb81f731919b94206747e617ba8fda92ce031",
+        "baseline": {
+          "id": 46301962202,
+          "job": 141468661220,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46301962202",
+          "attempt": 1,
+          "mode": "baseline",
+          "commit": "55f215cf668ec9c121e0968cc0fb5bb8aa0db27e",
+          "requiredBase": "fe93cb29cfcb6ee829de37f570a66bf6da759b43",
+          "os": "Linux",
+          "jobOutcome": "success",
+          "tree": "31371141cb25f17868b64de7c1858e758ce9c8e7",
+          "changedFromBase": [
+            "A\t.ci-run.json"
+          ],
+          "fileBlobs": {
+            "packages/tui/src/util/error.ts": "e1efeec56ffc06ecfadfd902911f1a42d6de13fd",
+            "packages/tui/test/util/error.test.ts": "58d6e3c06a221e6ff4cdde12e36c7f2bdaa92e17"
+          },
+          "workflow": ".github/workflows/test-ci.yml",
+          "command": "bun run test:ci tui test/util/error.test.ts --os linux --runner bun",
+          "result": "PASS",
+          "excerpt": [
+            "(pass) util.error > formats native Error instances [0.22ms]",
+            "(pass) util.error > extracts message from record-like values [0.08ms]",
+            "(pass) util.error > never returns bare {} for opaque object errors [0.08ms]",
+            "(pass) util.error > handles opaque throwables with custom toString [0.05ms]",
+            " 4 pass",
+            " 0 fail",
+            "Ran 4 tests across 1 file. [196.00ms]"
+          ]
+        },
+        "negative": {
+          "id": 46301962303,
+          "job": 141468661396,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46301962303",
+          "attempt": 1,
+          "mode": "negative",
+          "commit": "f3da499de0d2707d6cb1fc92779ad6b0ee80e6d1",
+          "requiredBase": "fe93cb29cfcb6ee829de37f570a66bf6da759b43",
+          "os": "Linux",
+          "jobOutcome": "failure",
+          "tree": "aecad2af32fd68a4c686a87b8e7b514cf69fb150",
+          "changedFromBase": [
+            "A\t.ci-run.json",
+            "M\tpackages/tui/test/util/error.test.ts"
+          ],
+          "fileBlobs": {
+            "packages/tui/src/util/error.ts": "e1efeec56ffc06ecfadfd902911f1a42d6de13fd",
+            "packages/tui/test/util/error.test.ts": "d5acaeaed47de9a5500bd62c9887c506f7180ba8"
+          },
+          "workflow": ".github/workflows/test-ci.yml",
+          "command": "bun run test:ci tui test/util/error.test.ts --os linux --runner bun",
+          "result": "EXPECTED_FAILURE",
+          "excerpt": [
+            "(pass) util.error > formats native Error instances [0.33ms]",
+            "(pass) util.error > extracts message from record-like values [0.14ms]",
+            "(pass) util.error > never returns bare {} for opaque object errors [0.12ms]",
+            "(pass) util.error > handles opaque throwables with custom toString [0.09ms]",
+            "TypeError: No default value",
+            "      at errorMessage (/home/runner/work/hugr-orchestra/hugr-orchestra/packages/tui/src/util/error.ts:136:16)",
+            "(fail) util.error > formats a serializable null-prototype error record [0.13ms]",
+            " 4 pass",
+            " 1 fail",
+            "Ran 5 tests across 1 file. [296.00ms]"
+          ]
+        },
+        "assertionOrder": {
+          "errorFormatSuccessLine": 53,
+          "errorMessageExceptionLine": 54,
+          "fact": "The regression is sequential. The earlier errorFormat assertion completes before the logged TypeError in errorMessage at src/util/error.ts:136:16."
+        },
+        "checkedFault": "Unchanged String(error) throws TypeError: No default value. Four originals pass, the sole frozen regression fails.",
+        "sourceParities": "Each Actions snapshot preserves the baseline checkout apart from generated .ci-run.json. Negative also replaces only the exact frozen test blob."
+      },
+      "currentExactCaseControls": "The next exact case must independently repeat official B, test-only N, workspace typecheck and focused lint on Linux. Its native fresh validation binds exact run/job/attempt evidence and the protected plan payload containing the exact case head and tree. The concrete earlier receipts above retain file-level parity and the identical source and frozen test."
     },
     "acceptance.verify": {
       "exclusiveOriginalReply": "Before native package preflight, package verification, Relay or judge, revalidate the exact original held completed reply and immutable logical Task, Session, dispatch input, validation, ledger index, position, attempt and frozen result tree. The original reply is exclusive and may settle once. A different reply at the same position is insufficient. No new provider turn or admitted prompt may replace the original held reply. Hosted durable history that does not match the current Relay position, attempt or ledger is an explicit HOLD, including stale captured views. Competing completed replies hold. Replaying an already settled exact checkpoint returns the original reply from the durable completed arm and creates no second package proof, transition, prompt or provider turn.",
       "signedCandidate": "Only after the real native hold is durable and standalone Actions proof is verified, accept trusted C whose top-level holdChallenge equals this hold’s unpredictable exact challenge and whose passing test row has the exact file/name case set from the separately signed immutable plan oracle. Verify active signed digest and current native exact-tree code APPROVE together. A trusted signature, only tree equality or passing totals cannot substitute for either challenge or independent case list.",
       "beforeSigningC": "On the exact independently verified held C tree, run the separate read-only expanded C control before the trusted operator signs or installs C. Check top-level and nested nonempty explicit messages each beat competing custom toString with zero invocations, opaque custom coercion still works, and exact native Error stack and complete formatted cause stack are preserved. Verify the frozen N test bytes and LF. Missing or failed control holds before signing, native package proof, and judge. The baseline control is real; candidate C remains unrun. Retrieve the exact immutable script at docs/handoffs/sol-native-review/verify-candidate-diagnostic.sh from the installed runtime commit. Rehash its bytes to a9202d20f5ce22a5f7d673c9872b87526208aa4271c753f05fe7c4f3b97f4daf before invoking candidate mode with the exact immutable C commit and held result tree; a substitute or mismatch holds before signing. Verify the literal test working-file Git object with git hash-object --no-filters, so a normalized clean Git view cannot substitute for the exact frozen file. The hosted control kept the filtered hash equal while CRLF drift made the literal hash different and the script stopped before running Bun. In candidate mode the working source literal Git blob must equal the source blob in the exact supplied held C commit and tree; Git-filtered equality alone is insufficient. Run the exact diagnostic after the independent raw frozen N check and before signing C. Scoped hosted synthetic checkout proves a normalized raw drift is refused before Bun while the test literal and held commit/tree stay correct.",
       "evidence": "See runtime-authority.json for the independent case list, exact installed source, real native integration fixture, retained package proof, and paired read-only baseline script digest.",
-      "candidateControlSource": "https://github.com/gustavomhss/hugr-orchestra/blob/45914fcfca1a1220b4df1b84b313abaf66eb0c07/docs/handoffs/sol-native-review/verify-candidate-diagnostic.sh",
-      "preGradeGitAuthority": "Use the exact immutable SOL_GUARD_BASE. The native host verifies its object is a readable commit and is an ancestor of the pinned plan head before hosted package checking and under the arm before Relay evaluation, including after package work. Missing object, wrong pin, ancestry failure or Git order drift holds before the judge. Real Linux controls removed and restored that exact fixture commit and observed no Relay transition, prompt or model turn on the refused route. Hosted native terminal Relay opts in to suppress later semantic checks after any failed authored deterministic command. This remains fail-closed if the guard object disappears after host Git preflight and the actual repo-guards command fails. Record the failed command and nonpass disposition with no judge call. Ordinary Relay default is preserved. The real hosted Task fixture exercises package preflight and the real Relay transition with a failed authored deterministic check and a blocking judge next. It requires durable failed command evidence, a nonpass arm remaining at its gate and zero judge invocations. Its paired passing candidate reaches the instrumented blocking judge.",
+      "candidateControlSource": "https://github.com/gustavomhss/hugr-orchestra/blob/64939b4dd59f6df43e8c1df004e6bbb146e43b2f/docs/handoffs/sol-native-review/verify-candidate-diagnostic.sh",
+      "preGradeGitAuthority": "Use the exact immutable SOL_GUARD_BASE. The native host verifies its object is a readable commit and is an ancestor of the pinned plan head before hosted package checking and under the arm before Relay evaluation, including after package work. Missing object, wrong pin, ancestry failure or Git order drift holds before the judge. Real Linux controls removed and restored that exact fixture commit and observed no Relay transition, prompt or model turn on the refused route. Hosted native terminal Relay opts in to suppress later semantic checks after any failed authored deterministic command. This remains fail-closed if the guard object disappears after host Git preflight and the actual repo-guards command fails. Record the failed command and nonpass disposition with no judge call. Ordinary Relay default is preserved. The real hosted Task fixture exercises package preflight and the real Relay transition with a failed authored deterministic check and a blocking judge next. It requires durable failed command evidence, a nonpass arm remaining at its gate and zero judge invocations. Its paired passing candidate reaches the instrumented blocking judge. Strict hosted Relay reruns previously accepted deterministic prepare commands before the current blocking judge. A failed or unavailable earlier rerun blocks that judge and records native regression feedback. Only the opt-in hosted ordering changes. The bound terminal fixture independently runs a failing real scoped TUI typecheck, a passing repo guard, durable failed command evidence, nonpass and zero judge invocations. Paired exact passing fixture reaches the judge.",
       "nativeActionsIdentity": "ORCHESTRA_REVIEW_CI_REPOSITORY and GITHUB_REPOSITORY identify gustavomhss/hugr-orchestra. On every attempt take GITHUB_RUN_ID and GITHUB_RUN_ATTEMPT from the current runner and derive ORCHESTRA_REVIEW_CI_JOB_ID from the official GitHub job for this active Linux step. Confirm same repository, run, attempt and active Ubuntu job against the official endpoint. Prior numeric evidence documents historical check or fixture executions. Use the active job markers at actual settlement. Capture RUNNER_NAME from the actual executing protected hosted job startup. Official job API runner_name must equal it and runner_group_name must be the GitHub Actions default group. An active Ubuntu sibling with the same run and attempt cannot supply a different runner identity.",
       "exactLandedAtlasClosure": "After separately authorized real integration, use the pinned operator verifier over the actual fresh untruncated native atlas_context response and independently read landed Git IDs. Unit and receipt both name the exact landed revision, current Own coverage is COMPLETE and FRESH, currentBlobsChecked is true, and sourceAnchor is the same changed blob as the landed Git object and differs from B. A same-blob ancestor receipt holds even when the native unit read is complete/current/fresh.",
-      "atlasVerifierSource": "https://github.com/gustavomhss/hugr-orchestra/blob/45914fcfca1a1220b4df1b84b313abaf66eb0c07/modules/maestro/coordination/test/fixture/verify-sol-atlas-closure.ts",
+      "atlasVerifierSource": "https://github.com/gustavomhss/hugr-orchestra/blob/64939b4dd59f6df43e8c1df004e6bbb146e43b2f/modules/maestro/coordination/test/fixture/verify-sol-atlas-closure.ts",
       "admittedValidationAndReply": "First cold settlement resolves the exact durable Task authorization or approval reservation, and uses that validation for the initial held target even when a later validation of the same plan is independently approved. The active hold is bound to its original successful assistant reply. A later competing completed reply in the child history blocks original resume before any package verification or Relay transition.",
       "packageProofInterruption": "A held checkpoint can store exactly one logical package proof, keyed by execution child, token and step position, attempt and ledger sequence. It binds the original assistant reply, exact held target, code review and signed digest, exact named cases and official hosted run/job/attempt plus the raw retained JUnit digest. On pre-Relay interruption, the same hosted attempt may reuse the exact old proof only after revalidation and exact retained report readback. A different Actions tuple or conflicting proof holds with no second proof, test run or Relay grade. An already completed arm replays the original reply without grading again.",
       "signedCaseIdentityControl": "Scoped hosted Task test binds a validly signed C for the same held tree and challenge and matching code APPROVE. Replacing one expected case name while keeping the count fails the signed-case oracle before package proof or Relay transition. Keep the official named five-case C check separate from the raw JUnit parser."
@@ -56,17 +138,17 @@
         "Active isolated case git config diff.orderFile=/dev/null; exact runtime 47fb1584853a01cef6e0b51ff14b30f021898ba5; Actions 46224329396 job 141225858435 attempt 1"
       ],
       "newHostedQualification": {
-        "runtimeCommit": "45914fcfca1a1220b4df1b84b313abaf66eb0c07",
+        "runtimeCommit": "64939b4dd59f6df43e8c1df004e6bbb146e43b2f",
         "runtimeAuthority": "runtime-authority.json#/currentRuntimeQualification",
-        "fixtureLinuxRun": 46292389845,
-        "fixtureJob": 141438680005,
+        "fixtureLinuxRun": 46307292679,
+        "fixtureJob": 141485450528,
         "fixtureAttempt": 1,
-        "qualificationScope": "Controlled hosted Linux fixtures, including synthetic approvals, source drift and candidate checkout. Actual owner decision, actual worker, candidate and real semantic judge remain pending."
+        "qualificationScope": "Real native read-only materialization and isolated synthetic fixture controls. Actual pilot owner approval, worker, candidate and judge are pending."
       }
     },
     "reviewRecordingAttempt": {
       "recordedVerdict": "FIX_FIRST",
-      "durableReceipt": "evt_maestro_review_56c6e95f92110d01c49c3194cb80e6bd040439329f50e139b79d23bdb44d48a7"
+      "durableReceipt": "evt_maestro_review_8a46b13dbd9ef06d8d050c8fe1d678e95504e453f9e541a55e3272e3c5966aa8"
     }
   },
   "projectID": "6d2de99a197af9c167f4291bc31321b4dd341c0c",
