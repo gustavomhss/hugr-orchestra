@@ -11,6 +11,7 @@ import type { ActivityRestore } from "@orchestra/schema/activity-restore"
 import type { ActivityEmpty } from "@orchestra/schema/activity-empty"
 import { ActivityPrivateChannel } from "@orchestra/schema/activity-private-channel"
 import { ArtifactCustodyChannel } from "@orchestra/core/capability/artifact/custody-channel"
+import { createArtifactWorkbook, verifyArtifactWorkbook } from "../../../packages/core/test/artifact-xlsx-fixture"
 import type { MessageBoxOptions } from "electron"
 
 const desktop = process.cwd()
@@ -255,7 +256,14 @@ async function parent() {
       assert.equal(await artifact.publish({ registrationID: "installed-artifact", hash, data }), "published")
       assert.deepEqual(await artifact.read({ registrationID: "installed-artifact", hash, bytes: data.length }), data)
     }
-    console.log("Installed custody broker: authenticated PDF/CSV and slow unauthorized admission verified")
+    const xlsx = await createArtifactWorkbook()
+    const xlsxHash = createHash("sha256").update(xlsx).digest("hex")
+    assert.equal(await artifact.publish({ registrationID: "installed-artifact", hash: xlsxHash, data: xlsx }), "published")
+    const returnedXlsx = await artifact.read({ registrationID: "installed-artifact", hash: xlsxHash, bytes: xlsx.length })
+    assert.deepEqual(returnedXlsx, xlsx)
+    await verifyArtifactWorkbook(returnedXlsx)
+    await assert.rejects(() => artifact.read({ registrationID: "foreign", hash: xlsxHash, bytes: xlsx.length }))
+    console.log("Installed custody broker: authenticated PDF/CSV/XLSX, XLSX cell metadata, foreign registration and slow unauthorized admission verified")
     await refuseBroker("a second broker must not reserve the same root", join(runtime, "duplicate.sock"))
     const inspect = async () => await signed(ActivityPrivateChannel.inspectArmPath) as ActivityArm.PlanSnapshot
     const initial = await waitFor("registered object to qualify", async () => {
