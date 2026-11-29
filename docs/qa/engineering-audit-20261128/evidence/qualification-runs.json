@@ -1,0 +1,1754 @@
+{
+  "schemaVersion": 1,
+  "collectedAt": "2026-11-29T03:01:25Z",
+  "kind": "observed-focused-qualification-runs",
+  "note": "GitHub workflow-run/job APIs, decoded job logs and the immutable .ci-run.json for each snapshot. These are observations, not Board completion receipts or release approval.",
+  "runs": [
+    {
+      "lane": "maestro-r1",
+      "id": 46216426182,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "0d81dcc6bb3e2e53a83685982d894421818f08b1",
+      "branch": "ci-run-linux-engmaestro1",
+      "attempt": 1,
+      "created": "2026-11-29T02:34:26Z",
+      "updated": "2026-11-29T02:39:08Z",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46216426182",
+      "source": "test: qualify engineering maestro\n\nSource: dfe2c0ba14b993c17baccc21e74f1869347578e2\nSource tree: 6f08e5edf8b486f20831e4485c6a9390678baa93\nSnapshot tree: 49b8702a5936f25f1dc7d89102fea54eea16f04f\nOnly canonical test request and qualification steps differ.",
+      "tree": "49b8702a5936f25f1dc7d89102fea54eea16f04f",
+      "request_url": "https://github.com/gustavomhss/hugr-orchestra/blob/0d81dcc6bb3e2e53a83685982d894421818f08b1/.ci-run.json",
+      "request": {
+        "package": "maestro",
+        "directory": "modules/maestro/coordination",
+        "packageSelector": "packages/maestro",
+        "runner": "bun",
+        "args": [
+          "./test/v2-conductor.test.ts",
+          "./test/v2-conductor-concurrency.test.ts",
+          "--timeout",
+          "120000"
+        ],
+        "env": {}
+      },
+      "jobs": [
+        {
+          "id": 141201483212,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout repository",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup request validator Node",
+              "conclusion": "success"
+            },
+            {
+              "name": "Read request",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup Bun",
+              "conclusion": "success"
+            },
+            {
+              "name": "ripgrep",
+              "conclusion": "success"
+            },
+            {
+              "name": "Linux sandbox dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Configure git identity",
+              "conclusion": "success"
+            },
+            {
+              "name": "Export requested environment",
+              "conclusion": "success"
+            },
+            {
+              "name": "omni binaries",
+              "conclusion": "success"
+            },
+            {
+              "name": "Omni control nonce",
+              "conclusion": "success"
+            },
+            {
+              "name": "Typecheck selected package",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run tests",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Setup Bun",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Setup request validator Node",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout repository",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 141202538847,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Delete the snapshot branch",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "log_excerpt": [
+        "2026-11-29T02:38:42.1613958Z  12 pass",
+        "2026-11-29T02:38:42.1614814Z  0 fail",
+        "2026-11-29T02:38:42.1615871Z omni positive control [f81dd279265b43c87ed64a1bacdfbc9a]: not applicable (focused: no declaring test ran); this run made no omni spawn and delegated none, so it proved nothing about omni.",
+        "2026-11-29T02:38:42.1616999Z Ran 12 tests across 2 files. [482.00ms]"
+      ]
+    },
+    {
+      "lane": "script-r1",
+      "id": 46216418780,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "91ba1656cdee0c3a9dc6c62cf81f26362af854c9",
+      "branch": "ci-run-linux-engscript1",
+      "attempt": 1,
+      "created": "2026-11-29T02:34:21Z",
+      "updated": "2026-11-29T02:39:02Z",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46216418780",
+      "source": "test: qualify engineering script\n\nSource: dfe2c0ba14b993c17baccc21e74f1869347578e2\nSource tree: 6f08e5edf8b486f20831e4485c6a9390678baa93\nSnapshot tree: 4da0ba3fb727cf1046d4bb42126fac5cac7a70f6\nOnly canonical test request and qualification steps differ.",
+      "tree": "4da0ba3fb727cf1046d4bb42126fac5cac7a70f6",
+      "request_url": "https://github.com/gustavomhss/hugr-orchestra/blob/91ba1656cdee0c3a9dc6c62cf81f26362af854c9/.ci-run.json",
+      "request": {
+        "package": "script",
+        "directory": "packages/script",
+        "packageSelector": "packages/script",
+        "runner": "bun",
+        "args": [
+          "./test/ci-install-inputs.test.ts",
+          "./test/models-snapshot.test.ts",
+          "./test/test-stability.test.ts",
+          "./test/release-artifact-identity.test.ts"
+        ],
+        "env": {}
+      },
+      "jobs": [
+        {
+          "id": 141201460093,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout repository",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup request validator Node",
+              "conclusion": "success"
+            },
+            {
+              "name": "Read request",
+              "conclusion": "success"
+            },
+            {
+              "name": "Fetch source history for Script fixtures",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup Bun",
+              "conclusion": "success"
+            },
+            {
+              "name": "ripgrep",
+              "conclusion": "success"
+            },
+            {
+              "name": "Linux sandbox dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Configure git identity",
+              "conclusion": "success"
+            },
+            {
+              "name": "Export requested environment",
+              "conclusion": "success"
+            },
+            {
+              "name": "omni binaries",
+              "conclusion": "success"
+            },
+            {
+              "name": "Omni control nonce",
+              "conclusion": "success"
+            },
+            {
+              "name": "Typecheck CI identity and quality helpers",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run tests",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Setup Bun",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Setup request validator Node",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout repository",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 141202260700,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Delete the snapshot branch",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "log_excerpt": [
+        "2026-11-29T02:37:32.5879894Z  32 pass",
+        "2026-11-29T02:37:32.5880137Z  0 fail",
+        "2026-11-29T02:37:32.5881021Z Ran 32 tests across 4 files. [373.00ms]"
+      ]
+    },
+    {
+      "lane": "atlas-generated-r1",
+      "id": 46216437409,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "22a97dd42dc3cd18496f8b49975d8c1aa7ccc5d0",
+      "branch": "ci-run-linux-engatlasgenerated1",
+      "attempt": 1,
+      "created": "2026-11-29T02:34:35Z",
+      "updated": "2026-11-29T02:39:00Z",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46216437409",
+      "source": "test: qualify engineering atlas-generated\n\nSource: dfe2c0ba14b993c17baccc21e74f1869347578e2\nSource tree: 6f08e5edf8b486f20831e4485c6a9390678baa93\nSnapshot tree: ff3584822c39740845aab90f533d44d3c61421ea\nOnly canonical test request and qualification steps differ.",
+      "tree": "ff3584822c39740845aab90f533d44d3c61421ea",
+      "request_url": "https://github.com/gustavomhss/hugr-orchestra/blob/22a97dd42dc3cd18496f8b49975d8c1aa7ccc5d0/.ci-run.json",
+      "request": {
+        "package": "core",
+        "directory": "packages/core",
+        "packageSelector": "packages/core",
+        "runner": "bun",
+        "args": [
+          "./test/atlas-generated-artifact.test.ts",
+          "--timeout",
+          "900000"
+        ],
+        "env": {}
+      },
+      "jobs": [
+        {
+          "id": 141201518202,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout repository",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup request validator Node",
+              "conclusion": "success"
+            },
+            {
+              "name": "Read request",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup Bun",
+              "conclusion": "success"
+            },
+            {
+              "name": "ripgrep",
+              "conclusion": "success"
+            },
+            {
+              "name": "Linux sandbox dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Configure git identity",
+              "conclusion": "success"
+            },
+            {
+              "name": "Export requested environment",
+              "conclusion": "success"
+            },
+            {
+              "name": "omni binaries",
+              "conclusion": "success"
+            },
+            {
+              "name": "Omni control nonce",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run tests",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload Atlas boundary qualification evidence",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Setup Bun",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Setup request validator Node",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout repository",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 141202142129,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Delete the snapshot branch",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "log_excerpt": [
+        "2026-11-29T02:37:00.9780128Z omni positive control [710a95e248958b6bd003f5b00570824d]: pass (declared: 1 test(s) in test/atlas-generated-artifact.test.ts); 7 omni spawn(s), 0 delegated.",
+        "2026-11-29T02:37:00.9781232Z  1 pass",
+        "2026-11-29T02:37:00.9781561Z  0 fail",
+        "2026-11-29T02:37:00.9782326Z Ran 1 test across 1 file. [74.72s]"
+      ]
+    },
+    {
+      "lane": "atlas-quality-r1",
+      "id": 46216432993,
+      "status": "completed",
+      "conclusion": "failure",
+      "head_sha": "56709963fb64dcc2c140796e6ff174530f1749ca",
+      "branch": "ci-run-linux-engatlasquality1",
+      "attempt": 1,
+      "created": "2026-11-29T02:34:32Z",
+      "updated": "2026-11-29T02:44:53Z",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46216432993",
+      "source": "test: qualify engineering atlas-quality\n\nSource: dfe2c0ba14b993c17baccc21e74f1869347578e2\nSource tree: 6f08e5edf8b486f20831e4485c6a9390678baa93\nSnapshot tree: 7fb5f8a85b14929953a0f6902c578ee4d5b8dc04\nOnly canonical test request and qualification steps differ.",
+      "tree": "7fb5f8a85b14929953a0f6902c578ee4d5b8dc04",
+      "request_url": "https://github.com/gustavomhss/hugr-orchestra/blob/56709963fb64dcc2c140796e6ff174530f1749ca/.ci-run.json",
+      "request": {
+        "package": "core",
+        "directory": "packages/core",
+        "packageSelector": "packages/core",
+        "runner": "bun",
+        "args": [
+          "./test/atlas-quality.test.ts",
+          "--timeout",
+          "900000"
+        ],
+        "env": {}
+      },
+      "jobs": [
+        {
+          "id": 141201504431,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout repository",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup request validator Node",
+              "conclusion": "success"
+            },
+            {
+              "name": "Read request",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup Bun",
+              "conclusion": "success"
+            },
+            {
+              "name": "ripgrep",
+              "conclusion": "success"
+            },
+            {
+              "name": "Linux sandbox dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Configure git identity",
+              "conclusion": "success"
+            },
+            {
+              "name": "Export requested environment",
+              "conclusion": "success"
+            },
+            {
+              "name": "omni binaries",
+              "conclusion": "success"
+            },
+            {
+              "name": "Omni control nonce",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run tests",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Post Setup Bun",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout repository",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 141203726554,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Delete the snapshot branch",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "log_excerpt": [
+        "2026-11-29T02:43:52.1383677Z  0 pass",
+        "2026-11-29T02:43:52.1383838Z  1 fail",
+        "2026-11-29T02:43:52.1384241Z Ran 1 test across 1 file. [308.74s]",
+        "2026-11-29T02:43:52.1601177Z  Test Files  2 failed | 589 passed | 2 skipped (593)",
+        "2026-11-29T02:43:52.1602276Z       Tests  4 failed | 4548 passed | 17 skipped | 3 todo (4572)",
+        "2026-11-29T02:43:52.1604279Z omni positive control [f3ad1a209816233b4d1e6b4a4fc2d164]: pass (declared: 1 test(s) in test/atlas-quality.test.ts); 21 omni spawn(s), 0 delegated."
+      ]
+    },
+    {
+      "lane": "ui-baseline-dev",
+      "id": 46216440993,
+      "status": "completed",
+      "conclusion": "failure",
+      "head_sha": "fcf4f18e531cd17052ecf2ac3d06de405742d352",
+      "branch": "ci-run-linux-enguibaseline1",
+      "attempt": 1,
+      "created": "2026-11-29T02:34:37Z",
+      "updated": "2026-11-29T02:49:10Z",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46216440993",
+      "source": "test: qualify engineering ui-baseline\n\nSource: ad1190f33675b7dab05b526c2135263869336ad5\nSource tree: 3361fffde722baa4d5d53e6d930a65cb6a8e54aa\nSnapshot tree: 1ea5653fd83956d2d5bb34c8ef57bd87c69d407d\nOnly canonical test request and qualification steps differ.",
+      "tree": "1ea5653fd83956d2d5bb34c8ef57bd87c69d407d",
+      "request_url": "https://github.com/gustavomhss/hugr-orchestra/blob/fcf4f18e531cd17052ecf2ac3d06de405742d352/.ci-run.json",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "playwright",
+        "args": [
+          "e2e/performance/timeline/session-tab-switch-benchmark.spec.ts"
+        ],
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "config": "e2e/performance/playwright.config.ts",
+        "benchmarkRenderer": "current"
+      },
+      "jobs": [
+        {
+          "id": 141201529086,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout repository",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup request validator Node",
+              "conclusion": "success"
+            },
+            {
+              "name": "Read request",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup Bun",
+              "conclusion": "success"
+            },
+            {
+              "name": "ripgrep",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup Playwright Node",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install Chromium",
+              "conclusion": "success"
+            },
+            {
+              "name": "Linux sandbox dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Configure git identity",
+              "conclusion": "success"
+            },
+            {
+              "name": "Export requested environment",
+              "conclusion": "success"
+            },
+            {
+              "name": "omni binaries",
+              "conclusion": "success"
+            },
+            {
+              "name": "Omni control nonce",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run tests",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Upload Playwright evidence",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Setup Bun",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout repository",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 141204718434,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Delete the snapshot branch",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "log_excerpt": [
+        "2026-11-29T02:48:13.4629398Z   2 failed",
+        "2026-11-29T02:48:13.4631511Z   4 passed (9.5m)"
+      ]
+    },
+    {
+      "lane": "recovery-r2",
+      "id": 46217352529,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "0ecaa9638a6e51abf3f9acf8aa52f3d1d19ccc2f",
+      "branch": "ci-run-linux-engrecovery2",
+      "attempt": 1,
+      "created": "2026-11-29T02:46:39Z",
+      "updated": "2026-11-29T02:49:10Z",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46217352529",
+      "source": "test: qualify engineering recovery round two\n\nSource: de1cd6fd3e8aca724b988aa3ee0cc557f555c351\nSource tree: 4c9a9421ab42b95e58e316204fcff3c5f4baa4ec\nSnapshot tree: b4b317b7bf7d028545a9802ddc929a07bc37a626\nOnly the validated test request and qualification steps differ.",
+      "tree": "b4b317b7bf7d028545a9802ddc929a07bc37a626",
+      "request_url": "https://github.com/gustavomhss/hugr-orchestra/blob/0ecaa9638a6e51abf3f9acf8aa52f3d1d19ccc2f/.ci-run.json",
+      "request": {
+        "package": "core",
+        "directory": "packages/core",
+        "packageSelector": "packages/core",
+        "runner": "bun",
+        "args": [
+          "./test/session-recovery.test.ts",
+          "./test/session-runner-recovery.test.ts",
+          "./test/session-recovery-crash.test.ts",
+          "./test/session-archive-http.test.ts",
+          "./test/session-runner-tool-registry.test.ts",
+          "./test/session-runner-cache.test.ts",
+          "./test/session-runner-execution-host.test.ts",
+          "./test/session-history.test.ts",
+          "--timeout",
+          "120000"
+        ],
+        "env": {}
+      },
+      "jobs": [
+        {
+          "id": 141204352033,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout repository",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup request validator Node",
+              "conclusion": "success"
+            },
+            {
+              "name": "Read request",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup Bun",
+              "conclusion": "success"
+            },
+            {
+              "name": "ripgrep",
+              "conclusion": "success"
+            },
+            {
+              "name": "Linux sandbox dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Configure git identity",
+              "conclusion": "success"
+            },
+            {
+              "name": "Export requested environment",
+              "conclusion": "success"
+            },
+            {
+              "name": "omni binaries",
+              "conclusion": "success"
+            },
+            {
+              "name": "Omni control nonce",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run tests",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Setup Bun",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Setup request validator Node",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout repository",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 141204763342,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Delete the snapshot branch",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "log_excerpt": [
+        "2026-11-29T02:48:25.9343462Z  55 pass",
+        "2026-11-29T02:48:25.9344743Z omni positive control [452a8ff48992bd514c618130f7e4aca5]: pass (declared: 10 test(s) in test/session-recovery-crash.test.ts, test/session-archive-http.test.ts); 85 omni spawn(s), 0 delegated.",
+        "2026-11-29T02:48:25.9345904Z  0 fail",
+        "2026-11-29T02:48:25.9346613Z Ran 55 tests across 8 files. [27.07s]"
+      ]
+    },
+    {
+      "lane": "security-r2",
+      "id": 46217355616,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "6e34355756eb7b9b957d4d0aec32dcc3f5ed1985",
+      "branch": "ci-run-linux-engsecurity2",
+      "attempt": 1,
+      "created": "2026-11-29T02:46:41Z",
+      "updated": "2026-11-29T02:49:19Z",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46217355616",
+      "source": "test: qualify engineering security round two\n\nSource: de1cd6fd3e8aca724b988aa3ee0cc557f555c351\nSource tree: 4c9a9421ab42b95e58e316204fcff3c5f4baa4ec\nSnapshot tree: 7e3befcf6cfdf2f5699e9277953208854984ff32\nOnly the validated test request and qualification steps differ.",
+      "tree": "7e3befcf6cfdf2f5699e9277953208854984ff32",
+      "request_url": "https://github.com/gustavomhss/hugr-orchestra/blob/6e34355756eb7b9b957d4d0aec32dcc3f5ed1985/.ci-run.json",
+      "request": {
+        "package": "core",
+        "directory": "packages/core",
+        "packageSelector": "packages/core",
+        "runner": "bun",
+        "args": [
+          "./test/http-guarded-client.test.ts",
+          "./test/guarded-network-isolation.test.ts",
+          "./test/skill-discovery.test.ts",
+          "./test/tool-webfetch.test.ts",
+          "./test/tool-environment.test.ts",
+          "./test/tool-safety-sandbox.test.ts",
+          "./test/tool-safety-sandbox-repairs.test.ts",
+          "./test/guarded-network-bundle.test.ts",
+          "--timeout",
+          "120000"
+        ],
+        "env": {}
+      },
+      "jobs": [
+        {
+          "id": 141204362114,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout repository",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup request validator Node",
+              "conclusion": "success"
+            },
+            {
+              "name": "Read request",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup Bun",
+              "conclusion": "success"
+            },
+            {
+              "name": "ripgrep",
+              "conclusion": "success"
+            },
+            {
+              "name": "Linux sandbox dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Configure git identity",
+              "conclusion": "success"
+            },
+            {
+              "name": "Export requested environment",
+              "conclusion": "success"
+            },
+            {
+              "name": "omni binaries",
+              "conclusion": "success"
+            },
+            {
+              "name": "Omni control nonce",
+              "conclusion": "success"
+            },
+            {
+              "name": "Typecheck packages/core",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run tests",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Setup Bun",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Setup request validator Node",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout repository",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 141204823435,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Delete the snapshot branch",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "log_excerpt": [
+        "2026-11-29T02:48:42.5752999Z omni positive control [01bfb28e633f409afa43751befd4f1fa]: pass (declared: 2 test(s) in test/tool-environment.test.ts, test/guarded-network-bundle.test.ts); 29 omni spawn(s), 0 delegated.",
+        "2026-11-29T02:48:42.5753556Z  91 pass",
+        "2026-11-29T02:48:42.5753711Z  2 skip",
+        "2026-11-29T02:48:42.5753861Z  0 fail",
+        "2026-11-29T02:48:42.5754285Z Ran 93 tests across 8 files. [15.69s]"
+      ]
+    },
+    {
+      "lane": "board-r2",
+      "id": 46217359305,
+      "status": "completed",
+      "conclusion": "failure",
+      "head_sha": "b29b5746218435acaaf2c4d083d2f6679134d54e",
+      "branch": "ci-run-linux-engboard2",
+      "attempt": 1,
+      "created": "2026-11-29T02:46:44Z",
+      "updated": "2026-11-29T02:50:06Z",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46217359305",
+      "source": "test: qualify engineering board round two\n\nSource: de1cd6fd3e8aca724b988aa3ee0cc557f555c351\nSource tree: 4c9a9421ab42b95e58e316204fcff3c5f4baa4ec\nSnapshot tree: b254d6e3cb5cace2a44b368e37446c06c3da6fdb\nOnly the validated test request and qualification steps differ.",
+      "tree": "b254d6e3cb5cace2a44b368e37446c06c3da6fdb",
+      "request_url": "https://github.com/gustavomhss/hugr-orchestra/blob/b29b5746218435acaaf2c4d083d2f6679134d54e/.ci-run.json",
+      "request": {
+        "package": "core",
+        "directory": "packages/core",
+        "packageSelector": "packages/core",
+        "runner": "bun",
+        "args": [
+          "./test/board-ci.test.ts",
+          "./test/board-queue.test.ts",
+          "./test/setup-bun-cache.test.ts",
+          "./test/release-models-snapshot.test.ts",
+          "./test/e2e-stability-reporter.test.ts",
+          "./test/release-promotion.test.ts",
+          "--timeout",
+          "120000"
+        ],
+        "env": {}
+      },
+      "jobs": [
+        {
+          "id": 141204373065,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout repository",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup request validator Node",
+              "conclusion": "success"
+            },
+            {
+              "name": "Read request",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup Bun",
+              "conclusion": "success"
+            },
+            {
+              "name": "ripgrep",
+              "conclusion": "success"
+            },
+            {
+              "name": "Linux sandbox dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Configure git identity",
+              "conclusion": "success"
+            },
+            {
+              "name": "Export requested environment",
+              "conclusion": "success"
+            },
+            {
+              "name": "omni binaries",
+              "conclusion": "success"
+            },
+            {
+              "name": "Omni control nonce",
+              "conclusion": "success"
+            },
+            {
+              "name": "Typecheck CI receipt contracts",
+              "conclusion": "success"
+            },
+            {
+              "name": "Typecheck Board and release fixtures",
+              "conclusion": "success"
+            },
+            {
+              "name": "Typecheck CLI retained catalog generation",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Post Setup Bun",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout repository",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 141205090562,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Delete the snapshot branch",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "log_excerpt": []
+    },
+    {
+      "lane": "claude-r2",
+      "id": 46217362497,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "ec749eb15dc741aefd57a3a4eff71464164654ec",
+      "branch": "ci-run-linux-engclaude2",
+      "attempt": 1,
+      "created": "2026-11-29T02:46:47Z",
+      "updated": "2026-11-29T02:48:52Z",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46217362497",
+      "source": "test: qualify engineering claude round two\n\nSource: de1cd6fd3e8aca724b988aa3ee0cc557f555c351\nSource tree: 4c9a9421ab42b95e58e316204fcff3c5f4baa4ec\nSnapshot tree: 6db67154d5c18eb573f5e082f622567bc711f0b4\nOnly the validated test request and qualification steps differ.",
+      "tree": "6db67154d5c18eb573f5e082f622567bc711f0b4",
+      "request_url": "https://github.com/gustavomhss/hugr-orchestra/blob/ec749eb15dc741aefd57a3a4eff71464164654ec/.ci-run.json",
+      "request": {
+        "package": "engine-claude-code",
+        "directory": "modules/engine-adapters/claude-code",
+        "packageSelector": "packages/engine-claude-code",
+        "runner": "bun",
+        "args": [
+          "./test/v2-delivery.test.ts",
+          "./test/v2-host-gate.test.ts",
+          "./test/v2-context.test.ts",
+          "./test/v2-host.test.ts",
+          "./test/v2-host-scope.test.ts",
+          "--timeout",
+          "120000"
+        ],
+        "env": {}
+      },
+      "jobs": [
+        {
+          "id": 141204383798,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout repository",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup request validator Node",
+              "conclusion": "success"
+            },
+            {
+              "name": "Read request",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup Bun",
+              "conclusion": "success"
+            },
+            {
+              "name": "ripgrep",
+              "conclusion": "success"
+            },
+            {
+              "name": "Linux sandbox dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Configure git identity",
+              "conclusion": "success"
+            },
+            {
+              "name": "Export requested environment",
+              "conclusion": "success"
+            },
+            {
+              "name": "omni binaries",
+              "conclusion": "success"
+            },
+            {
+              "name": "Omni control nonce",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run tests",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Setup Bun",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Setup request validator Node",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout repository",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 141204821312,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Delete the snapshot branch",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "log_excerpt": [
+        "2026-11-29T02:48:39.8991549Z  49 pass",
+        "2026-11-29T02:48:39.8991741Z  0 fail",
+        "2026-11-29T02:48:39.8992240Z Ran 49 tests across 5 files. [2.10s]"
+      ]
+    },
+    {
+      "lane": "llm-r2",
+      "id": 46217365251,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "20384227e1fd151346a8a8d54a6f3caa686e0470",
+      "branch": "ci-run-linux-engllm2",
+      "attempt": 1,
+      "created": "2026-11-29T02:46:50Z",
+      "updated": "2026-11-29T02:49:01Z",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46217365251",
+      "source": "test: qualify engineering llm round two\n\nSource: de1cd6fd3e8aca724b988aa3ee0cc557f555c351\nSource tree: 4c9a9421ab42b95e58e316204fcff3c5f4baa4ec\nSnapshot tree: c9227534e7ab42191ae3292dd3f9688e6ef67eb4\nOnly the validated test request and qualification steps differ.",
+      "tree": "c9227534e7ab42191ae3292dd3f9688e6ef67eb4",
+      "request_url": "https://github.com/gustavomhss/hugr-orchestra/blob/20384227e1fd151346a8a8d54a6f3caa686e0470/.ci-run.json",
+      "request": {
+        "package": "llm",
+        "directory": "packages/llm",
+        "packageSelector": "packages/llm",
+        "runner": "bun",
+        "args": [
+          "./test/executor.test.ts",
+          "./test/admission.test.ts",
+          "--timeout",
+          "120000"
+        ],
+        "env": {}
+      },
+      "jobs": [
+        {
+          "id": 141204393371,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout repository",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup request validator Node",
+              "conclusion": "success"
+            },
+            {
+              "name": "Read request",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup Bun",
+              "conclusion": "success"
+            },
+            {
+              "name": "ripgrep",
+              "conclusion": "success"
+            },
+            {
+              "name": "Linux sandbox dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Configure git identity",
+              "conclusion": "success"
+            },
+            {
+              "name": "Export requested environment",
+              "conclusion": "success"
+            },
+            {
+              "name": "omni binaries",
+              "conclusion": "success"
+            },
+            {
+              "name": "Omni control nonce",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run tests",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Setup Bun",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Setup request validator Node",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout repository",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 141204835200,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Delete the snapshot branch",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "log_excerpt": [
+        "2026-11-29T02:48:44.9905486Z  21 pass",
+        "2026-11-29T02:48:44.9905829Z  0 fail",
+        "2026-11-29T02:48:44.9906619Z Ran 21 tests across 2 files. [362.00ms]"
+      ]
+    },
+    {
+      "lane": "frontend-r2",
+      "id": 46217368146,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "fbd136ac0eb95858d6c0c26ab929742f1f9a7221",
+      "branch": "ci-run-linux-engfrontend2",
+      "attempt": 1,
+      "created": "2026-11-29T02:46:53Z",
+      "updated": "2026-11-29T02:49:23Z",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46217368146",
+      "source": "test: qualify engineering frontend round two\n\nSource: de1cd6fd3e8aca724b988aa3ee0cc557f555c351\nSource tree: 4c9a9421ab42b95e58e316204fcff3c5f4baa4ec\nSnapshot tree: ac64e099fcbc2678ca15baf6fd2d743ca6e712d4\nOnly the validated test request and qualification steps differ.",
+      "tree": "ac64e099fcbc2678ca15baf6fd2d743ca6e712d4",
+      "request_url": "https://github.com/gustavomhss/hugr-orchestra/blob/fbd136ac0eb95858d6c0c26ab929742f1f9a7221/.ci-run.json",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "bun",
+        "args": [
+          "./src/context/server-session-canonical.test.ts",
+          "./src/context/server-sdk.test.ts",
+          "./src/context/server-event-native.test.ts",
+          "./src/context/server-session-v2-reducer.test.ts",
+          "./src/context/server-session-reconnect.test.ts",
+          "./src/context/server-session-incremental.test.ts",
+          "./src/context/server-sync.test.ts",
+          "./src/utils/session-message.test.ts",
+          "./src/pages/session/timeline/rows-current.test.ts",
+          "./src/i18n/parity.test.ts",
+          "./test-browser/session-history-recovery.test.ts",
+          "./test-browser/timeline-projection-streaming.test.ts",
+          "./test-browser/execution-recovery.test.ts",
+          "--timeout",
+          "120000"
+        ],
+        "env": {}
+      },
+      "jobs": [
+        {
+          "id": 141204402770,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout repository",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup request validator Node",
+              "conclusion": "success"
+            },
+            {
+              "name": "Read request",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup Bun",
+              "conclusion": "success"
+            },
+            {
+              "name": "ripgrep",
+              "conclusion": "success"
+            },
+            {
+              "name": "Linux sandbox dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Configure git identity",
+              "conclusion": "success"
+            },
+            {
+              "name": "Export requested environment",
+              "conclusion": "success"
+            },
+            {
+              "name": "omni binaries",
+              "conclusion": "success"
+            },
+            {
+              "name": "Omni control nonce",
+              "conclusion": "success"
+            },
+            {
+              "name": "Typecheck session recovery UI",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run tests",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Setup Bun",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Setup request validator Node",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout repository",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 141204926878,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Delete the snapshot branch",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "log_excerpt": [
+        "2026-11-29T02:49:08.3004166Z  77 pass",
+        "2026-11-29T02:49:08.3004737Z  0 fail",
+        "2026-11-29T02:49:08.3005217Z Ran 77 tests across 10 files. [1203.00ms]",
+        "2026-11-29T02:49:08.5820371Z omni positive control [7cf1deb0430a93f3bba59a3972d64d57]: not applicable (focused: no declaring test ran); this run made no omni spawn and delegated none, so it proved nothing about omni.",
+        "2026-11-29T02:49:08.6869562Z omni positive control [7cf1deb0430a93f3bba59a3972d64d57]: not applicable (focused: no declaring test ran); this run made no omni spawn and delegated none, so it proved nothing about omni.",
+        "2026-11-29T02:49:09.5476462Z omni positive control [7cf1deb0430a93f3bba59a3972d64d57]: not applicable (focused: no declaring test ran); this run made no omni spawn and delegated none, so it proved nothing about omni.",
+        "2026-11-29T02:49:09.5477193Z  23 pass",
+        "2026-11-29T02:49:09.5477345Z  0 fail",
+        "2026-11-29T02:49:09.5477748Z Ran 23 tests across 3 files. [1233.00ms]"
+      ]
+    },
+    {
+      "lane": "ui-after-r2",
+      "id": 46217371855,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "1ea6bd4c39400320b9409cb5119bbd8080580ae8",
+      "branch": "ci-run-linux-enguiafter2",
+      "attempt": 1,
+      "created": "2026-11-29T02:46:56Z",
+      "updated": "2026-11-29T02:52:51Z",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46217371855",
+      "source": "test: qualify engineering ui-after round two\n\nSource: de1cd6fd3e8aca724b988aa3ee0cc557f555c351\nSource tree: 4c9a9421ab42b95e58e316204fcff3c5f4baa4ec\nSnapshot tree: 83d03a19d6d4139dee6953371fc6ec868de4af9e\nOnly the validated test request and qualification steps differ.",
+      "tree": "83d03a19d6d4139dee6953371fc6ec868de4af9e",
+      "request_url": "https://github.com/gustavomhss/hugr-orchestra/blob/1ea6bd4c39400320b9409cb5119bbd8080580ae8/.ci-run.json",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "playwright",
+        "args": [
+          "e2e/performance/timeline/session-tab-switch-benchmark.spec.ts"
+        ],
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "config": "e2e/performance/playwright.config.ts",
+        "benchmarkRenderer": "current"
+      },
+      "jobs": [
+        {
+          "id": 141204414535,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout repository",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup request validator Node",
+              "conclusion": "success"
+            },
+            {
+              "name": "Read request",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup Bun",
+              "conclusion": "success"
+            },
+            {
+              "name": "ripgrep",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup Playwright Node",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install Chromium",
+              "conclusion": "success"
+            },
+            {
+              "name": "Linux sandbox dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Configure git identity",
+              "conclusion": "success"
+            },
+            {
+              "name": "Export requested environment",
+              "conclusion": "success"
+            },
+            {
+              "name": "omni binaries",
+              "conclusion": "success"
+            },
+            {
+              "name": "Omni control nonce",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run tests",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload Playwright evidence",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Setup Playwright Node",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Setup Bun",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Setup request validator Node",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout repository",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 141205721577,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Delete the snapshot branch",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "log_excerpt": [
+        "2026-11-29T02:52:39.5300784Z   6 passed (3.9m)"
+      ]
+    },
+    {
+      "lane": "history-pilot-r2",
+      "id": 46217375107,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "12f76cafcc4edfdc2223468890b24e716f8be14c",
+      "branch": "ci-run-linux-enghistorypilot2",
+      "attempt": 1,
+      "created": "2026-11-29T02:46:58Z",
+      "updated": "2026-11-29T02:50:29Z",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46217375107",
+      "source": "test: qualify engineering history-pilot round two\n\nSource: de1cd6fd3e8aca724b988aa3ee0cc557f555c351\nSource tree: 4c9a9421ab42b95e58e316204fcff3c5f4baa4ec\nSnapshot tree: a808600351a94401bfaf5cc4899d2f2dca8bc309\nOnly the validated test request and qualification steps differ.",
+      "tree": "a808600351a94401bfaf5cc4899d2f2dca8bc309",
+      "request_url": "https://github.com/gustavomhss/hugr-orchestra/blob/12f76cafcc4edfdc2223468890b24e716f8be14c/.ci-run.json",
+      "request": {
+        "package": "core",
+        "directory": "packages/core",
+        "packageSelector": "packages/core",
+        "runner": "bun",
+        "args": [
+          "./test/session-runner-cache.test.ts",
+          "./test/session-runner-execution-host.test.ts",
+          "./test/session-history.test.ts",
+          "--timeout",
+          "120000"
+        ],
+        "env": {}
+      },
+      "jobs": [
+        {
+          "id": 141204424300,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout repository",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup request validator Node",
+              "conclusion": "success"
+            },
+            {
+              "name": "Read request",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup Bun",
+              "conclusion": "success"
+            },
+            {
+              "name": "ripgrep",
+              "conclusion": "success"
+            },
+            {
+              "name": "Linux sandbox dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Configure git identity",
+              "conclusion": "success"
+            },
+            {
+              "name": "Export requested environment",
+              "conclusion": "success"
+            },
+            {
+              "name": "omni binaries",
+              "conclusion": "success"
+            },
+            {
+              "name": "Omni control nonce",
+              "conclusion": "success"
+            },
+            {
+              "name": "Compare history modules on the 50000-message pilot",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run tests",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload history benchmark pilot evidence",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Setup Bun",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Setup request validator Node",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout repository",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 141205183094,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Delete the snapshot branch",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "log_excerpt": [
+        "2026-11-29T02:50:17.8219193Z omni positive control [b998c51acc8e59ee25b2909024867885]: not applicable (focused: no declaring test ran); this run made no omni spawn and delegated none, so it proved nothing about omni.",
+        "2026-11-29T02:50:17.8219945Z  12 pass",
+        "2026-11-29T02:50:17.8220099Z  0 fail",
+        "2026-11-29T02:50:17.8220479Z Ran 12 tests across 3 files. [1.72s]"
+      ]
+    }
+  ]
+}

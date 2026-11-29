@@ -4,6 +4,7 @@ import { Auth, type Auth as AuthDef } from "./auth"
 import { Endpoint, type EndpointPatch } from "./endpoint"
 import { RequestExecutor } from "./executor"
 import { RequestAdmission } from "./admission"
+import { RequestMetrics } from "./metrics"
 import type { Framing } from "./framing"
 import { HttpTransport } from "./transport"
 import type { Transport, TransportRuntime } from "./transport"
@@ -297,7 +298,7 @@ function makeFromTransport<Body, Prepared, Frame, Event, State>(
             Stream.tap((event) =>
               Effect.sync(() => {
                 if (LLMEvent.is.finish(event) || LLMEvent.is.providerError(event)) terminal.seen = true
-              }),
+              }).pipe(Effect.andThen(LLMEvent.is.providerError(event) ? RequestMetrics.providerError("stream") : Effect.void)),
             ),
             Stream.concat(
               Stream.suspend(() =>

@@ -29,6 +29,7 @@ it.effect("forty small active sessions retain decoded prefixes while their mutab
   const fixture = yield* seed(40, 1024)
   const first = yield* SessionHistory.entriesForRunner(fixture.db, fixture.ids[0]!, -1)
   yield* Effect.forEach(fixture.ids.slice(1), (id) => SessionHistory.entriesForRunner(fixture.db, id, -1))
+  const before = SessionHistory.runnerCacheStats(fixture.db)
   yield* fixture.db.update(SessionMessageTable).set({ data: data("updated tail") }).where(eq(SessionMessageTable.id,
     SessionMessage.ID.make(`msg_${fixture.ids[0]}_message_2`))).run()
   const next = yield* SessionHistory.entriesForRunner(fixture.db, fixture.ids[0]!, -1)
@@ -37,6 +38,13 @@ it.effect("forty small active sessions retain decoded prefixes while their mutab
   expect(next[1]?.message).toMatchObject({ text: "updated tail" })
   expect(SessionHistory.runnerCacheStats(fixture.db).sessions).toBe(40)
   expect(SessionHistory.runnerCacheStats(fixture.db).retainedBytes).toBeLessThan(SessionHistory.RUNNER_CACHE_BYTES)
+  expect(SessionHistory.runnerCacheStats(fixture.db).retainedBytes).toBeGreaterThan(before.retainedBytes)
+  expect(SessionHistory.runnerCacheStats(fixture.db).decodedRows - before.decodedRows).toBe(1)
+  yield* fixture.db.update(SessionMessageTable).set({ data: data("last") }).where(eq(SessionMessageTable.id,
+    SessionMessage.ID.make(`msg_${fixture.ids[0]}_message_2`))).run()
+  yield* SessionHistory.entriesForRunner(fixture.db, fixture.ids[0]!, -1)
+  expect(SessionHistory.runnerCacheStats(fixture.db).retainedBytes).toBe(before.retainedBytes)
+  expect(SessionHistory.runnerCacheStats(fixture.db).decodedRows - before.decodedRows).toBe(2)
 }))
 
 it.effect("retained cost evicts the least recently used history before exceeding the byte budget", () => Effect.gen(function* () {

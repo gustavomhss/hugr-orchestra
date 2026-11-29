@@ -114,11 +114,10 @@ function sessionWindows(db: DatabaseService) {
   return created
 }
 
-function rememberRunnerWindow(db: DatabaseService, sessionID: string, baselineSeq: number, compactionSeq: number | undefined, entries: RunnerEntry[]) {
+function rememberRunnerWindow(db: DatabaseService, sessionID: string, baselineSeq: number, compactionSeq: number | undefined, entries: RunnerEntry[], retainedBytes = entries.reduce((sum, entry) => sum + (messageBytes.get(entry.message) ?? 0), 0)) {
   const cache = sessionWindows(db)
   cache.retainedBytes -= cache.windows.get(sessionID)?.retainedBytes ?? 0
   cache.windows.delete(sessionID)
-  const retainedBytes = entries.reduce((sum, entry) => sum + (messageBytes.get(entry.message) ?? 0), 0)
   // Oversized histories are still returned to the caller, but never pin the retained cache beyond its budget.
   if (retainedBytes > RUNNER_CACHE_BYTES) return
   cache.windows.set(sessionID, { baselineSeq, compactionSeq, entries, retainedBytes })
@@ -159,8 +158,12 @@ export const entriesForRunner = Effect.fn("SessionHistory.entriesForRunner")(fun
     const rows = yield* messageRows(db, sessionID, compaction, baselineSeq, boundary.seq)
     if (rows[0]?.seq === boundary.seq) {
       const tail = yield* decodeRunnerRows(db, rows)
-      const entries = [...cached.entries.filter((entry) => entry.seq < boundary.seq), ...tail]
-      rememberRunnerWindow(db, sessionID, baselineSeq, compaction?.seq, entries)
+      // The durable (session, seq) key is unique and ordered. Only the last cached row is mutable;
+      // account for its replacement and the appended delta without recounting the retained prefix.
+      const entries = cached.entries.slice(0, -1).concat(tail)
+      const retainedBytes = cached.retainedBytes - (messageBytes.get(boundary.message) ?? 0)
+        + tail.reduce((sum, entry) => sum + (messageBytes.get(entry.message) ?? 0), 0)
+      rememberRunnerWindow(db, sessionID, baselineSeq, compaction?.seq, entries, retainedBytes)
       return entries
     }
   }

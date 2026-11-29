@@ -1,5 +1,5 @@
 import { describe, expect } from "bun:test"
-import { Cause, Deferred, Effect, Exit, Fiber, Option, Schema, Stream } from "effect"
+import { Cause, Deferred, Effect, Exit, Fiber, Metric, Option, Schema, Stream } from "effect"
 import { FetchHttpClient } from "effect/unstable/http"
 import { LLM, LLMError, LLMEvent } from "../src"
 import { OpenAIChat } from "../src/protocols"
@@ -99,7 +99,14 @@ describe("normalized stream terminals", () => {
       const server = yield* serve(() => response([{ type: "provider-error" }]))
       const events = yield* LLMClient.stream(immediateRequest(server.url)).pipe(Stream.runCollect)
       expect(events).toMatchObject([{ type: "provider-error", message: "provider rejected" }])
-    }),
+      expect((yield* Metric.snapshot).filter((entry) => entry.id === "orchestra.llm.provider.errors")).toEqual([{
+        id: "orchestra.llm.provider.errors",
+        type: "Counter",
+        description: "Provider HTTP error responses and normalized provider-error stream events",
+        attributes: { source: "stream" },
+        state: { count: 1, incremental: true },
+      }])
+    }).pipe(Effect.provideService(Metric.MetricRegistry, new Map())),
   )
 
   it.live("preserves pure caller interruption of an open HTTP body", () =>

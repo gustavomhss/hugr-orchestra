@@ -3,6 +3,7 @@ export * as RequestAdmission from "./admission"
 import { Context, Deferred, Effect, Layer, Schema, type Scope, Stream } from "effect"
 import type { Headers } from "effect/unstable/http"
 import { LLMError, TransportReason } from "../schema"
+import { RequestMetrics } from "./metrics"
 
 export interface Identity {
   readonly provider: string
@@ -139,7 +140,9 @@ export function make(limits: Limits = DEFAULT_LIMITS): Interface {
     // queued wait uncancellable, even through this mask's restore (which restores its caller's status).
     return Effect.addFinalizer(() => Effect.sync(release)).pipe(Effect.andThen(
       waiter.status === "admitted" ? Effect.void
-        : restore(Deferred.await(waiter.ready)).pipe(Effect.onInterrupt(() => Effect.sync(release))),
+        : RequestMetrics.wait("capacity", restore(Deferred.await(waiter.ready)).pipe(
+            Effect.onInterrupt(() => Effect.sync(release)),
+          )),
     ))
   }))
 

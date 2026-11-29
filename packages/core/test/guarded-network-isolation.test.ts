@@ -1,13 +1,17 @@
 import { expect, test } from "bun:test"
 import { Effect, Fiber, Layer } from "effect"
 import { HttpClientRequest } from "effect/unstable/http"
+import { ChildProcess } from "effect/unstable/process"
 import { AppNodeBuilder } from "../src/effect/app-node-builder"
 import { HttpGuardedClient } from "../src/effect/http-guarded-client"
 import { Global } from "../src/global"
+import { AppProcess } from "../src/process"
 import { SkillDiscovery } from "../src/skill/discovery"
+import { expectSpawn } from "./fixture/omni-expect"
 import { tmpdir } from "./fixture/tmpdir"
 
-test("a paused guarded lookup does not divert another request from its environment proxy", async () => {
+test("a paused guarded lookup preserves the proxy of concurrent requests and child processes", async () => {
+  expectSpawn(import.meta.path)
   const entered = Promise.withResolvers<void>()
   const release = Promise.withResolvers<void>()
   const proxyHits: string[] = []
@@ -31,16 +35,34 @@ test("a paused guarded lookup does not divert another request from its environme
     expect(await (await fetch("http://provider.example.test/request", { signal: AbortSignal.timeout(5_000) })).text())
       .toBe("through-proxy")
     expect(proxyHits).toHaveLength(1)
+    // Read the inherited proxy subset while the guarded request is still paused. No unrelated
+    // runner variables or credentials enter the child or its diagnostic output.
+    const inherited = Object.fromEntries(names.map((name) => [name, process.env[name] ?? ""]))
+    const child = await Effect.runPromise(Effect.gen(function* () {
+      const processes = yield* AppProcess.Service
+      return yield* processes.run(ChildProcess.make(process.execPath, ["--eval", `
+        const response = await fetch("http://child-provider.example.test/request", { signal: AbortSignal.timeout(5000) });
+        process.stdout.write(JSON.stringify({ body: await response.text(),
+          proxy: process.env.HTTP_PROXY, noProxy: process.env.NO_PROXY }));
+      `], { env: inherited, extendEnv: false }), { timeout: "5 seconds" })
+    }).pipe(Effect.scoped, Effect.provide(AppNodeBuilder.build(AppProcess.node))))
+    expect(child.exitCode).toBe(0)
+    expect(JSON.parse(child.stdout.toString())).toEqual({ body: "through-proxy", proxy: proxy.url.origin, noProxy: "" })
+    expect(proxyHits).toEqual(["http://provider.example.test/request", "http://child-provider.example.test/request"])
+    expect(Object.fromEntries(names.map((name) => [name, process.env[name] ?? ""]))).toEqual(inherited)
     await Effect.runPromise(session.close)
     release.resolve()
     await Effect.runPromise(Fiber.interrupt(fiber))
-    expect(proxyHits).toHaveLength(1)
+    expect(proxyHits).toHaveLength(2)
     expect(process.env.HTTP_PROXY).toBe(proxy.url.origin)
   } finally {
     release.resolve()
     await Effect.runPromise(session.close)
     await Effect.runPromise(Fiber.interrupt(fiber))
-    for (const name of names) process.env[name] = previous[name] ?? ""
+    for (const name of names) {
+      if (previous[name] === undefined) delete process.env[name]
+      else process.env[name] = previous[name]
+    }
     proxy.stop(true)
   }
 }, 15_000)

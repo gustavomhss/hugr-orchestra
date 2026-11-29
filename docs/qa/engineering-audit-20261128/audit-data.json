@@ -1,0 +1,632 @@
+{
+  "repository": "gustavomhss/hugr-orchestra",
+  "branch": "dev",
+  "commit": "7548c70109caf1cc5f0d09762c62c8a2e923d820",
+  "date_local": "2026-11-28",
+  "timezone": "America/Sao_Paulo",
+  "method": "Inspeção estática e evidência existente do GitHub; sem testes novos ou alterações no repositório.",
+  "proposals": [
+    {
+      "id": "ENG-01",
+      "title": "Atlas: tornar recuperável a publicação de conhecimento",
+      "priority": "P1",
+      "kind": "Falha de atomicidade demonstrada por inspeção",
+      "size": "M/G",
+      "problem": "O store confirma a projeção antes de publicar sua linha de conhecimento. A linha é anexada antes da cópia do blob portátil; essa cópia usa escrita direta e considera suficiente o destino já existir. A transação local e a representação que acompanha o Git têm fronteiras de confirmação diferentes.",
+      "scenario": "Uma interrupção após commitProjection e antes de appendKnowledge deixa uma linha local sem exportação. Uma interrupção durante a cópia do blob pode deixar um arquivo parcial; a próxima tentativa vê existsSync e não o repara. Um clone novo pode então reportar missing, mesmo quando o CAS original ainda está íntegro.",
+      "mitigation": "O CAS local já usa publicação atômica e validação de hash; o replay detecta bytes inválidos. migrate-layout pode reexportar projeções sem linha, porém é uma operação separada e reutiliza a cópia que não repara um blob existente. Não se afirma perda imediata do CAS original.",
+      "proposal": [
+        "Adicionar uma intenção de exportação à mesma geração que confirma a projeção, com identidade estável do evento, ator, proveniência e referências de blobs.",
+        "Publicar o blob portátil completo e validar seu hash antes de anunciar o evento portátil. Usar temporário exclusivo e publicação atômica, inclusive para reparar um destino inválido.",
+        "Drenar intenções pendentes no startup e nas operações de exportação, com deduplicação por identidade; expor pending/committed/exported em vez de um único sucesso ambíguo."
+      ],
+      "acceptance": [
+        "Interromper o processo em cada fronteira: CAS, projeção, blob, log e confirmação de exportação.",
+        "Após restart, cada operação concluída deve ser recuperável em um clone limpo; nenhum arquivo parcial pode ser aceito só porque existe.",
+        "Retry exato não duplica fatos ou decisões e mantém ator/proveniência originais.",
+        "Falhas de disco devem produzir resultado explícito; a recuperação não pode fabricar um aceite que nunca existiu."
+      ],
+      "evidence": [
+        {
+          "label": "Escrita do log e blob",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/modules/atlas/packages/adapter-io/src/knowledge-log.ts#L57-L70"
+        },
+        {
+          "label": "Projeção antes da exportação",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/modules/atlas/packages/adapter-io/src/knowledge-log.ts#L123-L148"
+        },
+        {
+          "label": "Verificação no replay",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/modules/atlas/packages/adapter-io/src/knowledge-replay.ts#L161-L170"
+        },
+        {
+          "label": "Recuperação manual existente",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/modules/atlas/packages/adapter-io/src/migrate-layout.ts#L49-L60"
+        }
+      ],
+      "dependencies": "",
+      "risk": "A intenção pendente precisa participar da confirmação atômica existente; criar outro arquivo depois do commit apenas deslocaria a janela de falha."
+    },
+    {
+      "id": "ENG-02",
+      "title": "Atlas: impedir regressão durante replay concorrente",
+      "priority": "P1",
+      "kind": "Corrida demonstrada por inspeção",
+      "size": "M",
+      "problem": "pending e proven são calculados sobre uma projeção anterior ao commit. O callback de commitProjection recebe uma projeção atualizada, mas sobrepõe a ela as linhas já calculadas sem conferir se o incumbent mudou. O retry atômico do sidecar preserva a gravação, mas não reavalia a decisão que escolheu os valores.",
+      "scenario": "A prepara replay de uma linha antiga; B publica uma sucessora da mesma nodeKey; A confirma usando a projeção atual, porém withRows substitui a linha de B pela decisão antiga. A execução pode terminar com sucesso e regredir o valor local.",
+      "mitigation": "Há CAS de gerações, re-prova de fatos e proteção contra ordem invertida dos logs. Os testes existentes cobrem log atrasado por afterCommit; não anulam a janela entre o planejamento do replay e seu commit. Uma linha nova pode ainda não ter chegado ao log quando A decide.",
+      "proposal": [
+        "Vincular cada decisão à identidade do incumbent observado; comparar novamente dentro do callback de commitProjection, em toda tentativa.",
+        "Se a linha mudou, preservar a sucessora e reiniciar a decisão/fold relevante ou devolver conflito explícito.",
+        "Aplicar a mesma regra às decisões de staging quando uma atualização concorrente muda a identidade que a operação pretende substituir."
+      ],
+      "acceptance": [
+        "Interleaving determinístico A-planeja/B-confirma/A-confirma preserva a linha de B ou produz conflito explícito.",
+        "Cobrir também conflito que obriga o sidecar a repetir o callback e sucessor cuja linha ainda não está no log.",
+        "Replays idempotentes e recuperação em clone limpo continuam funcionando.",
+        "Não basta mover knowledgeRegresses para dentro do callback se o histórico usado continuar desatualizado."
+      ],
+      "evidence": [
+        {
+          "label": "Snapshot usado para decidir",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/modules/atlas/packages/adapter-io/src/knowledge-replay.ts#L49-L62"
+        },
+        {
+          "label": "Decisão capturada no commit",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/modules/atlas/packages/adapter-io/src/knowledge-replay.ts#L87-L140"
+        },
+        {
+          "label": "Sobreposição das linhas",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/modules/atlas/packages/adapter-io/src/knowledge-replay.ts#L174-L178"
+        },
+        {
+          "label": "Contrato de retry da decisão",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/modules/atlas/packages/adapter-io/src/sidecar-commit.ts#L266-L314"
+        }
+      ],
+      "dependencies": "",
+      "risk": "Um lock apenas no processo não resolve escritores CLI independentes. Preservar o protocolo de concorrência entre processos já existente."
+    },
+    {
+      "id": "ENG-03",
+      "title": "CI: identificar o pedido, o run e o escopo de cada verificação",
+      "priority": "P1",
+      "kind": "Defeito de correlação demonstrado por inspeção",
+      "size": "M",
+      "problem": "BoardCi.settle associa um pedido a um run pelo workflow, branch, SHA e horário com tolerância de sessenta segundos para trás. Não verifica nonce, inputs ou escopo. Depois de pass, a linha deixa de participar da reconciliação de pendências.",
+      "scenario": "Um typecheck parcial verde foi criado no mesmo SHA trinta segundos antes. Um novo pedido integral ainda não aparece na listagem. A busca pode adotar o parcial como resultado do pedido integral e registrar pass permanentemente.",
+      "mitigation": "O código já valida branch, workflow, SHA e árvore. typecheck permite escolher packages; a falha está na identidade do pedido e dos inputs. Não foi observado um merge real afetado.",
+      "proposal": [
+        "Gerar um identificador por dispatch e propagá-lo ao workflow e ao recibo de conclusão.",
+        "Persistir run_id, run_attempt, SHA, tree, hash de inputs/escopo, versão do workflow e resultado da matriz.",
+        "Só satisfazer uma obrigação com recibo correspondente. Reuso de execução anterior exige equivalência de insumos e de escopo explicitamente validada."
+      ],
+      "acceptance": [
+        "Run parcial anterior nunca satisfaz pedido integral.",
+        "Dois pedidos simultâneos no mesmo SHA não trocam recibos.",
+        "Atraso de listagem mantém pending; cancelamento e retry seguem o attempt correto.",
+        "Matriz incompleta ou input divergente é recusado."
+      ],
+      "evidence": [
+        {
+          "label": "Dispatch e associação do run",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/packages/core/src/board/ci.ts#L294-L356"
+        },
+        {
+          "label": "Input de escopo do typecheck",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/.github/workflows/typecheck.yml#L8-L14"
+        }
+      ],
+      "dependencies": "",
+      "risk": "BoardCi também atende repositórios consumidores. Um input nonce não declarado quebra workflows existentes; negociar capacidade no contrato e recusar prova ambígua. Reuso deve provar equivalência de inputs e escopo."
+    },
+    {
+      "id": "ENG-04",
+      "title": "CI: fazer scoped-green provar o escopo necessário",
+      "priority": "P1",
+      "kind": "Lacuna de contrato demonstrada",
+      "size": "M",
+      "problem": "O reducer considera suficiente qualquer scoped pass na árvore, além dos workflows obrigatórios. Quando input.package é fornecido, a seleção não é comparada com todos os pacotes afetados. Não existe um conjunto explícito de obrigações por mudança.",
+      "scenario": "Um card muda Core e Server; uma execução parcial em outro pacote pode satisfazer a condição de testes, se os workflows exigidos estiverem verdes. Um error ou pending de outra verificação necessária não é representado como obrigação não cumprida.",
+      "mitigation": "O bundle posterior recalcula affected set e executa gates. O achado enfraquece a admissão na fila e a semântica do estado verde; não demonstra bypass do merge final. Docs-only já registra none explicitamente.",
+      "proposal": [
+        "Produzir um plano mínimo de verificações a partir da mudança e do grafo de dependências, identificando obrigações por pacote/contrato.",
+        "Fazer cada recibo satisfazer obrigações identificadas; verde exige completude, resultado válido e mesma árvore.",
+        "Permitir seleção manual com exclusões justificadas e verificáveis, preservando CI amplo por épico."
+      ],
+      "acceptance": [
+        "Mudança em dois pacotes possui obrigações explícitas para ambos; teste não relacionado não as satisfaz.",
+        "Error, pending e ausência de recibo de obrigação necessária impedem verde.",
+        "Mudança de árvore invalida recibos anteriores; docs-only mantém o none explícito.",
+        "Não disparar a suite completa por unidade de trabalho para resolver esse contrato."
+      ],
+      "evidence": [
+        {
+          "label": "Escolha do pacote",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/packages/core/src/board/ci.ts#L388-L422"
+        },
+        {
+          "label": "Reducer scoped-green",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/packages/core/src/board/ci.ts#L440-L453"
+        },
+        {
+          "label": "Consumo do resultado pela fila",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/packages/core/src/board/queue.ts#L128-L145"
+        }
+      ],
+      "dependencies": "Compartilhar o formato de recibo de ENG-03.",
+      "risk": "Confundir escopo mínimo com suite inteira reduziria a cadência sem corrigir a identidade da evidência."
+    },
+    {
+      "id": "ENG-05",
+      "title": "Maestro: reservar limites antes de executar ferramentas",
+      "priority": "P1",
+      "kind": "Corrida demonstrada por inspeção",
+      "size": "P/M",
+      "problem": "O conductor verifica o contador de leituras antes de executar a ferramenta e o incrementa depois. O runner pode executar ferramentas em fibers concorrentes. A leitura prévia do board também é invalidada somente após uma escrita bem-sucedida.",
+      "scenario": "Com nove leituras contabilizadas e limite dez, duas leituras entram juntas e chegam a onze. Duas mutações paralelas podem reutilizar o mesmo stamp de leitura do board.",
+      "mitigation": "Os limites existem e a cobrança de SessionStore.charge possui serialização própria. Esta proposta corrige o estado do conductor, não afirma que todos os budgets do sistema são frágeis.",
+      "proposal": [
+        "Reservar a unidade de orçamento em região atômica curta antes do efeito; contabilizar operações concluídas e em execução.",
+        "Definir política de liberação em erro/cancelamento e usar geração de orçamento para que uma conclusão tardia não altere o orçamento reiniciado.",
+        "Reservar/consumir atomicamente o stamp de leitura do board, preferencialmente vinculado à versão observada."
+      ],
+      "acceptance": [
+        "Cem chamadas concorrentes com saldo dez permitem no máximo dez entradas na ferramenta.",
+        "Cancelamento não vaza reservas; reset não recebe incrementos atrasados de geração anterior.",
+        "Duas escritas não consomem a mesma leitura se o contrato exige uma nova leitura após cada mutação.",
+        "O lock não permanece retido durante I/O de longa duração."
+      ],
+      "evidence": [
+        {
+          "label": "Verificação e atualização do orçamento",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/modules/maestro/coordination/src/v2/conductor.ts#L58-L103"
+        },
+        {
+          "label": "Execução concorrente das ferramentas",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/packages/core/src/session/runner/llm.ts#L511-L528"
+        }
+      ],
+      "dependencies": "",
+      "risk": ""
+    },
+    {
+      "id": "ENG-06",
+      "title": "Engines: aplicar o turno terminal também aos built-ins Claude",
+      "priority": "P1",
+      "kind": "Divergência de contrato demonstrada",
+      "size": "M",
+      "problem": "No último step, o runner retira ferramentas Orchestra e envia toolChoice:none à rota nativa. O callback authorize usado pelo engine host não verifica essa condição; a lista de built-ins Claude proibidos depende de scope/subagents, não do turno terminal.",
+      "scenario": "Com steps:1, uma seat Claude sem scope e com permissão de escrita pode continuar autorizando Bash/Write/Read próprios do engine quando a rota nativa já está limitada a responder em texto.",
+      "mitigation": "Permissões e sandbox ainda são aplicados; não é bypass desses controles. O contrato define uma chamada SDK inteira como um provider-turn, portanto a quantidade de ciclos internos não foi tratada como um bug separado.",
+      "proposal": [
+        "Acrescentar ao contrato ExecutionHost.Turn uma condição terminal/no-tools explícita.",
+        "Aplicá-la em execute e authorize, incluindo built-ins, com uma resposta clara ao host sobre o limite atingido.",
+        "Documentar separadamente provider-turns e tool calls; eventual limite para ciclos internos deve ser um orçamento próprio."
+      ],
+      "acceptance": [
+        "steps:1 impede side effects nas duas rotas e deixa a resposta final textual funcionar.",
+        "MCP e built-ins respeitam a mesma condição terminal sem cobrar uma operação duas vezes.",
+        "O resultado do limite é registrado duravelmente; novos steers reiniciam somente o orçamento previsto.",
+        "Scope, permissions e sandbox mantêm os bloqueios já existentes."
+      ],
+      "evidence": [
+        {
+          "label": "Turno terminal nativo",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/packages/core/src/session/runner/llm.ts#L211-L245"
+        },
+        {
+          "label": "Execute versus authorize",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/packages/core/src/session/runner/llm.ts#L309-L398"
+        },
+        {
+          "label": "Opções do host Claude",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/modules/engine-adapters/claude-code/src/v2/host.ts#L365-L399"
+        }
+      ],
+      "dependencies": "",
+      "risk": "Redefinir silenciosamente steps como ciclos internos do SDK quebraria o contrato atual; o fix mínimo é a condição terminal."
+    },
+    {
+      "id": "ENG-07",
+      "title": "Rede: isolar o transporte protegido e unificar a defesa de downloads",
+      "priority": "P1 condicional",
+      "kind": "Interferência global e diferença de proteção demonstradas",
+      "size": "M",
+      "problem": "HttpGuardedClient apaga variáveis de proxy e define NO_PROXY=* em process.env durante a conexão. Isso altera o ambiente de outras operações. Em paralelo, SkillDiscovery continua usando a validação de redirects por preflight, sem vincular o endereço aprovado à conexão real.",
+      "scenario": "Uma chamada de provider ou um subprocesso iniciado enquanto webfetch aguarda pode observar o proxy removido. Para skills, uma fonte remota configurada que controla redirects/DNS pode apresentar um IP público no preflight e um IP interno na conexão.",
+      "mitigation": "Webfetch já fixa o endereço no dial, valida TLS, limita o corpo e restaura o ambiente no cancelamento. Discovery já limita caminhos, bytes, redirects, tempo e concorrência. O risco de skills exige uma fonte configurada e controle de DNS/redirecionamento; não é acesso remoto não autenticado ao Orchestra.",
+      "proposal": [
+        "Primeiro, retirar mutações globais de process.env. Usar um transporte com configuração por request ou um processo administrado por Omni com ambiente próprio.",
+        "Preservar DNS validado no dial, SNI/TLS e cancelamento. Um semáforo restrito aos usuários do mesmo helper não protege o restante do processo.",
+        "Depois, migrar índice e arquivos de skills para esse transporte; preservar catálogos locais explicitamente autorizados."
+      ],
+      "acceptance": [
+        "Com um fetch protegido parado, provider e subprocesso concorrentes continuam usando o proxy original; o ambiente pai não muda.",
+        "DNS mudando entre verificação e conexão nunca faz um redirect público chegar ao sentinel interno.",
+        "Cobrir cadeias de redirects, A/AAAA mistos, cancelamento e conexão por IP literal.",
+        "Downloads HTTPS normais e catálogos locais concedidos explicitamente continuam funcionando."
+      ],
+      "evidence": [
+        {
+          "label": "Mutação global de proxy",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/packages/core/src/effect/http-guarded-client.ts#L22-L49"
+        },
+        {
+          "label": "Tempo de vida da alteração",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/packages/core/src/effect/http-guarded-client.ts#L132-L174"
+        },
+        {
+          "label": "Discovery com preflight",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/packages/core/src/skill/discovery.ts#L100-L108"
+        },
+        {
+          "label": "Limite do helper genérico",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/packages/core/src/tool/http-redirect.ts#L51-L55"
+        }
+      ],
+      "dependencies": "Isolar o transporte antes de ampliar seu uso em Discovery.",
+      "risk": "P1 em rede corporativa com proxy obrigatório ou fontes de skills não controladas; P2 quando essas condições não se aplicam. Não sacrificar DNS pinning para remover o workaround."
+    },
+    {
+      "id": "ENG-08",
+      "title": "Release: congelar todos os insumos e validar cache quente/frio",
+      "priority": "P1/P2",
+      "kind": "Configuração de divergência demonstrada; divergência não reproduzida",
+      "size": "M",
+      "problem": "O setup padrão pula instalação em cache hit e não usa frozen em cache miss. A chave omite manifests de workspaces, bunfig e código de postinstall. O release CLI já congela models.dev por execução, mas os builds Desktop podem buscar um catálogo novo em cada target.",
+      "scenario": "Uma configuração ou pós-instalação alterada sem mudança no lock pode produzir instalação distinta conforme o cache. Um catálogo externo atualizado durante a matriz Desktop pode fazer targets da mesma versão embutirem catálogos diferentes.",
+      "mitigation": "Lock e patches já participam da chave; mudanças normais de dependência deveriam mudar o lock. Há guard de coalteração, mas não prova de coerência. Desktop já usa frozen; a promoção já valida os hashes dos bytes aprovados. A lacuna é a identidade/reprodução dos insumos.",
+      "proposal": [
+        "Tornar frozen obrigatório nas lanes de validação e release e verificar coerência mesmo com cache hit.",
+        "Calcular a identidade da instalação a partir dos manifests reais, locks, patches, configuração, toolchain e código de instalação relevante. Preservar separação por sistema/arquitetura.",
+        "Produzir um único snapshot de models.dev e um manifest de inputs para CLI e Desktop; reter digest e bytes junto ao candidato. Proibir fallback de rede durante release.",
+        "Atualizar as condições do cache: apenas mudar install-flags para frozen desativaria a restauração atual, que exige flag vazia."
+      ],
+      "acceptance": [
+        "Cache quente e frio recusam manifest incoerente antes de testes/build; CI não modifica lockfiles.",
+        "Mudança no script de pós-instalação invalida a instalação que depende dele.",
+        "Todos os targets reportam o mesmo modelsSnapshotSha256; alterar o endpoint durante a matriz não muda o candidato.",
+        "Rebuild usa o snapshot retido e recusa insumo ausente/invalidado; o cache continua reutilizável quando sua identidade corresponde."
+      ],
+      "evidence": [
+        {
+          "label": "Cache e instalação",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/.github/actions/setup-bun/action.yml#L48-L118"
+        },
+        {
+          "label": "Pós-instalação fora da chave",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/packages/core/script/fix-node-pty.ts#L11-L26"
+        },
+        {
+          "label": "Snapshot já usado pelo CLI",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/.github/workflows/release-cli.yml#L47-L68"
+        },
+        {
+          "label": "Builds por target Desktop",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/.github/workflows/release-desktop.yml#L107-L123"
+        },
+        {
+          "label": "Fallback de catálogo mutável",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/apps/cli/script/generate.ts#L1-L7"
+        }
+      ],
+      "dependencies": "",
+      "risk": "O primeiro WP trata dependências/cache; o segundo, catálogo externo. Ajustar a condição install-flags == vazio para não desativar o cache por acidente. Identidade de inputs é exigível já; binários bit a bit idênticos exigem também controlar timestamps e assinaturas."
+    },
+    {
+      "id": "ENG-09",
+      "title": "Providers: respeitar Retry-After e coordenar a admissão",
+      "priority": "P1 para operação contínua",
+      "kind": "Defeito no retry + evolução de capacidade",
+      "size": "P no fix; M/G na admissão",
+      "problem": "O executor reduz retryAfterMs a no máximo dez segundos e aceita duas retries. O coordenador genérico serializa a mesma Session, mas não estabelece por si um teto compartilhado por credencial/provider para novas Sessions.",
+      "scenario": "Um servidor pede sessenta segundos de espera; o executor pode tentar novamente aproximadamente aos dez e vinte segundos, esgotando o orçamento antes da janela pedida. Com muitas Sessions na mesma credencial, pedidos e retries podem competir sem coordenação global nessa rota.",
+      "mitigation": "Já há jitter, headers de rate limit capturados e caps especializados; Lucy limita o fanout de review. A auditoria não afirma ausência universal de limites nem mediu saturação real.",
+      "proposal": [
+        "Nunca reduzir um Retry-After explícito. Se ele excede o tempo aceitável da chamada, registrar pausa e not_before para reagendamento.",
+        "Introduzir admissão compartilhada por credencial/provider: limite ativo, fila limitada, justiça entre Sessions e cancelamento.",
+        "Distinguir retry antes de iniciar o stream, interrupção de stream e efeito externo incerto; só repetir automaticamente o que possui contrato seguro."
+      ],
+      "acceptance": [
+        "Retry-After de sessenta segundos não produz request antes da janela; cancelamento interrompe a espera.",
+        "Cem Sessions sob limite oito não excedem oito requests ativos naquela credencial.",
+        "Uma Session ruidosa não monopoliza a fila; filas cheias recusam ou adiam de maneira visível.",
+        "Métricas distinguem espera por rate limit, espera por capacidade e erro do provider."
+      ],
+      "evidence": [
+        {
+          "label": "Cálculo de retry",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/packages/llm/src/route/executor.ts#L345-L378"
+        },
+        {
+          "label": "Limites configurados",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/packages/llm/src/route/executor.ts#L36-L38"
+        },
+        {
+          "label": "Admissão por Session",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/packages/core/src/session/run-coordinator.ts#L57-L128"
+        },
+        {
+          "label": "Cap específico já existente",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/modules/maestro/coordination/src/v2/workflow/review-fanout.ts#L39-L46"
+        }
+      ],
+      "dependencies": "",
+      "risk": "Aumentar apenas a espera mantém chamadas presas e não cria justiça. O scheduler deve preservar a separação entre credenciais e não repetir efeitos externos incertos."
+    },
+    {
+      "id": "ENG-10",
+      "title": "Runtime: recuperação explícita depois de crash",
+      "priority": "P1 antes de autonomia 24/7",
+      "kind": "Capacidade declaradamente futura; não um bug oculto",
+      "size": "G",
+      "problem": "A entrada do usuário é admitida duravelmente e retries exatos são reconciliados. O ownership da execução e os wakes são locais ao processo. O próprio contrato declara que retomar continuação após crash exige um projeto específico.",
+      "scenario": "Depois de reiniciar, há diferença entre entrada admitida que não começou, execução interrompida e operação externa que pode ter ocorrido sem que seu recibo tenha sido persistido. Um único botão de retry não pode tratar esses estados da mesma maneira.",
+      "mitigation": "A admissão durável, o histórico de eventos, o coordenador por Session e a reconciliação de prompt já são bases úteis. A ausência de clustering não foi classificada como defeito, e não se afirma perda geral de dados.",
+      "proposal": [
+        "Criar um reconciliador inicialmente para um único processo, com estados de admissão, execução, conclusão e resultado incerto.",
+        "Persistir identidade de operação/tentativa e recibos em fronteiras que possam ser reconciliadas com o serviço externo.",
+        "Retomar automaticamente somente entradas e operações seguramente repetíveis; apresentar pendências incertas para reconciliação explícita.",
+        "Expor estado e motivo de recuperação sem exigir leitura manual de logs."
+      ],
+      "acceptance": [
+        "Kill/restart após admissão, promoção, início de efeito externo, efeito concluído e recibo persistido.",
+        "Nenhuma entrada admitida desaparece; nenhum efeito confirmado é duplicado.",
+        "Operação incerta permanece visível até resolução e não é repetida cegamente.",
+        "Retomada continua funcionando com as proteções de orçamento, de engine e de credencial."
+      ],
+      "evidence": [
+        {
+          "label": "Admissão durável",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/packages/core/src/session.ts#L531-L577"
+        },
+        {
+          "label": "Contrato de execução",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/packages/core/src/session/runner/llm.ts#L75-L86"
+        },
+        {
+          "label": "Ownership em memória",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/packages/core/src/session/run-coordinator.ts#L57-L66"
+        },
+        {
+          "label": "Regra V2 de recuperação pós-crash",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/AGENTS.md"
+        }
+      ],
+      "dependencies": "Integrar com ENG-05, ENG-06 e ENG-09; começar sem clustering.",
+      "risk": "Executar novamente após um efeito externo incerto pode duplicar ações. Recovery precisa de reconciliação, não apenas de retry."
+    },
+    {
+      "id": "ENG-11",
+      "title": "Histórico: entregar deltas ao engine e dimensionar o cache por custo",
+      "priority": "P2",
+      "kind": "Risco de complexidade demonstrado; desempenho não medido",
+      "size": "M",
+      "problem": "O host Claude percorre o histórico e executa delivered.includes por mensagem; o array de IDs cresce e é regravado. A seleção pode custar O(H × D). O cache de janelas do runner conserva quatro Sessions, independentemente de seu tamanho.",
+      "scenario": "Muitas Sessions longas alternadas podem provocar redecodificação recorrente e busca repetida em arrays crescentes. A compaction interna do engine é arquivada como mensagem Synthetic, não como redução automática dessa janela do runner.",
+      "mitigation": "Existe cache incremental e controle de entrega/retry. Não foi executado benchmark nem demonstrada latência ruim no workload real. A proposta se apoia no custo do caminho e deve começar com uma medição representativa.",
+      "proposal": [
+        "Trocar membership por Set como melhoria local, preservando a identidade de entrega.",
+        "Evoluir para cursor durável e exceções para steers/mensagens fora de ordem, consultando deltas em vez de revarrer todo o histórico.",
+        "Orçar o cache por bytes/custo e atividade, evitando ampliar indiscriminadamente o número de entradas."
+      ],
+      "acceptance": [
+        "Medir 1 mil, 10 mil e 50 mil mensagens, alternando 1, 8 e 40 Sessions.",
+        "Registrar p50/p95, bytes decodificados e RSS; o custo incremental deve acompanhar principalmente o delta.",
+        "Cobrir retry, steer consumido, compaction e falha de billing sem duplicação de entrega.",
+        "Definir SLO a partir do baseline e do orçamento de produto, não de um número inventado nesta auditoria."
+      ],
+      "evidence": [
+        {
+          "label": "Seleção do histórico",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/modules/engine-adapters/claude-code/src/v2/host.ts#L170-L179"
+        },
+        {
+          "label": "Persistência de IDs entregues",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/modules/engine-adapters/claude-code/src/v2/host.ts#L331-L361"
+        },
+        {
+          "label": "Cache de quatro Sessions",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/packages/core/src/session/history.ts#L111-L140"
+        }
+      ],
+      "dependencies": "",
+      "risk": "Um único cursor sem exceções perderia mensagens fora de ordem. Otimização não pode enfraquecer a reconciliação de prompts já entregues."
+    },
+    {
+      "id": "ENG-12",
+      "title": "Ferramentas: ambiente mínimo e concessões explícitas de segredos",
+      "priority": "P2",
+      "kind": "Evolução de isolamento corporativo",
+      "size": "M",
+      "problem": "O ambiente dos subprocessos parte do ambiente do pai e retira nomes/formatos conhecidos de segredos. Uma credencial embutida em DATABASE_URL ou CONNSTR pode passar pela denylist atual.",
+      "scenario": "Um build ou ferramenta recebe uma credencial não relacionada à tarefa e pode imprimi-la no transcript. Confinar filesystem/rede não remove o valor que já foi herdado no ambiente.",
+      "mitigation": "Nomes convencionais, alguns prefixos de tokens, SSH agent e askpass já são retirados. O filtro é intencionalmente exclusivo de ferramentas, separado dos providers. Não se trata de alegação de exploit remoto observado.",
+      "proposal": [
+        "Definir um ambiente mínimo de toolchain para subprocessos.",
+        "Adicionar grants explícitos por projeto/ferramenta para as variáveis necessárias; injetar segredos deliberadamente, preferencialmente por handles limitados.",
+        "Migrar com diagnóstico de variáveis exigidas pelos builds, sem alterar o ambiente de autenticação dos providers."
+      ],
+      "acceptance": [
+        "Sentinels em URLs de banco e nomes não convencionais não chegam à ferramenta por padrão.",
+        "Um grant injeta apenas a variável prevista e com escopo definido.",
+        "Toolchains suportadas continuam funcionando; o processo pai e os adapters de provider não mudam.",
+        "Valores secretos não aparecem em diagnósticos de concessão/recusa."
+      ],
+      "evidence": [
+        {
+          "label": "Filtro de ambiente",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/packages/core/src/tool-safety-sandbox.ts#L24-L29"
+        },
+        {
+          "label": "Herança do ambiente",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/packages/core/src/tool-safety-sandbox.ts#L75-L78"
+        }
+      ],
+      "dependencies": "",
+      "risk": "Uma allowlist sem migração quebraria builds. O grant precisa ser parte do contrato da ferramenta, não uma exceção oculta no filtro."
+    },
+    {
+      "id": "ENG-13",
+      "title": "Daemon: criar a credencial uma única vez",
+      "priority": "P2",
+      "kind": "Corrida demonstrada por inspeção",
+      "size": "P/M",
+      "problem": "Dois primeiros starts podem ler o arquivo de senha ausente, gerar valores diferentes e renomear seus temporários sobre o mesmo destino. O temporário usa wx, mas a escolha da credencial final não é create-once.",
+      "scenario": "A retorna a senha A para seu servidor; B substitui o arquivo pela senha B. Clientes novos leem B e podem falhar ao autenticar no servidor A. A leitura também transforma erros diferentes de ENOENT em ausência.",
+      "mitigation": "O arquivo temporário é aleatório, privado e publicado por rename; existe reconciliação da identidade do registro do daemon. Isso protege escrita parcial e um arquivo temporário plantado, mas não garante senha única entre os starts.",
+      "proposal": [
+        "Separar obter-ou-criar de rotacionar credencial.",
+        "Publicar a primeira credencial de forma exclusiva ou sob lock entre processos e reler o valor vencedor.",
+        "Tratar somente ENOENT como ausência; coordenar rotação explícita com o listener ativo."
+      ],
+      "acceptance": [
+        "Vinte starts concorrentes em diretório vazio convergem na mesma credencial.",
+        "O serviço considerado saudável usa a credencial que clientes leem; modo do arquivo permanece 0600.",
+        "Erro de permissão não gera substituição silenciosa.",
+        "Restart normal reutiliza a credencial; rotação exige transição coordenada."
+      ],
+      "evidence": [
+        {
+          "label": "Inicialização da credencial",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/apps/cli/src/services/daemon.ts#L49-L61"
+        },
+        {
+          "label": "Credencial entregue ao servidor",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/apps/cli/src/commands/handlers/serve.ts#L140-L156"
+        }
+      ],
+      "dependencies": "",
+      "risk": "O_EXCL no arquivo final com escrita gradual pode expor bytes parciais. A exclusividade deve preservar publicação completa."
+    },
+    {
+      "id": "ENG-14",
+      "title": "Qualidade: distinguir passe limpo de passe após retry",
+      "priority": "P2",
+      "kind": "Política de estabilidade a fortalecer",
+      "size": "P/M",
+      "problem": "O E2E principal admite dois retries. O reporter torna flakes visíveis, mas não altera o resultado. O workflow pode então salvar o passe em cache sem registrar que houve falha antes do sucesso.",
+      "scenario": "Uma regressão intermitente passa na segunda tentativa e essa evidência é reutilizada como sucesso. O estado verde prova conclusão eventual daquela execução, não estabilidade de primeira tentativa.",
+      "mitigation": "Já existem traces, warnings, resumo e execução cold. O test:ci Playwright focado força retries=0 e seleção não vazia. Não se afirma que todo teste do projeto esconde falhas.",
+      "proposal": [
+        "Emitir recibo de estabilidade por shard com executados, skipped, flaky, tentativas e origem de reuso.",
+        "Salvar pass cache apenas para resultado limpo; permitir diagnóstico por retry sem promovê-lo silenciosamente à mesma classe.",
+        "Usar baseline temporária de flakes com owner e expiração, e impedir novas flakes nos caminhos críticos de release."
+      ],
+      "acceptance": [
+        "Teste que falha e depois passa recebe estado unstable e não produz cache de passe limpo.",
+        "Reuso aponta ao run original e à sua qualidade.",
+        "Release distingue regressão nova de baseline explícita e expirada.",
+        "A política preserva testes focados por unidade e suite ampla por épico."
+      ],
+      "evidence": [
+        {
+          "label": "Retries",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/packages/app-shell/playwright.config.ts#L20-L24"
+        },
+        {
+          "label": "Reporter de flakes",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/packages/app-shell/e2e/utils/flaky-reporter.ts#L4-L48"
+        },
+        {
+          "label": "Cache do passe",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/.github/workflows/test.yml#L818-L827"
+        },
+        {
+          "label": "Verificação de escopo de promoção",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/.github/workflows/release-promote.yml#L78-L85"
+        }
+      ],
+      "dependencies": "Pode usar o recibo ampliado de ENG-03.",
+      "risk": "Zerar retries em todas as lanes sem baseline pode paralisar o fluxo. Separar evidência diagnóstica de evidência apta para promoção."
+    },
+    {
+      "id": "ENG-15",
+      "title": "Frontend: preservar IDs canônicos entre snapshot e stream",
+      "priority": "P1",
+      "kind": "Falha de identidade demonstrada por inspeção",
+      "size": "M",
+      "problem": "Partes canônicas de texto/reasoning têm IDs estáveis. O adaptador as converte em ordinais calculados apenas pelos eventos que o cliente observou, enquanto o snapshot usa a ordem completa da mensagem. O reducer atualiza pelo ordinal, não pelo ID canônico.",
+      "scenario": "O cliente abre no meio de uma resposta e hidrata a parte A. A primeira parte que ele vê pelo stream é B, que recebe ordinal zero. O started não insere B porque o ordinal já existe; delta concatena em A e ended(B) substitui A por B. A projeção pode continuar incorreta após o término.",
+      "mitigation": "O armazenamento do servidor conserva os dados; a falha está na projeção do cliente. O mapa persiste em reconexões do mesmo SDK, então não ocorre em toda reconexão. Ferramentas usam callID e não devem ser incluídas nessa acusação. Uma reidratação posterior pode corrigir o estado.",
+      "proposal": [
+        "Preservar textID e reasoningID até o estado fonte da mensagem, com atualização e inserção por identidade canônica.",
+        "Manter identificadores visuais derivados somente na apresentação, se a UI ainda precisar deles.",
+        "Como contenção temporária, hidratar identidade a partir do snapshot e recusar mutações de ordinal ambíguo até reconciliar; apenas contar partes existentes não basta."
+      ],
+      "acceptance": [
+        "Snapshot A seguido apenas de eventos B termina exatamente em A+B.",
+        "Snapshot A+B seguido de ended(B) preserva A e atualiza somente B.",
+        "Repetir para reasoning, conexão nova no meio de execução e gap contendo uma parte inteira.",
+        "Snapshot HTTP pendente com stream concorrente mantém os fences que impedem aplicar resposta antiga."
+      ],
+      "evidence": [
+        {
+          "label": "IDs canônicos",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/packages/schema/src/session-message.ts#L146-L163"
+        },
+        {
+          "label": "Mapa criado a partir dos eventos vistos",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/packages/app-shell/src/context/server-event-native.ts#L19-L36"
+        },
+        {
+          "label": "Tradução para ordinal",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/packages/app-shell/src/context/server-event-native.ts#L110-L142"
+        },
+        {
+          "label": "Aplicação no reducer",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/packages/app-shell/src/context/server-session-v2-reducer.ts#L229-L275"
+        },
+        {
+          "label": "Seleção por ordinal",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/packages/app-shell/src/context/server-session-v2-reducer.ts#L502-L548"
+        },
+        {
+          "label": "Normalização visual",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/packages/app-shell/src/utils/session-message.ts#L349-L382"
+        }
+      ],
+      "dependencies": "",
+      "risk": "Trocar somente IDs da apresentação não corrige a atualização do estado fonte. Preservar ordenação, deduplicação e compatibilidade de mensagens antigas."
+    },
+    {
+      "id": "ENG-16",
+      "title": "Frontend: manter pendência de resync até o histórico convergir",
+      "priority": "P2",
+      "kind": "Lacuna de recuperação demonstrada",
+      "size": "P/M",
+      "problem": "Após um gap no stream, resyncAfterReconnect força o carregamento do histórico, mas converte uma falha final por sessão em sucesso. Não mantém estado needsResync nem agenda uma nova tentativa independente de outra reconexão/navegação.",
+      "scenario": "Uma ferramenta termina durante desconexão. A leitura de Sessions ativas volta e ajusta o estado para idle, mas a leitura do histórico falha. O SSE segue saudável e o usuário não troca de sessão: a timeline pode continuar exibindo o estado anterior da ferramenta sem explicar que a recuperação falhou.",
+      "mitigation": "Há retries HTTP, refresh ao reabrir sessão vencida, prefetch, fences de geração e resync em nova reconexão. Os quinze segundos na timeline são TTL consultado ao selecionar, não polling. Não se afirma que a UI fique incorreta para sempre.",
+      "proposal": [
+        "Manter needsResync/recovering/failed por sessão e geração do gap; limpar somente após aplicar o snapshot correspondente.",
+        "Usar uma fila pequena de recuperação com backoff e cancelamento por geração; ignorar o atalho de cache enquanto houver pendência.",
+        "Se as tentativas se esgotarem, mostrar histórico desatualizado e uma ação simples de tentar novamente."
+      ],
+      "acceptance": [
+        "Perder evento terminal e falhar todas as tentativas HTTP iniciais; manter SSE conectado e mesma sessão selecionada.",
+        "Depois da recuperação do endpoint, convergir sem navegar nem exigir outra desconexão.",
+        "Enquanto não convergir, informar que o histórico não foi reconciliado.",
+        "Sessões removidas e respostas de geração antiga continuam descartadas."
+      ],
+      "evidence": [
+        {
+          "label": "Descarte do erro final",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/packages/app-shell/src/context/server-resync.ts#L27-L48"
+        },
+        {
+          "label": "Cache e sync forçado",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/packages/app-shell/src/context/server-session.ts#L618-L647"
+        },
+        {
+          "label": "TTL da seleção da timeline",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/7548c70109caf1cc5f0d09762c62c8a2e923d820/packages/app-shell/src/pages/session/timeline/model.ts#L11-L45"
+        }
+      ],
+      "dependencies": "",
+      "risk": "Backoff precisa de limite e deduplicação por geração para não criar tempestade de requests após uma queda do servidor."
+    }
+  ]
+}
