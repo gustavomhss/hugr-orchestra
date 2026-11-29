@@ -3,7 +3,7 @@
   "protocol_epoch": "parallel-v3-fresh",
   "results_epoch": "20261111-v3-fresh",
   "session": "integration",
-  "execution_id": "e7359d17-a030-4bcc-9871-7ff80d1d4af0",
+  "execution_id": "92a28f23-d9c7-4155-8ca3-d13652531d76",
   "branch": "genesis-fresh-final",
   "source_revision": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
   "protocol_revision": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
@@ -16,10 +16,10 @@
       "byte_length": 3759
     }
   },
-  "recorded_at": "2026-11-29T14:01:05.545490-03:00",
-  "observed_branch_head": "71913cee9fda0f5b865fdc5a3162c5137546a003",
-  "supersedes": "71913cee9fda0f5b865fdc5a3162c5137546a003",
-  "kind": "root-s2-current-u1-governed-switch-and-rollback",
+  "recorded_at": "2026-11-29T14:23:25.361754-03:00",
+  "observed_branch_head": "bdf437d65c19fe3a5701f9f91b081c9c40818dc2",
+  "supersedes": "bdf437d65c19fe3a5701f9f91b081c9c40818dc2",
+  "kind": "root-final-candidate-evidence-and-accounting-gaps",
   "completion_state": "INCOMPLETE_BLOCKED",
   "candidate_revision": null,
   "local_obligations_open": [],
@@ -85,11 +85,11 @@
       "byte_length": 4855
     },
     "remaining": {
-      "G1": "Original S5 terminal usage dispositions and historical prior reservations remain missing. Additional custody read did not yield matched originals; zero replays.",
-      "G2": "S2 changed-source U1 passed. The successor scope shares one changed file with S3 s3-l1-integrations; reconcile that source and its exact affected receipt before selecting the new version for a coherent ROOT union. General edit, removal and new-scope change paths remain outside this proof.",
+      "G1": "Zero of three original S5 reservations settled after the bounded second custody audit. G1 requires original terminal dispositions/usage where applicable and the missing historical pre-forward authorization/reservations/retry lineage.",
+      "G2": "The original five-scope union is coherent and active in isolation. The reverted S2 timeout drill imposes no S3 change. S2 now has five additional exact planner observations. Carry applicable rebuild and zero-reuse proofs forward by identity on the final installed candidate.",
       "G3": "The fixed selector passed five-scope switch, retained historical read and monotonic rollback in a clone. The working isolated ROOT was recovered and read back with the five coherent original manifests. The intended installed integration still needs its final candidate.",
-      "G4": "Focal pinned Linux CI passed 12 rebuild and generation controls. The pointer repair passed the separate exact selector CI. A unified gate on the intended installed integration and applicable producer migration controls remains open.",
-      "G5": "Reuse 39 local passes and collect only remaining cross-scope and direct-use proof. Two independent reviewers of the exact generation after G1 through G4.",
+      "G4": "A clean installation of the pinned Atlas contributor runtime preserved source binding and read current data in the selected S2. The intended integrated dev CLI lacks the native runtime. Carry Linux focal and migration controls forward and qualify only remaining installed-candidate risks after integration.",
+      "G5": "Both cross-scope cases have scoped dual PASS on the current isolated union and pinned routes. Reconcile uncovered direct-use evidence and then obtain the two independent final verdicts for the exact global candidate once G1 through G4 are satisfied.",
       "G6": "Seal the exact accepted generation and record owner acceptance."
     },
     "parallel_evidence": {
@@ -184,13 +184,35 @@
       "G2": "PASS_CURRENT_S2_U1_CHANGED_SOURCE_REBUILD",
       "G3": "PASS_FIVE_SCOPE_SWITCH_HISTORICAL_READ_AND_ROLLBACK",
       "G4": "PASS_FOCAL_HOSTED_LINUX_CONTROLS"
+    },
+    "reconciliation_progress": {
+      "G1": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/final-reconciliation-20261129/g1-custody-audit.json",
+        "sha256": "ef10cad0ef40b87c27cb6e24e3307600275e4f168e1f90f3ac0f89f83a9532ef",
+        "byte_length": 4959
+      },
+      "G2": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/final-reconciliation-20261129/g2-s2-observer-receipt.json",
+        "sha256": "36ef11b539d7e0a46d18695558b519ff5a13182742cca280a6fc910e37357c95",
+        "byte_length": 8300
+      },
+      "G4": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/final-reconciliation-20261129/g4-landing-gap.json",
+        "sha256": "065b0d6723af4ef9b20744086a0cf8d3b2b1d3d5a94454fa1964bbeba0d5a65a",
+        "byte_length": 4509
+      },
+      "G5": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/final-reconciliation-20261129/g5-scoped-consumer-evidence.json",
+        "sha256": "a2da15a9ef812c552ff6a04b79d75af4c94c17888afea12c65dd0b9e5b191665",
+        "byte_length": 10647
+      }
     }
   },
   "owner_disposition": "Manter o critério integral",
   "worklist": {
-    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/u1-rollback-20261129/README.md",
-    "sha256": "bd5e2e3cdee5de6e07cea1cc91afb1f32c7755abfae5b9f65aaad235562c6f36",
-    "byte_length": 4642
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/final-reconciliation-20261129/README.md",
+    "sha256": "ff0ff35ffc9ffee484a385252b9f5199e9a20c3689c8523aa0f613c4e4803d75",
+    "byte_length": 2286
   },
   "payload": [
     {
@@ -445,8 +467,8 @@
     },
     {
       "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/execution-ledger.jsonl",
-      "sha256": "d3047829bb18487f3adcb7e9d429b4e4906f2236f3d8443d31a37ffc04842299",
-      "byte_length": 12834
+      "sha256": "d1c7617a5a4f7013954aee8993c40c09d3cc0cdb8eb2ce0644a672907989af31",
+      "byte_length": 13588
     },
     {
       "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/u1-rollback-20261129/README.md",
@@ -682,10 +704,115 @@
       "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/u1-rollback-20261129/union-comparison.json",
       "sha256": "b28688d36bb5f5530898f996c4965e31151c4471a594e09fd432e6f5bff6a7b8",
       "byte_length": 1239
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/final-reconciliation-20261129/README.md",
+      "sha256": "ff0ff35ffc9ffee484a385252b9f5199e9a20c3689c8523aa0f613c4e4803d75",
+      "byte_length": 2286
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/final-reconciliation-20261129/g1-custody-audit.json",
+      "sha256": "ef10cad0ef40b87c27cb6e24e3307600275e4f168e1f90f3ac0f89f83a9532ef",
+      "byte_length": 4959
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/final-reconciliation-20261129/g2-observe-s2.ts",
+      "sha256": "461cca81f714d818d1472f9f67eb82921c125f036d6e7dcd9376ab840d101209",
+      "byte_length": 6171
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/final-reconciliation-20261129/g2-s2-frozen-oracle.json",
+      "sha256": "9e990fc883e393e6fdc1e6a52cb4f4a663a234510764b6d0e68c8a6dbc937fb7",
+      "byte_length": 6190
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/final-reconciliation-20261129/g2-s2-observer-receipt.json",
+      "sha256": "36ef11b539d7e0a46d18695558b519ff5a13182742cca280a6fc910e37357c95",
+      "byte_length": 8300
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/final-reconciliation-20261129/g4-landing-gap.json",
+      "sha256": "065b0d6723af4ef9b20744086a0cf8d3b2b1d3d5a94454fa1964bbeba0d5a65a",
+      "byte_length": 4509
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/final-reconciliation-20261129/g5-custody-01.json",
+      "sha256": "9e21fd5ce0243210239894b4c7aeb512edd3f86b57e8f80d921890e73c851d37",
+      "byte_length": 16149
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/final-reconciliation-20261129/g5-custody-02.json",
+      "sha256": "8776b9f03b813d644a3a9f5e03e95c8eba110dd3a1bd549dad9729aa1d6230ac",
+      "byte_length": 16149
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/final-reconciliation-20261129/g5-custody-03.json",
+      "sha256": "cef863e1e3d6a30f7cf3aa1e92831b7fd2f47710ed9ad58a42c0c9ec290321a1",
+      "byte_length": 16149
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/final-reconciliation-20261129/g5-custody-04.json",
+      "sha256": "ddf952df4f393cb6e012a3abc9dc9b6a7ab1b95f67fb1f84281e415398a2c64c",
+      "byte_length": 16149
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/final-reconciliation-20261129/g5-custody-05.json",
+      "sha256": "83717382a8ed9528496fe1648ed3bb88cf81d0d99838275dbb78e124ee3f6f33",
+      "byte_length": 16149
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/final-reconciliation-20261129/g5-custody-06.json",
+      "sha256": "bb82efae873b40bf5540c070c2a25b5bc55e9520c8d5a880cf59e2431a458272",
+      "byte_length": 16149
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/final-reconciliation-20261129/g5-custody-07.json",
+      "sha256": "14593ed746f76528f305e2d38862c2564578dede4bafd194980730a6a4e2a163",
+      "byte_length": 16149
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/final-reconciliation-20261129/g5-custody-08.json",
+      "sha256": "31edbaa8fa58454a41585c10f74cfec9dd7cb8259549c9b8035ffeb6bbf58240",
+      "byte_length": 16149
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/final-reconciliation-20261129/g5-custody-09.json",
+      "sha256": "390bec8e5e5fb30c8eee0ced0f4d63e81b5d5257e13870ad5a2ab4d0422142a4",
+      "byte_length": 16149
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/final-reconciliation-20261129/g5-custody-10.json",
+      "sha256": "4fb837c8203de25783f73f15a5f5ba6b5e502904dd73c71222561ecf18ad17b4",
+      "byte_length": 15017
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/final-reconciliation-20261129/g5-custody.json",
+      "sha256": "65e5d99080ea9100a96c3624f300b1db2422cd14e9f43c0a3e420b4ad4f5987a",
+      "byte_length": 5362
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/final-reconciliation-20261129/g5-live-readback.ts",
+      "sha256": "3522771193344b576170efd8eba90939e3a8dd10c662055a0c522e2a815ee7a2",
+      "byte_length": 3688
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/final-reconciliation-20261129/g5-live-reads.json",
+      "sha256": "c32ee716dfc18a8fd42cd2ecbab57a08dcd0d2f6c42f4d7fe8659bab812c30a3",
+      "byte_length": 5651
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/final-reconciliation-20261129/g5-scoped-consumer-evidence.json",
+      "sha256": "a2da15a9ef812c552ff6a04b79d75af4c94c17888afea12c65dd0b9e5b191665",
+      "byte_length": 10647
+    },
+    {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/final-reconciliation-20261129/native-runtime-install-proof.json",
+      "sha256": "3d9ee9d21a71bb1a39ae48fbc453d5bbff13652b2c4c0ee69490f4ec2d818181",
+      "byte_length": 1307
     }
   ],
-  "new_provider_calls": 6,
-  "new_workflow_dispatches": 3,
+  "new_provider_calls": 5,
+  "new_workflow_dispatches": 0,
   "merge_performed": false,
   "repository_guard": {
     "base": "300340688058b7ced8997fbeb64eb4d3c84fa117",

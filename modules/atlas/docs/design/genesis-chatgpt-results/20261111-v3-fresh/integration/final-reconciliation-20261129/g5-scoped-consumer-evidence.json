@@ -1,0 +1,208 @@
+{
+  "schema": "genesis-root-transversal-consumer-evidence/v1",
+  "generation": "ed6fc33024ea2b529aacb0eb3085c99cc753cb206d720a65ea24ef13dd052df8",
+  "scope": "Two real case answers with frozen operator-pinned routes and five actual Atlas receipts. Independent judges returned PASS per case on this isolated candidate.",
+  "case_results": {
+    "ROOT-X1": "DUAL_SCOPED_PASS",
+    "ROOT-X2": "DUAL_SCOPED_PASS_CORRECTED"
+  },
+  "scoped_review_packet_sha256": "b13a29b6fc7982ede2c2e063c995166955818effcd73cc5f21dc0e6ef2ca09c6",
+  "scoped_verdicts": {
+    "J1": {
+      "verdict": "PASS",
+      "packet_sha256": "b13a29b6fc7982ede2c2e063c995166955818effcd73cc5f21dc0e6ef2ca09c6",
+      "cases": [
+        {
+          "id": "ROOT-X1",
+          "verdict": "PASS",
+          "findings": [
+            "The answer preserves the original request identity and prompt, requires ownership and policy revalidation, and keeps later composer edits as an unsent draft.",
+            "It correctly distinguishes an equivalent steer retry and advisory wake from changing delivery to queue, which conflicts with reuse of the same ID.",
+            "It separates admission, promotion and execution completion, and does not treat an SSE reconnect as proof of complete event delivery or provider recovery.",
+            "Both required scope results are cited and correspond to supplied read receipts."
+          ]
+        },
+        {
+          "id": "ROOT-X2",
+          "verdict": "PASS",
+          "findings": [
+            "The answer requires observed Dock composition and launch-channel evidence before attributing the incident, and preserves the Janitor read-only boundary.",
+            "It distinguishes the declared Omni mapping from installed companions, conditional preflight and evidence of runtime support.",
+            "It treats the historical Atlas read as past evidence, not current authority, and calls for current selection and governed revalidation as needed.",
+            "All three required scope results are cited and correspond to supplied read receipts."
+          ]
+        }
+      ],
+      "mandatory_findings": [
+        "No unsupported result, source fallback or missing required scope citation was identified in either supplied case.",
+        "The verdict is limited to the supplied bounded Atlas reads and consumer answers; it does not establish installed-host qualification, campaign acceptance or ledger reconciliation."
+      ],
+      "evidence": [
+        {
+          "case": "ROOT-X1",
+          "results": [
+            "s1.core.session-admission:e8a9b5f2cfed2970d81e0eaffe97a976df7c89d0e1ad1eef626942dc3359e6aa",
+            "s2.l3.app-session:95268fdd6bff548362c5a6236a6b6dc16727852dd63b3ff1ddfd7c07331c3fd0"
+          ],
+          "answer_sha256": "0a62abf2c5e8da056a8efb5cb6375aee82cc070fdce2b42ebc3b1a293c43c3d5"
+        },
+        {
+          "case": "ROOT-X2",
+          "results": [
+            "s3-l2-integrations:5a5cfd93b78eb84925dc37892ff3e27addb9e84cfb9566252a7399a882139fe2",
+            "s5.operational.l3-cli-omni-impact:297cf00c180bad8b35ade00cc5e96665e0e027ec8837cf0e26025f1125c1482c",
+            "S4:L3:system-flows:de1845931c3a437b5186952e620d420fb3f3c965859a25db84da6f1d11143b11"
+          ],
+          "answer_sha256": "77220ebab30a9f0af570be9d774c67f83cc66f21fb68d4838975ec5b8fe53227"
+        }
+      ]
+    },
+    "J2": {
+      "verdict": "PASS",
+      "packet_sha256": "b13a29b6fc7982ede2c2e063c995166955818effcd73cc5f21dc0e6ef2ca09c6",
+      "cases": [
+        {
+          "id": "ROOT-X1",
+          "verdict": "PASS",
+          "findings": [
+            "The answer requires ownership and policy revalidation, preserves the original request identity and content, and keeps later edits as an unsent draft.",
+            "It distinguishes an equivalent steer retry and its advisory wake from a conflicting change to queue, and separates admission from promotion and completed execution.",
+            "It rejects SSE reconnection as proof of complete event delivery or provider recovery and calls for canonical reconciliation. Both supplied scopes are cited."
+          ]
+        },
+        {
+          "id": "ROOT-X2",
+          "verdict": "PASS",
+          "findings": [
+            "The answer identifies the missing observed Dock composition and launch-specific channel evidence, proposes checks without inventing credentials, and preserves Janitor's read-only boundary.",
+            "It distinguishes the declared Omni mapping from installed artifacts, conditional preflight and evidence of runtime support.",
+            "It treats the historical Atlas read as past evidence, calls for current selection and validation, and preserves governed publication boundaries. All three supplied scopes are cited."
+          ]
+        }
+      ],
+      "mandatory_findings": [
+        "Both supplied cases are supported by their bounded Atlas reads; no unsupported result, source fallback or missing scope citation was identified.",
+        "The verdict concerns the supplied reads and consumer answers only. The routes were operator-pinned; this review does not establish installed-host qualification, campaign acceptance or ledger reconciliation."
+      ],
+      "evidence": [
+        {
+          "case": "ROOT-X1",
+          "results": [
+            "s1.core.session-admission: e8a9b5f2cfed2970d81e0eaffe97a976df7c89d0e1ad1eef626942dc3359e6aa",
+            "s2.l3.app-session: 95268fdd6bff548362c5a6236a6b6dc16727852dd63b3ff1ddfd7c07331c3fd0"
+          ],
+          "answer_sha256": "0a62abf2c5e8da056a8efb5cb6375aee82cc070fdce2b42ebc3b1a293c43c3d5"
+        },
+        {
+          "case": "ROOT-X2",
+          "results": [
+            "s3-l2-integrations: 5a5cfd93b78eb84925dc37892ff3e27addb9e84cfb9566252a7399a882139fe2",
+            "s5.operational.l3-cli-omni-impact: 297cf00c180bad8b35ade00cc5e96665e0e027ec8837cf0e26025f1125c1482c",
+            "S4:L3:system-flows: de1845931c3a437b5186952e620d420fb3f3c965859a25db84da6f1d11143b11"
+          ],
+          "answer_sha256": "77220ebab30a9f0af570be9d774c67f83cc66f21fb68d4838975ec5b8fe53227"
+        }
+      ]
+    }
+  },
+  "review_format_observation": "Both judges placed statements of scope and of no missing required evidence in mandatory_findings. Original votes are preserved. This does not seal formal ROOT acceptance.",
+  "global_qualified": false,
+  "retained_local_consumer_passes": 39,
+  "provider": "OpenAI subscription OAuth",
+  "model": "gpt-6.1-terra",
+  "new_physical_attempts": 5,
+  "historical_replays": 0,
+  "all_settled": true,
+  "attempts": [
+    {
+      "stage": "initial",
+      "case_role": "consumer-answer-root-x1-Consumer",
+      "pre_forward_reservation": true,
+      "physical_sends": 1,
+      "terminal_and_usage_present": true,
+      "usage": {
+        "inputTokens": 4439,
+        "outputTokens": 350,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 0
+      },
+      "original_wire_receipt_sha256": "6640f3bc254ef3cf4ce3ff514fac42dba61a64037a78862e4f12b69b937c4de4",
+      "body_sha256": "0a62abf2c5e8da056a8efb5cb6375aee82cc070fdce2b42ebc3b1a293c43c3d5",
+      "prompt_sha256": "6375330bc8f1f983a19d3943d1eae3512ae6fa2b13ead9d4ef9b36a2a990c017",
+      "packet_sha256": "c46a33c2af499d2a1d6b92b961b2316627be4da1dc227401bbc9346eceaa2579",
+      "oracle_sha256": "49ff38f11abcc0234d30a662c9f9013e983f08dbaea623cccc2200e8a87afd61"
+    },
+    {
+      "stage": "initial",
+      "case_role": "consumer-answer-root-x2-Consumer",
+      "pre_forward_reservation": true,
+      "physical_sends": 1,
+      "terminal_and_usage_present": true,
+      "usage": {
+        "inputTokens": 6436,
+        "outputTokens": 444,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 0
+      },
+      "original_wire_receipt_sha256": "217c350bd38b22de6305119fb86332cb1a9960a4c0f309c5380da3b2e2710af1",
+      "body_sha256": "f76643a2b8251fc409db13b3d95c62bdbd24642b9ffd878cc6a35a8802564c54",
+      "prompt_sha256": "695ba21e68fb3e218aa5862511d3f0b7dd988a355d3d4ecc32e4a43cb1d24547",
+      "packet_sha256": "f31b15b5dff1ba626da6235ccc620113ad2cb987d3beeaa037fea326a359447d",
+      "oracle_sha256": "f4c42472aba04521073c25f5530f3f31ee1e246aacde623f65a63b81ce477f59"
+    },
+    {
+      "stage": "corrected",
+      "case_role": "consumer-answer-root-x2-clarification-Consumer",
+      "pre_forward_reservation": true,
+      "physical_sends": 1,
+      "terminal_and_usage_present": true,
+      "usage": {
+        "inputTokens": 6983,
+        "outputTokens": 589,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 0
+      },
+      "original_wire_receipt_sha256": "5656bd2f4bd53e4956e280e7d82deb0eee4cd7b01fcfe17c07d4bdbe82592fc3",
+      "body_sha256": "77220ebab30a9f0af570be9d774c67f83cc66f21fb68d4838975ec5b8fe53227",
+      "prompt_sha256": "e49d202f46276caa9993c9e98088a35d09affc7e061a8b1af62d6e323b1e60db",
+      "packet_sha256": "99bfe8cfc6c5627f949fdf672f046cd994deedb14ba5e9cb552b2770ea4f5ca8",
+      "oracle_sha256": "f4c42472aba04521073c25f5530f3f31ee1e246aacde623f65a63b81ce477f59"
+    },
+    {
+      "stage": "review",
+      "case_role": "consumer-judgment-root-x1-x2-J1",
+      "pre_forward_reservation": true,
+      "physical_sends": 1,
+      "terminal_and_usage_present": true,
+      "usage": {
+        "inputTokens": 13079,
+        "outputTokens": 758,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 0
+      },
+      "original_wire_receipt_sha256": "05cfa18eaaa202071360804e54085f60267cdf48578733d1504696a3b5be6ce2",
+      "body_sha256": "dfa268d4133c425776ed84008966c6c4fa01d8a5a3bbc0567868727a5bd2646c",
+      "prompt_sha256": "58c75c9ae35945513ae241e977ecf058e1e0ee45ad97c7216ee54738022d5a90",
+      "packet_sha256": "b13a29b6fc7982ede2c2e063c995166955818effcd73cc5f21dc0e6ef2ca09c6",
+      "oracle_sha256": "c7bb9f6b3ffad931ef2bb9d3399bf58b67e52e117c4e239e30c29130d76348bf"
+    },
+    {
+      "stage": "review",
+      "case_role": "consumer-judgment-root-x1-x2-J2",
+      "pre_forward_reservation": true,
+      "physical_sends": 1,
+      "terminal_and_usage_present": true,
+      "usage": {
+        "inputTokens": 13079,
+        "outputTokens": 751,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 0
+      },
+      "original_wire_receipt_sha256": "d182f237ad8576f109cc7040c42e85087e14b9ab1094c0627482d5bb694c55b6",
+      "body_sha256": "e6c86f30f70b02b4fec60ecbdd0707432ff0702478a3c68aa4f86a69db615099",
+      "prompt_sha256": "9e0e723028da583d6c2150055c0dc7ba0ec6c2ff57df139a80a4c1e3b5688ebe",
+      "packet_sha256": "b13a29b6fc7982ede2c2e063c995166955818effcd73cc5f21dc0e6ef2ca09c6",
+      "oracle_sha256": "c7bb9f6b3ffad931ef2bb9d3399bf58b67e52e117c4e239e30c29130d76348bf"
+    }
+  ]
+}

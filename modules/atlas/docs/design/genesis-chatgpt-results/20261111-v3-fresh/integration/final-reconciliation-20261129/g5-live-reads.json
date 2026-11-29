@@ -1,0 +1,117 @@
+{
+  "schema": "genesis-root-g5-live-readback/v1",
+  "state": "LIVE_INDEX_AND_READ_PASS_SEMANTIC_EXECUTION_PENDING",
+  "recorded_at": "2026-11-29T14:14:25.903906-03:00",
+  "generation": "ed6fc33024ea2b529aacb0eb3085c99cc753cb206d720a65ea24ef13dd052df8",
+  "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "deck_sha256": "ac35e3140b25b6e7d4a924e8ac336923b1be9ed672a2fd2243fa1965c5f15c31",
+  "projection_sha256": "0257fd5b2a603d5ba75c9f86d75c139dac9d0d5fe4ba3c4c364eecce37ba9d01",
+  "runtime_driver_sha256": "3522771193344b576170efd8eba90939e3a8dd10c662055a0c522e2a815ee7a2",
+  "same_5_frozen_result_and_body_identities": true,
+  "body_bytes": 40616,
+  "index_calls": 5,
+  "body_reads": 5,
+  "new_model_calls": 0,
+  "receipts": [
+    {
+      "generation": "ed6fc33024ea2b529aacb0eb3085c99cc753cb206d720a65ea24ef13dd052df8",
+      "scope": "orchestra.s1",
+      "candidate": "25ab7d6d6a120d6fab3bb018c5bcfe54124c642cfd9e2aa132e8649e8f55b9df",
+      "manifest": "0d16554eacd7cc2c1536aaeb160bb1c6f7098eb746375dbfb078f7b375396b7e",
+      "index": {
+        "broad_need": "entry",
+        "key": "s1.l4.ownership-entry",
+        "result": "cb2f0f0b85563f96a7457ada9769bdb036e02b914df2bc36e8ad2ea23bcaf8b6"
+      },
+      "key": "s1.core.session-admission",
+      "result": "e8a9b5f2cfed2970d81e0eaffe97a976df7c89d0e1ad1eef626942dc3359e6aa",
+      "receipt": "dc49d59b57683ac7cb00b3297ce47f531a248eca7f87539f47b0bfdaa9332547",
+      "body_sha256": "2535bba77505ed74e7dc2759dce815c8e9684e68e2f0a10fa75f9813192e7ae1",
+      "body_bytes": 4261,
+      "historical": false,
+      "case": "ROOT-X1",
+      "slice": "S1",
+      "prior_deck_manifest": "e4f81ef014cf23ebe39d1d8d758b926d83f26c50ddf2c747252df05e68f07b87"
+    },
+    {
+      "generation": "ed6fc33024ea2b529aacb0eb3085c99cc753cb206d720a65ea24ef13dd052df8",
+      "scope": "orchestra.interfaces",
+      "candidate": "e59490a968311b5ec8dbc4236e9b5f54d013b8f738ca9808f8daa667c001ff10",
+      "manifest": "96f735525c18d4d77f43af003cd9f9bbbc2766f3ee78b147bf2fecd422e9cdd2",
+      "index": {
+        "broad_need": "entry",
+        "key": "s2.l4.entry",
+        "result": "060600df54eb14bab6b17a278bd952afdb1b6bb8999e0dbe2d889d97401a7ff1"
+      },
+      "key": "s2.l3.app-session",
+      "result": "95268fdd6bff548362c5a6236a6b6dc16727852dd63b3ff1ddfd7c07331c3fd0",
+      "receipt": "4fa37335ac69825d8f109acb4eb938a3893f54848646cb44aaee3341ce418e35",
+      "body_sha256": "7611e2ddfb015b2538a2d38a174d383e47bac7e2879e83f9622146ed30cf80b7",
+      "body_bytes": 14334,
+      "historical": false,
+      "case": "ROOT-X1",
+      "slice": "S2",
+      "prior_deck_manifest": "c89d352b66d3788c80a428d86304139af19b645287190aa8b0508ad12b9c322c"
+    },
+    {
+      "generation": "ed6fc33024ea2b529aacb0eb3085c99cc753cb206d720a65ea24ef13dd052df8",
+      "scope": "orchestra.s3.agents",
+      "candidate": "5f36c8886865ce931872d1e04d45017a3c18ad01fb6497cdef97228c5101261e",
+      "manifest": "f66aab3e1fff1f681978bcbbe8f5c3e736db3c7bef0223400c2cc07d1337bfc4",
+      "index": {
+        "broad_need": "entry",
+        "key": "s3-l4-entry",
+        "result": "a88d4f52352632883d5bce98f4619a42d71aed1f561c5d816937f0888d4f7e37"
+      },
+      "key": "s3-l2-integrations",
+      "result": "5a5cfd93b78eb84925dc37892ff3e27addb9e84cfb9566252a7399a882139fe2",
+      "receipt": "a0742d8e6465a60bebbbafb3247f51ea3a4b2d911876a53a5da151cc574d4269",
+      "body_sha256": "90c2c94bf63580c676f88a7065fd3cadb4e6fd6332c99c9f9d9534d56086d259",
+      "body_bytes": 6968,
+      "historical": false,
+      "case": "ROOT-X2",
+      "slice": "S3",
+      "prior_deck_manifest": "8f21e321bd7c3b5800636eb88fce87e0e38156de83411bce8247d637517e12f3"
+    },
+    {
+      "generation": "ed6fc33024ea2b529aacb0eb3085c99cc753cb206d720a65ea24ef13dd052df8",
+      "scope": "atlas-continuity-rag-genesis",
+      "candidate": "b31a6c40e444dff85d15e7b49aabb96107df26ec3ff224ac36756c672cc4da6a",
+      "manifest": "1e3bfc98a0b0bb0ea03b8482d4285396491a85329b28f6e1f3970912325cb2c3",
+      "index": {
+        "broad_need": "entry",
+        "key": "S4:L4:entry",
+        "result": "bed07f339fc621a676bd662154397af94bd66d1190784ecdad0a91ffebc89d78"
+      },
+      "key": "S4:L3:system-flows",
+      "result": "de1845931c3a437b5186952e620d420fb3f3c965859a25db84da6f1d11143b11",
+      "receipt": "6fa23ba0827fd361f3e1022fc6a1ee641e76ecde5d700c3b78414b02ae230ce7",
+      "body_sha256": "0648bf048642fcfb7f04df594bcd4a0877635acb2d363431e739bcd66ea973e7",
+      "body_bytes": 8995,
+      "historical": false,
+      "case": "ROOT-X2",
+      "slice": "S4",
+      "prior_deck_manifest": "1e3bfc98a0b0bb0ea03b8482d4285396491a85329b28f6e1f3970912325cb2c3"
+    },
+    {
+      "generation": "ed6fc33024ea2b529aacb0eb3085c99cc753cb206d720a65ea24ef13dd052df8",
+      "scope": "s5-isolated-20261129",
+      "candidate": "42079a1e656b90dc0882f0b603d8dcbb5c4da9ec4bf716ab3c4630eaffcdec9e",
+      "manifest": "31dfbda4adf70be676c6274e02bc61134f6375361f12e3d8b46dc8a5d9dcee99",
+      "index": {
+        "broad_need": "entry",
+        "key": "platform200:entry",
+        "result": "b2b4d674b325d99c02cfb9700c801a29e43234aa152d6c6d6bcc983398438058"
+      },
+      "key": "s5.operational.l3-cli-omni-impact",
+      "result": "297cf00c180bad8b35ade00cc5e96665e0e027ec8837cf0e26025f1125c1482c",
+      "receipt": "9f870895d2ca4e0f44f41c490b38d241bd57ec4d16555f8dd59bcbb791a4d24d",
+      "body_sha256": "1d8bb51f188ddac0fdd30d7d49a0b7bcbaff928bb25465fb68b36d57779c0b99",
+      "body_bytes": 6058,
+      "historical": false,
+      "case": "ROOT-X2",
+      "slice": "S5",
+      "prior_deck_manifest": "31dfbda4adf70be676c6274e02bc61134f6375361f12e3d8b46dc8a5d9dcee99"
+    }
+  ]
+}

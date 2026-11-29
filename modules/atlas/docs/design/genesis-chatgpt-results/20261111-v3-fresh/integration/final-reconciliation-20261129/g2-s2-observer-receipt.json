@@ -1,0 +1,256 @@
+{
+  "scope": "orchestra.interfaces",
+  "manifest": "96f735525c18d4d77f43af003cd9f9bbbc2766f3ee78b147bf2fecd422e9cdd2",
+  "artifact_count": 13,
+  "native_observations": 629,
+  "oracle_sha256": "9e990fc883e393e6fdc1e6a52cb4f4a663a234510764b6d0e68c8a6dbc937fb7",
+  "cases": {
+    "code-edit": {
+      "live_host_mutation": false,
+      "changed": {},
+      "direct_changes": [],
+      "affected_in_dependency_order": [],
+      "unaffected": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui",
+        "s2.l1.desktop-web",
+        "s2.l2.app-session",
+        "s2.l2.design-tui",
+        "s2.l2.desktop-web",
+        "s2.l3.app-session",
+        "s2.l3.design-tui",
+        "s2.l3.desktop-web",
+        "s2.l4.app-session",
+        "s2.l4.design-tui",
+        "s2.l4.desktop-web",
+        "s2.l4.entry"
+      ],
+      "frontier": [],
+      "production_approvals_requested": 0
+    },
+    "member-add": {
+      "live_host_mutation": false,
+      "changed": {},
+      "direct_changes": [],
+      "affected_in_dependency_order": [],
+      "unaffected": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui",
+        "s2.l1.desktop-web",
+        "s2.l2.app-session",
+        "s2.l2.design-tui",
+        "s2.l2.desktop-web",
+        "s2.l3.app-session",
+        "s2.l3.design-tui",
+        "s2.l3.desktop-web",
+        "s2.l4.app-session",
+        "s2.l4.design-tui",
+        "s2.l4.desktop-web",
+        "s2.l4.entry"
+      ],
+      "frontier": [],
+      "production_approvals_requested": 0
+    },
+    "member-remove": {
+      "live_host_mutation": false,
+      "changed": {},
+      "direct_changes": [],
+      "affected_in_dependency_order": [],
+      "unaffected": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui",
+        "s2.l1.desktop-web",
+        "s2.l2.app-session",
+        "s2.l2.design-tui",
+        "s2.l2.desktop-web",
+        "s2.l3.app-session",
+        "s2.l3.design-tui",
+        "s2.l3.desktop-web",
+        "s2.l4.app-session",
+        "s2.l4.design-tui",
+        "s2.l4.desktop-web",
+        "s2.l4.entry"
+      ],
+      "frontier": [],
+      "production_approvals_requested": 0
+    },
+    "intent-doc": {
+      "live_host_mutation": true,
+      "changed": {
+        "file:AGENTS.md": {
+          "kind": "present",
+          "version": "dc2554450d111a0f028cf9747825e66b32dea2ff4e0b727dd78d03023f1f1d5f"
+        }
+      },
+      "direct_changes": [
+        {
+          "artifact": "s2.l1.app-session",
+          "input": "file:AGENTS.md",
+          "previous": "88fbdf4ea1897668484cd69a121a381ce55547eaab8e7dc3dc2a40551434240a",
+          "observed": {
+            "kind": "present",
+            "version": "dc2554450d111a0f028cf9747825e66b32dea2ff4e0b727dd78d03023f1f1d5f"
+          }
+        },
+        {
+          "artifact": "s2.l1.design-tui",
+          "input": "file:AGENTS.md",
+          "previous": "88fbdf4ea1897668484cd69a121a381ce55547eaab8e7dc3dc2a40551434240a",
+          "observed": {
+            "kind": "present",
+            "version": "dc2554450d111a0f028cf9747825e66b32dea2ff4e0b727dd78d03023f1f1d5f"
+          }
+        },
+        {
+          "artifact": "s2.l1.desktop-web",
+          "input": "file:AGENTS.md",
+          "previous": "88fbdf4ea1897668484cd69a121a381ce55547eaab8e7dc3dc2a40551434240a",
+          "observed": {
+            "kind": "present",
+            "version": "dc2554450d111a0f028cf9747825e66b32dea2ff4e0b727dd78d03023f1f1d5f"
+          }
+        },
+        {
+          "artifact": "s2.l2.app-session",
+          "input": "file:AGENTS.md",
+          "previous": "88fbdf4ea1897668484cd69a121a381ce55547eaab8e7dc3dc2a40551434240a",
+          "observed": {
+            "kind": "present",
+            "version": "dc2554450d111a0f028cf9747825e66b32dea2ff4e0b727dd78d03023f1f1d5f"
+          }
+        },
+        {
+          "artifact": "s2.l2.design-tui",
+          "input": "file:AGENTS.md",
+          "previous": "88fbdf4ea1897668484cd69a121a381ce55547eaab8e7dc3dc2a40551434240a",
+          "observed": {
+            "kind": "present",
+            "version": "dc2554450d111a0f028cf9747825e66b32dea2ff4e0b727dd78d03023f1f1d5f"
+          }
+        },
+        {
+          "artifact": "s2.l2.desktop-web",
+          "input": "file:AGENTS.md",
+          "previous": "88fbdf4ea1897668484cd69a121a381ce55547eaab8e7dc3dc2a40551434240a",
+          "observed": {
+            "kind": "present",
+            "version": "dc2554450d111a0f028cf9747825e66b32dea2ff4e0b727dd78d03023f1f1d5f"
+          }
+        },
+        {
+          "artifact": "s2.l3.app-session",
+          "input": "file:AGENTS.md",
+          "previous": "88fbdf4ea1897668484cd69a121a381ce55547eaab8e7dc3dc2a40551434240a",
+          "observed": {
+            "kind": "present",
+            "version": "dc2554450d111a0f028cf9747825e66b32dea2ff4e0b727dd78d03023f1f1d5f"
+          }
+        },
+        {
+          "artifact": "s2.l3.design-tui",
+          "input": "file:AGENTS.md",
+          "previous": "88fbdf4ea1897668484cd69a121a381ce55547eaab8e7dc3dc2a40551434240a",
+          "observed": {
+            "kind": "present",
+            "version": "dc2554450d111a0f028cf9747825e66b32dea2ff4e0b727dd78d03023f1f1d5f"
+          }
+        },
+        {
+          "artifact": "s2.l3.desktop-web",
+          "input": "file:AGENTS.md",
+          "previous": "88fbdf4ea1897668484cd69a121a381ce55547eaab8e7dc3dc2a40551434240a",
+          "observed": {
+            "kind": "present",
+            "version": "dc2554450d111a0f028cf9747825e66b32dea2ff4e0b727dd78d03023f1f1d5f"
+          }
+        },
+        {
+          "artifact": "s2.l4.app-session",
+          "input": "file:AGENTS.md",
+          "previous": "88fbdf4ea1897668484cd69a121a381ce55547eaab8e7dc3dc2a40551434240a",
+          "observed": {
+            "kind": "present",
+            "version": "dc2554450d111a0f028cf9747825e66b32dea2ff4e0b727dd78d03023f1f1d5f"
+          }
+        },
+        {
+          "artifact": "s2.l4.design-tui",
+          "input": "file:AGENTS.md",
+          "previous": "88fbdf4ea1897668484cd69a121a381ce55547eaab8e7dc3dc2a40551434240a",
+          "observed": {
+            "kind": "present",
+            "version": "dc2554450d111a0f028cf9747825e66b32dea2ff4e0b727dd78d03023f1f1d5f"
+          }
+        },
+        {
+          "artifact": "s2.l4.desktop-web",
+          "input": "file:AGENTS.md",
+          "previous": "88fbdf4ea1897668484cd69a121a381ce55547eaab8e7dc3dc2a40551434240a",
+          "observed": {
+            "kind": "present",
+            "version": "dc2554450d111a0f028cf9747825e66b32dea2ff4e0b727dd78d03023f1f1d5f"
+          }
+        },
+        {
+          "artifact": "s2.l4.entry",
+          "input": "file:AGENTS.md",
+          "previous": "88fbdf4ea1897668484cd69a121a381ce55547eaab8e7dc3dc2a40551434240a",
+          "observed": {
+            "kind": "present",
+            "version": "dc2554450d111a0f028cf9747825e66b32dea2ff4e0b727dd78d03023f1f1d5f"
+          }
+        }
+      ],
+      "affected_in_dependency_order": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui",
+        "s2.l1.desktop-web",
+        "s2.l2.app-session",
+        "s2.l2.design-tui",
+        "s2.l2.desktop-web",
+        "s2.l3.app-session",
+        "s2.l3.design-tui",
+        "s2.l3.desktop-web",
+        "s2.l4.app-session",
+        "s2.l4.design-tui",
+        "s2.l4.desktop-web",
+        "s2.l4.entry"
+      ],
+      "unaffected": [],
+      "frontier": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui",
+        "s2.l1.desktop-web"
+      ],
+      "production_approvals_requested": 0
+    },
+    "recipe-driver": {
+      "live_host_mutation": false,
+      "changed": {},
+      "direct_changes": [],
+      "affected_in_dependency_order": [],
+      "unaffected": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui",
+        "s2.l1.desktop-web",
+        "s2.l2.app-session",
+        "s2.l2.design-tui",
+        "s2.l2.desktop-web",
+        "s2.l3.app-session",
+        "s2.l3.design-tui",
+        "s2.l3.desktop-web",
+        "s2.l4.app-session",
+        "s2.l4.design-tui",
+        "s2.l4.desktop-web",
+        "s2.l4.entry"
+      ],
+      "frontier": [],
+      "production_approvals_requested": 0
+    }
+  },
+  "projections_unchanged": true,
+  "product_test_suite_run": false,
+  "model_calls": 0,
+  "reused_earlier_real_changed_rebuild": true,
+  "reused_earlier_noop_rebuild": true
+}
