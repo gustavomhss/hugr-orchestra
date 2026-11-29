@@ -7,7 +7,7 @@ import { nativeLocale } from "./native-translations"
 export type ActivityAttestationClient = {
   isCurrent(): boolean
   pairs(signal?: AbortSignal): Promise<ActivityAttestation.CheckoutPairs | undefined>
-  bind(claim: ActivityAttestation.CheckoutClaim, signal?: AbortSignal): Promise<ActivityAttestation.LandedCommits | undefined>
+  bind(claim: ActivityAttestation.CheckoutClaim, signal?: AbortSignal): Promise<ActivityAttestation.CheckoutBinding | undefined>
   preview(request: ActivityAttestation.Request, signal?: AbortSignal): Promise<ActivityAttestation.Preview | undefined>
   authorize(preview: ActivityAttestation.Preview): Promise<unknown>
   approve(previewID: string, authorization: unknown, signal?: AbortSignal): Promise<unknown>
@@ -51,7 +51,7 @@ export function registerActivityAttestationIpc(deps: {
       event.sender.removeListener("destroyed", invalidate)
     }
   })
-  deps.ipcMain.handle("activity-attest", async (event: IpcMainInvokeEvent, serverURL: unknown, request: unknown) => {
+  const attest = async (event: IpcMainInvokeEvent, serverURL: unknown, request: unknown) => {
     const decoded = ActivityAttestation.decodeRequest(request)
     const owned = deps.getOwned()
     const win = deps.BrowserWindow.fromWebContents(event.sender)
@@ -108,6 +108,15 @@ export function registerActivityAttestationIpc(deps: {
       event.sender.removeListener("destroyed", invalidate)
       pending.delete(senderID)
     }
+  }
+  deps.ipcMain.handle("activity-attest", attest)
+  deps.ipcMain.handle("activity-attest-checkout", (event: IpcMainInvokeEvent, serverURL: unknown, binding: unknown) => {
+    const decoded = ActivityAttestation.decodeCheckoutBinding(binding)
+    if (Option.isNone(decoded)) return undefined
+    // Preview refreshes this provisional generation and Main displays and validates the resulting live binding.
+    return attest(event, serverURL, { kind: "landed-commits", target: { targetID: decoded.value.targetID, generation: "1" },
+      objectIdentity: decoded.value.objectIdentity, directory: decoded.value.directory, commitSHAs: decoded.value.commitSHAs,
+      phrase: decoded.value.phrase })
   })
 }
 

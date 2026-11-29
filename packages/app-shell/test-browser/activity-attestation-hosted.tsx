@@ -6,8 +6,11 @@ import type { useLanguage } from "../src/context/language"
 
 const platform = {
   platform: "web",
+  openExternal: () => {},
+  restart: async () => {},
+  notify: async () => {},
   discoverActivityAttestation: (url, claim) => window.api.discoverActivityAttestation(url, claim),
-  attestActivityObject: (url, request) => window.api.attestActivityObject(url, request),
+  attestActivityCheckout: (url, request) => window.api.attestActivityCheckout(url, request),
 } satisfies Platform
-const language = { t: (key: keyof typeof ACTIVITY_COPY) => ACTIVITY_COPY[key] } as ReturnType<typeof useLanguage>
+const language = { t: (key: keyof typeof ACTIVITY_COPY) => ACTIVITY_COPY[key] } as unknown as ReturnType<typeof useLanguage>
 render(() => <ActivityAttestationView platform={platform} language={language} scope={() => new URL(location.href).searchParams.get("server") ?? undefined} />, document.getElementById("app")!)

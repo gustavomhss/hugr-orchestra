@@ -227,7 +227,7 @@ export async function acquire(
       ) : checkoutPath && checkoutPairs ? (
         endpoint === ActivityPrivateChannel.attestPairsPath
           ? run(decoded, decodeInspect, checkoutPairs.list, ActivityAttestation.decodeCheckoutPairs)
-          : run(decoded, ActivityAttestation.decodeCheckoutClaim, checkoutPairs.bind, ActivityAttestation.decodeLandedCommits)
+          : run(decoded, ActivityAttestation.decodeCheckoutClaim, checkoutPairs.bind, ActivityAttestation.decodeCheckoutBinding)
       ) : attestationPath && attestationService ? (
         endpoint === ActivityPrivateChannel.attestPreviewPath
           ? run(decoded, ActivityAttestation.decodeRequest, attestationService.preview, ActivityAttestation.decodePreview)

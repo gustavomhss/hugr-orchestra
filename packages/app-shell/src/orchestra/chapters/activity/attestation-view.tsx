@@ -1,6 +1,6 @@
 import { ActivityAttestation } from "@orchestra/schema/activity-attestation"
 import { Option } from "effect"
-import { createEffect, createSignal, For, Show } from "solid-js"
+import { createEffect, createSignal, For, Show, onCleanup } from "solid-js"
 import type { useLanguage } from "@/context/language"
 import type { Platform } from "@/context/platform"
 
@@ -11,10 +11,11 @@ export function ActivityAttestationView(props: { language: ReturnType<typeof use
   const [pairs, setPairs] = createSignal<ActivityAttestation.CheckoutPairs>()
   const [pairID, setPairID] = createSignal("")
   const [commits, setCommits] = createSignal("")
-  const [binding, setBinding] = createSignal<ActivityAttestation.LandedCommits>()
+  const [binding, setBinding] = createSignal<ActivityAttestation.CheckoutBinding>()
   const [busy, setBusy] = createSignal(false)
   const [status, setStatus] = createSignal<"failed" | "recorded">()
   let sequence = 0
+  onCleanup(() => { sequence++ })
   createEffect(() => {
     scope()
     sequence++
@@ -56,24 +57,24 @@ export function ActivityAttestationView(props: { language: ReturnType<typeof use
     const result = await platform.discoverActivityAttestation(url, claim.value).catch(() => undefined)
     if (id !== sequence || scope() !== url) return
     setBusy(false)
-    if (!result || !("kind" in result)) { setStatus("failed"); return }
+    if (!result || !("targetID" in result)) { setStatus("failed"); return }
     setBinding(result)
   }
   async function confirm() {
     const url = scope()
     const request = binding()
-    if (!url || !request || !platform.attestActivityObject) return
+    if (!url || !request || !platform.attestActivityCheckout) return
     const id = ++sequence
     setBusy(true)
     setStatus(undefined)
-    const receipt = await platform.attestActivityObject(url, request).catch(() => undefined)
+    const receipt = await platform.attestActivityCheckout(url, request).catch(() => undefined)
     if (id !== sequence || scope() !== url) return
     setBusy(false)
     setBinding(undefined)
     setStatus(receipt ? "recorded" : "failed")
   }
   return (
-    <Show when={scope() && platform.discoverActivityAttestation && platform.attestActivityObject}>
+    <Show when={scope() && platform.discoverActivityAttestation && platform.attestActivityCheckout}>
       <section aria-label={language.t("orchestra.monitor.attestTitle")}>
         <h3>{language.t("orchestra.monitor.attestTitle")}</h3>
         <p class="mx-note">{language.t("orchestra.monitor.attestHelp")}</p>

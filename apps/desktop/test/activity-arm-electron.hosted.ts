@@ -715,6 +715,7 @@ async function child() {
     const attestationClient = owned.openActivityAttestation()
     assert.ok(attestationClient)
     const attestationTrace: string[] = []
+    let attestation: ActivityAttestation.Receipt | undefined
     const attestationOwned = {
       ...owned,
       openActivityAttestation: () => ({
@@ -738,6 +739,7 @@ async function child() {
         },
         async confirm(...args: Parameters<typeof attestationClient.confirm>) {
           const result = await attestationClient.confirm(...args)
+          attestation = result
           attestationTrace.push(`confirm:${Boolean(result)}`)
           return result
         },
@@ -798,11 +800,11 @@ async function child() {
     assert.equal(attestationTrace.length, 0, "binding must not create an attestation preview")
     const attestationRequest = await window.webContents.executeJavaScript(
       `window.api.discoverActivityAttestation(${JSON.stringify(owned.url)}, ${JSON.stringify({ pairID: "activity-attest-pair", commitSHAs: expectedAttestation.commitSHAs })})`,
-    ) as ActivityAttestation.LandedCommits
+    ) as ActivityAttestation.CheckoutBinding
     assert.equal(attestationRequest.objectIdentity, expectedAttestation.objectIdentity)
     assert.equal(attestationRequest.directory, expectedAttestation.directory)
     const substituted = await window.webContents.executeJavaScript(
-      `window.api.attestActivityObject(${JSON.stringify(owned.url)}, ${JSON.stringify({ ...attestationRequest, objectIdentity: "substituted-object" })})`,
+      `window.api.attestActivityCheckout(${JSON.stringify(owned.url)}, ${JSON.stringify({ ...attestationRequest, objectIdentity: "substituted-object" })})`,
     )
     assert.equal(substituted, undefined, "object identity substitution must fail before any native dialog")
     assert.equal(nativeResponses.length, 0)
@@ -820,8 +822,8 @@ async function child() {
     assert.equal(attestationDialog.options.title, "Confirm activity attestation")
     assert.deepEqual(attestationDialog.options.buttons, ["Cancel", "Confirm activity attestation"])
     const shownRequest = JSON.parse(String(attestationDialog.options.detail).slice("Request: ".length)) as ActivityAttestation.LandedCommits
-    assert.equal(shownRequest.kind, attestationRequest.kind)
-    assert.equal(shownRequest.target.targetID, attestationRequest.target.targetID)
+    assert.equal(shownRequest.kind, "landed-commits")
+    assert.equal(shownRequest.target.targetID, attestationRequest.targetID)
     assert.equal(shownRequest.objectIdentity, attestationRequest.objectIdentity)
     assert.equal(shownRequest.directory, attestationRequest.directory)
     assert.deepEqual(shownRequest.commitSHAs, attestationRequest.commitSHAs)

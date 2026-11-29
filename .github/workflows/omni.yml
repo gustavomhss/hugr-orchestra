@@ -231,6 +231,15 @@ jobs:
       - name: Typecheck Core
         working-directory: packages/core
         run: bun typecheck
+      - name: Typecheck changed packages
+        run: |
+          for package in packages/schema packages/server packages/app-shell apps/desktop apps/cli; do
+            (cd "$package" && bun typecheck)
+          done
+      - name: Check change guards
+        run: |
+          git fetch origin dev
+          bun run check:guards --base origin/dev
       - name: Build the installed custody CLI
         working-directory: apps/cli
         run: |

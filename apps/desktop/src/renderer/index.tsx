@@ -179,6 +179,7 @@ const createPlatform = (windowState: DesktopWindowState): Platform => {
     windowID: windowState.id,
     inspectActivityArm: os === "linux" ? (serverURL) => window.api.inspectActivityArm(serverURL) : undefined,
     discoverActivityAttestation: os === "linux" ? (serverURL, claim) => window.api.discoverActivityAttestation(serverURL, claim) : undefined,
+    attestActivityCheckout: os === "linux" ? (serverURL, binding) => window.api.attestActivityCheckout(serverURL, binding) : undefined,
     attestActivityObject: os === "linux" ? (serverURL, request) => window.api.attestActivityObject(serverURL, request) : undefined,
     armActivityQuarantine: os === "linux" ? (serverURL, request) => window.api.armActivityQuarantine(serverURL, request) : undefined,
     readActivityApply: (serverURL) => window.api.readActivityApply(serverURL),

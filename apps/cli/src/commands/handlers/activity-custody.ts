@@ -165,8 +165,7 @@ export async function launch(args: readonly string[]) {
         }, database, Context.get(processContext, AppProcess.Service))
         if (!checkout?.observation.identity) return undefined
         return {
-          kind: "landed-commits" as const,
-          target: { targetID: checkout.observation.targetID, generation: "1" },
+          targetID: checkout.observation.targetID,
           objectIdentity: checkout.observation.identity,
           directory: checkout.directory,
           commitSHAs: claim.commitSHAs,

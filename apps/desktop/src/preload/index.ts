@@ -29,6 +29,7 @@ const api: ElectronAPI = {
   inspectActivityArm: (serverURL) => ipcRenderer.invoke("activity-inspect-arm", serverURL),
   armActivityQuarantine: (serverURL, request) => ipcRenderer.invoke("activity-arm-quarantine", serverURL, request),
   discoverActivityAttestation: (serverURL, claim) => ipcRenderer.invoke("activity-attest-discover", serverURL, claim),
+  attestActivityCheckout: (serverURL, binding) => ipcRenderer.invoke("activity-attest-checkout", serverURL, binding),
   attestActivityObject: (serverURL, request) => ipcRenderer.invoke("activity-attest", serverURL, request),
   isActivityStopQueryAvailable: (serverURL) => ipcRenderer.invoke("activity-stop-query-available", serverURL),
   stopActivityQuery: (serverURL, query) => ipcRenderer.invoke("activity-stop-query", serverURL, query),

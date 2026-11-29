@@ -511,8 +511,8 @@ export async function startOwnedServe(options: {
       async bind(claim, signal) {
         const decoded = ActivityAttestation.decodeCheckoutClaim(claim)
         if (Option.isNone(decoded)) return undefined
-        const result = ActivityAttestation.decodeLandedCommits(await client.post(ActivityPrivateChannel.attestBindPath, JSON.stringify(decoded.value), signal))
-        return Option.isSome(result) && client.current() && result.value.target.targetID === `landed-checkout-pair:${claim.pairID}` &&
+        const result = ActivityAttestation.decodeCheckoutBinding(await client.post(ActivityPrivateChannel.attestBindPath, JSON.stringify(decoded.value), signal))
+        return Option.isSome(result) && client.current() && result.value.targetID === `landed-checkout-pair:${claim.pairID}` &&
           JSON.stringify(result.value.commitSHAs) === JSON.stringify(claim.commitSHAs) ? result.value : undefined
       },
       async preview(input, signal) {

@@ -100,7 +100,8 @@ type PlatformBase = {
   readActivityApply?(serverURL: string): Promise<ActivityApply.State | undefined>
   applyActivityQuarantine?(serverURL: string, request: ActivityApply.Request): Promise<ActivityApply.Receipt | undefined>
   inspectActivityArm?(serverURL: string): Promise<ActivityArm.PlanSnapshot | undefined>
-  discoverActivityAttestation?(serverURL: string, claim?: ActivityAttestation.CheckoutClaim): Promise<ActivityAttestation.CheckoutPairs | ActivityAttestation.LandedCommits | undefined>
+  discoverActivityAttestation?(serverURL: string, claim?: ActivityAttestation.CheckoutClaim): Promise<ActivityAttestation.CheckoutPairs | ActivityAttestation.CheckoutBinding | undefined>
+  attestActivityCheckout?(serverURL: string, binding: ActivityAttestation.CheckoutBinding): Promise<ActivityAttestation.Receipt | undefined>
   attestActivityObject?(serverURL: string, request: ActivityAttestation.Request): Promise<ActivityAttestation.Receipt | undefined>
   armActivityQuarantine?(serverURL: string, request: ActivityArm.Request): Promise<ActivityArm.Receipt | undefined>
   isActivityStopQueryAvailable?(serverURL: string): Promise<boolean>
