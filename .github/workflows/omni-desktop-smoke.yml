@@ -6,6 +6,10 @@ name: omni-desktop-smoke
 on:
   workflow_dispatch:
     inputs:
+      activity_monitor_only:
+        description: Run the packaged Linux Activity Monitor proof
+        type: boolean
+        default: false
       lucy_skills_only:
         description: Run the packaged Lucy skills proof instead of the omni lifecycle smokes
         type: boolean
@@ -24,9 +28,11 @@ jobs:
   # Linux producer builds all three, as runtime-products.yml does, with the omni pairs and tree-sitter
   # bundles built on their own hosts, and hands them to the Windows build as ORCHESTRA_CLI_PREBUILT_DIR.
   guest-omni:
+    if: ${{ !inputs.activity_monitor_only }}
     uses: ./.github/workflows/omni-artifacts.yml
 
   guest-tree-sitter:
+    if: ${{ !inputs.activity_monitor_only }}
     uses: ./.github/workflows/tree-sitter-artifacts.yml
     with:
       targets: '["linux-arm64","win32-x64"]'
@@ -202,3 +208,100 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 7
+
+  activity-monitor:
+    name: Packaged Activity Monitor (Ubuntu 24.04)
+    if: inputs.activity_monitor_only
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout exact source
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Initialize Activity Monitor evidence
+        run: |
+          source_sha="$(git rev-parse HEAD)"
+          test "$source_sha" = "$GITHUB_SHA"
+          evidence="$RUNNER_TEMP/activity-packaged"
+          mkdir -p "$evidence/evidence"
+          echo "$source_sha" > "$evidence/source-sha.txt"
+          {
+            echo "ACTIVITY_MOVE_SOURCE_SHA=$source_sha"
+            echo "ACTIVITY_PACKAGED_EVIDENCE_DIR=$evidence/evidence"
+            echo "ACTIVITY_MOVE_EVIDENCE_FILE=$evidence/evidence/activity-move-proof.json"
+          } >> "$GITHUB_ENV"
+
+      - name: Setup Bun
+        uses: ./.github/actions/setup-bun
+        with:
+          install-flags: --frozen-lockfile
+
+      - name: Exact-source release Omni binaries
+        uses: ./.github/actions/omni-binaries
+
+      - name: Install the nested Wayland display and enable the Chromium sandbox
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends weston xdotool x11-apps xauth xvfb
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - name: Build the unsigned packaged Desktop
+        working-directory: apps/desktop
+        run: bun test/omni-smoke/build.ts
+
+      - name: Pin the Desktop and installed custody CLI
+        run: |
+          build="apps/desktop/.omni-desktop-evidence/build.json"
+          executable="$(jq -er '.executable' "$build")"
+          resources="$(jq -er '.resources' "$build")"
+          test -x "$executable"
+          test "$(jq -er '.sourceSHA' "$build")" = "$ACTIVITY_MOVE_SOURCE_SHA"
+          # Desktop prebuild builds the installed CLI payload and stages the app's own CLI from it.
+          cli_bin="$GITHUB_WORKSPACE/apps/cli/dist/cli-linux-x64-baseline/bin"
+          if [ ! -x "$cli_bin/orchestra-activity-custody" ]; then
+            artifacts="$GITHUB_WORKSPACE/apps/desktop/.omni-desktop-evidence/native"
+            version="$(bun -p 'require("./apps/cli/package.json").version')"
+            (cd apps/cli && OMNI_ARTIFACTS="$artifacts" ORCHESTRA_CHANNEL=beta ORCHESTRA_VERSION="$version" \
+              bun script/build.ts --target linux-x64-baseline --skip-install)
+          fi
+          test -x "$cli_bin/orchestra-activity-custody"
+          test -x "$cli_bin/orchestra"
+          cmp "$cli_bin/hugr_omni.node" "$resources/omni/hugr_omni.node"
+          cmp "$cli_bin/hugr-omni-supervisor" "$resources/omni/hugr-omni-supervisor"
+          custody_sha="$(sha256sum "$cli_bin/orchestra-activity-custody" | cut -d ' ' -f 1)"
+          jq --arg custodySha256 "$custody_sha" 'del(.sourceHashes, .bundleHashes) + {$custodySha256}' "$build" \
+            > "$RUNNER_TEMP/activity-packaged/build.json"
+          {
+            echo "ACTIVITY_PACKAGED_EXECUTABLE=$executable"
+            echo "ACTIVITY_CUSTODY_CLI=$cli_bin/orchestra-activity-custody"
+          } >> "$GITHUB_ENV"
+
+      - name: Exercise Activity Monitor in the packaged Desktop
+        working-directory: apps/desktop
+        run: |
+          export ACTIVITY_ARM_UID="$(id -u)" ACTIVITY_ARM_GID="$(id -g)"
+          test "$ACTIVITY_ARM_UID" -ne 0
+          # The unprivileged Desktop receives the nested Wayland display. Weston and the fixture driver own outer X11.
+          dbus-run-session -- timeout -k 10s 10m \
+            sudo --preserve-env=ACTIVITY_PACKAGED_EXECUTABLE,ACTIVITY_PACKAGED_EVIDENCE_DIR,ACTIVITY_CUSTODY_CLI,ACTIVITY_ARM_UID,ACTIVITY_ARM_GID,ACTIVITY_MOVE_EVIDENCE_FILE,ACTIVITY_MOVE_SOURCE_SHA,CI,DBUS_SESSION_BUS_ADDRESS,HUGR_OMNI_ADDON,HUGR_OMNI_SUPERVISOR \
+            xvfb-run -a -s '-screen 0 1280x920x24 -nolisten tcp' "$(command -v bun)" run ./test/activity-arm-electron.hosted.ts
+
+      - name: Preserve packaged Activity Monitor evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: activity-monitor-packaged-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/activity-packaged/source-sha.txt
+            ${{ runner.temp }}/activity-packaged/build.json
+            ${{ runner.temp }}/activity-packaged/evidence/**/*.json
+            ${{ runner.temp }}/activity-packaged/evidence/**/*.png
+          if-no-files-found: error
+          retention-days: 14

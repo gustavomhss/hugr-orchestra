@@ -33,12 +33,15 @@ async function parent() {
   const addon = process.env.HUGR_OMNI_ADDON
   const supervisor = process.env.HUGR_OMNI_SUPERVISOR
   const compiledCli = process.env.ACTIVITY_CUSTODY_CLI
+  const packaged = process.env.ACTIVITY_PACKAGED_EXECUTABLE
   const outerDisplay = process.env.DISPLAY
   const outerAuthority = process.env.XAUTHORITY
   if (process.platform !== "linux" || process.env.CI !== "true" || process.getuid?.() !== 0 ||
     !Number.isSafeInteger(uid) || uid <= 0 || !Number.isSafeInteger(gid) || gid <= 0 ||
-    !addon || !supervisor || !compiledCli || !process.env.ACTIVITY_MOVE_UI_FILE || !await Bun.file(process.env.ACTIVITY_MOVE_UI_FILE).exists() ||
-    !process.env.ACTIVITY_ATTEST_UI_DIR || !await Bun.file(join(process.env.ACTIVITY_ATTEST_UI_DIR, "attestation-ui.js")).exists() ||
+    !addon || !supervisor || !compiledCli ||
+    (packaged ? !process.env.ACTIVITY_PACKAGED_EVIDENCE_DIR || !await Bun.file(packaged).exists() :
+      !process.env.ACTIVITY_MOVE_UI_FILE || !await Bun.file(process.env.ACTIVITY_MOVE_UI_FILE).exists() ||
+      !process.env.ACTIVITY_ATTEST_UI_DIR || !await Bun.file(join(process.env.ACTIVITY_ATTEST_UI_DIR, "attestation-ui.js")).exists()) ||
     !process.env.ACTIVITY_MOVE_EVIDENCE_FILE || !process.env.ACTIVITY_MOVE_SOURCE_SHA ||
     !outerDisplay || !outerAuthority || !Bun.which("xdotool") || !Bun.which("xwd") ||
     !Bun.which("weston") || !await Bun.file(python).exists()) {
@@ -385,13 +388,6 @@ async function parent() {
     })
     assert.notEqual(requalified.generation, initial.generation)
 
-    const preload = await Bun.build({ entrypoints: [join(desktop, "src/preload/index.ts")], outdir: runtime, naming: "preload.cjs", target: "node", format: "cjs", external: ["electron"] })
-    const hosted = await Bun.build({ entrypoints: [join(desktop, "test/activity-arm-electron.hosted.ts")], outdir: runtime, naming: "main.cjs", target: "node", format: "cjs", external: ["electron", "bun:sqlite"], define: { "import.meta.env.ORCHESTRA_CHANNEL": '"dev"', "import.meta.env.ORCHESTRA_MAC_SIGNED": '"false"' } })
-    assert.ok(preload.success && preload.outputs[0] && hosted.success && hosted.outputs[0], "could not build Electron fixture")
-    const entry = hosted.outputs[0].path
-    await writeFile(entry, (await readFile(entry, "utf8")).replaceAll(/import\.meta\??\.env/g, "({})"))
-    const electron = createRequire(join(desktop, "package.json")).resolve("electron")
-    const binary = join(dirname(electron), "dist", (await readFile(join(dirname(electron), "path.txt"), "utf8")).trim())
     const westonRuntime = join(runtime, "weston")
     await mkdir(westonRuntime, { mode: 0o700 })
     weston = Bun.spawn(["weston", "--backend=x11", "--renderer=pixman", "--no-config", "--idle-time=0",
@@ -420,6 +416,26 @@ os.setgid(int(sys.argv[3]))
 os.setuid(int(sys.argv[2]))
 os.execv(sys.argv[4], sys.argv[4:])
 `
+    if (packaged) {
+      const evidenceDir = process.env.ACTIVITY_PACKAGED_EVIDENCE_DIR!
+      const attestation = await Bun.file(join(session, "attestation-request.json")).json() as ActivityAttestation.LandedCommits
+      await runPackagedActivity({
+        executable: packaged, evidenceDir, launcher, credential, uid, gid, home: session, wayland, socketPath, window: westonWindow,
+        worktree, artifactHash: produced.hash, commitSHAs: attestation.commitSHAs,
+        readArtifact: () => artifact.read({ registrationID: "installed-artifact", hash: produced.hash, bytes: produced.data.length }),
+        readState: () => signed(ActivityPrivateChannel.moveStatePath) as Promise<ActivityMove.Snapshot>,
+        database: join(root, "activity-custody.sqlite"),
+      })
+      return
+    }
+
+    const preload = await Bun.build({ entrypoints: [join(desktop, "src/preload/index.ts")], outdir: runtime, naming: "preload.cjs", target: "node", format: "cjs", external: ["electron"] })
+    const hosted = await Bun.build({ entrypoints: [join(desktop, "test/activity-arm-electron.hosted.ts")], outdir: runtime, naming: "main.cjs", target: "node", format: "cjs", external: ["electron", "bun:sqlite"], define: { "import.meta.env.ORCHESTRA_CHANNEL": '"dev"', "import.meta.env.ORCHESTRA_MAC_SIGNED": '"false"' } })
+    assert.ok(preload.success && preload.outputs[0] && hosted.success && hosted.outputs[0], "could not build Electron fixture")
+    const entry = hosted.outputs[0].path
+    await writeFile(entry, (await readFile(entry, "utf8")).replaceAll(/import\.meta\??\.env/g, "({})"))
+    const electron = createRequire(join(desktop, "package.json")).resolve("electron")
+    const binary = join(dirname(electron), "dist", (await readFile(join(dirname(electron), "path.txt"), "utf8")).trim())
     const electronChild = Bun.spawn([python, "-c", launcher, credential, String(uid), String(gid), binary, "--ozone-platform=wayland", "--disable-gpu", entry, "--activity-arm-child"], {
       stdout: "inherit", stderr: "inherit", env: {
         PATH: process.env.PATH, DBUS_SESSION_BUS_ADDRESS: process.env.DBUS_SESSION_BUS_ADDRESS,
@@ -641,6 +657,102 @@ os.execv(sys.argv[4], sys.argv[4:])
     await weston?.exited
     await rm(runtime, { recursive: true, force: true })
     await rm(root, { recursive: true, force: true })
+  }
+}
+
+async function runPackagedActivity(input: {
+  executable: string; evidenceDir: string; launcher: string; credential: string; uid: number; gid: number;
+  home: string; wayland: string; socketPath: string; window: string; worktree: string; artifactHash: string;
+  commitSHAs: readonly string[]; database: string;
+  readArtifact: () => Promise<Uint8Array>; readState: () => Promise<ActivityMove.Snapshot>;
+}) {
+  const { exercisePackagedMonitor } = await import("./activity-packaged-ui.hosted")
+  const app = Bun.spawn([python, "-c", input.launcher, input.credential, String(input.uid), String(input.gid), input.executable,
+    "--ozone-platform=wayland", "--disable-gpu", "--remote-debugging-address=127.0.0.1", "--remote-debugging-port=0"], {
+    cwd: input.home, stdout: "inherit", stderr: "pipe", env: {
+      PATH: process.env.PATH, HOME: input.home, LANG: "C.UTF-8", DBUS_SESSION_BUS_ADDRESS: process.env.DBUS_SESSION_BUS_ADDRESS,
+      XDG_SESSION_TYPE: "wayland", XDG_RUNTIME_DIR: input.home, WAYLAND_DISPLAY: input.wayland, GDK_BACKEND: "wayland",
+      ORCHESTRA_INHERIT_CREDENTIALS: "0", ORCHESTRA_DISABLE_MODELS_FETCH: "1", ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "strict",
+      ORCHESTRA_ACTIVITY_CUSTODY_SOCKET: input.socketPath, ORCHESTRA_ACTIVITY_CUSTODY_FD: "42",
+    },
+  })
+  const diagnostics = { tail: "", port: undefined as string | undefined }
+  const stderr = (async () => {
+    for await (const chunk of app.stderr.pipeThrough(new TextDecoderStream())) {
+      diagnostics.tail = (diagnostics.tail + chunk).slice(-8_000)
+      diagnostics.port ??= /DevTools listening on ws:\/\/127\.0\.0\.1:(\d+)\//.exec(diagnostics.tail)?.[1]
+    }
+  })()
+  const source = join(input.worktree, ".orchestra-artifacts", input.artifactHash)
+  const destination = join(input.worktree, ".orchestra-artifacts-moved", input.artifactHash)
+  const initial = await lstat(source, { bigint: true })
+  const identity = `${initial.dev}:${initial.ino}`
+  const placements = ["Original", "Moved", "Moved", "Restored"] as const
+  const dialogEvidence: { mode: "cancel" | "confirm"; placement?: string; identity?: string }[] = []
+  try {
+    const port = await waitFor("isolated packaged Electron renderer endpoint", async () => {
+      if (app.exitCode !== null || app.signalCode !== null) throw new Error(`Packaged Desktop exited: ${diagnostics.tail}`)
+      return diagnostics.port
+    }, 120_000)
+    assert.equal(await processUID(app.pid), input.uid, "Packaged Desktop must run with the ordinary fixture UID")
+    const renderer = await exercisePackagedMonitor({
+      endpoint: `http://127.0.0.1:${port}`, evidenceDir: input.evidenceDir, artifactHash: input.artifactHash,
+      pairID: attestCopyPairID, commitSHAs: input.commitSHAs,
+      async nativeDialog(mode, trigger) {
+        const step = dialogEvidence.length
+        assert.equal(mode, step % 2 === 0 ? "cancel" : "confirm")
+        assert.ok(step < 6, "only the six selected native dialogs are expected")
+        await run("xdotool", ["windowfocus", "--sync", input.window])
+        const baseline = await westonFrame(input.window)
+        await trigger()
+        // Wait for the broker preview and the nested compositor to paint the real modal.
+        await delay(1_250)
+        let previous = baseline
+        await waitFor("packaged native dialog paint", async () => {
+          const frame = await westonFrame(input.window)
+          const painted = frame !== baseline && frame === previous
+          previous = frame
+          return painted
+        })
+        await run("xdotool", mode === "cancel" ? ["key", "Escape"] : ["key", "Tab", "Return"])
+        const placement = placements[step]
+        if (placement) {
+          await waitFor(`packaged artifact ${placement}`, async () => {
+            const state = await input.readState()
+            return state.items.find((item) => item.hash === input.artifactHash && item.state === placement)
+          })
+          const held = await lstat(placement === "Moved" ? destination : source, { bigint: true })
+          assert.equal(`${held.dev}:${held.ino}`, identity)
+          await assert.rejects(lstat(placement === "Moved" ? source : destination), { code: "ENOENT" })
+          assert.equal(createHash("sha256").update(await input.readArtifact()).digest("hex"), input.artifactHash)
+        }
+        dialogEvidence.push({ mode, ...(placement ? { placement, identity } : {}) })
+      },
+    })
+    assert.equal(dialogEvidence.length, 6)
+    const { Database } = await import("bun:sqlite")
+    const db = new Database(input.database, { readonly: true })
+    try {
+      const ledger = db.query("SELECT outcome, receipt FROM activity_artifact_move_attempt WHERE hash = ? ORDER BY started_at").all(input.artifactHash) as { outcome: string; receipt: string }[]
+      assert.deepEqual(ledger.map((item) => item.outcome), ["Moved", "Restored"])
+      const receipts = ledger.map((row) => JSON.parse(row.receipt) as ActivityMove.Receipt)
+      assert.ok(receipts.every((receipt) => receipt.reclaimedBytes === 0 && receipt.item.hash === input.artifactHash))
+      const attestations = db.query("SELECT receipt FROM activity_attestation_ledger").all() as { receipt: string }[]
+      assert.equal(attestations.length, 1)
+      const attestation = JSON.parse(attestations[0]!.receipt) as ActivityAttestation.Receipt
+      assert.equal(attestation.kind, "landed-commits")
+      assert.deepEqual(attestation.commitSHAs, input.commitSHAs)
+      const evidence = { sourceSHA: process.env.ACTIVITY_MOVE_SOURCE_SHA, desktopUID: input.uid, renderer, dialogEvidence, receipts, attestation }
+      await writeFile(process.env.ACTIVITY_MOVE_EVIDENCE_FILE!, JSON.stringify(evidence, null, 2) + "\n")
+      console.log("Packaged Activity Monitor: tab navigation, native Move/Restore and persisted attestation verified")
+    } finally {
+      db.close()
+    }
+  } finally {
+    if (app.exitCode === null && app.signalCode === null) app.kill("SIGTERM")
+    if (!await Promise.race([app.exited.then(() => true), delay(8_000, false, { ref: false })])) app.kill("SIGKILL")
+    await app.exited
+    await stderr
   }
 }
 
