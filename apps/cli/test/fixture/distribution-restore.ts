@@ -1,7 +1,13 @@
 import { createHash } from "node:crypto"
 import { copyFile, readdir, readFile, rename } from "node:fs/promises"
 import { basename, dirname, join } from "node:path"
+import { isDeepStrictEqual } from "node:util"
 import { Database } from "bun:sqlite"
+
+const holdInterrupted = "20261130000000_hold_interrupted_sessions"
+const legacySession = "ses_restore_proof"
+const legacyMessage = "msg_restore_proof"
+const legacyCall = "restore-proof-call"
 
 // The documented restore: move the live database and its sidecars aside, then
 // copy the migration backup onto the database path. The caller starts the same
@@ -21,23 +27,28 @@ export async function restoreIsolatedDatabase(file: string) {
 }
 
 // A fresh file records every migration inside the creating transaction and writes
-// no backup. Holding back the last single-table migration makes the next open of
-// this same file take the backup, then reapply that migration.
+// no backup. Hold back a supported migration so the next open takes a backup and
+// applies the release's actual migration to the isolated database.
 export async function holdBackLastMigration(file: string) {
   const db = new Database(file)
   try {
     const last = db.query("SELECT id FROM migration ORDER BY id DESC LIMIT 1").get() as { id: string } | null
     if (!last) throw new Error("ISOLATED_DB_MIGRATION_JOURNAL_EMPTY")
-    if (last.id === "20261130000000_hold_interrupted_sessions") {
-      // An empty execution history is identical before and after this data migration.
+    if (last.id === holdInterrupted) {
+      // Seed the pre-migration state only in a fresh distribution fixture.
       for (const table of ["session_message", "session_execution_attempt", "session_execution_state", "session_execution_tool"]) {
         const count = db.query(`SELECT count(*) AS count FROM "${table}"`).get() as { count: number }
         if (count.count !== 0) throw new Error(`ISOLATED_DB_MIGRATION_UNSUPPORTED_STATE: ${table}`)
       }
       db.transaction(() => {
-        db.run("INSERT INTO project (id, worktree, time_created, time_updated, sandboxes) VALUES ('restore-proof-project', '/restore-proof', 1, 1, '[]')")
-        db.run("INSERT INTO session (id, project_id, slug, directory, title, version, time_created, time_updated) VALUES ('restore-proof-session', 'restore-proof-project', 'restore-proof', '/restore-proof', 'Restore proof', '1', 1, 1)")
-        db.run("INSERT INTO session_message (id, session_id, type, time_created, time_updated, data, seq) VALUES (?, ?, 'assistant', 1, 1, ?, 1)", ['restore-proof-message', 'restore-proof-session', JSON.stringify({ content: [{ type: 'tool', id: 'restore-proof-call', name: 'bash', state: { status: 'running' } }] })])
+        const directory = dirname(file)
+        db.run("INSERT INTO project (id, worktree, time_created, time_updated, sandboxes) VALUES ('restore-proof-project', ?, 1, 1, '[]')", [directory])
+        db.run("INSERT INTO session (id, project_id, slug, directory, title, version, time_created, time_updated) VALUES (?, 'restore-proof-project', 'restore-proof', ?, 'Restore proof', '1', 1, 1)", [legacySession, directory])
+        db.run("INSERT INTO session_message (id, session_id, type, time_created, time_updated, data, seq) VALUES (?, ?, 'assistant', 1, 1, ?, 1)", [
+          legacyMessage,
+          legacySession,
+          JSON.stringify({ content: [{ type: "tool", id: legacyCall, name: "bash", state: { status: "running" } }] }),
+        ])
         db.run("DELETE FROM migration WHERE id = ?", [last.id])
       })()
       db.run("PRAGMA wal_checkpoint(TRUNCATE)")
@@ -63,12 +74,17 @@ export function isolatedMigrationApplied(file: string, id: string, table: string
   try {
     const migrated = db.query("SELECT id FROM migration WHERE id = ?").get(id) !== null
     const present = db.query("SELECT name FROM sqlite_master WHERE type = 'table' AND name = ?").get(table) !== null
-    if (id !== "20261130000000_hold_interrupted_sessions") return migrated && present
-    const attempt = db.query("SELECT id, session_id, phase, reason FROM session_execution_attempt WHERE id = 'legacy_restore-proof-session'").get()
-    const state = db.query("SELECT session_id, attempt_id FROM session_execution_state WHERE session_id = 'restore-proof-session'").get()
-    const tool = db.query("SELECT attempt_id, call_id, name, executor, assistant_message_id FROM session_execution_tool WHERE attempt_id = 'legacy_restore-proof-session'").get()
+    if (id !== holdInterrupted) return migrated && present
+    const attemptID = `legacy_${legacySession}`
+    const attempt = db.query("SELECT id, session_id, phase, reason FROM session_execution_attempt WHERE id = ?").get(attemptID)
+    const state = db.query("SELECT session_id, attempt_id FROM session_execution_state WHERE session_id = ?").get(legacySession)
+    const tool = db.query("SELECT attempt_id, call_id, name, executor, assistant_message_id FROM session_execution_tool WHERE attempt_id = ?").get(attemptID)
     if (!migrated && !attempt && !state && !tool) return false
-    if (migrated && present && JSON.stringify(attempt) === JSON.stringify({ id: 'legacy_restore-proof-session', session_id: 'restore-proof-session', phase: 'held', reason: 'legacy-tool-outcome-unknown' }) && JSON.stringify(state) === JSON.stringify({ session_id: 'restore-proof-session', attempt_id: 'legacy_restore-proof-session' }) && JSON.stringify(tool) === JSON.stringify({ attempt_id: 'legacy_restore-proof-session', call_id: 'restore-proof-call', name: 'bash', executor: 'orchestra', assistant_message_id: 'restore-proof-message' })) return true
+    if (migrated && present &&
+      isDeepStrictEqual(attempt, { id: attemptID, session_id: legacySession, phase: "held", reason: "legacy-tool-outcome-unknown" }) &&
+      isDeepStrictEqual(state, { session_id: legacySession, attempt_id: attemptID }) &&
+      isDeepStrictEqual(tool, { attempt_id: attemptID, call_id: legacyCall, name: "bash", executor: "orchestra", assistant_message_id: legacyMessage })
+    ) return true
     throw new Error("ISOLATED_DB_MIGRATION_EVIDENCE")
   } finally {
     db.close()

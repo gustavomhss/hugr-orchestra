@@ -396,7 +396,7 @@ test("same directory and MCP name stay isolated across profiles, including late 
     outcome: await completion.promise,
   })))
   for (const result of outcomes) {
-    if (result.outcome === "failed") expect(result.request.failure()?.errorText).toBeTruthy()
+    if (result.outcome === "failed") expect(result.request.failure()?.errorText).toMatch(/abort|cancel/i)
     if (result.outcome === "finished") expect((await result.request.response())?.status()).toBe(200)
   }
   page.off("requestfinished", finished)
