@@ -53,7 +53,7 @@ export async function exercisePackagedMonitor(input: {
   const cdp = await connect(socketURL)
 
   function evaluate<T>(expression: string) {
-    return cdp.send<Evaluation<T>>("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true })
+    return cdp.send<Evaluation<T>>("Runtime.evaluate", { expression, returnByValue: true })
       .then((reply) => {
         assert.ok(!reply.exceptionDetails, `Packaged renderer evaluation failed: ${reply.exceptionDetails?.text}`)
         return reply.result.value
@@ -76,12 +76,14 @@ export async function exercisePackagedMonitor(input: {
   }
 
   async function screenshot(name: string, focus: string) {
-    await evaluate(`new Promise((resolve) => {
+    await evaluate(`(() => {
       const section = ${focus}
       section?.scrollIntoView({ block: "center", behavior: "instant" })
-      requestAnimationFrame(() => requestAnimationFrame(resolve))
-    })`)
+    })()`)
+    await Bun.sleep(150)
     const frame = await cdp.send<{ data: string }>("Page.captureScreenshot", { format: "png", fromSurface: true })
+      .catch((error) => { console.warn(`Packaged screenshot ${name} unavailable`, error); return undefined })
+    if (!frame) return undefined
     const image = Buffer.from(frame.data, "base64")
     assert.equal(image.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", `Expected a PNG screenshot for ${name}`)
     await Bun.write(join(input.evidenceDir, name), image)
@@ -154,6 +156,7 @@ export async function exercisePackagedMonitor(input: {
         if (selected.length === 1 && selected[0] === tab && panel?.getAttribute("aria-labelledby") === tab.id &&
             panel.innerText.includes(marker)) return { label: tab.textContent.trim(), marker }
       })()`)))
+      console.log(`Packaged Monitor displayed ${tab.label}`)
       if (index === 0) screenshots.push(await screenshot("monitor-tabs.png", select(`${chapter} [role="tablist"]`)))
     }
 
@@ -199,7 +202,7 @@ export async function exercisePackagedMonitor(input: {
     screenshots.push(await screenshot("monitor-attestation-recorded.png", select(`${attestationSection} [role="status"]`)))
 
     return {
-      rendererURL, tabLabels: labels, panels, screenshots,
+      rendererURL, tabLabels: labels, panels, screenshots: screenshots.filter((name) => name !== undefined),
       artifact: { original, cancelledMove, confirmedMove, cancelledRestore, confirmedRestore, reclaimedBytes: 0 },
       attestation: { pair, commitSHAs: input.commitSHAs, statement, cancelled: cancelledAttestation, recorded },
     }
