@@ -55,6 +55,9 @@ const exercise = Effect.fn("HostedCodeReviewRequest.exercise")(function* (direct
   const source = path.join(directory, "source.ts")
   yield* command("init", "-q", "-b", "dev")
   yield* Effect.promise(() => writeFile(source, "export const value = 1\n"))
+  yield* Effect.promise(() => writeFile(path.join(directory, "package.json"), JSON.stringify({
+    name: "review-fixture", scripts: { "test:ci": "exit 98" },
+  })))
   yield* command("add", "-A")
   yield* command("commit", "-q", "-m", "baseline")
   const base = yield* command("rev-parse", "HEAD")
