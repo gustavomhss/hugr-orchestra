@@ -201,7 +201,7 @@ test("the host binding pages the retained run, reads the repository, and probes 
         sessionID: verifyID,
         role: "verifier",
         retained: `review:${retainedID}/retained.json`,
-        offered: { c1: ["probe:test"] },
+        offered: { c1: ["quote", "probe:test"] },
         cap: 2,
       })
       if (!verifier.probe) throw new Error(verifier.probeUnavailable ?? "verifier binding has no scratch copy")
@@ -213,6 +213,11 @@ test("the host binding pages the retained run, reads the repository, and probes 
       const duplicate = yield* Effect.scoped(ReviewTools.bind(verifyID, verifier)).pipe(Effect.exit)
       expect(Exit.isFailure(duplicate)).toBe(true)
       expect(JSON.stringify(duplicate)).toContain("already bound")
+      expect(yield* settle(verifyID, "review_probe", { candidate: "c1", option: "quote", target: {} })).toEqual({
+        type: "error",
+        value: "review_probe accepts executable probe: options. For quote, read the source and cite it in the verifier return.",
+      })
+      expect(verifier.probe.ledger.observed).toEqual([])
       // Closing the refused overlapping scope must leave the first scope's actual tools available.
       const probed = yield* settle(verifyID, "review_probe", {
         candidate: "c1",
