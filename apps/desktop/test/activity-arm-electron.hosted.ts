@@ -785,7 +785,10 @@ async function runPackagedActivity(input: {
       if (!run) continue
       for (const name of ["main.log", "server.log", "renderer.log"]) {
         const body = await readFile(join(logs, run, name), "utf8").catch(() => undefined)
-        if (body) console.error(`Packaged Desktop ${name}`, redactLog(body.split("\n").slice(-26).join("\n")))
+        if (!body) continue
+        const lines = body.split("\n")
+        const startup = name === "main.log" ? lines.slice(0, 15) : []
+        console.error(`Packaged Desktop ${name}`, redactLog([...new Set([...startup, ...lines.slice(-26)])].join("\n")))
       }
     }
     throw error

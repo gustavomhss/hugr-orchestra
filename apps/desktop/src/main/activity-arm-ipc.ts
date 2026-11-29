@@ -75,8 +75,10 @@ export function registerActivityArmIpc(deps: {
     openActivityRestore?: () => ActivityRestoreClient | undefined
   } | undefined
 }) {
+  // Only actions that can open a native confirmation share this gate. Tabs load snapshots concurrently.
   const pending = new Set<number>()
   async function withMoveClient<Result>(event: IpcMainInvokeEvent, serverURL: unknown,
+    confirmation: boolean,
     run: (client: ActivityMoveClient, win: InstanceType<typeof deps.BrowserWindow>, signal: AbortSignal,
       current: () => boolean) => Promise<Result | undefined>) {
     const owned = deps.getOwned()
@@ -84,13 +86,13 @@ export function registerActivityArmIpc(deps: {
     const frame = event.senderFrame
     if (process.platform !== "linux" || !owned || typeof serverURL !== "string" || serverURL !== owned.url ||
       !win || win.isDestroyed() || win.webContents !== event.sender || !frame || frame !== event.sender.mainFrame ||
-      !isRendererOrigin(frame.url, deps.rendererDevURL) || pending.has(event.sender.id)) return undefined
+      !isRendererOrigin(frame.url, deps.rendererDevURL) || (confirmation && pending.has(event.sender.id))) return undefined
     const client = owned.openActivityMove?.()
     if (!client) return undefined
     const controller = new AbortController()
     const invalidate = () => controller.abort()
     const frameURL = frame.url
-    pending.add(event.sender.id)
+    if (confirmation) pending.add(event.sender.id)
     event.sender.on("did-start-navigation", invalidate)
     event.sender.on("destroyed", invalidate)
     const current = () => !controller.signal.aborted && client.isCurrent() && !win.isDestroyed() && !event.sender.isDestroyed() &&
@@ -104,13 +106,13 @@ export function registerActivityArmIpc(deps: {
     } finally {
       event.sender.removeListener("did-start-navigation", invalidate)
       event.sender.removeListener("destroyed", invalidate)
-      pending.delete(event.sender.id)
+      if (confirmation) pending.delete(event.sender.id)
     }
   }
   deps.ipcMain.handle("activity-read-move", (event, serverURL: unknown, cursor: unknown) => {
     const decoded = ActivityMove.decodeStateRequest(cursor === undefined ? {} : { cursor })
     if (Option.isNone(decoded)) return undefined
-    return withMoveClient(event, serverURL, async (client, _win, signal, current) => {
+    return withMoveClient(event, serverURL, false, async (client, _win, signal, current) => {
       const snapshot = await client.read(decoded.value, signal)
       return current() ? snapshot : undefined
     })
@@ -118,7 +120,7 @@ export function registerActivityArmIpc(deps: {
   deps.ipcMain.handle("activity-move-item", (event, serverURL: unknown, request: unknown) => {
     const decoded = ActivityMove.decodePreviewRequest(request)
     if (Option.isNone(decoded)) return undefined
-    return withMoveClient<ActivityMove.Receipt | "unconfirmed">(event, serverURL, async (client, win, signal, current) => {
+    return withMoveClient<ActivityMove.Receipt | "unconfirmed">(event, serverURL, true, async (client, win, signal, current) => {
       const preview = await client.preview(decoded.value, signal)
       const item = preview?.item
       if (!current() || !preview || preview.expiresAt <= Date.now() || preview.direction !== decoded.value.direction ||
@@ -143,6 +145,7 @@ export function registerActivityArmIpc(deps: {
   async function withRestoreClient<Result>(
     event: IpcMainInvokeEvent,
     serverURL: unknown,
+    confirmation: boolean,
     run: (client: ActivityRestoreClient, win: InstanceType<typeof deps.BrowserWindow>, signal: AbortSignal,
       current: () => boolean) => Promise<Result | undefined>,
   ) {
@@ -151,14 +154,14 @@ export function registerActivityArmIpc(deps: {
     const frame = event.senderFrame
     if (process.platform !== "linux" || !owned || typeof serverURL !== "string" || serverURL !== owned.url ||
       !win || win.isDestroyed() || win.webContents !== event.sender || !frame || frame !== event.sender.mainFrame ||
-      !isRendererOrigin(frame.url, deps.rendererDevURL) || pending.has(event.sender.id)) return undefined
+      !isRendererOrigin(frame.url, deps.rendererDevURL) || (confirmation && pending.has(event.sender.id))) return undefined
     const client = owned.openActivityRestore?.()
     if (!client) return undefined
     const controller = new AbortController()
     const invalidate = () => controller.abort()
     const senderID = event.sender.id
     const frameURL = frame.url
-    pending.add(senderID)
+    if (confirmation) pending.add(senderID)
     event.sender.on("did-start-navigation", invalidate)
     event.sender.on("destroyed", invalidate)
     const current = () => !controller.signal.aborted && client.isCurrent() && !win.isDestroyed() && !event.sender.isDestroyed() &&
@@ -172,13 +175,13 @@ export function registerActivityArmIpc(deps: {
     } finally {
       event.sender.removeListener("did-start-navigation", invalidate)
       event.sender.removeListener("destroyed", invalidate)
-      pending.delete(senderID)
+      if (confirmation) pending.delete(senderID)
     }
   }
   deps.ipcMain.handle("activity-read-restore", (event, serverURL: unknown, request: unknown) => {
     const decoded = request === undefined ? Option.some(undefined) : ActivityRestore.decodeRequest(request)
     if (Option.isNone(decoded)) return undefined
-    return withRestoreClient(event, serverURL, async (client, _win, signal, current) => {
+    return withRestoreClient(event, serverURL, false, async (client, _win, signal, current) => {
       const state = await client.read(decoded.value, signal)
       return current() ? state : undefined
     })
@@ -188,7 +191,7 @@ export function registerActivityArmIpc(deps: {
     if (Option.isNone(decoded)) return undefined
     const matches = (item: ActivityRestore.Request) => item.approvalID === decoded.value.approvalID &&
       item.targetID === decoded.value.targetID && item.generation === decoded.value.generation
-    return withRestoreClient<ActivityRestore.Attempt>(event, serverURL, async (client, win, signal, current) => {
+    return withRestoreClient<ActivityRestore.Attempt>(event, serverURL, true, async (client, win, signal, current) => {
       const state = await client.read(decoded.value, signal)
       const row = state?.rows.find(matches)
       if (!current() || !row || row.outcome !== "Out") return undefined
@@ -219,10 +222,9 @@ export function registerActivityArmIpc(deps: {
     const frame = event.senderFrame
     if (!owned || typeof serverURL !== "string" || serverURL !== owned.url || !win || win.isDestroyed() ||
       win.webContents !== event.sender || !frame || frame !== event.sender.mainFrame ||
-      !isRendererOrigin(frame.url, deps.rendererDevURL) || pending.has(event.sender.id)) return undefined
+      !isRendererOrigin(frame.url, deps.rendererDevURL)) return undefined
     const client = owned.openActivityApply?.()
     if (!client) return undefined
-    pending.add(event.sender.id)
     const controller = new AbortController()
     const invalidate = () => controller.abort()
     const frameURL = frame.url
@@ -240,7 +242,6 @@ export function registerActivityArmIpc(deps: {
     } finally {
       event.sender.removeListener("did-start-navigation", invalidate)
       event.sender.removeListener("destroyed", invalidate)
-      pending.delete(event.sender.id)
     }
   })
   deps.ipcMain.handle("activity-apply-quarantine", async (event: IpcMainInvokeEvent, serverURL: unknown, request: unknown) => {
@@ -302,10 +303,9 @@ export function registerActivityArmIpc(deps: {
     const frame = event.senderFrame
     if (process.platform !== "linux" || !owned || typeof serverURL !== "string" || serverURL !== owned.url || !win || win.isDestroyed() ||
       win.webContents !== event.sender || !frame || frame !== event.sender.mainFrame ||
-      !isRendererOrigin(frame.url, deps.rendererDevURL) || pending.has(event.sender.id)) return undefined
+      !isRendererOrigin(frame.url, deps.rendererDevURL)) return undefined
     const client = owned.openActivityArm()
     if (!client) return undefined
-    pending.add(event.sender.id)
     const controller = new AbortController()
     const invalidate = () => controller.abort()
     const frameURL = frame.url
@@ -323,7 +323,6 @@ export function registerActivityArmIpc(deps: {
     } finally {
       event.sender.removeListener("did-start-navigation", invalidate)
       event.sender.removeListener("destroyed", invalidate)
-      pending.delete(event.sender.id)
     }
   })
   deps.ipcMain.handle("activity-arm-quarantine", async (event: IpcMainInvokeEvent, serverURL: unknown, request: unknown) => {
@@ -384,10 +383,9 @@ export function registerActivityArmIpc(deps: {
     const frame = event.senderFrame
     if (!owned || typeof serverURL !== "string" || serverURL !== owned.url ||
       !win || win.isDestroyed() || win.webContents !== event.sender || !frame || frame !== event.sender.mainFrame ||
-      !isRendererOrigin(frame.url, deps.rendererDevURL) || pending.has(event.sender.id)) return undefined
+      !isRendererOrigin(frame.url, deps.rendererDevURL)) return undefined
     const client = owned.openActivityEmpty()
     if (!client) return undefined
-    pending.add(event.sender.id)
     const controller = new AbortController()
     const invalidate = () => controller.abort()
     const frameURL = frame.url
@@ -405,7 +403,6 @@ export function registerActivityArmIpc(deps: {
     } finally {
       event.sender.removeListener("did-start-navigation", invalidate)
       event.sender.removeListener("destroyed", invalidate)
-      pending.delete(event.sender.id)
     }
   })
   deps.ipcMain.handle("activity-stop-query-available", async (event: IpcMainInvokeEvent, serverURL: unknown) => {
@@ -573,10 +570,9 @@ export function registerActivityArmIpc(deps: {
     const frame = event.senderFrame
     if (!owned || typeof serverURL !== "string" || serverURL !== owned.url || Option.isNone(decoded) ||
       !win || win.isDestroyed() || win.webContents !== event.sender || !frame || frame !== event.sender.mainFrame ||
-      !isRendererOrigin(frame.url, deps.rendererDevURL) || pending.has(event.sender.id)) return undefined
+      !isRendererOrigin(frame.url, deps.rendererDevURL)) return undefined
     const client = owned.openActivityFreeze()
     if (!client) return undefined
-    pending.add(event.sender.id)
     const controller = new AbortController()
     const invalidate = () => controller.abort()
     const frameURL = frame.url
@@ -594,7 +590,6 @@ export function registerActivityArmIpc(deps: {
     } finally {
       event.sender.removeListener("did-start-navigation", invalidate)
       event.sender.removeListener("destroyed", invalidate)
-      pending.delete(event.sender.id)
     }
   })
   deps.ipcMain.handle("activity-freeze-member", async (event: IpcMainInvokeEvent, serverURL: unknown, request: unknown) => {
