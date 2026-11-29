@@ -610,7 +610,8 @@ const main = Effect.gen(function* () {
   }
   const first = windows[0]
   if (!first || (process.platform === "linux" && first.isVisible())) afterFirstShow()
-  else first.once(process.platform === "linux" ? "show" : "ready-to-show", afterFirstShow)
+  else if (process.platform === "linux") first.once("show", afterFirstShow)
+  else first.once("ready-to-show", afterFirstShow)
 
   // Returning would interrupt the sidecar boot, which is a child fiber of this one.
   yield* Fiber.await(loadingTask)
