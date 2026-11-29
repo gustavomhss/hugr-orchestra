@@ -2,6 +2,35 @@
 
 Maestro tests each card before it lands. The merge queue is being built in steps; this page grows with it.
 
+## Scoped CI receipts
+
+`ci_run` derives a coverage plan from the card's exact tree and the base-owned CI contract. For a `{package}`
+command, each affected workspace needs a passing receipt; selecting an unrelated package cannot satisfy the plan.
+The receipt records the selected test files, package, base and plan digest. A documentation-only change records the
+explicit `none: no workspace package affected` result. Global paths require every testable workspace. Queue admission
+recomputes the plan on the PR tree; receipts for another tree, base or contract do not prove its obligations.
+
+A workflow must opt into exact dispatch identity before it can satisfy `scoped.workflows`. Configure each supported
+workflow in `scoped.receipts`, for example:
+
+```json
+{
+  "scoped": {
+    "workflows": ["typecheck.yml"],
+    "receipts": {
+      "typecheck.yml": { "input": "orchestra_request", "jobs": ["typecheck"] }
+    }
+  }
+}
+```
+
+The workflow declares that optional string input and uses its exact value as `run-name` for these dispatches. Other
+dispatches can retain their normal title. `jobs` lists the exact required job names, including each expected matrix
+member. An unsupported workflow is reported as unprovable without sending an input it did not declare. A previous
+run on the same SHA is never implicitly reused. The retained receipt identifies the request, scope digest, source
+commit, run ID, attempt and completed jobs. A rerun is reconciled before queue admission and remains pending until
+its own jobs have settled. Older checks without receipts must be run again to establish this evidence.
+
 ## Tell Maestro how your project runs CI
 
 Put `.orchestra/ci.json` on your base branch. Maestro reads it from there, so a change to it goes through a PR like
@@ -10,7 +39,11 @@ any other change.
 ```json
 {
   "base": "dev",
-  "scoped": { "tests": "bun run test:ci {package} {files}", "workflows": ["typecheck.yml"] },
+  "scoped": {
+    "tests": "bun run test:ci {package} {files}",
+    "workflows": ["typecheck.yml"],
+    "receipts": { "typecheck.yml": { "input": "orchestra_request", "jobs": ["typecheck"] } }
+  },
   "full": { "label": "epic", "checks": ["typecheck", "test"] },
   "bundle": { "size": 4, "max": 16, "waitMinutes": 45, "onBaseMoved": "retest" },
   "budget": { "jobs": 20 },

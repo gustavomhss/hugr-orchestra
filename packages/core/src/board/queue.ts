@@ -7,6 +7,7 @@ import { and, asc, desc, eq, inArray, isNotNull, isNull, ne, notInArray } from "
 import { Clock, Effect } from "effect"
 import { Board } from "@orchestra/schema/board"
 import { BoardCi } from "./ci"
+import { plan } from "./ci-scope"
 import { BoardLedger } from "./ledger"
 import {
   BoardAttemptTable,
@@ -128,6 +129,8 @@ export function make(deps: Deps) {
     const directory = found.success.directory
     const contract = yield* deps.contract(directory, project).pipe(Effect.mapError((error) => new RefusedError({ message: error.message })))
     const pr = yield* head(directory, project.github_repo, issue.pr_number)
+    const scope = yield* plan(deps, directory, pr.tree, pr.sha, contract)
+    yield* BoardCi.make(deps).workflows({ project, issue, terms: contract, dispatch: false, notes: [] })
     const checks = yield* deps.quiet((tx) =>
       tx
         .select()
@@ -135,7 +138,7 @@ export function make(deps: Deps) {
         .where(and(eq(BoardCheckTable.issue_id, issue.id), eq(BoardCheckTable.tree_sha, pr.tree)))
         .all(),
     )
-    const state = BoardCi.state(checks, contract)
+    const state = BoardCi.state(checks, contract, scope)
     if (state === "scoped-red") return yield* new RefusedError({ message: `${ref} is scoped-red on its PR head; fix it before queueing.` })
     const required = contract.scoped.tests !== null || contract.scoped.workflows.length > 0
     if (required && state !== "scoped-green")

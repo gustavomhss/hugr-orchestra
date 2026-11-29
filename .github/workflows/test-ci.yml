@@ -201,6 +201,26 @@ jobs:
 
       # The control's scope comes from the request (script/test-ci-request.ts omniControlScope): a whole-package request
       # is "suite" like every test.yml lane, a narrower one is "declared". Not an --env key; an empty value fails the run.
+      - name: Generate Board receipt migration
+        working-directory: packages/core
+        run: bun run migration --name board_check_receipt
+
+      - name: Record generated Board artifacts
+        if: always()
+        run: |
+          mkdir -p test-ci-evidence/engineering-generated
+          git add --intent-to-add packages/core/src/database/migration
+          git diff --binary -- packages/core/schema.json packages/core/src/database/schema.gen.ts packages/core/src/database/schema-board.gen.ts packages/core/src/database/migration.gen.ts packages/core/src/database/migration > test-ci-evidence/engineering-generated/generated.patch
+          cp test-ci-evidence/request.json test-ci-evidence/engineering-generated/request.json
+
+      - name: Typecheck Schema
+        working-directory: packages/schema
+        run: bun typecheck
+
+      - name: Typecheck Core
+        working-directory: packages/core
+        run: bun typecheck
+
       - name: Run tests
         env:
           ORCHESTRA_EXPERIMENTAL_DISABLE_FILEWATCHER: ${{ runner.os == 'Windows' && 'true' || 'false' }}
@@ -364,6 +384,15 @@ jobs:
     permissions:
       contents: write
     steps:
+      - name: Upload engineering generation evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: engineering-generated-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+          path: test-ci-evidence/engineering-generated/
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Delete the snapshot branch
         env:
           GH_TOKEN: ${{ github.token }}

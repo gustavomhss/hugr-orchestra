@@ -1,0 +1,13 @@
+{
+  "package": "core",
+  "directory": "packages/core",
+  "packageSelector": "packages/core",
+  "runner": "bun",
+  "args": [
+    "test/board-ci.test.ts",
+    "test/board-queue.test.ts",
+    "--timeout",
+    "120000"
+  ],
+  "env": {}
+}

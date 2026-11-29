@@ -19,6 +19,28 @@ import { AbsolutePath } from "@orchestra/core/schema"
 import { git } from "./fixture/git"
 import { testEffect } from "./lib/effect"
 
+type WorkflowRun = { id: number; head_sha: string; display_title: string; run_attempt: number; status: string; conclusion: string | null; html_url: string }
+const remotes = new Map<string, {
+  sha: string; tree: string; titles: string[]; runs: WorkflowRun[];
+  jobs: Array<{ id: number; name: string; status: string; conclusion: string | null }>
+}>()
+
+const gh = (args: ReadonlyArray<string>) => Effect.sync(() => {
+  const repo = args[0] === "api" ? args[1]?.split("/").slice(1, 3).join("/") : args[args.indexOf("-R") + 1]
+  const remote = repo ? remotes.get(repo) : undefined
+  if (!remote) return { exitCode: 1, stdout: "", stderr: "unknown repository" }
+  const response = (value: unknown) => ({ exitCode: 0, stdout: JSON.stringify(value), stderr: "" })
+  if (args[0] === "workflow") {
+    remote.titles.push((args[args.indexOf("-f") + 1] ?? "").split("=").slice(1).join("="))
+    return response({})
+  }
+  if (args[1]?.includes("/branches/")) return response({ commit: { sha: remote.sha, commit: { tree: { sha: remote.tree } } } })
+  if (args[1]?.includes("/workflows/")) return response({ workflow_runs: remote.runs })
+  if (args[1]?.includes("/jobs?")) return response({ total_count: remote.jobs.length, jobs: remote.jobs })
+  const id = Number(args[1]?.split("/").at(-1))
+  return response(remote.runs.find((run) => run.id === id) ?? {})
+})
+
 // What turbo would report as the card's affected packages; a test sets it before it runs ci_run.
 let touched: ReadonlyArray<string> | undefined = []
 
@@ -29,7 +51,7 @@ const it = testEffect(
       Board.node,
       makeGlobalNode({
         service: Board.Service,
-        layer: Board.layerWith({ affected: () => Effect.sync(() => touched) }),
+        layer: Board.layerWith({ affected: () => Effect.sync(() => touched), gh }),
         deps: [Database.node, EventV2.node, Credential.node, AppProcess.node, Global.node],
       }),
     ],
@@ -112,13 +134,88 @@ describe("BoardCi", () => {
       touched = []
       yield* write(card.worktree, "package.json", "{}\n")
       const global = yield* board.ciRun({ project: "CID", issue: 1 }).pipe(Effect.exit)
-      expect(JSON.stringify(global)).toContain("it changes the whole repository")
+      expect(JSON.stringify(global)).toContain("verified affected-package plan")
 
       touched = undefined
       yield* Effect.promise(() => fs.rm(path.join(card.worktree, "package.json")))
       const unknown = yield* board.ciRun({ project: "CID", issue: 1 }).pipe(Effect.exit)
       expect(JSON.stringify(unknown)).toContain("turbo could not tell")
       touched = []
+    }),
+  )
+
+  it.live("every affected package needs a receipt and an unrelated package cannot claim coverage", () =>
+    Effect.gen(function* () {
+      const board = yield* Board.Service
+      const card = yield* repository("CIP", { scoped: { tests: "bun check.ts {package} {files}" }, merge: "merge" })
+      yield* board.project({ key: "CIP", name: "Complete scope", repo: card.directory, reason: "Start." })
+      yield* board.issue({ project: "CIP", title: "Two packages", branch: "card-1", reason: "Plan." })
+      yield* write(card.worktree, "verdict", "pass\n")
+      touched = ["@orchestra/core", "@orchestra/server"]
+      const first = yield* board.ciRun({ project: "CIP", issue: 1, package: "core", files: ["test/core.test.ts"] })
+      expect(first.state).toBeNull()
+      expect(first.checks[0]?.receipt).toMatchObject({ kind: "scoped", package: "@orchestra/core", required: ["@orchestra/core", "@orchestra/server"] })
+      const wrong = yield* board.ciRun({ project: "CIP", issue: 1, package: "unrelated" }).pipe(Effect.exit)
+      expect(JSON.stringify(wrong)).toContain("does not identify one required CI obligation")
+      const complete = yield* board.ciRun({ project: "CIP", issue: 1, package: "server", files: ["test/server.test.ts"] })
+      expect(complete.state).toBe("scoped-green")
+      expect(complete.checks).toHaveLength(2)
+      touched = []
+    }),
+  )
+
+  it.live("a prior partial run never satisfies a full dispatch, and reruns retain attempt identity", () =>
+    Effect.gen(function* () {
+      const board = yield* Board.Service
+      const card = yield* repository("CIW", { scoped: { workflows: ["typecheck.yml"], receipts: { "typecheck.yml": { input: "orchestra_request", jobs: ["typecheck"] } } }, merge: "merge" })
+      yield* board.project({ key: "CIW", name: "Workflow identity", repo: card.directory, github_repo: "acme/CIW", reason: "Start." })
+      yield* board.issue({ project: "CIW", title: "Full check", branch: "card-1", reason: "Plan." })
+      const sha = (yield* Effect.promise(() => fs.readFile(path.join(card.directory, ".git", "refs", "heads", "card-1"), "utf8"))).trim()
+      const tree = (yield* board.ciRun({ project: "CIW", issue: 1, run: false })).tree
+      const run: WorkflowRun = { id: 10, head_sha: sha, display_title: "partial core check", run_attempt: 1, status: "completed", conclusion: "success", html_url: "https://github.com/acme/CIW/actions/runs/10" }
+      const remote = { sha, tree, titles: [] as string[], runs: [run], jobs: [{ id: 1, name: "typecheck", status: "completed", conclusion: "success" as string | null }] }
+      remotes.set("acme/CIW", remote)
+      const sent = yield* board.ciRun({ project: "CIW", issue: 1 })
+      expect(sent.state).toBeNull()
+      expect(remote.titles).toHaveLength(1)
+      expect(remote.titles[0]).toMatch(/^orchestra-ci:bck_.*:[a-f0-9]{64}$/)
+      const waiting = yield* board.ciRun({ project: "CIW", issue: 1, run: false })
+      expect(waiting.state).toBeNull()
+      expect(waiting.checks[0]?.url).toBeNull()
+      const actual = { ...run, id: 20, display_title: remote.titles[0]!, html_url: "https://github.com/acme/CIW/actions/runs/20" }
+      remote.runs.push(actual)
+      const passed = yield* board.ciRun({ project: "CIW", issue: 1, run: false })
+      expect(passed.state).toBe("scoped-green")
+      expect(passed.checks[0]?.receipt).toMatchObject({ runId: 20, runAttempt: 1, workflowSha: sha })
+      actual.run_attempt = 2
+      actual.status = "in_progress"
+      actual.conclusion = null
+      const retrying = yield* board.ciRun({ project: "CIW", issue: 1, run: false })
+      expect(retrying.state).toBeNull()
+      expect(retrying.checks[0]?.url?.endsWith("/attempts/2")).toBe(true)
+      actual.status = "completed"
+      actual.conclusion = "failure"
+      remote.jobs[0]!.conclusion = "failure"
+      const failed = yield* board.ciRun({ project: "CIW", issue: 1, run: false })
+      expect(failed.state).toBe("scoped-red")
+      expect(failed.checks[0]?.receipt).toMatchObject({ runId: 20, runAttempt: 2 })
+      remotes.delete("acme/CIW")
+    }),
+  )
+
+  it.live("a consumer workflow without receipt support is not sent an undeclared input", () =>
+    Effect.gen(function* () {
+      const board = yield* Board.Service
+      const card = yield* repository("CIU", { scoped: { workflows: ["legacy.yml"] }, merge: "merge" })
+      yield* board.project({ key: "CIU", name: "Unsupported", repo: card.directory, github_repo: "acme/CIU", reason: "Start." })
+      yield* board.issue({ project: "CIU", title: "Check", branch: "card-1", reason: "Plan." })
+      const remote = { sha: "a".repeat(40), tree: "b".repeat(40), titles: [] as string[], runs: [], jobs: [] }
+      remotes.set("acme/CIU", remote)
+      const result = yield* board.ciRun({ project: "CIU", issue: 1 })
+      expect(result.state).toBeNull()
+      expect(result.notes.join(" ")).toContain("no dispatch receipt capability")
+      expect(remote.titles).toEqual([])
+      remotes.delete("acme/CIU")
     }),
   )
 
