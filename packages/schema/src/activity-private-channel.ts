@@ -14,6 +14,7 @@ export const restorePreviewPath = `${mount}/restore-preview`
 export const restoreConfirmPath = `${mount}/restore-confirm`
 export const stopPreviewPath = `${mount}/stop-preview`
 export const stopConfirmPath = `${mount}/stop-confirm`
+export const stopQueryHumanPath = `${mount}/stop-query-human`
 export const emptyPreviewPath = `${mount}/empty-preview`
 export const emptyConfirmPath = `${mount}/empty-confirm`
 export const emptyStatePath = `${mount}/empty-state`
@@ -53,7 +54,7 @@ export function applyNonce() {
 
 type Direction = "probe-request" | "probe-response"
 export type ArmDirection = "arm-request" | "arm-response"
-export type ArmPath = typeof inspectArmPath | typeof previewPath | typeof confirmPath | typeof stopPreviewPath | typeof stopConfirmPath |
+export type ArmPath = typeof inspectArmPath | typeof previewPath | typeof confirmPath | typeof stopPreviewPath | typeof stopConfirmPath | typeof stopQueryHumanPath |
   typeof applyStatePath | typeof applyPreviewPath | typeof applyConfirmPath |
   typeof restoreStatePath | typeof restorePreviewPath | typeof restoreConfirmPath |
   typeof emptyPreviewPath | typeof emptyConfirmPath | typeof emptyStatePath |
