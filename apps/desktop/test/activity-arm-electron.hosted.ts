@@ -11,6 +11,13 @@ import type { ActivityRestore } from "@orchestra/schema/activity-restore"
 import type { ActivityEmpty } from "@orchestra/schema/activity-empty"
 import { ActivityPrivateChannel } from "@orchestra/schema/activity-private-channel"
 import type { MessageBoxOptions } from "electron"
+import { Effect, Layer } from "effect"
+import { ActivityCustodyProvision } from "@orchestra/core/activity-custody-provision"
+import { ActivityActionLedger } from "@orchestra/core/activity-action-ledger"
+import { Database } from "@orchestra/core/database/database"
+import { LayerNode } from "@orchestra/core/effect/layer-node"
+import { Omni } from "@orchestra/core/omni"
+import { AppProcess } from "@orchestra/core/process"
 
 const desktop = process.cwd()
 const projectID = "activity-fixture"
@@ -150,6 +157,36 @@ async function parent() {
     await writeFile(manifest, JSON.stringify([{ projectID, repository: "repository", worktree: "../outside/sibling" }]), { mode: 0o600 })
     await refuseBroker("custody must refuse an outside-root registration")
     await writeFile(manifest, JSON.stringify([{ projectID, repository: "repository", worktree: "worktree" }]))
+    const headProcess = Bun.spawn(["git", "-C", worktree, "rev-parse", "--verify", "HEAD"], { stdout: "pipe", stderr: "pipe" })
+    const head = (await new Response(headProcess.stdout).text()).trim()
+    assert.equal(await headProcess.exited, 0)
+    assert.match(head, /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/)
+    Omni.configure(Omni.locate())
+    const admission = await Effect.runPromise(Effect.gen(function* () {
+      const database = yield* Database.Service
+      const processService = yield* AppProcess.Service
+      const config = yield* ActivityCustodyProvision.read(root, processService)
+      yield* ActivityCustodyProvision.install(database, config.registrations)
+      const registrationID = config.registrations[0]!.registrationID
+      const result = yield* ActivityCustodyProvision.admitCheckout({
+        root, registrationID, commitSHAs: [head],
+      }, database, processService)
+      if (!result) throw new Error("The exact registered checkout commit was not admitted")
+      const ledger = yield* ActivityActionLedger.make
+      const captured = yield* ledger.capture("attest", [{ targetID: result.target.targetID, generation: result.target.generation }])
+      return { registrationID, result, captured }
+    }).pipe(Effect.provide(Layer.merge(
+      Database.layerFromPath(join(root, "admission.sqlite")), LayerNode.compile(AppProcess.node),
+    )), Effect.scoped))
+    assert.equal(admission.result.target.owner, projectID)
+    assert.equal(admission.result.target.members[0], admission.registrationID)
+    assert.equal(admission.result.head, head)
+    assert.deepEqual(admission.result.commitSHAs, [head])
+    assert.deepEqual(admission.result.copyWitness, {
+      state: "unavailable", reason: "independent-copy-witness-not-provisioned",
+    })
+    assert.equal(admission.result.approvalEligible, false)
+    assert.equal(admission.captured, undefined, "checkout admission without copy evidence cannot authorize attestation")
     await run("git", ["-C", main, "config", "filter.activity.clean", "tee .activity-filter-ran"])
     await refuseBroker("custody must refuse repository-configured commands")
     await run("git", ["-C", main, "config", "--unset", "filter.activity.clean"])
