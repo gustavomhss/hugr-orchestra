@@ -180,6 +180,8 @@ async function parent() {
     )), Effect.scoped))
     assert.equal(admission.result.target.owner, projectID)
     assert.equal(admission.result.target.members[0], admission.registrationID)
+    assert.equal(admission.result.directory, "worktrees/worktree")
+    assert.equal(admission.result.target.label, admission.result.directory)
     assert.equal(admission.result.head, head)
     assert.deepEqual(admission.result.commitSHAs, [head])
     assert.deepEqual(admission.result.copyWitness, {
