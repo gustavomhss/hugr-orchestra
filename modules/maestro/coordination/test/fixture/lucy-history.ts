@@ -15,7 +15,7 @@ export const request = (requestID: string, profile = "audit") => ({
 })
 
 /** Only provider transport is scripted; calls settle in the real registered native Session runner. */
-export function script(calls: readonly Call[] | (() => readonly Call[]), before: Effect.Effect<void> = Effect.void,
+export function script(calls: readonly Call[] | ((brief: string) => readonly Call[]), before: Effect.Effect<void> = Effect.void,
   options: { readonly at?: "entry" | "lens" | "verify"; readonly quote?: boolean } = {}) {
   const started = new Set<string>()
   const stream: NonNullable<Controls["stream"]> = (log, modelRequest) => {
@@ -24,7 +24,7 @@ export function script(calls: readonly Call[] | (() => readonly Call[]), before:
     started.add(log.sessionID)
     return Stream.unwrap(before.pipe(Effect.map(() => Stream.fromIterable([
       LLMEvent.stepStart({ index: 0 }),
-      ...(typeof calls === "function" ? calls() : calls).flatMap((call) => [
+      ...(typeof calls === "function" ? calls(log.text) : calls).flatMap((call) => [
         LLMEvent.toolInputStart({ id: call.id, name: call.name }),
         LLMEvent.toolInputDelta({ id: call.id, name: call.name, text: JSON.stringify(call.input) }),
         LLMEvent.toolInputEnd({ id: call.id, name: call.name }),

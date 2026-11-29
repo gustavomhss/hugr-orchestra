@@ -16,6 +16,8 @@ for (const profile of ["audit", "diligence"] as const) {
         { id: "positive-history", name: "review_history", input: { op: "show", path: sourcePath } },
         { id: "compliance", name: "skill", input: { name: "lucy-audit-compliance" } },
         { id: "artifact", name: "skill", input: { name: "lucy-review-artifact" } },
+        { id: "variant", name: "skill", input: { name: "lucy-audit-variant" } },
+        ...(profile === "audit" ? [{ id: "diligence", name: "skill", input: { name: "lucy-audit-diligence" } }] : []),
         { id: "read", name: "read", input: { filePath: sourcePath } },
         { id: "grep", name: "grep", input: { pattern: "sharedValue" } },
         { id: "glob", name: "glob", input: { pattern: "**/*" } },
@@ -36,7 +38,7 @@ for (const profile of ["audit", "diligence"] as const) {
         for (const name of ["lucy-audit-compliance", "lucy-review-artifact", "lucy-audit-variant"])
           expect(scope?.scope.skills.allow).not.toContain(name)
         const events = yield* native(host, report.sessionID)
-        for (const id of ["compliance", "artifact", "read", "grep", "glob", "atlas"]) {
+        for (const id of ["compliance", "artifact", "variant", ...(profile === "audit" ? ["diligence"] : []), "read", "grep", "glob", "atlas"]) {
           const event = events.find((call) => call.toolCallID === id)
           expect(event?.state.status, event?.text).toBe("error")
         }
@@ -72,6 +74,8 @@ test("H08 artifact keeps its own leaf while history and audit forensic ancestry 
       { id: "forensics", name: "skill", input: { name: "lucy-audit-forensics" } },
       { id: "diligence", name: "skill", input: { name: "lucy-audit-diligence" } },
       { id: "variant", name: "skill", input: { name: "lucy-audit-variant" } },
+      { id: "audit", name: "skill", input: { name: "lucy-audit" } },
+      { id: "compliance", name: "skill", input: { name: "lucy-audit-compliance" } },
       { id: "history", name: "review_history", input: { op: "show", path: sourcePath } },
     ])
     return root.open((host) => Effect.gen(function* () {
@@ -83,7 +87,7 @@ test("H08 artifact keeps its own leaf while history and audit forensic ancestry 
       expect(scope?.scope.tools).not.toContain("review_history")
       expect(scope?.scope.skills.allow).not.toContain("lucy-audit-forensics")
       const events = yield* native(host, report.sessionID)
-      for (const id of ["forensics", "diligence", "variant", "history"])
+      for (const id of ["forensics", "diligence", "variant", "audit", "compliance", "history"])
         expect(events.find((event) => event.toolCallID === id)?.state.status).toBe("error")
       expect(report.notExamined).toContainEqual({ item: "artifact:behavioral-eval", reason: "owner-permission" })
       expect(report.notExamined).toContainEqual({ item: "engagement:history", reason: "profile-not-applicable" })
@@ -95,8 +99,12 @@ for (const at of ["lens", "verify"] as const) {
   test(`H08 ${at} children preserve their source access and never inherit lead forensics/history`, () => {
     expectSpawn(import.meta.path)
     return Effect.runPromise(run((root) => {
-      const provider = script([code,
+      const provider = script((brief) => [code,
+        ...(at === "verify" || brief.includes("Stage: hunt, lens correctness-logic,")
+          ? [{ id: "own-leaf", name: "skill", input: { name: "lucy-lens-correctness-logic-invariants" } }] : []),
         { id: "forensics", name: "skill", input: { name: "lucy-audit-forensics" } },
+        { id: "audit", name: "skill", input: { name: "lucy-audit" } },
+        { id: "security", name: "skill", input: { name: "lucy-lens-security-agents" } },
         { id: "history", name: "review_history", input: { op: "show", path: sourcePath } },
       ], Effect.void, { at, quote: true })
       return root.open((host) => Effect.gen(function* () {
@@ -104,6 +112,7 @@ for (const at of ["lens", "verify"] as const) {
         const report = decoded(yield* host.invoke(request("child-" + at, "diligence")))
         expect(report.status).toBe("completed")
         expect(provider.started.size).toBeGreaterThan(0)
+        const own = []
         for (const id of provider.started) {
           expect(id).not.toBe(report.sessionID)
           yield* completed(host, id, code.id)
@@ -111,9 +120,15 @@ for (const at of ["lens", "verify"] as const) {
           expect(scope?.scope.skills.allow).not.toContain("lucy-audit-forensics")
           expect(scope?.scope.tools).not.toContain("review_history")
           const events = yield* native(host, id)
-          for (const name of ["forensics", "history"])
+          if (events.some((event) => event.toolCallID === "own-leaf")) {
+            expect((yield* completed(host, id, "own-leaf")).text).toContain('name="lucy-lens-correctness-logic-invariants"')
+            expect(scope?.scope.skills.allow).toContain("lucy-lens-correctness-logic-invariants")
+            own.push(id)
+          }
+          for (const name of ["forensics", "audit", "security", "history"])
             expect(events.find((event) => event.toolCallID === name)?.state.status).toBe("error")
         }
+        expect(own.length).toBeGreaterThan(0)
       }), variantAdapter(provider.stream))
     }))
   }, 150_000)
