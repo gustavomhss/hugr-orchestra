@@ -40,7 +40,10 @@ pub fn run() {
     assert_eq!(blob::move_rename(&root, "registered", &identity, digest, "0:0", false), "refused");
     assert_eq!(blob::move_rename(&root, "registered", &identity, digest, &object, false), "accepted");
     assert_eq!(blob::move_inspect(&root, "registered", &identity, digest, false).unwrap(), None);
-    assert_eq!(blob::move_inspect(&root, "registered", &identity, digest, true).unwrap(), Some(object.clone()));
+    assert_eq!(
+        blob::move_inspect(&root, "registered", &identity, digest, true).unwrap(),
+        Some(object.clone())
+    );
     assert_eq!(blob::move_read(&root, "registered", &identity, digest, 5).unwrap(), b"hello");
     assert!(blob::move_inspect(&root, "registered", "0:0", digest, true).is_err());
     assert_eq!(blob::move_rename(&root, "registered", &identity, digest, &object, true), "accepted");

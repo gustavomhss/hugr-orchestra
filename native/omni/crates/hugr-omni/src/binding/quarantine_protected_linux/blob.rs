@@ -62,9 +62,16 @@ pub fn publish(
     }
     let moved = optional_moved_directory(&worktree, dev)?;
     let (original_bytes, original_entries) = census(&artifacts, dev)?;
-    let (moved_bytes, moved_entries) = match moved { Some(moved) => census(&moved, dev)?, None => (0, 0) };
-    let stored_bytes = original_bytes.checked_add(moved_bytes).ok_or_else(|| super::error("protected blob store size overflow"))?;
-    let stored_entries = original_entries.checked_add(moved_entries).ok_or_else(|| super::error("protected blob store entry overflow"))?;
+    let (moved_bytes, moved_entries) = match moved {
+        Some(moved) => census(&moved, dev)?,
+        None => (0, 0),
+    };
+    let stored_bytes = original_bytes
+        .checked_add(moved_bytes)
+        .ok_or_else(|| super::error("protected blob store size overflow"))?;
+    let stored_entries = original_entries
+        .checked_add(moved_entries)
+        .ok_or_else(|| super::error("protected blob store entry overflow"))?;
     if existing(&artifacts, dev, digest, data)? {
         // SAFETY: artifacts is the live directory descriptor whose entry was inspected above.
         if unsafe { libc::fsync(artifacts.as_raw_fd()) } != 0
