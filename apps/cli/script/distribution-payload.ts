@@ -207,13 +207,17 @@ function requirePayload(captured: Captured, target: string, version: string) {
   if (!omni) throw new Error("Missing omni target row")
   const executable = `bin/orchestra${tuple.os === "win32" ? ".exe" : ""}`
   const supervisor = `bin/hugr-omni-supervisor${tuple.os === "win32" ? ".exe" : ""}`
+  const genesis = `bin/orchestra-genesis${tuple.os === "win32" ? ".exe" : ""}`
+  const executables = [executable, ...(omni.enabled ? [supervisor] : []), ...(metadata.orchestraGenesis === true ? [genesis] : [])]
   const bundle = treeSitterBundle(tuple).map((file) => `bin/tree-sitter/${file}`)
-  const required = [executable, ...bundle, ...(omni.enabled ? ["bin/hugr_omni.node", supervisor] : [])]
+  const required = [...executables, ...bundle, ...(omni.enabled ? ["bin/hugr_omni.node"] : [])]
   required.forEach((file) => {
     if (!captured.has(file)) throw new Error(`Missing distribution companion: ${file}`)
   })
-  if (tuple.os !== "win32" && (!captured.get(executable)?.executable || (omni.enabled && !captured.get(supervisor)?.executable)))
+  if (tuple.os !== "win32" && executables.some((file) => !captured.get(file)?.executable))
     throw new Error("Missing executable mode")
+  if (metadata.orchestraGenesis === true && !nativeHeader(captured.get(genesis)!.bytes, tuple.os, NATIVE_MACHINES[`${tuple.os}-${tuple.arch}`]!))
+    throw new Error("Genesis companion target mismatch")
   for (const [file, value] of captured) {
     if (file.startsWith("bin/hugr") && (!omni.enabled || !["bin/hugr_omni.node", supervisor].includes(file)))
       throw new Error(`Unexpected omni companion: ${file}`)
