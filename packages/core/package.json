@@ -37,6 +37,7 @@
     "./activity-monitor": "./src/activity-monitor.ts",
     "./activity-stop-query-authority": "./src/activity-stop-query-authority.ts",
     "./activity-stop-query-composition": "./src/activity-stop-query-composition.ts",
+    "./activity-stop-query-source": "./src/activity-stop-query-source.ts",
     "./activity-stop-owned-cohort": "./src/activity-stop-owned-cohort.ts",
     "./activity-stop-query-human": "./src/activity-stop-query-human.ts",
     "./account": "./src/account.ts",
