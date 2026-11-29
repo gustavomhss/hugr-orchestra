@@ -38,6 +38,9 @@ concurrency:
   group: ${{ (github.event_name != 'pull_request' || github.event.action != 'labeled' || github.event.label.name == 'epic') && format('omni-{0}-{1}', github.event.pull_request.number || inputs.ref || github.ref, inputs.desktop_activity_arm) || format('omni-skip-{0}', github.run_id) }}
   cancel-in-progress: true
 
+# Alternate checkout refs must never receive cache publication authority.
+cache-mode: read
+
 permissions:
   contents: read
 
