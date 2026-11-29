@@ -240,7 +240,10 @@ export const admitCheckout = Effect.fn("ActivityCustodyProvision.admitCheckout")
   }
 })
 
-/** Records two independently provisioned Git object stores without claiming complete checkout-copy evidence. */
+/**
+ * Called only by the administrator-managed custody host after validating the protected root. Records two explicitly
+ * paired Git object stores without claiming complete checkout-copy evidence. read() refuses alternates and hardlinks.
+ */
 export const admitCheckoutPair = Effect.fn("ActivityCustodyProvision.admitCheckoutPair")(function* (
   input: {
     readonly root: string
@@ -377,20 +380,20 @@ function physicalCheckout(registration: Registration) {
     if (!admin || path.dirname(admin) !== path.join(common, "worktrees"))
       throw new Error("Registered worktree admin directory is unavailable")
     const directories = [registration.repository, registration.worktree, common, admin, path.join(common, "objects")]
-    const identities = await Promise.all(directories.map(async (directory) => {
+    const facts = await Promise.all(directories.map(async (directory) => {
       if (await realpath(directory) !== directory) throw new Error("Registered checkout directory is not canonical")
       const info = await lstat(directory, { bigint: true })
       if (!info.isDirectory() || info.uid !== 0n || (info.mode & 0o022n) !== 0n)
         throw new Error("Registered checkout metadata directory is not protected")
-      return [info.dev, info.ino, info.mode, info.mtimeNs, info.ctimeNs].join(":")
+      return { inode: `${info.dev}:${info.ino}`, signature: [info.mode, info.mtimeNs, info.ctimeNs].join(":") }
     }))
     return {
-      repositoryID: identities[0]!,
-      worktreeID: identities[1]!,
-      commonID: identities[2]!,
-      adminID: identities[3]!,
-      objectsID: identities[4]!,
-      signature: JSON.stringify([directories, identities]),
+      repositoryID: facts[0]!.inode,
+      worktreeID: facts[1]!.inode,
+      commonID: facts[2]!.inode,
+      adminID: facts[3]!.inode,
+      objectsID: facts[4]!.inode,
+      signature: JSON.stringify(directories.map((directory, index) => [directory, facts[index]!.inode, facts[index]!.signature])),
     }
   })
 }

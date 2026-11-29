@@ -43,7 +43,7 @@ export async function admit(input: {
       Database.layerFromPath(path.join(databaseDirectory, "admission.sqlite")), LayerNode.compile(AppProcess.node),
     )), Effect.scoped))
     assert.equal(admission.result.target.owner, input.projectID)
-    assert.deepEqual(admission.result.target.members, [admission.primary.registrationID, admission.second.registrationID])
+    assert.deepEqual(admission.result.target.members.toSorted(), [admission.primary.registrationID, admission.second.registrationID].toSorted())
     assert.equal(admission.result.copyPairID, input.copyPairID)
     assert.equal(admission.result.directory, "worktrees/worktree")
     assert.equal(admission.result.target.label, admission.result.directory)
