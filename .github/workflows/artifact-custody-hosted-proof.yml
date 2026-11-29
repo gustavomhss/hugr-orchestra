@@ -1,0 +1,16 @@
+name: artifact-custody-hosted-proof
+on:
+  push:
+    branches: ["proof-artifact-custody-*"]
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: ./.github/actions/setup-bun
+      - uses: ./.github/actions/omni-binaries
+      - name: Exercise authenticated channel and protected native provider
+        run: sudo --preserve-env=HUGR_OMNI_ADDON,HUGR_OMNI_SUPERVISOR "$(command -v bun)" run packages/core/test/artifact-custody-hosted.ts
