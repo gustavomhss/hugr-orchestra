@@ -4,7 +4,6 @@ import { chmod, lstat, mkdir, open, readFile, statfs } from "node:fs/promises"
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http"
 import type { Socket } from "node:net"
 import path from "node:path"
-import { ActivityAttestation } from "@orchestra/schema/activity-attestation"
 import type { ActivityAttestationPreview } from "@orchestra/core/activity-attestation-preview"
 import type { ActivityLandedEvidence } from "@orchestra/core/activity-landed-evidence"
 
@@ -80,6 +79,7 @@ export async function launch(args: readonly string[]) {
   const { ActivityCustodyProvision } = await import("@orchestra/core/activity-custody-provision")
   const { ActivityActionLedger } = await import("@orchestra/core/activity-action-ledger")
   const { ActivityArmProof } = await import("@orchestra/core/activity-arm-proof")
+  const { ActivityAttestation } = await import("@orchestra/schema/activity-attestation")
   const { ActivityAttestationLedger } = await import("@orchestra/core/activity-attestation-ledger")
   const attestationPreview = await import("@orchestra/core/activity-attestation-preview")
   const landedEvidence = await import("@orchestra/core/activity-landed-evidence")
