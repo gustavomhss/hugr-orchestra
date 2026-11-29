@@ -282,7 +282,7 @@ const start = Effect.fnUntraced(function* (
   )
   if (enrollment) yield* Effect.tryPromise({
     try: () => enrollment.enroll(child, { recordID: recordID!, executable: run.file, owner, pid: child.pid }),
-    catch: (error) => toPlatformError("activity stop cohort enrollment", error, command),
+    catch: (error) => fromOmni("activity stop cohort enrollment", error, command),
   })
   Omni.count("spawns")
   yield* Effect.logDebug("omni spawn", { event: "omni.spawn", pid: child.pid, command: summarize(command) })
