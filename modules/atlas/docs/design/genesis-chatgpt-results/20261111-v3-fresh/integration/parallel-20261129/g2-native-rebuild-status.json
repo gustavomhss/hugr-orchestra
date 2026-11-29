@@ -1,0 +1,369 @@
+{
+  "schema": "genesis-root-g2-affected-set-checkpoint/v1",
+  "root_commit": "45b6d1a8f60c0f7bf1318581d41217a26230aaef",
+  "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "frozen_oracle_sha256": "fc076a81256cad0c256fc38522f2ebf9efe91822645bcf5999fcb70c829ea710",
+  "native_operations": [
+    "observeOwnershipInput on actual restored file or Git membership",
+    "planOwnershipUpdate on exact published scope manifests",
+    "rebuildOwnershipUpdate on unchanged same scope using exact prepared recipe and dependency registry"
+  ],
+  "lanes": {
+    "S1": {
+      "manifest": "e4f81ef014cf23ebe39d1d8d758b926d83f26c50ddf2c747252df05e68f07b87",
+      "status": "NATIVE_PLAN_OBSERVED",
+      "artifact_count": 69,
+      "baseline_inputs_verified": 2001,
+      "native_noop_rebuild": {
+        "kind": "hold",
+        "reason": "malformed-ownership",
+        "evidence": [
+          "s1.api.boundaries",
+          "file:docs/architecture/phase-plans/70-90-briefs/EXP-CORE.md"
+        ]
+      },
+      "zero_calls_confirmed": false,
+      "exact_proof_sha256": "ab72f2701621feb43931244e0caec20c85e4c2df083d11eec6c594cb8bf9e54d"
+    },
+    "S2": {
+      "manifest": "c89d352b66d3788c80a428d86304139af19b645287190aa8b0508ad12b9c322c",
+      "status": "EXPECTED_STATIC_ONLY",
+      "reason": "Sparse hosted ZIP contains admitted prepare and readbacks, without the exact ordinary published CAS"
+    },
+    "S3": {
+      "manifest": "8f21e321bd7c3b5800636eb88fce87e0e38156de83411bce8247d637517e12f3",
+      "status": "NATIVE_PLAN_OBSERVED",
+      "artifact_count": 11,
+      "baseline_inputs_verified": 4647,
+      "native_noop_rebuild": {
+        "kind": "hold",
+        "reason": "malformed-ownership",
+        "evidence": [
+          "s3-l1-maestro",
+          "file:.orchestra/skills/execute-genesis/agents/openai.yaml"
+        ]
+      },
+      "zero_calls_confirmed": false,
+      "exact_proof_sha256": "67b8f695b76e23d020c5e288856c3eff8a54ad73eba57b9d264175d99d6c3067"
+    },
+    "S4": {
+      "manifest": "1e3bfc98a0b0bb0ea03b8482d4285396491a85329b28f6e1f3970912325cb2c3",
+      "status": "NATIVE_PLAN_OBSERVED",
+      "artifact_count": 15,
+      "baseline_inputs_verified": 251,
+      "native_noop_rebuild": {
+        "kind": "candidate",
+        "manifest": "1e3bfc98a0b0bb0ea03b8482d4285396491a85329b28f6e1f3970912325cb2c3",
+        "affected": [],
+        "calls": []
+      },
+      "zero_calls_confirmed": true,
+      "exact_proof_sha256": "3e87bf396a6d228b552d5e06520e949f10b5ee7df8a4d252a333877075f87758"
+    },
+    "S5": {
+      "manifest": "31dfbda4adf70be676c6274e02bc61134f6375361f12e3d8b46dc8a5d9dcee99",
+      "status": "NATIVE_PLAN_OBSERVED",
+      "artifact_count": 82,
+      "baseline_inputs_verified": 983,
+      "native_noop_rebuild": {
+        "kind": "candidate",
+        "manifest": "31dfbda4adf70be676c6274e02bc61134f6375361f12e3d8b46dc8a5d9dcee99",
+        "affected": [],
+        "calls": []
+      },
+      "zero_calls_confirmed": true,
+      "exact_proof_sha256": "0207783026814fb8a9cc3b0f0eb2b99a601595ef918bba296ced2b90d8766475"
+    }
+  },
+  "cases": {
+    "code-edit": {
+      "relative_input_file": "packages/core/src/atlas.ts",
+      "action": "edit",
+      "observations": {
+        "S1": {
+          "direct_count": 1,
+          "affected_count": 8,
+          "unaffected_count": 61,
+          "native_host_mutation_applied": true,
+          "native_plan_matches": true,
+          "observations": {
+            "file:packages/core/src/atlas.ts": {
+              "kind": "present",
+              "version": "6d9fffd6b266bb50cf0b4890d2c9121b8cd5f3d999032dfb735896519d4ebc31"
+            }
+          }
+        },
+        "S2": {
+          "direct_count": 0,
+          "affected_count": 0,
+          "unaffected_count": 13,
+          "native_host_mutation_applied": null,
+          "native_plan_matches": false
+        },
+        "S3": {
+          "direct_count": 0,
+          "affected_count": 0,
+          "unaffected_count": 11,
+          "native_host_mutation_applied": false,
+          "native_plan_matches": true
+        },
+        "S4": {
+          "direct_count": 1,
+          "affected_count": 8,
+          "unaffected_count": 7,
+          "native_host_mutation_applied": true,
+          "native_plan_matches": true,
+          "observations": {
+            "file:packages/core/src/atlas.ts": {
+              "kind": "present",
+              "version": "6d9fffd6b266bb50cf0b4890d2c9121b8cd5f3d999032dfb735896519d4ebc31"
+            }
+          }
+        },
+        "S5": {
+          "direct_count": 0,
+          "affected_count": 0,
+          "unaffected_count": 82,
+          "native_host_mutation_applied": false,
+          "native_plan_matches": true
+        }
+      }
+    },
+    "member-add": {
+      "relative_input_file": "packages/schema/src/genesis-g2-isolated-observer.txt",
+      "action": "add",
+      "observations": {
+        "S1": {
+          "direct_count": 3,
+          "affected_count": 9,
+          "unaffected_count": 60,
+          "native_host_mutation_applied": true,
+          "native_plan_matches": true,
+          "observations": {
+            "members:packages/schema/src": {
+              "kind": "present",
+              "version": "59d7367f5b13460012689883e0f31b9da6929c0615cb6b851345ddca60fa0239"
+            }
+          }
+        },
+        "S2": {
+          "direct_count": 0,
+          "affected_count": 0,
+          "unaffected_count": 13,
+          "native_host_mutation_applied": null,
+          "native_plan_matches": false
+        },
+        "S3": {
+          "direct_count": 1,
+          "affected_count": 7,
+          "unaffected_count": 4,
+          "native_host_mutation_applied": true,
+          "native_plan_matches": true,
+          "observations": {
+            "members:packages/schema/src": {
+              "kind": "present",
+              "version": "59d7367f5b13460012689883e0f31b9da6929c0615cb6b851345ddca60fa0239"
+            }
+          }
+        },
+        "S4": {
+          "direct_count": 0,
+          "affected_count": 0,
+          "unaffected_count": 15,
+          "native_host_mutation_applied": false,
+          "native_plan_matches": true
+        },
+        "S5": {
+          "direct_count": 0,
+          "affected_count": 0,
+          "unaffected_count": 82,
+          "native_host_mutation_applied": false,
+          "native_plan_matches": true
+        }
+      }
+    },
+    "member-remove": {
+      "relative_input_file": "packages/schema/src/location.ts",
+      "action": "remove",
+      "observations": {
+        "S1": {
+          "direct_count": 7,
+          "affected_count": 15,
+          "unaffected_count": 54,
+          "native_host_mutation_applied": true,
+          "native_plan_matches": true,
+          "observations": {
+            "file:packages/schema/src/location.ts": {
+              "kind": "absent"
+            },
+            "members:packages/schema/src": {
+              "kind": "present",
+              "version": "7d8537ec5d4a62d2640d5c6db28ee1f509b1f258c1fa3a1c4bdc0a4a31657ed5"
+            }
+          }
+        },
+        "S2": {
+          "direct_count": 0,
+          "affected_count": 0,
+          "unaffected_count": 13,
+          "native_host_mutation_applied": null,
+          "native_plan_matches": false
+        },
+        "S3": {
+          "direct_count": 1,
+          "affected_count": 7,
+          "unaffected_count": 4,
+          "native_host_mutation_applied": true,
+          "native_plan_matches": true,
+          "observations": {
+            "members:packages/schema/src": {
+              "kind": "present",
+              "version": "7d8537ec5d4a62d2640d5c6db28ee1f509b1f258c1fa3a1c4bdc0a4a31657ed5"
+            }
+          }
+        },
+        "S4": {
+          "direct_count": 0,
+          "affected_count": 0,
+          "unaffected_count": 15,
+          "native_host_mutation_applied": false,
+          "native_plan_matches": true
+        },
+        "S5": {
+          "direct_count": 0,
+          "affected_count": 0,
+          "unaffected_count": 82,
+          "native_host_mutation_applied": false,
+          "native_plan_matches": true
+        }
+      }
+    },
+    "intent-doc": {
+      "relative_input_file": "AGENTS.md",
+      "action": "edit",
+      "observations": {
+        "S1": {
+          "direct_count": 29,
+          "affected_count": 44,
+          "unaffected_count": 25,
+          "native_host_mutation_applied": true,
+          "native_plan_matches": true,
+          "observations": {
+            "file:AGENTS.md": {
+              "kind": "present",
+              "version": "dc2554450d111a0f028cf9747825e66b32dea2ff4e0b727dd78d03023f1f1d5f"
+            }
+          }
+        },
+        "S2": {
+          "direct_count": 13,
+          "affected_count": 13,
+          "unaffected_count": 0,
+          "native_host_mutation_applied": null,
+          "native_plan_matches": false
+        },
+        "S3": {
+          "direct_count": 11,
+          "affected_count": 11,
+          "unaffected_count": 0,
+          "native_host_mutation_applied": true,
+          "native_plan_matches": true,
+          "observations": {
+            "file:AGENTS.md": {
+              "kind": "present",
+              "version": "dc2554450d111a0f028cf9747825e66b32dea2ff4e0b727dd78d03023f1f1d5f"
+            }
+          }
+        },
+        "S4": {
+          "direct_count": 6,
+          "affected_count": 14,
+          "unaffected_count": 1,
+          "native_host_mutation_applied": true,
+          "native_plan_matches": true,
+          "observations": {
+            "file:AGENTS.md": {
+              "kind": "present",
+              "version": "dc2554450d111a0f028cf9747825e66b32dea2ff4e0b727dd78d03023f1f1d5f"
+            }
+          }
+        },
+        "S5": {
+          "direct_count": 1,
+          "affected_count": 1,
+          "unaffected_count": 81,
+          "native_host_mutation_applied": true,
+          "native_plan_matches": true,
+          "observations": {
+            "file:AGENTS.md": {
+              "kind": "present",
+              "version": "dc2554450d111a0f028cf9747825e66b32dea2ff4e0b727dd78d03023f1f1d5f"
+            }
+          }
+        }
+      }
+    },
+    "recipe-driver": {
+      "relative_input_file": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/runtime/maintenance-operation.mjs",
+      "action": "edit",
+      "observations": {
+        "S1": {
+          "direct_count": 0,
+          "affected_count": 0,
+          "unaffected_count": 69,
+          "native_host_mutation_applied": false,
+          "native_plan_matches": true
+        },
+        "S2": {
+          "direct_count": 0,
+          "affected_count": 0,
+          "unaffected_count": 13,
+          "native_host_mutation_applied": null,
+          "native_plan_matches": false
+        },
+        "S3": {
+          "direct_count": 0,
+          "affected_count": 0,
+          "unaffected_count": 11,
+          "native_host_mutation_applied": false,
+          "native_plan_matches": true
+        },
+        "S4": {
+          "direct_count": 15,
+          "affected_count": 15,
+          "unaffected_count": 0,
+          "native_host_mutation_applied": true,
+          "native_plan_matches": true,
+          "observations": {
+            "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/runtime/maintenance-operation.mjs": {
+              "kind": "present",
+              "version": "1664199f0aa661bf10dce44d708cf97acec022d31e8725d3edfc6ed5b9c58318"
+            }
+          }
+        },
+        "S5": {
+          "direct_count": 82,
+          "affected_count": 82,
+          "unaffected_count": 0,
+          "native_host_mutation_applied": true,
+          "native_plan_matches": true,
+          "observations": {
+            "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/runtime/maintenance-operation.mjs": {
+              "kind": "present",
+              "version": "1664199f0aa661bf10dce44d708cf97acec022d31e8725d3edfc6ed5b9c58318"
+            }
+          }
+        }
+      }
+    }
+  },
+  "new_model_calls": 0,
+  "product_test_runs": 0,
+  "active_projection_writes": 0,
+  "remaining": [
+    "S2 native planner round requires its exact ordinary published CAS or a newly verified copy, distinct from existing evaluation CAS",
+    "changed artifact execution and semantic bindings on the same candidate, and equality of dependency-result identities through cross-scope publication",
+    "new-file detection in S2/S4/S5 is not represented by an approved members: binding in these candidates; assess required membership coverage before claiming union-wide add/remove",
+    "omitted input/edge mutation coverage and single union activation stay separate from this read-only proof"
+  ]
+}

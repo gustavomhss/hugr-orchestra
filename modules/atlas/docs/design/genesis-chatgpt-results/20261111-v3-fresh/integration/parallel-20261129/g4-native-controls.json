@@ -1,0 +1,182 @@
+{
+  "schema": "genesis-root-host-cas-loss-controls/v1",
+  "state": "PASS_SELECTED_NATIVE_READ_CONTROLS",
+  "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "source_union_manifest_sha256": "8364183100cd3e613d66c1a9cd3a7ba16ff8ab2509d5377d9f9c67be2e6f66b5",
+  "s4_published_manifest": "1e3bfc98a0b0bb0ea03b8482d4285396491a85329b28f6e1f3970912325cb2c3",
+  "controls": [
+    {
+      "operation": "missing-selected-artifact",
+      "affected_object": "d82ad7ccab4b435bbce3f4fbe0dc72adcae0fceebc88e1c20480906e4458da00",
+      "object_bytes_sha256": "b6fbdd55284c88a8bb807d0f179eacfa0cf7559f6588fef919c83b9d29f1f9c0",
+      "queries": [
+        {
+          "mode": "read",
+          "query": {
+            "scope": "atlas-continuity-rag-genesis",
+            "key": "S4:L1:native-runtime-delta",
+            "maxBytes": 130000
+          }
+        }
+      ],
+      "before": [
+        {
+          "kind": "ready",
+          "scope": "atlas-continuity-rag-genesis",
+          "manifest": "1e3bfc98a0b0bb0ea03b8482d4285396491a85329b28f6e1f3970912325cb2c3",
+          "key": "S4:L1:native-runtime-delta",
+          "result": "77faafdd5c8f2d5916c1d6f2634e7821d3970b280af8777347be87bf83d71348"
+        }
+      ],
+      "refusals": [
+        {
+          "kind": "hold",
+          "reason": "ownership-missing",
+          "evidence": [
+            "d82ad7ccab4b435bbce3f4fbe0dc72adcae0fceebc88e1c20480906e4458da00"
+          ]
+        }
+      ],
+      "restored_exact": true,
+      "projection_unchanged": true,
+      "stdout_sha256": {
+        "before": "60e34b8368e240405079467a45994e3c8ded7abfcb3da8783ea07de13c7b71b9",
+        "refusal": "d9eb6aff6af40eb1c9f6e44b42da7f3d2e6dc310d394e92172c6d51e292be34a",
+        "restored": "60e34b8368e240405079467a45994e3c8ded7abfcb3da8783ea07de13c7b71b9"
+      }
+    },
+    {
+      "operation": "missing-entry-root-artifact",
+      "affected_object": "37aff60a4b05800e791eb30d19d038a1346ae0d2c1554c69f4f8bdb9cac10f06",
+      "object_bytes_sha256": "1b3b2539192718d15f610a707f1ae66359d25f03faf84edcf72bc755adbddf64",
+      "queries": [
+        {
+          "mode": "index",
+          "query": {
+            "scope": "atlas-continuity-rag-genesis",
+            "need": "entry"
+          }
+        }
+      ],
+      "before": [
+        {
+          "kind": "index",
+          "scope": "atlas-continuity-rag-genesis",
+          "manifest": "1e3bfc98a0b0bb0ea03b8482d4285396491a85329b28f6e1f3970912325cb2c3",
+          "key": "S4:L4:entry",
+          "result": "bed07f339fc621a676bd662154397af94bd66d1190784ecdad0a91ffebc89d78"
+        }
+      ],
+      "refusals": [
+        {
+          "kind": "hold",
+          "reason": "ownership-missing",
+          "evidence": [
+            "37aff60a4b05800e791eb30d19d038a1346ae0d2c1554c69f4f8bdb9cac10f06"
+          ]
+        }
+      ],
+      "restored_exact": true,
+      "projection_unchanged": true,
+      "stdout_sha256": {
+        "before": "2f1d2a3253a9a6f61e308eed4e24330ecc1038733b84164c8f389f6b26d2a5c4",
+        "refusal": "49cd0df587d995e30c9635f961669e3967e47fff126187b37c7f4fbb7b13cb32",
+        "restored": "2f1d2a3253a9a6f61e308eed4e24330ecc1038733b84164c8f389f6b26d2a5c4"
+      }
+    },
+    {
+      "operation": "missing-shared-manifest",
+      "affected_object": "1e3bfc98a0b0bb0ea03b8482d4285396491a85329b28f6e1f3970912325cb2c3",
+      "object_bytes_sha256": "67ea65c1a1257e081c19a41fc573a08115eb14c866758f2458f0f77bae3286e8",
+      "queries": [
+        {
+          "mode": "index",
+          "query": {
+            "scope": "atlas-continuity-rag-genesis",
+            "need": "entry"
+          }
+        },
+        {
+          "mode": "read",
+          "query": {
+            "scope": "atlas-continuity-rag-genesis",
+            "key": "S4:L1:native-runtime-delta",
+            "maxBytes": 130000
+          }
+        },
+        {
+          "mode": "read",
+          "query": {
+            "scope": "atlas-continuity-rag-genesis",
+            "key": "S4:L4:maintenance",
+            "maxBytes": 130000
+          }
+        }
+      ],
+      "before": [
+        {
+          "kind": "index",
+          "scope": "atlas-continuity-rag-genesis",
+          "manifest": "1e3bfc98a0b0bb0ea03b8482d4285396491a85329b28f6e1f3970912325cb2c3",
+          "key": "S4:L4:entry",
+          "result": "bed07f339fc621a676bd662154397af94bd66d1190784ecdad0a91ffebc89d78"
+        },
+        {
+          "kind": "ready",
+          "scope": "atlas-continuity-rag-genesis",
+          "manifest": "1e3bfc98a0b0bb0ea03b8482d4285396491a85329b28f6e1f3970912325cb2c3",
+          "key": "S4:L1:native-runtime-delta",
+          "result": "77faafdd5c8f2d5916c1d6f2634e7821d3970b280af8777347be87bf83d71348"
+        },
+        {
+          "kind": "ready",
+          "scope": "atlas-continuity-rag-genesis",
+          "manifest": "1e3bfc98a0b0bb0ea03b8482d4285396491a85329b28f6e1f3970912325cb2c3",
+          "key": "S4:L4:maintenance",
+          "result": "f4199bbe37e39637b0dc29ef76519486fc7d79d54563d60a48f44535ecce45a7"
+        }
+      ],
+      "refusals": [
+        {
+          "kind": "hold",
+          "reason": "ownership-missing",
+          "evidence": [
+            "1e3bfc98a0b0bb0ea03b8482d4285396491a85329b28f6e1f3970912325cb2c3"
+          ]
+        },
+        {
+          "kind": "hold",
+          "reason": "ownership-missing",
+          "evidence": [
+            "1e3bfc98a0b0bb0ea03b8482d4285396491a85329b28f6e1f3970912325cb2c3"
+          ]
+        },
+        {
+          "kind": "hold",
+          "reason": "ownership-missing",
+          "evidence": [
+            "1e3bfc98a0b0bb0ea03b8482d4285396491a85329b28f6e1f3970912325cb2c3"
+          ]
+        }
+      ],
+      "restored_exact": true,
+      "projection_unchanged": true,
+      "stdout_sha256": {
+        "before": "e2e3fde746fe4f70355aca0e95f34ff7e79293bcb9e9b2bbcb57621b16e2a164",
+        "refusal": "090b8c7cc5266dd468adaa0f9fcb74d3ca9d5808acbbc9d1e1f65e61758678ee",
+        "restored": "e2e3fde746fe4f70355aca0e95f34ff7e79293bcb9e9b2bbcb57621b16e2a164"
+      }
+    }
+  ],
+  "independent_s5_read": {
+    "kind": "index",
+    "scope": "s5-isolated-20261129",
+    "manifest": "31dfbda4adf70be676c6274e02bc61134f6375361f12e3d8b46dc8a5d9dcee99",
+    "key": "platform200:entry",
+    "result": "b2b4d674b325d99c02cfb9700c801a29e43234aa152d6c6d6bcc983398438058"
+  },
+  "independent_s5_stdout_sha256": "e5ddb14f457c6bf67c2bf61c68a9602aa7eba291932a47f6300a4b7314e1279f",
+  "model_calls": 0,
+  "workflow_dispatches": 0,
+  "scope": "Read-only Atlas entry point against three isolated copies of the exact S4 publication and the existing S5 selection. Removal/restoration of existing CAS objects only in the disposable copies. No runtime changes, no distinct index error claimed, no single-store activation claimed."
+}

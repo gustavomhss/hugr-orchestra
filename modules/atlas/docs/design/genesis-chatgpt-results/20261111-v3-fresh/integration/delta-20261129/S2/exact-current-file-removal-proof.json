@@ -1,0 +1,48 @@
+{
+  "action": "exact-current-file-removal",
+  "plan": {
+    "kind": "ownership-update-plan",
+    "manifest": "96f735525c18d4d77f43af003cd9f9bbbc2766f3ee78b147bf2fecd422e9cdd2",
+    "scope": "orchestra.interfaces",
+    "changes": [
+      {
+        "artifact": "s2.l1.app-session",
+        "input": "file:packages/app-shell/src/orchestra/chapters/rag-studio/files.tsx",
+        "previous": "4819897cf548b8ebd68a81ea38677b866420f62f1da0070265936ddc4990585e",
+        "observed": {
+          "kind": "absent"
+        }
+      }
+    ],
+    "affected": [
+      "s2.l1.app-session",
+      "s2.l2.app-session",
+      "s2.l3.app-session",
+      "s2.l3.design-tui",
+      "s2.l3.desktop-web",
+      "s2.l4.app-session",
+      "s2.l4.design-tui",
+      "s2.l4.desktop-web",
+      "s2.l4.entry"
+    ],
+    "frontier": [
+      "s2.l1.app-session"
+    ],
+    "unaffected": [
+      "s2.l1.design-tui",
+      "s2.l1.desktop-web",
+      "s2.l2.design-tui",
+      "s2.l2.desktop-web"
+    ]
+  },
+  "guarded": {
+    "kind": "hold",
+    "reason": "ownership-input-unavailable",
+    "evidence": [
+      "s2.l1.app-session",
+      "file:packages/app-shell/src/orchestra/chapters/rag-studio/files.tsx"
+    ]
+  },
+  "live_path": "packages/app-shell/src/orchestra/chapters/rag-studio/files.tsx",
+  "model_calls": 0
+}

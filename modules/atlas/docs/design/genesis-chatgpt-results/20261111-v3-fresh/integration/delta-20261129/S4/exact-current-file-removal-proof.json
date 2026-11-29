@@ -1,0 +1,50 @@
+{
+  "action": "exact-current-file-removal",
+  "plan": {
+    "kind": "ownership-update-plan",
+    "manifest": "1e3bfc98a0b0bb0ea03b8482d4285396491a85329b28f6e1f3970912325cb2c3",
+    "scope": "atlas-continuity-rag-genesis",
+    "changes": [
+      {
+        "artifact": "S4:L1:continuity-rag",
+        "input": "file:modules/continuity/src/v2/alias.ts",
+        "previous": "de80bfc60ae4e0fb81bff63f2ac19f62c32e35fa9ab64412dd71f75cf0bd4246",
+        "observed": {
+          "kind": "absent"
+        }
+      }
+    ],
+    "affected": [
+      "S4:L1:continuity-rag",
+      "S4:L2:continuity-rag-operations",
+      "S4:L3:system-flows",
+      "S4:L4:entry",
+      "S4:L4:maintenance",
+      "S4:L4:operational",
+      "S4:L4:ownership"
+    ],
+    "frontier": [
+      "S4:L1:continuity-rag"
+    ],
+    "unaffected": [
+      "S4:L1:atlas-engine",
+      "S4:L1:atlas-host-genesis",
+      "S4:L1:coverage-governance",
+      "S4:L1:host-boundaries",
+      "S4:L1:native-runtime-delta",
+      "S4:L1:ownership-boundaries",
+      "S4:L2:atlas-system",
+      "S4:L2:genesis-governance"
+    ]
+  },
+  "guarded": {
+    "kind": "hold",
+    "reason": "ownership-input-unavailable",
+    "evidence": [
+      "S4:L1:continuity-rag",
+      "file:modules/continuity/src/v2/alias.ts"
+    ]
+  },
+  "live_path": "modules/continuity/src/v2/alias.ts",
+  "model_calls": 0
+}

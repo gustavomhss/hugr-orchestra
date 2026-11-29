@@ -1,0 +1,80 @@
+{
+  "schema": "genesis-root-original-s5-transport-custody/v1",
+  "original_receipts_recovered": 3,
+  "exact_original_evidence_payloads_recovered": 3,
+  "settled_from_original_evidence": 0,
+  "new_s5_model_calls": 0,
+  "s5_ledger_writes": 0,
+  "attempts": [
+    {
+      "logical_request": "S5-runtime-binding-part-01-complete-raw-J2",
+      "attempt_identity_sha256": "b2e27d38e505df223cd8fc738af84a23115c9eefe50e64c2d8f73058af8ebd44",
+      "attempt_ordinal": 1,
+      "original_receipt_sha256": "9a87f79039c0d71c24bf58ade2b6f10a79d515062ea4d253a14de9099963281b",
+      "original_terminal_or_transport_evidence_sha256": "f9d7fc9dc83ec4173ebb077b27eb0063f1277cb0244a4d70f06f8ed30a578a5c",
+      "original_request_body_sha256": "718b196fee8bfc25ba7df74311bc10492544e63d576fca8aa3822bf90d85731f",
+      "http_status": 200,
+      "physical_attempts_observed": 1,
+      "terminal_observed": true,
+      "ledger_state": "terminal-held",
+      "provider_usage": "UNKNOWN",
+      "slot_released": true,
+      "response_type": "response.failed",
+      "provider_error_code": "context_length_exceeded",
+      "provider_response_id_sha256": "2e7bb6f8ecb0b083d89a39be3913ce2d73ede44518b234074f41bb831ae2fd03",
+      "provider_storage_disabled": true,
+      "remaining": "Original usage for this terminal response is absent. Terminal acknowledged and slot released in the original ledger; economic reservation remains held."
+    },
+    {
+      "logical_request": "S5-omni-c31-s1-v4-exact-J1",
+      "attempt_identity_sha256": "3f2814e5d8a9371e3d2471205c4b7abf5e2e75753bb5fdc5ef33eeb1fae25fc7",
+      "attempt_ordinal": 1,
+      "original_receipt_sha256": "bafd71aaea0d66e776741b98baf6c0b12dd859f9cf3310d77d390483a0e94e83",
+      "original_terminal_or_transport_evidence_sha256": "f438db91cef6880bd9c9595f17f95601f718f02cb9b9a0fb7c6ca1d6f52dc8dd",
+      "original_request_body_sha256": "c8a7fb2ece7d2665f75ada190907f87bb79030dd1b0082d78c9d5ebab55076db",
+      "http_status": 400,
+      "physical_attempts_observed": 1,
+      "terminal_observed": false,
+      "ledger_state": "reserved",
+      "provider_usage": "UNKNOWN",
+      "slot_released": false,
+      "provider_request_id_sha256": "12f17bc94eeb4198029ca2419cb6c4ed181192b2de8f77280532f95edeb3fe37",
+      "response_type": "HTTP_ERROR_WITHOUT_PROVIDER_TERMINUS",
+      "error_message": "Bad Request",
+      "remaining": "Original HTTP rejection is preserved. The guarded executor requires authoritative terminal evidence and complete usage to settle; no compatible terminal or usage was retained."
+    },
+    {
+      "logical_request": "S5-omni-c31-s2-v4-exact-J1",
+      "attempt_identity_sha256": "f8eea762b50d7bf0642dc2bcc6f4e882aff26f2c422d58ea6db12791dc312ae8",
+      "attempt_ordinal": 1,
+      "original_receipt_sha256": "6bc5ac9181316354c1777e28cf474719cc58d674a511ce8ac45ce462579cc344",
+      "original_terminal_or_transport_evidence_sha256": "f438db91cef6880bd9c9595f17f95601f718f02cb9b9a0fb7c6ca1d6f52dc8dd",
+      "original_request_body_sha256": "1eb8aa07532dcd59359f00e98a590c7550eb0f01a503b6c6138456c9ba3d5e49",
+      "http_status": 400,
+      "physical_attempts_observed": 1,
+      "terminal_observed": false,
+      "ledger_state": "reserved",
+      "provider_usage": "UNKNOWN",
+      "slot_released": false,
+      "provider_request_id_sha256": "491f110ee449b4e5de5db19b7795b339d88815c1ee2ffb2ae16afb856b68c716",
+      "response_type": "HTTP_ERROR_WITHOUT_PROVIDER_TERMINUS",
+      "error_message": "Bad Request",
+      "remaining": "Original HTTP rejection is preserved. The guarded executor requires authoritative terminal evidence and complete usage to settle; no compatible terminal or usage was retained."
+    }
+  ],
+  "persistent_window": "Original Mac SQLite and adjacent immutable executor receipts. Raw provider identifiers and payloads remain on the Mac; this public record carries verified digests.",
+  "original_historical_ledgers": {
+    "S2": {
+      "commit": "d6a678ff4712ecee2abf8dbcad2a79e613df2dd5",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/execution-ledger.jsonl",
+      "sha256": "d8438dfde0e3a6532712514555b8133973b1194e57f635a4b6b007f91c55c2c7"
+    },
+    "S3": {
+      "commit": "68fca8e90c3150416e4e7ef8410df1cc42ee9d1b",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/execution-ledger.jsonl",
+      "sha256": "1c1d4392413b374573faa7d3b6c4b9fa3cfb3a26c9a2e5e50afe9df226862423"
+    }
+  },
+  "historical_reservation_proof": "UNKNOWN_WHERE_CONTEMPORANEOUS_RECORDS_ABSENT",
+  "governing_contract": "The pinned executor records consumed HTTP errors without claiming terminal. Settlement requires actual terminal and complete matching usage; keep unresolved reservations."
+}

@@ -1,0 +1,171 @@
+{
+  "S2": {
+    "state": "PASS_ADD_REMOVE_AND_GOVERNED_READBACK",
+    "phases": {
+      "add": {
+        "manifest": "818cbcbdc3af4f71d47094b002cf58b61f8d97e505748083c885c28cf4e4d8d8",
+        "affected": [
+          "s2.l1.app-session",
+          "s2.l2.app-session",
+          "s2.l3.app-session",
+          "s2.l3.design-tui",
+          "s2.l3.desktop-web",
+          "s2.l4.app-session",
+          "s2.l4.design-tui",
+          "s2.l4.desktop-web",
+          "s2.l4.entry"
+        ],
+        "parity_recipe_calls": [
+          "s2.l1.app-session"
+        ],
+        "artifact_readbacks": 13,
+        "other_exact_receipts_preserved": 12,
+        "unchanged_results": 13,
+        "stale_before_refused": "ownership-input-changed",
+        "governed_receipt": {
+          "emitted": true,
+          "id": "191d66f1e7c21de273f8a9ed6027a22d47ca810b470b0c73ec00324e6ac9ee6d",
+          "nodeKey": "eaa787d42a89d3d145951a0b1b84299067d2229528c0894ecdcce9f4c7da8a86"
+        },
+        "proof_sha256": "dfc5e106b0d0098bceb98dbab25e562ae919fd51063f1526ad476a3db66e1fea",
+        "readback_sha256": "9f993e0d4f72b40f7579b7e14a1a9d9ffad201dd78ba1f694c947d2484e00506"
+      },
+      "remove": {
+        "manifest": "566d76f34872a703486e1329adbd3f3ecaa49709b8192ce7817527ab7fcb9057",
+        "affected": [
+          "s2.l1.app-session",
+          "s2.l2.app-session",
+          "s2.l3.app-session",
+          "s2.l3.design-tui",
+          "s2.l3.desktop-web",
+          "s2.l4.app-session",
+          "s2.l4.design-tui",
+          "s2.l4.desktop-web",
+          "s2.l4.entry"
+        ],
+        "parity_recipe_calls": [
+          "s2.l1.app-session"
+        ],
+        "artifact_readbacks": 13,
+        "other_exact_receipts_preserved": 12,
+        "unchanged_results": 13,
+        "stale_before_refused": "ownership-input-unavailable",
+        "governed_receipt": {
+          "emitted": true,
+          "id": "2ea18ae18429f08c9de9b545e0840b37344cdc04ed954de75a1627a538edf53f",
+          "nodeKey": "eaa787d42a89d3d145951a0b1b84299067d2229528c0894ecdcce9f4c7da8a86"
+        },
+        "proof_sha256": "0d41aa348797a6df6ae52c1a000f05cf53260ee1ea3849f494087fe20097153d",
+        "readback_sha256": "0f486e6056c9e21774da8d7e37f24a53a6760268374ae1a555f026c2f1075c4f"
+      }
+    },
+    "old_projection_preserved": true,
+    "verified_other_artifacts": 12
+  },
+  "S4": {
+    "state": "PASS_ADD_REMOVE_AND_GOVERNED_READBACK",
+    "phases": {
+      "add": {
+        "manifest": "2ea34056a6ec31b59df4c1cd0761076faad1ea9fc5818707f02c8e67ce1909a7",
+        "affected": [
+          "S4:L1:continuity-rag",
+          "S4:L2:continuity-rag-operations",
+          "S4:L3:system-flows",
+          "S4:L4:entry",
+          "S4:L4:maintenance",
+          "S4:L4:operational",
+          "S4:L4:ownership"
+        ],
+        "parity_recipe_calls": [
+          "S4:L1:continuity-rag"
+        ],
+        "artifact_readbacks": 15,
+        "other_exact_receipts_preserved": 14,
+        "unchanged_results": 15,
+        "stale_before_refused": "ownership-input-changed",
+        "governed_receipt": {
+          "emitted": true,
+          "id": "32282bbed45f78cd1321febc9399c4045819d0294c11ae23c2743aabd01bbb2e",
+          "nodeKey": "eaa787d42a89d3d145951a0b1b84299067d2229528c0894ecdcce9f4c7da8a86"
+        },
+        "proof_sha256": "380a847f17892fa2457bb61cf9b87b3984915315d14b9a2e293b1667bda2ca97",
+        "readback_sha256": "7643d0f6892af67b1ce0d76f76b2f2247ad7f7863448c4b11c6d6d8a3ec6691f"
+      },
+      "remove": {
+        "manifest": "cbc23b818d9d96820a92677802b52de3751e1c0ceb1988e8987e89f6ef594ad8",
+        "affected": [
+          "S4:L1:continuity-rag",
+          "S4:L2:continuity-rag-operations",
+          "S4:L3:system-flows",
+          "S4:L4:entry",
+          "S4:L4:maintenance",
+          "S4:L4:operational",
+          "S4:L4:ownership"
+        ],
+        "parity_recipe_calls": [
+          "S4:L1:continuity-rag"
+        ],
+        "artifact_readbacks": 15,
+        "other_exact_receipts_preserved": 14,
+        "unchanged_results": 15,
+        "stale_before_refused": "ownership-input-unavailable",
+        "governed_receipt": {
+          "emitted": true,
+          "id": "a53f6f46aac1997c0d6c17b468083f957e697297b4d24d80985525abf7e7673e",
+          "nodeKey": "eaa787d42a89d3d145951a0b1b84299067d2229528c0894ecdcce9f4c7da8a86"
+        },
+        "proof_sha256": "861f95498d601384580dd8cb2cb4f04dfd6c4190d874b56261065a050f037607",
+        "readback_sha256": "cbb3b424f87011b133c1ab54ef024d805e31f2603a651ef865d95bd0e76d870b"
+      }
+    },
+    "old_projection_preserved": true,
+    "verified_other_artifacts": 14
+  },
+  "S5": {
+    "state": "PASS_ADD_REMOVE_AND_GOVERNED_READBACK",
+    "phases": {
+      "add": {
+        "manifest": "859ced33dbb7574b1990a63cbe15c876dc55d2ac1d0477cef54b160ad86343bc",
+        "affected": [
+          "s5.cli.source-l1.adopted"
+        ],
+        "parity_recipe_calls": [
+          "s5.cli.source-l1.adopted"
+        ],
+        "artifact_readbacks": 82,
+        "other_exact_receipts_preserved": 81,
+        "unchanged_results": 82,
+        "stale_before_refused": "ownership-input-changed",
+        "governed_receipt": {
+          "emitted": true,
+          "id": "c610c3b34f02f360be45c8de53853e8a19db418ba35de46a3c11403f96eef1fc",
+          "nodeKey": "eaa787d42a89d3d145951a0b1b84299067d2229528c0894ecdcce9f4c7da8a86"
+        },
+        "proof_sha256": "079f9b54b576d8b3637c078eb68a7a1afefcefec0c48da11ffd9dea3945093e0",
+        "readback_sha256": "1a5afcafe938cd408afa70b36f409d0b656727981d501850e3a6d3b149e54793"
+      },
+      "remove": {
+        "manifest": "ece5ff9fd4a9877e6646439023a3e8ba3371d44696b7532a7fb2b41ae8d622fe",
+        "affected": [
+          "s5.cli.source-l1.adopted"
+        ],
+        "parity_recipe_calls": [
+          "s5.cli.source-l1.adopted"
+        ],
+        "artifact_readbacks": 82,
+        "other_exact_receipts_preserved": 81,
+        "unchanged_results": 82,
+        "stale_before_refused": "ownership-input-unavailable",
+        "governed_receipt": {
+          "emitted": true,
+          "id": "f18437873ec15ff853a9ed0a8e3e606421d14a3b8f613c655b3c0abe0f77e22f",
+          "nodeKey": "eaa787d42a89d3d145951a0b1b84299067d2229528c0894ecdcce9f4c7da8a86"
+        },
+        "proof_sha256": "6a9ca44db0922abad874cbb0c02e35f0e155019b3978b8165fd156a26c2a90b6",
+        "readback_sha256": "89245641b025b00c795856b9140d8d20046e3d9a331e13fc81d6240d061cb6c2"
+      }
+    },
+    "old_projection_preserved": true,
+    "verified_other_artifacts": 81
+  }
+}

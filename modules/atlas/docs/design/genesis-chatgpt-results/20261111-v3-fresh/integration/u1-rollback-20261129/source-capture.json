@@ -1,0 +1,10 @@
+{
+  "policy": "Isolated source commit only. The patch is archived here, with the exact object preimage.",
+  "git_commit": "88302c87da27bbdcd46a24a16b3a87a78a733717",
+  "git_commit_object_contents": "tree e4b59dbb62a2ae830441df5a5e90b9c1f9bb3163\nparent 1cde2ff7a71bcf7aecb5d030917b577165135d38\nauthor Genesis evidence <genesis-evidence@local.invalid> 1795969306 -0300\ncommitter Genesis evidence <genesis-evidence@local.invalid> 1795969306 -0300\n\ntest(genesis): capture isolated U1 S2 source delta\n",
+  "git_blob": "36746cb9d09f1fea4435d2d51822ebb1a4218b37",
+  "checked_blob_bytes": 8511,
+  "checked_blob_sha256": "9e1d1a2b77d329251082352b6e66d7f8e9cccd0d339a534999714b9f2f6dcb08",
+  "original_git_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+  "path": "apps/desktop/src/main/owned-serve.ts"
+}

@@ -1,0 +1,118 @@
+{
+  "schema": "genesis-root-lane-recipe-path-rebind-proposal/v1",
+  "state": "DISJOINT_PATHS_PREPARED_AWAITING_SAME_PAIR_EXACT_APPROVALS",
+  "previous_active_generation": "ed6fc33024ea2b529aacb0eb3085c99cc753cb206d720a65ea24ef13dd052df8",
+  "original_retained_baseline": {
+    "root_projection_sha256": "0257fd5b2a603d5ba75c9f86d75c139dac9d0d5fe4ba3c4c364eecce37ba9d01",
+    "production_unchanged": true
+  },
+  "original_attempt": {
+    "state": "REFUSED_BEFORE_STAGE_OR_ACTIVE_WRITE",
+    "shared_relative_recipe_path": "file:script/genesis-root-membership/verified-parity.json",
+    "distinct_observations": {
+      "orchestra.interfaces": {
+        "old_version": "8c77f8cd91575b16aaf6c6107f812609633aa9acf1395c683d5aa3434118be35",
+        "recipe_bytes_sha256": "90f610a3488ff45f7a7d622d51a446e56221365845e30db0cefd2f9763103ebd",
+        "original_base_candidate": "b04c339213375eca7dc898045bbd7a038b2678a610ddb176ecb9a0bff36d619c"
+      },
+      "atlas-continuity-rag-genesis": {
+        "old_version": "ebb07184aa498869227bfb5c2b6aab43bad9438455915f147ddb395b8379a49e",
+        "recipe_bytes_sha256": "2ae037f701b6394f73203bea3b3e95e3e5279eb3b5c3eded86e4db823ad034c7",
+        "original_base_candidate": "910f21060910cbc2889eea06fd5191d273eb68e32114fd9c995c5dc36fa0b096"
+      },
+      "s5-isolated-20261129": {
+        "old_version": "c482cc429b92b9af935b87df4536733494bcddc924fe3efd2e269206dd30e57e",
+        "recipe_bytes_sha256": "7ab9713c388c8d28e0d2db671caff0d63d37193a953680e8a2cabb978911992a",
+        "original_base_candidate": "ed5cdd21217c1dc489462efe2a0b265d80edc9c1e290c32986fee7845c8a6353"
+      }
+    }
+  },
+  "proposals": {
+    "S2": {
+      "scope": "orchestra.interfaces",
+      "artifact": "s2.l1.app-session",
+      "old_candidate": "b04c339213375eca7dc898045bbd7a038b2678a610ddb176ecb9a0bff36d619c",
+      "new_candidate": "6ee403a4074f5b8baf6518216d427592478def27d5ea416e314321d86715ae55",
+      "old_pinned_recipe_key": "file:script/genesis-root-membership/verified-parity.json",
+      "new_pinned_recipe_key": "file:script/genesis-root-membership/s2-verified-parity.json",
+      "recipe_bytes_sha256": "90f610a3488ff45f7a7d622d51a446e56221365845e30db0cefd2f9763103ebd",
+      "old_observed_version": "8c77f8cd91575b16aaf6c6107f812609633aa9acf1395c683d5aa3434118be35",
+      "new_observed_version": "8c77f8cd91575b16aaf6c6107f812609633aa9acf1395c683d5aa3434118be35",
+      "retained_contract": "9f3829c9ebdd70aa303b9eb1f167bda77adf2f3b1988e98a973205d712ddfce2",
+      "exact_result_identity": "bd941c743b39c01f52b2d089cff1feb71ee8780bc1235ca09920c3227bc62384",
+      "old_selected_inputs_id": "bce5a97080751c1552a3e8ca22a59286531d867c101dabbcd4bef15b9a1063a7",
+      "new_selected_inputs_id": "121600123fe0e697195ac1c7f6693878a9689296d70ebf5b73a8bc69de868e50",
+      "bound_inputs_and_recipe_version_identical_for_other_artifacts": 12,
+      "expected_affected_on_add_remove": [
+        "s2.l1.app-session",
+        "s2.l2.app-session",
+        "s2.l3.app-session",
+        "s2.l3.design-tui",
+        "s2.l3.desktop-web",
+        "s2.l4.app-session",
+        "s2.l4.design-tui",
+        "s2.l4.desktop-web",
+        "s2.l4.entry"
+      ],
+      "candidate_prepared_sha256": "72c597001488949f4312ec75bfdc9c94edeb077a6a235bbd26a453df31ffa73c",
+      "new_approvals": "PENDING_EXACT_BOUND_SIGNATURES",
+      "new_active_projection": "NOT_RUN"
+    },
+    "S4": {
+      "scope": "atlas-continuity-rag-genesis",
+      "artifact": "S4:L1:continuity-rag",
+      "old_candidate": "910f21060910cbc2889eea06fd5191d273eb68e32114fd9c995c5dc36fa0b096",
+      "new_candidate": "610ba14cf6ec2ddfbc7fe7a74475272d4883a742726ee98c55ff4db0bbfd6661",
+      "old_pinned_recipe_key": "file:script/genesis-root-membership/verified-parity.json",
+      "new_pinned_recipe_key": "file:script/genesis-root-membership/s4-verified-parity.json",
+      "recipe_bytes_sha256": "2ae037f701b6394f73203bea3b3e95e3e5279eb3b5c3eded86e4db823ad034c7",
+      "old_observed_version": "ebb07184aa498869227bfb5c2b6aab43bad9438455915f147ddb395b8379a49e",
+      "new_observed_version": "ebb07184aa498869227bfb5c2b6aab43bad9438455915f147ddb395b8379a49e",
+      "retained_contract": "e4a13883dcfc3ca2e8eacef3d36ca69ac2c46e010ce886a4bf3df19ed54a07d2",
+      "exact_result_identity": "e1f4cafd1b57ce658b3c1c237671831b5146b6e4fb30ae34813eabf10f62f0b0",
+      "old_selected_inputs_id": "8fb032d62c87415b87dc924d6a2bb69097c232fb165d52432d546aa282bb14be",
+      "new_selected_inputs_id": "1a0e9350c4e2bcc301f47169a9b2297134ea3cc25c99a5fb410a24abeb6343f0",
+      "bound_inputs_and_recipe_version_identical_for_other_artifacts": 14,
+      "expected_affected_on_add_remove": [
+        "S4:L1:continuity-rag",
+        "S4:L2:continuity-rag-operations",
+        "S4:L3:system-flows",
+        "S4:L4:entry",
+        "S4:L4:maintenance",
+        "S4:L4:operational",
+        "S4:L4:ownership"
+      ],
+      "candidate_prepared_sha256": "e8685d48a84081c2a8f2ce1314085cdd34637d56f2ca5aadc8daca09d696ba07",
+      "new_approvals": "PENDING_EXACT_BOUND_SIGNATURES",
+      "new_active_projection": "NOT_RUN"
+    },
+    "S5": {
+      "scope": "s5-isolated-20261129",
+      "artifact": "s5.cli.source-l1.adopted",
+      "old_candidate": "ed5cdd21217c1dc489462efe2a0b265d80edc9c1e290c32986fee7845c8a6353",
+      "new_candidate": "ecc85522ee4296fcd29106466e24891d78aa46a6a90c9e03b6ad33b59c8c2578",
+      "old_pinned_recipe_key": "file:script/genesis-root-membership/verified-parity.json",
+      "new_pinned_recipe_key": "file:script/genesis-root-membership/s5-verified-parity.json",
+      "recipe_bytes_sha256": "7ab9713c388c8d28e0d2db671caff0d63d37193a953680e8a2cabb978911992a",
+      "old_observed_version": "c482cc429b92b9af935b87df4536733494bcddc924fe3efd2e269206dd30e57e",
+      "new_observed_version": "c482cc429b92b9af935b87df4536733494bcddc924fe3efd2e269206dd30e57e",
+      "retained_contract": "ef277f21bb3d897774223cf2735ed6d90b3eb1b10ca3019aa7fb2e2a330284c9",
+      "exact_result_identity": "fe51811d72a98bc17321632b2e63d154501e15438c3e3840590fc685db1e0234",
+      "old_selected_inputs_id": "d223584e7a01a81f7de1fb585891c33e54f1c2b6d9bf25cf980a87c17b85ae48",
+      "new_selected_inputs_id": "f8ae65a56cdb63b01b34cc5faddd0fd40080ec316e036d7eac42a83fdb36b014",
+      "bound_inputs_and_recipe_version_identical_for_other_artifacts": 81,
+      "expected_affected_on_add_remove": [
+        "s5.cli.source-l1.adopted"
+      ],
+      "candidate_prepared_sha256": "5af568a5a0bb735447fee65c233dc327604e4dfd0aac5ea151c9dcf64ce442bf",
+      "new_approvals": "PENDING_EXACT_BOUND_SIGNATURES",
+      "new_active_projection": "NOT_RUN"
+    }
+  },
+  "proposal_union_source_keys": 8895,
+  "proposal_union_cross_scope_observation_conflicts": {},
+  "runtime": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "fresh_interpretation_calls": 0,
+  "historical_replays": 0,
+  "notes": "Only the selected existing recipe input path changed in each staged baseline package. All body/result IDs, dependencies, affected oracle and other artifact input IDs remain. None of the previous exact decisions is imputed to a changed candidate."
+}

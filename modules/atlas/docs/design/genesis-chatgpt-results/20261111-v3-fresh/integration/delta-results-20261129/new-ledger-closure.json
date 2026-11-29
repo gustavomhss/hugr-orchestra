@@ -1,0 +1,406 @@
+{
+  "schema": "genesis-root-delta-current-ledger-reconciliation/v1",
+  "candidate_sha256": "5aec8b24a3220ef99e81f1371c90b84db57deb4381eaf7151879ec44766776f1",
+  "earlier_ten_exact_custody_sha256": "2d25e3e0ace444ae20ad615d0aeaff3b4943e8ef03fdd916d7feef0219343f88",
+  "total_forwarded": 17,
+  "total_reserved_before_forward": 17,
+  "total_settled": 17,
+  "historical_unknown": "PRESERVED",
+  "original_S5_reservations_unsettled": 3,
+  "original_S5_settled": 0,
+  "historical_replays": 0,
+  "new_retries": 0,
+  "new_owner_scope_review_sends": 7,
+  "owner_current_envelope_disposition": {
+    "state": "PENDING_FOR_PREVIOUS_TEN_SHARED_ENVELOPE_DISPOSITION",
+    "global_merge_authorized": false
+  },
+  "overall_prior_shared_envelope": "No contemporary common cap for the ten preserved sends. The new review work used independently seeded scoped envelopes and exact attempt bounds.",
+  "all_terminal_usage": {
+    "inputTokens": 598392,
+    "outputTokens": 31993,
+    "reasoningTokens": 34,
+    "cachedInputTokens": 0
+  },
+  "assumed_currency": null,
+  "latest_attempts": [
+    {
+      "role": "J1",
+      "wave": "corrections",
+      "attempt": {
+        "envelopeId": "genesis-root-delta-review-exact-root-delta",
+        "logicalRequestId": "ROOT-GLOBAL-DELTA-root-global-judgment-exact-delta-J1",
+        "ordinal": 1
+      },
+      "envelope": {
+        "envelopeId": "genesis-root-delta-review-exact-root-delta",
+        "authorityId": "owner-root-same-reviewers-delta-subscription-oauth",
+        "scope": "Two delta-only continuations of the previous independent Genesis ROOT reviewers on the corrected candidate. Historical UNKNOWN and held reservations preserved. No retry.",
+        "provider": "openai",
+        "model": "gpt-6.1-terra",
+        "route": "http",
+        "stages": [
+          "eval"
+        ],
+        "limits": {
+          "attempts": 2,
+          "inFlight": 1
+        },
+        "retryPolicy": {
+          "maxRetries": 0,
+          "statuses": []
+        }
+      },
+      "admission_before_forward": {
+        "state": "reserved",
+        "body_digest": "b6b481a288753199efc7662ef6a51abe71a2f272790cf9ac65b0d2530d51d1bb",
+        "forward_intent": 1,
+        "forward_observed": 0
+      },
+      "transport_bytes_sha256": "b6b481a288753199efc7662ef6a51abe71a2f272790cf9ac65b0d2530d51d1bb",
+      "terminal": true,
+      "status": 200,
+      "physical": 1,
+      "retry": 0,
+      "usage": {
+        "inputTokens": 57445,
+        "outputTokens": 4004,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 0
+      },
+      "custody_sha256": "952590612e59e75cbcf52b88b3c220915d53d61eff2e4103b13dc1a2b66576e5",
+      "evidence_digest": "5fe370a3908c3fcaedd109677858e2ada719f2c3bc444a18c79412ed8f79c811",
+      "review_output": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/delta-results-20261129/corrections-j1.json",
+        "sha256": "c2cb0c719f2dc3e24da4caa0c6dc07f75b6fa34fff4c8c9ecf6da7ccd4ded2cd",
+        "byte_length": 14752
+      },
+      "packet_sha256": "c5ca690c2d79be4c863765ede0defb38939d3f20c905064800a075527352ebfa",
+      "decision": "HOLD"
+    },
+    {
+      "role": "J2",
+      "wave": "corrections",
+      "attempt": {
+        "envelopeId": "genesis-root-delta-review-exact-root-delta",
+        "logicalRequestId": "ROOT-GLOBAL-DELTA-root-global-judgment-exact-delta-J2",
+        "ordinal": 1
+      },
+      "envelope": {
+        "envelopeId": "genesis-root-delta-review-exact-root-delta",
+        "authorityId": "owner-root-same-reviewers-delta-subscription-oauth",
+        "scope": "Two delta-only continuations of the previous independent Genesis ROOT reviewers on the corrected candidate. Historical UNKNOWN and held reservations preserved. No retry.",
+        "provider": "openai",
+        "model": "gpt-6.1-terra",
+        "route": "http",
+        "stages": [
+          "eval"
+        ],
+        "limits": {
+          "attempts": 2,
+          "inFlight": 1
+        },
+        "retryPolicy": {
+          "maxRetries": 0,
+          "statuses": []
+        }
+      },
+      "admission_before_forward": {
+        "state": "reserved",
+        "body_digest": "e1208ab131ca853197ded1a6bcdb19bf39187e5e120cc39d5894c3dfa5542b48",
+        "forward_intent": 1,
+        "forward_observed": 0
+      },
+      "transport_bytes_sha256": "e1208ab131ca853197ded1a6bcdb19bf39187e5e120cc39d5894c3dfa5542b48",
+      "terminal": true,
+      "status": 200,
+      "physical": 1,
+      "retry": 0,
+      "usage": {
+        "inputTokens": 57311,
+        "outputTokens": 3754,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 0
+      },
+      "custody_sha256": "1e10c9943c72580b484271c25dae2df3439842ee67f331d0b3bf51e5b80475a0",
+      "evidence_digest": "15145d5abf665f742c51b4d6580563ef98f8bc75c08220949fe9f0e09be0087f",
+      "review_output": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/delta-results-20261129/corrections-j2.json",
+        "sha256": "30a2a0f3928440179f72b10fa7306e0b93d29d72375e02cdbe632ba0cb52da07",
+        "byte_length": 13743
+      },
+      "packet_sha256": "c5ca690c2d79be4c863765ede0defb38939d3f20c905064800a075527352ebfa",
+      "decision": "FIX_FIRST"
+    },
+    {
+      "role": "J1",
+      "wave": "bindings",
+      "attempt": {
+        "envelopeId": "genesis-root-exact-evidence-exact-evidence",
+        "logicalRequestId": "ROOT-GLOBAL-EVIDENCE-root-global-judgment-evidence-j1-J1",
+        "ordinal": 1
+      },
+      "envelope": {
+        "envelopeId": "genesis-root-exact-evidence-exact-evidence",
+        "authorityId": "owner-root-same-reviewers-missing-evidence-subscription-oauth",
+        "scope": "Two delta-only continuations of the previous independent Genesis ROOT reviewers on the corrected candidate. Historical UNKNOWN and held reservations preserved. No retry.",
+        "provider": "openai",
+        "model": "gpt-6.1-terra",
+        "route": "http",
+        "stages": [
+          "eval"
+        ],
+        "limits": {
+          "attempts": 2,
+          "inFlight": 2
+        },
+        "retryPolicy": {
+          "maxRetries": 0,
+          "statuses": []
+        }
+      },
+      "admission_before_forward": {
+        "state": "reserved",
+        "body_digest": "d4959eac9525b24b0baea14c0917e7281b457e4d986923631aa11dd83970c50a",
+        "forward_intent": 1,
+        "forward_observed": 0
+      },
+      "transport_bytes_sha256": "d4959eac9525b24b0baea14c0917e7281b457e4d986923631aa11dd83970c50a",
+      "terminal": true,
+      "status": 200,
+      "physical": 1,
+      "retry": 0,
+      "usage": {
+        "inputTokens": 98885,
+        "outputTokens": 2925,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 0
+      },
+      "custody_sha256": "81ba0b8a51d0b3fcbd14aca1a43f2e230afb943bdea8b153fb703d6e20665599",
+      "evidence_digest": "bf4bf62917f846c57fc1213e5a2130b4214ffd21d5b38eb6d4d2628a6304369d",
+      "review_output": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/delta-results-20261129/bindings-j1.json",
+        "sha256": "c13d211ff852cf90bf7b1a4e74f372842915d26a345989c0296a06aa73f88390",
+        "byte_length": 9649
+      },
+      "packet_sha256": "22b343d76d817025a8c51b59a15cc0118245beb6db5d5d2443610f9e07f66907",
+      "decision": "HOLD"
+    },
+    {
+      "role": "J2",
+      "wave": "bindings",
+      "attempt": {
+        "envelopeId": "genesis-root-exact-evidence-exact-evidence",
+        "logicalRequestId": "ROOT-GLOBAL-EVIDENCE-root-global-judgment-evidence-j2-J2",
+        "ordinal": 1
+      },
+      "envelope": {
+        "envelopeId": "genesis-root-exact-evidence-exact-evidence",
+        "authorityId": "owner-root-same-reviewers-missing-evidence-subscription-oauth",
+        "scope": "Two delta-only continuations of the previous independent Genesis ROOT reviewers on the corrected candidate. Historical UNKNOWN and held reservations preserved. No retry.",
+        "provider": "openai",
+        "model": "gpt-6.1-terra",
+        "route": "http",
+        "stages": [
+          "eval"
+        ],
+        "limits": {
+          "attempts": 2,
+          "inFlight": 2
+        },
+        "retryPolicy": {
+          "maxRetries": 0,
+          "statuses": []
+        }
+      },
+      "admission_before_forward": {
+        "state": "reserved",
+        "body_digest": "a9bd0708d3a0678b9423a3d18a4719c7c8e21f55046167e16341ed451717ff68",
+        "forward_intent": 1,
+        "forward_observed": 0
+      },
+      "transport_bytes_sha256": "a9bd0708d3a0678b9423a3d18a4719c7c8e21f55046167e16341ed451717ff68",
+      "terminal": true,
+      "status": 200,
+      "physical": 1,
+      "retry": 0,
+      "usage": {
+        "inputTokens": 98630,
+        "outputTokens": 3053,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 0
+      },
+      "custody_sha256": "1fa49c0cb8eed86c2c958e8a53f579010117d64d5a2c13753e63adcf0dacb29c",
+      "evidence_digest": "847c7dca642719ed2153eae25cba1c190948969dacddadcb5debcdafe3809604",
+      "review_output": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/delta-results-20261129/bindings-j2.json",
+        "sha256": "bc4a9b8f619d192a07b6182ee678a5797680d0cca05092231b4c4063cfc11143",
+        "byte_length": 10275
+      },
+      "packet_sha256": "22b343d76d817025a8c51b59a15cc0118245beb6db5d5d2443610f9e07f66907",
+      "decision": "HOLD"
+    },
+    {
+      "role": "J2",
+      "wave": "s3-custody",
+      "attempt": {
+        "envelopeId": "genesis-root-s3-retained-exact-three-held-cases",
+        "logicalRequestId": "ROOT-S3-RETAINED-REVIEW-root-global-judgment-s3-custody-J2",
+        "ordinal": 1
+      },
+      "envelope": {
+        "envelopeId": "genesis-root-s3-retained-exact-three-held-cases",
+        "authorityId": "owner-root-same-J2-S3-retained-custody-subscription-oauth",
+        "scope": "Two delta-only continuations of the previous independent Genesis ROOT reviewers on the corrected candidate. Historical UNKNOWN and held reservations preserved. No retry.",
+        "provider": "openai",
+        "model": "gpt-6.1-terra",
+        "route": "http",
+        "stages": [
+          "eval"
+        ],
+        "limits": {
+          "attempts": 1,
+          "inFlight": 1
+        },
+        "retryPolicy": {
+          "maxRetries": 0,
+          "statuses": []
+        }
+      },
+      "admission_before_forward": {
+        "state": "reserved",
+        "body_digest": "3599687e0437b186b3cd85a213b16944af83f84f03aaed536f6ef7d4d1810c13",
+        "forward_intent": 1,
+        "forward_observed": 0
+      },
+      "transport_bytes_sha256": "3599687e0437b186b3cd85a213b16944af83f84f03aaed536f6ef7d4d1810c13",
+      "terminal": true,
+      "status": 200,
+      "physical": 1,
+      "retry": 0,
+      "usage": {
+        "inputTokens": 11807,
+        "outputTokens": 542,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 0
+      },
+      "custody_sha256": "29f1e553ab4a78041fe742448b872b9e174d0d02b4b30470ab0b9edb96439387",
+      "evidence_digest": "88056cef4150668e86c36b244656f29761f96fdf691d283112964ae27800718c",
+      "review_output": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/delta-results-20261129/s3-custody-j2.json",
+        "sha256": "7219dd9848ea9d2a92b79a9a222fffed02317282a47345c1bed21e5148e04b7e",
+        "byte_length": 2072
+      },
+      "packet_sha256": "31f642ccd88d0b444e0d4b0190af3e3df113be2ba688bb2b03d47ad7014811a2",
+      "decision": "PASS"
+    },
+    {
+      "role": "J1",
+      "wave": "union-binding",
+      "attempt": {
+        "envelopeId": "genesis-root-disjoint-recipe-binding-three-path-only",
+        "logicalRequestId": "ROOT-DISJOINT-RECIPE-REVIEW-root-global-judgment-rebind-j1-J1",
+        "ordinal": 1
+      },
+      "envelope": {
+        "envelopeId": "genesis-root-disjoint-recipe-binding-three-path-only",
+        "authorityId": "owner-root-same-reviewers-disjoint-paths-subscription-oauth",
+        "scope": "Two delta-only continuations of the previous independent Genesis ROOT reviewers on the corrected candidate. Historical UNKNOWN and held reservations preserved. No retry.",
+        "provider": "openai",
+        "model": "gpt-6.1-terra",
+        "route": "http",
+        "stages": [
+          "eval"
+        ],
+        "limits": {
+          "attempts": 2,
+          "inFlight": 2
+        },
+        "retryPolicy": {
+          "maxRetries": 0,
+          "statuses": []
+        }
+      },
+      "admission_before_forward": {
+        "state": "reserved",
+        "body_digest": "714a3cf1de579c17fbeb30a5789e696db9092e914a958b5596c681ce6c6883a4",
+        "forward_intent": 1,
+        "forward_observed": 0
+      },
+      "transport_bytes_sha256": "714a3cf1de579c17fbeb30a5789e696db9092e914a958b5596c681ce6c6883a4",
+      "terminal": true,
+      "status": 200,
+      "physical": 1,
+      "retry": 0,
+      "usage": {
+        "inputTokens": 18301,
+        "outputTokens": 935,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 0
+      },
+      "custody_sha256": "a9f1dec84a4b10be7dc1385aa98a6faff30226d567c334ec02c71a7223a74655",
+      "evidence_digest": "959c0fa500aed58a729a5107f2caad8b7550f2c5b9bf9e2c4d64eb52811b7d52",
+      "review_output": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/delta-results-20261129/union-binding-j1.json",
+        "sha256": "72b5e414f2685aae832c56074c89b3fa45a068ec02f547fd60796314ed8c37da",
+        "byte_length": 2515
+      },
+      "packet_sha256": "3029cc3c30a19f1fb1083f6b47b696a42db68d498792d8021d7351f57db98b1c",
+      "decision": "PASS"
+    },
+    {
+      "role": "J2",
+      "wave": "union-binding",
+      "attempt": {
+        "envelopeId": "genesis-root-disjoint-recipe-binding-three-path-only",
+        "logicalRequestId": "ROOT-DISJOINT-RECIPE-REVIEW-root-global-judgment-rebind-j2-J2",
+        "ordinal": 1
+      },
+      "envelope": {
+        "envelopeId": "genesis-root-disjoint-recipe-binding-three-path-only",
+        "authorityId": "owner-root-same-reviewers-disjoint-paths-subscription-oauth",
+        "scope": "Two delta-only continuations of the previous independent Genesis ROOT reviewers on the corrected candidate. Historical UNKNOWN and held reservations preserved. No retry.",
+        "provider": "openai",
+        "model": "gpt-6.1-terra",
+        "route": "http",
+        "stages": [
+          "eval"
+        ],
+        "limits": {
+          "attempts": 2,
+          "inFlight": 2
+        },
+        "retryPolicy": {
+          "maxRetries": 0,
+          "statuses": []
+        }
+      },
+      "admission_before_forward": {
+        "state": "reserved",
+        "body_digest": "2e37d9fb80fa81a1ff5a8c58f03174580c7656d24dd72266a0af431833d8e586",
+        "forward_intent": 1,
+        "forward_observed": 0
+      },
+      "transport_bytes_sha256": "2e37d9fb80fa81a1ff5a8c58f03174580c7656d24dd72266a0af431833d8e586",
+      "terminal": true,
+      "status": 200,
+      "physical": 1,
+      "retry": 0,
+      "usage": {
+        "inputTokens": 18430,
+        "outputTokens": 910,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 0
+      },
+      "custody_sha256": "25e52c6b32c8f95f947b2d8c00d1e204fdcf08556f90d872a04c01cfe7bbdb57",
+      "evidence_digest": "3be02edf31bb5c3bea3b89424b20a7aa80e21113686ab60a22625989d14068da",
+      "review_output": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/delta-results-20261129/union-binding-j2.json",
+        "sha256": "6bad0d5c555638a2145a04d5a84777816bda2c932d7e97c8181c37664f00c143",
+        "byte_length": 2344
+      },
+      "packet_sha256": "3029cc3c30a19f1fb1083f6b47b696a42db68d498792d8021d7351f57db98b1c",
+      "decision": "PASS"
+    }
+  ]
+}

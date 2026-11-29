@@ -1,0 +1,86 @@
+{
+  "schema": "genesis-root-g4-landing-gap/v1",
+  "state": "BLOCKED_INTEGRATED_PRODUCT_ENTRYPOINT_MISSING",
+  "root_head": "bdf437d65c19fe3a5701f9f91b081c9c40818dc2",
+  "dev_head": "300340688058b7ced8997fbeb64eb4d3c84fa117",
+  "qualified_runtime": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "entrypoints": [
+    {
+      "path": "modules/atlas/scripts/genesis-native.ts",
+      "in_qualified_runtime": true,
+      "in_dev": false,
+      "in_root_evidence_head": false
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/genesis-native.ts",
+      "in_qualified_runtime": true,
+      "in_dev": false,
+      "in_root_evidence_head": false
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/ownership-access.ts",
+      "in_qualified_runtime": true,
+      "in_dev": false,
+      "in_root_evidence_head": true
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/claim-receipt.ts",
+      "in_qualified_runtime": true,
+      "in_dev": false,
+      "in_root_evidence_head": true
+    }
+  ],
+  "dev_root_merge_preview": [
+    "CONFLICT (content): Merge conflict in modules/atlas/boundary/src/generated/mine.js",
+    "CONFLICT (content): Merge conflict in modules/atlas/boundary/src/generated/surface.js",
+    "CONFLICT (content): Merge conflict in packages/core/schema.json",
+    "CONFLICT (content): Merge conflict in packages/core/src/database/migration.gen.ts"
+  ],
+  "dev_runtime_merge_preview": [
+    "CONFLICT (content): Merge conflict in modules/atlas/boundary/src/generated/context.js",
+    "CONFLICT (content): Merge conflict in modules/atlas/boundary/src/generated/mine.js",
+    "CONFLICT (content): Merge conflict in modules/atlas/boundary/src/generated/native-header.js",
+    "CONFLICT (content): Merge conflict in modules/atlas/boundary/src/generated/native-memory.js",
+    "CONFLICT (content): Merge conflict in modules/atlas/boundary/src/generated/record-log.js",
+    "CONFLICT (content): Merge conflict in modules/atlas/boundary/src/generated/surface.js",
+    "CONFLICT (add/add): Merge conflict in modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/execution-ledger.jsonl",
+    "CONFLICT (add/add): Merge conflict in modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/handoff.json",
+    "CONFLICT (add/add): Merge conflict in modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/native-package.json",
+    "CONFLICT (add/add): Merge conflict in modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/runtime-release.json",
+    "CONFLICT (add/add): Merge conflict in modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/work.md",
+    "CONFLICT (content): Merge conflict in modules/atlas/packages/adapter-io/src/compose.ts",
+    "CONFLICT (content): Merge conflict in modules/atlas/packages/adapter-io/src/knowledge-log.ts",
+    "CONFLICT (content): Merge conflict in modules/atlas/packages/adapter-io/src/knowledge-replay.ts",
+    "CONFLICT (content): Merge conflict in modules/atlas/packages/adapter-io/src/memory-store.ts",
+    "CONFLICT (content): Merge conflict in modules/atlas/packages/adapter-io/src/native-memory.ts",
+    "CONFLICT (content): Merge conflict in modules/atlas/packages/adapter-io/src/review-log.ts",
+    "CONFLICT (content): Merge conflict in packages/core/schema.json",
+    "CONFLICT (content): Merge conflict in packages/core/src/database/migration.gen.ts"
+  ],
+  "reusable_hosted_proof": [
+    {
+      "run": 46283991611,
+      "scope": "12 pinned Atlas rebuild and generation controls on Linux"
+    },
+    {
+      "run": 46286920558,
+      "scope": "exact repaired selector build and governed replace/history regression"
+    },
+    {
+      "run": 43343953480,
+      "scope": "NR1-03 migration and incompatible producer rejection in the published native scope"
+    },
+    {
+      "run": 46157365177,
+      "scope": "pinned Noble/kernel binding dependency evidence"
+    }
+  ],
+  "observed_install": {
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/final-reconciliation-20261129/native-runtime-install-proof.json",
+    "sha256": "3d9ee9d21a71bb1a39ae48fbc453d5bbff13652b2c4c0ee69490f4ec2d818181",
+    "byte_length": 1307
+  },
+  "remaining": "Integrate the Genesis runtime on current dev while preserving current Atlas interfaces and checked source identity. Qualify the installed candidate entrypoint and applicable hosts on remaining controls.",
+  "new_workflows": 0,
+  "merge_performed": false
+}

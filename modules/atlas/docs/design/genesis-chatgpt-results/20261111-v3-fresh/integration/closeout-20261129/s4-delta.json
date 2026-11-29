@@ -1,0 +1,128 @@
+{
+  "schema": "genesis-root-s4-prepare-delta/v1",
+  "state": "PREPARED_BINDING_REQUIRED",
+  "runtime": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "importer": "modules/atlas/scripts/genesis-native.ts prepare",
+  "canonical_driver": {
+    "commit": "1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/runtime/maintenance-operation.mjs",
+    "sha256": "aee73eedb6136b0c362a9386fd7928e8d91fbc243626f73134b3ac2a70148ea3",
+    "bytes": 22091
+  },
+  "original_release_prepare": {
+    "commit": "f4cfb1171db8674534edf06ac89e259ac5653830",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/runtime/own-20261128/run-46157343932/prepared.json",
+    "sha256": "e6831efca8f63c3e0aeac092d7f4c14ffd0882b5e7d101683c3cf4773f8ba257",
+    "bytes": 192283
+  },
+  "reproduced_candidate": "6aec13c93b579ede0f08545d4a05d22953709f495088273e3c48b05ec9f740bc",
+  "negative_control": {
+    "exit": 1,
+    "kind": "error",
+    "error": "native-source-drift: modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/runtime/maintenance-operation.mjs"
+  },
+  "modified_transport_sha256": "ec63e7c10608a9b33ffe556176c9f1610f41311b8663c6ab8e434bd974c6ee07",
+  "modified_candidate_id": "b31a6c40e444dff85d15e7b49aabb96107df26ec3ff224ac36756c672cc4da6a",
+  "roots": 7,
+  "input_key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/runtime/maintenance-operation.mjs",
+  "observations": {
+    "unchanged": 250,
+    "changed": 1
+  },
+  "artifacts": [
+    {
+      "key": "S4:L1:ownership-boundaries",
+      "result": "8c63bee07cdf75682c646bb2d524e09dd66308a56be2e32ae7dbbb5b9354759f",
+      "before_inputs": "8b1de2e5bd3e244c32e58ec3454c0df4826a229496877ce9239520a0f5d4eee2",
+      "after_inputs": "3877b648f6e282b27094b09202f73980ccfb80eaca96e741b87d0c6d589a14ed"
+    },
+    {
+      "key": "S4:L1:atlas-engine",
+      "result": "6706df3be2177f1ff8af7d2f98abfe83420d0146af85bd5f997c789c21ab43a4",
+      "before_inputs": "4b55f3f8ec80106e5e25c6646adafdd369c4b504682237d436340635aef6d5e3",
+      "after_inputs": "e2e7c5d74b764e972b943a26be3ba6331e152341f5721e4c600a98c03d668c81"
+    },
+    {
+      "key": "S4:L1:atlas-host-genesis",
+      "result": "e76cc552cd44e6156be266764f1b9a44a5059fe1341a0057dda2207a978e9ee1",
+      "before_inputs": "824d3b50d8d615013e28deb7eff8f2542b7560f345ac4363b3447d41dc8b81ab",
+      "after_inputs": "8a00614d99d77ae693bf10eac976e2ae6c287613c51c826a25336b3fb03df78a"
+    },
+    {
+      "key": "S4:L1:continuity-rag",
+      "result": "e1f4cafd1b57ce658b3c1c237671831b5146b6e4fb30ae34813eabf10f62f0b0",
+      "before_inputs": "9b9cc656635520af315f7091cf3696c457dc2667496f9d12aaaa4872ef708b0b",
+      "after_inputs": "838eed4ff285d0cd457a0c834cef05e3b6a100914991fb994bf9b40d79c3c800"
+    },
+    {
+      "key": "S4:L1:coverage-governance",
+      "result": "a806334e956ebdd1f5c3310d975fad27fe7792b0122c1fff73694a1782362247",
+      "before_inputs": "f97934be30300922ad77fa291075b07caccaeb544a90ad91a89be211737e2beb",
+      "after_inputs": "9691a41c4522bd9f3ad86db15cafc4a8033ca6ad0bea4a87c69323657171c560"
+    },
+    {
+      "key": "S4:L1:host-boundaries",
+      "result": "bee0cd0f266dc452ac7fb72706f153d133f420bec51011e809d0ff55dc34a98d",
+      "before_inputs": "bf318aa046cf1b45c71d5498233450641269a6d606e66b25a59b71d03847e4bf",
+      "after_inputs": "36d8941a0330d3e703597dd81259df71d07c0d561e4540ce110ba93f16b718a4"
+    },
+    {
+      "key": "S4:L1:native-runtime-delta",
+      "result": "77faafdd5c8f2d5916c1d6f2634e7821d3970b280af8777347be87bf83d71348",
+      "before_inputs": "347394b8966e70c1bf18a5baacc08c4b9efd9061df28689887fa3cec6c41387f",
+      "after_inputs": "bb18e4145e99caf833c06748a4bacec5831aea6f95742a6b48682eeda69a21a3"
+    },
+    {
+      "key": "S4:L2:atlas-system",
+      "result": "2758d338d9e2dcb7b5122b85e893da3f106946590b63788d471e564430c2aadb",
+      "before_inputs": "ebeb86b812994eb451f45d6cbdcb4e1ac1ba94e120eb0a58bef7c78e26cf943b",
+      "after_inputs": "979ba1d742159be54f8f2dbcb645e61818830b8399b31d97fb372b2796860d71"
+    },
+    {
+      "key": "S4:L2:genesis-governance",
+      "result": "bd364adcec8898357da6690b60d3268a5ef24a72a864edc6d73b011bdfb7fbd6",
+      "before_inputs": "c5eb19bcd44329264d40c9a6b67b65ca4dd79bbf293b7086e6a57d4b9dbfe04e",
+      "after_inputs": "453fd0d9bead3b6f6c72b078687c34ddd449ec1c263a738871104be0ef8acc85"
+    },
+    {
+      "key": "S4:L2:continuity-rag-operations",
+      "result": "ebd80e0394229795b82134ef776695baa0168254541d95f5a8c2bc9b4afe9888",
+      "before_inputs": "fc9fcaeb4b291c3ad5dfb2183b8e2ac65828e91ee0645779aa6399358ccb7b55",
+      "after_inputs": "0827ab0438ae69a6857fba181a80b464fbe62272d4106fff85b99c4e5a4ae65f"
+    },
+    {
+      "key": "S4:L3:system-flows",
+      "result": "de1845931c3a437b5186952e620d420fb3f3c965859a25db84da6f1d11143b11",
+      "before_inputs": "937cc824ffa60037d531c003b7647d71ab1dc3f549a49ca26265347d8dff158d",
+      "after_inputs": "8c714da6efac56b71acb362662fff73295bb7ae2d7d4de10d5be62394662d466"
+    },
+    {
+      "key": "S4:L4:entry",
+      "result": "bed07f339fc621a676bd662154397af94bd66d1190784ecdad0a91ffebc89d78",
+      "before_inputs": "01e6eca2870b9cf2dcbac76e351debcc68a2cb742f4aad8e4917e6b4f675fe8d",
+      "after_inputs": "6e8b8f889a6c069587daef4b33fe0b99d4e6f0767c1186bdc52f9a60fda31572"
+    },
+    {
+      "key": "S4:L4:ownership",
+      "result": "394be315ee5831db6481d9a1ce23f5b87ba6b9cb24bfab86c84753115eed0be0",
+      "before_inputs": "f21985ad084609e9ece867de330bdff2b99b5c70604215c76321df61a75d1b30",
+      "after_inputs": "bd33b4a5beb16d540f9f1805010dd336a6e06645b78d91ff8a8b02ed8d090c91"
+    },
+    {
+      "key": "S4:L4:maintenance",
+      "result": "f4199bbe37e39637b0dc29ef76519486fc7d79d54563d60a48f44535ecce45a7",
+      "before_inputs": "30ce3cddd4b0e5c6a51d4511901549a090601c76b1282748f165a4369ba3d125",
+      "after_inputs": "1d7e59cf2ef6003330bfa1cdd7211a545a83331573eca4f005bc28d60984c780"
+    },
+    {
+      "key": "S4:L4:operational",
+      "result": "c02b64b5c187eea90a57dcf9df50bd8ebd4169ae215a065cb63131955c37e131",
+      "before_inputs": "94e8f690bd6c65824ab19fe4cd4724b828217793e925498d52363a9fa9d35aad",
+      "after_inputs": "8c28636a0e55da66b296608e69db1c7f6d0c0302110873054d77f9617480d94a"
+    }
+  ],
+  "model_requests": 0,
+  "publication": "NOT_RUN",
+  "activation": "NOT_RUN",
+  "scope": "The old operational transport reproduced its sealed candidate fields except the disposable root path. The same transport rejected the current driver. Re-pin two L4 explicit source references to the current S4 commit, while preserving all 15 bodies, result identities, roots and build edge identities. File capacity uses the pinned runtime ownershipInputMaxBytes. All 15 receipts require scoped re-binding because the driver is part of their input sets."
+}

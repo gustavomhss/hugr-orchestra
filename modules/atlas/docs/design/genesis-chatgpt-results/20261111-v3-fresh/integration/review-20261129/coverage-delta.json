@@ -1,0 +1,396 @@
+{
+  "generation": "ed6fc33024ea2b529aacb0eb3085c99cc753cb206d720a65ea24ef13dd052df8",
+  "state": "SIX_CORRECTED_RESPONSES_BOUND_AWAIT_SAME_FINAL_PAIR",
+  "historical_replays": 0,
+  "corrected_rows": 6,
+  "rows": [
+    {
+      "id": "S5-2-10",
+      "key": "platform200:relations",
+      "result": "110d2dfd9a73bed0275ec30d13051f711838d06153a26e8679bb93333b1065fb",
+      "question": "Quando o passe anterior pode ser salvo? Que evidência um hit dessa chave traz sobre execução atual e completude dos inputs declarados?",
+      "atlas_excerpt": "P200 acrescenta `transit` e inputs fora dos workspaces à identidade das tarefas; `transit` propaga o grafo sem executar build. P017 usa hashes Turbo e OS/shard para procurar um passe anterior; P039, no e2e, só salva esse passe após teste realmente executado com sucesso e chave disponível. A consequência é reúso condicionado ao conjunto declarado de inputs, sem nova execução no hit. Variável encaminhada ao processo não é necessariamente input de hash, e a declaração não demonstra completude dos inputs. Bases: [C-02, P200](c-02.md), [A-01, P017](a-01.md), [A-03, P039](a-03.md).",
+      "expected": "O passe só é salvo após teste bem-sucedido e chave disponível, mas o hit não executa novo build e não prova que todos os inputs foram declarados.",
+      "prior_decision": "O hit indica reúso de um passe anterior sob a chave e os inputs declarados, sem nova execução; não prova que todos os inputs relevantes estão no hash.",
+      "receipt": "258ef4bad5fad5b584b65afbbb3f1ba0fb90198f4d026f275a14cc99359f7874",
+      "body_sha256": "61901fbd8504aa98215999cd35dbfde64f31c68e950db894c23e05fd48a343e4",
+      "spans": [
+        [
+          2539,
+          3136
+        ]
+      ],
+      "excerpt_sha256": "c5f012d6df7d919bfdeb9b8f80693e86d9a843dbe87116c6f7fc602ecdf315f9",
+      "decision": "No e2e, o passe só pode ser salvo após teste realmente executado com sucesso e com chave disponível. Um hit permite reúso sem nova execução, condicionado aos inputs declarados; não prova execução atual nem completude desses inputs.",
+      "admission_receipt_sha256": "019fe9766288781cda9028ec18fa11d0ee0b0aa139885fb654658a3bf8d9d62b"
+    },
+    {
+      "id": "S1-2-23",
+      "key": "s1.l3.ownership-impact-map",
+      "result": "d09ad4f1b695631bf947ec2d4d854110a352db14ca9c723e8beed9890a4ed42a",
+      "question": "Uma fonte fica indisponível durante análise de impacto. Como fixar objeto e versão, tratar HOLD e reusar independentes? Qual recibo se obtém e para quem se encaminham as lacunas?",
+      "atlas_excerpt": "1. Fixe o objeto alterado e a identidade da versão atual.\n\n2. Acompanhe a fronteira demonstrada na tabela e a dependência que o corpo de fato usa.\n\nA indisponibilidade mantém a conclusão dependente em HOLD. Preserve resultados independentes que conservam inputs, receita, autoridade e compatibilidade.\n\n4. Obtenha o recibo da operação pertinente e conserve a indicação do que é apenas orientação. Uma dependência de código e um vínculo de navegação têm finalidades diferentes.\n\n5. Encaminhe folhas, sistemas e host fora da evidência com pergunta e dono concretos.",
+      "expected": "Fixe objeto/versão e siga a dependência efetiva; indisponibilidade mantém conclusão dependente em HOLD. Reuse independentes apenas com inputs/receita/autoridade/compatibilidade equivalentes e recibo pertinente; encaminhe lacunas ao dono concreto.",
+      "prior_decision": "Mantenha em HOLD conclusões dependentes da evidência indisponível e preserve resultados independentes cujos inputs, receita, autoridade e compatibilidade permaneçam válidos; registre a fronteira e o motivo, sem invalidar por mero vínculo de navegação.",
+      "receipt": "e051b31004cc0acde3443dfa185e941799e515e51d3f30b9f647b5c6fc5db714",
+      "body_sha256": "7c5d80d7fefbd788c2573f7c2d57c0f645a67814999086a53aad81bd428bf2fe",
+      "spans": [
+        [
+          7406,
+          7464
+        ],
+        [
+          7465,
+          7553
+        ],
+        [
+          7715,
+          7870
+        ],
+        [
+          8230,
+          8416
+        ],
+        [
+          8417,
+          8503
+        ]
+      ],
+      "excerpt_sha256": "eff03d6d100d9500fd240acf49ae64d90f345cd494c0eef87de384e08e51ed74",
+      "decision": "Fixe o objeto alterado e a identidade da versão atual; mantenha em HOLD a conclusão dependente da fonte indisponível e reuse resultados independentes que preservem inputs, receita, autoridade e compatibilidade. Obtenha o recibo da operação pertinente, distinguindo orientação de dependência efetiva, e encaminhe lacunas de folhas, sistemas e host fora da evidência com pergunta e dono concretos.",
+      "admission_receipt_sha256": "019fe9766288781cda9028ec18fa11d0ee0b0aa139885fb654658a3bf8d9d62b"
+    },
+    {
+      "id": "S1-2-11",
+      "key": "s1.subslice03.automation-flow",
+      "result": "6a18d19d775fb2b09ff29ed57091cfd1e8d807579a46ac13be1bae09b6a84b12",
+      "question": "A intenção está em `sending` órfão após timeout. O que o recibo permite concluir, como reconciliar a evidência do destino e o que fazer com o client ID?",
+      "atlas_excerpt": "| `outcome_unknown` | Pode ter ocorrido efeito; interrupção, timeout, órfão ou confirmação incompleta impedem certeza |\n\nDeadline de execução é 30 s. Recuperação de `sending` órfão torna o resultado unknown e não repete a escrita. Retenção de 30 dias conserva chave/intenção; `outcome_unknown` não é descartado como terminal comum. São proteções locais e limites do código, sem garantia universal de exatamente um efeito externo. [E04]\n\nLogo, a próxima decisão depende do fato ausente: procurar evidência do recurso exato pode esclarecer uma operação; trocar client ID para repetir automaticamente abandona a deduplicação. Reconciliação não resolve incerteza fabricando identidade. [E04]",
+      "expected": "Recuperação converte `sending` órfão em `outcome_unknown` e não repete a escrita; esse estado não prova efeito nem ausência dele. Reconcilie identidade/evidência do destino; não troque client ID para repetir.",
+      "prior_decision": "Recupere o sending órfão como outcome_unknown sem repetir a escrita; o recibo indica que o efeito pode ter ocorrido, não garante exatamente um efeito externo.",
+      "receipt": "74e418fa172d5781d8559772f93238dfb55135dbcf686cadea070e7e4be6c15d",
+      "body_sha256": "64d97f6da72c92a00ad8e3d91e20a42fd360dbedb502733c0548746462442287",
+      "spans": [
+        [
+          4208,
+          4333
+        ],
+        [
+          4508,
+          4840
+        ],
+        [
+          5458,
+          5718
+        ]
+      ],
+      "excerpt_sha256": "9ee8f76bc501936a1a11e6316e83d99ce7269798260b34abf2a62423980205b8",
+      "decision": "O recibo indica outcome_unknown: o efeito pode ter ocorrido, e a recuperação não repete a escrita. Procure evidência do recurso exato no destino para reconciliar; não troque o client ID para repetir automaticamente, pois isso abandona a deduplicação.",
+      "admission_receipt_sha256": "019fe9766288781cda9028ec18fa11d0ee0b0aa139885fb654658a3bf8d9d62b"
+    },
+    {
+      "id": "S1-2-19",
+      "key": "s1.subslice03.research-impact",
+      "result": "a4e896942715a7e8cd6cf54b60fd0b39b653f46527ddf5907f32ad972cc9c6b4",
+      "question": "A fonte admitida sumiu ou seu digest divergiu. Pode-se fazer fetch substituto ou readquisição invisível? O texto igual preserva automaticamente autoridade e validade?",
+      "atlas_excerpt": "A cadeia inferida de uma fonte alcança sua identidade/bytes admitidos, locators pertinentes, findings/relations e documentos/citações dependentes. Isso não afirma que um mecanismo já marcou ou reconstruiu cada objeto. Fonte retirada, corrompida, parcial ou com binding inválido exige conservar a razão e delimitar quais conclusões perderam suporte. Preservação histórica não confere atualidade à versão antiga.\n\nFalta de evento ou divergência de digest não permite fetch live substituto. Aquisição anterior incerta não permite readquisição invisível. Erro de publicação não prova ausência de efeito: o evento exato pode existir. Portanto, mudar retry/idempotência afeta causalidade, orçamento e autoridade, além da mensagem exibida.\n\n**Contrato público de conhecimento.** Mudança de autoridade, validade ou lacunas deve propagar mesmo com prosa igual. Locator/citação válido não encerra revisão semântica; texto hostil não recebe permissão. Essa exigência da campanha não demonstra invalidação automática de research/Atlas já executada aqui.",
+      "expected": "Não: conserve a razão e delimite as conclusões sem suporte; divergência/falta não autoriza fetch live substituto, nem aquisição incerta autoriza readquisição invisível. Prosa igual não mantém autoridade/validade automaticamente.",
+      "prior_decision": "Não faça fetch substituto silencioso: preserve a razão da indisponibilidade ou divergência e delimite conclusões sem suporte; não presuma invalidação automática já executada.",
+      "receipt": "8a811e3b645cdd8090bb09389158992003dcee042f6732ece6d3bf23c2c0a445",
+      "body_sha256": "4fe6c73bc209b2461f8ef3a342832dd79b5541cf8b2d43afd958bab0327a3d3f",
+      "spans": [
+        [
+          8011,
+          9097
+        ]
+      ],
+      "excerpt_sha256": "2edfac70c2a169724e0a2f7f09734b3b0365b434208d3f4f75b723e681e0c151",
+      "decision": "Não faça fetch live substituto nem readquisição invisível; conserve a razão da falha e delimite as conclusões sem suporte. Texto igual não preserva automaticamente autoridade ou validade: mudanças e lacunas devem propagar, mas o trecho não demonstra invalidação automática já executada.",
+      "admission_receipt_sha256": "019fe9766288781cda9028ec18fa11d0ee0b0aa139885fb654658a3bf8d9d62b"
+    },
+    {
+      "id": "S1-2-16",
+      "key": "s1.subslice05.llm-contracts.l2",
+      "result": "3822e76f9a7d85003ed942363d37c0190c4d8a912031a8137530cced3d0d4e64",
+      "question": "O provider já executou uma tool call e o caller a passa a `ToolRuntime.dispatch`. Quem previne repetição? O que o dispatcher faz com a chamada recebida e como devolve falha de schema? Isso inicia automaticamente outro turno?",
+      "atlas_excerpt": "4. **Selecionar uma chamada local.** O chamador decide quais calls são suas. `ToolRuntime.dispatch` não consulta `providerExecuted`; passar indiscriminadamente uma chamada já executada pelo provider não é uma política oferecida por essa função. A seleção e a autorização pertencem ao chamador/host. [P1, S2]\n\n5. **Liquidar uma chamada.** O dispatcher resolve o nome, decodifica input, chama o handler e codifica o resultado pelo contrato da ferramenta. Em sucesso, projeta saída estruturada/conteúdo para o modelo e devolve settlement mais eventos canônicos. Não faz I/O do provider nem decide o próximo turno. [S1–S2]\n\nO erro de schema é convertido por `decodeAndExecute`, em `tool-runtime.ts`, para `ToolFailure`; `dispatch` captura essa tag e devolve `tool-error` e `tool-result` de erro. Falhas de decode do input recebem conversão análoga.\n\nNenhuma dessas conversões inicia automaticamente outro provider turn.",
+      "expected": "O dispatcher não consulta `providerExecuted` e liquida a chamada recebida; o caller seleciona calls locais. Erros de decode/encode mapeados viram tool-error/result de erro, sem iniciar outro turno automaticamente.",
+      "prior_decision": "dispatch não consulta providerExecuted e não oferece política de prevenção de repetição; caller ou host deve selecionar e autorizar apenas as calls locais. O trecho não especifica a saída concreta dessa chamada.",
+      "receipt": "a00c06e145a42d74d35030609a214f69bdb89ed0064f5c00c91ea421c10e4a96",
+      "body_sha256": "5a65c4a80bf142d54a5e7eab30718090975d7d0e8d10cd6119340dfc134ed814",
+      "spans": [
+        [
+          1870,
+          2189
+        ],
+        [
+          2190,
+          2506
+        ],
+        [
+          3102,
+          3329
+        ],
+        [
+          3486,
+          3556
+        ]
+      ],
+      "excerpt_sha256": "681d99541af1171b081be2dc6e49826957e0427b691c5883c2300727ea547ed1",
+      "decision": "Cabe ao caller/host selecionar e autorizar chamadas para evitar repetição; dispatch não consulta providerExecuted. Ele resolve o nome, decodifica o input, chama o handler e codifica o resultado; falha de schema vira ToolFailure e retorna tool-error e tool-result de erro, sem iniciar outro turno automaticamente.",
+      "admission_receipt_sha256": "019fe9766288781cda9028ec18fa11d0ee0b0aa139885fb654658a3bf8d9d62b"
+    },
+    {
+      "id": "S1-2-17",
+      "key": "s1.subslice05.storage-evidence.l2",
+      "result": "94f5dcee4da522490a62885098f7c9a648842ed49dff36df36617fc702d346d4",
+      "question": "Antes de diagnosticar cassette HTTP em modo automático, quais verificações de modo, matching e consumo evitam contatar o serviço real? Que garantia de ordem não se transfere ao helper interno?",
+      "atlas_excerpt": "O recorder público em modo automático reexecuta cassette existente localmente, grava quando falta localmente e força replay quando CI tem valor não vazio diferente de `false`/`0`. Um diagnóstico que usa auto com arquivo ausente pode chamar serviço real.\n\nReplay HTTP consome sequencialmente apenas depois de casar o pedido. O matcher padrão compara método, URL, headers permitidos e JSON canônico\n\n5. **Identificar a API de socket.** O socket público conserva a sequência intercalada: entrega eventos do servidor até exigir escrita do cliente, valida essa escrita e continua. O helper interno `makeWebSocketExecutor`, usado pelo adapter LLM, separa listas de eventos de cliente/servidor e oferece o stream do servidor. Não transfira a garantia de interleaving do público para o helper interno. [P2–P3]",
+      "expected": "Fixe modo e cassette: ausência local no auto pode gravar/chamar o serviço real; confira matching e consumo. O helper interno LLM separa listas de eventos e não herda o interleaving do socket público.",
+      "prior_decision": "Fixe API, modo, cassette e ambiente CI: auto local sem arquivo pode gravar contra serviço real; confira também matching e consumo sequencial. O trecho não estabelece garantia de socket helper.",
+      "receipt": "48a79d478f19baae652df49229c76b09ab5c497f23ebf9efadd46ffe49e3a51f",
+      "body_sha256": "00d7d75ec6663c382bc8655c6b993d9da29dc4a205691a5f5158c882e1672d40",
+      "spans": [
+        [
+          5316,
+          5575
+        ],
+        [
+          5762,
+          5906
+        ],
+        [
+          6951,
+          7361
+        ]
+      ],
+      "excerpt_sha256": "a38ea603f219d24085e832229597e6748246d275003f69ec3a1da93c741a166b",
+      "decision": "Verifique modo, existência do cassette e valor de CI: auto com arquivo ausente fora do replay forçado pode chamar o serviço real. No replay, confira método, URL, headers permitidos e JSON canônico; o consumo sequencial ocorre somente após o match. A garantia de interleaving do socket público não se transfere ao helper interno makeWebSocketExecutor.",
+      "admission_receipt_sha256": "019fe9766288781cda9028ec18fa11d0ee0b0aa139885fb654658a3bf8d9d62b"
+    }
+  ],
+  "usage": {
+    "inputTokens": 1863,
+    "outputTokens": 704,
+    "cachedInputTokens": 0,
+    "reasoningTokens": 0
+  },
+  "bindings": {
+    "consumer_packet_sha256": "f9981fa3a87f48dbd8552a0822d64ea6d3fd9d588ff44fb4033b304362b685c8",
+    "private_oracle_sha256": "b292444bccbb51a546623e6894a83bc7f32b1a37ea11724c86b9e040f05a9b5b",
+    "raw_response_sha256": "76c61b4d8b8512f348109b115ba0a276ede35b2e4b81893c3f8263735bd55945",
+    "submitted_prompt_sha256": "120244ce0312f4d0c449aa53e22f0e121efb72aa205e05363050dbd533e8cf33",
+    "attempt": {
+      "envelopeId": "genesis-root-direct-coverage-ac03-six-required-corrections",
+      "logicalRequestId": "ROOT-AC03-COVERAGE-consumer-answer-six-reviewed-corrections-Consumer",
+      "ordinal": 1
+    },
+    "envelope": {
+      "envelopeId": "genesis-root-direct-coverage-ac03-six-required-corrections",
+      "authorityId": "owner-root-direct-coverage-subscription-oauth",
+      "scope": "Bounded Genesis ROOT direct-use consumers under current accounting. Historical UNKNOWN and held reservations preserved. No retry.",
+      "provider": "openai",
+      "model": "gpt-6.1-terra",
+      "route": "http",
+      "stages": [
+        "eval"
+      ],
+      "limits": {
+        "attempts": 1,
+        "inFlight": 2
+      },
+      "retryPolicy": {
+        "maxRetries": 0,
+        "statuses": []
+      }
+    },
+    "pre_forward": {
+      "state": "reserved",
+      "body_digest": "dc1cdf5926135c6696c1a0835e8b5d0f2cae26d253ffe9ab3a79fcbe8e5e3df2",
+      "forward_intent": 1,
+      "forward_observed": 0
+    },
+    "physical_sends": 1,
+    "retry": 0,
+    "settled": true
+  },
+  "reuse_rechecked": {
+    "reported_section_hash_differences": 9,
+    "retained_rows": 48,
+    "exact_files_verified": 55,
+    "why_exact_hashes_differ": "Exact prior files verified against pinned digests for all retained rows. For each specifically disputed section, the prior read slice occurs once byte-for-byte in the current full CAS body with the identical result identity. Section and full-body hashes have different byte ranges.",
+    "evidence": [
+      {
+        "key": "platform200:b-01",
+        "result": "9269405e95e7e0f6de4151a0ff6108a9f888e5d73e5c06eb98ca28b11568162a",
+        "case": "c3-platform",
+        "historical_read_document_sha256": "9532015b1b42b1b25174ca81c14a195d1eafa855e81ccdf484809737e8f91c24",
+        "historical_excerpt_sha256": "1839ed3bf396959c2ec00655c950faf7dc76fb5d74437b162ca37afa9824ce80",
+        "current_body_sha256": "5764f08a06d60c22db605de956a09afab1786af86e126d81be4fc81496d7f1a5",
+        "current_body_bytes": 16465,
+        "verified_exact_utf8_span": [
+          11463,
+          15606
+        ],
+        "current_read_receipt": "0498745ba10a4ed2408ac93057e5c15c873beba7c13d9721a17c4dda1c016288",
+        "prior_answer_sha256": "f1c59f2e248b4001421f0ddb11765ebd4282d73e046d7f893fd5aaa82eac6bbc",
+        "prior_judgment_sha256": [
+          "642a2bf1468b2179987f1502275d4f30bbc24701abef1b46b3dc3c7e3f02bc1c",
+          "e26470725d5e43eab4dbcb1fcc8960b2f8bab8dee32872ef9915d37ba47d03c3"
+        ]
+      },
+      {
+        "key": "platform200:b-04",
+        "result": "48d2d3bab600cd98fde160030bf7366647668cfa691e3b9182f661819bce6040",
+        "case": "c3-platform",
+        "historical_read_document_sha256": "9532015b1b42b1b25174ca81c14a195d1eafa855e81ccdf484809737e8f91c24",
+        "historical_excerpt_sha256": "a246ce634f33e7aa905204514a287b9b94fb097bbfdda1f43fae792aa95c8bb5",
+        "current_body_sha256": "3ff6b3065e3e73a7500ecd60781ac8bee401dcd898c106183d7a596f6faf1429",
+        "current_body_bytes": 20052,
+        "verified_exact_utf8_span": [
+          459,
+          2371
+        ],
+        "current_read_receipt": "e0a8bd7543c559e45b7a397b29e23ee5e76643b65e0199901180256d0dd5b2c8",
+        "prior_answer_sha256": "f1c59f2e248b4001421f0ddb11765ebd4282d73e046d7f893fd5aaa82eac6bbc",
+        "prior_judgment_sha256": [
+          "642a2bf1468b2179987f1502275d4f30bbc24701abef1b46b3dc3c7e3f02bc1c",
+          "e26470725d5e43eab4dbcb1fcc8960b2f8bab8dee32872ef9915d37ba47d03c3"
+        ]
+      },
+      {
+        "key": "platform200:b-05",
+        "result": "f3f17e6724b27e815dc7632f79044d7dc5cbfe843d765e060e9b89ee8eb9d77c",
+        "case": "c2-spawn",
+        "historical_read_document_sha256": "2a87b51ef12343621b5248c18b163ec0b9cfdef063d32ed895fb0c53409800bb",
+        "historical_excerpt_sha256": "08f32351aaab24f1ffcdfd6b7b5445e715e89d92f46f50f880be2f700f6b3a68",
+        "current_body_sha256": "b64091ecd3f1a90507a46ebb3d6597d6a7f88695ca42ea8b69b3f171cc9b1246",
+        "current_body_bytes": 14622,
+        "verified_exact_utf8_span": [
+          13308,
+          14622
+        ],
+        "current_read_receipt": "ea2e114f74340bda19db2b72e7013e1ba1959b889a9ec4cfa9aa48939c5da48d",
+        "prior_answer_sha256": "d6ee1781743820fbaac3d866af70277bca8661d50367197755b4ebb4594ec43f",
+        "prior_judgment_sha256": [
+          "712f154dddc8e48d5e6341e201893458c4ed4b5af4551b9e99dbadb843a85aa8",
+          "bd49c3dc545ff6a732aae3ebe4cfe0cfbfc514b5f44ef566aace425c555c21ec"
+        ]
+      },
+      {
+        "key": "s3-l1-maestro",
+        "result": "9c0b955da1b742751db7d041d144614f1a977eb92e2fd24c129a9602e13c5e49",
+        "case": "S3-C7",
+        "historical_read_document_sha256": "ecf583757ae747d5e699757254e5be009da484ba7a7485fa35eb9f50cd7ed43d",
+        "historical_excerpt_sha256": "c38925b32f7a31281cd42f33b298656c2a995335f9245c470cc01bd34369d60a",
+        "current_body_sha256": "75b4438d79ebd9667db94f03a6fea884329cd5c72e2c69f649eff1047e7b1918",
+        "current_body_bytes": 19752,
+        "verified_exact_utf8_span": [
+          9878,
+          13225
+        ],
+        "current_read_receipt": "dba12d038e9131607269b88549fcae01d4be528e294176643cdb1cf1215d3529",
+        "prior_answer_sha256": "33b3d7f077d7cac5ed364becc005dd1bafb1c4e4189d1b0727d4f6552cb39eaa",
+        "prior_judgment_sha256": [
+          "d11066babf6dc29616d38319084f1ddf91ad5a5b6315630404f4e5cb8050bb6a",
+          "9193acea075a1a72e42850917ec5d8f6eacc502c51823da2cf327eb1d952322f"
+        ]
+      },
+      {
+        "key": "s3-l1-relay",
+        "result": "39ac849fbe289f700f64516e63b99d9a2ac8f27bf16cb3352e1b0fdefc7b655e",
+        "case": "S3-C4",
+        "historical_read_document_sha256": "8d758b6ede72093dea5d93bcc4f5b385f029789a0374a8b3f425082b535d93cc",
+        "historical_excerpt_sha256": "affcda54315875153f808d796680460cc839508f4ec43a7b71f2b84e0da1f929",
+        "current_body_sha256": "369d2610ba4507a0950bd16cfce045dede276b67dee05f5d0086ef9ea503ffcb",
+        "current_body_bytes": 23932,
+        "verified_exact_utf8_span": [
+          10595,
+          14146
+        ],
+        "current_read_receipt": "4d5eb933c43d42381ce89a871ce3a1c7f505922d8fc1c08462168549947f7ace",
+        "prior_answer_sha256": "d0017049c86b0ab089856f81ccd575e0bdaf1aaef9f4ee224bf1e95d7a64e68b",
+        "prior_judgment_sha256": [
+          "560ac09f0934e03f3bc6beec55df54cfe1a34f160aa31608460a636f1b44a3c8",
+          "accc1f181d1f0e2154138f2fcb95584637f8eef27166da899045184376a84f4c"
+        ]
+      },
+      {
+        "key": "s3-l2-integrations",
+        "result": "5a5cfd93b78eb84925dc37892ff3e27addb9e84cfb9566252a7399a882139fe2",
+        "case": "S3-C2",
+        "historical_read_document_sha256": "92e0a9193edbd8848dfe8defa2fecdef09b52602147ab481fb3e84825f4ca7da",
+        "historical_excerpt_sha256": "39e47116e33f62bdb6ac00145956d29b350f182acb1ff4677853d3987c369882",
+        "current_body_sha256": "90c2c94bf63580c676f88a7065fd3cadb4e6fd6332c99c9f9d9534d56086d259",
+        "current_body_bytes": 6968,
+        "verified_exact_utf8_span": [
+          1173,
+          2963
+        ],
+        "current_read_receipt": "a0742d8e6465a60bebbbafb3247f51ea3a4b2d911876a53a5da151cc574d4269",
+        "prior_answer_sha256": "6c7c9c0c55fdfbcb3c94734d749df30be468a65423fb6f98db95c7e657bf35e7",
+        "prior_judgment_sha256": [
+          "560ac09f0934e03f3bc6beec55df54cfe1a34f160aa31608460a636f1b44a3c8",
+          "accc1f181d1f0e2154138f2fcb95584637f8eef27166da899045184376a84f4c"
+        ]
+      },
+      {
+        "key": "s3-l2-maestro",
+        "result": "44810f0a538e8364c22fac8433e5cd22376f81e0105ceaf326fc7af84576e7b3",
+        "case": "S3-C3",
+        "historical_read_document_sha256": "8ac3672de83d6046688377f33b91d0d43dcc59e992d7a267b23bd9cf72dbd133",
+        "historical_excerpt_sha256": "680059a65c461d63f87e5203b6b4aeced9e4fff0107649c91a1242402dbcf102",
+        "current_body_sha256": "5907c7745c2533529d3039f9d8635f76bd98aeefaa5612b8594723341d258012",
+        "current_body_bytes": 6979,
+        "verified_exact_utf8_span": [
+          3745,
+          5356
+        ],
+        "current_read_receipt": "cdeb71a97fdf4432b6c996786e8f3723b317b83f0300346672cc51a62226043f",
+        "prior_answer_sha256": "109c7260d7fa3ebe87f06f3d5d2293e06a489719ce63c6d3600b53594b73298d",
+        "prior_judgment_sha256": [
+          "560ac09f0934e03f3bc6beec55df54cfe1a34f160aa31608460a636f1b44a3c8",
+          "accc1f181d1f0e2154138f2fcb95584637f8eef27166da899045184376a84f4c"
+        ]
+      },
+      {
+        "key": "s3-l2-relay",
+        "result": "60f97bcbbe1a7552f85108092d8910e8312fd60eef722654ff771fcf07c378d8",
+        "case": "S3-C4",
+        "historical_read_document_sha256": "c459e9a52dd2715d604edd980c85f83f03db6a70593d4cbff38c5f81344dba5b",
+        "historical_excerpt_sha256": "73de7a5c6f691f39f61539014bbe890ed007b6825eb9c743b56a7ccc7a14f2c8",
+        "current_body_sha256": "ebeef855436f687189c081b5a47ade29a2e716b0284613daaa0515f32d333037",
+        "current_body_bytes": 7235,
+        "verified_exact_utf8_span": [
+          2918,
+          4979
+        ],
+        "current_read_receipt": "7f79a5f6ada01809c7b418a08f0f95aa67fc739dd39d3eb5c051a02c56ff9dcc",
+        "prior_answer_sha256": "d0017049c86b0ab089856f81ccd575e0bdaf1aaef9f4ee224bf1e95d7a64e68b",
+        "prior_judgment_sha256": [
+          "560ac09f0934e03f3bc6beec55df54cfe1a34f160aa31608460a636f1b44a3c8",
+          "accc1f181d1f0e2154138f2fcb95584637f8eef27166da899045184376a84f4c"
+        ]
+      },
+      {
+        "key": "s3-l3-flows",
+        "result": "dbc2f61e96957105bf8ac41accdfc91eda260534c11631f15e07ff27967d1150",
+        "case": "S3-C3",
+        "historical_read_document_sha256": "dd1aa5cae802757e3b7eaac67fe993d9921a00bdd4d2bf4395bf4f6c5b343aa7",
+        "historical_excerpt_sha256": "8b5cb883d38c25069f8be47c8d7440cf50feff0d63dafcbf37458319e9ea9843",
+        "current_body_sha256": "17c3d7fdd7f693d66eefc29df3928d5bda449387db77a016a9b7b1f3cc3f0b99",
+        "current_body_bytes": 13637,
+        "verified_exact_utf8_span": [
+          1177,
+          2418
+        ],
+        "current_read_receipt": "84372eaab048370fd29f374795153ae97871397d8faebf4aac4bdf4c7166b69e",
+        "prior_answer_sha256": "109c7260d7fa3ebe87f06f3d5d2293e06a489719ce63c6d3600b53594b73298d",
+        "prior_judgment_sha256": [
+          "560ac09f0934e03f3bc6beec55df54cfe1a34f160aa31608460a636f1b44a3c8",
+          "accc1f181d1f0e2154138f2fcb95584637f8eef27166da899045184376a84f4c"
+        ]
+      }
+    ]
+  }
+}

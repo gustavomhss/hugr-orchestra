@@ -1,0 +1,206 @@
+{
+  "role": "J2",
+  "candidate_sha256": "5aec8b24a3220ef99e81f1371c90b84db57deb4381eaf7151879ec44766776f1",
+  "packet_sha256": "22b343d76d817025a8c51b59a15cc0118245beb6db5d5d2443610f9e07f66907",
+  "prior_judgment_sha256": "30a2a0f3928440179f72b10fa7306e0b93d29d72375e02cdbe632ba0cb52da07",
+  "verdict": "HOLD",
+  "coverage_decisions": {
+    "prior_passes": "Preserved, including the six corrected consumer cases. They were not requalified in this continuation.",
+    "excerpt_comparisons": [
+      {
+        "id": "platform200:b-01",
+        "verdict": "PASS"
+      },
+      {
+        "id": "platform200:b-04",
+        "verdict": "PASS"
+      },
+      {
+        "id": "platform200:b-05",
+        "verdict": "PASS"
+      },
+      {
+        "id": "s3-l1-maestro",
+        "verdict": "PASS"
+      },
+      {
+        "id": "s3-l1-relay",
+        "verdict": "PASS"
+      },
+      {
+        "id": "s3-l2-integrations",
+        "verdict": "PASS"
+      },
+      {
+        "id": "s3-l2-maestro",
+        "verdict": "PASS"
+      },
+      {
+        "id": "s3-l2-relay",
+        "verdict": "PASS"
+      },
+      {
+        "id": "s3-l3-flows",
+        "verdict": "PASS"
+      }
+    ],
+    "excerpt_basis": "Each supplied historical literal matches its supplied current literal. This is a comparison of the displayed excerpts and their stated receipt bindings, not an independently computed hash or a verification of an undisplayed full body.",
+    "held_cases": [
+      {
+        "id": "S1-O6-b5c4da5e7785",
+        "verdict": "PASS",
+        "basis": "The recovered judged answer contains the statements attributed to it. The distinct O9 answer supplies the accepted direct use of core.tools; O6 is not presented as citing that result."
+      },
+      {
+        "id": "S2-I1D-cdfdecb17f32",
+        "verdict": "PASS",
+        "basis": "Recovered response and operator-read custody reconcile the omitted two hexadecimal characters as a transcription error. The scoped answer identifies the readiness limit and source; the quoted incorrect digest remains a provenance limitation."
+      },
+      {
+        "id": "S2-I3A-cdfdecb17f32",
+        "verdict": "PASS",
+        "basis": "The nonempty original response, actor and transport custody are recovered; the empty acknowledgment is identified separately. The answer directly uses the bound read."
+      },
+      {
+        "id": "S2-I3U-cdfdecb17f32",
+        "verdict": "PASS",
+        "basis": "Recovered read identity, deciding spans and original response establish the direct-use disposition within the documented static scope."
+      },
+      {
+        "id": "S2-I3D-cdfdecb17f32",
+        "verdict": "PASS",
+        "basis": "The original response and addendum are recovered in order with actor custody and read binding. The addendum expressly limits conclusions about individual live/WSL handlers."
+      },
+      {
+        "id": "S3-C2-6c7c9c0c55fd",
+        "verdict": "HOLD",
+        "observed": "The disputed source excerpt is supplied bilaterally and matches, but the original and addendum response bodies are not supplied in this supplement.",
+        "required": "Recover the exact judged response bodies and their role/receipt custody to resolve the prior answer-content finding."
+      },
+      {
+        "id": "S3-C3-109c7260d7fa",
+        "verdict": "HOLD",
+        "observed": "The disputed source excerpts are supplied bilaterally and match, but the original and addendum response bodies are not supplied in this supplement.",
+        "required": "Recover the exact judged response bodies and their role/receipt custody."
+      },
+      {
+        "id": "S3-C4-d0017049c86b",
+        "verdict": "HOLD",
+        "observed": "The disputed source excerpts are supplied bilaterally and match, but the original and addendum response bodies are not supplied in this supplement.",
+        "required": "Recover the exact judged response bodies and their role/receipt custody."
+      }
+    ],
+    "reuse_48": "HOLD as a complete set because the three identified S3 answer-custody findings remain open. Excerpt equality and previously accepted cases retain their narrower PASS dispositions."
+  },
+  "changed_criteria": [
+    {
+      "id": "AC-03",
+      "status": "HOLD",
+      "basis": "The nine disputed literal comparisons and recovered S1/S2 cases pass in scope; three S3 judged-response custody findings remain open."
+    },
+    {
+      "id": "AC-05/06",
+      "status": "PASS_SCOPED_BINDING_GATE",
+      "basis": "The fixed-root membership, exact neutral leaf, parity verifier, original-input checks, dependency evidence and staged vectors support the six isolated pre-execution decisions. This is not an observed installed rebuild or global approval."
+    },
+    {
+      "id": "AC-08",
+      "status": "HOLD",
+      "basis": "The prior delta reviewer pair is reported settled, but the five earlier envelopes have no recorded owner amendment establishing common pre-forward authority. The latest pair remains in flight."
+    },
+    {
+      "id": "AC-09/DOD-4",
+      "status": "PASS_EXACT_PREVIEW_APPLICABLE_GATES",
+      "basis": "Focused CI run 46305453630 reports PASS on the frozen delta inputs. It does not establish the unrun Mac-dependent governed publication and committed membership rebuild, or the other explicitly unrun paths."
+    },
+    {
+      "id": "DOD-7",
+      "status": "PENDING_OWNER"
+    }
+  ],
+  "exact_binding_approvals": [
+    {
+      "id": "S2-base",
+      "candidate_id": "b04c339213375eca7dc898045bbd7a038b2678a610ddb176ecb9a0bff36d619c",
+      "contract": "9f3829c9ebdd70aa303b9eb1f167bda77adf2f3b1988e98a973205d712ddfce2",
+      "entry_count": 13,
+      "entry_vector_sha256": "d4774b613f8c2ddda52693e048927f6beb4278429aed7978e3c303b728f37985",
+      "criteria_count": 11,
+      "criteria_sha256": "252e7bd8e7e8059f6471f5c2d478ed19532003e092bef5b911306aa763649c73",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S2-add",
+      "candidate_id": "f6f731f0c4af15e34472799de1297b853ea0c8721410d0acedf1403092a990d5",
+      "contract": "9f3829c9ebdd70aa303b9eb1f167bda77adf2f3b1988e98a973205d712ddfce2",
+      "entry_count": 13,
+      "entry_vector_sha256": "42f2c85e5c105c759420f449985c975ca54bb8fb20b3a89abc5a46a45a6d3198",
+      "criteria_count": 11,
+      "criteria_sha256": "252e7bd8e7e8059f6471f5c2d478ed19532003e092bef5b911306aa763649c73",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S4-base",
+      "candidate_id": "910f21060910cbc2889eea06fd5191d273eb68e32114fd9c995c5dc36fa0b096",
+      "contract": "e4a13883dcfc3ca2e8eacef3d36ca69ac2c46e010ce886a4bf3df19ed54a07d2",
+      "entry_count": 15,
+      "entry_vector_sha256": "a070dcdc979fb391345c0f42d473786af314a501f5f04b6909798bdb22626b9f",
+      "criteria_count": 11,
+      "criteria_sha256": "505586c7b296b3a94960b35ec7acd7a4cf894143a831f2de15ac4f1afe7fc211",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S4-add",
+      "candidate_id": "b1af58caf0479a97b8bd656c2ed35026e62190e33ecd900f0c9361c6539e9f3c",
+      "contract": "e4a13883dcfc3ca2e8eacef3d36ca69ac2c46e010ce886a4bf3df19ed54a07d2",
+      "entry_count": 15,
+      "entry_vector_sha256": "654bcf307edb20d7ae58b600a5bbb5cee91a293a70a17a97034618562bccb506",
+      "criteria_count": 11,
+      "criteria_sha256": "505586c7b296b3a94960b35ec7acd7a4cf894143a831f2de15ac4f1afe7fc211",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S5-base",
+      "candidate_id": "ed5cdd21217c1dc489462efe2a0b265d80edc9c1e290c32986fee7845c8a6353",
+      "contract": "ef277f21bb3d897774223cf2735ed6d90b3eb1b10ca3019aa7fb2e2a330284c9",
+      "entry_count": 82,
+      "entry_vector_sha256": "3323165bb9e429a19c829ac35679b3f8c8ab9352b3ffcb400bbddb975a2607e2",
+      "criteria_count": 141,
+      "criteria_sha256": "deff550239a2eb552d4f14fed08fdb7c1986176cd5fa1ed8cdb484def89f993c",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S5-add",
+      "candidate_id": "2eb313fe548d6174e33522e71affe0908587bfa3df057b1ec8a786d082576655",
+      "contract": "ef277f21bb3d897774223cf2735ed6d90b3eb1b10ca3019aa7fb2e2a330284c9",
+      "entry_count": 82,
+      "entry_vector_sha256": "2201465c070eb5c402359b4102e0c90c703b1fdb1ccc8f164520641e7be205be",
+      "criteria_count": 141,
+      "criteria_sha256": "deff550239a2eb552d4f14fed08fdb7c1986176cd5fa1ed8cdb484def89f993c",
+      "verdict": "PASS"
+    }
+  ],
+  "mandatory_findings": [
+    {
+      "criterion": "AC-03",
+      "observed": "Three S3 cases still lack the exact original and addendum bodies needed to check the prior paired findings against the judged answers.",
+      "required": "Supply those bodies with exact answer, actor and receipt custody; preserve the already accepted excerpt comparisons."
+    },
+    {
+      "criterion": "AC-05/06 and native publication",
+      "observed": "The six decisions are isolated binding-gate approvals, not publication or execution receipts. S5's pinned services-root listing contains daemon.ts and process.ts; the scope does not cover unrelated paths.",
+      "required": "Before privileged publication obtain the other distinct authentic exact-bound judgment and applicable policy, actor and provenance approvals. After binding, record actual add/revert execution, affected versus observed sets, fail-closed controls and guarded Atlas readback. Changed bindings require new judgments."
+    },
+    {
+      "criterion": "AC-08",
+      "observed": "The prior reviewer pair has terminal settlement records; the latest pair is still in flight. Shared authority across the earlier five envelopes is not established.",
+      "required": "Record the latest pair's terminal usage when available and obtain applicable contemporaneous shared-run authority and enforcement or an explicit owner amendment. Preserve historical UNKNOWN, three original S5 reservations and zero settled original attempts; do not replay or infer retroactive authorization."
+    },
+    {
+      "criterion": "AC-09/DOD-4",
+      "observed": "Focused CI passed its stated preview gates. Governed publication and the committed membership rebuild on the exact Mac corpus remain unrun. The observed branch rules do not require status checks.",
+      "required": "Obtain the applicable native execution and readback receipts before claiming those outcomes; report branch enforcement separately from CI."
+    }
+  ],
+  "owner_acceptance": "PENDING"
+}

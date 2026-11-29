@@ -1,0 +1,62 @@
+{
+  "schema": "genesis-root-focal-ci-verified/v1",
+  "result": "PASS",
+  "event": "push",
+  "repository": "gustavomhss/hugr-orchestra",
+  "branch": "genesis-s2-ci",
+  "commit": "78b5fc23e6059a68b84eaa452e7ebc075d997775",
+  "original_setup_commit": "c43b1a5d53d187fd51923ea4dfaef35346c5d4ba",
+  "root_base": "71913cee9fda0f5b865fdc5a3162c5137546a003",
+  "runtime_pin": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "dev_guard_base": "a95cf90a21ed9ae51c27820be57a572a87a7a8bd",
+  "run": {
+    "id": 46283991611,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46283991611",
+    "attempt": 1,
+    "job_id": 141412310060,
+    "platform": "ubuntu-24.04"
+  },
+  "scope": {
+    "submitted_script_builds": {
+      "root-activation.ts": "d79423f9d57531f2e0bf61f0c98420fe7dba02a1ed1b5b3ac0b7d9216c411e95",
+      "s2-change-rebuild.ts": "5b75aeab3dbd3effda14eb83da600bc0912f3f6e87941f13b40215c8f9875656"
+    },
+    "built_output_digests": {
+      "root-activation.js": "1c39b67397c6603d70dcc123a1f11679f9fee9de8b7d6a260f85e4d337d043a2",
+      "s2-change-rebuild.js": "122db8874d6943b5dce79493f9415ebe9641d945852cbc96490e5dd147d2673f"
+    },
+    "selected_runtime_controls": [
+      "G3-01",
+      "G3-02",
+      "G3-03",
+      "NR1-02",
+      "NR1-04",
+      "RB-02",
+      "RB-08",
+      "RB-13",
+      "RB-14",
+      "RB-15",
+      "RB-19",
+      "RB-20"
+    ],
+    "guard": "guards: 78 rules, 721 changed paths, 0 gate and 0 warn findings, 0 errors.",
+    "local_exact_corpus_proof_separate": true
+  },
+  "artifact": {
+    "id": 15319003576,
+    "sha256": "86e1b4253a3d3b6922c22bc4634fed6857150e7277e623c5b16bd3bc44e5ac78",
+    "bytes": 4012,
+    "verified_download": true,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46283991611/artifacts/15319003576"
+  },
+  "superseded_setup_failure": {
+    "id": 46283808148,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46283808148",
+    "stage": "bundling after clean npm install",
+    "cause": "pinned workspace package exports in dist had not been built",
+    "fix": "build exact pinned Atlas workspace exports before compiling same script bytes"
+  },
+  "provider_dispatches": 0,
+  "ledger_replays": 0,
+  "merge_performed": false
+}

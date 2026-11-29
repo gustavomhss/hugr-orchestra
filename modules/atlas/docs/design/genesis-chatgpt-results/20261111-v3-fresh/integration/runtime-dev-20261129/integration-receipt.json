@@ -1,0 +1,43 @@
+{
+  "schema": "genesis-runtime-dev-integration/v1",
+  "state": "RUNTIME_MERGED_INSTALLED_LINUX_PASS_GLOBAL_ACCEPTANCE_BLOCKED",
+  "merged_pr": 1759,
+  "dev_merge": "a9a2b55d1247b572fef91a2b118e883aaf4088c5",
+  "tested_product_head": "5ca09718951f595bfcca1ef382a8f688f29f0db8",
+  "runtime_pin": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "hosted_run": 46291735197,
+  "hosted_job": 141436636199,
+  "ci_tree": "f9d7785a2f69c1316732f00be77fc853f5164b40",
+  "product_tree": "2bec9362840ba30ab502c8a34a3636e789b9d92e",
+  "test_tree_only_extra_paths": [
+    ".github/workflows/genesis-runtime-ci.yml",
+    "apps/cli/test/genesis-installed-smoke.py"
+  ],
+  "hosted_artifact_id": 15321688634,
+  "hosted_artifact_zip_sha256": "e0edaddc3acd5cf054197a0a778acce46587ea232113cc80eaa2e3083a8aca81",
+  "original_hosted_smoke_sha256": "076e64ca044cb8a636eed44ff7e9272a5884e8fe5a93bac87d09e7185c610393",
+  "reused_hosted_runs": [
+    46283991611,
+    46286920558,
+    43343953480
+  ],
+  "linux_installed_fixture": {
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/runtime-dev-20261129/installed-smoke.json",
+    "sha256": "5abc4f8db463ff5b0e6f163e6115a381a4ebe7c0051ebad57ccec64957c352ad",
+    "byte_length": 4761
+  },
+  "darwin_compiled_companion_existing_s2": {
+    "key": "s2.l3.app-session",
+    "manifest": "96f735525c18d4d77f43af003cd9f9bbbc2766f3ee78b147bf2fecd422e9cdd2",
+    "result": "95268fdd6bff548362c5a6236a6b6dc16727852dd63b3ff1ddfd7c07331c3fd0",
+    "receipt": "4fa37335ac69825d8f109acb4eb938a3893f54848646cb44aaee3341ce418e35",
+    "historical": false,
+    "body_sha256": "7611e2ddfb015b2538a2d38a174d383e47bac7e2879e83f9622146ed30cf80b7"
+  },
+  "failed_initial_smoke_run": 46290907171,
+  "fixed_initial_failure": "Unwrap the CLI Option before forwarding optional companion arguments.",
+  "provider_dispatches": 0,
+  "historical_replays": 0,
+  "global_merge": false,
+  "release_published": false
+}

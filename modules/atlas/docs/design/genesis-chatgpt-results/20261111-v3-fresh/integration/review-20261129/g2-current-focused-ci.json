@@ -1,0 +1,83 @@
+{
+  "schema": "genesis-g2-current-focused-ci/v1",
+  "result": "PASS",
+  "run_id": 46302797194,
+  "attempt": 1,
+  "ci_head": "180527e01d678ba36230f183453891fdb91edc96",
+  "ci_tree": "c37a58f897441067c8c6acbd7c86eddbe6eac51f",
+  "runtime_sha": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "runtime_tree": "4984e7bd23317203b99a1246ea846e1a4853a479",
+  "test_file_sha256": {
+    "packages/adapter-io/test/ownership-rebuild.test.ts": "e705e4061c9b0f245cb10ffafab30639399686bb18e1e5fe0e3ef9edef263cbd",
+    "packages/adapter-io/test/ownership-observe.test.ts": "25267cd4b5bf674c91ea487b8bfbc569b6eb83e677ac8d469d3aec54ff76aa05"
+  },
+  "pass_count": 9,
+  "cases": [
+    {
+      "id": "HO-06",
+      "test": "G2.2 host observer HO-06 members v2 describes Git-eligible live files",
+      "path": "packages/adapter-io/test/ownership-observe.test.ts"
+    },
+    {
+      "id": "HO-08",
+      "test": "G2.2 host observer HO-08 unstaged deletion and eligible recreation change members",
+      "path": "packages/adapter-io/test/ownership-observe.test.ts"
+    },
+    {
+      "id": "RB-03",
+      "test": "G2.2 incremental rebuild RB-03 source addition is consumed and bound",
+      "path": "packages/adapter-io/test/ownership-rebuild.test.ts"
+    },
+    {
+      "id": "RB-04",
+      "test": "G2.2 incremental rebuild RB-04 unstaged source removal completes a guarded rebuild",
+      "path": "packages/adapter-io/test/ownership-rebuild.test.ts"
+    },
+    {
+      "id": "RB-05",
+      "test": "G2.2 incremental rebuild RB-05 accepted removal remains stable and detects recreation",
+      "path": "packages/adapter-io/test/ownership-rebuild.test.ts"
+    },
+    {
+      "id": "RB-06",
+      "test": "G2.2 incremental rebuild RB-06 intent edit rebuilds only its required closure",
+      "path": "packages/adapter-io/test/ownership-rebuild.test.ts"
+    },
+    {
+      "id": "RB-07",
+      "test": "G2.2 incremental rebuild RB-07 recipe change executes the newly bound implementation",
+      "path": "packages/adapter-io/test/ownership-rebuild.test.ts"
+    },
+    {
+      "id": "RB-12",
+      "test": "G2.2 incremental rebuild RB-12 full result identity controls propagation",
+      "path": "packages/adapter-io/test/ownership-rebuild.test.ts"
+    },
+    {
+      "id": "RB-16",
+      "test": "G2.2 incremental rebuild RB-16 recipe or evaluation-contract mismatch cannot hit reuse",
+      "path": "packages/adapter-io/test/ownership-rebuild.test.ts"
+    }
+  ],
+  "prior_gates_reused": [
+    46283991611,
+    46286920558
+  ],
+  "provider_dispatches": 0,
+  "ledger_replays": 0,
+  "merge_performed": false,
+  "run": {
+    "id": 46302797194,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46302797194",
+    "job_id": 141471291683,
+    "attempt": 1
+  },
+  "artifact": {
+    "id": 15326512096,
+    "sha256": "73e3e562694ec9039b1bf193f56ce251801857982ff70baaf5162e172c7eb0dd",
+    "bytes": 3160,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46302797194/artifacts/15326512096",
+    "verified_download": true
+  },
+  "scope": "Nine named Linux fixture controls of the unmodified pinned Atlas worktree. Reuses earlier rebuild, recovery and selector proof."
+}

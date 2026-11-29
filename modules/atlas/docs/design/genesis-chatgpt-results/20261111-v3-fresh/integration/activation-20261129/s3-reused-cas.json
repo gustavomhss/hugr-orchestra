@@ -1,0 +1,75 @@
+{
+  "schema": "genesis-s3-private-f1-identities-reused/v1",
+  "prior_private_manifest": "b82401138d7c855953972b9c622095c5a6762a2ed7a8e0b0e23992ccc6b10901",
+  "prepared_candidate": "5f36c8886865ce931872d1e04d45017a3c18ad01fb6497cdef97228c5101261e",
+  "exact_entry_vectors_reproduced": 11,
+  "prior_private_qualification_only": true,
+  "entries": [
+    {
+      "key": "s3-l1-maestro",
+      "result": "9c0b955da1b742751db7d041d144614f1a977eb92e2fd24c129a9602e13c5e49",
+      "inputs_id": "4219c4112e7f955ebedc096a7e4810eb559c5940de18e9888ffd31cd08947ec2",
+      "historical_private_receipt": "94110c24b46a981144273254117192825f64c9026bd086718ddda80674d2cd9b"
+    },
+    {
+      "key": "s3-l1-relay",
+      "result": "39ac849fbe289f700f64516e63b99d9a2ac8f27bf16cb3352e1b0fdefc7b655e",
+      "inputs_id": "8997f3deef6b583f43d92ae05acbd56f24c20a1ddfce6bb9eec7f0c88bb89ce1",
+      "historical_private_receipt": "f277fb8956cb517478d73bfd5f78d77ac7ba75311004e4393b56bc527ed0a741"
+    },
+    {
+      "key": "s3-l1-integrations",
+      "result": "7f3b30f4ea7cfbfc5cae14e5e2175e54dbddce7bde37219a1222192e0ffb4838",
+      "inputs_id": "ba283627cb0cb5773a6bfa55c2d4ce3eaa63a844abf15f2084ed12d987b3a1e1",
+      "historical_private_receipt": "9376e577cd8524632011c19334806e8406afff12d103794cdafe294729988b19"
+    },
+    {
+      "key": "s3-l2-maestro",
+      "result": "44810f0a538e8364c22fac8433e5cd22376f81e0105ceaf326fc7af84576e7b3",
+      "inputs_id": "7526bddd5acb53debbe989ac1603db797a4767b530cf59d318bf157636b0174e",
+      "historical_private_receipt": "a5fb1b7bc3ba2969f18a46f1820b13dab30c84bc7dae34d14ee9fd5f445689e7"
+    },
+    {
+      "key": "s3-l2-relay",
+      "result": "60f97bcbbe1a7552f85108092d8910e8312fd60eef722654ff771fcf07c378d8",
+      "inputs_id": "6c535f0963c6b598cb537ebba9639786d459110a4ff484450b9b0cbb332a9090",
+      "historical_private_receipt": "9fc542ed0e5cb692f8c6c28849eec74f5b66853df61a3bbf3225104c401f52b6"
+    },
+    {
+      "key": "s3-l2-integrations",
+      "result": "5a5cfd93b78eb84925dc37892ff3e27addb9e84cfb9566252a7399a882139fe2",
+      "inputs_id": "7526bddd5acb53debbe989ac1603db797a4767b530cf59d318bf157636b0174e",
+      "historical_private_receipt": "8820c591d26330b145e2f263fb2893e65c3f39b810cbd3ec4a49fb1489c72611"
+    },
+    {
+      "key": "s3-l3-flows",
+      "result": "dbc2f61e96957105bf8ac41accdfc91eda260534c11631f15e07ff27967d1150",
+      "inputs_id": "61082310f993aab96932fd282a7603de3ab9449da70fba5359968d802f660931",
+      "historical_private_receipt": "db287bc5f9fad85c7e108e175fae9c8ac53a5e240fde7f4a381460db0edc602e"
+    },
+    {
+      "key": "s3-l4-entry",
+      "result": "a88d4f52352632883d5bce98f4619a42d71aed1f561c5d816937f0888d4f7e37",
+      "inputs_id": "ea7d4439699610b4953d07f96e3432a4c4ff4f9de18d67caf7f9723c7cf69619",
+      "historical_private_receipt": "9ae59e1a7a5071cfe917cb861f440b31c6e7c10a0cd33cdc18903e6d81591283"
+    },
+    {
+      "key": "s3-l4-ownership",
+      "result": "2defd6d7054d07b3e650700ac62d2d16412f269de7a3c3eaed58a5b014ddda64",
+      "inputs_id": "524c307597583e2221d660bb9452cc3aa0e8a68ef04410716d4a547a018f67ed",
+      "historical_private_receipt": "c31662674b254394d9eac0a5346eb8ad4dbe5eaa35c4a966e3b5806bdd44cd21"
+    },
+    {
+      "key": "s3-l4-maintenance",
+      "result": "3635d25cb32f460d1bec16f406bd0a5ceb55737d390fe864f5e934f127ebda04",
+      "inputs_id": "46fddf1e89de844be890b0d390f203d8404a57e3e28b6a3b9b30c62180b711ce",
+      "historical_private_receipt": "fab263a1dd97033de42d147c94021fb6ba93c34bd4f9631296e71f0f9f21c026"
+    },
+    {
+      "key": "s3-l4-operational",
+      "result": "8b0045d0d6b8cea3d32a6ef7eb01430b5f7dbe64a9fa85d750e87eecfb96f10f",
+      "inputs_id": "328642439e801c3d989d80d7c77ed9e3f4be030bb9a2e34ba7060e711c33e426",
+      "historical_private_receipt": "5084fd716d145b737734b3e166416db265adc767e448bed0bc5dc77263aca40e"
+    }
+  ]
+}

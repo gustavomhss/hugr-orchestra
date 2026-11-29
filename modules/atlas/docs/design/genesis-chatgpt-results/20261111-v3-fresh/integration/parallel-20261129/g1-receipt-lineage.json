@@ -1,0 +1,160 @@
+{
+  "schema": "genesis-root-g1-receipt-lineage-audit/v1",
+  "recorded_at": "2026-11-29T12:26:33.131756-03:00",
+  "root_head": "45b6d1a8f60c0f7bf1318581d41217a26230aaef",
+  "runtime_pin": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "state": "BLOCKED",
+  "new_provider_or_model_calls": 0,
+  "ledger_writes": 0,
+  "original_s5_attempts_newly_settled": 0,
+  "custody_checked": {
+    "s5": {
+      "root_pinned_recovery": {
+        "commit": "45b6d1a8f60c0f7bf1318581d41217a26230aaef",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/rebind-20261129/s5-original-receipts.json",
+        "sha256": "d92ba69dee01717d3a5bc0fd8e8c0206a600216512fe3e922673ad002c2282fe",
+        "byte_length": 4735
+      },
+      "local": "Original Mac requalification receipts and three scoped SQLite databases opened read-only; exact transport evidence and file digests compared with the pinned ROOT record. Search of local retained evidence and Codex logs found the two same-logical-key later receipts, prior records, and no extra terminal payloads for the original tuples."
+    },
+    "historical": [
+      {
+        "commit": "d6a678ff4712ecee2abf8dbcad2a79e613df2dd5",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/execution-ledger.jsonl",
+        "sha256": "d8438dfde0e3a6532712514555b8133973b1194e57f635a4b6b007f91c55c2c7",
+        "byte_length": 52375
+      },
+      {
+        "commit": "d8420d53b4ad568b5e129ef47915fdef433fd3c5",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/evidence/final-usage-delta/reconciled-01/notes.md",
+        "sha256": "bb677e6f6558a1cb662e195858d185547035fa1e4a5768d8a37f60fab6cccff2",
+        "byte_length": 3270
+      },
+      {
+        "commit": "68fca8e90c3150416e4e7ef8410df1cc42ee9d1b",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/execution-ledger.jsonl",
+        "sha256": "1c1d4392413b374573faa7d3b6c4b9fa3cfb3a26c9a2e5e50afe9df226862423",
+        "byte_length": 3400
+      },
+      {
+        "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/custody-report.md",
+        "sha256": "dab546319238f4c5b50d2f29b09f0247a6ebdb2d23995001adb7c7313f5e2038",
+        "byte_length": 8364
+      }
+    ],
+    "limit": "No provider lookup, support contact, original remote executor access, or replay. No evidence here substitutes for original host reservations."
+  },
+  "confirmed_historical_gaps": {
+    "s2": "Literal sends, review activations and original relays are bounded visibility categories. The retained records explicitly lack exact host admission envelopes and physical provider totals.",
+    "s3": "Original ledger has four UNKNOWN and two absent physical-attempt fields across six documentary events. The custody report describes bounded searches rather than proof of global absence."
+  },
+  "s5_http_400_lineage": [
+    {
+      "case": "C31 S1 J1",
+      "original": {
+        "wave": "wave-delta-c31-v4-final",
+        "attempt_identity_sha256": "3f2814e5d8a9371e3d2471205c4b7abf5e2e75753bb5fdc5ef33eeb1fae25fc7",
+        "envelope_identity_sha256": "173711764a63df5daba0f2c61bef9e13aa1b241ef3e78d2d336d422673b88a6f",
+        "logical_identity_sha256": "59991904562e8eaf7cf7c45fc4f57dd178334c3e85f6007ea4e74fd1087b6bd1",
+        "ordinal": 1,
+        "receipt_sha256": "bafd71aaea0d66e776741b98baf6c0b12dd859f9cf3310d77d390483a0e94e83",
+        "packet_sha256": "f24bdc287274ffa56a22a2d3380e708547ee5d3dfa9fd5d5c5732eaca2bca0e4",
+        "request_body_sha256": "c8a7fb2ece7d2665f75ada190907f87bb79030dd1b0082d78c9d5ebab55076db",
+        "original_evidence_sha256": "f438db91cef6880bd9c9595f17f95601f718f02cb9b9a0fb7c6ca1d6f52dc8dd",
+        "http_status": 400,
+        "ledger_state": "reserved",
+        "terminal_observed": false,
+        "slot_released": false,
+        "usage_present": false,
+        "predecessor_recorded": false,
+        "error_response_has_usage": false
+      },
+      "similar_later_receipt": {
+        "wave": "wave-delta-c31-v4-renewed",
+        "attempt_identity_sha256": "7fdf146e88d65ff74b3eee346d579144601c9594cbe02165d0eb2abba941756d",
+        "envelope_identity_sha256": "c2e38d04fd1412ca5f79c81381fbe370bfffa3336cb9e819ab578c40718ccf28",
+        "logical_identity_sha256": "59991904562e8eaf7cf7c45fc4f57dd178334c3e85f6007ea4e74fd1087b6bd1",
+        "ordinal": 1,
+        "receipt_sha256": "7dbce4ebcb6bea9842e7fc9afe7c04c29ff141f6cd95d9bfa773b967e473c07e",
+        "packet_sha256": "f24bdc287274ffa56a22a2d3380e708547ee5d3dfa9fd5d5c5732eaca2bca0e4",
+        "request_body_sha256": "c8a7fb2ece7d2665f75ada190907f87bb79030dd1b0082d78c9d5ebab55076db",
+        "original_evidence_sha256": "79fee6fd259536be9a99d7b7d9c8264d606e6b64f323810029c0860e1b9c2f9d",
+        "http_status": 200,
+        "ledger_state": "settled",
+        "terminal_observed": true,
+        "slot_released": true,
+        "usage_present": true,
+        "predecessor_recorded": false,
+        "stream_frames_with_usage": 1,
+        "terminal_type": "response.completed"
+      },
+      "identity_conclusion": "Same logical key, ordinal, packet and request bytes; different envelope, attempt identity, and provider evidence. The later settled attempt cannot settle the earlier reservation."
+    },
+    {
+      "case": "C31 S2 J1",
+      "original": {
+        "wave": "wave-delta-c31-v4-final",
+        "attempt_identity_sha256": "f8eea762b50d7bf0642dc2bcc6f4e882aff26f2c422d58ea6db12791dc312ae8",
+        "envelope_identity_sha256": "173711764a63df5daba0f2c61bef9e13aa1b241ef3e78d2d336d422673b88a6f",
+        "logical_identity_sha256": "80e9b43718630dacd4299f947fb9e9c78eb84589f1a627827113e775ea936b3f",
+        "ordinal": 1,
+        "receipt_sha256": "6bc5ac9181316354c1777e28cf474719cc58d674a511ce8ac45ce462579cc344",
+        "packet_sha256": "786be276dda277d937dd8f5883d8a992cbd20f1df90be95dd5c2ffeb4d26a601",
+        "request_body_sha256": "1eb8aa07532dcd59359f00e98a590c7550eb0f01a503b6c6138456c9ba3d5e49",
+        "original_evidence_sha256": "f438db91cef6880bd9c9595f17f95601f718f02cb9b9a0fb7c6ca1d6f52dc8dd",
+        "http_status": 400,
+        "ledger_state": "reserved",
+        "terminal_observed": false,
+        "slot_released": false,
+        "usage_present": false,
+        "predecessor_recorded": false,
+        "error_response_has_usage": false
+      },
+      "similar_later_receipt": {
+        "wave": "wave-delta-c31-v4-renewed",
+        "attempt_identity_sha256": "a73357c3f5adc3919411183c283e177300a58e690d716e58545f0ba324b1fd16",
+        "envelope_identity_sha256": "c2e38d04fd1412ca5f79c81381fbe370bfffa3336cb9e819ab578c40718ccf28",
+        "logical_identity_sha256": "80e9b43718630dacd4299f947fb9e9c78eb84589f1a627827113e775ea936b3f",
+        "ordinal": 1,
+        "receipt_sha256": "3b1d0f5fe88135175ddd12b1347422f731dd608378cdaa476438e4321b172240",
+        "packet_sha256": "786be276dda277d937dd8f5883d8a992cbd20f1df90be95dd5c2ffeb4d26a601",
+        "request_body_sha256": "1eb8aa07532dcd59359f00e98a590c7550eb0f01a503b6c6138456c9ba3d5e49",
+        "original_evidence_sha256": "cb1fbb23a9b485527db7e0c8bd5fe7c732f5b862f3f9e0ca872ce3f80a589d32",
+        "http_status": 200,
+        "ledger_state": "settled",
+        "terminal_observed": true,
+        "slot_released": true,
+        "usage_present": true,
+        "predecessor_recorded": false,
+        "stream_frames_with_usage": 1,
+        "terminal_type": "response.completed"
+      },
+      "identity_conclusion": "Same logical key, ordinal, packet and request bytes; different envelope, attempt identity, and provider evidence. The later settled attempt cannot settle the earlier reservation."
+    }
+  ],
+  "s5_failed_terminal": {
+    "wave": "wave-runtime-binding-part-01-literal",
+    "attempt_identity_sha256": "b2e27d38e505df223cd8fc738af84a23115c9eefe50e64c2d8f73058af8ebd44",
+    "envelope_identity_sha256": "c9ce5864156e9371c8e65f3189aa1241430b00a66dfc4872d95f1f3ed07fa758",
+    "logical_identity_sha256": "a3a96dae7c7493efc02539011c8c81c4ba74d294c957f3370c29af339b3f6201",
+    "ordinal": 1,
+    "receipt_sha256": "9a87f79039c0d71c24bf58ade2b6f10a79d515062ea4d253a14de9099963281b",
+    "packet_sha256": "c9a916c03c2da1c3840b33a69dc6ed3704853da644865786e52b85bc8361a7eb",
+    "request_body_sha256": "718b196fee8bfc25ba7df74311bc10492544e63d576fca8aa3822bf90d85731f",
+    "original_evidence_sha256": "f9d7fc9dc83ec4173ebb077b27eb0063f1277cb0244a4d70f06f8ed30a578a5c",
+    "http_status": 200,
+    "ledger_state": "terminal-held",
+    "terminal_observed": true,
+    "slot_released": true,
+    "usage_present": false,
+    "predecessor_recorded": false,
+    "stream_frames_with_usage": 0,
+    "terminal_type": "response.failed"
+  },
+  "integral_criterion_next_proof": [
+    "Recover the original host execution envelopes and per-attempt durable pre-forward reservation/retry records for historical S2/S3. Usage or successful output alone cannot attest original pre-send admission.",
+    "For the S5 HTTP 400s, recover authoritative terminal dispositions and of-the-original-attempt usage covering all reserved dimensions; for the failed terminal, recover original usage or admissible authoritative disposition. Preserve the original evidence and reservation until reconciliation through a governed path."
+  ],
+  "privacy": "Provider IDs, endpoint, authority IDs, raw requests and raw responses omitted. Receipt, request and evidence identity comparisons are represented by digests."
+}

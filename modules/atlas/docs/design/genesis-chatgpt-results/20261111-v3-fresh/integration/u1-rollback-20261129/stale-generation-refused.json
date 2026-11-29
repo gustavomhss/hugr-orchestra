@@ -1,0 +1,4 @@
+{
+  "stderr_utf8": "230 |   const selection = requireSelection(generation)\n231 |   const current = carrier().generation\n232 |   if (current === generation) {\n233 |     console.log(JSON.stringify({ kind:\"active\",generation,reused:true,scopes:await verifyFive(selection, \"carrier\") }))\n234 |   } else {\n235 |     if (current !== selection.parent) throw new Error(\"root generation predecessor mismatch\")\n                                                      ^\nerror: root generation predecessor mismatch\n      at /private/tmp/orchestra-s5-runtime-prepare/modules/atlas/scripts/genesis-root-isolated-repaired.ts:235:49\n\nBun v1.3.14 (macOS x64)\n",
+  "stderr_sha256": "baa6869f8c1c317d3d1c0122bc26b0f0c2aa562560b4e508f36be851a2e1f3fa"
+}

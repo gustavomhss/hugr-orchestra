@@ -1,0 +1,47 @@
+{
+  "schema": "genesis-membership-staged-native/v1",
+  "action": "add",
+  "candidate": "2eb313fe548d6174e33522e71affe0908587bfa3df057b1ec8a786d082576655",
+  "exact_old_manifest": "31dfbda4adf70be676c6274e02bc61134f6375361f12e3d8b46dc8a5d9dcee99",
+  "membership": {
+    "kind": "present",
+    "version": "9ebfcd7a315a3f7daa61fe6b75f20e333d40e022f4c0a4b109909cafcf54d1ff"
+  },
+  "source_observation": {
+    "kind": "present",
+    "version": "63e056c88b34549407702447bfc3c285d761f7c3821b8d3676a4b9d3c52a7365"
+  },
+  "exact_old_plan": {
+    "changed": [],
+    "affected": []
+  },
+  "native_effective_input_vector_matches": true,
+  "selected_entry": {
+    "key": "s5.cli.source-l1.adopted",
+    "inputs": "cc10a114b5bd3faa97ac8faf33d1f7f4be62ed27a992b7ea5234bcb37aa9a188",
+    "result": "fe51811d72a98bc17321632b2e63d154501e15438c3e3840590fc685db1e0234"
+  },
+  "unchanged_entry_binding_count": 81,
+  "parity_result": "fe51811d72a98bc17321632b2e63d154501e15438c3e3840590fc685db1e0234",
+  "expected_affected_after_binding": [
+    "s5.cli.source-l1.adopted"
+  ],
+  "expected_executed_after_binding": [
+    "s5.cli.source-l1.adopted"
+  ],
+  "held_invalid_prior_review_control": {
+    "kind": "hold",
+    "reason": "ownership-review",
+    "evidence": [
+      "s5.cli.source-l1.adopted",
+      "071872bbde29ce956f2aac72cad4cb591b57ed3d3f8f5120608b34c19505e3e1"
+    ]
+  },
+  "source_head": "b0a68f879c7f407f7755645cd37caddc0b421031",
+  "stages": {
+    "status": "STAGED_AWAITING_EXACT_AUTHENTIC_PAIR",
+    "publication": false,
+    "production_generation_switch": false,
+    "model_calls": 0
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "genesis-root-owner-historical-ledger-exception/v1",
+  "state": "HISTORICAL_EXCEPTION_AUTHORIZED",
+  "recorded_at": "2026-11-29T16:37:05.934457-03:00",
+  "root_before": "6829686dbb43f5afecc5a9ca177cca888b39d1fb",
+  "applies_to_generation": "ed6fc33024ea2b529aacb0eb3085c99cc753cb206d720a65ea24ef13dd052df8",
+  "authority": "Direct owner instruction in the current Codex conversation.",
+  "owner_instruction": "Beleza, então autorizo a exceção só pro ledger histórico. Mantém os UNKNOWN e as 3 reservas da S5, sem reenvios. Fecha a cobertura e os dois pareceres finais, e me chama pro aceite antes do merge global.",
+  "prior_owner_disposition": "Manter o critério integral",
+  "historical_unknowns": "PRESERVED_UNKNOWN_NO_INFERENCE_OR_RETROACTIVE_RESERVATION",
+  "historical_s5_reservations": [
+    {
+      "attempt_identity_sha256": "3f2814e5d8a9371e3d2471205c4b7abf5e2e75753bb5fdc5ef33eeb1fae25fc7",
+      "receipt_sha256": "bafd71aaea0d66e776741b98baf6c0b12dd859f9cf3310d77d390483a0e94e83",
+      "ledger_state": "reserved",
+      "http_status": 400,
+      "terminal_observed": false,
+      "usage_present": false
+    },
+    {
+      "attempt_identity_sha256": "f8eea762b50d7bf0642dc2bcc6f4e882aff26f2c422d58ea6db12791dc312ae8",
+      "receipt_sha256": "6bc5ac9181316354c1777e28cf474719cc58d674a511ce8ac45ce462579cc344",
+      "ledger_state": "reserved",
+      "http_status": 400,
+      "terminal_observed": false,
+      "usage_present": false
+    },
+    {
+      "attempt_identity_sha256": "b2e27d38e505df223cd8fc738af84a23115c9eefe50e64c2d8f73058af8ebd44",
+      "receipt_sha256": "9a87f79039c0d71c24bf58ade2b6f10a79d515062ea4d253a14de9099963281b",
+      "ledger_state": "terminal-held",
+      "http_status": 200,
+      "terminal_observed": true,
+      "usage_present": false
+    }
+  ],
+  "settled_original_s5_attempts": 0,
+  "replays_authorized": false,
+  "new_accounting_controls_waived": false,
+  "global_owner_acceptance": "PENDING_EXACT_CANDIDATE",
+  "global_merge_authorized": false,
+  "scope": "Waives original historical proof for this campaign handoff only. Does not settle reserves, establish historical compliance, waive prospective admission/accounting, or authorize landing or production activation."
+}

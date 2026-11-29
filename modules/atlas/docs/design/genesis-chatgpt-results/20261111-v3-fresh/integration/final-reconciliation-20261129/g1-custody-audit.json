@@ -1,0 +1,98 @@
+{
+  "schema": "genesis-final-g1-bounded-authority-search/v1",
+  "root_revision": "bdf437d65c19fe3a5701f9f91b081c9c40818dc2",
+  "sources": [
+    {
+      "source": "Archived origin Codex rollout JSONL metadata on 2026-11-11, 12, 28 and 29",
+      "reason": "Check a separate archive custody for exact provider request and response locators absent from the current executor logs.",
+      "archives_checked": 43,
+      "original_identities_searched": 3,
+      "identity_matches": 0
+    },
+    {
+      "source": "Retained logical dispatch inventory and recovery snapshot index",
+      "reason": "Explicit old refusal classifications could in principle supply a terminal disposition.",
+      "provenance": {
+        "commit": "bdf437d65c19fe3a5701f9f91b081c9c40818dc2",
+        "path": "modules/atlas/docs/design/genesis-campaign-results/accounting-inventory-summary-v1.json",
+        "sha256": "556eaba345894c1c395baffb67eeac7aeca347e52f36e600f52f7299e5c32edc"
+      },
+      "record_counts": [
+        120,
+        114
+      ],
+      "recovery_snapshot_sha256": "fe28333bc9c11aed08c64092920a6ab4b0672672a833a453d44d56c22ec22cad",
+      "later_recovery_snapshot_sha256": "433358926103a99b1397814c33b5cca1f5b2d5ce01e9e4b2a6cb5799f5a9de4d",
+      "finding": "Older classified refusals are explicitly usage-unknown and the inventory records no original physical-attempt proof."
+    },
+    {
+      "source": "Later ROOT GitHub Actions artifacts",
+      "reason": "Check if hosted rebuild or pointer repair work brought in any original G1 evidence.",
+      "read_only_git_hub_metadata": [
+        {
+          "pinned_receipt": {
+            "commit": "bdf437d65c19fe3a5701f9f91b081c9c40818dc2",
+            "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/u1-rollback-20261129/hosted-ci-receipt.json",
+            "sha256": "3120f454a5534a1e1a5b5ff9a8b3f4eec9c9b76fe72ac360a356037f433a1a6c"
+          },
+          "run": 46283991611,
+          "artifact_id": 15319003576,
+          "verified_gh_metadata_artifact_sha256": "86e1b4253a3d3b6922c22bc4634fed6857150e7277e623c5b16bd3bc44e5ac78",
+          "provider_dispatches": 0,
+          "ledger_replays": 0
+        },
+        {
+          "pinned_receipt": {
+            "commit": "bdf437d65c19fe3a5701f9f91b081c9c40818dc2",
+            "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/u1-rollback-20261129/hosted-pointer-repair-receipt.json",
+            "sha256": "4016ed423bbedacb2519e638201cd7bd4a05c3932091cbdfbcdd40266159303a"
+          },
+          "run": 46286920558,
+          "artifact_id": 15320920640,
+          "verified_gh_metadata_artifact_sha256": "b2b1f0cc88809f65c42a554aad6df5e1206a8b18437f9e411db5c3edc3ef9b9b",
+          "provider_dispatches": 0,
+          "ledger_replays": 0
+        }
+      ],
+      "finding": "Artifacts match pinned build and repair receipt digests and their claim scope was zero provider dispatches and replays."
+    }
+  ],
+  "latest_original_three": {
+    "provenance": {
+      "commit": "bdf437d65c19fe3a5701f9f91b081c9c40818dc2",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/parallel-20261129/g1-receipt-lineage.json",
+      "sha256": "d61e2b33532950f0fce1ebfb7da3a09e6980017eabf6e1cf3e45d28caf2afa8e"
+    },
+    "attempts": [
+      {
+        "attempt_identity_sha256": "3f2814e5d8a9371e3d2471205c4b7abf5e2e75753bb5fdc5ef33eeb1fae25fc7",
+        "receipt_sha256": "bafd71aaea0d66e776741b98baf6c0b12dd859f9cf3310d77d390483a0e94e83",
+        "ledger_state": "reserved",
+        "http_status": 400,
+        "terminal_observed": false,
+        "usage_present": false
+      },
+      {
+        "attempt_identity_sha256": "f8eea762b50d7bf0642dc2bcc6f4e882aff26f2c422d58ea6db12791dc312ae8",
+        "receipt_sha256": "6bc5ac9181316354c1777e28cf474719cc58d674a511ce8ac45ce462579cc344",
+        "ledger_state": "reserved",
+        "http_status": 400,
+        "terminal_observed": false,
+        "usage_present": false
+      },
+      {
+        "attempt_identity_sha256": "b2e27d38e505df223cd8fc738af84a23115c9eefe50e64c2d8f73058af8ebd44",
+        "receipt_sha256": "9a87f79039c0d71c24bf58ade2b6f10a79d515062ea4d253a14de9099963281b",
+        "ledger_state": "terminal-held",
+        "http_status": 200,
+        "terminal_observed": true,
+        "usage_present": false
+      }
+    ]
+  },
+  "gate_disposition": "0/3 original S5 attempts now settled. HTTP 400 is transport evidence. Held terminal releases its slot and retains economic reservation until complete attempt-bound usage. AC-08 permits disclosure of unresolved calls. The owner's integral condition still requires original authority and cannot be satisfied by these records.",
+  "required_unavailable": "S5 original terminal authority and complete usage as applicable. Historical S2/S3 pre-forward reservations and retry lineage.",
+  "model_requests": 0,
+  "replays": 0,
+  "ledger_mutations": 0
+}

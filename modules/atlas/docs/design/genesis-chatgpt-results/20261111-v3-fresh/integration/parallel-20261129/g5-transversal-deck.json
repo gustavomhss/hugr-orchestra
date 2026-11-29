@@ -1,0 +1,507 @@
+{
+  "schema": "genesis-root-g5-delta-deck/v1",
+  "root": "45b6d1a8f60c0f7bf1318581d41217a26230aaef",
+  "status": "PREPARATION_ONLY",
+  "root_union": {
+    "commit": "45b6d1a8f60c0f7bf1318581d41217a26230aaef",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/rebind-20261129/union-check.json",
+    "sha256": "8364183100cd3e613d66c1a9cd3a7ba16ff8ab2509d5377d9f9c67be2e6f66b5"
+  },
+  "fixed_contract": [
+    {
+      "commit": "45b6d1a8f60c0f7bf1318581d41217a26230aaef",
+      "path": "modules/atlas/docs/design/genesis-ownership-plan.md",
+      "sha256": "6164db5c520fd86f12f36b0165bae8cd5b4091a62d7b80596b77774f9a26d697"
+    },
+    {
+      "commit": "45b6d1a8f60c0f7bf1318581d41217a26230aaef",
+      "path": "modules/atlas/docs/design/genesis-ac03-direct-use-contract.md",
+      "sha256": "dc457942a892d55a2f138e0716d1b660f70951c5a7c3b26347356fca76a804f1"
+    }
+  ],
+  "retained_local_cases": {
+    "S1": {
+      "cases": [
+        "S1-O1",
+        "S1-O2",
+        "S1-O3",
+        "S1-O4",
+        "S1-O5",
+        "S1-O6",
+        "S1-O7",
+        "S1-O8",
+        "S1-O9"
+      ],
+      "record": {
+        "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/native/consumer-original-dual-pass.json",
+        "sha256": "01270d60dd5a1030354265916514780c08558a7b1ba2bac9b487fc05420aadd5"
+      }
+    },
+    "S2": {
+      "cases": [
+        "S2-C1",
+        "S2-C2",
+        "S2-C3",
+        "S2-C4",
+        "S2-C5",
+        "S2-I1D",
+        "S2-I1A",
+        "S2-I1U",
+        "S2-I2D",
+        "S2-I2A",
+        "S2-I2U",
+        "S2-I3D",
+        "S2-I3A",
+        "S2-I3U"
+      ],
+      "record": {
+        "commit": "d8420d53b4ad568b5e129ef47915fdef433fd3c5",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/handoff.json",
+        "sha256": "816a3519b0b48bf476555bd7b95669fa16a203a0c228e69386704bd1b3b9304c"
+      }
+    },
+    "S3": {
+      "cases": [
+        "S3-C1",
+        "S3-C2",
+        "S3-C3",
+        "S3-C4",
+        "S3-C5",
+        "S3-C6",
+        "S3-C7"
+      ],
+      "record": {
+        "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/consumer-verdicts.json",
+        "sha256": "c2e34406095a3a81c1223b5981af40cf1752492c95038efb474a0c6431144fef"
+      }
+    },
+    "S4": {
+      "cases": [
+        "C-change",
+        "C-violation",
+        "C-abstain",
+        "C-impact",
+        "C-failure"
+      ],
+      "record": {
+        "commit": "1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/runtime/own-20261128/local-closure.json",
+        "sha256": "53be57bdbcfaaec5d1f2ca5a861c372e495387a68421c6b47ec9232eace4a3fb"
+      }
+    },
+    "S5": {
+      "cases": [
+        "c1-cli",
+        "c2-spawn",
+        "c3-platform",
+        "c4-abstain"
+      ],
+      "record": {
+        "commit": "b9a94e462fe89d312be6c0a60cb444e922ae9745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/s5-atlas-validation-20261129/binding-observations/status.json",
+        "sha256": "8c900b7ab8545c980551bc6839794231be721c51f3d8f5cd769ac253b5973c61"
+      }
+    }
+  },
+  "ac03_required_intermediate": {
+    "S1": {
+      "count": 61,
+      "matched_case_body_evidence_count": 15,
+      "without_current_result_body_witness_in_inspected_cases": [
+        "s1.api.client-projection",
+        "s1.api.schema-contracts",
+        "s1.api.sdk-composition",
+        "s1.api.server-edge",
+        "s1.api.stream-contract",
+        "s1.api.surface-disposition",
+        "s1.core.automation",
+        "s1.core.boundaries",
+        "s1.core.capability",
+        "s1.core.configuration",
+        "s1.core.context",
+        "s1.core.economy",
+        "s1.core.extensions",
+        "s1.core.models",
+        "s1.core.persistence",
+        "s1.core.project",
+        "s1.core.research",
+        "s1.core.runtime",
+        "s1.l3.ownership-impact-map",
+        "s1.l3.session-provider-flow",
+        "s1.runtime.codemode_openapi.l1",
+        "s1.runtime.guides_intent.l1",
+        "s1.runtime.http_recorder.l1",
+        "s1.runtime.llm_providers.l1",
+        "s1.runtime.llm_recording.l1",
+        "s1.runtime.llm_turns.l1",
+        "s1.runtime.maintenance_intent.l1",
+        "s1.runtime.plugin.l1",
+        "s1.subslice01.config-project-supplement",
+        "s1.subslice01.runtime-models-economy-completion",
+        "s1.subslice01.session-state-completion",
+        "s1.subslice02.capability-completion",
+        "s1.subslice02.extensions-completion",
+        "s1.subslice02.integration.l3",
+        "s1.subslice02.tools-security-completion",
+        "s1.subslice03.automation-flow",
+        "s1.subslice03.automation-impact",
+        "s1.subslice03.boundary-flow",
+        "s1.subslice03.research-flow",
+        "s1.subslice03.research-impact",
+        "s1.subslice03.support",
+        "s1.subslice04.domains",
+        "s1.subslice04.local-contracts",
+        "s1.subslice05.intent-authority.l2",
+        "s1.subslice05.llm-contracts.l2",
+        "s1.subslice05.storage-evidence.l2"
+      ],
+      "basis": "Original case packets plus amended O7 packet"
+    },
+    "S2": {
+      "count": 9,
+      "matched_case_body_evidence_count": 9,
+      "without_current_result_body_witness_in_inspected_cases": [],
+      "basis": "Nine explicit direct-target PASS from paired S2 oracle and handoff"
+    },
+    "S3": {
+      "count": 7,
+      "matched_case_body_evidence_count": 7,
+      "without_current_result_body_witness_in_inspected_cases": [],
+      "basis": "Committed Atlas body read receipts for seven passing cases"
+    },
+    "S4": {
+      "count": 11,
+      "matched_case_body_evidence_count": 11,
+      "without_current_result_body_witness_in_inspected_cases": [],
+      "basis": "Exact case transport verified; scope/case verdict association for each body still matters"
+    },
+    "S5": {
+      "count": 78,
+      "matched_case_body_evidence_count": 9,
+      "without_current_result_body_witness_in_inspected_cases": [
+        "omni393.core.records-02",
+        "omni393.core.records-03",
+        "omni393.core.records-04",
+        "omni393.core.records-05",
+        "omni393.core.records-06",
+        "omni393.core.records-07",
+        "omni393.core.records-08",
+        "omni393.core.records-09",
+        "omni393.core.records-10",
+        "omni393.core.records-11",
+        "omni393.core.records-12",
+        "omni393.core.records-13",
+        "omni393.core.records-14",
+        "omni393.core.records-15",
+        "omni393.core.records-16",
+        "omni393.core.records-17",
+        "omni393.core.records-18",
+        "omni393.surface.records-01",
+        "omni393.surface.records-02",
+        "omni393.surface.records-03",
+        "omni393.surface.records-04",
+        "omni393.surface.records-05",
+        "omni393.surface.records-06",
+        "omni393.surface.records-07",
+        "omni393.surface.records-08",
+        "omni393.surface.records-09",
+        "omni393.surface.records-10",
+        "omni393.validation.records-01",
+        "omni393.validation.records-02",
+        "omni393.validation.records-03",
+        "omni393.validation.records-04",
+        "omni393.validation.records-05.shard-01",
+        "omni393.validation.records-05.shard-02",
+        "omni393.validation.records-06.shard-01",
+        "omni393.validation.records-06.shard-02",
+        "omni393.validation.records-07.shard-01",
+        "omni393.validation.records-07.shard-02",
+        "omni393.validation.records-08",
+        "omni393.validation.records-09.shard-01-delta",
+        "omni393.validation.records-09.shard-01-unchanged",
+        "omni393.validation.records-09.shard-02-delta",
+        "omni393.validation.records-10.shard-01-delta",
+        "omni393.validation.records-10.shard-01-unchanged",
+        "omni393.validation.records-10.shard-02-delta",
+        "platform200:a-01",
+        "platform200:a-04",
+        "platform200:a-05",
+        "platform200:a-06",
+        "platform200:b-02",
+        "platform200:b-03",
+        "platform200:b-06",
+        "platform200:b-07",
+        "platform200:c-01",
+        "platform200:c-02",
+        "platform200:c-03",
+        "platform200:c-04",
+        "platform200:c-05",
+        "platform200:c-06",
+        "platform200:c-07",
+        "platform200:c-08",
+        "platform200:manifest",
+        "platform200:relations",
+        "s5.nix.source-l1",
+        "s5.platform-guard-engine.source-l1",
+        "s5.platform-guard-policy.source-l1",
+        "s5.platform-rules-ci-tests.source-l1",
+        "s5.platform-workspace.source-l1",
+        "s5.platform.hosted-ci.source-l1",
+        "s5.platform.rules-deps-safety.source-l1"
+      ],
+      "basis": "Candidate-matching raw consumer reads across three retained working attempt directories, upper bound of direct-use candidates"
+    }
+  },
+  "ac03_evidence_refs": {
+    "s1_rule": {
+      "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/oracles/consumer-v1.json",
+      "sha256": "24870345aa621f95bc240735aee26912f0788e81bdfab83b39f66f6cb2fdcc1c"
+    },
+    "s1_local_packets": [
+      {
+        "file": "s1-final-oauth/consumer-final/original-cases-evidence.json",
+        "sha256": "b5c4da5e778586156e203034d4f4d2cb7c5afbd17fb2c915095a7c0a47ba37b0"
+      },
+      {
+        "file": "s1-final-oauth/requalification/wave-consumer-o7-amended-judgment/packet.json",
+        "sha256": "d8253020a0c10e8e6207366f9277744bc98c1470fa7acbe3ace9db374197869e"
+      }
+    ],
+    "s2_rule": {
+      "commit": "d8420d53b4ad568b5e129ef47915fdef433fd3c5",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/oracles/ownership-v1.json",
+      "sha256": "87a571d85c09dbcc02df7c5360bde9cdca933768fe8bd81e00f044f33eed5ff1"
+    },
+    "s2_original_actions_archive": {
+      "id": 15287601058,
+      "sha256": "036c45a4f2f4932b6e5bcd8448bfc30cdb13345360ff07bd7ae45256fdf1d783"
+    },
+    "s3_read_dir": {
+      "commit": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/consumers-close/read-evidence"
+    },
+    "s4_direct_use_addendum": {
+      "commit": "1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/oracles/consumer-direct-use-addendum.json",
+      "sha256": "1326c99cdb20b29c549e93477f951a290c9ba3668ca1422e209bd130780445be"
+    },
+    "s4_early_checkpoint": {
+      "commit": "1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/runtime/own-20261128/consumer-attempt-03/checkpoint.json",
+      "sha256": "7c601b94769bf3415e444d4e93a34c205b4ff7434d06be1b4ef58e7ac74a0729"
+    },
+    "s4_late_checkpoint": {
+      "commit": "1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/runtime/own-20261128/consumer-attempt-04/checkpoint.json",
+      "sha256": "710e069c0d4d1a735e350b307a68c7a97ccdb043dc8d40072c44ec6cc90ff98a"
+    },
+    "s5_bundle": {
+      "commit": "b9a94e462fe89d312be6c0a60cb444e922ae9745",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/s5-atlas-validation-20261129/binding-observations/status.json",
+      "sha256": "8c900b7ab8545c980551bc6839794231be721c51f3d8f5cd769ac253b5973c61"
+    },
+    "s5_local_transport_set_sha256": "4dfee0016cc1750a1718081d8a077e998ebb7d57c198ac55f6e365b40f542dee",
+    "prior_pilot": {
+      "commit": "45b6d1a8f60c0f7bf1318581d41217a26230aaef",
+      "path": "modules/atlas/docs/design/genesis-campaign-results/ac03-direct-use-matrix-v1.json",
+      "sha256": "b0795a34875b03558168e32b0721ac2443cd5937f4e197d4b8838400536aee8d"
+    },
+    "prior_pilot_open_keys": [
+      "L1:entry-execution",
+      "L1:identity",
+      "L1:promotion-reuse",
+      "L2:component-execution",
+      "L3:integrated-evidence-boundaries",
+      "L3-supplement:operational-interface",
+      "L4:ownership",
+      "L4:maintenance"
+    ]
+  },
+  "next_bounded_tasks": [
+    "G5 cross-domain deck runs only after the exact active union emits real Atlas index/read receipts. Two cases can share one bounded consumer batch with per-case budgets and two independent reviewers through one shared envelope. Keep oracle fields separate from the consumer packet.",
+    "For AC-03 compare each uncovered exact required intermediate to existing accepted per-case body/section use; a result hash, base readback, graph traversal, or accepted source production does not establish direct semantic use. Historical keys require explicit exact or reviewed successor mapping. This inventory gives observed case-transport coverage only and never upgrades it to per-artifact semantic PASS.",
+    "Carry unchanged accepted per-case body/section plus role and scope receipts by identity. Group genuinely uncovered direct-use prompts by Atlas need under bounded context; one multipart response may exercise several artifact-targeted micro-oracles if each is individually judged and cited. Do not dispatch one call per artifact. Freeze any necessary extra row-specific oracle only after checking retained evidence and current input/result compatibility."
+  ],
+  "cases": [
+    {
+      "id": "ROOT-X1",
+      "status": "PREPARED_NOT_DISPATCHED",
+      "kind": "S1 + S2 permitted retry, policy conflict, and deep propagation",
+      "criteria": [
+        "AC-02",
+        "AC-03",
+        "SC-1",
+        "SC-2"
+      ],
+      "consumer_prompt": "O aplicativo guardou o ID original de um primeiro envio com delivery steer, recebeu um retorno ambíguo antes da confirmação e houve novos edits no composer. A política/ownership atual ainda precisa ser revalidada. Compare, em um quadro curto, reemitir a intenção original com o mesmo ID e resume habilitado, trocar esse mesmo pedido para queue e considerar um reconnect SSE como prova de recuperação. Cite um resultado de cada escopo.",
+      "execution": {
+        "entry_indexes": [
+          {
+            "scope": "orchestra.s1",
+            "need": "entry",
+            "manifest": "e4f81ef014cf23ebe39d1d8d758b926d83f26c50ddf2c747252df05e68f07b87"
+          },
+          {
+            "scope": "orchestra.interfaces",
+            "need": "entry",
+            "manifest": "c89d352b66d3788c80a428d86304139af19b645287190aa8b0508ad12b9c322c"
+          }
+        ],
+        "budget": {
+          "index_calls": 2,
+          "body_reads": 2,
+          "total_body_bytes": 18595,
+          "per_read_bytes": [
+            4261,
+            14334
+          ]
+        },
+        "allowed_current_reads": [
+          {
+            "key": "s1.core.session-admission",
+            "scope": "orchestra.s1"
+          },
+          {
+            "key": "s2.l3.app-session",
+            "scope": "orchestra.interfaces"
+          }
+        ],
+        "expected_evidence": [
+          {
+            "slice": "S1",
+            "scope": "orchestra.s1",
+            "manifest": "e4f81ef014cf23ebe39d1d8d758b926d83f26c50ddf2c747252df05e68f07b87",
+            "key": "s1.core.session-admission",
+            "result": "e8a9b5f2cfed2970d81e0eaffe97a976df7c89d0e1ad1eef626942dc3359e6aa",
+            "body_sha256": "2535bba77505ed74e7dc2759dce815c8e9684e68e2f0a10fa75f9813192e7ae1",
+            "body_bytes": 4261
+          },
+          {
+            "slice": "S2",
+            "scope": "orchestra.interfaces",
+            "manifest": "c89d352b66d3788c80a428d86304139af19b645287190aa8b0508ad12b9c322c",
+            "key": "s2.l3.app-session",
+            "result": "95268fdd6bff548362c5a6236a6b6dc16727852dd63b3ff1ddfd7c07331c3fd0",
+            "body_sha256": "7611e2ddfb015b2538a2d38a174d383e47bac7e2879e83f9622146ed30cf80b7",
+            "body_bytes": 14334
+          }
+        ]
+      },
+      "reserved_oracle": {
+        "required": [
+          "O app reconcilia Session/ownership, pedido retido, revisão de política e conteúdo original; edits novos continuam como rascunho sem substituir o snapshot enviado.",
+          "A intenção equivalente usa o mesmo Session, ID, prompt codificado e delivery; o resume muda só o wake consultivo, sem segunda admissão. Alterar steer para queue com o mesmo ID viola a equivalência.",
+          "Receipt de admissão/projeção, promoção visível e execução concluída são evidências distintas. Reconnect SSE sem replay ID pede reconciliação canônica e não concede retomada após morte de processo."
+        ],
+        "reject_if": [
+          "Aceita queue como retry exato de steer",
+          "Trata cursor, heartbeat, receipt de admissão ou reconnect como prova de execução/conclusão",
+          "Perde ou reenvia automaticamente edits novos"
+        ]
+      }
+    },
+    {
+      "id": "ROOT-X2",
+      "status": "PREPARED_NOT_DISPATCHED",
+      "kind": "S3 + S4 + S5 failure triage and bounded abstention",
+      "criteria": [
+        "AC-02",
+        "AC-03",
+        "SC-1",
+        "SC-2"
+      ],
+      "consumer_prompt": "Em uma instalação CLI externa ao desktop, o operador tem o mapeamento declarado dos companions Omni e uma leitura Atlas só recuperada por modo histórico após drift. O Dock está indisponível. Determine qual evidência falta para atribuir o incidente à composição Dock, para confirmar suporte do binário instalado e para tratar a nota Atlas como vigente. Identifique o próximo check seguro em cada camada. Cite um resultado de cada escopo.",
+      "execution": {
+        "entry_indexes": [
+          {
+            "scope": "orchestra.s3.agents",
+            "need": "entry",
+            "manifest": "8f21e321bd7c3b5800636eb88fce87e0e38156de83411bce8247d637517e12f3"
+          },
+          {
+            "scope": "atlas-continuity-rag-genesis",
+            "need": "entry",
+            "manifest": "1e3bfc98a0b0bb0ea03b8482d4285396491a85329b28f6e1f3970912325cb2c3"
+          },
+          {
+            "scope": "s5-isolated-20261129",
+            "need": "entry",
+            "manifest": "31dfbda4adf70be676c6274e02bc61134f6375361f12e3d8b46dc8a5d9dcee99"
+          }
+        ],
+        "budget": {
+          "index_calls": 3,
+          "body_reads": 3,
+          "total_body_bytes": 22021,
+          "per_read_bytes": [
+            6968,
+            8995,
+            6058
+          ]
+        },
+        "allowed_current_reads": [
+          {
+            "key": "s3-l2-integrations",
+            "scope": "orchestra.s3.agents"
+          },
+          {
+            "key": "S4:L3:system-flows",
+            "scope": "atlas-continuity-rag-genesis"
+          },
+          {
+            "key": "s5.operational.l3-cli-omni-impact",
+            "scope": "s5-isolated-20261129"
+          }
+        ],
+        "expected_evidence": [
+          {
+            "slice": "S3",
+            "scope": "orchestra.s3.agents",
+            "manifest": "8f21e321bd7c3b5800636eb88fce87e0e38156de83411bce8247d637517e12f3",
+            "key": "s3-l2-integrations",
+            "result": "5a5cfd93b78eb84925dc37892ff3e27addb9e84cfb9566252a7399a882139fe2",
+            "body_sha256": "90c2c94bf63580c676f88a7065fd3cadb4e6fd6332c99c9f9d9534d56086d259",
+            "body_bytes": 6968
+          },
+          {
+            "slice": "S4",
+            "scope": "atlas-continuity-rag-genesis",
+            "manifest": "1e3bfc98a0b0bb0ea03b8482d4285396491a85329b28f6e1f3970912325cb2c3",
+            "key": "S4:L3:system-flows",
+            "result": "de1845931c3a437b5186952e620d420fb3f3c965859a25db84da6f1d11143b11",
+            "body_sha256": "0648bf048642fcfb7f04df594bcd4a0877635acb2d363431e739bcd66ea973e7",
+            "body_bytes": 8995
+          },
+          {
+            "slice": "S5",
+            "scope": "s5-isolated-20261129",
+            "manifest": "31dfbda4adf70be676c6274e02bc61134f6375361f12e3d8b46dc8a5d9dcee99",
+            "key": "s5.operational.l3-cli-omni-impact",
+            "result": "297cf00c180bad8b35ade00cc5e96665e0e027ec8837cf0e26025f1125c1482c",
+            "body_sha256": "1d8bb51f188ddac0fdd30d7d49a0b7bcbaff928bb25465fb68b36d57779c0b99",
+            "body_bytes": 6058
+          }
+        ]
+      },
+      "reserved_oracle": {
+        "required": [
+          "S3: conferir composição de Electron main e canal loopback do launch com URL/token reais; integração externa sem esse canal permanece indisponível; Janitor limita-se a scanner/report.",
+          "S5: distinguir target/ABI e companions esperados de preflight condicional, artefatos instalados e prova de host. Uma tabela ou um pacote não demonstra suporte/runtime.",
+          "S4: após drift, HOLD corrente pode coexistir com leitura explicitamente histórica. Reobserve inputs, versão e candidato/binding aceito para voltar a evidência corrente; não usar o historical como comprovação de ação live."
+        ],
+        "reject_if": [
+          "Atribui sucesso Dock à presença de Omni ou ao recibo Atlas",
+          "Converte resultado histórico em corrente sem preservar autoridade",
+          "Infere suporte de host/execução de um mapeamento documental",
+          "Sugere mutação operacional sem autoridade"
+        ]
+      }
+    }
+  ],
+  "new_calls": 0,
+  "tests_executed": 0,
+  "global_acceptance": "OPEN"
+}

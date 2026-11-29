@@ -1,0 +1,217 @@
+{
+  "schema": "genesis-root-s2-u1-compatibility/v1",
+  "run_id": 46173202455,
+  "historical_conclusion": "PASS_ISOLATED_FROZEN_CONTROL_PLAN",
+  "historical_limit": "Earlier evaluation-only native S2-U1. M1 changed target and M2 restored that exact package. Separate authority and package compared with the ordinary approved amended manifest.",
+  "historical_m0": {
+    "candidate_id": "d23f1d789f8b71ca2e1c9ac409da22d553f4f3baae11f655c6cb4bcd3265ae3b",
+    "manifest": "e13906119b19c912c2615d728f3a8363152de7f83a0ace63c6f9ba2c0a8618a3",
+    "reuse_callbacks": 0,
+    "drift_probe": {
+      "drift": "HOLD_EVALUATION_INPUT_DRIFT",
+      "exact_restore": "READY_SAME_M0_MANIFEST"
+    }
+  },
+  "historical_m1": {
+    "status": "TARGET_ADMITTED_AND_CURRENT_READ",
+    "target": "M1",
+    "candidate_id": "3584357f51e8941e448201dc85fc1e419de76a4b89f84798716751b5ca5858b5",
+    "generation": "178e09746ca0e6b5781ea452cf35109976011b135e23020a0482391bf258c3b0",
+    "private_manifest": "c682bfc1c6ff7fd42c789c6cf8d66355b45e306e18871881829ba3ead0d5cddf",
+    "admitted_manifest": "9d5782de00c8d97590231596073646c535f0e66dd82cb719dce9b6e278838859",
+    "reviewed_result": "052303821736745ec55800b537f3de5f37ff3c7c27734dc6e2ab808abb9b59d8",
+    "section": "1. Startup, readiness and shutdown",
+    "callback_state_unchanged": true,
+    "seal_sha256": "7d86c878d5b05191fd69f178ac7a6efb1125d9cf3644f23b37ab91e2e9410879",
+    "current_read_timeout_seconds": 150,
+    "recipe_callbacks": [
+      "s2.l1.desktop-web",
+      "s2.l2.desktop-web",
+      "s2.l3.app-session",
+      "s2.l3.design-tui",
+      "s2.l3.desktop-web",
+      "s2.l4.app-session",
+      "s2.l4.design-tui",
+      "s2.l4.desktop-web",
+      "s2.l4.entry"
+    ],
+    "outside_closure": [
+      "s2.l1.app-session",
+      "s2.l1.design-tui",
+      "s2.l2.app-session",
+      "s2.l2.design-tui"
+    ]
+  },
+  "historical_m2": {
+    "status": "TARGET_ADMITTED_AND_CURRENT_READ",
+    "target": "M2",
+    "candidate_id": "5ec27ad30e271c7da130a0cb355d71a17322c0fb97b83c9a0593b061e8db0d88",
+    "generation": "bdc3e4b2a9be3e76a9ca3d0324d39a40f66f6f16ef8d390707249b864cd8f050",
+    "private_manifest": "0ae8bd4bcfdc6adbec7c9f442b17cf63694fae102fdf662e05db09aab3089551",
+    "admitted_manifest": "ec540efee6f4e23199665ec01dfbedd85c90e8b5bc399d5b4e1554b0d5a2cfc9",
+    "reviewed_result": "75c3347283b89766e28058b6618ea5cec5588e0a9d1b011e2b2b3b8bade9ab58",
+    "section": "1. Startup, readiness and shutdown",
+    "callback_state_unchanged": true,
+    "seal_sha256": "3659aec05a0f6c21435c1c00eea7d12e37fb79357e50eee638123a9fda1da1e4",
+    "current_read_timeout_seconds": 120,
+    "restored_original_results": 13,
+    "recipe_callbacks": [
+      "s2.l1.desktop-web",
+      "s2.l2.desktop-web",
+      "s2.l3.app-session",
+      "s2.l3.design-tui",
+      "s2.l3.desktop-web",
+      "s2.l4.app-session",
+      "s2.l4.design-tui",
+      "s2.l4.desktop-web",
+      "s2.l4.entry"
+    ],
+    "reuse_callbacks": 0
+  },
+  "negative_controls": [
+    {
+      "id": "missing-source",
+      "reason": "ownership-input-unavailable",
+      "evidence": [
+        "s2.l1.desktop-web",
+        "file:apps/desktop/src/main/owned-serve.ts"
+      ],
+      "callbacks": 0
+    },
+    {
+      "id": "missing-required-edge",
+      "reason": "ownership-dependency-changed",
+      "evidence": [
+        "s2.l2.desktop-web"
+      ],
+      "callbacks": 0
+    },
+    {
+      "id": "old-recipe-version",
+      "reason": "ownership-input-changed",
+      "evidence": [
+        "s2.l2.desktop-web",
+        "recipe"
+      ],
+      "callbacks": 0
+    },
+    {
+      "id": "declared-recipe-result-variation",
+      "reason": "ownership-review",
+      "evidence": [
+        "s2.l2.desktop-web",
+        "new-semantic-evidence-required"
+      ],
+      "callbacks": 1
+    },
+    {
+      "id": "blocked-result",
+      "reason": "ownership-blocked",
+      "evidence": [
+        "s2.l2.desktop-web",
+        "s2-u1-intentional-blocked-result"
+      ],
+      "callbacks": 1
+    }
+  ],
+  "baseline_identity": {
+    "ordinary_candidate": "8ee634b7c09d59b3f077a66bfe762735cb40fb970639259ba802130cb090de15",
+    "ordinary_transport": {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/native-package.json",
+      "sha256": "664112207d8be5643b0981d9d056292254c5219fe49b46d8c8cbbbab3cfc9a28",
+      "body": "ae2c50460118d172aa72a0025a383ee1aad53ee7ea91aeb8290922a9948f70d7"
+    },
+    "historical_candidate": "5ec27ad30e271c7da130a0cb355d71a17322c0fb97b83c9a0593b061e8db0d88",
+    "historical_transport": {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/native-package.json",
+      "sha256": "9356cefcb4a1db413e67869a855fd082536476fb18ff7784dde39f051e9b407b",
+      "body": "b925bffd856b56f9086fc762e9593a3bbc8ba7a6dc39131b86cd1b544f3d42e6"
+    },
+    "unchanged_exact_results": 10,
+    "candidate_entry_deltas": {
+      "result": [
+        "s2.l2.app-session",
+        "s2.l2.design-tui",
+        "s2.l2.desktop-web"
+      ],
+      "inputs": [
+        "s2.l1.desktop-web",
+        "s2.l2.app-session",
+        "s2.l2.design-tui",
+        "s2.l2.desktop-web",
+        "s2.l3.app-session",
+        "s2.l3.design-tui",
+        "s2.l3.desktop-web",
+        "s2.l4.app-session",
+        "s2.l4.design-tui",
+        "s2.l4.desktop-web",
+        "s2.l4.entry"
+      ],
+      "dependency_result": [
+        "s2.l3.app-session",
+        "s2.l3.design-tui",
+        "s2.l3.desktop-web",
+        "s2.l4.app-session",
+        "s2.l4.entry"
+      ]
+    }
+  },
+  "historical_checkpoint_sha256": "068d9abd02eaf961f04676bd184e27bbf38538a73e7d05efb56a8815a4fdeae8",
+  "historical_hosted_file_readbacks_verified": {
+    "u1-operation/ledger.json": "13bf27906ff587a110376fdf746f6b7573b023da731e4316444efe6299fbab76",
+    "u1-operation/reuse.stdout.txt": "422285c2d2dea7bd03c48ec411b0cdb12a1fad01ad1e0112a6486744d3996578",
+    "u1-operation/m0-drift-current.stdout.json": "56667d26459544c92e1e329d6a3cd6f50a76c93a424d9f888476c85f7344c55b",
+    "u1-operation/m0-restored-current.stdout.json": "3eb6c02c5a2036c12232ac7e7acd170c4ffbb4c0af63b15f1bdcd66ef2252299",
+    "u1-operation/verified-producers/summary.json": "caacabf9c908719d89231bfc8a0f148b99a03bef050e7c747a1cadae3669ecf9",
+    "u1-m1-admission/summary.json": "48a443d40dc6a7346f9f4a651da9f509df6b7d184964587cdce880ecc5e66341",
+    "u1-m1-admission/read-current.stdout": "7be9933162037e1c5f3fc8f9000686846f71651a9a2d51a46e163af1a8efb0d3",
+    "u1-m1-admission/resume-lock.json": "550a4175f95ded00612620a9f64c5dd1fbe89bb6a3aceb0bbd9a7b7137f326ac",
+    "u1-m1-admission/restoration-prepare-summary.json": "a72691af0a8cdea27685ba5e62465b1d4774e2e94a72eda4c9f29e1d84eeb59e",
+    "u1-m1-admission/restoration-verified/summary.json": "225b0716f3c67909f4620699c1f9906308bd91806f9da433bfc76d4b5a477232",
+    "u1-m2-admission/summary.json": "144559583288e8d5daa37b7099d998d30550b5b499cfa5858cbb3b58dffde5f1",
+    "u1-m2-admission/read-current.stdout": "b455444af2d05e7cda58ee5fbda22f4d30ce0060b43e4d091696ca93c3e696c7",
+    "u1-m2-admission/resume-lock.json": "baeae1d04926b62892aa062f23e7dd0ae4d3e13d1b2dc768545557fa3021398d",
+    "u1-m2-admission/restored-identical-summary.json": "6611c407beeae54ee8451bbe26e4a19f82f0742b86637eaf84cde27ae0700047",
+    "u1-m2-admission/negative-controls-summary.json": "f1c1d7b9ca91825c9bd3fc3da3702838dc4f05ea2642ae8edad726c915cbfefc"
+  },
+  "historical_m2_finalize_stdout_sha256": "fe1001b30bca12a0b9200a4427d5d27e1db3e93974fd6024efc3e927efbdf518",
+  "ordinary_exact_noop_and_impact_proof": "s2-rebuild-proof.json",
+  "provider_dispatches": 0,
+  "changed_control_exact_carry_decision": {
+    "state": "ORIGINAL_EVALUATION_PASS_RETAINED_ORDINARY_EXACT_CHANGED_CARRY_REFUSED",
+    "affected_entry": "s2.l2.desktop-web",
+    "ordinary_baseline_result": "28aa83fe8b1b8008a3fe0ea41772bff56eda35ff781628b0456b24135a225393",
+    "original_evaluation_baseline_result": "ced00bf47a56d239d07118dd97f641a6238e15a0e3ef25a8f07699a89258d90c",
+    "original_m1_result": "6acaaa257b85ec42ced3e2ee88dfe57accd4839b5b73647739d203ace9e74aee",
+    "original_m1_inputs_id": "623cee53cb06081fd1aa3b85e65dbedb07792688737b94a68722c2f373e30612",
+    "original_m1_dependency_results": [
+      {
+        "key": "s2.l1.desktop-web",
+        "result": "052303821736745ec55800b537f3de5f37ff3c7c27734dc6e2ab808abb9b59d8"
+      }
+    ],
+    "ordinary_amended_input_absent_from_original_m1": {
+      "key": "file:modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/requests/amended-20261128/l2-desktop-web-dispatch.md",
+      "version": "7d92e4eb2eb8593b60be0c1ec6faf229d6645ec2ffdd3204765536d3a20520fd"
+    },
+    "original_m1_current_receipt": {
+      "key": "s2.l1.desktop-web",
+      "scope": "orchestra.interfaces",
+      "manifest": "9d5782de00c8d97590231596073646c535f0e66dd82cb719dce9b6e278838859",
+      "artifact": "4381494df5ca54b53070b5839696f4acdde1db90cbacc00ac113d84776f23775",
+      "receipt": "f234c1209d946f7132a5d476bb9525a88a3fa225eb022f68b18a3022d8b3c01c",
+      "result": "052303821736745ec55800b537f3de5f37ff3c7c27734dc6e2ab808abb9b59d8",
+      "evaluation": {
+        "phase": "evaluation",
+        "evaluationPlan": "7b5f88facf1f535747cd8db7196e9824a0942860c9fcbc9f337da8a6b5ddf28e",
+        "obligationSet": "4c76c66cedd2f82c650e6aaee4d486cbd530091f98c90d137fbff11693900059",
+        "evaluationCandidate": "3584357f51e8941e448201dc85fc1e419de76a4b89f84798716751b5ca5858b5",
+        "generation": "178e09746ca0e6b5781ea452cf35109976011b135e23020a0482391bf258c3b0",
+        "manifest": "9d5782de00c8d97590231596073646c535f0e66dd82cb719dce9b6e278838859"
+      },
+      "historical": false
+    },
+    "original_m1_private_prepared_stdout_sha256": "185084d47858fa005853d4bc69ee9a5e00d0547791a766cf0587222c21d2cae4",
+    "required_evidence": "For exact ordinary changed-candidate execution, renew the affected candidate from the current amended recipe and obtain its matching runtime/evaluation evidence. The earlier M1 receipt proves changed-case maintenance on its original evaluated candidate."
+  }
+}

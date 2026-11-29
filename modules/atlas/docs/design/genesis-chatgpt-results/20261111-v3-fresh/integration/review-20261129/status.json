@@ -1,0 +1,59 @@
+{
+  "schema": "genesis-root-final-review-checkpoint/v1",
+  "state": "FIX_FIRST_BOTH_FINAL_REVIEWERS",
+  "recorded_at": "2026-11-29T16:58:50.413119-03:00",
+  "root_base": "048aa4269169734761922668505734e005913b49",
+  "generation": "ed6fc33024ea2b529aacb0eb3085c99cc753cb206d720a65ea24ef13dd052df8",
+  "candidate_sha256": "2f2a502d92e8cecad186f7a0bd596aa10a660af5a689e4bfb839e9facfffe7cd",
+  "packet_sha256": "185e13d1059b6b1486f60c931d2e7c6cc432c74559a64c356ab8e20a26b06e78",
+  "global_merge_authorized": false,
+  "global_merge_performed": false,
+  "production_activation_authorized": false,
+  "owner_acceptance": "PENDING_TECHNICAL_CLOSEOUT",
+  "reviewers": {
+    "J1": {
+      "original_receipt_sha256": "ebf119ef5e8d5ff7611e9fb2b63dfa5a915122ceaf6f10090901461724cfc7ed",
+      "verdict": "FIX_FIRST",
+      "decision_ref": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/review-20261129/j1.json",
+        "sha256": "d75b0a6796184c38f797e16d0c68e48a903f7ab51723c90a2d32232f9187bd73",
+        "byte_length": 12796
+      },
+      "criteria": 50
+    },
+    "J2": {
+      "original_receipt_sha256": "d8d7acdcc8d9613960332c0f554652cab3b08e15c06e6b251fd2594685c02a2b",
+      "verdict": "FIX_FIRST",
+      "decision_ref": {
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/review-20261129/j2.json",
+        "sha256": "b1724b391bb1a8c285729b5377957a447f2ff7165d1eac892958c9dc31efc1a2",
+        "byte_length": 12086
+      },
+      "criteria": 50
+    }
+  },
+  "reviewed_criteria_per_role": 50,
+  "criteria_ledger": {
+    "AC-03": "166 native body reads. 118 new direct-use responses and 48 prior direct-use proofs. After the two original verdicts, verified exact same-result section binding for all nine challenged reused artifacts and supplied six corrected responses. Supplemental evidence awaits independent semantic adjudication.",
+    "AC-06": "The current S2, S4 and S5 manifests have zero members: bindings. An applicable fixed-inventory exclusion or admitted membership bindings and affected-set plus rebuild evidence for actual in-scope additions/removals is missing. Exact pinned implementation fixture PASS retained.",
+    "AC-08": "Keep historic UNKNOWN, preserve the three held S5 attempts. Current ten all durably reserved and settled, with usage. A common approved prospective accounting envelope across phases, or proof this requirement is satisfied by already documented run scopes, is still outstanding according to both judges; current per-wave receipts are recorded.",
+    "AC-09": "Observed dev protection configuration separately. Active rules on dev were non-fast-forward and deletion. Legacy required status checks enforcement was off with no check contexts. Scoped host controls retained; reconcile the remaining applicable entrypoint evidence.",
+    "DOD-4": "Retain exact scoped tests, install and CLI typecheck. The final integrated bundle has no completed exact epic receipt.",
+    "DOD-7": "Owner acceptance has not been requested for this rejected packet. No global merge, no production activation."
+  },
+  "current_ledger": {
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/review-20261129/current-ledger.json",
+    "sha256": "1ca1180180739f7167601f48f63437e27fc3e31237c9ff6e734641c86612f92e",
+    "byte_length": 15353
+  },
+  "coverage_delta_after_review": {
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/review-20261129/coverage-delta.json",
+    "sha256": "58f925fd47203dd7ffd241c22d361c52cdc6b7bdfb193d9349e902e92c26ecfa",
+    "byte_length": 26359
+  },
+  "sealed_review_input": {
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/review-20261129/packet-index.json",
+    "sha256": "6d921e681e855d232a4eea56dcf492956e26e79de75334cc792d0bba4e38b054",
+    "byte_length": 3797
+  }
+}

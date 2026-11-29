@@ -1,0 +1,52 @@
+{
+  "schema": "genesis-membership-staged-native/v1",
+  "action": "remove",
+  "candidate": "910f21060910cbc2889eea06fd5191d273eb68e32114fd9c995c5dc36fa0b096",
+  "exact_old_manifest": "1e3bfc98a0b0bb0ea03b8482d4285396491a85329b28f6e1f3970912325cb2c3",
+  "membership": {
+    "kind": "present",
+    "version": "af9ecf04075e09001fe090d329ef54f399989bfb02924f447051279345afe345"
+  },
+  "source_observation": {
+    "kind": "absent"
+  },
+  "exact_old_plan": {
+    "changed": [],
+    "affected": []
+  },
+  "native_effective_input_vector_matches": true,
+  "selected_entry": {
+    "key": "S4:L1:continuity-rag",
+    "inputs": "8fb032d62c87415b87dc924d6a2bb69097c232fb165d52432d546aa282bb14be",
+    "result": "e1f4cafd1b57ce658b3c1c237671831b5146b6e4fb30ae34813eabf10f62f0b0"
+  },
+  "unchanged_entry_binding_count": 14,
+  "parity_result": "e1f4cafd1b57ce658b3c1c237671831b5146b6e4fb30ae34813eabf10f62f0b0",
+  "expected_affected_after_binding": [
+    "S4:L1:continuity-rag",
+    "S4:L2:continuity-rag-operations",
+    "S4:L3:system-flows",
+    "S4:L4:entry",
+    "S4:L4:maintenance",
+    "S4:L4:operational",
+    "S4:L4:ownership"
+  ],
+  "expected_executed_after_binding": [
+    "S4:L1:continuity-rag"
+  ],
+  "held_invalid_prior_review_control": {
+    "kind": "hold",
+    "reason": "ownership-review",
+    "evidence": [
+      "S4:L1:continuity-rag",
+      "c7dd0fd3b1ad23ccb1dbf22bcb20085af9e1ff7d6e06c537269c1b681af78910"
+    ]
+  },
+  "source_head": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+  "stages": {
+    "status": "STAGED_AWAITING_EXACT_AUTHENTIC_PAIR",
+    "publication": false,
+    "production_generation_switch": false,
+    "model_calls": 0
+  }
+}

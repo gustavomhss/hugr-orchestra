@@ -1,0 +1,40 @@
+{
+  "provider": "OpenAI ChatGPT subscription OAuth",
+  "model": "gpt-6.1-terra",
+  "physical_attempts": 2,
+  "call_purpose": "runtime-import-binding only",
+  "distinct_response_ids": true,
+  "binding_votes": [
+    {
+      "role": "J1",
+      "physical_attempts": 1,
+      "usage": {
+        "inputTokens": 13510,
+        "outputTokens": 684,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 0
+      },
+      "terminal_evidence_sha256": "314bfa64b403c7eb38219899f61e08d591375874bb86c6b3c34ad969de68caf0",
+      "original_receipt_sha256": "704f93ca315e87e1ddd24c0c1b95ab9e2b78e0b52428517258f5fb3c083fe9a5",
+      "request_sha256": "305a059814838ad7ee2fabee4f2a97eda131f37eca067970e6685c001fdfe2ed",
+      "response_sha256": "df1ecb27fb784f85edd96db1b497471255959ffb1a0caf30fc30aeba96ccaebb",
+      "scope_notes_preserved_in_response": true
+    },
+    {
+      "role": "J2",
+      "physical_attempts": 1,
+      "usage": {
+        "inputTokens": 13510,
+        "outputTokens": 595,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 0
+      },
+      "terminal_evidence_sha256": "b10bb18e99822f92e7ee59766688062ff71289c9c26d3b2f80a56d872d549855",
+      "original_receipt_sha256": "fb29a9821e5aaf95551a562db7fbc0452e9665098281a5959aa60989be0c7805",
+      "request_sha256": "8b8d82cff9e92961c3f1b154f0033dc89c583d16534f3326a16638d6ae0a3e52",
+      "response_sha256": "c2da51de4e4a2be4a002c6d2d903ad7343647f26fca45d756fee01e61c061c83",
+      "scope_notes_preserved_in_response": true
+    }
+  ],
+  "billing_usd": "UNKNOWN"
+}
