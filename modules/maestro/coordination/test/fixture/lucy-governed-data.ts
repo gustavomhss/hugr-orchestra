@@ -13,7 +13,7 @@ export const workCard = [
   "## Completeness Criteria", "Every report column is exported.",
   "## Success Criteria", "The owner downloads a CSV.",
 ].join("\n")
-export const validationChecks = [{ id: "spec", status: "PASS", detail: "docs/export.md committed" }]
+export const validationChecks = [{ id: "spec", status: "PASS" as const, detail: "docs/export.md committed" }]
 
 export const QUOTE = "The report downloads as CSV."
 export const QUOTE_LINE = 3
