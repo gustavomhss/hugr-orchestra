@@ -1,7 +1,7 @@
 import { basename, dirname, isAbsolute, join, resolve } from "node:path"
 import { asNodeKey, id } from "../packages/kernel/src/index.ts"
 import type { Hash } from "../packages/contracts/src/index.ts"
-import { isRetired, readOwnership } from "../packages/knowledge/src/index.ts"
+import { isRetired } from "../packages/knowledge/src/index.ts"
 import { isOwnershipArtifact, isOwnershipManifest, isOwnershipReceipt, isOwnershipReview } from "../packages/knowledge/src/ownership/shape.ts"
 import type { CurrentNode, GroundedFact, OwnershipManifest } from "../packages/knowledge/src/index.ts"
 import { composeRuntime } from "../packages/adapter-io/src/compose.ts"
@@ -9,6 +9,8 @@ import { createDiskStore } from "../packages/adapter-io/src/store.ts"
 import { readSidecarSet } from "../packages/adapter-io/src/sidecar.ts"
 import { gitSidecarTrust } from "../packages/adapter-io/src/store-provenance.ts"
 import { ownershipInput } from "../packages/adapter-io/src/ownership-input.ts"
+import { createOwnershipAccess } from "../packages/adapter-io/src/ownership-access.ts"
+import { phaseFilteredStore } from "../packages/adapter-io/src/ownership-evaluation-policy.ts"
 import { deriveGroundingAxes } from "../packages/adapter-io/src/grounding-computer.ts"
 import { walkFileTree } from "../packages/adapter-io/src/fs.ts"
 import { readScipOrEmpty } from "../packages/adapter-io/src/scip.ts"
@@ -68,7 +70,7 @@ export function runGenesisGeneration(root: string, revision: string, args: strin
     const domain = selection.domains.find((domain) => domain.scope === query.scope)
     if (!domain) throw new Error("Scope is outside the active Genesis generation")
     const donor = openDonor(domain, mounts.get(domain.scope)!)
-    const read = donor.runtime.ownership.read(query)
+    const read = donor.ownership.read(query)
     if (read.kind !== "ready" || read.manifest !== domain.manifest) throw new Error("Genesis read refused for " + domain.scope)
     return { kind: "generation-read", generation: current, scope: domain.scope, manifest: domain.manifest, read }
   }
@@ -141,18 +143,26 @@ function checkMounts(selection: Selection, mounts: ReturnType<typeof parseMounts
 }
 
 function openDonor(domain: Domain, mount: Domain & { root: string }) {
-  const disk = createDiskStore(nativeRoot(join(mount.root, ".atlas", "cas")))
+  const trusted = gitSidecarTrust(mount.root)
+  if (!trusted()) throw new Error("Genesis donor provenance refused for " + domain.scope)
+  const disk = phaseFilteredStore(createDiskStore(nativeRoot(join(mount.root, ".atlas", "cas")), undefined, trusted))
   const manifest = disk.get(domain.manifest)
   if (!isOwnershipManifest(manifest) || id(manifest) !== domain.manifest || manifest.scope !== domain.scope) {
     throw new Error("Genesis manifest unreadable for " + domain.scope)
   }
   assertCandidate(disk, domain, manifest)
-  const runtime = composeRuntime(mount.root)
-  const index = runtime.ownership.index(domain.scope, "entry")
-  if (runtime.readRefusal !== undefined || index.kind !== "index" || index.manifest !== domain.manifest) {
-    throw new Error("Genesis donor unavailable for " + domain.scope)
-  }
-  return { runtime, index, disk, manifest }
+  // Read through the same native ownership gate without composing a runtime that can replay the donor's log.
+  const observed = new Map<string, string | undefined>()
+  const ownership = createOwnershipAccess({
+    access: { store: disk, refusal: undefined, reverified: undefined },
+    current: (key) => {
+      if (!observed.has(key)) observed.set(key, ownershipInput(mount.root, key))
+      return observed.get(key)
+    },
+  })
+  const index = ownership.index(domain.scope, "entry")
+  if (index.kind !== "index" || index.manifest !== domain.manifest) throw new Error("Genesis donor unavailable for " + domain.scope)
+  return { ownership, index, manifest }
 }
 
 function assertCandidate(disk: Disk, domain: Domain, manifest: OwnershipManifest) {
@@ -187,14 +197,9 @@ function inspect(selection: Selection, mounts: ReturnType<typeof parseMounts>) {
   return selection.domains.map((domain) => {
     const mount = mounts.get(domain.scope)!
     const donor = openDonor(domain, mount)
-    const observed = new Map<string, string | undefined>()
-    const current = (key: string) => {
-      if (!observed.has(key)) observed.set(key, ownershipInput(mount.root, key))
-      return observed.get(key)
-    }
     for (const entry of donor.manifest.entries) {
-      const read = readOwnership(donor.disk, domain.manifest, { scope: domain.scope, key: entry.key, maxBytes: Number.MAX_SAFE_INTEGER }, current)
-      if (read.kind !== "ready") throw new Error(`Genesis artifact unavailable: ${domain.scope}/${entry.key} (${read.reason})`)
+      const read = donor.ownership.read({ scope: domain.scope, key: entry.key, maxBytes: Number.MAX_SAFE_INTEGER })
+      if (read.kind !== "ready" || read.manifest !== domain.manifest) throw new Error("Genesis artifact unavailable: " + domain.scope + "/" + entry.key)
     }
     return { scope: domain.scope, manifest: domain.manifest, entry: donor.index.key, result: donor.index.result, artifacts: donor.manifest.entries.length }
   })
