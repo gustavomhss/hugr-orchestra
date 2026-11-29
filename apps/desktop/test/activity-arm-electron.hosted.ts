@@ -687,6 +687,8 @@ async function runPackagedActivity(input: {
     await assert.rejects(lstat(placement === "Moved" ? source : destination), { code: "ENOENT" })
   }
 
+  await verifyPlacement("Original")
+
   // Electron's single-instance socket and the sidecar's sockets must fit the Linux Unix-domain address limit.
   const profileHome = await mkdtemp("/tmp/activity-")
   await chown(profileHome, input.uid, input.gid)
@@ -714,7 +716,10 @@ async function runPackagedActivity(input: {
     }, 120_000)
     assert.equal(await processUID(app.pid), input.uid, "Packaged Desktop must run with the ordinary fixture UID")
     const renderer = await exercisePackagedMonitor({
-      endpoint: `http://127.0.0.1:${port}`, evidenceDir: input.evidenceDir, artifactHash: input.artifactHash,
+      endpoint: `http://127.0.0.1:${port}`, artifactHash: input.artifactHash,
+      async capture(name) {
+        await writeFile(join(input.evidenceDir, name), await westonPng(input.window))
+      },
       pairID: attestCopyPairID, commitSHAs: input.expectedAttestation.commitSHAs, statement: input.expectedAttestation.phrase,
       async nativeDialog(mode, trigger) {
         const step = dialogEvidence.length
@@ -744,7 +749,28 @@ async function runPackagedActivity(input: {
         } finally {
           observed.close()
         }
-        await run("xdotool", mode === "cancel" ? ["key", "Escape"] : ["key", "Tab", "Return"])
+        if (step === 5) {
+          const affirmative = await waitFor("visible native attestation confirmation button", async () => {
+            const image = await westonPng(input.window)
+            const location = await nativeAttestationButton(image)
+            return location && { image, location }
+          })
+          await writeFile(join(input.evidenceDir, "monitor-native-attestation.png"), affirmative.image)
+          await run("xdotool", ["mousemove", "--window", input.window, String(affirmative.location.x),
+            String(affirmative.location.y), "click", "1"])
+          await waitFor("persisted attestation after affirmative native input", async () => {
+            const ledger = new Database(input.database, { readonly: true })
+            try {
+              const found = ledger.query("SELECT COUNT(*) AS count FROM activity_attestation_ledger").get() as { count: number }
+              return found.count === 1 ? true : undefined
+            } finally {
+              ledger.close()
+            }
+          })
+        } else {
+          await run("xdotool", mode === "cancel" ? ["key", "Escape"] : ["key", "Tab", "Return"])
+        }
+        console.log("Packaged native dialog", step + 1, "answered via", mode)
         const placement = placements[step]
         if (placement) {
           await verifyPlacement(placement)
@@ -1514,12 +1540,48 @@ async function handleDialogs(session: string, source: string, emptySource: strin
   }
 }
 
-async function westonFrame(window: string) {
+async function westonImage(window: string) {
   const capture = Bun.spawn(["xwd", "-silent", "-id", window], { stdout: "pipe", stderr: "inherit" })
   const image = await new Response(capture.stdout).arrayBuffer()
   assert.equal(await capture.exited, 0, "could not capture the outer Weston window")
   assert.ok(image.byteLength > 100_000)
-  return createHash("sha256").update(new Uint8Array(image)).digest("hex")
+  return image
+}
+
+async function westonFrame(window: string) {
+  return createHash("sha256").update(new Uint8Array(await westonImage(window))).digest("hex")
+}
+
+async function westonPng(window: string) {
+  const image = await westonImage(window)
+  const convert = Bun.spawn(["convert", "xwd:-", "png:-"], { stdin: new Uint8Array(image), stdout: "pipe", stderr: "inherit" })
+  const png = Buffer.from(await new Response(convert.stdout).arrayBuffer())
+  assert.equal(await convert.exited, 0, "could not convert the nested Wayland screenshot")
+  assert.equal(png.subarray(0, 8).toString("hex"), "89504e470d0a1a0a")
+  return png
+}
+
+async function nativeAttestationButton(image: Uint8Array) {
+  const ocr = Bun.spawn(["tesseract", "stdin", "stdout", "--psm", "11", "tsv"], { stdin: image, stdout: "pipe", stderr: "ignore" })
+  const output = await new Response(ocr.stdout).text()
+  assert.equal(await ocr.exited, 0, "could not read the native dialog controls")
+  const words = output.split("\n").flatMap((line) => {
+    const fields = line.split("\t")
+    const word = fields[11]?.trim()
+    if (fields[0] !== "5" || !word) return []
+    const x = Number(fields[6])
+    const y = Number(fields[7])
+    return [{ text: word.toLowerCase(), x, y, right: x + Number(fields[8]), bottom: y + Number(fields[9]) }]
+  })
+  for (const cancel of words.filter((word) => word.text === "cancel" || word.text === "cancelar")) {
+    const affirmative = words.filter((word) => Math.abs(word.y - cancel.y) <= 8 && word.x > cancel.right && word.x - cancel.right < 420)
+      .sort((left, right) => left.x - right.x)
+    const label = affirmative.slice(0, 3).map((word) => word.text).join(" ")
+    if (label !== "confirm activity attestation" && !label.startsWith("confirmar atestação")) continue
+    const first = affirmative[0]!
+    return { x: Math.round((first.x + affirmative[label.startsWith("confirmar") ? 1 : 2]!.right) / 2),
+      y: Math.round((first.y + first.bottom) / 2) }
+  }
 }
 
 const sourceSwap = `import errno, json, os, subprocess, sys

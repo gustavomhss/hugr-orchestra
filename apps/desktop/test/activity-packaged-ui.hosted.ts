@@ -1,5 +1,4 @@
 import assert from "node:assert/strict"
-import { join } from "node:path"
 
 type Target = { type: string; url: string; webSocketDebuggerUrl?: string }
 type Reply = { id?: number; result?: unknown; error?: { message: string } }
@@ -31,7 +30,7 @@ export async function exercisePackagedMonitor(input: {
   pairID: string
   commitSHAs: readonly string[]
   statement: string
-  evidenceDir: string
+  capture: (name: string) => Promise<void>
   nativeDialog: (mode: DialogMode, trigger: () => Promise<void>) => Promise<void>
 }) {
   const endpoint = new URL(input.endpoint)
@@ -81,13 +80,10 @@ export async function exercisePackagedMonitor(input: {
       section?.scrollIntoView({ block: "center", behavior: "instant" })
     })()`)
     await Bun.sleep(150)
-    const frame = await cdp.send<{ data: string }>("Page.captureScreenshot", { format: "png", fromSurface: true })
-      .catch((error) => { console.warn(`Packaged screenshot ${name} unavailable`, error); return undefined })
-    if (!frame) return undefined
-    const image = Buffer.from(frame.data, "base64")
-    assert.equal(image.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", `Expected a PNG screenshot for ${name}`)
-    await Bun.write(join(input.evidenceDir, name), image)
-    return name
+    return input.capture(name).then(() => name, (error: unknown) => {
+      console.warn(`Packaged screenshot ${name} unavailable`, error)
+      return undefined
+    })
   }
 
   const select = (selector: string) => `document.querySelector(${JSON.stringify(selector)})`
@@ -211,6 +207,7 @@ export async function exercisePackagedMonitor(input: {
   } catch (error) {
     const startup = await evaluate(`({ url: location.href, width: innerWidth,
       heads: [...document.querySelectorAll("h1,h2,[role=alert]")].map((item) => item.innerText).slice(0, 8),
+      statuses: [...document.querySelectorAll('section[aria-label="Attest landed commits"] [role="status"]')].map((item) => item.innerText),
       text: document.body.innerText.slice(0, 900) })`).catch(() => undefined)
     console.error("Packaged Monitor renderer at failure", JSON.stringify(startup))
     await screenshot("monitor-at-failure.png", "document.body").catch(() => undefined)

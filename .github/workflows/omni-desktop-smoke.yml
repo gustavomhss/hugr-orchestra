@@ -249,7 +249,7 @@ jobs:
       - name: Install the nested Wayland display and enable the Chromium sandbox
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends weston xdotool x11-apps xauth xvfb
+          sudo apt-get install -y -qq --no-install-recommends weston xdotool x11-apps xauth xvfb imagemagick tesseract-ocr
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
 
       - name: Build the unsigned packaged Desktop
