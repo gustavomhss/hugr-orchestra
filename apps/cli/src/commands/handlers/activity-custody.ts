@@ -112,7 +112,11 @@ export async function launch(args: readonly string[]) {
     const secret = ActivityPrivateChannel.keyFromFrame(frame)
     if (!secret) return yield* Effect.fail(new Error("Invalid activity custody credential"))
     const artifactKey = ArtifactCustodyChannel.deriveKey(secret)
-    const artifactHandler = artifact ? ArtifactCustodyChannel.handler(artifactKey, artifact) : undefined
+    const artifactHandler = ArtifactCustodyChannel.handler(artifactKey, artifact ?? {
+      authorize: async () => false,
+      publish: async () => { throw new Error("Artifact custody is not provisioned") },
+      read: async () => { throw new Error("Artifact custody is not provisioned") },
+    })
     artifactKey.fill(0)
     secret.fill(0)
     const input = Readable.from([Buffer.from(frame)])

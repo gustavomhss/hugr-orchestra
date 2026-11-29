@@ -238,6 +238,7 @@ async function parent() {
     absentRootKey.fill(0)
     const absentArtifact = ArtifactCustodyChannel.client(absentKey, (incoming) => artifactUnixRequest(socketPath, incoming))
     absentKey.fill(0)
+    assert.equal(await absentArtifact.authorize!({ registrationID: "installed-artifact", projectID, directory: worktree }), false)
     await assert.rejects(() => absentArtifact.publish({ registrationID: "installed-artifact", hash: xlsxHash, data: xlsx }),
       "without the administrator artifact registration the installed broker must refuse publication")
     withoutArtifactRegistration.kill("SIGKILL")
@@ -259,6 +260,8 @@ async function parent() {
     rootKey.fill(0)
     const artifact = ArtifactCustodyChannel.client(artifactKey, (incoming) => artifactUnixRequest(socketPath, incoming))
     artifactKey.fill(0)
+    assert.equal(await artifact.authorize!({ registrationID: "installed-artifact", projectID, directory: worktree }), true)
+    assert.equal(await artifact.authorize!({ registrationID: "installed-artifact", projectID, directory: sibling }), false)
     // Do not send a body: unauthenticated clients must be rejected before taking the artifact slot.
     await new Promise<void>((resolve, reject) => {
       const slow = request({ socketPath, path: "/_orchestra-artifact-custody/v1", method: "POST", agent: false,
