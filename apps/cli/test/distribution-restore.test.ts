@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test"
+import { createHash } from "node:crypto"
 import { mkdtemp, readFile, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
@@ -31,6 +32,26 @@ test("isolated restore accepts a hyphenated migration id", async () => {
   await restoreIsolatedDatabase(file)
 
   expect(await readFile(file, "utf8")).toBe("pre")
+})
+
+test("isolated restore verifies the retained snapshot before moving the live database", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "isolated-restore-"))
+  const file = join(dir, "proof.sqlite")
+  const id = "b1c713de-721a-4bdc-9f80-fe4fb38c775d"
+  const name = `proof.sqlite.backup-${id}`
+  const pre = "pre-migration"
+  await writeFile(file, "live")
+  await writeFile(join(dir, name), pre)
+  const pin = { id, name, bytes: pre.length, sha256: createHash("sha256").update(pre).digest("hex") }
+  await writeFile(`${file}.migration-backups.json`, JSON.stringify({
+    version: 1, active: null, currentBaselinePin: { ...pin, sha256: "0".repeat(64) },
+  }))
+  await expect(restoreIsolatedDatabase(file)).rejects.toThrow("ISOLATED_DB_BACKUP_IDENTITY")
+  expect(await readFile(file, "utf8")).toBe("live")
+
+  await writeFile(`${file}.migration-backups.json`, JSON.stringify({ version: 1, active: null, currentBaselinePin: pin }))
+  await restoreIsolatedDatabase(file)
+  expect(await readFile(file, "utf8")).toBe(pre)
 })
 
 test("holding back the last single-table migration leaves that table pending", async () => {

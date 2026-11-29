@@ -1,25 +1,34 @@
 import { createHash } from "node:crypto"
-import { copyFile, readdir, readFile, rename } from "node:fs/promises"
+import { copyFile, lstat, readdir, readFile, rename } from "node:fs/promises"
 import { basename, dirname, join } from "node:path"
 import { isDeepStrictEqual } from "node:util"
 import { Database } from "bun:sqlite"
+import { Schema } from "effect"
 
 const holdInterrupted = "20261130000000_hold_interrupted_sessions"
 const legacySession = "ses_restore_proof"
 const legacyMessage = "msg_restore_proof"
 const legacyCall = "restore-proof-call"
+const BackupPin = Schema.fromJsonString(Schema.Struct({
+  version: Schema.Literal(1),
+  active: Schema.Null,
+  currentBaselinePin: Schema.Struct({ id: Schema.String, name: Schema.String, sha256: Schema.String, bytes: Schema.Number }),
+}))
 
 // The documented restore: move the live database and its sidecars aside, then
 // copy the migration backup onto the database path. The caller starts the same
 // CLI afterwards. This does not open the owner's database.
 export async function restoreIsolatedDatabase(file: string) {
-  const backup = await onlyBackup(file)
-  const bytes = await readFile(backup)
+  const snapshot = await onlyBackup(file)
+  if (!(await lstat(snapshot.path)).isFile()) throw new Error("ISOLATED_DB_BACKUP_FILE")
+  const bytes = await readFile(snapshot.path)
   const hash = createHash("sha256").update(bytes).digest("hex")
+  if (snapshot.pin && (bytes.length !== snapshot.pin.bytes || hash !== snapshot.pin.sha256))
+    throw new Error("ISOLATED_DB_BACKUP_IDENTITY")
   await moveAside(file)
   await moveAside(`${file}-wal`)
   await moveAside(`${file}-shm`)
-  await copyFile(backup, file)
+  await copyFile(snapshot.path, file)
   if (createHash("sha256").update(await readFile(file)).digest("hex") !== hash)
     throw new Error("ISOLATED_DB_RESTORE_BYTES")
   await absent(`${file}-wal`)
@@ -106,13 +115,27 @@ async function onlyBackup(file: string) {
   const names = (await readdir(dirname(file))).filter((name) => name.startsWith(`${base}.backup-`)).sort()
   if (names.length !== 1) throw new Error(`ISOLATED_DB_BACKUP_COUNT: ${names.length}`)
   const name = names[0]!
+  const path = join(dirname(file), name)
+  const manifest = `${file}.migration-backups.json`
+  const manifestStat = await lstat(manifest).catch((error: unknown) => {
+    if (missing(error)) return
+    throw error
+  })
+  if (manifestStat) {
+    if (!manifestStat.isFile()) throw new Error("ISOLATED_DB_BACKUP_MANIFEST")
+    const pin = Schema.decodeUnknownSync(BackupPin)(await readFile(manifest, "utf8")).currentBaselinePin
+    if (!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(pin.id) ||
+      pin.name !== `${base}.backup-${pin.id}` || pin.name !== name)
+      throw new Error("ISOLATED_DB_BACKUP_NAME")
+    return { path, pin }
+  }
   const rest = name.slice(`${base}.backup-`.length)
   const split = rest.lastIndexOf("-")
   const from = rest.slice(0, split)
   const time = rest.slice(split + 1)
   if (split <= 0 || !/^[A-Za-z0-9_-]+$/.test(from) || !/^\d+$/.test(time))
     throw new Error("ISOLATED_DB_BACKUP_NAME")
-  return join(dirname(file), name)
+  return { path }
 }
 
 async function moveAside(path: string) {
