@@ -38,8 +38,14 @@ test("worktree revision binding persists and never falls back when the registrat
     expect(yield* placement.resolve(ref)).toEqual({ state: "global" })
     expect(yield* database.db.transaction((tx) => placement.bind(tx, ref, "registration-a"))).toBe(false)
     expect(yield* placement.optIn("registration-a")).toBe(true)
+    yield* database.db.update(CapabilityArtifactTable).set({ mime: "text/plain" }).where(eq(CapabilityArtifactTable.id, ref.id)).run()
+    expect(yield* database.db.transaction((tx) => placement.bind(tx, ref, "registration-a"))).toBe(false)
+    yield* database.db.update(CapabilityArtifactTable).set({ mime: "application/pdf" }).where(eq(CapabilityArtifactTable.id, ref.id)).run()
     expect(yield* database.db.transaction((tx) => placement.bind(tx, ref, "registration-a"))).toBe(true)
     expect((yield* placement.resolve(ref)).state).toBe("worktree")
+    yield* database.db.update(CapabilityArtifactTable).set({ mime: "text/plain" }).where(eq(CapabilityArtifactTable.id, ref.id)).run()
+    expect(yield* placement.resolve(ref)).toEqual({ state: "unavailable" })
+    yield* database.db.update(CapabilityArtifactTable).set({ mime: "application/pdf" }).where(eq(CapabilityArtifactTable.id, ref.id)).run()
   }))
   await run(Effect.gen(function* () {
     const database = yield* Database.Service

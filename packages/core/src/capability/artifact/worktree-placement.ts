@@ -12,7 +12,9 @@ type Transaction = Parameters<Parameters<Database.Interface["db"]["transaction"]
 type Ref = Capability.ArtifactRef
 
 // Internal operator boundary only. A caller must authenticate the human before calling optIn.
-// This metadata does not authorize filesystem access or enable Move.
+// This metadata does not authorize filesystem access or enable Move. The eventual native publisher
+// must call bind in its publication transaction only with a verified native publication receipt;
+// this inactive seam does not validate such a receipt and must not be called on existing revisions.
 export function make(database: Database.Interface) {
   const registration = (tx: Pick<Transaction, "select">, id: string) => tx.select({
     registrationID: ProjectDirectoryTable.registration_id,
@@ -41,7 +43,7 @@ export function make(database: Database.Interface) {
           eq(CapabilityArtifactTable.id, ref.id), eq(CapabilityArtifactTable.revision, ref.revision),
         )).get()
         if (!worktree || !enabled || worktree.directory === worktree.root || !artifact ||
-          !/^[a-f0-9]{64}$/.test(artifact.hash) || !["document", "sheet"].includes(artifact.kind) || artifact.owner.projectID !== worktree.projectID ||
+          !/^[a-f0-9]{64}$/.test(artifact.hash) || !nativeDocument(artifact) || artifact.owner.projectID !== worktree.projectID ||
           artifact.owner.location.directory !== worktree.directory || artifact.owner.location.workspaceID !== undefined) return false
         const created = yield* tx.insert(ArtifactWorktreePlacementTable).values({
           artifact_id: ref.id, revision: ref.revision, registration_id: id, project_id: worktree.projectID,
@@ -63,11 +65,17 @@ export function make(database: Database.Interface) {
         if (!worktree || worktree.root === worktree.directory || worktree.projectID !== placed.project_id ||
           worktree.directory !== placed.directory || !artifact || artifact.hash !== placed.hash ||
           artifact.owner.projectID !== placed.project_id || artifact.owner.location.directory !== placed.directory ||
-          artifact.owner.location.workspaceID !== undefined || !["document", "sheet"].includes(artifact.kind) || placed.generation !== 1)
+          artifact.owner.location.workspaceID !== undefined || !nativeDocument(artifact) || placed.generation !== 1)
           return { state: "unavailable" as const }
         return { state: "worktree" as const, registrationID: placed.registration_id,
           projectID: placed.project_id, directory: placed.directory, hash: placed.hash, generation: placed.generation }
       }), { behavior: "immediate" })
     },
   }
+}
+
+function nativeDocument(artifact: { kind: string; mime: string }) {
+  if (artifact.kind === "document") return artifact.mime === "application/pdf"
+  return artifact.kind === "sheet" && ["text/csv", "text/csv; charset=utf-8",
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"].includes(artifact.mime)
 }
