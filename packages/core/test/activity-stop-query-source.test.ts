@@ -35,6 +35,39 @@ describe("stop query source", () => {
     expect(target.generation).toBe("1")
     }).pipe(Effect.provide(Database.layerFromPath(path.join(directory.path, "stop.sqlite"))), Effect.scoped))
   })
+  test("reads two inventories without overlapping supervisor requests and releases on failure", async () => {
+    await using directory = await tmpdir()
+    await Effect.runPromise(Effect.gen(function* () {
+      const database = yield* Database.Service
+      const actions = yield* ActivityActionLedger.make
+      yield* actions.record({ targetID: "one", kind: "tree", label: "worker", owner: "backend", identity: "tree",
+        members: ["1:2"], dirty: null, eligible: ["stop-query"] })
+      yield* actions.record({ targetID: "two", kind: "tree", label: "worker", owner: "backend", identity: "tree-two",
+        members: ["3:4"], dirty: null, eligible: ["stop-query"] })
+      const leased = [...records, { ...records[0]!, recordID: "two", treeID: "tree-two", pid: 3 }]
+      let busy = false
+      let overlap = false
+      let released = 0
+      let fail = false
+      const read = ActivityStopQuerySource.make({ database,
+        acquire: async () => ({ scope, records: leased, complete: true, valid: async () => true, release: async () => { released++ } }),
+        inventory: async (id) => {
+          if (busy) overlap = true
+          busy = true
+          await Promise.resolve()
+          busy = false
+          if (fail && id === "two") throw new Error("unavailable")
+          return id === "one" ? inventory : { ...inventory, recordID: "two", treeID: "tree-two",
+            observations: [{ id: "3:4", pid: 3, parentPid: null, name: "worker" }] }
+        },
+      })
+      expect((yield* Effect.promise(() => read(scope)))?.records).toHaveLength(2)
+      expect(overlap).toBe(false)
+      fail = true
+      expect(yield* Effect.promise(() => read(scope))).toBeUndefined()
+      expect(released).toBe(2)
+    }).pipe(Effect.provide(Database.layerFromPath(path.join(directory.path, "stop.sqlite"))), Effect.scoped))
+  })
   test("refuses wrong scope, incomplete inventory and lease loss", async () => {
     await using directory = await tmpdir()
     await Effect.runPromise(Effect.gen(function* () {

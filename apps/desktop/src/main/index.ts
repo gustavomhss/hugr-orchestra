@@ -511,13 +511,20 @@ const main = Effect.gen(function* () {
           if (binary.status === "rejected") throw binary.reason
           if (env.status === "rejected") throw env.reason
           signal.throwIfAborted()
+          const sidecarEnv: Record<string, string | undefined> = { ...env.value, ...dock.env }
+          const uid = process.getuid?.()
           return startOwnedServe({
             logger,
             privateActivityApproval: app.isPackaged,
+            ...(app.isPackaged && process.platform === "linux" && uid && process.geteuid?.() && custody &&
+              sidecarEnv.ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES?.trim() ? {
+                privateActivityHumanID: `desktop-local-uid-${uid}`,
+                privateActivityOwnerID: `desktop-local-uid-${uid}`,
+              } : {}),
             custody,
             custodyRequired,
             command: [binary.value],
-            env: { ...env.value, ...dock.env },
+            env: sidecarEnv,
             cwd,
             write: (stream, message) =>
               writeLog("server", stream, { message }, stream === "stderr" ? "warn" : "info"),

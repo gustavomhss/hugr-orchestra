@@ -1,25 +1,13 @@
 import { expect, test } from "bun:test"
+import { createHash } from "node:crypto"
 import { cp, mkdir, mkdtemp, realpath, rm, symlink } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"
 
-// Twenty-two real generator runs over five bundles: Windows runners need well over two minutes.
 test("real generator reproduces committed bytes and rejects every generated-file mismatch or absence", async () => {
   const root = path.resolve(import.meta.dir, "../../../..")
   const fixture = await realpath(await mkdtemp(path.join(tmpdir(), "atlas-boundary-build-")))
   const base = path.join(fixture, "modules/atlas/boundary")
-  const files = [
-    "boundary.js",
-    "boundary.d.ts",
-    "materialize.js",
-    "materialize.d.ts",
-    "native-header.js",
-    "native-header.d.ts",
-    "native-memory.js",
-    "native-memory.d.ts",
-    "surface.js",
-    "surface.d.ts",
-  ]
   const run = async (check: boolean) => {
     const child = Bun.spawn([process.execPath, "script/build.ts", ...(check ? ["--check"] : [])], {
       cwd: base,
@@ -53,27 +41,41 @@ test("real generator reproduces committed bytes and rejects every generated-file
       path.join(base, "node_modules"),
       "junction",
     )
-    const expected = await Promise.all(files.map((file) => Bun.file(path.join(base, "src/generated", file)).text()))
-    expect(await run(false)).toEqual({ exit: 0, diagnostic: "" })
-    expect(await Promise.all(files.map((file) => Bun.file(path.join(base, "src/generated", file)).text()))).toEqual(
-      expected,
-    )
-    expect(await run(true)).toEqual({ exit: 0, diagnostic: "" })
-    for (const file of files) {
-      const target = path.join(base, "src/generated", file)
-      const content = await Bun.file(target).text()
-      // Whitespace-only drift must still fail: the contract is bytes, not equivalent JavaScript or declarations.
-      await Bun.write(target, content + " ")
-      const result = await run(true)
-      expect(result.exit).not.toBe(0)
-      expect(result.diagnostic).toContain(`Stale generated Atlas boundary: ${target}`)
-      await Bun.write(target, content)
-      await rm(target)
-      const missing = await run(true)
-      expect(missing.exit).not.toBe(0)
-      expect(missing.diagnostic).toContain(`Missing generated Atlas boundary: ${target}`)
-      await Bun.write(target, content)
+    const manifest = await Bun.file(path.join(base, "package.json")).json() as {
+      exports: Record<string, { types: string; default: string }>
     }
+    const targets = [...new Set(Object.values(manifest.exports).flatMap((entry) => [entry.types, entry.default]))]
+      .map((file) => path.join(base, file))
+    expect(targets.length).toBeGreaterThan(0)
+    const committed = await Promise.all(targets.map(async (file) => ({
+      path: file,
+      bytes: Buffer.from(await Bun.file(file).bytes()),
+    })))
+    await Promise.all(targets.map((file) => rm(file)))
+    expect(await run(false)).toEqual({ exit: 0, diagnostic: "" })
+    const comparisons = await Promise.all(committed.map(async (file) => {
+      const generated = await Bun.file(file.path).bytes()
+      if (file.bytes.equals(generated)) return []
+      return [
+        `${file.path} (committed SHA-256 ${createHash("sha256").update(file.bytes).digest("hex")}, ` +
+          `generated SHA-256 ${createHash("sha256").update(generated).digest("hex")})`,
+      ]
+    }))
+    expect(comparisons.flat()).toEqual([])
+    expect(await run(true)).toEqual({ exit: 0, diagnostic: "" })
+
+    // Whitespace-only drift must fail for every generated file.
+    await Promise.all(committed.map((file) => Bun.write(file.path, Buffer.concat([file.bytes, Buffer.from(" ")]))))
+    const stale = await run(true)
+    expect(stale.exit).not.toBe(0)
+    for (const file of committed) {
+      expect(stale.diagnostic).toContain(`Stale generated Atlas boundary: ${file.path} (first differing byte offset ${file.bytes.length},`)
+    }
+
+    await Promise.all(targets.map((file) => rm(file)))
+    const missing = await run(true)
+    expect(missing.exit).not.toBe(0)
+    for (const file of targets) expect(missing.diagnostic).toContain(`Missing generated Atlas boundary: ${file}`)
   } finally {
     await rm(fixture, { recursive: true, force: true })
   }

@@ -23,6 +23,8 @@ export type Lease = {
   readonly scope: Scope
   readonly records: readonly Record[]
   readonly complete: true
+  /** A source may pin handle lookup to this lease, preventing concurrent reads from swapping authority. */
+  inventory?(recordID: string): Promise<ActivityMonitor.InventorySnapshot | undefined>
   valid(): Promise<boolean>
   release(): Promise<void>
 }
@@ -31,7 +33,7 @@ export type Lease = {
 export function make(dependencies: {
   readonly database: Database.Interface
   readonly acquire: (scope: Scope) => Promise<Lease | undefined>
-  readonly inventory: (recordID: string) => Promise<ActivityMonitor.InventorySnapshot | undefined>
+  readonly inventory?: (recordID: string) => Promise<ActivityMonitor.InventorySnapshot | undefined>
 }) {
   return async (scope: Scope): Promise<ActivityStopQueryPreview.Snapshot | undefined> => {
     if (!scope || !validID(scope.ownerID) || !validID(scope.instanceID)) return
@@ -45,7 +47,11 @@ export function make(dependencies: {
         !isArray(record.stoppedMembers) || record.stoppedMembers.length !== 0)) return
       const recordIDs = registered.map((record) => record.recordID)
       const before = await readDurableTargets(dependencies.database, recordIDs)
-      const inventories = await Promise.all(registered.map((record) => dependencies.inventory(record.recordID)))
+      const readInventory = lease.inventory ?? dependencies.inventory
+      if (!readInventory) return
+      // Omni admits one control/observation request at a time on a supervisor channel.
+      const inventories: (ActivityMonitor.InventorySnapshot | undefined)[] = []
+      for (const record of registered) inventories.push(await readInventory(record.recordID))
       if (!await lease.valid()) return
       const after = await readDurableTargets(dependencies.database, recordIDs)
       if (!await lease.valid() || JSON.stringify(before) !== JSON.stringify(after)) return
@@ -71,7 +77,10 @@ export function make(dependencies: {
           durable.mark.pending || durable.mark.uncertain.length) return []
         if (durable.mark.phase === "partial") {
           const selected = ActivityStopPartial.select({ target: durable.target, mark: durable.mark, inventory: nativeInventory })
-          if (!selected) return []
+          if (!selected && (!durable.target.eligible.includes("stop-tree") || !durable.mark.markID.trim() ||
+            durable.mark.suspended.length !== nativeMembers.length ||
+            durable.mark.suspended.some((member) => !/^[1-9][0-9]{0,9}:[1-9][0-9]{0,19}$/.test(member)) ||
+            !sameStrings([...durable.mark.suspended].sort(), nativeMembers))) return []
           return [{ ...record, state: "partial" as const, durableStopMark: true,
             stoppedMembers: [...durable.mark.suspended], members: inventory.observations.map((member) => ({ id: member.id, name: member.name! })) }]
         }

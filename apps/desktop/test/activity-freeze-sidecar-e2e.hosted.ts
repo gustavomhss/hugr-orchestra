@@ -158,7 +158,9 @@ async function child() {
     env: fixtureEnv,
     cwd: "/tmp",
     privateActivityApproval: true,
+    activityStopQueryHarness: true,
     privateActivityHumanID: "desktop-user-fixture",
+    privateActivityOwnerID: "fixture-owner",
     write: (_stream, message) => log.push(message),
   })
   let window: InstanceType<typeof BrowserWindow> | undefined
@@ -363,6 +365,12 @@ async function child() {
     assert.equal(queryStats.reservations, 1)
     assert.equal(queryStats.finishes, 0)
     assert.equal(queryStats.stopBatchCalls, 0, "missing registry fence must not run a stop effect")
+    assert.equal(await window.webContents.executeJavaScript(`window.api.stopActivityQuery(window.fixtureServer, "4701")`), undefined,
+      "a numeric PID query must not open a Stop confirmation")
+    dialogStep++
+    await writeFile(join(root, "dialog-request.json"), JSON.stringify({ step: dialogStep, title: "Confirm activity Stop query", button: "confirm" }))
+    assert.equal(await window.webContents.executeJavaScript(`window.api.stopActivityQuery(window.fixtureServer, "selected cat")`), "refused",
+      "renderer-to-Main query must reach the native confirmation and refuse without a durable fence")
     let current = true
     const invalidated = await confirmActivityStopQuery({ window: window!, dialog: { showMessageBox: async () => {
       current = false

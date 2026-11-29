@@ -41,7 +41,7 @@ test("private attestation requires exact Main signature, consumes approval once,
   })
   const channel = await ActivityPrivateChannelServer.acquire(
     Readable.from([Buffer.from(frame)]), new AbortController().signal, undefined, undefined, undefined, undefined, undefined,
-    undefined, undefined, undefined, service,
+    undefined, undefined, undefined, undefined, service,
   )
   frame.fill(0)
   const send = async (endpoint: ActivityPrivateChannel.ArmPath, body: string) => {

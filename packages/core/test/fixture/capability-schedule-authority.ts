@@ -309,6 +309,8 @@ export function make() {
     }).pipe(Effect.provide(context))
     return { state, entered, release, fork, checkpoint, context, database, events, sessions, execution, tasks, operators, issued,
       api, owner, placement, request, call, rows, installHook, providerEntries,
+      // An explicit resume on an idle Session would start another provider turn.
+      waitForDrain: (sessionID: SessionV2.ID) => execution.exclusive(sessionID, Effect.void, { wait: true }),
       createTask: () => tasks.capability.create(owner, hourly),
       revoke: operators.revoke(issued.authority), expire: Effect.sync(() => { state.clock = 1_100 }),
       arm: (phase: Phase) => Effect.sync(() => { state.phase = phase; state.promptCommitted = false; state.promptAttempted = false }),

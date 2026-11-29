@@ -1,8 +1,8 @@
 import { constants, type Stats } from "node:fs"
 import { createHash, randomUUID } from "node:crypto"
-import { chmod, lstat, mkdir, open, readFile, statfs } from "node:fs/promises"
+import { chmod, lstat, mkdir, open, readFile, statfs, unlink } from "node:fs/promises"
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http"
-import type { Socket } from "node:net"
+import Net, { type Socket } from "node:net"
 import path from "node:path"
 import type { ActivityAttestationPreview } from "@orchestra/core/activity-attestation-preview"
 import type { ActivityLandedEvidence } from "@orchestra/core/activity-landed-evidence"
@@ -82,6 +82,8 @@ export async function launch(args: readonly string[]) {
   const { ActivityAttestationLedger } = await import("@orchestra/core/activity-attestation-ledger")
   const attestationPreview = await import("@orchestra/core/activity-attestation-preview")
   const landedEvidence = await import("@orchestra/core/activity-landed-evidence")
+  const { ActivityStopCredential } = await import("@orchestra/core/activity-stop-credential")
+  const { ActivityStopBootstrap } = await import("@orchestra/core/activity-stop-bootstrap")
   const { ActivityPrivateChannelServer } = await import("@orchestra/server/activity-private-channel")
   const { LayerNode } = await import("@orchestra/core/effect/layer-node")
   const { AppProcess } = await import("@orchestra/core/process")
@@ -137,7 +139,7 @@ export async function launch(args: readonly string[]) {
       },
     }
     const landed = landedEvidence.ActivityLandedEvidence.make({ actions, source, refreshBeforeCapture: true })
-    const attestation: NonNullable<Parameters<typeof ActivityPrivateChannelServer.acquire>[10]> | undefined = sources.size
+    const attestation: NonNullable<Parameters<typeof ActivityPrivateChannelServer.acquire>[11]> | undefined = sources.size
       ? (verifyBootstrapApproval) => {
       const accepted = new Map<string, { preview: ActivityAttestationPreview.Preview; authorization: ActivityAttestationPreview.ApprovalRequest }>()
       const attestations = ActivityAttestationLedger.make(database, {
@@ -176,6 +178,11 @@ export async function launch(args: readonly string[]) {
       }
       : undefined
     // Limit the signed response to operations provided by this custody process.
+    const stopPath = ActivityStopBootstrap.consumeSocketPath(socket)
+    const readPeer = Buffer.byteLength(stopPath) <= 107 && !(yield* Effect.tryPromise(() => missingOrStat(stopPath)))
+      ? yield* Effect.promise(() => Omni.socketPeerIdentityReader())
+      : undefined
+    const stopCredential = ActivityStopCredential.make()
     const extension = yield* Effect.tryPromise((signal) => ActivityPrivateChannelServer.acquire(
       process.stdin, signal, arm, undefined, empty, undefined, {
         ...apply,
@@ -187,8 +194,77 @@ export async function launch(args: readonly string[]) {
       (fingerprint) => claimCredential(root, fingerprint),
       restore,
       undefined,
+      readPeer ? stopCredential : undefined,
       attestation,
     ))
+    if (readPeer) {
+      const stopConnections = new Set<Socket>()
+      const stopTasks = new Set<Promise<void>>()
+      const stopServer = Net.createServer((connection) => {
+        connection.on("error", () => connection.destroy())
+        if (stopConnections.size >= 32) { connection.destroy(); return }
+        // Bun exposes the descriptor on the raw net socket handle before HTTP wraps it.
+        const handle: unknown = Reflect.get(connection, "_handle")
+        const fd: unknown = (handle && typeof handle === "object" ? Reflect.get(handle, "fd") : undefined)
+          ?? Reflect.get(connection, "fd")
+        const peer = typeof fd === "number" && Number.isInteger(fd) && fd >= 0 ? readPeer(fd) : undefined
+        if (!peer) { connection.destroy(); return }
+        const frame = Buffer.alloc(ActivityStopBootstrap.maxConsumeBytes + 2)
+        let size = 0
+        const timer = setTimeout(() => connection.destroy(), 5_000)
+        stopConnections.add(connection)
+        connection.once("close", () => {
+          frame.fill(0)
+          clearTimeout(timer)
+          stopConnections.delete(connection)
+        })
+        const receive = (bytes: Buffer) => {
+          size += bytes.copy(frame, size, 0, Math.min(bytes.length, frame.length - size))
+          if (size < 2) return
+          const length = frame.readUInt16BE(0)
+          if (length === 0 || length > ActivityStopBootstrap.maxConsumeBytes) { connection.destroy(); return }
+          if (size < 2 + length) return
+          // One length-prefixed request per connection. Close after its decision without reading another frame.
+          connection.off("data", receive)
+          connection.pause()
+          const task = (async () => {
+            try {
+              const text = new TextDecoder("utf-8", { fatal: true }).decode(frame.subarray(2, 2 + length))
+              const request = ActivityStopCredential.decodeConsume(JSON.parse(text))
+              const accepted = request && await stopCredential.consume(request, peer)
+              connection.end(accepted ? "1" : "0")
+            } catch {
+              connection.end("0")
+            } finally {
+              frame.fill(0)
+            }
+          })().finally(() => stopTasks.delete(task))
+          stopTasks.add(task)
+        }
+        connection.on("data", receive)
+      })
+      const stopIdentity: { value?: Stats } = {}
+      yield* Effect.addFinalizer(() => Effect.promise(async () => {
+        const closing = new Promise<void>((resolve) => { stopServer.close(() => resolve()) })
+        stopConnections.forEach((connection) => connection.destroy())
+        await closing
+        await Promise.allSettled(stopTasks)
+        const current = await missingOrStat(stopPath)
+        if (current && stopIdentity.value && current.dev === stopIdentity.value.dev && current.ino === stopIdentity.value.ino && current.isSocket())
+          await unlink(stopPath)
+      }))
+      yield* Effect.tryPromise(async () => {
+        await new Promise<void>((resolve, reject) => {
+          stopServer.once("error", reject)
+          stopServer.listen(stopPath, () => {
+            stopServer.off("error", reject)
+            resolve()
+          })
+        })
+        stopIdentity.value = await lstat(stopPath)
+        await chmod(stopPath, 0o666)
+      }).pipe(Effect.uninterruptible)
+    }
     const connections = new Set<Socket>()
     const requests = new Set<Promise<void>>()
     const server = createServer({
@@ -197,7 +273,8 @@ export async function launch(args: readonly string[]) {
       connectionsCheckingInterval: 1_000,
       maxHeaderSize: 8_192,
     }, (input, output) => {
-      const task = respond(input, output, extension.handler, ActivityPrivateChannelServer.maxBodyBytes).finally(() => requests.delete(task))
+      const task = respond(input, output, extension.handler, ActivityPrivateChannelServer.maxBodyBytes)
+        .finally(() => requests.delete(task))
       requests.add(task)
     })
     server.maxConnections = 32

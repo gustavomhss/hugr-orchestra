@@ -31,8 +31,8 @@ test("human challenge reserves the complete batch before dispatch and survives s
     const service = ActivityStopQueryComposition.make(database, {
       source: makeSource(),
       authorizeHuman: async ({ humanID, proof, preview }) => humanID === "human" && proof === `affirmed:${preview.token}`,
-      stopBatch: async ({ scope: current, humanID, targets }) => {
-        expect(await ActivityStopReservation.make(database).reserve({ scope: current, humanID, targets })).toBeUndefined()
+      stopBatch: async ({ scope: current, humanID, selected }) => {
+        expect(await ActivityStopReservation.make(database).reserve({ scope: current, humanID, targets: selected })).toBeUndefined()
         dispatched++
       },
     })
