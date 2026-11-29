@@ -271,21 +271,13 @@ export const coldReview = Effect.fn("WorkflowSettlementV2.coldReview")(function*
   const target = { validationRecordID: validation.id, resultTree: result.tree, hostedProofRequired }
   if (expected && !isDeepStrictEqual(target, expected))
     return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_CODE_REVIEW_TARGET_MISMATCH" })
-  // A hosted qualification must first enter the native hold for this exact target, even if another caller already
-  // obtained a receipt. Existing, stale receipts are evidence failures rather than a new code-review handoff.
-  const evidence = yield* WorkflowReviewV2.receiptState(services.db, binding.sessionID, validation.id, result.tree)
-  if (hostedProofRequired && !expected && evidence.status !== "missing")
-    return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_CODE_REVIEW_PREMATURE", receiptID: evidence.review.id })
-  if (hostedProofRequired && !expected) {
-    const early = yield* Effect.promise(() => ReviewRepoCI.capture({
-      worktree: binding.worktree, base: review.artifact.headSHA, head: result.tree,
-    }))
-    if (early && "digest" in early)
-      return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_HOSTED_C_PREMATURE" })
-  }
-  if (evidence.status === "stale")
+  // A hosted result needs a durable native challenge before looking up any code review or signed receipt for it.
+  const evidence = hostedProofRequired && !expected
+    ? undefined
+    : yield* WorkflowReviewV2.receiptState(services.db, binding.sessionID, validation.id, result.tree)
+  if (evidence?.status === "stale")
     return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_COLD_REVIEW_STALE", receiptID: evidence.review.id })
-  if (evidence.status === "missing")
+  if (!evidence || evidence.status === "missing")
     return yield* new RelayWorkflowBinding.Held({
       reason: WorkflowReviewV2.REQUIRED,
       reviewTarget: target,

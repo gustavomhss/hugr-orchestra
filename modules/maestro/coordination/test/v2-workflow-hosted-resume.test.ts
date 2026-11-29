@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test"
 import { createHash, generateKeyPairSync, sign } from "node:crypto"
-import { mkdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises"
+import { mkdir, readFile, rename, rm, stat, utimes, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { isDeepStrictEqual } from "node:util"
 import { eq } from "drizzle-orm"
@@ -124,6 +124,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     transition: 0, reply: undefined as string | undefined,
   }
   const admission: { bind?: TaskGovernance.Interface["admit"] } = {}
+  const providerControl: { beforeReply?: Effect.Effect<void> } = {}
   const gitControl: { afterRun?: (args: string[]) => Effect.Effect<void> } = {}
   const packageControl: { onAuthorize?: Effect.Effect<void> } = {}
   const processControl: { afterGuard?: Effect.Effect<void> } = {}
@@ -144,6 +145,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
       calls.provider++
       yield* writeCandidate("// worker change", mode === "typecheck-failure" ? '"wrong type"' : "2",
         mode === "guard-failure" ? " " : "")
+      if (providerControl.beforeReply) yield* providerControl.beforeReply
       return Stream.make(
         LLMEvent.stepStart({ index: 0 }),
         LLMEvent.textStart({ id: "reply" }),
@@ -490,6 +492,22 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
         call: LLMEvent.toolCall({ id: callID, name: TaskTool.name, input: approved }),
       }).pipe(Effect.onExit(() => Effect.sync(() => expect(calls.taskAuthorization).toBe(authorizations + 1))))
     })
+    const earlyChallenge = "0".repeat(32)
+    const receiptTrace: { early?: { tree: string; file: string; unreadAt: number } } = {}
+    if (mode === "resume") providerControl.beforeReply = Effect.gen(function* () {
+      const early = yield* WorkflowReviewV2.result(git, { worktree: directory, base: head, writePaths, maxOutputBytes: 64 * 1024 })
+      if (early.status !== "ready") return yield* Effect.die(`Expected pre-settlement result, got ${early.status}`)
+      const snapshot = yield* command("commit-tree", early.tree, "-p", head, "-m", "Premature hosted C fixture snapshot")
+      const digest = yield* proof({ base: head, head: early.tree, tree: early.tree, snapshot, challenge: earlyChallenge, cases: testCases })
+      yield* recordReview("code", { baseSHA: head, headSHA: early.tree, sha256: early.sha256, changedPaths: early.changedPaths }, digest)
+      const file = path.join(receipts, `${early.tree}.json`)
+      const unreadAt = yield* Effect.promise(async () => {
+        // Force the next real content read to update Linux relatime. The resume below verifies the witness works.
+        await utimes(file, new Date("2000-01-01T00:00:00Z"), new Date())
+        return (await stat(file)).atimeMs
+      })
+      receiptTrace.early = { tree: early.tree, file, unreadAt }
+    })
     // The first hold comes from the child's drain. Subsequent holds come through the Task resume hook.
     const first = yield* invoke("first").pipe(Effect.exit)
     if (!Exit.isFailure(first)) return yield* Effect.die("Expected the first Task to hold in the child drain")
@@ -502,6 +520,14 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     if (!hold?.challenge || !hold.target) return yield* Effect.die("Expected a native hosted hold with a challenge")
     expect(hold.target.validationRecordID).toBe(validationRecordID)
     expect(hold.target.validationRecordID).not.toBe(laterID)
+    const earlyC = receiptTrace.early
+    if (mode === "resume" && !earlyC) return yield* Effect.die("Expected C before the original assistant reply")
+    if (earlyC) {
+      expect(hold.target.resultTree).toBe(earlyC.tree)
+      expect(hold.challenge).toMatch(/^[a-f0-9]{32}$/)
+      expect(hold.challenge).not.toBe(earlyChallenge)
+      expect(yield* Effect.promise(async () => (await stat(earlyC.file)).atimeMs)).toBe(earlyC.unreadAt)
+    }
     const result = yield* WorkflowReviewV2.result(git, { worktree: directory, base: head, writePaths, maxOutputBytes: 64 * 1024 })
     if (result.status !== "ready") return yield* Effect.die(`Expected worker result, got ${result.status}`)
     expect(hold.target.resultTree).toBe(result.tree)
@@ -519,7 +545,10 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     if (mode === "competing") yield* competingReply
     const original = yield* store.entries(child.id)
     expect(original.find((entry) => entry.message.id === hold.assistantMessageID)?.message)
-      .toMatchObject({ type: "assistant", finish: "stop" })
+      .toMatchObject({
+        type: "assistant", finish: "stop", time: { completed: expect.anything() },
+        content: expect.arrayContaining([expect.objectContaining({ type: "text", text: workerReply })]),
+      })
     if (mode === "competing")
       expect(original.at(-1)?.message).toMatchObject({ id: competingID, type: "assistant", finish: "stop" })
     const admittedRows = () => database.db.select().from(SessionInputTable)
@@ -622,6 +651,12 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
       expect(yield* store.entries(child.id)).toEqual(original)
       expect(yield* admittedRows()).toEqual(admitted)
       return
+    }
+    if (earlyC) {
+      yield* verifyHeld("premature_c_after_hold", "WORKFLOW_HOSTED_C_CHALLENGE_MISMATCH")
+      expect(yield* Effect.promise(async () => (await stat(earlyC.file)).atimeMs)).toBeGreaterThan(earlyC.unreadAt)
+      expect(yield* WorkflowRecordsV2.reviewHolds(database.db, child.id)).toEqual(holds)
+      expect(yield* verifiedPackages()).toHaveLength(0)
     }
     yield* supplyC(hold.challenge, testCases, "FIX_FIRST")
     yield* verifyHeld("fix_first", WorkflowReviewV2.NOT_APPROVED)
