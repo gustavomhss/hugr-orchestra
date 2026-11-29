@@ -12,6 +12,7 @@ import type { ActivityEmpty } from "@orchestra/schema/activity-empty"
 import { ActivityPrivateChannel } from "@orchestra/schema/activity-private-channel"
 import { ArtifactCustodyChannel } from "@orchestra/core/capability/artifact/custody-channel"
 import { createArtifactWorkbook, verifyArtifactWorkbook } from "../../../packages/core/test/artifact-xlsx-fixture"
+import { createInstalledSheet } from "../../../packages/core/test/artifact-sheet-installed"
 import type { MessageBoxOptions } from "electron"
 
 const desktop = process.cwd()
@@ -283,6 +284,13 @@ async function parent() {
     const returnedXlsx = await artifact.read({ registrationID: "installed-artifact", hash: xlsxHash, bytes: xlsx.length })
     assert.deepEqual(returnedXlsx, xlsx)
     await verifyArtifactWorkbook(returnedXlsx)
+    const produced = await createInstalledSheet({ root, directory: worktree, repository: main,
+      projectID, registrationID: "installed-artifact", provider: artifact })
+    const returnedProduced = await artifact.read({ registrationID: "installed-artifact", hash: produced.hash, bytes: produced.data.length })
+    assert.deepEqual(returnedProduced, produced.data)
+    assert.deepEqual(Uint8Array.from(await readFile(join(worktree, ".orchestra-artifacts", produced.hash))), produced.data)
+    await verifyArtifactWorkbook(returnedProduced)
+    console.log("Installed custody broker: native sheet_edit workbook and metadata verified")
     await assert.rejects(() => artifact.read({ registrationID: "foreign", hash: xlsxHash, bytes: xlsx.length }))
     console.log("Installed custody broker: authenticated PDF/CSV/XLSX, XLSX cell metadata, missing and foreign registrations, and slow unauthorized admission verified")
     await refuseBroker("a second broker must not reserve the same root", join(runtime, "duplicate.sock"))
