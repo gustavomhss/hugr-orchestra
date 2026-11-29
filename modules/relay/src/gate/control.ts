@@ -27,6 +27,8 @@ export interface ChecklistInput {
   readonly params: Readonly<Record<string, string>>
   // `host_check` controls are skipped for the arm to grade, or failed unrecorded by a dry check that cannot run them.
   readonly hostCheck?: "skip" | "fail"
+  // An opted-in arm shares this state across the controls of one checklist.
+  readonly commandFence?: { failed: boolean }
 }
 
 /** One graded control, before the caller adds `ts`, `arm`, `wp`, `i`, `macro` and `kind`. */
@@ -69,9 +71,9 @@ export interface ChecklistResult {
 }
 
 /**
- * Runs the selected WP's checklist in declared order without short-circuiting. A nonempty `cmd` wins over `judge`;
- * a `host_check` control is graded by the arm, not here. `record` runs after each verdict and before the next control,
- * so a failed record stops the checklist like `ledger_item || return 1`.
+ * Runs the selected WP's checklist in declared order. A nonempty `cmd` wins over `judge` and a `host_check` control
+ * is graded by the arm. An opted-in command fence skips judges after a failed command. `record` runs after each
+ * verdict and before the next control, so a failed record stops the checklist like `ledger_item || return 1`.
  */
 export const run = <E, R>(
   input: ChecklistInput,
@@ -244,10 +246,14 @@ const grade = (input: ChecklistInput, control: unknown, j: number) =>
     })
 
     const cmd = text(field(control, "cmd"))
-    if (cmd === undefined) return graded("fail", "unavailable(invalid-command)", "", true)
+    if (cmd === undefined) {
+      if (input.commandFence) input.commandFence.failed = true
+      return graded("fail", "unavailable(invalid-command)", "", true)
+    }
     if (cmd) {
       const shell = yield* GateShell.Service
       const ran = yield* Effect.result(shell.run({ program: cmd, cwd: input.workdir, env: input.params }))
+      if (input.commandFence && (ran._tag === "Failure" || ran.success.exitCode !== 0)) input.commandFence.failed = true
       if (ran._tag === "Failure")
         return graded("fail", `unavailable(${ran.failure.reason})`, oracleSha(cmd), true, "", Option.none(),
           evidence(id, cmd, { unavailable: ran.failure.reason }))
@@ -256,6 +262,7 @@ const grade = (input: ChecklistInput, control: unknown, j: number) =>
         pass ? undefined : evidence(id, cmd, { exitCode: ran.success.exitCode, output: ran.success.output }))
     }
 
+    if (input.commandFence?.failed) return { id, fails: false }
     const criterion = text(field(control, "judge"))
     if (!criterion) return graded("fail", "judge:unavailable(invalid-criterion)", "", true)
     // `jq -r '.blocking // false'` compared with "true", and the same for `diff`.

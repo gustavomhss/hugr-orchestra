@@ -2,13 +2,14 @@ import { afterAll, describe, expect, test } from "bun:test"
 import { createHash } from "node:crypto"
 import { existsSync } from "node:fs"
 import path from "node:path"
-import { Deferred, Effect, Fiber, Option } from "effect"
+import { Deferred, Effect, Fiber, Layer, Option } from "effect"
 import { TestClock } from "effect/testing"
 import type { RelayArm } from "@orchestra/schema/relay-arm"
 import { ArmCost } from "../src/arm/cost"
 import { ArmEvaluate } from "../src/arm/evaluate"
 import { RelayAudit } from "../src/audit"
 import { GateShell } from "../src/gate/shell"
+import { JudgeConfig } from "../src/judge/config"
 import { LedgerVerify } from "../src/ledger/verify"
 import {
   type Entry,
@@ -127,6 +128,47 @@ describe("all-gates", () => {
       "1\n",
     ])
     expect(ArmEvaluate.hold(evaluation)).toBe("completion-checks-not-passing")
+  })
+})
+
+describe("hosted command fence", () => {
+  const guard = 'test "${SOL_GUARD_BASE-}" = source-pin || { printf "guard pin unavailable\\n" >&2; exit 7; }'
+  const checklist = [
+    cmd("repo-guards", guard),
+    { id: "semantic", judge: "Read the candidate", blocking: true },
+    cmd("after", "true"),
+  ]
+
+  test.each([
+    ["skips the judge when the guard pin is missing", true, "", []],
+    ["still runs the judge when the fence is omitted", undefined, "", ["Read the candidate"]],
+    ["runs the judge after the pinned guard passes", true, "source-pin", ["Read the candidate"]],
+  ] as const)("%s", async (_, fenced, pin, calls) => {
+    const arm = await armed([{ id: "gate", checklist }])
+    const seen: string[] = []
+    const judge = Layer.succeed(JudgeConfig.Service, JudgeConfig.Service.of({
+      judge: (input) => Effect.sync(() => {
+        seen.push(input.criterion)
+        return { verdict: "pass", backend: "stub" }
+      }),
+    }))
+    const evaluation = await run(arm.env, ArmEvaluate.evaluate({
+      token: TOKEN,
+      skipJudgesAfterFailedCommand: fenced,
+      params: pin ? { SOL_GUARD_BASE: pin } : {},
+    }), { judge })
+    expect(seen).toEqual(calls)
+    expect((await entries(arm.env)).filter((entry) => entry.event === "checklist-item").map((entry) => entry.item))
+      .toEqual(calls.length ? ["repo-guards", "semantic", "after"] : ["repo-guards", "after"])
+    if (pin) {
+      expect(evaluation).toMatchObject({ outcome: "complete", failing: [] })
+      return
+    }
+    expect(evaluation).toMatchObject({ outcome: "gate-fail", failing: ["repo-guards"] })
+    const feedback = await arm.file("feedback_gate")
+    expect(feedback && JSON.parse(feedback)).toMatchObject({
+      controls: [{ id: "repo-guards", command: guard, exitCode: 7, output: "guard pin unavailable\n" }],
+    })
   })
 })
 

@@ -6,6 +6,7 @@ import { randomUUID } from "node:crypto"
 import { isDeepStrictEqual } from "node:util"
 import { Context, Effect, Option, Schema } from "effect"
 import { RelayArm } from "@orchestra/schema/relay-arm"
+import type { ArmEvaluate } from "@orchestra/relay/arm/evaluate"
 import { ArmLoad } from "@orchestra/relay/arm/load"
 import { ArmState } from "@orchestra/relay/arm/state"
 import { GateShell } from "@orchestra/relay/gate/shell"
@@ -13,7 +14,7 @@ import { JudgeConfig } from "@orchestra/relay/judge/config"
 import { RelayWorkflowBinding } from "./relay-workflow-binding"
 import { RelayWorkflowCurrentStep } from "./relay-workflow-currentstep"
 
-export interface Input extends RelayArm.EvaluateInput {
+export interface Input extends ArmEvaluate.Input {
   readonly binding: RelayArm.WorkflowBinding
   readonly settlement: RelayArm.WorkflowSettlement
   // Reacquire live publication, skills, lineage, current revision and approved scope before evaluating.

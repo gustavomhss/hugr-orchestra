@@ -26,6 +26,10 @@ import { ArmState } from "./state"
 
 type Requirements = ArmState.Store | GateShell.Service | GateShell.Git | JudgeConfig.Service
 
+export interface Input extends RelayArm.EvaluateInput {
+  readonly skipJudgesAfterFailedCommand?: boolean
+}
+
 /**
  * One stop of the arm hook. Unbound calls never fail: busy, refused and defective arms are outcomes, and an evaluation
  * that cannot complete is a `defect`, never a pass. Bound calls propagate boundary and engine failures to their caller.
@@ -36,9 +40,9 @@ type Requirements = ArmState.Store | GateShell.Service | GateShell.Git | JudgeCo
  * `revision-drift`, and that step records no round and no disposition. `observe` receives each step's host-check
  * capture after its checks and before its disposition is recorded.
  */
-export function evaluate(input: RelayArm.EvaluateInput): Effect.Effect<RelayArm.Evaluation, never, Requirements>
-export function evaluate<E>(input: RelayArm.EvaluateInput, boundary: Boundary<E>): Effect.Effect<RelayArm.Evaluation, unknown, Requirements>
-export function evaluate<E>(input: RelayArm.EvaluateInput, boundary?: Boundary<E>) {
+export function evaluate(input: Input): Effect.Effect<RelayArm.Evaluation, never, Requirements>
+export function evaluate<E>(input: Input, boundary: Boundary<E>): Effect.Effect<RelayArm.Evaluation, unknown, Requirements>
+export function evaluate<E>(input: Input, boundary?: Boundary<E>) {
   return Effect.gen(function* () {
     if (!Schema.is(RelayArm.Token)(input.token)) return { outcome: "refused" as const, failing: [], ledgerSeq: -1 }
     const store = yield* ArmState.Store
@@ -141,7 +145,7 @@ export const parkedHold = (wp: string, failing: ReadonlyArray<string>): string =
 type Step = ArmSettlement.Step
 
 interface Context {
-  readonly input: RelayArm.EvaluateInput
+  readonly input: Input
   readonly arm: string
   readonly ledger: string
   readonly plan: Plan
@@ -175,7 +179,7 @@ interface Envelope {
 }
 
 const locked = (
-  input: RelayArm.EvaluateInput,
+  input: Input,
   arm: string,
   ledger: string,
   key: Option.Option<Redacted.Redacted<string>>,
@@ -202,6 +206,7 @@ const locked = (
         workdir: plan.meta.workdir,
         params: input.params ?? {},
         hostChecks: input.hostChecks,
+        skipJudgesAfterFailedCommand: input.skipJudgesAfterFailedCommand,
         meta: plan.meta,
       },
       chain: { gen: LedgerChain.generation(plan.node), key: Option.getOrUndefined(key) },

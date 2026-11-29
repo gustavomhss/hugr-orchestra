@@ -27,7 +27,7 @@ const events = new Map<RelayArm.Outcome, string>([
 // Host's armed/ports scope provides existing engine requirements. Reconciliation is deliberately NOT another lock:
 // Transition.before calls it while ArmEvaluate already owns .run.lock.
 export const native = {
-  evaluate: (input: RelayArm.EvaluateInput & {
+  evaluate: (input: ArmEvaluate.Input & {
     readonly binding?: RelayArm.WorkflowBinding
     readonly settlement?: RelayArm.WorkflowSettlement
   }, boundary: RelayWorkflowTransition.Boundary) => Effect.gen(function* () {
