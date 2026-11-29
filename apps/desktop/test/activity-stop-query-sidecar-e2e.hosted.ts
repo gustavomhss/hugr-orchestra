@@ -365,11 +365,17 @@ async function child() {
       catch { return true }
     }, "selected owned child exit")
     assert.equal((await control(report.controlPort, "query-kept", "kept-after\n")).result, "kept-after\n")
+    const nextPreview = await waitFor(async () => {
+      const value = await session.preview({ ownerID: session.ownerID, query: "query-kept" })
+      return value?.selected.length === 1 && value.selected[0]?.recordID === kept.recordID &&
+        value.kept.length === 0 ? value : undefined
+    }, "fresh Stop preview after selected member exits")
+    assert.deepEqual(nextPreview.selected[0]?.members, preview.kept[0]?.members)
     const result = {
       status: "pass", selected: { member: selected, identity: selectedIdentity },
       kept: { member: kept, identity: keptIdentity },
       queryDialogCancelNoReservation: true, querySubmitted: true, sameUidForgedBootstrapRejected: true, validTokenWrongPeerRejected: true,
-      selectedExitedAfterConfirmation: true, keptResponsiveAfterStop: true,
+      selectedExitedAfterConfirmation: true, keptResponsiveAfterStop: true, freshPreviewAfterExit: true,
       reservation: rows[0], desktopUID: process.getuid?.(), sidecarUID: report.uid,
     }
     await writeFile(reportPath, JSON.stringify(result))

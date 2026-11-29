@@ -276,8 +276,11 @@ const start = Effect.fnUntraced(function* (
           yield* Effect.logInfo("omni adoption", { event: "omni.adoption", pid: child.pid, command: summarize(command) })
         // Not adopted: stop here with the Effect-clock escalation; release()'s own stop is then a no-op.
         else yield* Effect.ignore(stop(child, opts.forceKillAfter, command, immediate))
+        if (cohort) {
+          enrollment?.abort()
+          yield* Effect.promise(() => Promise.all([cohort.unregister(child), cohort.resolve(child)]))
+        }
         yield* OmniAdoption.release(child, result, { title: describe(command), graceMs })
-        if (cohort) yield* Effect.promise(() => cohort.resolve(child))
       }).pipe(Effect.provide(context)),
   )
   if (enrollment) yield* Effect.tryPromise({
