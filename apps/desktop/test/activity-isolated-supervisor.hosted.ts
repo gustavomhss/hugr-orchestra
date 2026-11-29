@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test"
+import { ActivityMonitor } from "@orchestra/core/activity-monitor"
 import { Omni } from "@orchestra/core/omni"
 import { expectSpawn } from "@orchestra/core/test/fixture/omni-expect"
 
@@ -32,6 +33,14 @@ test.skipIf(process.platform !== "linux" || process.env.ORCHESTRA_ACTIVITY_SIDEC
       const other = await second.controlMembers()
       expect(members).toHaveLength(1)
       expect(other).toHaveLength(1)
+      const monitor = ActivityMonitor.make()
+      const isolatedRecord = monitor.observe(first, "/usr/bin/cat", "Activity fixture")
+      const ordinaryRecord = monitor.observe(ordinary, "/usr/bin/cat", "Activity fixture")
+      const inventory = await monitor.inventory(isolatedRecord)
+      expect(inventory).toMatchObject({ complete: true, proof: "stable-control-membership", treeID: first.treeId })
+      expect(inventory?.observations.map((member) => member.id)).toEqual(members)
+      expect(inventory?.observations[0]?.name?.trim()).toBeTruthy()
+      expect(await monitor.inventory(ordinaryRecord)).toMatchObject({ complete: false, proof: "unavailable" })
       const token = members[0]!
       const [pid, birth] = token.split(":")
       await expect(first.stopSelected([`${pid}:${BigInt(birth!) + 1n}`])).rejects.toThrow()
