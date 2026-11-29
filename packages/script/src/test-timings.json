@@ -1515,6 +1515,7 @@
       "test/lucy-engagement-timebox.test.ts": 7,
       "test/lucy-engagement-variant-lifecycle.test.ts": 26,
       "test/lucy-engagement-variant-replay.test.ts": 39,
+      "test/lucy-fix-review-evidence.test.ts": 305.8,
       "test/lucy-governed-checks.test.ts": 51,
       "test/lucy-governed-round.test.ts": 12,
       "test/lucy-outcome-binding.test.ts": 1,
@@ -1655,7 +1656,15 @@
         "140882968390",
         "140882968429"
       ],
-      "method": "Scheduling floors, not cold-run measurements. Wall seconds between Windows maestro file banners on the green epic 46113766819; the last file of a shard is closed by that shard's Ran line. A same-second file has no floor and uses the one-second untimed floor. Currency is included so its singleton is not a size estimate. work-contract.test.ts finished inside the same second, so the old 30-second guess is gone."
+      "method": "Scheduling floors, not cold-run measurements. Wall seconds between Windows maestro file banners on the green epic 46113766819; the last file of a shard is closed by that shard's Ran line. A same-second file has no floor and uses the one-second untimed floor. Currency is included so its singleton is not a size estimate. work-contract.test.ts finished inside the same second, so the old 30-second guess is gone.",
+      "interruptedFile": {
+        "run": "46209052069",
+        "job": "141178484378",
+        "source": "76fefbe479f572dbd76820131271cfb0f86e96af",
+        "file": "test/lucy-fix-review-evidence.test.ts",
+        "observedSeconds": 305.825,
+        "method": "Wall time from the streamed file banner through the fifth passing case. The sixth case started and the job hit the eight-minute step limit before it finished. The floor rounds down to 305.8 s."
+      }
     }
   }
 }
