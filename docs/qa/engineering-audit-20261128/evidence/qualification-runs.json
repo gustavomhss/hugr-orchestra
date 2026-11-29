@@ -8557,13 +8557,14 @@
     "2026-11-29T04:48:25Z",
     "2026-11-29T05:01:46Z",
     "2026-11-29T05:09:38Z",
-    "2026-11-29T05:22:09Z"
+    "2026-11-29T05:22:09Z",
+    "2026-11-29T07:09:36Z"
   ],
   "finalImplementationSource": {
-    "remote": "731aad2b7de8eae1c9e30e801630dd84a3a87bdf",
-    "local": "c258f7f74a7d77db52ffc41ba6d9432aabc6fffd",
-    "tree": "1ff8c95cdc4151abef9e8f9bcf45a6773da7c888",
-    "note": "Inspected integrated source cut. Qualification sources remain per-run. Subsequent source changes require their own applicable evidence; documentation does not rewrite prior identities. The final full checks qualify the joint integration."
+    "remote": "f9457a4abc4b04d31651a0adc82ee36546b55863",
+    "local": "1c7f606dd409e7f075e0f16c1d28a7f36b04c59b",
+    "tree": "49c020f2f6e65bead9ea4c9b352d9e86e1831e22",
+    "note": "Integrated R29 source cut, including dev 1ceef33. Each focal and benchmark remains bound to its recorded source; final full PR checks qualify joint integration. Subsequent documentation does not alter product code."
   },
   "closureAuthority": {
     "pullRequest": "https://github.com/gustavomhss/hugr-orchestra/pull/1742",
@@ -8855,9 +8856,20 @@
       "runs": [
         46220496308,
         46220500300,
-        46222049097
+        46222049097,
+        46231361112,
+        46231373014,
+        46233968927,
+        46235715623,
+        46235730251,
+        46235591234
       ],
-      "scope": "Matched baseline 2/6 with four timeouts versus candidate 6/6 and 90 clean trials; Linux SSE R9 typecheck and 2/2 tests. Historical failures retained in the referenced evidence; no global improvement percentage inferred."
+      "scope": "Historical R6/R9 retained. R22 baseline 5/6 with 70/90 trials; R22 candidate failed. R28 final candidate 6/6 with 90/90 clean trials under byte-identical 61-file measurement harness and matched observed runtime; production follow/smoke 6/6 clean. No global speedup inferred from incomplete baseline."
+    },
+    "integration": {
+      "report": "../README.md",
+      "evidence": "integration-qualification.json",
+      "scope": "First full epic remains failed (60 successful, 26 failed, 3 cancelled jobs); seventeen subsequent focal receipts and static integration/planning reviews preserve their own source and execution boundaries."
     }
   },
   "followupIntegration": {
@@ -9151,5 +9163,18 @@
     },
     "qualificationBoundary": "Prior focused results remain attached to their original source. The final PR-wide checks must validate this combined integration, the added Lucy coverage and the additional Activity assertions; no earlier PASS is reassigned to them.",
     "testsExecutedLocally": false
+  },
+  "postEpicIntegration": {
+    "sourceRound": "R29",
+    "sourceCommit": "f9457a4abc4b04d31651a0adc82ee36546b55863",
+    "sourceTree": "49c020f2f6e65bead9ea4c9b352d9e86e1831e22",
+    "integratedDev": "1ceef33c02abf402658e537d52805475fde8c7b5",
+    "evidence": "integration-qualification.json",
+    "priorRunRecordsPreserved": 35,
+    "firstEpicRun": 46229013596,
+    "finalFullAuthority": "https://github.com/gustavomhss/hugr-orchestra/pull/1742/checks",
+    "mergeAuthority": "https://github.com/gustavomhss/hugr-orchestra/pull/1742",
+    "closedByThisDocument": false,
+    "collectedAt": "2026-11-29T07:09:36Z"
   }
 }

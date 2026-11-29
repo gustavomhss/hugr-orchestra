@@ -17262,5 +17262,97 @@
         "/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source": 4
       }
     }
-  ]
+  ],
+  "followUpCampaign": {
+    "historicalBoundary": "All original fields above remain the R6/R9 evidence, without reassigning their source identities to later product integrations.",
+    "currentStatus": "R28 qualified for six matched benchmark cases and 90 reported trials; six production follow/smoke cases clean; deterministic anchor and adjacent tests plus App/E2E typecheck passed on Linux and Windows.",
+    "r22": {
+      "evidence": "ui-performance-r22.json",
+      "sha256": "654276229155d9349f86fef9eab59674744b730b882b4c16d72f3041396f9d74",
+      "baseline": {
+        "runID": 46231361112,
+        "passedCases": 5,
+        "failedCases": 1,
+        "reportedTrials": 70,
+        "missingTrials": 20
+      },
+      "candidate": {
+        "runID": 46231373014,
+        "passedCases": 3,
+        "failedCases": 3,
+        "reportedTrials": 40,
+        "missingTrials": 50
+      },
+      "retries": 0,
+      "incompleteTrialsImputed": false
+    },
+    "diagnosticR22": {
+      "evidence": "ui-performance-diagnostic-r22.json",
+      "sha256": "1389802ca1b4668712dbe263d44883d32f8cde3b6fb03a2f4871a7b8d852e1a0",
+      "runID": 46233968927,
+      "qualified": false,
+      "passedCases": 5,
+      "failedCases": 1,
+      "reportedTrials": 80,
+      "missingTrials": 10,
+      "capturedBottomGapPixels": 45,
+      "scope": "Diagnostic capture only; excluded from matched qualification."
+    },
+    "r28": {
+      "sourceLocal": "3828f8dfe81aa1be5d3436541e7eb84d9a5c383f",
+      "sourceRemote": "7e4abbbf262d03e1e52433a087ca274a23a890b8",
+      "sourceTree": "dbaec606b39e2a5b281520fde26757d53e3d38b9",
+      "matchedBenchmarkRunID": 46235715623,
+      "productionFollowSmokeRunID": 46235730251,
+      "status": "qualified",
+      "harnessFilesMatched": 61,
+      "harnessOverlayOnly": "packages/app-shell/playwright.config.ts",
+      "baselineReexecuted": false,
+      "benchmark": {
+        "evidence": "ui-performance-r28.json",
+        "sha256": "c49af91d65fb506f99b3040d6ca75341def6332b53f6608338aed894d6f684bb",
+        "runID": 46235715623,
+        "jobID": 141261170070,
+        "cleanupJobID": 141262444061,
+        "passedCases": 6,
+        "reportedTrials": 90,
+        "missingTrials": 0,
+        "retries": 0,
+        "stability": "clean",
+        "admitted": true
+      },
+      "productionFollowSmoke": {
+        "evidence": "ui-follow-r28.json",
+        "sha256": "de573f1bfc437828b9a8103fe908735c09156c114bc40f2cd91e7402c7fdeaf4",
+        "runID": 46235730251,
+        "jobID": 141261216054,
+        "cleanupJobID": 141262249831,
+        "passedCases": 6,
+        "skipped": 0,
+        "retries": 0,
+        "stability": "clean",
+        "admitted": true
+      },
+      "anchorAndAdjacent": {
+        "evidence": "ui-anchor-r28.json",
+        "sha256": "4e507cdfee79fe75ec511cc300818a20934c5544d811be0455c333e66a983f16",
+        "runID": 46235591234,
+        "linuxJobID": 141260782284,
+        "windowsJobID": 141260782038,
+        "cleanupJobID": 141261754401,
+        "perHost": {
+          "unitTests": 11,
+          "browserTests": 9,
+          "assertions": 43,
+          "failed": 0,
+          "skipped": 0,
+          "appAndE2ETypecheck": "pass",
+          "omni": "not applicable"
+        }
+      },
+      "runtimeObservedEqualToR22Baseline": true,
+      "effectiveHarnessBlobsVerified": 61,
+      "globalLatencyImprovementClaim": false
+    }
+  }
 }

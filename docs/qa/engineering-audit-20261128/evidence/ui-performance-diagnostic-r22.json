@@ -1,0 +1,4178 @@
+{
+  "schemaVersion": 1,
+  "collectedAt": "2026-11-29T06:42:23.126Z",
+  "purpose": "DIAGNOSTIC ONLY; never matched performance qualification",
+  "qualified": false,
+  "dispatch": {
+    "schemaVersion": 1,
+    "purpose": "DIAGNOSTIC ONLY; not matched qualification",
+    "sourceLocal": "c18967f811035f6a70038aa4f654f52020701449",
+    "sourceRemote": "b66159465105580613fb8384eb786e26d2a0aa24",
+    "sourceTree": "1cbc104cd2f15f22517b700878b70c518779bd57",
+    "snapshotSHA": "e38e4b8c8e7c2745d4f6b2a8ea88af64c2794270",
+    "snapshotTree": "4624dc5c98038cd78eeaa00e1746aa2a79b91b0c",
+    "branch": "ci-run-linux-eng-ui-diagnostic-c18967f8",
+    "manifest": "/workspace/scratch/87763334b064/publish/ui-diagnostic-r22/manifest.json",
+    "request": "/workspace/scratch/87763334b064/publish/ui-diagnostic-r22/request.json",
+    "overlays": [
+      {
+        "path": "packages/app-shell/e2e/performance/timeline/session-tab-switch-probe.ts",
+        "file": "/workspace/scratch/87763334b064/publish/ui-diagnostic-r22/overlays/session-tab-switch-probe.ts",
+        "originalSha256": "63a176244954e5e27ae8a15e7960d8a8e37e2bb722945a2b95779a7873aab66c",
+        "overlaySha256": "dd6870ce7f80a521e79fc5e51989b3aa4631d465e1d97698048d4480486bbebe"
+      }
+    ],
+    "publishedAt": "2026-11-29T06:32:53.332Z",
+    "publication": {
+      "branch": "ci-run-linux-eng-ui-diagnostic-c18967f8"
+    }
+  },
+  "run": {
+    "id": 46233968927,
+    "name": "test-ci",
+    "node_id": "WFR_kwLOU78kOs8AAAAKw8JhHw",
+    "head_branch": "ci-run-linux-eng-ui-diagnostic-c18967f8",
+    "head_sha": "e38e4b8c8e7c2745d4f6b2a8ea88af64c2794270",
+    "path": ".github/workflows/test-ci.yml",
+    "display_title": "diagnostic(app): capture one stalled session-switch probe on R22",
+    "run_number": 8723,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "workflow_id": 375813162,
+    "check_suite_id": 125067827451,
+    "check_suite_node_id": "CS_kwDOU78kOs8AAAAdHp-Y-w",
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46233968927",
+    "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46233968927",
+    "pull_requests": [],
+    "created_at": "2026-11-29T06:32:54Z",
+    "updated_at": "2026-11-29T06:41:30Z",
+    "actor": {
+      "login": "gustavomhss",
+      "id": 228147811,
+      "node_id": "U_kgDODZlCYw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/228147811?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/gustavomhss",
+      "html_url": "https://github.com/gustavomhss",
+      "followers_url": "https://api.github.com/users/gustavomhss/followers",
+      "following_url": "https://api.github.com/users/gustavomhss/following{/other_user}",
+      "gists_url": "https://api.github.com/users/gustavomhss/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/gustavomhss/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/gustavomhss/subscriptions",
+      "organizations_url": "https://api.github.com/users/gustavomhss/orgs",
+      "repos_url": "https://api.github.com/users/gustavomhss/repos",
+      "events_url": "https://api.github.com/users/gustavomhss/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/gustavomhss/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "run_attempt": 1,
+    "referenced_workflows": [],
+    "run_started_at": "2026-11-29T06:32:54Z",
+    "triggering_actor": {
+      "login": "gustavomhss",
+      "id": 228147811,
+      "node_id": "U_kgDODZlCYw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/228147811?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/gustavomhss",
+      "html_url": "https://github.com/gustavomhss",
+      "followers_url": "https://api.github.com/users/gustavomhss/followers",
+      "following_url": "https://api.github.com/users/gustavomhss/following{/other_user}",
+      "gists_url": "https://api.github.com/users/gustavomhss/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/gustavomhss/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/gustavomhss/subscriptions",
+      "organizations_url": "https://api.github.com/users/gustavomhss/orgs",
+      "repos_url": "https://api.github.com/users/gustavomhss/repos",
+      "events_url": "https://api.github.com/users/gustavomhss/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/gustavomhss/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "jobs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46233968927/jobs",
+    "logs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46233968927/logs",
+    "check_suite_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/check-suites/125067827451",
+    "artifacts_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46233968927/artifacts",
+    "cancel_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46233968927/cancel",
+    "rerun_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46233968927/rerun",
+    "previous_attempt_url": null,
+    "workflow_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/workflows/375813162",
+    "head_commit": {
+      "id": "e38e4b8c8e7c2745d4f6b2a8ea88af64c2794270",
+      "tree_id": "4624dc5c98038cd78eeaa00e1746aa2a79b91b0c",
+      "message": "diagnostic(app): capture one stalled session-switch probe on R22\n\nDiagnostic only; not matched performance qualification.\nProduction source b66159465105580613fb8384eb786e26d2a0aa24, tree 1cbc104cd2f15f22517b700878b70c518779bd57.\nPreserves original sampling, assertions, deadlines, six cases, five trials per mode, three repetitions and zero retries.\nOne browser-console capture after 2 seconds only while the unchanged stability predicate remains false. Final qualification returns to the original matched harness.",
+      "timestamp": "2026-11-29T06:32:52Z",
+      "author": {
+        "name": "gustavomhss",
+        "email": "gmhelmold@gmail.com"
+      },
+      "committer": {
+        "name": "gustavomhss",
+        "email": "gmhelmold@gmail.com"
+      }
+    },
+    "repository": {
+      "id": 1405035578,
+      "node_id": "R_kgDOU78kOg",
+      "name": "hugr-orchestra",
+      "full_name": "gustavomhss/hugr-orchestra",
+      "private": false,
+      "owner": {
+        "login": "gustavomhss",
+        "id": 228147811,
+        "node_id": "U_kgDODZlCYw",
+        "avatar_url": "https://avatars.githubusercontent.com/u/228147811?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/gustavomhss",
+        "html_url": "https://github.com/gustavomhss",
+        "followers_url": "https://api.github.com/users/gustavomhss/followers",
+        "following_url": "https://api.github.com/users/gustavomhss/following{/other_user}",
+        "gists_url": "https://api.github.com/users/gustavomhss/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/gustavomhss/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/gustavomhss/subscriptions",
+        "organizations_url": "https://api.github.com/users/gustavomhss/orgs",
+        "repos_url": "https://api.github.com/users/gustavomhss/repos",
+        "events_url": "https://api.github.com/users/gustavomhss/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/gustavomhss/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/gustavomhss/hugr-orchestra",
+      "description": "HuGR Orchestra (canonical)",
+      "fork": false,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra",
+      "forks_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/forks",
+      "keys_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/teams",
+      "hooks_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/hooks",
+      "issue_events_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/events",
+      "assignees_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/tags",
+      "blobs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/languages",
+      "stargazers_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/stargazers",
+      "contributors_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/contributors",
+      "subscribers_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/subscribers",
+      "subscription_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/subscription",
+      "commits_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/merges",
+      "archive_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/downloads",
+      "issues_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/labels{/name}",
+      "releases_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/deployments"
+    },
+    "head_repository": {
+      "id": 1405035578,
+      "node_id": "R_kgDOU78kOg",
+      "name": "hugr-orchestra",
+      "full_name": "gustavomhss/hugr-orchestra",
+      "private": false,
+      "owner": {
+        "login": "gustavomhss",
+        "id": 228147811,
+        "node_id": "U_kgDODZlCYw",
+        "avatar_url": "https://avatars.githubusercontent.com/u/228147811?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/gustavomhss",
+        "html_url": "https://github.com/gustavomhss",
+        "followers_url": "https://api.github.com/users/gustavomhss/followers",
+        "following_url": "https://api.github.com/users/gustavomhss/following{/other_user}",
+        "gists_url": "https://api.github.com/users/gustavomhss/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/gustavomhss/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/gustavomhss/subscriptions",
+        "organizations_url": "https://api.github.com/users/gustavomhss/orgs",
+        "repos_url": "https://api.github.com/users/gustavomhss/repos",
+        "events_url": "https://api.github.com/users/gustavomhss/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/gustavomhss/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/gustavomhss/hugr-orchestra",
+      "description": "HuGR Orchestra (canonical)",
+      "fork": false,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra",
+      "forks_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/forks",
+      "keys_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/teams",
+      "hooks_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/hooks",
+      "issue_events_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/events",
+      "assignees_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/tags",
+      "blobs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/languages",
+      "stargazers_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/stargazers",
+      "contributors_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/contributors",
+      "subscribers_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/subscribers",
+      "subscription_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/subscription",
+      "commits_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/merges",
+      "archive_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/downloads",
+      "issues_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/labels{/name}",
+      "releases_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/deployments"
+    }
+  },
+  "jobs": [
+    {
+      "id": 141255746726,
+      "run_id": 46233968927,
+      "workflow_name": "test-ci",
+      "head_branch": "ci-run-linux-eng-ui-diagnostic-c18967f8",
+      "run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46233968927",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOU78kOs8AAAAg43-kpg",
+      "head_sha": "e38e4b8c8e7c2745d4f6b2a8ea88af64c2794270",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/jobs/141255746726",
+      "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46233968927/job/141255746726",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-11-29T06:32:55Z",
+      "started_at": "2026-11-29T06:32:56Z",
+      "completed_at": "2026-11-29T06:41:22Z",
+      "name": "test (ubuntu-24.04)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T06:32:57Z",
+          "completed_at": "2026-11-29T06:32:58Z"
+        },
+        {
+          "name": "Checkout repository",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T06:32:58Z",
+          "completed_at": "2026-11-29T06:33:03Z"
+        },
+        {
+          "name": "Assert Linux ARM64",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 3,
+          "started_at": "2026-11-29T06:33:03Z",
+          "completed_at": "2026-11-29T06:33:03Z"
+        },
+        {
+          "name": "Assert macOS arm64",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-11-29T06:33:03Z",
+          "completed_at": "2026-11-29T06:33:03Z"
+        },
+        {
+          "name": "Setup request validator Node",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T06:33:03Z",
+          "completed_at": "2026-11-29T06:33:07Z"
+        },
+        {
+          "name": "Read request",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T06:33:07Z",
+          "completed_at": "2026-11-29T06:33:08Z"
+        },
+        {
+          "name": "Fetch source history for Script fixtures",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7,
+          "started_at": "2026-11-29T06:33:08Z",
+          "completed_at": "2026-11-29T06:33:08Z"
+        },
+        {
+          "name": "Setup Bun",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-11-29T06:33:08Z",
+          "completed_at": "2026-11-29T06:33:59Z"
+        },
+        {
+          "name": "ripgrep",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-11-29T06:33:59Z",
+          "completed_at": "2026-11-29T06:33:59Z"
+        },
+        {
+          "name": "Setup Playwright Node",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-11-29T06:33:59Z",
+          "completed_at": "2026-11-29T06:34:00Z"
+        },
+        {
+          "name": "Install Chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-11-29T06:34:00Z",
+          "completed_at": "2026-11-29T06:34:18Z"
+        },
+        {
+          "name": "Linux sandbox dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-11-29T06:34:18Z",
+          "completed_at": "2026-11-29T06:34:21Z"
+        },
+        {
+          "name": "Setup Python",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 13,
+          "started_at": "2026-11-29T06:34:21Z",
+          "completed_at": "2026-11-29T06:34:21Z"
+        },
+        {
+          "name": "Install Python test dependencies",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 14,
+          "started_at": "2026-11-29T06:34:21Z",
+          "completed_at": "2026-11-29T06:34:21Z"
+        },
+        {
+          "name": "Configure git identity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-29T06:34:21Z",
+          "completed_at": "2026-11-29T06:34:21Z"
+        },
+        {
+          "name": "Export requested environment",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T06:34:21Z",
+          "completed_at": "2026-11-29T06:34:22Z"
+        },
+        {
+          "name": "omni binaries",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T06:34:22Z",
+          "completed_at": "2026-11-29T06:34:22Z"
+        },
+        {
+          "name": "Rust toolchain (rust-toolchain.toml)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 18,
+          "started_at": "2026-11-29T06:34:22Z",
+          "completed_at": "2026-11-29T06:34:22Z"
+        },
+        {
+          "name": "Omni control nonce",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-11-29T06:34:22Z",
+          "completed_at": "2026-11-29T06:34:22Z"
+        },
+        {
+          "name": "Run tests",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 20,
+          "started_at": "2026-11-29T06:34:22Z",
+          "completed_at": "2026-11-29T06:41:19Z"
+        },
+        {
+          "name": "Upload Client generation qualification evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 21,
+          "started_at": "2026-11-29T06:41:19Z",
+          "completed_at": "2026-11-29T06:41:19Z"
+        },
+        {
+          "name": "Upload Atlas boundary qualification evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 22,
+          "started_at": "2026-11-29T06:41:19Z",
+          "completed_at": "2026-11-29T06:41:19Z"
+        },
+        {
+          "name": "Upload configuration schema qualification evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 23,
+          "started_at": "2026-11-29T06:41:19Z",
+          "completed_at": "2026-11-29T06:41:19Z"
+        },
+        {
+          "name": "Upload Lean dashboard previews (extension)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 24,
+          "started_at": "2026-11-29T06:41:19Z",
+          "completed_at": "2026-11-29T06:41:19Z"
+        },
+        {
+          "name": "Upload Playwright evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-11-29T06:41:19Z",
+          "completed_at": "2026-11-29T06:41:20Z"
+        },
+        {
+          "name": "Post Setup Playwright Node",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 47,
+          "started_at": "2026-11-29T06:41:20Z",
+          "completed_at": "2026-11-29T06:41:20Z"
+        },
+        {
+          "name": "Post Setup Bun",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 48,
+          "started_at": "2026-11-29T06:41:20Z",
+          "completed_at": "2026-11-29T06:41:20Z"
+        },
+        {
+          "name": "Post Setup request validator Node",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 49,
+          "started_at": "2026-11-29T06:41:20Z",
+          "completed_at": "2026-11-29T06:41:20Z"
+        },
+        {
+          "name": "Post Checkout repository",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 50,
+          "started_at": "2026-11-29T06:41:20Z",
+          "completed_at": "2026-11-29T06:41:20Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 51,
+          "started_at": "2026-11-29T06:41:20Z",
+          "completed_at": "2026-11-29T06:41:20Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/check-runs/141255746726",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000081986,
+      "runner_name": "GitHub Actions 1000081986",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141257746453,
+      "run_id": 46233968927,
+      "workflow_name": "test-ci",
+      "head_branch": "ci-run-linux-eng-ui-diagnostic-c18967f8",
+      "run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46233968927",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOU78kOs8AAAAg454oFQ",
+      "head_sha": "e38e4b8c8e7c2745d4f6b2a8ea88af64c2794270",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/jobs/141257746453",
+      "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46233968927/job/141257746453",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-29T06:41:22Z",
+      "started_at": "2026-11-29T06:41:24Z",
+      "completed_at": "2026-11-29T06:41:30Z",
+      "name": "cleanup",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T06:41:25Z",
+          "completed_at": "2026-11-29T06:41:25Z"
+        },
+        {
+          "name": "Delete the snapshot branch",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T06:41:25Z",
+          "completed_at": "2026-11-29T06:41:28Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T06:41:28Z",
+          "completed_at": "2026-11-29T06:41:28Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/check-runs/141257746453",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000082011,
+      "runner_name": "GitHub Actions 1000082011",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15299366672,
+      "node_id": "MDg6QXJ0aWZhY3QxNTI5OTM2NjY3Mg==",
+      "name": "playwright-ubuntu-24.04-1",
+      "size_in_bytes": 12793677,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15299366672",
+      "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15299366672/zip",
+      "expired": false,
+      "digest": "sha256:fb7de437ddd908c7eb6e1b56453280bdc36ff8a7c6ecad76cf98bf3a3467ff76",
+      "created_at": "2026-11-29T06:41:20Z",
+      "updated_at": "2026-11-29T06:41:20Z",
+      "expires_at": "2026-12-06T06:41:19Z",
+      "workflow_run": {
+        "id": 46233968927,
+        "repository_id": 1405035578,
+        "head_repository_id": 1405035578,
+        "head_branch": "ci-run-linux-eng-ui-diagnostic-c18967f8",
+        "head_sha": "e38e4b8c8e7c2745d4f6b2a8ea88af64c2794270"
+      }
+    }
+  ],
+  "artifactVerification": {
+    "sha256": "fb7de437ddd908c7eb6e1b56453280bdc36ff8a7c6ecad76cf98bf3a3467ff76",
+    "bytes": 12793677,
+    "matchedGitHubDigest": true
+  },
+  "request": {
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/performance/timeline/session-tab-switch-benchmark.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/performance/playwright.config.ts",
+      "benchmarkRenderer": "current"
+    },
+    "platform": "linux",
+    "arch": "x64",
+    "sha": "e38e4b8c8e7c2745d4f6b2a8ea88af64c2794270"
+  },
+  "stats": {
+    "startTime": "2026-11-29T06:34:25.004Z",
+    "duration": 413951.64,
+    "expected": 5,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  },
+  "cases": [
+    {
+      "id": "f8d56ef2b67b4ba3d936-2e46e61c1407a03ec59c",
+      "title": "benchmarks cold and hot session tab switching",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 21857,
+          "retry": 0,
+          "errors": [],
+          "startTime": "2026-11-29T06:35:02.042Z"
+        }
+      ],
+      "repeatEachIndex": 0
+    },
+    {
+      "id": "f8d56ef2b67b4ba3d936-681c23c1da2f3239f5b4",
+      "title": "benchmarks v2 session tab switching with and without the review pane",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 49523,
+          "retry": 0,
+          "errors": [],
+          "startTime": "2026-11-29T06:35:25.557Z"
+        }
+      ],
+      "repeatEachIndex": 0
+    },
+    {
+      "id": "f8d56ef2b67b4ba3d936-b13783081f2cb62c8d8d",
+      "title": "benchmarks cold and hot session tab switching",
+      "status": "unexpected",
+      "results": [
+        {
+          "status": "timedOut",
+          "duration": 180142,
+          "retry": 0,
+          "errors": [
+            {
+              "message": "\u001b[31mTest timeout of 180000ms exceeded.\u001b[39m"
+            },
+            {
+              "location": {
+                "file": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/performance/timeline/session-tab-switch-probe.ts",
+                "column": 16,
+                "line": 211
+              },
+              "message": "Error: page.evaluate: Target page, context or browser has been closed\n\n   at timeline/session-tab-switch-probe.ts:211\n\n  209 |     return await collectSessionSwitchResult(page)\n  210 |   } finally {\n> 211 |     await page.evaluate(() => {\n      |                ^\n  212 |       ;(window as Window & { __sessionSwitchProbe?: SessionSwitchProbe }).__sessionSwitchProbe?.stop()\n  213 |     })\n  214 |   }\n    at measureSessionSwitch (/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/performance/timeline/session-tab-switch-probe.ts:211:16)\n    at trial (/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/performance/timeline/session-tab-switch-benchmark.spec.ts:80:18)\n    at withBenchmarkPage (/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/performance/benchmark.ts:116:14)\n    at /home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/performance/timeline/session-tab-switch-benchmark.spec.ts:22:9"
+            }
+          ],
+          "startTime": "2026-11-29T06:36:15.958Z"
+        }
+      ],
+      "repeatEachIndex": 1
+    },
+    {
+      "id": "f8d56ef2b67b4ba3d936-a932b3e0987c298757f3",
+      "title": "benchmarks v2 session tab switching with and without the review pane",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 50261,
+          "retry": 0,
+          "errors": [],
+          "startTime": "2026-11-29T06:39:17.434Z"
+        }
+      ],
+      "repeatEachIndex": 1
+    },
+    {
+      "id": "f8d56ef2b67b4ba3d936-4533771fc439d9ed61da",
+      "title": "benchmarks cold and hot session tab switching",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 21310,
+          "retry": 0,
+          "errors": [],
+          "startTime": "2026-11-29T06:40:08.630Z"
+        }
+      ],
+      "repeatEachIndex": 2
+    },
+    {
+      "id": "f8d56ef2b67b4ba3d936-a2eb138a528a255d5870",
+      "title": "benchmarks v2 session tab switching with and without the review pane",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 48774,
+          "retry": 0,
+          "errors": [],
+          "startTime": "2026-11-29T06:40:30.024Z"
+        }
+      ],
+      "repeatEachIndex": 2
+    }
+  ],
+  "benchmarks": [
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "benchmarks cold and hot session tab switching",
+      "status": "passed",
+      "expectedStatus": "passed",
+      "retry": 0,
+      "repeatEachIndex": 0,
+      "context": {
+        "project": "chromium",
+        "platform": "linux"
+      },
+      "metrics": {
+        "results": {
+          "cold": [
+            {
+              "firstDestinationObservedMs": 154.60000000000582,
+              "firstCorrectObservedMs": 154.60000000000582,
+              "stableObservedMs": 209.19999999998254,
+              "wrongDestinationSamples": 0,
+              "blankSamples": 2,
+              "unknownSamples": 0,
+              "sourceSamples": 0,
+              "reviewFileHostMissingSamples": 0,
+              "reviewFileHostReplacedSamples": 0,
+              "reviewHeaders": [],
+              "reviewReplacedLevels": []
+            },
+            {
+              "firstDestinationObservedMs": 156.60000000000582,
+              "firstCorrectObservedMs": 156.60000000000582,
+              "stableObservedMs": 186,
+              "wrongDestinationSamples": 0,
+              "blankSamples": 1,
+              "unknownSamples": 0,
+              "sourceSamples": 0,
+              "reviewFileHostMissingSamples": 0,
+              "reviewFileHostReplacedSamples": 0,
+              "reviewHeaders": [],
+              "reviewReplacedLevels": []
+            },
+            {
+              "firstDestinationObservedMs": 126,
+              "firstCorrectObservedMs": 126,
+              "stableObservedMs": 173.10000000000582,
+              "wrongDestinationSamples": 0,
+              "blankSamples": 2,
+              "unknownSamples": 0,
+              "sourceSamples": 0,
+              "reviewFileHostMissingSamples": 0,
+              "reviewFileHostReplacedSamples": 0,
+              "reviewHeaders": [],
+              "reviewReplacedLevels": []
+            },
+            {
+              "firstDestinationObservedMs": 152.20000000001164,
+              "firstCorrectObservedMs": 152.20000000001164,
+              "stableObservedMs": 195.10000000000582,
+              "wrongDestinationSamples": 0,
+              "blankSamples": 2,
+              "unknownSamples": 0,
+              "sourceSamples": 0,
+              "reviewFileHostMissingSamples": 0,
+              "reviewFileHostReplacedSamples": 0,
+              "reviewHeaders": [],
+              "reviewReplacedLevels": []
+            },
+            {
+              "firstDestinationObservedMs": 153.29999999998836,
+              "firstCorrectObservedMs": 153.29999999998836,
+              "stableObservedMs": 233.29999999998836,
+              "wrongDestinationSamples": 0,
+              "blankSamples": 1,
+              "unknownSamples": 0,
+              "sourceSamples": 0,
+              "reviewFileHostMissingSamples": 0,
+              "reviewFileHostReplacedSamples": 0,
+              "reviewHeaders": [],
+              "reviewReplacedLevels": []
+            }
+          ],
+          "hot": [
+            {
+              "firstDestinationObservedMs": 64.89999999999418,
+              "firstCorrectObservedMs": 64.89999999999418,
+              "stableObservedMs": 118.69999999998254,
+              "wrongDestinationSamples": 0,
+              "blankSamples": 1,
+              "unknownSamples": 0,
+              "sourceSamples": 0,
+              "reviewFileHostMissingSamples": 0,
+              "reviewFileHostReplacedSamples": 0,
+              "reviewHeaders": [],
+              "reviewReplacedLevels": []
+            },
+            {
+              "firstDestinationObservedMs": 63.10000000000582,
+              "firstCorrectObservedMs": 63.10000000000582,
+              "stableObservedMs": 133.60000000000582,
+              "wrongDestinationSamples": 0,
+              "blankSamples": 2,
+              "unknownSamples": 0,
+              "sourceSamples": 0,
+              "reviewFileHostMissingSamples": 0,
+              "reviewFileHostReplacedSamples": 0,
+              "reviewHeaders": [],
+              "reviewReplacedLevels": []
+            },
+            {
+              "firstDestinationObservedMs": 81.79999999998836,
+              "firstCorrectObservedMs": 81.79999999998836,
+              "stableObservedMs": 133.20000000001164,
+              "wrongDestinationSamples": 0,
+              "blankSamples": 2,
+              "unknownSamples": 0,
+              "sourceSamples": 0,
+              "reviewFileHostMissingSamples": 0,
+              "reviewFileHostReplacedSamples": 0,
+              "reviewHeaders": [],
+              "reviewReplacedLevels": []
+            },
+            {
+              "firstDestinationObservedMs": 73.70000000001164,
+              "firstCorrectObservedMs": 73.70000000001164,
+              "stableObservedMs": 125.20000000001164,
+              "wrongDestinationSamples": 0,
+              "blankSamples": 2,
+              "unknownSamples": 0,
+              "sourceSamples": 0,
+              "reviewFileHostMissingSamples": 0,
+              "reviewFileHostReplacedSamples": 0,
+              "reviewHeaders": [],
+              "reviewReplacedLevels": []
+            },
+            {
+              "firstDestinationObservedMs": 77.5,
+              "firstCorrectObservedMs": 77.5,
+              "stableObservedMs": 133,
+              "wrongDestinationSamples": 0,
+              "blankSamples": 2,
+              "unknownSamples": 0,
+              "sourceSamples": 0,
+              "reviewFileHostMissingSamples": 0,
+              "reviewFileHostReplacedSamples": 0,
+              "reviewHeaders": [],
+              "reviewReplacedLevels": []
+            }
+          ]
+        },
+        "summary": {
+          "cold": {
+            "firstDestinationObservedMs": {
+              "min": 126,
+              "median": 153.29999999998836,
+              "max": 156.60000000000582,
+              "missing": 0
+            },
+            "firstCorrectObservedMs": {
+              "min": 126,
+              "median": 153.29999999998836,
+              "max": 156.60000000000582,
+              "missing": 0
+            },
+            "stableObservedMs": {
+              "min": 173.10000000000582,
+              "median": 195.10000000000582,
+              "max": 233.29999999998836,
+              "missing": 0
+            }
+          },
+          "hot": {
+            "firstDestinationObservedMs": {
+              "min": 63.10000000000582,
+              "median": 73.70000000001164,
+              "max": 81.79999999998836,
+              "missing": 0
+            },
+            "firstCorrectObservedMs": {
+              "min": 63.10000000000582,
+              "median": 73.70000000001164,
+              "max": 81.79999999998836,
+              "missing": 0
+            },
+            "stableObservedMs": {
+              "min": 118.69999999998254,
+              "median": 133,
+              "max": 133.60000000000582,
+              "missing": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "benchmarks v2 session tab switching with and without the review pane",
+      "status": "passed",
+      "expectedStatus": "passed",
+      "retry": 0,
+      "repeatEachIndex": 0,
+      "context": {
+        "project": "chromium",
+        "platform": "linux",
+        "runs": 5,
+        "reviewDiffs": 72
+      },
+      "metrics": {
+        "results": {
+          "closed": {
+            "cold": [
+              {
+                "firstDestinationObservedMs": 126,
+                "firstCorrectObservedMs": 126,
+                "stableObservedMs": 150.79999999998836,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 126.79999999998836,
+                "firstCorrectObservedMs": 126.79999999998836,
+                "stableObservedMs": 151.79999999998836,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 128.60000000000582,
+                "firstCorrectObservedMs": 128.60000000000582,
+                "stableObservedMs": 160.19999999998254,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 1,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 116.39999999999418,
+                "firstCorrectObservedMs": 116.39999999999418,
+                "stableObservedMs": 171.60000000000582,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 121.10000000000582,
+                "firstCorrectObservedMs": 121.10000000000582,
+                "stableObservedMs": 151,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [],
+                "reviewReplacedLevels": []
+              }
+            ],
+            "hot": [
+              {
+                "firstDestinationObservedMs": 73,
+                "firstCorrectObservedMs": 73,
+                "stableObservedMs": 122.79999999998836,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 75.09999999997672,
+                "firstCorrectObservedMs": 75.09999999997672,
+                "stableObservedMs": 122.39999999999418,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 74.79999999998836,
+                "firstCorrectObservedMs": 74.79999999998836,
+                "stableObservedMs": 135,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 63.40000000002328,
+                "firstCorrectObservedMs": 63.40000000002328,
+                "stableObservedMs": 124.80000000001746,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 1,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 65.89999999999418,
+                "firstCorrectObservedMs": 65.89999999999418,
+                "stableObservedMs": 120.89999999999418,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [],
+                "reviewReplacedLevels": []
+              }
+            ]
+          },
+          "open": {
+            "cold": [
+              {
+                "firstDestinationObservedMs": 136.10000000000582,
+                "firstCorrectObservedMs": 136.10000000000582,
+                "stableObservedMs": 226.5,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [
+                  "Mgenerated-000.tssrc/review/+3-3"
+                ],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 122,
+                "firstCorrectObservedMs": 122,
+                "stableObservedMs": 223,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [
+                  "Mgenerated-000.tssrc/review/+3-3"
+                ],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 117.29999999998836,
+                "firstCorrectObservedMs": 117.29999999998836,
+                "stableObservedMs": 219.19999999998254,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [
+                  "Mgenerated-000.tssrc/review/+3-3"
+                ],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 112.60000000000582,
+                "firstCorrectObservedMs": 112.60000000000582,
+                "stableObservedMs": 211.5,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [
+                  "Mgenerated-000.tssrc/review/+3-3"
+                ],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 113,
+                "firstCorrectObservedMs": 113,
+                "stableObservedMs": 211.79999999998836,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [
+                  "Mgenerated-000.tssrc/review/+3-3"
+                ],
+                "reviewReplacedLevels": []
+              }
+            ],
+            "hot": [
+              {
+                "firstDestinationObservedMs": 125,
+                "firstCorrectObservedMs": 125,
+                "stableObservedMs": 201.29999999998836,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [
+                  "Mgenerated-000.tssrc/review/+3-3"
+                ],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 76.39999999999418,
+                "firstCorrectObservedMs": 76.39999999999418,
+                "stableObservedMs": 123.60000000000582,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [
+                  "Mgenerated-000.tssrc/review/+3-3"
+                ],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 82.20000000001164,
+                "firstCorrectObservedMs": 82.20000000001164,
+                "stableObservedMs": 126.70000000001164,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [
+                  "Mgenerated-000.tssrc/review/+3-3"
+                ],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 58.19999999998254,
+                "firstCorrectObservedMs": 58.19999999998254,
+                "stableObservedMs": 124.69999999998254,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 1,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [
+                  "Mgenerated-000.tssrc/review/+3-3"
+                ],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 100.89999999999418,
+                "firstCorrectObservedMs": 100.89999999999418,
+                "stableObservedMs": 159.70000000001164,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [
+                  "Mgenerated-000.tssrc/review/+3-3"
+                ],
+                "reviewReplacedLevels": []
+              }
+            ]
+          }
+        },
+        "summary": {
+          "closed": {
+            "cold": {
+              "firstDestinationObservedMs": {
+                "min": 116.39999999999418,
+                "median": 126,
+                "max": 128.60000000000582,
+                "missing": 0
+              },
+              "firstCorrectObservedMs": {
+                "min": 116.39999999999418,
+                "median": 126,
+                "max": 128.60000000000582,
+                "missing": 0
+              },
+              "stableObservedMs": {
+                "min": 150.79999999998836,
+                "median": 151.79999999998836,
+                "max": 171.60000000000582,
+                "missing": 0
+              }
+            },
+            "hot": {
+              "firstDestinationObservedMs": {
+                "min": 63.40000000002328,
+                "median": 73,
+                "max": 75.09999999997672,
+                "missing": 0
+              },
+              "firstCorrectObservedMs": {
+                "min": 63.40000000002328,
+                "median": 73,
+                "max": 75.09999999997672,
+                "missing": 0
+              },
+              "stableObservedMs": {
+                "min": 120.89999999999418,
+                "median": 122.79999999998836,
+                "max": 135,
+                "missing": 0
+              }
+            }
+          },
+          "open": {
+            "cold": {
+              "firstDestinationObservedMs": {
+                "min": 112.60000000000582,
+                "median": 117.29999999998836,
+                "max": 136.10000000000582,
+                "missing": 0
+              },
+              "firstCorrectObservedMs": {
+                "min": 112.60000000000582,
+                "median": 117.29999999998836,
+                "max": 136.10000000000582,
+                "missing": 0
+              },
+              "stableObservedMs": {
+                "min": 211.5,
+                "median": 219.19999999998254,
+                "max": 226.5,
+                "missing": 0
+              }
+            },
+            "hot": {
+              "firstDestinationObservedMs": {
+                "min": 58.19999999998254,
+                "median": 82.20000000001164,
+                "max": 125,
+                "missing": 0
+              },
+              "firstCorrectObservedMs": {
+                "min": 58.19999999998254,
+                "median": 82.20000000001164,
+                "max": 125,
+                "missing": 0
+              },
+              "stableObservedMs": {
+                "min": 123.60000000000582,
+                "median": 126.70000000001164,
+                "max": 201.29999999998836,
+                "missing": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "benchmarks cold and hot session tab switching",
+      "status": "failed",
+      "expectedStatus": "passed",
+      "retry": 0,
+      "repeatEachIndex": 1,
+      "context": {
+        "project": "chromium",
+        "platform": "linux"
+      },
+      "metrics": null,
+      "error": "Benchmark did not report metrics"
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "benchmarks v2 session tab switching with and without the review pane",
+      "status": "passed",
+      "expectedStatus": "passed",
+      "retry": 0,
+      "repeatEachIndex": 1,
+      "context": {
+        "project": "chromium",
+        "platform": "linux",
+        "runs": 5,
+        "reviewDiffs": 72
+      },
+      "metrics": {
+        "results": {
+          "closed": {
+            "cold": [
+              {
+                "firstDestinationObservedMs": 136.29999999998836,
+                "firstCorrectObservedMs": 136.29999999998836,
+                "stableObservedMs": 194.29999999998836,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 124.40000000002328,
+                "firstCorrectObservedMs": 124.40000000002328,
+                "stableObservedMs": 176.29999999998836,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 130,
+                "firstCorrectObservedMs": 130,
+                "stableObservedMs": 180.40000000002328,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 1,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 126.20000000001164,
+                "firstCorrectObservedMs": 126.20000000001164,
+                "stableObservedMs": 161.80000000004657,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 128.40000000002328,
+                "firstCorrectObservedMs": 128.40000000002328,
+                "stableObservedMs": 187.70000000001164,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [],
+                "reviewReplacedLevels": []
+              }
+            ],
+            "hot": [
+              {
+                "firstDestinationObservedMs": 71.60000000003492,
+                "firstCorrectObservedMs": 71.60000000003492,
+                "stableObservedMs": 129.30000000004657,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 65.70000000001164,
+                "firstCorrectObservedMs": 65.70000000001164,
+                "stableObservedMs": 136.80000000004657,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 1,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 63.59999999997672,
+                "firstCorrectObservedMs": 63.59999999997672,
+                "stableObservedMs": 138.79999999998836,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 69.70000000001164,
+                "firstCorrectObservedMs": 69.70000000001164,
+                "stableObservedMs": 134.79999999998836,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 78.5,
+                "firstCorrectObservedMs": 78.5,
+                "stableObservedMs": 131.79999999998836,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [],
+                "reviewReplacedLevels": []
+              }
+            ]
+          },
+          "open": {
+            "cold": [
+              {
+                "firstDestinationObservedMs": 113.5,
+                "firstCorrectObservedMs": 113.5,
+                "stableObservedMs": 223.59999999997672,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [
+                  "Mgenerated-000.tssrc/review/+3-3"
+                ],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 136.79999999998836,
+                "firstCorrectObservedMs": 136.79999999998836,
+                "stableObservedMs": 234.5,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 1,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [
+                  "Mgenerated-000.tssrc/review/+3-3"
+                ],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 126.20000000001164,
+                "firstCorrectObservedMs": 126.20000000001164,
+                "stableObservedMs": 235.59999999997672,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [
+                  "Mgenerated-000.tssrc/review/+3-3"
+                ],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 103.90000000002328,
+                "firstCorrectObservedMs": 103.90000000002328,
+                "stableObservedMs": 156.60000000003492,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [
+                  "Mgenerated-000.tssrc/review/+3-3"
+                ],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 124.79999999998836,
+                "firstCorrectObservedMs": 124.79999999998836,
+                "stableObservedMs": 225.79999999998836,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [
+                  "Mgenerated-000.tssrc/review/+3-3"
+                ],
+                "reviewReplacedLevels": []
+              }
+            ],
+            "hot": [
+              {
+                "firstDestinationObservedMs": 95.40000000002328,
+                "firstCorrectObservedMs": 95.40000000002328,
+                "stableObservedMs": 150.90000000002328,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [
+                  "Mgenerated-000.tssrc/review/+3-3"
+                ],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 72.20000000001164,
+                "firstCorrectObservedMs": 72.20000000001164,
+                "stableObservedMs": 135.29999999998836,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 1,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [
+                  "Mgenerated-000.tssrc/review/+3-3"
+                ],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 107.89999999996508,
+                "firstCorrectObservedMs": 107.89999999996508,
+                "stableObservedMs": 153.89999999996508,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 1,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [
+                  "Mgenerated-000.tssrc/review/+3-3"
+                ],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 85.20000000001164,
+                "firstCorrectObservedMs": 85.20000000001164,
+                "stableObservedMs": 124.70000000001164,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [
+                  "Mgenerated-000.tssrc/review/+3-3"
+                ],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 85.79999999998836,
+                "firstCorrectObservedMs": 85.79999999998836,
+                "stableObservedMs": 143.79999999998836,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [
+                  "Mgenerated-000.tssrc/review/+3-3"
+                ],
+                "reviewReplacedLevels": []
+              }
+            ]
+          }
+        },
+        "summary": {
+          "closed": {
+            "cold": {
+              "firstDestinationObservedMs": {
+                "min": 124.40000000002328,
+                "median": 128.40000000002328,
+                "max": 136.29999999998836,
+                "missing": 0
+              },
+              "firstCorrectObservedMs": {
+                "min": 124.40000000002328,
+                "median": 128.40000000002328,
+                "max": 136.29999999998836,
+                "missing": 0
+              },
+              "stableObservedMs": {
+                "min": 161.80000000004657,
+                "median": 180.40000000002328,
+                "max": 194.29999999998836,
+                "missing": 0
+              }
+            },
+            "hot": {
+              "firstDestinationObservedMs": {
+                "min": 63.59999999997672,
+                "median": 69.70000000001164,
+                "max": 78.5,
+                "missing": 0
+              },
+              "firstCorrectObservedMs": {
+                "min": 63.59999999997672,
+                "median": 69.70000000001164,
+                "max": 78.5,
+                "missing": 0
+              },
+              "stableObservedMs": {
+                "min": 129.30000000004657,
+                "median": 134.79999999998836,
+                "max": 138.79999999998836,
+                "missing": 0
+              }
+            }
+          },
+          "open": {
+            "cold": {
+              "firstDestinationObservedMs": {
+                "min": 103.90000000002328,
+                "median": 124.79999999998836,
+                "max": 136.79999999998836,
+                "missing": 0
+              },
+              "firstCorrectObservedMs": {
+                "min": 103.90000000002328,
+                "median": 124.79999999998836,
+                "max": 136.79999999998836,
+                "missing": 0
+              },
+              "stableObservedMs": {
+                "min": 156.60000000003492,
+                "median": 225.79999999998836,
+                "max": 235.59999999997672,
+                "missing": 0
+              }
+            },
+            "hot": {
+              "firstDestinationObservedMs": {
+                "min": 72.20000000001164,
+                "median": 85.79999999998836,
+                "max": 107.89999999996508,
+                "missing": 0
+              },
+              "firstCorrectObservedMs": {
+                "min": 72.20000000001164,
+                "median": 85.79999999998836,
+                "max": 107.89999999996508,
+                "missing": 0
+              },
+              "stableObservedMs": {
+                "min": 124.70000000001164,
+                "median": 143.79999999998836,
+                "max": 153.89999999996508,
+                "missing": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "benchmarks cold and hot session tab switching",
+      "status": "passed",
+      "expectedStatus": "passed",
+      "retry": 0,
+      "repeatEachIndex": 2,
+      "context": {
+        "project": "chromium",
+        "platform": "linux"
+      },
+      "metrics": {
+        "results": {
+          "cold": [
+            {
+              "firstDestinationObservedMs": 169.90000000002328,
+              "firstCorrectObservedMs": 169.90000000002328,
+              "stableObservedMs": 210.10000000003492,
+              "wrongDestinationSamples": 0,
+              "blankSamples": 1,
+              "unknownSamples": 0,
+              "sourceSamples": 0,
+              "reviewFileHostMissingSamples": 0,
+              "reviewFileHostReplacedSamples": 0,
+              "reviewHeaders": [],
+              "reviewReplacedLevels": []
+            },
+            {
+              "firstDestinationObservedMs": 145.90000000002328,
+              "firstCorrectObservedMs": 145.90000000002328,
+              "stableObservedMs": 199.40000000002328,
+              "wrongDestinationSamples": 0,
+              "blankSamples": 2,
+              "unknownSamples": 0,
+              "sourceSamples": 0,
+              "reviewFileHostMissingSamples": 0,
+              "reviewFileHostReplacedSamples": 0,
+              "reviewHeaders": [],
+              "reviewReplacedLevels": []
+            },
+            {
+              "firstDestinationObservedMs": 130,
+              "firstCorrectObservedMs": 130,
+              "stableObservedMs": 175.70000000001164,
+              "wrongDestinationSamples": 0,
+              "blankSamples": 2,
+              "unknownSamples": 0,
+              "sourceSamples": 0,
+              "reviewFileHostMissingSamples": 0,
+              "reviewFileHostReplacedSamples": 0,
+              "reviewHeaders": [],
+              "reviewReplacedLevels": []
+            },
+            {
+              "firstDestinationObservedMs": 126.89999999996508,
+              "firstCorrectObservedMs": 126.89999999996508,
+              "stableObservedMs": 181.70000000001164,
+              "wrongDestinationSamples": 0,
+              "blankSamples": 2,
+              "unknownSamples": 0,
+              "sourceSamples": 0,
+              "reviewFileHostMissingSamples": 0,
+              "reviewFileHostReplacedSamples": 0,
+              "reviewHeaders": [],
+              "reviewReplacedLevels": []
+            },
+            {
+              "firstDestinationObservedMs": 153.5,
+              "firstCorrectObservedMs": 153.5,
+              "stableObservedMs": 195.89999999996508,
+              "wrongDestinationSamples": 0,
+              "blankSamples": 2,
+              "unknownSamples": 0,
+              "sourceSamples": 0,
+              "reviewFileHostMissingSamples": 0,
+              "reviewFileHostReplacedSamples": 0,
+              "reviewHeaders": [],
+              "reviewReplacedLevels": []
+            }
+          ],
+          "hot": [
+            {
+              "firstDestinationObservedMs": 74.70000000001164,
+              "firstCorrectObservedMs": 74.70000000001164,
+              "stableObservedMs": 126.89999999996508,
+              "wrongDestinationSamples": 0,
+              "blankSamples": 1,
+              "unknownSamples": 0,
+              "sourceSamples": 0,
+              "reviewFileHostMissingSamples": 0,
+              "reviewFileHostReplacedSamples": 0,
+              "reviewHeaders": [],
+              "reviewReplacedLevels": []
+            },
+            {
+              "firstDestinationObservedMs": 75.59999999997672,
+              "firstCorrectObservedMs": 75.59999999997672,
+              "stableObservedMs": 134.20000000001164,
+              "wrongDestinationSamples": 0,
+              "blankSamples": 2,
+              "unknownSamples": 0,
+              "sourceSamples": 0,
+              "reviewFileHostMissingSamples": 0,
+              "reviewFileHostReplacedSamples": 0,
+              "reviewHeaders": [],
+              "reviewReplacedLevels": []
+            },
+            {
+              "firstDestinationObservedMs": 48.899999999965075,
+              "firstCorrectObservedMs": 48.899999999965075,
+              "stableObservedMs": 97,
+              "wrongDestinationSamples": 0,
+              "blankSamples": 1,
+              "unknownSamples": 0,
+              "sourceSamples": 0,
+              "reviewFileHostMissingSamples": 0,
+              "reviewFileHostReplacedSamples": 0,
+              "reviewHeaders": [],
+              "reviewReplacedLevels": []
+            },
+            {
+              "firstDestinationObservedMs": 77.70000000001164,
+              "firstCorrectObservedMs": 77.70000000001164,
+              "stableObservedMs": 139.70000000001164,
+              "wrongDestinationSamples": 0,
+              "blankSamples": 2,
+              "unknownSamples": 0,
+              "sourceSamples": 0,
+              "reviewFileHostMissingSamples": 0,
+              "reviewFileHostReplacedSamples": 0,
+              "reviewHeaders": [],
+              "reviewReplacedLevels": []
+            },
+            {
+              "firstDestinationObservedMs": 74.10000000003492,
+              "firstCorrectObservedMs": 74.10000000003492,
+              "stableObservedMs": 137.90000000002328,
+              "wrongDestinationSamples": 0,
+              "blankSamples": 2,
+              "unknownSamples": 0,
+              "sourceSamples": 0,
+              "reviewFileHostMissingSamples": 0,
+              "reviewFileHostReplacedSamples": 0,
+              "reviewHeaders": [],
+              "reviewReplacedLevels": []
+            }
+          ]
+        },
+        "summary": {
+          "cold": {
+            "firstDestinationObservedMs": {
+              "min": 126.89999999996508,
+              "median": 145.90000000002328,
+              "max": 169.90000000002328,
+              "missing": 0
+            },
+            "firstCorrectObservedMs": {
+              "min": 126.89999999996508,
+              "median": 145.90000000002328,
+              "max": 169.90000000002328,
+              "missing": 0
+            },
+            "stableObservedMs": {
+              "min": 175.70000000001164,
+              "median": 195.89999999996508,
+              "max": 210.10000000003492,
+              "missing": 0
+            }
+          },
+          "hot": {
+            "firstDestinationObservedMs": {
+              "min": 48.899999999965075,
+              "median": 74.70000000001164,
+              "max": 77.70000000001164,
+              "missing": 0
+            },
+            "firstCorrectObservedMs": {
+              "min": 48.899999999965075,
+              "median": 74.70000000001164,
+              "max": 77.70000000001164,
+              "missing": 0
+            },
+            "stableObservedMs": {
+              "min": 97,
+              "median": 134.20000000001164,
+              "max": 139.70000000001164,
+              "missing": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "benchmarks v2 session tab switching with and without the review pane",
+      "status": "passed",
+      "expectedStatus": "passed",
+      "retry": 0,
+      "repeatEachIndex": 2,
+      "context": {
+        "project": "chromium",
+        "platform": "linux",
+        "runs": 5,
+        "reviewDiffs": 72
+      },
+      "metrics": {
+        "results": {
+          "closed": {
+            "cold": [
+              {
+                "firstDestinationObservedMs": 124.09999999997672,
+                "firstCorrectObservedMs": 124.09999999997672,
+                "stableObservedMs": 179.09999999997672,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 129.79999999998836,
+                "firstCorrectObservedMs": 129.79999999998836,
+                "stableObservedMs": 170.09999999997672,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 1,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 129.20000000001164,
+                "firstCorrectObservedMs": 129.20000000001164,
+                "stableObservedMs": 158.40000000002328,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 135.19999999995343,
+                "firstCorrectObservedMs": 135.19999999995343,
+                "stableObservedMs": 167.09999999997672,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 110.29999999998836,
+                "firstCorrectObservedMs": 110.29999999998836,
+                "stableObservedMs": 167.09999999997672,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [],
+                "reviewReplacedLevels": []
+              }
+            ],
+            "hot": [
+              {
+                "firstDestinationObservedMs": 70.29999999998836,
+                "firstCorrectObservedMs": 70.29999999998836,
+                "stableObservedMs": 123.29999999998836,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 75.69999999995343,
+                "firstCorrectObservedMs": 75.69999999995343,
+                "stableObservedMs": 122.79999999998836,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 84.39999999996508,
+                "firstCorrectObservedMs": 84.39999999996508,
+                "stableObservedMs": 128.09999999997672,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 1,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 62.79999999998836,
+                "firstCorrectObservedMs": 62.79999999998836,
+                "stableObservedMs": 124.70000000001164,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 71.79999999998836,
+                "firstCorrectObservedMs": 71.79999999998836,
+                "stableObservedMs": 127.40000000002328,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [],
+                "reviewReplacedLevels": []
+              }
+            ]
+          },
+          "open": {
+            "cold": [
+              {
+                "firstDestinationObservedMs": 139.70000000001164,
+                "firstCorrectObservedMs": 139.70000000001164,
+                "stableObservedMs": 248,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [
+                  "Mgenerated-000.tssrc/review/+3-3"
+                ],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 118,
+                "firstCorrectObservedMs": 118,
+                "stableObservedMs": 222.90000000002328,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [
+                  "Mgenerated-000.tssrc/review/+3-3"
+                ],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 113.29999999998836,
+                "firstCorrectObservedMs": 113.29999999998836,
+                "stableObservedMs": 231.59999999997672,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [
+                  "Mgenerated-000.tssrc/review/+3-3"
+                ],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 129.09999999997672,
+                "firstCorrectObservedMs": 129.09999999997672,
+                "stableObservedMs": 237.89999999996508,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [
+                  "Mgenerated-000.tssrc/review/+3-3"
+                ],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 141.70000000001164,
+                "firstCorrectObservedMs": 141.70000000001164,
+                "stableObservedMs": 246.30000000004657,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 1,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [
+                  "Mgenerated-000.tssrc/review/+3-3"
+                ],
+                "reviewReplacedLevels": []
+              }
+            ],
+            "hot": [
+              {
+                "firstDestinationObservedMs": 94.70000000001164,
+                "firstCorrectObservedMs": 94.70000000001164,
+                "stableObservedMs": 134.40000000002328,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [
+                  "Mgenerated-000.tssrc/review/+3-3"
+                ],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 101.79999999993015,
+                "firstCorrectObservedMs": 101.79999999993015,
+                "stableObservedMs": 153.59999999997672,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [
+                  "Mgenerated-000.tssrc/review/+3-3"
+                ],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 91.40000000002328,
+                "firstCorrectObservedMs": 91.40000000002328,
+                "stableObservedMs": 143,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [
+                  "Mgenerated-000.tssrc/review/+3-3"
+                ],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 89.39999999990687,
+                "firstCorrectObservedMs": 89.39999999990687,
+                "stableObservedMs": 147.89999999990687,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 2,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [
+                  "Mgenerated-000.tssrc/review/+3-3"
+                ],
+                "reviewReplacedLevels": []
+              },
+              {
+                "firstDestinationObservedMs": 109.59999999997672,
+                "firstCorrectObservedMs": 109.59999999997672,
+                "stableObservedMs": 158.90000000002328,
+                "wrongDestinationSamples": 0,
+                "blankSamples": 1,
+                "unknownSamples": 0,
+                "sourceSamples": 0,
+                "reviewFileHostMissingSamples": 0,
+                "reviewFileHostReplacedSamples": 0,
+                "reviewHeaders": [
+                  "Mgenerated-000.tssrc/review/+3-3"
+                ],
+                "reviewReplacedLevels": []
+              }
+            ]
+          }
+        },
+        "summary": {
+          "closed": {
+            "cold": {
+              "firstDestinationObservedMs": {
+                "min": 110.29999999998836,
+                "median": 129.20000000001164,
+                "max": 135.19999999995343,
+                "missing": 0
+              },
+              "firstCorrectObservedMs": {
+                "min": 110.29999999998836,
+                "median": 129.20000000001164,
+                "max": 135.19999999995343,
+                "missing": 0
+              },
+              "stableObservedMs": {
+                "min": 158.40000000002328,
+                "median": 167.09999999997672,
+                "max": 179.09999999997672,
+                "missing": 0
+              }
+            },
+            "hot": {
+              "firstDestinationObservedMs": {
+                "min": 62.79999999998836,
+                "median": 71.79999999998836,
+                "max": 84.39999999996508,
+                "missing": 0
+              },
+              "firstCorrectObservedMs": {
+                "min": 62.79999999998836,
+                "median": 71.79999999998836,
+                "max": 84.39999999996508,
+                "missing": 0
+              },
+              "stableObservedMs": {
+                "min": 122.79999999998836,
+                "median": 124.70000000001164,
+                "max": 128.09999999997672,
+                "missing": 0
+              }
+            }
+          },
+          "open": {
+            "cold": {
+              "firstDestinationObservedMs": {
+                "min": 113.29999999998836,
+                "median": 129.09999999997672,
+                "max": 141.70000000001164,
+                "missing": 0
+              },
+              "firstCorrectObservedMs": {
+                "min": 113.29999999998836,
+                "median": 129.09999999997672,
+                "max": 141.70000000001164,
+                "missing": 0
+              },
+              "stableObservedMs": {
+                "min": 222.90000000002328,
+                "median": 237.89999999996508,
+                "max": 248,
+                "missing": 0
+              }
+            },
+            "hot": {
+              "firstDestinationObservedMs": {
+                "min": 89.39999999990687,
+                "median": 94.70000000001164,
+                "max": 109.59999999997672,
+                "missing": 0
+              },
+              "firstCorrectObservedMs": {
+                "min": 89.39999999990687,
+                "median": 94.70000000001164,
+                "max": 109.59999999997672,
+                "missing": 0
+              },
+              "stableObservedMs": {
+                "min": 134.40000000002328,
+                "median": 147.89999999990687,
+                "max": 158.90000000002328,
+                "missing": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "pages": [
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-cold-0",
+      "test": "benchmarks cold and hot session tab switching",
+      "retry": 0,
+      "repeatEachIndex": 0,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-cold-1",
+      "test": "benchmarks cold and hot session tab switching",
+      "retry": 0,
+      "repeatEachIndex": 0,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-cold-2",
+      "test": "benchmarks cold and hot session tab switching",
+      "retry": 0,
+      "repeatEachIndex": 0,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-cold-3",
+      "test": "benchmarks cold and hot session tab switching",
+      "retry": 0,
+      "repeatEachIndex": 0,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-cold-4",
+      "test": "benchmarks cold and hot session tab switching",
+      "retry": 0,
+      "repeatEachIndex": 0,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-hot-0",
+      "test": "benchmarks cold and hot session tab switching",
+      "retry": 0,
+      "repeatEachIndex": 0,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-hot-1",
+      "test": "benchmarks cold and hot session tab switching",
+      "retry": 0,
+      "repeatEachIndex": 0,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-hot-2",
+      "test": "benchmarks cold and hot session tab switching",
+      "retry": 0,
+      "repeatEachIndex": 0,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-hot-3",
+      "test": "benchmarks cold and hot session tab switching",
+      "retry": 0,
+      "repeatEachIndex": 0,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-hot-4",
+      "test": "benchmarks cold and hot session tab switching",
+      "retry": 0,
+      "repeatEachIndex": 0,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-closed-cold-0",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 0,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-closed-cold-1",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 0,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-closed-cold-2",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 0,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-closed-cold-3",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 0,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-closed-cold-4",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 0,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-closed-hot-0",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 0,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-closed-hot-1",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 0,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-closed-hot-2",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 0,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-closed-hot-3",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 0,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-closed-hot-4",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 0,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-open-cold-0",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 0,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-open-cold-1",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 0,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-open-cold-2",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 0,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-open-cold-3",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 0,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-open-cold-4",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 0,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-open-hot-0",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 0,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-open-hot-1",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 0,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-open-hot-2",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 0,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-open-hot-3",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 0,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-open-hot-4",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 0,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-cold-0",
+      "test": "benchmarks cold and hot session tab switching",
+      "retry": 0,
+      "repeatEachIndex": 1,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-cold-1",
+      "test": "benchmarks cold and hot session tab switching",
+      "retry": 0,
+      "repeatEachIndex": 1,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-cold-2",
+      "test": "benchmarks cold and hot session tab switching",
+      "retry": 0,
+      "repeatEachIndex": 1,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-closed-cold-0",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 1,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-closed-cold-1",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 1,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-closed-cold-2",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 1,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-closed-cold-3",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 1,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-closed-cold-4",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 1,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-closed-hot-0",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 1,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-closed-hot-1",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 1,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-closed-hot-2",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 1,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-closed-hot-3",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 1,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-closed-hot-4",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 1,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-open-cold-0",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 1,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-open-cold-1",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 1,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-open-cold-2",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 1,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-open-cold-3",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 1,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-open-cold-4",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 1,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-open-hot-0",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 1,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-open-hot-1",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 1,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-open-hot-2",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 1,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-open-hot-3",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 1,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-open-hot-4",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 1,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-cold-0",
+      "test": "benchmarks cold and hot session tab switching",
+      "retry": 0,
+      "repeatEachIndex": 2,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-cold-1",
+      "test": "benchmarks cold and hot session tab switching",
+      "retry": 0,
+      "repeatEachIndex": 2,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-cold-2",
+      "test": "benchmarks cold and hot session tab switching",
+      "retry": 0,
+      "repeatEachIndex": 2,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-cold-3",
+      "test": "benchmarks cold and hot session tab switching",
+      "retry": 0,
+      "repeatEachIndex": 2,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-cold-4",
+      "test": "benchmarks cold and hot session tab switching",
+      "retry": 0,
+      "repeatEachIndex": 2,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-hot-0",
+      "test": "benchmarks cold and hot session tab switching",
+      "retry": 0,
+      "repeatEachIndex": 2,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-hot-1",
+      "test": "benchmarks cold and hot session tab switching",
+      "retry": 0,
+      "repeatEachIndex": 2,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-hot-2",
+      "test": "benchmarks cold and hot session tab switching",
+      "retry": 0,
+      "repeatEachIndex": 2,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-hot-3",
+      "test": "benchmarks cold and hot session tab switching",
+      "retry": 0,
+      "repeatEachIndex": 2,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-hot-4",
+      "test": "benchmarks cold and hot session tab switching",
+      "retry": 0,
+      "repeatEachIndex": 2,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-closed-cold-0",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 2,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-closed-cold-1",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 2,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-closed-cold-2",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 2,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-closed-cold-3",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 2,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-closed-cold-4",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 2,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-closed-hot-0",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 2,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-closed-hot-1",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 2,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-closed-hot-2",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 2,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-closed-hot-3",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 2,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-closed-hot-4",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 2,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-open-cold-0",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 2,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-open-cold-1",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 2,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-open-cold-2",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 2,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-open-cold-3",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 2,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-open-cold-4",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 2,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-open-hot-0",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 2,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-open-hot-1",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 2,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-open-hot-2",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 2,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-open-hot-3",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 2,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "runID": "2026-11-29T06-34-24-812Z-3917",
+      "name": "session-tab-switch-v2-open-hot-4",
+      "test": "benchmarks v2 session tab switching with and without the review pane",
+      "retry": 0,
+      "repeatEachIndex": 2,
+      "context": {
+        "platform": "linux",
+        "selectorTrace": false
+      },
+      "navigations": [
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_source",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+        "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target"
+      ]
+    }
+  ],
+  "expectedTrials": 90,
+  "reportedTrials": 80,
+  "missingTrials": 10,
+  "allRetriesZero": true,
+  "stability": {
+    "schemaVersion": 1,
+    "result": "failed",
+    "admitted": false,
+    "executed": 6,
+    "skipped": 0,
+    "flaky": 0,
+    "retried": 0,
+    "attempts": 6,
+    "unapproved": [],
+    "cases": [
+      {
+        "id": "f8d56ef2b67b4ba3d936-2e46e61c1407a03ec59c",
+        "file": "e2e/performance/timeline/session-tab-switch-benchmark.spec.ts",
+        "title": "benchmarks cold and hot session tab switching",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "f8d56ef2b67b4ba3d936-681c23c1da2f3239f5b4",
+        "file": "e2e/performance/timeline/session-tab-switch-benchmark.spec.ts",
+        "title": "benchmarks v2 session tab switching with and without the review pane",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "f8d56ef2b67b4ba3d936-b13783081f2cb62c8d8d",
+        "file": "e2e/performance/timeline/session-tab-switch-benchmark.spec.ts",
+        "title": "benchmarks cold and hot session tab switching",
+        "critical": false,
+        "outcome": "unexpected",
+        "attempts": 1
+      },
+      {
+        "id": "f8d56ef2b67b4ba3d936-a932b3e0987c298757f3",
+        "file": "e2e/performance/timeline/session-tab-switch-benchmark.spec.ts",
+        "title": "benchmarks v2 session tab switching with and without the review pane",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "f8d56ef2b67b4ba3d936-4533771fc439d9ed61da",
+        "file": "e2e/performance/timeline/session-tab-switch-benchmark.spec.ts",
+        "title": "benchmarks cold and hot session tab switching",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      },
+      {
+        "id": "f8d56ef2b67b4ba3d936-a2eb138a528a255d5870",
+        "file": "e2e/performance/timeline/session-tab-switch-benchmark.spec.ts",
+        "title": "benchmarks v2 session tab switching with and without the review pane",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      }
+    ],
+    "sourceSha": "e38e4b8c8e7c2745d4f6b2a8ea88af64c2794270",
+    "runId": 46233968927,
+    "runAttempt": 1,
+    "shard": "local"
+  },
+  "capturedStallEvents": [
+    {
+      "archive": "packages/app-shell/e2e/test-results/performance/timeline-session-tab-switc-bf94c-d-hot-session-tab-switching-chromium-repeat1/trace.zip",
+      "archiveSha256": "0bd36f1f49a18c5e8f8c35c999ee03178e9840251b56a102b4ab278abc02f84d",
+      "member": "2-trace.trace",
+      "event": {
+        "type": "console",
+        "messageType": "log",
+        "text": "BENCHMARK_STALL_DIAGNOSTIC {\"href\":\"/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target\",\"actualHref\":\"/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target\",\"lastID\":\"msg_user_smoke_0071\",\"started\":true,\"elapsedSinceClick\":1807.1999999999825,\"sampleCount\":87,\"firstSamples\":[{\"observedAtMs\":28.39999999999418,\"destination\":[],\"source\":[],\"hasVisibleRows\":false,\"last\":false,\"bottomAnchorRequired\":true},{\"observedAtMs\":154.79999999998836,\"destination\":[\"msg_user_smoke_0071\",\"msg_user_smoke_0071\"],\"source\":[],\"hasVisibleRows\":true,\"last\":true,\"bottomAnchorRequired\":true,\"bottomErrorPx\":0},{\"observedAtMs\":177.09999999997672,\"destination\":[\"msg_user_smoke_0071\",\"msg_user_smoke_0071\"],\"source\":[],\"hasVisibleRows\":true,\"last\":true,\"bottomAnchorRequired\":true,\"bottomErrorPx\":45}],\"lastSamples\":[{\"observedAtMs\":1718.2999999999884,\"destination\":[\"msg_user_smoke_0071\",\"msg_user_smoke_0071\"],\"source\":[],\"hasVisibleRows\":true,\"last\":true,\"bottomAnchorRequired\":true,\"bottomErrorPx\":45},{\"observedAtMs\":1734.8999999999942,\"destination\":[\"msg_user_smoke_0071\",\"msg_user_smoke_0071\"],\"source\":[],\"hasVisibleRows\":true,\"last\":true,\"bottomAnchorRequired\":true,\"bottomErrorPx\":45},{\"observedAtMs\":1751.5999999999767,\"destination\":[\"msg_user_smoke_0071\",\"msg_user_smoke_0071\"],\"source\":[],\"hasVisibleRows\":true,\"last\":true,\"bottomAnchorRequired\":true,\"bottomErrorPx\":45},{\"observedAtMs\":1768.1999999999825,\"destination\":[\"msg_user_smoke_0071\",\"msg_user_smoke_0071\"],\"source\":[],\"hasVisibleRows\":true,\"last\":true,\"bottomAnchorRequired\":true,\"bottomErrorPx\":45},{\"observedAtMs\":1784.8999999999942,\"destination\":[\"msg_user_smoke_0071\",\"msg_user_smoke_0071\"],\"source\":[],\"hasVisibleRows\":true,\"last\":true,\"bottomAnchorRequired\":true,\"bottomErrorPx\":45},{\"observedAtMs\":1801.5999999999767,\"destination\":[\"msg_user_smoke_0071\",\"msg_user_smoke_0071\"],\"source\":[],\"hasVisibleRows\":true,\"last\":true,\"bottomAnchorRequired\":true,\"bottomErrorPx\":45}],\"viewport\":{\"scrollTop\":3580,\"scrollHeight\":4096,\"clientHeight\":471,\"top\":115,\"bottom\":586},\"spacer\":{\"top\":567,\"bottom\":631},\"visible\":[{\"id\":\"msg_user_smoke_0071\",\"top\":70,\"bottom\":294},{\"id\":\"msg_user_smoke_0071\",\"top\":294,\"bottom\":567}],\"timelineViewportCount\":1}",
+        "args": [
+          {
+            "preview": "BENCHMARK_STALL_DIAGNOSTIC {\"href\":\"/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target\",\"actualHref\":\"/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target\",\"lastID\":\"msg_user_smoke_0071\",\"started\":true,\"elapsedSinceClick\":1807.1999999999825,\"sampleCount\":87,\"firstSamples\":[{\"observedAtMs\":28.39999999999418,\"destination\":[],\"source\":[],\"hasVisibleRows\":false,\"last\":false,\"bottomAnchorRequired\":true},{\"observedAtMs\":154.79999999998836,\"destination\":[\"msg_user_smoke_0071\",\"msg_user_smoke_0071\"],\"source\":[],\"hasVisibleRows\":true,\"last\":true,\"bottomAnchorRequired\":true,\"bottomErrorPx\":0},{\"observedAtMs\":177.09999999997672,\"destination\":[\"msg_user_smoke_0071\",\"msg_user_smoke_0071\"],\"source\":[],\"hasVisibleRows\":true,\"last\":true,\"bottomAnchorRequired\":true,\"bottomErrorPx\":45}],\"lastSamples\":[{\"observedAtMs\":1718.2999999999884,\"destination\":[\"msg_user_smoke_0071\",\"msg_user_smoke_0071\"],\"source\":[],\"hasVisibleRows\":true,\"last\":true,\"bottomAnchorRequired\":true,\"bottomErrorPx\":45},{\"observedAtMs\":1734.8999999999942,\"destination\":[\"msg_user_smoke_0071\",\"msg_user_smoke_0071\"],\"source\":[],\"hasVisibleRows\":true,\"last\":true,\"bottomAnchorRequired\":true,\"bottomErrorPx\":45},{\"observedAtMs\":1751.5999999999767,\"destination\":[\"msg_user_smoke_0071\",\"msg_user_smoke_0071\"],\"source\":[],\"hasVisibleRows\":true,\"last\":true,\"bottomAnchorRequired\":true,\"bottomErrorPx\":45},{\"observedAtMs\":1768.1999999999825,\"destination\":[\"msg_user_smoke_0071\",\"msg_user_smoke_0071\"],\"source\":[],\"hasVisibleRows\":true,\"last\":true,\"bottomAnchorRequired\":true,\"bottomErrorPx\":45},{\"observedAtMs\":1784.8999999999942,\"destination\":[\"msg_user_smoke_0071\",\"msg_user_smoke_0071\"],\"source\":[],\"hasVisibleRows\":true,\"last\":true,\"bottomAnchorRequired\":true,\"bottomErrorPx\":45},{\"observedAtMs\":1801.5999999999767,\"destination\":[\"msg_user_smoke_0071\",\"msg_user_smoke_0071\"],\"source\":[],\"hasVisibleRows\":true,\"last\":true,\"bottomAnchorRequired\":true,\"bottomErrorPx\":45}],\"viewport\":{\"scrollTop\":3580,\"scrollHeight\":4096,\"clientHeight\":471,\"top\":115,\"bottom\":586},\"spacer\":{\"top\":567,\"bottom\":631},\"visible\":[{\"id\":\"msg_user_smoke_0071\",\"top\":70,\"bottom\":294},{\"id\":\"msg_user_smoke_0071\",\"top\":294,\"bottom\":567}],\"timelineViewportCount\":1}",
+            "value": "BENCHMARK_STALL_DIAGNOSTIC {\"href\":\"/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target\",\"actualHref\":\"/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target\",\"lastID\":\"msg_user_smoke_0071\",\"started\":true,\"elapsedSinceClick\":1807.1999999999825,\"sampleCount\":87,\"firstSamples\":[{\"observedAtMs\":28.39999999999418,\"destination\":[],\"source\":[],\"hasVisibleRows\":false,\"last\":false,\"bottomAnchorRequired\":true},{\"observedAtMs\":154.79999999998836,\"destination\":[\"msg_user_smoke_0071\",\"msg_user_smoke_0071\"],\"source\":[],\"hasVisibleRows\":true,\"last\":true,\"bottomAnchorRequired\":true,\"bottomErrorPx\":0},{\"observedAtMs\":177.09999999997672,\"destination\":[\"msg_user_smoke_0071\",\"msg_user_smoke_0071\"],\"source\":[],\"hasVisibleRows\":true,\"last\":true,\"bottomAnchorRequired\":true,\"bottomErrorPx\":45}],\"lastSamples\":[{\"observedAtMs\":1718.2999999999884,\"destination\":[\"msg_user_smoke_0071\",\"msg_user_smoke_0071\"],\"source\":[],\"hasVisibleRows\":true,\"last\":true,\"bottomAnchorRequired\":true,\"bottomErrorPx\":45},{\"observedAtMs\":1734.8999999999942,\"destination\":[\"msg_user_smoke_0071\",\"msg_user_smoke_0071\"],\"source\":[],\"hasVisibleRows\":true,\"last\":true,\"bottomAnchorRequired\":true,\"bottomErrorPx\":45},{\"observedAtMs\":1751.5999999999767,\"destination\":[\"msg_user_smoke_0071\",\"msg_user_smoke_0071\"],\"source\":[],\"hasVisibleRows\":true,\"last\":true,\"bottomAnchorRequired\":true,\"bottomErrorPx\":45},{\"observedAtMs\":1768.1999999999825,\"destination\":[\"msg_user_smoke_0071\",\"msg_user_smoke_0071\"],\"source\":[],\"hasVisibleRows\":true,\"last\":true,\"bottomAnchorRequired\":true,\"bottomErrorPx\":45},{\"observedAtMs\":1784.8999999999942,\"destination\":[\"msg_user_smoke_0071\",\"msg_user_smoke_0071\"],\"source\":[],\"hasVisibleRows\":true,\"last\":true,\"bottomAnchorRequired\":true,\"bottomErrorPx\":45},{\"observedAtMs\":1801.5999999999767,\"destination\":[\"msg_user_smoke_0071\",\"msg_user_smoke_0071\"],\"source\":[],\"hasVisibleRows\":true,\"last\":true,\"bottomAnchorRequired\":true,\"bottomErrorPx\":45}],\"viewport\":{\"scrollTop\":3580,\"scrollHeight\":4096,\"clientHeight\":471,\"top\":115,\"bottom\":586},\"spacer\":{\"top\":567,\"bottom\":631},\"visible\":[{\"id\":\"msg_user_smoke_0071\",\"top\":70,\"bottom\":294},{\"id\":\"msg_user_smoke_0071\",\"top\":294,\"bottom\":567}],\"timelineViewportCount\":1}"
+          }
+        ],
+        "location": {
+          "url": "",
+          "lineNumber": 42,
+          "columnNumber": 14
+        },
+        "time": 118837.372,
+        "pageId": "page@4973ad5f80c502ec135f202ad0ea96eb"
+      }
+    }
+  ],
+  "capturedSamples": [
+    {
+      "href": "/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+      "actualHref": "/server/aHR0cDovLzEyNy4wLjAuMTozMDAw/session/ses_smoke_target",
+      "lastID": "msg_user_smoke_0071",
+      "started": true,
+      "elapsedSinceClick": 1807.1999999999825,
+      "sampleCount": 87,
+      "firstSamples": [
+        {
+          "observedAtMs": 28.39999999999418,
+          "destination": [],
+          "source": [],
+          "hasVisibleRows": false,
+          "last": false,
+          "bottomAnchorRequired": true
+        },
+        {
+          "observedAtMs": 154.79999999998836,
+          "destination": [
+            "msg_user_smoke_0071",
+            "msg_user_smoke_0071"
+          ],
+          "source": [],
+          "hasVisibleRows": true,
+          "last": true,
+          "bottomAnchorRequired": true,
+          "bottomErrorPx": 0
+        },
+        {
+          "observedAtMs": 177.09999999997672,
+          "destination": [
+            "msg_user_smoke_0071",
+            "msg_user_smoke_0071"
+          ],
+          "source": [],
+          "hasVisibleRows": true,
+          "last": true,
+          "bottomAnchorRequired": true,
+          "bottomErrorPx": 45
+        }
+      ],
+      "lastSamples": [
+        {
+          "observedAtMs": 1718.2999999999884,
+          "destination": [
+            "msg_user_smoke_0071",
+            "msg_user_smoke_0071"
+          ],
+          "source": [],
+          "hasVisibleRows": true,
+          "last": true,
+          "bottomAnchorRequired": true,
+          "bottomErrorPx": 45
+        },
+        {
+          "observedAtMs": 1734.8999999999942,
+          "destination": [
+            "msg_user_smoke_0071",
+            "msg_user_smoke_0071"
+          ],
+          "source": [],
+          "hasVisibleRows": true,
+          "last": true,
+          "bottomAnchorRequired": true,
+          "bottomErrorPx": 45
+        },
+        {
+          "observedAtMs": 1751.5999999999767,
+          "destination": [
+            "msg_user_smoke_0071",
+            "msg_user_smoke_0071"
+          ],
+          "source": [],
+          "hasVisibleRows": true,
+          "last": true,
+          "bottomAnchorRequired": true,
+          "bottomErrorPx": 45
+        },
+        {
+          "observedAtMs": 1768.1999999999825,
+          "destination": [
+            "msg_user_smoke_0071",
+            "msg_user_smoke_0071"
+          ],
+          "source": [],
+          "hasVisibleRows": true,
+          "last": true,
+          "bottomAnchorRequired": true,
+          "bottomErrorPx": 45
+        },
+        {
+          "observedAtMs": 1784.8999999999942,
+          "destination": [
+            "msg_user_smoke_0071",
+            "msg_user_smoke_0071"
+          ],
+          "source": [],
+          "hasVisibleRows": true,
+          "last": true,
+          "bottomAnchorRequired": true,
+          "bottomErrorPx": 45
+        },
+        {
+          "observedAtMs": 1801.5999999999767,
+          "destination": [
+            "msg_user_smoke_0071",
+            "msg_user_smoke_0071"
+          ],
+          "source": [],
+          "hasVisibleRows": true,
+          "last": true,
+          "bottomAnchorRequired": true,
+          "bottomErrorPx": 45
+        }
+      ],
+      "viewport": {
+        "scrollTop": 3580,
+        "scrollHeight": 4096,
+        "clientHeight": 471,
+        "top": 115,
+        "bottom": 586
+      },
+      "spacer": {
+        "top": 567,
+        "bottom": 631
+      },
+      "visible": [
+        {
+          "id": "msg_user_smoke_0071",
+          "top": 70,
+          "bottom": 294
+        },
+        {
+          "id": "msg_user_smoke_0071",
+          "top": 294,
+          "bottom": 567
+        }
+      ],
+      "timelineViewportCount": 1
+    }
+  ],
+  "observedFinding": "The target and last item are visible, source absent, and the probe started. After an initial bottom error of zero, its captured samples show a persistent 45px bottom gap. At capture, 4096 - 471 - 3580 = 45.",
+  "staticDiagnosis": {
+    "runtime": "@tanstack/virtual-core@3.17.3, pinned and patched by the existing lockfile",
+    "nativeBehavior": "resizeItem at the end applies the measured size delta through applyScrollAdjustment and eagerly carries it into scrollOffset before notifying the consumer.",
+    "appBehavior": "The last-item branch then adds the same size delta to the already-adjusted scrollOffset and calls scrollToOffset.",
+    "reproductionGeometry": {
+      "before": {
+        "scrollHeight": 4141,
+        "clientHeight": 471,
+        "scrollTop": 3670
+      },
+      "shrink": -45,
+      "afterNative": 3625,
+      "afterDuplicateDelta": 3580,
+      "newScrollHeight": 4096,
+      "bottomGap": 45
+    },
+    "inferenceLimit": "The diagnostic records resulting geometry, not a stream of internal resize callbacks. The native/app code demonstrates the duplicate-delta mechanism; the deterministic regression and final browser execution are qualified separately.",
+    "repairCommit": "80d8667cfeec69c1244e74888b0d49b33fb15d57",
+    "repair": "Remove the duplicate last-item delta; coalesce one scrollToEnd after resize and revalidate connected DOM, current session owner, bottom policy, gesture and Solid lifecycle before writing.",
+    "coldReview": "Independent code review by /root/map_remaining_scope; no blocker found; no local tests executed."
+  },
+  "files": {
+    "api.json": {
+      "bytes": 26808,
+      "sha256": "80a502d83a6752c3b277353271a146b6feb0fbde0e127d9be4942bc002cf4b9e"
+    },
+    "job.log": {
+      "bytes": 204297,
+      "sha256": "f11876fa0b1ac43c82b1f712baf5172afb4d0ada0994274b9c0243064caad507"
+    },
+    "stall-events.json": {
+      "bytes": 7952,
+      "sha256": "f2390eba5e12a33b1ebc263c6a60dc92482754fc89b9701791501b13780b0f6a"
+    }
+  },
+  "nextQualification": "Original 61-file R22 harness, six cases, five trials per mode, three repetitions, zero retries, unchanged 180/360s scenario deadlines; actual final integrated product source.",
+  "testsExecutedLocally": false
+}
