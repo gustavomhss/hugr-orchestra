@@ -529,6 +529,17 @@ export async function startOwnedServe(options: {
     if (!client) return undefined
     return {
       isCurrent: client.current,
+      async pairs(signal) {
+        const result = ActivityAttestation.decodeCheckoutPairs(await client.post(ActivityPrivateChannel.attestPairsPath, "{}", signal))
+        return Option.isSome(result) && client.current() ? result.value : undefined
+      },
+      async bind(claim, signal) {
+        const decoded = ActivityAttestation.decodeCheckoutClaim(claim)
+        if (Option.isNone(decoded)) return undefined
+        const result = ActivityAttestation.decodeCheckoutBinding(await client.post(ActivityPrivateChannel.attestBindPath, JSON.stringify(decoded.value), signal))
+        return Option.isSome(result) && client.current() && result.value.targetID === `landed-checkout-pair:${claim.pairID}` &&
+          JSON.stringify(result.value.commitSHAs) === JSON.stringify(claim.commitSHAs) ? result.value : undefined
+      },
       async preview(input, signal) {
         const decoded = ActivityAttestation.decodeRequest(input)
         if (Option.isNone(decoded)) return undefined

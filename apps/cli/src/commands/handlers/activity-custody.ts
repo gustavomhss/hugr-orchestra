@@ -139,6 +139,42 @@ export async function launch(args: readonly string[]) {
         inspectUse: ActivityArmProof.inspectRegisteredCheckout,
       })] as const]
     }))
+    const checkoutPairs = {
+      list: () => Effect.gen(function* () {
+        const current = yield* ActivityCustodyProvision.read(root, Context.get(processContext, AppProcess.Service))
+        const groups = current.registrations.reduce((result, registration) => {
+          if (!registration.copyPairID) return result
+          const pair = result.get(registration.copyPairID) ?? []
+          pair.push(registration)
+          result.set(registration.copyPairID, pair)
+          return result
+        }, new Map<string, (typeof current.registrations)[number][]>())
+        const pairs = [...groups].flatMap(([pairID, pair]) => {
+          if (pair.length !== 2) return []
+          const sorted = pair.toSorted((left, right) => left.registrationID.localeCompare(right.registrationID))
+          return [{ pairID, primary: path.relative(root, sorted[0]!.worktree), second: path.relative(root, sorted[1]!.worktree) }]
+        })
+        return { pairs: pairs.slice(0, 24), partial: pairs.length > 24 }
+      }),
+      bind: (claim: import("@orchestra/schema/activity-attestation").ActivityAttestation.CheckoutClaim) => Effect.gen(function* () {
+        const current = yield* ActivityCustodyProvision.read(root, Context.get(processContext, AppProcess.Service))
+        const pair = current.registrations.filter((item) => item.copyPairID === claim.pairID)
+          .toSorted((left, right) => left.registrationID.localeCompare(right.registrationID))
+        if (pair.length !== 2) return undefined
+        const checkout = yield* ActivityCustodyProvision.observeCheckoutPair({
+          root, copyPairID: claim.pairID, primaryRegistrationID: pair[0]!.registrationID,
+          secondRegistrationID: pair[1]!.registrationID, commitSHAs: claim.commitSHAs,
+        }, database, Context.get(processContext, AppProcess.Service))
+        if (!checkout?.observation.identity) return undefined
+        return {
+          targetID: checkout.observation.targetID,
+          objectIdentity: checkout.observation.identity,
+          directory: checkout.directory,
+          commitSHAs: claim.commitSHAs,
+          phrase: `I confirm commits ${claim.commitSHAs.join(", ")} have landed in ${checkout.directory}.`,
+        }
+      }),
+    }
     const source: ActivityLandedEvidence.Source = {
       observe(request) {
         return sources.get(request.target.targetID)?.observe(request) ?? Effect.succeed(undefined)
@@ -225,6 +261,7 @@ export async function launch(args: readonly string[]) {
       readPeer ? stopCredential : undefined,
       attestation,
       artifactMove.current,
+      checkoutPairs,
     ))
     let artifactQueue = Promise.resolve()
     let artifactPending = 0

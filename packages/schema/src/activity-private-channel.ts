@@ -28,6 +28,8 @@ export const emptyStatePath = `${mount}/empty-state`
 export const freezeStatePath = `${mount}/freeze-state`
 export const freezePreviewPath = `${mount}/freeze-preview`
 export const freezeConfirmPath = `${mount}/freeze-confirm`
+export const attestPairsPath = `${mount}/attest-pairs`
+export const attestBindPath = `${mount}/attest-bind`
 export const attestPreviewPath = `${mount}/attest-preview`
 export const attestApprovePath = `${mount}/attest-approve`
 export const attestConfirmPath = `${mount}/attest-confirm`
@@ -118,7 +120,7 @@ export type ArmPath = typeof inspectArmPath | typeof previewPath | typeof confir
   typeof restoreStatePath | typeof restorePreviewPath | typeof restoreConfirmPath |
   typeof moveStatePath | typeof movePreviewPath | typeof moveConfirmPath |
   typeof emptyPreviewPath | typeof emptyConfirmPath | typeof emptyStatePath |
-  typeof freezeStatePath | typeof freezePreviewPath | typeof freezeConfirmPath | typeof attestPreviewPath | typeof attestApprovePath | typeof attestConfirmPath
+  typeof freezeStatePath | typeof freezePreviewPath | typeof freezeConfirmPath | typeof attestPairsPath | typeof attestBindPath | typeof attestPreviewPath | typeof attestApprovePath | typeof attestConfirmPath
 
 export async function signer(secret: Uint8Array) {
   if (secret.length !== keyBytes) throw new Error("Invalid activity channel key length")

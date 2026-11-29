@@ -39,6 +39,34 @@ export const LandedCommits = Schema.Struct({
   : { path: ["phrase"], issue: "phrase must name each unique commit and this directory exactly" }))
 export type LandedCommits = typeof LandedCommits.Type
 
+// Pair metadata is descriptive only. A binding is obtained separately for an explicit claim.
+export const CheckoutPair = Schema.Struct({
+  pairID: token,
+  primary: Schema.String.check(Schema.isMinLength(1), Schema.isMaxLength(1024)),
+  second: Schema.String.check(Schema.isMinLength(1), Schema.isMaxLength(1024)),
+})
+export type CheckoutPair = typeof CheckoutPair.Type
+export const CheckoutPairs = Schema.Struct({ pairs: Schema.Array(CheckoutPair).check(Schema.isMaxLength(64)), partial: Schema.Boolean })
+export type CheckoutPairs = typeof CheckoutPairs.Type
+export const CheckoutClaim = Schema.Struct({
+  pairID: token,
+  commitSHAs: Schema.Array(CommitSHA).check(Schema.isMinLength(1), Schema.isMaxLength(8)),
+}).check(Schema.makeFilter((claim) => new Set(claim.commitSHAs).size === claim.commitSHAs.length ? undefined : "duplicate commits"))
+export type CheckoutClaim = typeof CheckoutClaim.Type
+export const CheckoutBinding = Schema.Struct({
+  targetID: token,
+  objectIdentity,
+  directory: Schema.String.check(Schema.isMinLength(1), Schema.isMaxLength(160)),
+  commitSHAs: Schema.Array(CommitSHA).check(Schema.isMinLength(1), Schema.isMaxLength(8)),
+  phrase: phrase.landed,
+}).check(Schema.makeFilter((binding) => new Set(binding.commitSHAs).size === binding.commitSHAs.length &&
+  binding.phrase === landedPhrase(binding.commitSHAs, binding.directory) ? undefined : "invalid landed claim"))
+export type CheckoutBinding = typeof CheckoutBinding.Type
+export const decodeCheckoutBinding = Schema.decodeUnknownOption(CheckoutBinding, { onExcessProperty: "error" })
+export const decodeCheckoutPairs = Schema.decodeUnknownOption(CheckoutPairs, { onExcessProperty: "error" })
+export const decodeCheckoutClaim = Schema.decodeUnknownOption(CheckoutClaim, { onExcessProperty: "error" })
+export const decodeLandedCommits = Schema.decodeUnknownOption(LandedCommits, { onExcessProperty: "error" })
+
 export const RegeneratesDirectory = Schema.Struct({
   kind: Schema.Literal("regenerates-directory"),
   ...TargetBinding,

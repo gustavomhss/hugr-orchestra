@@ -7,6 +7,7 @@ import type { WslServersPlatform } from "../wsl/types"
 import type { UpdaterPlatform } from "../updater"
 import type { DraftStore } from "@/utils/draft-store"
 import type { NativeTitlebarFrame } from "../native-titlebar"
+import type { ActivityAttestation } from "@orchestra/schema/activity-attestation"
 import type { ActivityArm } from "@orchestra/schema/activity-arm"
 import type { ActivityStop } from "@orchestra/schema/activity-stop"
 import type { ActivityStopQuery } from "@orchestra/schema/activity-stop-query"
@@ -102,6 +103,9 @@ type PlatformBase = {
   readActivityApply?(serverURL: string): Promise<ActivityApply.State | undefined>
   applyActivityQuarantine?(serverURL: string, request: ActivityApply.Request): Promise<ActivityApply.Receipt | undefined>
   inspectActivityArm?(serverURL: string): Promise<ActivityArm.PlanSnapshot | undefined>
+  discoverActivityAttestation?(serverURL: string, claim?: ActivityAttestation.CheckoutClaim): Promise<ActivityAttestation.CheckoutPairs | ActivityAttestation.CheckoutBinding | undefined>
+  attestActivityCheckout?(serverURL: string, binding: ActivityAttestation.CheckoutBinding): Promise<ActivityAttestation.Receipt | undefined>
+  attestActivityObject?(serverURL: string, request: ActivityAttestation.Request): Promise<ActivityAttestation.Receipt | undefined>
   armActivityQuarantine?(serverURL: string, request: ActivityArm.Request): Promise<ActivityArm.Receipt | undefined>
   isActivityStopQueryAvailable?(serverURL: string): Promise<boolean>
   stopActivityQuery?(serverURL: string, query: string): Promise<ActivityStopQuery.Result | undefined>

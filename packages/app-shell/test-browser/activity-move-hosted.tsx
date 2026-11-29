@@ -16,4 +16,4 @@ const platform = {
 const language = { t: (key: keyof typeof ACTIVITY_COPY, args?: Record<string, string | number>) =>
   Object.entries(args ?? {}).reduce((value, [name, replacement]) => value.replace(`{{${name}}}`, String(replacement)), ACTIVITY_COPY[key])
 } as unknown as ReturnType<typeof useLanguage>
-render(() => <ActivityMoveView query="" platform={platform} language={language} scope={() => new URL(location.href).searchParams.get("server") ?? undefined} />, document.getElementById("app")!)
+render(() => <ActivityMoveView query="" platform={platform} language={language} scope={() => new URL(location.href).searchParams.get("server") ?? undefined} />, document.getElementById("move-app")!)

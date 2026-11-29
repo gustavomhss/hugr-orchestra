@@ -62,6 +62,7 @@ export async function acquire(
     readonly preview: (request: ActivityMove.PreviewRequest) => Promise<ActivityMove.Preview | undefined>
     readonly confirm: (request: typeof ActivityMove.ConfirmRequest.Type) => Promise<ActivityMove.Receipt | undefined>
   },
+  checkoutPairs?: { list: () => Effect.Effect<unknown, unknown>; bind: (claim: ActivityAttestation.CheckoutClaim) => Effect.Effect<unknown, unknown> },
 ): Promise<HttpExtension> {
   const frame = new Uint8Array(ActivityPrivateChannel.sessionFrameBytes)
   const channel = await new Promise<{ key: Uint8Array; sidecarSessionID: string | undefined; humanID: string | undefined }>((resolve, reject) => {
@@ -167,12 +168,14 @@ export async function acquire(
         endpoint === ActivityPrivateChannel.emptyStatePath
       const freezePath = endpoint === ActivityPrivateChannel.freezeStatePath || endpoint === ActivityPrivateChannel.freezePreviewPath ||
         endpoint === ActivityPrivateChannel.freezeConfirmPath
+      const checkoutPath = endpoint === ActivityPrivateChannel.attestPairsPath || endpoint === ActivityPrivateChannel.attestBindPath
       const attestationPath = endpoint === ActivityPrivateChannel.attestPreviewPath || endpoint === ActivityPrivateChannel.attestApprovePath ||
         endpoint === ActivityPrivateChannel.attestConfirmPath
-      if (!armPath && !applyPath && !restorePath && !movePath && !stopPath && !stopQueryPath && !stopCredentialIssue && !emptyPath && !freezePath && !attestationPath) return forbidden()
+      if (!armPath && !applyPath && !restorePath && !movePath && !stopPath && !stopQueryPath && !stopCredentialIssue && !emptyPath && !freezePath && !attestationPath && !checkoutPath) return forbidden()
       if ((armPath && !arm) || (applyPath && !apply) || (restorePath && !restore) || (stopPath && !stop) ||
         (stopQueryPath && !queryAuthority) || (stopCredentialIssue && (!stopCredential || !claimCredential)) ||
-        (emptyPath && !custody) || (freezePath && !freeze) || (attestationPath && !attestationService) || (movePath && (!claimCredential || !move))) return forbidden()
+        (emptyPath && !custody) || (freezePath && !freeze) || (attestationPath && !attestationService) ||
+        (checkoutPath && !checkoutPairs) || (movePath && (!claimCredential || !move))) return forbidden()
       const body = await readBody(request)
       if (body === undefined || !nonce || !await signer.verifyArm("arm-request", endpoint, nonce, mac, body)) return forbidden()
       if (applyPath || restorePath || movePath || stopQueryPath || stopCredentialIssue || (emptyPath && claimCredential)) {
@@ -236,6 +239,10 @@ export async function acquire(
             return proof !== null && typeof proof === "object" && !Array.isArray(proof) &&
               Reflect.get(proof, "sidecarSessionID") === sidecarSessionID
           }), (input) => Effect.promise(() => queryAuthority.confirm(input)), ActivityStopQuery.decodeResult)
+      ) : checkoutPath && checkoutPairs ? (
+        endpoint === ActivityPrivateChannel.attestPairsPath
+          ? run(decoded, decodeInspect, checkoutPairs.list, ActivityAttestation.decodeCheckoutPairs)
+          : run(decoded, ActivityAttestation.decodeCheckoutClaim, checkoutPairs.bind, ActivityAttestation.decodeCheckoutBinding)
       ) : attestationPath && attestationService ? (
         endpoint === ActivityPrivateChannel.attestPreviewPath
           ? run(decoded, ActivityAttestation.decodeRequest, attestationService.preview, ActivityAttestation.decodePreview)
