@@ -213,6 +213,36 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  activity-monitor-core:
+    name: Activity Monitor admission and custody tests
+    if: inputs.activity_monitor_demo
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout exact source
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Setup Bun
+        uses: ./.github/actions/setup-bun
+        with:
+          install-flags: --frozen-lockfile
+      - name: Typecheck Core
+        working-directory: packages/core
+        run: bun typecheck
+      - name: Prove Stop enrollment and Move custody
+        working-directory: packages/core
+        env:
+          ORCHESTRA_OMNI_CONTROL: declared
+        run: >
+          bun test
+          ./test/activity-stop-owned-cohort.test.ts
+          ./test/activity-stop-query-source.test.ts
+          ./test/activity-stop-query-composition.test.ts
+          ./test/activity-arm-proof.test.ts
+          ./test/activity-artifact-move.test.ts
+
   activity-monitor:
     name: Packaged Activity Monitor (Ubuntu 24.04)
     if: inputs.activity_monitor_only || inputs.activity_monitor_demo
