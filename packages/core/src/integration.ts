@@ -441,9 +441,10 @@ export const locationLayer = Layer.effect(
             const source = yield* credentials.inheritedFrom(credential.id)
             if (source)
               return yield* new Credential.InheritedError({ credentialID: credential.id, source, reason: "refresh" })
+            const current = latest.value
             // A successful rotating refresh and its durable write are one operation even if the caller cancels.
             return yield* Effect.uninterruptible(Effect.gen(function* () {
-              const value = yield* authorize(refresh(latest.value))
+              const value = yield* authorize(refresh(current))
               yield* credentials.update(credential.id, { value })
               return value
             }))
