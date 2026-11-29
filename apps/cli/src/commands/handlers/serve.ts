@@ -147,14 +147,6 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
         undefined, undefined, stopQuery),
       catch: () => new Error("Activity private channel startup failed"),
     })
-    if (process.platform === "linux" && isolation !== undefined) {
-      const { OmniSpawner } = yield* Effect.promise(() => import("@orchestra/core/omni-spawner"))
-      const unbind = yield* Effect.try({
-        try: () => OmniSpawner.bindActivityIsolation(isolation),
-        catch: () => new Error("Invalid ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES configuration"),
-      })
-      yield* Effect.addFinalizer(() => Effect.sync(unbind))
-    }
     if (stopQueryEnabled) {
       if (!cohort.value) return yield* Effect.fail(new Error("Activity Stop query requires an authenticated Desktop identity"))
       const { OmniSpawner } = yield* Effect.promise(() => import("@orchestra/core/omni-spawner"))
@@ -163,6 +155,14 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
         catch: () => new Error("Activity Stop query cohort could not be bound"),
       })
       yield* Effect.addFinalizer(() => Effect.promise(unbind))
+    }
+    if (process.platform === "linux" && isolation !== undefined) {
+      const { OmniSpawner } = yield* Effect.promise(() => import("@orchestra/core/omni-spawner"))
+      const unbind = yield* Effect.try({
+        try: () => OmniSpawner.bindActivityIsolation(isolation),
+        catch: () => new Error("Invalid ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES configuration"),
+      })
+      yield* Effect.addFinalizer(() => Effect.sync(unbind))
     }
     return extension
   }) : undefined
