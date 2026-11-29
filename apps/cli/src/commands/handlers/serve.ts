@@ -44,6 +44,11 @@ export type ServeInput = {
   readonly privateActivityStopQuery?: ActivityPrivateChannelServer.StopQueryFactory
   /** Internal owned-cohort harness; the ordinary command handler never enables this. */
   readonly privateActivityOwnedStopQuery?: boolean
+  /** Test-only observation of the exact authenticated cohort source; no HTTP route is added. */
+  readonly privateActivityOwnedStopQueryDiagnostic?: (input: {
+    readonly scope: { readonly ownerID: string; readonly instanceID: string }
+    readonly read: () => Promise<unknown>
+  }) => Promise<void>
   /** Runs once the server answers, within the serving scope. */
   readonly onListening?: (address: HttpServer.Address, webRoot: string | undefined) => Effect.Effect<void, unknown, ChildProcessSpawner | Scope.Scope>
 }
@@ -135,10 +140,15 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
     const stopQuery = stopQueryEnabled ? yield* Effect.gen(function* () {
       const { ActivityStopOwnedCohort } = yield* Effect.promise(() => import("@orchestra/core/activity-stop-owned-cohort"))
       const { ActivityStopQueryComposition } = yield* Effect.promise(() => import("@orchestra/core/activity-stop-query-composition"))
+      const { ActivityStopQuerySource } = yield* Effect.promise(() => import("@orchestra/core/activity-stop-query-source"))
       const factory: ActivityPrivateChannelServer.StopQueryFactory = ({ sidecarSessionID, humanID, authorizeHuman }) => {
         if (cohort.value) throw new Error("Activity Stop query cohort already bound")
         const owned = ActivityStopOwnedCohort.make(database, { ownerID: humanID, instanceID: sidecarSessionID })
         cohort.value = owned
+        const scope = { ownerID: humanID, instanceID: sidecarSessionID }
+        const source = ActivityStopQuerySource.make({ database, acquire: owned.acquire, inventory: owned.inventory })
+        if (input.privateActivityOwnedStopQueryDiagnostic)
+          void input.privateActivityOwnedStopQueryDiagnostic({ scope, read: () => source(scope) }).catch(() => {})
         return ActivityStopQueryComposition.make(database, { source: { acquire: owned.acquire, inventory: owned.inventory },
           authorizeHuman, stopBatch: owned.stopSelectedBatch })
       }

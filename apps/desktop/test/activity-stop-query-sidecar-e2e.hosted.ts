@@ -220,7 +220,8 @@ async function child() {
         const response = await fetch(`${owned.url}/api/activity`, {
           headers: { authorization: `Basic ${Buffer.from(`${owned.username}:${owned.password}`).toString("base64")}` },
         })
-        throw new Error(`${String(error)}; report=${JSON.stringify(report)}; targets=${JSON.stringify(targets)}; snapshot=${await response.text()}; sidecar=${log.join("\n").replaceAll(owned.password, "[redacted]")}`)
+        const source = await readFile(`${fixtureReportPath}.source.json`, "utf8").catch(() => "<missing>")
+        throw new Error(`${String(error)}; report=${JSON.stringify(report)}; source=${source}; targets=${JSON.stringify(targets)}; snapshot=${await response.text()}; sidecar=${log.join("\n").replaceAll(owned.password, "[redacted]")}`)
       } finally { database.close() }
     })
     assert.equal(preview.selected.length, 1)

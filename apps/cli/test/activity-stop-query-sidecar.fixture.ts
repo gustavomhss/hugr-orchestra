@@ -15,6 +15,7 @@ import { serveForever } from "../src/commands/handlers/serve"
 const reportPath = process.env.ORCHESTRA_ACTIVITY_E2E_REPORT
 const port = Number(process.argv[process.argv.indexOf("--port") + 1])
 const requestedExecutables = JSON.parse(process.env.ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES ?? "[]") as string[]
+let readOwnedStopSource: (() => Promise<{ readonly scope: { readonly ownerID: string; readonly instanceID: string }; readonly snapshot: unknown }>) | undefined
 
 if (!reportPath || !Number.isInteger(port) || requestedExecutables.length !== 1 || requestedExecutables[0] !== "/usr/bin/cat")
   throw new Error("activity freeze fixture configuration is incomplete")
@@ -49,6 +50,9 @@ const fixture = serveForever({
   register: false,
   activityApprovalStdin: true,
   privateActivityOwnedStopQuery: true,
+  privateActivityOwnedStopQueryDiagnostic: async ({ scope, read }) => {
+    readOwnedStopSource = async () => ({ scope, snapshot: await read() })
+  },
   onListening: () => Effect.gen(function* () {
     const spawnerLayer = AppNodeBuilder.build(LayerNode.group([CrossSpawnSpawner.node]))
     const spawnerContext = yield* Layer.build(spawnerLayer)
@@ -89,6 +93,8 @@ const fixture = serveForever({
 
     const querySelected = yield* spawn("/usr/bin/cat", "query-selected", "query-selected")
     const queryKept = yield* spawn("/usr/bin/cat", "query-kept", "query-kept")
+    const ownedStopSource = yield* Effect.promise(() => readOwnedStopSource?.() ?? Promise.resolve(undefined))
+    yield* Effect.promise(() => writeFile(`${reportPath}.source.json`, JSON.stringify(ownedStopSource ?? { unavailable: true })))
     const control = createServer(async (request, response) => {
       const name = new URL(request.url ?? "/", "http://127.0.0.1").pathname.slice(1)
       const target = name === "query-selected" ? querySelected : name === "query-kept" ? queryKept : undefined
