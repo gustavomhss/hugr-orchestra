@@ -1004,15 +1004,16 @@ async function child() {
     const moveUIAction = async (direction: ActivityMove.Direction, mode: "cancel" | "confirm") => {
       await writeFile(join(session, "next-dialog.json"), JSON.stringify({ step: ++step, mode, move: true, direction }))
       const selector = direction === "move" ? "activity-move" : "activity-move-restore"
-      await window!.webContents.executeJavaScript(`(() => {
+      await waitFor(`visible ${direction} button for the sidecar workbook`, () => window!.webContents.executeJavaScript(`(() => {
         const row = [...document.querySelectorAll('[data-testid="activity-move-row"]')]
-          .find((candidate) => candidate.textContent?.includes(${JSON.stringify(item.registrationID)}))
+          .find((candidate) => candidate.querySelector("code")?.title === ${JSON.stringify(item.hash)})
         const button = row?.querySelector('[data-testid="${selector}"]')
-        if (!(button instanceof HTMLButtonElement) || button.disabled) throw new Error("Activity Monitor action button is unavailable")
-        if (row.querySelector("code")?.title !== ${JSON.stringify(item.hash)} || !row.textContent?.includes(${JSON.stringify(`${item.bytes} bytes`)}))
+        if (!(button instanceof HTMLButtonElement) || button.disabled) return false
+        if (!row.textContent?.includes(${JSON.stringify(item.registrationID)}) || !row.textContent?.includes(${JSON.stringify(`${item.bytes} bytes`)}))
           throw new Error("Activity Monitor row must show the exact artifact digest and size")
         button.click()
-      })()`)
+        return true
+      })()`))
       await waitFor(`native ${direction} dialog fixture`, () => lstat(join(session, `dialog-ready-${step}`)).catch(() => undefined))
       const shownDialog = nativeOptions[step - 1]!
       const restore = direction === "restore"
@@ -1028,6 +1029,8 @@ async function child() {
     }
     const moveAction = async (direction: ActivityMove.Direction, mode: "cancel" | "confirm") => {
       await moveUIAction(direction, mode)
+      const responded = await waitFor(`native ${direction} dialog response`, async () => nativeResponses[step - 1])
+      assert.equal(responded.response, mode === "cancel" ? 0 : 1)
       if (mode === "confirm") {
         const feedback = await waitFor("visible zero-reclaim Move receipt", async () => {
           const text = await window!.webContents.executeJavaScript(`Array.from(document.querySelectorAll('[role="status"]'))
@@ -1036,13 +1039,12 @@ async function child() {
         })
         assert.match(feedback, /0/)
       }
-      assert.equal(nativeResponses.at(-1)?.response, mode === "cancel" ? 0 : 1)
       const latest = await waitFor(`artifact state ${direction}/${mode}`, async () => {
         const found = (await moveState())?.items.find((candidate) => candidate.id === item.id)
         const expected = direction === "move" ? mode === "confirm" ? "Moved" : "Original" : mode === "confirm" ? "Restored" : "Moved"
         return found?.state === expected ? found : undefined
       })
-      if (mode === "confirm") assert.equal(nativeResponses.at(-1)?.options.detail?.includes("Source:") ?? false, true)
+      if (mode === "confirm") assert.equal(responded.options.detail?.includes("Source:") ?? false, true)
       return latest
     }
     assert.equal((await moveAction("move", "cancel")).state, "Original")
