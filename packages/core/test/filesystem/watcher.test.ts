@@ -9,6 +9,7 @@ import { LayerNode } from "@orchestra/core/effect/layer-node"
 import { EventV2 } from "@orchestra/core/event"
 import { FSUtil } from "@orchestra/core/fs-util"
 import { Watcher } from "@orchestra/core/filesystem/watcher"
+import { WindowsWatcher } from "@orchestra/core/filesystem/windows-watcher"
 import { Location } from "@orchestra/core/location"
 import { AbsolutePath } from "@orchestra/core/schema"
 import { location } from "../fixture/location"
@@ -20,6 +21,35 @@ const describeWatcher = Watcher.hasNativeBinding() ? describe : describe.skip
 type WatcherEvent = { file: string; event: "add" | "change" | "unlink" }
 
 const it = testEffect(AppNodeBuilder.build(LayerNode.group([FSUtil.node, EventV2.node])))
+
+test.skipIf(process.platform !== "win32")("Windows watcher preserves ignores and closes concurrent subscriptions", async () => {
+  await using tmp = await tmpdir()
+  const events: { path: string; type: string }[] = []
+  const changed = Promise.withResolvers<void>()
+  const allowed = path.join(tmp.path, "pkg", "build", "source.txt")
+  const hidden = ["blocked/file.txt", "pkg/node_modules/dependency.js", "output.log", "private/file.txt"]
+  await fs.mkdir(path.dirname(allowed), { recursive: true })
+  await Promise.all(hidden.map((file) => fs.mkdir(path.dirname(path.join(tmp.path, file)), { recursive: true })))
+  const subscription = await WindowsWatcher.subscribe(tmp.path, (error, batch) => {
+    if (error) return changed.reject(error)
+    events.push(...batch)
+    if (batch.some((item) => item.path === allowed)) changed.resolve()
+  }, { ignore: ["BLOCKED", "**/node_modules/**", "**/*.log", path.join(tmp.path, "private")] })
+  try {
+    await Promise.all(hidden.map((file) => fs.writeFile(path.join(tmp.path, file), "ignored")))
+    await fs.writeFile(allowed, "source")
+    await changed.promise
+    await Promise.all([subscription.unsubscribe(), subscription.unsubscribe()])
+    expect(events.length).toBeGreaterThan(0)
+    expect(events.every((event) => event.path === allowed)).toBe(true)
+    const count = events.length
+    await fs.writeFile(allowed, "after close")
+    await Bun.sleep(100)
+    expect(events).toHaveLength(count)
+  } finally {
+    await subscription.unsubscribe()
+  }
+})
 
 test("closes pending watcher subscriptions after they resolve", async () => {
   let resolve: (subscription: { unsubscribe: () => Promise<void> }) => void = () => {}
