@@ -55,13 +55,12 @@ it.live("keeps shared scratch acquisition alive after its first reader cancels",
   Effect.gen(function* () {
     expectSpawn(import.meta.path)
     const made = yield* seeded
-    const started = yield* Deferred.make<void>()
+    const started = yield* Deferred.make<ProcessProvenance.Info | undefined>()
     const release = yield* Deferred.make<void>()
     const owner = { sessionID: "review", agentID: "maestro", tool: "maestro_request_review", callID: "review-call" }
     const roots = yield* Effect.scoped(Effect.gen(function* () {
       const read = yield* ReviewBindingV2.shareCopies(Effect.gen(function* () {
-        expect(yield* ProcessProvenance.Current).toEqual(owner)
-        yield* Deferred.succeed(started, undefined)
+        yield* Deferred.succeed(started, yield* ProcessProvenance.Current)
         yield* Deferred.await(release)
         return yield* Effect.all({
           head: ReviewScratch.create({ worktree: made.worktree, revision: made.full }),
@@ -72,7 +71,7 @@ it.live("keeps shared scratch acquisition alive after its first reader cancels",
         Effect.provideService(ProcessProvenance.Current, { ...owner, tool: "code_locate", callID: "lens-call" }),
         Effect.forkChild,
       )
-      yield* Deferred.await(started)
+      expect(yield* Deferred.await(started)).toEqual(owner)
       yield* Fiber.interrupt(first)
       yield* Deferred.succeed(release, undefined)
 
@@ -95,10 +94,10 @@ it.live("interrupts shared acquisition before removing its scratch files on owne
     const root = yield* Effect.scoped(Effect.gen(function* () {
       const read = yield* ReviewBindingV2.shareCopies(Effect.gen(function* () {
         const snapshot = yield* ReviewScratch.create({ worktree: made.worktree, revision: made.full })
-        yield* Deferred.succeed(created, snapshot.root)
-        return yield* Effect.never.pipe(Effect.onInterrupt(() =>
-          Deferred.succeed(presentOnInterrupt, existsSync(path.join(snapshot.root, file))),
-        ))
+        return yield* Deferred.succeed(created, snapshot.root).pipe(
+          Effect.andThen(Effect.never),
+          Effect.onInterrupt(() => Deferred.succeed(presentOnInterrupt, existsSync(path.join(snapshot.root, file)))),
+        )
       }))
       yield* Effect.forkChild(read)
       return yield* Deferred.await(created)
