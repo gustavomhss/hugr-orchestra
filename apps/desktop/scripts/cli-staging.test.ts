@@ -376,6 +376,19 @@ test("a verified install drops old CLI copies and keeps the one it just checked"
   expect(isStaleCliInstallName(basename(stale))).toBe(true)
 }, STAGING_TIMEOUT)
 
+test("install and cache reuse retain older CLI copies while runtime verification is pending", async () => {
+  const input = await fixture(["darwin-arm64"])
+  await stageCliArtifacts(input)
+  const cache = join(input.root, "cache")
+  const older = `0.2.0-darwin-arm64-${"ab".repeat(32)}`
+  await mkdir(join(cache, older), { recursive: true })
+  const options = { signature: fixtureSignature, deferPrune: true }
+  const installed = await installCliArtifact(input.directory, "darwin-arm64", cache, options)
+  expect(await readdir(cache)).toContain(older)
+  expect(await installCliArtifact(input.directory, "darwin-arm64", cache, options)).toEqual(installed)
+  expect(await readdir(cache)).toContain(older)
+}, STAGING_TIMEOUT)
+
 test("a refused install leaves the previous CLI copy in place", async () => {
   const input = await fixture(["darwin-arm64"])
   await stageCliArtifacts(input)

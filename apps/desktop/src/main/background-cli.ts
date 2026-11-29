@@ -78,7 +78,7 @@ export async function resolveOwnedCli(logger: Logger, shellStateHome?: string, s
 }> {
   const { app } = await import("electron")
   if (!app.isPackaged || process.platform !== "darwin") return { path: await resolveCliBinary(logger, shellStateHome, signal) }
-  const { artifact, cache } = await prepareCliArtifact(logger, shellStateHome, signal)
+  const { artifact, cache } = await prepareCliArtifact(logger, shellStateHome, signal, true)
   const { finishCliResolution } = await import("./cli-cache")
   return {
     path: artifact.path,
@@ -89,7 +89,7 @@ export async function resolveOwnedCli(logger: Logger, shellStateHome?: string, s
   }
 }
 
-async function prepareCliArtifact(logger: Logger, shellStateHome?: string, signal?: AbortSignal) {
+async function prepareCliArtifact(logger: Logger, shellStateHome?: string, signal?: AbortSignal, deferPrune = false) {
   signal?.throwIfAborted()
   const { app } = await import("electron")
   const { nativeCliTarget, signatureCheck, verifyCliArtifact } = await import("./cli-artifacts")
@@ -103,6 +103,7 @@ async function prepareCliArtifact(logger: Logger, shellStateHome?: string, signa
     const { installCliArtifact } = await import("./cli-install")
     signal?.throwIfAborted()
     return installCliArtifact(directory, target, join(app.getPath("userData"), "cli"), {
+      deferPrune,
       // The installed copy takes the bundle's rg along; signed, it must still carry a valid signature.
       signature: async (file) => {
         if (verification.failure) throw verification.failure.reason

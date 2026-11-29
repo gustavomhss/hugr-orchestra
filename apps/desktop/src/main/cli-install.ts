@@ -24,7 +24,7 @@ export async function installCliArtifact(
   source: string,
   target: string,
   cache: string,
-  options: { signature?: (file: string) => Promise<boolean> } = {},
+  options: { signature?: (file: string) => Promise<boolean>; deferPrune?: boolean } = {},
 ) {
   const ripgrep = (await lstat(join(source, `ripgrep-${target}`)).catch(() => undefined))?.isDirectory()
     ? join(source, `ripgrep-${target}`)
@@ -53,7 +53,7 @@ export async function installCliArtifact(
   // A valid installed copy is checked against the digest its directory is named for, so the bundle's own copy is hashed
   // only when it is installed: hashing both on every launch cost about a second.
   if (existing) {
-    await pruneStaleCliInstalls(cache, directory)
+    if (!options.deferPrune) await pruneStaleCliInstalls(cache, directory)
     return existing
   }
   const bundled = await verifyCliArtifact(source, target)
@@ -88,7 +88,7 @@ export async function installCliArtifact(
       await rename(join(staging, "manifest.json"), join(directory, "manifest.json"))
       await requireOmniPair(directory, target)
       const verified = await verifyCliArtifact(directory, target)
-      await pruneStaleCliInstalls(cache, directory)
+      if (!options.deferPrune) await pruneStaleCliInstalls(cache, directory)
       return verified
     })
     .finally(() => rm(staging, { recursive: true, force: true }))
