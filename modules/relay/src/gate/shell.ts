@@ -26,16 +26,20 @@ export interface RunInput {
   // The run's params; the port adds PATH, HOME and RELAY_*.
   readonly env: Readonly<Record<string, string>>
   readonly timeout?: Duration.Input
+  readonly captureStdout?: boolean
 }
 
 // How much of the end of a failing check's output goes back to the seat.
 export const OUTPUT_TAIL_BYTES = 4 * 1024
+export const STDOUT_LIMIT_BYTES = 64 * 1024
 
 // Only the final status decides a verdict: `false; true` passes.
 export interface RunResult {
   readonly exitCode: number
   // The end of the combined output, redacted, for the feedback a failing check gives its seat. Absent when not captured.
   readonly output?: string
+  // Separately captured, bounded stdout for an opted-in control that needs structured output.
+  readonly stdout?: { readonly text: string; readonly truncated: boolean }
 }
 
 export interface Interface {

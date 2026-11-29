@@ -253,15 +253,25 @@ const grade = (input: ChecklistInput, control: unknown, j: number) =>
       return graded("fail", "unavailable(invalid-command)", "", true)
     }
     if (cmd) {
+      // The hosted publication uses this literal runner invocation, whose text output identifies a checkout fallback.
+      const verifyGuardSource = input.commandFence !== undefined && id === "repo-guards" &&
+        cmd.split("\n").at(-1) === 'bun run check:guards --base "${SOL_GUARD_BASE}"'
       const shell = yield* GateShell.Service
-      const ran = yield* Effect.result(shell.run({ program: cmd, cwd: input.workdir, env: input.params }))
-      if (input.commandFence && (ran._tag === "Failure" || ran.success.exitCode !== 0)) input.commandFence.failed = true
-      if (ran._tag === "Failure")
+      const ran = yield* Effect.result(shell.run({ program: cmd, cwd: input.workdir, env: input.params,
+        ...(verifyGuardSource ? { captureStdout: true } : {}),
+      }))
+      if (ran._tag === "Failure") {
+        if (input.commandFence) input.commandFence.failed = true
         return graded("fail", `unavailable(${ran.failure.reason})`, oracleSha(cmd), true, "", Option.none(),
           evidence(id, cmd, { unavailable: ran.failure.reason }))
-      const pass = ran.success.exitCode === 0
+      }
+      const sourceFailure = verifyGuardSource && ran.success.exitCode === 0 ? guardSourceFailure(ran.success.stdout) : undefined
+      const pass = ran.success.exitCode === 0 && sourceFailure === undefined
+      if (input.commandFence && !pass) input.commandFence.failed = true
       return graded(pass ? "pass" : "fail", "deterministic", oracleSha(cmd), !pass, "", Option.none(),
-        pass ? undefined : evidence(id, cmd, { exitCode: ran.success.exitCode, output: ran.success.output }))
+        pass ? undefined : evidence(id, cmd, { exitCode: ran.success.exitCode,
+          output: sourceFailure ? `${ran.success.output ?? ""}\n${sourceFailure}` : ran.success.output,
+        }))
     }
 
     if (input.commandFence?.failed) return { id, fails: false }
@@ -323,6 +333,15 @@ const grade = (input: ChecklistInput, control: unknown, j: number) =>
     }
     return yield* assess({ criterion, files }, artifact)
   })
+
+function guardSourceFailure(stdout: GateShell.RunResult["stdout"]) {
+  if (!stdout || stdout.truncated) return "The guard runner did not yield complete stdout for the pinned rules check."
+  const lines = stdout.text.split(/\r?\n/)
+  if (lines.includes("BOOTSTRAP: the base has no guard rules yet, so rules and config were read from this change. Once merged they are read from the base."))
+    return "BOOTSTRAP: the guard runner used the candidate checkout instead of the pinned rules."
+  if (!lines.some((line) => /^guards: [1-9]\d* rules, \d+ changed paths, 0 gate and \d+ warn findings, 0 errors\.$/.test(line)))
+    return "The guard runner did not report a successful check of the pinned rules."
+}
 
 function field(value: unknown, key: string): unknown {
   if (typeof value !== "object" || value === null || Array.isArray(value)) return undefined

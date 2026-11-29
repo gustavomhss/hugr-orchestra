@@ -110,6 +110,10 @@ The hosted caller can also revalidate the current review authority immediately b
 judge invocation. If authority is unavailable, the gate records `judge:unavailable(hosted-review)`
 as a failure on that control without invoking the judge. Checklist host checks still run in place.
 
+The opted-in `repo-guards` control requires the pinned guard runner's complete stdout report.
+A `BOOTSTRAP` fallback to checkout rules, a missing report, or truncated stdout fails the control
+before judging even if the guard process exits zero.
+
 `relay_json_string` accepts exactly one JSON string or `null` (the empty optional value); it rejects
 other types and NUL, which Bash cannot represent. Its output variable must be a valid Bash identifier
 outside the reserved `__relay_json_string_*` namespace; reserved names fail without assigning the

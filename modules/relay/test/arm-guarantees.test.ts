@@ -172,6 +172,71 @@ describe("hosted command fence", () => {
   })
 })
 
+describe("hosted repo guards rule source", () => {
+  const guards = path.resolve(import.meta.dir, "../../../script/guards")
+  const program = [
+    'set -euo pipefail',
+    '[[ "${SOL_GUARD_BASE}" =~ ^[0-9a-f]{40}$ && "${SOL_PLAN_HEAD}" =~ ^[0-9a-f]{40}$ ]]',
+    '[[ $(pwd -P) = "${SOL_WORKTREE}" && $(git --no-replace-objects rev-parse --show-toplevel) = "${SOL_WORKTREE}" && $(git --no-replace-objects rev-parse --verify \'HEAD^{commit}\') = "${SOL_PLAN_HEAD}" ]]',
+    '[[ $(git --no-replace-objects cat-file -t "${SOL_GUARD_BASE}") = commit ]]',
+    'git --no-replace-objects merge-base --is-ancestor "${SOL_GUARD_BASE}" "${SOL_PLAN_HEAD}"',
+    'bun run check:guards --base "${SOL_GUARD_BASE}"',
+  ].join("\n")
+
+  test.each([
+    ["blocks the hosted judge on a successful bootstrap with the notice outside the feedback tail", true, false, 45],
+    ["allows the hosted judge when the successful report uses pinned rules", true, true, 45],
+    ["preserves ordinary Relay bootstrap behavior", false, false, 45],
+    ["blocks the hosted judge when the pinned rules report is truncated", true, true, 1200],
+    ["blocks the hosted judge on empty stdout even when the command exits zero", true, true, 0],
+  ] as const)("%s", async (_, hosted, pinned, warnings) => {
+    const script = warnings === 0 ? "true" :
+      `${JSON.stringify(process.execPath)} ${JSON.stringify(path.join(guards, "run.ts"))} --cwd .`
+    const arm = await armed([{ id: "acceptance.verify", checklist: [
+      cmd("repo-guards", program),
+      { id: "semantic", judge: "Read the candidate", blocking: true },
+    ] }], { commits: [
+      { "package.json": JSON.stringify({ scripts: { "check:guards": script } }) },
+      {
+        "script/guards/config.toml": await Bun.file(path.join(guards, "config.toml")).text(),
+        "script/guards/rules/conflict-markers.toml": (await Bun.file(path.join(guards, "rules/conflict-markers.toml")).text())
+          .replace('severity = "gate"', 'severity = "warn"'),
+      },
+      { "source.ts": "<<<<<<< HEAD\n".repeat(warnings) },
+    ] })
+    const seen: string[] = []
+    const judge = Layer.succeed(JudgeConfig.Service, JudgeConfig.Service.of({
+      judge: (input) => Effect.sync(() => {
+        seen.push(input.criterion)
+        return { verdict: "pass", backend: "stub", reason: "fixture passed", available: true }
+      }),
+    }))
+    const evaluation = await run(arm.env, ArmEvaluate.evaluate({
+      token: TOKEN,
+      skipJudgesAfterFailedCommand: hosted,
+      revalidateBlockingJudge: hosted ? Effect.void : undefined,
+      params: { SOL_GUARD_BASE: arm.shas[pinned ? 1 : 0]!, SOL_PLAN_HEAD: arm.shas[2]!, SOL_WORKTREE: arm.env.work },
+    }), { judge })
+    const truncated = warnings > 1000
+    const shouldHold = hosted && (!pinned || truncated || warnings === 0)
+    expect(seen).toEqual(shouldHold ? [] : ["Read the candidate"])
+    const verdicts = (await entries(arm.env)).filter((entry) => entry.event === "checklist-item")
+    expect(verdicts[0]).toMatchObject({ item: "repo-guards", verdict: shouldHold ? "fail" : "pass", graded_by: "deterministic" })
+    if (!shouldHold) {
+      expect(evaluation).toMatchObject({ outcome: "complete", failing: [] })
+      return
+    }
+    expect(evaluation).toMatchObject({ outcome: "gate-fail", failing: ["repo-guards"] })
+    expect(verdicts).toHaveLength(1)
+    const diagnostic = !pinned ? "BOOTSTRAP: the guard runner used the candidate checkout" : truncated
+      ? "did not yield complete stdout" : "did not report a successful check"
+    const feedback = await arm.file("feedback_acceptance.verify")
+    expect(feedback && JSON.parse(feedback)).toMatchObject({ controls: [{ id: "repo-guards", exitCode: 0,
+      output: expect.stringContaining(diagnostic),
+    }] })
+  })
+})
+
 describe("hosted command regression fence", () => {
   const orderFile = ".git/check-order"
   const prepare = `printf 'prepare\\n' >> ${orderFile}; ` +

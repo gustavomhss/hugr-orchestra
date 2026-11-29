@@ -250,7 +250,9 @@ const layer = Layer.effect(
               Effect.mapError(() => new GateShell.Unavailable({ reason: "spawn" })),
             )
             const tail = outputTail(GateShell.OUTPUT_TAIL_BYTES)
-            const result = yield* processes.run(command, { combineOutput: true, maxOutputBytes: 0, inspect: tail.keep }).pipe(
+            const result = yield* processes.run(command, input.captureStdout
+              ? { maxOutputBytes: GateShell.STDOUT_LIMIT_BYTES, maxErrorBytes: GateShell.OUTPUT_TAIL_BYTES }
+              : { combineOutput: true, maxOutputBytes: 0, inspect: tail.keep }).pipe(
               Effect.mapError(() => new GateShell.Unavailable({ reason: "spawn" })),
               Effect.timeoutOrElse({
                 duration: input.timeout ?? timeout,
@@ -259,10 +261,16 @@ const layer = Layer.effect(
             )
             // Param values may be secrets the check echoed; the seat only needs to know a value was there. Short values
             // such as `1` or `dev` are not secrets and would garble every line they appear in.
+            const text = input.captureStdout
+              ? Buffer.concat([result.stdout, result.stderr]).subarray(-GateShell.OUTPUT_TAIL_BYTES).toString("utf8")
+              : tail.read().text
             const output = Object.values(input.env)
               .filter((value) => value.length >= 8)
-              .reduce((text, value) => text.replaceAll(value, "[redacted]"), AgentTerminal.sanitize(tail.read().text))
-            return { exitCode: result.exitCode, output }
+              .reduce((text, value) => text.replaceAll(value, "[redacted]"), AgentTerminal.sanitize(text))
+            return {
+              exitCode: result.exitCode, output,
+              ...(input.captureStdout ? { stdout: { text: result.stdout.toString("utf8"), truncated: result.stdoutTruncated } } : {}),
+            }
           }).pipe(Effect.scoped),
       })
 

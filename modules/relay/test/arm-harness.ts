@@ -110,7 +110,11 @@ function ports(env: Env, options: Run) {
           const output = Object.values(input.env)
             .filter((value) => value !== "")
             .reduce((text, value) => text.replaceAll(value, "[redacted]"), (out + err).slice(-GateShell.OUTPUT_TAIL_BYTES))
-          return { exitCode, output }
+          const stdout = Buffer.from(out)
+          return { exitCode, output, ...(input.captureStdout ? { stdout: {
+            text: stdout.subarray(0, GateShell.STDOUT_LIMIT_BYTES).toString("utf8"),
+            truncated: stdout.length > GateShell.STDOUT_LIMIT_BYTES,
+          } } : {}) }
         },
         catch: () => new GateShell.Unavailable({ reason: "spawn" }),
       }),
