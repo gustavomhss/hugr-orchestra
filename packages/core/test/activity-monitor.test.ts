@@ -93,6 +93,31 @@ describe.skipIf(Flag.ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER === "off")("activity ob
     expect(await monitor.inventory(id)).toMatchObject({ complete: false, proof: "membership-changed", observations: [] })
   }, 30_000)
 
+  test("local registry detects registration drift during manual inventory", async () => {
+    expectSpawn(import.meta.path)
+    const binding = await Omni.load()
+    await using child = binding.spawn(process.execPath, ["-e", "process.stdin.resume()"], { stdin: "pipe" })
+    Omni.count("spawns")
+    const callbacks = { release: () => {}, started: () => {} }
+    const reached = new Promise<void>((resolve) => { callbacks.started = resolve })
+    const gate = new Promise<void>((resolve) => { callbacks.release = resolve })
+    const observed = new Proxy(child, {
+      get(target, key) {
+        if (key === "controlMembers") return async () => { callbacks.started(); await gate; return [`${child.pid}:10`] }
+        if (key === "observeProcesses") return async () => [{ pid: child.pid, parentPid: null, name: "runtime" }]
+        const value: unknown = Reflect.get(target, key, target)
+        return typeof value === "function" ? value.bind(target) : value
+      },
+    })
+    const monitor = make(() => 1000, "win32")
+    monitor.observe(observed, "runtime", "display label")
+    const pending = monitor.localInventory()
+    await reached
+    monitor.observe(child, "runtime", "another display label")
+    callbacks.release()
+    expect(await pending).toMatchObject({ coverage: "local-observed-registry", proof: "unavailable", records: [] })
+  }, 30_000)
+
   test("manual inventory refuses platforms without a complete control membership source", async () => {
     expectSpawn(import.meta.path)
     const binding = await Omni.load()
@@ -121,6 +146,7 @@ describe.skipIf(Flag.ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER === "off")("activity ob
     expect(inventory?.observations.map((member) => member.pid)).toEqual([child.pid])
     expect(inventory?.observations[0]?.id).toMatch(new RegExp(`^${child.pid}:[1-9][0-9]*$`))
     expect(inventory?.observations[0]?.name?.trim()).toBeTruthy()
+    expect(await monitor.localInventory()).toMatchObject({ coverage: "local-observed-registry", proof: "stable-registry", records: [{ recordID: id }] })
     expect((await monitor.snapshot()).records.find((record) => record.recordID === id)?.members).toBeUndefined()
   }, 30_000)
 
