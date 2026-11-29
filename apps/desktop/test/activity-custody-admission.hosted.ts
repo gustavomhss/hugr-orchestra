@@ -1,5 +1,4 @@
 import assert from "node:assert/strict"
-import { eq } from "drizzle-orm"
 import { open, mkdtemp, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"
@@ -10,7 +9,6 @@ import { ActivityAttestation } from "@orchestra/schema/activity-attestation"
 import { ActivityCustodyProvision } from "@orchestra/core/activity-custody-provision"
 import { ActivityLandedEvidence } from "@orchestra/core/activity-landed-evidence"
 import { Database } from "@orchestra/core/database/database"
-import { ActivityActionLedgerTable } from "@orchestra/core/activity-action-ledger.sql"
 import { LayerNode } from "@orchestra/core/effect/layer-node"
 import { Omni } from "@orchestra/core/omni"
 import { AppProcess } from "@orchestra/core/process"
@@ -72,7 +70,7 @@ export async function admit(input: {
       })
       const proof = yield* live.readCurrent(request)
       const file = yield* Effect.acquireRelease(
-        Effect.tryPromise(() => open(path.join(input.root, "worktrees", "worktree", "tracked.fixture"), "r")),
+        Effect.tryPromise(() => open(path.join(primary.worktree, input.requestFile ? "landed.fixture" : "tracked.fixture"), "r")),
         (handle) => Effect.promise(() => handle.close()),
       )
       const inUse = yield* live.readCurrent(request)
@@ -81,15 +79,10 @@ export async function admit(input: {
         inspectUse: async () => undefined,
       })
       const refused = yield* unavailable.readCurrent(request)
-      const currentTarget = yield* database.db.select({ generation: ActivityActionLedgerTable.generation })
-        .from(ActivityActionLedgerTable).where(eq(ActivityActionLedgerTable.target_id, result.target.targetID)).get()
-      const afterRefusal = currentTarget
-        ? yield* ledger.capture("attest", [{ targetID: result.target.targetID, generation: currentTarget.generation }])
-        : undefined
-      if (input.requestFile && proof) await writeFile(input.requestFile, JSON.stringify({
+      if (input.requestFile && proof) yield* Effect.tryPromise(() => writeFile(input.requestFile!, JSON.stringify({
         ...request,
         target: { targetID: proof.target.targetID, generation: proof.target.generation },
-      }), { mode: 0o644 })
+      }), { mode: 0o644 }))
       return { primary, second, result, captured, proof, inUse, refused, afterRefusal }
     }).pipe(Effect.provide(Layer.merge(
       Database.layerFromPath(path.join(databaseDirectory, "admission.sqlite")), LayerNode.compile(AppProcess.node),

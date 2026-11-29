@@ -403,6 +403,8 @@ export async function startOwnedServe(options: {
   }
 
   const openActivityAttestation = (): ActivityAttestationClient | undefined => {
+    const custody = options.custody
+    if (!custody) return undefined
     const client = openCustodyActivity("arm")
     if (!client) return undefined
     return {
@@ -414,9 +416,8 @@ export async function startOwnedServe(options: {
         return Option.isSome(result) && client.current() ? result.value : undefined
       },
       async authorize(preview) {
-        const signer = await state.activity
-        if (!signer || !client.current()) return undefined
-        return { previewID: preview.previewID, signature: await signer.signAttestation(preview) }
+        if (!client.current()) return undefined
+        return { previewID: preview.previewID, signature: await custody.signer.signAttestation(preview) }
       },
       async approve(previewID, authorization, signal) {
         const decoded = ActivityAttestation.decodeApprovalRequest(authorization)
