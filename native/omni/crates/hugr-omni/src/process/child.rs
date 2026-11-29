@@ -269,11 +269,7 @@ impl Deref for PtyChild {
 }
 
 /// Starts a pipe child (`InvalidArgument` if `req.mode` is a terminal).
-pub(crate) fn spawn_pipe(
-    req: &Request,
-    opts: &Options,
-    collection_limit: Option<usize>,
-) -> Result<PipeChild, Error> {
+pub(crate) fn spawn_pipe(req: &Request, opts: &Options, collection_limit: Option<usize>) -> Result<PipeChild, Error> {
     if let Mode::Pty(_) = req.mode {
         return Err(Error::pty_needs_spawn_pty());
     }
@@ -291,11 +287,7 @@ pub(crate) fn spawn_pipe(
 }
 
 /// Starts a terminal child.
-pub(crate) fn spawn_pty(
-    req: &Request,
-    opts: &Options,
-    collection_limit: Option<usize>,
-) -> Result<PtyChild, Error> {
+pub(crate) fn spawn_pty(req: &Request, opts: &Options, collection_limit: Option<usize>) -> Result<PtyChild, Error> {
     let spec = spawn::prepare(req)?;
     deadline::refuse_if_cancelled(opts)?;
     let rt = client::runtime()?;

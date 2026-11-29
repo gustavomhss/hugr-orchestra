@@ -5,8 +5,7 @@ use std::time::{Duration, Instant};
 
 use super::super::queue::{DRAIN, UNATTACHED};
 use super::{
-    LIMIT, MIB, Pumps, Source, after_first_poll, bare, bounded, child, pattern, pipe, runtime,
-    write_and_close,
+    LIMIT, MIB, Pumps, Source, after_first_poll, bare, bounded, child, pattern, pipe, runtime, write_and_close,
 };
 use crate::error::{Error, ErrorCode};
 use crate::types::{Data, Stream};
@@ -33,13 +32,7 @@ fn collect_keeps_output_written_before_the_claim() {
     let rt = runtime();
     let (stdout, writer) = pipe();
     let cap = 4 * MIB;
-    let pumps = Pumps::start(
-        rt.handle(),
-        Source::Pipes { stdout, stderr: None },
-        false,
-        Some(cap),
-    )
-    .unwrap();
+    let pumps = Pumps::start(rt.handle(), Source::Pipes { stdout, stderr: None }, false, Some(cap)).unwrap();
     let data = pattern(3 * MIB);
     write_and_close(writer, data.clone());
     bounded(&rt, pumps.ended());

@@ -178,12 +178,7 @@ pub(super) struct Shared {
 
 impl Shared {
     /// `streams[i]` labels slot `i`; `open[i]` is false for a source that does not exist (merged stderr).
-    pub(super) fn new(
-        text: bool,
-        streams: [Stream; 2],
-        open: [bool; 2],
-        collection_limit: Option<usize>,
-    ) -> Shared {
+    pub(super) fn new(text: bool, streams: [Stream; 2], open: [bool; 2], collection_limit: Option<usize>) -> Shared {
         let slot = |i: usize| Slot {
             open: open[i],
             queued: 0,
