@@ -67,6 +67,7 @@ export async function showActivityDemoStage(window: BrowserWindow, sessionDirect
     }
   })(${JSON.stringify(stage)})`)
   await appendFile(join(sessionDirectory, "activity-demo-events.jsonl"), JSON.stringify({ marker, at: Date.now() }) + "\n", { mode: 0o600 })
+  console.log(`Activity demo scene: ${marker}`)
   await delay(2_000)
 }
 

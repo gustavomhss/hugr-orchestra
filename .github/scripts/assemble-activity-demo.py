@@ -52,7 +52,7 @@ def main():
             ffmpeg("-ss", result + 0.35, "-i", recording, "-frames:v", "1", "-update", "1", screenshot)
             if screenshot.stat().st_size < 4_096:
                 raise ValueError(f"Incomplete result frame for {scene}")
-            clips.append(f"file '{clip.name}'")
+            clips.append(f"file '{clip}'")
             length = round(duration(clip) * 1000)
             chapters += ["[CHAPTER]", "TIMEBASE=1/1000", f"START={elapsed}", f"END={elapsed + length}", f"title={title}"]
             elapsed += length

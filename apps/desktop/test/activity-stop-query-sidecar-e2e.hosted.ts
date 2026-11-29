@@ -109,9 +109,10 @@ os.setgroups([])
 os.setgid(int(sys.argv[3]))
 os.setuid(int(sys.argv[2]))
 os.execv(sys.argv[4], sys.argv[4:])`
+    const demo = process.env.ACTIVITY_DESKTOP_DEMO === "1"
     const child = Bun.spawn(["/usr/bin/python3", "-c", launcher, credential, String(uid), String(gid), electronPath,
       "--ozone-platform=wayland", "--disable-gpu", entry, "activity-freeze-sidecar-e2e-child"], {
-      stdout: "pipe", stderr: "pipe",
+      stdout: demo ? "inherit" : "pipe", stderr: demo ? "inherit" : "pipe",
       env: {
         ...process.env,
         ORCHESTRA_ACTIVITY_E2E_ROOT: root,
@@ -126,8 +127,8 @@ os.execv(sys.argv[4], sys.argv[4:])`
         ORCHESTRA_ACTIVITY_CUSTODY_SOCKET: socket, ORCHESTRA_ACTIVITY_CUSTODY_FD: "42",
       },
     })
-    const stdout = new Response(child.stdout).text()
-    const stderr = new Response(child.stderr).text()
+    const stdout = demo ? Promise.resolve("") : new Response(child.stdout).text()
+    const stderr = demo ? Promise.resolve("") : new Response(child.stderr).text()
     let dialogsDone = false
     const dialogs = handleNativeDialogs(() => dialogsDone, root).catch((error: unknown) => {
       child.kill("SIGKILL")
@@ -137,7 +138,7 @@ os.execv(sys.argv[4], sys.argv[4:])`
     const status = await child.exited
     clearTimeout(timer)
     dialogsDone = true
-    const dialogError = await dialogs
+    const dialogError = await Promise.race([dialogs, delay(8_000, new Error("The native dialog observer did not exit"), { ref: false })])
     if (dialogError) throw dialogError
     if (status !== 0)
       throw new Error(`Electron sidecar fixture failed (${status}):\n${await stderr}\n${await stdout}`)
@@ -305,8 +306,8 @@ async function child() {
       return dialog.showMessageBox(dialogWindow, options)
     } }, rendererDevURL: rendererURL, getOwned: () => owned })
     window = new BrowserWindow({
-      width: process.env.ACTIVITY_DESKTOP_DEMO === "1" ? 1100 : 800,
-      height: process.env.ACTIVITY_DESKTOP_DEMO === "1" ? 760 : 600,
+      width: 800,
+      height: 600,
       show: true,
       webPreferences: { preload, sandbox: true, nodeIntegration: false, contextIsolation: true },
     })
@@ -412,7 +413,6 @@ async function child() {
         { label: "Nova prévia", value: "query-kept · 1 selecionado" },
       ],
     })
-    if (process.env.ACTIVITY_DESKTOP_DEMO === "1") await delay(2_000)
     await writeFile(reportPath, JSON.stringify(result))
     childStage = "completed"
     completed = true
@@ -467,6 +467,7 @@ async function handleNativeDialogs(stopping: () => boolean, root: string) {
         }, "native Stop dialog to paint")
         if (process.env.ACTIVITY_DESKTOP_DEMO === "1") await delay(2_000)
         await runCommand("xdotool", request.button === "default" ? ["key", "Return"] : ["key", "Tab", "Return"])
+        if (process.env.ACTIVITY_DESKTOP_DEMO === "1") console.log(`Native Stop input sent for dialog ${request.step}`)
         handledStep = request.step
       }
     }
@@ -483,7 +484,7 @@ async function westonFrame(window: string) {
 }
 
 async function commandOutput(file: string, args: string[]) {
-  const process = Bun.spawn([file, ...args], { stdout: "pipe", stderr: "ignore" })
+  const process = Bun.spawn(["timeout", "-k", "1s", "5s", file, ...args], { stdout: "pipe", stderr: "ignore" })
   return { status: await process.exited, stdout: await new Response(process.stdout).text() }
 }
 

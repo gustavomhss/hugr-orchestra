@@ -32,6 +32,10 @@ on:
         description: Record both Linux Desktop fixtures and assemble the Activity Monitor demonstration
         type: boolean
         default: false
+      desktop_demo_custody_run:
+        description: Optional prior run containing the verified custody demo capture
+        type: number
+        default: 0
       test_filter:
         description: "Passed to cargo test (rerun one suspect test)"
         type: string
@@ -47,7 +51,7 @@ permissions:
 
 jobs:
   gate:
-    if: (github.event_name == 'workflow_dispatch' && !inputs.desktop_linux_sidecar && !inputs.desktop_activity_arm) || (github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'epic'))
+    if: (github.event_name == 'workflow_dispatch' && !inputs.desktop_linux_sidecar && !inputs.desktop_activity_arm && !inputs.desktop_activity_demo) || (github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'epic'))
     name: gate (${{ matrix.os }})
     strategy:
       fail-fast: false
@@ -92,7 +96,7 @@ jobs:
         run: node scripts/ci.mjs
 
   desktop-linux-sidecar:
-    if: github.event_name == 'workflow_dispatch' && inputs.desktop_linux_sidecar
+    if: github.event_name == 'workflow_dispatch' && (inputs.desktop_linux_sidecar || inputs.desktop_activity_demo)
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
@@ -162,15 +166,19 @@ jobs:
           sudo systemctl start "$unit.socket"
           test -S "$socket"
       - name: Prove bounded native Stop admission on two isolated leaves
+        if: '!inputs.desktop_activity_demo'
         working-directory: native/omni
         run: cargo test -p hugr-omni --test linux_batch_fixture -- --ignored --nocapture
       - name: Prove the native Node batch bridge
+        if: '!inputs.desktop_activity_demo'
         working-directory: native/omni/bindings/node
         run: bun test ./test/linux-stop-batch.hosted.ts
       - name: Verify the supervisor's independent executable policy
+        if: '!inputs.desktop_activity_demo'
         working-directory: apps/desktop
         run: bun test ./test/activity-isolated-supervisor.hosted.ts
       - name: Exercise the Desktop confirmation and member controls
+        if: '!inputs.desktop_activity_demo'
         working-directory: apps/desktop
         run: xvfb-run -a bun run ./test/activity-freeze-sidecar-e2e.hosted.ts
       - name: Build installed custody broker for protected Stop
@@ -206,7 +214,7 @@ jobs:
             sudo --preserve-env=ACTIVITY_ARM_UID,ACTIVITY_ARM_GID,ACTIVITY_CUSTODY_CLI,CI,DBUS_SESSION_BUS_ADDRESS,HUGR_OMNI_ADDON,HUGR_OMNI_SUPERVISOR,ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER,ORCHESTRA_OMNI_CONTROL,ORCHESTRA_ACTIVITY_SIDECAR_CI,ORCHESTRA_ACTIVITY_SIDECAR_WORKLOAD_UID,ACTIVITY_DESKTOP_DEMO,ACTIVITY_DEMO_DIR \
             xvfb-run -a -s '-screen 0 1280x920x24 -nolisten tcp' "${fixture[@]}"
       - name: Keep the authenticated Stop capture for assembly
-        if: inputs.desktop_activity_demo
+        if: always() && inputs.desktop_activity_demo
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: activity-monitor-capture-stop
@@ -228,7 +236,7 @@ jobs:
           sudo rm -f "/run/systemd/system/$ACTIVITY_OMNI_UNIT.socket" "/run/systemd/system/$ACTIVITY_OMNI_UNIT@.service" "/usr/local/libexec/$ACTIVITY_OMNI_UNIT"
           sudo systemctl daemon-reload
   desktop-activity-arm:
-    if: github.event_name == 'workflow_dispatch' && inputs.desktop_activity_arm
+    if: github.event_name == 'workflow_dispatch' && (inputs.desktop_activity_arm || (inputs.desktop_activity_demo && inputs.desktop_demo_custody_run == 0))
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -306,9 +314,12 @@ jobs:
           retention-days: 2
 
   desktop-activity-demo:
-    if: github.event_name == 'workflow_dispatch' && inputs.desktop_activity_demo
+    if: always() && github.event_name == 'workflow_dispatch' && inputs.desktop_activity_demo && needs.desktop-linux-sidecar.result == 'success' && (needs.desktop-activity-arm.result == 'success' || inputs.desktop_demo_custody_run > 0)
     needs: [desktop-linux-sidecar, desktop-activity-arm]
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
     timeout-minutes: 6
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
@@ -323,6 +334,8 @@ jobs:
         with:
           name: activity-monitor-capture-custody
           path: ${{ runner.temp }}/capture/custody
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.desktop_demo_custody_run || github.run_id }}
       - name: Assemble and verify all three video chapters
         run: |
           if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
