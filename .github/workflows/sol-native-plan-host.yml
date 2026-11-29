@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: a836a6a692c6d5d1cf8b9bffe642abd911c4a34e
+          ref: c60a6517a5f93fe8a06d7f226d1333a692c0d6f0
           fetch-depth: 0
           persist-credentials: false
       - name: Prepare Linux sandbox dependencies
@@ -107,7 +107,7 @@ jobs:
           import hashlib, pathlib, sqlite3, sys, zipfile
           root, authoring = map(pathlib.Path, sys.argv[1:])
           checkpoint = root / 'checkpoint.zip'
-          assert hashlib.sha256(checkpoint.read_bytes()).hexdigest() == 'acb9224024cee0336751b5c01d6bb267df96415ea912f742599e7762c1d10800'
+          assert hashlib.sha256(checkpoint.read_bytes()).hexdigest() == '48f98290b738e0d0526b200b00c0ed0982e3ef2a0e8a80f8727890b95cd545a5'
           destinations = {'orchestra.sqlite': root, 'authoring.sqlite3': authoring}
           with zipfile.ZipFile(checkpoint) as archive:
               assert sorted(archive.namelist()) == sorted(destinations)
@@ -122,10 +122,13 @@ jobs:
           checkpoint.unlink()
           PYTHON
           runtime="$session/hosted-review-runtime"
-          git worktree add --detach "$runtime" a836a6a692c6d5d1cf8b9bffe642abd911c4a34e
-          git fetch --no-tags origin +refs/heads/sol-governed-tui:refs/remotes/origin/sol-governed-tui
-          git switch --detach origin/sol-governed-tui
-          test "$(git rev-parse HEAD)" = 9a0bf43d810e6a2089fe6d6aa52830029273f446
+          git worktree add --detach "$runtime" c60a6517a5f93fe8a06d7f226d1333a692c0d6f0
+          git fetch --no-tags origin +refs/heads/sol-relay-plan:refs/remotes/origin/sol-relay-plan
+          git fetch --no-tags origin +refs/heads/sol-review-base:refs/remotes/origin/sol-review-base
+          git symbolic-ref refs/remotes/origin/HEAD refs/remotes/origin/sol-review-base
+          git switch --detach origin/sol-relay-plan
+          test "$(git merge-base HEAD origin/HEAD)" = c8f0678c03f99935a08d36b24cad28dd19070f8c
+          test "$(git rev-parse HEAD)" = bb3d095faf0eb187e3c991e87d57ec125a541221
           test "$(git rev-parse 'HEAD^{tree}')" = 0900ac87159301b16a1d44be99dd4a0db24e280a
           test "$(git merge-base HEAD origin/dev)" = 1631a689846003010b324a9a3d5dbec2522207e4
           test -z "$(git status --porcelain --untracked-files=all)"
@@ -137,7 +140,7 @@ jobs:
           export ORCHESTRA_REVIEW_CI_DIRECTORY="$session/hosted-review-receipts"
           ORCHESTRA_REVIEW_CI_PUBLIC_KEY=$(cat "$session/hosted-review-public-key")
           export ORCHESTRA_REVIEW_CI_PUBLIC_KEY
-          test -s "$ORCHESTRA_REVIEW_CI_DIRECTORY/9a0bf43d810e6a2089fe6d6aa52830029273f446.json"
+          test -s "$ORCHESTRA_REVIEW_CI_DIRECTORY/bb3d095faf0eb187e3c991e87d57ec125a541221.json"
           export ORCHESTRA_DB="$session/orchestra.sqlite" ORCHESTRA_INHERIT_CREDENTIALS=0
           mkdir "$session/config/orchestra"
           cat > "$session/config/orchestra/orchestra.json" <<'CONFIG'
