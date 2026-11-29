@@ -608,7 +608,7 @@ const main = Effect.gen(function* () {
     updateTimer.unref()
     app.once("will-quit", () => clearInterval(updateTimer))
   }
-  if (windows[0]) windows[0].once("ready-to-show", afterFirstShow)
+  if (windows[0]) windows[0].once(process.platform === "linux" ? "show" : "ready-to-show", afterFirstShow)
   if (!windows[0]) afterFirstShow()
 
   // Returning would interrupt the sidecar boot, which is a child fiber of this one.
