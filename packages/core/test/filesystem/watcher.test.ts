@@ -114,7 +114,7 @@ function provide(directory: string, vcs?: Location.Interface["vcs"]) {
 
 function withTmp<A, E, R>(
   f: (directory: string, vcs?: Location.Interface["vcs"]) => Effect.Effect<A, E, R>,
-  options?: { git?: boolean; init?: (directory: string) => Promise<void> },
+  options?: { git?: boolean; init?: (directory: string) => Promise<void>; directory?: (directory: string) => string },
 ) {
   return Effect.acquireRelease(
     Effect.promise(async () => {
@@ -130,7 +130,10 @@ function withTmp<A, E, R>(
       return { tmp, vcs: { type: "git" as const, store: AbsolutePath.make(path.join(tmp.path, ".git")) } }
     }),
     ({ tmp }) => Effect.promise(() => tmp[Symbol.asyncDispose]()),
-  ).pipe(Effect.flatMap(({ tmp, vcs }) => f(tmp.path, vcs).pipe(provide(tmp.path, vcs))))
+  ).pipe(Effect.flatMap(({ tmp, vcs }) => {
+    const directory = options?.directory?.(tmp.path) ?? tmp.path
+    return f(directory, vcs).pipe(provide(directory, vcs))
+  }))
 }
 
 function wait(check: (event: WatcherEvent) => boolean) {
@@ -210,30 +213,31 @@ function ready(directory: string) {
 describeWatcher("Watcher", () => {
   it.live.skipIf(process.platform !== "win32")("watches CRUD and Git HEAD through a junction root", () =>
     withTmp(
-      (directory) => Effect.gen(function* () {
+      (alias) => Effect.gen(function* () {
         const afs = yield* FSUtil.Service
-        const alias = `${directory}-junction`
-        yield* Effect.promise(() => fs.symlink(directory, alias, "junction"))
+        const directory = yield* Effect.promise(() => fs.realpath(alias))
         yield* Effect.addFinalizer(() => Effect.promise(() => fs.unlink(alias)))
-        yield* Effect.gen(function* () {
-          yield* ready(alias)
-          const file = path.join(alias, "through-junction.txt")
-          for (const item of [
-            { event: "add" as const, trigger: afs.writeFileString(file, "a") },
-            { event: "change" as const, trigger: afs.writeFileString(file, "b") },
-            { event: "unlink" as const, trigger: afs.remove(file) },
-          ]) {
-            expect(yield* nextUpdate((event) => event.file === file && event.event === item.event, item.trigger))
-              .toEqual({ file, event: item.event })
-          }
-          const head = path.join(directory, ".git", "HEAD")
-          yield* nextUpdate(
-            (event) => event.file === head,
-            afs.readFileString(head).pipe(Effect.flatMap((text) => afs.writeFileString(head, text))),
-          )
-        }).pipe(provide(alias, { type: "git", store: AbsolutePath.make(path.join(alias, ".git")) }), Effect.scoped)
+        yield* ready(alias)
+        const file = path.join(alias, "through-junction.txt")
+        for (const item of [
+          { event: "add" as const, trigger: afs.writeFileString(file, "a") },
+          { event: "change" as const, trigger: afs.writeFileString(file, "b") },
+          { event: "unlink" as const, trigger: afs.remove(file) },
+        ]) {
+          expect(yield* nextUpdate((event) => event.file === file && event.event === item.event, item.trigger))
+            .toEqual({ file, event: item.event })
+        }
+        const head = path.join(directory, ".git", "HEAD")
+        yield* nextUpdate(
+          (event) => event.file === head,
+          afs.readFileString(head).pipe(Effect.flatMap((text) => afs.writeFileString(head, text))),
+        )
       }),
-      { git: true },
+      {
+        git: true,
+        init: async (directory) => { await fs.symlink(directory, `${directory}-junction`, "junction") },
+        directory: (directory) => `${directory}-junction`,
+      },
     ),
   )
 
