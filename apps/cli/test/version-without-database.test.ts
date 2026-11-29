@@ -1,6 +1,7 @@
 import { expect, test } from "bun:test"
+import { DesktopExpectedCLIVersionEnv } from "@orchestra/core/installation/version"
 import { existsSync } from "node:fs"
-import { mkdtemp } from "node:fs/promises"
+import { mkdtemp, rm } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"
 
@@ -16,4 +17,32 @@ test.each(["index.ts", "omni-entry.ts"])("%s --version neither opens nor migrate
   expect(exit).toBe(0)
   expect(stdout).toBe("local\n")
   expect(existsSync(database)).toBe(false)
+})
+
+test.each([
+  ["serve", "unexpected", "Owned CLI executable version differs from its manifest"],
+  ["--version", "local", "Desktop CLI version expectation is only valid for serve"],
+] as const)("owned Desktop %s rejects an invalid version expectation before opening the database", async (command, version, error) => {
+  const directory = await mkdtemp(path.join(tmpdir(), "orchestra-cli-version-"))
+  const database = path.join(directory, "orchestra.db")
+  try {
+    const entry = path.join(import.meta.dir, "../src/omni-entry.ts")
+    const child = Bun.spawn([process.execPath, entry, command], {
+      env: { ...process.env, [DesktopExpectedCLIVersionEnv]: version, ORCHESTRA_DB: database },
+      stdout: "pipe",
+      stderr: "pipe",
+      timeout: 4_000,
+    })
+    const [stdout, stderr, exit] = await Promise.all([
+      new Response(child.stdout).text(),
+      new Response(child.stderr).text(),
+      child.exited,
+    ])
+    expect(exit).toBe(1)
+    expect(stdout).toBe("")
+    expect(stderr.trim()).toBe(error)
+    expect(existsSync(database)).toBe(false)
+  } finally {
+    await rm(directory, { recursive: true, force: true })
+  }
 })

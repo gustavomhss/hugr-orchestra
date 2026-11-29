@@ -4,6 +4,7 @@ import { mkdtemp, realpath, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { expectSpawn } from "@orchestra/core/test/fixture/omni-expect"
+import { DesktopExpectedCLIVersionEnv } from "@orchestra/core/installation/version"
 import { DesktopOmni } from "./omni-process"
 import { startOwnedServe } from "./owned-serve"
 import { until } from "./omni-process.fixture"
@@ -28,10 +29,32 @@ Bun.serve({
   fetch(request) {
     if (new URL(request.url).pathname === "/crash") setTimeout(() => process.exit(3), 10)
     if (request.headers.get("authorization") !== expected) return new Response("no", { status: 401 })
-    return new Response("ok")
+    return Response.json({ healthy: true, version: process.env.REPORTED_VERSION ?? process.env[${JSON.stringify(DesktopExpectedCLIVersionEnv)}] })
   },
 })
 `
+
+for (const reported of [undefined, "unexpected-version"]) {
+  test.skipIf(!on)(`owned serve gates readiness on the expected CLI version (${reported ?? "matching"})`, async () => {
+    expectSpawn(import.meta.path)
+    const dir = await mkdtemp(join(tmpdir(), "owned-serve-version-"))
+    await writeFile(join(dir, "serve.ts"), fakeServe)
+    const owned = await startOwnedServe({
+      logger: { log: () => {}, error: () => {} },
+      command: [process.execPath, join(dir, "serve.ts")],
+      expectedCliVersion: "1.2.3",
+      env: { PATH: process.env.PATH ?? "", [DesktopExpectedCLIVersionEnv]: "ignored-parent-version", REPORTED_VERSION: reported },
+      cwd: dir,
+      write: () => {},
+    })
+    try {
+      if (reported === undefined) await owned.health.wait
+      else await expect(owned.health.wait).rejects.toThrow("different health version than its manifest")
+    } finally {
+      await owned.listener.stop()
+    }
+  }, 30_000)
+}
 
 test.skipIf(!on)("owned serve: readiness, redaction, cwd, crash restart, SIGTERM stop", async () => {
   expectSpawn(import.meta.path)

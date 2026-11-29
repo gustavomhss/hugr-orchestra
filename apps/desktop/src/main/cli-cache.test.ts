@@ -138,7 +138,7 @@ test("owned and shared startup reach CLI finalization with their shell state roo
   expect(resolver).toContain("cliStateHomes(")
   expect(source).toMatch(/resolveCliBinary\(logger,\s*shellStateHome,\s*signal\)/)
   const main = await readFile(new URL("./index.ts", import.meta.url), "utf8")
-  expect(main).toMatch(/resolveCliBinary\(logger,\s*shellEnv\?\.XDG_STATE_HOME,\s*signal\)/)
+  expect(main).toMatch(/resolveOwnedCli\(logger,\s*shellEnv\?\.XDG_STATE_HOME,\s*signal\)/)
   expect(main).toMatch(/startBackgroundCli\(logger,\s*shellEnv\?\.XDG_STATE_HOME,\s*signal\)/)
 })
 

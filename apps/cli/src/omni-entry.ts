@@ -1,13 +1,28 @@
 // Compiled CLI only: load hugr-omni before the command graph, so a binary shipped without its addon and supervisor
 // fails at once, unless the invocation cannot spawn (--version, --help, db path; see omni-preflight.ts). Omni.locate() resolves them (HUGR_OMNI_*, next to the binary, then ../omni for the desktop's CLI).
 // OMNI_ENABLED=false (a target without an omni build) and the flag off stay lazy.
-import { InstallationVersion } from "@orchestra/core/installation/version"
+import { DesktopExpectedCLIVersionEnv, InstallationVersion } from "@orchestra/core/installation/version"
 import { needsOmni } from "./omni-preflight"
 
 declare const OMNI_ENABLED: boolean | undefined
 
 async function main(args: string[]) {
-  // Desktop probes the installed artifact before serving. The version is embedded at build time.
+  const expectedVersion = process.env[DesktopExpectedCLIVersionEnv]
+  if (expectedVersion !== undefined) {
+    delete process.env[DesktopExpectedCLIVersionEnv]
+    // Refuse a mismatched desktop CLI before the command graph can open the database.
+    if (args[0] !== "serve" || expectedVersion !== InstallationVersion) {
+      console.error(
+        args[0] === "serve"
+          ? "Owned CLI executable version differs from its manifest"
+          : "Desktop CLI version expectation is only valid for serve",
+      )
+      process.exitCode = 1
+      return
+    }
+  }
+
+  // The version is embedded at build time, so standalone probes do not need the command graph.
   if (args.length === 1 && args[0] === "--version") {
     console.log(InstallationVersion)
     return

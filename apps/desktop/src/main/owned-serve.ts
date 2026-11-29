@@ -19,6 +19,7 @@ import type { ActivityAttestationClient } from "./activity-attestation-ipc"
 import type { ActivityStopQueryConfirmationSession } from "./activity-stop-query-confirmation"
 import type { Readable } from "node:stream"
 import { ArtifactBootstrap } from "@orchestra/core/capability/artifact/bootstrap"
+import { DesktopExpectedCLIVersionEnv } from "@orchestra/core/installation/version"
 import { ActivityPrivateChannel } from "@orchestra/schema/activity-private-channel"
 import { clearActivityCustodyEnvironment, type ActivityCustody } from "./activity-custody"
 import { DesktopOmni } from "./omni-process"
@@ -59,6 +60,7 @@ export async function startOwnedServe(options: {
   custodyRequired?: boolean
   /** The CLI executable, then any arguments before `serve`. */
   command: [string, ...string[]]
+  expectedCliVersion?: string
   env: Record<string, string | undefined>
   /** The server's working directory, which is the Location of every request that names no directory. */
   cwd: string
@@ -78,6 +80,8 @@ export async function startOwnedServe(options: {
   }
   clearActivityCustodyEnvironment(env)
   delete env.ORCHESTRA_ACTIVITY_STOP_QUERY
+  delete env[DesktopExpectedCLIVersionEnv]
+  if (options.expectedCliVersion !== undefined) env[DesktopExpectedCLIVersionEnv] = options.expectedCliVersion
   const state = {
     child: undefined as DesktopOmni.Spawned | undefined,
     activity: undefined as Promise<ActivityCustody["signer"] | undefined> | undefined,
@@ -208,13 +212,15 @@ export async function startOwnedServe(options: {
     // An omni child learns its pid asynchronously, so the witness waits for the spawn event.
     child.once("spawn", () => options.onSpawn?.(child.pid))
     // Keep a bounded witness, independent of the diagnostic tail, even across output segments.
-    const refusal = { seen: false, stdout: "", stderr: "" }
-    const phrase = "newer Orchestra version"
+    const refusal = { newerDatabase: false, versionMismatch: false, stdout: "", stderr: "" }
+    const newerDatabase = "newer Orchestra version"
+    const versionMismatch = "Owned CLI executable version differs from its manifest"
     const record = (stream: "stdout" | "stderr", line: string) => {
       const text = line.replaceAll(password, "[redacted]")
       const witness = refusal[stream] + line
-      refusal.seen ||= witness.includes(phrase)
-      refusal[stream] = witness.slice(-(phrase.length - 1))
+      refusal.newerDatabase ||= witness.includes(newerDatabase)
+      refusal.versionMismatch ||= witness.includes(versionMismatch)
+      refusal[stream] = witness.slice(-(versionMismatch.length - 1))
       write(stream, text)
     }
     forward(child.stdout, (line) => record("stdout", line), password)
@@ -256,8 +262,12 @@ export async function startOwnedServe(options: {
       if (state.stopping) return
       // A database this build does not know will fail the same way on every start. Restarting only
       // hides that behind a health timeout.
-      if (refusal.seen) {
+      if (refusal.newerDatabase) {
         options.logger.error("owned serve will not restart: the database is newer than this build", { url })
+        return
+      }
+      if (refusal.versionMismatch) {
+        options.logger.error("owned serve will not restart: the CLI version differs from its manifest", { url })
         return
       }
       state.failures = Date.now() - startedAt > STABLE_AFTER ? 1 : state.failures + 1
@@ -288,7 +298,7 @@ export async function startOwnedServe(options: {
   const startup = new AbortController()
   const deadline = setTimeout(() => startup.abort(new Error(`Owned serve not healthy within ${READY_TIMEOUT}ms`)), READY_TIMEOUT)
   const health = Promise.race([
-    poll(() => healthy(url, password, startup.signal), startup.signal),
+    poll(() => healthy(url, password, startup.signal, options.expectedCliVersion), startup.signal),
     first.exited.then(() => Promise.reject(new Error("Owned serve exited before its health check passed"))),
     first.failed,
   ]).finally(() => {
@@ -905,12 +915,18 @@ export function sidecarMode(value: string | undefined) {
   return "owned" as const
 }
 
-async function healthy(url: string, password: string, signal: AbortSignal) {
+async function healthy(url: string, password: string, signal: AbortSignal, expectedVersion?: string) {
   return fetch(new URL("/api/health", url), {
     headers: { authorization: `Basic ${Buffer.from(`orchestra:${password}`).toString("base64")}` },
     signal: AbortSignal.any([signal, AbortSignal.timeout(3000)]),
   }).then(
-    (response) => response.ok,
+    async (response) => {
+      if (!response.ok || expectedVersion === undefined) return response.ok
+      const health: unknown = await response.json().catch(() => undefined)
+      if (!health || typeof health !== "object" || !("healthy" in health) || health.healthy !== true || !("version" in health)) return false
+      if (health.version !== expectedVersion) throw new Error("Owned CLI reported a different health version than its manifest")
+      return true
+    },
     () => false,
   )
 }

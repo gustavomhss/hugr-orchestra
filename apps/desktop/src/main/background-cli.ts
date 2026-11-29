@@ -65,10 +65,35 @@ export async function startBackgroundCli(logger: Logger, shellStateHome?: string
 
 /** The bundled CLI, verified against its manifest (packaged builds run an installed, signature-checked copy). */
 export async function resolveCliBinary(logger: Logger, shellStateHome?: string, signal?: AbortSignal) {
+  const { artifact, cache } = await prepareCliArtifact(logger, shellStateHome, signal)
+  const { finishCliResolution } = await import("./cli-cache")
+  signal?.throwIfAborted()
+  return finishCliResolution(artifact, () => run(artifact.path, ["--version"], logger, { signal }), cache)
+}
+
+export async function resolveOwnedCli(logger: Logger, shellStateHome?: string, signal?: AbortSignal): Promise<{
+  path: string
+  expectedVersion?: string
+  finalize?: (verifiedVersion: string) => Promise<void>
+}> {
+  const { app } = await import("electron")
+  if (!app.isPackaged || process.platform !== "darwin") return { path: await resolveCliBinary(logger, shellStateHome, signal) }
+  const { artifact, cache } = await prepareCliArtifact(logger, shellStateHome, signal)
+  const { finishCliResolution } = await import("./cli-cache")
+  return {
+    path: artifact.path,
+    expectedVersion: artifact.version,
+    async finalize(verifiedVersion) {
+      await finishCliResolution(artifact, async () => verifiedVersion, cache)
+    },
+  }
+}
+
+async function prepareCliArtifact(logger: Logger, shellStateHome?: string, signal?: AbortSignal) {
   signal?.throwIfAborted()
   const { app } = await import("electron")
   const { nativeCliTarget, signatureCheck, verifyCliArtifact } = await import("./cli-artifacts")
-  const { cliStateHomes, finishCliResolution } = await import("./cli-cache")
+  const { cliStateHomes } = await import("./cli-cache")
   signal?.throwIfAborted()
   const directory = app.isPackaged ? join(process.resourcesPath, "cli") : join(root, "../../resources/cli")
   const target = nativeCliTarget(process.platform, process.arch)
@@ -109,10 +134,9 @@ export async function resolveCliBinary(logger: Logger, shellStateHome?: string, 
     version: artifact.version,
     packaged: app.isPackaged,
   })
-  return finishCliResolution(
+  return {
     artifact,
-    () => run(artifact.path, ["--version"], logger, { signal }),
-    app.isPackaged
+    cache: app.isPackaged
       ? {
           directory: join(app.getPath("userData"), "cli"),
           stateHomes: cliStateHomes(join(homedir(), ".local", "state"), [
@@ -122,7 +146,7 @@ export async function resolveCliBinary(logger: Logger, shellStateHome?: string, 
           ]),
         }
       : undefined,
-  )
+  }
 }
 
 /** Own a short bootstrap command through close, including cancellation and deadline escalation. */

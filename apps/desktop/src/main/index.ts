@@ -49,7 +49,7 @@ import { createWslServersController } from "./wsl/servers"
 import { registerWslIpcHandlers } from "./wsl/ipc"
 import { spawnWslSidecar } from "./wsl/sidecar"
 import { cleanupStoreFiles } from "./store-cleanup"
-import { resolveCliBinary, startBackgroundCli } from "./background-cli"
+import { resolveOwnedCli, startBackgroundCli } from "./background-cli"
 import { sidecarMode, startOwnedServe } from "./owned-serve"
 import { registerActivityArmIpc } from "./activity-arm-ipc"
 import { registerActivityAttestationIpc } from "./activity-attestation-ipc"
@@ -506,14 +506,14 @@ const main = Effect.gen(function* () {
     const cwd = join(app.getPath("userData"), "global")
     mkdirSync(cwd, { recursive: true })
     const owned = yield* Effect.promise(() =>
-      shutdown.startup.acquire((signal) => shellEnvReady.then((shellEnv) => Promise.allSettled([resolveCliBinary(logger, shellEnv?.XDG_STATE_HOME, signal), sidecarLaunchEnv(app.getPath("userData"))])).then(
-        ([binary, env]) => {
-          if (binary.status === "rejected") throw binary.reason
+      shutdown.startup.acquire((signal) => shellEnvReady.then((shellEnv) => Promise.allSettled([resolveOwnedCli(logger, shellEnv?.XDG_STATE_HOME, signal), sidecarLaunchEnv(app.getPath("userData"))])).then(
+        async ([cli, env]) => {
+          if (cli.status === "rejected") throw cli.reason
           if (env.status === "rejected") throw env.reason
           signal.throwIfAborted()
           const sidecarEnv: Record<string, string | undefined> = { ...env.value, ...dock.env }
           const uid = process.getuid?.()
-          return startOwnedServe({
+          const sidecar = await startOwnedServe({
             logger,
             privateActivityApproval: app.isPackaged,
             ...(app.isPackaged && process.platform === "linux" && uid && process.geteuid?.() && custody &&
@@ -523,7 +523,8 @@ const main = Effect.gen(function* () {
               } : {}),
             custody,
             custodyRequired,
-            command: [binary.value],
+            command: [cli.value.path],
+            expectedCliVersion: cli.value.expectedVersion,
             env: sidecarEnv,
             cwd,
             write: (stream, message) =>
@@ -547,6 +548,7 @@ const main = Effect.gen(function* () {
               OmniSmoke.event(name, data)
             },
           })
+          return { ...sidecar, cli: cli.value }
         },
       ), (resource) => { server = { stop: () => resource.listener.stop() } }, (resource) => {
         // A late acquisition skips the normal health await below. Observe before stop aborts that startup.
@@ -574,6 +576,18 @@ const main = Effect.gen(function* () {
       password: owned.password,
       healthChecked: true,
     })
+    if (owned.cli.expectedVersion !== undefined && owned.cli.finalize) {
+      const version = owned.cli.expectedVersion
+      const finalize = owned.cli.finalize
+      yield* Effect.promise(() => shutdown.startup.acquire(
+        (signal) => {
+          signal.throwIfAborted()
+          return finalize(version)
+        },
+        () => {},
+        async () => {},
+      ).catch((error: unknown) => logger.warn("verified CLI cache cleanup failed", error)))
+    }
     yield* Effect.promise(() => OmniBoot.report({ url: owned.url, username: owned.username, password: owned.password }, logger))
     logger.log("loading task finished")
   }).pipe(forwardInitializationFailure(serverReady), Effect.forkChild)
