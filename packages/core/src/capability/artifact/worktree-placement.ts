@@ -62,7 +62,7 @@ export function make(database: Database.Interface) {
         const artifact = yield* tx.select().from(CapabilityArtifactTable).where(and(
           eq(CapabilityArtifactTable.id, ref.id), eq(CapabilityArtifactTable.revision, ref.revision),
         )).get()
-        if (!worktree || !enabled || worktree.directory === worktree.root || !artifact ||
+        if (!worktree || !enabled || worktree.directory === worktree.root || !artifact || artifact.placement !== "worktree" ||
           !/^[a-f0-9]{64}$/.test(artifact.hash) || !nativeDocument(artifact) || artifact.owner.projectID !== worktree.projectID ||
           artifact.owner.location.directory !== worktree.directory || artifact.owner.location.workspaceID !== undefined) return false
         const created = yield* tx.insert(ArtifactWorktreePlacementTable).values({
@@ -77,11 +77,13 @@ export function make(database: Database.Interface) {
         const placed = yield* tx.select().from(ArtifactWorktreePlacementTable).where(and(
           eq(ArtifactWorktreePlacementTable.artifact_id, ref.id), eq(ArtifactWorktreePlacementTable.revision, ref.revision),
         )).get()
-        if (!placed) return { state: "global" as const }
-        const worktree = yield* registration(tx, placed.registration_id)
         const artifact = yield* tx.select().from(CapabilityArtifactTable).where(and(
           eq(CapabilityArtifactTable.id, ref.id), eq(CapabilityArtifactTable.revision, ref.revision),
         )).get()
+        if (!artifact) return { state: "unavailable" as const }
+        if (artifact.placement === "global" && !placed) return { state: "global" as const }
+        if (artifact.placement !== "worktree" || !placed) return { state: "unavailable" as const }
+        const worktree = yield* registration(tx, placed.registration_id)
         if (!worktree || worktree.root === worktree.directory || worktree.projectID !== placed.project_id ||
           worktree.directory !== placed.directory || !artifact || artifact.hash !== placed.hash ||
           artifact.owner.projectID !== placed.project_id || artifact.owner.location.directory !== placed.directory ||

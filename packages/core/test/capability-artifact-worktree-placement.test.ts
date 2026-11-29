@@ -9,6 +9,7 @@ import { SessionMessage } from "@orchestra/schema/session-message"
 import { eq } from "drizzle-orm"
 import { Effect } from "effect"
 import { ArtifactWorktreePlacement } from "../src/capability/artifact/worktree-placement"
+import { ArtifactWorktreePlacementTable } from "../src/capability/artifact/worktree-placement.sql"
 import { CapabilityArtifactTable } from "../src/capability/sql"
 import { Database } from "../src/database/database"
 import { ProjectDirectoryTable, ProjectTable } from "../src/project/sql"
@@ -38,6 +39,8 @@ test("worktree revision binding persists and never falls back when the registrat
     expect(yield* placement.resolve(ref)).toEqual({ state: "global" })
     expect(yield* database.db.transaction((tx) => placement.bind(tx, ref, "registration-a"))).toBe(false)
     expect(yield* placement.optIn("registration-a")).toBe(true)
+    yield* database.db.update(CapabilityArtifactTable).set({ placement: "worktree" }).where(eq(CapabilityArtifactTable.id, ref.id)).run()
+    expect(yield* placement.resolve(ref)).toEqual({ state: "unavailable" })
     yield* database.db.update(CapabilityArtifactTable).set({ mime: "text/plain" }).where(eq(CapabilityArtifactTable.id, ref.id)).run()
     expect(yield* database.db.transaction((tx) => placement.bind(tx, ref, "registration-a"))).toBe(false)
     yield* database.db.update(CapabilityArtifactTable).set({ mime: "application/pdf" }).where(eq(CapabilityArtifactTable.id, ref.id)).run()

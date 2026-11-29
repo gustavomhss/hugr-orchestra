@@ -161,7 +161,7 @@ export const make = (options: Options = {}) => Effect.gen(function* () {
     const hash = registrationID ? yield* settings.publishWorktree(registrationID, input) : yield* blobs.publish(input.data, input.mime)
     const record: Record = {
       ...ref, owner: issued.owner, producer: issued.invocation, mime: input.mime, kind: input.kind,
-      verification: input.verification, metadata: input.metadata, hash, bytes: input.data.byteLength, time_created: Date.now(),
+      verification: input.verification, placement: registrationID ? "worktree" : "global", metadata: input.metadata, hash, bytes: input.data.byteLength, time_created: Date.now(),
     }
     // Drizzle treats JS null as SQL NULL even in a JSON column. Keep JSON null as the non-null JSON text "null".
     yield* tx.insert(CapabilityArtifactTable).values({ ...record, metadata: sql`${JSON.stringify(input.metadata)}` }).run()
@@ -292,7 +292,7 @@ export const make = (options: Options = {}) => Effect.gen(function* () {
       const records = yield* tx.select().from(CapabilityArtifactTable)
       // No worktree disposal authority is installed yet; retain placed revisions and their bindings.
       const placed = new Set((yield* tx.select().from(ArtifactWorktreePlacementTable)).map((row) => `${row.artifact_id}:${row.revision}`))
-      yield* Effect.forEach(records.filter((row) => !placed.has(`${row.id}:${row.revision}`) && !linked.has(row.id) && row.time_created < cutoff),
+      yield* Effect.forEach(records.filter((row) => row.placement === "global" && !placed.has(`${row.id}:${row.revision}`) && !linked.has(row.id) && row.time_created < cutoff),
         (row) => tx.delete(CapabilityArtifactTable).where(and(key(row), lt(CapabilityArtifactTable.time_created, cutoff))).run())
       const retained = new Set((yield* tx.select({ hash: CapabilityArtifactTable.hash }).from(CapabilityArtifactTable))
         .map((row) => row.hash))
