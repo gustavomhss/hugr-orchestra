@@ -19,6 +19,7 @@ test("private attestation requires exact Main signature, consumes approval once,
     previewID: "preview-1", kind: request.kind, target: request.target, objectIdentity: request.objectIdentity,
     statement: request.phrase, expiresAt: Date.now() + 30_000, request,
   }
+  expect(ActivityAttestation.decodePreview(preview)._tag).toBe("Some")
   const receipt: ActivityAttestation.Receipt = {
     ...request, receiptID: "receipt-1", actorID: "desktop-main", actorKind: "human", approvalID: "approval-1",
     approvedAt: Date.now(), authorizationDigest: "a".repeat(64),
