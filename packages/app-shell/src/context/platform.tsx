@@ -13,6 +13,7 @@ import type { ActivityStopQuery } from "@orchestra/schema/activity-stop-query"
 import type { ActivityEmpty } from "@orchestra/schema/activity-empty"
 import type { ActivityFreeze } from "@orchestra/schema/activity-freeze"
 import type { ActivityApply } from "@orchestra/schema/activity-apply"
+import type { ActivityMove } from "@orchestra/schema/activity-move"
 import type { ActivityRestore } from "@orchestra/schema/activity-restore"
 import type {
   LiveHotkey,
@@ -94,6 +95,8 @@ export type FatalRendererErrorLog = {
 }
 
 type PlatformBase = {
+  activityMoveState?(serverURL: string, cursor?: string): Promise<ActivityMove.Snapshot | undefined>
+  activityMoveItem?(serverURL: string, request: ActivityMove.PreviewRequest): Promise<ActivityMove.Receipt | "unconfirmed" | undefined>
   readActivityRestore?(serverURL: string, request?: ActivityRestore.Request): Promise<ActivityRestore.State | undefined>
   restoreActivityQuarantine?(serverURL: string, request: ActivityRestore.Request): Promise<ActivityRestore.Attempt | undefined>
   readActivityApply?(serverURL: string): Promise<ActivityApply.State | undefined>

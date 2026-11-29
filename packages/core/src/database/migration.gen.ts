@@ -94,5 +94,6 @@ export const migrations = (
     import("./migration/20261129001315_activity_stop_reservation"),
     import("./migration/20261129003452_artifact_worktree_placement"),
     import("./migration/20261129011534_artifact_revision_placement"),
+    import("./migration/20261129120000_activity_artifact_move"),
   ])
 ).map((module) => module.default) satisfies DatabaseMigration.Migration[]

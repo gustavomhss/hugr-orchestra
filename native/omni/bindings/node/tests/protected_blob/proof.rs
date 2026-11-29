@@ -32,6 +32,43 @@ pub fn run() {
     );
     assert!(blob::publish(&root, "registered", &identity, digest, b"other").is_err());
 
+    let moved = base.join("worktrees/registered/.orchestra-artifacts-moved");
+    assert!(!moved.exists());
+    let object = blob::move_inspect(&root, "registered", &identity, digest, false)
+        .unwrap()
+        .unwrap();
+    assert_eq!(
+        blob::move_inspect(&root, "registered", &identity, digest, true).unwrap(),
+        None
+    );
+    assert!(!moved.exists());
+    assert_eq!(
+        blob::move_rename(&root, "registered", &identity, digest, "0:0", false),
+        "refused"
+    );
+    assert_eq!(
+        blob::move_rename(&root, "registered", &identity, digest, &object, false),
+        "accepted"
+    );
+    assert_eq!(
+        blob::move_inspect(&root, "registered", &identity, digest, false).unwrap(),
+        None
+    );
+    assert_eq!(
+        blob::move_inspect(&root, "registered", &identity, digest, true).unwrap(),
+        Some(object.clone())
+    );
+    assert_eq!(
+        blob::move_read(&root, "registered", &identity, digest, 5).unwrap(),
+        b"hello"
+    );
+    assert!(blob::move_inspect(&root, "registered", "0:0", digest, true).is_err());
+    assert_eq!(
+        blob::move_rename(&root, "registered", &identity, digest, &object, true),
+        "accepted"
+    );
+    assert_eq!(blob::read(&root, "registered", &identity, digest, 5).unwrap(), b"hello");
+
     // Seed orphan objects to leave one slot. Competing writers must share the same prepublication quota.
     let artifacts = base.join("worktrees/registered/.orchestra-artifacts");
     for index in 0..4094u64 {
@@ -68,7 +105,15 @@ pub fn run() {
         blob::publish(&root, "registered", &identity, &winner.0, &winner.1).unwrap(),
         Publication::Existing
     );
+    assert_eq!(
+        blob::move_rename(&root, "registered", &identity, digest, &object, false),
+        "accepted"
+    );
     assert!(blob::publish(&root, "registered", &identity, &"e".repeat(64), b"at-cap").is_err());
+    assert_eq!(
+        blob::move_rename(&root, "registered", &identity, digest, &object, true),
+        "accepted"
+    );
 
     // A separate fixture reaches the byte cap with sparse protected orphan files.
     let byte_root = format!("/var/lib/omni-blob-byte-proof-{}", std::process::id());

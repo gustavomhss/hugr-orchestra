@@ -15,6 +15,7 @@ import { ActivityAttestation } from "@orchestra/schema/activity-attestation"
 import { ActivityArm } from "@orchestra/schema/activity-arm"
 import { ActivityApply } from "@orchestra/schema/activity-apply"
 import { ActivityRestore } from "@orchestra/schema/activity-restore"
+import { ActivityMove } from "@orchestra/schema/activity-move"
 import { ActivityFreeze } from "@orchestra/schema/activity-freeze"
 import { ActivityStop } from "@orchestra/schema/activity-stop"
 import { ActivityStopQuery } from "@orchestra/schema/activity-stop-query"
@@ -56,6 +57,11 @@ export async function acquire(
   stopQuery?: StopQueryFactory,
   stopCredential?: ReturnType<typeof ActivityStopCredential.make>,
   attestation?: (verifyBootstrapApproval: ActivityAttestationPreview.BootstrapVerifier) => ActivityAttestationPreview.Interface,
+  move?: {
+    readonly state: (cursor?: string) => Promise<ActivityMove.Snapshot>
+    readonly preview: (request: ActivityMove.PreviewRequest) => Promise<ActivityMove.Preview | undefined>
+    readonly confirm: (request: typeof ActivityMove.ConfirmRequest.Type) => Promise<ActivityMove.Receipt | undefined>
+  },
 ): Promise<HttpExtension> {
   const frame = new Uint8Array(ActivityPrivateChannel.sessionFrameBytes)
   const channel = await new Promise<{ key: Uint8Array; sidecarSessionID: string | undefined; humanID: string | undefined }>((resolve, reject) => {
@@ -152,6 +158,8 @@ export async function acquire(
         endpoint === ActivityPrivateChannel.applyPreviewPath || endpoint === ActivityPrivateChannel.applyConfirmPath
       const restorePath = endpoint === ActivityPrivateChannel.restoreStatePath ||
         endpoint === ActivityPrivateChannel.restorePreviewPath || endpoint === ActivityPrivateChannel.restoreConfirmPath
+      const movePath = endpoint === ActivityPrivateChannel.moveStatePath || endpoint === ActivityPrivateChannel.movePreviewPath ||
+        endpoint === ActivityPrivateChannel.moveConfirmPath
       const stopPath = endpoint === ActivityPrivateChannel.stopPreviewPath || endpoint === ActivityPrivateChannel.stopConfirmPath
       const stopQueryPath = endpoint === ActivityPrivateChannel.stopQueryPreviewPath || endpoint === ActivityPrivateChannel.stopQueryConfirmPath
       const stopCredentialIssue = endpoint === ActivityPrivateChannel.stopCredentialIssuePath
@@ -161,13 +169,13 @@ export async function acquire(
         endpoint === ActivityPrivateChannel.freezeConfirmPath
       const attestationPath = endpoint === ActivityPrivateChannel.attestPreviewPath || endpoint === ActivityPrivateChannel.attestApprovePath ||
         endpoint === ActivityPrivateChannel.attestConfirmPath
-      if (!armPath && !applyPath && !restorePath && !stopPath && !stopQueryPath && !stopCredentialIssue && !emptyPath && !freezePath && !attestationPath) return forbidden()
+      if (!armPath && !applyPath && !restorePath && !movePath && !stopPath && !stopQueryPath && !stopCredentialIssue && !emptyPath && !freezePath && !attestationPath) return forbidden()
       if ((armPath && !arm) || (applyPath && !apply) || (restorePath && !restore) || (stopPath && !stop) ||
         (stopQueryPath && !queryAuthority) || (stopCredentialIssue && (!stopCredential || !claimCredential)) ||
-        (emptyPath && !custody) || (freezePath && !freeze) || (attestationPath && !attestationService)) return forbidden()
+        (emptyPath && !custody) || (freezePath && !freeze) || (attestationPath && !attestationService) || (movePath && (!claimCredential || !move))) return forbidden()
       const body = await readBody(request)
       if (body === undefined || !nonce || !await signer.verifyArm("arm-request", endpoint, nonce, mac, body)) return forbidden()
-      if (applyPath || restorePath || stopQueryPath || stopCredentialIssue || (emptyPath && claimCredential)) {
+      if (applyPath || restorePath || movePath || stopQueryPath || stopCredentialIssue || (emptyPath && claimCredential)) {
         // Keep the high-water clock even if the wall clock moves backwards, so expired nonces cannot reopen.
         latestTime = Math.max(latestTime, Date.now())
         const issued = Number.parseInt(nonce.slice(0, 12), 16)
@@ -209,6 +217,12 @@ export async function acquire(
           : endpoint === ActivityPrivateChannel.restorePreviewPath
             ? run(decoded, ActivityRestore.decodeRequest, restore.preview, ActivityRestore.decodePreview)
             : run(decoded, ActivityRestore.decodeConfirm, restore.confirm, ActivityRestore.decodeReceipt)
+      ) : movePath && move ? (
+        endpoint === ActivityPrivateChannel.moveStatePath
+          ? run(decoded, ActivityMove.decodeStateRequest, (input) => Effect.tryPromise(() => move.state(input.cursor)), ActivityMove.decodeSnapshot)
+          : endpoint === ActivityPrivateChannel.movePreviewPath
+            ? run(decoded, ActivityMove.decodePreviewRequest, (input) => Effect.tryPromise(() => move.preview(input)), ActivityMove.decodePreview)
+            : run(decoded, ActivityMove.decodeConfirmRequest, (input) => Effect.tryPromise(() => move.confirm(input)), ActivityMove.decodeReceipt)
       ) : stopPath && stop ? (
         endpoint === ActivityPrivateChannel.stopPreviewPath
           ? run(decoded, ActivityStop.decodeRequest, stop.preview, ActivityStop.decodePreview)

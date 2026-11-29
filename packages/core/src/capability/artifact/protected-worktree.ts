@@ -3,7 +3,7 @@ export * as ArtifactProtectedWorktree from "./protected-worktree"
 import type { CapabilityArtifacts } from "./index"
 import { ArtifactBlobs } from "./blob"
 
-type Pin = {
+export type Pin = {
   readonly registrationID: string
   readonly worktreeComponent: string
   readonly expectedIdentity: string
@@ -13,7 +13,7 @@ type Pin = {
 }
 
 type BlobRequest = Pick<Pin, "worktreeComponent" | "expectedIdentity"> & { readonly hash: string }
-type ProtectedStore = {
+export type ProtectedStore = {
   readonly identity: (input: Pick<Pin, "worktreeComponent">) => Promise<string>
   readonly publish: (input: BlobRequest & { readonly data: Uint8Array }) => Promise<"stored" | "existing" | "unknown">
   readonly read: (input: BlobRequest & { readonly bytes: number }) => Promise<Uint8Array>
@@ -23,7 +23,7 @@ const maxBytes = 16 * 1024 * 1024
 const maxRegistrations = 8
 
 /** Construct only in the custody host, with the protected native store and administrator-persisted pins. */
-export async function open(native: ProtectedStore, registrations: readonly Pin[]): Promise<CapabilityArtifacts.WorktreeProvider> {
+export async function open(native: ProtectedStore, registrations: readonly Pin[], configure?: (pins: readonly Pin[]) => ProtectedStore): Promise<CapabilityArtifacts.WorktreeProvider> {
   if (!registrations.length || registrations.length > maxRegistrations) throw new Error("Invalid artifact custody registrations")
   const pins = new Map<string, Pin>()
   const components = new Set<string>()
@@ -41,6 +41,7 @@ export async function open(native: ProtectedStore, registrations: readonly Pin[]
     if (await native.identity({ worktreeComponent: pin.worktreeComponent }) !== pin.expectedIdentity)
       throw new Error("Artifact custody registration changed")
   }
+  const store = configure?.([...pins.values()]) ?? native
 
   return {
     async registrations() {
@@ -64,7 +65,7 @@ export async function open(native: ProtectedStore, registrations: readonly Pin[]
         throw new Error("Invalid artifact custody publication")
       const data = Uint8Array.from(input.data)
       if (ArtifactBlobs.hash(data) !== input.hash) throw new Error("Artifact custody digest mismatch")
-      const outcome = await native.publish({ ...target, hash: input.hash, data })
+      const outcome = await store.publish({ ...target, hash: input.hash, data })
       if (outcome === "stored") return "published"
       if (outcome === "existing") return "existing"
       throw new Error("Artifact custody publication is uncertain")
@@ -73,7 +74,7 @@ export async function open(native: ProtectedStore, registrations: readonly Pin[]
       const target = pins.get(input.registrationID)
       if (!target || !/^[a-f0-9]{64}$/.test(input.hash) || !Number.isSafeInteger(input.bytes) || input.bytes < 0 || input.bytes > maxBytes)
         throw new Error("Invalid artifact custody read")
-      const result = await native.read({ ...target, hash: input.hash, bytes: input.bytes })
+      const result = await store.read({ ...target, hash: input.hash, bytes: input.bytes })
       if (!(result instanceof Uint8Array) || result.byteLength !== input.bytes)
         throw new Error("Artifact custody read is corrupt")
       const data = Uint8Array.from(result)
@@ -84,7 +85,7 @@ export async function open(native: ProtectedStore, registrations: readonly Pin[]
 }
 
 /** Read only administrator-persisted mappings from the already protected custody root. */
-export async function openProvisioned(root: string, native: ProtectedStore, admitted: readonly { registrationID: string; worktreeComponent: string; projectID: string; directory: string; repository: string }[]): Promise<CapabilityArtifacts.WorktreeProvider | undefined> {
+export async function openProvisioned(root: string, native: ProtectedStore, admitted: readonly { registrationID: string; worktreeComponent: string; projectID: string; directory: string; repository: string }[], configure?: (pins: readonly Pin[]) => ProtectedStore): Promise<CapabilityArtifacts.WorktreeProvider | undefined> {
   const { constants } = await import("node:fs")
   const fs = await import("node:fs/promises")
   const path = await import("node:path")
@@ -151,7 +152,7 @@ export async function openProvisioned(root: string, native: ProtectedStore, admi
         const entry = admitted.find((candidate) => candidate.registrationID === item.custodyRegistrationID &&
           candidate.worktreeComponent === item.worktreeComponent)!
         return { ...item, projectID: entry.projectID, directory: entry.directory, repository: entry.repository } as Pin
-      }))
+      }), configure)
     } finally {
       await file.close()
     }

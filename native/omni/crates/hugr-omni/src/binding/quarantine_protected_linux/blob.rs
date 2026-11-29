@@ -10,6 +10,10 @@ use std::io::{self, Read, Write};
 use std::os::fd::{AsRawFd, FromRawFd, OwnedFd};
 use std::path::PathBuf;
 
+mod placement;
+
+pub use placement::{move_inspect, move_read, move_rename};
+
 const LIMIT: usize = 16 * 1024 * 1024;
 const STORE_LIMIT: u64 = 256 * 1024 * 1024;
 const STORE_ENTRIES: usize = 4096;
@@ -56,7 +60,18 @@ pub fn publish(
     if unsafe { libc::flock(artifacts.as_raw_fd(), libc::LOCK_EX) } != 0 {
         return Err(io::Error::last_os_error());
     }
-    let (stored_bytes, stored_entries) = census(&artifacts, dev)?;
+    let moved = optional_moved_directory(&worktree, dev)?;
+    let (original_bytes, original_entries) = census(&artifacts, dev)?;
+    let (moved_bytes, moved_entries) = match moved {
+        Some(moved) => census(&moved, dev)?,
+        None => (0, 0),
+    };
+    let stored_bytes = original_bytes
+        .checked_add(moved_bytes)
+        .ok_or_else(|| super::error("protected blob store size overflow"))?;
+    let stored_entries = original_entries
+        .checked_add(moved_entries)
+        .ok_or_else(|| super::error("protected blob store entry overflow"))?;
     if existing(&artifacts, dev, digest, data)? {
         // SAFETY: artifacts is the live directory descriptor whose entry was inspected above.
         if unsafe { libc::fsync(artifacts.as_raw_fd()) } != 0
@@ -314,4 +329,12 @@ fn read_at(parent: &OwnedFd, dev: (u64, u64), digest: &str, bytes: usize) -> io:
         return Err(super::error("blob changed while reading"));
     }
     Ok(data)
+}
+
+fn optional_moved_directory(worktree: &OwnedFd, dev: (u64, u64)) -> io::Result<Option<OwnedFd>> {
+    match super::child(worktree, ".orchestra-artifacts-moved", dev) {
+        Ok(directory) => Ok(Some(directory)),
+        Err(error) if error.kind() == io::ErrorKind::NotFound => Ok(None),
+        Err(error) => Err(error),
+    }
 }
