@@ -1,8 +1,13 @@
 import { deepStrictEqual, equal, ok, throws } from "node:assert/strict"
+import { mkdtemp, rm } from "node:fs/promises"
+import { tmpdir } from "node:os"
+import path from "node:path"
 import { Database } from "bun:sqlite"
 import { Effect, Layer, Schema } from "effect"
+import { ChildProcess } from "effect/unstable/process"
 import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
 import { GitCli } from "@orchestra/core/git-cli"
+import { AppProcess } from "@orchestra/core/process"
 import { Project } from "@orchestra/core/project"
 import { RelayWorkflowBinding } from "@orchestra/core/relay-workflow-binding"
 import { AuthoringStore } from "@orchestra/relay/authoring/store"
@@ -16,12 +21,15 @@ const authoring = Bun.argv[3]
 const nativeDB = Bun.argv[4]
 const planID = Bun.argv[5]
 const expectedSession = Bun.argv[6]
+const checkSyntheticNativeBinding = process.env.ORCHESTRA_SOL_NATIVE_BINDING_NEGATIVE === "1"
 if (
   process.env.GITHUB_ACTIONS !== "true" || process.env.RUNNER_OS !== "Linux" ||
   process.platform !== "linux" || !input || !authoring || !nativeDB
 ) throw new Error("A verified Actions Linux checkout and copied authoring store are required.")
 if (Boolean(planID) !== Boolean(expectedSession) || Bun.argv.length > 7)
   throw new Error("Pass both the native plan ID and its expected Session ID, or omit both for preflight.")
+if (checkSyntheticNativeBinding && !planID)
+  throw new Error("The synthetic native binding control requires a real positive native plan ID and Session.")
 
 const sha = Schema.String.check(Schema.isPattern(/^[a-f0-9]{40}$/))
 const manifest = Schema.decodeUnknownSync(Schema.Struct({
@@ -55,8 +63,9 @@ const parameters = {
   SOL_GUARD_BASE: guardBase,
   SOL_WORKTREE: worktree,
 }
+const nativeBindingMismatch = "Native workflow binding differs from the acquired materialization"
 
-const nativeBinding = planID && expectedSession ? readNativeBinding(planID, expectedSession) : undefined
+const nativePlan = planID && expectedSession ? readPositiveNativePlan(nativeDB, planID, expectedSession) : undefined
 const materialized = await Effect.runPromise(RelayWorkflowBinding.acquire({
   projectID,
   documentID,
@@ -88,7 +97,10 @@ deepStrictEqual(materialized.definition.materialization, {
 })
 equal(RelayWorkflowBinding.digest(materialized.bytes), materialized.definition.materialization.digest)
 equal(materialized.bytes.length, materialized.definition.materialization.byteLength)
-if (nativeBinding) deepStrictEqual(nativeBinding, materialized.definition)
+if (nativePlan) deepStrictEqual(nativePlan.workflowBinding, materialized.definition, nativeBindingMismatch)
+const syntheticNativeBindingControl = checkSyntheticNativeBinding && nativePlan
+  ? await verifyRejectedNativeBinding(input, authoring, nativeDB, nativePlan)
+  : null
 const negativeControls = process.env.ORCHESTRA_SOL_MATERIALIZATION_NEGATIVE === "1"
   ? verifyRejectedChanges(materialized.sprint)
   : []
@@ -99,6 +111,7 @@ console.log(JSON.stringify({
   method: "Read-only exact checkout and published Relay acquisition through the installed Orchestra binding code",
   nativePlanCompared: planID ?? null,
   nativeSessionCompared: expectedSession ?? null,
+  syntheticNativeBindingControl,
   negativeControls,
   definition: materialized.definition,
   controls: materialized.sprint.work_packages.map((step) => ({
@@ -131,9 +144,12 @@ function verifyCheckout() {
   }).pipe(Effect.provide(gitLayer)))
 }
 
-function readNativeBinding(id: string, sessionID: string) {
-  ok(nativeDB)
-  using db = new Database(nativeDB, { readonly: true, strict: true })
+function readPositiveNativePlan(database: string, id: string, sessionID: string) {
+  using db = new Database(database, { readonly: true, strict: true })
+  return readNativePlan(db, id, sessionID)
+}
+
+function readNativePlan(db: Database, id: string, sessionID: string) {
   const entry = db.query<{ data: string; type: string; project_id: string }, [string, string]>(
     "select event.data, event.type, session.project_id from event join session on session.id = event.aggregate_id " +
     "where event.id = ? and event.aggregate_id = ?",
@@ -149,7 +165,72 @@ function readNativeBinding(id: string, sessionID: string) {
   equal(revisionID, `evt_maestro_plan_revision_${revisionHash}`)
   equal(GovernanceRecordsV2.hash(body), revisionHash)
   ok(plan.workflowBinding, "Native plan does not carry a workflow binding")
-  return plan.workflowBinding
+  return { ...plan, workflowBinding: plan.workflowBinding }
+}
+
+async function verifyRejectedNativeBinding(
+  manifestPath: string,
+  authoringPath: string,
+  database: string,
+  realPlan: ReturnType<typeof readNativePlan>,
+) {
+  const directory = await mkdtemp(path.join(tmpdir(), "sol-native-binding-control-"))
+  try {
+    const copy = path.join(directory, "synthetic-native.sqlite")
+    // The live database is a read-only snapshot source. Only the disposable copy receives a synthetic record.
+    {
+      using source = new Database(database, { readonly: true, strict: true })
+      source.query("vacuum into ?").run(copy)
+    }
+    const { id: originalID, revisionHash: _, createdAt, ...body } = realPlan
+    const changedBody = {
+      ...body,
+      workflowBinding: { ...body.workflowBinding, writePaths: body.workflowBinding.writePaths.toReversed() },
+    }
+    const revisionHash = GovernanceRecordsV2.hash(changedBody)
+    const syntheticID = `evt_maestro_plan_revision_${revisionHash}`
+    ok(syntheticID !== originalID, "The synthetic plan must have a different binding")
+    const synthetic = { ...changedBody, id: syntheticID, revisionHash, createdAt }
+    {
+      using db = new Database(copy, { strict: true })
+      const inserted = db.query(
+        "insert into event (id, aggregate_id, seq, type, data) " +
+        "select ?, original.aggregate_id, " +
+        "(select max(seq) + 1 from event where aggregate_id = original.aggregate_id), original.type, ? " +
+        "from event as original where original.id = ?",
+      ).run(syntheticID, JSON.stringify(synthetic), originalID)
+      equal(inserted.changes, 1)
+      deepStrictEqual(readNativePlan(db, syntheticID, realPlan.sessionID), synthetic)
+    }
+    // Re-enter the same verifier CLI. Removing the real comparison would make the child emit PASS and fail this control.
+    const rejected = await Effect.runPromise(Effect.gen(function* () {
+      const processes = yield* AppProcess.Service
+      return yield* processes.run(ChildProcess.make(process.execPath,
+        [import.meta.path, manifestPath, authoringPath, copy, syntheticID, realPlan.sessionID], {
+          env: { ORCHESTRA_SOL_NATIVE_BINDING_NEGATIVE: "0", ORCHESTRA_SOL_MATERIALIZATION_NEGATIVE: "0" },
+          stdin: "ignore",
+          stdout: "pipe",
+          stderr: "pipe",
+        }), { maxOutputBytes: 32768, timeout: "60 seconds" })
+    }).pipe(Effect.provide(AppNodeBuilder.build(AppProcess.node) as Layer.Layer<AppProcess.Service>)))
+    equal(rejected.exitCode, 1, "The synthetic native plan must fail the actual verifier")
+    ok(!rejected.stdoutTruncated && !rejected.stderrTruncated)
+    const error = rejected.stderr.toString("utf8")
+    ok(error.includes("AssertionError") && error.includes(nativeBindingMismatch),
+      "The synthetic plan must reach and fail the native binding comparison")
+    ok(!rejected.stdout.toString("utf8").includes('"result":"PASS"'))
+    return {
+      scope: "synthetic-review-evidence-only",
+      result: "REJECTED_AT_NATIVE_BINDING_COMPARISON",
+      originalPlanID: originalID,
+      syntheticPlanID: syntheticID,
+      sessionID: realPlan.sessionID,
+      projectID,
+      change: "workflowBinding.writePaths order",
+    }
+  } finally {
+    await rm(directory, { recursive: true, force: true })
+  }
 }
 
 function verifySprint(sprint: RelaySprint.Sprint) {
