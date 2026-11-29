@@ -693,7 +693,8 @@ async function runPackagedActivity(input: {
   const profileHome = await mkdtemp("/tmp/activity-")
   await chown(profileHome, input.uid, input.gid)
   const app = Bun.spawn([python, "-c", input.launcher, input.credential, String(input.uid), String(input.gid), input.executable,
-    "--ozone-platform=wayland", "--disable-gpu", "--remote-debugging-address=127.0.0.1", "--remote-debugging-port=0"], {
+    "--ozone-platform=wayland", "--use-gl=angle", "--use-angle=swiftshader",
+    "--remote-debugging-address=127.0.0.1", "--remote-debugging-port=0"], {
     cwd: profileHome, stdout: "inherit", stderr: "pipe", env: {
       PATH: process.env.PATH, HOME: profileHome, TMPDIR: profileHome, LANG: "C.UTF-8", DBUS_SESSION_BUS_ADDRESS: process.env.DBUS_SESSION_BUS_ADDRESS,
       XDG_SESSION_TYPE: "wayland", XDG_RUNTIME_DIR: input.home, WAYLAND_DISPLAY: input.wayland, GDK_BACKEND: "wayland",
@@ -726,16 +727,12 @@ async function runPackagedActivity(input: {
         assert.equal(mode, step % 2 === 0 ? "cancel" : "confirm")
         assert.ok(step < 6, "only the six selected native dialogs are expected")
         await run("xdotool", ["windowfocus", "--sync", input.window])
-        const baseline = await westonFrame(input.window)
         await trigger()
-        // Wait for the broker preview and the nested compositor to paint the real modal.
-        await delay(1_250)
-        let previous = baseline
-        await waitFor("packaged native dialog paint", async () => {
-          const frame = await westonFrame(input.window)
-          const painted = frame !== baseline && frame === previous
-          previous = frame
-          return painted
+        const action = step < 2 ? "move file" : step < 4 ? "restore file" : "confirm activity attestation"
+        const modal = await waitFor("visible native " + action + " controls", async () => {
+          const image = await westonPng(input.window)
+          const location = await nativeActivityButton(image, action, mode)
+          return location && { image, location }
         })
         const before = priorPlacements[step]
         if (before) await verifyPlacement(before)
@@ -749,15 +746,13 @@ async function runPackagedActivity(input: {
         } finally {
           observed.close()
         }
+        if (mode === "confirm") {
+          const type = step < 2 ? "move" : step < 4 ? "restore" : "attestation"
+          await writeFile(join(input.evidenceDir, "monitor-native-" + type + ".png"), modal.image)
+        }
+        await run("xdotool", ["mousemove", "--window", input.window, String(modal.location.x),
+          String(modal.location.y), "click", "1"])
         if (step === 5) {
-          const affirmative = await waitFor("visible native attestation confirmation button", async () => {
-            const image = await westonPng(input.window)
-            const location = await nativeAttestationButton(image)
-            return location && { image, location }
-          })
-          await writeFile(join(input.evidenceDir, "monitor-native-attestation.png"), affirmative.image)
-          await run("xdotool", ["mousemove", "--window", input.window, String(affirmative.location.x),
-            String(affirmative.location.y), "click", "1"])
           await waitFor("persisted attestation after affirmative native input", async () => {
             const ledger = new Database(input.database, { readonly: true })
             try {
@@ -767,8 +762,6 @@ async function runPackagedActivity(input: {
               ledger.close()
             }
           })
-        } else {
-          await run("xdotool", mode === "cancel" ? ["key", "Escape"] : ["key", "Tab", "Return"])
         }
         console.log("Packaged native dialog", step + 1, "answered via", mode)
         const placement = placements[step]
@@ -1561,7 +1554,7 @@ async function westonPng(window: string) {
   return png
 }
 
-async function nativeAttestationButton(image: Uint8Array) {
+async function nativeActivityButton(image: Uint8Array, label: string, mode: "cancel" | "confirm") {
   const ocr = Bun.spawn(["tesseract", "stdin", "stdout", "--psm", "11", "tsv"], { stdin: image, stdout: "pipe", stderr: "ignore" })
   const output = await new Response(ocr.stdout).text()
   assert.equal(await ocr.exited, 0, "could not read the native dialog controls")
@@ -1573,14 +1566,14 @@ async function nativeAttestationButton(image: Uint8Array) {
     const y = Number(fields[7])
     return [{ text: word.toLowerCase(), x, y, right: x + Number(fields[8]), bottom: y + Number(fields[9]) }]
   })
-  for (const cancel of words.filter((word) => word.text === "cancel" || word.text === "cancelar")) {
-    const affirmative = words.filter((word) => Math.abs(word.y - cancel.y) <= 8 && word.x > cancel.right && word.x - cancel.right < 420)
-      .sort((left, right) => left.x - right.x)
-    const label = affirmative.slice(0, 3).map((word) => word.text).join(" ")
-    if (label !== "confirm activity attestation" && !label.startsWith("confirmar atestação")) continue
-    const first = affirmative[0]!
-    return { x: Math.round((first.x + affirmative[label.startsWith("confirmar") ? 1 : 2]!.right) / 2),
-      y: Math.round((first.y + first.bottom) / 2) }
+  const expected = label.split(" ").length
+  for (const cancel of words.filter((word) => word.text === "cancel")) {
+    const affirmative = words.filter((word) => Math.abs(word.y - cancel.y) <= 8 && word.x > cancel.right && word.x - cancel.right < 550)
+      .sort((left, right) => left.x - right.x).slice(0, expected)
+    if (affirmative.map((word) => word.text).join(" ") !== label) continue
+    const first = mode === "cancel" ? cancel : affirmative[0]!
+    const last = mode === "cancel" ? cancel : affirmative.at(-1)!
+    return { x: Math.round((first.x + last.right) / 2), y: Math.round((first.y + first.bottom) / 2) }
   }
 }
 
