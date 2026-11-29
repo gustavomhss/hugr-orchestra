@@ -59,6 +59,8 @@ export function make(input: { readonly now?: () => number; readonly live?: (iden
     async consume(request: Consume, caller: Identity): Promise<boolean> {
       if (!request || typeof request.token !== "string" || !digest.test(request.token)) return false
       const saved = issued.get(request.token)
+      console.error("[stop-trace] credential", !!saved, saved?.pid === caller.pid, saved?.startTicks === caller.startTicks,
+        saved?.sidecarSessionID === request.sidecarSessionID, saved?.previewDigest === request.previewDigest)
       // Remove before any asynchronous observation; concurrent attempts cannot both succeed.
       issued.delete(request.token)
       const current = time()

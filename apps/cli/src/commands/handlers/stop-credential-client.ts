@@ -34,6 +34,7 @@ export async function authenticateStopBootstrap(
   const socket = await ActivityStopLocalTrust.socketIdentity(socketPath)
   const pid = process.pid
   const startTicks = await ActivityStopLocalTrust.processBirth(pid)
+  console.error("[stop-trace] client pins", !!socket, !!startTicks, !signal.aborted)
   if (!socket || !startTicks || signal.aborted) return undefined
   const sidecarSessionID = bootstrap.sidecarSessionID
   const humanID = bootstrap.humanID
@@ -47,7 +48,9 @@ export async function authenticateStopBootstrap(
       const abort = () => outgoing.destroy()
       deadline.addEventListener("abort", abort, { once: true })
       outgoing.once("connect", () => outgoing.end(body))
+      outgoing.once("end", () => console.error("[stop-trace] client EOF"))
       outgoing.on("data", (bytes: Buffer) => {
+        console.error("[stop-trace] client data", bytes.length === 1, bytes[0] === 0x31)
         if (acceptance !== undefined || bytes.length !== 1 || bytes[0] !== 0x31) {
           acceptance = false
           outgoing.destroy()
@@ -55,8 +58,9 @@ export async function authenticateStopBootstrap(
         }
         acceptance = true
       })
-      outgoing.once("error", () => { acceptance = false })
+      outgoing.once("error", () => { console.error("[stop-trace] client error"); acceptance = false })
       outgoing.once("close", () => {
+        console.error("[stop-trace] client closed", acceptance === true, deadline.aborted)
         deadline.removeEventListener("abort", abort)
         resolve(acceptance === true)
       })

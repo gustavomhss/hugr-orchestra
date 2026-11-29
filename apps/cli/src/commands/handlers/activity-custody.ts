@@ -132,12 +132,14 @@ export async function launch(args: readonly string[]) {
         const fd: unknown = (handle && typeof handle === "object" ? Reflect.get(handle, "fd") : undefined)
           ?? Reflect.get(connection, "fd")
         const peer = typeof fd === "number" && Number.isInteger(fd) && fd >= 0 ? readPeer(fd) : undefined
+        console.error("[stop-trace] accepted socket", typeof fd === "number", !!peer)
         if (!peer) { connection.destroy(); return }
         const chunks: Buffer[] = []
         let size = 0
         const timer = setTimeout(() => connection.destroy(), 5_000)
         stopConnections.add(connection)
         connection.once("close", () => {
+          console.error("[stop-trace] server closed", size > 0)
           clearTimeout(timer)
           stopConnections.delete(connection)
         })
@@ -147,15 +149,19 @@ export async function launch(args: readonly string[]) {
           chunks.push(bytes)
         })
         connection.once("end", () => {
+          console.error("[stop-trace] server read EOF", connection.destroyed, size > 0)
           if (connection.destroyed) return
           const task = (async () => {
             try {
               const text = new TextDecoder("utf-8", { fatal: true }).decode(Buffer.concat(chunks))
               if (text.indexOf("\n") !== text.length - 1 || text.length === 0) { connection.end("0"); return }
               const request = ActivityStopCredential.decodeConsume(JSON.parse(text.slice(0, -1)))
+              console.error("[stop-trace] request decoded", !!request, request?.pid === peer.pid, request?.startTicks === peer.startTicks)
               const accepted = request && await stopCredential.consume(request, peer)
+              console.error("[stop-trace] broker decision", !!accepted)
               connection.end(accepted ? "1" : "0")
             } catch {
+              console.error("[stop-trace] server response error")
               connection.end("0")
             }
           })().finally(() => stopTasks.delete(task))
