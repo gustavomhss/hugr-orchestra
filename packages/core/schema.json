@@ -1,9 +1,9 @@
 {
   "version": "7",
   "dialect": "sqlite",
-  "id": "49332d91-a914-421f-9ff3-7b4bf6cecc76",
+  "id": "5c56aec1-d4db-4298-904b-f32437d71612",
   "prevIds": [
-    "4c2523d5-ad2f-40e2-942a-a19e68af9247"
+    "00000000-0000-0000-0000-000000000000"
   ],
   "ddl": [
     {
@@ -16,6 +16,10 @@
     },
     {
       "name": "activity_arm",
+      "entityType": "tables"
+    },
+    {
+      "name": "activity_attestation_ledger",
       "entityType": "tables"
     },
     {
@@ -32,6 +36,14 @@
     },
     {
       "name": "activity_restore",
+      "entityType": "tables"
+    },
+    {
+      "name": "activity_stop_reservation",
+      "entityType": "tables"
+    },
+    {
+      "name": "activity_stop_reservation_target",
       "entityType": "tables"
     },
     {
@@ -508,6 +520,66 @@
       "autoincrement": false,
       "default": null,
       "generated": null,
+      "name": "receipt_id",
+      "entityType": "columns",
+      "table": "activity_attestation_ledger"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "approval_id",
+      "entityType": "columns",
+      "table": "activity_attestation_ledger"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "target_id",
+      "entityType": "columns",
+      "table": "activity_attestation_ledger"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "generation",
+      "entityType": "columns",
+      "table": "activity_attestation_ledger"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "kind",
+      "entityType": "columns",
+      "table": "activity_attestation_ledger"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "receipt",
+      "entityType": "columns",
+      "table": "activity_attestation_ledger"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
       "name": "reservation_id",
       "entityType": "columns",
       "table": "activity_empty_batch"
@@ -811,6 +883,106 @@
       "name": "outcome",
       "entityType": "columns",
       "table": "activity_restore"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "reservation_id",
+      "entityType": "columns",
+      "table": "activity_stop_reservation"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "owner_id",
+      "entityType": "columns",
+      "table": "activity_stop_reservation"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "instance_id",
+      "entityType": "columns",
+      "table": "activity_stop_reservation"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "human_id",
+      "entityType": "columns",
+      "table": "activity_stop_reservation"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "phase",
+      "entityType": "columns",
+      "table": "activity_stop_reservation"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "reservation_id",
+      "entityType": "columns",
+      "table": "activity_stop_reservation_target"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "target_id",
+      "entityType": "columns",
+      "table": "activity_stop_reservation_target"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "tree_id",
+      "entityType": "columns",
+      "table": "activity_stop_reservation_target"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "generation",
+      "entityType": "columns",
+      "table": "activity_stop_reservation_target"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "members",
+      "entityType": "columns",
+      "table": "activity_stop_reservation_target"
     },
     {
       "type": "text",
@@ -7679,6 +7851,21 @@
     },
     {
       "columns": [
+        "reservation_id"
+      ],
+      "tableTo": "activity_stop_reservation",
+      "columnsTo": [
+        "reservation_id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "nameExplicit": false,
+      "name": "fk_activity_stop_reservation_target_reservation_id_activity_stop_reservation_reservation_id_fk",
+      "entityType": "fks",
+      "table": "activity_stop_reservation_target"
+    },
+    {
+      "columns": [
         "project_id"
       ],
       "tableTo": "project",
@@ -8796,6 +8983,15 @@
     },
     {
       "columns": [
+        "receipt_id"
+      ],
+      "nameExplicit": false,
+      "name": "activity_attestation_ledger_pk",
+      "table": "activity_attestation_ledger",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
         "reservation_id"
       ],
       "nameExplicit": false,
@@ -8819,6 +9015,15 @@
       "nameExplicit": false,
       "name": "activity_restore_pk",
       "table": "activity_restore",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "reservation_id"
+      ],
+      "nameExplicit": false,
+      "name": "activity_stop_reservation_pk",
+      "table": "activity_stop_reservation",
       "entityType": "pks"
     },
     {
@@ -9310,6 +9515,20 @@
     {
       "columns": [
         {
+          "value": "approval_id",
+          "isExpression": false
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "origin": "manual",
+      "name": "activity_attestation_ledger_approval_id_idx",
+      "entityType": "indexes",
+      "table": "activity_attestation_ledger"
+    },
+    {
+      "columns": [
+        {
           "value": "reservation_id",
           "isExpression": false
         },
@@ -9324,6 +9543,24 @@
       "name": "activity_empty_member_reservation_target_idx",
       "entityType": "indexes",
       "table": "activity_empty_member"
+    },
+    {
+      "columns": [
+        {
+          "value": "reservation_id",
+          "isExpression": false
+        },
+        {
+          "value": "target_id",
+          "isExpression": false
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "origin": "manual",
+      "name": "activity_stop_reservation_target_idx",
+      "entityType": "indexes",
+      "table": "activity_stop_reservation_target"
     },
     {
       "columns": [

@@ -36,6 +36,16 @@ export default {
         );
       `)
       yield* tx.run(`
+        CREATE TABLE \`activity_attestation_ledger\` (
+          \`receipt_id\` text PRIMARY KEY,
+          \`approval_id\` text NOT NULL,
+          \`target_id\` text NOT NULL,
+          \`generation\` text NOT NULL,
+          \`kind\` text NOT NULL,
+          \`receipt\` text NOT NULL
+        );
+      `)
+      yield* tx.run(`
         CREATE TABLE \`activity_empty_batch\` (
           \`reservation_id\` text PRIMARY KEY,
           \`preview_id\` text NOT NULL UNIQUE,
@@ -81,6 +91,25 @@ export default {
           \`destination\` text NOT NULL,
           \`identity\` text NOT NULL,
           \`outcome\` text NOT NULL
+        );
+      `)
+      yield* tx.run(`
+        CREATE TABLE \`activity_stop_reservation\` (
+          \`reservation_id\` text PRIMARY KEY,
+          \`owner_id\` text NOT NULL,
+          \`instance_id\` text NOT NULL,
+          \`human_id\` text NOT NULL,
+          \`phase\` text NOT NULL
+        );
+      `)
+      yield* tx.run(`
+        CREATE TABLE \`activity_stop_reservation_target\` (
+          \`reservation_id\` text NOT NULL,
+          \`target_id\` text NOT NULL,
+          \`tree_id\` text NOT NULL,
+          \`generation\` text NOT NULL,
+          \`members\` text NOT NULL,
+          CONSTRAINT \`fk_activity_stop_reservation_target_reservation_id_activity_stop_reservation_reservation_id_fk\` FOREIGN KEY (\`reservation_id\`) REFERENCES \`activity_stop_reservation\`(\`reservation_id\`)
         );
       `)
       yield* tx.run(`
@@ -1115,7 +1144,13 @@ export default {
         `CREATE UNIQUE INDEX \`activity_arm_target_generation_idx\` ON \`activity_arm\` (\`target_id\`,\`generation\`);`,
       )
       yield* tx.run(
+        `CREATE UNIQUE INDEX \`activity_attestation_ledger_approval_id_idx\` ON \`activity_attestation_ledger\` (\`approval_id\`);`,
+      )
+      yield* tx.run(
         `CREATE UNIQUE INDEX \`activity_empty_member_reservation_target_idx\` ON \`activity_empty_member\` (\`reservation_id\`,\`target_id\`);`,
+      )
+      yield* tx.run(
+        `CREATE UNIQUE INDEX \`activity_stop_reservation_target_idx\` ON \`activity_stop_reservation_target\` (\`reservation_id\`,\`target_id\`);`,
       )
       yield* tx.run(
         `CREATE INDEX \`project_checkpoint_project_time_id_idx\` ON \`project_checkpoint\` (\`project_id\`,\`time_created\`,\`id\`);`,
