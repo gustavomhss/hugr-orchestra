@@ -1,0 +1,27 @@
+{
+  "schema": "genesis-dev-branch-control-observation/v1",
+  "head": "c42ac3a4a8135c606a6d7b7a8d2927b77e2dffce",
+  "legacy": {
+    "enabled": false,
+    "required_status_checks": {
+      "enforcement_level": "off",
+      "contexts": [],
+      "checks": []
+    }
+  },
+  "active_rules": [
+    {
+      "type": "non_fast_forward",
+      "ruleset_source_type": "Repository",
+      "ruleset_source": "gustavomhss/hugr-orchestra",
+      "ruleset_id": 25919324
+    },
+    {
+      "type": "deletion",
+      "ruleset_source_type": "Repository",
+      "ruleset_source": "gustavomhss/hugr-orchestra",
+      "ruleset_id": 25919324
+    }
+  ],
+  "separate_from_workflow_conclusions": true
+}

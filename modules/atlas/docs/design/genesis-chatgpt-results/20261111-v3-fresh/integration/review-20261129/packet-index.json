@@ -1,0 +1,120 @@
+{
+  "format": "tar.gz",
+  "parts_encoding": "Decode each RFC4648 part separately and concatenate in numbered order.",
+  "exact_archive_bytes": 156346,
+  "exact_archive_sha256": "eaf9f8f57078489314dd5944b8a67a733674aa3cdf61c7dc82a12d6910c8cb8b",
+  "parts": [
+    {
+      "file": "packet-01.b64",
+      "raw_bytes": 12000,
+      "raw_sha256": "717f683a888c6432283845241f9383dcf74d5bdb377655ad581ac4e381fe1cd2"
+    },
+    {
+      "file": "packet-02.b64",
+      "raw_bytes": 12000,
+      "raw_sha256": "6285dd7d6b2b21cef0871cb679eba9236548fa8d277c9013db1600416fd7b843"
+    },
+    {
+      "file": "packet-03.b64",
+      "raw_bytes": 12000,
+      "raw_sha256": "06988f59899f4200221937d307f9890cecbea22b9aa05763438787eac9e2ad06"
+    },
+    {
+      "file": "packet-04.b64",
+      "raw_bytes": 12000,
+      "raw_sha256": "6932a82f4a8a1df29726629741dd4857b4cbdf479242f6a0ddad678f21eeb13f"
+    },
+    {
+      "file": "packet-05.b64",
+      "raw_bytes": 12000,
+      "raw_sha256": "5d97f0c878637d8cc15d8b1e4a235c315b9bab13d2dda5ed6735e6286a960e45"
+    },
+    {
+      "file": "packet-06.b64",
+      "raw_bytes": 12000,
+      "raw_sha256": "32a362424444718d8e97de44cf0f1ef4692892b005a4e4476fca9fe715dfd37b"
+    },
+    {
+      "file": "packet-07.b64",
+      "raw_bytes": 12000,
+      "raw_sha256": "fa22dcf6e9facac2315e404e13486388d4b2ba07f632cf2ddd6701bd58a1da46"
+    },
+    {
+      "file": "packet-08.b64",
+      "raw_bytes": 12000,
+      "raw_sha256": "6f7d5ade2f2f87acb7d7c5481d28ee0fbc516a28cb9c077e2937c0280470f721"
+    },
+    {
+      "file": "packet-09.b64",
+      "raw_bytes": 12000,
+      "raw_sha256": "0029603898de8800fe200f592f80f8837a593428e8719ad1eee1a1023fa00857"
+    },
+    {
+      "file": "packet-10.b64",
+      "raw_bytes": 12000,
+      "raw_sha256": "b42914eaf0bb04e2cb639bb90019f0ed21403f0fef28110fdf5d40b3b345547b"
+    },
+    {
+      "file": "packet-11.b64",
+      "raw_bytes": 12000,
+      "raw_sha256": "44081eeaec1ed3bddda9136522ac055f6cbf344b1a8f7bda88bc2e9de6643918"
+    },
+    {
+      "file": "packet-12.b64",
+      "raw_bytes": 12000,
+      "raw_sha256": "028f2ceea82f51d6695379ac93523b4d064f492ec4583e95219ebd2a5533aad8"
+    },
+    {
+      "file": "packet-13.b64",
+      "raw_bytes": 12000,
+      "raw_sha256": "182bcb0eef674ab33128856b8919e122fc161323c465ed0219df6789fcb20e65"
+    },
+    {
+      "file": "packet-14.b64",
+      "raw_bytes": 346,
+      "raw_sha256": "9a6d99f6582ec42a373c466e623cf4c4c0918b8ff81786a7a66a200d6ac3a220"
+    }
+  ],
+  "members": [
+    {
+      "path": "coverage/coverage-concordance.json",
+      "sha256": "d13abe0410eb9b03133ca9e5d80f4f63409f5c0da7ab111b39b55570ba00a3c2",
+      "bytes": 125965
+    },
+    {
+      "path": "coverage/current-index-receipts.json",
+      "sha256": "aca62f8b068ab4a5e65cca5743b06d6b409f11c36ef87d30acc7dcc5f1163c3d",
+      "bytes": 2998
+    },
+    {
+      "path": "delta/coverage/correction-delta.json",
+      "sha256": "e56e7e7e42e05cc6ae9e91c5ce4e42904fd1c11abf4f3fa08a3391b69cf1c038",
+      "bytes": 16946
+    },
+    {
+      "path": "delta/coverage/reuse-binding-recheck.json",
+      "sha256": "3dd0c7c1f58962fa5a47cc4624a2ff2fffd23d124e30cd7e9c5db3b8554236f8",
+      "bytes": 57674
+    },
+    {
+      "path": "delta/membership-current.json",
+      "sha256": "87dab1336a25be4a0ca909f41af804a51116c0878168d5593bc861d335bbd737",
+      "bytes": 8971
+    },
+    {
+      "path": "judge/candidate.json",
+      "sha256": "2f2a502d92e8cecad186f7a0bd596aa10a660af5a689e4bfb839e9facfffe7cd",
+      "bytes": 5958
+    },
+    {
+      "path": "judge/criteria.json",
+      "sha256": "efdc12f25e62cb1e2be81a68994808d3c75bcddeda1cca46236d3977ef0b3068",
+      "bytes": 14185
+    },
+    {
+      "path": "judge/packet.json",
+      "sha256": "185e13d1059b6b1486f60c931d2e7c6cc432c74559a64c356ab8e20a26b06e78",
+      "bytes": 311671
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "generation": "ed6fc33024ea2b529aacb0eb3085c99cc753cb206d720a65ea24ef13dd052df8",
+  "method": "Read each exact selected ownership manifest, enumerate its artifact receipt inputs, and count declared members: bindings. All reads were read-only.",
+  "slices": [
+    {
+      "slice": "S1",
+      "scope": "orchestra.s1",
+      "manifest": "0d16554eacd7cc2c1536aaeb160bb1c6f7098eb746375dbfb078f7b375396b7e",
+      "entries": 69,
+      "all_observed_input_keys": 2209,
+      "registered_membership_key_count": 22
+    },
+    {
+      "slice": "S2",
+      "scope": "orchestra.interfaces",
+      "manifest": "96f735525c18d4d77f43af003cd9f9bbbc2766f3ee78b147bf2fecd422e9cdd2",
+      "entries": 13,
+      "all_observed_input_keys": 629,
+      "registered_membership_key_count": 0
+    },
+    {
+      "slice": "S3",
+      "scope": "orchestra.s3.agents",
+      "manifest": "f66aab3e1fff1f681978bcbbe8f5c3e736db3c7bef0223400c2cc07d1337bfc4",
+      "entries": 11,
+      "all_observed_input_keys": 6033,
+      "registered_membership_key_count": 45
+    },
+    {
+      "slice": "S4",
+      "scope": "atlas-continuity-rag-genesis",
+      "manifest": "1e3bfc98a0b0bb0ea03b8482d4285396491a85329b28f6e1f3970912325cb2c3",
+      "entries": 15,
+      "all_observed_input_keys": 251,
+      "registered_membership_key_count": 0
+    },
+    {
+      "slice": "S5",
+      "scope": "s5-isolated-20261129",
+      "manifest": "31dfbda4adf70be676c6274e02bc61134f6375361f12e3d8b46dc8a5d9dcee99",
+      "entries": 82,
+      "all_observed_input_keys": 983,
+      "registered_membership_key_count": 0
+    }
+  ],
+  "interpretation": "HO-06/08 and RB-03/04/05 exercised mechanism in fixtures. Zero declared membership keys for a slice proves no such dynamic binding on the selected manifest. The path control in the older plan is not an add/remove proof within a required zero-binding slice. Need a demonstrated applicable fixed-inventory scope disposition or new admitted binding plus exact inside-scope add/remove evidence."
+}

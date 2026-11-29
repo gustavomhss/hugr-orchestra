@@ -16,11 +16,11 @@
       "byte_length": 3759
     }
   },
-  "recorded_at": "2026-11-29T16:37:05.934457-03:00",
-  "observed_branch_head": "6829686dbb43f5afecc5a9ca177cca888b39d1fb",
-  "supersedes": "6829686dbb43f5afecc5a9ca177cca888b39d1fb",
+  "recorded_at": "2026-11-29T16:58:50.413119-03:00",
+  "observed_branch_head": "048aa4269169734761922668505734e005913b49",
+  "supersedes": "048aa4269169734761922668505734e005913b49",
   "kind": "root-owner-historical-accounting-exception",
-  "completion_state": "FINAL_COVERAGE_AND_REVIEW_IN_PROGRESS",
+  "completion_state": "FINAL_REVIEW_FIX_FIRST",
   "candidate_revision": null,
   "local_obligations_open": [],
   "selected_slices": {
@@ -67,10 +67,10 @@
   },
   "global_integration": {
     "owner": "ROOT",
-    "status": "FINAL_COVERAGE_AND_REVIEW_IN_PROGRESS",
+    "status": "FINAL_REVIEW_FIX_FIRST",
     "open_gates": [
+      "G1_PROSPECTIVE_RECONCILIATION",
       "G2",
-      "G3",
       "G4",
       "G5",
       "G6"
@@ -84,12 +84,12 @@
       "byte_length": 4855
     },
     "remaining": {
-      "G1": "Owner authorized the limited historical custody exception. Preserve all UNKNOWN and all three original S5 reserves. No replays, no historical settlement, no waiver of current controls.",
-      "G2": "The original five-scope union is coherent and active in isolation. The reverted S2 timeout drill imposes no S3 change. S2 now has five additional exact planner observations. Carry applicable rebuild and zero-reuse proofs forward by identity on the final installed candidate.",
+      "G1": "Keep historic UNKNOWN, preserve the three held S5 attempts. Current ten all durably reserved and settled, with usage. A common approved prospective accounting envelope across phases, or proof this requirement is satisfied by already documented run scopes, is still outstanding according to both judges; current per-wave receipts are recorded.",
+      "G2": "The current S2, S4 and S5 manifests have zero members: bindings. An applicable fixed-inventory exclusion or admitted membership bindings and affected-set plus rebuild evidence for actual in-scope additions/removals is missing. Exact pinned implementation fixture PASS retained.",
       "G3": "The fixed selector passed five-scope switch, retained historical read and monotonic rollback in a clone. The working isolated ROOT was recovered and read back with the five coherent original manifests. The intended installed integration still needs its final candidate.",
-      "G4": "Standalone dev runtime merged and qualified through installed Linux Ubuntu npm release-shaped CLI. Existing S2 readback also passed on the compiled Darwin companion. Prior migration, rebuild and rollback proof remains reusable within its scope.",
-      "G5": "Two isolated cross-scope cases have scoped dual PASS. Preserve the 39 prior local cases. Reconcile remaining direct-use coverage by identity. The formal global verdicts remain downstream of original historical ledger reconciliation.",
-      "G6": "Record owner acceptance of the exact frozen candidate and both final judgments before any global merge."
+      "G4": "Observed dev protection configuration separately. Active rules on dev were non-fast-forward and deletion. Legacy required status checks enforcement was off with no check contexts. Scoped host controls retained; reconcile the remaining applicable entrypoint evidence. Retain exact scoped tests, install and CLI typecheck. The final integrated bundle has no completed exact epic receipt.",
+      "G5": "166 native body reads. 118 new direct-use responses and 48 prior direct-use proofs. After the two original verdicts, verified exact same-result section binding for all nine challenged reused artifacts and supplied six corrected responses. Supplemental evidence awaits independent semantic adjudication.",
+      "G6": "Owner acceptance has not been requested for this rejected packet. No global merge, no production activation."
     },
     "parallel_evidence": {
       "G1": [
@@ -217,7 +217,22 @@
       "sha256": "e6ec54fd13ffa2963aaf8141904ef313d6860303567c0dd77dbf52624e0f444b",
       "byte_length": 2240
     },
-    "owner_acceptance": "PENDING_EXACT_CANDIDATE"
+    "owner_acceptance": "PENDING_TECHNICAL_CLOSEOUT",
+    "final_review_checkpoint": {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/review-20261129/status.json",
+      "sha256": "4a125f77d3f802ea79fe02bed15b7948d0d995dbeae7b5d3a773088cd985b4d0",
+      "byte_length": 3937
+    },
+    "post_review_coverage_delta": {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/review-20261129/coverage-delta.json",
+      "sha256": "58f925fd47203dd7ffd241c22d361c52cdc6b7bdfb193d9349e902e92c26ecfa",
+      "byte_length": 26359
+    },
+    "exact_frozen_candidate": {
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/review-20261129/candidate.json",
+      "sha256": "2f2a502d92e8cecad186f7a0bd596aa10a660af5a689e4bfb839e9facfffe7cd",
+      "byte_length": 5958
+    }
   },
   "owner_disposition": "Exceção autorizada só para custódia do ledger histórico. Preservar UNKNOWN e as três reservas originais da S5. Zero reenvios.",
   "worklist": {
