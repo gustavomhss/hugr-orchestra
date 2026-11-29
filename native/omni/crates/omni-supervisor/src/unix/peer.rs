@@ -59,6 +59,24 @@ fn authenticate_socket(socket: libc::c_int, uid: u32) -> std::io::Result<(libc::
     }
 }
 
+/// SO_PEERGROUPS is the peer credential snapshot captured by the kernel at connect time.
+pub(super) fn excludes_group(gid: u32) -> std::io::Result<bool> {
+    let mut groups = vec![0 as libc::gid_t; 65536];
+    let mut len = (groups.len() * std::mem::size_of::<libc::gid_t>()) as libc::socklen_t;
+    // SAFETY: groups is writable for len bytes; SO_PEERGROUPS only fills that buffer.
+    if unsafe { libc::getsockopt(0, libc::SOL_SOCKET, 59, groups.as_mut_ptr().cast(), &raw mut len) } != 0 {
+        return Err(std::io::Error::last_os_error());
+    }
+    let bytes = len as usize;
+    if bytes > groups.len() * std::mem::size_of::<libc::gid_t>()
+        || !bytes.is_multiple_of(std::mem::size_of::<libc::gid_t>())
+    {
+        return Err(std::io::Error::other("invalid peer groups"));
+    }
+    groups.truncate(bytes / std::mem::size_of::<libc::gid_t>());
+    Ok(!groups.contains(&gid))
+}
+
 #[cfg(test)]
 mod tests {
     use super::HostWatch;
@@ -84,22 +102,4 @@ mod tests {
         assert!(!watch.gone(false));
         assert!(watch.gone(true));
     }
-}
-
-/// SO_PEERGROUPS is the peer credential snapshot captured by the kernel at connect time.
-pub(super) fn excludes_group(gid: u32) -> std::io::Result<bool> {
-    let mut groups = vec![0 as libc::gid_t; 65536];
-    let mut len = (groups.len() * std::mem::size_of::<libc::gid_t>()) as libc::socklen_t;
-    // SAFETY: groups is writable for len bytes; SO_PEERGROUPS only fills that buffer.
-    if unsafe { libc::getsockopt(0, libc::SOL_SOCKET, 59, groups.as_mut_ptr().cast(), &raw mut len) } != 0 {
-        return Err(std::io::Error::last_os_error());
-    }
-    let bytes = len as usize;
-    if bytes > groups.len() * std::mem::size_of::<libc::gid_t>()
-        || !bytes.is_multiple_of(std::mem::size_of::<libc::gid_t>())
-    {
-        return Err(std::io::Error::other("invalid peer groups"));
-    }
-    groups.truncate(bytes / std::mem::size_of::<libc::gid_t>());
-    Ok(!groups.contains(&gid))
 }
