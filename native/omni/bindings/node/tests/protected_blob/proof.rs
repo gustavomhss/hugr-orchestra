@@ -32,8 +32,11 @@ pub fn run() {
     );
     assert!(blob::publish(&root, "registered", &identity, digest, b"other").is_err());
 
+    let moved = base.join("worktrees/registered/.orchestra-artifacts-moved");
+    assert!(!moved.exists());
     let object = blob::move_inspect(&root, "registered", &identity, digest, false).unwrap().unwrap();
     assert_eq!(blob::move_inspect(&root, "registered", &identity, digest, true).unwrap(), None);
+    assert!(!moved.exists());
     assert_eq!(blob::move_rename(&root, "registered", &identity, digest, "0:0", false), "refused");
     assert_eq!(blob::move_rename(&root, "registered", &identity, digest, &object, false), "accepted");
     assert_eq!(blob::move_inspect(&root, "registered", &identity, digest, false).unwrap(), None);

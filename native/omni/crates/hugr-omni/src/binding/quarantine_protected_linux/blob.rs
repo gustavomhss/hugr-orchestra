@@ -56,9 +56,9 @@ pub fn publish(
     if unsafe { libc::flock(artifacts.as_raw_fd(), libc::LOCK_EX) } != 0 {
         return Err(io::Error::last_os_error());
     }
-    let moved = moved_directory(&worktree, dev)?;
+    let moved = optional_moved_directory(&worktree, dev)?;
     let (original_bytes, original_entries) = census(&artifacts, dev)?;
-    let (moved_bytes, moved_entries) = census(&moved, dev)?;
+    let (moved_bytes, moved_entries) = match moved { Some(moved) => census(&moved, dev)?, None => (0, 0) };
     let stored_bytes = original_bytes.checked_add(moved_bytes).ok_or_else(|| super::error("protected blob store size overflow"))?;
     let stored_entries = original_entries.checked_add(moved_entries).ok_or_else(|| super::error("protected blob store entry overflow"))?;
     if existing(&artifacts, dev, digest, data)? {
@@ -334,26 +334,35 @@ fn moved_directory(worktree: &OwnedFd, dev: (u64, u64)) -> io::Result<OwnedFd> {
     super::child(worktree, ".orchestra-artifacts-moved", dev)
 }
 
-fn move_context(root_path: &str, component: &str, expected: &str, hash: &str) -> io::Result<(OwnedFd, OwnedFd, OwnedFd, (u64, u64), String, String, String)> {
+fn optional_moved_directory(worktree: &OwnedFd, dev: (u64, u64)) -> io::Result<Option<OwnedFd>> {
+    match super::child(worktree, ".orchestra-artifacts-moved", dev) {
+        Ok(directory) => Ok(Some(directory)),
+        Err(error) if error.kind() == io::ErrorKind::NotFound => Ok(None),
+        Err(error) => Err(error),
+    }
+}
+
+fn move_context(root_path: &str, component: &str, expected: &str, hash: &str, create: bool) -> io::Result<(OwnedFd, OwnedFd, Option<OwnedFd>, (u64, u64), String, String, Option<String>)> {
     if !valid_digest(hash) { return Err(super::error("invalid blob input")); }
     let (root, _, dev, worktree) = directories(root_path, component)?;
     if super::identity(&worktree, dev)? != expected { return Err(super::error("worktree identity changed")); }
     let artifacts = super::child(&worktree, ".orchestra-artifacts", dev)?;
     // SAFETY: locking a pinned directory serializes with publication across processes.
     if unsafe { libc::flock(artifacts.as_raw_fd(), libc::LOCK_EX) } != 0 { return Err(io::Error::last_os_error()); }
-    let moved = moved_directory(&worktree, dev)?;
+    let moved = if create { Some(moved_directory(&worktree, dev)?) } else { optional_moved_directory(&worktree, dev)? };
     let root_id = super::identity(&root, dev)?;
     let artifacts_id = super::identity(&artifacts, dev)?;
-    let moved_id = super::identity(&moved, dev)?;
+    let moved_id = moved.as_ref().map(|directory| super::identity(directory, dev)).transpose()?;
     Ok((root, artifacts, moved, dev, root_id, artifacts_id, moved_id))
 }
 
-fn move_location(root_path: &str, component: &str, expected: &str, dev: (u64, u64), root_id: &str, artifacts_id: &str, moved_id: &str) -> bool {
+fn move_location(root_path: &str, component: &str, expected: &str, dev: (u64, u64), root_id: &str, artifacts_id: &str, moved_id: Option<&str>) -> bool {
     if !same_location(root_path, component, dev, root_id, expected, artifacts_id) { return false; }
     (|| -> io::Result<bool> {
         let (_, _, current_dev, worktree) = directories(root_path, component)?;
         if current_dev != dev || super::identity(&worktree, dev)? != expected { return Ok(false); }
-        Ok(super::identity(&super::child(&worktree, ".orchestra-artifacts-moved", dev)?, dev)? == moved_id)
+        let current = optional_moved_directory(&worktree, dev)?;
+        Ok(current.as_ref().map(|directory| super::identity(directory, dev)).transpose()?.as_deref() == moved_id)
     })().unwrap_or(false)
 }
 
@@ -374,33 +383,36 @@ fn blob_identity(parent: &OwnedFd, dev: (u64, u64), hash: &str) -> io::Result<Op
 }
 
 pub fn move_inspect(root: &str, component: &str, expected: &str, hash: &str, moved: bool) -> io::Result<Option<String>> {
-    let (_root, artifacts, destination, dev, root_id, artifacts_id, moved_id) = move_context(root, component, expected, hash)?;
-    let result = blob_identity(if moved { &destination } else { &artifacts }, dev, hash)?;
-    if !move_location(root, component, expected, dev, &root_id, &artifacts_id, &moved_id) { return Err(super::error("protected location changed")); }
+    let (_root, artifacts, destination, dev, root_id, artifacts_id, moved_id) = move_context(root, component, expected, hash, false)?;
+    let result = if moved {
+        match destination.as_ref() { Some(directory) => blob_identity(directory, dev, hash)?, None => None }
+    } else { blob_identity(&artifacts, dev, hash)? };
+    if !move_location(root, component, expected, dev, &root_id, &artifacts_id, moved_id.as_deref()) { return Err(super::error("protected location changed")); }
     Ok(result)
 }
 
 pub fn move_read(root: &str, component: &str, expected: &str, hash: &str, bytes: usize) -> io::Result<Vec<u8>> {
     if bytes > LIMIT { return Err(super::error("invalid blob input")); }
-    let (_root, _artifacts, moved, dev, root_id, artifacts_id, moved_id) = move_context(root, component, expected, hash)?;
-    let data = read_at(&moved, dev, hash, bytes)?;
-    if !move_location(root, component, expected, dev, &root_id, &artifacts_id, &moved_id) { return Err(super::error("protected location changed")); }
+    let (_root, _artifacts, moved, dev, root_id, artifacts_id, moved_id) = move_context(root, component, expected, hash, false)?;
+    let data = read_at(moved.as_ref().ok_or_else(|| super::error("moved blob absent"))?, dev, hash, bytes)?;
+    if !move_location(root, component, expected, dev, &root_id, &artifacts_id, moved_id.as_deref()) { return Err(super::error("protected location changed")); }
     Ok(data)
 }
 
 pub fn move_rename(root: &str, component: &str, expected: &str, hash: &str, identity: &str, restore: bool) -> &'static str {
-    let Ok((_root, artifacts, moved, dev, root_id, artifacts_id, moved_id)) = move_context(root, component, expected, hash) else { return "refused"; };
+    let Ok((_root, artifacts, moved, dev, root_id, artifacts_id, moved_id)) = move_context(root, component, expected, hash, !restore) else { return "refused"; };
+    let Some(moved) = moved else { return "refused"; };
     let (source, destination) = if restore { (&moved, &artifacts) } else { (&artifacts, &moved) };
     if blob_identity(source, dev, hash).ok().flatten().as_deref() != Some(identity)
         || !matches!(blob_identity(destination, dev, hash), Ok(None))
-        || !move_location(root, component, expected, dev, &root_id, &artifacts_id, &moved_id) { return "refused"; }
+        || !move_location(root, component, expected, dev, &root_id, &artifacts_id, moved_id.as_deref()) { return "refused"; }
     let Ok(name) = CString::new(hash) else { return "refused"; };
     // SAFETY: both directories are pinned on the same mount, and the fixed digest cannot escape either.
     let result = unsafe { libc::syscall(libc::SYS_renameat2, source.as_raw_fd(), name.as_ptr(), destination.as_raw_fd(), name.as_ptr(), libc::RENAME_NOREPLACE, super::UNUSED_SYSCALL_ARG) };
     if result != 0 { return "refused"; }
     // After the rename, any failed durability or identity check is ambiguous to the caller.
     if unsafe { libc::fsync(source.as_raw_fd()) } != 0 || unsafe { libc::fsync(destination.as_raw_fd()) } != 0
-        || !move_location(root, component, expected, dev, &root_id, &artifacts_id, &moved_id)
+        || !move_location(root, component, expected, dev, &root_id, &artifacts_id, moved_id.as_deref())
         || blob_identity(destination, dev, hash).ok().flatten().as_deref() != Some(identity) { return "unknown"; }
     "accepted"
 }
