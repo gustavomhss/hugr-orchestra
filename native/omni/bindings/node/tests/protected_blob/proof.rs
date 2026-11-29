@@ -56,8 +56,27 @@ pub fn run() {
     });
     let winner = results.iter().find(|(_, _, result)| matches!(result, Ok(Publication::Stored))).unwrap();
     assert!(results.iter().any(|(_, _, result)| result.is_err()));
-    assert_eq!(blob::publish(&root, "registered", &identity, winner.0, winner.1).unwrap(), Publication::Existing);
+    assert_eq!(blob::publish(&root, "registered", &identity, &winner.0, &winner.1).unwrap(), Publication::Existing);
     assert!(blob::publish(&root, "registered", &identity, &"e".repeat(64), b"at-cap").is_err());
+
+    // A separate fixture reaches the byte cap with sparse protected orphan files.
+    let byte_root = format!("/var/lib/omni-blob-byte-proof-{}", std::process::id());
+    let byte_base = std::path::Path::new(&byte_root);
+    for directory in ["", "worktrees", "worktrees/registered", "worktrees/registered/.orchestra-artifacts"] {
+        let path = byte_base.join(directory);
+        std::fs::create_dir(&path).unwrap();
+        std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o700)).unwrap();
+    }
+    let byte_artifacts = byte_base.join("worktrees/registered/.orchestra-artifacts");
+    for index in 0..16u64 {
+        let file = std::fs::File::create(byte_artifacts.join(format!("{:064x}", 0x20000 + index))).unwrap();
+        file.set_len(16 * 1024 * 1024).unwrap();
+        file.sync_all().unwrap();
+        std::fs::set_permissions(byte_artifacts.join(format!("{:064x}", 0x20000 + index)), std::fs::Permissions::from_mode(0o400)).unwrap();
+    }
+    let byte_identity = blob::worktree_identity(&byte_root, "registered").unwrap();
+    assert!(blob::publish(&byte_root, "registered", &byte_identity, &"f".repeat(64), b"x").is_err());
+    std::fs::remove_dir_all(byte_base).unwrap();
     assert!(blob::read(&root, "registered", &identity, digest, 4).is_err());
     assert!(blob::read(&root, "registered", "0:0", digest, 5).is_err());
     assert!(blob::publish(&root, "registered", "0:0", digest, b"hello").is_err());
@@ -111,7 +130,7 @@ pub fn run() {
         b"hello"
     );
     std::fs::remove_dir_all(base).unwrap();
-    let marker = b"protected blob fixture: uid=0; publish, read, identity, symlink, occupied, orphan quota, concurrent cap and retry passed\n";
+    let marker = b"protected blob fixture: uid=0; publish, read, identity, symlink, occupied, orphan quota, concurrent cap, retry, and byte cap passed\n";
     assert_eq!(
         // SAFETY: the static marker is valid for the indicated length; fd 2 is this test process's stderr.
         unsafe { libc::write(2, marker.as_ptr().cast(), marker.len()) },
