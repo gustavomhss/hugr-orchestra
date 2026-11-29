@@ -449,7 +449,10 @@ test("one explicit once prepares both pinned checks and locate sees the same-pro
       expectSpawn(import.meta.path)
       const prompt = yield* prepareRequest(roots, ["cargo-machete", "shfmt"])
       yield* prompt.service.reply({ requestID: prompt.request.id, reply: "once" })
-      const settled = yield* Fiber.join(prompt.running)
+      const settled = yield* Fiber.join(prompt.running).pipe(Effect.timeoutOrElse({
+        duration: "120 seconds",
+        orElse: () => Effect.fail(new Error("cold review-check acquisition did not settle after approval")),
+      }))
       const runtime = yield* withCheckRoots(ToolSafetySandboxRuntime.resolve(false), roots)
       expect(runtime).toMatchObject({ directory: roots.runtime })
       expect(yield* exists(roots.runtime)).toBe(true)
@@ -457,7 +460,7 @@ test("one explicit once prepares both pinned checks and locate sees the same-pro
         status: string
         tools: ReadonlyArray<{ tool: string; ok: boolean; identity?: ReviewLocalTools.Identity }>
       }
-      expect(result.status).toBe("ready")
+      expect(result.status, JSON.stringify(result)).toBe("ready")
       expect(result.tools.map((item) => item.tool)).toEqual(["cargo-machete", "shfmt"])
       for (const tool of ["shfmt", "cargo-machete"] as const) {
         const located = yield* ReviewLocalTools.locate(tool).pipe(Effect.provideService(ReviewLocalTools.Root, roots.tools))
@@ -472,7 +475,10 @@ test("one explicit once prepares both pinned checks and locate sees the same-pro
       const duplicatePrompt = yield* prepareRequest(roots, ["shfmt", "shfmt"])
       expect(duplicatePrompt.request.resources).toEqual(["review-check:read-sandbox", "review-check:shfmt"])
       yield* duplicatePrompt.service.reply({ requestID: duplicatePrompt.request.id, reply: "once" })
-      const duplicateSettled = yield* Fiber.join(duplicatePrompt.running)
+      const duplicateSettled = yield* Fiber.join(duplicatePrompt.running).pipe(Effect.timeoutOrElse({
+        duration: "20 seconds",
+        orElse: () => Effect.fail(new Error("warm shfmt preparation did not settle after approval")),
+      }))
       const duplicateResult = JSON.parse(String(duplicateSettled.result.value)) as { status: string; tools: ReadonlyArray<{ tool: string; ok: boolean }> }
       expect(duplicateResult.status).toBe("ready")
       expect(duplicateResult.tools).toEqual([expect.objectContaining({ tool: "shfmt", ok: true })])
@@ -487,7 +493,10 @@ test("one explicit once prepares both pinned checks and locate sees the same-pro
       )
       const partialPrompt = yield* prepareRequest(roots)
       yield* partialPrompt.service.reply({ requestID: partialPrompt.request.id, reply: "once" })
-      const partialSettled = yield* Fiber.join(partialPrompt.running)
+      const partialSettled = yield* Fiber.join(partialPrompt.running).pipe(Effect.timeoutOrElse({
+        duration: "20 seconds",
+        orElse: () => Effect.fail(new Error("partial review-check preparation did not settle after approval")),
+      }))
       const partial = JSON.parse(String(partialSettled.result.value)) as {
         status: string
         tools: ReadonlyArray<{ tool: string; ok: boolean; reason?: string }>
@@ -498,7 +507,7 @@ test("one explicit once prepares both pinned checks and locate sees the same-pro
       expect(partial.tools[0]).toMatchObject({ tool: "shfmt", ok: true })
       expect(partial.tools[1]).toEqual({ tool: "cargo-machete", ...refused })
     }),
-  ))
+  ), 180_000)
 
 test("the research tools run only as the research seat and only under its dispatch allowance", () =>
   run(

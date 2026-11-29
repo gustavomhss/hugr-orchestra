@@ -418,11 +418,12 @@ jobs:
             echo "shard $PART tests lane packages: ${lane[*]}"
             filters=("${lane[@]/#/--filter=}")
           fi
-          # Windows App's unit command and browser wrapper have separate clocks. Calling the wrapper
+          # App's unit command and browser wrapper have separate clocks. Calling the wrapper
           # directly avoids test:browser's fixed ./test-browser argument expanding every file in every shard.
           if [ -n "$APP_MODE" ]; then
             if [ "$APP_MODE" = "unit" ]; then
               GITHUB_ACTIONS=false bun turbo run test:unit --filter=@orchestra/app --only --log-order=stream
+              (cd packages/app-shell && GITHUB_ACTIONS=false bun run test:benchmark-transport)
               exit 0
             fi
             mapfile -t files < <(bun packages/script/src/test-plan.ts shard packages/app-shell "$(tr '[:upper:]' '[:lower:]' <<< "$RUNNER_OS")" "${APP_BROWSER_SHARD%/*}" "${APP_BROWSER_SHARD#*/}")

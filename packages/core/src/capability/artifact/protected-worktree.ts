@@ -64,7 +64,7 @@ export async function open(native: ProtectedStore, registrations: readonly Pin[]
         throw new Error("Invalid artifact custody publication")
       const data = Uint8Array.from(input.data)
       if (ArtifactBlobs.hash(data) !== input.hash) throw new Error("Artifact custody digest mismatch")
-      const outcome = await native.publish({ ...target, hash: input.hash, data })
+      const outcome = await native.publish({ worktreeComponent: target.worktreeComponent, expectedIdentity: target.expectedIdentity, hash: input.hash, data })
       if (outcome === "stored") return "published"
       if (outcome === "existing") return "existing"
       throw new Error("Artifact custody publication is uncertain")
@@ -73,7 +73,7 @@ export async function open(native: ProtectedStore, registrations: readonly Pin[]
       const target = pins.get(input.registrationID)
       if (!target || !/^[a-f0-9]{64}$/.test(input.hash) || !Number.isSafeInteger(input.bytes) || input.bytes < 0 || input.bytes > maxBytes)
         throw new Error("Invalid artifact custody read")
-      const result = await native.read({ ...target, hash: input.hash, bytes: input.bytes })
+      const result = await native.read({ worktreeComponent: target.worktreeComponent, expectedIdentity: target.expectedIdentity, hash: input.hash, bytes: input.bytes })
       if (!(result instanceof Uint8Array) || result.byteLength !== input.bytes)
         throw new Error("Artifact custody read is corrupt")
       const data = Uint8Array.from(result)

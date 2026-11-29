@@ -206,7 +206,14 @@ describe("BashTool", () => {
               combineOutput: true,
               maxOutputBytes: BashTool.MAX_CAPTURE_BYTES,
             })
-            expect(assertions).toMatchObject([{ sessionID, action: "bash", resources: ["pwd"], save: ["pwd"] }])
+            expect(assertions).toEqual([{
+              sessionID,
+              agent: "general",
+              action: "bash",
+              resources: ["pwd"],
+              save: ["literal:pwd"],
+              source: { type: "tool", messageID: "msg_tool_test", callID: "call-bash" },
+            }])
           }),
         )
       },

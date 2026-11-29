@@ -16,6 +16,8 @@ test("private artifact bootstrap preserves Activity frames and rejects malformed
     expect(() => ArtifactBootstrap.decode(encoded.subarray(0, encoded.length - 1))).toThrow()
   }
   expect(() => ArtifactBootstrap.encode(ActivityPrivateChannel.frame(activityKey), artifactKey, "/tmp/custody.sock")).toThrow()
+  expect(() => ArtifactBootstrap.encode(ActivityPrivateChannel.frame(activityKey), artifactKey, "/run/orchestra/../custody.sock")).toThrow()
+  expect(() => ArtifactBootstrap.encode(ActivityPrivateChannel.frame(activityKey), artifactKey, "/run/custody.sock")).toThrow()
   expect(ArtifactBootstrap.decode(ActivityPrivateChannel.frame(activityKey))).toBeUndefined()
 })
 

@@ -1629,7 +1629,7 @@
       "coldLimit": "43453802489 Windows Boundary emitted no terminal totals before inclusive job cancellation; do not treat its340s active step as measured per-file times or successful74-case execution."
     },
     "packages/app-shell": {
-      "scope": "Windows browser files only; unit lane has no timing-based partition. Linux lane unchanged.",
+      "scope": "Windows browser file measurements; Linux initially uses these weights as estimates until its own cold JUnit reports are available. Unit lanes have no timing-based partition.",
       "run": "43445796579",
       "job": "131954759949",
       "snapshot": "6fe0b5cea20af474896450f3866f2887fecfc795",
