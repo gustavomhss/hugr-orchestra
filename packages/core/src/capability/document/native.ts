@@ -28,9 +28,7 @@ export const make = (options: CapabilityArtifacts.Options = {}) => Effect.gen(fu
       catch: () => DocumentWork.failure("unsupported_schema") })
     const resources = snapshot.refs.length ? snapshot.refs.map((ref) => `artifact:${ref.id}:${ref.revision}`) : [`capability:native:${kind}`]
     const context = snapshot.context
-    yield* Effect.logInfo("native-document-started")
     yield* authorize(context, name, resources)
-    yield* Effect.logInfo("native-document-authorized")
     const budget = { bytes: 0 }
     const data = yield* Effect.forEach(snapshot.refs, (ref) => artifacts.read(context, ref).pipe(Effect.flatMap((found) => {
       budget.bytes += found.data.byteLength
@@ -38,7 +36,6 @@ export const make = (options: CapabilityArtifacts.Options = {}) => Effect.gen(fu
       return mimes.includes(found.metadata.mime) ? Effect.succeed(found.data) : Effect.fail(DocumentWork.failure("unsupported_schema"))
     })))
     const output = yield* DocumentWork.run(kind, snapshot.input, data)
-    yield* Effect.logInfo("native-document-worked")
     if (!output.files.length) yield* authorize(context, name, resources)
     const publication = { refs: [] as Capability.ArtifactRef[], unresolved: [] as string[] }
     yield* Effect.forEach(output.files, (file, index) => Effect.gen(function* () {
@@ -60,7 +57,6 @@ export const make = (options: CapabilityArtifacts.Options = {}) => Effect.gen(fu
       }
       publication.refs.push(outcome.success)
     }))
-    yield* Effect.logInfo("native-document-published")
     const unresolved = [...output.incomplete, ...publication.unresolved]
     const artifactRefs = publication.refs
     const receipt = `native:${randomUUID()}`
@@ -70,9 +66,7 @@ export const make = (options: CapabilityArtifacts.Options = {}) => Effect.gen(fu
       unresolvedEffects: unresolved, artifactRefs } : { status: "completed", receipt,
       summary: "Native operation read back and verified", verification: "verified", artifactRefs }
     return { result, metadata: output.metadata }
-  }).pipe(Effect.tapError((error) => Effect.logInfo("native-document-failure", {
-    code: error instanceof Capability.Failure || error instanceof CapabilityArtifacts.Failure ? error.code : "other",
-  })), Effect.mapError((error) => new Tool.Failure({ message: error instanceof Capability.Failure || error instanceof CapabilityArtifacts.Failure
+  }).pipe(Effect.mapError((error) => new Tool.Failure({ message: error instanceof Capability.Failure || error instanceof CapabilityArtifacts.Failure
     ? `${error.code}: ${error.message}` : "Native artifact operation failed" })))
   return { execute }
 })

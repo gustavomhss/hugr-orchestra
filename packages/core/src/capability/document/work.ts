@@ -40,7 +40,6 @@ export function run(kind: "pdf" | "sheet", input: unknown, data: readonly Uint8A
     Effect.try({ try: () => {
       const bundled = typeof ORCHESTRA_DOCUMENT_WORKER_BUNDLED !== "undefined" && ORCHESTRA_DOCUMENT_WORKER_BUNDLED
       const target = bundled ? join(dirname(Bun.main), "worker.js") : new URL("./worker.ts", import.meta.url)
-      console.error(bundled ? "document-worker-target-bundled" : "document-worker-target-source")
       const worker = new Worker(target, {
         workerData: { kind, input, data }, resourceLimits: { maxOldGenerationSizeMb: limits.heapMB, maxYoungGenerationSizeMb: 16 },
       })
@@ -61,10 +60,7 @@ export function run(kind: "pdf" | "sheet", input: unknown, data: readonly Uint8A
         const result = reply.value
         resume(Effect.try({ try: () => requireReply(result), catch: () => failure("quota_exceeded") }))
       })
-      worker.once("error", (error) => {
-        console.error("document-worker-error", /MODULE_NOT_FOUND|ERR_MODULE_NOT_FOUND|Cannot find module|Cannot load/.test(error.message) ? "module-missing" : error.name)
-        resume(Effect.fail(failure("acquisition_failed")))
-      })
+      worker.once("error", () => resume(Effect.fail(failure("acquisition_failed"))))
       worker.once("exit", () => resume(Effect.fail(failure("outcome_unknown"))))
     }),
     ({ worker, settled }) => Effect.promise(() => settled.then(() => worker.terminate())).pipe(Effect.asVoid),

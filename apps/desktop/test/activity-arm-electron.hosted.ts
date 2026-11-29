@@ -587,12 +587,6 @@ async function child() {
   await writeFile(join(session, "config", "orchestra.json"), JSON.stringify({ provider: provider(llm.url),
     model: "test/test-model", default_agent: "campaign", agent: { campaign: { mode: "primary", permission: { "*": "allow" } } },
     permission: { "*": "allow" }, plugin: [], formatter: false, share: "disabled" }))
-  const diagnostics: string[] = []
-  const capture = (message: string) => {
-    const tokens = message.match(/document-worker-(?:target-bundled|target-source|error)|bunfs|other|present|missing|module-missing|native-document-(?:started|authorized|worked|published|failure)|artifact_unavailable|artifact_not_found|artifact_corrupt|invocation_binding_mismatch|invocation_binding_missing|target_denied|unsupported_schema|unsupported_operation|acquisition_failed|outcome_unknown|quota_exceeded|config-discovery-failed|EACCES|EPERM|[A-Za-z][A-Za-z0-9_.-]*(?:Error|Exception)|[A-Za-z0-9_./-]+\.ts:\d+:\d+|booting location services/gi) ?? []
-    diagnostics.push(...tokens.slice(0, 8))
-    if (diagnostics.length > 40) diagnostics.splice(0, diagnostics.length - 40)
-  }
   const owned = await startOwnedServe({
     command: [process.env.ACTIVITY_ARM_INSTALLED_CLI!], cwd: session,
     env: { PATH: process.env.PATH ?? "", HOME: session, ORCHESTRA_TEST_HOME: session, ORCHESTRA_DB: join(session, "sidecar.sqlite"),
@@ -600,8 +594,7 @@ async function child() {
       ORCHESTRA_INHERIT_CREDENTIALS: "0", ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "strict",
       HUGR_OMNI_ADDON: process.env.HUGR_OMNI_ADDON, HUGR_OMNI_SUPERVISOR: process.env.HUGR_OMNI_SUPERVISOR },
     custody, privateActivityApproval: true, onSpawn: (pid) => { sidecar.pid = pid },
-    logger: { log() {}, error(message) { capture(message) } },
-    write(_stream, message) { capture(message) },
+    logger: { log() {}, error() {} }, write() {},
   })
   let window: InstanceType<typeof BrowserWindow> | undefined
   try {
@@ -623,39 +616,18 @@ async function child() {
     await assert.rejects(lstat(protectedDirectory), { code: "EACCES" })
     const created = await api("/api/session", "POST", { agent: "campaign", model: { providerID: "test", id: "test-model" },
       location: { directory: protectedDirectory } })
-    assert.equal(created.status, 200, `session create HTTP ${created.status}; sidecar kinds: ${diagnostics.join(", ")}`)
+    assert.equal(created.status, 200, `session create HTTP ${created.status}`)
     const sessionInfo = (await created.json() as { data: { id: string; projectID: string; location: { directory: string } } }).data
     assert.equal(sessionInfo.location.directory, protectedDirectory)
     const prompted = await api(`/api/session/${sessionInfo.id}/prompt`, "POST", { prompt: { text: "Create the workbook." }, resume: true })
-    if (!prompted.ok) {
-      const response = await prompted.json().catch(() => undefined) as { _tag?: unknown } | undefined
-      const kind = typeof response?._tag === "string" && /^[A-Za-z.]{1,80}$/.test(response._tag) ? response._tag : "unclassified"
-      throw new Error(`protected session prompt HTTP ${prompted.status}; kind ${kind}; sidecar kinds: ${diagnostics.join(", ")}`)
-    }
-    const sheetObservation = { http: 0, messages: [] as { type?: string; error?: string; parts: { type: string; name?: string; status?: string; error?: string; errorType?: string; errorLength?: number; safetyReason?: string; stateKeys?: string[] }[] }[] }
+    assert.ok(prompted.ok, `protected session prompt HTTP ${prompted.status}`)
     await waitFor("native sheet_edit in the installed sidecar", async () => {
       const response = await api(`/api/session/${sessionInfo.id}/message?order=asc&limit=200`)
-      sheetObservation.http = response.status
       if (!response.ok) return undefined
-      const messages = (await response.json() as { data: { type?: string; error?: { type?: string; message?: string }; content?: { type: string; name?: string; state?: { status?: string; error?: { message?: string } } }[] }[] }).data
-      sheetObservation.messages = messages.map((message) => ({ type: message.type,
-        error: message.error?.type === "unknown" ? ["unknown", ...(message.error.message?.match(/EACCES|EPERM|[A-Za-z][A-Za-z0-9_.-]*(?:Error|Exception)/g) ?? [])].join(":") : undefined,
-        parts: (message.content ?? []).map((part) => ({ type: part.type, name: part.name, status: part.state?.status,
-          stateKeys: part.state ? Object.keys(part.state).sort() : undefined,
-          errorType: part.state?.error ? typeof part.state.error : undefined,
-          errorLength: typeof part.state?.error?.message === "string" ? part.state.error.message.length : undefined,
-          safetyReason: part.state?.error?.message?.match(/^Tool safety HOLD: ([a-z0-9-]{1,80})(?:[.\n]|$)/)?.[1],
-          error: part.state?.error?.message?.match(/Invalid tool input|Tool safety HOLD|Native artifact operation failed|permission_denied|Tool execution failed|artifact_unavailable|artifact_not_found|artifact_corrupt|invocation_binding_mismatch|invocation_binding_missing|target_denied|unsupported_schema|unsupported_operation|acquisition_failed|outcome_unknown|connection_unavailable|authentication_required|authentication_revoked|ambiguous_target|stale_descriptor|quota_exceeded|EACCES|EPERM|ToolSafety|[A-Za-z][A-Za-z0-9_.-]*(?:Error|Exception)/g)?.join(":") })) }))
-      const sheet = messages.flatMap((message) => message.content ?? []).find((part) => part.type === "tool" && part.name === "sheet_edit")
-      if (sheet?.state?.status === "error") throw new Error("sheet tool failed")
-      return sheet?.state?.status === "completed" || undefined
-    }, 60_000).catch(async () => {
-      const historyResponse = await api(`/api/session/${sessionInfo.id}/history`)
-      const history = historyResponse.ok ? (await historyResponse.json() as { data: { type?: string }[] }).data
-        .map((event) => event.type).filter((type) => typeof type === "string" && /^[A-Za-z0-9_.-]{1,100}$/.test(type)) : []
-      throw new Error(`sheet_edit not observed: ${JSON.stringify({ ...sheetObservation, historyStatus: historyResponse.status, history,
-        providerRequests: llm.seen, sheetOffered: llm.offered.some((names) => names.includes("sheet_edit")), diagnostics })}`)
-    })
+      const messages = (await response.json() as { data: { content?: { type: string; name?: string; state?: { status?: string } }[] }[] }).data
+      return messages.flatMap((message) => message.content ?? []).some((part) =>
+        part.type === "tool" && part.name === "sheet_edit" && part.state?.status === "completed") || undefined
+    }, 60_000)
     console.log("Protected sidecar native sheet_edit completed")
     await writeFile(join(session, "sheet-session.json"), JSON.stringify(sessionInfo))
 
