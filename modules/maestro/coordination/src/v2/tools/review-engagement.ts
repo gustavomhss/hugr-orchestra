@@ -1,6 +1,6 @@
 export * as ReviewEngagementRequestV2 from "./review-engagement"
 
-import { Cause, Clock, Deferred, Duration, Effect, Exit, Option, Scope } from "effect"
+import { Cause, Clock, Deferred, Duration, Effect, Exit, Option } from "effect"
 import { AgentV2 } from "@orchestra/core/agent"
 import { Database } from "@orchestra/core/database/database"
 import type { Global } from "@orchestra/core/global"
@@ -160,12 +160,10 @@ function perform(params: ReviewEngagementPolicyV2.Input, input: Input, parent: S
     const cache = `engagement_${identity.key}`
     const lead = identity.leadID
     const lenses: string[] = []
-    const parentScope = yield* Scope.Scope
-    const copies = yield* Effect.cached(Effect.all({
+    const copies = yield* ReviewBindingV2.shareCopies(Effect.all({
       head: ReviewScratch.create({ worktree, revision: source.commit }),
       base: ReviewScratch.create({ worktree, revision: source.commit }),
-    }, { concurrency: 1 }).pipe(Effect.provideService(AppProcess.Service, input.processes),
-      Effect.provideService(Scope.Scope, parentScope)))
+    }, { concurrency: 1 }).pipe(Effect.provideService(AppProcess.Service, input.processes)))
     const binding = ReviewBindingV2.reviewBinding({ worktree, diff: "", cache, lenses, ledger: ReviewProbe.ledger(),
       copies, headCommit: source.commit, scope: { sha256: source.sha256, files }, processes: input.processes,
       observeCode: collector.code })

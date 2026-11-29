@@ -376,7 +376,7 @@ export function tools(input: {
           const cache = ReviewReleaseRequestV2.key(`review_${params.validationRecordID}_${stage}${hostKey}`, release)
           const leadLenses: string[] = []
           const ledger = ReviewProbe.ledger()
-          const copies = yield* Effect.cached(
+          const copies = yield* ReviewBindingV2.shareCopies(
             Effect.all(
               {
                 head: ReviewScratch.create({ worktree, revision: artifact.headSHA }),
@@ -522,7 +522,7 @@ export function tools(input: {
             return verdict
           }
           return ran.reply ? `LUCY_NO_RECEIPT: ${ran.reply}` : `LUCY_NO_RECEIPT: ${ran.lead}`
-        }),
+        }).pipe(Effect.scoped),
     }),
     [names.review]: Tool.make({
       description: "Record cold review evidence for one validation record. Cold reviewer (`lucy`) only.",

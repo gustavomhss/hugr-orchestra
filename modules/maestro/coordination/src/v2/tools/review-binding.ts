@@ -3,7 +3,7 @@ export * as ReviewBindingV2 from "./review-binding"
 import { createHash } from "node:crypto"
 import os from "node:os"
 import path from "node:path"
-import { Effect, Option, type Scope } from "effect"
+import { Effect, Fiber, Option, Scope } from "effect"
 import { AppProcess } from "@orchestra/core/process"
 import { CodeIndexShard } from "@orchestra/core/research-toolkit/code-index/shard"
 import { ReviewTools } from "@orchestra/core/review/tools"
@@ -39,6 +39,19 @@ export const analysisStore = (cache: string) => path.join(os.tmpdir(), "orchestr
 
 /** Logical citation URIs are keys, never filesystem paths supplied by a model. */
 export const rawArtifactPath = (cache: string, uri: string) => path.join(analysisStore(cache), "raw", `${sha256(uri)}.json`)
+
+/** The review owns the lazy copies. A lens deadline cancels its wait, not the shared acquisition. */
+export const shareCopies = <E, R>(
+  make: Effect.Effect<{ readonly head: ReviewScratch.Snapshot; readonly base: ReviewScratch.Snapshot }, E, R>,
+) => Effect.gen(function* () {
+  const scope = yield* Scope.Scope
+  const start = yield* Effect.cached(make.pipe(
+    Effect.provideService(Scope.Scope, scope),
+    Effect.forkIn(scope, { uninterruptible: false }),
+    Effect.uninterruptible,
+  ))
+  return start.pipe(Effect.flatMap(Fiber.join))
+})
 
 /** The binding a review Session holds until the review's scope closes. Scratch copies are made once, for verifiers. */
 export const reviewBinding = (held: {

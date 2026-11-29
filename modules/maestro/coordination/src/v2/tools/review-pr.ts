@@ -1,7 +1,7 @@
 export * as ReviewPRRequestV2 from "./review-pr"
 
 import { createHash } from "node:crypto"
-import { Cause, Effect, Option, Schema, Scope } from "effect"
+import { Cause, Effect, Option, Schema } from "effect"
 import { Database } from "@orchestra/core/database/database"
 import { EventV2 } from "@orchestra/core/event"
 import { ReviewPrecisionCatalog } from "@orchestra/core/review/precision-catalog"
@@ -25,6 +25,7 @@ import { ReviewFanoutV2 } from "../workflow/review-fanout"
 import { ReviewPREvidenceV2 } from "../workflow/review-pr-evidence"
 import type { MaestroChainTools } from "./chain"
 import type { MaestroReviewTools } from "./review"
+import { ReviewBindingV2 } from "./review-binding"
 import { ReviewPRConcurrencyV2 } from "./review-pr-concurrency"
 import { ReviewPRFactsV2 } from "./review-pr-facts"
 
@@ -103,13 +104,11 @@ export const run = Effect.fn("ReviewPRRequestV2.run")(function* (params: Input, 
     const rules = yield* ReviewFanoutV2.baseRules(git, worktree, prepared.baseSHA, prepared.changedPaths)
     const lenses: string[] = []
     const ledger = ReviewProbe.ledger()
-    const parentScope = yield* Scope.Scope
-    const copies = yield* Effect.cached(Effect.all({
+    const copies = yield* ReviewBindingV2.shareCopies(Effect.all({
       head: ReviewScratch.create({ worktree, revision: prepared.headSHA }),
       base: ReviewScratch.create({ worktree, revision: prepared.baseSHA }),
     }, { concurrency: 1 }).pipe(
       Effect.provideService(AppProcess.Service, input.processes),
-      Effect.provideService(Scope.Scope, parentScope),
     ))
     const binding = input.binding({ worktree, diff: prepared.diff, cache, lenses, ledger, copies, headCommit: prepared.headSHA, processes: input.processes })
     let first = true

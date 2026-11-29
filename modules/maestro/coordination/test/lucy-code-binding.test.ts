@@ -3,7 +3,7 @@ import { existsSync } from "node:fs"
 import fs from "node:fs/promises"
 import os from "node:os"
 import path from "node:path"
-import { Effect, Scope } from "effect"
+import { Deferred, Effect, Fiber, Scope } from "effect"
 import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
 import { LayerNode } from "@orchestra/core/effect/layer-node"
 import { GitCli } from "@orchestra/core/git-cli"
@@ -49,6 +49,36 @@ const seeded = Effect.gen(function* () {
   expect(full).not.toBe(tree)
   return { worktree, full, tree }
 })
+
+it.live("keeps shared scratch acquisition alive after its first reader cancels", () =>
+  Effect.gen(function* () {
+    expectSpawn(import.meta.path)
+    const made = yield* seeded
+    const started = yield* Deferred.make<void>()
+    const release = yield* Deferred.make<void>()
+    const roots = yield* Effect.scoped(Effect.gen(function* () {
+      const read = yield* ReviewBindingV2.shareCopies(Effect.gen(function* () {
+        yield* Deferred.succeed(started, undefined)
+        yield* Deferred.await(release)
+        return yield* Effect.all({
+          head: ReviewScratch.create({ worktree: made.worktree, revision: made.full }),
+          base: ReviewScratch.create({ worktree: made.worktree, revision: made.full }),
+        }, { concurrency: 1 })
+      }))
+      const first = yield* Effect.forkChild(read)
+      yield* Deferred.await(started)
+      yield* Fiber.interrupt(first)
+      yield* Deferred.succeed(release, undefined)
+
+      const copies = yield* read
+      expect(yield* read).toBe(copies)
+      expect(yield* Effect.promise(() => Bun.file(path.join(copies.head.root, file)).text())).toBe(bytes)
+      expect(yield* Effect.promise(() => Bun.file(path.join(copies.base.root, file)).text())).toBe(bytes)
+      return [copies.head.root, copies.base.root]
+    }))
+    expect(roots.every((root) => !existsSync(root))).toBe(true)
+  }),
+)
 
 it.live("lead codeSource is the captured full commit and outlives a short read", () =>
   Effect.gen(function* () {
