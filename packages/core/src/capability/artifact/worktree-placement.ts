@@ -34,6 +34,16 @@ export function make(database: Database.Interface) {
         return true
       }), { behavior: "immediate" })
     },
+    selected(tx: Transaction, owner: Capability.Owner) {
+      return Effect.gen(function* () {
+        if (owner.location.workspaceID !== undefined) return undefined
+        const row = yield* tx.select({ id: ProjectDirectoryTable.registration_id }).from(ProjectDirectoryTable)
+          .innerJoin(ArtifactWorktreeOptInTable, eq(ArtifactWorktreeOptInTable.registration_id, ProjectDirectoryTable.registration_id))
+          .where(and(eq(ProjectDirectoryTable.project_id, owner.projectID),
+            eq(ProjectDirectoryTable.directory, owner.location.directory))).get()
+        return row?.id
+      })
+    },
     bind(tx: Transaction, ref: Ref, id: string) {
       return Effect.gen(function* () {
         const worktree = yield* registration(tx, id)
@@ -52,8 +62,8 @@ export function make(database: Database.Interface) {
         return !!created
       })
     },
-    resolve(ref: Ref) {
-      return database.db.transaction((tx) => Effect.gen(function* () {
+    resolve(ref: Ref, transaction?: Transaction) {
+      const lookup = (tx: Transaction) => Effect.gen(function* () {
         const placed = yield* tx.select().from(ArtifactWorktreePlacementTable).where(and(
           eq(ArtifactWorktreePlacementTable.artifact_id, ref.id), eq(ArtifactWorktreePlacementTable.revision, ref.revision),
         )).get()
@@ -69,7 +79,8 @@ export function make(database: Database.Interface) {
           return { state: "unavailable" as const }
         return { state: "worktree" as const, registrationID: placed.registration_id,
           projectID: placed.project_id, directory: placed.directory, hash: placed.hash, generation: placed.generation }
-      }), { behavior: "immediate" })
+      })
+      return transaction ? lookup(transaction) : database.db.transaction(lookup, { behavior: "immediate" })
     },
   }
 }

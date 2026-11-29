@@ -17,6 +17,8 @@ import type { Tool } from "../../tool/tool"
 import { CapabilityPolicy } from "../policy"
 import { CapabilityArtifactPinTable, CapabilityArtifactReferenceTable, CapabilityArtifactTable } from "../sql"
 import { ArtifactBlobs } from "./blob"
+import { ArtifactWorktreePlacement } from "./worktree-placement"
+import { ArtifactWorktreePlacementTable } from "./worktree-placement.sql"
 import { Failure, failure } from "./error"
 import { matchesMime, validMime } from "./mime"
 import { checkSelection, snapshotRequirements } from "./selection"
@@ -39,6 +41,13 @@ export type Input = {
   readonly metadata: Schema.Json
 }
 
+// A host supplies an authority backed by a durable protected registration/identity pin.
+// Neither a path nor a model argument can construct this authority.
+export type WorktreeProvider = {
+  readonly publish: (input: { registrationID: string; hash: string; data: Uint8Array }) => Promise<"published" | "existing">
+  readonly read: (input: { registrationID: string; hash: string; bytes: number }) => Promise<Uint8Array>
+}
+
 export type Options = {
   readonly boundedBytes?: number
   /** Logical committed raw + UTF-8 JSON bytes per placement, not a physical disk/orphan-burst cap. */
@@ -47,6 +56,7 @@ export type Options = {
   readonly root?: string
   /** Unreferenced revisions, orphan blobs and staging files survive this many milliseconds. */
   readonly scratchTTL?: number
+  readonly worktree?: WorktreeProvider
 }
 
 export type Record = typeof CapabilityArtifactTable.$inferSelect
@@ -64,7 +74,38 @@ export const storage = Effect.fn("CapabilityArtifacts.storage")(function* (optio
   const root = options.root ?? join(global.data, "capability-artifacts", ArtifactBlobs.hash(storageID))
   if (![boundedBytes, quota, scratchTTL].every((n) => Number.isSafeInteger(n) && n > 0) || !isAbsolute(root))
     return yield* failure("invalid_input", "Artifact store options are invalid")
-  return { boundedBytes, quota, scratchTTL, blobs: ArtifactBlobs.make({ root, boundedBytes, storageID, fs }) }
+  const blobs = ArtifactBlobs.make({ root, boundedBytes, storageID, fs })
+  const placement = ArtifactWorktreePlacement.make(database)
+  const readWorktree = (registrationID: string, record: Pick<Record, "hash" | "bytes" | "mime">) => Effect.gen(function* () {
+    if (!options.worktree || !Number.isSafeInteger(record.bytes) || record.bytes < 0 || record.bytes > boundedBytes)
+      return yield* failure("artifact_unavailable", "Worktree artifact authority is unavailable")
+    const data = yield* Effect.tryPromise({
+      try: () => options.worktree!.read({ registrationID, hash: record.hash, bytes: record.bytes }),
+      catch: () => failure("artifact_unavailable", "Worktree artifact read failed"),
+    })
+    if (!(data instanceof Uint8Array) || data.byteLength !== record.bytes || ArtifactBlobs.hash(data) !== record.hash ||
+      !matchesMime(data, record.mime)) return yield* failure("artifact_corrupt", "Worktree artifact is corrupt")
+    return data
+  })
+  const read = (record: Record, tx?: Transaction) => Effect.gen(function* () {
+    const location = yield* placement.resolve(record, tx)
+    if (location.state === "unavailable") return yield* failure("artifact_unavailable", "Worktree artifact binding is unavailable")
+    if (location.state === "worktree") return yield* readWorktree(location.registrationID, record)
+    return yield* blobs.read(record.hash, record.bytes, record.mime)
+  })
+  const publishWorktree = (registrationID: string, input: Input) => Effect.gen(function* () {
+    if (!options.worktree) return yield* failure("artifact_unavailable", "Worktree artifact authority is unavailable")
+    const hash = ArtifactBlobs.hash(input.data)
+    const outcome = yield* Effect.tryPromise({
+      try: () => options.worktree!.publish({ registrationID, hash, data: input.data.slice() }),
+      catch: () => failure("artifact_unavailable", "Worktree artifact publication failed"),
+    })
+    if (outcome !== "published" && outcome !== "existing")
+      return yield* failure("artifact_unavailable", "Worktree artifact publication is uncertain")
+    yield* readWorktree(registrationID, { hash, bytes: input.data.byteLength, mime: input.mime })
+    return hash
+  })
+  return { boundedBytes, quota, scratchTTL, blobs, placement, read, publishWorktree }
 })
 
 export const make = (options: Options = {}) => Effect.gen(function* () {
@@ -100,7 +141,7 @@ export const make = (options: Options = {}) => Effect.gen(function* () {
   })
 
   const store = Effect.fn("CapabilityArtifacts.store")(function* (
-    tx: Transaction, context: Tool.Context, ref: Capability.ArtifactRef, input: Input, required: Requirements,
+    tx: Transaction, context: Tool.Context, ref: Capability.ArtifactRef, input: Input, required: Requirements, native: boolean,
   ) {
     const issued = yield* binding(context)
     const rows = yield* tx.select().from(CapabilityArtifactTable)
@@ -109,20 +150,23 @@ export const make = (options: Options = {}) => Effect.gen(function* () {
     if (used + input.data.byteLength + jsonBytes(input.metadata) > quota) return yield* quotaFailure()
     yield* Effect.forEach(required, (requirement) => checkSelection(tx, context, issued.owner, requirement, credentials))
     // Policy holds actor state before the SQLite writer; GC cannot remove publication before insertion.
-    const hash = yield* blobs.publish(input.data, input.mime)
+    const registrationID = native ? yield* settings.placement.selected(tx, issued.owner) : undefined
+    const hash = registrationID ? yield* settings.publishWorktree(registrationID, input) : yield* blobs.publish(input.data, input.mime)
     const record: Record = {
       ...ref, owner: issued.owner, producer: issued.invocation, mime: input.mime, kind: input.kind,
       verification: input.verification, metadata: input.metadata, hash, bytes: input.data.byteLength, time_created: Date.now(),
     }
     // Drizzle treats JS null as SQL NULL even in a JSON column. Keep JSON null as the non-null JSON text "null".
     yield* tx.insert(CapabilityArtifactTable).values({ ...record, metadata: sql`${JSON.stringify(input.metadata)}` }).run()
+    if (registrationID && !(yield* settings.placement.bind(tx, ref, registrationID)))
+      return yield* failure("artifact_unavailable", "Worktree artifact binding changed")
     yield* tx.insert(CapabilityArtifactReferenceTable).values({
       artifact_id: ref.id, revision: ref.revision, session_id: context.sessionID,
     }).run()
     return ref
   })
 
-  const publish = Effect.fn("CapabilityArtifacts.publish")(function* (context: Tool.Context, input: Input, requirements: Requirements = []) {
+  const publish = Effect.fn("CapabilityArtifacts.publish")(function* (context: Tool.Context, input: Input, requirements: Requirements = [], native = false) {
     const required = snapshotRequirements(requirements)
     if (required instanceof Capability.Failure) return yield* required
     yield* binding(context)
@@ -130,12 +174,12 @@ export const make = (options: Options = {}) => Effect.gen(function* () {
     const ref = Capability.ArtifactRef.make({ id: Capability.ArtifactID.create(), revision: 0 })
     const permit = yield* authorize(context, "artifact.write", [resource(ref)])
     const native = yield* Effect.forEach(required, (input) => policy.authorize(context, input))
-    return yield* policy.commitMany([permit, ...native], (tx) => store(tx, context, ref, value, required))
+    return yield* policy.commitMany([permit, ...native], (tx) => store(tx, context, ref, value, required, native))
       .pipe(storageErrors)
   })
 
   const update = Effect.fn("CapabilityArtifacts.update")(function* (
-    context: Tool.Context, expectedRef: Capability.ArtifactRef, input: Input, requirements: Requirements = [],
+    context: Tool.Context, expectedRef: Capability.ArtifactRef, input: Input, requirements: Requirements = [], native = false,
   ) {
     const required = snapshotRequirements(requirements)
     if (required instanceof Capability.Failure) return yield* required
@@ -150,7 +194,7 @@ export const make = (options: Options = {}) => Effect.gen(function* () {
         .orderBy(desc(CapabilityArtifactTable.revision)).get()
       if (!latest || latest.revision !== ref.revision || !Number.isSafeInteger(ref.revision + 1))
         return yield* failure("revision_conflict", "Artifact revision no longer matches")
-      return yield* store(tx, context, Capability.ArtifactRef.make({ id: ref.id, revision: ref.revision + 1 }), value, required)
+      return yield* store(tx, context, Capability.ArtifactRef.make({ id: ref.id, revision: ref.revision + 1 }), value, required, native)
     })).pipe(storageErrors)
   })
 
@@ -160,9 +204,7 @@ export const make = (options: Options = {}) => Effect.gen(function* () {
     const permit = yield* authorize(context, "artifact.read", [resource(ref)])
     return yield* policy.commit(permit, (tx) => Effect.gen(function* () {
       const found = yield* resolve(tx, context, ref)
-      return { metadata: found.record, data: yield* blobs.read(
-        found.record.hash, found.record.bytes, found.record.mime,
-      ) }
+      return { metadata: found.record, data: yield* settings.read(found.record, tx) }
     })).pipe(storageErrors)
   })
 
@@ -171,7 +213,7 @@ export const make = (options: Options = {}) => Effect.gen(function* () {
     const permit = yield* authorize(context, "artifact.read", [resource(ref)])
     return yield* policy.commit(permit, (tx) => Effect.gen(function* () {
       const found = yield* resolve(tx, context, ref)
-      yield* blobs.read(found.record.hash, found.record.bytes, found.record.mime)
+      yield* settings.read(found.record, tx)
       // User metadata and producer/owner placement are host-only; arbitrary metadata may contain secrets.
       return {
         id: found.record.id, revision: found.record.revision, mime: found.record.mime, kind: found.record.kind,
@@ -236,7 +278,9 @@ export const make = (options: Options = {}) => Effect.gen(function* () {
       const pins = yield* tx.select().from(CapabilityArtifactPinTable)
       const linked = new Set([...refs, ...pins].map((ref) => ref.artifact_id))
       const records = yield* tx.select().from(CapabilityArtifactTable)
-      yield* Effect.forEach(records.filter((row) => !linked.has(row.id) && row.time_created < cutoff),
+      // No worktree disposal authority is installed yet; retain placed revisions and their bindings.
+      const placed = new Set((yield* tx.select().from(ArtifactWorktreePlacementTable)).map((row) => `${row.artifact_id}:${row.revision}`))
+      yield* Effect.forEach(records.filter((row) => !placed.has(`${row.id}:${row.revision}`) && !linked.has(row.id) && row.time_created < cutoff),
         (row) => tx.delete(CapabilityArtifactTable).where(and(key(row), lt(CapabilityArtifactTable.time_created, cutoff))).run())
       const retained = new Set((yield* tx.select({ hash: CapabilityArtifactTable.hash }).from(CapabilityArtifactTable))
         .map((row) => row.hash))
@@ -245,7 +289,16 @@ export const make = (options: Options = {}) => Effect.gen(function* () {
       Effect.catchTag("PlatformError", () => Effect.fail(failure("artifact_io_failed", "Artifact cleanup failed"))))
   })
 
-  return { publish, update, read, describe, share, pin, deleteReference, cleanup }
+  return {
+    publish: (context: Tool.Context, input: Input, requirements?: Requirements) => publish(context, input, requirements),
+    update: (context: Tool.Context, ref: Capability.ArtifactRef, input: Input, requirements?: Requirements) =>
+      update(context, ref, input, requirements),
+    // Host-internal entry points used only by NativeDocuments after worker verification.
+    publishNative: (context: Tool.Context, input: Input, requirements?: Requirements) => publish(context, input, requirements, true),
+    updateNative: (context: Tool.Context, ref: Capability.ArtifactRef, input: Input, requirements?: Requirements) =>
+      update(context, ref, input, requirements, true),
+    read, describe, share, pin, deleteReference, cleanup,
+  }
 })
 
 function storageErrors<A, E, R>(effect: Effect.Effect<A, E, R>) {
