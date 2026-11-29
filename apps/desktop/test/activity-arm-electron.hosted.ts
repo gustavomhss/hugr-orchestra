@@ -781,6 +781,7 @@ async function child() {
         await waitFor("trusted compositor window capture", () => lstat(join(session, `dialog-ready-${next.step}`)).catch(() => undefined))
         const result = await dialog.showMessageBox(parent, options)
         nativeResponses.push({ options: { ...options, buttons: options.buttons?.slice() }, response: result.response })
+        await writeFile(join(session, `dialog-response-${next.step}`), String(result.response))
         return result
       }) as typeof dialog.showMessageBox,
     }
@@ -907,6 +908,8 @@ async function child() {
     assert.equal(nativeResponses.length, 0)
     await writeFile(join(session, "next-dialog.json"), JSON.stringify({ step: ++step, mode: "cancel", attestation: true }))
     await window.webContents.executeJavaScript(`([...document.querySelectorAll("button")].find((button) => button.textContent === "Open native confirmation")).click()`)
+    const cancelledAttestation = await waitFor("native attestation cancellation", async () => nativeResponses[step - 1])
+    assert.equal(cancelledAttestation.response, 0)
     await waitFor("cancelled Monitor attestation", async () => await window!.webContents.executeJavaScript(
       `document.body.textContent.includes("The claim could not be recorded or verified")`,
     ))
@@ -1225,7 +1228,7 @@ async function handleDialogs(session: string, source: string, emptySource: strin
       await writeFile(join(session, "source-restored"), "")
     }
     const next = await readFile(join(session, "dialog.json"), "utf8").then(
-      (body) => JSON.parse(body) as { step: number; mode: "cancel" | "change" | "confirm"; apply?: boolean; restore?: boolean; empty?: boolean; move?: boolean; direction?: ActivityMove.Direction; destination?: string },
+      (body) => JSON.parse(body) as { step: number; mode: "cancel" | "change" | "confirm"; apply?: boolean; restore?: boolean; empty?: boolean; move?: boolean; attestation?: boolean; direction?: ActivityMove.Direction; destination?: string },
       (error: NodeJS.ErrnoException) => { if (error.code !== "ENOENT") throw error },
     )
     if (next && next.step > handled) {
@@ -1307,7 +1310,17 @@ async function handleDialogs(session: string, source: string, emptySource: strin
           assert.equal(String(atMoved.dev) + ":" + String(atMoved.ino), String(artifactIdentity.dev) + ":" + String(artifactIdentity.ino))
         }
       }
-      await run("xdotool", next.mode === "cancel" ? ["key", "Return"] : ["key", "Tab", "Return"])
+      if (next.attestation && next.mode === "cancel") {
+        // Escape can be retried safely if the compositor has not given keyboard focus to the modal yet.
+        const answered = () => lstat(join(session, `dialog-response-${next.step}`)).catch(() => undefined)
+        await run("xdotool", ["key", "Escape"])
+        if (!await waitFor("attestation cancellation acknowledgement", answered, 1_000).catch(() => undefined)) {
+          await run("xdotool", ["key", "Escape"])
+          await waitFor("attestation cancellation acknowledgement", answered, 5_000)
+        }
+      } else {
+        await run("xdotool", next.mode === "cancel" ? ["key", "Return"] : ["key", "Tab", "Return"])
+      }
       console.log(`Activity Monitor native dialog ${next.step} answered`)
       if (next.move && next.direction && artifactIdentity) {
         const artifact = JSON.parse(await readFile(join(session, "move-item.json"), "utf8")) as { source: string; moved: string }
