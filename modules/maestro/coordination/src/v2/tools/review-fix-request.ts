@@ -146,7 +146,7 @@ function perform(input: Input, parent: SessionSchema.Info, sessions: SessionV2.I
     const batches = yield* ReviewPrecisionStore.history().pipe(Effect.provideService(Database.Service, input.database),
       Effect.mapError(() => failure("engagement-fix-catalog-incompatible", "precision history is unavailable")))
     const catalog = yield* Effect.try({
-      try: () => ReviewPrecisionCatalog.effective({ project: parent.projectID, catalog: ReviewCatalog.current, batches }),
+      try: () => ReviewPrecisionCatalog.effective({ project: parent.projectID, catalog: ReviewCatalog.forEngagement(params.profile), batches }),
       catch: () => failure("engagement-fix-catalog-incompatible", "effective catalog cannot be validated"),
     })
     const tier = catalog.route.tiers.find((item) => item.id === previous.tier.id && item.built)

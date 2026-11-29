@@ -8,7 +8,7 @@ import { ScopedProbeReference } from "./lucy-engagement-artifacts"
 import { CapturedRegion, Count, Digest, NativeReply, Positive, StateV2, strict } from "./lucy-variant-schema"
 
 // Test-only frozen wire contract. No new production symbol is needed by the compiling RED packet.
-export const Profile = Schema.Literals(["audit", "diligence", "artifact"])
+export const Profile = Schema.Literals(["audit", "diligence", "artifact", "compliance"])
 export const Tier = Schema.Literals(["quick", "standard", "deep"])
 const Text = Schema.NonEmptyString
 const FindingRef = Schema.Struct({ findingID: Text, findingSha256: Digest })

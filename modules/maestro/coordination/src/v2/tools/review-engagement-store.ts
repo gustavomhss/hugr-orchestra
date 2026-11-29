@@ -213,7 +213,7 @@ export function make(database: Database.Interface): Interface {
       if (existing) return existing
       if (!parent || !placed(parent, id) || !same(normalizeModel(parent.model), normalizeModel(requestedModel)))
         return yield* invalid("parent admission identity changed")
-      if (input.profile === "compliance" || input.fixReview !== undefined || !owner ||
+      if (input.fixReview !== undefined || !owner ||
         input.requestID !== id.requestID || ReviewEngagementReportV2.digest(input) !== id.inputHash)
         return yield* invalid("invalid admission input")
       yield* verifySession(lead, id, id.parentID, normalizeModel(requestedModel))
@@ -238,7 +238,7 @@ export function make(database: Database.Interface): Interface {
       if (existing) return existing
       if (!parent || !placed(parent, id) || !same(normalizeModel(parent.model), normalizeModel(requestedModel)))
         return yield* invalid("parent admission identity changed")
-      if (input.profile === "compliance" || input.fixReview === undefined || !owner || input.requestID !== id.requestID ||
+      if (input.fixReview === undefined || !owner || input.requestID !== id.requestID ||
         ReviewEngagementReportV2.digest(input) !== id.inputHash)
         return yield* invalid("invalid fix admission input")
       yield* verifySession(lead, id, id.parentID, normalizeModel(requestedModel))
@@ -503,7 +503,8 @@ function decode(row: AdmissionRow, expected: Identity): Effect.Effect<Record | u
       return yield* failure("engagement-request-conflict", "request ID already owns a different accepted input")
     const legacy = data.schema === "review-engagement-state-v1"
     if (!same(data.identity, expected) || ReviewEngagementReportV2.digest(data.input) !== expected.inputHash ||
-      data.input.requestID !== expected.requestID || data.input.profile === "compliance" || data.input.fixReview !== undefined ||
+      data.input.requestID !== expected.requestID || data.input.fixReview !== undefined ||
+      (data.input.profile === "compliance" && data.schema !== "review-engagement-state-v3") ||
       !same(normalizeModel(row.model, legacy), normalizeModel(data.model, legacy)) ||
       data.budget.deadlineAt - data.budget.startedAt !== data.input.timeBoxMinutes * 60_000 ||
       !Number.isSafeInteger(data.budget.startedAt) || !Number.isSafeInteger(data.budget.deadlineAt) ||
@@ -558,7 +559,7 @@ function decodeFix(row: Row, expected: Identity): Effect.Effect<FixRecord | unde
     if (data.identity.inputHash !== expected.inputHash)
       return yield* failure("engagement-request-conflict", "request ID already owns a different accepted input")
     if (!same(data.identity, expected) || ReviewEngagementReportV2.digest(data.input) !== expected.inputHash ||
-      data.input.requestID !== expected.requestID || data.input.profile === "compliance" || data.input.fixReview === undefined ||
+      data.input.requestID !== expected.requestID || data.input.fixReview === undefined ||
       !same(normalizeModel(row.model), normalizeModel(data.model)) ||
       data.budget.deadlineAt - data.budget.startedAt !== data.input.timeBoxMinutes * 60_000 ||
       !Number.isSafeInteger(data.budget.startedAt) || !Number.isSafeInteger(data.budget.deadlineAt) ||
