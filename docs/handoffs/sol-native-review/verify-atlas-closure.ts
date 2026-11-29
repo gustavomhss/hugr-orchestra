@@ -1,0 +1,93 @@
+// Run on the isolated Linux Actions checkout after capturing a fresh native atlas_context unit result.
+// Resolve both blobs from the approved baseline and exact integrated commits with git rev-parse --verify
+// "<commit>:packages/tui/src/util/error.ts". Check that the native Session is on the same landed commit.
+// Provide { body, receipt } from that tool call, with the displayed JSON body parsed and its
+// structured atlasContext receipt preserved. A PASS here addresses only the post-landing Atlas gate.
+//
+// bun docs/handoffs/sol-native-review/verify-atlas-closure.ts PROJECT_ID LANDED_COMMIT BASE_BLOB LANDED_BLOB < native-atlas-read.json
+
+import { Option, Schema } from "effect"
+
+export const anchor = "packages/tui/src/util/error.ts"
+
+const GitOID = Schema.String.check(Schema.isPattern(/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/))
+const Digest = Schema.String.check(Schema.isPattern(/^[a-f0-9]{64}$/))
+const Coverage = Schema.Struct({
+  state: Schema.Literal("complete"),
+  scope: Schema.Literal("verified-own-unit"),
+  graphCoverage: Schema.Literal("COMPLETE"),
+  freshness: Schema.Literal("FRESH"),
+  currentBlobsChecked: Schema.Literal(true),
+  truncated: Schema.Literal(false),
+})
+const NativeReceipt = Schema.Struct({
+  projectID: Schema.NonEmptyString,
+  unit: Schema.Literal(anchor),
+  sourceIdentity: Digest,
+  receiptHash: Digest,
+  contentHash: Digest,
+  coverage: Coverage,
+})
+const NativeRead = Schema.Struct({
+  body: Schema.Struct({
+    ...NativeReceipt.fields,
+    sourceRevision: GitOID,
+    receipt: Schema.Struct({
+      unit: Schema.Literal(anchor),
+      sourceRevision: GitOID,
+      sourceBlobs: Schema.Record(Schema.String, GitOID),
+      graphCoverage: Schema.Literal("COMPLETE"),
+      contentHash: Digest,
+    }),
+  }),
+  receipt: NativeReceipt,
+})
+const Expected = Schema.Struct({
+  projectID: Schema.NonEmptyString,
+  landedRevision: GitOID,
+  baselineBlob: GitOID,
+  landedBlob: GitOID,
+})
+
+const decodeExpected = Schema.decodeUnknownOption(Expected)
+const decodeRead = Schema.decodeUnknownOption(NativeRead)
+
+export function verifyAtlasClosure(expected: Schema.Schema.Type<typeof Expected>, native: unknown) {
+  if (Option.isNone(decodeExpected(expected))) return hold("invalid-landing-evidence")
+  if (expected.baselineBlob === expected.landedBlob) return hold("source-blob-unchanged")
+  const decoded = decodeRead(native)
+  if (Option.isNone(decoded)) return hold("native-unit-evidence-incomplete")
+  const { body, receipt } = decoded.value
+  if (body.sourceRevision !== expected.landedRevision || body.receipt.sourceRevision !== expected.landedRevision)
+    return hold("source-revision-is-not-exact-landing")
+  if (body.receipt.sourceBlobs[anchor] !== expected.landedBlob) return hold("source-blob-is-not-landed-blob")
+  if (
+    body.projectID !== expected.projectID ||
+    receipt.projectID !== expected.projectID ||
+    body.sourceIdentity !== receipt.sourceIdentity ||
+    body.receiptHash !== receipt.receiptHash ||
+    body.contentHash !== receipt.contentHash ||
+    body.contentHash !== body.receipt.contentHash
+  )
+    return hold("native-read-receipt-mismatch")
+  return {
+    status: "PASS" as const,
+    unit: anchor,
+    sourceIdentity: body.sourceIdentity,
+    sourceRevision: body.sourceRevision,
+    sourceBlob: body.receipt.sourceBlobs[anchor],
+    receiptHash: body.receiptHash,
+  }
+}
+
+function hold(reason: string) {
+  return { status: "HOLD" as const, reason }
+}
+
+if (import.meta.main) {
+  const [, , projectID = "", landedRevision = "", baselineBlob = "", landedBlob = ""] = Bun.argv
+  const read = Schema.decodeUnknownOption(Schema.UnknownFromJsonString)(await Bun.stdin.text())
+  const result = verifyAtlasClosure({ projectID, landedRevision, baselineBlob, landedBlob }, Option.getOrUndefined(read))
+  console.log(JSON.stringify(result))
+  if (result.status === "HOLD") process.exitCode = 1
+}
