@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto"
 import { createServer } from "node:net"
 import { request } from "node:http"
 import { Option } from "effect"
+import type { ActivityStopQueryAuthority } from "@orchestra/core/activity-stop-query-authority"
 import { ActivityArm } from "@orchestra/schema/activity-arm"
 import { ActivityStop } from "@orchestra/schema/activity-stop"
 import { ActivityEmpty } from "@orchestra/schema/activity-empty"
@@ -9,6 +10,7 @@ import { ActivityFreeze } from "@orchestra/schema/activity-freeze"
 import { ActivityApply } from "@orchestra/schema/activity-apply"
 import { ActivityRestore } from "@orchestra/schema/activity-restore"
 import type { ActivityApplyClient, ActivityArmClient, ActivityEmptyClient, ActivityFreezeClient, ActivityRestoreClient, ActivityStopClient } from "./activity-arm-ipc"
+import type { ActivityStopQueryConfirmationSession } from "./activity-stop-query-confirmation"
 import type { Readable } from "node:stream"
 import { ActivityPrivateChannel } from "@orchestra/schema/activity-private-channel"
 import { clearActivityCustodyEnvironment, type ActivityCustody } from "./activity-custody"
@@ -67,7 +69,7 @@ export async function startOwnedServe(options: {
   const state = {
     child: undefined as DesktopOmni.Spawned | undefined,
     activity: undefined as Promise<ActivityCustody["signer"] | undefined> | undefined,
-    activitySession: undefined as object | undefined,
+    activitySession: undefined as { readonly id: string } | undefined,
     stopping: false,
     killed: false,
     failures: 0,
@@ -89,7 +91,7 @@ export async function startOwnedServe(options: {
       env, cwd: options.cwd, stdin: options.privateActivityApproval ? "pipe" : "closed", graceMs: TREE_GRACE,
     })
     state.child = child
-    state.activitySession = {}
+    state.activitySession = { id: randomUUID() }
     state.activity = undefined
     if (options.privateActivityApproval) {
       const secret = crypto.getRandomValues(new Uint8Array(32))
@@ -453,6 +455,42 @@ export async function startOwnedServe(options: {
     }
   }
 
+  // Main-only seam. Keep it out of IPC/preload until a sidecar adapter can authenticate this proof domain.
+  const openActivityStopQueryConfirmation = (): ActivityStopQueryConfirmationSession | undefined => {
+    const child = state.child
+    const activity = state.activity
+    const session = state.activitySession
+    if (!child || !activity || !session || state.stopping) return undefined
+    const current = () => state.child === child && state.activity === activity && state.activitySession === session && !state.stopping
+    return {
+      isCurrent: current,
+      async affirm(input: { readonly preview: ActivityStopQueryAuthority.Preview; readonly humanID: string }) {
+        if (!current() || !validHumanID(input.humanID) || !Number.isSafeInteger(input.preview.expiresAt) ||
+          input.preview.expiresAt <= Date.now() || input.preview.expiresAt > Date.now() + 60_000) return undefined
+        const signer = await activity
+        if (!signer || !current() || input.preview.expiresAt <= Date.now()) return undefined
+        const nonce = ActivityPrivateChannel.nonce()
+        const body = JSON.stringify({
+          version: "orchestra.activity.stop-query-human.v1",
+          sidecarSessionID: session.id,
+          decision: "affirmative",
+          humanID: input.humanID,
+          preview: structuredClone(input.preview),
+        })
+        if (Buffer.byteLength(body) > ActivityPrivateChannel.maxBodyBytes) return undefined
+        const mac = await signer.signArm("arm-request", ActivityPrivateChannel.stopConfirmPath, nonce, body)
+        if (!current() || input.preview.expiresAt <= Date.now()) return undefined
+        return {
+          token: input.preview.token,
+          humanID: input.humanID,
+          proof: { version: "orchestra.activity.stop-query-human.v1", sidecarSessionID: session.id, nonce, body, mac },
+          selected: structuredClone(input.preview.selected),
+          kept: structuredClone(input.preview.kept),
+        }
+      },
+    }
+  }
+
   const openActivityEmpty = (): ActivityEmptyClient | undefined => {
     if (process.platform === "linux") {
       const client = openCustodyActivity("empty")
@@ -611,7 +649,12 @@ export async function startOwnedServe(options: {
     }
   }
 
-  return { url, username: "orchestra", password, listener: { stop }, health: { wait: health }, probeActivityApproval, openActivityArm, openActivityStop, openActivityEmpty, openActivityFreeze, openActivityApply, openActivityRestore }
+  return { url, username: "orchestra", password, listener: { stop }, health: { wait: health }, probeActivityApproval, openActivityArm,
+    openActivityStop, openActivityStopQueryConfirmation, openActivityEmpty, openActivityFreeze, openActivityApply, openActivityRestore }
+}
+
+function validHumanID(value: unknown): value is string {
+  return typeof value === "string" && value.length > 0 && value.length <= 160 && value.trim() === value
 }
 
 /** The server a launch uses, from `ORCHESTRA_SIDECAR`: the desktop-owned child unless "shared" asks for the shared daemon. */

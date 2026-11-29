@@ -14,6 +14,8 @@ type FixtureReport = {
   inheritedOmniVariables: string[]
 }
 
+type QueryPreview = import("@orchestra/core/activity-stop-query-authority").ActivityStopQueryAuthority.Preview
+
 const desktopRoot = process.cwd()
 const source = join(desktopRoot, "test/activity-freeze-sidecar-e2e.hosted.ts")
 const fixtureCLI = join(desktopRoot, "../cli/test/activity-freeze-sidecar.fixture.ts")
@@ -161,6 +163,23 @@ async function child() {
   let window: InstanceType<typeof BrowserWindow> | undefined
   let completed = false
   let dialogStep = 0
+  const queryDialog = async (preview: QueryPreview, button: "default" | "confirm") => {
+    dialogStep++
+    const realDialog = dialog.showMessageBox.bind(dialog)
+    return import("../src/main/activity-stop-query-confirmation").then(({ confirmActivityStopQuery }) =>
+      confirmActivityStopQuery({
+        window: window!,
+        dialog: { showMessageBox: async (_window, options) => {
+          await writeFile(join(root, "query-dialog-detail.txt"), options.detail ?? "")
+          await writeFile(join(root, "dialog-request.json"), JSON.stringify({ step: dialogStep, title: options.title, button }))
+          return realDialog(_window, options)
+        } },
+        session: owned.openActivityStopQueryConfirmation()!,
+        preview,
+        humanID: "desktop-user-fixture",
+        isCurrent: () => true,
+      }))
+  }
   const invokeFreeze = async (recordID: string, action: "suspend" | "resume", button: "default" | "confirm") => {
     dialogStep++
     await writeFile(join(root, "dialog-request.json"), JSON.stringify({
@@ -283,6 +302,61 @@ async function child() {
       catch { return true }
     }, "selected owned child exit")
 
+    const makeQueryPreview = (token: string, expiresAt = Date.now() + 30_000): QueryPreview => ({
+      token, expiresAt, ownerID: "desktop-owner-fixture", instanceID: "sidecar-instance-fixture", query: "cat",
+      selected: [{ recordID: report.selected.recordID, treeID: "selected-tree-fixture", generation: "generation-selected",
+        members: [report.selected.member], executable: "/usr/bin/cat", owner: "selected-owner",
+        memberNames: [{ id: report.selected.member, name: "selected cat" }] }],
+      kept: [{ recordID: report.sibling.recordID, treeID: "sibling-tree-fixture", generation: "generation-sibling",
+        members: ["fixture-sibling-member"], reason: "filter-miss", executable: "/bin/cat", owner: "sibling-owner",
+        memberNames: [{ id: "fixture-sibling-member", name: "sibling cat" }] }],
+    })
+    const cancelledQuery = await queryDialog(makeQueryPreview("query-cancel-token"), "default")
+    assert.equal(cancelledQuery, undefined, "native query Stop cancel must not mint a confirmation")
+    const cancelDetails = await readFile(join(root, "query-dialog-detail.txt"), "utf8")
+    for (const value of ["ENTERING STOP", "selected cat", report.selected.recordID, "selected-tree-fixture", "generation-selected",
+      report.selected.member, "KEPT OUT", "sibling cat", report.sibling.recordID, "sibling-tree-fixture", "generation-sibling",
+      "fixture-sibling-member", "filter-miss"])
+      assert.ok(cancelDetails.includes(value), `native query dialog must list ${value}`)
+
+    const affirmativePreview = makeQueryPreview("query-affirm-token")
+    const affirmed = await queryDialog(affirmativePreview, "confirm")
+    assert.equal(affirmed?.token, affirmativePreview.token)
+    assert.equal(affirmed?.humanID, "desktop-user-fixture")
+    assert.deepEqual(affirmed?.selected, affirmativePreview.selected)
+    assert.deepEqual(affirmed?.kept, affirmativePreview.kept)
+    const proof = affirmed?.proof as { version?: string; sidecarSessionID?: string; nonce?: string; body?: string; mac?: string }
+    assert.equal(proof.version, "orchestra.activity.stop-query-human.v1")
+    assert.ok(proof.sidecarSessionID)
+    assert.ok(proof.nonce)
+    assert.ok(proof.mac)
+    const proofBody = JSON.parse(proof.body!) as { version: string; sidecarSessionID: string; decision: string; humanID: string; preview: QueryPreview }
+    assert.equal(proofBody.version, proof.version)
+    assert.equal(proofBody.sidecarSessionID, proof.sidecarSessionID)
+    assert.equal(proofBody.decision, "affirmative")
+    assert.equal(proofBody.humanID, "desktop-user-fixture")
+    assert.deepEqual(proofBody.preview, affirmativePreview)
+    let expiredDialogCalls = 0
+    const { confirmActivityStopQuery } = await import("../src/main/activity-stop-query-confirmation")
+    const expired = await confirmActivityStopQuery({ window: window!, dialog: { showMessageBox: async () => {
+      expiredDialogCalls++
+      return { response: 1, checkboxChecked: false }
+    } }, session: owned.openActivityStopQueryConfirmation()!, preview: makeQueryPreview("expired-query-token", Date.now() - 1),
+      humanID: "desktop-user-fixture", isCurrent: () => true })
+    assert.equal(expired, undefined)
+    assert.equal(expiredDialogCalls, 0, "expired challenge must not show a confirmation or authorize")
+    let current = true
+    let invalidationSignerCalls = 0
+    const invalidated = await confirmActivityStopQuery({ window: window!, dialog: { showMessageBox: async () => {
+      current = false
+      return { response: 1, checkboxChecked: false }
+    } }, session: { isCurrent: () => true, affirm: async () => {
+      invalidationSignerCalls++
+      return undefined
+    } }, preview: makeQueryPreview("invalidated-query-token"), humanID: "desktop-user-fixture", isCurrent: () => current })
+    assert.equal(invalidated, undefined)
+    assert.equal(invalidationSignerCalls, 0, "session invalidation after dialog must prevent signing")
+
     const result = {
       status: "pass",
       selected: { member: report.selected, identity: selectedIdentity, suspended: suspended.phase, resumed: resumed.phase },
@@ -292,6 +366,10 @@ async function child() {
       stopReceipt: stopped,
       selectedExitedAfterConfirmation: true,
       siblingResponsiveAfterStop: true,
+      queryDialogCancelNoProof: true,
+      queryDialogAffirmProofBound: true,
+      challengeExpiryNoAuthorization: true,
+      sessionInvalidationNoAuthorization: true,
       signedPrivateChannel: true,
       durableJournal: true,
       desktopUID: process.getuid?.(),
