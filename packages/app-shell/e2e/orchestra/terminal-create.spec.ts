@@ -7,6 +7,7 @@ const directory = "/work/terminal-create"
 const projectID = "proj_terminal_create"
 const sessionID = "ses_terminal_create"
 const title = "Terminal creation"
+const recovery = "Try again. If it keeps failing, check the server connection and Terminal shell in Settings."
 const server = `http://${process.env.PLAYWRIGHT_SERVER_HOST ?? "127.0.0.1"}:${process.env.PLAYWRIGHT_SERVER_PORT ?? "4096"}`
 const pty = {
   id: "pty_created",
@@ -42,13 +43,15 @@ test("cockpit shows creation failure and explicit retry without duplicate reques
     contentType: "application/json",
     body: JSON.stringify({ name: "UnknownError", data: { message: "PTY create denied" } }),
   })
-  await expectTerminalFailureToast(page)
+  const notification = await expectTerminalFailureToast(page, { inlineRecovery: true })
   const alert = dock.getByRole("alert")
   await expect(alert).toHaveAccessibleName("New terminal")
   await expect(alert).toContainText("Could not start the terminal")
-  await expect(alert.locator("span")).toHaveText(
-    "Try again. If it keeps failing, check the server connection and Terminal shell in Settings.",
-  )
+  const guidance = alert.getByText(recovery, { exact: true })
+  await expect(guidance).toBeVisible()
+  await notification.getByRole("button", { name: "Dismiss", exact: true }).click()
+  await expect(notification).toHaveCount(0)
+  await expect(guidance).toBeVisible()
   const details = alert.locator("details")
   await expect(details).not.toHaveAttribute("open")
   await expect(details.locator("pre")).toBeHidden()
@@ -90,6 +93,7 @@ test("a response without a PTY ID fails visibly and retries through the same con
   )
   const dock = await openTerminal(page)
   await dock.getByRole("button", { name: "New terminal", exact: true }).click()
+  await expectTerminalFailureToast(page, { inlineRecovery: true })
   await expect(dock.getByRole("alert")).toContainText("Could not start the terminal")
   await expect(dock.getByRole("alert").locator("pre")).toBeHidden()
   await dock.getByRole("alert").locator("summary").click()
@@ -120,6 +124,7 @@ test("a late failure cannot set an error on a remounted cockpit pane", async ({ 
     .shift()!
     .fulfill({ status: 500, contentType: "application/json", body: JSON.stringify({ message: "late failure" }) })
   await failed
+  await expectTerminalFailureToast(page)
   await expect(dock.getByRole("status")).toContainText("No terminal is open in this workspace.")
   await expect(dock.getByRole("alert")).toHaveCount(0)
   await dock.getByRole("button", { name: "New terminal", exact: true }).click()
@@ -156,12 +161,16 @@ test("legacy fire-and-forget terminal creation remains handled and can be reques
   expect(app.errors).toEqual([])
 })
 
-async function expectTerminalFailureToast(page: Page) {
+async function expectTerminalFailureToast(page: Page, options?: { inlineRecovery: boolean }) {
   const notification = page.locator("[data-sonner-toast]").filter({ hasText: "Could not open a terminal" })
   await expect(notification.locator("[data-title]")).toHaveText("Could not open a terminal")
-  await expect(notification.locator("[data-description]")).toHaveText(
-    "Try again. If it keeps failing, check the server connection and Terminal shell in Settings.",
-  )
+  if (options?.inlineRecovery) {
+    await expect(notification.locator("[data-description]")).toHaveCount(0)
+    await expect(notification).not.toContainText(recovery)
+    return notification
+  }
+  await expect(notification.locator("[data-description]")).toHaveText(recovery)
+  return notification
 }
 
 async function openTerminal(page: Page) {

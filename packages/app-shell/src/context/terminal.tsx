@@ -28,6 +28,12 @@ export type LocalPTY = {
 
 export type TerminalCreateResult = { status: "created"; id: string } | { status: "failed"; error?: unknown }
 
+export type TerminalCreateOptions = {
+  focus?: boolean
+  /** Whether the initiating view can still show persistent recovery when creation fails. */
+  hasInlineRecovery?: () => boolean
+}
+
 const WORKSPACE_KEY = "__workspace__"
 const MAX_TERMINAL_SESSIONS = 20
 
@@ -156,7 +162,7 @@ function createWorkspaceTerminalSession(
   dir: string,
   scope: ServerScopeValue,
   legacySessionID?: string,
-  notifyFailure?: (action: "create" | "close", error: unknown) => void,
+  notifyFailure?: (action: "create" | "close", error: unknown, inlineRecovery?: boolean) => void,
   notifyFinished?: (title: string, exitCode: number) => void,
 ) {
   const location = { directory: sdk.directory }
@@ -347,7 +353,7 @@ function createWorkspaceTerminalSession(
       })
     },
     // Always fulfill: existing fire-and-forget callers must not gain unhandled rejections.
-    new(options?: { focus?: boolean }): Promise<TerminalCreateResult> {
+    new(options?: TerminalCreateOptions): Promise<TerminalCreateResult> {
       const nextNumber = pickNextTerminalNumber()
       const focusRequest = options?.focus ? requestFocus(undefined, true) : undefined
 
@@ -370,7 +376,7 @@ function createWorkspaceTerminalSession(
           const id = data?.id
           if (!id) {
             if (focusRequest !== undefined) cancelFocus(focusRequest)
-            notifyFailure?.("create", undefined)
+            notifyFailure?.("create", undefined, options?.hasInlineRecovery?.())
             return { status: "failed" }
           }
           const newTerminal = {
@@ -390,7 +396,7 @@ function createWorkspaceTerminalSession(
         .catch((error: unknown): TerminalCreateResult => {
           if (focusRequest !== undefined) cancelFocus(focusRequest)
           console.error("Failed to create terminal", error)
-          notifyFailure?.("create", error)
+          notifyFailure?.("create", error, options?.hasInlineRecovery?.())
           return { status: "failed", error }
         })
     },
@@ -541,7 +547,7 @@ export const { use: useTerminal, provider: TerminalProvider } = createSimpleCont
       }
     }
 
-    const notifyFailure = (action: "create" | "close", error: unknown) =>
+    const notifyFailure = (action: "create" | "close", error: unknown, inlineRecovery = false) =>
       showToast({
         variant: "error",
         title: language.t(
@@ -549,8 +555,12 @@ export const { use: useTerminal, provider: TerminalProvider } = createSimpleCont
         ),
         description:
           action === "create"
-            ? withServerReason(language.t("orchestra.dock.terminal.createRecovery"), error)
-            : error === undefined ? undefined : formatServerError(error, language.t),
+            ? inlineRecovery
+              ? undefined
+              : withServerReason(language.t("orchestra.dock.terminal.createRecovery"), error)
+            : error === undefined
+              ? undefined
+              : formatServerError(error, language.t),
       })
 
     const notifyFinished = (command: string, exitCode: number) => {
@@ -601,7 +611,7 @@ export const { use: useTerminal, provider: TerminalProvider } = createSimpleCont
       ready: () => workspace().ready(),
       all: () => workspace().all(),
       active: () => workspace().active(),
-      new: (options?: { focus?: boolean }) => workspace().new(options),
+      new: (options?: TerminalCreateOptions) => workspace().new(options),
       update: (pty: Partial<LocalPTY> & { id: string }) => workspace().update(pty),
       trim: (id: string) => workspace().trim(id),
       trimAll: () => workspace().trimAll(),

@@ -36,17 +36,22 @@ export function OrchestraEvidenceTerminal(props: { takeover: boolean }) {
     if (state.creating) return
     const attempt = ownership.capture()
     setState({ creating: true, creationError: undefined })
-    void terminal.new({ focus: true }).then((result) =>
-      attempt.run(() => {
-        setState({
-          creating: false,
-          creationError:
-            result.status === "failed"
-              ? errorMessage(result.error, language.t("error.chain.unknown")) || language.t("error.chain.unknown")
-              : undefined,
-        })
-      }),
-    )
+    void terminal
+      .new({
+        focus: true,
+        hasInlineRecovery: () => attempt.current() && !owner.terminal.opened() && !state.error && !active(),
+      })
+      .then((result) =>
+        attempt.run(() => {
+          setState({
+            creating: false,
+            creationError:
+              result.status === "failed"
+                ? errorMessage(result.error, language.t("error.chain.unknown")) || language.t("error.chain.unknown")
+                : undefined,
+          })
+        }),
+      )
   }
 
   return (
