@@ -11,6 +11,10 @@ on:
         description: Optional earlier run that packaged the specified commit
         required: false
         type: string
+      expect_bundled_cli:
+        description: Require the owned server to start from the packaged Mac executable
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -80,11 +84,12 @@ jobs:
         env:
           SOURCE_SHA: ${{ inputs.source_sha }}
           REUSED_RUN: ${{ inputs.reuse_packaged_run }}
+          EXPECT_BUNDLED_CLI: ${{ inputs.expect_bundled_cli }}
         run: |
           cd "$RUNNER_TEMP/activity-monitor"
           cat > .activity-mac-proof.ts <<'TS'
           import assert from "node:assert/strict"
-          import { existsSync, mkdirSync } from "node:fs"
+          import { existsSync, mkdirSync, realpathSync } from "node:fs"
           import { basename, join } from "node:path"
 
           const evidence = process.cwd()
@@ -130,7 +135,7 @@ jobs:
           const started = performance.now()
           const startedEpoch = Date.now()
           const desktop = Bun.spawn([build.executable, `--remote-debugging-port=${port}`, "--remote-debugging-address=127.0.0.1", "--lang=en-US"], {
-            env: { ...process.env, TMPDIR: desktopTemp, ORCHESTRA_TEST_ONBOARDING: "1", ORCHESTRA_DISABLE_MODELS_FETCH: "1" },
+            env: { ...process.env, TMPDIR: desktopTemp, ORCHESTRA_TEST_ONBOARDING: "1", ORCHESTRA_DISABLE_MODELS_FETCH: "1", ORCHESTRA_DESKTOP_STARTUP_TRACE: "1" },
             stdout: "inherit", stderr: "inherit",
           })
           async function desktopRss() {
@@ -257,11 +262,34 @@ jobs:
                 }
               })
               assert.doesNotMatch(mainLog, /v2 CLI command started/)
+              if (process.env.EXPECT_BUNDLED_CLI === "true") {
+                const owned = mainLog.split(/\n(?=\[)/).find((entry) => /\[info\]\s+owned serve starting\b/.test(entry))
+                const packagedCli = join(build.resources, "cli", basename(binary.file))
+                assert.ok(owned?.includes(packagedCli) || owned?.includes(realpathSync(packagedCli)), "Owned server did not launch from the packaged CLI")
+              }
               const phaseMs = Object.fromEntries(mainLog.split("\n").flatMap((line) => {
                 const match = /^\[([^\]]+)\] \[info\]\s+(app starting|native app ready|owned sidecar acquisition started|sidecar connection started|v2 CLI executable resolved|owned serve starting|owned sidecar authenticated|server ready)\b/.exec(line)
                 return match ? [[match[2], Date.parse(match[1]) - startedEpoch]] : []
               }))
               console.log("Desktop startup phases (ms from launch)", JSON.stringify(phaseMs))
+              async function readChildPhases() {
+                const phases: Record<string, number> = {}
+                for await (const path of new Bun.Glob("orchestra-onboarding-*/desktop/logs/*/server.log").scan({ cwd: desktopTemp, absolute: true })) {
+                  const log = await Bun.file(path).text()
+                  for (const match of log.matchAll(/orchestra-desktop-startup (\{[^}\r\n]+\})/g)) {
+                    const receipt = JSON.parse(match[1]) as { phase: string; epochMs: number }
+                    phases[receipt.phase] = receipt.epochMs - startedEpoch
+                  }
+                }
+                return phases
+              }
+              const childStartupMs = process.env.EXPECT_BUNDLED_CLI === "true"
+                ? await waitFor("owned CLI startup phases", async () => {
+                    const phases = await readChildPhases()
+                    return Number.isFinite(phases["bun-entry"]) && Number.isFinite(phases["listener-ready"]) ? phases : undefined
+                  }, 5_000)
+                : await readChildPhases()
+              console.log("Owned CLI startup phases (ms from launch)", JSON.stringify(childStartupMs))
               const authenticatedMs = Number(phaseMs["owned sidecar authenticated"] ?? phaseMs["server ready"])
               console.log("Packaged Mac used only its owned server launch for version and readiness")
               if (expanded === "false") await click("Extensions toggle", extensions)
@@ -313,7 +341,7 @@ jobs:
               const picture = await send<{ data: string }>("Page.captureScreenshot", { format: "png", captureBeyondViewport: false })
               await Bun.write(join(evidence, "monitor-mac-cache.png"), Buffer.from(picture.data, "base64"))
               const versionMs = await verifyCli()
-              await Bun.write(join(evidence, "mac-first-use.json"), JSON.stringify({ source: build.sourceSHA, archiveBytes, phaseMs, versionMs, sidebarReadyMs, authenticatedMs, monitorReadyMs, peakStartupRssKiB, monitorRssKiB, hostCPU, separateVersionProbe: false, cacheBytes: reading.observedBytes, state: reading.state, entries: reading.entries, issueCount: reading.issueCount, requests: requests.map((entry) => `${entry.request.method} ${entry.path}`) }, null, 2))
+              await Bun.write(join(evidence, "mac-first-use.json"), JSON.stringify({ source: build.sourceSHA, archiveBytes, phaseMs, childStartupMs, versionMs, sidebarReadyMs, authenticatedMs, monitorReadyMs, peakStartupRssKiB, monitorRssKiB, hostCPU, separateVersionProbe: false, cacheBytes: reading.observedBytes, state: reading.state, entries: reading.entries, issueCount: reading.issueCount, requests: requests.map((entry) => `${entry.request.method} ${entry.path}`) }, null, 2))
               console.log(`Packaged application archive is ${archiveBytes} bytes`)
               console.log(`Packaged Desktop sidebar ready in ${sidebarReadyMs} ms and cache returned ${reading.observedBytes} B (${reading.state}, ${reading.entries} entries, ${reading.issueCount} gaps)`)
               assert.ok(monitorReadyMs <= 5000, `Monitor click to live data exceeded 5 seconds (${monitorReadyMs} ms)`)
