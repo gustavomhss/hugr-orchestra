@@ -1,4 +1,5 @@
 name: SOL native ChatGPT plan host
+# Continue exact native Session after the durable five-finding review at seq4558.
 # Continue the original Session after the rejected work-card recording on run 46312050495.
 on:
   push:
