@@ -4,6 +4,8 @@
 The SSH helper is invoked as: HELPER RUN_ID 'one remote shell command'.
 Create DIRECTORY/stop-checkpoints to stop between operations or during the wait.
 --once retries until one checkpoint is locally durable and remotely acknowledged.
+Continuous watching stops after its lifetime or consecutive-failure limit; these
+technical stops never cancel an operation in progress or certify qualification.
 Only the remote save command reads the databases. This process receives ciphertext
 and the public receipt, and never reads an age identity or provider credentials.
 """
@@ -256,6 +258,8 @@ def arguments():
     parser.add_argument("--directory", required=True, type=Path)
     parser.add_argument("--recipient", required=True)
     parser.add_argument("--interval-seconds", type=int, default=180)
+    parser.add_argument("--max-runtime-seconds", type=int, default=21600)
+    parser.add_argument("--max-consecutive-failures", type=int, default=3)
     parser.add_argument("--once", action="store_true")
     parser.add_argument("--technical-state", choices=STATES, default="running")
     parser.add_argument("--session-id", default="ses_ddcdd167effe1eV28PIu3oGtEJ")
@@ -268,7 +272,9 @@ def arguments():
             or not re.fullmatch(r"age1[a-z0-9]{58}", args.recipient)
             or not re.fullmatch(r"[0-9a-f]{40}", args.project_id)
             or not re.fullmatch(r"[A-Za-z0-9_]{1,160}", args.session_id)
-            or not 1 <= args.interval_seconds <= 86400):
+            or not 1 <= args.interval_seconds <= 86400
+            or not 1 <= args.max_runtime_seconds <= 86400
+            or not 1 <= args.max_consecutive_failures <= 100):
         raise OperatorError("invalid_arguments")
     remote = PurePosixPath(args.remote_root)
     if (not remote.is_absolute() or str(remote) == "/" or ".." in remote.parts
@@ -295,8 +301,13 @@ def main():
             raise OperatorError("operator_already_running")
         stop = args.directory / STOP_NAME
         pending = None
+        failures = 0
+        runtime_deadline = time.monotonic() + args.max_runtime_seconds
         emit("started")
         while not stop.exists():
+            if not args.once and time.monotonic() >= runtime_deadline:
+                emit("technical_stop_runtime_limit", pending)
+                return 2
             delay = min(args.interval_seconds, 30)
             try:
                 if pending is None:
@@ -307,14 +318,22 @@ def main():
                 receive(args, pending)
                 emit("durable_acknowledged", pending)
                 pending = None
+                failures = 0
                 if args.once:
                     return 0
                 delay = args.interval_seconds
             except OperatorError as error:
+                failures += 1
                 emit(str(error), pending)
             except (OSError, subprocess.SubprocessError, ValueError, TypeError, KeyError):
+                failures += 1
                 emit("operation_retry", pending)
+            if not args.once and failures >= args.max_consecutive_failures:
+                emit("technical_stop_consecutive_failures", pending)
+                return 2
             deadline = time.monotonic() + delay
+            if not args.once:
+                deadline = min(deadline, runtime_deadline)
             while not stop.exists() and time.monotonic() < deadline:
                 time.sleep(min(1, max(0, deadline - time.monotonic())))
         emit("stopped")
