@@ -64,24 +64,38 @@ it.live("the installed Orchestra judge sends the exact SOL ballot and requires i
     })
 
     const requests: LLMRequest[] = []
+    const unexpected = () => Effect.die("Unexpected call at the installed judge fixture boundary")
     const installed = AppNodeBuilder.build(LayerNode.group([Relay.node, GitCli.node]), [
       [Global.node, Global.layerWith({ home: fixture.path, config,
         data: path.join(fixture.path, "data"), cache: path.join(fixture.path, "cache") })],
       [Location.node, Layer.succeed(Location.Service, Location.Service.of({ directory, project: { id: project, directory } }))],
       [Integration.node, Layer.mock(Integration.Service, {
         connection: {
-          active: (integration: Integration.ID) => Effect.sync(() => {
+          active: (integration) => Effect.sync(() => {
             expect(integration).toBe(Integration.ID.make("openai"))
             return connection
           }),
-          resolve: (selected: Parameters<Integration.Interface["connection"]["resolve"]>[0]) => Effect.sync(() => {
+          resolve: (selected) => Effect.sync(() => {
             expect(selected).toEqual(connection)
             return oauth
           }),
-        } as Integration.Interface["connection"],
+          key: unexpected,
+          oauth: unexpected,
+          update: unexpected,
+          remove: unexpected,
+          disconnect: unexpected,
+        },
+        attempt: { ownedBy: unexpected, status: unexpected, complete: unexpected, cancel: unexpected },
       })],
       [Catalog.node, Layer.mock(Catalog.Service, {
-        model: { available: () => Effect.succeed([model]) } as Catalog.Interface["model"],
+        provider: { get: unexpected, all: unexpected, available: unexpected },
+        model: {
+          available: () => Effect.succeed([model]),
+          get: unexpected,
+          all: unexpected,
+          default: unexpected,
+          small: unexpected,
+        },
       })],
       [LayerNodePlatform.llmClient, Layer.succeed(LLMClient.Service, LLMClient.Service.of({
         prepare: () => Effect.die("The judge generates one verdict request"),
@@ -94,6 +108,7 @@ it.live("the installed Orchestra judge sends the exact SOL ballot and requires i
               id: "fixture-verdict", name: "submit_verdict", input: { verdict: "pass", reason: "Synthetic verdict." },
             }),
             LLMEvent.stepFinish({ index: 0, reason: "tool-calls" }),
+            LLMEvent.finish({ reason: "tool-calls" }),
           ])!
         }),
       }))],
@@ -137,8 +152,8 @@ it.live("the installed Orchestra judge sends the exact SOL ballot and requires i
       expect(yield* check).toMatchObject({ outcome: "check", wp: "acceptance.verify", failing: [] })
       expect(requests).toHaveLength(1)
       const observed = requests[0]!
-      expect(observed.model.id).toBe(id)
-      expect(observed.model.provider).toBe(ProviderV2.ID.openai)
+      expect(String(observed.model.id)).toBe("gpt-6.2-sol")
+      expect(String(observed.model.provider)).toBe("openai")
       expect(observed.model.route.endpoint.baseURL).toBe(Siwc.resource)
       expect(observed.model.route.defaults.providerOptions?.openai).toMatchObject({
         reasoningEffort: variant, chatGPTPlan: true, store: false,
