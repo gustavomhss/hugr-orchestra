@@ -305,13 +305,14 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
                 diff: diff.value, commands: [...commandResults],
               }
 
-              const contextFile = path.join(directory, publishedJudge.context[2])
-              const hidden = path.join(root, "missing-judge-context.fixture")
-              const denied = yield* Effect.acquireUseRelease(
-                Effect.promise(() => rename(contextFile, hidden)),
-                () => native.judge(input),
-                () => Effect.promise(() => rename(hidden, contextFile)),
-              )
+              const denied = yield* native.judge({
+                ...input,
+                worktree: {
+                  ...input.worktree,
+                  paths: input.worktree.paths.map((file) =>
+                    file === publishedJudge.context[2] ? file + ".missing" : file),
+                },
+              })
               expect(denied).toMatchObject({ verdict: "fail", available: false, reason: expect.stringContaining("worktree evidence is missing") })
               expect(providerCalls).toHaveLength(0)
               calls.judges.push(input.criterion)
