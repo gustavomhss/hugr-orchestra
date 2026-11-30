@@ -317,6 +317,8 @@ import type {
   AtlasIndexOutput,
   AtlasMineInput,
   AtlasMineOutput,
+  AtlasGenesisKnowledgeInput,
+  AtlasGenesisKnowledgeOutput,
   ConfigGetOutput,
   ConfigUpdateInput,
   ConfigUpdateOutput,
@@ -2824,6 +2826,18 @@ export function make(options: ClientOptions) {
             path: `/api/atlas/mine`,
             query: { location: input["location"] },
             body: { providerID: input["providerID"], modelID: input["modelID"], ceiling: input["ceiling"] },
+            successStatus: 200,
+            declaredStatuses: [503, 400, 401],
+            empty: false,
+          },
+          requestOptions,
+        ),
+      genesisKnowledge: (input?: AtlasGenesisKnowledgeInput, requestOptions?: RequestOptions) =>
+        request<AtlasGenesisKnowledgeOutput>(
+          {
+            method: "GET",
+            path: `/api/atlas/genesis/knowledge`,
+            query: { location: input?.["location"] },
             successStatus: 200,
             declaredStatuses: [503, 400, 401],
             empty: false,

@@ -25,6 +25,10 @@ function data(inner: (body: unknown) => void) {
 export const atlasScenarios: Scenario[] = [
   // V2: the same routes in the requested Location, each answer wrapped with that Location.
   http.protected.get("/api/atlas/snapshot", "v2.atlas.snapshot").json(200, data(empty), "status"),
+  http.protected.get("/api/atlas/genesis/knowledge", "v2.atlas.genesisKnowledge").json(200, data((value) => {
+    object(value)
+    check(value.kind === "not-configured", "a server without a Genesis knowledge index should answer not configured")
+  }), "status"),
   http.protected
     .get("/api/atlas/reasoning/{id}", "v2.atlas.reasoning")
     .at((ctx) => ({ path: route("/api/atlas/reasoning/{id}", { id: "abc" }), headers: ctx.headers() }))

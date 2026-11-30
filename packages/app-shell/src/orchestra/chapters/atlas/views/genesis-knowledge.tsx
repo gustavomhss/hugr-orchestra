@@ -1,0 +1,104 @@
+import { createMemo, createSignal, For, Show, type JSX } from "solid-js"
+import { useLanguage } from "@/context/language"
+import { useAtlas } from "../atlas-context"
+import { atlasHref } from "../atlas-route"
+import { Seven } from "../kit/controls"
+import { num } from "../kit/format"
+import { AtlasLink } from "../kit/text"
+
+export function GenesisKnowledgeStatus(props: { fallback: JSX.Element }) {
+  const atlas = useAtlas()
+  const language = useLanguage()
+  const count = () => {
+    const result = atlas.genesisKnowledge.loading ? undefined : atlas.genesisKnowledge()
+    return result?.kind === "knowledge" ? result.documents.length : undefined
+  }
+  return (
+    <>
+      <Show when={count()} fallback={props.fallback}>
+        {(total) => (
+          <h1>
+            <AtlasLink href={atlasHref("explore")}>
+              {language.t("orchestra.atlas.genesis.knowledge.count", { count: num(total()) })}
+            </AtlasLink>
+          </h1>
+        )}
+      </Show>
+      <Show when={atlas.genesisKnowledge.loading}>
+        <p role="status">{language.t("orchestra.atlas.genesis.knowledge.loading")}</p>
+      </Show>
+      <Show when={!atlas.genesisKnowledge.loading && atlas.genesisKnowledge()?.kind === "unavailable"}>
+        <p role="status">{language.t("orchestra.atlas.genesis.knowledge.unavailable")}</p>
+      </Show>
+    </>
+  )
+}
+
+export function GenesisKnowledgeResults(props: { query: string }) {
+  const atlas = useAtlas()
+  const language = useLanguage()
+  const knowledge = () => {
+    const result = atlas.genesisKnowledge.loading ? undefined : atlas.genesisKnowledge()
+    return result?.kind === "knowledge" ? result : undefined
+  }
+  const indexed = createMemo(() => knowledge()?.documents.map((document) => ({
+    document,
+    search: [document.title, document.key, document.scope, document.text, ...document.inputs.map((input) => input.key)]
+      .join("\n")
+      .toLowerCase(),
+  })) ?? [])
+  const matches = createMemo(() => indexed().filter((item) => !props.query || item.search.includes(props.query)))
+  return (
+    <Show when={knowledge()} keyed>
+      {(active) => (
+        <section class="at-panel">
+          <header class="at-panel-head">
+            <h3>{language.t("orchestra.atlas.genesis.knowledge.count", { count: num(matches().length) })}</h3>
+          </header>
+          <Seven id="genesis-knowledge" rows={matches()} first={12}>
+            {({ document }) => {
+              const [open, setOpen] = createSignal(false)
+              return (
+                <details class="at-panel" onToggle={(event) => setOpen(event.currentTarget.open)}>
+                  <summary>{document.title} · <code>{document.key}</code></summary>
+                  <Show when={open()}>
+                    <div class="at-reasoning">
+                      <h4>{language.t("orchestra.atlas.genesis.knowledge.origin")}</h4>
+                      <dl>
+                        <dt>Genesis ROOT</dt><dd><code>{active.generation}</code></dd>
+                        <dt>Scope · L{document.layer}</dt><dd><code>{document.scope}</code></dd>
+                        <dt>Manifest</dt><dd><code>{document.manifest}</code></dd>
+                        <dt>Artifact</dt><dd><code>{document.artifact}</code></dd>
+                        <dt>Result</dt><dd><code>{document.result}</code></dd>
+                        <dt>Body</dt><dd><code>{document.body}</code></dd>
+                        <dt>Receipt</dt><dd><code>{document.receipt}</code></dd>
+                        <dt>Reviews</dt>
+                        <dd><For each={document.reviews}>{(review) => <div><code>{review}</code></div>}</For></dd>
+                      </dl>
+                      <p>{document.authority}</p>
+                      <ul><For each={document.evidence}>{(evidence) => <li>{evidence}</li>}</For></ul>
+                      <details>
+                        <summary>{language.t("orchestra.atlas.genesis.knowledge.inputs")}</summary>
+                        <ul>
+                          <For each={document.inputs}>
+                            {(input) => <li><code>{input.key}</code> · <code>{input.version}</code></li>}
+                          </For>
+                        </ul>
+                      </details>
+                      <h4>{language.t("orchestra.atlas.genesis.knowledge.limits")}</h4>
+                      <ul><For each={document.gaps}>{(gap) => <li>{gap}</li>}</For></ul>
+                      <pre style={{ "white-space": "pre-wrap", "overflow-wrap": "anywhere" }}>{document.text}</pre>
+                    </div>
+                  </Show>
+                </details>
+              )
+            }}
+          </Seven>
+          <Show when={matches().length === 0}>
+            <div class="at-band-empty">{language.t("orchestra.atlas.explore.nothing")}</div>
+          </Show>
+        </section>
+      )}
+    </Show>
+  )
+}

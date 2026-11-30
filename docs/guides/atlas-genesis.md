@@ -138,3 +138,16 @@ predecessor's mounts. The selection contains `kind: "genesis-root-generation"`, 
 `runtime_revision`, `parent` (the current generation hash or `null`) and `domains` (the five mount identities without
 their paths, in S1–S5 order). The selector reuses governed manifests and returns a nonzero status when a
 manifest is unavailable or the predecessor has changed.
+
+## Browse approved Genesis knowledge in Desktop
+
+For a project with Atlas set up, an operator can attach an index exported from the configured active generation. **Atlas → Home** shows how many
+approved documents are available. In **Explore**, search by title, artifact key, source path or wording in the
+original documents. Open a result to see its original text, evidence limits, source versions, manifest, receipt
+and reviewer evidence. Code facts still use the repository's fact index.
+
+After verifying the active generation with `generation-read`, run
+`bun modules/atlas/scripts/export-genesis-knowledge.ts <desktop-config.json> <generation-readback.json> <index.json>`
+with absolute paths and an unused output file. Add the returned path and SHA-256 to the configured native reader
+as `knowledge: { path, sha256 }`. Keep the index and the operator-supplied digest local with the corpus. The reader checks the index digest
+and verifies it against the active generation before serving it. Export and pin a new index when changing the generation, then refresh Atlas.

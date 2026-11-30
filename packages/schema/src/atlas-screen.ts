@@ -85,6 +85,43 @@ export const AtlasTerritory = Schema.Struct({
   globs: Strings,
 }).annotate({ identifier: "AtlasTerritory" })
 
+export const AtlasGenesisDigest = Schema.String.check(Schema.isPattern(/^[0-9a-f]{64}$/))
+
+export const AtlasGenesisScope = Schema.Literals([
+  "orchestra.s1",
+  "orchestra.interfaces",
+  "orchestra.s3.agents",
+  "atlas-continuity-rag-genesis",
+  "s5-isolated-20261129",
+])
+
+export const AtlasGenesisKnowledge = Schema.Struct({
+  kind: Schema.Literal("knowledge"),
+  generation: AtlasGenesisDigest,
+  documents: Schema.Array(Schema.Struct({
+    scope: AtlasGenesisScope,
+    key: Schema.String,
+    title: Schema.String,
+    layer: Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 4 })),
+    manifest: AtlasGenesisDigest,
+    artifact: AtlasGenesisDigest,
+    result: AtlasGenesisDigest,
+    body: AtlasGenesisDigest,
+    authority: Schema.String,
+    receipt: AtlasGenesisDigest,
+    reviews: Schema.Array(AtlasGenesisDigest),
+    inputs: Schema.Array(Schema.Struct({ key: Schema.String, version: AtlasGenesisDigest })),
+    evidence: Strings,
+    gaps: Strings,
+    text: Schema.String,
+  })),
+}).annotate({ identifier: "AtlasGenesisKnowledge" })
+
+export const AtlasGenesisKnowledgeResult = Schema.Union([
+  Schema.Struct({ kind: Schema.Literal("not-configured") }),
+  AtlasGenesisKnowledge,
+]).annotate({ identifier: "AtlasGenesisKnowledgeResult" })
+
 export const AtlasSnapshot = Schema.Struct({
   state: Schema.Literal("ok"),
   project: Schema.String,

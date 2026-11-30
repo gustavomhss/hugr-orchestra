@@ -61,6 +61,7 @@
     "./aisdk": "./src/aisdk.ts",
     "./artifact-native-windows": "./src/artifact-native-windows.ts",
     "./atlas": "./src/atlas.ts",
+    "./atlas-genesis": "./src/atlas-genesis.ts",
     "./backend-toolkit": "./src/backend-toolkit/index.ts",
     "./backend-toolkit/manifest": "./src/backend-toolkit/manifest.ts",
     "./backend-toolkit/project-version": "./src/backend-toolkit/project-version.ts",

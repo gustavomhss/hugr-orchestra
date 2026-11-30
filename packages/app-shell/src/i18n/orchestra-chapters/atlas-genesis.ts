@@ -1,5 +1,12 @@
 // Copy owned by the Atlas genesis view (A27). Keys: orchestra.atlas.genesis.<name>, English verbatim from specs/atlas-ui/mock.
 export const ATLAS_GENESIS_COPY = {
+  "orchestra.atlas.genesis.knowledge.count": "{{count}} approved Genesis documents",
+  "orchestra.atlas.genesis.knowledge.loading": "Verifying the Genesis knowledge index…",
+  "orchestra.atlas.genesis.knowledge.unavailable": "Could not verify the Genesis knowledge index.",
+  "orchestra.atlas.genesis.knowledge.origin": "Original evidence and approval",
+  "orchestra.atlas.genesis.knowledge.inputs": "Source inputs and versions",
+  "orchestra.atlas.genesis.knowledge.limits": "Evidence limits",
+  "orchestra.atlas.genesis.knowledge.search": "Search facts and Genesis documents",
   "orchestra.atlas.genesis.how.det": "Code, no model",
   "orchestra.atlas.genesis.how.llm": "Model",
   "orchestra.atlas.genesis.how.you": "You",
@@ -229,6 +236,13 @@ export const ATLAS_GENESIS_COPY = {
 
 
 export const ATLAS_GENESIS_COPY_BR: Record<keyof typeof ATLAS_GENESIS_COPY, string> = {
+  "orchestra.atlas.genesis.knowledge.count": "{{count}} documentos aprovados do Genesis",
+  "orchestra.atlas.genesis.knowledge.loading": "Verificando o índice de conhecimento do Genesis…",
+  "orchestra.atlas.genesis.knowledge.unavailable": "Não foi possível verificar o índice de conhecimento do Genesis.",
+  "orchestra.atlas.genesis.knowledge.origin": "Evidência original e aprovação",
+  "orchestra.atlas.genesis.knowledge.inputs": "Fontes e versões",
+  "orchestra.atlas.genesis.knowledge.limits": "Limites da evidência",
+  "orchestra.atlas.genesis.knowledge.search": "Buscar fatos e documentos do Genesis",
   "orchestra.atlas.genesis.how.det": "Código, sem modelo",
   "orchestra.atlas.genesis.how.llm": "Modelo",
   "orchestra.atlas.genesis.how.you": "Você",
