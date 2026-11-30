@@ -102,5 +102,7 @@ function measure<T>(read: () => T) {
 
 function summarize(samples: readonly number[]) {
   const ordered = [...samples].sort((a, b) => a - b)
-  return { count: ordered.length, min: ordered[0] ?? null, median: ordered.length ? ordered[Math.floor(ordered.length / 2)] : null, max: ordered.at(-1) ?? null }
+  const middle = Math.floor(ordered.length / 2)
+  const median = ordered.length === 0 ? null : ordered.length % 2 ? ordered[middle] : (ordered[middle - 1] + ordered[middle]) / 2
+  return { count: ordered.length, min: ordered[0] ?? null, median, max: ordered.at(-1) ?? null }
 }

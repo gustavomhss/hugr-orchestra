@@ -87,6 +87,8 @@ export async function indexAtlasCorpus(directory: string, projectId: string) {
       artifact: fingerprints(directory, [".atlas/index.scip"])[0]!,
       manifestId: snapshot.readManifest.manifestId,
       operationDigest: snapshot.readOperation.operationDigest,
+      readManifest: snapshot.readManifest,
+      readOperation: snapshot.readOperation,
       extractorMetadata: snapshot.readManifest.index?.extractors ?? [],
       observedExternalEdge: edge,
       sourceRevisionAttestation: null,
