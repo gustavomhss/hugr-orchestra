@@ -31,6 +31,11 @@ read_git() {
   git --no-optional-locks --no-replace-objects "$@"
 }
 
+verifier_git() {
+  git --no-optional-locks -c core.autocrlf=false -c core.fsmonitor=false -c core.longpaths=true \
+    -c core.symlinks=true -c core.quotepath=false "$@"
+}
+
 canonical=/home/runner/work/hugr-orchestra/hugr-orchestra
 guard=d9785b747627c52e97b7647e94872973fb840c80
 source=packages/tui/src/util/error.ts
@@ -93,11 +98,7 @@ qualify_raw_blob() {
   local out=$scratch/controls/$name.stdout err=$scratch/controls/$name.stderr
   read_git init -q "$fixture"
   printf '%s\n' "$case_objects" > "$fixture/.git/objects/info/alternates"
-  read_git -C "$fixture" -c core.autocrlf=false -c advice.detachedHead=false checkout --quiet --detach "$case_head"
-  read_git -C "$fixture" config --local core.autocrlf true
-  # The production GitCli overrides core.autocrlf. Keep this path eligible for normalization
-  # even under that override, without changing the tracked .gitattributes or the pinned tree.
-  printf '%s text eol=lf\n' "$target" > "$fixture/.git/info/attributes"
+  verifier_git -C "$fixture" -c advice.detachedHead=false checkout --quiet --detach "$case_head"
   for revision in HEAD "$guard"; do
     [[ $(read_git -C "$fixture" rev-parse --verify "$revision:$target") == "$expected" &&
       $(read_git -C "$fixture" rev-parse --verify "$revision:$unchanged") == "$other_blob" ]] ||
@@ -105,24 +106,32 @@ qualify_raw_blob() {
   done
   [[ $(read_git -C "$fixture" hash-object --no-filters -- "$target") == "$expected" ]] ||
     fail "The disposable file does not start with original LF bytes: $target"
-  python3 - "$fixture/$target" <<'PY'
+
+  read_git -C "$fixture" config --local core.autocrlf true
+  # Let Git produce the valid CRLF checkout and record its stat data. An out-of-band rewrite
+  # can leave status reporting a size change even when the filtered content hash is unchanged.
+  # The path attribute preserves normalization even under GitCli's core.autocrlf=false override.
+  printf '%s text eol=crlf\n' "$target" > "$fixture/.git/info/attributes"
+  rm -- "$fixture/$target"
+  verifier_git -C "$fixture" checkout-index --index -- "$target"
+  [[ $(verifier_git -C "$fixture" rev-parse --verify ":$target") == "$expected" ]] ||
+    fail "The index must retain the original object after CRLF checkout: $target"
+  read_git -C "$fixture" cat-file blob "$expected" | python3 -c '
 from pathlib import Path
 import sys
 
-file = Path(sys.argv[1])
-raw = file.read_bytes()
-if b"\n" not in raw or b"\r" in raw:
-    raise SystemExit("Expected the original LF-only file")
-file.write_bytes(raw.replace(b"\n", b"\r\n"))
-PY
+original = sys.stdin.buffer.read()
+if b"\n" not in original or b"\r" in original or Path(sys.argv[1]).read_bytes() != original.replace(b"\n", b"\r\n"):
+    raise SystemExit("Expected only LF-to-CRLF conversion of the original blob")
+' "$fixture/$target"
 
   checkout_status=$(read_git -C "$fixture" status --porcelain=v1 --untracked-files=all --ignore-submodules=none)
   [[ -z $checkout_status ]] || fail "The converted path must remain clean under normal Git status: $target"
-  checkout_status=$(read_git -C "$fixture" -c core.autocrlf=false status --porcelain=v1 --untracked-files=all --ignore-submodules=none)
+  checkout_status=$(verifier_git -C "$fixture" status --porcelain=v1 --untracked-files=all --ignore-submodules=none)
   [[ -z $checkout_status ]] || fail "The converted path must remain clean under the verifier's Git settings: $target"
   ordinary=$(read_git -C "$fixture" hash-object --path="$target" -- "$target")
-  filtered=$(read_git -C "$fixture" -c core.autocrlf=false hash-object --path="$target" -- "$target")
-  filtered_default=$(read_git -C "$fixture" -c core.autocrlf=false hash-object -- "$target")
+  filtered=$(verifier_git -C "$fixture" hash-object --path="$target" -- "$target")
+  filtered_default=$(verifier_git -C "$fixture" hash-object -- "$target")
   raw=$(read_git -C "$fixture" hash-object --no-filters -- "$target")
   [[ $ordinary == "$expected" && $filtered == "$expected" && $filtered_default == "$expected" && $raw != "$expected" &&
     $(read_git -C "$fixture" hash-object --no-filters -- "$unchanged") == "$other_blob" ]] ||
