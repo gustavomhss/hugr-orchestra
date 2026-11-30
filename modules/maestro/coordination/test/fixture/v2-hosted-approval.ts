@@ -43,7 +43,12 @@ const setup = Effect.fn("HostedApprovalFixture.setup")(function* (directory: str
   const fs = yield* FSUtil.Service
   const skills = yield* SkillV2.Service
   const agents = yield* AgentV2.Service
-  const fault: { duringWorkflow?: Effect.Effect<void>; duringContextRead?: Effect.Effect<void> } = {}
+  const fault: {
+    duringWorkflow?: Effect.Effect<void>
+    duringContextRead?: Effect.Effect<void>
+    afterWorkflowRead?: Effect.Effect<void>
+    afterProtectedRender?: Effect.Effect<void>
+  } = {}
   const approvalGit: GitCli.Interface = {
     ...git,
     run: (args, options) => Effect.suspend(() => {
@@ -132,7 +137,8 @@ const setup = Effect.fn("HostedApprovalFixture.setup")(function* (directory: str
   const projectID = Project.ID.global
   // The store is fixture-owned, outside the clean checkout, and never uses the live Relay data directory.
   const publication = options.realPublication ? yield* Effect.gen(function* () {
-    const authoring = yield* AuthoringStore.open(path.join(receipts, "authoring"), projectID)
+    const authoringDirectory = path.join(receipts, "authoring")
+    const authoring = yield* AuthoringStore.open(authoringDirectory, projectID)
     const saved = yield* authoring.save({ body: yield* AuthoringGraph.project("Synthetic approval publication", {
       retry_budget: 0,
       work_packages: [{ id: "work", instructions: "Perform synthetic fixture work.",
@@ -140,12 +146,14 @@ const setup = Effect.fn("HostedApprovalFixture.setup")(function* (directory: str
     }) })
     yield* authoring.publish(saved.id, saved.versionId)
     const port: RelayWorkflowBinding.PublicationPort = {
-      projectID, use: (read) => read(authoring), skills: () => Effect.die("Fixture has no selected skills"),
+      projectID, use: (read) => read(authoring),
+      protect: (read) => AuthoringStore.protect(authoringDirectory, projectID, read),
+      skills: () => Effect.die("Fixture has no selected skills"),
     }
     const acquired = yield* RelayWorkflowBinding.acquire({
       port, projectID, documentID: saved.id, parameters: { SOL_GUARD_BASE: base }, writePaths: ["source.ts", "test.ts"],
     })
-    return { authoring, port, acquired, documentID: saved.id }
+    return { authoring, authoringDirectory, port, acquired, documentID: saved.id }
   }) : undefined
   const field = { value: "Ship the fixture", source: "maestro" as const }
   const plan = {
@@ -210,10 +218,20 @@ const setup = Effect.fn("HostedApprovalFixture.setup")(function* (directory: str
 
   const definition = MaestroApprovalTools.tools({
     services, gate: MaestroToolGate.make(agents, MaestroSeats.make(["backend", "lucy"])),
+    // The legacy fault-hook fixture has synthetic publication authority only. Real-publication controls use SQLite.
+    protectWorkflow: (_session, revisionID, effect) => publication
+      ? Effect.gen(function* () {
+        const revision = yield* GovernanceRecordsV2.readWorkflowRevision(database.db, revisionID)
+        return yield* RelayWorkflowBinding.protect(publication.port, revision.workflowBinding,
+          effect.pipe(Effect.tap(() => Effect.suspend(() => fault.afterProtectedRender ?? Effect.void))))
+      }).pipe(Effect.mapError((error) => error instanceof RelayWorkflowBinding.Held
+        ? MaestroToolGate.hold(error.reason, error.detail ?? error.reason) : error))
+      : effect,
     verifyWorkflow: (_session, revisionID) => publication
       ? Effect.gen(function* () {
         const revision = yield* GovernanceRecordsV2.readWorkflowRevision(database.db, revisionID)
-        return yield* RelayWorkflowBinding.revalidate(publication.port, revision.workflowBinding)
+        yield* RelayWorkflowBinding.revalidate(publication.port, revision.workflowBinding)
+        yield* Effect.suspend(() => fault.afterWorkflowRead ?? Effect.void)
       }).pipe(Effect.catchTag("RelayWorkflow.Held", (held) =>
         Effect.fail(MaestroToolGate.hold(held.reason, held.detail ?? held.reason))))
       : Effect.suspend(() => fault.duringWorkflow ?? Effect.void),

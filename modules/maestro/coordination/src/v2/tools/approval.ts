@@ -71,7 +71,15 @@ const PresentationInput = Schema.Struct({
 
 const RecordOutput = Schema.Struct({ status: Schema.String, approvalMessageID: Schema.String, text: Schema.String })
 
-export function tools(input: { readonly services: MaestroChainTools.Services; readonly gate: MaestroToolGate.Gate; readonly verifyWorkflow: (session: NonNullable<Effect.Success<ReturnType<SessionStore.Interface["get"]>>>, planRevisionID: string) => Effect.Effect<unknown, Tool.Failure> }) {
+type ApprovalSession = NonNullable<Effect.Success<ReturnType<SessionStore.Interface["get"]>>>
+
+export function tools(input: {
+  readonly services: MaestroChainTools.Services
+  readonly gate: MaestroToolGate.Gate
+  readonly verifyWorkflow: (session: ApprovalSession, planRevisionID: string) => Effect.Effect<unknown, Tool.Failure>
+  readonly protectWorkflow: <A, E, R>(session: ApprovalSession, planRevisionID: string,
+    effect: Effect.Effect<A, E, R>) => Effect.Effect<A, E | Tool.Failure, R>
+}) {
   const services = input.services
   return {
     [names.present]: Tool.make({
@@ -174,6 +182,8 @@ export function tools(input: { readonly services: MaestroChainTools.Services; re
               return yield* new Tool.Failure({
                 message: `Approval presentation context is stale: ${MaestroChainTools.STALE_CONTEXT_NEXT_STEP}`,
               })
+            // The last authenticated review read can await remote evidence. Recheck Git only after it settles.
+            if (scopedHosted) yield* requireCurrentReview
             if (workflowBinding)
               yield* WorkflowGitAuthority.check(services.atlas.git, {
                 worktree: review.artifact.worktree,
@@ -187,7 +197,6 @@ export function tools(input: { readonly services: MaestroChainTools.Services; re
               error.reason,
               "Hosted approval requires a clean checkout at the signed review's exact commit.",
             )))
-            if (scopedHosted) yield* requireCurrentReview
           })
           const validationHash = MaestroReviewRecords.hash(validation)
           const canonicalTaskHash = taskHash({
@@ -204,7 +213,7 @@ export function tools(input: { readonly services: MaestroChainTools.Services; re
             return yield* new Tool.Failure({
               message: "Approval presentation task hash does not match intent and durable evidence",
             })
-          const presentation = yield* presentApproval(services, {
+          const present = presentApproval(services, {
             sessionID: context.sessionID,
             assistantMessageID: context.assistantMessageID,
             callID: context.toolCallID,
@@ -227,7 +236,9 @@ export function tools(input: { readonly services: MaestroChainTools.Services; re
               .join("\n"),
             contextState: "CURRENT",
           }, assertCurrent, scopedHosted ? review.artifact.worktree : undefined)
-          return renderPresentation(presentation)
+          // The publication reservation includes SQL commit and render construction, not only an earlier read.
+          const render = present.pipe(Effect.map(renderPresentation))
+          return yield* (workflowBinding ? input.protectWorkflow(session, plan.id, render) : render)
         }),
     }),
     [names.record]: Tool.make({

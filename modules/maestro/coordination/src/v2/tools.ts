@@ -102,6 +102,14 @@ const layer = Layer.effectDiscard(
           gate,
           // The earlier runtime's presentation of a workflow plan: its publication still materializes the approved bytes and its
           // upstream author still attributes it.
+          protectWorkflow: (session, planRevisionID, effect) =>
+            Effect.gen(function* () {
+              const revision = yield* GovernanceRecordsV2.readWorkflowRevision(database.db, planRevisionID)
+              const port = yield* publication(session)
+              return yield* RelayWorkflowBinding.protect(port, revision.workflowBinding,
+                WorkflowAdmissionV2.upstream(services, revision).pipe(Effect.andThen(effect)))
+            }).pipe(Effect.mapError((error) => error instanceof RelayWorkflowBinding.Held
+              ? MaestroToolGate.hold(error.reason, error.detail ?? error.reason) : error)),
           verifyWorkflow: (session, planRevisionID) =>
             Effect.gen(function* () {
               const revision = yield* GovernanceRecordsV2.readWorkflowRevision(database.db, planRevisionID)

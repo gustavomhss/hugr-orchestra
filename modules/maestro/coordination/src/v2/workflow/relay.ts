@@ -64,6 +64,10 @@ export const publication = Effect.fn("WorkflowRelayV2.publication")(function* (
           })
         }),
       ),
+    protect: <A, E, R>(read: (store: Pick<AuthoringStore.Interface, "get" | "version" | "documents">) => Effect.Effect<A, E, R>) =>
+      AuthoringStore.protect(service.paths.root, placement.projectID, read).pipe(
+        Effect.catchDefect(() => Effect.fail(new RelayWorkflowBinding.Held({ reason: "WORKFLOW_PUBLICATION_ACQUISITION" }))),
+      ),
     use: <A, E>(read: (store: Pick<AuthoringStore.Interface, "get" | "version" | "documents">) => Effect.Effect<A, E>) =>
       Effect.scoped(
         Effect.gen(function* () {

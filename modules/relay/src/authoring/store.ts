@@ -71,7 +71,7 @@ export interface Interface {
 export class Service extends Context.Service<Service, Interface>()("@orchestra/relay/AuthoringStore") {}
 
 // Opens `<dataDir>/authoring.sqlite3` scoped to one workspace (WAL, foreign keys on); closing the scope closes it.
-export const open = (dataDir: string, workspaceID: string): Effect.Effect<Interface, never, Scope.Scope> =>
+const openStore = (dataDir: string, workspaceID: string, reserved: boolean): Effect.Effect<Interface, never, Scope.Scope> =>
   Effect.gen(function* () {
     // Acquire and release stay synchronous: an async step in a release is dropped when the fiber is interrupted.
     const db = yield* Effect.acquireRelease(
@@ -96,6 +96,11 @@ export const open = (dataDir: string, workspaceID: string): Effect.Effect<Interf
         "CREATE TABLE IF NOT EXISTS scopes(workspace TEXT, id TEXT, body TEXT NOT NULL, PRIMARY KEY(workspace,id))",
       )
     })
+
+    if (reserved) yield* Effect.acquireRelease(
+      Effect.sync(() => db.exec("BEGIN IMMEDIATE")),
+      () => Effect.sync(() => db.exec("ROLLBACK")),
+    )
 
     const row = <A>(table: "documents" | "versions" | "scopes", id: string): A => {
       const found = db.get<{ body: string }>(`SELECT body FROM ${table} WHERE workspace=? AND id=?`, workspaceID, id)
@@ -244,6 +249,20 @@ export const open = (dataDir: string, workspaceID: string): Effect.Effect<Interf
         }),
     } satisfies Interface
   })
+
+/** Opens the selected workspace; closing the caller's scope closes its connection. */
+export const open = (dataDir: string, workspaceID: string) => openStore(dataDir, workspaceID, false)
+
+/**
+ * A read-only snapshot on its own connection, with SQLite's write reservation held across asynchronous work.
+ * Other connections cannot publish, unpublish or alter the bound version until the callback settles.
+ */
+export const protect = <A, E, R>(
+  dataDir: string,
+  workspaceID: string,
+  read: (store: Pick<Interface, "get" | "version" | "documents">) => Effect.Effect<A, E, R>,
+) => Effect.scoped(openStore(dataDir, workspaceID, true).pipe(Effect.flatMap((store) =>
+  read({ get: store.get, version: store.version, documents: store.documents }))))
 
 export const layer = (dataDir: string, workspaceID: string) => Layer.effect(Service, open(dataDir, workspaceID))
 

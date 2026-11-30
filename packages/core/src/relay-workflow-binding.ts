@@ -33,6 +33,10 @@ export interface PublicationPort {
   readonly use: <A, E>(
     read: (store: Pick<AuthoringStore.Interface, "get" | "version" | "documents">) => Effect.Effect<A, E>,
   ) => Effect.Effect<A, E | Held>
+  /** Excludes authoring-store writers until the read-only callback settles; required at publication commit boundaries. */
+  readonly protect?: <A, E, R>(
+    read: (store: Pick<AuthoringStore.Interface, "get" | "version" | "documents">) => Effect.Effect<A, E, R>,
+  ) => Effect.Effect<A, E | Held, R>
   readonly skills: AuthoringGraph.SkillResolver
   readonly knowledge?: (reference: AtlasKnowledge.Reference, authorSessionID: string) => Effect.Effect<AtlasKnowledge.Anchor, Held>
   /** Host-check controls every workflow plan must end on; materialization appends them to the last work package. */
@@ -147,6 +151,16 @@ export const revalidate = Effect.fn("RelayWorkflowBinding.revalidate")(function*
     return yield* new Held({ reason: "WORKFLOW_KNOWLEDGE_DRIFT" })
   return current
 })
+
+/** Revalidate inside the publication's write reservation and retain it through the caller's commit or rendering. */
+export const protect = <A, E, R>(
+  port: PublicationPort,
+  expected: RelayArm.WorkflowDefinition,
+  effect: Effect.Effect<A, E, R>,
+): Effect.Effect<A, E | Held, R> => {
+  if (!port.protect) return Effect.fail(new Held({ reason: "WORKFLOW_PUBLICATION_PROTECTION_UNAVAILABLE" }))
+  return port.protect((store) => revalidate({ ...port, use: (read) => read(store) }, expected).pipe(Effect.andThen(effect)))
+}
 
 /**
  * What acquisition admits before it binds anything: a profile whose tools exist, a sprint that compiles with its skills,

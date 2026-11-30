@@ -1,6 +1,7 @@
 import { expect, test } from "bun:test"
 import { unlinkSync, writeFileSync } from "node:fs"
 import { readFile, unlink, writeFile } from "node:fs/promises"
+import { Database } from "bun:sqlite"
 import path from "node:path"
 import { Effect, Exit, Tracer } from "effect"
 import { RelayWorkflowBinding } from "@orchestra/core/relay-workflow-binding"
@@ -74,23 +75,23 @@ const exercise = Effect.fn("HostedApprovalFixture.exercise")(function* (fixture:
   expect(approvingReview).toMatchObject({ verdict: "APPROVE", hostedChecksDigest: exactDigest })
   if (!approvingReview || !("hostRound" in approvingReview)) return yield* Effect.die("fixture Standard review is missing")
   const { id: _, ...approval } = approvingReview
-  const observeLookups = (afterSecond?: () => void) => {
+  const observeLookups = (afterLookup?: () => void, lookup = 2) => {
     const lookedUp: unknown[] = []
     const tracer = Tracer.make({ span: (options) => new class extends Tracer.NativeSpan {
       override end(time: bigint, exit: Exit.Exit<unknown, unknown>) {
         super.end(time, exit)
         if (this.name !== "MaestroReviewRecords.findReview" || !Exit.isSuccess(exit)) return
         lookedUp.push(exit.value)
-        if (lookedUp.length === 2) afterSecond?.()
+        if (lookedUp.length === lookup) afterLookup?.()
       }
     }(options) })
     return { present: present.pipe(Effect.withTracer(tracer)), lookedUp }
   }
-  const rejectMissingGuard = (presentationCount: number) => Effect.gen(function* () {
-    // Remove the real object only when the post-workflow signed Standard APPROVE has been acquired.
-    const observed = observeLookups(() => unlinkSync(guardObject))
+  const rejectMissingGuard = (presentationCount: number, lookup = 2) => Effect.gen(function* () {
+    // Also remove it after the third (last) real authenticated APPROVE, which can await remote evidence.
+    const observed = observeLookups(() => unlinkSync(guardObject), lookup)
     expect((yield* Effect.flip(observed.present)).message).toContain("WORKFLOW_GUARD_BASE_UNAVAILABLE")
-    expect(observed.lookedUp).toEqual([approvingReview, approvingReview])
+    expect(observed.lookedUp).toEqual(Array.from({ length: lookup }, () => approvingReview))
     expect(yield* records).toHaveLength(presentationCount)
     expect(yield* GovernanceEvidenceV2.current(git, directory)).toEqual(current)
     expect(yield* Effect.promise(() => readFile(receiptFile))).toEqual(receiptBefore)
@@ -174,12 +175,14 @@ const exercise = Effect.fn("HostedApprovalFixture.exercise")(function* (fixture:
   )
 
   yield* rejectMissingGuard(0)
+  yield* rejectMissingGuard(0, 3)
   yield* rejectReviewSupersession(0)
   yield* rejectFinalLookupDrift(0)
   const rendered = yield* present
   expect(rendered.content).toEqual([{ type: "text", text: expect.stringContaining("Maestro plan approval") }])
   expect(yield* records).toHaveLength(1)
   yield* rejectMissingGuard(1)
+  yield* rejectMissingGuard(1, 3)
   yield* rejectReviewSupersession(1)
   yield* rejectFinalLookupDrift(1)
   expect(yield* present).toEqual(rendered)
@@ -298,4 +301,92 @@ test.skipIf(process.platform !== "linux")("native approval presents and replays 
     expect(yield* fixture.present).toEqual(rendered)
     expect(yield* fixture.records).toEqual(previous)
   }), { alternatePayload: true, alternateCard: true }))
+})
+
+test.skipIf(process.platform !== "linux")("native approval refuses publication withdrawal after its early workflow read at first use and replay", () => {
+  expectSpawn(import.meta.path)
+  return Effect.runPromise(withHostedApproval((fixture) => Effect.gen(function* () {
+    const publication = fixture.publication
+    if (!publication) return yield* Effect.die("real fixture publication is missing")
+    const review = yield* MaestroReviewRecords.findReview(fixture.services, fixture.sessionID, fixture.validationRecordID)
+    const receipt = yield* Effect.promise(() => readFile(fixture.receiptFile))
+    const refuseWithdrawal = (presentationCount: number) => Effect.gen(function* () {
+      const previous = yield* fixture.records
+      expect(previous).toHaveLength(presentationCount)
+      // Revalidate succeeds first. An actual authoring write then wins before the final reservation starts.
+      fixture.fault.afterWorkflowRead = publication.authoring.unpublish(publication.documentID).pipe(Effect.asVoid, Effect.orDie)
+      expect((yield* Effect.flip(fixture.present)).message).toContain("WORKFLOW_PUBLICATION_UNPUBLISHED")
+      delete fixture.fault.afterWorkflowRead
+      expect(yield* publication.authoring.get(publication.documentID)).toMatchObject({ active: false })
+      expect(yield* fixture.records).toEqual(previous)
+      expect(yield* GovernanceRecordsV2.readValidation(fixture.services.db, fixture.validationRecordID)).toEqual(fixture.validation)
+      expect(yield* MaestroReviewRecords.findReview(fixture.services, fixture.sessionID, fixture.validationRecordID)).toEqual(review)
+      expect(yield* Effect.promise(() => readFile(fixture.receiptFile))).toEqual(receipt)
+      expect(yield* GovernanceEvidenceV2.current(fixture.git, fixture.directory)).toEqual(fixture.current)
+      expect(yield* fixture.command("status", "--porcelain=v1", "--untracked-files=all")).toBe("")
+      yield* publication.authoring.publish(publication.documentID, publication.acquired.definition.publication.activeVersionID)
+    })
+    yield* refuseWithdrawal(0)
+    const rendered = yield* fixture.present
+    expect(rendered.content).toEqual([{ type: "text", text: expect.stringContaining("Maestro plan approval") }])
+    yield* refuseWithdrawal(1)
+    expect(yield* fixture.present).toEqual(rendered)
+    expect(yield* fixture.records).toHaveLength(1)
+  }), { realPublication: true }))
+})
+
+test.skipIf(process.platform !== "linux")("native approval excludes SQLite publication writers through the final transaction and render at first use and replay", () => {
+  expectSpawn(import.meta.path)
+  return Effect.runPromise(withHostedApproval((fixture) => Effect.gen(function* () {
+    const publication = fixture.publication
+    if (!publication) return yield* Effect.die("real fixture publication is missing")
+    const unsupported = RelayWorkflowBinding.protect({ ...publication.port, protect: undefined }, publication.acquired.definition,
+      Effect.die("An unprotected publication must never reach presentation"))
+    expect(yield* Effect.flip(unsupported)).toMatchObject({ reason: "WORKFLOW_PUBLICATION_PROTECTION_UNAVAILABLE" })
+    using writer = new Database(path.join(publication.authoringDirectory, "authoring.sqlite3"), { strict: true })
+    writer.run("PRAGMA busy_timeout=0")
+    const withdraw = writer.query("UPDATE documents SET body = json_set(body, '$.active', json('false'), '$.activeVersionId', NULL) WHERE workspace = ? AND id = ?")
+    const stages: string[] = []
+    const assertWriterExcluded = (stage: string) => {
+      // A distinct writable SQLite connection attempts the same publication state change as unpublish.
+      expect(() => withdraw.run(publication.acquired.definition.publication.projectID, publication.documentID)).toThrow(/database is locked/)
+      stages.push(stage)
+    }
+    const protectedPresentation = (mode: "first" | "replay") => Effect.gen(function* () {
+      const reviews: unknown[] = []
+      const tracer = Tracer.make({ span: (options) => new class extends Tracer.NativeSpan {
+        override end(time: bigint, exit: Exit.Exit<unknown, unknown>) {
+          super.end(time, exit)
+          if (this.name !== "MaestroReviewRecords.findReview" || !Exit.isSuccess(exit)) return
+          reviews.push(exit.value)
+          // The third signed lookup is inside the final native event transaction, before its commit.
+          if (reviews.length === 3) assertWriterExcluded(`${mode}:transaction`)
+        }
+      }(options) })
+      fixture.fault.afterProtectedRender = Effect.gen(function* () {
+        // The native event has committed and the actual presentation text has been constructed; protection remains held.
+        assertWriterExcluded(`${mode}:render`)
+        expect(yield* fixture.records).toHaveLength(1)
+        expect(yield* publication.authoring.get(publication.documentID)).toMatchObject({ active: true })
+      })
+      const rendered = yield* fixture.present.pipe(Effect.withTracer(tracer))
+      delete fixture.fault.afterProtectedRender
+      expect(reviews).toHaveLength(3)
+      expect(rendered.content).toEqual([{ type: "text", text: expect.stringContaining("Maestro plan approval") }])
+      return rendered
+    })
+    const rendered = yield* protectedPresentation("first")
+    const previous = yield* fixture.records
+    expect(yield* protectedPresentation("replay")).toEqual(rendered)
+    expect(yield* fixture.records).toEqual(previous)
+    expect(stages).toEqual(["first:transaction", "first:render", "replay:transaction", "replay:render"])
+    // The reservation is scoped to commit/render construction. A subsequent real authoring withdrawal succeeds.
+    yield* publication.authoring.unpublish(publication.documentID)
+    expect(yield* publication.authoring.get(publication.documentID)).toMatchObject({ active: false })
+    expect((yield* Effect.flip(fixture.present)).message).toContain("WORKFLOW_PUBLICATION_UNPUBLISHED")
+    expect(yield* fixture.records).toEqual(previous)
+    yield* publication.authoring.publish(publication.documentID, publication.acquired.definition.publication.activeVersionID)
+    expect(yield* fixture.present).toEqual(rendered)
+    expect(yield* fixture.records).toEqual(previous)
+  }), { realPublication: true }))
 })
