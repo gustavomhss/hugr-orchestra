@@ -335,7 +335,7 @@ export const coldReview = Effect.fn("WorkflowSettlementV2.coldReview")(function*
     return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_HOSTED_PACKAGE_CASES_MISSING", receiptID: code.id })
   if (!expectedCases || !samePackageCases(expectedCases, tests))
     return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_HOSTED_PACKAGE_CASE_ORACLE_MISMATCH", receiptID: code.id })
-  return { target, reviewID: code.id, hostedChecksDigest: proof.digest, tests: expectedCases }
+  return { target, reviewID: code.id, hostedChecksDigest: proof.digest, tests: expectedCases, baseSHA: code.data.artifact.baseSHA }
 })
 
 const legacyPlanValidation = Effect.fn("WorkflowSettlementV2.legacyPlanValidation")(function* (db: Db, binding: Binding) {

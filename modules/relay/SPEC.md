@@ -108,7 +108,9 @@ are recorded in their usual order without re-running the pregraded commands.
 
 The hosted caller can revalidate current review authority and keep custody around each blocking
 judge invocation. If authority is unavailable, the gate records `judge:unavailable(hosted-review)`
-as a failure on that control without invoking the judge. Checklist host checks still run in place.
+as a failure on that control without invoking the judge. The hosted blocking diff starts from the
+current code review's verified base commit even when the check is in the first gate. Checklist host
+checks still run in place.
 
 The opted-in `repo-guards` control requires the pinned guard runner's complete stdout report.
 A `BOOTSTRAP` fallback to checkout rules, a missing report, or truncated stdout fails the control

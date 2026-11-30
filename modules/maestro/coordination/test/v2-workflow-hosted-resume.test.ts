@@ -139,6 +139,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
   const commandResults: Array<{ readonly item: string; readonly exitCode: number }> = []
   const judgeEvidence: {
     readHead?: Effect.Effect<string>
+    unavailable?: "worktree" | "diff"
     observed?: {
       readonly head: string
       readonly worktree: JudgeConfig.WorktreeEvidence
@@ -253,11 +254,16 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
             const custody = yield* Effect.exit(WorkflowReceiptCustody.hold(directory, Effect.void))
             if (Exit.isSuccess(custody)) return yield* Effect.die("Expected custody over the judge invocation")
             expect(Cause.squash(custody.cause)).toMatchObject({ reason: "WORKFLOW_HOSTED_CUSTODY_BUSY" })
-            if (!input.worktree?.gitDiff || !judgeEvidence.readHead)
+            if (!input.worktree?.gitDiff || !judgeEvidence.readHead) {
+              judgeEvidence.unavailable = "worktree"
               return yield* Effect.die("The blocking judge requires the assembled worktree diff and HEAD")
+            }
             const evidence = yield* RelayJudge.readEvidence(directory, input.worktree).pipe(Effect.orDie)
             const diff = yield* input.worktree.gitDiff
-            if (Option.isNone(diff)) return yield* Effect.die("The assembled worktree diff is unavailable")
+            if (Option.isNone(diff)) {
+              judgeEvidence.unavailable = "diff"
+              return yield* Effect.die("The assembled worktree diff is unavailable")
+            }
             judgeEvidence.observed = {
               head: yield* judgeEvidence.readHead, worktree: input.worktree, files: evidence.files,
               diff: diff.value, commands: [...commandResults],
@@ -710,7 +716,15 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
         expect(settled.result).toMatchObject({ type: "error", value: expect.stringContaining("WORKFLOW_TRANSITION_GATE_FAIL") })
         expect(yield* current()).toMatchObject({ state: "active", position: previous.position, attempt: previous.attempt + 1 })
       } else {
-        expect(settled.result.type).not.toBe("error")
+        if (settled.result.type === "error") {
+          const reasons = typeof settled.result.value === "string"
+            ? settled.result.value.match(/\b(?:WORKFLOW|RUNNER)_[A-Z0-9_]+\b/g) ?? [] : []
+          const detail = {
+            reasons, commands: commandResults, packageProofs: (yield* verifiedPackages()).length,
+            judge: judgeEvidence.unavailable ?? (judgeEvidence.observed ? "recorded" : "not-invoked"),
+          }
+          return yield* Effect.die(`Expected the published guard Task to complete. ${JSON.stringify(detail)}`)
+        }
         expect(Schema.decodeUnknownSync(TaskTool.Output)(settled.output?.structured)).toMatchObject({
           sessionID: child.id, text: workerReply,
         })

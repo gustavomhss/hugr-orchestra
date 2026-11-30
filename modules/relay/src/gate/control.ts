@@ -33,6 +33,8 @@ export interface ChecklistInput {
   readonly commandFence?: { failed: boolean }
   // Hosted authority revalidation and custody around the actual blocking judge invocation.
   readonly withBlockingJudge?: BlockingJudgeBoundary
+  // The exact starting commit bound by the current hosted code review.
+  readonly blockingJudgeBaseRef?: string
 }
 
 /** One graded control, before the caller adds `ts`, `arm`, `wp`, `i`, `macro` and `kind`. */
@@ -291,7 +293,7 @@ const grade = (input: ChecklistInput, control: unknown, j: number) =>
     const judge = yield* JudgeConfig.Service
     const computeDiff = GateDiff.compute({
       workdir: input.workdir,
-      baseRef: input.baseRef,
+      baseRef: blocking ? input.blockingJudgeBaseRef ?? input.baseRef : input.baseRef,
       pathspec: scopePaths,
       worktreeEvidence: judge.requiresWorktreeEvidence,
     })

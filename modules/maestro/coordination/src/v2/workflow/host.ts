@@ -318,7 +318,8 @@ const layer = Layer.effect(
                 return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_PACKAGE_PROOF_ATTEMPT_CHANGED" })
               yield* WorkflowNativeJob.check({ run, job, attempt })
               yield* placement.verifyGit
-              const packet = { outcome: { status: "pass" as const, exitCode: 0 }, reviewID: identity.reviewID, digest: identity.hostedChecksDigest }
+              const packet = { outcome: { status: "pass" as const, exitCode: 0 }, reviewID: identity.reviewID,
+                digest: identity.hostedChecksDigest, baseSHA: passed.hosted.baseSHA }
               if (previous) {
                 const { reportSHA256, testCases, ...recorded } = previous
                 if (!isDeepStrictEqual(recorded, identity) || !WorkflowSettlementV2.samePackageCases(testCases, passed.hosted.tests))
@@ -376,6 +377,7 @@ const layer = Layer.effect(
                   agentID: bound.executionSessionID,
                   ...(packet ? {
                     skipJudgesAfterFailedCommand: true,
+                    blockingJudgeBaseRef: packet.baseSHA,
                     withBlockingJudge: (invoke) => WorkflowReceiptCustody.hold(placement.host.directory,
                       Effect.gen(function* () {
                         // Re-read the native approval in a single transaction. The wider checkout/receipt custody
