@@ -53,7 +53,7 @@ for (const scheme of ["dark", "light"] as const) {
     expect(await auditAccessibility(page, [sidebar])).toEqual([])
     await expectTabOrder(page, [sidebar], { trap: false })
     const results = await measureContrast(page, [...sidebarText, { name: "Home text", selector: home }])
-    // WIP marks belong to the development bundle; production must omit them entirely.
+    // Development-only markers are omitted entirely from the production bundle.
     if (production) await expect(page.locator('[data-slot="orchestra-nav-wip"]')).toHaveCount(0)
     if (!production) {
       await expect(

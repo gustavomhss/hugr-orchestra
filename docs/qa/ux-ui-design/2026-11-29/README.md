@@ -24,6 +24,30 @@ App-shell (including E2E) and session-UI typechecks passed. Canonical client gen
 
 The fresh integration benchmark pair is preserved in [recovery before](recovery-performance-before.json) and [recovery after](recovery-performance-after.json), with all raw records, [derived comparisons](recovery-performance-comparison.json) and [review limits](recovery-performance-review.md). It compares the recovered integration before the final extractions with the final product on the same dependency lock and benchmark harness. Historical after5 below remains a separate observation. The renewed full epic gate and merge receipt are authoritative on the linked PR; this snapshot does not claim their completion. Both new benchmark runs passed 18/18 executions, with zero retries and all 120 metric records. Streaming medians under artificial 30× CPU throttling were 51.4191/52.8984/65.1485 seconds before and 44.6523/42.9907/51.5425 seconds after. The new after is lower than its integration reference but 6.30–10.25% higher than historical after5; Azure/AWS runner and integration differences prevent a causal speedup or equivalence claim.
 
+## Integration repairs and final candidate — 2026-11-30
+
+The first renewed [full run 46476843744](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46476843744) ended with **98 jobs: 89 success, 6 failure, 2 cancelled and 1 conditional skip**. Its complete [failed receipt](recovery-full-gate-failed.json) preserves all nine E2E receipts: 694 passed, 3 pre-existing skips, 2 failures and 1 flaky case. The other applicable workflows passed for that earlier head; their [separate receipt](recovery-full-other-gates.json) does not override the failed test gate.
+
+The six failing jobs reduce to five problem groups: activity test identity on Windows, Replay/live-motion E2E synchronization, the planner inventory on both systems, module ownership/public imports, and compiled CLI fixture layout on Windows. [Repair review](recovery-integration-repairs.json) separates observed evidence from inferred mechanisms. The follow-up production E2E also exposed an unconditional expectation for development-only WIP marks; its failed 37/39 predecessor remains preserved. The corrected test requires WIP absence in production and retains presence/contrast assertions in development.
+
+| Focused qualification | Result |
+|---|---|
+| Activity observations, Linux and Windows | 11 passed/1 Windows-only skip on Linux; 12 passed on Windows |
+| Original 57-file Windows Core11 selection | 550 passed, 22 existing skips, zero failures |
+| Planner, Linux and Windows | 28/28 on each system |
+| CLI entrypoint and server lifecycle, both systems | 3/3 on each system |
+| Compiled Windows CLI | 5/5 |
+| Two complete production E2E specs | 39/39, one worker, zero retries/skips/flakes |
+| Original cancelled Maestro files, unchanged | 27/27 and 6/6 on Windows |
+
+[Exact run identities and outcomes](recovery-repair-ci-qualification.json), [final E2E evidence](recovery-repair-e2e-qualified.json) and [Maestro evidence](recovery-maestro-qualification.json) preserve the original failures and cancellations. Repeated executions are not added as unique coverage. The Maestro scoped jobs have the existing 45-minute workflow budget; their success does not replace the full workflow's ten-minute gate. No timeout, retry, skip or waiver was added.
+
+The final candidate source is 9cbc959a8447f8a71db23e84c463a44a6b93dc6d, tree 577470987b834fe71fcc743cb0dffdd9a02def14. It integrates current dev b93b5163afa98296b3682cbdac7159d5cd2df70c. That upstream advance changes history only: its tree equals the previous base, and the candidate tree equals the product qualified by the 39/39 E2E run. The [source review](recovery-repair-source-review.json) records 11 repaired files, only two production files, and preserved binding identity. The boundary ledger loses one obsolete entry and gains none.
+
+The [root visual review](recovery-repair-visual-review.json) records eight personally viewed unique images, separately from automated behavior. Eight contrast reports contain 152 target records, all meeting their recorded minimum. Source correctness, static images, automated behavior and native-platform proof remain distinct. The frontend, renderer, benchmark and dependency lock are unchanged by these integration repairs, so the existing performance observations and their unfavorable historical comparisons remain applicable within their recorded scope.
+
+**A new complete epic gate is still required for this candidate and the documentation commit that carries these receipts. That commit also rewords one non-executing test comment after the wip-marker guard matched the product term at the start of the comment; no rule or assertion is changed.** The exact head/base, checkout, complete outcomes, reuse origins and eventual merge are recorded on [PR #1769](https://github.com/gustavomhss/hugr-orchestra/pull/1769). [Integration summary and receipt hashes](recovery-integration-summary.json) connect this snapshot to the immutable audit and prior evidence.
+
 ## Product changes
 
 ### Continuity and recovery

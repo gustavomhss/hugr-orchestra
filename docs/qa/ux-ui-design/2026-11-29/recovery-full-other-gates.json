@@ -1,0 +1,2063 @@
+{
+  "schemaVersion": 1,
+  "head": "8a5afb3bd343d4b3624be1401b35c00c6fdc199f",
+  "base": "75d8bd7e7bad7976936e35d729ea6d01169b9754",
+  "merge": {
+    "sha": "887dc1d7fb6ce8fdea5f14a4e664278d4bd91228",
+    "node_id": "C_kwDOU78kOtoAKDg4N2RjMWQ3ZmI2Y2U4ZmRlYTVmMTRhNGU2NjQyNzhkNGJkOTEyMjg",
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/commits/887dc1d7fb6ce8fdea5f14a4e664278d4bd91228",
+    "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/887dc1d7fb6ce8fdea5f14a4e664278d4bd91228",
+    "author": {
+      "name": "gustavomhss",
+      "email": "gmhelmold@gmail.com",
+      "date": "2026-11-30T17:44:06Z"
+    },
+    "committer": {
+      "name": "GitHub",
+      "email": "noreply@github.com",
+      "date": "2026-11-30T17:44:06Z"
+    },
+    "tree": {
+      "sha": "e8482fe1206dbee3f8a6d730da2a3b8ac6ca9930",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/e8482fe1206dbee3f8a6d730da2a3b8ac6ca9930"
+    },
+    "message": "Merge 8a5afb3bd343d4b3624be1401b35c00c6fdc199f into 75d8bd7e7bad7976936e35d729ea6d01169b9754",
+    "parents": [
+      {
+        "sha": "75d8bd7e7bad7976936e35d729ea6d01169b9754",
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/commits/75d8bd7e7bad7976936e35d729ea6d01169b9754",
+        "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/75d8bd7e7bad7976936e35d729ea6d01169b9754"
+      },
+      {
+        "sha": "8a5afb3bd343d4b3624be1401b35c00c6fdc199f",
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/commits/8a5afb3bd343d4b3624be1401b35c00c6fdc199f",
+        "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/8a5afb3bd343d4b3624be1401b35c00c6fdc199f"
+      }
+    ],
+    "verification": {
+      "verified": true,
+      "reason": "valid",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrDbXmCRC1aQ7uu5UhlAAAd9MQABzx4rt4IRS/FL6fYtx9EEgC\nsU9HgMHUAsdg8GSgt+uyKY+MJOI/6PaCAWDLEY68G8Tr7YeF0pChVdq1WCpDqPZM\nCRul2yjGSAIVQurK0Pza2ivwhUMXwwGP9SOZQdB/45rNqcn6qvwJbAUzsIoH1Tt+\nkGh23DVFVLQdhIgeWBAV21GrDL7PPbhbEJtBcIfwyUe/849kZztATrTY+SbIICTU\noIV+zpgWiRazWqNEJBqOFaJmQKR8N+n5zSi+bAWKIIq6ldDVXi5uCoyBfK+/aB7O\nnR2e/eXVTXJRuatAG/0Q1gv/pU2oSUrbxsyoTYpOfbcvL9aOjMLdDEcA2nDDCU8c\nmB7HJKUHjX3V8OoC6TNf0GEd8hNKxP2yYaFYMhnNelYp9IW8HIJ2Cq+ChoD7wFfS\n6kWSL/opfaMlKEE9B/8zUUaL9nReXBJHz2ciQVO/R1cAdOYFuES/1DkjzVvpRJ/X\njIix3S5JWN4W7P+PcUl/wQXoTGGpagGHZA8AXciX7aKzO3EfeVCjIQKI9XAdvT7B\n1jSGtNGENr7bJ075INkVO/L68jBWnUI/C7MfBpMmqII5WIP8dPBf9bqXaXWlfFcV\nRsP49F9CcTpMoUrytcTAqLmxLjaZ5dDKOrqNgRRjlzFYgqpZdeYkPWfiNYS4m3/k\ny4wFHnww9i4eX4tgFWoK\n=ncUV\n-----END PGP SIGNATURE-----\n",
+      "payload": "tree e8482fe1206dbee3f8a6d730da2a3b8ac6ca9930\nparent 75d8bd7e7bad7976936e35d729ea6d01169b9754\nparent 8a5afb3bd343d4b3624be1401b35c00c6fdc199f\nauthor gustavomhss <gmhelmold@gmail.com> 1796060646 +0000\ncommitter GitHub <noreply@github.com> 1796060646 +0000\n\nMerge 8a5afb3bd343d4b3624be1401b35c00c6fdc199f into 75d8bd7e7bad7976936e35d729ea6d01169b9754\n",
+      "verified_at": "2026-11-30T17:44:07Z"
+    }
+  },
+  "runs": [
+    {
+      "id": 46476843377,
+      "workflow": ".github/workflows/typecheck.yml",
+      "name": "fix(ux): complete UX, UI and design remediation campaign",
+      "event": "pull_request",
+      "headSHA": "8a5afb3bd343d4b3624be1401b35c00c6fdc199f",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-11-30T17:45:28Z",
+      "updatedAt": "2026-11-30T17:50:23Z",
+      "runStartedAt": "2026-11-30T17:45:28Z",
+      "runAttempt": 1,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46476843377",
+      "jobs": [
+        {
+          "id": 142053181753,
+          "run_id": 46476843377,
+          "workflow_name": "fix(ux): complete UX, UI and design remediation campaign",
+          "head_branch": "ux-campaign",
+          "run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46476843377",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOU78kOs8AAAAhEweJOQ",
+          "head_sha": "8a5afb3bd343d4b3624be1401b35c00c6fdc199f",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/jobs/142053181753",
+          "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46476843377/job/142053181753",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-11-30T17:45:29Z",
+          "started_at": "2026-11-30T17:45:30Z",
+          "completed_at": "2026-11-30T17:50:23Z",
+          "name": "typecheck",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-30T17:45:31Z",
+              "completed_at": "2026-11-30T17:45:32Z"
+            },
+            {
+              "name": "Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-30T17:45:32Z",
+              "completed_at": "2026-11-30T17:45:38Z"
+            },
+            {
+              "name": "Setup Bun",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-30T17:45:38Z",
+              "completed_at": "2026-11-30T17:46:18Z"
+            },
+            {
+              "name": "Restore Turbo cache",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-11-30T17:46:18Z",
+              "completed_at": "2026-11-30T17:46:18Z"
+            },
+            {
+              "name": "Run typecheck",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-11-30T17:46:18Z",
+              "completed_at": "2026-11-30T17:50:20Z"
+            },
+            {
+              "name": "Record scoped completion receipt",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 6,
+              "started_at": "2026-11-30T17:50:20Z",
+              "completed_at": "2026-11-30T17:50:20Z"
+            },
+            {
+              "name": "Post Setup Bun",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11,
+              "started_at": "2026-11-30T17:50:20Z",
+              "completed_at": "2026-11-30T17:50:20Z"
+            },
+            {
+              "name": "Post Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12,
+              "started_at": "2026-11-30T17:50:20Z",
+              "completed_at": "2026-11-30T17:50:20Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13,
+              "started_at": "2026-11-30T17:50:20Z",
+              "completed_at": "2026-11-30T17:50:20Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/check-runs/142053181753",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "runner_id": 1000085537,
+          "runner_name": "GitHub Actions 1000085537",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions",
+          "logArchived": true,
+          "log": {
+            "source": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46476843377/job/142053181753",
+            "archive": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-other-logs/142053181753.json",
+            "decodedUTF8SHA256": "bbd96ea98f832473d5002267d558606501b75da5d377a56de9ba91bf74430488",
+            "bytes": 41736,
+            "checkoutEvidence": [
+              "2026-11-30T17:45:38.9382603Z HEAD is now at 887dc1d7 Merge 8a5afb3bd343d4b3624be1401b35c00c6fdc199f into 75d8bd7e7bad7976936e35d729ea6d01169b9754",
+              "2026-11-30T17:45:38.9486192Z 887dc1d7fb6ce8fdea5f14a4e664278d4bd91228"
+            ]
+          },
+          "actualCheckout": "887dc1d7fb6ce8fdea5f14a4e664278d4bd91228",
+          "checkoutVerified": true
+        }
+      ],
+      "totalJobs": 1,
+      "workflowName": "typecheck",
+      "source": {
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/8a5afb3bd343d4b3624be1401b35c00c6fdc199f/.github/workflows/typecheck.yml",
+        "blob": "3659bb5cffb928341ad392359202440746643bbf"
+      },
+      "qualification": {
+        "packagesInScope": 34,
+        "successfulTasks": 31,
+        "totalTasks": 31,
+        "cachedTasks": 0,
+        "freshTasks": 31,
+        "concurrency": 1,
+        "packageFilter": "",
+        "remoteCachingEnabled": false,
+        "reportedDuration": "4m1.169s",
+        "turboArchiveRestoredFrom": "turbo-Linux-75d8bd7e7bad7976936e35d729ea6d01169b9754",
+        "cacheNote": "A Turbo archive from dev was restored, but every task was a cache miss. Dependency download caches are separate from task-result reuse.",
+        "tasks": [
+          {
+            "task": "@orchestra/ui:typecheck",
+            "evidence": [
+              "2026-11-30T17:46:20.5977723Z ##[group]@orchestra/ui:typecheck",
+              "2026-11-30T17:46:20.5978312Z cache miss, executing 1f3cd1a64bdf2dc7",
+              "2026-11-30T17:46:20.5978674Z $ tsgo --noEmit"
+            ],
+            "cacheMiss": true,
+            "commands": [
+              "tsgo --noEmit"
+            ]
+          },
+          {
+            "task": "@orchestra/codemode:typecheck",
+            "evidence": [
+              "2026-11-30T17:46:21.0546083Z ##[group]@orchestra/codemode:typecheck",
+              "2026-11-30T17:46:21.0546529Z cache miss, executing deac9ca0470410f4",
+              "2026-11-30T17:46:21.0546794Z $ tsgo --noEmit"
+            ],
+            "cacheMiss": true,
+            "commands": [
+              "tsgo --noEmit"
+            ]
+          },
+          {
+            "task": "@orchestra/capability-assets:typecheck",
+            "evidence": [
+              "2026-11-30T17:46:21.2132339Z ##[group]@orchestra/capability-assets:typecheck",
+              "2026-11-30T17:46:21.2132866Z cache miss, executing 23caf99392c59099",
+              "2026-11-30T17:46:21.2133128Z $ tsgo --noEmit"
+            ],
+            "cacheMiss": true,
+            "commands": [
+              "tsgo --noEmit"
+            ]
+          },
+          {
+            "task": "@orchestra/atlas-boundary:typecheck",
+            "evidence": [
+              "2026-11-30T17:46:21.3636518Z ##[group]@orchestra/atlas-boundary:typecheck",
+              "2026-11-30T17:46:21.3636989Z cache miss, executing cca1730a88a8d774",
+              "2026-11-30T17:46:21.3637245Z $ tsgo --noEmit"
+            ],
+            "cacheMiss": true,
+            "commands": [
+              "tsgo --noEmit"
+            ]
+          },
+          {
+            "task": "@orchestra/schema:typecheck",
+            "evidence": [
+              "2026-11-30T17:46:23.2399577Z ##[group]@orchestra/schema:typecheck",
+              "2026-11-30T17:46:23.2400141Z cache miss, executing e44a3f7923c8b81f",
+              "2026-11-30T17:46:23.2400565Z $ tsgo --noEmit"
+            ],
+            "cacheMiss": true,
+            "commands": [
+              "tsgo --noEmit"
+            ]
+          },
+          {
+            "task": "@orchestra/effect-drizzle-sqlite:typecheck",
+            "evidence": [
+              "2026-11-30T17:46:24.0506538Z ##[group]@orchestra/effect-drizzle-sqlite:typecheck",
+              "2026-11-30T17:46:24.0507026Z cache miss, executing 74d8085a04242178",
+              "2026-11-30T17:46:24.0507286Z $ tsgo --noEmit"
+            ],
+            "cacheMiss": true,
+            "commands": [
+              "tsgo --noEmit"
+            ]
+          },
+          {
+            "task": "@orchestra/effect-sqlite-node:typecheck",
+            "evidence": [
+              "2026-11-30T17:46:24.2597420Z ##[group]@orchestra/effect-sqlite-node:typecheck",
+              "2026-11-30T17:46:24.2598051Z cache miss, executing f223b4191840dddb",
+              "2026-11-30T17:46:24.2598722Z $ tsgo --noEmit"
+            ],
+            "cacheMiss": true,
+            "commands": [
+              "tsgo --noEmit"
+            ]
+          },
+          {
+            "task": "@orchestra/http-recorder:typecheck",
+            "evidence": [
+              "2026-11-30T17:46:24.6183906Z ##[group]@orchestra/http-recorder:typecheck",
+              "2026-11-30T17:46:24.6184506Z cache miss, executing db74ba6a96802295",
+              "2026-11-30T17:46:24.6185083Z $ tsgo --noEmit"
+            ],
+            "cacheMiss": true,
+            "commands": [
+              "tsgo --noEmit"
+            ]
+          },
+          {
+            "task": "@orchestra/httpapi-codegen:typecheck",
+            "evidence": [
+              "2026-11-30T17:46:25.2871521Z ##[group]@orchestra/httpapi-codegen:typecheck",
+              "2026-11-30T17:46:25.2872022Z cache miss, executing b4dbae888fd14518",
+              "2026-11-30T17:46:25.2872279Z $ tsgo --noEmit"
+            ],
+            "cacheMiss": true,
+            "commands": [
+              "tsgo --noEmit"
+            ]
+          },
+          {
+            "task": "@orchestra/rag-studio:typecheck",
+            "evidence": [
+              "2026-11-30T17:46:25.4331952Z ##[group]@orchestra/rag-studio:typecheck",
+              "2026-11-30T17:46:25.4332402Z cache miss, executing b1643a1faa25cf95",
+              "2026-11-30T17:46:25.4332669Z $ tsgo --noEmit"
+            ],
+            "cacheMiss": true,
+            "commands": [
+              "tsgo --noEmit"
+            ]
+          },
+          {
+            "task": "@orchestra/maestro-arsenal:typecheck",
+            "evidence": [
+              "2026-11-30T17:46:25.8446008Z ##[group]@orchestra/maestro-arsenal:typecheck",
+              "2026-11-30T17:46:25.8446472Z cache miss, executing 61768ba2a9afe551",
+              "2026-11-30T17:46:25.8446725Z $ tsgo --noEmit"
+            ],
+            "cacheMiss": true,
+            "commands": [
+              "tsgo --noEmit"
+            ]
+          },
+          {
+            "task": "@orchestra/relay:typecheck",
+            "evidence": [
+              "2026-11-30T17:46:26.6390170Z ##[group]@orchestra/relay:typecheck",
+              "2026-11-30T17:46:26.6390738Z cache miss, executing 4a4f2c0377ee3e03",
+              "2026-11-30T17:46:26.6391090Z $ tsgo --noEmit"
+            ],
+            "cacheMiss": true,
+            "commands": [
+              "tsgo --noEmit"
+            ]
+          },
+          {
+            "task": "@orchestra/script:typecheck",
+            "evidence": [
+              "2026-11-30T17:46:26.9540972Z ##[group]@orchestra/script:typecheck",
+              "2026-11-30T17:46:26.9541680Z cache miss, executing e0afcb0202cb6af0",
+              "2026-11-30T17:46:26.9542036Z $ tsgo --noEmit"
+            ],
+            "cacheMiss": true,
+            "commands": [
+              "tsgo --noEmit"
+            ]
+          },
+          {
+            "task": "@orchestra/protocol:typecheck",
+            "evidence": [
+              "2026-11-30T17:46:30.4871005Z ##[group]@orchestra/protocol:typecheck",
+              "2026-11-30T17:46:30.4871681Z cache miss, executing 2db2188a8ffc26cc",
+              "2026-11-30T17:46:30.4872005Z $ tsgo --noEmit"
+            ],
+            "cacheMiss": true,
+            "commands": [
+              "tsgo --noEmit"
+            ]
+          },
+          {
+            "task": "@orchestra/llm:typecheck",
+            "evidence": [
+              "2026-11-30T17:46:31.9794678Z ##[group]@orchestra/llm:typecheck",
+              "2026-11-30T17:46:31.9795266Z cache miss, executing 90dd481c1837c4a6",
+              "2026-11-30T17:46:31.9795647Z $ tsgo --noEmit"
+            ],
+            "cacheMiss": true,
+            "commands": [
+              "tsgo --noEmit"
+            ]
+          },
+          {
+            "task": "@orchestra/client:typecheck",
+            "evidence": [
+              "2026-11-30T17:46:37.7851883Z ##[group]@orchestra/client:typecheck",
+              "2026-11-30T17:46:37.7852479Z cache miss, executing 8e52cf4ec1be6ce9",
+              "2026-11-30T17:46:37.7852884Z $ tsgo --noEmit"
+            ],
+            "cacheMiss": true,
+            "commands": [
+              "tsgo --noEmit"
+            ]
+          },
+          {
+            "task": "@orchestra/plugin:typecheck",
+            "evidence": [
+              "2026-11-30T17:46:39.5979331Z ##[group]@orchestra/plugin:typecheck",
+              "2026-11-30T17:46:39.5979767Z cache miss, executing 3700c0a31d4005c0",
+              "2026-11-30T17:46:39.5980026Z $ tsgo --noEmit"
+            ],
+            "cacheMiss": true,
+            "commands": [
+              "tsgo --noEmit"
+            ]
+          },
+          {
+            "task": "@orchestra/core:typecheck",
+            "evidence": [
+              "2026-11-30T17:47:03.3926043Z ##[group]@orchestra/core:typecheck",
+              "2026-11-30T17:47:03.3926478Z cache miss, executing 0f383f83254bd48b",
+              "2026-11-30T17:47:03.3926733Z $ tsgo --noEmit"
+            ],
+            "cacheMiss": true,
+            "commands": [
+              "tsgo --noEmit"
+            ]
+          },
+          {
+            "task": "@orchestra/server:typecheck",
+            "evidence": [
+              "2026-11-30T17:47:33.0341983Z ##[group]@orchestra/server:typecheck",
+              "2026-11-30T17:47:33.0342658Z cache miss, executing 4a7bdd0d81749c97",
+              "2026-11-30T17:47:33.0343053Z $ tsgo --noEmit"
+            ],
+            "cacheMiss": true,
+            "commands": [
+              "tsgo --noEmit"
+            ]
+          },
+          {
+            "task": "@orchestra/janitor:typecheck",
+            "evidence": [
+              "2026-11-30T17:47:43.7273087Z ##[group]@orchestra/janitor:typecheck",
+              "2026-11-30T17:47:43.7273709Z cache miss, executing 8ca8e81c2de1ce00",
+              "2026-11-30T17:47:43.7274071Z $ tsgo --noEmit"
+            ],
+            "cacheMiss": true,
+            "commands": [
+              "tsgo --noEmit"
+            ]
+          },
+          {
+            "task": "@orchestra/continuity:typecheck",
+            "evidence": [
+              "2026-11-30T17:47:55.3851014Z ##[group]@orchestra/continuity:typecheck",
+              "2026-11-30T17:47:55.3851683Z cache miss, executing df4ead2cce9ec254",
+              "2026-11-30T17:47:55.3851949Z $ tsgo --noEmit"
+            ],
+            "cacheMiss": true,
+            "commands": [
+              "tsgo --noEmit"
+            ]
+          },
+          {
+            "task": "@orchestra/tui:typecheck",
+            "evidence": [
+              "2026-11-30T17:48:07.7950529Z ##[group]@orchestra/tui:typecheck",
+              "2026-11-30T17:48:07.7950989Z cache miss, executing dd328ff086faaf3b",
+              "2026-11-30T17:48:07.7951244Z $ tsgo --noEmit"
+            ],
+            "cacheMiss": true,
+            "commands": [
+              "tsgo --noEmit"
+            ]
+          },
+          {
+            "task": "@orchestra/app-dock:typecheck",
+            "evidence": [
+              "2026-11-30T17:48:19.4030823Z ##[group]@orchestra/app-dock:typecheck",
+              "2026-11-30T17:48:19.4031269Z cache miss, executing 1bcc0b3bd4963860",
+              "2026-11-30T17:48:19.4031779Z $ tsgo --noEmit"
+            ],
+            "cacheMiss": true,
+            "commands": [
+              "tsgo --noEmit"
+            ]
+          },
+          {
+            "task": "@orchestra/session-ui:typecheck",
+            "evidence": [
+              "2026-11-30T17:48:20.6752812Z ##[group]@orchestra/session-ui:typecheck",
+              "2026-11-30T17:48:20.6753258Z cache miss, executing 641caa7f58efc84d",
+              "2026-11-30T17:48:20.6753537Z $ tsgo --noEmit"
+            ],
+            "cacheMiss": true,
+            "commands": [
+              "tsgo --noEmit"
+            ]
+          },
+          {
+            "task": "@orchestra/engine-claude-code:typecheck",
+            "evidence": [
+              "2026-11-30T17:48:32.0718031Z ##[group]@orchestra/engine-claude-code:typecheck",
+              "2026-11-30T17:48:32.0718505Z cache miss, executing 867ccd6a5ea0b6e9",
+              "2026-11-30T17:48:32.0718758Z $ tsgo --noEmit"
+            ],
+            "cacheMiss": true,
+            "commands": [
+              "tsgo --noEmit"
+            ]
+          },
+          {
+            "task": "@orchestra/sdk-next:typecheck",
+            "evidence": [
+              "2026-11-30T17:49:03.4021655Z ##[group]@orchestra/sdk-next:typecheck",
+              "2026-11-30T17:49:03.4022400Z cache miss, executing 883b3cce0d117946",
+              "2026-11-30T17:49:03.4022855Z $ tsgo --noEmit"
+            ],
+            "cacheMiss": true,
+            "commands": [
+              "tsgo --noEmit"
+            ]
+          },
+          {
+            "task": "@orchestra/app:typecheck",
+            "evidence": [
+              "2026-11-30T17:49:18.6458655Z ##[group]@orchestra/app:typecheck",
+              "2026-11-30T17:49:18.6459226Z cache miss, executing 6a1c8e39ad71dd9d",
+              "2026-11-30T17:49:18.6459771Z $ bun run typecheck:e2e && tsgo -b",
+              "2026-11-30T17:49:18.6460149Z $ tsgo -p e2e/tsconfig.json"
+            ],
+            "cacheMiss": true,
+            "commands": [
+              "bun run typecheck:e2e && tsgo -b",
+              "tsgo -p e2e/tsconfig.json"
+            ]
+          },
+          {
+            "task": "@orchestra/maestro:typecheck",
+            "evidence": [
+              "2026-11-30T17:49:36.5189189Z ##[group]@orchestra/maestro:typecheck",
+              "2026-11-30T17:49:36.5189929Z cache miss, executing 6dae635d9e9792fa",
+              "2026-11-30T17:49:36.5190252Z $ tsgo --noEmit"
+            ],
+            "cacheMiss": true,
+            "commands": [
+              "tsgo --noEmit"
+            ]
+          },
+          {
+            "task": "@orchestra/desktop:typecheck",
+            "evidence": [
+              "2026-11-30T17:49:39.0162660Z ##[group]@orchestra/desktop:typecheck",
+              "2026-11-30T17:49:39.0163101Z cache miss, executing d50f2b67d8972117",
+              "2026-11-30T17:49:39.0163354Z $ tsgo -b"
+            ],
+            "cacheMiss": true,
+            "commands": [
+              "tsgo -b"
+            ]
+          },
+          {
+            "task": "@orchestra/web:typecheck",
+            "evidence": [
+              "2026-11-30T17:49:47.4075413Z ##[group]@orchestra/web:typecheck",
+              "2026-11-30T17:49:47.4076079Z cache miss, executing 95fd2b377d4618b6",
+              "2026-11-30T17:49:47.4076807Z $ tsgo -b"
+            ],
+            "cacheMiss": true,
+            "commands": [
+              "tsgo -b"
+            ]
+          },
+          {
+            "task": "@orchestra/cli:typecheck",
+            "evidence": [
+              "2026-11-30T17:50:20.1884208Z ##[group]@orchestra/cli:typecheck",
+              "2026-11-30T17:50:20.1884788Z cache miss, executing 0d44d44d8a6d6edf",
+              "2026-11-30T17:50:20.1885131Z $ tsgo --noEmit"
+            ],
+            "cacheMiss": true,
+            "commands": [
+              "tsgo --noEmit"
+            ]
+          }
+        ],
+        "summaryEvidence": [
+          "2026-11-30T17:46:18.4023529Z Cache hit for restore-key: turbo-Linux-75d8bd7e7bad7976936e35d729ea6d01169b9754",
+          "2026-11-30T17:46:18.9561553Z Cache restored from key: turbo-Linux-75d8bd7e7bad7976936e35d729ea6d01169b9754",
+          "2026-11-30T17:46:18.9697442Z   PACKAGES: ",
+          "2026-11-30T17:46:19.4733518Z    • Packages in scope: @orchestra/app, @orchestra/app-dock, @orchestra/atlas-boundary, @orchestra/capability-assets, @orchestra/cli, @orchestra/client, @orchestra/codemode, @orchestra/continuity, @orchestra/core, @orchestra/desktop, @orchestra/effect-drizzle-sqlite, @orchestra/effect-sqlite-node, @orchestra/engine-claude-code, @orchestra/http-recorder, @orchestra/httpapi-codegen, @orchestra/janitor, @orchestra/llm, @orchestra/maestro, @orchestra/maestro-arsenal, @orchestra/omni-campaign, @orchestra/plugin, @orchestra/protocol, @orchestra/rag-studio, @orchestra/relay, @orchestra/schema, @orchestra/script, @orchestra/sdk-next, @orchestra/server, @orchestra/session-ui, @orchestra/storybook, @orchestra/tui, @orchestra/ui, @orchestra/web, hugr-omni",
+          "2026-11-30T17:46:19.4737154Z    • Running typecheck in 34 packages",
+          "2026-11-30T17:46:19.4737577Z    • Remote caching disabled",
+          "2026-11-30T17:50:20.1896720Z  Tasks:    31 successful, 31 total",
+          "2026-11-30T17:50:20.1897139Z Cached:    0 cached, 31 total",
+          "2026-11-30T17:50:20.1897420Z   Time:    4m1.169s "
+        ],
+        "scopeReceiptSkip": "Record scoped completion receipt is skipped because this pull_request epic run has no workflow_dispatch orchestra_request input."
+      }
+    },
+    {
+      "id": 46476843628,
+      "workflow": ".github/workflows/native.yml",
+      "name": "native",
+      "event": "pull_request",
+      "headSHA": "8a5afb3bd343d4b3624be1401b35c00c6fdc199f",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-11-30T17:45:28Z",
+      "updatedAt": "2026-11-30T17:50:28Z",
+      "runStartedAt": "2026-11-30T17:45:28Z",
+      "runAttempt": 1,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46476843628",
+      "jobs": [
+        {
+          "id": 142053181724,
+          "run_id": 46476843628,
+          "workflow_name": "native",
+          "head_branch": "ux-campaign",
+          "run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46476843628",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOU78kOs8AAAAhEweJHA",
+          "head_sha": "8a5afb3bd343d4b3624be1401b35c00c6fdc199f",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/jobs/142053181724",
+          "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46476843628/job/142053181724",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-11-30T17:45:29Z",
+          "started_at": "2026-11-30T17:45:30Z",
+          "completed_at": "2026-11-30T17:50:28Z",
+          "name": "helper",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-30T17:45:31Z",
+              "completed_at": "2026-11-30T17:45:32Z"
+            },
+            {
+              "name": "Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-30T17:45:32Z",
+              "completed_at": "2026-11-30T17:45:38Z"
+            },
+            {
+              "name": "Build a11y test image",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-30T17:45:38Z",
+              "completed_at": "2026-11-30T17:48:12Z"
+            },
+            {
+              "name": "Write suite runner",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-11-30T17:48:12Z",
+              "completed_at": "2026-11-30T17:48:12Z"
+            },
+            {
+              "name": "Snapshot",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-11-30T17:48:12Z",
+              "completed_at": "2026-11-30T17:49:19Z"
+            },
+            {
+              "name": "Large trees",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-11-30T17:49:19Z",
+              "completed_at": "2026-11-30T17:49:36Z"
+            },
+            {
+              "name": "Helper",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7,
+              "started_at": "2026-11-30T17:49:36Z",
+              "completed_at": "2026-11-30T17:49:44Z"
+            },
+            {
+              "name": "Workspace scope",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8,
+              "started_at": "2026-11-30T17:49:44Z",
+              "completed_at": "2026-11-30T17:49:45Z"
+            },
+            {
+              "name": "Bus transport",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9,
+              "started_at": "2026-11-30T17:49:45Z",
+              "completed_at": "2026-11-30T17:49:47Z"
+            },
+            {
+              "name": "Runtime session",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10,
+              "started_at": "2026-11-30T17:49:47Z",
+              "completed_at": "2026-11-30T17:49:48Z"
+            },
+            {
+              "name": "Editor settings",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11,
+              "started_at": "2026-11-30T17:49:48Z",
+              "completed_at": "2026-11-30T17:49:49Z"
+            },
+            {
+              "name": "App launch",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12,
+              "started_at": "2026-11-30T17:49:49Z",
+              "completed_at": "2026-11-30T17:49:49Z"
+            },
+            {
+              "name": "App restore",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13,
+              "started_at": "2026-11-30T17:49:49Z",
+              "completed_at": "2026-11-30T17:50:01Z"
+            },
+            {
+              "name": "Actions with the real registry",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14,
+              "started_at": "2026-11-30T17:50:01Z",
+              "completed_at": "2026-11-30T17:50:04Z"
+            },
+            {
+              "name": "Keyboard",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15,
+              "started_at": "2026-11-30T17:50:04Z",
+              "completed_at": "2026-11-30T17:50:07Z"
+            },
+            {
+              "name": "App dialogs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16,
+              "started_at": "2026-11-30T17:50:07Z",
+              "completed_at": "2026-11-30T17:50:09Z"
+            },
+            {
+              "name": "Modal dialogs opened by actions",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17,
+              "started_at": "2026-11-30T17:50:09Z",
+              "completed_at": "2026-11-30T17:50:26Z"
+            },
+            {
+              "name": "Post Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 34,
+              "started_at": "2026-11-30T17:50:26Z",
+              "completed_at": "2026-11-30T17:50:26Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 35,
+              "started_at": "2026-11-30T17:50:26Z",
+              "completed_at": "2026-11-30T17:50:26Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/check-runs/142053181724",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "runner_id": 1000085538,
+          "runner_name": "GitHub Actions 1000085538",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions",
+          "logArchived": true,
+          "log": {
+            "source": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46476843628/job/142053181724",
+            "archive": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-other-logs/142053181724.json",
+            "decodedUTF8SHA256": "636124bef71e8b7337d06e16c6f46d80cd9b4a662311084dd9f438341ca2aee9",
+            "bytes": 300032,
+            "checkoutEvidence": [
+              "2026-11-30T17:45:38.9170307Z HEAD is now at 887dc1d7 Merge 8a5afb3bd343d4b3624be1401b35c00c6fdc199f into 75d8bd7e7bad7976936e35d729ea6d01169b9754",
+              "2026-11-30T17:45:38.9273749Z 887dc1d7fb6ce8fdea5f14a4e664278d4bd91228"
+            ]
+          },
+          "actualCheckout": "887dc1d7fb6ce8fdea5f14a4e664278d4bd91228",
+          "checkoutVerified": true,
+          "qualification": {
+            "suiteStepsPassed": 13,
+            "suiteSteps": [
+              "Snapshot",
+              "Large trees",
+              "Helper",
+              "Workspace scope",
+              "Bus transport",
+              "Runtime session",
+              "Editor settings",
+              "App launch",
+              "App restore",
+              "Actions with the real registry",
+              "Keyboard",
+              "App dialogs",
+              "Modal dialogs opened by actions"
+            ],
+            "mutationControlEvidence": [
+              "2026-11-30T17:49:10.2652066Z MUTATION KILLED + RESTORED: scope / ref-scope-foreign-dock:senderID",
+              "2026-11-30T17:49:10.7979179Z MUTATION KILLED + RESTORED: frame-cap / reply-frame-cap-including-envelope",
+              "2026-11-30T17:49:11.1936851Z MUTATION KILLED + RESTORED: late-read-allocation / close-read-no-orphan-binding",
+              "2026-11-30T17:49:12.0806307Z MUTATION KILLED + RESTORED: relative-depth / absolute-depth-subtree-keeps-partial-results",
+              "2026-11-30T17:49:12.4477616Z MUTATION KILLED + RESTORED: interface-grammar / fingerprint-rejects-unicode-interface-reply",
+              "2026-11-30T17:49:13.0361264Z MUTATION KILLED + RESTORED: scalar-only-length / qt-full-26-position-25-character-read",
+              "2026-11-30T17:49:13.8955470Z MUTATION KILLED + RESTORED: utf16-character-allowance / qt-trims-by-actual-unicode-character-allowance",
+              "2026-11-30T17:49:14.9761091Z MUTATION KILLED + RESTORED: lost-sizing-frontier / byte-guard-retains-indexed-frontier",
+              "2026-11-30T17:49:15.3452403Z MUTATION KILLED + RESTORED: long-name-continuation / bounded-full-name-digest-must-allow-read-continuation",
+              "2026-11-30T17:49:15.7591805Z MUTATION KILLED + RESTORED: full-name-digest / same-prefix-name-digest-must-reject-change",
+              "2026-11-30T17:49:16.1206285Z MUTATION KILLED + RESTORED: repeat-name-digest / post-anchor-name-digest-drift-must-reject",
+              "2026-11-30T17:49:16.5517900Z MUTATION KILLED + RESTORED: workspace-root-order / workspace-root-first-exact-dfs-order",
+              "2026-11-30T17:49:17.1510210Z MUTATION KILLED + RESTORED: workspace-deferred-fingerprint / workspace-deferred-fingerprint-must-reject",
+              "2026-11-30T17:49:17.5393858Z MUTATION KILLED + RESTORED: workspace-delayed-expansion / workspace-delayed-root-rechecked-before-expansion",
+              "2026-11-30T17:49:18.1956885Z MUTATION KILLED + RESTORED: workspace-pending-more / workspace-pages-preserve-root-catalogue-and-children",
+              "2026-11-30T17:49:19.3957949Z MUTATION KILLED + RESTORED: workspace-sizing-frontier / workspace-byte-guard-retains-root-frontier",
+              "2026-11-30T17:49:27.7729515Z MUTATION KILLED + RESTORED: time-slice / time-slice-reason-named",
+              "2026-11-30T17:49:30.2180732Z MUTATION KILLED + RESTORED: stall-raises / stalled-record-retried-on-next-page",
+              "2026-11-30T17:49:30.5308011Z MUTATION KILLED + RESTORED: stall-uncapped / paged-call-refused-after-cutoff",
+              "2026-11-30T17:49:31.2405567Z MUTATION KILLED + RESTORED: cache-off / cached-rescan-child-facts-not-refetched",
+              "2026-11-30T17:49:31.8523996Z MUTATION KILLED + RESTORED: event-ignored / change-event-drops-cached-name",
+              "2026-11-30T17:49:32.5532160Z MUTATION KILLED + RESTORED: over-invalidation / change-event-invalidates-only-its-path",
+              "2026-11-30T17:49:33.9165896Z MUTATION KILLED + RESTORED: no-fence / fence-runs-queued-invalidations-before-cached-reads",
+              "2026-11-30T17:49:34.6472642Z MUTATION KILLED + RESTORED: no-heal / fresh-mismatch-drops-exporter-cache",
+              "2026-11-30T17:49:35.2984011Z MUTATION KILLED + RESTORED: volatile-cached / manages-descendants-children-read-fresh",
+              "2026-11-30T17:49:35.6149324Z MUTATION KILLED + RESTORED: race-stored / raced-fetch-must-not-be-cached",
+              "2026-11-30T17:49:36.3144415Z MUTATION KILLED + RESTORED: size-separators / incremental-size-formula-exact",
+              "2026-11-30T17:49:40.1541032Z MUTATION REJECTED: H1",
+              "2026-11-30T17:49:40.4077600Z MUTATION REJECTED: H2",
+              "2026-11-30T17:49:43.6539168Z MUTATION REJECTED: H3",
+              "2026-11-30T17:49:44.1297441Z MUTATION REJECTED: H4",
+              "2026-11-30T17:49:44.8025517Z Mutation rejected: scope-kind",
+              "2026-11-30T17:49:44.8347748Z Mutation rejected: workspace-markers",
+              "2026-11-30T17:49:44.8688449Z Mutation rejected: workspace-realm",
+              "2026-11-30T17:49:44.9013797Z Mutation rejected: scope-hash",
+              "2026-11-30T17:49:44.9352207Z Mutation rejected: snapshot-scope",
+              "2026-11-30T17:49:45.1679405Z Mutation rejected: hello-scopes",
+              "2026-11-30T17:49:46.7278255Z MUTATION REJECTED: timeout",
+              "2026-11-30T17:49:46.8477873Z MUTATION REJECTED: bulk-guard",
+              "2026-11-30T17:49:46.9724341Z MUTATION REJECTED: pending-limit",
+              "2026-11-30T17:49:47.0861576Z MUTATION REJECTED: typed-reply",
+              "2026-11-30T17:49:48.1192861Z Mutation rejected: degraded-pair",
+              "2026-11-30T17:49:48.1302314Z Mutation rejected: degraded-native",
+              "2026-11-30T17:49:48.1434585Z Mutation rejected: identity",
+              "2026-11-30T17:49:48.1516682Z Mutation rejected: active-socket",
+              "2026-11-30T17:49:48.1622270Z Mutation rejected: allowlist",
+              "2026-11-30T17:49:48.1722189Z Mutation rejected: private-mode",
+              "2026-11-30T17:49:48.2132720Z Mutation rejected: readonly-get-address",
+              "2026-11-30T17:49:48.2662945Z Mutation rejected: readonly-idle-launch",
+              "2026-11-30T17:49:48.3421251Z Mutation rejected: scope-observer",
+              "2026-11-30T17:49:48.3772827Z Mutation rejected: scope-process-limit",
+              "2026-11-30T17:49:48.4124413Z Mutation rejected: scope-visit-limit",
+              "2026-11-30T17:49:48.4343143Z Mutation rejected: scope-cancel",
+              "2026-11-30T17:49:48.4559774Z Mutation rejected: scope-deadline",
+              "2026-11-30T17:49:48.4779084Z Mutation rejected: scope-supervisor",
+              "2026-11-30T17:49:48.5135846Z Mutation rejected: scope-inaccessible",
+              "2026-11-30T17:49:48.5737853Z Mutation rejected: scope-session",
+              "2026-11-30T17:49:48.9598312Z Mutation rejected: keeps-user-choice",
+              "2026-11-30T17:49:48.9698663Z Mutation rejected: no-simple-dialog",
+              "2026-11-30T17:49:48.9795016Z Mutation rejected: no-rewrite",
+              "2026-11-30T17:49:48.9913607Z Mutation rejected: jsonc",
+              "2026-11-30T17:49:49.0066125Z Mutation rejected: symlink",
+              "2026-11-30T17:49:49.3845520Z Mutation rejected: no-switch",
+              "2026-11-30T17:49:49.3931507Z Mutation rejected: no-realpath",
+              "2026-11-30T17:49:49.4038589Z Mutation rejected: any-app",
+              "2026-11-30T17:49:49.4134004Z Mutation rejected: doubled",
+              "2026-11-30T17:49:50.5700967Z Mutation rejected: no-marker",
+              "2026-11-30T17:49:50.5836314Z Mutation rejected: any-app",
+              "2026-11-30T17:49:50.6075248Z Mutation rejected: no-dedupe",
+              "2026-11-30T17:49:50.6268627Z Mutation rejected: no-limit",
+              "2026-11-30T17:49:50.6408356Z Mutation rejected: empty-kept",
+              "2026-11-30T17:49:50.6705980Z Mutation rejected: unreadable-fatal",
+              "2026-11-30T17:49:50.7355759Z Mutation rejected: record-kept",
+              "2026-11-30T17:49:51.2548351Z Mutation rejected: any-shape",
+              "2026-11-30T17:49:51.7718325Z Mutation rejected: any-size",
+              "2026-11-30T17:50:01.8240605Z Mutation rejected: first-failure-stops",
+              "2026-11-30T17:50:19.0500342Z MUTATION no-click: named failure: The app stopped answering AT-SPI after the action opened its modal dialog",
+              "2026-11-30T17:50:20.4461751Z MUTATION frame-hit-test: named failure: The app stopped answering AT-SPI after the action opened its modal dialog",
+              "2026-11-30T17:50:21.7847904Z MUTATION closed-menu: named failure: An item of a closed GTK menu was activated",
+              "2026-11-30T17:50:22.6469624Z MUTATION no-liveness: named failure: A deaf app after an action was reported as a plain acknowledgement",
+              "2026-11-30T17:50:24.3023693Z MUTATION whole-binding: named failure: One unresponsive app failed the whole workspace binding",
+              "2026-11-30T17:50:25.9992607Z MUTATION silent-read: named failure: The read does not name the app that is not responding"
+            ],
+            "expectedFailureOutput": {
+              "note": "FAILED/FAIL/TimeoutExpired text in self-check subprocesses is deliberate mutation evidence, not a suite retry or failing workflow step. The controls require named failure for altered copies; snapshot controls also restore and re-run the original.",
+              "reviewedSources": [
+                {
+                  "path": "apps/desktop/test/native/test_snapshot.py",
+                  "blob": "cba723d5bbb7be9b6ba5d500f75740f271e68972",
+                  "url": "https://github.com/gustavomhss/hugr-orchestra/blob/8a5afb3bd343d4b3624be1401b35c00c6fdc199f/apps/desktop/test/native/test_snapshot.py"
+                },
+                {
+                  "path": "apps/desktop/test/native/test_helper.py",
+                  "blob": "b19f0001c744a8acd955d6163032e82c9c821bc3",
+                  "url": "https://github.com/gustavomhss/hugr-orchestra/blob/8a5afb3bd343d4b3624be1401b35c00c6fdc199f/apps/desktop/test/native/test_helper.py"
+                },
+                {
+                  "path": "apps/desktop/test/native/test_bus.py",
+                  "blob": "2ec6807248edd78f4f8b21c0d59d7740b555d5b1",
+                  "url": "https://github.com/gustavomhss/hugr-orchestra/blob/8a5afb3bd343d4b3624be1401b35c00c6fdc199f/apps/desktop/test/native/test_bus.py"
+                },
+                {
+                  "path": "apps/desktop/test/native/test_modal_actions.py",
+                  "blob": "55abf963bd977559aba8178b466fc6eea319a976",
+                  "url": "https://github.com/gustavomhss/hugr-orchestra/blob/8a5afb3bd343d4b3624be1401b35c00c6fdc199f/apps/desktop/test/native/test_modal_actions.py"
+                }
+              ]
+            },
+            "uniqueTestCaseCountClaimed": null,
+            "countNote": "No aggregate leaf count is claimed because baseline tests, restored controls and deliberate mutations repeat test names."
+          }
+        },
+        {
+          "id": 142053182293,
+          "run_id": 46476843628,
+          "workflow_name": "native",
+          "head_branch": "ux-campaign",
+          "run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46476843628",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOU78kOs8AAAAhEweLVQ",
+          "head_sha": "8a5afb3bd343d4b3624be1401b35c00c6fdc199f",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/jobs/142053182293",
+          "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46476843628/job/142053182293",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-11-30T17:45:29Z",
+          "started_at": "2026-11-30T17:45:31Z",
+          "completed_at": "2026-11-30T17:48:28Z",
+          "name": "workspace",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-30T17:45:32Z",
+              "completed_at": "2026-11-30T17:45:35Z"
+            },
+            {
+              "name": "Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-30T17:45:35Z",
+              "completed_at": "2026-11-30T17:45:46Z"
+            },
+            {
+              "name": "Setup Bun",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-30T17:45:46Z",
+              "completed_at": "2026-11-30T17:46:45Z"
+            },
+            {
+              "name": "ripgrep",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-11-30T17:46:45Z",
+              "completed_at": "2026-11-30T17:46:47Z"
+            },
+            {
+              "name": "Omni binaries",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-11-30T17:46:47Z",
+              "completed_at": "2026-11-30T17:46:49Z"
+            },
+            {
+              "name": "Docker builder",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-11-30T17:46:49Z",
+              "completed_at": "2026-11-30T17:46:59Z"
+            },
+            {
+              "name": "Prewarm production Linux runtime image",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7,
+              "started_at": "2026-11-30T17:46:59Z",
+              "completed_at": "2026-11-30T17:47:14Z"
+            },
+            {
+              "name": "Runtime cycle with real Docker",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8,
+              "started_at": "2026-11-30T17:47:14Z",
+              "completed_at": "2026-11-30T17:48:21Z"
+            },
+            {
+              "name": "Post Prewarm production Linux runtime image",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13,
+              "started_at": "2026-11-30T17:48:21Z",
+              "completed_at": "2026-11-30T17:48:23Z"
+            },
+            {
+              "name": "Post Docker builder",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14,
+              "started_at": "2026-11-30T17:48:23Z",
+              "completed_at": "2026-11-30T17:48:23Z"
+            },
+            {
+              "name": "Post Setup Bun",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15,
+              "started_at": "2026-11-30T17:48:23Z",
+              "completed_at": "2026-11-30T17:48:24Z"
+            },
+            {
+              "name": "Post Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16,
+              "started_at": "2026-11-30T17:48:24Z",
+              "completed_at": "2026-11-30T17:48:24Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17,
+              "started_at": "2026-11-30T17:48:24Z",
+              "completed_at": "2026-11-30T17:48:24Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/check-runs/142053182293",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "runner_id": 1000085543,
+          "runner_name": "GitHub Actions 1000085543",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions",
+          "logArchived": true,
+          "log": {
+            "source": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46476843628/job/142053182293",
+            "archive": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-other-logs/142053182293.json",
+            "decodedUTF8SHA256": "7ffb669bdb2f529c6565e1cbe9110511cf9ade2d027dce5144b1ddf397323dba",
+            "bytes": 150718,
+            "checkoutEvidence": [
+              "2026-11-30T17:45:46.8604221Z HEAD is now at 887dc1d7 Merge 8a5afb3bd343d4b3624be1401b35c00c6fdc199f into 75d8bd7e7bad7976936e35d729ea6d01169b9754",
+              "2026-11-30T17:45:46.8703225Z 887dc1d7fb6ce8fdea5f14a4e664278d4bd91228"
+            ]
+          },
+          "actualCheckout": "887dc1d7fb6ce8fdea5f14a4e664278d4bd91228",
+          "checkoutVerified": true,
+          "qualification": {
+            "passed": 2,
+            "failed": 0,
+            "expectCalls": 55,
+            "omniPositiveControl": "pass",
+            "omniSpawns": 68,
+            "evidence": [
+              "2026-11-30T17:48:21.5085810Z omni positive control: pass (suite: every run must spawn through omni); 68 omni spawn(s), 0 delegated.",
+              "2026-11-30T17:48:21.5086488Z  2 pass",
+              "2026-11-30T17:48:21.5086811Z  0 fail",
+              "2026-11-30T17:48:21.5087112Z  55 expect() calls",
+              "2026-11-30T17:48:21.5087494Z Ran 2 tests across 1 file. [67.43s]"
+            ]
+          }
+        },
+        {
+          "id": 142053182309,
+          "run_id": 46476843628,
+          "workflow_name": "native",
+          "head_branch": "ux-campaign",
+          "run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46476843628",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOU78kOs8AAAAhEweLZQ",
+          "head_sha": "8a5afb3bd343d4b3624be1401b35c00c6fdc199f",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/jobs/142053182309",
+          "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46476843628/job/142053182309",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-11-30T17:45:29Z",
+          "started_at": "2026-11-30T17:45:31Z",
+          "completed_at": "2026-11-30T17:46:51Z",
+          "name": "app-dock",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-30T17:45:32Z",
+              "completed_at": "2026-11-30T17:45:32Z"
+            },
+            {
+              "name": "Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-30T17:45:32Z",
+              "completed_at": "2026-11-30T17:45:38Z"
+            },
+            {
+              "name": "Setup Bun",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-30T17:45:38Z",
+              "completed_at": "2026-11-30T17:46:19Z"
+            },
+            {
+              "name": "Electron binary",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-11-30T17:46:19Z",
+              "completed_at": "2026-11-30T17:46:20Z"
+            },
+            {
+              "name": "Linux GUI display capability",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-11-30T17:46:20Z",
+              "completed_at": "2026-11-30T17:46:24Z"
+            },
+            {
+              "name": "Chromium sandbox user namespaces",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-11-30T17:46:24Z",
+              "completed_at": "2026-11-30T17:46:24Z"
+            },
+            {
+              "name": "Artifact root",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7,
+              "started_at": "2026-11-30T17:46:24Z",
+              "completed_at": "2026-11-30T17:46:24Z"
+            },
+            {
+              "name": "Security harness",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8,
+              "started_at": "2026-11-30T17:46:24Z",
+              "completed_at": "2026-11-30T17:46:46Z"
+            },
+            {
+              "name": "RPC harness",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9,
+              "started_at": "2026-11-30T17:46:46Z",
+              "completed_at": "2026-11-30T17:46:47Z"
+            },
+            {
+              "name": "Tools harness",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10,
+              "started_at": "2026-11-30T17:46:47Z",
+              "completed_at": "2026-11-30T17:46:48Z"
+            },
+            {
+              "name": "Preserve MCP Dock artifacts on failure",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 11,
+              "started_at": "2026-11-30T17:46:48Z",
+              "completed_at": "2026-11-30T17:46:48Z"
+            },
+            {
+              "name": "Post Setup Bun",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21,
+              "started_at": "2026-11-30T17:46:48Z",
+              "completed_at": "2026-11-30T17:46:48Z"
+            },
+            {
+              "name": "Post Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 22,
+              "started_at": "2026-11-30T17:46:48Z",
+              "completed_at": "2026-11-30T17:46:48Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 23,
+              "started_at": "2026-11-30T17:46:48Z",
+              "completed_at": "2026-11-30T17:46:48Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/check-runs/142053182309",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "runner_id": 1000085544,
+          "runner_name": "GitHub Actions 1000085544",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions",
+          "logArchived": true,
+          "log": {
+            "source": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46476843628/job/142053182309",
+            "archive": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-other-logs/142053182309.json",
+            "decodedUTF8SHA256": "d2f86cb18e34ddd3ad5c329e498ad65dfc67a4905e089ea5ca6100890cd306cd",
+            "bytes": 476204,
+            "checkoutEvidence": [
+              "2026-11-30T17:45:38.8949520Z HEAD is now at 887dc1d7 Merge 8a5afb3bd343d4b3624be1401b35c00c6fdc199f into 75d8bd7e7bad7976936e35d729ea6d01169b9754",
+              "2026-11-30T17:45:38.9084511Z 887dc1d7fb6ce8fdea5f14a4e664278d4bd91228"
+            ]
+          },
+          "actualCheckout": "887dc1d7fb6ce8fdea5f14a4e664278d4bd91228",
+          "checkoutVerified": true,
+          "qualification": {
+            "securityHarness": "passed",
+            "rpcHarness": "passed",
+            "toolsHarness": "passed",
+            "electronVersion": "42.11.16",
+            "evidence": [
+              "2026-11-30T17:46:24.9327282Z ##[group]Run xvfb-run -a bun run test:app-dock:e2e",
+              "2026-11-30T17:46:45.8490264Z {\"phase\":\"artifact:validated-cases\",\"argv\":[\"/home/runner/work/hugr-orchestra/hugr-orchestra/node_modules/.bun/electron@42.11.16+759ce506b1ed1a42/node_modules/electron/dist/electron\",\"/home/runner/work/hugr-orchestra/hugr-orchestra/apps/desktop/src/main/app-dock-security.child.cjs\",\"/tmp/app-dock-e2e-1mMu7b/app-dock-security.test.cjs\",\"--app-dock-electron-child\"],\"electronVersion\":\"42.11.16\",\"pid\":3495}",
+              "2026-11-30T17:46:46.2816914Z ##[group]Run xvfb-run -a bun run test:app-dock:rpc",
+              "2026-11-30T17:46:47.7421055Z ##[group]Run xvfb-run -a bun run test:app-dock:tools"
+            ],
+            "logNote": "The security harness intentionally probes denied or missing IPC handlers; those error messages are not failing steps. All three harness steps concluded success."
+          }
+        }
+      ],
+      "totalJobs": 3,
+      "workflowName": "native",
+      "source": {
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/8a5afb3bd343d4b3624be1401b35c00c6fdc199f/.github/workflows/native.yml",
+        "blob": "32f6a5a5e1707b670ed599f5d6ef383685ea4bf6"
+      },
+      "qualification": {
+        "jobsPassed": 3,
+        "scope": "Linux helper suites in D-Bus/Xvfb/AT-SPI/GTK; Docker workspace cycle; real Electron security/RPC/tools harnesses.",
+        "limitations": [
+          "Does not establish macOS VoiceOver, physical touch/pen, OS IME or native zoom qualification."
+        ]
+      }
+    },
+    {
+      "id": 46476843374,
+      "workflow": ".github/workflows/storybook.yml",
+      "name": "storybook",
+      "event": "pull_request",
+      "headSHA": "8a5afb3bd343d4b3624be1401b35c00c6fdc199f",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-11-30T17:45:28Z",
+      "updatedAt": "2026-11-30T17:46:52Z",
+      "runStartedAt": "2026-11-30T17:45:28Z",
+      "runAttempt": 1,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46476843374",
+      "jobs": [
+        {
+          "id": 142053180823,
+          "run_id": 46476843374,
+          "workflow_name": "storybook",
+          "head_branch": "ux-campaign",
+          "run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46476843374",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOU78kOs8AAAAhEweFlw",
+          "head_sha": "8a5afb3bd343d4b3624be1401b35c00c6fdc199f",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/jobs/142053180823",
+          "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46476843374/job/142053180823",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-11-30T17:45:29Z",
+          "started_at": "2026-11-30T17:45:30Z",
+          "completed_at": "2026-11-30T17:46:52Z",
+          "name": "storybook build",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-30T17:45:31Z",
+              "completed_at": "2026-11-30T17:45:32Z"
+            },
+            {
+              "name": "Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-30T17:45:32Z",
+              "completed_at": "2026-11-30T17:45:38Z"
+            },
+            {
+              "name": "Setup Bun",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-30T17:45:38Z",
+              "completed_at": "2026-11-30T17:46:19Z"
+            },
+            {
+              "name": "Build Storybook",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-11-30T17:46:19Z",
+              "completed_at": "2026-11-30T17:46:49Z"
+            },
+            {
+              "name": "Post Setup Bun",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7,
+              "started_at": "2026-11-30T17:46:49Z",
+              "completed_at": "2026-11-30T17:46:49Z"
+            },
+            {
+              "name": "Post Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8,
+              "started_at": "2026-11-30T17:46:49Z",
+              "completed_at": "2026-11-30T17:46:50Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9,
+              "started_at": "2026-11-30T17:46:50Z",
+              "completed_at": "2026-11-30T17:46:50Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/check-runs/142053180823",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "runner_id": 1000085536,
+          "runner_name": "GitHub Actions 1000085536",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions",
+          "logArchived": true,
+          "log": {
+            "source": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46476843374/job/142053180823",
+            "archive": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-other-logs/142053180823.json",
+            "decodedUTF8SHA256": "a1981b3e8de75940053b7917096300a9a6ddbc470b25f23347a81c5ea782e0fe",
+            "bytes": 340106,
+            "checkoutEvidence": [
+              "2026-11-30T17:45:38.4478897Z HEAD is now at 887dc1d7 Merge 8a5afb3bd343d4b3624be1401b35c00c6fdc199f into 75d8bd7e7bad7976936e35d729ea6d01169b9754",
+              "2026-11-30T17:45:38.4601489Z 887dc1d7fb6ce8fdea5f14a4e664278d4bd91228"
+            ]
+          },
+          "actualCheckout": "887dc1d7fb6ce8fdea5f14a4e664278d4bd91228",
+          "checkoutVerified": true
+        }
+      ],
+      "totalJobs": 1,
+      "workflowName": "storybook",
+      "source": {
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/8a5afb3bd343d4b3624be1401b35c00c6fdc199f/.github/workflows/storybook.yml",
+        "blob": "e920524176ee1af3a76ac6ee128d02ed79d7cf00"
+      },
+      "qualification": {
+        "build": "passed",
+        "published": false,
+        "evidence": [
+          "2026-11-30T17:46:42.5332872Z │  Vite ✓ 2147 modules transformed.",
+          "2026-11-30T17:46:48.8143649Z │  (!) Some chunks are larger than 500 kB after minification. Consider:",
+          "2026-11-30T17:46:48.8153623Z │  Vite ✓ built in 27.10s",
+          "2026-11-30T17:46:49.3266599Z └  Storybook build completed successfully"
+        ],
+        "limitations": [
+          "Successful static build does not independently exercise every story interaction.",
+          "The build reports a nonblocking warning for chunks larger than 500 kB after minification."
+        ]
+      }
+    },
+    {
+      "id": 46476843372,
+      "workflow": ".github/workflows/nix-eval.yml",
+      "name": "nix-eval",
+      "event": "pull_request",
+      "headSHA": "8a5afb3bd343d4b3624be1401b35c00c6fdc199f",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-11-30T17:45:28Z",
+      "updatedAt": "2026-11-30T17:46:53Z",
+      "runStartedAt": "2026-11-30T17:45:28Z",
+      "runAttempt": 1,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46476843372",
+      "jobs": [
+        {
+          "id": 142053180291,
+          "run_id": 46476843372,
+          "workflow_name": "nix-eval",
+          "head_branch": "ux-campaign",
+          "run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46476843372",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOU78kOs8AAAAhEweDgw",
+          "head_sha": "8a5afb3bd343d4b3624be1401b35c00c6fdc199f",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/jobs/142053180291",
+          "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46476843372/job/142053180291",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-11-30T17:45:28Z",
+          "started_at": "2026-11-30T17:45:30Z",
+          "completed_at": "2026-11-30T17:46:52Z",
+          "name": "nix-eval",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-30T17:45:31Z",
+              "completed_at": "2026-11-30T17:45:31Z"
+            },
+            {
+              "name": "Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-30T17:45:31Z",
+              "completed_at": "2026-11-30T17:45:38Z"
+            },
+            {
+              "name": "Setup Nix",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-30T17:45:38Z",
+              "completed_at": "2026-11-30T17:45:38Z"
+            },
+            {
+              "name": "Evaluate flake outputs (all systems)",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-11-30T17:45:38Z",
+              "completed_at": "2026-11-30T17:46:51Z"
+            },
+            {
+              "name": "Post Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8,
+              "started_at": "2026-11-30T17:46:51Z",
+              "completed_at": "2026-11-30T17:46:51Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9,
+              "started_at": "2026-11-30T17:46:51Z",
+              "completed_at": "2026-11-30T17:46:51Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/check-runs/142053180291",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "runner_id": 1000085535,
+          "runner_name": "GitHub Actions 1000085535",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions",
+          "logArchived": true,
+          "log": {
+            "source": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46476843372/job/142053180291",
+            "archive": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-other-logs/142053180291.json",
+            "decodedUTF8SHA256": "7221f6457a71d35d63a277774d5fb1040ba11cefa8eb11e66d001d3ae2930b4b",
+            "bytes": 32971,
+            "checkoutEvidence": [
+              "2026-11-30T17:45:38.0785309Z HEAD is now at 887dc1d7 Merge 8a5afb3bd343d4b3624be1401b35c00c6fdc199f into 75d8bd7e7bad7976936e35d729ea6d01169b9754",
+              "2026-11-30T17:45:38.0903295Z 887dc1d7fb6ce8fdea5f14a4e664278d4bd91228"
+            ]
+          },
+          "actualCheckout": "887dc1d7fb6ce8fdea5f14a4e664278d4bd91228",
+          "checkoutVerified": true
+        }
+      ],
+      "totalJobs": 1,
+      "workflowName": "nix-eval",
+      "source": {
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/8a5afb3bd343d4b3624be1401b35c00c6fdc199f/.github/workflows/nix-eval.yml",
+        "blob": "6217a77cf7df8151e7a58ce0793352bffb030d92"
+      },
+      "qualification": {
+        "systems": [
+          "x86_64-linux",
+          "aarch64-linux",
+          "x86_64-darwin",
+          "aarch64-darwin"
+        ],
+        "packageNames": [
+          "orchestra",
+          "orchestra-desktop"
+        ],
+        "packageEvaluationsPassed": 8,
+        "devShellEvaluationsPassed": 4,
+        "packagesBuilt": false,
+        "evidence": [
+          "2026-11-30T17:46:14.4337436Z   orchestra: ✓",
+          "2026-11-30T17:46:20.0314626Z   orchestra-desktop: ✓",
+          "2026-11-30T17:46:24.1429970Z   orchestra: ✓",
+          "2026-11-30T17:46:29.6821912Z   orchestra-desktop: ✓",
+          "2026-11-30T17:46:34.0705675Z   orchestra: ✓",
+          "2026-11-30T17:46:37.9469413Z   orchestra-desktop: ✓",
+          "2026-11-30T17:46:42.3405587Z   orchestra: ✓",
+          "2026-11-30T17:46:46.3155068Z   orchestra-desktop: ✓",
+          "2026-11-30T17:46:47.4672308Z x86_64-linux: ✓",
+          "2026-11-30T17:46:48.4571785Z aarch64-linux: ✓",
+          "2026-11-30T17:46:49.7750755Z x86_64-darwin: ✓",
+          "2026-11-30T17:46:51.0874466Z aarch64-darwin: ✓",
+          "2026-11-30T17:46:51.0874777Z === All evaluations passed ==="
+        ],
+        "limitation": "These are drvPath/flake evaluations, not builds or native execution on all four systems."
+      }
+    },
+    {
+      "id": 46476843216,
+      "workflow": ".github/workflows/guards.yml",
+      "name": "guards",
+      "event": "pull_request",
+      "headSHA": "8a5afb3bd343d4b3624be1401b35c00c6fdc199f",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-11-30T17:45:28Z",
+      "updatedAt": "2026-11-30T17:46:00Z",
+      "runStartedAt": "2026-11-30T17:45:28Z",
+      "runAttempt": 1,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46476843216",
+      "jobs": [
+        {
+          "id": 142053187338,
+          "run_id": 46476843216,
+          "workflow_name": "guards",
+          "head_branch": "ux-campaign",
+          "run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46476843216",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOU78kOs8AAAAhEwefCg",
+          "head_sha": "8a5afb3bd343d4b3624be1401b35c00c6fdc199f",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/jobs/142053187338",
+          "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46476843216/job/142053187338",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-11-30T17:45:29Z",
+          "started_at": "2026-11-30T17:45:31Z",
+          "completed_at": "2026-11-30T17:45:59Z",
+          "name": "guards",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-30T17:45:31Z",
+              "completed_at": "2026-11-30T17:45:32Z"
+            },
+            {
+              "name": "Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-30T17:45:32Z",
+              "completed_at": "2026-11-30T17:45:54Z"
+            },
+            {
+              "name": "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-30T17:45:54Z",
+              "completed_at": "2026-11-30T17:45:55Z"
+            },
+            {
+              "name": "Run guards",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-11-30T17:45:55Z",
+              "completed_at": "2026-11-30T17:45:57Z"
+            },
+            {
+              "name": "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7,
+              "started_at": "2026-11-30T17:45:57Z",
+              "completed_at": "2026-11-30T17:45:57Z"
+            },
+            {
+              "name": "Post Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8,
+              "started_at": "2026-11-30T17:45:57Z",
+              "completed_at": "2026-11-30T17:45:58Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9,
+              "started_at": "2026-11-30T17:45:58Z",
+              "completed_at": "2026-11-30T17:45:58Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/check-runs/142053187338",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "runner_id": 1000085545,
+          "runner_name": "GitHub Actions 1000085545",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions",
+          "logArchived": true,
+          "log": {
+            "source": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46476843216/job/142053187338",
+            "archive": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-other-logs/142053187338.json",
+            "decodedUTF8SHA256": "17f1cdc08076515a4df958ace19265989f8291c322a49c721ecd64d11c3e3ae7",
+            "bytes": 136560,
+            "checkoutEvidence": [
+              "2026-11-30T17:45:54.1149672Z HEAD is now at 887dc1d7fb Merge 8a5afb3bd343d4b3624be1401b35c00c6fdc199f into 75d8bd7e7bad7976936e35d729ea6d01169b9754",
+              "2026-11-30T17:45:54.1327011Z 887dc1d7fb6ce8fdea5f14a4e664278d4bd91228"
+            ]
+          },
+          "actualCheckout": "887dc1d7fb6ce8fdea5f14a4e664278d4bd91228",
+          "checkoutVerified": true
+        }
+      ],
+      "totalJobs": 1,
+      "workflowName": "guards",
+      "source": {
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/8a5afb3bd343d4b3624be1401b35c00c6fdc199f/.github/workflows/guards.yml",
+        "blob": "e4d9f852f9d37078da17fac6ecb56e24cf51a74f"
+      },
+      "qualification": {
+        "rules": 78,
+        "changedPaths": 301,
+        "gateFindings": 0,
+        "warnFindings": 0,
+        "errors": 0,
+        "baseRef": "origin/dev",
+        "evidence": [
+          "2026-11-30T17:45:57.7736413Z guards: 78 rules, 301 changed paths, 0 gate and 0 warn findings, 0 errors."
+        ]
+      }
+    },
+    {
+      "id": 46476602796,
+      "workflow": ".github/workflows/atlas-guard.yml",
+      "name": "atlas-guard",
+      "event": "pull_request",
+      "headSHA": "8a5afb3bd343d4b3624be1401b35c00c6fdc199f",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-11-30T17:44:10Z",
+      "updatedAt": "2026-11-30T17:44:40Z",
+      "runStartedAt": "2026-11-30T17:44:10Z",
+      "runAttempt": 1,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46476602796",
+      "jobs": [
+        {
+          "id": 142052339206,
+          "run_id": 46476602796,
+          "workflow_name": "atlas-guard",
+          "head_branch": "ux-campaign",
+          "run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46476602796",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOU78kOs8AAAAhEvquBg",
+          "head_sha": "8a5afb3bd343d4b3624be1401b35c00c6fdc199f",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/jobs/142052339206",
+          "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46476602796/job/142052339206",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-11-30T17:44:11Z",
+          "started_at": "2026-11-30T17:44:12Z",
+          "completed_at": "2026-11-30T17:44:40Z",
+          "name": "atlas own-snapshot guard",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-30T17:44:13Z",
+              "completed_at": "2026-11-30T17:44:13Z"
+            },
+            {
+              "name": "Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-30T17:44:13Z",
+              "completed_at": "2026-11-30T17:44:37Z"
+            },
+            {
+              "name": "Detect Own-anchored changes",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-30T17:44:37Z",
+              "completed_at": "2026-11-30T17:44:37Z"
+            },
+            {
+              "name": "Setup Node",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 4,
+              "started_at": "2026-11-30T17:44:37Z",
+              "completed_at": "2026-11-30T17:44:37Z"
+            },
+            {
+              "name": "Install Atlas dependencies",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 5,
+              "started_at": "2026-11-30T17:44:37Z",
+              "completed_at": "2026-11-30T17:44:37Z"
+            },
+            {
+              "name": "Build the Own snapshot contract",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 6,
+              "started_at": "2026-11-30T17:44:37Z",
+              "completed_at": "2026-11-30T17:44:37Z"
+            },
+            {
+              "name": "Run the Own snapshot guard",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 7,
+              "started_at": "2026-11-30T17:44:37Z",
+              "completed_at": "2026-11-30T17:44:37Z"
+            },
+            {
+              "name": "Post Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14,
+              "started_at": "2026-11-30T17:44:38Z",
+              "completed_at": "2026-11-30T17:44:38Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15,
+              "started_at": "2026-11-30T17:44:38Z",
+              "completed_at": "2026-11-30T17:44:38Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/check-runs/142052339206",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "runner_id": 1000085532,
+          "runner_name": "GitHub Actions 1000085532",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions",
+          "logArchived": true,
+          "log": {
+            "source": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46476602796/job/142052339206",
+            "archive": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-other-logs/142052339206.json",
+            "decodedUTF8SHA256": "ece673c5a8ef49b8989c5e11b0f50575df649b8421119c2e85b641207eaeabcc",
+            "bytes": 133962,
+            "checkoutEvidence": [
+              "2026-11-30T17:44:37.7417519Z HEAD is now at 887dc1d7fb Merge 8a5afb3bd343d4b3624be1401b35c00c6fdc199f into 75d8bd7e7bad7976936e35d729ea6d01169b9754",
+              "2026-11-30T17:44:37.7557524Z 887dc1d7fb6ce8fdea5f14a4e664278d4bd91228"
+            ]
+          },
+          "actualCheckout": "887dc1d7fb6ce8fdea5f14a4e664278d4bd91228",
+          "checkoutVerified": true
+        }
+      ],
+      "totalJobs": 1,
+      "workflowName": "atlas-guard",
+      "source": {
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/8a5afb3bd343d4b3624be1401b35c00c6fdc199f/.github/workflows/atlas-guard.yml",
+        "blob": "97c2738c447c8cdb37389da612566e716654cc3b"
+      },
+      "qualification": {
+        "scopeDetection": "passed",
+        "ownAnchoredChanges": false,
+        "contractBuildAndGuardExecuted": false,
+        "reason": "No Own-anchored path changed; nothing to guard.",
+        "evidence": [
+          "2026-11-30T17:44:37.7838292Z   BASE_SHA: 75d8bd7e7bad7976936e35d729ea6d01169b9754",
+          "2026-11-30T17:44:37.7838720Z   HEAD_SHA: 8a5afb3bd343d4b3624be1401b35c00c6fdc199f",
+          "2026-11-30T17:44:37.9900086Z No Own-anchored path changed; nothing to guard."
+        ]
+      }
+    },
+    {
+      "id": 46476843965,
+      "workflow": ".github/workflows/omni-artifacts-proof.yml",
+      "name": "omni-artifacts-proof",
+      "event": "pull_request",
+      "headSHA": "8a5afb3bd343d4b3624be1401b35c00c6fdc199f",
+      "status": "completed",
+      "conclusion": "skipped",
+      "createdAt": "2026-11-30T17:45:28Z",
+      "updatedAt": "2026-11-30T17:45:29Z",
+      "runStartedAt": "2026-11-30T17:45:28Z",
+      "runAttempt": 1,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46476843965",
+      "jobs": [
+        {
+          "id": 142053271713,
+          "run_id": 46476843965,
+          "workflow_name": "omni-artifacts-proof",
+          "head_branch": "ux-campaign",
+          "run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46476843965",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOU78kOs8AAAAhEwjooQ",
+          "head_sha": "8a5afb3bd343d4b3624be1401b35c00c6fdc199f",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/jobs/142053271713",
+          "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46476843965/job/142053271713",
+          "status": "completed",
+          "conclusion": "skipped",
+          "created_at": "2026-11-30T17:45:37Z",
+          "started_at": "2026-11-30T17:45:37Z",
+          "completed_at": "2026-11-30T17:45:28Z",
+          "name": "proof",
+          "steps": [],
+          "check_run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/check-runs/142053271713",
+          "labels": [],
+          "runner_id": null,
+          "runner_name": null,
+          "runner_group_id": null,
+          "runner_group_name": null,
+          "logArchived": false
+        }
+      ],
+      "totalJobs": 1,
+      "workflowName": "omni-artifacts-proof",
+      "source": {
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/8a5afb3bd343d4b3624be1401b35c00c6fdc199f/.github/workflows/omni-artifacts-proof.yml",
+        "blob": "2d6a1d943df3537fc76597338b16e812ac7ba89f"
+      },
+      "qualification": {
+        "applicable": false,
+        "expectedConclusion": "skipped",
+        "condition": "github.event.label.name == 'omni-artifacts'",
+        "reason": "This run was triggered by epic, not omni-artifacts; the reusable proof was not requested or executed.",
+        "sourceNote": "The condition comes from the workflow at the frozen head. A skipped job has no checkout; no checkout verification is claimed."
+      }
+    }
+  ],
+  "earlierGuardsRuns": [
+    {
+      "id": 46476840032,
+      "workflow": ".github/workflows/guards.yml",
+      "name": "guards",
+      "event": "pull_request",
+      "headSHA": "8a5afb3bd343d4b3624be1401b35c00c6fdc199f",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "createdAt": "2026-11-30T17:45:27Z",
+      "updatedAt": "2026-11-30T17:45:29Z",
+      "runStartedAt": "2026-11-30T17:45:27Z",
+      "runAttempt": 1,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46476840032",
+      "jobs": [
+        {
+          "id": 142053170175,
+          "run_id": 46476840032,
+          "workflow_name": "guards",
+          "head_branch": "ux-campaign",
+          "run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46476840032",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOU78kOs8AAAAhEwdb_w",
+          "head_sha": "8a5afb3bd343d4b3624be1401b35c00c6fdc199f",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/jobs/142053170175",
+          "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46476840032/job/142053170175",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "created_at": "2026-11-30T17:45:28Z",
+          "started_at": "2026-11-30T17:45:28Z",
+          "completed_at": "2026-11-30T17:45:28Z",
+          "name": "guards",
+          "steps": [],
+          "check_run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/check-runs/142053170175",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "runner_id": 0,
+          "runner_name": "",
+          "runner_group_id": 0,
+          "runner_group_name": "",
+          "logArchived": false
+        }
+      ],
+      "totalJobs": 1,
+      "workflowName": "guards",
+      "source": {
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/8a5afb3bd343d4b3624be1401b35c00c6fdc199f/.github/workflows/guards.yml",
+        "blob": "e4d9f852f9d37078da17fac6ecb56e24cf51a74f"
+      }
+    },
+    {
+      "id": 46476602492,
+      "workflow": ".github/workflows/guards.yml",
+      "name": "guards",
+      "event": "pull_request",
+      "headSHA": "8a5afb3bd343d4b3624be1401b35c00c6fdc199f",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-11-30T17:44:10Z",
+      "updatedAt": "2026-11-30T17:44:42Z",
+      "runStartedAt": "2026-11-30T17:44:10Z",
+      "runAttempt": 1,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46476602492",
+      "jobs": [
+        {
+          "id": 142052340866,
+          "run_id": 46476602492,
+          "workflow_name": "guards",
+          "head_branch": "ux-campaign",
+          "run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46476602492",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOU78kOs8AAAAhEvq0gg",
+          "head_sha": "8a5afb3bd343d4b3624be1401b35c00c6fdc199f",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/jobs/142052340866",
+          "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46476602492/job/142052340866",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-11-30T17:44:11Z",
+          "started_at": "2026-11-30T17:44:12Z",
+          "completed_at": "2026-11-30T17:44:41Z",
+          "name": "guards",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-30T17:44:13Z",
+              "completed_at": "2026-11-30T17:44:14Z"
+            },
+            {
+              "name": "Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-30T17:44:14Z",
+              "completed_at": "2026-11-30T17:44:34Z"
+            },
+            {
+              "name": "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-30T17:44:34Z",
+              "completed_at": "2026-11-30T17:44:35Z"
+            },
+            {
+              "name": "Run guards",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-11-30T17:44:35Z",
+              "completed_at": "2026-11-30T17:44:39Z"
+            },
+            {
+              "name": "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7,
+              "started_at": "2026-11-30T17:44:39Z",
+              "completed_at": "2026-11-30T17:44:39Z"
+            },
+            {
+              "name": "Post Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8,
+              "started_at": "2026-11-30T17:44:39Z",
+              "completed_at": "2026-11-30T17:44:39Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9,
+              "started_at": "2026-11-30T17:44:39Z",
+              "completed_at": "2026-11-30T17:44:39Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/check-runs/142052340866",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "runner_id": 1000085533,
+          "runner_name": "GitHub Actions 1000085533",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions",
+          "logArchived": false
+        }
+      ],
+      "totalJobs": 1,
+      "workflowName": "guards",
+      "source": {
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/8a5afb3bd343d4b3624be1401b35c00c6fdc199f/.github/workflows/guards.yml",
+        "blob": "e4d9f852f9d37078da17fac6ecb56e24cf51a74f"
+      }
+    }
+  ],
+  "updatedAt": "2026-11-30T17:53:58.579247+00:00",
+  "scope": [
+    "typecheck",
+    "native",
+    "storybook",
+    "nix-eval",
+    "guards",
+    "atlas-guard",
+    "omni-artifacts-proof"
+  ],
+  "status": "Complete: six applicable non-test workflows succeeded, all eight executed jobs succeeded; the separately labeled omni-artifacts-proof was expectedly skipped.",
+  "applicableWorkflowCount": 6,
+  "successfulExecutedJobs": 8,
+  "expectedSkippedJobs": 1,
+  "executedJobCheckoutsVerified": 8,
+  "testWorkflowIncluded": false,
+  "trigger": {
+    "kind": "pull_request labeled epic",
+    "requestedAt": "2026-11-30T17:45:26Z",
+    "observedCreatedAt": "2026-11-30T17:45:28Z",
+    "atlasException": "atlas-guard is attached to the preceding synchronize event on the same H/B/M, at 17:44:10Z; its workflow does not trigger on labels."
+  },
+  "guardsSelection": {
+    "selected": 46476843216,
+    "earlierSynchronizeSuccess": 46476602492,
+    "intermediateUnlabelledCancelled": 46476840032,
+    "interpretation": "The current applicable guards run succeeded. The intermediate cancellation is retained as a superseded run, consistent with guards concurrency cancel-in-progress and the epic relabel sequence; it is not relabeled as success."
+  },
+  "operations": {
+    "repositoryMutated": false,
+    "testsRunLocally": false,
+    "runsMutatedOrRerun": false,
+    "work": "Read-only GitHub metadata/log/source verification and scratch evidence writes."
+  },
+  "limits": [
+    "This receipt covers only the listed non-test workflows and does not assert that the main test workflow passed.",
+    "The skipped proof timestamps are preserved as returned by GitHub; no elapsed duration or execution is inferred from them.",
+    "Expected mutation-control failures in native/helper are separated from actual job/step failures."
+  ]
+}

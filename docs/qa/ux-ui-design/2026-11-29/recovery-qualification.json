@@ -1014,5 +1014,16 @@
     "conditionally_skipped_workflow": "omni-artifacts-proof; epic does not request the separate omni-artifacts proof label",
     "binding": "Match workflow run.head_sha to the final PR head, and checkout/test-scope.sourceSha to the verified synthetic merge commit. Nested pull_requests[].head.sha is mutable and is not historical source evidence.",
     "e2e_acceptance": "Check all nine shard stability receipts and reuse origins; a success conclusion alone does not demonstrate zero retries or flakes."
+  },
+  "integration_followup": {
+    "summary": "recovery-integration-summary.json",
+    "product_head": "9cbc959a8447f8a71db23e84c463a44a6b93dc6d",
+    "product_tree": "577470987b834fe71fcc743cb0dffdd9a02def14",
+    "integrated_dev": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+    "preceding_full_run": 46476843744,
+    "preceding_full_result": "failure:89success/6failure/2cancelled/1skipped",
+    "focused_repair_receipts_complete": true,
+    "new_full_gate_and_merge_still_required": true,
+    "authoritative_receipt": "https://github.com/gustavomhss/hugr-orchestra/pull/1769"
   }
 }

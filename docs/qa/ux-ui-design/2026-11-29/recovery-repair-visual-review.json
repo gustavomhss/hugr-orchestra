@@ -1,0 +1,1388 @@
+{
+  "schema_version": 1,
+  "reviewer": "root",
+  "reviewed_at_utc": "2026-11-30T18:43:02.090798+00:00",
+  "verdict": "PASS within the still-image and reported contrast scope below",
+  "images_personally_viewed": [
+    {
+      "path": "e2e-repair/attachments/atlas-reduced-motion.png",
+      "run": 46483007202,
+      "sha256": "93f143fad6fb98909b7f071d530698d49f316d6072ed6db8b32555bdb2f05732",
+      "pixels": [
+        1440,
+        960
+      ],
+      "scope": "Atlas layout and visible selected nodes/labels at the captured instant; no motion inference",
+      "personally_viewed": true
+    },
+    {
+      "path": "e2e-repair/extracted/packages/app-shell/e2e/test-results/regression-orchestra-acces-cbb51-urn-focus-and-meet-contrast-chromium/test-failed-1.png",
+      "run": 46483007202,
+      "sha256": "abbfe8a4ba699b38299fb2248019f63f7adc8b93a11ad72599ea2ffadfed8385",
+      "pixels": [
+        1672,
+        941
+      ],
+      "scope": "Dark sidebar/home at failed WIP expectation; WIP marks absent in the production bundle",
+      "personally_viewed": true
+    },
+    {
+      "path": "e2e-repair/extracted/packages/app-shell/e2e/test-results/regression-orchestra-acces-0b985-urn-focus-and-meet-contrast-chromium/test-failed-1.png",
+      "run": 46483007202,
+      "sha256": "533b5e62afdce7ce799b4e342cd21dd7c209cf1b5ec9b9be42f97a8977cec4f4",
+      "pixels": [
+        1672,
+        941
+      ],
+      "scope": "Light sidebar/home at failed WIP expectation; WIP marks absent in the production bundle",
+      "personally_viewed": true
+    },
+    {
+      "path": "e2e-wip/attachments/atlas-canvas-light.png",
+      "run": 46485553622,
+      "sha256": "ad00a71d1453eebae14a2b6eaf342de09246429b722d76c757ab3af2dbfae756",
+      "pixels": [
+        1440,
+        960
+      ],
+      "scope": "Theme-appropriate visible active graph/selection panel",
+      "personally_viewed": true
+    },
+    {
+      "path": "e2e-wip/attachments/atlas-canvas-gruvbox.png",
+      "run": 46485553622,
+      "sha256": "b7fa4be021ab5e600a43dc65eb96449705f632bfd675e49416bc1228ba76f201",
+      "pixels": [
+        1440,
+        960
+      ],
+      "scope": "Theme-appropriate visible active graph/selection panel",
+      "personally_viewed": true
+    },
+    {
+      "path": "e2e-wip/attachments/atlas-canvas-nord.png",
+      "run": 46485553622,
+      "sha256": "63ec4a86c76e62dc02b3a4f11699980d0ba009f43b42ffcb760f6de8150661d4",
+      "pixels": [
+        1440,
+        960
+      ],
+      "scope": "Theme-appropriate visible active graph/selection panel",
+      "personally_viewed": true
+    },
+    {
+      "path": "e2e-wip/attachments/current-new-session-typography-dark.png",
+      "run": 46485553622,
+      "sha256": "84dd0895f9e1218a3bedd53851fcf0afbc826b7ee41649076869e2a5e6eeff44",
+      "pixels": [
+        1440,
+        960
+      ],
+      "scope": "Current new-session composer, labels and titlebar fit without visible overlap",
+      "personally_viewed": true
+    },
+    {
+      "path": "e2e-wip/attachments/current-new-session-typography-light.png",
+      "run": 46485553622,
+      "sha256": "464a6d1e5142e1d5ceb14e568da2577413919a2a3ab474450552050562769b74",
+      "pixels": [
+        1440,
+        960
+      ],
+      "scope": "Current new-session composer, labels and titlebar fit without visible overlap",
+      "personally_viewed": true
+    }
+  ],
+  "unique_hashes_viewed": 8,
+  "latest_reduced_motion_image_identical_to_personally_viewed_predecessor": {
+    "run": 46485553622,
+    "sha256": "93f143fad6fb98909b7f071d530698d49f316d6072ed6db8b32555bdb2f05732",
+    "equal": true
+  },
+  "contrast": {
+    "run": 46485553622,
+    "files": [
+      {
+        "name": "sidebar-light-contrast.json",
+        "sha256": "65df62d926e61c3e3ec4bf61349308be87baced61fcc127703fc138c285cd324",
+        "targets": 21,
+        "results": [
+          {
+            "name": "brand descriptor",
+            "ratio": 4.73,
+            "required": 4.5,
+            "fg": "#5c646e",
+            "bg": "#e0e5eb",
+            "samples": 1
+          },
+          {
+            "name": "toggle icon",
+            "ratio": 6.04,
+            "required": 3,
+            "fg": "#4d5662",
+            "bg": "#e3e8ed",
+            "samples": 1
+          },
+          {
+            "name": "nav label",
+            "ratio": 8.31,
+            "required": 4.5,
+            "fg": "#333c48",
+            "bg": "#dadfe3",
+            "samples": 24
+          },
+          {
+            "name": "current nav label",
+            "ratio": 10.82,
+            "required": 4.5,
+            "fg": "#141a21",
+            "bg": "#bfcddd",
+            "samples": 1
+          },
+          {
+            "name": "nav icon",
+            "ratio": 4.53,
+            "required": 3,
+            "fg": "#1653a6",
+            "bg": "#bdcbdc",
+            "samples": 25
+          },
+          {
+            "name": "search key",
+            "ratio": 9.48,
+            "required": 4.5,
+            "fg": "#333c48",
+            "bg": "#eaedef",
+            "samples": 1
+          },
+          {
+            "name": "profile name",
+            "ratio": 14.21,
+            "required": 4.5,
+            "fg": "#1d232a",
+            "bg": "#f1f3f4",
+            "samples": 1
+          },
+          {
+            "name": "profile meta",
+            "ratio": 5.38,
+            "required": 4.5,
+            "fg": "#5c646e",
+            "bg": "#f1f3f4",
+            "samples": 1
+          },
+          {
+            "name": "sidebar footer",
+            "ratio": 8.26,
+            "required": 4.5,
+            "fg": "#353d46",
+            "bg": "#dbe0e4",
+            "samples": 1
+          },
+          {
+            "name": "Home text",
+            "ratio": 4.94,
+            "required": 4.5,
+            "fg": "#ffffff",
+            "bg": "#3873b0",
+            "samples": 45
+          },
+          {
+            "name": "nav focus ring",
+            "ratio": 6.26,
+            "required": 3,
+            "fg": "#0c3e6c",
+            "bg": "#bcc5cc",
+            "samples": 1
+          },
+          {
+            "name": "current-page focus ring",
+            "ratio": 6.68,
+            "required": 3,
+            "fg": "#0c3e6c",
+            "bg": "#beccdc",
+            "samples": 1
+          },
+          {
+            "name": "profile focus ring",
+            "ratio": 9.81,
+            "required": 3,
+            "fg": "#0c3e6c",
+            "bg": "#f1f3f4",
+            "samples": 1
+          },
+          {
+            "name": "menu group label",
+            "ratio": 10.8,
+            "required": 4.5,
+            "fg": "#363e48",
+            "bg": "#feffff",
+            "samples": 1
+          },
+          {
+            "name": "menu project",
+            "ratio": 14.7,
+            "required": 4.5,
+            "fg": "#1a1f26",
+            "bg": "#f0f2f3",
+            "samples": 1
+          },
+          {
+            "name": "menu add project",
+            "ratio": 10.8,
+            "required": 4.5,
+            "fg": "#343d48",
+            "bg": "#fbfdff",
+            "samples": 1
+          },
+          {
+            "name": "menu item focus ring",
+            "ratio": 9.69,
+            "required": 3,
+            "fg": "#0c3e6c",
+            "bg": "#f0f1f3",
+            "samples": 1
+          },
+          {
+            "name": "compact nav focus ring",
+            "ratio": 10.07,
+            "required": 3,
+            "fg": "#0c3e6c",
+            "bg": "#f5f5f8",
+            "samples": 1
+          },
+          {
+            "name": "compact nav icon",
+            "ratio": 4.68,
+            "required": 3,
+            "fg": "#1653a6",
+            "bg": "#c2cede",
+            "samples": 25
+          },
+          {
+            "name": "compact toggle icon",
+            "ratio": 5.83,
+            "required": 3,
+            "fg": "#4d5662",
+            "bg": "#e0e4eb",
+            "samples": 1
+          },
+          {
+            "name": "chapter text",
+            "ratio": 4.94,
+            "required": 4.5,
+            "fg": "#ffffff",
+            "bg": "#3873b0",
+            "samples": 11
+          }
+        ]
+      },
+      {
+        "name": "governance-light-contrast.json",
+        "sha256": "fbfc7639d95ae01b753812664333173733faa24158e5db67f6547f4ccfb9073a",
+        "targets": 17,
+        "results": [
+          {
+            "name": "dialog title",
+            "ratio": 16.29,
+            "required": 4.5,
+            "fg": "#1a1f26",
+            "bg": "#fcfdff",
+            "samples": 1
+          },
+          {
+            "name": "dialog description",
+            "ratio": 10.76,
+            "required": 4.5,
+            "fg": "#343d48",
+            "bg": "#fbfdff",
+            "samples": 1
+          },
+          {
+            "name": "fact term",
+            "ratio": 10.8,
+            "required": 4.5,
+            "fg": "#343d48",
+            "bg": "#fbfdff",
+            "samples": 5
+          },
+          {
+            "name": "fact value",
+            "ratio": 10.83,
+            "required": 4.5,
+            "fg": "#343d48",
+            "bg": "#fcfdff",
+            "samples": 6
+          },
+          {
+            "name": "notice",
+            "ratio": 10.82,
+            "required": 4.5,
+            "fg": "#343d48",
+            "bg": "#fcfdff",
+            "samples": 2
+          },
+          {
+            "name": "section heading",
+            "ratio": 15.91,
+            "required": 4.5,
+            "fg": "#1a1f26",
+            "bg": "#f8fbfe",
+            "samples": 4
+          },
+          {
+            "name": "approval summary",
+            "ratio": 10.74,
+            "required": 4.5,
+            "fg": "#343d48",
+            "bg": "#fbfcff",
+            "samples": 2
+          },
+          {
+            "name": "note",
+            "ratio": 10.52,
+            "required": 4.5,
+            "fg": "#343d48",
+            "bg": "#f7fafd",
+            "samples": 9
+          },
+          {
+            "name": "record kind",
+            "ratio": 15.87,
+            "required": 4.5,
+            "fg": "#1a1f26",
+            "bg": "#f8fafe",
+            "samples": 6
+          },
+          {
+            "name": "record state",
+            "ratio": 10.55,
+            "required": 4.5,
+            "fg": "#343d48",
+            "bg": "#f8fafe",
+            "samples": 6
+          },
+          {
+            "name": "record id",
+            "ratio": 10.5,
+            "required": 4.5,
+            "fg": "#343d48",
+            "bg": "#f7fafd",
+            "samples": 13
+          },
+          {
+            "name": "record reason",
+            "ratio": 16.01,
+            "required": 4.5,
+            "fg": "#1a1f26",
+            "bg": "#f9fbfe",
+            "samples": 1
+          },
+          {
+            "name": "record time",
+            "ratio": 10.55,
+            "required": 4.5,
+            "fg": "#343d48",
+            "bg": "#f8fafe",
+            "samples": 6
+          },
+          {
+            "name": "record action",
+            "ratio": 15.84,
+            "required": 4.5,
+            "fg": "#1a1f26",
+            "bg": "#f8fafd",
+            "samples": 6
+          },
+          {
+            "name": "retained output",
+            "ratio": 16.01,
+            "required": 4.5,
+            "fg": "#1a1f26",
+            "bg": "#f9fbfe",
+            "samples": 2
+          },
+          {
+            "name": "close button focus ring",
+            "ratio": 10.92,
+            "required": 3,
+            "fg": "#0c3e6c",
+            "bg": "#ffffff",
+            "samples": 1
+          },
+          {
+            "name": "record action focus ring",
+            "ratio": 10.52,
+            "required": 3,
+            "fg": "#0c3e6c",
+            "bg": "#f9fbfe",
+            "samples": 1
+          }
+        ]
+      },
+      {
+        "name": "governance-dark-contrast.json",
+        "sha256": "70f26a4b16c764316dafa0fd98bd95b4846c2fc580eb57f49fa9e830858eccfa",
+        "targets": 17,
+        "results": [
+          {
+            "name": "dialog title",
+            "ratio": 14.17,
+            "required": 4.5,
+            "fg": "#eef1f5",
+            "bg": "#18222f",
+            "samples": 1
+          },
+          {
+            "name": "dialog description",
+            "ratio": 8.3,
+            "required": 4.5,
+            "fg": "#b2c0cf",
+            "bg": "#1a2635",
+            "samples": 1
+          },
+          {
+            "name": "fact term",
+            "ratio": 8.59,
+            "required": 4.5,
+            "fg": "#b2c0cf",
+            "bg": "#182330",
+            "samples": 5
+          },
+          {
+            "name": "fact value",
+            "ratio": 8.21,
+            "required": 4.5,
+            "fg": "#b2c0cf",
+            "bg": "#1a2636",
+            "samples": 6
+          },
+          {
+            "name": "notice",
+            "ratio": 8.21,
+            "required": 4.5,
+            "fg": "#b2c0cf",
+            "bg": "#1a2636",
+            "samples": 2
+          },
+          {
+            "name": "section heading",
+            "ratio": 13.43,
+            "required": 4.5,
+            "fg": "#eef1f5",
+            "bg": "#1a2636",
+            "samples": 4
+          },
+          {
+            "name": "approval summary",
+            "ratio": 8.39,
+            "required": 4.5,
+            "fg": "#b2c0cf",
+            "bg": "#192533",
+            "samples": 2
+          },
+          {
+            "name": "note",
+            "ratio": 8.21,
+            "required": 4.5,
+            "fg": "#b2c0cf",
+            "bg": "#1a2636",
+            "samples": 9
+          },
+          {
+            "name": "record kind",
+            "ratio": 13.43,
+            "required": 4.5,
+            "fg": "#eef1f5",
+            "bg": "#1a2636",
+            "samples": 6
+          },
+          {
+            "name": "record state",
+            "ratio": 8.21,
+            "required": 4.5,
+            "fg": "#b2c0cf",
+            "bg": "#1a2636",
+            "samples": 6
+          },
+          {
+            "name": "record id",
+            "ratio": 8.21,
+            "required": 4.5,
+            "fg": "#b2c0cf",
+            "bg": "#1a2636",
+            "samples": 13
+          },
+          {
+            "name": "record reason",
+            "ratio": 14.86,
+            "required": 4.5,
+            "fg": "#eef1f5",
+            "bg": "#141e2a",
+            "samples": 1
+          },
+          {
+            "name": "record time",
+            "ratio": 8.21,
+            "required": 4.5,
+            "fg": "#b2c0cf",
+            "bg": "#1a2636",
+            "samples": 6
+          },
+          {
+            "name": "record action",
+            "ratio": 13.43,
+            "required": 4.5,
+            "fg": "#eef1f5",
+            "bg": "#1a2636",
+            "samples": 6
+          },
+          {
+            "name": "retained output",
+            "ratio": 14.06,
+            "required": 4.5,
+            "fg": "#eef1f5",
+            "bg": "#172331",
+            "samples": 2
+          },
+          {
+            "name": "close button focus ring",
+            "ratio": 8.32,
+            "required": 3,
+            "fg": "#9dc3e9",
+            "bg": "#1a2635",
+            "samples": 1
+          },
+          {
+            "name": "record action focus ring",
+            "ratio": 9.22,
+            "required": 3,
+            "fg": "#9dc3e9",
+            "bg": "#131d29",
+            "samples": 1
+          }
+        ]
+      },
+      {
+        "name": "cockpit-light-contrast.json",
+        "sha256": "0e255057a748fb1bd1ae293902931d2511f108b53346767f63957166bec97f82",
+        "targets": 20,
+        "results": [
+          {
+            "name": "Dock title",
+            "ratio": 15.07,
+            "required": 4.5,
+            "fg": "#20262e",
+            "bg": "#fefefe",
+            "samples": 1
+          },
+          {
+            "name": "Dock selected pane",
+            "ratio": 14.01,
+            "required": 4.5,
+            "fg": "#141a21",
+            "bg": "#e0e7ee",
+            "samples": 1
+          },
+          {
+            "name": "Dock pane",
+            "ratio": 5.63,
+            "required": 4.5,
+            "fg": "#5e6873",
+            "bg": "#fefefe",
+            "samples": 3
+          },
+          {
+            "name": "Dock status",
+            "ratio": 5.56,
+            "required": 4.5,
+            "fg": "#5f6873",
+            "bg": "#fdfdfe",
+            "samples": 1
+          },
+          {
+            "name": "Dock tab focus ring",
+            "ratio": 8.64,
+            "required": 3,
+            "fg": "#0c3e6c",
+            "bg": "#dee6ed",
+            "samples": 1
+          },
+          {
+            "name": "Tasks title",
+            "ratio": 15,
+            "required": 4.5,
+            "fg": "#20262e",
+            "bg": "#fdfdfe",
+            "samples": 1
+          },
+          {
+            "name": "Tasks count",
+            "ratio": 10.76,
+            "required": 4.5,
+            "fg": "#0c3e6c",
+            "bg": "#fdfdfe",
+            "samples": 1
+          },
+          {
+            "name": "Tasks failures",
+            "ratio": 5.95,
+            "required": 4.5,
+            "fg": "#9c4a42",
+            "bg": "#fdfdfe",
+            "samples": 1
+          },
+          {
+            "name": "Tasks view all",
+            "ratio": 10.76,
+            "required": 4.5,
+            "fg": "#0c3e6c",
+            "bg": "#fdfdfe",
+            "samples": 1
+          },
+          {
+            "name": "task title",
+            "ratio": 14.46,
+            "required": 4.5,
+            "fg": "#20262e",
+            "bg": "#f7f9fb",
+            "samples": 3
+          },
+          {
+            "name": "task meta",
+            "ratio": 5.33,
+            "required": 4.5,
+            "fg": "#5f6873",
+            "bg": "#f7f9fb",
+            "samples": 9
+          },
+          {
+            "name": "Activity title",
+            "ratio": 15.02,
+            "required": 4.5,
+            "fg": "#20262e",
+            "bg": "#fdfdfe",
+            "samples": 1
+          },
+          {
+            "name": "Activity filter",
+            "ratio": 5.53,
+            "required": 4.5,
+            "fg": "#5f6873",
+            "bg": "#fcfdfd",
+            "samples": 2
+          },
+          {
+            "name": "Activity kind",
+            "ratio": 5.36,
+            "required": 4.5,
+            "fg": "#5f6873",
+            "bg": "#f7f9fb",
+            "samples": 4
+          },
+          {
+            "name": "Activity name",
+            "ratio": 14.44,
+            "required": 4.5,
+            "fg": "#20262e",
+            "bg": "#f7f9fb",
+            "samples": 4
+          },
+          {
+            "name": "Activity meta",
+            "ratio": 5.33,
+            "required": 4.5,
+            "fg": "#5f6873",
+            "bg": "#f7f9fb",
+            "samples": 4
+          },
+          {
+            "name": "task row focus ring",
+            "ratio": 10.65,
+            "required": 3,
+            "fg": "#0c3e6c",
+            "bg": "#fbfcfd",
+            "samples": 1
+          },
+          {
+            "name": "task section",
+            "ratio": 5.41,
+            "required": 4.5,
+            "fg": "#5f6873",
+            "bg": "#f9fafc",
+            "samples": 2
+          },
+          {
+            "name": "task stats",
+            "ratio": 10.15,
+            "required": 4.5,
+            "fg": "#363e48",
+            "bg": "#f6f8fa",
+            "samples": 56
+          },
+          {
+            "name": "activity row focus ring",
+            "ratio": 10.67,
+            "required": 3,
+            "fg": "#0c3e6c",
+            "bg": "#fcfcfd",
+            "samples": 1
+          }
+        ]
+      },
+      {
+        "name": "evidence-light-contrast.json",
+        "sha256": "0942b0f1d62fc86e9625332cd585452b2bbccbd85037290b68ec02080538d7af",
+        "targets": 18,
+        "results": [
+          {
+            "name": "evidence tab",
+            "ratio": 5.51,
+            "required": 4.5,
+            "fg": "#5e6873",
+            "bg": "#fcfcfd",
+            "samples": 2
+          },
+          {
+            "name": "evidence command",
+            "ratio": 5.66,
+            "required": 4.5,
+            "fg": "#5e6671",
+            "bg": "#fbfcfd",
+            "samples": 1
+          },
+          {
+            "name": "evidence status",
+            "ratio": 4.94,
+            "required": 4.5,
+            "fg": "#3f7a4c",
+            "bg": "#fbfbfc",
+            "samples": 1
+          },
+          {
+            "name": "evidence output link",
+            "ratio": 10.55,
+            "required": 4.5,
+            "fg": "#0c3e6c",
+            "bg": "#fafbfc",
+            "samples": 1
+          },
+          {
+            "name": "evidence rows",
+            "ratio": 4.92,
+            "required": 4.5,
+            "fg": "#3f7a4c",
+            "bg": "#fafafc",
+            "samples": 4
+          },
+          {
+            "name": "evidence exit line",
+            "ratio": 8.83,
+            "required": 4.5,
+            "fg": "#3f4854",
+            "bg": "#f9f9fb",
+            "samples": 2
+          },
+          {
+            "name": "evidence meta",
+            "ratio": 5.22,
+            "required": 4.5,
+            "fg": "#5e6671",
+            "bg": "#f1f3f6",
+            "samples": 3
+          },
+          {
+            "name": "evidence actions",
+            "ratio": 10.47,
+            "required": 4.5,
+            "fg": "#353d48",
+            "bg": "#f9fafb",
+            "samples": 2
+          },
+          {
+            "name": "evidence tab focus ring",
+            "ratio": 10.61,
+            "required": 3,
+            "fg": "#0c3e6c",
+            "bg": "#fcfbfd",
+            "samples": 1
+          },
+          {
+            "name": "evidence action focus ring",
+            "ratio": 9.7,
+            "required": 3,
+            "fg": "#0c3e6c",
+            "bg": "#eff2f4",
+            "samples": 1
+          },
+          {
+            "name": "replay title",
+            "ratio": 16.2,
+            "required": 4.5,
+            "fg": "#1a1f26",
+            "bg": "#fbfdff",
+            "samples": 1
+          },
+          {
+            "name": "replay description",
+            "ratio": 10.71,
+            "required": 4.5,
+            "fg": "#343d48",
+            "bg": "#fafcfe",
+            "samples": 1
+          },
+          {
+            "name": "replay term",
+            "ratio": 10.64,
+            "required": 4.5,
+            "fg": "#343d48",
+            "bg": "#f9fbfe",
+            "samples": 4
+          },
+          {
+            "name": "replay value",
+            "ratio": 16.14,
+            "required": 4.5,
+            "fg": "#1a1f26",
+            "bg": "#fafcff",
+            "samples": 6
+          },
+          {
+            "name": "replay warning",
+            "ratio": 10.63,
+            "required": 4.5,
+            "fg": "#343d48",
+            "bg": "#f9fbfe",
+            "samples": 1
+          },
+          {
+            "name": "replay buttons",
+            "ratio": 4.94,
+            "required": 4.5,
+            "fg": "#ffffff",
+            "bg": "#3873b0",
+            "samples": 3
+          },
+          {
+            "name": "dialog Close focus ring",
+            "ratio": 10.91,
+            "required": 3,
+            "fg": "#0c3e6c",
+            "bg": "#feffff",
+            "samples": 1
+          },
+          {
+            "name": "dialog Cancel focus ring",
+            "ratio": 10.4,
+            "required": 3,
+            "fg": "#003e72",
+            "bg": "#f8fafd",
+            "samples": 1
+          }
+        ]
+      },
+      {
+        "name": "sidebar-dark-contrast.json",
+        "sha256": "60c3ae6ab267bfc726109314a397101b87485d22cee2003f289a07fac04ddf0c",
+        "targets": 21,
+        "results": [
+          {
+            "name": "brand descriptor",
+            "ratio": 9.86,
+            "required": 4.5,
+            "fg": "#b4c5da",
+            "bg": "#121b25",
+            "samples": 1
+          },
+          {
+            "name": "toggle icon",
+            "ratio": 9.1,
+            "required": 3,
+            "fg": "#aebdcb",
+            "bg": "#121a24",
+            "samples": 1
+          },
+          {
+            "name": "nav label",
+            "ratio": 8.49,
+            "required": 4.5,
+            "fg": "#bcc8d6",
+            "bg": "#282a2f",
+            "samples": 24
+          },
+          {
+            "name": "current nav label",
+            "ratio": 10.88,
+            "required": 4.5,
+            "fg": "#edf3f9",
+            "bg": "#26374a",
+            "samples": 1
+          },
+          {
+            "name": "nav icon",
+            "ratio": 7.46,
+            "required": 3,
+            "fg": "#aebdcb",
+            "bg": "#292a2f",
+            "samples": 25
+          },
+          {
+            "name": "search key",
+            "ratio": 10.29,
+            "required": 4.5,
+            "fg": "#b5c5d5",
+            "bg": "#0f161e",
+            "samples": 1
+          },
+          {
+            "name": "profile name",
+            "ratio": 15.83,
+            "required": 4.5,
+            "fg": "#eef1f5",
+            "bg": "#0f1821",
+            "samples": 1
+          },
+          {
+            "name": "profile meta",
+            "ratio": 10.17,
+            "required": 4.5,
+            "fg": "#b4c5d7",
+            "bg": "#0f1821",
+            "samples": 1
+          },
+          {
+            "name": "sidebar footer",
+            "ratio": 10.65,
+            "required": 4.5,
+            "fg": "#afc3d5",
+            "bg": "#090e14",
+            "samples": 1
+          },
+          {
+            "name": "Home text",
+            "ratio": 4.94,
+            "required": 4.5,
+            "fg": "#ffffff",
+            "bg": "#3873b0",
+            "samples": 45
+          },
+          {
+            "name": "nav focus ring",
+            "ratio": 7.81,
+            "required": 3,
+            "fg": "#9dc3e9",
+            "bg": "#282a2f",
+            "samples": 1
+          },
+          {
+            "name": "current-page focus ring",
+            "ratio": 6.42,
+            "required": 3,
+            "fg": "#9dc3e9",
+            "bg": "#28394d",
+            "samples": 1
+          },
+          {
+            "name": "profile focus ring",
+            "ratio": 9.75,
+            "required": 3,
+            "fg": "#9dc3e9",
+            "bg": "#0f1821",
+            "samples": 1
+          },
+          {
+            "name": "menu group label",
+            "ratio": 8.43,
+            "required": 4.5,
+            "fg": "#aec2d4",
+            "bg": "#192534",
+            "samples": 1
+          },
+          {
+            "name": "menu project",
+            "ratio": 12.27,
+            "required": 4.5,
+            "fg": "#eef1f5",
+            "bg": "#222d3b",
+            "samples": 1
+          },
+          {
+            "name": "menu add project",
+            "ratio": 8.7,
+            "required": 4.5,
+            "fg": "#b2c0cf",
+            "bg": "#17222f",
+            "samples": 1
+          },
+          {
+            "name": "menu item focus ring",
+            "ratio": 7.54,
+            "required": 3,
+            "fg": "#9dc3e9",
+            "bg": "#222d3b",
+            "samples": 1
+          },
+          {
+            "name": "compact nav focus ring",
+            "ratio": 8.93,
+            "required": 3,
+            "fg": "#9dc3e9",
+            "bg": "#1c2025",
+            "samples": 1
+          },
+          {
+            "name": "compact nav icon",
+            "ratio": 7.46,
+            "required": 3,
+            "fg": "#aebdcb",
+            "bg": "#292a2f",
+            "samples": 25
+          },
+          {
+            "name": "compact toggle icon",
+            "ratio": 9,
+            "required": 3,
+            "fg": "#aebdcb",
+            "bg": "#131b26",
+            "samples": 1
+          },
+          {
+            "name": "chapter text",
+            "ratio": 4.94,
+            "required": 4.5,
+            "fg": "#ffffff",
+            "bg": "#3873b0",
+            "samples": 11
+          }
+        ]
+      },
+      {
+        "name": "cockpit-dark-contrast.json",
+        "sha256": "e4dc5c876e5314015d3de530beb3d80ddd088a30d83220f935d75c097b83e58e",
+        "targets": 20,
+        "results": [
+          {
+            "name": "Dock title",
+            "ratio": 11.76,
+            "required": 4.5,
+            "fg": "#d6dde4",
+            "bg": "#18222d",
+            "samples": 1
+          },
+          {
+            "name": "Dock selected pane",
+            "ratio": 11.98,
+            "required": 4.5,
+            "fg": "#e8eef4",
+            "bg": "#202d3b",
+            "samples": 1
+          },
+          {
+            "name": "Dock pane",
+            "ratio": 5.85,
+            "required": 4.5,
+            "fg": "#8b9bab",
+            "bg": "#161f29",
+            "samples": 3
+          },
+          {
+            "name": "Dock status",
+            "ratio": 4.89,
+            "required": 4.5,
+            "fg": "#7e8fa1",
+            "bg": "#18212c",
+            "samples": 1
+          },
+          {
+            "name": "Dock tab focus ring",
+            "ratio": 7.54,
+            "required": 3,
+            "fg": "#9dc3e9",
+            "bg": "#212e3c",
+            "samples": 1
+          },
+          {
+            "name": "Tasks title",
+            "ratio": 11.8,
+            "required": 4.5,
+            "fg": "#d6dde4",
+            "bg": "#18212c",
+            "samples": 1
+          },
+          {
+            "name": "Tasks count",
+            "ratio": 8.76,
+            "required": 4.5,
+            "fg": "#9dc3e9",
+            "bg": "#18222d",
+            "samples": 1
+          },
+          {
+            "name": "Tasks failures",
+            "ratio": 5.69,
+            "required": 4.5,
+            "fg": "#c98a84",
+            "bg": "#19222d",
+            "samples": 1
+          },
+          {
+            "name": "Tasks view all",
+            "ratio": 8.83,
+            "required": 4.5,
+            "fg": "#9dc3e9",
+            "bg": "#18212c",
+            "samples": 1
+          },
+          {
+            "name": "task title",
+            "ratio": 11.89,
+            "required": 4.5,
+            "fg": "#d6dde4",
+            "bg": "#18212b",
+            "samples": 3
+          },
+          {
+            "name": "task meta",
+            "ratio": 4.98,
+            "required": 4.5,
+            "fg": "#7e8fa1",
+            "bg": "#16202a",
+            "samples": 9
+          },
+          {
+            "name": "Activity title",
+            "ratio": 11.86,
+            "required": 4.5,
+            "fg": "#d6dde4",
+            "bg": "#18212c",
+            "samples": 1
+          },
+          {
+            "name": "Activity filter",
+            "ratio": 4.97,
+            "required": 4.5,
+            "fg": "#7e8fa1",
+            "bg": "#17202a",
+            "samples": 2
+          },
+          {
+            "name": "Activity kind",
+            "ratio": 5.03,
+            "required": 4.5,
+            "fg": "#7e8fa1",
+            "bg": "#161f29",
+            "samples": 4
+          },
+          {
+            "name": "Activity name",
+            "ratio": 12.13,
+            "required": 4.5,
+            "fg": "#d6dde4",
+            "bg": "#161f29",
+            "samples": 4
+          },
+          {
+            "name": "Activity meta",
+            "ratio": 5.1,
+            "required": 4.5,
+            "fg": "#7e8fa1",
+            "bg": "#151d27",
+            "samples": 4
+          },
+          {
+            "name": "task row focus ring",
+            "ratio": 8.92,
+            "required": 3,
+            "fg": "#9dc3e9",
+            "bg": "#17202b",
+            "samples": 1
+          },
+          {
+            "name": "task section",
+            "ratio": 4.84,
+            "required": 4.5,
+            "fg": "#7e8fa1",
+            "bg": "#18222d",
+            "samples": 2
+          },
+          {
+            "name": "task stats",
+            "ratio": 8.8,
+            "required": 4.5,
+            "fg": "#aec2d4",
+            "bg": "#18222c",
+            "samples": 56
+          },
+          {
+            "name": "activity row focus ring",
+            "ratio": 8.97,
+            "required": 3,
+            "fg": "#9dc3e9",
+            "bg": "#17202a",
+            "samples": 1
+          }
+        ]
+      },
+      {
+        "name": "evidence-dark-contrast.json",
+        "sha256": "22b2df91e8afbdda23642778ea096f1c1a8cab1d22c9dcd216c8b94919d32978",
+        "targets": 18,
+        "results": [
+          {
+            "name": "evidence tab",
+            "ratio": 5.55,
+            "required": 4.5,
+            "fg": "#8b9bab",
+            "bg": "#1b232e",
+            "samples": 2
+          },
+          {
+            "name": "evidence command",
+            "ratio": 5,
+            "required": 4.5,
+            "fg": "#7e90a2",
+            "bg": "#17202b",
+            "samples": 1
+          },
+          {
+            "name": "evidence status",
+            "ratio": 7.72,
+            "required": 4.5,
+            "fg": "#8fbf9b",
+            "bg": "#1a222c",
+            "samples": 1
+          },
+          {
+            "name": "evidence output link",
+            "ratio": 9,
+            "required": 4.5,
+            "fg": "#9dc3e9",
+            "bg": "#161f2a",
+            "samples": 1
+          },
+          {
+            "name": "evidence rows",
+            "ratio": 4.97,
+            "required": 4.5,
+            "fg": "#7e90a2",
+            "bg": "#19202a",
+            "samples": 4
+          },
+          {
+            "name": "evidence exit line",
+            "ratio": 10.14,
+            "required": 4.5,
+            "fg": "#c2ccd6",
+            "bg": "#181f29",
+            "samples": 2
+          },
+          {
+            "name": "evidence meta",
+            "ratio": 5.12,
+            "required": 4.5,
+            "fg": "#7e90a2",
+            "bg": "#171e27",
+            "samples": 3
+          },
+          {
+            "name": "evidence actions",
+            "ratio": 9.97,
+            "required": 4.5,
+            "fg": "#c7d0d9",
+            "bg": "#1b252f",
+            "samples": 2
+          },
+          {
+            "name": "evidence tab focus ring",
+            "ratio": 8.7,
+            "required": 3,
+            "fg": "#9dc3e9",
+            "bg": "#1a222d",
+            "samples": 1
+          },
+          {
+            "name": "evidence action focus ring",
+            "ratio": 9.92,
+            "required": 3,
+            "fg": "#9dc3e9",
+            "bg": "#0f161e",
+            "samples": 1
+          },
+          {
+            "name": "replay title",
+            "ratio": 13.54,
+            "required": 4.5,
+            "fg": "#eef1f5",
+            "bg": "#1a2635",
+            "samples": 1
+          },
+          {
+            "name": "replay description",
+            "ratio": 8.38,
+            "required": 4.5,
+            "fg": "#b2c0cf",
+            "bg": "#192533",
+            "samples": 1
+          },
+          {
+            "name": "replay term",
+            "ratio": 8.58,
+            "required": 4.5,
+            "fg": "#b2c0cf",
+            "bg": "#182331",
+            "samples": 4
+          },
+          {
+            "name": "replay value",
+            "ratio": 14.04,
+            "required": 4.5,
+            "fg": "#eef1f5",
+            "bg": "#182331",
+            "samples": 6
+          },
+          {
+            "name": "replay warning",
+            "ratio": 9.03,
+            "required": 4.5,
+            "fg": "#b2c0cf",
+            "bg": "#141e2b",
+            "samples": 1
+          },
+          {
+            "name": "replay buttons",
+            "ratio": 4.94,
+            "required": 4.5,
+            "fg": "#ffffff",
+            "bg": "#3873b0",
+            "samples": 3
+          },
+          {
+            "name": "dialog Close focus ring",
+            "ratio": 8.34,
+            "required": 3,
+            "fg": "#9dc3e9",
+            "bg": "#1a2635",
+            "samples": 1
+          },
+          {
+            "name": "dialog Cancel focus ring",
+            "ratio": 9.23,
+            "required": 3,
+            "fg": "#9dc2e8",
+            "bg": "#131c28",
+            "samples": 1
+          }
+        ]
+      }
+    ],
+    "target_records": 152,
+    "all_reported_ratios_meet_their_recorded_minimum": true,
+    "interpretation": "Each record may summarize multiple sampled elements; records are not counted as distinct users, tests, or unique DOM nodes."
+  },
+  "scope_limits": [
+    "Screenshots do not prove movement, event order, keyboard behavior or native accessibility. Those are separate automated/source receipts.",
+    "The failed predecessor remains failed. Its screenshots document the actual instant and do not imply the rest of the failing sidebar tests executed.",
+    "The latest complete E2E run has39passed/0failed/0skipped/0flaky/0retries, per separate qualified receipt.",
+    "No claim of every campaign screenshot being personally reviewed; macOS VoiceOver, OS IME, physical touch/pen and native zoom proof remain incomplete."
+  ]
+}

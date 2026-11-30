@@ -4556,6 +4556,18 @@
     "original_audit_and_acceptance_preserved": true,
     "all_native_acceptance_verified": false,
     "final_integration_receipt": "https://github.com/gustavomhss/hugr-orchestra/pull/1769",
-    "interpretation": "Continuation source and focused evidence are recorded separately from the historical per-criterion receipts. This pre-gate snapshot does not relabel the failed original epic run as passing or claim a completed renewed full gate/merge."
+    "interpretation": "Continuation source and focused evidence are recorded separately from the historical per-criterion receipts. This pre-gate snapshot does not relabel the failed original epic run as passing or claim a completed renewed full gate/merge.",
+    "integration_followup": {
+      "product_head": "9cbc959a8447f8a71db23e84c463a44a6b93dc6d",
+      "product_tree": "577470987b834fe71fcc743cb0dffdd9a02def14",
+      "integrated_dev": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+      "summary": "recovery-integration-summary.json",
+      "failed_full_receipt": "recovery-full-gate-failed.json",
+      "repair_ci_receipt": "recovery-repair-ci-qualification.json",
+      "final_e2e_receipt": "recovery-repair-e2e-qualified.json",
+      "maestro_receipt": "recovery-maestro-qualification.json",
+      "final_gate_and_merge_receipt": "https://github.com/gustavomhss/hugr-orchestra/pull/1769",
+      "all_native_acceptance_verified": false
+    }
   }
 }

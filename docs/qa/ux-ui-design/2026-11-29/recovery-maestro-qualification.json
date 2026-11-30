@@ -1,0 +1,1106 @@
+{
+  "schema_version": 1,
+  "record_type": "focused_maestro_cancellation_followup",
+  "created_at_utc": "2026-11-30T18:37:08.470Z",
+  "updated_at_utc": "2026-11-30T18:46:00.644384+00:00",
+  "repository": "gustavomhss/hugr-orchestra",
+  "original_full_run_id": 46476843744,
+  "original_full_head": "8a5afb3bd343d4b3624be1401b35c00c6fdc199f",
+  "original_merge_checkout": "887dc1d7fb6ce8fdea5f14a4e664278d4bd91228",
+  "scope": "Two independent Windows test-ci jobs for exact files selected by original cancelled Maestro shards1/13 and2/13.",
+  "qualification_clean": true,
+  "qualification_limit": "Both exact-file Windows focused requests passed at unchanged per-test timeouts with all cases executed once and valid Omni controls. This qualifies these focused executions, not feasibility or completion of the full10minute-job/8minute-step gate.",
+  "runs": [
+    {
+      "label": "maestro1",
+      "run_id": 46485560723,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46485560723",
+      "branch": "ci-run-windows-xinelo-maestro1-f6ee635",
+      "ci_commit": "f6ee635c7e450b5b9a1821566661fa5f0d605c1f",
+      "ci_tree": "61847e31cc636e10c5c7adde8bb5dc158e63a7a9",
+      "product_commit": "8209c46eaf0eba68b0c8d6a176414686a77d56b4",
+      "product_tree": "577470987b834fe71fcc743cb0dffdd9a02def14",
+      "identity": {
+        "ci_parents": [
+          "8209c46eaf0eba68b0c8d6a176414686a77d56b4"
+        ],
+        "ci_changed_paths": [
+          ".ci-run.json"
+        ],
+        "request_only_delta": true,
+        "checkout_sha_observed_in_log": "f6ee635c7e450b5b9a1821566661fa5f0d605c1f"
+      },
+      "request": {
+        "package": "maestro",
+        "directory": "modules/maestro/coordination",
+        "runner": "bun",
+        "args": [
+          "./test/v2-reservation-currency.test.ts",
+          "--timeout",
+          "30000"
+        ],
+        "env": {}
+      },
+      "status": "completed",
+      "conclusion": "success",
+      "expected_test_file": "modules/maestro/coordination/test/v2-reservation-currency.test.ts",
+      "jobs": [
+        {
+          "id": 142084055606,
+          "run_id": 46485560723,
+          "workflow_name": "test-ci",
+          "head_branch": "ci-run-windows-xinelo-maestro1-f6ee635",
+          "run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46485560723",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOU78kOs8AAAAhFN6iNg",
+          "head_sha": "f6ee635c7e450b5b9a1821566661fa5f0d605c1f",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/jobs/142084055606",
+          "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46485560723/job/142084055606",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-11-30T18:33:18Z",
+          "started_at": "2026-11-30T18:34:07Z",
+          "completed_at": "2026-11-30T18:41:55Z",
+          "name": "test (windows-latest)",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-30T18:34:07Z",
+              "completed_at": "2026-11-30T18:34:09Z"
+            },
+            {
+              "name": "Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-30T18:34:09Z",
+              "completed_at": "2026-11-30T18:34:24Z"
+            },
+            {
+              "name": "Assert Linux ARM64",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 3,
+              "started_at": "2026-11-30T18:34:24Z",
+              "completed_at": "2026-11-30T18:34:24Z"
+            },
+            {
+              "name": "Assert macOS arm64",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 4,
+              "started_at": "2026-11-30T18:34:24Z",
+              "completed_at": "2026-11-30T18:34:24Z"
+            },
+            {
+              "name": "Setup request validator Node",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-11-30T18:34:24Z",
+              "completed_at": "2026-11-30T18:34:31Z"
+            },
+            {
+              "name": "Read request",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-11-30T18:34:31Z",
+              "completed_at": "2026-11-30T18:34:31Z"
+            },
+            {
+              "name": "Setup Java for the ORT evaluator fixture",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 7,
+              "started_at": "2026-11-30T18:34:31Z",
+              "completed_at": "2026-11-30T18:34:31Z"
+            },
+            {
+              "name": "Fetch source history for Script fixtures",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 8,
+              "started_at": "2026-11-30T18:34:31Z",
+              "completed_at": "2026-11-30T18:34:31Z"
+            },
+            {
+              "name": "Setup Bun",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9,
+              "started_at": "2026-11-30T18:34:31Z",
+              "completed_at": "2026-11-30T18:38:14Z"
+            },
+            {
+              "name": "ripgrep",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10,
+              "started_at": "2026-11-30T18:38:14Z",
+              "completed_at": "2026-11-30T18:38:16Z"
+            },
+            {
+              "name": "Setup Playwright Node",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 11,
+              "started_at": "2026-11-30T18:38:16Z",
+              "completed_at": "2026-11-30T18:38:16Z"
+            },
+            {
+              "name": "Install Chromium",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 12,
+              "started_at": "2026-11-30T18:38:16Z",
+              "completed_at": "2026-11-30T18:38:16Z"
+            },
+            {
+              "name": "Linux sandbox dependencies",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 13,
+              "started_at": "2026-11-30T18:38:16Z",
+              "completed_at": "2026-11-30T18:38:16Z"
+            },
+            {
+              "name": "Setup Python",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 14,
+              "started_at": "2026-11-30T18:38:16Z",
+              "completed_at": "2026-11-30T18:38:16Z"
+            },
+            {
+              "name": "Install Python test dependencies",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 15,
+              "started_at": "2026-11-30T18:38:16Z",
+              "completed_at": "2026-11-30T18:38:16Z"
+            },
+            {
+              "name": "Configure git identity",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16,
+              "started_at": "2026-11-30T18:38:16Z",
+              "completed_at": "2026-11-30T18:38:16Z"
+            },
+            {
+              "name": "Export requested environment",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17,
+              "started_at": "2026-11-30T18:38:16Z",
+              "completed_at": "2026-11-30T18:38:17Z"
+            },
+            {
+              "name": "omni binaries",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18,
+              "started_at": "2026-11-30T18:38:17Z",
+              "completed_at": "2026-11-30T18:38:19Z"
+            },
+            {
+              "name": "Rust toolchain (rust-toolchain.toml)",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 19,
+              "started_at": "2026-11-30T18:38:19Z",
+              "completed_at": "2026-11-30T18:38:19Z"
+            },
+            {
+              "name": "Omni control nonce",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 20,
+              "started_at": "2026-11-30T18:38:19Z",
+              "completed_at": "2026-11-30T18:38:19Z"
+            },
+            {
+              "name": "Run tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21,
+              "started_at": "2026-11-30T18:38:19Z",
+              "completed_at": "2026-11-30T18:41:49Z"
+            },
+            {
+              "name": "Upload Client generation qualification evidence",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 22,
+              "started_at": "2026-11-30T18:41:49Z",
+              "completed_at": "2026-11-30T18:41:49Z"
+            },
+            {
+              "name": "Upload Atlas boundary qualification evidence",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 23,
+              "started_at": "2026-11-30T18:41:49Z",
+              "completed_at": "2026-11-30T18:41:49Z"
+            },
+            {
+              "name": "Upload configuration schema qualification evidence",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 24,
+              "started_at": "2026-11-30T18:41:49Z",
+              "completed_at": "2026-11-30T18:41:49Z"
+            },
+            {
+              "name": "Upload Lean dashboard previews (extension)",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 25,
+              "started_at": "2026-11-30T18:41:49Z",
+              "completed_at": "2026-11-30T18:41:49Z"
+            },
+            {
+              "name": "Upload Playwright evidence",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 26,
+              "started_at": "2026-11-30T18:41:49Z",
+              "completed_at": "2026-11-30T18:41:49Z"
+            },
+            {
+              "name": "Post Setup Bun",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 50,
+              "started_at": "2026-11-30T18:41:49Z",
+              "completed_at": "2026-11-30T18:41:50Z"
+            },
+            {
+              "name": "Post Setup request validator Node",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 51,
+              "started_at": "2026-11-30T18:41:50Z",
+              "completed_at": "2026-11-30T18:41:50Z"
+            },
+            {
+              "name": "Post Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 52,
+              "started_at": "2026-11-30T18:41:50Z",
+              "completed_at": "2026-11-30T18:41:52Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 53,
+              "started_at": "2026-11-30T18:41:52Z",
+              "completed_at": "2026-11-30T18:41:52Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/check-runs/142084055606",
+          "labels": [
+            "windows-latest"
+          ],
+          "runner_id": 1000085713,
+          "runner_name": "GitHub Actions 1000085713",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions"
+        },
+        {
+          "id": 142089612633,
+          "run_id": 46485560723,
+          "workflow_name": "test-ci",
+          "head_branch": "ci-run-windows-xinelo-maestro1-f6ee635",
+          "run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46485560723",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOU78kOs8AAAAhFTNtWQ",
+          "head_sha": "f6ee635c7e450b5b9a1821566661fa5f0d605c1f",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/jobs/142089612633",
+          "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46485560723/job/142089612633",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-11-30T18:41:55Z",
+          "started_at": "2026-11-30T18:41:57Z",
+          "completed_at": "2026-11-30T18:42:01Z",
+          "name": "cleanup",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-30T18:41:58Z",
+              "completed_at": "2026-11-30T18:41:58Z"
+            },
+            {
+              "name": "Delete the snapshot branch",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-30T18:41:58Z",
+              "completed_at": "2026-11-30T18:41:59Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-30T18:41:59Z",
+              "completed_at": "2026-11-30T18:41:59Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/check-runs/142089612633",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": 1000085773,
+          "runner_name": "GitHub Actions 1000085773",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions"
+        }
+      ],
+      "attempt": 1,
+      "observations": [
+        {
+          "observed_at": "2026-11-30T18:37:08.471Z",
+          "status": "in_progress",
+          "active_step": "Setup Bun"
+        },
+        {
+          "observed_at": "2026-11-30T18:46:00.633353+00:00",
+          "status": "completed",
+          "conclusion": "success",
+          "completed_jobs": 2
+        }
+      ],
+      "result": {
+        "passed": 27,
+        "failed": 0,
+        "skipped": 0,
+        "total": 27,
+        "files": 1,
+        "assertions": 165,
+        "duration_seconds": 210.13,
+        "omni": {
+          "scope": "declared",
+          "declared_tests": 27,
+          "file": "test/v2-reservation-currency.test.ts",
+          "spawns": 5119,
+          "delegated": 0,
+          "nonce_matches_announcement": true,
+          "verdict_line": "omni positive control [9995007f73598cc38448d2f55e0f1497]: pass (declared: 27 test(s) in test/v2-reservation-currency.test.ts); 5119 omni spawn(s), 0 delegated."
+        },
+        "case_results": [
+          {
+            "title": "currency control: real grounded approval reserves and first beforeTurn consumes unchanged evidence",
+            "duration_ms": 8909.04,
+            "log_line": "2026-11-30T18:38:30.6418515Z (pass) currency control: real grounded approval reserves and first beforeTurn consumes unchanged evidence [8909.04ms]"
+          },
+          {
+            "title": "currency control: exact consumed receipt and reservation replay survive legitimate tracked edits",
+            "duration_ms": 8069.79,
+            "log_line": "2026-11-30T18:38:38.7117081Z (pass) currency control: exact consumed receipt and reservation replay survive legitimate tracked edits [8069.79ms]"
+          },
+          {
+            "title": "currency control: excluded Memory append leaves real evidence current through reserve and consume",
+            "duration_ms": 8720.53,
+            "log_line": "2026-11-30T18:38:47.4323043Z (pass) currency control: excluded Memory append leaves real evidence current through reserve and consume [8720.53ms]"
+          },
+          {
+            "title": "currency control: existing dispatch refuses the real approval after an untracked mutation",
+            "duration_ms": 6815.77,
+            "log_line": "2026-11-30T18:38:54.2481922Z (pass) currency control: existing dispatch refuses the real approval after an untracked mutation [6815.77ms]"
+          },
+          {
+            "title": "currency fault: tracked mutation before reserve publishes no new reservation",
+            "duration_ms": 6955.56,
+            "log_line": "2026-11-30T18:39:01.2037591Z (pass) currency fault: tracked mutation before reserve publishes no new reservation [6955.56ms]"
+          },
+          {
+            "title": "currency fault: tracked mutation after reserve refuses actual first beforeTurn without a receipt",
+            "duration_ms": 7674.11,
+            "log_line": "2026-11-30T18:39:08.8779492Z (pass) currency fault: tracked mutation after reserve refuses actual first beforeTurn without a receipt [7674.11ms]"
+          },
+          {
+            "title": "currency fault: untracked mutation before reserve publishes no new reservation",
+            "duration_ms": 7307.74,
+            "log_line": "2026-11-30T18:39:16.1857279Z (pass) currency fault: untracked mutation before reserve publishes no new reservation [7307.74ms]"
+          },
+          {
+            "title": "currency fault: untracked mutation after reserve refuses actual first beforeTurn without a receipt",
+            "duration_ms": 7853.8,
+            "log_line": "2026-11-30T18:39:24.0395980Z (pass) currency fault: untracked mutation after reserve refuses actual first beforeTurn without a receipt [7853.80ms]"
+          },
+          {
+            "title": "currency fault: head mutation before reserve publishes no new reservation",
+            "duration_ms": 7289.22,
+            "log_line": "2026-11-30T18:39:31.3288618Z (pass) currency fault: head mutation before reserve publishes no new reservation [7289.22ms]"
+          },
+          {
+            "title": "currency fault: head mutation after reserve refuses actual first beforeTurn without a receipt",
+            "duration_ms": 8060.38,
+            "log_line": "2026-11-30T18:39:39.3892952Z (pass) currency fault: head mutation after reserve refuses actual first beforeTurn without a receipt [8060.38ms]"
+          },
+          {
+            "title": "currency fault: grounding mutation before reserve publishes no new reservation",
+            "duration_ms": 7593.98,
+            "log_line": "2026-11-30T18:39:46.9833370Z (pass) currency fault: grounding mutation before reserve publishes no new reservation [7593.98ms]"
+          },
+          {
+            "title": "currency fault: grounding mutation after reserve refuses actual first beforeTurn without a receipt",
+            "duration_ms": 8317.65,
+            "log_line": "2026-11-30T18:39:55.3010814Z (pass) currency fault: grounding mutation after reserve refuses actual first beforeTurn without a receipt [8317.65ms]"
+          },
+          {
+            "title": "currency fault: an unconsumed reservation may reconcile after mutation but cannot first consume",
+            "duration_ms": 7883.35,
+            "log_line": "2026-11-30T18:40:03.1844875Z (pass) currency fault: an unconsumed reservation may reconcile after mutation but cannot first consume [7883.35ms]"
+          },
+          {
+            "title": "currency fault: missing bound context refuses reserve without a consumed receipt",
+            "duration_ms": 6444.42,
+            "log_line": "2026-11-30T18:40:09.6289616Z (pass) currency fault: missing bound context refuses reserve without a consumed receipt [6444.42ms]"
+          },
+          {
+            "title": "currency fault: validation session binding mismatch refuses reserve",
+            "duration_ms": 7000.95,
+            "log_line": "2026-11-30T18:40:16.6299836Z (pass) currency fault: validation session binding mismatch refuses reserve [7000.95ms]"
+          },
+          {
+            "title": "currency fault: validation project binding mismatch refuses reserve",
+            "duration_ms": 6931.07,
+            "log_line": "2026-11-30T18:40:23.5610770Z (pass) currency fault: validation project binding mismatch refuses reserve [6931.07ms]"
+          },
+          {
+            "title": "currency fault: validation plan binding mismatch refuses reserve",
+            "duration_ms": 7055.86,
+            "log_line": "2026-11-30T18:40:30.6170170Z (pass) currency fault: validation plan binding mismatch refuses reserve [7055.86ms]"
+          },
+          {
+            "title": "currency fault: validation hash binding mismatch refuses reserve",
+            "duration_ms": 6961.13,
+            "log_line": "2026-11-30T18:40:37.5781877Z (pass) currency fault: validation hash binding mismatch refuses reserve [6961.13ms]"
+          },
+          {
+            "title": "currency fault: unreadable actual grounded skill refuses reserve",
+            "duration_ms": 7092.65,
+            "log_line": "2026-11-30T18:40:44.6708624Z (pass) currency fault: unreadable actual grounded skill refuses reserve [7092.65ms]"
+          },
+          {
+            "title": "currency fault: missing bound context refuses consume without a consumed receipt",
+            "duration_ms": 7036.98,
+            "log_line": "2026-11-30T18:40:51.7079783Z (pass) currency fault: missing bound context refuses consume without a consumed receipt [7036.98ms]"
+          },
+          {
+            "title": "currency fault: validation session binding mismatch refuses consume",
+            "duration_ms": 8098.52,
+            "log_line": "2026-11-30T18:40:59.8065376Z (pass) currency fault: validation session binding mismatch refuses consume [8098.52ms]"
+          },
+          {
+            "title": "currency fault: validation project binding mismatch refuses consume",
+            "duration_ms": 7747.35,
+            "log_line": "2026-11-30T18:41:07.5539671Z (pass) currency fault: validation project binding mismatch refuses consume [7747.35ms]"
+          },
+          {
+            "title": "currency fault: validation plan binding mismatch refuses consume",
+            "duration_ms": 8875.18,
+            "log_line": "2026-11-30T18:41:16.4291957Z (pass) currency fault: validation plan binding mismatch refuses consume [8875.18ms]"
+          },
+          {
+            "title": "currency fault: validation hash binding mismatch refuses consume",
+            "duration_ms": 8340.5,
+            "log_line": "2026-11-30T18:41:24.7697914Z (pass) currency fault: validation hash binding mismatch refuses consume [8340.50ms]"
+          },
+          {
+            "title": "currency fault: unreadable actual grounded skill refuses consume",
+            "duration_ms": 8489.05,
+            "log_line": "2026-11-30T18:41:33.2588943Z (pass) currency fault: unreadable actual grounded skill refuses consume [8489.05ms]"
+          },
+          {
+            "title": "currency control: concurrent exact first consumes publish one immutable receipt",
+            "duration_ms": 8098.92,
+            "log_line": "2026-11-30T18:41:41.3578770Z (pass) currency control: concurrent exact first consumes publish one immutable receipt [8098.92ms]"
+          },
+          {
+            "title": "currency control: a conflicting existing receipt is refused and never cleared or overwritten",
+            "duration_ms": 8192.47,
+            "log_line": "2026-11-30T18:41:49.5504098Z (pass) currency control: a conflicting existing receipt is refused and never cleared or overwritten [8192.47ms]"
+          }
+        ]
+      },
+      "log_receipt": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/maestro-corrective-job-142084055606.log",
+        "bytes": 71711,
+        "sha256": "7b8ec2439f9e5bb70723ee79a1b3036a15b211f67c12a392fcd65a55a1074651"
+      },
+      "limits": [
+        "Focused test-ci job retains existing 45-minute workflow budget; the unchanged full gate still has 10-minute job and 8-minute unit-step budgets.",
+        "Same 30,000-ms Bun default timeout; explicit per-case source timeouts unchanged.",
+        "No rerun requested and no source, budget, retry, skip or assertion edits made for these Maestro executions."
+      ],
+      "run": {
+        "id": 46485560723,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "f6ee635c7e450b5b9a1821566661fa5f0d605c1f",
+        "run_attempt": 1,
+        "created_at": "2026-11-30T18:33:18Z",
+        "run_started_at": "2026-11-30T18:33:18Z",
+        "updated_at": "2026-11-30T18:42:01Z",
+        "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46485560723"
+      },
+      "setup_observations": {
+        "node_modules_cache_miss": true,
+        "node_modules_cache_lines": [
+          "2026-11-30T18:34:40.7105325Z Cache not found for input keys: Windows-X64-modules-v5-b8bae3bcf74ceed362067ece45561c9052f7f3a8cf9d82bda74f27901ea551c5"
+        ],
+        "setup_bun_step": {
+          "name": "Setup Bun",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-11-30T18:34:31Z",
+          "completed_at": "2026-11-30T18:38:14Z"
+        },
+        "run_tests_step": {
+          "name": "Run tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-11-30T18:38:19Z",
+          "completed_at": "2026-11-30T18:41:49Z"
+        }
+      }
+    },
+    {
+      "label": "maestro2",
+      "run_id": 46485569666,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46485569666",
+      "branch": "ci-run-windows-xinelo-maestro2-e964ac2",
+      "ci_commit": "e964ac2c5258f2106a058ccf2cf5fc8703357f96",
+      "ci_tree": "d1ef05746d9d9815bfeab7a4c1390a55280fbd73",
+      "product_commit": "8209c46eaf0eba68b0c8d6a176414686a77d56b4",
+      "product_tree": "577470987b834fe71fcc743cb0dffdd9a02def14",
+      "identity": {
+        "ci_parents": [
+          "8209c46eaf0eba68b0c8d6a176414686a77d56b4"
+        ],
+        "ci_changed_paths": [
+          ".ci-run.json"
+        ],
+        "request_only_delta": true,
+        "checkout_sha_observed_in_log": "e964ac2c5258f2106a058ccf2cf5fc8703357f96"
+      },
+      "request": {
+        "package": "maestro",
+        "directory": "modules/maestro/coordination",
+        "runner": "bun",
+        "args": [
+          "./test/lucy-fix-review-evidence.test.ts",
+          "--timeout",
+          "30000"
+        ],
+        "env": {}
+      },
+      "status": "completed",
+      "conclusion": "success",
+      "expected_test_file": "modules/maestro/coordination/test/lucy-fix-review-evidence.test.ts",
+      "jobs": [
+        {
+          "id": 142084087830,
+          "run_id": 46485569666,
+          "workflow_name": "test-ci",
+          "head_branch": "ci-run-windows-xinelo-maestro2-e964ac2",
+          "run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46485569666",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOU78kOs8AAAAhFN8gFg",
+          "head_sha": "e964ac2c5258f2106a058ccf2cf5fc8703357f96",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/jobs/142084087830",
+          "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46485569666/job/142084087830",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-11-30T18:33:21Z",
+          "started_at": "2026-11-30T18:34:29Z",
+          "completed_at": "2026-11-30T18:43:24Z",
+          "name": "test (windows-latest)",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-30T18:34:29Z",
+              "completed_at": "2026-11-30T18:34:31Z"
+            },
+            {
+              "name": "Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-30T18:34:31Z",
+              "completed_at": "2026-11-30T18:34:44Z"
+            },
+            {
+              "name": "Assert Linux ARM64",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 3,
+              "started_at": "2026-11-30T18:34:44Z",
+              "completed_at": "2026-11-30T18:34:44Z"
+            },
+            {
+              "name": "Assert macOS arm64",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 4,
+              "started_at": "2026-11-30T18:34:44Z",
+              "completed_at": "2026-11-30T18:34:44Z"
+            },
+            {
+              "name": "Setup request validator Node",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-11-30T18:34:44Z",
+              "completed_at": "2026-11-30T18:34:51Z"
+            },
+            {
+              "name": "Read request",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-11-30T18:34:51Z",
+              "completed_at": "2026-11-30T18:34:51Z"
+            },
+            {
+              "name": "Setup Java for the ORT evaluator fixture",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 7,
+              "started_at": "2026-11-30T18:34:51Z",
+              "completed_at": "2026-11-30T18:34:51Z"
+            },
+            {
+              "name": "Fetch source history for Script fixtures",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 8,
+              "started_at": "2026-11-30T18:34:51Z",
+              "completed_at": "2026-11-30T18:34:51Z"
+            },
+            {
+              "name": "Setup Bun",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9,
+              "started_at": "2026-11-30T18:34:51Z",
+              "completed_at": "2026-11-30T18:39:19Z"
+            },
+            {
+              "name": "ripgrep",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10,
+              "started_at": "2026-11-30T18:39:19Z",
+              "completed_at": "2026-11-30T18:39:21Z"
+            },
+            {
+              "name": "Setup Playwright Node",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 11,
+              "started_at": "2026-11-30T18:39:21Z",
+              "completed_at": "2026-11-30T18:39:21Z"
+            },
+            {
+              "name": "Install Chromium",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 12,
+              "started_at": "2026-11-30T18:39:21Z",
+              "completed_at": "2026-11-30T18:39:21Z"
+            },
+            {
+              "name": "Linux sandbox dependencies",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 13,
+              "started_at": "2026-11-30T18:39:21Z",
+              "completed_at": "2026-11-30T18:39:21Z"
+            },
+            {
+              "name": "Setup Python",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 14,
+              "started_at": "2026-11-30T18:39:21Z",
+              "completed_at": "2026-11-30T18:39:21Z"
+            },
+            {
+              "name": "Install Python test dependencies",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 15,
+              "started_at": "2026-11-30T18:39:21Z",
+              "completed_at": "2026-11-30T18:39:21Z"
+            },
+            {
+              "name": "Configure git identity",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16,
+              "started_at": "2026-11-30T18:39:21Z",
+              "completed_at": "2026-11-30T18:39:21Z"
+            },
+            {
+              "name": "Export requested environment",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17,
+              "started_at": "2026-11-30T18:39:21Z",
+              "completed_at": "2026-11-30T18:39:22Z"
+            },
+            {
+              "name": "omni binaries",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18,
+              "started_at": "2026-11-30T18:39:22Z",
+              "completed_at": "2026-11-30T18:39:23Z"
+            },
+            {
+              "name": "Rust toolchain (rust-toolchain.toml)",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 19,
+              "started_at": "2026-11-30T18:39:23Z",
+              "completed_at": "2026-11-30T18:39:23Z"
+            },
+            {
+              "name": "Omni control nonce",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 20,
+              "started_at": "2026-11-30T18:39:23Z",
+              "completed_at": "2026-11-30T18:39:23Z"
+            },
+            {
+              "name": "Run tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21,
+              "started_at": "2026-11-30T18:39:23Z",
+              "completed_at": "2026-11-30T18:43:19Z"
+            },
+            {
+              "name": "Upload Client generation qualification evidence",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 22,
+              "started_at": "2026-11-30T18:43:19Z",
+              "completed_at": "2026-11-30T18:43:19Z"
+            },
+            {
+              "name": "Upload Atlas boundary qualification evidence",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 23,
+              "started_at": "2026-11-30T18:43:19Z",
+              "completed_at": "2026-11-30T18:43:19Z"
+            },
+            {
+              "name": "Upload configuration schema qualification evidence",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 24,
+              "started_at": "2026-11-30T18:43:19Z",
+              "completed_at": "2026-11-30T18:43:19Z"
+            },
+            {
+              "name": "Upload Lean dashboard previews (extension)",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 25,
+              "started_at": "2026-11-30T18:43:19Z",
+              "completed_at": "2026-11-30T18:43:19Z"
+            },
+            {
+              "name": "Upload Playwright evidence",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 26,
+              "started_at": "2026-11-30T18:43:19Z",
+              "completed_at": "2026-11-30T18:43:19Z"
+            },
+            {
+              "name": "Post Setup Bun",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 50,
+              "started_at": "2026-11-30T18:43:19Z",
+              "completed_at": "2026-11-30T18:43:19Z"
+            },
+            {
+              "name": "Post Setup request validator Node",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 51,
+              "started_at": "2026-11-30T18:43:19Z",
+              "completed_at": "2026-11-30T18:43:19Z"
+            },
+            {
+              "name": "Post Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 52,
+              "started_at": "2026-11-30T18:43:19Z",
+              "completed_at": "2026-11-30T18:43:22Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 53,
+              "started_at": "2026-11-30T18:43:22Z",
+              "completed_at": "2026-11-30T18:43:22Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/check-runs/142084087830",
+          "labels": [
+            "windows-latest"
+          ],
+          "runner_id": 1000085716,
+          "runner_name": "GitHub Actions 1000085716",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions"
+        },
+        {
+          "id": 142090565082,
+          "run_id": 46485569666,
+          "workflow_name": "test-ci",
+          "head_branch": "ci-run-windows-xinelo-maestro2-e964ac2",
+          "run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46485569666",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOU78kOs8AAAAhFUH12g",
+          "head_sha": "e964ac2c5258f2106a058ccf2cf5fc8703357f96",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/jobs/142090565082",
+          "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46485569666/job/142090565082",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-11-30T18:43:24Z",
+          "started_at": "2026-11-30T18:44:01Z",
+          "completed_at": "2026-11-30T18:44:04Z",
+          "name": "cleanup",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-30T18:44:01Z",
+              "completed_at": "2026-11-30T18:44:01Z"
+            },
+            {
+              "name": "Delete the snapshot branch",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-30T18:44:01Z",
+              "completed_at": "2026-11-30T18:44:02Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-30T18:44:02Z",
+              "completed_at": "2026-11-30T18:44:02Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/check-runs/142090565082",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": 1000085785,
+          "runner_name": "GitHub Actions 1000085785",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions"
+        }
+      ],
+      "attempt": 1,
+      "observations": [
+        {
+          "observed_at": "2026-11-30T18:37:08.471Z",
+          "status": "in_progress",
+          "active_step": "Setup Bun"
+        },
+        {
+          "observed_at": "2026-11-30T18:46:00.635247+00:00",
+          "status": "completed",
+          "conclusion": "success",
+          "completed_jobs": 2
+        }
+      ],
+      "result": {
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0,
+        "total": 6,
+        "files": 1,
+        "assertions": 6657,
+        "duration_seconds": 235.39,
+        "omni": {
+          "scope": "declared",
+          "declared_tests": 6,
+          "file": "test/lucy-fix-review-evidence.test.ts",
+          "spawns": 2592,
+          "delegated": 0,
+          "nonce_matches_announcement": true,
+          "verdict_line": "omni positive control [3a546bf89152f102fd24d785302bed95]: pass (declared: 6 test(s) in test/lucy-fix-review-evidence.test.ts); 2592 omni spawn(s), 0 delegated."
+        },
+        "case_results": [
+          {
+            "title": "F4 canonical rehash cannot make a forged fix disposition agree with the independently retained native reply",
+            "duration_ms": 19172.65,
+            "log_line": "2026-11-30T18:39:44.9167889Z (pass) F4 canonical rehash cannot make a forged fix disposition agree with the independently retained native reply [19172.65ms]"
+          },
+          {
+            "title": "F6 importing real predecessor bodies shares the 256-descriptor quota instead of opening a second evidence allowance",
+            "duration_ms": 123286.0,
+            "log_line": "2026-11-30T18:41:48.2050381Z (pass) F6 importing real predecessor bodies shares the 256-descriptor quota instead of opening a second evidence allowance [123286.00ms]"
+          },
+          {
+            "title": "F4 missing and corrupt current or imported required bodies fail replay without repair or a new execution",
+            "duration_ms": 18663.87,
+            "log_line": "2026-11-30T18:42:06.8692129Z (pass) F4 missing and corrupt current or imported required bodies fail replay without repair or a new execution [18663.87ms]"
+          },
+          {
+            "title": "historical v1 ordinary bytes remain exact while fix eligibility respects its retained evidence",
+            "duration_ms": 6591.72,
+            "log_line": "2026-11-30T18:42:13.4611121Z (pass) historical v1 ordinary bytes remain exact while fix eligibility respects its retained evidence [6591.72ms]"
+          },
+          {
+            "title": "historical v2 ordinary bytes remain exact while fix eligibility respects its retained evidence",
+            "duration_ms": 19313.26,
+            "log_line": "2026-11-30T18:42:32.7748222Z (pass) historical v2 ordinary bytes remain exact while fix eligibility respects its retained evidence [19313.26ms]"
+          },
+          {
+            "title": "a real audit variant predecessor is imported intact and does not schedule fresh variants during fix",
+            "duration_ms": 46280.26,
+            "log_line": "2026-11-30T18:43:19.0558432Z (pass) a real audit variant predecessor is imported intact and does not schedule fresh variants during fix [46280.26ms]"
+          }
+        ]
+      },
+      "log_receipt": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/maestro-corrective-job-142084087830.log",
+        "bytes": 75368,
+        "sha256": "3543c0f539d33ace4cbf2f0795d7c1c5a32d9818c810322a0a8282923253e884"
+      },
+      "limits": [
+        "Focused test-ci job retains existing 45-minute workflow budget; the unchanged full gate still has 10-minute job and 8-minute unit-step budgets.",
+        "Same 30,000-ms Bun default timeout; explicit per-case source timeouts unchanged.",
+        "No rerun requested and no source, budget, retry, skip or assertion edits made for these Maestro executions."
+      ],
+      "run": {
+        "id": 46485569666,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "e964ac2c5258f2106a058ccf2cf5fc8703357f96",
+        "run_attempt": 1,
+        "created_at": "2026-11-30T18:33:21Z",
+        "run_started_at": "2026-11-30T18:33:21Z",
+        "updated_at": "2026-11-30T18:44:04Z",
+        "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46485569666"
+      },
+      "setup_observations": {
+        "node_modules_cache_miss": true,
+        "node_modules_cache_lines": [
+          "2026-11-30T18:35:00.0446356Z Cache not found for input keys: Windows-X64-modules-v5-b8bae3bcf74ceed362067ece45561c9052f7f3a8cf9d82bda74f27901ea551c5"
+        ],
+        "setup_bun_step": {
+          "name": "Setup Bun",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-11-30T18:34:51Z",
+          "completed_at": "2026-11-30T18:39:19Z"
+        },
+        "run_tests_step": {
+          "name": "Run tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-11-30T18:39:23Z",
+          "completed_at": "2026-11-30T18:43:19Z"
+        }
+      }
+    }
+  ],
+  "product_comparison": {
+    "base": "414b48132710ab3e18f3acdaad20746963864ef5",
+    "head": "8209c46eaf0eba68b0c8d6a176414686a77d56b4",
+    "total_commits": 1,
+    "changed_paths": [
+      "packages/app-shell/e2e/regression/orchestra-accessibility.spec.ts"
+    ],
+    "maestro_source_changed": false,
+    "source": "GitHub compare API"
+  },
+  "source_urls": [
+    "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46485560723",
+    "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46485569666",
+    "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/f6ee635c7e450b5b9a1821566661fa5f0d605c1f",
+    "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/e964ac2c5258f2106a058ccf2cf5fc8703357f96"
+  ],
+  "api_evidence": {
+    "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/maestro-corrective-api-evidence.json",
+    "bytes": 89592,
+    "sha256": "0c663d93e19401f17e47f920a9dd7f45f067dd79a6515c8a7c038fc75e7f2294"
+  },
+  "latest_product_equivalence": {
+    "commit": "9cbc959a8447f8a71db23e84c463a44a6b93dc6d",
+    "tree": "577470987b834fe71fcc743cb0dffdd9a02def14",
+    "parents": [
+      "8209c46eaf0eba68b0c8d6a176414686a77d56b4",
+      "b93b5163afa98296b3682cbdac7159d5cd2df70c"
+    ],
+    "changed_paths_from_first_parent": [],
+    "same_product_tree_as_scoped": true
+  },
+  "historical_context": {
+    "run_id": 46113766819,
+    "job_id": 140882967722,
+    "checkout": "3aaa5e0645f99940b66ee90d28aef93166f09ab1",
+    "file": "modules/maestro/coordination/test/v2-reservation-currency.test.ts",
+    "file_blob": "36b5342866ebc9daf325c7fbb2a0c69c85c3ee4d",
+    "file_unchanged_to_product414": true,
+    "passed": 27,
+    "failed": 0,
+    "duration_seconds": 187.25,
+    "node_modules_cache": "HIT",
+    "log": {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/maestro-historical-job-140882967722.log",
+      "bytes": 164220,
+      "sha256": "5fd4a0dfd8280edfe6c2dc65879043a71b035f4043c0556e7e51f630166912d6"
+    },
+    "limit": "Historical job had a different product/dependency tree and cache-key version; same test-file blob alone does not establish matched conditions or causal performance improvement."
+  },
+  "second_file_diagnosis": {
+    "original_full_observation": "One F4 case passed in40921.86ms; source-order F6 had no recorded result before global cancellation about259s after its new fixture boot.",
+    "focused_observation": {
+      "first_F4_ms": 19172.65,
+      "F6_ms": 123286.0,
+      "all_six_passed": true
+    },
+    "inference": "This focused result does not reproduce a hang or assertion failure. Both first-case and F6 elapsed times vary materially between runs; log evidence does not identify the cause of the variation.",
+    "no_source_or_timeout_changes": true,
+    "full_gate_budget_unqualified": true
+  }
+}
