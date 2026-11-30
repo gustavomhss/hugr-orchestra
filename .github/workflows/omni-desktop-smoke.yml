@@ -4,12 +4,17 @@ on:
   workflow_dispatch:
     inputs:
       source_sha:
-        description: Exact dev commit to package for the Mac demonstration
+        description: Exact source commit for the Mac demonstration
         required: true
+        type: string
+      reuse_packaged_run:
+        description: Optional earlier run that packaged the specified commit
+        required: false
         type: string
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   mac-preview:
@@ -21,23 +26,28 @@ jobs:
         shell: bash
     steps:
       - name: Checkout the requested source
+        if: inputs.reuse_packaged_run == ''
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
           ref: ${{ inputs.source_sha }}
           fetch-depth: 0
           persist-credentials: false
       - name: Setup Bun
+        if: inputs.reuse_packaged_run == ''
         uses: ./.github/actions/setup-bun
         with:
           install-flags: --frozen-lockfile
       - name: Prepare exact-source Omni
+        if: inputs.reuse_packaged_run == ''
         uses: ./.github/actions/omni-binaries
       - name: Build actual macOS Desktop side by side
+        if: inputs.reuse_packaged_run == ''
         working-directory: apps/desktop
         env:
           DESKTOP_PR_HEAD: ${{ inputs.source_sha }}
         run: bun test/omni-smoke/build.ts
       - name: Archive app bundle and build provenance
+        if: inputs.reuse_packaged_run == ''
         working-directory: apps/desktop
         run: |
           set -euo pipefail
@@ -45,15 +55,31 @@ jobs:
           ditto -c -k --sequesterRsrc --keepParent 'dist/mac/HuGR Orchestra Beta.app' "$RUNNER_TEMP/activity-monitor/orchestra-mac-intel.zip"
           cp .omni-desktop-evidence/build.json "$RUNNER_TEMP/activity-monitor/"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: inputs.reuse_packaged_run == ''
         with:
           name: activity-monitor-mac-intel
           path: ${{ runner.temp }}/activity-monitor/
           if-no-files-found: error
           compression-level: 0
           retention-days: 7
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        if: inputs.reuse_packaged_run != ''
+        with:
+          bun-download-url: https://github.com/oven-sh/bun/releases/download/bun-v1.3.14/bun-darwin-x64-baseline.zip
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: inputs.reuse_packaged_run != ''
+        with:
+          name: activity-monitor-mac-intel
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.reuse_packaged_run }}
+          path: ${{ runner.temp }}/activity-monitor/
+      - name: Extract the previous package
+        if: inputs.reuse_packaged_run != ''
+        run: ditto -x -k "$RUNNER_TEMP/activity-monitor/orchestra-mac-intel.zip" "$RUNNER_TEMP/activity-monitor"
       - name: Measure startup and read the declared cache in packaged Desktop
         env:
           SOURCE_SHA: ${{ inputs.source_sha }}
+          REUSED_RUN: ${{ inputs.reuse_packaged_run }}
         run: |
           cd "$RUNNER_TEMP/activity-monitor"
           cat > .activity-mac-proof.ts <<'TS'
@@ -64,6 +90,12 @@ jobs:
           const evidence = process.cwd()
           const build = await Bun.file(join(evidence, "build.json")).json()
           assert.equal(build.sourceSHA, process.env.SOURCE_SHA)
+          if (process.env.REUSED_RUN) {
+            assert.equal(build.run, process.env.REUSED_RUN)
+            const contents = join(evidence, "HuGR Orchestra Beta.app/Contents")
+            build.executable = join(contents, "MacOS/HuGR Orchestra Beta")
+            build.resources = join(contents, "Resources")
+          }
           const versionManifest = await Bun.file(join(build.resources, "cli/manifest.json")).json()
           const binary = versionManifest.artifacts.find((entry: { target: string }) => entry.target === "darwin-x64-baseline")
           assert.ok(binary)
@@ -95,6 +127,7 @@ jobs:
           const port = probe.port
           await probe.stop(true)
           const started = performance.now()
+          const startedEpoch = Date.now()
           const desktop = Bun.spawn([build.executable, `--remote-debugging-port=${port}`, "--remote-debugging-address=127.0.0.1", "--lang=en-US"], {
             env: { ...process.env, TMPDIR: desktopTemp, ORCHESTRA_TEST_ONBOARDING: "1", ORCHESTRA_DISABLE_MODELS_FETCH: "1" },
             stdout: "inherit", stderr: "inherit",
@@ -223,6 +256,11 @@ jobs:
                 }
               })
               assert.doesNotMatch(mainLog, /v2 CLI command started/)
+              const phaseMs = Object.fromEntries(mainLog.split("\n").flatMap((line) => {
+                const match = /^\[([^\]]+)\] \[info\]\s+(app starting|sidecar connection started|v2 CLI executable resolved|owned serve starting|server ready)\b/.exec(line)
+                return match ? [[match[2], Date.parse(match[1]) - startedEpoch]] : []
+              }))
+              console.log("Desktop startup phases (ms from launch)", JSON.stringify(phaseMs))
               console.log("Packaged Mac used only its owned server launch for version and readiness")
               if (expanded === "false") await click("Extensions toggle", extensions)
               const monitorClickedAt = await click("Monitor", `document.querySelector('#orchestra-advanced-navigation button[aria-label="Monitor"]')`)
@@ -273,7 +311,7 @@ jobs:
               const picture = await send<{ data: string }>("Page.captureScreenshot", { format: "png", captureBeyondViewport: false })
               await Bun.write(join(evidence, "monitor-mac-cache.png"), Buffer.from(picture.data, "base64"))
               const versionMs = await verifyCli()
-              await Bun.write(join(evidence, "mac-first-use.json"), JSON.stringify({ source: build.sourceSHA, versionMs, sidebarReadyMs, monitorReadyMs, peakStartupRssKiB, monitorRssKiB, hostCPU, separateVersionProbe: false, cacheBytes: reading.observedBytes, state: reading.state, entries: reading.entries, issueCount: reading.issueCount, requests: requests.map((entry) => `${entry.request.method} ${entry.path}`) }, null, 2))
+              await Bun.write(join(evidence, "mac-first-use.json"), JSON.stringify({ source: build.sourceSHA, phaseMs, versionMs, sidebarReadyMs, monitorReadyMs, peakStartupRssKiB, monitorRssKiB, hostCPU, separateVersionProbe: false, cacheBytes: reading.observedBytes, state: reading.state, entries: reading.entries, issueCount: reading.issueCount, requests: requests.map((entry) => `${entry.request.method} ${entry.path}`) }, null, 2))
               console.log(`Packaged Desktop sidebar ready in ${sidebarReadyMs} ms and cache returned ${reading.observedBytes} B (${reading.state}, ${reading.entries} entries, ${reading.issueCount} gaps)`)
               assert.ok(monitorReadyMs <= 5000, `Monitor click to live data exceeded 5 seconds (${monitorReadyMs} ms)`)
               assert.ok(sidebarReadyMs <= 5000, `Cold launch to interactive Desktop exceeded 5 seconds (${sidebarReadyMs} ms)`)
@@ -300,6 +338,7 @@ jobs:
 
   first-route:
     name: Verify the Desktop startup route preloads only Home
+    if: inputs.reuse_packaged_run == ''
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
