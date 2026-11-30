@@ -253,15 +253,16 @@ jobs:
               const mainLog = await waitFor("owned startup log", async () => {
                 for await (const path of new Bun.Glob("orchestra-onboarding-*/desktop/logs/*/main.log").scan({ cwd: desktopTemp, absolute: true })) {
                   const log = await Bun.file(path).text()
-                  if (log.includes("owned serve starting") && log.includes("server ready")) return log
+                  if (log.includes("owned serve starting") && /^\[[^\]]+\] \[info\]\s+server ready\b/m.test(log)) return log
                 }
               })
               assert.doesNotMatch(mainLog, /v2 CLI command started/)
               const phaseMs = Object.fromEntries(mainLog.split("\n").flatMap((line) => {
-                const match = /^\[([^\]]+)\] \[info\]\s+(app starting|sidecar connection started|v2 CLI executable resolved|owned serve starting|server ready)\b/.exec(line)
+                const match = /^\[([^\]]+)\] \[info\]\s+(app starting|native app ready|owned sidecar acquisition started|sidecar connection started|v2 CLI executable resolved|owned serve starting|owned sidecar authenticated|server ready)\b/.exec(line)
                 return match ? [[match[2], Date.parse(match[1]) - startedEpoch]] : []
               }))
               console.log("Desktop startup phases (ms from launch)", JSON.stringify(phaseMs))
+              const authenticatedMs = Number(phaseMs["owned sidecar authenticated"] ?? phaseMs["server ready"])
               console.log("Packaged Mac used only its owned server launch for version and readiness")
               if (expanded === "false") await click("Extensions toggle", extensions)
               const monitorClickedAt = await click("Monitor", `document.querySelector('#orchestra-advanced-navigation button[aria-label="Monitor"]')`)
@@ -312,11 +313,12 @@ jobs:
               const picture = await send<{ data: string }>("Page.captureScreenshot", { format: "png", captureBeyondViewport: false })
               await Bun.write(join(evidence, "monitor-mac-cache.png"), Buffer.from(picture.data, "base64"))
               const versionMs = await verifyCli()
-              await Bun.write(join(evidence, "mac-first-use.json"), JSON.stringify({ source: build.sourceSHA, archiveBytes, phaseMs, versionMs, sidebarReadyMs, monitorReadyMs, peakStartupRssKiB, monitorRssKiB, hostCPU, separateVersionProbe: false, cacheBytes: reading.observedBytes, state: reading.state, entries: reading.entries, issueCount: reading.issueCount, requests: requests.map((entry) => `${entry.request.method} ${entry.path}`) }, null, 2))
+              await Bun.write(join(evidence, "mac-first-use.json"), JSON.stringify({ source: build.sourceSHA, archiveBytes, phaseMs, versionMs, sidebarReadyMs, authenticatedMs, monitorReadyMs, peakStartupRssKiB, monitorRssKiB, hostCPU, separateVersionProbe: false, cacheBytes: reading.observedBytes, state: reading.state, entries: reading.entries, issueCount: reading.issueCount, requests: requests.map((entry) => `${entry.request.method} ${entry.path}`) }, null, 2))
               console.log(`Packaged application archive is ${archiveBytes} bytes`)
               console.log(`Packaged Desktop sidebar ready in ${sidebarReadyMs} ms and cache returned ${reading.observedBytes} B (${reading.state}, ${reading.entries} entries, ${reading.issueCount} gaps)`)
               assert.ok(monitorReadyMs <= 5000, `Monitor click to live data exceeded 5 seconds (${monitorReadyMs} ms)`)
-              assert.ok(sidebarReadyMs <= 5000, `Cold launch to interactive Desktop exceeded 5 seconds (${sidebarReadyMs} ms)`)
+              assert.ok(sidebarReadyMs <= 5000 && authenticatedMs >= 0 && authenticatedMs <= 5000,
+                `Cold launch exceeded 5 seconds (interactive Desktop ${sidebarReadyMs} ms, authenticated sidecar ${authenticatedMs} ms)`)
             } finally {
               socket.close()
             }
