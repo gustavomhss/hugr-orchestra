@@ -1146,6 +1146,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
       const beforeTerminal = scopedJudge ? yield* readUnsettledLedger : []
       const prepareResult = beforeTerminal.find((entry) => entry.event === "checklist-item")
       const earlierDispositions = beforeTerminal.filter((entry) => entry.event === "workflow-disposition")
+      const contractDisposition = earlierDispositions[0]
       const prepareDisposition = earlierDispositions.at(-1)
       const prepareOracle = createHash("sha256").update(publishedPrepareCommand).digest("hex")
       if (publishedGraph) {
@@ -1163,12 +1164,18 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
         ])
         expect(earlierDispositions).toEqual([
           expect.objectContaining({
-            checkpoint: { settlement: expect.objectContaining({ assistantMessageID: earlierReplies[0]!.message.id }) },
+            checkpoint: { binding: bound.binding, phase: "pending", settlement: {
+              assistantMessageID: earlierReplies[0]!.message.id,
+              expected: { position: "candidate.contract", attempt: 0, ledgerSeq: -1 },
+            } },
             evaluation: expect.objectContaining({ outcome: "advance", wp: "candidate.contract" }),
             writes: expect.arrayContaining([{ name: "position", value: "candidate.prepare" }]),
           }),
           expect.objectContaining({ seq: hold.expected.ledgerSeq,
-            checkpoint: { settlement: expect.objectContaining({ assistantMessageID: earlierReplies[1]!.message.id }) },
+            checkpoint: { binding: bound.binding, phase: "pending", settlement: {
+              assistantMessageID: earlierReplies[1]!.message.id,
+              expected: { position: "candidate.prepare", attempt: 0, ledgerSeq: contractDisposition?.seq },
+            } },
             evaluation: expect.objectContaining({ outcome: "advance", wp: "candidate.prepare" }),
             writes: expect.arrayContaining([{ name: "position", value: "acceptance.verify" }]),
           }),
@@ -1320,8 +1327,12 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
       if (publishedGraph) {
         const prepareRerun = ledger.find((entry) => entry.event === "regression-item")
         const terminalDisposition = ledger.at(-1)
-        if (!prepareResult || !prepareDisposition || !prepareRerun || !terminalDisposition)
+        if (!contractDisposition || !prepareResult || !prepareDisposition || !prepareRerun || !terminalDisposition)
           return yield* Effect.die("Missing durable pinned-publication ledger evidence")
+        expect(terminalDisposition.checkpoint).toEqual({
+          binding: bound.binding, phase: "pending",
+          settlement: { assistantMessageID: hold.assistantMessageID, expected: hold.expected },
+        })
         const packageEvent = proofs[0]!
         const packageProof = Schema.decodeUnknownSync(definition.data)(packageEvent.data)
         const publication = acquired.definition.publication
@@ -1334,7 +1345,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
           },
           materializationDigest: acquired.definition.materialization.digest,
           workPackages: acquired.sprint.work_packages.map((item) => item.id),
-          contract: { dispositionSequence: earlierDispositions[0]!.seq },
+          contract: { dispositionSequence: contractDisposition.seq },
           prepare: {
             item: prepareResult.item, sequence: prepareResult.seq, oracle: prepareResult.oracle,
             dispositionSequence: prepareDisposition.seq,
