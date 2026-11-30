@@ -66,7 +66,7 @@ printf 'SOL diagnostics mode=%s run=%s attempt=%s job=%s head=%s tree=%s source=
   cd packages/tui
   bun -e '
     import assert from "node:assert/strict"
-    import { errorData, errorMessage } from "./src/util/error"
+    import { errorData, errorFormat, errorMessage } from "./src/util/error"
 
     let topLevelCoercions = 0
     const topLevel = {
@@ -92,6 +92,11 @@ printf 'SOL diagnostics mode=%s run=%s attempt=%s job=%s head=%s tree=%s source=
     assert.equal(nestedCoercions, 0)
     assert.equal(errorMessage({ toString() { return "custom coercion fallback" } }), "custom coercion fallback")
     console.log("PASS: nested explicit message wins with zero coercions and custom coercion remains a fallback")
+
+    const custom = { code: "E_CUSTOM", toString() { return "custom diagnostic" } }
+    assert.equal(errorMessage(custom), "custom diagnostic")
+    assert.equal(errorFormat(custom), "{\n  \"code\": \"E_CUSTOM\"\n}")
+    console.log("PASS C4: custom coercion wins for the message while formatting preserves the enumerable code")
 
     const cause = new TypeError("inner diagnostic")
     const outer = new RangeError("outer diagnostic", { cause })
