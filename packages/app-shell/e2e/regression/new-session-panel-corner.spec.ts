@@ -41,7 +41,47 @@ test.describe("narrow viewport", () => {
   })
 })
 
-async function readPanelCorners(page: Page, testInfo: TestInfo, scheme: "dark" | "light") {
+for (const scheme of ["dark", "light"] as const) {
+  for (const viewport of [
+    { width: 935, height: 522 },
+    { width: 480, height: 360 },
+  ]) {
+    test(`provider guidance stays below the composer at ${viewport.width}x${viewport.height} in ${scheme}`, async ({
+      page,
+    }, testInfo) => {
+      await page.setViewportSize(viewport)
+      const panel = await openNewSession(page, scheme)
+      const composer = panel.locator('[data-component="prompt-input-v2"]')
+      const tip = panel.locator('[data-component="provider-tip"]')
+      await expect(tip).toBeVisible()
+      await expect
+        .poll(async () => {
+          const bounds = await Promise.all([composer.boundingBox(), tip.boundingBox()])
+          if (!bounds[0] || !bounds[1]) return false
+          return bounds[0].y + bounds[0].height + 8 <= bounds[1].y
+        })
+        .toBe(true)
+      for (const name of ["Connect a provider to start", "Use your Claude subscription (Claude mode)", "Dismiss"]) {
+        const button = tip.getByRole("button", { name, exact: true })
+        await button.focus()
+        await expect(button).toBeFocused()
+        await expect(button).toBeInViewport()
+        expect(
+          await button.evaluate((element) => {
+            const box = element.getBoundingClientRect()
+            return element.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2))
+          }),
+        ).toBe(true)
+      }
+      await page.screenshot({
+        path: testInfo.outputPath(`provider-guidance-${scheme}-${viewport.width}.png`),
+        animations: "disabled",
+      })
+    })
+  }
+}
+
+async function openNewSession(page: Page, scheme: "dark" | "light") {
   await mockOrchestraServer(page, {
     directory,
     project: {
@@ -82,6 +122,11 @@ async function readPanelCorners(page: Page, testInfo: TestInfo, scheme: "dark" |
   await expect(page.locator("html")).toHaveAttribute("data-color-scheme", scheme)
   const panel = page.locator('main [data-component="session-new-design"]')
   await expect(panel).toHaveCount(1)
+  return panel
+}
+
+async function readPanelCorners(page: Page, testInfo: TestInfo, scheme: "dark" | "light") {
+  const panel = await openNewSession(page, scheme)
   const box = await panel.boundingBox()
   if (!box) throw new Error("New-session panel bounds are unavailable")
 

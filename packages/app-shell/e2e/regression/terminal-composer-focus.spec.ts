@@ -1,8 +1,10 @@
 import { base64Encode } from "@orchestra/core/util/encode"
 import { expect, test, type Page } from "@playwright/test"
 import { mockOrchestraServer } from "../utils/mock-server"
+import { installSseTransport } from "../utils/sse-transport"
 import { expectSessionTitle } from "../utils/waits"
 
+const server = `http://${process.env.PLAYWRIGHT_SERVER_HOST ?? "127.0.0.1"}:${process.env.PLAYWRIGHT_SERVER_PORT ?? "4096"}`
 const directory = "C:/Orchestra/TerminalComposerFocus"
 const projectID = "proj_terminal_composer_focus"
 const sessionID = "ses_terminal_composer_focus"
@@ -13,10 +15,11 @@ test.use({ viewport: { width: 1440, height: 900 } })
 
 // The terminal opens its socket only after it mounted and ran its focus handling, so a connected socket is the
 // condition "the mount is done" that the focus assertions below wait on instead of a fixed delay.
-const sockets: { sent: string[] }[] = []
+const sockets: { sent: string[]; send: (message: string) => void }[] = []
 
 test.beforeEach(async ({ page }) => {
   sockets.length = 0
+  await installSseTransport(page, { server })
   await mockOrchestraServer(page, {
     directory,
     project: {
@@ -75,7 +78,7 @@ test.beforeEach(async ({ page }) => {
     }),
   )
   await page.routeWebSocket(new RegExp(`/api/pty/${ptyID}/connect`), (ws) => {
-    const socket = { sent: [] as string[] }
+    const socket = { sent: [] as string[], send: (message: string) => ws.send(message) }
     ws.onMessage((message) => socket.sent.push(String(message)))
     sockets.push(socket)
   })
@@ -85,7 +88,7 @@ test.beforeEach(async ({ page }) => {
 })
 
 test("routes typing to the composer unless the open terminal is focused", async ({ page }) => {
-  await page.goto(`/${base64Encode(directory)}/session/${sessionID}`)
+  await page.goto(`/server/${base64Encode(server)}/session/${sessionID}`)
   await expectSessionTitle(page, "Terminal composer focus")
 
   const composer = page.locator('[data-component="prompt-input"]')
@@ -126,7 +129,7 @@ test("keeps composer focus when a cached terminal finishes mounting", async ({ p
   })
   await seedCachedTerminal(page)
 
-  await page.goto(`/${base64Encode(directory)}/session/${sessionID}`, { waitUntil: "commit" })
+  await page.goto(`/server/${base64Encode(server)}/session/${sessionID}`, { waitUntil: "commit" })
   await expectSessionTitle(page, "Terminal composer focus")
 
   const composer = page.locator('[data-component="prompt-input"]')
@@ -152,7 +155,7 @@ test("keeps newer composer focus while an explicit terminal open finishes", asyn
     await route.continue()
   })
 
-  await page.goto(`/${base64Encode(directory)}/session/${sessionID}`)
+  await page.goto(`/server/${base64Encode(server)}/session/${sessionID}`)
   await expectSessionTitle(page, "Terminal composer focus")
 
   const composer = page.locator('[data-component="prompt-input"]')
@@ -197,7 +200,7 @@ test("focuses a terminal created from the new-terminal button", async ({ page })
   )
   await page.routeWebSocket(new RegExp(`/api/pty/${newPtyID}/connect`), () => undefined)
 
-  await page.goto(`/${base64Encode(directory)}/session/${sessionID}`)
+  await page.goto(`/server/${base64Encode(server)}/session/${sessionID}`)
   await expectSessionTitle(page, "Terminal composer focus")
 
   const composer = page.locator('[data-component="prompt-input"]')
@@ -211,6 +214,62 @@ test("focuses a terminal created from the new-terminal button", async ({ page })
   await expect(page.getByRole("tab", { name: "Terminal 2" })).toHaveAttribute("aria-selected", "true")
   await expect.poll(() => terminal.evaluate((element) => element.contains(document.activeElement))).toBe(true)
 })
+
+for (const locale of ["en", "br"] as const) {
+  test(`terminal exposes rendered output and a keyboard exit in ${locale}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" })
+    await page.addInitScript((locale) => {
+      localStorage.setItem("orchestra.global.dat:language", JSON.stringify({ locale }))
+    }, locale)
+    await page.goto(`/server/${base64Encode(server)}/session/${sessionID}`)
+    await expectSessionTitle(page, "Terminal composer focus")
+    await page.keyboard.press("Control+Backquote")
+    const terminal = page.locator('[data-component="terminal"]')
+    const inputName = locale === "br" ? "Entrada do terminal" : "Terminal input"
+    const outputName = locale === "br" ? "Saída do terminal" : "Terminal output"
+    const readName = locale === "br" ? "Ler saída" : "Read output"
+    const input = terminal.getByRole("textbox", { name: inputName, exact: true })
+    await expect(input).toBeFocused()
+    await expect.poll(() => sockets.length).toBe(1)
+    await expect(terminal.getByRole("textbox")).toHaveCount(1)
+    await expect(input).toHaveAccessibleDescription(/Ctrl\+Shift\+F6/)
+    await input.press("Tab")
+    await input.press("Shift+Tab")
+    await expect(input).toBeFocused()
+    await expect.poll(() => sockets[0]!.sent.join("")).toBe("\t\x1b[Z")
+    // The device-status reply proves Ghostty consumed the output before we request its rendered buffer.
+    sockets[0]!.send("\x1b[31mBuild passed\x1b[0m\r\nOlá, 世界\r\n\x1b[6n")
+    await expect.poll(() => sockets[0]!.sent.some((data) => /\x1b\[\d+;\d+R/.test(data))).toBe(true)
+    const sentBeforeExit = sockets[0]!.sent.join("")
+    await input.press("Control+Shift+F6")
+    const read = page.getByRole("button", { name: readName, exact: true })
+    await expect(read).toBeFocused()
+    expect(sockets[0]!.sent.join("")).toBe(sentBeforeExit)
+    await read.press("Enter")
+    const dialog = page.getByRole("dialog", { name: outputName, exact: true })
+    const output = dialog.getByRole("textbox", { name: outputName, exact: true })
+    await expect(output).toBeFocused()
+    await expect(output).toHaveAttribute("readonly", "")
+    await expect(output).toHaveValue("Build passed\nOlá, 世界")
+    const cdp = await page.context().newCDPSession(page)
+    const ax = await cdp.send("Accessibility.getFullAXTree")
+    expect(
+      ax.nodes.some(
+        (node) =>
+          !node.ignored &&
+          node.role?.value === "textbox" &&
+          node.name?.value === outputName &&
+          String(node.value?.value).includes("Olá, 世界"),
+      ),
+    ).toBe(true)
+    await cdp.detach()
+    await output.press("Escape")
+    await expect(dialog).toHaveCount(0)
+    await expect(read).toBeFocused()
+    await read.press("Tab")
+    await expect(input).toBeFocused()
+  })
+}
 
 function seedCachedTerminal(page: Page) {
   return page.addInitScript(

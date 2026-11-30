@@ -11,7 +11,7 @@ import { ResizeHandle } from "@orchestra/ui/resize-handle"
 import { ScrollView } from "@orchestra/ui/scroll-view"
 import { useLocale } from "@kobalte/core/i18n"
 import { makeEventListener } from "@solid-primitives/event-listener"
-import { Show, createEffect, createMemo, createSignal, type JSX } from "solid-js"
+import { Show, createEffect, createMemo, createSignal, createUniqueId, type JSX } from "solid-js"
 import { getWorkerPool } from "../../pierre/worker"
 import { SessionFilePanelV2, SessionFilePanelV2Empty } from "./session-file-panel-v2"
 
@@ -62,6 +62,8 @@ export type SessionReviewV2SidebarProps = {
 export function SessionReviewV2Sidebar(props: SessionReviewV2SidebarProps) {
   const i18n = useI18n()
   const [resizing, setResizing] = createSignal(false)
+  const sidebarID = createUniqueId()
+  const titleID = createUniqueId()
   const width = () => props.width ?? SESSION_REVIEW_V2_SIDEBAR_WIDTH_DEFAULT
   const minWidth = () => props.minWidth ?? SESSION_REVIEW_V2_SIDEBAR_WIDTH_MIN
   const maxWidth = () => props.maxWidth ?? SESSION_REVIEW_V2_SIDEBAR_WIDTH_MAX
@@ -71,19 +73,21 @@ export function SessionReviewV2Sidebar(props: SessionReviewV2SidebarProps) {
     const stop = () => setResizing(false)
     makeEventListener(document, "pointerup", stop)
     makeEventListener(document, "pointercancel", stop)
+    makeEventListener(window, "blur", stop)
   })
 
   return (
     <div data-component="session-review-v2-sidebar-root">
       <Show when={props.open}>
         <aside
+          id={sidebarID}
           data-slot="session-review-v2-sidebar"
           data-transition={props.transition ? "" : undefined}
           data-resizing={resizing() ? "" : undefined}
           style={{ width: `${width()}px` }}
         >
           <div data-slot="session-review-v2-sidebar-header">
-            <div data-slot="session-review-v2-sidebar-title">{props.title}</div>
+            <div id={titleID} data-slot="session-review-v2-sidebar-title">{props.title}</div>
             {props.stats}
           </div>
           <div data-slot="session-review-v2-sidebar-filter">
@@ -135,12 +139,15 @@ export function SessionReviewV2Sidebar(props: SessionReviewV2SidebarProps) {
       <Show when={props.open && props.onWidthChange}>
         <div data-slot="session-review-v2-sidebar-resize" onPointerDown={() => setResizing(true)}>
           <ResizeHandle
+            aria-label={i18n.t("ui.sessionReview.title")}
+            aria-labelledby={props.title ? titleID : undefined}
+            aria-controls={sidebarID}
             direction="horizontal"
             size={width()}
             min={minWidth()}
             max={maxWidth()}
             onResize={(next) => props.onWidthChange?.(next)}
-            onDblClick={() => props.onWidthChange?.(SESSION_REVIEW_V2_SIDEBAR_WIDTH_DEFAULT)}
+            onReset={() => props.onWidthChange?.(SESSION_REVIEW_V2_SIDEBAR_WIDTH_DEFAULT)}
           />
         </div>
       </Show>

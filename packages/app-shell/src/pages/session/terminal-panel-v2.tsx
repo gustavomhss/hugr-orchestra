@@ -182,6 +182,8 @@ export function TerminalPanelV2(props: { stacked?: boolean } = {}) {
       <div classList={{ "md:hidden": !stacked(), hidden: stacked() }} onPointerDown={() => size.start()}>
         <ResizeHandle
           class="-top-1"
+          aria-label={language.t("terminal.title")}
+          aria-controls="terminal-panel"
           direction="vertical"
           size={pane()}
           min={100}

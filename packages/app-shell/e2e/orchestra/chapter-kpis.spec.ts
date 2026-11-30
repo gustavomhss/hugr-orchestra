@@ -462,6 +462,8 @@ for (const scheme of ["dark", "light"] as const) {
     await expect(primary).toHaveCSS("min-block-size", "30px")
     await expect(primary).toHaveCSS("border-radius", "6px")
     await expect(primary).toHaveCSS("background-image", "none")
+    await expect(primary.locator("svg")).toHaveCSS("color", style.ink)
+    await expect(primary.locator("svg")).toHaveCSS("width", "16px")
     await testInfo.attach(`home-primary-${scheme}`, {
       body: await page.screenshot({ animations: "disabled" }),
       contentType: "image/png",

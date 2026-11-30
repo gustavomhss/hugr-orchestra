@@ -1,4 +1,4 @@
-import { createEffect, createMemo, For, Show, untrack, type Accessor, type JSX } from "solid-js"
+import { createEffect, createMemo, createUniqueId, For, Show, untrack, type Accessor, type JSX } from "solid-js"
 import { FileIcon } from "@orchestra/ui/file-icon"
 import { Icon } from "@orchestra/ui/icon"
 import { IconButton } from "@orchestra/ui/icon-button"
@@ -44,6 +44,7 @@ export type PromptInputV2Props = {
   borderUnderlay?: boolean
   class?: string
   modelControl?: JSX.Element
+  toolsControl?: JSX.Element
   subagentModelsControl?: JSX.Element
   variantControlVisible?: boolean
   attachKeybind?: string[]
@@ -54,6 +55,13 @@ export function PromptInputV2(props: PromptInputV2Props) {
   const i18n = useI18n()
   const state = props.controller.state
   const view = props.controller.view
+  const listID = createUniqueId()
+  const optionID = (id: string) => `${listID}-${encodeURIComponent(id)}`
+  const inlinePopover = () => state.popover.type === "context" || state.popover.type === "command-inline"
+  const activeOptionID = () => {
+    const active = state.popover.type === "closed" ? undefined : state.popover.activeID
+    return active && props.controller.suggestions().some((item) => item.id === active) ? optionID(active) : undefined
+  }
   let editor: HTMLDivElement | undefined
   let localInput = false
   const composition = { active: false }
@@ -79,7 +87,7 @@ export function PromptInputV2(props: PromptInputV2Props) {
   })
 
   return (
-    <div class={`relative size-full flex flex-col gap-0 ${props.class ?? ""}`}>
+    <div data-prompt-input-v2-root class={`relative size-full flex flex-col gap-0 ${props.class ?? ""}`}>
       <input
         ref={props.controller.setFileInput}
         type="file"
@@ -94,6 +102,12 @@ export function PromptInputV2(props: PromptInputV2Props) {
       />
       <Show when={state.popover.type !== "closed"}>
         <PromptInputV2Popover
+          id={listID}
+          label={i18n.t(state.popover.type === "context" ? "ui.promptInput.context" : "ui.promptInput.commands")}
+          optionID={optionID}
+          activeOptionID={activeOptionID()}
+          loading={props.controller.suggestionsLoading()}
+          loadingLabel={i18n.t("ui.list.loading")}
           emptyLabel={i18n.t("ui.promptInput.noMatchingItems")}
           items={props.controller.suggestions()}
           activeID={state.popover.type === "closed" ? undefined : state.popover.activeID}
@@ -158,6 +172,10 @@ export function PromptInputV2(props: PromptInputV2Props) {
             data-component="prompt-input"
             role="textbox"
             aria-multiline="true"
+            aria-autocomplete="list"
+            aria-haspopup="listbox"
+            aria-controls={inlinePopover() ? listID : undefined}
+            aria-activedescendant={inlinePopover() ? activeOptionID() : undefined}
             aria-label={i18n.t("ui.promptInput.label")}
             contenteditable={!props.disabled && !props.readOnly}
             autocapitalize={state.mode === "normal" ? "sentences" : "off"}
@@ -173,7 +191,11 @@ export function PromptInputV2(props: PromptInputV2Props) {
               const prompt = parsePromptInputV2Editor(input)
               const images = controller.parts().filter((part) => part.type === "image")
               localInput = true
-              controller.onInput(prompt.map((part) => part.content).join(""), [...prompt, ...images], promptInputV2Cursor(input))
+              controller.onInput(
+                prompt.map((part) => part.content).join(""),
+                [...prompt, ...images],
+                promptInputV2Cursor(input),
+              )
             }}
             onKeyDown={(event) => {
               const composing = composition.active || event.isComposing || event.keyCode === 229
@@ -193,9 +215,15 @@ export function PromptInputV2(props: PromptInputV2Props) {
               }
             }}
             onKeyUp={updateCursor}
-            onCompositionStart={() => { composition.active = true }}
-            onCompositionEnd={() => { composition.active = false }}
-            onBlur={() => { composition.active = false }}
+            onCompositionStart={() => {
+              composition.active = true
+            }}
+            onCompositionEnd={() => {
+              composition.active = false
+            }}
+            onBlur={() => {
+              composition.active = false
+            }}
             onPointerUp={updateCursor}
             onPaste={props.controller.onPaste}
             onFocus={() => props.controller.dispatch({ type: "focus.editor" })}
@@ -213,10 +241,10 @@ export function PromptInputV2(props: PromptInputV2Props) {
           </Show>
         </div>
 
-        <div data-slot="prompt-input-v2-toolbar" class="flex h-11 items-center px-2">
+        <div data-slot="prompt-input-v2-toolbar" class="flex min-h-11 items-end gap-2 px-2 py-2">
           <div
             data-slot="prompt-input-v2-controls"
-            class="flex min-w-0 flex-1 items-center gap-1"
+            class="flex min-w-0 flex-1 flex-wrap items-center gap-1"
             aria-hidden={state.mode === "shell"}
             inert={state.mode === "shell" ? true : undefined}
             style={buttons()}
@@ -235,6 +263,7 @@ export function PromptInputV2(props: PromptInputV2Props) {
               onContext={props.controller.openContext}
               onShell={props.controller.openShell}
             />
+            {props.toolsControl}
             <Show
               when={props.modelControl}
               fallback={
@@ -585,7 +614,13 @@ export function PromptInputV2Select(props: {
             <MenuV2.RadioGroup value={props.current}>
               <For each={props.options}>
                 {(option) => (
-                  <MenuV2.RadioItem value={option.id} disabled={option.disabled} onSelect={() => props.onSelect(option.id)} class="capitalize" closeOnSelect>
+                  <MenuV2.RadioItem
+                    value={option.id}
+                    disabled={option.disabled}
+                    onSelect={() => props.onSelect(option.id)}
+                    class="capitalize"
+                    closeOnSelect
+                  >
                     {option.label}
                   </MenuV2.RadioItem>
                 )}
@@ -599,6 +634,12 @@ export function PromptInputV2Select(props: {
 }
 
 export function PromptInputV2Popover(props: {
+  id: string
+  label: string
+  optionID: (id: string) => string
+  activeOptionID?: string
+  loading: boolean
+  loadingLabel: string
   emptyLabel: string
   items: PromptInputV2Suggestion[]
   activeID?: string
@@ -622,6 +663,11 @@ export function PromptInputV2Popover(props: {
           <div class="px-2 py-1">
             <input
               ref={(element) => requestAnimationFrame(() => element.focus())}
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded="true"
+              aria-controls={props.id}
+              aria-activedescendant={props.activeOptionID}
               value={search().value}
               aria-label={search().label}
               placeholder={search().placeholder}
@@ -633,14 +679,17 @@ export function PromptInputV2Popover(props: {
           </div>
         )}
       </Show>
-      <Show
-        when={props.items.length > 0}
-        fallback={<div class="px-2 py-1 text-v2-text-text-muted">{props.emptyLabel}</div>}
-      >
+      <div id={props.id} role="listbox" aria-label={props.label} aria-busy={props.loading}>
         <For each={props.items}>
-          {(item) => (
+          {(item, index) => (
             <button
+              id={props.optionID(item.id)}
               type="button"
+              role="option"
+              tabIndex={-1}
+              aria-selected={props.activeID === item.id}
+              aria-posinset={index() + 1}
+              aria-setsize={props.items.length}
               data-suggestion-id={item.id}
               class="flex w-full items-center gap-2 rounded-md px-2 py-1 text-start hover:bg-v2-overlay-simple-overlay-hover"
               classList={{ "bg-v2-overlay-simple-overlay-hover": props.activeID === item.id }}
@@ -649,7 +698,7 @@ export function PromptInputV2Popover(props: {
             >
               <div class="flex min-w-0 flex-1 items-center gap-2">
                 <PromptInputV2SuggestionIcon item={item} />
-                <span class="shrink-0 text-v2-text-text-base">{item.label}</span>
+                <span class="min-w-0 truncate text-v2-text-text-base">{item.label}</span>
                 <Show when={item.description}>
                   <span class="min-w-0 truncate text-v2-text-text-muted">{item.description}</span>
                 </Show>
@@ -660,6 +709,11 @@ export function PromptInputV2Popover(props: {
             </button>
           )}
         </For>
+      </div>
+      <Show when={props.loading || props.items.length === 0}>
+        <div role="status" class="px-2 py-1 text-v2-text-text-muted">
+          {props.loading ? props.loadingLabel : props.emptyLabel}
+        </div>
       </Show>
     </div>
   )
@@ -687,7 +741,7 @@ export function PromptInputV2SubmitButton(props: {
         tabIndex={props.mode === "normal" ? undefined : -1}
         icon={props.stopping ? "stop" : props.mode === "shell" ? "arrow-undo-down" : "arrow-up"}
         variant="primary"
-        class="size-7 rounded-md p-[6px] text-v2-icon-icon-muted shadow-[var(--v2-elevation-button-contrast)] disabled:opacity-50"
+        class="size-7 shrink-0 rounded-md p-[6px] text-v2-icon-icon-muted shadow-[var(--v2-elevation-button-contrast)] disabled:opacity-50"
         style={{
           "background-image":
             "linear-gradient(180deg,var(--v2-alpha-light-20) 0%,var(--v2-alpha-light-0) 100%),linear-gradient(90deg,var(--v2-background-bg-contrast) 0%,var(--v2-background-bg-contrast) 100%)",

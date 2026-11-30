@@ -3,6 +3,7 @@ import { HistoryRecoveryNotice } from "./history-recovery-notice"
 import { ExecutionRecoveryNotice } from "./execution-recovery-notice"
 import {
   createEffect,
+  createRenderEffect,
   createMemo,
   createSignal,
   For,
@@ -150,6 +151,11 @@ export function MessageTimeline(props: MessageTimelineProps) {
   const coldBottomMount = !initialMeasurements?.length && props.shouldAnchorBottom()
 
   const [listRoot, setListRoot] = createSignal<HTMLDivElement>()
+  let jumpButton: HTMLButtonElement | undefined
+  const showJump = () => props.scroll.overflow && props.scroll.jump
+  createRenderEffect(() => {
+    if (!showJump() && document.activeElement === jumpButton) listRoot()?.focus({ preventScroll: true })
+  })
   const sessionID = createMemo(() => params.id)
   const sessionStatus = createMemo(() => {
     const id = sessionID()
@@ -1104,23 +1110,31 @@ export function MessageTimeline(props: MessageTimelineProps) {
         <ExecutionRecoveryNotice sessionID={sessionID()} />
       </div>
       <div
-        class="absolute left-1/2 -translate-x-1/2 z-[60] pointer-events-none transition-all duration-200 ease-out"
+        aria-hidden={!showJump()}
+        inert={!showJump()}
+        class="absolute left-1/2 -translate-x-1/2 z-[60] pointer-events-none transition-all duration-200 ease-out motion-reduce:transition-none"
         classList={{
           "bottom-8": true,
-          "opacity-100 translate-y-0 scale-100": props.scroll.overflow && props.scroll.jump,
+          "opacity-100 translate-y-0 scale-100": showJump(),
           "opacity-0 translate-y-2 pointer-events-none": !props.scroll.overflow || !props.scroll.jump,
           "scale-[0.8]": !props.scroll.overflow || !props.scroll.jump,
         }}
       >
         <button
+          ref={jumpButton}
           type="button"
+          tabIndex={showJump() ? 0 : -1}
           aria-label={language.t("session.messages.jumpToLatest")}
-          class="pointer-events-auto flex items-center justify-center w-8 h-7 px-2 py-1.5 rounded-lg border-none cursor-pointer text-v2-text-text-base backdrop-blur-[2px]"
+          class="flex items-center justify-center w-8 h-8 px-2 py-1.5 rounded-lg border-none cursor-pointer text-v2-text-text-base backdrop-blur-[2px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--border-focus)]"
+          classList={{ "pointer-events-auto": showJump(), "pointer-events-none": !showJump() }}
           style={{
             background: "color-mix(in srgb, var(--v2-background-bg-base) 92%, transparent)",
             "box-shadow": "var(--v2-elevation-raised), 0px 2px 8px var(--v2-background-bg-base)",
           }}
-          onClick={props.onResumeScroll}
+          onClick={() => {
+            listRoot()?.focus({ preventScroll: true })
+            props.onResumeScroll()
+          }}
         >
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path

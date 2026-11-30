@@ -1,7 +1,11 @@
 import { useTheme } from "@orchestra/ui/theme/context"
 import { showToast } from "@/utils/toast"
 import type { FitAddon, Ghostty, Terminal as Term } from "ghostty-web"
-import { type ComponentProps, createEffect, onCleanup, onMount, splitProps } from "solid-js"
+import { type ComponentProps, createEffect, createUniqueId, onCleanup, onMount, splitProps } from "solid-js"
+import { createStore } from "solid-js/store"
+import { useDialog } from "@orchestra/ui/context/dialog"
+import { reducedMotion } from "@orchestra/ui/motion"
+import { TerminalOutputDialog, terminalOutput } from "./terminal-output-dialog"
 import { SerializeAddon } from "@/addons/serialize"
 import { matchKeybind, parseKeybind } from "@/context/command"
 import { useLanguage } from "@/context/language"
@@ -74,9 +78,15 @@ const useTerminalUiBindings = (input: {
     input.term.paste(text)
   }
 
+  const motion = matchMedia("(prefers-reduced-motion: reduce)")
   const handleTextareaFocus = () => {
-    input.term.options.cursorBlink = true
+    input.term.options.cursorBlink = !motion.matches
   }
+  const handleMotion = () => {
+    input.term.options.cursorBlink = !motion.matches && document.activeElement === input.term.textarea
+  }
+  motion.addEventListener("change", handleMotion)
+  input.cleanups.push(() => motion.removeEventListener("change", handleMotion))
   const handleTextareaBlur = () => {
     input.term.options.cursorBlink = false
   }
@@ -138,6 +148,10 @@ export const Terminal = (props: TerminalProps) => {
   const settings = useSettings()
   const theme = useTheme()
   const language = useLanguage()
+  const dialog = useDialog()
+  const instructionsID = createUniqueId()
+  const [accessibility, setAccessibility] = createStore({ ready: false, reading: false })
+  let readButton: HTMLButtonElement | undefined
   // Terminal captures its connection for the PTY lifetime, so callers must key it per server/session.
   const connection = useServerSDK()().server
   const directory = sdk().directory
@@ -188,6 +202,39 @@ export const Terminal = (props: TerminalProps) => {
   let drop: VoidFunction | undefined
   let reconn: ReturnType<typeof setTimeout> | undefined
   let tries = 0
+
+  const readOutput = async () => {
+    if (disposed || !term) throw new Error("Terminal no longer mounted")
+    // Read the current emulated screen without flushing a program's in-progress synchronized frame.
+    return terminalOutput(term)
+  }
+  const openOutput = async () => {
+    if (!accessibility.ready || accessibility.reading) return
+    setAccessibility("reading", true)
+    try {
+      const initial = await readOutput()
+      if (!disposed) dialog.showOwned(() => <TerminalOutputDialog initial={initial} read={readOutput} />)
+    } catch (error) {
+      if (disposed) return
+      console.error("[terminal] Failed to read output", error)
+      showToast({ variant: "error", title: language.t("terminal.output.failed") })
+    } finally {
+      setAccessibility("reading", false)
+    }
+  }
+
+  const labelInput = () => {
+    const name = language.t("terminal.input.label")
+    if (!term?.textarea) return
+    // Ghostty marks both the editable container and its hidden input as textboxes. Expose one named input.
+    container.setAttribute("role", "group")
+    container.setAttribute("aria-label", language.t("terminal.title"))
+    container.removeAttribute("aria-multiline")
+    term.textarea.setAttribute("aria-label", name)
+    term.textarea.setAttribute("aria-describedby", instructionsID)
+    container.querySelector("canvas")?.setAttribute("aria-hidden", "true")
+  }
+  createEffect(labelInput)
 
   const cleanup = () => {
     if (!cleanups.length) return
@@ -327,7 +374,7 @@ export const Terminal = (props: TerminalProps) => {
       const g = loaded.ghostty
 
       const t = new mod.Terminal({
-        cursorBlink: true,
+        cursorBlink: !reducedMotion(),
         cursorStyle: "bar",
         cols: restoreSize?.cols,
         rows: restoreSize?.rows,
@@ -354,6 +401,10 @@ export const Terminal = (props: TerminalProps) => {
 
       t.attachCustomKeyEventHandler((event) => {
         const key = event.key.toLowerCase()
+        if (event.ctrlKey && event.shiftKey && !event.altKey && !event.metaKey && key === "f6") {
+          readButton?.focus()
+          return true
+        }
 
         if (event.ctrlKey && event.shiftKey && !event.metaKey && key === "c") {
           document.execCommand("copy")
@@ -377,6 +428,8 @@ export const Terminal = (props: TerminalProps) => {
 
       const active = document.activeElement
       t.open(container)
+      labelInput()
+      setAccessibility("ready", true)
       useTerminalUiBindings({
         container,
         term: t,
@@ -624,20 +677,40 @@ export const Terminal = (props: TerminalProps) => {
   })
 
   return (
-    <div
-      ref={container}
-      data-component="terminal"
-      dir="ltr"
-      data-prevent-autofocus
-      tabIndex={-1}
-      style={{ "background-color": terminalTheme().colors.background }}
-      classList={{
-        ...local.classList,
-        "select-text": true,
-        "size-full px-6 py-3 font-mono relative overflow-hidden": true,
-        [local.class ?? ""]: !!local.class,
-      }}
-      {...others}
-    />
+    <div class="flex size-full min-h-0 flex-col" style={{ "background-color": terminalTheme().colors.background }}>
+      <div class="flex shrink-0 justify-end px-3 pt-1">
+        <button
+          ref={readButton}
+          type="button"
+          disabled={!accessibility.ready}
+          aria-disabled={accessibility.reading}
+          aria-busy={accessibility.reading}
+          aria-keyshortcuts="Control+Shift+F6"
+          aria-describedby={instructionsID}
+          class="rounded px-2 py-1 text-xs text-text-weak hover:text-text-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus"
+          onClick={() => void openOutput()}
+        >
+          {language.t("terminal.output.read")}
+        </button>
+      </div>
+      <span id={instructionsID} class="sr-only">
+        {language.t("terminal.input.instructions")}
+      </span>
+      <div
+        ref={container}
+        data-component="terminal"
+        dir="ltr"
+        data-prevent-autofocus
+        tabIndex={-1}
+        style={{ "background-color": terminalTheme().colors.background }}
+        classList={{
+          ...local.classList,
+          "select-text": true,
+          "min-h-0 w-full flex-1 px-6 py-3 font-mono relative overflow-hidden": true,
+          [local.class ?? ""]: !!local.class,
+        }}
+        {...others}
+      />
+    </div>
   )
 }

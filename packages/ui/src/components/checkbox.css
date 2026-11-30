@@ -88,7 +88,7 @@
     background-color: var(--surface-hover);
   }
 
-  &:not([data-readonly]) [data-slot="checkbox-checkbox-input"]:focus-visible + [data-slot="checkbox-checkbox-control"] {
+  & [data-slot="checkbox-checkbox-input"]:focus-visible + [data-slot="checkbox-checkbox-control"] {
     border-color: var(--border-focus);
     box-shadow: var(--shadow-xs-border-focus);
   }

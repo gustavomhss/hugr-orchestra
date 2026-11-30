@@ -141,7 +141,8 @@ export function createPromptInputV2Controller(input: {
     filterKeys: ["trigger", "title"],
   })
   const list = () => (state.popover.type === "context" ? contextList : commandList)
-  const suggestions = () => list().flat()
+  const suggestionsLoading = () => list().grouped.loading
+  const suggestions = () => (suggestionsLoading() ? [] : list().flat())
 
   const execute = (command: PromptInputV2InteractionCommand) => {
     if (command.type === "draft.setText") {
@@ -210,6 +211,11 @@ export function createPromptInputV2Controller(input: {
       attach()
       return true
     }
+    // Do not confirm a previous query or submit the draft while fresh suggestions are pending.
+    if (state.popover.type !== "closed" && suggestionsLoading() && (event.key === "Enter" || event.key === "Tab")) {
+      event.preventDefault()
+      return true
+    }
     const handled = dispatch({
       type: "key.down",
       key: event.key,
@@ -222,7 +228,10 @@ export function createPromptInputV2Controller(input: {
     if (handled && event.key !== "Enter" && event.key !== "Tab" && state.popover.type !== "closed") {
       const activeID = state.popover.activeID ?? ""
       requestAnimationFrame(() =>
-        document.querySelector(`[data-suggestion-id="${CSS.escape(activeID)}"]`)?.scrollIntoView({ block: "nearest" }),
+        editor
+          ?.closest("[data-prompt-input-v2-root]")
+          ?.querySelector(`[data-suggestion-id="${CSS.escape(activeID)}"]`)
+          ?.scrollIntoView({ block: "nearest" }),
       )
     }
     if (handled) return true
@@ -314,6 +323,7 @@ export function createPromptInputV2Controller(input: {
     state,
     view: input.view,
     suggestions,
+    suggestionsLoading,
     dispatch,
     onKeyDown,
     value() {
@@ -503,10 +513,11 @@ export function insertPromptEditorText(editor: HTMLElement, text: string, inputT
 
 export function restorePromptEditorCaret(editor: HTMLElement, offset: number) {
   const decoded = readPromptEditor(editor)
-  const caret = Array.from(editor.querySelectorAll<HTMLElement>("[data-prompt-caret]")).reverse().find((node) =>
-    node.textContent === "\u200B" && decoded.positions.get(node)?.end === offset,
-  )
-  if (!caret?.firstChild || caret.firstChild.nodeType !== Node.TEXT_NODE) throw new Error("PROMPT_EDITOR_CARET_UNMAPPABLE")
+  const caret = Array.from(editor.querySelectorAll<HTMLElement>("[data-prompt-caret]"))
+    .reverse()
+    .find((node) => node.textContent === "\u200B" && decoded.positions.get(node)?.end === offset)
+  if (!caret?.firstChild || caret.firstChild.nodeType !== Node.TEXT_NODE)
+    throw new Error("PROMPT_EDITOR_CARET_UNMAPPABLE")
   const range = editor.ownerDocument.createRange()
   range.setStart(caret.firstChild, 1)
   range.collapse(true)
@@ -521,15 +532,20 @@ export function promptEditorInsertionHTML(text: string, terminal: boolean) {
   // Match the legacy renderer's 200-BR bound; references preserve literal CR and large multiline text.
   const large = text.split("\n").length > 201
   const escapes: Record<string, string> = {
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "\r": "&#13;",
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "\r": "&#13;",
     "\n": large ? "&#10;" : '<br data-prompt-break="">',
   }
   const escaped = text.replace(/[&<>"\r\n]/g, (char, offset: number) =>
     char === "\n" && offset === text.length - 1 ? '<br data-prompt-break="">' : escapes[char]!,
   )
-  return escaped + (terminal && text.endsWith("\n")
-    ? '<span data-prompt-caret="" contenteditable="true">&#8203;</span>'
-    : "")
+  return (
+    escaped +
+    (terminal && text.endsWith("\n") ? '<span data-prompt-caret="" contenteditable="true">&#8203;</span>' : "")
+  )
 }
 
 // Shared by both composers: DOM line boxes are not additional characters after a BR.
@@ -542,7 +558,8 @@ export function readPromptEditor(root: Node) {
     length += content.length
   }
   const block = (node: Node) => node instanceof HTMLElement && (node.tagName === "DIV" || node.tagName === "P")
-  const markedBreak = (node: Node | undefined) => node instanceof HTMLElement && node.tagName === "BR" && node.hasAttribute("data-prompt-break")
+  const markedBreak = (node: Node | undefined) =>
+    node instanceof HTMLElement && node.tagName === "BR" && node.hasAttribute("data-prompt-break")
   const empty = (node: Node) =>
     (node.nodeType === Node.TEXT_NODE && !node.textContent) ||
     (node instanceof HTMLElement && node.hasAttribute("data-prompt-caret") && node.textContent === "\u200B")
@@ -598,7 +615,9 @@ export function readPromptEditor(root: Node) {
           previous &&
           (block(previous) || block(child)) &&
           // An owned inserted LF and the following paragraph separator are distinct logical breaks.
-          (emptyBlock || markedBreak(segments[segments.length - 1]?.node) || !segments[segments.length - 1]?.content.endsWith("\n"))
+          (emptyBlock ||
+            markedBreak(segments[segments.length - 1]?.node) ||
+            !segments[segments.length - 1]?.content.endsWith("\n"))
         ) {
           append(node, "\n")
         }
@@ -642,9 +661,12 @@ export function promptEditorPoint(editor: HTMLElement, node: Node, offset: numbe
   }
   const position = decoded.positions.get(node)
   if (!position) throw new Error("PROMPT_EDITOR_POINT_UNMAPPABLE")
-  return atomicPromptOffset(decoded, position.offsets
-    ? position.offsets[offset] ?? position.end
-    : position.start + Math.max(0, Math.min(position.end - position.start, offset - position.skip)))
+  return atomicPromptOffset(
+    decoded,
+    position.offsets
+      ? (position.offsets[offset] ?? position.end)
+      : position.start + Math.max(0, Math.min(position.end - position.start, offset - position.skip)),
+  )
 }
 
 // Nearest atomic boundary, with ties going right, for reads, ranges and every insertion.
@@ -661,7 +683,10 @@ function atomicPromptOffset(decoded: ReturnType<typeof readPromptEditor>, offset
 }
 
 function isPromptMention(node: Node): node is HTMLElement {
-  return node instanceof HTMLElement && !!(node.dataset.mention || node.dataset.type === "file" || node.dataset.type === "agent")
+  return (
+    node instanceof HTMLElement &&
+    !!(node.dataset.mention || node.dataset.type === "file" || node.dataset.type === "agent")
+  )
 }
 
 function isPurePromptCaret(node: Node): node is HTMLElement {
@@ -684,15 +709,22 @@ export function remapPromptEditorRange(editor: HTMLElement, range: Range) {
 export function materializePromptEditor(editor: HTMLElement, range: Range) {
   const start = promptEditorPoint(editor, range.startContainer, range.startOffset)
   const end = promptEditorPoint(editor, range.endContainer, range.endOffset)
-  if (!Array.from(editor.childNodes).every((node) =>
-    node.nodeType === Node.TEXT_NODE || isPromptMention(node) ||
-    (node instanceof HTMLElement && ((node.tagName === "BR" && node.hasAttribute("data-prompt-break")) ||
-      (node.hasAttribute("data-prompt-caret") && node.textContent === "\u200B"))),
-  )) {
+  if (
+    !Array.from(editor.childNodes).every(
+      (node) =>
+        node.nodeType === Node.TEXT_NODE ||
+        isPromptMention(node) ||
+        (node instanceof HTMLElement &&
+          ((node.tagName === "BR" && node.hasAttribute("data-prompt-break")) ||
+            (node.hasAttribute("data-prompt-caret") && node.textContent === "\u200B"))),
+    )
+  ) {
     // Structural separators become real text. Move original pill nodes so their WeakMap metadata survives.
-    editor.replaceChildren(...readPromptEditor(editor).segments.map((segment) =>
-      isPromptMention(segment.node) ? segment.node : document.createTextNode(segment.content),
-    ))
+    editor.replaceChildren(
+      ...readPromptEditor(editor).segments.map((segment) =>
+        isPromptMention(segment.node) ? segment.node : document.createTextNode(segment.content),
+      ),
+    )
   }
   promptEditorRangeEdge(editor, range, "start", start)
   promptEditorRangeEdge(editor, range, "end", end)
@@ -706,7 +738,9 @@ export function promptEditorRangeEdge(editor: HTMLElement, range: Range, edge: "
     if (edge === "start") range.setStart(node, index)
     if (edge === "end") range.setEnd(node, index)
   }
-  const caret = Array.from(decoded.positions).find(([node, position]) => isPurePromptCaret(node) && position.start === target)
+  const caret = Array.from(decoded.positions).find(
+    ([node, position]) => isPurePromptCaret(node) && position.start === target,
+  )
   if (caret) {
     if (edge === "start") range.setStartBefore(caret[0])
     if (edge === "end") range.setEndBefore(caret[0])
@@ -723,7 +757,8 @@ export function promptEditorRangeEdge(editor: HTMLElement, range: Range, edge: "
     if (
       node instanceof HTMLElement &&
       (node.dataset.type === "file" || node.dataset.type === "agent" || node.dataset.mention)
-    ) continue
+    )
+      continue
     const index = position.offsets?.indexOf(target) ?? -1
     if (index < 0) continue
     set(node, index)

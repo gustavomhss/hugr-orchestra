@@ -6,7 +6,7 @@ import type { Project } from "@/v2-types"
 import { getFilename } from "@orchestra/core/util/path"
 import { useDialog } from "@orchestra/ui/context/dialog"
 import { useMutation } from "@tanstack/solid-query"
-import { batch, ErrorBoundary, onCleanup, Suspense, Show, Match, Switch, createMemo, createEffect, createComputed, createSignal, on, onMount, untrack } from "solid-js"
+import { batch, ErrorBoundary, onCleanup, Suspense, Show, Match, Switch, createMemo, createEffect, createComputed, createSignal, createUniqueId, on, onMount, untrack } from "solid-js"
 import { makeEventListener } from "@solid-primitives/event-listener"
 import { createMediaQuery } from "@solid-primitives/media"
 import { createResizeObserver } from "@solid-primitives/resize-observer"
@@ -296,6 +296,7 @@ export default function Page() {
 
   const isDesktop = createMediaQuery("(min-width: 768px)")
   const size = createSizing()
+  const conversationPanelID = createUniqueId()
   const desktopReviewOpen = createMemo(() => isDesktop() && view().reviewPanel.opened())
   const desktopV2ReviewOpen = createMemo(() => desktopReviewOpen() && !!params.id)
   const terminalOpen = createMemo(() => view().terminal.opened())
@@ -2085,6 +2086,7 @@ export default function Page() {
         }}
       >
         <div
+          id={conversationPanelID}
           data-session-layout="conversation-panel"
           classList={{
             "@container relative shrink-0 flex flex-col min-h-0 h-full flex-1 md:flex-none transition-[width]": true,
@@ -2111,6 +2113,8 @@ export default function Page() {
                 classList={{
                   "-end-[3px]": panelSizing.desktop(),
                 }}
+                aria-label={language.t("session.tab.session")}
+                aria-controls={conversationPanelID}
                 direction="horizontal"
                 size={panelSizing.resizedWidth()}
                 min={SESSION_PANEL_WIDTH_MIN}
@@ -2163,6 +2167,8 @@ export default function Page() {
               >
                 <ResizeHandle
                   class="!relative !inset-auto !h-full !w-full !transform-none"
+                  aria-label={language.t("terminal.title")}
+                  aria-controls="terminal-panel"
                   direction="vertical"
                   size={layout.terminal.height()}
                   min={100}

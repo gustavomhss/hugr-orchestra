@@ -114,15 +114,15 @@ export function PromptInputV2Composer(props: PromptInputV2ComposerProps) {
         variantControlVisible={!props.controller.model.loading}
         attachKeybind={command.keybindParts("file.attach")}
         attachShortcut={command.keybind("file.attach")}
+        toolsControl={
+          <Show when={props.sessionID}>
+            {(sessionID) => <OrchestraComposeTools controller={props.controller} sessionID={sessionID()} />}
+          </Show>
+        }
         subagentModelsControl={
-          <>
-            <Show when={props.sessionID}>
-              {(sessionID) => <OrchestraComposeTools controller={props.controller} sessionID={sessionID()} />}
-            </Show>
-            {props.controller.sessionDirectory ? (
-              <SDKProvider directory={props.controller.sessionDirectory}>{subagentModels()}</SDKProvider>
-            ) : subagentModels()}
-          </>
+          props.controller.sessionDirectory ? (
+            <SDKProvider directory={props.controller.sessionDirectory}>{subagentModels()}</SDKProvider>
+          ) : subagentModels()
         }
         modelControl={
           <PromptInputV2ModelControl

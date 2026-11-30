@@ -92,7 +92,7 @@ function ChooseProjectHome(props: { home: HomeController }) {
         <Show when={props.home.server.focused()}>
           {(conn) => (
             <button type="button" class="mx-btn primary mt-3" onClick={() => props.home.project.choose(conn())}>
-              <Icon name="plus" />
+              <Icon name="plus" size="small" style={{ color: "var(--mx-primary-text)" }} />
               {language.t("command.project.open")}
             </button>
           )}

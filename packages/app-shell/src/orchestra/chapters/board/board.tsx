@@ -422,13 +422,17 @@ export default function Board() {
         if (question) {
           const found = store.snapshot.questions.find((entry) => entry.id === question)
           if (!found) return setStore("linkedStatus", "missing")
-          if (found.status !== "open") return setStore("linkedStatus", "resolved")
+          if (found.status !== "open" || store.snapshot.project.status === "archived") return setStore("linkedStatus", "resolved")
           setStore({ linkedStatus: undefined, linkedQuestion: { key: project, id: question }, inbox: true })
           return
         }
         const found = store.snapshot.issues.find((entry) => entry.id === issue)
         if (!found) return setStore("linkedStatus", "missing")
-        setStore("linkedStatus", found.stage === "intake" || found.stage === "review" ? undefined : "resolved")
+        const waiting = store.snapshot.project.status !== "archived" && (
+          (found.stage === "intake" && !store.snapshot.project.autoAcceptIntake) ||
+          (found.stage === "review" && found.holdBeforeMerge)
+        )
+        setStore("linkedStatus", waiting ? undefined : "resolved")
         openPeek(found.ref)
         openFull()
       })
