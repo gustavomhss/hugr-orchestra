@@ -813,7 +813,10 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
       expect(earlier).toEqual(expect.arrayContaining([
         expect.objectContaining({ event: "checklist-item", wp: "candidate.prepare", item: "git-pin-and-exact-overlay",
           verdict: "pass", oracle }),
-        expect.objectContaining({ event: "workflow-disposition", evaluation: { outcome: "advance", next: "acceptance.verify" } }),
+        expect.objectContaining({ event: "workflow-disposition",
+          evaluation: expect.objectContaining({ outcome: "advance", wp: "candidate.prepare" }),
+          writes: expect.arrayContaining([{ name: "position", value: "acceptance.verify" }]),
+        }),
       ]))
       expect(prepareExits).toEqual([0])
       expect(previous.wp).toBe("acceptance.verify")
