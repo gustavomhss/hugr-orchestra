@@ -70,7 +70,7 @@ export function cliRipgrepKey(target: string) {
  */
 export function signatureCheck(target: string, file: string, platform: string = process.platform) {
   if (target.startsWith("darwin-") && platform === "darwin")
-    return { command: "codesign", args: ["--verify", "--strict", file], valid: (_stdout: string) => true }
+    return { command: "/usr/bin/codesign", args: ["--verify", "--strict", file], valid: (_stdout: string) => true }
   if (target.startsWith("windows-") && platform === "win32")
     return {
       command: "powershell.exe",
