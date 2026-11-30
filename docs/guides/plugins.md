@@ -30,6 +30,12 @@ An enabled behavior is added to new chat messages. It does not apply to slash co
 
 If saving to the server fails, the row says **sync failed** with **Retry**. Your change stays in the page, and choosing **Retry** sends it again.
 
+## Recover a read or save failure
+
+The catalog must finish loading before Add, Configure, Remove or the switches can change it. If reading saved plugins fails, choose **Retry**. A failed read does not create an empty catalog or replace your saved configuration.
+
+Saving waits for storage to acknowledge the write. While it is pending, the dialog keeps its fields and blocks duplicate submission, Escape, the close button and the backdrop. A failed save keeps the dialog text available for another attempt. Only an acknowledged change reaches the server's active behavior set. Server synchronization has its own **Retry** message, separate from saving the local profile.
+
 ## Limits
 
 - Behaviors belong to one project. Add them again in another.

@@ -93,6 +93,51 @@ test("audit: plugins unmatched search explains the empty result and clearing res
   await expect(chapter(page).getByRole("status")).toHaveCount(0)
 })
 
+test("audit: failed storage reads block edits and failed saves retain the exact dialog draft", async ({ page }) => {
+  // Storage is the real browser API; inject only its unavailable/quota outcomes, preserving every other key.
+  await page.addInitScript(() => {
+    const get = Storage.prototype.getItem
+    const set = Storage.prototype.setItem
+    Storage.prototype.getItem = function (key) {
+      if (key.endsWith(":workspace:orchestra-llm-behaviors") && get.call(this, "test.plugin.read") === "fail") {
+        throw new DOMException("Storage unavailable", "SecurityError")
+      }
+      return get.call(this, key)
+    }
+    Storage.prototype.setItem = function (key, value) {
+      if (key.endsWith(":workspace:orchestra-llm-behaviors") && get.call(this, "test.plugin.write") === "fail") {
+        throw new DOMException("Storage full", "QuotaExceededError")
+      }
+      return set.call(this, key, value)
+    }
+  })
+  await openSession(page, "dark")
+  const sets = await serveBehaviors(page)
+  await openPlugins(page)
+  await card(page, "Caveman").getByRole("switch").click()
+  await expect(card(page, "Caveman").getByRole("switch")).toBeChecked()
+  await expect.poll(() => sets.at(-1)?.behaviors.length).toBe(1)
+  await page.evaluate(() => localStorage.setItem("test.plugin.read", "fail"))
+  await page.reload()
+  await expect(chapter(page).getByRole("alert")).toContainText("Could not read saved plugins")
+  await expect(chapter(page).getByRole("button", { name: "Add plugin", exact: true })).toBeDisabled()
+  await page.evaluate(() => localStorage.removeItem("test.plugin.read"))
+  await chapter(page).getByRole("alert").getByRole("button", { name: "Retry", exact: true }).click()
+  await expect(card(page, "Caveman").getByRole("switch")).toBeChecked()
+  await card(page, "Caveman").getByRole("button", { name: "Configure", exact: true }).click()
+  const dialog = page.getByRole("dialog")
+  await dialog.getByLabel("Behavior instructions").fill("Keep this exact draft\nincluding its second line.")
+  await page.evaluate(() => localStorage.setItem("test.plugin.write", "fail"))
+  await dialog.getByRole("button", { name: "Save", exact: true }).click()
+  await expect(dialog.getByRole("alert")).toContainText("Could not confirm that this change was saved")
+  await expect(dialog.getByLabel("Behavior instructions")).toHaveValue("Keep this exact draft\nincluding its second line.")
+  expect(sets.at(-1)?.behaviors[0]?.instructions).not.toContain("Keep this exact draft")
+  await page.evaluate(() => localStorage.removeItem("test.plugin.write"))
+  await dialog.getByRole("button", { name: "Save", exact: true }).click()
+  await expect(dialog).toHaveCount(0)
+  await expect.poll(() => sets.at(-1)?.behaviors[0]?.instructions).toContain("Keep this exact draft\nincluding its second line.")
+})
+
 for (const scheme of ["dark", "light"] as const) {
   test(`${scheme}: configured behaviors persist per profile and reach the server`, async ({ page }) => {
     const prompts = await openSession(page, scheme)

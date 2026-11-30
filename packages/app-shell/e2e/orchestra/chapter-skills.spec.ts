@@ -349,6 +349,37 @@ async function openSkills(page: Page) {
   await expect(page).toHaveURL(/\/orchestra\/skills$/)
 }
 
+test("audit: detail and refresh failures keep the last catalog usable", async ({ page }) => {
+  const response = { status: 200, skills: [...catalog] }
+  await setup(page, { response })
+  await openSkills(page)
+  const chapter = page.locator('[data-chapter="skills"]')
+  const fail = { detail: true }
+  await page.route((url) => url.pathname.startsWith("/api/skill/") && url.pathname !== "/api/skill/catalog", (route) =>
+    fail.detail ? route.fulfill({ status: 500, json: { message: "Cannot read this file" } }) : route.fallback(),
+  )
+  await chapter.getByRole("button", { name: "Read & edit", exact: true }).click()
+  await expect(chapter.getByRole("alert")).toContainText("Could not open Boundary review")
+  await expect(chapter.locator(".skills-card")).toHaveCount(2)
+  await expect(chapter.getByRole("textbox", { name: "Search skills" })).toBeEnabled()
+  fail.detail = false
+  await chapter.getByRole("alert").getByRole("button", { name: "Try again" }).click()
+  await expect(page.getByRole("dialog").getByLabel("Instructions")).toHaveValue(catalog[0].content)
+  await page.getByRole("dialog").getByRole("button", { name: "Cancel", exact: true }).click()
+  response.status = 500
+  // Leaving and returning triggers the real background refresh against the same warm catalog.
+  await page.locator(".orchestra-sidebar").getByRole("button", { name: "Plugins", exact: true }).click()
+  await page.locator(".orchestra-sidebar").getByRole("button", { name: "Skills", exact: true }).click()
+  await expect(chapter.getByRole("alert")).toContainText("Showing the last loaded list")
+  await expect(chapter.locator(".skills-card")).toHaveCount(2)
+  await chapter.getByRole("textbox", { name: "Search skills" }).fill("Release")
+  await expect(chapter.locator(".skills-card")).toHaveCount(1)
+  response.status = 200
+  await chapter.getByRole("alert").getByRole("button", { name: "Try again" }).click()
+  await expect(chapter.getByRole("alert")).toHaveCount(0)
+  await expect(chapter.getByRole("textbox", { name: "Search skills" })).toHaveValue("Release")
+})
+
 // A save or removal in flight cannot be closed away: a late failure would have no dialog left to show it in.
 for (const method of ["PUT", "DELETE"] as const) {
   test(`audit: skill ${method} in flight keeps the dialog open until it settles`, async ({ page }) => {

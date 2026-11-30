@@ -60,7 +60,7 @@ export type Item = Omit<StoredItem, "source"> & {
 }
 export type Action = "handoff" | "remind" | "read" | "archive"
 export type Preference = "auto" | "reply" | "open" | "handoff"
-export type View = "waiting" | "all"
+export type View = "waiting" | "all" | "drafts"
 export type Kind = "all" | "message" | "notification"
 
 export type InboxStore = {
@@ -68,7 +68,7 @@ export type InboxStore = {
   loading: boolean
   failed: boolean
   busy: boolean
-  feedback: "saved" | "sent" | "triaged" | "refused" | "previewAction" | undefined
+  feedback: "saved" | "originSaved" | "sent" | "triaged" | "refused" | "previewAction" | undefined
   view: View
   kind: Kind
   source: Source | "all"
@@ -169,7 +169,7 @@ export function shown(items: readonly Item[], view: View, source: Source | "all"
   const needle = query.trim().toLowerCase()
   return items.filter(
     (item) =>
-      (view === "all" || item.waiting) &&
+      (view === "all" || (view === "drafts" ? item.draft !== undefined : item.waiting)) &&
       (kind === "all" || itemKind(item) === kind) &&
       (source === "all" || item.source === source) &&
       (!needle ||
@@ -224,7 +224,16 @@ export function openLabel(item: Item) {
 }
 
 export function openHref(item: Item) {
-  if (item.source === "board") return "/orchestra/board"
+  if (item.source === "board") {
+    // Only this internal route is accepted from a Board projection; arbitrary external links never become an A.
+    if (item.deepLink?.startsWith("/orchestra/board?")) return item.deepLink
+    const approval = item.externalId.startsWith("approval:")
+    const question = item.externalId.startsWith("question:")
+    if (!approval && !question) return `/orchestra/board?${new URLSearchParams({ inboxItem: item.id })}`
+    // Rows acquired before contextual links were introduced still carry the project key and stable object ID.
+    const project = approval ? item.actor.replace(/-\d+$/, "") : item.actor
+    return `/orchestra/board?${new URLSearchParams({ project, [approval ? "issue" : "question"]: item.externalId.slice(item.externalId.indexOf(":") + 1) })}`
+  }
   return safeLink(item.deepLink)
 }
 

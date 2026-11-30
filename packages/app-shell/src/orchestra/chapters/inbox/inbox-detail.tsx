@@ -27,7 +27,7 @@ export function InboxDetail(props: {
   directory: string
   quick: typeof defaults.quick
   primary: Preference
-  act: (run: () => Promise<unknown>, feedback: "saved" | "sent" | "triaged") => Promise<void>
+  act: (run: () => Promise<unknown>, feedback: "saved" | "originSaved" | "sent" | "triaged") => Promise<void>
   triage: (action: Action, id: string) => unknown
 }) {
   const t = useLanguage().t
@@ -233,7 +233,7 @@ export function InboxDetail(props: {
                             location: location(),
                             id: item.id,
                             text: store.drafts[item.id] ?? "",
-                          }),
+                          }).then((result) => setStore("items", (items) => items.map((current) => current.id === item.id ? result.data : current))),
                         "saved",
                       )
                     }
@@ -283,7 +283,7 @@ export function InboxDetail(props: {
                             id: item.id,
                             text: store.drafts[item.id] ?? "",
                           }),
-                        "saved",
+                        "originSaved",
                       )
                     }
                   >
@@ -321,6 +321,12 @@ export function InboxDetail(props: {
               )}
             </p>
             <div class="inbox-next-actions">
+              <Show when={item.draft !== undefined}>
+                <button type="button" class="inbox-button" disabled={store.busy} onClick={() => setStore("composing", item.id)}>
+                  <Icon name="pencil-line" size="small" />
+                  {t("orchestra.inbox.continueDraft")}
+                </button>
+              </Show>
               <Show
                 when={next(item) === "open"}
                 fallback={

@@ -4,7 +4,14 @@ import { HotsetSheet, RepublishSheet, RespawnSheet, RuleSheet, TerritorySheet, V
 import { MineSheet, ProducersSheet, PromoteAllSheet, PromoteResultSheet, ReconcileSheet } from "./review-sheets"
 import { AddFactSheet, ClassifySheet, EditSheet, LinkSheet, RatifySheet } from "./fact-sheets"
 import { DelegateSheet } from "./delegate-sheet"
-import { type AtlasSheet, type AtlasSheetKind, type AtlasSheetProps, atlasSheetState, closeAtlasSheet, resetAtlasSheets } from "./state"
+import {
+  type AtlasSheetKind,
+  type AtlasSheetProps,
+  atlasSheetState,
+  closeAtlasSheet,
+  replaceAtlasSheet,
+  resetAtlasSheets,
+} from "./state"
 
 // Each sheet task adds its own line here: `<kind>: <Component>,` with the component imported from its file.
 // A kind without a line opens nothing.
@@ -33,12 +40,23 @@ export const atlasSheets: { [K in AtlasSheetKind]?: Component<AtlasSheetProps<K>
 export function AtlasSheetHost() {
   onCleanup(() => resetAtlasSheets())
   return (
-    <Show when={atlasSheetState.sheet} keyed>
-      {(sheet) => (
-        <Show when={atlasSheets[sheet.kind] as Component<{ sheet: AtlasSheet; onClose: () => void }> | undefined}>
-          {(view) => <Dynamic component={view()} sheet={sheet} onClose={closeAtlasSheet} />}
-        </Show>
-      )}
+    <Show when={atlasSheetState.sheet && atlasSheetState.generation} keyed>
+      {(generation) => {
+        // A store merges objects in place; snapshot the payload and key by the opening, even for the same kind.
+        const sheet = { ...atlasSheetState.sheet! }
+        return (
+          <Show when={atlasSheets[sheet.kind] as Component<AtlasSheetProps<AtlasSheetKind>> | undefined}>
+            {(view) => (
+              <Dynamic
+                component={view()}
+                sheet={sheet}
+                onClose={() => closeAtlasSheet(generation)}
+                onReplace={(next) => replaceAtlasSheet(generation, next)}
+              />
+            )}
+          </Show>
+        )
+      }}
     </Show>
   )
 }

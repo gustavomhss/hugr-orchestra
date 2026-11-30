@@ -71,6 +71,7 @@ export function open(people: readonly Person[], saved?: Saved, createId?: () => 
     const row = group[0]
     if (!row) throw new Error("missing")
     const waiting = group.some((entry) => visible(entry, now))
+    const draft = drafts.get(listId)
     return {
       id: listId,
       source: row.source,
@@ -83,6 +84,7 @@ export function open(people: readonly Person[], saved?: Saved, createId?: () => 
       ...(row.personId ? { personId: row.personId } : {}),
       ...(row.commitmentId ? { commitmentId: row.commitmentId } : {}),
       waiting,
+      ...(draft && !draft.sent ? { draft: draft.text } : {}),
     }
   }
 

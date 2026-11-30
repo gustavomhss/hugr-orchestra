@@ -49,3 +49,31 @@ test("desktop store writes: a key named __proto__ stays a plain entry", () => {
   buffer.flush()
   expect(Object.keys(stores.files.get("a.dat") ?? {})).toEqual(["__proto__"])
 })
+
+test("desktop store writes: acknowledgement waits for the file write", async () => {
+  const stores = recordingStores()
+  const buffer = createStoreWriteBuffer(stores.open, 10_000)
+  let acknowledged = false
+  const saved = buffer.set("a.dat", "key", "saved").then(() => { acknowledged = true })
+  await Promise.resolve()
+  expect(acknowledged).toBe(false)
+  buffer.flush()
+  await saved
+  expect(acknowledged).toBe(true)
+  expect(stores.files.get("a.dat")).toEqual({ key: "saved" })
+})
+
+test("desktop store writes: a failed file rejects its writes without losing other stores", async () => {
+  const stores = recordingStores()
+  const buffer = createStoreWriteBuffer((name) => name === "bad.dat" ? {
+    set() { throw new Error("disk full") },
+  } : stores.open(name), 10_000)
+  const failed = buffer.set("bad.dat", "key", "lost")
+  const rejected = expect(failed).rejects.toThrow("disk full")
+  const saved = buffer.set("good.dat", "key", "kept")
+  expect(() => buffer.flush()).toThrow("Failed to write desktop stores")
+  await rejected
+  await saved
+  expect(stores.files.get("good.dat")).toEqual({ key: "kept" })
+  expect(stores.files.has("bad.dat")).toBe(false)
+})

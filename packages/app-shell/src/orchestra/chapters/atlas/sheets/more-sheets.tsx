@@ -68,7 +68,11 @@ export function VerifySheet(props: AtlasSheetProps<"verify">) {
         text: language.t("orchestra.atlas.sheets.refused", { reason: words.refusal(answer.rejected ?? "unknown") }),
       })
     if (answer.data.verdict === "proven")
-      return setForm("result", { tone: "good", icon: "checkc", text: language.t("orchestra.atlas.sheets.verify.proven") })
+      return setForm("result", {
+        tone: "good",
+        icon: "checkc",
+        text: language.t("orchestra.atlas.sheets.verify.proven"),
+      })
     if (answer.data.verdict === "refuted")
       return setForm("result", { tone: "bad", icon: "xc", text: language.t("orchestra.atlas.sheets.verify.refuted") })
     setForm("result", {
@@ -81,22 +85,16 @@ export function VerifySheet(props: AtlasSheetProps<"verify">) {
     <AtDialog
       title={language.t("orchestra.atlas.sheets.verify.title")}
       text={language.t("orchestra.atlas.sheets.verify.text")}
+      error={atlas.controller.state.error}
       onClose={props.onClose}
       footer={
-        <footer class="mx-dialog-foot">
-          <span class="grow" />
-          <button type="button" class="mx-btn" onClick={() => props.onClose()}>
-            {language.t("orchestra.atlas.sheets.close")}
-          </button>
-          <button
-            type="button"
-            class="mx-btn primary"
-            disabled={atlas.controller.state.pending.includes("verify")}
-            onClick={() => void run()}
-          >
-            {language.t("orchestra.atlas.sheets.verify.run")}
-          </button>
-        </footer>
+        <AtDialogFoot
+          cancelLabel={language.t("orchestra.atlas.sheets.close")}
+          label={language.t("orchestra.atlas.sheets.verify.run")}
+          disabled={atlas.controller.state.pending.includes("verify")}
+          onCancel={props.onClose}
+          onConfirm={run}
+        />
       }
     >
       <label class="mx-field">
@@ -132,7 +130,10 @@ export function VerifySheet(props: AtlasSheetProps<"verify">) {
             language.t("orchestra.atlas.sheets.verify.tech.command"),
             <Rich text={language.t("orchestra.atlas.sheets.verify.tech.command.value")} />,
           ],
-          [language.t("orchestra.atlas.sheets.verify.tech.answers"), language.t("orchestra.atlas.sheets.verify.tech.answers.value")],
+          [
+            language.t("orchestra.atlas.sheets.verify.tech.answers"),
+            language.t("orchestra.atlas.sheets.verify.tech.answers.value"),
+          ],
         ]}
       />
     </AtDialog>
@@ -155,7 +156,11 @@ export function HotsetSheet(props: AtlasSheetProps<"hotset">) {
         icon: "warning",
         text: language.t("orchestra.atlas.sheets.hotset.over", { size: num(size) }),
       })
-    setForm("result", { tone: "good", icon: "checkc", text: language.t("orchestra.atlas.sheets.hotset.within", { size: num(size) }) })
+    setForm("result", {
+      tone: "good",
+      icon: "checkc",
+      text: language.t("orchestra.atlas.sheets.hotset.within", { size: num(size) }),
+    })
   }
   return (
     <AtDialog
@@ -176,7 +181,12 @@ export function HotsetSheet(props: AtlasSheetProps<"hotset">) {
     >
       <label class="mx-field">
         <span>{language.t("orchestra.atlas.sheets.hotset.budget")}</span>
-        <input type="number" min="1" value={form.budget} onInput={(event) => setForm("budget", event.currentTarget.value)} />
+        <input
+          type="number"
+          min="1"
+          value={form.budget}
+          onInput={(event) => setForm("budget", event.currentTarget.value)}
+        />
       </label>
       <ResultLine row={form.result} />
       <Tech
@@ -228,10 +238,22 @@ export function RepublishSheet(props: AtlasSheetProps<"republish">) {
             language.t("orchestra.atlas.sheets.publish.tech.script"),
             <Rich text={language.t("orchestra.atlas.sheets.publish.tech.script.value")} />,
           ],
-          [language.t("orchestra.atlas.sheets.publish.tech.writes"), language.t("orchestra.atlas.sheets.publish.tech.writes.value")],
-          [language.t("orchestra.atlas.sheets.publish.tech.refuses"), language.t("orchestra.atlas.sheets.publish.tech.refuses.value")],
-          [language.t("orchestra.atlas.sheets.publish.tech.producer"), language.t("orchestra.atlas.sheets.publish.tech.producer.value")],
-          [language.t("orchestra.atlas.sheets.publish.tech.when"), language.t("orchestra.atlas.sheets.publish.tech.when.value")],
+          [
+            language.t("orchestra.atlas.sheets.publish.tech.writes"),
+            language.t("orchestra.atlas.sheets.publish.tech.writes.value"),
+          ],
+          [
+            language.t("orchestra.atlas.sheets.publish.tech.refuses"),
+            language.t("orchestra.atlas.sheets.publish.tech.refuses.value"),
+          ],
+          [
+            language.t("orchestra.atlas.sheets.publish.tech.producer"),
+            language.t("orchestra.atlas.sheets.publish.tech.producer.value"),
+          ],
+          [
+            language.t("orchestra.atlas.sheets.publish.tech.when"),
+            language.t("orchestra.atlas.sheets.publish.tech.when.value"),
+          ],
         ]}
       />
     </AtDialog>
@@ -244,7 +266,11 @@ export function RespawnSheet(props: AtlasSheetProps<"respawn">) {
   const words = useAtlasWords()
   const name = () => seatName(props.sheet.member)
   // The task's latest saved checkpoint: what a resume would hand back.
-  const latest = () => atlas.model()?.memory[props.sheet.member].tasks.filter((task) => task.taskId === props.sheet.unit).at(-1)
+  const latest = () =>
+    atlas
+      .model()
+      ?.memory[props.sheet.member].tasks.filter((task) => task.taskId === props.sheet.unit)
+      .at(-1)
   const [form, setForm] = createStore({ packet: language.t("orchestra.atlas.sheets.respawn.packet.value") })
   return (
     <AtDialog
@@ -271,7 +297,10 @@ export function RespawnSheet(props: AtlasSheetProps<"respawn">) {
             <div class="ins-note">
               <Icon name="xc" />
               <span>
-                {language.t("orchestra.atlas.sheets.respawn.refused", { reason: words.refusal("no-own-fold"), name: name() })}
+                {language.t("orchestra.atlas.sheets.respawn.refused", {
+                  reason: words.refusal("no-own-fold"),
+                  name: name(),
+                })}
               </span>
             </div>
           }
@@ -297,7 +326,10 @@ export function RespawnSheet(props: AtlasSheetProps<"respawn">) {
             language.t("orchestra.atlas.sheets.respawn.tech.call"),
             <Rich text={language.t("orchestra.atlas.sheets.respawn.tech.call.value", { unit: props.sheet.unit })} />,
           ],
-          [language.t("orchestra.atlas.sheets.respawn.tech.choice"), language.t("orchestra.atlas.sheets.respawn.tech.choice.value")],
+          [
+            language.t("orchestra.atlas.sheets.respawn.tech.choice"),
+            language.t("orchestra.atlas.sheets.respawn.tech.choice.value"),
+          ],
           [
             language.t("orchestra.atlas.sheets.respawn.tech.compaction"),
             language.t("orchestra.atlas.sheets.respawn.tech.compaction.value"),
@@ -347,13 +379,14 @@ export function TerritorySheet(props: AtlasSheetProps<"territory">) {
     <AtDialog
       title={language.t("orchestra.atlas.sheets.territory.title")}
       text={language.t("orchestra.atlas.sheets.territory.text")}
+      error={atlas.controller.state.error}
       onClose={props.onClose}
       footer={
         <AtDialogFoot
           label={language.t("orchestra.atlas.sheets.territory.confirm")}
           disabled={!ready() || atlas.controller.state.pending.includes("territory")}
           onCancel={props.onClose}
-          onConfirm={() => void declare()}
+          onConfirm={declare}
         />
       }
     >
@@ -442,13 +475,14 @@ export function RuleSheet(props: AtlasSheetProps<"rule">) {
     <AtDialog
       title={language.t("orchestra.atlas.sheets.rule.title")}
       text={language.t("orchestra.atlas.sheets.rule.text")}
+      error={atlas.controller.state.error}
       onClose={props.onClose}
       footer={
         <AtDialogFoot
           label={language.t("orchestra.atlas.sheets.rule.confirm")}
           disabled={!form.rule.trim() || atlas.controller.state.pending.includes("memoryDecide")}
           onCancel={props.onClose}
-          onConfirm={() => void index()}
+          onConfirm={index}
         />
       }
     >

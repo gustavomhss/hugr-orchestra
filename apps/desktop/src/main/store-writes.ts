@@ -6,8 +6,13 @@ export const STORE_WRITE_DELAY_MS = 150
 
 export type BufferedStore = { set(entries: Record<string, string>): void }
 
+type PendingWrite = {
+  entries: Record<string, string>
+  waiting: { resolve: () => void; reject: (error: unknown) => void }[]
+}
+
 export function createStoreWriteBuffer(open: (name: string) => BufferedStore, delay = STORE_WRITE_DELAY_MS) {
-  const pending = new Map<string, Record<string, string>>()
+  const pending = new Map<string, PendingWrite>()
   let timer: ReturnType<typeof setTimeout> | undefined
 
   function flush(name?: string) {
@@ -16,18 +21,28 @@ export function createStoreWriteBuffer(open: (name: string) => BufferedStore, de
       timer = undefined
     }
     const names = name === undefined ? [...pending.keys()] : pending.has(name) ? [name] : []
+    const errors: unknown[] = []
     for (const item of names) {
-      const entries = pending.get(item)
+      const write = pending.get(item)
       pending.delete(item)
-      if (entries) open(item).set(entries)
+      if (!write) continue
+      try {
+        open(item).set(write.entries)
+        for (const waiter of write.waiting) waiter.resolve()
+      } catch (error) {
+        errors.push(error)
+        for (const waiter of write.waiting) waiter.reject(error)
+      }
     }
+    if (errors.length) throw new AggregateError(errors, "Failed to write desktop stores")
   }
 
   function set(name: string, key: string, value: string) {
-    const entries = pending.get(name) ?? {}
+    const write = pending.get(name) ?? { entries: {}, waiting: [] }
     // Own property, not assignment: a key such as "__proto__" must stay a plain entry.
-    Object.defineProperty(entries, key, { value, enumerable: true, writable: true, configurable: true })
-    pending.set(name, entries)
+    Object.defineProperty(write.entries, key, { value, enumerable: true, writable: true, configurable: true })
+    pending.set(name, write)
+    const saved = new Promise<void>((resolve, reject) => write.waiting.push({ resolve, reject }))
     timer ??= setTimeout(() => {
       timer = undefined
       // A failed disk write must not become an uncaught exception in main.
@@ -37,6 +52,8 @@ export function createStoreWriteBuffer(open: (name: string) => BufferedStore, de
         console.error("failed to write store", error)
       }
     }, delay)
+    // IPC acknowledges the actual file write, not admission to the debounce buffer.
+    return saved
   }
 
   return { set, flush }

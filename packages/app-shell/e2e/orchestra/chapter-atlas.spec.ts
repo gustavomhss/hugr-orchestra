@@ -66,7 +66,10 @@ const snapshot = {
         commits: [["c0ffee1", "fix x"]],
       },
     }),
-    fact("k3", "packages/b/src/y.ts", "T0", "packages", "Never call y twice.", { slot: "gotcha", authoring: "SUPERSEDED" }),
+    fact("k3", "packages/b/src/y.ts", "T0", "packages", "Never call y twice.", {
+      slot: "gotcha",
+      authoring: "SUPERSEDED",
+    }),
     fact("k4", "README.md", "T2", "atlas:mined", "The readme explains setup."),
   ],
   candidates: [fact("k5", "packages/a/src/w.ts", "T2", "atlas:mined", "w exports one helper.", { promoted: false })],
@@ -235,12 +238,14 @@ test("Atlas looping animations and smooth scrolling stop under reduced motion", 
   // Wait for the store view before inserting probes so the loading transition cannot replace them.
   await expect(page.locator(".atlas-context")).toContainText("project demo")
   // The skeleton, the building spinner and the travel arrow are not on screen in this fixture, so probe them in place.
-  await page.locator(".atlas-main").evaluate((main) =>
-    main.insertAdjacentHTML(
-      "beforeend",
-      `<div class="at-skel" id="probe-skel"></div><div class="at-building"><span class="spin" id="probe-spin"></span></div><div class="at-travel-arrow" id="probe-arrow"></div>`,
-    ),
-  )
+  await page
+    .locator(".atlas-main")
+    .evaluate((main) =>
+      main.insertAdjacentHTML(
+        "beforeend",
+        `<div class="at-skel" id="probe-skel"></div><div class="at-building"><span class="spin" id="probe-spin"></span></div><div class="at-travel-arrow" id="probe-arrow"></div>`,
+      ),
+    )
   await expect(page.locator("#probe-skel")).toHaveCSS("animation-name", "none")
   await expect(page.locator("#probe-spin")).toHaveCSS("animation-name", "none")
   await expect(page.locator("#probe-arrow")).toHaveCSS("animation-name", "none")
@@ -332,6 +337,75 @@ test("Enter in an Atlas sheet field confirms the sheet", async ({ page }) => {
   await expect.poll(() => writes).toEqual(["/api/atlas/territory"])
 })
 
+test("Atlas keeps a fact sheet open through draft and emit, then shows the refusal in place", async ({ page }) => {
+  await setup(page, { atlas: true, requests: [] })
+  const draft = Promise.withResolvers<void>()
+  const emit = Promise.withResolvers<void>()
+  const drafted = Promise.withResolvers<void>()
+  const emitted = Promise.withResolvers<void>()
+  const writes: string[] = []
+  await page.route(/\/api\/atlas\/(draft|emit)(?:\?|$)/, async (route) => {
+    const call = new URL(route.request().url()).pathname.split("/").at(-1)!
+    writes.push(call)
+    if (call === "draft") drafted.resolve()
+    else emitted.resolve()
+    await (call === "draft" ? draft.promise : emit.promise)
+    await json(route, {
+      location: { directory, project: { id: "project-a", directory } },
+      data:
+        call === "draft"
+          ? {
+              state: "ok",
+              ok: true,
+              data: {
+                draft: { fact: { tier: "T2" }, rev: "rev1", operation: "UPDATE", route: "full-ratify" },
+                check: null,
+              },
+              guidance: { next: "", invariant: "" },
+            }
+          : {
+              state: "ok",
+              ok: true,
+              data: { emitted: false, rejected: "unratified" },
+              guidance: { next: "", invariant: "" },
+            },
+    })
+  })
+  try {
+    await page.goto("/orchestra/atlas?fact=k4")
+    const invoker = page.getByRole("button", { name: "Ratify…", exact: true })
+    await invoker.click()
+    const dialog = page.getByRole("dialog", { name: "Ratify", exact: true })
+    const confirm = dialog.getByRole("button", { name: "Ratify", exact: true })
+    await confirm.click()
+    await drafted.promise
+    for (const phase of ["draft", "emit"]) {
+      await expect(dialog).toHaveAttribute("aria-busy", "true")
+      await expect(dialog.getByRole("button", { name: "Cancel", exact: true })).toBeDisabled()
+      await expect(confirm).toBeDisabled()
+      await page.keyboard.press("Escape")
+      await dialog.dispatchEvent("cancel", { cancelable: true })
+      await page.mouse.click(2, 2)
+      await confirm.dispatchEvent("click")
+      await expect(dialog).toBeVisible()
+      expect(writes).toEqual(phase === "draft" ? ["draft"] : ["draft", "emit"])
+      if (phase === "draft") {
+        draft.resolve()
+        await emitted.promise
+      }
+    }
+    emit.resolve()
+    await expect(dialog.getByRole("alert")).toContainText("Refused:")
+    await expect(confirm).toBeEnabled()
+    await dialog.getByRole("button", { name: "Cancel", exact: true }).click()
+    await expect(dialog).toHaveCount(0)
+    await expect(invoker).toBeFocused()
+  } finally {
+    draft.resolve()
+    emit.resolve()
+  }
+})
+
 test("a server without the atlas routes says so", async ({ page }) => {
   const requests: string[] = []
   await setup(page, { atlas: false, requests })
@@ -376,7 +450,10 @@ async function setup(page: Page, input: { atlas: boolean; requests: string[]; fa
         "orchestra.global.dat:server",
         JSON.stringify({ list: [], projects: { local: [{ worktree: directory }] } }),
       )
-      localStorage.setItem("orchestra.global.dat:layout", JSON.stringify({ home: { selection: { server, directory } } }))
+      localStorage.setItem(
+        "orchestra.global.dat:layout",
+        JSON.stringify({ home: { selection: { server, directory } } }),
+      )
     },
     { server, directory },
   )

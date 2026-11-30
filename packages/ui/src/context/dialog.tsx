@@ -27,9 +27,11 @@ type Active = {
   closing: () => boolean
   setClosing: (closing: boolean) => void
   focus: { opener?: HTMLElement; element?: HTMLDivElement }
+  blockers: Set<() => boolean>
 }
 
 const Context = createContext<ReturnType<typeof init>>()
+const LayerContext = createContext<{ id: string; blockers: Set<() => boolean> }>()
 
 function init() {
   const [stack, setStack] = createSignal<Active[]>([])
@@ -74,7 +76,7 @@ function init() {
   const close = (id?: string) => {
     const items = stack()
     const current = id ? items.find((item) => item.id === id) : items.at(-1)
-    if (!current || lock.value) return
+    if (!current || lock.value || [...current.blockers].some((blocked) => blocked())) return
     lock.value = true
     current.onClose?.()
     current.setClosing(true)
@@ -115,6 +117,7 @@ function init() {
     opener?: HTMLElement,
   ) => {
     const id = Math.random().toString(36).slice(2)
+    const blockers = new Set<() => boolean>()
     const zIndex = 50 + layer * 10
     const focus: Active["focus"] = { opener }
     let dispose: (() => void) | undefined
@@ -155,7 +158,9 @@ function init() {
                   "pointer-events": "none",
                 }}
               >
-                {element(() => remove(id))}
+                <LayerContext.Provider value={{ id, blockers }}>
+                  {element(() => remove(id))}
+                </LayerContext.Provider>
               </div>
             </Kobalte.Portal>
           </Kobalte>
@@ -165,7 +170,7 @@ function init() {
 
     if (!dispose || !closing || !setClosing) return
 
-    const active: Active = { id, node, dispose, owner, onClose, closing, setClosing, focus }
+    const active: Active = { id, node, dispose, owner, onClose, closing, setClosing, focus, blockers }
     setStack((items) => [...items, active])
     return id
   }
@@ -225,6 +230,7 @@ export function DialogProvider(props: ParentProps) {
 
 export function useDialog() {
   const ctx = useContext(Context)
+  const layer = useContext(LayerContext)
   const owner = getOwner()
 
   if (!owner) {
@@ -263,8 +269,15 @@ export function useDialog() {
       const base = ctx.stack().at(-1)?.owner ?? owner
       return startTransition(() => ctx.push(element, base, onClose))
     },
+    // Each request owns its guard for this layer's lifetime. All dismissal paths use close().
+    preventClose(blocked: () => boolean) {
+      if (!layer) throw new Error("A close guard must be registered inside a dialog")
+      layer.blockers.add(blocked)
+      onCleanup(() => layer.blockers.delete(blocked))
+    },
     close() {
-      ctx.close()
+      // A late result from an unmounted dialog must never close a newer layer.
+      ctx.close(layer?.id)
     },
   }
 }

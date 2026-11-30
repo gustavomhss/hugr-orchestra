@@ -1,4 +1,5 @@
-import { createMemo, createSignal, For, lazy, Match, onCleanup, onMount, Show, Suspense, Switch } from "solid-js"
+import { createEffect, createMemo, createSignal, For, lazy, Match, onCleanup, onMount, Show, Suspense, Switch, untrack } from "solid-js"
+import { A, useLocation } from "@solidjs/router"
 import { createStore, reconcile, unwrap } from "solid-js/store"
 import { useLanguage } from "@/context/language"
 import { useServerSDK } from "@/context/server-sdk"
@@ -61,6 +62,7 @@ export default function Board() {
   const replies = createReplyDrafts()
   const language = useLanguage()
   const sdk = useServerSDK()
+  const location = useLocation()
   const t = language.t
   const api = () => sdk().orchestra["server.board"]
   const [store, setStore] = createStore({
@@ -92,6 +94,9 @@ export default function Board() {
     secretBlocked: false,
     drop: undefined as string | undefined,
     inbox: false,
+    linkedQuestion: undefined as { key: string; id: string } | undefined,
+    linkedStatus: undefined as "loading" | "missing" | "resolved" | "unavailable" | undefined,
+    fromInbox: false,
     creating: false,
     createdTitle: undefined as string | undefined,
     newTitle: "",
@@ -356,7 +361,7 @@ export default function Board() {
     channels.page?.abort()
     const held = boards.read(warmKey(key))
     setStore({ key, snapshot: held?.snapshot, boardFailed: false, trails: held?.trails ?? {}, focused: undefined, peek: undefined, full: false, creating: false, newTitle: "", newBody: "", writeStatus: undefined, createdTitle: undefined, failure: undefined, draft: "", caught: false, secret: undefined, secretBlocked: false, page: undefined, execution: undefined, executionFailed: false, detailGeneration: store.detailGeneration + 1 })
-    void loadBoard(key)
+    return loadBoard(key)
   }
   const closeProject = () => {
     if (protectSecret()) return
@@ -391,6 +396,39 @@ export default function Board() {
     setStore("focused", ref)
     requestAnimationFrame(() => root?.querySelector<HTMLElement>(`[data-ref="${ref}"]`)?.focus())
   }
+
+  // A notification carries stable Board identities, independent of the selected repository profile.
+  createEffect(() => {
+    const params = new URLSearchParams(location.search)
+    if (!params.has("question") && !params.has("issue") && !params.has("inboxItem")) return
+    const project = params.get("project")
+    const question = params.get("question")
+    const issue = params.get("issue")
+    const live = { value: true }
+    onCleanup(() => { live.value = false })
+    untrack(() => {
+      setStore({ fromInbox: true, linkedStatus: "loading" })
+      if (!project) return setStore("linkedStatus", "missing")
+      const opening = openProject(project)
+      const generation = store.generation
+      void Promise.resolve(opening).then(() => {
+        if (!live.value || generation !== store.generation || store.key !== project) return
+        if (store.boardFailed || !store.snapshot) return setStore("linkedStatus", "unavailable")
+        if (question) {
+          const found = store.snapshot.questions.find((entry) => entry.id === question)
+          if (!found) return setStore("linkedStatus", "missing")
+          if (found.status !== "open") return setStore("linkedStatus", "resolved")
+          setStore({ linkedStatus: undefined, linkedQuestion: { key: project, id: question }, inbox: true })
+          return
+        }
+        const found = store.snapshot.issues.find((entry) => entry.id === issue)
+        if (!found) return setStore("linkedStatus", "missing")
+        setStore("linkedStatus", found.stage === "intake" || found.stage === "review" ? undefined : "resolved")
+        openPeek(found.ref)
+        openFull()
+      })
+    })
+  })
 
   const replay = createReplay({ key: () => store.key, snapshot: () => store.snapshot })
   const grouped = createMemo(() => group(replay.issues() ?? store.snapshot?.issues ?? []))
@@ -1001,10 +1039,25 @@ export default function Board() {
 
   const ScrollContent = () => (
     <div class="mx-page" ref={scroller}>
+      <Show when={store.fromInbox}>
+        <div class="board-page board-link-context">
+          <A class="mx-link" href="/orchestra/inbox">{t("orchestra.board.link.back")}</A>
+          <Show when={store.linkedStatus}>
+            {(status) => <p role={status() === "missing" || status() === "unavailable" ? "alert" : "status"}>{t(`orchestra.board.link.${status()}`)}</p>}
+          </Show>
+          <Show when={store.linkedStatus && store.linkedStatus !== "loading" && store.key}>
+            <button type="button" class="mx-btn" onClick={() => {
+              setStore({ linkedStatus: undefined, inbox: false })
+              closePeek()
+            }}>{t("orchestra.board.inbox.board")}</button>
+          </Show>
+        </div>
+      </Show>
       <Show when={store.busy && store.pendingWrite && store.pendingWrite.generation !== store.generation}><p class="board-quiet" role="status">{t("orchestra.board.write.waiting", { ref: store.pendingWrite!.ref })}</p></Show>
       <Show when={store.inbox}>
         <Inbox
           replies={replies}
+          focus={store.linkedQuestion}
           onOpen={(key) => (setStore("inbox", false), openProject(key))}
           onClose={() => (setStore("inbox", false), store.key ? void loadBoard(store.key) : void loadList())}
         />

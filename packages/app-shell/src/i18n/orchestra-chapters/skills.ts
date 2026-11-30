@@ -47,6 +47,8 @@ export const SKILLS_COPY = {
   "orchestra.skills.empty": "No skills are registered for this project.",
   "orchestra.skills.noMatches": "No skills match your search.",
   "orchestra.skills.error": "Could not load skills for this project.",
+  "orchestra.skills.readFailed": "Could not open {{name}}. The skills list is still available.",
+  "orchestra.skills.refreshFailed": "Could not refresh skills. Showing the last loaded list.",
   "orchestra.skills.unavailable": "This server does not provide a skills catalog.",
   "orchestra.skills.retry": "Try again",
 }
@@ -99,6 +101,8 @@ export const SKILLS_COPY_BR: Record<keyof typeof SKILLS_COPY, string> = {
   "orchestra.skills.empty": "Nenhuma skill está registrada para este projeto.",
   "orchestra.skills.noMatches": "Nenhuma skill corresponde à sua busca.",
   "orchestra.skills.error": "Não foi possível carregar as skills deste projeto.",
+  "orchestra.skills.readFailed": "Não foi possível abrir {{name}}. A lista de skills continua disponível.",
+  "orchestra.skills.refreshFailed": "Não foi possível atualizar as skills. Exibindo a última lista carregada.",
   "orchestra.skills.unavailable": "Este servidor não oferece um catálogo de skills.",
   "orchestra.skills.retry": "Tentar de novo",
 }

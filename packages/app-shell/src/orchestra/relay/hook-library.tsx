@@ -3,6 +3,7 @@ import { useLocation } from "@solidjs/router"
 import { createEffect, createMemo, createSignal, For, Match, on, Show, Switch } from "solid-js"
 import { createStore } from "solid-js/store"
 import { MxPage } from "../chapters/kit"
+import { tabKeydown } from "../tab-keys"
 import { decisionTime, documentDiagnostics, RelayError, type RelayDocument, type RelayInstall } from "./client"
 import { createAction, DeleteDialog } from "./dialogs"
 import { profileDrafts } from "./drafts"
@@ -235,12 +236,13 @@ export function HookLibrary(props: Props) {
           </p>
         </Show>
       </Show>
-      <div class="wf-tabs" role="tablist" aria-label={copy.t("orchestra.hooks.tabs")}>
+      <div class="wf-tabs" role="tablist" aria-label={copy.t("orchestra.hooks.tabs")} onKeyDown={tabKeydown}>
         <button
           type="button"
           class="wf-tab"
           role="tab"
           aria-selected={props.route.tab === "list"}
+          tabindex={props.route.tab === "list" ? 0 : -1}
           onClick={() => props.go(relayPath.library("hook"))}
         >
           {copy.t("orchestra.hooks.tab.list")}
@@ -251,6 +253,7 @@ export function HookLibrary(props: Props) {
           class="wf-tab"
           role="tab"
           aria-selected={props.route.tab === "runs"}
+          tabindex={props.route.tab === "runs" ? 0 : -1}
           onClick={() => props.go(relayPath.runs("hook"))}
         >
           {copy.t("orchestra.hooks.tab.activity")}

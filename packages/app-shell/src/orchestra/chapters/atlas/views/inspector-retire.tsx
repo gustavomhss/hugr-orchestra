@@ -1,4 +1,4 @@
-import { createMemo, Show } from "solid-js"
+import { createMemo, onCleanup, Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useLanguage } from "@/context/language"
 import { useAtlas } from "../atlas-context"
@@ -15,35 +15,51 @@ export function InspectorRetire(props: { fact: AtlasFact; onClose: () => void })
   const language = useLanguage()
   const words = useAtlasWords()
   const [state, setState] = createStore({ token: "", busy: false, error: "" })
+  let active = true
+  onCleanup(() => {
+    active = false
+  })
   const checks = createMemo(() => atlas.model()?.checks(props.fact, { regrounds: true, token: state.token }))
   const confirm = async () => {
+    if (state.busy) return
     setState({ busy: true, error: "" })
-    const outcome = await writeFact(atlas.controller, {
-      anchor: props.fact.anchor?.qualifiedPath ?? props.fact.file,
-      slot: props.fact.slot ?? "",
-      claim: props.fact.claim,
-      token: state.token,
-      supersede: true,
-      scope: props.fact.scope,
-    })
-    setState("busy", false)
-    // The refusal shows in the sheet: a toast would sit under the modal.
-    if (outcome && !outcome.ok)
-      return setState("error", language.t("orchestra.atlas.sheets.refused", { reason: words.refusal(outcome.reason) }))
-    props.onClose()
-    if (outcome) atlas.toast(language.t("orchestra.atlas.fact.retired"), "minusc")
+    try {
+      const outcome = await writeFact(atlas.controller, {
+        anchor: props.fact.anchor?.qualifiedPath ?? props.fact.file,
+        slot: props.fact.slot ?? "",
+        claim: props.fact.claim,
+        token: state.token,
+        supersede: true,
+        scope: props.fact.scope,
+      })
+      if (!active) return
+      // The refusal shows in the sheet: a toast would sit under the modal.
+      if (outcome && !outcome.ok)
+        return setState(
+          "error",
+          language.t("orchestra.atlas.sheets.refused", { reason: words.refusal(outcome.reason) }),
+        )
+      if (!outcome) return setState("error", atlas.controller.state.error ?? language.t("common.requestFailed"))
+      props.onClose()
+      atlas.toast(language.t("orchestra.atlas.fact.retired"), "minusc")
+    } finally {
+      if (active) setState("busy", false)
+    }
   }
   return (
     <AtDialog
       title={language.t("orchestra.atlas.fact.retire")}
       text={props.fact.claim}
       error={state.error}
+      busy={state.busy}
+      initialFocus="cancel"
       onClose={() => props.onClose()}
       footer={
         <AtDialogFoot
           label={language.t("orchestra.atlas.fact.retire")}
           disabled={state.busy || !atlas.model()?.writable()}
-          onConfirm={() => void confirm()}
+          busy={state.busy}
+          onConfirm={confirm}
           onCancel={() => props.onClose()}
         />
       }

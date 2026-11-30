@@ -104,10 +104,10 @@ export default function McpPage(props: ChapterPageProps) {
   })
   const cards = createMemo(() =>
     mcpCards(
-      status.isPending || status.isError ? {} : (status.data ?? {}),
-      config.isPending || config.isError ? undefined : config.data,
-      entries.isPending || entries.isError ? undefined : entries.data,
-      tools.isPending || tools.isError ? undefined : tools.data,
+      status.isPending ? {} : (status.data ?? {}),
+      config.isPending ? undefined : config.data,
+      entries.isPending ? undefined : entries.data,
+      tools.isPending ? undefined : tools.data,
     ),
   )
   const byName = createMemo(() => new Map(cards().map((card) => [card.name, card])))
@@ -205,21 +205,22 @@ export default function McpPage(props: ChapterPageProps) {
           </Show>
         </div>
       </Show>
+      <Show when={status.isError}>
+        <div class="mx-empty orchestra-mcp-message" role="alert">
+          <p>{language.t(status.data === undefined ? "orchestra.mcp.loadFailed" : "orchestra.mcp.refreshFailed")}</p>
+          <p>{mcpErrorDetail(status.error)}</p>
+          <button type="button" class="mx-btn" disabled={status.isFetching} onClick={() => void refresh()}>
+            {language.t("orchestra.mcp.retry")}
+          </button>
+        </div>
+      </Show>
       <Switch>
         <Match when={status.isPending}>
           <div class="mx-empty" role="status">
             {language.t("orchestra.mcp.loading")}
           </div>
         </Match>
-        <Match when={status.isError}>
-          <div class="mx-empty orchestra-mcp-message" role="alert">
-            <p>{language.t("orchestra.mcp.loadFailed")}</p>
-            <p>{mcpErrorDetail(status.error)}</p>
-            <button type="button" class="mx-btn" disabled={status.isFetching} onClick={() => void status.refetch()}>
-              {language.t("orchestra.mcp.retry")}
-            </button>
-          </div>
-        </Match>
+        <Match when={status.isError && status.data === undefined}>{null}</Match>
         <Match when={!cards().length}>
           <div class="mx-empty" role="status">
             <strong>{language.t("orchestra.mcp.empty")}</strong>

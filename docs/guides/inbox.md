@@ -1,5 +1,11 @@
 # Inbox
 
+## Find a saved draft again
+
+Choose **Drafts** in the attention filter to find saved text, including items that have left **Needs you**. A saved item carries a **Draft** marker and **Continue draft** restores its text after opening another chapter or reloading the app. The draft belongs to the connected Orchestra server's installation database; it is not copied into browser storage. **Save draft** confirms the server write and sends nothing. Creating a draft in the source app has its own confirmation and also sends nothing.
+
+Board notifications open the referenced question or delivery directly, even when a different repository is selected. **Back to Inbox** and browser Back restore the window's previous filters and selected row. A resolved or missing target explains its state and leaves a path to the project board.
+
 Open **Inbox** in the main navigation. It is separate from Flight Engineer and does not need a meeting running.
 It does not follow the open project. Messages, credentials and drafts live in this installation's database.
 Opening Inbox still lists them when no project is selected or the selected folder is missing.

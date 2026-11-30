@@ -8,20 +8,23 @@ import type { createReplyDrafts } from "./reply-drafts"
 // The Needs-you inbox (MOCKS.md v6-inbox, J4): every open question across projects, oldest first. The focused one is
 // open; 1-9 answer it (Maestro's recommendation is always 1), J and K move, and answers go through the same route as
 // the board's Ask card.
-export function Inbox(props: { replies: ReturnType<typeof createReplyDrafts>; onOpen: (key: string) => void; onClose: () => void }) {
+export function Inbox(props: { replies: ReturnType<typeof createReplyDrafts>; focus?: { key: string; id: string }; onOpen: (key: string) => void; onClose: () => void }) {
   const language = useLanguage()
   const sdk = useServerSDK()
   const t = language.t
   const api = () => sdk().orchestra["server.board"]
   const [store, setStore] = createStore({
     snapshots: undefined as readonly Snapshot[] | undefined,
+    loading: true,
     failed: false,
+    activityLoading: true,
+    activityFailed: false,
     activity: [] as { key: string; rows: readonly Activity[]; labels: Record<string, string> }[],
     busy: false,
     failure: undefined as string | undefined,
   })
-  const [focused, setFocused] = createSignal<string>()
-  const [filter, setFilter] = createSignal<string>()
+  const [focused, setFocused] = createSignal<string | undefined>(props.focus ? JSON.stringify([props.focus.key, props.focus.id]) : undefined)
+  const [filter, setFilter] = createSignal<string | undefined>(props.focus?.key)
   let root: HTMLElement | undefined
   let controller: AbortController | undefined
   let disposed = false
@@ -33,18 +36,27 @@ export function Inbox(props: { replies: ReturnType<typeof createReplyDrafts>; on
     const current = new AbortController()
     controller = current
     const signal = current.signal
-    const list = await api().list({}, { signal }).catch(() => undefined)
+    setStore({ loading: true, activityLoading: true })
+    const list = await api().list({}, { signal }).catch((error: unknown) => {
+      if (!signal.aborted) console.error("failed to load Needs you projects", error)
+      return undefined
+    })
     if (signal.aborted) return
-    if (!list) return setStore("failed", true)
+    if (!list) return setStore({ failed: true, loading: false, activityLoading: false, activityFailed: true })
     const snapshots = await Promise.allSettled(list.map((item) => api().get({ key: item.project.key }, { signal })))
     if (signal.aborted) return
-    setStore("snapshots", reconcile(snapshots.flatMap((item) => (item.status === "fulfilled" ? [item.value] : []))))
+    setStore("snapshots", reconcile(snapshots.flatMap((item, index) => {
+      if (item.status === "fulfilled") return [item.value]
+      console.error("failed to refresh Needs you project", item.reason)
+      const previous = store.snapshots?.find((snapshot) => snapshot.project.key === list[index]?.project.key)
+      return previous ? [previous] : []
+    })))
     // A project whose snapshot failed may hold open questions, so an empty inbox cannot read as "nothing waiting".
-    setStore("failed", snapshots.some((item) => item.status === "rejected"))
+    setStore({ failed: snapshots.some((item) => item.status === "rejected"), loading: false })
     const now = Date.now()
-    const activity = await Promise.all(
+    const activity = await Promise.allSettled(
       list.map(async (item) => {
-        const rows = await api().activity({ key: item.project.key }, { signal }).catch(() => [])
+        const rows = await api().activity({ key: item.project.key }, { signal })
         const issues = [...new Set(answered(rows, now).flatMap((entry) => (entry.issue === null ? [] : [entry.issue])))]
         const pages = await Promise.allSettled(
           issues.slice(0, 10).map((number) => api().issue({ key: item.project.key, number: String(number) }, { signal })),
@@ -52,10 +64,24 @@ export function Inbox(props: { replies: ReturnType<typeof createReplyDrafts>; on
         const labels = Object.fromEntries(
           pages.flatMap((page) => (page.status === "fulfilled" ? optionLabels(page.value) : [])),
         )
-        return { key: item.project.key, rows, labels }
+        const incomplete = pages.some((page) => page.status === "rejected")
+        for (const page of pages) if (page.status === "rejected" && !signal.aborted) console.error("failed to read answered question", page.reason)
+        const previous = store.activity.find((entry) => entry.key === item.project.key)
+        return { key: item.project.key, rows, labels: { ...previous?.labels, ...labels }, incomplete }
       }),
     )
-    if (!signal.aborted) setStore("activity", reconcile(activity))
+    if (signal.aborted) return
+    const rows = activity.flatMap((result, index) => {
+      if (result.status === "fulfilled") return [result.value]
+      console.error("failed to refresh Needs you history", result.reason)
+      const previous = store.activity.find((entry) => entry.key === list[index]?.project.key)
+      return previous ? [{ ...previous, incomplete: true }] : []
+    })
+    setStore("activity", reconcile(rows))
+    setStore({
+      activityLoading: false,
+      activityFailed: activity.some((result) => result.status === "rejected") || rows.some((row) => row.incomplete),
+    })
   }
   onMount(() => void load())
   onCleanup(
@@ -135,11 +161,15 @@ export function Inbox(props: { replies: ReturnType<typeof createReplyDrafts>; on
         <div>
           <div class="board-title-row">
             <h1 id="board-inbox-title">{t("orchestra.board.ask.title")}</h1>
-            <span class="board-chip board-ask-count">{t("orchestra.board.inbox.open", { count: all().length })}</span>
+            <span class="board-chip board-ask-count" role="status">
+              {store.loading ? t("orchestra.board.loading") : store.failed ? t("orchestra.board.inbox.partial") : t("orchestra.board.inbox.open", { count: all().length })}
+            </span>
           </div>
           <p class="board-sub">
-            <Show when={all()[0]} fallback={t("orchestra.board.inbox.none")}>
-              {(oldest) => t("orchestra.board.inbox.oldest", { ago: ago(oldest().question.timeCreated) })}
+            <Show when={!store.loading && !store.failed} fallback={t(store.loading ? "orchestra.board.inbox.checking" : "orchestra.board.inbox.incomplete")}>
+              <Show when={all()[0]} fallback={t("orchestra.board.inbox.none")}>
+                {(oldest) => t("orchestra.board.inbox.oldest", { ago: ago(oldest().question.timeCreated) })}
+              </Show>
             </Show>
           </p>
         </div>
@@ -170,9 +200,9 @@ export function Inbox(props: { replies: ReturnType<typeof createReplyDrafts>; on
       <div class="board-top board-inbox-body">
         <div class="board-inbox-list">
           <Show when={store.failed}>
-            <div class="mx-empty">
+            <div class="mx-empty" role="alert">
               <strong>{t("orchestra.board.listFailed")}</strong>
-              <button type="button" class="mx-btn" onClick={() => void load()}>
+              <button type="button" class="mx-btn" disabled={store.loading} onClick={() => void load()}>
                 {t("orchestra.board.retry")}
               </button>
             </div>
@@ -180,7 +210,7 @@ export function Inbox(props: { replies: ReturnType<typeof createReplyDrafts>; on
           <Show when={!store.snapshots && !store.failed}>
             <p class="board-quiet board-loading">{t("orchestra.board.loading")}</p>
           </Show>
-          <Show when={store.snapshots && !store.failed && items().length === 0}>
+          <Show when={store.snapshots && !store.loading && !store.failed && items().length === 0}>
             <div class="mx-empty">
               <strong>{t("orchestra.board.inbox.clear")}</strong>
             </div>
@@ -281,6 +311,17 @@ export function Inbox(props: { replies: ReturnType<typeof createReplyDrafts>; on
               )
             }}
           </For>
+          <Show when={store.activityFailed}>
+            <div class="mx-error" role="alert">
+              <p>{t("orchestra.board.inbox.historyFailed")}</p>
+              <button type="button" class="mx-btn" disabled={store.activityLoading || store.loading} onClick={() => void load()}>
+                {t("orchestra.board.retry")}
+              </button>
+            </div>
+          </Show>
+          <Show when={store.activityLoading && done().length === 0}>
+            <p class="board-quiet" role="status">{t("orchestra.board.inbox.historyLoading")}</p>
+          </Show>
           <Show when={done().length > 0}>
             <details class="board-sec board-inbox-done">
               <summary>
@@ -309,7 +350,7 @@ export function Inbox(props: { replies: ReturnType<typeof createReplyDrafts>; on
             {t("orchestra.board.inbox.waits")}
           </h3>
           <ul class="board-inbox-waits">
-            <For each={waits(store.snapshots ?? [])} fallback={<li class="board-quiet">{t("orchestra.board.inbox.none")}</li>}>
+            <For each={waits(store.snapshots ?? [])} fallback={<li class="board-quiet">{t(store.loading ? "orchestra.board.inbox.checking" : store.failed ? "orchestra.board.inbox.incomplete" : "orchestra.board.inbox.none")}</li>}>
               {(wait) => (
                 <li>
                   <button type="button" class="mx-link" onClick={() => props.onOpen(wait.key)}>

@@ -9,7 +9,10 @@
   "include": [
     "../src/native-titlebar.ts",
     "../src/orchestra/palette/catalog.ts",
+    "../src/orchestra/palette/color.ts",
     "../src/orchestra/palette/context.tsx",
+    "../src/orchestra/chapters/atlas/atlas-model.fixture.ts",
+    "../src/orchestra/chapters/atlas/atlas-types.ts",
     "../src/client-events.ts",
     "../src/client-events/**/*.ts",
     "../src/session-types.ts",

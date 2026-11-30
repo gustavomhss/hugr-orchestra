@@ -27,6 +27,7 @@ export type Item = {
   readonly personId?: string
   readonly commitmentId?: string
   readonly waiting: boolean
+  readonly draft?: string
 }
 
 export type Pulled = {

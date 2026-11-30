@@ -169,17 +169,13 @@ export function registerIpcHandlers(deps: Deps) {
   })
   handle("store-get", (_event: IpcMainInvokeEvent, name: string, key: string) => {
     const storeName = rendererStoreName(name)
-    try {
-      const store = getStore(storeName)
-      const value = store.get(key)
-      if (value === undefined || value === null) return null
-      return typeof value === "string" ? value : JSON.stringify(value)
-    } catch {
-      return null
-    }
+    const store = getStore(storeName)
+    const value = store.get(key)
+    if (value === undefined || value === null) return null
+    return typeof value === "string" ? value : JSON.stringify(value)
   })
   handle("store-set", (_event: IpcMainInvokeEvent, name: string, key: string, value: string) => {
-    setStoreValue(rendererStoreName(name), key, value)
+    return setStoreValue(rendererStoreName(name), key, value)
   })
   handle("store-delete", (_event: IpcMainInvokeEvent, name: string, key: string) => {
     const storeName = rendererStoreName(name)

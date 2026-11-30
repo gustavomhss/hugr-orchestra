@@ -172,6 +172,11 @@ describe("inbox", () => {
     expect(store.egress()).toHaveLength(0)
     expect(saved.waiting).toBe(false)
     expect(store.list(0).filter((row) => row.waiting)).toHaveLength(0)
+    const reopened = open([], store.snapshot())
+    expect(reopened.list(0)[0]).toMatchObject({ id: item.id, draft: "draft", waiting: false })
+    expect(reopened.egress()).toHaveLength(0)
+    reopened.send(item.id, "draft", true)
+    expect(reopened.list(0)[0]?.draft).toBeUndefined()
   })
 
   test("A6 an origin draft does not send", () => {

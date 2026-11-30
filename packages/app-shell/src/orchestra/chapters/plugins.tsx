@@ -37,7 +37,8 @@ export default function PluginsPage(props: ChapterPageProps) {
   // Same profile resolution as the composer, so a sandbox selection still edits its repository's behaviors.
   const directory = createMemo(() => behaviorProfileDirectory(serverSync().data.project, props.directory))
   const store = createMemo(() => llmBehaviors(platform, serverSDK().scope, directory()))
-  const [state, setState] = createStore({ query: "" })
+  const [state, setState] = createStore({ query: "", saveFailed: false })
+  const blocked = () => store().loading() || store().failed() || store().pending()
   // The server keeps the profile's active set and applies it to every turn of the profile's sessions; until it accepts the set this page shows, enabled behaviors are saved, not active.
   const [server, setServer] = createSignal<"supported" | "unsupported" | "failed">()
   const applied = () => server() === "supported"
@@ -105,29 +106,25 @@ export default function PluginsPage(props: ChapterPageProps) {
   })
 
   function edit(behavior?: LlmBehavior) {
+    if (blocked()) return
+    const profileStore = store()
     void dialog.showOwned(() => (
       <BehaviorDialog
         behavior={behavior}
         applied={applied()}
-        onSave={(next) => {
-          store().update(saveBehavior(store().behaviors(), next))
-          dialog.close()
-        }}
+        onSave={(next) => profileStore.update(saveBehavior(profileStore.behaviors(), next))}
         onRemove={(id) => confirmRemove(id)}
-        onCancel={() => dialog.close()}
       />
     ))
   }
 
   function confirmRemove(id: string) {
+    if (blocked()) return
+    const profileStore = store()
     void dialog.showOwned(() => (
       <RemoveDialog
         profile={profile()}
-        onConfirm={() => {
-          store().update(removeBehavior(store().behaviors(), id))
-          dialog.close()
-        }}
-        onCancel={() => dialog.close()}
+        onConfirm={() => profileStore.update(removeBehavior(profileStore.behaviors(), id))}
       />
     ))
   }
@@ -139,7 +136,7 @@ export default function PluginsPage(props: ChapterPageProps) {
       title={language.t("orchestra.plugins.title")}
       description={language.t("orchestra.plugins.description")}
       action={
-        <button type="button" class="mx-btn primary" onClick={() => edit()}>
+        <button type="button" class="mx-btn primary" disabled={blocked()} onClick={() => edit()}>
           {language.t("orchestra.plugins.add")}
         </button>
       }
@@ -156,6 +153,9 @@ export default function PluginsPage(props: ChapterPageProps) {
           <bdi>{profile()}</bdi>
         </MxBadge>
       </div>
+      <Show when={state.saveFailed}>
+        <p class="mx-error" role="alert">{language.t("orchestra.plugins.writeFailed")}</p>
+      </Show>
       <Switch>
         <Match when={store().loading()}>
           <div class="mx-empty" role="status">
@@ -163,9 +163,12 @@ export default function PluginsPage(props: ChapterPageProps) {
           </div>
         </Match>
         <Match when={store().failed()}>
-          <p class="mx-error" role="alert">
-            {language.t("common.requestFailed")}
-          </p>
+          <div class="mx-error" role="alert">
+            <p>{language.t("orchestra.plugins.readFailed")}</p>
+            <button type="button" class="mx-btn" onClick={() => store().retry()}>
+              {language.t("orchestra.plugins.syncRetry")}
+            </button>
+          </div>
         </Match>
         <Match when={!store().behaviors().length}>
           <div class="mx-empty">
@@ -200,13 +203,23 @@ export default function PluginsPage(props: ChapterPageProps) {
                     </MxBadge>
                   </div>
                   <footer class="mx-card-foot">
-                    <button type="button" class="mx-btn" onClick={() => edit(behavior)}>
+                    <button type="button" class="mx-btn" disabled={blocked()} onClick={() => edit(behavior)}>
                       {labels.configure}
                     </button>
                     <MxToggle
                       checked={behavior.enabled}
+                      disabled={blocked()}
                       label={language.t("orchestra.plugins.enable", { name: labels.name(behavior) })}
-                      onChange={(enabled) => store().update(toggleBehavior(store().behaviors(), behavior.id, enabled))}
+                      onChange={async (enabled) => {
+                        if (blocked()) return
+                        setState("saveFailed", false)
+                        try {
+                          await store().update(toggleBehavior(store().behaviors(), behavior.id, enabled))
+                        } catch (error) {
+                          console.error("failed to save plugin catalog", error)
+                          setState("saveFailed", true)
+                        }
+                      }}
                     />
                   </footer>
                 </article>

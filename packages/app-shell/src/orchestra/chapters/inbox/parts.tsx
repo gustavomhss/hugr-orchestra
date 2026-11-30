@@ -60,7 +60,7 @@ export function OpenItem(props: { item: Item; primary?: boolean }) {
         </a>
       }
     >
-      <A class="inbox-button" classList={{ primary: props.primary }} href="/orchestra/board">
+      <A class="inbox-button" classList={{ primary: props.primary }} href={openHref(props.item) ?? "/orchestra/board"}>
         {language.t(openLabel(props.item))}
         <Icon name="arrow-right" size="small" />
       </A>
