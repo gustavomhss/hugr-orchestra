@@ -1,0 +1,51 @@
+name: Windows skill lookup update diagnosis
+on:
+  push:
+    branches: [windows-skill-diagnose]
+    paths:
+      - .github/workflows/windows-skill-diagnose.yml
+      - apps/desktop/test/update-proof/**
+permissions:
+  contents: read
+jobs:
+  upgrade:
+    name: Windows update and skills (${{ matrix.trial }})
+    runs-on: windows-2022
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { trial: 1, level: INFO, scenario: quick-reopen }
+          - { trial: 2, level: INFO, scenario: quick-reopen }
+          - { trial: 3, level: INFO, scenario: quick-reopen }
+          - { trial: 4, level: DEBUG, scenario: quick-reopen }
+          - { trial: 5, level: DEBUG, scenario: quick-reopen }
+          - { trial: 6, level: DEBUG, scenario: steady-restart }
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify the probe is isolated from the released source
+        shell: bash
+        run: test "$(git rev-parse HEAD^)" = 98b1e072e01430cf834a562a968bebbf6b886866
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Install 0.3.7 and exercise the published updater
+        shell: bash
+        env:
+          UPDATE_SCENARIO: ${{ matrix.scenario }}
+          UPDATE_TRIAL: ${{ matrix.trial }}
+          ORCHESTRA_LOG_LEVEL: ${{ matrix.level }}
+        run: python apps/desktop/test/update-proof/probe.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: windows-skill-trial-${{ matrix.trial }}
+          path: ${{ runner.temp }}/orchestra-update/receipts/
+          if-no-files-found: error
