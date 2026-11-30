@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, expect, test } from "bun:test"
-import { chmod, copyFile, lstat, mkdir, mkdtemp, open, readFile, readdir, rename, rm } from "node:fs/promises"
+import { chmod, copyFile, lstat, mkdir, mkdtemp, open, readFile, readdir, rm } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { createRequire } from "node:module"
 import path from "node:path"
@@ -96,6 +96,15 @@ test("rejects bad targets before loading fixtures or touching any artifact", asy
 
 test("compiled native CLI exposes owned help/version and isolated service/serve lifecycle", async () => {
   await build(["--single", "--target", native])
+  // Keep both resolution paths exclusive and prepare their copies before executing either binary.
+  const launcher = path.join(home, "launcher-cache/bin/orchestra.cjs")
+  await Bun.write(launcher, Bun.file(path.join(root, "bin/orchestra.cjs")))
+  await copyFile(binary, path.join(home, "launcher-cache/bin/.orchestra"))
+  const installedLauncher = path.join(home, "launcher-package/bin/orchestra.cjs")
+  await Bun.write(installedLauncher, Bun.file(path.join(root, "bin/orchestra.cjs")))
+  const installed = path.join(home, `launcher-package/node_modules/@humanguardrail/cli-${native}/bin`)
+  await mkdir(installed, { recursive: true })
+  await copyFile(binary, path.join(installed, path.basename(binary)))
   const identity = await run([binary, "--version"])
   expect(identity.code).toBe(0)
   // Artifact consumers read the bare version (src/index.ts formatVersion).
@@ -107,14 +116,12 @@ test("compiled native CLI exposes owned help/version and isolated service/serve 
   const launched = await run(["node", "bin/orchestra.cjs", "--version"], 30_000, { ORCHESTRA_BIN_PATH: binary })
   expect(launched.code).toBe(0)
   expect(launched.stdout).toBe(version)
-  const launcher = path.join(home, "launcher/bin/orchestra.cjs")
-  await Bun.write(launcher, Bun.file(path.join(root, "bin/orchestra.cjs")))
-  await copyFile(binary, path.join(home, "launcher/bin/.orchestra"))
-  expect((await run(["node", launcher, "--version"])).stdout).toBe(version)
-  const installed = path.join(home, `launcher/node_modules/@humanguardrail/cli-${native}/bin`)
-  await mkdir(installed, { recursive: true })
-  await rename(path.join(home, "launcher/bin/.orchestra"), path.join(installed, path.basename(binary)))
-  expect((await run(["node", launcher, "--version"])).stdout).toBe(version)
+  const cached = await run(["node", launcher, "--version"])
+  expect(cached.code).toBe(0)
+  expect(cached.stdout).toBe(version)
+  const packaged = await run(["node", installedLauncher, "--version"])
+  expect(packaged.code).toBe(0)
+  expect(packaged.stdout).toBe(version)
   const manifest = await Bun.file(path.join(root, `dist/cli-${native}/package.json`)).json()
   expect(manifest.version).toBe(version)
   expect(manifest.repository.url).toBe("git+https://github.com/gustavomhss/hugr-orchestra.git")
