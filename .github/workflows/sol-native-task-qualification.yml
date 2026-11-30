@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: 265581da5cbbaa89561148cb9fa7e591386a4d3d
+          ref: 18ad52c0cc22e163e5756e34b2dd64b13072ba92
           persist-credentials: false
       - uses: ./.github/actions/setup-bun
       - uses: ./.github/actions/omni-binaries
@@ -37,8 +37,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 265581da5cbbaa89561148cb9fa7e591386a4d3d
-          test "$(git rev-parse 'HEAD^{tree}')" = f6db4d019338b894dbe67e227681bcb28d925581
+          test "$(git rev-parse HEAD)" = 18ad52c0cc22e163e5756e34b2dd64b13072ba92
+          test "$(git rev-parse 'HEAD^{tree}')" = edf2ccf9c2428b3d9fe54e82fb35549f8d4be5ad
           test -z "$(git status --porcelain --untracked-files=all)"
           job=$(gh api "/repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" |
             jq -er --arg runner "$RUNNER_NAME" '[.jobs[] | select(.runner_name==$runner and .runner_group_name=="GitHub Actions" and .name=="qualify" and .status=="in_progress" and (.labels|index("ubuntu-24.04")))] | select(length==1) | .[0].id')
