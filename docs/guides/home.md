@@ -1,5 +1,9 @@
 # Home
 
+When opening a chapter takes more than a brief transition, its content area announces **Loading this page…**
+while the sidebar remains usable. A page that fails to open offers a retry in place. If the browser retains the
+failed download, **Reload Orchestra** reloads the same address and keeps the selected profile.
+
 Home is the project's dashboard. Its title is **What the agents actually shipped.**, and it totals what your agents did in the project over a period you choose: tokens, hours, messages, commits and more.
 
 ## Where it lives

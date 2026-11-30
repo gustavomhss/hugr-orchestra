@@ -108,7 +108,20 @@ export function keybindSignatures(config: string | undefined) {
     )
 }
 
-export function findConflict(rows: ShortcutRow[], id: string, config: string) {
+export function shortcutConflicts(input: {
+  rows: ShortcutRow[]
+  options: (Command & { disabled?: boolean })[]
+  title: (id: string) => string
+}) {
+  const live = input.options.filter((option) => !option.disabled && !option.id.startsWith("suggested."))
+  const ids = new Set(live.map((option) => option.id))
+  return [
+    ...input.rows.filter((row) => !ids.has(row.id)),
+    ...live.map((option) => ({ id: option.id, title: option.title || input.title(option.id), config: option.keybind })),
+  ]
+}
+
+export function findConflict(rows: Pick<ShortcutRow, "id" | "title" | "config">[], id: string, config: string) {
   const next = new Set(keybindSignatures(config))
   if (!next.size) return
   return rows.find((row) => row.id !== id && keybindSignatures(row.config).some((item) => next.has(item)))

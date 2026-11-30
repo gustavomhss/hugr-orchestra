@@ -1,4 +1,4 @@
-import { Component, Show, createEffect, createMemo, createResource, createSignal } from "solid-js"
+import { Component, Show, createEffect, createMemo, createResource, createSignal, createUniqueId } from "solid-js"
 import { createMediaQuery } from "@solid-primitives/media"
 import { ButtonV2 } from "@orchestra/ui/v2/button-v2"
 import { SelectV2 } from "@orchestra/ui/v2/select-v2"
@@ -98,6 +98,7 @@ const PermissionScopeSetting: Component<{ controller: PermissionScopeController 
 
 const ShellSetting: Component<{ controller: ShellSettingsController }> = (props) => {
   const language = useLanguage()
+  const id = createUniqueId()
   const options = createMemo(() =>
     createShellOptions({
       shells: props.controller.shells(),
@@ -106,6 +107,8 @@ const ShellSetting: Component<{ controller: ShellSettingsController }> = (props)
   )
   return (
     <SettingsRowV2
+      titleID={`${id}-title`}
+      descriptionID={`${id}-description`}
       title={language.t("settings.general.row.shell.title")}
       description={language.t("settings.general.row.shell.description")}
     >
@@ -121,6 +124,8 @@ const ShellSetting: Component<{ controller: ShellSettingsController }> = (props)
         }
       >
         <SelectV2
+          aria-labelledby={`${id}-title`}
+          aria-describedby={`${id}-description`}
           appearance="inline"
           data-action="settings-shell"
           options={options()}
@@ -218,10 +223,13 @@ const SoundSetting: Component<{
   channel: SoundSettingsController["agent"]
 }> = (props) => {
   const language = useLanguage()
+  const id = createUniqueId()
   const config = () => soundSettings[props.kind]
   return (
-    <SettingsRowV2 title={language.t(config().title)} description={language.t(config().description)}>
+    <SettingsRowV2 titleID={`${id}-title`} descriptionID={`${id}-description`} title={language.t(config().title)} description={language.t(config().description)}>
       <SelectV2
+        aria-labelledby={`${id}-title`}
+        aria-describedby={`${id}-description`}
         appearance="inline"
         data-action={config().action}
         options={soundOptions}
@@ -239,6 +247,7 @@ const SoundSetting: Component<{
 
 const LanguageSetting = () => {
   const language = useLanguage()
+  const id = createUniqueId()
   const options = createMemo(() =>
     language.locales.map((locale) => ({
       value: locale,
@@ -247,10 +256,14 @@ const LanguageSetting = () => {
   )
   return (
     <SettingsRowV2
+      titleID={`${id}-title`}
+      descriptionID={`${id}-description`}
       title={language.t("settings.general.row.language.title")}
       description={language.t("settings.general.row.language.description")}
     >
       <SelectV2
+        aria-labelledby={`${id}-title`}
+        aria-describedby={`${id}-description`}
         appearance="inline"
         data-action="settings-language"
         options={options()}

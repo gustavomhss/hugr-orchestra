@@ -27,6 +27,10 @@ export const SHORTCUTS_COPY = {
   "orchestra.shortcuts.dialog.close": "Close dialog",
   "orchestra.shortcuts.dialog.cancel": "Cancel",
   "orchestra.shortcuts.dialog.save": "Save",
+  "orchestra.shortcuts.dialog.unassign": "Remove shortcut",
+  "orchestra.shortcuts.tab.previous": "Previous tab",
+  "orchestra.shortcuts.tab.next": "Next tab",
+  "orchestra.shortcuts.tab.number": "Tab {{number}}",
 }
 
 export const SHORTCUTS_COPY_BR: Record<keyof typeof SHORTCUTS_COPY, string> = {
@@ -57,4 +61,8 @@ export const SHORTCUTS_COPY_BR: Record<keyof typeof SHORTCUTS_COPY, string> = {
   "orchestra.shortcuts.dialog.close": "Fechar diálogo",
   "orchestra.shortcuts.dialog.cancel": "Cancelar",
   "orchestra.shortcuts.dialog.save": "Salvar",
+  "orchestra.shortcuts.dialog.unassign": "Remover atalho",
+  "orchestra.shortcuts.tab.previous": "Aba anterior",
+  "orchestra.shortcuts.tab.next": "Próxima aba",
+  "orchestra.shortcuts.tab.number": "Aba {{number}}",
 }

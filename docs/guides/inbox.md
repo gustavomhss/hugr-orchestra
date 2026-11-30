@@ -19,6 +19,8 @@ Changing the code: [Inbox maintenance](inbox-maintenance.md).
   provider can produce either kind. A contact shortcut is neither a message nor a notification.
 - **Needs you** shows items whose stored state is waiting. **All items** includes informational updates too.
 - Search by person, title, context, message or thread, or filter by source. The list keeps the order returned by the service.
+- **Clear filters** resets search, source and the Everything/Messages/Notifications choice. It keeps the selected
+  status view. A filtered empty result offers this recovery; **Drafts** with no saved replies says **No saved drafts yet**.
 - Select a row to see its message and available actions. This is not a conversation history; **Open original**
   opens the source app's web link when one is available.
 - Messages offer **Reply**. Notifications open the affected work by default; a comment is secondary where supported.

@@ -1,9 +1,10 @@
-import { createMemo, For, Match, onMount, Show, Switch } from "solid-js"
+import { createMemo, For, Match, onCleanup, onMount, Show, Switch } from "solid-js"
 import { createStore } from "solid-js/store"
 import type { Agent } from "@/v2-wire"
 import type { AgentFileInfo, AgentFileInput } from "@/v2-types"
 import type { AgentsDetailOutput } from "@orchestra/client"
 import { useLanguage } from "@/context/language"
+import { useUnsavedNavigation } from "@/hooks/use-unsaved-navigation"
 import { agentKey } from "@/context/agent-identity"
 import { AVATAR_LIBRARY, avatarFromFile } from "../avatars"
 import type { AtlasSnapshot } from "./atlas/atlas-types"
@@ -111,7 +112,9 @@ export function AgentScreen(props: {
   })
   const [draft, setDraft] = createStore(agentDraft(props.agent, undefined))
   const readOnly = () => state.loadError !== "" || state.file?.invalid === true
-  const dirty = () => state.phase === "edit" && !readOnly() && JSON.stringify(draft) !== state.baseline
+  const dirty = () => state.phase !== "loading" && !readOnly() && JSON.stringify(draft) !== state.baseline
+  const lifetime = { active: true }
+  onCleanup(() => { lifetime.active = false })
   const relative = (filepath: string) =>
     filepath.startsWith(`${props.directory}/`) ? filepath.slice(props.directory.length + 1) : filepath
   const skills = createMemo(() => agentSkills(props.agent, props.detail))
@@ -135,12 +138,13 @@ export function AgentScreen(props: {
       // Agent files are keyed by the stable id; the display name is configurable.
       .load(agentKey(props.agent))
       .then((file) => {
+        if (!lifetime.active) return
         setDraft(agentDraft(props.agent, file, props.mcpServers))
         setState({ phase: "edit", file, baseline: JSON.stringify(agentDraft(props.agent, file, props.mcpServers)) })
       })
-      .catch((error: unknown) =>
-        setState({ phase: "edit", loadError: agentUnavailable(error) ? "unsupported" : "failed" }),
-      )
+      .catch((error: unknown) => {
+        if (lifetime.active) setState({ phase: "edit", loadError: agentUnavailable(error) ? "unsupported" : "failed" })
+      })
   }
   onMount(load)
 
@@ -162,17 +166,26 @@ export function AgentScreen(props: {
     return state.error
   }
   const submit = () => {
-    if (state.saving || readOnly() || state.phase !== "edit") return
+    if (state.saving || readOnly() || state.phase !== "edit") return language.t("orchestra.agents.error.save")
     const problem = draftError(draft, props.agents.map(agentKey), false)
-    if (problem) return setState("error", language.t(`orchestra.agents.error.${problem}`))
+    if (problem) {
+      const message = language.t(`orchestra.agents.error.${problem}`)
+      setState("error", message)
+      return message
+    }
     setState({ saving: true, error: "", saved: false })
-    props
+    return props
       .save(agentFileTarget(draft, props.agent), agentFileInput(draft, state.file, props.agent))
       .then(() => {
-        setState({ saving: false, saved: true })
+        if (!lifetime.active) return
+        setState({ saving: false, saved: true, baseline: JSON.stringify(draft) })
         load()
       })
-      .catch((error: unknown) => setState({ saving: false, error: saveFailure(error) }))
+      .catch((error: unknown) => {
+        const message = saveFailure(error)
+        if (lifetime.active) setState({ saving: false, error: message })
+        return message
+      })
   }
   const remove = () => {
     if (state.saving || maestro) return
@@ -181,13 +194,31 @@ export function AgentScreen(props: {
     setState({ saving: true, error: "" })
     props
       .save(agentFileTarget(draft, props.agent), removeInput(state.file))
-      .then(() => props.onRemoved(removed))
-      .catch((error: unknown) => setState({ saving: false, error: saveFailure(error) }))
+      .then(() => {
+        // The refreshed roster can remove this screen before the write promise finishes.
+        if (lifetime.active) setState({ saving: false, baseline: JSON.stringify(draft) })
+        props.onRemoved(removed)
+      })
+      .catch((error: unknown) => {
+        if (lifetime.active) setState({ saving: false, error: saveFailure(error) })
+      })
   }
   const discard = () => {
     setDraft(JSON.parse(state.baseline))
     setState("error", "")
   }
+  const confirm = useUnsavedNavigation({
+    dirty,
+    busy: () => state.saving,
+    title: () => language.t("orchestra.unsaved.title"),
+    description: () => language.t("orchestra.unsaved.description"),
+    saveLabel: () => language.t("orchestra.unsaved.save"),
+    save: () => {
+      if (state.phase === "confirm") setState("phase", "edit")
+      return submit()
+    },
+    discard,
+  })
 
   const upload = (file: File | undefined) => {
     if (!file) return
@@ -223,7 +254,7 @@ export function AgentScreen(props: {
 
   return (
     <div class="agent-screen">
-      <button type="button" class="mx-link agent-back" onClick={props.onBack}>
+      <button type="button" class="mx-link agent-back" disabled={state.saving} onClick={() => confirm(props.onBack)}>
         <svg class="agents-ic" viewBox="0 0 16 16" aria-hidden="true">
           <path d="M10 3 5 8l5 5" />
         </svg>
@@ -264,8 +295,8 @@ export function AgentScreen(props: {
           <button
             type="button"
             class="mx-btn"
-            disabled={props.opening || props.chatReady === false}
-            onClick={props.onChat}
+            disabled={state.saving || props.opening || props.chatReady === false}
+            onClick={() => confirm(props.onChat)}
           >
             {language.t("orchestra.agents.openChat")}
           </button>
@@ -717,7 +748,7 @@ export function AgentScreen(props: {
                       href={props.memoryHref}
                       onClick={(event) => {
                         event.preventDefault()
-                        props.onOpenAtlas()
+                        confirm(props.onOpenAtlas)
                       }}
                     >
                       {language.t("orchestra.agents.memory.open")}

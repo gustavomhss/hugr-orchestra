@@ -4,6 +4,7 @@ import { createMemo, For, onCleanup, Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useGlobal } from "@/context/global"
 import { useLanguage } from "@/context/language"
+import { useUnsavedNavigation } from "@/hooks/use-unsaved-navigation"
 import type { ChapterPageProps } from "@/orchestra/chapter-route"
 import { displayName } from "@/pages/layout/helpers"
 import { pathKey } from "@/utils/path-key"
@@ -17,6 +18,7 @@ export default function EnvPage(props: ChapterPageProps) {
   const global = useGlobal()
   const [state, setState] = createStore({
     lines: [] as EnvLine[],
+    baseline: "",
     filename: ".env",
     loading: false,
     error: "" as "" | "read" | "download",
@@ -26,6 +28,14 @@ export default function EnvPage(props: ChapterPageProps) {
     draft: blank(),
   })
   const entries = createMemo(() => envEntries(state.lines))
+  const dirty = () => serializeEnv(state.lines) !== state.baseline
+  const confirm = useUnsavedNavigation({
+    dirty,
+    title: () => language.t("orchestra.env.unsaved.title"),
+    description: () => language.t("orchestra.env.unsaved.description"),
+    saveLabel: () => language.t("orchestra.env.unsaved.download"),
+    save: download,
+  })
   const rows = createMemo(() => {
     const query = state.search.trim().toLowerCase()
     return entries().rows.filter((row) => row.assignment.key.toLowerCase().includes(query))
@@ -75,7 +85,7 @@ export default function EnvPage(props: ChapterPageProps) {
       setState("error", "read")
       return
     }
-    setState({ lines: result.lines, filename: file.name, revealed: {} })
+    setState({ lines: result.lines, baseline: serializeEnv(result.lines), filename: file.name, revealed: {} })
   }
 
   function edit(target: HTMLElement, index?: number) {
@@ -140,8 +150,10 @@ export default function EnvPage(props: ChapterPageProps) {
       // Keep the URL alive until the browser has consumed the download click.
       setTimeout(() => URL.revokeObjectURL(url), 1000)
       setState("error", "")
+      setState("baseline", serializeEnv(state.lines))
     } catch {
       setState("error", "download")
+      return language.t("orchestra.env.error.download")
     }
   }
 
@@ -179,7 +191,7 @@ export default function EnvPage(props: ChapterPageProps) {
           onChange={(event) => {
             const file = event.currentTarget.files?.[0]
             event.currentTarget.value = ""
-            if (file) void open(file)
+            if (file) confirm(() => void open(file))
           }}
         />
         <div class="mx-toolbar">
@@ -230,6 +242,9 @@ export default function EnvPage(props: ChapterPageProps) {
           <p class="mx-error" role="status">
             {language.t("orchestra.env.unavailable")}
           </p>
+        </Show>
+        <Show when={dirty()}>
+          <p class="mx-note env-status" role="status">{language.t("orchestra.env.unsaved.notice")}</p>
         </Show>
         <Show when={state.loading}>
           <p class="mx-note env-status" role="status">

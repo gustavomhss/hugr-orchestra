@@ -295,6 +295,41 @@ for (const scheme of ["dark", "light"]) {
   })
 }
 
+test("edited environment values survive back, replacement and profile changes until an explicit choice", async ({ page }) => {
+  const requests = await setup(page)
+  await importFile(page)
+  await page.locator('[data-env-key="TOKEN"]').getByRole("button", { name: "Edit", exact: true }).click()
+  await page.getByRole("dialog").getByLabel("Value", { exact: true }).fill(`${secret}-edited`)
+  await page.getByRole("dialog").getByRole("button", { name: "Save", exact: true }).click()
+  await expect(page.getByText("Changes have not been downloaded. They exist only in this tab.")).toBeVisible()
+  const leave = page.getByRole("dialog", { name: "Keep your environment changes?" })
+  await page.goBack()
+  await expect(leave).toBeVisible()
+  await leave.getByRole("button", { name: "Keep editing", exact: true }).click()
+  await expect(page).toHaveURL(/\/orchestra\/env$/)
+  await page.getByLabel("Open .env", { exact: true }).setInputFiles({
+    name: "replacement.env", mimeType: "text/plain", buffer: Buffer.from("REPLACEMENT=value"),
+  })
+  await expect(leave).toBeVisible()
+  await leave.getByRole("button", { name: "Keep editing", exact: true }).click()
+  await expect(page.locator('[data-env-key="TOKEN"]')).toBeVisible()
+  await expect(page.locator('[data-env-key="REPLACEMENT"]')).toHaveCount(0)
+  await page.locator('[data-slot="orchestra-profile"]').click()
+  await page.getByRole("menuitemradio", { name: "Env A2", exact: true }).click()
+  await expect(leave).toBeVisible()
+  await leave.getByRole("button", { name: "Keep editing", exact: true }).click()
+  await expect(page.locator('[data-slot="orchestra-profile"]')).toContainText("Env A")
+  await expect(page.locator('[data-env-key="TOKEN"]')).toBeVisible()
+  await page.locator('[data-slot="orchestra-profile"]').click()
+  await page.getByRole("menuitemradio", { name: "Env B", exact: true }).click()
+  const download = page.waitForEvent("download")
+  await leave.getByRole("button", { name: "Download and continue", exact: true }).click()
+  expect((await readFile((await (await download).path())!)).toString()).toContain(`${secret}-edited`)
+  await expect(page.locator('[data-slot="orchestra-profile"]')).toContainText("Env B")
+  await expect(page.locator('[data-env-key="TOKEN"]')).toHaveCount(0)
+  await privateValues(page, requests)
+})
+
 test("both directory and server switches start empty; switching back and reloading clear drafts", async ({ page }) => {
   const requests = await setup(page)
   await importFile(page)

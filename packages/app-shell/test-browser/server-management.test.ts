@@ -54,6 +54,25 @@ test("editing the default server URL migrates default, active and current togeth
 })
 
 for (const mode of ["add", "edit"] as const) {
+  test(`blank ${mode} URL keeps the form and credentials for correction`, () => {
+    const fixture = setup()
+    try {
+      if (mode === "add") fixture.controller.startAdd()
+      if (mode === "edit") fixture.controller.startEdit(fixture.original)
+      fixture.controller.handleFormNameChange()("My server")
+      fixture.controller.handleFormUsernameChange()("operator")
+      fixture.controller.handleFormPasswordChange()("private-fixture")
+      fixture.controller.handleFormChange()("   ")
+      fixture.controller.submitForm()
+      expect(fixture.controller.isFormMode()).toBe(true)
+      expect(fixture.controller.formError()).toBe("orchestra.settings.servers.urlRequired")
+      expect(fixture.controller.formName()).toBe("My server")
+      expect(fixture.controller.formUsername()).toBe("operator")
+      expect(fixture.controller.formPassword()).toBe("private-fixture")
+      expect(fixture.writes).toEqual([])
+    } finally { fixture.dispose() }
+  })
+
   test(`closing ${mode} before health reply prevents late writes`, async () => {
     const fixture = setup()
     if (mode === "add") fixture.controller.startAdd()

@@ -141,7 +141,7 @@ function PluginsDialog(props: {
           }
         }}
       >
-        <DialogHeader>
+        <DialogHeader closeDisabled={state.pending}>
           <div>
             <Dialog.Title>{props.title}</Dialog.Title>
             <Dialog.Description>{props.subtitle}</Dialog.Description>

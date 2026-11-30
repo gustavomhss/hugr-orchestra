@@ -22,7 +22,11 @@ Nothing changes until you save: the existing assignment stays as it was, and **C
 
 If another shortcut already uses the keys, the dialog says **Shortcut already in use:** and names it. Press a different combination, or free the other shortcut first.
 
-To remove a binding, press Backspace or Delete alone in the field and save. The row then reads **Unassigned**.
+To remove a binding, choose **Remove shortcut**, then **Save**. Backspace or Delete alone in the field does the
+same thing. Removal stays a draft until saved; **Cancel** keeps the previous assignment. The row then reads **Unassigned**.
+
+Conflict detection includes active tab navigation shortcuts even when they are hidden from the editable list.
+The error names **Previous tab**, **Next tab** or **Tab {number}** so you can choose another combination.
 
 Some keys cannot be bound: Escape, Tab, Enter, Space, a modifier on its own, and the combinations used for editing text. Pressing them in the field does nothing. Add a modifier to Tab, such as Ctrl, to bind it.
 

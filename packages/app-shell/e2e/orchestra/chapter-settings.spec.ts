@@ -35,6 +35,59 @@ function fixture() {
 
 test.use({ viewport: { width: 1440, height: 900 }, serviceWorkers: "block" })
 
+test("General selects expose their field names and shell help to assistive technology", async ({ page }) => {
+  await setup(page, fixture())
+  await page.goto("/orchestra/settings?section=general", { waitUntil: "domcontentloaded" })
+  const view = page.locator('[data-mx-page="settings"]')
+  for (const name of ["Language", "Terminal shell", "Agent", "Permissions", "Errors"]) {
+    const select = view.getByRole("combobox", { name: new RegExp(`^${name}\\b`) })
+    await expect(select).toHaveAccessibleName(new RegExp(name))
+    await select.focus()
+    await expect(select).toBeFocused()
+  }
+  await expect(view.getByRole("combobox", { name: /^Terminal shell\b/ })).toHaveAccessibleDescription(/shell/i)
+})
+
+test("Models reports a failed scoped catalog and retries it without claiming there are no models", async ({ page }) => {
+  await setup(page, fixture())
+  const state = { fail: true, directories: [] as string[] }
+  await page.route("**/api/model?**", (route) => {
+    const scope = new URL(route.request().url()).searchParams.get("location[directory]")
+    if (scope !== directory) return route.fallback()
+    state.directories.push(scope)
+    if (state.fail) return route.fulfill({ status: 503, json: { message: "Catalog unavailable" } })
+    return route.fallback()
+  })
+  await page.goto("/orchestra/settings?section=models", { waitUntil: "domcontentloaded" })
+  const view = page.locator('[data-mx-page="settings"]')
+  await expect(view.getByRole("alert")).toContainText("Could not load models", { timeout: 30_000 })
+  await expect(view.getByText("No models yet. Connect a provider to choose its models.")).toHaveCount(0)
+  await expect(view.getByRole("button", { name: "Connect provider", exact: true })).toHaveCount(0)
+  state.fail = false
+  await view.getByRole("button", { name: "Retry loading models", exact: true }).click()
+  await expect(view.locator('[data-model="openai/gpt-5"]')).toBeVisible()
+  await expect(view.getByRole("alert")).toHaveCount(0)
+  expect(state.directories.length).toBeGreaterThan(1)
+  expect(new Set(state.directories)).toEqual(new Set([directory]))
+})
+
+test("a blank server address stays open, explains the error and retains the optional fields", async ({ page }) => {
+  await setup(page, fixture())
+  await page.goto("/orchestra/settings?section=servers", { waitUntil: "domcontentloaded" })
+  await page.getByRole("button", { name: "Add server", exact: true }).click()
+  const dialog = page.getByRole("dialog", { name: "Add server", exact: true })
+  await dialog.getByLabel("Server name (optional)", { exact: true }).fill("Retained connection")
+  await dialog.getByLabel("Username (optional)", { exact: true }).fill("operator")
+  await dialog.getByLabel("Password (optional)", { exact: true }).fill("fixture-password")
+  await dialog.getByLabel("Server address", { exact: true }).fill("   ")
+  await dialog.getByRole("button", { name: "Add server", exact: true }).click()
+  await expect(dialog.getByRole("alert")).toHaveText("Enter a server URL.")
+  await expect(dialog.getByLabel("Server address", { exact: true })).toBeFocused()
+  await expect(dialog.getByLabel("Server address", { exact: true })).toHaveAccessibleDescription("Enter a server URL.")
+  await expect(dialog.getByLabel("Server name (optional)", { exact: true })).toHaveValue("Retained connection")
+  await expect(dialog.getByLabel("Password (optional)", { exact: true })).toHaveValue("fixture-password")
+})
+
 test("the sidebar opens the routed view with the mock's masthead, sections and deep links", async ({ page }) => {
   await setup(page, fixture())
   await page.goto("/", { waitUntil: "domcontentloaded" })

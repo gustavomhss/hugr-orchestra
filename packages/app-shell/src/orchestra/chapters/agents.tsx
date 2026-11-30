@@ -78,7 +78,9 @@ export default function Agents(props: ChapterPageProps) {
     decodeURIComponent(location.pathname.match(/^\/orchestra\/agents\/([^/]+)/)?.[1] ?? ""),
   )
   // A refetch after a save replaces the agent objects; the page stays mounted because it is keyed by the id.
-  const selected = () => (query.isSuccess ? query.data.find((agent) => agentKey(agent) === selectedID()) : undefined)
+  const selected = () => ((query.isSuccess || query.isError) ? query.data?.find((agent) => agentKey(agent) === selectedID()) : undefined)
+  const lifetime = { active: true }
+  onCleanup(() => { lifetime.active = false })
   const details = useQueries(() => ({
     queries: (query.isSuccess ? query.data : []).map((agent) => ({
       queryKey: ["agent-detail", props.directory, agentKey(agent)],
@@ -339,6 +341,7 @@ export default function Agents(props: ChapterPageProps) {
                   load={load}
                   save={save}
                   onRemoved={(removed) => {
+                    if (!lifetime.active) return
                     setState({ removed, restoreFailed: false })
                     navigate("/orchestra/agents")
                   }}

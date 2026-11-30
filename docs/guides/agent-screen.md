@@ -31,4 +31,9 @@ Changes on Overview, System prompt and Tools are kept as a draft. A bar at the b
 **Discard** and **Save**. Saving writes the agent's file under `.orchestra/agent/<id>.md`; the agent uses the new
 settings from its next turn.
 
+Leaving with a changed draft asks **Save your changes?** Choose **Save and continue**, **Discard changes**, or
+**Keep editing**. The same choice protects the Agents button, browser Back, other chapters, Open Atlas, and
+changing the selected project or server. A save keeps the editor open until it finishes; a refusal keeps the
+draft and shows the reason. Reloading or closing the browser with unsaved changes invokes its native warning.
+
 See [Agent avatars](agent-avatars.md) for pictures.

@@ -69,10 +69,11 @@ test("desktop store writes: a failed file rejects its writes without losing othe
     set() { throw new Error("disk full") },
   } : stores.open(name), 10_000)
   const failed = buffer.set("bad.dat", "key", "lost")
-  const rejected = expect(failed).rejects.toThrow("disk full")
+  // Attach the handler before flushing; Bun's .rejects matcher waits for settlement immediately.
+  const rejected = failed.catch((error: unknown) => error)
   const saved = buffer.set("good.dat", "key", "kept")
   expect(() => buffer.flush()).toThrow("Failed to write desktop stores")
-  await rejected
+  expect(await rejected).toMatchObject({ message: "disk full" })
   await saved
   expect(stores.files.get("good.dat")).toEqual({ key: "kept" })
   expect(stores.files.has("bad.dat")).toBe(false)

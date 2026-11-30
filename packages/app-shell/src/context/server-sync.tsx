@@ -59,6 +59,9 @@ type GlobalStore = {
   path: Path
   project: Project[]
   provider: NormalizedProviderListResponse
+  provider_ready?: boolean
+  provider_failed?: boolean
+  provider_fetching?: boolean
   provider_auth: ProviderAuthResponse
   config: GlobalConfig
   reload: undefined | "pending" | "complete"
@@ -217,6 +220,15 @@ export function createServerSyncContextInner(
       const EMPTY = { state: "", config: "", worktree: "", directory: "", home: "" }
       if (pathQuery.isLoading) return EMPTY
       return pathQuery.data ?? EMPTY
+    },
+    get provider_ready() {
+      return !providerQuery.isLoading
+    },
+    get provider_failed() {
+      return providerQuery.isError
+    },
+    get provider_fetching() {
+      return providerQuery.isFetching
     },
     get provider() {
       const EMPTY = { all: new Map(), connected: [], default: {} }

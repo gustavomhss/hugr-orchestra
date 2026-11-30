@@ -22,6 +22,49 @@ test.use({
 })
 test.setTimeout(180_000)
 
+test("a pending schedule write blocks every dismiss path and preserves its draft after refusal", async ({ page }) => {
+  const api = await setup(page)
+  await openSchedule(page)
+  const held = Promise.withResolvers<void>()
+  const started = Promise.withResolvers<void>()
+  const state = { calls: 0, fail: true }
+  await page.route("**/api/schedule", async (route) => {
+    if (route.request().method() !== "POST") return route.fallback()
+    state.calls++
+    started.resolve()
+    await held.promise
+    if (state.fail) return route.fulfill({ status: 503, json: { message: "Schedule unavailable" } })
+    return route.fallback()
+  })
+  await page.getByRole("button", { name: "Schedule task", exact: true }).click()
+  const dialog = page.getByRole("dialog", { name: "Schedule task", exact: true })
+  await dialog.getByLabel("Name").fill("Preserved task")
+  await dialog.getByLabel("What to run").fill("Inspect the release")
+  await dialog.getByLabel("Cadence").selectOption("daily")
+  await dialog.getByLabel("Next run").fill("2031-01-15T09:30")
+  await dialog.getByRole("button", { name: "Schedule", exact: true }).click()
+  await started.promise
+  await expect(dialog.getByRole("button", { name: "Applying…", exact: true })).toBeDisabled()
+  await expect(dialog.getByRole("button", { name: "Cancel", exact: true })).toBeDisabled()
+  await expect(dialog.getByRole("button", { name: "Close dialog", exact: true })).toBeDisabled()
+  await page.keyboard.press("Escape")
+  await dialog.dispatchEvent("cancel", { cancelable: true })
+  await page.mouse.click(2, 2)
+  await dialog.locator("form").dispatchEvent("submit", { cancelable: true })
+  await expect(dialog).toBeVisible()
+  expect(state.calls).toBe(1)
+  held.resolve()
+  await expect(dialog.getByRole("alert")).toBeVisible()
+  await expect(dialog.getByLabel("Name")).toHaveValue("Preserved task")
+  await expect(dialog.getByLabel("What to run")).toHaveValue("Inspect the release")
+  await expect(dialog.getByLabel("Cadence")).toHaveValue("daily")
+  state.fail = false
+  await dialog.getByRole("button", { name: "Schedule", exact: true }).click()
+  await expect(dialog).toHaveCount(0)
+  expect(state.calls).toBe(2)
+  expect(api.schedule.tasks.map((task) => task.name)).toEqual(["Preserved task"])
+})
+
 for (const failure of ["http", "network"] as const) {
   test(`audit: schedule delete ${failure} failure retains confirmation for retry`, async ({ page }) => {
     const api = await setup(page)
@@ -40,13 +83,13 @@ for (const failure of ["http", "network"] as const) {
       .getByRole("button", { name: "Edit", exact: true })
       .click()
     await page.getByRole("dialog").getByRole("button", { name: "Remove task", exact: true }).click()
-    const confirm = page.getByRole("dialog", { name: "Remove this item?" })
-    await confirm.getByRole("button", { name: "Confirm", exact: true }).click()
+    const confirm = page.getByRole("dialog", { name: /^Remove .*\?$/ })
+    await confirm.getByRole("button", { name: "Remove task", exact: true }).click()
     await expect(confirm.getByRole("alert")).toContainText("Could not remove Keep on failure:")
-    await expect(confirm.getByRole("button", { name: "Confirm", exact: true })).toBeEnabled()
+    await expect(confirm.getByRole("button", { name: "Remove task", exact: true })).toBeEnabled()
     expect(api.schedule.tasks.map((task) => task.name)).toEqual(["Keep on failure"])
     fault.fail = false
-    await confirm.getByRole("button", { name: "Confirm", exact: true }).click()
+    await confirm.getByRole("button", { name: "Remove task", exact: true }).click()
     await expect(confirm).toHaveCount(0)
     await expect(page.getByRole("article", { name: "Keep on failure" })).toHaveCount(0)
     expect(api.schedule.tasks).toEqual([])
@@ -264,7 +307,7 @@ test("pausing, resuming a one-off with a new time, and removing are saved on the
 
   await once.getByRole("button", { name: "Edit", exact: true }).click()
   await page.getByRole("dialog", { name: "Edit Later once" }).getByRole("button", { name: "Remove task" }).click()
-  await page.getByRole("dialog", { name: "Remove this item?" }).getByRole("button", { name: "Confirm" }).click()
+  await page.getByRole("dialog", { name: /^Remove .*\?$/ }).getByRole("button", { name: "Remove task" }).click()
   await expect(page.locator(".mx-empty")).toHaveText("No scheduled tasks.Create a one-off or recurring task.")
 
   expect(api.schedule.calls.filter((call) => call.method === "PATCH" || call.method === "DELETE")).toEqual([
@@ -405,7 +448,10 @@ test("edit keeps the task, dialogs dismiss without saving, and remove asks first
 
   await card.getByRole("button", { name: "Edit", exact: true }).click()
   await edit.getByRole("button", { name: "Remove task", exact: true }).click()
-  const confirm = page.getByRole("dialog", { name: "Remove this item?" })
+  const confirm = page.getByRole("dialog", { name: /^Remove .*\?$/ })
+  await expect(confirm.getByRole("heading")).toContainText("Weekly sweep")
+  await expect(confirm.getByRole("button", { name: "Cancel", exact: true })).toBeFocused()
+  await expect(confirm.getByRole("button", { name: "Remove task", exact: true })).toHaveClass(/danger/)
   await expect(confirm).toContainText("Its configuration is removed from this project.")
   await expect(confirm).toContainText("This removes the task from Schedule repository.")
   await page.screenshot({ path: test.info().outputPath("dark-confirm.png") })
@@ -413,7 +459,7 @@ test("edit keeps the task, dialogs dismiss without saving, and remove asks first
   await expect(card).toBeVisible()
   await card.getByRole("button", { name: "Edit", exact: true }).click()
   await edit.getByRole("button", { name: "Remove task", exact: true }).click()
-  await confirm.getByRole("button", { name: "Confirm", exact: true }).click()
+  await confirm.getByRole("button", { name: "Remove task", exact: true }).click()
   await expect(confirm).toHaveCount(0)
   await expect(card).toHaveCount(0)
   await expect(page.locator("article")).toHaveText([/^Second sweep/])
@@ -422,7 +468,7 @@ test("edit keeps the task, dialogs dismiss without saving, and remove asks first
   const second = page.getByRole("article", { name: "Second sweep" })
   await second.getByRole("button", { name: "Edit", exact: true }).click()
   await page.getByRole("dialog", { name: "Edit Second sweep" }).getByRole("button", { name: "Remove task" }).click()
-  await page.getByRole("dialog", { name: "Remove this item?" }).getByRole("button", { name: "Confirm" }).click()
+  await page.getByRole("dialog", { name: /^Remove .*\?$/ }).getByRole("button", { name: "Remove task" }).click()
   await expect(page.locator(".mx-empty")).toHaveText("No scheduled tasks.Create a one-off or recurring task.")
   await page.reload()
   await expect(page.locator(".mx-empty")).toHaveText("No scheduled tasks.Create a one-off or recurring task.")

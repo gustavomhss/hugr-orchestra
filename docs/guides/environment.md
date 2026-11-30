@@ -37,6 +37,13 @@ The **.env** page in the sidebar's Advanced group edits a project's `.env` file.
 
 Nothing is read until you open a file. Values stay in this page until you leave or reload; **Download .env** saves the edited file.
 
+After an edit, a notice says the changes have not been downloaded. Leaving the page, using Back, changing profile,
+or opening a replacement file asks whether to **Download and continue**, **Discard changes**, or **Keep editing**.
+Downloading starts the browser's save operation; Orchestra cannot verify where the browser saved the file.
+A failed download keeps the document and the choice open. Reloading or closing the browser with changed values
+uses its native warning. Values and their comparison baseline remain only in page memory; no draft is stored in
+browser storage or sent to a server.
+
 1. Choose **Open .env** and pick the file.
 2. Read the keys. Values are masked with dots. **Show** and **Hide** reveal a value, and **Search .env** filters the list. With no keys the page says **No environment keys yet.**, and with no match **No keys match your search.**
 3. Choose **Add key** to add one. The dialog **Add environment key** takes a **Key** and a **Value**. **Edit** on a row opens **Edit {key}**, and **Remove** asks **Remove {key}?** before it removes anything.

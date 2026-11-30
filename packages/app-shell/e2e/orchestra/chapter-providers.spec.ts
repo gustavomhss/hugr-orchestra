@@ -128,6 +128,47 @@ test("v2: error and retry, server route, confirmed credential removal, key and p
   await page.screenshot({ path: test.info().outputPath("v2-light.png") })
 })
 
+test("v2: a pending OAuth code submits once, blocks dismissal and retains the code after refusal", async ({ page }) => {
+  const mock: Mock = { calls: [] }
+  await setup(page, mock)
+  await openProviders(page)
+  const held = Promise.withResolvers<void>()
+  const started = Promise.withResolvers<void>()
+  const state = { calls: 0, fail: true }
+  await page.route("**/api/integration/openai/connect/oauth/att-code/complete", async (route) => {
+    if (route.request().method() !== "POST") return route.fallback()
+    state.calls++
+    started.resolve()
+    await held.promise
+    if (state.fail) return route.fulfill({ status: 503, json: { message: "Try this code again" } })
+    return route.fallback()
+  })
+  await page.locator('.mx-card[data-provider-id="openai"]').getByRole("button", { name: "Configure" }).click()
+  const dialog = page.getByRole("dialog")
+  await dialog.getByRole("button", { name: "Sign in with a code", exact: true }).click()
+  const code = dialog.getByLabel("Sign in with a code authorization code", { exact: true })
+  await code.fill("retained-code")
+  await dialog.getByRole("button", { name: "Continue", exact: true }).click()
+  await started.promise
+  await expect(code).toBeDisabled()
+  await expect(dialog.getByRole("button", { name: "Navigate back", exact: true })).toBeDisabled()
+  await expect(dialog.getByRole("button", { name: "Close", exact: true })).toBeDisabled()
+  await expect(dialog.locator("form")).toHaveAttribute("aria-busy", "true")
+  await dialog.locator("form").dispatchEvent("submit", { cancelable: true })
+  await page.keyboard.press("Escape")
+  await page.mouse.click(2, 2)
+  await expect(dialog).toBeVisible()
+  expect(state.calls).toBe(1)
+  held.resolve()
+  await expect(dialog.getByRole("alert")).toBeVisible()
+  await expect(code).toHaveValue("retained-code")
+  await expect(code).toBeEnabled()
+  state.fail = false
+  await dialog.getByRole("button", { name: "Continue", exact: true }).click()
+  await expect(dialog).toHaveCount(0)
+  expect(state.calls).toBe(2)
+})
+
 test("v2: a failed reload after a disconnect tells the user", async ({ page }) => {
   const mock: Mock = { calls: [] }
   await setup(page, mock, "light")
@@ -139,6 +180,47 @@ test("v2: a failed reload after a disconnect tells the user", async ({ page }) =
   await signedIn.getByRole("button", { name: "Disconnect" }).click()
   await page.locator(".providers-dialog").getByRole("button", { name: "Disconnect" }).click()
   await expect(page.getByText("Could not reload the providers list", { exact: true })).toBeVisible()
+})
+
+test("v2: pending disconnection stays attached to its confirmation until it settles", async ({ page }) => {
+  const mock: Mock = { calls: [] }
+  await setup(page, mock)
+  await openProviders(page)
+  const held = Promise.withResolvers<void>()
+  const started = Promise.withResolvers<void>()
+  await page.route("**/api/credential/oauth-1", async (route) => {
+    if (route.request().method() !== "DELETE") return route.fallback()
+    started.resolve()
+    await held.promise
+    return route.fallback()
+  })
+  await page.locator('.mx-card[data-provider-id="openai"]').getByRole("button", { name: "Disconnect" }).click()
+  const confirm = page.getByRole("dialog", { name: "Disconnect OpenAI?" })
+  await confirm.getByRole("button", { name: "Disconnect", exact: true }).click()
+  await started.promise
+  await expect(confirm.getByRole("button", { name: "Cancel", exact: true })).toBeDisabled()
+  await expect(confirm.getByRole("button", { name: "Close dialog", exact: true })).toBeDisabled()
+  await page.keyboard.press("Escape")
+  await page.mouse.click(2, 2)
+  await expect(confirm).toBeVisible()
+  held.resolve()
+  await expect(confirm).toHaveCount(0)
+  await page.locator('.mx-card[data-provider-id="openai#work"]').getByRole("button", { name: "Configure" }).click()
+  await expect(page.getByRole("dialog")).toBeVisible()
+  expect(mock.calls.filter((call) => call.method === "DELETE")).toHaveLength(1)
+})
+
+test("v2: provider search describes connected and popular results consistently", async ({ page }) => {
+  await setup(page, { calls: [] })
+  await openProviders(page)
+  const chapter = page.locator('[data-chapter="providers"]')
+  const search = chapter.locator('input[type="search"], input.mx-search').first()
+  await search.fill("OpenRouter")
+  await expect(chapter.locator("[data-providers-popular]")).toContainText("OpenRouter")
+  await expect(chapter.getByText("No providers match your search.", { exact: true })).toHaveCount(0)
+  await search.fill("no-such-provider")
+  await expect(chapter.getByRole("status")).toContainText("No providers match your search.")
+  await expect(chapter.locator("[data-providers-popular]")).toContainText("No additional popular providers match this search.")
 })
 
 test("v2: OAuth code, automatic, prompted and unsafe-link flows", async ({ page }) => {

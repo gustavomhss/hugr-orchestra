@@ -544,13 +544,24 @@ export const { use: useLayout, provider: LayoutProvider } = createSimpleContext(
       if (sessionTimer !== undefined) window.clearTimeout(sessionTimer)
     })
 
+    const selectionGuards = new Set<(apply: () => void) => boolean>()
+
     return {
       route,
       ready,
       home: {
         selection: createMemo(() => store.home.selection),
+        beforeSelection(guard: (apply: () => void) => boolean) {
+          selectionGuards.add(guard)
+          return () => selectionGuards.delete(guard)
+        },
         setSelection(selection: HomeProjectSelection) {
-          setStore("home", "selection", reconcile(selection))
+          const apply = () => setStore("home", "selection", reconcile(selection))
+          if (
+            (selection.server !== store.home.selection.server || selection.directory !== store.home.selection.directory) &&
+            [...selectionGuards].some((guard) => !guard(apply))
+          ) return
+          apply()
         },
       },
       handoff: {

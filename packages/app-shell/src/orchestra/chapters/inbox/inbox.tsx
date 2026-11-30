@@ -67,6 +67,7 @@ export default function Inbox(props: ChapterPageProps) {
     view: store.view, kind: store.kind, source: store.source, query: store.query, selected: store.selected,
   }))
   const visible = createMemo(() => shown(store.items, store.view, store.source, store.query, store.kind))
+  const filtered = createMemo(() => !!store.query.trim() || store.source !== "all" || store.kind !== "all")
   const counts = createMemo(() => ({
     all: shown(store.items, store.view, store.source, store.query).length,
     message: shown(store.items, store.view, store.source, store.query, "message").length,
@@ -326,24 +327,32 @@ export default function Inbox(props: ChapterPageProps) {
                         {t(
                           store.loading
                             ? "orchestra.inbox.loading"
-                            : store.query || store.source !== "all"
+                            : filtered()
                               ? "orchestra.inbox.noMatches"
-                              : "orchestra.inbox.empty",
+                              : store.view === "waiting"
+                                ? "orchestra.inbox.empty"
+                                : store.view === "all"
+                                  ? "orchestra.inbox.emptyAll"
+                                  : "orchestra.inbox.emptyDrafts",
                         )}
                       </h2>
                       <Show when={!store.loading}>
                         <p>
                           {t(
-                            store.query || store.source !== "all"
+                            filtered()
                               ? "orchestra.inbox.noMatchesBody"
-                              : "orchestra.inbox.emptyBody",
+                              : store.view === "waiting"
+                                ? "orchestra.inbox.emptyBody"
+                                : store.view === "all"
+                                  ? "orchestra.inbox.emptyAllBody"
+                                  : "orchestra.inbox.emptyDraftsBody",
                           )}
                         </p>
-                        <Show when={store.query || store.source !== "all"}>
+                        <Show when={filtered()}>
                           <button
                             type="button"
                             class="inbox-button"
-                            onClick={() => setStore({ source: "all", query: "" })}
+                            onClick={() => setStore({ kind: "all", source: "all", query: "" })}
                           >
                             {t("orchestra.inbox.clearFilters")}
                           </button>

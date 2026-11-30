@@ -34,6 +34,11 @@ User guide: `docs/guides/agent-screen.md`. Avatars: `agent-avatars-maintenance`.
 
 ## Invariants
 
+- Dirty navigation asks Save and continue / Discard changes / Keep editing. The former Back-discards contract was
+  intentionally replaced in the UX audit remediation. `useUnsavedNavigation` protects route changes and the
+  layout's profile selection; both intents can originate in one click. Never persist the draft globally or let a
+  pending save lose its visible result. Update the behavioral tests with any change to this contract.
+
 - Code, tests and copy refer to a seat by id or role, never a default display name.
 - The screen never shows secrets: the prompt is the agent's own text, and engine rows show only manifest fields and
   install status.

@@ -8,6 +8,7 @@ import {
   keybindSignatures,
   shortcutGroup,
   shortcutRows,
+  shortcutConflicts,
   shortcutText,
   resetsOverride,
 } from "./shortcuts-model"
@@ -22,6 +23,25 @@ const key = (
   altKey: false,
   shiftKey: false,
   ...modifiers,
+})
+
+test("hidden active bindings and every alias reserve combinations without becoming editor rows", () => {
+  const options = [
+    { id: "tab.next", title: "", hidden: true, keybind: "ctrl+alt+arrowright,ctrl+tab" },
+    { id: "tab.next", title: "", hidden: true, keybind: "ctrl+shift+bracketright" },
+    { id: "tab.1", title: "", hidden: true, keybind: "ctrl+1" },
+    { id: "inactive", title: "Inactive", hidden: true, disabled: true, keybind: "ctrl+y" },
+    { id: "suggested.tab.next", title: "Duplicate", keybind: "ctrl+z" },
+  ]
+  const rows = shortcutRows({ paletteTitle: "Palette", catalog: [], options, overrides: {} })
+  expect(rows.some((row) => row.id === "tab.next")).toBe(false)
+  const conflicts = shortcutConflicts({ rows, options, title: (id) => id === "tab.next" ? "Next tab" : "Tab 1" })
+  for (const config of ["ctrl+tab", "ctrl+alt+arrowright", "ctrl+shift+bracketright"])
+    expect(findConflict(conflicts, "other", config)?.title).toBe("Next tab")
+  expect(findConflict(conflicts, "other", "ctrl+1")?.title).toBe("Tab 1")
+  expect(findConflict(conflicts, "other", "ctrl+y")).toBeUndefined()
+  expect(findConflict(conflicts, "other", "ctrl+z")).toBeUndefined()
+  expect(findConflict(conflicts, "tab.next", "ctrl+tab")).toBeUndefined()
 })
 
 describe("shortcut rows", () => {

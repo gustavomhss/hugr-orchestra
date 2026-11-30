@@ -25,13 +25,17 @@ If tasks were saved on the device before the server could hold them, Orchestra m
 
 The dialog refuses an empty name (**Name the task.**), an empty instruction (**Describe the task.**), an invalid time (**Choose a valid time.**) and a time in the past (**Choose a future time.**).
 
+While a save or removal is applying, the dialog disables its controls and stays open through Escape, Cancel,
+the close button and clicks outside it. A refusal appears inside the dialog and keeps the entered fields for retry.
+
 ## Reading the list
 
 Each row shows the task name, its cadence and a status: **Scheduled** or **Paused**. Below it you see **Next:** the time of the next run, **Last:** the time of the last run, and how many runs the task has made.
 
 - **Enable {name}** is the switch that resumes or pauses a task.
 - **Run now** starts the task immediately, without waiting for its time. It is off while that task is running.
-- **Edit** opens the same dialog. There, **Remove task** asks **Remove this item?** before it removes anything.
+- **Edit** opens the same dialog. There, **Remove task** asks **Remove {task name}?** before it removes anything.
+  The confirmation names the project, focuses **Cancel** first and labels the destructive action **Remove task**.
 - **Open session** opens the session the last run started.
 
 ## When a run does not happen
