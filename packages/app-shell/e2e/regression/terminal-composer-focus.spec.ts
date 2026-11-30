@@ -220,6 +220,37 @@ test("focuses a terminal created from the new-terminal button", async ({ page })
   await expect.poll(() => terminal.evaluate((element) => element.contains(document.activeElement))).toBe(true)
 })
 
+for (const width of [1440, 760]) {
+  test(`terminal separator supports keyboard sizing and collapse at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.emulateMedia({ reducedMotion: "reduce" })
+    await page.goto(`/server/${base64Encode(server)}/session/${sessionID}`)
+    await expectSessionTitle(page, "Terminal composer focus")
+    if (width >= 768) await page.getByRole("button", { name: "Toggle review", exact: true }).click()
+    await page.keyboard.press("Control+Backquote")
+    await expect.poll(() => sockets.length).toBe(1)
+    const panel = page.locator("#terminal-panel")
+    const separator = page.getByRole("separator", { name: "Terminal", exact: true })
+    await expect(separator).toHaveAttribute("aria-orientation", "horizontal")
+    await expect(separator).toHaveAttribute("aria-controls", "terminal-panel")
+    await separator.focus()
+    await separator.press("Home")
+    await expect(separator).toHaveAttribute("aria-valuenow", "100")
+    await expect(panel).toHaveCSS("height", "100px")
+    await separator.press("ArrowUp")
+    await expect(separator).toHaveAttribute("aria-valuenow", "116")
+    await expect(panel).toHaveCSS("height", "116px")
+    await separator.press("Shift+ArrowUp")
+    await expect(separator).toHaveAttribute("aria-valuenow", "164")
+    await separator.press("End")
+    await expect(separator).toHaveAttribute("aria-valuenow", "540")
+    await expect(panel).toHaveCSS("height", "540px")
+    await separator.press("Enter")
+    await expect(panel).toHaveCount(0)
+    await expect(page.getByRole("separator", { name: "Terminal", exact: true })).toHaveCount(0)
+  })
+}
+
 for (const locale of ["en", "br"] as const) {
   test(`terminal exposes rendered output and a keyboard exit in ${locale}`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" })

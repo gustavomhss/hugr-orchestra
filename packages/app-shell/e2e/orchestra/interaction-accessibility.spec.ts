@@ -37,6 +37,59 @@ test("Hook condition typing keeps the same input, cursor and complete saved valu
     await pattern.evaluate((input) => (input instanceof HTMLInputElement ? input.selectionStart : undefined)),
   ).toBe(2)
   await expect(pattern).toHaveValue("git push --force-with-lease")
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"])
+  await page.evaluate(() => navigator.clipboard.writeText("git push --force-with-lease --verify"))
+  await pattern.press("ControlOrMeta+A")
+  await pattern.press("ControlOrMeta+V")
+  await expect(pattern).toHaveValue("git push --force-with-lease --verify")
+  await expect(pattern).toBeFocused()
+  expect(await pattern.evaluate((current, before) => current === before, original)).toBe(true)
+
+  await pattern.fill("")
+  const composition = await pattern.evaluateHandle((element) => {
+    const events = { started: 0, ended: 0, composing: 0 }
+    element.addEventListener("compositionstart", () => events.started++)
+    element.addEventListener("compositionend", () => events.ended++)
+    element.addEventListener("input", (event) => {
+      if (event instanceof InputEvent && event.isComposing) events.composing++
+    })
+    return events
+  })
+  const cdp = await page.context().newCDPSession(page)
+  // Chromium's composition path exercises browser input events; a native OS IME still needs platform QA.
+  for (const text of ["にほ", "日本語"]) {
+    await cdp.send("Input.imeSetComposition", { text, selectionStart: text.length, selectionEnd: text.length })
+    await expect(pattern).toHaveValue(text)
+    await expect(pattern).toBeFocused()
+    expect(await pattern.evaluate((current, before) => current === before, original)).toBe(true)
+  }
+  await cdp.send("Input.insertText", { text: "日本語" })
+  await cdp.detach()
+  await expect(pattern).toHaveValue("日本語")
+  expect(await composition.evaluate((events) => events.started)).toBe(1)
+  expect(await composition.evaluate((events) => events.ended)).toBe(1)
+  expect(await composition.evaluate((events) => events.composing)).toBeGreaterThanOrEqual(2)
+  await pattern.pressSequentially(" --verify")
+  await expect(pattern).toHaveValue("日本語 --verify")
+  await pattern.fill("git push --force-with-lease")
+
+  const firstCase = rule.locator(".wf-rule-case").filter({ has: page.locator('[data-node="push"]') })
+  const added = rule.locator('.wf-rule-cond:not([data-node="push"]):not([data-node="delete"])')
+  for (const add of [
+    firstCase.getByRole("button", { name: "And", exact: true }),
+    rule.getByRole("button", { name: "Or another case", exact: true }),
+  ]) {
+    await add.click()
+    await expect(added).toHaveCount(1)
+    await added.getByRole("textbox", { name: "Matches", exact: true }).fill("git clean *")
+    expect(await pattern.evaluate((current, before) => current === before, original)).toBe(true)
+    expect(await other.evaluate((current, before) => current === before, otherOriginal)).toBe(true)
+    await added.getByRole("button", { name: /^Remove / }).click()
+    await expect(added).toHaveCount(0)
+    expect(await pattern.evaluate((current, before) => current === before, original)).toBe(true)
+    expect(await other.evaluate((current, before) => current === before, otherOriginal)).toBe(true)
+  }
+  await expect(editor.locator('[role="status"][data-save]')).toHaveAttribute("data-save", "saved")
   await expect
     .poll(() => {
       const document = state.documents.find((item) => item.id === "ask-shell")
@@ -49,6 +102,8 @@ test("Hook condition typing keeps the same input, cursor and complete saved valu
   await expect(other).toHaveValue("rm -rf *")
   await page.reload()
   await expect(pattern).toHaveValue("git push --force-with-lease")
+  await expect(rule.getByRole("textbox", { name: "Matches", exact: true })).toHaveCount(2)
+  await expect(other).toHaveValue("rm -rf *")
 })
 
 test("workflow letter shortcuts belong to the focused plan and leave menus alone", async ({ page }) => {

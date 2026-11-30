@@ -185,7 +185,10 @@ export function boardFixture() {
       },
       { epic: 3, ref: "LCH-E3", shipped: 1, remaining: 0, forecast: { kind: "done" }, setsDate: false },
     ],
-    scope: [{ at: now - 10 * day, scope: 6, shipped: 0, reason: null }],
+    scope: [
+      { at: now - 10 * day, scope: 6, shipped: 0, reason: null },
+      { at: now, scope: 6, shipped: 5, reason: null },
+    ],
   }
   const listed = [{ project, stages: { ready: 1, shipped: 5 }, openQuestions: 0, health: "on_track", forecast }]
   const spend = {

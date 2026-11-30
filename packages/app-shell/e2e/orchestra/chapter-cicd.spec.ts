@@ -42,6 +42,21 @@ for (const viewport of [
     const card = local.locator("article[data-pipeline]")
     await expect(card.getByRole("heading", { name: "Project checks", exact: true })).toBeInViewport({ ratio: 1 })
     await expect(card.getByRole("button", { name: "Run", exact: true })).toBeInViewport({ ratio: 1 })
+    const rhythm = await local.evaluate((element) => {
+      const box = (selector: string) => element.querySelector(selector)!.getBoundingClientRect()
+      const grid = box(".mx-grid")
+      const section = box(".mx-section")
+      const table = box('[data-slot="cicd-workflows"]')
+      const note = box(".mx-note")
+      return {
+        sectionGap: section.top - grid.bottom,
+        headingGap: table.top - section.bottom,
+        noteGap: note.top - table.bottom,
+      }
+    })
+    expect(rhythm.sectionGap).toBeGreaterThanOrEqual(16)
+    expect(rhythm.headingGap).toBeGreaterThanOrEqual(8)
+    expect(rhythm.noteGap).toBeGreaterThanOrEqual(12)
     const rail = page.getByRole("complementary", { name: "Actions", exact: true })
     for (const name of ["All workflows", "All runs", "Guardrails", "Connection settings"]) {
       await expect(rail.getByRole("button", { name, exact: true })).toBeVisible()
@@ -49,6 +64,10 @@ for (const viewport of [
     await testInfo.attach(`actions-local-${viewport.width}`, {
       body: await page.screenshot({ animations: "disabled" }),
       contentType: "image/png",
+    })
+    await testInfo.attach(`actions-local-${viewport.width}-spacing`, {
+      body: JSON.stringify(rhythm, null, 2),
+      contentType: "application/json",
     })
     await rail.getByRole("button", { name: "All workflows", exact: true }).click()
     await expect(main.getByRole("heading", { level: 1 })).toHaveText("Actions")

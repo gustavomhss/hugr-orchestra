@@ -14,7 +14,7 @@ export const todos = [
 
 export async function setupInteraction(
   page: Page,
-  options: { locale?: string; history?: boolean; busy?: boolean } = {},
+  options: { locale?: string; history?: boolean; busy?: boolean; fileTree?: boolean } = {},
 ) {
   const events = await installSseTransport(page, { server })
   await mockOrchestraServer(page, {
@@ -45,14 +45,16 @@ export async function setupInteraction(
     findFiles: ({ query }) => ["notes/alpha.md", "notes/beta.md"].filter((path) => path.includes(query)),
   })
   await page.addInitScript(
-    ({ locale }) => {
+    ({ locale, fileTree }) => {
       localStorage.setItem("orchestra.global.dat:language", JSON.stringify({ locale }))
       localStorage.setItem(
         "settings.v3",
-        JSON.stringify({ general: { shouldDisplayTabsToast: false, showSessionProgressBar: true } }),
+        JSON.stringify({
+          general: { shouldDisplayTabsToast: false, showSessionProgressBar: true, showFileTree: fileTree },
+        }),
       )
     },
-    { locale: options.locale ?? "en" },
+    { locale: options.locale ?? "en", fileTree: options.fileTree ?? false },
   )
   await page.goto(`/server/${base64Encode(server)}/session/${sessionID}`)
   const composer = page.locator('[data-component="prompt-input-v2"]')
