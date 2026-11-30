@@ -558,7 +558,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
             db.query("insert into documents(workspace,id,body) values(?,?,?)").run(
               parent.projectID, published.id, JSON.stringify({ ...published, active: true, activeVersionId: published.versionId }),
             )
-            db.query("insert into versions(workspace,document_id,id,body) values(?,?,?)").run(
+            db.query("insert into versions(workspace,document_id,id,body) values(?,?,?,?)").run(
               parent.projectID, published.id, published.versionId, JSON.stringify(published),
             )
           })()
