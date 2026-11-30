@@ -116,6 +116,47 @@ sandbox_status=0
     assert.equal(errorMessage({ toString() { return "custom coercion fallback" } }), "custom coercion fallback")
     console.log("PASS: nested explicit message wins with zero coercions and custom coercion remains a fallback")
 
+    let emptyTopCoercions = 0
+    const emptyTop = {
+      message: "",
+      data: { message: "nested diagnostic" },
+      toString() {
+        emptyTopCoercions++
+        return "competing empty-message coercion"
+      },
+    }
+    const requireEmptyTop = (message) => {
+      assert.equal(message(emptyTop), "nested diagnostic")
+      assert.equal(emptyTopCoercions, 0)
+    }
+    requireEmptyTop(errorMessage)
+    console.log("PASS C7: empty top-level message falls through to the nested message with zero coercions")
+
+    let emptyFallbackCoercions = 0
+    const emptyBoth = {
+      message: "",
+      data: { message: "" },
+      toString() {
+        emptyFallbackCoercions++
+        return "empty messages custom diagnostic"
+      },
+    }
+    const requireEmptyFallback = (message) => {
+      assert.equal(message(emptyBoth), "empty messages custom diagnostic")
+      assert.equal(emptyFallbackCoercions, 1)
+    }
+    requireEmptyFallback(errorMessage)
+    console.log("PASS C7: empty top-level and nested messages fall through to custom coercion exactly once")
+
+    const requireEmptyFormat = (format) => assert.equal(format({}), "Error (no message)")
+    const opaqueCustom = { toString() { return "ResolveMessage: Cannot resolve module" } }
+    const requireOpaqueCustom = (format) => assert.equal(format(opaqueCustom), "ResolveMessage: Cannot resolve module")
+    requireEmptyFormat(errorFormat)
+    requireEmptyFormat((error) => errorData(error).formatted)
+    requireOpaqueCustom(errorFormat)
+    requireOpaqueCustom((error) => errorData(error).formatted)
+    console.log("PASS C6: empty-object and opaque custom formatted diagnostics remain byte-exact")
+
     const custom = { code: "E_CUSTOM", toString() { return "custom diagnostic" } }
     assert.equal(errorMessage(custom), "custom diagnostic")
     assert.equal(errorFormat(custom), "{\n  \"code\": \"E_CUSTOM\"\n}")
@@ -203,6 +244,28 @@ sandbox_status=0
       })
       assert.equal(primitiveCoercions, 1)
       console.log("PASS C7 in-memory negative control: a toString-only guard fails the exact Symbol.toPrimitive oracle")
+
+      const changedEmptyFormat = (error) => errorFormat(error).replace("Error (no message)", "Object (no message)")
+      assert.throws(() => requireEmptyFormat(changedEmptyFormat), {
+        code: "ERR_ASSERTION", actual: "Object (no message)", expected: "Error (no message)",
+      })
+      const truncatedOpaqueFormat = (error) => errorFormat(error).replace("ResolveMessage: Cannot resolve module", "ResolveMessage")
+      assert.throws(() => requireOpaqueCustom(truncatedOpaqueFormat), {
+        code: "ERR_ASSERTION", actual: "ResolveMessage", expected: "ResolveMessage: Cannot resolve module",
+      })
+      console.log("PASS C6 in-memory negative controls: changed empty prefix and truncated opaque format fail the exact oracles")
+
+      const acceptsEmptyTop = (error) => typeof error.message === "string" ? error.message : errorMessage(error)
+      assert.throws(() => requireEmptyTop(acceptsEmptyTop), {
+        code: "ERR_ASSERTION", actual: "", expected: "nested diagnostic",
+      })
+      const acceptsEmptyNested = (error) => typeof error.data?.message === "string" ? error.data.message : errorMessage(error)
+      assert.throws(() => requireEmptyFallback(acceptsEmptyNested), {
+        code: "ERR_ASSERTION", actual: "", expected: "empty messages custom diagnostic",
+      })
+      assert.equal(emptyTopCoercions, 0)
+      assert.equal(emptyFallbackCoercions, 1)
+      console.log("PASS C7 in-memory negative controls: accepting empty top-level or nested messages fails the exact oracles")
     }
 
     const cause = new TypeError("inner diagnostic")
