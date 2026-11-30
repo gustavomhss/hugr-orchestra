@@ -89,6 +89,37 @@ test("the empty Trees ledger measures the declared cache only on explicit reques
   }
 })
 
+test("changing servers retires the old disk read and requests only the new server's cache", async () => {
+  const app = await mount()
+  const makeDisk = (name: string) => ({
+    instanceID: name,
+    readAt: 3_000,
+    source: "node.fs.lstat",
+    roots: [{ id: "cache", path: "/fixture/" + name }],
+  })
+  try {
+    await until("manual Cache reading shortcut", () => text(app.panel()).includes("Read cache usage"))
+    app.holdDisk()
+    app.button("Read cache usage").click()
+    await until("first server disk POST", () => app.pendingDisk.length === 1)
+    ;(await app.call(0, "GET", cachePath)).respond(snapshot({ records: [] }))
+    app.switchServer("second")
+    await until("second server cached disk GET", () => app.pendingDisk.length === 2)
+    const [oldRead, currentRead] = app.pendingDisk
+    expect(oldRead!.request.signal.aborted).toBe(true)
+    expect(oldRead!.url.hostname).toBe("first.test")
+    expect(currentRead!.url.hostname).toBe("second.test")
+    expect(app.diskCalls).toEqual(["POST /api/activity/disk/cache/read", "GET /api/activity/disk"])
+    currentRead!.respond(makeDisk("current-cache"))
+    oldRead!.respond(makeDisk("retired-cache"))
+    ;(await app.call(1, "GET", cachePath)).respond(snapshot({ records: [] }))
+    await until("current server root", () => !!row(app.panel(), "current-cache"))
+    expect(row(app.panel(), "retired-cache")).toBeUndefined()
+  } finally {
+    app.dispose()
+  }
+})
+
 test("partial declared cache readings show observed bytes in the table and preserve the complete total", async () => {
   const app = await mount()
   const path = "/fixture/orchestra-cache"

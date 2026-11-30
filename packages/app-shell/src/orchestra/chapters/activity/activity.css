@@ -53,6 +53,24 @@
   margin: 0;
 }
 
+[data-mx-page="activity"] .activity-technical {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-sm);
+}
+
+[data-mx-page="activity"] .activity-coverage {
+  margin-block: 10px 16px;
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-sm);
+}
+
+[data-mx-page="activity"] .activity-coverage summary {
+  cursor: pointer;
+}
+
 [data-mx-page="activity"] .activity-table-scroll {
   overflow-x: auto;
   border: 1px solid var(--mx-line);
@@ -115,6 +133,16 @@
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+[data-mx-page="activity"] .activity-table td.activity-footprint {
+  white-space: normal;
+  min-inline-size: 16ch;
+}
+
+[data-mx-page="activity"] .activity-footprint .mx-note {
+  display: block;
+  overflow-wrap: anywhere;
 }
 
 [data-mx-page="activity"] .activity-worktree-attempt {

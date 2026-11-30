@@ -1,5 +1,5 @@
 import type { ActivityMonitor } from "@orchestra/schema/activity-monitor"
-import { For, Show, createMemo, onCleanup, onMount } from "solid-js"
+import { For, Show, createEffect, createMemo, createSignal, on, onCleanup } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useLanguage } from "@/context/language"
 import { useServerSDK } from "@/context/server-sdk"
@@ -18,68 +18,78 @@ export function ActivityDisk(props: { rootID: ActivityMonitor.DiskRootID; query:
     attemptAnchor: undefined as number | undefined,
     now: performance.now(),
   })
-  const controller = new AbortController()
+  const [read, setRead] = createSignal<() => Promise<void>>()
+  let measureOnEntry = props.measureOnMount === true
   const root = createMemo(() => state.snapshot?.roots.find((row) => row.id === props.rootID))
   const matches = createMemo(() => root()?.path.toLowerCase().includes(props.query.trim().toLowerCase()))
   const age = (anchor: number | undefined) =>
     anchor === undefined
       ? language.t("orchestra.monitor.unread")
       : language.t("orchestra.monitor.seconds", { count: Math.floor((state.now - anchor) / 1000) })
-  async function refresh(measure: boolean) {
-    if (state.busy || controller.signal.aborted) return
-    setState("busy", true)
-    await sdk()
-      .ready.then(() =>
-        measure
-          ? sdk().orchestra.activity.readDisk({ rootID: props.rootID }, { signal: controller.signal })
-          : sdk().orchestra.activity.disk({ signal: controller.signal }),
-      )
-      .then(
-        (snapshot) => {
-          if (controller.signal.aborted) return
-          const now = Math.max(state.now, performance.now())
-          const next = snapshot.roots.find((row) => row.id === props.rootID)
-          const previous = root()
-          const sameRoot = snapshot.instanceID === state.snapshot?.instanceID && next?.path === previous?.path
-          const clock = { readAt: snapshot.readAt, receivedAt: now }
-          setState({
-            snapshot,
-            logicalAnchor: sampleAnchor(
-              next?.logical,
-              previous?.logical,
-              sameRoot ? state.logicalAnchor : undefined,
-              clock,
-            ),
-            attemptAnchor: sampleAnchor(
-              next?.attempt,
-              previous?.attempt,
-              sameRoot ? state.attemptAnchor : undefined,
-              clock,
-            ),
-            now,
-            failed: false,
-          })
-        },
-        (error: unknown) => {
-          if (controller.signal.aborted) return
-          console.error("[activity] disk reading failed", error)
-          setState("failed", true)
-        },
-      )
-    if (!controller.signal.aborted) setState("busy", false)
-  }
-  onMount(() => {
-    void refresh(props.measureOnMount === true)
+  createEffect(on(sdk, (client) => {
+    const controller = new AbortController()
+    const stale = () => controller.signal.aborted || sdk() !== client
+    setState({ snapshot: undefined, busy: false, failed: false, logicalAnchor: undefined, attemptAnchor: undefined, now: performance.now() })
+    async function refresh(measure: boolean) {
+      if (state.busy || stale()) return
+      setState("busy", true)
+      await client
+        .ready.then(() => {
+          if (stale()) return
+          return measure
+            ? client.orchestra.activity.readDisk({ rootID: props.rootID }, { signal: controller.signal })
+            : client.orchestra.activity.disk({ signal: controller.signal })
+        })
+        .then(
+          (snapshot) => {
+            if (stale() || !snapshot) return
+            const now = Math.max(state.now, performance.now())
+            const next = snapshot.roots.find((row) => row.id === props.rootID)
+            const previous = root()
+            const sameRoot = snapshot.instanceID === state.snapshot?.instanceID && next?.path === previous?.path
+            const clock = { readAt: snapshot.readAt, receivedAt: now }
+            setState({
+              snapshot,
+              logicalAnchor: sampleAnchor(
+                next?.logical,
+                previous?.logical,
+                sameRoot ? state.logicalAnchor : undefined,
+                clock,
+              ),
+              attemptAnchor: sampleAnchor(
+                next?.attempt,
+                previous?.attempt,
+                sameRoot ? state.attemptAnchor : undefined,
+                clock,
+              ),
+              now,
+              failed: false,
+            })
+          },
+          (error: unknown) => {
+            if (stale()) return
+            console.error("[activity] disk reading failed", error)
+            setState("failed", true)
+          },
+        )
+      if (!stale()) setState("busy", false)
+    }
+    const initialRead = measureOnEntry
+    measureOnEntry = false
+    setRead(() => () => refresh(true))
+    void refresh(initialRead)
     const tick = setInterval(() => setState("now", performance.now()), 1000)
-    onCleanup(() => clearInterval(tick))
-  })
-  onCleanup(() => controller.abort())
+    onCleanup(() => {
+      controller.abort()
+      clearInterval(tick)
+    })
+  }))
 
   return (
     <div aria-busy={state.busy}>
       <div class="activity-section-heading">
         <p class="mx-note">{language.t("orchestra.monitor.diskSource")}</p>
-        <button type="button" class="mx-btn" disabled={state.busy} onClick={() => void refresh(true)}>
+        <button type="button" class="mx-btn" disabled={state.busy} onClick={() => void read()?.()}>
           {language.t("orchestra.monitor.measureDisk")}
         </button>
       </div>
@@ -89,7 +99,11 @@ export function ActivityDisk(props: { rootID: ActivityMonitor.DiskRootID; query:
         </p>
       </Show>
       <p class="mx-note">{language.t("orchestra.monitor.diskLimit")}</p>
-      <Show when={root()} fallback={<p role="status">{language.t("orchestra.monitor.unread")}</p>}>
+      <Show when={root()} fallback={
+        <Show when={!state.failed}>
+          <p role="status">{language.t(state.snapshot ? "orchestra.monitor.diskRootMissing" : "orchestra.monitor.diskLoading")}</p>
+        </Show>
+      }>
         {(row) => (
           <>
             <p class="mx-note" role="status">

@@ -10,7 +10,8 @@ import { bytes } from "@/orchestra/actions/format"
 import { readingAge } from "./reading"
 import { applySnapshot } from "./snapshot"
 
-const columns = ["process", "owner", "state", "pid", "supervisorID", "members", "footprint", "memoryLimit", "age"] as const
+const columns = ["process", "state", "owner", "members", "footprint"] as const
+const technicalColumns = ["pid", "supervisorID", "memoryLimit", "age"] as const
 
 export function ActivityTrees(props: { query: string; onReadCache?: () => void }) {
   const language = useLanguage()
@@ -22,6 +23,7 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
     busy: false,
     failure: undefined as "snapshot" | "inspection" | undefined,
     stopping: false,
+    technical: false,
     queryAvailability: undefined as { scope: string; available: boolean } | undefined,
     queryResult: undefined as "submitted" | "refused" | "outcome-unknown" | "unavailable" | undefined,
     stopResult: undefined as { scope: string; uncertain: boolean } | undefined,
@@ -37,14 +39,18 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
     } | undefined,
   })
   const controller = new AbortController()
+  let reads = new AbortController()
   let freezeRead = 0
   let availabilityRead = 0
   let firstSnapshot = true
   let cpuFollowup: ReturnType<typeof setTimeout> | undefined
   createEffect(on(sdk, () => {
+    reads.abort()
+    reads = new AbortController()
     clearTimeout(cpuFollowup)
     firstSnapshot = true
-    setState({ snapshot: undefined, failure: undefined })
+    setState({ snapshot: undefined, busy: false, failure: undefined })
+    void refresh()
   }, { defer: true }))
   const age = (sampledAt: number | undefined) => {
     const value = readingAge({
@@ -192,18 +198,21 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
   }
 
   async function refresh(recordID?: string) {
-    if (state.busy || controller.signal.aborted) return
+    const signal = reads.signal
     const client = sdk()
+    const stale = () => signal.aborted || sdk() !== client
+    if (state.busy || stale()) return
     setState("busy", true)
     await client
-      .ready.then(() =>
-        recordID
-          ? client.orchestra.activity.inspect({ recordID }, { signal: controller.signal })
-          : client.orchestra.activity.snapshot({ signal: controller.signal }),
-      )
+      .ready.then(() => {
+        if (stale()) return
+        return recordID
+          ? client.orchestra.activity.inspect({ recordID }, { signal })
+          : client.orchestra.activity.snapshot({ signal })
+      })
       .then(
         (snapshot) => {
-          if (controller.signal.aborted || sdk() !== client) return
+          if (stale() || !snapshot) return
           const receivedAt = performance.now()
           setState(applySnapshot(snapshot))
           setState({ failure: undefined, receivedAt, now: receivedAt })
@@ -212,16 +221,16 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
           if (snapshot.cpu || document.hidden) return
           // The server needs at least 250 ms between cumulative CPU samples.
           cpuFollowup = setTimeout(() => {
-            if (!document.hidden && sdk() === client && !state.snapshot?.cpu) void refresh()
+            if (!document.hidden && !stale() && !state.snapshot?.cpu) void refresh()
           }, 350)
         },
         (error: unknown) => {
-          if (controller.signal.aborted || sdk() !== client) return
+          if (stale()) return
           console.error("[activity] process snapshot read failed", error)
           setState("failure", recordID ? "inspection" : "snapshot")
         },
       )
-    if (!controller.signal.aborted) setState("busy", false)
+    if (!stale()) setState("busy", false)
   }
 
   onMount(() => {
@@ -240,13 +249,17 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
   })
   onCleanup(() => {
     clearTimeout(cpuFollowup)
+    reads.abort()
     controller.abort()
   })
 
   return (
     <div aria-busy={state.busy}>
       <div class="activity-section-heading">
-        <p class="mx-note">{language.t("orchestra.monitor.processSource")}</p>
+        <label class="activity-technical">
+          <input type="checkbox" checked={state.technical} onChange={(event) => setState("technical", event.currentTarget.checked)} />
+          {language.t("orchestra.monitor.technicalColumns")}
+        </label>
         <Show when={queryAvailable()}>
           <button type="button" class="mx-btn" disabled={state.busy || state.stopping || !props.query.trim() || /^\d+$/.test(props.query.trim())} onClick={() => void stopQuery()}>
             {language.t("orchestra.monitor.stopQuery")}
@@ -289,7 +302,13 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
           )}
         </Show>
       </div>
-      <p class="mx-note">{language.t("orchestra.monitor.processCoverage")}</p>
+      <details class="activity-coverage">
+        <summary>{language.t("orchestra.monitor.coverageTitle")}</summary>
+        <p>{language.t("orchestra.monitor.processSource")}</p>
+        <p>{language.t("orchestra.monitor.processCoverage")}</p>
+        <p>{language.t("orchestra.monitor.rssAccounting")}</p>
+        <p>{language.t("orchestra.monitor.pressureUnread")}</p>
+      </details>
       <Show
         when={state.snapshot}
         fallback={
@@ -326,6 +345,11 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
                   <For each={columns}>
                     {(column) => <th scope="col">{language.t(`orchestra.monitor.${column}`)}</th>}
                   </For>
+                  <Show when={state.technical}>
+                    <For each={technicalColumns}>
+                      {(column) => <th scope="col">{language.t(`orchestra.monitor.${column}`)}</th>}
+                    </For>
+                  </Show>
                 </tr>
               </thead>
               <tbody>
@@ -388,14 +412,8 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
                           </ul>
                         </details>
                       </td>
-                      <td>{row.owner}</td>
                       <td>{language.t(stateKeys[row.state])}</td>
-                      <td>
-                        <code>{row.pid}</code>
-                      </td>
-                      <td>
-                        <code>{row.supervisorID ?? language.t("orchestra.monitor.unread")}</code>
-                      </td>
+                      <td>{row.owner}</td>
                       <td>
                         <div class="activity-member-reading">
                           <Show when={row.members !== undefined}>
@@ -417,32 +435,40 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
                           </Show>
                         </div>
                       </td>
-                      <td>
-                        <Show when={row.footprint} fallback={language.t("orchestra.monitor.unread")}>
+                      <td class="activity-footprint">
+                        <Show when={row.footprint} fallback={language.t(
+                          row.supervisorID && row.members === undefined && !row.inspectionFailed
+                            ? "orchestra.monitor.footprintBeforeReading"
+                            : "orchestra.monitor.footprintMissing",
+                        )}>
                           {(footprint) => (
                             <>
-                              <span>{bytes(footprint().bytes)}</span>{" "}
+                              <span>{bytes(footprint().bytes)}</span>
                               <span class="mx-note">{footprint().source} · {language.t("orchestra.monitor.footprintAge", { age: age(footprint().sampledAt) })}</span>
                             </>
                           )}
                         </Show>
                       </td>
-                      <td>
-                        <Show when={row.memoryLimit} fallback={language.t("orchestra.monitor.unread")}>
-                          {(limit) => (
-                            <div role="status" aria-label={language.t("orchestra.monitor.memoryLimitLabel")}>
-                              <div>{language.t("orchestra.monitor.memoryLimitValue", {
-                                rss: limit().rssBytes, limit: limit().limitBytes,
-                              })}</div>
-                              <div class="mx-note">
-                                {language.t("orchestra.monitor.memoryLimitSampledAt", { timestamp: limit().sampledAt })}
+                      <Show when={state.technical}>
+                        <td><code>{row.pid}</code></td>
+                        <td><code>{row.supervisorID ?? language.t("orchestra.monitor.unread")}</code></td>
+                        <td>
+                          <Show when={row.memoryLimit} fallback={language.t("orchestra.monitor.unread")}>
+                            {(limit) => (
+                              <div role="status" aria-label={language.t("orchestra.monitor.memoryLimitLabel")}>
+                                <div>{language.t("orchestra.monitor.memoryLimitValue", {
+                                  rss: limit().rssBytes, limit: limit().limitBytes,
+                                })}</div>
+                                <div class="mx-note">
+                                  {language.t("orchestra.monitor.memoryLimitSampledAt", { timestamp: limit().sampledAt })}
+                                </div>
+                                <div class="mx-note">{language.t("orchestra.monitor.memoryLimitSource")}</div>
                               </div>
-                              <div class="mx-note">{language.t("orchestra.monitor.memoryLimitSource")}</div>
-                            </div>
-                          )}
-                        </Show>
-                      </td>
-                      <td>{age(row.sampledAt)}</td>
+                            )}
+                          </Show>
+                        </td>
+                        <td>{age(row.sampledAt)}</td>
+                      </Show>
                     </tr>
                   )}
                 </For>
@@ -451,9 +477,7 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
           </div>
         </Show>
       </Show>
-      <p class="mx-note">{language.t("orchestra.monitor.rssAccounting")}</p>
       <p class="mx-note">{language.t("orchestra.monitor.inspectionHint")}</p>
-      <p class="mx-note">{language.t("orchestra.monitor.pressureUnread")}</p>
     </div>
   )
 }

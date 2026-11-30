@@ -67,6 +67,8 @@ export async function mount(initialLocale: Locale = "en") {
   const host = document.body.appendChild(document.createElement("div"))
   const calls: ReturnType<typeof intercepted>[] = []
   const diskCalls: string[] = []
+  const pendingDisk: ReturnType<typeof intercepted>[] = []
+  let holdDisk = false
   const unexpected: string[] = []
   let cacheRoot: ActivityMonitor.DiskSnapshot["roots"][number] = {
     id: "cache", path: "/fixture/orchestra-cache", logical: { bytes: 321, sampledAt: 1_000 },
@@ -81,6 +83,12 @@ export async function mount(initialLocale: Locale = "en") {
       ) {
         const call = intercepted(request)
         calls.push(call)
+        return call.response
+      }
+      if (holdDisk && (pathname === "/api/activity/disk" || pathname === "/api/activity/disk/cache/read")) {
+        diskCalls.push(request.method + " " + pathname)
+        const call = intercepted(request)
+        pendingDisk.push(call)
         return call.response
       }
       if (pathname === "/api/activity/disk" && request.method === "GET") {
@@ -161,6 +169,8 @@ export async function mount(initialLocale: Locale = "en") {
     host,
     calls,
     diskCalls,
+    pendingDisk,
+    holdDisk() { holdDisk = true },
     panel,
     tabs,
     setCacheRoot(root: ActivityMonitor.DiskSnapshot["roots"][number]) {
@@ -195,7 +205,7 @@ export async function mount(initialLocale: Locale = "en") {
     dispose() {
       dispose()
       host.remove()
-      for (const call of calls) call.respond({ message: "Fixture disposed" }, 503)
+      for (const call of [...calls, ...pendingDisk]) call.respond({ message: "Fixture disposed" }, 503)
       for (const [key, value] of storage) {
         if (value === null) localStorage.removeItem(key)
         else localStorage.setItem(key, value)
