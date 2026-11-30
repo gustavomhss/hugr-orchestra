@@ -310,6 +310,11 @@ for (const scheme of ["dark", "light"] as const) {
     await expectDialogReturn(page, prepare, ["Cancel"], false)
     await prepare.focus()
     await page.keyboard.press("Enter")
+    const append = page.getByRole("dialog")
+    // Wait for the dialog's initial focus before navigating to its confirmation.
+    await expect(append.getByRole("button", { name: "Cancel", exact: true })).toBeFocused()
+    await page.keyboard.press("Tab")
+    await expect(append.getByRole("button", { name: "Add to draft", exact: true })).toBeFocused()
     // Closing schedules focus restoration for the next frame, and the dialog leaves the DOM at once, so no
     // element marks the moment it has run. A frame callback queued after the confirm's click handlers runs
     // after that restoration and reports where focus settled.
@@ -323,7 +328,7 @@ for (const scheme of ["dark", "light"] as const) {
           ),
         ),
     )
-    await page.getByRole("dialog").getByRole("button", { name: "Add to draft", exact: true }).press("Enter")
+    await page.keyboard.press("Enter")
     await expect(editor(page)).toContainText("Prepare a pull request")
     expect(await settled, "Add to draft leaves focus in the composer").toBe("prompt-input")
     await expect(editor(page)).toBeFocused()
