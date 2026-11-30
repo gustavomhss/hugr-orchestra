@@ -176,6 +176,7 @@ jq -e --arg head "$head" --arg tree "$(git -C "$repo" rev-parse "$preceding^{tre
     staleRefusal:"Checkout tree does not match the manifest",missingStoresUncreated:["authoring","native"],
     storeOpenTrace:.manifestControl.storeOpenTrace}
 ' "$fixture/full.json" >/dev/null
+printf '%s\n' 'PASS: C20 verifies both canonical handoff mirrors and rejects their one-field mutations.'
 
 for incomplete in sprint session binding duplicate substitution unarchived; do
   if SOL_RECEIPT_CONTROL_MODE=$incomplete bash "$driver" "${args[@]}" > "$fixture/incomplete.json" 2> "$fixture/incomplete.log"; then
@@ -223,6 +224,7 @@ for incomplete in catalog-success-omitted catalog-success-wrong-call binding-lab
   esac
   grep -Fxq "$expected" "$fixture/partial.log"
 done
+printf '%s\n' 'PASS: C1 refuses incomplete native catalog success and reversed-binding receipts.'
 for stale in head tree; do
   for store in authoring native; do
     if SOL_RECEIPT_CONTROL_MODE=open-$stale-$store bash "$driver" "${args[@]}" \
@@ -234,6 +236,7 @@ for stale in head tree; do
     grep -Fq 'Expected stale manifest refusal with zero store-open attempts:' "$fixture/open.log"
   done
 done
+printf '%s\n' 'PASS: C12 proves zero store-open attempts for stale HEAD and tree with traced read-only missing-store controls.'
 if SOL_RECEIPT_CONTROL_VISIT="$fixture/verifier-visited" bash "$driver" "$fixture/manifest.json" "$older" \
   "$fixture/missing-authoring" "$fixture/missing-native.sqlite" plan-control ses_receipt_control \
   > "$fixture/older.json" 2> "$fixture/older.log"; then
