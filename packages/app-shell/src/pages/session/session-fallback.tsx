@@ -32,7 +32,7 @@ export function SessionErrorFallback(props: {
   }
   if (isCurrentSessionNotFoundError(props.error, props.sessionID)) {
     return (
-      <div data-session-fallback="not-found" class="flex-1 min-h-0 overflow-hidden">
+      <div data-session-fallback="not-found" class="relative z-[1] flex-1 min-h-0 overflow-hidden">
         <div class="h-full px-6 pb-42 -mt-4 flex flex-col items-center justify-center text-center gap-4">
           <div class="flex flex-col items-center gap-2">
             <div class="text-16-medium text-v2-text-text-base max-w-md">{language.t("session.error.notFound")}</div>
@@ -61,7 +61,7 @@ export function SessionErrorFallback(props: {
   if (props.onRetry) {
     console.error("Failed to load session", props.error)
     return (
-      <div class="flex-1 min-h-0 overflow-hidden">
+      <div class="relative z-[1] flex-1 min-h-0 overflow-hidden">
         <div role="alert" class="h-full px-6 pb-42 -mt-4 flex flex-col items-center justify-center text-center gap-4">
           <div class="flex flex-col items-center gap-2">
             <div class="text-16-medium text-v2-text-text-base max-w-md">
@@ -90,7 +90,7 @@ export function SessionLoading() {
     <div
       role="status"
       data-session-layout="loading"
-      class="size-full flex-1 min-h-0 flex items-center justify-center gap-2 text-13-regular text-v2-text-text-muted"
+      class="relative z-[1] size-full flex-1 min-h-0 flex items-center justify-center gap-2 text-13-regular text-v2-text-text-muted"
     >
       <Spinner class="size-4" />
       <span>{language.t("common.loading")}</span>

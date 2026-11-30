@@ -76,6 +76,7 @@ async function textOnGlass(page: Page, labels: Locator[]) {
           text: element.textContent,
           color: css.color,
           opacity,
+          bounds: { left: box.left, top: box.top, right: box.right, bottom: box.bottom },
           left: box.left + (parseFloat(css.paddingLeft) > 1 ? 1 : -2),
           right: box.right + (parseFloat(css.paddingRight) > 1 ? -1 : 2),
           y: box.top + box.height / 2,
@@ -83,9 +84,9 @@ async function textOnGlass(page: Page, labels: Locator[]) {
       }),
     ),
   )
-  // Transparent glass sits over a photograph: sample its actually painted background beside each label.
+  // Read both the background and visible glyph pixels. CSS ink alone cannot detect glass painted over the text.
   const screenshot = await page.screenshot({ animations: "disabled", scale: "css" })
-  const backgrounds = await page.evaluate(
+  const painted = await page.evaluate(
     async ({ source, samples }) => {
       const image = new Image()
       image.src = source
@@ -95,8 +96,8 @@ async function textOnGlass(page: Page, labels: Locator[]) {
       canvas.height = image.naturalHeight
       const context = canvas.getContext("2d")!
       context.drawImage(image, 0, 0)
-      return samples.map((sample) =>
-        [Math.floor(sample.left), Math.ceil(sample.right)].map((x) => {
+      return samples.map((sample) => {
+        const backgrounds = [Math.floor(sample.left), Math.ceil(sample.right)].map((x) => {
           const pixel = context.getImageData(
             Math.max(0, Math.min(canvas.width - 1, x)),
             Math.floor(sample.y),
@@ -104,19 +105,35 @@ async function textOnGlass(page: Page, labels: Locator[]) {
             1,
           ).data
           return `rgba(${pixel[0]}, ${pixel[1]}, ${pixel[2]}, ${pixel[3] / 255})`
-        }),
-      )
+        })
+        const left = Math.max(0, Math.floor(sample.bounds.left))
+        const top = Math.max(0, Math.floor(sample.bounds.top))
+        const width = Math.min(canvas.width, Math.ceil(sample.bounds.right)) - left
+        const height = Math.min(canvas.height, Math.ceil(sample.bounds.bottom)) - top
+        const pixels = context.getImageData(left, top, width, height).data
+        const colors = new Set<number>()
+        for (let index = 0; index < pixels.length; index += 4)
+          colors.add((pixels[index] << 16) | (pixels[index + 1] << 8) | pixels[index + 2])
+        return {
+          backgrounds,
+          ink: [...colors].map((color) => ({ r: color >> 16, g: (color >> 8) & 255, b: color & 255, a: 1 })),
+        }
+      })
     },
     { source: `data:image/png;base64,${screenshot.toString("base64")}`, samples },
   )
   return samples.map((sample, index) => {
     const color = parseColor(sample.color)!
-    const ratios = backgrounds[index].map((value) => {
-      const background = parseColor(value)!
+    const backgrounds = painted[index].backgrounds.map((value) => parseColor(value)!)
+    const ratios = backgrounds.map((background) => {
       return contrast(over({ ...color, a: color.a * sample.opacity }, background), background)
     })
     for (const ratio of ratios) expect(ratio, `${sample.text}: readable on painted glass`).toBeGreaterThanOrEqual(4.5)
-    return { ...sample, backgrounds: backgrounds[index], ratios }
+    const ink = painted[index].ink
+      .map((pixel) => ({ pixel, ratio: Math.min(...backgrounds.map((background) => contrast(pixel, background))) }))
+      .reduce((strongest, current) => (current.ratio > strongest.ratio ? current : strongest))
+    expect(ink.ratio, `${sample.text}: actual painted ink stays above the glass`).toBeGreaterThanOrEqual(4.5)
+    return { ...sample, backgrounds: painted[index].backgrounds, ratios, paintedInk: ink }
   })
 }
 
@@ -483,7 +500,13 @@ for (const scheme of ["dark", "light"] as const) {
       expect(tokens[name].value).toMatch(/^-?(?:\d+(?:\.\d+)?|\.\d+)px$/)
       expect(parseFloat(tokens[name].value)).toBe(expected)
     }
-    await capture(page, `current-new-session-typography-${scheme}`, tokens)
+    const project = draft.locator('[data-action="prompt-project"]')
+    await expect(project).toBeEnabled()
+    const context = await textOnGlass(page, [
+      project.getByText("Atlas project", { exact: true }),
+      draft.getByText("main", { exact: true }),
+    ])
+    await capture(page, `current-new-session-typography-${scheme}`, { tokens, context })
     await page.route(
       (url) => url.origin === server && url.pathname === "/api/session/ses_missing_visual",
       (route) =>

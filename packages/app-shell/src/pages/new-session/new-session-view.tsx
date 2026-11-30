@@ -38,7 +38,7 @@ export function NewSessionView(props: {
         data-component="session-new-design"
         class="relative flex flex-1 min-h-0 flex-col overflow-y-auto rounded-[10px] bg-v2-background-bg-deep"
       >
-        <div class="flex flex-1 shrink-0 items-center justify-center px-6 py-8">
+        <div class="relative z-[1] flex flex-1 shrink-0 items-center justify-center px-6 py-8">
           <div class={NEW_SESSION_CONTENT_WIDTH}>
             {/* The HuGR symbol keeps the wordmark's box, so the composer stays where it was. */}
             <div class="flex aspect-[720/129] w-full items-center justify-center">
