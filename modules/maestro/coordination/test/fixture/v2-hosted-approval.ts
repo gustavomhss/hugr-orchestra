@@ -315,7 +315,6 @@ export function withHostedApproval<A, E, R>(use: (fixture: HostedApprovalFixture
     return yield* setup(directory, receipts, globalData, options).pipe(Effect.flatMap(use), Effect.provide(
       options.registeredTools ? host : Layer.mergeAll(
         host,
-        Layer.mock(SkillV2.Service, { list: () => Effect.succeed([]) }),
         Layer.mock(AgentV2.Service, {
           get: (id) => Effect.succeed(id === AgentV2.defaultID ? AgentV2.Info.empty(id) : undefined),
         }),

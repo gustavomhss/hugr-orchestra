@@ -130,6 +130,7 @@ export const toolsLayer = (
       FSUtil.node,
       EventV2.node,
       Relay.node,
+      SkillV2.node,
       // The research tools' own services, exported so a test can charge, read or query them directly.
       Location.node,
       Config.node,
@@ -145,7 +146,6 @@ export const toolsLayer = (
         : Layer.unwrap(worktree.pipe(Effect.map((data) => Global.layerWith({ data }))))],
       [ToolOutputStore.node, ToolOutputStore.nodeWithoutConfig],
       [Config.node, Layer.mock(Config.Service, { entries: () => Effect.succeed(entries) })],
-      [SkillV2.node, Layer.mock(SkillV2.Service, { list: () => Effect.succeed([]) })],
       [GovernanceBackgroundV2.sessionsNode, Layer.succeed(GovernanceBackgroundV2.Sessions, Option.none())],
     ],
   )
