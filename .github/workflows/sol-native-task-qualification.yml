@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: e0790c7a995315b70d37a11e16b3c9eda42d86a3
+          ref: e4f972c3601a1c2ca03d81d340f3636d37cd987b
           fetch-depth: 0
           persist-credentials: false
       - uses: ./.github/actions/setup-bun
@@ -38,8 +38,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = e0790c7a995315b70d37a11e16b3c9eda42d86a3
-          test "$(git rev-parse 'HEAD^{tree}')" = 788cc0303db90b8450c0437cf5abbdf55d7e95c6
+          test "$(git rev-parse HEAD)" = e4f972c3601a1c2ca03d81d340f3636d37cd987b
+          test "$(git rev-parse 'HEAD^{tree}')" = 3acfbe978226d6c5b2ff78a81b51378dbad7d356
           test -z "$(git status --porcelain --untracked-files=all)"
           job=$(gh api "/repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" |
             jq -er --arg runner "$RUNNER_NAME" '[.jobs[] | select(.runner_name==$runner and .runner_group_name=="GitHub Actions" and .name=="qualify" and .status=="in_progress" and (.labels|index("ubuntu-24.04")))] | select(length==1) | .[0].id')
@@ -68,8 +68,8 @@ jobs:
           git=lambda *args:subprocess.check_output(['git',*args])
           head=git('rev-parse','HEAD').decode().strip()
           tree=git('rev-parse','HEAD^{tree}').decode().strip()
-          assert head=='e0790c7a995315b70d37a11e16b3c9eda42d86a3'
-          assert tree=='788cc0303db90b8450c0437cf5abbdf55d7e95c6'
+          assert head=='e4f972c3601a1c2ca03d81d340f3636d37cd987b'
+          assert tree=='3acfbe978226d6c5b2ff78a81b51378dbad7d356'
           assert not git('status','--porcelain','--untracked-files=all')
           entries=git('ls-tree','-r','-z','HEAD')
           count=total=0
@@ -124,7 +124,7 @@ jobs:
           git fetch --no-tags origin e278d7b3bb3d038b500e0a52cc413894f776c242
           bash modules/maestro/coordination/test/fixture/verify-sol-materialization-raw-blobs.sh "$PWD" "$SOL_RUNTIME_PIN" "$PWD" e278d7b3bb3d038b500e0a52cc413894f776c242 2c978cc5085228cfe3df11927fcc0bf190cef004 evt_maestro_plan_revision_f2e4aea9da4a017fd30843954b89531cb8b48824c3577cc5607d2d99289aa467 ses_ddcdd167effe1eV28PIu3oGtEJ
         env:
-          SOL_RUNTIME_PIN: e0790c7a995315b70d37a11e16b3c9eda42d86a3
+          SOL_RUNTIME_PIN: e4f972c3601a1c2ca03d81d340f3636d37cd987b
       - name: Verify exact diagnostic script on original baseline
         if: ${{ !cancelled() }}
         shell: bash
