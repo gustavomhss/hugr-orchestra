@@ -12,6 +12,8 @@ import { ATLAS_OWNERSHIP_COPY, ATLAS_OWNERSHIP_COPY_BR } from "./atlas-ownership
 import { ATLAS_REVIEW_COPY, ATLAS_REVIEW_COPY_BR } from "./atlas-review"
 import { ATLAS_SHEETS_COPY, ATLAS_SHEETS_COPY_BR } from "./atlas-sheets"
 import { ATLAS_UNIT_COPY, ATLAS_UNIT_COPY_BR } from "./atlas-unit"
+import { ATLAS_V2_COPY, ATLAS_V2_COPY_BR } from "./atlas-v2"
+import { ATLAS_WORKSPACE_COPY, ATLAS_WORKSPACE_COPY_BR } from "./atlas-workspace"
 
 // Copy owned by the Atlas chapter. Each part keeps its keys in its own atlas-<part>.ts file, spread here.
 export const ATLAS_COPY = {
@@ -30,6 +32,8 @@ export const ATLAS_COPY = {
   ...ATLAS_HOW_COPY,
   ...ATLAS_MEMORY_COPY,
   ...ATLAS_SHEETS_COPY,
+  ...ATLAS_V2_COPY,
+  ...ATLAS_WORKSPACE_COPY,
 }
 
 export const ATLAS_COPY_BR: Record<keyof typeof ATLAS_COPY, string> = {
@@ -48,4 +52,6 @@ export const ATLAS_COPY_BR: Record<keyof typeof ATLAS_COPY, string> = {
   ...ATLAS_HOW_COPY_BR,
   ...ATLAS_MEMORY_COPY_BR,
   ...ATLAS_SHEETS_COPY_BR,
+  ...ATLAS_V2_COPY_BR,
+  ...ATLAS_WORKSPACE_COPY_BR,
 }

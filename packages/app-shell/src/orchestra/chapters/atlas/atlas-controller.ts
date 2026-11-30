@@ -63,7 +63,7 @@ export function createAtlasController(
     pending: [],
   })
   const requests = new Set<AbortController>()
-  const life = { disposed: false, sequence: 0, accepted: 0, readAt: 0 }
+  const life = { disposed: false, sequence: 0, accepted: 0, readAt: 0, readVersion: 0 }
   let owner: AtlasOwner | undefined
   let read: AbortController | undefined
 
@@ -127,14 +127,17 @@ export function createAtlasController(
     life.accepted = order
     life.readAt = now()
     if (isAtlasEmpty(data)) {
+      life.readVersion++
       warm.write(state.key!, { empty: true })
-      return setState({ snapshot: undefined, review: undefined, empty: true })
+      return setState({ snapshot: undefined, review: undefined, empty: true, reasoning: {}, own: {}, health: undefined })
     }
     const kept = review === undefined || isAtlasEmpty(review) ? undefined : review
     warm.write(state.key!, { snapshot: data, review: kept, empty: false })
+    const changed = !same(state.snapshot, data)
+    if (changed) life.readVersion++
     // An unchanged read keeps the stored objects, so the model built from the snapshot is not rebuilt.
     setState({
-      ...(same(state.snapshot, data) ? {} : { snapshot: data }),
+      ...(changed ? { snapshot: data, reasoning: {}, own: {}, health: undefined } : {}),
       ...(same(state.review, kept) ? {} : { review: kept }),
       empty: false,
     })
@@ -147,18 +150,24 @@ export function createAtlasController(
 
   const reasoning = async (id: string) => {
     if (state.reasoning[id]) return state.reasoning[id]
+    const version = life.readVersion
     const data = await run((transport, signal) => transport.reasoning(id, signal))
+    if (version !== life.readVersion) return
     if (data !== undefined) setState("reasoning", id, data)
     return data
   }
   const own = async (scope: string) => {
     if (state.own[scope]) return state.own[scope]
+    const version = life.readVersion
     const data = await run((transport, signal) => transport.own(scope, signal))
+    if (version !== life.readVersion) return
     if (data !== undefined) setState("own", scope, data)
     return data
   }
   const health = async () => {
+    const version = life.readVersion
     const data = await run((transport, signal) => transport.health(signal))
+    if (version !== life.readVersion) return
     if (data !== undefined) setState("health", data)
     return data
   }
@@ -214,6 +223,7 @@ export function createAtlasController(
       owner = { ...next }
       life.accepted = 0
       life.readAt = 0
+      life.readVersion++
       const key = `${next.server}\0${pathKey(next.directory)}`
       // A directory read before shows its last snapshot while the fresh read runs.
       const held = warm.read(key)
@@ -240,7 +250,7 @@ export function createAtlasController(
   }
 }
 
-// The snapshot carries no revision that covers all of its content, so reads compare serialized. Each object is
+// Compare all snapshot content, including the compound read manifest when the backend supplies it. Each object is
 // serialized once: a read adopted into the store is compared next time by its remembered text. The store only
 // ever replaces these objects whole, so the remembered text cannot go stale.
 const serialized = new WeakMap<object, string | undefined>()

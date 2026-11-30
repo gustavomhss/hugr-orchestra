@@ -1,6 +1,6 @@
 import { useLocation, useNavigate } from "@solidjs/router"
 import { makeEventListener } from "@solid-primitives/event-listener"
-import { createMemo, createResource, Match, onCleanup, Show, Switch } from "solid-js"
+import { createMemo, createResource, lazy, Match, onCleanup, Show, Switch } from "solid-js"
 import { createStore } from "solid-js/store"
 import { Dynamic } from "solid-js/web"
 import { useLanguage } from "@/context/language"
@@ -28,6 +28,9 @@ import { AtlasSheetHost } from "./sheets/host"
 import { AtlasSetup } from "./views/setup"
 import { GenesisKnowledgeOnly } from "./views/genesis-knowledge"
 import { atlasInspector, atlasViews } from "./views"
+import { AtlasNavigation } from "./v2/navigation"
+
+const AtlasWorkspace = lazy(() => import("./v2/workspace"))
 
 // The Atlas chapter (D7): the sub-navigation rail, the main view chosen by the URL, the fact inspector, the toast.
 export default function AtlasPage(props: ChapterPageProps) {
@@ -37,6 +40,8 @@ export default function AtlasPage(props: ChapterPageProps) {
   const location = useLocation()
   const navigate = useNavigate()
   const route = createMemo(() => parseAtlasRoute(location.pathname, location.search))
+  const v2 = () => route().query.experience === "2"
+  const workspace = () => v2() && ["explore", "unit", "ownership", "facts", "queries"].includes(route().view)
   const controller = createAtlasController((error) => {
     if (error instanceof AtlasAPIError)
       return {
@@ -102,7 +107,8 @@ export default function AtlasPage(props: ChapterPageProps) {
     },
     go,
     setQuery: (patch, replace) => go(withQuery(route(), patch), replace),
-    open: (key) => go(route().view === "fact" ? atlasHref("fact", key) : withQuery(route(), { fact: key, why: undefined })),
+    open: (key) =>
+      go(route().view === "fact" ? atlasHref("fact", key) : withQuery(route(), { fact: key, why: undefined })),
     close: () => {
       const key = route().query.fact
       go(withQuery(route(), { fact: undefined, why: undefined }))
@@ -124,7 +130,7 @@ export default function AtlasPage(props: ChapterPageProps) {
   const inspected = () => {
     const key = route().query.fact
     const current = model()
-    if (!key || !current || !current.byKey[key] || route().view === "fact" || !atlasInspector) return
+    if (workspace() || !key || !current || !current.byKey[key] || route().view === "fact" || !atlasInspector) return
     return { key, model: current }
   }
   // The store banner: a store in git serves only machine-proven facts and refuses writes (mock app.js:60).
@@ -135,13 +141,26 @@ export default function AtlasPage(props: ChapterPageProps) {
 
   return (
     <AtlasContext.Provider value={value}>
-      <div class="atlas-scope wf-scope atlas-workbench" data-component="orchestra-atlas">
-        <AtlasRail />
-        <main ref={(element) => (elements.main = element)} class="atlas-main" classList={{ flush: frame.flush }} tabindex="-1">
+      <div
+        class="atlas-scope wf-scope atlas-workbench"
+        classList={{ "atw-frame": v2() }}
+        data-component="orchestra-atlas"
+      >
+        <Show when={v2()} fallback={<AtlasRail />}>
+          <AtlasNavigation route={route()} model={model()} onNavigate={go} />
+        </Show>
+        <main
+          ref={(element) => (elements.main = element)}
+          class="atlas-main"
+          classList={{ flush: frame.flush, "atw-main": v2() }}
+          tabindex="-1"
+        >
           <Show when={banner()}>
             <div class="at-banner warm">
               <Icon name="lock" />
-              <span>{language.t("orchestra.atlas.frame.banner.store", { total: num(model()?.facts.length ?? 0) })}</span>
+              <span>
+                {language.t("orchestra.atlas.frame.banner.store", { total: num(model()?.facts.length ?? 0) })}
+              </span>
               <a
                 class="mx-link"
                 href={atlasHref("overview", "", { show: "health" })}
@@ -188,10 +207,15 @@ export default function AtlasPage(props: ChapterPageProps) {
                 </div>
               </div>
             </Match>
-            <Match when={
-              controller.state.empty && (route().view === "overview" || route().view === "explore") &&
-              (genesisKnowledge.loading || genesisKnowledge()?.kind === "unavailable" || genesisKnowledge()?.kind === "knowledge")
-            }>
+            <Match
+              when={
+                controller.state.empty &&
+                (route().view === "overview" || route().view === "explore") &&
+                (genesisKnowledge.loading ||
+                  genesisKnowledge()?.kind === "unavailable" ||
+                  genesisKnowledge()?.kind === "knowledge")
+              }
+            >
               <GenesisKnowledgeOnly />
             </Match>
             <Match when={controller.state.empty}>
@@ -208,16 +232,25 @@ export default function AtlasPage(props: ChapterPageProps) {
             </Match>
             <Match when={model()}>
               {(current) => (
-                <Show
-                  when={view()}
-                  fallback={
-                    <div class="at-page narrow">
-                      <p class="mx-empty">{language.t("orchestra.atlas.frame.pending")}</p>
+                <>
+                  <Show when={v2()}>
+                    <div class="atw-workspace-host" hidden={!workspace()}>
+                      <AtlasWorkspace route={route()} model={current()} active={workspace()} />
                     </div>
-                  }
-                >
-                  {(component) => <Dynamic component={component()} route={route()} model={current()} />}
-                </Show>
+                  </Show>
+                  <Show when={!workspace()}>
+                    <Show
+                      when={view()}
+                      fallback={
+                        <div class="at-page narrow">
+                          <p class="mx-empty">{language.t("orchestra.atlas.frame.pending")}</p>
+                        </div>
+                      }
+                    >
+                      {(component) => <Dynamic component={component()} route={route()} model={current()} />}
+                    </Show>
+                  </Show>
+                </>
               )}
             </Match>
             <Match when={controller.state.error && !controller.state.loading}>
@@ -239,7 +272,9 @@ export default function AtlasPage(props: ChapterPageProps) {
         <AtlasKeys
           main={() => elements.main}
           blocked={() =>
-            frame.palette !== undefined || frame.shortcuts || !!elements.main?.parentElement?.querySelector("dialog[open]")
+            frame.palette !== undefined ||
+            frame.shortcuts ||
+            !!elements.main?.parentElement?.querySelector("dialog[open]")
           }
         />
         <Show when={frame.palette !== undefined}>
@@ -247,7 +282,8 @@ export default function AtlasPage(props: ChapterPageProps) {
         </Show>
         <Show when={frame.shortcuts}>
           <AtlasShortcuts onClose={() => setFrame("shortcuts", false)} />
-        </Show>      </div>
+        </Show>{" "}
+      </div>
     </AtlasContext.Provider>
   )
 }

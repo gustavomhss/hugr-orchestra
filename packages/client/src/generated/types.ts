@@ -4866,6 +4866,174 @@ export type AtlasSnapshotOutput = {
     | { readonly state: "empty" }
     | {
         readonly state: "ok"
+        readonly readManifest?: {
+          readonly schemaVersion: 1
+          readonly canonicalization: "atlas-read-tuples-v1"
+          readonly manifestId: string
+          readonly projectId: string | null
+          readonly code?: {
+            readonly revision: string | null
+            readonly tree: string | null
+            readonly trackedDigest: string | null
+            readonly mode: "git-index"
+            readonly enumeration: "complete" | "unavailable"
+            readonly workingTreeConsumed: false
+          }
+          readonly index?: {
+            readonly state: "available" | "missing" | "partial" | "unreadable"
+            readonly digest: string
+            readonly sourceRevision: string | null
+            readonly artifacts: ReadonlyArray<{
+              readonly path: string
+              readonly state: "available" | "missing" | "unreadable" | "invalid"
+              readonly digest: string | null
+              readonly bytes: number | null
+            }>
+            readonly extractors: ReadonlyArray<{
+              readonly artifact: string
+              readonly name: string | null
+              readonly version: string | null
+              readonly arguments: ReadonlyArray<string>
+              readonly root: string
+            }>
+          }
+          readonly knowledge?: {
+            readonly projection: {
+              readonly path: string
+              readonly state: "available" | "missing" | "unreadable" | "invalid"
+              readonly digest: string | null
+              readonly bytes: number | null
+              readonly generation: number | null
+              readonly sourceRevision: string | null
+            }
+            readonly staging: {
+              readonly path: string
+              readonly state: "available" | "missing" | "unreadable" | "invalid"
+              readonly digest: string | null
+              readonly bytes: number | null
+              readonly generation: number | null
+              readonly sourceRevision: string | null
+            }
+            readonly casDigest: string
+            readonly casArtifacts: ReadonlyArray<{
+              readonly path: string
+              readonly state: "available" | "missing" | "unreadable" | "invalid"
+              readonly digest: string | null
+              readonly bytes: number | null
+            }>
+            readonly readMode: "inspection"
+          }
+          readonly ownership?: {
+            readonly catalogVersion: string | null
+            readonly catalogProjectId: string | null
+            readonly snapshot: string | null
+            readonly sourceRevision: string | null
+            readonly artifacts: ReadonlyArray<{
+              readonly path: string
+              readonly state: "available" | "missing" | "unreadable" | "invalid"
+              readonly digest: string | null
+              readonly bytes: number | null
+            }>
+            readonly verification: "not-performed"
+          }
+          readonly memory?: {
+            readonly digest: string
+            readonly eventIds: ReadonlyArray<string>
+            readonly orientationEventIds: ReadonlyArray<string>
+            readonly rejected: number
+            readonly unreadable: boolean
+          }
+          readonly policy?: {
+            readonly digest: string
+            readonly artifact: {
+              readonly path: string
+              readonly state: "available" | "missing" | "unreadable" | "invalid"
+              readonly digest: string | null
+              readonly bytes: number | null
+            }
+            readonly accessContextId: string | null
+          }
+          readonly observationDigest: string
+          readonly consistency: {
+            readonly state: "coherent" | "mixed"
+            readonly sources: ReadonlyArray<string>
+            readonly limitations: ReadonlyArray<string>
+          }
+        }
+        readonly readOperation?: {
+          readonly operation: {
+            readonly kind: string
+            readonly scope: string
+            readonly granularity: string
+            readonly relations: ReadonlyArray<string>
+            readonly direction: string
+            readonly maxDepth: number | null
+            readonly quantifier: string | null
+            readonly predicates: JsonValue
+            readonly policy: JsonValue
+          }
+          readonly operationDigest: string
+          readonly manifestId: string
+          readonly cacheKey: string
+        }
+        readonly catalog?: {
+          readonly schemaVersion: 1
+          readonly manifestId: string
+          readonly rootId: "."
+          readonly nodes: ReadonlyArray<{
+            readonly id: string
+            readonly kind: "repo" | "directory" | "file"
+            readonly path: string
+            readonly parentId: string | null
+            readonly label: string
+            readonly tracked: boolean
+            readonly indexed: boolean
+            readonly dependencyId: string | null
+            readonly territoryIndex: number | null
+          }>
+          readonly edges: ReadonlyArray<{
+            readonly from: string
+            readonly to: string
+            readonly relation: "contains" | "depends-on"
+            readonly source: "git-index" | "code-index"
+          }>
+          readonly coverage: {
+            readonly classification: "complete" | "partial" | "unknown"
+            readonly universe: {
+              readonly scope: string
+              readonly revisions: ReadonlyArray<string>
+              readonly granularity: "file"
+              readonly relations: ReadonlyArray<"contains" | "depends-on">
+              readonly enumerated: boolean
+              readonly accessContextId: string | null
+            }
+            readonly extraction: {
+              readonly trackedFiles: number
+              readonly indexedFiles: number
+              readonly unindexedFiles: number
+              readonly unsupportedFiles: number | null
+              readonly failedArtifacts: number
+              readonly unresolvedReferences: number
+              readonly dynamicReferences: number
+              readonly unmappedReferences: number
+              readonly sourceRevisionKnown: boolean
+            }
+            readonly traversal: {
+              readonly direction: "none" | "dependencies" | "dependents"
+              readonly maxDepth: number | null
+              readonly reached: number
+              readonly completed: boolean
+              readonly reason: string | null
+            }
+            readonly presentation: {
+              readonly returned: number
+              readonly aggregated: number
+              readonly omitted: number
+              readonly paginated: boolean
+            }
+            readonly reasons: ReadonlyArray<string>
+          }
+        }
         readonly project: string
         readonly head: string
         readonly builtAt: string

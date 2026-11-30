@@ -27,6 +27,7 @@
     "./agent": "./src/agent.ts",
     "./agent-file": "./src/agent-file.ts",
     "./atlas-knowledge": "./src/atlas-knowledge.ts",
+    "./atlas-read": "./src/atlas-read.ts",
     "./atlas-review": "./src/atlas-review.ts",
     "./atlas-screen": "./src/atlas-screen.ts",
     "./atlas-setup": "./src/atlas-setup.ts",

@@ -122,6 +122,9 @@ export interface AtlasCasAudit {
 
 export interface AtlasSnapshot {
   readonly state: "ok"
+  readonly readManifest: import("./types-read.js").AtlasReadManifest
+  readonly readOperation: import("./types-read.js").AtlasReadOperationIdentity
+  readonly catalog: import("./types-read.js").AtlasCatalog
   /** The repository directory's base name. */
   readonly project: string
   /** HEAD, first 8 characters; "" outside git. */

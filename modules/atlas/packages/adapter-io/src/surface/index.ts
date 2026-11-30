@@ -37,9 +37,13 @@ import { headSha } from "../run-git.js"
 import { readScipIndexerName, readScipOrEmpty, SCIP_INDEX_REL } from "../scip.js"
 import { gitStoreProvenance } from "../store-provenance.js"
 import { createVerifyFactLeg, verifyFactVerdict } from "../verify-fact-source.js"
-import { childrenOf, headShort, langCounts, trackedFiles, trackedStore, withDrift } from "./read-git.js"
-import { readDependents } from "./read-index.js"
-import { readMemory, readOrientation, readOwn, readTerritories } from "./read-own-memory.js"
+import { childrenOf, langCounts, trackedStore, withDrift } from "./read-git.js"
+import { readMemoryState, readOrientationState, readOwn, readTerritoryState } from "./read-own-memory.js"
+import { readCatalogCode, structuralCatalog } from "./read-catalog.js"
+import { readCatalogIndex } from "./read-catalog-index.js"
+import { createReadSources, identifyReadOperation } from "./read-source.js"
+import { snapshotReadManifest } from "./read-manifest.js"
+import type { AtlasSurfaceOptions } from "./types-read.js"
 import { pendingFacts, readReasoning, readStoreFiles, storeSummary } from "./read-store.js"
 import { answer, decide, hold, memoryDecide, propose, release, review, territory } from "./review.js"
 import { install } from "./install.js"
@@ -132,13 +136,25 @@ export type {
   AtlasReviewWriteOut,
   AtlasTerritoryInput,
 } from "./types-review.js"
+export type {
+  AtlasCatalog,
+  AtlasCatalogEdge,
+  AtlasCatalogNode,
+  AtlasCoverage,
+  AtlasReadArtifact,
+  AtlasReadManifest,
+  AtlasReadOperation,
+  AtlasReadOperationIdentity,
+  AtlasSurfaceOptions,
+} from "./types-read.js"
+export { identifyReadManifest, identifyReadOperation } from "./read-source.js"
 
 const EMPTY: AtlasEmpty = { state: "empty" }
 /** The Atlas screen's API over the store at `<repoPath>/.atlas`. Opening it reads nothing. */
-export function openSurface(repoPath: string): AtlasSurface {
+export function openSurface(repoPath: string, options: AtlasSurfaceOptions = {}): AtlasSurface {
   const absent = () => !existsSync(join(repoPath, ".atlas"))
   return {
-    snapshot: () => (absent() ? EMPTY : snapshot(repoPath)),
+    snapshot: () => (absent() ? EMPTY : snapshot(repoPath, options)),
     install: () => install(repoPath),
     reasoning: (id) => (absent() ? EMPTY : readReasoning(readStoreFiles(repoPath), id)),
     own: (scope) => (absent() ? EMPTY : own(repoPath, scope)),
@@ -159,26 +175,47 @@ export function openSurface(repoPath: string): AtlasSurface {
   }
 }
 
-function snapshot(repoPath: string): AtlasSnapshot {
-  const files = readStoreFiles(repoPath)
+function snapshot(repoPath: string, options: AtlasSurfaceOptions): AtlasSnapshot {
+  const sources = createReadSources(repoPath)
+  const code = readCatalogCode(repoPath)
+  const files = readStoreFiles(repoPath, sources)
   const rows = pendingFacts(files)
-  const tracked = trackedFiles(repoPath)
-  return {
+  sources.read(".atlas/policy.json")
+  const index = readCatalogIndex(repoPath, sources)
+  const memory = readMemoryState(repoPath)
+  const orientation = readOrientationState(repoPath)
+  const territory = readTerritoryState(repoPath, sources)
+  const values: Omit<AtlasSnapshot, "readManifest" | "readOperation" | "catalog"> = {
     state: "ok",
     project: basename(repoPath),
-    head: headShort(repoPath),
+    head: code.source.revision?.slice(0, 8) ?? "",
     ...storeSummary(repoPath, files),
-    ...readDependents(repoPath),
+    scip: index.scip,
+    dependents: index.dependents,
+    dependentCount: index.dependentCount,
     tracked: trackedStore(repoPath),
-    langs: langCounts(tracked),
+    langs: langCounts(code.files),
     facts: withDrift(repoPath, rows.facts),
     candidates: withDrift(repoPath, rows.candidates),
-    children: childrenOf(tracked),
-    own: readOwn(repoPath),
-    memory: readMemory(repoPath),
-    orientation: readOrientation(repoPath),
-    territories: readTerritories(repoPath),
+    children: childrenOf(code.files),
+    own: readOwn(repoPath, sources),
+    memory: memory.memory,
+    orientation: orientation.orientation,
+    territories: territory.territories,
   }
+  const readManifest = snapshotReadManifest({ repoPath, options, code, finalCode: readCatalogCode(repoPath), index, store: files, sources, memory, orientation, territory, values })
+  const readOperation = identifyReadOperation(readManifest, {
+    kind: "snapshot",
+    scope: ".",
+    granularity: "file",
+    relations: ["contains", "depends-on"],
+    direction: "none",
+    maxDepth: null,
+    quantifier: null,
+    predicates: null,
+    policy: { readMode: "inspection", accessContextId: options.accessContextId ?? null, sources: readManifest.consistency.sources },
+  })
+  return { ...values, readManifest, readOperation, catalog: { ...structuralCatalog(repoPath, code, index, territory.catalog, options), manifestId: readManifest.manifestId } }
 }
 
 function own(repoPath: string, scope: string): AtlasOwnResult {

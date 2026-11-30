@@ -1,0 +1,1045 @@
+{
+  "schemaVersion": 1,
+  "contractRevision": "AT2-R1",
+  "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+  "baseCommit": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+  "repository": "gustavomhss/hugr-orchestra",
+  "date": "2026-11-30",
+  "scope": "Execução de BASE; contrato R1 imutável. Estados observados por leitura de código não são resultados de teste.",
+  "status": "IN_PROGRESS",
+  "reviewStatus": "PENDING",
+  "ciRuns": [],
+  "captures": [],
+  "runtimeEvidence": [],
+  "profile": {
+    "project": "HuGR Orchestra",
+    "entry": "/orchestra/atlas",
+    "supportedHost": "Orchestra V2 via Location e Atlas.open",
+    "trackedFiles": 16991,
+    "languageExtensionCounts": {
+      ".ts": 6652,
+      ".tsx": 725,
+      ".js": 37,
+      ".mjs": 170,
+      ".cjs": 14,
+      ".py": 206,
+      ".go": 2,
+      ".rs": 251
+    },
+    "catalogGranularity": "Projeto, unidade/pasta e arquivo rastreado; símbolo somente onde o índice comprova.",
+    "dependencyKinds": [
+      "resolved",
+      "unresolved",
+      "dynamic"
+    ],
+    "axes": [
+      "spatial",
+      "territory",
+      "dependency"
+    ],
+    "extractors": {
+      "configured": [
+        {
+          "language": "ts/js",
+          "tool": "scip-typescript",
+          "version": "0.4.0"
+        },
+        {
+          "language": "py",
+          "tool": "scip-python",
+          "version": "0.6.6"
+        }
+      ],
+      "sourceAst": "TS/TSX/MTS/CTS",
+      "knownUnconfiguredPresent": [
+        "go",
+        "rust"
+      ],
+      "qualification": "Configuração em código; execução de indexador ainda não demonstrada."
+    },
+    "sourcePresence": {
+      "OWN-SNAPSHOT.json": false,
+      "TERRITORY-CATALOG.json": false,
+      ".atlas/projection.json": false,
+      ".atlas/staging.json": false,
+      ".atlas/index.scip": false,
+      ".atlas/index.d": false,
+      ".orchestra/skills/own/OWN-COVERAGE.json": false
+    },
+    "dataModes": {
+      "checkout": "Catálogo derivado de arquivos reais; ausência de fontes continua explícita.",
+      "integrationCorpus": "Planejado: cópia de arquivos reais, store isolado e portas nativas; não representa store do usuário ou produção."
+    },
+    "externalServices": "Nenhum provedor de linguagem necessário para a fatia determinística; mine/delegate dependem de modelo conectado quando executados."
+  },
+  "baseGate": [
+    {
+      "id": "B01",
+      "status": "PENDING",
+      "owner": "Coordenação",
+      "preparationStatus": "READY_FOR_REVIEW",
+      "evidence": [
+        "SRC-PROFILE",
+        "SRC-PORTS"
+      ],
+      "remaining_work": "Revisor confirma perfil e limites registrados."
+    },
+    {
+      "id": "B02",
+      "status": "PENDING",
+      "owner": "Contratos",
+      "preparationStatus": "READY_FOR_REVIEW",
+      "evidence": [
+        "SRC-ROUTES",
+        "SRC-PORTS",
+        "SRC-GAPS"
+      ],
+      "remaining_work": "Revisor confirma matrizes; portas futuras continuam atribuídas."
+    },
+    {
+      "id": "B03",
+      "status": "PENDING",
+      "owner": "Dados",
+      "preparationStatus": "IMPLEMENTED_UNVERIFIED",
+      "evidence": [
+        "SRC-READ-CANDIDATE"
+      ],
+      "remaining_work": "Gerar boundary, rodar AT2-G01 em CI e registrar manifesto real; inspeção de código não aprova o gate."
+    },
+    {
+      "id": "B04",
+      "status": "PENDING",
+      "owner": "Contratos",
+      "preparationStatus": "READY_FOR_REVIEW",
+      "evidence": [
+        "SRC-PORTS",
+        "SRC-GAPS"
+      ],
+      "remaining_work": "Revisor confirma autoridade/persistência; formatos novos serão declarados pelo WP que escreve."
+    },
+    {
+      "id": "B05",
+      "status": "PENDING",
+      "owner": "Integração do host",
+      "preparationStatus": "READY_FOR_REVIEW",
+      "evidence": [
+        "SRC-HOST"
+      ],
+      "remaining_work": "Revisor confirma contrato de ponte e WPs; não se exige efeito futuro antecipado."
+    },
+    {
+      "id": "B06",
+      "status": "PENDING",
+      "owner": "Exploração",
+      "preparationStatus": "PENDING",
+      "evidence": [],
+      "remaining_work": "Medir baseline e comparar layout no corpus/ambiente declarado; fixar orçamento."
+    },
+    {
+      "id": "B07",
+      "status": "PENDING",
+      "owner": "Validação",
+      "preparationStatus": "IN_PROGRESS",
+      "evidence": [
+        "SRC-CI",
+        "SRC-CAPTURE-HARNESS"
+      ],
+      "remaining_work": "Materializar o corpus no CI, registrar versões/recibos e confirmar protocolo; sessões formativas continuam não iniciadas."
+    },
+    {
+      "id": "B08",
+      "status": "PENDING",
+      "owner": "UX e exploração",
+      "preparationStatus": "IMPLEMENTED_UNVERIFIED",
+      "evidence": [
+        "SRC-CAPTURE-HARNESS"
+      ],
+      "remaining_work": "Executar captura real via CI, incluir objeto externo sustentado por índice real e obter revisão independente das imagens."
+    }
+  ],
+  "routes": [
+    {
+      "id": "overview",
+      "port": "snapshot + health",
+      "status": "INTEGRATED_IN_BASE_CODE",
+      "verification": "SOURCE_INSPECTION_ONLY",
+      "destination": "Resumo; diagnóstico detalhado em Operação",
+      "owner": "Coordenação",
+      "wp": "AT2-BASE-GATE",
+      "remaining_work": "Preservar prioridades e diagnósticos ao separar resumo/operação."
+    },
+    {
+      "id": "explore",
+      "port": "snapshot.dependents/children/facts",
+      "status": "INTEGRATED_IN_BASE_CODE",
+      "verification": "SOURCE_INSPECTION_ONLY",
+      "destination": "Explorar: mapa, lista e hierarquia",
+      "owner": "Exploração",
+      "wp": "AT2-EXP-CATALOG",
+      "remaining_work": "Trocar catálogo derivado de fatos pelo catálogo estrutural e integrar projeções."
+    },
+    {
+      "id": "unit",
+      "port": "snapshot + own(scope)",
+      "status": "INTEGRATED_IN_BASE_CODE",
+      "verification": "SOURCE_INSPECTION_ONLY",
+      "destination": "Escopo de exploração e detalhe da unidade",
+      "owner": "Exploração",
+      "wp": "AT2-EXP-CATALOG",
+      "remaining_work": "Preservar ID, escopo, filtro e retorno."
+    },
+    {
+      "id": "fact",
+      "port": "snapshot + reasoning(id)",
+      "status": "INTEGRATED_IN_BASE_CODE",
+      "verification": "SOURCE_INSPECTION_ONLY",
+      "destination": "Fatos e inspector contextual",
+      "owner": "Conhecimento",
+      "wp": "PLAN §16 CONHECER",
+      "remaining_work": "Preservar chave, âncora, estados e fonte."
+    },
+    {
+      "id": "review",
+      "port": "snapshot + review + portas de decisão",
+      "status": "INTEGRATED_IN_BASE_CODE",
+      "verification": "SOURCE_INSPECTION_ONLY",
+      "destination": "Revisão",
+      "owner": "Conhecimento e operações",
+      "wp": "PLAN §16 ORQUESTRAR",
+      "remaining_work": "Migrar fila/formulários sem trocar a autoridade das escritas."
+    },
+    {
+      "id": "activity",
+      "port": "snapshot.memory/orientation e projeções de atividade",
+      "status": "INTEGRATED_IN_BASE_CODE",
+      "verification": "SOURCE_INSPECTION_ONLY",
+      "destination": "Atividade e recibos",
+      "owner": "Operações",
+      "wp": "PLAN §16 ORQUESTRAR",
+      "remaining_work": "Preservar fontes e ligar ocorrências a projeto/sessão/versão."
+    },
+    {
+      "id": "genesis",
+      "port": "snapshot/review/genesisKnowledge + install/index/mine/delegate",
+      "status": "INTEGRATED_IN_BASE_CODE",
+      "verification": "SOURCE_INSPECTION_ONLY",
+      "destination": "Operação e Descoberta",
+      "owner": "Operações",
+      "wp": "PLAN §16 ORQUESTRAR",
+      "remaining_work": "Manter execução, progresso, seleção de modelo e resultados."
+    },
+    {
+      "id": "architecture",
+      "port": "snapshot e explicações dos mecanismos",
+      "status": "INTEGRATED_IN_BASE_CODE",
+      "verification": "SOURCE_INSPECTION_ONLY",
+      "destination": "Como funciona",
+      "owner": "Narrativas",
+      "wp": "PLAN §16 NARRAR",
+      "remaining_work": "Manter conteúdo ligado aos mecanismos efetivos."
+    },
+    {
+      "id": "ownership",
+      "port": "snapshot.own/territories + own(scope)",
+      "status": "INTEGRATED_IN_BASE_CODE",
+      "verification": "SOURCE_INSPECTION_ONLY",
+      "destination": "Ownership",
+      "owner": "Conhecimento",
+      "wp": "PLAN §16 CONHECER",
+      "remaining_work": "Separar responsabilidade, política, briefing, publicação e entrega."
+    },
+    {
+      "id": "how",
+      "port": "snapshot e narrativa de ciclo do fato",
+      "status": "INTEGRATED_IN_BASE_CODE",
+      "verification": "SOURCE_INSPECTION_ONLY",
+      "destination": "Fluxos e Como funciona",
+      "owner": "Narrativas",
+      "wp": "AT2-NAR-FLOW",
+      "remaining_work": "Usar referências reais e distinguir narrativa de execução."
+    },
+    {
+      "id": "memory",
+      "port": "snapshot.memory + review/memoryDecide",
+      "status": "INTEGRATED_IN_BASE_CODE",
+      "verification": "SOURCE_INSPECTION_ONLY",
+      "destination": "Memória",
+      "owner": "Operações",
+      "wp": "PLAN §16 ORQUESTRAR",
+      "remaining_work": "Preservar IDs de agente, checkpoints, histórico e limite da retomada."
+    }
+  ],
+  "actions": [
+    {
+      "id": "add-fact",
+      "port": "draft → emit",
+      "status": "INTEGRATED_IN_BASE_CODE",
+      "verification": "SOURCE_INSPECTION_ONLY",
+      "owner": "Conhecimento",
+      "wp": "PLAN §16 CONHECER",
+      "remaining_work": "Manter âncora, escopo, revisão e recusa do emit."
+    },
+    {
+      "id": "edit",
+      "port": "draft → emit",
+      "status": "INTEGRATED_IN_BASE_CODE",
+      "verification": "SOURCE_INSPECTION_ONLY",
+      "owner": "Conhecimento",
+      "wp": "PLAN §16 CONHECER",
+      "remaining_work": "Preservar rascunho e política/revisão esperada."
+    },
+    {
+      "id": "classify",
+      "port": "draft → emit",
+      "status": "INTEGRATED_IN_BASE_CODE",
+      "verification": "SOURCE_INSPECTION_ONLY",
+      "owner": "Conhecimento",
+      "wp": "PLAN §16 CONHECER",
+      "remaining_work": "Preservar slot suportado e identidade do fato."
+    },
+    {
+      "id": "link",
+      "port": "link",
+      "status": "INTEGRATED_IN_BASE_CODE",
+      "verification": "SOURCE_INSPECTION_ONLY",
+      "owner": "Conhecimento",
+      "wp": "PLAN §16 CONHECER",
+      "remaining_work": "Manter vínculo pela porta governada e erro por resultado."
+    },
+    {
+      "id": "ratify",
+      "port": "draft → emit com tier/scope/token",
+      "status": "INTEGRATED_IN_BASE_CODE",
+      "verification": "SOURCE_INSPECTION_ONLY",
+      "owner": "Governança",
+      "wp": "PLAN §16 ORQUESTRAR",
+      "remaining_work": "Não confundir ratificação com atualidade."
+    },
+    {
+      "id": "rule",
+      "port": "memoryDecide(verdict:indexed)",
+      "status": "INTEGRATED_IN_BASE_CODE",
+      "verification": "SOURCE_INSPECTION_ONLY",
+      "owner": "Governança",
+      "wp": "PLAN §16 ORQUESTRAR",
+      "remaining_work": "Preservar autor da proposta e consequência registrada."
+    },
+    {
+      "id": "promote-all",
+      "port": "promote",
+      "status": "INTEGRATED_IN_BASE_CODE",
+      "verification": "SOURCE_INSPECTION_ONLY",
+      "owner": "Revisão",
+      "wp": "PLAN §16 ORQUESTRAR",
+      "remaining_work": "Exibir elegibilidade e resultados por item."
+    },
+    {
+      "id": "promote-result",
+      "port": "resultado local de promote; sem nova escrita",
+      "status": "INTEGRATED_IN_BASE_CODE",
+      "verification": "SOURCE_INSPECTION_ONLY",
+      "owner": "Revisão",
+      "wp": "PLAN §16 ORQUESTRAR",
+      "remaining_work": "Conservar identidade do lote e vínculo com fatos resultantes."
+    },
+    {
+      "id": "verify",
+      "port": "verify(kind:dependency|count|definition|negation)",
+      "status": "INTEGRATED_IN_BASE_CODE",
+      "verification": "SOURCE_INSPECTION_ONLY",
+      "owner": "Consultas",
+      "wp": "AT2-INV-QUERY",
+      "remaining_work": "Preservar operação/quantificadores e distinguir erro de abstain."
+    },
+    {
+      "id": "reconcile",
+      "port": "atlas-model.reconcile(); projeção local",
+      "status": "LOCAL_PROJECTION_ONLY",
+      "verification": "SOURCE_INSPECTION_ONLY",
+      "owner": "Dados e revisão",
+      "wp": "AT2-INV-IMPACT",
+      "remaining_work": "Conectar diagnóstico competente; projeção local não comprova execução de reconciliação."
+    },
+    {
+      "id": "mine",
+      "port": "mine(providerID,modelID,ceiling)",
+      "status": "INTEGRATED_IN_BASE_CODE",
+      "verification": "SOURCE_INSPECTION_ONLY",
+      "owner": "Descoberta",
+      "wp": "PLAN §16 ORQUESTRAR",
+      "remaining_work": "Manter modelo autorizado, progresso, candidatos e resultados."
+    },
+    {
+      "id": "producers",
+      "port": "copia derive-relations / transition / test-vacuity",
+      "status": "INTERNAL_COMMANDS_ONLY",
+      "verification": "SOURCE_INSPECTION_ONLY",
+      "owner": "Descoberta",
+      "wp": "PLAN §16 ORQUESTRAR",
+      "remaining_work": "Contratar execução das portas internas com progresso e recibo."
+    },
+    {
+      "id": "iv-delegate",
+      "port": "delegate → answer(drafted)",
+      "status": "INTEGRATED_IN_BASE_CODE",
+      "verification": "SOURCE_INSPECTION_ONLY",
+      "owner": "Descoberta",
+      "wp": "PLAN §16 ORQUESTRAR",
+      "remaining_work": "Preservar modelo escolhido e rascunho sem ratificação automática."
+    },
+    {
+      "id": "hotset",
+      "port": "health.hotSet + comparação local de orçamento",
+      "status": "LOCAL_ANALYSIS_ONLY",
+      "verification": "SOURCE_INSPECTION_ONLY",
+      "owner": "Operação",
+      "wp": "PLAN §16 ORQUESTRAR",
+      "remaining_work": "Preservar semântica de diagnóstico; não apresentar comparação como gravação de orçamento."
+    },
+    {
+      "id": "territory",
+      "port": "territory → TERRITORY-CATALOG.json",
+      "status": "INTEGRATED_IN_BASE_CODE",
+      "verification": "SOURCE_INSPECTION_ONLY",
+      "owner": "Governança",
+      "wp": "PLAN §16 ORQUESTRAR",
+      "remaining_work": "Manter precedência canônica, política, aprovação aplicável e resultado."
+    },
+    {
+      "id": "republish",
+      "port": "toast; buildOwnExport/materializer internos",
+      "status": "HOST_BRIDGE_MISSING",
+      "verification": "SOURCE_INSPECTION_ONLY",
+      "owner": "Integração do host",
+      "wp": "AT2-ORQ-PUBLISH",
+      "remaining_work": "Conectar preparação, validação, materialização e efeitos Git explicitamente autorizados."
+    },
+    {
+      "id": "respawn",
+      "port": "toast; respawnBrief/NativeMemory internos",
+      "status": "HOST_BRIDGE_MISSING",
+      "verification": "SOURCE_INSPECTION_ONLY",
+      "owner": "Integração do host",
+      "wp": "AT2-ORQ-RESUME",
+      "remaining_work": "Resolver origem por tentativa/fold e criar sessão/recibo idempotentes."
+    },
+    {
+      "id": "retire",
+      "port": "InspectorRetire → draft(supersede) → emit",
+      "status": "INTEGRATED_IN_BASE_CODE",
+      "verification": "SOURCE_INSPECTION_ONLY",
+      "owner": "Conhecimento",
+      "wp": "PLAN §16 ORQUESTRAR",
+      "remaining_work": "Preservar histórico e explicar elegibilidade/efeito sem apagar fato."
+    }
+  ],
+  "newCapabilities": [
+    {
+      "id": "query-result",
+      "producer": "Operações Atlas; modelo organiza explicação",
+      "persistence": "Efêmero até salvar",
+      "authority": "Fonte de cada conclusão",
+      "port": "snapshot/own/verify existentes; adaptador de consulta novo",
+      "status": "PARTIAL_INTERNAL",
+      "owner": "Consultas",
+      "wp": "AT2-INV-QUERY",
+      "remaining_work": "Entregar envelope, normalização, referências validadas e cancelamento."
+    },
+    {
+      "id": "saved-investigation",
+      "producer": "Envelope validado, operação e ReadManifest",
+      "persistence": "atlas-ui/v1/objects por digest; índices/rótulos atômicos",
+      "authority": "Fontes preservadas; exportação sujeita ao acesso",
+      "port": "I/O de artefatos",
+      "status": "NEW_PORT_REQUIRED",
+      "owner": "Adaptadores",
+      "wp": "AT2-INV-ARTIFACT",
+      "remaining_work": "Implementar salvar/reabrir/reexecutar/exportar sem reescrever resultado histórico."
+    },
+    {
+      "id": "saved-flow",
+      "producer": "Passos de investigação e referências",
+      "persistence": "Variante do documento local",
+      "authority": "Fontes; execução exige recibo",
+      "port": "I/O de artefatos",
+      "status": "NEW_PORT_REQUIRED",
+      "owner": "Narrativas",
+      "wp": "AT2-NAR-FLOW",
+      "remaining_work": "Entregar persistência e quatro percursos reais."
+    },
+    {
+      "id": "screen-map",
+      "producer": "Extrator suportado e declaração explícita",
+      "persistence": "Cache por manifesto; declaração versionada quando publicada",
+      "authority": "Código/declaração identificada",
+      "port": "Catálogo de telas",
+      "status": "NEW_PORT_REQUIRED",
+      "owner": "UX e catálogo",
+      "wp": "AT2-NAR-SCREEN",
+      "remaining_work": "Mapear telas do Orchestra, explicitar lacunas e avaliar encontrabilidade."
+    },
+    {
+      "id": "proposal-map",
+      "producer": "Plano identificado e correspondência aceita",
+      "persistence": "Documento local versionado; publicação explícita .orchestra/atlas-design",
+      "authority": "Plano e ator que aceita; implementação exige evidência",
+      "port": "Adaptador de propostas",
+      "status": "NEW_PORT_REQUIRED",
+      "owner": "Contratos",
+      "wp": "AT2-NAR-PLAN",
+      "remaining_work": "Comparar um plano real pequeno e registrar correspondências sem inventar implementação."
+    },
+    {
+      "id": "change-intent",
+      "producer": "Campanha, WP, PR e diff autorizados",
+      "persistence": "Referências e cache local",
+      "authority": "Sistemas de origem",
+      "port": "Adaptador de mudanças",
+      "status": "NEW_PORT_REQUIRED",
+      "owner": "Narrativas",
+      "wp": "AT2-NAR-CHANGE",
+      "remaining_work": "Relacionar intenção, delta e impacto com fonte por objeto."
+    },
+    {
+      "id": "object-purpose",
+      "producer": "Declaração curada ou descrição existente com fonte",
+      "persistence": "Catálogo com origem/revisão e fallback",
+      "authority": "Fonte da declaração; rótulo não muda ID",
+      "port": "Catálogo estrutural",
+      "status": "IN_PROGRESS",
+      "owner": "Catálogo",
+      "wp": "AT2-EXP-CATALOG",
+      "remaining_work": "Integrar catálogo independente de fatos e finalidade rastreável."
+    },
+    {
+      "id": "host-effects",
+      "producer": "Preparação Atlas e efeitos do host",
+      "persistence": "Recibos no mecanismo operacional existente",
+      "authority": "Atlas para elegibilidade; host para efeitos",
+      "port": "buildOwnExport / verifyHostContext / NativeMemory; ponte de produto nova",
+      "status": "PARTIAL_INTERNAL",
+      "owner": "Integração do host",
+      "wp": "AT2-ORQ-PUBLISH; AT2-ORQ-RESUME",
+      "remaining_work": "Implementar efeitos e reconciliação mantendo origem fixa e operationId."
+    }
+  ],
+  "assignments": [
+    {
+      "wp": "AT2-BASE-GATE",
+      "owner": "Coordenação",
+      "executor": "/root",
+      "reviewer": "/root/adversarial_delivery",
+      "status": "IN_PROGRESS",
+      "contractRevision": "AT2-R1",
+      "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "baseCommit": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+      "evidenceRefs": []
+    },
+    {
+      "wp": "AT2-BASE-READ",
+      "owner": "Dados",
+      "executor": "/root/atlas_audit",
+      "reviewer": "/root",
+      "status": "IN_PROGRESS",
+      "contractRevision": "AT2-R1",
+      "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "baseCommit": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+      "evidenceRefs": []
+    },
+    {
+      "wp": "AT2-BASE-CAP",
+      "owner": "Contratos e validação",
+      "executor": "/root/adversarial_delivery",
+      "reviewer": "/root",
+      "status": "IN_PROGRESS",
+      "contractRevision": "AT2-R1",
+      "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "baseCommit": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+      "evidenceRefs": []
+    },
+    {
+      "wp": "AT2-BASE-UX",
+      "owner": "UX",
+      "executor": "/root/atlas_experience",
+      "reviewer": "/root/adversarial_delivery",
+      "status": "IN_PROGRESS",
+      "contractRevision": "AT2-R1",
+      "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "baseCommit": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+      "evidenceRefs": []
+    },
+    {
+      "wp": "AT2-EXP-CATALOG",
+      "owner": "Catálogo",
+      "executor": "/root/atlas_audit",
+      "reviewer": "/root",
+      "status": "IN_PROGRESS",
+      "contractRevision": "AT2-R1",
+      "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "baseCommit": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+      "evidenceRefs": []
+    },
+    {
+      "wp": "AT2-EXP-FIND",
+      "owner": "UX e catálogo",
+      "executor": "/root/atlas_experience",
+      "reviewer": "/root/adversarial_delivery",
+      "status": "PENDING",
+      "contractRevision": "AT2-R1",
+      "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "baseCommit": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+      "evidenceRefs": []
+    },
+    {
+      "wp": "AT2-INV-IMPACT",
+      "owner": "Dados e grafo",
+      "executor": "/root/atlas_audit",
+      "reviewer": "/root",
+      "status": "PENDING",
+      "contractRevision": "AT2-R1",
+      "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "baseCommit": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+      "evidenceRefs": []
+    },
+    {
+      "wp": "AT2-INV-QUERY",
+      "owner": "Consultas",
+      "executor": "/root",
+      "reviewer": "/root/atlas_audit",
+      "status": "PENDING",
+      "contractRevision": "AT2-R1",
+      "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "baseCommit": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+      "evidenceRefs": []
+    },
+    {
+      "wp": "AT2-INV-ARTIFACT",
+      "owner": "Adaptadores",
+      "executor": "/root",
+      "reviewer": "/root/atlas_audit",
+      "status": "PENDING",
+      "contractRevision": "AT2-R1",
+      "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "baseCommit": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+      "evidenceRefs": []
+    },
+    {
+      "wp": "AT2-NAR-FLOW",
+      "owner": "Narrativas",
+      "executor": "/root/atlas_experience",
+      "reviewer": "/root/adversarial_delivery",
+      "status": "PENDING",
+      "contractRevision": "AT2-R1",
+      "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "baseCommit": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+      "evidenceRefs": []
+    },
+    {
+      "wp": "AT2-NAR-SCREEN",
+      "owner": "UX e catálogo",
+      "executor": "/root/atlas_experience",
+      "reviewer": "/root/adversarial_delivery",
+      "status": "PENDING",
+      "contractRevision": "AT2-R1",
+      "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "baseCommit": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+      "evidenceRefs": []
+    },
+    {
+      "wp": "AT2-NAR-PLAN",
+      "owner": "Contratos",
+      "executor": "/root",
+      "reviewer": "/root/atlas_audit",
+      "status": "PENDING",
+      "contractRevision": "AT2-R1",
+      "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "baseCommit": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+      "evidenceRefs": []
+    },
+    {
+      "wp": "AT2-NAR-CHANGE",
+      "owner": "Dados",
+      "executor": "/root",
+      "reviewer": "/root/atlas_audit",
+      "status": "PENDING",
+      "contractRevision": "AT2-R1",
+      "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "baseCommit": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+      "evidenceRefs": []
+    },
+    {
+      "wp": "AT2-ORQ-CONTEXT",
+      "owner": "Integração do host e UX",
+      "executor": "/root",
+      "reviewer": "/root/adversarial_delivery",
+      "status": "PENDING",
+      "contractRevision": "AT2-R1",
+      "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "baseCommit": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+      "evidenceRefs": []
+    },
+    {
+      "wp": "AT2-ORQ-PUBLISH",
+      "owner": "Integração do host",
+      "executor": "/root",
+      "reviewer": "/root/atlas_audit",
+      "status": "PENDING",
+      "contractRevision": "AT2-R1",
+      "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "baseCommit": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+      "evidenceRefs": []
+    },
+    {
+      "wp": "AT2-ORQ-RESUME",
+      "owner": "Integração do host",
+      "executor": "/root",
+      "reviewer": "/root/atlas_audit",
+      "status": "PENDING",
+      "contractRevision": "AT2-R1",
+      "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "baseCommit": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+      "evidenceRefs": []
+    },
+    {
+      "wp": "AT2-END-MIGRATE",
+      "owner": "Integração e validação",
+      "executor": "/root/adversarial_delivery",
+      "reviewer": "/root",
+      "status": "PENDING",
+      "contractRevision": "AT2-R1",
+      "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "baseCommit": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+      "evidenceRefs": []
+    }
+  ],
+  "assignmentScope": "IDs atuais identificam agentes de trabalho desta conversa e responsabilidade pelo contrato; PENDING não afirma início de sessão nativa do Orchestra.",
+  "writeContract": {
+    "authority": "Cada ação existente continua na porta autoritativa já listada; sem writer paralelo.",
+    "expectedRevision": "draft/emit usam a revisão do draft; logs append-only conservam sua semântica. Novos índices/rótulos atlas-ui/v1 exigem revisão esperada e atualização atômica.",
+    "persistence": "Store Atlas/CAS/logs existentes; novos artefatos locais em atlas-ui/v1. Publicação explícita de design em .orchestra/atlas-design.",
+    "access": "Não publicar segredos, conteúdo de sessão ou fontes privadas automaticamente.",
+    "rollback": "Um caso por formato alterado, compartilhável entre telas; sem alteração, um representante da porta. Nenhuma prova produzida."
+  },
+  "hostContracts": [
+    {
+      "id": "prepare",
+      "inputs": [
+        "projectId",
+        "ReadManifest",
+        "preparationTarget",
+        "scope"
+      ],
+      "existingPort": "/api/atlas/own; buildOwnExport",
+      "outputs": [
+        "pack/artefatos preparados",
+        "fontes/limites",
+        "digest"
+      ],
+      "authority": "Atlas",
+      "remainingWork": "Adaptar pacote de investigação sem confundir preparação com entrega.",
+      "wp": "AT2-ORQ-CONTEXT"
+    },
+    {
+      "id": "validate",
+      "inputs": [
+        "artefatos",
+        "sourceRevision",
+        "âncoras",
+        "cobertura"
+      ],
+      "existingPort": "verifyHostContext",
+      "outputs": [
+        "resultado de verificação e motivos"
+      ],
+      "authority": "Verificador de contexto",
+      "remainingWork": "Expor resultado distinto de snapshot READY na UI.",
+      "wp": "AT2-ORQ-PUBLISH"
+    },
+    {
+      "id": "publish",
+      "inputs": [
+        "artefatos preparados",
+        "escopo/revisão esperados",
+        "efeitos autorizados",
+        "operationId"
+      ],
+      "existingPort": "buildOwnExport + materialize-own-snapshot.mjs; ponte de produto ausente",
+      "outputs": [
+        "recibo por etapa",
+        "estado concluído/recusado/incerto"
+      ],
+      "authority": "Host para efeitos; Atlas para preparação",
+      "remainingWork": "Materializar/gravar/commit/branch/PR como efeitos separados e reconciliáveis.",
+      "wp": "AT2-ORQ-PUBLISH"
+    },
+    {
+      "id": "resume",
+      "inputs": [
+        "operationId",
+        "mode",
+        "origin",
+        "memoryManifestId",
+        "governanceManifestId",
+        "preparedDigest"
+      ],
+      "existingPort": "respawnBrief; createNativeMemory.resolveFold/listResumable; ponte de produto ausente",
+      "outputs": [
+        "sessão e entrega ligadas ao operationId",
+        "motivo de retenção/recusa"
+      ],
+      "authority": "Memória Atlas + host de sessões",
+      "remainingWork": "Resolver tentativa/evento/arquivo, separar origin-bound de current-memory, reconciliar sem duplicação.",
+      "wp": "AT2-ORQ-RESUME"
+    }
+  ],
+  "visualProtocol": {
+    "status": "PENDING",
+    "surfaces": [
+      "mapa com inspector e referência externa sustentada",
+      "documento de ownership",
+      "resposta determinística com fontes"
+    ],
+    "viewports": [
+      {
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "width": 1024,
+        "height": 900
+      }
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "plannedCaptures": 12,
+    "locale": "pt-BR",
+    "dpr": 1,
+    "requirements": [
+      "Capturar componentes de produção em Chromium por CI.",
+      "Esperar fonte carregada e estado específico pronto; sem sleeps arbitrários.",
+      "Registrar contractCommit, source commit/tree, manifesto de leitura, fonte/corpus e recibos de preparação do corpus.",
+      "Checar ID/objeto selecionado, revisão, texto essencial, ação principal sem corte/sobreposição e retorno de contexto.",
+      "Validar teclado e foco; inspeção humana independente das imagens.",
+      "Estado degradado real é evidência desse estado, não substitui a fatia B08 completa."
+    ],
+    "evidence": []
+  },
+  "findabilityProtocol": {
+    "status": "PENDING",
+    "corpus": [
+      {
+        "path": "packages/server/src/handlers/atlas.ts",
+        "purpose": "Atender chamadas Atlas no Location do projeto.",
+        "caseType": "nome técnico",
+        "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado"
+      },
+      {
+        "path": "modules/atlas/packages/adapter-io/src/surface/index.ts",
+        "purpose": "Compor a superfície de leitura e escrita Atlas.",
+        "caseType": "homônimo index.ts 1",
+        "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado"
+      },
+      {
+        "path": "modules/atlas/packages/index/src/index.ts",
+        "purpose": "Exportar a superfície pública do índice Atlas.",
+        "caseType": "homônimo index.ts 2",
+        "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/kit/dialog.tsx",
+        "purpose": "Apresentar os diálogos compartilhados das ações Atlas.",
+        "caseType": "componente compartilhado",
+        "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+        "purpose": "Encaminhar operações Atlas pelo cliente gerado e Location.",
+        "caseType": "candidato ao caso sem fato; confirmar sobre projeção enumerada",
+        "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/views/ownership.tsx",
+        "purpose": "Permitir começar pelo documento de ownership.",
+        "caseType": "entrada por tela",
+        "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado"
+      }
+    ],
+    "plannedSessions": 5,
+    "completedSessions": [],
+    "tasks": [
+      "Encontrar parte pela finalidade sem caminho/ID/unidade fornecidos.",
+      "Partir de tela reconhecível até implementação e evidência."
+    ],
+    "pass": "Ao menos 4/5 participantes por tarefa, até 240 segundos, sem orientação, objeto/evidência corretos.",
+    "record": [
+      "tempo",
+      "intervenções",
+      "confusões",
+      "objeto e evidência encontrados"
+    ],
+    "qualification": "Amostra formativa. Validar o caso sem fato sobre projeção legível; fonte ausente não prova ausência de fato."
+  },
+  "budgets": {
+    "status": "NOT_MEASURED",
+    "corpus": "Orchestra real + corpus de integração derivado do checkout + topologias de estresse identificadas; projeto grande representativo ainda precisa de seleção.",
+    "environment": "Runner ubuntu-24.04/Chromium: registrar CPU, memória, versões, rede e tamanho efetivos no recibo.",
+    "proposed": {
+      "localSelectionP95ms": 100,
+      "cachedScopeP95ms": 500,
+      "indexedFirstUsefulMapP95ms": 2000
+    },
+    "longOperations": "Progresso e cancelamento por requisição.",
+    "measurement": "Separar indexação de abertura de snapshot pronto; baseline não produzido."
+  },
+  "ci": {
+    "workflow": ".github/workflows/test-ci.yml",
+    "method": "Snapshot branch temporária pelo mecanismo oficial; root coordena publicação/dispatch.",
+    "testsLocal": false,
+    "newWorkflowRequired": false,
+    "commands": [
+      "bun run test:ci app src/orchestra/chapters/atlas/v2/state.test.ts src/orchestra/chapters/atlas/v2/model.test.ts src/orchestra/chapters/atlas/atlas-controller.test.ts --os linux",
+      "bun run test:ci app e2e/orchestra/atlas-v2-capture.spec.ts --runner playwright --config e2e/playwright.production.config.ts --os linux --env ORCHESTRA_CHANNEL=prod"
+    ],
+    "captureSpecStatus": "IMPLEMENTED_UNVERIFIED; nenhuma execução local; depende de geração boundary e CI",
+    "artifacts": "test-ci-evidence, packages/app-shell/e2e/test-results, packages/app-shell/e2e/playwright-report",
+    "limitations": [
+      "allowlist não aceita orchestra-screenshots/config nem *.visual.ts.",
+      "test-browser usa HappyDOM; PNG real exige Chromium.",
+      "Wrapper Bun isolado não tem upload genérico de screenshots; o upload Lean é específico.",
+      "chapter-atlas.spec.ts e Lean visual usam dados mock; servem como referência de harness, não prova B08."
+    ],
+    "nativeCorpusRecipe": [
+      "Copiar arquivos reais do checkout mantendo caminho e registrar blob/digest e commit de origem.",
+      "Criar repositório/store isolado em CI; executar install, draft e emit nativos para claim conferida no código.",
+      "Declarar território de teste explicitamente pela porta nativa; ler own(scope).",
+      "Servir o adaptador pelo HTTP real; não fabricar JSON de snapshot.",
+      "Registrar como integração de corpus derivado de código, não como estado de produção."
+    ],
+    "captureFiles": [
+      "packages/app-shell/e2e/orchestra/atlas-v2-capture.spec.ts",
+      "packages/app-shell/e2e/orchestra/atlas-v2-corpus.fixture.ts",
+      "packages/app-shell/e2e/orchestra/atlas-v2-index.fixture.ts"
+    ],
+    "captureBoundary": {
+      "source": "11 arquivos reais copiados do checkout com caminhos preservados e hashes registrados",
+      "nativeWrites": [
+        "install",
+        "Atlas.open.index via Npm/AppProcess reais e scip-typescript@0.4.0",
+        "territory T2 de teste",
+        "draft e emit de 3 claims verificadas contra funções de origem"
+      ],
+      "nativeReads": [
+        "snapshot",
+        "review",
+        "own",
+        "reasoning",
+        "health"
+      ],
+      "transport": "Bridge HTTP real passa os retornos do bundle de produção sem fabricar JSON do domínio",
+      "shell": "mockOrchestraServer apenas para serviços não Atlas",
+      "notProven": [
+        "store de produção",
+        "host HttpApi/auth/sessões",
+        "publicação",
+        "entrega ao agente"
+      ],
+      "runtimeStatus": "PENDING",
+      "independentVisualReview": "PENDING",
+      "externalObject": "Helper de indexação real implementado; deve retornar agents.tsx → atlas/atlas-route.ts e falha sem a aresta. Execução ainda PENDING."
+    }
+  },
+  "evidence": [
+    {
+      "id": "SRC-ROUTES",
+      "kind": "source-inspection",
+      "commit": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+      "paths": [
+        "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+        "packages/app-shell/src/orchestra/chapters/atlas/sheets/host.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/views/inspector-retire.tsx"
+      ],
+      "observation": "11 rotas, 17 sheets e retire interno."
+    },
+    {
+      "id": "SRC-PORTS",
+      "kind": "source-inspection",
+      "commit": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+      "paths": [
+        "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+        "packages/protocol/src/groups/atlas.ts",
+        "packages/server/src/handlers/atlas.ts",
+        "packages/core/src/atlas.ts"
+      ],
+      "observation": "Portas existentes atravessam Location, cliente gerado, handler e Atlas.open."
+    },
+    {
+      "id": "SRC-GAPS",
+      "kind": "source-inspection",
+      "commit": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+      "paths": [
+        "packages/app-shell/src/orchestra/chapters/atlas/sheets/more-sheets.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/sheets/review-sheets.tsx"
+      ],
+      "observation": "republish/respawn são placeholders; producers copia comandos; reconcile/hotset são locais."
+    },
+    {
+      "id": "SRC-HOST",
+      "kind": "source-inspection",
+      "commit": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+      "paths": [
+        "modules/atlas/packages/adapter-io/src/own-export.ts",
+        "modules/atlas/packages/retrieval/src/host-context.ts",
+        "modules/atlas/packages/adapter-io/src/respawn-brief.ts",
+        "modules/atlas/packages/adapter-io/src/native-memory.ts",
+        "modules/atlas/scripts/materialize-own-snapshot.mjs"
+      ],
+      "observation": "Preparação, verificação e resolução por fold existem internamente; não provam ponte de UI/host."
+    },
+    {
+      "id": "SRC-CI",
+      "kind": "source-inspection",
+      "commit": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+      "paths": [
+        "AGENTS.md",
+        "packages/app-shell/e2e/AGENTS.md",
+        "script/test-ci-request.ts",
+        ".github/workflows/test-ci.yml",
+        "packages/app-shell/e2e/playwright.production.config.ts"
+      ],
+      "observation": "Config production e *.spec.ts são aceitos; workflow existente instala Chromium e publica artefatos."
+    },
+    {
+      "id": "SRC-PROFILE",
+      "kind": "read-only-repository-inspection",
+      "commit": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+      "method": "git ls-files -z; presença das fontes em disco; leitura do seletor de indexadores",
+      "observation": "16991 arquivos rastreados; fontes Own/território/projection/staging/SCIP listadas ausentes neste checkout.",
+      "notEvidenceOf": "Execução do produto, indexação, integração ou desempenho."
+    },
+    {
+      "id": "SRC-READ-CANDIDATE",
+      "kind": "uncommitted-source-inspection",
+      "paths": [
+        "modules/atlas/packages/adapter-io/src/surface/types-read.ts",
+        "modules/atlas/packages/adapter-io/src/surface/read-manifest.ts",
+        "modules/atlas/packages/adapter-io/src/surface/read-catalog.ts",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/model.ts"
+      ],
+      "observation": "ReadManifest e catálogo estrutural implementados no candidato; integração e AT2-G01 aguardam CI.",
+      "notEvidenceOf": "Gate aprovado ou comportamento executado."
+    },
+    {
+      "id": "SRC-CAPTURE-HARNESS",
+      "kind": "unexecuted-test-implementation",
+      "paths": [
+        "packages/app-shell/e2e/orchestra/atlas-v2-capture.spec.ts",
+        "packages/app-shell/e2e/orchestra/atlas-v2-corpus.fixture.ts",
+        "packages/app-shell/e2e/orchestra/atlas-v2-index.fixture.ts"
+      ],
+      "observation": "Captura finita de 12 imagens, corpus derivado real com admissão nativa, retorno de contexto/teclado e manifesto com proveniência.",
+      "notEvidenceOf": "Screenshot existente, integração aprovada ou avaliação visual concluída."
+    }
+  ]
+}

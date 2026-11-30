@@ -1,6 +1,8 @@
 import { Schema } from "effect"
 import { AtlasDelegateOk, AtlasReview } from "./atlas-review"
 import { AtlasIndexOk, AtlasMineOk } from "./atlas-setup"
+import { AtlasCatalog, AtlasReadManifest, AtlasReadOperationIdentity } from "./atlas-read"
+import { optional } from "./schema"
 
 // The Atlas screen's wire shapes, shared by the legacy instance routes and the V2 server. They transcribe
 // modules/atlas/packages/adapter-io/src/surface/types.ts and types-memory.ts field for field; a repository with no
@@ -128,6 +130,10 @@ export const AtlasGenesisKnowledgeResult = Schema.Union([
 
 export const AtlasSnapshot = Schema.Struct({
   state: Schema.Literal("ok"),
+  // New readers always supply these. Optional on the wire keeps older servers and historical captures readable.
+  readManifest: optional(AtlasReadManifest),
+  readOperation: optional(AtlasReadOperationIdentity),
+  catalog: optional(AtlasCatalog),
   project: Schema.String,
   head: Schema.String,
   builtAt: Schema.String,

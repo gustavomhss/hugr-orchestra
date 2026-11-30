@@ -10,6 +10,7 @@
     "../src/native-titlebar.ts",
     "../src/orchestra/palette/catalog.ts",
     "../src/orchestra/palette/context.tsx",
+    "../src/orchestra/chapters/atlas/atlas-route.ts",
     "../src/client-events.ts",
     "../src/client-events/**/*.ts",
     "../src/session-types.ts",

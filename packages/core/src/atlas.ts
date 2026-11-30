@@ -113,7 +113,9 @@ export const open = (dependencies: Dependencies, root: string, projectID: string
       Effect.withSpan(`AtlasSurface.${name}`),
     )
   const run = <A>(name: string, call: (surface: ReturnType<typeof openSurface>) => A) =>
-    runAt(name, () => call(openSurface(root)))
+    runAt(name, () =>
+      call(openSurface(root, { projectId: projectID, accessContextId: `project:${projectID}:local-project-read` })),
+    )
   const stored = () => existsSync(join(root, ".atlas"))
   const health = () => run("health", (surface) => surface.health())
   return {
