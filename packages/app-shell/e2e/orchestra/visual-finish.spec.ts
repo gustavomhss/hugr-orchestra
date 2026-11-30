@@ -541,6 +541,30 @@ for (const scheme of ["dark", "light"] as const) {
   })
 }
 
+async function changeReducedMotion(page: Page, reducedMotion: "reduce" | "no-preference") {
+  // Called after the graph mounts: CSSOM delivers change events to older media queries first.
+  // Observe native event delivery before advancing the virtual animation clock.
+  const change = await page.evaluateHandle(() => {
+    const query = matchMedia("(prefers-reduced-motion: reduce)")
+    const state = {
+      matches: undefined as boolean | undefined,
+      dispose: () => query.removeEventListener("change", changed),
+    }
+    const changed = (event: MediaQueryListEvent) => {
+      state.matches = event.matches
+    }
+    query.addEventListener("change", changed, { once: true })
+    return state
+  })
+  try {
+    await page.emulateMedia({ reducedMotion })
+    await expect.poll(() => change.evaluate((state) => state.matches)).toBe(reducedMotion === "reduce")
+  } finally {
+    await change.evaluate((state) => state.dispose())
+    await change.dispose()
+  }
+}
+
 test("Atlas respects live Reduce Motion changes, including particles and zoom", async ({ page }) => {
   await page.clock.install({ time: new Date("2026-11-30T12:00:00Z") })
   await page.emulateMedia({ reducedMotion: "reduce" })
@@ -566,12 +590,12 @@ test("Atlas respects live Reduce Motion changes, including particles and zoom", 
   expect(await pixels()).toBe(zoomed)
 
   // Positive control: the same mounted graph animates when the preference allows it.
-  await page.emulateMedia({ reducedMotion: "no-preference" })
+  await changeReducedMotion(page, "no-preference")
   await page.clock.runFor(2_000)
   const moving = await pixels()
   await page.clock.runFor(200)
   expect(await pixels()).not.toBe(moving)
-  await page.emulateMedia({ reducedMotion: "reduce" })
+  await changeReducedMotion(page, "reduce")
   await page.clock.runFor(1_000)
   const reduced = await pixels()
   await page.clock.runFor(1_000)

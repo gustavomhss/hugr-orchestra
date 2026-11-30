@@ -530,7 +530,7 @@ async function expectDialogReturn(page: Page, trigger: Locator, buttons: string[
           ...(await measureContrast(page, [
             ring(
               `dialog ${close} focus ring`,
-              `${dialog} :is([data-slot="dialog-close-button"], [data-slot="dialog-footer"] [data-component="button-v2"])`,
+              `${dialog} :is([data-slot="dialog-close-button"], [data-slot="dialog-footer"] button)`,
             ),
           ])),
         )
@@ -651,5 +651,5 @@ const dialogText: ContrastTarget[] = [
   { name: "replay term", selector: `${dialog} [data-slot="evidence-replay"] dt` },
   { name: "replay value", selector: `${dialog} [data-slot="evidence-replay"] dd` },
   { name: "replay warning", selector: `${dialog} [data-slot="evidence-replay-note"]` },
-  { name: "replay buttons", selector: `${dialog} [data-slot="dialog-footer"] [data-component="button-v2"]` },
+  { name: "replay buttons", selector: `${dialog} [data-slot="dialog-footer"] button` },
 ]
