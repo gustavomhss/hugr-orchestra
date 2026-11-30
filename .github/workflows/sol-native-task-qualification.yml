@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: 18ad52c0cc22e163e5756e34b2dd64b13072ba92
+          ref: 57357a6a666579984e53fa273b1cd19fc39737be
           persist-credentials: false
       - uses: ./.github/actions/setup-bun
       - uses: ./.github/actions/omni-binaries
@@ -37,8 +37,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 18ad52c0cc22e163e5756e34b2dd64b13072ba92
-          test "$(git rev-parse 'HEAD^{tree}')" = edf2ccf9c2428b3d9fe54e82fb35549f8d4be5ad
+          test "$(git rev-parse HEAD)" = 57357a6a666579984e53fa273b1cd19fc39737be
+          test "$(git rev-parse 'HEAD^{tree}')" = b09e06684a4dcb4d5e31255edac4cde879945251
           test -z "$(git status --porcelain --untracked-files=all)"
           job=$(gh api "/repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" |
             jq -er --arg runner "$RUNNER_NAME" '[.jobs[] | select(.runner_name==$runner and .runner_group_name=="GitHub Actions" and .name=="qualify" and .status=="in_progress" and (.labels|index("ubuntu-24.04")))] | select(length==1) | .[0].id')
@@ -53,6 +53,54 @@ jobs:
           credential=$(mktemp "$RUNNER_TEMP/sol-native-job-token.XXXXXX")
           printf '%s' "$GH_TOKEN" > "$credential"
           printf 'ORCHESTRA_REVIEW_CI_JOB_TOKEN_FILE=%s\n' "$credential" >> "$GITHUB_ENV"
+      - name: Attest the executed runtime and qualification workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOL_QUALIFICATION_WORKFLOW_SHA: ${{ github.workflow_sha }}
+          SOL_QUALIFICATION_WORKFLOW_REF: ${{ github.workflow_ref }}
+        run: |
+          set -euo pipefail
+          gh api "/repos/$GITHUB_REPOSITORY/contents/.github/workflows/sol-native-task-qualification.yml?ref=$SOL_QUALIFICATION_WORKFLOW_SHA" \
+            -H 'Accept: application/vnd.github.raw+json' > "$RUNNER_TEMP/sol-native-executed-workflow.yml"
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,subprocess
+          git=lambda *args:subprocess.check_output(['git',*args])
+          head=git('rev-parse','HEAD').decode().strip()
+          tree=git('rev-parse','HEAD^{tree}').decode().strip()
+          assert head=='57357a6a666579984e53fa273b1cd19fc39737be'
+          assert tree=='b09e06684a4dcb4d5e31255edac4cde879945251'
+          assert not git('status','--porcelain','--untracked-files=all')
+          entries=git('ls-tree','-r','-z','HEAD')
+          count=total=0
+          links=[]
+          for record in entries.split(b'\0'):
+              if not record:continue
+              info,name=record.split(b'\t',1)
+              mode,kind,oid=info.split(b' ')
+              if kind!=b'blob':
+                  links.append({'path':os.fsdecode(name),'mode':mode.decode(),'oid':oid.decode()})
+                  continue
+              path=pathlib.Path(os.fsdecode(name))
+              raw=os.fsencode(os.readlink(path)) if mode==b'120000' else path.read_bytes()
+              actual=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
+              assert actual==oid.decode(),os.fsdecode(name)
+              count+=1
+              total+=len(raw)
+          workflow=pathlib.Path(os.environ['RUNNER_TEMP'])/'sol-native-executed-workflow.yml'
+          proof={'schema':'sol-native-executed-checkout-v1','repository':os.environ['GITHUB_REPOSITORY'],
+              'run':int(os.environ['GITHUB_RUN_ID']),'job':int(os.environ['ORCHESTRA_REVIEW_CI_JOB_ID']),
+              'attempt':int(os.environ['GITHUB_RUN_ATTEMPT']),'runnerName':os.environ['RUNNER_NAME'],
+              'runtimeHead':head,'runtimeTree':tree,'cleanCheckout':True,'rawTrackedBlobParity':True,
+              'trackedBlobCount':count,'trackedBytes':total,'gitlinks':links,
+              'trackedManifestSHA256':hashlib.sha256(entries).hexdigest(),
+              'workflowPath':'.github/workflows/sol-native-task-qualification.yml',
+              'workflowHead':os.environ['SOL_QUALIFICATION_WORKFLOW_SHA'],
+              'workflowRef':os.environ['SOL_QUALIFICATION_WORKFLOW_REF'],
+              'workflowSHA256':hashlib.sha256(workflow.read_bytes()).hexdigest()}
+          target=pathlib.Path(os.environ['RUNNER_TEMP'])/'sol-native-executed-checkout.json'
+          target.write_text(json.dumps(proof,indent=2)+'\n')
+          print('SOL_NATIVE_EXECUTED_CHECKOUT '+json.dumps(proof,sort_keys=True))
+          PY
       - name: Verify hosted Task, approval and Relay command ordering
         run: |
           set -euo pipefail
@@ -86,6 +134,11 @@ jobs:
           set -euo pipefail
           cd packages/core
           bun test ./test/relay-judge.test.ts --timeout 150000
+      - name: Typecheck the changed native package
+        run: |
+          set -euo pipefail
+          cd modules/maestro/coordination
+          bun run typecheck
       - name: Verify exact diagnostic script on original baseline
         shell: bash
         run: |
@@ -100,3 +153,13 @@ jobs:
           cd "$baseline"
           bun install --frozen-lockfile --no-progress
           bash "$script" baseline
+      - name: Retain the exact executed inputs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sol-native-executed-inputs
+          path: |
+            ${{ runner.temp }}/sol-native-executed-checkout.json
+            ${{ runner.temp }}/sol-native-executed-workflow.yml
+          if-no-files-found: error
+          retention-days: 7
