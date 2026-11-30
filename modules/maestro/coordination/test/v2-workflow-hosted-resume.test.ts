@@ -11,6 +11,7 @@ import { AuthoringStore } from "@orchestra/relay/authoring/store"
 import { JudgeConfig } from "@orchestra/relay/judge/config"
 import { LedgerRead } from "@orchestra/relay/ledger/read"
 import { AgentV2 } from "@orchestra/core/agent"
+import { BoardProjectTable } from "@orchestra/core/board/sql"
 import { Catalog } from "@orchestra/core/catalog"
 import { Config } from "@orchestra/core/config"
 import { ConfigCompaction } from "@orchestra/core/config/compaction"
@@ -32,6 +33,7 @@ import { ReferenceGuidance } from "@orchestra/core/reference/guidance"
 import { Relay } from "@orchestra/core/relay"
 import { RelayJudge } from "../../../../packages/core/src/relay-judge"
 import { RelayWorkflowBinding } from "@orchestra/core/relay-workflow-binding"
+import { ReviewRepoCI } from "@orchestra/core/review-toolkit/repo-ci"
 import { AbsolutePath } from "@orchestra/core/schema"
 import { SessionStore, SessionV2 } from "@orchestra/core/session"
 import { SessionEvent } from "@orchestra/core/session/event"
@@ -51,11 +53,15 @@ import { ToolRegistry } from "@orchestra/core/tool/registry"
 import { expectSpawn } from "@orchestra/core/test/fixture/omni-expect"
 import { settleTool } from "@orchestra/core/test/lib/tool"
 import { systemContextLayer } from "@orchestra/core/test/session-runner-harness"
+import { Board } from "@orchestra/schema/board"
 import { MaestroEvent } from "@orchestra/schema/maestro-event"
 import { RelayArm } from "@orchestra/schema/relay-arm"
 import { GovernanceDispatchV2 } from "../src/v2/governance/dispatch"
 import { GovernanceInputV2 } from "../src/v2/governance/input"
 import { GovernanceRecordsV2 } from "../src/v2/governance/records"
+import { MaestroSeats } from "../src/v2/seats-service"
+import { MaestroToolGate } from "../src/v2/tools/gate"
+import { HostedPlanProof } from "../src/v2/tools/hosted-plan-proof"
 import { MaestroReviewRecords } from "../src/v2/tools/review-records"
 import { MaestroWorkflowHostV2 } from "../src/v2/workflow/host"
 import { WorkflowReceiptCustody } from "../src/v2/workflow/receipt-custody"
@@ -66,7 +72,9 @@ import { WorkflowSettlementV2 } from "../src/v2/workflow/settlement"
 import { installHostedGuard, publishedGuardCommand } from "./fixture/hosted-guard"
 import { publishedJudge, publishedTypecheckCommand } from "./fixture/hosted-judge"
 import { fixturePrepareSource, publishedPrepareCases, publishedPrepareCommand } from "./fixture/hosted-prepare"
-import { repo } from "./fixture/lucy-pr-entry"
+import { workCard } from "./fixture/lucy-governed-data"
+import { authoredSkills, repo } from "./fixture/lucy-pr-entry"
+import { qualifiedCodeRound } from "./fixture/qualified-code-round"
 import { worktree } from "./fixture/v2-governance"
 
 const actionsRun = process.env.GITHUB_RUN_ID
@@ -94,12 +102,13 @@ type ChallengeIsolation = {
 const fixture = Effect.fn("HostedResumeFixture")(function* (
   root: string,
   mode: "resume" | "guard-failure" | "typecheck-failure" | "competing" | "c-withdrawn" | "approval-withdrawn" | "c-replaced" |
-    "pinned-guard" | "guard-bootstrap" | "challenge-isolation" | "retained-report-withdrawn" | "junit-withdrawn" = "resume",
+    "pinned-guard" | "guard-bootstrap" | "challenge-isolation" | "retained-report-withdrawn" | "junit-withdrawn" | "code-review" = "resume",
   isolation?: ChallengeIsolation,
   boundaryControl?: "git-order" | "prepare-fail" | "prepare-pass" | "prepare-replace-c" | "prepare-withdraw-junit",
 ) {
   const directory = path.join(root, "repo")
   const receipts = path.join(root, "receipts")
+  const nativeCodeReview = mode === "code-review"
   const replaceAfterPrepare = boundaryControl === "prepare-replace-c"
   const withdrawAfterPrepare = boundaryControl === "prepare-withdraw-junit"
   const judgeHoldsAfterPrepare = replaceAfterPrepare || withdrawAfterPrepare
@@ -299,7 +308,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     }),
   })
   const graph = AppNodeBuilder.build(LayerNode.group([
-    Database.node, EventV2.node, SessionStore.node, LocationServiceMap.node, GitCli.node, FSUtil.node,
+    Database.node, EventV2.node, SessionStore.node, LocationServiceMap.node, GitCli.node, FSUtil.node, AppProcess.node,
     SessionV2.node, SessionExecution.node, MaestroWorkflowHostV2.node,
   ]), [
     [Database.node, Database.layerFromPath(path.join(root, "session.sqlite"))],
@@ -360,7 +369,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     [Snapshot.node, Snapshot.noopLayer],
     [SkillGuidance.node, Layer.succeed(SkillGuidance.Service, { load: () => Effect.succeed(SystemContext.empty) })],
     [ReferenceGuidance.node, Layer.succeed(ReferenceGuidance.Service, { load: () => Effect.succeed(SystemContext.empty) })],
-    [SkillV2.node, Layer.mock(SkillV2.Service, { list: () => Effect.succeed([]) })],
+    [SkillV2.node, Layer.mock(SkillV2.Service, { list: () => nativeCodeReview ? Effect.promise(authoredSkills) : Effect.succeed([]) })],
     [SystemContextRegistry.node, systemContextLayer],
     [PermissionV2.node, Layer.mock(PermissionV2.Service, {
       assert: (request) => Effect.sync(() => {
@@ -400,7 +409,11 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     }))
     yield* Effect.promise(() => usePublishedGuard
       ? installHostedGuard(directory, mode === "guard-bootstrap")
-      : writeFile(path.join(directory, "package.json"), "{}"))
+      : writeFile(path.join(directory, "package.json"), nativeCodeReview
+        ? JSON.stringify({ name: "code-review-fixture", scripts: { "test:ci": "exit 98" } }) : "{}"))
+    if (nativeCodeReview) yield* Effect.promise(() => writeFile(path.join(directory, "bun.lock"), JSON.stringify({
+        lockfileVersion: 1, workspaces: { "": { name: "code-review-fixture" } }, packages: {},
+    })))
     const tui = path.join(directory, "packages/tui")
     const compiler = path.resolve(import.meta.dir, "../../../../node_modules/.bin/tsgo")
     yield* Effect.promise(async () => {
@@ -417,7 +430,8 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
       if (scopedJudge) await writeFile(path.join(directory, publishedJudge.context[2]), 'export const route = "fixture context"\n')
     })
     yield* writeCandidate("// fixture baseline")
-    yield* command("add", "package.json", "packages/tui", ...writePaths, ...(usePublishedGuard ? ["script/guards"] : []))
+    yield* command("add", "package.json", "packages/tui", ...writePaths,
+      ...(usePublishedGuard ? ["script/guards"] : []), ...(nativeCodeReview ? ["bun.lock"] : []))
     const base = yield* command("commit", "-m", "Add named fixture cases").pipe(
       Effect.andThen(command("rev-parse", "HEAD")),
     )
@@ -454,11 +468,17 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     const relay = Context.get(context, Relay.Service)
     const agents = Context.get(context, AgentV2.Service)
     const catalog = Context.get(context, Catalog.Service)
-    yield* agents.transform((draft) => draft.update(backend, (agent) => {
-      agent.mode = "subagent"
-      agent.engine = "claude-code"
-      agent.model = model
-    }))
+    yield* agents.transform((draft) => {
+      draft.update(backend, (agent) => {
+        agent.mode = "subagent"
+        agent.engine = "claude-code"
+        agent.model = model
+      })
+      if (nativeCodeReview) {
+        draft.update(AgentV2.defaultID, (agent) => { agent.model = model })
+        draft.update(AgentV2.ID.make("lucy"), (agent) => { agent.mode = "subagent" })
+      }
+    })
     yield* catalog.transform((draft) => {
       draft.model.update(model.providerID, model.id, (entry) => {
         entry.enabled = true
@@ -512,18 +532,6 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     yield* events.publish(MaestroEvent.PlanRevision.RecordedV3, {
       ...plan, id: planRevisionID, revisionHash, createdAt: 1,
     }, { id: planRevisionID })
-    const shared = {
-      sessionID: parent.id, projectID: parent.projectID, workCardHash: "c".repeat(64), routedMemberID: backend,
-      rosterHash: "d".repeat(64), grantHash: "e".repeat(64), reviewPolicyHash: "f".repeat(64),
-    }
-    const validationRecordID = EventV2.ID.make("evt_hosted_fixture_validation")
-    const validation = {
-      ...shared, planRevisionID, contextRecordID: "evt_fixture_context", contextHash: "fixture-context",
-      reviewBaseSHA: base, workCardID: "fixture-card", workCard: "Fixture work card",
-      validatorID: "maestro" as const, validatorVersion: "fixture", actor: MaestroReviewRecords.actor(parent, "maestro"),
-      checks: [{ id: "fixture", status: "PASS" as const, detail: "fixture setup" }], outcome: "VALID" as const,
-    }
-    yield* events.publish(MaestroEvent.Validation.RecordedV3, validation, { id: validationRecordID })
     const proof = (input: {
       base: string
       head: string
@@ -551,6 +559,34 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
       }))
       return createHash("sha256").update(body).digest("hex")
     })
+    const planProof = yield* proof({ base, head, tree: planTree, snapshot: head })
+    const card = nativeCodeReview ? `${workCard}\n${HostedPlanProof.checkID}: ${planProof}` : "Fixture work card"
+    const shared = {
+      sessionID: parent.id, projectID: parent.projectID, workCardHash: MaestroReviewRecords.workCardHash(card), routedMemberID: backend,
+      rosterHash: "d".repeat(64), grantHash: "e".repeat(64), reviewPolicyHash: "f".repeat(64),
+    }
+    const validationRecordID = EventV2.ID.make("evt_hosted_fixture_validation")
+    const contextRecordID = EventV2.ID.make("evt_fixture_context")
+    const validation = {
+      ...shared, planRevisionID, contextRecordID, contextHash: "fixture-context",
+      reviewBaseSHA: base, workCardID: "fixture-card", workCard: card,
+      validatorID: "maestro" as const, validatorVersion: "fixture", actor: MaestroReviewRecords.actor(parent, "maestro"),
+      checks: [nativeCodeReview ? { id: HostedPlanProof.checkID, status: "PASS" as const, detail: planProof }
+        : { id: "fixture", status: "PASS" as const, detail: "fixture setup" }], outcome: "VALID" as const,
+    }
+    if (nativeCodeReview) {
+      yield* events.publish(MaestroEvent.Context.Recorded, {
+        id: contextRecordID, sessionID: parent.id, projectID: parent.projectID, planRevisionID, directory,
+        mode: "UNGROUNDED", branch: yield* command("branch", "--show-current"), headSHA: head, changedPaths: [],
+        currentEvidenceIdentityHash: validation.contextHash, contextHash: validation.contextHash, status: "CURRENT", createdAt: 1,
+      }, { id: contextRecordID })
+      yield* database.db.insert(BoardProjectTable).values({
+        id: Board.ProjectID.create(), key: "ROUND", name: "Native code review", goal: "Review the held fixture result.",
+        status: "active", github_state: "off", next_issue_number: 1, next_epic_number: 1, repo_project_id: parent.projectID,
+        review_accepted_unavailable: ["no-build"],
+      }).run().pipe(Effect.orDie)
+    }
+    yield* events.publish(MaestroEvent.Validation.RecordedV3, validation, { id: validationRecordID })
     const recordReview = (stage: "plan" | "code", artifact: {
       baseSHA: string; headSHA: string; sha256: string; changedPaths: readonly string[]
     }, hostedChecksDigest: string, verdict: "APPROVE" | "FIX_FIRST" = "APPROVE", id = validationRecordID) =>
@@ -559,7 +595,6 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
         stage, verdict, reviewerID: "lucy", reviewMethodVersion: "fixture-review", findings: [], hostedChecksDigest,
         artifact: { ...artifact, worktree: directory, workCardHash: shared.workCardHash },
       })
-    const planProof = yield* proof({ base, head, tree: planTree, snapshot: head })
     const reviewedPlan = {
       baseSHA: base, headSHA: head, sha256: RelayWorkflowBinding.digest(planDiff.stdout), changedPaths: writePaths,
     }
@@ -745,6 +780,56 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     const verifiedPackages = () => database.db.select().from(EventV2.EventTable)
       .where(eq(EventV2.EventTable.type, EventV2.versionedType(definition.type, 2))).all().pipe(Effect.orDie)
     const arm = path.join(relay.paths.arms, token)
+    if (nativeCodeReview) {
+      expect(yield* WorkflowReviewV2.receiptState(database.db, parent.id, validationRecordID, result.tree)).toEqual({ status: "missing" })
+      const candidate = { worktree: directory, base: head, head: result.tree }
+      const digest = yield* WorkflowReceiptCustody.hold(directory, proof({
+        base: head, head: result.tree, tree: result.tree, snapshot, challenge: hold.challenge, cases: testCases,
+      }))
+      expect(yield* Effect.promise(() => ReviewRepoCI.capture(candidate))).toMatchObject({
+        digest, receipt: { tree: result.tree, holdChallenge: hold.challenge },
+      })
+      const signedFile = path.join(receipts, `${result.tree}.json`)
+      const originalC = yield* Effect.promise(() => readFile(signedFile))
+      const fs = yield* FSUtil.Service
+      const processes = yield* AppProcess.Service
+      const execution = yield* SessionExecution.Service
+      yield* qualifiedCodeRound({
+        tools: {
+          services: { db: database.db, store, events, atlas: { git, fs,
+            config: Context.get(context, Config.Service), skills: Context.get(context, SkillV2.Service) } },
+          gate: MaestroToolGate.make(agents, MaestroSeats.make([backend, "lucy"])),
+          permission: Context.get(context, PermissionV2.Service), workflowHost: Option.some(workflow), processes,
+        }, sessions, execution, authoritySessionID: parent.id, validationRecordID, workCard: card, hostedDigest: digest, model,
+      })
+      const recorded = yield* WorkflowReviewV2.receipt(database.db, parent.id, validationRecordID, result.tree)
+      if (!recorded) return yield* Effect.die("Native code round did not leave a current approval")
+      expect(recorded.data).toMatchObject({
+        stage: "code", verdict: "APPROVE", reviewMethodVersion: "review-v2/code/standard", validationRecordID,
+        hostRound: { executionTier: "standard" }, hostedChecksDigest: digest, artifact: codeArtifact,
+        routingDigest: expect.stringMatching(/^[a-f0-9]{64}$/), catalogDigest: expect.stringMatching(/^[a-f0-9]{64}$/),
+      })
+      yield* expectUnadvanced()
+      const settled = yield* invoke("native_code_review_resume")
+      expect(settled.result.type).not.toBe("error")
+      expect(Schema.decodeUnknownSync(TaskTool.Output)(settled.output?.structured)).toMatchObject({
+        sessionID: child.id, text: workerReply,
+      })
+      expect((yield* current()).state).toBe("complete")
+      expect(yield* store.entries(child.id)).toEqual(original)
+      expect(yield* admittedRows()).toEqual(admitted)
+      expect(calls).toMatchObject({ provider: 1, judges: [judgeCriterion], transition: 1, reply: hold.assistantMessageID })
+      expect(calls.package).toHaveLength(1)
+      const proofs = yield* verifiedPackages()
+      expect(proofs).toHaveLength(1)
+      const saved = Schema.decodeUnknownSync(definition.data)(proofs[0]!.data)
+      expect(saved).toMatchObject({ reviewID: recorded.id, hostedChecksDigest: digest, expected: hold.expected,
+        target: hold.target, executionSessionID: child.id, assistantMessageID: hold.assistantMessageID, testCases })
+      yield* WorkflowSettlementV2.verifyRetainedPackage(fs, directory, saved.reportSHA256)
+      expect(yield* Effect.promise(() => readFile(signedFile))).toEqual(originalC)
+      expect((yield* relay.audit(token)).chain_intact).toBe(true)
+      return
+    }
     if (mode === "challenge-isolation") {
       if (!isolation) return yield* Effect.die("Expected custody shared by both fixture holds")
       const leaf = path.join(receipts, `${result.tree}.json`)
@@ -1441,6 +1526,11 @@ test.skipIf(!actionsLinux)("the native terminal gate reruns the accepted publish
 test.skipIf(!actionsLinux)("a valid C and APPROVE replaced after the successful published prepare rerun hold before the judge", async () => {
   expectSpawn(import.meta.path)
   await Effect.runPromise(Effect.scoped(Effect.flatMap(worktree, (root) => fixture(root, "resume", undefined, "prepare-replace-c"))))
+}, 120_000)
+
+test.skipIf(!actionsLinux)("a native Standard code review records authenticated C and resumes the original held Task", async () => {
+  expectSpawn(import.meta.path)
+  await Effect.runPromise(Effect.scoped(Effect.flatMap(worktree, (root) => fixture(root, "code-review"))))
 }, 120_000)
 
 test.skipIf(!actionsLinux)("withdrawing the exact retained JUnit after the successful published prepare rerun holds before the judge", async () => {
