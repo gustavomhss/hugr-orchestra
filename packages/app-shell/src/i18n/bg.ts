@@ -836,6 +836,15 @@ export const dict = {
   "prompt.loading": "Подканата се зарежда...",
   "terminal.loading": "Терминалът се зарежда...",
   "terminal.title": "Терминал",
+  "terminal.input.label": "Вход на терминала",
+  "terminal.input.instructions":
+    "Tab и Shift+Tab се изпращат към програмата в терминала. Натиснете Ctrl+Shift+F6, за да напуснете входа на терминала и да преместите фокуса върху „Прочитане на изхода“.",
+  "terminal.output.read": "Прочитане на изхода",
+  "terminal.output.title": "Изход на терминала",
+  "terminal.output.description":
+    "Копие само за четене на текущия екран на терминала и наличния предишен изход. Опреснете, за да включите по-новия изход.",
+  "terminal.output.refresh": "Опресняване на изхода",
+  "terminal.output.failed": "Изходът на терминала не можа да бъде прочетен",
   "terminal.title.numbered": "Терминал {{number}}",
   "terminal.close": "Затворете терминала",
   "terminal.connectionLost.title": "Загубена връзка",

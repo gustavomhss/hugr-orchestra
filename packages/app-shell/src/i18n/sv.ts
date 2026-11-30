@@ -836,6 +836,15 @@ export const dict = {
   "prompt.loading": "Laddar prompt...",
   "terminal.loading": "Laddar terminal...",
   "terminal.title": "Terminal",
+  "terminal.input.label": "Terminalinmatning",
+  "terminal.input.instructions":
+    "Tab och Shift+Tab skickas till programmet i terminalen. Tryck på Ctrl+Shift+F6 för att lämna terminalinmatningen och flytta fokus till ”Läs utdata”.",
+  "terminal.output.read": "Läs utdata",
+  "terminal.output.title": "Terminalutdata",
+  "terminal.output.description":
+    "En skrivskyddad kopia av terminalens aktuella skärm och tillgängliga tidigare utdata. Uppdatera för att inkludera nyare utdata.",
+  "terminal.output.refresh": "Uppdatera utdata",
+  "terminal.output.failed": "Kunde inte läsa terminalutdata",
   "terminal.title.numbered": "Terminal {{number}}",
   "terminal.close": "Stäng terminalen",
   "terminal.connectionLost.title": "Anslutning förlorad",

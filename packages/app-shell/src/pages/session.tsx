@@ -6,7 +6,7 @@ import type { Project } from "@/v2-types"
 import { getFilename } from "@orchestra/core/util/path"
 import { useDialog } from "@orchestra/ui/context/dialog"
 import { useMutation } from "@tanstack/solid-query"
-import { batch, ErrorBoundary, onCleanup, Suspense, Show, Match, Switch, createMemo, createEffect, createComputed, createSignal, createUniqueId, on, onMount, untrack } from "solid-js"
+import { ErrorBoundary, onCleanup, Suspense, Show, Match, Switch, createMemo, createEffect, createComputed, createSignal, createUniqueId, on, onMount, untrack } from "solid-js"
 import { makeEventListener } from "@solid-primitives/event-listener"
 import { createMediaQuery } from "@solid-primitives/media"
 import { createResizeObserver } from "@solid-primitives/resize-observer"
@@ -80,6 +80,7 @@ import { createSessionLineage } from "./session/session-lineage"
 import { createSessionVcsReview } from "./session/session-vcs-review"
 import { SessionCapabilitiesProvider } from "./session/capabilities"
 import { sessionRecoveryLanguage } from "@/i18n/session-recovery"
+import { runPromptRollbackMutation } from "./session/prompt-rollback"
 
 type FollowupItem = QueuedPrompt
 type FollowupEdit = Pick<FollowupItem, "id" | "prompt" | "context">
@@ -91,29 +92,6 @@ const sessionViewState = () => ({
   messageId: undefined as string | undefined,
   mobileTab: "session" as "session" | "changes",
 })
-
-async function runPromptRollbackMutation<T, R>(input: {
-  capturePrompt: () => { current: () => T[]; set: (value: T[]) => void; reset: () => void }
-  optimistic: (prompt: { set: (value: T[]) => void; reset: () => void }) => void
-  request: () => Promise<R>
-  complete: (result: R) => void
-  rollback: () => void
-  fail: (error: unknown) => void
-}) {
-  const prompt = input.capturePrompt()
-  const previous = prompt.current().slice()
-  batch(() => input.optimistic(prompt))
-  await input
-    .request()
-    .then(input.complete)
-    .catch((error) => {
-      batch(() => {
-        input.rollback()
-        prompt.set(previous)
-      })
-      input.fail(error)
-    })
-}
 
 export function SessionPage() {
   return (

@@ -807,6 +807,15 @@ export const dict = {
   "prompt.loading": "جارٍ تحميل الموجه...",
   "terminal.loading": "جارٍ تحميل المحطة الطرفية...",
   "terminal.title": "محطة طرفية",
+  "terminal.input.label": "إدخال المحطة الطرفية",
+  "terminal.input.instructions":
+    "يتم إرسال Tab وShift+Tab إلى البرنامج في المحطة الطرفية. اضغط Ctrl+Shift+F6 لمغادرة إدخال المحطة الطرفية ونقل التركيز إلى «قراءة المخرجات».",
+  "terminal.output.read": "قراءة المخرجات",
+  "terminal.output.title": "مخرجات المحطة الطرفية",
+  "terminal.output.description":
+    "نسخة للقراءة فقط من شاشة المحطة الطرفية الحالية وسجل المخرجات السابق المتاح. حدّثها لتضمين المخرجات الأحدث.",
+  "terminal.output.refresh": "تحديث المخرجات",
+  "terminal.output.failed": "تعذّرت قراءة مخرجات المحطة الطرفية",
   "terminal.title.numbered": "محطة طرفية {{number}}",
   "terminal.close": "إغلاق المحطة الطرفية",
   "terminal.connectionLost.title": "فقد الاتصال",

@@ -899,6 +899,15 @@ export const dict = {
   "prompt.loading": "Memuat prompt...",
   "terminal.loading": "Memuat terminal...",
   "terminal.title": "Terminal",
+  "terminal.input.label": "Input terminal",
+  "terminal.input.instructions":
+    "Tab dan Shift+Tab dikirim ke program di terminal. Tekan Ctrl+Shift+F6 untuk keluar dari input terminal dan memindahkan fokus ke «Baca output».",
+  "terminal.output.read": "Baca output",
+  "terminal.output.title": "Output terminal",
+  "terminal.output.description":
+    "Salinan hanya-baca dari layar terminal saat ini dan riwayat output yang tersedia. Muat ulang untuk menyertakan output yang lebih baru.",
+  "terminal.output.refresh": "Muat ulang output",
+  "terminal.output.failed": "Tidak dapat membaca output terminal",
   "terminal.title.numbered": "Terminal {{number}}",
   "terminal.close": "Tutup terminal",
   "terminal.connectionLost.title": "Koneksi Terputus",

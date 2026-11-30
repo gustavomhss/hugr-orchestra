@@ -836,6 +836,15 @@ export const dict = {
   "prompt.loading": "Բեռնվում է հուշում...",
   "terminal.loading": "Բեռնվում է տերմինալը...",
   "terminal.title": "Տերմինալ",
+  "terminal.input.label": "Տերմինալի մուտքագրում",
+  "terminal.input.instructions":
+    "Tab և Shift+Tab ստեղները փոխանցվում են տերմինալի ծրագրին։ Սեղմեք Ctrl+Shift+F6՝ տերմինալի մուտքագրումից դուրս գալու և ֆոկուսը «Կարդալ արտածումը» կոճակին տեղափոխելու համար։",
+  "terminal.output.read": "Կարդալ արտածումը",
+  "terminal.output.title": "Տերմինալի արտածում",
+  "terminal.output.description":
+    "Տերմինալի ընթացիկ էկրանի և հասանելի նախորդ արտածման միայն ընթերցման համար նախատեսված պատճենը։ Թարմացրեք՝ ավելի նոր արտածումը ներառելու համար։",
+  "terminal.output.refresh": "Թարմացնել արտածումը",
+  "terminal.output.failed": "Չհաջողվեց կարդալ տերմինալի արտածումը",
   "terminal.title.numbered": "Տերմինալ {{number}}",
   "terminal.close": "Փակել տերմինալը",
   "terminal.connectionLost.title": "Կապը կորցրած",

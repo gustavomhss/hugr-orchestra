@@ -844,6 +844,15 @@ export const dict: Record<string, string> = {
   "prompt.loading": "མངོན་གསལ་འབད་དོ།",
   "terminal.loading": "ཊར་མི་ནཱལ་མངོན་གསལ་འབད་དོ་...",
   "terminal.title": "ཊར་མི་ནཱལ།",
+  "terminal.input.label": "ཊར་མི་ནཱལ་ནང་བཙུགས།",
+  "terminal.input.instructions":
+    "Tab དང་ Shift+Tab འདི་ ཊར་མི་ནཱལ་ནང་གི་གློག་རིམ་ལུ་གཏངམ་ཨིན། ཊར་མི་ནཱལ་ནང་བཙུགས་ལས་ཐོན་ཏེ་ «ཨའུཊི་པུཊི་ལྷག» ལུ་ཆེད་དམིགས་སོར་ནིའི་དོན་ལུ་ Ctrl+Shift+F6 ཨེབ།",
+  "terminal.output.read": "ཨའུཊི་པུཊི་ལྷག",
+  "terminal.output.title": "ཊར་མི་ནཱལ་ཨའུཊི་པུཊི།",
+  "terminal.output.description":
+    "ཊར་མི་ནཱལ་གྱི་ད་ལྟོའི་གསལ་གཞི་དང་ ཐོབ་ཚུགས་པའི་ཧེ་མའི་ཨའུཊི་པུཊི་གི་ ལྷག་ནི་རྐྱངམ་ཅིག་གི་འདྲ་བཤུས། ཨའུཊི་པུཊི་གསརཔ་ཚུ་བཙུགས་ནིའི་དོན་ལུ་ གསརཔ་བཟོ།",
+  "terminal.output.refresh": "ཨའུཊི་པུཊི་གསརཔ་བཟོ།",
+  "terminal.output.failed": "ཊར་མི་ནཱལ་ཨའུཊི་པུཊི་ལྷག་མ་ཚུགས།",
   "terminal.title.numbered": "ཊར་མི་ནཱལ་ {{number}}།",
   "terminal.close": "ཊར་མི་ནཱལ་ཁ་བསྡམས།",
   "terminal.connectionLost.title": "མཐུད་ལམ་བརླག་སྟོར་ཞུགས་ཡོདཔ།",

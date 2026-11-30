@@ -839,6 +839,15 @@ export const dict = {
   "prompt.loading": "Prompt betöltése...",
   "terminal.loading": "Terminál betöltése...",
   "terminal.title": "Terminál",
+  "terminal.input.label": "Terminálbemenet",
+  "terminal.input.instructions":
+    "A Tab és a Shift+Tab a terminálban futó programhoz kerül. A Ctrl+Shift+F6 megnyomásával kiléphet a terminálbemenetből, és a „Kimenet olvasása” gombra helyezheti a fókuszt.",
+  "terminal.output.read": "Kimenet olvasása",
+  "terminal.output.title": "Terminálkimenet",
+  "terminal.output.description":
+    "Csak olvasható másolat a terminál aktuális képernyőjéről és a rendelkezésre álló korábbi kimenetről. Frissítse az újabb kimenet megjelenítéséhez.",
+  "terminal.output.refresh": "Kimenet frissítése",
+  "terminal.output.failed": "Nem sikerült olvasni a terminál kimenetét",
   "terminal.title.numbered": "Terminal {{number}}",
   "terminal.close": "Zárja be a terminált",
   "terminal.connectionLost.title": "Kapcsolat megszakadt",

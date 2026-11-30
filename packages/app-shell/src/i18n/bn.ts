@@ -831,6 +831,15 @@ export const dict: Record<string, string> = {
   "prompt.loading": "প্রম্পট লোড হচ্ছে...",
   "terminal.loading": "টার্মিনাল লোড হচ্ছে...",
   "terminal.title": "টার্মিনাল",
+  "terminal.input.label": "টার্মিনাল ইনপুট",
+  "terminal.input.instructions":
+    "Tab এবং Shift+Tab টার্মিনালের প্রোগ্রামে পাঠানো হয়। টার্মিনাল ইনপুট থেকে বেরিয়ে «আউটপুট পড়ুন» বোতামে ফোকাস করতে Ctrl+Shift+F6 চাপুন।",
+  "terminal.output.read": "আউটপুট পড়ুন",
+  "terminal.output.title": "টার্মিনাল আউটপুট",
+  "terminal.output.description":
+    "টার্মিনালের বর্তমান পর্দা এবং উপলব্ধ পূর্ববর্তী আউটপুটের শুধু পড়ার উপযোগী একটি অনুলিপি। নতুন আউটপুট অন্তর্ভুক্ত করতে রিফ্রেশ করুন।",
+  "terminal.output.refresh": "আউটপুট রিফ্রেশ করুন",
+  "terminal.output.failed": "টার্মিনাল আউটপুট পড়া যায়নি",
   "terminal.title.numbered": "টার্মিনাল {{number}}",
   "terminal.close": "টার্মিনাল বন্ধ করুন",
   "terminal.connectionLost.title": "সংযোগ হারিয়েছে",

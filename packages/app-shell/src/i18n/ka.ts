@@ -831,6 +831,15 @@ export const dict = {
   "prompt.loading": "იტვირთება მოთხოვნა...",
   "terminal.loading": "იტვირთება ტერმინალი...",
   "terminal.title": "ტერმინალი",
+  "terminal.input.label": "ტერმინალის შეყვანა",
+  "terminal.input.instructions":
+    "Tab და Shift+Tab ტერმინალში გაშვებულ პროგრამას გადაეცემა. ტერმინალის შეყვანიდან გამოსასვლელად და ფოკუსის „გამოტანის წაკითხვა“ ღილაკზე გადასატანად დააჭირეთ Ctrl+Shift+F6-ს.",
+  "terminal.output.read": "გამოტანის წაკითხვა",
+  "terminal.output.title": "ტერმინალის გამოტანა",
+  "terminal.output.description":
+    "ტერმინალის მიმდინარე ეკრანისა და ხელმისაწვდომი წინა გამოტანის მხოლოდ წასაკითხი ასლი. უფრო ახალი გამოტანის ჩასართავად განაახლეთ.",
+  "terminal.output.refresh": "გამოტანის განახლება",
+  "terminal.output.failed": "ტერმინალის გამოტანის წაკითხვა ვერ მოხერხდა",
   "terminal.title.numbered": "ტერმინალი {{number}}",
   "terminal.close": "ტერმინალის დახურვა",
   "terminal.connectionLost.title": "კავშირი დაიკარგა",

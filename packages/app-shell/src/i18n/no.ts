@@ -728,6 +728,15 @@ export const dict = {
   "prompt.loading": "Laster prompt...",
   "terminal.loading": "Laster terminal...",
   "terminal.title": "Terminal",
+  "terminal.input.label": "Terminalinndata",
+  "terminal.input.instructions":
+    "Tab og Shift+Tab sendes til programmet i terminalen. Trykk Ctrl+Shift+F6 for å forlate terminalinndata og flytte fokus til «Les utdata».",
+  "terminal.output.read": "Les utdata",
+  "terminal.output.title": "Terminalutdata",
+  "terminal.output.description":
+    "En skrivebeskyttet kopi av terminalens gjeldende skjerm og tilgjengelige tidligere utdata. Oppdater for å inkludere nyere utdata.",
+  "terminal.output.refresh": "Oppdater utdata",
+  "terminal.output.failed": "Kunne ikke lese terminalutdata",
   "terminal.title.numbered": "Terminal {{number}}",
   "terminal.close": "Lukk terminal",
   "terminal.connectionLost.title": "Tilkobling mistet",

@@ -838,6 +838,15 @@ export const dict = {
   "prompt.loading": "Prompt laden...",
   "terminal.loading": "Terminal laden...",
   "terminal.title": "Terminal",
+  "terminal.input.label": "Terminalinvoer",
+  "terminal.input.instructions":
+    "Tab en Shift+Tab worden naar het programma in de terminal gestuurd. Druk op Ctrl+Shift+F6 om de terminalinvoer te verlaten en de focus naar ‘Uitvoer lezen’ te verplaatsen.",
+  "terminal.output.read": "Uitvoer lezen",
+  "terminal.output.title": "Terminaluitvoer",
+  "terminal.output.description":
+    "Een alleen-lezen kopie van het huidige terminalscherm en de beschikbare eerdere uitvoer. Vernieuw om nieuwere uitvoer op te nemen.",
+  "terminal.output.refresh": "Uitvoer vernieuwen",
+  "terminal.output.failed": "Kan terminaluitvoer niet lezen",
   "terminal.title.numbered": "Terminal {{number}}",
   "terminal.close": "Terminal sluiten",
   "terminal.connectionLost.title": "Verbinding verloren",

@@ -827,6 +827,15 @@ export const dict = {
   "prompt.loading": "ກຳລັງໂຫຼດຂໍ້ຄວາມ...",
   "terminal.loading": "ກຳລັງໂຫຼດເຄື່ອງໃຊ້...",
   "terminal.title": "ສະຖານີ",
+  "terminal.input.label": "ການປ້ອນຂໍ້ມູນສະຖານີ",
+  "terminal.input.instructions":
+    "Tab ແລະ Shift+Tab ຖືກສົ່ງໄປຫາໂປຣແກຣມໃນສະຖານີ. ກົດ Ctrl+Shift+F6 ເພື່ອອອກຈາກການປ້ອນຂໍ້ມູນສະຖານີ ແລະຍ້າຍໂຟກັສໄປທີ່ «ອ່ານຜົນລັບ».",
+  "terminal.output.read": "ອ່ານຜົນລັບ",
+  "terminal.output.title": "ຜົນລັບຂອງສະຖານີ",
+  "terminal.output.description":
+    "ສຳເນົາແບບອ່ານຢ່າງດຽວຂອງໜ້າຈໍສະຖານີປັດຈຸບັນ ແລະຜົນລັບກ່ອນໜ້າທີ່ຍັງມີຢູ່. ໂຫຼດຄືນໃໝ່ເພື່ອລວມຜົນລັບທີ່ໃໝ່ກວ່າ.",
+  "terminal.output.refresh": "ໂຫຼດຜົນລັບຄືນໃໝ່",
+  "terminal.output.failed": "ບໍ່ສາມາດອ່ານຜົນລັບຂອງສະຖານີໄດ້",
   "terminal.title.numbered": "ສະຖານີ {{number}}",
   "terminal.close": "ປິດ terminal",
   "terminal.connectionLost.title": "ສູນເສຍການເຊື່ອມຕໍ່",

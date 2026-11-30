@@ -834,6 +834,15 @@ export const dict = {
   "prompt.loading": "Промпт бор шуда истодааст...",
   "terminal.loading": "Терминал бор карда мешавад...",
   "terminal.title": "Терминал",
+  "terminal.input.label": "Вуруди терминал",
+  "terminal.input.instructions":
+    "Tab ва Shift+Tab ба барномаи терминал фиристода мешаванд. Барои баромадан аз вуруди терминал ва гузаронидани диққат ба «Хондани хуруҷ», Ctrl+Shift+F6-ро пахш кунед.",
+  "terminal.output.read": "Хондани хуруҷ",
+  "terminal.output.title": "Хуруҷи терминал",
+  "terminal.output.description":
+    "Нусхаи танҳо барои хондани экрани ҷории терминал ва таърихи дастраси хуруҷ. Барои дохил кардани хуруҷи навтар онро навсозӣ кунед.",
+  "terminal.output.refresh": "Навсозии хуруҷ",
+  "terminal.output.failed": "Хуруҷи терминал хонда нашуд",
   "terminal.title.numbered": "Терминал {{number}}",
   "terminal.close": "Терминалро пӯшед",
   "terminal.connectionLost.title": "Пайвастшавӣ гум шуд",

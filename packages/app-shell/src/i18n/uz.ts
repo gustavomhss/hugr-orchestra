@@ -836,6 +836,15 @@ export const dict = {
   "prompt.loading": "Tezkor yuklanmoqda...",
   "terminal.loading": "Terminal yuklanmoqda...",
   "terminal.title": "Terminal",
+  "terminal.input.label": "Terminalga kiritish",
+  "terminal.input.instructions":
+    "Tab va Shift+Tab terminaldagi dasturga yuboriladi. Terminalga kiritishdan chiqish va fokusni «Chiqishni o‘qish» tugmasiga o‘tkazish uchun Ctrl+Shift+F6 tugmalarini bosing.",
+  "terminal.output.read": "Chiqishni o‘qish",
+  "terminal.output.title": "Terminal chiqishi",
+  "terminal.output.description":
+    "Terminalning joriy ekrani va mavjud oldingi chiqishning faqat o‘qish uchun nusxasi. Yangiroq chiqishni kiritish uchun yangilang.",
+  "terminal.output.refresh": "Chiqishni yangilash",
+  "terminal.output.failed": "Terminal chiqishini o‘qib bo‘lmadi",
   "terminal.title.numbered": "{{number}} terminali",
   "terminal.close": "Terminalni yoping",
   "terminal.connectionLost.title": "Ulanish uzildi",

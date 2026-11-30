@@ -834,6 +834,15 @@ export const dict = {
   "prompt.loading": "Hleður tilkynningu...",
   "terminal.loading": "Hleður útstöð...",
   "terminal.title": "Skel",
+  "terminal.input.label": "Inntak skeljar",
+  "terminal.input.instructions":
+    "Tab og Shift+Tab eru send til forritsins í skelinni. Ýttu á Ctrl+Shift+F6 til að fara úr inntaki skeljar og færa fókus á „Lesa úttak“.",
+  "terminal.output.read": "Lesa úttak",
+  "terminal.output.title": "Úttak skeljar",
+  "terminal.output.description":
+    "Skrifvarið afrit af núverandi skjá skeljarinnar og tiltæku fyrra úttaki. Endurnýjaðu til að taka með nýrra úttak.",
+  "terminal.output.refresh": "Endurnýja úttak",
+  "terminal.output.failed": "Ekki tókst að lesa úttak skeljar",
   "terminal.title.numbered": "Skjáhermir {{number}}",
   "terminal.close": "Lokaðu flugstöðinni",
   "terminal.connectionLost.title": "Tenging rofin",

@@ -836,6 +836,15 @@ export const dict = {
   "prompt.loading": "Ielādē uzvedni...",
   "terminal.loading": "Ielādē termināli...",
   "terminal.title": "Terminālis",
+  "terminal.input.label": "Termināļa ievade",
+  "terminal.input.instructions":
+    "Tab un Shift+Tab tiek nosūtīti termināļa programmai. Nospiediet Ctrl+Shift+F6, lai izietu no termināļa ievades un pārvietotu fokusu uz “Lasīt izvadi”.",
+  "terminal.output.read": "Lasīt izvadi",
+  "terminal.output.title": "Termināļa izvade",
+  "terminal.output.description":
+    "Tikai lasāma pašreizējā termināļa ekrāna un pieejamās iepriekšējās izvades kopija. Atsvaidziniet, lai iekļautu jaunāku izvadi.",
+  "terminal.output.refresh": "Atsvaidzināt izvadi",
+  "terminal.output.failed": "Neizdevās nolasīt termināļa izvadi",
   "terminal.title.numbered": "Terminālis {{number}}",
   "terminal.close": "Aizvērt termināli",
   "terminal.connectionLost.title": "Savienojums zudis",

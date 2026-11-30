@@ -800,6 +800,15 @@ export const dict = {
   "prompt.loading": "プロンプトを読み込み中...",
   "terminal.loading": "ターミナルを読み込み中...",
   "terminal.title": "ターミナル",
+  "terminal.input.label": "ターミナル入力",
+  "terminal.input.instructions":
+    "Tab と Shift+Tab はターミナルのプログラムに送られます。Ctrl+Shift+F6 を押すと、ターミナル入力から抜けて「出力を読む」にフォーカスが移ります。",
+  "terminal.output.read": "出力を読む",
+  "terminal.output.title": "ターミナル出力",
+  "terminal.output.description":
+    "現在のターミナル画面と、利用可能なスクロールバックの読み取り専用コピーです。新しい出力を含めるには更新してください。",
+  "terminal.output.refresh": "出力を更新",
+  "terminal.output.failed": "ターミナル出力を読み取れませんでした",
   "terminal.title.numbered": "ターミナル {{number}}",
   "terminal.close": "ターミナルを閉じる",
   "terminal.connectionLost.title": "接続が失われました",

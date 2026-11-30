@@ -843,6 +843,15 @@ export const dict = {
   "prompt.loading": "پرامپٹ لوڈ ہو رہا ہے...",
   "terminal.loading": "ٹرمینل لوڈ ہو رہا ہے...",
   "terminal.title": "ٹرمینل",
+  "terminal.input.label": "ٹرمینل اِن پٹ",
+  "terminal.input.instructions":
+    "Tab اور Shift+Tab ٹرمینل کے پروگرام کو بھیجے جاتے ہیں۔ ٹرمینل اِن پٹ سے نکلنے اور «آؤٹ پٹ پڑھیں» پر فوکس منتقل کرنے کے لیے Ctrl+Shift+F6 دبائیں۔",
+  "terminal.output.read": "آؤٹ پٹ پڑھیں",
+  "terminal.output.title": "ٹرمینل آؤٹ پٹ",
+  "terminal.output.description":
+    "ٹرمینل کی موجودہ اسکرین اور دستیاب پچھلے آؤٹ پٹ کی صرف پڑھنے کے لیے نقل۔ نیا آؤٹ پٹ شامل کرنے کے لیے ریفریش کریں۔",
+  "terminal.output.refresh": "آؤٹ پٹ ریفریش کریں",
+  "terminal.output.failed": "ٹرمینل آؤٹ پٹ پڑھا نہیں جا سکا",
   "terminal.title.numbered": "ٹرمینل {{number}}",
   "terminal.close": "ٹرمینل بند کریں۔",
   "terminal.connectionLost.title": "کنکشن ختم ہو گیا۔",

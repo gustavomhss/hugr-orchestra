@@ -839,6 +839,15 @@ export const dict = {
   "prompt.loading": "အချက်ပြမှုကို ဖွင့်နေသည်...",
   "terminal.loading": "Terminal ကို ဖွင့်နေသည်...",
   "terminal.title": "Terminal",
+  "terminal.input.label": "Terminal ထည့်သွင်းမှု",
+  "terminal.input.instructions":
+    "Tab နှင့် Shift+Tab ကို Terminal ထဲရှိ ပရိုဂရမ်သို့ ပေးပို့သည်။ Terminal ထည့်သွင်းမှုမှ ထွက်ပြီး «အထွက်ကို ဖတ်ရန်» သို့ အာရုံစိုက်မှုရွှေ့ရန် Ctrl+Shift+F6 ကို နှိပ်ပါ။",
+  "terminal.output.read": "အထွက်ကို ဖတ်ရန်",
+  "terminal.output.title": "Terminal အထွက်",
+  "terminal.output.description":
+    "လက်ရှိ Terminal မျက်နှာပြင်နှင့် ရရှိနိုင်သော ယခင်အထွက်တို့၏ ဖတ်ရန်သာ အသုံးပြုနိုင်သည့် မိတ္တူဖြစ်သည်။ ပိုသစ်သော အထွက်ကို ထည့်သွင်းရန် ပြန်လည်ခေါ်ယူပါ။",
+  "terminal.output.refresh": "အထွက်ကို ပြန်လည်ခေါ်ယူရန်",
+  "terminal.output.failed": "Terminal အထွက်ကို မဖတ်နိုင်ပါ",
   "terminal.title.numbered": "Terminal {{number}}",
   "terminal.close": "Terminal ကို ပိတ်ပါ",
   "terminal.connectionLost.title": "ချိတ်ဆက်မှု ပြတ်တောက်သွားသည်။",

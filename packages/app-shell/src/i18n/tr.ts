@@ -867,6 +867,15 @@ export const dict = {
   "prompt.loading": "İstem yükleniyor...",
   "terminal.loading": "Terminal yükleniyor...",
   "terminal.title": "Terminal",
+  "terminal.input.label": "Terminal girdisi",
+  "terminal.input.instructions":
+    "Tab ve Shift+Tab, terminaldeki programa gönderilir. Terminal girdisinden çıkıp odağı «Çıktıyı oku» üzerine taşımak için Ctrl+Shift+F6 tuşlarına basın.",
+  "terminal.output.read": "Çıktıyı oku",
+  "terminal.output.title": "Terminal çıktısı",
+  "terminal.output.description":
+    "Geçerli terminal ekranının ve kullanılabilir önceki çıktının salt okunur bir kopyası. Daha yeni çıktıyı dahil etmek için yenileyin.",
+  "terminal.output.refresh": "Çıktıyı yenile",
+  "terminal.output.failed": "Terminal çıktısı okunamadı",
   "terminal.title.numbered": "Terminal {{number}}",
   "terminal.close": "Terminali kapat",
   "terminal.connectionLost.title": "Bağlantı kesildi",

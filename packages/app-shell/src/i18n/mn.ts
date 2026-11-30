@@ -836,6 +836,15 @@ export const dict = {
   "prompt.loading": "Промптыг ачаалж байна...",
   "terminal.loading": "Терминал ачаалж байна...",
   "terminal.title": "Терминал",
+  "terminal.input.label": "Терминалын оролт",
+  "terminal.input.instructions":
+    "Tab болон Shift+Tab нь терминал дахь программд дамжуулагдана. Терминалын оролтоос гарч, фокусыг «Гаралтыг унших» руу шилжүүлэхийн тулд Ctrl+Shift+F6 дарна уу.",
+  "terminal.output.read": "Гаралтыг унших",
+  "terminal.output.title": "Терминалын гаралт",
+  "terminal.output.description":
+    "Терминалын одоогийн дэлгэц болон боломжтой өмнөх гаралтын зөвхөн унших зориулалттай хуулбар. Шинэ гаралтыг оруулахын тулд сэргээнэ үү.",
+  "terminal.output.refresh": "Гаралтыг сэргээх",
+  "terminal.output.failed": "Терминалын гаралтыг уншиж чадсангүй",
   "terminal.title.numbered": "Терминал {{number}}",
   "terminal.close": "Терминалыг хаах",
   "terminal.connectionLost.title": "Холболт тасарсан",

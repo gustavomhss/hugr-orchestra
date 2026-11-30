@@ -34,14 +34,13 @@ import { InlineInput } from "@orchestra/ui/inline-input"
 import { ButtonV2 } from "@orchestra/ui/v2/button-v2"
 import { SessionRetry } from "@orchestra/session-ui/session-retry"
 import { isScrollKeyTarget, scrollKey, scrollKeyOwner, ScrollView } from "@orchestra/ui/scroll-view"
-import { TextReveal } from "@orchestra/ui/text-reveal"
-import { TextShimmer } from "@orchestra/ui/text-shimmer"
 import type { AssistantMessage, Part, ToolPart, UserMessage } from "@/v2-wire"
 
 import { showToast } from "@/utils/toast"
 import { createFrameResizeObserver } from "@/utils/frame-resize-observer"
 import { downloadSessionExport, fetchSessionExport, sessionExportFilename } from "@/utils/session-export"
-import { shouldMarkBoundaryGesture, normalizeWheelDelta } from "@/pages/session/message-gesture"
+import { normalizeWheelDelta } from "@/pages/session/message-gesture"
+import { markBoundaryGesture } from "./boundary-gesture"
 import { useDialog } from "@orchestra/ui/context/dialog"
 import { useLanguage } from "@/context/language"
 import { useSessionKey } from "@/pages/session/session-layout"
@@ -61,6 +60,8 @@ import { createTimelineProjection } from "./projection"
 import { MessageComment, TimelineRow, TimelineRowMap } from "./rows"
 import { useRevealPart } from "../capabilities"
 import { TimelineDiffSummaryRow } from "./timeline-diff-summary-row"
+import { TimelineThinkingRow } from "./timeline-thinking-row"
+import { sessionSubtreeIDs } from "./session-subtree"
 import { TimelineErrorCard } from "./timeline-error-row"
 import { filterVirtualIndexes, timelineOverscan } from "./virtual-items"
 import { errorMessage } from "@/pages/layout/helpers"
@@ -89,38 +90,6 @@ const taskDescription = (part: Part, sessionID: string) => {
   if (("metadata" in part.state ? part.state.metadata : undefined)?.sessionId !== sessionID) return
   const value = part.state.input?.description
   if (typeof value === "string" && value) return value
-}
-
-const markBoundaryGesture = (input: {
-  root: HTMLDivElement
-  target: EventTarget | null
-  delta: number
-  onMarkScrollGesture: (target?: EventTarget | null) => void
-}) => {
-  const nested = input.target instanceof Element ? input.target.closest("[data-scrollable]") : undefined
-  const target = nested instanceof HTMLElement ? nested : input.root
-  const mark =
-    target === input.root ||
-    shouldMarkBoundaryGesture({
-      delta: input.delta,
-      scrollTop: target.scrollTop,
-      scrollHeight: target.scrollHeight,
-      clientHeight: target.clientHeight,
-    })
-  if (mark) input.onMarkScrollGesture(input.root)
-}
-
-function TimelineThinkingRow(props: { reasoningHeading?: string; showReasoningSummaries: boolean }) {
-  const language = useLanguage()
-
-  return (
-    <div data-slot="session-turn-thinking">
-      <TextShimmer text={language.t("ui.sessionTurn.status.thinking")} />
-      <Show when={!props.showReasoningSummaries}>
-        <TextReveal text={props.reasoningHeading} class="session-turn-thinking-heading" travel={25} duration={700} />
-      </Show>
-    </div>
-  )
 }
 
 export function MessageTimeline(props: MessageTimelineProps) {
@@ -674,33 +643,7 @@ export function MessageTimeline(props: MessageTimelineProps) {
 
     if (!result) return false
 
-    const removed = new Set<string>([sessionID])
-    const byParent = new Map<string, string[]>()
-    for (const item of sync().data.session) {
-      const parentID = item.parentID
-      if (!parentID) continue
-      const existing = byParent.get(parentID)
-      if (existing) {
-        existing.push(item.id)
-        continue
-      }
-      byParent.set(parentID, [item.id])
-    }
-
-    const stack = [sessionID]
-    while (stack.length) {
-      const parentID = stack.pop()
-      if (!parentID) continue
-
-      const children = byParent.get(parentID)
-      if (!children) continue
-
-      for (const child of children) {
-        if (removed.has(child)) continue
-        removed.add(child)
-        stack.push(child)
-      }
-    }
+    const removed = sessionSubtreeIDs(sessionID, sync().data.session)
 
     sessionArchive.navigateAfterRemoval(sessionID, session.parentID, nextSession?.id)
 

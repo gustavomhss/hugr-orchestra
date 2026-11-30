@@ -839,6 +839,15 @@ export const dict = {
   "prompt.loading": "Φόρτωση προτροπής...",
   "terminal.loading": "Φόρτωση τερματικού...",
   "terminal.title": "Τερματικό",
+  "terminal.input.label": "Είσοδος τερματικού",
+  "terminal.input.instructions":
+    "Τα Tab και Shift+Tab αποστέλλονται στο πρόγραμμα του τερματικού. Πατήστε Ctrl+Shift+F6 για έξοδο από την είσοδο τερματικού και μεταφορά της εστίασης στο «Ανάγνωση εξόδου».",
+  "terminal.output.read": "Ανάγνωση εξόδου",
+  "terminal.output.title": "Έξοδος τερματικού",
+  "terminal.output.description":
+    "Ένα αντίγραφο μόνο για ανάγνωση της τρέχουσας οθόνης του τερματικού και του διαθέσιμου ιστορικού εξόδου. Ανανεώστε το για να συμπεριλάβετε νεότερη έξοδο.",
+  "terminal.output.refresh": "Ανανέωση εξόδου",
+  "terminal.output.failed": "Δεν ήταν δυνατή η ανάγνωση της εξόδου του τερματικού",
   "terminal.title.numbered": "Τερματικό {{number}}",
   "terminal.close": "Κλείσιμο τερματικού",
   "terminal.connectionLost.title": "Η σύνδεση χάθηκε",

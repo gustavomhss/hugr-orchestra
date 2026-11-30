@@ -853,6 +853,15 @@ export const dict = {
   "prompt.loading": "กำลังโหลดพรอมต์...",
   "terminal.loading": "กำลังโหลดเทอร์มินัล...",
   "terminal.title": "เทอร์มินัล",
+  "terminal.input.label": "การป้อนข้อมูลเทอร์มินัล",
+  "terminal.input.instructions":
+    "Tab และ Shift+Tab จะถูกส่งไปยังโปรแกรมในเทอร์มินัล กด Ctrl+Shift+F6 เพื่อออกจากการป้อนข้อมูลเทอร์มินัลและย้ายโฟกัสไปที่ «อ่านผลลัพธ์»",
+  "terminal.output.read": "อ่านผลลัพธ์",
+  "terminal.output.title": "ผลลัพธ์ของเทอร์มินัล",
+  "terminal.output.description":
+    "สำเนาแบบอ่านอย่างเดียวของหน้าจอเทอร์มินัลปัจจุบันและผลลัพธ์ก่อนหน้าที่ยังมีอยู่ รีเฟรชเพื่อรวมผลลัพธ์ที่ใหม่กว่า",
+  "terminal.output.refresh": "รีเฟรชผลลัพธ์",
+  "terminal.output.failed": "ไม่สามารถอ่านผลลัพธ์ของเทอร์มินัลได้",
   "terminal.title.numbered": "เทอร์มินัล {{number}}",
   "terminal.close": "ปิดเทอร์มินัล",
   "terminal.connectionLost.title": "การเชื่อมต่อขาดหาย",

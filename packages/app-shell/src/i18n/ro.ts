@@ -837,6 +837,15 @@ export const dict = {
   "prompt.loading": "Se încarcă promptul...",
   "terminal.loading": "Se încarcă terminalul...",
   "terminal.title": "Terminal",
+  "terminal.input.label": "Intrare în terminal",
+  "terminal.input.instructions":
+    "Tab și Shift+Tab sunt trimise programului din terminal. Apasă Ctrl+Shift+F6 pentru a părăsi intrarea în terminal și a muta focalizarea pe „Citește ieșirea”.",
+  "terminal.output.read": "Citește ieșirea",
+  "terminal.output.title": "Ieșirea terminalului",
+  "terminal.output.description":
+    "O copie doar pentru citire a ecranului curent al terminalului și a istoricului de ieșire disponibil. Reîmprospătează pentru a include ieșirea mai recentă.",
+  "terminal.output.refresh": "Reîmprospătează ieșirea",
+  "terminal.output.failed": "Nu s-a putut citi ieșirea terminalului",
   "terminal.title.numbered": "Terminal {{number}}",
   "terminal.close": "Închide terminalul",
   "terminal.connectionLost.title": "Conexiune pierdută",

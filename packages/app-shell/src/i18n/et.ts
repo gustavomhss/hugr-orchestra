@@ -829,6 +829,15 @@ export const dict = {
   "prompt.loading": "Viipa laadimine...",
   "terminal.loading": "Terminali laadimine...",
   "terminal.title": "Terminal",
+  "terminal.input.label": "Terminali sisend",
+  "terminal.input.instructions":
+    "Tab ja Shift+Tab saadetakse terminalis töötavale programmile. Terminali sisendist väljumiseks ja fookuse viimiseks nupule „Loe väljundit“ vajuta Ctrl+Shift+F6.",
+  "terminal.output.read": "Loe väljundit",
+  "terminal.output.title": "Terminali väljund",
+  "terminal.output.description":
+    "Kirjutuskaitstud koopia terminali praegusest ekraanist ja saadaolevast varasemast väljundist. Uuema väljundi kaasamiseks värskenda.",
+  "terminal.output.refresh": "Värskenda väljundit",
+  "terminal.output.failed": "Terminali väljundit ei saanud lugeda",
   "terminal.title.numbered": "Terminal {{number}}",
   "terminal.close": "Sulgege terminal",
   "terminal.connectionLost.title": "Ühendus katkes",

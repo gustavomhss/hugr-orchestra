@@ -841,6 +841,15 @@ export const dict = {
   "prompt.loading": "प्रॉम्प्ट लोड हो रहा है...",
   "terminal.loading": "टर्मिनल लोड हो रहा है...",
   "terminal.title": "टर्मिनल",
+  "terminal.input.label": "टर्मिनल इनपुट",
+  "terminal.input.instructions":
+    "Tab और Shift+Tab टर्मिनल के प्रोग्राम को भेजे जाते हैं। टर्मिनल इनपुट से बाहर निकलकर «आउटपुट पढ़ें» पर फ़ोकस करने के लिए Ctrl+Shift+F6 दबाएँ।",
+  "terminal.output.read": "आउटपुट पढ़ें",
+  "terminal.output.title": "टर्मिनल आउटपुट",
+  "terminal.output.description":
+    "टर्मिनल की मौजूदा स्क्रीन और उपलब्ध पिछले आउटपुट की केवल पढ़ने योग्य प्रति। नया आउटपुट शामिल करने के लिए रीफ़्रेश करें।",
+  "terminal.output.refresh": "आउटपुट रीफ़्रेश करें",
+  "terminal.output.failed": "टर्मिनल आउटपुट पढ़ा नहीं जा सका",
   "terminal.title.numbered": "टर्मिनल {{number}}",
   "terminal.close": "टर्मिनल बंद करें",
   "terminal.connectionLost.title": "कनेक्शन टूट गया",

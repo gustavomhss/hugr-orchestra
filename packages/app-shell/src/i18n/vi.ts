@@ -841,6 +841,15 @@ export const dict = {
   "prompt.loading": "Đang tải lời nhắc...",
   "terminal.loading": "Đang tải terminal...",
   "terminal.title": "Terminal",
+  "terminal.input.label": "Đầu vào terminal",
+  "terminal.input.instructions":
+    "Tab và Shift+Tab được gửi đến chương trình trong terminal. Nhấn Ctrl+Shift+F6 để rời khỏi đầu vào terminal và chuyển tiêu điểm đến «Đọc đầu ra».",
+  "terminal.output.read": "Đọc đầu ra",
+  "terminal.output.title": "Đầu ra terminal",
+  "terminal.output.description":
+    "Bản sao chỉ đọc của màn hình terminal hiện tại và phần đầu ra trước đó còn có sẵn. Làm mới để đưa đầu ra mới hơn vào bản sao.",
+  "terminal.output.refresh": "Làm mới đầu ra",
+  "terminal.output.failed": "Không thể đọc đầu ra terminal",
   "terminal.title.numbered": "Terminal {{number}}",
   "terminal.close": "Đóng terminal",
   "terminal.connectionLost.title": "Mất kết nối",

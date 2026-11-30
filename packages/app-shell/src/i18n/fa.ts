@@ -830,6 +830,15 @@ export const dict = {
   "prompt.loading": "در حال بارگیری درخواست...",
   "terminal.loading": "در حال بارگیری ترمینال...",
   "terminal.title": "ترمینال",
+  "terminal.input.label": "ورودی ترمینال",
+  "terminal.input.instructions":
+    "Tab و Shift+Tab به برنامهٔ ترمینال فرستاده می‌شوند. برای خروج از ورودی ترمینال و انتقال تمرکز به «خواندن خروجی»، Ctrl+Shift+F6 را فشار دهید.",
+  "terminal.output.read": "خواندن خروجی",
+  "terminal.output.title": "خروجی ترمینال",
+  "terminal.output.description":
+    "نسخه‌ای فقط‌خواندنی از صفحهٔ فعلی ترمینال و خروجی‌های قبلیِ در دسترس. برای افزودن خروجی‌های جدیدتر، آن را تازه کنید.",
+  "terminal.output.refresh": "تازه کردن خروجی",
+  "terminal.output.failed": "خواندن خروجی ترمینال ممکن نشد",
   "terminal.title.numbered": "ترمینال {{number}}",
   "terminal.close": "ترمینال را ببندید",
   "terminal.connectionLost.title": "اتصال قطع شد",

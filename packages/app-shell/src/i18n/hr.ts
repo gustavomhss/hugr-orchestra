@@ -841,6 +841,15 @@ export const dict = {
   "prompt.loading": "Učitavanje upita...",
   "terminal.loading": "Učitavanje terminala...",
   "terminal.title": "Terminal",
+  "terminal.input.label": "Unos u terminal",
+  "terminal.input.instructions":
+    "Tab i Shift+Tab šalju se programu u terminalu. Pritisnite Ctrl+Shift+F6 da napustite unos u terminal i premjestite fokus na „Pročitaj ispis“.",
+  "terminal.output.read": "Pročitaj ispis",
+  "terminal.output.title": "Ispis terminala",
+  "terminal.output.description":
+    "Kopija trenutačnog zaslona terminala i dostupnog prethodnog ispisa, samo za čitanje. Osvježite da uključite noviji ispis.",
+  "terminal.output.refresh": "Osvježi ispis",
+  "terminal.output.failed": "Nije moguće pročitati ispis terminala",
   "terminal.title.numbered": "Terminal {{number}}",
   "terminal.close": "Zatvori terminal",
   "terminal.connectionLost.title": "Veza izgubljena",

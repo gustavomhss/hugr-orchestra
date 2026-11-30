@@ -844,6 +844,15 @@ export const dict = {
   "prompt.loading": "Įkeliamas raginimas...",
   "terminal.loading": "Įkeliamas terminalas...",
   "terminal.title": "Terminalas",
+  "terminal.input.label": "Terminalo įvestis",
+  "terminal.input.instructions":
+    "Tab ir Shift+Tab perduodami terminalo programai. Paspauskite Ctrl+Shift+F6, kad išeitumėte iš terminalo įvesties ir perkeltumėte židinį į „Skaityti išvestį“.",
+  "terminal.output.read": "Skaityti išvestį",
+  "terminal.output.title": "Terminalo išvestis",
+  "terminal.output.description":
+    "Tik skaitymui skirta dabartinio terminalo ekrano ir prieinamos ankstesnės išvesties kopija. Atnaujinkite, kad įtrauktumėte naujesnę išvestį.",
+  "terminal.output.refresh": "Atnaujinti išvestį",
+  "terminal.output.failed": "Nepavyko perskaityti terminalo išvesties",
   "terminal.title.numbered": "Terminalas {{number}}",
   "terminal.close": "Uždarykite terminalą",
   "terminal.connectionLost.title": "Ryšys nutrūko",
