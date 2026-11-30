@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: 7b5f8512a1a354d8904aab0350bc1456e88993ef
+          ref: 23e5355bbef55d66c9a0f930ca7d27729c3be354
           fetch-depth: 0
           persist-credentials: false
       - uses: ./.github/actions/setup-bun
@@ -38,8 +38,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 7b5f8512a1a354d8904aab0350bc1456e88993ef
-          test "$(git rev-parse 'HEAD^{tree}')" = c4a03c164f0e457cc854a348766057abb1818553
+          test "$(git rev-parse HEAD)" = 23e5355bbef55d66c9a0f930ca7d27729c3be354
+          test "$(git rev-parse 'HEAD^{tree}')" = 6871dad4b3dc7f2143128d4f6102e57808a395f8
           test -z "$(git status --porcelain --untracked-files=all)"
           job=$(gh api "/repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" |
             jq -er --arg runner "$RUNNER_NAME" '[.jobs[] | select(.runner_name==$runner and .runner_group_name=="GitHub Actions" and .name=="qualify" and .status=="in_progress" and (.labels|index("ubuntu-24.04")))] | select(length==1) | .[0].id')
@@ -68,8 +68,8 @@ jobs:
           git=lambda *args:subprocess.check_output(['git',*args])
           head=git('rev-parse','HEAD').decode().strip()
           tree=git('rev-parse','HEAD^{tree}').decode().strip()
-          assert head=='7b5f8512a1a354d8904aab0350bc1456e88993ef'
-          assert tree=='c4a03c164f0e457cc854a348766057abb1818553'
+          assert head=='23e5355bbef55d66c9a0f930ca7d27729c3be354'
+          assert tree=='6871dad4b3dc7f2143128d4f6102e57808a395f8'
           assert not git('status','--porcelain','--untracked-files=all')
           entries=git('ls-tree','-r','-z','HEAD')
           count=total=0
@@ -124,7 +124,7 @@ jobs:
           git fetch --no-tags origin e278d7b3bb3d038b500e0a52cc413894f776c242
           bash modules/maestro/coordination/test/fixture/verify-sol-materialization-raw-blobs.sh "$PWD" "$SOL_RUNTIME_PIN" "$PWD" e278d7b3bb3d038b500e0a52cc413894f776c242 2c978cc5085228cfe3df11927fcc0bf190cef004 evt_maestro_plan_revision_f2e4aea9da4a017fd30843954b89531cb8b48824c3577cc5607d2d99289aa467 ses_ddcdd167effe1eV28PIu3oGtEJ
         env:
-          SOL_RUNTIME_PIN: 7b5f8512a1a354d8904aab0350bc1456e88993ef
+          SOL_RUNTIME_PIN: 23e5355bbef55d66c9a0f930ca7d27729c3be354
       - name: Verify exact diagnostic script on original baseline
         if: ${{ !cancelled() }}
         shell: bash
@@ -132,8 +132,8 @@ jobs:
           set -euo pipefail
           script="$RUNNER_TEMP/sol-verified-diagnostic.sh"
           cp docs/handoffs/sol-native-review/verify-candidate-diagnostic.sh "$script"
-          printf '%s  %s\n' '276fa5d48345f18096d38179bc9cf4d19bbc969f24307c6fcdf13e09d58ee287' "$script" | sha256sum -c -
-          printf 'Pinned diagnostic runtime %s script %s run %s job %s attempt %s\n' "$(git rev-parse HEAD)" '276fa5d48345f18096d38179bc9cf4d19bbc969f24307c6fcdf13e09d58ee287' "$GITHUB_RUN_ID" "$ORCHESTRA_REVIEW_CI_JOB_ID" "$GITHUB_RUN_ATTEMPT"
+          printf '%s  %s\n' '940a6f8750ebd77db03526da6425a261652cc3d63690b774406d21792de279f8' "$script" | sha256sum -c -
+          printf 'Pinned diagnostic runtime %s script %s run %s job %s attempt %s\n' "$(git rev-parse HEAD)" '940a6f8750ebd77db03526da6425a261652cc3d63690b774406d21792de279f8' "$GITHUB_RUN_ID" "$ORCHESTRA_REVIEW_CI_JOB_ID" "$GITHUB_RUN_ATTEMPT"
           baseline="$RUNNER_TEMP/sol-diagnostic-baseline"
           git fetch --no-tags origin 80bafc4dfdd0188852ce7aeb69b657fb86fd8330
           git worktree add --detach "$baseline" 80bafc4dfdd0188852ce7aeb69b657fb86fd8330
