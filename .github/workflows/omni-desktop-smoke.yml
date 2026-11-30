@@ -96,6 +96,7 @@ jobs:
             build.executable = join(contents, "MacOS/HuGR Orchestra Beta")
             build.resources = join(contents, "Resources")
           }
+          const archiveBytes = Bun.file(join(build.resources, "app.asar")).size
           const versionManifest = await Bun.file(join(build.resources, "cli/manifest.json")).json()
           const binary = versionManifest.artifacts.find((entry: { target: string }) => entry.target === "darwin-x64-baseline")
           assert.ok(binary)
@@ -311,7 +312,8 @@ jobs:
               const picture = await send<{ data: string }>("Page.captureScreenshot", { format: "png", captureBeyondViewport: false })
               await Bun.write(join(evidence, "monitor-mac-cache.png"), Buffer.from(picture.data, "base64"))
               const versionMs = await verifyCli()
-              await Bun.write(join(evidence, "mac-first-use.json"), JSON.stringify({ source: build.sourceSHA, phaseMs, versionMs, sidebarReadyMs, monitorReadyMs, peakStartupRssKiB, monitorRssKiB, hostCPU, separateVersionProbe: false, cacheBytes: reading.observedBytes, state: reading.state, entries: reading.entries, issueCount: reading.issueCount, requests: requests.map((entry) => `${entry.request.method} ${entry.path}`) }, null, 2))
+              await Bun.write(join(evidence, "mac-first-use.json"), JSON.stringify({ source: build.sourceSHA, archiveBytes, phaseMs, versionMs, sidebarReadyMs, monitorReadyMs, peakStartupRssKiB, monitorRssKiB, hostCPU, separateVersionProbe: false, cacheBytes: reading.observedBytes, state: reading.state, entries: reading.entries, issueCount: reading.issueCount, requests: requests.map((entry) => `${entry.request.method} ${entry.path}`) }, null, 2))
+              console.log(`Packaged application archive is ${archiveBytes} bytes`)
               console.log(`Packaged Desktop sidebar ready in ${sidebarReadyMs} ms and cache returned ${reading.observedBytes} B (${reading.state}, ${reading.entries} entries, ${reading.issueCount} gaps)`)
               assert.ok(monitorReadyMs <= 5000, `Monitor click to live data exceeded 5 seconds (${monitorReadyMs} ms)`)
               assert.ok(sidebarReadyMs <= 5000, `Cold launch to interactive Desktop exceeded 5 seconds (${sidebarReadyMs} ms)`)
