@@ -292,6 +292,8 @@ jobs:
               const extensions = `document.querySelector('nav#orchestra-navigation button[aria-controls="orchestra-advanced-navigation"]')`
               const { expanded } = await clickable("interactive Desktop sidebar", extensions, 120_000)
               const sidebarReadyMs = Math.round(performance.now() - started)
+              assert.equal(await evaluate<boolean>("window.isSecureContext && location.protocol === 'oc:'"), true,
+                "The packaged renderer must keep its secure registered scheme")
               clearInterval(sampler)
               await sampleWork
               console.log(`Peak aggregate startup RSS ${Math.round(peakStartupRssKiB / 1024)} MiB`)
