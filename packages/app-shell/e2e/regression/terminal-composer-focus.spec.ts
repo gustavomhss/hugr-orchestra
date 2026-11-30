@@ -226,7 +226,7 @@ for (const { width, touch } of [
   { width: 760, touch: true },
 ]) {
   test.describe(`terminal separator at ${width}px with ${touch ? "coarse" : "fine"} input`, () => {
-    test.use({ contextOptions: { hasTouch: touch } })
+    test.use({ hasTouch: touch })
 
     test("supports a usable hit area, keyboard sizing and collapse", async ({ page }) => {
       await page.setViewportSize({ width, height: 900 })

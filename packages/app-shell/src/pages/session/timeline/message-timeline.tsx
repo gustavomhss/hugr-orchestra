@@ -1164,7 +1164,7 @@ export function MessageTimeline(props: MessageTimelineProps) {
         class="relative min-w-0 w-full h-full"
         style={{
           // The new layout's header has no gradient tail, so stuck headers sit below the 18px fade.
-          "--sticky-accordion-top": !showHeader() ? "0px" : `${headerHeight() + 18}px`,
+          "--sticky-accordion-top": !showHeader() || shortViewport() ? "0px" : `${headerHeight() + 18}px`,
         }}
       >
         <Show when={showHeader()}>

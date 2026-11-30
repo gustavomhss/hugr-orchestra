@@ -359,8 +359,22 @@ test("Atlas unit file graph repaints its labels without resetting its zoom", asy
 })
 
 for (const copy of [
-  { locale: "en", summary: "3 units · 4 facts · 1 dependency link", map: "Map", files: "1 file" },
-  { locale: "br", summary: "3 unidades · 4 fatos · 1 link de dependência", map: "Mapa", files: "1 arquivo" },
+  {
+    locale: "en",
+    summary: "3 units · 4 facts · 1 dependency link",
+    map: "Map",
+    files: "1 file",
+    ratified: "1 ratified",
+    changed: "1 changed",
+  },
+  {
+    locale: "br",
+    summary: "3 unidades · 4 fatos · 1 link de dependência",
+    map: "Mapa",
+    files: "1 arquivo",
+    ratified: "1 ratificado",
+    changed: "1 alterado",
+  },
 ]) {
   test(`Atlas count labels use the singular in ${copy.locale}`, async ({ page }) => {
     await setupAtlas(page, "light", "light", copy.locale)
@@ -368,6 +382,9 @@ for (const copy of [
     await expect(page.locator(".atlas-main").getByText(copy.summary, { exact: true })).toBeVisible()
     await capture(page, `atlas-counts-${copy.locale}`)
     await page.goto("/orchestra/atlas/unit/packages%2Fa")
+    const kpis = page.locator(".at-kpis")
+    await expect(kpis.getByText(copy.ratified, { exact: true })).toBeVisible()
+    await expect(kpis.getByText(copy.changed, { exact: true })).toBeVisible()
     const map = page
       .locator("details.at-acc")
       .filter({ has: page.locator("summary strong").filter({ hasText: new RegExp(`^${copy.map}$`) }) })
