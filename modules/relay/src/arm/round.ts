@@ -25,7 +25,7 @@ export interface Input {
   readonly params: Readonly<Record<string, string>>
   readonly hostChecks?: ReadonlyMap<RelaySprint.Id, RelayArm.HostCheck>
   readonly skipJudgesAfterFailedCommand?: boolean
-  readonly revalidateBlockingJudge?: Effect.Effect<void, unknown>
+  readonly withBlockingJudge?: GateControl.BlockingJudgeBoundary
   readonly meta: RelayArm.Meta
   // HEAD before the checks, when the revision guard read it.
   readonly revision?: string
@@ -81,7 +81,7 @@ export const grade = (
           const sprint = { work_packages: [{ id: owner.wp, checklist: [control] }] } as unknown as RelaySprint.Sprint
           const run = yield* GateControl.run(
             { sprint, index: 0, workdir: input.workdir, baseRef, params: input.params, hostCheck: "skip", commandFence,
-              revalidateBlockingJudge: input.revalidateBlockingJudge },
+              withBlockingJudge: input.withBlockingJudge },
             (verdict) => Effect.sync(() => void verdicts.push(verdict)),
           )
           failing.push(...run.failing)

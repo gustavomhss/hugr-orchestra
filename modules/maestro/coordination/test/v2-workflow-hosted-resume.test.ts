@@ -94,7 +94,7 @@ type ChallengeIsolation = {
 const fixture = Effect.fn("HostedResumeFixture")(function* (
   root: string,
   mode: "resume" | "guard-failure" | "typecheck-failure" | "competing" | "c-withdrawn" | "approval-withdrawn" |
-    "pinned-guard" | "guard-bootstrap" | "challenge-isolation" | "retained-report-withdrawn" = "resume",
+    "pinned-guard" | "guard-bootstrap" | "challenge-isolation" | "retained-report-withdrawn" | "junit-withdrawn" = "resume",
   isolation?: ChallengeIsolation,
 ) {
   const directory = path.join(root, "repo")
@@ -231,9 +231,15 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
       config: JudgeConfig.defaults,
       service: {
         requiresWorktreeEvidence: mode === "c-withdrawn",
-        judge: (input) => Effect.sync(() => {
+        judge: (input) => Effect.gen(function* () {
+          if (mode === "pinned-guard") {
+            const custody = yield* Effect.exit(WorkflowReceiptCustody.hold(directory, Effect.void))
+            if (Exit.isSuccess(custody)) return yield* Effect.die("Expected custody over the judge invocation")
+            expect(Cause.squash(custody.cause)).toMatchObject({ reason: "WORKFLOW_HOSTED_CUSTODY_BUSY" })
+          }
           calls.judges.push(input.criterion)
-          return { verdict: "pass", backend: "stub", reason: "fixture passed", available: true }
+          const answer: JudgeConfig.Response = { verdict: "pass", backend: "stub", reason: "fixture passed", available: true }
+          return answer
         }),
       },
     })],
@@ -355,7 +361,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
       { id: "repo-guards", cmd: usePublishedGuard ? publishedGuardCommand : guardCommand },
       { id: "semantic", judge: judgeCriterion, blocking: true },
     ]
-    const withdrawDuringGuard = mode === "c-withdrawn" || mode === "approval-withdrawn"
+    const withdrawDuringGuard = mode === "c-withdrawn" || mode === "approval-withdrawn" || mode === "junit-withdrawn"
     const authored = yield* AuthoringGraph.project("Hosted workflow fixture", {
       retry_budget: 1,
       work_packages: [{ id: "work", instructions: dispatchedPrompt,
@@ -714,7 +720,13 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
       yield* recordReview("code", codeArtifact, digest)
       processControl.afterGuard = mode === "c-withdrawn"
         ? Effect.promise(() => rename(path.join(receipts, `${result.tree}.json`), path.join(root, "withdrawn.json")))
-        : recordReview("code", codeArtifact, digest, "FIX_FIRST").pipe(Effect.asVoid, Effect.orDie)
+        : mode === "junit-withdrawn" ? Effect.gen(function* () {
+          const proofs = yield* verifiedPackages()
+          expect(proofs).toHaveLength(1)
+          const proof = Schema.decodeUnknownSync(definition.data)(proofs[0]!.data)
+          const exactReport = path.join(receipts, `package-report-${proof.reportSHA256}.xml`)
+          yield* Effect.promise(() => rename(exactReport, path.join(root, "withdrawn-junit.xml")))
+        }) : recordReview("code", codeArtifact, digest, "FIX_FIRST").pipe(Effect.asVoid, Effect.orDie)
       yield* expectResumeHold(mode, "WORKFLOW_TRANSITION_GATE_FAIL")
       expect(calls).toMatchObject({ provider: 1, judges: [], transition: 1, reply: undefined })
       expect(calls.package).toHaveLength(1)
@@ -724,12 +736,12 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
         expect.objectContaining({ item: "tui-typecheck", verdict: "pass", graded_by: "deterministic" }),
         expect.objectContaining({ item: "repo-guards", verdict: "pass", graded_by: "deterministic" }),
         expect.objectContaining({ item: "semantic", verdict: "fail", graded_by: "judge:unavailable(hosted-review)" }),
-        expect.objectContaining({ item: "review", verdict: "fail", host_check: "cold-review" }),
+        expect.objectContaining({ item: "review", verdict: mode === "junit-withdrawn" ? "pass" : "fail", host_check: "cold-review" }),
       ])
       expect(ledger.at(-1)).toMatchObject({
         event: "workflow-disposition",
         checkpoint: { settlement: { assistantMessageID: hold.assistantMessageID, expected: hold.expected } },
-        evaluation: { outcome: "gate-fail", failing: ["semantic", "review"] },
+        evaluation: { outcome: "gate-fail", failing: mode === "junit-withdrawn" ? ["semantic"] : ["semantic", "review"] },
       })
       expect((yield* relay.audit(token)).chain_intact).toBe(true)
       expect(yield* store.entries(child.id)).toEqual(original)
@@ -1036,6 +1048,11 @@ test.skipIf(!actionsLinux)("a signed C withdrawn by the end of the guard run hol
 test.skipIf(!actionsLinux)("a code APPROVE superseded by the end of the guard run holds before the blocking judge", async () => {
   expectSpawn(import.meta.path)
   await Effect.runPromise(Effect.scoped(Effect.flatMap(worktree, (root) => fixture(root, "approval-withdrawn"))))
+}, 120_000)
+
+test.skipIf(!actionsLinux)("withdrawing the exact retained JUnit at guard completion holds before the blocking judge", async () => {
+  expectSpawn(import.meta.path)
+  await Effect.runPromise(Effect.scoped(Effect.flatMap(worktree, (root) => fixture(root, "junit-withdrawn"))))
 }, 120_000)
 
 test.skipIf(!actionsLinux)("the published guard using pinned rules reaches the hosted Task judge", async () => {

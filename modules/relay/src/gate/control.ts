@@ -2,7 +2,7 @@ export * as GateControl from "./control"
 
 import { createHash } from "node:crypto"
 import { readFile, stat } from "node:fs/promises"
-import { Effect, Exit, Option, Schema } from "effect"
+import { Effect, Option, Result, Schema } from "effect"
 import type { RelayLedger } from "@orchestra/schema/relay-ledger"
 import type { RelaySprint } from "@orchestra/schema/relay-sprint"
 import { GateDiff } from "./diff"
@@ -17,6 +17,8 @@ export class PlanError extends Schema.TaggedErrorClass<PlanError>()("GateControl
   message: Schema.String,
 }) {}
 
+export type BlockingJudgeBoundary = <A>(judge: Effect.Effect<A>) => Effect.Effect<A, unknown>
+
 export interface ChecklistInput {
   readonly sprint: RelaySprint.Sprint
   readonly index: number
@@ -29,8 +31,8 @@ export interface ChecklistInput {
   readonly hostCheck?: "skip" | "fail"
   // An opted-in arm shares this state across the controls of one checklist.
   readonly commandFence?: { failed: boolean }
-  // Hosted authority revalidation runs immediately before invoking a blocking judge.
-  readonly revalidateBlockingJudge?: Effect.Effect<void, unknown>
+  // Hosted authority revalidation and custody around the actual blocking judge invocation.
+  readonly withBlockingJudge?: BlockingJudgeBoundary
 }
 
 /** One graded control, before the caller adds `ts`, `arm`, `wp`, `i`, `macro` and `kind`. */
@@ -295,9 +297,13 @@ const grade = (input: ChecklistInput, control: unknown, j: number) =>
     })
     const assess = (request: JudgeConfig.Input, artifact = Option.none<string>()) =>
       Effect.gen(function* () {
-        if (blocking && input.revalidateBlockingJudge && Exit.isFailure(yield* Effect.exit(input.revalidateBlockingJudge)))
+        const invoke = Effect.suspend(() => judge.judge(request))
+        const outcome = blocking && input.withBlockingJudge
+          ? yield* Effect.result(input.withBlockingJudge(invoke))
+          : Result.succeed(yield* invoke)
+        if (Result.isFailure(outcome))
           return graded("fail", "judge:unavailable(hosted-review)", oracle, true, scope, artifact)
-        const response = yield* judge.judge(request)
+        const response = outcome.success
         // Exactly a pass/fail verdict with a NUL-free string backend; anything else is unavailable, never a pass.
         const backend = response.verdict === "pass" || response.verdict === "fail" ? text(response.backend) : undefined
         const pass = backend !== undefined && response.verdict === "pass"

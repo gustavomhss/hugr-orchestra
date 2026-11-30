@@ -28,7 +28,7 @@ type Requirements = ArmState.Store | GateShell.Service | GateShell.Git | JudgeCo
 
 export interface Input extends RelayArm.EvaluateInput {
   readonly skipJudgesAfterFailedCommand?: boolean
-  readonly revalidateBlockingJudge?: Effect.Effect<void, unknown>
+  readonly withBlockingJudge?: GateControl.BlockingJudgeBoundary
 }
 
 /**
@@ -208,7 +208,7 @@ const locked = (
         params: input.params ?? {},
         hostChecks: input.hostChecks,
         skipJudgesAfterFailedCommand: input.skipJudgesAfterFailedCommand,
-        revalidateBlockingJudge: input.revalidateBlockingJudge,
+        withBlockingJudge: input.withBlockingJudge,
         meta: plan.meta,
       },
       chain: { gen: LedgerChain.generation(plan.node), key: Option.getOrUndefined(key) },

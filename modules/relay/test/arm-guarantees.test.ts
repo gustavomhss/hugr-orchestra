@@ -214,7 +214,6 @@ describe("hosted repo guards rule source", () => {
     const evaluation = await run(arm.env, ArmEvaluate.evaluate({
       token: TOKEN,
       skipJudgesAfterFailedCommand: hosted,
-      revalidateBlockingJudge: hosted ? Effect.void : undefined,
       params: { SOL_GUARD_BASE: arm.shas[pinned ? 1 : 0]!, SOL_PLAN_HEAD: arm.shas[2]!, SOL_WORKTREE: arm.env.work },
     }), { judge })
     const truncated = warnings > 1000

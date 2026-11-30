@@ -5,9 +5,9 @@ Audience: agents. Status: current.
 Integrity manifest for the Relay documentation set. Each hash is SHA-256 of the file's bytes.
 Regenerate after any documentation change (`bin/gen-doc-index.py`).
 
-- **Generated:** 2026-11-29T22:52:52Z
+- **Generated:** 2026-11-30T00:47:13Z
 - **Files:** 75
-- **Root hash** (SHA-256 of the sorted `<sha256>  <path>` manifest): `7023fb66826b30f041efaa5c0bdb6822fef2009634696a795f6b5702537d253f`
+- **Root hash** (SHA-256 of the sorted `<sha256>  <path>` manifest): `155fa5e720aa42a15adaffbf28c2a6df795dfb3f57c2ef3e94c602ca8fa90a3e`
 
 | File | Lines | Bytes | SHA-256 |
 |---|---|---|---|
@@ -16,7 +16,7 @@ Regenerate after any documentation change (`bin/gen-doc-index.py`).
 | `CONTRIBUTING.md` | 60 | 2842 | `953c9d8f8dced59cb5f460b3b2adf522fd791f0c51bc16252eaab35edef8a02b` |
 | `PRODUCT.md` | 114 | 11642 | `b277ced56835e975bf4159661593a43952550b8cbf153abfc11aaca2d67f0a91` |
 | `README.md` | 142 | 8323 | `7db61c7076b66cc627ce8769e0bb2b0932b9259d82778ed306871349fc4cb981` |
-| `SPEC.md` | 489 | 38450 | `77090c51df1182768ef09414721c0c1325c25b35ca577231f561d61e7cd9fe4f` |
+| `SPEC.md` | 489 | 38449 | `8df80de526dc02d04e8315629c826dd1967cafcc0a00ef04ca99e8792d52262b` |
 | `WHITEPAPER.md` | 123 | 7684 | `febba8ec4a88c9f2a8e4222039a9fab007eafe81c9f935a3b6ef731d292c912d` |
 | `benchmark/DESIGN.md` | 83 | 5594 | `96c0f824a36bf6fb4b7b2763cfba95499d1933680c6c7a8d4fcd3ce7df47e443` |
 | `benchmark/GOALS.md` | 44 | 3053 | `d138b4cdafe719702adf55d27e8f98628e862538fd399cf3733453e07fbaf29f` |
@@ -69,7 +69,7 @@ Regenerate after any documentation change (`bin/gen-doc-index.py`).
 | `docs/skills/relay-doc-tooling/SKILL.md` | 125 | 9532 | `fba6e7fc9e012f0ab95ebb3727cf6fd94875f32df8bc37580a25e28697c967dc` |
 | `docs/skills/relay-examples/SKILL.md` | 104 | 7212 | `ef86acf94d5a4912aa5230d064c9ffe195c1b59e4e14588ecc27af4f97aa15fb` |
 | `docs/skills/relay-gate-cli/SKILL.md` | 120 | 15105 | `f6160a218de45e051c0a77afc4e6e37a1c125fcae0b54a16fe190743bbff5774` |
-| `docs/skills/relay-gate-core/SKILL.md` | 128 | 18231 | `b854bb7be67b25ce223ebd8fb946736f05d6968e9a33815bb8058af3f1deca22` |
+| `docs/skills/relay-gate-core/SKILL.md` | 128 | 18295 | `d9c5321499f6b17ca20c9b860e39cff03486ff1dd27a1732d8d32fef98a3536a` |
 | `docs/skills/relay-integration/SKILL.md` | 250 | 19454 | `67602443d4834ab66f090df5c2711f3983a741aa6190848e2311883a0f93302e` |
 | `docs/skills/relay-judge/SKILL.md` | 136 | 10357 | `6425ae13fe4a13953a4652afe81af0de45868b7588693e4113c1672603de6f38` |
 | `docs/skills/relay-langgraph/SKILL.md` | 25 | 1563 | `7ae1c471260f3b2ff575622c8d913a115944dad6c65c4e3bac88f7a60b97f84b` |

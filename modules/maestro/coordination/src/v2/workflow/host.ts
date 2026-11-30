@@ -319,7 +319,7 @@ const layer = Layer.effect(
                   return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_PACKAGE_PROOF_CONFLICT" })
                 const worktree = yield* fs.realPath(placement.host.directory)
                 yield* WorkflowSettlementV2.verifyRetainedPackage(fs, worktree, reportSHA256)
-                return packet
+                return { ...packet, reportSHA256 }
               }
               const verified = yield* placement.verifyPackage(passed.hosted.tests)
               if (verified.outcome.status !== "pass" || !("proof" in verified) || !verified.proof)
@@ -351,7 +351,7 @@ const layer = Layer.effect(
                   }),
                 },
               )
-              return packet
+              return { ...packet, reportSHA256: verified.proof.reportSHA256 }
             })
             const evaluation = yield* WorkflowSettlementV2.settle({
               checklist,
@@ -372,7 +372,20 @@ const layer = Layer.effect(
                   agentID: bound.executionSessionID,
                   ...(packet ? {
                     skipJudgesAfterFailedCommand: true,
-                    revalidateBlockingJudge: recheck.pipe(Effect.asVoid),
+                    withBlockingJudge: (invoke) => WorkflowReceiptCustody.hold(placement.host.directory,
+                      Effect.gen(function* () {
+                        // Re-read the native approval in a single transaction. The wider checkout/receipt custody
+                        // outlives that snapshot and stays held through the judge without blocking the SQL writer.
+                        yield* events.transact(Effect.gen(function* () {
+                          yield* placement.verifyGit
+                          yield* placement.verifyIndex()
+                          yield* recheck
+                          const worktree = yield* fs.realPath(placement.host.directory)
+                          yield* WorkflowSettlementV2.verifyRetainedPackage(fs, worktree, packet.reportSHA256)
+                        }))
+                        return yield* invoke
+                      }),
+                    ),
                   } : {}),
                   revalidate: () => Effect.gen(function* () {
                     yield* placement.revalidate
