@@ -213,6 +213,8 @@ const getBase = (appId: string): Configuration => ({
     },
   ],
   mac: {
+    // Node workers load these built-in-only ESM files from the signed bundle's real filesystem.
+    asarUnpack: ["out/main/cli-digest-worker.mjs", "out/main/chunks/cli-artifact-integrity.mjs"],
     signIgnore: ["/Resources/cli/", "/Resources/claude-code/"],
     category: "public.app-category.developer-tools",
     icon: `resources/icons/icon.icns`,

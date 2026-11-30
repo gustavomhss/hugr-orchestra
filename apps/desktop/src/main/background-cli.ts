@@ -3,6 +3,9 @@ import { existsSync } from "node:fs"
 import { dirname, join } from "node:path"
 import { homedir } from "node:os"
 import { fileURLToPath } from "node:url"
+import { Worker } from "node:worker_threads"
+import { nativeCliTarget } from "./cli-artifact-integrity"
+import type { CliDigestWorkerInput, CliDigestWorkerResult } from "./cli-digest-worker"
 
 const root = dirname(fileURLToPath(import.meta.url))
 const stateHome = process.env.XDG_STATE_HOME
@@ -81,31 +84,78 @@ export async function resolveOwnedCli(
     : undefined
   const { app } = await import("electron")
   if (!app.isPackaged || process.platform !== "darwin") return { path: await resolveCliBinary(logger, await shellStateHome(), signal) }
-  const { nativeCliTarget, verifyMacOwnedCli } = await import("./cli-artifacts")
-  const milestones: Record<string, number> | undefined = started === undefined ? undefined : { started, loaded: Date.now() }
+  const milestones: Record<string, number> | undefined = started === undefined ? undefined : { started }
+  const directory = join(process.resourcesPath, "cli")
   const target = nativeCliTarget(process.platform, process.arch)
   signal?.throwIfAborted()
-  const artifact = await verifyMacOwnedCli(
-    join(process.resourcesPath, "cli"),
-    target,
-    app.getVersion(),
-    (file) => {
-      if (!milestones) return verifyBootstrapSignature(target, file, signal)
-      milestones.codesignStarted = Date.now()
-      return verifyBootstrapSignature(target, file, signal).finally(() => {
-        milestones.codesign = Date.now()
-      })
-    },
-    milestones && ((phase) => {
-      milestones[phase] = Date.now()
+  const workerEntry = join(process.resourcesPath, "app.asar.unpacked", "out", "main", "cli-digest-worker.mjs")
+  const verifiedArtifact = verifyCliInWorker(workerEntry, { directory, target }, signal).then((result) => {
+    if (milestones) milestones.workerVerified = result.verifiedAt
+    return result.artifact
+  }).finally(() => {
+    if (milestones) milestones.digest = Date.now()
+  })
+  const [result] = await Promise.allSettled([
+    import("./cli-artifacts").then(({ verifyMacOwnedCli }) => {
+      if (milestones) milestones.loaded = Date.now()
+      return verifyMacOwnedCli(
+        directory,
+        target,
+        app.getVersion(),
+        (file) => {
+          if (!milestones) return verifyBootstrapSignature(target, file, signal)
+          milestones.codesignStarted = Date.now()
+          return verifyBootstrapSignature(target, file, signal).finally(() => {
+            milestones.codesign = Date.now()
+          })
+        },
+        milestones && ((phase) => {
+          milestones[phase] = Date.now()
+        }),
+        verifiedArtifact,
+      )
     }),
-  ).finally(() => {
+    // Join even if the module import fails before it can await verification.
+    verifiedArtifact,
+  ]).finally(() => {
     if (milestones) logger.log("desktop CLI preparation milestones", JSON.stringify(milestones))
   })
+  if (result.status === "rejected") throw result.reason
   signal?.throwIfAborted()
+  const artifact = result.value
   logger.log("v2 CLI executable resolved", { binary: artifact.path, version: artifact.version, packaged: true })
   // Shared runtimes and older apps may still need their installed copies.
   return { path: artifact.path, expectedVersion: artifact.version }
+}
+
+function verifyCliInWorker(entry: string, input: CliDigestWorkerInput, signal?: AbortSignal) {
+  return new Promise<CliDigestWorkerResult>((resolve, reject) => {
+    signal?.throwIfAborted()
+    const worker = new Worker(entry, { workerData: input, env: {}, execArgv: [] })
+    let result: CliDigestWorkerResult | undefined
+    let failure: unknown
+    const abort = () => {
+      void worker.terminate().catch((error: unknown) => {
+        failure ??= error
+      })
+    }
+    signal?.addEventListener("abort", abort, { once: true })
+    worker.once("message", (message: CliDigestWorkerResult) => {
+      result = message
+    })
+    const failed = (error: unknown) => {
+      failure = error
+    }
+    worker.once("messageerror", failed)
+    worker.once("error", failed)
+    worker.once("exit", (code) => {
+      signal?.removeEventListener("abort", abort)
+      if (signal?.aborted) return reject(signal.reason)
+      if (failure) return reject(failure)
+      if (code !== 0 || !result) return reject(new Error(`Packaged CLI digest worker exited without verification (${code})`))
+      resolve(result)
+    })
+  })
 }
 
 async function prepareCliArtifact(logger: Logger, signal?: AbortSignal) {

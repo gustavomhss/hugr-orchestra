@@ -438,12 +438,17 @@ const main = Effect.gen(function* () {
     })
   }
 
-  // The trusted child owns its own startup scope. On Mac its preparation and listen can run while Electron
-  // initializes the native window, with private IPC and renderer admission still fenced below.
+  const nativeReady = app.whenReady().then(() => logger.log("native app ready"))
+  // Give the verified Mac CLI, login shell and Dock callbacks a chance to finish before evaluating Desktop modules.
+  // Once the child has started, its authenticated HTTP startup overlaps the remaining Electron work.
   const earlyOwned = app.isPackaged && process.platform === "darwin" && SIDECAR_MODE === "owned"
     ? acquireOwnedSidecar()
     : undefined
-  void earlyOwned?.catch(() => undefined)
+  if (earlyOwned) {
+    yield* Effect.promise(() => earlyOwned.then(() => undefined, () => undefined))
+    if (shutdown.promise) return
+  }
+  if (traceDesktopStartup) logger.log("desktop feature imports started")
 
   const [
     ,
@@ -458,7 +463,7 @@ const main = Effect.gen(function* () {
     { createLiveDeliveryOwner },
     { exportLiveRecovery },
   ] = yield* Effect.promise(() => Promise.all([
-    app.whenReady().then(() => logger.log("native app ready")),
+    nativeReady,
     import("electron-context-menu"),
     import("./updater"),
     import("./activity-arm-ipc"),

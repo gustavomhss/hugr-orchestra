@@ -41,10 +41,13 @@ export default defineConfig({
     },
     build: {
       rollupOptions: {
-        input: { index: "src/main/index.ts" },
+        input: { index: "src/main/index.ts", "cli-digest-worker": "src/main/cli-digest-worker.ts" },
         // Keep this identical to electron-vite's Node 20.11+ shim. Its regex insertion can
         // corrupt bundled TypeScript, while a Rollup banner places the shim safely.
         output: {
+          entryFileNames: (chunk) => chunk.name === "cli-digest-worker" ? "[name].mjs" : "[name].js",
+          chunkFileNames: (chunk) => chunk.name === "cli-artifact-integrity" ? "chunks/[name].mjs" : "chunks/[name]-[hash].js",
+          manualChunks: { "cli-artifact-integrity": ["src/main/cli-artifact-integrity.ts"] },
           banner: `
 // -- CommonJS Shims --
 import __cjs_mod__ from 'node:module';
