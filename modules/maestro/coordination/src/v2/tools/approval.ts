@@ -7,6 +7,7 @@ import { DateTime, Effect, Schema } from "effect"
 import { AgentV2 } from "@orchestra/core/agent"
 import type { Database } from "@orchestra/core/database/database"
 import { EventV2 } from "@orchestra/core/event"
+import { RelayWorkflowBinding } from "@orchestra/core/relay-workflow-binding"
 import type { SessionStore } from "@orchestra/core/session"
 import { Tool } from "@orchestra/core/tool/tool"
 import { MaestroEvent } from "@orchestra/schema/maestro-event"
@@ -24,6 +25,7 @@ import { GovernanceDispatchV2 } from "../governance/dispatch"
 import { GovernanceEvidenceV2 } from "../governance/evidence"
 import { GovernanceRecordsV2 } from "../governance/records"
 import { WorkflowGitAuthority } from "../workflow/git-authority"
+import { WorkflowReceiptCustody } from "../workflow/receipt-custody"
 import { MaestroChainTools } from "./chain"
 import { MaestroToolGate } from "./gate"
 import { HostedPlanProof } from "./hosted-plan-proof"
@@ -160,11 +162,14 @@ export function tools(input: { readonly services: MaestroChainTools.Services; re
           yield* assertHostedReview(review)
           // A workflow plan presents only while its publication still materializes the approved bytes (the earlier runtime's revalidate).
           if (workflowBinding) yield* input.verifyWorkflow(session, plan.id)
-          const assertCurrent = Effect.gen(function* () {
+          const requireCurrentReview = Effect.gen(function* () {
             const latest = yield* MaestroReviewRecords.findReview(services, context.sessionID, validation.id)
             if (latest?.verdict !== "APPROVE" || latest.id !== review.id)
               return yield* new Tool.Failure({ message: "Approval presentation requires the same current lucy APPROVE" })
             yield* assertHostedReview(latest)
+          })
+          const assertCurrent = Effect.gen(function* () {
+            yield* requireCurrentReview
             if (!(yield* GovernanceEvidenceV2.contextIsCurrent(services, record)))
               return yield* new Tool.Failure({
                 message: `Approval presentation context is stale: ${MaestroChainTools.STALE_CONTEXT_NEXT_STEP}`,
@@ -182,6 +187,7 @@ export function tools(input: { readonly services: MaestroChainTools.Services; re
               error.reason,
               "Hosted approval requires a clean checkout at the signed review's exact commit.",
             )))
+            if (scopedHosted) yield* requireCurrentReview
           })
           const validationHash = MaestroReviewRecords.hash(validation)
           const canonicalTaskHash = taskHash({
@@ -220,7 +226,7 @@ export function tools(input: { readonly services: MaestroChainTools.Services; re
               .map((check) => `${check.id}: ${check.status} (${check.detail})`)
               .join("\n"),
             contextState: "CURRENT",
-          }, assertCurrent)
+          }, assertCurrent, scopedHosted ? review.artifact.worktree : undefined)
           return renderPresentation(presentation)
         }),
     }),
@@ -394,6 +400,7 @@ export const presentApproval = Effect.fn("MaestroApprovalTools.present")(functio
   services: MaestroChainTools.Services,
   input: PresentInput,
   assertCurrent: Effect.Effect<void, Tool.Failure>,
+  hostedWorktree?: string,
 ) {
   // Reject malformed producers here; invalid historical presentations make the whole Session ineligible.
   const fields = {
@@ -443,6 +450,15 @@ export const presentApproval = Effect.fn("MaestroApprovalTools.present")(functio
   const id = EventV2.ID.make(
     `evt_maestro_approval_presentation_${sha256([input.sessionID, input.planRevisionID, input.validationRecordID, input.methodVersion])}`,
   )
+  const verified = (complete: Effect.Effect<ApprovalPresentation>) => {
+    const finish = assertCurrent.pipe(Effect.andThen(complete))
+    if (!hostedWorktree) return finish
+    // Serialize durable review writes and keep operator custody through the recheck and the presentation commit.
+    return services.events.transact(finish, (transaction) => WorkflowReceiptCustody.hold(hostedWorktree, transaction))
+      .pipe(Effect.mapError((error) => error instanceof RelayWorkflowBinding.Held
+        ? MaestroToolGate.hold(error.reason, error.detail ?? error.reason)
+        : error))
+  }
   const existing = yield* services.db
     .select({ type: EventV2.EventTable.type, data: EventV2.EventTable.data })
     .from(EventV2.EventTable)
@@ -467,17 +483,16 @@ export const presentApproval = Effect.fn("MaestroApprovalTools.present")(functio
         return yield* new Tool.Failure({
           message: `MaestroApprovalMethodReused: methodVersion ${presentation.methodVersion} was already presented in message ${recorded.assistantMessageID}, and the owner has written since, so this call did not present again and a new reply would still be checked against that earlier presentation. Present again with a new methodVersion, then end the turn and wait for the owner's exact reply.`,
         })
-      yield* assertCurrent
-      return presentationFromEvent(recorded)
+      return yield* verified(Effect.sync(() => presentationFromEvent(recorded)))
     }
     return yield* new Tool.Failure({
       message:
         "MaestroApprovalConflict: this plan revision, validation and methodVersion were already presented with different content. Present again with a new methodVersion.",
     })
   }
-  yield* assertCurrent
-  const published = yield* services.events.publish(MaestroEvent.Approval.Presented, presentation, { id })
-  return presentationFromEvent(published.data)
+  return yield* verified(services.events.publish(MaestroEvent.Approval.Presented, presentation, { id }).pipe(
+    Effect.map((published) => presentationFromEvent(published.data)),
+  ))
 })
 
 // Same ordering as recordApproval: a user message strictly between the presented message and the calling one.
