@@ -1,0 +1,39 @@
+name: SOL review recovery verification
+
+on:
+  push:
+    branches: [review-entry-recovery]
+    paths:
+      - .github/workflows/sol-review-replay-check.yml
+      - .github/workflows/sol-native-resume.yml
+      - script/test-sol-native-host-control.py
+      - modules/maestro/coordination/src/v2/tools/review.ts
+      - modules/maestro/coordination/test/v2-review-entry-resume.test.ts
+
+permissions:
+  contents: read
+
+jobs:
+  host-control:
+    name: Native technical stop control
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - name: Verify real failure bindings and refusal cases
+        run: python3 script/test-sol-native-host-control.py -v
+
+  typecheck:
+    name: Maestro typecheck
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+      - name: Check the affected package
+        working-directory: modules/maestro/coordination
+        run: bun typecheck

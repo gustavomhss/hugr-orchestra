@@ -38,6 +38,7 @@ import { SessionMessage } from "@orchestra/schema/session-message"
 import { validateWorkContract, workContractSections, type WorkContractValidation } from "../../work-contract"
 import { GovernanceEvidenceV2 } from "../governance/evidence"
 import { GovernanceRecordsV2 } from "../governance/records"
+import { ReviewResultV2 } from "../governance/review-result"
 import { MaestroChainTools } from "./chain"
 import { MaestroToolGate } from "./gate"
 import { ReviewArtifactsV2 } from "./review-artifacts"
@@ -51,6 +52,7 @@ import { WorkflowRecordsV2 } from "../workflow/records"
 import { ReviewChecksV2 } from "../workflow/review-checks"
 import { ReviewCardV2 } from "../workflow/review-card"
 import { ReviewFanoutV2 } from "../workflow/review-fanout"
+import { ReviewFanoutSupportV2 } from "../workflow/review-fanout-support"
 import { ReviewEngagementPolicyV2 } from "../workflow/review-engagement-policy"
 import { WorkflowReviewV2 } from "../workflow/review"
 import { WorkflowSettlementV2 } from "../workflow/settlement"
@@ -465,6 +467,19 @@ export function tools(input: {
                 yield* sessions
                   .prompt({ id: promptID, sessionID: child, prompt: { text: brief }, delivery: "queue", resume: false })
                   .pipe(Effect.mapError((error) => new Tool.Failure({ message: `Review delegation prompt refused: ${error._tag}` })))
+                // Scope was checked by narrow; prompt admission above still rejects a conflicting retry.
+                // Entry has no paged items, probes or recorder authority to reconstruct. Other stages do.
+                if (turn.key === "entry" && !turn.finish) {
+                  const previous = completedEntryReply(yield* sessions
+                    .messages({ sessionID: child, order: "asc" })
+                    .pipe(Effect.mapError(() => new Tool.Failure({ message: `Session ${child} is not available` }))), promptID)
+                  if (previous?.status === "invalid")
+                    return yield* new Tool.Failure({
+                      message: `Review delegation reply refused: first completed entry reply ${previous.messageID} did not decode`,
+                      metadata: { reason: "entry-record" },
+                    })
+                  if (previous) return previous.text
+                }
                 if (turn.finish && !turn.authorization)
                   return yield* new Tool.Failure({ message: "method-binding-mismatch: finish has no host authorization", metadata: { reason: "method-binding-mismatch" } })
                 if (turn.finish && turn.authorization) {
@@ -743,6 +758,28 @@ const CODE_STAGE = [
   "Cite each finding on an added line of the diff.",
 ].join("\n")
 
+/**
+ * Entry belongs to the first completed reply to its immutable prompt, before the next user input.
+ * A forced drain can append another reply without a new prompt; it must not replace that conclusion.
+ * Select the conclusion before decoding it, so an invalid or blocked result cannot be skipped for a later one.
+ * Call only after the fan-out's scope check and exact prompt admission. This does not replay evidence or record.
+ */
+export function completedEntryReply(messages: ReadonlyArray<SessionMessage.Message>, promptID: SessionMessage.ID) {
+  const index = messages.findIndex((message) => message.id === promptID && message.type === "user")
+  if (index < 0) return
+  const following = messages.slice(index + 1)
+  const boundary = following.findIndex((message) => message.type === "user")
+  const reply = (boundary < 0 ? following : following.slice(0, boundary)).find(
+    (message): message is SessionMessage.Assistant => message.type === "assistant" &&
+      TaskTool.completedReply([messages[index], message], promptID) !== undefined,
+  )
+  if (!reply) return
+  const text = reply.content.findLast((part): part is SessionMessage.AssistantText => part.type === "text")?.text ?? ""
+  return ReviewResultV2.parseEntry(ReviewFanoutSupportV2.block(text, ReviewFanoutV2.TAGS.entry)) === undefined
+    ? { status: "invalid" as const, messageID: reply.id }
+    : { status: "completed" as const, messageID: reply.id, text }
+}
+
 function leadID(parentID: string, validationRecordID: string, stage: string, reviewed: string) {
   return SessionSchema.ID.make(`ses_lucy_review_${sha256([parentID, validationRecordID, stage, reviewed].join("\0"))}`)
 }
@@ -868,3 +905,4 @@ const reviewSettings = Effect.fn("MaestroReviewTools.reviewSettings")(function* 
     .pipe(Effect.orDie)
   return ReviewSettings.read(rows.length === 1 ? { review: rows[0] } : {})
 })
+

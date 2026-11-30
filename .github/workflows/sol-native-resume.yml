@@ -66,6 +66,7 @@ jobs:
           CASE = "3c199f8ba92a808da542b387ef869dacf73cf9a2"
           # Exact paired DB bytes recovered from final artifact 15420813081; no native records are recreated.
           CHECKPOINT = "ea4e39e3279315d179588467b024c1a3c345a73a728a6adde9f423fe3a22c669"
+          RESTORED_SEQUENCE = 5843
           
           
           def require(condition, message):
@@ -207,6 +208,93 @@ jobs:
               return data
           
           
+          def technical_hold(db, event_id, binding, valid):
+              # V2 records LUCY_NO_RECEIPT as the native tool's string result, not Held.Entered.
+              # Recognizing that terminal failure pauses the host; it records no review or authority.
+              rows = [
+                  (identity, seq, kind, json.loads(payload))
+                  for identity, seq, kind, payload in db.execute(
+                      "SELECT id, seq, type, data FROM event WHERE aggregate_id = ? AND seq > ? ORDER BY seq",
+                      (SESSION, RESTORED_SEQUENCE),
+                  )
+              ]
+              results = [row for row in rows if row[0] == event_id]
+              require(len(results) == 1 and results[0][2] == "session.next.tool.success.1",
+                      "Technical hold requires a new native tool result.")
+              result = results[0]
+              data = result[3]
+              message = data.get("assistantMessageID")
+              call_id = data.get("callID")
+              value = data.get("structured", {}).get("value")
+              require(data.get("sessionID") == SESSION and isinstance(message, str) and bool(message)
+                      and isinstance(call_id, str) and bool(call_id)
+                      and data.get("provider", {}).get("executed") is False
+                      and isinstance(value, str) and value.startswith("LUCY_NO_RECEIPT: ")
+                      and bool(value[len("LUCY_NO_RECEIPT: "):].strip())
+                      and data.get("content") == [{"type": "text", "text": value}],
+                      "Technical hold requires the native no-receipt result, not presentation text.")
+              lean = data.get("metadata", {}).get("lean", {})
+              placement = db.execute("SELECT project_id, directory FROM session WHERE id = ?", (SESSION,)).fetchone()
+              require(placement is not None and placement[0] == PROJECT
+                      and type(lean.get("version")) is int and lean["version"] == 1
+                      and lean.get("scope") == "standard-registry" and lean.get("producer") == "unverified"
+                      and lean.get("eligible") is False and lean.get("status") == "passthrough"
+                      and lean.get("reason") == "not_eligible"
+                      and lean.get("owner") == {
+                          "projectID": PROJECT, "location": placement[1], "sessionID": SESSION, "callID": call_id,
+                      }, "Technical hold result metadata does not identify the native call owner.")
+          
+              calls = [row for row in rows if row[2] == "session.next.tool.called.1"
+                       and row[3].get("assistantMessageID") == message and row[3].get("callID") == call_id]
+              require(len(calls) == 1 and calls[0][1] < result[1], "Technical hold lacks its new native tool call.")
+              called = calls[0]
+              require(called[3].get("sessionID") == SESSION and called[3].get("tool") == "maestro_request_review"
+                      and called[3].get("provider", {}).get("executed") is False
+                      and called[3].get("input") == {
+                          "validationRecordID": binding["validationRecordID"],
+                          "workCard": valid["workCard"],
+                          "reviewMethodVersion": "review-v1", "stage": "plan", "profile": "plan", "tier": "standard",
+                      }, "Technical hold is not bound to the exact current Standard plan review request.")
+              starts = [row for row in rows if row[2] == "session.next.step.started.1"
+                        and row[3].get("assistantMessageID") == message]
+              require(len(starts) == 1 and starts[0][1] < called[1]
+                      and starts[0][3].get("sessionID") == SESSION and starts[0][3].get("agent") == "maestro",
+                      "Technical hold call was not made in a new native Maestro turn.")
+          
+              # The failed call's step must finish, followed by one terminal Maestro reply.
+              # Any later prompt, tool, decision, or new turn makes this stop obsolete.
+              tail = [row for row in rows if row[1] > result[1]]
+              require(len(tail) >= 3 and tail[0][2] == "session.next.step.ended.2"
+                      and tail[0][3].get("assistantMessageID") == message and tail[0][3].get("finish") == "tool-calls"
+                      and tail[1][2] == "session.next.step.started.1" and tail[1][3].get("agent") == "maestro",
+                      "Technical hold requires the failed call's end and a final Maestro turn.")
+              terminal_message = tail[1][3].get("assistantMessageID")
+              require(isinstance(terminal_message, str) and bool(terminal_message) and terminal_message != message
+                      and tail[-1][2] == "session.next.step.ended.2" and tail[-1][3].get("finish") == "stop",
+                      "Technical hold requires a current terminal stop.")
+              closing_types = {
+                  "session.next.reasoning.started.1", "session.next.reasoning.ended.1",
+                  "session.next.text.started.1", "session.next.text.ended.1",
+              }
+              require(all(row[3].get("sessionID") == SESSION for row in tail)
+                      and all(row[3].get("assistantMessageID") == terminal_message for row in tail[1:])
+                      and all(row[2] in closing_types for row in tail[2:-1]),
+                      "New work or mismatched turns followed the technical failure.")
+              require(db.execute(
+                  "SELECT count(*) FROM session_input WHERE session_id = ? AND promoted_seq IS NULL", (SESSION,)
+              ).fetchone()[0] == 0, "Pending native input prevents a technical hold.")
+              for payload, in db.execute(
+                  "SELECT data FROM event WHERE aggregate_id = ? AND type LIKE 'maestro.review.received.%'", (SESSION,)
+              ):
+                  review = json.loads(payload)
+                  require(review.get("validationRecordID") != binding["validationRecordID"],
+                          "A recorded review for this validation cannot be described as no receipt.")
+              return {
+                  "technicalReason": "LUCY_NO_RECEIPT", "callEventID": called[0],
+                  "terminalEventID": tail[-1][0], "terminalSequence": tail[-1][1],
+              }
+          
+          
           def stop(root):
               request = json.loads(regular(root / "operator" / "stop.json").read_text())
               require(set(request) == {"state", "eventID"} and request["state"] in ("waiting-owner", "held")
@@ -219,8 +307,11 @@ jobs:
                       and isinstance(binding["workCardHash"], str) and re.fullmatch(r"[a-f0-9]{64}", binding["workCardHash"]) is not None
                       and binding["sourceWorkCardHash"] == CARD and binding["runtimeRevision"] == RUNTIME,
                       "The active review pointer does not identify the explicit recovery revision.")
+              evidence = {}
               with readonly(root / "orchestra.sqlite") as db:
-                  validation(db, binding["validationRecordID"], binding)
+                  source_version = db.execute("PRAGMA data_version").fetchone()[0]
+                  db.execute("BEGIN")
+                  valid = validation(db, binding["validationRecordID"], binding)
                   if request["state"] == "waiting-owner":
                       sequence, presented = event(db, request["eventID"], "maestro.approval.presented")
                       valid = validation(db, presented["validationRecordID"], binding)
@@ -240,10 +331,16 @@ jobs:
                       if kind.startswith("maestro.review.received."):
                           validation(db, data["validationRecordID"], binding)
                           require(data.get("workCardHash") == binding["workCardHash"] and data.get("verdict") in ("FIX_FIRST", "REJECT"), "Held review stop requires a recorded negative verdict.")
+                      elif kind == "session.next.tool.success.1":
+                          evidence = technical_hold(db, request["eventID"], binding, valid)
                       else:
                           require(kind.startswith("maestro.held.entered.") and bool(data.get("reason")), "Held stop requires a native held event or a recorded negative review.")
-                  require(sequence > 5843, "A historical event cannot close this new host attempt.")
-              (root / "stop-validated.json").write_text(json.dumps({**request, "sequence": sequence}) + "\n")
+                  require(sequence > RESTORED_SEQUENCE, "A historical event cannot close this new host attempt.")
+                  db.commit()
+                  if evidence:
+                      require(db.execute("PRAGMA data_version").fetchone()[0] == source_version,
+                              "Native state changed while the technical hold was inspected.")
+              (root / "stop-validated.json").write_text(json.dumps({**request, "sequence": sequence, **evidence}) + "\n")
               with open(os.environ["GITHUB_OUTPUT"], "a") as output:
                   output.write(f"state={request['state']}\n")
           
@@ -579,3 +676,4 @@ jobs:
           rm -f "$root/job-api.credential"
           if [[ -f "$root/ssh/tunnel.pid" ]]; then kill "$(cat "$root/ssh/tunnel.pid")" 2>/dev/null || true; fi
           if [[ -f "$root/ssh/sshd.pid" ]]; then sudo kill "$(cat "$root/ssh/sshd.pid")" 2>/dev/null || true; fi
+
