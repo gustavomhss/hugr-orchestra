@@ -242,7 +242,7 @@ it.live("config plugin registers admitted packaged roots first and preserves use
   }))),
 )
 
-test("cooperative concurrent starts publish one complete tree and clean their stages and locks", () => isolated(async (cache) => {
+test("cooperative concurrent starts publish one complete tree and clean their stages", () => isolated(async (cache) => {
   const results = await Promise.all(Array.from({ length: 12 }, () => PackagedSkills.materialize({ cache, version: "1", trees })))
   expect(results).toHaveLength(12)
   results.forEach((roots) => expect(roots).toEqual(results[0]))
@@ -261,15 +261,15 @@ test("valid publication reuses before an abandoned lock; corrupt or partial publ
   await fs.mkdir(`${target}.lock`)
   await fs.mkdir(`${target}.stage-other`)
   const lock = await fs.lstat(`${target}.lock`)
-  expect(await PackagedSkills.materialize({ cache, version: "1", trees, lockTimeoutMs: 0 })).toEqual(roots)
+  expect(await PackagedSkills.materialize({ cache, version: "1", trees })).toEqual(roots)
   expect((await fs.lstat(file)).ino).toBe(before.ino)
   expect((await fs.lstat(file)).mtimeMs).toBe(before.mtimeMs)
   await fs.writeFile(file, "tampered")
-  await expect(PackagedSkills.materialize({ cache, version: "1", trees, lockTimeoutMs: 0 }))
+  await expect(PackagedSkills.materialize({ cache, version: "1", trees }))
     .rejects.toThrow("Packaged skill bytes differ")
   expect(await fs.readFile(file, "utf8")).toBe("tampered")
   await fs.unlink(file)
-  await expect(PackagedSkills.materialize({ cache, version: "1", trees, lockTimeoutMs: 0 }))
+  await expect(PackagedSkills.materialize({ cache, version: "1", trees }))
     .rejects.toThrow("Incomplete packaged skill tree")
   expect((await fs.lstat(`${target}.lock`)).ino).toBe(lock.ino)
   expect((await fs.readdir(path.dirname(target))).sort()).toEqual([
@@ -277,7 +277,7 @@ test("valid publication reuses before an abandoned lock; corrupt or partial publ
   ])
 }))
 
-test("bounded wait never steals another writer's lock or stage", () => isolated(async (cache) => {
+test("restarts after a legacy writer left a lock and a partial stage", () => isolated(async (cache) => {
   const namespace = path.join(cache, "packaged-skills")
   await fs.mkdir(namespace)
   const target = path.join(
@@ -285,11 +285,17 @@ test("bounded wait never steals another writer's lock or stage", () => isolated(
     `1-${createHash("sha256").update("1", "utf8").digest("hex")}-${PackagedSkills.digest(trees)}`,
   )
   await fs.mkdir(`${target}.lock`)
-  await fs.mkdir(`${target}.stage-other`)
-  await expect(PackagedSkills.materialize({ cache, version: "1", trees, lockTimeoutMs: 40 }))
-    .rejects.toThrow("Timed out waiting for packaged skill lock")
-  // readdir order is filesystem-defined.
-  expect((await fs.readdir(namespace)).toSorted()).toEqual([`${path.basename(target)}.lock`, `${path.basename(target)}.stage-other`])
+  const partial = path.join(`${target}.stage-other`, "SKILL.md")
+  await fs.mkdir(path.dirname(partial))
+  await fs.writeFile(partial, "interrupted extraction")
+  const roots = await PackagedSkills.materialize({ cache, version: "1", trees })
+  expect(roots).toEqual([path.join(await fs.realpath(target), "archie"), path.join(await fs.realpath(target), "backend")])
+  expect(await fs.readFile(path.join(roots[1], "backend-implement/SKILL.md"), "utf8"))
+    .toBe(trees.backend["backend-implement/SKILL.md"])
+  expect(await fs.readFile(partial, "utf8")).toBe("interrupted extraction")
+  expect((await fs.readdir(namespace)).toSorted()).toEqual([
+    path.basename(target), `${path.basename(target)}.lock`, `${path.basename(target)}.stage-other`,
+  ])
 }))
 
 test("canonicalizes cache and refuses a symlinked packaged-skills namespace", () => isolated(async (cache) => {
