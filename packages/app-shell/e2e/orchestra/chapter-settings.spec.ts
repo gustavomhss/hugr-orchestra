@@ -49,13 +49,21 @@ test("General selects expose their field names and shell help to assistive techn
   }
   await expect(control("Terminal shell")).toHaveAccessibleDescription(/shell/i)
   await control("Language").press("Enter")
-  await expect(page.getByRole("option", { name: "Português (Brasil)", exact: true })).toBeVisible()
-  const index = (await page.getByRole("option").allTextContents()).findIndex(
-    (label) => label.trim() === "Português (Brasil)",
-  )
+  const listbox = page.getByRole("listbox")
+  const options = listbox.getByRole("option")
+  const portuguese = listbox.getByRole("option", { name: "Português (Brasil)", exact: true })
+  await expect(portuguese).toBeVisible()
+  // A visible menu can still be transferring focus. Confirm keyboard ownership before navigating.
+  await expect(listbox.getByRole("option", { name: "English", exact: true })).toBeFocused()
+  const index = (await options.allTextContents()).findIndex((label) => label.trim() === "Português (Brasil)")
   expect(index).toBeGreaterThanOrEqual(0)
   await page.keyboard.press("Home")
-  for (let step = 0; step < index; step++) await page.keyboard.press("ArrowDown")
+  await expect(options.nth(0)).toBeFocused()
+  for (let step = 0; step < index; step++) {
+    await page.keyboard.press("ArrowDown")
+    await expect(options.nth(step + 1)).toBeFocused()
+  }
+  await expect(portuguese).toBeFocused()
   await page.keyboard.press("Enter")
   await expect(page.getByRole("option")).toHaveCount(0)
   const language = control("Idioma")
