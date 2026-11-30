@@ -2,7 +2,7 @@
 // fails at once, unless the invocation cannot spawn (--version, --help, db path; see omni-preflight.ts). Omni.locate() resolves them (HUGR_OMNI_*, next to the binary, then ../omni for the desktop's CLI).
 // OMNI_ENABLED=false (a target without an omni build) and the flag off stay lazy.
 import { DesktopExpectedCLIVersionEnv, InstallationVersion } from "@orchestra/core/installation/version"
-import { needsOmni } from "./omni-preflight"
+import { desktopOwnedServePort, needsOmni } from "./omni-preflight"
 
 declare const OMNI_ENABLED: boolean | undefined
 
@@ -44,6 +44,15 @@ async function main(args: string[]) {
         `hugr-omni CLI preflight failed: ${error instanceof Error ? error.message : String(error)}\nReinstall this CLI with its addon and supervisor, or set HUGR_OMNI_ADDON and HUGR_OMNI_SUPERVISOR to matching files.`,
       )
       process.exit(1)
+    }
+  }
+
+  if (process.platform === "darwin" && expectedVersion !== undefined) {
+    const port = desktopOwnedServePort(args)
+    if (port !== undefined) {
+      const { runDesktopOwnedServe } = await import("./commands/handlers/serve-runtime")
+      runDesktopOwnedServe(port)
+      return
     }
   }
 

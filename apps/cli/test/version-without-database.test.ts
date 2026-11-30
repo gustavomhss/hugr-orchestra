@@ -20,14 +20,20 @@ test.each(["index.ts", "omni-entry.ts"])("%s --version neither opens nor migrate
 })
 
 test.each([
-  ["serve", "unexpected", "Owned CLI executable version differs from its manifest"],
-  ["--version", "local", "Desktop CLI version expectation is only valid for serve"],
-] as const)("owned Desktop %s rejects an invalid version expectation before opening the database", async (command, version, error) => {
+  ["serve", ["serve"], "unexpected", "Owned CLI executable version differs from its manifest"],
+  [
+    "private serve",
+    ["serve", "--hostname", "127.0.0.1", "--port", "4096", "--activity-approval-stdin"],
+    "unexpected",
+    "Owned CLI executable version differs from its manifest",
+  ],
+  ["--version", ["--version"], "local", "Desktop CLI version expectation is only valid for serve"],
+] as const)("owned Desktop %s rejects an invalid version expectation before opening the database", async (_name, argv, version, error) => {
   const directory = await mkdtemp(path.join(tmpdir(), "orchestra-cli-version-"))
   const database = path.join(directory, "orchestra.db")
   try {
     const entry = path.join(import.meta.dir, "../src/omni-entry.ts")
-    const child = Bun.spawn([process.execPath, entry, command], {
+    const child = Bun.spawn([process.execPath, entry, ...argv], {
       env: { ...process.env, [DesktopExpectedCLIVersionEnv]: version, ORCHESTRA_DB: database },
       stdout: "pipe",
       stderr: "pipe",
