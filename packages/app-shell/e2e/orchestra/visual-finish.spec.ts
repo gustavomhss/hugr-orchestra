@@ -62,6 +62,64 @@ async function dialogText(dialog: Locator) {
   })
 }
 
+async function textOnGlass(page: Page, labels: Locator[]) {
+  await page.evaluate(() => document.fonts.ready)
+  const samples = await Promise.all(
+    labels.map((label) =>
+      label.evaluate((element) => {
+        const css = getComputedStyle(element)
+        const box = element.getBoundingClientRect()
+        let opacity = 1
+        for (let parent: Element | null = element; parent; parent = parent.parentElement)
+          opacity *= Number(getComputedStyle(parent).opacity)
+        return {
+          text: element.textContent,
+          color: css.color,
+          opacity,
+          left: box.left + (parseFloat(css.paddingLeft) > 1 ? 1 : -2),
+          right: box.right + (parseFloat(css.paddingRight) > 1 ? -1 : 2),
+          y: box.top + box.height / 2,
+        }
+      }),
+    ),
+  )
+  // Transparent glass sits over a photograph: sample its actually painted background beside each label.
+  const screenshot = await page.screenshot({ animations: "disabled", scale: "css" })
+  const backgrounds = await page.evaluate(
+    async ({ source, samples }) => {
+      const image = new Image()
+      image.src = source
+      await image.decode()
+      const canvas = document.createElement("canvas")
+      canvas.width = image.naturalWidth
+      canvas.height = image.naturalHeight
+      const context = canvas.getContext("2d")!
+      context.drawImage(image, 0, 0)
+      return samples.map((sample) =>
+        [Math.floor(sample.left), Math.ceil(sample.right)].map((x) => {
+          const pixel = context.getImageData(
+            Math.max(0, Math.min(canvas.width - 1, x)),
+            Math.floor(sample.y),
+            1,
+            1,
+          ).data
+          return `rgba(${pixel[0]}, ${pixel[1]}, ${pixel[2]}, ${pixel[3] / 255})`
+        }),
+      )
+    },
+    { source: `data:image/png;base64,${screenshot.toString("base64")}`, samples },
+  )
+  return samples.map((sample, index) => {
+    const color = parseColor(sample.color)!
+    const ratios = backgrounds[index].map((value) => {
+      const background = parseColor(value)!
+      return contrast(over({ ...color, a: color.a * sample.opacity }, background), background)
+    })
+    for (const ratio of ratios) expect(ratio, `${sample.text}: readable on painted glass`).toBeGreaterThanOrEqual(4.5)
+    return { ...sample, backgrounds: backgrounds[index], ratios }
+  })
+}
+
 for (const [palette, scheme] of [
   ["dark", "dark"],
   ["light", "light"],
@@ -446,7 +504,14 @@ for (const scheme of ["dark", "light"] as const) {
     await expect(missing).toBeVisible()
     await expect(missing).toHaveCSS("letter-spacing", "-0.16px")
     expect(await missing.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true)
-    await capture(page, `session-fallback-tracking-${scheme}`)
+    const recovery = page.locator('[data-session-fallback="not-found"]')
+    const copy = [
+      missing,
+      recovery.getByText("This tab points to a session that no longer exists on this server.", { exact: true }),
+      recovery.getByText(new URL(server).host, { exact: true }),
+      recovery.getByText("ses_missing_visual", { exact: true }),
+    ]
+    await capture(page, `session-fallback-tracking-${scheme}`, await textOnGlass(page, copy))
   })
 }
 

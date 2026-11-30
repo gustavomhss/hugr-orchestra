@@ -89,8 +89,9 @@ test("Hook condition typing keeps the same input, cursor and complete saved valu
     expect(await pattern.evaluate((current, before) => current === before, original)).toBe(true)
     expect(await other.evaluate((current, before) => current === before, otherOriginal)).toBe(true)
   }
-  await expect(editor.locator('[role="status"][data-save]')).toHaveAttribute("data-save", "saved")
-  await expect(editor.locator('[role="status"][data-save]')).toHaveText("Saved")
+  const savedStatus = editor.locator(".wf-head-right").getByRole("status")
+  await expect(savedStatus).toHaveAttribute("data-save", "saved")
+  await expect(savedStatus).toHaveText("Saved")
   await expect
     .poll(() => {
       const document = state.documents.find((item) => item.id === "ask-shell")

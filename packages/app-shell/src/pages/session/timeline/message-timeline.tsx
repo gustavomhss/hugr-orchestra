@@ -1151,6 +1151,18 @@ export function MessageTimeline(props: MessageTimelineProps) {
       </div>
       <ScrollView
         viewportRef={bindListRoot}
+        onScrollRequest={(request) => {
+          // Keep the virtualizer's smooth-scroll state active while rows remeasure.
+          if (request.type === "by") {
+            virtualizer.scrollToOffset((listRoot()?.scrollTop ?? 0) + request.top, { behavior: request.behavior })
+            return
+          }
+          if (request.type === "end") {
+            virtualizer.scrollToEnd({ behavior: request.behavior })
+            return
+          }
+          virtualizer.scrollToOffset(0, { behavior: request.behavior })
+        }}
         onWheel={handleListWheel}
         onTouchStart={handleListTouchStart}
         onTouchMove={handleListTouchMove}

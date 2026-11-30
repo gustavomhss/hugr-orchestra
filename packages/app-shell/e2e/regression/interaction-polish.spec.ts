@@ -139,7 +139,7 @@ test("hidden jump control leaves the focus and hit-test order, then returns focu
     element.scrollTop = element.scrollHeight
   })
   await expect(jump).toHaveCount(0)
-  await expect(control.locator("..")).toHaveCSS("transition-duration", "0s")
+  await expect(control.locator("..")).toHaveCSS("transition-property", "none")
   expect(
     await control.evaluate((button) => {
       const box = button.getBoundingClientRect()
@@ -157,7 +157,7 @@ test("hidden jump control leaves the focus and hit-test order, then returns focu
   await expect(jump).toHaveCount(0)
   await viewport.press("Home")
   await expect(jump).toBeVisible()
-  await expect(control.locator("..")).toHaveCSS("transition-duration", "0s")
+  await expect(control.locator("..")).toHaveCSS("transition-property", "none")
   expect(
     await control.evaluate((button) => {
       const box = button.getBoundingClientRect()
@@ -188,11 +188,20 @@ test("all ScrollView keyboard paths use the live motion preference", async ({ pa
   const viewport = page.locator(".scroll-view__viewport", { has: page.locator("[data-timeline-row]") })
   const calls = await viewport.evaluateHandle((element) => {
     const calls: string[] = []
+    let keyboardEvent: Event | undefined
+    element.addEventListener(
+      "keydown",
+      (event) => {
+        keyboardEvent = event
+      },
+      { capture: true },
+    )
+    // Observe each synchronous key command, excluding later virtualizer measurement corrections.
     element.scrollBy = ((options: ScrollToOptions) => {
-      calls.push(String(options.behavior))
+      if (keyboardEvent?.eventPhase) calls.push(String(options.behavior))
     }) as typeof element.scrollBy
     element.scrollTo = ((options: ScrollToOptions) => {
-      calls.push(String(options.behavior))
+      if (keyboardEvent?.eventPhase) calls.push(String(options.behavior))
     }) as typeof element.scrollTo
     return calls
   })

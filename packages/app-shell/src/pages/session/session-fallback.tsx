@@ -32,19 +32,19 @@ export function SessionErrorFallback(props: {
   }
   if (isCurrentSessionNotFoundError(props.error, props.sessionID)) {
     return (
-      <div class="flex-1 min-h-0 overflow-hidden">
+      <div data-session-fallback="not-found" class="flex-1 min-h-0 overflow-hidden">
         <div class="h-full px-6 pb-42 -mt-4 flex flex-col items-center justify-center text-center gap-4">
           <div class="flex flex-col items-center gap-2">
-            <div class="text-16-medium text-text max-w-md">{language.t("session.error.notFound")}</div>
-            <div class="text-13-regular text-text-weak max-w-md">
+            <div class="text-16-medium text-v2-text-text-base max-w-md">{language.t("session.error.notFound")}</div>
+            <div class="text-13-regular text-v2-text-text-muted max-w-md">
               {language.t("session.error.notFound.description")}
             </div>
           </div>
           <Show when={props.sessionID}>
             {(sessionID) => (
               <div class="max-w-full flex flex-col items-center gap-1">
-                <div class="max-w-full text-11-regular text-text-faint break-all">{displayServer()}</div>
-                <code class="max-w-full rounded-[4px] px-1 py-0.5 font-mono text-xs font-medium leading-4 text-text-base break-all bg-[color-mix(in_oklch,var(--v2-text-text-base)_8%,transparent)]">
+                <div class="max-w-full text-11-regular text-v2-text-text-muted break-all">{displayServer()}</div>
+                <code class="max-w-full rounded-[4px] px-1 py-0.5 font-mono text-xs font-medium leading-4 text-v2-text-text-base break-all bg-[color-mix(in_oklch,var(--v2-text-text-base)_8%,transparent)]">
                   {sessionID()}
                 </code>
               </div>
@@ -62,16 +62,15 @@ export function SessionErrorFallback(props: {
     console.error("Failed to load session", props.error)
     return (
       <div class="flex-1 min-h-0 overflow-hidden">
-        <div
-          role="alert"
-          class="h-full px-6 pb-42 -mt-4 flex flex-col items-center justify-center text-center gap-4"
-        >
+        <div role="alert" class="h-full px-6 pb-42 -mt-4 flex flex-col items-center justify-center text-center gap-4">
           <div class="flex flex-col items-center gap-2">
-            <div class="text-16-medium text-text max-w-md">{language.t("orchestra.chat.loadFailed.title")}</div>
-            <div class="text-13-regular text-text-weak max-w-md">
+            <div class="text-16-medium text-v2-text-text-base max-w-md">
+              {language.t("orchestra.chat.loadFailed.title")}
+            </div>
+            <div class="text-13-regular text-v2-text-text-muted max-w-md">
               {language.t("orchestra.chat.loadFailed.description")}
             </div>
-            <div class="text-12-regular text-text-faint max-w-md break-words">
+            <div class="text-12-regular text-v2-text-text-muted max-w-md break-words">
               {formatServerError(props.error, language.t)}
             </div>
           </div>
@@ -91,7 +90,7 @@ export function SessionLoading() {
     <div
       role="status"
       data-session-layout="loading"
-      class="size-full flex-1 min-h-0 flex items-center justify-center gap-2 text-13-regular text-text-weak"
+      class="size-full flex-1 min-h-0 flex items-center justify-center gap-2 text-13-regular text-v2-text-text-muted"
     >
       <Spinner class="size-4" />
       <span>{language.t("common.loading")}</span>
