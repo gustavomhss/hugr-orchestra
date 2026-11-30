@@ -105,7 +105,13 @@ for (const name of ["release-cli", "release-desktop"]) {
     await using tmp = await tmpdir()
     const fixture = await releaseFixture(join(tmp.path, name))
     const first = (await workflow(name)).jobs.plan.steps![0]
-    const result = await fixture.shell(first.run!, { ...(await fixture.environment()), PUBLISH: "false" })
+    const result = await fixture.shell(first.run!, {
+      ...(await fixture.environment()),
+      PUBLISH: "false",
+      ...(name === "release-desktop"
+        ? { MAC_UPDATE_PROOF: "false", SIGN_MAC: "false", CLI_RUN: "11", GITHUB_OUTPUT: join(tmp.path, "github-output") }
+        : {}),
+    })
     expect(result.exitCode, result.stderr.toString()).toBe(0)
     expect((await fixture.read()).log).toEqual([])
   })

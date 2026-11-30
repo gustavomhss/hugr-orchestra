@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test"
 import { expectSpawn } from "@orchestra/core/test/fixture/omni-expect"
-import { sidecarMode, startOwnedServe } from "./owned-serve"
+import { probeOwnedServeHealth, sidecarMode, startOwnedServe } from "./owned-serve"
 
 test("the desktop runs its owned serve child unless the shared daemon is asked for", () => {
   expect(sidecarMode(undefined)).toBe("owned")
@@ -11,6 +11,45 @@ test("the desktop runs its owned serve child unless the shared daemon is asked f
   expect(sidecarMode("0")).toBe("owned")
   expect(sidecarMode("1")).toBe("owned")
   expect(sidecarMode("shared")).toBe("shared")
+})
+
+test("the version-pinned health probe requires a complete authenticated loopback response", async () => {
+  const password = "fixture-password"
+  const authorization = `Basic ${Buffer.from(`orchestra:${password}`).toString("base64")}`
+  const visits: string[] = []
+  const statuses: unknown[] = []
+  const expectedVersion = "1.2.3"
+  const state = { redirect: true, body: "" }
+  const server = Bun.serve({
+    hostname: "127.0.0.1",
+    port: 0,
+    fetch(request) {
+      const path = new URL(request.url).pathname
+      visits.push(`${request.method} ${path}`)
+      if (request.headers.get("authorization") !== authorization) return new Response(null, { status: 401 })
+      if (path === "/api/health" && state.redirect) return Response.redirect(new URL("/other", request.url))
+      return new Response(state.body)
+    },
+  })
+  const probe = (credential = password) => probeOwnedServeHealth(
+    Number(server.url.port), credential, new AbortController().signal, expectedVersion,
+    { log: (_message, meta) => { statuses.push(meta?.status) }, error: () => {} },
+  )
+  try {
+    expect(await probe("wrong-password")).toBe(false)
+    expect(await probe()).toBe(false)
+    state.redirect = false
+    state.body = '{"healthy":true,"version":"1.2.3"} trailing data'
+    expect(await probe()).toBe(false)
+    state.body = '{"healthy":true,"version":"1.2.3"}'
+    expect(await probe()).toBe(true)
+    state.body = '{"healthy":true,"version":"1.2.2"}'
+    await expect(probe()).rejects.toThrow("different health version than its manifest")
+    expect(visits).toEqual(Array(5).fill("GET /api/health"))
+    expect(statuses).toEqual([401, 302, 200, 200, 200])
+  } finally {
+    server.stop(true)
+  }
 })
 
 

@@ -23,6 +23,7 @@ function fake(draft: AtlasOutput<"draft">, emit: AtlasOutput<"emit">) {
   const unused = <T>() => Promise.resolve({} as unknown as T)
   const transport: AtlasTransport = {
     snapshot: () => Promise.resolve(atlasFixture()),
+    genesisKnowledge: async () => ({ kind: "not-configured" }),
     reasoning: () => unused(),
     own: () => unused(),
     health: () => unused(),

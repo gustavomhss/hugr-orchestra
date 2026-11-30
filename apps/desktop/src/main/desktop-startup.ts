@@ -1,3 +1,18 @@
+import { setTimeout } from "node:timers/promises"
+
+/** Give acquisition priority while allowing a slow launch to show the window. */
+export async function prioritizeOwnedStartup(owned: Promise<unknown>, nativeReady: Promise<unknown>, graceMs = 2_000) {
+  const timer = new AbortController()
+  try {
+    return await Promise.race([
+      owned.then(() => true, () => true),
+      nativeReady.then(() => setTimeout(graceMs, false, { signal: timer.signal })),
+    ])
+  } finally {
+    timer.abort()
+  }
+}
+
 export type StartupFence = {
   acquire<A>(start: (signal: AbortSignal) => Promise<A>, adopt: (resource: A) => void, release: (resource: A) => Promise<void>): Promise<A>
   close(): Promise<void>

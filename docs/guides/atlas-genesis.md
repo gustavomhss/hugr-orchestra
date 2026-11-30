@@ -138,3 +138,27 @@ predecessor's mounts. The selection contains `kind: "genesis-root-generation"`, 
 `runtime_revision`, `parent` (the current generation hash or `null`) and `domains` (the five mount identities without
 their paths, in S1–S5 order). The selector reuses governed manifests and returns a nonzero status when a
 manifest is unavailable or the predecessor has changed.
+
+## Browse approved Genesis knowledge in Desktop
+
+**Atlas → Home** shows the approved document count. In **Explore**, search by title, artifact key,
+source path or wording from the original documents. Expand a result to see its original text,
+evidence limits, source versions, manifest, receipt and reviewer provenance.
+
+Set `ORCHESTRA_ATLAS_GENESIS_CONFIG` to the absolute path of a JSON file in the environment of the Desktop
+process. If Desktop connects to a separately managed server, set it in that server's environment. The config
+selects one project and uses the same carrier and mount request as the native `generation-read` command.
+
+```json
+{
+  "project": "/absolute/path/to/project",
+  "generation": "<active-generation-digest>",
+  "carrier": "/absolute/path/to/carrier",
+  "executable": "/absolute/path/to/orchestra-genesis",
+  "request": "/absolute/path/to/generation-read.json"
+}
+```
+
+Atlas verifies the active generation and builds its search results from the content-addressed manifests,
+approved bodies and review receipts. Update the generation and request together when switching generations.
+The Atlas refresh control reads the newly selected generation.

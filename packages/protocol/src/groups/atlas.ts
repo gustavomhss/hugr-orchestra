@@ -14,6 +14,7 @@ import {
   AtlasDraftResult,
   AtlasEmitInput,
   AtlasEmitResult,
+  AtlasGenesisKnowledgeResult,
   AtlasHealthResult,
   AtlasIndexResult,
   AtlasInstall,
@@ -375,6 +376,20 @@ export const AtlasGroup = HttpApiGroup.make("server.atlas")
           summary: "Mine candidate facts with a model",
           description:
             "Ask a model about each site Genesis ranks and stage the facts that pass admission as candidates.",
+        }),
+      ),
+  )
+  .add(
+    HttpApiEndpoint.get("atlas.genesisKnowledge", "/api/atlas/genesis/knowledge", {
+      query: LocationQuery,
+      success: Location.response(AtlasGenesisKnowledgeResult),
+      error: ServiceUnavailableError,
+    })
+      .annotateMerge(locationQueryOpenApi)
+      .annotateMerge(
+        OpenApi.annotations({
+          identifier: "v2.atlas.genesisKnowledge",
+          summary: "Read approved documents in the active Genesis generation",
         }),
       ),
   )

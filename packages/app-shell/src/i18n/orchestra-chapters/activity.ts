@@ -28,7 +28,7 @@ export const ACTIVITY_COPY = {
   "orchestra.monitor.externalName": "Name",
   "orchestra.monitor.externalSource": "Source: {{source}} · operator-declared external caches",
   "orchestra.monitor.externalUnread": "External caches have not been read.",
-  "orchestra.monitor.externalUnavailable": "External cache inventory is unavailable.",
+  "orchestra.monitor.externalUnavailable": "External caches are unavailable until the server has a valid cache directory configuration.",
   "orchestra.monitor.externalEmpty": "No external caches configured.",
   "orchestra.monitor.externalFailed": "The external cache request failed. Previous readings remain visible.",
   "orchestra.monitor.dockerContainer": "Container",
@@ -37,6 +37,7 @@ export const ACTIVITY_COPY = {
   "orchestra.monitor.dockerRequestFailed": "The Docker inventory request failed. Try again.",
   "orchestra.monitor.dockerAttempt": "Latest attempt: {{state}}",
   "orchestra.monitor.dockerUnread": "Container inventory has not been read.",
+  "orchestra.monitor.dockerReadHint": "With Docker running on the selected server, select Read containers.",
   "orchestra.monitor.dockerEmpty": "No containers in the last complete reading.",
   "orchestra.monitor.dockerAge": "Age: {{age}}",
   "orchestra.monitor.dockerSize": "Docker size (reported): {{size}}",
@@ -61,7 +62,10 @@ export const ACTIVITY_COPY = {
   "orchestra.monitor.worktreeAttempt": "Latest attempt · Age {{age}} · Gaps {{issues}}",
   "orchestra.monitor.diskSource": "Source: node.fs.lstat · declared Orchestra roots",
   "orchestra.monitor.measureDisk": "Read disk usage",
+  "orchestra.monitor.measureCache": "Read cache usage",
   "orchestra.monitor.diskCount": "Declared roots: {{count}}",
+  "orchestra.monitor.diskLoading": "Reading the server’s cached directory information…",
+  "orchestra.monitor.diskRootMissing": "The selected server returned no directory for this category.",
   "orchestra.monitor.bytes": "{{count}} B",
   "orchestra.monitor.diskFailed":
     "The disk reading failed. Previous values and their original ages remain visible. Try Read disk usage.",
@@ -69,6 +73,9 @@ export const ACTIVITY_COPY = {
     "Manual metadata walks only: up to 10,000 entries, depth 64 and a cooperative 2-second budget per root. OS I/O can take longer. Logical bytes count file lengths per path, including hardlinks. This is a reading window, not an atomic snapshot, unique space, reclaimable space or a use check. Only named roots are covered; other temporary files remain unread. The memory ceiling does not see paths.",
   "orchestra.monitor.walkComplete": "walk complete",
   "orchestra.monitor.walkPartial": "walk partial",
+  "orchestra.monitor.walkPartialObserved": "Partial · Observed bytes {{bytes}} B · Entries {{entries}}",
+  "orchestra.monitor.walkPartialDetails":
+    "Latest attempt · Age {{age}} · Gaps {{issues}}. Partial observations do not replace the last complete logical reading.",
   "orchestra.monitor.walkDetails":
     "Latest attempt · Observed bytes {{bytes}} B · Entries {{entries}} · Age {{age}} · Gaps {{issues}}. Partial observations do not replace the last complete logical reading.",
   "orchestra.monitor.gapsLimit":
@@ -84,7 +91,15 @@ export const ACTIVITY_COPY = {
   "orchestra.monitor.description":
     "What the recorded sessions are doing on this machine. A number without a named reading stays unread.",
   "orchestra.monitor.tabs": "Categories",
+  "orchestra.monitor.filterInTab": "Filter {{category}}",
+  "orchestra.monitor.clearFilter": "Clear filter",
+  "orchestra.monitor.openingTab": "Opening tab…",
+  "orchestra.monitor.noSupervisorReading": "No supervisor record",
   "orchestra.monitor.processSource": "Source: orchestra.omni.ledger",
+  "orchestra.monitor.technicalColumns": "Technical columns",
+  "orchestra.monitor.coverageTitle": "What Trees covers",
+  "orchestra.monitor.footprintBeforeReading": "Read members to measure",
+  "orchestra.monitor.footprintMissing": "No sample",
   "orchestra.monitor.inspect": "Read members",
   "orchestra.monitor.stopQueryUnsupported": "Stop by query is unavailable on this installation.",
   "orchestra.monitor.stopQuery": "Stop matching isolated trees…",
@@ -112,10 +127,10 @@ export const ACTIVITY_COPY = {
   "orchestra.monitor.reachabilityUnread": "Reachability: unread",
   "orchestra.monitor.inspectFailed":
     "The member reading could not be retrieved. The previous reading, if available, is still shown.",
-  "orchestra.monitor.inspectionHint": "Member lists are read on request. Expand a process and select Read members.",
+  "orchestra.monitor.inspectionHint": "Select Read members to see the process list. On macOS, Omni also reports physical footprint when that reading is available.",
   "orchestra.monitor.processFailed":
     "The process snapshot could not be read. The previous reading, if available, is still shown. Try Refresh.",
-  "orchestra.monitor.processUnread": "The process snapshot has not been read.",
+  "orchestra.monitor.processUnread": "Waiting for the first process snapshot.",
   "orchestra.monitor.processCount": "Observed records: {{count}}",
   "orchestra.monitor.retired":
     "Older finished or unavailable observations retired: {{count}}. The last 32 are retained.",
@@ -273,12 +288,13 @@ export const ACTIVITY_COPY_BR: Record<keyof typeof ACTIVITY_COPY, string> = {
   "orchestra.monitor.externalName": "Nome",
   "orchestra.monitor.externalSource": "Fonte: {{source}} · caches externos declarados pelo operador",
   "orchestra.monitor.externalUnread": "Os caches externos ainda não foram lidos.",
-  "orchestra.monitor.externalUnavailable": "O inventário de caches externos está indisponível.",
+  "orchestra.monitor.externalUnavailable": "Os caches externos ficam indisponíveis até o servidor ter uma configuração válida de diretórios.",
   "orchestra.monitor.externalEmpty": "Nenhum cache externo configurado.",
   "orchestra.monitor.externalFailed": "A solicitação de caches externos falhou. As leituras anteriores continuam visíveis.",
   "orchestra.monitor.dockerContainer": "Contêiner",
   "orchestra.monitor.dockerSource": "Fonte dos contêineres",
   "orchestra.monitor.dockerRead": "Ler contêineres",
+  "orchestra.monitor.dockerReadHint": "Com o Docker em execução no servidor selecionado, escolha Ler contêineres.",
   "orchestra.monitor.dockerRequestFailed": "A solicitação do inventário Docker falhou. Tente novamente.",
   "orchestra.monitor.dockerAttempt": "Última tentativa: {{state}}",
   "orchestra.monitor.dockerUnread": "O inventário de contêineres ainda não foi lido.",
@@ -306,7 +322,10 @@ export const ACTIVITY_COPY_BR: Record<keyof typeof ACTIVITY_COPY, string> = {
   "orchestra.monitor.worktreeAttempt": "Última tentativa · Idade {{age}} · Lacunas {{issues}}",
   "orchestra.monitor.diskSource": "Fonte: node.fs.lstat · raízes declaradas do Orchestra",
   "orchestra.monitor.measureDisk": "Ler uso de disco",
+  "orchestra.monitor.measureCache": "Ler uso do cache",
   "orchestra.monitor.diskCount": "Raízes declaradas: {{count}}",
+  "orchestra.monitor.diskLoading": "Buscando as informações de diretório no cache do servidor…",
+  "orchestra.monitor.diskRootMissing": "O servidor selecionado não retornou um diretório para esta categoria.",
   "orchestra.monitor.bytes": "{{count}} B",
   "orchestra.monitor.diskFailed":
     "A leitura de disco falhou. Os valores anteriores e suas idades originais continuam visíveis. Tente Ler uso de disco.",
@@ -314,6 +333,9 @@ export const ACTIVITY_COPY_BR: Record<keyof typeof ACTIVITY_COPY, string> = {
     "Caminhadas manuais de metadados: até 10.000 entradas, profundidade 64 e orçamento cooperativo de 2 segundos por raiz. Operações de E/S podem demorar mais. Bytes lógicos contam o tamanho dos arquivos por caminho, incluindo hardlinks. É uma janela de leitura, não um snapshot atômico, espaço único, espaço recuperável ou verificação de uso. Apenas raízes nomeadas são cobertas; outros arquivos temporários continuam não lidos. O teto de memória não vê caminhos.",
   "orchestra.monitor.walkComplete": "caminhada completa",
   "orchestra.monitor.walkPartial": "caminhada parcial",
+  "orchestra.monitor.walkPartialObserved": "Parcial · Bytes observados {{bytes}} B · Entradas {{entries}}",
+  "orchestra.monitor.walkPartialDetails":
+    "Última tentativa · Idade {{age}} · Lacunas {{issues}}. Observações parciais não substituem a última leitura lógica completa.",
   "orchestra.monitor.walkDetails":
     "Última tentativa · Bytes observados {{bytes}} B · Entradas {{entries}} · Idade {{age}} · Lacunas {{issues}}. Observações parciais não substituem a última leitura lógica completa.",
   "orchestra.monitor.gapsLimit":
@@ -329,7 +351,15 @@ export const ACTIVITY_COPY_BR: Record<keyof typeof ACTIVITY_COPY, string> = {
   "orchestra.monitor.description":
     "O que as sessões gravadas estão fazendo com esta máquina. Número sem leitura nomeada fica não lido.",
   "orchestra.monitor.tabs": "Categorias",
+  "orchestra.monitor.filterInTab": "Filtrar em {{category}}",
+  "orchestra.monitor.clearFilter": "Limpar filtro",
+  "orchestra.monitor.openingTab": "Abrindo aba…",
+  "orchestra.monitor.noSupervisorReading": "Sem registro no supervisor",
   "orchestra.monitor.processSource": "Fonte: orchestra.omni.ledger",
+  "orchestra.monitor.technicalColumns": "Colunas técnicas",
+  "orchestra.monitor.coverageTitle": "O que Trees cobre",
+  "orchestra.monitor.footprintBeforeReading": "Leia os membros para medir",
+  "orchestra.monitor.footprintMissing": "Sem amostra",
   "orchestra.monitor.inspect": "Ler membros",
   "orchestra.monitor.stopQueryUnsupported": "A parada por busca não está disponível nesta instalação.",
   "orchestra.monitor.stopQuery": "Parar árvores isoladas correspondentes…",
@@ -358,10 +388,10 @@ export const ACTIVITY_COPY_BR: Record<keyof typeof ACTIVITY_COPY, string> = {
   "orchestra.monitor.inspectFailed":
     "Não foi possível obter a leitura de membros. A leitura anterior, se disponível, continua visível.",
   "orchestra.monitor.inspectionHint":
-    "As listas de membros são lidas sob demanda. Expanda um processo e selecione Ler membros.",
+    "Selecione Ler membros para ver a lista de processos. No macOS, o Omni também mostra a memória física quando essa leitura está disponível.",
   "orchestra.monitor.processFailed":
     "Não foi possível ler os processos. A leitura anterior, se disponível, continua visível. Tente Atualizar.",
-  "orchestra.monitor.processUnread": "A leitura de processos ainda não foi feita.",
+  "orchestra.monitor.processUnread": "Aguardando a primeira leitura de processos.",
   "orchestra.monitor.processCount": "Registros observados: {{count}}",
   "orchestra.monitor.retired":
     "Observações antigas encerradas ou indisponíveis retiradas: {{count}}. As últimas 32 são mantidas.",

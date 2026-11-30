@@ -4,17 +4,18 @@ import type { ActivityRestore } from "@orchestra/schema/activity-restore"
 import type { Locale } from "@/context/language"
 import type { Platform } from "@/context/platform"
 import type { ServerConnection } from "@/context/server"
+import type { ServerSDK } from "@/context/server-sdk"
 import { createComponent, createContext, createSignal, useContext, type Accessor } from "solid-js"
 import { render } from "solid-js/web"
 import { isolatedSolid } from "./orchestra/integrations-solid.fixture"
 
 const load = isolatedSolid("activity-quarantine-ui")
-const serverContext = createContext<Accessor<ServerConnection.Any | undefined>>()
-mock.module(Bun.resolveSync("@/context/server", import.meta.dir) + "?activity-quarantine-ui", () => ({
-  useServer: () => {
-    const current = useContext(serverContext)
-    if (!current) throw new Error("Activity quarantine fixture server missing")
-    return { get current() { return current() } }
+const sdkContext = createContext<Accessor<Pick<ServerSDK, "server">>>()
+mock.module(Bun.resolveSync("@/context/server-sdk", import.meta.dir) + "?activity-quarantine-ui", () => ({
+  useServerSDK: () => {
+    const sdk = useContext(sdkContext)
+    if (!sdk) throw new Error("Activity quarantine fixture SDK missing")
+    return sdk
   },
 }))
 
@@ -45,12 +46,11 @@ export async function mount(options: {
   const empties: string[] = []
   const host = document.body.appendChild(document.createElement("div"))
   const [query, setQuery] = createSignal("")
-  const connection = options.connection ?? {
+  const server: ServerConnection.Any = options.connection ?? {
     type: "sidecar",
     variant: "base",
     http: { url: "http://127.0.0.1:4777" },
   }
-  const [current, setCurrent] = createSignal<ServerConnection.Any | undefined>(connection)
   const platform = {
     platform: "desktop" as const,
     os: "windows" as const,
@@ -74,8 +74,8 @@ export async function mount(options: {
           locale: options.locale ?? "en",
           get children() {
             useLanguage().setLocale(options.locale ?? "en")
-            return createComponent(serverContext.Provider, {
-              value: current,
+            return createComponent(sdkContext.Provider, {
+              value: () => ({ server }),
               get children() {
                 return createComponent(ActivityQuarantine, { get query() { return query() } })
               },
@@ -124,9 +124,9 @@ export async function mountRestore(options: {
   const restores: { serverURL: string; request: ActivityRestore.Request }[] = []
   const host = document.body.appendChild(document.createElement("div"))
   const [query, setQuery] = createSignal("")
-  const [current, setCurrent] = createSignal<ServerConnection.Any | undefined>(options.connection ?? {
+  const [sdk, setSDK] = createSignal<Pick<ServerSDK, "server">>({ server: options.connection ?? {
     type: "sidecar", variant: "base", http: { url: "http://127.0.0.1:4777" },
-  })
+  } })
   const platform = {
     platform: "desktop" as const, os: "linux" as const, openExternal() {},
     readActivityRestore: async (serverURL: string, request?: ActivityRestore.Request) => {
@@ -146,8 +146,8 @@ export async function mountRestore(options: {
           locale: "en",
           get children() {
             useLanguage().setLocale("en")
-            return createComponent(serverContext.Provider, {
-              value: current,
+            return createComponent(sdkContext.Provider, {
+              value: sdk,
               get children() {
                 return createComponent(ActivityQuarantine, { get query() { return query() } })
               },
@@ -167,7 +167,7 @@ export async function mountRestore(options: {
   return {
     host, reads, restores, panel, button,
     filter(value: string) { setQuery(value) },
-    select(connection: ServerConnection.Any | undefined) { setCurrent(connection) },
+    select(server: ServerConnection.Any) { setSDK({ server }) },
     dispose() { dispose(); host.remove(); expect(host.isConnected).toBe(false) },
   }
 }

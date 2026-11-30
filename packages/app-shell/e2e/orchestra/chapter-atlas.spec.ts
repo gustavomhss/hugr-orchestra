@@ -415,6 +415,79 @@ test("a server without the atlas routes says so", async ({ page }) => {
   expect(requests.map((url) => new URL(url).pathname).toSorted()).toEqual(["/api/atlas/review", "/api/atlas/snapshot"])
 })
 
+const genesisFixture = (digit: string, title: string) => ({
+  kind: "knowledge",
+  generation: digit.repeat(64),
+  documents: [{
+    scope: "orchestra.s1",
+    key: "fixture.entry",
+    title,
+    layer: 1,
+    manifest: digit.repeat(64),
+    artifact: digit.repeat(64),
+    result: digit.repeat(64),
+    body: digit.repeat(64),
+    authority: "Approved fixture",
+    receipt: digit.repeat(64),
+    reviews: [{ hash: digit.repeat(64), reviewer: "Fixture reviewer", provenance: "Original fixture approval" }],
+    inputs: [{ key: "file:src/example.ts", version: digit.repeat(64) }],
+    evidence: [],
+    gaps: [],
+    text: "The recorded body contains the search phrase.",
+  }],
+})
+
+test("Genesis Home preserves facts and Explore reads the approved body and review", async ({ page }) => {
+  await setup(page, { atlas: true, requests: [], genesis: async () => ({ data: genesisFixture("a", "Approved entry") }) })
+  await openAtlas(page)
+  const main = page.locator(".atlas-main")
+  await expect(main.getByRole("heading", { name: /Atlas knows/ })).toBeVisible()
+  await main.getByRole("link", { name: "1 approved Genesis documents" }).click()
+  await main.getByRole("textbox", { name: "Search facts and Genesis documents" }).fill("search phrase")
+  await main.locator("summary").filter({ hasText: /^Approved entry · fixture\.entry$/ }).click()
+  await expect(main.getByText("The recorded body contains the search phrase.", { exact: true })).toBeVisible()
+  await main.getByText("Fixture reviewer", { exact: false }).click()
+  await expect(main.getByText("Original fixture approval", { exact: true })).toBeVisible()
+})
+
+test("Genesis refresh supersedes an in-flight generation and shows verification failure", async ({ page }) => {
+  const delayed = Promise.withResolvers<void>()
+  const requests: string[] = []
+  const state = { reads: 0 }
+  await setup(page, {
+    atlas: true,
+    empty: true,
+    requests,
+    genesis: async () => {
+      state.reads++
+      if (state.reads === 1) {
+        await delayed.promise
+        return { data: genesisFixture("a", "Superseded entry") }
+      }
+      if (state.reads === 2) return { data: genesisFixture("b", "Current entry") }
+      return { status: 500 }
+    },
+  })
+  try {
+    await openAtlas(page)
+    const main = page.locator(".atlas-main")
+    const refresh = page.locator(".atlas-context").getByRole("button", { name: "Refresh" })
+    await expect(main.getByRole("status")).toContainText("Verifying the Genesis knowledge index")
+    await expect.poll(() => state.reads).toBe(1)
+    await refresh.click()
+    await expect(main.getByRole("link", { name: "1 approved Genesis documents" })).toBeVisible()
+    delayed.resolve()
+    await page.locator(".atlas-context").getByRole("link", { name: "Explore" }).click()
+    await expect(main.locator("summary").filter({ hasText: /^Current entry · fixture\.entry$/ })).toBeVisible()
+    await expect(main.locator("summary").filter({ hasText: /^Superseded entry · fixture\.entry$/ })).toHaveCount(0)
+    await refresh.click()
+    await expect(main.getByRole("alert")).toHaveText("Could not verify the Genesis knowledge index.")
+    await expect(main.locator("summary").filter({ hasText: /^Current entry · fixture\.entry$/ })).toHaveCount(0)
+  } finally {
+    delayed.resolve()
+  }
+})
+
 test("a failed reasoning read says so and offers a retry", async ({ page }) => {
   const requests: string[] = []
   await setup(page, { atlas: true, requests, failReasoning: true })
@@ -434,7 +507,13 @@ async function openAtlas(page: Page) {
   await expect(page).toHaveURL(/\/orchestra\/atlas$/)
 }
 
-async function setup(page: Page, input: { atlas: boolean; requests: string[]; failReasoning?: boolean }) {
+async function setup(page: Page, input: {
+  atlas: boolean
+  requests: string[]
+  failReasoning?: boolean
+  empty?: boolean
+  genesis?: () => Promise<{ data?: unknown; status?: number }>
+}) {
   await page.setViewportSize({ width: 1440, height: 960 })
   await page.addInitScript(
     ({ server, directory }) => {
@@ -474,7 +553,16 @@ async function setup(page: Page, input: { atlas: boolean; requests: string[]; fa
       input.requests.push(url.toString())
       // A server that predates the routes answers with an undeclared 404.
       if (!input.atlas) return json(route, { error: "Not Found" }, 404)
+      if (path === "/api/atlas/genesis/knowledge") {
+        const result = await input.genesis?.()
+        if (!result) return json(route, { location, data: { kind: "not-configured" } })
+        // The browser may cancel a superseded route before its delayed fixture responds.
+        return json(route, { location, data: result.data }, result.status).catch((error: unknown) => {
+          if (route.request().failure()?.errorText !== "net::ERR_ABORTED") throw error
+        })
+      }
       const call = path.split("/")[3] ?? ""
+      if (input.empty && call === "snapshot") return json(route, { location, data: { state: "empty" } })
       // The failing run gives the followed fact stored reasoning, then refuses to read it.
       if (input.failReasoning && call === "snapshot")
         return json(route, {

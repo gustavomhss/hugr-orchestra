@@ -1,9 +1,9 @@
 import { MainLogger } from "electron-log"
 import log from "electron-log/main.js"
 import { app, BrowserWindow, crashReporter, netLog, shell } from "electron"
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs"
-import { ZipWriter, BlobWriter, BlobReader } from "@zip.js/zip.js"
-import { dirname, join } from "node:path"
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs"
+import { lstat, readdir, rm } from "node:fs/promises"
+import { join } from "node:path"
 import { homedir } from "node:os"
 import { isRedactable, redactLog } from "./log-redact"
 
@@ -38,7 +38,6 @@ export function initLogging() {
     })
   })
   initConsoleTransport()
-  cleanup()
   return (logger = log)
 }
 
@@ -124,15 +123,16 @@ function safeLogName(name: string) {
   return name.replace(/[^a-z0-9_.-]/gi, "_") || "main"
 }
 
-function cleanup() {
-  const dir = root || dirname(log.transports.file.getFile().path)
+export async function cleanupOldLogs() {
+  const dir = root
+  if (!dir) return
   const cutoff = Date.now() - MAX_LOG_AGE_DAYS * 24 * 60 * 60 * 1000
 
-  for (const entry of readdirSync(dir)) {
+  for (const entry of await readdir(dir)) {
     const file = join(dir, entry)
     try {
-      const info = statSync(file)
-      if (info.mtimeMs < cutoff) rmSync(file, { recursive: true, force: true })
+      const info = await lstat(file)
+      if (!info.isSymbolicLink() && info.mtimeMs < cutoff) await rm(file, { recursive: true, force: true })
     } catch {
       continue
     }
@@ -188,6 +188,7 @@ function collect(dir: string, prefix: string): Entry[] {
 }
 
 async function writeZip(output: string, entries: Entry[]) {
+  const { ZipWriter, BlobWriter, BlobReader } = await import("@zip.js/zip.js")
   const writer = new ZipWriter(new BlobWriter("application/zip"))
   for (const entry of entries) {
     const data = entry.data ?? readFileSync(entry.path!)

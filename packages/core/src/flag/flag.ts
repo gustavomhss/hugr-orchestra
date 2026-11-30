@@ -99,6 +99,9 @@ export const Flag = {
   get ORCHESTRA_EXPERIMENTAL_OXFMT() {
     return enabledByExperimental("ORCHESTRA_EXPERIMENTAL_OXFMT")
   },
+  get ORCHESTRA_ATLAS_GENESIS_CONFIG() {
+    return process.env["ORCHESTRA_ATLAS_GENESIS_CONFIG"]
+  },
   get ORCHESTRA_CONFIG_DIR() {
     return process.env["ORCHESTRA_CONFIG_DIR"]
   },

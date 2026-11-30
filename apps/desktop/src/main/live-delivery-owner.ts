@@ -20,7 +20,13 @@ export function createLiveDeliveryOwner(options: LiveDeliveryOwnerOptions): Live
   let closing = false
   let rotation = Promise.resolve()
   let shutdownJob: Promise<void> | undefined
-  const delivery = openDelivery()
+  let delivery: LiveDeliveryManager | null | undefined
+  if (!options.deferStorage) getDelivery()
+
+  function getDelivery() {
+    if (delivery === undefined && !closing) delivery = openDelivery() ?? null
+    return delivery
+  }
 
   function openDelivery(): LiveDeliveryManager | undefined {
     // Storage failure disables Live without breaking unrelated desktop operation.
@@ -40,7 +46,7 @@ export function createLiveDeliveryOwner(options: LiveDeliveryOwnerOptions): Live
     }
   }
   function canStart() {
-    return !closing && !rotating && current !== undefined && delivery?.snapshot().state === "ready"
+    return !closing && !rotating && current !== undefined && getDelivery()?.snapshot().state === "ready"
   }
   function connection(signal: AbortSignal): Promise<LiveDeliveryConnection> {
     if (signal.aborted) return Promise.reject(new LiveDeliveryError("cancelled"))
@@ -109,7 +115,7 @@ export function createLiveDeliveryOwner(options: LiveDeliveryOwnerOptions): Live
   }
   function refusal(): DeliveryFailureReason | undefined {
     if (closing) return "closed"
-    if (!delivery) return "storage"
+    if (!getDelivery()) return "storage"
     if (rotating) return "cancelled"
     return undefined
   }
@@ -117,8 +123,9 @@ export function createLiveDeliveryOwner(options: LiveDeliveryOwnerOptions): Live
     const unavailable = refusal()
     if (unavailable) return Promise.reject(new LiveDeliveryError(unavailable))
     if (signal.aborted) return Promise.reject(new LiveDeliveryError("cancelled"))
-    if (!delivery || !canStart()) return Promise.reject(new LiveDeliveryError(delivery?.snapshot().state === "storage-error" ? "storage" : "offline"))
-    const active = delivery, observed = generation, controller = new AbortController()
+    const active = getDelivery()
+    if (!active || !canStart()) return Promise.reject(new LiveDeliveryError(active?.snapshot().state === "storage-error" ? "storage" : "offline"))
+    const observed = generation, controller = new AbortController()
     const abort = () => controller.abort()
     signal.addEventListener("abort", abort, { once: true })
     const job = Promise.resolve().then(async () => {
@@ -137,7 +144,7 @@ export function createLiveDeliveryOwner(options: LiveDeliveryOwnerOptions): Live
     return job
   }
   function snapshot(): DeliverySnapshot {
-    const value: DeliverySnapshot = delivery?.snapshot() ?? { state: "storage-error", items: [], unconfirmedStarts: [] }
+    const value: DeliverySnapshot = getDelivery()?.snapshot() ?? { state: "storage-error", items: [], unconfirmedStarts: [] }
     return { ...value, state: closing ? "closed" : value.state }
   }
   function metadata(): LiveRecoverySnapshot {
@@ -216,7 +223,7 @@ export function createLiveDeliveryOwner(options: LiveDeliveryOwnerOptions): Live
     start, snapshot, retry, finish, discard, shutdown,
     export(id) {
       if (!isLocalID(id)) throw new LiveDeliveryError("conflict")
-      return delivery?.export(id) ?? { kind: "storage-unavailable", id, unsavedUnavailable: true }
+      return getDelivery()?.export(id) ?? { kind: "storage-unavailable", id, unsavedUnavailable: true }
     },
   }
   return {

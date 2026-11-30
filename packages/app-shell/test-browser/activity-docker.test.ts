@@ -24,15 +24,17 @@ test("A161/S16 uses the eight English tabs, reads IN/OUT, and keeps Quarantine u
   const app = await mount()
   try {
     expect(app.tabs().map(text)).toEqual(labels)
-    app.select("IN/OUT")
+    await app.select("IN/OUT")
     const plan = await app.call(0, "GET", planPath)
     plan.respond({ ready: [], approvals: [], partial: false })
     await until("complete plan empty state", () => text(app.panel()).includes("complete IN/OUT ledger has no entries"))
     expect(app.panel().querySelectorAll("button")).toHaveLength(1)
     expect(app.button("Refresh").disabled).toBe(false)
     expect(app.panel().querySelectorAll("form, meter, progress")).toHaveLength(0)
-    app.select("Quarantine")
-    expect(app.panel().querySelector('[role="status"]')?.textContent?.trim()).toBe(quarantineUnsupported)
+    await app.select("Quarantine")
+    await until("Quarantine capability message", () =>
+      app.panel().querySelector('[role="status"]')?.textContent?.trim() === quarantineUnsupported,
+    )
     expect(app.panel().querySelectorAll("button, form, meter, progress")).toHaveLength(0)
     expect(app.calls).toHaveLength(1)
   } finally {
@@ -43,7 +45,7 @@ test("A161/S16 uses the eight English tabs, reads IN/OUT, and keeps Quarantine u
 test("A02–A04/A162–A171/A176/A316 Docker mounts unread and Refresh uses only the cache GET", async () => {
   const app = await mount()
   try {
-    app.select("Docker")
+    await app.select("Docker")
     expect(text(app.panel())).toContain(unreadText)
     expect(text(app.panel())).toContain("Age: unread")
     expect(text(app.panel())).not.toContain(emptyText)
@@ -65,7 +67,7 @@ test("A02–A04/A162–A171/A176/A316 Docker mounts unread and Refresh uses only
 test("A01–A13/A83–A88/A152–A160/A216/A218/A345–A348 only manual POST reads and the tab shows server observations", async () => {
   const app = await mount()
   try {
-    app.select("Docker")
+    await app.select("Docker")
     app.button(manual).click()
     app.button(manual).click()
     const read = await app.call(0, "POST", readPath)
@@ -132,7 +134,7 @@ test("A01–A13/A83–A88/A152–A160/A216/A218/A345–A348 only manual POST rea
 test("A172–A174/A219 errors without a sample stay unread while a complete zero-line response is empty", async () => {
   const app = await mount()
   try {
-    app.select("Docker")
+    await app.select("Docker")
     const attempts = [
       { state: "partial", gap: "stdout-truncated", label: "Partial" },
       { state: "failed", gap: "nonzero-exit", label: "Failed" },
@@ -161,7 +163,7 @@ test("A172–A174/A219 errors without a sample stay unread while a complete zero
 test("A01/A162–A174/A219 unsuccessful retries retain rows and last complete age across process and HTTP failures", async () => {
   const app = await mount()
   try {
-    app.select("Docker")
+    await app.select("Docker")
     app.button(manual).click()
     const sample = complete("1", [alpha], { readAt: 11_000 })
     ;(await app.call(0, "POST", readPath)).respond(sample)
@@ -205,7 +207,7 @@ test("A01/A162–A174/A219 unsuccessful retries retain rows and last complete ag
 test("Docker orders concurrent, older and equal revisions without resetting the sample age", async () => {
   const app = await mount()
   try {
-    app.select("Docker")
+    await app.select("Docker")
     app.button("Refresh").click()
     const pending = await app.call(0, "GET", cachePath)
     app.button(manual).click()
@@ -240,7 +242,7 @@ test("Docker orders concurrent, older and equal revisions without resetting the 
 test("Docker trusts a fresh cache handshake after an instance mismatch and fences the retired flight", async () => {
   const app = await mount()
   try {
-    app.select("Docker")
+    await app.select("Docker")
     app.button(manual).click()
     ;(await app.call(0, "POST", readPath)).respond(complete("9", [alpha]))
     await until("old instance read", () => text(app.panel()).includes(alpha.name!))
@@ -268,7 +270,7 @@ test("Docker trusts a fresh cache handshake after an instance mismatch and fence
 test("A09–A13/A153–A154 category and server changes abort old work and keep the new tab unread", async () => {
   const app = await mount()
   try {
-    app.select("Docker")
+    await app.select("Docker")
     app.button(manual).click()
     ;(await app.call(0, "POST", readPath)).respond(complete("1", [alpha]))
     await until("first server row", () => text(app.panel()).includes(alpha.name!))
@@ -276,7 +278,7 @@ test("A09–A13/A153–A154 category and server changes abort old work and keep 
 
     app.button(manual).click()
     const category = await app.call(1, "POST", readPath)
-    app.select("IN/OUT")
+    await app.select("IN/OUT")
     expect(category.request.signal.aborted).toBe(true)
     const plan = await app.call(2, "GET", planPath)
     plan.respond({ ready: [], approvals: [], partial: false })
@@ -284,9 +286,9 @@ test("A09–A13/A153–A154 category and server changes abort old work and keep 
     expect(text(app.panel())).not.toContain(alpha.name!)
     expect([...app.panel().querySelectorAll<HTMLButtonElement>("button")].map(text)).toEqual(["Refresh"])
     expect(app.panel().querySelectorAll("a[href], form, [role='button']")).toHaveLength(0)
-    app.select("Quarantine")
+    await app.select("Quarantine")
     expect(text(app.panel())).toContain(quarantineUnsupported)
-    app.select("Docker")
+    await app.select("Docker")
     category.respond(complete("2", [alpha]))
     await Bun.sleep(20)
     expect(text(app.panel())).toContain(unreadText)
@@ -323,7 +325,7 @@ test("A09–A13/A153–A154 category and server changes abort old work and keep 
 test("A83–A88/A153/A161/A216 Portuguese still displays the literal unique observation and English categories", async () => {
   const app = await mount("br")
   try {
-    app.select("Docker")
+    await app.select("Docker")
     await until("Portuguese read label", () =>
       [...app.panel().querySelectorAll("button")].some((button) => text(button) === "Ler contêineres"),
     )

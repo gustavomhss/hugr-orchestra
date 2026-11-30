@@ -1,44 +1,32 @@
 import { Integration } from "@orchestra/core/integration"
-import {
-  ask,
-  citationProof,
-  compareRevisions,
-  enableEmbedding,
-  listSources,
-  openRevision,
-  parseSource,
-  readPipeline,
-  readRevision,
-  removeSource,
-  retrievalProof,
-  runPass,
-  runPasses,
-  saveQuestion,
-  searchWords,
-  setPipeline,
-  withEncoder,
-  type Encoder,
-} from "@orchestra/rag-studio"
 import { Database } from "@orchestra/core/database/database"
-import type { Store } from "@orchestra/rag-studio"
+import type { Encoder, Store } from "@orchestra/rag-studio"
 import { InvalidRequestError } from "@orchestra/protocol/errors"
 import { Effect } from "effect"
 import { HttpApiBuilder, HttpApiSchema } from "effect/unstable/httpapi"
 import { Api } from "../api"
 import { response } from "../location"
-import { admitFile, session } from "./rag-studio-session"
 
 const rejected = new InvalidRequestError({ message: "rejected" })
 
-function call<A>(db: Database.Interface["db"], run: (store: Store, locationId: string) => Promise<A>, encoder?: Encoder) {
-  return session(db, async (store, locationId) => {
-    const work = () => run(store, locationId)
-    try {
-      return await (encoder ? withEncoder(encoder, work) : work())
-    } catch (error) {
-      if (error instanceof Error && error.message === "rejected") return { refused: "rejected" as const }
-      throw error
-    }
+type RagRuntime = typeof import("@orchestra/rag-studio")
+
+function call<A>(db: Database.Interface["db"], run: (rag: RagRuntime, store: Store, locationId: string) => Promise<A>, encoder?: Encoder) {
+  return Effect.gen(function* () {
+    // Keep the RAG engines and file extractors off the server's startup path.
+    const [rag, { session }] = yield* Effect.promise(() => Promise.all([
+      import("@orchestra/rag-studio"),
+      import("./rag-studio-session"),
+    ]))
+    return yield* session(db, async (store, locationId) => {
+      const work = () => run(rag, store, locationId)
+      try {
+        return await (encoder ? rag.withEncoder(encoder, work) : work())
+      } catch (error) {
+        if (error instanceof Error && error.message === "rejected") return { refused: "rejected" as const }
+        throw error
+      }
+    })
   }).pipe(
     Effect.flatMap((result) =>
       result && typeof result === "object" && "refused" in result && result.refused === "rejected"
@@ -51,29 +39,32 @@ function call<A>(db: Database.Interface["db"], run: (store: Store, locationId: s
 export const RagStudioHandler = HttpApiBuilder.group(Api, "server.ragStudio", (handlers) =>
   Effect.gen(function* () {
     const db = (yield* Database.Service).db
-    const bound = <A>(run: (store: Store, locationId: string) => Promise<A>) =>
+    const bound = <A>(run: (rag: RagRuntime, store: Store, locationId: string) => Promise<A>) =>
       Effect.gen(function* () {
         const integrations = yield* Integration.Service
         const key = yield* openRouterKey(integrations)
         return yield* call(db, run, key ? openRouterEncoder(key) : undefined)
       })
     return handlers
-    .handle("ragStudio.sources", () => response(bound( (_store, id) => listSources(id))))
-    .handle("ragStudio.pipeline", () => response(bound( (_store, id) => readPipeline(id))))
+    .handle("ragStudio.sources", () => response(bound((rag, _store, id) => rag.listSources(id))))
+    .handle("ragStudio.pipeline", () => response(bound((rag, _store, id) => rag.readPipeline(id))))
     .handle("ragStudio.admit", (ctx) =>
-      response(bound((store, id) => admitFile(store, id, ctx.payload.path))),
+      response(bound(async (_rag, store, id) => {
+        const { admitFile } = await import("./rag-studio-session")
+        return admitFile(store, id, ctx.payload.path)
+      })),
     )
-    .handle("ragStudio.parse", (ctx) => response(bound( () => parseSource(ctx.params.sourceId))))
+    .handle("ragStudio.parse", (ctx) => response(bound((rag) => rag.parseSource(ctx.params.sourceId))))
     .handle("ragStudio.remove", (ctx) =>
-      bound( () => removeSource(ctx.params.sourceId)).pipe(Effect.as(HttpApiSchema.NoContent.make())),
+      bound((rag) => rag.removeSource(ctx.params.sourceId)).pipe(Effect.as(HttpApiSchema.NoContent.make())),
     )
     .handle("ragStudio.pipelineUpdate", (ctx) =>
-      response(bound( (_store, id) => setPipeline(id, ctx.payload.field, ctx.payload.value))),
+      response(bound((rag, _store, id) => rag.setPipeline(id, ctx.payload.field, ctx.payload.value))),
     )
     .handle("ragStudio.revision", () =>
       response(
-        bound( async (_store, id) => {
-          const revision = await openRevision(id)
+        bound(async (rag, _store, id) => {
+          const revision = await rag.openRevision(id)
           return {
             id: revision.id,
             snapshot: revision.snapshot,
@@ -83,27 +74,27 @@ export const RagStudioHandler = HttpApiBuilder.group(Api, "server.ragStudio", (h
         }),
       ),
     )
-    .handle("ragStudio.revisionRead", (ctx) => response(bound( () => readRevision(ctx.params.revisionId))))
-    .handle("ragStudio.search", (ctx) => response(bound( () => searchWords(ctx.payload.revisionId, ctx.payload.word))))
-    .handle("ragStudio.ask", (ctx) => response(bound( () => ask(ctx.payload.revisionId, ctx.payload.text))))
+    .handle("ragStudio.revisionRead", (ctx) => response(bound((rag) => rag.readRevision(ctx.params.revisionId))))
+    .handle("ragStudio.search", (ctx) => response(bound((rag) => rag.searchWords(ctx.payload.revisionId, ctx.payload.word))))
+    .handle("ragStudio.ask", (ctx) => response(bound((rag) => rag.ask(ctx.payload.revisionId, ctx.payload.text))))
     .handle("ragStudio.question", (ctx) =>
-      response(bound( () => saveQuestion(ctx.payload.revisionId, ctx.payload.text, ctx.payload.span))),
+      response(bound((rag) => rag.saveQuestion(ctx.payload.revisionId, ctx.payload.text, ctx.payload.span))),
     )
     .handle("ragStudio.retrieval", (ctx) =>
-      response(bound( async () => ({ ok: await retrievalProof(ctx.params.questionId, ctx.payload.revisionId) }))),
+      response(bound(async (rag) => ({ ok: await rag.retrievalProof(ctx.params.questionId, ctx.payload.revisionId) }))),
     )
     .handle("ragStudio.citation", (ctx) =>
-      response(bound( async () => ({ ok: await citationProof(ctx.params.questionId, ctx.payload.sentence) }))),
+      response(bound(async (rag) => ({ ok: await rag.citationProof(ctx.params.questionId, ctx.payload.sentence) }))),
     )
     .handle("ragStudio.compare", (ctx) =>
-      response(bound( () => compareRevisions(ctx.payload.leftId, ctx.payload.rightId, ctx.payload.proofSetId))),
+      response(bound((rag) => rag.compareRevisions(ctx.payload.leftId, ctx.payload.rightId, ctx.payload.proofSetId))),
     )
-    .handle("ragStudio.embedding", () => response(bound( () => enableEmbedding())))
-    .handle("ragStudio.pass", (ctx) => response(bound( () => runPass(ctx.payload.pass, ctx.payload.sourceId))))
-    .handle("ragStudio.passes", (ctx) => response(bound( () => runPasses([...ctx.payload.passes]))))
+    .handle("ragStudio.embedding", () => response(bound((rag) => rag.enableEmbedding())))
+    .handle("ragStudio.pass", (ctx) => response(bound((rag) => rag.runPass(ctx.payload.pass, ctx.payload.sourceId))))
+    .handle("ragStudio.passes", (ctx) => response(bound((rag) => rag.runPasses([...ctx.payload.passes]))))
     .handle("ragStudio.source", (ctx) =>
       response(
-        bound( async (store) => {
+        bound(async (_rag, store) => {
           const found = store.sources().find((row) => row.id === ctx.params.sourceId)
           if (!found) throw new Error("rejected")
           return {

@@ -8,6 +8,7 @@ import { Btn, FactRow, Seven } from "../kit/controls"
 import { num, seatName } from "../kit/format"
 import { AtlasLink, Rich } from "../kit/text"
 import { openAtlasSheet } from "../sheets/state"
+import { GenesisKnowledgeNotice, GenesisKnowledgeResults } from "./genesis-knowledge"
 import { ExploreMap } from "./explore-map"
 import { ExploreGraph } from "./explore-graph"
 import { EXPLORE_GROUPS, shortUnit, sortUnits, toSort } from "./explore-units"
@@ -41,6 +42,8 @@ export default function AtlasExploreView(props: AtlasViewProps) {
   const text = () => (props.route.query.q ?? "").trim().toLowerCase()
   const results = createMemo(() => props.model.live().filter((x) => `${x.claim} ${x.file}`.toLowerCase().includes(text())))
   const facts = (n: number) => language.plural("orchestra.atlas.explore.facts", n, { n: num(n) })
+  const hasGenesis = () => !atlas.genesisKnowledge.loading && atlas.genesisKnowledge()?.kind === "knowledge"
+  const searchLabel = () => language.t(hasGenesis() ? "orchestra.atlas.genesis.knowledge.search" : "orchestra.atlas.explore.search")
   const search = { timer: undefined as ReturnType<typeof setTimeout> | undefined }
   onCleanup(() => clearTimeout(search.timer))
   return (
@@ -91,8 +94,8 @@ export default function AtlasExploreView(props: AtlasViewProps) {
           <Icon name="search" />
           <input
             id="list-search"
-            placeholder={language.t("orchestra.atlas.explore.search")}
-            aria-label={language.t("orchestra.atlas.explore.search")}
+            placeholder={searchLabel()}
+            aria-label={searchLabel()}
             value={props.route.query.q ?? ""}
             onInput={(event) => {
               const value = event.currentTarget.value
@@ -103,6 +106,8 @@ export default function AtlasExploreView(props: AtlasViewProps) {
           <kbd>/</kbd>
         </label>
       </div>
+      <GenesisKnowledgeNotice />
+      <GenesisKnowledgeResults query={text()} />
       <Show
         when={text()}
         fallback={

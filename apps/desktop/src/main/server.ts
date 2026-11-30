@@ -7,7 +7,6 @@ import { app } from "electron"
 import { credentialKeyEnv } from "./credential-key-env"
 import { MAC_SIGNED } from "./constants"
 import { getLogger } from "./logging"
-import { ripgrepEnv } from "./ripgrep-env"
 import { getUserShell, loadShellEnvAsync } from "./shell-env"
 import { getStore } from "./store"
 import { DEFAULT_SERVER_URL_KEY } from "./store-keys"
@@ -79,6 +78,7 @@ export function loadDesktopShellEnv(userDataPath: string) {
 
 /** The per-launch environment of the desktop-owned `orchestra serve`. */
 export async function sidecarLaunchEnv(userDataPath: string) {
+  const { ripgrepEnv } = await import("./ripgrep-env")
   const outDir = dirname(fileURLToPath(import.meta.url))
   const claudeExecutable = join(
     app.isPackaged ? process.resourcesPath : resolve(outDir, "../../resources"),

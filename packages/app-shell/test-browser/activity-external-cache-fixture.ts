@@ -10,7 +10,7 @@ import { isolatedSolid } from "./orchestra/integrations-solid.fixture"
 
 const load = isolatedSolid("activity-external-cache")
 const serverContext =
-  createContext<Accessor<Pick<ServerSDK, "orchestra" | "ready"> & { connection: ServerConnection.Any }>>()
+  createContext<Accessor<Pick<ServerSDK, "orchestra" | "ready" | "server">>>()
 
 function useFixtureServer() {
   const active = useContext(serverContext)
@@ -20,16 +20,6 @@ function useFixtureServer() {
 
 mock.module(Bun.resolveSync("@/context/server-sdk", import.meta.dir) + "?activity-external-cache", () => ({
   useServerSDK: useFixtureServer,
-}))
-mock.module(Bun.resolveSync("@/context/server", import.meta.dir) + "?activity-external-cache", () => ({
-  useServer: () => {
-    const active = useFixtureServer()
-    return {
-      get current() {
-        return active().connection
-      },
-    }
-  },
 }))
 export const cachePath = "/api/activity/external-caches"
 export const readPath = (id: string) => cachePath + "/" + encodeURIComponent(id) + "/read"
@@ -66,8 +56,13 @@ export async function mount(initialLocale: Locale = "en") {
   const localeCookie = document.cookie.split("; ").find((cookie) => cookie.startsWith("oc_locale="))
   const host = document.body.appendChild(document.createElement("div"))
   const calls: ReturnType<typeof intercepted>[] = []
+  const diskCalls: string[] = []
+  const pendingDisk: ReturnType<typeof intercepted>[] = []
+  let holdDisk = false
   const unexpected: string[] = []
-  let treesRead = false
+  let cacheRoot: ActivityMonitor.DiskSnapshot["roots"][number] = {
+    id: "cache", path: "/fixture/orchestra-cache", logical: { bytes: 321, sampledAt: 1_000 },
+  }
   const transport = Object.assign(
     (input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) => {
       const request = new Request(input, init)
@@ -80,11 +75,26 @@ export async function mount(initialLocale: Locale = "en") {
         calls.push(call)
         return call.response
       }
+      if (holdDisk && (pathname === "/api/activity/disk" || pathname === "/api/activity/disk/cache/read")) {
+        diskCalls.push(request.method + " " + pathname)
+        const call = intercepted(request)
+        pendingDisk.push(call)
+        return call.response
+      }
       if (pathname === "/api/activity/disk" && request.method === "GET") {
+        diskCalls.push("GET " + pathname)
         return Promise.resolve(Response.json({ instanceID: "disk", readAt: 3000, source: "node.fs.lstat", roots: [] }))
       }
-      if (pathname === "/api/activity" && request.method === "GET" && !treesRead) {
-        treesRead = true
+      if (pathname === "/api/activity/disk/cache/read" && request.method === "POST") {
+        diskCalls.push("POST " + pathname)
+        return Promise.resolve(Response.json({
+          instanceID: "disk",
+          readAt: 3000,
+          source: "node.fs.lstat",
+          roots: [cacheRoot],
+        }))
+      }
+      if (pathname === "/api/activity" && request.method === "GET") {
         return Promise.resolve(
           Response.json({
             instanceID: "trees",
@@ -93,6 +103,7 @@ export async function mount(initialLocale: Locale = "en") {
             coverage: "server-pipe-spawns",
             retired: 0,
             records: [],
+            cpu: { source: "node.os.cpus", percent: 50, windowMs: 350, sampledAt: 3_000 },
           }),
         )
       }
@@ -104,7 +115,7 @@ export async function mount(initialLocale: Locale = "en") {
   const server = (name: string) => {
     const connection: ServerConnection.Any = { type: "http", http: { url: "http://" + name + ".test" } }
     return {
-      connection,
+      server: connection,
       ready: Promise.resolve(),
       orchestra: Orchestra.make({ baseUrl: connection.http.url, fetch: transport }),
     }
@@ -124,7 +135,7 @@ export async function mount(initialLocale: Locale = "en") {
                 get children() {
                   return createComponent(ActivityPage, {
                     get server() {
-                      return active().connection
+                      return active().server
                     },
                     directory: "/fixture",
                   })
@@ -147,8 +158,14 @@ export async function mount(initialLocale: Locale = "en") {
   return {
     host,
     calls,
+    diskCalls,
+    pendingDisk,
+    holdDisk() { holdDisk = true },
     panel,
     tabs,
+    setCacheRoot(root: ActivityMonitor.DiskSnapshot["roots"][number]) {
+      cacheRoot = root
+    },
     switchServer: (name: string) => setActive(server(name)),
     select(name: string) {
       const tab = tabs().find((item) => item.textContent?.trim() === name)
@@ -178,7 +195,7 @@ export async function mount(initialLocale: Locale = "en") {
     dispose() {
       dispose()
       host.remove()
-      for (const call of calls) call.respond({ message: "Fixture disposed" }, 503)
+      for (const call of [...calls, ...pendingDisk]) call.respond({ message: "Fixture disposed" }, 503)
       for (const [key, value] of storage) {
         if (value === null) localStorage.removeItem(key)
         else localStorage.setItem(key, value)

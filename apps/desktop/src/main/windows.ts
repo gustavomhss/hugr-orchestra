@@ -6,8 +6,8 @@ import oc2ThemeJson from "../../../../packages/ui/src/theme/themes/oc-2.json"
 import { randomUUID } from "node:crypto"
 import { rmSync } from "node:fs"
 import { app, BrowserWindow, dialog, net, nativeImage, nativeTheme, protocol, session, shell, type Rectangle } from "electron"
-import { dirname, isAbsolute, join, relative, resolve } from "node:path"
-import { fileURLToPath, pathToFileURL } from "node:url"
+import { isAbsolute, join, relative, resolve } from "node:path"
+import { pathToFileURL } from "node:url"
 import type { TitlebarTheme } from "../preload/types"
 import { exportDebugLogs, write as writeLog } from "./logging"
 import { isLaunchableTarget } from "./ipc-validate"
@@ -32,25 +32,21 @@ import {
   withRendererDocumentHeaders,
 } from "./renderer-origin"
 
-const root = dirname(fileURLToPath(import.meta.url))
-const rendererRoot = join(root, "../renderer")
+const out = join(app.getAppPath(), "out")
+const rendererRoot = join(out, "renderer")
 const oc2Theme = oc2ThemeJson as DesktopTheme
 const oc2Background = {
   light: resolveThemeVariant(oc2Theme.light, false)["background-base"],
   dark: resolveThemeVariant(oc2Theme.dark, true)["background-base"],
 }
 
-protocol.registerSchemesAsPrivileged([
-  {
-    scheme: rendererProtocol,
-    privileges: {
-      secure: true,
-      standard: true,
-      supportFetchAPI: true,
-      stream: true,
-    },
-  },
-])
+export function sendMenuCommand(win: BrowserWindow, id: string) {
+  win.webContents.send("menu-command", id)
+}
+
+export function sendDeepLinks(win: BrowserWindow, urls: string[]) {
+  win.webContents.send("deep-link", urls)
+}
 
 let backgroundColor: string | undefined
 let relaunchHandler = () => {
@@ -96,7 +92,7 @@ export function getBackgroundColor(): string | undefined {
 }
 
 export function iconsDir() {
-  return app.isPackaged ? join(process.resourcesPath, "icons") : join(root, "../../resources/icons")
+  return app.isPackaged ? join(process.resourcesPath, "icons") : join(app.getAppPath(), "resources/icons")
 }
 
 function iconPath() {
@@ -185,7 +181,7 @@ export function getLastFocusedWindow() {
 
 export function restoreMainWindows() {
   const ids = registry.persisted()
-  return (ids.length ? ids : [randomUUID()]).map((id) => createMainWindow(id, true))
+  return (ids.length ? ids : [randomUUID()]).map((id) => createMainWindow(id, process.platform !== "darwin"))
 }
 
 export function setDockIcon() {
@@ -227,7 +223,7 @@ export function createMainWindow(id: string = randomUUID(), splash = false) {
         }
       : {}),
     webPreferences: {
-      preload: join(root, "../preload/index.js"),
+      preload: join(out, "preload/index.js"),
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,
@@ -279,7 +275,7 @@ export function createLiveOverlayWindow(bounds: Rectangle) {
     alwaysOnTop: true,
     title: nativeT("desktop.menu.app"),
     webPreferences: {
-      preload: join(root, "../preload/live.js"),
+      preload: join(out, "preload/live.js"),
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,

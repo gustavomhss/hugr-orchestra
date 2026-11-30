@@ -108,6 +108,21 @@ test("public web UI is subject to the same host policy", async () => {
   }
 })
 
+test("OpenAPI resolves before the web fallback and keeps the host policy", async () => {
+  const web = app({ password, allowedHosts, webRoot: scratch })
+  try {
+    expect((await send(web, request("attacker.example", "/openapi.json"))).status).toBe(421)
+    const response = await send(web, request("localhost", "/openapi.json"))
+    expect(response.status).toBe(200)
+    expect(response.headers.get("content-type")).toContain("application/json")
+    const spec = await response.json()
+    expect(spec.paths["/api/activity"].get.operationId).toBe("activity.snapshot")
+    expect(await (await send(web, request("localhost", "/openapi.json"))).json()).toEqual(spec)
+  } finally {
+    await web.dispose()
+  }
+})
+
 test("missing and malformed Host authorities are refused", async () => {
   const web = app({ password, allowedHosts })
   try {
