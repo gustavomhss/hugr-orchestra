@@ -1,0 +1,89 @@
+name: Lucy 0.3.8 validation receipt
+on:
+  push:
+    branches: [lucy-current-receipt]
+permissions:
+  actions: read
+  contents: read
+env:
+  SOURCE_SHA: '98b1e072e01430cf834a562a968bebbf6b886866'
+  VERSION: '0.3.8'
+  CLI_RUN_ID: '46321975186'
+  DESKTOP_RUN_ID: '46322051334'
+  QUALIFICATION_RUN_ID: '46321975252'
+  FULL_RUN_ID: '46321975408'
+  CLI_PROOF_RUN_ID: '46324172314'
+  DESKTOP_PROOF_RUN_ID: '46324228702'
+jobs:
+  receipt:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Require the frozen source and original successful producers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse "$GITHUB_SHA^")" = "$SOURCE_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/release-$VERSION" --jq .object.sha)" = "$SOURCE_SHA"
+          while read -r run workflow; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" | jq -e \
+              --arg source "$SOURCE_SHA" --arg branch "release-$VERSION" --arg repo "$GITHUB_REPOSITORY" \
+              --arg path ".github/workflows/$workflow.yml" '
+                .head_sha == $source and .head_branch == $branch and .head_repository.full_name == $repo
+                and .path == $path and .event == "workflow_dispatch" and .conclusion == "success"
+              ' >/dev/null
+          done <<EOF
+          $CLI_RUN_ID release-cli
+          $DESKTOP_RUN_ID release-desktop
+          $QUALIFICATION_RUN_ID distribution-bundle
+          $FULL_RUN_ID test
+          EOF
+          for proof in "$CLI_PROOF_RUN_ID" "$DESKTOP_PROOF_RUN_ID"; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$proof" | jq -e --arg repo "$GITHUB_REPOSITORY" '
+              .head_repository.full_name == $repo and .path == ".github/workflows/release-runtime-smoke.yml"
+              and .event == "push" and .conclusion == "success"
+            ' >/dev/null
+          done
+      - name: Download original release and runtime artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/release-evidence"
+          gh run download "$CLI_RUN_ID" -n release-assembled -D "$root/cli"
+          gh run download "$CLI_RUN_ID" -n models-dev-snapshot -D "$root/models-cli"
+          gh run download "$DESKTOP_RUN_ID" -n models-dev-snapshot -D "$root/models-desktop"
+          gh run download "$DESKTOP_RUN_ID" -n release-desktop-feed -D "$root/feed"
+          gh run download "$DESKTOP_RUN_ID" -p 'desktop-*' -D "$root/desktop-builds"
+          gh run download "$CLI_PROOF_RUN_ID" -p 'lucy-cli-*' -D "$root/proof/cli"
+          gh run download "$DESKTOP_PROOF_RUN_ID" -p 'lucy-desktop-*' -D "$root/proof/desktop"
+          mkdir -p "$root/desktop"
+          for artifact in "$root/desktop-builds"/*/*; do
+            test -f "$artifact"
+            test ! -e "$root/desktop/${artifact##*/}"
+            mv -- "$artifact" "$root/desktop/${artifact##*/}"
+          done
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version-file: package.json
+      - name: Assemble and verify VALIDATION.json
+        run: |
+          set -euo pipefail
+          python3 apps/desktop/test/release-candidate/assemble-validation.py
+          bun --eval '
+            import { verifyReleaseArtifacts } from "./packages/script/src/release-artifact-identity.ts";
+            const root = process.env.RUNNER_TEMP + "/release-evidence";
+            const receipt = await Bun.file(root + "/VALIDATION.json").json();
+            await verifyReleaseArtifacts(root, receipt, { version: process.env.VERSION, sourceSha: process.env.SOURCE_SHA,
+              repository: process.env.GITHUB_REPOSITORY, cliRunId: Number(process.env.CLI_RUN_ID),
+              desktopRunId: Number(process.env.DESKTOP_RUN_ID), qualificationRunId: Number(process.env.QUALIFICATION_RUN_ID) });'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: release-validation-receipt
+          path: ${{ runner.temp }}/release-evidence/VALIDATION.json
+          if-no-files-found: error
