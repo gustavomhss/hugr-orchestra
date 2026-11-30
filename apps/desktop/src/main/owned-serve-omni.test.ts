@@ -74,6 +74,7 @@ test.skipIf(!on)("owned serve: readiness, redaction, cwd, crash restart, SIGTERM
   const auth = { authorization: `Basic ${Buffer.from(`orchestra:${owned.password}`).toString("base64")}` }
 
   await owned.health.wait
+  expect(owned.health.initialChildCurrent()).toBe(true)
   expect((await fetch(`${owned.url}/api/health`, { headers: auth })).status).toBe(200)
   expect((await fetch(`${owned.url}/api/health`)).status).toBe(401)
   await until(() => lines.some((line) => line.includes("listening with password")))
@@ -84,6 +85,7 @@ test.skipIf(!on)("owned serve: readiness, redaction, cwd, crash restart, SIGTERM
   await fetch(`${owned.url}/crash`).catch(() => undefined)
   await until(() => events.some((event) => event.message === "owned serve restarting"))
   await until(() => fetch(`${owned.url}/api/health`, { headers: auth }).then((r) => r.ok, () => false))
+  expect(owned.health.initialChildCurrent()).toBe(false)
 
   await owned.listener.stop()
   const exits = events.filter((event) => event.message === "owned serve exited").map((event) => event.meta)

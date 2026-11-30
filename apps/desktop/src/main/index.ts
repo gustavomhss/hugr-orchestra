@@ -435,7 +435,7 @@ const main = Effect.gen(function* () {
       const authenticated = sidecar.health.wait.then(() => logger.log("owned sidecar authenticated"))
       // A fast failure can precede app.whenReady and the normal renderer admission wait.
       void authenticated.catch(() => undefined)
-      return { ...sidecar, health: { wait: authenticated }, cli: cli.value }
+      return { ...sidecar, health: { ...sidecar.health, wait: authenticated }, cli: cli.value }
     }, (resource) => { server = { stop: () => resource.listener.stop() } }, (resource) => {
       // A late acquisition skips the normal health await below. Observe before stop aborts that startup.
       const health = resource.health.wait.catch(() => undefined)
@@ -579,15 +579,21 @@ const main = Effect.gen(function* () {
       void wslServers.initialize().catch((error) => logger.error("wsl server initialization failed", error))
     }
 
-    // A server that never came up fails initialization, so the renderer shows why instead of a dead URL.
+    const liveServer = { url: owned.url, username: owned.username, password: owned.password }
+    // A server that failed or retired before renderer admission cannot publish a previously checked connection.
     yield* Effect.tryPromise({
-      try: () => owned.health.wait,
+      try: async () => {
+        await owned.health.wait
+        if (!owned.health.initialChildCurrent()) throw new Error("Owned server exited before Desktop initialization")
+        const epoch = liveConnection.epoch
+        await liveOwner.setConnection({ mode: "owned", epoch, server: liveServer })
+        if (liveConnection.epoch !== epoch || !owned.health.initialChildCurrent())
+          throw new Error("Owned server changed during Desktop initialization")
+      },
       catch: (e) => (e instanceof Error ? e : new Error(String(e))),
     }).pipe(Effect.tapError((e) => Effect.sync(() => logger.error("owned serve health check failed", e.message))))
     if (app.isPackaged) activityArm.owned = owned
-    const liveServer = { url: owned.url, username: owned.username, password: owned.password }
     liveConnection.server = liveServer
-    yield* Effect.promise(() => liveOwner.setConnection({ mode: "owned", epoch: liveConnection.epoch, server: liveServer }))
     yield* Deferred.succeed(serverReady, {
       url: owned.url,
       username: owned.username,

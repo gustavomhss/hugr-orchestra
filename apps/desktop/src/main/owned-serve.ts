@@ -901,7 +901,8 @@ export async function startOwnedServe(options: {
     }
   }
 
-  return { url, username: "orchestra", password, listener: { stop }, health: { wait: health }, probeActivityApproval, openActivityArm,
+  const initialChildCurrent = () => state.child === first.child && state.activitySession !== undefined && !state.stopping
+  return { url, username: "orchestra", password, listener: { stop }, health: { wait: health, initialChildCurrent }, probeActivityApproval, openActivityArm,
     openActivityStop, openActivityStopQueryConfirmation, openActivityEmpty, openActivityFreeze, openActivityApply, openActivityRestore, openActivityMove, openActivityAttestation }
 }
 
