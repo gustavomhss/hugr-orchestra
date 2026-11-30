@@ -1,0 +1,83 @@
+name: macOS signed-feed format proof
+on:
+  push:
+    branches: [mac-feed-proof]
+    paths:
+      - .github/workflows/mac-feed-proof.yml
+permissions:
+  contents: read
+jobs:
+  package:
+    name: Build macOS feed fixture (${{ matrix.host }})
+    runs-on: ${{ matrix.host }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { host: macos-15, arch: arm64, target: aarch64-apple-darwin }
+          - { host: macos-15-intel, arch: x64, target: x86_64-apple-darwin }
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+        with:
+          install-flags: --frozen-lockfile
+      - name: Exercise actual electron-builder ZIP-only updater metadata
+        working-directory: apps/desktop
+        shell: bash
+        env:
+          ORCHESTRA_CHANNEL: prod
+          ORCHESTRA_MAC_SIGNED: 'true'
+          ORCHESTRA_DESKTOP_UNSIGNED: '1'
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+          TARGET: ${{ matrix.target }}
+          ARCH: ${{ matrix.arch }}
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/orchestra-feed-fixture"
+          export FIXTURE="$root"
+          mkdir -p "$root/project" "$root/feed" "$root/final"
+          cat > "$root/project/package.json" <<'JSON'
+          {"name":"orchestra-feed-fixture","version":"0.3.9","description":"CI-only Desktop feed fixture","author":"Orchestra CI","main":"main.cjs"}
+          JSON
+          printf '%s\n' "require('electron').app.whenReady().then(() => require('electron').app.quit())" > "$root/project/main.cjs"
+          bun --no-install --eval '
+          import production from "./electron-builder.config";
+          import packageJson from "./package.json";
+          import { Arch, build, Platform } from "electron-builder";
+          const root = process.env.FIXTURE;
+          const arch = process.env.ARCH === "x64" ? Arch.x64 : Arch.arm64;
+          if (process.arch !== process.env.ARCH) throw Error("wrong architecture");
+          if (production.dmg?.writeUpdateInfo !== false) throw Error("signed DMG must be excluded from update metadata");
+          await build({ projectDir: root + "/project", targets: Platform.MAC.createTarget(["dmg", "zip"], arch), publish: "never",
+            config: { appId: "ai.hugr.ci.feedfixture", electronVersion: packageJson.devDependencies.electron,
+              artifactName: "orchestra-desktop-mac-\${arch}.\${ext}", directories: { output: root + "/dist" },
+              publish: production.publish, mac: { identity: null, notarize: false },
+              dmg: { sign: false, writeUpdateInfo: production.dmg.writeUpdateInfo } } });
+          '
+          test -s "$root/dist/orchestra-desktop-mac-$ARCH.dmg"
+          test -s "$root/dist/orchestra-desktop-mac-$ARCH.zip.blockmap"
+          test ! -e "$root/dist/orchestra-desktop-mac-$ARCH.dmg.blockmap"
+          mkdir "$root/feed/latest-yml-$TARGET"
+          cp "$root/dist/latest-mac.yml" "$root/feed/latest-yml-$TARGET/"
+          LATEST_YML_DIR="$root/feed" LATEST_YML_OUT="$root/final" LATEST_PAYLOAD_DIR="$root/dist" ORCHESTRA_VERSION=0.3.9 \
+            bun scripts/finalize-latest-yml.ts
+          bun --no-install --eval '
+          import { parseDesktopFeed } from "@orchestra/script/desktop-feed";
+          const base = process.env.FIXTURE;
+          const name = "orchestra-desktop-mac-" + process.env.ARCH + ".zip";
+          const meta = parseDesktopFeed(await Bun.file(base + "/final/latest-mac.yml").text());
+          if (meta.version !== "0.3.9" || meta.files.length !== 1 ||
+              meta.files[0].url !== "https://github.com/gustavomhss/hugr-orchestra/releases/download/desktop-v0.3.9/" + name) {
+            throw Error("unexpected update feed: " + JSON.stringify(meta));
+          }
+          console.log(JSON.stringify(meta, null, 2));
+          '
+      - name: Upload the feed proof
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mac-feed-fixture-${{ matrix.arch }}
+          path: ${{ runner.temp }}/orchestra-feed-fixture/final/latest-mac.yml
