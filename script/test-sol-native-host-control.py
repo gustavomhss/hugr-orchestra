@@ -3,6 +3,7 @@
 These are synthetic fixtures for the operator contract, never native authority.
 Run only on Linux Actions: python3 script/test-sol-native-host-control.py -v
 """
+import ast
 import hashlib
 import json
 import os
@@ -17,7 +18,6 @@ import unittest
 
 SESSION = "ses_ddcdd167effe1eV28PIu3oGtEJ"
 PROJECT = "6d2de99a197af9c167f4291bc31321b4dd341c0c"
-RUNTIME = "e8ecf4acaad374ff6e88f56a9aaacb83f65ea625"
 SOURCE_CARD = "a61ec8b58049064be766ab3152c5c4abb346e20d46caa06d02825ba5932f58ac"
 CALL_MESSAGE = "msg_fixture_review_call"
 FINAL_MESSAGE = "msg_fixture_final"
@@ -30,7 +30,6 @@ BINDING = {
     "workCardID": "fixture-card",
     "workCardHash": CARD_HASH,
     "sourceWorkCardHash": SOURCE_CARD,
-    "runtimeRevision": RUNTIME,
 }
 
 
@@ -43,6 +42,17 @@ class NativeHeldStopTests(unittest.TestCase):
         start = text.index(marker) + len(marker)
         end = text.index("\n          PYTHON\n", start)
         cls.controller = textwrap.dedent(text[start:end]) + "\n"
+        pins = {
+            target.id: ast.literal_eval(node.value)
+            for node in ast.parse(cls.controller).body if isinstance(node, ast.Assign)
+            for target in node.targets if isinstance(target, ast.Name)
+            and target.id in {"RUNTIME", "RESTORED_SEQUENCE"}
+        }
+        cls.runtime = pins["RUNTIME"]
+        cls.restored_sequence = pins["RESTORED_SEQUENCE"]
+
+    def sequence(self, offset):
+        return self.restored_sequence + offset
 
     def fixture(self):
         directory = tempfile.TemporaryDirectory()
@@ -50,7 +60,7 @@ class NativeHeldStopTests(unittest.TestCase):
         root = Path(directory.name)
         (root / "operator").mkdir()
         (root / "operator/host-control.py").write_text(self.controller)
-        (root / "operator/active-review.json").write_text(json.dumps(BINDING))
+        (root / "operator/active-review.json").write_text(json.dumps({**BINDING, "runtimeRevision": self.runtime}))
         (root / "operator/stop.json").write_text(json.dumps({"state": "held", "eventID": "evt_result"}))
         db = sqlite3.connect(root / "orchestra.sqlite")
         self.addCleanup(db.close)
@@ -65,15 +75,15 @@ class NativeHeldStopTests(unittest.TestCase):
             );
         """)
         db.execute("INSERT INTO session VALUES (?, ?, ?)", (SESSION, PROJECT, DIRECTORY))
-        self.add(db, "evt_fixture_validation", 5823, "maestro.validation.recorded.3", {
+        self.add(db, "evt_fixture_validation", self.sequence(-20), "maestro.validation.recorded.3", {
             "sessionID": SESSION, "projectID": PROJECT, "workCardID": BINDING["workCardID"],
             "workCardHash": CARD_HASH, "workCard": WORK_CARD, "outcome": "VALID",
             "contextHash": "fixture-context",
         })
-        self.add(db, "evt_call_start", 5847, "session.next.step.started.1", {
+        self.add(db, "evt_call_start", self.sequence(4), "session.next.step.started.1", {
             "sessionID": SESSION, "assistantMessageID": CALL_MESSAGE, "agent": "maestro",
         })
-        self.add(db, "evt_call", 5853, "session.next.tool.called.1", {
+        self.add(db, "evt_call", self.sequence(10), "session.next.tool.called.1", {
             "sessionID": SESSION, "assistantMessageID": CALL_MESSAGE, "callID": CALL_ID,
             "tool": "maestro_request_review", "provider": {"executed": False},
             "input": {
@@ -82,7 +92,7 @@ class NativeHeldStopTests(unittest.TestCase):
             },
         })
         value = "LUCY_NO_RECEIPT: Blocked: the entry record did not decode; no verdict or receipt."
-        self.add(db, "evt_result", 5857, "session.next.tool.success.1", {
+        self.add(db, "evt_result", self.sequence(14), "session.next.tool.success.1", {
             "sessionID": SESSION, "assistantMessageID": CALL_MESSAGE, "callID": CALL_ID,
             "structured": {"value": value}, "content": [{"type": "text", "text": value}],
             "provider": {"executed": False},
@@ -92,16 +102,16 @@ class NativeHeldStopTests(unittest.TestCase):
                 "owner": {"projectID": PROJECT, "location": DIRECTORY, "sessionID": SESSION, "callID": CALL_ID},
             }},
         })
-        self.add(db, "evt_call_end", 5858, "session.next.step.ended.2", {
+        self.add(db, "evt_call_end", self.sequence(15), "session.next.step.ended.2", {
             "sessionID": SESSION, "assistantMessageID": CALL_MESSAGE, "finish": "tool-calls",
         })
-        self.add(db, "evt_final_start", 5859, "session.next.step.started.1", {
+        self.add(db, "evt_final_start", self.sequence(16), "session.next.step.started.1", {
             "sessionID": SESSION, "assistantMessageID": FINAL_MESSAGE, "agent": "maestro",
         })
-        self.add(db, "evt_final_text", 5863, "session.next.text.ended.1", {
+        self.add(db, "evt_final_text", self.sequence(20), "session.next.text.ended.1", {
             "sessionID": SESSION, "assistantMessageID": FINAL_MESSAGE, "text": "Operational pause.",
         })
-        self.add(db, "evt_final_stop", 5864, "session.next.step.ended.2", {
+        self.add(db, "evt_final_stop", self.sequence(21), "session.next.step.ended.2", {
             "sessionID": SESSION, "assistantMessageID": FINAL_MESSAGE, "finish": "stop",
         })
         return root, db
@@ -140,9 +150,9 @@ class NativeHeldStopTests(unittest.TestCase):
         root, db = self.fixture()
         observed = self.invoke(root, db, True)
         self.assertEqual(observed, {
-            "state": "held", "eventID": "evt_result", "sequence": 5857,
+            "state": "held", "eventID": "evt_result", "sequence": self.sequence(14),
             "technicalReason": "LUCY_NO_RECEIPT", "callEventID": "evt_call",
-            "terminalEventID": "evt_final_stop", "terminalSequence": 5864,
+            "terminalEventID": "evt_final_stop", "terminalSequence": self.sequence(21),
         })
         self.assertEqual((root / "github-output").read_text(), "state=held\n")
         self.assertEqual(db.execute(
@@ -168,7 +178,7 @@ class NativeHeldStopTests(unittest.TestCase):
 
     def test_rejects_historical_call_result_or_wrong_aggregate(self):
         for event, column, value in [
-            ("evt_call", "seq", 5841), ("evt_result", "seq", 5842),
+            ("evt_call", "seq", self.sequence(-2)), ("evt_result", "seq", self.sequence(-1)),
             ("evt_result", "aggregate_id", "ses_other"),
         ]:
             with self.subTest(event=event, column=column):
@@ -218,18 +228,18 @@ class NativeHeldStopTests(unittest.TestCase):
                 elif mode == "nonterminal":
                     self.edit(db, "evt_final_stop", lambda d: d.update(finish="tool-calls"))
                 elif mode == "pending":
-                    db.execute("INSERT INTO session_input VALUES (?, ?, ?, NULL)", ("pending", SESSION, 5865))
+                    db.execute("INSERT INTO session_input VALUES (?, ?, ?, NULL)", ("pending", SESSION, self.sequence(22)))
                 elif mode == "later-tool":
-                    self.add(db, "evt_new_call", 5862, "session.next.tool.called.1", {
+                    self.add(db, "evt_new_call", self.sequence(19), "session.next.tool.called.1", {
                         "sessionID": SESSION, "assistantMessageID": FINAL_MESSAGE, "callID": "new-call",
                         "tool": "maestro_request_review", "input": {},
                     })
                 else:
-                    self.add(db, "evt_later_start", 5865, "session.next.step.started.1", {
+                    self.add(db, "evt_later_start", self.sequence(22), "session.next.step.started.1", {
                         "sessionID": SESSION, "assistantMessageID": "msg_later", "agent": "maestro",
                     })
                     if mode == "later-completed-turn":
-                        self.add(db, "evt_later_stop", 5866, "session.next.step.ended.2", {
+                        self.add(db, "evt_later_stop", self.sequence(23), "session.next.step.ended.2", {
                             "sessionID": SESSION, "assistantMessageID": "msg_later", "finish": "stop",
                         })
                 self.invoke(root, db, False)
@@ -247,7 +257,7 @@ class NativeHeldStopTests(unittest.TestCase):
                 self.invoke(root, db, False)
 
     def test_rejects_no_receipt_when_current_validation_already_has_native_verdict(self):
-        for sequence in (5830, 5855, 5861):
+        for sequence in (self.sequence(-13), self.sequence(12), self.sequence(18)):
             with self.subTest(sequence=sequence):
                 root, db = self.fixture()
                 self.add(db, "evt_review", sequence, "maestro.review.received.2", {
@@ -262,19 +272,19 @@ class NativeHeldStopTests(unittest.TestCase):
                 root, db = self.fixture()
                 if state == "legacy-held":
                     event = "evt_held"
-                    self.add(db, event, 5865, "maestro.held.entered.1", {
+                    self.add(db, event, self.sequence(22), "maestro.held.entered.1", {
                         "sessionID": SESSION, "projectID": PROJECT, "mode": "maestro",
                         "predecessorID": "evt_result", "reason": "Existing native held contract.",
                     })
                 else:
                     event = "evt_review"
-                    self.add(db, event, 5865, "maestro.review.received.2", {
+                    self.add(db, event, self.sequence(22), "maestro.review.received.2", {
                         "sessionID": SESSION, "validationRecordID": BINDING["validationRecordID"],
                         "workCardHash": CARD_HASH, "verdict": "APPROVE" if state == "waiting-owner" else state,
                     })
                     if state == "waiting-owner":
                         event = "evt_presentation"
-                        self.add(db, event, 5866, "maestro.approval.presented.1", {
+                        self.add(db, event, self.sequence(23), "maestro.approval.presented.1", {
                             "sessionID": SESSION, "validationRecordID": BINDING["validationRecordID"],
                             "methodVersion": "owner-execution-sol-native-scope-v1", "contextHash": "fixture-context",
                         })
