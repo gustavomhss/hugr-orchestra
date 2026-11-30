@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: a8f3e6b884f18d0924639602eb9d3a4970d3c54b
+          ref: ebb3b1c2da83ec21fe7e7d7a636a179609da713b
           fetch-depth: 0
           persist-credentials: false
       - uses: ./.github/actions/setup-bun
@@ -38,8 +38,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = a8f3e6b884f18d0924639602eb9d3a4970d3c54b
-          test "$(git rev-parse 'HEAD^{tree}')" = 00214abc2a98261286e6fa0b6475b501803031c4
+          test "$(git rev-parse HEAD)" = ebb3b1c2da83ec21fe7e7d7a636a179609da713b
+          test "$(git rev-parse 'HEAD^{tree}')" = f7572bb0b44eacb5b47548387a1cacb2483812f2
           test -z "$(git status --porcelain --untracked-files=all)"
           job=$(gh api "/repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" |
             jq -er --arg runner "$RUNNER_NAME" '[.jobs[] | select(.runner_name==$runner and .runner_group_name=="GitHub Actions" and .name=="qualify" and .status=="in_progress" and (.labels|index("ubuntu-24.04")))] | select(length==1) | .[0].id')
@@ -68,8 +68,8 @@ jobs:
           git=lambda *args:subprocess.check_output(['git',*args])
           head=git('rev-parse','HEAD').decode().strip()
           tree=git('rev-parse','HEAD^{tree}').decode().strip()
-          assert head=='a8f3e6b884f18d0924639602eb9d3a4970d3c54b'
-          assert tree=='00214abc2a98261286e6fa0b6475b501803031c4'
+          assert head=='ebb3b1c2da83ec21fe7e7d7a636a179609da713b'
+          assert tree=='f7572bb0b44eacb5b47548387a1cacb2483812f2'
           assert not git('status','--porcelain','--untracked-files=all')
           entries=git('ls-tree','-r','-z','HEAD')
           count=total=0
@@ -116,6 +116,20 @@ jobs:
           PYTHON
           git fetch --no-tags origin 57357a6a666579984e53fa273b1cd19fc39737be
           bash modules/maestro/coordination/test/fixture/verify-sol-materialization-case.sh "$manifest" 57357a6a666579984e53fa273b1cd19fc39737be
+      - name: Verify exact diagnostic script on original baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          script="$RUNNER_TEMP/sol-verified-diagnostic.sh"
+          cp docs/handoffs/sol-native-review/verify-candidate-diagnostic.sh "$script"
+          printf '%s  %s\n' 'd3975c8174825a06dcfe00cea1f81f50d2985383a2ccac37baad54cc27650906' "$script" | sha256sum -c -
+          printf 'Pinned diagnostic runtime %s script %s run %s job %s attempt %s\n' "$(git rev-parse HEAD)" 'd3975c8174825a06dcfe00cea1f81f50d2985383a2ccac37baad54cc27650906' "$GITHUB_RUN_ID" "$ORCHESTRA_REVIEW_CI_JOB_ID" "$GITHUB_RUN_ATTEMPT"
+          baseline="$RUNNER_TEMP/sol-diagnostic-baseline"
+          git fetch --no-tags origin 80bafc4dfdd0188852ce7aeb69b657fb86fd8330
+          git worktree add --detach "$baseline" 80bafc4dfdd0188852ce7aeb69b657fb86fd8330
+          cd "$baseline"
+          bun install --frozen-lockfile --no-progress
+          bash "$script" baseline
       - name: Verify hosted Task, approval and Relay command ordering
         run: |
           set -euo pipefail
@@ -138,10 +152,12 @@ jobs:
             assert.ok(Exit.isFailure(await Effect.runPromiseExit(WorkflowNativeJob.check({run,job,attempt}))))
             console.log("PASS: real GitHub job, run, attempt and executing runner accepted; wrong attempt, synthetic job and mismatched runner rejected.")
           '
-          bun test ./test/v2-workflow-hosted-resume.test.ts --timeout 150000
-          bun test ./test/v2-workflow-approval-hosted.test.ts ./test/v2-workflow-approval-authority.test.ts ./test/v2-atlas-closure.test.ts ./test/v2-workflow-code-review-request.test.ts ./test/lucy-governed-round.test.ts ./test/v2-hosted-plan-proof.test.ts --timeout 150000
+          test_status=0
+          bun test ./test/v2-workflow-hosted-resume.test.ts --timeout 150000 || test_status=1
+          bun test ./test/v2-workflow-approval-hosted.test.ts ./test/v2-workflow-approval-authority.test.ts ./test/v2-atlas-closure.test.ts ./test/v2-workflow-code-review-request.test.ts ./test/lucy-governed-round.test.ts ./test/v2-hosted-plan-proof.test.ts --timeout 150000 || test_status=1
           cd ../../relay
-          bun test ./test/arm-guarantees.test.ts --timeout 150000
+          bun test ./test/arm-guarantees.test.ts --timeout 150000 || test_status=1
+          exit "$test_status"
 
       - name: Verify installed native judge provider boundary
         shell: bash
@@ -154,20 +170,6 @@ jobs:
           set -euo pipefail
           cd modules/maestro/coordination
           bun run typecheck
-      - name: Verify exact diagnostic script on original baseline
-        shell: bash
-        run: |
-          set -euo pipefail
-          script="$RUNNER_TEMP/sol-verified-diagnostic.sh"
-          cp docs/handoffs/sol-native-review/verify-candidate-diagnostic.sh "$script"
-          printf '%s  %s\n' 'd3975c8174825a06dcfe00cea1f81f50d2985383a2ccac37baad54cc27650906' "$script" | sha256sum -c -
-          printf 'Pinned diagnostic runtime %s script %s run %s job %s attempt %s\n' "$(git rev-parse HEAD)" 'd3975c8174825a06dcfe00cea1f81f50d2985383a2ccac37baad54cc27650906' "$GITHUB_RUN_ID" "$ORCHESTRA_REVIEW_CI_JOB_ID" "$GITHUB_RUN_ATTEMPT"
-          baseline="$RUNNER_TEMP/sol-diagnostic-baseline"
-          git fetch --no-tags origin 80bafc4dfdd0188852ce7aeb69b657fb86fd8330
-          git worktree add --detach "$baseline" 80bafc4dfdd0188852ce7aeb69b657fb86fd8330
-          cd "$baseline"
-          bun install --frozen-lockfile --no-progress
-          bash "$script" baseline
       - name: Retain the exact executed inputs
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
