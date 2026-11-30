@@ -51,6 +51,7 @@ export type Binding = {
   readonly validationRecordID?: string
   readonly taskID: string
   readonly directory: string
+  readonly requireLiteralWritePaths?: boolean
   /** The placement's Git worktree root, already resolved through symlinks. */
   readonly worktree: string
 }
@@ -278,6 +279,16 @@ export const coldReview = Effect.fn("WorkflowSettlementV2.coldReview")(function*
   const target = { validationRecordID: validation.id, resultTree: result.tree, hostedProofRequired }
   if (expected && !isDeepStrictEqual(target, expected))
     return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_CODE_REVIEW_TARGET_MISMATCH" })
+  if (hostedProofRequired && binding.requireLiteralWritePaths) {
+    // The temporary index can normalize bytes that the Task and judge actually read. The held tree must name
+    // those same literal files before acquiring C and on every subsequent protected authority recheck.
+    const parity = yield* services.git.worktreeParity(binding.worktree, result.tree, writePaths)
+    if (parity.status !== "ok")
+      return yield* new RelayWorkflowBinding.Held({
+        reason: "WORKFLOW_HOSTED_RESULT_BLOB_MISMATCH",
+        detail: parity.path ? `${parity.reason}: ${parity.path}` : parity.reason,
+      })
+  }
   // A hosted result needs a durable native challenge before looking up any code review or signed receipt for it.
   const evidence = hostedProofRequired && !expected
     ? undefined

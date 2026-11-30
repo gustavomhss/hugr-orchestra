@@ -166,12 +166,15 @@ const layer = Layer.effect(
             }, initialize)
           })
           const writePaths = bound.binding.definition.writePaths
+          const parameters = bound.binding.definition.parameters
           const binding = {
             sessionID: authority.id,
             projectID: authority.projectID,
             planID: bound.binding.planRevisionID,
             taskID: bound.executionSessionID,
             directory,
+            requireLiteralWritePaths: parameters.SOL_BASE_SOURCE_BLOB !== undefined &&
+              parameters.SOL_BASE_TEST_BLOB !== undefined,
           }
           const coldReview = (target?: RelayArm.WorkflowReviewTarget | null, challenge?: string) =>
             Effect.gen(function* () {

@@ -4,7 +4,7 @@ import { cp, mkdir, readdir, readFile, realpath, rename, rm, stat, unlink, utime
 import path from "node:path"
 import { isDeepStrictEqual } from "node:util"
 import { eq } from "drizzle-orm"
-import { Cause, Context, DateTime, Effect, Exit, Layer, Option, Schema, Stream } from "effect"
+import { Cause, Context, DateTime, Effect, Exit, Layer, Option, Schema, Stream, Tracer } from "effect"
 import { LLMClient, LLMEvent, ToolFailure } from "@orchestra/llm"
 import { AuthoringGraph } from "@orchestra/relay/authoring/graph"
 import { AuthoringStore } from "@orchestra/relay/authoring/store"
@@ -109,7 +109,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     "code-review" | "code-review-competing" | "published-graph" = "resume",
   isolation?: ChallengeIsolation,
   boundaryControl?: "git-order" | "prepare-fail" | "prepare-pass" | "prepare-replace-c" | "prepare-withdraw-junit" |
-    "withdraw-publication",
+    "withdraw-publication" | "raw-source-before-hold" | "raw-source-before-judge" | "raw-test-before-judge",
 ) {
   const directory = path.join(root, "repo")
   const receipts = path.join(root, "receipts")
@@ -126,6 +126,9 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
   const candidateFile = useTuiPaths ? publishedJudge.context[1] : "candidate.test.ts"
   const companionFile = useTuiPaths ? publishedJudge.context[0] : "companion.ts"
   const writePaths = useTuiPaths ? [companionFile, candidateFile] : [candidateFile, companionFile]
+  const rawAliasBeforeHold = boundaryControl === "raw-source-before-hold"
+  const rawAliasAfterGuard = boundaryControl === "raw-source-before-judge" ? companionFile
+    : boundaryControl === "raw-test-before-judge" ? candidateFile : undefined
   const testCases = (prepare ? publishedPrepareCases : ["first case", "second case"]).map((name) => ({ file: candidateFile, name }))
   const fixtureTest = prepare ? yield* Effect.promise(() => Bun.file(path.join(import.meta.dir, "fixture/hosted-prepare.error-test.txt")).text()) : ""
   const prepareExits: number[] = []
@@ -184,7 +187,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
   const gitControl: { afterRun?: (args: string[]) => Effect.Effect<void> } = {}
   const packageControl: { onAuthorize?: Effect.Effect<void> } = {}
   const processControl: { afterGuard?: Effect.Effect<void>; afterPrepareRerun?: Effect.Effect<void> } = {}
-  const judgePublicationControl: { atProvider?: Effect.Effect<void> } = {}
+  const judgePublicationControl: { atProvider?: Effect.Effect<void>; tracer?: Tracer.Tracer } = {}
   const relayControl: { interruptBeforePending: boolean; beforeTerminal?: Effect.Effect<void> } = { interruptBeforePending: false }
   const judgeBoundaryErrors: unknown[] = []
   const writeCandidate = (suffix: string, value = "1", trailingSpace = "") => Effect.promise(() => Promise.all([
@@ -243,9 +246,14 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
               terminalHostChecks.push({ request, result })
             }))),
           ] as const))
-          if (withdrawPublication && boundary)
+          if ((withdrawPublication || rawAliasAfterGuard) && boundary)
             return yield* relay.transition({ ...input, hostChecks, withBlockingJudge: (judge) => boundary(judge).pipe(
               Effect.tapError((error) => Effect.sync(() => { judgeBoundaryErrors.push(error) })),
+            ) })
+          const tracer = judgePublicationControl.tracer
+          if (tracer && boundary)
+            return yield* relay.transition({ ...input, hostChecks, withBlockingJudge: (judge) => boundary(judge).pipe(
+              Effect.withTracer(tracer),
             ) })
           return yield* relay.transition({ ...input, hostChecks })
         }
@@ -480,8 +488,13 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
       await Promise.all(publishedJudge.context.map((file) => mkdir(path.dirname(path.join(directory, file)), { recursive: true })))
       if (scopedJudge) await writeFile(path.join(directory, publishedJudge.context[2]), 'export const route = "fixture context"\n')
     })
+    if (rawAliasBeforeHold || rawAliasAfterGuard)
+      yield* Effect.promise(() => writeFile(path.join(directory, ".gitattributes"),
+        writePaths.map((file) => `${file} text eol=lf\n`).join(""),
+      ))
     yield* writeCandidate("// fixture baseline")
     yield* command("add", "package.json", "packages/tui", ...writePaths,
+      ...(rawAliasBeforeHold || rawAliasAfterGuard ? [".gitattributes"] : []),
       ...(usePublishedGuard ? ["script/guards"] : []), ...(nativeCodeReview ? [".gitignore", "bun.lock", "tsconfig.json"] : []))
     const base = yield* command("commit", "-m", "Add named fixture cases").pipe(
       Effect.andThen(command("rev-parse", "HEAD")),
@@ -793,6 +806,37 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
         call: LLMEvent.toolCall({ id: callID, name: TaskTool.name, input: approved }),
       }).pipe(Effect.onExit(() => Effect.sync(() => expect(calls.taskAuthorization).toBe(authorizations + 1))))
     })
+    const definition = MaestroEvent.Task.WorkflowPackageVerifiedV2
+    const verifiedPackages = () => database.db.select().from(EventV2.EventTable)
+      .where(eq(EventV2.EventTable.type, EventV2.versionedType(definition.type, 2))).all().pipe(Effect.orDie)
+    const arm = path.join(relay.paths.arms, token)
+    const aliasLiteralFile = Effect.fnUntraced(function* (file: string, tree: string) {
+      const status = yield* command("--no-optional-locks", "status", "--porcelain=v1", "--untracked-files=all")
+      const treeBlob = yield* command("rev-parse", `${tree}:${file}`)
+      expect(yield* command("hash-object", "--no-filters", "--", file)).toBe(treeBlob)
+      const local = path.join(directory, file)
+      yield* Effect.promise(async () => {
+        const text = await readFile(local, "utf8")
+        await writeFile(local, text.replaceAll("\n", "\r\n"))
+      })
+      expect(yield* command("hash-object", "--no-filters", "--", file)).not.toBe(treeBlob)
+      expect(yield* command("hash-object", `--path=${file}`, "--", file)).toBe(treeBlob)
+      expect(yield* command("--no-optional-locks", "status", "--porcelain=v1", "--untracked-files=all")).toBe(status)
+      // The host's normal temporary index still names exactly the independently held/diagnosed tree.
+      const recomputed = yield* WorkflowReviewV2.result(git, {
+        worktree: directory, base: head, writePaths, maxOutputBytes: 64 * 1024,
+      })
+      expect(recomputed).toMatchObject({ status: "ready", tree })
+    })
+    if (rawAliasBeforeHold) providerControl.beforeReply = Effect.gen(function* () {
+      if (calls.provider !== 3) return
+      expect(prepareExits).toEqual([0])
+      const candidate = yield* WorkflowReviewV2.result(git, {
+        worktree: directory, base: head, writePaths, maxOutputBytes: 64 * 1024,
+      })
+      if (candidate.status !== "ready") return yield* Effect.die("Expected the exact prepare result before the raw source alias")
+      yield* aliasLiteralFile(companionFile, candidate.tree)
+    }).pipe(Effect.orDie)
     const earlyChallenge = "0".repeat(32)
     const receiptTrace: { early?: { tree: string; file: string; unreadAt: number } } = {}
     if (mode === "resume" && !boundaryControl) providerControl.beforeReply = Effect.gen(function* () {
@@ -814,6 +858,20 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     if (!Exit.isFailure(first)) return yield* Effect.die("Expected the first Task to hold in the child drain")
     const initialHold = Cause.squash(first.cause)
     expect(initialHold).toBeInstanceOf(RelayWorkflowBinding.Held)
+    if (rawAliasBeforeHold) {
+      expect(initialHold).toMatchObject({ reason: "WORKFLOW_HOSTED_RESULT_BLOB_MISMATCH",
+        detail: `raw-bytes: ${companionFile}` })
+      expect(yield* WorkflowRecordsV2.reviewHolds(database.db, child.id)).toEqual([])
+      expect(yield* verifiedPackages()).toEqual([])
+      expect(calls).toMatchObject({ provider: 3, transition: 2, package: [], judges: [], reply: undefined })
+      expect(yield* relay.currentStep(token, bound.binding)).toMatchObject({ wp: "acceptance.verify", state: "active", attempt: 0 })
+      const ledger = yield* LedgerRead.entries(path.join(arm, RelayArm.Files.ledger))
+      expect(ledger.filter((entry) => entry.event === "checklist-item")).toEqual([
+        expect.objectContaining({ wp: "candidate.prepare", item: "git-pin-and-exact-overlay", verdict: "pass" }),
+      ])
+      expect((yield* relay.audit(token)).chain_intact).toBe(true)
+      return
+    }
     expect(initialHold).toMatchObject({ reason: WorkflowReviewV2.REQUIRED })
     const holds = yield* WorkflowRecordsV2.reviewHolds(database.db, child.id)
     expect(holds).toHaveLength(1)
@@ -881,10 +939,6 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     const verifyHeld = (suffix: string, reason: string) => expectResumeHold(suffix, reason).pipe(
       Effect.andThen(expectUnadvanced()),
     )
-    const definition = MaestroEvent.Task.WorkflowPackageVerifiedV2
-    const verifiedPackages = () => database.db.select().from(EventV2.EventTable)
-      .where(eq(EventV2.EventTable.type, EventV2.versionedType(definition.type, 2))).all().pipe(Effect.orDie)
-    const arm = path.join(relay.paths.arms, token)
     if (nativeCodeReview) {
       expect(yield* WorkflowRecordsV2.dispatchValidation(database.db, bound, parent.projectID)).toBe(validationRecordID)
       expect(original.at(-1)?.message).toMatchObject({ type: "assistant",
@@ -1196,31 +1250,42 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
       }
       const proofAtTransition: EventV2.ID[] = []
       const blockedPublicationWrites: string[] = []
-      if (publishedGraph && withdrawPublication) {
+      if (publishedGraph && (withdrawPublication || rawAliasAfterGuard)) {
         processControl.afterGuard = Effect.gen(function* () {
-          // The real terminal guard ran after the prepare rerun. Withdraw through the supported authoring writer.
+          // The real terminal guard ran after the prepare rerun. Change only the selected boundary input.
           expect(prepareExits).toEqual([0, 0])
           expect(terminalOrder).toEqual([
             "durable-package-proof", "prepare-rerun:start", "prepare-rerun:exit:0",
             "tui-typecheck:start", "tui-typecheck:exit:0", "repo-guards:start", "repo-guards:exit:0",
           ])
+          if (rawAliasAfterGuard) return yield* aliasLiteralFile(rawAliasAfterGuard, result.tree)
           yield* authoring.unpublish(documentID)
           expect(yield* authoring.get(documentID)).toMatchObject({ active: false, activeVersionId: null })
           expect(AuthoringStore.checksum(yield* authoring.version(documentID, SolWorkflowCatalog.versionID)))
             .toBe(publicationChecksum)
         }).pipe(Effect.orDie)
       }
-      if (publishedGraph && !withdrawPublication) {
-        judgePublicationControl.atProvider = Effect.promise(async () => {
-          const { Database } = await import("bun:sqlite")
+      if (publishedGraph && !withdrawPublication && !rawAliasAfterGuard) {
+        const { Database } = yield* Effect.promise(() => import("bun:sqlite"))
+        const assertWriterBlocked = (stage: string) => {
           using writer = new Database(path.join(relay.paths.root, "authoring.sqlite3"), { strict: true })
           writer.run("PRAGMA busy_timeout=0")
           const withdraw = writer.query(
             "UPDATE documents SET body = json_set(body, '$.active', json('false'), '$.activeVersionId', NULL) WHERE workspace = ? AND id = ?",
           )
           expect(() => withdraw.run(parent.projectID, documentID)).toThrow(/database is locked/)
-          blockedPublicationWrites.push(documentID)
-        })
+          blockedPublicationWrites.push(stage)
+        }
+        judgePublicationControl.tracer = Tracer.make({ span: (options) => new class extends Tracer.NativeSpan {
+          override end(time: bigint, exit: Exit.Exit<unknown, unknown>) {
+            super.end(time, exit)
+            // This tracer wraps only the actual blocking-judge boundary. At the successful receipt-lock acquisition
+            // the publication writer must already be excluded, before the final evidence reads or judge call.
+            if (this.name === "WorkflowReceiptCustody.acquire" && Exit.isSuccess(exit))
+              assertWriterBlocked("receipt-acquire")
+          }
+        }(options) })
+        judgePublicationControl.atProvider = Effect.sync(() => assertWriterBlocked("provider"))
       }
       if (scopedJudge) {
         judgeEvidence.readHead = command("rev-parse", "HEAD")
@@ -1239,11 +1304,13 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
         }).pipe(Effect.orDie)
       }
       const settled = yield* invoke(withdrawPublication ? "publication_withdrawn_after_guard" : mode)
-      if (publishedGraph && withdrawPublication) {
+      if (publishedGraph && (withdrawPublication || rawAliasAfterGuard)) {
         expect(settled.result).toMatchObject({
           type: "error", value: expect.stringContaining("WORKFLOW_TRANSITION_ESCALATE"),
         })
-        expect(judgeBoundaryErrors).toMatchObject([{ reason: "WORKFLOW_PUBLICATION_UNPUBLISHED" }])
+        expect(judgeBoundaryErrors).toMatchObject([rawAliasAfterGuard
+          ? { reason: "WORKFLOW_HOSTED_RESULT_BLOB_MISMATCH", detail: `raw-bytes: ${rawAliasAfterGuard}` }
+          : { reason: "WORKFLOW_PUBLICATION_UNPUBLISHED" }])
         expect(calls).toMatchObject({ provider: 3, transition: 3, judges: [], reply: undefined })
         expect(providerCalls).toEqual([])
         expect(calls.package).toHaveLength(1)
@@ -1258,12 +1325,13 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
           expect.objectContaining({ item: "diagnostic-regression-judge", verdict: "fail",
             graded_by: "judge:unavailable(hosted-review)" }),
           expect.objectContaining({ item: "package-verification", verdict: "pass", host_check: "package-verification" }),
-          expect.objectContaining({ item: "cold-review", verdict: "pass", host_check: "cold-review" }),
+          expect.objectContaining({ item: "cold-review", verdict: rawAliasAfterGuard ? "fail" : "pass", host_check: "cold-review" }),
         ])
         expect(ledger.at(-1)).toMatchObject({
           event: "workflow-disposition",
           checkpoint: { settlement: { assistantMessageID: hold.assistantMessageID, expected: hold.expected } },
-          evaluation: { outcome: "escalate", failing: ["diagnostic-regression-judge"] },
+          evaluation: { outcome: "escalate",
+            failing: rawAliasAfterGuard ? ["diagnostic-regression-judge", "cold-review"] : ["diagnostic-regression-judge"] },
         })
         expect((yield* relay.audit(token)).chain_intact).toBe(true)
         expect(yield* relay.currentStep(token, bound.binding)).toMatchObject({
@@ -1395,10 +1463,11 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
       }
       expect((yield* relay.audit(token)).chain_intact).toBe(true)
       if (publishedGraph) {
-        expect(blockedPublicationWrites).toEqual([documentID])
+        expect(blockedPublicationWrites).toEqual(["receipt-acquire", "provider"])
         // A real writer succeeds after the protected judge and terminal replay release the reservation.
         yield* authoring.unpublish(documentID)
         expect(yield* authoring.get(documentID)).toMatchObject({ active: false, activeVersionId: null })
+        yield* WorkflowReceiptCustody.hold(directory, Effect.void)
         const prepareRerun = ledger.find((entry) => entry.event === "regression-item")
         const terminalDisposition = ledger.at(-1)
         if (!contractDisposition || !prepareResult || !prepareDisposition || !prepareRerun || !terminalDisposition)
@@ -1433,6 +1502,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
             checks: ledger.slice(beforeTerminal.length).filter((entry) => entry.event === "checklist-item")
               .map((entry) => ({ id: entry.item, sequence: entry.seq, verdict: entry.verdict, eventID: entry.event_id })),
             executionOrder: terminalOrder,
+            publicationWriterBlockedAt: blockedPublicationWrites,
           },
           actions: { run: actionsRun, job: actionsJob, attempt: actionsAttempt },
         })}`)
@@ -1851,6 +1921,20 @@ test.skipIf(!actionsLinux)("the exact published hosted Task refuses a blocking j
   await Effect.runPromise(Effect.scoped(Effect.flatMap(worktree, (root) =>
     fixture(root, "published-graph", undefined, "withdraw-publication"),
   )))
+}, 120_000)
+
+test.skipIf(!actionsLinux)("the immutable SOL Task refuses a Git-normalized source before issuing the held tree challenge", async () => {
+  expectSpawn(import.meta.path)
+  await Effect.runPromise(Effect.scoped(Effect.flatMap(worktree, (root) =>
+    fixture(root, "published-graph", undefined, "raw-source-before-hold"),
+  )))
+}, 120_000)
+
+test.skipIf(!actionsLinux)("the immutable SOL Task refuses Git-normalized source or test bytes at the blocking judge", async () => {
+  expectSpawn(import.meta.path)
+  await Effect.runPromise(Effect.forEach(["raw-source-before-judge", "raw-test-before-judge"] as const, (control) =>
+    Effect.scoped(Effect.flatMap(worktree, (root) => fixture(root, "published-graph", undefined, control))),
+  ))
 }, 120_000)
 
 test.skipIf(!actionsLinux)("a pinned rules-tree read failure bootstraps with exit zero and holds the hosted Task before judgment", async () => {

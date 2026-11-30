@@ -32,7 +32,7 @@ export function hold<A, E, R>(worktree: string, use: Effect.Effect<A, E, R>) {
         ? new RelayWorkflowBinding.Held({ reason: "WORKFLOW_HOSTED_CUSTODY_BUSY" })
         : unavailable,
     })
-  })
+  }).pipe(Effect.withSpan("WorkflowReceiptCustody.acquire"))
   return Effect.acquireUseRelease(acquire, () => use,
     (lease) => Effect.try({ try: () => releaseLock(lease), catch: (error) => error }).pipe(
       Effect.catch(() => Effect.logWarning("Could not release hosted review custody lock", lease.lock)),
