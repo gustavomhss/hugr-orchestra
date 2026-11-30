@@ -2,6 +2,7 @@
 """Encrypted operator checkpoints. This program never grants native authority."""
 
 import argparse
+from contextlib import ExitStack, closing
 import hashlib
 import io
 import json
@@ -147,67 +148,59 @@ def serialize_database(connection):
     return image[:18] + b"\x01\x01" + image[20:]
 
 
-def snapshot(database, session_id, technical_state):
+def snapshot(copy, session_id, technical_state):
     if technical_state not in STATES:
         raise CheckpointError("invalid technical state; a checkpoint cannot declare qualification complete")
-    copy = copy_database(database)
-    try:
-        copy.execute("PRAGMA secure_delete=ON")
-        present = tables(copy)
-        if not {"session", "event", "event_sequence"}.issubset(present):
-            raise CheckpointError("the database does not contain native session and event tables")
-        if copy.execute("SELECT 1 FROM session WHERE id = ?", (session_id,)).fetchone() is None:
-            raise CheckpointError("the requested session is absent; no substitute session was created")
-        protected = {name: table_hash(copy, name) for name in PRESERVED if name in present}
-        redacted = []
-        # Keep identity rows and foreign-key associations. '{}' is deliberately not a valid Credential.Value.
-        for table in sorted(set(REDACTED) & present):
-            columns = {row[1] for row in copy.execute(f"PRAGMA table_info({identifier(table)})")}
-            for column, replacement in REDACTED[table].items():
-                if column not in columns:
-                    continue
-                copy.execute(f"UPDATE {identifier(table)} SET {identifier(column)} = ?", (replacement,))
-                redacted.append(f"{table}.{column}")
-        copy.commit()
-        copy.execute("VACUUM")
-        integrity(copy)
-        if protected != {name: table_hash(copy, name) for name in protected}:
-            raise CheckpointError("credential removal changed native history; checkpoint refused")
-        head = copy.execute("SELECT seq FROM event_sequence WHERE aggregate_id = ?", (session_id,)).fetchone()
-        image = serialize_database(copy)
-        if len(image) > MAX_BYTES:
-            raise CheckpointError("checkpoint exceeds the supported 1 GiB in-memory database size")
-        manifest = {
-            "format": FORMAT,
-            "createdAt": int(time.time()),
-            "sessionID": session_id,
-            "lastSequence": head[0] if head else None,
-            "technicalState": technical_state,
-            "sqliteSHA256": digest(image),
-            "sqliteBytes": len(image),
-            "redactedCredentialColumns": redacted,
-            "preservedTableHashes": protected,
-            "nativeVerdict": None,
-            "nativeVerdictSource": "read-existing-native-events-after-restore",
-        }
-        return image, manifest
-    finally:
-        copy.close()
+    copy.execute("PRAGMA secure_delete=ON")
+    present = tables(copy)
+    if not {"session", "event", "event_sequence"}.issubset(present):
+        raise CheckpointError("the database does not contain native session and event tables")
+    if copy.execute("SELECT 1 FROM session WHERE id = ?", (session_id,)).fetchone() is None:
+        raise CheckpointError("the requested session is absent; no substitute session was created")
+    protected = {name: table_hash(copy, name) for name in PRESERVED if name in present}
+    redacted = []
+    # Keep identity rows and foreign-key associations. '{}' is deliberately not a valid Credential.Value.
+    for table in sorted(set(REDACTED) & present):
+        columns = {row[1] for row in copy.execute(f"PRAGMA table_info({identifier(table)})")}
+        for column, replacement in REDACTED[table].items():
+            if column not in columns:
+                continue
+            copy.execute(f"UPDATE {identifier(table)} SET {identifier(column)} = ?", (replacement,))
+            redacted.append(f"{table}.{column}")
+    copy.commit()
+    copy.execute("VACUUM")
+    integrity(copy)
+    if protected != {name: table_hash(copy, name) for name in protected}:
+        raise CheckpointError("credential removal changed native history; checkpoint refused")
+    head = copy.execute("SELECT seq FROM event_sequence WHERE aggregate_id = ?", (session_id,)).fetchone()
+    image = serialize_database(copy)
+    if len(image) > MAX_BYTES:
+        raise CheckpointError("checkpoint exceeds the supported 1 GiB in-memory database size")
+    manifest = {
+        "format": FORMAT,
+        "createdAt": int(time.time()),
+        "sessionID": session_id,
+        "lastSequence": head[0] if head else None,
+        "technicalState": technical_state,
+        "sqliteSHA256": digest(image),
+        "sqliteBytes": len(image),
+        "redactedCredentialColumns": redacted,
+        "preservedTableHashes": protected,
+        "nativeVerdict": None,
+        "nativeVerdictSource": "read-existing-native-events-after-restore",
+    }
+    return image, manifest
 
 
-def snapshot_authoring(database):
-    copy = copy_database(database)
-    try:
-        integrity(copy)
-        present = tables(copy)
-        if not {"documents", "versions", "scopes"}.issubset(present):
-            raise CheckpointError("the companion database does not contain Relay authoring tables")
-        image = serialize_database(copy)
-        if len(image) > MAX_BYTES:
-            raise CheckpointError("authoring checkpoint exceeds supported size")
-        return image, {"sqliteSHA256": digest(image), "sqliteBytes": len(image), "tableHashes": {name: table_hash(copy, name) for name in sorted(present)}}
-    finally:
-        copy.close()
+def snapshot_authoring(copy):
+    integrity(copy)
+    present = tables(copy)
+    if not {"documents", "versions", "scopes"}.issubset(present):
+        raise CheckpointError("the companion database does not contain Relay authoring tables")
+    image = serialize_database(copy)
+    if len(image) > MAX_BYTES:
+        raise CheckpointError("authoring checkpoint exceeds supported size")
+    return image, {"sqliteSHA256": digest(image), "sqliteBytes": len(image), "tableHashes": {name: table_hash(copy, name) for name in sorted(present)}}
 
 
 def save(database, authoring_database, destination, recipient, session_id, technical_state):
@@ -218,16 +211,18 @@ def save(database, authoring_database, destination, recipient, session_id, techn
     authoring_database = existing_file(authoring_database)
     if database.samefile(authoring_database):
         raise CheckpointError("native and authoring databases must be distinct")
-    monitors = [sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=5) for path in (database, authoring_database)]
-    try:
-        versions = [connection.execute("PRAGMA data_version").fetchone()[0] for connection in monitors]
-        image, manifest = snapshot(database, session_id, technical_state)
-        authoring, authoring_manifest = snapshot_authoring(authoring_database)
-        if versions != [connection.execute("PRAGMA data_version").fetchone()[0] for connection in monitors]:
-            raise CheckpointError("database changed during paired acquisition; retry at a quiet stage boundary")
-    finally:
-        for connection in monitors:
-            connection.close()
+    with ExitStack() as acquired:
+        with ExitStack() as monitored:
+            monitors = [monitored.enter_context(closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=5)))
+                        for path in (database, authoring_database)]
+            versions = [connection.execute("PRAGMA data_version").fetchone()[0] for connection in monitors]
+            copies = [acquired.enter_context(closing(copy_database(path))) for path in (database, authoring_database)]
+            if versions != [connection.execute("PRAGMA data_version").fetchone()[0] for connection in monitors]:
+                raise CheckpointError("database changed during paired acquisition; retry at a quiet stage boundary")
+        # Only the consistent copies are processed below. Later source commits cannot
+        # invalidate their acquired point in time or enlarge the required quiet window.
+        image, manifest = snapshot(copies[0], session_id, technical_state)
+        authoring, authoring_manifest = snapshot_authoring(copies[1])
     manifest["authoring"] = authoring_manifest
     manifest["pairedAcquisition"] = "no-committed-source-change-during-acquisition"
     bundle = io.BytesIO()

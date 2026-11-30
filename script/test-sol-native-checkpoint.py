@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 
 SCRIPT = Path(__file__).with_name("sol-native-checkpoint.py")
@@ -129,6 +130,75 @@ class CheckpointTest(unittest.TestCase):
             connection.deserialize(image)
             self.assertEqual(connection.execute("SELECT count(*) FROM event").fetchone()[0], 2)
         self.source.rollback()
+
+    def test_source_commits_during_copy_processing_preserve_the_acquired_pair(self):
+        original_events = list(self.source.execute("SELECT * FROM event ORDER BY seq"))
+        original_scopes = list(self.authoring.execute("SELECT * FROM scopes ORDER BY rowid"))
+        original_hash = CHECKPOINT.table_hash
+        committed = False
+
+        def commit_after_acquisition(connection, table):
+            nonlocal committed
+            if not committed:
+                committed = True
+                self.source.execute("INSERT INTO event VALUES ('evt_after_acquisition', 'ses_fixture', 3, 'test.later', '{}', NULL, NULL, NULL)")
+                self.source.execute("UPDATE event_sequence SET seq = 3")
+                self.source.commit()
+                self.authoring.execute("UPDATE scopes SET body = ?", ('{"name":"later source state"}',))
+                self.authoring.commit()
+            return original_hash(connection, table)
+
+        # Coordinate real source commits at the first expensive processing step;
+        # the actual SQLite backup, age encryption and restore remain in use.
+        with patch.object(CHECKPOINT, "table_hash", side_effect=commit_after_acquisition):
+            _receipt, checkpoint, receipt_path = self.save()
+        self.assertTrue(committed)
+        _public, manifest, image, authoring = CHECKPOINT.readback(checkpoint, receipt_path, self.identity)
+        self.assertEqual(manifest["pairedAcquisition"], "no-committed-source-change-during-acquisition")
+        self.assertEqual(manifest["lastSequence"], 2)
+        with sqlite3.connect(":memory:") as connection:
+            connection.deserialize(image)
+            self.assertEqual(list(connection.execute("SELECT * FROM event ORDER BY seq")), original_events)
+        with sqlite3.connect(":memory:") as connection:
+            connection.deserialize(authoring)
+            self.assertEqual(list(connection.execute("SELECT * FROM scopes ORDER BY rowid")), original_scopes)
+        self.assertEqual(self.source.execute("SELECT seq FROM event_sequence").fetchone()[0], 3)
+        self.assertEqual(self.source.execute("SELECT value FROM credential").fetchone()[0], "CREDENTIAL_SENTINEL")
+        self.assertEqual(self.authoring.execute("SELECT body FROM scopes").fetchone()[0], '{"name":"later source state"}')
+
+    def assert_committed_source_change_during_acquisition_is_refused(self, changed):
+        original_copy = CHECKPOINT.copy_database
+        acquired = []
+
+        def commit_between_copies(database):
+            copy = original_copy(database)
+            acquired.append(copy)
+            if len(acquired) == 1:
+                if changed == "native":
+                    self.source.execute("INSERT INTO event VALUES ('evt_during_acquisition', 'ses_fixture', 3, 'test.concurrent', '{}', NULL, NULL, NULL)")
+                    self.source.execute("UPDATE event_sequence SET seq = 3")
+                    self.source.commit()
+                else:
+                    self.authoring.execute("UPDATE scopes SET body = ?", ('{"name":"concurrent source state"}',))
+                    self.authoring.commit()
+            return copy
+
+        with patch.object(CHECKPOINT, "copy_database", side_effect=commit_between_copies):
+            with self.assertRaisesRegex(CHECKPOINT.CheckpointError, "database changed during paired acquisition"):
+                self.save()
+        self.assertEqual(len(acquired), 2)
+        for copy in acquired:
+            with self.assertRaises(sqlite3.ProgrammingError):
+                copy.execute("SELECT 1")
+        self.assertFalse(list(self.destination.iterdir()))
+
+    def test_native_commit_between_database_copies_refuses_checkpoint(self):
+        self.assert_committed_source_change_during_acquisition_is_refused("native")
+        self.assertEqual(self.source.execute("SELECT seq FROM event_sequence").fetchone()[0], 3)
+
+    def test_authoring_commit_between_database_copies_refuses_checkpoint(self):
+        self.assert_committed_source_change_during_acquisition_is_refused("authoring")
+        self.assertEqual(self.authoring.execute("SELECT body FROM scopes").fetchone()[0], '{"name":"concurrent source state"}')
 
     def test_modified_ciphertext_with_recomputed_public_hash_is_rejected(self):
         receipt, checkpoint, receipt_path = self.save()
