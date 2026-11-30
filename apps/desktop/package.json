@@ -33,7 +33,6 @@
   },
   "main": "./out/main/index.js",
   "dependencies": {
-    "@orchestra/core": "workspace:*",
     "hugr-omni": "workspace:*",
     "@zip.js/zip.js": "2.7.62",
     "effect": "catalog:",
@@ -49,6 +48,7 @@
     "@lydell/node-pty": "catalog:",
     "@orchestra/app": "workspace:*",
     "@orchestra/app-dock": "workspace:*",
+    "@orchestra/core": "workspace:*",
     "@orchestra/omni-campaign": "workspace:*",
     "@orchestra/plugin": "workspace:*",
     "@orchestra/schema": "workspace:*",

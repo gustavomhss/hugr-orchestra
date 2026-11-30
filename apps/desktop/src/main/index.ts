@@ -17,7 +17,7 @@ import { registerIpcHandlers, sendDeepLinks, sendMenuCommand } from "./ipc"
 import { handleDockRPC } from "./app-dock-rpc"
 import { LinuxWorkspaceRPC } from "./linux-workspace-rpc"
 import { forwardInitializationFailure } from "./initialization"
-import { exportDebugLogs, initCrashReporter, initLogging, startNetLog, write as writeLog } from "./logging"
+import { cleanupOldLogs, exportDebugLogs, initCrashReporter, initLogging, startNetLog, write as writeLog } from "./logging"
 import { createMenu } from "./menu"
 import {
   confirmFirstLaunchOnboarding,
@@ -187,6 +187,11 @@ const main = Effect.gen(function* () {
   }
   initializeOldLayoutEligibility(app.getPath("userData"))
   logger = initLogging()
+  logger.log("app starting", {
+    version: app.getVersion(),
+    packaged: app.isPackaged,
+    onboardingTest: Boolean(onboardingTestRoot),
+  })
   OmniBoot.setup()
   const custodyRequired = activityCustodyConfigured()
   const custody = yield* Effect.promise(() => loadActivityCustody(app.isPackaged && SIDECAR_MODE === "owned" &&
@@ -247,12 +252,6 @@ const main = Effect.gen(function* () {
   } catch (error) {
     logger.warn("failed to load system certificates", error)
   }
-
-  logger.log("app starting", {
-    version: app.getVersion(),
-    packaged: app.isPackaged,
-    onboardingTest: Boolean(onboardingTestRoot),
-  })
 
   ensureLoopbackNoProxy()
   useEnvProxy()
@@ -614,6 +613,7 @@ const main = Effect.gen(function* () {
   // Neither is needed to show a window, and both read the disk or the network while the first one paints. The store
   // cleanup re-checks each file before it deletes it, so a renderer write that lands meanwhile is kept.
   const afterFirstShow = () => {
+    void cleanupOldLogs().catch((error: unknown) => logger.warn("failed to clean old logs", error))
     void cleanupStoreFiles(app.getPath("userData"))
       .then((result) => {
         if (result.deleted.length === 0) return

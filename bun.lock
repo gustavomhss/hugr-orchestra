@@ -64,7 +64,6 @@
       "name": "@orchestra/desktop",
       "version": "1.18.27",
       "dependencies": {
-        "@orchestra/core": "workspace:*",
         "@zip.js/zip.js": "2.7.62",
         "drizzle-orm": "catalog:",
         "effect": "catalog:",
@@ -80,6 +79,7 @@
         "@lydell/node-pty": "catalog:",
         "@orchestra/app": "workspace:*",
         "@orchestra/app-dock": "workspace:*",
+        "@orchestra/core": "workspace:*",
         "@orchestra/omni-campaign": "workspace:*",
         "@orchestra/plugin": "workspace:*",
         "@orchestra/schema": "workspace:*",
