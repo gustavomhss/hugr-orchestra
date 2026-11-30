@@ -57,8 +57,12 @@ const require = __cjs_mod__.createRequire(import.meta.url);
 `,
         },
       },
-      // core ships TypeScript sources, which Node will not load from node_modules: bundle it (its omni loader).
-      externalizeDeps: { include: [nodePtyPkg], exclude: ["@orchestra/core"] },
+      // Bundle core's TypeScript. On macOS also tree-shake Effect so the main process
+      // loads only its used modules from the packaged archive.
+      externalizeDeps: {
+        include: [nodePtyPkg],
+        exclude: process.platform === "darwin" ? ["@orchestra/core", "effect"] : ["@orchestra/core"],
+      },
     },
     plugins: [
       {

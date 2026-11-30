@@ -33,9 +33,9 @@ import { LocationServiceMap } from "@orchestra/core/location-service-map"
 import { SessionExecutionLocal } from "@orchestra/core/session/execution/local"
 import { ToolOutputStore } from "@orchestra/core/tool-output-store"
 import { ResearchArtifacts } from "@orchestra/core/research/artifacts"
-import { HttpRouter, HttpServer } from "effect/unstable/http"
-import { HttpApiBuilder } from "effect/unstable/httpapi"
-import { Layer, Option } from "effect"
+import { HttpRouter, HttpServer, HttpServerResponse } from "effect/unstable/http"
+import { HttpApiBuilder, OpenApi } from "effect/unstable/httpapi"
+import { Effect, Layer, Option } from "effect"
 import { Api } from "./api"
 import { ServerAuth } from "./auth"
 import { BodyLimit } from "./body-limit"
@@ -138,7 +138,7 @@ function makeRoutes<AuthError, AuthServices>(
     merged.locationNodes,
   )
 
-  const api = HttpApiBuilder.layer(Api, { openapiPath: "/openapi.json" }).pipe(
+  const api = HttpApiBuilder.layer(Api).pipe(
     Layer.provide(handlers),
     Layer.provide(Layer.succeed(ArtifactWorktreeProvider, options.artifact)),
     Layer.provide(merged.references),
@@ -159,7 +159,12 @@ function makeRoutes<AuthError, AuthServices>(
     Layer.provide(BodyLimit.layer),
     Layer.provide(layer),
   )
-  return Layer.merge(api, options.webRoot ? WebUi.layer(options.webRoot) : Layer.empty).pipe(
+  // The spec serializes every endpoint. Keep it available without building it before the listener starts.
+  let documentation: HttpServerResponse.HttpServerResponse | undefined
+  const openApi = HttpRouter.add("GET", "/openapi.json", Effect.sync(() =>
+    documentation ??= HttpServerResponse.jsonUnsafe(OpenApi.fromApi(Api)),
+  ))
+  return Layer.mergeAll(api, openApi, options.webRoot ? WebUi.layer(options.webRoot) : Layer.empty).pipe(
     Layer.provide(httpExtensionsLayer(options.httpExtensions ?? [])),
     Layer.provide(hostPolicyLayer(options.allowedHosts)),
   )
