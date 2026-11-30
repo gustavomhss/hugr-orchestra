@@ -12,7 +12,14 @@ export function Checkbox(props: CheckboxProps) {
   const [local, others] = splitProps(props, ["children", "class", "label", "hideLabel", "description", "icon"])
   return (
     <Kobalte {...others} data-component="checkbox">
-      <Kobalte.Input data-slot="checkbox-checkbox-input" />
+      <Kobalte.Input
+        data-slot="checkbox-checkbox-input"
+        onClick={(event) => {
+          // Native checkbox activation clears indeterminate even when the controlled checked value is
+          // restored. Cancel readonly activation so Space and label clicks also preserve its AX state.
+          if (props.readOnly) event.preventDefault()
+        }}
+      />
       <Kobalte.Control data-slot="checkbox-checkbox-control">
         <Kobalte.Indicator data-slot="checkbox-checkbox-indicator">
           {local.icon || (

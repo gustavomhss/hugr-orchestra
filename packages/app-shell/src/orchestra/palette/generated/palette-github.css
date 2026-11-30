@@ -97,7 +97,7 @@ html[data-orchestra-palette="github"][data-color-scheme]
     [data-component="hover-card-content"],
     [data-component="menu-v2-content"],
     .orchestra-profile-menu,
-    [data-component="dialog"] [data-slot="dialog-container"],
+    [data-component="dialog"] [data-slot="dialog-content"],
     [data-component="dialog-v2"] [data-slot="dialog-container"]
   ) {
   border-color: var(--orchestra-glass-border);
@@ -1279,6 +1279,8 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] body[data-mx-ki
   --mx-strong: #454c55;
   --mx-blue: #004da7;
   --mx-on-blue: #ffffff;
+  --mx-on-warm: #ffffff;
+  --mx-on-good: #ffffff;
   --mx-good: #005e15;
   --mx-bad: #a30f00;
   --mx-shadow: 0 30px 100px rgba(60, 67, 75, 0.2);
@@ -3428,14 +3430,16 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] .atlas-scope {
   color: var(--mx-dim);
 }
 [data-orchestra-palette="github"] .at-seat i {
-  color: var(--mx-modal);
+  color: var(--mx-on-blue);
   background: var(--mx-blue);
 }
 [data-orchestra-palette="github"] .at-seat.memory i {
   background: var(--mx-warm);
+  color: var(--mx-on-warm);
 }
 [data-orchestra-palette="github"] .at-seat.human i {
   background: var(--mx-good);
+  color: var(--mx-on-good);
 }
 [data-orchestra-palette="github"] .atlas-scope [data-tip]:hover::after,
 [data-orchestra-palette="github"] .atlas-scope [data-tip]:focus-visible::after {
@@ -3798,7 +3802,7 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] .atlas-scope {
 }
 [data-orchestra-palette="github"] .at-avatar {
   background: var(--mx-warm);
-  color: var(--mx-modal);
+  color: var(--mx-on-warm);
 }
 [data-orchestra-palette="github"] .at-agent-head p {
   color: var(--mx-dim);
@@ -4036,7 +4040,7 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] .atlas-scope {
 }
 [data-orchestra-palette="github"] .at-member i {
   background: var(--mx-warm);
-  color: var(--mx-modal);
+  color: var(--mx-on-warm);
 }
 [data-orchestra-palette="github"] .at-member.on {
   border-color: var(--wf-warm-line);
@@ -5094,7 +5098,7 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] .atlas-scope {
 }
 [data-orchestra-palette="github"] .at-arch-path li.on a span {
   background: var(--mx-warm);
-  color: var(--at-on-hue);
+  color: var(--mx-on-warm);
 }
 [data-orchestra-palette="github"] .at-arch-step {
   background: var(--mx-soft);
@@ -5655,7 +5659,7 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] .atlas-scope {
 }
 [data-orchestra-palette="github"] .at-gen-iv-q.done .at-gen-iv-n {
   background: var(--mx-good);
-  color: var(--mx-modal);
+  color: var(--mx-on-good);
 }
 [data-orchestra-palette="github"] .at-gen-iv-head code {
   color: var(--mx-dim);

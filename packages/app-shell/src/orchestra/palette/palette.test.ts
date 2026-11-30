@@ -72,7 +72,7 @@ describe("Orchestra palettes", () => {
 
   test.each(recolored)("%s measures filled controls against their own backgrounds", async (id, definition) => {
     const checks = measurePalette(sources, definition.scheme, await shipped(`palette-${id}.css`))
-    for (const name of ["--mx-primary-text", "--mx-on-blue"]) {
+    for (const name of ["--mx-primary-text", "--mx-on-blue", "--mx-on-warm", "--mx-on-good"]) {
       const pair = checks.filter((check) => check.name === name)
       expect(pair.length, name).toBeGreaterThan(0)
       expect(
@@ -93,6 +93,12 @@ describe("Orchestra palettes", () => {
     expect(
       measurePalette(sources, "dark", selected).filter((check) => check.name === "--mx-on-blue" && check.ratio < AA),
     ).not.toEqual([])
+  })
+
+  test("the gate rejects a modal surface recolored as panel text", async () => {
+    const modal = (await shipped("palette-nord.css")).replace(/--mx-modal: #[0-9a-f]{6}/, "--mx-modal: #b2b9c8")
+    const failing = measurePalette(sources, "dark", modal).filter((check) => check.ratio < AA)
+    for (const name of ["--mx-strong", "--mx-dim"]) expect(failing.some((check) => check.name === name)).toBe(true)
   })
 
   test("Atlas, Relay and Actions author colors through the palette manifest", async () => {
@@ -137,10 +143,10 @@ describe("Orchestra palettes", () => {
     }
   })
 
-  test("Orchestra Dark and Light measure labels on primary and selected-blue fills", () => {
+  test("Orchestra Dark and Light measure labels on primary and status fills", () => {
     for (const scheme of ["dark", "light"] as const) {
       const checks = measureBase(sources, scheme)
-      for (const name of ["--mx-primary-text", "--mx-on-blue"]) {
+      for (const name of ["--mx-primary-text", "--mx-on-blue", "--mx-on-warm", "--mx-on-good"]) {
         const pairs = checks.filter((check) => check.name === name)
         expect(pairs.length, `${scheme} ${name}`).toBeGreaterThan(0)
         expect(

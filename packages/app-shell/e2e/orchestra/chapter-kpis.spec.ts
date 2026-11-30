@@ -440,10 +440,16 @@ test("no selected profile shows no KPIs and reads nothing", async ({ page }) => 
   expect(pullRequests.requests).toHaveLength(0)
 })
 
-for (const scheme of ["dark", "light"] as const) {
-  test(`Home project action and picker title use the shared finish in ${scheme}`, async ({ page }, testInfo) => {
-    await setup(page, { noSelection: true, scheme })
+for (const [palette, scheme] of [
+  ["dark", "dark"],
+  ["light", "light"],
+  ["github", "light"],
+] as const) {
+  test(`Home project action and picker title use the shared finish in ${palette}`, async ({ page }, testInfo) => {
+    await setup(page, { noSelection: true, scheme, palette })
     await page.goto("/")
+    await expect(page.locator("html")).toHaveAttribute("data-color-scheme", scheme)
+    if (palette === "github") await expect(page.locator("html")).toHaveAttribute("data-orchestra-palette", palette)
     const primary = page
       .locator('[data-component="orchestra-kpis-empty"]')
       .getByRole("button", { name: "Open project", exact: true })
@@ -464,7 +470,7 @@ for (const scheme of ["dark", "light"] as const) {
     await expect(primary).toHaveCSS("background-image", "none")
     await expect(primary.locator("svg")).toHaveCSS("color", style.ink)
     await expect(primary.locator("svg")).toHaveCSS("width", "16px")
-    await testInfo.attach(`home-primary-${scheme}`, {
+    await testInfo.attach(`home-primary-${palette}`, {
       body: await page.screenshot({ animations: "disabled" }),
       contentType: "image/png",
     })
@@ -474,9 +480,31 @@ for (const scheme of ["dark", "light"] as const) {
     await expect(title).toHaveText("Open project")
     await expect(title).toHaveCSS("letter-spacing", "-0.16px")
     expect(await title.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true)
-    await testInfo.attach(`project-picker-tracking-${scheme}`, {
+    const surface = await dialog.evaluate((element) => {
+      const container = element.closest('[data-slot="dialog-container"]')!
+      const positioning = getComputedStyle(container)
+      const content = getComputedStyle(element)
+      return {
+        positioning: {
+          color: positioning.backgroundColor,
+          image: positioning.backgroundImage,
+          shadow: positioning.boxShadow,
+          blur: positioning.backdropFilter,
+        },
+        content: { image: content.backgroundImage, radius: parseFloat(content.borderTopLeftRadius) },
+      }
+    })
+    // The fixed-height positioning box can be taller than its dialog; it must not paint a second surface.
+    expect(surface.positioning).toEqual({ color: "rgba(0, 0, 0, 0)", image: "none", shadow: "none", blur: "none" })
+    expect(surface.content.image).not.toBe("none")
+    expect(surface.content.radius).toBeGreaterThan(0)
+    await testInfo.attach(`project-picker-tracking-${palette}`, {
       body: await page.screenshot({ animations: "disabled" }),
       contentType: "image/png",
+    })
+    await testInfo.attach(`project-picker-surface-${palette}`, {
+      body: JSON.stringify(surface, null, 2),
+      contentType: "application/json",
     })
   })
 }
@@ -511,19 +539,27 @@ for (const noSelection of [false, true]) {
     await expect(heading).toHaveCSS("direction", "rtl")
     await page.evaluate(() => document.fonts.ready)
     // Arabic has no Home translation yet. English fallback remains an isolated sentence inside the RTL layout.
-    const punctuation = await heading.locator("span").evaluate((element) => {
-      const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
-      const text = walker.nextNode()!
-      const end = text.textContent!.length
-      const previous = document.createRange()
-      previous.setStart(text, end - 2)
-      previous.setEnd(text, end - 1)
-      const period = document.createRange()
-      period.setStart(text, end - 1)
-      period.setEnd(text, end)
-      return { previous: previous.getBoundingClientRect().right, period: period.getBoundingClientRect().left }
-    })
-    expect(punctuation.period).toBeGreaterThanOrEqual(punctuation.previous - 0.5)
+    const sentences = [heading.locator("span")]
+    if (noSelection) {
+      const empty = page.locator('[data-component="orchestra-kpis-empty"] .home-status')
+      await expect(empty).toHaveText("Choose a project to see what its agents shipped.")
+      sentences.push(empty)
+    }
+    for (const sentence of sentences) {
+      const punctuation = await sentence.evaluate((element) => {
+        const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
+        const text = walker.nextNode()!
+        const end = text.textContent!.length
+        const previous = document.createRange()
+        previous.setStart(text, end - 2)
+        previous.setEnd(text, end - 1)
+        const period = document.createRange()
+        period.setStart(text, end - 1)
+        period.setEnd(text, end)
+        return { previous: previous.getBoundingClientRect().right, period: period.getBoundingClientRect().left }
+      })
+      expect(punctuation.period).toBeGreaterThanOrEqual(punctuation.previous - 0.5)
+    }
     await testInfo.attach(`home-rtl-${noSelection ? "empty" : "populated"}`, {
       body: await page.screenshot({ animations: "disabled" }),
       contentType: "image/png",
@@ -658,6 +694,7 @@ async function setup(
   page: Page,
   input: {
     scheme?: "dark" | "light"
+    palette?: string
     locale?: "en" | "de" | "br" | "ar"
     gate?: Promise<void>
     finished?: () => void
@@ -683,10 +720,11 @@ async function setup(
     sessionStatus: { ses_recorded_001: { type: "busy" } },
   })
   await page.addInitScript(
-    ({ directory, serverA, serverB, secondServer, secondDirectory, noSelection, scheme, locale }) => {
+    ({ directory, serverA, serverB, secondServer, secondDirectory, noSelection, scheme, palette, locale }) => {
       localStorage.setItem("settings.v3", JSON.stringify({ general: { shouldDisplayTabsToast: false } }))
       localStorage.setItem("orchestra-theme-id", "oc-2")
       localStorage.setItem("orchestra-color-scheme", scheme)
+      localStorage.setItem("orchestra-palette", palette)
       localStorage.setItem("orchestra.global.dat:language", JSON.stringify({ locale }))
       localStorage.setItem(
         "orchestra.global.dat:server",
@@ -714,6 +752,7 @@ async function setup(
       secondDirectory: input.secondDirectory,
       noSelection: input.noSelection,
       scheme: input.scheme ?? "dark",
+      palette: input.palette ?? input.scheme ?? "dark",
       locale: input.locale ?? "en",
     },
   )

@@ -224,6 +224,8 @@ const getBase = (appId: string): Configuration => ({
   },
   dmg: {
     sign: true,
+    // The release job staples the distribution DMG after packaging. Only the ZIP feeds Squirrel.Mac.
+    writeUpdateInfo: process.env.ORCHESTRA_MAC_SIGNED !== "true",
   },
   protocols: {
     name: "HuGR Orchestra",

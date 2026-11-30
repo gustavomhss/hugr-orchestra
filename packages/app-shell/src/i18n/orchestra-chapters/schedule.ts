@@ -149,7 +149,7 @@ export const SCHEDULE_COPY_BR: Record<keyof typeof SCHEDULE_COPY, string> = {
   "orchestra.schedule.error.past": "Escolha um horário futuro.",
   "orchestra.schedule.pending": "Aplicando…",
   "orchestra.schedule.confirm.title": "Remover {{name}}?",
-  "orchestra.schedule.confirm.subtitle": "A configuração dele é removida deste projeto.",
+  "orchestra.schedule.confirm.subtitle": "A configuração da tarefa é removida deste projeto.",
   "orchestra.schedule.confirm.detail": "Isto remove a tarefa de {{profile}}.",
   "orchestra.schedule.confirm.submit": "Remover tarefa",
   "orchestra.schedule.agents.title": "Criadas por agentes",

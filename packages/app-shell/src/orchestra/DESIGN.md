@@ -139,6 +139,9 @@ these. The legacy `--v2-*`, `--text-*`, `--surface-*` and `--border-*` names are
 - Selected blue indicators use `--mx-blue` with `--mx-on-blue`, not the primary button's white label.
   Dark schemes use dark ink on the lighter blue; Light uses white ink on the darker blue. Atlas step/chapter
   markers and Board shipped-count bars share this pair.
+- Warning and success fills use `--mx-on-warm` and `--mx-on-good`. Their base ink is `#111922` in Dark and
+  white in Light; generated palettes qualify each pair against its own fill. Surface tokens such as `--mx-modal`
+  never double as text ink: the generator must preserve their surface role.
 
 ### 4.3 Palettes
 
@@ -152,6 +155,8 @@ fails if a palette cannot hold AA.
   primaries preserve the white label and adjust the fill's lightness to AA without changing its hue family.
   Hover uses the border/focus treatment, preserving the measured text/fill pair; a whole-button brightness filter
   would also transform the label and invalidate that contract.
+- Modal headings, labels and copy use `--mx-strong`/`--mx-dim` qualified over the opaque modal and its composited
+  field fill as well as the panel glass. A pale modal with light text must fail even if its primary button passes.
 - `PALETTE_SOURCES` covers Relay, Actions and Atlas as well as the shell and chapter kit. A new color-bearing
   stylesheet belongs in that manifest. Atlas defines its surface, syntax, LLM, selected-ink and shadow roles in
   the base scope; light rules only override values that actually differ. Warning ink follows `--orchestra-warm`.
@@ -274,8 +279,8 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   14px), so the eyebrow lands at the same height (117px in the dev app) with or without it.
   Actions' local view has one **Local pipelines** header. Remote workflow browsing, runs, Guardrails, resources
   and settings remain in its rail; the remote Actions masthead and provider controls return when a remote view opens.
-  Home's two title lines each isolate their content direction, so fallback English punctuation stays attached in
-  RTL layouts. Token rankings name token usage, and per-model quantities show the token unit.
+  Home's two title lines and its empty-state sentence isolate their content direction, so fallback English
+  punctuation stays attached in RTL layouts. Token rankings name token usage, and per-model quantities show the token unit.
   Chapters that build their own page (Settings, Workspaces, Agents, the CI/CD library) use the same kit markup:
   `header.mx-heading` holding a `div` with `.mx-eyebrow`, the h1 and the sentence, then the action. The eyebrow
   appears once per view: a breadcrumb shows only on contextual pages, never above a chapter's own eyebrow.

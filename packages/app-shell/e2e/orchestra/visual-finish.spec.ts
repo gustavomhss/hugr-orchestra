@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
-import { contrast, parseColor } from "../../src/orchestra/palette/color"
+import { contrast, over, parseColor } from "../../src/orchestra/palette/color"
 import { setup, openSchedule } from "./chapter-schedule.fixture"
 import { setupInboxRecovery } from "./inbox-recovery.fixture"
 import { boardFixture, json, server, setupApp, setupAtlas } from "./visual-finish.fixture"
@@ -36,6 +36,30 @@ async function capture(page: Page, name: string, measured?: unknown) {
     await test
       .info()
       .attach(`${name}-computed`, { body: JSON.stringify(measured, null, 2), contentType: "application/json" })
+}
+
+async function dialogText(dialog: Locator) {
+  const measured = await dialog.evaluate((element) => ({
+    background: getComputedStyle(element).backgroundColor,
+    samples: Array.from(
+      element.querySelectorAll("h2, .mx-dialog-head p, .mx-field > span, input, textarea, select"),
+    ).map((item) => {
+      const css = getComputedStyle(item)
+      return { element: item.tagName, text: item.textContent, color: css.color, background: css.backgroundColor }
+    }),
+  }))
+  const surface = parseColor(measured.background)!
+  expect(surface.a).toBe(1)
+  expect(measured.samples.length).toBeGreaterThanOrEqual(6)
+  return measured.samples.map((sample) => {
+    const foreground = parseColor(sample.color)!
+    const background = over(parseColor(sample.background)!, surface)
+    const ratio = contrast(foreground, background)
+    expect(ratio, `${sample.element} ${sample.text}: ${sample.color} on ${measured.background}`).toBeGreaterThanOrEqual(
+      4.5,
+    )
+    return { ...sample, composed: background, ratio }
+  })
 }
 
 for (const [palette, scheme] of [
@@ -109,8 +133,11 @@ for (const [palette, scheme] of [
   ["Nord", "dark"],
   ["Light", "light"],
   ["Dark", "dark"],
+  ["Gruvbox", "dark"],
+  ["AMOLED", "dark"],
+  ["Graphite", "dark"],
 ] as const) {
-  test(`primary action holds AA on ${palette}`, async ({ page }) => {
+  test(`primary action and modal text hold AA on ${palette}`, async ({ page }) => {
     await setup(page, { scheme })
     await page.goto("/orchestra/settings?section=general")
     const picker = page.locator('[data-mx-page="settings"]').getByRole("radiogroup", { name: "Theme", exact: true })
@@ -129,6 +156,10 @@ for (const [palette, scheme] of [
     await dialog.getByLabel("What to run", { exact: true }).fill("Review release changes.")
     const primary = dialog.getByRole("button", { name: "Schedule", exact: true })
     await expect(primary).toBeEnabled()
+    await test.info().attach(`primary-${palette.toLowerCase()}-modal-computed`, {
+      body: JSON.stringify(await dialogText(dialog), null, 2),
+      contentType: "application/json",
+    })
     await capture(page, `primary-${palette.toLowerCase()}`, await filledText(primary))
     await primary.hover()
     await capture(page, `primary-${palette.toLowerCase()}-hover`, await filledText(primary))
@@ -136,6 +167,8 @@ for (const [palette, scheme] of [
     await capture(page, `primary-${palette.toLowerCase()}-pressed`, await filledText(primary))
     await page.mouse.move(0, 0)
     await page.mouse.up()
+    // The press is released outside to avoid submitting; clear the text selection made by that drag.
+    await page.evaluate(() => getSelection()?.removeAllRanges())
     await page.keyboard.press("Tab")
     await primary.focus()
     await expect(primary).toHaveCSS("outline-style", "solid")
@@ -324,6 +357,25 @@ test("Atlas unit file graph repaints its labels without resetting its zoom", asy
   await map.scrollIntoViewIfNeeded()
   await capture(page, "atlas-unit-map-live-theme", await canvasInk(canvas))
 })
+
+for (const copy of [
+  { locale: "en", summary: "3 units · 4 facts · 1 dependency link", map: "Map", files: "1 file" },
+  { locale: "br", summary: "3 unidades · 4 fatos · 1 link de dependência", map: "Mapa", files: "1 arquivo" },
+]) {
+  test(`Atlas count labels use the singular in ${copy.locale}`, async ({ page }) => {
+    await setupAtlas(page, "light", "light", copy.locale)
+    await page.goto("/orchestra/atlas/explore")
+    await expect(page.locator(".atlas-main").getByText(copy.summary, { exact: true })).toBeVisible()
+    await capture(page, `atlas-counts-${copy.locale}`)
+    await page.goto("/orchestra/atlas/unit/packages%2Fa")
+    const map = page
+      .locator("details.at-acc")
+      .filter({ has: page.locator("summary strong").filter({ hasText: new RegExp(`^${copy.map}$`) }) })
+    await expect(map.locator(":scope > summary")).toContainText(copy.files)
+    await map.scrollIntoViewIfNeeded()
+    await capture(page, `atlas-file-count-${copy.locale}`)
+  })
+}
 
 for (const scheme of ["dark", "light"] as const) {
   test(`tracking tokens remain valid and the live session title does not clip in ${scheme}`, async ({ page }) => {

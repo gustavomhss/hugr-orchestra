@@ -76,6 +76,8 @@ const CODE_SOURCE = "code"
 const FILLED_TEXT = new Map([
   ["--mx-primary-text", "--mx-primary"],
   ["--mx-on-blue", "--mx-blue"],
+  ["--mx-on-warm", "--orchestra-warm"],
+  ["--mx-on-good", "--mx-good"],
 ])
 
 export type Source = { path: string; nodes: CssNode[] }
@@ -153,11 +155,14 @@ export function buildPalette(definition: PaletteDefinition, sources: Source[]) {
       ratio: contrast(primary, primaryText),
     })
   table.set("--mx-primary", formatColor(primaryFill ?? primary))
-  const blue = rgba(table.get("--mx-blue")!)
-  table.set("--mx-blue", formatColor(floor(blue, surfaces(table).panel) ?? blue))
+  const fills = ["--mx-blue", "--orchestra-warm", "--mx-good"]
+  for (const name of fills) {
+    const color = rgba(table.get(name)!)
+    table.set(name, formatColor(floor(color, surfaces(table).panel) ?? color))
+  }
   const reader = textReader(sources, table)
   const map = (property: string, value: string) =>
-    property === "--mx-primary" || property === "--mx-blue" ? table.get(property)! : recolor(property, value)
+    property === "--mx-primary" || fills.includes(property) ? table.get(property)! : recolor(property, value)
   const tokens = colorTokens(nodes)
   const rules = (source: Source) =>
     paletteRules(source.nodes, {
@@ -325,6 +330,9 @@ function unboost(nodes: CssNode[]): CssNode[] {
 /** Decides which declarations are text colors and which surfaces each one is measured on. */
 function textReader(sources: Source[], table: Map<string, string>) {
   const glass = surfaces(table)
+  const modal = colors(table.get("--mx-modal") ?? "")[0]
+  const field = colors(table.get("--mx-raised") ?? "")[0]
+  const dialog = modal ? [modal, ...(field ? [over(field, modal)] : [])] : []
   const used = new Set<string>()
   const visit = (nodes: CssNode[]) =>
     nodes.forEach((node) => {
@@ -343,6 +351,7 @@ function textReader(sources: Source[], table: Map<string, string>) {
       if (token && !used.has(declaration.property) && !ROLE_TOKENS.has(declaration.property)) return
       if (!token && declaration.property !== "color") return
       const panel = SESSION_SOURCES.has(source) ? glass.session : glass.panel
+      if (declaration.property === "--mx-strong" || declaration.property === "--mx-dim") return [...panel, ...dialog]
       // Text on its own fill (a pill, a selected segment) is measured on that fill over the glass.
       const background = token
         ? undefined

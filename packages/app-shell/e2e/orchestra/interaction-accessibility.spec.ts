@@ -90,6 +90,7 @@ test("Hook condition typing keeps the same input, cursor and complete saved valu
     expect(await other.evaluate((current, before) => current === before, otherOriginal)).toBe(true)
   }
   await expect(editor.locator('[role="status"][data-save]')).toHaveAttribute("data-save", "saved")
+  await expect(editor.locator('[role="status"][data-save]')).toHaveText("Saved")
   await expect
     .poll(() => {
       const document = state.documents.find((item) => item.id === "ask-shell")
@@ -101,6 +102,8 @@ test("Hook condition typing keeps the same input, cursor and complete saved valu
   expect(await other.evaluate((current, before) => current === before, otherOriginal)).toBe(true)
   await expect(other).toHaveValue("rm -rf *")
   await page.reload()
+  // setupRelay seeds the canvas on every document load, including reloads.
+  await editor.getByRole("button", { name: "List", exact: true }).click()
   await expect(pattern).toHaveValue("git push --force-with-lease")
   await expect(rule.getByRole("textbox", { name: "Matches", exact: true })).toHaveCount(2)
   await expect(other).toHaveValue("rm -rf *")

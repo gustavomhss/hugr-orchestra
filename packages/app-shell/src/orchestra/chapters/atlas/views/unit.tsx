@@ -313,7 +313,7 @@ function UnitPage(props: AtlasViewProps & { path: string }) {
           icon="graph"
           title={language.t("orchestra.atlas.unit.map")}
           purpose={language.t("orchestra.atlas.unit.map.purpose")}
-          summary={language.t("orchestra.atlas.unit.map.files", { count: props.model.fileGraph(path).files.length })}
+          summary={language.plural("orchestra.atlas.unit.map.files", props.model.fileGraph(path).files.length)}
         >
           <UnitMap model={props.model} path={path} />
         </Acc>

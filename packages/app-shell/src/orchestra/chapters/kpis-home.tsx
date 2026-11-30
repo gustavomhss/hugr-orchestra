@@ -88,7 +88,9 @@ function ChooseProjectHome(props: { home: HomeController }) {
             </h1>
           </div>
         </header>
-        <p class="home-status">{language.t("orchestra.home.empty")}</p>
+        <p class="home-status">
+          <bdi>{language.t("orchestra.home.empty")}</bdi>
+        </p>
         <Show when={props.home.server.focused()}>
           {(conn) => (
             <button type="button" class="mx-btn primary mt-3" onClick={() => props.home.project.choose(conn())}>

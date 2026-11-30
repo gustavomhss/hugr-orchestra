@@ -17,6 +17,10 @@ on:
         description: Sign and notarize with the release environment's secrets
         type: boolean
         default: false
+      sign_macos:
+        description: Sign and notarize macOS only with the Apple release credentials
+        type: boolean
+        default: false
       publish:
         description: Deprecated; publish=true refuses. Use release-promote with approved dry-run artifacts.
         type: boolean
@@ -178,7 +182,7 @@ jobs:
     needs: [plan, windows-cli, models]
     runs-on: ${{ matrix.host }}
     # Only a signed build reads the release environment's secrets.
-    environment: ${{ inputs.sign == true && 'release' || '' }}
+    environment: ${{ (inputs.sign == true || (inputs.sign_macos == true && matrix.os == 'mac')) && 'release' || '' }}
     timeout-minutes: 120
     permissions:
       contents: read
@@ -195,16 +199,16 @@ jobs:
     env:
       ORCHESTRA_RELEASE_BUILD: "1"
       MODELS_DEV_API_SHA256: ${{ needs.models.outputs.sha256 }}
-      SIGN: ${{ inputs.sign == true }}
+      SIGN: ${{ inputs.sign == true || (inputs.sign_macos == true && matrix.os == 'mac') }}
       ORCHESTRA_CHANNEL: prod
       ORCHESTRA_VERSION: ${{ inputs.version }}
       # Read by electron.vite.config.ts into the app: only a signed macOS build installs updates in place.
-      ORCHESTRA_MAC_SIGNED: ${{ inputs.sign == true && matrix.os == 'mac' && 'true' || 'false' }}
+      ORCHESTRA_MAC_SIGNED: ${{ matrix.os == 'mac' && (inputs.sign == true || inputs.sign_macos == true) && 'true' || 'false' }}
       # sign=false: electron-builder.config.ts drops identity, notarization and Windows signing.
-      ORCHESTRA_DESKTOP_UNSIGNED: ${{ inputs.sign != true && '1' || '' }}
-      CSC_IDENTITY_AUTO_DISCOVERY: ${{ inputs.sign != true && 'false' || 'true' }}
+      ORCHESTRA_DESKTOP_UNSIGNED: ${{ !(inputs.sign == true || (inputs.sign_macos == true && matrix.os == 'mac')) && '1' || '' }}
+      CSC_IDENTITY_AUTO_DISCOVERY: ${{ (inputs.sign == true || (inputs.sign_macos == true && matrix.os == 'mac')) && 'true' || 'false' }}
       # sign=true: scripts/sign-windows.ps1 fails instead of skipping when signing is not configured.
-      ORCHESTRA_REQUIRE_SIGNING: ${{ inputs.sign == true && '1' || '' }}
+      ORCHESTRA_REQUIRE_SIGNING: ${{ (inputs.sign == true || (inputs.sign_macos == true && matrix.os == 'mac')) && '1' || '' }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:

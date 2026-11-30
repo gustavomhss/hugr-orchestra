@@ -24,14 +24,14 @@ export function json(route: Route, body: unknown, status = 200) {
   })
 }
 
-export async function setupApp(page: Page, scheme: "dark" | "light", palette = scheme as string) {
+export async function setupApp(page: Page, scheme: "dark" | "light", palette = scheme as string, locale = "en") {
   await page.addInitScript(
-    ({ server, directory, scheme, palette }) => {
+    ({ server, directory, scheme, palette, locale }) => {
       localStorage.setItem(
         "settings.v3",
         JSON.stringify({ general: { newLayoutDesigns: true, shouldDisplayTabsToast: false } }),
       )
-      localStorage.setItem("language.v1", JSON.stringify({ locale: "en" }))
+      localStorage.setItem("orchestra.global.dat:language", JSON.stringify({ locale }))
       localStorage.setItem("orchestra-theme-id", "oc-2")
       localStorage.setItem("orchestra-color-scheme", scheme)
       localStorage.setItem("orchestra-palette", palette)
@@ -45,7 +45,7 @@ export async function setupApp(page: Page, scheme: "dark" | "light", palette = s
         JSON.stringify({ home: { selection: { server, directory } } }),
       )
     },
-    { server, directory, scheme, palette },
+    { server, directory, scheme, palette, locale },
   )
   await mockOrchestraServer(page, {
     directory,
@@ -56,8 +56,8 @@ export async function setupApp(page: Page, scheme: "dark" | "light", palette = s
   })
 }
 
-export async function setupAtlas(page: Page, scheme: "dark" | "light", palette = scheme as string) {
-  await setupApp(page, scheme, palette)
+export async function setupAtlas(page: Page, scheme: "dark" | "light", palette = scheme as string, locale = "en") {
+  await setupApp(page, scheme, palette, locale)
   const snapshot = atlasFixture()
   await page.route(
     (url) => url.origin === server && url.pathname.startsWith("/api/atlas/"),
