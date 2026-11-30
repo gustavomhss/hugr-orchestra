@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: d2d6901a5d543189e0fe11e817d1ec66d079e10c
+          ref: 4b6657e0e34f2fbf9d07a053279b4c4f16fdc30a
           fetch-depth: 0
           persist-credentials: false
       - uses: ./.github/actions/setup-bun
@@ -38,8 +38,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = d2d6901a5d543189e0fe11e817d1ec66d079e10c
-          test "$(git rev-parse 'HEAD^{tree}')" = d59a670cdec874a10b8506d84f9352b1ccdd85ef
+          test "$(git rev-parse HEAD)" = 4b6657e0e34f2fbf9d07a053279b4c4f16fdc30a
+          test "$(git rev-parse 'HEAD^{tree}')" = d43b2f9d73778b993ee7c06cecf694d428b37609
           test -z "$(git status --porcelain --untracked-files=all)"
           job=$(gh api "/repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" |
             jq -er --arg runner "$RUNNER_NAME" '[.jobs[] | select(.runner_name==$runner and .runner_group_name=="GitHub Actions" and .name=="qualify" and .status=="in_progress" and (.labels|index("ubuntu-24.04")))] | select(length==1) | .[0].id')
@@ -68,8 +68,8 @@ jobs:
           git=lambda *args:subprocess.check_output(['git',*args])
           head=git('rev-parse','HEAD').decode().strip()
           tree=git('rev-parse','HEAD^{tree}').decode().strip()
-          assert head=='d2d6901a5d543189e0fe11e817d1ec66d079e10c'
-          assert tree=='d59a670cdec874a10b8506d84f9352b1ccdd85ef'
+          assert head=='4b6657e0e34f2fbf9d07a053279b4c4f16fdc30a'
+          assert tree=='d43b2f9d73778b993ee7c06cecf694d428b37609'
           assert not git('status','--porcelain','--untracked-files=all')
           entries=git('ls-tree','-r','-z','HEAD')
           count=total=0
@@ -114,17 +114,17 @@ jobs:
               'originalSource':'e1efeec56ffc06ecfadfd902911f1a42d6de13fd','originalTest':'58d6e3c06a221e6ff4cdde12e36c7f2bdaa92e17',
               'guardBase':'d9785b747627c52e97b7647e94872973fb840c80','worktree':git('rev-parse','--show-toplevel')}))
           PYTHON
-          git fetch --no-tags origin 57357a6a666579984e53fa273b1cd19fc39737be
-          bash modules/maestro/coordination/test/fixture/verify-sol-materialization-case.sh "$manifest" 57357a6a666579984e53fa273b1cd19fc39737be
+          preceding=$(git rev-parse HEAD^)
+          bash modules/maestro/coordination/test/fixture/verify-sol-materialization-case.sh "$manifest" "$preceding"
       - name: Reject missing materialization receipt controls
         run: bash modules/maestro/coordination/test/fixture/verify-sol-materialization-receipt-control.sh
       - name: Refuse raw original-file drift before opening either store
         run: |
           set -euo pipefail
-          git fetch --no-tags origin 0cb3db52377ed5f05a3de5ac66648db95347e06a
-          bash modules/maestro/coordination/test/fixture/verify-sol-materialization-raw-blobs.sh "$PWD" "$SOL_RUNTIME_PIN" "$PWD" 0cb3db52377ed5f05a3de5ac66648db95347e06a 7641b0075e234c2d7f3713d7675e675dfc8edf38 evt_maestro_plan_revision_cf547db2af933c50b38581252c9d40d429090e0a36f65a1d8b7a5c161c836daf ses_ddcdd167effe1eV28PIu3oGtEJ
+          git fetch --no-tags origin e278d7b3bb3d038b500e0a52cc413894f776c242
+          bash modules/maestro/coordination/test/fixture/verify-sol-materialization-raw-blobs.sh "$PWD" "$SOL_RUNTIME_PIN" "$PWD" e278d7b3bb3d038b500e0a52cc413894f776c242 2c978cc5085228cfe3df11927fcc0bf190cef004 evt_maestro_plan_revision_f2e4aea9da4a017fd30843954b89531cb8b48824c3577cc5607d2d99289aa467 ses_ddcdd167effe1eV28PIu3oGtEJ
         env:
-          SOL_RUNTIME_PIN: d2d6901a5d543189e0fe11e817d1ec66d079e10c
+          SOL_RUNTIME_PIN: 4b6657e0e34f2fbf9d07a053279b4c4f16fdc30a
       - name: Verify exact diagnostic script on original baseline
         if: ${{ !cancelled() }}
         shell: bash
@@ -165,7 +165,7 @@ jobs:
           '
           test_status=0
           bun test ./test/v2-workflow-hosted-resume.test.ts --timeout 150000 || test_status=1
-          bun test ./test/v2-workflow-catalog.test.ts ./test/v2-workflow-receipt-custody.test.ts ./test/v2-workflow-approval-hosted.test.ts ./test/v2-workflow-approval-authority.test.ts ./test/v2-atlas-closure.test.ts ./test/v2-workflow-code-review-request.test.ts ./test/lucy-governed-round.test.ts ./test/v2-hosted-plan-proof.test.ts --timeout 150000 || test_status=1
+          bun test ./test/v2-workflow-catalog.test.ts ./test/v2-workflow-receipt-custody.test.ts ./test/v2-workflow-approval-registered.test.ts ./test/v2-workflow-approval-hosted.test.ts ./test/v2-workflow-approval-authority.test.ts ./test/v2-atlas-closure.test.ts ./test/v2-workflow-code-review-request.test.ts ./test/lucy-governed-round.test.ts ./test/v2-hosted-plan-proof.test.ts --timeout 150000 || test_status=1
           cd ../../relay
           bun test ./test/arm-guarantees.test.ts --timeout 150000 || test_status=1
           exit "$test_status"
