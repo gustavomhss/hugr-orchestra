@@ -3,15 +3,15 @@ import { createHash, randomUUID } from "node:crypto"
 import { lstat, mkdir, mkdtemp, readFile, realpath, rename, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"
-import { PackagedSkills } from "@orchestra/core/packaged-skills"
 import { ConfigMarkdown } from "@orchestra/core/config/markdown"
 import { ROOT } from "@orchestra/omni-campaign/lib"
-import { packagedSkills } from "../../../cli/script/packaged-skills"
 import { nativeCliTarget, omniCompanions, signatureCheck } from "../../src/main/cli-artifacts"
 import { installCliArtifact } from "../../src/main/cli-install"
 import { logs, provenance } from "./build"
 
 if (!process.env.CI || !process.env.GITHUB_RUN_ID) throw new Error("Lucy packaging proof requires hosted CI")
+const packagedDigest = process.env.ORCHESTRA_CI_PACKAGED_SKILLS_SHA256
+if (!packagedDigest || !/^[a-f0-9]{64}$/.test(packagedDigest)) throw new Error("Expected the CLI build's packaged skill digest")
 const manifest = provenance()
 const target = nativeCliTarget(process.platform, process.arch)
 const directory = path.join(manifest.resources, "cli")
@@ -66,7 +66,6 @@ try {
     return [name, { sha256, bodySha256: hash(ConfigMarkdown.parse(bytes.toString("utf8")).content) }] as const
   })))
   evidence.sources = sources
-  const packagedDigest = PackagedSkills.digest(await packagedSkills())
   // Eliminate checkout fallback for both runtime probes, including compiled imports with absolute build paths.
   await rename(authored, hidden)
   moved = true
