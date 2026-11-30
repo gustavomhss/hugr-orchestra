@@ -123,6 +123,19 @@ jobs:
             assert.match(refusal, /Owned CLI executable version differs from its manifest/)
             assert.equal(existsSync(rejectedDatabase), false)
             console.log("Packaged CLI refused a mismatched version before opening its database")
+            if (process.env.EXPECT_BUNDLED_CLI === "true") {
+              const file = join(evidence, "packaged-parser-proof.ts")
+              await Bun.write(file, "export function packagedParserProof() { return 1 }\n")
+              const parser = Bun.spawn([cliPath, "debug", "symbols", file], {
+                cwd: evidence, stdout: "pipe", stderr: "inherit", timeout: 90_000,
+              })
+              const [symbols, parseCode] = await Promise.all([new Response(parser.stdout).text(), parser.exited])
+              assert.equal(parseCode, 0)
+              const parsed = JSON.parse(symbols)
+              assert.equal(parsed.coverage.complete, true)
+              assert.ok(parsed.symbols.some((symbol: { name: string }) => symbol.name === "packagedParserProof"))
+              console.log("Bundled Mac CLI used the packaged tree-sitter binding")
+            }
             return versionMs
           }
           const desktopTemp = join(evidence, "desktop-tmp")
@@ -266,6 +279,9 @@ jobs:
                 const owned = mainLog.split(/\n(?=\[)/).find((entry) => /\[info\]\s+owned serve starting\b/.test(entry))
                 const packagedCli = join(build.resources, "cli", basename(binary.file))
                 assert.ok(owned?.includes(packagedCli) || owned?.includes(realpathSync(packagedCli)), "Owned server did not launch from the packaged CLI")
+                const cached = new Bun.Glob("orchestra-onboarding-*/desktop/cli")
+                for await (const path of cached.scan({ cwd: desktopTemp, onlyFiles: false }))
+                  assert.fail(`Owned Mac startup created a CLI cache directory: ${path}`)
               }
               const phaseMs = Object.fromEntries(mainLog.split("\n").flatMap((line) => {
                 const match = /^\[([^\]]+)\] \[info\]\s+(app starting|native app ready|owned sidecar acquisition started|sidecar connection started|v2 CLI executable resolved|owned serve starting|owned sidecar authenticated|server ready)\b/.exec(line)
