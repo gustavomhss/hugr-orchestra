@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test"
-import { createHash, generateKeyPairSync, sign } from "node:crypto"
-import { mkdir, readFile, rename, rm, stat, utimes, writeFile } from "node:fs/promises"
+import { createHash, generateKeyPairSync, sign, type KeyObject } from "node:crypto"
+import { mkdir, readdir, readFile, rename, rm, stat, utimes, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { isDeepStrictEqual } from "node:util"
 import { eq } from "drizzle-orm"
@@ -84,17 +84,23 @@ const judgeCriterion = "The candidate meets the authored quality bar."
 const model = ModelV2.Ref.make({ providerID: ProviderV2.ID.make("workflow-fixture"), id: ModelV2.ID.make("fixture") })
 const backend = AgentV2.ID.make("backend")
 
+type ChallengeIsolation = {
+  readonly key: { publicKey: KeyObject; privateKey: KeyObject }
+  first?: { childID: string; tree: string; head: string; challenge: string; digest: string; envelope: Uint8Array }
+}
+
 // The fixture seeds the authorized boundary, then runs the real Task tool, Session runner, arm, hosted proof reader,
 // and package verifier. It does not use a real account, customer repository, or approval.
 const fixture = Effect.fn("HostedResumeFixture")(function* (
   root: string,
   mode: "resume" | "guard-failure" | "typecheck-failure" | "competing" | "c-withdrawn" | "approval-withdrawn" |
-    "pinned-guard" | "guard-bootstrap" = "resume",
+    "pinned-guard" | "guard-bootstrap" | "challenge-isolation" | "retained-report-withdrawn" = "resume",
+  isolation?: ChallengeIsolation,
 ) {
   const directory = path.join(root, "repo")
   const receipts = path.join(root, "receipts")
   const usePublishedGuard = mode === "pinned-guard" || mode === "guard-bootstrap"
-  const key = generateKeyPairSync("ed25519")
+  const key = isolation?.key ?? generateKeyPairSync("ed25519")
   yield* Effect.promise(() => Promise.all([mkdir(directory), mkdir(receipts)]))
   const env = {
     ORCHESTRA_REVIEW_CI_DIRECTORY: receipts,
@@ -104,6 +110,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     ORCHESTRA_REVIEW_CI_DIFF_ORDER_FILE: "/dev/null",
     ORCHESTRA_REVIEW_CI_GUARD_BASE: "",
     ORCHESTRA_REVIEW_CI_REPOSITORY: process.env.ORCHESTRA_REVIEW_CI_REPOSITORY ?? "",
+    ...(isolation ? { GIT_AUTHOR_DATE: "2026-01-01T00:00:00Z", GIT_COMMITTER_DATE: "2026-01-01T00:00:00Z" } : {}),
   }
   yield* Effect.acquireRelease(
     Effect.sync(() => {
@@ -128,6 +135,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
   }
   const publishedGuardResults: Array<{ readonly exitCode: number; readonly stdout: string }> = []
   const admission: { bind?: TaskGovernance.Interface["admit"] } = {}
+  const eventControl: { beforeCommitBoundary?: Effect.Effect<void> } = {}
   const providerControl: { beforeReply?: Effect.Effect<void> } = {}
   const gitControl: { afterRun?: (args: string[]) => Effect.Effect<void> } = {}
   const packageControl: { onAuthorize?: Effect.Effect<void> } = {}
@@ -198,11 +206,24 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
       run: (args, options) => git.run(args, options).pipe(Effect.tap(() => gitControl.afterRun?.(args) ?? Effect.void)),
     }))
   }))
+  const eventLayer = EventV2.node.implementation
+  if (!Layer.isLayer(eventLayer)) return yield* Effect.die("Event implementation is not a layer")
+  const eventsObserved = eventLayer.pipe(Layer.flatMap((context) => {
+    const events = Context.getUnsafe(context, EventV2.Service)
+    return Layer.succeed(EventV2.Service, EventV2.Service.of({
+      ...events,
+      transact: (effect, boundary) => Effect.suspend(() => {
+        const before = boundary ? eventControl.beforeCommitBoundary : undefined
+        return (before ?? Effect.void).pipe(Effect.andThen(events.transact(effect, boundary)))
+      }),
+    }))
+  }))
   const graph = AppNodeBuilder.build(LayerNode.group([
     Database.node, EventV2.node, SessionStore.node, LocationServiceMap.node, GitCli.node,
     SessionV2.node, SessionExecution.node, MaestroWorkflowHostV2.node,
   ]), [
     [Database.node, Database.layerFromPath(path.join(root, "session.sqlite"))],
+    [EventV2.node, { ...EventV2.node, implementation: eventsObserved }],
     [SessionExecution.node, SessionExecutionLocal.node],
     [Relay.node, { ...Relay.node, implementation: relayObserved }],
     [AppProcess.node, { ...AppProcess.node, implementation: processObserved }],
@@ -324,7 +345,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
       })
       draft.model.default.set(model.providerID, model.id)
     })
-    const authorizationID = EventV2.ID.make("evt_fixture_approved")
+    const authorizationID = EventV2.ID.make(isolation?.first ? "evt_fixture_approved_second" : "evt_fixture_approved")
     const child = yield* sessions.create({ id: GovernanceDispatchV2.childSessionID(authorizationID),
       agent: backend, parentID: parent.id, model, location: parent.location })
     const authoring = yield* AuthoringStore.open(relay.paths.root, parent.projectID)
@@ -594,6 +615,54 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     const verifiedPackages = () => database.db.select().from(EventV2.EventTable)
       .where(eq(EventV2.EventTable.type, EventV2.versionedType(definition.type, 2))).all().pipe(Effect.orDie)
     const arm = path.join(relay.paths.arms, token)
+    if (mode === "challenge-isolation") {
+      if (!isolation) return yield* Effect.die("Expected custody shared by both fixture holds")
+      const leaf = path.join(receipts, `${result.tree}.json`)
+      const first = isolation.first
+      if (first) {
+        expect(child.id).not.toBe(first.childID)
+        expect(result.tree).toBe(first.tree)
+        expect(head).toBe(first.head)
+        expect(hold.challenge).toMatch(/^[a-f0-9]{32}$/)
+        expect(hold.challenge).not.toBe(first.challenge)
+        yield* Effect.promise(() => writeFile(leaf, first.envelope))
+        yield* recordReview("code", codeArtifact, first.digest)
+        yield* verifyHeld("other_tasks_signed_c", "WORKFLOW_HOSTED_C_CHALLENGE_MISMATCH")
+        expect(yield* verifiedPackages()).toHaveLength(0)
+      }
+      const review = yield* supplyC(hold.challenge, testCases)
+      if (!first) {
+        const digest = review.data.hostedChecksDigest
+        if (!digest) return yield* Effect.die("Expected the signed C digest in the durable approval")
+        expect(hold.challenge).toMatch(/^[a-f0-9]{32}$/)
+        isolation.first = { childID: child.id, tree: result.tree, head, challenge: hold.challenge, digest,
+          envelope: yield* Effect.promise(() => readFile(leaf)) }
+      }
+      const settled = yield* invoke("own_challenge_c")
+      expect(settled.result.type).not.toBe("error")
+      expect(Schema.decodeUnknownSync(TaskTool.Output)(settled.output?.structured)).toMatchObject({
+        sessionID: child.id, text: workerReply,
+      })
+      expect((yield* current()).state).toBe("complete")
+      expect(yield* verifiedPackages()).toHaveLength(1)
+      return
+    }
+    if (mode === "retained-report-withdrawn") {
+      yield* supplyC(hold.challenge, testCases)
+      packageControl.onAuthorize = Effect.sync(() => {
+        eventControl.beforeCommitBoundary = WorkflowReceiptCustody.hold(directory, Effect.promise(async () => {
+          delete eventControl.beforeCommitBoundary
+          const reports = (await readdir(receipts)).filter((file) => /^package-report-[a-f0-9]{64}\.xml$/.test(file))
+          expect(reports).toHaveLength(1)
+          await rename(path.join(receipts, reports[0]!), path.join(root, "withdrawn-initial-report.xml"))
+        })).pipe(Effect.orDie)
+      })
+      yield* expectResumeHold("report_withdrawn_before_first_append", "WORKFLOW_PACKAGE_PROOF_REPORT_UNAVAILABLE")
+      expect(yield* Effect.promise(async () => (await stat(path.join(root, "withdrawn-initial-report.xml"))).isFile())).toBe(true)
+      yield* expectUnadvanced(1)
+      expect(yield* verifiedPackages()).toHaveLength(0)
+      return
+    }
     if (usePublishedGuard) {
       yield* supplyC(hold.challenge, testCases)
       const settled = yield* invoke(mode)
@@ -922,6 +991,26 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
 test.skipIf(!actionsLinux)("hosted Task preserves the held reply across invalid evidence and settles exactly once with valid C", async () => {
   expectSpawn(import.meta.path)
   await Effect.runPromise(Effect.scoped(Effect.flatMap(worktree, (root) => fixture(root))))
+}, 120_000)
+
+test.skipIf(!actionsLinux)("a second native hold on the same tree rejects the first hold's signed C", async () => {
+  expectSpawn(import.meta.path)
+  await Effect.runPromise(Effect.scoped(Effect.gen(function* () {
+    const root = yield* worktree
+    const isolation = { key: generateKeyPairSync("ed25519") }
+    yield* Effect.scoped(fixture(root, "challenge-isolation", isolation))
+    // Use the same canonical checkout path and signing key with independent Task Sessions and custody state.
+    yield* Effect.promise(async () => {
+      await rm(root, { recursive: true, force: true })
+      await mkdir(root)
+    })
+    yield* Effect.scoped(fixture(root, "challenge-isolation", isolation))
+  })))
+}, 120_000)
+
+test.skipIf(!actionsLinux)("withdrawing retained JUnit before custody prevents the first durable package proof", async () => {
+  expectSpawn(import.meta.path)
+  await Effect.runPromise(Effect.scoped(Effect.flatMap(worktree, (root) => fixture(root, "retained-report-withdrawn"))))
 }, 120_000)
 
 test.skipIf(!actionsLinux)("valid hosted package reaches Relay but a failing repo guard suppresses its blocking judge", async () => {

@@ -327,9 +327,10 @@ const layer = Layer.effect(
                   reason: "WORKFLOW_HOSTED_PACKAGE_VERIFICATION_FAILED",
                   detail: verified.reason ?? verified.outcome.status,
                 })
+              const proof = verified.proof
               yield* WorkflowRecordsV2.recordPackageVerified(
                 { db: database.db, events },
-                { ...identity, ...verified.proof },
+                { ...identity, ...proof },
                 {
                   boundary: (transaction) => WorkflowReceiptCustody.hold(placement.host.directory, transaction),
                   verify: Effect.gen(function* () {
@@ -345,6 +346,8 @@ const layer = Layer.effect(
                     ))
                     yield* placement.verifyGit
                     yield* placement.verifyIndex()
+                    const worktree = yield* fs.realPath(placement.host.directory)
+                    yield* WorkflowSettlementV2.verifyRetainedPackage(fs, worktree, proof.reportSHA256)
                   }),
                 },
               )
