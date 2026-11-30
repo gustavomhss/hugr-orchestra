@@ -1264,7 +1264,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
         }),
         (writer) => Effect.sync(() => writer.close()),
       ) : undefined
-      const publishedBefore = publicationWriter ? yield* authoring.get(documentID) : undefined
+      const publishedBefore = yield* authoring.get(documentID)
       if (publishedGraph && (withdrawPublication || publicationWriter || rawAliasAfterGuard)) {
         processControl.afterGuard = Effect.gen(function* () {
           // The real terminal guard ran after the prepare rerun. Change only the selected boundary input.
