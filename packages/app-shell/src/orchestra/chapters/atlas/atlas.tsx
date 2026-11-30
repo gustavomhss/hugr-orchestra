@@ -26,6 +26,7 @@ import { num } from "./kit/format"
 import { createToaster, Toast } from "./kit/toast"
 import { AtlasSheetHost } from "./sheets/host"
 import { AtlasSetup } from "./views/setup"
+import { GenesisKnowledgeOnly } from "./views/genesis-knowledge"
 import { atlasInspector, atlasViews } from "./views"
 
 // The Atlas chapter (D7): the sub-navigation rail, the main view chosen by the URL, the fact inspector, the toast.
@@ -181,6 +182,12 @@ export default function AtlasPage(props: ChapterPageProps) {
                   <strong>{language.t("orchestra.atlas.frame.unavailable")}</strong>
                 </div>
               </div>
+            </Match>
+            <Match when={
+              controller.state.empty && (route().view === "overview" || route().view === "explore") &&
+              !genesisKnowledge.loading && genesisKnowledge()?.kind === "knowledge"
+            }>
+              <GenesisKnowledgeOnly />
             </Match>
             <Match when={controller.state.empty}>
               <div class="at-page narrow">

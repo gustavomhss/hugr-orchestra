@@ -109,7 +109,11 @@ export const AtlasGenesisKnowledge = Schema.Struct({
     body: AtlasGenesisDigest,
     authority: Schema.String,
     receipt: AtlasGenesisDigest,
-    reviews: Schema.Array(AtlasGenesisDigest),
+    reviews: Schema.Array(Schema.Struct({
+      hash: AtlasGenesisDigest,
+      reviewer: Schema.String,
+      provenance: Schema.String,
+    })),
     inputs: Schema.Array(Schema.Struct({ key: Schema.String, version: AtlasGenesisDigest })),
     evidence: Strings,
     gaps: Strings,

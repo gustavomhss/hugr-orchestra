@@ -62,7 +62,7 @@ export function GenesisKnowledgeResults(props: { query: string }) {
                 <details class="at-panel" onToggle={(event) => setOpen(event.currentTarget.open)}>
                   <summary>{document.title} · <code>{document.key}</code></summary>
                   <Show when={open()}>
-                    <div class="at-reasoning">
+                    <div class="at-reasoning" style={{ "overflow-wrap": "anywhere" }}>
                       <h4>{language.t("orchestra.atlas.genesis.knowledge.origin")}</h4>
                       <dl>
                         <dt>Genesis ROOT</dt><dd><code>{active.generation}</code></dd>
@@ -72,8 +72,17 @@ export function GenesisKnowledgeResults(props: { query: string }) {
                         <dt>Result</dt><dd><code>{document.result}</code></dd>
                         <dt>Body</dt><dd><code>{document.body}</code></dd>
                         <dt>Receipt</dt><dd><code>{document.receipt}</code></dd>
-                        <dt>Reviews</dt>
-                        <dd><For each={document.reviews}>{(review) => <div><code>{review}</code></div>}</For></dd>
+                        <dt>{language.t("orchestra.atlas.genesis.knowledge.reviews")}</dt>
+                        <dd>
+                          <For each={document.reviews}>
+                            {(review) => (
+                              <details>
+                                <summary>{review.reviewer} · <code>{review.hash}</code></summary>
+                                <p>{review.provenance}</p>
+                              </details>
+                            )}
+                          </For>
+                        </dd>
                       </dl>
                       <p>{document.authority}</p>
                       <ul><For each={document.evidence}>{(evidence) => <li>{evidence}</li>}</For></ul>
@@ -100,5 +109,28 @@ export function GenesisKnowledgeResults(props: { query: string }) {
         </section>
       )}
     </Show>
+  )
+}
+
+export function GenesisKnowledgeOnly() {
+  const atlas = useAtlas()
+  const language = useLanguage()
+  const query = () => atlas.route().query.q ?? ""
+  return (
+    <div class="at-page wide">
+      <Show when={atlas.route().view === "explore"} fallback={<GenesisKnowledgeStatus fallback={null} />}>
+        <h1>{language.t("orchestra.atlas.explore.title")}</h1>
+        <label class="at-search">
+          <input
+            type="search"
+            aria-label={language.t("orchestra.atlas.genesis.knowledge.search")}
+            placeholder={language.t("orchestra.atlas.genesis.knowledge.search")}
+            value={query()}
+            onInput={(event) => atlas.setQuery({ q: event.currentTarget.value }, true)}
+          />
+        </label>
+        <GenesisKnowledgeResults query={query().trim().toLowerCase()} />
+      </Show>
+    </div>
   )
 }

@@ -1,13 +1,13 @@
-import { createHash } from "node:crypto"
-import { lstat, readFile, realpath } from "node:fs/promises"
+import { realpath } from "node:fs/promises"
 import { basename, isAbsolute } from "node:path"
+import { readGenesisKnowledge } from "@orchestra/atlas-boundary/genesis-knowledge"
 import {
   AtlasGenesisDigest,
   AtlasGenesisScope,
   AtlasGenesisKnowledge,
   AtlasGenesisKnowledgeResult,
 } from "@orchestra/schema/atlas-screen"
-import { Effect, Schema } from "effect"
+import { Effect, Option, Schema } from "effect"
 import { ChildProcess } from "effect/unstable/process"
 import { Unavailable } from "./atlas"
 import { Flag } from "./flag/flag"
@@ -20,7 +20,6 @@ const Configuration = Schema.Struct({
   carrier: AbsolutePath,
   executable: AbsolutePath,
   request: AbsolutePath,
-  knowledge: Schema.optionalKey(Schema.Struct({ path: AbsolutePath, sha256: AtlasGenesisDigest })),
 })
 
 const Generation = Schema.Struct({
@@ -35,24 +34,23 @@ const Generation = Schema.Struct({
   })).check(Schema.isMinLength(5), Schema.isMaxLength(5)),
 })
 
+const decodeProject = Schema.decodeUnknownOption(Schema.Struct({ project: AbsolutePath }))
 const decodeConfiguration = Schema.decodeUnknownEffect(Configuration)
 const decodeGeneration = Schema.decodeUnknownEffect(Schema.fromJsonString(Generation))
 
 const configurationForProject = Effect.fn("Atlas.genesisConfiguration")(function* (project: string) {
   const configurationFile = Flag.ORCHESTRA_ATLAS_GENESIS_CONFIG
-  if (!configurationFile) return undefined
-  if (!isAbsolute(configurationFile)) return yield* new Unavailable({ message: "Invalid Genesis configuration path" })
-  const configuration = yield* Effect.tryPromise(() => Bun.file(configurationFile).json()).pipe(
-    Effect.flatMap(decodeConfiguration),
+  if (!configurationFile || !isAbsolute(configurationFile)) return undefined
+  const raw = yield* Effect.promise(() => Bun.file(configurationFile).json().catch(() => undefined))
+  const candidate = Option.getOrUndefined(decodeProject(raw))
+  if (!candidate) return undefined
+  const configuredProject = yield* Effect.promise(() => realpath(candidate.project).catch(() => undefined))
+  if (!configuredProject) return undefined
+  const requestedProject = yield* Effect.promise(() => realpath(project).catch(() => undefined))
+  if (configuredProject !== requestedProject) return undefined
+  return yield* decodeConfiguration(raw).pipe(
     Effect.mapError(() => new Unavailable({ message: "Invalid Genesis reader configuration" })),
   )
-  const configuredProject = yield* Effect.tryPromise(() => realpath(configuration.project)).pipe(
-    Effect.mapError(() => new Unavailable({ message: "Configured Genesis project is unavailable" })),
-  )
-  const requestedProject = yield* Effect.tryPromise(() => realpath(project)).pipe(
-    Effect.mapError(() => new Unavailable({ message: "Atlas project is unavailable" })),
-  )
-  return configuredProject === requestedProject ? configuration : undefined
 })
 
 const readGeneration = Effect.fn("Atlas.readGenesisGeneration")(function* (
@@ -87,44 +85,29 @@ const readGeneration = Effect.fn("Atlas.readGenesisGeneration")(function* (
   return generation
 })
 
-const decodeKnowledge = Schema.decodeUnknownSync(Schema.fromJsonString(AtlasGenesisKnowledge))
+const decodeRequest = Schema.decodeUnknownEffect(Schema.Struct({
+  mounts: Schema.Array(Schema.Struct({
+    root: AbsolutePath,
+    scope: AtlasGenesisScope,
+    manifest: AtlasGenesisDigest,
+  })).check(Schema.isMinLength(5), Schema.isMaxLength(5)),
+}))
+const decodeKnowledge = Schema.decodeUnknownEffect(AtlasGenesisKnowledge)
 
 export const readAtlasGenesisKnowledge = Effect.fn("Atlas.genesisKnowledge")(function* (
   project: string,
   processes: AppProcess.Interface,
 ): Effect.fn.Return<typeof AtlasGenesisKnowledgeResult.Type, Unavailable> {
   const configuration = yield* configurationForProject(project)
-  if (!configuration?.knowledge)
-    return { kind: "not-configured" }
+  if (!configuration) return { kind: "not-configured" }
 
-  const source = configuration.knowledge
-  const index = yield* Effect.tryPromise({
-    try: () => readKnowledgeIndex(source),
-    catch: () => new Unavailable({ message: "Genesis knowledge index failed verification" }),
-  })
+  const request = yield* Effect.tryPromise(() => Bun.file(configuration.request).json()).pipe(
+    Effect.flatMap(decodeRequest),
+    Effect.mapError(() => new Unavailable({ message: "Invalid Genesis generation request" })),
+  )
   const active = yield* readGeneration(configuration, processes)
-  if (index.generation !== active.generation || !matchesGeneration(index, active)) {
-    return yield* new Unavailable({ message: "Genesis knowledge index does not match the active generation" })
-  }
-  return index
+  return yield* Effect.tryPromise(() => readGenesisKnowledge(active.scopes, request.mounts)).pipe(
+    Effect.flatMap((documents) => decodeKnowledge({ kind: "knowledge", generation: active.generation, documents })),
+    Effect.mapError(() => new Unavailable({ message: "Genesis knowledge failed verification against the active generation" })),
+  )
 })
-
-async function readKnowledgeIndex(source: { path: string; sha256: string }) {
-  const metadata = await lstat(source.path)
-  if (!metadata.isFile() || metadata.size > 12_000_000) throw new Error("Invalid Genesis knowledge index file")
-  const bytes = await readFile(source.path)
-  if (bytes.length !== metadata.size || createHash("sha256").update(bytes).digest("hex") !== source.sha256)
-    throw new Error("Genesis knowledge index digest mismatch")
-  return decodeKnowledge(bytes.toString("utf8"))
-}
-
-function matchesGeneration(index: typeof AtlasGenesisKnowledge.Type, active: typeof Generation.Type) {
-  const activeScopes = new Map(active.scopes.map((scope) => [scope.scope, scope]))
-  if (new Set(index.documents.map((document) => JSON.stringify([document.scope, document.key]))).size !== index.documents.length ||
-      index.documents.some((document) => activeScopes.get(document.scope)?.manifest !== document.manifest)) return false
-  return active.scopes.every((scope) => {
-    const documents = index.documents.filter((document) => document.scope === scope.scope)
-    return documents.length === scope.artifacts &&
-      documents.some((document) => document.key === scope.entry && document.result === scope.result)
-  })
-}

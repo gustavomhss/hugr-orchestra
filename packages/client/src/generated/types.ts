@@ -5881,7 +5881,11 @@ export type AtlasGenesisKnowledgeOutput = {
           readonly body: string
           readonly authority: string
           readonly receipt: string
-          readonly reviews: ReadonlyArray<string>
+          readonly reviews: ReadonlyArray<{
+            readonly hash: string
+            readonly reviewer: string
+            readonly provenance: string
+          }>
           readonly inputs: ReadonlyArray<{ readonly key: string; readonly version: string }>
           readonly evidence: ReadonlyArray<string>
           readonly gaps: ReadonlyArray<string>
