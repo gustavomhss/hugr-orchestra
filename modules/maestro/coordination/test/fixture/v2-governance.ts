@@ -16,6 +16,7 @@ import { GitCli } from "@orchestra/core/git-cli"
 import { Location } from "@orchestra/core/location"
 import { Project } from "@orchestra/core/project"
 import { ProjectTable } from "@orchestra/core/project/sql"
+import { Relay } from "@orchestra/core/relay"
 import { ResearchAllowance } from "@orchestra/core/research/allowance"
 import { ResearchRecords } from "@orchestra/core/research/records"
 import { AbsolutePath } from "@orchestra/core/schema"
@@ -45,12 +46,12 @@ export const worktree = Effect.acquireRelease(
   (directory) => Effect.promise(() => rm(directory, { recursive: true, force: true })),
 )
 
-const placed = (directory: string) => [
+const placed = (directory: string, nativeDatabase = ":memory:") => [
   [Location.node, Layer.succeed(Location.Service, Location.Service.of({
     directory: AbsolutePath.make(directory),
     project: { id: Project.ID.global, directory: AbsolutePath.make(directory) },
   }))],
-  [Database.node, Database.layerFromPath(":memory:")],
+  [Database.node, Database.layerFromPath(nativeDatabase)],
 ] as const
 
 /**
@@ -107,10 +108,14 @@ export const researchLayer = (directory: string) =>
   )
 
 /**
- * The Location's Maestro tools, governance, write-roots ToolSafety and research inquiry context source over one
- * in-memory database, placed at `directory`, as the runner sees them; Config holds only `entries`.
+ * The Location's Maestro tools, governance, write-roots ToolSafety and research inquiry context source, as the runner
+ * sees them. The database is in memory by default. A restart fixture can supply the same database and data directory.
  */
-export const toolsLayer = (directory: string, entries: Config.Entry[] = []) =>
+export const toolsLayer = (
+  directory: string,
+  entries: Config.Entry[] = [],
+  storage: { readonly nativeDatabase?: string; readonly globalData?: string } = {},
+) =>
   AppNodeBuilder.build(
     LayerNode.group([
       MaestroToolsV2.node,
@@ -124,6 +129,7 @@ export const toolsLayer = (directory: string, entries: Config.Entry[] = []) =>
       Database.node,
       FSUtil.node,
       EventV2.node,
+      Relay.node,
       // The research tools' own services, exported so a test can charge, read or query them directly.
       Location.node,
       Config.node,
@@ -133,8 +139,10 @@ export const toolsLayer = (directory: string, entries: Config.Entry[] = []) =>
     ]),
     [
       [ToolSafety.node, WriteRootsV2.safetyNode],
-      ...placed(directory),
-      [Global.node, Layer.unwrap(worktree.pipe(Effect.map((data) => Global.layerWith({ data }))))],
+      ...placed(directory, storage.nativeDatabase),
+      [Global.node, storage.globalData
+        ? Global.layerWith({ data: storage.globalData })
+        : Layer.unwrap(worktree.pipe(Effect.map((data) => Global.layerWith({ data }))))],
       [ToolOutputStore.node, ToolOutputStore.nodeWithoutConfig],
       [Config.node, Layer.mock(Config.Service, { entries: () => Effect.succeed(entries) })],
       [SkillV2.node, Layer.mock(SkillV2.Service, { list: () => Effect.succeed([]) })],

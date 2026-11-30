@@ -3,26 +3,34 @@ import { createHash, generateKeyPairSync, sign } from "node:crypto"
 import { mkdir, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { and, eq } from "drizzle-orm"
-import { Effect, Layer } from "effect"
+import { DateTime, Effect, Layer, Schema } from "effect"
 import { AgentV2 } from "@orchestra/core/agent"
 import { Config } from "@orchestra/core/config"
 import { Database } from "@orchestra/core/database/database"
 import { EventV2 } from "@orchestra/core/event"
 import { FSUtil } from "@orchestra/core/fs-util"
 import { GitCli } from "@orchestra/core/git-cli"
+import { ModelV2 } from "@orchestra/core/model"
 import { Project } from "@orchestra/core/project"
+import { ProviderV2 } from "@orchestra/core/provider"
+import { Relay } from "@orchestra/core/relay"
 import { RelayWorkflowBinding } from "@orchestra/core/relay-workflow-binding"
 import { AuthoringGraph } from "@orchestra/relay/authoring/graph"
 import { AuthoringStore } from "@orchestra/relay/authoring/store"
 import { ReviewRouting } from "@orchestra/core/review/routing"
-import { SessionStore } from "@orchestra/core/session"
+import { SessionSchema, SessionStore } from "@orchestra/core/session"
 import { SessionMessage } from "@orchestra/core/session/message"
+import { SessionMessageTable } from "@orchestra/core/session/sql"
 import { SkillV2 } from "@orchestra/core/skill"
+import { ToolRegistry } from "@orchestra/core/tool/registry"
+import { TaskTool } from "@orchestra/core/tool/task"
 import { Tool } from "@orchestra/core/tool/tool"
 import { MaestroEvent } from "@orchestra/schema/maestro-event"
 import { taskHash } from "../../src/task-hash"
+import { UpstreamResult } from "../../src/upstream-result"
 import { GovernanceEvidenceV2 } from "../../src/v2/governance/evidence"
 import { GovernanceRecordsV2 } from "../../src/v2/governance/records"
+import { LogicalTaskV2 } from "../../src/v2/governance/logical-task"
 import { ReviewResultV2 } from "../../src/v2/governance/review-result"
 import { MaestroSeats } from "../../src/v2/seats-service"
 import { MaestroApprovalTools } from "../../src/v2/tools/approval"
@@ -30,11 +38,21 @@ import { MaestroToolGate } from "../../src/v2/tools/gate"
 import { HostedPlanProof } from "../../src/v2/tools/hosted-plan-proof"
 import { MaestroReviewRecords } from "../../src/v2/tools/review-records"
 import { ReviewRoundV2 } from "../../src/v2/tools/review-round"
+import { WorkflowRelayV2 } from "../../src/v2/workflow/relay"
+import { UpstreamProvenanceV2 } from "../../src/v2/workflow/upstream-provenance"
 import { session, toolsLayer, worktree } from "./v2-governance"
 
-type Options = { readonly realPublication?: boolean; readonly alternatePayload?: boolean; readonly alternateCard?: boolean }
+type Options = {
+  readonly realPublication?: boolean
+  readonly registeredTools?: boolean
+  readonly nativeDatabase?: string
+  readonly alternatePayload?: boolean
+  readonly alternateCard?: boolean
+}
 
-const setup = Effect.fn("HostedApprovalFixture.setup")(function* (directory: string, receipts: string, options: Options) {
+const setup = Effect.fn("HostedApprovalFixture.setup")(function* (
+  directory: string, receipts: string, globalData: string, options: Options,
+) {
   const database = yield* Database.Service
   const store = yield* SessionStore.Service
   const events = yield* EventV2.Service
@@ -43,6 +61,9 @@ const setup = Effect.fn("HostedApprovalFixture.setup")(function* (directory: str
   const fs = yield* FSUtil.Service
   const skills = yield* SkillV2.Service
   const agents = yield* AgentV2.Service
+  if (options.registeredTools) yield* agents.transform((draft) => {
+    draft.update(AgentV2.defaultID, () => {})
+  })
   const fault: {
     duringWorkflow?: Effect.Effect<void>
     duringContextRead?: Effect.Effect<void>
@@ -136,8 +157,10 @@ const setup = Effect.fn("HostedApprovalFixture.setup")(function* (directory: str
   const validationRecordID = EventV2.ID.make("evt_hosted_approval_validation")
   const projectID = Project.ID.global
   // The store is fixture-owned, outside the clean checkout, and never uses the live Relay data directory.
-  const publication = options.realPublication ? yield* Effect.gen(function* () {
-    const authoringDirectory = path.join(receipts, "authoring")
+  const publication = options.realPublication || options.registeredTools ? yield* Effect.gen(function* () {
+    const authoringDirectory = options.registeredTools
+      ? (yield* Relay.Service).paths.root
+      : path.join(receipts, "authoring")
     const authoring = yield* AuthoringStore.open(authoringDirectory, projectID)
     const saved = yield* authoring.save({ body: yield* AuthoringGraph.project("Synthetic approval publication", {
       retry_budget: 0,
@@ -149,17 +172,20 @@ const setup = Effect.fn("HostedApprovalFixture.setup")(function* (directory: str
       projectID, use: (read) => read(authoring),
       protect: (read) => AuthoringStore.protect(authoringDirectory, projectID, read),
       skills: () => Effect.die("Fixture has no selected skills"),
+      ...(options.registeredTools ? { acceptance: WorkflowRelayV2.ACCEPTANCE_CONTROLS } : {}),
     }
     const acquired = yield* RelayWorkflowBinding.acquire({
       port, projectID, documentID: saved.id, parameters: { SOL_GUARD_BASE: base }, writePaths: ["source.ts", "test.ts"],
     })
     return { authoring, authoringDirectory, port, acquired, documentID: saved.id }
   }) : undefined
+  const upstreamAttribution = options.registeredTools ? yield* seedUpstream(services, directory, sessionID) : undefined
   const field = { value: "Ship the fixture", source: "maestro" as const }
   const plan = {
     sessionID, admissionMessageID: "msg_hosted_approval_owner", methodVersion: "fixture-plan", revision: "v3" as const,
     goal: field, acceptance: [field], scope: [field], constraints: [], reviewRequirement: field,
     contextRequirement: "PENDING" as const, assumptions: [], risks: [], status: "PROPOSED" as const,
+    ...(upstreamAttribution ? { upstreamAttribution } : {}),
     workflowBinding: publication?.acquired.definition ?? {
       publication: { projectID, documentID: "doc", activeVersionID: "version",
         immutableVersionBodyChecksum: "a".repeat(64), livePublicationChecksum: "b".repeat(64) },
@@ -216,7 +242,7 @@ const setup = Effect.fn("HostedApprovalFixture.setup")(function* (directory: str
   })
   yield* recordReview(payloadDigest)
 
-  const definition = MaestroApprovalTools.tools({
+  const definition = options.registeredTools ? undefined : MaestroApprovalTools.tools({
     services, gate: MaestroToolGate.make(agents, MaestroSeats.make(["backend", "lucy"])),
     // The legacy fault-hook fixture has synthetic publication authority only. Real-publication controls use SQLite.
     protectWorkflow: (_session, revisionID, effect) => publication
@@ -254,9 +280,17 @@ const setup = Effect.fn("HostedApprovalFixture.setup")(function* (directory: str
     validationLedger: validation.data.checks.map((check) => `${check.id}: ${check.status} (${check.detail})`).join("\n"),
     contextState: "CURRENT",
   }, Effect.void)
-  const present = Tool.settle(definition, { type: "tool-call", id: "call_present", name: MaestroApprovalTools.names.present,
-    input }, { sessionID, agent: AgentV2.ID.make("maestro"), assistantMessageID: SessionMessage.ID.make("msg_present"),
-    toolCallID: "call_present" })
+  const call = { type: "tool-call" as const, id: "call_present", name: MaestroApprovalTools.names.present, input }
+  const caller = { sessionID, agent: AgentV2.defaultID, assistantMessageID: SessionMessage.ID.make("msg_present") }
+  const registry = yield* ToolRegistry.Service
+  const present = definition ? Tool.settle(definition, call, { ...caller, toolCallID: call.id })
+    : Effect.gen(function* () {
+      const tools = yield* registry.materialize([{ action: "*", resource: "*", effect: "allow" }])
+      expect(tools.definition(call.name)).toBeDefined()
+      const settled = yield* tools.settle({ ...caller, call }).pipe(Effect.orDie)
+      if (settled.result.type === "error") return yield* new Tool.Failure({ message: String(settled.result.value) })
+      return settled.output ?? (yield* Effect.die("The registered approval did not produce native output"))
+    })
   const records = database.db.select().from(EventV2.EventTable).where(and(
     eq(EventV2.EventTable.aggregate_id, sessionID),
     eq(EventV2.EventTable.type, EventV2.versionedType(MaestroEvent.Approval.Presented.type, 1)),
@@ -266,6 +300,7 @@ const setup = Effect.fn("HostedApprovalFixture.setup")(function* (directory: str
     alternateDigest, base, bytes, command, current, directory, exactDigest, fault, git, head, present, publish,
     receiptFile, receipts, recordReview, records, services, sessionID, signedLF, tree, validationRecordID, workCard,
     publication, payloadDigest, seedPresentation, validation: { id: validationRecordID, ...validation.data },
+    globalData, input, nativeDatabase: options.nativeDatabase,
   }
 })
 
@@ -275,12 +310,74 @@ export function withHostedApproval<A, E, R>(use: (fixture: HostedApprovalFixture
   return Effect.scoped(Effect.gen(function* () {
     const directory = yield* worktree
     const receipts = yield* worktree
-    return yield* setup(directory, receipts, options).pipe(Effect.flatMap(use), Effect.provide(Layer.mergeAll(
-      toolsLayer(directory),
-      Layer.mock(SkillV2.Service, { list: () => Effect.succeed([]) }),
-      Layer.mock(AgentV2.Service, {
-        get: (id) => Effect.succeed(id === AgentV2.defaultID ? AgentV2.Info.empty(id) : undefined),
-      }),
-    )))
+    const globalData = yield* worktree
+    const host = toolsLayer(directory, [], { globalData, nativeDatabase: options.nativeDatabase })
+    return yield* setup(directory, receipts, globalData, options).pipe(Effect.flatMap(use), Effect.provide(
+      options.registeredTools ? host : Layer.mergeAll(
+        host,
+        Layer.mock(SkillV2.Service, { list: () => Effect.succeed([]) }),
+        Layer.mock(AgentV2.Service, {
+          get: (id) => Effect.succeed(id === AgentV2.defaultID ? AgentV2.Info.empty(id) : undefined),
+        }),
+      ),
+    ))
   }))
 }
+
+/** Record a synthetic completed upstream Task in the fixture so the real approval verifies its attribution. */
+const seedUpstream = Effect.fn("HostedApprovalFixture.seedUpstream")(function* (
+  services: Parameters<typeof UpstreamProvenanceV2.observe>[0],
+  directory: string,
+  parentSessionID: SessionSchema.ID,
+) {
+  const projectID = Project.ID.global
+  const authorSessionID = yield* session({ directory, agent: "archie", parentID: parentSessionID })
+  const binding = yield* LogicalTaskV2.ensure(
+    { ...services, canonical: (id) => id },
+    { executionSessionID: authorSessionID, authoritySessionID: parentSessionID, projectID, memberID: "archie", source: "host" },
+  )
+  const parentMessageID = SessionMessage.ID.make("msg_fixture_upstream_dispatch")
+  const parentCallID = "call_fixture_upstream"
+  const authorMessageID = SessionMessage.ID.make("msg_fixture_upstream_author")
+  const prompt = "Prepare the fixture plan"
+  const promptID = TaskTool.taskPromptID({
+    sessionID: parentSessionID, agent: AgentV2.defaultID, assistantMessageID: parentMessageID, toolCallID: parentCallID,
+  }, authorSessionID)
+  const text = [
+    "```upstream-result",
+    JSON.stringify({ outcome: "done", artifacts: [{ kind: "plan", path: "docs/plan.md" }], blockers: [], risks: [], nextActions: [] }),
+    "```",
+  ].join("\n")
+  const upstreamResult = UpstreamResult.parse(text)
+  if (!upstreamResult) return yield* Effect.die("Fixture upstream result is invalid")
+  const model = { id: ModelV2.ID.make("model"), providerID: ProviderV2.ID.make("provider") }
+  const time = { created: DateTime.makeUnsafe(1_700_000_000_000), completed: DateTime.makeUnsafe(1_700_000_000_001) }
+  const rows: [SessionSchema.ID, SessionMessage.Message][] = [
+    [parentSessionID, SessionMessage.Assistant.make({
+      id: parentMessageID, type: "assistant", agent: AgentV2.defaultID, model, finish: "tool-calls", time,
+      content: [{
+        type: "tool", id: parentCallID, name: TaskTool.name, time,
+        state: {
+          status: "completed", input: { subagent_type: "archie", description: "plan", prompt }, content: [],
+          structured: Schema.encodeSync(TaskTool.Output)({
+            sessionID: authorSessionID, agent: AgentV2.ID.make("archie"), text,
+            sessionId: authorSessionID, parentSessionId: parentSessionID, agentId: AgentV2.ID.make("archie"),
+            structured: { upstreamResult },
+          }),
+        },
+      }],
+    })],
+    [authorSessionID, SessionMessage.User.make({ id: promptID, type: "user", text: prompt, time })],
+    [authorSessionID, SessionMessage.Assistant.make({
+      id: authorMessageID, type: "assistant", agent: "archie", model, finish: "stop", time,
+      content: [{ type: "text", id: "txt_fixture_upstream", text }],
+    })],
+  ]
+  yield* services.db.insert(SessionMessageTable).values(rows.map(([sessionID, message], index) => ({
+    id: message.id, session_id: sessionID, type: message.type, seq: index + 1,
+    time_created: DateTime.toEpochMillis(message.time.created), data: Schema.encodeSync(SessionMessage.Message)(message),
+  }))).run().pipe(Effect.orDie)
+  return yield* UpstreamProvenanceV2.observe(services, {
+    projectID, parentSessionID, parentMessageID, parentCallID, authorSessionID, authorMessageID, logicalTaskID: binding.taskId,
+  })
+})

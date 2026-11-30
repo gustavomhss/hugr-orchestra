@@ -237,7 +237,9 @@ export function tools(input: {
             contextState: "CURRENT",
           }, assertCurrent, scopedHosted ? review.artifact.worktree : undefined)
           // The publication reservation includes SQL commit and render construction, not only an earlier read.
-          const render = present.pipe(Effect.map(renderPresentation))
+          const render = present.pipe(Effect.flatMap((presentation) =>
+            Effect.sync(() => renderPresentation(presentation)).pipe(Effect.withSpan("MaestroApprovalTools.renderPresentation")),
+          ))
           return yield* (workflowBinding ? input.protectWorkflow(session, plan.id, render) : render)
         }),
     }),
