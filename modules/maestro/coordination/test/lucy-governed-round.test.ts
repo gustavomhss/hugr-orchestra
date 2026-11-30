@@ -104,15 +104,45 @@ function round(hosted?: Effect.Success<ReturnType<typeof hostedFixture>>) {
       if (!method || !routingDigest || !catalogDigest) return yield* Effect.die("finish brief has no host method or digests")
       const base = {
         validationRecordID: /validationRecordID: (\S+)/.exec(prompt)?.[1],
-        workCard: card, artifact: JSON.parse(line(prompt, "artifact JSON: ") ?? "null"),
+        artifact: JSON.parse(line(prompt, "artifact JSON: ") ?? "null"),
         checks: JSON.parse(line(prompt, "checks JSON: ") ?? "null"),
         reviewMethodVersion: method, routingDigest, catalogDigest, items: outcomes,
       }
       if (phase === "plan") {
         expect(base.checks).toEqual(expectedChecks)
         const checks = expectedChecks.map((check) => ({ ...check, detail: "Reviewer summarized the verified check." }))
-        const submission = { ...base, checks, stage: "plan", verdict: "APPROVE", findings: [] }
+        const workCardHash = line(prompt, "workCardHash: ")
+        const submission = {
+          ...base, ...(hosted ? { workCardHash } : { workCard: card }), checks, stage: "plan", verdict: "APPROVE", findings: [],
+        }
         if (hosted) {
+          expect(workCardHash).toBe(MaestroReviewRecords.workCardHash(card))
+          expect(prompt).toContain(`Validated work card (read it for the review):\n${card}`)
+          expect(prompt).toContain("Omit workCard from the tool call.")
+          const unscopedID = SessionSchema.ID.make("ses_unscoped_card_reference")
+          yield* child.create({ id: unscopedID, parentID: parent })
+          const unscoped = yield* call("lucy", "maestro_record_review", submission, unscopedID)
+          expect(unscoped).toEqual({ type: "error", text: "MaestroReviewRejected: work-card-mismatch" })
+          const denied = [
+            { request: { workCardHash: undefined }, reason: "work-card-mismatch" },
+            { request: { workCard: `${card}  ` }, reason: "work-card-mismatch" },
+            { request: { workCard: card, workCardHash: "0".repeat(64) }, reason: "work-card-mismatch" },
+            { request: { reviewMethodVersion: "review-v2/plan/quick" }, reason: "method-binding-mismatch" },
+            { request: { validationRecordID: "evt_other_validation" }, reason: "check-evidence-mismatch" },
+            { request: { checks: checks.map((check) => ({ ...check, status: "HOLD" })) }, reason: "check-evidence-mismatch" },
+            { request: { items: [{ pack: "repo", rule: "unread", fingerprint: "f".repeat(64), outcome: "confirmed" }] },
+              reason: "outcome-binding-mismatch" },
+            { request: { artifact: { ...base.artifact, headSHA: "0".repeat(40) } }, reason: "artifact does not match host scope" },
+          ]
+          yield* Effect.forEach(
+            denied,
+            ({ request, reason }) => Effect.gen(function* () {
+              const refusal = yield* call("lucy", "maestro_record_review", { ...submission, ...request }, id)
+              expect(refusal).toMatchObject({ type: "error", text: expect.stringContaining(reason) })
+              expect(yield* receipts()).toHaveLength(0)
+            }),
+            { discard: true },
+          )
           const facts = JSON.parse(prompt.slice(prompt.indexOf(HOST_FACTS) + HOST_FACTS.length).split("\n")[0] ?? "null")
           expect(facts).toMatchObject({
             blockers: [], checks: expect.arrayContaining([expect.objectContaining({
@@ -159,14 +189,9 @@ function round(hosted?: Effect.Success<ReturnType<typeof hostedFixture>>) {
           )
           const differentlyPinnedCard = `${workCard}\n${hostedPlanCheck}: ${hosted.digests.alternate}`
           yield* Effect.acquireUseRelease(
-            writeValidation({
-              ...row.data, workCard: differentlyPinnedCard,
-              workCardHash: MaestroReviewRecords.workCardHash(differentlyPinnedCard),
-            }),
+            writeValidation({ ...row.data, workCard: differentlyPinnedCard }),
             () => Effect.gen(function* () {
-              const refused = yield* call("lucy", "maestro_record_review", {
-                ...submission, workCard: differentlyPinnedCard,
-              }, id)
+              const refused = yield* call("lucy", "maestro_record_review", submission, id)
               expect(refused).toEqual({ type: "error", text: "MaestroReviewRejected: hosted-plan-payload-mismatch" })
               expect(yield* receipts()).toHaveLength(0)
             }),
@@ -185,7 +210,7 @@ function round(hosted?: Effect.Success<ReturnType<typeof hostedFixture>>) {
         rungs: ["quote"], evidence: { kind: "quote" as const, path: "src/alpha.ts", startLine: 1, endLine: 1 },
         status: "open" as const,
       }
-      const recorded = yield* call("lucy", "maestro_record_review", { ...base, stage: "code", verdict: "FIX_FIRST", findings: [finding] }, id)
+      const recorded = yield* call("lucy", "maestro_record_review", { ...base, workCard: card, stage: "code", verdict: "FIX_FIRST", findings: [finding] }, id)
       if (!recorded.text.startsWith("FIX_FIRST:")) return yield* Effect.die(new Error(recorded.text))
     }).pipe(Effect.orDie)
     const admission = yield* call("maestro", "maestro_record_admission", {
@@ -277,9 +302,11 @@ function round(hosted?: Effect.Success<ReturnType<typeof hostedFixture>>) {
       expect(receipt).toMatchObject({
         validationRecordID, verdict: "APPROVE", reviewMethodVersion: request.reviewMethodVersion,
         hostedChecksDigest: hosted.digests.original, hostRound: { executionTier: "standard" },
+        artifact: { workCardHash: MaestroReviewRecords.workCardHash(card) },
       })
       const reviewedValidation = yield* GovernanceRecordsV2.readValidation(db, receipt.validationRecordID)
       expect(reviewedValidation?.checks).toEqual(expectedChecks)
+      expect(reviewedValidation?.workCard).toBe(card)
       return
     }
     yield* Effect.promise(() => fs.writeFile(path.join(directory, "src/alpha.ts"), "export const alpha = 2\n"))

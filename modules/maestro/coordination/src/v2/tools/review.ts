@@ -111,7 +111,12 @@ const RequestInput = Schema.Union([GovernedInput, ReviewPRRequestV2.Input, Revie
 
 const ReviewInput = Schema.Struct({
   validationRecordID: Schema.String,
-  workCard: Schema.String,
+  workCard: Schema.optional(Schema.String).annotate({
+    description: "Exact validated work card. Required outside a scoped review's final turn.",
+  }),
+  workCardHash: Schema.optional(Schema.String.check(Schema.isPattern(/^[a-f0-9]{64}$/))).annotate({
+    description: "For a scoped review's final turn, copy the exact workCardHash from the host brief to reference its validated work card.",
+  }),
   reviewMethodVersion: Schema.String,
   verdict: Schema.Literals(["APPROVE", "FIX_FIRST", "REJECT"]),
   // K1: the full finding record; `recordReview` requires the routed fields on `review-v2` receipts.
@@ -165,6 +170,7 @@ export function tools(input: {
   const hostValidations = new Map<string, {
     readonly id: string
     readonly checks: ReadonlyArray<Schema.Schema.Type<typeof Check>>
+    readonly workCard: string
   }>()
   return {
     [names.validation]: Tool.make({
@@ -463,7 +469,7 @@ export function tools(input: {
                 if (turn.finish && turn.authorization) {
                   finishing.add(child)
                   finishAuthority.set(child, turn.authorization)
-                  hostValidations.set(child, { id: validation.id, checks: validation.checks })
+                  hostValidations.set(child, { id: validation.id, checks: validation.checks, workCard: validation.workCard })
                   if (repoCI && "digest" in repoCI) hostedChecks.set(child, repoCI.digest)
                 }
                 const failed = yield* execution.resume(child, { interruptOnCancel: true }).pipe(
@@ -523,7 +529,7 @@ export function tools(input: {
               cache,
               reviewed: artifact.headSHA,
               facts: {
-                workCard: params.workCard,
+                workCard: validation.workCard,
                 diff,
                 rules,
                 scope: {
@@ -538,8 +544,9 @@ export function tools(input: {
                   `plan revision JSON: ${JSON.stringify(plan)}`,
                   `artifact JSON: ${JSON.stringify({ baseSHA: artifact.baseSHA, headSHA: artifact.headSHA, changedPaths: artifact.changedPaths, sha256: artifact.sha256, worktree })}`,
                   `checks JSON: ${JSON.stringify(validation.checks)}`,
-                  `work card (pass it byte for byte as workCard):\n${params.workCard}`,
-                  `Call maestro_record_review exactly once with stage "${stage}", the reviewMethodVersion above, your verdict, the confirmed findings as full finding records each cited on its line, the routingDigest and catalogDigest above, the outcome of every analyzer item read, the exact artifact JSON, and the IDs and statuses in the checks JSON above. The host binds the original durable check details.`,
+                  `workCardHash: ${validation.workCardHash}`,
+                  `Validated work card (read it for the review):\n${validation.workCard}`,
+                  `Call maestro_record_review exactly once with stage "${stage}", the validationRecordID and workCardHash above, the reviewMethodVersion above, your verdict, the confirmed findings as full finding records each cited on its line, the routingDigest and catalogDigest above, the outcome of every analyzer item read, the exact artifact JSON, and the IDs and statuses in the checks JSON above. Omit workCard from the tool call. The host supplies the original work card and durable check details.`,
                   "Never edit files or include transcript/model history.",
                 ],
               },
@@ -625,11 +632,19 @@ export function tools(input: {
             ? HostedPlanProof.evidence(params.checks, hostValidation.checks)
             : scoped ? undefined : params.checks
           if (!checks) return yield* new Tool.Failure({ message: "MaestroReviewRejected: check-evidence-mismatch" })
+          const workCard = scoped ? hostValidation?.workCard : params.workCard
+          if (
+            workCard === undefined ||
+            (params.workCard === undefined && params.workCardHash === undefined) ||
+            (params.workCard !== undefined && params.workCard !== workCard) ||
+            (params.workCardHash !== undefined && params.workCardHash !== MaestroReviewRecords.workCardHash(workCard))
+          )
+            return yield* MaestroReviewRecords.reviewRejected("work-card-mismatch")
           const digest = hostedChecks.get(context.sessionID)
           const recorded = yield* MaestroReviewRecords.recordReview(services, {
             sessionID: child.parentID,
             validationRecordID: params.validationRecordID,
-            workCard: params.workCard,
+            workCard,
             reviewMethodVersion: params.reviewMethodVersion,
             verdict: params.verdict,
             findings: params.findings,
