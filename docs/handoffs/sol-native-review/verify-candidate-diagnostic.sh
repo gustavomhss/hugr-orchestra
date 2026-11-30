@@ -82,7 +82,7 @@ sandbox_status=0
 # Writable scratch lives in a private mount rather than covering a checkout beneath the host's /tmp.
 "$bwrap_bin" --unshare-all --unshare-user --disable-userns --die-with-parent --new-session --cap-drop ALL \
   --ro-bind / / --dev /dev --proc /proc --perms 1777 --tmpfs /dev/shm --clearenv \
-  --setenv PATH /usr/bin:/bin --setenv HOME /dev/shm --setenv TMPDIR /dev/shm \
+  --setenv PATH /usr/bin:/bin --setenv HOME /dev/shm --setenv TMPDIR /dev/shm --setenv SOL_DIAGNOSTIC_MODE "$1" \
   --chdir "$checkout/packages/tui" -- "$bun_bin" --no-env-file -e '
     import assert from "node:assert/strict"
     import { appendFileSync } from "node:fs"
@@ -153,6 +153,27 @@ sandbox_status=0
     assert.equal(errorMessage(nullCustom), "custom diagnostic")
     assert.equal(errorFormat(nullCustom), "{\n  \"code\": \"E_CUSTOM\"\n}")
     console.log("PASS C43: null-prototype custom coercion wins while formatting preserves the enumerable code")
+
+    class OpaqueError {}
+    const opaque = new OpaqueError()
+    Object.defineProperty(opaque, "secret", { value: "hidden", enumerable: false })
+    const requireOpaqueNames = (format) => assert.equal(format(opaque), "OpaqueError { secret }")
+    requireOpaqueNames(errorFormat)
+    console.log("PASS C8: opaque fallback preserves OpaqueError { secret } exactly")
+
+    if (process.env.SOL_DIAGNOSTIC_MODE === "baseline") {
+      // Mutate the imported baseline implementation only in memory; the checkout stays read-only.
+      const formatter = errorFormat.toString()
+      const names = "Object.getOwnPropertyNames(error)"
+      assert.equal(formatter.split(names).length, 2)
+      const droppingNames = new Function(`return (${formatter.replace(names, "[]")})`)()
+      assert.throws(() => requireOpaqueNames(droppingNames), {
+        code: "ERR_ASSERTION",
+        actual: "OpaqueError (no message)",
+        expected: "OpaqueError { secret }",
+      })
+      console.log("PASS C8 in-memory negative control: dropped opaque property names fail the exact oracle")
+    }
 
     const cause = new TypeError("inner diagnostic")
     const outer = new RangeError("outer diagnostic", { cause })
