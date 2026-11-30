@@ -11,12 +11,16 @@ import { EventV2 } from "@orchestra/core/event"
 import { FSUtil } from "@orchestra/core/fs-util"
 import { GitCli } from "@orchestra/core/git-cli"
 import { Project } from "@orchestra/core/project"
+import { RelayWorkflowBinding } from "@orchestra/core/relay-workflow-binding"
+import { AuthoringGraph } from "@orchestra/relay/authoring/graph"
+import { AuthoringStore } from "@orchestra/relay/authoring/store"
 import { ReviewRouting } from "@orchestra/core/review/routing"
 import { SessionStore } from "@orchestra/core/session"
 import { SessionMessage } from "@orchestra/core/session/message"
 import { SkillV2 } from "@orchestra/core/skill"
 import { Tool } from "@orchestra/core/tool/tool"
 import { MaestroEvent } from "@orchestra/schema/maestro-event"
+import { taskHash } from "../../src/task-hash"
 import { GovernanceEvidenceV2 } from "../../src/v2/governance/evidence"
 import { GovernanceRecordsV2 } from "../../src/v2/governance/records"
 import { ReviewResultV2 } from "../../src/v2/governance/review-result"
@@ -28,7 +32,9 @@ import { MaestroReviewRecords } from "../../src/v2/tools/review-records"
 import { ReviewRoundV2 } from "../../src/v2/tools/review-round"
 import { session, toolsLayer, worktree } from "./v2-governance"
 
-const setup = Effect.fn("HostedApprovalFixture.setup")(function* (directory: string, receipts: string) {
+type Options = { readonly realPublication?: boolean; readonly alternatePayload?: boolean; readonly alternateCard?: boolean }
+
+const setup = Effect.fn("HostedApprovalFixture.setup")(function* (directory: string, receipts: string, options: Options) {
   const database = yield* Database.Service
   const store = yield* SessionStore.Service
   const events = yield* EventV2.Service
@@ -114,7 +120,8 @@ const setup = Effect.fn("HostedApprovalFixture.setup")(function* (directory: str
   const exactDigest = createHash("sha256").update(bytes).digest("hex")
   const signedLF = Buffer.concat([bytes, Buffer.from("\n")])
   const alternateDigest = createHash("sha256").update(signedLF).digest("hex")
-  yield* publish(bytes)
+  const payloadDigest = options.alternatePayload ? alternateDigest : exactDigest
+  yield* publish(options.alternatePayload ? signedLF : bytes)
 
   const sessionID = yield* session({ directory, agent: "maestro" })
   const current = yield* GovernanceEvidenceV2.current(git, directory)
@@ -123,12 +130,29 @@ const setup = Effect.fn("HostedApprovalFixture.setup")(function* (directory: str
   const contextRecordID = EventV2.ID.make("evt_hosted_approval_context")
   const validationRecordID = EventV2.ID.make("evt_hosted_approval_validation")
   const projectID = Project.ID.global
+  // The store is fixture-owned, outside the clean checkout, and never uses the live Relay data directory.
+  const publication = options.realPublication ? yield* Effect.gen(function* () {
+    const authoring = yield* AuthoringStore.open(path.join(receipts, "authoring"), projectID)
+    const saved = yield* authoring.save({ body: yield* AuthoringGraph.project("Synthetic approval publication", {
+      retry_budget: 0,
+      work_packages: [{ id: "work", instructions: "Perform synthetic fixture work.",
+        checklist: [{ id: "review", host_check: "cold-review" }] }],
+    }) })
+    yield* authoring.publish(saved.id, saved.versionId)
+    const port: RelayWorkflowBinding.PublicationPort = {
+      projectID, use: (read) => read(authoring), skills: () => Effect.die("Fixture has no selected skills"),
+    }
+    const acquired = yield* RelayWorkflowBinding.acquire({
+      port, projectID, documentID: saved.id, parameters: { SOL_GUARD_BASE: base }, writePaths: ["source.ts", "test.ts"],
+    })
+    return { authoring, port, acquired, documentID: saved.id }
+  }) : undefined
   const field = { value: "Ship the fixture", source: "maestro" as const }
   const plan = {
     sessionID, admissionMessageID: "msg_hosted_approval_owner", methodVersion: "fixture-plan", revision: "v3" as const,
     goal: field, acceptance: [field], scope: [field], constraints: [], reviewRequirement: field,
     contextRequirement: "PENDING" as const, assumptions: [], risks: [], status: "PROPOSED" as const,
-    workflowBinding: {
+    workflowBinding: publication?.acquired.definition ?? {
       publication: { projectID, documentID: "doc", activeVersionID: "version",
         immutableVersionBodyChecksum: "a".repeat(64), livePublicationChecksum: "b".repeat(64) },
       materialization: { schemaIdentifier: "RelaySprint.Sprint" as const, digest: "c".repeat(64), byteLength: 1 },
@@ -138,7 +162,7 @@ const setup = Effect.fn("HostedApprovalFixture.setup")(function* (directory: str
   const revisionHash = GovernanceRecordsV2.hash(plan)
   const planRevisionID = EventV2.ID.make(`evt_maestro_plan_revision_${revisionHash}`)
   const contextHash = GovernanceRecordsV2.hash(current)
-  const workCard = `fixture work card\n${HostedPlanProof.checkID}: ${exactDigest}\n`
+  const workCard = `fixture work card\n${HostedPlanProof.checkID}: ${options.alternateCard ? alternateDigest : exactDigest}\n`
   yield* events.publish(MaestroEvent.PlanRevision.RecordedV3, {
     ...plan, id: planRevisionID, revisionHash, createdAt: 1,
   }, { id: planRevisionID })
@@ -152,7 +176,7 @@ const setup = Effect.fn("HostedApprovalFixture.setup")(function* (directory: str
   const validation = yield* events.publish(MaestroEvent.Validation.RecordedV3, {
     ...shared, planRevisionID, contextRecordID, contextHash, reviewBaseSHA: base, workCardID: "fixture-card", workCard,
     actor: MaestroReviewRecords.actor(info, "maestro"), validatorID: "maestro", validatorVersion: "fixture",
-    checks: [{ id: HostedPlanProof.checkID, status: "PASS", detail: exactDigest }], outcome: "VALID",
+    checks: [{ id: HostedPlanProof.checkID, status: "PASS", detail: payloadDigest }], outcome: "VALID",
   }, { id: validationRecordID })
   const recordReview = (hostedChecksDigest: string, overrides: {
     readonly tier?: "standard" | "quick"
@@ -182,11 +206,17 @@ const setup = Effect.fn("HostedApprovalFixture.setup")(function* (directory: str
         baseSHA: base, headSHA: head, worktree: directory, changedPaths: ["source.ts", "test.ts"] },
     })
   })
-  yield* recordReview(exactDigest)
+  yield* recordReview(payloadDigest)
 
   const definition = MaestroApprovalTools.tools({
     services, gate: MaestroToolGate.make(agents, MaestroSeats.make(["backend", "lucy"])),
-    verifyWorkflow: () => Effect.suspend(() => fault.duringWorkflow ?? Effect.void),
+    verifyWorkflow: (_session, revisionID) => publication
+      ? Effect.gen(function* () {
+        const revision = yield* GovernanceRecordsV2.readWorkflowRevision(database.db, revisionID)
+        return yield* RelayWorkflowBinding.revalidate(publication.port, revision.workflowBinding)
+      }).pipe(Effect.catchTag("RelayWorkflow.Held", (held) =>
+        Effect.fail(MaestroToolGate.hold(held.reason, held.detail ?? held.reason))))
+      : Effect.suspend(() => fault.duringWorkflow ?? Effect.void),
   })[MaestroApprovalTools.names.present]
   const input = {
     planRevisionID, contextRecordID, validationRecordID, contextHash, revisionHash,
@@ -195,6 +225,17 @@ const setup = Effect.fn("HostedApprovalFixture.setup")(function* (directory: str
     methodVersion: "fixture-presentation", plan: field.value, provenance: "fixture", assumptions: [],
     validationLedger: "guard: PASS", contextState: "CURRENT",
   }
+  // Replay controls may seed historical presentation data, never owner decisions or execution authority.
+  // Keep this byte-equivalent to the native tool's durable presentation so removing its gate would replay successfully.
+  const seedPresentation = MaestroApprovalTools.presentApproval(services, {
+    ...input, sessionID, assistantMessageID: "msg_present", callID: "call_present", projectID, memberID: "maestro",
+    taskHash: taskHash({ ...input.intent, planRevisionID, revisionHash, validationRecordID,
+      validationHash: input.validationHash, contextHash, policyHash: shared.reviewPolicyHash,
+      workflowBinding: plan.workflowBinding, writePaths: plan.workflowBinding.writePaths }),
+    provenance: `admission ${plan.admissionMessageID}`,
+    validationLedger: validation.data.checks.map((check) => `${check.id}: ${check.status} (${check.detail})`).join("\n"),
+    contextState: "CURRENT",
+  }, Effect.void)
   const present = Tool.settle(definition, { type: "tool-call", id: "call_present", name: MaestroApprovalTools.names.present,
     input }, { sessionID, agent: AgentV2.ID.make("maestro"), assistantMessageID: SessionMessage.ID.make("msg_present"),
     toolCallID: "call_present" })
@@ -206,16 +247,17 @@ const setup = Effect.fn("HostedApprovalFixture.setup")(function* (directory: str
   return {
     alternateDigest, base, bytes, command, current, directory, exactDigest, fault, git, head, present, publish,
     receiptFile, receipts, recordReview, records, services, sessionID, signedLF, tree, validationRecordID, workCard,
+    publication, payloadDigest, seedPresentation, validation: { id: validationRecordID, ...validation.data },
   }
 })
 
 export type HostedApprovalFixture = Effect.Success<ReturnType<typeof setup>>
 
-export function withHostedApproval<A, E, R>(use: (fixture: HostedApprovalFixture) => Effect.Effect<A, E, R>) {
+export function withHostedApproval<A, E, R>(use: (fixture: HostedApprovalFixture) => Effect.Effect<A, E, R>, options: Options = {}) {
   return Effect.scoped(Effect.gen(function* () {
     const directory = yield* worktree
     const receipts = yield* worktree
-    return yield* setup(directory, receipts).pipe(Effect.flatMap(use), Effect.provide(Layer.mergeAll(
+    return yield* setup(directory, receipts, options).pipe(Effect.flatMap(use), Effect.provide(Layer.mergeAll(
       toolsLayer(directory),
       Layer.mock(SkillV2.Service, { list: () => Effect.succeed([]) }),
       Layer.mock(AgentV2.Service, {

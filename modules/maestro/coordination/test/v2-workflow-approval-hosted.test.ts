@@ -3,9 +3,13 @@ import { unlinkSync, writeFileSync } from "node:fs"
 import { readFile, unlink, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { Effect, Exit, Tracer } from "effect"
+import { RelayWorkflowBinding } from "@orchestra/core/relay-workflow-binding"
 import { ReviewRepoCI } from "@orchestra/core/review-toolkit/repo-ci"
 import { expectSpawn } from "@orchestra/core/test/fixture/omni-expect"
 import { MaestroEvent } from "@orchestra/schema/maestro-event"
+import { GovernanceRecordsV2 } from "../src/v2/governance/records"
+import { HostedPlanProof } from "../src/v2/tools/hosted-plan-proof"
+import { ReviewRoundV2 } from "../src/v2/tools/review-round"
 import { GovernanceEvidenceV2 } from "../src/v2/governance/evidence"
 import { MaestroReviewRecords } from "../src/v2/tools/review-records"
 import { WorkflowReceiptCustody } from "../src/v2/workflow/receipt-custody"
@@ -199,4 +203,99 @@ const exercise = Effect.fn("HostedApprovalFixture.exercise")(function* (fixture:
 test.skipIf(process.platform !== "linux")("native approval fences hosted evidence and same-output Git order drift at presentation", () => {
   expectSpawn(import.meta.path)
   return Effect.runPromise(withHostedApproval(exercise))
+})
+
+
+test.skipIf(process.platform !== "linux")("native approval revalidates the real bound publication before first presentation and replay", () => {
+  expectSpawn(import.meta.path)
+  return Effect.runPromise(withHostedApproval((fixture) => Effect.gen(function* () {
+    const publication = fixture.publication
+    if (!publication) return yield* Effect.die("real fixture publication is missing")
+    const readback = yield* RelayWorkflowBinding.revalidate(publication.port, publication.acquired.definition)
+    expect(readback.bytes).toEqual(publication.acquired.bytes)
+    expect(readback.definition).toEqual(publication.acquired.definition)
+    const review = yield* MaestroReviewRecords.findReview(fixture.services, fixture.sessionID, fixture.validationRecordID)
+    expect(review).toMatchObject({ verdict: "APPROVE", hostedChecksDigest: fixture.exactDigest })
+    if (!review) return yield* Effect.die("fixture review is missing")
+    expect(ReviewRoundV2.read(review)).toMatchObject({ status: "ok", executionTier: "standard" })
+    const receipt = yield* Effect.promise(() => readFile(fixture.receiptFile))
+    const refuseUnpublished = (presentationCount: number) => Effect.gen(function* () {
+      const previous = yield* fixture.records
+      expect(previous).toHaveLength(presentationCount)
+      // The only changed authority is an actual unpublish in the synthetic, temporary AuthoringStore.
+      yield* publication.authoring.unpublish(publication.documentID)
+      expect(yield* publication.authoring.get(publication.documentID)).toMatchObject({ active: false })
+      expect((yield* Effect.flip(fixture.present)).message).toContain("WORKFLOW_PUBLICATION_UNPUBLISHED")
+      expect(yield* fixture.records).toEqual(previous)
+      expect(yield* GovernanceRecordsV2.readValidation(fixture.services.db, fixture.validationRecordID)).toEqual(fixture.validation)
+      expect(yield* MaestroReviewRecords.findReview(fixture.services, fixture.sessionID, fixture.validationRecordID)).toEqual(review)
+      expect(yield* Effect.promise(() => readFile(fixture.receiptFile))).toEqual(receipt)
+      expect(yield* GovernanceEvidenceV2.current(fixture.git, fixture.directory)).toEqual(fixture.current)
+      expect(yield* fixture.command("status", "--porcelain=v1", "--untracked-files=all")).toBe("")
+      yield* publication.authoring.publish(publication.documentID, publication.acquired.definition.publication.activeVersionID)
+      expect((yield* RelayWorkflowBinding.revalidate(publication.port, publication.acquired.definition)).bytes).toEqual(readback.bytes)
+    })
+    yield* refuseUnpublished(0)
+    const rendered = yield* fixture.present
+    expect(rendered.content).toEqual([{ type: "text", text: expect.stringContaining("Maestro plan approval") }])
+    expect(yield* fixture.records).toHaveLength(1)
+    yield* refuseUnpublished(1)
+    expect(yield* fixture.present).toEqual(rendered)
+    expect(yield* fixture.records).toHaveLength(1)
+  }), { realPublication: true }))
+})
+
+test.skipIf(process.platform !== "linux")("native approval isolates the immutable card pin from an agreeing signed payload, PASS 06 and Standard APPROVE", () => {
+  expectSpawn(import.meta.path)
+  return Effect.runPromise(withHostedApproval((fixture) => Effect.gen(function* () {
+    const active = yield* Effect.promise(() => ReviewRepoCI.capture({
+      worktree: fixture.directory, head: fixture.head, base: fixture.base,
+    }))
+    expect(active).toMatchObject({ digest: fixture.alternateDigest })
+    expect(fixture.alternateDigest).not.toBe(fixture.exactDigest)
+    const validation = yield* GovernanceRecordsV2.readValidation(fixture.services.db, fixture.validationRecordID)
+    expect(validation).toEqual(fixture.validation)
+    expect(validation).toMatchObject({
+      checks: [{ id: HostedPlanProof.checkID, status: "PASS", detail: fixture.alternateDigest }],
+      workCard: `fixture work card\n${HostedPlanProof.checkID}: ${fixture.exactDigest}\n`,
+      workCardHash: MaestroReviewRecords.workCardHash(fixture.workCard),
+    })
+    const review = yield* MaestroReviewRecords.findReview(fixture.services, fixture.sessionID, fixture.validationRecordID)
+    expect(review).toMatchObject({
+      verdict: "APPROVE", hostedChecksDigest: fixture.alternateDigest,
+      workCardHash: fixture.validation.workCardHash,
+      artifact: { workCardHash: fixture.validation.workCardHash },
+    })
+    if (!review) return yield* Effect.die("fixture review is missing")
+    expect(ReviewRoundV2.read(review)).toMatchObject({ status: "ok", executionTier: "standard" })
+    expect(yield* fixture.command("status", "--porcelain=v1", "--untracked-files=all")).toBe("")
+    expect((yield* Effect.flip(fixture.present)).message).toContain("WORKFLOW_HOSTED_PLAN_WORK_CARD_MISMATCH")
+    expect(yield* fixture.records).toHaveLength(0)
+
+    // Seed only a synthetic historical presentation with the exact alternate chain. No owner decision is issued.
+    // This gives replay matching hashes/content: without the native card gate it would return the recorded text.
+    yield* fixture.seedPresentation
+    const previous = yield* fixture.records
+    expect(previous).toHaveLength(1)
+    expect((yield* Effect.flip(fixture.present)).message).toContain("WORKFLOW_HOSTED_PLAN_WORK_CARD_MISMATCH")
+    expect(yield* fixture.records).toEqual(previous)
+    expect(yield* GovernanceRecordsV2.readValidation(fixture.services.db, fixture.validationRecordID)).toEqual(validation)
+    expect(yield* MaestroReviewRecords.findReview(fixture.services, fixture.sessionID, fixture.validationRecordID)).toEqual(review)
+  }), { alternatePayload: true }))
+})
+
+test.skipIf(process.platform !== "linux")("native approval presents and replays when the alternate card pin matches all alternate evidence", () => {
+  expectSpawn(import.meta.path)
+  return Effect.runPromise(withHostedApproval((fixture) => Effect.gen(function* () {
+    expect(fixture.payloadDigest).toBe(fixture.alternateDigest)
+    expect(fixture.workCard).toBe(`fixture work card\n${HostedPlanProof.checkID}: ${fixture.alternateDigest}\n`)
+    const rendered = yield* fixture.present
+    expect(rendered.content).toEqual([{ type: "text", text: expect.stringContaining("Maestro plan approval") }])
+    const previous = yield* fixture.records
+    expect(previous).toHaveLength(1)
+    // The replay seed uses exactly the data native FIRST wrote; any content/hash discrepancy would conflict here.
+    yield* fixture.seedPresentation
+    expect(yield* fixture.present).toEqual(rendered)
+    expect(yield* fixture.records).toEqual(previous)
+  }), { alternatePayload: true, alternateCard: true }))
 })
