@@ -285,6 +285,12 @@ const layer = Layer.effect(
                   : Effect.succeed(result),
               ),
             )
+            const verifyRetainedReport = Effect.fn("WorkflowHost.verifyRetainedReport")(function* (reportSHA256: string) {
+              const worktree = yield* fs.realPath(placement.host.directory).pipe(
+                Effect.mapError(() => new RelayWorkflowBinding.Held({ reason: "WORKFLOW_PACKAGE_PROOF_REPORT_UNAVAILABLE" })),
+              )
+              yield* WorkflowSettlementV2.verifyRetainedPackage(fs, worktree, reportSHA256)
+            })
             const hostedPackage = Effect.gen(function* () {
               if (!hold?.target?.hostedProofRequired) return
               const passed = yield* coldReview
@@ -317,8 +323,7 @@ const layer = Layer.effect(
                 const { reportSHA256, testCases, ...recorded } = previous
                 if (!isDeepStrictEqual(recorded, identity) || !WorkflowSettlementV2.samePackageCases(testCases, passed.hosted.tests))
                   return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_PACKAGE_PROOF_CONFLICT" })
-                const worktree = yield* fs.realPath(placement.host.directory)
-                yield* WorkflowSettlementV2.verifyRetainedPackage(fs, worktree, reportSHA256)
+                yield* verifyRetainedReport(reportSHA256)
                 return { ...packet, reportSHA256 }
               }
               const verified = yield* placement.verifyPackage(passed.hosted.tests)
@@ -346,8 +351,7 @@ const layer = Layer.effect(
                     ))
                     yield* placement.verifyGit
                     yield* placement.verifyIndex()
-                    const worktree = yield* fs.realPath(placement.host.directory)
-                    yield* WorkflowSettlementV2.verifyRetainedPackage(fs, worktree, proof.reportSHA256)
+                    yield* verifyRetainedReport(proof.reportSHA256)
                   }),
                 },
               )
@@ -380,8 +384,7 @@ const layer = Layer.effect(
                           yield* placement.verifyGit
                           yield* placement.verifyIndex()
                           yield* recheck
-                          const worktree = yield* fs.realPath(placement.host.directory)
-                          yield* WorkflowSettlementV2.verifyRetainedPackage(fs, worktree, packet.reportSHA256)
+                          yield* verifyRetainedReport(packet.reportSHA256)
                         }))
                         return yield* invoke
                       }),
