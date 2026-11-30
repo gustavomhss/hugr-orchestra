@@ -71,21 +71,37 @@ export async function resolveCliBinary(logger: Logger, shellStateHome?: string, 
   return finishCliResolution(artifact, () => run(artifact.path, ["--version"], logger, { signal }), cache(shellStateHome))
 }
 
-export async function resolveOwnedCli(logger: Logger, shellStateHome: () => Promise<string | undefined>, signal?: AbortSignal): Promise<{
-  path: string
-  expectedVersion?: string
-}> {
+export async function resolveOwnedCli(
+  logger: Logger & { log(message: string, entry: string): void },
+  shellStateHome: () => Promise<string | undefined>,
+  signal?: AbortSignal,
+): Promise<{ path: string; expectedVersion?: string }> {
+  const started = process.platform === "darwin" && process.env.ORCHESTRA_DESKTOP_STARTUP_TRACE === "1"
+    ? Date.now()
+    : undefined
   const { app } = await import("electron")
   if (!app.isPackaged || process.platform !== "darwin") return { path: await resolveCliBinary(logger, await shellStateHome(), signal) }
   const { nativeCliTarget, verifyMacOwnedCli } = await import("./cli-artifacts")
+  const milestones: Record<string, number> | undefined = started === undefined ? undefined : { started, loaded: Date.now() }
   const target = nativeCliTarget(process.platform, process.arch)
   signal?.throwIfAborted()
   const artifact = await verifyMacOwnedCli(
     join(process.resourcesPath, "cli"),
     target,
     app.getVersion(),
-    (file) => verifyBootstrapSignature(target, file, signal),
-  )
+    (file) => {
+      if (!milestones) return verifyBootstrapSignature(target, file, signal)
+      milestones.codesignStarted = Date.now()
+      return verifyBootstrapSignature(target, file, signal).finally(() => {
+        milestones.codesign = Date.now()
+      })
+    },
+    milestones && ((phase) => {
+      milestones[phase] = Date.now()
+    }),
+  ).finally(() => {
+    if (milestones) logger.log("desktop CLI preparation milestones", JSON.stringify(milestones))
+  })
   signal?.throwIfAborted()
   logger.log("v2 CLI executable resolved", { binary: artifact.path, version: artifact.version, packaged: true })
   // Shared runtimes and older apps may still need their installed copies.

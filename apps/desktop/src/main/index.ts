@@ -12,7 +12,6 @@ import { Cause, Deferred, Effect, Exit, Fiber } from "effect"
 import type { ServerReadyData } from "../preload/types"
 import { checkAppExists, resolveAppPath } from "./apps"
 import { CHANNEL } from "./constants"
-import { registerIpcHandlers, sendDeepLinks, sendMenuCommand } from "./ipc"
 import { handleDockRPC } from "./app-dock-rpc"
 import { LinuxWorkspaceRPC } from "./linux-workspace-rpc"
 import { forwardInitializationFailure } from "./initialization"
@@ -37,21 +36,20 @@ import {
   getLastFocusedWindow,
   isMainWindow,
   registerRendererProtocol,
+  sendDeepLinks,
+  sendMenuCommand,
   setRelaunchHandler,
   setAppQuitting,
   setBackgroundColor,
   setDockIcon,
   restoreMainWindows,
 } from "./windows"
-import { createWslServersController } from "./wsl/servers"
 import { registerWslIpcHandlers } from "./wsl/ipc"
-import { spawnWslSidecar } from "./wsl/sidecar"
 import { cleanupStoreFiles } from "./store-cleanup"
 import { resolveOwnedCli, startBackgroundCli } from "./background-cli"
 import { sidecarMode, startOwnedServe } from "./owned-serve"
 import { activityCustodyConfigured, loadActivityCustody } from "./activity-custody"
 import { startDockChannel } from "./dock-channel"
-import { readWslExpectedVersion } from "./cli-version"
 import { nativeT, setNativeTranslations } from "./native-translations"
 import { applyDiskCacheCap } from "./disk-cache"
 import { startupFailureDialog } from "./startup-failure"
@@ -195,30 +193,28 @@ const main = Effect.gen(function* () {
   if (!custody) initCrashReporter()
 
   applyDiskCacheCap(app.commandLine)
-  const wslVersion = yield* Effect.promise(() =>
-    readWslExpectedVersion(
+  const wslServers = process.platform === "win32" ? yield* Effect.promise(async () => {
+    const [{ readWslExpectedVersion }, { createWslServersController }, { spawnWslSidecar }] = await Promise.all([
+      import("./cli-version"), import("./wsl/servers"), import("./wsl/sidecar"),
+    ])
+    const version = await readWslExpectedVersion(
       process.platform,
       app.isPackaged ? join(process.resourcesPath, "cli") : join(import.meta.dirname, "../../resources/cli"),
       app.getVersion(),
-    ),
-  )
-  const wslServers = createWslServersController(
-    wslVersion,
-    async (distro) => {
-      logger.log("spawning wsl sidecar", { distro })
-      return spawnWslSidecar(distro, {
-        onLine: (line) => logger.log("wsl sidecar", { distro, stream: line.stream, text: line.text }),
-      })
-    },
-    {
-      logger: {
-        log: (message, meta) => logger.log(message, meta),
-        error: (message, meta) => logger.error(message, meta),
+    )
+    return createWslServersController(
+      version,
+      (distro) => {
+        logger.log("spawning wsl sidecar", { distro })
+        return spawnWslSidecar(distro, {
+          onLine: (line) => logger.log("wsl sidecar", { distro, stream: line.stream, text: line.text }),
+        })
       },
-    },
-  )
+      { logger },
+    )
+  }) : undefined
   const stopSidecars = async () => {
-    await killSidecar().finally(() => Promise.all([wslServers.stopAll(), shutdown.dock?.close()]))
+    await killSidecar().finally(() => Promise.all([wslServers?.stopAll(), shutdown.dock?.close()]))
   }
   const shutdown = {
     runtimeStop: undefined as (() => Promise<void>) | undefined,
@@ -259,7 +255,11 @@ const main = Effect.gen(function* () {
   }
 
   applyDesktopEnv(app.getPath("userData"))
-  const shellEnvReady = loadDesktopShellEnv(app.getPath("userData"))
+  const traceDesktopStartup = process.platform === "darwin" && process.env.ORCHESTRA_DESKTOP_STARTUP_TRACE === "1"
+  const shellEnvReady = loadDesktopShellEnv(app.getPath("userData")).then((environment) => {
+    if (traceDesktopStartup) logger.log("desktop shell environment ready")
+    return environment
+  })
 
   app.on("second-instance", (_event: Event, argv: string[]) => {
     const urls = argv.filter((arg: string) => arg.startsWith("orchestra://"))
@@ -368,7 +368,10 @@ const main = Effect.gen(function* () {
     return shutdown.startup.acquire(async (signal) => {
       const [cli, env, dock] = await Promise.allSettled([
         resolveOwnedCli(logger, () => shellEnvReady.then((shellEnv) => shellEnv?.XDG_STATE_HOME), signal),
-        shellEnvReady.then(() => sidecarLaunchEnv(app.getPath("userData"))),
+        shellEnvReady.then(() => sidecarLaunchEnv(app.getPath("userData"))).then((environment) => {
+          if (traceDesktopStartup) logger.log("owned sidecar environment ready")
+          return environment
+        }),
         shutdown.startup.acquire(() => startDockChannel({
           onMessage: (message, reply) => {
             void dockReady.promise.then(() => {
@@ -378,7 +381,10 @@ const main = Effect.gen(function* () {
           },
           onClose: () =>
             void LinuxWorkspaceRPC.close().catch(() => writeLog("utility", "linux access cleanup failed", {}, "warn")),
-        }), (channel) => { shutdown.dock = channel }, (channel) => channel.close()),
+        }), (channel) => {
+          shutdown.dock = channel
+          if (traceDesktopStartup) logger.log("owned Dock channel ready")
+        }, (channel) => channel.close()),
       ])
       if (cli.status === "rejected") throw cli.reason
       if (env.status === "rejected") throw env.reason
@@ -445,6 +451,7 @@ const main = Effect.gen(function* () {
     { setupAutoUpdater, showUpdaterDialog },
     { registerActivityArmIpc },
     { registerActivityAttestationIpc },
+    { registerIpcHandlers },
     { registerLiveLoop },
     { registerLiveTray },
     { registerLiveOverlay },
@@ -456,6 +463,7 @@ const main = Effect.gen(function* () {
     import("./updater"),
     import("./activity-arm-ipc"),
     import("./activity-attestation-ipc"),
+    import("./ipc"),
     import("./live-loop"),
     import("./live-tray"),
     import("./live-overlay"),
@@ -506,9 +514,13 @@ const main = Effect.gen(function* () {
   shutdown.live = liveOwner
   app.once("will-quit", liveLoop.destroy)
   registerLiveTray({ loop: liveLoop })
+  // Windows can end an OS session without waiting for renderer flushing. Keep those draft writes synchronous.
+  const draftStorage = process.platform === "darwin" ? undefined : yield* Effect.promise(() => import("./draft-store"))
+  if (shutdown.promise) return
   shutdown.runtimeStop = registerIpcHandlers({
     liveLoop,
     liveRecovery: liveOwner.recovery,
+    createDraftStore: draftStorage?.createDesktopDraftStore,
     killSidecar: () => killSidecar(),
     relaunch,
     awaitInitialization: Effect.fnUntraced(
@@ -576,7 +588,7 @@ const main = Effect.gen(function* () {
         healthChecked: false,
       })
 
-      if (process.platform === "win32") {
+      if (wslServers) {
         void wslServers.initialize().catch((error) => logger.error("wsl server initialization failed", error))
       }
 
@@ -586,7 +598,7 @@ const main = Effect.gen(function* () {
 
     const owned = yield* Effect.promise(() => earlyOwned ?? acquireOwnedSidecar())
 
-    if (process.platform === "win32") {
+    if (wslServers) {
       void wslServers.initialize().catch((error) => logger.error("wsl server initialization failed", error))
     }
 

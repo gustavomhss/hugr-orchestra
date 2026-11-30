@@ -105,7 +105,7 @@ function read(sdk: ClaudeCodeSDK.Interface, env: Parameters<typeof ClaudeHostOpt
       abortController: abort,
       settingSources: ["project"],
     })
-    let query: ReturnType<ClaudeCodeSDK.Interface["query"]> | undefined
+    let query: Awaited<ReturnType<ClaudeCodeSDK.Interface["query"]>> | undefined
     // The SDK can start a process before query() throws. Register cleanup first.
     yield* Effect.addFinalizer(() => Effect.promise(async () => {
       abort.abort()
@@ -115,14 +115,17 @@ function read(sdk: ClaudeCodeSDK.Interface, env: Parameters<typeof ClaudeHostOpt
         await lifetime.join()
       }
     }))
-    const active = sdk.query({
-      options: lifetime.options,
-      prompt: (async function* (): AsyncGenerator<SDKUserMessage> {
-        if (!abort.signal.aborted)
-          await new Promise<void>((resolve) => abort.signal.addEventListener("abort", () => resolve(), { once: true }))
-      })(),
-    })
-    query = active
+    // Keep the first SDK import and handle assignment together so cancellation can close the opened query.
+    const active = yield* Effect.uninterruptible(Effect.promise(async () => {
+      query = await sdk.query({
+        options: lifetime.options,
+        prompt: (async function* (): AsyncGenerator<SDKUserMessage> {
+          if (!abort.signal.aborted)
+            await new Promise<void>((resolve) => abort.signal.addEventListener("abort", () => resolve(), { once: true }))
+        })(),
+      })
+      return query
+    }))
     return yield* Effect.tryPromise(() => active.accountInfo()).pipe(
       Effect.map(
         (info): ClaudeCodeAccount.Account =>

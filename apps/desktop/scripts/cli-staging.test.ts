@@ -558,7 +558,8 @@ test.skipIf(process.platform !== "darwin")("concurrent CLI publication rechecks 
 
 test.skipIf(process.platform === "win32")("Mac-owned CLI verifies and resolves in place with its packaged companions", async () => {
   const target = "darwin-arm64"
-  const input = await fixture([target])
+  const secondChunkOffset = 8 * 1024 * 1024
+  const input = await fixture([target], () => "a".repeat(secondChunkOffset + 1))
   await stageCliArtifacts(input)
   const resources = join(input.root, "Resources")
   const cli = join(resources, "cli")
@@ -573,8 +574,10 @@ test.skipIf(process.platform === "win32")("Mac-owned CLI verifies and resolves i
     signatures.push(file)
     return fixtureSignature(file)
   }
-  const artifact = await verifyMacOwnedCli(cli, target, input.version, signature)
+  const phases: string[] = []
+  const artifact = await verifyMacOwnedCli(cli, target, input.version, signature, (phase) => phases.push(phase))
   expect(artifact).toEqual({ path: join(cli, `orchestra-${target}`), version: input.version })
+  expect(phases.sort()).toEqual(["digest", "layout", "ripgrep"])
   expect(signatures).toEqual([join(cli, `ripgrep-${target}`, "rg")])
   await expect(verifyMacOwnedCli(cli, target, "other-version", signature)).rejects.toThrow("version")
   const shadow = join(cli, omniCompanions(target)[0]!)
@@ -586,7 +589,8 @@ test.skipIf(process.platform === "win32")("Mac-owned CLI verifies and resolves i
   await expect(verifyMacOwnedCli(cli, target, input.version, signature)).rejects.toThrow("relative link")
   await rm(parserLink)
   await symlink(`tree-sitter-${target}`, parserLink, "dir")
-  await writeFile(artifact.path, "tampered CLI")
+  const executable = await open(artifact.path, "r+")
+  await executable.write(Buffer.from("b"), 0, 1, secondChunkOffset).finally(() => executable.close())
   await expect(verifyMacOwnedCli(cli, target, input.version, signature)).rejects.toThrow("digest")
 }, STAGING_TIMEOUT)
 

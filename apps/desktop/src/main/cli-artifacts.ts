@@ -167,6 +167,7 @@ export async function verifyCliArtifact(
   directory: string,
   target: string,
   pin?: Pick<CliArtifactManifest["artifacts"][number], "file" | "sha256"> & { version: string },
+  bufferSize = 1024 * 1024,
 ): Promise<{ path: string; version: string }> {
   const manifest = await readCliManifest(directory)
   const artifact = manifest.artifacts.find((entry) => entry.target === target)
@@ -176,7 +177,7 @@ export async function verifyCliArtifact(
   const digest = await withCliFile(directory, artifact.file, async (handle) => {
     const hash = createHash("sha256")
     // The installed CLI can be hundreds of MiB. Bound the allocation on every verified startup.
-    const buffer = Buffer.allocUnsafe(1024 * 1024)
+    const buffer = Buffer.allocUnsafe(bufferSize)
     for (;;) {
       const result = await handle.read(buffer, 0, buffer.length, null)
       if (result.bytesRead === 0) return hash.digest("hex")
@@ -204,21 +205,32 @@ export async function requireMacOwnedCliLayout(directory: string, target: string
   await requireOmniPair(omni, target)
 }
 
+type MacOwnedCliPhase = "digest" | "layout" | "ripgrep"
+
 export async function verifyMacOwnedCli(
   directory: string,
   target: string,
   expectedVersion: string,
   signature: (file: string) => Promise<boolean>,
+  onPhase?: (phase: MacOwnedCliPhase) => void,
 ) {
+  function track<A>(phase: MacOwnedCliPhase, result: Promise<A>) {
+    return onPhase ? result.finally(() => onPhase(phase)) : result
+  }
+
   const ripgrep = join(directory, `ripgrep-${target}`)
   const [artifact, layout, rg] = await Promise.allSettled([
-    verifyCliArtifact(directory, target),
-    requireMacOwnedCliLayout(directory, target),
-    optionalStat(ripgrep).then(async (stat) => {
-      if (!stat) return
-      if (!stat.isDirectory()) throw new Error("Packaged macOS ripgrep directory must be real")
-      await RipgrepBundle.verify(ripgrep, cliRipgrepKey(target)!, { signature, signed: ripgrepSigning(target) })
-    }),
+    // Use fewer filesystem callbacks while Electron initializes the window on the same event loop.
+    track("digest", verifyCliArtifact(directory, target, undefined, 8 * 1024 * 1024)),
+    track("layout", requireMacOwnedCliLayout(directory, target)),
+    track(
+      "ripgrep",
+      optionalStat(ripgrep).then(async (stat) => {
+        if (!stat) return
+        if (!stat.isDirectory()) throw new Error("Packaged macOS ripgrep directory must be real")
+        await RipgrepBundle.verify(ripgrep, cliRipgrepKey(target)!, { signature, signed: ripgrepSigning(target) })
+      }),
+    ),
   ])
   for (const result of [layout, rg]) if (result.status === "rejected") throw result.reason
   if (artifact.status === "rejected") throw artifact.reason

@@ -11,11 +11,12 @@ function trusted(event: IpcMainInvokeEvent, channel: string) {
   requireTrustedSender(event, rendererDevUrl(app.isPackaged, process.env.ELECTRON_RENDERER_URL), channel)
 }
 
-export function registerWslIpcHandlers(controller: WslServersController) {
+export function registerWslIpcHandlers(controller: WslServersController | undefined) {
   if (process.platform !== "win32") {
     registerUnavailableWslIpcHandlers()
     return
   }
+  if (!controller) throw new Error("WSL servers controller was not initialized")
 
   const subscriptions = new Map<number, () => void>()
   const unsubscribe = (id: number) => {

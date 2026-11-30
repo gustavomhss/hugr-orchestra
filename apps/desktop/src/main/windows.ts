@@ -40,6 +40,14 @@ const oc2Background = {
   dark: resolveThemeVariant(oc2Theme.dark, true)["background-base"],
 }
 
+export function sendMenuCommand(win: BrowserWindow, id: string) {
+  win.webContents.send("menu-command", id)
+}
+
+export function sendDeepLinks(win: BrowserWindow, urls: string[]) {
+  win.webContents.send("deep-link", urls)
+}
+
 protocol.registerSchemesAsPrivileged([
   {
     scheme: rendererProtocol,
