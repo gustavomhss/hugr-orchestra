@@ -89,6 +89,7 @@ jobs:
         if: inputs.reuse_packaged_run != ''
         run: ditto -x -k "$RUNNER_TEMP/activity-monitor/orchestra-mac-intel.zip" "$RUNNER_TEMP/activity-monitor"
       - name: Measure startup and read the declared cache in packaged Desktop
+        timeout-minutes: 6
         env:
           SOURCE_SHA: ${{ inputs.source_sha }}
           REUSED_RUN: ${{ inputs.reuse_packaged_run }}
@@ -339,7 +340,7 @@ jobs:
                   }, 5_000)
                 : await readChildPhases()
               console.log("Owned CLI startup phases (ms from launch)", JSON.stringify(childStartupMs))
-              const authenticatedMs = Number(phaseMs["owned sidecar authenticated"] ?? phaseMs["server ready"])
+              const authenticatedMs = Number(phaseMs["owned sidecar authenticated"])
               console.log("Packaged Mac used only its owned server launch for version and readiness")
               if (expanded === "false") await click("Extensions toggle", extensions)
               const monitorClickedAt = await click("Monitor", `document.querySelector('#orchestra-advanced-navigation button[aria-label="Monitor"]')`)
@@ -489,9 +490,26 @@ jobs:
             } finally {
               socket.close()
             }
+          } catch (error) {
+            if (!existsSync(join(evidence, "mac-first-use.json"))) {
+              const mainLogs = new Bun.Glob("orchestra-onboarding-*/desktop/logs/*/main.log")
+              for await (const file of mainLogs.scan({ cwd: desktopTemp, absolute: true })) {
+                const lines = (await Bun.file(file).text()).split("\n")
+                const milestones = lines.filter((line) =>
+                  /\]\s+(app starting|native app ready|desktop feature imports started|owned sidecar acquisition started|v2 CLI executable resolved|owned serve starting|owned sidecar authenticated|server ready|desktop startup failed|owned serve health check failed)\b/.test(line))
+                console.error("Desktop startup milestones before failure", milestones.join("\n"))
+              }
+            }
+            throw error
           } finally {
             clearInterval(sampler)
-            if (desktop.exitCode === null) desktop.kill()
+            if (desktop.exitCode === null) {
+              desktop.kill()
+              const force = setTimeout(() => {
+                if (desktop.exitCode === null) desktop.kill("SIGKILL")
+              }, 4_000)
+              await desktop.exited.finally(() => clearTimeout(force))
+            }
             await desktop.exited
           }
           TS
