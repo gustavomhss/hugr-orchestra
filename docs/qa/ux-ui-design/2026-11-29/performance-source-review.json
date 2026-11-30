@@ -1,0 +1,471 @@
+{
+  "status": "Revisão estática concluída e recibo final after5 analisado. Não é perfil causal ou prova universal de ausência de regressão.",
+  "reviewed_base": "42a8083efa107c91967685f12e89f4ca38da0c9b",
+  "reviewed_after1": "e0622dda163419a4bd53781c420a96da12ac6c1d",
+  "reviewed_intermediate_final": "a709d8636888dabb191bfb2559678e2b34fae849",
+  "reviewed_after3_local": "99dc73a94bbb2f6e5d6ece927dcbd4ba703c9b85",
+  "reviewed_after3_tree": "20177f7dfd948cc9b14d44ab8ba0d4cf4a4d8501",
+  "scope": "Diferenças de fonte montadas na casca, sessão, prompt, timeline e UI compartilhada; sem edição de produto ou execução de testes locais",
+  "observations": [
+    {
+      "id": "PERF-SOURCE-01",
+      "subject": "Compositor e geometria da conversa",
+      "source": [
+        {
+          "path": "packages/session-ui/src/v2/components/prompt-input/index.tsx",
+          "sha": "e0622dda163419a4bd53781c420a96da12ac6c1d",
+          "lines": [
+            241,
+            270
+          ]
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/composer.css",
+          "sha": "e0622dda163419a4bd53781c420a96da12ac6c1d",
+          "lines": [
+            1,
+            112
+          ]
+        },
+        {
+          "path": "packages/app-shell/src/components/prompt-input-v2.tsx",
+          "sha": "e0622dda163419a4bd53781c420a96da12ac6c1d",
+          "lines": [
+            110,
+            132
+          ]
+        }
+      ],
+      "change": "Toolbar ganhou altura automática, padding vertical e flex-wrap; dock usa container inline-size; tools passam à ordem real do DOM.",
+      "runtime_evidence": "Nas nove amostras de streaming de cada job, clientHeight do transcript é 519px no baseline e 503px em after1 e after2; headerHeight permanece 92px. É uma mudança real de geometria de 16px, não prova de custo de layout. After2 não repete o grande atraso de after1 apesar da mesma altura útil, portanto esta mudança isolada não é explicação suficiente.",
+      "causal_assessment": "Hipótese de layout/estilo a investigar caso o controle contemporâneo confirme um gap. O diff não adiciona reconstrução do compositor por cada delta, mas modifica o layout sobre o qual observadores/virtualização existentes trabalham.",
+      "needed_counterproof": "Trace baseline/candidato em condições comparáveis que separe scripting, Recalculate Style e Layout; se um custo extra apontar para este caminho, comparação controlada do hunk específico sem remover contratos de teclado/acessibilidade."
+    },
+    {
+      "id": "PERF-SOURCE-02",
+      "subject": "Jump to latest",
+      "source": [
+        {
+          "path": "packages/app-shell/src/pages/session/timeline/message-timeline.tsx",
+          "sha": "e0622dda163419a4bd53781c420a96da12ac6c1d",
+          "lines": [
+            151,
+            163
+          ]
+        },
+        {
+          "path": "packages/app-shell/src/pages/session/timeline/message-timeline.tsx",
+          "sha": "e0622dda163419a4bd53781c420a96da12ac6c1d",
+          "lines": [
+            1110,
+            1152
+          ]
+        }
+      ],
+      "change": "Efeito síncrono vinculado a overflow/jump; atributos aria-hidden/inert/tabIndex e hit test acompanham esses mesmos flags.",
+      "causal_assessment": "É trabalho reativo novo, mas suas dependências são flags de scroll; não o texto, índice de delta ou árvore de mensagens. O efeito lê activeElement e só foca a lista quando o botão perdeu visibilidade enquanto possuía foco. Não adiciona medidas geométricas nem loop por delta no trecho revisto.",
+      "caveat": "Somente a leitura estática foi feita; a frequência de execução desses efeitos não foi medida no CI."
+    },
+    {
+      "id": "PERF-SOURCE-03",
+      "subject": "Motion, readonly e resize",
+      "source": [
+        {
+          "path": "packages/ui/src/components/scroll-view.tsx",
+          "sha": "e0622dda163419a4bd53781c420a96da12ac6c1d",
+          "lines": [
+            285,
+            335
+          ]
+        },
+        {
+          "path": "packages/ui/src/utils/motion.ts",
+          "sha": "e0622dda163419a4bd53781c420a96da12ac6c1d",
+          "lines": [
+            1,
+            9
+          ]
+        },
+        {
+          "path": "packages/app-shell/src/utils/motion.ts",
+          "sha": "e0622dda163419a4bd53781c420a96da12ac6c1d",
+          "lines": [
+            1,
+            1
+          ]
+        },
+        {
+          "path": "packages/ui/src/components/checkbox.tsx",
+          "sha": "e0622dda163419a4bd53781c420a96da12ac6c1d",
+          "lines": [
+            12,
+            29
+          ]
+        },
+        {
+          "path": "packages/ui/src/components/resize-handle.tsx",
+          "sha": "e0622dda163419a4bd53781c420a96da12ac6c1d",
+          "lines": [
+            1,
+            141
+          ]
+        }
+      ],
+      "change": "Shared smoothScroll mantém o corpo da função anterior de app; ScrollView o chama nos eventos de teclado. Checkbox cancela ativação readonly no click. Resize acrescenta semântica AX e manipulação de pointer/tecla com cleanup.",
+      "causal_assessment": "Não encontrei caminho novo executado por fragmento de resposta. matchMedia/getComputedStyle desses handlers não são chamados em cada delta. Os cenários de streaming não pressionam as teclas de scroll nem redimensionam por arraste.",
+      "caveat": "A correção posterior de Home/smooth ainda será qualificada no recibo final; não pertence a after1."
+    },
+    {
+      "id": "PERF-SOURCE-04",
+      "subject": "Prompt e autocomplete",
+      "source": [
+        {
+          "path": "packages/session-ui/src/v2/components/prompt-input/index.tsx",
+          "sha": "e0622dda163419a4bd53781c420a96da12ac6c1d",
+          "lines": [
+            55,
+            66
+          ]
+        },
+        {
+          "path": "packages/session-ui/src/v2/components/prompt-input/index.tsx",
+          "sha": "e0622dda163419a4bd53781c420a96da12ac6c1d",
+          "lines": [
+            102,
+            116
+          ]
+        },
+        {
+          "path": "packages/session-ui/src/v2/components/prompt-input/interaction.ts",
+          "sha": "e0622dda163419a4bd53781c420a96da12ac6c1d",
+          "lines": [
+            138,
+            150
+          ]
+        },
+        {
+          "path": "packages/session-ui/src/v2/components/prompt-input/interaction.ts",
+          "sha": "e0622dda163419a4bd53781c420a96da12ac6c1d",
+          "lines": [
+            210,
+            242
+          ]
+        }
+      ],
+      "change": "ARIA/IDs e status de loading das sugestões; guarda contra Enter/Tab enquanto busca está pendente; consulta de opção restrita à raiz do composer.",
+      "causal_assessment": "activeOptionID interrompe quando o popover está fechado e a lista é montada pelo Show apenas aberta. Os handlers e a busca de sugestões dependem do prompt/popover, não da resposta recebida. Alterações de formatação em readPromptEditor e helpers não acrescentam operações semânticas."
+    },
+    {
+      "id": "PERF-SOURCE-05",
+      "subject": "Global sync e seleção de projeto",
+      "source": [
+        {
+          "path": "packages/app-shell/src/context/global-sync/child-store.ts",
+          "sha": "e0622dda163419a4bd53781c420a96da12ac6c1d",
+          "lines": [
+            209,
+            225
+          ]
+        },
+        {
+          "path": "packages/app-shell/src/context/server-sync.tsx",
+          "sha": "e0622dda163419a4bd53781c420a96da12ac6c1d",
+          "lines": [
+            221,
+            240
+          ]
+        },
+        {
+          "path": "packages/app-shell/src/hooks/use-providers.ts",
+          "sha": "e0622dda163419a4bd53781c420a96da12ac6c1d",
+          "lines": [
+            14,
+            52
+          ]
+        },
+        {
+          "path": "packages/app-shell/src/context/layout.tsx",
+          "sha": "e0622dda163419a4bd53781c420a96da12ac6c1d",
+          "lines": [
+            547,
+            568
+          ]
+        }
+      ],
+      "change": "Getters de pronto/erro/fetching de provider e guard antes de alterar seleção de projeto.",
+      "causal_assessment": "Getters consultam a mesma query de provider já existente. O guard é acionado apenas por setSelection e só consulta os guardas em troca efetiva de servidor/diretório. Não altera despacho de SSE, reducer de mensagens, projeção, cache de histórico ou reconciliação por delta nos diffs examinados."
+    },
+    {
+      "id": "PERF-SOURCE-06",
+      "subject": "CSS gerado de paletas",
+      "source": [
+        {
+          "path": "packages/app-shell/src/orchestra/palette/context.tsx",
+          "sha": "e0622dda163419a4bd53781c420a96da12ac6c1d",
+          "lines": [
+            8,
+            45
+          ]
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/palette/context.tsx",
+          "sha": "e0622dda163419a4bd53781c420a96da12ac6c1d",
+          "lines": [
+            78,
+            92
+          ]
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/palette/catalog.ts",
+          "sha": "e0622dda163419a4bd53781c420a96da12ac6c1d",
+          "lines": [
+            1,
+            26
+          ]
+        },
+        {
+          "path": "packages/app-shell/e2e/performance/benchmark.ts",
+          "sha": "42a8083efa107c91967685f12e89f4ca38da0c9b",
+          "lines": [
+            105,
+            125
+          ]
+        },
+        {
+          "path": "packages/app-shell/e2e/performance/timeline/session-timeline-benchmark.fixture.ts",
+          "sha": "42a8083efa107c91967685f12e89f4ca38da0c9b",
+          "lines": [
+            165,
+            181
+          ]
+        },
+        {
+          "path": "packages/app-shell/public/oc-theme-preload.js",
+          "sha": "94b63ed56e6adcba0edefb9a2353f209948229cb",
+          "lines": [
+            22,
+            55
+          ]
+        },
+        {
+          "path": "packages/app-shell/vite.js",
+          "sha": "94b63ed56e6adcba0edefb9a2353f209948229cb",
+          "lines": [
+            53,
+            57
+          ]
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/palette/generate.ts",
+          "sha": "94b63ed56e6adcba0edefb9a2353f209948229cb",
+          "lines": [
+            203,
+            206
+          ]
+        }
+      ],
+      "change": "Cinco folhas geradas acrescentam 21.766 linhas e removem 12 em baseline→after1. As regras adicionais cobrem folhas autorais de outros capítulos.",
+      "causal_assessment": "A importação é lazy por import.meta.glob; só recolors(palette) carrega/injeta CSS. System, dark e light não recolorem. Contextos novos do benchmark não gravam preferência de paleta, portanto o caminho de fonte seleciona system sem essas cinco folhas. Não é correto tratar as 21.8k linhas como CSS comprovadamente montado nesta medição.",
+      "runtime_limit": "Os artefatos não registram a paleta resolvida, a lista de stylesheets ou requests de recursos. Não afirmo uma captura runtime de Light; a conclusão sobre ausência de folha gerada é inferência da fonte/configuração.",
+      "preload_counterproof": {
+        "detail": "Existe CSS first-paint sempre inline, contendo scheme e regras de background; não equivale às cinco folhas completas ampliadas. O preload só seleciona paleta recolorida se existe preferência salva/legada; contexto novo usa system.",
+        "path": "packages/app-shell/src/orchestra/palette/generated/first-paint.css",
+        "blob": "3bd6236d718f42d198acdaa44933e2408868aa2c",
+        "same_blob_at": [
+          "42a8083efa107c91967685f12e89f4ca38da0c9b",
+          "e0622dda163419a4bd53781c420a96da12ac6c1d",
+          "94b63ed56e6adcba0edefb9a2353f209948229cb"
+        ],
+        "runtime_capture": false
+      }
+    },
+    {
+      "id": "PERF-SOURCE-07",
+      "subject": "CSS compartilhado e altura curta posterior",
+      "source": [
+        {
+          "path": "packages/ui/src/styles/theme.css",
+          "sha": "e0622dda163419a4bd53781c420a96da12ac6c1d",
+          "lines": [
+            16,
+            21
+          ]
+        },
+        {
+          "path": "packages/ui/src/styles/utilities.css",
+          "sha": "e0622dda163419a4bd53781c420a96da12ac6c1d",
+          "lines": [
+            102,
+            118
+          ]
+        },
+        {
+          "path": "packages/app-shell/src/pages/session/timeline/message-timeline.tsx",
+          "sha": "a709d8636888dabb191bfb2559678e2b34fae849",
+          "lines": [
+            134,
+            139
+          ]
+        },
+        {
+          "path": "packages/app-shell/src/pages/session/timeline/message-timeline.tsx",
+          "sha": "a709d8636888dabb191bfb2559678e2b34fae849",
+          "lines": [
+            344,
+            359
+          ]
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/composer.css",
+          "sha": "a709d8636888dabb191bfb2559678e2b34fae849",
+          "lines": [
+            314,
+            322
+          ]
+        }
+      ],
+      "change": "Tokens de tracking passaram de números CSS inválidos a comprimentos; estilos comuns/composer mudaram. Após after1, uma media query de altura e getter booleano alteram padding/header somente em <=500px.",
+      "causal_assessment": "Mudanças de CSS comum podem modificar layout/custos de estilo e precisam de trace para atribuição. O benchmark de stream fixa 1366x768, portanto a nova variante curta fica inativa; permanece a leitura de sinal/getter, sem novo observer de geometria, overscan ou agendamento por delta no diff revisto.",
+      "caveat": "After2 usa outra árvore que after1 e é apresentado separadamente. A correção seguinte está discriminada em PERF-SOURCE-08."
+    },
+    {
+      "id": "PERF-SOURCE-08",
+      "subject": "Árvore intermediária de after3: Home/smooth e tinta do fallback",
+      "source": [
+        {
+          "path": "packages/ui/src/components/scroll-view.tsx",
+          "sha": "99dc73a94bbb2f6e5d6ece927dcbd4ba703c9b85",
+          "lines": [
+            20,
+            27
+          ]
+        },
+        {
+          "path": "packages/ui/src/components/scroll-view.tsx",
+          "sha": "99dc73a94bbb2f6e5d6ece927dcbd4ba703c9b85",
+          "lines": [
+            297,
+            355
+          ]
+        },
+        {
+          "path": "packages/app-shell/src/pages/session/timeline/message-timeline.tsx",
+          "sha": "99dc73a94bbb2f6e5d6ece927dcbd4ba703c9b85",
+          "lines": [
+            1152,
+            1165
+          ]
+        },
+        {
+          "path": "packages/app-shell/src/pages/session/session-fallback.tsx",
+          "sha": "99dc73a94bbb2f6e5d6ece927dcbd4ba703c9b85",
+          "lines": [
+            32,
+            97
+          ]
+        }
+      ],
+      "change": "ScrollView permite delegar o pedido de scroll de teclado ao owner virtualizado. A timeline usa scrollToOffset/scrollToEnd existentes, evitando o cancelamento do smooth por medições quando o DOM era movido fora desse owner. Fallback troca somente classes de tinta para tokens V2 e acrescenta marker de teste.",
+      "causal_assessment": "requestScroll só é chamado no keydown após os guards existentes de alvo, owner e tecla. O callback da timeline não adiciona effect/observer/loop por delta. O fallback de consumidores sem callback preserva scrollBy/scrollTo. Os benchmarks de streaming não executam essas teclas; erro/Not found não aparece nos cenários aprovados. Não há hipótese concreta de custo novo por delta nesse diff, mas o benchmark final continua necessário para qualificar a árvore integrada.",
+      "runtime_limit": "After3/run 46358724346 concluiu 18/18 no CI head 14bd4dadcb5d4972387cc28c34b64b0ecb7e5a78; é intermediário. O benchmark não executa as teclas de scroll e não prova esse gesto. After4 qualificará a árvore com correção posterior da camada dos wrappers."
+    },
+    {
+      "id": "PERF-SOURCE-09",
+      "subject": "Camada de pintura dos wrappers, posterior a after3",
+      "source": [
+        {
+          "path": "packages/app-shell/src/pages/new-session/new-session-view.tsx",
+          "sha": "703a0ca8b0c05d81e1883f55bfacaed2356c0787",
+          "lines": [
+            35,
+            42
+          ]
+        },
+        {
+          "path": "packages/app-shell/src/pages/session/session-fallback.tsx",
+          "sha": "703a0ca8b0c05d81e1883f55bfacaed2356c0787",
+          "lines": [
+            32,
+            97
+          ]
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/session.css",
+          "sha": "703a0ca8b0c05d81e1883f55bfacaed2356c0787",
+          "lines": [
+            204,
+            219
+          ]
+        }
+      ],
+      "change": "Somente relative z-[1] em quatro wrappers: conteúdo de nova sessão, Not found, Retry e Loading. O vidro comum já usa pseudo-elemento absoluto z-index0; o conteúdo da timeline/dock/rail já ficava em z-index1.",
+      "causal_assessment": "Nenhuma nova leitura, callback, efeito ou lógica por delta. Muda stacking/paint e pode afetar a transição de Loading; requer recibo da árvore final conforme o contrato da campanha. After3 continuará registrado como intermediário.",
+      "runtime_limit": "Revisão da fonte e da contraprova PNG anterior à correção. After4 e novas capturas ainda pendentes."
+    },
+    {
+      "id": "PERF-SOURCE-10",
+      "subject": "Mensagem de falha de criação do terminal, após after4",
+      "source": [
+        {
+          "path": "packages/app-shell/src/context/terminal.tsx",
+          "sha": "6efbc330f47aaac9cbb861f2fe0d589d0f0003fd",
+          "lines": [
+            353,
+            401
+          ]
+        },
+        {
+          "path": "packages/app-shell/src/pages/session/orchestra-evidence-terminal.tsx",
+          "sha": "6efbc330f47aaac9cbb861f2fe0d589d0f0003fd",
+          "lines": [
+            34,
+            57
+          ]
+        }
+      ],
+      "change": "Novo callback hasInlineRecovery decide se o toast de falha de criação deve repetir a orientação. Consulta ownership e flags do Dock no instante da falha; consumidores sem inline conservam descrição.",
+      "causal_assessment": "O callback só é chamado nos dois ramos de falha de PTY create. Não há novo efeito/observer ou leitura por delta, e o benchmark de timeline não cria PTY. A regra exigiu recibo da árvore final; after5 concluiu 18/18 e o gate terminal separado concluiu 4/4. Leitura estática e runtime não atribuem os tempos ao microajuste.",
+      "independent_review": "/workspace/scratch/d5ef65e7ea29/ux-campaign/terminal-copy-source-review.json"
+    }
+  ],
+  "instrumentation_limits": [
+    "BENCHMARK_PAGE contém identificação/contexto/lifecycle e caminho opcional de trace. Todos os sete jobs, incluindo after5, não coletaram esse trace.",
+    "profileCPU=false, profileVisual=false e selectorTrace=false. Long tasks e rAF gaps não informam qual função/selector executou nem se o tempo veio de scripting, estilo ou layout.",
+    "completionObservedMs é o instante de observação do marcador final menos início da sonda. As métricas rAF/long task continuam até a coleta após estabilização geométrica; não têm exatamente a mesma janela.",
+    "O produtor enfileira um delta a cada 250ms via timer Node. Throughput registrado é 160/completionObservedMs, não taxa diretamente medida na rede nem de um provedor LLM.",
+    "A janela de streaming começa depois da montagem da página/conteúdo inicial; tamanho de bundle/inicialização, sozinho, não explica a diferença de streaming. Estilo/layout recorrentes continuam hipóteses."
+  ],
+  "conclusion": "Nenhum trecho novo com loop de mensagens/deltas foi identificado por leitura. Isso enfraquece hipóteses específicas de getMedia/readonly/autocomplete como causas diretas, mas não elimina regressão via layout/estilo ou outra interação. Separar runner, árvore e custo medido é necessário antes de atribuir causa.",
+  "reviewed_latest_patch": "6efbc330f47aaac9cbb861f2fe0d589d0f0003fd",
+  "reviewed_after4_ci": "94b63ed56e6adcba0edefb9a2353f209948229cb",
+  "reviewed_after4_product": "c4dc84c54b5e40d5e7f67951af8c9ba899954fe9",
+  "reviewed_after4_tree": "55e2c29b30b49ab5db951f048e001173213b4ccf",
+  "after4_observation": "After4, AWS/us-west-2, preserva 503 px e entrega os mesmos 160 deltas. Streams deixam de apresentar o grande atraso de after1/3; não é atribuição causal ao patch de camada nem prova de desempenho equivalente. Próximo recibo after5 requerido após correção de mensagem de erro VIS-04.",
+  "reviewed_final_product": "3f2e62b8735e8cf691db58f793408064444fcf3f",
+  "reviewed_final_tree": "6e322008e7be2b570f01a531095e255c91e38d9a",
+  "updated_at": "2026-11-30T06:11:28.371204+00:00",
+  "final_receipt": {
+    "run": 46362703262,
+    "job": 141661242135,
+    "ci_sha": "5eac5fe2023dedc87f58ba2e72f327f1cb95883d",
+    "product_sha": "3f2e62b8735e8cf691db58f793408064444fcf3f",
+    "product_tree": "6e322008e7be2b570f01a531095e255c91e38d9a",
+    "passed": 18,
+    "failed": 0,
+    "retried": 0,
+    "cloud": "AWS",
+    "region": "us-west-2",
+    "stream_medians_ms": [
+      40502.4,
+      40443.4,
+      47164.4
+    ],
+    "stream_vs_control_percent": [
+      -3.830409634434706,
+      -3.318312754742181,
+      0.43890004535946936
+    ],
+    "qualification": "Final não repete os grandes atrasos de after1/3. Review aberto permanece +0,44% frente ao controle, faixas sobrepostas. Causa não isolada e nenhuma garantia de equivalência/performance universal.",
+    "source_equivalence": "git diff entre o produto final 3f2e62b e CI5eac5fe contém somente o request CI; nenhum arquivo de produto difere."
+  }
+}

@@ -81,6 +81,10 @@ no rim, sheen or grain. Their blur comes from the fixed blurred wallpaper copy i
 - Text steps: heading `#e9eef3`, body `#c2ccd6`, secondary `#93a2b2`, meta `#7e90a2`.
 - Rules: `rgba(160,181,200,.1)`; between messages `.09`.
 
+The session surface paints its tint on `::before` at z-index 0. Every content root is positioned at z-index 1,
+including the new-session body and loading, missing-session and retry states; the existing edge layer stays at
+z-index 2. Unpositioned text can otherwise be painted underneath the tint even when its computed color is correct.
+
 ### 2.4 Workspace overlay
 
 `--orchestra-workspace-overlay` is a veil over the photograph that keeps the chrome calm.
@@ -348,6 +352,8 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
 ## 9. Verification
 
 - Look at the real app in dark and light; zoom to 2× to judge rims, grain and hairlines.
+- For text over session glass, inspect the rendered glyphs as well as computed colors. The new-session/recovery
+  regression samples actual label ink and adjacent painted backgrounds to detect a tint layer covering the text.
 - Rerun the palette generator after any color, glass or overlay change; the palette test compares its output.
 - e2e specs that freeze visuals:
   - `e2e/orchestra/identity.spec.ts` (glass fingerprint, 10px radius).

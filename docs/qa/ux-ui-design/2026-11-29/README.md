@@ -1,14 +1,132 @@
 # UX, UI and design remediation
 
-The owner authorized addressing the complete audit on 2026-11-29. This campaign targets `dev`; publishing a release is outside its scope.
+## Scope and evidence boundary
 
-- `audit.json`: frozen 42-item audit, seven runtime investigations, acceptance criteria and source evidence.
-- `status.json`: exclusive ownership, per-item disposition and validation evidence.
+This campaign implements the complete 2026-11-29 audit: **42 findings (3 P1, 27 P2, 12 P3) and 7 separately classified runtime investigations**. The owner authorized all findings, including finishing refinements. The target is `dev`; publishing a production release is outside the request.
 
-## Execution
+The original audit is frozen in [audit.json](audit.json), SHA-256 `f95a30d54d768d0896d16985d5fa9f471769e63f39403d66b99c376b6daf807b`. It is not rewritten to make post-change evidence look like a pre-change reproduction. Every original ID has one owner, an implementation, source/test paths, acceptance notes and proof limits in [status.json](status.json). There are no omitted P3 items or orphan investigation IDs.
 
-Work starts at `e0e9896aba29cc6e3a5d91fbde0e8bc6077b84f6` in isolated branches `ux-campaign`, `ux-visual`, `ux-interaction`, and `ux-flows`. Changes are integrated serially, independently reviewed, and tested through Linux GitHub Actions. No tests run on the owner machine.
+The product snapshot used by the final scoped qualification is remote commit `3f2e62b8735e8cf691db58f793408064444fcf3f` (local commit `6efbc330f47aaac9cbb861f2fe0d589d0f0003fd`), tree `6e322008e7be2b570f01a531095e255c91e38d9a`. The Git Data publication verified equality of the local and remote trees. Scoped requests add only `.ci-run.json` to the selected product tree; they are recorded separately from product commits.
 
-Session/timeline edits wait for the production baseline recorded in status.json. Before/after runs use the same scenarios, renderer and channel. All P3 refinements require explicit disposition; an unobserved runtime hypothesis is not reported as a reproduced failure.
+**This document is an evidence snapshot prepared before the full epic gate.** The authoritative full-workflow result, final PR head and merge receipt are recorded on [PR #1769](https://github.com/gustavomhss/hugr-orchestra/pull/1769). A pending gate is not represented as a completed merge in this file, and a failed predecessor workflow is not relabeled green.
 
-Completion requires all audit IDs accounted for, scoped regression evidence, a reviewed integrated tree, the full epic gate, and merge into dev. Existing unrelated PRs remain owned by their current workstreams.
+## Product changes
+
+### Continuity and recovery
+
+Plugins now distinguish an unconfirmed catalog from confirmed absence, block writes while the original contents are unknown, support rereading, retain failed edits, and wait for the desktop storage write acknowledgement. Queued writes preserve their owner and ordering across chapter remounts.
+
+Inbox projects saved drafts through the public DTO and restores them after navigation/reload. Drafts have a discoverable filter and clear storage copy. Clean editors adopt remote draft changes; dirty local edits remain protected. Decision and delivery actions open the exact Board target and preserve return context. Resolved, missing and unavailable targets receive contextual recovery.
+
+Skills and MCP retain confirmed cards and search during failed refreshes. Detail reads have their own progress/error surface. Retry restores focus only while it still owns the user's intent. Needs you and response history distinguish loading, unknown, partial, confirmed empty and complete results; one failed project cannot erase another project's confirmed state.
+
+Agents and `.env` editing now offer contextual Save/Download, Discard and Keep editing decisions. The `.env` protection keeps values in memory and introduces no automatic secret persistence. Slow chapter loading has contextual feedback and an error boundary. Models distinguish failed reads from a confirmed empty catalog. Blank server URLs keep their form open and explain the invalid field. Inbox Clear filters removes exactly the promised filters.
+
+### Mutations and interaction
+
+Atlas, Schedule and provider authentication protect pending operations, deduplicate submission, preserve failed input and keep late callbacks scoped to their initiating dialog. Schedule removal names the task and project, uses an explicit destructive verb and focuses Cancel initially. Shared dialog ownership prevents an old completion from closing a later dialog.
+
+Resize separators expose their identity, orientation, values and limits to accessibility APIs; support keyboard sizing/reset/collapse and pointer cancellation; restore global styles on cancellation or unmount; and provide larger coarse-pointer targets. Hooks and Dock modes use standard tab navigation. Workflow N is scoped to the focused plan and excluded from editable fields, menus and dialogs.
+
+Composer suggestions expose the active option while preserving editing focus. Toolbar DOM order follows visual order in LTR and RTL, and the composer reflows in narrow/short windows. Jump to latest leaves the focus and hit-test order when hidden and returns focus safely when it disappears. Reduced motion updates live for scrolling, task indicators and Atlas navigation. Readonly task checkboxes preserve their native state and visible focus.
+
+Hooks condition rows retain DOM identity, selection and full saved values through sequential editing. The terminal has a localized input name, a documented keyboard exit to Read output, a readonly view of the rendered buffer and focus continuity during reconnection. Terminal creation failures use understandable recovery copy while keeping diagnostics available in a collapsed section. The toast is brief while the initiating Dock still owns persistent inline recovery; legacy callers and late failures retain complete guidance in the toast. Dismissing the brief toast leaves the inline action available.
+
+At heights up to 500px, the timeline title participates in normal flow, the obsolete sticky offset is removed, and composer/virtualizer padding leaves room to read. Larger windows keep their existing geometry. Timeline keyboard requests go through the virtualizer so row remeasurement cannot interrupt smooth Home/End; relative destinations are clamped by its existing API. Live resizing, nested scroll ownership and both motion preferences have dedicated receipts.
+
+### Visual system and finishing
+
+Primary actions, selected labels and status fills use semantic foreground/background pairs. The canonical palette generator covers the authored Atlas/Relay/Actions styles, validates base and generated palettes, and preserves dark modal surfaces. Runtime checks measure real enabled, hover, pressed and keyboard-focus states; generator negative controls guard against pale-modal and low-contrast regressions.
+
+Atlas supplies complete default roles and updates mounted canvases when appearance or reduced-motion preference changes. Board progress labels either fit completely or are hidden as decorative duplicates while the adjacent count remains available. Equivalent primary submits in Home, Schedule, replay and provider dialogs share geometry and treatment. Secondary and destructive actions retain their own semantics.
+
+Local pipelines have one masthead and measured spacing. Home labels token consumption accurately in EN/pt-BR, including exports; it introduces no productivity or monetary claim. English fallback text is isolated correctly in RTL layouts. RAG terminology consistently names chunks/trechos, embeddings and the effect of maintenance actions. Title tracking, legacy dialog paint ownership, plural counts, short-window reading space and session recovery text received additional capture-driven finishing passes.
+
+Actual captures exposed a separate paint-order defect: the session glass tint covered unpositioned new-session and recovery content even though computed CSS colors had good contrast. Those content roots now sit above the tint and below the edge layer. The 12 inspected label areas measured 8.50–15.28:1 after normalization; earlier recovery glyphs measured only 1.12–1.63:1. An initial raster oracle had a byte-normalization error, was explicitly rejected and then corrected. Close4 validates the corrected measurement. The sample detects the observed text washout; it does not certify every glyph pixel or the entire gradient.
+
+## Qualification
+
+Tests run through GitHub Actions, as required by this repository. No tests ran on the owner's local machine. Local verification consists of relevant TypeScript checks, canonical code generation, source review, artifact inspection, diff checks and the repository guardrail engine. Canonical palette regeneration produced no unexplained diff. The full epic workflow also qualifies unaffected integrations and Windows unit lanes under the repository's normal policy.
+
+| Scoped run | Workflow result | Recorded cases |
+|---|---|---|
+| [ux-app1](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46347791076) | failure | 26 passed / 0 failed |
+| [ux-core1](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46347799744) | success | 37 passed / 0 failed |
+| [ux-app2](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46348724062) | success | 35 passed / 0 failed |
+| [ux-desk2](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46348727572) | success | 5 passed / 0 failed |
+| [ux-intunit1](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46349882408) | success | 5 passed / 0 failed |
+| [ux-session1](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46349886610) | success | 18 passed / 0 failed |
+| [ux-flows3](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46352134810) | success | 77 passed / 0 failed / 1 skipped |
+| [ux-web3](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46352140711) | success | 37 passed / 0 failed |
+| [ux-vis2](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46354002787) | failure | 90 passed / 2 failed |
+| [ux-int3](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46354006380) | failure | 36 passed / 3 failed |
+| [ux-pal2](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46354010883) | success | 25 passed / 0 failed |
+| [ux-after1](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46354016076) | success | 18 passed / 0 failed |
+| [ux-close1](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46356448933) | failure | 83 passed / 2 failed |
+| [ux-scroll3](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46356452318) | failure | 18 passed / 3 failed |
+| [ux-after2](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46356455850) | success | 18 passed / 0 failed |
+| [ux-before-control](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46357466940) | success | 18 passed / 0 failed |
+| [ux-close2](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46358715367) | success | 41 passed / 0 failed |
+| [ux-scroll4](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46358721122) | success | 21 passed / 0 failed |
+| [ux-after3](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46358724346) | success | 18 passed / 0 failed |
+| [ux-close3](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46360114947) | success | 40 passed / 0 failed |
+| [ux-after4](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46360118487) | success | 18 passed / 0 failed |
+| [ux-close4](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46361385372) | success | 27 passed / 0 failed |
+| [ux-terminal-final](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46362698041) | success | 4 passed / 0 failed |
+| [ux-after5](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46362703262) | success | 18 passed / 0 failed |
+
+The run ledger, exact commits, requests, artifact IDs/digests and correction notes are in [ci-ledger.json](ci-ledger.json). [runtime-receipts.json](runtime-receipts.json) records actual per-case outcomes from the latest report of each relevant file; the original artifacts retain historical traces, screenshots and complete reports. Passing cases in a failed broader run are identified as such. Counts from successive runs are not added together as unique tests.
+
+The failed app1 workflow still contains 26 valid Atlas-state and Inbox-model unit cases. App2 reruns the browser subset, not those units. The failing visual and interaction predecessors remain in the ledger with their concrete source or oracle corrections; their successful sibling cases are not presented as whole-workflow success.
+
+One pre-existing Agents case is marked `fixme`: Escape while a WIP navigation tooltip is shown. Production hides that tooltip, so the scenario is unavailable there. It is recorded as skipped, not as passed and not as a demonstrated unresolved product defect.
+
+## Performance
+
+Session changes are qualified with the same production six-case benchmark before and after: current renderer, one worker, three repetitions, the same fixtures and configuration. The baseline is [run 46346129104](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46346129104) at `42a8083efa107c91967685f12e89f4ca38da0c9b`; product code is the audit base, with only the documented benchmark fixture repair.
+
+[performance-before.json](performance-before.json) and [performance-after.json](performance-after.json) preserve every `BENCHMARK` and `BENCHMARK_PAGE` record losslessly, with exact CI and artifact identity. The unchanged-baseline control and all four intermediate after runs remain separate observations; no favorable run silently replaces an earlier result. The [independent performance report](performance-review.md), [derived comparison](performance-comparison.json) and [source review](performance-source-review.json) document the calculations and limits.
+
+These are CPU-throttled stress scenarios, not normal production response-time promises. Completion and metric collection are gates. The repository does not define a machine-independent timing threshold, and this campaign does not invent one. Cross-run infrastructure differences and any observed timing increase must be reported before drawing a causal performance conclusion.
+
+### Final production qualification
+
+The final source snapshot `3f2e62b8735e8cf691db58f793408064444fcf3f` passed the repository's production performance gates in [run 46362703262](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46362703262/job/141661242135): **18/18 executions, zero retries**, with 18 BENCHMARK and 102 BENCHMARK_PAGE records. These gates require scenario completion and metric collection; they do not introduce machine-dependent timing thresholds. The harness, fixtures, renderer, browser configuration and serial execution settings are unchanged.
+
+Streaming values below are the **median of three completion observations, in seconds, under artificial 30× CPU throttling**. They are not normal user-device latency.
+
+| Scenario | Original baseline | Before-control | Final after5 |
+|---|---|---|---|
+| Review closed, no diffs | 43.6040 | 42.1156 | 40.5024 |
+| Review closed, 72 diffs | 42.4065 | 41.8315 | 40.4434 |
+| Review open, 72 diffs | 52.6987 | 46.9583 | 47.1644 |
+
+Final streaming differences versus the control are −3.83%, −3.32% and +0.44%. All streams delivered 160 deltas, with no pending deltas, row/markdown replacement, measured blank samples or bottom drift. The larger slowdowns observed in after1/after3 were not reproduced in the final receipt. All seven observations—original, contemporary control and after1–5—remain preserved; the faster after4 does not replace after5.
+
+For session tabs, the primary aggregation is the **median of three within-repeat medians**, each containing five observations. Final medians range from 108.4 to 195.4 ms and are 0.67–5.57% below the control, with overlapping ranges. The pooled15 medians are also reported explicitly; their differences can materially change the comparison, as after4 demonstrated. Raw values, ranges and both aggregations remain in the [comparison](performance-comparison.json).
+
+Runners were not paired: original/control used AWS us-east-1, after1/after3 used different Azure regions, and after4/after5 used AWS us-west-2. Software versions matched, but CPU model and load were not recorded. The evidence supports the stated gates and scenario-specific observations, without attributing causality, claiming statistical equivalence or asserting universal absence of regressions. The [narrative](performance-review.md) documents confounds, source review and limits.
+
+
+## Interpretation and remaining proof limits
+
+The production frontend is exercised in Linux Chromium with controlled server DTOs and delayed/error responses. Real DOM, focus, hit-testing, canvas pixels, computed CSS, Ghostty rendering and WebSocket behavior are tested where the scenarios require them. These receipts do not claim real external OAuth, provider billing or a successful native filesystem save.
+
+Native macOS VoiceOver, operating-system IME, physical touch/pen and native browser/OS zoom are not qualified by this environment. Chromium accessibility output, CDP composition, coarse-pointer emulation and CSS zoom are useful browser evidence with narrower scope. Dedicated terminal cursor/grid alignment at a larger native font/zoom remains a platform proof limitation.
+
+The legacy `text-20-medium` new-session consumer is unreachable in the current V2 route. Its token is validated as CSS without reactivating dead UI; live 16px consumers and current draft/fallback screens provide rendered evidence. Home has no real Arabic translation for the audited strings, so tests verify English fallback in RTL rather than fabricating translation coverage. The audit's monetary criterion is conditional and not applicable because no monetary metric was introduced.
+
+Some acceptance criteria rely partly on a reviewed shared component contract rather than a separate execution of every variant. [status.json](status.json) preserves those distinctions per criterion. Source correctness, runtime checks, image inspection and native-platform qualification are not treated as interchangeable evidence.
+
+## Review material
+
+- [Original audit](audit.json): original severity, evidence, proposal and acceptance criteria.
+- [Per-item disposition](status.json): all 49 IDs, implementation and qualification limits.
+- [Run ledger](ci-ledger.json) and [latest per-case receipts](runtime-receipts.json): exact versions and actual outcomes.
+- [Root image review](visual-review-root.json): images personally inspected, artifact hashes and scope notes.
+- [Independent image review](visual-review-independent.json) and [flow image review](visual-review-flows.json): inspected originals and narrowly stated visual acceptance.
+- [Independent coverage](coverage-review.json) and [source reviews](independent-source-reviews.json): all original acceptance criteria, later corrections and historical review snapshots.
+- [Glass paint evidence](glass-paint-evidence.json): actual before counterproof, independent after pixels and the corrected CI oracle.
+- [Performance review](performance-review.md) and [derived data](performance-comparison.json): all seven jobs, both references and explicit aggregation methods; raw values remain in the per-run performance JSON files.
+
+The guides and relevant maintenance contracts were updated with the changed behavior. The work does not change PTY engine ownership or publish a release.

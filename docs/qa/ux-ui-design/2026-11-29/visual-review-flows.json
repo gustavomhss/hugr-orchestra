@@ -1,0 +1,167 @@
+{
+  "source_snapshot": "visual-review-flows.json",
+  "source_sha256": "f695f1aff3ace4de51ae0c7fbba88dcb9cf1eced6312652e0431d28275b01e7b",
+  "review": {
+    "schema_version": 1,
+    "reviewer": "ux_flows_audit",
+    "reviewed_at": "2026-11-30T04:27:30.599368+00:00",
+    "scope": [
+      "VIS-01",
+      "VIS-04",
+      "GAP-UX-05"
+    ],
+    "run": {
+      "id": 46352134810,
+      "job": 141627842690,
+      "source_sha": "63ca80feb98e63326b07190f5fa2a80da9a1a235",
+      "artifact_id": 15347111755,
+      "artifact_sha256": "3860d8517fb6d6144606bdbbb9fba576ee6a44ca272ffb65ed3af91a37ef72fa",
+      "artifact_verified_by": "root"
+    },
+    "method": "Capturas reais de CI abertas em tamanho original; fontes e oráculos correspondentes inspecionados. Não houve nova execução local nem edição de imagens.",
+    "captures": [
+      {
+        "id": "VIS-01",
+        "file": "/workspace/scratch/d5ef65e7ea29/ux-campaign/flows3/packages/app-shell/e2e/test-results/orchestra-chapter-schedule-5d5b6-same-named-tasks-by-project-chromium/schedule-confirm-light-br-narrow-schedule.png",
+        "sha256": "4cfae498c484b2542c0ab44f2d70bf652d1e85a60c12878ebb3a4c01d917dfcb",
+        "size": [
+          520,
+          900
+        ],
+        "result": "passed_geometry_copy_followup",
+        "observations": [
+          "Nome longo aparece integralmente em três linhas, sem truncamento ou colisão com o botão de fechar.",
+          "Modal mantém margem lateral de 24 px, ações e conteúdo dentro de 520 × 900 px.",
+          "Texto do corpo identifica Schedule repository; Cancelar e Remover tarefa estão separados e a ação destrutiva usa texto vermelho.",
+          "Subtítulo tem desvio gramatical de gênero, corrigido pelo microcommit indicado."
+        ]
+      },
+      {
+        "id": "VIS-01",
+        "file": "/workspace/scratch/d5ef65e7ea29/ux-campaign/flows3/packages/app-shell/e2e/test-results/orchestra-chapter-schedule-5d5b6-same-named-tasks-by-project-chromium/schedule-confirm-light-br-narrow-other.png",
+        "sha256": "d1e3ce84cf2d410578b8d93bc04e2bc52673a256387abc1db32c68deacee178d",
+        "size": [
+          520,
+          900
+        ],
+        "result": "passed_geometry_copy_followup",
+        "observations": [
+          "O mesmo nome longo permanece integral e o corpo passa a identificar other, distinguindo o projeto da primeira captura.",
+          "Cabeçalho, botão X, texto e rodapé permanecem contidos no modal estreito.",
+          "Mesmo follow-up gramatical da captura anterior."
+        ]
+      },
+      {
+        "id": "VIS-04",
+        "file": "/workspace/scratch/d5ef65e7ea29/ux-campaign/flows3/packages/app-shell/e2e/test-results/orchestra-terminal-create--69176--without-duplicate-requests-chromium/terminal-create-failed.png",
+        "sha256": "6ae6fbc6ebb788a54c4579f3916f10fda81bc37a0a386a88ce1ce1d7f4da2386",
+        "size": [
+          1440,
+          900
+        ],
+        "result": "passed",
+        "observations": [
+          "Dock apresenta título humano, orientação concreta de Retry/conexão/Terminal shell e botão Retry.",
+          "Technical details está recolhido; UnexpectedStatus não aparece como mensagem principal.",
+          "Toast visível mostra Could not open a terminal e a mesma orientação humana, integralmente, com dismiss separado.",
+          "Texto do toast não transborda ou colide com o fechamento; o restante da sessão permanece disponível."
+        ]
+      },
+      {
+        "id": "GAP-UX-05",
+        "file": "/workspace/scratch/d5ef65e7ea29/ux-campaign/flows3/packages/app-shell/e2e/test-results/orchestra-chapter-shortcut-647af-d-saves-an-explicit-removal-chromium/shortcuts-br-remove.png",
+        "sha256": "2857d9af690254fe42c120c10b3b824d289609d6f50c17f2a2cce7548ab8df45",
+        "size": [
+          1440,
+          900
+        ],
+        "result": "passed",
+        "observations": [
+          "Título, campo, botão Remover atalho, Cancelar e Salvar estão localizados em português e legíveis.",
+          "Campo vazio explicita Sem atalho; rascunho só será confirmado por Salvar.",
+          "Contorno do campo é visível e o rodapé mantém ações distintas, sem corte ou sobreposição."
+        ]
+      }
+    ],
+    "followups": [
+      {
+        "id": "VIS-01",
+        "kind": "copy_finish",
+        "observed": "O subtítulo pt-BR usava o pronome masculino dele para retomar tarefa.",
+        "change": "A configuração da tarefa é removida deste projeto.",
+        "commit": "92af01541b4a8f26f3c46944129e8777076381b1",
+        "status": "commit enviado ao root; as capturas desta rodada ainda mostram o texto anterior; nova captura pode acompanhar o CI visual"
+      }
+    ],
+    "limits": [
+      "As duas confirmações estreitas são light/pt-BR/520×900; não representam todas as paletas nem outros viewports.",
+      "Foco e bloqueio de mutação são evidenciados pelos testes CI; imagem isolada não prova comportamento de teclado.",
+      "Contraste não foi medido nesta revisão visual; a frente design investiga separadamente o modal Nord.",
+      "Não é alegada locução em leitor de tela físico, OAuth externo ou comportamento nativo de fechar janela."
+    ],
+    "ci": {
+      "schemaVersion": 1,
+      "result": "clean",
+      "admitted": true,
+      "executed": 77,
+      "skipped": 1,
+      "flaky": 0,
+      "retried": 0,
+      "attempts": 77,
+      "unapproved": [],
+      "sourceSha": "63ca80feb98e63326b07190f5fa2a80da9a1a235",
+      "runId": 46352134810,
+      "runAttempt": 1,
+      "shard": "local",
+      "passed": 77,
+      "stability_sha256": "9881e423c3a4f107fd6825e91d05d345e0e1a19d605d093dcbf866464aece42f",
+      "skip_explanation": "Caso fixme preexistente de Escape com tooltip WIP; build de produção oculta esse tooltip (chapter-agents.spec.ts:583–584), portanto configuração não disponibiliza o cenário. Não é falha demonstrada nem passagem."
+    },
+    "supplements": [
+      {
+        "reviewed_at": "2026-11-30T05:59:39.521757+00:00",
+        "scope": "VIS-04 acceptance3",
+        "ci": {
+          "label": "terminal-final",
+          "run": 46362698041,
+          "job": 141661224719,
+          "source_sha": "8f86b918a8f6b47d0367b270609cb20279465f2d",
+          "product_sha": "3f2e62b8735e8cf691db58f793408064444fcf3f",
+          "artifact_id": 15350528387,
+          "artifact_sha256": "0469f25baf18b4202500215176beb603c606fbd41f5da8144cfb8ee90bff1e0a",
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "flaky": 0,
+          "retried": 0,
+          "admitted": true,
+          "runtime": "/workspace/scratch/d5ef65e7ea29/ux-campaign/terminal-final/test-ci-evidence/playwright-runtime.json",
+          "runtime_sha256": "51c42d7bc53a109ff3f75c32e988bf049faf14b9f7641c034299758266304fa4",
+          "stability": "/workspace/scratch/d5ef65e7ea29/ux-campaign/terminal-final/packages/app-shell/e2e/test-results/stability.json",
+          "stability_sha256": "1b7075b33a545870c228c971c3c9ba3af27c107b66b020b5349aad68d56308ef",
+          "verified_by": "ux_flows_audit independent read/hash"
+        },
+        "capture": {
+          "id": "VIS-04",
+          "file": "/workspace/scratch/d5ef65e7ea29/ux-campaign/terminal-final/packages/app-shell/e2e/test-results/orchestra-terminal-create--69176--without-duplicate-requests-chromium/terminal-create-failed.png",
+          "sha256": "d37793364ea973dd14a9c4046a88867f330187cdd5622ad0f7dbf3a728e80f36",
+          "size": [
+            1440,
+            900
+          ],
+          "run": 46362698041,
+          "source_sha": "8f86b918a8f6b47d0367b270609cb20279465f2d",
+          "inspection": "Original PNG aberto em tamanho nativo pelo revisor; nenhum recorte, edição ou geração.",
+          "observations": [
+            "Após dismiss, a mensagem persistente continua visível no Dock com orientação integral e Retry.",
+            "Technical details permanece recolhido; a classificação técnica não ocupa a mensagem principal.",
+            "Não há toast na imagem porque o cenário o dispensou antes da captura; conteúdo e compositor permanecem legíveis e sem sobreposição."
+          ],
+          "runtime_complement": "O mesmo cenário exige título correto e data-description ausente antes do dismiss, orientação visível antes/depois e Retry funcional; quatro cenários passaram sem retry.",
+          "limit": "Não há trace de caso aprovado nem frame original simultâneo toast curto+inline no artefato. Não se alega screenshot dessa coexistência; ela é provada pelos oráculos DOM e pela fonte."
+        },
+        "resolution": "A duplicação de orientação observada na captura flows3 foi corrigida; histórico anterior é preservado com sua árvore e não representa o produto final."
+      }
+    ]
+  }
+}

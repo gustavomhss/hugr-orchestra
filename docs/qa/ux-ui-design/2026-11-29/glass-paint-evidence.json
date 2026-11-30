@@ -1,0 +1,841 @@
+{
+  "schema_version": 1,
+  "finding_ids": [
+    "DS-05",
+    "INT-09"
+  ],
+  "interpretation": "Computed foreground/background contrast missed a tint layer painting above the content. Original screenshots supplied counterproof; positioned content roots corrected the order. An initial numeric raster oracle had a units error and was rejected. Normalized pixel analysis, direct image inspection and the corrected CI regression are recorded separately.",
+  "limits": [
+    "The sampled strongest ink within each label area detects the observed whole-label washout; it does not prove a minimum ratio for every glyph pixel or every point on the gradient.",
+    "The runtime oracle samples a screenshot before a later attachment capture. Independent PNG analysis operates on the attached originals and has its own provenance."
+  ],
+  "before_counterproof": {
+    "source_snapshot": "glass-paint-counterproof.json",
+    "source_sha256": "0cfc720d72740ae32cf647738266a5bedcc79009d27383ee9a3a44a2f448d597",
+    "review": {
+      "source_run": 46358715367,
+      "source_head": "f5836ffe6c3d6db08affadc9d4e51ad5d49b75d1",
+      "method": "Read original PNG pixels without modification. Compare each actual pixel in the recorded label area against both adjacent painted background samples; retain the strongest minimum ratio. This distinguishes CSS foreground prediction from ink actually visible after overlays.",
+      "samples": [
+        {
+          "scheme": "dark",
+          "text": "This session cannot be found",
+          "image": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close2/agent-extracted/session-fallback-tracking-dark.png",
+          "sha256": "2a66b9a36507a1b93d29d3bfc0f52965bfa22436d44eb97594c7ed09d248db01",
+          "roi_css_pixels": [
+            728,
+            342,
+            948,
+            361
+          ],
+          "roi_note": "Measured label horizontal extent with a vertical band around its recorded center; includes the observed glyphs and no adjacent controls.",
+          "predicted_min_contrast": 15.282067638061452,
+          "strongest_painted_min_contrast": 1.6264178367065805,
+          "strongest_pixel_rgb": [
+            56,
+            63,
+            72
+          ],
+          "strongest_pixel_position": [
+            909,
+            345
+          ]
+        },
+        {
+          "scheme": "dark",
+          "text": "This tab points to a session that no longer exists on this server.",
+          "image": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close2/agent-extracted/session-fallback-tracking-dark.png",
+          "sha256": "2a66b9a36507a1b93d29d3bfc0f52965bfa22436d44eb97594c7ed09d248db01",
+          "roi_css_pixels": [
+            614,
+            373,
+            1062,
+            414
+          ],
+          "roi_note": "Measured label horizontal extent with a vertical band around its recorded center; includes the observed glyphs and no adjacent controls.",
+          "predicted_min_contrast": 9.440146888640076,
+          "strongest_painted_min_contrast": 1.425136884630996,
+          "strongest_pixel_rgb": [
+            45,
+            54,
+            63
+          ],
+          "strongest_pixel_position": [
+            633,
+            379
+          ]
+        },
+        {
+          "scheme": "dark",
+          "text": "127.0.0.1:4096",
+          "image": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close2/agent-extracted/session-fallback-tracking-dark.png",
+          "sha256": "2a66b9a36507a1b93d29d3bfc0f52965bfa22436d44eb97594c7ed09d248db01",
+          "roi_css_pixels": [
+            786,
+            430,
+            890,
+            449
+          ],
+          "roi_note": "Measured label horizontal extent with a vertical band around its recorded center; includes the observed glyphs and no adjacent controls.",
+          "predicted_min_contrast": 9.41417204972646,
+          "strongest_painted_min_contrast": 1.3634681240467412,
+          "strongest_pixel_rgb": [
+            43,
+            51,
+            60
+          ],
+          "strongest_pixel_position": [
+            789,
+            435
+          ]
+        },
+        {
+          "scheme": "dark",
+          "text": "ses_missing_visual",
+          "image": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close2/agent-extracted/session-fallback-tracking-dark.png",
+          "sha256": "2a66b9a36507a1b93d29d3bfc0f52965bfa22436d44eb97594c7ed09d248db01",
+          "roi_css_pixels": [
+            751,
+            454,
+            925,
+            473
+          ],
+          "roi_note": "Measured label horizontal extent with a vertical band around its recorded center; includes the observed glyphs and no adjacent controls.",
+          "predicted_min_contrast": 15.209951969386784,
+          "strongest_painted_min_contrast": 1.483239940804754,
+          "strongest_pixel_rgb": [
+            52,
+            57,
+            65
+          ],
+          "strongest_pixel_position": [
+            833,
+            457
+          ]
+        },
+        {
+          "scheme": "light",
+          "text": "This session cannot be found",
+          "image": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close2/agent-extracted/session-fallback-tracking-light.png",
+          "sha256": "5c51fedc78dd96f120970c304fff4adf33f77519af9686d001eae7718dcdaa54",
+          "roi_css_pixels": [
+            728,
+            342,
+            948,
+            361
+          ],
+          "roi_note": "Measured label horizontal extent with a vertical band around its recorded center; includes the observed glyphs and no adjacent controls.",
+          "predicted_min_contrast": 14.379379152935138,
+          "strongest_painted_min_contrast": 1.166395616146726,
+          "strongest_pixel_rgb": [
+            222,
+            222,
+            224
+          ],
+          "strongest_pixel_position": [
+            770,
+            349
+          ]
+        },
+        {
+          "scheme": "light",
+          "text": "This tab points to a session that no longer exists on this server.",
+          "image": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close2/agent-extracted/session-fallback-tracking-light.png",
+          "sha256": "5c51fedc78dd96f120970c304fff4adf33f77519af9686d001eae7718dcdaa54",
+          "roi_css_pixels": [
+            614,
+            373,
+            1062,
+            414
+          ],
+          "roi_note": "Measured label horizontal extent with a vertical band around its recorded center; includes the observed glyphs and no adjacent controls.",
+          "predicted_min_contrast": 9.524268248584713,
+          "strongest_painted_min_contrast": 1.1196419070481674,
+          "strongest_pixel_rgb": [
+            225,
+            226,
+            230
+          ],
+          "strongest_pixel_position": [
+            1004,
+            383
+          ]
+        },
+        {
+          "scheme": "light",
+          "text": "127.0.0.1:4096",
+          "image": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close2/agent-extracted/session-fallback-tracking-light.png",
+          "sha256": "5c51fedc78dd96f120970c304fff4adf33f77519af9686d001eae7718dcdaa54",
+          "roi_css_pixels": [
+            786,
+            430,
+            890,
+            449
+          ],
+          "roi_note": "Measured label horizontal extent with a vertical band around its recorded center; includes the observed glyphs and no adjacent controls.",
+          "predicted_min_contrast": 9.793860223155567,
+          "strongest_painted_min_contrast": 1.14364368465681,
+          "strongest_pixel_rgb": [
+            225,
+            227,
+            230
+          ],
+          "strongest_pixel_position": [
+            798,
+            435
+          ]
+        },
+        {
+          "scheme": "light",
+          "text": "ses_missing_visual",
+          "image": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close2/agent-extracted/session-fallback-tracking-light.png",
+          "sha256": "5c51fedc78dd96f120970c304fff4adf33f77519af9686d001eae7718dcdaa54",
+          "roi_css_pixels": [
+            751,
+            454,
+            925,
+            473
+          ],
+          "roi_note": "Measured label horizontal extent with a vertical band around its recorded center; includes the observed glyphs and no adjacent controls.",
+          "predicted_min_contrast": 14.797138190981883,
+          "strongest_painted_min_contrast": 1.1913312031439982,
+          "strongest_pixel_rgb": [
+            222,
+            223,
+            225
+          ],
+          "strongest_pixel_position": [
+            804,
+            457
+          ]
+        }
+      ]
+    }
+  },
+  "after_independent_analysis": {
+    "source_snapshot": "close3-painted-ink-independent.json",
+    "source_sha256": "bb812806777ea6c8c6d68851536e9dd8a62b1592a09305ef0d2ef72131d54c77",
+    "review": {
+      "source_run": 46360114947,
+      "source_head": "5b77c085dced4be6d7daa2c4005d50b66ff47885",
+      "method": "Independent deterministic analysis of original CI PNG bytes, with the exact recorded DOM label bounds and two painted background samples. Normalize screenshot bytes to 0..1 before linearizing sRGB. Search the label area for the strongest minimum contrast against both backgrounds. Does not consume the incorrect paintedInk values from the first CI oracle.",
+      "qualification": "Source-layer correction is visible in all four inspected originals. All 12 independently measured label areas exceed 4.5:1. Corrected test-only oracle 8866afaef8 still requires CI; this artifact is not a local test execution.",
+      "limit": "This detects the observed full-label washout, not every glyph pixel or every point of the photograph gradient.",
+      "samples": [
+        {
+          "name": "current-new-session-typography-dark",
+          "text": "Atlas project",
+          "image": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close3/agent-extracted/current-new-session-typography-dark.png",
+          "sha256": "84dd0895f9e1218a3bedd53851fcf0afbc826b7ee41649076869e2a5e6eeff44",
+          "bounds": {
+            "left": 752.890625,
+            "top": 646,
+            "right": 847.390625,
+            "bottom": 666
+          },
+          "backgrounds": [
+            [
+              14,
+              19,
+              27
+            ],
+            [
+              14,
+              19,
+              27
+            ]
+          ],
+          "predicted_min_contrast": 10.169081739055583,
+          "actual_painted_min_contrast": 10.169081739055583,
+          "strongest_pixel_rgb": [
+            174,
+            194,
+            212
+          ],
+          "strongest_pixel_position": [
+            770,
+            651
+          ]
+        },
+        {
+          "name": "current-new-session-typography-dark",
+          "text": "main",
+          "image": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close3/agent-extracted/current-new-session-typography-dark.png",
+          "sha256": "84dd0895f9e1218a3bedd53851fcf0afbc826b7ee41649076869e2a5e6eeff44",
+          "bounds": {
+            "left": 919.15625,
+            "top": 646,
+            "right": 943.09375,
+            "bottom": 666
+          },
+          "backgrounds": [
+            [
+              13,
+              18,
+              26
+            ],
+            [
+              12,
+              18,
+              25
+            ]
+          ],
+          "predicted_min_contrast": 10.588884349914071,
+          "actual_painted_min_contrast": 10.02573606987472,
+          "strongest_pixel_rgb": [
+            222,
+            184,
+            116
+          ],
+          "strongest_pixel_position": [
+            938,
+            653
+          ]
+        },
+        {
+          "name": "current-new-session-typography-light",
+          "text": "Atlas project",
+          "image": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close3/agent-extracted/current-new-session-typography-light.png",
+          "sha256": "464a6d1e5142e1d5ceb14e568da2577413919a2a3ab474450552050562769b74",
+          "bounds": {
+            "left": 752.890625,
+            "top": 646,
+            "right": 847.390625,
+            "bottom": 666
+          },
+          "backgrounds": [
+            [
+              235,
+              239,
+              241
+            ],
+            [
+              235,
+              239,
+              241
+            ]
+          ],
+          "predicted_min_contrast": 9.357772425494606,
+          "actual_painted_min_contrast": 9.357772425494606,
+          "strongest_pixel_rgb": [
+            54,
+            62,
+            72
+          ],
+          "strongest_pixel_position": [
+            770,
+            651
+          ]
+        },
+        {
+          "name": "current-new-session-typography-light",
+          "text": "main",
+          "image": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close3/agent-extracted/current-new-session-typography-light.png",
+          "sha256": "464a6d1e5142e1d5ceb14e568da2577413919a2a3ab474450552050562769b74",
+          "bounds": {
+            "left": 919.15625,
+            "top": 646,
+            "right": 943.09375,
+            "bottom": 666
+          },
+          "backgrounds": [
+            [
+              233,
+              235,
+              239
+            ],
+            [
+              232,
+              235,
+              237
+            ]
+          ],
+          "predicted_min_contrast": 8.984642630174784,
+          "actual_painted_min_contrast": 8.49714326734322,
+          "strongest_pixel_rgb": [
+            88,
+            60,
+            6
+          ],
+          "strongest_pixel_position": [
+            938,
+            653
+          ]
+        },
+        {
+          "name": "session-fallback-tracking-dark",
+          "text": "This session cannot be found",
+          "image": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close3/agent-extracted/session-fallback-tracking-dark.png",
+          "sha256": "9c38362c4bd7d76ca5d49fd705979e0949e0c608537aa03bbd887590830cb7c1",
+          "bounds": {
+            "left": 727.765625,
+            "top": 337.09375,
+            "right": 948.21875,
+            "bottom": 365.890625
+          },
+          "backgrounds": [
+            [
+              21,
+              27,
+              35
+            ],
+            [
+              18,
+              25,
+              35
+            ]
+          ],
+          "predicted_min_contrast": 15.282067638061452,
+          "actual_painted_min_contrast": 15.282067638061452,
+          "strongest_pixel_rgb": [
+            238,
+            241,
+            245
+          ],
+          "strongest_pixel_position": [
+            908,
+            345
+          ]
+        },
+        {
+          "name": "session-fallback-tracking-dark",
+          "text": "This tab points to a session that no longer exists on this server.",
+          "image": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close3/agent-extracted/session-fallback-tracking-dark.png",
+          "sha256": "9c38362c4bd7d76ca5d49fd705979e0949e0c608537aa03bbd887590830cb7c1",
+          "bounds": {
+            "left": 614,
+            "top": 373.890625,
+            "right": 1062,
+            "bottom": 413.890625
+          },
+          "backgrounds": [
+            [
+              20,
+              26,
+              34
+            ],
+            [
+              16,
+              24,
+              33
+            ]
+          ],
+          "predicted_min_contrast": 9.440146888640076,
+          "actual_painted_min_contrast": 9.440146888640077,
+          "strongest_pixel_rgb": [
+            178,
+            192,
+            207
+          ],
+          "strongest_pixel_position": [
+            633,
+            379
+          ]
+        },
+        {
+          "name": "session-fallback-tracking-dark",
+          "text": "127.0.0.1:4096",
+          "image": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close3/agent-extracted/session-fallback-tracking-dark.png",
+          "sha256": "9c38362c4bd7d76ca5d49fd705979e0949e0c608537aa03bbd887590830cb7c1",
+          "bounds": {
+            "left": 785.125,
+            "top": 429.890625,
+            "right": 890.84375,
+            "bottom": 449.890625
+          },
+          "backgrounds": [
+            [
+              21,
+              26,
+              35
+            ],
+            [
+              19,
+              25,
+              35
+            ]
+          ],
+          "predicted_min_contrast": 9.41417204972646,
+          "actual_painted_min_contrast": 9.414172049726462,
+          "strongest_pixel_rgb": [
+            178,
+            192,
+            207
+          ],
+          "strongest_pixel_position": [
+            789,
+            435
+          ]
+        },
+        {
+          "name": "session-fallback-tracking-dark",
+          "text": "ses_missing_visual",
+          "image": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close3/agent-extracted/session-fallback-tracking-dark.png",
+          "sha256": "9c38362c4bd7d76ca5d49fd705979e0949e0c608537aa03bbd887590830cb7c1",
+          "bounds": {
+            "left": 747.578125,
+            "top": 453.890625,
+            "right": 928.40625,
+            "bottom": 473.890625
+          },
+          "backgrounds": [
+            [
+              37,
+              41,
+              50
+            ],
+            [
+              18,
+              24,
+              33
+            ]
+          ],
+          "predicted_min_contrast": 12.855338436566006,
+          "actual_painted_min_contrast": 12.855338436566006,
+          "strongest_pixel_rgb": [
+            238,
+            241,
+            245
+          ],
+          "strongest_pixel_position": [
+            804,
+            457
+          ]
+        },
+        {
+          "name": "session-fallback-tracking-light",
+          "text": "This session cannot be found",
+          "image": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close3/agent-extracted/session-fallback-tracking-light.png",
+          "sha256": "7e0aee140745e86b08bfc03e1860414e3ad79fe500bb081b633405d8a9981973",
+          "bounds": {
+            "left": 727.765625,
+            "top": 337.09375,
+            "right": 948.21875,
+            "bottom": 365.890625
+          },
+          "backgrounds": [
+            [
+              244,
+              244,
+              248
+            ],
+            [
+              236,
+              239,
+              245
+            ]
+          ],
+          "predicted_min_contrast": 14.379379152935138,
+          "actual_painted_min_contrast": 14.37937915293514,
+          "strongest_pixel_rgb": [
+            26,
+            31,
+            38
+          ],
+          "strongest_pixel_position": [
+            908,
+            345
+          ]
+        },
+        {
+          "name": "session-fallback-tracking-light",
+          "text": "This tab points to a session that no longer exists on this server.",
+          "image": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close3/agent-extracted/session-fallback-tracking-light.png",
+          "sha256": "7e0aee140745e86b08bfc03e1860414e3ad79fe500bb081b633405d8a9981973",
+          "bounds": {
+            "left": 614,
+            "top": 373.890625,
+            "right": 1062,
+            "bottom": 413.890625
+          },
+          "backgrounds": [
+            [
+              245,
+              244,
+              249
+            ],
+            [
+              234,
+              239,
+              245
+            ]
+          ],
+          "predicted_min_contrast": 9.524268248584713,
+          "actual_painted_min_contrast": 9.524268248584713,
+          "strongest_pixel_rgb": [
+            52,
+            61,
+            72
+          ],
+          "strongest_pixel_position": [
+            633,
+            379
+          ]
+        },
+        {
+          "name": "session-fallback-tracking-light",
+          "text": "127.0.0.1:4096",
+          "image": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close3/agent-extracted/session-fallback-tracking-light.png",
+          "sha256": "7e0aee140745e86b08bfc03e1860414e3ad79fe500bb081b633405d8a9981973",
+          "bounds": {
+            "left": 785.125,
+            "top": 429.890625,
+            "right": 890.84375,
+            "bottom": 449.890625
+          },
+          "backgrounds": [
+            [
+              245,
+              244,
+              250
+            ],
+            [
+              241,
+              241,
+              248
+            ]
+          ],
+          "predicted_min_contrast": 9.793860223155567,
+          "actual_painted_min_contrast": 9.793860223155566,
+          "strongest_pixel_rgb": [
+            52,
+            61,
+            72
+          ],
+          "strongest_pixel_position": [
+            789,
+            435
+          ]
+        },
+        {
+          "name": "session-fallback-tracking-light",
+          "text": "ses_missing_visual",
+          "image": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close3/agent-extracted/session-fallback-tracking-light.png",
+          "sha256": "7e0aee140745e86b08bfc03e1860414e3ad79fe500bb081b633405d8a9981973",
+          "bounds": {
+            "left": 747.578125,
+            "top": 453.890625,
+            "right": 928.40625,
+            "bottom": 473.890625
+          },
+          "backgrounds": [
+            [
+              229,
+              227,
+              232
+            ],
+            [
+              240,
+              242,
+              248
+            ]
+          ],
+          "predicted_min_contrast": 13.001347920557489,
+          "actual_painted_min_contrast": 13.001347920557489,
+          "strongest_pixel_rgb": [
+            26,
+            31,
+            38
+          ],
+          "strongest_pixel_position": [
+            804,
+            457
+          ]
+        }
+      ]
+    }
+  },
+  "corrected_ci_oracle": {
+    "source_snapshot": "close4-painted-ink-validation.json",
+    "source_sha256": "71bc629da788b7465560e9e6f20e1afac5c201be99527d21ae1b433804b2ce05",
+    "review": {
+      "run_id": 46361385372,
+      "source_head": "a63d3cd01759a17e008aaf3082ee93ac1cad536a",
+      "report_sha256": "5a34f91b04fcf02fbe8d8469cb19ae5789e4ef6d9b1a082a61daf84e7a53d739",
+      "stats": {
+        "startTime": "2026-11-30T05:43:48.866Z",
+        "duration": 140111.874,
+        "expected": 27,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "artifact_id": 15350866058,
+      "artifact_sha256": "fd945e277cd46fa6541e8b30d0935927bd690f365ea51183072767e407fa8002",
+      "channel_contract": "Every recorded pixel channel is in 0..1. Every painted minimum ratio lies between 4.5 and 21.",
+      "painted_min": 8.49714326734322,
+      "painted_max": 15.282067638061452,
+      "sample_count": 12,
+      "samples": [
+        {
+          "name": "current-new-session-typography-dark-computed",
+          "text": "Atlas project",
+          "predicted_min": 10.169081739055583,
+          "painted_min": 10.169081739055583,
+          "pixel": {
+            "r": 0.6823529411764706,
+            "g": 0.7607843137254902,
+            "b": 0.8313725490196079,
+            "a": 1
+          },
+          "path": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close4/agent-extracted/current-new-session-typography-dark-computed.json",
+          "sha256": "3360e8e492200743ce85004355d413912ae64623147dd9e891f7d0209e9e8e4d"
+        },
+        {
+          "name": "current-new-session-typography-dark-computed",
+          "text": "main",
+          "predicted_min": 10.588884349914071,
+          "painted_min": 10.025736069874718,
+          "pixel": {
+            "r": 0.8705882352941177,
+            "g": 0.7215686274509804,
+            "b": 0.4549019607843137,
+            "a": 1
+          },
+          "path": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close4/agent-extracted/current-new-session-typography-dark-computed.json",
+          "sha256": "3360e8e492200743ce85004355d413912ae64623147dd9e891f7d0209e9e8e4d"
+        },
+        {
+          "name": "session-fallback-tracking-dark-computed",
+          "text": "This session cannot be found",
+          "predicted_min": 15.282067638061452,
+          "painted_min": 15.282067638061452,
+          "pixel": {
+            "r": 0.9333333333333333,
+            "g": 0.9450980392156862,
+            "b": 0.9607843137254902,
+            "a": 1
+          },
+          "path": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close4/agent-extracted/session-fallback-tracking-dark-computed.json",
+          "sha256": "4314d7fd6c93f37417def76aedc4f9c9c138aca301aca9b186b6ee48e124ea30"
+        },
+        {
+          "name": "session-fallback-tracking-dark-computed",
+          "text": "This tab points to a session that no longer exists on this server.",
+          "predicted_min": 9.440146888640076,
+          "painted_min": 9.440146888640076,
+          "pixel": {
+            "r": 0.6980392156862745,
+            "g": 0.7529411764705882,
+            "b": 0.8117647058823529,
+            "a": 1
+          },
+          "path": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close4/agent-extracted/session-fallback-tracking-dark-computed.json",
+          "sha256": "4314d7fd6c93f37417def76aedc4f9c9c138aca301aca9b186b6ee48e124ea30"
+        },
+        {
+          "name": "session-fallback-tracking-dark-computed",
+          "text": "127.0.0.1:4096",
+          "predicted_min": 9.41417204972646,
+          "painted_min": 9.41417204972646,
+          "pixel": {
+            "r": 0.6980392156862745,
+            "g": 0.7529411764705882,
+            "b": 0.8117647058823529,
+            "a": 1
+          },
+          "path": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close4/agent-extracted/session-fallback-tracking-dark-computed.json",
+          "sha256": "4314d7fd6c93f37417def76aedc4f9c9c138aca301aca9b186b6ee48e124ea30"
+        },
+        {
+          "name": "session-fallback-tracking-dark-computed",
+          "text": "ses_missing_visual",
+          "predicted_min": 12.855338436566006,
+          "painted_min": 12.855338436566006,
+          "pixel": {
+            "r": 0.9333333333333333,
+            "g": 0.9450980392156862,
+            "b": 0.9607843137254902,
+            "a": 1
+          },
+          "path": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close4/agent-extracted/session-fallback-tracking-dark-computed.json",
+          "sha256": "4314d7fd6c93f37417def76aedc4f9c9c138aca301aca9b186b6ee48e124ea30"
+        },
+        {
+          "name": "current-new-session-typography-light-computed",
+          "text": "Atlas project",
+          "predicted_min": 9.357772425494606,
+          "painted_min": 9.357772425494606,
+          "pixel": {
+            "r": 0.21176470588235294,
+            "g": 0.24313725490196078,
+            "b": 0.2823529411764706,
+            "a": 1
+          },
+          "path": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close4/agent-extracted/current-new-session-typography-light-computed.json",
+          "sha256": "98a42c1843f6eaa5b6038e224a58c9b39bc16cbf28dd9d5e47fd8ae469ea076c"
+        },
+        {
+          "name": "current-new-session-typography-light-computed",
+          "text": "main",
+          "predicted_min": 8.984642630174784,
+          "painted_min": 8.49714326734322,
+          "pixel": {
+            "r": 0.34509803921568627,
+            "g": 0.23529411764705882,
+            "b": 0.023529411764705882,
+            "a": 1
+          },
+          "path": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close4/agent-extracted/current-new-session-typography-light-computed.json",
+          "sha256": "98a42c1843f6eaa5b6038e224a58c9b39bc16cbf28dd9d5e47fd8ae469ea076c"
+        },
+        {
+          "name": "session-fallback-tracking-light-computed",
+          "text": "This session cannot be found",
+          "predicted_min": 14.379379152935138,
+          "painted_min": 14.379379152935138,
+          "pixel": {
+            "r": 0.10196078431372549,
+            "g": 0.12156862745098039,
+            "b": 0.14901960784313725,
+            "a": 1
+          },
+          "path": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close4/agent-extracted/session-fallback-tracking-light-computed.json",
+          "sha256": "e06930a0d300f4f794369581580146cbdd0b763c2649886643193284a832e259"
+        },
+        {
+          "name": "session-fallback-tracking-light-computed",
+          "text": "This tab points to a session that no longer exists on this server.",
+          "predicted_min": 9.524268248584713,
+          "painted_min": 9.524268248584713,
+          "pixel": {
+            "r": 0.20392156862745098,
+            "g": 0.23921568627450981,
+            "b": 0.2823529411764706,
+            "a": 1
+          },
+          "path": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close4/agent-extracted/session-fallback-tracking-light-computed.json",
+          "sha256": "e06930a0d300f4f794369581580146cbdd0b763c2649886643193284a832e259"
+        },
+        {
+          "name": "session-fallback-tracking-light-computed",
+          "text": "127.0.0.1:4096",
+          "predicted_min": 9.793860223155567,
+          "painted_min": 9.793860223155567,
+          "pixel": {
+            "r": 0.20392156862745098,
+            "g": 0.23921568627450981,
+            "b": 0.2823529411764706,
+            "a": 1
+          },
+          "path": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close4/agent-extracted/session-fallback-tracking-light-computed.json",
+          "sha256": "e06930a0d300f4f794369581580146cbdd0b763c2649886643193284a832e259"
+        },
+        {
+          "name": "session-fallback-tracking-light-computed",
+          "text": "ses_missing_visual",
+          "predicted_min": 13.001347920557489,
+          "painted_min": 13.001347920557489,
+          "pixel": {
+            "r": 0.10196078431372549,
+            "g": 0.12156862745098039,
+            "b": 0.14901960784313725,
+            "a": 1
+          },
+          "path": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close4/agent-extracted/session-fallback-tracking-light-computed.json",
+          "sha256": "e06930a0d300f4f794369581580146cbdd0b763c2649886643193284a832e259"
+        }
+      ]
+    }
+  }
+}

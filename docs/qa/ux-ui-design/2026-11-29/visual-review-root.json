@@ -126,6 +126,69 @@
       ],
       "reviewer": "root",
       "method": "Original PNG opened and visually inspected with view_image"
+    },
+    {
+      "image": "playwright attachment: short-session-viewport (regression/session-short-viewport.spec.ts)",
+      "sha256": "3e72bfceb167e30a0d7717cf0afad78b3ddd335a10bc4cd8d0658082cd5091b5",
+      "run": 46356448933,
+      "head": "3720bab5eb0791c950cf8e42921973d91da2115b",
+      "artifact": 15348458158,
+      "artifact_sha256": "5e5296cf17d03ff4d979bbcbd7c148723ea3825e1b0e42637b5db22b1309a2dd",
+      "notes": [
+        "At 900×360 the latest reply and its Thinking status remain readable above the complete composer. Composer controls, field, send button and window tabs have visible separation.",
+        "The normal short-viewport regression passed live 360→640→360 and Home/End. The separate tall-message Home case in scroll3 is still under diagnosis; this still image does not qualify that interaction."
+      ],
+      "reviewer": "root",
+      "method": "Original PNG opened and visually inspected with view_image"
+    },
+    {
+      "ids": [
+        "DS-05"
+      ],
+      "image": "playwright attachment: session-fallback-tracking-dark.png",
+      "sha256": "9c38362c4bd7d76ca5d49fd705979e0949e0c608537aa03bbd887590830cb7c1",
+      "run": 46360114947,
+      "head": "5b77c085dced4be6d7daa2c4005d50b66ff47885",
+      "artifact": 15350148011,
+      "artifact_sha256": "2d5cb0f62c1a08a4bf924dda8e4c8073bedc8653017da1c07c945709da333fbb",
+      "notes": [
+        "Fallback title, explanatory copy, server and session identifier are clearly legible over the dark glass. Close Tab has an unobstructed label; rim and panel geometry remain intact.",
+        "Direct visual review only. The original close3 paintedInk numbers were rejected for a normalization error; independent normalized PNG analysis and close4 are separate evidence."
+      ],
+      "reviewer": "root",
+      "method": "Original PNG opened and visually inspected with view_image"
+    },
+    {
+      "ids": [
+        "DS-05"
+      ],
+      "image": "playwright attachment: current-new-session-typography-light.png",
+      "sha256": "464a6d1e5142e1d5ceb14e568da2577413919a2a3ab474450552050562769b74",
+      "run": 46360114947,
+      "head": "5b77c085dced4be6d7daa2c4005d50b66ff47885",
+      "artifact": 15350148011,
+      "artifact_sha256": "2d5cb0f62c1a08a4bf924dda8e4c8073bedc8653017da1c07c945709da333fbb",
+      "notes": [
+        "Project and branch labels are clearly legible beneath the composer on light glass. The placeholder, provider help and controls preserve their hierarchy, without a tint overlay washing out content.",
+        "Direct visual review only. The original close3 paintedInk numbers were rejected for a normalization error; independent normalized PNG analysis and close4 are separate evidence."
+      ],
+      "reviewer": "root",
+      "method": "Original PNG opened and visually inspected with view_image"
+    },
+    {
+      "ids": [
+        "VIS-04"
+      ],
+      "run": 46362698041,
+      "head": "8f86b918a8f6b47d0367b270609cb20279465f2d",
+      "artifact": 15350528387,
+      "artifact_sha256": "0469f25baf18b4202500215176beb603c606fbd41f5da8144cfb8ee90bff1e0a",
+      "path_in_artifact": "packages/app-shell/e2e/test-results/orchestra-terminal-create--69176--without-duplicate-requests-chromium/terminal-create-failed.png",
+      "sha256": "d37793364ea973dd14a9c4046a88867f330187cdd5622ad0f7dbf3a728e80f36",
+      "review": "accepted_for_stated_scope",
+      "observation": "After dismissing the brief toast, the terminal pane retains its readable operation-specific failure, full recovery guidance, Retry and collapsed technical details. Controls do not overlap and the composer remains unobstructed. The earlier title-only/no-duplicate toast state is qualified by runtime assertions; this PNG shows the persistent state after dismissal.",
+      "reviewer": "root",
+      "method": "Original PNG opened and directly inspected with view_image"
     }
   ]
 }
