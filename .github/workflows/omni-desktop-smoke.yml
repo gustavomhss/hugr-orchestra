@@ -19,6 +19,10 @@ on:
         description: Verify the Mac draft store opens on the first trusted request
         default: false
         type: boolean
+      expect_lazy_live:
+        description: Verify the Mac Live outbox opens on the first trusted Live request
+        default: false
+        type: boolean
       expect_live_tree:
         description: Read a real Session shell tree and its physical footprint in the Monitor
         default: false
@@ -95,6 +99,7 @@ jobs:
           REUSED_RUN: ${{ inputs.reuse_packaged_run }}
           EXPECT_BUNDLED_CLI: ${{ inputs.expect_bundled_cli }}
           EXPECT_LAZY_DRAFTS: ${{ inputs.expect_lazy_drafts }}
+          EXPECT_LAZY_LIVE: ${{ inputs.expect_lazy_live }}
           EXPECT_LIVE_TREE: ${{ inputs.expect_live_tree }}
         run: |
           cd "$RUNNER_TEMP/activity-monitor"
@@ -479,6 +484,15 @@ jobs:
                 assert.equal(saved, "persisted through real IPC")
                 assert.equal((await drafts()).length, 1)
                 console.log("The first trusted draft request opened the Mac draft store")
+              }
+              if (process.env.EXPECT_LAZY_LIVE === "true") {
+                const outbox = new Bun.Glob("orchestra-onboarding-*/desktop/live-outbox/outbox.sqlite")
+                const liveFiles = () => [...outbox.scanSync({ cwd: desktopTemp })]
+                assert.deepEqual(liveFiles(), [], "Opening Desktop and Monitor must leave the Live outbox unopened")
+                const snapshot = await evaluate<{ state: string }>("window.api.getLiveRecoverySnapshot()")
+                assert.equal(snapshot?.state, "ready")
+                assert.equal(liveFiles().length, 1)
+                console.log("The first trusted Live recovery request opened the Mac outbox")
               }
               const versionMs = await verifyCli()
               await Bun.write(join(evidence, "mac-first-use.json"), JSON.stringify({ source: build.sourceSHA, archiveBytes, phaseMs, cliPreparationMs, childStartupMs, versionMs, sidebarReadyMs, authenticatedMs, monitorReadyMs, peakStartupRssKiB, monitorRssKiB, hostCPU, separateVersionProbe: false, cacheBytes: reading.observedBytes, state: reading.state, entries: reading.entries, issueCount: reading.issueCount, memberProof: memberProof?.sample, requests: requests.map((entry) => `${entry.request.method} ${entry.path}`) }, null, 2))
