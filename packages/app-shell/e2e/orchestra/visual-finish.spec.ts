@@ -116,7 +116,7 @@ async function textOnGlass(page: Page, labels: Locator[]) {
           colors.add((pixels[index] << 16) | (pixels[index + 1] << 8) | pixels[index + 2])
         return {
           backgrounds,
-          ink: [...colors].map((color) => ({ r: color >> 16, g: (color >> 8) & 255, b: color & 255, a: 1 })),
+          ink: [...colors].map((color) => `#${color.toString(16).padStart(6, "0")}`),
         }
       })
     },
@@ -130,8 +130,11 @@ async function textOnGlass(page: Page, labels: Locator[]) {
     })
     for (const ratio of ratios) expect(ratio, `${sample.text}: readable on painted glass`).toBeGreaterThanOrEqual(4.5)
     const ink = painted[index].ink
+      // Use the CSS parser to normalize screenshot bytes to the palette math's 0..1 channels.
+      .map((value) => parseColor(value)!)
       .map((pixel) => ({ pixel, ratio: Math.min(...backgrounds.map((background) => contrast(pixel, background))) }))
       .reduce((strongest, current) => (current.ratio > strongest.ratio ? current : strongest))
+    expect(ink.ratio, "normalized sRGB contrast cannot exceed 21:1").toBeLessThanOrEqual(21)
     expect(ink.ratio, `${sample.text}: actual painted ink stays above the glass`).toBeGreaterThanOrEqual(4.5)
     return { ...sample, backgrounds: painted[index].backgrounds, ratios, paintedInk: ink }
   })
