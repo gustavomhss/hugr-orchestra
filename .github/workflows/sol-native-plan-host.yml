@@ -1,6 +1,5 @@
 name: SOL native ChatGPT plan host
-# Continue exact native Session after the durable five-finding review at seq4558.
-# Continue the original Session after the rejected work-card recording on run 46312050495.
+# Prepare an idle standby from the credential-free seq5310 checkpoint.
 on:
   push:
     branches: [sol-host-probe]
@@ -74,7 +73,7 @@ jobs:
             if [[ -n "$host" ]]; then break; fi
             sleep 1
           done
-          if [[ -z "$host" ]]; then sed -n '1,40p' "$probe/tunnel.log"; exit 1; fi
+          if [[ -z "$host" ]]; then echo 'Private operator attachment did not become ready.'; exit 1; fi
           printf '%s ' "$host" > "$probe/route/known_hosts"
           cat "$probe/host.pub" >> "$probe/route/known_hosts"
           printf '%s\n' "$host" > "$probe/route/hostname"
@@ -115,7 +114,9 @@ jobs:
           root, authoring = map(pathlib.Path, sys.argv[1:])
           checkpoint = root / 'checkpoint.zip'
           expected = (root / 'checkpoint.sha256').read_text().strip()
-          assert len(expected) == 64 and hashlib.sha256(checkpoint.read_bytes()).hexdigest() == expected
+          assert expected == '62b4a838b1a2fb324390f15ba69a256a732dadc9e65c87142173be99139599ec'
+          assert checkpoint.stat().st_size == 192674580
+          assert hashlib.sha256(checkpoint.read_bytes()).hexdigest() == expected
           destinations = {'orchestra.sqlite': root, 'authoring.sqlite3': authoring}
           with zipfile.ZipFile(checkpoint) as archive:
               assert sorted(archive.namelist()) == sorted(destinations)
@@ -124,7 +125,11 @@ jobs:
           with sqlite3.connect(f'file:{root / "orchestra.sqlite"}?mode=ro', uri=True) as db:
               assert db.execute('pragma quick_check').fetchone()[0] == 'ok'
               assert db.execute('select count(*) from credential').fetchone()[0] == 0
-              assert db.execute('select count(*) from session where id = ?', ('ses_ddcdd167effe1eV28PIu3oGtEJ',)).fetchone()[0] == 1
+              sid = 'ses_ddcdd167effe1eV28PIu3oGtEJ'
+              assert db.execute('select count(*) from session where id = ?', (sid,)).fetchone()[0] == 1
+              assert db.execute('select count(*) from event where aggregate_id = ?', (sid,)).fetchone()[0] == 5311
+              assert db.execute('select id, seq, type from event where aggregate_id=? order by seq desc limit 1',(sid,)).fetchone() == ('evt_22c33ee95001XE6MjYaVOKDMux',5310,'session.next.step.ended.2')
+              assert not db.execute('select 1 from session_input where promoted_seq is null limit 1').fetchone()
           with sqlite3.connect(f'file:{authoring / "authoring.sqlite3"}?mode=ro', uri=True) as db:
               assert db.execute('pragma quick_check').fetchone()[0] == 'ok'
           checkpoint.unlink()
@@ -134,12 +139,12 @@ jobs:
           git fetch --no-tags origin +refs/heads/sol-remediate-relay:refs/remotes/origin/sol-remediate-relay
           git fetch --no-tags origin +refs/heads/sol-remediate-base:refs/remotes/origin/sol-remediate-base
           git symbolic-ref refs/remotes/origin/HEAD refs/remotes/origin/sol-remediate-base
-          git switch --detach 4560c91d1065cc09240d96e227db9be0542f0fe7
+          git switch --detach 70968e559fd51db013f320bb1a7a937776a32e94
           git config --local --replace-all diff.orderFile /dev/null
           export GIT_OPTIONAL_LOCKS=0
           test "$(git merge-base HEAD origin/HEAD)" = a20cdb9e3cdb60c1dba51cd525b1666c59d27a07
-          test "$(git rev-parse HEAD)" = 4560c91d1065cc09240d96e227db9be0542f0fe7
-          test "$(git rev-parse 'HEAD^{tree}')" = 3fa2f39cfe216739987aaa7d4305c53ac5bf82d6
+          test "$(git rev-parse HEAD)" = 70968e559fd51db013f320bb1a7a937776a32e94
+          test "$(git rev-parse 'HEAD^{tree}')" = b34fd7d1da28584d716da4c7685a512930853130
           test "$(git merge-base HEAD d9785b747627c52e97b7647e94872973fb840c80)" = d9785b747627c52e97b7647e94872973fb840c80
           test -z "$(git status --porcelain --untracked-files=all)"
           bun install --frozen-lockfile --no-progress
