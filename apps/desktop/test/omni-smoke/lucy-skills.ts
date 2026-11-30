@@ -1,6 +1,6 @@
 // Hosted proof against the actual packaged CLI and the copy installed by desktop's installer.
 import { createHash, randomUUID } from "node:crypto"
-import { mkdir, mkdtemp, readFile, realpath, rename, rm, writeFile } from "node:fs/promises"
+import { lstat, mkdir, mkdtemp, readFile, realpath, rename, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { PackagedSkills } from "@orchestra/core/packaged-skills"
@@ -113,6 +113,7 @@ try {
       const address = /server listening on (\S+)/.exec(output.text)?.[1]
       if (!address) throw new Error(`Server did not start: ${output.text.slice(-4000)}`)
       if (!["127.0.0.1", "localhost", "[::1]"].includes(new URL(address).hostname)) throw new Error(`Server is not bound to loopback: ${address}`)
+      const expectedTree = path.join(await realpath(cacheNamespace), stem)
       const entries = []
       for (const [name, relative] of expected) {
         const url = new URL("/api/skill/by-name", address)
@@ -126,17 +127,16 @@ try {
         const body = await response.json() as { data: { name: string; location: string; content: string } | null }
         if (!body.data || body.data.name !== name || !body.data.content) throw new Error(`${name}: registry lookup failed`)
         const file = await realpath(body.data.location)
-        const cache = await realpath(path.join(home, "cache"))
-        const inside = path.relative(cache, file)
-        if (!inside || inside.startsWith("..") || path.isAbsolute(inside)) throw new Error(`${name}: runtime file is outside isolated cache: ${file}`)
-        if (inside.split(path.sep)[2] !== stem) throw new Error(`${name}: runtime did not recover the locked tree`)
+        const relativeToRecovered = path.relative(expectedTree, file)
+        if (!relativeToRecovered || relativeToRecovered.startsWith("..") || path.isAbsolute(relativeToRecovered))
+          throw new Error(`${name}: runtime did not recover the locked tree: ${file}`)
         const sha256 = await digest(file)
         if (sha256 !== sources[name].sha256) throw new Error(`${name}: runtime bytes differ from ${relative}/SKILL.md`)
         const bodySha256 = hash(body.data.content)
         if (bodySha256 !== sources[name].bodySha256) throw new Error(`${name}: registry body differs from the embedded skill`)
         entries.push({ name, file, sha256, bodySha256 })
       }
-      if (await readFile(path.join(partial, "SKILL.md"), "utf8") !== "interrupted extraction")
+      if (!(await lstat(orphan)).isDirectory() || (await readFile(path.join(partial, "SKILL.md"), "utf8")) !== "interrupted extraction")
         throw new Error("Interrupted writer's private stage was modified")
       results.push({ label, entries, recoveredWithLegacyLock: true })
       evidence.results = results
