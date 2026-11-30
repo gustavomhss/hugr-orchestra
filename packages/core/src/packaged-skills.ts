@@ -23,23 +23,19 @@ export function digest(trees: unknown) {
 }
 
 /**
- * Stable, user-owned cooperative namespace: the mkdir lock serializes cooperating writers.
- * This does not claim immunity to a hostile writer replacing paths during filesystem operations.
- * Old versions are immutable and retained; only our own stage and lock are cleaned up.
+ * Cooperating writers stage and verify independently, then publish one immutable tree by rename.
+ * A terminated writer leaves only an unpublished stage. Old versions and other writers' stages are retained.
  */
 export async function materialize(input: {
   cache: string
   version: string
   trees?: unknown
-  lockTimeoutMs?: number
 }) {
   const trees = input.trees === undefined ? embedded() : input.trees
   if (trees === undefined) return []
   const files = validate(trees)
   const version = input.version.replace(/[^A-Za-z0-9._-]/g, "-")
   if (!version || !/[A-Za-z0-9]/.test(version)) throw new PackagingError("Invalid packaged skill version")
-  const timeout = input.lockTimeoutMs ?? 10_000
-  if (!Number.isFinite(timeout) || timeout < 0) throw new PackagingError("Invalid packaged skill lock timeout")
   await fs.mkdir(input.cache, { recursive: true })
   const namespace = path.join(await fs.realpath(input.cache), "packaged-skills")
   await fs.mkdir(namespace).catch((cause: unknown) => {
@@ -50,39 +46,28 @@ export async function materialize(input: {
     namespace,
     `${version.slice(0, 60)}-${createHash("sha256").update(input.version, "utf8").digest("hex")}-${treeDigest(files)}`,
   )
-  // Published trees are immutable: verified readers need not wait for a writer's leftover lock.
   if (await stat(target)) {
     await verify(target, files)
     return roots(await fs.realpath(target), files)
   }
-  const lock = `${target}.lock`
-  await acquire(lock, timeout)
-  const stage: { path?: string } = {}
+  const stage = await fs.mkdtemp(`${target}.stage-`)
   try {
-    if (await stat(target)) {
-      await verify(target, files)
-      return roots(await fs.realpath(target), files)
-    }
-    stage.path = await fs.mkdtemp(`${target}.stage-`)
     // Sequential writes keep cleanup from racing writes still in flight after a failure.
     for (const file of files) {
-      const destination = path.join(stage.path, ...file.path.split("/"))
+      const destination = path.join(stage, ...file.path.split("/"))
       await fs.mkdir(path.dirname(destination), { recursive: true })
       await fs.writeFile(destination, file.text, { encoding: "utf8", flag: "wx" })
     }
-    await verify(stage.path, files)
-    // Refuse an unexpected destination rather than letting rename replace it.
-    if (await stat(target)) throw new PackagingError(`Packaged skill destination appeared: ${target}`)
-    await fs.rename(stage.path, target)
-    stage.path = undefined
+    await verify(stage, files)
+    // A competing writer can only publish a nonempty tree. Rename cannot replace it;
+    // a losing writer must verify the winner's bytes before sharing its path.
+    if (!(await stat(target))) await fs.rename(stage, target).catch(async (cause: unknown) => {
+      if (!(await stat(target))) throw cause
+    })
     await verify(target, files)
     return roots(await fs.realpath(target), files)
   } finally {
-    try {
-      if (stage.path) await fs.rm(stage.path, { recursive: true, force: true })
-    } finally {
-      await fs.rmdir(lock)
-    }
+    await fs.rm(stage, { recursive: true, force: true })
   }
 }
 
@@ -152,25 +137,6 @@ async function stat(file: string) {
 async function requireDirectory(directory: string) {
   const info = await fs.lstat(directory)
   if (!info.isDirectory() || info.isSymbolicLink()) throw new PackagingError(`Invalid packaged skill directory: ${directory}`)
-}
-
-async function acquire(lock: string, timeout: number) {
-  const deadline = Date.now() + timeout
-  for (;;) {
-    const acquired = await fs.mkdir(lock).then(() => true, (cause: unknown) => {
-      if (hasCode(cause, "EEXIST")) return false
-      // Windows fails mkdir with EPERM while another starter's lock is pending delete.
-      if (process.platform === "win32" && hasCode(cause, "EPERM")) return false
-      throw cause
-    })
-    if (acquired) return
-    // Its owner may release between our failed mkdir and lstat; disappearance means retry.
-    const info = await stat(lock)
-    if (info && (!info.isDirectory() || info.isSymbolicLink()))
-      throw new PackagingError(`Invalid packaged skill lock: ${lock}`)
-    if (Date.now() >= deadline) throw new PackagingError(`Timed out waiting for packaged skill lock: ${lock}`)
-    await new Promise((resolve) => setTimeout(resolve, Math.min(25, Math.max(1, deadline - Date.now()))))
-  }
 }
 
 async function verify(root: string, files: readonly { path: string; text: string }[]) {

@@ -111,3 +111,54 @@ The CLI package installs the Atlas Genesis executable next to `orchestra`. Maint
 source bundle with `bun apps/cli/script/genesis/generate.ts <pinned-checkout>` after running `npm ci` in that checkout's
 `modules/atlas` directory. The generator verifies the checkout and the source fingerprints used by existing Genesis
 bindings. The build checks the generated bundle before compiling the companion for the same target.
+
+## Select a generation of five Genesis corpora
+
+Use a dedicated Atlas carrier and five separate corpus roots. Keep the source and Atlas state of each mounted
+corpus fixed while it is being served. Keep the preceding generation's corpora available for rollback.
+Use the paths, manifest hashes and candidate IDs recorded for each approved generation.
+
+The carrier needs its own `.atlas/cas`, Atlas policy and `.atlas/genesis-generation` file containing
+`orchestra-atlas-genesis-generation/v1` followed by a newline. The selector uses the carrier's normal Atlas
+operator policy. For a rehearsal, use a copy of the carrier and copies of the donor corpora.
+
+Call `orchestra genesis <operation> <carrier> <request.json>`. The operations take the following JSON objects.
+
+| Operation | Request | Result |
+| --- | --- | --- |
+| `generation-status` | `{}` | Current generation hash, or `null` before the first activation |
+| `generation-stage` | `{ "mounts": [...], "selection": {...} }` | Validates the five mounted manifests and stores the candidate without switching readers |
+| `generation-activate` | `{ "mounts": [...], "generation": "staged hash" }` | Switches the carrier in one governed write if the predecessor is still current |
+| `generation-read` | `{ "mounts": [...] }` | Returns five live indexes from the selected generation |
+| `generation-read` | `{ "mounts": [...], "query": { "scope": "...", "key": "...", "maxBytes": 16384 } }` | Reads an artifact from the selected generation |
+| `generation-rollback` | `{ "mounts": [...], "generation": "current hash" }` | Restores the immediate predecessor's manifests as a new generation |
+
+Each mount contains `scope`, `manifest`, `candidate` and the absolute `root`. For rollback, pass the
+predecessor's mounts. The selection contains `kind: "genesis-root-generation"`, `version: 1`,
+`runtime_revision`, `parent` (the current generation hash or `null`) and `domains` (the five mount identities without
+their paths, in S1–S5 order). The selector reuses governed manifests and returns a nonzero status when a
+manifest is unavailable or the predecessor has changed.
+
+## Browse approved Genesis knowledge in Desktop
+
+**Atlas → Home** shows the approved document count. In **Explore**, search by title, artifact key,
+source path or wording from the original documents. Expand a result to see its original text,
+evidence limits, source versions, manifest, receipt and reviewer provenance.
+
+Set `ORCHESTRA_ATLAS_GENESIS_CONFIG` to the absolute path of a JSON file in the environment of the Desktop
+process. If Desktop connects to a separately managed server, set it in that server's environment. The config
+selects one project and uses the same carrier and mount request as the native `generation-read` command.
+
+```json
+{
+  "project": "/absolute/path/to/project",
+  "generation": "<active-generation-digest>",
+  "carrier": "/absolute/path/to/carrier",
+  "executable": "/absolute/path/to/orchestra-genesis",
+  "request": "/absolute/path/to/generation-read.json"
+}
+```
+
+Atlas verifies the active generation and builds its search results from the content-addressed manifests,
+approved bodies and review receipts. Update the generation and request together when switching generations.
+The Atlas refresh control reads the newly selected generation.

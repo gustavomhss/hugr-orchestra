@@ -24,6 +24,10 @@
       "types": "./src/generated/surface.d.ts",
       "default": "./src/generated/surface.js"
     },
+    "./genesis-knowledge": {
+      "types": "./src/generated/genesis-knowledge.d.ts",
+      "default": "./src/generated/genesis-knowledge.js"
+    },
     "./mine": {
       "types": "./src/generated/mine.d.ts",
       "default": "./src/generated/mine.js"

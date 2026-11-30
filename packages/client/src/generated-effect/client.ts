@@ -2069,6 +2069,13 @@ const Endpoint27_20 = (raw: RawClient["server.atlas"]) => (input: Endpoint27_20I
     payload: { providerID: input["providerID"], modelID: input["modelID"], ceiling: input["ceiling"] },
   }).pipe(Effect.mapError(mapClientError))
 
+type Endpoint27_21Request = Parameters<RawClient["server.atlas"]["atlas.genesisKnowledge"]>[0]
+type Endpoint27_21Input = { readonly location?: Endpoint27_21Request["query"]["location"] }
+const Endpoint27_21 = (raw: RawClient["server.atlas"]) => (input?: Endpoint27_21Input) =>
+  raw["atlas.genesisKnowledge"]({
+    query: { ...(input?.["location"] === undefined ? {} : { location: input?.["location"] }) },
+  }).pipe(Effect.mapError(mapClientError))
+
 const adaptGroup27 = (raw: RawClient["server.atlas"]) => ({
   snapshot: Endpoint27_0(raw),
   reasoning: Endpoint27_1(raw),
@@ -2091,6 +2098,7 @@ const adaptGroup27 = (raw: RawClient["server.atlas"]) => ({
   install: Endpoint27_18(raw),
   index: Endpoint27_19(raw),
   mine: Endpoint27_20(raw),
+  genesisKnowledge: Endpoint27_21(raw),
 })
 
 const Endpoint28_0 = (raw: RawClient["server.config"]) => () =>

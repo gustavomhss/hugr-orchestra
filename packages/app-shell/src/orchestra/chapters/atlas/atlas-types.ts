@@ -5,6 +5,7 @@ import type { JsonValue, Orchestra } from "@orchestra/client"
 type AtlasClient = ReturnType<typeof Orchestra.make>["atlas"]
 export type AtlasCall =
   | "snapshot"
+  | "genesisKnowledge"
   | "reasoning"
   | "own"
   | "health"

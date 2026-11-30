@@ -1,0 +1,120 @@
+{
+  "scope": {
+    "scope": "orchestra.s1",
+    "manifest": "e1902ce22b27ec8ce1311379641af2209fbc26a83b6378b96211b893f37e7e33",
+    "entry": "fixture.entry",
+    "result": "2747483185c697d991af0b796e3b49ac2fbb27aeeec19ed985435c0590378d03",
+    "artifacts": 1
+  },
+  "text": "Approved text with disputed scopes excluded.",
+  "body": "29fdc87cfd3f35618b99a245a1d365db183cd1deb7f9fbfa9e270ca11c79a159",
+  "objects": {
+    "29fdc87cfd3f35618b99a245a1d365db183cd1deb7f9fbfa9e270ca11c79a159": {
+      "kind": "ownership-body",
+      "bytes": [
+        65,
+        112,
+        112,
+        114,
+        111,
+        118,
+        101,
+        100,
+        32,
+        116,
+        101,
+        120,
+        116,
+        32,
+        119,
+        105,
+        116,
+        104,
+        32,
+        100,
+        105,
+        115,
+        112,
+        117,
+        116,
+        101,
+        100,
+        32,
+        115,
+        99,
+        111,
+        112,
+        101,
+        115,
+        32,
+        101,
+        120,
+        99,
+        108,
+        117,
+        100,
+        101,
+        100,
+        46
+      ]
+    },
+    "2747483185c697d991af0b796e3b49ac2fbb27aeeec19ed985435c0590378d03": {
+      "kind": "ownership-result",
+      "body": "29fdc87cfd3f35618b99a245a1d365db183cd1deb7f9fbfa9e270ca11c79a159",
+      "validity": "supported",
+      "authority": {
+        "basis": "fixture"
+      },
+      "evidence": [
+        "reference"
+      ],
+      "gaps": []
+    },
+    "f5a8de40e4c16285f1c38ca8ff88083a7cf82f887f3b9b0ff74c6ec2b2ad0a55": {
+      "kind": "ownership-review",
+      "result": "2747483185c697d991af0b796e3b49ac2fbb27aeeec19ed985435c0590378d03",
+      "reviewer": "reviewer-a",
+      "verdict": "pass",
+      "provenance": "Native binding to fixture approval reviewer-a"
+    },
+    "8f43b3792f98d0be8f8fd194385d1fa4d20c4ed280e316ab56dc26b21851a347": {
+      "kind": "ownership-review",
+      "result": "2747483185c697d991af0b796e3b49ac2fbb27aeeec19ed985435c0590378d03",
+      "reviewer": "reviewer-b",
+      "verdict": "pass",
+      "provenance": "Native binding to fixture approval reviewer-b"
+    },
+    "00e98a12efed7d40fe49515b8e05c47be43d57853244f40ac8d5484ff1fb250d": {
+      "kind": "ownership-receipt",
+      "reviews": [
+        "f5a8de40e4c16285f1c38ca8ff88083a7cf82f887f3b9b0ff74c6ec2b2ad0a55",
+        "8f43b3792f98d0be8f8fd194385d1fa4d20c4ed280e316ab56dc26b21851a347"
+      ],
+      "inputs": [
+        {
+          "key": "file:src/example.ts",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "8bc28e94804395ae663759417ee19148f5c87b19fef3761c635241756389134a": {
+      "kind": "ownership-artifact",
+      "key": "fixture.entry",
+      "scope": "orchestra.s1",
+      "title": "Fixture",
+      "layer": 1,
+      "result": "2747483185c697d991af0b796e3b49ac2fbb27aeeec19ed985435c0590378d03",
+      "receipt": "00e98a12efed7d40fe49515b8e05c47be43d57853244f40ac8d5484ff1fb250d"
+    },
+    "e1902ce22b27ec8ce1311379641af2209fbc26a83b6378b96211b893f37e7e33": {
+      "kind": "ownership-manifest",
+      "scope": "orchestra.s1",
+      "entries": [
+        {
+          "key": "fixture.entry",
+          "artifact": "8bc28e94804395ae663759417ee19148f5c87b19fef3761c635241756389134a"
+        }
+      ]
+    }
+  }
+}

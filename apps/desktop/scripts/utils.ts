@@ -1,7 +1,8 @@
 import { $ } from "bun"
+import { treeSitterBundle } from "@orchestra/script/tree-sitter-prebuilds"
 import { dirname, join } from "node:path"
 import { desktopCliTargets, stageCliArtifacts } from "./cli-staging"
-import { nativeCliTarget, omniCompanions, ripgrepSigning, signatureCheck } from "../src/main/cli-artifacts"
+import { cliTreeSitterTarget, nativeCliTarget, omniCompanions, ripgrepSigning, signatureCheck } from "../src/main/cli-artifacts"
 import { ResourcePaths } from "./resource-paths"
 
 export type Channel = "dev" | "beta" | "prod"
@@ -46,9 +47,16 @@ export async function buildCliToResources(input: { targets?: readonly string[]; 
         await $`codesign --force --sign ${identity} ${options} ${path}`
         // hugr_omni.node and its supervisor need no JIT, so the staged pair is signed like the rg and the app's own
         // Resources/omni pair (the empty entitlements.omni.plist); a signed build's deep verification then passes.
-        if (kind === "cli")
+        if (kind === "cli") {
           for (const name of omniCompanions(target))
             await $`codesign --force --sign ${identity} ${identity === "-" ? [] : ["--options", "runtime", "--timestamp"]} ${join(dirname(path), `omni-${target}`, name)}`
+          // The app signer skips Resources/cli so the staged CLI files retain their verified bytes.
+          if (identity !== "-") {
+            const parsers = treeSitterBundle(cliTreeSitterTarget(target)).filter((file) => file.endsWith(".node"))
+            for (const file of parsers)
+              await $`codesign --force --sign ${identity} --options runtime --timestamp ${join(dirname(path), `tree-sitter-${target}`, file)}`
+          }
+        }
       }
       if (kind === "cli" && target === nativeCliTarget(process.platform, process.arch)) {
         const reported = (await $`${path} --version`.text()).trim()

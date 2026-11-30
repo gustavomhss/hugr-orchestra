@@ -5848,6 +5848,52 @@ export type AtlasMineOutput = {
       }
 }
 
+export type AtlasGenesisKnowledgeInput = {
+  readonly location?: {
+    readonly location?: { readonly directory?: string | undefined; readonly workspace?: string | undefined } | undefined
+  }["location"]
+}
+
+export type AtlasGenesisKnowledgeOutput = {
+  readonly location: {
+    readonly directory: string
+    readonly workspaceID?: string
+    readonly project: { readonly id: string; readonly directory: string }
+  }
+  readonly data:
+    | { readonly kind: "not-configured" }
+    | {
+        readonly kind: "knowledge"
+        readonly generation: string
+        readonly documents: ReadonlyArray<{
+          readonly scope:
+            | "orchestra.s1"
+            | "orchestra.interfaces"
+            | "orchestra.s3.agents"
+            | "atlas-continuity-rag-genesis"
+            | "s5-isolated-20261129"
+          readonly key: string
+          readonly title: string
+          readonly layer: number
+          readonly manifest: string
+          readonly artifact: string
+          readonly result: string
+          readonly body: string
+          readonly authority: string
+          readonly receipt: string
+          readonly reviews: ReadonlyArray<{
+            readonly hash: string
+            readonly reviewer: string
+            readonly provenance: string
+          }>
+          readonly inputs: ReadonlyArray<{ readonly key: string; readonly version: string }>
+          readonly evidence: ReadonlyArray<string>
+          readonly gaps: ReadonlyArray<string>
+          readonly text: string
+        }>
+      }
+}
+
 export type ConfigGetOutput = {
   readonly model?: string | undefined
   readonly shell?: string | undefined

@@ -23,6 +23,7 @@ function fake(overrides: Partial<AtlasTransport> = {}) {
   }
   const transport: AtlasTransport = {
     snapshot: () => answer("snapshot", atlasFixture()),
+    genesisKnowledge: async () => ({ kind: "not-configured" }),
     reasoning: (id) => answer(`reasoning:${id}`, { id } as unknown as AtlasOutput<"reasoning">),
     own: (scope) => answer(`own:${scope}`, { scope } as unknown as AtlasOutput<"own">),
     health: () => answer("health", {} as unknown as AtlasOutput<"health">),

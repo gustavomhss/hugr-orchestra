@@ -42,7 +42,7 @@ export function AtlasRail() {
       </header>
       <div class="atlas-rail-actions">
         <Btn icon="search" ariaLabel={language.t("orchestra.atlas.frame.search")} tip={language.t("orchestra.atlas.frame.search")} onClick={() => atlas.palette()} />
-        <Btn icon="refresh" ariaLabel={language.t("orchestra.atlas.frame.refresh")} tip={language.t("orchestra.atlas.frame.refresh")} disabled={atlas.controller.state.loading} onClick={() => void atlas.controller.refresh()} />
+        <Btn icon="refresh" ariaLabel={language.t("orchestra.atlas.frame.refresh")} tip={language.t("orchestra.atlas.frame.refresh")} disabled={atlas.controller.state.loading} onClick={atlas.refresh} />
       </div>
       <div class="context-group">
         <RailLink view="overview" icon="home" label={language.t("orchestra.atlas.frame.nav.overview")} selected={view() === "overview"}>
