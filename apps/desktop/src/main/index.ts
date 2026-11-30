@@ -8,7 +8,6 @@ import type { Event } from "electron"
 import { app, BrowserWindow, dialog, ipcMain } from "electron"
 
 import { Cause, Deferred, Effect, Exit, Fiber } from "effect"
-import contextMenu from "electron-context-menu"
 
 import type { ServerReadyData } from "../preload/types"
 import { checkAppExists, resolveAppPath } from "./apps"
@@ -32,7 +31,6 @@ import {
   setDefaultServerUrl,
   sidecarLaunchEnv,
 } from "./server"
-import { setupAutoUpdater, showUpdaterDialog } from "./updater"
 import { revealWindow, safeWebContentsURL } from "./window-state"
 import {
   flushWindows,
@@ -51,8 +49,6 @@ import { spawnWslSidecar } from "./wsl/sidecar"
 import { cleanupStoreFiles } from "./store-cleanup"
 import { resolveOwnedCli, startBackgroundCli } from "./background-cli"
 import { sidecarMode, startOwnedServe } from "./owned-serve"
-import { registerActivityArmIpc } from "./activity-arm-ipc"
-import { registerActivityAttestationIpc } from "./activity-attestation-ipc"
 import { activityCustodyConfigured, loadActivityCustody } from "./activity-custody"
 import { startDockChannel } from "./dock-channel"
 import { readWslExpectedVersion } from "./cli-version"
@@ -62,13 +58,8 @@ import { startupFailureDialog } from "./startup-failure"
 import { OmniBoot } from "./omni-boot"
 import { OmniSmoke } from "./omni-smoke"
 import { createDeepLinkDelivery } from "./deep-links"
-import { registerLiveLoop } from "./live-loop"
-import { registerLiveTray } from "./live-tray"
-import { registerLiveOverlay } from "./live-overlay"
-import { createLiveDeliveryOwner } from "./live-delivery-owner"
 import type { LiveDeliveryOwner } from "./live-delivery-owner-contract"
 import type { LiveDeliveryConnection } from "./live-delivery-contract"
-import { exportLiveRecovery } from "./live-recovery-export"
 import { createStartupFence } from "./desktop-startup"
 
 // These process names keep their inherited values: Electron names the macOS Keychain item that encrypts saved browser
@@ -149,8 +140,6 @@ function ensureLoopbackNoProxy() {
 }
 
 const main = Effect.gen(function* () {
-  contextMenu({ showSaveImageAs: true, showLookUpSelection: false, showSearchWithGoogle: false })
-
   // on macOS apps run in `/` which can cause issues with ripgrep
   try {
     process.chdir(homedir())
@@ -450,10 +439,32 @@ const main = Effect.gen(function* () {
     : undefined
   void earlyOwned?.catch(() => undefined)
 
-  yield* Effect.promise(() => app.whenReady())
+  const [
+    ,
+    { default: contextMenu },
+    { setupAutoUpdater, showUpdaterDialog },
+    { registerActivityArmIpc },
+    { registerActivityAttestationIpc },
+    { registerLiveLoop },
+    { registerLiveTray },
+    { registerLiveOverlay },
+    { createLiveDeliveryOwner },
+    { exportLiveRecovery },
+  ] = yield* Effect.promise(() => Promise.all([
+    app.whenReady().then(() => logger.log("native app ready")),
+    import("electron-context-menu"),
+    import("./updater"),
+    import("./activity-arm-ipc"),
+    import("./activity-attestation-ipc"),
+    import("./live-loop"),
+    import("./live-tray"),
+    import("./live-overlay"),
+    import("./live-delivery-owner"),
+    import("./live-recovery-export"),
+  ]))
   if (shutdown.promise) return
-  logger.log("native app ready")
 
+  contextMenu({ showSaveImageAs: true, showLookUpSelection: false, showSearchWithGoogle: false })
   app.setAsDefaultProtocolClient("orchestra")
   registerRendererProtocol()
   const liveOverlay = registerLiveOverlay()

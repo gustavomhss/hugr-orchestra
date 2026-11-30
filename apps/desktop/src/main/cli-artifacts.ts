@@ -102,18 +102,22 @@ export function ripgrepSigning(target: string, env: Record<string, string | unde
 
 /**
  * Copies a ripgrep directory staged by RipgrepBundle (rg, its license texts and manifest) from `from` to `to`, checking
- * both against the pins for `target`; a signed rg must pass `signature`. Returns the copy's check.
+ * both against the pins for `target` by default. The atomic installer checks the private copy before publishing it.
+ * A signed rg must pass `signature`. Returns the copy's check.
  */
 export async function copyCliRipgrep(
   from: string,
   to: string,
   target: string,
-  options: Parameters<typeof RipgrepBundle.verify>[2] = {},
+  options: NonNullable<Parameters<typeof RipgrepBundle.verify>[2]> & { privateStaging?: boolean } = {},
 ) {
   const key = cliRipgrepKey(target)
   if (!key) throw new Error(`ripgrep publishes no build for ${target}`)
-  await RipgrepBundle.verify(from, key, options)
+  // The atomic installer can check once in its private directory before publication.
+  if (!options.privateStaging) await RipgrepBundle.verify(from, key, options)
   await cp(from, to, { recursive: true, errorOnExist: true, force: false })
+  if (options.privateStaging && !(await lstat(to)).isDirectory())
+    throw new Error("staged ripgrep bundle must be a real directory")
   return RipgrepBundle.verify(to, key, options)
 }
 

@@ -496,22 +496,64 @@ test("prebuilt source/output overlap is rejected before signing or replacing pro
   expect(signed).toEqual([])
 }, STAGING_TIMEOUT)
 
-test("installed cache checks bytes, repairs tampering, rejects tampered source when it must install", async () => {
-  const input = await fixture()
+for (const target of ["linux-x64-baseline", "darwin-arm64"]) {
+  test(`installed ${target} cache checks bytes, repairs tampering, rejects tampered source when it must install`, async () => {
+    const input = await fixture([target])
+    await stageCliArtifacts(input)
+    const cache = join(input.root, "cache")
+    const deferPrune = target.startsWith("darwin-")
+    const signatures: string[] = []
+    const options = {
+      deferPrune,
+      signature: async (file: string) => {
+        signatures.push(file)
+        return fixtureSignature(file)
+      },
+    }
+    const first = await installCliArtifact(input.directory, target, cache, options)
+    if (process.platform === "darwin" && deferPrune) {
+      expect(signatures).toHaveLength(1)
+      expect(signatures[0]).toContain(join(cache, ".install-"))
+    }
+    await writeFile(first.path, "foreign cache")
+    const repaired = await installCliArtifact(input.directory, target, cache, options)
+    expect(await readFile(repaired.path, "utf8")).toBe(`owned ${target}`)
+    expect(repaired.version).toBe(input.version)
+    const bundled = await verifyCliArtifact(input.directory, target)
+    await writeFile(bundled.path, "foreign source")
+    // A valid installed copy runs without hashing the bundle again; the bundle is checked when it has to be copied.
+    expect(await installCliArtifact(input.directory, target, cache, options)).toEqual(repaired)
+    await writeFile(first.path, "foreign cache")
+    await expect(installCliArtifact(input.directory, target, cache, options)).rejects.toThrow("digest")
+    expect(await readFile(first.path, "utf8")).toBe("foreign cache")
+    if (process.platform === "darwin" && deferPrune) {
+      const fresh = join(input.root, "fresh-cache")
+      await expect(installCliArtifact(input.directory, target, fresh, options)).rejects.toThrow("digest")
+      expect(await readdir(fresh)).toEqual([])
+    }
+  }, STAGING_TIMEOUT)
+}
+
+test.skipIf(process.platform !== "darwin")("concurrent CLI publication rechecks the winner and preserves its directory", async () => {
+  const target = "darwin-arm64"
+  const input = await fixture([target])
   await stageCliArtifacts(input)
   const cache = join(input.root, "cache")
-  const first = await installCliArtifact(input.directory, input.targets[0]!, cache, { signature: fixtureSignature })
-  await writeFile(first.path, "foreign cache")
-  const repaired = await installCliArtifact(input.directory, input.targets[0]!, cache, { signature: fixtureSignature })
-  expect(await readFile(repaired.path, "utf8")).toBe(`owned ${input.targets[0]}`)
-  expect(repaired.version).toBe(input.version)
-  const bundled = await verifyCliArtifact(input.directory, input.targets[0]!)
-  await writeFile(bundled.path, "foreign source")
-  // A valid installed copy runs without hashing the bundle again; the bundle is checked when it has to be copied.
-  expect(await installCliArtifact(input.directory, input.targets[0]!, cache, { signature: fixtureSignature })).toEqual(repaired)
-  await writeFile(first.path, "foreign cache")
-  await expect(installCliArtifact(input.directory, input.targets[0]!, cache, { signature: fixtureSignature })).rejects.toThrow("digest")
-  expect(await readFile(first.path, "utf8")).toBe("foreign cache")
+  const options = { deferPrune: true, signature: fixtureSignature }
+  const state: { winner?: Awaited<ReturnType<typeof installCliArtifact>>; inode?: number } = {}
+  const installed = await installCliArtifact(input.directory, target, cache, {
+    ...options,
+    signature: async (file) => {
+      if (!state.winner) {
+        state.winner = await installCliArtifact(input.directory, target, cache, options)
+        state.inode = (await stat(dirname(state.winner.path))).ino
+      }
+      return fixtureSignature(file)
+    },
+  })
+  expect(installed).toEqual(state.winner)
+  expect((await stat(dirname(installed.path))).ino).toBe(state.inode)
+  expect(await readdir(cache)).toEqual([basename(dirname(installed.path))])
 }, STAGING_TIMEOUT)
 
 test("every CLI target carries its tree-sitter through staging, handoff, packaging and install, or stops by name", async () => {
