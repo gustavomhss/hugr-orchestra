@@ -1,8 +1,10 @@
 import assert from "node:assert/strict"
+import { execFileSync } from "node:child_process"
 import { createHash } from "node:crypto"
 import { existsSync, readFileSync, writeFileSync } from "node:fs"
 import { dirname, join } from "node:path"
-import { Effect } from "effect"
+import { fileURLToPath } from "node:url"
+import type { runAtlasCorpusIndex } from "./atlas-v2-index.runtime"
 
 export const ATLAS_CORPUS_CONSUMER = "packages/app-shell/src/orchestra/chapters/agents.tsx"
 const anchor = "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
@@ -40,67 +42,32 @@ export function prepareAtlasCorpusIndex(directory: string, sourceFiles: readonly
 }
 
 /**
- * Run Orchestra's actual index port: its health plan selects the pinned package, Npm installs it, AppProcess owns
- * the process, and the surface decodes its real SCIP output. No fabricated edges, alternate index writer or spawn
- * allow-list exception. Must run after native install and before draft/emit so the admitted facts see this index.
+ * Core runs in Bun, outside Playwright's Node/Babel transform. The child calls the actual index port with Npm and
+ * AppProcess, then records the decoded SCIP result. This test-only launcher never starts the indexer directly.
+ * Must run after native install and before draft/emit so the admitted facts see this index.
  */
 export async function indexAtlasCorpus(directory: string, projectId: string) {
-  const { Atlas } = await import("@orchestra/core/atlas")
-  const { Npm } = await import("@orchestra/core/npm")
-  const { AppProcess } = await import("@orchestra/core/process")
-  const { Global } = await import("@orchestra/core/global")
-  const { LayerNode } = await import("@orchestra/core/effect/layer-node")
   const profile = JSON.parse(readFileSync(join(directory, "tsconfig.json"), "utf8")) as { files: string[] }
   const before = fingerprints(directory, [...profileFiles, ...profile.files])
-  const toolRoot = join(dirname(directory), "atlas-indexer")
-  const receipt = await Effect.gen(function* () {
-    const npm = yield* Npm.Service
-    const processes = yield* AppProcess.Service
-    const native = Atlas.open({ npm, processes }, directory, projectId)
-    const health = yield* native.health()
-    assert.equal(health.state, "ok")
-    if (health.state !== "ok") throw new Error("The native Atlas store is unavailable")
-    const planned = health.index.configured.find((entry) => entry.plan.tool === "scip-typescript")
-    assert.ok(planned, "The native Atlas plan must select a TypeScript indexer")
-    assert.equal(planned.plan.version, "0.4.0", "A changed native indexer pin requires a reviewed corpus profile")
-    const result = yield* native.index()
-    assert.equal(result.state, "ok")
-    if (result.state !== "ok") throw new Error("The native index port did not run")
-    assert.equal(result.ran, true, JSON.stringify(result))
-    assert.equal(result.exitCode, 0, JSON.stringify(result))
-    assert.ok(result.documents !== null && result.documents > 0, JSON.stringify(result))
-    const snapshot = yield* native.snapshot()
-    assert.equal(snapshot.state, "ok")
-    if (snapshot.state !== "ok") throw new Error("The indexed corpus has no snapshot")
-    assert.equal(snapshot.readManifest.index?.state, "available")
-    assert.equal(snapshot.readManifest.index?.sourceRevision, null)
-    assert.equal(snapshot.catalog.coverage.classification, "partial")
-    const edge = snapshot.catalog.edges.find((entry) => entry.relation === "depends-on" && entry.from === ATLAS_CORPUS_CONSUMER && entry.to === anchor)
-    assert.ok(edge, "The real index must resolve agents.tsx → Atlas atlas-route.ts; absence is a failed corpus, not an invented fallback")
-    assert.deepEqual(fingerprints(directory, [...profileFiles, ...profile.files]), before, "Indexing must not rewrite any copied source or compiler profile")
-    return {
-      kind: "native-scip-indexing-on-derived-corpus",
-      port: "Atlas.open.index",
-      planned: planned.plan,
-      result,
-      inputs: before,
-      artifact: fingerprints(directory, [".atlas/index.scip"])[0]!,
-      manifestId: snapshot.readManifest.manifestId,
-      operationDigest: snapshot.readOperation.operationDigest,
-      readManifest: snapshot.readManifest,
-      readOperation: snapshot.readOperation,
-      extractorMetadata: snapshot.readManifest.index?.extractors ?? [],
-      observedExternalEdge: edge,
-      sourceRevisionAttestation: null,
-      limits: ["Only the copied corpus is indexed", "Uncopied imports and third-party declarations are unresolved", "A successful index run is not a whole-project coverage or source-revision attestation"],
-    }
-  }).pipe(
-    Effect.scoped,
-    Effect.provide(LayerNode.compile(LayerNode.group([Npm.node, AppProcess.node]), [
-      [Global.node, Global.layerWith({ cache: join(toolRoot, "cache"), state: join(toolRoot, "state") })],
-    ])),
-    Effect.runPromise,
-  )
+  const entry = fileURLToPath(new URL("./atlas-v2-index.runtime.ts", import.meta.url))
+  const receiptPath = join(dirname(directory), "atlas-index-receipt.json")
+  assert.equal(existsSync(receiptPath), false, "Refusing to reuse a prior indexing receipt")
+  execFileSync(process.versions.bun ? process.execPath : "bun", [entry, directory, projectId, receiptPath, ATLAS_CORPUS_CONSUMER, anchor], {
+    cwd: directory,
+    env: { ...process.env, BUN_BE_BUN: "1" },
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "pipe"],
+    timeout: 540_000,
+    maxBuffer: 4_000_000,
+  })
+  const receipt = JSON.parse(readFileSync(receiptPath, "utf8")) as Awaited<ReturnType<typeof runAtlasCorpusIndex>>
+  assert.equal(receipt.kind, "native-scip-indexing-on-derived-corpus")
+  assert.equal(receipt.port, "Atlas.open.index")
+  assert.equal(receipt.runtime.engine, "bun")
+  assert.deepEqual(receipt.binding, { directory, projectId, consumer: ATLAS_CORPUS_CONSUMER, anchor })
+  assert.deepEqual(receipt.inputs, before, "The Bun process must index the exact prepared inputs")
+  assert.deepEqual(fingerprints(directory, [...profileFiles, ...profile.files]), before, "Indexing must not rewrite any copied source or compiler profile")
+  assert.deepEqual(receipt.artifact, fingerprints(directory, [".atlas/index.scip"])[0], "The receipt must identify the SCIP artifact actually returned to Playwright")
   return receipt
 }
 

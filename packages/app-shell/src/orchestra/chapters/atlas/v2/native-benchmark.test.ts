@@ -12,7 +12,7 @@ import { createWorkspaceModel } from "./model"
 const scopes = [".", "packages/app-shell/src/orchestra/chapters/atlas"] as const
 const translate = translator(() => ATLAS_WORKSPACE_COPY, resolveTemplate)
 
-// CI calibration over the actual checkout. The only write is the evidence JSON; neither the Git index nor the
+// CI calibration over the actual checkout. The only filesystem write is the evidence JSON; neither the Git index nor the
 // Atlas store is installed, seeded, repaired or indexed. An absent store is recorded and fails the evidence gate.
 test("Atlas BASE records native checkout and workspace performance calibration", async () => {
   const checkout = resolve(import.meta.dir, "../../../../../../..")
@@ -49,6 +49,8 @@ test("Atlas BASE records native checkout and workspace performance calibration",
     samples,
     limits,
   }
+  // The Bun runner does not upload the generic evidence directory. Keep one machine-readable receipt in its log.
+  console.info(`ATLAS_BASE_BENCHMARK_RECEIPT ${JSON.stringify(receipt)}`)
   const evidence = join(checkout, "test-ci-evidence")
   mkdirSync(evidence, { recursive: true })
   await Bun.write(join(evidence, "atlas-base-benchmark.json"), JSON.stringify(receipt, null, 2) + "\n")

@@ -60,7 +60,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
     return result
   })
   const [view, setView] = createStore({
-    query: { mode: "facts" as AtlasReadMode, scopeId: context().scope, text: "" },
+    query: { mode: "facts" as AtlasReadMode, scopeId: context().scope, text: props.route.query.queryText ?? "" },
     status: "idle" as AtlasReadAnswerProps["status"],
     result: undefined as AtlasReadAnswerProps["result"],
     queryError: undefined as string | undefined,
@@ -72,6 +72,11 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
     factModel: undefined as AtlasModel | undefined,
   }
   const manifests = new Map<string, NonNullable<AtlasSnapshot["readManifest"]>>()
+  const focus = {
+    opener: undefined as HTMLElement | undefined,
+    heading: undefined as HTMLElement | undefined,
+    restore: false,
+  }
   onCleanup(() => {
     reading.sequence++
   })
@@ -83,7 +88,9 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
   })
   const routeQueryScope = createMemo(() => props.route.query.queryScope ?? context().scope)
   const routeQueryMode = createMemo(() => props.route.query.mode)
+  const routeQueryText = createMemo(() => props.route.query.queryText ?? "")
   createEffect(() => setView("query", "scopeId", routeQueryScope()))
+  createEffect(() => setView("query", "text", routeQueryText()))
   createEffect(() => {
     const mode = routeQueryMode()
     if (MODES.includes(mode as AtlasReadMode)) setView("query", "mode", mode as AtlasReadMode)
@@ -125,6 +132,19 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
   const selectedManifest = () => manifests.get(selectedSource()?.manifestId ?? "")
   const preparationOpen = () => props.route.query.preparationOpen === "1" && !!props.route.query.prepare
   const panel = () => !!props.route.query.fact || !!selectedSource() || preparationOpen()
+  createEffect(() => {
+    const open = panel()
+    if (open) return queueMicrotask(() => focus.heading?.focus({ preventScroll: true }))
+    if (!focus.restore) return
+    focus.restore = false
+    queueMicrotask(() => {
+      const selected = document.querySelector<HTMLElement>(
+        `[data-atlas-experience="2"] [data-node-id="${CSS.escape(context().selectedId ?? "")}"] .atv-node-select`,
+      )
+      const element = focus.opener?.isConnected ? focus.opener : selected
+      element?.focus({ preventScroll: true })
+    })
+  })
   const sourceRequest = () => (view.readSource && selectedSource()?.path ? selectedSource()!.path : undefined)
   const [sourceFile, { refetch: refreshSource }] = createResource(sourceRequest, async (path) => {
     try {
@@ -135,6 +155,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
     }
   })
   const openFact = (key: string, observed = props.model) => {
+    if (!panel() && document.activeElement instanceof HTMLElement) focus.opener = document.activeElement
     reading.factModel = observed
     atlas.setQuery({
       fact: key,
@@ -144,6 +165,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
     })
   }
   const openSource = (source: AtlasSourceReference) => {
+    if (!panel() && document.activeElement instanceof HTMLElement) focus.opener = document.activeElement
     setView("readSource", false)
     atlas.setQuery({
       source: source.id,
@@ -156,7 +178,8 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
       preparationOpen: undefined,
     })
   }
-  const closePanel = () =>
+  const closePanel = () => {
+    focus.restore = true
     atlas.setQuery({
       source: undefined,
       sourceLabel: undefined,
@@ -168,9 +191,13 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
       factRead: undefined,
       preparationOpen: undefined,
     })
+  }
   const back = () => atlas.go(investigationHref(props.route, "explore"))
   const openOwnership = (id: string) => atlas.go(investigationHref(props.route, "ownership", { own: id }))
-  const prepare = () => atlas.go(prepareContext(props.route, model()?.manifest.manifestId))
+  const prepare = () => {
+    if (!panel() && document.activeElement instanceof HTMLElement) focus.opener = document.activeElement
+    atlas.go(prepareContext(props.route, model()?.manifest.manifestId))
+  }
   const ask = (id: string, mode: AtlasReadMode = "facts") =>
     atlas.go(
       investigationHref(props.route, "queries", {
@@ -347,7 +374,13 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
                     status={view.status}
                     error={view.queryError}
                     result={view.result}
-                    onChangeQuery={(patch) => setView("query", patch)}
+                    onChangeQuery={(patch) => {
+                      setView("query", patch)
+                      atlas.setQuery(
+                        { queryScope: view.query.scopeId, mode: view.query.mode, queryText: view.query.text },
+                        true,
+                      )
+                    }}
                     onRun={() => void runQuery()}
                     onOpenFact={(key) => openFact(key, reading.resultModel ?? props.model)}
                     onSelect={(id) => atlas.go(investigationHref(props.route, "explore", { object: id }))}
@@ -406,9 +439,18 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
               </Switch>
             </div>
             <Show when={panel()}>
-              <aside class="atw-inspector" aria-label={language.t("orchestra.atlas.v2.inspector")}>
+              <aside
+                class="atw-inspector"
+                aria-label={language.t("orchestra.atlas.v2.inspector")}
+                onKeyDown={(event) => {
+                  if (event.key !== "Escape") return
+                  event.preventDefault()
+                  event.stopPropagation()
+                  closePanel()
+                }}
+              >
                 <header class="atw-panel-head">
-                  <strong>
+                  <strong ref={(element) => (focus.heading = element)} tabindex="-1">
                     {language.t(
                       preparationOpen()
                         ? "orchestra.atlas.workspace.preparation"

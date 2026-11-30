@@ -39,7 +39,13 @@ export function investigationHref(route: AtlasRoute, view: AtlasViewId, patch: A
 }
 
 export function selectObject(route: AtlasRoute, id: string | undefined) {
-  return atlasHref(route.view, route.param, { ...route.query, object: id, fact: undefined, source: undefined })
+  return atlasHref(route.view, route.param, {
+    ...route.query,
+    object: id,
+    fact: undefined,
+    source: undefined,
+    preparationOpen: undefined,
+  })
 }
 
 export function enterScope(route: AtlasRoute, id: string) {

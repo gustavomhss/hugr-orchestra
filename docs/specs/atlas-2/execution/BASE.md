@@ -153,7 +153,15 @@ Metas propostas, ainda sem medição: seleção local p95 ≤100 ms; escopo em c
 
 ## CI e captura: caminho existente
 
-Os testes rodam somente em GitHub Actions, conforme AGENTS.md. Não foi executado `bun test` local. O workflow `test-ci.yml` já oferece seleção exata de arquivos, Chromium e publicação de `test-ci-evidence`, `e2e/test-results` e `e2e/playwright-report`. Root coordena a branch temporária pelo mecanismo oficial; este pacote não cria workflow, commit ou push.
+Os testes rodam somente em GitHub Actions, conforme AGENTS.md. Não foi executado `bun test` local. O workflow `test-ci.yml` já oferece seleção exata de arquivos e Chromium. A publicação genérica de `test-ci-evidence`, `e2e/test-results` e `e2e/playwright-report` está condicionada ao runner **Playwright**; uma execução app/Bun não publica esse diretório automaticamente. Root coordena a branch temporária pelo mecanismo oficial; este pacote não cria workflow, commit ou push.
+
+O benchmark B06 grava `test-ci-evidence/atlas-base-benchmark.json` e emite o mesmo recibo, em JSON compacto de uma linha, no log CI com o prefixo único `ATLAS_BASE_BENCHMARK_RECEIPT `. Para uma execução app/Bun, recuperar o JSON desse log; a aprovação do teste sem recuperar o recibo não fornece as métricas. O recibo mantém cinco amostras, mínimo/mediana/máximo, tamanhos observados, ambiente, manifestos e limites de calibração. Não certifica p95, orçamento de produção ou desempenho de milhares de dependências quando o índice estiver ausente.
+
+Reexecução isolada para recuperar a calibração:
+
+```bash
+bun run test:ci app src/orchestra/chapters/atlas/v2/native-benchmark.test.ts --os linux
+```
 
 Regressão de escopo da interface:
 
