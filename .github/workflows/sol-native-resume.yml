@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   campaign:
-    if: github.repository == 'gustavomhss/hugr-orchestra' && github.actor == 'gustavomhss' && github.triggering_actor == 'gustavomhss'
+    if: github.repository == 'gustavomhss/hugr-orchestra' && github.actor == 'gustavomhss' && github.triggering_actor == 'gustavomhss' && contains(github.event.head_commit.message, '[start-native-host]')
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     env:
@@ -140,9 +140,16 @@ jobs:
                           no_secrets(item)
               no_secrets(config)
               require(config.get("model") == "xai/grok-4.7", "The default review model is not the agreed xAI model.")
-              api = config["providers"]["xai"]["models"]["grok-4.7"]["api"]
+              review_model = config["providers"]["xai"]["models"]["grok-4.7"]
+              api = review_model["api"]
               require(api.get("id") == "grok-4.7" and api.get("type") == "aisdk" and api.get("package") == "@ai-sdk/openai"
-                      and api.get("url") == "https://api.x.ai/v1" and api.get("settings") == {}, "The xAI Responses route is not the agreed route.")
+                      and api.get("url") == "https://api.x.ai/v1"
+                      and api.get("settings") == {"generation": {"maxTokens": 32768}},
+                      "The xAI Responses route or its output ceiling differs from the recovery configuration.")
+              require(type(review_model.get("limit", {}).get("output")) is int
+                      and review_model["limit"]["output"] == 32768
+                      and type(api["settings"]["generation"]["maxTokens"]) is int,
+                      "The recovery model requires matching finite output ceilings of 32768 tokens.")
               for name in ("maestro", "archie", "lucy"):
                   agent = config["agents"][name]
                   require(agent.get("engine") == "orchestra" and agent.get("model") == "xai/grok-4.7" and "variant" not in agent,
@@ -318,6 +325,35 @@ jobs:
           set -euo pipefail
           root="$RUNNER_TEMP/sol-native-recovery"
           git worktree add --detach "$root/runtime" "$SOL_RUNTIME_SHA"
+          # Native verifier children retain a narrow environment without HUGR_OMNI_* overrides.
+          # Install this qualified pair in the isolated checkout's supported default location.
+          test "$(git rev-parse HEAD)" = "$SOL_RUNTIME_SHA"
+          test "$(git -C "$root/runtime" rev-parse HEAD)" = "$SOL_RUNTIME_SHA"
+          python3 - "$GITHUB_WORKSPACE" "$root/runtime" <<'PY'
+          import hashlib
+          import pathlib
+          import shutil
+          import stat
+          import sys
+          
+          source_root, runtime = map(pathlib.Path, sys.argv[1:])
+          source_directory = source_root / "native" / "omni" / "target" / "release"
+          destination_directory = runtime / "native" / "omni" / "target" / "release"
+          destination_directory.mkdir(parents=True, exist_ok=True)
+          for name in ("libhugr_omni_node.so", "hugr-omni-supervisor"):
+              source = source_directory / name
+              destination = destination_directory / name
+              if not stat.S_ISREG(source.lstat().st_mode):
+                  raise RuntimeError("A qualified Omni binary is not a regular file.")
+              source_mode = stat.S_IMODE(source.stat().st_mode)
+              source_hash = hashlib.sha256(source.read_bytes()).digest()
+              with source.open("rb") as original, destination.open("xb") as copied:
+                  shutil.copyfileobj(original, copied)
+              shutil.copystat(source, destination, follow_symlinks=False)
+              if (hashlib.sha256(destination.read_bytes()).digest() != source_hash
+                      or stat.S_IMODE(destination.stat().st_mode) != source_mode):
+                  raise RuntimeError("The isolated runtime's Omni copy differs from the qualified binary.")
+          PY
           git fetch --no-tags origin "$SOL_CASE_SHA" "$SOL_BASE_SHA"
           git update-ref refs/remotes/origin/sol-native-review-base "$SOL_BASE_SHA"
           git symbolic-ref refs/remotes/origin/HEAD refs/remotes/origin/sol-native-review-base
