@@ -109,13 +109,15 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     "code-review" | "code-review-competing" | "published-graph" = "resume",
   isolation?: ChallengeIsolation,
   boundaryControl?: "git-order" | "prepare-fail" | "prepare-pass" | "prepare-replace-c" | "prepare-withdraw-junit" |
-    "withdraw-publication" | "raw-source-before-hold" | "raw-source-before-judge" | "raw-test-before-judge",
+    "withdraw-publication" | "publication-writer-busy" | "raw-source-before-hold" | "raw-test-before-hold" |
+    "raw-source-before-judge" | "raw-test-before-judge",
 ) {
   const directory = path.join(root, "repo")
   const receipts = path.join(root, "receipts")
   const nativeCodeReview = mode === "code-review" || mode === "code-review-competing"
   const publishedGraph = mode === "published-graph"
   const withdrawPublication = boundaryControl === "withdraw-publication"
+  const busyPublication = boundaryControl === "publication-writer-busy"
   const replaceAfterPrepare = boundaryControl === "prepare-replace-c"
   const withdrawAfterPrepare = boundaryControl === "prepare-withdraw-junit"
   const judgeHoldsAfterPrepare = replaceAfterPrepare || withdrawAfterPrepare
@@ -126,7 +128,8 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
   const candidateFile = useTuiPaths ? publishedJudge.context[1] : "candidate.test.ts"
   const companionFile = useTuiPaths ? publishedJudge.context[0] : "companion.ts"
   const writePaths = useTuiPaths ? [companionFile, candidateFile] : [candidateFile, companionFile]
-  const rawAliasBeforeHold = boundaryControl === "raw-source-before-hold"
+  const rawAliasBeforeHold = boundaryControl === "raw-source-before-hold" ? companionFile
+    : boundaryControl === "raw-test-before-hold" ? candidateFile : undefined
   const rawAliasAfterGuard = boundaryControl === "raw-source-before-judge" ? companionFile
     : boundaryControl === "raw-test-before-judge" ? candidateFile : undefined
   const testCases = (prepare ? publishedPrepareCases : ["first case", "second case"]).map((name) => ({ file: candidateFile, name }))
@@ -246,15 +249,14 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
               terminalHostChecks.push({ request, result })
             }))),
           ] as const))
-          if ((withdrawPublication || rawAliasAfterGuard) && boundary)
-            return yield* relay.transition({ ...input, hostChecks, withBlockingJudge: (judge) => boundary(judge).pipe(
-              Effect.tapError((error) => Effect.sync(() => { judgeBoundaryErrors.push(error) })),
-            ) })
           const tracer = judgePublicationControl.tracer
-          if (tracer && boundary)
-            return yield* relay.transition({ ...input, hostChecks, withBlockingJudge: (judge) => boundary(judge).pipe(
-              Effect.withTracer(tracer),
-            ) })
+          if (boundary && (withdrawPublication || busyPublication || rawAliasAfterGuard || tracer))
+            return yield* relay.transition({ ...input, hostChecks, withBlockingJudge: (judge) => {
+              const observed = boundary(judge).pipe(
+                Effect.tapError((error) => Effect.sync(() => { judgeBoundaryErrors.push(error) })),
+              )
+              return tracer ? observed.pipe(Effect.withTracer(tracer)) : observed
+            } })
           return yield* relay.transition({ ...input, hostChecks })
         }
         if ((mode === "c-replaced" || prepare) && boundary)
@@ -813,6 +815,9 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     const aliasLiteralFile = Effect.fnUntraced(function* (file: string, tree: string) {
       const status = yield* command("--no-optional-locks", "status", "--porcelain=v1", "--untracked-files=all")
       const treeBlob = yield* command("rev-parse", `${tree}:${file}`)
+      const counterpart = file === companionFile ? candidateFile : companionFile
+      const counterpartBlob = yield* command("rev-parse", `${tree}:${counterpart}`)
+      expect(yield* command("hash-object", "--no-filters", "--", counterpart)).toBe(counterpartBlob)
       expect(yield* command("hash-object", "--no-filters", "--", file)).toBe(treeBlob)
       const local = path.join(directory, file)
       yield* Effect.promise(async () => {
@@ -821,6 +826,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
       })
       expect(yield* command("hash-object", "--no-filters", "--", file)).not.toBe(treeBlob)
       expect(yield* command("hash-object", `--path=${file}`, "--", file)).toBe(treeBlob)
+      expect(yield* command("hash-object", "--no-filters", "--", counterpart)).toBe(counterpartBlob)
       expect(yield* command("--no-optional-locks", "status", "--porcelain=v1", "--untracked-files=all")).toBe(status)
       // The host's normal temporary index still names exactly the independently held/diagnosed tree.
       const recomputed = yield* WorkflowReviewV2.result(git, {
@@ -834,8 +840,8 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
       const candidate = yield* WorkflowReviewV2.result(git, {
         worktree: directory, base: head, writePaths, maxOutputBytes: 64 * 1024,
       })
-      if (candidate.status !== "ready") return yield* Effect.die("Expected the exact prepare result before the raw source alias")
-      yield* aliasLiteralFile(companionFile, candidate.tree)
+      if (candidate.status !== "ready") return yield* Effect.die("Expected the exact prepare result before the raw file alias")
+      yield* aliasLiteralFile(rawAliasBeforeHold, candidate.tree)
     }).pipe(Effect.orDie)
     const earlyChallenge = "0".repeat(32)
     const receiptTrace: { early?: { tree: string; file: string; unreadAt: number } } = {}
@@ -860,7 +866,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     expect(initialHold).toBeInstanceOf(RelayWorkflowBinding.Held)
     if (rawAliasBeforeHold) {
       expect(initialHold).toMatchObject({ reason: "WORKFLOW_HOSTED_RESULT_BLOB_MISMATCH",
-        detail: `raw-bytes: ${companionFile}` })
+        detail: `raw-bytes: ${rawAliasBeforeHold}` })
       expect(yield* WorkflowRecordsV2.reviewHolds(database.db, child.id)).toEqual([])
       expect(yield* verifiedPackages()).toEqual([])
       expect(calls).toMatchObject({ provider: 3, transition: 2, package: [], judges: [], reply: undefined })
@@ -1250,7 +1256,16 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
       }
       const proofAtTransition: EventV2.ID[] = []
       const blockedPublicationWrites: string[] = []
-      if (publishedGraph && (withdrawPublication || rawAliasAfterGuard)) {
+      let judgeCustodyAttempts = 0
+      const publicationWriter = publishedGraph && busyPublication ? yield* Effect.acquireRelease(
+        Effect.promise(async () => {
+          const { Database } = await import("bun:sqlite")
+          return new Database(path.join(relay.paths.root, "authoring.sqlite3"), { strict: true })
+        }),
+        (writer) => Effect.sync(() => writer.close()),
+      ) : undefined
+      const publishedBefore = publicationWriter ? yield* authoring.get(documentID) : undefined
+      if (publishedGraph && (withdrawPublication || publicationWriter || rawAliasAfterGuard)) {
         processControl.afterGuard = Effect.gen(function* () {
           // The real terminal guard ran after the prepare rerun. Change only the selected boundary input.
           expect(prepareExits).toEqual([0, 0])
@@ -1259,13 +1274,27 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
             "tui-typecheck:start", "tui-typecheck:exit:0", "repo-guards:start", "repo-guards:exit:0",
           ])
           if (rawAliasAfterGuard) return yield* aliasLiteralFile(rawAliasAfterGuard, result.tree)
+          if (publicationWriter) {
+            yield* Effect.sync(() => {
+              // This independent connection holds a real SQLite write reservation without withdrawing the publication.
+              publicationWriter.exec("BEGIN IMMEDIATE")
+            })
+            expect(yield* authoring.get(documentID)).toEqual(publishedBefore)
+            return
+          }
           yield* authoring.unpublish(documentID)
           expect(yield* authoring.get(documentID)).toMatchObject({ active: false, activeVersionId: null })
           expect(AuthoringStore.checksum(yield* authoring.version(documentID, SolWorkflowCatalog.versionID)))
             .toBe(publicationChecksum)
         }).pipe(Effect.orDie)
       }
-      if (publishedGraph && !withdrawPublication && !rawAliasAfterGuard) {
+      if (publicationWriter) {
+        judgePublicationControl.tracer = Tracer.make({ span: (options) => {
+          if (options.name === "WorkflowReceiptCustody.acquire") judgeCustodyAttempts++
+          return new Tracer.NativeSpan(options)
+        } })
+      }
+      if (publishedGraph && !withdrawPublication && !rawAliasAfterGuard && !publicationWriter) {
         const { Database } = yield* Effect.promise(() => import("bun:sqlite"))
         const assertWriterBlocked = (stage: string) => {
           using writer = new Database(path.join(relay.paths.root, "authoring.sqlite3"), { strict: true })
@@ -1304,13 +1333,13 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
         }).pipe(Effect.orDie)
       }
       const settled = yield* invoke(withdrawPublication ? "publication_withdrawn_after_guard" : mode)
-      if (publishedGraph && (withdrawPublication || rawAliasAfterGuard)) {
+      if (publishedGraph && (withdrawPublication || rawAliasAfterGuard || publicationWriter)) {
         expect(settled.result).toMatchObject({
           type: "error", value: expect.stringContaining("WORKFLOW_TRANSITION_ESCALATE"),
         })
         expect(judgeBoundaryErrors).toMatchObject([rawAliasAfterGuard
           ? { reason: "WORKFLOW_HOSTED_RESULT_BLOB_MISMATCH", detail: `raw-bytes: ${rawAliasAfterGuard}` }
-          : { reason: "WORKFLOW_PUBLICATION_UNPUBLISHED" }])
+          : { reason: publicationWriter ? "WORKFLOW_PUBLICATION_ACQUISITION" : "WORKFLOW_PUBLICATION_UNPUBLISHED" }])
         expect(calls).toMatchObject({ provider: 3, transition: 3, judges: [], reply: undefined })
         expect(providerCalls).toEqual([])
         expect(calls.package).toHaveLength(1)
@@ -1339,6 +1368,27 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
         })
         expect(yield* store.entries(child.id)).toEqual(original)
         expect(yield* admittedRows()).toEqual(admitted)
+        if (publicationWriter) {
+          expect(judgeBoundaryErrors[0]).toBeInstanceOf(RelayWorkflowBinding.Held)
+          expect(judgeCustodyAttempts).toBe(0)
+          expect(yield* authoring.get(documentID)).toEqual(publishedBefore)
+          yield* Effect.sync(() => { publicationWriter.exec("ROLLBACK") })
+          const config = Context.get(context, Config.Service)
+          const skills = Context.get(context, SkillV2.Service)
+          const fs = yield* FSUtil.Service
+          const port = yield* WorkflowRelayV2.publication(relay, parent, {
+            store, seats: MaestroSeats.make([]), atlas: { config, git, fs, skills },
+          })
+          // Reacquire both real reservations independently of the already spent terminal checkpoint.
+          const reacquired = yield* RelayWorkflowBinding.protect(port, bound.binding.definition,
+            WorkflowReceiptCustody.hold(directory, Effect.succeed(true)),
+          )
+          expect(reacquired).toBe(true)
+          expect(yield* LedgerRead.entries(ledgerPath)).toEqual(ledger)
+          expect(yield* verifiedPackages()).toEqual(proofs)
+          expect(calls.judges).toEqual([])
+          expect(providerCalls).toEqual([])
+        }
         return
       }
       const bootstrap = mode === "guard-bootstrap"
@@ -1923,10 +1973,24 @@ test.skipIf(!actionsLinux)("the exact published hosted Task refuses a blocking j
   )))
 }, 120_000)
 
+test.skipIf(!actionsLinux)("the immutable SOL Task refuses a busy publication before taking judge receipt custody", async () => {
+  expectSpawn(import.meta.path)
+  await Effect.runPromise(Effect.scoped(Effect.flatMap(worktree, (root) =>
+    fixture(root, "published-graph", undefined, "publication-writer-busy"),
+  )))
+}, 120_000)
+
 test.skipIf(!actionsLinux)("the immutable SOL Task refuses a Git-normalized source before issuing the held tree challenge", async () => {
   expectSpawn(import.meta.path)
   await Effect.runPromise(Effect.scoped(Effect.flatMap(worktree, (root) =>
     fixture(root, "published-graph", undefined, "raw-source-before-hold"),
+  )))
+}, 120_000)
+
+test.skipIf(!actionsLinux)("the immutable SOL Task refuses a Git-normalized test file before issuing the held tree challenge", async () => {
+  expectSpawn(import.meta.path)
+  await Effect.runPromise(Effect.scoped(Effect.flatMap(worktree, (root) =>
+    fixture(root, "published-graph", undefined, "raw-test-before-hold"),
   )))
 }, 120_000)
 
