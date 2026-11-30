@@ -3,6 +3,7 @@ import { ConfigProvider, Effect, Layer, Stream } from "effect"
 import { Headers, HttpClientRequest } from "effect/unstable/http"
 import { LLM, LLMError, Message, Model, ToolCallPart, Usage } from "../../src"
 import { Auth, LLMClient, RequestExecutor, WebSocketExecutor } from "../../src/route"
+import { XAI } from "../../src/providers"
 import * as Azure from "../../src/providers/azure"
 import * as OpenAI from "../../src/providers/openai"
 import * as OpenAIResponses from "../../src/protocols/openai-responses"
@@ -132,6 +133,85 @@ describe("OpenAI Responses route", () => {
       for (const key of ["max_output_tokens", "temperature", "top_p", "service_tier"])
         expect(body).not.toHaveProperty(key)
       expect(body).not.toHaveProperty("tools.0.tools.0.parameters.$ref")
+    }),
+  )
+
+  it.effect("inlines xAI root tool schemas while retaining nested references and named tool choice", () =>
+    Effect.gen(function* () {
+      const inputSchema = {
+        $ref: "#/$defs/BoardReadInput",
+        $defs: {
+          BoardReadInput: {
+            type: "object",
+            properties: { query: { $ref: "#/$defs/Query" } },
+            required: ["query"],
+            additionalProperties: false,
+          },
+          Query: { type: "string", minLength: 1 },
+        },
+      }
+      const prepared = yield* LLMClient.prepare<OpenAIResponses.OpenAIResponsesBody>(
+        LLM.request({
+          model: XAI.configure({ apiKey: "test", baseURL: "https://api.xai.test/v1/" }).responses("grok-4.7"),
+          prompt: "Read the board.",
+          tools: [{ name: "board_read", description: "Read the board.", inputSchema }],
+          toolChoice: "board_read",
+        }),
+      )
+
+      expect(prepared.body).toMatchObject({
+        model: "grok-4.7",
+        tools: [{
+          type: "function",
+          name: "board_read",
+          parameters: {
+            type: "object",
+            properties: { query: { $ref: "#/$defs/Query" } },
+            required: ["query"],
+            additionalProperties: false,
+            $defs: inputSchema.$defs,
+          },
+        }],
+        tool_choice: { type: "function", name: "board_read" },
+      })
+      expect(prepared.body).not.toHaveProperty("tools.0.parameters.$ref")
+      expect(prepared.body.tools).toHaveLength(1)
+      expect(inputSchema.$ref).toBe("#/$defs/BoardReadInput")
+
+      const openai = yield* LLMClient.prepare(
+        LLM.updateRequest(request, {
+          tools: [{ name: "board_read", description: "Read the board.", inputSchema }],
+        }),
+      )
+      expect(openai.body).toHaveProperty("tools.0.parameters.$ref", "#/$defs/BoardReadInput")
+    }),
+  )
+
+  it.effect("omits xAI tool_choice on the wire when no tools are available", () =>
+    Effect.gen(function* () {
+      const bodies: string[] = []
+      yield* LLMClient.generate(LLM.request({
+        model: XAI.configure({ apiKey: "test", baseURL: "https://api.xai.test/v1/" }).responses("grok-4.7"),
+        prompt: "Summarize the completed review.",
+        tools: [],
+        toolChoice: "none",
+      })).pipe(
+        Effect.provide(dynamicResponse((wire) => Effect.sync(() => {
+          bodies.push(wire.text)
+          return wire.respond(sseEvents({ type: "response.completed", response: {} }), {
+            headers: { "content-type": "text/event-stream" },
+          })
+        }))),
+      )
+
+      expect(bodies).toHaveLength(1)
+      const body: unknown = JSON.parse(bodies[0])
+      expect(body).toMatchObject({ model: "grok-4.7" })
+      expect(body).not.toHaveProperty("tools")
+      expect(body).not.toHaveProperty("tool_choice")
+
+      const openai = yield* LLMClient.prepare(LLM.updateRequest(request, { toolChoice: "none" }))
+      expect(openai.body).toMatchObject({ tool_choice: "none" })
     }),
   )
 

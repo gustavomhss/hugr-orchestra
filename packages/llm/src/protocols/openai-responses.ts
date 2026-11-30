@@ -265,11 +265,11 @@ const invalid = ProviderShared.invalidRequest
 // =============================================================================
 // Request Lowering
 // =============================================================================
-const lowerTool = (tool: ToolDefinition, inputSchema: JsonSchema, plan: boolean): typeof OpenAIResponsesFunction.Type => ({
+const lowerTool = (tool: ToolDefinition, inputSchema: JsonSchema, resolveRoot: boolean): typeof OpenAIResponsesFunction.Type => ({
   type: "function",
   name: tool.name,
   description: tool.description,
-  parameters: ToolSchemaProjection.openAI(inputSchema, plan),
+  parameters: ToolSchemaProjection.openAI(inputSchema, resolveRoot),
   // TODO: Read this from OpenAI-specific tool options so direct LLM callers can opt into strict schemas.
   strict: false,
 })
@@ -493,6 +493,8 @@ const lowerOptions = Effect.fn("OpenAIResponses.lowerOptions")(function* (reques
 const fromRequest = Effect.fn("OpenAIResponses.fromRequest")(function* (request: LLMRequest) {
   // ChatGPT plan inference uses stateless Responses with namespaced local tools.
   const plan = OpenAIOptions.chatGPTPlan(request)
+  // xAI Responses requires an inline root tool schema and rejects tool_choice without tools.
+  const xai = request.model.provider === "xai"
   const generation = plan ? undefined : request.generation
   const options = yield* lowerOptions(request)
   const toolSchemaCompatibility = request.model.compatibility?.toolSchema
@@ -500,7 +502,7 @@ const fromRequest = Effect.fn("OpenAIResponses.fromRequest")(function* (request:
   const definitions = selected ? request.tools.filter((tool) => tool.name === selected.name) : request.tools
   if (selected && definitions.length !== 1) return yield* invalid("Selected ChatGPT plan tool is unavailable")
   const tools = definitions.map((tool) =>
-    lowerTool(tool, ToolSchemaProjection.modelCompatibility(tool.inputSchema, toolSchemaCompatibility), plan),
+    lowerTool(tool, ToolSchemaProjection.modelCompatibility(tool.inputSchema, toolSchemaCompatibility), plan || xai),
   )
   return {
     model: request.model.id,
@@ -511,7 +513,9 @@ const fromRequest = Effect.fn("OpenAIResponses.fromRequest")(function* (request:
         : plan
           ? [{ type: "namespace" as const, name: PLAN_TOOL_NAMESPACE, description: "Orchestra tools", tools }]
           : tools,
-    tool_choice: selected ? "required" as const : request.toolChoice ? yield* lowerToolChoice(request.toolChoice) : undefined,
+    tool_choice: xai && tools.length === 0
+      ? undefined
+      : selected ? "required" as const : request.toolChoice ? yield* lowerToolChoice(request.toolChoice) : undefined,
     stream: true as const,
     max_output_tokens: generation?.maxTokens,
     temperature: generation?.temperature,
