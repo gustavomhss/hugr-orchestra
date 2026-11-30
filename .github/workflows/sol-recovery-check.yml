@@ -1,0 +1,202 @@
+name: SOL native recovery checks
+
+on:
+  push:
+    branches: [sol-review-recovery]
+    paths:
+      - .github/actions/sol-native-checkpoint/**
+      - .github/workflows/sol-recovery-check.yml
+      - script/sol-native-checkpoint.py
+      - script/test-sol-native-checkpoint.py
+      - docs/handoffs/sol-native-review/recovery-contract.md
+      - packages/core/src/session/scope.ts
+      - packages/core/src/session/runner/llm.ts
+      - packages/llm/src/protocols/openai-responses.ts
+      - modules/maestro/coordination/src/v2/workflow/review-fanout*.ts
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  checkpoint:
+    name: Encrypted checkpoint and artifact recovery
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout the exact recovery change
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+
+      - name: Install age for checkpoint encryption
+        run: |
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get -o Acquire::Retries=3 install -y -qq --no-install-recommends age
+
+      - name: Verify snapshot, refusal, and recovery behavior
+        run: python3 script/test-sol-native-checkpoint.py
+
+      - name: Prepare an isolated synthetic Session and Relay store
+        id: fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          fixture_directory=$(mktemp -d "$RUNNER_TEMP/sol-checkpoint-fixture.XXXXXX")
+          printf 'root=%s\n' "$fixture_directory" >> "$GITHUB_OUTPUT"
+          python3 script/test-sol-native-checkpoint.py --write-fixture "$fixture_directory" > "$fixture_directory/fixture-config.json"
+          python3 - "$fixture_directory/fixture-config.json" <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import sys
+
+          fixture = json.loads(Path(sys.argv[1]).read_text())
+          names = {
+              "database": "database",
+              "authoring-database": "authoringDatabase",
+              "identity-file": "identityFile",
+              "recipient": "recipient",
+              "session-id": "sessionID",
+          }
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              for name, key in names.items():
+                  value = fixture[key]
+                  if not isinstance(value, str) or "\n" in value or "\r" in value:
+                      raise SystemExit("Fixture output is not a single-line value.")
+                  output.write(f"{name}={value}\n")
+          PY
+
+      # This identity belongs only to synthetic test data. Its private bytes
+      # remain in the runner's private fixture directory and are never uploaded.
+      - name: Save and upload the encrypted fixture through the composite action
+        id: preserve
+        uses: ./.github/actions/sol-native-checkpoint
+        with:
+          database: ${{ steps.fixture.outputs.database }}
+          authoring-database: ${{ steps.fixture.outputs.authoring-database }}
+          recipient: ${{ steps.fixture.outputs.recipient }}
+          session-id: ${{ steps.fixture.outputs.session-id }}
+          technical-state: interrupted
+          artifact-name: sol-checkpoint-fixture-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: "7"
+
+      - name: Download the exact uploaded artifact into a fresh directory
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          artifact-ids: ${{ steps.preserve.outputs.artifact-id }}
+          path: ${{ steps.fixture.outputs.root }}/downloaded
+          merge-multiple: true
+
+      - name: Verify and restore only the downloaded checkpoint
+        shell: bash
+        env:
+          FIXTURE_DIRECTORY: ${{ steps.fixture.outputs.root }}
+          FIXTURE_DATABASE: ${{ steps.fixture.outputs.database }}
+          FIXTURE_AUTHORING_DATABASE: ${{ steps.fixture.outputs.authoring-database }}
+          FIXTURE_IDENTITY_FILE: ${{ steps.fixture.outputs.identity-file }}
+          CHECKPOINT_FILE: ${{ steps.preserve.outputs.checkpoint-file }}
+          CHECKPOINT_RECEIPT_FILE: ${{ steps.preserve.outputs.receipt-file }}
+          CHECKPOINT_ARTIFACT_ID: ${{ steps.preserve.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          umask 077
+          [[ "$CHECKPOINT_ARTIFACT_ID" =~ ^[0-9]+$ ]]
+          mkdir -m 700 "$FIXTURE_DIRECTORY/restored"
+          checkpoint="$FIXTURE_DIRECTORY/downloaded/$CHECKPOINT_FILE"
+          receipt="$FIXTURE_DIRECTORY/downloaded/$CHECKPOINT_RECEIPT_FILE"
+          python3 script/sol-native-checkpoint.py verify \
+            --checkpoint "$checkpoint" --receipt "$receipt" \
+            --identity-file "$FIXTURE_IDENTITY_FILE" > "$FIXTURE_DIRECTORY/verify.json"
+          python3 script/sol-native-checkpoint.py restore \
+            --checkpoint "$checkpoint" --receipt "$receipt" \
+            --identity-file "$FIXTURE_IDENTITY_FILE" \
+            --output "$FIXTURE_DIRECTORY/restored/orchestra.sqlite" \
+            --authoring-output "$FIXTURE_DIRECTORY/restored/authoring.sqlite3" > "$FIXTURE_DIRECTORY/restore.json"
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import sqlite3
+
+          root = Path(os.environ["FIXTURE_DIRECTORY"])
+          expected = {os.environ["CHECKPOINT_FILE"], os.environ["CHECKPOINT_RECEIPT_FILE"]}
+          downloaded = list((root / "downloaded").iterdir())
+          if {path.name for path in downloaded} != expected or any(not path.is_file() or path.is_symlink() for path in downloaded):
+              raise SystemExit("The artifact must contain only one encrypted checkpoint and its public receipt.")
+          verified = json.loads((root / "verify.json").read_text())
+          restored = json.loads((root / "restore.json").read_text())
+          if verified.get("decryptedReadback") is not True or restored.get("restored") is not True:
+              raise SystemExit("The downloaded artifact did not pass actual decrypt and restore.")
+          if restored.get("providerExecutionStarted") is not False or restored.get("qualificationReceipt") is not False:
+              raise SystemExit("Restoration must not execute the provider or claim qualification.")
+          pairs = [
+              (os.environ["FIXTURE_DATABASE"], root / "restored/orchestra.sqlite", ("session", "event", "event_sequence")),
+              (os.environ["FIXTURE_AUTHORING_DATABASE"], root / "restored/authoring.sqlite3", ("documents", "versions", "scopes")),
+          ]
+          for original_path, restored_path, tables in pairs:
+              with sqlite3.connect(f"file:{original_path}?mode=ro", uri=True) as original, sqlite3.connect(f"file:{restored_path}?mode=ro", uri=True) as recovered:
+                  for table in tables:
+                      query = f'SELECT * FROM "{table}" ORDER BY rowid'
+                      if original.execute(query).fetchall() != recovered.execute(query).fetchall():
+                          raise SystemExit("Restored native history or Relay publication differs from its original fixture.")
+          print("Encrypted artifact download and paired SQLite recovery passed; no qualification verdict was created.")
+          PY
+
+      - name: Remove the synthetic private identity and plaintext fixture
+        if: always() && steps.fixture.outputs.root != ''
+        shell: bash
+        env:
+          FIXTURE_DIRECTORY: ${{ steps.fixture.outputs.root }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          import shutil
+
+          fixture = Path(os.environ["FIXTURE_DIRECTORY"])
+          temporary = Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+          if fixture.is_symlink() or fixture.parent.resolve(strict=True) != temporary or not fixture.name.startswith("sol-checkpoint-fixture."):
+              raise SystemExit("Refusing cleanup outside the generated fixture directory.")
+          if fixture.exists():
+              shutil.rmtree(fixture)
+          PY
+
+  typecheck:
+    name: Typecheck (${{ matrix.package }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - package: llm
+            directory: packages/llm
+          - package: core
+            directory: packages/core
+          - package: maestro
+            directory: modules/maestro/coordination
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+      - name: Check the affected package
+        working-directory: ${{ matrix.directory }}
+        run: bun typecheck
+
+  guards:
+    name: Recovery change guards
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+      - name: Check only the repair against its pinned runtime base
+        run: |
+          git fetch --no-tags --depth=1 origin cd9a06ce3aa7c568109cd57e5ce3b7ee39d47207
+          bun run check:guards --base cd9a06ce3aa7c568109cd57e5ce3b7ee39d47207

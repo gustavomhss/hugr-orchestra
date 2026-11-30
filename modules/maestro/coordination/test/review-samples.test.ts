@@ -112,7 +112,7 @@ test("production Deep fans out two scoped sessions per lens and slice under the 
           allow: ["lucy-lens-correctness-logic-invariants", "team-stack-js-ts"],
         },
         tools: ["read", "grep", "glob", "review_analyze"],
-        budgets: { loads: 4, toolCalls: 50 },
+        budgets: { loads: 4, toolCalls: null },
       })
       const store = yield* SessionStore.Service
       const bound = h.bindings.filter((item) => item.lens === "correctness-logic")

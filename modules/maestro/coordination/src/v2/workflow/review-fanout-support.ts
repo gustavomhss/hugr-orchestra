@@ -169,6 +169,15 @@ export function scopeLens(value: ReviewResultV2.LensReturn, files: ReadonlySet<s
   }
 }
 
+/** Governed reviews finish by their stage output; catalog counters do not replace that contract. */
+export function completion(scope: SessionScope.Scope, output: string): string[] {
+  if (scope.budgets.toolCalls !== null) return []
+  return [
+    "Governed completion contract: tool-call and provider-turn counts do not end this Session. The full authorized tool set remains available. The routing record's toolCallsPerSession is catalog metadata, not a call limit for this Session. Skill-load, tool-permission, probe and record-phase rules still apply.",
+    output,
+  ]
+}
+
 export function deliver(input: Input, scope: SessionScope.Scope, node: string) {
   // The delivered node renders as the tool would, its "Next level" narrowed to the Session's `allow`.
   return SkillTool.deliver(input.fs, input.skills, { ...scope, skills: { ...scope.skills, entry: node } }).pipe(

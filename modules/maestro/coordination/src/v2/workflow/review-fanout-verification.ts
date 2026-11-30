@@ -72,6 +72,7 @@ export type Context = {
   readonly auditNodes: ReadonlySet<string>
   readonly allowedNodes: (nodes: readonly string[]) => readonly string[]
   readonly tools: readonly string[]
+  readonly toolCalls: SessionScope.Scope["budgets"]["toolCalls"]
   readonly create: ReviewFanoutV2.Port["create"]
   readonly run: ReviewFanoutV2.Port["run"]
   readonly region: ReviewFanoutV2.Port["region"]
@@ -120,7 +121,7 @@ export function run(context: Context, request: Request): Effect.Effect<Batch, To
     const scope: SessionScope.Scope = {
       skills: { entry: proof, allow: context.allowedNodes([...new Set([...request.candidates.map((candidate) => candidate.node), ...context.teamStack])]).filter((name) => name !== proof) },
       tools: context.tools,
-      budgets: { loads: context.tier.budget.loadsPerSession, toolCalls: context.tier.budget.toolCallsPerSession },
+      budgets: { loads: context.tier.budget.loadsPerSession, toolCalls: context.toolCalls },
     }
     yield* context.narrow(child, scope)
     const candidates = yield* Effect.forEach(request.candidates, (candidate) => Effect.gen(function* () {
@@ -147,6 +148,8 @@ export function run(context: Context, request: Request): Effect.Effect<Batch, To
       `${prefix} Settle each candidate at the first rung that settles it: confirmed with the highest rung and its evidence, question with the reason, or dropped with the refutation. Take only the options offered for a candidate.`,
       ...(context.verifierModel === "same" ? ["Another Session raised these candidates. Try to refute each one before you confirm it; confirm only on evidence."] : []),
       yield* context.deliver(scope, proof),
+      ...ReviewFanoutSupportV2.completion(scope,
+        "Verification ends with the required verifier record once every supplied candidate is confirmed with evidence, refuted, or recorded as an unresolved question with its reason. Use only the offered proof options; do not continue hunting after those candidates are settled."),
       DATA_RULE,
       ReviewFanoutSupportV2.data("intent and acceptance", JSON.stringify(context.intent)),
       ...(request.kind === "variant" ? [ReviewFanoutSupportV2.data("seed rule", JSON.stringify(request.rule))] : []),

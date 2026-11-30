@@ -71,6 +71,37 @@ describe("SessionScope.decide", () => {
 })
 
 describe("SessionStore scope", () => {
+  it.effect("persists an explicit unlimited call budget while preserving tool and skill restrictions", () =>
+    Effect.gen(function* () {
+      const sessionID = SessionSchema.ID.make("ses_scope_completion")
+      yield* insert(sessionID)
+      const store = yield* SessionStore.Service
+      yield* store.narrow(sessionID, { ...scope, budgets: { loads: 1, toolCalls: null } })
+
+      const decisions = yield* Effect.all(
+        Array.from({ length: 35 }, () => store.charge(sessionID, { type: "tool", name: "read" })),
+        { concurrency: "unbounded" },
+      )
+      expect(decisions.every((decision) => decision.admitted)).toBe(true)
+      expect(yield* store.charge(sessionID, { type: "tool", name: "bash" })).toMatchObject({
+        admitted: false, deviation: { kind: "tool-outside-scope" },
+      })
+      expect(yield* store.charge(sessionID, { type: "skill", name: "team-stack" })).toEqual({ admitted: true })
+      expect(yield* store.charge(sessionID, { type: "skill", name: "lucy-lens-correctness-logic" })).toMatchObject({
+        admitted: false, deviation: { kind: "load-budget" },
+      })
+      const saved = yield* store.scope(sessionID)
+      expect(saved).toMatchObject({
+        scope: { ...scope, budgets: { loads: 1, toolCalls: null } },
+        loads: 1,
+        toolCalls: 35,
+      })
+      if (!saved) throw new Error("scope was not persisted")
+      expect(SessionScope.exhausted(saved)).toBe(false)
+      expect(saved.deviations.map((deviation) => deviation.kind)).toEqual(["tool-outside-scope", "load-budget"])
+    }),
+  )
+
   it.effect("is written once, records uses and deviations, and leaves an unscoped Session admitting everything", () =>
     Effect.gen(function* () {
       const scoped = SessionSchema.ID.make("ses_scoped")

@@ -595,6 +595,51 @@ const narrowed = Effect.gen(function* () {
 })
 
 describe("SessionRunner with a scoped Session", () => {
+  native.effect("keeps authorized work and record tools available beyond counters in an unlimited scope", () =>
+    Effect.gen(function* () {
+      requests.length = 0
+      yield* Harness.setup
+      const store = yield* SessionStore.Service
+      yield* store.narrow(runnerSessionID, {
+        ...scope,
+        tools: ["echo", "maestro_record_review"],
+        budgets: { loads: 0, toolCalls: null },
+      })
+      const registry = yield* ToolRegistry.Service
+      // The real runner, registry and Session persistence execute this record-tool fixture.
+      yield* registry.register({ maestro_record_review: make() })
+      const agents = yield* AgentV2.Service
+      yield* agents.transform((editor) => editor.update(AgentV2.defaultID, (agent) => { agent.steps = 2 }))
+      responses = [
+        toolCallTurn(...Array.from({ length: 31 }, (_, index) => [`read-${index}`, "echo"] as const)),
+        toolCallTurn(["after-counter", "echo"], ["outside-scope", "other"]),
+        toolCallTurn(["record-after-counter", "maestro_record_review"]),
+      ]
+      const session = yield* SessionV2.Service
+      yield* session.prompt({ sessionID: runnerSessionID, prompt: Prompt.make({ text: "Examine the controls, then record." }), resume: false })
+      yield* session.resume(runnerSessionID)
+
+      expect(requests).toHaveLength(4)
+      for (const request of requests) {
+        expect(request.tools.map((tool) => tool.name).toSorted()).toEqual(["echo", "maestro_record_review"])
+        expect(request.toolChoice).toBeUndefined()
+        expect(JSON.stringify(request.messages)).not.toContain("MAXIMUM STEPS REACHED")
+      }
+      const results = (yield* session.context(runnerSessionID)).flatMap((message) =>
+        message.type === "assistant"
+          ? message.content.flatMap((part) => part.type === "tool" ? [{ id: part.id, state: part.state.status }] : [])
+          : [],
+      )
+      expect(results).toContainEqual({ id: "after-counter", state: "completed" })
+      expect(results).toContainEqual({ id: "outside-scope", state: "error" })
+      expect(results).toContainEqual({ id: "record-after-counter", state: "completed" })
+      expect(yield* store.scope(runnerSessionID)).toMatchObject({
+        toolCalls: 33,
+        deviations: [{ kind: "tool-outside-scope", name: "other" }],
+      })
+    }),
+  )
+
   native.effect("advertises only scoped tools, refuses the rest, and makes the turn after the budget its last", () =>
     Effect.gen(function* () {
       const store = yield* narrowed

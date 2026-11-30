@@ -33,6 +33,10 @@ test("completion policy controls receipt authority in every real Session scope a
     expect((yield* governed.scope("lead"))?.tools).toContain("maestro_record_review")
     expect(governed.turns.find((turn) => turn.key === "finish")?.finish).toBe(true)
     expect(brief(governed.briefs, "lead:finish")).toContain("call maestro_record_review")
+    expect(brief(governed.briefs, "lead:finish")).toContain("APPROVE, FIX_FIRST or REJECT")
+    for (const call of governed.calls.filter((item) => item.startsWith("create:")))
+      expect((yield* governed.scope(call.slice("create:".length)))?.budgets.toolCalls).toBeNull()
+    for (const text of governed.briefs.values()) expect(text).toContain("Governed completion contract")
 
     for (const [tier, blocked] of [["quick", false], ["standard", false], ["standard", true]] as const) {
       const h = yield* harness(directory, `completion_${tier}_${blocked}`)
@@ -51,7 +55,9 @@ test("completion policy controls receipt authority in every real Session scope a
         const scope = yield* h.scope(call.slice("create:".length))
         expect(scope).toBeDefined()
         expect(scope?.tools).not.toContain("maestro_record_review")
+        expect(scope?.budgets.toolCalls).toBe(tier === "quick" ? 15 : 30)
       }
+      for (const text of h.briefs.values()) expect(text).not.toContain("Governed completion contract")
     }
   })),
 )
@@ -244,7 +250,7 @@ test("Standard runs the seven steps in order, each Session with the scope and br
       expect(yield* h.scope("lead")).toEqual({
         skills: { entry: "lucy-review", allow: [] },
         tools: ["read", "grep", "glob", "maestro_record_review"],
-        budgets: { loads: 3, toolCalls: 30 },
+        budgets: { loads: 3, toolCalls: null },
       })
       const entry = brief(h.briefs, "lead:entry")
       expect(entry).toContain("Body of lucy-review.")
@@ -264,7 +270,7 @@ test("Standard runs the seven steps in order, each Session with the scope and br
           allow: ["lucy-lens-correctness-logic-invariants", "team-stack-js-ts"],
         },
         tools: ["read", "grep", "glob", "review_analyze"],
-        budgets: { loads: 3, toolCalls: 30 },
+        budgets: { loads: 3, toolCalls: null },
       })
       const logic = brief(h.briefs, "lens:correctness-logic:all:hunt")
       expect(logic).toContain("Body of lucy-lens-correctness-logic.")
@@ -285,7 +291,7 @@ test("Standard runs the seven steps in order, each Session with the scope and br
       expect(yield* h.scope("verify:logic.invariant")).toEqual({
         skills: { entry: "lucy-review-prove-property", allow: ["lucy-lens-correctness-logic-invariants", "team-stack-js-ts"] },
         tools: ["read", "grep", "glob", "review_probe"],
-        budgets: { loads: 3, toolCalls: 30 },
+        budgets: { loads: 3, toolCalls: null },
       })
       const verify = brief(h.briefs, "verify:logic.invariant:verify")
       expect(verify).toContain("Body of lucy-review-prove-property.")
@@ -386,7 +392,7 @@ test("Quick runs entry, hunt and finish in the one lead Session, verifying by qu
       expect(yield* h.scope("lead")).toEqual({
         skills: { entry: "lucy-review", allow: ["lucy-lens-correctness-logic-invariants", "team-stack-js-ts"] },
         tools: ["read", "grep", "glob", "review_analyze", "maestro_record_review"],
-        budgets: { loads: 2, toolCalls: 15 },
+        budgets: { loads: 2, toolCalls: null },
       })
       const finish = brief(h.briefs, "lead:finish")
       expect(finish).toContain("Body of lucy-lens-correctness-logic.")

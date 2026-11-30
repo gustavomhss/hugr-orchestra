@@ -1,0 +1,130 @@
+name: "Preserve a native SOL checkpoint"
+description: "Encrypt a quiet native Session and Relay store, then retain only ciphertext and its public integrity receipt"
+inputs:
+  database:
+    description: "Absolute path to the existing native Session SQLite database"
+    required: true
+  authoring-database:
+    description: "Absolute path to the existing companion Relay authoring SQLite database"
+    required: true
+  recipient:
+    description: "Explicitly authorized public age1 recipient; never a private identity"
+    required: true
+  session-id:
+    description: "Existing native Session to preserve; no Session is created"
+    required: true
+  technical-state:
+    description: "Observed execution state: running, interrupted, failed, held, or waiting-owner"
+    required: true
+  artifact-name:
+    description: "Unique name for this checkpoint, including run, attempt, and stage identity"
+    required: true
+  retention-days:
+    description: "Explicit recovery window, either 7 or 30 days"
+    required: false
+    default: "30"
+outputs:
+  checkpoint-file:
+    description: "Encrypted checkpoint basename inside the uploaded artifact"
+    value: ${{ steps.capture.outputs.checkpoint-file }}
+  receipt-file:
+    description: "Public integrity receipt basename inside the uploaded artifact"
+    value: ${{ steps.capture.outputs.receipt-file }}
+  artifact-id:
+    description: "GitHub artifact ID; checkpoint creation alone does not establish upload success"
+    value: ${{ steps.upload.outputs.artifact-id }}
+  artifact-url:
+    description: "GitHub URL for the retained encrypted checkpoint"
+    value: ${{ steps.upload.outputs.artifact-url }}
+  artifact-digest:
+    description: "GitHub digest of the uploaded artifact archive"
+    value: ${{ steps.upload.outputs.artifact-digest }}
+runs:
+  using: "composite"
+  steps:
+    # The caller invokes this only at a quiet boundary. A concurrent commit in
+    # either store refuses the pair; the action never pauses a model or grants approval.
+    - name: Capture encrypted state at the declared boundary
+      id: capture
+      shell: bash
+      env:
+        CHECKPOINT_DATABASE: ${{ inputs.database }}
+        CHECKPOINT_AUTHORING_DATABASE: ${{ inputs.authoring-database }}
+        CHECKPOINT_RECIPIENT: ${{ inputs.recipient }}
+        CHECKPOINT_SESSION_ID: ${{ inputs.session-id }}
+        CHECKPOINT_STATE: ${{ inputs.technical-state }}
+        CHECKPOINT_ARTIFACT_NAME: ${{ inputs.artifact-name }}
+        CHECKPOINT_RETENTION_DAYS: ${{ inputs.retention-days }}
+        CHECKPOINT_ACTION_PATH: ${{ github.action_path }}
+      run: |
+        set -euo pipefail
+        umask 077
+        command -v age >/dev/null || { echo 'age must be installed before checkpoint capture.' >&2; exit 1; }
+        case "$CHECKPOINT_STATE" in
+          running|interrupted|failed|held|waiting-owner) ;;
+          *) echo 'A checkpoint needs an explicit technical execution state.' >&2; exit 1 ;;
+        esac
+        case "$CHECKPOINT_RETENTION_DAYS" in
+          7|30) ;;
+          *) echo 'Checkpoint retention must be 7 or 30 days.' >&2; exit 1 ;;
+        esac
+        [[ "$CHECKPOINT_ARTIFACT_NAME" =~ ^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$ ]] || {
+          echo 'Use a unique artifact name containing only letters, digits, dots, underscores, or hyphens.' >&2
+          exit 1
+        }
+        checkpoint_directory=$(python3 - <<'PY'
+        import os
+        from pathlib import Path
+        import tempfile
+
+        temporary = Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+        workspace = Path(os.environ["GITHUB_WORKSPACE"]).resolve(strict=True)
+        if temporary == workspace or workspace in temporary.parents:
+            raise SystemExit("Checkpoint output must be outside the repository workspace.")
+        print(tempfile.mkdtemp(prefix="sol-native-checkpoint-", dir=temporary))
+        PY
+        )
+        python3 "$CHECKPOINT_ACTION_PATH/../../../script/sol-native-checkpoint.py" save \
+          --database "$CHECKPOINT_DATABASE" \
+          --authoring-database "$CHECKPOINT_AUTHORING_DATABASE" \
+          --destination "$checkpoint_directory" \
+          --recipient "$CHECKPOINT_RECIPIENT" \
+          --session-id "$CHECKPOINT_SESSION_ID" \
+          --technical-state "$CHECKPOINT_STATE" > "$checkpoint_directory/.capture-result.json"
+        python3 - "$checkpoint_directory" <<'PY'
+        import json
+        import os
+        from pathlib import Path
+        import re
+        import sys
+
+        directory = Path(sys.argv[1])
+        result = json.loads((directory / ".capture-result.json").read_text())
+        checkpoint_id = result.get("checkpointID")
+        if result.get("ok") is not True or not isinstance(checkpoint_id, str) or not re.fullmatch(r"[a-f0-9]{32}", checkpoint_id):
+            raise SystemExit("Checkpoint capture did not return a valid identity.")
+        checkpoint = directory / f"checkpoint-{checkpoint_id}.age"
+        receipt = directory / f"checkpoint-{checkpoint_id}.receipt.json"
+        if result.get("qualificationReceipt") is not False or result.get("ciphertextReadback") is not True:
+            raise SystemExit("Checkpoint capture did not provide the expected integrity result.")
+        for file in (checkpoint, receipt):
+            if not file.is_file() or file.is_symlink():
+                raise SystemExit("Checkpoint capture is missing its encrypted file or integrity receipt.")
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+            output.write(f"checkpoint-path={checkpoint}\nreceipt-path={receipt}\n")
+            output.write(f"checkpoint-file={checkpoint.name}\nreceipt-file={receipt.name}\n")
+        PY
+
+    - name: Retain encrypted checkpoint and public integrity receipt
+      id: upload
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: |
+          ${{ steps.capture.outputs.checkpoint-path }}
+          ${{ steps.capture.outputs.receipt-path }}
+        if-no-files-found: error
+        retention-days: ${{ inputs.retention-days }}
+        compression-level: 0
+        overwrite: false
+        include-hidden-files: false

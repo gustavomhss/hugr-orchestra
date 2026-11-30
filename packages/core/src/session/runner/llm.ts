@@ -208,10 +208,12 @@ const layer = Layer.effect(
       yield* subagentModels.assert(session.id, modelRef)
       const entries = yield* SessionHistory.entriesForRunner(db, session.id, system.baselineSeq)
       const context = entries.map((entry) => entry.message)
-      // A scoped Session (SessionScope) whose tool call budget is spent gets this turn as its last.
+      // An explicit null call budget keeps the full authorized catalog available until the scoped task completes.
+      // Numeric scopes and unscoped Sessions retain both existing counter-based endings.
       const scoped = yield* store.scope(session.id)
       const isLastStep =
-        currentStep >= (agent.info?.steps ?? DEFAULT_MAX_STEPS) || (scoped !== undefined && SessionScope.exhausted(scoped))
+        scoped?.scope.budgets.toolCalls !== null &&
+        (currentStep >= (agent.info?.steps ?? DEFAULT_MAX_STEPS) || (scoped !== undefined && SessionScope.exhausted(scoped)))
       if (!isLastStep) yield* mcp.ready()
       const stepTools = narrowStepTools(workflow?.view.tools, workflow?.view.tools?.mcp ? yield* mcp.toolIds() : {})
       const materialized = isLastStep ? undefined : yield* tools.materialize([...effectiveRules, ...stepTools.hidden])
