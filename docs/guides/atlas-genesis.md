@@ -141,9 +141,16 @@ manifest is unavailable or the predecessor has changed.
 
 ## Browse approved Genesis knowledge in Desktop
 
-**Atlas → Home** shows the approved document count. In **Explore**, search by title, artifact key,
-source path or wording from the original documents. Expand a result to see its original text,
-evidence limits, source versions, manifest, receipt and reviewer provenance.
+**Atlas → Home** shows the approved document count. Open it to browse **Genesis** in Explore. Filter
+by scope or search by title, artifact key, source path or wording. Search also finds observations recorded
+in the structured source records. Choose a document to browse its sections, cited Genesis documents,
+and source records. Choose an observation to open the excerpts preserved for its source record, including
+the original path, Git blob and line range. The approval details retain the original text, evidence limits,
+source versions, manifest, receipt and reviewer provenance.
+
+The observation count covers explicitly structured behavior, contracts and limitations. Prose remains
+searchable and can be opened by section. The approval applies to the document, and a record's excerpts
+are shown with their original granularity. **Repository facts** opens Atlas's repository graph and its own counts.
 
 Set `ORCHESTRA_ATLAS_GENESIS_CONFIG` to the absolute path of a JSON file in the environment of the Desktop
 process. If Desktop connects to a separately managed server, set it in that server's environment. The config

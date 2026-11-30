@@ -34,12 +34,13 @@ export function Rich(props: { text: string }) {
 
 // A link to another Atlas page (the mock's href="#/..."): a real href for open-in-new-tab, navigation through the
 // Atlas context on a plain click.
-export function AtlasLink(props: { href: string; class?: string; replace?: boolean; children: JSX.Element }) {
+export function AtlasLink(props: { href: string; class?: string; replace?: boolean; current?: boolean; children: JSX.Element }) {
   const atlas = useAtlas()
   return (
     <a
       class={props.class}
       href={props.href}
+      aria-current={props.current ? "true" : undefined}
       onClick={(event) => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return
         event.preventDefault()

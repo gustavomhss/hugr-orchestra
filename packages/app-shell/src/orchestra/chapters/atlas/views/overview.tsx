@@ -31,6 +31,9 @@ export default function AtlasOverviewView(props: AtlasViewProps) {
     document.getElementById(id)?.scrollIntoView({ behavior: smoothScroll() })
   }
   const stats = createMemo(() => props.model.stats())
+  const genesisOnly = () => !stats().facts && (
+    atlas.genesisKnowledge.loading || atlas.genesisKnowledge.latest?.kind === "knowledge"
+  )
   const need = () => props.model.curationCount()
   const events = createMemo(() => props.model.activity())
   const changes = createMemo(() => props.model.codeChanges())
@@ -63,13 +66,15 @@ export default function AtlasOverviewView(props: AtlasViewProps) {
               </AtlasLink>
             </Show>
           </div>
-          <h1><Rich text={language.t("orchestra.atlas.overview.hero.title", { count: num(stats().facts) })} /></h1>
-          <GenesisKnowledgeStatus />
-          <p>
+          <Show when={!genesisOnly()}>
+            <h1><Rich text={language.t("orchestra.atlas.overview.hero.title", { count: num(stats().facts) })} /></h1>
+          </Show>
+          <GenesisKnowledgeStatus heading={genesisOnly()} />
+          <Show when={!genesisOnly()}><p>
             <Rich
               text={language.t("orchestra.atlas.overview.hero.lead", { fresh: num(stats().fresh), drifted: num(stats().drifted) })}
             />
-          </p>
+          </p></Show>
           <p class="at-hero-git">
             <Icon name="shield" /> {language.t("orchestra.atlas.overview.hero.git")}{" "}
             <a class="mx-link" href={atlasHref("overview")} onClick={scrollTo("travel")}>
