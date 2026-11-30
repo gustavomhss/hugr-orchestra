@@ -22,7 +22,7 @@ on:
         type: boolean
         default: false
       mac_update_proof:
-        description: Produce only signed macOS update candidates and a private baseline
+        description: Produce only signed macOS update candidates and a CI-only baseline
         type: boolean
         default: false
       publish:
@@ -67,9 +67,10 @@ jobs:
           fi
           [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "RELEASE_VERSION_INVALID: $VERSION" >&2; exit 1; }
           if [ "$MAC_UPDATE_PROOF" = true ]; then
-            [ "$SIGN_MAC" = true ] && [[ "$VERSION" != 0.0.0 && "$VERSION" != 0.0.1 ]] || {
-              echo "MAC_UPDATE_PROOF_REQUIRES_SIGNING_AND_NEWER_VERSION" >&2; exit 1;
-            }
+            if [ "$SIGN_MAC" != true ] || [[ "$VERSION" = 0.0.0 || "$VERSION" = 0.0.1 ]]; then
+              echo "MAC_UPDATE_PROOF_REQUIRES_SIGNING_AND_NEWER_VERSION" >&2
+              exit 1
+            fi
           else
             [[ "$CLI_RUN" =~ ^[1-9][0-9]*$ ]] || { echo "RELEASE_CLI_RUN_REQUIRED" >&2; exit 1; }
           fi
@@ -383,7 +384,8 @@ jobs:
           ORCHESTRA_FAST_BUILD=1 bun x electron-vite build
           # codesign takes the full "Developer ID Application: ..." name; electron-builder refuses that prefix in CSC_NAME.
           if [ -n "${CSC_NAME:-}" ]; then export CSC_NAME="${CSC_NAME#Developer ID Application: }"; fi
-          bun x electron-builder $BUILDER_PLATFORM --publish never --config electron-builder.config.ts
+          read -r -a platform_args <<< "$BUILDER_PLATFORM"
+          bun x electron-builder "${platform_args[@]}" --publish never --config electron-builder.config.ts
 
       - name: Collect the installers
         env:
@@ -399,7 +401,10 @@ jobs:
           mkdir -p installers
           for ext in $extensions; do
             found=(apps/desktop/dist/orchestra-desktop-*."$ext")
-            [ "${#found[@]}" -eq 1 ] && [ -f "${found[0]}" ] || { echo "::error::DESKTOP_INSTALLER_MISSING: expected one .$ext, got: ${found[*]}"; exit 1; }
+            if [ "${#found[@]}" -ne 1 ] || [ ! -f "${found[0]}" ]; then
+              echo "::error::DESKTOP_INSTALLER_MISSING: expected one .$ext, got: ${found[*]}"
+              exit 1
+            fi
             cp "${found[0]}" installers/
           done
           # The update payloads' blockmaps and this build's feed, which the feed job merges.
@@ -459,7 +464,7 @@ jobs:
             if ($status -ne "Valid") { throw "WINDOWS_SIGNATURE_INVALID: $($file.Name) is $status" }
           }
 
-      - name: Build a private signed app at an older version for the update proof
+      - name: Build a signed CI baseline for the update proof
         if: inputs.mac_update_proof && runner.os == 'macOS'
         working-directory: apps/desktop
         env:
@@ -491,6 +496,7 @@ jobs:
           path: ${{ runner.temp }}/orchestra-update-baseline/*.dmg
           if-no-files-found: error
           compression-level: 0
+          retention-days: 1
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
