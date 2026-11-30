@@ -19,13 +19,13 @@ frozen_test_blob=d5acaeaed47de9a5500bd62c9887c506f7180ba8
 
 case ${1:-} in
   baseline)
-    [[ $# == 1 ]] || fail 'Usage: bash qualified-precedence-and-cause.sh baseline'
+    [[ $# == 1 ]] || fail 'Usage: bash verify-candidate-diagnostic.sh baseline'
     expected_head=$baseline_head
     expected_tree=$baseline_tree
     expected_test_blob=$baseline_test_blob
     ;;
   candidate)
-    [[ $# == 3 ]] || fail 'Usage: bash qualified-precedence-and-cause.sh candidate <commit-sha> <tree-sha>'
+    [[ $# == 3 ]] || fail 'Usage: bash verify-candidate-diagnostic.sh candidate <commit-sha> <tree-sha>'
     expected_head=$2
     expected_tree=$3
     expected_test_blob=$frozen_test_blob
@@ -36,37 +36,60 @@ case ${1:-} in
   *) fail 'Specify baseline or candidate mode.' ;;
 esac
 
-cd "$(git rev-parse --show-toplevel)"
+read_git() {
+  git --no-optional-locks --no-replace-objects "$@"
+}
+
+checkout=$(read_git rev-parse --show-toplevel)
+cd "$checkout"
 source_file=packages/tui/src/util/error.ts
 record_file=packages/tui/src/util/record.ts
 test_file=packages/tui/test/util/error.test.ts
 
 assert_pinned_checkout() {
-  [[ $(git rev-parse HEAD) == "$expected_head" && $(git rev-parse 'HEAD^{tree}') == "$expected_tree" ]] ||
+  local head tree status file expected_blob actual_blob
+  head=$(read_git rev-parse --verify 'HEAD^{commit}')
+  tree=$(read_git rev-parse --verify 'HEAD^{tree}')
+  [[ $head == "$expected_head" && $tree == "$expected_tree" ]] ||
     fail 'Checkout commit or tree differs from the supplied pin.'
-  git diff --quiet -- "$source_file" "$record_file" "$test_file" &&
-    git diff --cached --quiet -- "$source_file" "$record_file" "$test_file" ||
-    fail 'The control paths must match the pinned checkout.'
-  [[ $(git hash-object --no-filters -- "$test_file") == "$expected_test_blob" ]] ||
-    fail 'The test file differs from the expected original or frozen test blob.'
-  local expected_source_blob
-  expected_source_blob=$(git rev-parse "$expected_head:$source_file")
-  [[ $1 != baseline || $expected_source_blob == "$baseline_source_blob" ]] ||
-    fail 'The pinned baseline tree does not contain the qualified source blob.'
-  [[ $(git hash-object --no-filters -- "$source_file") == "$expected_source_blob" ]] ||
-    fail 'The implementation differs from the literal source blob in the pinned tree.'
+  status=$(read_git status --porcelain=v1 --untracked-files=all --ignore-submodules=none)
+  [[ -z $status ]] || fail 'The complete diagnostic checkout must be clean.'
+  for file in "$source_file" "$record_file" "$test_file"; do
+    expected_blob=$(read_git rev-parse --verify "$tree:$file")
+    actual_blob=$(read_git hash-object --no-filters -- "$file")
+    [[ $actual_blob == "$expected_blob" ]] || fail "Literal blob differs from the pinned tree: $file"
+    if [[ $file == "$test_file" && $actual_blob != "$expected_test_blob" ]]; then
+      fail 'The test file differs from the expected original or frozen test blob.'
+    fi
+    if [[ $1 == baseline && $file == "$source_file" && $actual_blob != "$baseline_source_blob" ]]; then
+      fail 'The pinned baseline tree does not contain the qualified source blob.'
+    fi
+  done
 }
 
 assert_pinned_checkout "$1"
-printf 'SOL diagnostics mode=%s run=%s attempt=%s job=%s head=%s tree=%s source=%s test=%s bun=%s\n' \
+read_git ls-files --error-unmatch -- package.json >/dev/null
+bwrap_bin=$(command -v bwrap) || fail 'The hosted diagnostic requires bubblewrap.'
+bun_bin=$(command -v bun) || fail 'The hosted diagnostic requires Bun.'
+bun_bin=$(realpath -- "$bun_bin")
+printf 'SOL diagnostics mode=%s run=%s attempt=%s job=%s head=%s tree=%s source=%s helper=%s test=%s bun=%s\n' \
   "$1" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_JOB" "$expected_head" "$expected_tree" \
-  "$(git hash-object --no-filters -- "$source_file")" "$(git hash-object --no-filters -- "$test_file")" "$(bun --version)"
+  "$(read_git hash-object --no-filters -- "$source_file")" "$(read_git hash-object --no-filters -- "$record_file")" \
+  "$(read_git hash-object --no-filters -- "$test_file")" "$("$bun_bin" --version)"
 
-(
-  cd packages/tui
-  bun -e '
+sandbox_status=0
+# Keep the original checkout and installed dependencies visible at their actual read-only paths.
+# Writable scratch lives in a private mount rather than covering a checkout beneath the host's /tmp.
+"$bwrap_bin" --unshare-all --unshare-user --disable-userns --die-with-parent --new-session --cap-drop ALL \
+  --ro-bind / / --dev /dev --proc /proc --perms 1777 --tmpfs /dev/shm --clearenv \
+  --setenv PATH /usr/bin:/bin --setenv HOME /dev/shm --setenv TMPDIR /dev/shm \
+  --chdir "$checkout/packages/tui" -- "$bun_bin" --no-env-file -e '
     import assert from "node:assert/strict"
+    import { appendFileSync } from "node:fs"
     import { errorData, errorFormat, errorMessage } from "./src/util/error"
+
+    assert.throws(() => appendFileSync("../../package.json", "\nSOL read-only diagnostic control\n"), { code: "EROFS" })
+    console.log("PASS C56: read-only sandbox refused an append to tracked package.json with EROFS")
 
     let topLevelCoercions = 0
     const topLevel = {
@@ -98,6 +121,39 @@ printf 'SOL diagnostics mode=%s run=%s attempt=%s job=%s head=%s tree=%s source=
     assert.equal(errorFormat(custom), "{\n  \"code\": \"E_CUSTOM\"\n}")
     console.log("PASS C4: custom coercion wins for the message while formatting preserves the enumerable code")
 
+    let nullTopCoercions = 0
+    const nullTop = Object.assign(Object.create(null), {
+      code: "E_NULL_TOP",
+      message: "null-prototype top-level diagnostic",
+      toString() {
+        nullTopCoercions++
+        return "competing null-prototype top-level coercion"
+      },
+    })
+    assert.equal(errorMessage(nullTop), "null-prototype top-level diagnostic")
+    assert.equal(nullTopCoercions, 0)
+
+    let nullNestedCoercions = 0
+    const nullNested = Object.assign(Object.create(null), {
+      code: "E_NULL_NESTED",
+      data: { message: "null-prototype nested diagnostic" },
+      toString() {
+        nullNestedCoercions++
+        return "competing null-prototype nested coercion"
+      },
+    })
+    assert.equal(errorMessage(nullNested), "null-prototype nested diagnostic")
+    assert.equal(nullNestedCoercions, 0)
+    console.log("PASS C9: null-prototype explicit and nested messages win with zero coercions")
+
+    const nullCustom = Object.assign(Object.create(null), {
+      code: "E_CUSTOM",
+      toString() { return "custom diagnostic" },
+    })
+    assert.equal(errorMessage(nullCustom), "custom diagnostic")
+    assert.equal(errorFormat(nullCustom), "{\n  \"code\": \"E_CUSTOM\"\n}")
+    console.log("PASS C43: null-prototype custom coercion wins while formatting preserves the enumerable code")
+
     const cause = new TypeError("inner diagnostic")
     const outer = new RangeError("outer diagnostic", { cause })
     const outerStack = outer.stack
@@ -112,7 +168,7 @@ printf 'SOL diagnostics mode=%s run=%s attempt=%s job=%s head=%s tree=%s source=
     assert.equal(data.cause, causeStack)
     console.log("PASS C9: errorData preserves the outer native RangeError type")
     console.log("PASS C18: errorData retains the native stack and formats the full native cause stack")
-  '
-)
+  ' || sandbox_status=$?
 
 assert_pinned_checkout "$1"
+exit "$sandbox_status"
