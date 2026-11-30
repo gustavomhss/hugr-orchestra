@@ -1,10 +1,18 @@
 export * as WorkflowReceiptCustody from "./receipt-custody"
 
-import { mkdir, realpath, rmdir } from "node:fs/promises"
+import { closeSync, constants, fstatSync, lstatSync, mkdirSync, openSync, rmdirSync } from "node:fs"
+import { realpath } from "node:fs/promises"
 import path from "node:path"
 import { Effect } from "effect"
 import { FSUtil } from "@orchestra/core/fs-util"
 import { RelayWorkflowBinding } from "@orchestra/core/relay-workflow-binding"
+
+type Lease = { readonly lock: string; readonly descriptor?: number }
+
+// Linux keeps the directory inode pinned by its descriptor. A different holder cannot
+// inherit that identity by replacing the directory, even after the old one is unlinked.
+// Only a failed release in this process can populate this map. Crashed or foreign holders remain busy.
+const failedReleases = new Map<string, number>()
 
 /** The protected operator uses the same directory lock to publish receipts or mutate the bound checkout. */
 export function hold<A, E, R>(worktree: string, use: Effect.Effect<A, E, R>) {
@@ -18,17 +26,60 @@ export function hold<A, E, R>(worktree: string, use: Effect.Effect<A, E, R>) {
     })
     if (root !== process.env.ORCHESTRA_REVIEW_CI_WORKTREE || FSUtil.contains(root, directory)) return yield* unavailable
     const lock = path.join(directory, ".workflow-custody.lock")
-    yield* Effect.tryPromise({
-      try: () => mkdir(lock, { mode: 0o700 }),
-      catch: (error) => typeof error === "object" && error !== null && "code" in error && error.code === "EEXIST"
+    return yield* Effect.try({
+      try: () => acquireLock(lock),
+      catch: (error) => hasCode(error, "EEXIST")
         ? new RelayWorkflowBinding.Held({ reason: "WORKFLOW_HOSTED_CUSTODY_BUSY" })
         : unavailable,
     })
-    return lock
   })
   return Effect.acquireUseRelease(acquire, () => use,
-    (lock) => Effect.tryPromise(() => rmdir(lock)).pipe(
-      Effect.catch(() => Effect.logWarning("Could not release hosted review custody lock", lock)),
+    (lease) => Effect.try(() => releaseLock(lease)).pipe(
+      Effect.catch(() => Effect.logWarning("Could not release hosted review custody lock", lease.lock)),
     ),
   )
+}
+
+function acquireLock(lock: string): Lease {
+  // Keep recovery and acquisition synchronous. Two retries in the same process
+  // must not interleave an ownership check with removal or a subsequent mkdir.
+  const abandoned = failedReleases.get(lock)
+  if (abandoned !== undefined) {
+    if (sameDirectory(lock, abandoned)) rmdirSync(lock)
+    failedReleases.delete(lock)
+    closeSync(abandoned)
+  }
+
+  mkdirSync(lock, { mode: 0o700 })
+  if (process.platform !== "linux") return { lock }
+  try {
+    return { lock, descriptor: openSync(lock, constants.O_RDONLY | constants.O_DIRECTORY | constants.O_NOFOLLOW) }
+  } catch (error) {
+    rmdirSync(lock)
+    throw error
+  }
+}
+
+function releaseLock(lease: Lease) {
+  const descriptor = lease.descriptor
+  if (descriptor === undefined) return rmdirSync(lease.lock)
+  try {
+    if (sameDirectory(lease.lock, descriptor)) rmdirSync(lease.lock)
+  } catch (error) {
+    if (!hasCode(error, "ENOENT")) {
+      failedReleases.set(lease.lock, descriptor)
+      throw error
+    }
+  }
+  closeSync(descriptor)
+}
+
+function sameDirectory(lock: string, descriptor: number) {
+  const opened = fstatSync(descriptor, { bigint: true })
+  const current = lstatSync(lock, { bigint: true, throwIfNoEntry: false })
+  return current?.isDirectory() === true && current.dev === opened.dev && current.ino === opened.ino
+}
+
+function hasCode(error: unknown, code: string) {
+  return typeof error === "object" && error !== null && "code" in error && error.code === code
 }
