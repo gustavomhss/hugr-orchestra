@@ -2,7 +2,7 @@ import { expect, test } from "bun:test"
 import { Database } from "bun:sqlite"
 import path from "node:path"
 import { Effect, Exit, Tracer } from "effect"
-import { expectSpawn } from "@orchestra/core/test/omni-expect"
+import { expectSpawn } from "@orchestra/core/test/fixture/omni-expect"
 import { withHostedApproval } from "./fixture/v2-hosted-approval"
 import { worktree } from "./fixture/v2-governance"
 
