@@ -100,6 +100,14 @@ function useEnvProxy() {
   }
 }
 
+function useSystemCertificates() {
+  try {
+    setDefaultCACertificates([...new Set([...getCACertificates("default"), ...getCACertificates("system")])])
+  } catch (error) {
+    logger.warn("failed to load system certificates", error)
+  }
+}
+
 function emitDeepLinks(urls: string[]) {
   if (urls.length === 0) return
   const win = getLastFocusedWindow()
@@ -232,11 +240,8 @@ const main = Effect.gen(function* () {
     app.quit()
   }
 
-  try {
-    setDefaultCACertificates([...new Set([...getCACertificates("default"), ...getCACertificates("system")])])
-  } catch (error) {
-    logger.warn("failed to load system certificates", error)
-  }
+  const earlyMacOwned = app.isPackaged && process.platform === "darwin" && SIDECAR_MODE === "owned"
+  if (!earlyMacOwned) useSystemCertificates()
 
   ensureLoopbackNoProxy()
   useEnvProxy()
@@ -441,12 +446,12 @@ const main = Effect.gen(function* () {
   const nativeReady = app.whenReady().then(() => logger.log("native app ready"))
   // Give the verified Mac CLI, login shell and Dock callbacks a chance to finish before evaluating Desktop modules.
   // Once the child has started, its authenticated HTTP startup overlaps the remaining Electron work.
-  const earlyOwned = app.isPackaged && process.platform === "darwin" && SIDECAR_MODE === "owned"
-    ? acquireOwnedSidecar()
-    : undefined
+  const earlyOwned = earlyMacOwned ? acquireOwnedSidecar() : undefined
   if (earlyOwned) {
     yield* Effect.promise(() => earlyOwned.then(() => undefined, () => undefined))
     if (shutdown.promise) return
+    // The sidecar imports system CAs in its own process. Set Electron's CAs before loading features that use HTTPS.
+    useSystemCertificates()
   }
   if (traceDesktopStartup) logger.log("desktop feature imports started")
 
