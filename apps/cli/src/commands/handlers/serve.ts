@@ -103,7 +103,7 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
   delete process.env.ORCHESTRA_SERVER_USERNAME
   const artifact = { provider: undefined as CapabilityArtifacts.WorktreeProvider | undefined, directories: new Set<string>(),
     registrations: [] as { directory: string; projectID: string; registrationID: string }[] }
-  const privateExtension = input.activityApprovalStdin ? yield* Effect.gen(function* () {
+  const privateActivity = input.activityApprovalStdin ? yield* Effect.gen(function* () {
     if (input.hostname !== "127.0.0.1" || Option.isNone(input.port) || !Number.isInteger(input.port.value) ||
       input.port.value < 1 || input.port.value > 65_535 || input.register ||
       (input.installation && Option.isSome(input.installation))) {
@@ -227,8 +227,13 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
       })
       yield* Effect.addFinalizer(() => Effect.sync(unbind))
     }
-    return extension
+    return { extension, database: process.platform === "darwin" ? database : undefined }
   }) : undefined
+  // The private channel's macOS database scope outlives the listener. Reuse its migrated connection in both HTTP graphs.
+  const database = privateActivity?.database
+  const databaseReplacements: LayerNode.Replacements = database
+    ? [[Database.node, Layer.succeed(Database.Service, database)]]
+    : []
   const start = (wait: Effect.Effect<void>) =>
     withInstallation(input, (httpExtensions) => Effect.gen(function* () {
       const daemon = yield* Daemon.Service
@@ -236,18 +241,20 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
       const root = yield* Effect.promise(() => webRoot())
       // Legacy transcripts on this database are copied to V2 before the server answers: a Session is eligible only
       // while it has no V2 message, so a prompt reaching an old Session first would skip its history forever.
-      yield* Effect.gen(function* () {
-        const database = yield* Database.Service
-        const imported = yield* SessionV2.SessionLegacyImport.run(database.db)
+      const importLegacy = Effect.gen(function* () {
+        const connection = yield* Database.Service
+        const imported = yield* SessionV2.SessionLegacyImport.run(connection.db)
         if (imported > 0) console.log(`imported ${imported} legacy session transcripts`)
-      }).pipe(
-        Effect.provide(AppNodeBuilder.build(LayerNode.group([Database.node]))),
-        Effect.catchCause((cause) => Effect.logError("legacy session import failed", cause)),
-      )
+      })
+      yield* (database
+        ? importLegacy.pipe(Effect.provideService(Database.Service, database))
+        : importLegacy.pipe(Effect.provide(AppNodeBuilder.build(LayerNode.group([Database.node]))))
+      ).pipe(Effect.catchCause((cause) => Effect.logError("legacy session import failed", cause)))
       const allowedHosts = listenerHosts(input.hostname, input.allowedHosts)
       const bindHost = httpExtensions && input.hostname === "localhost" ? "127.0.0.1" : input.hostname
+      const privateExtension = privateActivity?.extension
       const listening = yield* listen(bindHost, input.port, password, hosts(artifact.provider, artifact.directories, artifact.registrations), root, allowedHosts, input.cors,
-        privateExtension ? [...(httpExtensions ?? []), privateExtension] : httpExtensions, httpExtensions !== undefined, artifact.provider)
+        privateExtension ? [...(httpExtensions ?? []), privateExtension] : httpExtensions, httpExtensions !== undefined, artifact.provider, databaseReplacements)
       const address = listening.address
       // Closing the server waits for every open connection, and the event stream never ends on its own. Scope
       // finalizers run in reverse, so this drops the connections before the server closes.
@@ -305,10 +312,11 @@ function listen(
   httpExtensions?: readonly HttpExtension[],
   installation = false,
   artifact?: CapabilityArtifacts.WorktreeProvider,
+  databaseReplacements: LayerNode.Replacements = [],
 ) {
-  if (Option.isSome(port)) return bind(hostname, port.value, password, host, root, allowedHosts, cors, httpExtensions, installation, artifact)
+  if (Option.isSome(port)) return bind(hostname, port.value, password, host, root, allowedHosts, cors, httpExtensions, installation, artifact, databaseReplacements)
   const next = (port: number): ReturnType<typeof bind> =>
-    bind(hostname, port, password, host, root, allowedHosts, cors, httpExtensions, installation, artifact).pipe(
+    bind(hostname, port, password, host, root, allowedHosts, cors, httpExtensions, installation, artifact, databaseReplacements).pipe(
       Effect.catch((error) => (port === 65_535 || !addressInUse(error) ? Effect.fail(error) : next(port + 1))),
     )
   return next(4096)
@@ -325,16 +333,23 @@ function bind(
   httpExtensions?: readonly HttpExtension[],
   installation = false,
   artifact?: CapabilityArtifacts.WorktreeProvider,
+  databaseReplacements: LayerNode.Replacements = [],
 ) {
   return Effect.gen(function* () {
     const server = yield* serveTransport(installation)
+    const contributions = databaseReplacements.length
+      ? [...host, { id: "desktop-database", replacements: databaseReplacements }]
+      : host
     return yield* Layer.build(
-      HttpRouter.serve(createRoutes({ password, host, webRoot: root, cors, allowedHosts, httpExtensions, artifact }), {
+      HttpRouter.serve(createRoutes({ password, host: contributions, webRoot: root, cors, allowedHosts, httpExtensions, artifact }), {
         disableListenLog: true,
         disableLogger: true,
       }).pipe(
         Layer.provideMerge(NodeHttpServer.layer(() => server, { port, host: hostname })),
-        Layer.provide(AppNodeBuilder.build(LayerNode.group([Credential.node, PermissionSaved.node, ClaudeCodeAccount.node]))),
+        Layer.provide(AppNodeBuilder.build(
+          LayerNode.group([Credential.node, PermissionSaved.node, ClaudeCodeAccount.node]),
+          databaseReplacements,
+        )),
       ),
     ).pipe(Effect.map((context) => ({ address: Context.get(context, HttpServer.HttpServer).address, server })))
   })

@@ -356,8 +356,103 @@ const main = Effect.gen(function* () {
 
   const serverReady = Deferred.makeUnsafe<ServerReadyData, unknown>()
 
+  const liveConnection = {
+    epoch: {},
+    pid: undefined as number | undefined,
+    server: undefined as LiveDeliveryConnection["server"] | undefined,
+  }
+  const trackLive = (job: Promise<void>) => {
+    const observed = job.catch((error: unknown) => logger.error("Live connection transition failed", error))
+      .finally(() => shutdown.liveJobs.delete(observed))
+    shutdown.liveJobs.add(observed)
+  }
+  const dockReady = Promise.withResolvers<void>()
+  app.once("before-quit", () => dockReady.resolve())
+
+  function acquireOwnedSidecar() {
+    logger.log("owned sidecar acquisition started")
+    // The app's global reads (providers, models) name no directory, so the server boots a Location for its cwd. In the
+    // home directory that Location watched the whole home and cost about three more seconds of startup; an empty
+    // directory of the app's own boots fast and watches nothing.
+    const cwd = join(app.getPath("userData"), "global")
+    mkdirSync(cwd, { recursive: true })
+    return shutdown.startup.acquire(async (signal) => {
+      const [cli, env, dock] = await Promise.allSettled([
+        resolveOwnedCli(logger, () => shellEnvReady.then((shellEnv) => shellEnv?.XDG_STATE_HOME), signal),
+        shellEnvReady.then(() => sidecarLaunchEnv(app.getPath("userData"))),
+        shutdown.startup.acquire(() => startDockChannel({
+          onMessage: (message, reply) => {
+            void dockReady.promise.then(() => {
+              if (shutdown.promise) return
+              if (!LinuxWorkspaceRPC.handle(message, reply)) handleDockRPC(message, reply)
+            }).catch((error: unknown) => logger.warn("failed to handle Dock startup message", error))
+          },
+          onClose: () =>
+            void LinuxWorkspaceRPC.close().catch(() => writeLog("utility", "linux access cleanup failed", {}, "warn")),
+        }), (channel) => { shutdown.dock = channel }, (channel) => channel.close()),
+      ])
+      if (cli.status === "rejected") throw cli.reason
+      if (env.status === "rejected") throw env.reason
+      if (dock.status === "rejected") throw dock.reason
+      signal.throwIfAborted()
+      const sidecarEnv: Record<string, string | undefined> = { ...env.value, ...dock.value.env }
+      const uid = process.getuid?.()
+      const sidecar = await startOwnedServe({
+        logger,
+        privateActivityApproval: app.isPackaged,
+        ...(app.isPackaged && process.platform === "linux" && uid && process.geteuid?.() && custody &&
+          sidecarEnv.ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES?.trim() ? {
+            privateActivityHumanID: `desktop-local-uid-${uid}`,
+            privateActivityOwnerID: `desktop-local-uid-${uid}`,
+          } : {}),
+        custody,
+        custodyRequired,
+        command: [cli.value.path],
+        expectedCliVersion: cli.value.expectedVersion,
+        env: sidecarEnv,
+        cwd,
+        write: (stream, message) =>
+          writeLog("server", stream, { message }, stream === "stderr" ? "warn" : "info"),
+        onSpawn: (pid) => {
+          const epoch = {}
+          liveConnection.epoch = epoch
+          liveConnection.pid = pid
+          const live = shutdown.live
+          if (live) trackLive(live.invalidate().then(() => {
+            if (liveConnection.epoch !== epoch || !liveConnection.server) return
+            return live.setConnection({ mode: "owned", epoch, server: liveConnection.server })
+          }))
+          OmniSmoke.utilityStarted(pid)
+        },
+        onEvent: (name, data) => {
+          if (name === "utility-exit" && (liveConnection.pid === undefined || data.utilityPID === liveConnection.pid)) {
+            liveConnection.epoch = {}
+            if (shutdown.live) trackLive(shutdown.live.invalidate())
+          }
+          OmniSmoke.event(name, data)
+        },
+      })
+      const authenticated = sidecar.health.wait.then(() => logger.log("owned sidecar authenticated"))
+      // A fast failure can precede app.whenReady and the normal renderer admission wait.
+      void authenticated.catch(() => undefined)
+      return { ...sidecar, health: { wait: authenticated }, cli: cli.value }
+    }, (resource) => { server = { stop: () => resource.listener.stop() } }, (resource) => {
+      // A late acquisition skips the normal health await below. Observe before stop aborts that startup.
+      const health = resource.health.wait.catch(() => undefined)
+      return resource.listener.stop().finally(() => health)
+    })
+  }
+
+  // The trusted child owns its own startup scope. On Mac its preparation and listen can run while Electron
+  // initializes the native window, with private IPC and renderer admission still fenced below.
+  const earlyOwned = app.isPackaged && process.platform === "darwin" && SIDECAR_MODE === "owned"
+    ? acquireOwnedSidecar()
+    : undefined
+  void earlyOwned?.catch(() => undefined)
+
   yield* Effect.promise(() => app.whenReady())
   if (shutdown.promise) return
+  logger.log("native app ready")
 
   app.setAsDefaultProtocolClient("orchestra")
   registerRendererProtocol()
@@ -398,16 +493,6 @@ const main = Effect.gen(function* () {
     openSettings: () => menuDeps.trigger("settings.open"),
   })
   shutdown.live = liveOwner
-  const liveConnection = {
-    epoch: {},
-    pid: undefined as number | undefined,
-    server: undefined as LiveDeliveryConnection["server"] | undefined,
-  }
-  const trackLive = (job: Promise<void>) => {
-    const observed = job.catch((error: unknown) => logger.error("Live connection transition failed", error))
-      .finally(() => shutdown.liveJobs.delete(observed))
-    shutdown.liveJobs.add(observed)
-  }
   app.once("will-quit", liveLoop.destroy)
   registerLiveTray({ loop: liveLoop })
   shutdown.runtimeStop = registerIpcHandlers({
@@ -453,8 +538,7 @@ const main = Effect.gen(function* () {
     getOwned: () => activityArm.owned,
   })
   registerActivityAttestationIpc({ ipcMain, BrowserWindow, dialog, rendererDevURL: undefined, getOwned: () => activityArm.owned })
-  // Not awaited: the net log took about a second to start, and the server start below does not need it.
-  void startNetLog().catch((error) => logger.warn("failed to start net log", error))
+  dockReady.resolve()
 
   const loadingTask = yield* Effect.gen(function* () {
     logger.log("sidecar connection started", { mode: SIDECAR_MODE })
@@ -489,75 +573,7 @@ const main = Effect.gen(function* () {
       return
     }
 
-    // The child reaches main's Dock handlers through this channel.
-    const dock = yield* Effect.promise(() =>
-      shutdown.startup.acquire(() => startDockChannel({
-        onMessage: (message, reply) => {
-          if (!LinuxWorkspaceRPC.handle(message, reply)) handleDockRPC(message, reply)
-        },
-        onClose: () =>
-          void LinuxWorkspaceRPC.close().catch(() => writeLog("utility", "linux access cleanup failed", {}, "warn")),
-      }), (channel) => { shutdown.dock = channel }, (channel) => channel.close()),
-    )
-    // The app's global reads (providers, models) name no directory, so the server boots a Location for its cwd. In the
-    // home directory that Location watched the whole home and cost about three more seconds of startup; an empty
-    // directory of the app's own boots fast and watches nothing.
-    const cwd = join(app.getPath("userData"), "global")
-    mkdirSync(cwd, { recursive: true })
-    const owned = yield* Effect.promise(() =>
-      shutdown.startup.acquire((signal) => Promise.allSettled([
-        resolveOwnedCli(logger, () => shellEnvReady.then((shellEnv) => shellEnv?.XDG_STATE_HOME), signal),
-        shellEnvReady.then(() => sidecarLaunchEnv(app.getPath("userData"))),
-      ]).then(
-        async ([cli, env]) => {
-          if (cli.status === "rejected") throw cli.reason
-          if (env.status === "rejected") throw env.reason
-          signal.throwIfAborted()
-          const sidecarEnv: Record<string, string | undefined> = { ...env.value, ...dock.env }
-          const uid = process.getuid?.()
-          const sidecar = await startOwnedServe({
-            logger,
-            privateActivityApproval: app.isPackaged,
-            ...(app.isPackaged && process.platform === "linux" && uid && process.geteuid?.() && custody &&
-              sidecarEnv.ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES?.trim() ? {
-                privateActivityHumanID: `desktop-local-uid-${uid}`,
-                privateActivityOwnerID: `desktop-local-uid-${uid}`,
-              } : {}),
-            custody,
-            custodyRequired,
-            command: [cli.value.path],
-            expectedCliVersion: cli.value.expectedVersion,
-            env: sidecarEnv,
-            cwd,
-            write: (stream, message) =>
-              writeLog("server", stream, { message }, stream === "stderr" ? "warn" : "info"),
-            onSpawn: (pid) => {
-              const epoch = {}
-              liveConnection.epoch = epoch
-              liveConnection.pid = pid
-              const stopped = liveOwner.invalidate()
-              trackLive(stopped.then(() => {
-                if (liveConnection.epoch !== epoch || !liveConnection.server) return
-                return liveOwner.setConnection({ mode: "owned", epoch, server: liveConnection.server })
-              }))
-              OmniSmoke.utilityStarted(pid)
-            },
-            onEvent: (name, data) => {
-              if (name === "utility-exit" && (liveConnection.pid === undefined || data.utilityPID === liveConnection.pid)) {
-                liveConnection.epoch = {}
-                trackLive(liveOwner.invalidate())
-              }
-              OmniSmoke.event(name, data)
-            },
-          })
-          return { ...sidecar, cli: cli.value }
-        },
-      ), (resource) => { server = { stop: () => resource.listener.stop() } }, (resource) => {
-        // A late acquisition skips the normal health await below. Observe before stop aborts that startup.
-        const health = resource.health.wait.catch(() => undefined)
-        return resource.listener.stop().finally(() => health)
-      }),
-    )
+    const owned = yield* Effect.promise(() => earlyOwned ?? acquireOwnedSidecar())
 
     if (process.platform === "win32") {
       void wslServers.initialize().catch((error) => logger.error("wsl server initialization failed", error))
@@ -610,9 +626,9 @@ const main = Effect.gen(function* () {
   const windows = restoreMainWindows()
   startup.windowsRestored = true
   if (windows.length) createMenu(menuDeps)
-  // Neither is needed to show a window, and both read the disk or the network while the first one paints. The store
-  // cleanup re-checks each file before it deletes it, so a renderer write that lands meanwhile is kept.
+  // Start maintenance only after the first window can paint. Store cleanup re-checks files changed by the renderer.
   const afterFirstShow = () => {
+    void startNetLog().catch((error) => logger.warn("failed to start net log", error))
     void cleanupOldLogs().catch((error: unknown) => logger.warn("failed to clean old logs", error))
     void cleanupStoreFiles(app.getPath("userData"))
       .then((result) => {
