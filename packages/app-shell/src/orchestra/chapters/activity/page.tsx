@@ -9,6 +9,17 @@ import { tabs, type Tab } from "./reading"
 import { ActivityTrees } from "./trees"
 import "./activity.css"
 
+const tabLabels = {
+  Trees: "orchestra.monitor.tab.trees",
+  Worktrees: "orchestra.monitor.tab.worktrees",
+  Cache: "orchestra.monitor.tab.cache",
+  Docker: "orchestra.monitor.tab.docker",
+  Temporary: "orchestra.monitor.tab.temporary",
+  Logs: "orchestra.monitor.tab.logs",
+  "IN/OUT": "orchestra.monitor.tab.inOut",
+  Quarantine: "orchestra.monitor.tab.quarantine",
+} as const satisfies Record<Tab, string>
+
 const ActivityDisk = lazy(async () => {
   const { ActivityDisk } = await import("./disk")
   return { default: ActivityDisk }
@@ -43,8 +54,11 @@ const ActivityWorktrees = lazy(async () => {
 
 export default function ActivityPage(_props: ChapterPageProps) {
   const language = useLanguage()
-  const [state, setState] = createStore({ tab: "Trees" as Tab, query: "", measureOnMount: false })
+  const [state, setState] = createStore({ tab: "Trees" as Tab, filters: {} as Partial<Record<Tab, string>>, measureOnMount: false })
+  const query = () => state.filters[state.tab] ?? ""
+  const filterLabel = () => language.t("orchestra.monitor.filterInTab", { category: language.t(tabLabels[state.tab]) })
   let panel: HTMLDivElement | undefined
+  let filter: HTMLInputElement | undefined
 
   function readCache() {
     setState({ tab: "Cache", measureOnMount: true })
@@ -86,60 +100,52 @@ export default function ActivityPage(_props: ChapterPageProps) {
                 if (state.tab !== name) setState({ tab: name, measureOnMount: false })
               }}
             >
-              {name}
+              {language.t(tabLabels[name])}
             </button>
           )}
         </For>
       </div>
-      <div class="mx-toolbar">
-        <input
-          class="mx-search"
-          type="search"
-          value={state.query}
-          aria-label={language.t("orchestra.monitor.filter")}
-          placeholder={language.t("orchestra.monitor.filter")}
-          onInput={(event) => setState("query", event.currentTarget.value)}
-        />
-      </div>
       <div ref={panel} id="activity-panel" role="tabpanel" aria-labelledby={`activity-tab-${tabs.indexOf(state.tab)}`} tabindex={0}>
-        <Suspense>
+        <div class="mx-toolbar">
+          <input
+            ref={filter}
+            class="mx-search"
+            type="search"
+            value={query()}
+            aria-label={filterLabel()}
+            placeholder={filterLabel()}
+            onInput={(event) => setState("filters", state.tab, event.currentTarget.value)}
+          />
+          <Show when={query()}>
+            <button type="button" class="mx-btn" onClick={() => {
+              setState("filters", state.tab, "")
+              filter?.focus()
+            }}>
+              {language.t("orchestra.monitor.clearFilter")}
+            </button>
+          </Show>
+        </div>
+        <Suspense fallback={<p class="mx-note" role="status">{language.t("orchestra.monitor.openingTab")}</p>}>
           <Show when={diskRoot()} keyed>
-            {(rootID) => <ActivityDisk rootID={rootID} query={state.query} measureOnMount={state.measureOnMount} />}
+            {(rootID) => <ActivityDisk rootID={rootID} query={query()} measureOnMount={state.measureOnMount} />}
           </Show>
           <Show when={state.tab === "Cache"}>
-            <ActivityExternalCaches query={state.query} />
+            <ActivityExternalCaches query={query()} />
           </Show>
           <Show when={state.tab === "Trees"}>
-            <ActivityTrees query={state.query} onReadCache={readCache} />
+            <ActivityTrees query={query()} onReadCache={readCache} />
           </Show>
-          <Show
-            when={
-              state.tab === "Worktrees" ||
-              state.tab === "Docker" ||
-              state.tab === "Trees" ||
-              state.tab === "IN/OUT" ||
-              state.tab === "Quarantine" ||
-              diskRoot()
-            }
-            fallback={
-              <div class="mx-empty" role="status">
-                <strong>{language.t("orchestra.monitor.collectionUnavailable", { category: state.tab })}</strong>
-                <p>{language.t("orchestra.monitor.collectionPending")}</p>
-              </div>
-            }
-          >
-            <Show when={state.tab === "Worktrees"}>
-              <ActivityWorktrees query={state.query} />
-            </Show>
-            <Show when={state.tab === "Docker"}>
-              <ActivityDocker query={state.query} />
-            </Show>
-            <Show when={state.tab === "IN/OUT"}>
-              <ActivityInOut query={state.query} />
-            </Show>
-            <Show when={state.tab === "Quarantine"}>
-              <ActivityQuarantine query={state.query} />
-            </Show>
+          <Show when={state.tab === "Worktrees"}>
+            <ActivityWorktrees query={query()} />
+          </Show>
+          <Show when={state.tab === "Docker"}>
+            <ActivityDocker query={query()} />
+          </Show>
+          <Show when={state.tab === "IN/OUT"}>
+            <ActivityInOut query={query()} />
+          </Show>
+          <Show when={state.tab === "Quarantine"}>
+            <ActivityQuarantine query={query()} />
           </Show>
         </Suspense>
       </div>

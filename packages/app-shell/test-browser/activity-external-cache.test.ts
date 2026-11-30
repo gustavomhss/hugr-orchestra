@@ -28,6 +28,37 @@ const read = (line: Element) => {
   return button
 }
 
+test("Monitor keeps a separate filter for each tab and tab navigation only reads cached data", async () => {
+  const app = await mount()
+  const filter = () => app.panel().querySelector<HTMLInputElement>('input[type="search"]')!
+  try {
+    app.filter("tree filter")
+    app.select("Cache")
+    expect(filter().value).toBe("")
+    expect(filter().getAttribute("aria-label")).toBe("Filter Cache")
+    ;(await app.call(0, "GET", cachePath)).respond(snapshot())
+    await until("unfiltered cache rows", () => !!row(app.panel(), alpha.name) && !!row(app.panel(), beta.name))
+    app.filter("alpha")
+    expect(row(app.panel(), beta.name)).toBeUndefined()
+
+    app.tabs().find((tab) => text(tab) === "Cache")!.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Home", bubbles: true, cancelable: true }),
+    )
+    expect(filter().value).toBe("tree filter")
+    app.button("Clear filter").click()
+    expect(filter().value).toBe("")
+    expect(document.activeElement).toBe(filter())
+
+    app.select("Cache")
+    expect(filter().value).toBe("alpha")
+    ;(await app.call(1, "GET", cachePath)).respond(snapshot())
+    await until("second cached disk request", () => app.diskCalls.length === 2)
+    expect(app.diskCalls).toEqual(["GET /api/activity/disk", "GET /api/activity/disk"])
+  } finally {
+    app.dispose()
+  }
+})
+
 test("the empty Trees ledger measures the declared cache only on explicit request", async () => {
   const app = await mount()
   try {

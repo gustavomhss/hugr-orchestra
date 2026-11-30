@@ -1,6 +1,6 @@
 # Activity monitor
 
-In the Orchestra window, open **Extensions → Monitor**. The page belongs to the selected server and opens in **Trees**, even when no project is selected. Each other tab loads when you select it.
+In the Orchestra window, open **Extensions → Monitor**. The page belongs to the selected server and opens in **Trees**, even when no project is selected. Each other tab loads when you select it. Every tab keeps its own filter while the page is open. The arrow keys, Home, and End move between tabs.
 
 **Worktrees** reads that server’s registered Git project directories. Only entries
 recorded with the `git_worktree` strategy appear. It lists paths and project IDs;
@@ -75,7 +75,7 @@ When the ledger is empty, **Read cache usage** opens Cache and measures the sele
 
 On Linux Desktop, an owned sidecar with the protected custody service and an isolated executable profile can offer **Stop matching isolated trees…** for a nonempty name filter. The action covers the current sidecar's isolated cohort. A native confirmation shows which members will stop and which will keep running. Cancel leaves both groups running. The action requires a current sidecar and a live custody service. If Omni cannot confirm an exit, Trees reports an uncertain outcome.
 
-Each row shows the executable, recorded owner when available, observed state, root PID, member count and reading age. Expand the executable and select **Read members** to request the PIDs and names from the supervisor. This is an explicit OS inventory query; automatic refresh keeps its last result and age. Membership comes from the supervisor. The monitor uses the binding's observation request, whose timeout leaves the supervisor running. An empty sample can be refreshed while its observation handle is available. Root exit alone does not mean the tree is gone. After root exit, a reading with live members reports **alive**. An empty sample leaves the state **unknown** because the observation does not confirm that the supervisor retired the tree.
+Each row shows the executable, recorded owner when available, observed state, root PID, member count and reading age. Select **Read members** in the row to open its details and request the PIDs and names from the supervisor. This is an explicit OS inventory query; automatic refresh keeps its last result and age. Membership comes from the supervisor. The monitor uses the binding's observation request, whose timeout leaves the supervisor running. An empty sample can be refreshed while its observation handle is available. Root exit alone does not mean the tree is gone. After root exit, a reading with live members reports **alive**. An empty sample leaves the state **unknown** because the observation does not confirm that the supervisor retired the tree.
 
 Expanding a row shows **Hypothesis: insufficient** and **Reachability: unread** while these measurements are unavailable. Expanding alone does not read members; use **Read members** for that explicit request.
 
@@ -224,6 +224,6 @@ Owner stays empty, Unique stays **not collapsed** and Use check stays **unproved
 
 ### External caches
 
-Set `ORCHESTRA_ACTIVITY_EXTERNAL_CACHES` on the server host before launching Orchestra to declare up to 16 local cache directories. Use a JSON array with a `name` and an absolute `directory` per entry. For example, `[{"name":"Build cache","directory":"/srv/tooling/build-cache"}]` declares one dedicated cache directory. An unset or invalid declaration shows the external inventory as unavailable. Use `[]` to declare an empty inventory.
+Set `ORCHESTRA_ACTIVITY_EXTERNAL_CACHES` on the server host before launching Orchestra to declare up to 16 local cache directories. Use a JSON array with a `name` and an absolute `directory` per entry. For example, `[{"name":"Build cache","directory":"/srv/tooling/build-cache"}]` declares one dedicated cache directory. An unset or invalid declaration shows that the server needs a valid external cache configuration. Use `[]` to declare an empty inventory.
 
 The Cache tab shows each declared name with an unread size until you select **Read disk usage** for that cache. Each reading measures only the selected directory. A partial attempt preserves the last complete logical size and its original age. Unique space is uncollapsed, and use remains unproved.

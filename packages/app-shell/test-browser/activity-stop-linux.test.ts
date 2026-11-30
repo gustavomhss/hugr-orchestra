@@ -121,20 +121,20 @@ test("Linux Stop appears only after a live unsuspended single-member read", asyn
     const selected = app.host.querySelector<HTMLDetailsElement>("tbody details")!
     selected.querySelector("summary")!.click()
     expect(button(selected, "Stop members…")).toBeUndefined()
-    button(selected, "Read members")!.click()
+    button(selected.closest("tr")!, "Read members")!.click()
     ;(await app.call(1, `/api/activity/${encodeURIComponent(recordID)}/inspection`)).respond(inspected)
     await until("Stop is available after native control read", () => !!button(selected, "Stop members…"))
     expect(reads).toEqual([recordID])
     expect(stops).toEqual([])
 
     next = "resume"
-    button(selected, "Read members")!.click()
+    button(selected.closest("tr")!, "Read members")!.click()
     ;(await app.call(2, `/api/activity/${encodeURIComponent(recordID)}/inspection`)).respond(inspected)
     await until("suspended control read", () => reads.length === 2)
     expect(button(selected, "Stop members…")).toBeUndefined()
 
     next = "suspend"
-    button(selected, "Read members")!.click()
+    button(selected.closest("tr")!, "Read members")!.click()
     ;(await app.call(3, `/api/activity/${encodeURIComponent(recordID)}/inspection`)).respond(inspected)
     await until("unsuspended control restored", () => !!button(selected, "Stop members…"))
     button(selected, "Stop members…")!.click()

@@ -194,8 +194,11 @@ for (const labels of cases) {
       expect(text(details[0]!)).toContain(labels.reachability)
       expect(text(app.host)).not.toMatch(/\b(leak|cache|allocator|alocador)\b/i)
 
-      const read = [...details[0]!.querySelectorAll("button")].find((button) => text(button) === labels.read)!
+      const read = [...rows()[0]!.querySelectorAll("button")].find((button) => text(button) === labels.read)!
+      expect(read.closest("details")).toBeNull()
+      details[0]!.open = false
       read.click()
+      expect(details[0]!.open).toBe(true)
       ;(await app.call(before, `/api/activity/${encodeURIComponent(recordID)}/inspection`)).respond(inspected)
       await until("member reading", () => text(details[0]!).includes("fixture-member"))
       expect(text(details[0]!)).toContain("omni.processes")
@@ -357,7 +360,7 @@ test("the selected Linux member offers suspend and resume after the manual read"
     selected!.querySelector("summary")!.click()
     expect(reads).toEqual([])
     expect(button(selected!, "Suspend member…")).toBeUndefined()
-    button(selected!, "Read members")!.click()
+    button(selected!.closest("tr")!, "Read members")!.click()
     ;(await app.call(1, `/api/activity/${encodeURIComponent(recordID)}/inspection`)).respond(inspected)
     await until("selected member ready", () => !!button(selected!, "Suspend member…"))
     expect(reads).toEqual([recordID])

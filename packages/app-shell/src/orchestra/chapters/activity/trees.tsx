@@ -64,7 +64,7 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
         [row.executable, row.owner, String(row.pid), ...(row.members?.map((member) => member.name ?? "") ?? [])].some(
           (value) => value.toLowerCase().includes(needle),
         ),
-      ) ?? []
+      ).sort((left, right) => Number(right.state === "alive") - Number(left.state === "alive") || right.startedAt - left.startedAt) ?? []
     )
   })
   const stateKeys = {
@@ -289,6 +289,7 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
           )}
         </Show>
       </div>
+      <p class="mx-note">{language.t("orchestra.monitor.processCoverage")}</p>
       <Show
         when={state.snapshot}
         fallback={
@@ -334,14 +335,6 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
                       <td>
                         <details>
                           <summary>{row.executable}</summary>
-                          <button
-                            type="button"
-                            class="mx-btn"
-                            disabled={state.busy || state.stopping}
-                            onClick={() => void readMembers(row.recordID)}
-                          >
-                            {language.t("orchestra.monitor.inspect")}
-                          </button>
                           <Show when={platform.stopActivityTree && stopScope() && row.supervisorID && row.members?.length &&
                             row.state === "alive" && !row.inspectionFailed &&
                             (platform.os !== "linux" || memberControl(row)?.state?.next === "suspend")}>
@@ -403,7 +396,27 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
                       <td>
                         <code>{row.supervisorID ?? language.t("orchestra.monitor.unread")}</code>
                       </td>
-                      <td>{row.members === undefined ? language.t("orchestra.monitor.unread") : row.members.length}</td>
+                      <td>
+                        <div class="activity-member-reading">
+                          <Show when={row.members !== undefined}>
+                            <span>{row.members?.length}</span>
+                          </Show>
+                          <Show when={row.supervisorID} fallback={language.t("orchestra.monitor.noSupervisorReading")}>
+                            <button
+                              type="button"
+                              class="mx-btn"
+                              disabled={state.busy || state.stopping}
+                              onClick={(event) => {
+                                const details = event.currentTarget.closest("tr")?.querySelector("details")
+                                if (details) details.open = true
+                                void readMembers(row.recordID)
+                              }}
+                            >
+                              {language.t("orchestra.monitor.inspect")}
+                            </button>
+                          </Show>
+                        </div>
+                      </td>
                       <td>
                         <Show when={row.footprint} fallback={language.t("orchestra.monitor.unread")}>
                           {(footprint) => (
@@ -438,7 +451,6 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
           </div>
         </Show>
       </Show>
-      <p class="mx-note">{language.t("orchestra.monitor.processCoverage")}</p>
       <p class="mx-note">{language.t("orchestra.monitor.rssAccounting")}</p>
       <p class="mx-note">{language.t("orchestra.monitor.inspectionHint")}</p>
       <p class="mx-note">{language.t("orchestra.monitor.pressureUnread")}</p>
