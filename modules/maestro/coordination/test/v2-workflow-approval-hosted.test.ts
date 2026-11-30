@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test"
 import { unlinkSync, writeFileSync } from "node:fs"
-import { readFile, unlink, writeFile } from "node:fs/promises"
+import { readFile, rm, unlink, writeFile } from "node:fs/promises"
 import { Database } from "bun:sqlite"
 import path from "node:path"
 import { Effect, Exit, Tracer } from "effect"
@@ -389,4 +389,138 @@ test.skipIf(process.platform !== "linux")("native approval excludes SQLite publi
     expect(yield* fixture.present).toEqual(rendered)
     expect(yield* fixture.records).toEqual(previous)
   }), { realPublication: true }))
+})
+
+
+test.skipIf(process.platform !== "linux")("native approval rechecks guard, clean checkout, HEAD, tree and same-output Git order after the final signed lookup at first use and replay", () => {
+  expectSpawn(import.meta.path)
+  return Effect.runPromise(Effect.forEach(
+    ["source", "atlas-tracked", "atlas-untracked", "order", "head", "tree", "guard"] as const,
+    (drift) => withHostedApproval((fixture) => Effect.gen(function* () {
+      const source = path.join(fixture.directory, "source.ts")
+      const memory = path.join(fixture.directory, ".atlas", "memory.jsonl")
+      const untracked = path.join(fixture.directory, ".atlas", "orientation.jsonl")
+      const config = path.join(fixture.directory, ".git", "config")
+      const index = path.join(fixture.directory, ".git", "index")
+      const ref = path.join(fixture.directory, ".git", yield* fixture.command("symbolic-ref", "HEAD"))
+      const guard = path.join(fixture.directory, ".git", "objects", fixture.base.slice(0, 2), fixture.base.slice(2))
+      const before = yield* Effect.promise(async () => ({
+        source: await readFile(source), memory: await readFile(memory), config: await readFile(config),
+        index: await readFile(index), ref: await readFile(ref), guard: await readFile(guard),
+        receipt: await readFile(fixture.receiptFile),
+      }))
+      const sourceDrift = "export const source = 200\n"
+      const memoryDrift = '{}\n{"note":"late tracked Atlas drift"}\n'
+      const untrackedDrift = '{"note":"late untracked Atlas drift"}\n'
+      const order = yield* fixture.command("diff", "--name-status", fixture.base, fixture.head)
+      const orderFile = path.join(fixture.receipts, "late-same-order")
+      yield* Effect.promise(() => writeFile(orderFile, "source.ts\ntest.ts\n"))
+      yield* fixture.command("config", "diff.orderFile", orderFile)
+      const changedConfig = yield* Effect.promise(() => readFile(config))
+      yield* Effect.promise(() => writeFile(config, before.config))
+      // Prepare actual committed alternatives without moving HEAD during any authenticated review read.
+      const committed = yield* Effect.gen(function* () {
+        if (drift !== "tree") return { tree: fixture.tree, index: before.index }
+        yield* Effect.promise(() => writeFile(source, sourceDrift))
+        yield* fixture.command("add", "--", "source.ts")
+        const tree = yield* fixture.command("write-tree")
+        const stagedIndex = yield* Effect.promise(() => readFile(index))
+        yield* Effect.promise(async () => {
+          await writeFile(source, before.source)
+          await writeFile(index, before.index)
+        })
+        expect(tree).not.toBe(fixture.tree)
+        return { tree, index: stagedIndex }
+      })
+      const changedHead = drift === "head" || drift === "tree"
+        ? yield* fixture.command("commit-tree", committed.tree, "-p", fixture.head, "-m", `late ${drift} control`)
+        : fixture.head
+      if (drift === "head" || drift === "tree") expect(changedHead).not.toBe(fixture.head)
+      const approvingReview = yield* MaestroReviewRecords.findReview(fixture.services, fixture.sessionID, fixture.validationRecordID)
+      expect(approvingReview).toMatchObject({ verdict: "APPROVE", hostedChecksDigest: fixture.exactDigest })
+      const mutate = () => {
+        if (drift === "source") return writeFileSync(source, sourceDrift)
+        if (drift === "atlas-tracked") return writeFileSync(memory, memoryDrift)
+        if (drift === "atlas-untracked") return writeFileSync(untracked, untrackedDrift)
+        if (drift === "order") return writeFileSync(config, changedConfig)
+        if (drift === "guard") return unlinkSync(guard)
+        writeFileSync(ref, `${changedHead}\n`)
+        if (drift !== "tree") return
+        writeFileSync(source, sourceDrift)
+        writeFileSync(index, committed.index)
+      }
+      const refuse = (presentationCount: number) => Effect.gen(function* () {
+        const previous = yield* fixture.records
+        expect(previous).toHaveLength(presentationCount)
+        const lookedUp: unknown[] = []
+        const tracer = Tracer.make({ span: (options) => new class extends Tracer.NativeSpan {
+          override end(time: bigint, exit: Exit.Exit<unknown, unknown>) {
+            super.end(time, exit)
+            if (this.name !== "MaestroReviewRecords.findReview" || !Exit.isSuccess(exit)) return
+            lookedUp.push(exit.value)
+            // All mutation bytes become visible only after the third real signed APPROVE has finished authenticating.
+            if (lookedUp.length === 3) mutate()
+          }
+        }(options) })
+        const reason = drift === "order" ? "WORKFLOW_GIT_ORDER_CHANGED"
+          : drift === "guard" ? "WORKFLOW_GUARD_BASE_UNAVAILABLE"
+          : drift === "head" || drift === "tree" ? "WORKFLOW_APPROVAL_WORKTREE_HEAD_CHANGED"
+          : "WORKFLOW_APPROVAL_WORKTREE_DIRTY"
+        expect((yield* Effect.flip(fixture.present.pipe(Effect.withTracer(tracer)))).message).toContain(reason)
+        expect(lookedUp).toEqual(Array.from({ length: 3 }, () => approvingReview))
+        expect(yield* fixture.records).toEqual(previous)
+        expect(yield* GovernanceRecordsV2.readValidation(fixture.services.db, fixture.validationRecordID)).toEqual(fixture.validation)
+        expect(yield* Effect.promise(() => readFile(fixture.receiptFile))).toEqual(before.receipt)
+        expect(yield* fixture.command("rev-parse", "HEAD")).toBe(changedHead)
+        expect(yield* fixture.command("rev-parse", "HEAD^{tree}")).toBe(committed.tree)
+        expect(yield* fixture.command("status", "--porcelain=v1", "--untracked-files=all")).toBe(
+          drift === "source" ? "M source.ts" : drift === "atlas-tracked" ? "M .atlas/memory.jsonl"
+            : drift === "atlas-untracked" ? "?? .atlas/orientation.jsonl" : "",
+        )
+        expect(yield* fixture.command("config", "--get", "diff.orderFile")).toBe(drift === "order" ? orderFile : "/dev/null")
+        if (drift === "order")
+          expect(yield* fixture.command("diff", "--name-status", fixture.base, fixture.head)).toBe(order)
+        expect(yield* Effect.promise(() => Bun.file(guard).exists())).toBe(drift !== "guard")
+        if (drift === "source" || drift === "tree")
+          expect(yield* Effect.promise(() => readFile(source, "utf8"))).toBe(sourceDrift)
+        if (drift === "atlas-tracked")
+          expect(yield* Effect.promise(() => readFile(memory, "utf8"))).toBe(memoryDrift)
+        if (drift === "atlas-untracked")
+          expect(yield* Effect.promise(() => readFile(untracked, "utf8"))).toBe(untrackedDrift)
+        yield* Effect.promise(async () => {
+          await writeFile(source, before.source)
+          await writeFile(memory, before.memory)
+          await writeFile(config, before.config)
+          await writeFile(index, before.index)
+          await writeFile(ref, before.ref)
+          await writeFile(guard, before.guard)
+          await rm(untracked, { force: true })
+        })
+        expect(yield* Effect.promise(async () => ({
+          source: await readFile(source), memory: await readFile(memory), config: await readFile(config),
+          index: await readFile(index), ref: await readFile(ref), guard: await readFile(guard),
+          receipt: await readFile(fixture.receiptFile),
+        }))).toEqual(before)
+        expect(yield* Effect.promise(() => Bun.file(untracked).exists())).toBe(false)
+        expect(yield* fixture.command("cat-file", "-t", fixture.base)).toBe("commit")
+        expect(yield* fixture.command("rev-parse", "HEAD")).toBe(fixture.head)
+        expect(yield* fixture.command("rev-parse", "HEAD^{tree}")).toBe(fixture.tree)
+        expect(yield* fixture.command("status", "--porcelain=v1", "--untracked-files=all")).toBe("")
+        expect(yield* fixture.command("config", "--get", "diff.orderFile")).toBe("/dev/null")
+        expect(yield* fixture.command("diff", "--name-status", fixture.base, fixture.head)).toBe(order)
+        expect(yield* GovernanceEvidenceV2.current(fixture.git, fixture.directory)).toEqual(fixture.current)
+        expect(yield* MaestroReviewRecords.findReview(fixture.services, fixture.sessionID, fixture.validationRecordID)).toEqual(approvingReview)
+        expect(yield* fixture.records).toEqual(previous)
+      })
+      yield* refuse(0)
+      const rendered = yield* fixture.present
+      expect(rendered.content).toEqual([{ type: "text", text: expect.stringContaining("Maestro plan approval") }])
+      const presented = yield* fixture.records
+      expect(presented).toHaveLength(1)
+      yield* refuse(1)
+      expect(yield* fixture.present).toEqual(rendered)
+      expect(yield* fixture.records).toEqual(presented)
+    })),
+    { concurrency: 1, discard: true },
+  ))
 })
