@@ -41,10 +41,13 @@ export default defineConfig({
     },
     build: {
       rollupOptions: {
-        input: { index: "src/main/index.ts" },
+        input: { index: "src/main/index.ts", "cli-digest-worker": "src/main/cli-digest-worker.ts" },
         // Keep this identical to electron-vite's Node 20.11+ shim. Its regex insertion can
         // corrupt bundled TypeScript, while a Rollup banner places the shim safely.
         output: {
+          entryFileNames: (chunk) => chunk.name === "cli-digest-worker" ? "[name].mjs" : "[name].js",
+          chunkFileNames: (chunk) => chunk.name === "cli-artifact-integrity" ? "chunks/[name].mjs" : "chunks/[name]-[hash].js",
+          manualChunks: { "cli-artifact-integrity": ["src/main/cli-artifact-integrity.ts"] },
           banner: `
 // -- CommonJS Shims --
 import __cjs_mod__ from 'node:module';
@@ -54,8 +57,12 @@ const require = __cjs_mod__.createRequire(import.meta.url);
 `,
         },
       },
-      // core ships TypeScript sources, which Node will not load from node_modules: bundle it (its omni loader).
-      externalizeDeps: { include: [nodePtyPkg], exclude: ["@orchestra/core"] },
+      // Bundle core's TypeScript. On macOS also tree-shake Effect so the main process
+      // loads only its used modules from the packaged archive.
+      externalizeDeps: {
+        include: [nodePtyPkg],
+        exclude: process.platform === "darwin" ? ["@orchestra/core", "effect"] : ["@orchestra/core"],
+      },
     },
     plugins: [
       {

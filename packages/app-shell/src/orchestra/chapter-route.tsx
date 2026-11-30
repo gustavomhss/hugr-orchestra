@@ -101,10 +101,10 @@ export function OrchestraChapterRoute() {
               {language.t("orchestra.shell.wip.page")}
             </p>
           </Show>
-          {/* The selected profile comes from async storage. Until it has loaded, "no profile" is not yet true. */}
+          {/* Wait for the persisted selection so the first read uses the correct server. */}
           <Show when={layout.ready()}>
             <Show
-              when={owner()}
+              when={params.chapter !== "activity" && owner()}
               keyed
               fallback={
                 <Show
@@ -118,11 +118,19 @@ export function OrchestraChapterRoute() {
                 >
                   {(conn) => (
                     <ServerSDKProvider server={() => conn}>
-                      <ServerSyncProvider server={() => conn}>
-                        <ChapterBoundary chapter={params.chapter}>
+                      <ChapterBoundary chapter={params.chapter}>
+                        <Show
+                          when={params.chapter === "activity"}
+                          fallback={
+                            <ServerSyncProvider server={() => conn}>
+                              <Dynamic component={page()} server={conn} directory="" />
+                            </ServerSyncProvider>
+                          }
+                        >
+                          {/* Monitor reads the server ledger through the SDK. It never needs project sync or models. */}
                           <Dynamic component={page()} server={conn} directory="" />
-                        </ChapterBoundary>
-                      </ServerSyncProvider>
+                        </Show>
+                      </ChapterBoundary>
                     </ServerSDKProvider>
                   )}
                 </Show>

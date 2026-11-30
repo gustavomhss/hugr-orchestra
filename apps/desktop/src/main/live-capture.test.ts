@@ -1,17 +1,23 @@
 import { expect, test } from "bun:test"
+import { join } from "node:path"
 import { mockElectron } from "./electron-mock.fixture"
 
 test.each(["load", "configure", "media", "restart"])("aborting capture during %s destroys its window", async (stage) => {
   const entered = Promise.withResolvers<void>()
   const release = Promise.withResolvers<void>()
   const restart = Promise.withResolvers<void>()
+  const appRoot = join(import.meta.dir, "capture-app-fixture")
   const state = { destroyed: false, started: 0, delivered: 0, restarts: 0 }
+  let preload: string | undefined
   const listeners = new Map<string, (...args: unknown[]) => unknown>()
   const hold = async () => {
     entered.resolve()
     await release.promise
   }
   class CaptureWindow {
+    constructor(options: { webPreferences: { preload: string } }) {
+      preload = options.webPreferences.preload
+    }
     webContents = {
       setWindowOpenHandler: () => undefined,
       on: () => undefined,
@@ -36,6 +42,7 @@ test.each(["load", "configure", "media", "restart"])("aborting capture during %s
     destroy() { state.destroyed = true }
   }
   mockElectron({
+    app: { getAppPath: () => appRoot },
     BrowserWindow: CaptureWindow,
     session: {
       fromPartition: () => ({
@@ -55,6 +62,7 @@ test.each(["load", "configure", "media", "restart"])("aborting capture during %s
   }, { microphone: true, systemAudio: false }, attempt.signal)
   try {
     await entered.promise
+    expect(preload).toBe(join(appRoot, "out", "preload", "live-capture.js"))
     const restarting = stage === "restart" ? listeners.get("live-capture:restart")?.() : undefined
     attempt.abort()
     if (stage === "restart") {

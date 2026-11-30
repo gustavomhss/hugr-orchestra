@@ -58,8 +58,7 @@ import { errorMessage } from "@/pages/layout/helpers"
 
 import { OrchestraChapterRoute } from "@/orchestra/chapter-route"
 
-// The session and home pages are separate chunks so the entry script parses less before the first paint. A host
-// calls preloadAppRoutes() while it is still waiting for its server, so the route renders without a Suspense pause.
+// The session, draft, and home pages are separate chunks. Desktop can preload the restored page while its server starts.
 const SessionPage = lazy(() => import("@/pages/session").then((module) => ({ default: module.SessionPage })))
 const SessionRouteErrorBoundary = lazy(() =>
   import("@/pages/session").then((module) => ({ default: module.SessionRouteErrorBoundary })),
@@ -70,12 +69,20 @@ const TargetSessionRouteContent = lazy(() =>
 const NewHome = lazy(() => import("@/pages/home").then((module) => ({ default: module.NewHome })))
 const NewSession = lazy(() => import("@/pages/new-session"))
 
-export function preloadAppRoutes() {
-  return Promise.all(
-    [SessionPage, SessionRouteErrorBoundary, TargetSessionRouteContent, NewHome, NewSession].map((route) =>
-      route.preload(),
-    ),
-  )
+const sessionRoutes = [SessionPage, SessionRouteErrorBoundary, TargetSessionRouteContent]
+
+function initialAppRoutes(url: string) {
+  const path = url.split(/[?#]/, 1)[0]!.replace(/\/+$/, "")
+  if (path === "") return [NewHome]
+  if (path === "/new-session") return [NewSession]
+  if (path.startsWith("/orchestra/")) return []
+  if (/^\/(?:[^/]+(?:\/session(?:\/[^/]+)?)?|server\/[^/]+\/session\/[^/]+)$/.test(path)) return sessionRoutes
+  return []
+}
+
+export function preloadAppRoutes(initialUrl?: string) {
+  const routes = initialUrl === undefined ? [...sessionRoutes, NewHome, NewSession] : initialAppRoutes(initialUrl)
+  return Promise.all(routes.map((route) => route.preload()))
 }
 
 const SessionRoute = () => {
@@ -460,7 +467,7 @@ export function AppBaseProviders(
 }
 
 function ConnectionGate(
-  props: ParentProps<{ disableHealthCheck?: boolean; checkedServer?: ServerConnection.Key; startup?: Promise<void> }>,
+  props: ParentProps<{ disableHealthCheck?: boolean; checkedServer?: ServerConnection.Key }>,
 ) {
   const server = useServer()
   const checkServerHealth = useCheckServerHealth()
@@ -497,18 +504,6 @@ function ConnectionGate(
   const checking = createMemo(
     () => checkMode() === "blocking" && ["unresolved", "pending"].includes(startupHealthCheck.state),
   )
-  const [startup] = createResource(async () => {
-    if (!props.startup) return true
-    await props.startup.catch((error) => {
-      console.error("[startup] startup gate failed", error)
-    })
-    return true
-  })
-  const startupChecking = createMemo(
-    () => startupHealthCheck.latest === true && ["unresolved", "pending"].includes(startup.state),
-  )
-  const loading = createMemo(() => checking() || startupChecking())
-
   return (
     <>
       <Show when={!checking()}>
@@ -530,7 +525,7 @@ function ConnectionGate(
           {props.children}
         </Show>
       </Show>
-      <Show when={loading()}>
+      <Show when={checking()}>
         <div class="fixed inset-0 z-[9999] bg-background-base" data-tauri-drag-region data-app-loading />
       </Show>
     </>
@@ -555,7 +550,6 @@ export function AppInterface(props: {
   disableHealthCheck?: boolean
   /** A server the host already saw healthy; the first connection check skips it. */
   checkedServer?: ServerConnection.Key
-  startup?: Promise<void>
   serverScoped?: JSX.Element
 }) {
   // The visual new layout lives in the router root so it remains mounted across
@@ -585,7 +579,6 @@ export function AppInterface(props: {
           <ConnectionGate
             disableHealthCheck={props.disableHealthCheck}
             checkedServer={props.checkedServer}
-            startup={props.startup}
           >
             <Dynamic
               component={props.router ?? Router}

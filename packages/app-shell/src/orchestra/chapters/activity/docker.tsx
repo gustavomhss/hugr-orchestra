@@ -102,6 +102,9 @@ export function ActivityDocker(props: { query: string }) {
                     : "orchestra.monitor.filterMiss",
               )}
             </strong>
+            <Show when={!inventory() && !snapshot()?.attempt}>
+              <p>{language.t("orchestra.monitor.dockerReadHint")}</p>
+            </Show>
             <p>{language.t("orchestra.monitor.dockerAge", { age: inventoryAge() })}</p>
           </div>
         }

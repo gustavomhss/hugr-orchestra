@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from "bun:test"
 import { createHash } from "node:crypto"
-import { copyFile, mkdir, mkdtemp, rm, symlink, writeFile } from "node:fs/promises"
+import { copyFile, mkdir, mkdtemp, open, rm, symlink, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { cliTreeSitterTarget, copyCliTreeSitter, nativeCliTarget, readCliManifest, verifyCliArtifact } from "./cli-artifacts"
@@ -12,10 +12,9 @@ afterEach(async () => {
   await Promise.all(roots.splice(0).map((root) => rm(root, { recursive: true, force: true })))
 })
 
-async function fixture() {
+async function fixture(bytes = Buffer.from("owned executable bytes")) {
   const root = await mkdtemp(join(tmpdir(), "orchestra-artifact-test-"))
   roots.push(root)
-  const bytes = Buffer.from("owned executable bytes")
   const manifest = {
     schema: 1 as const,
     version: "1.18.27",
@@ -41,10 +40,12 @@ test("owned manifest verifies real bytes and version", async () => {
   })
 })
 
-test("owned manifest rejects tampered cache bytes on every call", async () => {
-  const input = await fixture()
+test("owned manifest rechecks bytes beyond the first hash buffer", async () => {
+  const size = 2 * 1024 * 1024 + 31
+  const input = await fixture(Buffer.alloc(size, 42))
   await verifyCliArtifact(input.root, "linux-x64-baseline")
-  await writeFile(join(input.root, input.manifest.artifacts[0]!.file), "foreign executable")
+  const file = await open(join(input.root, input.manifest.artifacts[0]!.file), "r+")
+  await file.write(Buffer.from([43]), 0, 1, size - 1).finally(() => file.close())
   await expect(verifyCliArtifact(input.root, "linux-x64-baseline")).rejects.toThrow("digest")
 })
 

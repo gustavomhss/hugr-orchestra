@@ -1,7 +1,7 @@
 export * as ClaudeCodeSDK from "./sdk"
 
 import { Context, Layer } from "effect"
-import { query, type SDKMessage } from "@anthropic-ai/claude-agent-sdk"
+import type { query, SDKMessage } from "@anthropic-ai/claude-agent-sdk"
 import { LayerNode } from "@orchestra/core/effect/layer-node"
 import { spawn } from "node:child_process"
 import { ClaudeCodeExecutable } from "./executable"
@@ -95,11 +95,16 @@ export function processLifetime(options: QueryOptions & { systemPrompt: Preset }
 
 /** The Claude Agent SDK entry point, behind a service so tests can script a session. */
 export interface Interface {
-  readonly query: typeof query
+  readonly query: (input: Parameters<typeof query>[0]) => ReturnType<typeof query> | Promise<ReturnType<typeof query>>
 }
 
 export class Service extends Context.Service<Service, Interface>()("@orchestra/ClaudeCodeSDK") {}
 
-export const layer = Layer.succeed(Service, Service.of({ query }))
+export const layer = Layer.succeed(Service, Service.of({
+  query: async (input) => {
+    const { query } = await import("@anthropic-ai/claude-agent-sdk")
+    return query(input)
+  },
+}))
 
 export const node = LayerNode.make({ service: Service, layer, deps: [] })

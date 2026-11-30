@@ -386,9 +386,11 @@ function LoadingSplash() {
 }
 
 function DesktopRoot(props: { windowState: DesktopWindowState }) {
-  // The first route's chunks download while main is still starting the server, not after it answers.
-  void preloadAppRoutes().catch((error) => console.warn("[startup] route preload failed", error))
   const platform = createPlatform(props.windowState)
+  // Warm the restored page while main starts the local server.
+  void preloadAppRoutes(getLastActiveUrl(platform.windowID ?? "browser")).catch((error) =>
+    console.warn("[startup] route preload failed", error),
+  )
   const loadLocale = async () => {
     const current = await platform.storage?.("orchestra.global.dat").getItem("language")
     const legacy = current ? undefined : await platform.storage?.().getItem("language.v1")
@@ -401,7 +403,7 @@ function DesktopRoot(props: { windowState: DesktopWindowState }) {
     return next satisfies Locale
   }
 
-  // Fetch sidecar credentials (available immediately, before health check)
+  // Main releases credentials after the owned sidecar is healthy.
   const [sidecar] = createResource(() => window.api.awaitInitialization())
 
   const [defaultServer] = createResource(() => platform.getDefaultServer?.())
@@ -427,7 +429,6 @@ function DesktopRoot(props: { windowState: DesktopWindowState }) {
   const router = (props: BaseRouterProps) => (
     <DesktopMemoryRouter {...props} windowID={platform.windowID ?? "browser"} />
   )
-  const onboarding = Promise.withResolvers<void>()
 
   function Inner() {
     const language = useLanguage()
@@ -497,13 +498,7 @@ function DesktopRoot(props: { windowState: DesktopWindowState }) {
               servers={servers()}
               checkedServer={checkedLocalServer(initializationData(sidecar, !!recovery()), !!recovery())}
               router={router}
-              startup={onboarding.promise}
-              serverScoped={
-                <DesktopFirstLaunchOnboarding
-                  initialUrl={getLastActiveUrl(platform.windowID ?? "browser")}
-                  onLoaded={onboarding.resolve}
-                />
-              }
+              serverScoped={<DesktopFirstLaunchOnboarding initialUrl={getLastActiveUrl(platform.windowID ?? "browser")} />}
             >
               <Inner />
             </AppInterface>

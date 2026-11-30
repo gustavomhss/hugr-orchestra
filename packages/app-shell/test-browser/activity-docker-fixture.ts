@@ -9,20 +9,12 @@ import { render } from "solid-js/web"
 import { isolatedSolid } from "./orchestra/integrations-solid.fixture"
 
 const load = isolatedSolid("activity-docker")
-const sdkContext = createContext<Accessor<Pick<ServerSDK, "orchestra" | "ready">>>()
-const serverContext = createContext<Accessor<ServerConnection.Any | undefined>>()
+const sdkContext = createContext<Accessor<Pick<ServerSDK, "orchestra" | "ready" | "server">>>()
 mock.module(Bun.resolveSync("@/context/server-sdk", import.meta.dir) + "?activity-docker", () => ({
   useServerSDK: () => {
     const sdk = useContext(sdkContext)
     if (!sdk) throw new Error("Activity fixture SDK missing")
     return sdk
-  },
-}))
-mock.module(Bun.resolveSync("@/context/server", import.meta.dir) + "?activity-docker", () => ({
-  useServer: () => {
-    const current = useContext(serverContext)
-    if (!current) throw new Error("Activity fixture server missing")
-    return { get current() { return current() } }
   },
 }))
 export const cachePath = "/api/activity/docker"
@@ -111,7 +103,6 @@ export async function mount(initialLocale: Locale = "en") {
   const host = document.body.appendChild(document.createElement("div"))
   const calls: ReturnType<typeof intercepted>[] = []
   const unexpected: string[] = []
-  let treesRead = false
   const transport = Object.assign(
     (input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) => {
       const request = new Request(input, init)
@@ -125,8 +116,7 @@ export async function mount(initialLocale: Locale = "en") {
         calls.push(call)
         return call.response
       }
-      if (pathname === "/api/activity" && request.method === "GET" && !treesRead) {
-        treesRead = true
+      if (pathname === "/api/activity" && request.method === "GET") {
         return Promise.resolve(
           Response.json({
             instanceID: "trees",
@@ -135,6 +125,7 @@ export async function mount(initialLocale: Locale = "en") {
             coverage: "server-pipe-spawns",
             retired: 0,
             records: [],
+            cpu: { source: "node.os.cpus", percent: 50, windowMs: 350, sampledAt: 3_000 },
           }),
         )
       }
@@ -146,7 +137,7 @@ export async function mount(initialLocale: Locale = "en") {
   const server = (name: string) => {
     const connection: ServerConnection.Any = { type: "http", http: { url: "http://" + name + ".test" } }
     return {
-      connection,
+      server: connection,
       ready: Promise.resolve(),
       orchestra: Orchestra.make({ baseUrl: connection.http.url, fetch: transport }),
     }
@@ -164,16 +155,11 @@ export async function mount(initialLocale: Locale = "en") {
               return createComponent(sdkContext.Provider, {
                 value: active,
                 get children() {
-                  return createComponent(serverContext.Provider, {
-                    value: () => active().connection,
-                    get children() {
-                      return createComponent(ActivityPage, {
-                        get server() {
-                          return active().connection
-                        },
-                        directory: "/fixture",
-                      })
+                  return createComponent(ActivityPage, {
+                    get server() {
+                      return active().server
                     },
+                    directory: "/fixture",
                   })
                 },
               })
@@ -197,10 +183,12 @@ export async function mount(initialLocale: Locale = "en") {
     panel,
     tabs,
     switchServer: (name: string) => setActive(server(name)),
-    select(name: string) {
+    async select(name: "Docker" | "IN/OUT" | "Quarantine") {
       const tab = tabs().find((item) => item.textContent?.trim() === name)
       if (!tab) throw new Error("Activity tab missing: " + name)
       tab.click()
+      const control = name === "Quarantine" ? '[role="status"]' : "button"
+      await until(name + " panel mounted", () => panel().querySelector(control) !== null)
     },
     button(label: string) {
       const buttons = [...panel().querySelectorAll<HTMLButtonElement>("button")]
