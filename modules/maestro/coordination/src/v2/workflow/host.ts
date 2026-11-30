@@ -120,6 +120,7 @@ const layer = Layer.effect(
       bound: Bound,
       use: (placement: {
         readonly relay: Relay.Interface
+        readonly publication: RelayWorkflowBinding.PublicationPort
         readonly revalidate: Effect.Effect<Effect.Success<ReturnType<typeof RelayWorkflowBinding.revalidate>>, RelayWorkflowBinding.Held>
         readonly verifyGit: Effect.Effect<void, RelayWorkflowBinding.Held>
         readonly verifyIndex: (initialize?: boolean) => Effect.Effect<void, RelayWorkflowBinding.Held>
@@ -207,6 +208,7 @@ const layer = Layer.effect(
             )
           return yield* use({
             relay,
+            publication: port,
             verifyGit,
             verifyIndex,
             revalidate: RelayWorkflowBinding.revalidate(port, bound.binding.definition).pipe(
@@ -372,18 +374,24 @@ const layer = Layer.effect(
                   ...(packet ? {
                     skipJudgesAfterFailedCommand: true,
                     blockingJudgeBaseRef: packet.baseSHA,
-                    withBlockingJudge: (invoke) => WorkflowReceiptCustody.hold(placement.host.directory,
-                      Effect.gen(function* () {
-                        // Re-read the native approval in a single transaction. The wider checkout/receipt custody
-                        // outlives that snapshot and stays held through the judge without blocking the SQL writer.
-                        yield* events.transact(Effect.gen(function* () {
-                          yield* placement.verifyGit
-                          yield* placement.verifyIndex()
-                          yield* recheck
-                          yield* verifyRetainedReport(packet.reportSHA256)
-                        }))
-                        return yield* invoke
-                      }),
+                    // Terminal commands may await an operator withdrawal. Revalidate and reserve the exact
+                    // publication at the external judge boundary, in the same lock order as approval.
+                    withBlockingJudge: (invoke) => RelayWorkflowBinding.protect(
+                      placement.publication,
+                      bound.binding.definition,
+                      WorkflowReceiptCustody.hold(placement.host.directory,
+                        Effect.gen(function* () {
+                          // The checkout/receipt custody outlives the native review snapshot and stays held
+                          // through the judge without blocking the native event writer.
+                          yield* events.transact(Effect.gen(function* () {
+                            yield* placement.verifyGit
+                            yield* placement.verifyIndex()
+                            yield* recheck
+                            yield* verifyRetainedReport(packet.reportSHA256)
+                          }))
+                          return yield* invoke
+                        }),
+                      ),
                     ),
                   } : {}),
                   revalidate: () => Effect.gen(function* () {
