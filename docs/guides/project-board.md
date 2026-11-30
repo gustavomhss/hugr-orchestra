@@ -37,6 +37,9 @@ A card shows its seat, step progress ("Step 2 of 5"), an estimate, the CI result
 
 **Timeline** draws each epic against the project's target date, with a forecast range (`P50` to `P85`) and a **Scope and progress** chart. It says "Maestro has not split this project into epics yet." until epics exist. An epic's own page has **Issues** and **Timeline** tabs and what it **Waits on**.
 
+Completed-work bars show their count when the full label fits. Very short bars leave the label beside the epic,
+where the shipped and total counts always remain visible.
+
 **List** shows issues in a table (**ID**, **Title**, **Seat**, **Progress**, **Size**, **Age**, **PR**). **Filter issues** with **All** or **Needs you**. **Group** by **Epic** or **Stage**.
 
 ## An issue

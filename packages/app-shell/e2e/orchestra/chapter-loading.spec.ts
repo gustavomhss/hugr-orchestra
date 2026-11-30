@@ -6,12 +6,15 @@ for (const entry of ["direct", "sidebar"] as const) {
   test(`${entry}: a held chapter chunk announces loading without blocking the shell`, async ({ page }) => {
     await setup(page)
     const held = Promise.withResolvers<void>()
-    const started = Promise.withResolvers<void>()
-    await page.route(/\/assets\/schedule-[^/]+\.js(?:\?.*)?$/, async (route) => {
-      started.resolve()
-      await held.promise
-      await route.continue()
-    })
+    const started = { value: false }
+    await page.route(
+      (url) => /\/assets\/schedule-[^/]+\.js$/.test(url.pathname) || url.pathname.endsWith("/src/orchestra/chapters/schedule.tsx"),
+      async (route) => {
+        started.value = true
+        await held.promise
+        await route.continue()
+      },
+    )
     if (entry === "direct") await page.goto("/orchestra/schedule", { waitUntil: "domcontentloaded" })
     if (entry === "sidebar") {
       await page.goto("/", { waitUntil: "domcontentloaded" })
@@ -21,7 +24,7 @@ for (const entry of ["direct", "sidebar"] as const) {
         .getByRole("button", { name: "Schedule", exact: true })
         .click()
     }
-    await started.promise
+    await expect.poll(() => started.value).toBe(true)
     const loading = page.locator('[data-slot="orchestra-chapter-loading"][data-chapter="schedule"]')
     await expect(loading.getByRole("status")).toHaveText("Loading this page…")
     await expect(page).toHaveURL(/\/orchestra\/schedule$/)

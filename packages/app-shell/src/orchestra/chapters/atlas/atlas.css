@@ -50,7 +50,7 @@
 
 .atlas-scope {
   --at-good-bg: color-mix(in srgb, var(--mx-good) 10%, transparent);
-  --at-warm-bg: rgba(201, 183, 143, .1);
+  --at-warm-bg: color-mix(in srgb, var(--mx-warm) 10%, transparent);
   --at-bad-bg: color-mix(in srgb, var(--mx-bad) 10%, transparent);
   --at-blue-bg: color-mix(in srgb, var(--mx-blue) 10%, transparent);
   --at-row-hover: rgba(170, 196, 220, .07);
@@ -58,11 +58,19 @@
   --at-code-bg: rgba(5, 11, 18, .45);
   --at-add: color-mix(in srgb, var(--mx-good) 14%, transparent);
   --at-del: color-mix(in srgb, var(--mx-bad) 14%, transparent);
-  --mx-warm: #c9b78f;
+  --at-ctx-bg: var(--cv-field);
+  --at-pane-bg: var(--mx-soft);
+  --at-bad-card: color-mix(in srgb, var(--mx-bad) 8%, var(--mx-modal));
+  --at-tk-k: var(--syntax-keyword);
+  --at-tk-s: var(--syntax-string);
+  --at-tk-t: var(--syntax-type);
+  --at-llm: #b69bdd;
+  --at-on-hue: var(--mx-on-blue);
+  --at-edge-shadow: var(--wf-drawer-shadow);
+  --at-edge-shadow-lg: var(--mx-shadow);
 }
 html[data-color-scheme="light"] .atlas-scope {
   --at-good-bg: rgba(4, 80, 51, .08);
-  --at-warm-bg: rgba(132, 111, 69, .1);
   --at-bad-bg: rgba(123, 42, 36, .08);
   --at-blue-bg: rgba(11, 71, 123, .07);
   --at-row-hover: rgba(60, 87, 118, .06);
@@ -72,15 +80,9 @@ html[data-color-scheme="light"] .atlas-scope {
   --at-del: rgba(123, 42, 36, .08);
   --at-ctx-bg: rgba(246, 249, 252, .38);
   --at-pane-bg: rgba(255, 255, 255, .3);
-  --at-bad-card: #fff6f4;
-  --at-tk-k: #7c3aad;
-  --at-tk-s: #3b7a2a;
-  --at-tk-t: #8a5a00;
   --at-llm: #6b3fc4;
-  --at-on-hue: #fff;
   --at-edge-shadow: -18px 0 40px rgba(28, 46, 65, .12);
   --at-edge-shadow-lg: -24px 0 60px rgba(28, 46, 65, .2);
-  --mx-warm: #846f45;
 }
 
 .at-page { padding: 26px 26px 44px; max-inline-size: 1240px; margin: 0 auto; animation: at-fade var(--orchestra-duration-base) var(--orchestra-ease-out); }

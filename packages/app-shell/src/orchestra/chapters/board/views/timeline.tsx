@@ -137,7 +137,7 @@ export function Timeline(props: {
                             <>
                               <Show when={bar.shipped > 0}>
                                 <i class="board-timeline-bar" data-tone="shipped" style={span(bar.start, now)}>
-                                  <span>
+                                  <span aria-hidden="true">
                                     {t("orchestra.board.timeline.of", { shipped: bar.shipped, total: bar.total })}
                                   </span>
                                 </i>
@@ -163,7 +163,9 @@ export function Timeline(props: {
                             data-tone="shipped"
                             style={span(bar.start, bar.last ?? bar.start)}
                           >
-                            <span>{t("orchestra.board.timeline.of", { shipped: bar.shipped, total: bar.total })}</span>
+                            <span aria-hidden="true">
+                              {t("orchestra.board.timeline.of", { shipped: bar.shipped, total: bar.total })}
+                            </span>
                           </i>
                           <span class="board-timeline-tag" style={{ "inset-inline-start": at(bar.last ?? bar.start) }}>
                             {t("orchestra.board.forecast.done")}
@@ -172,7 +174,7 @@ export function Timeline(props: {
                         <Match when={true}>
                           <Show when={bar.shipped > 0}>
                             <i class="board-timeline-bar" data-tone="shipped" style={span(bar.start, now)}>
-                              <span>
+                              <span aria-hidden="true">
                                 {t("orchestra.board.timeline.of", { shipped: bar.shipped, total: bar.total })}
                               </span>
                             </i>
@@ -217,7 +219,9 @@ export function Timeline(props: {
                             >
                               <Ring stage={issue.stage} />
                               <span class="board-id">{issue.ref}</span>
-                              <span class="board-timeline-issue-title" title={issue.title}>{issue.title}</span>
+                              <span class="board-timeline-issue-title" title={issue.title}>
+                                {issue.title}
+                              </span>
                             </button>
                             <div class="board-timeline-track">
                               <Show when={active()}>

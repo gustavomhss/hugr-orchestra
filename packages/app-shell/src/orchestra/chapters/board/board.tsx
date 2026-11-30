@@ -128,6 +128,7 @@ export default function Board() {
   let scroller: HTMLDivElement | undefined
   const [view, setView] = createSignal<View>("board")
   const [epic, setEpic] = createSignal<number>()
+  const [linkAttempt, setLinkAttempt] = createSignal(0)
   // The epic page reads the project's snapshot; it shows only while that snapshot still holds the epic.
   const opened = createMemo(() => {
     const snapshot = store.snapshot
@@ -400,14 +401,18 @@ export default function Board() {
   // A notification carries stable Board identities, independent of the selected repository profile.
   createEffect(() => {
     const params = new URLSearchParams(location.search)
-    if (!params.has("question") && !params.has("issue") && !params.has("inboxItem")) return
+    if (!params.has("question") && !params.has("issue") && !params.has("inboxItem")) {
+      untrack(() => setStore({ fromInbox: false, linkedQuestion: undefined, linkedStatus: undefined }))
+      return
+    }
+    linkAttempt()
     const project = params.get("project")
     const question = params.get("question")
     const issue = params.get("issue")
     const live = { value: true }
     onCleanup(() => { live.value = false })
     untrack(() => {
-      setStore({ fromInbox: true, linkedStatus: "loading" })
+      setStore({ fromInbox: true, linkedStatus: "loading", linkedQuestion: undefined, inbox: false })
       if (!project) return setStore("linkedStatus", "missing")
       const opening = openProject(project)
       const generation = store.generation
@@ -1045,6 +1050,11 @@ export default function Board() {
           <Show when={store.linkedStatus}>
             {(status) => <p role={status() === "missing" || status() === "unavailable" ? "alert" : "status"}>{t(`orchestra.board.link.${status()}`)}</p>}
           </Show>
+          <Show when={store.linkedStatus === "unavailable"}>
+            <button type="button" class="mx-btn primary" onClick={() => setLinkAttempt((attempt) => attempt + 1)}>
+              {t("orchestra.board.retry")}
+            </button>
+          </Show>
           <Show when={store.linkedStatus && store.linkedStatus !== "loading" && store.key}>
             <button type="button" class="mx-btn" onClick={() => {
               setStore({ linkedStatus: undefined, inbox: false })
@@ -1124,7 +1134,7 @@ export default function Board() {
             <Match when={store.boardFailed && !store.snapshot}>
               <div class="mx-empty">
                 <strong>{t("orchestra.board.boardFailed")}</strong>
-                <button type="button" class="mx-btn" onClick={() => store.key && loadBoard(store.key)}>
+                <button type="button" class="mx-btn" onClick={() => store.fromInbox && store.linkedStatus === "unavailable" ? setLinkAttempt((attempt) => attempt + 1) : store.key && loadBoard(store.key)}>
                   {t("orchestra.board.retry")}
                 </button>
               </div>

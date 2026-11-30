@@ -1,5 +1,6 @@
 import { expect, test, type Page, type Route } from "@playwright/test"
 import { readFile } from "node:fs/promises"
+import { parseColor } from "../../src/orchestra/palette/color"
 import { currentSession, mockOrchestraServer } from "../utils/mock-server"
 import { expandAdvanced } from "./compact-navigation.fixture"
 
@@ -89,7 +90,7 @@ for (const scheme of ["dark", "light"] as const) {
     gate.resolve()
     await expect(value(page, "tokens")).toHaveText("1.8M")
     expect(await home(page).locator(".home-kpi-label").allTextContents()).toEqual([
-      "Tokens spent",
+      "Tokens used",
       "Hours worked",
       "Messages",
       "Commits",
@@ -142,9 +143,11 @@ for (const scheme of ["dark", "light"] as const) {
       "4.0k tokens",
       "3.0k tokens",
     ])
+    await expect(home(page).getByRole("heading", { name: "Sessions by token usage", exact: true })).toBeVisible()
+    await expect(home(page).getByRole("heading", { name: "Tokens by model", exact: true })).toBeVisible()
     const models = home(page).locator('[data-component="home-model-row"]')
     expect(await models.locator(".home-chip").allTextContents()).toEqual(["gpt", "sonnet"])
-    expect(await models.locator(".home-row-value").allTextContents()).toEqual(["1.2M", "600k"])
+    expect(await models.locator(".home-row-value").allTextContents()).toEqual(["1.2M tokens", "600k tokens"])
     expect(requests.map((url) => [url.origin, url.pathname, url.searchParams.get("location[directory]")])).toEqual([
       [serverA, "/api/activity/session", directory],
     ])
@@ -164,7 +167,7 @@ for (const scheme of ["dark", "light"] as const) {
         ["From", "2026-09-05"],
         ["To", "2026-10-04"],
         ["Metric", "Value", "Unit", "Change vs previous (%)"],
-        ["Tokens spent", "1840000", "tokens", "23"],
+        ["Tokens used", "1840000", "tokens", "23"],
         ["Hours worked", "2", "hours", "-20"],
         ["Messages", "20", "count", "567"],
         ["Commits", "12", "count", "20"],
@@ -242,7 +245,7 @@ test("app locale formats numbers while CSV keeps raw values", async ({ page }) =
   const download = page.waitForEvent("download")
   await home(page).getByRole("button", { name: "Export" }).click()
   const csv = await readFile((await (await download).path())!, "utf8")
-  expect(csv).toContain('"Tokens spent","1840000","tokens","23"\r\n')
+  expect(csv).toContain('"Tokens used","1840000","tokens","23"\r\n')
   expect(csv).toContain('"Hours worked","2","hours","-20"\r\n')
   expect(csv).toContain('"Recorded session 1","1200000","7","6","230","88"\r\n')
 })
@@ -437,6 +440,95 @@ test("no selected profile shows no KPIs and reads nothing", async ({ page }) => 
   expect(pullRequests.requests).toHaveLength(0)
 })
 
+for (const scheme of ["dark", "light"] as const) {
+  test(`Home project action and picker title use the shared finish in ${scheme}`, async ({ page }, testInfo) => {
+    await setup(page, { noSelection: true, scheme })
+    await page.goto("/")
+    const primary = page
+      .locator('[data-component="orchestra-kpis-empty"]')
+      .getByRole("button", { name: "Open project", exact: true })
+    await expect(primary).toBeEnabled()
+    const style = await primary.evaluate((element) => {
+      const css = getComputedStyle(element)
+      return {
+        fill: css.backgroundColor,
+        ink: css.color,
+        primary: css.getPropertyValue("--mx-primary").trim(),
+        onPrimary: css.getPropertyValue("--mx-primary-text").trim(),
+      }
+    })
+    expect(parseColor(style.fill)).toEqual(parseColor(style.primary))
+    expect(parseColor(style.ink)).toEqual(parseColor(style.onPrimary))
+    await expect(primary).toHaveCSS("min-block-size", "30px")
+    await expect(primary).toHaveCSS("border-radius", "6px")
+    await expect(primary).toHaveCSS("background-image", "none")
+    await testInfo.attach(`home-primary-${scheme}`, {
+      body: await page.screenshot({ animations: "disabled" }),
+      contentType: "image/png",
+    })
+    await primary.click()
+    const dialog = page.getByRole("dialog", { name: "Open project", exact: true })
+    const title = dialog.locator('[data-slot="dialog-title"]')
+    await expect(title).toHaveText("Open project")
+    await expect(title).toHaveCSS("letter-spacing", "-0.16px")
+    expect(await title.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true)
+    await testInfo.attach(`project-picker-tracking-${scheme}`, {
+      body: await page.screenshot({ animations: "disabled" }),
+      contentType: "image/png",
+    })
+  })
+}
+
+test("Home names token rankings and model units in Brazilian Portuguese", async ({ page }, testInfo) => {
+  await setup(page, { locale: "br" })
+  await page.goto("/")
+  await expect(rows(page)).toHaveCount(5)
+  await expect(tile(page, "tokens").locator(".home-kpi-label")).toHaveText("Tokens usados")
+  await expect(home(page).getByRole("heading", { name: "Sessões por consumo de tokens", exact: true })).toBeVisible()
+  await expect(home(page).getByRole("heading", { name: "Tokens por modelo", exact: true })).toBeVisible()
+  await expect(home(page).locator('[data-component="home-model-row"] .home-row-value')).toHaveText([
+    /tokens$/,
+    /tokens$/,
+  ])
+  await expect(rows(page).first().locator(".home-row-title")).toContainText("Recorded session 1")
+  await testInfo.attach("home-br-token-units", {
+    body: await page.screenshot({ animations: "disabled" }),
+    contentType: "image/png",
+  })
+})
+
+for (const noSelection of [false, true]) {
+  test(`Home keeps fallback sentence punctuation attached in RTL (${noSelection ? "empty" : "populated"})`, async ({
+    page,
+  }, testInfo) => {
+    await setup(page, { locale: "ar", noSelection })
+    await page.goto("/")
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl")
+    const heading = page.locator('[data-component="orchestra-home"] h1')
+    await expect(heading).toHaveText("What the agentsactually shipped.")
+    await expect(heading).toHaveCSS("direction", "rtl")
+    await page.evaluate(() => document.fonts.ready)
+    // Arabic has no Home translation yet. English fallback remains an isolated sentence inside the RTL layout.
+    const punctuation = await heading.locator("span").evaluate((element) => {
+      const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
+      const text = walker.nextNode()!
+      const end = text.textContent!.length
+      const previous = document.createRange()
+      previous.setStart(text, end - 2)
+      previous.setEnd(text, end - 1)
+      const period = document.createRange()
+      period.setStart(text, end - 1)
+      period.setEnd(text, end)
+      return { previous: previous.getBoundingClientRect().right, period: period.getBoundingClientRect().left }
+    })
+    expect(punctuation.period).toBeGreaterThanOrEqual(punctuation.previous - 0.5)
+    await testInfo.attach(`home-rtl-${noSelection ? "empty" : "populated"}`, {
+      body: await page.screenshot({ animations: "disabled" }),
+      contentType: "image/png",
+    })
+  })
+}
+
 test("opening a chapter right after choosing a profile replaces Home while activity loads", async ({ page }) => {
   const gate = Promise.withResolvers<void>()
   const requests: URL[] = []
@@ -564,7 +656,7 @@ async function setup(
   page: Page,
   input: {
     scheme?: "dark" | "light"
-    locale?: "en" | "de"
+    locale?: "en" | "de" | "br" | "ar"
     gate?: Promise<void>
     finished?: () => void
     requests?: URL[]
@@ -665,7 +757,8 @@ async function setup(
       return route.fulfill({ status: 200, contentType: "text/event-stream", body: ": ok\n\n" })
     if (["/project", "/api/project"].includes(url.pathname))
       return json(route, [{ ...project, name: "Recorded repo B" }])
-    if (url.pathname === "/api/session") return json(route, { data: [currentSession(session(8), directory)], cursor: {} })
+    if (url.pathname === "/api/session")
+      return json(route, { data: [currentSession(session(8), directory)], cursor: {} })
     if (url.pathname === "/api/session/active") return json(route, { data: {} })
     if (["/path", "/api/path"].includes(url.pathname))
       return json(route, { directory, worktree: directory, home: "/", config: directory, state: directory })

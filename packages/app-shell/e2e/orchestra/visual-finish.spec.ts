@@ -1,0 +1,384 @@
+import { expect, test, type Locator, type Page } from "@playwright/test"
+import { contrast, parseColor } from "../../src/orchestra/palette/color"
+import { setup, openSchedule } from "./chapter-schedule.fixture"
+import { setupInboxRecovery } from "./inbox-recovery.fixture"
+import { boardFixture, json, server, setupApp, setupAtlas } from "./visual-finish.fixture"
+
+test.use({ viewport: { width: 1440, height: 960 }, serviceWorkers: "block", locale: "en-US", timezoneId: "UTC" })
+
+async function filledText(label: Locator) {
+  const measured = await label.evaluate((element) => {
+    const css = getComputedStyle(element)
+    const parent = element.parentElement
+    return {
+      text: element.textContent,
+      color: css.color,
+      background:
+        css.backgroundColor === "rgba(0, 0, 0, 0)" && parent
+          ? getComputedStyle(parent).backgroundColor
+          : css.backgroundColor,
+      fontSize: css.fontSize,
+    }
+  })
+  const foreground = parseColor(measured.color)
+  const background = parseColor(measured.background)
+  expect(foreground, measured.text ?? "foreground").toBeDefined()
+  expect(background?.a, "control uses its own opaque fill").toBe(1)
+  const ratio = contrast(foreground!, background!)
+  expect(ratio, `${measured.text}: ${measured.color} on ${measured.background}`).toBeGreaterThanOrEqual(4.5)
+  return { ...measured, ratio }
+}
+
+async function capture(page: Page, name: string, measured?: unknown) {
+  await page.evaluate(() => document.fonts.ready)
+  await test.info().attach(name, { body: await page.screenshot({ animations: "disabled" }), contentType: "image/png" })
+  if (measured)
+    await test
+      .info()
+      .attach(`${name}-computed`, { body: JSON.stringify(measured, null, 2), contentType: "application/json" })
+}
+
+for (const [palette, scheme] of [
+  ["dark", "dark"],
+  ["light", "light"],
+  ["gruvbox", "dark"],
+  ["nord", "dark"],
+  ["amoled", "dark"],
+  ["graphite", "dark"],
+  ["github", "light"],
+] as const) {
+  test(`Atlas selected controls keep readable ink in ${palette}`, async ({ page }) => {
+    await setupAtlas(page, scheme, palette)
+    await page.goto("/orchestra/atlas/architecture?ch=read&step=0")
+    const main = page.locator(".atlas-main")
+    await expect(main.getByRole("heading", { level: 1 })).toHaveText("How Atlas keeps knowledge")
+    const chapter = main.locator(".at-chapters a.on span")
+    const step = main.locator(".at-steps2 li.on a span")
+    await expect(step).toHaveText("1")
+    const measured = [await filledText(chapter), await filledText(step)]
+    expect(
+      await main.evaluate((element) => {
+        const css = getComputedStyle(element)
+        return [
+          "--at-ctx-bg",
+          "--at-pane-bg",
+          "--at-bad-card",
+          "--at-tk-k",
+          "--at-tk-s",
+          "--at-tk-t",
+          "--at-llm",
+          "--at-on-hue",
+          "--at-edge-shadow",
+          "--at-edge-shadow-lg",
+        ].filter((token) => !css.getPropertyValue(token).trim())
+      }),
+      "both schemes define all Atlas surface and syntax roles",
+    ).toEqual([])
+    expect(
+      await main.evaluate((element) => {
+        const css = getComputedStyle(element)
+        return css.getPropertyValue("--mx-warm").trim() === css.getPropertyValue("--orchestra-warm").trim()
+      }),
+      "Atlas warning color follows the selected palette",
+    ).toBe(true)
+    await capture(page, `atlas-${palette}-read`, measured)
+    await page.goto("/orchestra/atlas/how?pick=k1&step=0")
+    await expect(main.locator(".at-how-fact")).toContainText("Writes are atomic.")
+    await filledText(main.locator(".at-how-track a.on span"))
+    await capture(page, `atlas-${palette}-follow-fact`)
+    await page.goto("/orchestra/atlas/how?pick=k1&step=3")
+    const briefing = main.locator(".at-brief")
+    const segment = briefing.locator(".at-brief-fill i.adv")
+    await expect(segment).toHaveCount(1)
+    await expect(briefing.locator(".at-brief-chip.adv")).toContainText("Reads are cached per call.")
+    await briefing.scrollIntoViewIfNeeded()
+    const advisory = await briefing.evaluate((element) => ({
+      segment: getComputedStyle(element.querySelector(".at-brief-fill i.adv")!).backgroundColor,
+      legend: getComputedStyle(element.querySelector(".at-brief-legend i.adv")!).backgroundColor,
+      chip: getComputedStyle(element.querySelector(".at-brief-chip.adv")!).boxShadow,
+    }))
+    expect(parseColor(advisory.segment)?.a, "advisory segments remain painted").toBe(1)
+    expect(advisory.legend).toBe(advisory.segment)
+    expect(advisory.chip).toContain(advisory.segment)
+    await capture(page, `atlas-${palette}-briefing`, advisory)
+  })
+}
+
+for (const [palette, scheme] of [
+  ["GitHub", "light"],
+  ["Nord", "dark"],
+  ["Light", "light"],
+  ["Dark", "dark"],
+] as const) {
+  test(`primary action holds AA on ${palette}`, async ({ page }) => {
+    await setup(page, { scheme })
+    await page.goto("/orchestra/settings?section=general")
+    const picker = page.locator('[data-mx-page="settings"]').getByRole("radiogroup", { name: "Theme", exact: true })
+    const option = picker.getByRole("radio", { name: palette, exact: true })
+    await option.click()
+    await expect(option).toHaveAttribute("aria-checked", "true")
+    await expect(page.locator("html")).toHaveAttribute("data-color-scheme", scheme)
+    if (palette === "GitHub" || palette === "Nord")
+      await expect(page.locator("html")).toHaveAttribute("data-orchestra-palette", palette.toLowerCase())
+    await openSchedule(page)
+    const view = page.locator('[data-mx-page="orchestra-schedule"]')
+    await expect(view.getByRole("heading", { level: 1 })).toHaveText("Schedule")
+    await view.getByRole("button", { name: "Schedule task", exact: true }).click()
+    const dialog = page.getByRole("dialog", { name: "Schedule task", exact: true })
+    await dialog.getByLabel("Name", { exact: true }).fill("Release review")
+    await dialog.getByLabel("What to run", { exact: true }).fill("Review release changes.")
+    const primary = dialog.getByRole("button", { name: "Schedule", exact: true })
+    await expect(primary).toBeEnabled()
+    await capture(page, `primary-${palette.toLowerCase()}`, await filledText(primary))
+    await primary.hover()
+    await capture(page, `primary-${palette.toLowerCase()}-hover`, await filledText(primary))
+    await page.mouse.down()
+    await capture(page, `primary-${palette.toLowerCase()}-pressed`, await filledText(primary))
+    await page.mouse.move(0, 0)
+    await page.mouse.up()
+    await page.keyboard.press("Tab")
+    await primary.focus()
+    await expect(primary).toHaveCSS("outline-style", "solid")
+    await capture(page, `primary-${palette.toLowerCase()}-focus`, await filledText(primary))
+  })
+}
+
+for (const [palette, scheme] of [
+  ["dark", "dark"],
+  ["light", "light"],
+  ["amoled", "dark"],
+  ["github", "light"],
+] as const) {
+  test(`Board shipped count holds AA in ${palette}`, async ({ page }) => {
+    await setupApp(page, scheme, palette)
+    const data = boardFixture()
+    await page.route(
+      (url) => url.origin === server && url.pathname.startsWith("/api/board"),
+      (route) => {
+        const path = new URL(route.request().url()).pathname
+        if (path === "/api/board") return json(route, data.listed)
+        if (path === "/api/board/LCH") return json(route, data.snapshot)
+        if (path === "/api/board/LCH/spend") return json(route, data.report)
+        if (path === "/api/board/LCH/activity" || path === "/api/board/LCH/decisions") return json(route, [])
+        return json(route, { message: "No such fixture read" }, 404)
+      },
+    )
+    await page.goto("/orchestra/board")
+    const board = page.locator(".board-root")
+    await board
+      .locator('.board-overview-row[data-key="LCH"]')
+      .getByRole("button", { name: "Open Launch", exact: true })
+      .click()
+    const timeline = board
+      .locator(".board-head-end .board-segments")
+      .getByRole("button", { name: "Timeline", exact: true })
+    await timeline.click()
+    await expect(timeline).toHaveAttribute("aria-pressed", "true")
+    const counts = board.locator('.board-timeline-bar[data-tone="shipped"] > span')
+    await expect(counts).toHaveText(["4 of 5", "1 of 1"])
+    const measured = []
+    for (const label of await counts.all()) measured.push(await filledText(label))
+    const placement = await counts.evaluateAll((labels) =>
+      labels.map((label) => {
+        const ink = label.getBoundingClientRect()
+        const bar = label.parentElement!.getBoundingClientRect()
+        return {
+          fits: ink.left >= bar.left && ink.right <= bar.right,
+          below: ink.top >= bar.bottom - 0.5,
+        }
+      }),
+    )
+    // The fixture has a long in-progress bar and a four-pixel completed bar. Counts remain in the row label.
+    expect(placement.some((value) => value.fits)).toBe(true)
+    expect(placement.some((value) => !value.fits)).toBe(true)
+    expect(
+      placement.every((value) => value.fits || value.below),
+      "short bars hide the whole count, never a clipped fragment",
+    ).toBe(true)
+    await expect(board.locator(".board-timeline-epic .board-quiet")).toHaveText(["LCH-E1 · 4 of 5", "LCH-E3 · 1 of 1"])
+    await capture(page, `board-${palette}-timeline`, measured)
+  })
+}
+
+for (const palette of ["GitHub", "Nord"]) {
+  test(`Inbox primary preserves its contrast through hover in ${palette}`, async ({ page }) => {
+    const state = await setupInboxRecovery(page)
+    await page.goto("/orchestra/settings?section=general")
+    const picker = page.getByRole("radiogroup", { name: "Theme", exact: true })
+    await picker.getByRole("radio", { name: palette, exact: true }).click()
+    await expect(page.locator("html")).toHaveAttribute("data-orchestra-palette", palette.toLowerCase())
+    await page
+      .locator('[data-component="orchestra-sidebar"]')
+      .getByRole("button", { name: "Inbox", exact: true })
+      .click()
+    await page.getByRole("button", { name: "Reply", exact: true }).click()
+    await page.getByRole("textbox", { name: "Your reply", exact: true }).fill("Ready to review the plan.")
+    const primary = page.getByRole("button", { name: "Review reply", exact: true })
+    await expect(primary).toBeEnabled()
+    await expect(primary).toHaveCSS("background-image", "none")
+    await capture(page, `inbox-primary-${palette.toLowerCase()}`, await filledText(primary))
+    await primary.hover()
+    await expect(primary).toHaveCSS("filter", "none")
+    await capture(page, `inbox-primary-${palette.toLowerCase()}-hover`, await filledText(primary))
+    await primary.click()
+    const send = page.getByRole("button", { name: "Send reply", exact: true })
+    await expect(send).toBeEnabled()
+    await send.hover()
+    await expect(send).toHaveCSS("filter", "none")
+    await capture(page, `inbox-confirm-${palette.toLowerCase()}-hover`, await filledText(send))
+    expect(state.writes).toEqual([])
+  })
+}
+
+async function canvasInk(canvas: Locator) {
+  return canvas.evaluate((element) => {
+    const target = element as HTMLCanvasElement
+    const context = target.getContext("2d")!
+    const probe = document.createElement("canvas").getContext("2d")!
+    probe.fillStyle = getComputedStyle(target).getPropertyValue("--mx-strong").trim()
+    probe.fillRect(0, 0, 1, 1)
+    const wanted = probe.getImageData(0, 0, 1, 1).data
+    const pixels = context.getImageData(0, 0, target.width, target.height).data
+    const transform = context.getTransform()
+    let labels = 0
+    for (let at = 0; at < pixels.length; at += 4) {
+      if (pixels[at + 3] < 240) continue
+      if ([0, 1, 2].every((channel) => Math.abs(pixels[at + channel] - wanted[channel]) < 4)) labels++
+    }
+    return { labels, ink: Array.from(wanted), transform: [transform.a, transform.d, transform.e, transform.f] }
+  })
+}
+
+test("Atlas canvas follows scheme and palette changes without losing its selected unit or view", async ({
+  page,
+  context,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await setupAtlas(page, "dark")
+  await page.goto("/orchestra/atlas/explore?unit=packages%2Fa")
+  const canvas = page.locator(".at-explore-graph .at-graph-host canvas")
+  await expect(page.locator(".at-pick-head strong")).toHaveText("a")
+  await expect.poll(async () => (await canvasInk(canvas)).labels).toBeGreaterThan(0)
+  const unzoomed = await canvasInk(canvas)
+  await page.getByRole("button", { name: "Zoom out", exact: true }).click()
+  await expect.poll(async () => (await canvasInk(canvas)).transform).not.toEqual(unzoomed.transform)
+  const original = await canvas.elementHandle()
+  const before = await canvasInk(canvas)
+  await page.locator('[data-slot="orchestra-theme-toggle"]').click()
+  await expect(page.locator("html")).toHaveAttribute("data-color-scheme", "light")
+  await expect.poll(async () => (await canvasInk(canvas)).labels).toBeGreaterThan(0)
+  const light = await canvasInk(canvas)
+  expect(light.ink).not.toEqual(before.ink)
+  expect(light.transform).toEqual(before.transform)
+  expect(await canvas.evaluate((element, original) => element === original, original)).toBe(true)
+  await expect(page.locator(".at-pick-head strong")).toHaveText("a")
+  await capture(page, "atlas-canvas-light", light)
+  await page.locator('[data-slot="orchestra-theme-toggle"]').click()
+  await expect(page.locator("html")).toHaveAttribute("data-color-scheme", "dark")
+  await expect.poll(async () => (await canvasInk(canvas)).labels).toBeGreaterThan(0)
+  expect((await canvasInk(canvas)).ink).toEqual(before.ink)
+  expect((await canvasInk(canvas)).transform).toEqual(before.transform)
+
+  // A second real app window switches two palettes of the same scheme. The first canvas stays mounted.
+  const settings = await context.newPage()
+  await setupApp(settings, "dark")
+  await settings.goto("/orchestra/settings?section=general")
+  const picker = settings.getByRole("radiogroup", { name: "Theme", exact: true })
+  for (const name of ["Gruvbox", "Nord"]) {
+    await settings.bringToFront()
+    await picker.getByRole("radio", { name, exact: true }).click()
+    await page.bringToFront()
+    await expect(page.locator("html")).toHaveAttribute("data-orchestra-palette", name.toLowerCase())
+    await expect.poll(async () => (await canvasInk(canvas)).labels).toBeGreaterThan(0)
+    expect(await canvas.evaluate((element, original) => element === original, original)).toBe(true)
+    expect((await canvasInk(canvas)).transform).toEqual(before.transform)
+    await expect(page.locator(".at-pick-head strong")).toHaveText("a")
+    await capture(page, `atlas-canvas-${name.toLowerCase()}`, await canvasInk(canvas))
+  }
+  await settings.close()
+})
+
+test("Atlas unit file graph repaints its labels without resetting its zoom", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await setupAtlas(page, "dark")
+  await page.goto("/orchestra/atlas/unit/packages%2Fa")
+  const map = page
+    .locator("details.at-acc")
+    .filter({ has: page.locator("summary strong").filter({ hasText: /^Map$/ }) })
+  await map.locator(":scope > summary").click()
+  const canvas = map.locator(".at-graph-host canvas")
+  await expect.poll(async () => (await canvasInk(canvas)).labels).toBeGreaterThan(0)
+  const initial = await canvasInk(canvas)
+  await canvas.hover()
+  await page.mouse.wheel(0, 120)
+  await expect.poll(async () => (await canvasInk(canvas)).transform).not.toEqual(initial.transform)
+  await page.mouse.move(0, 0)
+  const before = await canvasInk(canvas)
+  const original = await canvas.elementHandle()
+  await page.locator('[data-slot="orchestra-theme-toggle"]').click()
+  await expect(page.locator("html")).toHaveAttribute("data-color-scheme", "light")
+  await expect.poll(async () => (await canvasInk(canvas)).labels).toBeGreaterThan(0)
+  expect((await canvasInk(canvas)).ink).not.toEqual(before.ink)
+  expect((await canvasInk(canvas)).transform).toEqual(before.transform)
+  expect(await canvas.evaluate((element, original) => element === original, original)).toBe(true)
+  await map.scrollIntoViewIfNeeded()
+  await capture(page, "atlas-unit-map-live-theme", await canvasInk(canvas))
+})
+
+for (const scheme of ["dark", "light"] as const) {
+  test(`legacy session titles retain deliberate tracking without clipping in ${scheme}`, async ({ page }) => {
+    await setupApp(page, scheme)
+    const directory = Buffer.from("/repo/atlas").toString("base64url")
+    // The supported legacy route keeps SessionPage mounted when an existing draft ID is provided.
+    await page.goto(`/${directory}/session?draftId=visual_typography`)
+    const title = page.locator(".text-20-medium").filter({ hasText: /^Build anything$/ })
+    await expect(title).toBeVisible()
+    await expect(title).toHaveCSS("letter-spacing", "-0.32px")
+    expect(await title.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true)
+    await capture(page, `legacy-new-session-tracking-${scheme}`)
+    await page.goto(`/server/${Buffer.from(server).toString("base64url")}/session/ses_missing_visual`)
+    const missing = page.locator(".text-16-medium").filter({ hasText: /^This session cannot be found$/ })
+    await expect(missing).toBeVisible()
+    await expect(missing).toHaveCSS("letter-spacing", "-0.16px")
+    expect(await missing.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true)
+    await capture(page, `session-fallback-tracking-${scheme}`)
+  })
+}
+
+test("Atlas respects live Reduce Motion changes, including particles and zoom", async ({ page }) => {
+  await page.clock.install({ time: new Date("2026-11-30T12:00:00Z") })
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await setupAtlas(page, "dark")
+  await page.goto("/orchestra/atlas/explore")
+  const canvas = page.locator(".at-explore-graph .at-graph-host canvas")
+  await expect.poll(async () => (await canvasInk(canvas)).labels).toBeGreaterThan(0)
+  await page.mouse.move(0, 0)
+  await page.evaluate(() => document.fonts.ready)
+  await page.clock.pauseAt(new Date("2026-11-30T12:01:00Z"))
+  await page.clock.runFor(1_000)
+  // Virtual time is the input under test: after a settled reduced-motion graph, pixels must stay still.
+  const pixels = () => canvas.evaluate((element) => (element as HTMLCanvasElement).toDataURL())
+  const still = await pixels()
+  await page.clock.runFor(1_000)
+  expect(await pixels()).toBe(still)
+  const before = await canvasInk(canvas)
+  await page.getByRole("button", { name: "Zoom out", exact: true }).click()
+  await page.clock.runFor(1_000)
+  const zoomed = await pixels()
+  expect((await canvasInk(canvas)).transform).not.toEqual(before.transform)
+  await page.clock.runFor(1_000)
+  expect(await pixels()).toBe(zoomed)
+
+  // Positive control: the same mounted graph animates when the preference allows it.
+  await page.emulateMedia({ reducedMotion: "no-preference" })
+  await page.clock.runFor(2_000)
+  const moving = await pixels()
+  await page.clock.runFor(200)
+  expect(await pixels()).not.toBe(moving)
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.clock.runFor(1_000)
+  const reduced = await pixels()
+  await page.clock.runFor(1_000)
+  expect(await pixels()).toBe(reduced)
+  await capture(page, "atlas-reduced-motion")
+})

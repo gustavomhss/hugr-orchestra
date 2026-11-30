@@ -18,7 +18,7 @@ With no project open, Home asks **Pick the folder Maestro works in**, with a war
 
 | Tile | What it counts |
 | --- | --- |
-| **Tokens spent** | Tokens used in the period, compared with the period before. |
+| **Tokens used** | Tokens used in the period, compared with the period before. |
 | **Hours worked** | Wall-clock time of agent turns. |
 | **Messages** | Human and agent messages. |
 | **Commits** | Commits on the project's current branch. |
@@ -38,8 +38,8 @@ A tile can show a state word instead of a number:
 
 ## Blocks
 
-- **Sessions by impact** ranks the period's sessions by impact, with their tokens, messages and changed files. **View all** and **Top 5** switch the length. A session that is still going shows **running**. With no activity, the page says **No session activity in this period.** and offers **Start a session**.
-- **Spend by model** shows spend per model, in tokens and cost. **Manage** opens **Settings** at **Models**. With no runs, it says **No model runs in this period.**
+- **Sessions by token usage** ranks the period's sessions by tokens used, with their tokens, messages and changed files. **View all** and **Top 5** switch the length. A session that is still going shows **running**. With no activity, the page says **No session activity in this period.** and offers **Start a session**.
+- **Tokens by model** shows recorded token usage per model. Each value includes its token unit; no monetary cost or productivity measure is inferred. **Manage** opens **Settings** at **Models**. With no runs, it says **No model runs in this period.**
 
 ## Export and tracking
 

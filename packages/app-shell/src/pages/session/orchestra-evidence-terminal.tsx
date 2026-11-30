@@ -97,16 +97,26 @@ export function OrchestraEvidenceTerminal(props: { takeover: boolean }) {
                   aria-label={state.creationError ? language.t("command.terminal.new") : undefined}
                 >
                   <Show when={state.creationError}>
-                    <strong>{language.t("common.requestFailed")}</strong>
+                    <strong>{language.t("orchestra.dock.terminal.createFailed")}</strong>
                   </Show>
                   <span>
                     {state.creating
                       ? language.t("terminal.loading")
-                      : (state.creationError ?? language.t("orchestra.dock.terminal.empty"))}
+                      : language.t(
+                          state.creationError ? "orchestra.dock.terminal.createRecovery" : "orchestra.dock.terminal.empty",
+                        )}
                   </span>
                   <button type="button" disabled={state.creating} aria-busy={state.creating} onClick={create}>
                     {language.t(state.creationError ? "orchestra.dock.retry" : "command.terminal.new")}
                   </button>
+                  <Show when={state.creationError}>
+                    {(message) => (
+                      <details class="orchestra-dock-state-details">
+                        <summary>{language.t("orchestra.dock.terminal.details")}</summary>
+                        <pre>{message()}</pre>
+                      </details>
+                    )}
+                  </Show>
                 </div>
               }
             >

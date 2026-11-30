@@ -946,8 +946,19 @@ button.board-timeline-label:hover .board-timeline-issue-title {
 }
 
 .board-timeline-bar[data-tone="shipped"] {
+  flex-wrap: wrap;
+  align-content: flex-start;
   background: var(--mx-blue);
-  color: var(--mx-primary-text);
+  color: var(--mx-on-blue);
+  font-style: normal;
+}
+
+/* A full-height zero-width first item keeps an oversized count on the next, clipped line.
+   It either fits in full or stays hidden; the adjacent row label always carries the same count. */
+.board-timeline-bar[data-tone="shipped"]::before {
+  content: "";
+  inline-size: 0;
+  block-size: 100%;
 }
 
 .board-timeline-bar[data-tone="left"] {
@@ -965,6 +976,10 @@ button.board-timeline-label:hover .board-timeline-issue-title {
 }
 
 .board-timeline-bar span {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  block-size: 100%;
   padding: 0 8px;
   font-size: var(--orchestra-font-size-2xs);
   font-weight: 600;

@@ -76,6 +76,21 @@ test("audit: Inbox approval opens its delivery even when another repository is s
   await expect(page.locator(".board-full")).toContainText("LCH-5")
 })
 
+test("audit: retrying an unavailable Inbox target reopens that exact decision", async ({ page }) => {
+  await setupInboxRecovery(page)
+  const state = await setupBoardRecovery(page)
+  state.failedProject = "LCH"
+  await page.goto("/orchestra/board?project=LCH&question=ask_target")
+  const context = page.locator(".board-link-context")
+  await expect(context.getByRole("alert")).toContainText("Could not open this item")
+  state.failedProject = ""
+  await context.getByRole("button", { name: "Retry", exact: true }).click()
+  await expect(page.locator('[data-question="ask_target"]')).toHaveAttribute("data-open", "true")
+  await expect(page.locator('[data-question="ask_first"]')).toHaveAttribute("data-open", "false")
+  await expect(context.getByRole("alert")).toHaveCount(0)
+  await page.screenshot({ path: test.info().outputPath("restored-board-target.png"), animations: "disabled" })
+})
+
 test("audit: Needs you does not announce zero during loading or a partial project failure", async ({ page }) => {
   await setupInboxRecovery(page)
   const state = await setupBoardRecovery(page)

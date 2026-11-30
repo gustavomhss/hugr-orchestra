@@ -330,6 +330,38 @@ test("edited environment values survive back, replacement and profile changes un
   await privateValues(page, requests)
 })
 
+test("Discard changes completes a replacement and then changes profile after the confirmation closes", async ({ page }) => {
+  const requests = await setup(page)
+  await importFile(page)
+  const edit = async (value: string) => {
+    await page.locator('[data-env-key="TOKEN"]').getByRole("button", { name: "Edit", exact: true }).click()
+    await page.getByRole("dialog").getByLabel("Value", { exact: true }).fill(value)
+    await page.getByRole("dialog").getByRole("button", { name: "Save", exact: true }).click()
+  }
+  await edit(`${secret}-edited`)
+  await page.getByLabel("Open .env", { exact: true }).setInputFiles({
+    name: "replacement.env",
+    mimeType: "text/plain",
+    buffer: Buffer.from("TOKEN=replacement\nREPLACEMENT=value"),
+  })
+  const leave = page.getByRole("dialog", { name: "Keep your environment changes?" })
+  await leave.getByRole("button", { name: "Discard changes", exact: true }).click()
+  await expect(leave).toHaveCount(0)
+  await expect(page.locator('[data-env-key="REPLACEMENT"]')).toBeVisible()
+  await page.locator('[data-env-key="TOKEN"]').getByRole("button", { name: "Show", exact: true }).click()
+  await expect(page.locator('[data-env-key="TOKEN"]')).toContainText("replacement")
+
+  await edit("newest-draft")
+  await page.locator('[data-slot="orchestra-profile"]').click()
+  await page.getByRole("menuitemradio", { name: "Env B", exact: true }).click()
+  await leave.getByRole("button", { name: "Discard changes", exact: true }).click()
+  await expect(leave).toHaveCount(0)
+  await expect(page.locator('[data-slot="orchestra-profile"]')).toContainText("Env B")
+  await expect(page.locator('[data-env-key="TOKEN"]')).toHaveCount(0)
+  await expect(page.locator('[data-component="env-page"] .mx-empty')).toContainText("No environment keys yet.")
+  await privateValues(page, requests)
+})
+
 test("both directory and server switches start empty; switching back and reloading clear drafts", async ({ page }) => {
   const requests = await setup(page)
   await importFile(page)

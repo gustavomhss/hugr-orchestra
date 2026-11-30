@@ -63,11 +63,15 @@ export function tokenTable(sources: CssNode[][], scheme: "dark" | "light") {
     nodes.forEach((node) => {
       if (node.kind === "at") return visit(node.children, light)
       const qualified = node.selector.includes('[data-color-scheme="light"]')
-      const scope = node.selector
-        .replace(/\[data-color-scheme(="light")?\]/g, "")
-        .replace(/^html\s+(?=body)/, "")
-        .trim()
-      if (qualified !== light || !SCOPES.includes(scope)) return
+      const scoped = split(node.selector).some((selector) =>
+        SCOPES.includes(
+          selector
+            .replace(/\[data-color-scheme(="light")?\]/g, "")
+            .replace(/^html\s+(?=body)/, "")
+            .trim(),
+        ),
+      )
+      if (qualified !== light || !scoped) return
       node.declarations
         .filter((item) => item.property.startsWith("--"))
         .forEach((item) => table.set(item.property, item.value))

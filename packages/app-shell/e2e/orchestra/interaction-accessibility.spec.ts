@@ -1,10 +1,17 @@
 import { expect, test } from "@playwright/test"
-import { setupRelay } from "./relay.fixture"
+import { relayState, setupRelay } from "./relay.fixture"
 
 test.use({ viewport: { width: 1440, height: 900 }, serviceWorkers: "block", locale: "en-US" })
 
 test("Hook condition typing keeps the same input, cursor and complete saved value", async ({ page }) => {
-  const state = await setupRelay(page)
+  const state = relayState()
+  // The shared Ask hook deliberately has an explicit Allow fallback and belongs on the canvas.
+  // Use a rule-shaped draft with the same two conditions so this regression exercises RuleView.
+  const draft = state.documents.find((item) => item.id === "ask-shell")!
+  draft.nodes = (draft.nodes as { id: string }[]).filter((node) => node.id !== "a")
+  const connections = draft.connections as Record<string, { main: unknown[][] }>
+  connections["Recursive delete"]!.main = [[{ node: "Ask", type: "main", index: 0 }]]
+  await setupRelay(page, { state })
   await page.goto("/orchestra/hooks/ask-shell")
   const editor = page.locator('[data-component="relay-editor"]')
   await editor.getByRole("button", { name: "List", exact: true }).click()
@@ -23,7 +30,9 @@ test("Hook condition typing keeps the same input, cursor and complete saved valu
   await pattern.press("Delete")
   await pattern.pressSequentially("i")
   await expect(pattern).toBeFocused()
-  expect(await pattern.evaluate((input) => input instanceof HTMLInputElement ? input.selectionStart : undefined)).toBe(2)
+  expect(
+    await pattern.evaluate((input) => (input instanceof HTMLInputElement ? input.selectionStart : undefined)),
+  ).toBe(2)
   await expect(pattern).toHaveValue("git push --force-with-lease")
   await expect
     .poll(() => {
@@ -60,7 +69,7 @@ test("workflow letter shortcuts belong to the focused plan and leave menus alone
   await add.focus()
   await add.press("n")
   await expect(picker).toBeVisible()
-  await expect(picker.getByRole("button", { name: /Execute/ })).toBeFocused()
+  await expect(picker.getByRole("button", { name: /^Agent step / })).toBeFocused()
 })
 
 for (const direction of ["ltr", "rtl"] as const) {
@@ -68,8 +77,8 @@ for (const direction of ["ltr", "rtl"] as const) {
     await setupRelay(page)
     await page.goto("/orchestra/hooks")
     await page.locator("html").evaluate((element, dir) => element.setAttribute("dir", dir), direction)
-    const view = page.locator('[data-mx-page="orchestra-hooks"]')
-    const list = view.getByRole("tab", { name: /^Library/ })
+    const view = page.getByRole("tablist", { name: "Hooks views", exact: true })
+    const list = view.getByRole("tab", { name: /^Hooks / })
     const activity = view.getByRole("tab", { name: /^Activity/ })
     await expect(list).toHaveAttribute("tabindex", "0")
     await expect(activity).toHaveAttribute("tabindex", "-1")

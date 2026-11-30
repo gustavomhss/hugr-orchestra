@@ -114,7 +114,15 @@ test("v2: error and retry, server route, confirmed credential removal, key and p
   const popular = chapter.locator("[data-providers-popular] .mx-row")
   await popular.filter({ hasText: "OpenRouter" }).getByRole("button", { name: "Connect" }).click()
   await connect.getByLabel("OpenRouter API key", { exact: true }).fill(secret)
-  await connect.locator('[data-action="provider-connect-submit"]').click()
+  const submit = connect.locator('[data-action="provider-connect-submit"]')
+  await expect(submit).toBeEnabled()
+  await page.screenshot({ path: test.info().outputPath("provider-primary-light.png"), animations: "disabled" })
+  await submit.focus()
+  await page.keyboard.press("Shift+Tab")
+  await page.keyboard.press("Tab")
+  await expect(submit).toBeFocused()
+  await page.screenshot({ path: test.info().outputPath("provider-primary-light-focus.png"), animations: "disabled" })
+  await submit.click()
   await expect(connect).toHaveCount(0)
   expect(
     mock.calls.find((call) => call.method === "POST" && call.path === "/api/integration/openrouter/connect/key")?.body,

@@ -201,8 +201,8 @@ function Workbench(props: ChapterPageProps & {
       <aside class="actions-sidebar actions-context" aria-label={props.t("orchestra.actions.title")}>
         <header class="actions-context-head"><span class="mx-mark"><Icon name={state.binding?.provider.kind === "gitlab" ? "gitlab" : state.binding ? "github" : "workflow"} /></span>
           <div><strong>{props.t(state.binding?.provider.kind === "gitlab" ? "orchestra.actions.gitlab" : state.binding ? "orchestra.actions.github" : "orchestra.actions.title")}</strong><small class="context-path" title={state.binding?.projectPath ?? props.directory}><bdi dir="ltr">{state.binding?.projectPath ?? props.directory}</bdi></small></div></header>
-        {/* The top tabs already open these three; the rail repeats them only once the tabs give way to a selection. */}
-        <Show when={contextual()}><div class="context-group" role="group" aria-labelledby={`${ids}-browse`}><div class="context-label" id={`${ids}-browse`}>{props.t("orchestra.actions.shell.browse")}</div>
+        {/* Contextual and local views use the rail instead of a second masthead and remote tab strip. */}
+        <Show when={contextual() || state.route.view === "local"}><div class="context-group" role="group" aria-labelledby={`${ids}-browse`}><div class="context-label" id={`${ids}-browse`}>{props.t("orchestra.actions.shell.browse")}</div>
           {nav(props.t("orchestra.actions.shell.allWorkflows"), () => ({ view: "library" }), "workflow", () => state.route.view === "library")}
           {nav(props.t("orchestra.actions.shell.allRuns"), () => ({ view: "runs" }), "retry", () => state.route.view === "runs" && !state.route.workflowID)}
           {nav(props.t("orchestra.actions.guardrails"), () => ({ view: "guardrails" }), "shield", () => state.route.view === "guardrails")}
@@ -224,7 +224,7 @@ function Workbench(props: ChapterPageProps & {
           <For each={groups()}>{(group) => nav(group.label, () => ({ ...state.route, view: "run", jobID: group.jobs[0]?.id, tab: tab() === "logs" ? "logs" : "graph" }),
             "local", () => group.jobs.some((job) => job.id === state.route.jobID), () => group.jobs.length > 1 ? group.jobs.length : undefined)}</For>
         </div></Show>
-        <Show when={!contextual() && state.workflows.value?.items.some((item) => item.bindingID === state.binding?.id)}><div class="context-group context-catalog" role="group" aria-labelledby={`${ids}-workflows`}>
+        <Show when={!contextual() && state.route.view !== "local" && state.workflows.value?.items.some((item) => item.bindingID === state.binding?.id)}><div class="context-group context-catalog" role="group" aria-labelledby={`${ids}-workflows`}>
           <div class="context-label" id={`${ids}-workflows`}>{props.t("orchestra.actions.shell.workflows")} <span>{loaded(state.workflows)}</span></div>
           <input type="search" class="context-search" value={view.query} maxlength={512} placeholder={props.t("orchestra.actions.shell.findWorkflow")}
             aria-label={props.t("orchestra.actions.shell.findWorkflow")} onInput={(event) => setView("query", event.currentTarget.value)} />
@@ -238,12 +238,13 @@ function Workbench(props: ChapterPageProps & {
         <div class="context-group context-project"><div class="context-label">{props.t("orchestra.actions.projectResources")}</div>
           <For each={resourceLinks}>{(item) => nav(props.t(item[1]), () => ({ view: "resources", resourceKind: item[0] }), item[2],
             () => state.route.view === "resources" && (state.route.resourceKind ?? "artifacts") === item[0])}</For>
-          <Show when={contextual()}>{nav(props.t("orchestra.actions.settings"), () => ({ view: "settings" }), "settings", () => state.route.view === "settings")}</Show>
+          <Show when={contextual() || state.route.view === "local"}>{nav(props.t("orchestra.actions.settings"), () => ({ view: "settings" }), "settings", () => state.route.view === "settings")}</Show>
         </div>
         <footer class="context-footer">{nav(props.t("orchestra.actions.local"), () => ({ view: "local" }), "local", () => state.route.view === "local")}
           <small>{props.t("orchestra.actions.localHint")}</small></footer>
       </aside>
       <main class="actions-main" aria-label={props.t("orchestra.actions.title")}>
+        <Show when={state.route.view !== "local"}>
         <div class="actions-library actions-entry-header" style={{ "padding-block-end": "0" }}>
           <Show when={contextual()}><nav class="mx-eyebrow" aria-label={props.t("orchestra.actions.title")}>
             <button type="button" class="mx-link" onClick={() => model.navigate({ view: "library" })}>{props.t("orchestra.actions.title")}</button>
@@ -292,6 +293,7 @@ function Workbench(props: ChapterPageProps & {
                : state.operation?.state === "rejected" || state.operation?.state === "expired" ? "orchestra.actions.unavailable" : "orchestra.actions.queued")}</span>
              <button type="button" class="mx-btn" disabled={state.submitting} onClick={() => void model.refresh()}>{props.t("orchestra.actions.refresh")}</button></div></Show>
         </div>
+        </Show>
         <Suspense fallback={loading()}>
           <Switch>
             <Match when={state.route.view === "local"}><LocalPipelines server={props.server} directory={props.directory} /></Match>

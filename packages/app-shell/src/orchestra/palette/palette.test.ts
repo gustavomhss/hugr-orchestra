@@ -70,6 +70,42 @@ describe("Orchestra palettes", () => {
     expect(failing.map((check) => check.name)).toContain("--orchestra-muted")
   })
 
+  test.each(recolored)("%s measures filled controls against their own backgrounds", async (id, definition) => {
+    const checks = measurePalette(sources, definition.scheme, await shipped(`palette-${id}.css`))
+    for (const name of ["--mx-primary-text", "--mx-on-blue"]) {
+      const pair = checks.filter((check) => check.name === name)
+      expect(pair.length, name).toBeGreaterThan(0)
+      expect(
+        pair.every((check) => check.ratio >= AA),
+        `${id} ${name}`,
+      ).toBe(true)
+    }
+  })
+
+  test("the gate catches white labels on a pale primary fill and on selected dark-theme blue", async () => {
+    const primary = (await shipped("palette-github.css")).replace(/--mx-primary: #[0-9a-f]{6}/, "--mx-primary: #72acff")
+    expect(
+      measurePalette(sources, "light", primary).filter(
+        (check) => check.name === "--mx-primary-text" && check.ratio < AA,
+      ),
+    ).not.toEqual([])
+    const selected = (await shipped("palette-nord.css")).replace(/--mx-on-blue: #[0-9a-f]{6}/, "--mx-on-blue: #ffffff")
+    expect(
+      measurePalette(sources, "dark", selected).filter((check) => check.name === "--mx-on-blue" && check.ratio < AA),
+    ).not.toEqual([])
+  })
+
+  test("Atlas, Relay and Actions author colors through the palette manifest", async () => {
+    for (const source of [
+      "orchestra/relay/relay.css",
+      "orchestra/actions/actions.css",
+      "orchestra/chapters/atlas/atlas.css",
+    ]) {
+      expect(PALETTE_SOURCES).toContain(source)
+      expect(await shipped("palette-nord.css")).toContain(`/* ${source} */`)
+    }
+  })
+
   test.each(recolored)("%s keeps the hue of each of its roles", async (id, definition) => {
     const css = await shipped(`palette-${id}.css`)
     const pairs = [
@@ -98,6 +134,20 @@ describe("Orchestra palettes", () => {
         checks.filter((check) => check.ratio < AA).map((check) => `${check.name} ${check.value}`),
         scheme,
       ).toEqual([])
+    }
+  })
+
+  test("Orchestra Dark and Light measure labels on primary and selected-blue fills", () => {
+    for (const scheme of ["dark", "light"] as const) {
+      const checks = measureBase(sources, scheme)
+      for (const name of ["--mx-primary-text", "--mx-on-blue"]) {
+        const pairs = checks.filter((check) => check.name === name)
+        expect(pairs.length, `${scheme} ${name}`).toBeGreaterThan(0)
+        expect(
+          pairs.filter((check) => check.ratio < AA),
+          `${scheme} ${name}`,
+        ).toEqual([])
+      }
     }
   })
 

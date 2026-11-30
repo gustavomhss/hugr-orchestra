@@ -18,6 +18,83 @@ import { expandAdvanced } from "./compact-navigation.fixture"
 
 test.use({ viewport: { width: 1440, height: 900 } })
 
+for (const viewport of [
+  { width: 1366, height: 768 },
+  { width: 935, height: 522 },
+]) {
+  test(`local pipelines use one heading and expose the first card at ${viewport.width}x${viewport.height}`, async ({
+    page,
+  }, testInfo) => {
+    await page.setViewportSize(viewport)
+    await setup(page)
+    await openChapter(page)
+    await createPipeline(page)
+    const main = page.getByRole("main", { name: "Actions", exact: true })
+    await expect(main.getByRole("heading", { level: 1 })).toHaveText("Local pipelines")
+    await expect(main.locator(".actions-entry-header")).toHaveCount(0)
+    const local = main.locator('[data-mx-page="cicd"]')
+    await expect(local.getByRole("button", { name: "New pipeline", exact: true })).toBeInViewport({ ratio: 1 })
+    await expect(local.getByRole("textbox", { name: "Search local pipelines", exact: true })).toBeInViewport({
+      ratio: 1,
+    })
+    const card = local.locator("article[data-pipeline]")
+    await expect(card.getByRole("heading", { name: "Project checks", exact: true })).toBeInViewport({ ratio: 1 })
+    await expect(card.getByRole("button", { name: "Run", exact: true })).toBeInViewport({ ratio: 1 })
+    const rail = page.getByRole("complementary", { name: "Actions", exact: true })
+    for (const name of ["All workflows", "All runs", "Guardrails", "Settings"]) {
+      await expect(rail.getByRole("button", { name, exact: true })).toBeVisible()
+    }
+    await testInfo.attach(`actions-local-${viewport.width}`, {
+      body: await page.screenshot({ animations: "disabled" }),
+      contentType: "image/png",
+    })
+    await rail.getByRole("button", { name: "All workflows", exact: true }).click()
+    await expect(main.getByRole("heading", { level: 1 })).toHaveText("Actions")
+    await expect(main.getByRole("combobox", { name: "Provider", exact: true })).toBeVisible()
+  })
+}
+
+for (const palette of ["Gruvbox", "Nord", "AMOLED"]) {
+  test(`Actions surfaces and warning ink follow the ${palette} palette`, async ({ page }, testInfo) => {
+    await setup(page)
+    await page.goto("/orchestra/settings?section=general")
+    const picker = page.getByRole("radiogroup", { name: "Theme", exact: true })
+    await picker.getByRole("radio", { name: palette, exact: true }).click()
+    await expect(page.locator("html")).toHaveAttribute("data-orchestra-palette", palette.toLowerCase())
+    await openChapter(page)
+    await createPipeline(page)
+    const actions = page.locator(".actions-page")
+    const primary = actions.getByRole("button", { name: "New pipeline", exact: true })
+    await expect(primary).toBeEnabled()
+    await primary.hover()
+    await expect(primary).toHaveCSS("filter", "none")
+    const colors = await actions.evaluate((element) => {
+      const css = getComputedStyle(element)
+      return Object.fromEntries(
+        [
+          "--actions-warm",
+          "--mx-warm",
+          "--orchestra-warm",
+          "--actions-cv-field",
+          "--actions-rail",
+          "--wf-warm-card",
+        ].map((name) => [name, css.getPropertyValue(name).trim()]),
+      )
+    })
+    expect(colors["--actions-warm"]).toBe(colors["--orchestra-warm"])
+    expect(colors["--mx-warm"]).toBe(colors["--orchestra-warm"])
+    for (const color of Object.values(colors)) expect(color).not.toBe("")
+    await testInfo.attach(`actions-${palette.toLowerCase()}`, {
+      body: await page.screenshot({ animations: "disabled" }),
+      contentType: "image/png",
+    })
+    await testInfo.attach(`actions-${palette.toLowerCase()}-colors`, {
+      body: JSON.stringify(colors, null, 2),
+      contentType: "application/json",
+    })
+  })
+}
+
 test(`repository workflows, literal source, and unsent draft target the profile`, async ({ page }) => {
   const requests = await setup(page, { gitlab: true })
   await openChapter(page)
@@ -26,9 +103,7 @@ test(`repository workflows, literal source, and unsent draft target the profile`
     ".github/workflows/ci.ymlGitHub ActionsView",
     ".github/workflows/release.yamlGitHub ActionsView",
   ])
-  expect(
-    requests.filter((url) => url.pathname === "/api/fs/read"),
-  ).toEqual([])
+  expect(requests.filter((url) => url.pathname === "/api/fs/read")).toEqual([])
   const ci = await openSource(page, ".github/workflows/ci.yml")
   await expect(ci.locator('[data-slot="cicd-source"]')).toHaveText(source)
   expect(await ci.locator('[data-slot="cicd-source"]').textContent()).toBe(source)
@@ -38,20 +113,15 @@ test(`repository workflows, literal source, and unsent draft target the profile`
   const release = await openSource(page, ".github/workflows/release.yaml")
   await expect(release.locator('[data-slot="cicd-source"]')).toHaveText("name: Release\non: [workflow_dispatch]\n")
   await expect
-    .poll(() =>
-      requests
-        .filter((url) => url.pathname === "/api/fs/list")
-        .map((url) => url.searchParams.get("path")),
-    )
+    .poll(() => requests.filter((url) => url.pathname === "/api/fs/list").map((url) => url.searchParams.get("path")))
     .toEqual(["", ".github", ".github/workflows"])
   const reads = requests.filter((url) => url.pathname === "/api/fs/read")
+  expect(reads.map((url) => url.searchParams.get("path"))).toEqual([
+    ".github/workflows/ci.yml",
+    ".github/workflows/release.yaml",
+  ])
   expect(
-    reads.map((url) => url.searchParams.get("path")),
-  ).toEqual([".github/workflows/ci.yml", ".github/workflows/release.yaml"])
-  expect(
-    reads.every(
-      (url) => url.origin === serverA && url.searchParams.get("location[directory]") === directory,
-    ),
+    reads.every((url) => url.origin === serverA && url.searchParams.get("location[directory]") === directory),
   ).toBe(true)
   const mutations: string[] = []
   page.on("request", (request) => {
@@ -217,8 +287,8 @@ test("inventory and preview failures are recoverable", async ({ page }) => {
 test("pipelines are created, validated, edited, searched, persisted per profile and removed", async ({ page }) => {
   await setup(page)
   await openChapter(page)
-  await expect(page.getByRole("heading", { name: "CI/CD", level: 1 })).toBeVisible()
-  await expect(page.getByText("Server A repository · Configuration", { exact: true })).toBeVisible()
+  await expect(page.getByRole("heading", { name: "Local pipelines", level: 1 })).toBeVisible()
+  await expect(page.getByText("Server A repository · Actions", { exact: true })).toBeVisible()
   await expect(page.locator('[data-mx-page="cicd"] > .mx-inner > .mx-note')).toHaveText(
     "Run executes the commands in this repository's working tree on the server; Stop asks the server to end them. Triggers, branch checkout and deployments are not executed yet.",
   )
@@ -259,8 +329,8 @@ test("pipelines are created, validated, edited, searched, persisted per profile 
   await edit.getByRole("button", { name: "Save", exact: true }).click()
   await expect(card.locator(".mx-badge")).toHaveText(["Not run"])
 
-  const search = page.getByRole("textbox", { name: "Search CI/CD" })
-  await expect(search).toHaveAttribute("placeholder", "Search CI/CD")
+  const search = page.getByRole("textbox", { name: "Search local pipelines" })
+  await expect(search).toHaveAttribute("placeholder", "Search local pipelines")
   await search.fill("lint")
   await expect(card).toHaveCount(1)
   await expect(workflowRows(page)).toHaveCount(0)
@@ -373,9 +443,7 @@ test("a failing run fails the pipeline; confirmed cancellation cannot complete l
 })
 
 for (const failure of ["http", "network"] as const) {
-  test(`audit: stop ${failure} failure retains ownership and retry targets the same PTY`, async ({
-    page,
-  }) => {
+  test(`audit: stop ${failure} failure retains ownership and retry targets the same PTY`, async ({ page }) => {
     await setup(page)
     const pty = await mockPty(page)
     const prefix = "/api/pty"

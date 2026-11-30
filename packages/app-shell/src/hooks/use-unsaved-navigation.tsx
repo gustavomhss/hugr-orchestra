@@ -42,9 +42,11 @@ export function useUnsavedNavigation(options: Options) {
       return (
         <UnsavedDialog
           options={options}
-          proceed={() => {
+          proceed={(close) => {
             if (pending.current !== request) return
+            // Closing can dispose this dialog immediately. Claim the intent before its cleanup clears it.
             pending.current = undefined
+            close()
             request.selection?.()
             request.navigation?.()
             request.action?.()
@@ -79,16 +81,15 @@ export function useUnsavedNavigation(options: Options) {
   return (action: () => void) => confirm(action)
 }
 
-function UnsavedDialog(props: { options: Options; proceed: () => void }) {
+function UnsavedDialog(props: { options: Options; proceed: (close: () => void) => void }) {
   const language = useLanguage()
   const dialog = useDialog()
   const [busy, setBusy] = createSignal(false)
   const [error, setError] = createSignal("")
+  const lifetime = { active: true }
+  onCleanup(() => (lifetime.active = false))
   dialog.preventClose(busy)
-  const finish = () => {
-    dialog.close()
-    props.proceed()
-  }
+  const finish = () => props.proceed(() => dialog.close())
   const save = async () => {
     if (busy()) return
     setBusy(true)
@@ -96,6 +97,7 @@ function UnsavedDialog(props: { options: Options; proceed: () => void }) {
     const failure = await Promise.resolve()
       .then(props.options.save)
       .catch(() => language.t("common.requestFailed"))
+    if (!lifetime.active) return
     setBusy(false)
     if (failure) return setError(failure)
     finish()

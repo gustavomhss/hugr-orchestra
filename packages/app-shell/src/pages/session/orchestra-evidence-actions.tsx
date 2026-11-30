@@ -1,6 +1,5 @@
 import { useDialog } from "@orchestra/ui/context/dialog"
 import { DialogBody, DialogFooter, DialogHeader, DialogTitleGroup, DialogV2 } from "@orchestra/ui/v2/dialog-v2"
-import { ButtonV2 } from "@orchestra/ui/v2/button-v2"
 import { Icon } from "@orchestra/ui/v2/icon"
 import { createEffect, onCleanup, Show } from "solid-js"
 import { createStore } from "solid-js/store"
@@ -167,19 +166,19 @@ function ReplayDialog(props: ActionProps & { owner: EvidenceOwner }) {
         </Show>
       </DialogBody>
       <DialogFooter>
-        <ButtonV2 variant="ghost" onClick={copy}>
+        <button type="button" class="mx-btn" onClick={copy}>
           <bdi>{language.t(state.copied ? "orchestra.evidence.rerun.copied" : "orchestra.evidence.rerun.copy")}</bdi>
-        </ButtonV2>
-        <ButtonV2 variant="ghost" onClick={() => dialog.close()}>
+        </button>
+        <button type="button" class="mx-btn" onClick={() => dialog.close()}>
           <bdi>{language.t("common.cancel")}</bdi>
-        </ButtonV2>
-        <ButtonV2 variant="contrast" disabled={state.request !== "idle" || !!blocked()} onClick={run}>
+        </button>
+        <button type="button" class="mx-btn primary" disabled={state.request !== "idle" || !!blocked()} onClick={run}>
           <bdi>
             {language.t(
               state.request === "sending" ? "orchestra.evidence.rerun.sending" : "orchestra.evidence.rerun.confirm",
             )}
           </bdi>
-        </ButtonV2>
+        </button>
       </DialogFooter>
     </DialogV2>
   )
@@ -198,12 +197,12 @@ function AppendDialog(props: { owner: EvidenceOwner; onConfirm: () => void }) {
         />
       </DialogHeader>
       <DialogFooter>
-        <ButtonV2 variant="ghost" onClick={() => dialog.close()}>
+        <button type="button" class="mx-btn" onClick={() => dialog.close()}>
           <bdi>{language.t("common.cancel")}</bdi>
-        </ButtonV2>
-        <ButtonV2 variant="contrast" onClick={props.onConfirm}>
+        </button>
+        <button type="button" class="mx-btn primary" onClick={props.onConfirm}>
           <bdi>{language.t("orchestra.pr.append.confirm")}</bdi>
-        </ButtonV2>
+        </button>
       </DialogFooter>
     </DialogV2>
   )

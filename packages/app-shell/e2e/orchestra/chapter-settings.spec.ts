@@ -60,7 +60,7 @@ test("Models reports a failed scoped catalog and retries it without claiming the
   })
   await page.goto("/orchestra/settings?section=models", { waitUntil: "domcontentloaded" })
   const view = page.locator('[data-mx-page="settings"]')
-  await expect(view.getByRole("alert")).toContainText("Could not load models", { timeout: 30_000 })
+  await expect(view.getByRole("alert")).toContainText("Could not load models")
   await expect(view.getByText("No models yet. Connect a provider to choose its models.")).toHaveCount(0)
   await expect(view.getByRole("button", { name: "Connect provider", exact: true })).toHaveCount(0)
   state.fail = false

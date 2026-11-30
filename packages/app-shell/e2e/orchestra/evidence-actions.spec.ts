@@ -1,8 +1,67 @@
 import { expect, test } from "@playwright/test"
 import { attachImage, editor, evidenceFixture, evidencePage, runCard } from "./evidence.fixture"
 import { directory, sessionID } from "../performance/timeline-stability/fixture"
+import { contrast, parseColor } from "../../src/orchestra/palette/color"
 
 test.setTimeout(120_000)
+
+for (const scheme of ["light", "dark"] as const) {
+  test(`evidence confirmations use the shared primary and secondary geometry in ${scheme}`, async ({ page }) => {
+    const fixture = await evidencePage(page, { scheme })
+    await editor(page).fill("Keep this draft")
+    await runCard(page).getByRole("button", { name: "Run tests again…", exact: true }).click()
+    const dialog = page.getByRole("dialog")
+    const primary = dialog.getByRole("button", { name: "Run command", exact: true })
+    await expect(primary).toBeEnabled()
+    const style = await primary.evaluate((element) => {
+      const css = getComputedStyle(element)
+      return {
+        fill: css.backgroundColor,
+        ink: css.color,
+        primary: css.getPropertyValue("--mx-primary").trim(),
+        onPrimary: css.getPropertyValue("--mx-primary-text").trim(),
+      }
+    })
+    expect(parseColor(style.fill)).toEqual(parseColor(style.primary))
+    expect(parseColor(style.ink)).toEqual(parseColor(style.onPrimary))
+    expect(contrast(parseColor(style.ink)!, parseColor(style.fill)!)).toBeGreaterThanOrEqual(4.5)
+    for (const button of await dialog.locator('[data-slot="dialog-footer"] button').all()) {
+      await expect(button).toHaveCSS("min-block-size", "30px")
+      await expect(button).toHaveCSS("border-radius", "6px")
+      await expect(button).toHaveCSS("background-image", "none")
+    }
+    await test
+      .info()
+      .attach(`replay-primary-${scheme}`, {
+        body: await page.screenshot({ animations: "disabled" }),
+        contentType: "image/png",
+      })
+    await page.keyboard.press("Tab")
+    await primary.focus()
+    await expect(primary).toHaveCSS("outline-style", "solid")
+    await test
+      .info()
+      .attach(`replay-primary-${scheme}-focus`, {
+        body: await page.screenshot({ animations: "disabled" }),
+        contentType: "image/png",
+      })
+    await dialog.getByRole("button", { name: "Cancel", exact: true }).click()
+    await runCard(page).getByRole("button", { name: "Prepare pull request…", exact: true }).click()
+    const append = dialog.getByRole("button", { name: "Add to draft", exact: true })
+    await expect(append).toBeEnabled()
+    await expect(append).toHaveCSS("background-color", style.fill)
+    await expect(append).toHaveCSS("min-block-size", "30px")
+    await test
+      .info()
+      .attach(`append-primary-${scheme}`, {
+        body: await page.screenshot({ animations: "disabled" }),
+        contentType: "image/png",
+      })
+    await dialog.getByRole("button", { name: "Cancel", exact: true }).click()
+    await expect(editor(page)).toHaveText("Keep this draft")
+    expect(fixture.writes).toEqual([])
+  })
+}
 
 test("replay confirms exact command, preserves draft and attachment, and creates a distinct run", async ({ page }) => {
   const fixture = await evidencePage(page)

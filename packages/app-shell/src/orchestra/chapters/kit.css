@@ -12,6 +12,8 @@ html[data-color-scheme] body[data-mx-kit] {
   --mx-dim: #bcc9d7;
   --mx-strong: #e1e9f0;
   --mx-blue: #9dc2e8;
+  --mx-on-blue: #111922;
+  --mx-warm: var(--orchestra-warm);
   --mx-good: #9ecab3;
   --mx-bad: #eeafa9;
   /* Quiet glass: surfaces carry no top glint (owner decision); the token stays so box-shadow lists keep one shape. */
@@ -39,6 +41,7 @@ html[data-color-scheme="light"] body[data-mx-kit] {
   --mx-dim: #343d48;
   --mx-strong: #263341;
   --mx-blue: #003e72;
+  --mx-on-blue: #fff;
   --mx-good: #00472c;
   --mx-bad: #72211b;
   --mx-highlight: 0 0 transparent;

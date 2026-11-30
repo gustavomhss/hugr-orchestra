@@ -136,6 +136,9 @@ these. The legacy `--v2-*`, `--text-*`, `--surface-*` and `--border-*` names are
 - Do not write light-mode overrides that restate a token's light value.
 - Primary action: `--mx-primary` (flat `#3873b0`) with `--mx-primary-text` white. It is the only saturated
   fill on a screen.
+- Selected blue indicators use `--mx-blue` with `--mx-on-blue`, not the primary button's white label.
+  Dark schemes use dark ink on the lighter blue; Light uses white ink on the darker blue. Atlas step/chapter
+  markers and Board shipped-count bars share this pair.
 
 ### 4.3 Palettes
 
@@ -145,6 +148,15 @@ gives eight anchors per theme (background, surface, text, muted, accent, success
 fails if a palette cannot hold AA.
 
 - AMOLED keeps true black: surface `#111111`, no photograph behind the glass, accent in the HuGR logo blue.
+- Filled-label contrast is measured against the control's own fill, including pure white and black. Generated
+  primaries preserve the white label and adjust the fill's lightness to AA without changing its hue family.
+  Hover uses the border/focus treatment, preserving the measured text/fill pair; a whole-button brightness filter
+  would also transform the label and invalidate that contract.
+- `PALETTE_SOURCES` covers Relay, Actions and Atlas as well as the shell and chapter kit. A new color-bearing
+  stylesheet belongs in that manifest. Atlas defines its surface, syntax, LLM, selected-ink and shadow roles in
+  the base scope; light rules only override values that actually differ. Warning ink follows `--orchestra-warm`.
+- Logo artwork and images keep their content colors. Syntax illustrations use the shared syntax roles; the
+  Atlas LLM/advisory role stays distinct from warning and success and is recolored as part of the palette.
 - After any change to an Orchestra stylesheet, rerun the generator: palettes copy every rule that carries a color.
 
 ## 5. Scales
@@ -181,6 +193,8 @@ Inter (bundled variable font), with `"Mx Inter"` and `"Mx Inter Medium"` for the
 
 No half pixels. Hierarchy comes from size, weight and the color steps above, not from more sizes.
 Eyebrow: `xs`, weight 600 via `--mx-emphasis`, tracking `0.1em`, uppercase, `--orchestra-muted`.
+Shared legacy title tracking tokens are lengths: `--letter-spacing-tight: -0.16px` and
+`--letter-spacing-tightest: -0.32px`. A unitless nonzero custom value is invalid when used by `letter-spacing`.
 
 ### 5.3 Motion
 
@@ -192,6 +206,10 @@ Eyebrow: `xs`, weight 600 via `--mx-emphasis`, tracking `0.1em`, uppercase, `--o
 
 Under `prefers-reduced-motion` both durations become 0ms. Infinite loops (spinners, pulses) keep their own timing.
 Dialogs and their overlay have no motion on purpose: `orchestra-accessibility.spec.ts` depends on it.
+Atlas canvas graphs observe appearance and reduced-motion preferences while mounted. Appearance changes repaint
+nodes, labels, links and particles without resetting the selected unit or view. Reduced motion removes particles
+and animated layout/navigation; an in-flight pan or zoom finishes immediately when the preference changes.
+Manual dragging, selection, fit and zoom remain available. Automatic fitting is immediate and stops after user input.
 
 The opening splash (`apps/desktop/src/renderer/splash`) is the only opening mark: the comet video, at most 960 CSS px
 wide (its 1920 px source at 2x), holds its last frame until the app mounts and then fades. Loading screens underneath
@@ -225,6 +243,9 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
 
 - **Buttons.** Primary: `--mx-primary` fill, white text, one per view. Secondary: no fill until hover, then
   `--orchestra-surface-hover`. Destructive: `--orchestra-danger` text, fill only on confirm.
+  Chapter creation, the empty Home's Open project and the execution replay's Run command use `.mx-btn.primary`.
+  Use the action's semantics to choose the treatment; a destructive confirmation is not a primary merely because
+  it is the final button. Existing session composer/send controls keep their own documented treatment.
 - **Tabs.** The close button shows only on hover or for the active tab. A single seam between stacked surfaces.
   The active tab is a chrome glass plate (glass tint, border, shadow and filter) inside the strip.
 - **Breadcrumb.** The window breadcrumb names built-in views in Title Case, the same words as the sidebar
@@ -251,6 +272,10 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   `.mx-toolbar` as `.mx-search` with a placeholder and the same text as `aria-label` (no visible label), the profile
   badge beside it. On WIP chapters the seal sits above the page and the page gives back its height (top padding
   14px), so the eyebrow lands at the same height (117px in the dev app) with or without it.
+  Actions' local view has one **Local pipelines** header. Remote workflow browsing, runs, Guardrails, resources
+  and settings remain in its rail; the remote Actions masthead and provider controls return when a remote view opens.
+  Home's two title lines each isolate their content direction, so fallback English punctuation stays attached in
+  RTL layouts. Token rankings name token usage, and per-model quantities show the token unit.
   Chapters that build their own page (Settings, Workspaces, Agents, the CI/CD library) use the same kit markup:
   `header.mx-heading` holding a `div` with `.mx-eyebrow`, the h1 and the sentence, then the action. The eyebrow
   appears once per view: a breadcrumb shows only on contextual pages, never above a chapter's own eyebrow.
