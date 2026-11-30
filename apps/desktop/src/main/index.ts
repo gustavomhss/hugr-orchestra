@@ -506,7 +506,10 @@ const main = Effect.gen(function* () {
     const cwd = join(app.getPath("userData"), "global")
     mkdirSync(cwd, { recursive: true })
     const owned = yield* Effect.promise(() =>
-      shutdown.startup.acquire((signal) => shellEnvReady.then((shellEnv) => Promise.allSettled([resolveOwnedCli(logger, shellEnv?.XDG_STATE_HOME, signal), sidecarLaunchEnv(app.getPath("userData"))])).then(
+      shutdown.startup.acquire((signal) => Promise.allSettled([
+        resolveOwnedCli(logger, () => shellEnvReady.then((shellEnv) => shellEnv?.XDG_STATE_HOME), signal),
+        shellEnvReady.then(() => sidecarLaunchEnv(app.getPath("userData"))),
+      ]).then(
         async ([cli, env]) => {
           if (cli.status === "rejected") throw cli.reason
           if (env.status === "rejected") throw env.reason

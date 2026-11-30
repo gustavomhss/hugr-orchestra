@@ -65,31 +65,31 @@ export async function startBackgroundCli(logger: Logger, shellStateHome?: string
 
 /** The bundled CLI, verified against its manifest (packaged builds run an installed, signature-checked copy). */
 export async function resolveCliBinary(logger: Logger, shellStateHome?: string, signal?: AbortSignal) {
-  const { artifact, cache } = await prepareCliArtifact(logger, shellStateHome, signal)
+  const { artifact, cache } = await prepareCliArtifact(logger, signal)
   const { finishCliResolution } = await import("./cli-cache")
   signal?.throwIfAborted()
-  return finishCliResolution(artifact, () => run(artifact.path, ["--version"], logger, { signal }), cache)
+  return finishCliResolution(artifact, () => run(artifact.path, ["--version"], logger, { signal }), cache(shellStateHome))
 }
 
-export async function resolveOwnedCli(logger: Logger, shellStateHome?: string, signal?: AbortSignal): Promise<{
+export async function resolveOwnedCli(logger: Logger, shellStateHome: () => Promise<string | undefined>, signal?: AbortSignal): Promise<{
   path: string
   expectedVersion?: string
   finalize?: (verifiedVersion: string) => Promise<void>
 }> {
   const { app } = await import("electron")
-  if (!app.isPackaged || process.platform !== "darwin") return { path: await resolveCliBinary(logger, shellStateHome, signal) }
-  const { artifact, cache } = await prepareCliArtifact(logger, shellStateHome, signal, true)
+  if (!app.isPackaged || process.platform !== "darwin") return { path: await resolveCliBinary(logger, await shellStateHome(), signal) }
+  const { artifact, cache } = await prepareCliArtifact(logger, signal, true)
   const { finishCliResolution } = await import("./cli-cache")
   return {
     path: artifact.path,
     expectedVersion: artifact.version,
     async finalize(verifiedVersion) {
-      await finishCliResolution(artifact, async () => verifiedVersion, cache)
+      await finishCliResolution(artifact, async () => verifiedVersion, cache(await shellStateHome()))
     },
   }
 }
 
-async function prepareCliArtifact(logger: Logger, shellStateHome?: string, signal?: AbortSignal, deferPrune = false) {
+async function prepareCliArtifact(logger: Logger, signal?: AbortSignal, deferPrune = false) {
   signal?.throwIfAborted()
   const { app } = await import("electron")
   const { nativeCliTarget, signatureCheck, verifyCliArtifact } = await import("./cli-artifacts")
@@ -137,16 +137,17 @@ async function prepareCliArtifact(logger: Logger, shellStateHome?: string, signa
   })
   return {
     artifact,
-    cache: app.isPackaged
-      ? {
-          directory: join(app.getPath("userData"), "cli"),
-          stateHomes: cliStateHomes(join(homedir(), ".local", "state"), [
-            stateHome,
-            shellStateHome,
-            ...desktopStateNames.map((name) => join(app.getPath("appData"), name)),
-          ]),
-        }
-      : undefined,
+    cache: (shellStateHome: string | undefined) => {
+      if (!app.isPackaged) return
+      return {
+        directory: join(app.getPath("userData"), "cli"),
+        stateHomes: cliStateHomes(join(homedir(), ".local", "state"), [
+          stateHome,
+          shellStateHome,
+          ...desktopStateNames.map((name) => join(app.getPath("appData"), name)),
+        ]),
+      }
+    },
   }
 }
 

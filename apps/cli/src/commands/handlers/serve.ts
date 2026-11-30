@@ -147,8 +147,6 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
     )
     const { ActivityArmLedger } = yield* Effect.promise(() => import("@orchestra/core/activity-arm"))
     const { ActivityApplyService } = yield* Effect.promise(() => import("@orchestra/core/activity-apply"))
-    const { ActivityStopService } = yield* Effect.promise(() => import("@orchestra/core/activity-stop-service"))
-    const { ActivityQuarantineCustody } = yield* Effect.promise(() => import("@orchestra/core/activity-quarantine-custody"))
     const scope = yield* Layer.build(AppNodeBuilder.build(Database.node))
     const database = Context.get(scope, Database.Service)
     const arm = process.platform === "linux" ? yield* Effect.gen(function* () {
@@ -160,9 +158,15 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
     }) : ActivityArmLedger.make(database)
     const apply = ActivityApplyService.make(database)
     const stop = process.platform === "win32" || (process.platform === "linux" && Boolean(isolation?.trim()))
-      ? ActivityStopService.make(database)
+      ? yield* Effect.promise(async () => {
+        const { ActivityStopService } = await import("@orchestra/core/activity-stop-service")
+        return ActivityStopService.make(database)
+      })
       : undefined
-    const custody = process.platform === "win32" ? ActivityQuarantineCustody.make(database) : undefined
+    const custody = process.platform === "win32" ? yield* Effect.promise(async () => {
+      const { ActivityQuarantineCustody } = await import("@orchestra/core/activity-quarantine-custody")
+      return ActivityQuarantineCustody.make(database)
+    }) : undefined
     if (custody) {
       const { ActivityQuarantineArchive } = yield* Effect.promise(() => import("@orchestra/core/activity-quarantine-archive"))
       const unbind = ActivityQuarantineArchive.bind(custody)

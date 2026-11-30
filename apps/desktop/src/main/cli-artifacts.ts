@@ -159,10 +159,16 @@ export async function readCliManifest(directory: string): Promise<CliArtifactMan
   return manifest as CliArtifactManifest
 }
 
-export async function verifyCliArtifact(directory: string, target: string): Promise<{ path: string; version: string }> {
+export async function verifyCliArtifact(
+  directory: string,
+  target: string,
+  pin?: Pick<CliArtifactManifest["artifacts"][number], "file" | "sha256"> & { version: string },
+): Promise<{ path: string; version: string }> {
   const manifest = await readCliManifest(directory)
   const artifact = manifest.artifacts.find((entry) => entry.target === target)
   if (!artifact) throw new Error(`CLI artifact missing for target: ${target}`)
+  if (pin && (artifact.file !== pin.file || artifact.sha256 !== pin.sha256 || manifest.version !== pin.version))
+    throw new Error(`CLI artifact differs from the pinned source: ${target}`)
   const digest = await withCliFile(directory, artifact.file, async (handle) => {
     const hash = createHash("sha256")
     // The installed CLI can be hundreds of MiB. Bound the allocation on every verified startup.

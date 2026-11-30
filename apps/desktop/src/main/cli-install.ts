@@ -32,6 +32,7 @@ export async function installCliArtifact(
   const manifest = await readCliManifest(source)
   const artifact = manifest.artifacts.find((entry) => entry.target === target)
   if (!artifact) throw new Error(`CLI artifact missing for target: ${target}`)
+  const pin = { file: artifact.file, sha256: artifact.sha256, version: manifest.version }
   const directory = join(cache, `${manifest.version.replace(/[^a-zA-Z0-9._-]/g, "-")}-${target}-${artifact.sha256}`)
   const existing = await readCliManifest(directory)
     .then(async (installed) => {
@@ -47,7 +48,7 @@ export async function installCliArtifact(
         await RipgrepBundle.verify(join(directory, "ripgrep"), cliRipgrepKey(target)!, { signature: options.signature })
       // A cache without the pair (an install from before the pair shipped) is rebuilt, not returned.
       await requireOmniPair(directory, target)
-      return verifyCliArtifact(directory, target)
+      return verifyCliArtifact(directory, target, pin)
     })
     .catch(() => undefined)
   // A valid installed copy is checked against the digest its directory is named for, so the bundle's own copy is hashed
@@ -56,14 +57,16 @@ export async function installCliArtifact(
     if (!options.deferPrune) await pruneStaleCliInstalls(cache, directory)
     return existing
   }
-  const bundled = await verifyCliArtifact(source, target)
-  if (manifest.version !== bundled.version) throw new Error("CLI source manifest changed during installation")
+  // readCliManifest confined the source path. On Mac, verify the cloned bytes against that same pin before publishing.
+  const bundled = process.platform === "darwin"
+    ? join(source, artifact.file)
+    : (await verifyCliArtifact(source, target, pin)).path
   const companions = await requireOmniPair(join(source, `omni-${target}`), target)
   await mkdir(directory, { recursive: true })
   if (!(await lstat(directory)).isDirectory()) throw new Error("CLI cache root must be a real directory")
   const staging = await mkdtemp(join(directory, ".install-"))
   // APFS can clone the bundled binary without copying its contents. The staged and published files are still verified.
-  return copyFile(bundled.path, join(staging, artifact.file), process.platform === "darwin" ? constants.COPYFILE_FICLONE : 0)
+  return copyFile(bundled, join(staging, artifact.file), process.platform === "darwin" ? constants.COPYFILE_FICLONE : 0)
     .then(async () => {
       if (!target.startsWith("windows-")) await chmod(join(staging, artifact.file), 0o755)
       // The installed binary loads its omni pair, tree-sitter and rg from beside itself, so the bundle's copies move
@@ -74,7 +77,7 @@ export async function installCliArtifact(
       if (ripgrep !== undefined)
         await copyCliRipgrep(ripgrep, join(staging, "ripgrep"), target, { signature: options.signature })
       await writeFile(join(staging, "manifest.json"), JSON.stringify({ ...manifest, artifacts: [artifact] }))
-      await verifyCliArtifact(staging, target)
+      await verifyCliArtifact(staging, target, pin)
       await requireOmniPair(staging, target)
       for (const name of omniCompanions(target)) {
         await rm(join(directory, name), { recursive: true, force: true })
@@ -87,7 +90,7 @@ export async function installCliArtifact(
       await rename(join(staging, artifact.file), join(directory, artifact.file))
       await rename(join(staging, "manifest.json"), join(directory, "manifest.json"))
       await requireOmniPair(directory, target)
-      const verified = await verifyCliArtifact(directory, target)
+      const verified = await verifyCliArtifact(directory, target, pin)
       if (!options.deferPrune) await pruneStaleCliInstalls(cache, directory)
       return verified
     })
