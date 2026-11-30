@@ -6,9 +6,23 @@ This campaign implements the complete 2026-11-29 audit: **42 findings (3 P1, 27 
 
 The original audit is frozen in [audit.json](audit.json), SHA-256 `f95a30d54d768d0896d16985d5fa9f471769e63f39403d66b99c376b6daf807b`. It is not rewritten to make post-change evidence look like a pre-change reproduction. Every original ID has one owner, an implementation, source/test paths, acceptance notes and proof limits in [status.json](status.json). There are no omitted P3 items or orphan investigation IDs.
 
-The product snapshot used by the final scoped qualification is remote commit `3f2e62b8735e8cf691db58f793408064444fcf3f` (local commit `6efbc330f47aaac9cbb861f2fe0d589d0f0003fd`), tree `6e322008e7be2b570f01a531095e255c91e38d9a`. The Git Data publication verified equality of the local and remote trees. Scoped requests add only `.ci-run.json` to the selected product tree; they are recorded separately from product commits.
+The product snapshot used by the initial scoped qualification is remote commit `3f2e62b8735e8cf691db58f793408064444fcf3f` (local commit `6efbc330f47aaac9cbb861f2fe0d589d0f0003fd`), tree `6e322008e7be2b570f01a531095e255c91e38d9a`. The recovery snapshot below continues that work. Git Data publication verified equality of the local and remote trees. Scoped requests add only `.ci-run.json` to the selected product tree; they are recorded separately from product commits.
 
-**This document is an evidence snapshot prepared before the full epic gate.** The authoritative full-workflow result, final PR head and merge receipt are recorded on [PR #1769](https://github.com/gustavomhss/hugr-orchestra/pull/1769). A pending gate is not represented as a completed merge in this file, and a failed predecessor workflow is not relabeled green.
+**This document contains the initial and recovery evidence snapshots prepared before their corresponding full epic gates.** The authoritative full-workflow result, final PR head and merge receipt are recorded on [PR #1769](https://github.com/gustavomhss/hugr-orchestra/pull/1769). A pending gate is not represented as a completed merge in this file, and a failed predecessor workflow is not relabeled green.
+
+## Session recovery — 2026-11-30
+
+The interrupted `xinelo` session had published PR head `16b1900ca3ced2a82681aa03aa669a321a317f87`. Five subsequent repairs survived as ancestors of scoped CI commits, ending at product commit `236dc0ce157fd40c0cad3e5fc0283a576ddad451`: release fixture inputs, toolkit startup synchronization, heartbeat Markdown readiness, Board router context, and settings/Schedule keyboard readiness. All five scoped workflows passed. The [recovery qualification](recovery-qualification.json) records their exact commits and runs.
+
+The original [full test run](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456) completed with **98 jobs: 83 success, 14 failure and 1 skipped**. Those failures remain recorded. The recovery includes current `dev` at `75d8bd7e7bad7976936e35d729ea6d01169b9754`, including upstream Monitor/startup, Genesis and desktop/release changes, without attributing them to this campaign.
+
+The recovered product source is **`6e1e66e6d25fc8d534691284fa42a5e8f13b935b`**, tree **`f852e3a25350002e19f8601596f41f3ffbb0d869`**. It completes seven terminal accessibility strings in the 60 previously missing locale files (420 additions; English and existing Brazilian Portuguese unchanged). [Localization notes](recovery-localization-review.md) retain source and language-review limits. Eight oversized changed files now delegate bounded responsibilities to separate modules while preserving public exports, reactive ownership and test assertions. No guard waiver or acceptance criterion was weakened.
+
+The [focused CI receipt](recovery-focused-qualification.json) verifies **71 leaf cases passed** in [units/browser fixtures](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46472591381), and **79 passed / 1 expected skip** in [eight production E2E specs](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46472602182), with one worker and zero retries. The three Board harness wrappers are excluded from the leaf count. The skip is the existing Agents Escape/WIP-tooltip case, unavailable in production. Both CI trees differ from the product only by their request file.
+
+App-shell (including E2E) and session-UI typechecks passed. Canonical client generation produced no diff. Product-head guardrails reported 78 rules, 293 changed paths and zero gate/warn findings or errors. Godfile reported 6,567 source files, 353 existing/allowed warnings and zero errors. No tests ran locally. [Independent source review](recovery-source-review.json) preserves all 49 IDs, all 185 acceptance strings and the original audit digest. [Root visual review](recovery-visual-review.json) records 13 personally inspected original captures and their artifact hashes, covering Agents, Home/KPIs, project pickers, Brazilian Portuguese units and English fallback in RTL.
+
+The fresh integration benchmark pair is preserved in [recovery before](recovery-performance-before.json) and [recovery after](recovery-performance-after.json), with all raw records, [derived comparisons](recovery-performance-comparison.json) and [review limits](recovery-performance-review.md). It compares the recovered integration before the final extractions with the final product on the same dependency lock and benchmark harness. Historical after5 below remains a separate observation. The renewed full epic gate and merge receipt are authoritative on the linked PR; this snapshot does not claim their completion. Both new benchmark runs passed 18/18 executions, with zero retries and all 120 metric records. Streaming medians under artificial 30× CPU throttling were 51.4191/52.8984/65.1485 seconds before and 44.6523/42.9907/51.5425 seconds after. The new after is lower than its integration reference but 6.30–10.25% higher than historical after5; Azure/AWS runner and integration differences prevent a causal speedup or equivalence claim.
 
 ## Product changes
 
@@ -89,9 +103,9 @@ Session changes are qualified with the same production six-case benchmark before
 
 These are CPU-throttled stress scenarios, not normal production response-time promises. Completion and metric collection are gates. The repository does not define a machine-independent timing threshold, and this campaign does not invent one. Cross-run infrastructure differences and any observed timing increase must be reported before drawing a causal performance conclusion.
 
-### Final production qualification
+### Initial production qualification (before recovery)
 
-The final source snapshot `3f2e62b8735e8cf691db58f793408064444fcf3f` passed the repository's production performance gates in [run 46362703262](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46362703262/job/141661242135): **18/18 executions, zero retries**, with 18 BENCHMARK and 102 BENCHMARK_PAGE records. These gates require scenario completion and metric collection; they do not introduce machine-dependent timing thresholds. The harness, fixtures, renderer, browser configuration and serial execution settings are unchanged.
+The initial source snapshot `3f2e62b8735e8cf691db58f793408064444fcf3f` passed the repository's production performance gates in [run 46362703262](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46362703262/job/141661242135): **18/18 executions, zero retries**, with 18 BENCHMARK and 102 BENCHMARK_PAGE records. These gates require scenario completion and metric collection; they do not introduce machine-dependent timing thresholds. The harness, fixtures, renderer, browser configuration and serial execution settings are unchanged.
 
 Streaming values below are the **median of three completion observations, in seconds, under artificial 30× CPU throttling**. They are not normal user-device latency.
 
@@ -120,6 +134,8 @@ Some acceptance criteria rely partly on a reviewed shared component contract rat
 
 ## Review material
 
+- [Recovery qualification](recovery-qualification.json), [focused CI](recovery-focused-qualification.json), [source review](recovery-source-review.json), [visual review](recovery-visual-review.json) and [localization notes](recovery-localization-review.md): continuation of the interrupted session, preserving failed predecessors and original proof boundaries.
+- [Recovery performance review](recovery-performance-review.md) and [comparison](recovery-performance-comparison.json): the new integration pair with exact source identity and lossless raw records.
 - [Original audit](audit.json): original severity, evidence, proposal and acceptance criteria.
 - [Per-item disposition](status.json): all 49 IDs, implementation and qualification limits.
 - [Run ledger](ci-ledger.json) and [latest per-case receipts](runtime-receipts.json): exact versions and actual outcomes.

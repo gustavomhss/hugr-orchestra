@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "audit_date": "2026-11-29",
-  "record_type": "Evidence snapshot frozen before the single final full-epic workflow. Later gate and merge receipts are authoritative on the linked PR, avoiding a new source head merely to record its own test result.",
+  "record_type": "Initial and recovery evidence snapshots prepared before their corresponding full-epic workflows. Historical product_snapshot and per-criterion receipts remain unchanged. The recovery_snapshot links the continuation; complete final gate and merge receipts are authoritative on the linked PR.",
   "repository": "gustavomhss/hugr-orchestra",
   "base_sha": "e0e9896aba29cc6e3a5d91fbde0e8bc6077b84f6",
   "integrated_dev": "651f2074c397fd813e10fd59ef8ba93a97922598",
@@ -4535,5 +4535,27 @@
       ],
       "scope_note": "Contract implemented, independently reviewed and mapped to the stated scoped evidence. This status does not promote partial or native-platform acceptance to a verified result. Original runtime hypotheses are not retrospectively claimed as pre-fix reproductions. Full-epic and merge receipts are recorded on PR #1769."
     }
-  ]
+  ],
+  "recovery_snapshot": {
+    "date": "2026-11-30",
+    "session": "xinelo",
+    "original_published_head": "16b1900ca3ced2a82681aa03aa669a321a317f87",
+    "recovered_product_head": "236dc0ce157fd40c0cad3e5fc0283a576ddad451",
+    "integrated_dev": "75d8bd7e7bad7976936e35d729ea6d01169b9754",
+    "product_snapshot": {
+      "remote_commit": "6e1e66e6d25fc8d534691284fa42a5e8f13b935b",
+      "tree": "f852e3a25350002e19f8601596f41f3ffbb0d869"
+    },
+    "qualification": "recovery-qualification.json",
+    "focused_receipts": "recovery-focused-qualification.json",
+    "source_review": "recovery-source-review.json",
+    "visual_review": "recovery-visual-review.json",
+    "localization_review": "recovery-localization-review.md",
+    "performance_review": "recovery-performance-review.md",
+    "performance_comparison": "recovery-performance-comparison.json",
+    "original_audit_and_acceptance_preserved": true,
+    "all_native_acceptance_verified": false,
+    "final_integration_receipt": "https://github.com/gustavomhss/hugr-orchestra/pull/1769",
+    "interpretation": "Continuation source and focused evidence are recorded separately from the historical per-criterion receipts. This pre-gate snapshot does not relabel the failed original epic run as passing or claim a completed renewed full gate/merge."
+  }
 }
