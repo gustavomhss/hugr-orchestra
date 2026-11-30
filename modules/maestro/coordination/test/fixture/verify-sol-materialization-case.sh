@@ -72,19 +72,32 @@ if [[ $# == 6 ]]; then
   authoring=$(realpath -e -- "$3")
   native_db=$(realpath -e -- "$4")
   [[ -d $authoring && -f $native_db ]]
-  run_verifier "$manifest" "$authoring" "$native_db" "$plan" "$session" > "$scratch/current.json"
+  ORCHESTRA_SOL_NATIVE_BINDING_NEGATIVE=1 ORCHESTRA_SOL_NATIVE_SESSION_NEGATIVE=1 ORCHESTRA_SOL_MATERIALIZATION_NEGATIVE=1 \
+    run_verifier "$manifest" "$authoring" "$native_db" "$plan" "$session" > "$scratch/current.json"
 fi
-python3 - "$scratch/current.json" "$plan" "$session" "$current" "$current_tree" "$preceding" "$preceding_tree" \
+python3 - "$#" "$scratch/current.json" "$plan" "$session" "$current" "$current_tree" "$preceding" "$preceding_tree" \
   "$runtime_head" "${script_sha256%% *}" "${verifier_sha256%% *}" "$refusal" <<'PY'
 import json, os, sys
 from pathlib import Path
 
-positive, plan, session, current, current_tree, preceding, preceding_tree, runtime, driver, verifier, refusal = sys.argv[1:]
+mode, positive, plan, session, current, current_tree, preceding, preceding_tree, runtime, driver, verifier, refusal = sys.argv[1:]
 result = {"result": "STALE_MANIFEST_REJECTED"}
-if Path(positive).is_file():
+if mode == "6":
     result = json.loads(Path(positive).read_text())
-    if (result["result"], result["nativePlanCompared"], result["nativeSessionCompared"]) != ("PASS", plan, session):
+    if (result.get("result"), result.get("nativePlanCompared"), result.get("nativeSessionCompared")) != ("PASS", plan, session):
         raise SystemExit("The exact current manifest must pass with the actual plan and expected Session")
+    def control_result(name):
+        control = result.get(name)
+        return control.get("result") if isinstance(control, dict) else None
+
+    if (
+        result.get("negativeControls") != [
+            "judge-lost-blocking", "judge-lost-diff", "judge-context-changed", "terminal-command-swapped"
+        ]
+        or control_result("nativeSessionLookupControl") != "REJECTED_AT_SESSION_SCOPED_LOOKUP"
+        or control_result("syntheticNativeBindingControl") != "REJECTED_AT_NATIVE_BINDING_COMPARISON"
+    ):
+        raise SystemExit("The current manifest receipt is missing required negative-control results")
 result["staleManifestRefusedBeforeStoreAccess"] = True
 result["manifestControl"] = {
     "current": {"head": current, "tree": current_tree},
