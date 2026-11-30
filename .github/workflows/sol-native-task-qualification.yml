@@ -22,6 +22,7 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
           ref: a8f3e6b884f18d0924639602eb9d3a4970d3c54b
+          fetch-depth: 0
           persist-credentials: false
       - uses: ./.github/actions/setup-bun
       - uses: ./.github/actions/omni-binaries
