@@ -11,6 +11,7 @@ import { MaestroEvent } from "@orchestra/schema/maestro-event"
 export const projectID = "6d2de99a197af9c167f4291bc31321b4dd341c0c"
 export const documentID = "894f3fb3-d039-4286-95b0-bc612a133ea1"
 export const versionID = "ccb17349-52dd-41a1-ab0b-a87e673b80c4"
+export const catalogCallOutsideWindow = "The retained native catalog call is absent from the pinned Session window"
 export const parameterNames = [
   "SOL_BASE_SOURCE_BLOB",
   "SOL_BASE_TEST_BLOB",
@@ -110,7 +111,7 @@ export function readNativeWorkflowCatalog(
     >("select seq, id, type, data from event where aggregate_id = ? and seq > ? and seq < ? order by seq")
     .all(expected.sessionID, expected.afterSeq, plan.seq)
   const retained = rows.find((row) => row.id === pins.callEventID && row.type.startsWith("session.next.tool.called."))
-  ok(retained, "The retained native catalog call is absent from the pinned Session window")
+  ok(retained, catalogCallOutsideWindow)
   const call = { ...retained, rawData: retained.data, data: Schema.decodeUnknownSync(CallData)(json(retained.data)) }
   equal(call.data.tool, "maestro_workflows", "The retained event is not the native catalog tool call")
   equal(call.data.sessionID, expected.sessionID)
@@ -152,6 +153,45 @@ export function readNativeWorkflowCatalog(
     success,
     plan: { id: expected.planID, seq: plan.seq, type: plan.type },
   }
+}
+
+export function readHistoricalNativeCatalogCall(
+  database: string,
+  current: ReturnType<typeof readNativeWorkflowCatalog>,
+) {
+  using db = new Database(database, { readonly: true, strict: true })
+  // Select a different actual call and its success from before the current case's lower bound.
+  const historical = db.query<{ id: string; seq: number }, [string, number, string, string]>(`
+    select called.id, called.seq
+    from event as called join event as settled
+      on settled.aggregate_id = called.aggregate_id
+      and settled.seq > called.seq
+      and json_extract(settled.data, '$.callID') = json_extract(called.data, '$.callID')
+    where called.aggregate_id = ? and settled.seq <= ?
+      and called.type glob 'session.next.tool.called.*'
+      and settled.type glob 'session.next.tool.success.*'
+      and json_extract(called.data, '$.tool') = 'maestro_workflows'
+      and json_extract(called.data, '$.input.workflow') = ?
+      and case when json_valid(json_extract(settled.data, '$.content[0].text'))
+        then json_extract(json_extract(settled.data, '$.content[0].text'), '$.workflows[0].publishedVersionID')
+      end = ?
+    order by called.seq desc
+    limit 1
+  `).get(current.sessionID, current.afterSeq, documentID, versionID)
+  ok(historical && historical.seq > 1 && historical.id !== current.callEventID,
+    "The current case needs a different successful native catalog call for the same publication")
+  // Reuse the positive collector to validate the actual rival and its unique successful outcome.
+  const verified = readNativeWorkflowCatalog(database, {
+    sessionID: current.sessionID,
+    planID: current.planID,
+    caseHead: current.caseHead,
+    caseTree: current.caseTree,
+    afterSeq: historical.seq - 1,
+    callEventID: historical.id,
+  })
+  ok(verified.call.seq === historical.seq && verified.success.seq <= current.afterSeq,
+    "The different catalog call and success must precede the current case")
+  return verified
 }
 
 if (import.meta.main) {

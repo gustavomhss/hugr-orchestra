@@ -120,8 +120,8 @@ deepStrictEqual(materialized.definition.materialization, {
 equal(RelayWorkflowBinding.digest(materialized.bytes), materialized.definition.materialization.digest)
 equal(materialized.bytes.length, materialized.definition.materialization.byteLength)
 if (nativePlan) deepStrictEqual(nativePlan.workflowBinding, materialized.definition, nativeBindingMismatch)
-const nativeControls = (checkSyntheticNativeBinding || checkNativeSessionScope) && nativePlan
-  ? await verifyNativeControls(input, authoring, nativeDB, nativePlan)
+const nativeControls = (checkSyntheticNativeBinding || checkNativeSessionScope) && nativePlan && nativeCatalogDiscovery
+  ? await verifyNativeControls(input, authoring, nativeDB, nativePlan, nativeCatalogDiscovery)
   : null
 const negativeControls = process.env.ORCHESTRA_SOL_MATERIALIZATION_NEGATIVE === "1"
   ? verifyRejectedChanges(materialized.sprint)
@@ -134,6 +134,7 @@ console.log(JSON.stringify({
   nativePlanCompared: planID ?? null,
   nativeSessionCompared: expectedSession ?? null,
   nativeCatalogDiscovery: nativeCatalogDiscovery ?? null,
+  nativeCatalogPinControls: nativeControls?.catalogPins ?? null,
   syntheticNativeBindingControl: nativeControls?.binding ?? null,
   nativeSessionLookupControl: nativeControls?.session ?? null,
   negativeControls,
@@ -238,6 +239,7 @@ async function verifyNativeControls(
   authoringPath: string,
   database: string,
   realPlan: ReturnType<typeof readNativePlan>,
+  realCatalog: ReturnType<typeof SolWorkflowCatalog.readNativeWorkflowCatalog>,
 ) {
   const directory = await mkdtemp(path.join(tmpdir(), "sol-native-binding-control-"))
   try {
@@ -248,11 +250,53 @@ async function verifyNativeControls(
       source.query("vacuum into ?").run(copy)
     }
     return {
+      catalogPins: await verifyRejectedCatalogPins(manifestPath, authoringPath, copy, realCatalog),
       session: checkNativeSessionScope ? await verifyRejectedNativeSession(manifestPath, authoringPath, copy, realPlan) : null,
       binding: checkSyntheticNativeBinding ? await verifyRejectedNativeBinding(manifestPath, authoringPath, copy, realPlan) : null,
     }
   } finally {
     await rm(directory, { recursive: true, force: true })
+  }
+}
+
+async function verifyRejectedCatalogPins(
+  manifestPath: string,
+  authoringPath: string,
+  copy: string,
+  current: ReturnType<typeof SolWorkflowCatalog.readNativeWorkflowCatalog>,
+) {
+  const historical = SolWorkflowCatalog.readHistoricalNativeCatalogCall(copy, current)
+  const changedCallEvent = { afterSeq: current.afterSeq, callEventID: historical.call.id }
+  const changedAfterSeq = { afterSeq: current.call.seq, callEventID: current.callEventID }
+  for (const pins of [changedCallEvent, changedAfterSeq]) {
+    await requireNativeVerifierRefusal(
+      manifestPath, authoringPath, copy, current.planID, current.sessionID, SolWorkflowCatalog.catalogCallOutsideWindow, pins,
+    )
+  }
+  const restored = SolWorkflowCatalog.readNativeWorkflowCatalog(copy, {
+    sessionID: current.sessionID,
+    planID: current.planID,
+    caseHead: current.caseHead,
+    caseTree: current.caseTree,
+    afterSeq: current.afterSeq,
+    callEventID: current.callEventID,
+  })
+  deepStrictEqual(restored, current)
+  const result = "REJECTED_AT_PINNED_CATALOG_WINDOW"
+  return {
+    planID: current.planID,
+    sessionID: current.sessionID,
+    caseHead: current.caseHead,
+    caseTree: current.caseTree,
+    changedCallEvent: {
+      ...changedCallEvent,
+      result,
+      callSeq: historical.call.seq,
+      successEventID: historical.success.id,
+      successSeq: historical.success.seq,
+    },
+    changedAfterSeq: { ...changedAfterSeq, result },
+    restored: { result: restored.result, afterSeq: restored.afterSeq, callEventID: restored.callEventID },
   }
 }
 
@@ -345,6 +389,7 @@ async function requireNativeVerifierRefusal(
   id: string,
   sessionID: string,
   expectedFailure: string,
+  pins?: ReturnType<typeof SolWorkflowCatalog.requireNativeCatalogPins>,
 ) {
   // Re-enter the same verifier CLI to check the exact gate, not merely that some later step rejects.
   const rejected = await Effect.runPromise(Effect.gen(function* () {
@@ -359,8 +404,8 @@ async function requireNativeVerifierRefusal(
           GITHUB_RUN_ATTEMPT: process.env.GITHUB_RUN_ATTEMPT,
           RUNNER_OS: process.env.RUNNER_OS,
           ORCHESTRA_REVIEW_CI_JOB_ID: process.env.ORCHESTRA_REVIEW_CI_JOB_ID,
-          ORCHESTRA_SOL_CATALOG_AFTER_SEQ: process.env.ORCHESTRA_SOL_CATALOG_AFTER_SEQ,
-          ORCHESTRA_SOL_CATALOG_CALL_EVENT: process.env.ORCHESTRA_SOL_CATALOG_CALL_EVENT,
+          ORCHESTRA_SOL_CATALOG_AFTER_SEQ: pins ? String(pins.afterSeq) : process.env.ORCHESTRA_SOL_CATALOG_AFTER_SEQ,
+          ORCHESTRA_SOL_CATALOG_CALL_EVENT: pins?.callEventID ?? process.env.ORCHESTRA_SOL_CATALOG_CALL_EVENT,
           ORCHESTRA_SOL_NATIVE_BINDING_NEGATIVE: "0",
           ORCHESTRA_SOL_NATIVE_SESSION_NEGATIVE: "0",
           ORCHESTRA_SOL_MATERIALIZATION_NEGATIVE: "0",

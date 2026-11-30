@@ -23,13 +23,15 @@ preceding=$2
 [[ $preceding =~ ^[a-f0-9]{40}$ ]]
 script=$(realpath -- "${BASH_SOURCE[0]}")
 verifier=${script%/*}/verify-sol-materialization.ts
+catalog=${script%/*}/verify-sol-workflow-catalog.ts
 runtime=$(git -C "${script%/*}" rev-parse --show-toplevel)
 runtime_head=$(git -C "$runtime" rev-parse HEAD)
-for file in "$script" "$verifier"; do
+for file in "$script" "$verifier" "$catalog"; do
   [[ $(git hash-object --no-filters -- "$file") == "$(git -C "$runtime" rev-parse "$runtime_head:${file#"$runtime/"}")" ]]
 done
 script_sha256=$(sha256sum < "$script")
 verifier_sha256=$(sha256sum < "$verifier")
+catalog_sha256=$(sha256sum < "$catalog")
 
 scratch=$(mktemp -d)
 trap 'rm -r -- "$scratch"' EXIT
@@ -91,35 +93,59 @@ if [[ $# == 6 ]]; then
     run_verifier "$manifest" "$authoring" "$native_db" "$plan" "$session" > "$scratch/current.json"
 fi
 python3 - "$#" "$scratch/current.json" "$plan" "$session" "$current" "$current_tree" "$preceding" "$preceding_tree" \
-  "$runtime_head" "${script_sha256%% *}" "${verifier_sha256%% *}" "$refusal" "$tree_refusal" "$catalog_sequence" "$catalog_call" <<'PY'
-import json, os, sys
+  "$runtime_head" "${script_sha256%% *}" "${verifier_sha256%% *}" "${catalog_sha256%% *}" \
+  "$refusal" "$tree_refusal" "$catalog_sequence" "$catalog_call" <<'PY'
+import json, os, re, sys
 from pathlib import Path
 
-(mode, positive, plan, session, current, current_tree, preceding, preceding_tree, runtime, driver, verifier,
+(mode, positive, plan, session, current, current_tree, preceding, preceding_tree, runtime, driver, verifier, collector,
  refusal, tree_refusal, catalog_sequence, catalog_call) = sys.argv[1:]
 result = {"result": "STALE_MANIFEST_REJECTED"}
 if mode == "6":
     result = json.loads(Path(positive).read_text())
     if (result.get("result"), result.get("nativePlanCompared"), result.get("nativeSessionCompared")) != ("PASS", plan, session):
         raise SystemExit("The exact current manifest must pass with the actual plan and expected Session")
-    def control_receipt(name):
-        control = result.get(name)
+    def receipt(control):
         return control if isinstance(control, dict) else {}
 
-    catalog = control_receipt("nativeCatalogDiscovery")
-    call = catalog.get("call")
+    catalog = receipt(result.get("nativeCatalogDiscovery"))
+    call = receipt(catalog.get("call"))
     if (catalog.get("result") != "PASS" or catalog.get("callEventID") != catalog_call
         or type(catalog.get("afterSeq")) is not int or catalog["afterSeq"] != int(catalog_sequence)
-        or not isinstance(call, dict) or call.get("id") != catalog_call):
+        or call.get("id") != catalog_call or type(call.get("seq")) is not int or call["seq"] <= catalog["afterSeq"]):
         raise SystemExit("The current manifest receipt does not use the retained native catalog pins")
+
+    pins = receipt(result.get("nativeCatalogPinControls"))
+    changed_call = receipt(pins.get("changedCallEvent"))
+    changed_sequence = receipt(pins.get("changedAfterSeq"))
+    restored = receipt(pins.get("restored"))
+    rejected = "REJECTED_AT_PINNED_CATALOG_WINDOW"
+    rival = changed_call.get("callEventID")
+    rival_success = changed_call.get("successEventID")
+    if (
+        (pins.get("planID"), pins.get("sessionID"), pins.get("caseHead"), pins.get("caseTree"))
+        != (plan, session, current, current_tree)
+        or changed_call.get("result") != rejected
+        or type(changed_call.get("afterSeq")) is not int or changed_call["afterSeq"] != catalog["afterSeq"]
+        or not isinstance(rival, str) or not re.fullmatch(r"evt_[a-zA-Z0-9_]+", rival) or rival == catalog_call
+        or not isinstance(rival_success, str) or not re.fullmatch(r"evt_[a-zA-Z0-9_]+", rival_success)
+        or rival_success in (rival, catalog_call)
+        or type(changed_call.get("callSeq")) is not int or type(changed_call.get("successSeq")) is not int
+        or not 1 < changed_call["callSeq"] < changed_call["successSeq"] <= catalog["afterSeq"]
+        or changed_sequence.get("result") != rejected or changed_sequence.get("callEventID") != catalog_call
+        or type(changed_sequence.get("afterSeq")) is not int or changed_sequence["afterSeq"] != call["seq"]
+        or (restored.get("result"), restored.get("callEventID")) != ("PASS", catalog_call)
+        or type(restored.get("afterSeq")) is not int or restored["afterSeq"] != catalog["afterSeq"]
+    ):
+        raise SystemExit("The current manifest receipt must prove both independent native catalog pin refusals and exact restoration")
 
     if (
         result.get("negativeControls") != [
             "judge-lost-blocking", "judge-lost-diff", "judge-context-changed", "terminal-command-swapped"
         ]
-        or control_receipt("nativeSessionLookupControl").get("result") != "REJECTED_AT_SESSION_SCOPED_LOOKUP"
-        or control_receipt("nativeSessionLookupControl").get("otherSessionArchived") is not True
-        or control_receipt("syntheticNativeBindingControl").get("result") != "REJECTED_AT_NATIVE_BINDING_COMPARISON"
+        or receipt(result.get("nativeSessionLookupControl")).get("result") != "REJECTED_AT_SESSION_SCOPED_LOOKUP"
+        or receipt(result.get("nativeSessionLookupControl")).get("otherSessionArchived") is not True
+        or receipt(result.get("syntheticNativeBindingControl")).get("result") != "REJECTED_AT_NATIVE_BINDING_COMPARISON"
     ):
         raise SystemExit("The current manifest receipt is missing required negative-control results")
 result["staleManifestRefusedBeforeStoreAccess"] = True
@@ -136,6 +162,7 @@ result["manifestControl"] = {
     "runtimeHead": runtime,
     "driverSHA256": driver,
     "verifierSHA256": verifier,
+    "catalogSHA256": collector,
     "actions": {"run": os.environ["GITHUB_RUN_ID"], "job": os.environ["ORCHESTRA_REVIEW_CI_JOB_ID"],
                 "attempt": os.environ["GITHUB_RUN_ATTEMPT"]},
 }

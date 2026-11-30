@@ -10,7 +10,8 @@ repo=$fixture/repo
 dir=$repo/modules/maestro/coordination/test/fixture
 mkdir -p "$dir" "$fixture/authoring"
 touch "$fixture/native.sqlite"
-cp -- "$(dirname -- "${BASH_SOURCE[0]}")/verify-sol-materialization-case.sh" "$dir/"
+source_fixture=$(dirname -- "${BASH_SOURCE[0]}")
+cp -- "$source_fixture/verify-sol-materialization-case.sh" "$source_fixture/verify-sol-workflow-catalog.ts" "$dir/"
 cat > "$dir/verify-sol-materialization.ts" <<'TS'
 import { equal } from "node:assert/strict"
 
@@ -27,6 +28,16 @@ for (const name of [
 equal(manifest.head, process.env.SOL_RECEIPT_CONTROL_HEAD, "Checkout HEAD does not match the manifest")
 equal(manifest.tree, process.env.SOL_RECEIPT_CONTROL_TREE, "Checkout tree does not match the manifest")
 const mode = process.env.SOL_RECEIPT_CONTROL_MODE
+const pins = {
+  afterSeq: Number(process.env.ORCHESTRA_SOL_CATALOG_AFTER_SEQ),
+  callEventID: process.env.ORCHESTRA_SOL_CATALOG_CALL_EVENT,
+}
+const callSeq = 20
+const result = "REJECTED_AT_PINNED_CATALOG_WINDOW"
+const changedCallEvent = {
+  ...pins, result, callEventID: "evt_previous_catalog", callSeq: 10, successEventID: "evt_previous_success", successSeq: 11,
+}
+const changedAfterSeq = { ...pins, result, afterSeq: callSeq }
 console.log(JSON.stringify({
   result: "PASS",
   nativePlanCompared: Bun.argv[5],
@@ -35,7 +46,17 @@ console.log(JSON.stringify({
     result: "PASS",
     afterSeq: Number(process.env.ORCHESTRA_SOL_CATALOG_AFTER_SEQ) + (mode === "catalog-sequence" ? 1 : 0),
     callEventID: mode === "catalog-pin" ? "evt_other_pin" : process.env.ORCHESTRA_SOL_CATALOG_CALL_EVENT,
-    call: { id: mode === "catalog-observed" ? "evt_other_observed" : process.env.ORCHESTRA_SOL_CATALOG_CALL_EVENT },
+    call: { id: mode === "catalog-observed" ? "evt_other_observed" : pins.callEventID, seq: callSeq },
+  },
+  nativeCatalogPinControls: mode === "catalog-controls-missing" ? undefined : {
+    planID: Bun.argv[5],
+    sessionID: Bun.argv[6],
+    caseHead: manifest.head,
+    caseTree: manifest.tree,
+    changedCallEvent: mode === "catalog-controls-swapped" ? changedAfterSeq : changedCallEvent,
+    changedAfterSeq: mode === "catalog-controls-swapped" ? changedCallEvent :
+      mode === "catalog-controls-sequence" ? { ...changedAfterSeq, afterSeq: callSeq - 1 } : changedAfterSeq,
+    restored: { ...pins, result: "PASS", callEventID: mode === "catalog-controls-restored" ? "evt_wrong_restore" : pins.callEventID },
   },
   negativeControls: mode === "sprint" ? [] : [
     "judge-lost-blocking", "judge-lost-diff", "judge-context-changed",
@@ -84,7 +105,10 @@ args=("$fixture/manifest.json" "$preceding" "$fixture/authoring" "$fixture/nativ
 bash "$driver" "${args[@]}" > "$fixture/full.json"
 jq -e --arg head "$head" --arg tree "$(git -C "$repo" rev-parse "$preceding^{tree}")" '
   .result=="PASS" and .staleManifestRefusedBeforeStoreAccess and (.negativeControls | length)==4 and
-  .nativeCatalogDiscovery=={result:"PASS",afterSeq:17,callEventID:"evt_retained_catalog",call:{id:"evt_retained_catalog"}} and
+  .nativeCatalogDiscovery=={result:"PASS",afterSeq:17,callEventID:"evt_retained_catalog",call:{id:"evt_retained_catalog",seq:20}} and
+  .nativeCatalogPinControls.changedCallEvent.callEventID=="evt_previous_catalog" and
+  .nativeCatalogPinControls.changedAfterSeq.afterSeq==20 and
+  .nativeCatalogPinControls.restored=={result:"PASS",afterSeq:17,callEventID:"evt_retained_catalog"} and
   .manifestControl.treeOnlyControl=={head:$head,tree:$tree,staleExitCode:1,
     staleRefusal:"Checkout tree does not match the manifest",missingStoresUncreated:["authoring","native"]}
 ' "$fixture/full.json" >/dev/null
@@ -113,6 +137,15 @@ for mismatch in catalog-sequence catalog-pin catalog-observed; do
   fi
   [[ ! -s "$fixture/mismatch.json" ]]
   grep -Fxq 'The current manifest receipt does not use the retained native catalog pins' "$fixture/mismatch.log"
+done
+for invalid in catalog-controls-missing catalog-controls-swapped catalog-controls-sequence catalog-controls-restored; do
+  if SOL_RECEIPT_CONTROL_MODE=$invalid bash "$driver" "${args[@]}" > "$fixture/pins.json" 2> "$fixture/pins.log"; then
+    printf '%s\n' "Driver accepted invalid native catalog pin controls: $invalid" >&2
+    exit 1
+  fi
+  [[ ! -s "$fixture/pins.json" ]]
+  grep -Fxq 'The current manifest receipt must prove both independent native catalog pin refusals and exact restoration' \
+    "$fixture/pins.log"
 done
 if SOL_RECEIPT_CONTROL_VISIT="$fixture/verifier-visited" bash "$driver" "$fixture/manifest.json" "$older" \
   "$fixture/missing-authoring" "$fixture/missing-native.sqlite" plan-control ses_receipt_control \
