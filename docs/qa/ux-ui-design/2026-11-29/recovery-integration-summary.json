@@ -259,9 +259,28 @@
     {
       "file": "recovery-full-gate-failed.json",
       "source_receipt": "full-test-qualification.json",
-      "sha256": "13827a5a7ee98dbce16e22fb2ea48391451561f6fa0486b4b468165b4c4a2ca3",
-      "bytes": 482742,
-      "copied_without_modification": true
+      "sha256": "feb3dc881c5f252724d7ebab0d72a932dc5d49cfc8922cf1f1b87e6f972c3c30",
+      "bytes": 366049,
+      "copied_without_modification": false,
+      "source_sha256": "13827a5a7ee98dbce16e22fb2ea48391451561f6fa0486b4b468165b4c4a2ca3",
+      "source_bytes": 482742,
+      "transformation": {
+        "json_pointer": "/failures/0/log",
+        "from": "inline UTF-8 historical log string",
+        "to": "explicit external log reference with immutable source pointer",
+        "log_sha256": "43cae3905919261855eb5c063cee4b9ae9c77931d4f7546a5735a77d68e088ef",
+        "log_bytes": 110618,
+        "immutable_source": {
+          "repository": "gustavomhss/hugr-orchestra",
+          "commit": "ae949d3dcdfda5847d8d37f32becb670e6dfc70f",
+          "path": "docs/qa/ux-ui-design/2026-11-29/recovery-full-gate-failed.json",
+          "json_pointer": "/failures/0/log",
+          "receipt_sha256": "13827a5a7ee98dbce16e22fb2ea48391451561f6fa0486b4b468165b4c4a2ca3",
+          "receipt_bytes": 482742,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/ae949d3dcdfda5847d8d37f32becb670e6dfc70f/docs/qa/ux-ui-design/2026-11-29/recovery-full-gate-failed.json"
+        },
+        "other_json_values_unchanged": true
+      }
     },
     {
       "file": "recovery-full-other-gates.json",
@@ -329,5 +348,21 @@
     "failed_local_gate_log_sha256": "b7f04614702827a28b2e07994a94e6f899c0fa701909b7280dec54829e5c7760",
     "no_waiver_or_approval_added": true,
     "final_full_gate_still_required": true
+  },
+  "evidence_packaging_followup": {
+    "observed_at_utc": "2026-11-30T19:12:44.129336+00:00",
+    "publication_head": "ae949d3dcdfda5847d8d37f32becb670e6dfc70f",
+    "triggering_run": 46490169555,
+    "triggering_job": 142101639002,
+    "job_result": "failure",
+    "test_file": "packages/core/test/test-omni-control.test.ts",
+    "test_line": 185,
+    "error": "OMNI_SCOPE_UNLEDGERED: docs/qa/ux-ui-design/2026-11-29/recovery-full-gate-failed.json",
+    "cause": "The source-inventory test scans every tracked file as raw bytes. An inline historical workflow log in this JSON receipt contains a closed-ledger control-scope name. This is evidence packaging, not a runtime scope assignment.",
+    "repair": "Reference that historical log by its exact bytes/digest and immutable Git commit/path/JSON pointer; keep the extracted .log outside the tracked checkout. No textual encoding, scope-inventory rule, ledger, oracle, skip, retry or budget was changed.",
+    "original_receipt_sha256": "13827a5a7ee98dbce16e22fb2ea48391451561f6fa0486b4b468165b4c4a2ca3",
+    "current_receipt_sha256": "feb3dc881c5f252724d7ebab0d72a932dc5d49cfc8922cf1f1b87e6f972c3c30",
+    "full_gate_still_required": true,
+    "full_workflow_completion_not_claimed": true
   }
 }
