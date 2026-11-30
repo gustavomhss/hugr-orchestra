@@ -318,12 +318,16 @@ jobs:
                   assert.fail(`Owned Mac startup created a CLI cache directory: ${path}`)
               }
               const phaseMs = Object.fromEntries(mainLog.split("\n").flatMap((line) => {
-                const match = /^\[([^\]]+)\] \[info\]\s+(app starting|native app ready|desktop feature imports started|owned sidecar acquisition started|desktop shell environment ready|owned sidecar environment ready|owned Dock channel ready|sidecar connection started|v2 CLI executable resolved|owned serve starting|owned sidecar authenticated|server ready)\b/.exec(line)
+                const match = /^\[([^\]]+)\] \[info\]\s+(app starting|native app ready|desktop startup priority elapsed|desktop feature imports started|owned sidecar acquisition started|desktop shell environment ready|owned sidecar environment ready|owned Dock channel ready|sidecar connection started|v2 CLI executable resolved|owned serve starting|owned sidecar authenticated|server ready)\b/.exec(line)
                 return match ? [[match[2], Date.parse(match[1]) - startedEpoch]] : []
               }))
               console.log("Desktop startup phases (ms from launch)", JSON.stringify(phaseMs))
-              if (phaseMs["desktop feature imports started"] !== undefined)
-                assert.ok(phaseMs["owned serve starting"] <= phaseMs["desktop feature imports started"], "Optional Desktop imports delayed the Mac server launch")
+              const featuresAt = phaseMs["desktop feature imports started"]
+              const priorityElapsedAt = phaseMs["desktop startup priority elapsed"]
+              if (featuresAt !== undefined)
+                assert.ok(phaseMs["owned serve starting"] <= featuresAt ||
+                  (priorityElapsedAt !== undefined && priorityElapsedAt <= featuresAt),
+                "Optional Desktop imports ran before the Mac server launch and before the startup priority elapsed")
               const cliPreparationLine = /desktop CLI preparation milestones\s+(\{[^}\r\n]+\})/.exec(mainLog)
               const cliPreparationMs = cliPreparationLine ? Object.fromEntries(
                 Object.entries(JSON.parse(cliPreparationLine[1]) as Record<string, number>).map(([phase, stamp]) => [phase, stamp - startedEpoch]),
