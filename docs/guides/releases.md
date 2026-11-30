@@ -3,14 +3,18 @@
 `release-cli` and `release-desktop` build artifacts. Their retained `publish` input must be false; true refuses before queries or builds and directs you to `release-promote`. Signing still happens in the producer before packing and hashing.
 
 To sign Desktop only on macOS, use `release-desktop` with `sign_macos=true` and `publish=false`. The protected
-`release` environment supplies `APPLE_CERTIFICATE_P12_BASE64`, `APPLE_CERTIFICATE_PASSWORD`, `APPLE_ID`,
-`APPLE_APP_SPECIFIC_PASSWORD` and `APPLE_TEAM_ID`. `sign=true` still requests signing on both macOS and Windows.
+`release` environment supplies `APPLE_CERTIFICATE_P12_BASE64`, `APPLE_CERTIFICATE_PASSWORD` and `APPLE_TEAM_ID`.
+For notarization it prefers `APPLE_API_KEY_P8_BASE64`, `APPLE_API_KEY_ID` and `APPLE_API_ISSUER`. It also accepts
+`APPLE_ID` and `APPLE_APP_SPECIFIC_PASSWORD` when the API credentials are absent. `sign=true` still requests signing
+on both macOS and Windows.
 The signed macOS feed carries the update ZIPs for Apple Silicon and Intel. The separately notarized DMGs remain
 available for installation, including for users moving from a Desktop build that could only announce updates.
 Verify each signed DMG and exercise the updater from a build signed by the same Developer ID against the candidate
 ZIP on an isolated CI feed before requesting publication. The production feed remains bound to the approved assets.
 Add the exact reviewed release branch to the environment's deployment branch policy before a signed build. Run both
-producers on that branch at the same frozen commit.
+producers on that branch at the same frozen commit. For a CI-only Mac upgrade rehearsal, use
+`mac_update_proof=true` with signing enabled. It produces an older signed fixture and a separate Mac-only feed
+artifact for the rehearsal. The normal full release still requires the retained CLI producer snapshot.
 
 Freeze the reviewed source on `release-X.Y.Z`. Start `release-cli` first; its `models` job acquires one catalog and retains `models-api.json` plus `models-inputs.json` in `models-dev-snapshot`. Start `release-desktop` with that CLI run ID in `cli_run`. Desktop verifies the source/version/lock/Bun identity, copies the same snapshot, and supplies its path and SHA256 to every bundled CLI build, including Windows guest CLIs. Release builds refuse a missing or different snapshot and never fall back to the mutable endpoint. Each target prints the catalog SHA256.
 
