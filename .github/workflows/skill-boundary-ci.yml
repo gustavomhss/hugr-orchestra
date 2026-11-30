@@ -1,0 +1,40 @@
+name: Lucy skill proof boundary and digest
+on:
+  push:
+    branches: [skill-boundary-ci]
+permissions:
+  contents: read
+jobs:
+  digest:
+    runs-on: ${{ matrix.host }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        host: [ubuntu-24.04, windows-2022, macos-15]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: test "$(git rev-parse HEAD^)" = 44b2607be66ef4fba1e6080beec58a8d3bde4c50
+      - uses: ./.github/actions/setup-bun
+      - name: Exercise the canonical digest handoff from Desktop
+        working-directory: apps/desktop
+        run: |
+          set -euo pipefail
+          digest="$(bun ../cli/script/packaged-skills.ts)"
+          [[ "$digest" =~ ^[0-9a-f]{64}$ ]]
+          imported="$(cd ../cli && bun --eval 'import { PackagedSkills } from "@orchestra/core/packaged-skills"; import { packagedSkills } from "./script/packaged-skills"; console.log(PackagedSkills.digest(await packagedSkills()))')"
+          [ "$digest" = "$imported" ]
+      - name: Typecheck the smoke package
+        working-directory: apps/desktop/test/omni-smoke
+        run: bun typecheck
+      - name: Check package boundaries
+        if: runner.os == 'Linux'
+        run: |
+          git fetch origin +dev:refs/remotes/origin/dev
+          bun run check:boundaries --base origin/dev
