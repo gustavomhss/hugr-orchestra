@@ -15,6 +15,7 @@ export type LiveDeliveryOwner = {
 
 export type LiveDeliveryOwnerOptions = {
   readonly userData: string
+  readonly deferStorage?: boolean
   readonly stopCapture: (reason: "rotation" | "quit") => Promise<void>
   readonly exportData: (data: DeliveryExport, signal: AbortSignal) => Promise<LiveRecoveryAction>
 }

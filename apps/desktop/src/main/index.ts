@@ -521,6 +521,7 @@ const main = Effect.gen(function* () {
   }
   const liveOwner = createLiveDeliveryOwner({
     userData: app.getPath("userData"),
+    deferStorage: earlyMacOwned,
     stopCapture: (reason): Promise<void> => liveLoop.stop(reason),
     exportData: (data, signal) => exportLiveRecovery(data, {
       signal,
