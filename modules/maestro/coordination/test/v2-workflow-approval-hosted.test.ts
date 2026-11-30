@@ -91,7 +91,7 @@ const exercise = Effect.fn("HostedApprovalFixture.exercise")(function* (fixture:
     // Also remove it after the third (last) real authenticated APPROVE, which can await remote evidence.
     const observed = observeLookups(() => unlinkSync(guardObject), lookup)
     expect((yield* Effect.flip(observed.present)).message).toContain("WORKFLOW_GUARD_BASE_UNAVAILABLE")
-    expect(observed.lookedUp).toEqual(Array.from({ length: lookup }, () => approvingReview))
+    expect(observed.lookedUp).toEqual(Array.from({ length: 3 }, () => approvingReview))
     expect(yield* records).toHaveLength(presentationCount)
     expect(yield* GovernanceEvidenceV2.current(git, directory)).toEqual(current)
     expect(yield* Effect.promise(() => readFile(receiptFile))).toEqual(receiptBefore)

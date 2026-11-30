@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { mkdtemp, realpath, rm } from "node:fs/promises"
+import { mkdir, mkdtemp, realpath, rm } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { Effect, Layer, Schema } from "effect"
@@ -30,6 +30,7 @@ import { SolWorkflowCatalog } from "./fixture/verify-sol-workflow-catalog"
 test("registered native workflow discovery exposes all six SOL parameters from the exact published checklist commands", async () => {
   const directory = await realpath(await mkdtemp(path.join(tmpdir(), "sol-native-catalog-")))
   try {
+    await mkdir(path.join(directory, "data"), { recursive: true })
     const root = AbsolutePath.make(directory)
     const projectID = Project.ID.make(SolWorkflowCatalog.projectID)
     const sessionID = SessionSchema.ID.make("ses_sol_catalog_synthetic")
