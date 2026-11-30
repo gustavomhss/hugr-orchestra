@@ -68,16 +68,16 @@ function recorder() {
 // `shared` lets a second page of the same context reuse the first page's recorder and sessions.
 export async function setup(
   page: Page,
-  input: { scheme?: "dark" | "light"; legacy?: boolean } = {},
+  input: { scheme?: "dark" | "light"; legacy?: boolean; locale?: "en" | "br" } = {},
   shared?: ReturnType<typeof recorder>,
 ) {
   const api = shared ?? recorder()
   if (input.legacy) api.schedule.supported = false
   await page.addInitScript(
-    ({ server, directory, scheme }) => {
+    ({ server, directory, scheme, locale }) => {
       const selected = sessionStorage.getItem("schedule-e2e-directory") ?? directory
       localStorage.setItem("orchestra.settings.dat:defaultServerUrl", server)
-      localStorage.setItem("language.v1", JSON.stringify({ locale: "en" }))
+      localStorage.setItem("language.v1", JSON.stringify({ locale }))
       localStorage.setItem(
         "settings.v3",
         JSON.stringify({
@@ -100,7 +100,7 @@ export async function setup(
       localStorage.setItem("orchestra.global.dat:layout", layout)
       localStorage.setItem(`orchestra.global.dat:${server}\0layout`, layout)
     },
-    { server, directory, scheme: input.scheme ?? "dark" },
+    { server, directory, scheme: input.scheme ?? "dark", locale: input.locale ?? "en" },
   )
   await mockOrchestraServer(page, {
     eventRetry: 60_000,

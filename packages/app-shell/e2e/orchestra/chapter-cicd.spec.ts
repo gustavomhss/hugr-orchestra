@@ -25,10 +25,12 @@ for (const viewport of [
   test(`local pipelines use one heading and expose the first card at ${viewport.width}x${viewport.height}`, async ({
     page,
   }, testInfo) => {
-    await page.setViewportSize(viewport)
     await setup(page)
     await openChapter(page)
     await createPipeline(page)
+    // Build the fixture through the full navigation, then resize the real page being measured.
+    // At 935px the shell deliberately hides its project picker with the sidebar.
+    await page.setViewportSize(viewport)
     const main = page.getByRole("main", { name: "Actions", exact: true })
     await expect(main.getByRole("heading", { level: 1 })).toHaveText("Local pipelines")
     await expect(main.locator(".actions-entry-header")).toHaveCount(0)
@@ -41,7 +43,7 @@ for (const viewport of [
     await expect(card.getByRole("heading", { name: "Project checks", exact: true })).toBeInViewport({ ratio: 1 })
     await expect(card.getByRole("button", { name: "Run", exact: true })).toBeInViewport({ ratio: 1 })
     const rail = page.getByRole("complementary", { name: "Actions", exact: true })
-    for (const name of ["All workflows", "All runs", "Guardrails", "Settings"]) {
+    for (const name of ["All workflows", "All runs", "Guardrails", "Connection settings"]) {
       await expect(rail.getByRole("button", { name, exact: true })).toBeVisible()
     }
     await testInfo.attach(`actions-local-${viewport.width}`, {

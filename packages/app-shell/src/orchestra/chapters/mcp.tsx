@@ -1,6 +1,6 @@
 import { getFilename } from "@orchestra/core/util/path"
 import { useQuery } from "@tanstack/solid-query"
-import { createMemo, createRenderEffect, For, Match, Show, Switch } from "solid-js"
+import { createMemo, For, Match, onCleanup, Show, Switch } from "solid-js"
 import { toggleMcp } from "@/context/global-sync/mcp"
 import { createStore } from "solid-js/store"
 import { useGlobal } from "@/context/global"
@@ -93,17 +93,45 @@ export default function McpPage(props: ChapterPageProps) {
   const actions = createMcpActions()
   const [state, setState] = createStore({
     search: "",
+    retrying: false,
     dialog: undefined as { type: "edit" | "tools" | "remove"; name?: string } | undefined,
   })
   let searchInput: HTMLInputElement | undefined
   let retryButton: HTMLButtonElement | undefined
-  // Hand off focus before a successful refresh removes its Retry button. A person who moved elsewhere
-  // while the request was pending keeps that newer focus; disposing this page disposes the effect too.
-  createRenderEffect(() => {
-    if (!status.isError && document.activeElement === retryButton && searchInput?.isConnected) {
-      searchInput.focus({ preventScroll: true })
+  let cancelRetryFocus: VoidFunction | undefined
+  onCleanup(() => cancelRetryFocus?.())
+  const retry = async () => {
+    if (status.isFetching || state.retrying) return
+    const button = retryButton
+    let restore = document.activeElement === button
+    const moved = (event: FocusEvent) => {
+      if (event.target !== button) restore = false
     }
-  })
+    document.addEventListener("focusin", moved)
+    const cancel = () => {
+      restore = false
+      document.removeEventListener("focusin", moved)
+    }
+    cancelRetryFocus = cancel
+    setState("retrying", true)
+    try {
+      await refresh()
+      // Query rendering can remove Retry before observers run. Remember who started the request,
+      // but cancel the handoff if focus moved elsewhere or this page was disposed while it loaded.
+      if (
+        restore &&
+        status.isSuccess &&
+        (document.activeElement === button || document.activeElement === document.body) &&
+        searchInput?.isConnected
+      ) {
+        searchInput.focus({ preventScroll: true })
+      }
+    } finally {
+      cancel()
+      if (cancelRetryFocus === cancel) cancelRetryFocus = undefined
+      setState("retrying", false)
+    }
+  }
   const profile = createMemo(() => {
     const project = global
       .ensureServerCtx(props.server)
@@ -221,12 +249,10 @@ export default function McpPage(props: ChapterPageProps) {
             ref={retryButton}
             type="button"
             class="mx-btn"
-            classList={{ "opacity-60": status.isFetching }}
-            aria-disabled={status.isFetching}
-            aria-busy={status.isFetching}
-            onClick={() => {
-              if (!status.isFetching) void refresh()
-            }}
+            classList={{ "opacity-60": status.isFetching || state.retrying }}
+            aria-disabled={status.isFetching || state.retrying}
+            aria-busy={status.isFetching || state.retrying}
+            onClick={() => void retry()}
           >
             {language.t("orchestra.mcp.retry")}
           </button>

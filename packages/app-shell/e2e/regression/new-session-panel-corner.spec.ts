@@ -155,12 +155,13 @@ async function readPanelCorners(page: Page, testInfo: TestInfo, scheme: "dark" |
     },
     {
       source: `data:image/png;base64,${screenshot.toString("base64")}`,
-      // Two pixels diagonally outward stays inside the 6px Orchestra gutter.
+      // Sample two pixels horizontally into the 6px gutter, at the same height. A diagonal step at
+      // the bottom crosses the outer shell's rounded clip and samples its antialias/page background.
       corners: [
-        { x: left, y: top, dx: -2, dy: -2 },
-        { x: right, y: top, dx: 2, dy: -2 },
-        { x: left, y: bottom, dx: -2, dy: 2 },
-        { x: right, y: bottom, dx: 2, dy: 2 },
+        { x: left, y: top, dx: -2, dy: 0 },
+        { x: right, y: top, dx: 2, dy: 0 },
+        { x: left, y: bottom, dx: -2, dy: 0 },
+        { x: right, y: bottom, dx: 2, dy: 0 },
       ],
     },
   )

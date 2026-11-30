@@ -368,13 +368,23 @@ test("audit: detail and refresh failures keep the last catalog usable", async ({
   await expect(page.getByRole("dialog").getByLabel("Instructions")).toHaveValue(catalog[0].content)
   await page.getByRole("dialog").getByRole("button", { name: "Cancel", exact: true }).click()
   response.status = 500
+  const refresh = Promise.withResolvers<void>()
+  await page.route((url) => url.pathname === "/api/skill/catalog", async (route) => {
+    await refresh.promise
+    return route.fallback()
+  })
   // Leaving and returning triggers the real background refresh against the same warm catalog.
   await page.locator(".orchestra-sidebar").getByRole("button", { name: "Plugins", exact: true }).click()
   await page.locator(".orchestra-sidebar").getByRole("button", { name: "Skills", exact: true }).click()
-  await expect(chapter.getByRole("alert")).toContainText("Showing the last loaded list")
   await expect(chapter.locator(".skills-card")).toHaveCount(2)
-  await chapter.getByRole("textbox", { name: "Search skills" }).fill("Release")
+  const search = chapter.getByRole("textbox", { name: "Search skills" })
+  await search.fill("Release")
   await expect(chapter.locator(".skills-card")).toHaveCount(1)
+  refresh.resolve()
+  await expect(chapter.getByRole("alert")).toContainText("Showing the last loaded list")
+  await expect(search).toHaveValue("Release")
+  await expect(search).toBeFocused()
+  await expect(chapter.locator(".skills-card h3")).toHaveText(["Release notes"])
   response.status = 200
   await chapter.getByRole("alert").getByRole("button", { name: "Try again" }).click()
   await expect(chapter.getByRole("alert")).toHaveCount(0)

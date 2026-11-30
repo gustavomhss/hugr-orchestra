@@ -1,5 +1,5 @@
 import { createMemo, createSignal, For, onCleanup, onMount, Show } from "solid-js"
-import { createStore, reconcile } from "solid-js/store"
+import { createStore, reconcile, unwrap } from "solid-js/store"
 import { useLanguage } from "@/context/language"
 import { useServerSDK } from "@/context/server-sdk"
 import { answered, inbox, options, refusal, waits, type Activity, type Page, type Snapshot } from "./model"
@@ -68,16 +68,32 @@ export function Inbox(props: { replies: ReturnType<typeof createReplyDrafts>; fo
       return previous ? [previous] : []
     })
     historyFailures = next
-    setStore("activity", reconcile([...store.activity.filter((entry) => !keys.includes(entry.key)), ...rows]))
+    // These rows identify projects by key, not id. Matching by index would rewrite a retained project's
+    // reactive rows while moving it behind a successful peer, erasing its acknowledged history.
+    setStore("activity", reconcile([...store.activity.filter((entry) => !keys.includes(entry.key)), ...rows], { key: "key" }))
     setStore({ activityLoading: false, activityFailed: next.size > 0 })
   }
 
-  const retryHistory = () => {
+  const retryHistory = async (button: HTMLButtonElement) => {
     if (store.loading || store.activityLoading) return
     historyController?.abort()
-    historyController = new AbortController()
+    const current = new AbortController()
+    historyController = current
+    let ownsFocus = document.activeElement === button
+    document.addEventListener("focusin", (event) => {
+      if (event.target !== button && event.target !== document.body) ownsFocus = false
+    }, { signal: current.signal })
     setStore("activityLoading", true)
-    return loadHistory([...historyFailures.keys()], historyController.signal, true)
+    try {
+      await loadHistory([...historyFailures.keys()], current.signal, true)
+      if (!current.signal.aborted && !store.activityFailed && ownsFocus
+        && (document.activeElement === button || document.activeElement === document.body)) {
+        (root?.querySelector<HTMLElement>(".board-inbox-done summary")
+          ?? root?.querySelector<HTMLElement>("#board-inbox-title"))?.focus()
+      }
+    } finally {
+      current.abort()
+    }
   }
 
   // One read per project; the answered list needs each project's activity and the issue pages that name the options.
@@ -100,7 +116,8 @@ export function Inbox(props: { replies: ReturnType<typeof createReplyDrafts>; fo
       if (item.status === "fulfilled") return [item.value]
       console.error("failed to refresh Needs you project", item.reason)
       const previous = store.snapshots?.find((snapshot) => snapshot.project.key === list[index]?.project.key)
-      return previous ? [previous] : []
+      // A reordered list must not mutate a retained proxy before reconcile reaches its new index.
+      return previous ? [structuredClone(unwrap(previous))] : []
     })))
     // A project whose snapshot failed may hold open questions, so an empty inbox cannot read as "nothing waiting".
     setStore({ failed: snapshots.some((item) => item.status === "rejected"), loading: false })
@@ -186,7 +203,7 @@ export function Inbox(props: { replies: ReturnType<typeof createReplyDrafts>; fo
       <header class="board-head">
         <div>
           <div class="board-title-row">
-            <h1 id="board-inbox-title">{t("orchestra.board.ask.title")}</h1>
+            <h1 id="board-inbox-title" tabindex={-1}>{t("orchestra.board.ask.title")}</h1>
             <span class="board-chip board-ask-count" role="status">
               {store.loading ? t("orchestra.board.loading") : store.failed ? t("orchestra.board.inbox.partial") : t("orchestra.board.inbox.open", { count: all().length })}
             </span>
@@ -340,7 +357,7 @@ export function Inbox(props: { replies: ReturnType<typeof createReplyDrafts>; fo
           <Show when={store.activityFailed}>
             <div class="mx-error" role="alert">
               <p>{t("orchestra.board.inbox.historyFailed")}</p>
-              <button type="button" class="mx-btn" disabled={store.activityLoading || store.loading} onClick={() => void retryHistory()}>
+              <button type="button" class="mx-btn" disabled={store.activityLoading || store.loading} onClick={(event) => void retryHistory(event.currentTarget)}>
                 {t("orchestra.board.retry")}
               </button>
             </div>

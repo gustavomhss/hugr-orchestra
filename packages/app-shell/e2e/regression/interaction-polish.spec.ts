@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test"
-import { setupInteraction } from "./interaction-polish.fixture"
+import { setupInteraction, todos } from "./interaction-polish.fixture"
 
 test.use({ viewport: { width: 1440, height: 900 }, serviceWorkers: "block" })
 test.beforeEach(async ({ page }) => {
@@ -131,7 +131,10 @@ test("composer context and command menus expose the active option without moving
   await expect(input).not.toHaveAttribute("aria-activedescendant")
   await expect(input).toContainText("notes/beta.md")
   await composer.getByRole("button", { name: "Add images and files", exact: true }).click()
-  await page.getByRole("menuitem", { name: "Commands", exact: true }).click()
+  await page
+    .getByRole("menu", { name: "Add images and files", exact: true })
+    .getByRole("menuitem", { name: "Commands /", exact: true })
+    .click()
   const search = page.getByRole("combobox", { name: "Commands", exact: true })
   const commands = page.getByRole("listbox", { name: "Commands", exact: true })
   await expect(search).toBeFocused()
@@ -145,7 +148,9 @@ test("composer context and command menus expose the active option without moving
 })
 
 test("readonly todo focus is visible and its progress stops pulsing with reduced motion", async ({ page }) => {
-  await setupInteraction(page, { busy: true })
+  const { events, directory, sessionID } = await setupInteraction(page, { busy: true })
+  await events.waitForConnection()
+  await events.send({ directory, payload: { type: "todo.updated", properties: { sessionID, todos } } })
   const dock = page.locator('[data-component="session-todo-dock"]')
   await expect(dock).toBeVisible()
   const expand = dock.getByRole("button", { name: "Expand", exact: true })

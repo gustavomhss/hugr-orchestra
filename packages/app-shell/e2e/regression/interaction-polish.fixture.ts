@@ -16,7 +16,7 @@ export async function setupInteraction(
   page: Page,
   options: { locale?: string; history?: boolean; busy?: boolean } = {},
 ) {
-  await installSseTransport(page, { server })
+  const events = await installSseTransport(page, { server })
   await mockOrchestraServer(page, {
     directory,
     project: project(),
@@ -57,5 +57,5 @@ export async function setupInteraction(
   await page.goto(`/server/${base64Encode(server)}/session/${sessionID}`)
   const composer = page.locator('[data-component="prompt-input-v2"]')
   await expect(composer.locator('[data-component="prompt-input"]')).toBeEditable()
-  return { composer, input: composer.getByRole("textbox"), directory, sessionID }
+  return { composer, input: composer.getByRole("textbox"), directory, sessionID, events }
 }

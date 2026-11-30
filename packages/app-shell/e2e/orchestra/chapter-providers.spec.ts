@@ -227,6 +227,12 @@ test("v2: provider search describes connected and popular results consistently",
   await search.fill("no-such-provider")
   await expect(chapter.getByRole("status")).toContainText("No providers match your search.")
   await expect(chapter.locator("[data-providers-popular]")).toContainText("No additional popular providers match this search.")
+  await search.fill("")
+  await expect(chapter.getByRole("status")).toHaveCount(0)
+  await expect(chapter.locator('.mx-card[data-provider-id="openai"]')).toBeVisible()
+  const openrouter = chapter.locator('[data-providers-popular] [data-provider-id="openrouter"]')
+  await expect(openrouter).toBeVisible()
+  await expect(openrouter.getByRole("button", { name: "Connect", exact: true })).toBeEnabled()
 })
 
 test("v2: OAuth code, automatic, prompted and unsafe-link flows", async ({ page }) => {

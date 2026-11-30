@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "reviewer": "root",
+  "method": "Direct inspection of original CI screenshots. This record does not assert that every test in a source run passed.",
+  "images": [
+    {
+      "ids": [
+        "UX-FLOW-02"
+      ],
+      "run": 46349246518,
+      "artifact": 15346040558,
+      "artifact_sha256": "6af4cc0d84ab580c9fec583b766c0f4d7361c330b6e1c8420cc40490403f102b",
+      "path_in_artifact": "packages/app-shell/e2e/test-results/orchestra-inbox-recovery-a-f6bd1--and-reload-without-sending-chromium/restored-draft.png",
+      "sha256": "1e5e904749d68126d8d3cbd8af2e663776c6192a8b9574df35560725b15f7510",
+      "review": "accepted_for_stated_scope",
+      "observation": "Focus ring stays inside the composer without covering its label. Draft marker, source and explicit Review reply action remain distinct."
+    },
+    {
+      "ids": [
+        "UX-FLOW-03"
+      ],
+      "run": 46349246518,
+      "artifact": 15346040558,
+      "artifact_sha256": "6af4cc0d84ab580c9fec583b766c0f4d7361c330b6e1c8420cc40490403f102b",
+      "path_in_artifact": "packages/app-shell/e2e/test-results/orchestra-inbox-recovery-a-ffabd-reopens-that-exact-decision-chromium/restored-board-target.png",
+      "sha256": "118902da64a7722347518e4ea17b15a54d9eef5c4849c23692fabd9b5d7b7c81",
+      "review": "accepted_for_stated_scope",
+      "observation": "Back to Inbox aligns with the page content. The requested second decision is expanded; adjacent decision and answered history retain context."
+    },
+    {
+      "ids": [
+        "VIS-06"
+      ],
+      "run": 46349239594,
+      "artifact": 15346125948,
+      "artifact_sha256": "bc15f67f09b212189c84a2fb6f2b388ebb3aabb3701fcbacc597381467901363",
+      "path_in_artifact": "packages/app-shell/e2e/test-results/orchestra-rag-cockpit-Rag--1f584-kpit-in-light-at-wide-width-chromium/light-wide-maintain.png",
+      "sha256": "4d66394ca3ea7cf217116a0a608bd30165ae0f5eed21360a83e77497c48ddb0e",
+      "review": "accepted_for_stated_scope",
+      "observation": "Maintenance actions have distinct verbs and a single explanatory line. Light mode keeps list, pipeline and selected-file hierarchy readable."
+    },
+    {
+      "ids": [
+        "VIS-06"
+      ],
+      "run": 46349239594,
+      "artifact": 15346125948,
+      "artifact_sha256": "bc15f67f09b212189c84a2fb6f2b388ebb3aabb3701fcbacc597381467901363",
+      "path_in_artifact": "packages/app-shell/e2e/test-results/orchestra-rag-cockpit-Rag--172b0-it-in-light-at-narrow-width-chromium/light-narrow-maintain.png",
+      "sha256": "d346a040364c36f0b94d38fff7144f05af9ff5932fc8267a5cbdea3168840c9f",
+      "review": "accepted_for_stated_scope",
+      "observation": "At800px the maintenance panels stack; action labels and buttons remain separated without horizontal clipping."
+    },
+    {
+      "ids": [
+        "VIS-06"
+      ],
+      "run": 46349239594,
+      "artifact": 15346125948,
+      "artifact_sha256": "bc15f67f09b212189c84a2fb6f2b388ebb3aabb3701fcbacc597381467901363",
+      "path_in_artifact": "packages/app-shell/e2e/test-results/orchestra-rag-cockpit-Rag--22d0d-pit-in-dark-at-narrow-width-chromium/dark-narrow-maintain.png",
+      "sha256": "c6f20c167d41882c1b4217bce15fd246284e2a098c680d277cc9c87a294f6b01",
+      "review": "accepted_for_stated_scope",
+      "observation": "Dark narrow maintenance keeps each operation and its help legible, with consistent action alignment."
+    },
+    {
+      "ids": [
+        "VIS-06"
+      ],
+      "run": 46349239594,
+      "artifact": 15346125948,
+      "artifact_sha256": "bc15f67f09b212189c84a2fb6f2b388ebb3aabb3701fcbacc597381467901363",
+      "path_in_artifact": "packages/app-shell/e2e/test-results/orchestra-rag-cockpit-Braz-f86fb-ng-maintenance-consistently-chromium/br-maintenance-vocabulary.png",
+      "sha256": "653d0e2a5f51ea04fe57c1a80d8a9f4c169a79ced56f8fdd6e5f62990db87db9",
+      "review": "accepted_for_stated_scope",
+      "observation": "Portuguese distinguishes file read, chunk rebuild, embedding regeneration and orphan removal. Help copy states what each operation changes."
+    },
+    {
+      "ids": [
+        "VIS-05"
+      ],
+      "run": 46349239594,
+      "artifact": 15346125948,
+      "artifact_sha256": "bc15f67f09b212189c84a2fb6f2b388ebb3aabb3701fcbacc597381467901363",
+      "path_in_artifact": "packages/app-shell/e2e/test-results/orchestra-chapter-kpis-dar-38b3c--exports-the-displayed-data-chromium/dark.png",
+      "sha256": "07afe540c902d7431e0a6e350833677fa08722d32876505cf49f20b2c2590156",
+      "review": "accepted_for_stated_scope",
+      "observation": "Tokens used and Sessions by token usage identify volume without currency. Units, ranks, bars and model totals are readable in Dark."
+    },
+    {
+      "ids": [
+        "VIS-05"
+      ],
+      "run": 46349239594,
+      "artifact": 15346125948,
+      "artifact_sha256": "bc15f67f09b212189c84a2fb6f2b388ebb3aabb3701fcbacc597381467901363",
+      "path_in_artifact": "packages/app-shell/e2e/test-results/orchestra-chapter-kpis-lig-9cfc0--exports-the-displayed-data-chromium/light.png",
+      "sha256": "6b9ccf91b5ed40bdc4ab26858c5099a7e5c1f9eeb32c567d58bcfce801d221b1",
+      "review": "accepted_for_stated_scope",
+      "observation": "Light mode preserves the same token units and card hierarchy with no cropped metric labels or overlapping totals."
+    }
+  ]
+}

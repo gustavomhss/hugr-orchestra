@@ -42,6 +42,7 @@ test("cockpit shows creation failure and explicit retry without duplicate reques
     contentType: "application/json",
     body: JSON.stringify({ name: "UnknownError", data: { message: "PTY create denied" } }),
   })
+  await expectTerminalFailureToast(page)
   const alert = dock.getByRole("alert")
   await expect(alert).toHaveAccessibleName("New terminal")
   await expect(alert).toContainText("Could not start the terminal")
@@ -54,9 +55,6 @@ test("cockpit shows creation failure and explicit retry without duplicate reques
   await details.locator("summary").click()
   await expect(details.locator("pre")).toHaveText("UnexpectedStatus")
   await details.locator("summary").click()
-  await expect(page.locator('[data-slot="toast-v2-description"], [data-slot="toast-description"]')).toHaveText(
-    "Try again. If it keeps failing, check the server connection and Terminal shell in Settings.",
-  )
   await expect(dock.locator('[data-component="terminal"]')).toHaveCount(0)
   await expect(alert.getByRole("button", { name: "Retry", exact: true })).toBeEnabled()
   expect(app.creates).toHaveLength(1)
@@ -147,9 +145,7 @@ test("legacy fire-and-forget terminal creation remains handled and can be reques
   })
   await page.keyboard.press("Control+Backquote")
   await failed
-  await expect(page.locator('[data-slot="toast-v2-description"], [data-slot="toast-description"]')).toHaveText(
-    "Try again. If it keeps failing, check the server connection and Terminal shell in Settings.",
-  )
+  await expectTerminalFailureToast(page)
   expect(app.creates).toHaveLength(1)
   await expect(page.locator('#terminal-panel [data-component="terminal"]')).toHaveCount(0)
   await page.keyboard.press("Control+Backquote")
@@ -159,6 +155,14 @@ test("legacy fire-and-forget terminal creation remains handled and can be reques
   expect(app.creates).toHaveLength(2)
   expect(app.errors).toEqual([])
 })
+
+async function expectTerminalFailureToast(page: Page) {
+  const notification = page.locator("[data-sonner-toast]").filter({ hasText: "Could not open a terminal" })
+  await expect(notification.locator("[data-title]")).toHaveText("Could not open a terminal")
+  await expect(notification.locator("[data-description]")).toHaveText(
+    "Try again. If it keeps failing, check the server connection and Terminal shell in Settings.",
+  )
+}
 
 async function openTerminal(page: Page) {
   await page.goto(`/server/${base64Encode(server)}/session/${sessionID}`)

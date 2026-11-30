@@ -170,40 +170,46 @@ test("loading, empty, inventory failure and retry", async ({ page }) => {
   await expect(row(page, "recovered")).toBeVisible()
 })
 
-test("audit: a failed refresh preserves MCP cards, configuration and search", async ({ page }) => {
-  const state = fixture()
-  await setup(page, state)
-  await openChapter(page)
-  await expect(row(page, "online")).toContainText("2 tools")
-  const search = page.getByRole("searchbox", { name: "Search MCP" })
-  await search.fill("online")
-  state.loadError = true
-  await toggleConnection(page, "online")
-  const alert = page.locator('[data-mx-page="orchestra-mcp"]').getByRole("alert")
-  await expect(alert).toContainText("Showing the last loaded configuration")
-  await expect(row(page, "online")).toBeVisible()
-  await expect(row(page, "online")).toContainText("https://mcp.example.test/docs?key=•••")
-  await expect(row(page, "online")).toContainText("2 tools")
-  await expect(search).toHaveValue("online")
-  state.loadError = false
-  const started = Promise.withResolvers<void>()
-  const release = Promise.withResolvers<void>()
-  state.beforeList = async () => {
-    started.resolve()
-    await release.promise
-  }
-  const retry = alert.getByRole("button", { name: "Retry", exact: true })
-  await retry.focus()
-  await retry.press("Enter")
-  await started.promise
-  await expect(retry).toBeFocused()
-  await expect(retry).toHaveAttribute("aria-busy", "true")
-  release.resolve()
-  await expect(alert).toHaveCount(0)
-  await expect(search).toBeFocused()
-  await expect(search).toHaveValue("online")
-  await expect(row(page, "online").getByRole("switch")).not.toBeChecked()
-})
+for (const moveFocus of [false, true]) {
+  test(`audit: a failed refresh preserves MCP cards, configuration and search with ${moveFocus ? "newer" : "retry"} focus`, async ({
+    page,
+  }) => {
+    const state = fixture()
+    await setup(page, state)
+    await openChapter(page)
+    await expect(row(page, "online")).toContainText("2 tools")
+    const search = page.getByRole("searchbox", { name: "Search MCP" })
+    await search.fill("online")
+    state.loadError = true
+    await toggleConnection(page, "online")
+    const alert = page.locator('[data-mx-page="orchestra-mcp"]').getByRole("alert")
+    await expect(alert).toContainText("Showing the last loaded configuration")
+    await expect(row(page, "online")).toBeVisible()
+    await expect(row(page, "online")).toContainText("https://mcp.example.test/docs?key=•••")
+    await expect(row(page, "online")).toContainText("2 tools")
+    await expect(search).toHaveValue("online")
+    state.loadError = false
+    const started = Promise.withResolvers<void>()
+    const release = Promise.withResolvers<void>()
+    state.beforeList = async () => {
+      started.resolve()
+      await release.promise
+    }
+    const retry = alert.getByRole("button", { name: "Retry", exact: true })
+    await retry.focus()
+    await retry.press("Enter")
+    await started.promise
+    await expect(retry).toBeFocused()
+    await expect(retry).toHaveAttribute("aria-busy", "true")
+    const destination = moveFocus ? page.getByRole("button", { name: "Add MCP server", exact: true }) : search
+    if (moveFocus) await destination.focus()
+    release.resolve()
+    await expect(alert).toHaveCount(0)
+    await expect(destination).toBeFocused()
+    await expect(search).toHaveValue("online")
+    await expect(row(page, "online").getByRole("switch")).not.toBeChecked()
+  })
+}
 
 test("V2 lists, toggles, saves and removes through the current API", async ({ page }) => {
   const state = fixture()

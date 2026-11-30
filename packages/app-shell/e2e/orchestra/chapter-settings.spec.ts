@@ -39,13 +39,28 @@ test("General selects expose their field names and shell help to assistive techn
   await setup(page, fixture())
   await page.goto("/orchestra/settings?section=general", { waitUntil: "domcontentloaded" })
   const view = page.locator('[data-mx-page="settings"]')
+  const control = (name: string) =>
+    view.getByRole("button", { name: new RegExp(`^${name}\\b`) }).and(view.locator('[aria-haspopup="listbox"]'))
   for (const name of ["Language", "Terminal shell", "Agent", "Permissions", "Errors"]) {
-    const select = view.getByRole("button", { name: new RegExp(`^${name}\\b`) })
+    const select = control(name)
     await expect(select).toHaveAccessibleName(new RegExp(name))
     await select.focus()
     await expect(select).toBeFocused()
   }
-  await expect(view.getByRole("button", { name: /^Terminal shell\b/ })).toHaveAccessibleDescription(/shell/i)
+  await expect(control("Terminal shell")).toHaveAccessibleDescription(/shell/i)
+  await control("Language").press("Enter")
+  await expect(page.getByRole("option", { name: "Português (Brasil)", exact: true })).toBeVisible()
+  const index = (await page.getByRole("option").allTextContents()).findIndex(
+    (label) => label.trim() === "Português (Brasil)",
+  )
+  expect(index).toBeGreaterThanOrEqual(0)
+  await page.keyboard.press("Home")
+  for (let step = 0; step < index; step++) await page.keyboard.press("ArrowDown")
+  await page.keyboard.press("Enter")
+  await expect(page.getByRole("option")).toHaveCount(0)
+  const language = control("Idioma")
+  await expect(language).toHaveAccessibleName(/Idioma.*Português \(Brasil\)/)
+  await expect(language).toBeFocused()
 })
 
 test("Models reports a failed scoped catalog and retries it without claiming there are no models", async ({ page }) => {
@@ -71,7 +86,23 @@ test("Models reports a failed scoped catalog and retries it without claiming the
   expect(new Set(state.directories)).toEqual(new Set([directory]))
 })
 
-test("a blank server address stays open, explains the error and retains the optional fields", async ({ page }) => {
+test("an empty successful model catalog offers the provider connection path", async ({ page }) => {
+  await setup(page, fixture())
+  await page.route(
+    (url) => url.pathname === "/api/model",
+    (route) => json(route, { location: { directory, project: { id: "settings", directory } }, data: [] }),
+  )
+  await page.goto("/orchestra/settings?section=models", { waitUntil: "domcontentloaded" })
+  const view = page.locator('[data-mx-page="settings"]')
+  await expect(view.locator(".mx-empty")).toContainText("No models yet. Connect a provider to choose its models.")
+  await expect(view.getByRole("alert")).toHaveCount(0)
+  await view.getByRole("button", { name: "Connect provider", exact: true }).click()
+  await expect(page).toHaveURL(/section=providers/)
+  await view.getByRole("button", { name: "Connect provider", exact: true }).click()
+  await expect(page.getByRole("dialog").locator('[data-provider-id="anthropic"]')).toBeVisible()
+})
+
+test("a blank server address is explained on click or Enter and retains the optional fields", async ({ page }) => {
   await setup(page, fixture())
   await page.goto("/orchestra/settings?section=servers", { waitUntil: "domcontentloaded" })
   await page.getByRole("button", { name: "Add server", exact: true }).click()
@@ -79,13 +110,20 @@ test("a blank server address stays open, explains the error and retains the opti
   await dialog.getByLabel("Server name (optional)", { exact: true }).fill("Retained connection")
   await dialog.getByLabel("Username (optional)", { exact: true }).fill("operator")
   await dialog.getByLabel("Password (optional)", { exact: true }).fill("fixture-password")
-  await dialog.getByLabel("Server address", { exact: true }).fill("   ")
-  await dialog.getByRole("button", { name: "Add server", exact: true }).click()
-  await expect(dialog.getByRole("alert")).toHaveText("Enter a server URL.")
-  await expect(dialog.getByLabel("Server address", { exact: true })).toBeFocused()
-  await expect(dialog.getByLabel("Server address", { exact: true })).toHaveAccessibleDescription("Enter a server URL.")
-  await expect(dialog.getByLabel("Server name (optional)", { exact: true })).toHaveValue("Retained connection")
-  await expect(dialog.getByLabel("Password (optional)", { exact: true })).toHaveValue("fixture-password")
+  const address = dialog.getByLabel("Server address", { exact: true })
+  for (const method of ["click", "Enter"]) {
+    await address.fill("")
+    await address.fill("   ")
+    await expect(dialog.getByRole("alert")).toBeHidden()
+    if (method === "click") await dialog.getByRole("button", { name: "Add server", exact: true }).click()
+    if (method === "Enter") await address.press("Enter")
+    await expect(dialog.getByRole("alert")).toHaveText("Enter a server URL.")
+    await expect(address).toBeFocused()
+    await expect(address).toHaveAccessibleDescription("Enter a server URL.")
+    await expect(dialog.getByLabel("Server name (optional)", { exact: true })).toHaveValue("Retained connection")
+    await expect(dialog.getByLabel("Username (optional)", { exact: true })).toHaveValue("operator")
+    await expect(dialog.getByLabel("Password (optional)", { exact: true })).toHaveValue("fixture-password")
+  }
 })
 
 test("the sidebar opens the routed view with the mock's masthead, sections and deep links", async ({ page }) => {

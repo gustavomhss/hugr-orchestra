@@ -326,16 +326,47 @@ test("Atlas unit file graph repaints its labels without resetting its zoom", asy
 })
 
 for (const scheme of ["dark", "light"] as const) {
-  test(`legacy session titles retain deliberate tracking without clipping in ${scheme}`, async ({ page }) => {
+  test(`tracking tokens remain valid and the live session title does not clip in ${scheme}`, async ({ page }) => {
     await setupApp(page, scheme)
-    const directory = Buffer.from("/repo/atlas").toString("base64url")
-    // The supported legacy route keeps SessionPage mounted when an existing draft ID is provided.
-    await page.goto(`/${directory}/session?draftId=visual_typography`)
-    const title = page.locator(".text-20-medium").filter({ hasText: /^Build anything$/ })
-    await expect(title).toBeVisible()
-    await expect(title).toHaveCSS("letter-spacing", "-0.32px")
-    expect(await title.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true)
-    await capture(page, `legacy-new-session-tracking-${scheme}`)
+    await page.goto("/")
+    await page
+      .locator('[data-component="orchestra-sidebar"]')
+      .getByRole("button", { name: "Chat", exact: true })
+      .click()
+    await expect(page).toHaveURL(/\/new-session\?draftId=/)
+    const draft = page.locator('[data-component="session-new-design"]')
+    await expect(draft.getByRole("textbox", { name: "Prompt", exact: true })).toBeEditable()
+    // text-20-medium's sole legacy consumer is behind SessionPage's id-only panel guard. The current
+    // draft uses V2 typography; validate the unused token as CSS, without fabricating a rendered title.
+    const tokens = await draft.evaluate((element) => {
+      const css = getComputedStyle(element)
+      return Object.fromEntries(
+        ["--letter-spacing-tight", "--letter-spacing-tightest"].map((name) => {
+          const value = css.getPropertyValue(name).trim()
+          return [name, { value, accepted: CSS.supports("letter-spacing", value) }]
+        }),
+      )
+    })
+    expect(tokens).toEqual({
+      "--letter-spacing-tight": { value: "-0.16px", accepted: true },
+      "--letter-spacing-tightest": { value: "-0.32px", accepted: true },
+    })
+    await capture(page, `current-new-session-typography-${scheme}`, tokens)
+    await page.route(
+      (url) => url.origin === server && url.pathname === "/api/session/ses_missing_visual",
+      (route) =>
+        route.request().method() === "GET"
+          ? json(
+              route,
+              {
+                _tag: "SessionNotFoundError",
+                sessionID: "ses_missing_visual",
+                message: "Session not found: ses_missing_visual",
+              },
+              404,
+            )
+          : route.fallback(),
+    )
     await page.goto(`/server/${Buffer.from(server).toString("base64url")}/session/ses_missing_visual`)
     const missing = page.locator(".text-16-medium").filter({ hasText: /^This session cannot be found$/ })
     await expect(missing).toBeVisible()

@@ -1,6 +1,10 @@
 /* Import after session.css: the approved composer stacks the editor over one control row
  * (.composer with mock-features' compose tools): add/context/stop on the left, then
  * model, effort, subagent models and send on the right. */
+body[data-new-layout] [data-session-layout="surface"] [data-component="session-prompt-dock"] {
+  container: session-composer / inline-size;
+}
+
 @media (min-width: 768px) {
   body[data-new-layout] [data-session-layout="surface"] [data-session-layout="body"] {
     padding: 1px;
@@ -250,6 +254,39 @@
     font-family: var(--mx-sans, "Mx Inter", var(--orchestra-font-family-sans));
     font-size: var(--orchestra-font-size-lg);
     line-height: 1;
+  }
+}
+
+/* A narrow split pane or magnified desktop can be smaller than the viewport breakpoint. Use its
+ * available width for the gutters, and let tool labels wrap without shrinking their targets. */
+@container session-composer (max-width: 360px) {
+  body[data-new-layout] [data-session-layout="surface"] [data-slot="session-composer-container"] {
+    padding-inline: 8px;
+  }
+
+  body[data-new-layout]
+    [data-session-layout="surface"]
+    [data-component="session-prompt-dock"]
+    [data-component="prompt-input-v2"] {
+    padding-inline: 8px;
+  }
+
+  body[data-new-layout]
+    [data-session-layout="surface"]
+    [data-component="session-prompt-dock"]
+    [data-slot="orchestra-compose-tools"] {
+    margin-inline-start: 0;
+  }
+
+  body[data-new-layout]
+    [data-session-layout="surface"]
+    [data-component="session-prompt-dock"]
+    [data-slot="orchestra-compose-tools"]
+    > button {
+    max-inline-size: 100%;
+    block-size: auto;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }
 

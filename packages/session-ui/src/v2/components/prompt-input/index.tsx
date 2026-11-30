@@ -241,10 +241,10 @@ export function PromptInputV2(props: PromptInputV2Props) {
           </Show>
         </div>
 
-        <div data-slot="prompt-input-v2-toolbar" class="flex min-h-11 items-end gap-2 px-2 py-2">
+        <div data-slot="prompt-input-v2-toolbar" class="flex min-h-11 flex-wrap items-end gap-2 px-2 py-2">
           <div
             data-slot="prompt-input-v2-controls"
-            class="flex min-w-0 flex-1 flex-wrap items-center gap-1"
+            class="flex min-w-0 flex-1 basis-48 flex-wrap items-center gap-1"
             aria-hidden={state.mode === "shell"}
             inert={state.mode === "shell" ? true : undefined}
             style={buttons()}
@@ -732,6 +732,7 @@ export function PromptInputV2SubmitButton(props: {
     <TooltipV2
       placement="top"
       inactive={!props.stopping && props.disabled}
+      class="ms-auto"
       value={props.stopping ? props.stopLabel : props.sendLabel}
     >
       <IconButton
@@ -741,7 +742,7 @@ export function PromptInputV2SubmitButton(props: {
         tabIndex={props.mode === "normal" ? undefined : -1}
         icon={props.stopping ? "stop" : props.mode === "shell" ? "arrow-undo-down" : "arrow-up"}
         variant="primary"
-        class="size-7 shrink-0 rounded-md p-[6px] text-v2-icon-icon-muted shadow-[var(--v2-elevation-button-contrast)] disabled:opacity-50"
+        class="ms-auto size-7 shrink-0 rounded-md p-[6px] text-v2-icon-icon-muted shadow-[var(--v2-elevation-button-contrast)] disabled:opacity-50"
         style={{
           "background-image":
             "linear-gradient(180deg,var(--v2-alpha-light-20) 0%,var(--v2-alpha-light-0) 100%),linear-gradient(90deg,var(--v2-background-bg-contrast) 0%,var(--v2-background-bg-contrast) 100%)",

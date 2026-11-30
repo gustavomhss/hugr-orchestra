@@ -15,7 +15,7 @@ test.use({ viewport: { width: 1440, height: 900 } })
 
 // The terminal opens its socket only after it mounted and ran its focus handling, so a connected socket is the
 // condition "the mount is done" that the focus assertions below wait on instead of a fixed delay.
-const sockets: { sent: string[]; send: (message: string) => void }[] = []
+const sockets: { sent: string[]; send: (message: string) => void; disconnect: () => Promise<void>; url: string }[] = []
 
 test.beforeEach(async ({ page }) => {
   sockets.length = 0
@@ -78,7 +78,12 @@ test.beforeEach(async ({ page }) => {
     }),
   )
   await page.routeWebSocket(new RegExp(`/api/pty/${ptyID}/connect`), (ws) => {
-    const socket = { sent: [] as string[], send: (message: string) => ws.send(message) }
+    const socket = {
+      sent: [] as string[],
+      send: (message: string) => ws.send(message),
+      disconnect: () => ws.close({ code: 1012, reason: "Service restart" }),
+      url: ws.url(),
+    }
     ws.onMessage((message) => socket.sent.push(String(message)))
     sockets.push(socket)
   })
@@ -231,6 +236,8 @@ for (const locale of ["en", "br"] as const) {
     const input = terminal.getByRole("textbox", { name: inputName, exact: true })
     await expect(input).toBeFocused()
     await expect.poll(() => sockets.length).toBe(1)
+    await terminal.locator("canvas").click({ position: { x: 12, y: 12 } })
+    await expect(input).toBeFocused()
     await expect(terminal.getByRole("textbox")).toHaveCount(1)
     await expect(input).toHaveAccessibleDescription(/Ctrl\+Shift\+F6/)
     await input.press("Tab")
@@ -238,7 +245,8 @@ for (const locale of ["en", "br"] as const) {
     await expect(input).toBeFocused()
     await expect.poll(() => sockets[0]!.sent.join("")).toBe("\t\x1b[Z")
     // The device-status reply proves Ghostty consumed the output before we request its rendered buffer.
-    sockets[0]!.send("\x1b[31mBuild passed\x1b[0m\r\nOlá, 世界\r\n\x1b[6n")
+    const initial = "\x1b[31mBuild passed\x1b[0m\r\nOlá, 世界\r\n\x1b[6n"
+    sockets[0]!.send(initial)
     await expect.poll(() => sockets[0]!.sent.some((data) => /\x1b\[\d+;\d+R/.test(data))).toBe(true)
     const sentBeforeExit = sockets[0]!.sent.join("")
     await input.press("Control+Shift+F6")
@@ -263,7 +271,23 @@ for (const locale of ["en", "br"] as const) {
       ),
     ).toBe(true)
     await cdp.detach()
-    await output.press("Escape")
+    // A transport recovery keeps the reader and its focus alive; refresh reads the same native buffer.
+    await sockets[0]!.disconnect()
+    await expect.poll(() => sockets.length).toBe(2)
+    expect(new URL(sockets[1]!.url).searchParams.get("cursor")).toBe(String(initial.length))
+    await expect(output).toBeFocused()
+    sockets[1]!.send("Reconnected\r\n\x1b[6n")
+    await expect.poll(() => sockets[1]!.sent.some((data) => /\x1b\[\d+;\d+R/.test(data))).toBe(true)
+    await output.press("Tab")
+    const refresh = dialog.getByRole("button", {
+      name: locale === "br" ? "Atualizar saída" : "Refresh output",
+      exact: true,
+    })
+    await expect(refresh).toBeFocused()
+    await refresh.press("Enter")
+    await expect(output).toHaveValue("Build passed\nOlá, 世界\nReconnected")
+    await expect(refresh).toBeFocused()
+    await refresh.press("Escape")
     await expect(dialog).toHaveCount(0)
     await expect(read).toBeFocused()
     await read.press("Tab")

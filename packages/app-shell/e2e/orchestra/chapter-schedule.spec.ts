@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test"
+import { expect, test, type Locator, type Page } from "@playwright/test"
 import {
   createTask,
   DAY,
@@ -42,14 +42,7 @@ test("a pending schedule write blocks every dismiss path and preserves its draft
   await dialog.getByLabel("Next run").fill("2031-01-15T09:30")
   await dialog.getByRole("button", { name: "Schedule", exact: true }).click()
   await expect.poll(() => state.calls).toBe(1)
-  await expect(dialog.getByRole("button", { name: "Applying…", exact: true })).toBeDisabled()
-  await expect(dialog.getByRole("button", { name: "Cancel", exact: true })).toBeDisabled()
-  await expect(dialog.getByRole("button", { name: "Close dialog", exact: true })).toBeDisabled()
-  await page.keyboard.press("Escape")
-  await dialog.dispatchEvent("cancel", { cancelable: true })
-  await page.mouse.click(2, 2)
-  await dialog.locator("form").dispatchEvent("submit", { cancelable: true })
-  await expect(dialog).toBeVisible()
+  await expectPendingSchedule(page, dialog)
   expect(state.calls).toBe(1)
   held.resolve()
   await expect(dialog.getByRole("alert")).toBeVisible()
@@ -63,15 +56,68 @@ test("a pending schedule write blocks every dismiss path and preserves its draft
   expect(api.schedule.tasks.map((task) => task.name)).toEqual(["Preserved task"])
 })
 
+test("a pending schedule edit stays attached to its draft and retries the same changes after refusal", async ({ page }) => {
+  const api = await setup(page)
+  await openSchedule(page)
+  await createTask(page, { name: "Original task", prompt: "Inspect the release" })
+  const id = api.schedule.tasks[0]!.id
+  const held = Promise.withResolvers<void>()
+  const state = { calls: 0, fail: true, bodies: [] as unknown[] }
+  await page.route((url) => url.pathname === `/api/schedule/${id}`, async (route) => {
+    if (route.request().method() !== "PATCH") return route.fallback()
+    state.calls++
+    state.bodies.push(route.request().postDataJSON())
+    await held.promise
+    if (state.fail) return route.fulfill({ status: 503, json: { message: "Update unavailable" } })
+    return route.fallback()
+  })
+  await page
+    .getByRole("article", { name: "Original task" })
+    .getByRole("button", { name: "Edit", exact: true })
+    .click()
+  const dialog = page.getByRole("dialog", { name: "Edit Original task", exact: true })
+  await dialog.getByLabel("Name").fill("Retained revision")
+  await dialog.getByLabel("What to run").fill("Inspect the release and report remaining risks")
+  await dialog.getByLabel("Cadence").selectOption("weekly")
+  await dialog.getByRole("button", { name: "Schedule", exact: true }).click()
+  await expect.poll(() => state.calls).toBe(1)
+  await expectPendingSchedule(page, dialog)
+  await expect(dialog.getByLabel("Name")).toBeDisabled()
+  expect(state.calls).toBe(1)
+  held.resolve()
+  await expect(dialog.getByRole("alert")).toBeVisible()
+  await expect(dialog.getByLabel("Name")).toHaveValue("Retained revision")
+  await expect(dialog.getByLabel("What to run")).toHaveValue("Inspect the release and report remaining risks")
+  await expect(dialog.getByLabel("Cadence")).toHaveValue("weekly")
+  expect(api.schedule.tasks[0]).toMatchObject({
+    name: "Original task",
+    prompt: "Inspect the release",
+    cadence: "once",
+  })
+  state.fail = false
+  await dialog.getByRole("button", { name: "Schedule", exact: true }).click()
+  await expect(page.getByRole("dialog")).toHaveCount(0)
+  await expect(page.getByRole("article", { name: "Retained revision" })).toBeVisible()
+  expect(state.calls).toBe(2)
+  expect(state.bodies[1]).toEqual(state.bodies[0])
+  expect(api.schedule.tasks[0]).toMatchObject({
+    name: "Retained revision",
+    prompt: "Inspect the release and report remaining risks",
+    cadence: "weekly",
+  })
+})
+
 for (const failure of ["http", "network"] as const) {
   test(`audit: schedule delete ${failure} failure retains confirmation for retry`, async ({ page }) => {
     const api = await setup(page)
     await openSchedule(page)
     await createTask(page, { name: "Keep on failure", prompt: "Inspect the release" })
+    const held = Promise.withResolvers<void>()
     const fault = { fail: true, deletes: 0 }
-    await page.route("**/api/schedule/*", (route) => {
+    await page.route((url) => url.pathname.startsWith("/api/schedule/"), async (route) => {
       if (route.request().method() !== "DELETE") return route.fallback()
       fault.deletes++
+      await held.promise
       if (!fault.fail) return route.fallback()
       if (failure === "network") return route.abort("failed")
       return route.fulfill({ status: 503, json: { message: "Delete denied" } })
@@ -83,6 +129,10 @@ for (const failure of ["http", "network"] as const) {
     await page.getByRole("dialog").getByRole("button", { name: "Remove task", exact: true }).click()
     const confirm = page.getByRole("dialog", { name: /^Remove .*\?$/ })
     await confirm.getByRole("button", { name: "Remove task", exact: true }).click()
+    await expect.poll(() => fault.deletes).toBe(1)
+    await expectPendingSchedule(page, confirm)
+    expect(fault.deletes).toBe(1)
+    held.resolve()
     await expect(confirm.getByRole("alert")).toContainText("Could not remove Keep on failure:")
     await expect(confirm.getByRole("button", { name: "Remove task", exact: true })).toBeEnabled()
     expect(api.schedule.tasks.map((task) => task.name)).toEqual(["Keep on failure"])
@@ -94,6 +144,62 @@ for (const failure of ["http", "network"] as const) {
     expect(fault.deletes).toBe(2)
   })
 }
+
+test("light pt-BR: narrow removal confirmation identifies long same-named tasks by project", async ({ page }) => {
+  const api = await setup(page, { scheme: "light", locale: "br" })
+  await page.setViewportSize({ width: 520, height: 900 })
+  const name = "Revisão semanal de credenciais e permissões para os serviços e integrações do projeto"
+  api.schedule.tasks.push(
+    ...[directory, otherDirectory].map((scope, index) => ({
+      id: `tsk_confirmation_${index}`,
+      directory: scope,
+      name,
+      prompt: "Revisar permissões e registrar as alterações necessárias.",
+      cadence: "weekly",
+      timezone: "America/New_York",
+      minute: 570,
+      next: SLOT,
+      enabled: true,
+      runs: 0,
+    })),
+  )
+  await openSchedule(page)
+  await expect(page.locator("html")).toHaveAttribute("data-color-scheme", "light")
+  for (const profile of ["Schedule repository", "other"]) {
+    await page
+      .getByRole("article", { name, exact: true })
+      .getByRole("button", { name: "Editar", exact: true })
+      .click()
+    await page.getByRole("dialog").getByRole("button", { name: "Remover tarefa", exact: true }).click()
+    const confirm = page.getByRole("dialog", { name: /^Remover .*\?$/ })
+    await expect(confirm.getByRole("heading")).toContainText(name)
+    await expect(confirm).toContainText(`Isto remove a tarefa de ${profile}.`)
+    await expect(confirm.getByRole("button", { name: "Cancelar", exact: true })).toBeFocused()
+    await expect(confirm.getByRole("button", { name: "Remover tarefa", exact: true })).toHaveClass(/danger/)
+    await expect(confirm.getByRole("button", { name: "Fechar diálogo", exact: true })).toBeInViewport()
+    const bounds = await confirm.boundingBox()
+    expect(bounds).not.toBeNull()
+    expect(bounds!.x).toBeGreaterThanOrEqual(0)
+    expect(bounds!.y).toBeGreaterThanOrEqual(0)
+    expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(520)
+    expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(900)
+    expect(
+      await confirm.getByRole("heading").evaluate((element) => element.scrollWidth <= element.clientWidth),
+    ).toBe(true)
+    await page.screenshot({
+      path: test.info().outputPath(`schedule-confirm-light-br-narrow-${profile === "other" ? "other" : "schedule"}.png`),
+    })
+    await confirm.getByRole("button", { name: "Cancelar", exact: true }).click()
+    await expect(confirm).toHaveCount(0)
+    if (profile === "Schedule repository") {
+      await page.evaluate((scope) => sessionStorage.setItem("schedule-e2e-directory", scope), otherDirectory)
+      await page.reload()
+      await expect(page.locator(".mx-eyebrow")).toHaveText("other · Configuração")
+    }
+  }
+  expect(api.schedule.calls.filter((call) => call.method === "DELETE")).toEqual([])
+  expect(api.schedule.tasks).toHaveLength(2)
+})
 
 for (const scheme of ["dark", "light"] as const) {
   test(`${scheme}: a task is saved on the server per profile with local dates and the page runs nothing`, async ({
@@ -505,3 +611,15 @@ test("a failed poll keeps the loaded tasks under a banner with Retry", async ({ 
   await expect(banner).toHaveCount(0)
   await expect(task).toBeVisible()
 })
+
+async function expectPendingSchedule(page: Page, dialog: Locator) {
+  await expect(dialog.getByRole("button", { name: "Applying…", exact: true })).toBeDisabled()
+  await expect(dialog.getByRole("button", { name: "Cancel", exact: true })).toBeDisabled()
+  await expect(dialog.getByRole("button", { name: "Close dialog", exact: true })).toBeDisabled()
+  await expect(dialog.locator("form")).toHaveAttribute("aria-busy", "true")
+  await page.keyboard.press("Escape")
+  await dialog.dispatchEvent("cancel", { cancelable: true })
+  await page.mouse.click(2, 2)
+  await dialog.locator("form").dispatchEvent("submit", { cancelable: true })
+  await expect(dialog).toBeVisible()
+}

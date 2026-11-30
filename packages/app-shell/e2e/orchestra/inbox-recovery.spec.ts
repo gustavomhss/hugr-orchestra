@@ -200,6 +200,46 @@ test("audit: Needs you preserves answered history and offers retry when activity
   await expect(history).toContainText("Previous decision?")
 })
 
+test("audit: reordering projects cannot erase a retained question when its snapshot fails", async ({ page }) => {
+  await setupInboxRecovery(page)
+  const state = await setupBoardRecovery(page)
+  await page.goto("/orchestra/board")
+  await page.getByRole("button", { name: /^Needs you/ }).click()
+  const inbox = page.locator(".board-inbox")
+  await expect(inbox.locator(".board-ask-count")).toHaveText("2 open")
+  state.failedProject = "LCH"
+  state.reverseList = true
+  await inbox.locator('[data-question="ask_first"]').getByRole("button", { name: /Proceed/ }).click()
+  await expect(inbox.locator(".board-ask-count")).toHaveText("Incomplete count")
+  await expect(inbox.locator('[data-question="ask_target"]')).toContainText("Target decision")
+  await expect(inbox.locator('[data-question="ask_first"]')).toContainText("First decision")
+  state.failedProject = ""
+  await inbox.getByRole("button", { name: "Retry", exact: true }).click()
+  await expect(inbox.locator(".board-ask-count")).toHaveText("2 open")
+})
+
+test("audit: a failed project list stays unknown until a successful read confirms zero questions", async ({ page }) => {
+  await setupInboxRecovery(page)
+  const state = await setupBoardRecovery(page)
+  await page.goto("/orchestra/board")
+  const open = page.getByRole("button", { name: /^Needs you/ })
+  await expect(open).toBeVisible()
+  state.failedList = true
+  await open.click()
+  const inbox = page.locator(".board-inbox")
+  await expect(inbox.getByRole("alert")).toBeVisible()
+  await expect(inbox.locator(".board-ask-count")).toHaveText("Incomplete count")
+  await expect(inbox).not.toContainText("Nothing waits on you")
+  await expect(inbox).not.toContainText("You are caught up")
+  state.failedList = false
+  state.snapshot.questions = []
+  await inbox.getByRole("button", { name: "Retry", exact: true }).click()
+  await expect(inbox.getByRole("alert")).toHaveCount(0)
+  await expect(inbox.locator(".board-ask-count")).toHaveText("0 open")
+  await expect(inbox.locator(".board-sub")).toHaveText("Nothing waits on you")
+  await expect(inbox).toContainText("You are caught up")
+})
+
 test("audit: an unread answered history remains explicit and retries only its failed project", async ({ page }) => {
   await setupInboxRecovery(page)
   const state = await setupBoardRecovery(page)
@@ -238,6 +278,7 @@ test("audit: failed answer labels retry only their issue without rereading ackno
   await error.getByRole("button", { name: "Retry", exact: true }).click()
   await expect(error).toHaveCount(0)
   await expect(history).toContainText("Proceed")
+  await expect(history.locator("summary")).toBeFocused()
   expect(state.reads).toEqual(["/api/board/LCH/issue/5"])
 })
 
@@ -258,6 +299,8 @@ async function setupBoardRecovery(page: Page) {
     },
     snapshotGate: undefined as Promise<void> | undefined,
     failedProject: "",
+    failedList: false,
+    reverseList: false,
     failedHistory: "",
     historyIssue: null as number | null,
     failedIssue: 0,
@@ -271,10 +314,14 @@ async function setupBoardRecovery(page: Page) {
   await page.route("**/api/board**", async (route) => {
     const path = new URL(route.request().url()).pathname
     if (route.request().method() === "GET") state.reads.push(path)
-    if (path === "/api/board") return json(route, [
-      { ...base.listed[0], openQuestions: 2 },
-      { ...base.listed[0], project: { ...base.snapshot.project, id: "prj_ALT", key: "ALT", name: "Other project" }, openQuestions: 0 },
-    ])
+    if (path === "/api/board" && state.failedList) return json(route, { message: "Projects unavailable" }, 500)
+    if (path === "/api/board") {
+      const listed = [
+        { ...base.listed[0], openQuestions: 2 },
+        { ...base.listed[0], project: { ...base.snapshot.project, id: "prj_ALT", key: "ALT", name: "Other project" }, openQuestions: 0 },
+      ]
+      return json(route, state.reverseList ? listed.reverse() : listed)
+    }
     if (/\/question\/[^/]+\/answer$/.test(path)) return json(route, {})
     if (path.endsWith("/activity")) {
       await state.historyGate

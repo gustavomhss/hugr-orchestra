@@ -10,6 +10,9 @@ const scenarios = [
   { width: 320, height: 800, locale: "en", zoom: 1 },
   { width: 390, height: 800, locale: "br", zoom: 1 },
   { width: 480, height: 800, locale: "ar", zoom: 1 },
+  // The CSS viewport corresponding to 400% browser zoom on a 1440×1000 window. Native zoom remains
+  // a separate platform check; unlike the CSS magnification stress below, this activates mobile breakpoints.
+  { width: 360, height: 250, locale: "br", zoom: 1 },
   { width: 1440, height: 1000, locale: "en", zoom: 2 },
   { width: 1440, height: 1000, locale: "br", zoom: 4 },
 ]

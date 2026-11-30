@@ -90,6 +90,12 @@ const useTerminalUiBindings = (input: {
   const handleTextareaBlur = () => {
     input.term.options.cursorBlink = false
   }
+  // Ghostty focuses its editable container after opening and after a selection. Keep its real input as
+  // the accessible focus target without intercepting input, selection, or focus outside the terminal.
+  const handleContainerFocus = () => input.term.textarea?.focus({ preventScroll: true })
+  input.container.addEventListener("focus", handleContainerFocus)
+  input.cleanups.push(() => input.container.removeEventListener("focus", handleContainerFocus))
+  if (document.activeElement === input.container) handleContainerFocus()
 
   input.container.addEventListener("copy", handleCopy, true)
   input.cleanups.push(() => input.container.removeEventListener("copy", handleCopy, true))
