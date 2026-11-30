@@ -216,8 +216,9 @@ jobs:
             const target = await waitFor("packaged renderer target", async () => {
               const response = await fetch(`${endpoint}/json/list`, { signal: AbortSignal.timeout(1_000) }).catch(() => undefined)
               if (!response?.ok) return
-              const targets: Target[] = await response.json()
-              return targets.find((target) => target.type === "page" && target.url.startsWith("oc://renderer/index.html") && target.webSocketDebuggerUrl)
+              // DevTools can close its response while the Chromium listener is still coming up.
+              const targets: Target[] | undefined = await response.json().catch(() => undefined)
+              return targets?.find((target) => target.type === "page" && target.url.startsWith("oc://renderer/index.html") && target.webSocketDebuggerUrl)
             }, 120_000)
             const url = new URL(target.webSocketDebuggerUrl!)
             assert.equal(url.protocol, "ws:")
