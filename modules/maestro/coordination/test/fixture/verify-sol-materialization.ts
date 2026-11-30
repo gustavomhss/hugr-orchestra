@@ -15,6 +15,7 @@ import { MaestroEvent } from "@orchestra/schema/maestro-event"
 import type { RelaySprint } from "@orchestra/schema/relay-sprint"
 import { GovernanceRecordsV2 } from "../../src/v2/governance/records"
 import { WorkflowRelayV2 } from "../../src/v2/workflow/relay"
+import { SolWorkflowCatalog } from "./verify-sol-workflow-catalog"
 
 const input = Bun.argv[2]
 const authoring = Bun.argv[3]
@@ -56,6 +57,19 @@ await verifyCheckout()
 
 const projectID = Project.ID.make("6d2de99a197af9c167f4291bc31321b4dd341c0c")
 const documentID = "894f3fb3-d039-4286-95b0-bc612a133ea1"
+const nativeBindingMismatch = "Native workflow binding differs from the acquired materialization"
+const nativeSessionMismatch = "Native plan does not belong to the expected Session"
+
+const nativePlan = planID && expectedSession ? readPositiveNativePlan(nativeDB, planID, expectedSession) : undefined
+// Require actual native discovery in the original Session before this new plan binds any literal values.
+const nativeCatalogDiscovery = nativePlan && expectedSession ? SolWorkflowCatalog.readNativeWorkflowCatalog(nativeDB, {
+  sessionID: expectedSession,
+  planID: nativePlan.id,
+  caseHead: manifest.head,
+  caseTree: manifest.tree,
+  afterSeq: Number(process.env.ORCHESTRA_SOL_CATALOG_AFTER_SEQ),
+  callEventID: process.env.ORCHESTRA_SOL_CATALOG_CALL_EVENT,
+}) : undefined
 const parameters = {
   SOL_PLAN_HEAD: manifest.head,
   SOL_PLAN_TREE: manifest.tree,
@@ -64,21 +78,23 @@ const parameters = {
   SOL_GUARD_BASE: guardBase,
   SOL_WORKTREE: worktree,
 }
-const nativeBindingMismatch = "Native workflow binding differs from the acquired materialization"
-const nativeSessionMismatch = "Native plan does not belong to the expected Session"
-
-const nativePlan = planID && expectedSession ? readPositiveNativePlan(nativeDB, planID, expectedSession) : undefined
+if (nativeCatalogDiscovery) deepStrictEqual(Object.keys(parameters).toSorted(), nativeCatalogDiscovery.parameterNames)
+const port = {
+  projectID,
+  acceptance: WorkflowRelayV2.ACCEPTANCE_CONTROLS,
+  use: <A, E>(read: (store: Pick<AuthoringStore.Interface, "get" | "version" | "documents">) => Effect.Effect<A, E>) =>
+    Effect.scoped(AuthoringStore.open(authoring, projectID).pipe(Effect.flatMap(read))),
+  skills: () => Effect.die("The pinned publication uses no external skills."),
+} satisfies RelayWorkflowBinding.PublicationPort
+const discovered = (await Effect.runPromise(RelayWorkflowBinding.catalog(port))).find((entry) => entry.id === documentID)
+ok(discovered && !discovered.reason, "The exact SOL publication must be runnable in discovery")
+equal(discovered.publishedVersionID, SolWorkflowCatalog.versionID)
 const materialized = await Effect.runPromise(RelayWorkflowBinding.acquire({
   projectID,
   documentID,
   parameters,
   writePaths,
-  port: {
-    projectID,
-    acceptance: WorkflowRelayV2.ACCEPTANCE_CONTROLS,
-    use: (read) => Effect.scoped(AuthoringStore.open(authoring, projectID).pipe(Effect.flatMap(read))),
-    skills: () => Effect.die("The pinned publication uses no external skills."),
-  },
+  port,
 }))
 const publication = materialized.definition.publication
 equal(publication.projectID, projectID)
@@ -113,6 +129,7 @@ console.log(JSON.stringify({
   method: "Read-only exact checkout and published Relay acquisition through the installed Orchestra binding code",
   nativePlanCompared: planID ?? null,
   nativeSessionCompared: expectedSession ?? null,
+  nativeCatalogDiscovery: nativeCatalogDiscovery ?? null,
   syntheticNativeBindingControl: nativeControls?.binding ?? null,
   nativeSessionLookupControl: nativeControls?.session ?? null,
   negativeControls,
@@ -278,6 +295,8 @@ async function requireNativeVerifierRefusal(
           GITHUB_RUN_ATTEMPT: process.env.GITHUB_RUN_ATTEMPT,
           RUNNER_OS: process.env.RUNNER_OS,
           ORCHESTRA_REVIEW_CI_JOB_ID: process.env.ORCHESTRA_REVIEW_CI_JOB_ID,
+          ORCHESTRA_SOL_CATALOG_AFTER_SEQ: process.env.ORCHESTRA_SOL_CATALOG_AFTER_SEQ,
+          ORCHESTRA_SOL_CATALOG_CALL_EVENT: process.env.ORCHESTRA_SOL_CATALOG_CALL_EVENT,
           ORCHESTRA_SOL_NATIVE_BINDING_NEGATIVE: "0",
           ORCHESTRA_SOL_NATIVE_SESSION_NEGATIVE: "0",
           ORCHESTRA_SOL_MATERIALIZATION_NEGATIVE: "0",
