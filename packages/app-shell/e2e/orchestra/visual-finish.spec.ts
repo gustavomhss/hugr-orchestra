@@ -410,14 +410,20 @@ test("Atlas canvas follows scheme and palette changes without losing its selecte
 })
 
 test("Atlas unit file graph repaints its labels without resetting its zoom", async ({ page }) => {
+  await page.clock.install({ time: new Date("2026-11-30T12:00:00Z") })
   await page.emulateMedia({ reducedMotion: "reduce" })
   await setupAtlas(page, "dark")
   await page.goto("/orchestra/atlas/unit/packages%2Fa")
   const map = page
     .locator("details.at-acc")
     .filter({ has: page.locator("summary strong").filter({ hasText: /^Map$/ }) })
+  await expect(map.locator(":scope > summary")).toBeVisible()
+  await page.clock.pauseAt(new Date("2026-11-30T12:01:00Z"))
   await map.locator(":scope > summary").click()
   const canvas = map.locator(".at-graph-host canvas")
+  await expect(canvas).toBeVisible()
+  // The wheel must arrive before the first automatic fit at 60ms, even on a slow runner.
+  await page.clock.runFor(50)
   await expect.poll(async () => (await canvasInk(canvas)).labels).toBeGreaterThan(0)
   const initial = await canvasInk(canvas)
   await canvas.hover()
@@ -426,6 +432,11 @@ test("Atlas unit file graph repaints its labels without resetting its zoom", asy
   await page.mouse.move(0, 0)
   const before = await canvasInk(canvas)
   const original = await canvas.elementHandle()
+  // Time is the input: all fits at 60/700/1600ms must preserve the viewer's chosen view.
+  await page.clock.runFor(2_000)
+  expect((await canvasInk(canvas)).transform).toEqual(before.transform)
+  expect(await canvas.evaluate((element, original) => element === original, original)).toBe(true)
+  await page.clock.resume()
   await page.locator('[data-slot="orchestra-theme-toggle"]').click()
   await expect(page.locator("html")).toHaveAttribute("data-color-scheme", "light")
   await expect.poll(async () => (await canvasInk(canvas)).labels).toBeGreaterThan(0)
