@@ -1,283 +1,219 @@
 {
   "role": "Deployment qualification for the isolated Actions Linux campaign. The separate case checkout supplies the TUI baseline and published workflow. Native Orchestra executes from this pinned runtime checkout.",
-  "runtimeCommit": "915ecc1eb5f37bcb97266cda410316fbcf52b9d3",
+  "runtimeCommit": "1c9bef9d94c926500ca8b5b3db7971e1b921c53c",
   "runtimeBranch": "sol-held-resume",
-  "priorRuntime": "cd3b3658cce54a686ad867509c9e82093eca5621",
+  "priorRuntime": "915ecc1eb5f37bcb97266cda410316fbcf52b9d3",
   "guardBase": "d9785b747627c52e97b7647e94872973fb840c80",
   "relayVersion": "ccb17349-52dd-41a1-ab0b-a87e673b80c4",
   "hostQualification": [
     {
       "path": "packages/core/src/research-toolkit/probe/snapshot.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/915ecc1eb5f37bcb97266cda410316fbcf52b9d3/packages/core/src/research-toolkit/probe/snapshot.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1c9bef9d94c926500ca8b5b3db7971e1b921c53c/packages/core/src/research-toolkit/probe/snapshot.ts",
       "requirement": "Literal large Git blobs materialize through Git unpack-file inside owned scratch, preserving the immutable tree, bytes and full analyzer/probe coverage without enlarging Omni buffers or touching the source checkout."
     },
     {
       "path": "modules/maestro/coordination/src/v2/workflow/host.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/915ecc1eb5f37bcb97266cda410316fbcf52b9d3/modules/maestro/coordination/src/v2/workflow/host.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1c9bef9d94c926500ca8b5b3db7971e1b921c53c/modules/maestro/coordination/src/v2/workflow/host.ts",
       "requirement": "Only the already-authorized Task resumes the exact held assistant reply under exclusive child execution. The hosted preflight binds package proof to the active code-review ID and signed payload digest, enforces fixed named JUnit before Relay grading, and rejects a competing reply."
     },
     {
       "path": "packages/core/src/tool/task.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/915ecc1eb5f37bcb97266cda410316fbcf52b9d3/packages/core/src/tool/task.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1c9bef9d94c926500ca8b5b3db7971e1b921c53c/packages/core/src/tool/task.ts",
       "requirement": "Task rechecks agent, model and its permission, then passes the original completed assistant reply through ordinary governance settlement without admitting another provider prompt for the hosted completion."
     },
     {
       "path": "modules/maestro/coordination/src/v2/workflow/records.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/915ecc1eb5f37bcb97266cda410316fbcf52b9d3/modules/maestro/coordination/src/v2/workflow/records.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1c9bef9d94c926500ca8b5b3db7971e1b921c53c/modules/maestro/coordination/src/v2/workflow/records.ts",
       "requirement": "First durable hosted hold records exact step, reply, validation, tree and a new unpredictable challenge. A later same-position reply cannot inherit that hold."
     },
     {
       "path": "modules/maestro/coordination/src/v2/workflow/settlement.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/915ecc1eb5f37bcb97266cda410316fbcf52b9d3/modules/maestro/coordination/src/v2/workflow/settlement.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1c9bef9d94c926500ca8b5b3db7971e1b921c53c/modules/maestro/coordination/src/v2/workflow/settlement.ts",
       "requirement": "Strict hosted verification checks the effective plan receipt and challenge-bearing signed C, admits only the active exact-Tree code APPROVE, tests with checkout read-only, validates nested Bun file/describe/testcase counters, paths and exact identities, and retains exact report bytes outside the checkout."
     },
     {
       "path": "packages/core/src/review-toolkit/repo-ci.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/915ecc1eb5f37bcb97266cda410316fbcf52b9d3/packages/core/src/review-toolkit/repo-ci.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1c9bef9d94c926500ca8b5b3db7971e1b921c53c/packages/core/src/review-toolkit/repo-ci.ts",
       "requirement": "Exact native C uses a trusted signed attempt/job, named package test identities and holdChallenge. Native JUnit is kept in a protected host directory keyed by its SHA-256 for independent verification."
     },
     {
       "path": "modules/maestro/coordination/src/v2/workflow/index-identity.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/915ecc1eb5f37bcb97266cda410316fbcf52b9d3/modules/maestro/coordination/src/v2/workflow/index-identity.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1c9bef9d94c926500ca8b5b3db7971e1b921c53c/modules/maestro/coordination/src/v2/workflow/index-identity.ts",
       "requirement": "Native hosted admission pins the canonical Git index bytes; the host checks their identity before advancing or settling the approved arm."
     },
     {
       "path": "packages/schema/src/maestro-event.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/915ecc1eb5f37bcb97266cda410316fbcf52b9d3/packages/schema/src/maestro-event.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1c9bef9d94c926500ca8b5b3db7971e1b921c53c/packages/schema/src/maestro-event.ts",
       "requirement": "The native package proof binds original reply, signed review digest, exact report hash, Actions workflow run, actual job ID and run attempt."
     },
     {
       "path": "modules/maestro/coordination/test/v2-workflow-hosted-resume.test.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/915ecc1eb5f37bcb97266cda410316fbcf52b9d3/modules/maestro/coordination/test/v2-workflow-hosted-resume.test.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1c9bef9d94c926500ca8b5b3db7971e1b921c53c/modules/maestro/coordination/test/v2-workflow-hosted-resume.test.ts",
       "requirement": "The real hosted Task/Relay control stopped wrong challenge, incomplete signed C, index-only change and nonapproved review; valid C returned the original assistant reply without another prompt or provider turn."
     },
     {
       "path": "modules/maestro/coordination/src/v2/tools/approval.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/915ecc1eb5f37bcb97266cda410316fbcf52b9d3/modules/maestro/coordination/src/v2/tools/approval.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1c9bef9d94c926500ca8b5b3db7971e1b921c53c/modules/maestro/coordination/src/v2/tools/approval.ts",
       "requirement": "Recheck exact current signed plan evidence at actual durable presentation or replay immediately after intervening I/O."
     },
     {
       "path": "modules/maestro/coordination/src/v2/workflow/git-authority.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/915ecc1eb5f37bcb97266cda410316fbcf52b9d3/modules/maestro/coordination/src/v2/workflow/git-authority.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1c9bef9d94c926500ca8b5b3db7971e1b921c53c/modules/maestro/coordination/src/v2/workflow/git-authority.ts",
       "requirement": "Exact effective Git order and immutable guard-base commitment/ancestry, with fail-closed host checkpoints."
     },
     {
       "path": "modules/maestro/coordination/src/v2/workflow/native-job.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/915ecc1eb5f37bcb97266cda410316fbcf52b9d3/modules/maestro/coordination/src/v2/workflow/native-job.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1c9bef9d94c926500ca8b5b3db7971e1b921c53c/modules/maestro/coordination/src/v2/workflow/native-job.ts",
       "requirement": "Official GitHub API independent attribution for actual Actions run, job and attempt before hosted package/Relay."
     },
     {
       "path": "modules/maestro/coordination/test/v2-workflow-approval-hosted.test.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/915ecc1eb5f37bcb97266cda410316fbcf52b9d3/modules/maestro/coordination/test/v2-workflow-approval-hosted.test.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1c9bef9d94c926500ca8b5b3db7971e1b921c53c/modules/maestro/coordination/test/v2-workflow-approval-hosted.test.ts",
       "requirement": "Real native presentation tool control exercising cross-I/O receipt mutation, withdrawal, same-output order drift, and exact restored presentation."
     },
     {
       "path": "modules/maestro/coordination/test/v2-atlas-closure.test.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/915ecc1eb5f37bcb97266cda410316fbcf52b9d3/modules/maestro/coordination/test/v2-atlas-closure.test.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1c9bef9d94c926500ca8b5b3db7971e1b921c53c/modules/maestro/coordination/test/v2-atlas-closure.test.ts",
       "requirement": "Actual native Atlas fixture reads, requiring HOLD for a complete fresh same-blob ancestor and PASS for the exact landed source."
     },
     {
       "path": "docs/handoffs/sol-native-review/verify-candidate-diagnostic.sh",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/915ecc1eb5f37bcb97266cda410316fbcf52b9d3/docs/handoffs/sol-native-review/verify-candidate-diagnostic.sh",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1c9bef9d94c926500ca8b5b3db7971e1b921c53c/docs/handoffs/sol-native-review/verify-candidate-diagnostic.sh",
       "requirement": "Recover exact script bytes from this pin and independently recompute SHA-256 before exact C execution and signing."
     },
     {
       "path": "modules/maestro/coordination/test/fixture/verify-sol-atlas-closure.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/915ecc1eb5f37bcb97266cda410316fbcf52b9d3/modules/maestro/coordination/test/fixture/verify-sol-atlas-closure.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1c9bef9d94c926500ca8b5b3db7971e1b921c53c/modules/maestro/coordination/test/fixture/verify-sol-atlas-closure.ts",
       "requirement": "Consume actual native unit response and separately read exact landed commit and both changed and baseline blob identities."
     },
     {
       "path": "modules/maestro/coordination/src/v2/tools/hosted-plan-proof.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/915ecc1eb5f37bcb97266cda410316fbcf52b9d3/modules/maestro/coordination/src/v2/tools/hosted-plan-proof.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1c9bef9d94c926500ca8b5b3db7971e1b921c53c/modules/maestro/coordination/src/v2/tools/hosted-plan-proof.ts",
       "requirement": "Exact independent durable validation pin and canonical check authority"
     },
     {
       "path": "modules/relay/src/gate/control.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/915ecc1eb5f37bcb97266cda410316fbcf52b9d3/modules/relay/src/gate/control.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1c9bef9d94c926500ca8b5b3db7971e1b921c53c/modules/relay/src/gate/control.ts",
       "requirement": "Hosted deterministic failure suppresses subsequent semantic judge"
     },
     {
       "path": "modules/relay/test/arm-guarantees.test.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/915ecc1eb5f37bcb97266cda410316fbcf52b9d3/modules/relay/test/arm-guarantees.test.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1c9bef9d94c926500ca8b5b3db7971e1b921c53c/modules/relay/test/arm-guarantees.test.ts",
       "requirement": "Real Relay transition control proves judge not invoked after guard failure"
     },
     {
       "path": "modules/maestro/coordination/test/lucy-governed-round.test.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/915ecc1eb5f37bcb97266cda410316fbcf52b9d3/modules/maestro/coordination/test/lucy-governed-round.test.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1c9bef9d94c926500ca8b5b3db7971e1b921c53c/modules/maestro/coordination/test/lucy-governed-round.test.ts",
       "requirement": "Native Standard review request, receipt and immutable validation linkage"
     },
     {
       "path": "modules/maestro/coordination/test/v2-workflow-native-job.test.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/915ecc1eb5f37bcb97266cda410316fbcf52b9d3/modules/maestro/coordination/test/v2-workflow-native-job.test.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1c9bef9d94c926500ca8b5b3db7971e1b921c53c/modules/maestro/coordination/test/v2-workflow-native-job.test.ts",
       "requirement": "Wrong official Ubuntu sibling and exact active role controls"
     },
     {
       "path": "modules/relay/src/arm/round.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/915ecc1eb5f37bcb97266cda410316fbcf52b9d3/modules/relay/src/arm/round.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1c9bef9d94c926500ca8b5b3db7971e1b921c53c/modules/relay/src/arm/round.ts",
       "requirement": "Earlier deterministic accepted controls before hosted semantic judge"
     },
     {
       "path": "modules/maestro/coordination/test/fixture/verify-sol-materialization.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/915ecc1eb5f37bcb97266cda410316fbcf52b9d3/modules/maestro/coordination/test/fixture/verify-sol-materialization.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1c9bef9d94c926500ca8b5b3db7971e1b921c53c/modules/maestro/coordination/test/fixture/verify-sol-materialization.ts",
       "requirement": "Exact read-only published binding and native plan comparison"
     },
     {
       "path": "modules/maestro/coordination/test/v2-workflow-approval-authority.test.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/915ecc1eb5f37bcb97266cda410316fbcf52b9d3/modules/maestro/coordination/test/v2-workflow-approval-authority.test.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1c9bef9d94c926500ca8b5b3db7971e1b921c53c/modules/maestro/coordination/test/v2-workflow-approval-authority.test.ts",
       "requirement": "Real scoped first and replay Standard-card evidence checks"
     },
     {
       "path": "modules/maestro/coordination/src/v2/workflow/receipt-custody.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/915ecc1eb5f37bcb97266cda410316fbcf52b9d3/modules/maestro/coordination/src/v2/workflow/receipt-custody.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1c9bef9d94c926500ca8b5b3db7971e1b921c53c/modules/maestro/coordination/src/v2/workflow/receipt-custody.ts",
       "requirement": "Protected owner/runtime lock covering the proof commit"
     }
   ],
   "actions": [
     {
-      "sourceSHA": "915ecc1eb5f37bcb97266cda410316fbcf52b9d3",
-      "actualCheckoutSHA": "9f914e56cb0e426976858e66e879c6894fb3721f",
-      "parentSHA": "915ecc1eb5f37bcb97266cda410316fbcf52b9d3",
-      "checkoutTree": "06a68c17de3f05d64add6be3daa9aa9392bfdc1c",
-      "workflowBlob": "5a150416421cff3b3f4886fc6304568d259256ba",
-      "completeTreeChanges": [
-        "A .ci-run.json"
-      ],
-      "generatedRequestSHA256": "24706a5f3a65ba1014bf9c7d8c60995970a13db6dbfc7b2b6319fc751d5321b2",
-      "generatedRequest": {
-        "package": "maestro",
-        "packageSelector": "packages/maestro",
-        "directory": "modules/maestro/coordination",
-        "runner": "bun",
-        "args": [
-          "./test/v2-workflow-code-review-request.test.ts",
-          "./test/v2-workflow-native-job.test.ts",
-          "./test/v2-workflow-git-authority.test.ts",
-          "./test/v2-hosted-plan-proof.test.ts",
-          "./test/lucy-governed-round.test.ts",
-          "./test/lucy-receipt.test.ts",
-          "./test/v2-workflow-approval-authority.test.ts",
-          "./test/v2-workflow-approval-hosted.test.ts",
-          "./test/v2-atlas-closure.test.ts",
-          "./test/v2-workflow-hosted-resume.test.ts",
-          "./test/v2-workflow-package-ci.test.ts",
-          "./test/v2-workflow-host.test.ts",
-          "./test/v2-workflow-review.test.ts",
-          "./test/v2-workflow-transfer.test.ts",
-          "--timeout",
-          "150000"
-        ],
-        "env": {}
-      },
-      "run": 46325890402,
-      "job": 141544456240,
+      "run": 46348758990,
+      "job": 141617164299,
       "attempt": 1,
-      "result": "PASS",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46325890402/job/141544456240",
-      "verifiedResults": [
-        "(pass) hosted code review requires its exact authorized native hold before Lucy fans out [1581.54ms]",
-        "(pass) hosted job identity accepts the executing runner independently of the job display name [0.29ms]",
-        "(pass) hosted job identity rejects an active Ubuntu sibling in the same run and attempt [0.14ms]",
-        "(pass) hosted plan proof pins the durable exact payload and reuses only matching status evidence [0.25ms]",
-        "(pass) registered plan APPROVE then code FIX_FIRST keeps the host round when the prior card is forged or absent [1916.29ms]",
-        "(pass) a Standard round rejects both hosted proof rotation and a recording-time validation pin mismatch [1851.77ms]",
-        "(pass) native approval fences hosted evidence and same-output Git order drift at presentation [1988.03ms]",
-        "(pass) SOL Atlas closure holds on a fresh same-blob ancestor and passes on the exact landing [293.22ms]",
-        "(pass) rejects a contradictory nested Bun suite even when the document totals agree [1.96ms]",
-        "omni positive control [cd4b31328b0cc4a03b1478bc39539766]: pass (declared: 22 test(s) in test/v2-workflow-code-review-request.test.ts, test/v2-workflow-git-authority.test.ts, test/v2-workflow-approval-authority.test.ts, test/v2-workflow-approval-hosted.test.ts, test/v2-atlas-closure.test.ts, test/v2-workflow-package-ci.test.ts, test/v2-workflow-review.test.ts, test/v2-workflow-transfer.test.ts); 2130 omni spawn(s), 0 delegated.",
-        " 51 pass",
-        " 8 skip",
-        " 0 fail"
+      "head": "4b81877126c9f11100f6773639b2f2078ea02691",
+      "conclusion": "success",
+      "workflow": ".github/workflows/test-ci.yml",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46348758990/job/141617164299",
+      "labels": [
+        "ubuntu-24.04"
       ],
-      "purpose": "Focused maestro on exact runtime bytes and verified generated request"
+      "package": "maestro",
+      "source": "1c9bef9d94c926500ca8b5b3db7971e1b921c53c",
+      "selectorBlob": "af3624ee3a23b2a57772f73503a8d883749b8523",
+      "tree": "49301975dd56d1b75ea3e0d6532463e732684c8b",
+      "omniControl": [
+        "omni positive control [d3b94aa75bcfbdfaafe09e3c95c94770]: pass (declared: 22 test(s) in test/v2-workflow-code-review-request.test.ts, test/v2-workflow-git-authority.test.ts, test/v2-workflow-approval-authority.test.ts, test/v2-workflow-approval-hosted.test.ts, test/v2-atlas-closure.test.ts, test/v2-workflow-package-ci.test.ts, test/v2-workflow-review.test.ts, test/v2-workflow-transfer.test.ts); 3620 omni spawn(s), 0 delegated."
+      ],
+      "results": [
+        " 58 pass",
+        " 14 skip",
+        " 0 fail"
+      ]
     },
     {
-      "sourceSHA": "915ecc1eb5f37bcb97266cda410316fbcf52b9d3",
-      "actualCheckoutSHA": "e216948c8e7b3bd85b63fccff93056e5d64e83eb",
-      "parentSHA": "915ecc1eb5f37bcb97266cda410316fbcf52b9d3",
-      "checkoutTree": "77bf8a9a5ca33bf37e62a8cfeb7c5dcdb1a46d29",
-      "workflowBlob": "5a150416421cff3b3f4886fc6304568d259256ba",
-      "completeTreeChanges": [
-        "A .ci-run.json"
-      ],
-      "generatedRequestSHA256": "eb292ed72301e365cb9c2a1a7fc42a4d2a4de23d2f4e0b068fef07adfcb53da5",
-      "generatedRequest": {
-        "package": "core",
-        "packageSelector": "packages/core",
-        "directory": "packages/core",
-        "runner": "bun",
-        "args": [
-          "./test/review-toolkit/repo-ci.test.ts",
-          "./test/task-governance.test.ts",
-          "./test/relay-workflow-evaluator.test.ts",
-          "./test/review-toolkit/probe.test.ts",
-          "--timeout",
-          "150000"
-        ],
-        "env": {}
-      },
-      "run": 46325890140,
-      "job": 141544455119,
+      "run": 46348758868,
+      "job": 141617163786,
       "attempt": 1,
-      "result": "PASS",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46325890140/job/141544455119",
-      "verifiedResults": [
-        "(pass) test, typecheck and script options run in the copy and leave the worktree byte-identical [348.31ms]",
+      "head": "9bb3f30145804037a5769e72143fba0e4e3dddd1",
+      "conclusion": "success",
+      "workflow": ".github/workflows/test-ci.yml",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46348758868/job/141617163786",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "package": "core",
+      "source": "1c9bef9d94c926500ca8b5b3db7971e1b921c53c",
+      "selectorBlob": "7cdc65f182febbc3c3d676f828439768c5d05dd4",
+      "tree": "8c6769de0a63aa81a6be119f6a2b5ff121f80e47",
+      "omniControl": [
+        "omni positive control [b3749450ba30c8cdace3a117cafe25da]: pass (declared: 8 test(s) in test/review-toolkit/probe.test.ts); 75 omni spawn(s), 0 delegated."
+      ],
+      "results": [
         " 30 pass",
         " 1 skip",
-        " 0 fail",
-        "omni positive control [9ced53e83bbd92bf1419f33e2acaf316]: pass (declared: 8 test(s) in test/review-toolkit/probe.test.ts); 75 omni spawn(s), 0 delegated."
-      ],
-      "purpose": "Focused core on exact runtime bytes and verified generated request"
+        " 0 fail"
+      ]
     },
     {
-      "sourceSHA": "915ecc1eb5f37bcb97266cda410316fbcf52b9d3",
-      "actualCheckoutSHA": "a7432a515832eea2ee0a14b95e083327c026c108",
-      "parentSHA": "915ecc1eb5f37bcb97266cda410316fbcf52b9d3",
-      "checkoutTree": "c753d007c576ffe28e43afef6eea77ca2582057d",
-      "workflowBlob": "5a150416421cff3b3f4886fc6304568d259256ba",
-      "completeTreeChanges": [
-        "A .ci-run.json"
-      ],
-      "generatedRequestSHA256": "457714606d9085b5b5bf4336ff35513ac22401998f0f18d323b8307aafb814d3",
-      "generatedRequest": {
-        "package": "relay",
-        "packageSelector": "relay",
-        "directory": "modules/relay",
-        "runner": "bun",
-        "args": [
-          "./test/arm-guarantees.test.ts",
-          "--timeout",
-          "150000"
-        ],
-        "env": {}
-      },
-      "run": 46325890237,
-      "job": 141544455369,
+      "run": 46348758603,
+      "job": 141617163128,
       "attempt": 1,
-      "result": "PASS",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46325890237/job/141544455369",
-      "verifiedResults": [
-        "(pass) hosted command fence > skips the judge when the guard pin is missing [7.95ms]",
-        "(pass) hosted command fence > still runs the judge when the fence is omitted [6.47ms]",
-        "(pass) hosted command fence > runs the judge after the pinned guard passes [5.59ms]",
-        "(pass) hosted command regression fence > fences the judge after a failing prepare rerun [23.08ms]",
-        "(pass) hosted command regression fence > fences the judge when the prepare rerun cannot start [26.77ms]",
-        "(pass) hosted command regression fence > runs the judge after the prepare rerun passes [21.06ms]",
+      "head": "35ca5dc0c9791b49eb628209a4a23e503367ccb3",
+      "conclusion": "success",
+      "workflow": ".github/workflows/test-ci.yml",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46348758603/job/141617163128",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "package": "relay",
+      "source": "1c9bef9d94c926500ca8b5b3db7971e1b921c53c",
+      "selectorBlob": "6050274a8ba6aa800021c6e9773db606d3216bbe",
+      "tree": "2e2f37e3326940bdbc7cce791fc8a1ba6da32421",
+      "omniControl": [
+        "Official scoped Relay unit job success. No declared native spawns in this selected pure Relay test file."
+      ],
+      "results": [
         " 45 pass",
         " 0 fail"
-      ],
-      "purpose": "Focused relay on exact runtime bytes and verified generated request"
+      ]
     },
     {
-      "run": 46325882776,
-      "job": 141544436920,
+      "run": 46348729703,
+      "job": 141617075320,
       "attempt": 1,
-      "sourceSHA": "915ecc1eb5f37bcb97266cda410316fbcf52b9d3",
-      "checkoutSHA": "915ecc1eb5f37bcb97266cda410316fbcf52b9d3",
-      "status": "PASS",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46325882776/job/141544436920",
-      "verifiedResults": [
-        " Tasks:    31 successful, 31 total"
+      "head": "1c9bef9d94c926500ca8b5b3db7971e1b921c53c",
+      "conclusion": "success",
+      "workflow": ".github/workflows/typecheck.yml",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46348729703/job/141617075320",
+      "labels": [
+        "ubuntu-latest"
       ]
     }
   ],
@@ -400,132 +336,106 @@
     "judgeCalled": false
   },
   "nativeTerminalControl": {
-    "run": 46325903602,
-    "job": 141544499035,
+    "run": 46348739484,
+    "job": 141617101493,
     "attempt": 1,
-    "sourceSHA": "915ecc1eb5f37bcb97266cda410316fbcf52b9d3",
-    "workflowSHA": "675879e3080ee30bb9beac503c814ab2caf067ef",
-    "status": "PASS",
-    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46325903602/job/141544499035",
-    "activeSessionPlacement": {
-      "run": 46312050495,
-      "job": 141500417265,
-      "attempt": 1
-    },
-    "scope": "Real installed Task, Relay, Git and hosted receipt path using synthetic authorizations and candidate fixture. No model or semantic judge used for the fixture.",
+    "head": "9939e964d5900dec01725b608f96252db92b27c6",
+    "conclusion": "success",
+    "workflow": ".github/workflows/sol-native-task-qualification.yml",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46348739484/job/141617101493",
+    "labels": [
+      "ubuntu-24.04"
+    ],
     "verifiedResults": [
-      "Exact runtime 915ecc1eb5f37bcb97266cda410316fbcf52b9d3, real native Actions 46325903602/job 141544499035 attempt 1",
-      "PASS: real GitHub job, run, attempt and executing runner accepted; wrong attempt, synthetic job and mismatched runner rejected.",
-      "(pass) hosted Task preserves the held reply across invalid evidence and settles exactly once with valid C [36617.27ms]",
-      "(pass) valid hosted package reaches Relay but a failing repo guard suppresses its blocking judge [4540.00ms]",
-      "(pass) failing TUI typecheck suppresses the hosted blocking judge even when the following guard passes [4445.24ms]",
-      "(pass) hosted Task refuses another completed reply at its active checkpoint even with valid C [3627.66ms]",
-      "(pass) a signed C withdrawn by the end of the guard run holds before the blocking judge [4575.44ms]",
-      "(pass) a code APPROVE superseded by the end of the guard run holds before the blocking judge [4632.63ms]",
-      "(pass) the published guard using pinned rules reaches the hosted Task judge [4638.78ms]",
-      "(pass) a pinned rules-tree read failure bootstraps with exit zero and holds the hosted Task before judgment [4629.29ms]",
-      "omni positive control: pass (declared: 8 test(s) in test/v2-workflow-hosted-resume.test.ts); 1964 omni spawn(s), 0 delegated.",
+      "(pass) hosted Task preserves the held reply across invalid evidence and settles exactly once with valid C [37566.85ms]",
+      "(pass) a second native hold on the same tree rejects the first hold's signed C [10499.68ms]",
+      "(pass) withdrawing retained JUnit before custody prevents the first durable package proof [4244.61ms]",
+      "(pass) valid hosted package reaches Relay but a failing repo guard suppresses its blocking judge [4528.38ms]",
+      "(pass) failing TUI typecheck suppresses the hosted blocking judge even when the following guard passes [4653.61ms]",
+      "(pass) hosted Task refuses another completed reply at its active checkpoint even with valid C [3492.49ms]",
+      "(pass) a signed C withdrawn by the end of the guard run holds before the blocking judge [4701.95ms]",
+      "(pass) a code APPROVE superseded by the end of the guard run holds before the blocking judge [4590.54ms]",
+      "(pass) withdrawing the exact retained JUnit at guard completion holds before the blocking judge [4623.30ms]",
+      "(pass) a valid replacement C and code approval cannot use the original package proof at the judge [4704.69ms]",
+      "(pass) the published guard using pinned rules reaches the hosted Task judge [4808.81ms]",
+      "(pass) a pinned rules-tree read failure bootstraps with exit zero and holds the hosted Task before judgment [4857.23ms]",
+      "(pass) the final hosted judge refuses literal Git order drift even when the diff order is identical [4776.33ms]",
+      "(pass) the native terminal gate reruns the accepted published prepare command before judging [9659.83ms]",
+      " 14 pass",
+      " 0 fail",
+      " 854 expect() calls",
+      "(pass) native approval fences hosted evidence and same-output Git order drift at presentation [1774.04ms]",
+      "(pass) hosted approval requires the Standard plan review and exact validated work card at presentation and replay [473.35ms]",
+      "(pass) SOL Atlas closure holds on a fresh same-blob ancestor and passes on the exact landing [235.74ms]",
+      "(pass) hosted code review requires its exact authorized native hold before Lucy fans out [570.84ms]",
+      "(pass) registered plan APPROVE then code FIX_FIRST keeps the host round when the prior card is forged or absent [1525.79ms]",
+      "(pass) a Standard round rejects both hosted proof rotation and a recording-time validation pin mismatch [1609.00ms]",
+      "(pass) hosted plan proof pins the durable exact payload and reuses only matching status evidence [4.38ms]",
+      "(pass) strict hosted proof requires one exact work-card line and one matching durable row [0.23ms]",
       " 8 pass",
       " 0 fail",
-      " 506 expect() calls",
-      "(pass) native approval fences hosted evidence and same-output Git order drift at presentation [1589.29ms]",
-      "(pass) hosted approval requires the Standard plan review and exact validated work card at presentation and replay [465.33ms]",
-      "(pass) SOL Atlas closure holds on a fresh same-blob ancestor and passes on the exact landing [227.26ms]",
-      "(pass) hosted code review requires its exact authorized native hold before Lucy fans out [583.07ms]",
-      "(pass) registered plan APPROVE then code FIX_FIRST keeps the host round when the prior card is forged or absent [1530.64ms]",
-      "(pass) a Standard round rejects both hosted proof rotation and a recording-time validation pin mismatch [1537.52ms]",
-      "(pass) hosted plan proof pins the durable exact payload and reuses only matching status evidence [0.15ms]",
-      "(pass) strict hosted proof requires one exact work-card line and one matching durable row [0.14ms]",
-      "omni positive control: pass (declared: 4 test(s) in test/v2-workflow-approval-hosted.test.ts, test/v2-workflow-approval-authority.test.ts, test/v2-atlas-closure.test.ts, test/v2-workflow-code-review-request.test.ts); 1334 omni spawn(s), 0 delegated.",
-      " 8 pass",
-      " 0 fail",
-      " 304 expect() calls",
-      "(pass) all-gates > advances through every gate under one lock and completes [41.76ms]",
-      "(pass) all-gates > stops at the first gate that does not pass, with that gate's block [12.13ms]",
-      "(pass) hosted command fence > skips the judge when the guard pin is missing [6.49ms]",
-      "(pass) hosted command fence > still runs the judge when the fence is omitted [8.34ms]",
-      "(pass) hosted command fence > runs the judge after the pinned guard passes [5.75ms]",
-      "(pass) hosted repo guards rule source > blocks the hosted judge on a successful bootstrap with the notice outside the feedback tail [59.25ms]",
-      "(pass) hosted repo guards rule source > allows the hosted judge when the successful report uses pinned rules [61.71ms]",
-      "(pass) hosted repo guards rule source > preserves ordinary Relay bootstrap behavior [58.41ms]",
-      "(pass) hosted repo guards rule source > blocks the hosted judge when the pinned rules report is truncated [72.80ms]",
-      "(pass) hosted repo guards rule source > blocks the hosted judge on empty stdout even when the command exits zero [31.23ms]",
-      "(pass) hosted command regression fence > fences the judge after a failing prepare rerun [24.00ms]",
-      "(pass) hosted command regression fence > fences the judge when the prepare rerun cannot start [23.53ms]",
-      "(pass) hosted command regression fence > runs the judge after the prepare rerun passes [20.48ms]",
-      "(pass) hosted command regression fence > keeps the ordinary judge-before-rerun execution order [20.20ms]",
-      "(pass) host_check controls > a registered check grades its control in declared order and records its provenance [4.90ms]",
-      "(pass) host_check controls > fail never passes [6.41ms]",
-      "(pass) host_check controls > skip never passes [3.92ms]",
-      "(pass) host_check controls > missing never passes [3.62ms]",
-      "(pass) host_check controls > acquisition-error never passes [6.17ms]",
-      "(pass) host_check controls > a defect never passes [7.76ms]",
-      "(pass) host_check controls > an answer out of contract never passes [3.57ms]",
-      "(pass) host_check controls > an unbound check fails closed, has no capture result and leaves the capture incomplete [6.15ms]",
-      "(pass) host_check controls > a check that does not answer within 60 seconds is an acquisition error [5.00ms]",
-      "(pass) host_check re-runs and audit (WP18) > an accepted host check is re-run when a later evaluation grades the next gate, once per evaluation [12.49ms]",
-      "(pass) host_check re-runs and audit (WP18) > relay verify takes a host check's name as its oracle, and problems reads its records [8.50ms]",
-      "(pass) revision guard > a HEAD that moves during the checks is revision-drift and records no round or disposition [21.58ms]",
-      "(pass) revision guard > a stable HEAD binds the arm's own provenance to it [11.62ms]",
-      "(pass) revision guard > a workdir with no readable HEAD fails closed before any check [5.78ms]",
-      "(pass) observe > runs after the checks and before the round and the disposition are recorded [2.86ms]",
-      "(pass) observe > an observer that fails stops the evaluation before anything is recorded [2.08ms]",
-      "(pass) Maestro conditions (§9) > 1: a spent budget holds with the parked code, the failing checks and the instruction not to dispatch [8.97ms]",
-      "(pass) Maestro conditions (§9) > 2: only a release with a reason resumes a parked arm; the world passing never does [10.38ms]",
-      "(pass) Maestro conditions (§9) > 3: a dispatch on a parked token holds at once with the failing list and never runs a check [13.67ms]",
-      "(pass) Maestro conditions (§9) > 4: the budget is per gate, 0 parks on the first failure, and a release resets that gate only [26.89ms]",
-      "(pass) arm boundaries > a second evaluation of an arm already being evaluated is busy and changes nothing [2.88ms]",
-      "(pass) arm boundaries > WP6-4: an arm whose meta.json the strict loader refuses is a defect before anything is charged [1.41ms]",
-      "(pass) arm boundaries > WP6-4: a sprint with duplicate keys or a workdir that is not a directory is a defect [2.40ms]",
-      "(pass) arm boundaries > WP6-5: a record that cannot be appended stops the evaluation instead of being skipped [2.59ms]",
-      "(pass) counters and re-runs > WP6-7: an earlier control whose re-run cannot start is a regression, not a pass [14.25ms]",
-      "(pass) counters and re-runs > WP6-8: a retry counter that is not a number is a defect; an empty one counts from 0 against the budget [7.84ms]",
-      "(pass) transcript > WP6-6: a count jq could not have summed as an integer, or a row that is not JSON, leaves the cost absent [0.59ms]",
-      "(pass) transcript > a final row without LF is charged but not counted, so it is charged again once complete [0.07ms]",
-      "(pass) transcript > the claim in \"{\\\"content\\\":\\\"stuck\\\\nRELAY-BLOCKED:  the key is missing  \\\"}\" is \"the key is missing\" [0.20ms]",
-      "(pass) transcript > the claim in \"RELAY-BLOCKED: one\\nRELAY-BLOCKED: two\\n\" is \"two\" [0.01ms]",
-      "(pass) transcript > the claim in \"RELAY-BLOCKED:   \\n\" is ",
+      " 349 expect() calls",
+      "(pass) all-gates > advances through every gate under one lock and completes [46.72ms]",
+      "(pass) all-gates > stops at the first gate that does not pass, with that gate's block [13.99ms]",
+      "(pass) hosted command fence > skips the judge when the guard pin is missing [9.07ms]",
+      "(pass) hosted command fence > still runs the judge when the fence is omitted [7.60ms]",
+      "(pass) hosted command fence > runs the judge after the pinned guard passes [8.30ms]",
+      "(pass) hosted repo guards rule source > blocks the hosted judge on a successful bootstrap with the notice outside the feedback tail [66.27ms]",
+      "(pass) hosted repo guards rule source > allows the hosted judge when the successful report uses pinned rules [66.51ms]",
+      "(pass) hosted repo guards rule source > preserves ordinary Relay bootstrap behavior [64.42ms]",
+      "(pass) hosted repo guards rule source > blocks the hosted judge when the pinned rules report is truncated [84.12ms]",
+      "(pass) hosted repo guards rule source > blocks the hosted judge on empty stdout even when the command exits zero [30.55ms]",
+      "(pass) hosted command regression fence > fences the judge after a failing prepare rerun [24.99ms]",
+      "(pass) hosted command regression fence > fences the judge when the prepare rerun cannot start [25.88ms]",
+      "(pass) hosted command regression fence > runs the judge after the prepare rerun passes [22.79ms]",
+      "(pass) hosted command regression fence > keeps the ordinary judge-before-rerun execution order [23.13ms]",
+      "(pass) host_check controls > a registered check grades its control in declared order and records its provenance [5.65ms]",
+      "(pass) host_check controls > fail never passes [4.57ms]",
+      "(pass) host_check controls > skip never passes [10.06ms]",
+      "(pass) host_check controls > missing never passes [4.41ms]",
+      "(pass) host_check controls > acquisition-error never passes [6.23ms]",
+      "(pass) host_check controls > a defect never passes [4.39ms]",
+      "(pass) host_check controls > an answer out of contract never passes [4.06ms]",
+      "(pass) host_check controls > an unbound check fails closed, has no capture result and leaves the capture incomplete [4.68ms]",
+      "(pass) host_check controls > a check that does not answer within 60 seconds is an acquisition error [7.43ms]",
+      "(pass) host_check re-runs and audit (WP18) > an accepted host check is re-run when a later evaluation grades the next gate, once per evaluation [17.36ms]",
+      "(pass) host_check re-runs and audit (WP18) > relay verify takes a host check's name as its oracle, and problems reads its records [12.09ms]",
+      "(pass) revision guard > a HEAD that moves during the checks is revision-drift and records no round or disposition [16.17ms]",
+      "(pass) revision guard > a stable HEAD binds the arm's own provenance to it [12.18ms]",
+      "(pass) revision guard > a workdir with no readable HEAD fails closed before any check [5.68ms]",
+      "(pass) observe > runs after the checks and before the round and the disposition are recorded [3.30ms]",
+      "(pass) observe > an observer that fails stops the evaluation before anything is recorded [2.54ms]",
+      "(pass) Maestro conditions (§9) > 1: a spent budget holds with the parked code, the failing checks and the instruction not to dispatch [9.65ms]",
+      "(pass) Maestro conditions (§9) > 2: only a release with a reason resumes a parked arm; the world passing never does [11.29ms]",
+      "(pass) Maestro conditions (§9) > 3: a dispatch on a parked token holds at once with the failing list and never runs a check [14.01ms]",
+      "(pass) Maestro conditions (§9) > 4: the budget is per gate, 0 parks on the first failure, and a release resets that gate only [29.54ms]",
+      "(pass) arm boundaries > a second evaluation of an arm already being evaluated is busy and changes nothing [3.11ms]",
+      "(pass) arm boundaries > WP6-4: an arm whose meta.json the strict loader refuses is a defect before anything is charged [1.49ms]",
+      "(pass) arm boundaries > WP6-4: a sprint with duplicate keys or a workdir that is not a directory is a defect [8.91ms]",
+      "(pass) arm boundaries > WP6-5: a record that cannot be appended stops the evaluation instead of being skipped [2.64ms]",
+      "(pass) counters and re-runs > WP6-7: an earlier control whose re-run cannot start is a regression, not a pass [9.08ms]",
+      "(pass) counters and re-runs > WP6-8: a retry counter that is not a number is a defect; an empty one counts from 0 against the budget [6.45ms]",
+      "(pass) transcript > WP6-6: a count jq could not have summed as an integer, or a row that is not JSON, leaves the cost absent [0.74ms]",
+      "(pass) transcript > a final row without LF is charged but not counted, so it is charged again once complete [0.09ms]",
+      "(pass) transcript > the claim in \"{\\\"content\\\":\\\"stuck\\\\nRELAY-BLOCKED:  the key is missing  \\\"}\" is \"the key is missing\" [0.25ms]",
+      "(pass) transcript > the claim in \"RELAY-BLOCKED: one\\nRELAY-BLOCKED: two\\n\" is \"two\" [0.02ms]",
+      "(pass) transcript > the claim in \"RELAY-BLOCKED:   \\n\" is  [0.01ms]",
       " 45 pass",
       " 0 fail",
       " 176 expect() calls"
-    ],
-    "computedFixtureAssertions": "506 expect() calls",
-    "checkedBeforeRelay": [
-      "No ordinary prompt for wrong active attempt or ledger; stale captured checkout view rejected",
-      "Competing completed reply cannot obtain package proof or advance",
-      "Git order changed even with identical listing and guard object unavailable hold before settlement",
-      "Guard object removed during package authorization prevents durable package proof and Relay transition",
-      "Exact valid proof settles once, then replay returns original reply with no second provider, prompt, proof or Relay advance",
-      "Missing effective Git order or canonical repository, an identically ordered wrong pin, or an alternate readable guard ancestor refuses native Task progress",
-      "Valid hosted package preflight reaches the real Relay with a failing actual Git command, durable failure and zero judge invocations; the paired passing guard reaches the judge",
-      "Scoped Relay suppresses the real judge after a deterministic command fails, with paired controls",
-      "Validly signed equal-count wrong-case receipt holds before package or Relay, with exact matching code APPROVE",
-      "Durable Task authority selects original V1 while an independently approved V2 for the same plan exists",
-      "Exactly one proof after a pre-Relay interruption; changed Actions attempt and unavailable retained report hold, exact same current attempt safely reuses report without rerunning package",
-      "Actual terminal TUI typecheck fails, Git guard passes and Relay records both results with no blocking judge",
-      "Prior deterministic gate wrong Git pin and unavailable rerun fence the hosted judge with durable native evidence",
-      "Actual numeric Actions job and executing runner independently attested; wrong attempt, synthetic ID and mismatched runner refused",
-      "Exact Standard native review method, review card and artifact card required before initial approval and replay; Quick, missing authenticated round and card drift refused",
-      "Matching alternate signed plan receipt and alternate validation row on the byte-identical fixed work card refused by the native tool boundaries",
-      "Tracked Atlas Memory and visible untracked-only drift after final signed review lookup refuse first display and exact replay",
-      "Freshly revoked or replaced C with matching code approval cannot write durable package proof while authorization was waiting",
-      "Real package event projector observes a shared owner custody lock inside the SQLite commit and rejects an attempted signed C withdrawal",
-      "Same-output Git configuration drift during the final awaited code read holds before the proof",
-      "Scoped blocking judge revalidates exact signed C and current code APPROVE after passing deterministic gates before judge invocation",
-      "Scoped successful guard bootstrap cannot meet the required pinned rules proof",
-      "Actual published repo-guards command positive and zero-exit bootstrap negative exercised at the native Task boundary",
-      "Authentic ineligible C present before first settlement, exact reply and challenge durable before first observed evidence lookup"
     ]
   },
   "latestNativeReview": {
     "status": "FIX_FIRST",
-    "wrapper": "evt_229b0b0ae001mzRqaIOalSE0ho",
-    "acceptedReceipt": "evt_maestro_review_5fea50dfde2288627e66a920f35adf098b8c6d02aa9858fa74c5b5f970686bc6",
-    "reviewerFindingsConsidered": [
-      "C25",
+    "wrapper": "evt_22a7c8f28001gKwhS67CHBqGSz",
+    "acceptedReceipt": "evt_maestro_review_937f8183b8b50293fa8e164a8a607e600650a019d0b75266c463240f2c7df077",
+    "findings": [
+      "C9",
       "C3",
-      "C11",
-      "C14"
+      "C5",
+      "C7",
+      "C12",
+      "C4"
     ]
   },
   "caseProofContract": {
@@ -552,7 +462,13 @@
     "ExpectedNativeBinding": "The hosted verifier pairs the exact recorded plan with a hash-valid synthetic native plan from a disposable copy of the same Session and project whose logical binding alone has the two write paths reversed. It establishes that the current authoritative durable binding must agree. The probe does not write the live native store. Rerun the positive readback on the new exact recorded plan.",
     "ExactPublishedGuardAtTask": "In the installed native Task fixture, use the exact published repo-guards command bytes with passing current signed C and code approval. Only the pinned-rules trace can reach the judge. The paired real guard process returns zero on a bootstrap using working-copy rules rather than the separately pinned rules; native evidence records failure and zero judge calls. Maintain exact immutable published invocation.",
     "FirstHoldPrecedesCandidateReceipt": "A validly signed but not yet eligible existing C for the canonic result output cannot authorize grading or suppress the first durable hosted hold. First persist the original completed reply and the new unpredictable challenge bound to exact original Task/validation/work package/ledger/result tree. Begin candidate C receipt lookup only after an exact subsequent resume from that existing durable hold, reject the older wrong challenge, and accept only later valid current C. Prove the observation on the installed native Task engine.",
-    "candidateDiagnosticBinding": "Require the exact immutable diagnostic verifier pinned identically in both handoffs. Before trusted C signing, independently rehash these exact script bytes at the pinned runtime source revision and run candidate mode against the exact official verified held C commit and tree. Retain the equal SHA, inputs and actual process result. The witnessed original Linux baseline and future true C are distinct."
+    "candidateDiagnosticBinding": "Require the exact immutable diagnostic verifier pinned identically in both handoffs. Before trusted C signing, independently rehash these exact script bytes at the pinned runtime source revision and run candidate mode against the exact official verified held C commit and tree. Retain the equal SHA, inputs and actual process result. The witnessed original Linux baseline and future true C are distinct.",
+    "twoConsumersOfC": "For the hosted Task settlement path, the first completed worker reply persists the original reply, target and fresh challenge before reading any candidate C. The independent native code review then reads and authenticates exact eligible C for that existing hold before the original Task is resumed. On that subsequent exact resume, settlement independently reads the same signed C and matching current code APPROVE. A pre-hold C or other Task challenge never advances either path.",
+    "sameSessionLookup": "Use actual exact same-Session materialization before building the validation. On a disposable copy, the identical original plan ID and binding must be rejected at SQL lookup when supplied with another existing Session ID in the same project. The independent altered logical binding control holds source, plan session and publication while reordering the write paths.",
+    "prepareTerminalRerun": "Actual hosted positive prepare executes the exact published Git overlay command through native Relay. After deterministic gate advance, terminal re-runs that same accepted command before the blocking judge. The hosted negative changes only what the prepare check sees during terminal rerun, retaining exact checkout evidence for the other gates. Relay records regression and zero calls to the blocking judge.",
+    "judgeOriginalAuthority": "At the final boundary keep the original package proof, even if a new clean eligible C and matching code APPROVE are simultaneously published after terminal commands. A replacement pair cannot satisfy the original receipt digest and native review ID. Require current exact report and zero judge calls when the proof-bound pair changes.",
+    "actualProviderRequest": "The native Task runs the exact published blocking criterion with real RelayJudge.readEvidence, actual Git diff and the native Orchestra JudgeConfig ballot. The fixture stubs only its NativeCall provider boundary and validates rendered criterion, exact diff base and bytes, physical context and verdict tool. Missing one exact required context file reaches no provider hook. The semantic product judge and actual C remain pending.",
+    "finalGitOrder": "The protected final judge boundary independently checks the literal effective Git diff order file /dev/null even when an equivalent order file produces identical Git diff bytes. The focused hosted fixture exercises drift after the deterministic terminal controls and observes failure before judge invocation."
   },
   "presentationAndOrderingControl": {
     "run": 46224329396,
@@ -635,7 +551,7 @@
     }
   ],
   "exactCandidateDiagnosticScript": {
-    "source": "https://github.com/gustavomhss/hugr-orchestra/blob/915ecc1eb5f37bcb97266cda410316fbcf52b9d3/docs/handoffs/sol-native-review/verify-candidate-diagnostic.sh",
+    "source": "https://github.com/gustavomhss/hugr-orchestra/blob/1c9bef9d94c926500ca8b5b3db7971e1b921c53c/docs/handoffs/sol-native-review/verify-candidate-diagnostic.sh",
     "sha256": "ef1e563b4625f466433e01d006be51bfe2c27d1bb1c61d9b803a447dc1485c20",
     "mustRehashBeforeCandidateMode": true,
     "checkLiteralGitBlob": true,
@@ -649,11 +565,194 @@
     "path": "docs/handoffs/sol-native-review/verify-candidate-diagnostic.sh"
   },
   "currentRuntimeQualification": {
-    "runtimeCommit": "915ecc1eb5f37bcb97266cda410316fbcf52b9d3",
+    "runtimeCommit": "1c9bef9d94c926500ca8b5b3db7971e1b921c53c",
     "guardResult": "guards: 78 rules, 112 changed paths, 0 gate and 1 warn findings, 0 errors.",
     "nativeTaskEvidence": "Exact published hosted guard and ineligible signed C before first hold exercised on real native Task; further execution remains pending.",
     "operatorCustody": "See custodyOperatorScript, caseProofContract and nativeTerminalControl.",
-    "frozenCurrentQualification": "The new case is independently validated from the actual signed B/N job outcomes and materialization."
+    "frozenCurrentQualification": "The new case is independently validated from the actual signed B/N job outcomes and materialization.",
+    "officialLinuxEvidence": {
+      "runtime": "1c9bef9d94c926500ca8b5b3db7971e1b921c53c",
+      "focused": [
+        {
+          "run": 46348758990,
+          "job": 141617164299,
+          "attempt": 1,
+          "head": "4b81877126c9f11100f6773639b2f2078ea02691",
+          "conclusion": "success",
+          "workflow": ".github/workflows/test-ci.yml",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46348758990/job/141617164299",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "package": "maestro",
+          "source": "1c9bef9d94c926500ca8b5b3db7971e1b921c53c",
+          "selectorBlob": "af3624ee3a23b2a57772f73503a8d883749b8523",
+          "tree": "49301975dd56d1b75ea3e0d6532463e732684c8b",
+          "omniControl": [
+            "omni positive control [d3b94aa75bcfbdfaafe09e3c95c94770]: pass (declared: 22 test(s) in test/v2-workflow-code-review-request.test.ts, test/v2-workflow-git-authority.test.ts, test/v2-workflow-approval-authority.test.ts, test/v2-workflow-approval-hosted.test.ts, test/v2-atlas-closure.test.ts, test/v2-workflow-package-ci.test.ts, test/v2-workflow-review.test.ts, test/v2-workflow-transfer.test.ts); 3620 omni spawn(s), 0 delegated."
+          ],
+          "results": [
+            " 58 pass",
+            " 14 skip",
+            " 0 fail"
+          ]
+        },
+        {
+          "run": 46348758868,
+          "job": 141617163786,
+          "attempt": 1,
+          "head": "9bb3f30145804037a5769e72143fba0e4e3dddd1",
+          "conclusion": "success",
+          "workflow": ".github/workflows/test-ci.yml",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46348758868/job/141617163786",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "package": "core",
+          "source": "1c9bef9d94c926500ca8b5b3db7971e1b921c53c",
+          "selectorBlob": "7cdc65f182febbc3c3d676f828439768c5d05dd4",
+          "tree": "8c6769de0a63aa81a6be119f6a2b5ff121f80e47",
+          "omniControl": [
+            "omni positive control [b3749450ba30c8cdace3a117cafe25da]: pass (declared: 8 test(s) in test/review-toolkit/probe.test.ts); 75 omni spawn(s), 0 delegated."
+          ],
+          "results": [
+            " 30 pass",
+            " 1 skip",
+            " 0 fail"
+          ]
+        },
+        {
+          "run": 46348758603,
+          "job": 141617163128,
+          "attempt": 1,
+          "head": "35ca5dc0c9791b49eb628209a4a23e503367ccb3",
+          "conclusion": "success",
+          "workflow": ".github/workflows/test-ci.yml",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46348758603/job/141617163128",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "package": "relay",
+          "source": "1c9bef9d94c926500ca8b5b3db7971e1b921c53c",
+          "selectorBlob": "6050274a8ba6aa800021c6e9773db606d3216bbe",
+          "tree": "2e2f37e3326940bdbc7cce791fc8a1ba6da32421",
+          "omniControl": [
+            "Official scoped Relay unit job success. No declared native spawns in this selected pure Relay test file."
+          ],
+          "results": [
+            " 45 pass",
+            " 0 fail"
+          ]
+        }
+      ],
+      "typecheck": {
+        "run": 46348729703,
+        "job": 141617075320,
+        "attempt": 1,
+        "head": "1c9bef9d94c926500ca8b5b3db7971e1b921c53c",
+        "conclusion": "success",
+        "workflow": ".github/workflows/typecheck.yml",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46348729703/job/141617075320",
+        "labels": [
+          "ubuntu-latest"
+        ]
+      },
+      "nativeActions": [
+        46348739484,
+        141617101493
+      ],
+      "dedicatedHostedControl": {
+        "run": 46348739484,
+        "job": 141617101493,
+        "attempt": 1,
+        "head": "9939e964d5900dec01725b608f96252db92b27c6",
+        "conclusion": "success",
+        "workflow": ".github/workflows/sol-native-task-qualification.yml",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46348739484/job/141617101493",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "verifiedResults": [
+          "(pass) hosted Task preserves the held reply across invalid evidence and settles exactly once with valid C [37566.85ms]",
+          "(pass) a second native hold on the same tree rejects the first hold's signed C [10499.68ms]",
+          "(pass) withdrawing retained JUnit before custody prevents the first durable package proof [4244.61ms]",
+          "(pass) valid hosted package reaches Relay but a failing repo guard suppresses its blocking judge [4528.38ms]",
+          "(pass) failing TUI typecheck suppresses the hosted blocking judge even when the following guard passes [4653.61ms]",
+          "(pass) hosted Task refuses another completed reply at its active checkpoint even with valid C [3492.49ms]",
+          "(pass) a signed C withdrawn by the end of the guard run holds before the blocking judge [4701.95ms]",
+          "(pass) a code APPROVE superseded by the end of the guard run holds before the blocking judge [4590.54ms]",
+          "(pass) withdrawing the exact retained JUnit at guard completion holds before the blocking judge [4623.30ms]",
+          "(pass) a valid replacement C and code approval cannot use the original package proof at the judge [4704.69ms]",
+          "(pass) the published guard using pinned rules reaches the hosted Task judge [4808.81ms]",
+          "(pass) a pinned rules-tree read failure bootstraps with exit zero and holds the hosted Task before judgment [4857.23ms]",
+          "(pass) the final hosted judge refuses literal Git order drift even when the diff order is identical [4776.33ms]",
+          "(pass) the native terminal gate reruns the accepted published prepare command before judging [9659.83ms]",
+          " 14 pass",
+          " 0 fail",
+          " 854 expect() calls",
+          "(pass) native approval fences hosted evidence and same-output Git order drift at presentation [1774.04ms]",
+          "(pass) hosted approval requires the Standard plan review and exact validated work card at presentation and replay [473.35ms]",
+          "(pass) SOL Atlas closure holds on a fresh same-blob ancestor and passes on the exact landing [235.74ms]",
+          "(pass) hosted code review requires its exact authorized native hold before Lucy fans out [570.84ms]",
+          "(pass) registered plan APPROVE then code FIX_FIRST keeps the host round when the prior card is forged or absent [1525.79ms]",
+          "(pass) a Standard round rejects both hosted proof rotation and a recording-time validation pin mismatch [1609.00ms]",
+          "(pass) hosted plan proof pins the durable exact payload and reuses only matching status evidence [4.38ms]",
+          "(pass) strict hosted proof requires one exact work-card line and one matching durable row [0.23ms]",
+          " 8 pass",
+          " 0 fail",
+          " 349 expect() calls",
+          "(pass) all-gates > advances through every gate under one lock and completes [46.72ms]",
+          "(pass) all-gates > stops at the first gate that does not pass, with that gate's block [13.99ms]",
+          "(pass) hosted command fence > skips the judge when the guard pin is missing [9.07ms]",
+          "(pass) hosted command fence > still runs the judge when the fence is omitted [7.60ms]",
+          "(pass) hosted command fence > runs the judge after the pinned guard passes [8.30ms]",
+          "(pass) hosted repo guards rule source > blocks the hosted judge on a successful bootstrap with the notice outside the feedback tail [66.27ms]",
+          "(pass) hosted repo guards rule source > allows the hosted judge when the successful report uses pinned rules [66.51ms]",
+          "(pass) hosted repo guards rule source > preserves ordinary Relay bootstrap behavior [64.42ms]",
+          "(pass) hosted repo guards rule source > blocks the hosted judge when the pinned rules report is truncated [84.12ms]",
+          "(pass) hosted repo guards rule source > blocks the hosted judge on empty stdout even when the command exits zero [30.55ms]",
+          "(pass) hosted command regression fence > fences the judge after a failing prepare rerun [24.99ms]",
+          "(pass) hosted command regression fence > fences the judge when the prepare rerun cannot start [25.88ms]",
+          "(pass) hosted command regression fence > runs the judge after the prepare rerun passes [22.79ms]",
+          "(pass) hosted command regression fence > keeps the ordinary judge-before-rerun execution order [23.13ms]",
+          "(pass) host_check controls > a registered check grades its control in declared order and records its provenance [5.65ms]",
+          "(pass) host_check controls > fail never passes [4.57ms]",
+          "(pass) host_check controls > skip never passes [10.06ms]",
+          "(pass) host_check controls > missing never passes [4.41ms]",
+          "(pass) host_check controls > acquisition-error never passes [6.23ms]",
+          "(pass) host_check controls > a defect never passes [4.39ms]",
+          "(pass) host_check controls > an answer out of contract never passes [4.06ms]",
+          "(pass) host_check controls > an unbound check fails closed, has no capture result and leaves the capture incomplete [4.68ms]",
+          "(pass) host_check controls > a check that does not answer within 60 seconds is an acquisition error [7.43ms]",
+          "(pass) host_check re-runs and audit (WP18) > an accepted host check is re-run when a later evaluation grades the next gate, once per evaluation [17.36ms]",
+          "(pass) host_check re-runs and audit (WP18) > relay verify takes a host check's name as its oracle, and problems reads its records [12.09ms]",
+          "(pass) revision guard > a HEAD that moves during the checks is revision-drift and records no round or disposition [16.17ms]",
+          "(pass) revision guard > a stable HEAD binds the arm's own provenance to it [12.18ms]",
+          "(pass) revision guard > a workdir with no readable HEAD fails closed before any check [5.68ms]",
+          "(pass) observe > runs after the checks and before the round and the disposition are recorded [3.30ms]",
+          "(pass) observe > an observer that fails stops the evaluation before anything is recorded [2.54ms]",
+          "(pass) Maestro conditions (§9) > 1: a spent budget holds with the parked code, the failing checks and the instruction not to dispatch [9.65ms]",
+          "(pass) Maestro conditions (§9) > 2: only a release with a reason resumes a parked arm; the world passing never does [11.29ms]",
+          "(pass) Maestro conditions (§9) > 3: a dispatch on a parked token holds at once with the failing list and never runs a check [14.01ms]",
+          "(pass) Maestro conditions (§9) > 4: the budget is per gate, 0 parks on the first failure, and a release resets that gate only [29.54ms]",
+          "(pass) arm boundaries > a second evaluation of an arm already being evaluated is busy and changes nothing [3.11ms]",
+          "(pass) arm boundaries > WP6-4: an arm whose meta.json the strict loader refuses is a defect before anything is charged [1.49ms]",
+          "(pass) arm boundaries > WP6-4: a sprint with duplicate keys or a workdir that is not a directory is a defect [8.91ms]",
+          "(pass) arm boundaries > WP6-5: a record that cannot be appended stops the evaluation instead of being skipped [2.64ms]",
+          "(pass) counters and re-runs > WP6-7: an earlier control whose re-run cannot start is a regression, not a pass [9.08ms]",
+          "(pass) counters and re-runs > WP6-8: a retry counter that is not a number is a defect; an empty one counts from 0 against the budget [6.45ms]",
+          "(pass) transcript > WP6-6: a count jq could not have summed as an integer, or a row that is not JSON, leaves the cost absent [0.74ms]",
+          "(pass) transcript > a final row without LF is charged but not counted, so it is charged again once complete [0.09ms]",
+          "(pass) transcript > the claim in \"{\\\"content\\\":\\\"stuck\\\\nRELAY-BLOCKED:  the key is missing  \\\"}\" is \"the key is missing\" [0.25ms]",
+          "(pass) transcript > the claim in \"RELAY-BLOCKED: one\\nRELAY-BLOCKED: two\\n\" is \"two\" [0.02ms]",
+          "(pass) transcript > the claim in \"RELAY-BLOCKED:   \\n\" is  [0.01ms]",
+          " 45 pass",
+          " 0 fail",
+          " 176 expect() calls"
+        ]
+      },
+      "scope": "Official Linux integrated scoped synthetic fixture proof. Actual candidate and semantic judge remain pending."
+    }
   },
   "activeJobIdentity": {
     "GITHUB_RUN_ID": "Read the current executing GitHub Actions run ID from this runner.",
@@ -665,15 +764,15 @@
   },
   "officialPrepareControls": {
     "historicalOnly": true,
-    "sourceQualification": "c8e286ee45e8c995a030345949591c2da5cc2850",
+    "sourceQualification": "4d350520d363702aad9dce2dbe49b6652e4442f3",
     "baseline": {
-      "sourceCase": "c8e286ee45e8c995a030345949591c2da5cc2850",
+      "sourceCase": "4d350520d363702aad9dce2dbe49b6652e4442f3",
       "workflowBlob": "5a150416421cff3b3f4886fc6304568d259256ba",
-      "workflowRun": 46321531709,
-      "job": 141530524012,
+      "workflowRun": 46326486197,
+      "job": 141546357345,
       "attempt": 1,
-      "checkout": "3b835e50d0f2e52e36619cb3ad3b791497e51b71",
-      "tree": "1afeb6d1998f15d311f01842d4021a8f5a8f3257",
+      "checkout": "9b3f86c4b575bb34566033aa5f3df065adcf5cb4",
+      "tree": "63c3a4b0cd138f40d35c99006fef7a71d497e386",
       "workflowConclusion": "success",
       "jobConclusion": "success",
       "changedPaths": [
@@ -696,16 +795,16 @@
       "selectedTestFile": "packages/tui/test/util/error.test.ts",
       "pass": 4,
       "fail": 0,
-      "selectedLogSHA256": "3a2f07a5f24331f8367d309d81bbc6adcc17c8ec5d3ac7063f24d6998bbb8d19"
+      "selectedLogSHA256": "99685484e08ef9f8dec374e483a13da3d6b39888e3a3410862e7896659a15378"
     },
     "negative": {
-      "sourceCase": "c8e286ee45e8c995a030345949591c2da5cc2850",
+      "sourceCase": "4d350520d363702aad9dce2dbe49b6652e4442f3",
       "workflowBlob": "5a150416421cff3b3f4886fc6304568d259256ba",
-      "workflowRun": 46321531471,
-      "job": 141530523365,
+      "workflowRun": 46326486522,
+      "job": 141546358632,
       "attempt": 1,
-      "checkout": "ed51c157a5f02077d92f80032ca5e3dfe9ea2f38",
-      "tree": "c8fef2f25e437fc85d160d611dbd8cc1e22b5d1b",
+      "checkout": "7f34d45919565e4506e982f787b45901bda0a5d3",
+      "tree": "e86d907df18c580aaa45b47d8d87dfab236c3b5d",
       "workflowConclusion": "failure",
       "jobConclusion": "failure",
       "changedPaths": [
@@ -729,7 +828,7 @@
       "selectedTestFile": "packages/tui/test/util/error.test.ts",
       "pass": 4,
       "fail": 1,
-      "selectedLogSHA256": "08d943efa1a65b02f30fcc5e83cbec0b85a9c13d1338f0b01f07f86de237ba3a",
+      "selectedLogSHA256": "2da6c5c78d7e4bec63d8d692d38d42fc7222eedeb1e2dd8c64a94cdde372b341",
       "reproduced": {
         "frozenTestGitBlob": "d5acaeaed47de9a5500bd62c9887c506f7180ba8",
         "frozenTestSHA256": "fb2ca976ab3d85590ed1307ddc24744c85e759b6939cae8b3322f7ea279e509d",
@@ -741,92 +840,16 @@
         "fault": "TypeError: No default value at unchanged String(error). Only the frozen regression failed."
       }
     },
-    "actualSignedPlanSHA256": "b944c23a9ee7fc5726ee40e6d0d74e4e846eac40b6a4aa7fcbb8b1277a8cfd36"
+    "actualSignedPlanSHA256": "f12de1c46057c643e1c4fde57146e89e00cb43c7b697f75251a3b8da450c0ef3"
   },
   "readOnlyExactMaterialization": {
-    "methodSource": "https://github.com/gustavomhss/hugr-orchestra/blob/915ecc1eb5f37bcb97266cda410316fbcf52b9d3/modules/maestro/coordination/test/fixture/verify-sol-materialization.ts",
-    "priorExactCase": {
-      "result": "PASS",
-      "method": "Read-only exact checkout and published Relay acquisition through the installed Orchestra binding code",
-      "nativePlanCompared": "evt_maestro_plan_revision_18753814c40ed4d3ab009d58c455f595d78ea0532c229f0f1bf821573a19ddf0",
-      "nativeSessionCompared": "ses_ddcdd167effe1eV28PIu3oGtEJ",
-      "syntheticNativeBindingControl": {
-        "scope": "synthetic-review-evidence-only",
-        "result": "REJECTED_AT_NATIVE_BINDING_COMPARISON",
-        "originalPlanID": "evt_maestro_plan_revision_18753814c40ed4d3ab009d58c455f595d78ea0532c229f0f1bf821573a19ddf0",
-        "syntheticPlanID": "evt_maestro_plan_revision_64ca5fd90569fd3b8c12911012555569c23deaf5ec981f5ea88f053542630542",
-        "sessionID": "ses_ddcdd167effe1eV28PIu3oGtEJ",
-        "projectID": "6d2de99a197af9c167f4291bc31321b4dd341c0c",
-        "change": "workflowBinding.writePaths order"
-      },
-      "negativeControls": [
-        "judge-lost-blocking",
-        "judge-lost-diff",
-        "judge-context-changed",
-        "terminal-command-swapped"
-      ],
-      "definition": {
-        "publication": {
-          "projectID": "6d2de99a197af9c167f4291bc31321b4dd341c0c",
-          "documentID": "894f3fb3-d039-4286-95b0-bc612a133ea1",
-          "activeVersionID": "ccb17349-52dd-41a1-ab0b-a87e673b80c4",
-          "immutableVersionBodyChecksum": "2dbd699ea7e0be4e7ff74732143dd271549a00fd2586aebbf5bbf73e685ebc6a",
-          "livePublicationChecksum": "88cf3683a770f2d90d7a3b85f10ca15e7244feddf2c02f59977b149fbcca0a56"
-        },
-        "materialization": {
-          "schemaIdentifier": "RelaySprint.Sprint",
-          "digest": "a4638baede7d8abd5e4831edd96478ac6f85d2982f97e4936b7476dcf9d3c634",
-          "byteLength": 25388
-        },
-        "resolvedSkills": [],
-        "parameters": {
-          "SOL_PLAN_HEAD": "c8e286ee45e8c995a030345949591c2da5cc2850",
-          "SOL_PLAN_TREE": "c320440a5532805c9718e7ee8e5d7fbc2ba224c5",
-          "SOL_BASE_SOURCE_BLOB": "e1efeec56ffc06ecfadfd902911f1a42d6de13fd",
-          "SOL_BASE_TEST_BLOB": "58d6e3c06a221e6ff4cdde12e36c7f2bdaa92e17",
-          "SOL_GUARD_BASE": "d9785b747627c52e97b7647e94872973fb840c80",
-          "SOL_WORKTREE": "/home/runner/work/hugr-orchestra/hugr-orchestra"
-        },
-        "writePaths": [
-          "packages/tui/src/util/error.ts",
-          "packages/tui/test/util/error.test.ts"
-        ]
-      },
-      "controls": [
-        {
-          "id": "candidate.contract",
-          "checkIDs": []
-        },
-        {
-          "id": "candidate.prepare",
-          "checkIDs": [
-            "git-pin-and-exact-overlay"
-          ]
-        },
-        {
-          "id": "acceptance.verify",
-          "checkIDs": [
-            "tui-typecheck",
-            "repo-guards",
-            "diagnostic-regression-judge",
-            "package-verification",
-            "cold-review"
-          ]
-        }
-      ],
-      "actions": {
-        "run": "46312050495",
-        "attempt": "1",
-        "job": "141500417265"
-      },
-      "staleManifestRefusedBeforeStoreAccess": true
-    },
-    "currentRequirement": "The hosted verifier pairs the exact recorded plan with a hash-valid synthetic native plan from a disposable copy of the same Session and project whose logical binding alone has the two write paths reversed. It establishes that the current authoritative durable binding must agree. The probe does not write the live native store. Rerun the positive readback on the new exact recorded plan."
+    "methodSource": "https://github.com/gustavomhss/hugr-orchestra/blob/1c9bef9d94c926500ca8b5b3db7971e1b921c53c/modules/maestro/coordination/test/fixture/verify-sol-materialization.ts",
+    "requiredFreshBinding": "Use actual exact same-Session materialization before building the validation. On a disposable copy, the identical original plan ID and binding must be rejected at SQL lookup when supplied with another existing Session ID in the same project. The independent altered logical binding control holds source, plan session and publication while reordering the write paths."
   },
   "currentSignedPrepareEvidencePolicy": "Every current B/N checkout is attested after this case commit. Confirm the requiredBase/parent and tree for both, source parity except for generated .ci-run.json and the exact N overlay, identical workflow bytes, request selector and exact job logs, actual workflow and job conclusion on the same attempt, and frozen literal test bytes through final LF. The current Ed25519 payload carries sol:official-baseline-parity, sol:official-negative-parity, and sol:literal-negative-fixture alongside ordinary native repo gates. Use the raw signed native analyzer evidence and exact readbacks in the byte-pinned current work card. Past runs remain historical.",
   "custodyOperatorScript": {
     "path": "docs/handoffs/sol-native-review/with-hosted-custody.sh",
-    "url": "https://github.com/gustavomhss/hugr-orchestra/blob/915ecc1eb5f37bcb97266cda410316fbcf52b9d3/docs/handoffs/sol-native-review/with-hosted-custody.sh",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1c9bef9d94c926500ca8b5b3db7971e1b921c53c/docs/handoffs/sol-native-review/with-hosted-custody.sh",
     "sha256": "43189047799fe57c744a6eeb5cdc0d43a535e0807128f5f71215d07fc7675c0f"
   }
 }
