@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test"
 import { unlinkSync, writeFileSync } from "node:fs"
-import { readFile, rm, unlink, writeFile } from "node:fs/promises"
+import { readFile, rm, stat, unlink, writeFile } from "node:fs/promises"
 import { Database } from "bun:sqlite"
 import path from "node:path"
 import { Effect, Exit, Tracer } from "effect"
@@ -404,6 +404,7 @@ test.skipIf(process.platform !== "linux")("native approval rechecks guard, clean
       const index = path.join(fixture.directory, ".git", "index")
       const ref = path.join(fixture.directory, ".git", yield* fixture.command("symbolic-ref", "HEAD"))
       const guard = path.join(fixture.directory, ".git", "objects", fixture.base.slice(0, 2), fixture.base.slice(2))
+      const guardMode = (yield* Effect.promise(() => stat(guard))).mode & 0o777
       const before = yield* Effect.promise(async () => ({
         source: await readFile(source), memory: await readFile(memory), config: await readFile(config),
         index: await readFile(index), ref: await readFile(ref), guard: await readFile(guard),
@@ -493,7 +494,8 @@ test.skipIf(process.platform !== "linux")("native approval rechecks guard, clean
           await writeFile(config, before.config)
           await writeFile(index, before.index)
           await writeFile(ref, before.ref)
-          await writeFile(guard, before.guard)
+          // Git objects can be read-only. Recreate only the object this control actually removed.
+          if (drift === "guard") await writeFile(guard, before.guard, { mode: guardMode })
           await rm(untracked, { force: true })
         })
         expect(yield* Effect.promise(async () => ({
@@ -501,6 +503,7 @@ test.skipIf(process.platform !== "linux")("native approval rechecks guard, clean
           index: await readFile(index), ref: await readFile(ref), guard: await readFile(guard),
           receipt: await readFile(fixture.receiptFile),
         }))).toEqual(before)
+        expect((yield* Effect.promise(() => stat(guard))).mode & 0o777).toBe(guardMode)
         expect(yield* Effect.promise(() => Bun.file(untracked).exists())).toBe(false)
         expect(yield* fixture.command("cat-file", "-t", fixture.base)).toBe("commit")
         expect(yield* fixture.command("rev-parse", "HEAD")).toBe(fixture.head)
