@@ -19,6 +19,10 @@ on:
         description: Verify the Mac draft store opens on the first trusted request
         default: false
         type: boolean
+      expect_live_tree:
+        description: Read a real Session shell tree and its physical footprint in the Monitor
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -90,6 +94,7 @@ jobs:
           REUSED_RUN: ${{ inputs.reuse_packaged_run }}
           EXPECT_BUNDLED_CLI: ${{ inputs.expect_bundled_cli }}
           EXPECT_LAZY_DRAFTS: ${{ inputs.expect_lazy_drafts }}
+          EXPECT_LIVE_TREE: ${{ inputs.expect_live_tree }}
         run: |
           cd "$RUNNER_TEMP/activity-monitor"
           cat > .activity-mac-proof.ts <<'TS'
@@ -145,6 +150,16 @@ jobs:
           }
           const desktopTemp = join(evidence, "desktop-tmp")
           mkdirSync(desktopTemp)
+          const verifyTree = process.env.EXPECT_LIVE_TREE === "true"
+          const reportPath = join(desktopTemp, "owned-server.json")
+          const project = join(realpathSync(desktopTemp), "monitor-fixture-project")
+          const userConfig = join(desktopTemp, "monitor-fixture-config")
+          if (verifyTree) {
+            mkdirSync(project)
+            mkdirSync(userConfig)
+            await Bun.write(join(userConfig, "orchestra.json"), JSON.stringify({ trusted_projects: [project] }))
+            await Bun.write(join(project, "orchestra.json"), JSON.stringify({ shell: "/bin/bash" }))
+          }
 
           const probe = Bun.serve({ hostname: "127.0.0.1", port: 0, fetch: () => new Response() })
           const endpoint = `http://127.0.0.1:${probe.port}`
@@ -153,7 +168,9 @@ jobs:
           const started = performance.now()
           const startedEpoch = Date.now()
           const desktop = Bun.spawn([build.executable, `--remote-debugging-port=${port}`, "--remote-debugging-address=127.0.0.1", "--lang=en-US"], {
-            env: { ...process.env, TMPDIR: desktopTemp, ORCHESTRA_TEST_ONBOARDING: "1", ORCHESTRA_DISABLE_MODELS_FETCH: "1", ORCHESTRA_DESKTOP_STARTUP_TRACE: "1" },
+            env: { ...process.env, TMPDIR: desktopTemp, ORCHESTRA_TEST_ONBOARDING: "1", ORCHESTRA_DISABLE_MODELS_FETCH: "1", ORCHESTRA_DESKTOP_STARTUP_TRACE: "1",
+              ...(verifyTree ? { ORCHESTRA_DESKTOP_OMNI_SMOKE: reportPath, ORCHESTRA_CONFIG_DIR: userConfig } : {}),
+            },
             stdout: "inherit", stderr: "inherit",
           })
           async function desktopRss() {
@@ -214,6 +231,7 @@ jobs:
             await opened.promise.finally(() => clearTimeout(opening))
             try {
               const requests: (Request & { path: string })[] = []
+              const inspections: string[] = []
               const pending = new Map<number, ReturnType<typeof Promise.withResolvers<unknown>>>()
               let sequence = 0
               socket.addEventListener("message", ({ data }) => {
@@ -226,6 +244,7 @@ jobs:
                 if (message.method === "Network.requestWillBeSent" && message.params) {
                   const path = new URL(message.params.request.url).pathname
                   if (["GET", "POST"].includes(message.params.request.method) && path.startsWith("/api/activity/disk")) requests.push({ ...message.params, path })
+                  if (path.startsWith("/api/activity/") && path.endsWith("/inspection")) inspections.push(`${message.params.request.method} ${path}`)
                 }
               })
               async function send<T>(method: string, params: Record<string, unknown> = {}) {
@@ -368,6 +387,80 @@ jobs:
               assert.deepEqual(requests.map((entry) => `${entry.request.method} ${entry.path}`), ["POST /api/activity/disk/cache/read"])
               const picture = await send<{ data: string }>("Page.captureScreenshot", { format: "png", captureBeyondViewport: false })
               await Bun.write(join(evidence, "monitor-mac-cache.png"), Buffer.from(picture.data, "base64"))
+              const memberProof = verifyTree ? await readLiveTree().then(
+                (sample) => ({ sample, error: undefined }),
+                (error: Error) => ({ sample: undefined, error }),
+              ) : undefined
+              async function readLiveTree() {
+                const report = await waitFor<{ url: string; username: string; password: string }>("owned server report", async () => {
+                  if (existsSync(reportPath)) return await Bun.file(reportPath).json()
+                }, 15_000)
+                const address = new URL(report.url)
+                assert.ok(address.protocol === "http:" && ["localhost", "127.0.0.1"].includes(address.hostname))
+                const headers = { authorization: `Basic ${Buffer.from(`${report.username}:${report.password}`).toString("base64")}`,
+                  "content-type": "application/json" }
+                async function call(method: "GET" | "POST", route: string, body?: object, signal = AbortSignal.timeout(10_000)) {
+                  const response = await fetch(new URL(route, address), { method, headers, redirect: "error", signal,
+                    body: body === undefined ? undefined : JSON.stringify(body) })
+                  assert.ok(response.ok, `${method} ${route} returned ${response.status}`)
+                  return response.status === 204 ? undefined : await response.json()
+                }
+                const session = await call("POST", "/api/session", { location: { directory: project } })
+                const sessionPath = `/api/session/${encodeURIComponent(session.data.id)}`
+                const fixture = new AbortController()
+                const running = call("POST", `${sessionPath}/shell`,
+                  { command: 'printf "%s" "$$" > .monitor-fixture.pid; exec /bin/sleep 90' }, fixture.signal)
+                  .then(() => ({ status: "finished" as const }), (error: Error) => ({ status: "failed" as const, error }))
+                const pidFile = join(project, ".monitor-fixture.pid")
+                try {
+                  const pid = await Promise.race([
+                    waitFor("real Session shell PID", async () => {
+                      if (!existsSync(pidFile)) return
+                      const value = Number(await Bun.file(pidFile).text())
+                      return Number.isSafeInteger(value) && value > 0 ? value : undefined
+                    }, 30_000),
+                    running.then((result) => { throw result.status === "failed" ? result.error : new Error("Session shell exited before observation") }),
+                  ])
+                  const record = await waitFor<{ pid: number; recordID: string; supervisorID: string }>("live Omni record", async () => {
+                    const snapshot = await call("GET", "/api/activity")
+                    return snapshot.records.find((entry: { pid: number; state: string; supervisorID?: string }) =>
+                      entry.pid === pid && entry.state === "alive" && entry.supervisorID)
+                  }, 10_000)
+                  await click("Trees tab", '[...document.querySelectorAll("[role=tab]")].find((tab) => tab.textContent.trim() === "Trees")')
+                  await evaluate(`(() => {
+                    const field = document.querySelector('[data-mx-page="activity"] input[type=search]');
+                    field.value = ${JSON.stringify(String(pid))};
+                    field.dispatchEvent(new Event("input", { bubbles: true }));
+                  })()`)
+                  assert.deepEqual(inspections, [], "Opening and filtering Trees must not inspect a process")
+                  const readAt = await click("Read members for the real Session shell", `(() => {
+                    const rows = document.querySelectorAll("#activity-panel tbody tr");
+                    if (rows.length !== 1) return;
+                    return [...rows[0].querySelectorAll("button")].find((button) => button.textContent.trim() === "Read members");
+                  })()`)
+                  const sample = await waitFor<{ text: string }>("live native footprint and matching member in Trees", () => evaluate(`(() => {
+                    const row = document.querySelector("#activity-panel tbody tr");
+                    const members = [...row?.querySelectorAll("details[open] .activity-members code") ?? []];
+                    const text = row?.querySelector(".activity-footprint")?.innerText ?? "";
+                    return members.some((member) => member.textContent.trim() === ${JSON.stringify(String(pid))})
+                      && text.includes("omni.darwin.phys-footprint") ? { text } : undefined;
+                  })()`), 15_000)
+                  const path = `/api/activity/${encodeURIComponent(record.recordID)}/inspection`
+                  assert.deepEqual(inspections, [`GET ${path}`])
+                  const snapshot = await call("GET", "/api/activity")
+                  const reading = snapshot.records.find((entry: { recordID: string }) => entry.recordID === record.recordID)
+                  assert.equal(reading?.footprint?.source, "omni.darwin.phys-footprint")
+                  assert.ok(Number.isSafeInteger(reading.footprint.bytes) && reading.footprint.bytes > 0)
+                  const screenshot = await send<{ data: string }>("Page.captureScreenshot", { format: "png", captureBeyondViewport: false })
+                  await Bun.write(join(evidence, "monitor-mac-members.png"), Buffer.from(screenshot.data, "base64"))
+                  console.log(`Packaged Monitor read Session shell PID ${pid} and native footprint ${sample.text.replaceAll("\n", " ")}`)
+                  return { pid, recordID: record.recordID, bytes: reading.footprint.bytes, rendered: sample.text, elapsedMs: Math.round(performance.now() - readAt), inspections }
+                } finally {
+                  await call("POST", `${sessionPath}/interrupt`).catch(() => console.warn("Session fixture interrupt failed"))
+                  fixture.abort()
+                  await running
+                }
+              }
               if (process.env.EXPECT_LAZY_DRAFTS === "true") {
                 const draft = new Bun.Glob("orchestra-onboarding-*/desktop/drafts.sqlite")
                 const drafts = () => [...draft.scanSync({ cwd: desktopTemp })]
@@ -383,12 +476,14 @@ jobs:
                 console.log("The first trusted draft request opened the Mac draft store")
               }
               const versionMs = await verifyCli()
-              await Bun.write(join(evidence, "mac-first-use.json"), JSON.stringify({ source: build.sourceSHA, archiveBytes, phaseMs, cliPreparationMs, childStartupMs, versionMs, sidebarReadyMs, authenticatedMs, monitorReadyMs, peakStartupRssKiB, monitorRssKiB, hostCPU, separateVersionProbe: false, cacheBytes: reading.observedBytes, state: reading.state, entries: reading.entries, issueCount: reading.issueCount, requests: requests.map((entry) => `${entry.request.method} ${entry.path}`) }, null, 2))
+              await Bun.write(join(evidence, "mac-first-use.json"), JSON.stringify({ source: build.sourceSHA, archiveBytes, phaseMs, cliPreparationMs, childStartupMs, versionMs, sidebarReadyMs, authenticatedMs, monitorReadyMs, peakStartupRssKiB, monitorRssKiB, hostCPU, separateVersionProbe: false, cacheBytes: reading.observedBytes, state: reading.state, entries: reading.entries, issueCount: reading.issueCount, memberProof: memberProof?.sample, requests: requests.map((entry) => `${entry.request.method} ${entry.path}`) }, null, 2))
               console.log(`Packaged application archive is ${archiveBytes} bytes`)
               console.log(`Packaged Desktop sidebar ready in ${sidebarReadyMs} ms and cache returned ${reading.observedBytes} B (${reading.state}, ${reading.entries} entries, ${reading.issueCount} gaps)`)
+              if (memberProof?.error) console.error("Packaged Monitor live tree proof failed", memberProof.error)
               assert.ok(monitorReadyMs <= 5000, `Monitor click to live data exceeded 5 seconds (${monitorReadyMs} ms)`)
               assert.ok(sidebarReadyMs <= 5000 && authenticatedMs >= 0 && authenticatedMs <= 5000,
                 `Cold launch exceeded 5 seconds (interactive Desktop ${sidebarReadyMs} ms, authenticated sidecar ${authenticatedMs} ms)`)
+              if (memberProof?.error) throw memberProof.error
             } finally {
               socket.close()
             }
@@ -407,6 +502,7 @@ jobs:
             ${{ runner.temp }}/activity-monitor/mac-first-use.json
             ${{ runner.temp }}/activity-monitor/monitor-mac-trees.png
             ${{ runner.temp }}/activity-monitor/monitor-mac-cache.png
+            ${{ runner.temp }}/activity-monitor/monitor-mac-members.png
           if-no-files-found: error
           retention-days: 7
 
