@@ -13,7 +13,7 @@ import { PermissionSaved } from "@orchestra/core/permission/saved"
 import { SessionV2 } from "@orchestra/core/session"
 import { Context, Effect, Layer, Option, Scope } from "effect"
 import { HttpRouter, HttpServer } from "effect/unstable/http"
-import { createServer } from "node:http"
+import { createServer, type RequestListener } from "node:http"
 import { Readable } from "node:stream"
 import { ArtifactBootstrap } from "@orchestra/core/capability/artifact/bootstrap"
 import { CapabilityTools } from "@orchestra/core/capability/tools"
@@ -357,6 +357,18 @@ function bind(
 ) {
   return Effect.gen(function* () {
     const server = yield* serveTransport(installation)
+    if (trace) {
+      const observeHealth: RequestListener = (request, response) => {
+        if (request.method !== "GET" || request.url !== "/api/health") return
+        trace("health-request-received")
+        response.once("finish", () => {
+          if (response.statusCode !== 200) return
+          trace("authenticated-health-response")
+          server.off("request", observeHealth)
+        })
+      }
+      server.prependListener("request", observeHealth)
+    }
     const contributions = databaseReplacements.length
       ? [...host, { id: "desktop-database", replacements: databaseReplacements }]
       : host

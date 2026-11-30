@@ -297,8 +297,13 @@ export async function startOwnedServe(options: {
   const first = launch()
   const startup = new AbortController()
   const deadline = setTimeout(() => startup.abort(new Error(`Owned serve not healthy within ${READY_TIMEOUT}ms`)), READY_TIMEOUT)
+  const expectedVersion = options.expectedCliVersion
+  const trace = process.env.ORCHESTRA_DESKTOP_STARTUP_TRACE === "1" ? options.logger : undefined
+  const check = process.platform === "darwin" && expectedVersion !== undefined
+    ? () => probeOwnedServeHealth(port, password, startup.signal, expectedVersion, trace)
+    : () => healthy(url, password, startup.signal, expectedVersion)
   const health = Promise.race([
-    poll(() => healthy(url, password, startup.signal, options.expectedCliVersion), startup.signal),
+    poll(check, startup.signal),
     first.exited.then(() => Promise.reject(new Error("Owned serve exited before its health check passed"))),
     first.failed,
   ]).finally(() => {
@@ -923,13 +928,62 @@ async function healthy(url: string, password: string, signal: AbortSignal, expec
   }).then(
     async (response) => {
       if (!response.ok || expectedVersion === undefined) return response.ok
-      const health: unknown = await response.json().catch(() => undefined)
-      if (!health || typeof health !== "object" || !("healthy" in health) || health.healthy !== true || !("version" in health)) return false
-      if (health.version !== expectedVersion) throw new Error("Owned CLI reported a different health version than its manifest")
-      return true
+      return matchesHealthVersion(await response.json().catch(() => undefined), expectedVersion)
     },
     () => false,
   )
+}
+
+export function probeOwnedServeHealth(port: number, password: string, signal: AbortSignal, expectedVersion: string, trace?: Logger) {
+  const started = trace ? performance.now() : 0
+  let connectMs: number | undefined
+  let headersMs: number | undefined
+  let status: number | undefined
+  const elapsed = () => Math.round(performance.now() - started)
+  return new Promise<string | undefined>((resolve) => {
+    const req = request({
+      hostname: HOSTNAME,
+      port,
+      path: "/api/health",
+      method: "GET",
+      agent: false,
+      auth: `orchestra:${password}`,
+      signal: AbortSignal.any([signal, AbortSignal.timeout(3000)]),
+    }, (response) => {
+      status = response.statusCode
+      if (trace) headersMs = elapsed()
+      response.once("error", () => resolve(undefined))
+      response.once("close", () => resolve(undefined))
+      if (status === undefined || status < 200 || status >= 300) {
+        response.destroy()
+        return resolve(undefined)
+      }
+      const chunks: Buffer[] = []
+      let bytes = 0
+      response.on("data", (chunk: Buffer) => {
+        bytes += chunk.length
+        if (bytes > 16_384) {
+          response.destroy()
+          return resolve(undefined)
+        }
+        chunks.push(chunk)
+      })
+      response.once("end", () => resolve(response.complete ? Buffer.concat(chunks).toString("utf8") : undefined))
+    })
+    if (trace) req.once("socket", (socket) => socket.once("connect", () => { connectMs = elapsed() }))
+    req.once("error", () => resolve(undefined))
+    req.end()
+  })
+    .then((body): unknown => body === undefined ? undefined : JSON.parse(body))
+    .catch(() => undefined)
+    .then((body) => matchesHealthVersion(body, expectedVersion))
+    .finally(() => trace?.log("owned serve health probe", { connectMs, headersMs, elapsedMs: elapsed(), status }))
+}
+
+function matchesHealthVersion(health: unknown, expectedVersion: string) {
+  if (!health || typeof health !== "object" || !("healthy" in health) || health.healthy !== true || !("version" in health)) return false
+  if (health.version !== expectedVersion) throw new Error("Owned CLI reported a different health version than its manifest")
+  return true
 }
 
 async function poll(check: () => Promise<boolean>, signal: AbortSignal) {
