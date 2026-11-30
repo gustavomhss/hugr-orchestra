@@ -9,17 +9,6 @@ import { tabs, type Tab } from "./reading"
 import { ActivityTrees } from "./trees"
 import "./activity.css"
 
-const tabLabels = {
-  Trees: "orchestra.monitor.tab.trees",
-  Worktrees: "orchestra.monitor.tab.worktrees",
-  Cache: "orchestra.monitor.tab.cache",
-  Docker: "orchestra.monitor.tab.docker",
-  Temporary: "orchestra.monitor.tab.temporary",
-  Logs: "orchestra.monitor.tab.logs",
-  "IN/OUT": "orchestra.monitor.tab.inOut",
-  Quarantine: "orchestra.monitor.tab.quarantine",
-} as const satisfies Record<Tab, string>
-
 const ActivityDisk = lazy(async () => {
   const { ActivityDisk } = await import("./disk")
   return { default: ActivityDisk }
@@ -56,7 +45,7 @@ export default function ActivityPage(_props: ChapterPageProps) {
   const language = useLanguage()
   const [state, setState] = createStore({ tab: "Trees" as Tab, filters: {} as Partial<Record<Tab, string>>, measureOnMount: false })
   const query = () => state.filters[state.tab] ?? ""
-  const filterLabel = () => language.t("orchestra.monitor.filterInTab", { category: language.t(tabLabels[state.tab]) })
+  const filterLabel = () => language.t("orchestra.monitor.filterInTab", { category: state.tab })
   let panel: HTMLDivElement | undefined
   let filter: HTMLInputElement | undefined
 
@@ -100,31 +89,31 @@ export default function ActivityPage(_props: ChapterPageProps) {
                 if (state.tab !== name) setState({ tab: name, measureOnMount: false })
               }}
             >
-              {language.t(tabLabels[name])}
+              {name}
             </button>
           )}
         </For>
       </div>
+      <div class="mx-toolbar">
+        <input
+          ref={filter}
+          class="mx-search"
+          type="search"
+          value={query()}
+          aria-label={filterLabel()}
+          placeholder={filterLabel()}
+          onInput={(event) => setState("filters", state.tab, event.currentTarget.value)}
+        />
+        <Show when={query()}>
+          <button type="button" class="mx-btn" onClick={() => {
+            setState("filters", state.tab, "")
+            filter?.focus()
+          }}>
+            {language.t("orchestra.monitor.clearFilter")}
+          </button>
+        </Show>
+      </div>
       <div ref={panel} id="activity-panel" role="tabpanel" aria-labelledby={`activity-tab-${tabs.indexOf(state.tab)}`} tabindex={0}>
-        <div class="mx-toolbar">
-          <input
-            ref={filter}
-            class="mx-search"
-            type="search"
-            value={query()}
-            aria-label={filterLabel()}
-            placeholder={filterLabel()}
-            onInput={(event) => setState("filters", state.tab, event.currentTarget.value)}
-          />
-          <Show when={query()}>
-            <button type="button" class="mx-btn" onClick={() => {
-              setState("filters", state.tab, "")
-              filter?.focus()
-            }}>
-              {language.t("orchestra.monitor.clearFilter")}
-            </button>
-          </Show>
-        </div>
         <Suspense fallback={<p class="mx-note" role="status">{language.t("orchestra.monitor.openingTab")}</p>}>
           <Show when={diskRoot()} keyed>
             {(rootID) => <ActivityDisk rootID={rootID} query={query()} measureOnMount={state.measureOnMount} />}

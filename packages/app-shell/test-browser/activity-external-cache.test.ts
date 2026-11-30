@@ -30,7 +30,7 @@ const read = (line: Element) => {
 
 test("Monitor keeps a separate filter for each tab and tab navigation only reads cached data", async () => {
   const app = await mount()
-  const filter = () => app.panel().querySelector<HTMLInputElement>('input[type="search"]')!
+  const filter = () => app.host.querySelector<HTMLInputElement>('input[type="search"]')!
   try {
     app.filter("tree filter")
     app.select("Cache")
@@ -45,7 +45,7 @@ test("Monitor keeps a separate filter for each tab and tab navigation only reads
       new KeyboardEvent("keydown", { key: "Home", bubbles: true, cancelable: true }),
     )
     expect(filter().value).toBe("tree filter")
-    app.button("Clear filter").click()
+    app.host.querySelector<HTMLButtonElement>(".mx-toolbar button")!.click()
     expect(filter().value).toBe("")
     expect(document.activeElement).toBe(filter())
 

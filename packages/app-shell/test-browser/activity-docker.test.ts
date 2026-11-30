@@ -32,7 +32,9 @@ test("A161/S16 uses the eight English tabs, reads IN/OUT, and keeps Quarantine u
     expect(app.button("Refresh").disabled).toBe(false)
     expect(app.panel().querySelectorAll("form, meter, progress")).toHaveLength(0)
     await app.select("Quarantine")
-    expect(app.panel().querySelector('[role="status"]')?.textContent?.trim()).toBe(quarantineUnsupported)
+    await until("Quarantine capability message", () =>
+      app.panel().querySelector('[role="status"]')?.textContent?.trim() === quarantineUnsupported,
+    )
     expect(app.panel().querySelectorAll("button, form, meter, progress")).toHaveLength(0)
     expect(app.calls).toHaveLength(1)
   } finally {
