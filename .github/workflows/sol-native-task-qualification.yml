@@ -12,7 +12,7 @@ jobs:
   qualify:
     if: github.repository == 'gustavomhss/hugr-orchestra' && github.actor == 'gustavomhss' && github.triggering_actor == 'gustavomhss'
     runs-on: ubuntu-24.04
-    timeout-minutes: 16
+    timeout-minutes: 22
     env:
       ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: strict
       ORCHESTRA_OMNI_CONTROL: declared
@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: 57357a6a666579984e53fa273b1cd19fc39737be
+          ref: f25f9721035936fd85946aea63e67c07524a902d
           persist-credentials: false
       - uses: ./.github/actions/setup-bun
       - uses: ./.github/actions/omni-binaries
@@ -37,8 +37,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 57357a6a666579984e53fa273b1cd19fc39737be
-          test "$(git rev-parse 'HEAD^{tree}')" = b09e06684a4dcb4d5e31255edac4cde879945251
+          test "$(git rev-parse HEAD)" = f25f9721035936fd85946aea63e67c07524a902d
+          test "$(git rev-parse 'HEAD^{tree}')" = 1b81457eeb7038710fbd24fd66e67e53f095d060
           test -z "$(git status --porcelain --untracked-files=all)"
           job=$(gh api "/repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" |
             jq -er --arg runner "$RUNNER_NAME" '[.jobs[] | select(.runner_name==$runner and .runner_group_name=="GitHub Actions" and .name=="qualify" and .status=="in_progress" and (.labels|index("ubuntu-24.04")))] | select(length==1) | .[0].id')
@@ -67,8 +67,8 @@ jobs:
           git=lambda *args:subprocess.check_output(['git',*args])
           head=git('rev-parse','HEAD').decode().strip()
           tree=git('rev-parse','HEAD^{tree}').decode().strip()
-          assert head=='57357a6a666579984e53fa273b1cd19fc39737be'
-          assert tree=='b09e06684a4dcb4d5e31255edac4cde879945251'
+          assert head=='f25f9721035936fd85946aea63e67c07524a902d'
+          assert tree=='1b81457eeb7038710fbd24fd66e67e53f095d060'
           assert not git('status','--porcelain','--untracked-files=all')
           entries=git('ls-tree','-r','-z','HEAD')
           count=total=0
@@ -101,6 +101,20 @@ jobs:
           target.write_text(json.dumps(proof,indent=2)+'\n')
           print('SOL_NATIVE_EXECUTED_CHECKOUT '+json.dumps(proof,sort_keys=True))
           PY
+      - name: Verify the real preceding manifest is refused before both stores
+        shell: bash
+        run: |
+          set -euo pipefail
+          manifest="$RUNNER_TEMP/sol-native-manifest.json"
+          python3 - "$manifest" <<'PYTHON'
+          import json,pathlib,subprocess,sys
+          git=lambda *args:subprocess.check_output(['git',*args]).decode().strip()
+          pathlib.Path(sys.argv[1]).write_text(json.dumps({'head':git('rev-parse','HEAD'),'tree':git('rev-parse','HEAD^{tree}'),
+              'originalSource':'e1efeec56ffc06ecfadfd902911f1a42d6de13fd','originalTest':'58d6e3c06a221e6ff4cdde12e36c7f2bdaa92e17',
+              'guardBase':'d9785b747627c52e97b7647e94872973fb840c80','worktree':git('rev-parse','--show-toplevel')}))
+          PYTHON
+          git fetch --no-tags origin 57357a6a666579984e53fa273b1cd19fc39737be
+          bash modules/maestro/coordination/test/fixture/verify-sol-materialization-case.sh "$manifest" 57357a6a666579984e53fa273b1cd19fc39737be
       - name: Verify hosted Task, approval and Relay command ordering
         run: |
           set -euo pipefail
@@ -145,8 +159,8 @@ jobs:
           set -euo pipefail
           script="$RUNNER_TEMP/sol-verified-diagnostic.sh"
           cp docs/handoffs/sol-native-review/verify-candidate-diagnostic.sh "$script"
-          printf '%s  %s\n' '34828abec6c8f95fd122fa91fe5d312dce896e5ea6a47530eab0789a1ce7a161' "$script" | sha256sum -c -
-          printf 'Pinned diagnostic runtime %s script %s run %s job %s attempt %s\n' "$(git rev-parse HEAD)" '34828abec6c8f95fd122fa91fe5d312dce896e5ea6a47530eab0789a1ce7a161' "$GITHUB_RUN_ID" "$ORCHESTRA_REVIEW_CI_JOB_ID" "$GITHUB_RUN_ATTEMPT"
+          printf '%s  %s\n' 'd3975c8174825a06dcfe00cea1f81f50d2985383a2ccac37baad54cc27650906' "$script" | sha256sum -c -
+          printf 'Pinned diagnostic runtime %s script %s run %s job %s attempt %s\n' "$(git rev-parse HEAD)" 'd3975c8174825a06dcfe00cea1f81f50d2985383a2ccac37baad54cc27650906' "$GITHUB_RUN_ID" "$ORCHESTRA_REVIEW_CI_JOB_ID" "$GITHUB_RUN_ATTEMPT"
           baseline="$RUNNER_TEMP/sol-diagnostic-baseline"
           git fetch --no-tags origin 80bafc4dfdd0188852ce7aeb69b657fb86fd8330
           git worktree add --detach "$baseline" 80bafc4dfdd0188852ce7aeb69b657fb86fd8330
