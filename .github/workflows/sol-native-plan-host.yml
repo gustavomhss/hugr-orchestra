@@ -12,7 +12,7 @@ jobs:
   campaign:
     if: github.repository == 'gustavomhss/hugr-orchestra' && github.actor == 'gustavomhss' && github.triggering_actor == 'gustavomhss'
     runs-on: ubuntu-24.04
-    timeout-minutes: 240
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -228,7 +228,7 @@ jobs:
           probe="$RUNNER_TEMP/sol-host"
           session="$RUNNER_TEMP/sol-native"
           trap 'rm -f "$session/job-api.credential"; kill "$(cat "$probe/tunnel.pid")" "$(cat "$session/orchestra.pid")" 2>/dev/null || true; sudo kill "$(cat "$probe/sshd.pid")" 2>/dev/null || true' EXIT
-          for _ in $(seq 1 2810); do
+          for _ in $(seq 1 4200); do
             if [[ -f "$session/finish" ]]; then exit 0; fi
             kill -0 "$(cat "$session/orchestra.pid")" "$(cat "$probe/tunnel.pid")"
             sleep 5
