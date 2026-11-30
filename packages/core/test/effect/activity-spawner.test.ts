@@ -13,6 +13,8 @@ fx.live.skipIf(mode === "off")(
     Effect.gen(function* () {
       expectSpawn(import.meta.path)
       const spawner = yield* Spawner
+      // Observations can share a recycled PID; select the new UUID before inspecting it.
+      const existing = new Set((yield* Effect.sync(ActivityMonitor.snapshot)).records.map((entry) => entry.recordID))
       const handle = yield* spawner
         .spawn(ChildProcess.make(process.execPath, ["-e", 'console.log("ready"); setInterval(() => {}, 1000)']))
         .pipe(
@@ -24,12 +26,15 @@ fx.live.skipIf(mode === "off")(
           }),
         )
       yield* ready(handle, "ready")
-      const before = yield* Effect.sync(ActivityMonitor.snapshot)
-      const recordID = before.records.find((entry) => entry.pid === handle.pid)?.recordID
+      const registered = (yield* Effect.sync(ActivityMonitor.snapshot)).records.filter(
+        (entry) => entry.pid === handle.pid && !existing.has(entry.recordID),
+      )
+      expect(registered).toHaveLength(1)
+      const recordID = registered[0]?.recordID
       expect(recordID).toBeDefined()
       expect(yield* Effect.promise(() => ActivityMonitor.inspect(recordID!))).toBeDefined()
       const snapshot = yield* Effect.sync(ActivityMonitor.snapshot)
-      const row = snapshot.records.find((entry) => entry.pid === handle.pid)
+      const row = snapshot.records.find((entry) => entry.recordID === recordID)
       expect(row?.sessionID).toBe("ses_observed")
       expect(row?.agentID).toBe("backend")
       expect(row?.callID).toBe("call-observed")
@@ -50,15 +55,20 @@ fx.live.skipIf(mode === "off")(
     Effect.gen(function* () {
       expectSpawn(import.meta.path)
       const spawner = yield* Spawner
+      // Observations can share a recycled PID; select the new UUID before inspecting it.
+      const existing = new Set((yield* Effect.sync(ActivityMonitor.snapshot)).records.map((entry) => entry.recordID))
       const fixture = tree(1)
       const handle = yield* spawner.spawn(exiting(fixture, "ignore"))
       yield* handle.exitCode
-      const before = yield* Effect.sync(ActivityMonitor.snapshot)
-      const recordID = before.records.find((entry) => entry.pid === handle.pid)?.recordID
+      const registered = (yield* Effect.sync(ActivityMonitor.snapshot)).records.filter(
+        (entry) => entry.pid === handle.pid && !existing.has(entry.recordID),
+      )
+      expect(registered).toHaveLength(1)
+      const recordID = registered[0]?.recordID
       expect(recordID).toBeDefined()
       expect(yield* Effect.promise(() => ActivityMonitor.inspect(recordID!))).toBeDefined()
       const snapshot = yield* Effect.sync(ActivityMonitor.snapshot)
-      const row = snapshot.records.find((entry) => entry.pid === handle.pid)
+      const row = snapshot.records.find((entry) => entry.recordID === recordID)
       expect(row?.state).toBe("alive")
       expect(row?.members?.length).toBeGreaterThan(0)
       expect(row?.members?.some((member) => member.pid === handle.pid)).toBe(false)
