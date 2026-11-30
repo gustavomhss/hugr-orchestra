@@ -1,0 +1,428 @@
+{
+  "base_sha": "e0e9896aba29cc6e3a5d91fbde0e8bc6077b84f6",
+  "date": "2026-11-29",
+  "target": "dev",
+  "scope": "All 42 findings and 7 runtime investigations authorized for remediation. No production release.",
+  "audit_sha256": "f95a30d54d768d0896d16985d5fa9f471769e63f39403d66b99c376b6daf807b",
+  "owners": {
+    "ux-campaign": [
+      "UX-FLOW-01",
+      "UX-FLOW-02",
+      "UX-FLOW-03",
+      "UX-FLOW-04",
+      "UX-FLOW-05",
+      "UX-FLOW-06",
+      "UX-FLOW-07"
+    ],
+    "ux-visual": [
+      "DS-01",
+      "DS-02",
+      "DS-03",
+      "DS-04",
+      "DS-05",
+      "VIS-02",
+      "VIS-03",
+      "VIS-05",
+      "VIS-06",
+      "INT-10"
+    ],
+    "ux-interaction": [
+      "INT-01",
+      "INT-02",
+      "INT-03",
+      "INT-04",
+      "INT-05",
+      "INT-06",
+      "INT-07",
+      "INT-08",
+      "INT-09",
+      "GAP-INT-02"
+    ],
+    "ux-flows": [
+      "UX-FLOW-08",
+      "UX-FLOW-09",
+      "UX-FLOW-10",
+      "UX-FLOW-11",
+      "GAP-DS-01",
+      "GAP-DS-02",
+      "GAP-DS-03",
+      "GAP-DS-04",
+      "GAP-UX-01",
+      "GAP-UX-02",
+      "GAP-UX-03",
+      "GAP-UX-04",
+      "GAP-UX-05",
+      "VIS-01",
+      "VIS-04"
+    ]
+  },
+  "investigation_owners": {
+    "ux-visual": [
+      "DS-06",
+      "DS-07"
+    ],
+    "ux-interaction": [
+      "RT-01",
+      "RT-02",
+      "RT-03",
+      "RT-04",
+      "GAP-INT-01"
+    ]
+  },
+  "items": [
+    {
+      "id": "INT-01",
+      "priority": "P1",
+      "owner": "ux-interaction",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "UX-FLOW-01",
+      "priority": "P1",
+      "owner": "ux-campaign",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "UX-FLOW-02",
+      "priority": "P1",
+      "owner": "ux-campaign",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "DS-01",
+      "priority": "P2",
+      "owner": "ux-visual",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "DS-02",
+      "priority": "P2",
+      "owner": "ux-visual",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "DS-03",
+      "priority": "P2",
+      "owner": "ux-visual",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "GAP-DS-01",
+      "priority": "P2",
+      "owner": "ux-flows",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "GAP-DS-02",
+      "priority": "P2",
+      "owner": "ux-flows",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "GAP-DS-03",
+      "priority": "P2",
+      "owner": "ux-flows",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "GAP-INT-02",
+      "priority": "P2",
+      "owner": "ux-interaction",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "GAP-UX-01",
+      "priority": "P2",
+      "owner": "ux-flows",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "GAP-UX-02",
+      "priority": "P2",
+      "owner": "ux-flows",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "GAP-UX-03",
+      "priority": "P2",
+      "owner": "ux-flows",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "INT-02",
+      "priority": "P2",
+      "owner": "ux-interaction",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "INT-03",
+      "priority": "P2",
+      "owner": "ux-interaction",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "INT-04",
+      "priority": "P2",
+      "owner": "ux-interaction",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "INT-05",
+      "priority": "P2",
+      "owner": "ux-interaction",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "INT-06",
+      "priority": "P2",
+      "owner": "ux-interaction",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "INT-07",
+      "priority": "P2",
+      "owner": "ux-interaction",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "INT-09",
+      "priority": "P2",
+      "owner": "ux-interaction",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "UX-FLOW-03",
+      "priority": "P2",
+      "owner": "ux-campaign",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "UX-FLOW-04",
+      "priority": "P2",
+      "owner": "ux-campaign",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "UX-FLOW-05",
+      "priority": "P2",
+      "owner": "ux-campaign",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "UX-FLOW-06",
+      "priority": "P2",
+      "owner": "ux-campaign",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "UX-FLOW-07",
+      "priority": "P2",
+      "owner": "ux-campaign",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "UX-FLOW-08",
+      "priority": "P2",
+      "owner": "ux-flows",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "UX-FLOW-11",
+      "priority": "P2",
+      "owner": "ux-flows",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "VIS-01",
+      "priority": "P2",
+      "owner": "ux-flows",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "VIS-04",
+      "priority": "P2",
+      "owner": "ux-flows",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "VIS-05",
+      "priority": "P2",
+      "owner": "ux-visual",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "DS-04",
+      "priority": "P3",
+      "owner": "ux-visual",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "DS-05",
+      "priority": "P3",
+      "owner": "ux-visual",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "GAP-DS-04",
+      "priority": "P3",
+      "owner": "ux-flows",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "GAP-UX-04",
+      "priority": "P3",
+      "owner": "ux-flows",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "GAP-UX-05",
+      "priority": "P3",
+      "owner": "ux-flows",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "INT-08",
+      "priority": "P3",
+      "owner": "ux-interaction",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "INT-10",
+      "priority": "P3",
+      "owner": "ux-visual",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "UX-FLOW-09",
+      "priority": "P3",
+      "owner": "ux-flows",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "UX-FLOW-10",
+      "priority": "P3",
+      "owner": "ux-flows",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "VIS-02",
+      "priority": "P3",
+      "owner": "ux-visual",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "VIS-03",
+      "priority": "P3",
+      "owner": "ux-visual",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "VIS-06",
+      "priority": "P3",
+      "owner": "ux-visual",
+      "status": "in_progress",
+      "evidence": []
+    }
+  ],
+  "investigations": [
+    {
+      "id": "DS-06",
+      "owner": "ux-visual",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "DS-07",
+      "owner": "ux-visual",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "RT-01",
+      "owner": "ux-interaction",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "RT-02",
+      "owner": "ux-interaction",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "RT-03",
+      "owner": "ux-interaction",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "RT-04",
+      "owner": "ux-interaction",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "GAP-INT-01",
+      "owner": "ux-interaction",
+      "status": "in_progress",
+      "evidence": []
+    }
+  ],
+  "baseline": {
+    "run_id": 46344656553,
+    "head_sha": "76991c262e253ad1c16547f80fae40c3ad9b3f00",
+    "status": "running",
+    "renderer": "current",
+    "channel": "prod",
+    "runner": "ubuntu-24.04"
+  },
+  "gates": {
+    "local_tests": "forbidden",
+    "scoped_ci": "required",
+    "production_before_after": "required for session/timeline",
+    "independent_review": "required",
+    "full_epic_ci": "once before final merge",
+    "merge": "pending"
+  }
+}
