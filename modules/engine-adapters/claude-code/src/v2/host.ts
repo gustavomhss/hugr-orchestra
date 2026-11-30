@@ -1,6 +1,6 @@
 export * as ClaudeCodeHost from "./host"
 
-import { createSdkMcpServer, type CanUseTool, type HookCallback, type PermissionResult, type SDKMessage, type SDKUserMessage } from "@anthropic-ai/claude-agent-sdk"
+import type { CanUseTool, HookCallback, PermissionResult, SDKMessage, SDKUserMessage } from "@anthropic-ai/claude-agent-sdk"
 import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js"
 import type { Host } from "@orchestra/core/host"
 import { makeLocationNode } from "@orchestra/core/effect/app-node"
@@ -358,6 +358,9 @@ export const make = Effect.gen(function* () {
             }))
           // The reasoning picker's level, when it is one Claude Code accepts.
           const effort = EFFORTS.find((level) => level === turn.model?.variant)
+          const mcp = served.length
+            ? yield* Effect.promise(() => server(served, claim, turn.execute, () => governedLoad(turn.session.id)))
+            : undefined
           const lifetime = ClaudeCodeSDK.processLifetime({
             cwd: turn.session.location.directory,
             ...(turn.model?.providerID === "anthropic" ? { model: turn.model.id } : {}),
@@ -389,9 +392,7 @@ export const make = Effect.gen(function* () {
               SessionStart: [{ matcher: "compact", hooks: [recall] }],
               PostCompact: [{ hooks: [archive] }],
             },
-            ...(served.length
-              ? { mcpServers: { [MCP_SERVER]: server(served, claim, turn.execute, () => governedLoad(turn.session.id)) } }
-              : {}),
+            ...(mcp ? { mcpServers: { [MCP_SERVER]: mcp } } : {}),
             env: ClaudeHostOptions.environment(env),
             abortController: abort,
           })
@@ -404,7 +405,7 @@ export const make = Effect.gen(function* () {
           const query = yield* Effect.acquireRelease(
             // Streaming input, which in-process MCP servers need and which carries mid-turn steers; the turn ends at
             // the `result` frame and the finalizer closes the input with the query.
-            Effect.sync(() => sdk.query({ prompt: channel.messages, options: lifetime.options })),
+            Effect.promise(async () => sdk.query({ prompt: channel.messages, options: lifetime.options })),
             (opened) => {
               let resolveDone: () => void = () => {}
               const done = new Promise<void>((resolve) => { resolveDone = resolve })
@@ -587,7 +588,8 @@ function follow(iterator: AsyncIterator<SDKMessage>, live: Background, turn: Exe
 }
 
 /** The `orchestra` MCP server: lists the served tools and settles each call through the runner. */
-function server(tools: ReadonlyArray<ToolDefinition>, callID: (name: string, args: Record<string, unknown>) => string, execute: ExecutionHost.Turn["execute"], governedLoad: () => void) {
+async function server(tools: ReadonlyArray<ToolDefinition>, callID: (name: string, args: Record<string, unknown>) => string, execute: ExecutionHost.Turn["execute"], governedLoad: () => void) {
+  const { createSdkMcpServer } = await import("@anthropic-ai/claude-agent-sdk")
   const mcp = createSdkMcpServer({ name: MCP_SERVER, tools: [] })
   mcp.instance.server.setRequestHandler(ListToolsRequestSchema, async () => ({
     tools: tools.map((tool) => ({ name: tool.name, description: tool.description, inputSchema: { ...tool.inputSchema, type: "object" as const } })),

@@ -7,7 +7,7 @@ import { isolatedSolid } from "./orchestra/integrations-solid.fixture"
 import { snapshot } from "./activity-worktree-fixture"
 
 const load = isolatedSolid("activity-worktree-proof")
-const sdkContext = createContext<Accessor<Pick<ServerSDK, "orchestra" | "ready">>>()
+const sdkContext = createContext<Accessor<Pick<ServerSDK, "orchestra" | "ready" | "server">>>()
 mock.module(Bun.resolveSync("@/context/server-sdk", import.meta.dir) + "?activity-worktree-proof", () => ({
   useServerSDK: () => {
     const sdk = useContext(sdkContext)
@@ -45,7 +45,9 @@ test("worktree use proof is explicit and scoped to the selected row", async () =
     },
     { preconnect: fetch.preconnect },
   )
-  const sdk = () => ({ ready: Promise.resolve(), orchestra: Orchestra.make({ baseUrl: "http://activity.test", fetch: transport }) })
+  const server: ServerSDK["server"] = { type: "http", http: { url: "http://activity.test" } }
+  const client = { server, ready: Promise.resolve(), orchestra: Orchestra.make({ baseUrl: server.http.url, fetch: transport }) }
+  const sdk = () => client
   const [query, setQuery] = createSignal("")
   const dispose = render(
     () => createComponent(PlatformProvider, {
@@ -57,7 +59,7 @@ test("worktree use proof is explicit and scoped to the selected row", async () =
             useLanguage().setLocale("en")
             return createComponent(ServerProvider, {
               defaultServer: ServerConnection.Key.make("http://activity.test"),
-              servers: [{ type: "http", http: { url: "http://activity.test" } }],
+              servers: [server],
               get children() {
                 return createComponent(sdkContext.Provider, {
                   value: sdk,

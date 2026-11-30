@@ -6,22 +6,18 @@ import type { Platform } from "@/context/platform"
 import type { ServerConnection } from "@/context/server"
 import type { Locale } from "@/context/language"
 import type { ServerSDK } from "@/context/server-sdk"
-import { createComponent, createContext, useContext, type Accessor } from "solid-js"
+import { createComponent, createContext, createSignal, useContext, type Accessor } from "solid-js"
 import { render } from "solid-js/web"
 import { isolatedSolid } from "./orchestra/integrations-solid.fixture"
 
 const load = isolatedSolid("activity-tree-telemetry")
-const sdkContext = createContext<Accessor<Pick<ServerSDK, "orchestra" | "ready">>>()
+const sdkContext = createContext<Accessor<Pick<ServerSDK, "orchestra" | "ready" | "server">>>()
 mock.module(Bun.resolveSync("@/context/server-sdk", import.meta.dir) + "?activity-tree-telemetry", () => ({
   useServerSDK: () => {
     const sdk = useContext(sdkContext)
     if (!sdk) throw new Error("Activity tree SDK missing")
     return sdk
   },
-}))
-const serverContext = createContext<ServerConnection.Any>()
-mock.module(Bun.resolveSync("@/context/server", import.meta.dir) + "?activity-tree-telemetry", () => ({
-  useServer: () => ({ current: useContext(serverContext) }),
 }))
 const { ActivityTrees }: typeof import("@/orchestra/chapters/activity/trees") = await load(
   "@/orchestra/chapters/activity/trees",
@@ -85,8 +81,14 @@ function mount(locale: Locale, platform?: Platform) {
     },
     { preconnect: fetch.preconnect },
   )
-  const client = { ready: Promise.resolve(), orchestra: Orchestra.make({ baseUrl: "http://activity.test", fetch: transport }) }
-  const sdk = () => client
+  const client = (host: string) => {
+    const http = { url: "http://" + host }
+    const server: ServerConnection.Any = platform && host === "activity.test"
+      ? { type: "sidecar", variant: "base", http }
+      : { type: "http", http }
+    return { server, ready: Promise.resolve(), orchestra: Orchestra.make({ baseUrl: http.url, fetch: transport }) }
+  }
+  const [sdk, setClient] = createSignal(client("activity.test"))
   const dispose = render(
     () => createComponent(PlatformProvider, {
       value: platform ?? { platform: "web", openExternal() {}, restart: async () => {}, notify: async () => {} },
@@ -97,12 +99,7 @@ function mount(locale: Locale, platform?: Platform) {
             useLanguage().setLocale(locale)
             return createComponent(sdkContext.Provider, {
               value: sdk,
-              get children() {
-                return createComponent(serverContext.Provider, {
-                  value: platform ? { type: "sidecar", variant: "base", http: { url: "http://activity.test" } } : undefined,
-                  get children() { return createComponent(ActivityTrees, { query: "" }) },
-                })
-              },
+              get children() { return createComponent(ActivityTrees, { query: "" }) },
             })
           },
         })
@@ -114,6 +111,7 @@ function mount(locale: Locale, platform?: Platform) {
     host,
     calls,
     startPolling() { polling.startedAt = Date.now() },
+    switchServer() { setClient(client("replacement.test")) },
     async call(index: number, path: string) {
       await until("request " + path, () => calls.length > index)
       const call = calls[index]!
@@ -142,8 +140,8 @@ function mount(locale: Locale, platform?: Platform) {
 
 const text = (element: Element) => element.textContent?.trim() ?? ""
 const cases = [
-  { locale: "en", age: "Age", cpu: "Host CPU · non-idle time", unread: "unread", hypothesis: "Hypothesis: insufficient", reachability: "Reachability: unread", read: "Read members", refresh: "Refresh", window: "Window 2.0 s", pressure: "Machine memory pressure is unread." },
-  { locale: "br", age: "Idade", cpu: "CPU da máquina · tempo não ocioso", unread: "não lido", hypothesis: "Hipótese: insuficiente", reachability: "Alcançabilidade: não lido", read: "Ler membros", refresh: "Atualizar", window: "Janela 2.0 s", pressure: "Pressão de memória da máquina não foi lida." },
+  { locale: "en", age: "Age", cpu: "Host CPU · non-idle time", unread: "unread", footprintPending: "Read members to measure", footprintMissing: "No sample", hypothesis: "Hypothesis: insufficient", reachability: "Reachability: unread", read: "Read members", refresh: "Refresh", window: "Window 2.0 s", pressure: "Machine memory pressure is unread." },
+  { locale: "br", age: "Idade", cpu: "CPU da máquina · tempo não ocioso", unread: "não lido", footprintPending: "Leia os membros para medir", footprintMissing: "Sem amostra", hypothesis: "Hipótese: insuficiente", reachability: "Alcançabilidade: não lido", read: "Ler membros", refresh: "Atualizar", window: "Janela 2.0 s", pressure: "Pressão de memória da máquina não foi lida." },
 ] as const
 
 for (const labels of cases) {
@@ -155,6 +153,7 @@ for (const labels of cases) {
         const cpu = text(app.host.querySelector(".activity-cpu")!)
         return cpu.includes(labels.cpu) && cpu.includes(labels.unread)
       })
+      const firstSampleAt = performance.now()
       first.respond(base)
       await until("unread tree rows", () => app.host.querySelectorAll("tbody tr").length === 2)
       const rows = () => [...app.host.querySelectorAll<HTMLTableRowElement>("tbody tr")]
@@ -162,17 +161,18 @@ for (const labels of cases) {
         const headings = [...app.host.querySelectorAll("thead th")].map(text)
         return text(rows()[0]!.querySelectorAll("td")[headings.indexOf("Footprint")]!)
       }
-      expect(footprint()).toBe(labels.unread)
+      expect(footprint()).toBe(labels.footprintPending)
       expect(text(app.host.querySelector(".activity-cpu")!)).toContain(labels.unread)
-      const refresh = [...app.host.querySelectorAll("button")].find((button) => text(button) === labels.refresh)!
-      await until("refresh ready", () => !refresh.disabled)
-      refresh.click()
-      ;(await app.call(1, "/api/activity")).respond(measured)
+      const followup = await app.call(1, "/api/activity")
+      const delay = performance.now() - firstSampleAt
+      expect(delay).toBeGreaterThanOrEqual(250)
+      expect(delay).toBeLessThan(1_800)
+      followup.respond(measured)
       await until("host CPU", () => text(app.host.querySelector(".activity-cpu")!).includes("50.0%"))
       expect(text(app.host.querySelector(".activity-cpu")!)).toContain("node.os.cpus")
       expect(text(app.host.querySelector(".activity-cpu")!)).toContain(labels.window)
       expect(text(app.host.querySelector(".activity-cpu")!)).toMatch(/\b2 s\b/)
-      expect(footprint()).toBe(labels.unread)
+      expect(footprint()).toBe(labels.footprintPending)
       expect(text(app.host)).toContain(labels.pressure)
 
       const details = [...app.host.querySelectorAll<HTMLDetailsElement>("tbody details")]
@@ -192,11 +192,15 @@ for (const labels of cases) {
       expect(text(details[0]!)).toContain(labels.reachability)
       expect(text(app.host)).not.toMatch(/\b(leak|cache|allocator|alocador)\b/i)
 
-      const read = [...details[0]!.querySelectorAll("button")].find((button) => text(button) === labels.read)!
+      const read = [...rows()[0]!.querySelectorAll("button")].find((button) => text(button) === labels.read)!
+      expect(read.closest("details")).toBeNull()
+      details[0]!.open = false
       read.click()
+      expect(details[0]!.open).toBe(true)
       ;(await app.call(before, `/api/activity/${encodeURIComponent(recordID)}/inspection`)).respond(inspected)
       await until("member reading", () => text(details[0]!).includes("fixture-member"))
       expect(text(details[0]!)).toContain("omni.processes")
+      app.host.querySelector<HTMLInputElement>('.activity-technical input')!.click()
       const ageColumn = [...app.host.querySelectorAll("thead th")].map(text).indexOf(labels.age)
       expect(ageColumn).toBeGreaterThanOrEqual(0)
       const age = () => text(rows()[0]!.querySelectorAll("td")[ageColumn]!)
@@ -208,7 +212,7 @@ for (const labels of cases) {
         call.request.method === "GET" && new URL(call.request.url).pathname === "/api/activity",
       )).toBe(true)
       expect(text(details[0]!)).toContain("fixture-member")
-      expect(footprint()).toBe(labels.unread)
+      expect(footprint()).toBe(labels.footprintMissing)
       expect(text(app.host)).toContain(labels.pressure)
       expect(text(details[0]!)).toContain(labels.hypothesis)
       expect(text(details[0]!)).toContain(labels.reachability)
@@ -219,6 +223,48 @@ for (const labels of cases) {
     }
   })
 }
+
+test("Trees immediately reads the replacement server while an old snapshot is pending", async () => {
+  const app = mount("en")
+  try {
+    const retired = await app.call(0, "/api/activity")
+    app.switchServer()
+    const current = await app.call(1, "/api/activity")
+    expect(retired.request.signal.aborted).toBe(true)
+    expect(new URL(current.request.url).hostname).toBe("replacement.test")
+    current.respond({ ...measured, instanceID: "new", records: [{ ...record, executable: "replacement-process" }] })
+    retired.respond(measured)
+    await until("replacement process shown", () => text(app.host).includes("replacement-process"))
+    expect(text(app.host)).not.toContain("fixture-alpha")
+  } finally {
+    app.dispose()
+  }
+})
+
+test("leaving Trees cancels its pending first CPU follow-up", async () => {
+  const app = mount("en")
+  try {
+    ;(await app.call(0, "/api/activity")).respond(base)
+    await until("first snapshot rendered", () => app.host.querySelectorAll("tbody tr").length === 2)
+  } finally {
+    app.dispose()
+  }
+  await Bun.sleep(500)
+  expect(app.calls).toHaveLength(1)
+})
+
+test("an instance change during the cold follow-up waits for the regular poll", async () => {
+  const app = mount("en")
+  try {
+    ;(await app.call(0, "/api/activity")).respond(base)
+    ;(await app.call(1, "/api/activity")).respond({ ...base, instanceID: "monitor-restarted", records: [] })
+    await until("replacement snapshot rendered", () => text(app.host).includes("Observed records: 0"))
+    await Bun.sleep(500)
+    expect(app.calls).toHaveLength(2)
+  } finally {
+    app.dispose()
+  }
+})
 
 for (const labels of cases) {
   test(`footprint displays the server reading and hypothesis (${labels.locale})`, async () => {
@@ -234,7 +280,7 @@ for (const labels of cases) {
         hypothesis: "compatible-with-logical-leak" as const,
       },
     }
-    const reading = { ...base, records: [measuredRecord, base.records[1]!] }
+    const reading = { ...measured, records: [measuredRecord, base.records[1]!] }
     try {
       ;(await app.call(0, "/api/activity")).respond(reading)
       await until("footprint reading", () => app.host.querySelectorAll("tbody tr").length === 2)
@@ -244,7 +290,7 @@ for (const labels of cases) {
       expect(footprint(0)).toContain("512 B")
       expect(footprint(0)).toContain("omni.darwin.phys-footprint")
       expect(footprint(0)).toContain("2 s")
-      expect(footprint(1)).toBe(labels.unread)
+      expect(footprint(1)).toBe(labels.footprintPending)
       const details = rows()[0]!.querySelector("details")!
       const before = app.calls.length
       details.querySelector("summary")!.click()
@@ -277,6 +323,8 @@ test("memory ceiling displays only complete watchdog evidence and keeps it separ
     ;(await app.call(0, "/api/activity")).respond(reading)
     await until("memory ceiling rows", () => app.host.querySelectorAll("tbody tr").length === 2)
     const rows = () => [...app.host.querySelectorAll<HTMLTableRowElement>("tbody tr")]
+    expect([...app.host.querySelectorAll("thead th")].map(text)).toEqual(["Process", "State", "Owner", "Members", "Footprint"])
+    app.host.querySelector<HTMLInputElement>('.activity-technical input')!.click()
     const headings = [...app.host.querySelectorAll("thead th")].map(text)
     const memoryLimit = headings.indexOf("Sum of residents")
     const footprint = headings.indexOf("Footprint")
@@ -286,7 +334,7 @@ test("memory ceiling displays only complete watchdog evidence and keeps it separ
     expect(text(rows()[0]!.querySelectorAll("td")[memoryLimit]!)).toContain("1765000123456 ms")
     expect(text(rows()[0]!.querySelectorAll("td")[memoryLimit]!)).toContain("Omni ceiling accounting")
     expect(text(rows()[1]!.querySelectorAll("td")[memoryLimit]!)).toBe("unread")
-    expect(text(rows()[0]!.querySelectorAll("td")[footprint]!)).toBe("unread")
+    expect(text(rows()[0]!.querySelectorAll("td")[footprint]!)).toBe("Read members to measure")
     expect(text(app.host)).toContain("shared pages are counted once per process")
     expect(app.calls.every((call) => call.request.method === "GET")).toBe(true)
   } finally {
@@ -324,13 +372,13 @@ test("the selected Linux member offers suspend and resume after the manual read"
   })
   const button = (scope: ParentNode, name: string) => [...scope.querySelectorAll("button")].find((item) => text(item) === name)
   try {
-    ;(await app.call(0, "/api/activity")).respond(base)
-    await until("tree rows", () => app.host.querySelectorAll("details").length === 2)
+    ;(await app.call(0, "/api/activity")).respond(measured)
+    await until("tree rows", () => app.host.querySelectorAll("tbody details").length === 2)
     const [selected, sibling] = app.host.querySelectorAll<HTMLDetailsElement>("tbody details")
     selected!.querySelector("summary")!.click()
     expect(reads).toEqual([])
     expect(button(selected!, "Suspend member…")).toBeUndefined()
-    button(selected!, "Read members")!.click()
+    button(selected!.closest("tr")!, "Read members")!.click()
     ;(await app.call(1, `/api/activity/${encodeURIComponent(recordID)}/inspection`)).respond(inspected)
     await until("selected member ready", () => !!button(selected!, "Suspend member…"))
     expect(reads).toEqual([recordID])

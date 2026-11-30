@@ -5,25 +5,17 @@ import type { Locale } from "@/context/language"
 import type { Platform } from "@/context/platform"
 import type { ServerConnection } from "@/context/server"
 import type { ServerSDK } from "@/context/server-sdk"
-import { createComponent, createContext, createSignal, useContext, type Accessor } from "solid-js"
+import { createComponent, createContext, createMemo, createSignal, useContext, type Accessor } from "solid-js"
 import { render } from "solid-js/web"
 import { isolatedSolid } from "./orchestra/integrations-solid.fixture"
 
 const load = isolatedSolid("activity-plan-ui")
-const sdkContext = createContext<Accessor<Pick<ServerSDK, "orchestra" | "ready">>>()
-const serverContext = createContext<Accessor<ServerConnection.Any | undefined>>()
+const sdkContext = createContext<Accessor<Pick<ServerSDK, "orchestra" | "ready" | "server">>>()
 mock.module(Bun.resolveSync("@/context/server-sdk", import.meta.dir) + "?activity-plan-ui", () => ({
   useServerSDK: () => {
     const sdk = useContext(sdkContext)
     if (!sdk) throw new Error("Activity plan fixture SDK missing")
     return sdk
-  },
-}))
-mock.module(Bun.resolveSync("@/context/server", import.meta.dir) + "?activity-plan-ui", () => ({
-  useServer: () => {
-    const current = useContext(serverContext)
-    if (!current) throw new Error("Activity plan fixture server missing")
-    return { get current() { return current() } }
   },
 }))
 
@@ -75,8 +67,8 @@ export async function mount(options: {
   const host = document.body.appendChild(document.createElement("div"))
   const [query, setQuery] = createSignal("")
   const connection = options.connection ?? { type: "http", http: { url: "http://plan-first.test" } }
-  const [current, setCurrent] = createSignal<ServerConnection.Any | undefined>(connection)
-  const sdk = {
+  const [current, setCurrent] = createSignal<ServerConnection.Any>(connection)
+  const transport = {
     ready: Promise.resolve(),
     orchestra: {
       activity: {
@@ -130,15 +122,10 @@ export async function mount(options: {
           locale: options.locale ?? "en",
           get children() {
             useLanguage().setLocale(options.locale ?? "en")
-            return createComponent(serverContext.Provider, {
-              value: current,
+            return createComponent(sdkContext.Provider, {
+              value: createMemo(() => ({ ...transport, server: current() })),
               get children() {
-                return createComponent(sdkContext.Provider, {
-                  value: () => sdk,
-                  get children() {
-                    return createComponent(ActivityPlan, { get query() { return query() } })
-                  },
-                })
+                return createComponent(ActivityPlan, { get query() { return query() } })
               },
             })
           },

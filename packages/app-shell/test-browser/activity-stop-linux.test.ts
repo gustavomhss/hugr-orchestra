@@ -4,12 +4,14 @@ import type { ActivityFreeze } from "@orchestra/schema/activity-freeze"
 import type { ActivityMonitor } from "@orchestra/schema/activity-monitor"
 import type { ActivityStop } from "@orchestra/schema/activity-stop"
 import type { Platform } from "@/context/platform"
+import type { ServerConnection } from "@/context/server"
+import type { ServerSDK } from "@/context/server-sdk"
 import { createComponent, createContext, useContext, type Accessor } from "solid-js"
 import { render } from "solid-js/web"
 import { isolatedSolid } from "./orchestra/integrations-solid.fixture"
 
 const load = isolatedSolid("activity-stop-linux")
-const sdkContext = createContext<Accessor<Pick<import("@/context/server-sdk").ServerSDK, "orchestra" | "ready">>>()
+const sdkContext = createContext<Accessor<Pick<ServerSDK, "orchestra" | "ready" | "server">>>()
 mock.module(Bun.resolveSync("@/context/server-sdk", import.meta.dir) + "?activity-stop-linux", () => ({
   useServerSDK: () => {
     const sdk = useContext(sdkContext)
@@ -17,7 +19,7 @@ mock.module(Bun.resolveSync("@/context/server-sdk", import.meta.dir) + "?activit
     return sdk
   },
 }))
-const serverContext = createContext<import("@/context/server").ServerConnection.Any>()
+const serverContext = createContext<ServerConnection.Any>()
 mock.module(Bun.resolveSync("@/context/server", import.meta.dir) + "?activity-stop-linux", () => ({
   useServer: () => ({ current: useContext(serverContext) }),
 }))
@@ -35,6 +37,7 @@ const record: ActivityMonitor.Record = {
 const snapshot: ActivityMonitor.Snapshot = {
   instanceID: "monitor-a", readAt: 3_000, source: "orchestra.omni.ledger", coverage: "server-pipe-spawns",
   retired: 0, records: [record],
+  cpu: { source: "node.os.cpus", percent: 50, windowMs: 2_000, sampledAt: 1_000 },
 }
 const inspected: ActivityMonitor.Snapshot = {
   ...snapshot,
@@ -49,7 +52,9 @@ async function until(description: string, ready: () => boolean) {
   expect(ready(), description).toBe(true)
 }
 
-function mount(platform: Platform, query = "") {
+const local: ServerConnection.Any = { type: "sidecar", variant: "base", http: { url: "http://activity.test" } }
+
+function mount(platform: Platform, query = "", selected: ServerConnection.Any = local) {
   const host = document.body.appendChild(document.createElement("div"))
   const calls: { request: Request; respond: (value: ActivityMonitor.Snapshot) => void }[] = []
   const transport = Object.assign((input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) => {
@@ -57,7 +62,7 @@ function mount(platform: Platform, query = "") {
     calls.push({ request: new Request(input, init), respond: (value) => response.resolve(Response.json(value)) })
     return response.promise
   }, { preconnect: fetch.preconnect })
-  const client = { ready: Promise.resolve(), orchestra: Orchestra.make({ baseUrl: "http://activity.test", fetch: transport }) }
+  const client = { server: selected, ready: Promise.resolve(), orchestra: Orchestra.make({ baseUrl: selected.http.url, fetch: transport }) }
   const sdk = () => client
   const dispose = render(() => createComponent(PlatformProvider, {
     value: platform,
@@ -69,7 +74,7 @@ function mount(platform: Platform, query = "") {
             value: sdk,
             get children() {
               return createComponent(serverContext.Provider, {
-                value: { type: "sidecar", variant: "base", http: { url: "http://activity.test" } },
+                value: local,
                 get children() { return createComponent(ActivityTrees, { query }) },
               })
             },
@@ -120,20 +125,20 @@ test("Linux Stop appears only after a live unsuspended single-member read", asyn
     const selected = app.host.querySelector<HTMLDetailsElement>("tbody details")!
     selected.querySelector("summary")!.click()
     expect(button(selected, "Stop members…")).toBeUndefined()
-    button(selected, "Read members")!.click()
+    button(selected.closest("tr")!, "Read members")!.click()
     ;(await app.call(1, `/api/activity/${encodeURIComponent(recordID)}/inspection`)).respond(inspected)
     await until("Stop is available after native control read", () => !!button(selected, "Stop members…"))
     expect(reads).toEqual([recordID])
     expect(stops).toEqual([])
 
     next = "resume"
-    button(selected, "Read members")!.click()
+    button(selected.closest("tr")!, "Read members")!.click()
     ;(await app.call(2, `/api/activity/${encodeURIComponent(recordID)}/inspection`)).respond(inspected)
     await until("suspended control read", () => reads.length === 2)
     expect(button(selected, "Stop members…")).toBeUndefined()
 
     next = "suspend"
-    button(selected, "Read members")!.click()
+    button(selected.closest("tr")!, "Read members")!.click()
     ;(await app.call(3, `/api/activity/${encodeURIComponent(recordID)}/inspection`)).respond(inspected)
     await until("unsuspended control restored", () => !!button(selected, "Stop members…"))
     button(selected, "Stop members…")!.click()
@@ -176,6 +181,37 @@ test("Linux without a trusted query capability reports it unavailable", async ()
     ;(await app.call(0, "/api/activity")).respond(snapshot)
     await until("unavailable query message", () => app.host.textContent?.includes("Stop by query is unavailable on this installation.") === true)
     expect([...app.host.querySelectorAll("button")].some((button) => text(button) === "Stop matching isolated trees…")).toBe(false)
+  } finally {
+    app.dispose()
+  }
+})
+
+test("remote Trees reads cannot offer native Stop through the active local sidecar", async () => {
+  const nativeCalls: string[] = []
+  const app = mount({
+    platform: "desktop", os: "linux", openExternal() {}, restart: async () => {}, notify: async () => {},
+    isActivityStopQueryAvailable: async (url) => { nativeCalls.push(url); return true },
+    stopActivityQuery: async (url) => { nativeCalls.push(url); return "refused" },
+    readActivityFreeze: async (url, input) => {
+      nativeCalls.push(url)
+      return { recordID: input.recordID, treeID: "supervisor-1", member: "123:456", next: "suspend" }
+    },
+    stopActivityTree: async (url) => { nativeCalls.push(url); return undefined },
+  }, "fixture-alpha", { type: "http", http: { url: "http://remote.test" } })
+  const button = (name: string) => [...app.host.querySelectorAll("button")].find((item) => text(item) === name)
+  try {
+    const initial = await app.call(0, "/api/activity")
+    expect(new URL(initial.request.url).hostname).toBe("remote.test")
+    initial.respond(snapshot)
+    await until("remote process row", () => Boolean(button("Read members")))
+    button("Read members")!.click()
+    const inspection = await app.call(1, `/api/activity/${encodeURIComponent(recordID)}/inspection`)
+    expect(new URL(inspection.request.url).hostname).toBe("remote.test")
+    inspection.respond(inspected)
+    await until("remote member reading", () => text(app.host).includes("fixture-member"))
+    expect(button("Stop members…")).toBeUndefined()
+    expect(button("Stop matching isolated trees…")).toBeUndefined()
+    expect(nativeCalls).toEqual([])
   } finally {
     app.dispose()
   }

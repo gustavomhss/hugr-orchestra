@@ -11,6 +11,13 @@ test.setTimeout(120_000)
 for (const scheme of ["light", "dark"] as const) {
   for (const stage of ["window", "initialization", "error"] as const) {
     test(`${scheme}: Orchestra branding during ${stage}`, { tag: "@source-fixture" }, async ({ page }) => {
+      const startupPages = new Set<string>()
+      if (stage === "initialization") {
+        page.on("request", (request) => {
+          const pageModule = /\/pages\/(home|session|new-session)\.tsx$/.exec(new URL(request.url()).pathname)?.[1]
+          if (pageModule) startupPages.add(pageModule)
+        })
+      }
       await page.addInitScript(
         ({ scheme, stage }) => {
           localStorage.setItem("orchestra-color-scheme", scheme)
@@ -57,6 +64,10 @@ for (const scheme of ["light", "dark"] as const) {
       await page.goto("/startup-branding")
       if (stage !== "window") {
         await expect(page.locator("html")).toHaveAttribute("data-initialization-requested", "true", { timeout: 60_000 })
+      }
+      if (stage === "initialization") {
+        await expect.poll(() => startupPages.has("home"), { timeout: 30_000 }).toBe(true)
+        expect([...startupPages]).toEqual(["home"])
       }
       if (stage === "error") {
         await expect(page.getByRole("heading", { name: "Something went wrong" })).toBeVisible()

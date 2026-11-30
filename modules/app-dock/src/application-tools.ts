@@ -31,16 +31,21 @@ export function applicationTools(port: Transport, resolve: Resolve): Record<stri
   return Object.fromEntries(
     Object.entries(hooks ?? {}).map(([name, definition]) => {
       const args = tool.schema.object(definition.args)
-      const input = SchemaRepresentation.toSchema<Schema.Codec<unknown, unknown, never, never>>(
-        SchemaRepresentation.fromJsonSchemaDocument(
-          JsonSchema.fromSchemaDraft2020_12(tool.schema.toJSONSchema(args, { target: "draft-2020-12", io: "input" }) as JsonSchema.JsonSchema),
-        ),
-      )
+      let input: Schema.Codec<unknown, unknown, never, never> | undefined
       return [
         name,
         Tool.make({
           description: definition.description,
-          input,
+          // Registration needs a tool identity, but its schema is read only at discovery or settlement.
+          get input() {
+            return input ??= SchemaRepresentation.toSchema<Schema.Codec<unknown, unknown, never, never>>(
+              SchemaRepresentation.fromJsonSchemaDocument(
+                JsonSchema.fromSchemaDraft2020_12(
+                  tool.schema.toJSONSchema(args, { target: "draft-2020-12", io: "input" }) as JsonSchema.JsonSchema,
+                ),
+              ),
+            )
+          },
           output: Schema.String,
           execute: (value, context) =>
             resolve(context).pipe(

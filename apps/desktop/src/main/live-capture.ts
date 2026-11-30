@@ -1,6 +1,5 @@
-import { BrowserWindow, desktopCapturer, session } from "electron"
-import { dirname, join } from "node:path"
-import { fileURLToPath } from "node:url"
+import { app, BrowserWindow, desktopCapturer, session } from "electron"
+import { join } from "node:path"
 
 // Microphone and system-audio capture for the live seat, in a hidden window on its own session so its media
 // permissions and display-media handler never reach the app's windows. System audio is Electron's display-media
@@ -8,7 +7,6 @@ import { fileURLToPath } from "node:url"
 // mixes both into a two-channel 16 kHz AudioContext and an AudioWorklet posts 20 ms of each track to main. It restarts
 // when an input or output device changes or a track ends, so capture follows the system default device.
 
-const root = dirname(fileURLToPath(import.meta.url))
 const PARTITION = "live-capture"
 const PAGE_URL = "oc://live-capture/index.html"
 
@@ -26,7 +24,7 @@ export async function startCapture(handlers: CaptureHandlers, want = { microphon
     show: false,
     webPreferences: {
       partition: PARTITION,
-      preload: join(root, "../preload/live-capture.js"),
+      preload: join(app.getAppPath(), "out", "preload", "live-capture.js"),
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,

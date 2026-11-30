@@ -200,7 +200,7 @@ test("the rg a build signs must carry a valid signature; an intentionally unsign
   const { ripgrepSigning, signatureCheck } = await import("./src/main/cli-artifacts")
   // macOS code is always signed on a macOS host (ad hoc without an identity) and checked with codesign.
   expect(ripgrepSigning("darwin-arm64", {}, "darwin")).toBe("required")
-  expect(signatureCheck("darwin-arm64", "/x/rg", "darwin")).toMatchObject({ command: "codesign", args: ["--verify", "--strict", "/x/rg"] })
+  expect(signatureCheck("darwin-arm64", "/x/rg", "darwin")).toMatchObject({ command: "/usr/bin/codesign", args: ["--verify", "--strict", "/x/rg"] })
   // Windows code only where scripts/sign-windows.ps1 signs: Actions with Azure Artifact Signing configured.
   const azure = {
     GITHUB_ACTIONS: "true",
