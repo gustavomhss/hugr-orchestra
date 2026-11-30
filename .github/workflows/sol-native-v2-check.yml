@@ -1,0 +1,23 @@
+name: SOL revised host binding verification
+
+on:
+  push:
+    branches: [sol-native-v2]
+    paths:
+      - .github/workflows/sol-native-resume.yml
+      - .github/workflows/sol-native-v2-check.yml
+      - script/test-sol-native-host-control.py
+
+permissions:
+  contents: read
+
+jobs:
+  host-control:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - name: Verify stop bindings for the revised host
+        run: python3 script/test-sol-native-host-control.py -v
