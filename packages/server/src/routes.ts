@@ -165,7 +165,7 @@ function makeRoutes<AuthError, AuthServices>(
   )
 }
 
-export const routes = createRoutes()
+export const routes = Layer.suspend(() => createRoutes())
 
 export const webHandler = () =>
   HttpRouter.toWebHandler(routes.pipe(Layer.provide(HttpServer.layerServices)), { disableLogger: true })
