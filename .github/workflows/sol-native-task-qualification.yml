@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: 1c9bef9d94c926500ca8b5b3db7971e1b921c53c
+          ref: 265581da5cbbaa89561148cb9fa7e591386a4d3d
           persist-credentials: false
       - uses: ./.github/actions/setup-bun
       - uses: ./.github/actions/omni-binaries
@@ -37,8 +37,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 1c9bef9d94c926500ca8b5b3db7971e1b921c53c
-          test "$(git rev-parse 'HEAD^{tree}')" = b0467fcb38a8ddd9ec59f5f9c75c93a44638cddd
+          test "$(git rev-parse HEAD)" = 265581da5cbbaa89561148cb9fa7e591386a4d3d
+          test "$(git rev-parse 'HEAD^{tree}')" = f6db4d019338b894dbe67e227681bcb28d925581
           test -z "$(git status --porcelain --untracked-files=all)"
           job=$(gh api "/repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" |
             jq -er --arg runner "$RUNNER_NAME" '[.jobs[] | select(.runner_name==$runner and .runner_group_name=="GitHub Actions" and .name=="qualify" and .status=="in_progress" and (.labels|index("ubuntu-24.04")))] | select(length==1) | .[0].id')
@@ -79,3 +79,23 @@ jobs:
           bun test ./test/v2-workflow-approval-hosted.test.ts ./test/v2-workflow-approval-authority.test.ts ./test/v2-atlas-closure.test.ts ./test/v2-workflow-code-review-request.test.ts ./test/lucy-governed-round.test.ts ./test/v2-hosted-plan-proof.test.ts --timeout 150000
           cd ../../relay
           bun test ./test/arm-guarantees.test.ts --timeout 150000
+
+      - name: Verify installed native judge provider boundary
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd packages/core
+          bun test ./test/relay-judge.test.ts --timeout 150000
+      - name: Verify exact diagnostic script on original baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          script="$RUNNER_TEMP/sol-verified-diagnostic.sh"
+          cp docs/handoffs/sol-native-review/verify-candidate-diagnostic.sh "$script"
+          printf '%s  %s\n' '34828abec6c8f95fd122fa91fe5d312dce896e5ea6a47530eab0789a1ce7a161' "$script" | sha256sum -c -
+          printf 'Pinned diagnostic runtime %s script %s run %s job %s attempt %s\n' "$(git rev-parse HEAD)" '34828abec6c8f95fd122fa91fe5d312dce896e5ea6a47530eab0789a1ce7a161' "$GITHUB_RUN_ID" "$ORCHESTRA_REVIEW_CI_JOB_ID" "$GITHUB_RUN_ATTEMPT"
+          baseline="$RUNNER_TEMP/sol-diagnostic-baseline"
+          git worktree add --detach "$baseline" 80bafc4dfdd0188852ce7aeb69b657fb86fd8330
+          cd "$baseline"
+          bun install --frozen-lockfile --no-progress
+          bash "$script" baseline
