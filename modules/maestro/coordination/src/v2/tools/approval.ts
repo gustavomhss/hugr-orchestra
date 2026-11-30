@@ -235,12 +235,16 @@ export function tools(input: {
               .map((check) => `${check.id}: ${check.status} (${check.detail})`)
               .join("\n"),
             contextState: "CURRENT",
-          }, assertCurrent, scopedHosted ? review.artifact.worktree : undefined)
-          // The publication reservation includes SQL commit and render construction, not only an earlier read.
+          }, assertCurrent, scopedHosted)
           const render = present.pipe(Effect.flatMap((presentation) =>
             Effect.sync(() => renderPresentation(presentation)).pipe(Effect.withSpan("MaestroApprovalTools.renderPresentation")),
           ))
-          return yield* (workflowBinding ? input.protectWorkflow(session, plan.id, render) : render)
+          // Both reservations survive the final authenticated reads, SQL commit and construction of first/replay text.
+          const retained = scopedHosted ? WorkflowReceiptCustody.hold(review.artifact.worktree, render).pipe(
+            Effect.mapError((error) => error instanceof RelayWorkflowBinding.Held
+              ? MaestroToolGate.hold(error.reason, error.detail ?? error.reason) : error),
+          ) : render
+          return yield* (workflowBinding ? input.protectWorkflow(session, plan.id, retained) : retained)
         }),
     }),
     [names.record]: Tool.make({
@@ -413,7 +417,7 @@ export const presentApproval = Effect.fn("MaestroApprovalTools.present")(functio
   services: MaestroChainTools.Services,
   input: PresentInput,
   assertCurrent: Effect.Effect<void, Tool.Failure>,
-  hostedWorktree?: string,
+  hostedTransaction = false,
 ) {
   // Reject malformed producers here; invalid historical presentations make the whole Session ineligible.
   const fields = {
@@ -465,12 +469,8 @@ export const presentApproval = Effect.fn("MaestroApprovalTools.present")(functio
   )
   const verified = (complete: Effect.Effect<ApprovalPresentation>) => {
     const finish = assertCurrent.pipe(Effect.andThen(complete))
-    if (!hostedWorktree) return finish
-    // Serialize durable review writes and keep operator custody through the recheck and the presentation commit.
-    return services.events.transact(finish, (transaction) => WorkflowReceiptCustody.hold(hostedWorktree, transaction))
-      .pipe(Effect.mapError((error) => error instanceof RelayWorkflowBinding.Held
-        ? MaestroToolGate.hold(error.reason, error.detail ?? error.reason)
-        : error))
+    // Native hosted callers hold receipt/worktree custody outside this transaction, through render construction.
+    return hostedTransaction ? services.events.transact(finish) : finish
   }
   const existing = yield* services.db
     .select({ type: EventV2.EventTable.type, data: EventV2.EventTable.data })

@@ -1,8 +1,10 @@
 import { expect, test } from "bun:test"
 import { Database } from "bun:sqlite"
+import { mkdirSync } from "node:fs"
 import path from "node:path"
 import { Effect, Exit, Tracer } from "effect"
 import { expectSpawn } from "@orchestra/core/test/fixture/omni-expect"
+import { WorkflowReceiptCustody } from "../src/v2/workflow/receipt-custody"
 import { withHostedApproval } from "./fixture/v2-hosted-approval"
 import { worktree } from "./fixture/v2-governance"
 
@@ -14,7 +16,7 @@ const trace = (onSuccess: (name: string, value: unknown) => void) =>
     }
   }(options) })
 
-test.skipIf(process.platform !== "linux")("registered native approval reserves its publication through first presentation and exact replay", () => {
+test.skipIf(process.platform !== "linux")("registered native approval reserves publication and receipt custody through first presentation and exact replay", () => {
   expectSpawn(import.meta.path)
   return Effect.runPromise(Effect.scoped(Effect.gen(function* () {
     const nativeDatabase = path.join(yield* worktree, "approval.sqlite")
@@ -64,13 +66,19 @@ test.skipIf(process.platform !== "linux")("registered native approval reserves i
             expect(value).toEqual(expect.stringContaining("Maestro plan approval"))
             expect(durableCount()).toBe(1)
             expect(write).toThrow(/database is locked/)
-            stages.push("rendered after commit")
+            // The authorized operator's first acquisition primitive is mkdir on this exact lock directory.
+            // Observe its real EEXIST at the production render span, without claiming a typed hold() result.
+            expect(() => mkdirSync(path.join(fixture.receipts, ".workflow-custody.lock"), { mode: 0o700 })).toThrow(/EEXIST/)
+            stages.push("rendered after commit; publication locked and receipt custody EEXIST")
           }
         })
         const output = yield* fixture.present.pipe(Effect.withTracer(observed))
         expect(lookups).toHaveLength(3)
-        expect(stages).toEqual(["final transaction", "rendered after commit"])
+        expect(stages).toEqual(["final transaction", "rendered after commit; publication locked and receipt custody EEXIST"])
         expect(output.content).toEqual([{ type: "text", text: expect.stringContaining("Maestro plan approval") }])
+        // On both first presentation and replay, the actual API acquires the same custody after tool return.
+        expect(yield* WorkflowReceiptCustody.hold(fixture.directory, Effect.succeed("custody acquired after return")))
+          .toBe("custody acquired after return")
         return output
       })
 
