@@ -89,6 +89,7 @@ const workerReply = "Completed the controlled workflow turn."
 const typecheckCommand = "cd packages/tui && bun typecheck"
 const guardCommand = 'git diff --check "${SOL_GUARD_BASE:?}" --'
 const judgeCriterion = "The candidate meets the authored quality bar."
+const publishedTerminalControls = ["tui-typecheck", "repo-guards", "diagnostic-regression-judge", "package-verification", "cold-review"]
 const model = ModelV2.Ref.make({ providerID: ProviderV2.ID.make("workflow-fixture"), id: ModelV2.ID.make("fixture") })
 const backend = AgentV2.ID.make("backend")
 
@@ -159,6 +160,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
   const publishedGuardResults: Array<{ readonly exitCode: number; readonly stdout: string }> = []
   const commandResults: Array<{ readonly item: string; readonly exitCode: number }> = []
   const terminalOrder: string[] = []
+  const terminalHostChecks: Array<{ request: RelayArm.HostCheckInput; result: RelayArm.HostCheckResult }> = []
   const providerCalls: Parameters<JudgeConfig.NativeCall>[0][] = []
   const judgeEvidence: {
     readHead?: Effect.Effect<string>
@@ -177,7 +179,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
   const gitControl: { afterRun?: (args: string[]) => Effect.Effect<void> } = {}
   const packageControl: { onAuthorize?: Effect.Effect<void> } = {}
   const processControl: { afterGuard?: Effect.Effect<void>; afterPrepareRerun?: Effect.Effect<void> } = {}
-  const relayControl = { interruptBeforePending: false }
+  const relayControl: { interruptBeforePending: boolean; beforeTerminal?: Effect.Effect<void> } = { interruptBeforePending: false }
   const judgeBoundaryErrors: unknown[] = []
   const writeCandidate = (suffix: string, value = "1", trailingSpace = "") => Effect.promise(() => Promise.all([
     writeFile(path.join(directory, candidateFile), prepare
@@ -219,6 +221,21 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
         if (relayControl.interruptBeforePending)
           return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_FIXTURE_INTERRUPTED_BEFORE_RELAY" })
         calls.transition++
+        if (scopedJudge) {
+          if (!input.hostChecks || !relayControl.beforeTerminal)
+            return yield* Effect.die("Expected the native hosted terminal controls")
+          yield* relayControl.beforeTerminal
+          const hostChecks = new Map([...input.hostChecks].map(([name, check]) => [
+            name, (request: RelayArm.HostCheckInput) => Effect.suspend(() => {
+              terminalOrder.push(`${request.check.id}:start`)
+              return check(request)
+            }).pipe(Effect.tap((result) => Effect.sync(() => {
+              terminalOrder.push(`${request.check.id}:${result.status}`)
+              terminalHostChecks.push({ request, result })
+            }))),
+          ] as const))
+          return yield* relay.transition({ ...input, hostChecks })
+        }
         const boundary = input.withBlockingJudge
         if ((mode === "c-replaced" || prepare) && boundary)
           return yield* relay.transition({ ...input, withBlockingJudge: (judge) => Effect.suspend(() => {
@@ -240,7 +257,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
       run: (command, options) => {
         const actual = processes.run(command, options)
         const prepareCommand = command._tag === "StandardCommand" && command.args.includes(publishedPrepareCommand)
-        const terminal = prepare && command._tag === "StandardCommand"
+        const terminal = (prepare || scopedJudge) && command._tag === "StandardCommand"
           ? command.args.includes(publishedTypecheckCommand) ? "tui-typecheck"
             : command.args.includes(publishedGuardCommand) ? "repo-guards" : undefined
           : undefined
@@ -324,7 +341,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
         service: {
           requiresWorktreeEvidence: mode === "c-withdrawn" || scopedJudge,
           judge: (input) => Effect.gen(function* () {
-            if (prepare) terminalOrder.push("judge:invoke")
+            if (prepare || scopedJudge) terminalOrder.push("judge:invoke")
             if (scopedJudge) {
               const custody = yield* Effect.exit(WorkflowReceiptCustody.hold(directory, Effect.void))
               if (Exit.isSuccess(custody)) return yield* Effect.die("Expected custody over the judge invocation")
@@ -350,7 +367,9 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
               expect(denied).toMatchObject({ verdict: "fail", available: false, reason: expect.stringContaining("worktree evidence is missing") })
               expect(providerCalls).toHaveLength(0)
               calls.judges.push(input.criterion)
-              return yield* native.judge(input)
+              return yield* native.judge(input).pipe(
+                Effect.tap((answer) => Effect.sync(() => { terminalOrder.push(`judge:${answer.verdict}`) })),
+              )
             }
             calls.judges.push(input.criterion)
             const answer: JudgeConfig.Response = { verdict: "pass", backend: "stub", reason: "fixture passed", available: true }
@@ -518,8 +537,9 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
       work_packages: [
         ...(prepare ? [{ id: "candidate.prepare", instructions: dispatchedPrompt,
           checklist: [{ id: "git-pin-and-exact-overlay", cmd: publishedPrepareCommand }] }] : []),
-        { id: prepare ? "acceptance.verify" : "work", instructions: dispatchedPrompt,
-          checklist: withdrawDuringGuard || mode === "c-replaced" || usePublishedGuard || boundaryControl === "git-order"
+        { id: prepare || scopedJudge ? "acceptance.verify" : "work", instructions: dispatchedPrompt,
+          checklist: scopedJudge ? terminal
+            : withdrawDuringGuard || mode === "c-replaced" || usePublishedGuard || boundaryControl === "git-order"
             ? [...terminal, coldReview] : [coldReview, ...terminal] },
       ],
     })
@@ -534,6 +554,10 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
       },
       projectID: parent.projectID, documentID: saved.id, parameters, writePaths,
     })
+    if (scopedJudge) {
+      expect(terminal.map((control) => control.id)).toEqual(publishedTerminalControls.slice(0, 3))
+      expect(acquired.sprint.work_packages.at(-1)?.checklist?.map((control) => control.id)).toEqual(publishedTerminalControls)
+    }
     const token = Schema.decodeUnknownSync(RelayArm.Token)("hosted-resume")
     const field = { value: "Prove held reply settlement", source: "maestro" as const }
     const plan = {
@@ -1056,8 +1080,29 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
       return
     }
     if (usePublishedGuard) {
-      yield* supplyC(hold.challenge, testCases)
-      if (scopedJudge) judgeEvidence.readHead = command("rev-parse", "HEAD")
+      const review = yield* supplyC(hold.challenge, testCases)
+      const ledgerPath = path.join(arm, RelayArm.Files.ledger)
+      const readUnsettledLedger = LedgerRead.entries(ledgerPath).pipe(
+        Effect.catchTag("LedgerRead.Missing", () => Effect.succeed([])),
+      )
+      const beforeTerminal = scopedJudge ? yield* readUnsettledLedger : []
+      const proofAtTransition: string[] = []
+      if (scopedJudge) {
+        judgeEvidence.readHead = command("rev-parse", "HEAD")
+        expect(yield* verifiedPackages()).toHaveLength(0)
+        relayControl.beforeTerminal = Effect.gen(function* () {
+          const proofs = yield* verifiedPackages()
+          expect(proofs).toHaveLength(1)
+          const proof = Schema.decodeUnknownSync(definition.data)(proofs[0]!.data)
+          expect(proof).toMatchObject({ reviewID: review.id, hostedChecksDigest: review.data.hostedChecksDigest,
+            expected: hold.expected, target: hold.target, assistantMessageID: hold.assistantMessageID, testCases })
+          const report = yield* Effect.promise(() => readFile(path.join(receipts, `package-report-${proof.reportSHA256}.xml`)))
+          expect(createHash("sha256").update(report).digest("hex")).toBe(proof.reportSHA256)
+          expect(yield* readUnsettledLedger).toEqual(beforeTerminal)
+          proofAtTransition.push(proofs[0]!.id)
+          terminalOrder.push("durable-package-proof")
+        })
+      }
       const settled = yield* invoke(mode)
       const bootstrap = mode === "guard-bootstrap"
       if (bootstrap) {
@@ -1087,13 +1132,14 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
       expect(calls).toMatchObject({ provider: 1, judges: bootstrap ? [] : [publishedJudge.judge], transition: 1,
         reply: bootstrap ? undefined : hold.assistantMessageID })
       expect(calls.package).toHaveLength(1)
-      expect(yield* verifiedPackages()).toHaveLength(1)
-      const ledger = yield* LedgerRead.entries(path.join(arm, RelayArm.Files.ledger))
+      const proofs = yield* verifiedPackages()
+      expect(proofs).toHaveLength(1)
+      const ledger = yield* LedgerRead.entries(ledgerPath)
       expect(ledger).toEqual(expect.arrayContaining([
         expect.objectContaining({ event: "checklist-item", item: "tui-typecheck", verdict: "pass" }),
         expect.objectContaining({ event: "checklist-item", item: "repo-guards", verdict: bootstrap ? "fail" : "pass",
           graded_by: "deterministic", oracle: createHash("sha256").update(publishedGuardCommand).digest("hex") }),
-        expect.objectContaining({ event: "checklist-item", item: "review", verdict: "pass", host_check: "cold-review" }),
+        expect.objectContaining({ event: "checklist-item", item: scopedJudge ? "cold-review" : "review", verdict: "pass", host_check: "cold-review" }),
       ]))
       if (bootstrap) expect(ledger.some((entry) => entry.event === "checklist-item" && entry.item === "semantic")).toBe(false)
       if (scopedJudge) {
@@ -1116,11 +1162,32 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
         expect(request.prompt).toContain(`--- computed.diff ---\n${diff.text()}`)
         for (const file of observed.files)
           expect(request.prompt).toContain(`--- ${file.name} ---\n${file.text}`)
-        expect(ledger.filter((entry) => entry.event === "checklist-item").slice(0, 3)).toEqual([
+        expect(proofAtTransition).toEqual([proofs[0]!.id])
+        expect(terminalOrder).toEqual(["durable-package-proof", "tui-typecheck:start", "tui-typecheck:exit:0",
+          "repo-guards:start", "repo-guards:exit:0", "judge:invoke", "judge:pass",
+          "package-verification:start", "package-verification:pass", "cold-review:start", "cold-review:pass"])
+        expect(terminalHostChecks).toEqual(["package-verification", "cold-review"].map((name) =>
+          expect.objectContaining({
+            request: { token, sessionID: child.id, gateID: "acceptance.verify", check: { id: name, hostCheck: name }, revision: head },
+            result: expect.objectContaining({ name, status: "pass", provenance: expect.objectContaining({
+              source: "host-check", sessionID: parent.id, projectID: parent.projectID, revision: head,
+            }) }),
+          })))
+        const round = ledger.slice(beforeTerminal.length)
+        const checks = round.filter((entry) => entry.event === "checklist-item")
+        expect(checks).toEqual([
           expect.objectContaining({ item: "tui-typecheck", verdict: "pass", oracle: createHash("sha256").update(publishedTypecheckCommand).digest("hex") }),
-          expect.objectContaining({ item: "repo-guards", verdict: "pass" }),
-          expect.objectContaining({ item: publishedJudge.id, verdict: "pass", oracle: createHash("sha256").update(publishedJudge.judge).digest("hex") }),
+          expect.objectContaining({ item: "repo-guards", verdict: "pass", oracle: createHash("sha256").update(publishedGuardCommand).digest("hex") }),
+          expect.objectContaining({ item: "diagnostic-regression-judge", verdict: "pass", oracle: createHash("sha256").update(publishedJudge.judge).digest("hex") }),
+          ...terminalHostChecks.map(({ request, result }) => expect.objectContaining({
+            item: request.check.id, host_check: request.check.hostCheck, verdict: "pass",
+            event_id: result.provenance.eventID, revision: head,
+          })),
         ])
+        expect(checks.map((entry) => entry.item)).toEqual(publishedTerminalControls)
+        expect(checks.every((entry) => entry.wp === "acceptance.verify")).toBe(true)
+        expect(round.filter((entry) => entry.event === "workflow-disposition")).toHaveLength(1)
+        expect(checks[3]?.event_id).not.toBe(proofs[0]!.id)
       }
       expect(ledger.at(-1)).toMatchObject({ event: "workflow-disposition",
         checkpoint: { settlement: { assistantMessageID: hold.assistantMessageID, expected: hold.expected } },
@@ -1532,7 +1599,7 @@ test.skipIf(!actionsLinux)("a valid replacement C and code approval cannot use t
   await Effect.runPromise(Effect.scoped(Effect.flatMap(worktree, (root) => fixture(root, "c-replaced"))))
 }, 120_000)
 
-test.skipIf(!actionsLinux)("the published guard using pinned rules reaches the hosted Task judge", async () => {
+test.skipIf(!actionsLinux)("the published guard using pinned rules reaches the hosted Task judge and appended checks run once in order", async () => {
   expectSpawn(import.meta.path)
   await Effect.runPromise(Effect.scoped(Effect.flatMap(worktree, (root) => fixture(root, "pinned-guard"))))
 }, 120_000)
