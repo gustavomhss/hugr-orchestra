@@ -66,7 +66,11 @@ export const qualifiedCodeRound = Effect.fn("Fixture.qualifiedCodeRound")(functi
   const invoke = (name: typeof MaestroReviewTools.names.request | typeof MaestroReviewTools.names.review,
     sessionID: SessionSchema.ID, agent: AgentV2.ID, value: unknown) => Tool.settle(tools[name], {
     type: "tool-call", id: `call_fixture_${name}`, name, input: value,
-  }, { sessionID, agent, assistantMessageID: SessionMessage.ID.make(`msg_fixture_${name}`), toolCallID: `call_fixture_${name}` })
+  }, { sessionID, agent, assistantMessageID: SessionMessage.ID.make(`msg_fixture_${name}`), toolCallID: `call_fixture_${name}` }).pipe(
+    Effect.flatMap((output) => typeof output.structured === "string"
+      ? Effect.succeed(output.structured)
+      : Effect.die(`Native review tool ${name} did not return structured text`)),
+  )
   recorder.run = (sessionID, brief) => Effect.gen(function* () {
     const facts: unknown = JSON.parse(brief.split(HOST_FACTS)[1]?.split("\n")[0] ?? "null")
     expect(facts).toMatchObject({ blockers: [], checks: expect.arrayContaining([expect.objectContaining({
@@ -82,8 +86,8 @@ export const qualifiedCodeRound = Effect.fn("Fixture.qualifiedCodeRound")(functi
       checks: JSON.parse(line(brief, "checks JSON: ") ?? "null"),
       items: JSON.parse(brief.split(HOST_OUTCOMES)[1]?.split("\n")[0] ?? "null"),
     }).pipe(Effect.orDie)
-    if (typeof recorded !== "string" || !recorded.startsWith("APPROVE: evt_maestro_review_"))
-      return yield* Effect.die(`Native code review did not record an APPROVE: ${String(recorded)}`)
+    if (!recorded.startsWith("APPROVE: evt_maestro_review_"))
+      return yield* Effect.die(`Native code review did not record an APPROVE: ${recorded}`)
     records.push(recorded)
     return recorded
   })
