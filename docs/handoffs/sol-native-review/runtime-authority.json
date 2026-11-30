@@ -1,149 +1,189 @@
 {
   "role": "Deployment qualification for the isolated Actions Linux campaign. The separate case checkout supplies the TUI baseline and published workflow. Native Orchestra executes from this pinned runtime checkout.",
-  "runtimeCommit": "cfd501ffedf00733e1e1cd58e0f3a4b4241b6844",
+  "runtimeCommit": "d2d6901a5d543189e0fe11e817d1ec66d079e10c",
   "runtimeBranch": "exact committed source; branch name is not authority",
   "guardBase": "d9785b747627c52e97b7647e94872973fb840c80",
   "relayVersion": "ccb17349-52dd-41a1-ab0b-a87e673b80c4",
   "hostQualification": [
     {
       "path": "packages/core/src/research-toolkit/probe/snapshot.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/cfd501ffedf00733e1e1cd58e0f3a4b4241b6844/packages/core/src/research-toolkit/probe/snapshot.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/packages/core/src/research-toolkit/probe/snapshot.ts",
       "requirement": "Literal large Git blobs materialize through Git unpack-file inside owned scratch, preserving the immutable tree, bytes and full analyzer/probe coverage without enlarging Omni buffers or touching the source checkout."
     },
     {
       "path": "modules/maestro/coordination/src/v2/workflow/host.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/cfd501ffedf00733e1e1cd58e0f3a4b4241b6844/modules/maestro/coordination/src/v2/workflow/host.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/modules/maestro/coordination/src/v2/workflow/host.ts",
       "requirement": "Only the already-authorized Task resumes the exact held assistant reply under exclusive child execution. The hosted preflight binds package proof to the active code-review ID and signed payload digest, enforces fixed named JUnit before Relay grading, and rejects a competing reply."
     },
     {
       "path": "packages/core/src/tool/task.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/cfd501ffedf00733e1e1cd58e0f3a4b4241b6844/packages/core/src/tool/task.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/packages/core/src/tool/task.ts",
       "requirement": "Task rechecks agent, model and its permission, then passes the original completed assistant reply through ordinary governance settlement without admitting another provider prompt for the hosted completion."
     },
     {
       "path": "modules/maestro/coordination/src/v2/workflow/records.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/cfd501ffedf00733e1e1cd58e0f3a4b4241b6844/modules/maestro/coordination/src/v2/workflow/records.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/modules/maestro/coordination/src/v2/workflow/records.ts",
       "requirement": "First durable hosted hold records exact step, reply, validation, tree and a new unpredictable challenge. A later same-position reply cannot inherit that hold."
     },
     {
       "path": "modules/maestro/coordination/src/v2/workflow/settlement.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/cfd501ffedf00733e1e1cd58e0f3a4b4241b6844/modules/maestro/coordination/src/v2/workflow/settlement.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/modules/maestro/coordination/src/v2/workflow/settlement.ts",
       "requirement": "Strict hosted verification checks the effective plan receipt and challenge-bearing signed C, admits only the active exact-Tree code APPROVE, tests with checkout read-only, validates nested Bun file/describe/testcase counters, paths and exact identities, and retains exact report bytes outside the checkout."
     },
     {
       "path": "packages/core/src/review-toolkit/repo-ci.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/cfd501ffedf00733e1e1cd58e0f3a4b4241b6844/packages/core/src/review-toolkit/repo-ci.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/packages/core/src/review-toolkit/repo-ci.ts",
       "requirement": "Exact native C uses a trusted signed attempt/job, named package test identities and holdChallenge. Native JUnit is kept in a protected host directory keyed by its SHA-256 for independent verification."
     },
     {
       "path": "modules/maestro/coordination/src/v2/workflow/index-identity.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/cfd501ffedf00733e1e1cd58e0f3a4b4241b6844/modules/maestro/coordination/src/v2/workflow/index-identity.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/modules/maestro/coordination/src/v2/workflow/index-identity.ts",
       "requirement": "Native hosted admission pins the canonical Git index bytes; the host checks their identity before advancing or settling the approved arm."
     },
     {
       "path": "packages/schema/src/maestro-event.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/cfd501ffedf00733e1e1cd58e0f3a4b4241b6844/packages/schema/src/maestro-event.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/packages/schema/src/maestro-event.ts",
       "requirement": "The native package proof binds original reply, signed review digest, exact report hash, Actions workflow run, actual job ID and run attempt."
     },
     {
       "path": "modules/maestro/coordination/test/v2-workflow-hosted-resume.test.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/cfd501ffedf00733e1e1cd58e0f3a4b4241b6844/modules/maestro/coordination/test/v2-workflow-hosted-resume.test.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/modules/maestro/coordination/test/v2-workflow-hosted-resume.test.ts",
       "requirement": "The real hosted Task/Relay control stopped wrong challenge, incomplete signed C, index-only change and nonapproved review; valid C returned the original assistant reply without another prompt or provider turn."
     },
     {
       "path": "modules/maestro/coordination/src/v2/tools/approval.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/cfd501ffedf00733e1e1cd58e0f3a4b4241b6844/modules/maestro/coordination/src/v2/tools/approval.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/modules/maestro/coordination/src/v2/tools/approval.ts",
       "requirement": "Recheck exact current signed plan evidence at actual durable presentation or replay immediately after intervening I/O."
     },
     {
       "path": "modules/maestro/coordination/src/v2/workflow/git-authority.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/cfd501ffedf00733e1e1cd58e0f3a4b4241b6844/modules/maestro/coordination/src/v2/workflow/git-authority.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/modules/maestro/coordination/src/v2/workflow/git-authority.ts",
       "requirement": "Exact effective Git order and immutable guard-base commitment/ancestry, with fail-closed host checkpoints."
     },
     {
       "path": "modules/maestro/coordination/src/v2/workflow/native-job.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/cfd501ffedf00733e1e1cd58e0f3a4b4241b6844/modules/maestro/coordination/src/v2/workflow/native-job.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/modules/maestro/coordination/src/v2/workflow/native-job.ts",
       "requirement": "Official GitHub API independent attribution for actual Actions run, job and attempt before hosted package/Relay."
     },
     {
       "path": "modules/maestro/coordination/test/v2-workflow-approval-hosted.test.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/cfd501ffedf00733e1e1cd58e0f3a4b4241b6844/modules/maestro/coordination/test/v2-workflow-approval-hosted.test.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/modules/maestro/coordination/test/v2-workflow-approval-hosted.test.ts",
       "requirement": "Real native presentation tool control exercising cross-I/O receipt mutation, withdrawal, same-output order drift, and exact restored presentation."
     },
     {
       "path": "modules/maestro/coordination/test/v2-atlas-closure.test.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/cfd501ffedf00733e1e1cd58e0f3a4b4241b6844/modules/maestro/coordination/test/v2-atlas-closure.test.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/modules/maestro/coordination/test/v2-atlas-closure.test.ts",
       "requirement": "Actual native Atlas fixture reads, requiring HOLD for a complete fresh same-blob ancestor and PASS for the exact landed source."
     },
     {
       "path": "docs/handoffs/sol-native-review/verify-candidate-diagnostic.sh",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/cfd501ffedf00733e1e1cd58e0f3a4b4241b6844/docs/handoffs/sol-native-review/verify-candidate-diagnostic.sh",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/docs/handoffs/sol-native-review/verify-candidate-diagnostic.sh",
       "requirement": "Recover exact script bytes from this pin and independently recompute SHA-256 before exact C execution and signing."
     },
     {
       "path": "modules/maestro/coordination/test/fixture/verify-sol-atlas-closure.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/cfd501ffedf00733e1e1cd58e0f3a4b4241b6844/modules/maestro/coordination/test/fixture/verify-sol-atlas-closure.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/modules/maestro/coordination/test/fixture/verify-sol-atlas-closure.ts",
       "requirement": "Consume actual native unit response and separately read exact landed commit and both changed and baseline blob identities."
     },
     {
       "path": "modules/maestro/coordination/src/v2/tools/hosted-plan-proof.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/cfd501ffedf00733e1e1cd58e0f3a4b4241b6844/modules/maestro/coordination/src/v2/tools/hosted-plan-proof.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/modules/maestro/coordination/src/v2/tools/hosted-plan-proof.ts",
       "requirement": "Exact independent durable validation pin and canonical check authority"
     },
     {
       "path": "modules/relay/src/gate/control.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/cfd501ffedf00733e1e1cd58e0f3a4b4241b6844/modules/relay/src/gate/control.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/modules/relay/src/gate/control.ts",
       "requirement": "Hosted deterministic failure suppresses subsequent semantic judge"
     },
     {
       "path": "modules/relay/test/arm-guarantees.test.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/cfd501ffedf00733e1e1cd58e0f3a4b4241b6844/modules/relay/test/arm-guarantees.test.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/modules/relay/test/arm-guarantees.test.ts",
       "requirement": "Real Relay transition control proves judge not invoked after guard failure"
     },
     {
       "path": "modules/maestro/coordination/test/lucy-governed-round.test.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/cfd501ffedf00733e1e1cd58e0f3a4b4241b6844/modules/maestro/coordination/test/lucy-governed-round.test.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/modules/maestro/coordination/test/lucy-governed-round.test.ts",
       "requirement": "Native Standard review request, receipt and immutable validation linkage"
     },
     {
       "path": "modules/maestro/coordination/test/v2-workflow-native-job.test.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/cfd501ffedf00733e1e1cd58e0f3a4b4241b6844/modules/maestro/coordination/test/v2-workflow-native-job.test.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/modules/maestro/coordination/test/v2-workflow-native-job.test.ts",
       "requirement": "Wrong official Ubuntu sibling and exact active role controls"
     },
     {
       "path": "modules/relay/src/arm/round.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/cfd501ffedf00733e1e1cd58e0f3a4b4241b6844/modules/relay/src/arm/round.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/modules/relay/src/arm/round.ts",
       "requirement": "Earlier deterministic accepted controls before hosted semantic judge"
     },
     {
       "path": "modules/maestro/coordination/test/fixture/verify-sol-materialization.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/cfd501ffedf00733e1e1cd58e0f3a4b4241b6844/modules/maestro/coordination/test/fixture/verify-sol-materialization.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/modules/maestro/coordination/test/fixture/verify-sol-materialization.ts",
       "requirement": "Exact read-only published binding and native plan comparison"
     },
     {
       "path": "modules/maestro/coordination/test/v2-workflow-approval-authority.test.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/cfd501ffedf00733e1e1cd58e0f3a4b4241b6844/modules/maestro/coordination/test/v2-workflow-approval-authority.test.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/modules/maestro/coordination/test/v2-workflow-approval-authority.test.ts",
       "requirement": "Real scoped first and replay Standard-card evidence checks"
     },
     {
       "path": "modules/maestro/coordination/src/v2/workflow/receipt-custody.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/cfd501ffedf00733e1e1cd58e0f3a4b4241b6844/modules/maestro/coordination/src/v2/workflow/receipt-custody.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/modules/maestro/coordination/src/v2/workflow/receipt-custody.ts",
       "requirement": "Protected owner/runtime lock covering the proof commit"
     },
     {
       "path": "modules/maestro/coordination/test/fixture/verify-sol-atlas-landing.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/cfd501ffedf00733e1e1cd58e0f3a4b4241b6844/modules/maestro/coordination/test/fixture/verify-sol-atlas-landing.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/modules/maestro/coordination/test/fixture/verify-sol-atlas-landing.ts",
       "requirement": "Read exact qualified candidate and landed source/test/helper Git blobs independently, then require exact landed Atlas source and qualified helper receipt bindings."
     },
     {
       "path": "modules/maestro/coordination/test/fixture/verify-sol-materialization-case.sh",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/cfd501ffedf00733e1e1cd58e0f3a4b4241b6844/modules/maestro/coordination/test/fixture/verify-sol-materialization-case.sh",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/modules/maestro/coordination/test/fixture/verify-sol-materialization-case.sh",
       "requirement": "Reject a well-formed preceding manifest before opening either store, then verify the exact current actual native plan and original expected Session."
     },
     {
       "path": "modules/maestro/coordination/src/v2/tools/review.ts",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/cfd501ffedf00733e1e1cd58e0f3a4b4241b6844/modules/maestro/coordination/src/v2/tools/review.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/modules/maestro/coordination/src/v2/tools/review.ts",
       "requirement": "Shared completed-reply selection preserves the authorized held reply across a later assistant error, and rejects a later genuine successful reply."
+    },
+    {
+      "path": "modules/maestro/coordination/test/fixture/verify-sol-materialization-raw-blobs.sh",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/modules/maestro/coordination/test/fixture/verify-sol-materialization-raw-blobs.sh",
+      "requirement": "Prove each file's raw mismatch independently despite unchanged filtered Git identity and fail before either store."
+    },
+    {
+      "path": "modules/maestro/coordination/test/fixture/verify-sol-materialization-receipt-control.sh",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/modules/maestro/coordination/test/fixture/verify-sol-materialization-receipt-control.sh",
+      "requirement": "Force the materialization negatives and reject each class of missing result when invoking the six-argument driver."
+    },
+    {
+      "path": "modules/maestro/coordination/test/v2-workflow-catalog.test.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/modules/maestro/coordination/test/v2-workflow-catalog.test.ts",
+      "requirement": "Query the registered native workflow tool and prove all six discoverable keys including checklist-only SOL_BASE_TEST_BLOB."
+    },
+    {
+      "path": "modules/maestro/coordination/test/v2-workflow-receipt-custody.test.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/modules/maestro/coordination/test/v2-workflow-receipt-custody.test.ts",
+      "requirement": "Exercise same-process custody release recovery and preserve a foreign lock."
+    },
+    {
+      "path": "modules/maestro/coordination/src/v2/tools.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/modules/maestro/coordination/src/v2/tools.ts",
+      "requirement": "Included in the complete exact production delta and static runtime receipt."
+    },
+    {
+      "path": "modules/maestro/coordination/src/v2/workflow/relay.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/modules/maestro/coordination/src/v2/workflow/relay.ts",
+      "requirement": "Included in the complete exact production delta and static runtime receipt."
+    },
+    {
+      "path": "modules/relay/src/authoring/store.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/modules/relay/src/authoring/store.ts",
+      "requirement": "Included in the complete exact production delta and static runtime receipt."
+    },
+    {
+      "path": "packages/core/src/relay-workflow-binding.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/packages/core/src/relay-workflow-binding.ts",
+      "requirement": "Included in the complete exact production delta and static runtime receipt."
     }
   ],
   "actions": {
@@ -168,20 +208,34 @@
   },
   "latestNativeReview": {
     "status": "FIX_FIRST",
-    "wrapper": "evt_22b2213400016NxfWaG3UfdQbk",
-    "acceptedReceipt": "evt_maestro_review_79137156525b74bde858772664777430d29e6ba6614ac00fd53edea980a69191",
+    "wrapper": "evt_22b8514e2001stAYMDmrvrhMxQ",
+    "acceptedReceipt": "evt_maestro_review_a57fd7481472a0366add973ea3248fb7bffef6a821d5f1c9d2194b4bbfa1100a",
     "findings": [
-      "C9",
-      "C26",
-      "C3",
-      "C4",
+      "C1",
       "C6",
-      "C12",
-      "C15",
-      "C43",
-      "C56"
+      "C2",
+      "C4",
+      "C11",
+      "C22",
+      "C5",
+      "C24",
+      "C29",
+      "C27"
     ],
-    "reviewStateRawSHA256": "a6b3d9ce7e353354cfc24520ae5c4480ff9dc1d0886c3052c491f2fba21fd01f",
+    "previousCaseArtifacts": {
+      "head": "0cb3db52377ed5f05a3de5ac66648db95347e06a",
+      "tree": "7641b0075e234c2d7f3713d7675e675dfc8edf38",
+      "fullDiffSHA256": "202383127348881f47b96d5cd4cc5927ed823b16adde7abe597944a91b9e87d2",
+      "hostedChecksDigest": "ab76516f559b372f5a5196157f314b8648baf90b34eb2e7b939c8c431427d5a7",
+      "workCardHash": "b02ef7918219e5e7cbd035c99a09311fb6a5562d9805e5fdf9df3914f977b8cb"
+    },
+    "originalSession": "ses_ddcdd167effe1eV28PIu3oGtEJ",
+    "validationRecordID": "evt_maestro_validation_b74adf160f33cb01a2d73f0026bcc1670b90b67d988bbc32fe489388922ea3b4",
+    "cutoff": {
+      "sequence": 5064,
+      "id": "evt_22b857013001m4fXywngu2qQzu"
+    },
+    "reviewStateRawSHA256": "ba57c48b3486911f284c91e9efa398523cff4f559c2f083330bc0027f125cef9",
     "newIndependentReview": "not yet recorded"
   },
   "caseProofContract": {
@@ -253,11 +307,24 @@
       }
     },
     "nativeAuthenticatedCodeRound": "The synthetic hosted control must run the real native code-profile analyzer, durable review request and Standard recorder for the actual durable hold, authenticate C's exact tree/challenge/digest, and have the original Task resume consume that resulting current APPROVE and digest. It must retain the original reply and inbox, one provider completion, one package proof and one transition. Fixture authority is synthetic; no actual product C, semantic approval or owner execution is claimed.",
-    "landedDependencyClosure": "After separately authorized integration, use the pinned verify-sol-atlas-landing.ts against the independently qualified C attestation commit and exact landed commit, as separate immutable inputs. It reads raw Git blobs for error.ts, error.test.ts and record.ts from both commits and requires all three pairs to match. The fresh untruncated native Atlas unit and receipt must both name the exact landed revision, with COMPLETE/FRESH/currentBlobsChecked coverage, and receipt.sourceBlobs must bind error.ts to the changed landed blob and record.ts to the qualified helper blob. Same-blob ancestor, missing helper receipt or helper-only landing drift returns typed HOLD. This bounded dependency closure does not claim universal transitive dependency coverage."
+    "landedDependencyClosure": "After separately authorized integration, use the pinned verify-sol-atlas-landing.ts against the independently qualified C attestation commit and exact landed commit, as separate immutable inputs. It reads raw Git blobs for error.ts, error.test.ts and record.ts from both commits and requires all three pairs to match. The fresh untruncated native Atlas unit and receipt must both name the exact landed revision, with COMPLETE/FRESH/currentBlobsChecked coverage, and receipt.sourceBlobs must bind error.ts to the changed landed blob and record.ts to the qualified helper blob. Same-blob ancestor, missing helper receipt or helper-only landing drift returns typed HOLD. This bounded dependency closure does not claim universal transitive dependency coverage.",
+    "exactTerminalControlLedger": {
+      "controlIDs": [
+        "tui-typecheck",
+        "repo-guards",
+        "diagnostic-regression-judge",
+        "package-verification",
+        "cold-review"
+      ],
+      "scope": "One successful synthetic-authority hosted Task round with the actual published Relay workflow; the appended package-verification result follows the judge and is separate from earlier retained package proof.",
+      "evidenceRefs": [
+        "currentRuntimeQualification/officialLinuxEvidence/dedicatedHostedControl/verifiedResults/12"
+      ]
+    }
   },
   "exactCandidateDiagnosticScript": {
     "path": "docs/handoffs/sol-native-review/verify-candidate-diagnostic.sh",
-    "source": "https://github.com/gustavomhss/hugr-orchestra/blob/cfd501ffedf00733e1e1cd58e0f3a4b4241b6844/docs/handoffs/sol-native-review/verify-candidate-diagnostic.sh",
+    "source": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/docs/handoffs/sol-native-review/verify-candidate-diagnostic.sh",
     "sha256": "d3975c8174825a06dcfe00cea1f81f50d2985383a2ccac37baad54cc27650906",
     "mustRehashBeforeCandidateMode": true,
     "checkLiteralGitBlob": true,
@@ -267,211 +334,371 @@
     "successfulCustomRecordRef": "relay-workflow.json#/nativeOperatorQualification/acceptance.verify/successfulCustomCoercion"
   },
   "currentRuntimeQualification": {
-    "runtimeCommit": "cfd501ffedf00733e1e1cd58e0f3a4b4241b6844",
-    "runtimeTree": "3b98eb388d5fab647bb0fe3ae326604623da04eb",
+    "runtimeCommit": "d2d6901a5d543189e0fe11e817d1ec66d079e10c",
+    "runtimeTree": "d59a670cdec874a10b8506d84f9352b1ccdd85ef",
     "productionRuntimeFix": {
-      "problem": "Native code-review admission selected the last assistant row indiscriminately. After a valid durably held completed reply, the runner can append an assistant error row; that row incorrectly caused TARGET_UNRECORDED despite the authorized original hold.",
-      "behavior": "Move the existing host completedReply predicate unchanged into WorkflowSettlementV2 and share it with review admission and Task-host settlement. Review selects the last successful completed reply and still requires its exact held assistant-message ID. A later runner error row is not a competing completion. A later genuine successful completed reply is still refused, preserving the original held reply and checkpoint authority.",
-      "requiredNativePath": "durable authorized hold -> later runner error row -> real native code-profile analyzer and Standard recorder -> original Task resumes using the recorded exact C digest and approval",
-      "sourceHead": "cfd501ffedf00733e1e1cd58e0f3a4b4241b6844",
-      "sourceTree": "3b98eb388d5fab647bb0fe3ae326604623da04eb",
+      "sourceHead": "d2d6901a5d543189e0fe11e817d1ec66d079e10c",
+      "sourceTree": "d59a670cdec874a10b8506d84f9352b1ccdd85ef",
       "exactProductionDelta": {
         "base": "18ad52c0cc22e163e5756e34b2dd64b13072ba92",
-        "head": "cfd501ffedf00733e1e1cd58e0f3a4b4241b6844",
+        "head": "d2d6901a5d543189e0fe11e817d1ec66d079e10c",
         "paths": [
+          "modules/maestro/coordination/src/v2/tools.ts",
+          "modules/maestro/coordination/src/v2/tools/approval.ts",
           "modules/maestro/coordination/src/v2/tools/review.ts",
           "modules/maestro/coordination/src/v2/workflow/host.ts",
-          "modules/maestro/coordination/src/v2/workflow/settlement.ts"
+          "modules/maestro/coordination/src/v2/workflow/receipt-custody.ts",
+          "modules/maestro/coordination/src/v2/workflow/relay.ts",
+          "modules/maestro/coordination/src/v2/workflow/settlement.ts",
+          "modules/relay/src/authoring/store.ts",
+          "packages/core/src/relay-workflow-binding.ts"
         ],
-        "bytes": 6412,
-        "sha256": "01cd416cf1b82bbc5258b975dc5c850e332b23fe55903dd7e38ff8d460ded56d",
-        "completeDelta": "diff --git a/modules/maestro/coordination/src/v2/tools/review.ts b/modules/maestro/coordination/src/v2/tools/review.ts\nindex a91da438f44bb08c1fb426436051c16e7ccbc2b2..a4f03bde44ecda550775adaeef4db59bd30927c9 100644\n--- a/modules/maestro/coordination/src/v2/tools/review.ts\n+++ b/modules/maestro/coordination/src/v2/tools/review.ts\n@@ -53,6 +53,7 @@ import { ReviewCardV2 } from \"../workflow/review-card\"\n import { ReviewFanoutV2 } from \"../workflow/review-fanout\"\n import { ReviewEngagementPolicyV2 } from \"../workflow/review-engagement-policy\"\n import { WorkflowReviewV2 } from \"../workflow/review\"\n+import { WorkflowSettlementV2 } from \"../workflow/settlement\"\n \n export const names = {\n   validation: \"maestro_record_validation\",\n@@ -701,9 +702,10 @@ const hostedCodeReview = Effect.fn(\"MaestroReviewTools.hostedCodeReview\")(functi\n     if (!hold || !holdsTarget(hold)) return\n     const pending = current.view.pending?.settlement\n     if (pending && (pending.assistantMessageID !== hold.assistantMessageID || !isDeepStrictEqual(pending.expected, expected))) return\n+    // The runner may record the review HOLD as a later failed assistant step. Only a later successful reply competes.\n     const reply = (yield* services.store.entries(child.id).pipe(Effect.orElseSucceed(() => [])))\n-      .findLast((entry) => entry.message.type === \"assistant\")?.message\n-    if (reply?.type !== \"assistant\" || reply.id !== hold.assistantMessageID || !reply.time.completed || reply.error) return\n+      .findLast((entry) => WorkflowSettlementV2.completedReply(entry.message))?.message\n+    if (reply?.id !== hold.assistantMessageID) return\n     return hold\n   }))\n   const holds = matching.filter((hold) => hold !== undefined)\ndiff --git a/modules/maestro/coordination/src/v2/workflow/host.ts b/modules/maestro/coordination/src/v2/workflow/host.ts\nindex cc115e72bdf4bbfcd2862f94346183c97a10e7f3..813c8b30e725b3299ee7a03c86f750d29803f164 100644\n--- a/modules/maestro/coordination/src/v2/workflow/host.ts\n+++ b/modules/maestro/coordination/src/v2/workflow/host.ts\n@@ -50,12 +50,6 @@ const CompletedDisposition = Schema.decodeUnknownOption(Schema.Struct({\n   evaluation: RelayArm.Evaluation,\n }))\n \n-function completedReply(message: SessionMessage.Message | undefined): message is SessionMessage.Assistant {\n-  return message?.type === \"assistant\" && !!message.time.completed && !message.error && !!message.finish &&\n-    ![\"tool-calls\", \"unknown\", \"error\", \"content-filter\"].includes(message.finish) &&\n-    !message.content.some((part) => part.type === \"tool\" && !part.provider?.executed)\n-}\n-\n const completedSettlement = Effect.fn(\"MaestroWorkflowHostV2.completedSettlement\")(function* (\n   relay: Relay.Interface,\n   bound: Bound,\n@@ -270,11 +264,11 @@ const layer = Layer.effect(\n                 return yield* new RelayWorkflowBinding.Held({ reason: \"WORKFLOW_CODE_REVIEW_REPLY_MISMATCH\" })\n               const entries = yield* store.entries(SessionV2.ID.make(bound.executionSessionID))\n               const original = entries.find((entry) => entry.message.id === hold.assistantMessageID)\n-              if (!original || !completedReply(original.message))\n+              if (!original || !WorkflowSettlementV2.completedReply(original.message))\n                 return yield* new RelayWorkflowBinding.Held({ reason: \"WORKFLOW_CODE_REVIEW_REPLY_MISSING\" })\n               // While this checkpoint is active, a later completed reply can compete for it. Earlier sequential replies\n               // and a completed arm's signed disposition do not participate in the open checkpoint.\n-              if (entries.some((entry) => entry.seq > original.seq && completedReply(entry.message)))\n+              if (entries.some((entry) => entry.seq > original.seq && WorkflowSettlementV2.completedReply(entry.message)))\n                 return yield* new RelayWorkflowBinding.Held({ reason: \"WORKFLOW_CODE_REVIEW_COMPETING_REPLY\" })\n             }\n             const coldReview = placement.coldReview(hold ? hold.target ?? null : undefined, hold?.challenge)\n@@ -567,7 +561,7 @@ const layer = Layer.effect(\n             if (replay && replay.assistantMessageID !== hold.assistantMessageID)\n               return yield* new RelayWorkflowBinding.Held({ reason: \"WORKFLOW_CODE_REVIEW_REPLY_MISMATCH\" })\n             const reply = (yield* store.entries(childID)).find((entry) => entry.message.id === hold.assistantMessageID)?.message\n-            if (!completedReply(reply))\n+            if (!WorkflowSettlementV2.completedReply(reply))\n               return yield* new RelayWorkflowBinding.Held({ reason: \"WORKFLOW_CODE_REVIEW_REPLY_MISSING\" })\n             if (closed) return reply\n             const evaluation = yield* settle(position, { assistantMessageID: hold.assistantMessageID, expected }, true)\ndiff --git a/modules/maestro/coordination/src/v2/workflow/settlement.ts b/modules/maestro/coordination/src/v2/workflow/settlement.ts\nindex 823bbc271665f0df90ee7246798f23eb5aaecb56..66b736cd1466cc8a81676b1f060df394d28b2928 100644\n--- a/modules/maestro/coordination/src/v2/workflow/settlement.ts\n+++ b/modules/maestro/coordination/src/v2/workflow/settlement.ts\n@@ -16,6 +16,7 @@ import { Relay } from \"@orchestra/core/relay\"\n import { RelayWorkflowBinding } from \"@orchestra/core/relay-workflow-binding\"\n import { ReviewBoundedFile } from \"@orchestra/core/review-toolkit/bounded-file\"\n import { ReviewRepoCI } from \"@orchestra/core/review-toolkit/repo-ci\"\n+import type { SessionMessage } from \"@orchestra/core/session/message\"\n import { ToolSafetySandbox } from \"@orchestra/core/tool-safety-sandbox\"\n import { ToolSafety } from \"@orchestra/core/tool-safety\"\n import { MaestroEvent } from \"@orchestra/schema/maestro-event\"\n@@ -30,6 +31,12 @@ import { WorkflowReviewV2 } from \"./review\"\n \n type Db = Database.Interface[\"db\"]\n \n+export function completedReply(message: SessionMessage.Message | undefined): message is SessionMessage.Assistant {\n+  return message?.type === \"assistant\" && !!message.time.completed && !message.error && !!message.finish &&\n+    ![\"tool-calls\", \"unknown\", \"error\", \"content-filter\"].includes(message.finish) &&\n+    !message.content.some((part) => part.type === \"tool\" && !part.provider?.executed)\n+}\n+\n /** What a host check found, before the arm records it under the check's own name and provenance. */\n export type Outcome = {\n   readonly status: \"pass\" | \"fail\" | \"skip\" | \"missing\" | \"acquisition-error\"\n"
+        "bytes": 21388,
+        "sha256": "ff622b44ddc7161286ebd3fac58066b7281ab9580baabe3960934c72d952679c",
+        "completeDelta": "diff --git a/modules/maestro/coordination/src/v2/tools.ts b/modules/maestro/coordination/src/v2/tools.ts\nindex 7755cb38cc6807f7cb0697156cfb00045d07665f..463b9ec12c8903795447a7766bf47209690e132e 100644\n--- a/modules/maestro/coordination/src/v2/tools.ts\n+++ b/modules/maestro/coordination/src/v2/tools.ts\n@@ -102,6 +102,14 @@ const layer = Layer.effectDiscard(\n           gate,\n           // The earlier runtime's presentation of a workflow plan: its publication still materializes the approved bytes and its\n           // upstream author still attributes it.\n+          protectWorkflow: (session, planRevisionID, effect) =>\n+            Effect.gen(function* () {\n+              const revision = yield* GovernanceRecordsV2.readWorkflowRevision(database.db, planRevisionID)\n+              const port = yield* publication(session)\n+              return yield* RelayWorkflowBinding.protect(port, revision.workflowBinding,\n+                WorkflowAdmissionV2.upstream(services, revision).pipe(Effect.andThen(effect)))\n+            }).pipe(Effect.mapError((error) => error instanceof RelayWorkflowBinding.Held\n+              ? MaestroToolGate.hold(error.reason, error.detail ?? error.reason) : error)),\n           verifyWorkflow: (session, planRevisionID) =>\n             Effect.gen(function* () {\n               const revision = yield* GovernanceRecordsV2.readWorkflowRevision(database.db, planRevisionID)\ndiff --git a/modules/maestro/coordination/src/v2/tools/approval.ts b/modules/maestro/coordination/src/v2/tools/approval.ts\nindex 154cf17d44d84f783c590de6d87f05200166c7cd..c78bdbb2f05ffa75c5c4bfde9176f6606fcce0dc 100644\n--- a/modules/maestro/coordination/src/v2/tools/approval.ts\n+++ b/modules/maestro/coordination/src/v2/tools/approval.ts\n@@ -71,7 +71,15 @@ const PresentationInput = Schema.Struct({\n \n const RecordOutput = Schema.Struct({ status: Schema.String, approvalMessageID: Schema.String, text: Schema.String })\n \n-export function tools(input: { readonly services: MaestroChainTools.Services; readonly gate: MaestroToolGate.Gate; readonly verifyWorkflow: (session: NonNullable<Effect.Success<ReturnType<SessionStore.Interface[\"get\"]>>>, planRevisionID: string) => Effect.Effect<unknown, Tool.Failure> }) {\n+type ApprovalSession = NonNullable<Effect.Success<ReturnType<SessionStore.Interface[\"get\"]>>>\n+\n+export function tools(input: {\n+  readonly services: MaestroChainTools.Services\n+  readonly gate: MaestroToolGate.Gate\n+  readonly verifyWorkflow: (session: ApprovalSession, planRevisionID: string) => Effect.Effect<unknown, Tool.Failure>\n+  readonly protectWorkflow: <A, E, R>(session: ApprovalSession, planRevisionID: string,\n+    effect: Effect.Effect<A, E, R>) => Effect.Effect<A, E | Tool.Failure, R>\n+}) {\n   const services = input.services\n   return {\n     [names.present]: Tool.make({\n@@ -174,6 +182,8 @@ export function tools(input: { readonly services: MaestroChainTools.Services; re\n               return yield* new Tool.Failure({\n                 message: `Approval presentation context is stale: ${MaestroChainTools.STALE_CONTEXT_NEXT_STEP}`,\n               })\n+            // The last authenticated review read can await remote evidence. Recheck Git only after it settles.\n+            if (scopedHosted) yield* requireCurrentReview\n             if (workflowBinding)\n               yield* WorkflowGitAuthority.check(services.atlas.git, {\n                 worktree: review.artifact.worktree,\n@@ -187,7 +197,6 @@ export function tools(input: { readonly services: MaestroChainTools.Services; re\n               error.reason,\n               \"Hosted approval requires a clean checkout at the signed review's exact commit.\",\n             )))\n-            if (scopedHosted) yield* requireCurrentReview\n           })\n           const validationHash = MaestroReviewRecords.hash(validation)\n           const canonicalTaskHash = taskHash({\n@@ -204,7 +213,7 @@ export function tools(input: { readonly services: MaestroChainTools.Services; re\n             return yield* new Tool.Failure({\n               message: \"Approval presentation task hash does not match intent and durable evidence\",\n             })\n-          const presentation = yield* presentApproval(services, {\n+          const present = presentApproval(services, {\n             sessionID: context.sessionID,\n             assistantMessageID: context.assistantMessageID,\n             callID: context.toolCallID,\n@@ -227,7 +236,9 @@ export function tools(input: { readonly services: MaestroChainTools.Services; re\n               .join(\"\\n\"),\n             contextState: \"CURRENT\",\n           }, assertCurrent, scopedHosted ? review.artifact.worktree : undefined)\n-          return renderPresentation(presentation)\n+          // The publication reservation includes SQL commit and render construction, not only an earlier read.\n+          const render = present.pipe(Effect.map(renderPresentation))\n+          return yield* (workflowBinding ? input.protectWorkflow(session, plan.id, render) : render)\n         }),\n     }),\n     [names.record]: Tool.make({\ndiff --git a/modules/maestro/coordination/src/v2/tools/review.ts b/modules/maestro/coordination/src/v2/tools/review.ts\nindex a91da438f44bb08c1fb426436051c16e7ccbc2b2..a4f03bde44ecda550775adaeef4db59bd30927c9 100644\n--- a/modules/maestro/coordination/src/v2/tools/review.ts\n+++ b/modules/maestro/coordination/src/v2/tools/review.ts\n@@ -53,6 +53,7 @@ import { ReviewCardV2 } from \"../workflow/review-card\"\n import { ReviewFanoutV2 } from \"../workflow/review-fanout\"\n import { ReviewEngagementPolicyV2 } from \"../workflow/review-engagement-policy\"\n import { WorkflowReviewV2 } from \"../workflow/review\"\n+import { WorkflowSettlementV2 } from \"../workflow/settlement\"\n \n export const names = {\n   validation: \"maestro_record_validation\",\n@@ -701,9 +702,10 @@ const hostedCodeReview = Effect.fn(\"MaestroReviewTools.hostedCodeReview\")(functi\n     if (!hold || !holdsTarget(hold)) return\n     const pending = current.view.pending?.settlement\n     if (pending && (pending.assistantMessageID !== hold.assistantMessageID || !isDeepStrictEqual(pending.expected, expected))) return\n+    // The runner may record the review HOLD as a later failed assistant step. Only a later successful reply competes.\n     const reply = (yield* services.store.entries(child.id).pipe(Effect.orElseSucceed(() => [])))\n-      .findLast((entry) => entry.message.type === \"assistant\")?.message\n-    if (reply?.type !== \"assistant\" || reply.id !== hold.assistantMessageID || !reply.time.completed || reply.error) return\n+      .findLast((entry) => WorkflowSettlementV2.completedReply(entry.message))?.message\n+    if (reply?.id !== hold.assistantMessageID) return\n     return hold\n   }))\n   const holds = matching.filter((hold) => hold !== undefined)\ndiff --git a/modules/maestro/coordination/src/v2/workflow/host.ts b/modules/maestro/coordination/src/v2/workflow/host.ts\nindex cc115e72bdf4bbfcd2862f94346183c97a10e7f3..813c8b30e725b3299ee7a03c86f750d29803f164 100644\n--- a/modules/maestro/coordination/src/v2/workflow/host.ts\n+++ b/modules/maestro/coordination/src/v2/workflow/host.ts\n@@ -50,12 +50,6 @@ const CompletedDisposition = Schema.decodeUnknownOption(Schema.Struct({\n   evaluation: RelayArm.Evaluation,\n }))\n \n-function completedReply(message: SessionMessage.Message | undefined): message is SessionMessage.Assistant {\n-  return message?.type === \"assistant\" && !!message.time.completed && !message.error && !!message.finish &&\n-    ![\"tool-calls\", \"unknown\", \"error\", \"content-filter\"].includes(message.finish) &&\n-    !message.content.some((part) => part.type === \"tool\" && !part.provider?.executed)\n-}\n-\n const completedSettlement = Effect.fn(\"MaestroWorkflowHostV2.completedSettlement\")(function* (\n   relay: Relay.Interface,\n   bound: Bound,\n@@ -270,11 +264,11 @@ const layer = Layer.effect(\n                 return yield* new RelayWorkflowBinding.Held({ reason: \"WORKFLOW_CODE_REVIEW_REPLY_MISMATCH\" })\n               const entries = yield* store.entries(SessionV2.ID.make(bound.executionSessionID))\n               const original = entries.find((entry) => entry.message.id === hold.assistantMessageID)\n-              if (!original || !completedReply(original.message))\n+              if (!original || !WorkflowSettlementV2.completedReply(original.message))\n                 return yield* new RelayWorkflowBinding.Held({ reason: \"WORKFLOW_CODE_REVIEW_REPLY_MISSING\" })\n               // While this checkpoint is active, a later completed reply can compete for it. Earlier sequential replies\n               // and a completed arm's signed disposition do not participate in the open checkpoint.\n-              if (entries.some((entry) => entry.seq > original.seq && completedReply(entry.message)))\n+              if (entries.some((entry) => entry.seq > original.seq && WorkflowSettlementV2.completedReply(entry.message)))\n                 return yield* new RelayWorkflowBinding.Held({ reason: \"WORKFLOW_CODE_REVIEW_COMPETING_REPLY\" })\n             }\n             const coldReview = placement.coldReview(hold ? hold.target ?? null : undefined, hold?.challenge)\n@@ -567,7 +561,7 @@ const layer = Layer.effect(\n             if (replay && replay.assistantMessageID !== hold.assistantMessageID)\n               return yield* new RelayWorkflowBinding.Held({ reason: \"WORKFLOW_CODE_REVIEW_REPLY_MISMATCH\" })\n             const reply = (yield* store.entries(childID)).find((entry) => entry.message.id === hold.assistantMessageID)?.message\n-            if (!completedReply(reply))\n+            if (!WorkflowSettlementV2.completedReply(reply))\n               return yield* new RelayWorkflowBinding.Held({ reason: \"WORKFLOW_CODE_REVIEW_REPLY_MISSING\" })\n             if (closed) return reply\n             const evaluation = yield* settle(position, { assistantMessageID: hold.assistantMessageID, expected }, true)\ndiff --git a/modules/maestro/coordination/src/v2/workflow/receipt-custody.ts b/modules/maestro/coordination/src/v2/workflow/receipt-custody.ts\nindex f21d20f687f35b6a121bf8d2510875731570d444..4aec6a220b12e9f38894e80ef47d5dfa2df2f4a6 100644\n--- a/modules/maestro/coordination/src/v2/workflow/receipt-custody.ts\n+++ b/modules/maestro/coordination/src/v2/workflow/receipt-custody.ts\n@@ -1,11 +1,19 @@\n export * as WorkflowReceiptCustody from \"./receipt-custody\"\n \n-import { mkdir, realpath, rmdir } from \"node:fs/promises\"\n+import { closeSync, constants, fstatSync, lstatSync, mkdirSync, openSync, rmdirSync } from \"node:fs\"\n+import { realpath } from \"node:fs/promises\"\n import path from \"node:path\"\n import { Effect } from \"effect\"\n import { FSUtil } from \"@orchestra/core/fs-util\"\n import { RelayWorkflowBinding } from \"@orchestra/core/relay-workflow-binding\"\n \n+type Lease = { readonly lock: string; readonly descriptor?: number }\n+\n+// Linux keeps the directory inode pinned by its descriptor. A different holder cannot\n+// inherit that identity by replacing the directory, even after the old one is unlinked.\n+// Only a failed release in this process can populate this map. Crashed or foreign holders remain busy.\n+const failedReleases = new Map<string, number>()\n+\n /** The protected operator uses the same directory lock to publish receipts or mutate the bound checkout. */\n export function hold<A, E, R>(worktree: string, use: Effect.Effect<A, E, R>) {\n   const acquire = Effect.gen(function* () {\n@@ -18,17 +26,60 @@ export function hold<A, E, R>(worktree: string, use: Effect.Effect<A, E, R>) {\n     })\n     if (root !== process.env.ORCHESTRA_REVIEW_CI_WORKTREE || FSUtil.contains(root, directory)) return yield* unavailable\n     const lock = path.join(directory, \".workflow-custody.lock\")\n-    yield* Effect.tryPromise({\n-      try: () => mkdir(lock, { mode: 0o700 }),\n-      catch: (error) => typeof error === \"object\" && error !== null && \"code\" in error && error.code === \"EEXIST\"\n+    return yield* Effect.try({\n+      try: () => acquireLock(lock),\n+      catch: (error) => hasCode(error, \"EEXIST\")\n         ? new RelayWorkflowBinding.Held({ reason: \"WORKFLOW_HOSTED_CUSTODY_BUSY\" })\n         : unavailable,\n     })\n-    return lock\n   })\n   return Effect.acquireUseRelease(acquire, () => use,\n-    (lock) => Effect.tryPromise(() => rmdir(lock)).pipe(\n-      Effect.catch(() => Effect.logWarning(\"Could not release hosted review custody lock\", lock)),\n+    (lease) => Effect.try({ try: () => releaseLock(lease), catch: (error) => error }).pipe(\n+      Effect.catch(() => Effect.logWarning(\"Could not release hosted review custody lock\", lease.lock)),\n     ),\n   )\n }\n+\n+function acquireLock(lock: string): Lease {\n+  // Keep recovery and acquisition synchronous. Two retries in the same process\n+  // must not interleave an ownership check with removal or a subsequent mkdir.\n+  const abandoned = failedReleases.get(lock)\n+  if (abandoned !== undefined) {\n+    if (sameDirectory(lock, abandoned)) rmdirSync(lock)\n+    failedReleases.delete(lock)\n+    closeSync(abandoned)\n+  }\n+\n+  mkdirSync(lock, { mode: 0o700 })\n+  if (process.platform !== \"linux\") return { lock }\n+  try {\n+    return { lock, descriptor: openSync(lock, constants.O_RDONLY | constants.O_DIRECTORY | constants.O_NOFOLLOW) }\n+  } catch (error) {\n+    rmdirSync(lock)\n+    throw error\n+  }\n+}\n+\n+function releaseLock(lease: Lease) {\n+  const descriptor = lease.descriptor\n+  if (descriptor === undefined) return rmdirSync(lease.lock)\n+  try {\n+    if (sameDirectory(lease.lock, descriptor)) rmdirSync(lease.lock)\n+  } catch (error) {\n+    if (!hasCode(error, \"ENOENT\")) {\n+      failedReleases.set(lease.lock, descriptor)\n+      throw error\n+    }\n+  }\n+  closeSync(descriptor)\n+}\n+\n+function sameDirectory(lock: string, descriptor: number) {\n+  const opened = fstatSync(descriptor, { bigint: true })\n+  const current = lstatSync(lock, { bigint: true, throwIfNoEntry: false })\n+  return current?.isDirectory() === true && current.dev === opened.dev && current.ino === opened.ino\n+}\n+\n+function hasCode(error: unknown, code: string) {\n+  return typeof error === \"object\" && error !== null && \"code\" in error && error.code === code\n+}\ndiff --git a/modules/maestro/coordination/src/v2/workflow/relay.ts b/modules/maestro/coordination/src/v2/workflow/relay.ts\nindex 66c147f58f29334e1cfe541f240c14619a87d05c..f0ea146542b3dfa7056502005529838ec8afd2fe 100644\n--- a/modules/maestro/coordination/src/v2/workflow/relay.ts\n+++ b/modules/maestro/coordination/src/v2/workflow/relay.ts\n@@ -64,6 +64,10 @@ export const publication = Effect.fn(\"WorkflowRelayV2.publication\")(function* (\n           })\n         }),\n       ),\n+    protect: <A, E, R>(read: (store: Pick<AuthoringStore.Interface, \"get\" | \"version\" | \"documents\">) => Effect.Effect<A, E, R>) =>\n+      AuthoringStore.protect(service.paths.root, placement.projectID, read).pipe(\n+        Effect.catchDefect(() => Effect.fail(new RelayWorkflowBinding.Held({ reason: \"WORKFLOW_PUBLICATION_ACQUISITION\" }))),\n+      ),\n     use: <A, E>(read: (store: Pick<AuthoringStore.Interface, \"get\" | \"version\" | \"documents\">) => Effect.Effect<A, E>) =>\n       Effect.scoped(\n         Effect.gen(function* () {\ndiff --git a/modules/maestro/coordination/src/v2/workflow/settlement.ts b/modules/maestro/coordination/src/v2/workflow/settlement.ts\nindex 823bbc271665f0df90ee7246798f23eb5aaecb56..66b736cd1466cc8a81676b1f060df394d28b2928 100644\n--- a/modules/maestro/coordination/src/v2/workflow/settlement.ts\n+++ b/modules/maestro/coordination/src/v2/workflow/settlement.ts\n@@ -16,6 +16,7 @@ import { Relay } from \"@orchestra/core/relay\"\n import { RelayWorkflowBinding } from \"@orchestra/core/relay-workflow-binding\"\n import { ReviewBoundedFile } from \"@orchestra/core/review-toolkit/bounded-file\"\n import { ReviewRepoCI } from \"@orchestra/core/review-toolkit/repo-ci\"\n+import type { SessionMessage } from \"@orchestra/core/session/message\"\n import { ToolSafetySandbox } from \"@orchestra/core/tool-safety-sandbox\"\n import { ToolSafety } from \"@orchestra/core/tool-safety\"\n import { MaestroEvent } from \"@orchestra/schema/maestro-event\"\n@@ -30,6 +31,12 @@ import { WorkflowReviewV2 } from \"./review\"\n \n type Db = Database.Interface[\"db\"]\n \n+export function completedReply(message: SessionMessage.Message | undefined): message is SessionMessage.Assistant {\n+  return message?.type === \"assistant\" && !!message.time.completed && !message.error && !!message.finish &&\n+    ![\"tool-calls\", \"unknown\", \"error\", \"content-filter\"].includes(message.finish) &&\n+    !message.content.some((part) => part.type === \"tool\" && !part.provider?.executed)\n+}\n+\n /** What a host check found, before the arm records it under the check's own name and provenance. */\n export type Outcome = {\n   readonly status: \"pass\" | \"fail\" | \"skip\" | \"missing\" | \"acquisition-error\"\ndiff --git a/modules/relay/src/authoring/store.ts b/modules/relay/src/authoring/store.ts\nindex b11d17cd55ffa69a307130a31ab44d01ac7e477d..5d14bf877a1bb5b677112c948a79646de338ce33 100644\n--- a/modules/relay/src/authoring/store.ts\n+++ b/modules/relay/src/authoring/store.ts\n@@ -71,7 +71,7 @@ export interface Interface {\n export class Service extends Context.Service<Service, Interface>()(\"@orchestra/relay/AuthoringStore\") {}\n \n // Opens `<dataDir>/authoring.sqlite3` scoped to one workspace (WAL, foreign keys on); closing the scope closes it.\n-export const open = (dataDir: string, workspaceID: string): Effect.Effect<Interface, never, Scope.Scope> =>\n+const openStore = (dataDir: string, workspaceID: string, reserved: boolean): Effect.Effect<Interface, never, Scope.Scope> =>\n   Effect.gen(function* () {\n     // Acquire and release stay synchronous: an async step in a release is dropped when the fiber is interrupted.\n     const db = yield* Effect.acquireRelease(\n@@ -97,6 +97,11 @@ export const open = (dataDir: string, workspaceID: string): Effect.Effect<Interf\n       )\n     })\n \n+    if (reserved) yield* Effect.acquireRelease(\n+      Effect.sync(() => db.exec(\"BEGIN IMMEDIATE\")),\n+      () => Effect.sync(() => db.exec(\"ROLLBACK\")),\n+    )\n+\n     const row = <A>(table: \"documents\" | \"versions\" | \"scopes\", id: string): A => {\n       const found = db.get<{ body: string }>(`SELECT body FROM ${table} WHERE workspace=? AND id=?`, workspaceID, id)\n       return found ? JSON.parse(found.body) : AuthoringGraph.refuse(\"Resource not found\", 404, \"not-found\")\n@@ -245,6 +250,20 @@ export const open = (dataDir: string, workspaceID: string): Effect.Effect<Interf\n     } satisfies Interface\n   })\n \n+/** Opens the selected workspace; closing the caller's scope closes its connection. */\n+export const open = (dataDir: string, workspaceID: string) => openStore(dataDir, workspaceID, false)\n+\n+/**\n+ * A read-only snapshot on its own connection, with SQLite's write reservation held across asynchronous work.\n+ * Other connections cannot publish, unpublish or alter the bound version until the callback settles.\n+ */\n+export const protect = <A, E, R>(\n+  dataDir: string,\n+  workspaceID: string,\n+  read: (store: Pick<Interface, \"get\" | \"version\" | \"documents\">) => Effect.Effect<A, E, R>,\n+) => Effect.scoped(openStore(dataDir, workspaceID, true).pipe(Effect.flatMap((store) =>\n+  read({ get: store.get, version: store.version, documents: store.documents }))))\n+\n export const layer = (dataDir: string, workspaceID: string) => Layer.effect(Service, open(dataDir, workspaceID))\n \n // sha256 of the document as `json.dumps(sort_keys=True, ensure_ascii=False)` encodes it (PARITY-EXCEPTIONS W8-1).\ndiff --git a/packages/core/src/relay-workflow-binding.ts b/packages/core/src/relay-workflow-binding.ts\nindex 1c06a01eb36f3cb4f6b55cb814213986f85bc3b3..e148ff9cd5abf2ec05c25a8cdce63882b6b8a3f8 100644\n--- a/packages/core/src/relay-workflow-binding.ts\n+++ b/packages/core/src/relay-workflow-binding.ts\n@@ -33,6 +33,10 @@ export interface PublicationPort {\n   readonly use: <A, E>(\n     read: (store: Pick<AuthoringStore.Interface, \"get\" | \"version\" | \"documents\">) => Effect.Effect<A, E>,\n   ) => Effect.Effect<A, E | Held>\n+  /** Excludes authoring-store writers until the read-only callback settles; required at publication commit boundaries. */\n+  readonly protect?: <A, E, R>(\n+    read: (store: Pick<AuthoringStore.Interface, \"get\" | \"version\" | \"documents\">) => Effect.Effect<A, E, R>,\n+  ) => Effect.Effect<A, E | Held, R>\n   readonly skills: AuthoringGraph.SkillResolver\n   readonly knowledge?: (reference: AtlasKnowledge.Reference, authorSessionID: string) => Effect.Effect<AtlasKnowledge.Anchor, Held>\n   /** Host-check controls every workflow plan must end on; materialization appends them to the last work package. */\n@@ -148,6 +152,16 @@ export const revalidate = Effect.fn(\"RelayWorkflowBinding.revalidate\")(function*\n   return current\n })\n \n+/** Revalidate inside the publication's write reservation and retain it through the caller's commit or rendering. */\n+export const protect = <A, E, R>(\n+  port: PublicationPort,\n+  expected: RelayArm.WorkflowDefinition,\n+  effect: Effect.Effect<A, E, R>,\n+): Effect.Effect<A, E | Held, R> => {\n+  if (!port.protect) return Effect.fail(new Held({ reason: \"WORKFLOW_PUBLICATION_PROTECTION_UNAVAILABLE\" }))\n+  return port.protect((store) => revalidate({ ...port, use: (read) => read(store) }, expected).pipe(Effect.andThen(effect)))\n+}\n+\n /**\n  * What acquisition admits before it binds anything: a profile whose tools exist, a sprint that compiles with its skills,\n  * and no step kind the arm cannot run (`human` records `unknown-kind`). A refusal says why in words for the owner.\n"
       },
-      "positiveEvidenceRefs": [
-        "currentRuntimeQualification/officialLinuxEvidence/dedicatedHostedControl/verifiedResults/15"
-      ],
-      "laterCompletedReplyNegativeEvidenceRefs": [
-        "currentRuntimeQualification/officialLinuxEvidence/dedicatedHostedControl/verifiedResults/16"
-      ],
-      "coldReview": {
-        "rawSHA256": "bd0ac12439dfb80ed988b0c02bfa4cb7b19c7da024e563e327034db7c7404ec9",
+      "completedReplySelection": {
+        "priorCorrection": "https://github.com/gustavomhss/hugr-orchestra/blob/0cb3db52377ed5f05a3de5ac66648db95347e06a/docs/handoffs/sol-native-review/runtime-authority.json#/currentRuntimeQualification/productionRuntimeFix",
+        "currentPositiveEvidenceRefs": [
+          "currentRuntimeQualification/officialLinuxEvidence/dedicatedHostedControl/verifiedResults/17"
+        ],
+        "currentNegativeEvidenceRefs": [
+          "currentRuntimeQualification/officialLinuxEvidence/dedicatedHostedControl/verifiedResults/18"
+        ]
+      },
+      "actualStaticColdReview": {
+        "rawSHA256": "1190cc06b6deb0faced25ab5f00e35a0b01e712e9102124fd3deaec9d1bd9118",
         "actualReceipt": {
-          "schema": "independent-static-code-review-v1",
-          "verdict": "APPROVE",
-          "sourceHead": "cfd501ffedf00733e1e1cd58e0f3a4b4241b6844",
-          "sourceTree": "3b98eb388d5fab647bb0fe3ae326604623da04eb",
-          "reviewerAgent": "binding_evidence_check",
-          "scope": "Composed independent static reviews of the production fix and following fixture-only compiler acquisition. Native Standard plan review and direct owner decision remain separate.",
+          "result": "APPROVE",
+          "scope": "Independent static review of only the seven deduplicated a57 correction groups; hosted execution remains pending. Not a native Maestro verdict or owner decision.",
+          "source": "d2d6901a5d543189e0fe11e817d1ec66d079e10c",
+          "sourceTree": "d59a670cdec874a10b8506d84f9352b1ccdd85ef",
+          "base": "cfd501ffedf00733e1e1cd58e0f3a4b4241b6844",
+          "observedUTC": "2026-11-30T08:47:57.819145+00:00",
           "reviews": [
             {
-              "schema": "independent-static-code-review-v1",
-              "verdict": "APPROVE",
-              "sourceHead": "ebb3b1c2da83ec21fe7e7d7a636a179609da713b",
-              "sourceTree": "f7572bb0b44eacb5b47548387a1cacb2483812f2",
-              "baseHead": "a8f3e6b884f18d0924639602eb9d3a4970d3c54b",
-              "reviewerAgent": "binding_evidence_check",
-              "scope": "Three production files and original held Task regression controls; static review only. This is not the native Standard plan review or owner authority.",
-              "actualReviewerReport": "APPROVE cold a8f3e6b884..ebb3b1c2da. SessionStore.entries orders ascending durable seq, so findLast(completedReply) corresponds to the most recent successful reply. Shared predicate is byte-equivalent to prior host logic and reply.id == original HOLD remains required; Task/session/project/token/position/attempt/ledger/tree/challenge/digest and pending checks remain. Positive asserts actual projected HOLD failure after successful worker reply before recording and consuming real analyzer/recorder fixture approval. Negative projects a later completed reply with signed C otherwise exact and requires the specific refusal, no review/package/transition. No cycle through settlement -> review-records, and diff check clean. Linux confirmation pending.",
-              "linuxQualification": "PENDING at review time",
-              "nativeApprovalCreated": false
+              "reviewer": "binding_evidence_check",
+              "commit": "b33814b1be61e9b276082ff8c51d08df34cc8aa2",
+              "findings": [
+                "C1",
+                "C5",
+                "C6"
+              ],
+              "verdict": "APPROVE"
             },
             {
-              "baseHead": "ebb3b1c2da83ec21fe7e7d7a636a179609da713b",
-              "sourceHead": "cfd501ffedf00733e1e1cd58e0f3a4b4241b6844",
-              "verdict": "APPROVE",
-              "actualReviewerReport": "APPROVE static ebb3b1c2da..cfd501ffed, ready for Linux rerun. Four .. from the test directory resolve to repo-root node_modules/typescript, a direct pinned root dependency in both package.json and lockfile. Actions installs/restores root node_modules; Bun isolated symlink is resolved by realpath and cp makes a physical ignored fixture package, so the native scratch dependency shadow and ProbeAssets.project can resolve its declared bin/tsc. Committed root tsconfig checks the valid number-typed companion and does not include the Bun-import test. Host finish assertion requires real build-lane tsc PASS + workspaceExecuted:true and still independently requires authenticated C digest. Only fixture/test changes. Diff check clean.",
-              "scope": "Fixture/test only; production bytes identical to the preceding reviewed commit"
+              "reviewer": "binding_evidence_check",
+              "commit": "8436c2e93a21c3bb7113b578c308dad5e4588b58",
+              "findings": [
+                "C11"
+              ],
+              "verdict": "APPROVE"
+            },
+            {
+              "reviewer": "compact_return_cold",
+              "commits": [
+                "93ae9be4cfed0666637358fdf42c6dbbe8d0eb90",
+                "062a55fd41e3976356e82b2417b28e73fa13f4c9",
+                "a1f321e9a0896780d80daf0f5def11f739548710",
+                "2b845abb677c34dc0677f5e131ea2d754361c6c5",
+                "4201a7f376bde80569b36202ffb2c83ac3b4e584"
+              ],
+              "findings": [
+                "C2",
+                "C4",
+                "C22",
+                "C27",
+                "C29",
+                "C24"
+              ],
+              "verdict": "APPROVE"
             }
           ],
-          "linuxQualification": "PENDING at review time",
-          "nativeApprovalCreated": false
+          "localGuard": {
+            "command": "bun run check:guards --base origin/dev",
+            "rules": 78,
+            "changedPaths": 128,
+            "gates": 0,
+            "warnings": 1,
+            "errors": 0,
+            "warning": "Inherited packages/core/package.json jose dependency; not changed by this wave.",
+            "log": "native-finalized-runtime-guards.log"
+          },
+          "followupReviews": [
+            {
+              "reviewer": "root",
+              "commit": "2a36eba38751491e4ce7621ce202b097cd0b46c4",
+              "findings": [
+                "C4"
+              ],
+              "verdict": "APPROVE",
+              "scope": "Narrow CRLF fixture correction reviewed independently of its author; Git generated checkout preserves index identity and verifies exact raw CRLF transformation. Hosted full probe remains required.",
+              "independentOfAuthor": true,
+              "authors": [
+                "binding_evidence_check"
+              ]
+            },
+            {
+              "reviewer": "compact_return_cold",
+              "commits": [
+                "5c2af2d074fea510588f559c62378126ecd5c6a4",
+                "2a36eba38751491e4ce7621ce202b097cd0b46c4"
+              ],
+              "findings": [
+                "C4",
+                "C24",
+                "C11",
+                "C5",
+                "C6",
+                "C2"
+              ],
+              "verdict": "APPROVE",
+              "scope": "Narrow type compatibility and CRLF checkout corrections only. Actual hosted tests and native verdict still required.",
+              "independentOfAuthor": true,
+              "authors": [
+                "root",
+                "binding_evidence_check"
+              ]
+            },
+            {
+              "reviewer": "compact_return_cold",
+              "authors": [
+                "root"
+              ],
+              "independentOfAuthor": true,
+              "commit": "7100026405485d6e5c90809ecc74205a4fa0d570",
+              "findings": [
+                "C1",
+                "C11"
+              ],
+              "verdict": "APPROVE",
+              "scope": "Only fixture data directory creation and exact three authenticated lookups assertion; no production changes. Hosted confirmation pending."
+            },
+            {
+              "reviewer": "compact_return_cold",
+              "authors": [
+                "root"
+              ],
+              "independentOfAuthor": true,
+              "commit": "d2d6901a5d543189e0fe11e817d1ec66d079e10c",
+              "findings": [
+                "C1"
+              ],
+              "verdict": "APPROVE",
+              "scope": "Reviewed the entire hosted approval exercise after distinguishing two lookups on changed source context from three on Atlas-only dirty worktree. Error, receipt, durable event and replay oracles remain strict. No production changes."
+            }
+          ],
+          "integrationParity": [
+            {
+              "reviewedCommit": "b33814b1be61e9b276082ff8c51d08df34cc8aa2",
+              "integratedCommit": "b9caea4e382e0b52775c93f5a46b5825b83697e0",
+              "identicalFullBinaryDiff": true,
+              "diffSHA256": "752e7c2a2ecc727900c56c3e0bdfca548d8166cd842d47ef111ba706f53427b6",
+              "diffBytes": 25273
+            },
+            {
+              "reviewedCommit": "93ae9be4cfed0666637358fdf42c6dbbe8d0eb90",
+              "integratedCommit": "e9d481d5f5ee10c911eaa28e014100b40bed321b",
+              "identicalFullBinaryDiff": true,
+              "diffSHA256": "37f11b745ae50b3856dd580db35af2e09ffb6fdc3f32ed2dcaa65e2cde93ee04",
+              "diffBytes": 13945
+            },
+            {
+              "reviewedCommit": "062a55fd41e3976356e82b2417b28e73fa13f4c9",
+              "integratedCommit": "195e03085331c211fd8b8a2bb33cfc00fbb05b59",
+              "identicalFullBinaryDiff": true,
+              "diffSHA256": "5637c5b27d71050b8172c9aee51bdf6780ecaebe858462bad44207bc3f082774",
+              "diffBytes": 2819
+            },
+            {
+              "reviewedCommit": "a1f321e9a0896780d80daf0f5def11f739548710",
+              "integratedCommit": "d142c4839c39566455823315144c0302aceaa18d",
+              "identicalFullBinaryDiff": true,
+              "diffSHA256": "075f5f91c575ee883304259a400bef74f665994e08f8d2ad84258003c39a917c",
+              "diffBytes": 3884
+            },
+            {
+              "reviewedCommit": "2b845abb677c34dc0677f5e131ea2d754361c6c5",
+              "integratedCommit": "3be3a042c624afd0fb6d1056d283276ae6ec7037",
+              "identicalFullBinaryDiff": true,
+              "diffSHA256": "7db62018c6d6bec133070dfcf6299f15019d4dbf8333c79feaa9045a61e5885f",
+              "diffBytes": 10964
+            },
+            {
+              "reviewedCommit": "8436c2e93a21c3bb7113b578c308dad5e4588b58",
+              "integratedCommit": "1689e8a456ebf673429de55bc97c45b431431826",
+              "identicalFullBinaryDiff": true,
+              "diffSHA256": "45ee8834aa28e8cd22ef198f4b2bb874a7cffda22f3b278218eb0c33e3286874",
+              "diffBytes": 74251
+            },
+            {
+              "reviewedCommit": "4201a7f376bde80569b36202ffb2c83ac3b4e584",
+              "integratedCommit": "86ac4403fb2ce0afe41d6e5730936240f1c44ecb",
+              "identicalFullBinaryDiff": true,
+              "diffSHA256": "4500d1aab532d2c84c432dff8a556faebf8d4b036e7bf1f821344d6db2210bc4",
+              "diffBytes": 7488
+            },
+            {
+              "reviewedCommit": "2a36eba38751491e4ce7621ce202b097cd0b46c4",
+              "integratedCommit": "4ed9273fb0e6c19639d78a0d1b081e7169796335",
+              "identicalFullBinaryDiff": true,
+              "diffSHA256": "987e6e30ae53d1eec4865bf87e4f897a3ee3f50dc20c35df0f5a2ad8b01d9b52",
+              "diffBytes": 4689
+            }
+          ]
         },
-        "scope": "independent runtime-source review; not native plan APPROVE or owner approval"
-      },
-      "scope": "Actual production correction. C15 is a separate fixture/operator gate correction with no production-runtime change. No unchanged-production or productionSourceParity claim is made."
+        "scope": "Exact runtime source review; native plan APPROVE and owner approval remain separate."
+      }
     },
-    "scope": "One exact installed and tested source head/tree. Hosted synthetic controls qualify the stated native boundaries; real C diagnostic, worker execution, product judge, actual landing Atlas closure and owner approval remain separately required.",
+    "scope": "Exact installed and tested source. Hosted synthetic authority proves the listed native boundaries; live C, semantic product judge, exact landed Atlas closure and direct same-Session owner approval are still required.",
     "officialLinuxEvidence": {
-      "runtime": "cfd501ffedf00733e1e1cd58e0f3a4b4241b6844",
-      "sourceTree": "3b98eb388d5fab647bb0fe3ae326604623da04eb",
-      "testedSourceSHA": "cfd501ffedf00733e1e1cd58e0f3a4b4241b6844",
+      "runtime": "d2d6901a5d543189e0fe11e817d1ec66d079e10c",
+      "sourceTree": "d59a670cdec874a10b8506d84f9352b1ccdd85ef",
+      "testedSourceSHA": "d2d6901a5d543189e0fe11e817d1ec66d079e10c",
       "focused": [],
       "typecheck": {
-        "run": 46371024401,
-        "job": 141687629312,
+        "run": 46384801737,
+        "job": 141732336288,
         "attempt": 1,
-        "head": "cfd501ffedf00733e1e1cd58e0f3a4b4241b6844",
+        "head": "d2d6901a5d543189e0fe11e817d1ec66d079e10c",
         "conclusion": "success",
         "workflow": ".github/workflows/typecheck.yml",
-        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46371024401/job/141687629312",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46384801737/job/141732336288",
         "labels": [
           "ubuntu-latest"
         ]
       },
       "nativeActions": [
-        46371027377,
-        141687633307
+        46384816943,
+        141732379002
       ],
       "dedicatedHostedControl": {
-        "run": 46371027377,
-        "job": 141687633307,
+        "run": 46384816943,
+        "job": 141732379002,
         "attempt": 1,
-        "head": "9c48c0375b59bf5661c2a094b905e4ee94929bc4",
+        "head": "16daae49692d979e44910018b8f5bee226a2db98",
         "conclusion": "success",
         "workflow": ".github/workflows/sol-native-task-qualification.yml",
-        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46371027377/job/141687633307",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46384816943/job/141732379002",
         "labels": [
           "ubuntu-24.04"
         ],
-        "source": "cfd501ffedf00733e1e1cd58e0f3a4b4241b6844",
-        "installedRuntime": "cfd501ffedf00733e1e1cd58e0f3a4b4241b6844",
-        "qualificationWorkflowSHA256": "b0cc8d2eadcb50256329d2a602da48b16002f14df7d339f6eec620725fa79177",
+        "source": "d2d6901a5d543189e0fe11e817d1ec66d079e10c",
+        "installedRuntime": "d2d6901a5d543189e0fe11e817d1ec66d079e10c",
+        "qualificationWorkflowSHA256": "08c508203869a16698a1901da7b24fc87d2fcdac2262491eeed9cc901ab05422",
         "executedInputArtifact": "sol-native-executed-inputs",
         "verifiedResults": [
-          "(pass) hosted Task preserves the held reply across invalid evidence and settles exactly once with valid C [46872.59ms]",
-          "(pass) a second native hold on the same tree rejects the first hold's signed C [13829.39ms]",
-          "(pass) withdrawing retained JUnit before custody prevents the first durable package proof [5467.48ms]",
-          "(pass) valid hosted package reaches Relay but a failing repo guard suppresses its blocking judge [5853.05ms]",
-          "(pass) failing TUI typecheck suppresses the hosted blocking judge even when the following guard passes [6039.94ms]",
-          "(pass) hosted Task refuses another completed reply at its active checkpoint even with valid C [4480.87ms]",
-          "(pass) a signed C withdrawn by the end of the guard run holds before the blocking judge [5986.19ms]",
-          "(pass) a code APPROVE superseded by the end of the guard run holds before the blocking judge [5992.07ms]",
-          "(pass) withdrawing the exact retained JUnit at guard completion holds before the blocking judge [5967.42ms]",
-          "(pass) a valid replacement C and code approval cannot use the original package proof at the judge [6097.25ms]",
-          "(pass) the published guard using pinned rules reaches the hosted Task judge [6328.06ms]",
-          "(pass) a pinned rules-tree read failure bootstraps with exit zero and holds the hosted Task before judgment [5681.01ms]",
-          "(pass) the final hosted judge refuses literal Git order drift even when the diff order is identical [6110.19ms]",
-          "(pass) the native terminal gate reruns the accepted published prepare command before judging [12953.03ms]",
-          "(pass) a valid C and APPROVE replaced after the successful published prepare rerun hold before the judge [6449.65ms]",
-          "(pass) a native Standard code review records authenticated C and resumes the original held Task [9737.79ms]",
-          "(pass) native code review rejects a later completed assistant instead of the held reply [3274.44ms]",
-          "(pass) withdrawing the exact retained JUnit after the successful published prepare rerun holds before the judge [6572.63ms]",
+          "PASS: the six-argument SOL materialization driver forces the controls and rejects incomplete receipts.",
+          "{\"result\": \"RAW_WORKTREE_BLOBS_REFUSED_BEFORE_STORE_ACCESS\", \"scope\": \"disposable-hosted-checkout-only\", \"runtimeHead\": \"d2d6901a5d543189e0fe11e817d1ec66d079e10c\", \"caseHead\": \"0cb3db52377ed5f05a3de5ac66648db95347e06a\", \"caseTree\": \"7641b0075e234c2d7f3713d7675e675dfc8edf38\", \"guardBase\": \"d9785b747627c52e97b7647e94872973fb840c80\", \"driverSHA256\": \"aba1572ca9483ea3b4554eb618dd80cbfaf06b779e487d6284357ab1f5bcd6ac\", \"verifierSHA256\": \"0b08618e7b7461c64edaf404518c5ef5613fe1c0073feb1bc9442f0675315679\", \"controls\": [{\"path\": \"packages/tui/src/util/error.ts\", \"trackedBlob\": \"e1efeec56ffc06ecfadfd902911f1a42d6de13fd\", \"normalizedWorkingBlob\": \"e1efeec56ffc06ecfadfd902911f1a42d6de13fd\", \"rawWorkingBlob\": \"213884d864237fa725d312963d3593e5a4c49c6f\", \"gitCliStatusClean\": true, \"verifierExit\": 1, \"verifierRefusal\": \"The checkout does not contain the original file bytes\", \"missingStoresUncreated\": [\"authoring\", \"native\"]}, {\"path\": \"packages/tui/test/util/error.test.ts\", \"trackedBlob\": \"58d6e3c06a221e6ff4cdde12e36c7f2bdaa92e17\", \"normalizedWorkingBlob\": \"58d6e3c06a221e6ff4cdde12e36c7f2bdaa92e17\", \"rawWorkingBlob\": \"05a818d1bed749f3f65d6e72e2e00de5d0b76431\", \"gitCliStatusClean\": true, \"verifierExit\": 1, \"verifierRefusal\": \"The checkout does not contain the original file bytes\", \"missingStoresUncreated\": [\"authoring\", \"native\"]}], \"actions\": {\"run\": \"46384816943\", \"job\": \"141732379002\", \"attempt\": \"1\"}}",
+          "(pass) hosted Task preserves the held reply across invalid evidence and settles exactly once with valid C [33746.58ms]",
+          "(pass) a second native hold on the same tree rejects the first hold's signed C [9556.19ms]",
+          "(pass) withdrawing retained JUnit before custody prevents the first durable package proof [3773.58ms]",
+          "(pass) valid hosted package reaches Relay but a failing repo guard suppresses its blocking judge [4122.72ms]",
+          "(pass) failing TUI typecheck suppresses the hosted blocking judge even when the following guard passes [4145.35ms]",
+          "(pass) hosted Task refuses another completed reply at its active checkpoint even with valid C [3248.48ms]",
+          "(pass) a signed C withdrawn by the end of the guard run holds before the blocking judge [4445.53ms]",
+          "(pass) a code APPROVE superseded by the end of the guard run holds before the blocking judge [4173.11ms]",
+          "(pass) withdrawing the exact retained JUnit at guard completion holds before the blocking judge [4152.40ms]",
+          "(pass) a valid replacement C and code approval cannot use the original package proof at the judge [4174.89ms]",
+          "(pass) the published guard using pinned rules reaches the hosted Task judge and appended checks run once in order [4526.42ms]",
+          "(pass) a pinned rules-tree read failure bootstraps with exit zero and holds the hosted Task before judgment [4229.88ms]",
+          "(pass) the final hosted judge refuses literal Git order drift even when the diff order is identical [4192.54ms]",
+          "(pass) the native terminal gate reruns the accepted published prepare command before judging [9125.06ms]",
+          "(pass) a valid C and APPROVE replaced after the successful published prepare rerun hold before the judge [4879.96ms]",
+          "(pass) a native Standard code review records authenticated C and resumes the original held Task [7306.80ms]",
+          "(pass) native code review rejects a later completed assistant instead of the held reply [2357.47ms]",
+          "(pass) withdrawing the exact retained JUnit after the successful published prepare rerun holds before the judge [4673.12ms]",
           " 18 pass",
           " 0 fail",
-          " 1075 expect() calls",
-          "(pass) native approval fences hosted evidence and same-output Git order drift at presentation [2830.28ms]",
-          "(pass) native approval revalidates the real bound publication before first presentation and replay [572.30ms]",
-          "(pass) native approval isolates the immutable card pin from an agreeing signed payload, PASS 06 and Standard APPROVE [284.27ms]",
-          "(pass) native approval presents and replays when the alternate card pin matches all alternate evidence [373.13ms]",
-          "(pass) hosted approval requires the Standard plan review and exact validated work card at presentation and replay [665.99ms]",
-          "(pass) synthetic SOL Atlas closure binds exact qualified source, test and helper blobs at the landing [833.42ms]",
-          "(pass) hosted code review requires its exact authorized native hold before Lucy fans out [846.32ms]",
-          "(pass) registered plan APPROVE then code FIX_FIRST keeps the host round when the prior card is forged or absent [2276.18ms]",
-          "(pass) a Standard round rejects both hosted proof rotation and a recording-time validation pin mismatch [2539.43ms]",
-          "(pass) hosted plan proof pins the durable exact payload and reuses only matching status evidence [0.23ms]",
-          "(pass) strict hosted proof requires one exact work-card line and one matching durable row [0.25ms]",
-          " 11 pass",
+          " 1089 expect() calls",
+          "(pass) registered native workflow discovery exposes all six SOL parameters from the exact published checklist commands [229.42ms]",
+          "(pass) native approval replays after a failed custody release and preserves a foreign lock [369.44ms]",
+          "(pass) native approval fences hosted evidence and same-output Git order drift at presentation [1507.58ms]",
+          "(pass) native approval revalidates the real bound publication before first presentation and replay [317.19ms]",
+          "(pass) native approval isolates the immutable card pin from an agreeing signed payload, PASS 06 and Standard APPROVE [159.22ms]",
+          "(pass) native approval presents and replays when the alternate card pin matches all alternate evidence [219.20ms]",
+          "(pass) native approval refuses publication withdrawal after its early workflow read at first use and replay [353.26ms]",
+          "(pass) native approval excludes SQLite publication writers through the final transaction and render at first use and replay [308.21ms]",
+          "(pass) hosted approval requires the Standard plan review and exact validated work card at presentation and replay [391.51ms]",
+          "(pass) synthetic SOL Atlas closure binds exact qualified source, test and helper blobs at the landing [468.92ms]",
+          "(pass) hosted code review requires its exact authorized native hold before Lucy fans out [493.01ms]",
+          "(pass) registered plan APPROVE then code FIX_FIRST keeps the host round when the prior card is forged or absent [1299.20ms]",
+          "(pass) a Standard round rejects both hosted proof rotation and a recording-time validation pin mismatch [1363.48ms]",
+          "(pass) hosted plan proof pins the durable exact payload and reuses only matching status evidence [4.26ms]",
+          "(pass) strict hosted proof requires one exact work-card line and one matching durable row [0.17ms]",
+          " 15 pass",
           " 0 fail",
-          " 435 expect() calls",
-          "(pass) all-gates > advances through every gate under one lock and completes [57.47ms]",
-          "(pass) all-gates > stops at the first gate that does not pass, with that gate's block [17.47ms]",
-          "(pass) hosted command fence > skips the judge when the guard pin is missing [8.79ms]",
-          "(pass) hosted command fence > still runs the judge when the fence is omitted [11.54ms]",
-          "(pass) hosted command fence > runs the judge after the pinned guard passes [9.70ms]",
-          "(pass) hosted repo guards rule source > blocks the hosted judge on a successful bootstrap with the notice outside the feedback tail [76.84ms]",
-          "(pass) hosted repo guards rule source > allows the hosted judge when the successful report uses pinned rules [77.79ms]",
-          "(pass) hosted repo guards rule source > preserves ordinary Relay bootstrap behavior [76.68ms]",
-          "(pass) hosted repo guards rule source > blocks the hosted judge when the pinned rules report is truncated [96.71ms]",
-          "(pass) hosted repo guards rule source > blocks the hosted judge on empty stdout even when the command exits zero [39.81ms]",
-          "(pass) hosted command regression fence > fences the judge after a failing prepare rerun [35.43ms]",
-          "(pass) hosted command regression fence > fences the judge when the prepare rerun cannot start [34.37ms]",
-          "(pass) hosted command regression fence > runs the judge after the prepare rerun passes [30.93ms]",
-          "(pass) hosted command regression fence > keeps the ordinary judge-before-rerun execution order [27.18ms]",
-          "(pass) host_check controls > a registered check grades its control in declared order and records its provenance [9.37ms]",
-          "(pass) host_check controls > fail never passes [5.83ms]",
-          "(pass) host_check controls > skip never passes [14.22ms]",
-          "(pass) host_check controls > missing never passes [8.04ms]",
-          "(pass) host_check controls > acquisition-error never passes [5.45ms]",
-          "(pass) host_check controls > a defect never passes [5.36ms]",
-          "(pass) host_check controls > an answer out of contract never passes [7.18ms]",
-          "(pass) host_check controls > an unbound check fails closed, has no capture result and leaves the capture incomplete [5.64ms]",
-          "(pass) host_check controls > a check that does not answer within 60 seconds is an acquisition error [10.59ms]",
-          "(pass) host_check re-runs and audit (WP18) > an accepted host check is re-run when a later evaluation grades the next gate, once per evaluation [18.59ms]",
-          "(pass) host_check re-runs and audit (WP18) > relay verify takes a host check's name as its oracle, and problems reads its records [21.16ms]",
-          "(pass) revision guard > a HEAD that moves during the checks is revision-drift and records no round or disposition [20.19ms]",
-          "(pass) revision guard > a stable HEAD binds the arm's own provenance to it [15.66ms]",
-          "(pass) revision guard > a workdir with no readable HEAD fails closed before any check [7.62ms]",
-          "(pass) observe > runs after the checks and before the round and the disposition are recorded [4.48ms]",
-          "(pass) observe > an observer that fails stops the evaluation before anything is recorded [2.83ms]",
-          "(pass) Maestro conditions (§9) > 1: a spent budget holds with the parked code, the failing checks and the instruction not to dispatch [10.65ms]",
-          "(pass) Maestro conditions (§9) > 2: only a release with a reason resumes a parked arm; the world passing never does [22.16ms]",
-          "(pass) Maestro conditions (§9) > 3: a dispatch on a parked token holds at once with the failing list and never runs a check [13.08ms]",
-          "(pass) Maestro conditions (§9) > 4: the budget is per gate, 0 parks on the first failure, and a release resets that gate only [45.54ms]",
-          "(pass) arm boundaries > a second evaluation of an arm already being evaluated is busy and changes nothing [4.38ms]",
-          "(pass) arm boundaries > WP6-4: an arm whose meta.json the strict loader refuses is a defect before anything is charged [1.74ms]",
-          "(pass) arm boundaries > WP6-4: a sprint with duplicate keys or a workdir that is not a directory is a defect [5.90ms]",
-          "(pass) arm boundaries > WP6-5: a record that cannot be appended stops the evaluation instead of being skipped [10.90ms]",
-          "(pass) counters and re-runs > WP6-7: an earlier control whose re-run cannot start is a regression, not a pass [11.67ms]",
-          "(pass) counters and re-runs > WP6-8: a retry counter that is not a number is a defect; an empty one counts from 0 against the budget [10.89ms]",
-          "(pass) transcript > WP6-6: a count jq could not have summed as an integer, or a row that is not JSON, leaves the cost absent [0.90ms]",
-          "(pass) transcript > a final row without LF is charged but not counted, so it is charged again once complete [0.16ms]",
-          "(pass) transcript > the claim in \"{\\\"content\\\":\\\"stuck\\\\nRELAY-BLOCKED:  the key is missing  \\\"}\" is \"the key is missing\" [0.34ms]",
-          "(pass) transcript > the claim in \"RELAY-BLOCKED: one\\nRELAY-BLOCKED: two\\n\" is \"two\" [0.03ms]",
-          "(pass) transcript > the claim in \"RELAY-BLOCKED:   \\n\" is  [0.01ms]",
+          " 550 expect() calls",
+          "(pass) all-gates > advances through every gate under one lock and completes [39.57ms]",
+          "(pass) all-gates > stops at the first gate that does not pass, with that gate's block [11.16ms]",
+          "(pass) hosted command fence > skips the judge when the guard pin is missing [7.58ms]",
+          "(pass) hosted command fence > still runs the judge when the fence is omitted [6.24ms]",
+          "(pass) hosted command fence > runs the judge after the pinned guard passes [5.46ms]",
+          "(pass) hosted repo guards rule source > blocks the hosted judge on a successful bootstrap with the notice outside the feedback tail [58.69ms]",
+          "(pass) hosted repo guards rule source > allows the hosted judge when the successful report uses pinned rules [58.46ms]",
+          "(pass) hosted repo guards rule source > preserves ordinary Relay bootstrap behavior [54.49ms]",
+          "(pass) hosted repo guards rule source > blocks the hosted judge when the pinned rules report is truncated [70.59ms]",
+          "(pass) hosted repo guards rule source > blocks the hosted judge on empty stdout even when the command exits zero [28.32ms]",
+          "(pass) hosted command regression fence > fences the judge after a failing prepare rerun [23.40ms]",
+          "(pass) hosted command regression fence > fences the judge when the prepare rerun cannot start [24.04ms]",
+          "(pass) hosted command regression fence > runs the judge after the prepare rerun passes [20.58ms]",
+          "(pass) hosted command regression fence > keeps the ordinary judge-before-rerun execution order [20.09ms]",
+          "(pass) host_check controls > a registered check grades its control in declared order and records its provenance [4.58ms]",
+          "(pass) host_check controls > fail never passes [3.68ms]",
+          "(pass) host_check controls > skip never passes [3.89ms]",
+          "(pass) host_check controls > missing never passes [9.99ms]",
+          "(pass) host_check controls > acquisition-error never passes [3.53ms]",
+          "(pass) host_check controls > a defect never passes [5.42ms]",
+          "(pass) host_check controls > an answer out of contract never passes [3.75ms]",
+          "(pass) host_check controls > an unbound check fails closed, has no capture result and leaves the capture incomplete [3.44ms]",
+          "(pass) host_check controls > a check that does not answer within 60 seconds is an acquisition error [4.98ms]",
+          "(pass) host_check re-runs and audit (WP18) > an accepted host check is re-run when a later evaluation grades the next gate, once per evaluation [11.96ms]",
+          "(pass) host_check re-runs and audit (WP18) > relay verify takes a host check's name as its oracle, and problems reads its records [15.40ms]",
+          "(pass) revision guard > a HEAD that moves during the checks is revision-drift and records no round or disposition [14.90ms]",
+          "(pass) revision guard > a stable HEAD binds the arm's own provenance to it [12.22ms]",
+          "(pass) revision guard > a workdir with no readable HEAD fails closed before any check [3.11ms]",
+          "(pass) observe > runs after the checks and before the round and the disposition are recorded [2.74ms]",
+          "(pass) observe > an observer that fails stops the evaluation before anything is recorded [1.88ms]",
+          "(pass) Maestro conditions (§9) > 1: a spent budget holds with the parked code, the failing checks and the instruction not to dispatch [8.15ms]",
+          "(pass) Maestro conditions (§9) > 2: only a release with a reason resumes a parked arm; the world passing never does [9.75ms]",
+          "(pass) Maestro conditions (§9) > 3: a dispatch on a parked token holds at once with the failing list and never runs a check [13.00ms]",
+          "(pass) Maestro conditions (§9) > 4: the budget is per gate, 0 parks on the first failure, and a release resets that gate only [25.45ms]",
+          "(pass) arm boundaries > a second evaluation of an arm already being evaluated is busy and changes nothing [2.66ms]",
+          "(pass) arm boundaries > WP6-4: an arm whose meta.json the strict loader refuses is a defect before anything is charged [1.20ms]",
+          "(pass) arm boundaries > WP6-4: a sprint with duplicate keys or a workdir that is not a directory is a defect [1.99ms]",
+          "(pass) arm boundaries > WP6-5: a record that cannot be appended stops the evaluation instead of being skipped [3.53ms]",
+          "(pass) counters and re-runs > WP6-7: an earlier control whose re-run cannot start is a regression, not a pass [12.73ms]",
+          "(pass) counters and re-runs > WP6-8: a retry counter that is not a number is a defect; an empty one counts from 0 against the budget [5.58ms]",
+          "(pass) transcript > WP6-6: a count jq could not have summed as an integer, or a row that is not JSON, leaves the cost absent [0.59ms]",
+          "(pass) transcript > a final row without LF is charged but not counted, so it is charged again once complete [0.07ms]",
+          "(pass) transcript > the claim in \"{\\\"content\\\":\\\"stuck\\\\nRELAY-BLOCKED:  the key is missing  \\\"}\" is \"the key is missing\" [0.21ms]",
+          "(pass) transcript > the claim in \"RELAY-BLOCKED: one\\nRELAY-BLOCKED: two\\n\" is \"two\" [0.01ms]",
+          "(pass) transcript > the claim in \"RELAY-BLOCKED:   \\n\" is ",
           " 45 pass",
           " 0 fail",
           " 176 expect() calls",
-          "(pass) the installed Orchestra judge sends the exact SOL ballot and requires its context [175.24ms]",
+          "(pass) the installed Orchestra judge sends the exact SOL ballot and requires its context [112.60ms]",
           " 1 pass",
           " 0 fail",
           " 32 expect() calls"
         ],
         "executedCheckoutRef": "runtime-authority.json#/currentRuntimeQualification/executedQualificationInputs/checkout"
       },
-      "nativeActionsWorkflowSHA": "9c48c0375b59bf5661c2a094b905e4ee94929bc4",
-      "scope": "Exact source-qualified runtime, 75 hosted synthetic controls and read-only baseline diagnostic. Live candidate execution, semantic product judge and owner approval remain pending.",
+      "nativeActionsWorkflowSHA": "16daae49692d979e44910018b8f5bee226a2db98",
+      "scope": "Exact source-qualified runtime, 79 hosted synthetic controls and read-only baseline diagnostic. Live candidate execution, semantic product judge and owner approval remain pending.",
       "exactDiagnosticBaseline": {
-        "source": "cfd501ffedf00733e1e1cd58e0f3a4b4241b6844",
-        "installedRuntime": "cfd501ffedf00733e1e1cd58e0f3a4b4241b6844",
+        "source": "d2d6901a5d543189e0fe11e817d1ec66d079e10c",
+        "installedRuntime": "d2d6901a5d543189e0fe11e817d1ec66d079e10c",
         "scriptSHA256": "d3975c8174825a06dcfe00cea1f81f50d2985383a2ccac37baad54cc27650906",
         "baselineHead": "80bafc4dfdd0188852ce7aeb69b657fb86fd8330",
         "baselineTree": "0f3a164b878a5608f6353527c7042ae5f775f3c1",
-        "run": 46371027377,
-        "job": 141687633307,
+        "run": 46384816943,
+        "job": 141732379002,
         "attempt": 1,
         "verifiedResults": [
-          "Pinned diagnostic runtime cfd501ffedf00733e1e1cd58e0f3a4b4241b6844 script d3975c8174825a06dcfe00cea1f81f50d2985383a2ccac37baad54cc27650906 run 46371027377 job 141687633307 attempt 1",
-          "SOL diagnostics mode=baseline run=46371027377 attempt=1 job=qualify head=80bafc4dfdd0188852ce7aeb69b657fb86fd8330 tree=0f3a164b878a5608f6353527c7042ae5f775f3c1 source=e1efeec56ffc06ecfadfd902911f1a42d6de13fd helper=495927463b2855662ee516ca7c9a63c341d2ad25 test=58d6e3c06a221e6ff4cdde12e36c7f2bdaa92e17 bun=1.3.14",
+          "PASS: the six-argument SOL materialization driver forces the controls and rejects incomplete receipts.",
+          "Pinned diagnostic runtime d2d6901a5d543189e0fe11e817d1ec66d079e10c script d3975c8174825a06dcfe00cea1f81f50d2985383a2ccac37baad54cc27650906 run 46384816943 job 141732379002 attempt 1",
+          "SOL diagnostics mode=baseline run=46384816943 attempt=1 job=qualify head=80bafc4dfdd0188852ce7aeb69b657fb86fd8330 tree=0f3a164b878a5608f6353527c7042ae5f775f3c1 source=e1efeec56ffc06ecfadfd902911f1a42d6de13fd helper=495927463b2855662ee516ca7c9a63c341d2ad25 test=58d6e3c06a221e6ff4cdde12e36c7f2bdaa92e17 bun=1.3.14",
           "PASS C56: read-only sandbox refused an append to tracked package.json with EROFS",
           "PASS C17: top-level explicit message wins with zero coercions",
           "PASS: nested explicit message wins with zero coercions and custom coercion remains a fallback",
@@ -485,31 +712,59 @@
       },
       "executedQualificationInputsRef": "runtime-authority.json#/currentRuntimeQualification/executedQualificationInputs"
     },
+    "earlierControlsReverified": {
+      "C3": [
+        "currentRuntimeQualification/officialLinuxEvidence/dedicatedHostedControl/verifiedResults/26"
+      ],
+      "C4": [
+        "currentRuntimeQualification/officialLinuxEvidence/dedicatedHostedControl/verifiedResults/27",
+        "currentRuntimeQualification/officialLinuxEvidence/dedicatedHostedControl/verifiedResults/28"
+      ],
+      "C26": [
+        "currentRuntimeQualification/officialLinuxEvidence/dedicatedHostedControl/verifiedResults/16",
+        "currentRuntimeQualification/officialLinuxEvidence/dedicatedHostedControl/verifiedResults/19"
+      ],
+      "C12": [
+        "currentRuntimeQualification/officialLinuxEvidence/dedicatedHostedControl/verifiedResults/17"
+      ],
+      "C15": [
+        "currentRuntimeQualification/officialLinuxEvidence/dedicatedHostedControl/verifiedResults/32"
+      ],
+      "C9": [
+        "currentRuntimeQualification/officialLinuxEvidence/exactDiagnosticBaseline/verifiedResults/7"
+      ],
+      "C43": [
+        "currentRuntimeQualification/officialLinuxEvidence/exactDiagnosticBaseline/verifiedResults/8"
+      ],
+      "C56": [
+        "currentRuntimeQualification/officialLinuxEvidence/exactDiagnosticBaseline/verifiedResults/3"
+      ]
+    },
     "executedQualificationInputs": {
       "checkout": {
         "schema": "sol-native-executed-checkout-v1",
         "repository": "gustavomhss/hugr-orchestra",
-        "run": 46371027377,
-        "job": 141687633307,
+        "run": 46384816943,
+        "job": 141732379002,
         "attempt": 1,
-        "runnerName": "GitHub Actions 1000084855",
-        "runtimeHead": "cfd501ffedf00733e1e1cd58e0f3a4b4241b6844",
-        "runtimeTree": "3b98eb388d5fab647bb0fe3ae326604623da04eb",
+        "runnerName": "GitHub Actions 1000084871",
+        "runtimeHead": "d2d6901a5d543189e0fe11e817d1ec66d079e10c",
+        "runtimeTree": "d59a670cdec874a10b8506d84f9352b1ccdd85ef",
         "cleanCheckout": true,
         "rawTrackedBlobParity": true,
-        "trackedBlobCount": 16493,
-        "trackedBytes": 174974067,
+        "trackedBlobCount": 16499,
+        "trackedBytes": 175078865,
         "gitlinks": [],
-        "trackedManifestSHA256": "7cf61e87365dd672156be5696fceda2cca74fb92bfc4bda55c0306ef4fe111e0",
+        "trackedManifestSHA256": "99ccd14b6ea694eef938f34606ae5c94ec1c6f70bf2a772598239c55ccbc85b4",
         "workflowPath": ".github/workflows/sol-native-task-qualification.yml",
-        "workflowHead": "9c48c0375b59bf5661c2a094b905e4ee94929bc4",
+        "workflowHead": "16daae49692d979e44910018b8f5bee226a2db98",
         "workflowRef": "gustavomhss/hugr-orchestra/.github/workflows/sol-native-task-qualification.yml@refs/heads/sol-host-probe",
-        "workflowSHA256": "b0cc8d2eadcb50256329d2a602da48b16002f14df7d339f6eec620725fa79177"
+        "workflowSHA256": "08c508203869a16698a1901da7b24fc87d2fcdac2262491eeed9cc901ab05422"
       },
-      "checkoutRawSHA256": "44b9e880a2320d9708517d3bf0148af5cb337e75d056693a23fce7512c61aea9",
-      "workflowRawSHA256": "b0cc8d2eadcb50256329d2a602da48b16002f14df7d339f6eec620725fa79177",
-      "executedWorkflowBytes": "name: SOL native hosted Task qualification\non:\n  push:\n    branches: [sol-host-probe]\n    paths: [.github/workflows/sol-native-task-qualification.yml]\n\npermissions:\n  contents: read\n  actions: read\n\njobs:\n  qualify:\n    if: github.repository == 'gustavomhss/hugr-orchestra' && github.actor == 'gustavomhss' && github.triggering_actor == 'gustavomhss'\n    runs-on: ubuntu-24.04\n    timeout-minutes: 22\n    env:\n      ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: strict\n      ORCHESTRA_OMNI_CONTROL: declared\n      GIT_OPTIONAL_LOCKS: 0\n      ORCHESTRA_REVIEW_CI_REPOSITORY: ${{ github.repository }}\n    steps:\n      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5\n        with:\n          ref: cfd501ffedf00733e1e1cd58e0f3a4b4241b6844\n          fetch-depth: 0\n          persist-credentials: false\n      - uses: ./.github/actions/setup-bun\n      - uses: ./.github/actions/omni-binaries\n      - uses: ./.github/actions/ripgrep\n      - name: Install Linux sandbox dependencies\n        run: |\n          set -euo pipefail\n          sudo apt-get -o Acquire::Retries=3 update -qq\n          sudo apt-get -o Acquire::Retries=3 install -y -qq bubblewrap socat\n          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0\n      - name: Verify checkout and resolve the exact running job\n        env:\n          GH_TOKEN: ${{ github.token }}\n        run: |\n          set -euo pipefail\n          test \"$(git rev-parse HEAD)\" = cfd501ffedf00733e1e1cd58e0f3a4b4241b6844\n          test \"$(git rev-parse 'HEAD^{tree}')\" = 3b98eb388d5fab647bb0fe3ae326604623da04eb\n          test -z \"$(git status --porcelain --untracked-files=all)\"\n          job=$(gh api \"/repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs\" |\n            jq -er --arg runner \"$RUNNER_NAME\" '[.jobs[] | select(.runner_name==$runner and .runner_group_name==\"GitHub Actions\" and .name==\"qualify\" and .status==\"in_progress\" and (.labels|index(\"ubuntu-24.04\")))] | select(length==1) | .[0].id')\n          [[ \"$job\" =~ ^[1-9][0-9]+$ ]]\n          printf 'ORCHESTRA_REVIEW_CI_JOB_ID=%s\\n' \"$job\" >> \"$GITHUB_ENV\"\n      - name: Provide read-only job authority to the native verifier\n        env:\n          GH_TOKEN: ${{ github.token }}\n        run: |\n          set -euo pipefail\n          umask 077\n          credential=$(mktemp \"$RUNNER_TEMP/sol-native-job-token.XXXXXX\")\n          printf '%s' \"$GH_TOKEN\" > \"$credential\"\n          printf 'ORCHESTRA_REVIEW_CI_JOB_TOKEN_FILE=%s\\n' \"$credential\" >> \"$GITHUB_ENV\"\n      - name: Attest the executed runtime and qualification workflow\n        env:\n          GH_TOKEN: ${{ github.token }}\n          SOL_QUALIFICATION_WORKFLOW_SHA: ${{ github.workflow_sha }}\n          SOL_QUALIFICATION_WORKFLOW_REF: ${{ github.workflow_ref }}\n        run: |\n          set -euo pipefail\n          gh api \"/repos/$GITHUB_REPOSITORY/contents/.github/workflows/sol-native-task-qualification.yml?ref=$SOL_QUALIFICATION_WORKFLOW_SHA\" \\\n            -H 'Accept: application/vnd.github.raw+json' > \"$RUNNER_TEMP/sol-native-executed-workflow.yml\"\n          python3 - <<'PY'\n          import hashlib,json,os,pathlib,subprocess\n          git=lambda *args:subprocess.check_output(['git',*args])\n          head=git('rev-parse','HEAD').decode().strip()\n          tree=git('rev-parse','HEAD^{tree}').decode().strip()\n          assert head=='cfd501ffedf00733e1e1cd58e0f3a4b4241b6844'\n          assert tree=='3b98eb388d5fab647bb0fe3ae326604623da04eb'\n          assert not git('status','--porcelain','--untracked-files=all')\n          entries=git('ls-tree','-r','-z','HEAD')\n          count=total=0\n          links=[]\n          for record in entries.split(b'\\0'):\n              if not record:continue\n              info,name=record.split(b'\\t',1)\n              mode,kind,oid=info.split(b' ')\n              if kind!=b'blob':\n                  links.append({'path':os.fsdecode(name),'mode':mode.decode(),'oid':oid.decode()})\n                  continue\n              path=pathlib.Path(os.fsdecode(name))\n              raw=os.fsencode(os.readlink(path)) if mode==b'120000' else path.read_bytes()\n              actual=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\\0'+raw).hexdigest()\n              assert actual==oid.decode(),os.fsdecode(name)\n              count+=1\n              total+=len(raw)\n          workflow=pathlib.Path(os.environ['RUNNER_TEMP'])/'sol-native-executed-workflow.yml'\n          proof={'schema':'sol-native-executed-checkout-v1','repository':os.environ['GITHUB_REPOSITORY'],\n              'run':int(os.environ['GITHUB_RUN_ID']),'job':int(os.environ['ORCHESTRA_REVIEW_CI_JOB_ID']),\n              'attempt':int(os.environ['GITHUB_RUN_ATTEMPT']),'runnerName':os.environ['RUNNER_NAME'],\n              'runtimeHead':head,'runtimeTree':tree,'cleanCheckout':True,'rawTrackedBlobParity':True,\n              'trackedBlobCount':count,'trackedBytes':total,'gitlinks':links,\n              'trackedManifestSHA256':hashlib.sha256(entries).hexdigest(),\n              'workflowPath':'.github/workflows/sol-native-task-qualification.yml',\n              'workflowHead':os.environ['SOL_QUALIFICATION_WORKFLOW_SHA'],\n              'workflowRef':os.environ['SOL_QUALIFICATION_WORKFLOW_REF'],\n              'workflowSHA256':hashlib.sha256(workflow.read_bytes()).hexdigest()}\n          target=pathlib.Path(os.environ['RUNNER_TEMP'])/'sol-native-executed-checkout.json'\n          target.write_text(json.dumps(proof,indent=2)+'\\n')\n          print('SOL_NATIVE_EXECUTED_CHECKOUT '+json.dumps(proof,sort_keys=True))\n          PY\n      - name: Verify the real preceding manifest is refused before both stores\n        shell: bash\n        run: |\n          set -euo pipefail\n          manifest=\"$RUNNER_TEMP/sol-native-manifest.json\"\n          python3 - \"$manifest\" <<'PYTHON'\n          import json,pathlib,subprocess,sys\n          git=lambda *args:subprocess.check_output(['git',*args]).decode().strip()\n          pathlib.Path(sys.argv[1]).write_text(json.dumps({'head':git('rev-parse','HEAD'),'tree':git('rev-parse','HEAD^{tree}'),\n              'originalSource':'e1efeec56ffc06ecfadfd902911f1a42d6de13fd','originalTest':'58d6e3c06a221e6ff4cdde12e36c7f2bdaa92e17',\n              'guardBase':'d9785b747627c52e97b7647e94872973fb840c80','worktree':git('rev-parse','--show-toplevel')}))\n          PYTHON\n          git fetch --no-tags origin 57357a6a666579984e53fa273b1cd19fc39737be\n          bash modules/maestro/coordination/test/fixture/verify-sol-materialization-case.sh \"$manifest\" 57357a6a666579984e53fa273b1cd19fc39737be\n      - name: Verify exact diagnostic script on original baseline\n        shell: bash\n        run: |\n          set -euo pipefail\n          script=\"$RUNNER_TEMP/sol-verified-diagnostic.sh\"\n          cp docs/handoffs/sol-native-review/verify-candidate-diagnostic.sh \"$script\"\n          printf '%s  %s\\n' 'd3975c8174825a06dcfe00cea1f81f50d2985383a2ccac37baad54cc27650906' \"$script\" | sha256sum -c -\n          printf 'Pinned diagnostic runtime %s script %s run %s job %s attempt %s\\n' \"$(git rev-parse HEAD)\" 'd3975c8174825a06dcfe00cea1f81f50d2985383a2ccac37baad54cc27650906' \"$GITHUB_RUN_ID\" \"$ORCHESTRA_REVIEW_CI_JOB_ID\" \"$GITHUB_RUN_ATTEMPT\"\n          baseline=\"$RUNNER_TEMP/sol-diagnostic-baseline\"\n          git fetch --no-tags origin 80bafc4dfdd0188852ce7aeb69b657fb86fd8330\n          git worktree add --detach \"$baseline\" 80bafc4dfdd0188852ce7aeb69b657fb86fd8330\n          cd \"$baseline\"\n          bun install --frozen-lockfile --no-progress\n          bash \"$script\" baseline\n      - name: Verify hosted Task, approval and Relay command ordering\n        run: |\n          set -euo pipefail\n          trap 'rm -f \"$ORCHESTRA_REVIEW_CI_JOB_TOKEN_FILE\"' EXIT\n          git config --global user.email \"41898282+github-actions[bot]@users.noreply.github.com\"\n          git config --global user.name \"github-actions[bot]\"\n          printf 'Exact runtime %s, real native Actions %s/job %s attempt %s\\n' \"$(git rev-parse HEAD)\" \"$GITHUB_RUN_ID\" \"$ORCHESTRA_REVIEW_CI_JOB_ID\" \"$GITHUB_RUN_ATTEMPT\"\n          cd modules/maestro/coordination\n          bun -e '\n            import assert from \"node:assert/strict\"\n            import { Effect, Exit } from \"effect\"\n            import { WorkflowNativeJob } from \"./src/v2/workflow/native-job\"\n            const run=process.env.GITHUB_RUN_ID!\n            const job=process.env.ORCHESTRA_REVIEW_CI_JOB_ID!\n            const attempt=process.env.GITHUB_RUN_ATTEMPT!\n            assert.ok(Exit.isSuccess(await Effect.runPromiseExit(WorkflowNativeJob.check({run,job,attempt}))))\n            assert.ok(Exit.isFailure(await Effect.runPromiseExit(WorkflowNativeJob.check({run,job,attempt:String(Number(attempt)+1)}))))\n            assert.ok(Exit.isFailure(await Effect.runPromiseExit(WorkflowNativeJob.check({run,job:\"730001\",attempt}))))\n            process.env.RUNNER_NAME += \" different\"\n            assert.ok(Exit.isFailure(await Effect.runPromiseExit(WorkflowNativeJob.check({run,job,attempt}))))\n            console.log(\"PASS: real GitHub job, run, attempt and executing runner accepted; wrong attempt, synthetic job and mismatched runner rejected.\")\n          '\n          test_status=0\n          bun test ./test/v2-workflow-hosted-resume.test.ts --timeout 150000 || test_status=1\n          bun test ./test/v2-workflow-approval-hosted.test.ts ./test/v2-workflow-approval-authority.test.ts ./test/v2-atlas-closure.test.ts ./test/v2-workflow-code-review-request.test.ts ./test/lucy-governed-round.test.ts ./test/v2-hosted-plan-proof.test.ts --timeout 150000 || test_status=1\n          cd ../../relay\n          bun test ./test/arm-guarantees.test.ts --timeout 150000 || test_status=1\n          exit \"$test_status\"\n\n      - name: Verify installed native judge provider boundary\n        shell: bash\n        run: |\n          set -euo pipefail\n          cd packages/core\n          bun test ./test/relay-judge.test.ts --timeout 150000\n      - name: Typecheck the changed native package\n        run: |\n          set -euo pipefail\n          cd modules/maestro/coordination\n          bun run typecheck\n      - name: Retain the exact executed inputs\n        if: always()\n        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\n        with:\n          name: sol-native-executed-inputs\n          path: |\n            ${{ runner.temp }}/sol-native-executed-checkout.json\n            ${{ runner.temp }}/sol-native-executed-workflow.yml\n          if-no-files-found: error\n          retention-days: 7\n",
-      "inputQualificationRawSHA256": "c322631e65960a084d03fba9926cbad41966a611cc3bbdcc29e1fd43ab8c9c15"
+      "checkoutRawSHA256": "92d2b7a46a479b872579828454453b63f6117d8d08744618437bd487110d6304",
+      "workflowRawSHA256": "08c508203869a16698a1901da7b24fc87d2fcdac2262491eeed9cc901ab05422",
+      "executedWorkflowBytes": "name: SOL native hosted Task qualification\non:\n  push:\n    branches: [sol-host-probe]\n    paths: [.github/workflows/sol-native-task-qualification.yml]\n\npermissions:\n  contents: read\n  actions: read\n\njobs:\n  qualify:\n    if: github.repository == 'gustavomhss/hugr-orchestra' && github.actor == 'gustavomhss' && github.triggering_actor == 'gustavomhss'\n    runs-on: ubuntu-24.04\n    timeout-minutes: 22\n    env:\n      ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: strict\n      ORCHESTRA_OMNI_CONTROL: declared\n      GIT_OPTIONAL_LOCKS: 0\n      ORCHESTRA_REVIEW_CI_REPOSITORY: ${{ github.repository }}\n    steps:\n      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5\n        with:\n          ref: d2d6901a5d543189e0fe11e817d1ec66d079e10c\n          fetch-depth: 0\n          persist-credentials: false\n      - uses: ./.github/actions/setup-bun\n      - uses: ./.github/actions/omni-binaries\n      - uses: ./.github/actions/ripgrep\n      - name: Install Linux sandbox dependencies\n        run: |\n          set -euo pipefail\n          sudo apt-get -o Acquire::Retries=3 update -qq\n          sudo apt-get -o Acquire::Retries=3 install -y -qq bubblewrap socat\n          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0\n      - name: Verify checkout and resolve the exact running job\n        env:\n          GH_TOKEN: ${{ github.token }}\n        run: |\n          set -euo pipefail\n          test \"$(git rev-parse HEAD)\" = d2d6901a5d543189e0fe11e817d1ec66d079e10c\n          test \"$(git rev-parse 'HEAD^{tree}')\" = d59a670cdec874a10b8506d84f9352b1ccdd85ef\n          test -z \"$(git status --porcelain --untracked-files=all)\"\n          job=$(gh api \"/repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs\" |\n            jq -er --arg runner \"$RUNNER_NAME\" '[.jobs[] | select(.runner_name==$runner and .runner_group_name==\"GitHub Actions\" and .name==\"qualify\" and .status==\"in_progress\" and (.labels|index(\"ubuntu-24.04\")))] | select(length==1) | .[0].id')\n          [[ \"$job\" =~ ^[1-9][0-9]+$ ]]\n          printf 'ORCHESTRA_REVIEW_CI_JOB_ID=%s\\n' \"$job\" >> \"$GITHUB_ENV\"\n      - name: Provide read-only job authority to the native verifier\n        env:\n          GH_TOKEN: ${{ github.token }}\n        run: |\n          set -euo pipefail\n          umask 077\n          credential=$(mktemp \"$RUNNER_TEMP/sol-native-job-token.XXXXXX\")\n          printf '%s' \"$GH_TOKEN\" > \"$credential\"\n          printf 'ORCHESTRA_REVIEW_CI_JOB_TOKEN_FILE=%s\\n' \"$credential\" >> \"$GITHUB_ENV\"\n      - name: Attest the executed runtime and qualification workflow\n        env:\n          GH_TOKEN: ${{ github.token }}\n          SOL_QUALIFICATION_WORKFLOW_SHA: ${{ github.workflow_sha }}\n          SOL_QUALIFICATION_WORKFLOW_REF: ${{ github.workflow_ref }}\n        run: |\n          set -euo pipefail\n          gh api \"/repos/$GITHUB_REPOSITORY/contents/.github/workflows/sol-native-task-qualification.yml?ref=$SOL_QUALIFICATION_WORKFLOW_SHA\" \\\n            -H 'Accept: application/vnd.github.raw+json' > \"$RUNNER_TEMP/sol-native-executed-workflow.yml\"\n          python3 - <<'PY'\n          import hashlib,json,os,pathlib,subprocess\n          git=lambda *args:subprocess.check_output(['git',*args])\n          head=git('rev-parse','HEAD').decode().strip()\n          tree=git('rev-parse','HEAD^{tree}').decode().strip()\n          assert head=='d2d6901a5d543189e0fe11e817d1ec66d079e10c'\n          assert tree=='d59a670cdec874a10b8506d84f9352b1ccdd85ef'\n          assert not git('status','--porcelain','--untracked-files=all')\n          entries=git('ls-tree','-r','-z','HEAD')\n          count=total=0\n          links=[]\n          for record in entries.split(b'\\0'):\n              if not record:continue\n              info,name=record.split(b'\\t',1)\n              mode,kind,oid=info.split(b' ')\n              if kind!=b'blob':\n                  links.append({'path':os.fsdecode(name),'mode':mode.decode(),'oid':oid.decode()})\n                  continue\n              path=pathlib.Path(os.fsdecode(name))\n              raw=os.fsencode(os.readlink(path)) if mode==b'120000' else path.read_bytes()\n              actual=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\\0'+raw).hexdigest()\n              assert actual==oid.decode(),os.fsdecode(name)\n              count+=1\n              total+=len(raw)\n          workflow=pathlib.Path(os.environ['RUNNER_TEMP'])/'sol-native-executed-workflow.yml'\n          proof={'schema':'sol-native-executed-checkout-v1','repository':os.environ['GITHUB_REPOSITORY'],\n              'run':int(os.environ['GITHUB_RUN_ID']),'job':int(os.environ['ORCHESTRA_REVIEW_CI_JOB_ID']),\n              'attempt':int(os.environ['GITHUB_RUN_ATTEMPT']),'runnerName':os.environ['RUNNER_NAME'],\n              'runtimeHead':head,'runtimeTree':tree,'cleanCheckout':True,'rawTrackedBlobParity':True,\n              'trackedBlobCount':count,'trackedBytes':total,'gitlinks':links,\n              'trackedManifestSHA256':hashlib.sha256(entries).hexdigest(),\n              'workflowPath':'.github/workflows/sol-native-task-qualification.yml',\n              'workflowHead':os.environ['SOL_QUALIFICATION_WORKFLOW_SHA'],\n              'workflowRef':os.environ['SOL_QUALIFICATION_WORKFLOW_REF'],\n              'workflowSHA256':hashlib.sha256(workflow.read_bytes()).hexdigest()}\n          target=pathlib.Path(os.environ['RUNNER_TEMP'])/'sol-native-executed-checkout.json'\n          target.write_text(json.dumps(proof,indent=2)+'\\n')\n          print('SOL_NATIVE_EXECUTED_CHECKOUT '+json.dumps(proof,sort_keys=True))\n          PY\n      - name: Verify the real preceding manifest is refused before both stores\n        shell: bash\n        run: |\n          set -euo pipefail\n          manifest=\"$RUNNER_TEMP/sol-native-manifest.json\"\n          python3 - \"$manifest\" <<'PYTHON'\n          import json,pathlib,subprocess,sys\n          git=lambda *args:subprocess.check_output(['git',*args]).decode().strip()\n          pathlib.Path(sys.argv[1]).write_text(json.dumps({'head':git('rev-parse','HEAD'),'tree':git('rev-parse','HEAD^{tree}'),\n              'originalSource':'e1efeec56ffc06ecfadfd902911f1a42d6de13fd','originalTest':'58d6e3c06a221e6ff4cdde12e36c7f2bdaa92e17',\n              'guardBase':'d9785b747627c52e97b7647e94872973fb840c80','worktree':git('rev-parse','--show-toplevel')}))\n          PYTHON\n          git fetch --no-tags origin 57357a6a666579984e53fa273b1cd19fc39737be\n          bash modules/maestro/coordination/test/fixture/verify-sol-materialization-case.sh \"$manifest\" 57357a6a666579984e53fa273b1cd19fc39737be\n      - name: Reject missing materialization receipt controls\n        run: bash modules/maestro/coordination/test/fixture/verify-sol-materialization-receipt-control.sh\n      - name: Refuse raw original-file drift before opening either store\n        run: |\n          set -euo pipefail\n          git fetch --no-tags origin 0cb3db52377ed5f05a3de5ac66648db95347e06a\n          bash modules/maestro/coordination/test/fixture/verify-sol-materialization-raw-blobs.sh \"$PWD\" \"$SOL_RUNTIME_PIN\" \"$PWD\" 0cb3db52377ed5f05a3de5ac66648db95347e06a 7641b0075e234c2d7f3713d7675e675dfc8edf38 evt_maestro_plan_revision_cf547db2af933c50b38581252c9d40d429090e0a36f65a1d8b7a5c161c836daf ses_ddcdd167effe1eV28PIu3oGtEJ\n        env:\n          SOL_RUNTIME_PIN: d2d6901a5d543189e0fe11e817d1ec66d079e10c\n      - name: Verify exact diagnostic script on original baseline\n        if: ${{ !cancelled() }}\n        shell: bash\n        run: |\n          set -euo pipefail\n          script=\"$RUNNER_TEMP/sol-verified-diagnostic.sh\"\n          cp docs/handoffs/sol-native-review/verify-candidate-diagnostic.sh \"$script\"\n          printf '%s  %s\\n' 'd3975c8174825a06dcfe00cea1f81f50d2985383a2ccac37baad54cc27650906' \"$script\" | sha256sum -c -\n          printf 'Pinned diagnostic runtime %s script %s run %s job %s attempt %s\\n' \"$(git rev-parse HEAD)\" 'd3975c8174825a06dcfe00cea1f81f50d2985383a2ccac37baad54cc27650906' \"$GITHUB_RUN_ID\" \"$ORCHESTRA_REVIEW_CI_JOB_ID\" \"$GITHUB_RUN_ATTEMPT\"\n          baseline=\"$RUNNER_TEMP/sol-diagnostic-baseline\"\n          git fetch --no-tags origin 80bafc4dfdd0188852ce7aeb69b657fb86fd8330\n          git worktree add --detach \"$baseline\" 80bafc4dfdd0188852ce7aeb69b657fb86fd8330\n          cd \"$baseline\"\n          bun install --frozen-lockfile --no-progress\n          bash \"$script\" baseline\n      - name: Verify hosted Task, approval and Relay command ordering\n        if: ${{ !cancelled() }}\n        run: |\n          set -euo pipefail\n          trap 'rm -f \"$ORCHESTRA_REVIEW_CI_JOB_TOKEN_FILE\"' EXIT\n          git config --global user.email \"41898282+github-actions[bot]@users.noreply.github.com\"\n          git config --global user.name \"github-actions[bot]\"\n          printf 'Exact runtime %s, real native Actions %s/job %s attempt %s\\n' \"$(git rev-parse HEAD)\" \"$GITHUB_RUN_ID\" \"$ORCHESTRA_REVIEW_CI_JOB_ID\" \"$GITHUB_RUN_ATTEMPT\"\n          cd modules/maestro/coordination\n          bun -e '\n            import assert from \"node:assert/strict\"\n            import { Effect, Exit } from \"effect\"\n            import { WorkflowNativeJob } from \"./src/v2/workflow/native-job\"\n            const run=process.env.GITHUB_RUN_ID!\n            const job=process.env.ORCHESTRA_REVIEW_CI_JOB_ID!\n            const attempt=process.env.GITHUB_RUN_ATTEMPT!\n            assert.ok(Exit.isSuccess(await Effect.runPromiseExit(WorkflowNativeJob.check({run,job,attempt}))))\n            assert.ok(Exit.isFailure(await Effect.runPromiseExit(WorkflowNativeJob.check({run,job,attempt:String(Number(attempt)+1)}))))\n            assert.ok(Exit.isFailure(await Effect.runPromiseExit(WorkflowNativeJob.check({run,job:\"730001\",attempt}))))\n            process.env.RUNNER_NAME += \" different\"\n            assert.ok(Exit.isFailure(await Effect.runPromiseExit(WorkflowNativeJob.check({run,job,attempt}))))\n            console.log(\"PASS: real GitHub job, run, attempt and executing runner accepted; wrong attempt, synthetic job and mismatched runner rejected.\")\n          '\n          test_status=0\n          bun test ./test/v2-workflow-hosted-resume.test.ts --timeout 150000 || test_status=1\n          bun test ./test/v2-workflow-catalog.test.ts ./test/v2-workflow-receipt-custody.test.ts ./test/v2-workflow-approval-hosted.test.ts ./test/v2-workflow-approval-authority.test.ts ./test/v2-atlas-closure.test.ts ./test/v2-workflow-code-review-request.test.ts ./test/lucy-governed-round.test.ts ./test/v2-hosted-plan-proof.test.ts --timeout 150000 || test_status=1\n          cd ../../relay\n          bun test ./test/arm-guarantees.test.ts --timeout 150000 || test_status=1\n          exit \"$test_status\"\n\n      - name: Verify installed native judge provider boundary\n        if: ${{ !cancelled() }}\n        shell: bash\n        run: |\n          set -euo pipefail\n          cd packages/core\n          bun test ./test/relay-judge.test.ts --timeout 150000\n      - name: Typecheck the changed native package\n        if: ${{ !cancelled() }}\n        run: |\n          set -euo pipefail\n          cd modules/maestro/coordination\n          bun run typecheck\n      - name: Retain the exact executed inputs\n        if: always()\n        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\n        with:\n          name: sol-native-executed-inputs\n          path: |\n            ${{ runner.temp }}/sol-native-executed-checkout.json\n            ${{ runner.temp }}/sol-native-executed-workflow.yml\n          if-no-files-found: error\n          retention-days: 7\n",
+      "inputQualificationRawSHA256": "61a26a82f3452807c226e87fb7c5f8a4875384f1246d3fb7732f1f4b28c229d9"
     }
   },
   "activeJobIdentity": {
@@ -521,128 +776,138 @@
     "RUNNER_NAME": "Read the exact executing hosted runner identity from the protected current GitHub Actions process; official job runner_name must match, and runner_group_name must be GitHub Actions."
   },
   "readOnlyExactMaterialization": {
-    "methodSource": "https://github.com/gustavomhss/hugr-orchestra/blob/cfd501ffedf00733e1e1cd58e0f3a4b4241b6844/modules/maestro/coordination/test/fixture/verify-sol-materialization.ts",
-    "verifierSHA256": "e6d4256db3e7b44003ef1d9b679307627a04d8cbefcda128f6547d1625b614e5",
+    "methodSource": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/modules/maestro/coordination/test/fixture/verify-sol-materialization.ts",
+    "verifierSHA256": "0b08618e7b7461c64edaf404518c5ef5613fe1c0073feb1bc9442f0675315679",
     "driver": {
       "path": "modules/maestro/coordination/test/fixture/verify-sol-materialization-case.sh",
-      "source": "https://github.com/gustavomhss/hugr-orchestra/blob/cfd501ffedf00733e1e1cd58e0f3a4b4241b6844/modules/maestro/coordination/test/fixture/verify-sol-materialization-case.sh",
-      "sha256": "9044a437a3633bd7e567a4bc99a39fb0327436b84f95e1833d02d46d77cec94e"
+      "source": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/modules/maestro/coordination/test/fixture/verify-sol-materialization-case.sh",
+      "sha256": "3091801f31f56798b11fb9998fcdc2b3faf90e6e1d8b40d38b0c85acf2cbfb42"
     },
-    "requiredFreshBinding": "After committing and admitting the new exact case, run the source-pinned C6 paired driver against its actual manifest and immediately preceding case pin. The well-formed preceding head/tree must fail at the exact checkout-pin assertion before either store is opened; the exact current manifest must pass against the original actual Session and recorded plan. Retain this fresh result in the validation/work-card evidence; no earlier readback qualifies the new head.",
+    "requiredFreshBinding": "After committing and admitting the new exact case, run the source-pinned C6 paired driver against its actual manifest and immediately preceding case pin. The well-formed preceding head/tree must fail at the exact checkout-pin assertion before either store is opened; the exact current manifest must pass against the original actual Session and recorded plan. Retain this fresh result in the validation/work-card evidence; no earlier readback qualifies the new head. For the fresh six-argument materialization pairing, the source-pinned driver must force all four Sprint substitutions, wrong-Session lookup and reversed binding controls even with negative flags unset. Reject an incomplete receipt. Bind that actual receipt for the new case and the original Session after plan admission.",
     "command": "bash \"$pinned_materialization_driver\" \"$actual_current_manifest\" \"$preceding_case_head\" \"$authoring_copy\" \"$native_db\" \"$actual_plan_id\" \"$original_session_id\"",
-    "freshCurrentReceipt": "Required after the new case commit and actual plan admission; retained outside these self-referential case documents, then byte-bound in the new validation and work card."
+    "freshCurrentReceipt": "Required after the new case commit and actual plan admission; retained outside these self-referential case documents, then byte-bound in the new validation and work card.",
+    "requiredCurrentControls": {
+      "negativeControls": [
+        "judge-lost-blocking",
+        "judge-lost-diff",
+        "judge-context-changed",
+        "terminal-command-swapped"
+      ],
+      "nativeSessionLookupControl": "REJECTED_AT_SESSION_SCOPED_LOOKUP",
+      "syntheticNativeBindingControl": "REJECTED_AT_NATIVE_BINDING_COMPARISON"
+    }
   },
   "currentSignedPrepareEvidencePolicy": "Every current B/N checkout is attested after this case commit. Confirm the requiredBase/parent and tree for both, source parity except for generated .ci-run.json and the exact N overlay, identical workflow bytes, request selector and exact job logs, actual workflow and job conclusion on the same attempt, and frozen literal test bytes through final LF. The current Ed25519 payload carries sol:official-baseline-parity, sol:official-negative-parity, and sol:literal-negative-fixture alongside ordinary native repo gates. Use the raw signed native analyzer evidence and exact readbacks in the byte-pinned current work card. Past runs remain historical.",
   "custodyOperatorScript": {
     "path": "docs/handoffs/sol-native-review/with-hosted-custody.sh",
-    "url": "https://github.com/gustavomhss/hugr-orchestra/blob/cfd501ffedf00733e1e1cd58e0f3a4b4241b6844/docs/handoffs/sol-native-review/with-hosted-custody.sh",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/docs/handoffs/sol-native-review/with-hosted-custody.sh",
     "sha256": "43189047799fe57c744a6eeb5cdc0d43a535e0807128f5f71215d07fc7675c0f"
   },
   "historicalQualification": {
-    "sourceCase": "f465351c39ff16092b0815902d913d24924b78eb",
-    "runtimeAuthority": "https://github.com/gustavomhss/hugr-orchestra/blob/f465351c39ff16092b0815902d913d24924b78eb/docs/handoffs/sol-native-review/runtime-authority.json",
-    "operatorQualification": "https://github.com/gustavomhss/hugr-orchestra/blob/f465351c39ff16092b0815902d913d24924b78eb/docs/handoffs/sol-native-review/relay-workflow.json#/nativeOperatorQualification",
-    "archive": "archive/f465351c39ff16092b0815902d913d24924b78eb/",
+    "sourceCase": "0cb3db52377ed5f05a3de5ac66648db95347e06a",
+    "sourceTree": "7641b0075e234c2d7f3713d7675e675dfc8edf38",
+    "runtimeAuthority": "https://github.com/gustavomhss/hugr-orchestra/blob/0cb3db52377ed5f05a3de5ac66648db95347e06a/docs/handoffs/sol-native-review/runtime-authority.json",
+    "operatorQualification": "https://github.com/gustavomhss/hugr-orchestra/blob/0cb3db52377ed5f05a3de5ac66648db95347e06a/docs/handoffs/sol-native-review/relay-workflow.json#/nativeOperatorQualification",
+    "earlierFindingControls": "https://github.com/gustavomhss/hugr-orchestra/blob/0cb3db52377ed5f05a3de5ac66648db95347e06a/docs/handoffs/sol-native-review/runtime-authority.json#/compactReviewRemediation",
+    "archive": "archive/0cb3db52377ed5f05a3de5ac66648db95347e06a/",
     "status": "historical-only"
   },
-  "runtimeTree": "3b98eb388d5fab647bb0fe3ae326604623da04eb",
+  "runtimeTree": "d59a670cdec874a10b8506d84f9352b1ccdd85ef",
   "compactReviewRemediation": {
-    "C9": {
+    "C1": {
       "finding": {
         "path": "docs/handoffs/sol-native-review/relay-workflow.json",
-        "line": 73,
-        "message": "Preservation probes do not exercise null-prototype message precedence or successful coercion.",
-        "id": "C9",
+        "line": 11,
+        "message": "The final signed review lookup can outlive the last guard check.",
+        "id": "C1",
+        "endLine": 17,
         "severity": "P1",
         "confidence": "low",
-        "lens": "tests",
-        "class": "tests.weak-oracle",
-        "node": "lucy-lens-tests-oracles",
-        "rule": "tests.weak-oracle",
-        "trigger": "A fix that formats all null-prototype records before inspecting their messages or trying successful custom coercion passes the frozen regression and the pinned preservation probes. The frozen record has only code; the explicit-message and successful-coercion probes all have Object.prototype. Exercise those behaviors on null-prototype records in a separate approved probe without changing the frozen test.",
+        "lens": "correctness-reliability",
+        "class": "reliability.error-handling",
+        "node": "lucy-lens-correctness-reliability",
+        "rule": "reliability.error-handling",
+        "trigger": "At candidate.contract, the guard object becomes unreadable after the Git authority check while the third signed APPROVE lookup is pending. If that lookup still returns the same APPROVE, first presentation or replay proceeds without checking the guard again. The fixture injects drift after lookup two, before the Git checks; it does not exercise the last lookup.",
         "rungs": [
           "quote"
         ],
         "evidence": {
           "kind": "quote",
-          "path": "docs/handoffs/sol-native-review/verify-candidate-diagnostic.sh",
-          "startLine": 71,
-          "endLine": 98
+          "path": "modules/maestro/coordination/src/v2/tools/approval.ts",
+          "startLine": 165,
+          "endLine": 191
         },
         "status": "open"
       },
-      "source": "https://github.com/gustavomhss/hugr-orchestra/blob/cfd501ffedf00733e1e1cd58e0f3a4b4241b6844/docs/handoffs/sol-native-review/verify-candidate-diagnostic.sh",
+      "source": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/modules/maestro/coordination/test/v2-workflow-approval-hosted.test.ts",
       "qualifiedEvidenceRefs": [
-        "currentRuntimeQualification/officialLinuxEvidence/exactDiagnosticBaseline/verifiedResults/6"
-      ],
-      "scope": "hosted synthetic boundary control; native rereview still required"
+        "currentRuntimeQualification/officialLinuxEvidence/dedicatedHostedControl/verifiedResults/25"
+      ]
     },
-    "C26": {
+    "C6": {
       "finding": {
-        "path": "docs/handoffs/sol-native-review/runtime-authority.json",
-        "line": 1007,
-        "message": "The new controls do not establish prepare-rerun ordering relative to TUI typecheck.",
-        "id": "C26",
+        "path": "docs/handoffs/sol-native-review/relay-workflow.json",
+        "line": 26,
+        "message": "The presentation transaction can rely on a withdrawn Relay publication.",
+        "id": "C6",
         "severity": "P1",
         "confidence": "low",
-        "lens": "tests",
-        "class": "tests.weak-oracle",
-        "node": "lucy-lens-tests-oracles",
-        "rule": "tests.weak-oracle",
-        "trigger": "If Relay runs the terminal TUI typecheck before rerunning prepare, the two new tests can still pass. The injection checks that guards and the judge have not run, but typecheck results are collected only in scopedJudge mode, which these tests do not use. The later arrayContaining assertion does not establish order. Assert that the prepare rerun completes before typecheck starts.",
+        "lens": "correctness-reliability",
+        "class": "reliability.error-handling",
+        "node": "lucy-lens-correctness-reliability",
+        "rule": "reliability.error-handling",
+        "trigger": "At candidate.contract, the authoring store unpublishes the bound workflow after verifyWorkflow returns but before the final presentation transaction starts. The checkout and signed review remain current. Both first presentation and replay can succeed using the earlier publication read; the stated custody protocol covers checkout, Git metadata and plan receipts, not the authoring store.",
         "rungs": [
           "quote"
         ],
         "evidence": {
           "kind": "quote",
-          "path": "docs/handoffs/sol-native-review/runtime-authority.json",
-          "startLine": 1007,
-          "endLine": 1007
+          "path": "modules/maestro/coordination/src/v2/tools/approval.ts",
+          "startLine": 162,
+          "endLine": 230
         },
         "status": "open"
       },
-      "source": "https://github.com/gustavomhss/hugr-orchestra/blob/cfd501ffedf00733e1e1cd58e0f3a4b4241b6844/modules/maestro/coordination/test/v2-workflow-hosted-resume.test.ts",
+      "source": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/modules/maestro/coordination/test/v2-workflow-approval-hosted.test.ts",
       "qualifiedEvidenceRefs": [
-        "currentRuntimeQualification/officialLinuxEvidence/dedicatedHostedControl/verifiedResults/14",
-        "currentRuntimeQualification/officialLinuxEvidence/dedicatedHostedControl/verifiedResults/17"
-      ],
-      "scope": "hosted synthetic boundary control; native rereview still required"
+        "currentRuntimeQualification/officialLinuxEvidence/dedicatedHostedControl/verifiedResults/29",
+        "currentRuntimeQualification/officialLinuxEvidence/dedicatedHostedControl/verifiedResults/30"
+      ]
     },
-    "C3": {
+    "C2": {
       "finding": {
         "path": "docs/handoffs/sol-native-review/relay-workflow.json",
         "line": 19,
-        "message": "Real publication revalidation is not exercised across presentation and replay.",
-        "id": "C3",
+        "message": "The stored checklist does not prove exact-once execution in terminal order.",
+        "id": "C2",
         "severity": "P1",
         "confidence": "low",
         "lens": "tests",
         "class": "tests.missing",
-        "node": "lucy-lens-tests-strategy",
+        "node": "lucy-lens-tests-adequacy",
         "rule": "tests.missing",
-        "trigger": "After a successful materialization readback, make the bound publication unavailable while preserving the same Session, validation, signed Standard APPROVE, and clean checkout. Assert that the registered presentation tool emits no event on first use and no rendered presentation on replay. The hosted presentation fixture substitutes verifyWorkflow with a fault hook, and the standalone readback verifier never calls the presentation tool, so neither catches a regression that skips real publication revalidation at presentation.",
+        "trigger": "A runtime can materialize all five controls correctly but skip, duplicate, or reorder the appended host checks during settlement. The materialization verifier checks the stored list, while the hosted terminal trace ends at judge invocation. Assert the exact five control IDs and order in one successful native terminal round, distinguishing the appended package-verification result from the earlier package proof.",
         "rungs": [
           "quote"
         ],
         "evidence": {
           "kind": "quote",
           "path": "docs/handoffs/sol-native-review/relay-workflow.json",
-          "startLine": 17,
-          "endLine": 24
+          "startLine": 19,
+          "endLine": 19
         },
         "status": "open"
       },
-      "source": "https://github.com/gustavomhss/hugr-orchestra/blob/cfd501ffedf00733e1e1cd58e0f3a4b4241b6844/modules/maestro/coordination/test/v2-workflow-approval-hosted.test.ts",
+      "source": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/modules/maestro/coordination/test/v2-workflow-hosted-resume.test.ts",
       "qualifiedEvidenceRefs": [
-        "currentRuntimeQualification/officialLinuxEvidence/dedicatedHostedControl/verifiedResults/22"
-      ],
-      "scope": "hosted synthetic boundary control; native rereview still required"
+        "currentRuntimeQualification/officialLinuxEvidence/dedicatedHostedControl/verifiedResults/12"
+      ]
     },
     "C4": {
       "finding": {
         "path": "docs/handoffs/sol-native-review/relay-workflow.json",
-        "line": 21,
-        "message": "Presentation-level coverage does not isolate the immutable work-card pin.",
+        "line": 23,
+        "message": "The pre-store controls do not distinguish raw blob identity from filtered identity.",
         "id": "C4",
         "severity": "P1",
         "confidence": "low",
@@ -650,38 +915,7 @@
         "class": "tests.missing",
         "node": "lucy-lens-tests-adequacy",
         "rule": "tests.missing",
-        "trigger": "At the native presentation tool, keep the work card and both card hashes unchanged while the authenticated alternate payload, Standard APPROVE digest, and durable PASS row 06 all agree with one another. The tool fixture tests digest disagreement with row 06 and bad card hashes separately; only the helper test covers the agreeing alternate row and payload. Removing the presentation tool's card-pin check could leave those tests green.",
-        "rungs": [
-          "quote"
-        ],
-        "evidence": {
-          "kind": "quote",
-          "path": "docs/handoffs/sol-native-review/relay-workflow.json",
-          "startLine": 20,
-          "endLine": 21
-        },
-        "status": "open"
-      },
-      "source": "https://github.com/gustavomhss/hugr-orchestra/blob/cfd501ffedf00733e1e1cd58e0f3a4b4241b6844/modules/maestro/coordination/test/v2-workflow-approval-hosted.test.ts",
-      "qualifiedEvidenceRefs": [
-        "currentRuntimeQualification/officialLinuxEvidence/dedicatedHostedControl/verifiedResults/23",
-        "currentRuntimeQualification/officialLinuxEvidence/dedicatedHostedControl/verifiedResults/24"
-      ],
-      "scope": "hosted synthetic boundary control; native rereview still required"
-    },
-    "C6": {
-      "finding": {
-        "path": "docs/handoffs/sol-native-review/relay-workflow.json",
-        "line": 23,
-        "message": "The stale-manifest control does not isolate a well-formed preceding pin at the pre-store boundary.",
-        "id": "C6",
-        "severity": "P1",
-        "confidence": "low",
-        "lens": "tests",
-        "class": "tests.missing",
-        "node": "lucy-lens-tests-adequacy",
-        "rule": "tests.missing",
-        "trigger": "Run the installed verifier with a syntactically valid manifest from the preceding pin against the current clean checkout. Require the specific checkout-pin refusal before either store is opened, then rerun with the exact manifest. The pinned verifier's negative drivers exercise Sprint fields and native Session or binding lookups; none independently varies a well-formed manifest pin against the actual checkout.",
+        "trigger": "Replace the materialization verifier's raw working-file hash with a filtered hash. The paired checkout tests still pass on ordinary bytes, and the later candidate diagnostic exercises a different path. In a disposable preflight checkout, vary the raw bytes of each original file while preserving its Git-filtered identity; assert the raw-blob refusal before store access.",
         "rungs": [
           "quote"
         ],
@@ -689,134 +923,187 @@
           "kind": "quote",
           "path": "docs/handoffs/sol-native-review/relay-workflow.json",
           "startLine": 23,
-          "endLine": 26
+          "endLine": 23
         },
         "status": "open"
       },
-      "source": "https://github.com/gustavomhss/hugr-orchestra/blob/cfd501ffedf00733e1e1cd58e0f3a4b4241b6844/modules/maestro/coordination/test/fixture/verify-sol-materialization-case.sh",
-      "qualifiedEvidenceRefs": [],
-      "scope": "source-pinned prescription; fresh actual case pair required after commit"
+      "source": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/modules/maestro/coordination/test/fixture/verify-sol-materialization-raw-blobs.sh",
+      "qualifiedEvidenceRefs": [
+        "currentRuntimeQualification/officialLinuxEvidence/dedicatedHostedControl/verifiedResults/1"
+      ]
     },
-    "C12": {
+    "C11": {
       "finding": {
         "path": "docs/handoffs/sol-native-review/relay-workflow.json",
-        "line": 93,
-        "message": "The hosted controls do not prove authenticated C flows through native recording into original Task resume.",
-        "id": "C12",
+        "line": 187,
+        "message": "The literal binding map does not test native discovery of all six parameters.",
+        "id": "C11",
         "severity": "P1",
         "confidence": "low",
         "lens": "tests",
         "class": "tests.missing",
-        "node": "lucy-lens-tests-strategy",
+        "node": "lucy-lens-tests-adequacy",
         "rule": "tests.missing",
-        "trigger": "The code-review request fixture substitutes the analyzer and stops at Session creation; the resume fixture seeds code APPROVE directly. Both can stay green if the installed code profile stops carrying authenticated C into the durable review record. Add a synthetic hosted control that runs the native analyzer and recorder for a durable hold, then has the original Task consume the resulting approval and matching digest on resume.",
+        "trigger": "If native catalog discovery stops reporting a key used only in a checklist command, such as SOL_BASE_TEST_BLOB, the readback verifier still passes by supplying a literal six-key map directly to acquisition. Query the registered maestro_workflows tool for the exact publication and assert the full six-key set before binding the plan.",
         "rungs": [
           "quote"
         ],
         "evidence": {
           "kind": "quote",
           "path": "docs/handoffs/sol-native-review/relay-workflow.json",
-          "startLine": 93,
-          "endLine": 99
+          "startLine": 187,
+          "endLine": 187
         },
         "status": "open"
       },
-      "source": "https://github.com/gustavomhss/hugr-orchestra/blob/cfd501ffedf00733e1e1cd58e0f3a4b4241b6844/modules/maestro/coordination/test/v2-workflow-hosted-resume.test.ts",
+      "source": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/modules/maestro/coordination/test/v2-workflow-catalog.test.ts",
       "qualifiedEvidenceRefs": [
-        "currentRuntimeQualification/officialLinuxEvidence/dedicatedHostedControl/verifiedResults/15"
-      ],
-      "scope": "hosted synthetic boundary control; native rereview still required"
+        "currentRuntimeQualification/officialLinuxEvidence/dedicatedHostedControl/verifiedResults/23"
+      ]
     },
-    "C15": {
+    "C22": {
       "finding": {
-        "path": "docs/handoffs/sol-native-review/relay-workflow.json",
-        "line": 248,
-        "message": "Landed closure can miss a change to the record helper that invalidates the qualified behavior.",
-        "id": "C15",
+        "path": "docs/handoffs/sol-native-review/runtime-authority.json",
+        "line": 532,
+        "message": "The prescribed C6 command can pass without required negative controls.",
+        "id": "C22",
         "severity": "P1",
         "confidence": "low",
         "lens": "correctness-edges",
         "class": "edges.category",
         "node": "lucy-lens-correctness-edges",
         "rule": "edges.category",
-        "trigger": "At candidate.contract closure, an authorized merge preserves C's exact error.ts and error.test.ts blobs but incorporates an upstream record.ts change that makes isRecord reject null-prototype objects. The exact landed Atlas read can still be fresh and anchored to the unchanged C source blob, yet errorData now takes the non-record branch and loses E_BAD. The listed closure checks do not require landed parity for record.ts, which the pre-sign diagnostic explicitly binds, or a rerun if it differs.",
-        "rungs": [
-          "quote"
-        ],
-        "evidence": {
-          "kind": "quote",
-          "path": "docs/handoffs/sol-native-review/relay-workflow.json",
-          "startLine": 248,
-          "endLine": 248
-        },
-        "status": "open"
-      },
-      "source": "https://github.com/gustavomhss/hugr-orchestra/blob/cfd501ffedf00733e1e1cd58e0f3a4b4241b6844/modules/maestro/coordination/test/v2-atlas-closure.test.ts",
-      "qualifiedEvidenceRefs": [
-        "currentRuntimeQualification/officialLinuxEvidence/dedicatedHostedControl/verifiedResults/26"
-      ],
-      "scope": "hosted synthetic boundary control; native rereview still required"
-    },
-    "C43": {
-      "finding": {
-        "path": "docs/handoffs/sol-native-review/relay-workflow.json",
-        "line": 73,
-        "message": "Successful custom coercion on a null-prototype record is not covered by the pre-sign diagnostic.",
-        "id": "C43",
-        "severity": "P2",
-        "confidence": "low",
-        "lens": "correctness-edges",
-        "class": "edges.category",
-        "node": "lucy-lens-correctness-edges",
-        "rule": "edges.category",
-        "trigger": "The acceptance.verify pre-sign diagnostic does not cross a null prototype with successful custom coercion. For Object.setPrototypeOf({ code: \"E_CUSTOM\", toString() { return \"custom diagnostic\" } }, null), the original errorMessage returns \"custom diagnostic\". A candidate that sends every null-prototype object straight to errorFormat would regress this input while passing the frozen data-only case and the pinned probe's ordinary-object coercion checks.",
-        "rungs": [
-          "quote"
-        ],
-        "evidence": {
-          "kind": "quote",
-          "path": "docs/handoffs/sol-native-review/relay-workflow.json",
-          "startLine": 73,
-          "endLine": 73
-        },
-        "status": "open"
-      },
-      "source": "https://github.com/gustavomhss/hugr-orchestra/blob/cfd501ffedf00733e1e1cd58e0f3a4b4241b6844/docs/handoffs/sol-native-review/verify-candidate-diagnostic.sh",
-      "qualifiedEvidenceRefs": [
-        "currentRuntimeQualification/officialLinuxEvidence/exactDiagnosticBaseline/verifiedResults/7"
-      ],
-      "scope": "hosted synthetic boundary control; native rereview still required"
-    },
-    "C56": {
-      "finding": {
-        "path": "docs/handoffs/sol-native-review/runtime-authority.json",
-        "line": 421,
-        "message": "The attestation recipe does not establish read-only diagnostic execution for the full checkout.",
-        "id": "C56",
-        "endLine": 426,
-        "severity": "P2",
-        "confidence": "low",
-        "lens": "correctness-edges",
-        "class": "edges.category",
-        "node": "lucy-lens-correctness-edges",
-        "rule": "edges.category",
-        "trigger": "Under acceptance.verify, the candidate module is imported from an ordinary writable detached worktree before independent code review. If the diagnostic run writes a tracked file outside error.ts, record.ts and error.test.ts, the full-tree status check has already run and the pinned script's final check only covers those three paths. The diagnostic can report PASS despite not running read-only.",
+        "trigger": "Run the prescribed six-argument C6 command with the exact current manifest, plan and Session, but with the three ORCHESTRA_SOL_*_NEGATIVE variables unset. The driver can emit PASS for the current binding without running the required wrong-Session, reversed-write-path, or Sprint mutation controls. Its final check requires only PASS and the matching plan and Session IDs.",
         "rungs": [
           "quote"
         ],
         "evidence": {
           "kind": "quote",
           "path": "docs/handoffs/sol-native-review/runtime-authority.json",
-          "startLine": 409,
-          "endLine": 428
+          "startLine": 531,
+          "endLine": 533
         },
         "status": "open"
       },
-      "source": "https://github.com/gustavomhss/hugr-orchestra/blob/cfd501ffedf00733e1e1cd58e0f3a4b4241b6844/docs/handoffs/sol-native-review/verify-candidate-diagnostic.sh",
+      "source": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/modules/maestro/coordination/test/fixture/verify-sol-materialization-receipt-control.sh",
       "qualifiedEvidenceRefs": [
-        "currentRuntimeQualification/officialLinuxEvidence/exactDiagnosticBaseline/verifiedResults/2"
-      ],
-      "scope": "hosted synthetic boundary control; native rereview still required"
+        "currentRuntimeQualification/officialLinuxEvidence/dedicatedHostedControl/verifiedResults/0"
+      ]
+    },
+    "C5": {
+      "finding": {
+        "path": "docs/handoffs/sol-native-review/relay-workflow.json",
+        "line": 26,
+        "message": "The documented publication invariant is not enforced through append or replay.",
+        "id": "C5",
+        "severity": "P1",
+        "confidence": "low",
+        "lens": "correctness-logic",
+        "class": "logic.invariant",
+        "node": "lucy-lens-correctness-logic",
+        "rule": "logic.invariant",
+        "trigger": "For candidate.contract, unpublish the bound Relay document through the authoring store after the presentation tool's verifyWorkflow call returns but before the final presentation transaction completes. The pinned tool checks the publication only before entering that transaction. Its final check rereads review and Git state, not the publication, so first use can append an event and replay can return a rendering after the publication becomes unavailable. The stated custody protocol covers checkout, Git metadata and plan-receipt writes, not authoring-store mutations.",
+        "rungs": [
+          "quote"
+        ],
+        "evidence": {
+          "kind": "quote",
+          "path": "modules/maestro/coordination/src/v2/tools/approval.ts",
+          "startLine": 163,
+          "endLine": 230
+        },
+        "status": "open"
+      },
+      "sameQualifiedControl": {
+        "ref": "runtime-authority.json#/compactReviewRemediation/C6"
+      }
+    },
+    "C24": {
+      "finding": {
+        "path": "docs/handoffs/sol-native-review/relay-workflow.json",
+        "line": 11,
+        "message": "A failed custody release can strand replay after a successful presentation.",
+        "id": "C24",
+        "severity": "P2",
+        "confidence": "low",
+        "lens": "correctness-reliability",
+        "class": "reliability.error-handling",
+        "node": "lucy-lens-correctness-reliability",
+        "rule": "reliability.error-handling",
+        "trigger": "At candidate.contract, a transient filesystem error makes rmdir fail after the protected presentation transaction commits. The tool still returns success and leaves the lock directory behind. After the filesystem recovers, exact replay still reports custody busy because acquisition cannot distinguish the abandoned lock from a live holder.",
+        "rungs": [
+          "quote"
+        ],
+        "evidence": {
+          "kind": "quote",
+          "path": "modules/maestro/coordination/src/v2/workflow/receipt-custody.ts",
+          "startLine": 20,
+          "endLine": 33
+        },
+        "status": "open"
+      },
+      "source": "https://github.com/gustavomhss/hugr-orchestra/blob/d2d6901a5d543189e0fe11e817d1ec66d079e10c/modules/maestro/coordination/test/v2-workflow-receipt-custody.test.ts",
+      "qualifiedEvidenceRefs": [
+        "currentRuntimeQualification/officialLinuxEvidence/dedicatedHostedControl/verifiedResults/24"
+      ]
+    },
+    "C29": {
+      "finding": {
+        "path": "docs/handoffs/sol-native-review/relay-workflow.json",
+        "line": 23,
+        "message": "The C6 driver does not fail when negative-control evidence is missing.",
+        "id": "C29",
+        "endLine": 28,
+        "severity": "P2",
+        "confidence": "low",
+        "lens": "correctness-reliability",
+        "class": "reliability.error-handling",
+        "node": "lucy-lens-correctness-reliability",
+        "rule": "reliability.error-handling",
+        "trigger": "At candidate.contract, run the documented fresh C6 command with the exact current manifest, plan and Session but without the three negative-control environment flags. The driver can emit PASS without exercising the required Sprint substitutions, reversed write-path binding or wrong-Session lookup. The receipt gives no failure when those results are empty or null.",
+        "rungs": [
+          "quote"
+        ],
+        "evidence": {
+          "kind": "quote",
+          "path": "modules/maestro/coordination/test/fixture/verify-sol-materialization-case.sh",
+          "startLine": 60,
+          "endLine": 87
+        },
+        "status": "open"
+      },
+      "sameQualifiedControl": {
+        "ref": "runtime-authority.json#/compactReviewRemediation/C22"
+      }
+    },
+    "C27": {
+      "finding": {
+        "path": "docs/handoffs/sol-native-review/relay-workflow.json",
+        "line": 23,
+        "message": "The handoff permits a C6 PASS with empty or null negative results.",
+        "id": "C27",
+        "endLine": 25,
+        "severity": "P2",
+        "confidence": "low",
+        "lens": "correctness-edges",
+        "class": "edges.category",
+        "node": "lucy-lens-correctness-edges",
+        "rule": "edges.category",
+        "trigger": "At candidate.contract, run the documented six-argument C6 command in a fresh runner with the three ORCHESTRA_SOL_*_NEGATIVE flags unset. The driver can report PASS with negativeControls empty and both native negative results null, even though none of the required Sprint substitutions, reversed-binding or wrong-Session probes ran.",
+        "rungs": [
+          "quote"
+        ],
+        "evidence": {
+          "kind": "quote",
+          "path": "docs/handoffs/sol-native-review/relay-workflow.json",
+          "startLine": 23,
+          "endLine": 28
+        },
+        "status": "open"
+      },
+      "sameQualifiedControl": {
+        "ref": "runtime-authority.json#/compactReviewRemediation/C22"
+      }
     }
   }
 }
