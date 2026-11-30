@@ -1,6 +1,6 @@
 import { useLocation, useNavigate } from "@solidjs/router"
 import { makeEventListener } from "@solid-primitives/event-listener"
-import { createMemo, Match, onCleanup, Show, Switch } from "solid-js"
+import { createMemo, createResource, Match, onCleanup, Show, Switch } from "solid-js"
 import { createStore } from "solid-js/store"
 import { Dynamic } from "solid-js/web"
 import { useLanguage } from "@/context/language"
@@ -26,6 +26,7 @@ import { num } from "./kit/format"
 import { createToaster, Toast } from "./kit/toast"
 import { AtlasSheetHost } from "./sheets/host"
 import { AtlasSetup } from "./views/setup"
+import { GenesisKnowledgeOnly } from "./views/genesis-knowledge"
 import { atlasInspector, atlasViews } from "./views"
 
 // The Atlas chapter (D7): the sub-navigation rail, the main view chosen by the URL, the fact inspector, the toast.
@@ -44,15 +45,41 @@ export default function AtlasPage(props: ChapterPageProps) {
       }
     return { message: formatServerError(error, language.t, language.t("error.chain.unknown")) }
   })
+  const transport = createAtlasAPI(sdk(), serverSDK().orchestra)
   void controller.select({
     server: ServerConnection.key(props.server),
     directory: props.directory,
-    transport: createAtlasAPI(sdk(), serverSDK().orchestra),
+    transport,
+  })
+  const genesisRead = { current: undefined as AbortController | undefined }
+  onCleanup(() => genesisRead.current?.abort())
+  const canReadGenesis = () => !!controller.state.snapshot || controller.state.empty
+  const [genesisKnowledge, { refetch: refetchGenesis }] = createResource(canReadGenesis, async () => {
+    genesisRead.current?.abort()
+    const request = new AbortController()
+    genesisRead.current = request
+    try {
+      return await transport.genesisKnowledge(request.signal)
+    } catch (error) {
+      if (request.signal.aborted || (error instanceof AtlasAPIError && error.reason === "unsupported"))
+        return { kind: "not-configured" } as const
+      console.error("Genesis knowledge could not be verified", error)
+      return { kind: "unavailable" } as const
+    }
   })
   onCleanup(() => controller.dispose())
   onCleanup(() => setCrumbTrail([]))
   // D6: refetch on window focus, at most once a minute.
-  makeEventListener(window, "focus", () => void controller.revalidate())
+  const refreshGenesis = () => {
+    if (canReadGenesis()) void refetchGenesis()
+  }
+  const genesisRefresh = { checkedAt: Date.now() }
+  makeEventListener(window, "focus", () => {
+    void controller.revalidate()
+    if (Date.now() - genesisRefresh.checkedAt < 60_000) return
+    genesisRefresh.checkedAt = Date.now()
+    refreshGenesis()
+  })
   const model = createMemo(() => (controller.state.snapshot ? createAtlasModel(controller.state.snapshot) : undefined))
   const toaster = createToaster()
   const [frame, setFrame] = createStore({
@@ -67,6 +94,12 @@ export default function AtlasPage(props: ChapterPageProps) {
     route,
     model,
     controller,
+    genesisKnowledge,
+    refresh: () => {
+      genesisRefresh.checkedAt = Date.now()
+      refreshGenesis()
+      void controller.refresh()
+    },
     go,
     setQuery: (patch, replace) => go(withQuery(route(), patch), replace),
     open: (key) => go(route().view === "fact" ? atlasHref("fact", key) : withQuery(route(), { fact: key, why: undefined })),
@@ -154,6 +187,12 @@ export default function AtlasPage(props: ChapterPageProps) {
                   <strong>{language.t("orchestra.atlas.frame.unavailable")}</strong>
                 </div>
               </div>
+            </Match>
+            <Match when={
+              controller.state.empty && (route().view === "overview" || route().view === "explore") &&
+              (genesisKnowledge.loading || genesisKnowledge()?.kind === "unavailable" || genesisKnowledge()?.kind === "knowledge")
+            }>
+              <GenesisKnowledgeOnly />
             </Match>
             <Match when={controller.state.empty}>
               <div class="at-page narrow">

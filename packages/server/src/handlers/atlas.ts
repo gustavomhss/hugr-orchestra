@@ -1,4 +1,5 @@
 import { Atlas } from "@orchestra/core/atlas"
+import { readAtlasGenesisKnowledge } from "@orchestra/core/atlas-genesis"
 import { SessionRunnerModel } from "@orchestra/core/session/runner"
 import { Catalog } from "@orchestra/core/catalog"
 import { Integration } from "@orchestra/core/integration"
@@ -71,6 +72,17 @@ export const AtlasHandler = HttpApiBuilder.group(Api, "server.atlas", (handlers)
     })
     return handlers
       .handle("atlas.snapshot", () => at((atlas) => atlas.snapshot()))
+      .handle("atlas.genesisKnowledge", () =>
+        response(
+          Effect.gen(function* () {
+            const location = yield* Location.Service
+            return yield* readAtlasGenesisKnowledge(
+              Atlas.storeRoot(location.project.directory, location.directory),
+              dependencies.processes,
+            )
+          }).pipe(Effect.mapError(unavailable)),
+        ),
+      )
       .handle("atlas.reasoning", (ctx) => at((atlas) => atlas.reasoning(ctx.params.id)))
       .handle("atlas.own", (ctx) => at((atlas) => atlas.own(ctx.query.scope)))
       .handle("atlas.health", () => at((atlas) => atlas.health()))

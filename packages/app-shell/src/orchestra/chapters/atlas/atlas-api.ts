@@ -39,6 +39,7 @@ export function createAtlasAPI(sdk: Pick<DirectorySDK, "directory">, orchestra?:
   }
   return {
     snapshot: (signal?: AbortSignal) => call("snapshot", {}, signal),
+    genesisKnowledge: (signal?: AbortSignal) => call("genesisKnowledge", {}, signal),
     reasoning: (id: string, signal?: AbortSignal) => call("reasoning", { id }, signal),
     own: (scope: string, signal?: AbortSignal) => call("own", { scope }, signal),
     health: (signal?: AbortSignal) => call("health", {}, signal),
