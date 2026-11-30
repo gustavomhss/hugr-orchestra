@@ -518,6 +518,7 @@ jobs:
   # exists with the size and sha512 it records. Runs on dry runs too: its artifact is what a real run publishes.
   feed:
     needs: [build]
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

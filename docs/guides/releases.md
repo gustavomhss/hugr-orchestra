@@ -4,7 +4,8 @@
 
 To sign Desktop only on macOS, use `release-desktop` with `sign_macos=true` and `publish=false`. The protected
 `release` environment supplies `APPLE_CERTIFICATE_P12_BASE64`, `APPLE_CERTIFICATE_PASSWORD` and `APPLE_TEAM_ID`.
-For notarization it prefers `APPLE_API_KEY_P8_BASE64`, `APPLE_API_KEY_ID` and `APPLE_API_ISSUER`. It also accepts
+For notarization it prefers an App Store Connect team key supplied as `APPLE_API_KEY_P8_BASE64`,
+`APPLE_API_KEY_ID` and `APPLE_API_ISSUER`. It also accepts
 `APPLE_ID` and `APPLE_APP_SPECIFIC_PASSWORD` when the API credentials are absent. `sign=true` still requests signing
 on both macOS and Windows.
 The signed macOS feed carries the update ZIPs for Apple Silicon and Intel. The separately notarized DMGs remain
