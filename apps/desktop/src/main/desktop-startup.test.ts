@@ -17,7 +17,12 @@ test("owned startup can finish early or give the native window a turn", async ()
   nativeReady.resolve()
 
   const slow = Promise.withResolvers<void>()
-  expect(await prioritizeOwnedStartup(slow.promise, nativeReady.promise, 0)).toBe(false)
+  const windowReady = Promise.withResolvers<void>()
+  const wait = prioritizeOwnedStartup(slow.promise, windowReady.promise, 0)
+  const beforeNativeReady = await Promise.race([wait, Bun.sleep(10).then(() => "held")])
+  expect(beforeNativeReady).toBe("held")
+  windowReady.resolve()
+  expect(await wait).toBe(false)
   slow.resolve()
 })
 

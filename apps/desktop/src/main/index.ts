@@ -370,8 +370,8 @@ const main = Effect.gen(function* () {
     // home directory that Location watched the whole home and cost about three more seconds of startup; an empty
     // directory of the app's own boots fast and watches nothing.
     const cwd = join(app.getPath("userData"), "global")
-    mkdirSync(cwd, { recursive: true })
     return shutdown.startup.acquire(async (signal) => {
+      mkdirSync(cwd, { recursive: true })
       const [cli, env, dock] = await Promise.allSettled([
         resolveOwnedCli(logger, () => shellEnvReady.then((shellEnv) => shellEnv?.XDG_STATE_HOME), signal),
         shellEnvReady.then(() => sidecarLaunchEnv(app.getPath("userData"))).then((environment) => {
