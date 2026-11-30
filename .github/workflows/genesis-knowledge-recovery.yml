@@ -50,7 +50,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -93,7 +93,7 @@ jobs:
         run: bun run check:guards --base origin/dev
       - name: Preserve integrity receipt
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: genesis-knowledge-integrity-${{ github.sha }}
           if-no-files-found: error
@@ -108,7 +108,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -161,7 +161,7 @@ jobs:
             --output "$RUNNER_TEMP/s4-change"
       - name: Preserve evidence
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: s4-knowledge-prepare-${{ github.sha }}-${{ github.run_attempt }}
           path: |
@@ -171,7 +171,7 @@ jobs:
           retention-days: 30
       - name: Preserve publication and reader receipts
         if: always() && github.event_name == 'workflow_dispatch' && (inputs.publish_full15 || inputs.maintenance_reuse || inputs.maintenance_change_prepare || inputs.maintenance_change_execute)
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: s4-isolated-publication-${{ github.sha }}-${{ github.run_attempt }}
           path: |
