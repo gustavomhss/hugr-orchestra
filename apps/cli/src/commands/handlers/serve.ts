@@ -371,4 +371,3 @@ function hosts(artifact: CapabilityArtifacts.WorktreeProvider | undefined, prote
       [ToolRegistry.node, profiled.registry] as const, [ToolRegistry.toolsNode, profiled.tools] as const] }]
 
 }
-
