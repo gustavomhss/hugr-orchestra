@@ -285,7 +285,7 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
     },
     // K4 writes a scope once, so the lead holds its final turn's set; the record tool refuses outside that turn.
     tools: stageTools(quick ? [...input.stages.lead, ...input.stages.lens, ...input.stages.final] : [...input.stages.lead, ...input.stages.final]),
-    budgets: { loads: routedTier.budget.loadsPerSession, toolCalls: routedTier.budget.toolCallsPerSession },
+    budgets: { loads: routedTier.budget.loadsPerSession, toolCalls: standalone ? routedTier.budget.toolCallsPerSession : null },
   }
   yield* ReviewFanoutSupportV2.narrow(input.store, lead, leadScope)
   const profileNode = catalog.route.profiles.find((profile) => profile.id === routed.record.profile.id)?.node
@@ -295,6 +295,8 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
     `Profile: ${routed.record.profile.id}. Tier: ${ReviewRouting.tier(routed.record)}.`,
     yield* ReviewFanoutSupportV2.deliver(input, leadScope, ENTRY_NODE),
     ...(profileNode ? [yield* ReviewFanoutSupportV2.deliver(input, leadScope, profileNode)] : []),
+    ...ReviewFanoutSupportV2.completion(leadScope,
+      "Entry ends with the required entry record: identify the admitted intent, acceptance and controls to examine, or name the missing input. Do not hunt in this stage."),
     `Routing record (host-chosen; you may confirm or decline its content overlays, add at most ${ReviewResultV2.CAPS.addedOverlays} overlays and raise the tier one step, each with a quote):\n${JSON.stringify(routed.record)}`,
     ...(open.length ? [ReviewFanoutSupportV2.data("open findings of the first round", JSON.stringify(open))] : []),
     ...ReviewFanoutSupportV2.rules(input),
@@ -337,7 +339,8 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
   const verify = (request: ReviewFanoutVerificationV2.Request, routing: ReviewRouting.Record, intent: ReviewFanoutVerificationV2.Intent) =>
     ReviewFanoutVerificationV2.run({ catalog, routing, tier, intent, report, analysis, verifierModel: input.verifierModel,
       reviewed: input.reviewed, ...(port.scopedProbe ? { scopedProbe: port.scopedProbe } : {}), teamStack, auditNodes, allowedNodes: (nodes) => allowedNodes(nodes, routing),
-      tools: stageTools(input.stages.verifier), create: port.create, run: runStage, region: port.region,
+      tools: stageTools(input.stages.verifier), toolCalls: standalone ? tier.budget.toolCallsPerSession : null,
+      create: port.create, run: runStage, region: port.region,
       bind: (child, offered) => bind(child, "verifier", { offered, cap: tier.probeAttempts, observeProbes }),
       narrow: (child, scope) => ReviewFanoutSupportV2.narrow(input.store, child, scope),
       deliver: (scope, node) => ReviewFanoutSupportV2.deliver(input, scope, node),
@@ -403,6 +406,9 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
       }
       const reply = yield* runStage(lead, [
         ...body,
+        ...ReviewFanoutSupportV2.completion(leadScope, entryBlocker
+          ? "Entry is incomplete. Return the named blocker and required blocked card; do not fabricate a verdict or receipt."
+          : "Finish after consolidating the admitted controls, coverage and confirmed findings: call maestro_record_review with APPROVE, FIX_FIRST or REJECT under the supplied record contract, and verify that it accepted the durable record. Prose or an exhausted counter does not replace that record. Do not reopen completed coverage without new evidence."),
         ...(report ? [`Scope: ${JSON.stringify(input.facts.scope)}`, "The report must omit the verdict property. Return no governed receipt or record call."] : []),
         `reviewMethodVersion: ${method}`,
         `routingDigest: ${ReviewRouting.digest(sessionRecord)}`,
@@ -519,7 +525,7 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
         const scope: SessionScope.Scope = {
           skills: { entry: job.lens.node, allow: unique([...allowedNodes(ReviewFanoutSupportV2.below(input.skills, job.lens.node), afterEntry), ...teamStack]) },
           tools: stageTools(input.stages.lens),
-          budgets: { loads: tier.budget.loadsPerSession, toolCalls: tier.budget.toolCallsPerSession },
+          budgets: { loads: tier.budget.loadsPerSession, toolCalls: standalone ? tier.budget.toolCallsPerSession : null },
         }
         yield* ReviewFanoutSupportV2.narrow(input.store, child, scope)
         const shown = capItems(job.lens.id)
@@ -532,6 +538,8 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
             ? [`Sample ${job.sample + 1} of ${tier.budget.samples}. Independent hunt; no other sample's transcript or reply is included.`]
             : []),
           yield* ReviewFanoutSupportV2.deliver(input, scope, job.lens.node),
+          ...ReviewFanoutSupportV2.completion(scope,
+            "Hunt ends with the required lens record after examining the assigned slice against its admitted acceptance and controls. Return supported candidates and coverage, including an empty candidate list when warranted. Resolve the assigned coverage; do not expand the scope or reread settled evidence without a concrete reason."),
           ...(teamStack.length ? [`team-stack nodes you may load: ${teamStack.join(", ")}`] : []),
           ...ReviewFanoutSupportV2.rules(input),
           DATA_RULE,

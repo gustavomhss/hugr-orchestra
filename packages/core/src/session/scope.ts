@@ -17,7 +17,11 @@ export const Scope = Schema.Struct({
   }),
   /** Tool ids the Session may call. For a Claude Code built-in, the id is Orchestra's name for it (`read`, `grep`, ...). */
   tools: Schema.Array(Schema.NonEmptyString),
-  budgets: Schema.Struct({ loads: NonNegativeInt, toolCalls: PositiveInt }),
+  budgets: Schema.Struct({
+    loads: NonNegativeInt,
+    /** Null explicitly keeps authorized tools available until the task's completion contract is met. Calls still count. */
+    toolCalls: Schema.NullOr(PositiveInt),
+  }),
 })
 export type Scope = typeof Scope.Type
 
@@ -97,8 +101,9 @@ export function admit(state: State, request: Request): State {
 
 export const allowsSkill = (scope: Scope, name: string) => scope.skills.allow.includes(name)
 
-/** True once the tool call budget is spent: the Session's next turn is its last. */
-export const exhausted = (state: State) => state.toolCalls >= state.scope.budgets.toolCalls
+/** A numeric call budget ends the Session's tool work; null leaves completion to the scoped task's contract. */
+export const exhausted = (state: State) =>
+  state.scope.budgets.toolCalls !== null && state.toolCalls >= state.scope.budgets.toolCalls
 
 function deviation(kind: Deviation["kind"], name: string, detail: string): Deviation {
   return { kind, name, detail }
