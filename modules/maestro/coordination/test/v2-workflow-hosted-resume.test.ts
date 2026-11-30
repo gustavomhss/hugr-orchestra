@@ -542,15 +542,19 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     ]
     const withdrawDuringGuard = mode === "c-withdrawn" || mode === "approval-withdrawn" || mode === "junit-withdrawn"
     const publicationChecksum = "2dbd699ea7e0be4e7ff74732143dd271549a00fd2586aebbf5bbf73e685ebc6a"
+    const rawPublication = publishedGraph ? yield* Effect.promise(() =>
+      Bun.file(path.join(import.meta.dir, "fixture/sol-published-version-authoring-raw.json")).text(),
+    ) : undefined
+    const rawVersionBodySHA256 = rawPublication === undefined ? undefined
+      : createHash("sha256").update(rawPublication).digest("hex")
     const documentID = yield* Effect.gen(function* () {
-      if (publishedGraph) {
-        const published = Schema.decodeUnknownSync(RelayAuthoring.Version)(yield* Effect.promise(() =>
-          Bun.file(path.join(import.meta.dir, "fixture/sol-catalog-publication.json")).json(),
-        ))
+      if (rawPublication !== undefined) {
+        const published = Schema.decodeUnknownSync(Schema.fromJsonString(RelayAuthoring.Version))(rawPublication)
         expect(published.id).toBe(SolWorkflowCatalog.documentID)
         expect(published.versionId).toBe(SolWorkflowCatalog.versionID)
         expect(AuthoringStore.checksum(published)).toBe(publicationChecksum)
-        // Authoring save creates a new version. Import the existing immutable body into this disposable store instead.
+        expect(rawVersionBodySHA256).toBe("e41f9a408e1c96a9f9b89bcfaaed95705261921e523d48bf0eb443a02fa58fa1")
+        // The compiler retains authored member order. Seed the exact version row instead of re-encoding a validated object.
         yield* Effect.promise(async () => {
           const { Database } = await import("bun:sqlite")
           using db = new Database(path.join(relay.paths.root, "authoring.sqlite3"), { strict: true })
@@ -559,7 +563,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
               parent.projectID, published.id, JSON.stringify({ ...published, active: true, activeVersionId: published.versionId }),
             )
             db.query("insert into versions(workspace,document_id,id,body) values(?,?,?,?)").run(
-              parent.projectID, published.id, published.versionId, JSON.stringify(published),
+              parent.projectID, published.id, published.versionId, rawPublication,
             )
           })()
         })
@@ -1326,6 +1330,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
           publication: {
             documentID: publication.documentID, activeVersionID: publication.activeVersionID,
             immutableVersionBodyChecksum: publication.immutableVersionBodyChecksum,
+            rawVersionBodySHA256,
           },
           materializationDigest: acquired.definition.materialization.digest,
           workPackages: acquired.sprint.work_packages.map((item) => item.id),
