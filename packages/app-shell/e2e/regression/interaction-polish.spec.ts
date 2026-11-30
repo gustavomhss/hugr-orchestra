@@ -152,7 +152,12 @@ test("readonly todo focus is visible and its progress stops pulsing with reduced
   if (await expand.count()) await expand.click()
   const task = dock.getByRole("checkbox", { name: "Keep keyboard focus visible", exact: true })
   await expect(task).toHaveAttribute("aria-readonly", "true")
-  await task.focus()
+  // Establish real keyboard modality: programmatic focus after clicking Expand need not match :focus-visible.
+  await dock.getByRole("button", { name: "Collapse", exact: true }).focus()
+  await page.keyboard.press("Tab")
+  const completed = dock.getByRole("checkbox", { name: "Review the existing interaction", exact: true })
+  await expect(completed).toBeFocused()
+  await completed.press("Tab")
   await expect(task).toBeFocused()
   const control = task.locator("+ [data-slot='checkbox-checkbox-control']")
   await expect.poll(() => control.evaluate((element) => getComputedStyle(element).boxShadow)).not.toBe("none")

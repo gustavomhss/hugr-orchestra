@@ -187,6 +187,7 @@ export function InboxDetail(props: {
                                 .send({ location: location(), id: pair.id, text: pair.text, click: true })
                                 .then((result) => {
                                   if (!result.data.sent) throw new Error("send-refused")
+                                  setStore("draftBaselines", pair.id, "")
                                   setStore("drafts", pair.id, "")
                                 }),
                             "sent",
@@ -233,7 +234,10 @@ export function InboxDetail(props: {
                             location: location(),
                             id: item.id,
                             text: store.drafts[item.id] ?? "",
-                          }).then((result) => setStore("items", (items) => items.map((current) => current.id === item.id ? result.data : current))),
+                          }).then((result) => {
+                            setStore("draftBaselines", item.id, result.data.draft ?? "")
+                            setStore("items", (items) => items.map((current) => current.id === item.id ? result.data : current))
+                          }),
                         "saved",
                       )
                     }
@@ -277,12 +281,14 @@ export function InboxDetail(props: {
                     disabled={store.busy || !store.drafts[item.id]?.trim()}
                     onClick={() =>
                       void act(
-                        () =>
-                          api().originDraft({
+                        () => {
+                          const text = store.drafts[item.id] ?? ""
+                          return api().originDraft({
                             location: location(),
                             id: item.id,
-                            text: store.drafts[item.id] ?? "",
-                          }),
+                            text,
+                          }).then(() => setStore("draftBaselines", item.id, text))
+                        },
                         "originSaved",
                       )
                     }

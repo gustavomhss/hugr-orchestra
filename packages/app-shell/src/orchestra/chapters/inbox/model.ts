@@ -76,6 +76,7 @@ export type InboxStore = {
   selected: string | undefined
   composing: string | undefined
   drafts: Record<string, string>
+  draftBaselines: Record<string, string>
   confirmation: { id: string; text: string; thread: string } | undefined
   revision: number
 }

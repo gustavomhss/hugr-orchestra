@@ -40,12 +40,12 @@ test("General selects expose their field names and shell help to assistive techn
   await page.goto("/orchestra/settings?section=general", { waitUntil: "domcontentloaded" })
   const view = page.locator('[data-mx-page="settings"]')
   for (const name of ["Language", "Terminal shell", "Agent", "Permissions", "Errors"]) {
-    const select = view.getByRole("combobox", { name: new RegExp(`^${name}\\b`) })
+    const select = view.getByRole("button", { name: new RegExp(`^${name}\\b`) })
     await expect(select).toHaveAccessibleName(new RegExp(name))
     await select.focus()
     await expect(select).toBeFocused()
   }
-  await expect(view.getByRole("combobox", { name: /^Terminal shell\b/ })).toHaveAccessibleDescription(/shell/i)
+  await expect(view.getByRole("button", { name: /^Terminal shell\b/ })).toHaveAccessibleDescription(/shell/i)
 })
 
 test("Models reports a failed scoped catalog and retries it without claiming there are no models", async ({ page }) => {

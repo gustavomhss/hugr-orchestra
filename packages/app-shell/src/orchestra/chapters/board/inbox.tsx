@@ -27,12 +27,63 @@ export function Inbox(props: { replies: ReturnType<typeof createReplyDrafts>; fo
   const [filter, setFilter] = createSignal<string | undefined>(props.focus?.key)
   let root: HTMLElement | undefined
   let controller: AbortController | undefined
+  let historyController: AbortController | undefined
+  let historyFailures = new Map<string, { activity: boolean; issues: number[] }>()
   let disposed = false
-  onCleanup(() => { disposed = true; controller?.abort() })
+  onCleanup(() => { disposed = true; controller?.abort(); historyController?.abort() })
+
+  const loadHistory = async (keys: readonly string[], signal: AbortSignal, retry = false) => {
+    const client = api()
+    const now = Date.now()
+    const activity = await Promise.allSettled(keys.map(async (key) => {
+      const previous = store.activity.find((entry) => entry.key === key)
+      const failure = retry ? historyFailures.get(key) : undefined
+      // If only option labels failed, the acknowledged activity does not need another request.
+      const rows = failure && !failure.activity && previous ? previous.rows : await client.activity({ key }, { signal })
+      const issues = failure && !failure.activity ? failure.issues
+        : [...new Set(answered(rows, now).flatMap((entry) => (entry.issue === null ? [] : [entry.issue])))].slice(0, 10)
+      const pages = await Promise.allSettled(issues.map((number) => client.issue({ key, number: String(number) }, { signal })))
+      const labels = Object.fromEntries(pages.flatMap((page) => page.status === "fulfilled" ? optionLabels(page.value) : []))
+      return {
+        value: { key, rows, labels: { ...previous?.labels, ...labels } },
+        issues: pages.flatMap((page, index) => {
+          if (page.status === "fulfilled") return []
+          if (!signal.aborted) console.error("failed to read answered question", page.reason)
+          return [issues[index]!]
+        }),
+      }
+    }))
+    if (signal.aborted) return
+    const next = new Map(historyFailures)
+    const rows = activity.flatMap((result, index) => {
+      const key = keys[index]!
+      next.delete(key)
+      if (result.status === "fulfilled") {
+        if (result.value.issues.length) next.set(key, { activity: false, issues: result.value.issues })
+        return [result.value.value]
+      }
+      console.error("failed to refresh Needs you history", result.reason)
+      next.set(key, { activity: true, issues: [] })
+      const previous = store.activity.find((entry) => entry.key === key)
+      return previous ? [previous] : []
+    })
+    historyFailures = next
+    setStore("activity", reconcile([...store.activity.filter((entry) => !keys.includes(entry.key)), ...rows]))
+    setStore({ activityLoading: false, activityFailed: next.size > 0 })
+  }
+
+  const retryHistory = () => {
+    if (store.loading || store.activityLoading) return
+    historyController?.abort()
+    historyController = new AbortController()
+    setStore("activityLoading", true)
+    return loadHistory([...historyFailures.keys()], historyController.signal, true)
+  }
 
   // One read per project; the answered list needs each project's activity and the issue pages that name the options.
   const load = async () => {
     controller?.abort()
+    historyController?.abort()
     const current = new AbortController()
     controller = current
     const signal = current.signal
@@ -42,7 +93,7 @@ export function Inbox(props: { replies: ReturnType<typeof createReplyDrafts>; fo
       return undefined
     })
     if (signal.aborted) return
-    if (!list) return setStore({ failed: true, loading: false, activityLoading: false, activityFailed: true })
+    if (!list) return setStore({ failed: true, loading: false, activityLoading: false })
     const snapshots = await Promise.allSettled(list.map((item) => api().get({ key: item.project.key }, { signal })))
     if (signal.aborted) return
     setStore("snapshots", reconcile(snapshots.flatMap((item, index) => {
@@ -53,35 +104,10 @@ export function Inbox(props: { replies: ReturnType<typeof createReplyDrafts>; fo
     })))
     // A project whose snapshot failed may hold open questions, so an empty inbox cannot read as "nothing waiting".
     setStore({ failed: snapshots.some((item) => item.status === "rejected"), loading: false })
-    const now = Date.now()
-    const activity = await Promise.allSettled(
-      list.map(async (item) => {
-        const rows = await api().activity({ key: item.project.key }, { signal })
-        const issues = [...new Set(answered(rows, now).flatMap((entry) => (entry.issue === null ? [] : [entry.issue])))]
-        const pages = await Promise.allSettled(
-          issues.slice(0, 10).map((number) => api().issue({ key: item.project.key, number: String(number) }, { signal })),
-        )
-        const labels = Object.fromEntries(
-          pages.flatMap((page) => (page.status === "fulfilled" ? optionLabels(page.value) : [])),
-        )
-        const incomplete = pages.some((page) => page.status === "rejected")
-        for (const page of pages) if (page.status === "rejected" && !signal.aborted) console.error("failed to read answered question", page.reason)
-        const previous = store.activity.find((entry) => entry.key === item.project.key)
-        return { key: item.project.key, rows, labels: { ...previous?.labels, ...labels }, incomplete }
-      }),
-    )
-    if (signal.aborted) return
-    const rows = activity.flatMap((result, index) => {
-      if (result.status === "fulfilled") return [result.value]
-      console.error("failed to refresh Needs you history", result.reason)
-      const previous = store.activity.find((entry) => entry.key === list[index]?.project.key)
-      return previous ? [{ ...previous, incomplete: true }] : []
-    })
-    setStore("activity", reconcile(rows))
-    setStore({
-      activityLoading: false,
-      activityFailed: activity.some((result) => result.status === "rejected") || rows.some((row) => row.incomplete),
-    })
+    const keys = list.map((item) => item.project.key)
+    historyFailures = new Map([...historyFailures].filter(([key]) => keys.includes(key)))
+    setStore("activity", (entries) => entries.filter((entry) => keys.includes(entry.key)))
+    await loadHistory(keys, signal)
   }
   onMount(() => void load())
   onCleanup(
@@ -314,7 +340,7 @@ export function Inbox(props: { replies: ReturnType<typeof createReplyDrafts>; fo
           <Show when={store.activityFailed}>
             <div class="mx-error" role="alert">
               <p>{t("orchestra.board.inbox.historyFailed")}</p>
-              <button type="button" class="mx-btn" disabled={store.activityLoading || store.loading} onClick={() => void load()}>
+              <button type="button" class="mx-btn" disabled={store.activityLoading || store.loading} onClick={() => void retryHistory()}>
                 {t("orchestra.board.retry")}
               </button>
             </div>

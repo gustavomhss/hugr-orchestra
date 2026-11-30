@@ -141,12 +141,10 @@ test("v2: a pending OAuth code submits once, blocks dismissal and retains the co
   await setup(page, mock)
   await openProviders(page)
   const held = Promise.withResolvers<void>()
-  const started = Promise.withResolvers<void>()
   const state = { calls: 0, fail: true }
-  await page.route("**/api/integration/openai/connect/oauth/att-code/complete", async (route) => {
+  await page.route((url) => url.pathname === "/api/integration/openai/connect/oauth/att-code/complete", async (route) => {
     if (route.request().method() !== "POST") return route.fallback()
     state.calls++
-    started.resolve()
     await held.promise
     if (state.fail) return route.fulfill({ status: 503, json: { message: "Try this code again" } })
     return route.fallback()
@@ -157,7 +155,7 @@ test("v2: a pending OAuth code submits once, blocks dismissal and retains the co
   const code = dialog.getByLabel("Sign in with a code authorization code", { exact: true })
   await code.fill("retained-code")
   await dialog.getByRole("button", { name: "Continue", exact: true }).click()
-  await started.promise
+  await expect.poll(() => state.calls).toBe(1)
   await expect(code).toBeDisabled()
   await expect(dialog.getByRole("button", { name: "Navigate back", exact: true })).toBeDisabled()
   await expect(dialog.getByRole("button", { name: "Close", exact: true })).toBeDisabled()
@@ -195,17 +193,17 @@ test("v2: pending disconnection stays attached to its confirmation until it sett
   await setup(page, mock)
   await openProviders(page)
   const held = Promise.withResolvers<void>()
-  const started = Promise.withResolvers<void>()
-  await page.route("**/api/credential/oauth-1", async (route) => {
+  const state = { calls: 0 }
+  await page.route((url) => url.pathname === "/api/credential/oauth-1", async (route) => {
     if (route.request().method() !== "DELETE") return route.fallback()
-    started.resolve()
+    state.calls++
     await held.promise
     return route.fallback()
   })
   await page.locator('.mx-card[data-provider-id="openai"]').getByRole("button", { name: "Disconnect" }).click()
   const confirm = page.getByRole("dialog", { name: "Disconnect OpenAI?" })
   await confirm.getByRole("button", { name: "Disconnect", exact: true }).click()
-  await started.promise
+  await expect.poll(() => state.calls).toBe(1)
   await expect(confirm.getByRole("button", { name: "Cancel", exact: true })).toBeDisabled()
   await expect(confirm.getByRole("button", { name: "Close dialog", exact: true })).toBeDisabled()
   await page.keyboard.press("Escape")

@@ -11,7 +11,7 @@ Open **Plugins** in the sidebar's Advanced group. It needs a project, and each p
 - **Caveman** is built in: **Technical substance stays. Fluff goes.** It has an **Intensity** of lite, full or ultra.
 - Behaviors you add yourself are marked **custom**.
 
-Each row shows a badge: **Active** when the behavior is switched on and has instructions, **Enabled** or **Disabled** for the switch, and **No instructions** when a behavior is on but has nothing to say. The switch **Enable {name}** turns a behavior on or off. **Configure** opens its details.
+Each row shows a badge: **Active** when the behavior is switched on, has instructions, and the server has accepted the current set; **Enabled** or **Disabled** for the switch; and **No instructions** when a behavior is on but has nothing to say. While an updated set is waiting for the server, the page explains that turns still use the last accepted behaviors. The switch **Enable {name}** turns a behavior on or off. **Configure** opens its details.
 
 ## Add a behavior
 

@@ -19,6 +19,9 @@ test("Hook condition typing keeps the same input, cursor and complete saved valu
   const pattern = rule.locator('[data-node="push"]').getByRole("textbox", { name: "Matches", exact: true })
   await expect(pattern).toBeEditable()
   await pattern.fill("")
+  const other = rule.locator('[data-node="delete"]').getByRole("textbox", { name: "Matches", exact: true })
+  await expect(other).toHaveValue("rm -rf *")
+  const otherOriginal = await other.elementHandle()
   const original = await pattern.elementHandle()
   expect(original).not.toBeNull()
   await pattern.pressSequentially("git push --force-with-lease")
@@ -42,6 +45,10 @@ test("Hook condition typing keeps the same input, cursor and complete saved valu
     })
     .toBe("git push --force-with-lease")
   expect(await pattern.evaluate((current, before) => current === before, original)).toBe(true)
+  expect(await other.evaluate((current, before) => current === before, otherOriginal)).toBe(true)
+  await expect(other).toHaveValue("rm -rf *")
+  await page.reload()
+  await expect(pattern).toHaveValue("git push --force-with-lease")
 })
 
 test("workflow letter shortcuts belong to the focused plan and leave menus alone", async ({ page }) => {

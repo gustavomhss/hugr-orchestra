@@ -31,6 +31,8 @@ export const PLUGINS_COPY = {
     "Active behaviors are kept on this server for this project and apply to every turn of its chats, including chats already open.",
   "orchestra.plugins.notApplied":
     "Saved for this project. This server does not accept per-prompt instructions, so behaviors are not applied to turns yet.",
+  "orchestra.plugins.syncPending":
+    "Waiting for this server to accept the current behaviors. Turns keep the behaviors it last accepted.",
   "orchestra.plugins.syncFailed":
     "Saved for this project, but this server did not accept the latest change. Turns keep the behaviors it last accepted.",
   "orchestra.plugins.syncRetry": "Retry",
@@ -83,6 +85,8 @@ export const PLUGINS_COPY_BR: Record<keyof typeof PLUGINS_COPY, string> = {
     "Os comportamentos ativos ficam guardados neste servidor para este projeto e valem para todos os turnos dos seus chats, inclusive os chats já abertos.",
   "orchestra.plugins.notApplied":
     "Salvo para este projeto. Este servidor não aceita instruções por prompt, então os comportamentos ainda não são aplicados aos turnos.",
+  "orchestra.plugins.syncPending":
+    "Aguardando este servidor aceitar os comportamentos atuais. Os turnos continuam com os comportamentos que ele aceitou por último.",
   "orchestra.plugins.syncFailed":
     "Salvo para este projeto, mas este servidor não aceitou a última alteração. Os turnos continuam com os comportamentos que ele aceitou por último.",
   "orchestra.plugins.syncRetry": "Tentar de novo",

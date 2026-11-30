@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Page, type Route } from "@playwright/test"
 import { directory, setupTimeline } from "../performance/timeline-stability/fixture"
 import { mockOrchestraServer } from "../utils/mock-server"
 import { expandAdvanced } from "./compact-navigation.fixture"
@@ -312,6 +312,95 @@ test("V2 servers apply the profile's behaviors to turns without touching the pro
   await expect(card(page, "Caveman").locator(".mx-badge")).toHaveText(["LLM behavior", "full", "Disabled"])
   await expect.poll(() => sets.slice(pushed).at(-1)?.behaviors).toEqual([])
 })
+
+test("an updated behavior set stays pending until this set is accepted and can retry a refusal", async ({ page }) => {
+  await openSession(page, "dark")
+  await serveBehaviors(page)
+  await openPlugins(page)
+  const note = chapter(page).locator('[data-slot="plugins-application"]')
+  await expect(note).toContainText("Active behaviors are kept on this server")
+  const pending = await holdBehaviorWrites(page)
+  const caveman = card(page, "Caveman")
+  await caveman.getByRole("switch", { name: "Enable Caveman" }).click()
+  await expect.poll(() => pending.length).toBe(1)
+  await expect(note).toContainText("Waiting for this server to accept the current behaviors")
+  await expect(note).toHaveAttribute("role", "status")
+  await expect(caveman.locator(".mx-badge")).toHaveText(["LLM behavior", "full", "Enabled"])
+  await expect(caveman.locator(".mx-badge.good")).toHaveCount(0)
+  await pending[0]!.fulfill({ status: 503, json: { message: "temporarily unavailable" } })
+  await expect(note).toContainText("this server did not accept the latest change")
+  await note.getByRole("button", { name: "Retry", exact: true }).click()
+  await expect.poll(() => pending.length).toBe(2)
+  await expect(note).toContainText("Waiting for this server to accept the current behaviors")
+  await expect(caveman.locator(".mx-badge")).toHaveText(["LLM behavior", "full", "Enabled"])
+  await acceptBehaviorWrite(pending[1]!)
+  await expect(caveman.locator(".mx-badge.good")).toHaveText("Active")
+  await expect(note).toContainText("Active behaviors are kept on this server")
+  expect(pending.map((route) => new URL(route.request().url()).searchParams.get("location[directory]"))).toEqual([
+    directory, directory,
+  ])
+  expect(pending.map((route) => route.request().postDataJSON())).toEqual([
+    pending[0]!.request().postDataJSON(), pending[0]!.request().postDataJSON(),
+  ])
+})
+
+test("queued profile writes stay ordered across chapter remounts and old replies do not settle the new page", async ({ page }) => {
+  await openSession(page, "dark")
+  await serveBehaviors(page)
+  await openPlugins(page)
+  const note = chapter(page).locator('[data-slot="plugins-application"]')
+  await expect(note).toContainText("Active behaviors are kept on this server")
+  const pending = await holdBehaviorWrites(page)
+  await card(page, "Caveman").getByRole("switch").click()
+  await expect.poll(() => pending.length).toBe(1)
+  const edit = async (text: string) => {
+    await card(page, "Caveman").getByRole("button", { name: "Configure", exact: true }).click()
+    const dialog = page.getByRole("dialog")
+    await dialog.getByLabel("Behavior instructions").fill(text)
+    await dialog.getByRole("button", { name: "Save", exact: true }).click()
+    await expect(dialog).toHaveCount(0)
+  }
+  await edit("Second saved version")
+  await sidebar(page).getByRole("button", { name: "Home", exact: true }).click()
+  await expect(chapter(page)).toHaveCount(0)
+  await openPlugins(page)
+  await edit("Latest saved version")
+  await expect(note).toContainText("Waiting for this server to accept the current behaviors")
+  await pending[0]!.fulfill({ status: 503, json: { message: "old page refused" } })
+  await expect.poll(() => pending.length).toBe(2)
+  await expect(note).toContainText("Waiting for this server to accept the current behaviors")
+  await acceptBehaviorWrite(pending[1]!)
+  await expect.poll(() => pending.length).toBe(3)
+  await expect(note).toContainText("Waiting for this server to accept the current behaviors")
+  await acceptBehaviorWrite(pending[2]!)
+  await expect.poll(() => pending.length).toBe(4)
+  await expect(note).toContainText("Waiting for this server to accept the current behaviors")
+  await acceptBehaviorWrite(pending[3]!)
+  await expect(card(page, "Caveman").locator(".mx-badge.good")).toHaveText("Active")
+  const instructions = pending.map((route) => {
+    const body: { behaviors: { instructions: string }[] } = route.request().postDataJSON()
+    return body.behaviors[0]!.instructions
+  })
+  expect(instructions[1]).toContain("Second saved version")
+  expect(instructions[2]).toBe(instructions[1])
+  expect(instructions[3]).toContain("Latest saved version")
+  expect(pending.every((route) => new URL(route.request().url()).searchParams.get("location[directory]") === directory)).toBe(true)
+})
+
+async function holdBehaviorWrites(page: Page) {
+  const pending: Route[] = []
+  await page.route("**/api/behavior**", (route) => {
+    if (route.request().method() !== "PUT") return route.fallback()
+    pending.push(route)
+  })
+  return pending
+}
+
+function acceptBehaviorWrite(route: Route) {
+  const body: { behaviors: unknown[] } = route.request().postDataJSON()
+  const directory = new URL(route.request().url()).searchParams.get("location[directory]")
+  return route.fulfill({ json: { location: { directory }, data: body.behaviors } })
+}
 
 test("a failed behavior sync offers Retry that pushes the set again", async ({ page }) => {
   await openSession(page, "dark")

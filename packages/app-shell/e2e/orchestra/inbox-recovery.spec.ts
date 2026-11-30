@@ -27,6 +27,51 @@ test("audit: saved Inbox drafts survive chapter navigation and reload without se
   await page.screenshot({ path: test.info().outputPath("restored-draft.png"), animations: "disabled" })
 })
 
+test("audit: refresh updates clean drafts, preserves local edits and marks only acknowledged saves clean", async ({ page }) => {
+  const state = await setupInboxRecovery(page, [{ ...replyItem, draft: "Saved first version" }])
+  await page.goto("/orchestra/inbox")
+  await page.getByRole("button", { name: "Continue draft", exact: true }).click()
+  const reply = page.getByRole("textbox", { name: "Your reply", exact: true })
+  const refresh = page.getByRole("button", { name: "Refresh inbox", exact: true })
+  await expect(reply).toHaveValue("Saved first version")
+  state.items = [{ ...replyItem, draft: "Updated in another window" }]
+  await refresh.click()
+  await expect(reply).toHaveValue("Updated in another window")
+  await reply.fill("My unsaved revision")
+  state.items = [{ ...replyItem, draft: "Another remote revision" }]
+  await refresh.click()
+  await expect(refresh).toBeEnabled()
+  await expect(reply).toHaveValue("My unsaved revision")
+
+  const failure = { active: true }
+  await page.route((url) => url.pathname === "/api/inbox/draft", (route) => {
+    if (route.request().method() !== "POST" || !failure.active) return route.fallback()
+    return route.fulfill({ status: 503, json: { message: "Draft storage unavailable" } })
+  })
+  await page.getByRole("button", { name: "Save draft", exact: true }).click()
+  await expect(page.getByRole("alert")).toContainText("Your text is still here")
+  await expect(reply).toHaveValue("My unsaved revision")
+  state.items = [{ ...replyItem, draft: "Remote revision after failure" }]
+  await refresh.click()
+  await expect(refresh).toBeEnabled()
+  await expect(reply).toHaveValue("My unsaved revision")
+
+  failure.active = false
+  await page.getByRole("button", { name: "Save draft", exact: true }).click()
+  await expect(page.getByRole("status").filter({ hasText: "Draft saved on this Orchestra server" })).toBeVisible()
+  await expect(refresh).toBeEnabled()
+  await page.getByRole("button", { name: "Continue draft", exact: true }).click()
+  await expect(reply).toHaveValue("My unsaved revision")
+  state.items = [{ ...replyItem, draft: "New saved version after acknowledgement" }]
+  await refresh.click()
+  await expect(reply).toHaveValue("New saved version after acknowledgement")
+  await page.getByRole("combobox", { name: "Attention filter" }).selectOption("all")
+  state.items = [{ ...replyItem }]
+  await refresh.click()
+  await expect(reply).toHaveValue("")
+  expect(state.writes).toEqual([{ path: "/api/inbox/draft", body: { id: replyItem.id, text: "My unsaved revision" } }])
+})
+
 test("audit: Inbox opens the exact Board decision, survives reload and restores its return context", async ({ page }) => {
   await setupInboxRecovery(page, [{
     ...replyItem, id: "in_board", source: "board", actor: "LCH", snippet: "Target decision",
@@ -66,7 +111,7 @@ test("audit: Inbox approval opens its delivery even when another repository is s
     externalId: "approval:iss_5", threadId: "iss_5", reply: false,
     deepLink: "/orchestra/board?project=LCH&issue=iss_5",
   }])
-  await setupBoardRecovery(page)
+  const state = await setupBoardRecovery(page)
   await page.goto("/orchestra/inbox")
   await page.getByRole("link", { name: "Review deliverable", exact: true }).last().click()
   await expect(page).toHaveURL(/project=LCH&issue=iss_5/)
@@ -74,6 +119,21 @@ test("audit: Inbox approval opens its delivery even when another repository is s
   await expect(page.locator(".board-full")).toContainText("Issue 5")
   await page.reload()
   await expect(page.locator(".board-full")).toContainText("LCH-5")
+  for (const variant of [
+    { stage: "review", hold: false, auto: false, archived: false },
+    { stage: "intake", hold: false, auto: true, archived: false },
+    { stage: "review", hold: true, auto: false, archived: true },
+  ]) {
+    state.snapshot.issues = state.snapshot.issues.map((issue) => issue.id === "iss_5" ? {
+      ...issue, stage: variant.stage, holdBeforeMerge: variant.hold,
+    } : issue)
+    state.snapshot.project = {
+      ...state.snapshot.project, autoAcceptIntake: variant.auto, status: variant.archived ? "archived" : "active",
+    }
+    await page.reload()
+    await expect(page.locator(".board-link-context").getByRole("status")).toContainText("This item is no longer awaiting your decision")
+    await expect(page.locator(".board-full")).toContainText("LCH-5")
+  }
 })
 
 test("audit: retrying an unavailable Inbox target reopens that exact decision", async ({ page }) => {
@@ -121,15 +181,64 @@ test("audit: Needs you preserves answered history and offers retry when activity
   await expect(history).toContainText("Answered 1 this week")
   await history.locator("summary").click()
   await expect(history).toContainText("Previous decision?")
-  state.failedHistory = true
+  state.failedHistory = "LCH"
   await page.locator('[data-question="ask_first"]').getByRole("button", { name: /Proceed/ }).click()
   const error = page.locator(".board-inbox").getByRole("alert")
   await expect(error).toContainText("Could not refresh all answered questions")
   await expect(history).toContainText("Previous decision?")
-  state.failedHistory = false
+  state.failedHistory = ""
+  const gate = Promise.withResolvers<void>()
+  state.historyGate = gate.promise
+  state.reads.length = 0
+  await error.getByRole("button", { name: "Retry", exact: true }).click()
+  await expect.poll(() => state.reads).toEqual(["/api/board/LCH/activity"])
+  await expect(page.locator(".board-ask-count")).toHaveText("2 open")
+  await expect(history).toContainText("Previous decision?")
+  gate.resolve()
+  await expect(error).toHaveCount(0)
+  expect(state.reads).toEqual(["/api/board/LCH/activity"])
+  await expect(history).toContainText("Previous decision?")
+})
+
+test("audit: an unread answered history remains explicit and retries only its failed project", async ({ page }) => {
+  await setupInboxRecovery(page)
+  const state = await setupBoardRecovery(page)
+  state.failedHistory = "LCH"
+  await page.goto("/orchestra/board")
+  await page.getByRole("button", { name: /^Needs you/ }).click()
+  const inbox = page.locator(".board-inbox")
+  const error = inbox.getByRole("alert")
+  await expect(error).toContainText("Could not refresh all answered questions")
+  await expect(inbox.locator(".board-ask-count")).toHaveText("2 open")
+  await expect(inbox.locator(".board-inbox-done")).toHaveCount(0)
+  state.failedHistory = ""
+  state.reads.length = 0
   await error.getByRole("button", { name: "Retry", exact: true }).click()
   await expect(error).toHaveCount(0)
+  await expect(inbox.locator(".board-inbox-done")).toContainText("Answered 1 this week")
+  expect(state.reads).toEqual(["/api/board/LCH/activity"])
+})
+
+test("audit: failed answer labels retry only their issue without rereading acknowledged activity", async ({ page }) => {
+  await setupInboxRecovery(page)
+  const state = await setupBoardRecovery(page)
+  state.historyIssue = 5
+  state.failedIssue = 5
+  await page.goto("/orchestra/board")
+  await page.getByRole("button", { name: /^Needs you/ }).click()
+  const inbox = page.locator(".board-inbox")
+  const error = inbox.getByRole("alert")
+  const history = inbox.locator(".board-inbox-done")
+  await expect(error).toContainText("Could not refresh all answered questions")
+  await expect(history).toContainText("Answered 1 this week")
+  await history.locator("summary").click()
   await expect(history).toContainText("Previous decision?")
+  state.failedIssue = 0
+  state.reads.length = 0
+  await error.getByRole("button", { name: "Retry", exact: true }).click()
+  await expect(error).toHaveCount(0)
+  await expect(history).toContainText("Proceed")
+  expect(state.reads).toEqual(["/api/board/LCH/issue/5"])
 })
 
 async function setupBoardRecovery(page: Page) {
@@ -149,7 +258,11 @@ async function setupBoardRecovery(page: Page) {
     },
     snapshotGate: undefined as Promise<void> | undefined,
     failedProject: "",
-    failedHistory: false,
+    failedHistory: "",
+    historyIssue: null as number | null,
+    failedIssue: 0,
+    historyGate: undefined as Promise<void> | undefined,
+    reads: [] as string[],
   }
   const history = [
     { id: "activity_ask", issue: null, actor: "maestro", action: "question.ask", reason: null, before: null, after: { id: "ask_previous", text: "Previous decision?" }, undoes: null, undoneBy: null, timeCreated: now - 120_000 },
@@ -157,19 +270,25 @@ async function setupBoardRecovery(page: Page) {
   ]
   await page.route("**/api/board**", async (route) => {
     const path = new URL(route.request().url()).pathname
+    if (route.request().method() === "GET") state.reads.push(path)
     if (path === "/api/board") return json(route, [
       { ...base.listed[0], openQuestions: 2 },
       { ...base.listed[0], project: { ...base.snapshot.project, id: "prj_ALT", key: "ALT", name: "Other project" }, openQuestions: 0 },
     ])
     if (/\/question\/[^/]+\/answer$/.test(path)) return json(route, {})
-    if (path.endsWith("/activity")) return state.failedHistory
-      ? json(route, { message: "History unavailable" }, 500)
-      : json(route, path.includes("/LCH/") ? history : [])
+    if (path.endsWith("/activity")) {
+      await state.historyGate
+      return path === `/api/board/${state.failedHistory}/activity`
+        ? json(route, { message: "History unavailable" }, 500)
+        : json(route, path.includes("/LCH/") ? history.map((entry) => ({ ...entry, issue: state.historyIssue })) : [])
+    }
     if (path.endsWith("/spend")) return json(route, base.report)
     if (path.endsWith("/decisions")) return json(route, [])
     if (/\/issue\/\d+$/.test(path)) {
-      const issue = state.snapshot.issues.find((item) => item.number === Number(path.split("/").at(-1)))
-      return json(route, { issue, questions: [], notes: [], attachments: [], activity: [], dependencies: { dependsOn: [], blocks: [] }, trail: { state: "none", branch: null } })
+      const number = Number(path.split("/").at(-1))
+      if (number === state.failedIssue) return json(route, { message: "Answer labels unavailable" }, 500)
+      const issue = state.snapshot.issues.find((item) => item.number === number)
+      return json(route, { issue, questions: state.historyIssue === number ? [question("ask_previous", "Previous decision?", now - 120_000)] : [], notes: [], attachments: [], activity: [], dependencies: { dependsOn: [], blocks: [] }, trail: { state: "none", branch: null } })
     }
     if (/^\/api\/board\/[^/]+$/.test(path)) {
       await state.snapshotGate

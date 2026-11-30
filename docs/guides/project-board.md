@@ -1,14 +1,14 @@
 # Project Board
 
+**Project Board** in the sidebar is where Maestro keeps its projects. The subtitle reads "What Maestro is building, stage by stage. Only Maestro moves cards." You never drag a card. You answer Maestro's questions, add notes and context, pause work, hold a merge, and undo. For how Maestro plans and runs the work, read [Maestro](maestro.md).
+
+With no projects, the screen says **No projects yet**: ask Maestro to plan a project and it shows up as soon as it has a board.
+
 ## Open a notification and recover incomplete reads
 
 Inbox links carry the project key and the question or issue identity. A decision opens **Needs you** with that question expanded; a delivery opens its issue. Reloading preserves the target. **Back to Inbox** returns to the Inbox; if the target was removed or resolved, the board explains that state instead of silently showing the project list.
 
-**Needs you** announces that it is checking projects while loading. If a project cannot be read, the count is marked incomplete and the last available questions remain visible. It claims that nothing is waiting only after every project has been checked. A failure to refresh answered history keeps the loaded history and offers **Retry**.
-
-**Project Board** in the sidebar is where Maestro keeps its projects. The subtitle reads "What Maestro is building, stage by stage. Only Maestro moves cards." You never drag a card. You answer Maestro's questions, add notes and context, pause work, hold a merge, and undo. For how Maestro plans and runs the work, read [Maestro](maestro.md).
-
-With no projects, the screen says **No projects yet**: ask Maestro to plan a project and it shows up as soon as it has a board.
+**Needs you** announces that it is checking projects while loading. If a project cannot be read, the count is marked incomplete and the last available questions remain visible. It claims that nothing is waiting only after every project has been checked. A failure to refresh answered history keeps the loaded history and offers **Retry**. Retrying history reads only the failed projects or missing answer details; the open questions and their confirmed count stay in place.
 
 ## The projects list
 

@@ -59,6 +59,7 @@ export default function Inbox(props: ChapterPageProps) {
     selected: undefined,
     composing: undefined,
     drafts: {},
+    draftBaselines: {},
     confirmation: undefined,
     revision: 0,
     ...restored,
@@ -100,8 +101,11 @@ export default function Inbox(props: ChapterPageProps) {
       if (controller.signal.aborted) return
       setStore({ items: result.data, loading: false })
       for (const item of result.data) {
-        // A background refresh must not replace text the person is still editing in this mounted composer.
-        if (item.draft !== undefined && store.drafts[item.id] === undefined) setStore("drafts", item.id, item.draft)
+        // Clean copies follow the server, including a draft removed elsewhere. Local edits keep their text.
+        const local = store.drafts[item.id]
+        const saved = item.draft ?? ""
+        if (local === undefined || local === (store.draftBaselines[item.id] ?? "")) setStore("drafts", item.id, saved)
+        setStore("draftBaselines", item.id, saved)
       }
     })().catch((error: unknown) => {
       if (controller.signal.aborted) return

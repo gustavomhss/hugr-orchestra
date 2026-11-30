@@ -10,7 +10,7 @@ import { base64Encode } from "@orchestra/core/util/encode"
 import { defaultTitle, titleNumber } from "./terminal-title"
 import { Persist, persisted } from "@/utils/persist"
 import { showToast } from "@/utils/toast"
-import { describeError, formatServerError } from "@/utils/server-errors"
+import { describeError, formatServerError, withServerReason } from "@/utils/server-errors"
 import { ScopedKey, ServerScope, type ServerScope as ServerScopeValue } from "@/utils/server-scope"
 
 export type LocalPTY = {
@@ -547,7 +547,10 @@ export const { use: useTerminal, provider: TerminalProvider } = createSimpleCont
         title: language.t(
           action === "create" ? "orchestra.chat.terminal.createFailed" : "orchestra.chat.terminal.closeFailed",
         ),
-        description: error === undefined ? undefined : formatServerError(error, language.t),
+        description:
+          action === "create"
+            ? withServerReason(language.t("orchestra.dock.terminal.createRecovery"), error)
+            : error === undefined ? undefined : formatServerError(error, language.t),
       })
 
     const notifyFinished = (command: string, exitCode: number) => {

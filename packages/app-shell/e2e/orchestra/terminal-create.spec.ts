@@ -54,6 +54,9 @@ test("cockpit shows creation failure and explicit retry without duplicate reques
   await details.locator("summary").click()
   await expect(details.locator("pre")).toHaveText("UnexpectedStatus")
   await details.locator("summary").click()
+  await expect(page.locator('[data-slot="toast-v2-description"], [data-slot="toast-description"]')).toHaveText(
+    "Try again. If it keeps failing, check the server connection and Terminal shell in Settings.",
+  )
   await expect(dock.locator('[data-component="terminal"]')).toHaveCount(0)
   await expect(alert.getByRole("button", { name: "Retry", exact: true })).toBeEnabled()
   expect(app.creates).toHaveLength(1)
@@ -144,6 +147,9 @@ test("legacy fire-and-forget terminal creation remains handled and can be reques
   })
   await page.keyboard.press("Control+Backquote")
   await failed
+  await expect(page.locator('[data-slot="toast-v2-description"], [data-slot="toast-description"]')).toHaveText(
+    "Try again. If it keeps failing, check the server connection and Terminal shell in Settings.",
+  )
   expect(app.creates).toHaveLength(1)
   await expect(page.locator('#terminal-panel [data-component="terminal"]')).toHaveCount(0)
   await page.keyboard.press("Control+Backquote")

@@ -26,12 +26,10 @@ test("a pending schedule write blocks every dismiss path and preserves its draft
   const api = await setup(page)
   await openSchedule(page)
   const held = Promise.withResolvers<void>()
-  const started = Promise.withResolvers<void>()
   const state = { calls: 0, fail: true }
-  await page.route("**/api/schedule", async (route) => {
+  await page.route((url) => url.pathname === "/api/schedule", async (route) => {
     if (route.request().method() !== "POST") return route.fallback()
     state.calls++
-    started.resolve()
     await held.promise
     if (state.fail) return route.fulfill({ status: 503, json: { message: "Schedule unavailable" } })
     return route.fallback()
@@ -43,7 +41,7 @@ test("a pending schedule write blocks every dismiss path and preserves its draft
   await dialog.getByLabel("Cadence").selectOption("daily")
   await dialog.getByLabel("Next run").fill("2031-01-15T09:30")
   await dialog.getByRole("button", { name: "Schedule", exact: true }).click()
-  await started.promise
+  await expect.poll(() => state.calls).toBe(1)
   await expect(dialog.getByRole("button", { name: "Applying…", exact: true })).toBeDisabled()
   await expect(dialog.getByRole("button", { name: "Cancel", exact: true })).toBeDisabled()
   await expect(dialog.getByRole("button", { name: "Close dialog", exact: true })).toBeDisabled()

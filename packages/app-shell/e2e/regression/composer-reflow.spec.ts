@@ -18,8 +18,9 @@ for (const scenario of scenarios) {
     page,
   }, testInfo) => {
     await page.setViewportSize(scenario)
-    const { composer, input } = await setupInteraction(page, { locale: scenario.locale })
+    const { composer, input } = await setupInteraction(page, { locale: scenario.locale, busy: true })
     await expect(composer.getByRole("button", { name: new RegExp(longModel) })).toBeVisible()
+    await expect(composer.locator('[data-action="prompt-stop-run"]')).toBeVisible()
     // CSS zoom is a deterministic magnification stress; native browser/OS zoom remains a separate platform check.
     await page.locator("html").evaluate((element, zoom) => {
       element.style.zoom = String(zoom)
@@ -32,6 +33,10 @@ for (const scenario of scenarios) {
     await input.focus()
     for (const handle of handles) {
       await page.keyboard.press("Tab")
+      expect(await handle.evaluate((element) => element === document.activeElement)).toBe(true)
+    }
+    for (const handle of handles.slice(0, -1).reverse()) {
+      await page.keyboard.press("Shift+Tab")
       expect(await handle.evaluate((element) => element === document.activeElement)).toBe(true)
     }
     const geometry = await composer.evaluate((element) => {
@@ -50,6 +55,8 @@ for (const scenario of scenarios) {
       }
     })
     expect(geometry.controls.length).toBeGreaterThanOrEqual(6)
+    expect(geometry.box.x).toBeGreaterThanOrEqual(-1)
+    expect(geometry.box.x + geometry.box.width).toBeLessThanOrEqual(scenario.width + 1)
     for (const { name, box } of geometry.controls) {
       expect(box.x, `${name} left edge`).toBeGreaterThanOrEqual(geometry.box.x - 1)
       expect(box.x + box.width, `${name} right edge`).toBeLessThanOrEqual(geometry.box.x + geometry.box.width + 1)

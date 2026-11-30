@@ -186,8 +186,22 @@ test("audit: a failed refresh preserves MCP cards, configuration and search", as
   await expect(row(page, "online")).toContainText("2 tools")
   await expect(search).toHaveValue("online")
   state.loadError = false
-  await alert.getByRole("button", { name: "Retry", exact: true }).click()
+  const started = Promise.withResolvers<void>()
+  const release = Promise.withResolvers<void>()
+  state.beforeList = async () => {
+    started.resolve()
+    await release.promise
+  }
+  const retry = alert.getByRole("button", { name: "Retry", exact: true })
+  await retry.focus()
+  await retry.press("Enter")
+  await started.promise
+  await expect(retry).toBeFocused()
+  await expect(retry).toHaveAttribute("aria-busy", "true")
+  release.resolve()
   await expect(alert).toHaveCount(0)
+  await expect(search).toBeFocused()
+  await expect(search).toHaveValue("online")
   await expect(row(page, "online").getByRole("switch")).not.toBeChecked()
 })
 
@@ -412,10 +426,12 @@ test("same directory and MCP name stay isolated across profiles, including late 
   expect(pendingLists.length).toBeGreaterThan(0)
   state.inventory[serverA] = { "late-a": { status: "failed", error: "Old profile result" } }
   listGate.resolve()
-  const outcomes = await Promise.all(pendingLists.map(async ([request, completion]) => ({
-    request,
-    outcome: await completion.promise,
-  })))
+  const outcomes = await Promise.all(
+    pendingLists.map(async ([request, completion]) => ({
+      request,
+      outcome: await completion.promise,
+    })),
+  )
   for (const result of outcomes) {
     if (result.outcome === "failed") expect(result.request.failure()?.errorText).toMatch(/abort|cancel/i)
     if (result.outcome === "finished") expect((await result.request.response())?.status()).toBe(200)
@@ -626,9 +642,7 @@ async function setup(page: Page, state: ReturnType<typeof fixture>) {
       return route.fulfill({
         status: 200,
         contentType: "text/event-stream",
-        body: [
-          { id: "evt_connected", type: "server.connected", data: {} },
-        ]
+        body: [{ id: "evt_connected", type: "server.connected", data: {} }]
           .map((item) => `data: ${JSON.stringify(item)}\n\n`)
           .join(""),
       })
