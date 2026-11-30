@@ -458,12 +458,6 @@
     },
     {
       "rule": "R7",
-      "file": "apps/cli/src/commands/handlers/serve.ts",
-      "specifier": "@orchestra/core/permission/saved",
-      "reason": "D8: deep import into a cohesive module; retargets are optional later work"
-    },
-    {
-      "rule": "R7",
       "file": "apps/desktop/src/main/cli-artifacts.ts",
       "specifier": "@orchestra/core/ripgrep/bundle",
       "reason": "D8: deep import into a cohesive module; retargets are optional later work"
