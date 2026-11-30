@@ -34,7 +34,7 @@ export function hold<A, E, R>(worktree: string, use: Effect.Effect<A, E, R>) {
     })
   })
   return Effect.acquireUseRelease(acquire, () => use,
-    (lease) => Effect.try(() => releaseLock(lease)).pipe(
+    (lease) => Effect.try({ try: () => releaseLock(lease), catch: (error) => error }).pipe(
       Effect.catch(() => Effect.logWarning("Could not release hosted review custody lock", lease.lock)),
     ),
   )

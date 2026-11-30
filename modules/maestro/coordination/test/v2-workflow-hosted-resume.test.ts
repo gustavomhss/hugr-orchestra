@@ -1101,7 +1101,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
           expect(yield* readUnsettledLedger).toEqual(beforeTerminal)
           proofAtTransition.push(proofs[0]!.id)
           terminalOrder.push("durable-package-proof")
-        })
+        }).pipe(Effect.orDie)
       }
       const settled = yield* invoke(mode)
       const bootstrap = mode === "guard-bootstrap"

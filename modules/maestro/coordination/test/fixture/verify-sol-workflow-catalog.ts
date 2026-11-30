@@ -87,7 +87,8 @@ export function readNativeWorkflowCatalog(
       [string, string]
     >("select seq, type, data from event where aggregate_id = ? and id = ?")
     .get(expected.sessionID, expected.planID)
-  ok(plan?.type.startsWith("maestro.plan_revision.recorded."), "The exact new plan must exist in the original Session")
+  ok(plan, "The exact new plan must exist in the original Session")
+  ok(plan.type.startsWith("maestro.plan_revision.recorded."), "The exact new plan event must record a revision")
   const planBody = Schema.decodeUnknownSync(MaestroEvent.PlanRevision.RecordedV3.data)(json(plan.data))
   ok(planBody.workflowBinding)
   equal(planBody.id, expected.planID)

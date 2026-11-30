@@ -368,7 +368,7 @@ test.skipIf(process.platform !== "linux")("native approval excludes SQLite publi
         assertWriterExcluded(`${mode}:render`)
         expect(yield* fixture.records).toHaveLength(1)
         expect(yield* publication.authoring.get(publication.documentID)).toMatchObject({ active: true })
-      })
+      }).pipe(Effect.orDie)
       const rendered = yield* fixture.present.pipe(Effect.withTracer(tracer))
       delete fixture.fault.afterProtectedRender
       expect(reviews).toHaveLength(3)
