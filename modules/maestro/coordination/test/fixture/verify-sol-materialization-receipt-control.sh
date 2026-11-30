@@ -73,6 +73,12 @@ const catalog = {
 const identities = { sessionID: Bun.argv[6], assistantMessageID: "msg_fixture", callID: "call_fixture" }
 const callData = { ...identities, tool: "maestro_workflows", input: { workflow: documentID } }
 const successData = { ...identities, content: [{ type: "text", text: JSON.stringify(catalog) }] }
+const binding = {
+  scope: "synthetic-review-evidence-only",
+  originalPlanID: mode === "binding-wrong-original" ? "evt_other_plan" : Bun.argv[5],
+  syntheticPlanID: "evt_maestro_plan_revision_" + "b".repeat(64),
+  sessionID: Bun.argv[6], projectID, change: "workflowBinding.writePaths order",
+}
 console.log(JSON.stringify({
   result: "PASS",
   nativePlanCompared: Bun.argv[5],
@@ -117,12 +123,9 @@ console.log(JSON.stringify({
   },
   syntheticNativeBindingControl: mode === "binding" ? undefined : {
     result: "REJECTED_AT_NATIVE_BINDING_COMPARISON",
-    ...(mode === "binding-label-only" ? {} : {
-      scope: "synthetic-review-evidence-only",
-      originalPlanID: mode === "binding-wrong-original" ? "evt_other_plan" : Bun.argv[5],
-      syntheticPlanID: "evt_maestro_plan_revision_" + "b".repeat(64),
-      sessionID: Bun.argv[6], projectID, change: "workflowBinding.writePaths order",
-    }),
+    ...(mode === "binding-label-only" ? {} : Object.fromEntries(
+      Object.entries(binding).filter(([field]) => mode !== "binding-without-" + field),
+    )),
   },
 }))
 TS
@@ -212,7 +215,8 @@ for invalid in catalog-controls-missing catalog-controls-swapped catalog-control
   grep -Fxq 'The current manifest receipt must prove both independent native catalog pin refusals and exact restoration' \
     "$fixture/pins.log"
 done
-for incomplete in catalog-success-omitted catalog-success-wrong-call binding-label-only binding-wrong-original; do
+for incomplete in catalog-success-omitted catalog-success-wrong-call binding-label-only binding-wrong-original \
+  binding-without-{scope,sessionID,projectID,change,syntheticPlanID}; do
   if SOL_RECEIPT_CONTROL_MODE=$incomplete bash "$driver" "${args[@]}" > "$fixture/partial.json" 2> "$fixture/partial.log"; then
     printf '%s\n' "Driver accepted a partial native receipt: $incomplete" >&2
     exit 1
