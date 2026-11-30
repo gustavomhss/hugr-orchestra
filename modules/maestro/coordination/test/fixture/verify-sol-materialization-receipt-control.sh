@@ -31,6 +31,12 @@ console.log(JSON.stringify({
   result: "PASS",
   nativePlanCompared: Bun.argv[5],
   nativeSessionCompared: Bun.argv[6],
+  nativeCatalogDiscovery: {
+    result: "PASS",
+    afterSeq: Number(process.env.ORCHESTRA_SOL_CATALOG_AFTER_SEQ) + (mode === "catalog-sequence" ? 1 : 0),
+    callEventID: mode === "catalog-pin" ? "evt_other_pin" : process.env.ORCHESTRA_SOL_CATALOG_CALL_EVENT,
+    call: { id: mode === "catalog-observed" ? "evt_other_observed" : process.env.ORCHESTRA_SOL_CATALOG_CALL_EVENT },
+  },
   negativeControls: mode === "sprint" ? [] : [
     "judge-lost-blocking", "judge-lost-diff", "judge-context-changed",
     mode === "duplicate" ? "judge-context-changed" : mode === "substitution" ? "terminal-command-unchecked" : "terminal-command-swapped",
@@ -69,6 +75,7 @@ PY
 
 export SOL_RECEIPT_CONTROL_HEAD=$head
 export SOL_RECEIPT_CONTROL_TREE=$tree
+export ORCHESTRA_SOL_CATALOG_AFTER_SEQ=17 ORCHESTRA_SOL_CATALOG_CALL_EVENT=evt_retained_catalog
 unset SOL_RECEIPT_CONTROL_MODE
 unset SOL_RECEIPT_CONTROL_VISIT
 unset ORCHESTRA_SOL_NATIVE_BINDING_NEGATIVE ORCHESTRA_SOL_NATIVE_SESSION_NEGATIVE ORCHESTRA_SOL_MATERIALIZATION_NEGATIVE
@@ -77,6 +84,7 @@ args=("$fixture/manifest.json" "$preceding" "$fixture/authoring" "$fixture/nativ
 bash "$driver" "${args[@]}" > "$fixture/full.json"
 jq -e --arg head "$head" --arg tree "$(git -C "$repo" rev-parse "$preceding^{tree}")" '
   .result=="PASS" and .staleManifestRefusedBeforeStoreAccess and (.negativeControls | length)==4 and
+  .nativeCatalogDiscovery=={result:"PASS",afterSeq:17,callEventID:"evt_retained_catalog",call:{id:"evt_retained_catalog"}} and
   .manifestControl.treeOnlyControl=={head:$head,tree:$tree,staleExitCode:1,
     staleRefusal:"Checkout tree does not match the manifest",missingStoresUncreated:["authoring","native"]}
 ' "$fixture/full.json" >/dev/null
@@ -88,6 +96,23 @@ for incomplete in sprint session binding duplicate substitution unarchived; do
   fi
   [[ ! -s "$fixture/incomplete.json" ]]
   grep -Fxq 'The current manifest receipt is missing required negative-control results' "$fixture/incomplete.log"
+done
+for pin in ORCHESTRA_SOL_CATALOG_CALL_EVENT ORCHESTRA_SOL_CATALOG_AFTER_SEQ; do
+  if SOL_RECEIPT_CONTROL_VISIT="$fixture/verifier-visited" env -u "$pin" \
+    bash "$driver" "${args[@]}" > "$fixture/missing-pin.json" 2> "$fixture/missing-pin.log"; then
+    printf '%s\n' "Driver accepted missing native catalog pin $pin" >&2
+    exit 1
+  fi
+  [[ ! -s "$fixture/missing-pin.json" && ! -e $fixture/verifier-visited ]]
+  grep -Fxq 'The paired verifier requires the retained native catalog call event and pre-admission sequence' "$fixture/missing-pin.log"
+done
+for mismatch in catalog-sequence catalog-pin catalog-observed; do
+  if SOL_RECEIPT_CONTROL_MODE=$mismatch bash "$driver" "${args[@]}" > "$fixture/mismatch.json" 2> "$fixture/mismatch.log"; then
+    printf '%s\n' "Driver accepted a native catalog receipt with a mismatched $mismatch coordinate" >&2
+    exit 1
+  fi
+  [[ ! -s "$fixture/mismatch.json" ]]
+  grep -Fxq 'The current manifest receipt does not use the retained native catalog pins' "$fixture/mismatch.log"
 done
 if SOL_RECEIPT_CONTROL_VISIT="$fixture/verifier-visited" bash "$driver" "$fixture/manifest.json" "$older" \
   "$fixture/missing-authoring" "$fixture/missing-native.sqlite" plan-control ses_receipt_control \

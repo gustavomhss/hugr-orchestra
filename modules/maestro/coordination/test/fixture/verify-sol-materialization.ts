@@ -62,15 +62,17 @@ const documentID = "894f3fb3-d039-4286-95b0-bc612a133ea1"
 const nativeBindingMismatch = "Native workflow binding differs from the acquired materialization"
 const nativeSessionMismatch = "Native plan does not belong to the expected Session"
 
+const catalogPins = planID && expectedSession ? SolWorkflowCatalog.requireNativeCatalogPins(
+  process.env.ORCHESTRA_SOL_CATALOG_AFTER_SEQ, process.env.ORCHESTRA_SOL_CATALOG_CALL_EVENT,
+) : undefined
 const nativePlan = planID && expectedSession ? readPositiveNativePlan(nativeDB, planID, expectedSession) : undefined
 // Require actual native discovery in the original Session before this new plan binds any literal values.
-const nativeCatalogDiscovery = nativePlan && expectedSession ? SolWorkflowCatalog.readNativeWorkflowCatalog(nativeDB, {
+const nativeCatalogDiscovery = nativePlan && expectedSession && catalogPins ? SolWorkflowCatalog.readNativeWorkflowCatalog(nativeDB, {
   sessionID: expectedSession,
   planID: nativePlan.id,
   caseHead: manifest.head,
   caseTree: manifest.tree,
-  afterSeq: Number(process.env.ORCHESTRA_SOL_CATALOG_AFTER_SEQ),
-  callEventID: process.env.ORCHESTRA_SOL_CATALOG_CALL_EVENT,
+  ...catalogPins,
 }) : undefined
 const parameters = {
   SOL_PLAN_HEAD: manifest.head,

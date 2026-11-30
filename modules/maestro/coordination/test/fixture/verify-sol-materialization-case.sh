@@ -12,6 +12,12 @@ fi
 for coordinate in "${GITHUB_RUN_ID:-}" "${GITHUB_RUN_ATTEMPT:-}" "${ORCHESTRA_REVIEW_CI_JOB_ID:-}"; do
   [[ $coordinate =~ ^[1-9][0-9]*$ ]]
 done
+catalog_sequence=${ORCHESTRA_SOL_CATALOG_AFTER_SEQ:-}
+catalog_call=${ORCHESTRA_SOL_CATALOG_CALL_EVENT:-}
+if [[ $# == 6 && ( ! $catalog_sequence =~ ^[1-9][0-9]*$ || ! $catalog_call =~ ^evt_[a-zA-Z0-9_]+$ ) ]]; then
+  printf '%s\n' 'The paired verifier requires the retained native catalog call event and pre-admission sequence' >&2
+  exit 1
+fi
 
 preceding=$2
 [[ $preceding =~ ^[a-f0-9]{40}$ ]]
@@ -85,11 +91,12 @@ if [[ $# == 6 ]]; then
     run_verifier "$manifest" "$authoring" "$native_db" "$plan" "$session" > "$scratch/current.json"
 fi
 python3 - "$#" "$scratch/current.json" "$plan" "$session" "$current" "$current_tree" "$preceding" "$preceding_tree" \
-  "$runtime_head" "${script_sha256%% *}" "${verifier_sha256%% *}" "$refusal" "$tree_refusal" <<'PY'
+  "$runtime_head" "${script_sha256%% *}" "${verifier_sha256%% *}" "$refusal" "$tree_refusal" "$catalog_sequence" "$catalog_call" <<'PY'
 import json, os, sys
 from pathlib import Path
 
-mode, positive, plan, session, current, current_tree, preceding, preceding_tree, runtime, driver, verifier, refusal, tree_refusal = sys.argv[1:]
+(mode, positive, plan, session, current, current_tree, preceding, preceding_tree, runtime, driver, verifier,
+ refusal, tree_refusal, catalog_sequence, catalog_call) = sys.argv[1:]
 result = {"result": "STALE_MANIFEST_REJECTED"}
 if mode == "6":
     result = json.loads(Path(positive).read_text())
@@ -98,6 +105,13 @@ if mode == "6":
     def control_receipt(name):
         control = result.get(name)
         return control if isinstance(control, dict) else {}
+
+    catalog = control_receipt("nativeCatalogDiscovery")
+    call = catalog.get("call")
+    if (catalog.get("result") != "PASS" or catalog.get("callEventID") != catalog_call
+        or type(catalog.get("afterSeq")) is not int or catalog["afterSeq"] != int(catalog_sequence)
+        or not isinstance(call, dict) or call.get("id") != catalog_call):
+        raise SystemExit("The current manifest receipt does not use the retained native catalog pins")
 
     if (
         result.get("negativeControls") != [

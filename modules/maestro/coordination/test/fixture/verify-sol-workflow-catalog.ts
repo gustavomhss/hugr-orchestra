@@ -2,7 +2,7 @@ export * as SolWorkflowCatalog from "./verify-sol-workflow-catalog"
 
 // The actual read-only C11 collector runs after the next plan, against its original Session.
 // AFTER_SEQ is the independently captured pre-admission boundary for the new case, never a prior plan's boundary.
-// bun verify-sol-workflow-catalog.ts NATIVE_DB SESSION PLAN_ID CASE_HEAD CASE_TREE AFTER_SEQ [CALL_EVENT_ID]
+// bun verify-sol-workflow-catalog.ts NATIVE_DB SESSION PLAN_ID CASE_HEAD CASE_TREE AFTER_SEQ CALL_EVENT_ID
 import { deepStrictEqual, equal, ok } from "node:assert/strict"
 import { Database } from "bun:sqlite"
 import { Schema } from "effect"
@@ -60,6 +60,15 @@ export function verifyWorkflowCatalog(value: unknown) {
   return catalog
 }
 
+export function requireNativeCatalogPins(sequence: string | undefined, callEventID: string | undefined) {
+  const afterSeq = Number(sequence)
+  ok(sequence && /^[1-9][0-9]*$/.test(sequence) && Number.isSafeInteger(afterSeq),
+    "The new case needs its own pre-admission sequence pin")
+  ok(callEventID && /^evt_[a-zA-Z0-9_]+$/.test(callEventID),
+    "The independently retained native catalog call event pin is required")
+  return { afterSeq, callEventID }
+}
+
 export function readNativeWorkflowCatalog(
   database: string,
   expected: {
@@ -68,13 +77,10 @@ export function readNativeWorkflowCatalog(
     readonly caseHead: string
     readonly caseTree: string
     readonly afterSeq: number
-    readonly callEventID?: string
+    readonly callEventID: string
   },
 ) {
-  ok(
-    Number.isSafeInteger(expected.afterSeq) && expected.afterSeq > 0,
-    "The new case needs its own pre-admission sequence pin",
-  )
+  const pins = requireNativeCatalogPins(String(expected.afterSeq), expected.callEventID)
   using db = new Database(database, { readonly: true, strict: true })
   db.exec("BEGIN")
   const session = db
@@ -103,16 +109,10 @@ export function readNativeWorkflowCatalog(
       [string, number, number]
     >("select seq, id, type, data from event where aggregate_id = ? and seq > ? and seq < ? order by seq")
     .all(expected.sessionID, expected.afterSeq, plan.seq)
-  const call = rows
-    .filter((row) => row.type.startsWith("session.next.tool.called."))
-    .map((row) => ({ ...row, rawData: row.data, data: Schema.decodeUnknownSync(CallData)(json(row.data)) }))
-    .findLast(
-      (row) =>
-        row.data.tool === "maestro_workflows" &&
-        row.data.input.workflow === documentID &&
-        (!expected.callEventID || row.id === expected.callEventID),
-    )
-  ok(call, "An actual maestro_workflows query must precede the new bound plan")
+  const retained = rows.find((row) => row.id === pins.callEventID && row.type.startsWith("session.next.tool.called."))
+  ok(retained, "The retained native catalog call is absent from the pinned Session window")
+  const call = { ...retained, rawData: retained.data, data: Schema.decodeUnknownSync(CallData)(json(retained.data)) }
+  equal(call.data.tool, "maestro_workflows", "The retained event is not the native catalog tool call")
   equal(call.data.sessionID, expected.sessionID)
   deepStrictEqual(call.data.input, { workflow: documentID })
   const outcomes = rows
@@ -142,6 +142,7 @@ export function readNativeWorkflowCatalog(
     result: "PASS" as const,
     scope: "actual-original-Session-native-catalog-before-new-plan",
     ...expected,
+    ...pins,
     projectID,
     documentID,
     publishedVersionID: versionID,
@@ -162,15 +163,14 @@ if (import.meta.main) {
     process.env.GITHUB_RUN_ATTEMPT,
   ])
     ok(coordinate && /^[1-9][0-9]*$/.test(coordinate), "Actual Actions run, Linux job and attempt are required")
-  const [, , database = "", sessionID = "", planID = "", caseHead = "", caseTree = "", sequence = "", callEventID] =
+  const [, , database = "", sessionID = "", planID = "", caseHead = "", caseTree = "", sequence, callEventID] =
     Bun.argv
   const proof = readNativeWorkflowCatalog(database, {
     sessionID,
     planID,
     caseHead,
     caseTree,
-    afterSeq: Number(sequence),
-    callEventID,
+    ...requireNativeCatalogPins(sequence, callEventID),
   })
   console.log(
     JSON.stringify({
