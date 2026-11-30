@@ -28,6 +28,27 @@ const read = (line: Element) => {
   return button
 }
 
+test("changing servers before the Cache tab loads discards the Trees measurement request", async () => {
+  const app = await mount()
+  try {
+    await until("manual Cache reading shortcut", () => text(app.panel()).includes("Read cache usage"))
+    app.holdDisk()
+    app.button("Read cache usage").click()
+    expect(text(app.panel())).toContain("Opening tab…")
+    app.switchServer("second")
+
+    await until("second server cached disk GET", () => app.pendingDisk.length > 0)
+    expect(app.pendingDisk[0]!.url.hostname).toBe("second.test")
+    expect(app.diskCalls).toEqual(["GET /api/activity/disk"])
+    app.pendingDisk[0]!.respond({ instanceID: "second-cache", readAt: 3_000, source: "node.fs.lstat", roots: [] })
+    const external = await app.call(0, "GET", cachePath)
+    expect(external.url.hostname).toBe("second.test")
+    external.respond(snapshot({ records: [] }))
+  } finally {
+    app.dispose()
+  }
+})
+
 test("Monitor keeps a separate filter for each tab and tab navigation only reads cached data", async () => {
   const app = await mount()
   const filter = () => app.host.querySelector<HTMLInputElement>('input[type="search"]')!

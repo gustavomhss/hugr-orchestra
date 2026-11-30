@@ -2,12 +2,12 @@ import type { ActivityMonitor } from "@orchestra/schema/activity-monitor"
 import { For, Show, createEffect, createMemo, createSignal, on, onCleanup } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useLanguage } from "@/context/language"
-import { useServerSDK } from "@/context/server-sdk"
+import { type ServerSDK, useServerSDK } from "@/context/server-sdk"
 import { sampleAnchor } from "./reading"
 
 const columns = ["path", "owner", "logical", "unique", "proof", "state", "age"] as const
 
-export function ActivityDisk(props: { rootID: ActivityMonitor.DiskRootID; query: string; measureOnMount?: boolean }) {
+export function ActivityDisk(props: { rootID: ActivityMonitor.DiskRootID; query: string; measureFor?: ServerSDK }) {
   const language = useLanguage()
   const sdk = useServerSDK()
   const [state, setState] = createStore({
@@ -19,7 +19,7 @@ export function ActivityDisk(props: { rootID: ActivityMonitor.DiskRootID; query:
     now: performance.now(),
   })
   const [read, setRead] = createSignal<() => Promise<void>>()
-  let measureOnEntry = props.measureOnMount === true
+  let measureFor = props.measureFor
   const root = createMemo(() => state.snapshot?.roots.find((row) => row.id === props.rootID))
   const matches = createMemo(() => root()?.path.toLowerCase().includes(props.query.trim().toLowerCase()))
   const age = (anchor: number | undefined) =>
@@ -74,8 +74,8 @@ export function ActivityDisk(props: { rootID: ActivityMonitor.DiskRootID; query:
         )
       if (!stale()) setState("busy", false)
     }
-    const initialRead = measureOnEntry
-    measureOnEntry = false
+    const initialRead = measureFor === client
+    measureFor = undefined
     setRead(() => () => refresh(true))
     void refresh(initialRead)
     const tick = setInterval(() => setState("now", performance.now()), 1000)

@@ -4,12 +4,13 @@ import { createEffect, createMemo, on, onCleanup, For, Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useLanguage } from "@/context/language"
 import { usePlatform } from "@/context/platform"
-import { useServer } from "@/context/server"
+import { useServerSDK } from "@/context/server-sdk"
+import { nativeActivityURL } from "./native-scope"
 
 export function ActivityQuarantine(props: { query: string }) {
   const language = useLanguage()
   const platform = usePlatform()
-  const server = useServer()
+  const sdk = useServerSDK()
   const [state, setState] = createStore({
     scope: undefined as string | undefined,
     snapshot: undefined as ActivityEmpty.Snapshot | undefined,
@@ -30,10 +31,7 @@ export function ActivityQuarantine(props: { query: string }) {
   let restoreActionID = 0
   let selectionID = 0
   let pending: AbortController | undefined
-  const scope = () => {
-    const current = server.current
-    return current?.type === "sidecar" && current.variant === "base" ? current.http.url : undefined
-  }
+  const scope = () => nativeActivityURL(sdk().server)
   const supported = () => (platform.os === "windows" || (platform.platform === "desktop" && platform.os === "linux")) &&
     Boolean(platform.readActivityQuarantine && platform.emptyActivityQuarantine)
   const restoreSupported = () => platform.platform === "desktop" && platform.os === "linux" &&

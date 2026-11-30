@@ -11,17 +11,13 @@ import { render } from "solid-js/web"
 import { isolatedSolid } from "./orchestra/integrations-solid.fixture"
 
 const load = isolatedSolid("activity-tree-telemetry")
-const sdkContext = createContext<Accessor<Pick<ServerSDK, "orchestra" | "ready">>>()
+const sdkContext = createContext<Accessor<Pick<ServerSDK, "orchestra" | "ready" | "server">>>()
 mock.module(Bun.resolveSync("@/context/server-sdk", import.meta.dir) + "?activity-tree-telemetry", () => ({
   useServerSDK: () => {
     const sdk = useContext(sdkContext)
     if (!sdk) throw new Error("Activity tree SDK missing")
     return sdk
   },
-}))
-const serverContext = createContext<ServerConnection.Any>()
-mock.module(Bun.resolveSync("@/context/server", import.meta.dir) + "?activity-tree-telemetry", () => ({
-  useServer: () => ({ current: useContext(serverContext) }),
 }))
 const { ActivityTrees }: typeof import("@/orchestra/chapters/activity/trees") = await load(
   "@/orchestra/chapters/activity/trees",
@@ -85,7 +81,13 @@ function mount(locale: Locale, platform?: Platform) {
     },
     { preconnect: fetch.preconnect },
   )
-  const client = (host: string) => ({ ready: Promise.resolve(), orchestra: Orchestra.make({ baseUrl: "http://" + host, fetch: transport }) })
+  const client = (host: string) => {
+    const http = { url: "http://" + host }
+    const server: ServerConnection.Any = platform && host === "activity.test"
+      ? { type: "sidecar", variant: "base", http }
+      : { type: "http", http }
+    return { server, ready: Promise.resolve(), orchestra: Orchestra.make({ baseUrl: http.url, fetch: transport }) }
+  }
   const [sdk, setClient] = createSignal(client("activity.test"))
   const dispose = render(
     () => createComponent(PlatformProvider, {
@@ -97,12 +99,7 @@ function mount(locale: Locale, platform?: Platform) {
             useLanguage().setLocale(locale)
             return createComponent(sdkContext.Provider, {
               value: sdk,
-              get children() {
-                return createComponent(serverContext.Provider, {
-                  value: platform ? { type: "sidecar", variant: "base", http: { url: "http://activity.test" } } : undefined,
-                  get children() { return createComponent(ActivityTrees, { query: "" }) },
-                })
-              },
+              get children() { return createComponent(ActivityTrees, { query: "" }) },
             })
           },
         })

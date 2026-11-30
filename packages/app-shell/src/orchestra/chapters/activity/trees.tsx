@@ -4,9 +4,9 @@ import { For, Show, createEffect, createMemo, on, onCleanup, onMount } from "sol
 import { createStore } from "solid-js/store"
 import { useLanguage } from "@/context/language"
 import { usePlatform } from "@/context/platform"
-import { useServer } from "@/context/server"
 import { useServerSDK } from "@/context/server-sdk"
 import { bytes } from "@/orchestra/actions/format"
+import { nativeActivityURL } from "./native-scope"
 import { readingAge } from "./reading"
 import { applySnapshot } from "./snapshot"
 
@@ -17,7 +17,6 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
   const language = useLanguage()
   const sdk = useServerSDK()
   const platform = usePlatform()
-  const server = useServer()
   const [state, setState] = createStore({
     snapshot: undefined as ActivityMonitor.Snapshot | undefined,
     busy: false,
@@ -79,10 +78,7 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
     unknown: "orchestra.monitor.state.unknown",
   } as const
 
-  const stopScope = () => {
-    const current = server.current
-    return current?.type === "sidecar" && current.variant === "base" ? current.http.url : undefined
-  }
+  const stopScope = () => nativeActivityURL(sdk().server)
   const queryAvailable = () => {
     const scope = stopScope()
     return Boolean(scope && platform.stopActivityQuery && (!platform.isActivityStopQueryAvailable ||

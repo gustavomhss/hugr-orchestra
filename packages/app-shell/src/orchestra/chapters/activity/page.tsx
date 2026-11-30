@@ -1,7 +1,8 @@
-import { For, lazy, Show, Suspense } from "solid-js"
+import { createEffect, createSignal, For, lazy, on, Show, Suspense } from "solid-js"
 import type { ActivityMonitor } from "@orchestra/schema/activity-monitor"
 import { createStore } from "solid-js/store"
 import { useLanguage } from "@/context/language"
+import { type ServerSDK, useServerSDK } from "@/context/server-sdk"
 import type { ChapterPageProps } from "@/orchestra/chapter-route"
 import { tabKeydown } from "@/orchestra/tab-keys"
 import { MxPage } from "../kit"
@@ -43,14 +44,18 @@ const ActivityWorktrees = lazy(async () => {
 
 export default function ActivityPage(_props: ChapterPageProps) {
   const language = useLanguage()
-  const [state, setState] = createStore({ tab: "Trees" as Tab, filters: {} as Partial<Record<Tab, string>>, measureOnMount: false })
+  const sdk = useServerSDK()
+  const [state, setState] = createStore({ tab: "Trees" as Tab, filters: {} as Partial<Record<Tab, string>> })
+  const [measureFor, setMeasureFor] = createSignal<ServerSDK>()
+  createEffect(on(sdk, () => setMeasureFor(undefined), { defer: true }))
   const query = () => state.filters[state.tab] ?? ""
   const filterLabel = () => language.t("orchestra.monitor.filterInTab", { category: state.tab })
   let panel: HTMLDivElement | undefined
   let filter: HTMLInputElement | undefined
 
   function readCache() {
-    setState({ tab: "Cache", measureOnMount: true })
+    setMeasureFor(sdk())
+    setState("tab", "Cache")
     panel?.focus()
   }
 
@@ -86,7 +91,9 @@ export default function ActivityPage(_props: ChapterPageProps) {
               aria-selected={state.tab === name}
               aria-controls="activity-panel"
               onClick={() => {
-                if (state.tab !== name) setState({ tab: name, measureOnMount: false })
+                if (state.tab === name) return
+                setMeasureFor(undefined)
+                setState("tab", name)
               }}
             >
               {name}
@@ -116,7 +123,7 @@ export default function ActivityPage(_props: ChapterPageProps) {
       <div ref={panel} id="activity-panel" role="tabpanel" aria-labelledby={`activity-tab-${tabs.indexOf(state.tab)}`} tabindex={0}>
         <Suspense fallback={<p class="mx-note" role="status">{language.t("orchestra.monitor.openingTab")}</p>}>
           <Show when={diskRoot()} keyed>
-            {(rootID) => <ActivityDisk rootID={rootID} query={query()} measureOnMount={state.measureOnMount} />}
+            {(rootID) => <ActivityDisk rootID={rootID} query={query()} measureFor={measureFor()} />}
           </Show>
           <Show when={state.tab === "Cache"}>
             <ActivityExternalCaches query={query()} />

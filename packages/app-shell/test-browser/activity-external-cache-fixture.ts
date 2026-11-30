@@ -10,7 +10,7 @@ import { isolatedSolid } from "./orchestra/integrations-solid.fixture"
 
 const load = isolatedSolid("activity-external-cache")
 const serverContext =
-  createContext<Accessor<Pick<ServerSDK, "orchestra" | "ready"> & { connection: ServerConnection.Any }>>()
+  createContext<Accessor<Pick<ServerSDK, "orchestra" | "ready" | "server">>>()
 
 function useFixtureServer() {
   const active = useContext(serverContext)
@@ -20,16 +20,6 @@ function useFixtureServer() {
 
 mock.module(Bun.resolveSync("@/context/server-sdk", import.meta.dir) + "?activity-external-cache", () => ({
   useServerSDK: useFixtureServer,
-}))
-mock.module(Bun.resolveSync("@/context/server", import.meta.dir) + "?activity-external-cache", () => ({
-  useServer: () => {
-    const active = useFixtureServer()
-    return {
-      get current() {
-        return active().connection
-      },
-    }
-  },
 }))
 export const cachePath = "/api/activity/external-caches"
 export const readPath = (id: string) => cachePath + "/" + encodeURIComponent(id) + "/read"
@@ -125,7 +115,7 @@ export async function mount(initialLocale: Locale = "en") {
   const server = (name: string) => {
     const connection: ServerConnection.Any = { type: "http", http: { url: "http://" + name + ".test" } }
     return {
-      connection,
+      server: connection,
       ready: Promise.resolve(),
       orchestra: Orchestra.make({ baseUrl: connection.http.url, fetch: transport }),
     }
@@ -145,7 +135,7 @@ export async function mount(initialLocale: Locale = "en") {
                 get children() {
                   return createComponent(ActivityPage, {
                     get server() {
-                      return active().connection
+                      return active().server
                     },
                     directory: "/fixture",
                   })

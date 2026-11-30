@@ -4,8 +4,8 @@ import { createMemo, createEffect, on, onCleanup, For, Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useLanguage } from "@/context/language"
 import { usePlatform } from "@/context/platform"
-import { useServer } from "@/context/server"
 import { useServerSDK } from "@/context/server-sdk"
+import { nativeActivityURL } from "./native-scope"
 
 type PlanRow = {
   target: ActivityArm.Target
@@ -16,7 +16,6 @@ type PlanRow = {
 export function ActivityPlan(props: { query: string }) {
   const language = useLanguage()
   const platform = usePlatform()
-  const server = useServer()
   const sdk = useServerSDK()
   const [state, setState] = createStore({
     scope: undefined as string | undefined,
@@ -40,11 +39,8 @@ export function ActivityPlan(props: { query: string }) {
   let inspectController: AbortController | undefined
   let armID = 0
   let applyID = 0
-  const scope = () => server.current?.http.url
-  const ownedScope = () => {
-    const current = server.current
-    return current?.type === "sidecar" && current.variant === "base" ? current.http.url : undefined
-  }
+  const scope = () => sdk().server.http.url
+  const ownedScope = () => nativeActivityURL(sdk().server)
   const custodyState = () => state.applyScope === scope() ? state.applyState : undefined
   const currentPlan = () => state.verified ?? custodyState()?.custodyPlan ?? state.snapshot
   const rows = createMemo<PlanRow[]>(() => {
@@ -88,44 +84,43 @@ export function ActivityPlan(props: { query: string }) {
     const request = new AbortController()
     pending = request
     const id = ++requestID
-    const applyRead = ownedScope() === serverURL ? platform.readActivityApply : undefined
     const ownedURL = ownedScope()
-    const canReadApply = Boolean(applyRead)
+    const applyRead = ownedURL === serverURL ? platform.readActivityApply : undefined
+    const isCurrent = () => !request.signal.aborted && requestID === id &&
+      scope() === serverURL && ownedScope() === ownedURL && sdk() === currentSDK
     setState({ scope: serverURL, busy: true, failed: false, verified: undefined, verifiedScope: undefined,
       inspecting: false, inspectFailed: false, applyState: undefined, applyScope: undefined, applyFailed: false })
     try {
       await currentSDK.ready
-      request.signal.throwIfAborted()
+      if (!isCurrent()) return
       const planRead = currentSDK.orchestra.activity.plan({ signal: request.signal }).then((snapshot) => {
-        if (!request.signal.aborted && requestID === id && scope() === serverURL && sdk() === currentSDK) setState("snapshot", snapshot)
+        if (isCurrent()) setState("snapshot", snapshot)
         return true
       }).catch(() => false)
       const applyReadResult = applyRead
-        ? Promise.resolve().then(() => applyRead(serverURL)).then((applyState) => ({ applyState, failed: !applyState }), () => ({ applyState: undefined, failed: true }))
+        ? Promise.resolve().then(() => isCurrent() ? applyRead(serverURL) : undefined).then(
+            (applyState) => ({ applyState, failed: !applyState }),
+            () => ({ applyState: undefined, failed: true }),
+          )
         : Promise.resolve({ applyState: undefined, failed: false })
       const [planSucceeded, { applyState, failed: applyFailed }] = await Promise.all([planRead, applyReadResult])
-      if (request.signal.aborted || requestID !== id || scope() !== serverURL || ownedScope() !== ownedURL || sdk() !== currentSDK) return
-      setState({ applyState, applyScope: applyState ? serverURL : undefined, applyFailed: Boolean(canReadApply && applyFailed) })
+      if (!isCurrent()) return
+      setState({ applyState, applyScope: applyState ? serverURL : undefined, applyFailed: Boolean(applyRead && applyFailed) })
       if (!planSucceeded && !applyState?.custodyPlan) setState("failed", true)
     } catch {
-      if (!request.signal.aborted && requestID === id && scope() === serverURL && sdk() === currentSDK) setState("failed", true)
+      if (isCurrent()) setState("failed", true)
     } finally {
       if (pending === request) {
         pending = undefined
-        if (requestID === id && scope() === serverURL && sdk() === currentSDK) setState("busy", false)
+        if (isCurrent()) setState("busy", false)
       }
     }
   }
 
   async function arm(target: ActivityArm.Target) {
-    const current = server.current
-    const serverURL = current?.http.url
+    const serverURL = ownedScope()
     const approve = platform.armActivityQuarantine
-    if (
-      !serverURL || current?.type !== "sidecar" || current.variant !== "base" ||
-      platform.platform !== "desktop" || platform.os !== "linux" || !approve || state.armTarget || state.busy || state.failed ||
-      scope() !== serverURL || ownedScope() !== serverURL || !armAvailable(target)
-    ) return
+    if (!serverURL || !approve || !armAvailable(target)) return
     const currentSDK = sdk()
     const id = ++armID
     const armIsCurrent = () => armID === id && ownedScope() === serverURL && sdk() === currentSDK
@@ -152,28 +147,27 @@ export function ActivityPlan(props: { query: string }) {
     inspectController?.abort()
     const request = new AbortController()
     inspectController = request
+    const isCurrent = () => !request.signal.aborted && inspectID === id &&
+      scope() === serverURL && ownedScope() === serverURL && sdk() === client
     setState({ scope: serverURL, inspecting: true, inspectFailed: false, verified: undefined })
     try {
       await client.ready
-      request.signal.throwIfAborted()
+      if (!isCurrent()) return
       const snapshot = await inspectObjects(serverURL)
-      if (request.signal.aborted || inspectID !== id || scope() !== serverURL || ownedScope() !== serverURL || server.current?.type !== "sidecar" ||
-        server.current.variant !== "base" || sdk() !== client) return
+      if (!isCurrent()) return
       if (snapshot) setState({ verified: snapshot, verifiedScope: serverURL })
       else setState("inspectFailed", true)
       const applyRead = platform.readActivityApply
       setState({ applyState: undefined, applyScope: undefined, applyFailed: false })
-      const applyState = applyRead ? await Promise.resolve().then(() => applyRead(serverURL)).catch(() => undefined) : undefined
-      if (inspectID !== id || scope() !== serverURL || ownedScope() !== serverURL || sdk() !== client) return
+      const applyState = applyRead ? await Promise.resolve().then(() => isCurrent() ? applyRead(serverURL) : undefined).catch(() => undefined) : undefined
+      if (!isCurrent()) return
       setState({ applyState, applyScope: applyState ? serverURL : undefined, applyFailed: Boolean(platform.readActivityApply && !applyState) })
     } catch {
-      if (!request.signal.aborted && inspectID === id && scope() === serverURL && ownedScope() === serverURL && sdk() === client) {
-        setState("inspectFailed", true)
-      }
+      if (isCurrent()) setState("inspectFailed", true)
     } finally {
       if (inspectController === request) {
         inspectController = undefined
-        if (inspectID === id && scope() === serverURL && sdk() === client) setState("inspecting", false)
+        if (isCurrent()) setState("inspecting", false)
       }
     }
   }
@@ -198,7 +192,7 @@ export function ActivityPlan(props: { query: string }) {
         return
       }
       const read = platform.readActivityApply
-      const persisted = read ? await Promise.resolve().then(() => read(serverURL)).catch(() => undefined) : undefined
+      const persisted = read ? await Promise.resolve().then(() => isCurrent() ? read(serverURL) : undefined).catch(() => undefined) : undefined
       if (!isCurrent()) return
       const result = persisted?.results.find((item) => item.approvalID === binding.approvalID && item.targetID === binding.targetID &&
         item.generation === binding.generation && item.outcome === receipt.outcome)
@@ -246,9 +240,10 @@ export function ActivityPlan(props: { query: string }) {
   }
   const filterMiss = () => Boolean(props.query.trim()) && shown().length === 0
   const armAvailable = (target: ActivityArm.Target) => {
-    const current = server.current
-    return platform.platform === "desktop" && platform.os === "linux" && current?.type === "sidecar" && current.variant === "base" &&
-      state.verifiedScope === current.http.url && Boolean(platform.armActivityQuarantine) &&
+    const serverURL = ownedScope()
+    if (!serverURL) return false
+    return platform.platform === "desktop" && platform.os === "linux" &&
+      state.verifiedScope === serverURL && Boolean(platform.armActivityQuarantine) &&
       !state.busy && !state.failed && !state.inspecting && !state.armTarget && !state.applyingTarget &&
       state.verified?.ready.some((ready) => ready.targetID === target.targetID && ready.generation === target.generation)
   }

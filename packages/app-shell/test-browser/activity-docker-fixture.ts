@@ -9,20 +9,12 @@ import { render } from "solid-js/web"
 import { isolatedSolid } from "./orchestra/integrations-solid.fixture"
 
 const load = isolatedSolid("activity-docker")
-const sdkContext = createContext<Accessor<Pick<ServerSDK, "orchestra" | "ready">>>()
-const serverContext = createContext<Accessor<ServerConnection.Any | undefined>>()
+const sdkContext = createContext<Accessor<Pick<ServerSDK, "orchestra" | "ready" | "server">>>()
 mock.module(Bun.resolveSync("@/context/server-sdk", import.meta.dir) + "?activity-docker", () => ({
   useServerSDK: () => {
     const sdk = useContext(sdkContext)
     if (!sdk) throw new Error("Activity fixture SDK missing")
     return sdk
-  },
-}))
-mock.module(Bun.resolveSync("@/context/server", import.meta.dir) + "?activity-docker", () => ({
-  useServer: () => {
-    const current = useContext(serverContext)
-    if (!current) throw new Error("Activity fixture server missing")
-    return { get current() { return current() } }
   },
 }))
 export const cachePath = "/api/activity/docker"
@@ -145,7 +137,7 @@ export async function mount(initialLocale: Locale = "en") {
   const server = (name: string) => {
     const connection: ServerConnection.Any = { type: "http", http: { url: "http://" + name + ".test" } }
     return {
-      connection,
+      server: connection,
       ready: Promise.resolve(),
       orchestra: Orchestra.make({ baseUrl: connection.http.url, fetch: transport }),
     }
@@ -163,16 +155,11 @@ export async function mount(initialLocale: Locale = "en") {
               return createComponent(sdkContext.Provider, {
                 value: active,
                 get children() {
-                  return createComponent(serverContext.Provider, {
-                    value: () => active().connection,
-                    get children() {
-                      return createComponent(ActivityPage, {
-                        get server() {
-                          return active().connection
-                        },
-                        directory: "/fixture",
-                      })
+                  return createComponent(ActivityPage, {
+                    get server() {
+                      return active().server
                     },
+                    directory: "/fixture",
                   })
                 },
               })
