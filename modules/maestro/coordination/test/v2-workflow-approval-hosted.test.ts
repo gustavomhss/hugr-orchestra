@@ -159,7 +159,7 @@ const exercise = Effect.fn("HostedApprovalFixture.exercise")(function* (fixture:
       // Apply the write as the second real signed lookup completes, before its caller checks the checkout again.
       const observed = observeLookups(() => writeFileSync(mutation.file, mutation.contents))
       expect((yield* Effect.flip(observed.present)).message).toContain(mutation.expectedError)
-      expect(observed.lookedUp).toEqual([approvingReview, approvingReview])
+      expect(observed.lookedUp).toEqual(Array.from({ length: mutation.file === source ? 2 : 3 }, () => approvingReview))
       expect(yield* Effect.promise(() => readFile(receiptFile))).toEqual(receiptBefore)
       expect(yield* command("rev-parse", "HEAD")).toBe(head)
       expect(yield* command("rev-parse", "HEAD^{tree}")).toBe(tree)
