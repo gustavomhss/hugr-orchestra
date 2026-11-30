@@ -154,6 +154,24 @@ sandbox_status=0
     assert.equal(errorFormat(nullCustom), "{\n  \"code\": \"E_CUSTOM\"\n}")
     console.log("PASS C43: null-prototype custom coercion wins while formatting preserves the enumerable code")
 
+    let primitiveCoercions = 0
+    const nullPrimitive = Object.assign(Object.create(null), {
+      code: "E_SYMBOL",
+      [Symbol.toPrimitive]() {
+        primitiveCoercions++
+        return "symbol primitive diagnostic"
+      },
+    })
+    assert.equal(Object.hasOwn(nullPrimitive, Symbol.toPrimitive), true)
+    assert.equal(Object.hasOwn(nullPrimitive, "toString"), false)
+    const requirePrimitiveMessage = (message) => assert.equal(message(nullPrimitive), "symbol primitive diagnostic")
+    const primitiveFormatted = "{\n  \"code\": \"E_SYMBOL\"\n}"
+    requirePrimitiveMessage(errorMessage)
+    assert.equal(primitiveCoercions, 1)
+    assert.equal(errorFormat(nullPrimitive), primitiveFormatted)
+    assert.equal(primitiveCoercions, 1)
+    console.log("PASS C7: null-prototype Symbol.toPrimitive without toString preserves the diagnostic and exact JSON code")
+
     class OpaqueError {}
     const opaque = new OpaqueError()
     Object.defineProperty(opaque, "secret", { value: "hidden", enumerable: false })
@@ -173,6 +191,18 @@ sandbox_status=0
         expected: "OpaqueError { secret }",
       })
       console.log("PASS C8 in-memory negative control: dropped opaque property names fail the exact oracle")
+
+      // This in-memory guard mutant wrongly treats missing own toString as missing all coercion hooks.
+      const bypassPrimitive = (error) => Object.getPrototypeOf(error) === null && !Object.hasOwn(error, "toString")
+        ? errorFormat(error)
+        : errorMessage(error)
+      assert.throws(() => requirePrimitiveMessage(bypassPrimitive), {
+        code: "ERR_ASSERTION",
+        actual: primitiveFormatted,
+        expected: "symbol primitive diagnostic",
+      })
+      assert.equal(primitiveCoercions, 1)
+      console.log("PASS C7 in-memory negative control: a toString-only guard fails the exact Symbol.toPrimitive oracle")
     }
 
     const cause = new TypeError("inner diagnostic")
