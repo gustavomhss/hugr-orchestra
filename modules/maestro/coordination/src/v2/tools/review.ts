@@ -53,6 +53,7 @@ import { ReviewCardV2 } from "../workflow/review-card"
 import { ReviewFanoutV2 } from "../workflow/review-fanout"
 import { ReviewEngagementPolicyV2 } from "../workflow/review-engagement-policy"
 import { WorkflowReviewV2 } from "../workflow/review"
+import { WorkflowSettlementV2 } from "../workflow/settlement"
 
 export const names = {
   validation: "maestro_record_validation",
@@ -701,9 +702,10 @@ const hostedCodeReview = Effect.fn("MaestroReviewTools.hostedCodeReview")(functi
     if (!hold || !holdsTarget(hold)) return
     const pending = current.view.pending?.settlement
     if (pending && (pending.assistantMessageID !== hold.assistantMessageID || !isDeepStrictEqual(pending.expected, expected))) return
+    // The runner may record the review HOLD as a later failed assistant step. Only a later successful reply competes.
     const reply = (yield* services.store.entries(child.id).pipe(Effect.orElseSucceed(() => [])))
-      .findLast((entry) => entry.message.type === "assistant")?.message
-    if (reply?.type !== "assistant" || reply.id !== hold.assistantMessageID || !reply.time.completed || reply.error) return
+      .findLast((entry) => WorkflowSettlementV2.completedReply(entry.message))?.message
+    if (reply?.id !== hold.assistantMessageID) return
     return hold
   }))
   const holds = matching.filter((hold) => hold !== undefined)

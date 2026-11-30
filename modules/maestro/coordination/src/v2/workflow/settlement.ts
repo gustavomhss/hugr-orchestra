@@ -16,6 +16,7 @@ import { Relay } from "@orchestra/core/relay"
 import { RelayWorkflowBinding } from "@orchestra/core/relay-workflow-binding"
 import { ReviewBoundedFile } from "@orchestra/core/review-toolkit/bounded-file"
 import { ReviewRepoCI } from "@orchestra/core/review-toolkit/repo-ci"
+import type { SessionMessage } from "@orchestra/core/session/message"
 import { ToolSafetySandbox } from "@orchestra/core/tool-safety-sandbox"
 import { ToolSafety } from "@orchestra/core/tool-safety"
 import { MaestroEvent } from "@orchestra/schema/maestro-event"
@@ -29,6 +30,12 @@ import { WorkflowReviewV2 } from "./review"
 // arm. The host (`host.ts`) binds them to one Task's placement.
 
 type Db = Database.Interface["db"]
+
+export function completedReply(message: SessionMessage.Message | undefined): message is SessionMessage.Assistant {
+  return message?.type === "assistant" && !!message.time.completed && !message.error && !!message.finish &&
+    !["tool-calls", "unknown", "error", "content-filter"].includes(message.finish) &&
+    !message.content.some((part) => part.type === "tool" && !part.provider?.executed)
+}
 
 /** What a host check found, before the arm records it under the check's own name and provenance. */
 export type Outcome = {

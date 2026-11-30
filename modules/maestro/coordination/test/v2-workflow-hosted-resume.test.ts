@@ -102,13 +102,14 @@ type ChallengeIsolation = {
 const fixture = Effect.fn("HostedResumeFixture")(function* (
   root: string,
   mode: "resume" | "guard-failure" | "typecheck-failure" | "competing" | "c-withdrawn" | "approval-withdrawn" | "c-replaced" |
-    "pinned-guard" | "guard-bootstrap" | "challenge-isolation" | "retained-report-withdrawn" | "junit-withdrawn" | "code-review" = "resume",
+    "pinned-guard" | "guard-bootstrap" | "challenge-isolation" | "retained-report-withdrawn" | "junit-withdrawn" |
+    "code-review" | "code-review-competing" = "resume",
   isolation?: ChallengeIsolation,
   boundaryControl?: "git-order" | "prepare-fail" | "prepare-pass" | "prepare-replace-c" | "prepare-withdraw-junit",
 ) {
   const directory = path.join(root, "repo")
   const receipts = path.join(root, "receipts")
-  const nativeCodeReview = mode === "code-review"
+  const nativeCodeReview = mode === "code-review" || mode === "code-review-competing"
   const replaceAfterPrepare = boundaryControl === "prepare-replace-c"
   const withdrawAfterPrepare = boundaryControl === "prepare-withdraw-junit"
   const judgeHoldsAfterPrepare = replaceAfterPrepare || withdrawAfterPrepare
@@ -781,6 +782,10 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
       .where(eq(EventV2.EventTable.type, EventV2.versionedType(definition.type, 2))).all().pipe(Effect.orDie)
     const arm = path.join(relay.paths.arms, token)
     if (nativeCodeReview) {
+      expect(yield* WorkflowRecordsV2.dispatchValidation(database.db, bound, parent.projectID)).toBe(validationRecordID)
+      expect(original.at(-1)?.message).toMatchObject({ type: "assistant",
+        error: { message: expect.stringContaining("WORKFLOW_CODE_REVIEW_REQUIRED") } })
+      expect(original.at(-1)?.message.id).not.toBe(hold.assistantMessageID)
       expect(yield* WorkflowReviewV2.receiptState(database.db, parent.id, validationRecordID, result.tree)).toEqual({ status: "missing" })
       const candidate = { worktree: directory, base: head, head: result.tree }
       const digest = yield* WorkflowReceiptCustody.hold(directory, proof({
@@ -794,7 +799,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
       const fs = yield* FSUtil.Service
       const processes = yield* AppProcess.Service
       const execution = yield* SessionExecution.Service
-      yield* qualifiedCodeRound({
+      const review = qualifiedCodeRound({
         tools: {
           services: { db: database.db, store, events, atlas: { git, fs,
             config: Context.get(context, Config.Service), skills: Context.get(context, SkillV2.Service) } },
@@ -802,6 +807,18 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
           permission: Context.get(context, PermissionV2.Service), workflowHost: Option.some(workflow), processes,
         }, sessions, execution, authoritySessionID: parent.id, validationRecordID, workCard: card, hostedDigest: digest, model,
       })
+      if (mode === "code-review-competing") {
+        yield* competingReply
+        expect((yield* store.entries(child.id)).at(-1)?.message).toMatchObject({ id: competingID, type: "assistant", finish: "stop" })
+        const denied = yield* Effect.flip(review)
+        expect(denied.message).toContain("WORKFLOW_CODE_REVIEW_TARGET_UNRECORDED")
+        expect(yield* WorkflowReviewV2.receiptState(database.db, parent.id, validationRecordID, result.tree)).toEqual({ status: "missing" })
+        expect(yield* WorkflowRecordsV2.reviewHolds(database.db, child.id)).toEqual(holds)
+        expect(yield* verifiedPackages()).toHaveLength(0)
+        expect(calls).toMatchObject({ provider: 1, package: [], judges: [], transition: 0, reply: undefined })
+        return
+      }
+      yield* review
       const recorded = yield* WorkflowReviewV2.receipt(database.db, parent.id, validationRecordID, result.tree)
       if (!recorded) return yield* Effect.die("Native code round did not leave a current approval")
       expect(recorded.data).toMatchObject({
@@ -1531,6 +1548,11 @@ test.skipIf(!actionsLinux)("a valid C and APPROVE replaced after the successful 
 test.skipIf(!actionsLinux)("a native Standard code review records authenticated C and resumes the original held Task", async () => {
   expectSpawn(import.meta.path)
   await Effect.runPromise(Effect.scoped(Effect.flatMap(worktree, (root) => fixture(root, "code-review"))))
+}, 120_000)
+
+test.skipIf(!actionsLinux)("native code review rejects a later completed assistant instead of the held reply", async () => {
+  expectSpawn(import.meta.path)
+  await Effect.runPromise(Effect.scoped(Effect.flatMap(worktree, (root) => fixture(root, "code-review-competing"))))
 }, 120_000)
 
 test.skipIf(!actionsLinux)("withdrawing the exact retained JUnit after the successful published prepare rerun holds before the judge", async () => {

@@ -50,12 +50,6 @@ const CompletedDisposition = Schema.decodeUnknownOption(Schema.Struct({
   evaluation: RelayArm.Evaluation,
 }))
 
-function completedReply(message: SessionMessage.Message | undefined): message is SessionMessage.Assistant {
-  return message?.type === "assistant" && !!message.time.completed && !message.error && !!message.finish &&
-    !["tool-calls", "unknown", "error", "content-filter"].includes(message.finish) &&
-    !message.content.some((part) => part.type === "tool" && !part.provider?.executed)
-}
-
 const completedSettlement = Effect.fn("MaestroWorkflowHostV2.completedSettlement")(function* (
   relay: Relay.Interface,
   bound: Bound,
@@ -270,11 +264,11 @@ const layer = Layer.effect(
                 return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_CODE_REVIEW_REPLY_MISMATCH" })
               const entries = yield* store.entries(SessionV2.ID.make(bound.executionSessionID))
               const original = entries.find((entry) => entry.message.id === hold.assistantMessageID)
-              if (!original || !completedReply(original.message))
+              if (!original || !WorkflowSettlementV2.completedReply(original.message))
                 return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_CODE_REVIEW_REPLY_MISSING" })
               // While this checkpoint is active, a later completed reply can compete for it. Earlier sequential replies
               // and a completed arm's signed disposition do not participate in the open checkpoint.
-              if (entries.some((entry) => entry.seq > original.seq && completedReply(entry.message)))
+              if (entries.some((entry) => entry.seq > original.seq && WorkflowSettlementV2.completedReply(entry.message)))
                 return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_CODE_REVIEW_COMPETING_REPLY" })
             }
             const coldReview = placement.coldReview(hold ? hold.target ?? null : undefined, hold?.challenge)
@@ -567,7 +561,7 @@ const layer = Layer.effect(
             if (replay && replay.assistantMessageID !== hold.assistantMessageID)
               return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_CODE_REVIEW_REPLY_MISMATCH" })
             const reply = (yield* store.entries(childID)).find((entry) => entry.message.id === hold.assistantMessageID)?.message
-            if (!completedReply(reply))
+            if (!WorkflowSettlementV2.completedReply(reply))
               return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_CODE_REVIEW_REPLY_MISSING" })
             if (closed) return reply
             const evaluation = yield* settle(position, { assistantMessageID: hold.assistantMessageID, expected }, true)
