@@ -73,9 +73,10 @@ export const qualifiedCodeRound = Effect.fn("Fixture.qualifiedCodeRound")(functi
   )
   recorder.run = (sessionID, brief) => Effect.gen(function* () {
     const facts: unknown = JSON.parse(brief.split(HOST_FACTS)[1]?.split("\n")[0] ?? "null")
-    expect(facts).toMatchObject({ blockers: [], checks: expect.arrayContaining([expect.objectContaining({
-      id: "repo:bun run test:ci", status: "pass", reason: expect.stringContaining(`receipt ${input.hostedDigest}`),
-    })]) })
+    expect(facts).toMatchObject({ blockers: [], checks: expect.arrayContaining([
+      expect.objectContaining({ id: "repo:bun run test:ci", status: "pass", reason: expect.stringContaining(`receipt ${input.hostedDigest}`) }),
+      expect.objectContaining({ id: "tsc", lane: "build", status: "pass", workspaceExecuted: true }),
+    ]) })
     expect(line(brief, "validationRecordID: ")).toBe(input.validationRecordID)
     expect(line(brief, "reviewMethodVersion: ")).toBe(method)
     const recorded = yield* invoke(MaestroReviewTools.names.review, sessionID, reviewer, {

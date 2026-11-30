@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test"
 import { createHash, generateKeyPairSync, sign, type KeyObject } from "node:crypto"
-import { mkdir, readdir, readFile, rename, rm, stat, unlink, utimes, writeFile } from "node:fs/promises"
+import { cp, mkdir, readdir, readFile, realpath, rename, rm, stat, unlink, utimes, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { isDeepStrictEqual } from "node:util"
 import { eq } from "drizzle-orm"
@@ -412,9 +412,22 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
       ? installHostedGuard(directory, mode === "guard-bootstrap")
       : writeFile(path.join(directory, "package.json"), nativeCodeReview
         ? JSON.stringify({ name: "code-review-fixture", scripts: { "test:ci": "exit 98" } }) : "{}"))
-    if (nativeCodeReview) yield* Effect.promise(() => writeFile(path.join(directory, "bun.lock"), JSON.stringify({
-        lockfileVersion: 1, workspaces: { "": { name: "code-review-fixture" } }, packages: {},
-    })))
+    if (nativeCodeReview) yield* Effect.promise(async () => {
+      const dependencies = path.join(directory, "node_modules")
+      // The native analyzer sees the installed project compiler through its normal dependency shadow.
+      const typescript = await realpath(path.resolve(import.meta.dir, "../../../../node_modules/typescript"))
+      await mkdir(dependencies)
+      await Promise.all([
+        cp(typescript, path.join(dependencies, "typescript"), { recursive: true, dereference: true }),
+        writeFile(path.join(directory, ".gitignore"), "node_modules/\n"),
+        writeFile(path.join(directory, "tsconfig.json"), JSON.stringify({
+          compilerOptions: { strict: true, types: [] }, files: [companionFile],
+        })),
+        writeFile(path.join(directory, "bun.lock"), JSON.stringify({
+          lockfileVersion: 1, workspaces: { "": { name: "code-review-fixture" } }, packages: {},
+        })),
+      ])
+    })
     const tui = path.join(directory, "packages/tui")
     const compiler = path.resolve(import.meta.dir, "../../../../node_modules/.bin/tsgo")
     yield* Effect.promise(async () => {
@@ -432,7 +445,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     })
     yield* writeCandidate("// fixture baseline")
     yield* command("add", "package.json", "packages/tui", ...writePaths,
-      ...(usePublishedGuard ? ["script/guards"] : []), ...(nativeCodeReview ? ["bun.lock"] : []))
+      ...(usePublishedGuard ? ["script/guards"] : []), ...(nativeCodeReview ? [".gitignore", "bun.lock", "tsconfig.json"] : []))
     const base = yield* command("commit", "-m", "Add named fixture cases").pipe(
       Effect.andThen(command("rev-parse", "HEAD")),
     )
