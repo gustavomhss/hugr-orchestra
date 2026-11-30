@@ -310,3 +310,13 @@ body[data-new-layout] [data-session-layout="surface"] [data-component="session-p
     cursor: default;
   }
 }
+
+/* Keep room for transcript text when desktop chrome and the composer share a short window. */
+@media (max-height: 500px) {
+  body[data-new-layout]
+    [data-session-layout="surface"]
+    [data-component="session-prompt-dock"]
+    [data-component="prompt-input-v2"] {
+    padding-block: 8px;
+  }
+}

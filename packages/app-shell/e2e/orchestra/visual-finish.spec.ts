@@ -399,10 +399,15 @@ for (const scheme of ["dark", "light"] as const) {
         }),
       )
     })
-    expect(tokens).toEqual({
-      "--letter-spacing-tight": { value: "-0.16px", accepted: true },
-      "--letter-spacing-tightest": { value: "-0.32px", accepted: true },
-    })
+    for (const [name, expected] of [
+      ["--letter-spacing-tight", -0.16],
+      ["--letter-spacing-tightest", -0.32],
+    ] as const) {
+      expect(tokens[name].accepted).toBe(true)
+      // Custom properties retain authored/minified spelling; -.16px and -0.16px are the same length.
+      expect(tokens[name].value).toMatch(/^-?(?:\d+(?:\.\d+)?|\.\d+)px$/)
+      expect(parseFloat(tokens[name].value)).toBe(expected)
+    }
     await capture(page, `current-new-session-typography-${scheme}`, tokens)
     await page.route(
       (url) => url.origin === server && url.pathname === "/api/session/ses_missing_visual",

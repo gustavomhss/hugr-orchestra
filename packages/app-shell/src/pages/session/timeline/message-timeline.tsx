@@ -134,6 +134,8 @@ export function MessageTimeline(props: MessageTimelineProps) {
   // The approved turn chrome is styled for the desktop session layout only (session.css gates it at 768px).
   // The compact layout keeps the bare transcript; unstyled, the turn marks grow to the full row width.
   const desktop = createMediaQuery("(min-width: 768px)")
+  const shortViewport = createMediaQuery("(max-height: 500px)")
+  const bottomPadding = () => (shortViewport() ? 8 : 64)
   const turnChrome = () => desktop()
   const dialog = useDialog()
   const sessionArchive = useSessionArchive()
@@ -347,7 +349,9 @@ export function MessageTimeline(props: MessageTimelineProps) {
       return showHeader() ? headerHeight() : 0
     },
     overscan: 50,
-    paddingEnd: 64,
+    get paddingEnd() {
+      return bottomPadding()
+    },
     rangeExtractor: (range) => {
       const id = activeMessageID()
       const active = id ? (projection.messageLastRowIndex().get(id) ?? -1) : -1
@@ -1173,7 +1177,9 @@ export function MessageTimeline(props: MessageTimelineProps) {
               createFrameResizeObserver(element, () => setHeaderHeight(element.offsetHeight))
             }}
             classList={{
-              "sticky top-0 z-30": true,
+              "sticky top-0": !shortViewport(),
+              "relative": shortViewport(),
+              "z-30": true,
               "bg-[linear-gradient(to_bottom,var(--v2-background-bg-base)_48px,transparent)]": true,
               "w-full": true,
               "pb-4": true,
@@ -1347,6 +1353,8 @@ export function MessageTimeline(props: MessageTimelineProps) {
             height: `${virtualizer.getTotalSize()}px`,
             position: "relative",
             width: "100%",
+            // When the title scrolls away, its reserved fade must not hide the remaining transcript.
+            "mask-image": shortViewport() ? "none" : undefined,
           }}
         >
           <For each={virtualRowKeys()}>{(rowKey) => <VirtualTimelineRow rowKey={rowKey} />}</For>
@@ -1354,8 +1362,11 @@ export function MessageTimeline(props: MessageTimelineProps) {
             <div
               data-timeline-row="bottom-spacer"
               aria-hidden="true"
-              class="h-16 absolute top-0 left-0 w-full"
-              style={{ transform: `translateY(${virtualizer.getTotalSize() - 64}px)` }}
+              class="absolute top-0 left-0 w-full"
+              style={{
+                height: `${bottomPadding()}px`,
+                transform: `translateY(${virtualizer.getTotalSize() - bottomPadding()}px)`,
+              }}
             />
           </Show>
         </div>

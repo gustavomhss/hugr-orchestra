@@ -248,7 +248,8 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
 
 - **Buttons.** Primary: `--mx-primary` fill, white text, one per view. Secondary: no fill until hover, then
   `--orchestra-surface-hover`. Destructive: `--orchestra-danger` text, fill only on confirm.
-  Chapter creation, the empty Home's Open project and the execution replay's Run command use `.mx-btn.primary`.
+  Chapter creation, the empty Home's Open project, the execution replay's Run command and provider authentication's
+  Continue submits use `.mx-btn.primary`.
   Use the action's semantics to choose the treatment; a destructive confirmation is not a primary merely because
   it is the final button. Existing session composer/send controls keep their own documented treatment.
 - **Tabs.** The close button shows only on hover or for the active tab. A single seam between stacked surfaces.

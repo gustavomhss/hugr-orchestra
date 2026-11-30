@@ -46,6 +46,7 @@
     "./regression/interaction-polish.fixture.ts",
     "./regression/terminal-composer-focus.spec.ts",
     "./regression/composer-reflow.spec.ts",
+    "./regression/session-short-viewport.spec.ts",
     "./regression/orchestra-accessibility.spec.ts",
     "./regression/cross-server-tab-close.spec.ts",
     "./regression/janitor-pocket.spec.ts",

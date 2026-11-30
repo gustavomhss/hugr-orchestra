@@ -716,6 +716,8 @@ async function setup(
     // Home shows the KPIs only for a project that has sessions, so the second worktree has one too.
     sessions: input.secondDirectory ? [...records, { ...session(8), directory: `${directory}-other` }] : records,
     provider: { all: [], connected: [], default: {} },
+    findFiles: () => [],
+    fileList: () => [],
     pageMessages: () => ({ items: [] }),
     sessionStatus: { ses_recorded_001: { type: "busy" } },
   })

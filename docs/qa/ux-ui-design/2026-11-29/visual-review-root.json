@@ -98,6 +98,34 @@
       "sha256": "6b9ccf91b5ed40bdc4ab26858c5099a7e5c1f9eeb32c567d58bcfce801d221b1",
       "review": "accepted_for_stated_scope",
       "observation": "Light mode preserves the same token units and card hierarchy with no cropped metric labels or overlapping totals."
+    },
+    {
+      "image": "extracted/primary-nord-focus.png",
+      "sha256": "85735a4cef14bd1aa9523c51c54b0a0e3ec2a8c800a3aeec759120d6af06ce10",
+      "run": 46354002787,
+      "head": "e5cef05a7d76710e664593ea330a5222c31f71f3",
+      "artifact": 15348310461,
+      "artifact_sha256": "8f0b774997cec63fa1be6fe3227a9c57ad479db8eb8dd07596c634c1d4ce9e68",
+      "notes": [
+        "Dialog surface remains dark and distinct from the blurred page. Title, help text, labels and field values are legible; primary focus ring is clear and unobstructed.",
+        "Reviewed original PNG; computed AA assertions are separate CI evidence."
+      ],
+      "reviewer": "root",
+      "method": "Original PNG opened and visually inspected with view_image"
+    },
+    {
+      "image": "extracted/project-picker-tracking-light.png",
+      "sha256": "cd8b4651272e3c2aeb0aa259b3c988b711a46f867473a0fd1bc62c191cf2da9d",
+      "run": 46354002787,
+      "head": "e5cef05a7d76710e664593ea330a5222c31f71f3",
+      "artifact": 15348310461,
+      "artifact_sha256": "8f0b774997cec63fa1be6fe3227a9c57ad479db8eb8dd07596c634c1d4ce9e68",
+      "notes": [
+        "Legacy positioning wrapper no longer paints a second rectangle below the rounded content. Title, search and selected recent project align within one surface.",
+        "Fixture screenshot includes an unrelated Request failed toast at the bottom; this inspection qualifies geometry, not a successful filesystem operation."
+      ],
+      "reviewer": "root",
+      "method": "Original PNG opened and visually inspected with view_image"
     }
   ]
 }

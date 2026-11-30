@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test"
+import { project } from "../performance/timeline-stability/fixture"
 import { setupInteraction, todos } from "./interaction-polish.fixture"
 
 test.use({ viewport: { width: 1440, height: 900 }, serviceWorkers: "block" })
@@ -8,12 +9,36 @@ test.beforeEach(async ({ page }) => {
 
 for (const direction of ["ltr", "rtl"] as const) {
   test(`review and file-tree separators keep their panels and reset reachable in ${direction}`, async ({ page }) => {
-    await setupInteraction(page, { fileTree: true })
+    const { directory } = await setupInteraction(page, { fileTree: true })
+    // Review intentionally hides its file list when there are no changes. Supply one before opening it.
+    await page.route(
+      (url) => url.pathname === "/api/vcs/diff",
+      (route) =>
+        route.fulfill({
+          json: {
+            location: { directory, project: { id: project().id, directory } },
+            data: [
+              {
+                file: "review-resize.ts",
+                additions: 1,
+                deletions: 1,
+                status: "modified",
+                patch: "diff --git a/review-resize.ts b/review-resize.ts\n--- a/review-resize.ts\n+++ b/review-resize.ts\n@@ -1 +1 @@\n-export const value = 'before'\n+export const value = 'after'\n",
+              },
+            ],
+          },
+        }),
+    )
     await page.getByRole("button", { name: "Toggle review", exact: true }).click()
     await page.locator("html").evaluate((element, value) => element.setAttribute("dir", value), direction)
     const panel = page.locator("#review-panel")
-    await panel.getByRole("tab", { name: /^Review/ }).click()
+    await panel.getByRole("tab", { name: "Review 1", exact: true }).click()
+    // The compact rail stacks its file list and has no horizontal resize handle.
+    await page.getByRole("separator", { name: "Session", exact: true }).press("Home")
+    await expect(panel.locator('[data-component="orchestra-review"]')).not.toHaveAttribute("data-compact")
+    await expect(panel.getByRole("button", { name: "review-resize.ts", exact: true })).toBeVisible()
     const review = panel.locator('[data-slot="session-review-v2-sidebar-resize"]').getByRole("separator")
+    await expect(review).toBeVisible()
     await expect(review).toHaveAccessibleName(/.+/)
     await expect(review).toHaveAttribute("aria-orientation", "vertical")
     const sidebar = page.locator(`[id="${await review.getAttribute("aria-controls")}"]`)
@@ -109,13 +134,45 @@ test("hidden jump control leaves the focus and hit-test order, then returns focu
   await setupInteraction(page, { history: true })
   const viewport = page.locator(".scroll-view__viewport", { has: page.locator("[data-timeline-row]") })
   const jump = page.getByRole("button", { name: "Jump to latest", exact: true })
+  const control = page.locator('button[aria-label="Jump to latest"]')
   await viewport.evaluate((element) => {
     element.scrollTop = element.scrollHeight
   })
   await expect(jump).toHaveCount(0)
+  await expect(control.locator("..")).toHaveCSS("transition-duration", "0s")
+  expect(
+    await control.evaluate((button) => {
+      const box = button.getBoundingClientRect()
+      const target = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)
+      return { target: target !== null, intercepted: button.parentElement!.contains(target) }
+    }),
+  ).toEqual({ target: true, intercepted: false })
+  // The hidden control precedes the timeline in DOM order; reverse Tab and forward Tab must skip it.
   await viewport.focus()
+  await viewport.press("Shift+Tab")
+  await expect(control).not.toBeFocused()
+  await expect(viewport).not.toBeFocused()
+  await page.keyboard.press("Tab")
+  await expect(viewport).toBeFocused()
+  await expect(jump).toHaveCount(0)
   await viewport.press("Home")
   await expect(jump).toBeVisible()
+  await expect(control.locator("..")).toHaveCSS("transition-duration", "0s")
+  expect(
+    await control.evaluate((button) => {
+      const box = button.getBoundingClientRect()
+      const target = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)
+      return target !== null && button.contains(target)
+    }),
+  ).toBe(true)
+  expect(
+    await control.evaluate((button) =>
+      button.parentElement!
+        .getAnimations()
+        .flatMap((animation) => (animation.effect as KeyframeEffect).getKeyframes())
+        .filter((frame) => "transform" in frame || "translate" in frame || "scale" in frame),
+    ),
+  ).toEqual([])
   await jump.focus()
   await expect(jump).toBeFocused()
   await jump.press("Enter")

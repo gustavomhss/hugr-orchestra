@@ -1,4 +1,5 @@
-import { expect, test, type Page, type Route } from "@playwright/test"
+import { expect, test, type Locator, type Page, type Route } from "@playwright/test"
+import { contrast, parseColor } from "../../src/orchestra/palette/color"
 
 const server = "http://127.0.0.1:4096"
 const directory = "/repo/providers"
@@ -115,12 +116,15 @@ test("v2: error and retry, server route, confirmed credential removal, key and p
   await popular.filter({ hasText: "OpenRouter" }).getByRole("button", { name: "Connect" }).click()
   await connect.getByLabel("OpenRouter API key", { exact: true }).fill(secret)
   const submit = connect.locator('[data-action="provider-connect-submit"]')
-  await expect(submit).toBeEnabled()
+  await expectPrimary(submit)
   await page.screenshot({ path: test.info().outputPath("provider-primary-light.png"), animations: "disabled" })
   await submit.focus()
   await page.keyboard.press("Shift+Tab")
   await page.keyboard.press("Tab")
   await expect(submit).toBeFocused()
+  await expect(submit).toHaveCSS("outline-style", "solid")
+  await expect(submit).toHaveCSS("outline-width", "2px")
+  await expectPrimary(submit)
   await page.screenshot({ path: test.info().outputPath("provider-primary-light-focus.png"), animations: "disabled" })
   await submit.click()
   await expect(connect).toHaveCount(0)
@@ -136,27 +140,78 @@ test("v2: error and retry, server route, confirmed credential removal, key and p
   await page.screenshot({ path: test.info().outputPath("v2-light.png") })
 })
 
+for (const [palette, scheme] of [
+  ["dark", "dark"],
+  ["github", "light"],
+  ["nord", "dark"],
+] as const) {
+  test(`v2: provider primary keeps shared ink, geometry and keyboard focus in ${palette}`, async ({ page }) => {
+    const mock: Mock = { calls: [] }
+    await setup(page, mock, scheme, palette)
+    await openProviders(page)
+    await expect(page.locator("html")).toHaveAttribute("data-color-scheme", scheme)
+    if (palette !== "dark") await expect(page.locator("html")).toHaveAttribute("data-orchestra-palette", palette)
+    await page
+      .locator('[data-providers-popular] [data-provider-id="openrouter"]')
+      .getByRole("button", { name: "Connect", exact: true })
+      .click()
+    const dialog = page.getByRole("dialog")
+    await dialog.getByLabel("OpenRouter API key", { exact: true }).fill(secret)
+    const submit = dialog.getByRole("button", { name: "Continue", exact: true })
+    await expectPrimary(submit)
+    await page.screenshot({ path: test.info().outputPath(`provider-primary-${palette}.png`), animations: "disabled" })
+    await submit.hover()
+    await expectPrimary(submit)
+    await dialog.getByRole("textbox", { name: "Label (optional)", exact: true }).focus()
+    await page.keyboard.press("Tab")
+    await expect(submit).toBeFocused()
+    await expect(submit).toHaveCSS("outline-style", "solid")
+    await expect(submit).toHaveCSS("outline-width", "2px")
+    await expectPrimary(submit)
+    await page.screenshot({
+      path: test.info().outputPath(`provider-primary-${palette}-focus.png`),
+      animations: "disabled",
+    })
+    await page.keyboard.press("Escape")
+    await expect(dialog).toHaveCount(0)
+    expect(mock.calls.filter((call) => call.method !== "GET")).toEqual([])
+  })
+}
+
 test("v2: a pending OAuth code submits once, blocks dismissal and retains the code after refusal", async ({ page }) => {
   const mock: Mock = { calls: [] }
   await setup(page, mock)
   await openProviders(page)
   const held = Promise.withResolvers<void>()
   const state = { calls: 0, fail: true }
-  await page.route((url) => url.pathname === "/api/integration/openai/connect/oauth/att-code/complete", async (route) => {
-    if (route.request().method() !== "POST") return route.fallback()
-    state.calls++
-    await held.promise
-    if (state.fail) return route.fulfill({ status: 503, json: { message: "Try this code again" } })
-    return route.fallback()
-  })
+  await page.route(
+    (url) => url.pathname === "/api/integration/openai/connect/oauth/att-code/complete",
+    async (route) => {
+      if (route.request().method() !== "POST") return route.fallback()
+      state.calls++
+      await held.promise
+      if (state.fail) return route.fulfill({ status: 503, json: { message: "Try this code again" } })
+      return route.fallback()
+    },
+  )
   await page.locator('.mx-card[data-provider-id="openai"]').getByRole("button", { name: "Configure" }).click()
   const dialog = page.getByRole("dialog")
   await dialog.getByRole("button", { name: "Sign in with a code", exact: true }).click()
   const code = dialog.getByLabel("Sign in with a code authorization code", { exact: true })
   await code.fill("retained-code")
-  await dialog.getByRole("button", { name: "Continue", exact: true }).click()
+  const submit = dialog.getByRole("button", { name: "Continue", exact: true })
+  await expectPrimary(submit)
+  await code.press("Tab")
+  await expect(submit).toBeFocused()
+  await expect(submit).toHaveCSS("outline-style", "solid")
+  await page.screenshot({
+    path: test.info().outputPath("provider-oauth-primary-dark-focus.png"),
+    animations: "disabled",
+  })
+  await submit.press("Enter")
   await expect.poll(() => state.calls).toBe(1)
   await expect(code).toBeDisabled()
+  await expect(dialog.getByRole("button", { name: "Authorization in progress...", exact: true })).toBeDisabled()
   await expect(dialog.getByRole("button", { name: "Navigate back", exact: true })).toBeDisabled()
   await expect(dialog.getByRole("button", { name: "Close", exact: true })).toBeDisabled()
   await expect(dialog.locator("form")).toHaveAttribute("aria-busy", "true")
@@ -194,12 +249,15 @@ test("v2: pending disconnection stays attached to its confirmation until it sett
   await openProviders(page)
   const held = Promise.withResolvers<void>()
   const state = { calls: 0 }
-  await page.route((url) => url.pathname === "/api/credential/oauth-1", async (route) => {
-    if (route.request().method() !== "DELETE") return route.fallback()
-    state.calls++
-    await held.promise
-    return route.fallback()
-  })
+  await page.route(
+    (url) => url.pathname === "/api/credential/oauth-1",
+    async (route) => {
+      if (route.request().method() !== "DELETE") return route.fallback()
+      state.calls++
+      await held.promise
+      return route.fallback()
+    },
+  )
   await page.locator('.mx-card[data-provider-id="openai"]').getByRole("button", { name: "Disconnect" }).click()
   const confirm = page.getByRole("dialog", { name: "Disconnect OpenAI?" })
   await confirm.getByRole("button", { name: "Disconnect", exact: true }).click()
@@ -226,7 +284,9 @@ test("v2: provider search describes connected and popular results consistently",
   await expect(chapter.getByText("No providers match your search.", { exact: true })).toHaveCount(0)
   await search.fill("no-such-provider")
   await expect(chapter.getByRole("status")).toContainText("No providers match your search.")
-  await expect(chapter.locator("[data-providers-popular]")).toContainText("No additional popular providers match this search.")
+  await expect(chapter.locator("[data-providers-popular]")).toContainText(
+    "No additional popular providers match this search.",
+  )
   await search.fill("")
   await expect(chapter.getByRole("status")).toHaveCount(0)
   await expect(chapter.locator('.mx-card[data-provider-id="openai"]')).toBeVisible()
@@ -285,7 +345,10 @@ test("v2: OAuth code, automatic, prompted and unsafe-link flows", async ({ page 
   await card.getByRole("button", { name: "Configure" }).click()
   await method("Enterprise sign-in").click()
   await dialog.locator('[data-slot="list-item"]', { hasText: "Self-hosted" }).click()
+  await expect(dialog.getByRole("button", { name: "Continue", exact: true })).toBeDisabled()
   await dialog.getByLabel("Host", { exact: true }).fill("https://sso.example.test")
+  await expectPrimary(dialog.getByRole("button", { name: "Continue", exact: true }))
+  await page.screenshot({ path: test.info().outputPath("provider-prompt-primary-dark.png"), animations: "disabled" })
   await dialog.getByRole("button", { name: "Continue" }).click()
   await expect(dialog.getByLabel("Enterprise sign-in authorization code", { exact: true })).toBeVisible()
   expect(body(oauth("prompted")[0]).inputs).toEqual({ deployment: "self", host: "https://sso.example.test" })
@@ -376,20 +439,43 @@ async function expectSecretGone(page: Page) {
   expect(await page.content()).not.toContain(secret)
 }
 
+async function expectPrimary(button: Locator) {
+  await expect(button).toBeEnabled()
+  await expect(button).toHaveCSS("min-block-size", "30px")
+  await expect(button).toHaveCSS("border-radius", "6px")
+  await expect(button).toHaveCSS("background-image", "none")
+  await expect(button).toHaveCSS("box-shadow", "none")
+  await expect(button).toHaveCSS("text-shadow", "none")
+  await expect(button).toHaveCSS("filter", "none")
+  const style = await button.evaluate((element) => {
+    const css = getComputedStyle(element)
+    return {
+      fill: css.backgroundColor,
+      ink: css.color,
+      primary: css.getPropertyValue("--mx-primary").trim(),
+      onPrimary: css.getPropertyValue("--mx-primary-text").trim(),
+    }
+  })
+  expect(parseColor(style.fill)).toEqual(parseColor(style.primary))
+  expect(parseColor(style.ink)).toEqual(parseColor(style.onPrimary))
+  expect(contrast(parseColor(style.ink)!, parseColor(style.fill)!)).toBeGreaterThanOrEqual(4.5)
+}
+
 async function openProviders(page: Page) {
   // Providers left the sidebar; the deep link is the entry point this helper exercises.
   await page.goto("/orchestra/providers", { waitUntil: "domcontentloaded" })
   await expect(page).toHaveURL(/\/orchestra\/providers$/)
 }
 
-async function setup(page: Page, mock: Mock, scheme: "dark" | "light" = "dark") {
+async function setup(page: Page, mock: Mock, scheme: "dark" | "light" = "dark", palette = scheme as string) {
   await page.setViewportSize({ width: 1440, height: 960 })
   await page.addInitScript(
-    ({ server, directory, scheme }) => {
+    ({ server, directory, scheme, palette }) => {
       localStorage.setItem("settings.v3", JSON.stringify({ general: { shouldDisplayTabsToast: false } }))
       localStorage.setItem("language.v1", JSON.stringify({ locale: "en" }))
       localStorage.setItem("orchestra-theme-id", "oc-2")
       localStorage.setItem("orchestra-color-scheme", scheme)
+      localStorage.setItem("orchestra-palette", palette)
       localStorage.setItem("app-version.v1", JSON.stringify({ version: "1.18.27" }))
       localStorage.setItem(
         "orchestra.global.dat:server",
@@ -400,7 +486,7 @@ async function setup(page: Page, mock: Mock, scheme: "dark" | "light" = "dark") 
         JSON.stringify({ home: { selection: { server, directory } } }),
       )
     },
-    { server, directory, scheme },
+    { server, directory, scheme, palette },
   )
   const config = {
     provider: {
@@ -471,8 +557,7 @@ async function setup(page: Page, mock: Mock, scheme: "dark" | "light" = "dark") 
     if (path === "/api/integration") return json(route, { location, data: [openai, openrouter, ...fillers] })
     if (path === "/api/integration/openai") return json(route, { location, data: openai })
     if (path === "/api/integration/openrouter") return json(route, { location, data: openrouter })
-    if (path === "/api/integration/openrouter/connect/key")
-      return route.fulfill({ status: 204 })
+    if (path === "/api/integration/openrouter/connect/key") return route.fulfill({ status: 204 })
     if (path === "/api/integration/openai/connect/oauth") {
       const methodID = JSON.parse(raw ?? "{}").methodID
       const time = { created: 1, expires: 9_999_999_999_999 }

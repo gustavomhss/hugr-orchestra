@@ -36,6 +36,11 @@ Three rows set the fonts:
 | **Code Font** | The font used in code blocks. |
 | **Terminal Font** | The font used in the terminal. |
 
+## Short windows
+
+In short session windows, the title scrolls with the conversation and spacing becomes more compact so the latest
+reply stays readable. Making the window taller restores the pinned title and regular spacing without reloading.
+
 ## Limits
 
 - Themes recolor the app. They do not change layout, spacing or the glass effect.

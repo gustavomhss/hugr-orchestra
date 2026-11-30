@@ -1,4 +1,3 @@
-import { Button } from "@orchestra/ui/button"
 import { useDialog } from "@orchestra/ui/context/dialog"
 import { Icon } from "@orchestra/ui/icon"
 import { List } from "@orchestra/ui/list"
@@ -35,6 +34,7 @@ import { authorizationURL, connectableIntegration } from "@/orchestra/chapters/p
 import { useClaudeMode } from "@/orchestra/use-claude-mode"
 import { CustomProviderForm } from "./dialog-custom-provider"
 import { createProviderConnectionState, formatError, releaseAttempt, type ConnectMethod } from "./provider-connection"
+import "@/orchestra/chapters/kit.css"
 
 const CUSTOM_ID = "_custom"
 // Not a provider: the first picker row enables Claude mode (Maestro on the user's Claude subscription).
@@ -493,9 +493,9 @@ function ProviderConnection(props: {
                 setFormStore("value", prompt.key, value)
               }}
             />
-            <Button class="w-auto" type="submit" size="large" variant="primary" disabled={!valid()}>
+            <button class="mx-btn primary" type="submit" disabled={!valid()}>
               {language.t("common.continue")}
-            </Button>
+            </button>
           </Match>
           <Match when={item()?.prompt.type === "select"}>
             <div class="w-full flex flex-col gap-1.5">
@@ -707,9 +707,14 @@ function ProviderConnection(props: {
               </div>
             )}
           </Show>
-          <ButtonV2 type="submit" variant="contrast" data-action="provider-connect-submit" disabled={formStore.pending}>
+          <button
+            type="submit"
+            class="mx-btn primary"
+            data-action="provider-connect-submit"
+            disabled={formStore.pending}
+          >
             {formStore.pending ? language.t("provider.connect.status.inProgress") : language.t("common.continue")}
-          </ButtonV2>
+          </button>
         </form>
       </div>
     )
@@ -790,9 +795,9 @@ function ProviderConnection(props: {
               </div>
             )}
           </Show>
-          <ButtonV2 type="submit" variant="contrast" disabled={requests() > 0}>
+          <button type="submit" class="mx-btn primary" disabled={requests() > 0}>
             {requests() ? language.t("provider.connect.status.inProgress") : language.t("common.continue")}
-          </ButtonV2>
+          </button>
         </form>
       </div>
     )

@@ -2166,7 +2166,7 @@ export default function Page() {
                 onPointerDown={() => size.start()}
               >
                 <ResizeHandle
-                  class="!relative !inset-auto !h-full !w-full !transform-none"
+                  class="!top-1/2"
                   aria-label={language.t("terminal.title")}
                   aria-controls="terminal-panel"
                   direction="vertical"

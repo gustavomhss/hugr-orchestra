@@ -65,6 +65,7 @@ Open a project, then choose **Providers**. The scope note names the Orchestra se
 2. A connected card shows its connection status and how it is configured. **Configure** reopens that provider's connection flow. Use its models action, or the **Models** section, to choose what appears in the composer.
 3. **Disconnect** asks for confirmation. Environment- or config-managed connections may not be removable from this screen; change their source instead. A failed catalog load offers a retry rather than a successful connection status.
 
+Use **Continue** to submit an API key, manual authorization code or requested connection details.
 Submitting an API key, manual authorization code or custom provider keeps the dialog open while the request is
 in progress. Manual codes submit once per attempt and stay available after a refusal. Disconnect also waits for
 its request and catalog refresh before closing. Waiting for authorization in an external browser remains cancellable.
