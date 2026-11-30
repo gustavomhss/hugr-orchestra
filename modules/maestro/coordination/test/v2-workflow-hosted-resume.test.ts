@@ -19,6 +19,7 @@ import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
 import { LayerNodePlatform } from "@orchestra/core/effect/app-node-platform"
 import { LayerNode } from "@orchestra/core/effect/layer-node"
 import { EventV2 } from "@orchestra/core/event"
+import { FSUtil } from "@orchestra/core/fs-util"
 import { GitCli } from "@orchestra/core/git-cli"
 import { Global } from "@orchestra/core/global"
 import { Location } from "@orchestra/core/location"
@@ -61,6 +62,7 @@ import { WorkflowReceiptCustody } from "../src/v2/workflow/receipt-custody"
 import { WorkflowRecordsV2 } from "../src/v2/workflow/records"
 import { WorkflowRelayV2 } from "../src/v2/workflow/relay"
 import { WorkflowReviewV2 } from "../src/v2/workflow/review"
+import { WorkflowSettlementV2 } from "../src/v2/workflow/settlement"
 import { installHostedGuard, publishedGuardCommand } from "./fixture/hosted-guard"
 import { publishedJudge, publishedTypecheckCommand } from "./fixture/hosted-judge"
 import { repo } from "./fixture/lucy-pr-entry"
@@ -90,7 +92,7 @@ type ChallengeIsolation = {
 // and package verifier. It does not use a real account, customer repository, or approval.
 const fixture = Effect.fn("HostedResumeFixture")(function* (
   root: string,
-  mode: "resume" | "guard-failure" | "typecheck-failure" | "competing" | "c-withdrawn" | "approval-withdrawn" |
+  mode: "resume" | "guard-failure" | "typecheck-failure" | "competing" | "c-withdrawn" | "approval-withdrawn" | "c-replaced" |
     "pinned-guard" | "guard-bootstrap" | "challenge-isolation" | "retained-report-withdrawn" | "junit-withdrawn" = "resume",
   isolation?: ChallengeIsolation,
 ) {
@@ -155,6 +157,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
   const packageControl: { onAuthorize?: Effect.Effect<void> } = {}
   const processControl: { afterGuard?: Effect.Effect<void> } = {}
   const relayControl = { interruptBeforePending: false }
+  const judgeBoundaryErrors: unknown[] = []
   const writeCandidate = (suffix: string, value = "1", trailingSpace = "") => Effect.promise(() => Promise.all([
     writeFile(path.join(directory, candidateFile), [
       'import { expect, test } from "bun:test"',
@@ -191,6 +194,11 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
         if (relayControl.interruptBeforePending)
           return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_FIXTURE_INTERRUPTED_BEFORE_RELAY" })
         calls.transition++
+        const boundary = input.withBlockingJudge
+        if (mode === "c-replaced" && boundary)
+          return yield* relay.transition({ ...input, withBlockingJudge: (judge) => boundary(judge).pipe(
+            Effect.tapError((error) => Effect.sync(() => { judgeBoundaryErrors.push(error) })),
+          ) })
         return yield* relay.transition(input)
       }),
     }))
@@ -237,7 +245,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     }))
   }))
   const graph = AppNodeBuilder.build(LayerNode.group([
-    Database.node, EventV2.node, SessionStore.node, LocationServiceMap.node, GitCli.node,
+    Database.node, EventV2.node, SessionStore.node, LocationServiceMap.node, GitCli.node, FSUtil.node,
     SessionV2.node, SessionExecution.node, MaestroWorkflowHostV2.node,
   ]), [
     [Database.node, Database.layerFromPath(path.join(root, "session.sqlite"))],
@@ -401,7 +409,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     const authored = yield* AuthoringGraph.project("Hosted workflow fixture", {
       retry_budget: 1,
       work_packages: [{ id: "work", instructions: dispatchedPrompt,
-        checklist: withdrawDuringGuard || usePublishedGuard ? [...terminal, coldReview] : [coldReview, ...terminal] }],
+        checklist: withdrawDuringGuard || mode === "c-replaced" || usePublishedGuard ? [...terminal, coldReview] : [coldReview, ...terminal] }],
     })
     const saved = yield* authoring.save({ body: authored })
     yield* authoring.publish(saved.id, saved.versionId)
@@ -780,6 +788,57 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
       expect((yield* relay.audit(token)).chain_intact).toBe(true)
       return
     }
+    if (mode === "c-replaced") {
+      const fs = yield* FSUtil.Service
+      const challenge = hold.challenge
+      const target = hold.target
+      const approvedReview = yield* supplyC(challenge, testCases)
+      processControl.afterGuard = Effect.gen(function* () {
+        delete processControl.afterGuard
+        const proofs = yield* verifiedPackages()
+        expect(proofs).toHaveLength(1)
+        const saved = Schema.decodeUnknownSync(definition.data)(proofs[0]!.data)
+        expect(saved).toMatchObject({ reviewID: approvedReview.id, hostedChecksDigest: approvedReview.data.hostedChecksDigest,
+          target, expected: hold.expected, assistantMessageID: hold.assistantMessageID, testCases })
+        const replacement = yield* WorkflowReceiptCustody.hold(directory, supplyC(challenge, testCases, "APPROVE", true)).pipe(Effect.orDie)
+        expect(replacement.id).not.toBe(saved.reviewID)
+        expect(replacement.data.hostedChecksDigest).not.toBe(saved.hostedChecksDigest)
+        // The normal cold-review validator accepts the replacement. Only its binding to the durable package proof differs.
+        const current = yield* WorkflowSettlementV2.coldReview({ db: database.db, git, fs }, {
+          sessionID: parent.id, projectID: parent.projectID, planID: planRevisionID, validationRecordID,
+          taskID: child.id, directory, worktree: directory,
+        }, target, challenge).pipe(Effect.orDie)
+        expect(current).toMatchObject({ target, reviewID: replacement.id,
+          hostedChecksDigest: replacement.data.hostedChecksDigest, tests: testCases })
+        yield* WorkflowSettlementV2.verifyRetainedPackage(fs, directory, saved.reportSHA256).pipe(Effect.orDie)
+      })
+      yield* expectResumeHold(mode, "WORKFLOW_TRANSITION_GATE_FAIL")
+      expect(judgeBoundaryErrors).toHaveLength(1)
+      expect(judgeBoundaryErrors).toMatchObject([{ reason: "WORKFLOW_HOSTED_PACKAGE_REVIEW_CHANGED" }])
+      expect(calls).toMatchObject({ provider: 1, judges: [], transition: 1, reply: undefined })
+      expect(calls.package).toHaveLength(1)
+      const proofs = yield* verifiedPackages()
+      expect(proofs).toHaveLength(1)
+      expect(Schema.decodeUnknownSync(definition.data)(proofs[0]!.data)).toMatchObject({
+        reviewID: approvedReview.id, hostedChecksDigest: approvedReview.data.hostedChecksDigest,
+      })
+      const ledger = yield* LedgerRead.entries(path.join(arm, RelayArm.Files.ledger))
+      expect(ledger.filter((entry) => entry.event === "checklist-item").slice(0, 4)).toEqual([
+        expect.objectContaining({ item: "tui-typecheck", verdict: "pass", graded_by: "deterministic" }),
+        expect.objectContaining({ item: "repo-guards", verdict: "pass", graded_by: "deterministic" }),
+        expect.objectContaining({ item: "semantic", verdict: "fail", graded_by: "judge:unavailable(hosted-review)" }),
+        expect.objectContaining({ item: "review", verdict: "fail", host_check: "cold-review" }),
+      ])
+      expect(ledger.at(-1)).toMatchObject({
+        event: "workflow-disposition",
+        checkpoint: { settlement: { assistantMessageID: hold.assistantMessageID, expected: hold.expected } },
+        evaluation: { outcome: "gate-fail", failing: ["semantic", "review"] },
+      })
+      expect((yield* relay.audit(token)).chain_intact).toBe(true)
+      expect(yield* store.entries(child.id)).toEqual(original)
+      expect(yield* admittedRows()).toEqual(admitted)
+      return
+    }
     if (withdrawDuringGuard) {
       const digest = yield* proof({ base: head, head: result.tree, tree: result.tree, snapshot,
         challenge: hold.challenge, cases: testCases })
@@ -1119,6 +1178,11 @@ test.skipIf(!actionsLinux)("a code APPROVE superseded by the end of the guard ru
 test.skipIf(!actionsLinux)("withdrawing the exact retained JUnit at guard completion holds before the blocking judge", async () => {
   expectSpawn(import.meta.path)
   await Effect.runPromise(Effect.scoped(Effect.flatMap(worktree, (root) => fixture(root, "junit-withdrawn"))))
+}, 120_000)
+
+test.skipIf(!actionsLinux)("a valid replacement C and code approval cannot use the original package proof at the judge", async () => {
+  expectSpawn(import.meta.path)
+  await Effect.runPromise(Effect.scoped(Effect.flatMap(worktree, (root) => fixture(root, "c-replaced"))))
 }, 120_000)
 
 test.skipIf(!actionsLinux)("the published guard using pinned rules reaches the hosted Task judge", async () => {
