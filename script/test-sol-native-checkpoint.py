@@ -114,6 +114,8 @@ class CheckpointTest(unittest.TestCase):
         self.assertEqual(list(self.source.execute("SELECT * FROM event ORDER BY seq")), original_events)
         self.assertEqual(output.stat().st_mode & 0o777, 0o600)
         self.assertEqual(authoring_output.stat().st_mode & 0o777, 0o600)
+        self.assertEqual(output.read_bytes()[18:20], b"\x01\x01")
+        self.assertEqual(authoring_output.read_bytes()[18:20], b"\x01\x01")
 
     def test_backup_contains_committed_wal_and_excludes_uncommitted_transaction(self):
         self.source.execute("BEGIN IMMEDIATE")
@@ -122,6 +124,7 @@ class CheckpointTest(unittest.TestCase):
         _receipt, checkpoint, receipt_path = self.save()
         _public, manifest, image, _authoring = CHECKPOINT.readback(checkpoint, receipt_path, self.identity)
         self.assertEqual(manifest["lastSequence"], 2)
+        self.assertEqual(image[18:20], b"\x01\x01")
         with sqlite3.connect(":memory:") as connection:
             connection.deserialize(image)
             self.assertEqual(connection.execute("SELECT count(*) FROM event").fetchone()[0], 2)
@@ -182,6 +185,31 @@ class CheckpointTest(unittest.TestCase):
         result = subprocess.run([shutil.which("python3"), str(SCRIPT), "verify", "--checkpoint", str(checkpoint), "--receipt", str(receipt_path), "--identity-file", str(self.identity)], capture_output=True, check=False)
         self.assertEqual(result.returncode, 2)
         self.assertNotIn(b"DO_NOT_PRINT_SENTINEL", result.stdout + result.stderr)
+
+    def test_known_receipt_flags_cannot_carry_private_output(self):
+        receipt, checkpoint, receipt_path = self.save()
+        for field in ("ciphertextReadback", "decryptedReadback"):
+            with self.subTest(field=field):
+                receipt_path.write_text(json.dumps({**receipt, field: "KNOWN_FIELD_PRIVATE_SENTINEL"}))
+                result = subprocess.run([shutil.which("python3"), str(SCRIPT), "verify", "--checkpoint", str(checkpoint), "--receipt", str(receipt_path), "--identity-file", str(self.identity)], capture_output=True, check=False)
+                self.assertEqual(result.returncode, 2)
+                self.assertNotIn(b"KNOWN_FIELD_PRIVATE_SENTINEL", result.stdout + result.stderr)
+
+    def test_ancestor_symlink_cannot_restore_plaintext_inside_git(self):
+        _receipt, checkpoint, receipt_path = self.save()
+        repository = self.root / "checkout"
+        repository.mkdir(mode=0o700)
+        (repository / ".git").mkdir(mode=0o700)
+        nested = repository / "private"
+        nested.mkdir(mode=0o700)
+        (nested / "child").mkdir(mode=0o700)
+        alias = self.root / "outside-alias"
+        alias.symlink_to(nested, target_is_directory=True)
+        output = alias / "child" / "restored.sqlite"
+        with self.assertRaises(CHECKPOINT.CheckpointError):
+            CHECKPOINT.restore(checkpoint, receipt_path, self.identity, output, self.root / "restored-authoring.sqlite3")
+        self.assertFalse(output.exists())
+        self.assertFalse((self.root / "restored-authoring.sqlite3").exists())
 
 
 def write_fixture(directory):

@@ -18,6 +18,8 @@ The pinned runtime's `recordReview` accepts only those three native verdicts and
 
 `script/sol-native-checkpoint.py` requires Python 3.11 or later and the existing `age` encryption tool. It uses SQLite's online backup API, including committed WAL pages, for both `orchestra.sqlite` and the companion Relay `authoring.sqlite3`. It reads the source databases without modifying them, prepares the copies in memory, and encrypts them together before writing anything to the destination. There is no plaintext-export mode.
 
+Before hashing a serialized copy, the operator sets its file-format header bytes 18 and 19 to rollback mode, following [SQLite's documented deserialize requirement](https://sqlite.org/c3ref/deserialize.html). The online backup has already captured committed WAL pages; this conversion affects the copied image's storage format and leaves SQL rows, event payloads, and the source databases unchanged.
+
 The save command requires an explicitly supplied, existing destination directory and an authorized native `age` public recipient. It creates no destination, key, integration, or secret. Do not generate a production identity on an ephemeral runner. The private identity belongs in the already authorized recovery environment; save needs only the public recipient.
 
 ```sh

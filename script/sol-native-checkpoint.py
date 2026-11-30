@@ -138,6 +138,15 @@ def copy_database(database):
         source.close()
 
 
+def serialize_database(connection):
+    image = connection.serialize()
+    if len(image) < 100 or image[:16] != b"SQLite format 3\x00" or any(version not in (1, 2) for version in image[18:20]):
+        raise CheckpointError("unsupported SQLite database image")
+    # Online backup included committed WAL pages. deserialize requires a standalone rollback-format header.
+    # SQLite documents this conversion: https://sqlite.org/c3ref/deserialize.html
+    return image[:18] + b"\x01\x01" + image[20:]
+
+
 def snapshot(database, session_id, technical_state):
     if technical_state not in STATES:
         raise CheckpointError("invalid technical state; a checkpoint cannot declare qualification complete")
@@ -165,7 +174,7 @@ def snapshot(database, session_id, technical_state):
         if protected != {name: table_hash(copy, name) for name in protected}:
             raise CheckpointError("credential removal changed native history; checkpoint refused")
         head = copy.execute("SELECT seq FROM event_sequence WHERE aggregate_id = ?", (session_id,)).fetchone()
-        image = copy.serialize()
+        image = serialize_database(copy)
         if len(image) > MAX_BYTES:
             raise CheckpointError("checkpoint exceeds the supported 1 GiB in-memory database size")
         manifest = {
@@ -193,7 +202,7 @@ def snapshot_authoring(database):
         present = tables(copy)
         if not {"documents", "versions", "scopes"}.issubset(present):
             raise CheckpointError("the companion database does not contain Relay authoring tables")
-        image = copy.serialize()
+        image = serialize_database(copy)
         if len(image) > MAX_BYTES:
             raise CheckpointError("authoring checkpoint exceeds supported size")
         return image, {"sqliteSHA256": digest(image), "sqliteBytes": len(image), "tableHashes": {name: table_hash(copy, name) for name in sorted(present)}}
@@ -253,6 +262,8 @@ def readback(checkpoint, receipt_path, identity_file):
     identity = existing_file(identity_file, private=True)
     if not isinstance(receipt, dict) or set(receipt) != RECEIPT_FIELDS:
         raise CheckpointError("unexpected checkpoint receipt fields")
+    if receipt.get("ciphertextReadback") is not True or receipt.get("decryptedReadback") is not False:
+        raise CheckpointError("invalid checkpoint readback flags")
     if not isinstance(receipt.get("checkpointID"), str) or not re.fullmatch(r"[a-f0-9]{32}", receipt["checkpointID"]):
         raise CheckpointError("invalid checkpoint identifier")
     if checkpoint.name != f"checkpoint-{receipt['checkpointID']}.age":
@@ -336,15 +347,17 @@ def verify(checkpoint, receipt_path, identity_file):
 
 
 def restore(checkpoint, receipt_path, identity_file, output, authoring_output):
-    targets = [Path(output), Path(authoring_output)]
-    if targets[0] == targets[1]:
-        raise CheckpointError("restoration needs two distinct database paths")
-    for target in targets:
+    targets = []
+    for target in (Path(output), Path(authoring_output)):
         if not target.is_absolute() or target.exists() or target.is_symlink():
             raise CheckpointError("restore requires new absolute database paths")
-        existing_directory(target.parent, private=True)
+        # A symlink above the immediate parent can otherwise hide a Git working tree.
+        target = existing_directory(target.parent, private=True).resolve(strict=True) / target.name
         if any((parent / ".git").exists() for parent in target.parents):
             raise CheckpointError("plaintext restoration inside a Git working tree is forbidden")
+        targets.append(target)
+    if targets[0] == targets[1]:
+        raise CheckpointError("restoration needs two distinct database paths")
     receipt, _manifest, image, authoring = readback(checkpoint, receipt_path, identity_file)
     created = []
     try:
