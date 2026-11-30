@@ -1,0 +1,185 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+
+fail() {
+  printf '%s\n' "$*" >&2
+  exit 1
+}
+
+[[ $# == 7 ]] || fail 'Usage: verify-sol-materialization-raw-blobs.sh RUNTIME_CHECKOUT RUNTIME_SHA CASE_OBJECT_SOURCE CASE_HEAD CASE_TREE PLAN_ID SESSION_ID'
+[[ ${GITHUB_ACTIONS:-} == true && ${RUNNER_OS:-} == Linux && $(uname -s) == Linux ]] ||
+  fail 'Run this control on GitHub Actions Linux.'
+for coordinate in "${GITHUB_RUN_ID:-}" "${GITHUB_RUN_ATTEMPT:-}" "${ORCHESTRA_REVIEW_CI_JOB_ID:-}"; do
+  [[ $coordinate =~ ^[1-9][0-9]*$ ]] || fail 'Missing authenticated Actions run, attempt or job identity.'
+done
+
+runtime=$(realpath -e -- "$1")
+runtime_sha=$2
+case_repo=$(realpath -e -- "$3")
+case_head=$4
+case_tree=$5
+plan=$6
+session=$7
+for oid in "$runtime_sha" "$case_head" "$case_tree"; do
+  [[ $oid =~ ^[0-9a-f]{40}$ ]] || fail 'Runtime, case commit and case tree require complete Git object IDs.'
+done
+[[ $plan =~ ^evt_maestro_plan_revision_[0-9a-f]{64}$ && $session =~ ^ses_[A-Za-z0-9]+$ ]] ||
+  fail 'Supply a native plan ID and its expected Session as the missing-store control selectors.'
+
+read_git() {
+  git --no-optional-locks --no-replace-objects "$@"
+}
+
+canonical=/home/runner/work/hugr-orchestra/hugr-orchestra
+guard=d9785b747627c52e97b7647e94872973fb840c80
+source=packages/tui/src/util/error.ts
+tests=packages/tui/test/util/error.test.ts
+source_blob=e1efeec56ffc06ecfadfd902911f1a42d6de13fd
+test_blob=58d6e3c06a221e6ff4cdde12e36c7f2bdaa92e17
+fixture_dir=modules/maestro/coordination/test/fixture
+driver=$fixture_dir/verify-sol-materialization-raw-blobs.sh
+verifier=$fixture_dir/verify-sol-materialization.ts
+driver_path=$(realpath -e -- "${BASH_SOURCE[0]}")
+
+[[ -d $canonical && $(read_git -C "$runtime" rev-parse --show-toplevel) == "$runtime" &&
+  $(read_git -C "$runtime" rev-parse --verify 'HEAD^{commit}') == "$runtime_sha" ]] ||
+  fail 'The runtime must be the exact authorized checkout and the canonical mountpoint must exist.'
+runtime_status=$(read_git -C "$runtime" status --porcelain=v1 --untracked-files=all --ignore-submodules=none)
+[[ -z $runtime_status ]] || fail 'The runtime checkout must be clean before the hosted control.'
+for pinned in "$driver" "$verifier"; do
+  file=$runtime/$pinned
+  [[ $pinned != "$driver" ]] || file=$driver_path
+  [[ $(read_git hash-object --no-filters -- "$file") == "$(read_git -C "$runtime" rev-parse --verify "$runtime_sha:$pinned")" ]] ||
+    fail "Installed runtime script differs from its exact Git blob: $pinned"
+done
+driver_sha=$(sha256sum < "$driver_path")
+verifier_sha=$(sha256sum < "$runtime/$verifier")
+[[ $(read_git -C "$case_repo" rev-parse --verify "$case_head^{tree}") == "$case_tree" ]] ||
+  fail 'The pinned case tree does not match the case commit.'
+read_git -C "$case_repo" merge-base --is-ancestor "$guard" "$case_head" ||
+  fail 'The actual guard commit must be an ancestor of the pinned case.'
+case_objects=$(read_git -C "$case_repo" rev-parse --path-format=absolute --git-path objects)
+[[ -d $case_objects ]] || fail 'The case Git object store is unavailable.'
+
+bwrap_bin=$(command -v bwrap) || fail 'The raw-blob controls require bubblewrap.'
+bun_bin=$(realpath -e -- "$(command -v bun)") || fail 'The raw-blob controls require installed Bun.'
+omni_addon=$(realpath -e -- "${HUGR_OMNI_ADDON:?Install the hosted Omni addon first.}")
+omni_supervisor=$(realpath -e -- "${HUGR_OMNI_SUPERVISOR:?Install the hosted Omni supervisor first.}")
+[[ -f $omni_addon && -x $omni_supervisor ]] || fail 'The hosted Omni binaries are unavailable.'
+
+scratch=$(mktemp -d "${RUNNER_TEMP:?}/sol-materialization-raw.XXXXXX")
+trap 'rm -rf -- "$scratch"' EXIT
+mkdir "$scratch/runtime" "$scratch/source-objects" "$scratch/controls"
+touch "$scratch/omni.node" "$scratch/omni-supervisor" "$scratch/bun"
+manifest=$scratch/controls/manifest.json
+python3 - "$manifest" "$case_head" "$case_tree" "$guard" "$source_blob" "$test_blob" "$canonical" <<'PY'
+import json, sys
+from pathlib import Path
+
+manifest, head, tree, guard, source, tests, worktree = sys.argv[1:]
+Path(manifest).write_text(json.dumps(dict(
+    head=head, tree=tree, guardBase=guard, originalSource=source,
+    originalTest=tests, worktree=worktree,
+)))
+PY
+
+refusal='The checkout does not contain the original file bytes'
+qualify_raw_blob() {
+  local name=$1 target=$2 unchanged=$3 expected=$4 other_blob=$5
+  local fixture=$scratch/$name checkout_status filtered filtered_default raw ordinary alternate_refusal_status
+  local authoring=$scratch/controls/missing-$name-authoring
+  local native=$scratch/controls/missing-$name-native.sqlite
+  local out=$scratch/controls/$name.stdout err=$scratch/controls/$name.stderr
+  read_git init -q "$fixture"
+  printf '%s\n' "$case_objects" > "$fixture/.git/objects/info/alternates"
+  read_git -C "$fixture" -c core.autocrlf=false -c advice.detachedHead=false checkout --quiet --detach "$case_head"
+  read_git -C "$fixture" config --local core.autocrlf true
+  # The production GitCli overrides core.autocrlf. Keep this path eligible for normalization
+  # even under that override, without changing the tracked .gitattributes or the pinned tree.
+  printf '%s text eol=lf\n' "$target" > "$fixture/.git/info/attributes"
+  for revision in HEAD "$guard"; do
+    [[ $(read_git -C "$fixture" rev-parse --verify "$revision:$target") == "$expected" &&
+      $(read_git -C "$fixture" rev-parse --verify "$revision:$unchanged") == "$other_blob" ]] ||
+      fail 'One of the original tracked blobs does not agree with the case and guard.'
+  done
+  [[ $(read_git -C "$fixture" hash-object --no-filters -- "$target") == "$expected" ]] ||
+    fail "The disposable file does not start with original LF bytes: $target"
+  python3 - "$fixture/$target" <<'PY'
+from pathlib import Path
+import sys
+
+file = Path(sys.argv[1])
+raw = file.read_bytes()
+if b"\n" not in raw or b"\r" in raw:
+    raise SystemExit("Expected the original LF-only file")
+file.write_bytes(raw.replace(b"\n", b"\r\n"))
+PY
+
+  checkout_status=$(read_git -C "$fixture" status --porcelain=v1 --untracked-files=all --ignore-submodules=none)
+  [[ -z $checkout_status ]] || fail "The converted path must remain clean under normal Git status: $target"
+  checkout_status=$(read_git -C "$fixture" -c core.autocrlf=false status --porcelain=v1 --untracked-files=all --ignore-submodules=none)
+  [[ -z $checkout_status ]] || fail "The converted path must remain clean under the verifier's Git settings: $target"
+  ordinary=$(read_git -C "$fixture" hash-object --path="$target" -- "$target")
+  filtered=$(read_git -C "$fixture" -c core.autocrlf=false hash-object --path="$target" -- "$target")
+  filtered_default=$(read_git -C "$fixture" -c core.autocrlf=false hash-object -- "$target")
+  raw=$(read_git -C "$fixture" hash-object --no-filters -- "$target")
+  [[ $ordinary == "$expected" && $filtered == "$expected" && $filtered_default == "$expected" && $raw != "$expected" &&
+    $(read_git -C "$fixture" hash-object --no-filters -- "$unchanged") == "$other_blob" ]] ||
+    fail "The control needs an isolated raw-only mismatch: $target"
+
+  # Canonical is masked inside the sandbox. Bind the original object directory at a different
+  # stable path rather than leaving this fixture's alternate pointing back into its own .git.
+  printf '%s\n' "$scratch/source-objects" > "$fixture/.git/objects/info/alternates"
+  [[ ! -e $authoring && ! -e $native ]]
+  alternate_refusal_status=0
+  "$bwrap_bin" --unshare-all --unshare-user --disable-userns --die-with-parent --new-session --cap-drop ALL \
+    --ro-bind / / --dev /dev --proc /proc --perms 1777 --tmpfs /dev/shm \
+    --ro-bind "$runtime" "$scratch/runtime" --ro-bind "$case_objects" "$scratch/source-objects" \
+    --ro-bind "$omni_addon" "$scratch/omni.node" --ro-bind "$omni_supervisor" "$scratch/omni-supervisor" \
+    --ro-bind "$bun_bin" "$scratch/bun" --bind "$scratch/controls" "$scratch/controls" \
+    --ro-bind "$fixture" "$canonical" --clearenv --setenv PATH /usr/bin:/bin \
+    --setenv HOME /dev/shm --setenv TMPDIR /dev/shm --setenv GIT_OPTIONAL_LOCKS 0 \
+    --setenv GITHUB_ACTIONS true --setenv RUNNER_OS Linux --setenv GITHUB_RUN_ID "$GITHUB_RUN_ID" \
+    --setenv GITHUB_RUN_ATTEMPT "$GITHUB_RUN_ATTEMPT" --setenv ORCHESTRA_REVIEW_CI_JOB_ID "$ORCHESTRA_REVIEW_CI_JOB_ID" \
+    --setenv ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER strict --setenv HUGR_OMNI_ADDON "$scratch/omni.node" \
+    --setenv HUGR_OMNI_SUPERVISOR "$scratch/omni-supervisor" \
+    --chdir "$scratch/runtime/modules/maestro/coordination" -- "$scratch/bun" --no-env-file "$scratch/runtime/$verifier" \
+    "$manifest" "$authoring" "$native" "$plan" "$session" > "$out" 2> "$err" || alternate_refusal_status=$?
+  if [[ $alternate_refusal_status != 1 || -s $out ]] ||
+     ! grep -Eq "AssertionError( \\[ERR_ASSERTION\\])?: $refusal([[:space:]]|$)" "$err" ||
+     compgen -G "$scratch/controls/missing-$name-*" > /dev/null; then
+    sed -n '1,35p' "$err" >&2
+    fail "The installed verifier did not refuse $target's raw blob before accessing either store."
+  fi
+  python3 - "$scratch/controls/$name.json" "$target" "$expected" "$filtered" "$raw" "$refusal" <<'PY'
+import json, sys
+from pathlib import Path
+
+output, file, expected, filtered, raw, refusal = sys.argv[1:]
+Path(output).write_text(json.dumps(dict(
+    path=file, trackedBlob=expected, normalizedWorkingBlob=filtered, rawWorkingBlob=raw,
+    gitCliStatusClean=True, verifierExit=1, verifierRefusal=refusal,
+    missingStoresUncreated=["authoring", "native"],
+)))
+PY
+}
+
+qualify_raw_blob source "$source" "$tests" "$source_blob" "$test_blob"
+qualify_raw_blob test "$tests" "$source" "$test_blob" "$source_blob"
+python3 - "$runtime_sha" "$case_head" "$case_tree" "$guard" "${driver_sha%% *}" "${verifier_sha%% *}" \
+  "$scratch/controls/source.json" "$scratch/controls/test.json" <<'PY'
+import json, os, sys
+from pathlib import Path
+
+runtime, head, tree, guard, driver, verifier, *outputs = sys.argv[1:]
+print(json.dumps(dict(
+    result="RAW_WORKTREE_BLOBS_REFUSED_BEFORE_STORE_ACCESS",
+    scope="disposable-hosted-checkout-only",
+    runtimeHead=runtime, caseHead=head, caseTree=tree, guardBase=guard,
+    driverSHA256=driver, verifierSHA256=verifier,
+    controls=[json.loads(Path(output).read_text()) for output in outputs],
+    actions=dict(run=os.environ["GITHUB_RUN_ID"], job=os.environ["ORCHESTRA_REVIEW_CI_JOB_ID"],
+                 attempt=os.environ["GITHUB_RUN_ATTEMPT"]),
+)))
+PY
