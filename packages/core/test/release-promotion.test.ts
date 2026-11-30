@@ -108,7 +108,9 @@ for (const name of ["release-cli", "release-desktop"]) {
     const result = await fixture.shell(first.run!, {
       ...(await fixture.environment()),
       PUBLISH: "false",
-      ...(name === "release-desktop" ? { MAC_UPDATE_PROOF: "false", SIGN_MAC: "false", CLI_RUN: "11" } : {}),
+      ...(name === "release-desktop"
+        ? { MAC_UPDATE_PROOF: "false", SIGN_MAC: "false", CLI_RUN: "11", GITHUB_OUTPUT: join(tmp.path, "github-output") }
+        : {}),
     })
     expect(result.exitCode, result.stderr.toString()).toBe(0)
     expect((await fixture.read()).log).toEqual([])
