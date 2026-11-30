@@ -39,6 +39,7 @@ for (const scheme of ["dark", "light"] as const) {
   test(`${scheme}: sidebar and profile menu are named, keyboard-ordered, return focus and meet contrast`, async ({
     page,
   }) => {
+    const production = test.info().config.metadata.bundle === "production"
     await setupCompactNavigation(page, { scheme, selected: true })
     await page.goto("/")
     const nav = page.locator(sidebar)
@@ -52,6 +53,16 @@ for (const scheme of ["dark", "light"] as const) {
     expect(await auditAccessibility(page, [sidebar])).toEqual([])
     await expectTabOrder(page, [sidebar], { trap: false })
     const results = await measureContrast(page, [...sidebarText, { name: "Home text", selector: home }])
+    // WIP marks belong to the development bundle; production must omit them entirely.
+    if (production) await expect(page.locator('[data-slot="orchestra-nav-wip"]')).toHaveCount(0)
+    if (!production) {
+      await expect(
+        nav.getByRole("button", { name: "MCP", exact: true }).locator('[data-slot="orchestra-nav-wip"]'),
+      ).toBeVisible()
+      results.push(
+        ...(await measureContrast(page, [{ name: "WIP mark", selector: `${sidebar} [data-slot="orchestra-nav-wip"]` }])),
+      )
+    }
     await nav.getByRole("button", { name: "MCP", exact: true }).focus()
     results.push(...(await measureContrast(page, [ring("nav focus ring", `${sidebar} .orchestra-nav-button`)])))
     await nav.getByRole("button", { name: "Home", exact: true }).focus()
@@ -109,8 +120,12 @@ for (const scheme of ["dark", "light"] as const) {
     await expect(page.getByRole("heading", { name: ".env", level: 1 })).toBeVisible()
     results.push(...(await measureContrast(page, [{ name: "chapter text", selector: chapter }])))
     await nav.getByRole("button", { name: "MCP", exact: true }).click()
-    await expect(page.locator('[data-slot="orchestra-wip"]')).toBeVisible()
-    results.push(...(await measureContrast(page, [{ name: "page WIP mark", selector: '[data-slot="orchestra-wip"]' }])))
+    await expect(page.getByRole("heading", { name: "MCP", exact: true, level: 1 })).toBeVisible()
+    if (production) await expect(page.locator('[data-slot="orchestra-wip"]')).toHaveCount(0)
+    if (!production) {
+      await expect(page.locator('[data-slot="orchestra-wip"]')).toBeVisible()
+      results.push(...(await measureContrast(page, [{ name: "page WIP mark", selector: '[data-slot="orchestra-wip"]' }])))
+    }
     await report(results, `sidebar-${scheme}`)
   })
 }
@@ -578,7 +593,6 @@ const sidebarText: ContrastTarget[] = [
     kind: "graphic",
   },
   { name: "search key", selector: `${sidebar} .orchestra-nav-button kbd` },
-  { name: "WIP mark", selector: `${sidebar} [data-slot="orchestra-nav-wip"]` },
   { name: "profile name", selector: `${sidebar} .orchestra-profile-text strong` },
   { name: "profile meta", selector: `${sidebar} .orchestra-profile-text small` },
   { name: "sidebar footer", selector: `${sidebar} .orchestra-sidebar-footer` },
