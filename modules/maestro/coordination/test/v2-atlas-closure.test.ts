@@ -21,9 +21,10 @@ import { DateTime, Effect, Layer } from "effect"
 import { expectSpawn } from "../../../../packages/core/test/fixture/omni-expect"
 import { MaestroSeats } from "../src/v2/seats-service"
 import { MaestroAtlasToolV2 } from "../src/v2/tools/atlas"
-import { anchor, verifyAtlasClosure } from "./fixture/verify-sol-atlas-closure"
+import { anchor, helper, testAnchor, verifyAtlasClosure } from "./fixture/verify-sol-atlas-closure"
+import { verifyAtlasLanding } from "./fixture/verify-sol-atlas-landing"
 
-test("SOL Atlas closure holds on a fresh same-blob ancestor and passes on the exact landing", async () => {
+test("synthetic SOL Atlas closure binds exact qualified source, test and helper blobs at the landing", async () => {
   expectSpawn(import.meta.path)
   const directory = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), "maestro-atlas-closure-")))
   try {
@@ -36,28 +37,46 @@ test("SOL Atlas closure holds on a fresh same-blob ancestor and passes on the ex
           ["-c", "user.email=atlas@example.com", "-c", "user.name=Atlas", "-c", "commit.gpgsign=false", ...args],
           { cwd: directory },
         )
-        if (result.exitCode !== 0 || result.truncated) throw new Error(`git ${args.join(" ")}: ${result.stderr.toString()}`)
+        if (result.exitCode !== 0 || result.truncated)
+          throw new Error(`git ${args.join(" ")}: ${result.stderr.toString()}`)
         return result.text().trim()
       })
 
     await fs.mkdir(path.dirname(path.join(directory, anchor)), { recursive: true })
+    await fs.mkdir(path.dirname(path.join(directory, testAnchor)), { recursive: true })
     await Bun.write(path.join(directory, anchor), "export const diagnostic = 'before'\n")
+    await Bun.write(
+      path.join(directory, helper),
+      "export const isRecord = (value) => !!value && typeof value === 'object'\n",
+    )
+    await Bun.write(path.join(directory, testAnchor), "// Synthetic qualified regression fixture.\n")
     const landing = await Effect.runPromise(
       Effect.gen(function* () {
         yield* git("init", "-q")
-        yield* git("add", "--", anchor)
+        yield* git("add", "--", anchor, testAnchor, helper)
         yield* git("commit", "-q", "-m", "baseline fixture")
         const baselineBlob = yield* git("rev-parse", "--verify", `HEAD:${anchor}`)
         yield* Effect.promise(() => Bun.write(path.join(directory, anchor), "export const diagnostic = 'changed'\n"))
-        yield* git("add", "--", anchor)
+        yield* git("add", "--", anchor, testAnchor, helper)
         yield* git("commit", "-q", "-m", "changed source fixture")
         const ancestor = yield* git("rev-parse", "--verify", "HEAD^{commit}")
         const ancestorBlob = yield* git("rev-parse", "--verify", `HEAD:${anchor}`)
+        const qualifiedHelperBlob = yield* git("rev-parse", "--verify", `HEAD:${helper}`)
+        const qualifiedTestBlob = yield* git("rev-parse", "--verify", `HEAD:${testAnchor}`)
         yield* git("commit", "--allow-empty", "-q", "-m", "landed source fixture")
         const landedRevision = yield* git("rev-parse", "--verify", "HEAD^{commit}")
         const landedBlob = yield* git("rev-parse", "--verify", `${landedRevision}:${anchor}`)
         yield* git("merge-base", "--is-ancestor", ancestor, landedRevision)
-        return { ancestor, ancestorBlob, baselineBlob, landedRevision, landedBlob }
+        return {
+          ancestor,
+          ancestorBlob,
+          baselineBlob,
+          landedRevision,
+          landedBlob,
+          qualifiedHelperBlob,
+          qualifiedTestBlob,
+          landedHelperBlob: qualifiedHelperBlob,
+        }
       }).pipe(Effect.provide(AppNodeBuilder.build(GitCli.node) as Layer.Layer<GitCli.Service>)),
     )
     expect(landing.ancestor).not.toBe(landing.landedRevision)
@@ -136,7 +155,12 @@ test("SOL Atlas closure holds on a fresh same-blob ancestor and passes on the ex
         publishTerritoryCatalog(projectID, [{ name: "tui", owner: "backend", tier: "T1", globs: ["packages/tui/**"] }]),
       ),
     )
-    await publishSnapshot(directory, landing.ancestor, landing.landedBlob)
+    const sourceBlobs = {
+      [anchor]: landing.landedBlob,
+      [testAnchor]: landing.qualifiedTestBlob,
+      [helper]: landing.qualifiedHelperBlob,
+    }
+    await publishSnapshot(directory, landing.ancestor, sourceBlobs)
     const ancestorRead = await read("same_blob_ancestor")
     expect(ancestorRead.body).toMatchObject({
       sourceRevision: landing.ancestor,
@@ -155,7 +179,7 @@ test("SOL Atlas closure holds on a fresh same-blob ancestor and passes on the ex
       reason: "source-revision-is-not-exact-landing",
     })
 
-    await publishSnapshot(directory, landing.landedRevision, landing.landedBlob)
+    await publishSnapshot(directory, landing.landedRevision, sourceBlobs)
     const landedRead = await read("exact_landing")
     expect(verifyAtlasClosure(expected, landedRead)).toMatchObject({
       status: "PASS",
@@ -164,12 +188,79 @@ test("SOL Atlas closure holds on a fresh same-blob ancestor and passes on the ex
       receiptHash: landedRead.body.receiptHash,
     })
     expect(landedRead.body.sourceIdentity).not.toBe(ancestorRead.body.sourceIdentity)
+    const verifyLanding = (landedRevision: string, native: unknown) =>
+      Effect.runPromise(
+        Effect.gen(function* () {
+          const cli = yield* GitCli.Service
+          return yield* verifyAtlasLanding(
+            cli,
+            {
+              directory,
+              projectID,
+              candidateSource: landing.ancestor,
+              landedRevision,
+              baselineBlob: landing.baselineBlob,
+            },
+            native,
+          )
+        }).pipe(Effect.provide(AppNodeBuilder.build(GitCli.node) as Layer.Layer<GitCli.Service>)),
+      )
+    expect(await verifyLanding(landing.landedRevision, ancestorRead)).toEqual({
+      status: "HOLD",
+      reason: "source-revision-is-not-exact-landing",
+    })
+    expect(await verifyLanding(landing.landedRevision, landedRead)).toMatchObject({
+      status: "PASS",
+      sourceRevision: landing.landedRevision,
+      helperBlob: landing.qualifiedHelperBlob,
+    })
+    expect(
+      verifyAtlasClosure(expected, {
+        ...landedRead,
+        body: {
+          ...landedRead.body,
+          receipt: { ...landedRead.body.receipt, sourceBlobs: { [anchor]: landing.landedBlob } },
+        },
+      }),
+    ).toEqual({ status: "HOLD", reason: "helper-blob-is-not-qualified-blob" })
+
+    // Keep candidateSource fixed. Only the helper changes in the landing, with fresh exact-revision Atlas evidence.
+    await Bun.write(
+      path.join(directory, helper),
+      "export const isRecord = (value) => !!value && Object.getPrototypeOf(value) === Object.prototype\n",
+    )
+    const drift = await Effect.runPromise(
+      Effect.gen(function* () {
+        yield* git("add", "--", helper)
+        yield* git("commit", "-q", "-m", "synthetic helper-only landing drift")
+        return {
+          revision: yield* git("rev-parse", "--verify", "HEAD^{commit}"),
+          source: yield* git("rev-parse", "--verify", `HEAD:${anchor}`),
+          test: yield* git("rev-parse", "--verify", `HEAD:${testAnchor}`),
+          helper: yield* git("rev-parse", "--verify", `HEAD:${helper}`),
+        }
+      }).pipe(Effect.provide(AppNodeBuilder.build(GitCli.node) as Layer.Layer<GitCli.Service>)),
+    )
+    expect(drift.source).toBe(landing.landedBlob)
+    expect(drift.test).toBe(landing.qualifiedTestBlob)
+    expect(drift.helper).not.toBe(landing.qualifiedHelperBlob)
+    await publishSnapshot(directory, drift.revision, { ...sourceBlobs, [helper]: drift.helper })
+    const driftRead = await read("fresh_helper_drift")
+    expect(driftRead.body).toMatchObject({
+      sourceRevision: drift.revision,
+      receipt: { sourceRevision: drift.revision, sourceBlobs: { ...sourceBlobs, [helper]: drift.helper } },
+      coverage: { freshness: "FRESH", currentBlobsChecked: true },
+    })
+    expect(await verifyLanding(drift.revision, driftRead)).toEqual({
+      status: "HOLD",
+      reason: "helper-blob-is-not-qualified-blob",
+    })
   } finally {
     await fs.rm(directory, { force: true, recursive: true })
   }
 })
 
-async function publishSnapshot(directory: string, sourceRevision: string, sourceBlob: string) {
+async function publishSnapshot(directory: string, sourceRevision: string, sourceBlobs: Record<string, string>) {
   const snapshot = parseOwnSnapshot(
     JSON.stringify({
       schemaVersion: 1,
@@ -177,11 +268,13 @@ async function publishSnapshot(directory: string, sourceRevision: string, source
       sourceRevision,
       units: [
         {
-          unit: { level: "module", id: anchor, grounding: sourceBlob },
-          sourceBlobs: { [anchor]: sourceBlob },
+          unit: { level: "module", id: anchor, grounding: sourceBlobs[anchor] },
+          sourceBlobs,
           pack: {
             unit: "TUI diagnostic fixture.",
-            invariants: [{ nodeId: "sol:diagnostic", tier: "T1", claim: "Diagnostics are deterministic.", freshness: "FRESH" }],
+            invariants: [
+              { nodeId: "sol:diagnostic", tier: "T1", claim: "Diagnostics are deterministic.", freshness: "FRESH" },
+            ],
             shape: { contents: [anchor], owner: "backend", tier: "T1" },
             edges: { dependents: [], dependencies: [] },
             gotchas: [],
