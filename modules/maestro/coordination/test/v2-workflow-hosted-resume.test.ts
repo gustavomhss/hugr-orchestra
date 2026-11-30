@@ -1194,7 +1194,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
         expect(calls).toMatchObject({ provider: 3, transition: 2, package: [], judges: [] })
         expect(terminalOrder).toEqual([])
       }
-      const proofAtTransition: string[] = []
+      const proofAtTransition: EventV2.ID[] = []
       const blockedPublicationWrites: string[] = []
       if (publishedGraph && withdrawPublication) {
         processControl.afterGuard = Effect.gen(function* () {
