@@ -180,7 +180,9 @@ jobs:
       - name: Lucy skills in packaged and installed CLI
         if: ${{ !cancelled() && steps.build.outcome == 'success' && inputs.lucy_skills_only }}
         working-directory: apps/desktop
-        run: bun test/omni-smoke/lucy-skills.ts
+        run: |
+          digest="$(bun ../cli/script/packaged-skills.ts)"
+          ORCHESTRA_CI_PACKAGED_SKILLS_SHA256="$digest" bun test/omni-smoke/lucy-skills.ts
 
       - name: Actual packaged Desktop V2/V10, mutants then restored
         if: ${{ !cancelled() && steps.build.outcome == 'success' && !inputs.lucy_skills_only }}

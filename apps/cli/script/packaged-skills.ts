@@ -20,3 +20,5 @@ export async function packagedSkills() {
   PackagedSkills.digest(trees)
   return trees
 }
+
+if (import.meta.main) console.log(PackagedSkills.digest(await packagedSkills()))
