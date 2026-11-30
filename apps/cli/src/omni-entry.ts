@@ -7,6 +7,7 @@ import { desktopOwnedServePort, needsOmni } from "./omni-preflight"
 declare const OMNI_ENABLED: boolean | undefined
 
 async function main(args: string[]) {
+  const entered = { ms: Math.round(performance.now()), epochMs: Date.now() }
   const expectedVersion = process.env[DesktopExpectedCLIVersionEnv]
   if (expectedVersion !== undefined) {
     delete process.env[DesktopExpectedCLIVersionEnv]
@@ -28,6 +29,16 @@ async function main(args: string[]) {
     return
   }
 
+  const desktopPort = process.platform === "darwin" && expectedVersion !== undefined ? desktopOwnedServePort(args) : undefined
+  const trace = desktopPort !== undefined && process.env.ORCHESTRA_DESKTOP_STARTUP_TRACE === "1"
+    ? (phase: string, stamp = { ms: Math.round(performance.now()), epochMs: Date.now() }) =>
+      console.log("orchestra-desktop-startup " + JSON.stringify({ phase, ...stamp }))
+    : undefined
+  if (trace) {
+    delete process.env.ORCHESTRA_DESKTOP_STARTUP_TRACE
+    trace("bun-entry", entered)
+  }
+
   if (
     typeof OMNI_ENABLED !== "undefined" &&
     OMNI_ENABLED &&
@@ -39,21 +50,20 @@ async function main(args: string[]) {
     try {
       const { Omni } = await import("@orchestra/core/omni")
       await Omni.load()
+      trace?.("omni-ready")
     } catch (error) {
       console.error(
         `hugr-omni CLI preflight failed: ${error instanceof Error ? error.message : String(error)}\nReinstall this CLI with its addon and supervisor, or set HUGR_OMNI_ADDON and HUGR_OMNI_SUPERVISOR to matching files.`,
       )
       process.exit(1)
     }
-  }
+  } else trace?.("omni-skipped")
 
-  if (process.platform === "darwin" && expectedVersion !== undefined) {
-    const port = desktopOwnedServePort(args)
-    if (port !== undefined) {
-      const { runDesktopOwnedServe } = await import("./commands/handlers/serve-runtime")
-      runDesktopOwnedServe(port)
-      return
-    }
+  if (desktopPort !== undefined) {
+    const { runDesktopOwnedServe } = await import("./commands/handlers/serve-runtime")
+    trace?.("serve-runtime-imported")
+    runDesktopOwnedServe(desktopPort, trace)
+    return
   }
 
   await import("./index")

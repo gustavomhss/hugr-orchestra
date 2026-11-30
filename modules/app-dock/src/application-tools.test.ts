@@ -44,13 +44,22 @@ describe("AppDockTools", () => {
       ).pipe(Effect.provide(AppNodeBuilder.build(LayerNode.group([ApplicationTools.node])) as Layer.Layer<ApplicationTools.Service>)),
     )
     expect([...entries.keys()]).toEqual(expect.arrayContaining(["dock_read", "dock_wait", "ui_look", "linux_exec"]))
-    expect(Tool.definition("dock_wait", tools.dock_wait!).inputSchema).toMatchObject({
+    const wait = entries.get("dock_wait")!.tool
+    expect(wait).toBe(tools.dock_wait!)
+    const invalid = await Effect.runPromise(
+      Tool.settle(wait, { type: "tool-call", id: "call_dock", name: "dock_wait", input: { milliseconds: "5" } }, context)
+        .pipe(Effect.result),
+    )
+    expect(invalid._tag).toBe("Failure")
+    expect(asked).toEqual([])
+    expect(f.sent).toEqual([])
+    expect(Tool.definition("dock_wait", wait).inputSchema).toMatchObject({
       type: "object",
       properties: { milliseconds: { type: "number" } },
     })
 
     const output = await Effect.runPromise(
-      Tool.settle(tools.dock_wait!, { type: "tool-call", id: "call_dock", name: "dock_wait", input: { milliseconds: 5 } }, context),
+      Tool.settle(wait, { type: "tool-call", id: "call_dock", name: "dock_wait", input: { milliseconds: 5 } }, context),
     )
     expect(asked).toEqual([expect.objectContaining({ permission: "dock", patterns: ["wait"] })])
     expect(f.sent).toEqual([expect.objectContaining({ type: "dock.rpc", op: "wait", args: expect.objectContaining({ milliseconds: 5 }) })])

@@ -35,12 +35,13 @@ import { ServeShutdown } from "./serve-shutdown"
 
 const SHUTDOWN_GRACE_MS = 2_000
 
-export function runDesktopOwnedServe(port: number) {
+export function runDesktopOwnedServe(port: number, trace?: (phase: string) => void) {
   serveForever({
     hostname: "127.0.0.1",
     port: Option.some(port),
     activityApprovalStdin: true,
     register: false,
+    desktopStartupTrace: trace,
   }).pipe(
     Effect.provide(Daemon.layer),
     Effect.provide(NodeServices.layer),
@@ -61,6 +62,8 @@ export type ServeInput = {
   readonly privateActivityStopQuery?: ActivityPrivateChannelServer.StopQueryFactory
   /** Internal owned-cohort harness; the ordinary command handler never enables this. */
   readonly privateActivityOwnedStopQuery?: boolean
+  /** Diagnostic milestones for the compiled macOS Desktop entry. */
+  readonly desktopStartupTrace?: (phase: string) => void
   /** Runs once the server answers, within the serving scope. */
   readonly onListening?: (address: HttpServer.Address, webRoot: string | undefined) => Effect.Effect<void, unknown, ChildProcessSpawner | Scope.Scope>
 }
@@ -124,6 +127,7 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
       return Omni.protectProcessMemory().catch(() => false)
     }) : false
     const raw = yield* Effect.tryPromise((signal) => readActivityBootstrap(process.stdin, signal))
+    input.desktopStartupTrace?.("private-frame-read")
     const artifactBootstrap = yield* Effect.try({
       try: () => ArtifactBootstrap.decode(raw),
       catch: () => new Error("Invalid artifact bootstrap"),
@@ -157,6 +161,7 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
     const { ActivityApplyService } = yield* Effect.promise(() => import("@orchestra/core/activity-apply"))
     const scope = yield* Layer.build(AppNodeBuilder.build(Database.node))
     const database = Context.get(scope, Database.Service)
+    input.desktopStartupTrace?.("database-ready")
     const arm = process.platform === "linux" ? yield* Effect.gen(function* () {
       const { ActivityArmObjects } = yield* Effect.promise(() => import("@orchestra/core/activity-arm-objects"))
       const { AppProcess } = yield* Effect.promise(() => import("@orchestra/core/process"))
@@ -235,6 +240,7 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
       })
       yield* Effect.addFinalizer(() => Effect.sync(unbind))
     }
+    input.desktopStartupTrace?.("private-channel-ready")
     return { extension, database: process.platform === "darwin" ? database : undefined }
   }) : undefined
   // The private channel's macOS database scope outlives the listener. Reuse its migrated connection in both HTTP graphs.
@@ -258,11 +264,15 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
         ? importLegacy.pipe(Effect.provideService(Database.Service, database))
         : importLegacy.pipe(Effect.provide(AppNodeBuilder.build(LayerNode.group([Database.node]))))
       ).pipe(Effect.catchCause((cause) => Effect.logError("legacy session import failed", cause)))
+      input.desktopStartupTrace?.("legacy-import-complete")
       const allowedHosts = listenerHosts(input.hostname, input.allowedHosts)
       const bindHost = httpExtensions && input.hostname === "localhost" ? "127.0.0.1" : input.hostname
       const privateExtension = privateActivity?.extension
+      input.desktopStartupTrace?.("http-build-start")
       const listening = yield* listen(bindHost, input.port, password, hosts(artifact.provider, artifact.directories, artifact.registrations), root, allowedHosts, input.cors,
-        privateExtension ? [...(httpExtensions ?? []), privateExtension] : httpExtensions, httpExtensions !== undefined, artifact.provider, databaseReplacements)
+        privateExtension ? [...(httpExtensions ?? []), privateExtension] : httpExtensions, httpExtensions !== undefined, artifact.provider,
+        databaseReplacements, input.desktopStartupTrace)
+      input.desktopStartupTrace?.("listener-ready")
       const address = listening.address
       // Closing the server waits for every open connection, and the event stream never ends on its own. Scope
       // finalizers run in reverse, so this drops the connections before the server closes.
@@ -321,10 +331,11 @@ function listen(
   installation = false,
   artifact?: CapabilityArtifacts.WorktreeProvider,
   databaseReplacements: LayerNode.Replacements = [],
+  trace?: ServeInput["desktopStartupTrace"],
 ) {
-  if (Option.isSome(port)) return bind(hostname, port.value, password, host, root, allowedHosts, cors, httpExtensions, installation, artifact, databaseReplacements)
+  if (Option.isSome(port)) return bind(hostname, port.value, password, host, root, allowedHosts, cors, httpExtensions, installation, artifact, databaseReplacements, trace)
   const next = (port: number): ReturnType<typeof bind> =>
-    bind(hostname, port, password, host, root, allowedHosts, cors, httpExtensions, installation, artifact, databaseReplacements).pipe(
+    bind(hostname, port, password, host, root, allowedHosts, cors, httpExtensions, installation, artifact, databaseReplacements, trace).pipe(
       Effect.catch((error) => (port === 65_535 || !addressInUse(error) ? Effect.fail(error) : next(port + 1))),
     )
   return next(4096)
@@ -342,22 +353,27 @@ function bind(
   installation = false,
   artifact?: CapabilityArtifacts.WorktreeProvider,
   databaseReplacements: LayerNode.Replacements = [],
+  trace?: ServeInput["desktopStartupTrace"],
 ) {
   return Effect.gen(function* () {
     const server = yield* serveTransport(installation)
     const contributions = databaseReplacements.length
       ? [...host, { id: "desktop-database", replacements: databaseReplacements }]
       : host
+    const bootstrap = AppNodeBuilder.build(
+      LayerNode.group([Credential.node, PermissionSaved.node, ClaudeCodeAccount.node]),
+      databaseReplacements,
+    )
+    const authenticated = trace
+      ? bootstrap.pipe(Layer.tap(() => Effect.sync(() => trace("http-auth-services-ready"))))
+      : bootstrap
     return yield* Layer.build(
       HttpRouter.serve(createRoutes({ password, host: contributions, webRoot: root, cors, allowedHosts, httpExtensions, artifact }), {
         disableListenLog: true,
         disableLogger: true,
       }).pipe(
         Layer.provideMerge(NodeHttpServer.layer(() => server, { port, host: hostname })),
-        Layer.provide(AppNodeBuilder.build(
-          LayerNode.group([Credential.node, PermissionSaved.node, ClaudeCodeAccount.node]),
-          databaseReplacements,
-        )),
+        Layer.provide(authenticated),
       ),
     ).pipe(Effect.map((context) => ({ address: Context.get(context, HttpServer.HttpServer).address, server })))
   })
