@@ -39,8 +39,11 @@ STOP_NAME = "stop-checkpoints"
 # interpolation enters Python source, and source databases are never changed here.
 REMOTE_SAVE = r"""
 import os, pathlib, stat, sys
-root, project, session, recipient, state = sys.argv[1:]
-root = pathlib.Path(root)
+root, project, session, recipient, state, operator_relative = sys.argv[1:]
+root = pathlib.Path(root).resolve(strict=True)
+operator = root / operator_relative
+if operator.is_symlink() or not operator.is_file() or root not in operator.resolve(strict=True).parents:
+    sys.exit(2)
 destination = root / 'checkpoint-out'
 if destination.is_symlink():
     sys.exit(2)
@@ -50,7 +53,7 @@ if not stat.S_ISDIR(info.st_mode) or stat.S_IMODE(info.st_mode) != 0o700 or info
     sys.exit(2)
 os.umask(0o077)
 os.execv(sys.executable, [sys.executable,
-    str(root / 'runtime/script/sol-native-checkpoint.py'), 'save',
+    str(operator), 'save',
     '--database', str(root / 'orchestra.sqlite'),
     '--authoring-database', str(root / 'data/orchestra/relay' / project / 'authoring.sqlite3'),
     '--destination', str(destination), '--recipient', recipient,
@@ -173,14 +176,20 @@ def validate_receipt(value, save_response=False):
     return receipt
 
 
-def helper(args, command, output=None):
+def helper(args, command, output=None, operation="remote"):
     result = subprocess.run(
         [str(args.ssh_helper), args.run_id, command],
         stdin=subprocess.DEVNULL, stdout=output if output is not None else subprocess.PIPE,
         stderr=subprocess.DEVNULL, timeout=660, check=False,
     )
+    if result.returncode == 255:
+        raise OperatorError("ssh_transport_retry")
     if result.returncode:
-        raise OperatorError("ssh_operation_retry")
+        # Exit 2 is the checkpoint CLI's refusal, not proof that SSH failed.
+        # Neither raw stdout nor stderr is included in these fixed diagnostics.
+        if operation == "capture" and result.returncode == 2:
+            raise OperatorError("checkpoint_capture_retry")
+        raise OperatorError("remote_operation_retry")
     if output is not None:
         return None
     if len(result.stdout) > 16384:
@@ -191,9 +200,9 @@ def helper(args, command, output=None):
 def capture(args):
     command = shlex.join([
         "python3", "-c", REMOTE_SAVE, args.remote_root, args.project_id,
-        args.session_id, args.recipient, args.technical_state,
+        args.session_id, args.recipient, args.technical_state, args.checkpoint_operator_relative,
     ])
-    return validate_receipt(json.loads(helper(args, command)), save_response=True)
+    return validate_receipt(json.loads(helper(args, command, operation="capture")), save_response=True)
 
 
 def verify_ciphertext(path, receipt):
@@ -255,6 +264,7 @@ def arguments():
     parser.add_argument("--ssh-helper", required=True, type=Path)
     parser.add_argument("--run-id", required=True)
     parser.add_argument("--remote-root", default="/home/runner/work/_temp/sol-native-recovery")
+    parser.add_argument("--checkpoint-operator-relative", default="runtime/script/sol-native-checkpoint.py")
     parser.add_argument("--directory", required=True, type=Path)
     parser.add_argument("--recipient", required=True)
     parser.add_argument("--interval-seconds", type=int, default=180)
@@ -280,6 +290,11 @@ def arguments():
     if (not remote.is_absolute() or str(remote) == "/" or ".." in remote.parts
             or any(ord(character) < 32 for character in args.remote_root)):
         raise OperatorError("invalid_remote_root")
+    operator = PurePosixPath(args.checkpoint_operator_relative)
+    if (operator.is_absolute() or str(operator) != args.checkpoint_operator_relative
+            or str(operator) == "." or ".." in operator.parts
+            or any(ord(character) < 32 for character in args.checkpoint_operator_relative)):
+        raise OperatorError("invalid_checkpoint_operator")
     args.directory.mkdir(mode=0o700, exist_ok=True)
     info = args.directory.stat()
     if not stat.S_ISDIR(info.st_mode) or stat.S_IMODE(info.st_mode) != 0o700 or info.st_uid != os.getuid():
