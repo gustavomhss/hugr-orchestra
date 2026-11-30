@@ -41,7 +41,7 @@ import { OmniSmoke } from "./omni-smoke"
 import { createDeepLinkDelivery } from "./deep-links"
 import type { LiveDeliveryOwner } from "./live-delivery-owner-contract"
 import type { LiveDeliveryConnection } from "./live-delivery-contract"
-import { createStartupFence } from "./desktop-startup"
+import { createStartupFence, prioritizeOwnedStartup } from "./desktop-startup"
 import { rendererProtocol } from "./renderer-origin"
 
 // These process names keep their inherited values: Electron names the macOS Keychain item that encrypts saved browser
@@ -449,8 +449,9 @@ const main = Effect.gen(function* () {
   // Once the child has started, its authenticated HTTP startup overlaps the remaining Electron work.
   const earlyOwned = earlyMacOwned ? acquireOwnedSidecar() : undefined
   if (earlyOwned) {
-    yield* Effect.promise(() => earlyOwned.then(() => undefined, () => undefined))
+    const acquired = yield* Effect.promise(() => prioritizeOwnedStartup(earlyOwned, nativeReady))
     if (shutdown.promise) return
+    if (!acquired && traceDesktopStartup) logger.log("desktop startup priority elapsed")
     // The sidecar imports system CAs in its own process. Set Electron's CAs before loading features that use HTTPS.
     useSystemCertificates()
   }

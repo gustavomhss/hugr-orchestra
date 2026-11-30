@@ -1,4 +1,4 @@
-import { join, resolve } from "node:path"
+import { join } from "node:path"
 import { app, BrowserWindow, dialog, ipcMain, webContents } from "electron"
 import type { IpcMainInvokeEvent } from "electron"
 import type {
@@ -37,11 +37,11 @@ export function registerAppDockIpcHandlers() {
       root,
       context: app.isPackaged
         ? join(process.resourcesPath, "linux-runtime")
-        : resolve(import.meta.dirname, "../../resources/linux-runtime"),
+        : join(app.getAppPath(), "resources", "linux-runtime"),
       image: app.isPackaged ? undefined : process.env.APP_DOCK_LINUX_IMAGE,
       nativePayload: app.isPackaged
         ? join(process.resourcesPath, "app-dock-accessibility")
-        : resolve(import.meta.dirname, "../../resources/linux/app-dock-accessibility"),
+        : join(app.getAppPath(), "resources", "linux", "app-dock-accessibility"),
     })
   linuxRuntimes.set(root, runtime)
   LinuxWorkspaceRPC.register(runtime.access)

@@ -13,7 +13,7 @@ const sender = Object.assign(new EventEmitter(), { id: 1, mainFrame: {} })
 const window = { isDestroyed: () => false, webContents: sender }
 const cleared: string[] = []
 mockElectron({
-  app: { getPath: () => directory, isPackaged: false },
+  app: { getPath: () => directory, getAppPath: () => directory, isPackaged: false },
   BrowserWindow: { fromWebContents: () => window },
   ipcMain: { handle: (channel: string, handler: (event: unknown, ...args: unknown[]) => unknown) => handlers.set(channel, handler) },
   session: { fromPartition: (partition: string) => ({

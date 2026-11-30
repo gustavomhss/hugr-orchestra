@@ -6,7 +6,20 @@ import { createServer } from "node:http"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { runStartupCommand } from "./background-cli"
-import { createStartupFence } from "./desktop-startup"
+import { createStartupFence, prioritizeOwnedStartup } from "./desktop-startup"
+
+test("owned startup can finish early or give the native window a turn", async () => {
+  const owned = Promise.withResolvers<void>()
+  const nativeReady = Promise.withResolvers<void>()
+  const fast = prioritizeOwnedStartup(owned.promise, nativeReady.promise, 0)
+  owned.resolve()
+  expect(await fast).toBe(true)
+  nativeReady.resolve()
+
+  const slow = Promise.withResolvers<void>()
+  expect(await prioritizeOwnedStartup(slow.promise, nativeReady.promise, 0)).toBe(false)
+  slow.resolve()
+})
 
 // Actual files and subprocesses; the fence is Main's boundary, not a full Electron bootstrap.
 async function withFiles(body: (f: {
