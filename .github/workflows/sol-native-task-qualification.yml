@@ -95,6 +95,7 @@ jobs:
           printf '%s  %s\n' '34828abec6c8f95fd122fa91fe5d312dce896e5ea6a47530eab0789a1ce7a161' "$script" | sha256sum -c -
           printf 'Pinned diagnostic runtime %s script %s run %s job %s attempt %s\n' "$(git rev-parse HEAD)" '34828abec6c8f95fd122fa91fe5d312dce896e5ea6a47530eab0789a1ce7a161' "$GITHUB_RUN_ID" "$ORCHESTRA_REVIEW_CI_JOB_ID" "$GITHUB_RUN_ATTEMPT"
           baseline="$RUNNER_TEMP/sol-diagnostic-baseline"
+          git fetch --no-tags origin 80bafc4dfdd0188852ce7aeb69b657fb86fd8330
           git worktree add --detach "$baseline" 80bafc4dfdd0188852ce7aeb69b657fb86fd8330
           cd "$baseline"
           bun install --frozen-lockfile --no-progress
