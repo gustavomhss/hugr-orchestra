@@ -1,10 +1,9 @@
 import { app, Menu, nativeImage, Tray } from "electron"
 import { join } from "node:path"
 
-import { sendDeepLinks } from "./ipc"
 import { elapsed } from "./live-elapsed"
 import type { LiveLoop } from "./live-loop"
-import { getLastFocusedWindow, iconsDir } from "./windows"
+import { getLastFocusedWindow, iconsDir, sendDeepLinks } from "./windows"
 import { revealWindow } from "./window-state"
 
 // The menu-bar item for meetings: elapsed time while one runs, and the few actions that matter without the window.

@@ -4,7 +4,7 @@ import { chmod, mkdir, mkdtemp, open, readFile, readdir, rename, rm, stat, symli
 import { RipgrepRelease } from "@orchestra/core/ripgrep/release"
 import { tmpdir } from "node:os"
 import { basename, dirname, join } from "node:path"
-import { cliRipgrepKey, omniCompanions, OmniPairMissingError, readCliManifest, verifyCliArtifact } from "../src/main/cli-artifacts"
+import { cliRipgrepKey, omniCompanions, OmniPairMissingError, readCliManifest, verifyCliArtifact, verifyMacOwnedCli } from "../src/main/cli-artifacts"
 import { stageCliArtifacts, desktopCliTargets } from "./cli-staging"
 // The pair's names come from the installer, so staging is held to what the WSL install reads.
 import { installGuestScript, installWslArtifact } from "../src/main/wsl/artifact"
@@ -376,6 +376,19 @@ test("a verified install drops old CLI copies and keeps the one it just checked"
   expect(isStaleCliInstallName(basename(stale))).toBe(true)
 }, STAGING_TIMEOUT)
 
+test("install and cache reuse retain older CLI copies while runtime verification is pending", async () => {
+  const input = await fixture(["darwin-arm64"])
+  await stageCliArtifacts(input)
+  const cache = join(input.root, "cache")
+  const older = `0.2.0-darwin-arm64-${"ab".repeat(32)}`
+  await mkdir(join(cache, older), { recursive: true })
+  const options = { signature: fixtureSignature, deferPrune: true }
+  const installed = await installCliArtifact(input.directory, "darwin-arm64", cache, options)
+  expect(await readdir(cache)).toContain(older)
+  expect(await installCliArtifact(input.directory, "darwin-arm64", cache, options)).toEqual(installed)
+  expect(await readdir(cache)).toContain(older)
+}, STAGING_TIMEOUT)
+
 test("a refused install leaves the previous CLI copy in place", async () => {
   const input = await fixture(["darwin-arm64"])
   await stageCliArtifacts(input)
@@ -483,22 +496,102 @@ test("prebuilt source/output overlap is rejected before signing or replacing pro
   expect(signed).toEqual([])
 }, STAGING_TIMEOUT)
 
-test("installed cache checks bytes, repairs tampering, rejects tampered source when it must install", async () => {
-  const input = await fixture()
+for (const target of ["linux-x64-baseline", "darwin-arm64"]) {
+  test(`installed ${target} cache checks bytes, repairs tampering, rejects tampered source when it must install`, async () => {
+    const input = await fixture([target])
+    await stageCliArtifacts(input)
+    const cache = join(input.root, "cache")
+    const deferPrune = target.startsWith("darwin-")
+    const signatures: string[] = []
+    const options = {
+      deferPrune,
+      signature: async (file: string) => {
+        signatures.push(file)
+        return fixtureSignature(file)
+      },
+    }
+    const first = await installCliArtifact(input.directory, target, cache, options)
+    if (process.platform === "darwin" && deferPrune) {
+      expect(signatures).toHaveLength(1)
+      expect(signatures[0]).toContain(join(cache, ".install-"))
+    }
+    await writeFile(first.path, "foreign cache")
+    const repaired = await installCliArtifact(input.directory, target, cache, options)
+    expect(await readFile(repaired.path, "utf8")).toBe(`owned ${target}`)
+    expect(repaired.version).toBe(input.version)
+    const bundled = await verifyCliArtifact(input.directory, target)
+    await writeFile(bundled.path, "foreign source")
+    // A valid installed copy runs without hashing the bundle again; the bundle is checked when it has to be copied.
+    expect(await installCliArtifact(input.directory, target, cache, options)).toEqual(repaired)
+    await writeFile(first.path, "foreign cache")
+    await expect(installCliArtifact(input.directory, target, cache, options)).rejects.toThrow("digest")
+    expect(await readFile(first.path, "utf8")).toBe("foreign cache")
+    if (process.platform === "darwin" && deferPrune) {
+      const fresh = join(input.root, "fresh-cache")
+      await expect(installCliArtifact(input.directory, target, fresh, options)).rejects.toThrow("digest")
+      expect(await readdir(fresh)).toEqual([])
+    }
+  }, STAGING_TIMEOUT)
+}
+
+test.skipIf(process.platform !== "darwin")("concurrent CLI publication rechecks the winner and preserves its directory", async () => {
+  const target = "darwin-arm64"
+  const input = await fixture([target])
   await stageCliArtifacts(input)
   const cache = join(input.root, "cache")
-  const first = await installCliArtifact(input.directory, input.targets[0]!, cache, { signature: fixtureSignature })
-  await writeFile(first.path, "foreign cache")
-  const repaired = await installCliArtifact(input.directory, input.targets[0]!, cache, { signature: fixtureSignature })
-  expect(await readFile(repaired.path, "utf8")).toBe(`owned ${input.targets[0]}`)
-  expect(repaired.version).toBe(input.version)
-  const bundled = await verifyCliArtifact(input.directory, input.targets[0]!)
-  await writeFile(bundled.path, "foreign source")
-  // A valid installed copy runs without hashing the bundle again; the bundle is checked when it has to be copied.
-  expect(await installCliArtifact(input.directory, input.targets[0]!, cache, { signature: fixtureSignature })).toEqual(repaired)
-  await writeFile(first.path, "foreign cache")
-  await expect(installCliArtifact(input.directory, input.targets[0]!, cache, { signature: fixtureSignature })).rejects.toThrow("digest")
-  expect(await readFile(first.path, "utf8")).toBe("foreign cache")
+  const options = { deferPrune: true, signature: fixtureSignature }
+  const state: { winner?: Awaited<ReturnType<typeof installCliArtifact>>; inode?: number } = {}
+  const installed = await installCliArtifact(input.directory, target, cache, {
+    ...options,
+    signature: async (file) => {
+      if (!state.winner) {
+        state.winner = await installCliArtifact(input.directory, target, cache, options)
+        state.inode = (await stat(dirname(state.winner.path))).ino
+      }
+      return fixtureSignature(file)
+    },
+  })
+  expect(installed).toEqual(state.winner)
+  expect((await stat(dirname(installed.path))).ino).toBe(state.inode)
+  expect(await readdir(cache)).toEqual([basename(dirname(installed.path))])
+}, STAGING_TIMEOUT)
+
+test.skipIf(process.platform === "win32")("Mac-owned CLI verifies and resolves in place with its packaged companions", async () => {
+  const target = "darwin-arm64"
+  const secondChunkOffset = 8 * 1024 * 1024
+  const input = await fixture([target], () => "a".repeat(secondChunkOffset + 1))
+  await stageCliArtifacts(input)
+  const resources = join(input.root, "Resources")
+  const cli = join(resources, "cli")
+  const omni = join(resources, "omni")
+  await mkdir(omni, { recursive: true })
+  await rename(input.directory, cli)
+  await Promise.all(omniCompanions(target).map((name) => writeFile(join(omni, name), name)))
+  const parserLink = join(cli, "tree-sitter")
+  await symlink(`tree-sitter-${target}`, parserLink, "dir")
+  const signatures: string[] = []
+  const signature = (file: string) => {
+    signatures.push(file)
+    return fixtureSignature(file)
+  }
+  const phases: string[] = []
+  const artifact = await verifyMacOwnedCli(cli, target, input.version, signature, (phase) => phases.push(phase))
+  expect(artifact).toEqual({ path: join(cli, `orchestra-${target}`), version: input.version })
+  expect(phases.sort()).toEqual(["digest", "layout", "ripgrep"])
+  expect(signatures).toEqual([join(cli, `ripgrep-${target}`, "rg")])
+  await expect(verifyMacOwnedCli(cli, target, "other-version", signature)).rejects.toThrow("version")
+  const shadow = join(cli, omniCompanions(target)[0]!)
+  await symlink("missing", shadow)
+  await expect(verifyMacOwnedCli(cli, target, input.version, signature)).rejects.toThrow("shadowing Omni")
+  await rm(shadow)
+  await rm(parserLink)
+  await symlink(join(cli, `tree-sitter-${target}`), parserLink, "dir")
+  await expect(verifyMacOwnedCli(cli, target, input.version, signature)).rejects.toThrow("relative link")
+  await rm(parserLink)
+  await symlink(`tree-sitter-${target}`, parserLink, "dir")
+  const executable = await open(artifact.path, "r+")
+  await executable.write(Buffer.from("b"), 0, 1, secondChunkOffset).finally(() => executable.close())
+  await expect(verifyMacOwnedCli(cli, target, input.version, signature)).rejects.toThrow("digest")
 }, STAGING_TIMEOUT)
 
 test("every CLI target carries its tree-sitter through staging, handoff, packaging and install, or stops by name", async () => {

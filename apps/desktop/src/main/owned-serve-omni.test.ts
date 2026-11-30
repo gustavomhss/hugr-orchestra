@@ -4,6 +4,7 @@ import { mkdtemp, realpath, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { expectSpawn } from "@orchestra/core/test/fixture/omni-expect"
+import { DesktopExpectedCLIVersionEnv } from "@orchestra/core/installation/version"
 import { DesktopOmni } from "./omni-process"
 import { startOwnedServe } from "./owned-serve"
 import { until } from "./omni-process.fixture"
@@ -28,10 +29,32 @@ Bun.serve({
   fetch(request) {
     if (new URL(request.url).pathname === "/crash") setTimeout(() => process.exit(3), 10)
     if (request.headers.get("authorization") !== expected) return new Response("no", { status: 401 })
-    return new Response("ok")
+    return Response.json({ healthy: true, version: process.env.REPORTED_VERSION ?? process.env[${JSON.stringify(DesktopExpectedCLIVersionEnv)}] })
   },
 })
 `
+
+for (const reported of [undefined, "unexpected-version"]) {
+  test.skipIf(!on)(`owned serve gates readiness on the expected CLI version (${reported ?? "matching"})`, async () => {
+    expectSpawn(import.meta.path)
+    const dir = await mkdtemp(join(tmpdir(), "owned-serve-version-"))
+    await writeFile(join(dir, "serve.ts"), fakeServe)
+    const owned = await startOwnedServe({
+      logger: { log: () => {}, error: () => {} },
+      command: [process.execPath, join(dir, "serve.ts")],
+      expectedCliVersion: "1.2.3",
+      env: { PATH: process.env.PATH ?? "", [DesktopExpectedCLIVersionEnv]: "ignored-parent-version", REPORTED_VERSION: reported },
+      cwd: dir,
+      write: () => {},
+    })
+    try {
+      if (reported === undefined) await owned.health.wait
+      else await expect(owned.health.wait).rejects.toThrow("different health version than its manifest")
+    } finally {
+      await owned.listener.stop()
+    }
+  }, 30_000)
+}
 
 test.skipIf(!on)("owned serve: readiness, redaction, cwd, crash restart, SIGTERM stop", async () => {
   expectSpawn(import.meta.path)
@@ -51,6 +74,7 @@ test.skipIf(!on)("owned serve: readiness, redaction, cwd, crash restart, SIGTERM
   const auth = { authorization: `Basic ${Buffer.from(`orchestra:${owned.password}`).toString("base64")}` }
 
   await owned.health.wait
+  expect(owned.health.initialChildCurrent()).toBe(true)
   expect((await fetch(`${owned.url}/api/health`, { headers: auth })).status).toBe(200)
   expect((await fetch(`${owned.url}/api/health`)).status).toBe(401)
   await until(() => lines.some((line) => line.includes("listening with password")))
@@ -61,6 +85,7 @@ test.skipIf(!on)("owned serve: readiness, redaction, cwd, crash restart, SIGTERM
   await fetch(`${owned.url}/crash`).catch(() => undefined)
   await until(() => events.some((event) => event.message === "owned serve restarting"))
   await until(() => fetch(`${owned.url}/api/health`, { headers: auth }).then((r) => r.ok, () => false))
+  expect(owned.health.initialChildCurrent()).toBe(false)
 
   await owned.listener.stop()
   const exits = events.filter((event) => event.message === "owned serve exited").map((event) => event.meta)

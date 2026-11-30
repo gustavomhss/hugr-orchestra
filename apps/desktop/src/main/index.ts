@@ -5,20 +5,15 @@ import { homedir, tmpdir } from "node:os"
 import { join } from "node:path"
 import { getCACertificates, setDefaultCACertificates } from "node:tls"
 import type { Event } from "electron"
-import { app, BrowserWindow, dialog, ipcMain } from "electron"
+import { app, BrowserWindow, dialog, ipcMain, protocol } from "electron"
 
 import { Cause, Deferred, Effect, Exit, Fiber } from "effect"
-import contextMenu from "electron-context-menu"
 
 import type { ServerReadyData } from "../preload/types"
 import { checkAppExists, resolveAppPath } from "./apps"
 import { CHANNEL } from "./constants"
-import { registerIpcHandlers, sendDeepLinks, sendMenuCommand } from "./ipc"
-import { handleDockRPC } from "./app-dock-rpc"
-import { LinuxWorkspaceRPC } from "./linux-workspace-rpc"
 import { forwardInitializationFailure } from "./initialization"
-import { exportDebugLogs, initCrashReporter, initLogging, startNetLog, write as writeLog } from "./logging"
-import { createMenu } from "./menu"
+import { cleanupOldLogs, exportDebugLogs, initCrashReporter, initLogging, startNetLog, write as writeLog } from "./logging"
 import {
   confirmFirstLaunchOnboarding,
   initializeOldLayoutEligibility,
@@ -32,44 +27,22 @@ import {
   setDefaultServerUrl,
   sidecarLaunchEnv,
 } from "./server"
-import { setupAutoUpdater, showUpdaterDialog } from "./updater"
 import { revealWindow, safeWebContentsURL } from "./window-state"
-import {
-  flushWindows,
-  getLastFocusedWindow,
-  isMainWindow,
-  registerRendererProtocol,
-  setRelaunchHandler,
-  setAppQuitting,
-  setBackgroundColor,
-  setDockIcon,
-  restoreMainWindows,
-} from "./windows"
-import { createWslServersController } from "./wsl/servers"
-import { registerWslIpcHandlers } from "./wsl/ipc"
-import { spawnWslSidecar } from "./wsl/sidecar"
 import { cleanupStoreFiles } from "./store-cleanup"
-import { resolveCliBinary, startBackgroundCli } from "./background-cli"
+import { resolveOwnedCli, startBackgroundCli } from "./background-cli"
 import { sidecarMode, startOwnedServe } from "./owned-serve"
-import { registerActivityArmIpc } from "./activity-arm-ipc"
-import { registerActivityAttestationIpc } from "./activity-attestation-ipc"
 import { activityCustodyConfigured, loadActivityCustody } from "./activity-custody"
 import { startDockChannel } from "./dock-channel"
-import { readWslExpectedVersion } from "./cli-version"
 import { nativeT, setNativeTranslations } from "./native-translations"
 import { applyDiskCacheCap } from "./disk-cache"
 import { startupFailureDialog } from "./startup-failure"
 import { OmniBoot } from "./omni-boot"
 import { OmniSmoke } from "./omni-smoke"
 import { createDeepLinkDelivery } from "./deep-links"
-import { registerLiveLoop } from "./live-loop"
-import { registerLiveTray } from "./live-tray"
-import { registerLiveOverlay } from "./live-overlay"
-import { createLiveDeliveryOwner } from "./live-delivery-owner"
 import type { LiveDeliveryOwner } from "./live-delivery-owner-contract"
 import type { LiveDeliveryConnection } from "./live-delivery-contract"
-import { exportLiveRecovery } from "./live-recovery-export"
 import { createStartupFence } from "./desktop-startup"
+import { rendererProtocol } from "./renderer-origin"
 
 // These process names keep their inherited values: Electron names the macOS Keychain item that encrypts saved browser
 // data "<name> Safe Storage", so renaming them would sign the MCP Dock out of every site. Menus, window titles and
@@ -91,15 +64,29 @@ const TEST_ONBOARDING = process.env.ORCHESTRA_TEST_ONBOARDING === "1"
 const SIDECAR_MODE = sidecarMode(process.env.ORCHESTRA_SIDECAR)
 const jsCallStackFeature = "DocumentPolicyIncludeJSCallStacksInCrashReports"
 
+// Electron requires the privileged scheme before app.ready. The window runtime
+// registers the handler later, once the app and owned-server acquisition are ready.
+protocol.registerSchemesAsPrivileged([
+  {
+    scheme: rendererProtocol,
+    privileges: {
+      secure: true,
+      standard: true,
+      supportFetchAPI: true,
+      stream: true,
+    },
+  },
+])
+
 let logger: ReturnType<typeof initLogging>
 let server: { stop: () => Promise<void> } | null = null
 // Every caller of killSidecar awaits the same stop, so none returns while the server still holds its port and database.
 let stopping: Promise<void> | undefined
-const startup = { windowsRestored: false }
+const startup = { windowsRestored: false, windows: undefined as typeof import("./windows") | undefined }
 
 const deepLinks = createDeepLinkDelivery(process.argv, (target, urls) => {
   const win = BrowserWindow.getAllWindows().find((window) => window.webContents.id === target)
-  if (win && !win.isDestroyed()) sendDeepLinks(win, urls)
+  if (win && !win.isDestroyed()) startup.windows?.sendDeepLinks(win, urls)
 })
 
 function useEnvProxy() {
@@ -111,9 +98,17 @@ function useEnvProxy() {
   }
 }
 
+function useSystemCertificates() {
+  try {
+    setDefaultCACertificates([...new Set([...getCACertificates("default"), ...getCACertificates("system")])])
+  } catch (error) {
+    logger.warn("failed to load system certificates", error)
+  }
+}
+
 function emitDeepLinks(urls: string[]) {
   if (urls.length === 0) return
-  const win = getLastFocusedWindow()
+  const win = startup.windows?.getLastFocusedWindow()
   deepLinks.enqueue(urls, win?.webContents.id)
 }
 
@@ -149,8 +144,6 @@ function ensureLoopbackNoProxy() {
 }
 
 const main = Effect.gen(function* () {
-  contextMenu({ showSaveImageAs: true, showLookUpSelection: false, showSearchWithGoogle: false })
-
   // on macOS apps run in `/` which can cause issues with ripgrep
   try {
     process.chdir(homedir())
@@ -187,6 +180,11 @@ const main = Effect.gen(function* () {
   }
   initializeOldLayoutEligibility(app.getPath("userData"))
   logger = initLogging()
+  logger.log("app starting", {
+    version: app.getVersion(),
+    packaged: app.isPackaged,
+    onboardingTest: Boolean(onboardingTestRoot),
+  })
   OmniBoot.setup()
   const custodyRequired = activityCustodyConfigured()
   const custody = yield* Effect.promise(() => loadActivityCustody(app.isPackaged && SIDECAR_MODE === "owned" &&
@@ -201,30 +199,28 @@ const main = Effect.gen(function* () {
   if (!custody) initCrashReporter()
 
   applyDiskCacheCap(app.commandLine)
-  const wslVersion = yield* Effect.promise(() =>
-    readWslExpectedVersion(
+  const wslServers = process.platform === "win32" ? yield* Effect.promise(async () => {
+    const [{ readWslExpectedVersion }, { createWslServersController }, { spawnWslSidecar }] = await Promise.all([
+      import("./cli-version"), import("./wsl/servers"), import("./wsl/sidecar"),
+    ])
+    const version = await readWslExpectedVersion(
       process.platform,
       app.isPackaged ? join(process.resourcesPath, "cli") : join(import.meta.dirname, "../../resources/cli"),
       app.getVersion(),
-    ),
-  )
-  const wslServers = createWslServersController(
-    wslVersion,
-    async (distro) => {
-      logger.log("spawning wsl sidecar", { distro })
-      return spawnWslSidecar(distro, {
-        onLine: (line) => logger.log("wsl sidecar", { distro, stream: line.stream, text: line.text }),
-      })
-    },
-    {
-      logger: {
-        log: (message, meta) => logger.log(message, meta),
-        error: (message, meta) => logger.error(message, meta),
+    )
+    return createWslServersController(
+      version,
+      (distro) => {
+        logger.log("spawning wsl sidecar", { distro })
+        return spawnWslSidecar(distro, {
+          onLine: (line) => logger.log("wsl sidecar", { distro, stream: line.stream, text: line.text }),
+        })
       },
-    },
-  )
+      { logger },
+    )
+  }) : undefined
   const stopSidecars = async () => {
-    await killSidecar().finally(() => Promise.all([wslServers.stopAll(), shutdown.dock?.close()]))
+    await killSidecar().finally(() => Promise.all([wslServers?.stopAll(), shutdown.dock?.close()]))
   }
   const shutdown = {
     runtimeStop: undefined as (() => Promise<void>) | undefined,
@@ -237,22 +233,13 @@ const main = Effect.gen(function* () {
   }
   // Every quit path lets the windows save unsaved work (at most 3 s) before the sidecars stop.
   const relaunch = () => {
-    setAppQuitting()
+    startup.windows?.setAppQuitting()
     app.relaunch()
     app.quit()
   }
 
-  try {
-    setDefaultCACertificates([...new Set([...getCACertificates("default"), ...getCACertificates("system")])])
-  } catch (error) {
-    logger.warn("failed to load system certificates", error)
-  }
-
-  logger.log("app starting", {
-    version: app.getVersion(),
-    packaged: app.isPackaged,
-    onboardingTest: Boolean(onboardingTestRoot),
-  })
+  const earlyMacOwned = app.isPackaged && process.platform === "darwin" && SIDECAR_MODE === "owned"
+  if (!earlyMacOwned) useSystemCertificates()
 
   ensureLoopbackNoProxy()
   useEnvProxy()
@@ -271,7 +258,11 @@ const main = Effect.gen(function* () {
   }
 
   applyDesktopEnv(app.getPath("userData"))
-  const shellEnvReady = loadDesktopShellEnv(app.getPath("userData"))
+  const traceDesktopStartup = process.platform === "darwin" && process.env.ORCHESTRA_DESKTOP_STARTUP_TRACE === "1"
+  const shellEnvReady = loadDesktopShellEnv(app.getPath("userData")).then((environment) => {
+    if (traceDesktopStartup) logger.log("desktop shell environment ready")
+    return environment
+  })
 
   app.on("second-instance", (_event: Event, argv: string[]) => {
     const urls = argv.filter((arg: string) => arg.startsWith("orchestra://"))
@@ -279,12 +270,14 @@ const main = Effect.gen(function* () {
       logger.log("deep link received via second-instance", { urls })
       emitDeepLinks(urls)
     }
-    const win = getLastFocusedWindow() ?? BrowserWindow.getAllWindows().find(isMainWindow)
+    const windows = startup.windows
+    if (!windows) return
+    const win = windows.getLastFocusedWindow() ?? BrowserWindow.getAllWindows().find(windows.isMainWindow)
     if (win) return revealWindow(win)
     // macOS keeps running with no window; reopen one so the launch (and any
     // queued deep link) lands somewhere. Before startup restores its windows,
     // startup will open them itself.
-    if (startup.windowsRestored) restoreMainWindows()
+    if (startup.windowsRestored) windows.restoreMainWindows()
   })
 
   app.on("open-url", (event: Event, url: string) => {
@@ -301,7 +294,7 @@ const main = Effect.gen(function* () {
   })
 
   app.on("before-quit", (event) => {
-    setAppQuitting()
+    startup.windows?.setAppQuitting()
     if (shutdown.done) return
     event.preventDefault()
     if (shutdown.promise) return
@@ -309,6 +302,7 @@ const main = Effect.gen(function* () {
     shutdown.promise = completed.promise
     const acquisitions = shutdown.startup.close()
       .catch((error: unknown) => logger.error("desktop startup cleanup failed", error))
+    const flushWindows = () => startup.windows?.flushWindows() ?? Promise.resolve()
     const stopping = shutdown.live?.shutdown(flushWindows) ?? Promise.resolve().then(flushWindows)
     void stopping
       .catch((error: unknown) => logger.error("failed to flush Live and windows", error))
@@ -331,7 +325,7 @@ const main = Effect.gen(function* () {
   })
 
   app.on("will-quit", () => {
-    setAppQuitting()
+    startup.windows?.setAppQuitting()
     void shutdown.live?.shutdown().catch((error: unknown) => logger.error("Live fallback shutdown failed", error))
     void stopSidecars()
   })
@@ -344,10 +338,6 @@ const main = Effect.gen(function* () {
     writeLog("window", "app render process gone", { url: safeWebContentsURL(webContents), details }, "error")
   })
 
-  setRelaunchHandler(() => {
-    relaunch()
-  })
-
   for (const signal of ["SIGINT", "SIGTERM"] as const) {
     process.on(signal, () => {
       // before-quit owns the order: flush the windows, then stop the sidecars.
@@ -357,9 +347,161 @@ const main = Effect.gen(function* () {
 
   const serverReady = Deferred.makeUnsafe<ServerReadyData, unknown>()
 
-  yield* Effect.promise(() => app.whenReady())
-  if (shutdown.promise) return
+  const liveConnection = {
+    epoch: {},
+    pid: undefined as number | undefined,
+    server: undefined as LiveDeliveryConnection["server"] | undefined,
+  }
+  const trackLive = (job: Promise<void>) => {
+    const observed = job.catch((error: unknown) => logger.error("Live connection transition failed", error))
+      .finally(() => shutdown.liveJobs.delete(observed))
+    shutdown.liveJobs.add(observed)
+  }
+  const dockReady = Promise.withResolvers<void>()
+  const dockRuntime: {
+    rpc?: typeof import("./app-dock-rpc")
+    workspace?: typeof import("./linux-workspace-rpc")
+  } = {}
+  app.once("before-quit", () => dockReady.resolve())
 
+  function acquireOwnedSidecar() {
+    logger.log("owned sidecar acquisition started")
+    // The app's global reads (providers, models) name no directory, so the server boots a Location for its cwd. In the
+    // home directory that Location watched the whole home and cost about three more seconds of startup; an empty
+    // directory of the app's own boots fast and watches nothing.
+    const cwd = join(app.getPath("userData"), "global")
+    mkdirSync(cwd, { recursive: true })
+    return shutdown.startup.acquire(async (signal) => {
+      const [cli, env, dock] = await Promise.allSettled([
+        resolveOwnedCli(logger, () => shellEnvReady.then((shellEnv) => shellEnv?.XDG_STATE_HOME), signal),
+        shellEnvReady.then(() => sidecarLaunchEnv(app.getPath("userData"))).then((environment) => {
+          if (traceDesktopStartup) logger.log("owned sidecar environment ready")
+          return environment
+        }),
+        shutdown.startup.acquire(() => startDockChannel({
+          onMessage: (message, reply) => {
+            void dockReady.promise.then(() => {
+              if (shutdown.promise) return
+              if (!dockRuntime.workspace?.LinuxWorkspaceRPC.handle(message, reply)) dockRuntime.rpc?.handleDockRPC(message, reply)
+            }).catch((error: unknown) => logger.warn("failed to handle Dock startup message", error))
+          },
+          onClose: () =>
+            void dockRuntime.workspace?.LinuxWorkspaceRPC.close().catch(() => writeLog("utility", "linux access cleanup failed", {}, "warn")),
+        }), (channel) => {
+          shutdown.dock = channel
+          if (traceDesktopStartup) logger.log("owned Dock channel ready")
+        }, (channel) => channel.close()),
+      ])
+      if (cli.status === "rejected") throw cli.reason
+      if (env.status === "rejected") throw env.reason
+      if (dock.status === "rejected") throw dock.reason
+      signal.throwIfAborted()
+      const sidecarEnv: Record<string, string | undefined> = { ...env.value, ...dock.value.env }
+      const uid = process.getuid?.()
+      const sidecar = await startOwnedServe({
+        logger,
+        privateActivityApproval: app.isPackaged,
+        ...(app.isPackaged && process.platform === "linux" && uid && process.geteuid?.() && custody &&
+          sidecarEnv.ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES?.trim() ? {
+            privateActivityHumanID: `desktop-local-uid-${uid}`,
+            privateActivityOwnerID: `desktop-local-uid-${uid}`,
+          } : {}),
+        custody,
+        custodyRequired,
+        command: [cli.value.path],
+        expectedCliVersion: cli.value.expectedVersion,
+        env: sidecarEnv,
+        cwd,
+        write: (stream, message) =>
+          writeLog("server", stream, { message }, stream === "stderr" ? "warn" : "info"),
+        onSpawn: (pid) => {
+          const epoch = {}
+          liveConnection.epoch = epoch
+          liveConnection.pid = pid
+          const live = shutdown.live
+          if (live) trackLive(live.invalidate().then(() => {
+            if (liveConnection.epoch !== epoch || !liveConnection.server) return
+            return live.setConnection({ mode: "owned", epoch, server: liveConnection.server })
+          }))
+          OmniSmoke.utilityStarted(pid)
+        },
+        onEvent: (name, data) => {
+          if (name === "utility-exit" && (liveConnection.pid === undefined || data.utilityPID === liveConnection.pid)) {
+            liveConnection.epoch = {}
+            if (shutdown.live) trackLive(shutdown.live.invalidate())
+          }
+          OmniSmoke.event(name, data)
+        },
+      })
+      const authenticated = sidecar.health.wait.then(() => logger.log("owned sidecar authenticated"))
+      // A fast failure can precede app.whenReady and the normal renderer admission wait.
+      void authenticated.catch(() => undefined)
+      return { ...sidecar, health: { ...sidecar.health, wait: authenticated } }
+    }, (resource) => { server = { stop: () => resource.listener.stop() } }, (resource) => {
+      // A late acquisition skips the normal health await below. Observe before stop aborts that startup.
+      const health = resource.health.wait.catch(() => undefined)
+      return resource.listener.stop().finally(() => health)
+    })
+  }
+
+  const nativeReady = app.whenReady().then(() => logger.log("native app ready"))
+  // Give the verified Mac CLI, login shell and Dock callbacks a chance to finish before evaluating Desktop modules.
+  // Once the child has started, its authenticated HTTP startup overlaps the remaining Electron work.
+  const earlyOwned = earlyMacOwned ? acquireOwnedSidecar() : undefined
+  if (earlyOwned) {
+    yield* Effect.promise(() => earlyOwned.then(() => undefined, () => undefined))
+    if (shutdown.promise) return
+    // The sidecar imports system CAs in its own process. Set Electron's CAs before loading features that use HTTPS.
+    useSystemCertificates()
+  }
+  if (traceDesktopStartup) logger.log("desktop feature imports started")
+
+  const [
+    ,
+    windowRuntime,
+    { createMenu },
+    appDockRPC,
+    linuxWorkspaceRPC,
+    { registerWslIpcHandlers },
+    { default: contextMenu },
+    { setupAutoUpdater, showUpdaterDialog },
+    { registerActivityArmIpc },
+    { registerActivityAttestationIpc },
+    { registerIpcHandlers },
+    { registerLiveLoop },
+    { registerLiveTray },
+    { registerLiveOverlay },
+    { createLiveDeliveryOwner },
+    { exportLiveRecovery },
+  ] = yield* Effect.promise(() => Promise.all([
+    nativeReady,
+    import("./windows"),
+    import("./menu"),
+    import("./app-dock-rpc"),
+    import("./linux-workspace-rpc"),
+    import("./wsl/ipc"),
+    import("electron-context-menu"),
+    import("./updater"),
+    import("./activity-arm-ipc"),
+    import("./activity-attestation-ipc"),
+    import("./ipc"),
+    import("./live-loop"),
+    import("./live-tray"),
+    import("./live-overlay"),
+    import("./live-delivery-owner"),
+    import("./live-recovery-export"),
+  ]))
+  if (shutdown.promise) return
+  startup.windows = windowRuntime
+  dockRuntime.rpc = appDockRPC
+  dockRuntime.workspace = linuxWorkspaceRPC
+  const {
+    getLastFocusedWindow, isMainWindow, registerRendererProtocol, sendMenuCommand, setRelaunchHandler,
+    setBackgroundColor, setDockIcon, restoreMainWindows,
+  } = windowRuntime
+  setRelaunchHandler(relaunch)
+
+  contextMenu({ showSaveImageAs: true, showLookUpSelection: false, showSearchWithGoogle: false })
   app.setAsDefaultProtocolClient("orchestra")
   registerRendererProtocol()
   const liveOverlay = registerLiveOverlay()
@@ -379,6 +521,7 @@ const main = Effect.gen(function* () {
   }
   const liveOwner = createLiveDeliveryOwner({
     userData: app.getPath("userData"),
+    deferStorage: earlyMacOwned,
     stopCapture: (reason): Promise<void> => liveLoop.stop(reason),
     exportData: (data, signal) => exportLiveRecovery(data, {
       signal,
@@ -399,21 +542,15 @@ const main = Effect.gen(function* () {
     openSettings: () => menuDeps.trigger("settings.open"),
   })
   shutdown.live = liveOwner
-  const liveConnection = {
-    epoch: {},
-    pid: undefined as number | undefined,
-    server: undefined as LiveDeliveryConnection["server"] | undefined,
-  }
-  const trackLive = (job: Promise<void>) => {
-    const observed = job.catch((error: unknown) => logger.error("Live connection transition failed", error))
-      .finally(() => shutdown.liveJobs.delete(observed))
-    shutdown.liveJobs.add(observed)
-  }
   app.once("will-quit", liveLoop.destroy)
   registerLiveTray({ loop: liveLoop })
+  // Windows can end an OS session without waiting for renderer flushing. Keep those draft writes synchronous.
+  const draftStorage = process.platform === "darwin" ? undefined : yield* Effect.promise(() => import("./draft-store"))
+  if (shutdown.promise) return
   shutdown.runtimeStop = registerIpcHandlers({
     liveLoop,
     liveRecovery: liveOwner.recovery,
+    createDraftStore: draftStorage?.createDesktopDraftStore,
     killSidecar: () => killSidecar(),
     relaunch,
     awaitInitialization: Effect.fnUntraced(
@@ -454,8 +591,7 @@ const main = Effect.gen(function* () {
     getOwned: () => activityArm.owned,
   })
   registerActivityAttestationIpc({ ipcMain, BrowserWindow, dialog, rendererDevURL: undefined, getOwned: () => activityArm.owned })
-  // Not awaited: the net log took about a second to start, and the server start below does not need it.
-  void startNetLog().catch((error) => logger.warn("failed to start net log", error))
+  dockReady.resolve()
 
   const loadingTask = yield* Effect.gen(function* () {
     logger.log("sidecar connection started", { mode: SIDECAR_MODE })
@@ -482,7 +618,7 @@ const main = Effect.gen(function* () {
         healthChecked: false,
       })
 
-      if (process.platform === "win32") {
+      if (wslServers) {
         void wslServers.initialize().catch((error) => logger.error("wsl server initialization failed", error))
       }
 
@@ -490,84 +626,27 @@ const main = Effect.gen(function* () {
       return
     }
 
-    // The child reaches main's Dock handlers through this channel.
-    const dock = yield* Effect.promise(() =>
-      shutdown.startup.acquire(() => startDockChannel({
-        onMessage: (message, reply) => {
-          if (!LinuxWorkspaceRPC.handle(message, reply)) handleDockRPC(message, reply)
-        },
-        onClose: () =>
-          void LinuxWorkspaceRPC.close().catch(() => writeLog("utility", "linux access cleanup failed", {}, "warn")),
-      }), (channel) => { shutdown.dock = channel }, (channel) => channel.close()),
-    )
-    // The app's global reads (providers, models) name no directory, so the server boots a Location for its cwd. In the
-    // home directory that Location watched the whole home and cost about three more seconds of startup; an empty
-    // directory of the app's own boots fast and watches nothing.
-    const cwd = join(app.getPath("userData"), "global")
-    mkdirSync(cwd, { recursive: true })
-    const owned = yield* Effect.promise(() =>
-      shutdown.startup.acquire((signal) => shellEnvReady.then((shellEnv) => Promise.allSettled([resolveCliBinary(logger, shellEnv?.XDG_STATE_HOME, signal), sidecarLaunchEnv(app.getPath("userData"))])).then(
-        ([binary, env]) => {
-          if (binary.status === "rejected") throw binary.reason
-          if (env.status === "rejected") throw env.reason
-          signal.throwIfAborted()
-          const sidecarEnv: Record<string, string | undefined> = { ...env.value, ...dock.env }
-          const uid = process.getuid?.()
-          return startOwnedServe({
-            logger,
-            privateActivityApproval: app.isPackaged,
-            ...(app.isPackaged && process.platform === "linux" && uid && process.geteuid?.() && custody &&
-              sidecarEnv.ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES?.trim() ? {
-                privateActivityHumanID: `desktop-local-uid-${uid}`,
-                privateActivityOwnerID: `desktop-local-uid-${uid}`,
-              } : {}),
-            custody,
-            custodyRequired,
-            command: [binary.value],
-            env: sidecarEnv,
-            cwd,
-            write: (stream, message) =>
-              writeLog("server", stream, { message }, stream === "stderr" ? "warn" : "info"),
-            onSpawn: (pid) => {
-              const epoch = {}
-              liveConnection.epoch = epoch
-              liveConnection.pid = pid
-              const stopped = liveOwner.invalidate()
-              trackLive(stopped.then(() => {
-                if (liveConnection.epoch !== epoch || !liveConnection.server) return
-                return liveOwner.setConnection({ mode: "owned", epoch, server: liveConnection.server })
-              }))
-              OmniSmoke.utilityStarted(pid)
-            },
-            onEvent: (name, data) => {
-              if (name === "utility-exit" && (liveConnection.pid === undefined || data.utilityPID === liveConnection.pid)) {
-                liveConnection.epoch = {}
-                trackLive(liveOwner.invalidate())
-              }
-              OmniSmoke.event(name, data)
-            },
-          })
-        },
-      ), (resource) => { server = { stop: () => resource.listener.stop() } }, (resource) => {
-        // A late acquisition skips the normal health await below. Observe before stop aborts that startup.
-        const health = resource.health.wait.catch(() => undefined)
-        return resource.listener.stop().finally(() => health)
-      }),
-    )
+    const owned = yield* Effect.promise(() => earlyOwned ?? acquireOwnedSidecar())
 
-    if (process.platform === "win32") {
+    if (wslServers) {
       void wslServers.initialize().catch((error) => logger.error("wsl server initialization failed", error))
     }
 
-    // A server that never came up fails initialization, so the renderer shows why instead of a dead URL.
+    const liveServer = { url: owned.url, username: owned.username, password: owned.password }
+    // A server that failed or retired before renderer admission cannot publish a previously checked connection.
     yield* Effect.tryPromise({
-      try: () => owned.health.wait,
+      try: async () => {
+        await owned.health.wait
+        if (!owned.health.initialChildCurrent()) throw new Error("Owned server exited before Desktop initialization")
+        const epoch = liveConnection.epoch
+        await liveOwner.setConnection({ mode: "owned", epoch, server: liveServer })
+        if (liveConnection.epoch !== epoch || !owned.health.initialChildCurrent())
+          throw new Error("Owned server changed during Desktop initialization")
+      },
       catch: (e) => (e instanceof Error ? e : new Error(String(e))),
     }).pipe(Effect.tapError((e) => Effect.sync(() => logger.error("owned serve health check failed", e.message))))
     if (app.isPackaged) activityArm.owned = owned
-    const liveServer = { url: owned.url, username: owned.username, password: owned.password }
     liveConnection.server = liveServer
-    yield* Effect.promise(() => liveOwner.setConnection({ mode: "owned", epoch: liveConnection.epoch, server: liveServer }))
     yield* Deferred.succeed(serverReady, {
       url: owned.url,
       username: owned.username,
@@ -594,9 +673,10 @@ const main = Effect.gen(function* () {
   const windows = restoreMainWindows()
   startup.windowsRestored = true
   if (windows.length) createMenu(menuDeps)
-  // Neither is needed to show a window, and both read the disk or the network while the first one paints. The store
-  // cleanup re-checks each file before it deletes it, so a renderer write that lands meanwhile is kept.
+  // Start maintenance only after the first window can paint. Store cleanup re-checks files changed by the renderer.
   const afterFirstShow = () => {
+    void startNetLog().catch((error) => logger.warn("failed to start net log", error))
+    void cleanupOldLogs().catch((error: unknown) => logger.warn("failed to clean old logs", error))
     void cleanupStoreFiles(app.getPath("userData"))
       .then((result) => {
         if (result.deleted.length === 0) return
@@ -608,10 +688,18 @@ const main = Effect.gen(function* () {
     updateTimer.unref()
     app.once("will-quit", () => clearInterval(updateTimer))
   }
+  const startMaintenance = () => {
+    if (!earlyMacOwned) return afterFirstShow()
+    // The macOS splash can paint while Bun is still loading the server graph.
+    // Keep update checks and store maintenance off that interval.
+    void Effect.runPromise(Fiber.await(loadingTask)).then(() => {
+      if (!shutdown.promise) afterFirstShow()
+    })
+  }
   const first = windows[0]
-  if (!first || (process.platform === "linux" && first.isVisible())) afterFirstShow()
-  else if (process.platform === "linux") first.once("show", afterFirstShow)
-  else first.once("ready-to-show", afterFirstShow)
+  if (!first || (process.platform === "linux" && first.isVisible())) startMaintenance()
+  else if (process.platform === "linux") first.once("show", startMaintenance)
+  else first.once("ready-to-show", startMaintenance)
 
   // Returning would interrupt the sidecar boot, which is a child fiber of this one.
   yield* Fiber.await(loadingTask)
@@ -624,7 +712,7 @@ Effect.runFork(main).addObserver((exit) => {
   writeLog("main", "desktop startup failed", { reason }, "error")
   // A window is already up: the initialization deferred carries the failure to the renderer.
   // Quitting here races that screen and throws away a server the boot task can still restart.
-  if (BrowserWindow.getAllWindows().some(isMainWindow)) return
+  if (startup.windows && BrowserWindow.getAllWindows().some(startup.windows.isMainWindow)) return
   const failure = startupFailureDialog(reason, join(app.getPath("userData"), "logs"))
   dialog.showErrorBox(failure.title, failure.message)
   app.exit(1)

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict"
-import { writeFileSync } from "node:fs"
+import { existsSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { test } from "node:test"
 import { DatabaseSync } from "node:sqlite"
@@ -17,6 +17,17 @@ test("owner: storage-open refusal disables admission without remote start", { ti
   assert.deepEqual(await owner.recovery.snapshot(), { state: "storage-error", canStart: false, items: [], unconfirmedStarts: [] })
   await assert.rejects(owner.manager.start(input(), new AbortController().signal))
   assert.equal(f.remote.requests.length, 0)
+})
+
+test("owner: publishing an owned connection leaves deferred Live storage unopened", { timeout: 8000 }, async (t) => {
+  const f = await ownerFixture(t)
+  const owner = f.create({ deferStorage: true })
+  const database = join(f.root, "live-outbox", "outbox.sqlite")
+  await owner.setConnection(f.connection)
+  assert.equal((await owner.connection(new AbortController().signal)).epoch, f.connection.epoch)
+  assert.equal(existsSync(database), false)
+  assert.equal((await owner.recovery.snapshot()).state, "ready")
+  assert.equal(existsSync(database), true)
 })
 
 test("owner: repeated connection lookups keep the published resource epoch", { timeout: 8000 }, async (t) => {

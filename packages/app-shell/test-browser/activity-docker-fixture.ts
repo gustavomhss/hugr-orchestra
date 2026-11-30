@@ -111,7 +111,6 @@ export async function mount(initialLocale: Locale = "en") {
   const host = document.body.appendChild(document.createElement("div"))
   const calls: ReturnType<typeof intercepted>[] = []
   const unexpected: string[] = []
-  let treesRead = false
   const transport = Object.assign(
     (input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) => {
       const request = new Request(input, init)
@@ -125,8 +124,7 @@ export async function mount(initialLocale: Locale = "en") {
         calls.push(call)
         return call.response
       }
-      if (pathname === "/api/activity" && request.method === "GET" && !treesRead) {
-        treesRead = true
+      if (pathname === "/api/activity" && request.method === "GET") {
         return Promise.resolve(
           Response.json({
             instanceID: "trees",
@@ -135,6 +133,7 @@ export async function mount(initialLocale: Locale = "en") {
             coverage: "server-pipe-spawns",
             retired: 0,
             records: [],
+            cpu: { source: "node.os.cpus", percent: 50, windowMs: 350, sampledAt: 3_000 },
           }),
         )
       }
@@ -197,10 +196,12 @@ export async function mount(initialLocale: Locale = "en") {
     panel,
     tabs,
     switchServer: (name: string) => setActive(server(name)),
-    select(name: string) {
+    async select(name: "Docker" | "IN/OUT" | "Quarantine") {
       const tab = tabs().find((item) => item.textContent?.trim() === name)
       if (!tab) throw new Error("Activity tab missing: " + name)
       tab.click()
+      const control = name === "Quarantine" ? '[role="status"]' : "button"
+      await until(name + " panel mounted", () => panel().querySelector(control) !== null)
     },
     button(label: string) {
       const buttons = [...panel().querySelectorAll<HTMLButtonElement>("button")]

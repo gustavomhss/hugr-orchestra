@@ -3,18 +3,18 @@
 [data-mx-page="activity"] .activity-tabs {
   display: flex;
   align-items: center;
-  gap: 2px;
-  block-size: 38px;
-  margin: 0 0 18px;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-block-end: 14px;
+  padding-block-end: 8px;
   border-block-end: 1px solid var(--mx-line);
-  overflow-x: auto;
 }
 
 [data-mx-page="activity"] .activity-tab {
   display: inline-flex;
   align-items: center;
-  block-size: 26px;
-  padding: 0 9px;
+  min-block-size: 32px;
+  padding: 0 11px;
   border: 0;
   border-radius: var(--orchestra-radius-sm);
   background: transparent;
@@ -33,6 +33,7 @@
 [data-mx-page="activity"] .activity-tab[aria-selected="true"] {
   background: var(--mx-soft);
   color: var(--mx-strong);
+  box-shadow: inset 0 -2px var(--mx-strong);
 }
 
 [data-mx-page="activity"] .activity-tab:focus-visible {
@@ -50,6 +51,24 @@
 
 [data-mx-page="activity"] .activity-section-heading .mx-note {
   margin: 0;
+}
+
+[data-mx-page="activity"] .activity-technical {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-sm);
+}
+
+[data-mx-page="activity"] .activity-coverage {
+  margin-block: 10px 16px;
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-sm);
+}
+
+[data-mx-page="activity"] .activity-coverage summary {
+  cursor: pointer;
 }
 
 [data-mx-page="activity"] .activity-table-scroll {
@@ -102,6 +121,28 @@
 
 [data-mx-page="activity"] .activity-table summary {
   cursor: pointer;
+}
+
+[data-mx-page="activity"] .activity-table details[open] {
+  max-inline-size: 36ch;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+[data-mx-page="activity"] .activity-member-reading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+[data-mx-page="activity"] .activity-table td.activity-footprint {
+  white-space: normal;
+  min-inline-size: 16ch;
+}
+
+[data-mx-page="activity"] .activity-footprint .mx-note {
+  display: block;
+  overflow-wrap: anywhere;
 }
 
 [data-mx-page="activity"] .activity-worktree-attempt {

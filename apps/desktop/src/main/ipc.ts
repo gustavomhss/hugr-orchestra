@@ -26,7 +26,7 @@ import {
 import type { UpdaterController } from "./updater-controller"
 import { isRendererOrigin, rendererDevUrl } from "./renderer-origin"
 import { createUpdaterSubscriptions } from "./updater-subscriptions"
-import { createDesktopDraftStore } from "./draft-store"
+import type { createDesktopDraftStore } from "./draft-store"
 import { registerJanitorIpcHandlers } from "./janitor-ipc"
 import { nativeT } from "./native-translations"
 import { registerAppDockIpcHandlers } from "./ipc-app-dock"
@@ -50,6 +50,7 @@ const pickedFiles = createPickedFileAuthorizations()
 type Deps = {
   liveLoop: LiveLoop
   liveRecovery: LiveRecoveryPort
+  createDraftStore?: typeof createDesktopDraftStore
   killSidecar: () => Promise<void> | void
   relaunch: () => void
   awaitInitialization: () => Promise<ServerReadyData>
@@ -96,18 +97,38 @@ export function registerIpcHandlers(deps: Deps) {
         defaultPath: filename,
       }),
   })
-  const drafts = createDesktopDraftStore(join(app.getPath("userData"), "drafts.sqlite"))
+  const draftFile = join(app.getPath("userData"), "drafts.sqlite")
+  type DraftStore = ReturnType<typeof createDesktopDraftStore>
+  const drafts = {
+    store: deps.createDraftStore?.(draftFile),
+    opening: undefined as Promise<DraftStore> | undefined,
+    disposed: false,
+  }
+  function withDraftStore<A>(use: (store: DraftStore) => A) {
+    if (drafts.disposed) throw new Error("Draft store is closed")
+    if (drafts.store) return use(drafts.store)
+    // On macOS, defer scanning drafts and pruning orphaned blobs until a window needs drafts.
+    const opening = drafts.opening ??= (async () => {
+      const { createDesktopDraftStore } = await import("./draft-store")
+      if (drafts.disposed) throw new Error("Draft store is closed")
+      const store = createDesktopDraftStore(draftFile)
+      drafts.store = store
+      return store
+    })().finally(() => { drafts.opening = undefined })
+    return opening.then(use)
+  }
   const updaterSubscriptions = createUpdaterSubscriptions()
   app.once("will-quit", updaterSubscriptions.clear)
   app.on("before-quit", () => {
     flushStoreWrites()
-    drafts.flush()
+    drafts.store?.flush()
   })
   app.once("will-quit", () => {
     flushStoreWrites()
-    drafts.close()
+    drafts.disposed = true
+    drafts.store?.close()
   })
-  app.on("browser-window-created", (_event, win) => win.on("session-end", () => drafts.flush()))
+  app.on("browser-window-created", (_event, win) => win.on("session-end", () => drafts.store?.flush()))
 
   handle("kill-sidecar", () => deps.killSidecar())
   handle("await-initialization", () => deps.awaitInitialization())
@@ -204,17 +225,17 @@ export function registerIpcHandlers(deps: Deps) {
     return Object.keys(store.store).length
   })
   registerJanitorIpcHandlers({ ipcMain, app, BrowserWindow, getStore })
-  handle("draft-get", (_event, key: string) => drafts.get(key))
-  handle("draft-set", (_event, key: string, value: string) => drafts.set(key, value))
-  handle("draft-delete", (_event, key: string) => drafts.set(key, null))
+  handle("draft-get", (_event, key: string) => withDraftStore((store) => store.get(key)))
+  handle("draft-set", (_event, key: string, value: string) => withDraftStore((store) => store.set(key, value)))
+  handle("draft-delete", (_event, key: string) => withDraftStore((store) => store.set(key, null)))
   handle("draft-blob-put", (_event, data: unknown) => {
     if (!types.isArrayBuffer(data)) throw new Error("Invalid draft blob")
-    return drafts.putBlob(new Uint8Array(data))
+    return withDraftStore((store) => store.putBlob(new Uint8Array(data)))
   })
-  handle("draft-blob-get", (_event, id: string) => {
-    const data = drafts.getBlob(id)
+  handle("draft-blob-get", (_event, id: string) => withDraftStore((store) => {
+    const data = store.getBlob(id)
     return data ? data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength) : null
-  })
+  }))
 
   handle(
     "open-directory-picker",
@@ -388,10 +409,3 @@ export function registerIpcHandlers(deps: Deps) {
   return appDockIpc
 }
 
-export function sendMenuCommand(win: BrowserWindow, id: string) {
-  win.webContents.send("menu-command", id)
-}
-
-export function sendDeepLinks(win: BrowserWindow, urls: string[]) {
-  win.webContents.send("deep-link", urls)
-}

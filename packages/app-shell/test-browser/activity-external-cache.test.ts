@@ -28,6 +28,144 @@ const read = (line: Element) => {
   return button
 }
 
+test("Monitor keeps a separate filter for each tab and tab navigation only reads cached data", async () => {
+  const app = await mount()
+  const filter = () => app.host.querySelector<HTMLInputElement>('input[type="search"]')!
+  try {
+    app.filter("tree filter")
+    app.select("Cache")
+    expect(filter().value).toBe("")
+    expect(filter().getAttribute("aria-label")).toBe("Filter Cache")
+    ;(await app.call(0, "GET", cachePath)).respond(snapshot())
+    await until("unfiltered cache rows", () => !!row(app.panel(), alpha.name) && !!row(app.panel(), beta.name))
+    app.filter("alpha")
+    expect(row(app.panel(), beta.name)).toBeUndefined()
+
+    app.tabs().find((tab) => text(tab) === "Cache")!.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Home", bubbles: true, cancelable: true }),
+    )
+    expect(filter().value).toBe("tree filter")
+    app.host.querySelector<HTMLButtonElement>(".mx-toolbar button")!.click()
+    expect(filter().value).toBe("")
+    expect(document.activeElement).toBe(filter())
+
+    app.select("Cache")
+    expect(filter().value).toBe("alpha")
+    ;(await app.call(1, "GET", cachePath)).respond(snapshot())
+    await until("second cached disk request", () => app.diskCalls.length === 2)
+    expect(app.diskCalls).toEqual(["GET /api/activity/disk", "GET /api/activity/disk"])
+  } finally {
+    app.dispose()
+  }
+})
+
+test("the empty Trees ledger measures the declared cache only on explicit request", async () => {
+  const app = await mount()
+  try {
+    const cacheAction = () => [...app.panel().querySelectorAll("button")].find((button) => text(button) === "Read cache usage")
+    await until("cache action on empty Trees", () => Boolean(cacheAction()))
+    expect(app.diskCalls).toEqual([])
+    app.filter("missing")
+    expect(cacheAction()).toBeUndefined()
+    app.filter("")
+    app.button("Read cache usage").click()
+    app.select("Cache")
+    expect(text(app.host.querySelector('[role="tab"][aria-selected="true"]')!)).toBe("Cache")
+    ;(await app.call(0, "GET", cachePath)).respond(snapshot({ records: [] }))
+    await until("declared cache reading", () => {
+      const line = row(app.panel(), "/fixture/orchestra-cache")
+      return !!line && column(line, "Logical") === "321 B"
+    })
+    expect(app.diskCalls).toEqual(["POST /api/activity/disk/cache/read"])
+
+    app.select("Temporary")
+    await until("cached Temporary request", () => app.diskCalls.length === 2)
+    app.select("Cache")
+    ;(await app.call(1, "GET", cachePath)).respond(snapshot({ records: [] }))
+    await until("cached Cache request", () => app.diskCalls.length === 3)
+    expect(app.diskCalls.slice(1)).toEqual(["GET /api/activity/disk", "GET /api/activity/disk"])
+  } finally {
+    app.dispose()
+  }
+})
+
+test("changing servers retires the old disk read and requests only the new server's cache", async () => {
+  const app = await mount()
+  const makeDisk = (name: string) => ({
+    instanceID: name,
+    readAt: 3_000,
+    source: "node.fs.lstat",
+    roots: [{ id: "cache", path: "/fixture/" + name }],
+  })
+  try {
+    await until("manual Cache reading shortcut", () => text(app.panel()).includes("Read cache usage"))
+    app.holdDisk()
+    app.button("Read cache usage").click()
+    await until("first server disk POST", () => app.pendingDisk.length === 1)
+    ;(await app.call(0, "GET", cachePath)).respond(snapshot({ records: [] }))
+    app.switchServer("second")
+    await until("second server cached disk GET", () => app.pendingDisk.length === 2)
+    const [oldRead, currentRead] = app.pendingDisk
+    expect(oldRead!.request.signal.aborted).toBe(true)
+    expect(oldRead!.url.hostname).toBe("first.test")
+    expect(currentRead!.url.hostname).toBe("second.test")
+    expect(app.diskCalls).toEqual(["POST /api/activity/disk/cache/read", "GET /api/activity/disk"])
+    currentRead!.respond(makeDisk("current-cache"))
+    oldRead!.respond(makeDisk("retired-cache"))
+    ;(await app.call(1, "GET", cachePath)).respond(snapshot({ records: [] }))
+    await until("current server root", () => !!row(app.panel(), "current-cache"))
+    expect(row(app.panel(), "retired-cache")).toBeUndefined()
+  } finally {
+    app.dispose()
+  }
+})
+
+test("partial declared cache readings show observed bytes in the table and preserve the complete total", async () => {
+  const app = await mount()
+  const path = "/fixture/orchestra-cache"
+  const root = { id: "cache", path } as const
+  const attempt = {
+    state: "partial", startedAt: 2_500, sampledAt: 3_000, observedBytes: 64,
+    entries: 3, issueCount: 1, issues: [{ path, reason: "limit" }],
+  } as const
+  const declared = () => row(app.panel(), path)
+  try {
+    app.setCacheRoot({ ...root, attempt })
+    await until("cache action on empty Trees", () => text(app.panel()).includes("Read cache usage"))
+    app.button("Read cache usage").click()
+    ;(await app.call(0, "GET", cachePath)).respond(snapshot({ records: [] }))
+    await until("first partial value in State", () => {
+      const line = declared()
+      return !!line && column(line, "State") === "Partial · Observed bytes 64 B · Entries 3"
+    })
+    expect(column(declared()!, "Logical")).toBe("unread")
+
+    const logical = { bytes: 321, sampledAt: 3_000 }
+    app.setCacheRoot({ ...root, logical, attempt: {
+      ...attempt, state: "complete", observedBytes: 321, entries: 8, issueCount: 0, issues: [],
+    } })
+    const readDisk = app.button("Read disk usage")
+    await until("declared cache ready for a retry", () => !readDisk.disabled)
+    readDisk.click()
+    await until("complete total before partial retry", () => {
+      const line = declared()
+      return !!line && column(line, "Logical") === "321 B" && column(line, "State") === "walk complete"
+    })
+
+    app.setCacheRoot({ ...root, logical, attempt: { ...attempt, observedBytes: 128, entries: 5 } })
+    await until("declared cache ready for the partial retry", () => !readDisk.disabled)
+    readDisk.click()
+    await until("retry shows observed bytes and previous complete total", () => {
+      const line = declared()
+      return !!line && column(line, "Logical") === "321 B" &&
+        column(line, "State") === "Partial · Observed bytes 128 B · Entries 5"
+    })
+    expect(app.diskCalls).toEqual(Array(3).fill("POST /api/activity/disk/cache/read"))
+  } finally {
+    app.dispose()
+  }
+})
+
 test("Cache reports unavailable external cache inventory on entry", async () => {
   const app = await mount()
   try {

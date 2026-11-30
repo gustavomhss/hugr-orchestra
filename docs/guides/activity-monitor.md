@@ -1,6 +1,6 @@
 # Activity monitor
 
-Open **Extensions → Monitor**. The page belongs to the selected server and opens without choosing a project.
+In the Orchestra window, open **Extensions → Monitor**. The page belongs to the selected server and opens in **Trees**, even when no project is selected. Each other tab loads when you select it. Every tab keeps its own filter while the page is open. The arrow keys, Home, and End move between tabs.
 
 **Worktrees** reads that server’s registered Git project directories. Only entries
 recorded with the `git_worktree` strategy appear. It lists paths and project IDs;
@@ -69,9 +69,13 @@ Select **Read use proof** on a registered worktree to run the available check fo
 
 **Trees** reads the ledger of pipe processes observed through this server process’s Omni spawner since startup. It refreshes the ledger and host CPU reading every two seconds while visible, without querying OS process membership. The initial inventory does not include processes already running before this server started, native collection calls, terminals or desktop processes.
 
+If the first snapshot has no CPU percentage, Trees requests one more snapshot after a short sampling interval. This can display host CPU while the process ledger is still empty.
+
+When the ledger is empty, **Read cache usage** opens Cache and measures the selected server’s declared Orchestra cache directory. Opening Cache through its tab still shows the last reading until you explicitly request a new one.
+
 On Linux Desktop, an owned sidecar with the protected custody service and an isolated executable profile can offer **Stop matching isolated trees…** for a nonempty name filter. The action covers the current sidecar's isolated cohort. A native confirmation shows which members will stop and which will keep running. Cancel leaves both groups running. The action requires a current sidecar and a live custody service. If Omni cannot confirm an exit, Trees reports an uncertain outcome.
 
-Each row shows the executable, recorded owner when available, observed state, root PID, member count and reading age. Expand the executable and select **Read members** to request the PIDs and names from the supervisor. This is an explicit OS inventory query; automatic refresh keeps its last result and age. Membership comes from the supervisor. The monitor uses the binding's observation request, whose timeout leaves the supervisor running. An empty sample can be refreshed while its observation handle is available. Root exit alone does not mean the tree is gone. After root exit, a reading with live members reports **alive**. An empty sample leaves the state **unknown** because the observation does not confirm that the supervisor retired the tree.
+The compact table shows the process, observed state, recorded owner when known, members and footprint. Select **Technical columns** to see the root PID, tree ID, memory-ceiling evidence and sample age. **What Trees covers** explains the data sources and their limits. Select **Read members** in the row to open its details and request the PIDs and names from the supervisor. This is an explicit OS inventory query; automatic refresh keeps its last result and age. Membership comes from the supervisor. The monitor uses the binding's observation request, whose timeout leaves the supervisor running. An empty sample can be refreshed while its observation handle is available. Root exit alone does not mean the tree is gone. After root exit, a reading with live members reports **alive**. An empty sample leaves the state **unknown** because the observation does not confirm that the supervisor retired the tree.
 
 Expanding a row shows **Hypothesis: insufficient** and **Reachability: unread** while these measurements are unavailable. Expanding alone does not read members; use **Read members** for that explicit request.
 
@@ -210,16 +214,16 @@ These counters are the operating system values returned by [Node’s `os.cpus()`
 
 ## Cache, Temporary and Logs
 
-These tabs list the server's declared Orchestra cache directory, temporary directory (`os.tmpdir()/orchestra`, never the whole system temporary directory) and log directory. Opening a tab reads cached metadata only. Select **Read disk usage** to start a bounded metadata walk of that named root. The API accepts the three root identifiers, not an arbitrary path. Both cached reads and explicit measurements require server authentication.
+These tabs list the server's declared Orchestra cache directory, temporary directory (`os.tmpdir()/orchestra`, never the whole system temporary directory) and log directory. Opening a tab reads cached metadata only. Switching servers retires the previous reading and opens the new server’s cached directory information. Select **Read disk usage** to start a bounded metadata walk of that named root. The API accepts the three root identifiers, not an arbitrary path. Both cached reads and explicit measurements require server authentication.
 
 Each walk admits up to 10,000 entries, depth 64 and a cooperative two-second budget. Filesystem calls can take longer; the walk checks elapsed time between operations and marks an exceeded budget as partial. Symbolic links, unsupported entries, failures, detected path changes and numeric overflow leave explicit unread scopes. The details list the first 32 scopes and the full issue count. A limit recorded at the root covers all descendants the walk could not finish.
 
-**Logical** holds only the last complete sum of regular-file lengths per path; hardlink paths each contribute their length. Empty, successfully read directories can produce zero. A partial retry shows its observed bytes separately and preserves the prior complete value with its original age. Before any complete reading, Logical and Age remain **unread**. These are metadata reading windows, not atomic filesystem snapshots or cleanup proofs. Changes racing metadata calls cannot be treated as a stable file identity for an action.
+**Logical** holds only the last complete sum of regular-file lengths per path; hardlink paths each contribute their length. Empty, successfully read directories can produce zero. A partial read shows its observed bytes and entry count in the **State** column and preserves the prior complete value with its original age. Before any complete reading, Logical and Age remain **unread**. These are metadata reading windows, not atomic filesystem snapshots or cleanup proofs. Changes racing metadata calls cannot be treated as a stable file identity for an action.
 
 Owner stays empty, Unique stays **not collapsed** and Use check stays **unproved**. These measurements do not establish allocated, unique or reclaimable space. They do not cover external caches, unregistered roots or other temporary files, and do not offer cleanup. The memory ceiling does not see these paths.
 
 ### External caches
 
-Set `ORCHESTRA_ACTIVITY_EXTERNAL_CACHES` on the server host before launching Orchestra to declare up to 16 local cache directories. Use a JSON array with a `name` and an absolute `directory` per entry. For example, `[{"name":"Build cache","directory":"/srv/tooling/build-cache"}]` declares one dedicated cache directory. An unset or invalid declaration shows the external inventory as unavailable. Use `[]` to declare an empty inventory.
+Set `ORCHESTRA_ACTIVITY_EXTERNAL_CACHES` on the server host before launching Orchestra to declare up to 16 local cache directories. Use a JSON array with a `name` and an absolute `directory` per entry. For example, `[{"name":"Build cache","directory":"/srv/tooling/build-cache"}]` declares one dedicated cache directory. An unset or invalid declaration shows that the server needs a valid external cache configuration. Use `[]` to declare an empty inventory.
 
 The Cache tab shows each declared name with an unread size until you select **Read disk usage** for that cache. Each reading measures only the selected directory. A partial attempt preserves the last complete logical size and its original age. Unique space is uncollapsed, and use remains unproved.
