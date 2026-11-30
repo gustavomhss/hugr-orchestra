@@ -63,9 +63,8 @@ export default function AtlasOverviewView(props: AtlasViewProps) {
               </AtlasLink>
             </Show>
           </div>
-          <GenesisKnowledgeStatus fallback={
-            <h1><Rich text={language.t("orchestra.atlas.overview.hero.title", { count: num(stats().facts) })} /></h1>
-          } />
+          <h1><Rich text={language.t("orchestra.atlas.overview.hero.title", { count: num(stats().facts) })} /></h1>
+          <GenesisKnowledgeStatus />
           <p>
             <Rich
               text={language.t("orchestra.atlas.overview.hero.lead", { fresh: num(stats().fresh), drifted: num(stats().drifted) })}

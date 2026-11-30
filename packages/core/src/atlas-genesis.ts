@@ -1,6 +1,6 @@
 import { realpath } from "node:fs/promises"
 import { basename, isAbsolute } from "node:path"
-import { readGenesisKnowledge } from "@orchestra/atlas-boundary/genesis-knowledge"
+import { readGenesisJSON, readGenesisKnowledge } from "@orchestra/atlas-boundary/genesis-knowledge"
 import {
   AtlasGenesisDigest,
   AtlasGenesisScope,
@@ -41,7 +41,7 @@ const decodeGeneration = Schema.decodeUnknownEffect(Schema.fromJsonString(Genera
 const configurationForProject = Effect.fn("Atlas.genesisConfiguration")(function* (project: string) {
   const configurationFile = Flag.ORCHESTRA_ATLAS_GENESIS_CONFIG
   if (!configurationFile || !isAbsolute(configurationFile)) return undefined
-  const raw = yield* Effect.promise(() => Bun.file(configurationFile).json().catch(() => undefined))
+  const raw = yield* Effect.promise(() => readGenesisJSON(configurationFile, 64 * 1024).catch(() => undefined))
   const candidate = Option.getOrUndefined(decodeProject(raw))
   if (!candidate) return undefined
   const configuredProject = yield* Effect.promise(() => realpath(candidate.project).catch(() => undefined))
@@ -101,7 +101,7 @@ export const readAtlasGenesisKnowledge = Effect.fn("Atlas.genesisKnowledge")(fun
   const configuration = yield* configurationForProject(project)
   if (!configuration) return { kind: "not-configured" }
 
-  const request = yield* Effect.tryPromise(() => Bun.file(configuration.request).json()).pipe(
+  const request = yield* Effect.tryPromise(() => readGenesisJSON(configuration.request, 8 * 1024 * 1024)).pipe(
     Effect.flatMap(decodeRequest),
     Effect.mapError(() => new Unavailable({ message: "Invalid Genesis generation request" })),
   )

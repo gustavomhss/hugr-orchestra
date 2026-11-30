@@ -37,5 +37,7 @@ export declare function readGenesisKnowledge(scopes: readonly Scope[], mounts: r
 	gaps: string[];
 	text: string;
 }[]>;
+/** Read a regular local Genesis file without following the final symlink or reading past its byte limit. */
+export declare function readGenesisJSON(path: string, maxBytes: number): Promise<unknown>;
 
 export {};

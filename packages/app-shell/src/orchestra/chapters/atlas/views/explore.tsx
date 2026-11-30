@@ -8,7 +8,7 @@ import { Btn, FactRow, Seven } from "../kit/controls"
 import { num, seatName } from "../kit/format"
 import { AtlasLink, Rich } from "../kit/text"
 import { openAtlasSheet } from "../sheets/state"
-import { GenesisKnowledgeResults } from "./genesis-knowledge"
+import { GenesisKnowledgeNotice, GenesisKnowledgeResults } from "./genesis-knowledge"
 import { ExploreMap } from "./explore-map"
 import { ExploreGraph } from "./explore-graph"
 import { EXPLORE_GROUPS, shortUnit, sortUnits, toSort } from "./explore-units"
@@ -106,6 +106,7 @@ export default function AtlasExploreView(props: AtlasViewProps) {
           <kbd>/</kbd>
         </label>
       </div>
+      <GenesisKnowledgeNotice />
       <GenesisKnowledgeResults query={text()} />
       <Show
         when={text()}

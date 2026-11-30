@@ -51,14 +51,19 @@ export default function AtlasPage(props: ChapterPageProps) {
     directory: props.directory,
     transport,
   })
-  const genesisRead = new AbortController()
-  onCleanup(() => genesisRead.abort())
-  const [genesisKnowledge, { refetch: refetchGenesis }] = createResource(async () => {
+  const genesisRead = { current: undefined as AbortController | undefined }
+  onCleanup(() => genesisRead.current?.abort())
+  const canReadGenesis = () => !!controller.state.snapshot || controller.state.empty
+  const [genesisKnowledge, { refetch: refetchGenesis }] = createResource(canReadGenesis, async () => {
+    genesisRead.current?.abort()
+    const request = new AbortController()
+    genesisRead.current = request
     try {
-      return await transport.genesisKnowledge(genesisRead.signal)
+      return await transport.genesisKnowledge(request.signal)
     } catch (error) {
-      if (genesisRead.signal.aborted || (error instanceof AtlasAPIError && error.reason === "unsupported"))
+      if (request.signal.aborted || (error instanceof AtlasAPIError && error.reason === "unsupported"))
         return { kind: "not-configured" } as const
+      console.error("Genesis knowledge could not be verified", error)
       return { kind: "unavailable" } as const
     }
   })
@@ -66,7 +71,7 @@ export default function AtlasPage(props: ChapterPageProps) {
   onCleanup(() => setCrumbTrail([]))
   // D6: refetch on window focus, at most once a minute.
   const refreshGenesis = () => {
-    if (!genesisKnowledge.loading) void refetchGenesis()
+    if (canReadGenesis()) void refetchGenesis()
   }
   const genesisRefresh = { checkedAt: Date.now() }
   makeEventListener(window, "focus", () => {
@@ -185,7 +190,7 @@ export default function AtlasPage(props: ChapterPageProps) {
             </Match>
             <Match when={
               controller.state.empty && (route().view === "overview" || route().view === "explore") &&
-              !genesisKnowledge.loading && genesisKnowledge()?.kind === "knowledge"
+              (genesisKnowledge.loading || genesisKnowledge()?.kind === "unavailable" || genesisKnowledge()?.kind === "knowledge")
             }>
               <GenesisKnowledgeOnly />
             </Match>

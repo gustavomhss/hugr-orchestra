@@ -1,8 +1,8 @@
 import { expect, test } from "bun:test"
-import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises"
+import { mkdtemp, mkdir, rm, truncate, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { dirname, join } from "node:path"
-import { readGenesisKnowledge } from "../src/generated/genesis-knowledge.js"
+import { readGenesisJSON, readGenesisKnowledge } from "../src/generated/genesis-knowledge.js"
 import fixture from "./fixtures/genesis-knowledge.json"
 
 test("reads native reviewer bindings and refuses a replaced body at the approved address", async () => {
@@ -32,6 +32,19 @@ test("reads native reviewer bindings and refuses a replaced body at the approved
 
     await writeObject(fixture.body, { kind: "ownership-body", bytes: [65] })
     await expect(readGenesisKnowledge([fixture.scope], mounts)).rejects.toThrow("Genesis CAS identity mismatch")
+  } finally {
+    await rm(root, { recursive: true, force: true })
+  }
+})
+
+test("reads regular Genesis requests and rejects a request above its byte limit", async () => {
+  const root = await mkdtemp(join(tmpdir(), "atlas-genesis-request-"))
+  const file = join(root, "request.json")
+  try {
+    await writeFile(file, JSON.stringify({ mounts: [] }))
+    await expect(readGenesisJSON(file, 8 * 1024 * 1024)).resolves.toEqual({ mounts: [] })
+    await truncate(file, 8 * 1024 * 1024 + 1)
+    await expect(readGenesisJSON(file, 8 * 1024 * 1024)).rejects.toThrow("Invalid Genesis file")
   } finally {
     await rm(root, { recursive: true, force: true })
   }

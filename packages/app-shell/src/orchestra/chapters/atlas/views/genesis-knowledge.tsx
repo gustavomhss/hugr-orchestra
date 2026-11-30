@@ -1,4 +1,4 @@
-import { createMemo, createSignal, For, Show, type JSX } from "solid-js"
+import { createMemo, createSignal, For, Show } from "solid-js"
 import { useLanguage } from "@/context/language"
 import { useAtlas } from "../atlas-context"
 import { atlasHref } from "../atlas-route"
@@ -6,29 +6,38 @@ import { Seven } from "../kit/controls"
 import { num } from "../kit/format"
 import { AtlasLink } from "../kit/text"
 
-export function GenesisKnowledgeStatus(props: { fallback: JSX.Element }) {
+export function GenesisKnowledgeStatus(props: { heading?: boolean } = {}) {
   const atlas = useAtlas()
   const language = useLanguage()
   const count = () => {
     const result = atlas.genesisKnowledge.loading ? undefined : atlas.genesisKnowledge()
     return result?.kind === "knowledge" ? result.documents.length : undefined
   }
+  const link = (total: number) => (
+    <AtlasLink href={atlasHref("explore")}>
+      {language.t("orchestra.atlas.genesis.knowledge.count", { count: num(total) })}
+    </AtlasLink>
+  )
   return (
     <>
-      <Show when={count()} fallback={props.fallback}>
-        {(total) => (
-          <h1>
-            <AtlasLink href={atlasHref("explore")}>
-              {language.t("orchestra.atlas.genesis.knowledge.count", { count: num(total()) })}
-            </AtlasLink>
-          </h1>
-        )}
+      <Show when={count()}>
+        {(total) => <Show when={props.heading} fallback={<p>{link(total())}</p>}><h1>{link(total())}</h1></Show>}
       </Show>
+      <GenesisKnowledgeNotice />
+    </>
+  )
+}
+
+export function GenesisKnowledgeNotice() {
+  const atlas = useAtlas()
+  const language = useLanguage()
+  return (
+    <>
       <Show when={atlas.genesisKnowledge.loading}>
         <p role="status">{language.t("orchestra.atlas.genesis.knowledge.loading")}</p>
       </Show>
       <Show when={!atlas.genesisKnowledge.loading && atlas.genesisKnowledge()?.kind === "unavailable"}>
-        <p role="status">{language.t("orchestra.atlas.genesis.knowledge.unavailable")}</p>
+        <p role="alert">{language.t("orchestra.atlas.genesis.knowledge.unavailable")}</p>
       </Show>
     </>
   )
@@ -65,13 +74,13 @@ export function GenesisKnowledgeResults(props: { query: string }) {
                     <div class="at-reasoning" style={{ "overflow-wrap": "anywhere" }}>
                       <h4>{language.t("orchestra.atlas.genesis.knowledge.origin")}</h4>
                       <dl>
-                        <dt>Genesis ROOT</dt><dd><code>{active.generation}</code></dd>
-                        <dt>Scope · L{document.layer}</dt><dd><code>{document.scope}</code></dd>
-                        <dt>Manifest</dt><dd><code>{document.manifest}</code></dd>
-                        <dt>Artifact</dt><dd><code>{document.artifact}</code></dd>
-                        <dt>Result</dt><dd><code>{document.result}</code></dd>
-                        <dt>Body</dt><dd><code>{document.body}</code></dd>
-                        <dt>Receipt</dt><dd><code>{document.receipt}</code></dd>
+                        <dt>{language.t("orchestra.atlas.genesis.knowledge.root")}</dt><dd><code>{active.generation}</code></dd>
+                        <dt>{language.t("orchestra.atlas.genesis.knowledge.scope", { layer: document.layer })}</dt><dd><code>{document.scope}</code></dd>
+                        <dt>{language.t("orchestra.atlas.genesis.knowledge.manifest")}</dt><dd><code>{document.manifest}</code></dd>
+                        <dt>{language.t("orchestra.atlas.genesis.knowledge.artifact")}</dt><dd><code>{document.artifact}</code></dd>
+                        <dt>{language.t("orchestra.atlas.genesis.knowledge.result")}</dt><dd><code>{document.result}</code></dd>
+                        <dt>{language.t("orchestra.atlas.genesis.knowledge.body")}</dt><dd><code>{document.body}</code></dd>
+                        <dt>{language.t("orchestra.atlas.genesis.knowledge.receipt")}</dt><dd><code>{document.receipt}</code></dd>
                         <dt>{language.t("orchestra.atlas.genesis.knowledge.reviews")}</dt>
                         <dd>
                           <For each={document.reviews}>
@@ -118,7 +127,7 @@ export function GenesisKnowledgeOnly() {
   const query = () => atlas.route().query.q ?? ""
   return (
     <div class="at-page wide">
-      <Show when={atlas.route().view === "explore"} fallback={<GenesisKnowledgeStatus fallback={null} />}>
+      <Show when={atlas.route().view === "explore"} fallback={<GenesisKnowledgeStatus heading />}>
         <h1>{language.t("orchestra.atlas.explore.title")}</h1>
         <label class="at-search">
           <input
@@ -129,6 +138,7 @@ export function GenesisKnowledgeOnly() {
             onInput={(event) => atlas.setQuery({ q: event.currentTarget.value }, true)}
           />
         </label>
+        <GenesisKnowledgeNotice />
         <GenesisKnowledgeResults query={query().trim().toLowerCase()} />
       </Show>
     </div>

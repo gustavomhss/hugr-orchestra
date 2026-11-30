@@ -75,15 +75,22 @@ export async function readGenesisKnowledge(scopes: readonly Scope[], mounts: rea
 async function readObject<T>(cas: string, hash: string): Promise<T> {
   if (!digest.test(hash)) throw new Error("Invalid Genesis CAS identity")
   const path = join(cas, hash.slice(0, 2), hash)
+  if (!isContainedIn(cas, path)) throw new Error("Invalid Genesis CAS path")
+  const value = await readGenesisJSON(path, maxCasBytes) as Parameters<typeof id>[0]
+  if (id(value) !== hash) throw new Error("Genesis CAS identity mismatch")
+  return value as T
+}
+
+/** Read a regular local Genesis file without following the final symlink or reading past its byte limit. */
+export async function readGenesisJSON(path: string, maxBytes: number): Promise<unknown> {
   const before = await lstat(path)
-  if (!before.isFile() || before.size > maxCasBytes || !isContainedIn(cas, path))
-    throw new Error("Invalid Genesis CAS file")
+  if (!before.isFile() || before.size > maxBytes) throw new Error("Invalid Genesis file")
   const flags = constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0) | (constants.O_NONBLOCK ?? 0)
   const file = await open(path, flags)
   try {
     const metadata = await file.stat()
     if (!metadata.isFile() || metadata.size !== before.size || metadata.ino !== before.ino || metadata.dev !== before.dev)
-      throw new Error("Genesis CAS file changed")
+      throw new Error("Genesis file changed")
     // Read at most the measured size plus one byte, even if the file grows after stat.
     const bytes = Buffer.alloc(metadata.size + 1)
     let length = 0
@@ -92,10 +99,8 @@ async function readObject<T>(cas: string, hash: string): Promise<T> {
       if (!bytesRead) break
       length += bytesRead
     }
-    if (length !== metadata.size) throw new Error("Genesis CAS file changed")
-    const value = JSON.parse(decoder.decode(bytes.subarray(0, length))) as Parameters<typeof id>[0]
-    if (id(value) !== hash) throw new Error("Genesis CAS identity mismatch")
-    return value as T
+    if (length !== metadata.size) throw new Error("Genesis file changed")
+    return JSON.parse(decoder.decode(bytes.subarray(0, length))) as unknown
   } finally {
     await file.close()
   }
