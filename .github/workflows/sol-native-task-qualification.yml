@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: cfd501ffedf00733e1e1cd58e0f3a4b4241b6844
+          ref: 86ac4403fb2ce0afe41d6e5730936240f1c44ecb
           fetch-depth: 0
           persist-credentials: false
       - uses: ./.github/actions/setup-bun
@@ -38,8 +38,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = cfd501ffedf00733e1e1cd58e0f3a4b4241b6844
-          test "$(git rev-parse 'HEAD^{tree}')" = 3b98eb388d5fab647bb0fe3ae326604623da04eb
+          test "$(git rev-parse HEAD)" = 86ac4403fb2ce0afe41d6e5730936240f1c44ecb
+          test "$(git rev-parse 'HEAD^{tree}')" = 9fe80f751fb206488ed9bfcffe5b0e201d63461c
           test -z "$(git status --porcelain --untracked-files=all)"
           job=$(gh api "/repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" |
             jq -er --arg runner "$RUNNER_NAME" '[.jobs[] | select(.runner_name==$runner and .runner_group_name=="GitHub Actions" and .name=="qualify" and .status=="in_progress" and (.labels|index("ubuntu-24.04")))] | select(length==1) | .[0].id')
@@ -68,8 +68,8 @@ jobs:
           git=lambda *args:subprocess.check_output(['git',*args])
           head=git('rev-parse','HEAD').decode().strip()
           tree=git('rev-parse','HEAD^{tree}').decode().strip()
-          assert head=='cfd501ffedf00733e1e1cd58e0f3a4b4241b6844'
-          assert tree=='3b98eb388d5fab647bb0fe3ae326604623da04eb'
+          assert head=='86ac4403fb2ce0afe41d6e5730936240f1c44ecb'
+          assert tree=='9fe80f751fb206488ed9bfcffe5b0e201d63461c'
           assert not git('status','--porcelain','--untracked-files=all')
           entries=git('ls-tree','-r','-z','HEAD')
           count=total=0
@@ -116,6 +116,15 @@ jobs:
           PYTHON
           git fetch --no-tags origin 57357a6a666579984e53fa273b1cd19fc39737be
           bash modules/maestro/coordination/test/fixture/verify-sol-materialization-case.sh "$manifest" 57357a6a666579984e53fa273b1cd19fc39737be
+      - name: Reject missing materialization receipt controls
+        run: bash modules/maestro/coordination/test/fixture/verify-sol-materialization-receipt-control.sh
+      - name: Refuse raw original-file drift before opening either store
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin 0cb3db52377ed5f05a3de5ac66648db95347e06a
+          bash modules/maestro/coordination/test/fixture/verify-sol-materialization-raw-blobs.sh "$PWD" "$SOL_RUNTIME_PIN" "$PWD" 0cb3db52377ed5f05a3de5ac66648db95347e06a 7641b0075e234c2d7f3713d7675e675dfc8edf38 evt_maestro_plan_revision_cf547db2af933c50b38581252c9d40d429090e0a36f65a1d8b7a5c161c836daf ses_ddcdd167effe1eV28PIu3oGtEJ
+        env:
+          SOL_RUNTIME_PIN: 86ac4403fb2ce0afe41d6e5730936240f1c44ecb
       - name: Verify exact diagnostic script on original baseline
         shell: bash
         run: |
@@ -154,7 +163,7 @@ jobs:
           '
           test_status=0
           bun test ./test/v2-workflow-hosted-resume.test.ts --timeout 150000 || test_status=1
-          bun test ./test/v2-workflow-approval-hosted.test.ts ./test/v2-workflow-approval-authority.test.ts ./test/v2-atlas-closure.test.ts ./test/v2-workflow-code-review-request.test.ts ./test/lucy-governed-round.test.ts ./test/v2-hosted-plan-proof.test.ts --timeout 150000 || test_status=1
+          bun test ./test/v2-workflow-catalog.test.ts ./test/v2-workflow-receipt-custody.test.ts ./test/v2-workflow-approval-hosted.test.ts ./test/v2-workflow-approval-authority.test.ts ./test/v2-atlas-closure.test.ts ./test/v2-workflow-code-review-request.test.ts ./test/lucy-governed-round.test.ts ./test/v2-hosted-plan-proof.test.ts --timeout 150000 || test_status=1
           cd ../../relay
           bun test ./test/arm-guarantees.test.ts --timeout 150000 || test_status=1
           exit "$test_status"
