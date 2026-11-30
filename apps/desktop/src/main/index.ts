@@ -12,8 +12,11 @@ import { Cause, Deferred, Effect, Exit, Fiber } from "effect"
 import type { ServerReadyData } from "../preload/types"
 import { checkAppExists, resolveAppPath } from "./apps"
 import { CHANNEL } from "./constants"
+import { handleDockRPC } from "./app-dock-rpc"
+import { LinuxWorkspaceRPC } from "./linux-workspace-rpc"
 import { forwardInitializationFailure } from "./initialization"
 import { cleanupOldLogs, exportDebugLogs, initCrashReporter, initLogging, startNetLog, write as writeLog } from "./logging"
+import { createMenu } from "./menu"
 import {
   confirmFirstLaunchOnboarding,
   initializeOldLayoutEligibility,
@@ -28,6 +31,20 @@ import {
   sidecarLaunchEnv,
 } from "./server"
 import { revealWindow, safeWebContentsURL } from "./window-state"
+import {
+  flushWindows,
+  getLastFocusedWindow,
+  isMainWindow,
+  registerRendererProtocol,
+  sendDeepLinks,
+  sendMenuCommand,
+  setRelaunchHandler,
+  setAppQuitting,
+  setBackgroundColor,
+  setDockIcon,
+  restoreMainWindows,
+} from "./windows"
+import { registerWslIpcHandlers } from "./wsl/ipc"
 import { cleanupStoreFiles } from "./store-cleanup"
 import { resolveOwnedCli, startBackgroundCli } from "./background-cli"
 import { sidecarMode, startOwnedServe } from "./owned-serve"
@@ -67,11 +84,11 @@ let logger: ReturnType<typeof initLogging>
 let server: { stop: () => Promise<void> } | null = null
 // Every caller of killSidecar awaits the same stop, so none returns while the server still holds its port and database.
 let stopping: Promise<void> | undefined
-const startup = { windowsRestored: false, windows: undefined as typeof import("./windows") | undefined }
+const startup = { windowsRestored: false }
 
 const deepLinks = createDeepLinkDelivery(process.argv, (target, urls) => {
   const win = BrowserWindow.getAllWindows().find((window) => window.webContents.id === target)
-  if (win && !win.isDestroyed()) startup.windows?.sendDeepLinks(win, urls)
+  if (win && !win.isDestroyed()) sendDeepLinks(win, urls)
 })
 
 function useEnvProxy() {
@@ -93,7 +110,7 @@ function useSystemCertificates() {
 
 function emitDeepLinks(urls: string[]) {
   if (urls.length === 0) return
-  const win = startup.windows?.getLastFocusedWindow()
+  const win = getLastFocusedWindow()
   deepLinks.enqueue(urls, win?.webContents.id)
 }
 
@@ -218,7 +235,7 @@ const main = Effect.gen(function* () {
   }
   // Every quit path lets the windows save unsaved work (at most 3 s) before the sidecars stop.
   const relaunch = () => {
-    startup.windows?.setAppQuitting()
+    setAppQuitting()
     app.relaunch()
     app.quit()
   }
@@ -255,14 +272,12 @@ const main = Effect.gen(function* () {
       logger.log("deep link received via second-instance", { urls })
       emitDeepLinks(urls)
     }
-    const windows = startup.windows
-    if (!windows) return
-    const win = windows.getLastFocusedWindow() ?? BrowserWindow.getAllWindows().find(windows.isMainWindow)
+    const win = getLastFocusedWindow() ?? BrowserWindow.getAllWindows().find(isMainWindow)
     if (win) return revealWindow(win)
     // macOS keeps running with no window; reopen one so the launch (and any
     // queued deep link) lands somewhere. Before startup restores its windows,
     // startup will open them itself.
-    if (startup.windowsRestored) windows.restoreMainWindows()
+    if (startup.windowsRestored) restoreMainWindows()
   })
 
   app.on("open-url", (event: Event, url: string) => {
@@ -279,7 +294,7 @@ const main = Effect.gen(function* () {
   })
 
   app.on("before-quit", (event) => {
-    startup.windows?.setAppQuitting()
+    setAppQuitting()
     if (shutdown.done) return
     event.preventDefault()
     if (shutdown.promise) return
@@ -287,7 +302,6 @@ const main = Effect.gen(function* () {
     shutdown.promise = completed.promise
     const acquisitions = shutdown.startup.close()
       .catch((error: unknown) => logger.error("desktop startup cleanup failed", error))
-    const flushWindows = () => startup.windows?.flushWindows() ?? Promise.resolve()
     const stopping = shutdown.live?.shutdown(flushWindows) ?? Promise.resolve().then(flushWindows)
     void stopping
       .catch((error: unknown) => logger.error("failed to flush Live and windows", error))
@@ -310,7 +324,7 @@ const main = Effect.gen(function* () {
   })
 
   app.on("will-quit", () => {
-    startup.windows?.setAppQuitting()
+    setAppQuitting()
     void shutdown.live?.shutdown().catch((error: unknown) => logger.error("Live fallback shutdown failed", error))
     void stopSidecars()
   })
@@ -321,6 +335,10 @@ const main = Effect.gen(function* () {
 
   app.on("render-process-gone", (_event, webContents, details) => {
     writeLog("window", "app render process gone", { url: safeWebContentsURL(webContents), details }, "error")
+  })
+
+  setRelaunchHandler(() => {
+    relaunch()
   })
 
   for (const signal of ["SIGINT", "SIGTERM"] as const) {
@@ -343,10 +361,6 @@ const main = Effect.gen(function* () {
     shutdown.liveJobs.add(observed)
   }
   const dockReady = Promise.withResolvers<void>()
-  const dockRuntime: {
-    rpc?: typeof import("./app-dock-rpc")
-    workspace?: typeof import("./linux-workspace-rpc")
-  } = {}
   app.once("before-quit", () => dockReady.resolve())
 
   function acquireOwnedSidecar() {
@@ -367,11 +381,11 @@ const main = Effect.gen(function* () {
           onMessage: (message, reply) => {
             void dockReady.promise.then(() => {
               if (shutdown.promise) return
-              if (!dockRuntime.workspace?.LinuxWorkspaceRPC.handle(message, reply)) dockRuntime.rpc?.handleDockRPC(message, reply)
+              if (!LinuxWorkspaceRPC.handle(message, reply)) handleDockRPC(message, reply)
             }).catch((error: unknown) => logger.warn("failed to handle Dock startup message", error))
           },
           onClose: () =>
-            void dockRuntime.workspace?.LinuxWorkspaceRPC.close().catch(() => writeLog("utility", "linux access cleanup failed", {}, "warn")),
+            void LinuxWorkspaceRPC.close().catch(() => writeLog("utility", "linux access cleanup failed", {}, "warn")),
         }), (channel) => {
           shutdown.dock = channel
           if (traceDesktopStartup) logger.log("owned Dock channel ready")
@@ -443,11 +457,6 @@ const main = Effect.gen(function* () {
 
   const [
     ,
-    windowRuntime,
-    { createMenu },
-    appDockRPC,
-    linuxWorkspaceRPC,
-    { registerWslIpcHandlers },
     { default: contextMenu },
     { setupAutoUpdater, showUpdaterDialog },
     { registerActivityArmIpc },
@@ -460,11 +469,6 @@ const main = Effect.gen(function* () {
     { exportLiveRecovery },
   ] = yield* Effect.promise(() => Promise.all([
     nativeReady,
-    import("./windows"),
-    import("./menu"),
-    import("./app-dock-rpc"),
-    import("./linux-workspace-rpc"),
-    import("./wsl/ipc"),
     import("electron-context-menu"),
     import("./updater"),
     import("./activity-arm-ipc"),
@@ -477,14 +481,6 @@ const main = Effect.gen(function* () {
     import("./live-recovery-export"),
   ]))
   if (shutdown.promise) return
-  startup.windows = windowRuntime
-  dockRuntime.rpc = appDockRPC
-  dockRuntime.workspace = linuxWorkspaceRPC
-  const {
-    getLastFocusedWindow, isMainWindow, registerRendererProtocol, sendMenuCommand, setRelaunchHandler,
-    setBackgroundColor, setDockIcon, restoreMainWindows,
-  } = windowRuntime
-  setRelaunchHandler(relaunch)
 
   contextMenu({ showSaveImageAs: true, showLookUpSelection: false, showSearchWithGoogle: false })
   app.setAsDefaultProtocolClient("orchestra")
@@ -696,7 +692,7 @@ Effect.runFork(main).addObserver((exit) => {
   writeLog("main", "desktop startup failed", { reason }, "error")
   // A window is already up: the initialization deferred carries the failure to the renderer.
   // Quitting here races that screen and throws away a server the boot task can still restart.
-  if (startup.windows && BrowserWindow.getAllWindows().some(startup.windows.isMainWindow)) return
+  if (BrowserWindow.getAllWindows().some(isMainWindow)) return
   const failure = startupFailureDialog(reason, join(app.getPath("userData"), "logs"))
   dialog.showErrorBox(failure.title, failure.message)
   app.exit(1)
