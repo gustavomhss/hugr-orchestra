@@ -245,7 +245,8 @@ jobs:
                 if (message.method === "Network.requestWillBeSent" && message.params) {
                   const path = new URL(message.params.request.url).pathname
                   if (["GET", "POST"].includes(message.params.request.method) && path.startsWith("/api/activity/disk")) requests.push({ ...message.params, path })
-                  if (path.startsWith("/api/activity/") && path.endsWith("/inspection")) inspections.push(`${message.params.request.method} ${path}`)
+                  if (message.params.request.method !== "OPTIONS" && path.startsWith("/api/activity/") && path.endsWith("/inspection"))
+                    inspections.push(`${message.params.request.method} ${path}`)
                 }
               })
               async function send<T>(method: string, params: Record<string, unknown> = {}) {
