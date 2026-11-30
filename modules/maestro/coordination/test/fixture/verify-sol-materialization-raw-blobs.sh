@@ -89,16 +89,49 @@ Path(manifest).write_text(json.dumps(dict(
 )))
 PY
 
-refusal='The checkout does not contain the original file bytes'
-qualify_raw_blob() {
-  local name=$1 target=$2 unchanged=$3 expected=$4 other_blob=$5
-  local fixture=$scratch/$name checkout_status filtered filtered_default raw ordinary alternate_refusal_status
+require_pre_store_refusal() {
+  local name=$1 fixture=$2 candidate_manifest=$3 refusal=$4 status=0
   local authoring=$scratch/controls/missing-$name-authoring
   local native=$scratch/controls/missing-$name-native.sqlite
   local out=$scratch/controls/$name.stdout err=$scratch/controls/$name.stderr
+  # Canonical is masked inside the sandbox. Bind the original object directory at a different
+  # stable path rather than leaving this fixture's alternate pointing back into its own .git.
+  printf '%s\n' "$scratch/source-objects" > "$fixture/.git/objects/info/alternates"
+  [[ ! -e $authoring && ! -e $native ]]
+  "$bwrap_bin" --unshare-all --unshare-user --disable-userns --die-with-parent --new-session --cap-drop ALL \
+    --ro-bind / / --dev /dev --proc /proc --perms 1777 --tmpfs /dev/shm \
+    --ro-bind "$runtime" "$scratch/runtime" --ro-bind "$case_objects" "$scratch/source-objects" \
+    --ro-bind "$omni_addon" "$scratch/omni.node" --ro-bind "$omni_supervisor" "$scratch/omni-supervisor" \
+    --ro-bind "$bun_bin" "$scratch/bun" --bind "$scratch/controls" "$scratch/controls" \
+    --ro-bind "$fixture" "$canonical" --clearenv --setenv PATH /usr/bin:/bin \
+    --setenv HOME /dev/shm --setenv TMPDIR /dev/shm --setenv GIT_OPTIONAL_LOCKS 0 \
+    --setenv GITHUB_ACTIONS true --setenv RUNNER_OS Linux --setenv GITHUB_RUN_ID "$GITHUB_RUN_ID" \
+    --setenv GITHUB_RUN_ATTEMPT "$GITHUB_RUN_ATTEMPT" --setenv ORCHESTRA_REVIEW_CI_JOB_ID "$ORCHESTRA_REVIEW_CI_JOB_ID" \
+    --setenv ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER strict --setenv HUGR_OMNI_ADDON "$scratch/omni.node" \
+    --setenv HUGR_OMNI_SUPERVISOR "$scratch/omni-supervisor" \
+    --chdir "$scratch/runtime/modules/maestro/coordination" -- "$scratch/bun" --no-env-file "$scratch/runtime/$verifier" \
+    "$candidate_manifest" "$authoring" "$native" "$plan" "$session" > "$out" 2> "$err" || status=$?
+  printf '%s\n' "$case_objects" > "$fixture/.git/objects/info/alternates"
+  if [[ $status != 1 || -s $out ]] ||
+     ! grep -Eq "AssertionError( \\[ERR_ASSERTION\\])?: $refusal([[:space:]]|$)" "$err" ||
+     compgen -G "$scratch/controls/missing-$name-*" > /dev/null; then
+    sed -n '1,35p' "$err" >&2
+    fail "The installed verifier did not refuse $name before accessing either store."
+  fi
+}
+
+checkout_fixture() {
+  local fixture=$1
   read_git init -q "$fixture"
   printf '%s\n' "$case_objects" > "$fixture/.git/objects/info/alternates"
   verifier_git -C "$fixture" -c advice.detachedHead=false checkout --quiet --detach "$case_head"
+}
+
+qualify_raw_blob() {
+  local name=$1 target=$2 unchanged=$3 expected=$4 other_blob=$5
+  local fixture=$scratch/$name checkout_status filtered filtered_default raw ordinary original_pins_unchanged=false
+  local refusal=${6:-The checkout does not contain the original file bytes}
+  checkout_fixture "$fixture"
   for revision in HEAD "$guard"; do
     [[ $(read_git -C "$fixture" rev-parse --verify "$revision:$target") == "$expected" &&
       $(read_git -C "$fixture" rev-parse --verify "$revision:$unchanged") == "$other_blob" ]] ||
@@ -136,48 +169,88 @@ if b"\n" not in original or b"\r" in original or Path(sys.argv[1]).read_bytes() 
   [[ $ordinary == "$expected" && $filtered == "$expected" && $filtered_default == "$expected" && $raw != "$expected" &&
     $(read_git -C "$fixture" hash-object --no-filters -- "$unchanged") == "$other_blob" ]] ||
     fail "The control needs an isolated raw-only mismatch: $target"
-
-  # Canonical is masked inside the sandbox. Bind the original object directory at a different
-  # stable path rather than leaving this fixture's alternate pointing back into its own .git.
-  printf '%s\n' "$scratch/source-objects" > "$fixture/.git/objects/info/alternates"
-  [[ ! -e $authoring && ! -e $native ]]
-  alternate_refusal_status=0
-  "$bwrap_bin" --unshare-all --unshare-user --disable-userns --die-with-parent --new-session --cap-drop ALL \
-    --ro-bind / / --dev /dev --proc /proc --perms 1777 --tmpfs /dev/shm \
-    --ro-bind "$runtime" "$scratch/runtime" --ro-bind "$case_objects" "$scratch/source-objects" \
-    --ro-bind "$omni_addon" "$scratch/omni.node" --ro-bind "$omni_supervisor" "$scratch/omni-supervisor" \
-    --ro-bind "$bun_bin" "$scratch/bun" --bind "$scratch/controls" "$scratch/controls" \
-    --ro-bind "$fixture" "$canonical" --clearenv --setenv PATH /usr/bin:/bin \
-    --setenv HOME /dev/shm --setenv TMPDIR /dev/shm --setenv GIT_OPTIONAL_LOCKS 0 \
-    --setenv GITHUB_ACTIONS true --setenv RUNNER_OS Linux --setenv GITHUB_RUN_ID "$GITHUB_RUN_ID" \
-    --setenv GITHUB_RUN_ATTEMPT "$GITHUB_RUN_ATTEMPT" --setenv ORCHESTRA_REVIEW_CI_JOB_ID "$ORCHESTRA_REVIEW_CI_JOB_ID" \
-    --setenv ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER strict --setenv HUGR_OMNI_ADDON "$scratch/omni.node" \
-    --setenv HUGR_OMNI_SUPERVISOR "$scratch/omni-supervisor" \
-    --chdir "$scratch/runtime/modules/maestro/coordination" -- "$scratch/bun" --no-env-file "$scratch/runtime/$verifier" \
-    "$manifest" "$authoring" "$native" "$plan" "$session" > "$out" 2> "$err" || alternate_refusal_status=$?
-  if [[ $alternate_refusal_status != 1 || -s $out ]] ||
-     ! grep -Eq "AssertionError( \\[ERR_ASSERTION\\])?: $refusal([[:space:]]|$)" "$err" ||
-     compgen -G "$scratch/controls/missing-$name-*" > /dev/null; then
-    sed -n '1,35p' "$err" >&2
-    fail "The installed verifier did not refuse $target's raw blob before accessing either store."
+  if [[ $target != "$source" && $target != "$tests" ]]; then
+    [[ $(read_git -C "$fixture" hash-object --no-filters -- "$source") == "$source_blob" &&
+      $(read_git -C "$fixture" hash-object --no-filters -- "$tests") == "$test_blob" ]] ||
+      fail 'The unrelated content control must preserve both original files.'
+    original_pins_unchanged=true
   fi
-  python3 - "$scratch/controls/$name.json" "$target" "$expected" "$filtered" "$raw" "$refusal" <<'PY'
+
+  require_pre_store_refusal "$name" "$fixture" "$manifest" "$refusal"
+  python3 - "$scratch/controls/$name.json" "$target" "$expected" "$filtered" "$raw" "$refusal" "$original_pins_unchanged" <<'PY'
 import json, sys
 from pathlib import Path
 
-output, file, expected, filtered, raw, refusal = sys.argv[1:]
+output, file, expected, filtered, raw, refusal, original_pins_unchanged = sys.argv[1:]
 Path(output).write_text(json.dumps(dict(
     path=file, trackedBlob=expected, normalizedWorkingBlob=filtered, rawWorkingBlob=raw,
     gitCliStatusClean=True, verifierExit=1, verifierRefusal=refusal,
-    missingStoresUncreated=["authoring", "native"],
+    missingStoresUncreated=["authoring", "native"], originalPinsUnchanged=original_pins_unchanged == "true",
 )))
+PY
+}
+
+qualify_masked_blob() {
+  local flag=$1 tag=$2 fixture=$scratch/$1 file=README.md status expected raw
+  local refusal='Canonical checkout contains assume-unchanged or skip-worktree index entries'
+  checkout_fixture "$fixture"
+  expected=$(read_git -C "$fixture" rev-parse "HEAD:$file")
+  read_git -C "$fixture" update-index "--$flag" -- "$file"
+  printf '\nDisposable hidden worktree drift.\n' >> "$fixture/$file"
+  status=$(verifier_git -C "$fixture" status --porcelain=v1 --untracked-files=all --ignore-submodules=none)
+  raw=$(read_git -C "$fixture" hash-object --no-filters -- "$file")
+  [[ -z $status && $raw != "$expected" && $(read_git -C "$fixture" ls-files -v -- "$file") == "$tag $file" &&
+    $(read_git -C "$fixture" rev-parse ":$file") == "$expected" &&
+    $(read_git -C "$fixture" hash-object --no-filters -- "$source") == "$source_blob" &&
+    $(read_git -C "$fixture" hash-object --no-filters -- "$tests") == "$test_blob" ]] ||
+    fail "The $flag control must hide an unrelated raw change while the two original files stay exact."
+  require_pre_store_refusal "$flag" "$fixture" "$manifest" "$refusal"
+  python3 - "$scratch/controls/$flag.json" "$flag" "$file" "$expected" "$raw" "$refusal" <<'PY'
+import json, sys
+from pathlib import Path
+
+output, flag, path, expected, raw, refusal = sys.argv[1:]
+Path(output).write_text(json.dumps(dict(indexFlag=flag, path=path, trackedBlob=expected, rawWorkingBlob=raw,
+    gitCliStatusClean=True, originalPinsUnchanged=True, verifierExit=1, verifierRefusal=refusal,
+    missingStoresUncreated=["authoring", "native"])))
+PY
+}
+
+qualify_manifest_pin() {
+  local key=$1 wrong=$2 refusal=$3 fixture=$scratch/pin-fixture
+  local output=$scratch/controls/$key.json input=$scratch/controls/$key-manifest.json
+  python3 - "$manifest" "$input" "$key" "$wrong" <<'PY'
+import json, sys
+from pathlib import Path
+
+original, dest, key, wrong = sys.argv[1:]
+Path(dest).write_text(json.dumps({**json.loads(Path(original).read_text()), key: wrong}))
+PY
+  require_pre_store_refusal "$key" "$fixture" "$input" "$refusal"
+  python3 - "$output" "$key" "$wrong" "$refusal" <<'PY'
+import json, sys
+from pathlib import Path
+
+output, key, wrong, refusal = sys.argv[1:]
+Path(output).write_text(json.dumps(dict(manifestPin=key, substitutedObject=wrong, verifierExit=1,
+    verifierRefusal=refusal, missingStoresUncreated=["authoring", "native"])))
 PY
 }
 
 qualify_raw_blob source "$source" "$tests" "$source_blob" "$test_blob"
 qualify_raw_blob test "$tests" "$source" "$test_blob" "$source_blob"
+readme_blob=$(read_git -C "$case_repo" rev-parse --verify "$case_head:README.md")
+qualify_raw_blob unrelated-raw README.md "$source" "$readme_blob" "$source_blob" 'Canonical checkout tracked raw bytes differ at README.md'
+qualify_masked_blob assume-unchanged h
+qualify_masked_blob skip-worktree S
+checkout_fixture "$scratch/pin-fixture"
+qualify_manifest_pin originalSource "$test_blob" 'Manifest original source blob does not match the pin'
+qualify_manifest_pin originalTest "$source_blob" 'Manifest original test blob does not match the pin'
+qualify_manifest_pin guardBase "$case_head" 'Manifest guard base does not match the pin'
 python3 - "$runtime_sha" "$case_head" "$case_tree" "$guard" "${driver_sha%% *}" "${verifier_sha%% *}" \
-  "$scratch/controls/source.json" "$scratch/controls/test.json" <<'PY'
+  "$scratch/controls/source.json" "$scratch/controls/test.json" "$scratch/controls/unrelated-raw.json" \
+  "$scratch/controls/assume-unchanged.json" "$scratch/controls/skip-worktree.json" \
+  "$scratch/controls/originalSource.json" "$scratch/controls/originalTest.json" "$scratch/controls/guardBase.json" <<'PY'
 import json, os, sys
 from pathlib import Path
 
@@ -187,7 +260,8 @@ print(json.dumps(dict(
     scope="disposable-hosted-checkout-only",
     runtimeHead=runtime, caseHead=head, caseTree=tree, guardBase=guard,
     driverSHA256=driver, verifierSHA256=verifier,
-    controls=[json.loads(Path(output).read_text()) for output in outputs],
+    controls=[json.loads(Path(output).read_text()) for output in outputs[:2]],
+    additionalPreStoreControls=[json.loads(Path(output).read_text()) for output in outputs[2:]],
     actions=dict(run=os.environ["GITHUB_RUN_ID"], job=os.environ["ORCHESTRA_REVIEW_CI_JOB_ID"],
                  attempt=os.environ["GITHUB_RUN_ATTEMPT"]),
 )))

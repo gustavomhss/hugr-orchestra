@@ -1,4 +1,6 @@
 import { deepStrictEqual, equal, ok, throws } from "node:assert/strict"
+import { createHash } from "node:crypto"
+import { lstatSync, readFileSync, readlinkSync, realpathSync } from "node:fs"
 import { mkdtemp, rm } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"
@@ -48,9 +50,9 @@ const originalTest = "58d6e3c06a221e6ff4cdde12e36c7f2bdaa92e17"
 const guardBase = "d9785b747627c52e97b7647e94872973fb840c80"
 const writePaths = ["packages/tui/src/util/error.ts", "packages/tui/test/util/error.test.ts"]
 equal(manifest.worktree, worktree)
-equal(manifest.originalSource, originalSource)
-equal(manifest.originalTest, originalTest)
-equal(manifest.guardBase, guardBase)
+equal(manifest.originalSource, originalSource, "Manifest original source blob does not match the pin")
+equal(manifest.originalTest, originalTest, "Manifest original test blob does not match the pin")
+equal(manifest.guardBase, guardBase, "Manifest guard base does not match the pin")
 
 const gitLayer = AppNodeBuilder.build(GitCli.node) as Layer.Layer<GitCli.Service>
 await verifyCheckout()
@@ -144,10 +146,11 @@ console.log(JSON.stringify({
 function verifyCheckout() {
   return Effect.runPromise(Effect.gen(function* () {
     const cli = yield* GitCli.Service
-    const git = (args: string[]) => cli.run(args, { cwd: worktree }).pipe(Effect.map((result) => {
+    const gitBytes = (args: string[]) => cli.run(args, { cwd: worktree, env: { GIT_NO_REPLACE_OBJECTS: "1" } }).pipe(Effect.map((result) => {
       ok(result.exitCode === 0 && !result.truncated, `Cannot verify Git state with ${args[0]}`)
-      return result.text().trim()
+      return result.stdout
     }))
+    const git = (args: string[]) => gitBytes(args).pipe(Effect.map((bytes) => bytes.toString("utf8").trim()))
     equal(yield* git(["rev-parse", "--show-toplevel"]), worktree, "Canonical Git worktree root mismatch")
     equal(yield* git(["rev-parse", "HEAD"]), manifest.head, "Checkout HEAD does not match the manifest")
     equal(yield* git(["rev-parse", "HEAD^{tree}"]), manifest.tree, "Checkout tree does not match the manifest")
@@ -161,7 +164,47 @@ function verifyCheckout() {
     }
     equal(yield* git(["hash-object", "--no-filters", "--", ...writePaths]), expectedBlobs,
       "The checkout does not contain the original file bytes")
+    verifyTrackedCheckout(
+      yield* gitBytes(["ls-tree", "-r", "-z", "--full-tree", "HEAD"]),
+      yield* gitBytes(["ls-files", "--stage", "-v", "-z"]),
+    )
   }).pipe(Effect.provide(gitLayer)))
+}
+
+function verifyTrackedCheckout(tree: Buffer, index: Buffer) {
+  const paths = new TextDecoder("utf-8", { fatal: true })
+  const records = (bytes: Buffer) => {
+    ok(bytes.at(-1) === 0, "Tracked checkout manifest must be nonempty and NUL-terminated")
+    return paths.decode(bytes).slice(0, -1).split("\0")
+  }
+  const staged = records(index)
+  ok(staged.every((entry) => entry.startsWith("H ")),
+    "Canonical checkout contains assume-unchanged or skip-worktree index entries")
+  const committed = records(tree).map((record) => {
+    const separator = record.indexOf("\t")
+    const entry = /^(100644|100755|120000) blob ([a-f0-9]{40})$/.exec(record.slice(0, separator))
+    ok(entry?.[1] && entry[2] && separator >= 0, "Unsupported tracked entry in the canonical Git tree")
+    return { mode: entry[1], blob: entry[2], name: record.slice(separator + 1) }
+  })
+  deepStrictEqual(staged.toSorted(), committed.map((entry) => `H ${entry.mode} ${entry.blob} 0\t${entry.name}`).toSorted(),
+    "Canonical checkout index does not match the pinned tree")
+  const checkedDirectories = new Set<string>()
+  for (const entry of committed) {
+    const file = path.resolve(worktree, entry.name)
+    const directory = path.dirname(file)
+    ok(entry.name && path.relative(worktree, file) === entry.name && !entry.name.startsWith("../"),
+      "Invalid tracked path in the canonical Git tree")
+    if (!checkedDirectories.has(directory)) {
+      equal(realpathSync(directory), directory, "Tracked checkout directory is not physical")
+      checkedDirectories.add(directory)
+    }
+    const stat = lstatSync(file)
+    const mode = stat.isSymbolicLink() ? "120000" : !stat.isFile() ? undefined : stat.mode & 0o100 ? "100755" : "100644"
+    equal(mode, entry.mode, `Canonical checkout tracked file type or mode differs at ${entry.name}`)
+    const contents = stat.isSymbolicLink() ? readlinkSync(file, { encoding: "buffer" }) : readFileSync(file)
+    equal(createHash("sha1").update(`blob ${contents.length}\0`).update(contents).digest("hex"), entry.blob,
+      `Canonical checkout tracked raw bytes differ at ${entry.name}`)
+  }
 }
 
 function readPositiveNativePlan(database: string, id: string, sessionID: string) {
@@ -217,12 +260,22 @@ async function verifyRejectedNativeSession(
   copy: string,
   realPlan: ReturnType<typeof readNativePlan>,
 ) {
+  let comparisonPreparedInCopy = false
+  {
+    using db = new Database(copy, { strict: true })
+    const other = selectComparisonSession(db, realPlan.sessionID)
+    ok(other, "The copied store needs another actual Session in the isolated project")
+    if (other.archivedAt === null) {
+      // Exercise archive-aware lookup even when every real comparison Session is still open.
+      // Only the disposable copy is changed, and it keeps the existing Session identity.
+      equal(db.query("update session set time_archived = time_updated where id = ?").run(other.id).changes, 1)
+      comparisonPreparedInCopy = true
+    }
+  }
   using db = new Database(copy, { readonly: true, strict: true })
   deepStrictEqual(readNativePlan(db, realPlan.id, realPlan.sessionID), realPlan)
-  const other = db.query<{ id: string }, [string, string]>(
-    "select id from session where project_id = ? and id <> ? and time_archived is null order by id limit 1",
-  ).get(projectID, realPlan.sessionID)
-  ok(other, "The copied store needs another actual Session in the isolated project")
+  const other = selectComparisonSession(db, realPlan.sessionID)
+  ok(other && other.archivedAt !== null, "The copied store must exercise a real archived comparison Session")
   // Passing the original unchanged plan to another valid Session must fail at the lookup,
   // even if a global lookup would still be rejected by the plan body's later Session check.
   await requireNativeVerifierRefusal(manifestPath, authoringPath, copy, realPlan.id, other.id, nativeSessionMismatch)
@@ -232,8 +285,17 @@ async function verifyRejectedNativeSession(
     originalPlanID: realPlan.id,
     originalSessionID: realPlan.sessionID,
     otherSessionID: other.id,
+    otherSessionArchived: true,
+    comparisonPreparedInCopy,
     projectID,
   }
+}
+
+function selectComparisonSession(db: Database, original: string) {
+  return db.query<{ id: string; archivedAt: number | null }, [string, string]>(
+    "select id, time_archived as archivedAt from session where project_id = ? and id <> ? " +
+    "order by time_archived is null, id limit 1",
+  ).get(projectID, original)
 }
 
 async function verifyRejectedNativeBinding(
