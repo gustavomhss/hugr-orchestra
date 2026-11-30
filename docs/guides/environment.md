@@ -39,6 +39,7 @@ Nothing is read until you open a file. Values stay in this page until you leave 
 
 After an edit, a notice says the changes have not been downloaded. Leaving the page, using Back, changing profile,
 or opening a replacement file asks whether to **Download and continue**, **Discard changes**, or **Keep editing**.
+Choosing **Keep editing** preserves the current profile and cancels the requested switch.
 Downloading starts the browser's save operation; Orchestra cannot verify where the browser saved the file.
 A failed download keeps the document and the choice open. Reloading or closing the browser with changed values
 uses its native warning. Values and their comparison baseline remain only in page memory; no draft is stored in

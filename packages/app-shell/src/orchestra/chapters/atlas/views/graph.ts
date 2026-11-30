@@ -264,8 +264,9 @@ export async function mountGraph(host: HTMLElement, opts: AtlasGraphOptions): Pr
     state.frame = undefined
     state.finish = undefined
   }
-  host.addEventListener("wheel", touch, { passive: true })
-  host.addEventListener("pointerdown", touch)
+  // d3-zoom consumes wheel events on the canvas; capture intent before its propagation stop.
+  host.addEventListener("wheel", touch, { passive: true, capture: true })
+  host.addEventListener("pointerdown", touch, { capture: true })
   // Own navigation animation so a live Reduce Motion change can finish it immediately. Library tweens
   // cannot be cancelled per graph; stopping its render loop would also disable pointer interaction.
   const animate = (apply: (share: number) => void, duration: number) => {
@@ -353,8 +354,8 @@ export async function mountGraph(host: HTMLElement, opts: AtlasGraphOptions): Pr
       motion.removeEventListener("change", motionChanged)
       if (state.frame !== undefined) cancelAnimationFrame(state.frame)
       state.timers.forEach((id) => clearTimeout(id))
-      host.removeEventListener("wheel", touch)
-      host.removeEventListener("pointerdown", touch)
+      host.removeEventListener("wheel", touch, { capture: true })
+      host.removeEventListener("pointerdown", touch, { capture: true })
       graph._destructor()
       host.replaceChildren()
     },

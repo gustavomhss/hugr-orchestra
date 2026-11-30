@@ -53,6 +53,7 @@ If the map library did not load, you see **The map library did not load (offline
 The Graph and each unit's file graph follow theme changes without losing their current view. They also respond to
 the system's reduced-motion preference while open: particles stop, and pan/zoom changes become immediate. You can
 still select, drag, fit and zoom the graph.
+Using the mouse wheel or beginning a drag stops automatic framing, so the graph keeps the view you chose.
 
 ## Review
 

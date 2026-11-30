@@ -538,8 +538,11 @@ export const { use: useLayout, provider: LayoutProvider } = createSimpleContext(
           selectionGuards.add(guard)
           return () => selectionGuards.delete(guard)
         },
-        setSelection(selection: HomeProjectSelection) {
-          const apply = () => setStore("home", "selection", reconcile(selection))
+        setSelection(selection: HomeProjectSelection, onSelect?: () => void) {
+          const apply = () => {
+            setStore("home", "selection", reconcile(selection))
+            onSelect?.()
+          }
           if (
             (selection.server !== store.home.selection.server || selection.directory !== store.home.selection.directory) &&
             [...selectionGuards].some((guard) => !guard(apply))
