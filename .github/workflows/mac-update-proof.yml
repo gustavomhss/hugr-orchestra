@@ -1,0 +1,40 @@
+name: macOS updater staging transport
+on:
+  push:
+    branches: [mac-update-proof]
+    paths:
+      - .github/workflows/mac-update-proof.yml
+      - apps/desktop/test/mac-update-proof/**
+permissions:
+  contents: read
+jobs:
+  routing:
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Exercise the packaged updater against the isolated GitHub feed
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo=https://github.com/gustavomhss/hugr-orchestra/releases/download
+          export BASE_DMG="$RUNNER_TEMP/baseline.dmg"
+          export MAC_MANIFEST="$RUNNER_TEMP/latest-mac.yml"
+          export BASE_SHA256=7da99e456a9f00912bf46c9dd93d7d3e1cb7a74a3319715cae190a29e2a8ee62
+          curl --fail --silent --show-error --location --retry 3 --output "$BASE_DMG" "$repo/desktop-v0.3.7/orchestra-desktop-mac-arm64.dmg"
+          curl --fail --silent --show-error --location --retry 3 --output "$MAC_MANIFEST" "$repo/desktop-latest/latest-mac.yml"
+          python apps/desktop/test/mac-update-proof/mac.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mac-update-routing-proof
+          path: ${{ runner.temp }}/mac-upgrade/evidence/
+          if-no-files-found: error
