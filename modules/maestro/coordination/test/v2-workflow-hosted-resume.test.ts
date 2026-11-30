@@ -56,6 +56,7 @@ import { systemContextLayer } from "@orchestra/core/test/session-runner-harness"
 import { Board } from "@orchestra/schema/board"
 import { MaestroEvent } from "@orchestra/schema/maestro-event"
 import { RelayArm } from "@orchestra/schema/relay-arm"
+import { RelayAuthoring } from "@orchestra/schema/relay-authoring"
 import { GovernanceDispatchV2 } from "../src/v2/governance/dispatch"
 import { GovernanceInputV2 } from "../src/v2/governance/input"
 import { GovernanceRecordsV2 } from "../src/v2/governance/records"
@@ -75,6 +76,7 @@ import { fixturePrepareSource, publishedPrepareCases, publishedPrepareCommand } 
 import { workCard } from "./fixture/lucy-governed-data"
 import { authoredSkills, repo } from "./fixture/lucy-pr-entry"
 import { qualifiedCodeRound } from "./fixture/qualified-code-round"
+import { SolWorkflowCatalog } from "./fixture/verify-sol-workflow-catalog"
 import { worktree } from "./fixture/v2-governance"
 
 const actionsRun = process.env.GITHUB_RUN_ID
@@ -104,19 +106,20 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
   root: string,
   mode: "resume" | "guard-failure" | "typecheck-failure" | "competing" | "c-withdrawn" | "approval-withdrawn" | "c-replaced" |
     "pinned-guard" | "guard-bootstrap" | "challenge-isolation" | "retained-report-withdrawn" | "junit-withdrawn" |
-    "code-review" | "code-review-competing" = "resume",
+    "code-review" | "code-review-competing" | "published-graph" = "resume",
   isolation?: ChallengeIsolation,
   boundaryControl?: "git-order" | "prepare-fail" | "prepare-pass" | "prepare-replace-c" | "prepare-withdraw-junit",
 ) {
   const directory = path.join(root, "repo")
   const receipts = path.join(root, "receipts")
   const nativeCodeReview = mode === "code-review" || mode === "code-review-competing"
+  const publishedGraph = mode === "published-graph"
   const replaceAfterPrepare = boundaryControl === "prepare-replace-c"
   const withdrawAfterPrepare = boundaryControl === "prepare-withdraw-junit"
   const judgeHoldsAfterPrepare = replaceAfterPrepare || withdrawAfterPrepare
-  const prepare = boundaryControl === "prepare-fail" || boundaryControl === "prepare-pass" || judgeHoldsAfterPrepare
+  const prepare = publishedGraph || boundaryControl === "prepare-fail" || boundaryControl === "prepare-pass" || judgeHoldsAfterPrepare
   const usePublishedGuard = mode === "pinned-guard" || mode === "guard-bootstrap" || prepare
-  const scopedJudge = mode === "pinned-guard"
+  const scopedJudge = mode === "pinned-guard" || publishedGraph
   const useTuiPaths = scopedJudge || prepare
   const candidateFile = useTuiPaths ? publishedJudge.context[1] : "candidate.test.ts"
   const companionFile = useTuiPaths ? publishedJudge.context[0] : "companion.ts"
@@ -199,8 +202,10 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     describeModel: () => Effect.succeed({ status: "ready" }),
     stream: () => Stream.unwrap(Effect.gen(function* () {
       calls.provider++
-      yield* writeCandidate("// worker change", mode === "typecheck-failure" ? '"wrong type"' : "2",
-        mode === "guard-failure" ? " " : "")
+      // The exact publication first injects the contract. Only the following prepare turn writes the synthetic overlay.
+      if (!publishedGraph || calls.provider === 2)
+        yield* writeCandidate("// worker change", mode === "typecheck-failure" ? '"wrong type"' : "2",
+          mode === "guard-failure" ? " " : "")
       if (providerControl.beforeReply) yield* providerControl.beforeReply
       return Stream.make(
         LLMEvent.stepStart({ index: 0 }),
@@ -221,7 +226,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
         if (relayControl.interruptBeforePending)
           return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_FIXTURE_INTERRUPTED_BEFORE_RELAY" })
         calls.transition++
-        if (scopedJudge) {
+        if (scopedJudge && (!publishedGraph || relayControl.beforeTerminal)) {
           if (!input.hostChecks || !relayControl.beforeTerminal)
             return yield* Effect.die("Expected the native hosted terminal controls")
           yield* relayControl.beforeTerminal
@@ -257,6 +262,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
       run: (command, options) => {
         const actual = processes.run(command, options)
         const prepareCommand = command._tag === "StandardCommand" && command.args.includes(publishedPrepareCommand)
+        const tracePrepareRerun = publishedGraph && prepareCommand && prepareExits.length === 1
         const terminal = (prepare || scopedJudge) && command._tag === "StandardCommand"
           ? command.args.includes(publishedTypecheckCommand) ? "tui-typecheck"
             : command.args.includes(publishedGuardCommand) ? "repo-guards" : undefined
@@ -269,14 +275,17 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
             )
           : actual
         return Effect.suspend(() => {
+          if (tracePrepareRerun) terminalOrder.push("prepare-rerun:start")
           if (terminal) terminalOrder.push(`${terminal}:start`)
           return run
         }).pipe(Effect.tap((result) => {
           if (terminal) terminalOrder.push(`${terminal}:exit:${result.exitCode}`)
           if (prepareCommand) {
             prepareExits.push(result.exitCode)
-            if (prepareExits.length === 2)
-              expect(terminalOrder).toEqual([])
+            if (prepareExits.length === 2) expect(terminalOrder).toEqual(
+              publishedGraph ? ["durable-package-proof", "prepare-rerun:start"] : [],
+            )
+            if (tracePrepareRerun) terminalOrder.push(`prepare-rerun:exit:${result.exitCode}`)
             if (prepareExits.length === 2 && processControl.afterPrepareRerun) {
               expect(result.exitCode).toBe(0)
               return processControl.afterPrepareRerun
@@ -532,19 +541,45 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
       scopedJudge ? publishedJudge : { id: "semantic", judge: judgeCriterion, blocking: true },
     ]
     const withdrawDuringGuard = mode === "c-withdrawn" || mode === "approval-withdrawn" || mode === "junit-withdrawn"
-    const authored = yield* AuthoringGraph.project("Hosted workflow fixture", {
-      retry_budget: 1,
-      work_packages: [
-        ...(prepare ? [{ id: "candidate.prepare", instructions: dispatchedPrompt,
-          checklist: [{ id: "git-pin-and-exact-overlay", cmd: publishedPrepareCommand }] }] : []),
-        { id: prepare || scopedJudge ? "acceptance.verify" : "work", instructions: dispatchedPrompt,
-          checklist: scopedJudge ? terminal
-            : withdrawDuringGuard || mode === "c-replaced" || usePublishedGuard || boundaryControl === "git-order"
-            ? [...terminal, coldReview] : [coldReview, ...terminal] },
-      ],
+    const publicationChecksum = "2dbd699ea7e0be4e7ff74732143dd271549a00fd2586aebbf5bbf73e685ebc6a"
+    const documentID = yield* Effect.gen(function* () {
+      if (publishedGraph) {
+        const published = Schema.decodeUnknownSync(RelayAuthoring.Version)(yield* Effect.promise(() =>
+          Bun.file(path.join(import.meta.dir, "fixture/sol-catalog-publication.json")).json(),
+        ))
+        expect(published.id).toBe(SolWorkflowCatalog.documentID)
+        expect(published.versionId).toBe(SolWorkflowCatalog.versionID)
+        expect(AuthoringStore.checksum(published)).toBe(publicationChecksum)
+        // Authoring save creates a new version. Import the existing immutable body into this disposable store instead.
+        yield* Effect.promise(async () => {
+          const { Database } = await import("bun:sqlite")
+          using db = new Database(path.join(relay.paths.root, "authoring.sqlite3"), { strict: true })
+          db.transaction(() => {
+            db.query("insert into documents(workspace,id,body) values(?,?,?)").run(
+              parent.projectID, published.id, JSON.stringify({ ...published, active: true, activeVersionId: published.versionId }),
+            )
+            db.query("insert into versions(workspace,document_id,id,body) values(?,?,?)").run(
+              parent.projectID, published.id, published.versionId, JSON.stringify(published),
+            )
+          })()
+        })
+        return published.id
+      }
+      const authored = yield* AuthoringGraph.project("Hosted workflow fixture", {
+        retry_budget: 1,
+        work_packages: [
+          ...(prepare ? [{ id: "candidate.prepare", instructions: dispatchedPrompt,
+            checklist: [{ id: "git-pin-and-exact-overlay", cmd: publishedPrepareCommand }] }] : []),
+          { id: prepare || scopedJudge ? "acceptance.verify" : "work", instructions: dispatchedPrompt,
+            checklist: scopedJudge ? terminal
+              : withdrawDuringGuard || mode === "c-replaced" || usePublishedGuard || boundaryControl === "git-order"
+              ? [...terminal, coldReview] : [coldReview, ...terminal] },
+        ],
+      })
+      const saved = yield* authoring.save({ body: authored })
+      yield* authoring.publish(saved.id, saved.versionId)
+      return saved.id
     })
-    const saved = yield* authoring.save({ body: authored })
-    yield* authoring.publish(saved.id, saved.versionId)
     const acquired = yield* RelayWorkflowBinding.acquire({
       port: {
         projectID: parent.projectID,
@@ -552,11 +587,30 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
         use: (read) => read(authoring),
         skills: () => Effect.die("No workflow skill selected"),
       },
-      projectID: parent.projectID, documentID: saved.id, parameters, writePaths,
+      projectID: parent.projectID, documentID, parameters, writePaths,
     })
     if (scopedJudge) {
-      expect(terminal.map((control) => control.id)).toEqual(publishedTerminalControls.slice(0, 3))
       expect(acquired.sprint.work_packages.at(-1)?.checklist?.map((control) => control.id)).toEqual(publishedTerminalControls)
+    }
+    if (publishedGraph) {
+      expect(acquired.definition.publication).toMatchObject({
+        projectID: parent.projectID, documentID: SolWorkflowCatalog.documentID,
+        activeVersionID: SolWorkflowCatalog.versionID, immutableVersionBodyChecksum: publicationChecksum,
+      })
+      expect(acquired.definition.materialization).toEqual({
+        schemaIdentifier: "RelaySprint.Sprint", digest: "a4638baede7d8abd5e4831edd96478ac6f85d2982f97e4936b7476dcf9d3c634",
+        byteLength: 25388,
+      })
+      expect(acquired.sprint.work_packages.map((item) => item.id)).toEqual([
+        "candidate.contract", "candidate.prepare", "acceptance.verify",
+      ])
+      expect(acquired.sprint.work_packages[1]?.checklist).toEqual([
+        expect.objectContaining({ id: "git-pin-and-exact-overlay", cmd: publishedPrepareCommand }),
+      ])
+      expect(acquired.sprint.work_packages[2]?.checklist).toEqual([
+        ...terminal.map((control) => expect.objectContaining(control)),
+        ...WorkflowRelayV2.ACCEPTANCE_CONTROLS.map((control) => expect.objectContaining(control)),
+      ])
     }
     const token = Schema.decodeUnknownSync(RelayArm.Token)("hosted-resume")
     const field = { value: "Prove held reply settlement", source: "maestro" as const }
@@ -658,7 +712,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     const approved = {
       description: "Hosted fixture Task", prompt: dispatchedPrompt, subagent_type: backend, task_id: child.id,
       authorizationID,
-      workflow: { documentID: saved.id, planRevisionID, parameters }, writePaths,
+      workflow: { documentID, planRevisionID, parameters }, writePaths,
     }
     const bound = {
       executionSessionID: child.id, authorityMessageID: SessionMessage.ID.make("msg_hosted_dispatch"),
@@ -970,7 +1024,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
       expect((yield* relay.audit(token)).chain_intact).toBe(true)
       return
     }
-    if (prepare) {
+    if (prepare && !publishedGraph) {
       const oracle = createHash("sha256").update(publishedPrepareCommand).digest("hex")
       const earlier = yield* LedgerRead.entries(path.join(arm, RelayArm.Files.ledger))
       expect(earlier).toEqual(expect.arrayContaining([
@@ -1086,6 +1140,40 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
         Effect.catchTag("LedgerRead.Missing", () => Effect.succeed([])),
       )
       const beforeTerminal = scopedJudge ? yield* readUnsettledLedger : []
+      const prepareResult = beforeTerminal.find((entry) => entry.event === "checklist-item")
+      const earlierDispositions = beforeTerminal.filter((entry) => entry.event === "workflow-disposition")
+      const prepareDisposition = earlierDispositions.at(-1)
+      const prepareOracle = createHash("sha256").update(publishedPrepareCommand).digest("hex")
+      if (publishedGraph) {
+        const earlierReplies = original.filter((entry) =>
+          entry.message.id !== hold.assistantMessageID && WorkflowSettlementV2.completedReply(entry.message),
+        )
+        expect(earlierReplies).toHaveLength(2)
+        expect(beforeTerminal.filter((entry) => entry.event === "inject")).toEqual([
+          expect.objectContaining({ wp: "candidate.contract", file: "(inline)" }),
+        ])
+        expect(beforeTerminal.filter((entry) => entry.event === "regression-item")).toEqual([])
+        expect(beforeTerminal.filter((entry) => entry.event === "checklist-item")).toEqual([
+          expect.objectContaining({ wp: "candidate.prepare", item: "git-pin-and-exact-overlay",
+            seq: expect.any(Number), verdict: "pass", oracle: prepareOracle }),
+        ])
+        expect(earlierDispositions).toEqual([
+          expect.objectContaining({
+            checkpoint: { settlement: expect.objectContaining({ assistantMessageID: earlierReplies[0]!.message.id }) },
+            evaluation: expect.objectContaining({ outcome: "advance", wp: "candidate.contract" }),
+            writes: expect.arrayContaining([{ name: "position", value: "candidate.prepare" }]),
+          }),
+          expect.objectContaining({ seq: hold.expected.ledgerSeq,
+            checkpoint: { settlement: expect.objectContaining({ assistantMessageID: earlierReplies[1]!.message.id }) },
+            evaluation: expect.objectContaining({ outcome: "advance", wp: "candidate.prepare" }),
+            writes: expect.arrayContaining([{ name: "position", value: "acceptance.verify" }]),
+          }),
+        ])
+        expect(previous).toMatchObject({ wp: "acceptance.verify", state: "active", ...hold.expected })
+        expect(prepareExits).toEqual([0])
+        expect(calls).toMatchObject({ provider: 3, transition: 2, package: [], judges: [] })
+        expect(terminalOrder).toEqual([])
+      }
       const proofAtTransition: string[] = []
       if (scopedJudge) {
         judgeEvidence.readHead = command("rev-parse", "HEAD")
@@ -1129,7 +1217,8 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
       expect(publishedGuardResults[0]?.stdout.includes("BOOTSTRAP: the base has no guard rules yet")).toBe(bootstrap)
       expect(yield* command("ls-tree", "-r", "--name-only", base, "--", "script/guards/rules"))
         .toBe("script/guards/rules/conflict-markers.toml")
-      expect(calls).toMatchObject({ provider: 1, judges: bootstrap ? [] : [publishedJudge.judge], transition: 1,
+      expect(calls).toMatchObject({ provider: publishedGraph ? 3 : 1,
+        judges: bootstrap ? [] : [publishedJudge.judge], transition: publishedGraph ? 3 : 1,
         reply: bootstrap ? undefined : hold.assistantMessageID })
       expect(calls.package).toHaveLength(1)
       const proofs = yield* verifiedPackages()
@@ -1163,7 +1252,9 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
         for (const file of observed.files)
           expect(request.prompt).toContain(`--- ${file.name} ---\n${file.text}`)
         expect(proofAtTransition).toEqual([proofs[0]!.id])
-        expect(terminalOrder).toEqual(["durable-package-proof", "tui-typecheck:start", "tui-typecheck:exit:0",
+        expect(terminalOrder).toEqual(["durable-package-proof",
+          ...(publishedGraph ? ["prepare-rerun:start", "prepare-rerun:exit:0"] : []),
+          "tui-typecheck:start", "tui-typecheck:exit:0",
           "repo-guards:start", "repo-guards:exit:0", "judge:invoke", "judge:pass",
           "package-verification:start", "package-verification:pass", "cold-review:start", "cold-review:pass"])
         expect(terminalHostChecks).toEqual(["package-verification", "cold-review"].map((name) =>
@@ -1188,6 +1279,28 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
         expect(checks.every((entry) => entry.wp === "acceptance.verify")).toBe(true)
         expect(round.filter((entry) => entry.event === "workflow-disposition")).toHaveLength(1)
         expect(checks[3]?.event_id).not.toBe(proofs[0]!.id)
+        if (publishedGraph) {
+          const regressions = round.filter((entry) => entry.event === "regression-item")
+          expect(regressions).toEqual([expect.objectContaining({ wp: "acceptance.verify", item: "git-pin-and-exact-overlay",
+            seq: expect.any(Number), verdict: "pass", oracle: prepareOracle })])
+          // The evaluator executes previous commands first, but signs current checks before regression rows.
+          expect(round.indexOf(regressions[0]!)).toBeGreaterThan(round.indexOf(checks[4]!))
+          expect(prepareExits).toEqual([0, 0])
+          expect(yield* Effect.promise(() => Bun.file(path.join(directory, candidateFile)).text())).toBe(fixtureTest)
+          expect(yield* store.entries(child.id)).toEqual(original)
+          expect(yield* admittedRows()).toEqual(admitted)
+          const replay = yield* invoke("published_graph_replay")
+          expect(replay.result.type).not.toBe("error")
+          expect(Schema.decodeUnknownSync(TaskTool.Output)(replay.output?.structured)).toMatchObject({
+            sessionID: child.id, text: workerReply,
+          })
+          expect(calls).toMatchObject({ provider: 3, transition: 3, judges: [publishedJudge.judge], reply: hold.assistantMessageID })
+          expect(calls.package).toHaveLength(1)
+          expect(yield* verifiedPackages()).toEqual(proofs)
+          expect(yield* LedgerRead.entries(ledgerPath)).toEqual(ledger)
+          expect(yield* admittedRows()).toEqual(admitted)
+          expect(yield* store.entries(child.id)).toEqual(original)
+        }
       }
       expect(ledger.at(-1)).toMatchObject({ event: "workflow-disposition",
         checkpoint: { settlement: { assistantMessageID: hold.assistantMessageID, expected: hold.expected } },
@@ -1200,6 +1313,40 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
         }] })
       }
       expect((yield* relay.audit(token)).chain_intact).toBe(true)
+      if (publishedGraph) {
+        const prepareRerun = ledger.find((entry) => entry.event === "regression-item")
+        const terminalDisposition = ledger.at(-1)
+        if (!prepareResult || !prepareDisposition || !prepareRerun || !terminalDisposition)
+          return yield* Effect.die("Missing durable pinned-publication ledger evidence")
+        const packageEvent = proofs[0]!
+        const packageProof = Schema.decodeUnknownSync(definition.data)(packageEvent.data)
+        const publication = acquired.definition.publication
+        console.log(`SOL_PUBLISHED_GRAPH_RECEIPT ${JSON.stringify({
+          result: "PASS", scope: "synthetic-authority-hosted-native-task",
+          publication: {
+            documentID: publication.documentID, activeVersionID: publication.activeVersionID,
+            immutableVersionBodyChecksum: publication.immutableVersionBodyChecksum,
+          },
+          materializationDigest: acquired.definition.materialization.digest,
+          workPackages: acquired.sprint.work_packages.map((item) => item.id),
+          contract: { dispositionSequence: earlierDispositions[0]!.seq },
+          prepare: {
+            item: prepareResult.item, sequence: prepareResult.seq, oracle: prepareResult.oracle,
+            dispositionSequence: prepareDisposition.seq,
+          },
+          hold: { assistantMessageID: hold.assistantMessageID, ...hold.expected },
+          packageProof: { eventID: packageEvent.id, reportSHA256: packageProof.reportSHA256,
+            reviewID: packageProof.reviewID, hostedChecksDigest: packageProof.hostedChecksDigest },
+          terminal: {
+            dispositionSequence: terminalDisposition.seq,
+            prepareRerun: { item: prepareRerun.item, sequence: prepareRerun.seq, oracle: prepareRerun.oracle, verdict: prepareRerun.verdict },
+            checks: ledger.slice(beforeTerminal.length).filter((entry) => entry.event === "checklist-item")
+              .map((entry) => ({ id: entry.item, sequence: entry.seq, verdict: entry.verdict, eventID: entry.event_id })),
+            executionOrder: terminalOrder,
+          },
+          actions: { run: actionsRun, job: actionsJob, attempt: actionsAttempt },
+        })}`)
+      }
       return
     }
     if (mode === "c-replaced") {
@@ -1602,6 +1749,11 @@ test.skipIf(!actionsLinux)("a valid replacement C and code approval cannot use t
 test.skipIf(!actionsLinux)("the published guard using pinned rules reaches the hosted Task judge and appended checks run once in order", async () => {
   expectSpawn(import.meta.path)
   await Effect.runPromise(Effect.scoped(Effect.flatMap(worktree, (root) => fixture(root, "pinned-guard"))))
+}, 120_000)
+
+test.skipIf(!actionsLinux)("the immutable SOL publication settles prepare and all five terminal controls in one native Task", async () => {
+  expectSpawn(import.meta.path)
+  await Effect.runPromise(Effect.scoped(Effect.flatMap(worktree, (root) => fixture(root, "published-graph"))))
 }, 120_000)
 
 test.skipIf(!actionsLinux)("a pinned rules-tree read failure bootstraps with exit zero and holds the hosted Task before judgment", async () => {
