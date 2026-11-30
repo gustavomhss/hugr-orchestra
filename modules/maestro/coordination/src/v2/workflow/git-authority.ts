@@ -81,4 +81,11 @@ export const checkApprovalWorktree = Effect.fn("WorkflowGitAuthority.checkApprov
   const head = yield* run(["rev-parse", "--verify", "HEAD"])
   if (head !== `${input.headSHA}\n`)
     return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_APPROVAL_WORKTREE_HEAD_CHANGED" })
+  const parity = yield* git.worktreeParity(input.worktree, input.headSHA)
+  if (parity.status === "mismatch") return yield* new RelayWorkflowBinding.Held({
+    reason: parity.reason === "mode" ? "WORKFLOW_APPROVAL_WORKTREE_MODE_CHANGED"
+      : parity.reason === "raw-bytes" ? "WORKFLOW_APPROVAL_WORKTREE_BYTES_CHANGED"
+      : "WORKFLOW_APPROVAL_WORKTREE_UNAVAILABLE",
+    ...(parity.path ? { detail: parity.path } : {}),
+  })
 })

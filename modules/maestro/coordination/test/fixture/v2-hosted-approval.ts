@@ -1,6 +1,6 @@
 import { expect } from "bun:test"
 import { createHash, generateKeyPairSync, sign } from "node:crypto"
-import { mkdir, writeFile } from "node:fs/promises"
+import { mkdir, readFile, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { and, eq } from "drizzle-orm"
 import { DateTime, Effect, Layer, Schema } from "effect"
@@ -48,6 +48,7 @@ type Options = {
   readonly nativeDatabase?: string
   readonly alternatePayload?: boolean
   readonly alternateCard?: boolean
+  readonly literalTuiFiles?: boolean
 }
 
 const setup = Effect.fn("HostedApprovalFixture.setup")(function* (
@@ -94,6 +95,14 @@ const setup = Effect.fn("HostedApprovalFixture.setup")(function* (
     await writeFile(path.join(directory, ".atlas", "memory.jsonl"), "{}\n")
     await writeFile(path.join(directory, "source.ts"), "export const source = 0\n")
     await writeFile(path.join(directory, "test.ts"), "export const value = 0\n")
+    if (options.literalTuiFiles) {
+      await mkdir(path.join(directory, "packages/tui/src/util"), { recursive: true })
+      await mkdir(path.join(directory, "packages/tui/test/util"), { recursive: true })
+      await writeFile(path.join(directory, "packages/tui/src/util/error.ts"),
+        await readFile(new URL("../../../../../packages/tui/src/util/error.ts", import.meta.url)))
+      await writeFile(path.join(directory, "packages/tui/test/util/error.test.ts"),
+        await readFile(new URL("../../../../../packages/tui/test/util/error.test.ts", import.meta.url)))
+    }
   })
   yield* command("add", "-A")
   yield* command("commit", "-q", "-m", "baseline")

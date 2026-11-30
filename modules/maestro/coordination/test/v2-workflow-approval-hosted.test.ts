@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test"
-import { unlinkSync, writeFileSync } from "node:fs"
-import { readFile, rm, stat, unlink, writeFile } from "node:fs/promises"
+import { chmodSync, unlinkSync, writeFileSync } from "node:fs"
+import { chmod, readFile, rm, stat, unlink, writeFile } from "node:fs/promises"
 import { Database } from "bun:sqlite"
 import path from "node:path"
 import { Effect, Exit, Tracer } from "effect"
@@ -525,5 +525,115 @@ test.skipIf(process.platform !== "linux")("native approval rechecks guard, clean
       expect(yield* fixture.records).toEqual(presented)
     })),
     { concurrency: 1, discard: true },
+  ))
+})
+
+
+test.skipIf(process.platform !== "linux")("registered native approval rejects masked tracked modes and normalized literal TUI bytes at first presentation and replay", () => {
+  expectSpawn(import.meta.path)
+  return Effect.runPromise(Effect.forEach(["mode", "source", "test"] as const, (drift) =>
+    withHostedApproval((fixture) => Effect.gen(function* () {
+      const relative = drift === "mode" ? ".atlas/memory.jsonl"
+        : drift === "source" ? "packages/tui/src/util/error.ts" : "packages/tui/test/util/error.test.ts"
+      const target = path.join(fixture.directory, relative)
+      const config = path.join(fixture.directory, ".git", "config")
+      const index = path.join(fixture.directory, ".git", "index")
+      const attributes = path.join(fixture.directory, ".git", "info", "attributes")
+      const before = yield* Effect.promise(async () => ({
+        bytes: await readFile(target), mode: (await stat(target)).mode & 0o777,
+        config: await readFile(config), index: await readFile(index), receipt: await readFile(fixture.receiptFile),
+      }))
+      expect(yield* Effect.promise(() => Bun.file(attributes).exists())).toBe(false)
+      const expectedBlob = yield* fixture.command("rev-parse", `${fixture.head}:${relative}`)
+      const changed = yield* Effect.gen(function* () {
+        if (drift === "mode") {
+          yield* fixture.command("config", "core.fileMode", "false")
+          const config = yield* Effect.promise(() => readFile(path.join(fixture.directory, ".git", "config")))
+          yield* Effect.promise(() => writeFile(path.join(fixture.directory, ".git", "config"), before.config))
+          return { bytes: before.bytes, index: before.index, config, mode: before.mode ^ 0o100 }
+        }
+        expect(before.bytes.includes(0x0d)).toBe(false)
+        expect(before.bytes.includes(0x0a)).toBe(true)
+        yield* Effect.promise(() => writeFile(attributes, `${relative} text eol=crlf\n`))
+        yield* Effect.promise(() => unlink(target))
+        yield* fixture.command("checkout-index", "--index", "--", relative)
+        const bytes = yield* Effect.promise(() => readFile(target))
+        const index = yield* Effect.promise(() => readFile(path.join(fixture.directory, ".git", "index")))
+        expect(bytes).not.toEqual(before.bytes)
+        expect(bytes.toString("utf8")).toBe(before.bytes.toString("utf8").replaceAll("\n", "\r\n"))
+        expect(yield* fixture.command("status", "--porcelain=v1", "--untracked-files=all")).toBe("")
+        yield* Effect.promise(async () => {
+          await writeFile(target, before.bytes)
+          await writeFile(path.join(fixture.directory, ".git", "index"), before.index)
+          await rm(attributes)
+        })
+        return { bytes, index, config: before.config, mode: before.mode }
+      })
+      expect(yield* fixture.git.worktreeParity(fixture.directory, fixture.head)).toEqual({ status: "ok" })
+      const approvingReview = yield* MaestroReviewRecords.findReview(fixture.services, fixture.sessionID, fixture.validationRecordID)
+      expect(approvingReview).toMatchObject({ verdict: "APPROVE", hostedChecksDigest: fixture.exactDigest })
+      const refuse = (count: number) => Effect.gen(function* () {
+        const records = yield* fixture.records
+        expect(records).toHaveLength(count)
+        const reviews: unknown[] = []
+        const tracer = Tracer.make({ span: (options) => new class extends Tracer.NativeSpan {
+          override end(time: bigint, exit: Exit.Exit<unknown, unknown>) {
+            super.end(time, exit)
+            if (this.name !== "MaestroReviewRecords.findReview" || !Exit.isSuccess(exit)) return
+            reviews.push(exit.value)
+            if (reviews.length !== 3) return
+            writeFileSync(config, changed.config)
+            writeFileSync(index, changed.index)
+            writeFileSync(target, changed.bytes)
+            chmodSync(target, changed.mode)
+            if (drift !== "mode") writeFileSync(attributes, `${relative} text eol=crlf\n`)
+          }
+        }(options) })
+        expect((yield* Effect.flip(fixture.present.pipe(Effect.withTracer(tracer)))).message).toContain(
+          drift === "mode" ? "WORKFLOW_APPROVAL_WORKTREE_MODE_CHANGED" : "WORKFLOW_APPROVAL_WORKTREE_BYTES_CHANGED",
+        )
+        expect(reviews).toEqual(Array.from({ length: 3 }, () => approvingReview))
+        expect(yield* fixture.command("status", "--porcelain=v1", "--untracked-files=all")).toBe("")
+        expect(yield* fixture.command("rev-parse", "HEAD")).toBe(fixture.head)
+        expect(yield* fixture.command("rev-parse", "HEAD^{tree}")).toBe(fixture.tree)
+        expect(yield* fixture.command("config", "--get", "diff.orderFile")).toBe("/dev/null")
+        expect(yield* fixture.command("hash-object", "--path=" + relative, "--", relative)).toBe(expectedBlob)
+        expect(yield* Effect.promise(() => readFile(target))).toEqual(changed.bytes)
+        expect((yield* Effect.promise(() => stat(target))).mode & 0o777).toBe(changed.mode)
+        expect(yield* fixture.git.worktreeParity(fixture.directory, fixture.head)).toEqual({
+          status: "mismatch", reason: drift === "mode" ? "mode" : "raw-bytes", path: relative,
+        })
+        if (drift === "mode") {
+          expect(yield* fixture.command("config", "--get", "core.fileMode")).toBe("false")
+          expect(changed.bytes).toEqual(before.bytes)
+          expect(changed.mode).not.toBe(before.mode)
+          expect(yield* fixture.command("hash-object", "--no-filters", "--", relative)).toBe(expectedBlob)
+        }
+        if (drift !== "mode")
+          expect(yield* fixture.command("hash-object", "--no-filters", "--", relative)).not.toBe(expectedBlob)
+        expect(yield* fixture.records).toEqual(records)
+        expect(yield* Effect.promise(() => readFile(fixture.receiptFile))).toEqual(before.receipt)
+        expect(yield* GovernanceRecordsV2.readValidation(fixture.services.db, fixture.validationRecordID)).toEqual(fixture.validation)
+        yield* Effect.promise(async () => {
+          await writeFile(target, before.bytes)
+          await chmod(target, before.mode)
+          await writeFile(config, before.config)
+          await writeFile(index, before.index)
+          await rm(attributes, { force: true })
+        })
+        expect(yield* fixture.git.worktreeParity(fixture.directory, fixture.head)).toEqual({ status: "ok" })
+        expect(yield* fixture.command("status", "--porcelain=v1", "--untracked-files=all")).toBe("")
+        expect(yield* Effect.promise(() => readFile(target))).toEqual(before.bytes)
+        expect((yield* Effect.promise(() => stat(target))).mode & 0o777).toBe(before.mode)
+        expect(yield* fixture.records).toEqual(records)
+      })
+      yield* refuse(0)
+      const first = yield* fixture.present
+      expect(first.content).toEqual([{ type: "text", text: expect.stringContaining("Maestro plan approval") }])
+      const records = yield* fixture.records
+      yield* refuse(1)
+      expect(yield* fixture.present).toEqual(first)
+      expect(yield* fixture.records).toEqual(records)
+    }), { registeredTools: true, literalTuiFiles: true }), { concurrency: 1, discard: true },
   ))
 })

@@ -3,6 +3,7 @@
 
 import { makeGlobalNode } from "./effect/app-node"
 import { AppProcess } from "./process"
+import { GitWorktreeParity } from "./git-worktree-parity"
 import { Duration, Effect, Layer, Context, Option, Stream } from "effect"
 import { ChildProcess } from "effect/unstable/process"
 import fs from "fs/promises"
@@ -116,7 +117,13 @@ export interface Options {
   readonly stdin?: ChildProcess.CommandInput
 }
 
+export type WorktreeParity =
+  | { readonly status: "ok" }
+  | { readonly status: "mismatch"; readonly reason: "raw-bytes" | "mode" | "index" | "unavailable"; readonly path?: string }
+
 export interface Interface {
+  /** Full checkout parity by default; explicit paths compare a candidate commit/tree without constraining the index. */
+  readonly worktreeParity: (cwd: string, treeish: string, paths?: readonly string[]) => Effect.Effect<WorktreeParity>
   readonly run: (args: string[], opts: Options) => Effect.Effect<Result>
   readonly branch: (cwd: string) => Effect.Effect<string | undefined>
   readonly prefix: (cwd: string) => Effect.Effect<string>
@@ -554,6 +561,7 @@ export const layerWith = (window: Duration.Input) => Layer.effect(
       statusCached: cache.status.read,
       statsCached: cache.stats.read,
       run,
+      worktreeParity: (cwd, treeish, paths) => GitWorktreeParity.check(run, cwd, treeish, paths),
       branch,
       prefix,
       defaultBranch,
