@@ -1,0 +1,597 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-30T20:00:53.698649+00:00",
+  "result": "FAILED_POSITIVE_QUALIFICATION",
+  "summary": "The 88-case positive qualification failed in one existing light-theme evidence dialog keyboard test. All 41 cases shared with the negative control passed once, including its three failures. The full positive selection is not qualified.",
+  "repository": "gustavomhss/hugr-orchestra",
+  "run_id": 46498910490,
+  "run_attempt": 1,
+  "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46498910490",
+  "conclusion": "failure",
+  "completed_at": "2026-11-30T19:54:37Z",
+  "identity": {
+    "product_commit": "ace22a509c4d3066a3037b56683499a74165f620",
+    "product_tree": "527527d7291efb9c12f09e7d8a635e018ac15406",
+    "product_parents": [
+      "4db1da962899393995240721b16888cb1afdbfdd"
+    ],
+    "ci_commit": "b7ef572faf404f391a7e2c02944a34e04a70faad",
+    "ci_tree": "b3f8e78ba4fbf8f62da84304a3e7ed7f110c9373",
+    "ci_parents": [
+      "ace22a509c4d3066a3037b56683499a74165f620"
+    ],
+    "ci_only_change": [
+      ".ci-run.json"
+    ],
+    "request_blob": "f1399a0b7265d6b53601511731cb6c31b8e47bea",
+    "product_delta": [
+      {
+        "filename": "docs/guides/atlas-screen.md",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 0
+      },
+      {
+        "filename": "docs/guides/environment.md",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 0
+      },
+      {
+        "filename": "packages/app-shell/src/context/layout.tsx",
+        "status": "modified",
+        "additions": 5,
+        "deletions": 2
+      },
+      {
+        "filename": "packages/app-shell/src/orchestra/chapters/atlas/views/graph.ts",
+        "status": "modified",
+        "additions": 5,
+        "deletions": 4
+      },
+      {
+        "filename": "packages/app-shell/src/orchestra/sidebar.tsx",
+        "status": "modified",
+        "additions": 43,
+        "deletions": 29
+      }
+    ],
+    "test_files_between_negative_and_positive": [
+      {
+        "path": "packages/app-shell/e2e/orchestra/chapter-env.spec.ts",
+        "sha256": "ba04148e1a5a1399db9c67cf897ef0a1967d430d0de8ed98d5fd0242c8aa959e",
+        "bytes": 33818,
+        "positive_negative_byte_identical": true
+      },
+      {
+        "path": "packages/app-shell/e2e/orchestra/visual-finish.spec.ts",
+        "sha256": "c5a6ac7ceba28ef77ce6e057a9ce0d5cfad43de357dab8b0e439439e6dee55a6",
+        "bytes": 29448,
+        "positive_negative_byte_identical": true
+      },
+      {
+        "path": "packages/app-shell/src/context/layout.tsx",
+        "sha256": "a042ac0d8b5afb90b679f2b985d9188428dfb6a87736990ca8fd5add5678ba75",
+        "bytes": 34726
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/sidebar.tsx",
+        "sha256": "7d9496b5bdf4a26e3fb072fc1ab9a9753e837c23667ad9c1e27ef70b237c4ccd",
+        "bytes": 33657
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/views/graph.ts",
+        "sha256": "5f75b3e2533bbb5e31736d50b1f4bf75836fbbc90ab938b4813bc2f6d66d82aa",
+        "bytes": 14029
+      }
+    ]
+  },
+  "request": {
+    "package": "app",
+    "directory": "packages/app-shell",
+    "runner": "playwright",
+    "args": [
+      "e2e/orchestra/chapter-env.spec.ts",
+      "e2e/orchestra/visual-finish.spec.ts",
+      "e2e/orchestra/chapter-kpis.spec.ts",
+      "e2e/orchestra/compact-navigation.spec.ts",
+      "e2e/regression/cross-server-tab-close.spec.ts",
+      "e2e/orchestra/project-git-init.spec.ts",
+      "e2e/regression/orchestra-accessibility.spec.ts"
+    ],
+    "config": "e2e/playwright.production.config.ts",
+    "env": {
+      "ORCHESTRA_CHANNEL": "prod"
+    }
+  },
+  "jobs": [
+    {
+      "id": 142131202531,
+      "name": "test (ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-11-30T19:46:40Z",
+      "completed_at": "2026-11-30T19:54:25Z",
+      "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46498910490/job/142131202531"
+    },
+    {
+      "id": 142136244633,
+      "name": "cleanup",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T19:54:28Z",
+      "completed_at": "2026-11-30T19:54:36Z",
+      "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46498910490/job/142136244633"
+    }
+  ],
+  "runtime": {
+    "selected_cases": 88,
+    "unique_selected_ids": 88,
+    "unique_runtime_ids": 88,
+    "selection_runtime_stability_ids_equal": true,
+    "file_counts": {
+      "orchestra/chapter-env.spec.ts": 14,
+      "orchestra/chapter-kpis.spec.ts": 19,
+      "orchestra/compact-navigation.spec.ts": 6,
+      "orchestra/project-git-init.spec.ts": 3,
+      "orchestra/visual-finish.spec.ts": 27,
+      "regression/cross-server-tab-close.spec.ts": 7,
+      "regression/orchestra-accessibility.spec.ts": 12
+    },
+    "passed": 87,
+    "failed": 1,
+    "skipped": 0,
+    "flaky": 0,
+    "retried_cases": 0,
+    "attempts": 88,
+    "all_attempts_retry_zero": true,
+    "workers": 1,
+    "actual_workers": 1,
+    "configured_retries": 0,
+    "repeat_each": 1,
+    "bundle": "production",
+    "stats": {
+      "startTime": "2026-11-30T19:48:53.846Z",
+      "duration": 324657.576,
+      "expected": 87,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0
+    },
+    "global_errors": [],
+    "stability": {
+      "schemaVersion": 1,
+      "result": "failed",
+      "admitted": false,
+      "executed": 88,
+      "skipped": 0,
+      "flaky": 0,
+      "retried": 0,
+      "attempts": 88,
+      "unapproved": [],
+      "sourceSha": "b7ef572faf404f391a7e2c02944a34e04a70faad",
+      "runId": 46498910490,
+      "runAttempt": 1,
+      "shard": "local"
+    },
+    "case_manifest": {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-positive/case-identities.json",
+      "bytes": 34354,
+      "sha256": "11d336d74d8250e9ea240a20695c62d70a8cceb65025fcbaac6f6c11eb310a54"
+    }
+  },
+  "negative_comparison": {
+    "run_id": 46497843389,
+    "receipt": {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative-qualification.json",
+      "bytes": 76511,
+      "sha256": "4f2b8eeb1061067fa16e9e72c3a3630d790f513f2a0bcdafbfa1cf84532e74f9"
+    },
+    "shared_ids": 41,
+    "all_shared_ids_present": true,
+    "all_shared_cases_passed_once": true,
+    "negative_failures_now_passed": [
+      {
+        "id": "6c4f537c2c4b0f999f46-a33aaf7df7eb1992b816",
+        "file": "orchestra/chapter-env.spec.ts",
+        "title": "edited environment values survive back, replacement and profile changes until an explicit choice",
+        "line": 298,
+        "expected_status": "passed",
+        "outcome": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 2772
+          }
+        ]
+      },
+      {
+        "id": "6c4f537c2c4b0f999f46-2d8fa0ca70056d0c996c",
+        "file": "orchestra/chapter-env.spec.ts",
+        "title": "Keep editing cancels a profile choice before its menu-close continuation",
+        "line": 338,
+        "expected_status": "passed",
+        "outcome": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 2624
+          }
+        ]
+      },
+      {
+        "id": "075ae1c04b70d39ee1df-c3fbf905bb9b6dfd1711",
+        "file": "orchestra/visual-finish.spec.ts",
+        "title": "Atlas unit file graph repaints its labels without resetting its zoom",
+        "line": 412,
+        "expected_status": "passed",
+        "outcome": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 2774
+          }
+        ]
+      }
+    ],
+    "scope_limit": "Positive has 47 additional cases; one of those failed. No case totals are combined across the two runs."
+  },
+  "additional_relevant_cases": [
+    {
+      "id": "c74adab1f21cdfcc3023-980184a47bc30802cd7a",
+      "file": "orchestra/chapter-kpis.spec.ts",
+      "title": "opening a chapter right after choosing a profile replaces Home while activity loads",
+      "line": 520,
+      "expected_status": "passed",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 1966
+        }
+      ]
+    },
+    {
+      "id": "8c8d2eae66cb3b74e9dc-f5c4e1fffb4ba4015b49",
+      "file": "orchestra/compact-navigation.spec.ts",
+      "title": "production builds show no WIP mark on any chapter page",
+      "line": 146,
+      "expected_status": "passed",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 2796
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-8b2d3e37472c8798440d",
+      "file": "orchestra/visual-finish.spec.ts",
+      "title": "Atlas respects live Reduce Motion changes, including particles and zoom",
+      "line": 579,
+      "expected_status": "passed",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 4820
+        }
+      ]
+    },
+    {
+      "id": "7842c0c7cacc40c3bf48-89262627a37e09464d4e",
+      "file": "regression/orchestra-accessibility.spec.ts",
+      "title": "dark: sidebar and profile menu are named, keyboard-ordered, return focus and meet contrast",
+      "line": 39,
+      "expected_status": "passed",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 7986
+        }
+      ]
+    },
+    {
+      "id": "7842c0c7cacc40c3bf48-028c22223bc5e2915629",
+      "file": "regression/orchestra-accessibility.spec.ts",
+      "title": "light: sidebar and profile menu are named, keyboard-ordered, return focus and meet contrast",
+      "line": 39,
+      "expected_status": "passed",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 8208
+        }
+      ]
+    },
+    {
+      "id": "7842c0c7cacc40c3bf48-01c6180c32b9bc7a343b",
+      "file": "regression/orchestra-accessibility.spec.ts",
+      "title": "Arabic RTL: sidebar keyboard order and profile focus return",
+      "line": 133,
+      "expected_status": "passed",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 2425
+        }
+      ]
+    }
+  ],
+  "failure": {
+    "case": {
+      "id": "7842c0c7cacc40c3bf48-b92390237b9d677ea50d",
+      "file": "regression/orchestra-accessibility.spec.ts",
+      "title": "light: evidence card and its replay and prepare-PR dialogs return focus and meet contrast",
+      "line": 284,
+      "expected_status": "passed",
+      "outcome": "unexpected",
+      "attempts": [
+        {
+          "status": "failed",
+          "retry": 0,
+          "duration_ms": 13433
+        }
+      ]
+    },
+    "location": {
+      "file": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/regression/orchestra-accessibility.spec.ts",
+      "column": 32,
+      "line": 327
+    },
+    "expected": "composer contains Prepare a pull request after Add to draft keyboard activation",
+    "observed": "composer remained Keep this draft for the unchanged 10000 ms assertion budget",
+    "diagnosis_state": "Source and trace investigation continues separately; this receipt preserves the failure without assigning an uninstrumented click target.",
+    "evidence": [
+      {
+        "case_id": "7842c0c7cacc40c3bf48-b92390237b9d677ea50d",
+        "name": "screenshot",
+        "content_type": "image/png",
+        "attempt": 0,
+        "attachment_index": 0,
+        "source": "artifact file",
+        "runner_path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/regression-orchestra-acces-9775b-urn-focus-and-meet-contrast-chromium/test-failed-1.png",
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-positive/extracted/packages/app-shell/e2e/test-results/regression-orchestra-acces-9775b-urn-focus-and-meet-contrast-chromium/test-failed-1.png",
+        "bytes": 338777,
+        "sha256": "ea5c99a07b6e56b9f39da211b4faa1dd42a8935dde143229dcee6bfc6810498f"
+      },
+      {
+        "case_id": "7842c0c7cacc40c3bf48-b92390237b9d677ea50d",
+        "name": "video",
+        "content_type": "video/webm",
+        "attempt": 0,
+        "attachment_index": 1,
+        "source": "artifact file",
+        "runner_path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/regression-orchestra-acces-9775b-urn-focus-and-meet-contrast-chromium/video.webm",
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-positive/extracted/packages/app-shell/e2e/test-results/regression-orchestra-acces-9775b-urn-focus-and-meet-contrast-chromium/video.webm",
+        "bytes": 387470,
+        "sha256": "1bd971522f9ae82dee8ff86d8274371a7cc7e2474e5bb507b914b89638ac39b6"
+      },
+      {
+        "case_id": "7842c0c7cacc40c3bf48-b92390237b9d677ea50d",
+        "name": "error-context",
+        "content_type": "text/markdown",
+        "attempt": 0,
+        "attachment_index": 2,
+        "source": "artifact file",
+        "runner_path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/regression-orchestra-acces-9775b-urn-focus-and-meet-contrast-chromium/error-context.md",
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-positive/extracted/packages/app-shell/e2e/test-results/regression-orchestra-acces-9775b-urn-focus-and-meet-contrast-chromium/error-context.md",
+        "bytes": 21151,
+        "sha256": "b17d675e7168db3a07790d2e8138d0b3384ecbf55e135e730fbbdc80969c9e65"
+      },
+      {
+        "case_id": "7842c0c7cacc40c3bf48-b92390237b9d677ea50d",
+        "name": "trace",
+        "content_type": "application/zip",
+        "attempt": 0,
+        "attachment_index": 3,
+        "source": "artifact file",
+        "runner_path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/regression-orchestra-acces-9775b-urn-focus-and-meet-contrast-chromium/trace.zip",
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-positive/extracted/packages/app-shell/e2e/test-results/regression-orchestra-acces-9775b-urn-focus-and-meet-contrast-chromium/trace.zip",
+        "bytes": 2565909,
+        "sha256": "e6050e1129160d2255c19c9978236183da1e7b179a87513c364adb31348c6614"
+      }
+    ]
+  },
+  "artifact": {
+    "artifact_id": 15418710162,
+    "zip_path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-positive/artifact-15418710162.zip",
+    "zip_bytes": 63723994,
+    "zip_sha256": "613de90a799ec37d2dd8012517e645c73012700188c0fde2e125728e557faa08",
+    "entries": 123,
+    "file_count": 123,
+    "safe_extraction": true
+  },
+  "artifact_manifest": {
+    "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-positive/artifact-manifest.json",
+    "bytes": 29617,
+    "sha256": "49a2aeab92c25280309ac31ad63e65570ffa6cc95db82b99cef41278031c5ae4"
+  },
+  "attachments": {
+    "count": 157,
+    "by_content_type": {
+      "image/png": 84,
+      "application/json": 70,
+      "video/webm": 1,
+      "text/markdown": 1,
+      "application/zip": 1
+    },
+    "manifest": {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-positive/attachments-manifest.json",
+      "bytes": 83223,
+      "sha256": "12b549066af9fa628ca08ada17370638b386f2967dcb8eb893257957b8bc4370"
+    },
+    "priority": [
+      {
+        "case_id": "075ae1c04b70d39ee1df-c3fbf905bb9b6dfd1711",
+        "name": "atlas-unit-map-live-theme",
+        "content_type": "image/png",
+        "attempt": 0,
+        "attachment_index": 0,
+        "source": "runtime inline base64 decoded losslessly",
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-positive/attachments/075ae1c04b70d39ee1df-c3fbf905bb9b6dfd1711-00-atlas-unit-map-live-theme.png",
+        "bytes": 408903,
+        "sha256": "f0334fa6c9e38eefab0ae380e7168264fbe1168db547d29a2398746acdd522e0"
+      },
+      {
+        "case_id": "075ae1c04b70d39ee1df-c3fbf905bb9b6dfd1711",
+        "name": "atlas-unit-map-live-theme-computed",
+        "content_type": "application/json",
+        "attempt": 0,
+        "attachment_index": 1,
+        "source": "runtime inline base64 decoded losslessly",
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-positive/attachments/075ae1c04b70d39ee1df-c3fbf905bb9b6dfd1711-01-atlas-unit-map-live-theme-computed.json",
+        "bytes": 177,
+        "sha256": "8e4dd52f5ad4958d15c17fb1d7ae5d6e373db79e00648ed43aa23818aadad735"
+      },
+      {
+        "case_id": "7842c0c7cacc40c3bf48-b92390237b9d677ea50d",
+        "name": "screenshot",
+        "content_type": "image/png",
+        "attempt": 0,
+        "attachment_index": 0,
+        "source": "artifact file",
+        "runner_path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/regression-orchestra-acces-9775b-urn-focus-and-meet-contrast-chromium/test-failed-1.png",
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-positive/extracted/packages/app-shell/e2e/test-results/regression-orchestra-acces-9775b-urn-focus-and-meet-contrast-chromium/test-failed-1.png",
+        "bytes": 338777,
+        "sha256": "ea5c99a07b6e56b9f39da211b4faa1dd42a8935dde143229dcee6bfc6810498f"
+      },
+      {
+        "case_id": "7842c0c7cacc40c3bf48-b92390237b9d677ea50d",
+        "name": "video",
+        "content_type": "video/webm",
+        "attempt": 0,
+        "attachment_index": 1,
+        "source": "artifact file",
+        "runner_path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/regression-orchestra-acces-9775b-urn-focus-and-meet-contrast-chromium/video.webm",
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-positive/extracted/packages/app-shell/e2e/test-results/regression-orchestra-acces-9775b-urn-focus-and-meet-contrast-chromium/video.webm",
+        "bytes": 387470,
+        "sha256": "1bd971522f9ae82dee8ff86d8274371a7cc7e2474e5bb507b914b89638ac39b6"
+      },
+      {
+        "case_id": "7842c0c7cacc40c3bf48-b92390237b9d677ea50d",
+        "name": "error-context",
+        "content_type": "text/markdown",
+        "attempt": 0,
+        "attachment_index": 2,
+        "source": "artifact file",
+        "runner_path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/regression-orchestra-acces-9775b-urn-focus-and-meet-contrast-chromium/error-context.md",
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-positive/extracted/packages/app-shell/e2e/test-results/regression-orchestra-acces-9775b-urn-focus-and-meet-contrast-chromium/error-context.md",
+        "bytes": 21151,
+        "sha256": "b17d675e7168db3a07790d2e8138d0b3384ecbf55e135e730fbbdc80969c9e65"
+      },
+      {
+        "case_id": "7842c0c7cacc40c3bf48-b92390237b9d677ea50d",
+        "name": "trace",
+        "content_type": "application/zip",
+        "attempt": 0,
+        "attachment_index": 3,
+        "source": "artifact file",
+        "runner_path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/regression-orchestra-acces-9775b-urn-focus-and-meet-contrast-chromium/trace.zip",
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-positive/extracted/packages/app-shell/e2e/test-results/regression-orchestra-acces-9775b-urn-focus-and-meet-contrast-chromium/trace.zip",
+        "bytes": 2565909,
+        "sha256": "e6050e1129160d2255c19c9978236183da1e7b179a87513c364adb31348c6614"
+      }
+    ]
+  },
+  "accessibility_contrast": {
+    "reports": 7,
+    "targets": 134,
+    "all_saved_targets_at_or_above_required": true,
+    "manifest": {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-positive/contrast-manifest.json",
+      "bytes": 3051,
+      "sha256": "74abd2b8b9b94f9530796925d6af5ba9af1d043b4e8fbcf37b91cecdb058c86c"
+    },
+    "limit": "The failing light evidence case never reached its final report(results) call; its contrast report is absent. Do not infer full eight-report contrast qualification."
+  },
+  "source_receipts": [
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-positive/api-final-run.json",
+      "bytes": 14159,
+      "sha256": "7a1028572642e3b4934d92765b5927ed817b77ac3cbc0a8bc9df36e360a7e0be"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-positive/api-final-jobs.json",
+      "bytes": 11027,
+      "sha256": "3d89b62a4d273fb105a38ec9d9b1f97d7a564379811de4a0361a500f634bf6e5"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-positive/api-artifacts.json",
+      "bytes": 868,
+      "sha256": "c12142e74f080eed77680ddd8858906ad997d36cde1eabe547d6785238c31b2c"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-positive/api-product.json",
+      "bytes": 1353,
+      "sha256": "cfbfde268da78bc505bd9bb728b4872abd5401ee3c7fcc77bf4ee082b483ff8b"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-positive/api-ci.json",
+      "bytes": 1352,
+      "sha256": "8e4643720059337787031449f3378e9fd059043b1e92270959fa03685fa96a12"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-positive/api-ci-compare.json",
+      "bytes": 14435,
+      "sha256": "f2501a9f3a68493560de55f0ce4719552607b10b3cf892f4bcc7b2f0c9333b70"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-positive/api-product-compare.json",
+      "bytes": 25015,
+      "sha256": "136cc21d7ff82036e353ff274f69e7bb8a4f58890ec659e23abcb781f608b7f0"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-positive/ci-request.json",
+      "bytes": 528,
+      "sha256": "ee4916447b9ac7b923fdb0528afa5655cf62bca153ca6d9765e7c732b34daef8"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-positive/job-142131202531.log",
+      "bytes": 121916,
+      "sha256": "da1f1da8212a12b9a7c3a30c0837800de0ddd4e74f5a660a74d3643ffabd5e46"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-positive/job-142136244633.log",
+      "bytes": 2297,
+      "sha256": "ca2398745f5578201e2e987870b1e5303cb22f4157bb8bb3ab6b81a577755f86"
+    }
+  ],
+  "report_receipts": [
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-positive/extracted/test-ci-evidence/playwright-selection.json",
+      "bytes": 58895,
+      "sha256": "f1ae0ee911def335f860c6ed94a6eea165910ecef648febd2f3199cb4ffdb141"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-positive/extracted/test-ci-evidence/playwright-runtime.json",
+      "bytes": 35526844,
+      "sha256": "9de6a029bd6c3393bfe2b667e412a66d714f5903677bfb2ff14c43074e7ecdee"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-positive/extracted/packages/app-shell/e2e/test-results/stability.json",
+      "bytes": 25448,
+      "sha256": "de6a2b97f14db64ad9d71cc8e8b96fd8d00df9dc98ed46a1848c688c8806b45e"
+    }
+  ],
+  "limits": [
+    "No local repository tests, reruns, source edits, commits, pushes, or PR mutations performed while qualifying this run.",
+    "This failed 88-case scoped run is not a successful final full matrix and is not a merge authorization.",
+    "Screenshots and computed contrast are preserved, but no new human visual PASS is asserted here.",
+    "Chromium production browser evidence does not establish native screen-reader, IME, touch, desktop window-manager, or OS accessibility behavior.",
+    "Raw logs remain outside the checkout and are referenced by exact UTF-8 bytes and SHA256."
+  ]
+}

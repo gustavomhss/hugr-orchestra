@@ -6142,6 +6142,12 @@
       "note": "Explicit timeout/unavailable/known-error variants are not separately exercised; generic recovery wrapper covers their path."
     },
     {
+      "id": "VIS-04",
+      "criterion": 4,
+      "coverage": "partial_proof",
+      "note": "The four final cases prove request deduplication, Retry, fulfilled-result behavior and owner lifetime at runtime. Session draft preservation is supported by source review: this notification-only change does not touch draft storage or submission. The terminal-create scenarios do not fill and assert a session draft, so that part of the criterion is not claimed as separately runtime-proved."
+    },
+    {
       "id": "DS-04",
       "criterion": 3,
       "coverage": "source_shared_path",
@@ -6242,5 +6248,12 @@
       "failed": 0
     },
     "interpretation": "This later parent receipt supplements the independent reviewer's earlier pending-benchmark note. Performance interpretation is in performance-review.md. Full epic and merge remain recorded on PR #1769 after this evidence snapshot."
+  },
+  "recovery_index_followup": {
+    "date": "2026-11-30",
+    "previous_file_sha256": "c7358fad51a4d60e299c06a0e792adbbba8d6804ab2bc6fd32853becfbf5b5f7",
+    "correction": "Added the omitted VIS-04 criterion 4 index entry verbatim from status.json. The existing 31-count summary was correct for its four coverage categories; the index had only 30 entries. No acceptance object, criterion, severity, proof boundary or runtime claim changed.",
+    "source": "status.json#/items/28/acceptance/3",
+    "scope": "Index only; other limitation and not_applicable categories retain their separate records."
   }
 }

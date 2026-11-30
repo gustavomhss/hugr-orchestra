@@ -1,0 +1,961 @@
+{
+  "schema": "xinelo-recovery-followup-summary/v1",
+  "record_type": "Recovery follow-up evidence snapshot prepared before the combined full gate",
+  "prepared_at_utc": "2026-11-30T20:15:21.428083+00:00",
+  "repository": "gustavomhss/hugr-orchestra",
+  "pull_request": 1769,
+  "source_commit": "e6c83681625d3194ae498fd6f1004e98e8e11f45",
+  "source_tree": "80bc15ae364060abd60376a3fdfa3461c2ce621e",
+  "target": "dev",
+  "production_release_in_scope": false,
+  "overall_status": "Scoped repairs are documented; final integrated full gate and merge remain pending. The historical full gate and 88-case positive run remain failed.",
+  "source_chain": [
+    {
+      "role": "failed_full_gate",
+      "commit": "ae949d3dcdfda5847d8d37f32becb670e6dfc70f",
+      "tree": "bd4b26868bb67e2dd70c55eb260fa5da61f33bc0",
+      "parents": [
+        "9cbc959a8447f8a71db23e84c463a44a6b93dc6d"
+      ],
+      "url": "https://github.com/gustavomhss/hugr-orchestra/commit/ae949d3dcdfda5847d8d37f32becb670e6dfc70f"
+    },
+    {
+      "role": "documentation_packaging_repair",
+      "commit": "0ba67495d6b33cb5e6be402cccc545eccb107bde",
+      "tree": "ce7beac4645b8e6cd4572cfeab8fe020ed4b0a3f",
+      "parents": [
+        "ae949d3dcdfda5847d8d37f32becb670e6dfc70f"
+      ],
+      "url": "https://github.com/gustavomhss/hugr-orchestra/commit/0ba67495d6b33cb5e6be402cccc545eccb107bde"
+    },
+    {
+      "role": "test_only_negative_control",
+      "commit": "4db1da962899393995240721b16888cb1afdbfdd",
+      "tree": "17dbc1f50efa9a356b63c5bc3afb23f1c75b6568",
+      "parents": [
+        "0ba67495d6b33cb5e6be402cccc545eccb107bde"
+      ],
+      "url": "https://github.com/gustavomhss/hugr-orchestra/commit/4db1da962899393995240721b16888cb1afdbfdd"
+    },
+    {
+      "role": "profile_and_atlas_product_repairs",
+      "commit": "ace22a509c4d3066a3037b56683499a74165f620",
+      "tree": "527527d7291efb9c12f09e7d8a635e018ac15406",
+      "parents": [
+        "4db1da962899393995240721b16888cb1afdbfdd"
+      ],
+      "url": "https://github.com/gustavomhss/hugr-orchestra/commit/ace22a509c4d3066a3037b56683499a74165f620"
+    },
+    {
+      "role": "keyboard_focus_test_repair",
+      "commit": "e6c83681625d3194ae498fd6f1004e98e8e11f45",
+      "tree": "80bc15ae364060abd60376a3fdfa3461c2ce621e",
+      "parents": [
+        "ace22a509c4d3066a3037b56683499a74165f620"
+      ],
+      "url": "https://github.com/gustavomhss/hugr-orchestra/commit/e6c83681625d3194ae498fd6f1004e98e8e11f45"
+    }
+  ],
+  "historical_full_gate": {
+    "receipt": {
+      "path": "recovery-followup-full-gate-failed.json",
+      "bytes": 1213876,
+      "sha256": "ccfd3bc95590ff068ca0b2c07fe7d4cb2408bdb5611de3a9d30777ce5617fce2",
+      "source_path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/final-test-qualification.json"
+    },
+    "run": {
+      "id": 46490169555,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46490169555",
+      "path": ".github/workflows/test.yml",
+      "event": "pull_request",
+      "head_sha": "ae949d3dcdfda5847d8d37f32becb670e6dfc70f",
+      "check_suite_id": 125746164089,
+      "run_attempt": 1,
+      "created_at": "2026-11-30T18:58:47Z",
+      "run_started_at": "2026-11-30T18:58:47Z",
+      "updated_at": "2026-11-30T20:01:21Z",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    "head": "ae949d3dcdfda5847d8d37f32becb670e6dfc70f",
+    "base": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+    "tested_merge": "d1488c4a79098fdddb8ecc131dfb04c84c7d5e53",
+    "tree": "bd4b26868bb67e2dd70c55eb260fa5da61f33bc0",
+    "jobs": {
+      "success": 92,
+      "skipped": 1,
+      "failure": 4,
+      "cancelled": 1
+    },
+    "expected_and_observed_jobs": 98,
+    "e2e": {
+      "expected_shards": 9,
+      "collected": 9,
+      "unique_shards": 9,
+      "identity_and_counts_valid": true,
+      "clean": false,
+      "clean_shards": 7,
+      "unstable_shards": [
+        "e2e-linux-7of9",
+        "e2e-linux-8of9"
+      ],
+      "reused_shards": 0,
+      "fresh_shards": 9,
+      "executed": 697,
+      "passed": 695,
+      "skipped": 3,
+      "failed": 0,
+      "flaky": 2,
+      "retried": 2,
+      "retries_total": 3,
+      "attempts": 700,
+      "total_cases": 700
+    },
+    "same_700_case_ids_as_previous_full": true,
+    "preexisting_skip_ids": [
+      "04f9047ef1c760201b9b-e82cb7b17093bde8fd5e",
+      "cda23c0e7711b1665231-b25dfd5f160d71d0b284",
+      "221d894399d1e86bdacc-5398909c38495e951f4e"
+    ],
+    "qualification_clean": false,
+    "failures": [
+      {
+        "job_id": 142101639002,
+        "lane": "linux core 3/16",
+        "cause": "An embedded historical log caused the source-scope guard to reject the documentation file."
+      },
+      {
+        "job_id": 142101643256,
+        "lane": "windows core 8/16",
+        "cause": "Same documentation source-scope guard failure, observed on this Windows shard."
+      },
+      {
+        "job_id": 142101494237,
+        "lane": "e2e linux 7/9",
+        "case_id": "6c4f537c2c4b0f999f46-a33aaf7df7eb1992b816",
+        "cause": "Profile confirmation overlay reappeared; one retry produced a flaky case."
+      },
+      {
+        "job_id": 142101494145,
+        "lane": "e2e linux 8/9",
+        "case_id": "075ae1c04b70d39ee1df-c3fbf905bb9b6dfd1711",
+        "cause": "Atlas automatic fit overwrote the user transform; two retries produced a flaky case."
+      }
+    ],
+    "cancelled_job": 142101658727,
+    "cache_limit": "All nine E2E reuse flags and input keys/origins were audited, with zero reused shards. Unit cache provenance was inspected only for the three Maestro jobs listed in audited_unit_executions; this report does not claim that every unit job was a new execution.",
+    "identity_limit": "This is evidence only for the frozen head and verified merge above; mutable pull_requests associations are not proof of the historical source."
+  },
+  "other_gates_on_historical_head": {
+    "receipt": {
+      "path": "recovery-followup-other-gates.json",
+      "bytes": 88218,
+      "sha256": "24b96a61194f48c6b8ab50b50796a8cbf183bc54ccd20236f425f6e0b449fea6",
+      "source_path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/final-other-gates.json"
+    },
+    "head": "ae949d3dcdfda5847d8d37f32becb670e6dfc70f",
+    "tested_merge": "d1488c4a79098fdddb8ecc131dfb04c84c7d5e53",
+    "applicable_workflows_passed": 6,
+    "executed_jobs_success": 8,
+    "expected_skipped_jobs": 1,
+    "executed_checkouts_verified": 8,
+    "runs": [
+      {
+        "workflow": "typecheck",
+        "run_id": 46490168708,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46490168708",
+        "head_sha": "ae949d3dcdfda5847d8d37f32becb670e6dfc70f",
+        "attempt": 1,
+        "conclusion": "success",
+        "jobs": [
+          {
+            "id": 142100323669,
+            "name": "typecheck",
+            "conclusion": "success"
+          }
+        ],
+        "verified_checkout_shas": [
+          "d1488c4a79098fdddb8ecc131dfb04c84c7d5e53"
+        ],
+        "limit": null
+      },
+      {
+        "workflow": "native",
+        "run_id": 46490169074,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46490169074",
+        "head_sha": "ae949d3dcdfda5847d8d37f32becb670e6dfc70f",
+        "attempt": 1,
+        "conclusion": "success",
+        "jobs": [
+          {
+            "id": 142100323238,
+            "name": "helper",
+            "conclusion": "success"
+          },
+          {
+            "id": 142100323822,
+            "name": "workspace",
+            "conclusion": "success"
+          },
+          {
+            "id": 142100323942,
+            "name": "app-dock",
+            "conclusion": "success"
+          }
+        ],
+        "verified_checkout_shas": [
+          "d1488c4a79098fdddb8ecc131dfb04c84c7d5e53"
+        ],
+        "limit": null
+      },
+      {
+        "workflow": "storybook",
+        "run_id": 46490168871,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46490168871",
+        "head_sha": "ae949d3dcdfda5847d8d37f32becb670e6dfc70f",
+        "attempt": 1,
+        "conclusion": "success",
+        "jobs": [
+          {
+            "id": 142100323193,
+            "name": "storybook build",
+            "conclusion": "success"
+          }
+        ],
+        "verified_checkout_shas": [
+          "d1488c4a79098fdddb8ecc131dfb04c84c7d5e53"
+        ],
+        "limit": null
+      },
+      {
+        "workflow": "nix-eval",
+        "run_id": 46490168947,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46490168947",
+        "head_sha": "ae949d3dcdfda5847d8d37f32becb670e6dfc70f",
+        "attempt": 1,
+        "conclusion": "success",
+        "jobs": [
+          {
+            "id": 142100323121,
+            "name": "nix-eval",
+            "conclusion": "success"
+          }
+        ],
+        "verified_checkout_shas": [
+          "d1488c4a79098fdddb8ecc131dfb04c84c7d5e53"
+        ],
+        "limit": null
+      },
+      {
+        "workflow": "guards",
+        "run_id": 46490169425,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46490169425",
+        "head_sha": "ae949d3dcdfda5847d8d37f32becb670e6dfc70f",
+        "attempt": 1,
+        "conclusion": "success",
+        "jobs": [
+          {
+            "id": 142100331132,
+            "name": "guards",
+            "conclusion": "success"
+          }
+        ],
+        "verified_checkout_shas": [
+          "d1488c4a79098fdddb8ecc131dfb04c84c7d5e53"
+        ],
+        "limit": null
+      },
+      {
+        "workflow": "atlas-guard",
+        "run_id": 46489815859,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46489815859",
+        "head_sha": "ae949d3dcdfda5847d8d37f32becb670e6dfc70f",
+        "attempt": 1,
+        "conclusion": "success",
+        "jobs": [
+          {
+            "id": 142099046949,
+            "name": "atlas own-snapshot guard",
+            "conclusion": "success"
+          }
+        ],
+        "verified_checkout_shas": [
+          "d1488c4a79098fdddb8ecc131dfb04c84c7d5e53"
+        ],
+        "limit": "Scope detection passed; contract build and Own guard did not execute because no Own-anchored paths changed."
+      },
+      {
+        "workflow": "omni-artifacts-proof",
+        "run_id": 46490168672,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46490168672",
+        "head_sha": "ae949d3dcdfda5847d8d37f32becb670e6dfc70f",
+        "attempt": 1,
+        "conclusion": "skipped",
+        "jobs": [
+          {
+            "id": 142100325419,
+            "name": "proof",
+            "conclusion": "skipped"
+          }
+        ],
+        "verified_checkout_shas": [],
+        "limit": "Conditional proof job skipped because its separate label was absent; no checkout claimed."
+      }
+    ],
+    "earlier_guards": {
+      "selected": 46490169425,
+      "earlierSynchronizeSuccess": 46489815963,
+      "intermediateUnlabelledCancelled": 46490164094,
+      "interpretation": "The latest applicable guards run is authoritative. The intermediate cancellation remains recorded as cancelled, consistent with cancel-in-progress and the parent's observed relabel sequence."
+    },
+    "limits": [
+      "This receipt excludes the full test workflow and cannot make that gate green.",
+      "Nix evaluates derivations and development shells; it does not build or execute packages on every target platform.",
+      "Native workflow evidence is limited to the recorded Linux and Electron harnesses; macOS VoiceOver, physical touch/pen, OS IME and native zoom remain outside this scope.",
+      "Expected mutation/control failures must be interpreted with the native harness and successful enclosing step, not counted as product gate failures.",
+      "No checkout verification is claimed for the skipped Omni proof job."
+    ],
+    "does_not_qualify_followup_head": true
+  },
+  "documentation_packaging_repair": {
+    "receipt": {
+      "path": "recovery-followup-evidence-scope.json",
+      "bytes": 22633,
+      "sha256": "1a4e41a00ee751eae5c9700692e8534c092f6f9dbf99df93106224dcefe1a0d4",
+      "source_path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/evidence-packaging-ci-qualification.json"
+    },
+    "product_commit": "0ba67495d6b33cb5e6be402cccc545eccb107bde",
+    "product_tree": "ce7beac4645b8e6cd4572cfeab8fe020ed4b0a3f",
+    "ci_commit": "2fd9da2fdc8e5198536327bdbd97180c26f26e09",
+    "ci_tree": "bc4d107907508480b491142c49f5236bbd80b8f5",
+    "ci_only_delta": ".ci-run.json",
+    "run": {
+      "id": 46493523997,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46493523997",
+      "head_sha": "2fd9da2fdc8e5198536327bdbd97180c26f26e09",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "product_delta_paths": [
+      "docs/qa/ux-ui-design/2026-11-29/README.md",
+      "docs/qa/ux-ui-design/2026-11-29/recovery-full-gate-failed.json",
+      "docs/qa/ux-ui-design/2026-11-29/recovery-integration-summary.json"
+    ],
+    "source_guard_and_ledger_unchanged": true,
+    "outcomes": [
+      {
+        "os": "linux",
+        "job_id": 142112150215,
+        "result": "success",
+        "pass": 14,
+        "fail": 0,
+        "skip": 0,
+        "retries_observed": 0,
+        "files": 1,
+        "duration_seconds": 2.25
+      },
+      {
+        "os": "windows",
+        "job_id": 142112149635,
+        "result": "success",
+        "pass": 14,
+        "fail": 0,
+        "skip": 0,
+        "retries_observed": 0,
+        "files": 1,
+        "duration_seconds": 6.44
+      }
+    ],
+    "distinct_source_cases": 14,
+    "platforms": 2,
+    "counting_limit": "The same 14 cases ran on each OS; this is not 28 distinct cases.",
+    "native_spawn_limit": "The outer control verdict was not applicable on both platforms, with no native spawn or delegation.",
+    "scope_limit": "Exact test-omni-control.test.ts regression for evidence-packaging repair; not a final full-suite qualification or merge authorization."
+  },
+  "negative_control": {
+    "receipt": {
+      "path": "recovery-followup-negative-control.json",
+      "bytes": 76511,
+      "sha256": "4f2b8eeb1061067fa16e9e72c3a3630d790f513f2a0bcdafbfa1cf84532e74f9",
+      "source_path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative-qualification.json"
+    },
+    "run_id": 46497843389,
+    "run_attempt": 1,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46497843389",
+    "product_baseline": "0ba67495d6b33cb5e6be402cccc545eccb107bde",
+    "test_only_source": "4db1da962899393995240721b16888cb1afdbfdd",
+    "source_tree": "17dbc1f50efa9a356b63c5bc3afb23f1c75b6568",
+    "ci_commit": "c960d96d94281392773c15e1cdb3308b25e0182d",
+    "ci_tree": "13f58098e211b075966004e55102e3c6b9cfec20",
+    "production_changes_vs_baseline": [],
+    "ci_only_delta": ".ci-run.json",
+    "workflow_conclusion": "failure",
+    "verdict": "EXPECTED_PRODUCT_DEFECTS_CONFIRMED",
+    "suite_admitted": false,
+    "counts": {
+      "testsSelected": 41,
+      "testsExecuted": 41,
+      "attempts": 41,
+      "passed": 38,
+      "failed": 3,
+      "skipped": 0,
+      "flaky": 0,
+      "retried": 0,
+      "workers": 1,
+      "actualWorkers": 1,
+      "retries": 0
+    },
+    "mechanisms_confirmed": [
+      "A cancelled profile choice reopened a confirmation after the held menu-close continuation completed.",
+      "Atlas automatic fit overwrote the wheel-selected transform after controlled virtual time."
+    ],
+    "corroborating_third_failure": "The strengthened original Environment case independently reproduced the same expanded-overlay timeout.",
+    "artifact": {
+      "id": 15416460086,
+      "digest_api": "sha256:d992b6df305020633f8576c25dd340aab2a7445cae6b043213761e3c3a1bba29",
+      "download_sha256_verified": true,
+      "compressed_bytes": 58932474
+    },
+    "limit": "38/41 is an expected negative-control failure, not a passing product suite. Assertions after each failed boundary did not run."
+  },
+  "repaired_product_scoped_positive": {
+    "receipt": {
+      "path": "recovery-followup-interface-failed.json",
+      "bytes": 24114,
+      "sha256": "4f1a87e6cb62230b64390d9e2d0d027bf6cca8c570ce0215f442eb4ad07a302e",
+      "source_path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-positive-qualification.json"
+    },
+    "product_commit": "ace22a509c4d3066a3037b56683499a74165f620",
+    "product_tree": "527527d7291efb9c12f09e7d8a635e018ac15406",
+    "ci_commit": "b7ef572faf404f391a7e2c02944a34e04a70faad",
+    "ci_tree": "b3f8e78ba4fbf8f62da84304a3e7ed7f110c9373",
+    "ci_only_delta": [
+      ".ci-run.json"
+    ],
+    "run_id": 46498910490,
+    "run_attempt": 1,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46498910490",
+    "conclusion": "failure",
+    "counts": {
+      "selected_cases": 88,
+      "passed": 87,
+      "failed": 1,
+      "skipped": 0,
+      "flaky": 0,
+      "retried_cases": 0,
+      "attempts": 88,
+      "workers": 1,
+      "configured_retries": 0
+    },
+    "shared_negative_cases": 41,
+    "all_shared_cases_passed_once": true,
+    "negative_failures_now_passed": [
+      {
+        "id": "6c4f537c2c4b0f999f46-a33aaf7df7eb1992b816",
+        "file": "orchestra/chapter-env.spec.ts",
+        "title": "edited environment values survive back, replacement and profile changes until an explicit choice",
+        "attempts": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 2772
+          }
+        ]
+      },
+      {
+        "id": "6c4f537c2c4b0f999f46-2d8fa0ca70056d0c996c",
+        "file": "orchestra/chapter-env.spec.ts",
+        "title": "Keep editing cancels a profile choice before its menu-close continuation",
+        "attempts": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 2624
+          }
+        ]
+      },
+      {
+        "id": "075ae1c04b70d39ee1df-c3fbf905bb9b6dfd1711",
+        "file": "orchestra/visual-finish.spec.ts",
+        "title": "Atlas unit file graph repaints its labels without resetting its zoom",
+        "attempts": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 2774
+          }
+        ]
+      }
+    ],
+    "env_and_atlas_tests_byte_identical_to_negative": [
+      {
+        "path": "packages/app-shell/e2e/orchestra/chapter-env.spec.ts",
+        "sha256": "ba04148e1a5a1399db9c67cf897ef0a1967d430d0de8ed98d5fd0242c8aa959e",
+        "bytes": 33818,
+        "positive_negative_byte_identical": true
+      },
+      {
+        "path": "packages/app-shell/e2e/orchestra/visual-finish.spec.ts",
+        "sha256": "c5a6ac7ceba28ef77ce6e057a9ce0d5cfad43de357dab8b0e439439e6dee55a6",
+        "bytes": 29448,
+        "positive_negative_byte_identical": true
+      }
+    ],
+    "remaining_failure": {
+      "case": {
+        "id": "7842c0c7cacc40c3bf48-b92390237b9d677ea50d",
+        "file": "regression/orchestra-accessibility.spec.ts",
+        "title": "light: evidence card and its replay and prepare-PR dialogs return focus and meet contrast",
+        "line": 284,
+        "expected_status": "passed",
+        "outcome": "unexpected",
+        "attempts": [
+          {
+            "status": "failed",
+            "retry": 0,
+            "duration_ms": 13433
+          }
+        ]
+      },
+      "location": {
+        "file": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/regression/orchestra-accessibility.spec.ts",
+        "column": 32,
+        "line": 327
+      },
+      "expected": "composer contains Prepare a pull request after Add to draft keyboard activation",
+      "observed": "composer remained Keep this draft for the unchanged 10000 ms assertion budget"
+    },
+    "contrast": {
+      "reports": 7,
+      "targets": 134,
+      "all_saved_targets_at_or_above_required": true,
+      "limit": "The failing light evidence case never reached its final report(results) call; its contrast report is absent. Do not infer full eight-report contrast qualification."
+    },
+    "artifact": {
+      "artifact_id": 15418710162,
+      "zip_bytes": 63723994,
+      "zip_sha256": "613de90a799ec37d2dd8012517e645c73012700188c0fde2e125728e557faa08"
+    },
+    "limit": "87/88 remains a failed scoped run. Its 47 extra cases are not combined with the negative run to create a synthetic passing total."
+  },
+  "keyboard_followup": {
+    "receipt": {
+      "path": "recovery-followup-keyboard-qualified.json",
+      "bytes": 15012,
+      "sha256": "e1c61569836e0810462496db9d3fc377194f890b6b682f15d1a42cb89fd90303",
+      "source_path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/evidence-keyboard-qualification.json"
+    },
+    "status": "PASS_SCOPED_PRODUCTION_BROWSER_QUALIFICATION",
+    "identity": {
+      "source_commit": "e6c83681625d3194ae498fd6f1004e98e8e11f45",
+      "source_tree": "80bc15ae364060abd60376a3fdfa3461c2ce621e",
+      "source_parent": "ace22a509c4d3066a3037b56683499a74165f620",
+      "ci_commit": "1656d991b22955726959858a4ae3f3736d86302c",
+      "ci_tree": "59e7a1408a6e9523482b1bec2932f8971dcdace6",
+      "ci_parent": "e6c83681625d3194ae498fd6f1004e98e8e11f45",
+      "ci_delta": [
+        {
+          "filename": ".ci-run.json",
+          "status": "added",
+          "sha": "1f1c415bca80ce523c3ceb4a18c089e85c7bb960"
+        }
+      ],
+      "source_delta": [
+        {
+          "filename": "packages/app-shell/e2e/regression/orchestra-accessibility.spec.ts",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 1,
+          "sha": "a31ebe53cba85ffa42e3e2b2fc44ddaf4c4b0730"
+        }
+      ]
+    },
+    "run_id": 46502676579,
+    "run_attempt": 1,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46502676579",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 142144581377,
+        "name": "test (ubuntu-24.04)",
+        "conclusion": "success"
+      },
+      {
+        "id": 142146763937,
+        "name": "cleanup",
+        "conclusion": "success"
+      }
+    ],
+    "counts": {
+      "selected_cases": 12,
+      "runtime_cases": 12,
+      "unique_ids": 12,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "retried_cases": 0,
+      "attempts": 12,
+      "workers": 1,
+      "configured_retries": 0
+    },
+    "predecessor_ids_preserved": true,
+    "source_change": "Only the existing accessibility spec changed: wait for the intended dialog control to be focused before keyboard confirmation; expectations and test budget retained.",
+    "artifact": {
+      "artifact_id": 15417534341,
+      "zip_path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/evidence-keyboard/artifact-15417534341.zip",
+      "zip_bytes": 292117,
+      "zip_sha256": "8a95660e1453cfd04d37f6d7393ae45bcfcb134ae1d71433bb352ecbe85a5486",
+      "entries": 14,
+      "file_count": 14,
+      "safe_extraction": true
+    },
+    "limit": "This 12-case scoped success was frozen after the initial pending request. It supersedes the pending keyboard status only; it does not rewrite the failed 88-case run or qualify the complete final source."
+  },
+  "windows_setup": {
+    "receipt": {
+      "path": "recovery-followup-windows-setup.json",
+      "bytes": 19123,
+      "sha256": "9bed0a91c983385c83e069df089c84361b1518707f4206b688928b0735018a9a",
+      "source_path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/windows-maestro-setup-diagnosis.json"
+    },
+    "historical_run_id": 46490169555,
+    "historical_job_id": 142101658727,
+    "conclusion": "cancelled",
+    "timings": {
+      "job_duration_seconds": 614,
+      "setup_bun_seconds": 345,
+      "unit_step_seconds": 216,
+      "dependency_install_seconds": 312.26,
+      "install_composite_step_seconds": 322.717,
+      "reported_tree_sitter_postinstall_seconds": 248,
+      "job_budget_minutes": 10,
+      "unit_step_budget_minutes": 8
+    },
+    "observed_passed_cases": 1,
+    "file_case_count": 6,
+    "last_completed_case": "F4",
+    "next_defined_case": "F6",
+    "interpretation": "API cancellation and 614-second total duration are consistent with the existing global job deadline. Dependency installation consumed 312.26 seconds; no explicit timeout annotation or final F6 result is available.",
+    "source_or_budget_fix_implemented_by_this_summary": false,
+    "complete_gate_qualification_pending": true,
+    "recommended_action": "Keep the existing setup and planner for the next complete gate. No speculative setup change or warm-cache guarantee is claimed."
+  },
+  "visual_review": {
+    "receipt": {
+      "path": "recovery-followup-visual-review.json",
+      "bytes": 2056,
+      "sha256": "9c2903b9f96b09a9da942cca3e72f4eb21abb24bf8e1f7cf6aeb61cb15674a49",
+      "source_path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-followup-visual-review.json"
+    },
+    "source_commit": "ace22a509c4d3066a3037b56683499a74165f620",
+    "run": 46498910490,
+    "original_pngs_reviewed": 3,
+    "surfaces": [
+      "Environment dark import/edit/download",
+      "Atlas light unit map",
+      "Failed light evidence-dialog case"
+    ],
+    "limit": "These are direct reviews of original CI PNGs, not evidence of motion, browser timing, native platform coverage or whole-run success."
+  },
+  "preserved_acceptance": {
+    "source_audit": {
+      "path": "docs/qa/ux-ui-design/2026-11-29/audit.json",
+      "source_commit": "e6c83681625d3194ae498fd6f1004e98e8e11f45",
+      "bytes": 371831,
+      "sha256": "f95a30d54d768d0896d16985d5fa9f471769e63f39403d66b99c376b6daf807b"
+    },
+    "status_snapshot": {
+      "path": "docs/qa/ux-ui-design/2026-11-29/status.json",
+      "source_commit": "e6c83681625d3194ae498fd6f1004e98e8e11f45",
+      "bytes": 270811,
+      "sha256": "d49c9aae8adbd79b865797e74771015f8c0da275630557b880e47f5a6b52079e"
+    },
+    "coverage_snapshot_before_index_completion": {
+      "path": "docs/qa/ux-ui-design/2026-11-29/coverage-review.json",
+      "source_commit": "e6c83681625d3194ae498fd6f1004e98e8e11f45",
+      "bytes": 291631,
+      "sha256": "c7358fad51a4d60e299c06a0e792adbbba8d6804ab2bc6fd32853becfbf5b5f7"
+    },
+    "original_findings": 42,
+    "original_investigations": 7,
+    "original_ids": 49,
+    "acceptance_objects": 185,
+    "acceptance_objects_preserved": true,
+    "coverage_acceptance_canonical_sha256": "f4d31a84719545cf96f872253cf15bf5d762b9cc66ea1794e7b4f752b5af07d6",
+    "status_acceptance_canonical_sha256": "f4d31a84719545cf96f872253cf15bf5d762b9cc66ea1794e7b4f752b5af07d6",
+    "all_native_acceptance_verified": false,
+    "criterion_index_completion": {
+      "applied_by": "root",
+      "target": "docs/qa/ux-ui-design/2026-11-29/coverage-review.json",
+      "source_pointer": "status.json#/items/28/acceptance/3",
+      "previous_sha256": "c7358fad51a4d60e299c06a0e792adbbba8d6804ab2bc6fd32853becfbf5b5f7",
+      "current_file": {
+        "path": "/workspace/scratch/30bc17fcf6c9/hugr-orchestra/docs/qa/ux-ui-design/2026-11-29/coverage-review.json",
+        "bytes": 292733,
+        "sha256": "2bed6ba3e7fb67cb6e52db19cc6e35a35fd4ce8ed085fe5aa2bb2de55cbcda3c"
+      },
+      "index_object_copied": {
+        "id": "VIS-04",
+        "criterion": 4,
+        "coverage": "partial_proof",
+        "note": "The four final cases prove request deduplication, Retry, fulfilled-result behavior and owner lifetime at runtime. Session draft preservation is supported by source review: this notification-only change does not touch draft storage or submission. The terminal-create scenarios do not fill and assert a session draft, so that part of the criterion is not claimed as separately runtime-proved."
+      },
+      "summary_count_unchanged": 31,
+      "acceptance_objects_changed": 0,
+      "clarification": "The 31 declared categories are partial proof, shared source path, environment limit and missing platform proof. The prior index omitted VIS-04/4. The physical-download-save limitation and the two not-applicable criteria are separate categories and remain unchanged."
+    },
+    "binding_limits": [
+      "No native macOS VoiceOver or external screen-reader speech qualification.",
+      "Browser/CDP composition is not operating-system IME qualification.",
+      "Automated mouse/pointer cancellation is not physical touch/pen qualification.",
+      "CSS zoom and browser-dispatched blur do not prove native zoom, larger-font terminal grid alignment or OS window-switch gestures.",
+      "UX-FLOW-01/5 has source proof of Electron read-error propagation, without an injected real Electron disk-read failure.",
+      "UX-FLOW-02/1 covers reload/remount, not a distinct full application/window close and reopen.",
+      "All other per-criterion partial proofs, shared paths, limitations and not-applicable entries remain binding as recorded in the 185 unchanged objects."
+    ]
+  },
+  "performance_limits_unchanged": {
+    "references": [
+      {
+        "path": "docs/qa/ux-ui-design/2026-11-29/recovery-performance-before.json",
+        "source_commit": "e6c83681625d3194ae498fd6f1004e98e8e11f45",
+        "bytes": 296355,
+        "sha256": "cd4a96c9cf13483908ec808abd9ee2d282181d496b7999679156e130ba5372e8"
+      },
+      {
+        "path": "docs/qa/ux-ui-design/2026-11-29/recovery-performance-after.json",
+        "source_commit": "e6c83681625d3194ae498fd6f1004e98e8e11f45",
+        "bytes": 296170,
+        "sha256": "a3d50429e2081c6862d79d2bb2c0e6704a2cd7c4cf6af6a4d5e1664aaae07de8"
+      },
+      {
+        "path": "docs/qa/ux-ui-design/2026-11-29/recovery-performance-comparison.json",
+        "source_commit": "e6c83681625d3194ae498fd6f1004e98e8e11f45",
+        "bytes": 429038,
+        "sha256": "8fd55c6367ada1973c7b00eb45bc4f46f131e33ab193b01e013bf9ba9e276252"
+      },
+      {
+        "path": "docs/qa/ux-ui-design/2026-11-29/recovery-performance-review.md",
+        "source_commit": "e6c83681625d3194ae498fd6f1004e98e8e11f45",
+        "bytes": 15281,
+        "sha256": "d7ce9dbb60d4fd58b629d1cee903bd37ac30601f5ab7dbc632cb2df29f04d165"
+      },
+      {
+        "path": "docs/qa/ux-ui-design/2026-11-29/performance-after.json",
+        "source_commit": "e6c83681625d3194ae498fd6f1004e98e8e11f45",
+        "bytes": 291513,
+        "sha256": "5629818e603c799e614e4a7ead083498f095b82e5e1318f63cfe2043f71e46d2"
+      },
+      {
+        "path": "docs/qa/ux-ui-design/2026-11-29/performance-review.md",
+        "source_commit": "e6c83681625d3194ae498fd6f1004e98e8e11f45",
+        "bytes": 25056,
+        "sha256": "e1d92e4b7706222023845027cf9c17b072f641649ae631e1174c1044adb4fed0"
+      }
+    ],
+    "before": {
+      "product": "1e7698ab73c60fa25680a8bbadabf993de5910b3",
+      "ci": "1816f871eb9f1e4f9a71f2e5bdf47f878be532f5",
+      "run": 46471074914,
+      "cloud_region": "Azure/westus2"
+    },
+    "after": {
+      "product": "6e1e66e6d25fc8d534691284fa42a5e8f13b935b",
+      "ci": "fbf93cb84ba4c7000650cfb2ae7218ec55704e33",
+      "run": 46472609968,
+      "cloud_region": "AWS/us-east-1"
+    },
+    "each_run": {
+      "cases_times_repeats": 18,
+      "base_cases": 6,
+      "repeats": 3,
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "retries": 0,
+      "benchmark_records": 18,
+      "page_records": 102
+    },
+    "existing_gate": "Scenario completion and metric collection only; no retroactive timing threshold was introduced.",
+    "sampling_limit": "One non-paired job per product, different cloud/region, no CPU/visual/selector trace attribution. It does not prove causal improvement, equivalence or universal absence of regressions.",
+    "stress_limit": "Streaming uses artificial 30x CPU throttle, 320 history turns and 160 deltas at 250 ms; rAF gaps are main-thread callback intervals, not presented or dropped compositor frames.",
+    "historical_comparison_retained": "The measured after is slower than historical After5 in all three streaming medians (+10.25%,+6.30%,+9.28%), all six primary tab medians, review opening and the three review switch positions.",
+    "current_source_limit": "No new performance benchmark for ace22a5 or e6c8368 is claimed. Historical measurements and all recorded raw observations remain unchanged."
+  },
+  "remaining_work": [
+    "Publish the reviewed documentation and combined source identity through the root-owned workflow.",
+    "Verify Windows completion within the existing full-workflow budget; a prior scoped success does not qualify a cancelled full job.",
+    "Qualify the final integrated head and merge source with all applicable gates and nine clean E2E receipts, preserving retries, skips and cache provenance.",
+    "Merge into dev only after the actual final qualification and review; no production release is included."
+  ],
+  "preparation_operations": {
+    "repository_edits_by_this_agent": false,
+    "source_or_ref_mutations": false,
+    "CI_dispatches": 0,
+    "local_tests": 0,
+    "external_publication": false
+  },
+  "receipt_manifest": {
+    "complete_byte_exact_copies": [
+      {
+        "source_receipt": "final-test-qualification.json",
+        "path": "recovery-followup-full-gate-failed.json",
+        "bytes": 1213876,
+        "sha256": "ccfd3bc95590ff068ca0b2c07fe7d4cb2408bdb5611de3a9d30777ce5617fce2",
+        "copied_without_modification": true
+      },
+      {
+        "source_receipt": "final-other-gates.json",
+        "path": "recovery-followup-other-gates.json",
+        "bytes": 88218,
+        "sha256": "24b96a61194f48c6b8ab50b50796a8cbf183bc54ccd20236f425f6e0b449fea6",
+        "copied_without_modification": true
+      },
+      {
+        "source_receipt": "evidence-packaging-ci-qualification.json",
+        "path": "recovery-followup-evidence-scope.json",
+        "bytes": 22633,
+        "sha256": "1a4e41a00ee751eae5c9700692e8534c092f6f9dbf99df93106224dcefe1a0d4",
+        "copied_without_modification": true
+      },
+      {
+        "source_receipt": "interface-negative-qualification.json",
+        "path": "recovery-followup-negative-control.json",
+        "bytes": 76511,
+        "sha256": "4f2b8eeb1061067fa16e9e72c3a3630d790f513f2a0bcdafbfa1cf84532e74f9",
+        "copied_without_modification": true
+      },
+      {
+        "source_receipt": "interface-positive-qualification.json",
+        "path": "recovery-followup-interface-failed.json",
+        "bytes": 24114,
+        "sha256": "4f1a87e6cb62230b64390d9e2d0d027bf6cca8c570ce0215f442eb4ad07a302e",
+        "copied_without_modification": true
+      },
+      {
+        "source_receipt": "interface-followup-visual-review.json",
+        "path": "recovery-followup-visual-review.json",
+        "bytes": 2056,
+        "sha256": "9c2903b9f96b09a9da942cca3e72f4eb21abb24bf8e1f7cf6aeb61cb15674a49",
+        "copied_without_modification": true
+      },
+      {
+        "source_receipt": "evidence-keyboard-qualification.json",
+        "path": "recovery-followup-keyboard-qualified.json",
+        "bytes": 15012,
+        "sha256": "e1c61569836e0810462496db9d3fc377194f890b6b682f15d1a42cb89fd90303",
+        "copied_without_modification": true
+      },
+      {
+        "source_receipt": "windows-maestro-setup-diagnosis.json",
+        "path": "recovery-followup-windows-setup.json",
+        "bytes": 19123,
+        "sha256": "9bed0a91c983385c83e069df089c84361b1518707f4206b688928b0735018a9a",
+        "copied_without_modification": true
+      }
+    ],
+    "repair_aggregate": {
+      "path": "recovery-followup-repairs.json",
+      "bytes": 68278,
+      "sha256": "4cfdafe174e4b93a32026e379073cee15d82e1ee903ec01d9b15b47088a9ce02",
+      "copied_without_modification": false,
+      "object_values_preserved": true,
+      "serialization_note": "This aggregate preserves the parsed JSON values of each listed frozen source receipt. The source hashes identify the original serialized files; the aggregate is a new serialization and is not described as a byte-exact copy. Historical pending statuses describe when each source review was frozen; later CI outcomes are in the linked follow-up summary.",
+      "source_records": [
+        {
+          "source_receipt": "final-core3-packaging-independent-review.json",
+          "source_bytes": 9114,
+          "source_sha256": "fe5ab89ae4538a2946e245f2ef2681b5b5676977acec77d1dc454a40e6459605",
+          "object_values_preserved": true
+        },
+        {
+          "source_receipt": "final-e2e7-profile-repair.json",
+          "source_bytes": 23171,
+          "source_sha256": "e38f41a7a5fb34a5260e8990cf595cac130cb703e00f4e84776097c44f62bd41",
+          "object_values_preserved": true
+        },
+        {
+          "source_receipt": "profile-selection-independent-review.json",
+          "source_bytes": 7769,
+          "source_sha256": "85b1e5c5bf2b313c8d97544404c5b6dfd55b4b1cf34642162797e39b346b4f9a",
+          "object_values_preserved": true
+        },
+        {
+          "source_receipt": "atlas-wheel-repair-diagnosis.json",
+          "source_bytes": 7662,
+          "source_sha256": "2ca5ae259c5cadd17fc4d502a57005e5065dbc2e54b2208f448639447935406a",
+          "object_values_preserved": true
+        },
+        {
+          "source_receipt": "evidence-keyboard-repair-diagnosis.json",
+          "source_bytes": 4563,
+          "source_sha256": "9b767208c879da2338651d260c16b35b21395cd771be009c14128de48841e1a0",
+          "object_values_preserved": true
+        },
+        {
+          "source_receipt": "evidence-packaging-publication.json",
+          "source_bytes": 1124,
+          "source_sha256": "5faa812a2e4379e6f07c059f2640ba1772eb9d9183015124c609bb7468ed2861",
+          "object_values_preserved": true
+        },
+        {
+          "source_receipt": "interface-negative-publication.json",
+          "source_bytes": 923,
+          "source_sha256": "5653226547ffbb8f0cecace2a94b6ec507c73459a7585e3cdbc1d461191ce0d5",
+          "object_values_preserved": true
+        },
+        {
+          "source_receipt": "interface-product-publication.json",
+          "source_bytes": 1723,
+          "source_sha256": "a1f6038bfcb8dc9e54345c68db03d56ebdb89acae54bf78a9c4d75344fc19a51",
+          "object_values_preserved": true
+        },
+        {
+          "source_receipt": "evidence-keyboard-publication.json",
+          "source_bytes": 540,
+          "source_sha256": "139240bd121bfbc0bc417941b9b70d87539b95f7b276bb18fb788fd53abea4ed",
+          "object_values_preserved": true
+        }
+      ]
+    },
+    "related_documentation": [
+      {
+        "path": "README.md",
+        "bytes": 33418,
+        "sha256": "0cdc326b25d6332e6b1b0f572f19a6868bc21684a457f697afe7d6c12bb58198"
+      },
+      {
+        "path": "coverage-review.json",
+        "bytes": 292733,
+        "sha256": "2bed6ba3e7fb67cb6e52db19cc6e35a35fd4ce8ed085fe5aa2bb2de55cbcda3c"
+      },
+      {
+        "path": "status.json",
+        "bytes": 271700,
+        "sha256": "a41248ac3f54974ba2583bb59002de297274247b503d04dbad8d63e8fed817c1"
+      },
+      {
+        "path": "recovery-qualification.json",
+        "bytes": 40562,
+        "sha256": "8b7bcd8682d65502304ca4ea02b911e92b5131ce251487b4ab4c32676c134804"
+      }
+    ],
+    "summary_hash_note": "This summary does not include its own hash. Its final published commit and tree identify the complete documentation snapshot.",
+    "raw_logs_copied_to_repository": false
+  },
+  "root_verification": {
+    "acceptance_objects_unchanged": 185,
+    "original_ids_preserved": 49,
+    "original_audit_hash_verified": true,
+    "coverage_change_limited_to_one_omitted_index_entry_and_provenance": true,
+    "keyboard_final_api_run_and_jobs_verified": true,
+    "test_job": 142144581377,
+    "cleanup_job": 142146763937,
+    "no_local_repository_tests": true,
+    "native_acceptance_claim_expanded": false,
+    "performance_claim_expanded": false
+  }
+}

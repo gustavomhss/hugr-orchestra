@@ -1025,5 +1025,20 @@
     "focused_repair_receipts_complete": true,
     "new_full_gate_and_merge_still_required": true,
     "authoritative_receipt": "https://github.com/gustavomhss/hugr-orchestra/pull/1769"
+  },
+  "interface_followup": {
+    "product_head": "e6c83681625d3194ae498fd6f1004e98e8e11f45",
+    "product_tree": "80bc15ae364060abd60376a3fdfa3461c2ce621e",
+    "integrated_dev": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+    "summary": "recovery-followup-summary.json",
+    "failed_full_receipt": "recovery-followup-full-gate-failed.json",
+    "failed_interface_receipt": "recovery-followup-interface-failed.json",
+    "keyboard_qualified_receipt": "recovery-followup-keyboard-qualified.json",
+    "preceding_full_run": 46490169555,
+    "preceding_full_result": "failure:92success/4failure/1cancelled/1skipped",
+    "focused_repairs_qualified": true,
+    "new_full_gate_and_merge_still_required": true,
+    "all_native_acceptance_verified": false,
+    "authoritative_full_gate_and_merge_receipt": "https://github.com/gustavomhss/hugr-orchestra/pull/1769"
   }
 }

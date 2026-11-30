@@ -1,0 +1,396 @@
+{
+  "schema_version": 1,
+  "record_type": "windows-maestro-setup-diagnosis",
+  "status": "FROZEN_READ_ONLY_DIAGNOSIS",
+  "repository": "gustavomhss/hugr-orchestra",
+  "run_id": 46490169555,
+  "job_id": 142101658727,
+  "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46490169555",
+  "head": "ae949d3dcdfda5847d8d37f32becb670e6dfc70f",
+  "base": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+  "checkout_merge": "d1488c4a79098fdddb8ecc131dfb04c84c7d5e53",
+  "tree": "bd4b26868bb67e2dd70c55eb260fa5da61f33bc0",
+  "observed": {
+    "api_conclusion": "cancelled",
+    "api_job_seconds": 614,
+    "checkout_seconds": 31,
+    "setup_bun_seconds": 345,
+    "bun_install_seconds": 312.26,
+    "packages_installed": 1485,
+    "last_tree_sitter_warning_seconds": 248,
+    "setuptools_seconds": 10.198,
+    "test_step_seconds": 216,
+    "toolchain": {
+      "bun": "1.3.14",
+      "node": "24.22.3"
+    },
+    "modules_cache": "MISS",
+    "modules_key": "Windows-X64-modules-v5-b8bae3bcf74ceed362067ece45561c9052f7f3a8cf9d82bda74f27901ea551c5",
+    "install_retries_observed": 0,
+    "actual_test_command": "bun test --timeout 30000 ./test/lucy-fix-review-evidence.test.ts",
+    "test_task_cache": "MISS",
+    "test_task_hash": "d27b4ddd791a322a",
+    "completed_case": "F4 canonical rehash cannot make a forged fix disposition agree with the independently retained native reply",
+    "completed_case_duration_ms": 28488.3,
+    "next_case": "F6 importing real predecessor bodies shares the 256-descriptor quota instead of opening a second evidence allowance",
+    "next_case_result": null,
+    "assertion_failure_observed": false,
+    "terminal_log_message": "The operation was canceled.",
+    "next_case_identification": "Inferred from sequential spec order and next fixture bootstrap; the log has no terminal F6 result."
+  },
+  "cancellation_interpretation": {
+    "classification": "CONSISTENT_WITH_GLOBAL_JOB_DEADLINE",
+    "explicit_cancellation_reason_instrumented": false,
+    "observed": "API conclusion is cancelled; the log has a generic cancellation message and no terminal F6 result.",
+    "inference": "Timing and workflow configuration are consistent with the 10-minute global job budget being exhausted before the 8-minute test-step budget. This is not an explicitly instrumented cause.",
+    "no_claims": [
+      "No assertion failure is inferred from the cancellation.",
+      "No hang is established.",
+      "The earlier focused pass does not qualify the full job's budget."
+    ]
+  },
+  "mechanism": {
+    "observed": "Cold modules-cache miss invokes full dependency installation; Bun reports tree-sitter lifecycle lasting at least 4m08.",
+    "supported_inference": "Native lifecycle work is the material setup path. Official tree-sitter 0.25.0 install=node-gyp-build; installed node-gyp-build 4.8.4 falls back to node-gyp rebuild when no binding loads. Repo prebuild code documents and reuses its build/Release output.",
+    "locked_versions": {
+      "tree-sitter": "0.25.0",
+      "node-gyp-build": "4.8.4",
+      "node-gyp": "12.3.0"
+    },
+    "binding_sources": {
+      "cpp": 10,
+      "c_static_library": 1
+    },
+    "patch": "Only changes C++17 to C++20.",
+    "limits": [
+      "Successful lifecycle output does not break down toolchain discovery, headers, compilation or linking.",
+      "No CPU, disk, network, antivirus or runner-contention diagnosis is proven.",
+      "Local tree-sitter symlink was dangling, so its package.json and binding.gyp were read from the official pinned upstream tag. Installed node-gyp and node-gyp-build code were inspected; the remote native binary was not inspected."
+    ]
+  },
+  "parallelism": {
+    "mp_proposal": "REJECTED_AS_UNPROVEN_OR_REDUNDANT",
+    "reason": "Official Node v24.22.3 common.gypi already defines MultiProcessorCompilation=true.",
+    "jobs_option": "node-gyp 12.3.0 jobs/MAX adds MSBuild /m (project parallelism). Binding depends on a single-source C library; no reduction is demonstrated."
+  },
+  "producer": {
+    "job_id": 142100325933,
+    "conclusion": "success",
+    "job_seconds": 23,
+    "checkout": "d1488c4a79098fdddb8ecc131dfb04c84c7d5e53",
+    "cache_key": "omni-bin-v2-Windows-X64-aa188b53a4e1746ff517404fac3b055923d2e550b6f2d03406dcab504d9439ae",
+    "restore_ms": 1248,
+    "rust_build": "skipped",
+    "artifact_id": 15412181152,
+    "artifact_sha256": "2167fb6644961529e0bc550645922a0e5b5a5fe8480782477fc491005aa469d5",
+    "scope": "Only Omni addon + supervisor; no installed dependencies or Tree-sitter. Its hit does not warm Bun setup."
+  },
+  "cache": {
+    "writer": "refs/heads/dev only",
+    "pr_or_scoped_jobs_warm_modules": false,
+    "exact_restore_only": true,
+    "inputs": "packages/script/src/ci-install-inputs.ts",
+    "changed_selected_inputs": [
+      "packages/script/test/test-plan.test.ts",
+      "packages/ui/package.json",
+      "script/boundary-ledger.json",
+      "script/module-architecture.json"
+    ],
+    "manifest_change": "UI package export ./motion.",
+    "windows_miss_policy": "Fresh private Bun cache, --no-cache and hoisted linker for documented patched-package rename workaround.",
+    "next_run_hit_guaranteed": false,
+    "key_reduction_recommended": false
+  },
+  "comparison": [
+    {
+      "label": "Full Windows Maestro1",
+      "job_id": 142101658547,
+      "setup_seconds": 231,
+      "install_seconds": 201.98,
+      "warning_seconds": 138.8,
+      "test_step_seconds": 239,
+      "conclusion": "success",
+      "cache": "same key MISS"
+    },
+    {
+      "label": "Full Windows Maestro2",
+      "job_id": 142101658727,
+      "setup_seconds": 345,
+      "install_seconds": 312.26,
+      "warning_seconds": 248,
+      "test_step_seconds": 216,
+      "conclusion": "cancelled",
+      "cache": "same key MISS"
+    },
+    {
+      "label": "Earlier focused Windows Maestro2",
+      "run_id": 46485569666,
+      "job_id": 142084087830,
+      "setup_seconds": 268,
+      "install_seconds": 239.47,
+      "warning_seconds": 177.9,
+      "cases": 6,
+      "passes": 6,
+      "test_seconds": 235.39,
+      "job_budget_minutes": 45,
+      "cache": "same key MISS"
+    },
+    {
+      "label": "Earlier focused Windows Maestro1",
+      "run_id": 46485560723,
+      "job_id": 142084055606,
+      "setup_seconds": 223,
+      "install_seconds": 198.61,
+      "warning_seconds": 140.5,
+      "cases": 27,
+      "passes": 27,
+      "test_seconds": 210.13,
+      "job_budget_minutes": 45,
+      "cache": "same key MISS"
+    }
+  ],
+  "redistribution": {
+    "current_file_count": 1,
+    "current_case_count": 6,
+    "file": "modules/maestro/coordination/test/lucy-fix-review-evidence.test.ts",
+    "planner_weight_seconds": 310.9,
+    "observed_message": "shard 2/13: 1 files, ~311s",
+    "current_granularity": "whole files",
+    "two_files_to_redistribute": false,
+    "adding_bins_splits_this_file": false,
+    "alternative_without_spec_edits": "Technically possible future CI-only partition using --test-name-pattern: exact F6 title in one matrix entry, exact complement in another; both execute the same unchanged spec.",
+    "available_in_current_file_only_planner": false,
+    "implemented": false,
+    "executed": false,
+    "fixture_review": "Each case calls run(), whose Effect.scoped body acquires a fresh mkdtemp worktree and constructs repository/global/database state; acquireRelease removes it. No beforeAll/afterAll shared-case producer is declared in the spec. This supports separation by source inspection, not runtime qualification.",
+    "requirements": [
+      "Modify and qualify matrix/runner selector representation beyond today's whole-file planner.",
+      "Verify exact aggregate inventory: six current cases, disjoint selected sets, one execution each, and complement captures future cases.",
+      "Preserve --timeout 30000 and all explicit case timeouts including F6's existing 300000 ms.",
+      "Preserve canonical preloads, real Omni spawn proof, assertions and cleanup in both selected processes.",
+      "Preserve 10-minute job and 8-minute step budgets, cache dev-only policy, lifecycle scripts, retries and test bodies.",
+      "Include selector in execution/cache identity; retain per-partition selection/runtime receipts. Do not equate filtered-out names in a single partition with complete aggregate coverage.",
+      "Remote qualification is required before this alternative is a gate."
+    ],
+    "budget_limit": "Prior F6=123.286s and other five cases total=110.02176s are measurements, not bounds. In cancelled full F6 had no result roughly 180s after its fixture began. Cold setup may still leave less than F6's own existing 300s timeout. A partition cannot guarantee the global budget.",
+    "cases": [
+      {
+        "title": "F4 canonical rehash cannot make a forged fix disposition agree with the independently retained native reply",
+        "prior_duration_ms": 19172.65,
+        "existing_timeout_ms": 150000
+      },
+      {
+        "title": "F6 importing real predecessor bodies shares the 256-descriptor quota instead of opening a second evidence allowance",
+        "prior_duration_ms": 123286.0,
+        "existing_timeout_ms": 300000
+      },
+      {
+        "title": "F4 missing and corrupt current or imported required bodies fail replay without repair or a new execution",
+        "prior_duration_ms": 18663.87,
+        "existing_timeout_ms": 180000
+      },
+      {
+        "title": "historical v1 ordinary bytes remain exact while fix eligibility respects its retained evidence",
+        "prior_duration_ms": 6591.72,
+        "existing_timeout_ms": 180000
+      },
+      {
+        "title": "historical v2 ordinary bytes remain exact while fix eligibility respects its retained evidence",
+        "prior_duration_ms": 19313.26,
+        "existing_timeout_ms": 180000
+      },
+      {
+        "title": "a real audit variant predecessor is imported intact and does not schedule fresh variants during fix",
+        "prior_duration_ms": 46280.26,
+        "existing_timeout_ms": 150000
+      }
+    ],
+    "illustrative_selectors_not_executed": {
+      "f6": "^F6 importing real predecessor bodies shares the 256-descriptor quota instead of opening a second evidence allowance$",
+      "complement": "^(?!F6 importing real predecessor bodies shares the 256-descriptor quota instead of opening a second evidence allowance$)"
+    }
+  },
+  "recommendation": {
+    "action": "KEEP_EXISTING_SETUP_AND_PLANNER_FOR_NEXT_FULL",
+    "reason": "No minimal setup saving is demonstrated; /MP is already inherited and shard2 is already one file.",
+    "future_alternative": "If next full repeats the cancellation, evaluate exact case-level CI partition and/or lifecycle phase instrumentation; do not infer warm cache or change timeouts.",
+    "assurance": "No guarantee that another unchanged cold setup will fit the global budget."
+  },
+  "scope": {
+    "local_tests": 0,
+    "ci_dispatches": 0,
+    "source_edits": 0,
+    "workflow_edits": 0,
+    "refs_or_labels_changed": 0,
+    "cache_policy_changed": false,
+    "timeouts_changed": false,
+    "scripts_skipped": false,
+    "oracles_changed": false,
+    "written_file": "Only this diagnosis JSON outside the checkout."
+  },
+  "official_sources": [
+    "https://github.com/tree-sitter/node-tree-sitter/blob/v0.25.0/package.json",
+    "https://github.com/tree-sitter/node-tree-sitter/blob/v0.25.0/binding.gyp",
+    "https://github.com/nodejs/node/blob/v24.22.3/common.gypi",
+    "https://github.com/nodejs/node-gyp",
+    "https://learn.microsoft.com/en-us/cpp/build/reference/mp-build-with-multiple-processes?view=msvc-170",
+    "https://learn.microsoft.com/en-us/visualstudio/msbuild/building-multiple-projects-in-parallel-with-msbuild?view=vs-2022",
+    "https://bun.com/docs/pm/cli/install",
+    "https://bun.com/docs/test"
+  ],
+  "retrieved_source_hashes": [
+    {
+      "key": "omni_producer_log_decoded_utf8",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46490169555/job/142100325933",
+      "bytes": 25610,
+      "sha256": "e2cd073d99437bc442de7c97ae6975e1e2fd4eaf5a74a29065a8ab58bc3fb068",
+      "hash_scope": "Connector-decoded UTF-8 bytes",
+      "raw_included_in_receipt": false
+    },
+    {
+      "key": "tree_sitter_package_json_v0_25_0",
+      "url": "https://github.com/tree-sitter/node-tree-sitter/blob/v0.25.0/package.json",
+      "bytes": 1984,
+      "sha256": "15c27d1dc73a100c983a3d5ff4aa87df8e84a2aa926398e9bd7d7a4e3984d39a",
+      "hash_scope": "Connector-decoded UTF-8 bytes",
+      "raw_included_in_receipt": false
+    },
+    {
+      "key": "tree_sitter_binding_gyp_v0_25_0",
+      "url": "https://github.com/tree-sitter/node-tree-sitter/blob/v0.25.0/binding.gyp",
+      "bytes": 1925,
+      "sha256": "3cc6d57e83e9488ad00504e6bcb545703a8e3ae2dd15a4238deba7a30fd216e8",
+      "hash_scope": "Connector-decoded UTF-8 bytes",
+      "raw_included_in_receipt": false
+    },
+    {
+      "key": "node_common_gypi_v24_22_3",
+      "url": "https://github.com/nodejs/node/blob/v24.22.3/common.gypi",
+      "bytes": 29750,
+      "sha256": "3c4090d3faf964998a89bad9e501cb4dac953ef9e03e9d03ede9812ae78161b2",
+      "hash_scope": "Connector-decoded UTF-8 bytes",
+      "raw_included_in_receipt": false
+    }
+  ],
+  "created_at_utc": "2026-11-30T20:12:30.756575+00:00",
+  "repository_evidence": [
+    {
+      "path": ".github/actions/setup-bun/action.yml",
+      "bytes": 8850,
+      "sha256": "ce6b63d6fbaaf174cf52e4ee9460de70431ac9abb9284d6aad01ad898db92b61",
+      "same_bytes_as_full_head": true,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/ae949d3dcdfda5847d8d37f32becb670e6dfc70f/.github/actions/setup-bun/action.yml"
+    },
+    {
+      "path": ".github/actions/omni-binaries/action.yml",
+      "bytes": 3348,
+      "sha256": "e6d6497a7120640230592ede93920cb5f1b194ea416e443ece7f843e42b61369",
+      "same_bytes_as_full_head": true,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/ae949d3dcdfda5847d8d37f32becb670e6dfc70f/.github/actions/omni-binaries/action.yml"
+    },
+    {
+      "path": ".github/workflows/test.yml",
+      "bytes": 47093,
+      "sha256": "75afc501c506182294816cb0a011259af7fc2e17a130a8ba81ba2e201793e0d6",
+      "same_bytes_as_full_head": true,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/ae949d3dcdfda5847d8d37f32becb670e6dfc70f/.github/workflows/test.yml"
+    },
+    {
+      "path": ".github/workflows/cache-warm.yml",
+      "bytes": 4218,
+      "sha256": "630616178e521eba6468b2e60d7655d144f711ca2162c37741d7f856004e4932",
+      "same_bytes_as_full_head": true,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/ae949d3dcdfda5847d8d37f32becb670e6dfc70f/.github/workflows/cache-warm.yml"
+    },
+    {
+      "path": "packages/script/src/ci-install-inputs.ts",
+      "bytes": 1285,
+      "sha256": "7805f08a90cffe3574d91a0da1245f9879edcf126fff3aef501c538658454504",
+      "same_bytes_as_full_head": true,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/ae949d3dcdfda5847d8d37f32becb670e6dfc70f/packages/script/src/ci-install-inputs.ts"
+    },
+    {
+      "path": "packages/script/src/test-plan.ts",
+      "bytes": 26018,
+      "sha256": "4e24466fabc6b439c6e349a01c0e5a9b739fdc0bbf07d7c4a145ce0621ec639b",
+      "same_bytes_as_full_head": true,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/ae949d3dcdfda5847d8d37f32becb670e6dfc70f/packages/script/src/test-plan.ts"
+    },
+    {
+      "path": "packages/script/src/test-timings.json",
+      "bytes": 84448,
+      "sha256": "d211d71fa237652c6d7d993568bee0f8a3e21cabae94e5168484cf2b8aac56b5",
+      "same_bytes_as_full_head": true,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/ae949d3dcdfda5847d8d37f32becb670e6dfc70f/packages/script/src/test-timings.json"
+    },
+    {
+      "path": "patches/tree-sitter@0.25.0.patch",
+      "bytes": 910,
+      "sha256": "581e1c376edeabe3d25b64ea7bac59e14cc731627b17b97acccf0cce1dd051cb",
+      "same_bytes_as_full_head": true,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/ae949d3dcdfda5847d8d37f32becb670e6dfc70f/patches/tree-sitter@0.25.0.patch"
+    },
+    {
+      "path": "bun.lock",
+      "bytes": 498203,
+      "sha256": "bd09749d801dbfdb44a7c3e6fa69bff2fe5e4a5b3c5b3592b51a588990eb6e9c",
+      "same_bytes_as_full_head": true,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/ae949d3dcdfda5847d8d37f32becb670e6dfc70f/bun.lock"
+    },
+    {
+      "path": "modules/maestro/coordination/test/lucy-fix-review-evidence.test.ts",
+      "bytes": 17400,
+      "sha256": "98cd1654c0a2b04df23c02bae6868fecbc42826d6d54ffd90c0c8f67ead3a849",
+      "same_bytes_as_full_head": true,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/ae949d3dcdfda5847d8d37f32becb670e6dfc70f/modules/maestro/coordination/test/lucy-fix-review-evidence.test.ts"
+    },
+    {
+      "path": "modules/maestro/coordination/test/fixture/lucy-engagement.ts",
+      "bytes": 23463,
+      "sha256": "47e42d3ef0fa2739f2dbf41093cc023ce6fe3e139387634319be98e3d70e356c",
+      "same_bytes_as_full_head": true,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/ae949d3dcdfda5847d8d37f32becb670e6dfc70f/modules/maestro/coordination/test/fixture/lucy-engagement.ts"
+    },
+    {
+      "path": "modules/maestro/coordination/test/fixture/v2-governance.ts",
+      "bytes": 11724,
+      "sha256": "ebda3aeab170d281cee2263a52afb7a472ab1e5d7e3b2007cddb260d4355c79c",
+      "same_bytes_as_full_head": true,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/ae949d3dcdfda5847d8d37f32becb670e6dfc70f/modules/maestro/coordination/test/fixture/v2-governance.ts"
+    },
+    {
+      "path": "modules/maestro/coordination/bunfig.toml",
+      "bytes": 147,
+      "sha256": "2e1b6526ff0096eef2e62f996ffb0455efe05d432c9a2f9497ab5c4eecbfc5d3",
+      "same_bytes_as_full_head": true,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/ae949d3dcdfda5847d8d37f32becb670e6dfc70f/modules/maestro/coordination/bunfig.toml"
+    }
+  ],
+  "local_evidence": [
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/final-test-logs/job-142101658727.log",
+      "bytes": 203780,
+      "sha256": "4282b765dd3b1a20deceaa74d8037d518eba473adfb40f62f3089fb60f9a5221"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/final-test-logs/job-142101658547.log",
+      "bytes": 205269,
+      "sha256": "5a2ad028d93cea556620349cf2025f848a7e2a8b8260a7f4c43b97c2f4c29a41"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/maestro-corrective-job-142084087830.log",
+      "bytes": 75368,
+      "sha256": "3543c0f539d33ace4cbf2f0795d7c1c5a32d9818c810322a0a8282923253e884"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/maestro-corrective-job-142084055606.log",
+      "bytes": 71711,
+      "sha256": "7b8ec2439f9e5bb70723ee79a1b3036a15b211f67c12a392fcd65a55a1074651"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/maestro-corrective-qualification.json",
+      "bytes": 46930,
+      "sha256": "30eba13c9f3e369a18ae6063f4bdf01d19d87801b16bfecc10ed3709a52b99cc"
+    }
+  ]
+}
