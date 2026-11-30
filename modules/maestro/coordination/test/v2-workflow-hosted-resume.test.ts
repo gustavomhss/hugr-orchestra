@@ -148,6 +148,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
   }
   const publishedGuardResults: Array<{ readonly exitCode: number; readonly stdout: string }> = []
   const commandResults: Array<{ readonly item: string; readonly exitCode: number }> = []
+  const terminalOrder: string[] = []
   const providerCalls: Parameters<JudgeConfig.NativeCall>[0][] = []
   const judgeEvidence: {
     readHead?: Effect.Effect<string>
@@ -209,8 +210,11 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
           return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_FIXTURE_INTERRUPTED_BEFORE_RELAY" })
         calls.transition++
         const boundary = input.withBlockingJudge
-        if ((mode === "c-replaced" || judgeHoldsAfterPrepare) && boundary)
-          return yield* relay.transition({ ...input, withBlockingJudge: (judge) => boundary(judge).pipe(
+        if ((mode === "c-replaced" || prepare) && boundary)
+          return yield* relay.transition({ ...input, withBlockingJudge: (judge) => Effect.suspend(() => {
+            if (prepare) terminalOrder.push("judge:boundary")
+            return boundary(judge)
+          }).pipe(
             Effect.tapError((error) => Effect.sync(() => { judgeBoundaryErrors.push(error) })),
           ) })
         return yield* relay.transition(input)
@@ -226,6 +230,10 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
       run: (command, options) => {
         const actual = processes.run(command, options)
         const prepareCommand = command._tag === "StandardCommand" && command.args.includes(publishedPrepareCommand)
+        const terminal = prepare && command._tag === "StandardCommand"
+          ? command.args.includes(publishedTypecheckCommand) ? "tui-typecheck"
+            : command.args.includes(publishedGuardCommand) ? "repo-guards" : undefined
+          : undefined
         const file = path.join(directory, candidateFile)
         const run = prepareCommand && boundaryControl === "prepare-fail" && prepareExits.length === 1
           ? Effect.promise(() => writeFile(file, fixtureTest + "// changed only during prepare rerun\n")).pipe(
@@ -233,9 +241,15 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
               Effect.ensuring(Effect.promise(() => writeFile(file, fixtureTest))),
             )
           : actual
-        return run.pipe(Effect.tap((result) => {
+        return Effect.suspend(() => {
+          if (terminal) terminalOrder.push(`${terminal}:start`)
+          return run
+        }).pipe(Effect.tap((result) => {
+          if (terminal) terminalOrder.push(`${terminal}:exit:${result.exitCode}`)
           if (prepareCommand) {
             prepareExits.push(result.exitCode)
+            if (prepareExits.length === 2)
+              expect(terminalOrder).toEqual([])
             if (prepareExits.length === 2 && processControl.afterPrepareRerun) {
               expect(result.exitCode).toBe(0)
               return processControl.afterPrepareRerun
@@ -300,6 +314,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
         service: {
           requiresWorktreeEvidence: mode === "c-withdrawn" || scopedJudge,
           judge: (input) => Effect.gen(function* () {
+            if (prepare) terminalOrder.push("judge:invoke")
             if (scopedJudge) {
               const custody = yield* Effect.exit(WorkflowReceiptCustody.hold(directory, Effect.void))
               if (Exit.isSuccess(custody)) return yield* Effect.die("Expected custody over the judge invocation")
@@ -891,6 +906,10 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
         expect((yield* current()).state).toBe("complete")
       }
       expect(prepareExits).toEqual([0, regressed ? 1 : 0])
+      expect(terminalOrder).toEqual([
+        "tui-typecheck:start", "tui-typecheck:exit:0", "repo-guards:start", "repo-guards:exit:0",
+        ...(regressed ? [] : ["judge:boundary", ...(judgeHoldsAfterPrepare ? [] : ["judge:invoke"])]),
+      ])
       expect(yield* Effect.promise(() => Bun.file(path.join(directory, candidateFile)).text())).toBe(fixtureTest)
       expect(calls).toMatchObject({ provider: 2, judges: regressed || judgeHoldsAfterPrepare ? [] : [judgeCriterion], transition: 2 })
       expect(calls.package).toHaveLength(1)
