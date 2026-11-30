@@ -1,0 +1,97 @@
+name: macOS signed in-place update acceptance
+on:
+  push:
+    branches: [mac-039-preflight]
+permissions:
+  contents: read
+  actions: read
+env:
+  PRODUCER_RUN: '46429517457'
+  BASELINE_RUN: '46359918689'
+  BASELINE_SOURCE: 'c05b38aa62e03e92e93bc9c9389335fdb7f49b78'
+  EXPECTED_SOURCE: '8f4a117dc6d32295ea743d37dd0e164b395628cc'
+  MAC_PROOF_MODE: signed
+  BASE_VERSION: '0.0.1'
+  TARGET_VERSION: '0.3.9'
+jobs:
+  update:
+    name: Signed macOS upgrade (${{ matrix.arch }})
+    runs-on: ${{ matrix.host }}
+    timeout-minutes: 26
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { host: macos-15, arch: arm64 }
+          - { host: macos-15-intel, arch: x64 }
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+          fetch-depth: 3
+      - name: Bind exact producer and evidence source
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "$EXPECTED_SOURCE"
+          git diff --exit-code "$BASELINE_SOURCE" "$EXPECTED_SOURCE" -- . ':(exclude)packages/core/test/release-promotion.test.ts'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PRODUCER_RUN" | jq -e --arg source "$EXPECTED_SOURCE" --arg repo "$GITHUB_REPOSITORY" '
+            .head_sha == $source and .head_repository.full_name == $repo and
+            .path == ".github/workflows/release-desktop.yml" and
+            .head_branch == "release-0.3.9" and .conclusion == "success"
+          ' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$BASELINE_RUN" | jq -e --arg source "$BASELINE_SOURCE" --arg repo "$GITHUB_REPOSITORY" '
+            .head_sha == $source and .head_repository.full_name == $repo and
+            .path == ".github/workflows/release-desktop.yml" and .conclusion == "success"
+          ' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PRODUCER_RUN/jobs" | jq -e --arg job "build (mac-${{ matrix.arch }})" '
+            any(.jobs[]; .name == $job and .conclusion == "success")
+          ' >/dev/null
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Retrieve exact candidate, baseline, and feed
+        shell: bash
+        timeout-minutes: 8
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET_ARCH: ${{ matrix.arch }}
+        run: |
+          set -euo pipefail
+          download() {
+            local run="$1" artifact_name="$2" entry="$3" destination="$4" artifact_id scratch_file artifact_list
+            artifact_list="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts")"
+            artifact_id="$(jq -er --arg expected "$artifact_name" '[.artifacts[]|select(.name==$expected and (.expired|not))|.id] | if length == 1 then .[0] else error($expected) end' <<<"$artifact_list")"
+            scratch_file="$RUNNER_TEMP/$artifact_name.artifact.zip"
+            mkdir -p "$destination"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id/zip" > "$scratch_file"
+            unzip -j "$scratch_file" "$entry" -d "$destination"
+          }
+          download "$BASELINE_RUN" "update-baseline-mac-$TARGET_ARCH" "orchestra-desktop-mac-$TARGET_ARCH.dmg" "$RUNNER_TEMP/baseline" &
+          baseline_pid=$!
+          download "$PRODUCER_RUN" "desktop-mac-$TARGET_ARCH" "orchestra-desktop-mac-$TARGET_ARCH.zip" "$RUNNER_TEMP/target" &
+          target_pid=$!
+          download "$PRODUCER_RUN" "release-desktop-feed" "latest-mac.yml" "$RUNNER_TEMP/feed"
+          wait "$baseline_pid"
+          wait "$target_pid"
+      - name: Install the signed baseline and apply the original candidate from the isolated feed
+        shell: bash
+        env:
+          TARGET_ARCH: ${{ matrix.arch }}
+        run: |
+          set -euo pipefail
+          export BASE_DMG="$RUNNER_TEMP/baseline/orchestra-desktop-mac-$TARGET_ARCH.dmg"
+          export TARGET_ZIP="$RUNNER_TEMP/target/orchestra-desktop-mac-$TARGET_ARCH.zip"
+          export MAC_MANIFEST="$RUNNER_TEMP/feed/latest-mac.yml"
+          python apps/desktop/test/mac-signed-check/mac.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: signed-update-${{ matrix.arch }}
+          path: ${{ runner.temp }}/mac-upgrade/evidence/
+          if-no-files-found: error
