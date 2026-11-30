@@ -139,6 +139,7 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
   }
   const publishedGuardResults: Array<{ readonly exitCode: number; readonly stdout: string }> = []
   const commandResults: Array<{ readonly item: string; readonly exitCode: number }> = []
+  const providerCalls: Parameters<JudgeConfig.NativeCall>[0][] = []
   const judgeEvidence: {
     readHead?: Effect.Effect<string>
     unavailable?: "worktree" | "diff"
@@ -244,6 +245,14 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
       }),
     }))
   }))
+  const nativeJudgeSettings = { ...JudgeConfig.defaults, backend: "orchestra" as const, model: "openai/gpt-6.2-sol@xhigh" }
+  const nativeJudgeLayer = JudgeConfig.layer(nativeJudgeSettings, {
+    read: (evidence) => RelayJudge.readEvidence(directory, evidence),
+    call: (request) => Effect.sync(() => {
+      providerCalls.push(request)
+      return { verdict: "pass", reason: "Fixture provider accepted the exact ballot." }
+    }),
+  })
   const graph = AppNodeBuilder.build(LayerNode.group([
     Database.node, EventV2.node, SessionStore.node, LocationServiceMap.node, GitCli.node, FSUtil.node,
     SessionV2.node, SessionExecution.node, MaestroWorkflowHostV2.node,
@@ -253,36 +262,46 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
     [SessionExecution.node, SessionExecutionLocal.node],
     [Relay.node, { ...Relay.node, implementation: relayObserved }],
     [AppProcess.node, { ...AppProcess.node, implementation: processObserved }],
-    [RelayJudge.node, Layer.succeed(RelayJudge.Service, {
-      config: JudgeConfig.defaults,
-      service: {
-        requiresWorktreeEvidence: mode === "c-withdrawn" || scopedJudge,
-        judge: (input) => Effect.gen(function* () {
-          if (scopedJudge) {
-            const custody = yield* Effect.exit(WorkflowReceiptCustody.hold(directory, Effect.void))
-            if (Exit.isSuccess(custody)) return yield* Effect.die("Expected custody over the judge invocation")
-            expect(Cause.squash(custody.cause)).toMatchObject({ reason: "WORKFLOW_HOSTED_CUSTODY_BUSY" })
-            if (!input.worktree?.gitDiff || !judgeEvidence.readHead) {
-              judgeEvidence.unavailable = "worktree"
-              return yield* Effect.die("The blocking judge requires the assembled worktree diff and HEAD")
+    [RelayJudge.node, Layer.effect(RelayJudge.Service, Effect.gen(function* () {
+      const native = yield* JudgeConfig.Service
+      return RelayJudge.Service.of({
+        config: scopedJudge ? nativeJudgeSettings : JudgeConfig.defaults,
+        service: {
+          requiresWorktreeEvidence: mode === "c-withdrawn" || scopedJudge,
+          judge: (input) => Effect.gen(function* () {
+            if (scopedJudge) {
+              const custody = yield* Effect.exit(WorkflowReceiptCustody.hold(directory, Effect.void))
+              if (Exit.isSuccess(custody)) return yield* Effect.die("Expected custody over the judge invocation")
+              expect(Cause.squash(custody.cause)).toMatchObject({ reason: "WORKFLOW_HOSTED_CUSTODY_BUSY" })
+              if (!input.worktree?.gitDiff || !judgeEvidence.readHead)
+                return yield* Effect.die("The blocking judge requires the assembled worktree diff and HEAD")
+              const evidence = yield* RelayJudge.readEvidence(directory, input.worktree).pipe(Effect.orDie)
+              const diff = yield* input.worktree.gitDiff
+              if (Option.isNone(diff)) return yield* Effect.die("The assembled worktree diff is unavailable")
+              judgeEvidence.observed = {
+                head: yield* judgeEvidence.readHead, worktree: input.worktree, files: evidence.files,
+                diff: diff.value, commands: [...commandResults],
+              }
+
+              const contextFile = path.join(directory, publishedJudge.context[2])
+              const hidden = path.join(root, "missing-judge-context.fixture")
+              const denied = yield* Effect.acquireUseRelease(
+                Effect.promise(() => rename(contextFile, hidden)),
+                () => native.judge(input),
+                () => Effect.promise(() => rename(hidden, contextFile)),
+              )
+              expect(denied).toMatchObject({ verdict: "fail", available: false, reason: expect.stringContaining("worktree evidence is missing") })
+              expect(providerCalls).toHaveLength(0)
+              calls.judges.push(input.criterion)
+              return yield* native.judge(input)
             }
-            const evidence = yield* RelayJudge.readEvidence(directory, input.worktree).pipe(Effect.orDie)
-            const diff = yield* input.worktree.gitDiff
-            if (Option.isNone(diff)) {
-              judgeEvidence.unavailable = "diff"
-              return yield* Effect.die("The assembled worktree diff is unavailable")
-            }
-            judgeEvidence.observed = {
-              head: yield* judgeEvidence.readHead, worktree: input.worktree, files: evidence.files,
-              diff: diff.value, commands: [...commandResults],
-            }
-          }
-          calls.judges.push(input.criterion)
-          const answer: JudgeConfig.Response = { verdict: "pass", backend: "stub", reason: "fixture passed", available: true }
-          return answer
-        }),
-      },
-    })],
+            calls.judges.push(input.criterion)
+            const answer: JudgeConfig.Response = { verdict: "pass", backend: "stub", reason: "fixture passed", available: true }
+            return answer
+          }),
+        },
+      })
+    }).pipe(Effect.provide(nativeJudgeLayer)))],
     [ExecutionHost.node, Layer.succeed(ExecutionHost.Service, ExecutionHost.of([provider]))],
     [GitCli.node, { ...GitCli.node, implementation: gitObserved }],
     [LayerNodePlatform.llmClient, Layer.succeed(LLMClient.Service, LLMClient.Service.of({
@@ -769,6 +788,13 @@ const fixture = Effect.fn("HostedResumeFixture")(function* (
         expect(observed.files).toEqual(yield* Effect.promise(() => Promise.all(publishedJudge.context.map(async (file) => ({
           name: path.basename(file), text: await readFile(path.join(directory, file), "utf8"),
         })))))
+        expect(providerCalls).toHaveLength(1)
+        const request = providerCalls[0]!
+        expect(request.tool.name).toBe("submit_verdict")
+        expect(request.prompt).toContain(publishedJudge.judge)
+        expect(request.prompt).toContain(`--- computed.diff ---\n${diff.text()}`)
+        for (const file of observed.files)
+          expect(request.prompt).toContain(`--- ${file.name} ---\n${file.text}`)
         expect(ledger.filter((entry) => entry.event === "checklist-item").slice(0, 3)).toEqual([
           expect.objectContaining({ item: "tui-typecheck", verdict: "pass", oracle: createHash("sha256").update(publishedTypecheckCommand).digest("hex") }),
           expect.objectContaining({ item: "repo-guards", verdict: "pass" }),
