@@ -1,0 +1,43 @@
+name: Public Desktop in-place update proof
+on:
+  push:
+    branches: [desktop-update-proof]
+    paths:
+      - .github/workflows/desktop-update-proof.yml
+      - apps/desktop/test/update-proof/**
+permissions:
+  contents: read
+jobs:
+  upgrade:
+    name: Public Windows upgrade (${{ matrix.scenario }})
+    runs-on: windows-2022
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [steady-restart, quick-reopen]
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify the probe is isolated from the released source
+        shell: bash
+        run: test "$(git rev-parse HEAD^)" = 98b1e072e01430cf834a562a968bebbf6b886866
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Install 0.3.7 and exercise the published updater
+        shell: bash
+        env:
+          UPDATE_SCENARIO: ${{ matrix.scenario }}
+        run: python apps/desktop/test/update-proof/probe.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: desktop-update-${{ matrix.scenario }}
+          path: ${{ runner.temp }}/orchestra-update/receipts/
+          if-no-files-found: error
