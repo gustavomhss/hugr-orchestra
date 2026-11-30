@@ -131,7 +131,7 @@ test("CLI resolution prunes only after a successful matching runtime version", a
   expect(await readdir(ctx.root)).not.toContain(basename(old))
 })
 
-test("owned and shared startup reach CLI finalization with their shell state root and cancellation", async () => {
+test("owned and shared startup preserve cancellation and the shell state root when a cache is needed", async () => {
   const source = await readFile(new URL("./background-cli.ts", import.meta.url), "utf8")
   const resolver = source.slice(source.indexOf("export async function resolveCliBinary"))
   expect(resolver).toMatch(/finishCliResolution\(\s*artifact,/)

@@ -4,7 +4,7 @@ import { chmod, mkdir, mkdtemp, open, readFile, readdir, rename, rm, stat, symli
 import { RipgrepRelease } from "@orchestra/core/ripgrep/release"
 import { tmpdir } from "node:os"
 import { basename, dirname, join } from "node:path"
-import { cliRipgrepKey, omniCompanions, OmniPairMissingError, readCliManifest, verifyCliArtifact } from "../src/main/cli-artifacts"
+import { cliRipgrepKey, omniCompanions, OmniPairMissingError, readCliManifest, verifyCliArtifact, verifyMacOwnedCli } from "../src/main/cli-artifacts"
 import { stageCliArtifacts, desktopCliTargets } from "./cli-staging"
 // The pair's names come from the installer, so staging is held to what the WSL install reads.
 import { installGuestScript, installWslArtifact } from "../src/main/wsl/artifact"
@@ -554,6 +554,40 @@ test.skipIf(process.platform !== "darwin")("concurrent CLI publication rechecks 
   expect(installed).toEqual(state.winner)
   expect((await stat(dirname(installed.path))).ino).toBe(state.inode)
   expect(await readdir(cache)).toEqual([basename(dirname(installed.path))])
+}, STAGING_TIMEOUT)
+
+test.skipIf(process.platform === "win32")("Mac-owned CLI verifies and resolves in place with its packaged companions", async () => {
+  const target = "darwin-arm64"
+  const input = await fixture([target])
+  await stageCliArtifacts(input)
+  const resources = join(input.root, "Resources")
+  const cli = join(resources, "cli")
+  const omni = join(resources, "omni")
+  await mkdir(omni, { recursive: true })
+  await rename(input.directory, cli)
+  await Promise.all(omniCompanions(target).map((name) => writeFile(join(omni, name), name)))
+  const parserLink = join(cli, "tree-sitter")
+  await symlink(`tree-sitter-${target}`, parserLink, "dir")
+  const signatures: string[] = []
+  const signature = (file: string) => {
+    signatures.push(file)
+    return fixtureSignature(file)
+  }
+  const artifact = await verifyMacOwnedCli(cli, target, input.version, signature)
+  expect(artifact).toEqual({ path: join(cli, `orchestra-${target}`), version: input.version })
+  expect(signatures).toEqual([join(cli, `ripgrep-${target}`, "rg")])
+  await expect(verifyMacOwnedCli(cli, target, "other-version", signature)).rejects.toThrow("version")
+  const shadow = join(cli, omniCompanions(target)[0]!)
+  await symlink("missing", shadow)
+  await expect(verifyMacOwnedCli(cli, target, input.version, signature)).rejects.toThrow("shadowing Omni")
+  await rm(shadow)
+  await rm(parserLink)
+  await symlink(join(cli, `tree-sitter-${target}`), parserLink, "dir")
+  await expect(verifyMacOwnedCli(cli, target, input.version, signature)).rejects.toThrow("relative link")
+  await rm(parserLink)
+  await symlink(`tree-sitter-${target}`, parserLink, "dir")
+  await writeFile(artifact.path, "tampered CLI")
+  await expect(verifyMacOwnedCli(cli, target, input.version, signature)).rejects.toThrow("digest")
 }, STAGING_TIMEOUT)
 
 test("every CLI target carries its tree-sitter through staging, handoff, packaging and install, or stops by name", async () => {

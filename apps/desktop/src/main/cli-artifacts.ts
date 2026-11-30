@@ -1,5 +1,5 @@
 import { constants } from "node:fs"
-import { cp, lstat, open, realpath, type FileHandle } from "node:fs/promises"
+import { cp, lstat, open, readlink, realpath, type FileHandle } from "node:fs/promises"
 import { createHash } from "node:crypto"
 import { join, resolve } from "node:path"
 import { copyTreeSitter, requireTreeSitterBundle, treeSitterBundle } from "@orchestra/script/tree-sitter-prebuilds"
@@ -185,6 +185,53 @@ export async function verifyCliArtifact(
   })
   if (digest !== artifact.sha256) throw new Error(`CLI artifact digest mismatch: ${target}`)
   return { path: resolve(directory, artifact.file), version: manifest.version }
+}
+
+export async function requireMacOwnedCliLayout(directory: string, target: string) {
+  const treeSitter = `tree-sitter-${target}`
+  const link = await readlink(join(directory, "tree-sitter")).catch(() => undefined)
+  if (link !== treeSitter || !(await lstat(join(directory, treeSitter))).isDirectory())
+    throw new Error("Packaged macOS CLI requires a relative link to its real tree-sitter directory")
+  requireTreeSitterBundle(join(directory, treeSitter), cliTreeSitterTarget(target))
+
+  // Omni probes beside the CLI before Resources/omni. Reject anything that could shadow the actual packaged pair.
+  const omni = join(directory, "..", "omni")
+  if (!(await lstat(omni)).isDirectory()) throw new Error("Packaged macOS Omni directory must be real")
+  await Promise.all(omniCompanions(target).map(async (name) => {
+    if (await optionalStat(join(directory, name)))
+      throw new Error(`Packaged macOS CLI has a shadowing Omni resource: ${name}`)
+  }))
+  await requireOmniPair(omni, target)
+}
+
+export async function verifyMacOwnedCli(
+  directory: string,
+  target: string,
+  expectedVersion: string,
+  signature: (file: string) => Promise<boolean>,
+) {
+  const ripgrep = join(directory, `ripgrep-${target}`)
+  const [artifact, layout, rg] = await Promise.allSettled([
+    verifyCliArtifact(directory, target),
+    requireMacOwnedCliLayout(directory, target),
+    optionalStat(ripgrep).then(async (stat) => {
+      if (!stat) return
+      if (!stat.isDirectory()) throw new Error("Packaged macOS ripgrep directory must be real")
+      await RipgrepBundle.verify(ripgrep, cliRipgrepKey(target)!, { signature, signed: ripgrepSigning(target) })
+    }),
+  ])
+  for (const result of [layout, rg]) if (result.status === "rejected") throw result.reason
+  if (artifact.status === "rejected") throw artifact.reason
+  if (artifact.value.version !== expectedVersion)
+    throw new Error("Desktop package version differs from owned CLI manifest")
+  return artifact.value
+}
+
+function optionalStat(path: string) {
+  return lstat(path).catch((error: NodeJS.ErrnoException) => {
+    if (error.code === "ENOENT") return undefined
+    throw error
+  })
 }
 
 async function requireCliFile(directory: string, file: string) {

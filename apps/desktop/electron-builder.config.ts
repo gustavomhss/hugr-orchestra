@@ -1,5 +1,6 @@
 import { execFile } from "node:child_process"
 import { readFileSync } from "node:fs"
+import { symlink } from "node:fs/promises"
 import { createRequire } from "node:module"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
@@ -77,7 +78,7 @@ const APP_IDS = {
   prod: "ai.hugr.orchestra",
 } as const
 
-async function verifyPackagedResources(context: AfterPackContext) {
+async function verifyPackagedResources(context: AfterPackContext, linkMacTreeSitter = false) {
   const { verifyPackagedCli } = await import("./scripts/cli-packaging")
   const { verifyClaudeAsset } = await import("./scripts/stage-claude")
   const { Arch } = await import("electron-builder")
@@ -85,6 +86,13 @@ async function verifyPackagedResources(context: AfterPackContext) {
     context.electronPlatformName === "darwin"
       ? path.join(context.appOutDir, `${context.packager.appInfo.productFilename}.app`, "Contents/Resources/cli")
       : path.join(context.appOutDir, "resources/cli")
+  if (context.electronPlatformName === "darwin") {
+    const { nativeCliTarget, requireMacOwnedCliLayout } = await import("./src/main/cli-artifacts")
+    const target = nativeCliTarget("darwin", Arch[context.arch])
+    // A compiled CLI resolves its parser beside itself. Seal the relative link into the app at packaging time.
+    if (linkMacTreeSitter) await symlink(`tree-sitter-${target}`, path.join(directory, "tree-sitter"), "dir")
+    await requireMacOwnedCliLayout(directory, target)
+  }
   await verifyPackagedCli(
     directory,
     context.electronPlatformName,
@@ -167,8 +175,8 @@ const getBase = (appId: string): Configuration => ({
     const platform = context.electronPlatformName === "mas" ? "darwin" : context.electronPlatformName
     await verifyClaudeAsset(path.join(packageDir, "resources/claude-code"), platform, Arch[context.arch])
   },
-  afterPack: verifyPackagedResources,
-  afterSign: verifyPackagedResources,
+  afterPack: (context) => verifyPackagedResources(context, true),
+  afterSign: (context) => verifyPackagedResources(context),
   extraResources: [
     // Native windows and the macOS Dock read process.resourcesPath/icons outside app.asar.
     {

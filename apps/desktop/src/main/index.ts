@@ -424,7 +424,7 @@ const main = Effect.gen(function* () {
       const authenticated = sidecar.health.wait.then(() => logger.log("owned sidecar authenticated"))
       // A fast failure can precede app.whenReady and the normal renderer admission wait.
       void authenticated.catch(() => undefined)
-      return { ...sidecar, health: { ...sidecar.health, wait: authenticated }, cli: cli.value }
+      return { ...sidecar, health: { ...sidecar.health, wait: authenticated } }
     }, (resource) => { server = { stop: () => resource.listener.stop() } }, (resource) => {
       // A late acquisition skips the normal health await below. Observe before stop aborts that startup.
       const health = resource.health.wait.catch(() => undefined)
@@ -611,18 +611,6 @@ const main = Effect.gen(function* () {
       password: owned.password,
       healthChecked: true,
     })
-    if (owned.cli.expectedVersion !== undefined && owned.cli.finalize) {
-      const version = owned.cli.expectedVersion
-      const finalize = owned.cli.finalize
-      yield* Effect.promise(() => shutdown.startup.acquire(
-        (signal) => {
-          signal.throwIfAborted()
-          return finalize(version)
-        },
-        () => {},
-        async () => {},
-      ).catch((error: unknown) => logger.warn("verified CLI cache cleanup failed", error)))
-    }
     yield* Effect.promise(() => OmniBoot.report({ url: owned.url, username: owned.username, password: owned.password }, logger))
     logger.log("loading task finished")
   }).pipe(forwardInitializationFailure(serverReady), Effect.forkChild)

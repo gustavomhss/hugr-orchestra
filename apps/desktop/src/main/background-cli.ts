@@ -74,25 +74,28 @@ export async function resolveCliBinary(logger: Logger, shellStateHome?: string, 
 export async function resolveOwnedCli(logger: Logger, shellStateHome: () => Promise<string | undefined>, signal?: AbortSignal): Promise<{
   path: string
   expectedVersion?: string
-  finalize?: (verifiedVersion: string) => Promise<void>
 }> {
   const { app } = await import("electron")
   if (!app.isPackaged || process.platform !== "darwin") return { path: await resolveCliBinary(logger, await shellStateHome(), signal) }
-  const { artifact, cache } = await prepareCliArtifact(logger, signal, true)
-  const { finishCliResolution } = await import("./cli-cache")
-  return {
-    path: artifact.path,
-    expectedVersion: artifact.version,
-    async finalize(verifiedVersion) {
-      await finishCliResolution(artifact, async () => verifiedVersion, cache(await shellStateHome()))
-    },
-  }
+  const { nativeCliTarget, verifyMacOwnedCli } = await import("./cli-artifacts")
+  const target = nativeCliTarget(process.platform, process.arch)
+  signal?.throwIfAborted()
+  const artifact = await verifyMacOwnedCli(
+    join(process.resourcesPath, "cli"),
+    target,
+    app.getVersion(),
+    (file) => verifyBootstrapSignature(target, file, signal),
+  )
+  signal?.throwIfAborted()
+  logger.log("v2 CLI executable resolved", { binary: artifact.path, version: artifact.version, packaged: true })
+  // Shared runtimes and older apps may still need their installed copies.
+  return { path: artifact.path, expectedVersion: artifact.version }
 }
 
-async function prepareCliArtifact(logger: Logger, signal?: AbortSignal, deferPrune = false) {
+async function prepareCliArtifact(logger: Logger, signal?: AbortSignal) {
   signal?.throwIfAborted()
   const { app } = await import("electron")
-  const { nativeCliTarget, signatureCheck, verifyCliArtifact } = await import("./cli-artifacts")
+  const { nativeCliTarget, verifyCliArtifact } = await import("./cli-artifacts")
   const { cliStateHomes } = await import("./cli-cache")
   signal?.throwIfAborted()
   const directory = app.isPackaged ? join(process.resourcesPath, "cli") : join(root, "../../resources/cli")
@@ -103,22 +106,16 @@ async function prepareCliArtifact(logger: Logger, signal?: AbortSignal, deferPru
     const { installCliArtifact } = await import("./cli-install")
     signal?.throwIfAborted()
     return installCliArtifact(directory, target, join(app.getPath("userData"), "cli"), {
-      deferPrune,
+      // The Mac shared daemon needs a stable copy. Prune only after its version and registrations are checked.
+      deferPrune: process.platform === "darwin",
       // The installed copy takes the bundle's rg along; signed, it must still carry a valid signature.
       signature: async (file) => {
         if (verification.failure) throw verification.failure.reason
-        signal?.throwIfAborted()
-        const check = signatureCheck(target, file)
-        if (!check) return false
-        return runStartupCommand(check.command, check.args, { signal }).then(
-          (result) => check.valid(result.stdout),
+        return verifyBootstrapSignature(target, file, signal).catch(
           (error: unknown) => {
-            if ((signal?.aborted && error === signal.reason) || error instanceof StartupProcessTerminationUnknownError) {
-              // Installation may retry an invalid cached artifact. Cancellation is not a signature failure.
-              verification.failure = { reason: error }
-              throw error
-            }
-            return false
+            // Installation may retry an invalid cached artifact. Cancellation is not a signature failure.
+            verification.failure = { reason: error }
+            throw error
           },
         )
       },
@@ -149,6 +146,20 @@ async function prepareCliArtifact(logger: Logger, signal?: AbortSignal, deferPru
       }
     },
   }
+}
+
+async function verifyBootstrapSignature(target: string, file: string, signal?: AbortSignal) {
+  signal?.throwIfAborted()
+  const { signatureCheck } = await import("./cli-artifacts")
+  const check = signatureCheck(target, file)
+  if (!check) return false
+  return runStartupCommand(check.command, check.args, { signal }).then(
+    (result) => check.valid(result.stdout),
+    (error: unknown) => {
+      if ((signal?.aborted && error === signal.reason) || error instanceof StartupProcessTerminationUnknownError) throw error
+      return false
+    },
+  )
 }
 
 /** Own a short bootstrap command through close, including cancellation and deadline escalation. */
