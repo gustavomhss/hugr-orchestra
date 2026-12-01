@@ -210,7 +210,8 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
           await observe("open-fact-source-reference", async () => {
             await detail.getByRole("button", { name: `Abrir fonte: ${fact.file}`, exact: true }).click()
             await expect(panel.locator("[data-fact-detail]")).toHaveCount(0)
-            await expect(panel.getByRole("heading", { name: fact.file, exact: true })).toBeVisible()
+            await expect(panel.getByRole("heading", { name: fact.file.split("/").at(-1)!, exact: true })).toBeVisible()
+            await expect(panel.locator("code[data-source-path]")).toHaveText(fact.file)
             await expect(panel.locator(".atw-source-data code")).toHaveText([
               fact.derivedAt,
               corpus.snapshot.readManifest.manifestId,
@@ -258,7 +259,7 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
             expect(response.status()).toBe(200)
             expect((await response.json()).data).toEqual(corpus.own)
             await expect(ownership).toHaveAttribute("data-scope-id", ATLAS_CORPUS_ANCHOR)
-            await expect(ownership).toContainText("Leitura do conhecimento atual")
+            await expect(ownership).toContainText("Briefing retornado nesta leitura")
             await expect(ownership).toContainText(ATLAS_CORPUS_OWNER)
             for (const fact of corpus.snapshot.facts)
               await expect(ownership.locator(`button[data-fact-key="${fact.key}"]`)).toContainText(fact.claim)

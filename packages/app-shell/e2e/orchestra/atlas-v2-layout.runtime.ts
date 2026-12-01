@@ -1,8 +1,9 @@
 import assert from "node:assert/strict"
+import { execFileSync } from "node:child_process"
 import { createHash } from "node:crypto"
 import { existsSync, readFileSync, writeFileSync } from "node:fs"
 import { isAbsolute, join } from "node:path"
-import { fileURLToPath, pathToFileURL } from "node:url"
+import { fileURLToPath } from "node:url"
 import { Effect } from "effect"
 import { resolveTemplate, translator } from "@solid-primitives/i18n"
 import type {
@@ -33,7 +34,19 @@ type ElkEdge = {
   targets: string[]
   sections?: { startPoint: ElkPoint; endPoint: ElkPoint; bendPoints?: ElkPoint[] }[]
 }
-type ElkEngine = { layout: (graph: ElkNode) => Promise<ElkNode>; terminateWorker?: () => void }
+type ElkNodeReceipt = {
+  schemaVersion: 1
+  kind: "atlas-elk-node"
+  inputSHA256: string
+  runtime: LayoutReceipt["elk"]["runtime"]
+  package: {
+    name: "elkjs"
+    version: "0.12.0"
+    entrypoint: string
+    loadedModules: LayoutReceipt["tool"]["loadedModules"]
+  }
+  samples: { graph: ElkNode; layoutMs: number }[]
+}
 
 const options = {
   "elk.algorithm": "layered",
@@ -46,11 +59,12 @@ const options = {
   "elk.padding": "[top=20,left=20,bottom=20,right=20]",
 }
 
-/** Bun-only test entrypoint: neither Core nor the layout library enters Playwright's Node/Babel loader. */
+/** Bun owns Core and the real projection; an isolated Node process owns ELK's documented CommonJS entrypoint. */
 export async function runAtlasLayoutExperiment(
   input: LayoutInput,
   inputSHA256: string,
   toolRoot: string,
+  nodeExecutable: string,
 ): Promise<LayoutReceipt> {
   assert.equal(typeof Bun, "object", "This experiment requires the repository's Bun runtime")
   assert.equal(input.scenes.length, 3)
@@ -105,14 +119,6 @@ export async function runAtlasLayoutExperiment(
   const installEnvelopeMs = performance.now() - installStarted
   const metadata: unknown = JSON.parse(readFileSync(join(installed.directory, "package.json"), "utf8"))
   assert.ok(record(metadata) && metadata.name === "elkjs" && metadata.version === "0.12.0")
-  const bundle = join(installed.directory, "lib/elk.bundled.js")
-  const imported: unknown = await import(pathToFileURL(bundle).href)
-  assert.ok(
-    record(imported) && typeof imported.default === "function",
-    "The pinned ELK bundle must export its constructor",
-  )
-  const Constructor = imported.default as new () => ElkEngine
-  const elk = new Constructor()
   const scopeOccurrence = `scope:${input.scope}`
   const occurrence = (id: string, lane: LayoutLane) => {
     const card = first.nodes.find((node) => node.id === id && node.lane === lane)
@@ -138,62 +144,69 @@ export async function runAtlasLayoutExperiment(
       targets: [edge.to === input.scope ? scopeOccurrence : occurrence(edge.to, "dependencies")],
     })),
   }
-  const samples: LayoutReceipt["elk"]["samples"] = []
-  const outcome = { primaryFailed: false }
-  try {
-    for (let sample = 0; sample < 3; sample++) {
-      const started = performance.now()
-      const result = await elk.layout(structuredClone(graph))
-      const layoutMs = performance.now() - started
-      const positions = new Map<string, LayoutRect>()
-      const visit = (parent: ElkNode, x = 0, y = 0) => {
-        for (const child of parent.children ?? []) {
-          const rect = {
-            x: x + finite(child.x),
-            y: y + finite(child.y),
-            width: finite(child.width),
-            height: finite(child.height),
-          }
-          validateRect(rect)
-          positions.set(child.id, rect)
-          visit(child, rect.x, rect.y)
-        }
-      }
-      visit(result)
-      const group = positions.get(scopeOccurrence)
-      assert.ok(group, "ELK must retain the scope container")
-      const nodes = first.nodes.map((card) => {
-        const placed = positions.get(card.occurrence)
-        assert.ok(placed, `ELK omitted ${card.id}`)
-        assert.equal(placed.width, card.width, "Both alternatives must retain the observed card width")
-        assert.equal(placed.height, card.height, "Both alternatives must retain the observed card height")
-        return { ...card, ...placed }
-      })
-      assert.deepEqual(result.edges?.map((edge) => edge.id).sort(), graph.edges?.map((edge) => edge.id).sort())
-      const edgePaths = (result.edges ?? []).flatMap((edge) => {
-        assert.ok(edge.sections?.length, `ELK did not route ${edge.id}`)
-        return edge.sections.map((section) =>
-          [section.startPoint, ...(section.bendPoints ?? []), section.endPoint]
-            .map((point, index) => `${index === 0 ? "M" : "L"} ${finite(point.x)} ${finite(point.y)}`)
-            .join(" "),
-        )
-      })
-      samples.push({
-        ...layoutResult(nodes, group, { width: finite(result.width), height: finite(result.height) }, edgePaths),
-        layoutMs,
-      })
-    }
-  } catch (error) {
-    outcome.primaryFailed = true
-    throw error
-  } finally {
-    try {
-      elk.terminateWorker?.()
-    } catch (error) {
-      if (!outcome.primaryFailed) throw error
-      console.error("ELK cleanup failed; preserving the original layout error", error)
-    }
+  const graphPath = join(toolRoot, "elk-node-input.json")
+  const resultPath = join(toolRoot, "elk-node-result.json")
+  const graphBytes = JSON.stringify({ schemaVersion: 1, inputSHA256, repetitions: 3, graph }) + "\n"
+  writeFileSync(graphPath, graphBytes, { encoding: "utf8", flag: "wx" })
+  const childStarted = performance.now()
+  execFileSync(
+    nodeExecutable,
+    [fileURLToPath(new URL("./atlas-v2-layout.node.cjs", import.meta.url)), graphPath, resultPath, installed.directory],
+    { env: process.env, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 90_000, maxBuffer: 4_000_000 },
+  )
+  const processEnvelopeMs = performance.now() - childStarted
+  const child = JSON.parse(readFileSync(resultPath, "utf8")) as ElkNodeReceipt
+  assert.equal(child.schemaVersion, 1)
+  assert.equal(child.kind, "atlas-elk-node")
+  assert.equal(child.inputSHA256, digest(graphBytes))
+  assert.equal(child.runtime.engine, "node")
+  assert.equal(child.package.name, "elkjs")
+  assert.equal(child.package.version, "0.12.0")
+  assert.equal(child.package.entrypoint, join("lib", "main.js"))
+  assert.equal(child.samples.length, 3)
+  for (const module of child.package.loadedModules) {
+    assert.equal(module.sha256, digest(readFileSync(join(installed.directory, module.path))))
   }
+  const samples = child.samples.map(({ graph: result, layoutMs }) => {
+    assert.ok(finite(layoutMs) >= 0)
+    const positions = new Map<string, LayoutRect>()
+    const visit = (parent: ElkNode, x = 0, y = 0) => {
+      for (const child of parent.children ?? []) {
+        const rect = {
+          x: x + finite(child.x),
+          y: y + finite(child.y),
+          width: finite(child.width),
+          height: finite(child.height),
+        }
+        validateRect(rect)
+        positions.set(child.id, rect)
+        visit(child, rect.x, rect.y)
+      }
+    }
+    visit(result)
+    const group = positions.get(scopeOccurrence)
+    assert.ok(group, "ELK must retain the scope container")
+    const nodes = first.nodes.map((card) => {
+      const placed = positions.get(card.occurrence)
+      assert.ok(placed, `ELK omitted ${card.id}`)
+      assert.equal(placed.width, card.width, "Both alternatives must retain the observed card width")
+      assert.equal(placed.height, card.height, "Both alternatives must retain the observed card height")
+      return { ...card, ...placed }
+    })
+    assert.deepEqual(result.edges?.map((edge) => edge.id).sort(), graph.edges?.map((edge) => edge.id).sort())
+    const edgePaths = (result.edges ?? []).flatMap((edge) => {
+      assert.ok(edge.sections?.length, `ELK did not route ${edge.id}`)
+      return edge.sections.map((section) =>
+        [section.startPoint, ...(section.bendPoints ?? []), section.endPoint]
+          .map((point, index) => `${index === 0 ? "M" : "L"} ${finite(point.x)} ${finite(point.y)}`)
+          .join(" "),
+      )
+    })
+    return {
+      ...layoutResult(nodes, group, { width: finite(result.width), height: finite(result.height) }, edgePaths),
+      layoutMs,
+    }
+  })
   const current = input.scenes.map((scene) => ({
     ...layoutResult(scene.nodes, scene.group, scene.extent, scene.connectorPaths, scene.unitViewport),
     captureEnvelopeMs: scene.captureEnvelopeMs,
@@ -213,7 +226,7 @@ export async function runAtlasLayoutExperiment(
     runtime: {
       engine: "bun",
       version: Bun.version,
-      node: process.versions.node,
+      nodeCompatibilityVersion: process.versions.node,
       platform: process.platform,
       arch: process.arch,
     },
@@ -222,10 +235,13 @@ export async function runAtlasLayoutExperiment(
       version: "0.12.0",
       installPort: "Npm.add",
       installEnvelopeMs,
-      bundleSHA256: digest(readFileSync(bundle)),
+      entrypoint: child.package.entrypoint,
+      loadedModules: child.package.loadedModules,
+      workerMode: "package-default-without-workerUrl",
       release: "https://github.com/kieler/elkjs/releases/tag/0.12.0",
       documentation: [
         "https://github.com/kieler/elkjs",
+        "https://github.com/kieler/elkjs/blob/0.12.0/src/js/main-node.js",
         "https://eclipse.dev/elk/reference/algorithms/org-eclipse-elk-layered.html",
         "https://eclipse.dev/elk/reference/options/org-eclipse-elk-hierarchyHandling.html",
         "https://eclipse.dev/elk/reference/options/org-eclipse-elk-randomSeed.html",
@@ -245,13 +261,21 @@ export async function runAtlasLayoutExperiment(
       samples: current,
       identicalGeometry: new Set(current.map((sample) => sample.geometryDigest)).size === 1,
     },
-    elk: { options, samples, identicalGeometry: new Set(samples.map((sample) => sample.geometryDigest)).size === 1 },
+    elk: {
+      runtime: child.runtime,
+      processEnvelopeMs,
+      inputSHA256: child.inputSHA256,
+      options,
+      samples,
+      identicalGeometry: new Set(samples.map((sample) => sample.geometryDigest)).size === 1,
+    },
     decision: { status: "PENDING_REVIEW", engine: null },
     limits: [
       "One declared real integration corpus, scope and 1440/light variant; no scale or topology generalization.",
       "DOM capture envelopes include Playwright transport; ELK samples measure layout calls only. These timings are not comparable engine speeds.",
       "Three unchanged DOM observations and three fixed-seed ELK calls measure repeatability only, not stability under graph edits, p95 or paint.",
-      "Installation and model import/projection have separate timings and are excluded from ELK layout calls.",
+      "Bun owns installation and the production model projection; Node loads the pinned package main without workerUrl. The received graph is identical to Bun's recorded projection input.",
+      "Installation, model import/projection and the Node process envelope have separate timings. ELK layout calls exclude graph cloning, process startup, module loading and JSON transport; the first call may include deferred engine initialization.",
       "The current alternative preserves actual rendered connector paths; ELK preserves the same production projection, not raw-file edges substituted for aggregated relations.",
       "Occurrence IDs identify repeated layout cards only; native object IDs and the source manifest remain intact.",
       "The isolated comparison simplifies card content and does not replace the twelve product screenshots or independent visual review.",
@@ -382,13 +406,13 @@ function digest(value: string | Uint8Array) {
 
 if (import.meta.main) {
   const args = process.argv.slice(2)
-  assert.equal(args.length, 3, "Expected input, receipt and isolated tool directory")
-  const [inputPath, receiptPath, toolRoot] = args
-  assert.ok(isAbsolute(inputPath) && isAbsolute(receiptPath) && isAbsolute(toolRoot))
+  assert.equal(args.length, 4, "Expected input, receipt, isolated tool directory and Node executable")
+  const [inputPath, receiptPath, toolRoot, nodeExecutable] = args
+  assert.ok(isAbsolute(inputPath) && isAbsolute(receiptPath) && isAbsolute(toolRoot) && isAbsolute(nodeExecutable))
   assert.equal(existsSync(receiptPath), false, "Refusing to replace a prior layout receipt")
   const bytes = readFileSync(inputPath)
   const input = JSON.parse(bytes.toString("utf8")) as LayoutInput
   assert.equal(input.schemaVersion, 1)
-  const receipt = await runAtlasLayoutExperiment(input, digest(bytes), toolRoot)
+  const receipt = await runAtlasLayoutExperiment(input, digest(bytes), toolRoot, nodeExecutable)
   writeFileSync(receiptPath, JSON.stringify(receipt, null, 2) + "\n", { encoding: "utf8", flag: "wx" })
 }

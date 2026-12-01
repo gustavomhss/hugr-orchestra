@@ -357,7 +357,7 @@
   margin: 0;
   color: var(--mx-strong);
   font: 600 var(--orchestra-font-size-4xl) / 1.25 var(--mx-emphasis);
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 }
 .atw-page-heading p {
@@ -493,6 +493,60 @@
 }
 .atw-source-data code {
   overflow-wrap: anywhere;
+}
+.atw-panel-body > .atw-source-title {
+  margin-block: 8px 9px;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+}
+.atw-source-path {
+  display: block;
+  color: var(--mx-dim);
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+.atw-source-data.atw-source-revision {
+  margin-block: 20px 0;
+  padding-block: 16px;
+  border-block-end: 0;
+}
+.atw-source-identity {
+  margin-block-end: 24px;
+  border-block: 1px solid var(--mx-line);
+}
+.atw-source-identity > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-block-size: 44px;
+  padding-block: 12px;
+  color: var(--mx-strong);
+  font-size: var(--orchestra-font-size-lg);
+  line-height: 1.5;
+  cursor: pointer;
+  list-style: none;
+}
+.atw-source-identity > summary::-webkit-details-marker {
+  display: none;
+}
+.atw-source-identity > summary .wf-ic {
+  flex: none;
+  color: var(--mx-dim);
+}
+.atw-source-identity[open] > summary .wf-ic {
+  transform: rotate(180deg);
+}
+.atw-source-identity > .atw-source-data {
+  margin: 0;
+  padding-block: 0 16px;
+  border: 0;
+}
+.atw-source-identity code {
+  user-select: all;
+}
+.atw-source-identity > .atw-code {
+  margin-block-start: 0;
 }
 .atw-code {
   max-inline-size: 100%;

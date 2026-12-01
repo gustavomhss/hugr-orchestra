@@ -105,6 +105,26 @@
       },
       "evidence": "evidence/read-identity.json",
       "scope": "G01: contrato e identidade na fronteira nativa; persistência e consumidores integrados ficam nos WPs dependentes."
+    },
+    {
+      "name": "browser-refined-workspace-and-layout",
+      "runId": 46545206088,
+      "jobId": 142293992563,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46545206088",
+      "codeCommit": "45abf72ff4ed145c928419a8b44b3b9ab8130675",
+      "ciCommit": "49cc8b8b3c9b470ac45bf1810651f0c13b87352d",
+      "status": "FAIL",
+      "artifactId": 15438013455,
+      "artifactSha256": "adfb73df5bf8fac0f729cdbe6a4e4cfaf18f5bf10c23f0f1ab04284bdad993b2",
+      "reason": "A jornada completou mapa, fato, referência de fonte e ownership nativos em 1440/light; o controle de consulta tinha rótulo acessível composto pelas opções, interrompendo a seleção exata. O experimento separado não instanciou o worker do ELK sob Bun.",
+      "completedPrimaryCaptures": 2,
+      "completedSupplementaryCaptures": 2,
+      "visualReview": "CHANGES_REQUIRED",
+      "findings": [
+        "Título de fonte deve priorizar nome de arquivo, com caminho/manifesto em hierarquia secundária.",
+        "Rolagem interna do mapa precisa de pista perceptível.",
+        "Own sem revisão vinculada não deve prometer atualidade."
+      ]
     }
   ],
   "captures": [],
@@ -144,16 +164,8 @@
       ".rs": 251
     },
     "catalogGranularity": "Projeto, unidade/pasta e arquivo rastreado; símbolo somente onde o índice comprova.",
-    "dependencyKinds": [
-      "resolved",
-      "unresolved",
-      "dynamic"
-    ],
-    "axes": [
-      "spatial",
-      "territory",
-      "dependency"
-    ],
+    "dependencyKinds": ["resolved", "unresolved", "dynamic"],
+    "axes": ["spatial", "territory", "dependency"],
     "extractors": {
       "configured": [
         {
@@ -168,10 +180,7 @@
         }
       ],
       "sourceAst": "TS/TSX/MTS/CTS",
-      "knownUnconfiguredPresent": [
-        "go",
-        "rust"
-      ],
+      "knownUnconfiguredPresent": ["go", "rust"],
       "qualification": "Configuração em código; execução de indexador ainda não demonstrada."
     },
     "sourcePresence": {
@@ -195,10 +204,7 @@
       "status": "PASS",
       "owner": "Coordenação",
       "preparationStatus": "ACCEPTED_DOCUMENTATION",
-      "evidence": [
-        "SRC-PROFILE",
-        "SRC-PORTS"
-      ],
+      "evidence": ["SRC-PROFILE", "SRC-PORTS"],
       "remaining_work": null,
       "review": {
         "reviewer": "/root/adversarial_delivery",
@@ -212,11 +218,7 @@
       "status": "PASS",
       "owner": "Contratos",
       "preparationStatus": "ACCEPTED_DOCUMENTATION",
-      "evidence": [
-        "SRC-ROUTES",
-        "SRC-PORTS",
-        "SRC-GAPS"
-      ],
+      "evidence": ["SRC-ROUTES", "SRC-PORTS", "SRC-GAPS"],
       "remaining_work": null,
       "review": {
         "reviewer": "/root/adversarial_delivery",
@@ -250,10 +252,7 @@
       "status": "PASS",
       "owner": "Contratos",
       "preparationStatus": "ACCEPTED_DOCUMENTATION",
-      "evidence": [
-        "SRC-PORTS",
-        "SRC-GAPS"
-      ],
+      "evidence": ["SRC-PORTS", "SRC-GAPS"],
       "remaining_work": null,
       "review": {
         "reviewer": "/root/adversarial_delivery",
@@ -267,9 +266,7 @@
       "status": "PASS",
       "owner": "Integração do host",
       "preparationStatus": "ACCEPTED_DOCUMENTATION",
-      "evidence": [
-        "SRC-HOST"
-      ],
+      "evidence": ["SRC-HOST"],
       "remaining_work": null,
       "review": {
         "reviewer": "/root/adversarial_delivery",
@@ -282,22 +279,16 @@
       "id": "B06",
       "status": "PENDING",
       "owner": "Exploração",
-      "preparationStatus": "BASELINE_MEASURED",
-      "evidence": [
-        "BASELINE-CHECKOUT"
-      ],
-      "remaining_work": "Concluir comparação com layout hierárquico/ELK e observar interações; fixar orçamento e registrar decisão limitada ao corpus/ambiente medido."
+      "preparationStatus": "BASELINE_MEASURED_BUDGET_FIXED",
+      "evidence": ["BASELINE-CHECKOUT"],
+      "remaining_work": "Concluir comparação com layout hierárquico/ELK e registrar decisão limitada ao corpus/ambiente medido; recuperar observações da jornada completa."
     },
     {
       "id": "B07",
       "status": "PASS",
       "owner": "Validação",
       "preparationStatus": "ACCEPTED_PROTOCOL_AND_CORPUS",
-      "evidence": [
-        "SRC-CI",
-        "SRC-CAPTURE-HARNESS",
-        "INTEGRATION-CORPUS"
-      ],
+      "evidence": ["SRC-CI", "SRC-CAPTURE-HARNESS", "INTEGRATION-CORPUS"],
       "remaining_work": null,
       "review": {
         "reviewer": "/root/adversarial_delivery",
@@ -311,11 +302,9 @@
       "id": "B08",
       "status": "PENDING",
       "owner": "UX e exploração",
-      "preparationStatus": "IMPLEMENTED_UNVERIFIED",
-      "evidence": [
-        "SRC-CAPTURE-HARNESS"
-      ],
-      "remaining_work": "Executar captura real via CI, incluir objeto externo sustentado por índice real e obter revisão independente das imagens."
+      "preparationStatus": "EXECUTED_CHANGES_REQUIRED",
+      "evidence": ["SRC-CAPTURE-HARNESS"],
+      "remaining_work": "Corrigir nomes acessíveis dos controles e achados visuais, concluir 12 capturas principais e revisar os pixels de forma independente."
     }
   ],
   "routes": [
@@ -884,70 +873,36 @@
   "hostContracts": [
     {
       "id": "prepare",
-      "inputs": [
-        "projectId",
-        "ReadManifest",
-        "preparationTarget",
-        "scope"
-      ],
+      "inputs": ["projectId", "ReadManifest", "preparationTarget", "scope"],
       "existingPort": "/api/atlas/own; buildOwnExport",
-      "outputs": [
-        "pack/artefatos preparados",
-        "fontes/limites",
-        "digest"
-      ],
+      "outputs": ["pack/artefatos preparados", "fontes/limites", "digest"],
       "authority": "Atlas",
       "remainingWork": "Adaptar pacote de investigação sem confundir preparação com entrega.",
       "wp": "AT2-ORQ-CONTEXT"
     },
     {
       "id": "validate",
-      "inputs": [
-        "artefatos",
-        "sourceRevision",
-        "âncoras",
-        "cobertura"
-      ],
+      "inputs": ["artefatos", "sourceRevision", "âncoras", "cobertura"],
       "existingPort": "verifyHostContext",
-      "outputs": [
-        "resultado de verificação e motivos"
-      ],
+      "outputs": ["resultado de verificação e motivos"],
       "authority": "Verificador de contexto",
       "remainingWork": "Expor resultado distinto de snapshot READY na UI.",
       "wp": "AT2-ORQ-PUBLISH"
     },
     {
       "id": "publish",
-      "inputs": [
-        "artefatos preparados",
-        "escopo/revisão esperados",
-        "efeitos autorizados",
-        "operationId"
-      ],
+      "inputs": ["artefatos preparados", "escopo/revisão esperados", "efeitos autorizados", "operationId"],
       "existingPort": "buildOwnExport + materialize-own-snapshot.mjs; ponte de produto ausente",
-      "outputs": [
-        "recibo por etapa",
-        "estado concluído/recusado/incerto"
-      ],
+      "outputs": ["recibo por etapa", "estado concluído/recusado/incerto"],
       "authority": "Host para efeitos; Atlas para preparação",
       "remainingWork": "Materializar/gravar/commit/branch/PR como efeitos separados e reconciliáveis.",
       "wp": "AT2-ORQ-PUBLISH"
     },
     {
       "id": "resume",
-      "inputs": [
-        "operationId",
-        "mode",
-        "origin",
-        "memoryManifestId",
-        "governanceManifestId",
-        "preparedDigest"
-      ],
+      "inputs": ["operationId", "mode", "origin", "memoryManifestId", "governanceManifestId", "preparedDigest"],
       "existingPort": "respawnBrief; createNativeMemory.resolveFold/listResumable; ponte de produto ausente",
-      "outputs": [
-        "sessão e entrega ligadas ao operationId",
-        "motivo de retenção/recusa"
-      ],
+      "outputs": ["sessão e entrega ligadas ao operationId", "motivo de retenção/recusa"],
       "authority": "Memória Atlas + host de sessões",
       "remainingWork": "Resolver tentativa/evento/arquivo, separar origin-bound de current-memory, reconciliar sem duplicação.",
       "wp": "AT2-ORQ-RESUME"
@@ -970,10 +925,7 @@
         "height": 900
       }
     ],
-    "themes": [
-      "light",
-      "dark"
-    ],
+    "themes": ["light", "dark"],
     "plannedCaptures": 12,
     "locale": "pt-BR",
     "dpr": 1,
@@ -988,7 +940,7 @@
     "evidence": []
   },
   "findabilityProtocol": {
-    "status": "PENDING",
+    "status": "ACCEPTED_PROTOCOL",
     "corpus": [
       {
         "path": "packages/server/src/handlers/atlas.ts",
@@ -1034,25 +986,24 @@
       "Partir de tela reconhecível até implementação e evidência."
     ],
     "pass": "Ao menos 4/5 participantes por tarefa, até 240 segundos, sem orientação, objeto/evidência corretos.",
-    "record": [
-      "tempo",
-      "intervenções",
-      "confusões",
-      "objeto e evidência encontrados"
-    ],
-    "qualification": "Amostra formativa. Validar o caso sem fato sobre projeção legível; fonte ausente não prova ausência de fato."
+    "record": ["tempo", "intervenções", "confusões", "objeto e evidência encontrados"],
+    "qualification": "Amostra formativa. Validar o caso sem fato sobre projeção legível; fonte ausente não prova ausência de fato.",
+    "evaluationStatus": "PENDING_LATER_WORK_PACKAGES"
   },
   "budgets": {
-    "status": "NOT_MEASURED",
-    "corpus": "Orchestra real + corpus de integração derivado do checkout + topologias de estresse identificadas; projeto grande representativo ainda precisa de seleção.",
-    "environment": "Runner ubuntu-24.04/Chromium: registrar CPU, memória, versões, rede e tamanho efetivos no recibo.",
-    "proposed": {
+    "status": "FIXED_TARGETS_BASELINE_MEASURED",
+    "corpus": "Checkout Orchestra real sem índice/projeção (17.029 arquivos) e corpus de integração de 11 fontes indexadas; tamanho de grafo em produção ainda não certificado.",
+    "environment": "Baseline Linux x64, 4 CPUs lógicas Xeon 6975P-C, 16.464.269.312 bytes RAM, Bun 1.3.14; navegador Chromium do runner ubuntu-24.04. Recibos registram versões exatas por run.",
+    "fixed": {
       "localSelectionP95ms": 100,
       "cachedScopeP95ms": 500,
       "indexedFirstUsefulMapP95ms": 2000
     },
-    "longOperations": "Progresso e cancelamento por requisição.",
-    "measurement": "Separar indexação de abertura de snapshot pronto; baseline não produzido."
+    "basis": "Metas preservadas da proposta original, fixadas como orçamento de produto antes do encerramento de B06; não foram afrouxadas após observação.",
+    "acceptanceState": "NOT_CERTIFIED",
+    "measurement": "Cinco amostras sequenciais nativas e observações Playwright descritivas calibram custo. Envelope de automação não é tempo de paint; não usar esta amostra para certificar p95.",
+    "remainingVerification": "EXPLORAR/CONCLUIR medem as metas com instrumentação de interação/paint, repetições e corpus indexado representativo. B06 encerra calibração, orçamento e escolha de layout.",
+    "longOperations": "Progresso e cancelamento por requisição."
   },
   "ci": {
     "workflow": ".github/workflows/test-ci.yml",
@@ -1063,7 +1014,7 @@
       "bun run test:ci app src/orchestra/chapters/atlas/v2/state.test.ts src/orchestra/chapters/atlas/v2/model.test.ts src/orchestra/chapters/atlas/atlas-controller.test.ts --os linux",
       "bun run test:ci app e2e/orchestra/atlas-v2-capture.spec.ts --runner playwright --config e2e/playwright.production.config.ts --os linux --env ORCHESTRA_CHANNEL=prod"
     ],
-    "captureSpecStatus": "IMPLEMENTED_UNVERIFIED; nenhuma execução local; depende de geração boundary e CI",
+    "captureSpecStatus": "EXECUTED_INCOMPLETE; duas referências e dois painéis em 1440/light, correções de rótulos/acabamento em andamento",
     "artifacts": "test-ci-evidence, packages/app-shell/e2e/test-results, packages/app-shell/e2e/playwright-report",
     "limitations": [
       "allowlist não aceita orchestra-screenshots/config nem *.visual.ts.",
@@ -1091,24 +1042,13 @@
         "territory T2 de teste",
         "draft e emit de 3 claims verificadas contra funções de origem"
       ],
-      "nativeReads": [
-        "snapshot",
-        "review",
-        "own",
-        "reasoning",
-        "health"
-      ],
+      "nativeReads": ["snapshot", "review", "own", "reasoning", "health"],
       "transport": "Bridge HTTP real passa os retornos do bundle de produção sem fabricar JSON do domínio",
       "shell": "mockOrchestraServer apenas para serviços não Atlas",
-      "notProven": [
-        "store de produção",
-        "host HttpApi/auth/sessões",
-        "publicação",
-        "entrega ao agente"
-      ],
-      "runtimeStatus": "PENDING",
-      "independentVisualReview": "PENDING",
-      "externalObject": "Helper de indexação real implementado; deve retornar agents.tsx → atlas/atlas-route.ts e falha sem a aresta. Execução ainda PENDING."
+      "notProven": ["store de produção", "host HttpApi/auth/sessões", "publicação", "entrega ao agente"],
+      "runtimeStatus": "NATIVE_INDEX_AND_HTTP_CONFIRMED_JOURNEY_INCOMPLETE",
+      "independentVisualReview": "CHANGES_REQUIRED",
+      "externalObject": "Confirmado em CI: agents.tsx → atlas/atlas-route.ts, extrator real e IDs nativos; cobertura parcial preservada."
     }
   },
   "evidence": [
@@ -1203,7 +1143,7 @@
       "notEvidenceOf": "Screenshot existente, integração aprovada ou avaliação visual concluída."
     }
   ],
-  "reviewedCodeCommit": "c795fc8d31d20db58fc4c7e7fb938654a20d59e1",
+  "reviewedCodeCommit": "45abf72ff4ed145c928419a8b44b3b9ab8130675",
   "format_change": "none",
   "format_change_scope": "A fatia BASE acrescenta projeções de leitura e estado de interface. Não introduz writer persistente do produto; o corpus de teste usa as portas e formatos nativos existentes."
 }

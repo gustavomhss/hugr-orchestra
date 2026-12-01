@@ -158,7 +158,7 @@
 }
 .atlas-v2 h1 {
   font: 600 var(--orchestra-font-size-4xl) / 1.2 var(--mx-emphasis);
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 }
 .atlas-v2 .atv-page-description {
@@ -943,7 +943,7 @@
 }
 .atv-source strong {
   color: var(--mx-strong);
-  font-size: var(--atv-meta);
+  font-size: var(--atv-control);
   font-weight: 500;
   line-height: 1.6;
   overflow-wrap: anywhere;
@@ -953,6 +953,11 @@
 }
 .atv-source code {
   color: var(--mx-dim);
+}
+.atv-source-context {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .atv-source > .wf-ic:last-child {
   margin-inline-start: auto;
@@ -1081,7 +1086,7 @@
 .atlas-v2 .atv-document-title h2 {
   margin-block: 7px 10px;
   font: 600 var(--orchestra-font-size-3xl) / 1.3 var(--mx-emphasis);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.015em;
   overflow-wrap: anywhere;
 }
 .atv-document-title > code {
@@ -1282,7 +1287,7 @@
   color: var(--mx-dim);
   font-size: var(--atv-meta);
 }
-.atv-field > span {
+.atv-field > label {
   font-weight: 500;
 }
 .atv-field select,
@@ -1973,6 +1978,50 @@
   overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--atv-line-strong) transparent;
+}
+.atv-explorer[data-contained="true"] .atv-lane-inside .atv-lane-nodes {
+  flex: 1;
+  scrollbar-gutter: stable;
+}
+.atv-lane-scroll {
+  display: flex;
+  align-items: center;
+  flex: none;
+  justify-content: space-between;
+  gap: 8px;
+  min-block-size: 32px;
+  margin-block-start: 8px;
+  padding-block-start: 5px;
+  border-block-start: 1px solid var(--atv-line);
+}
+.atv-lane-scroll button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-inline-size: 0;
+  min-block-size: 26px;
+  padding: 3px 2px;
+  border: 0;
+  background: none;
+  color: var(--mx-blue);
+  font-size: var(--atv-meta);
+  line-height: 1.5;
+  text-align: start;
+}
+.atv-lane-scroll button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.atv-lane-scroll .wf-ic {
+  flex: none;
+  inline-size: 12px;
+  block-size: 12px;
+}
+.atv-lane-scroll-up .wf-ic {
+  transform: rotate(180deg);
+}
+.atv-lane-scroll-down {
+  margin-inline-start: auto;
 }
 .atv-explorer .atv-canvas-scroll[data-presentation="list"] .atv-lane-nodes {
   grid-template-columns: minmax(0, 1fr);

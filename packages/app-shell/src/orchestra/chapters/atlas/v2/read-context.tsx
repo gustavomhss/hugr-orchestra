@@ -51,6 +51,13 @@ export function NodeKind(props: { node: AtlasExplorerNode }) {
 
 export function SourceLink(props: { source: AtlasSourceReference; onOpen: (source: AtlasSourceReference) => void }) {
   const language = useLanguage()
+  const pathLabel = () => !!props.source.path && props.source.label === props.source.path
+  const label = () => (pathLabel() ? props.source.path?.split("/").at(-1) : undefined) || props.source.label
+  const context = () => {
+    if (!pathLabel()) return props.source.path
+    const parts = props.source.path?.split("/").slice(0, -1) ?? []
+    return parts.length > 2 ? `…/${parts.slice(-2).join("/")}` : parts.join("/") || "."
+  }
   return (
     <button
       type="button"
@@ -61,9 +68,9 @@ export function SourceLink(props: { source: AtlasSourceReference; onOpen: (sourc
     >
       <Icon name={props.source.kind === "code" ? "code" : "fact"} />
       <span>
-        <strong>{props.source.label}</strong>
-        <Show when={props.source.path && props.source.path !== props.source.label}>
-          <code>{props.source.path}</code>
+        <strong>{label()}</strong>
+        <Show when={context()}>
+          <code class="atv-source-context">{context()}</code>
         </Show>
       </span>
       <Show when={props.source.revision}>

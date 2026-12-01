@@ -13,6 +13,7 @@ import type { LayoutInput, LayoutReceipt, LayoutResult, LayoutScene } from "./at
 /** Call once with the native map and selection ready at 1440/light. The product page is read-only. */
 export async function captureAtlasLayoutExperiment(page: Page, testInfo: TestInfo, snapshot: AtlasSnapshot) {
   assert.ok(process.env.CI, "Run the layout experiment through the existing test-ci Playwright runner")
+  assert.equal(process.versions.bun, undefined, "Playwright must supply its real Node executable for the ELK child")
   const viewport = page.viewportSize()
   assert.ok(viewport && viewport.width === 1440)
   await expect(page.locator("html")).toHaveAttribute("data-color-scheme", "light")
@@ -140,7 +141,7 @@ export async function captureAtlasLayoutExperiment(page: Page, testInfo: TestInf
   const outcome = { primaryFailed: false }
   try {
     const entry = fileURLToPath(new URL("./atlas-v2-layout.runtime.ts", import.meta.url))
-    execFileSync(process.versions.bun ? process.execPath : "bun", [entry, inputPath, receiptPath, tools], {
+    execFileSync("bun", [entry, inputPath, receiptPath, tools, process.execPath], {
       env: { ...process.env, BUN_BE_BUN: "1" },
       encoding: "utf8",
       stdio: ["ignore", "pipe", "pipe"],
@@ -159,6 +160,10 @@ export async function captureAtlasLayoutExperiment(page: Page, testInfo: TestInf
       theme: "light",
     })
     assert.equal(receipt.tool.version, "0.12.0")
+    assert.equal(receipt.tool.workerMode, "package-default-without-workerUrl")
+    assert.equal(receipt.elk.runtime.engine, "node")
+    assert.equal(receipt.elk.runtime.version, process.versions.node)
+    assert.equal(receipt.elk.runtime.executable, process.execPath)
     assert.equal(receipt.current.samples.length, 3)
     assert.equal(receipt.elk.samples.length, 3)
     assert.deepEqual(receipt.projection.omission, { current: [], elk: [] })

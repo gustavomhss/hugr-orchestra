@@ -73,13 +73,15 @@ export type LayoutReceipt = {
     viewport: { width: number; height: number }
     theme: "light"
   }
-  runtime: { engine: "bun"; version: string; node: string; platform: string; arch: string }
+  runtime: { engine: "bun"; version: string; nodeCompatibilityVersion: string; platform: string; arch: string }
   tool: {
     package: "elkjs"
     version: "0.12.0"
     installPort: "Npm.add"
     installEnvelopeMs: number
-    bundleSHA256: string
+    entrypoint: string
+    loadedModules: { path: string; sha256: string }[]
+    workerMode: "package-default-without-workerUrl"
     release: string
     documentation: string[]
   }
@@ -94,7 +96,14 @@ export type LayoutReceipt = {
     containment: "Both alternatives represent contains edges by nesting cards inside the scope boundary"
   }
   current: { samples: (LayoutResult & { captureEnvelopeMs: number })[]; identicalGeometry: boolean }
-  elk: { options: Record<string, string>; samples: (LayoutResult & { layoutMs: number })[]; identicalGeometry: boolean }
+  elk: {
+    runtime: { engine: "node"; version: string; executable: string; platform: string; arch: string }
+    processEnvelopeMs: number
+    inputSHA256: string
+    options: Record<string, string>
+    samples: (LayoutResult & { layoutMs: number })[]
+    identicalGeometry: boolean
+  }
   decision: { status: "PENDING_REVIEW"; engine: null }
   limits: string[]
 }

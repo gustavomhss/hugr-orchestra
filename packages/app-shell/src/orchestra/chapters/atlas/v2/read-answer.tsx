@@ -49,8 +49,8 @@ export function AtlasReadAnswer(props: AtlasReadAnswerProps) {
         }}
       >
         <div class="atv-query-fields">
-          <label class="atv-field" for={`${formId}-mode`}>
-            <span>{language.t("orchestra.atlas.v2.queries.mode")}</span>
+          <div class="atv-field">
+            <label for={`${formId}-mode`}>{language.t("orchestra.atlas.v2.queries.mode")}</label>
             <select
               id={`${formId}-mode`}
               value={props.query.mode}
@@ -68,9 +68,9 @@ export function AtlasReadAnswer(props: AtlasReadAnswerProps) {
                 )}
               </For>
             </select>
-          </label>
-          <label class="atv-field atv-query-scope" for={`${formId}-scope`}>
-            <span>{language.t("orchestra.atlas.v2.queries.scope")}</span>
+          </div>
+          <div class="atv-field atv-query-scope">
+            <label for={`${formId}-scope`}>{language.t("orchestra.atlas.v2.queries.scope")}</label>
             <select
               id={`${formId}-scope`}
               value={props.query.scopeId}
@@ -82,7 +82,7 @@ export function AtlasReadAnswer(props: AtlasReadAnswerProps) {
               </Show>
               <For each={props.scopes}>{(scope) => <option value={scope.id}>{scope.path || scope.title}</option>}</For>
             </select>
-          </label>
+          </div>
           <Btn
             type="submit"
             primary
@@ -94,8 +94,8 @@ export function AtlasReadAnswer(props: AtlasReadAnswerProps) {
           />
         </div>
         <Show when={props.query.mode === "facts" || props.query.mode === "verify"}>
-          <label class="atv-field atv-query-text" for={`${formId}-text`}>
-            <span>{language.t("orchestra.atlas.v2.queries.text")}</span>
+          <div class="atv-field atv-query-text">
+            <label for={`${formId}-text`}>{language.t("orchestra.atlas.v2.queries.text")}</label>
             <input
               id={`${formId}-text`}
               type="text"
@@ -104,7 +104,7 @@ export function AtlasReadAnswer(props: AtlasReadAnswerProps) {
               disabled={props.status === "loading"}
               onInput={(event) => props.onChangeQuery({ text: event.currentTarget.value })}
             />
-          </label>
+          </div>
         </Show>
       </form>
 

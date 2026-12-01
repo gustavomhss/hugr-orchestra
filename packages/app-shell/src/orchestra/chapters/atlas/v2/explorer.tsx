@@ -103,12 +103,14 @@ export function AtlasExplorer(props: AtlasExplorerProps) {
     paths: [] as EdgePath[],
     viewportHeight: 0,
     contained: false,
+    insideScroll: { overflow: false, above: 0, below: 0 },
   })
   const elements = new Map<string, HTMLElement>()
   let root: HTMLDivElement | undefined
   let mapArea: HTMLElement | undefined
   let canvas: HTMLDivElement | undefined
   let scopeCaption: HTMLDivElement | undefined
+  let insideScroller: HTMLDivElement | undefined
   let inspectorHeading: HTMLHeadingElement | undefined
   let frame = 0
   let focusFrame = 0
@@ -158,6 +160,24 @@ export function AtlasExplorer(props: AtlasExplorerProps) {
         else if (box.bottom > viewport.bottom) scroller.scrollTop += box.bottom - viewport.bottom + 4
       }
       pendingReveal = undefined
+    }
+    const scroller = insideScroller
+    if (scroller) {
+      const viewport = scroller.getBoundingClientRect()
+      const cards = [...elements]
+        .filter(([key, element]) => key.startsWith("inside:") && element.isConnected && scroller.contains(element))
+        .map(([, element]) => element.getBoundingClientRect())
+      const overflow = scroller.scrollHeight > scroller.clientHeight + 1
+      const resized = overflow !== view.insideScroll.overflow
+      setView("insideScroll", {
+        overflow,
+        above: cards.filter((card) => card.top < viewport.top - 1).length,
+        below: cards.filter((card) => card.bottom > viewport.bottom + 1).length,
+      })
+      if (resized) {
+        pendingReveal = props.selection?.node.id
+        schedule()
+      }
     }
     if (!canvas || presentation() !== "map") return
     for (const key of elements.keys()) if (key.startsWith("scope:")) elements.delete(key)
@@ -241,6 +261,7 @@ export function AtlasExplorer(props: AtlasExplorerProps) {
     if (parent) observer.observe(parent)
     if (mapArea) observer.observe(mapArea)
     if (canvas) observer.observe(canvas)
+    if (insideScroller) observer.observe(insideScroller)
     schedule()
     window.addEventListener("resize", schedule)
     void document.fonts.ready.then(schedule)
@@ -313,7 +334,13 @@ export function AtlasExplorer(props: AtlasExplorerProps) {
             </Show>
           </header>
         </Show>
-        <div class="atv-lane-nodes" onScroll={schedule}>
+        <div
+          class="atv-lane-nodes"
+          ref={(element) => {
+            if (name === "inside") insideScroller = element
+          }}
+          onScroll={schedule}
+        >
           <For
             each={nodes}
             fallback={
@@ -343,6 +370,42 @@ export function AtlasExplorer(props: AtlasExplorerProps) {
             )}
           </For>
         </div>
+        <Show when={name === "inside" && view.insideScroll.overflow}>
+          <div class="atv-lane-scroll" data-above={view.insideScroll.above} data-below={view.insideScroll.below}>
+            <Show when={view.insideScroll.above > 0}>
+              <button
+                type="button"
+                class="atv-lane-scroll-up"
+                onClick={() => {
+                  if (!insideScroller) return
+                  insideScroller.scrollTop -= Math.max(100, insideScroller.clientHeight * 0.75)
+                  schedule()
+                }}
+              >
+                <Icon name="chev" />
+                {language.plural("orchestra.atlas.v2.map.above", view.insideScroll.above, {
+                  n: view.insideScroll.above,
+                })}
+              </button>
+            </Show>
+            <Show when={view.insideScroll.below > 0}>
+              <button
+                type="button"
+                class="atv-lane-scroll-down"
+                onClick={() => {
+                  if (!insideScroller) return
+                  insideScroller.scrollTop += Math.max(100, insideScroller.clientHeight * 0.75)
+                  schedule()
+                }}
+              >
+                {language.plural("orchestra.atlas.v2.map.below", view.insideScroll.below, {
+                  n: view.insideScroll.below,
+                })}
+                <Icon name="chev" />
+              </button>
+            </Show>
+          </div>
+        </Show>
       </section>
     )
   }

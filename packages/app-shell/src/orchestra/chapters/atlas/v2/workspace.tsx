@@ -481,27 +481,40 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
                     {(source) => (
                       <>
                         <span class="atw-eyebrow">{language.t("orchestra.atlas.workspace.reference")}</span>
-                        <h2>{source().label}</h2>
-                        <dl class="atw-source-data">
+                        <h2 class="atw-source-title">{source().path?.split("/").at(-1) || source().label}</h2>
+                        <Show when={source().path}>
+                          <code class="atw-source-path" data-source-path>
+                            {source().path}
+                          </code>
+                        </Show>
+                        <dl class="atw-source-data atw-source-revision">
                           <dt>{language.t("orchestra.atlas.v2.read.revision")}</dt>
                           <dd>
                             <code>{source().revision ?? language.t("orchestra.atlas.workspace.unknown")}</code>
                           </dd>
-                          <dt>{language.t("orchestra.atlas.v2.read.manifest")}</dt>
-                          <dd>
-                            <code>{source().manifestId ?? language.t("orchestra.atlas.workspace.unknown")}</code>
-                          </dd>
                         </dl>
-                        <Show when={source().kind === "manifest"}>
-                          <Show
-                            when={selectedManifest()}
-                            fallback={
-                              <p class="atw-note">{language.t("orchestra.atlas.workspace.referenceMissing")}</p>
-                            }
-                          >
-                            {(manifest) => <pre class="atw-code">{JSON.stringify(manifest(), null, 2)}</pre>}
+                        <details class="atw-source-identity">
+                          <summary>
+                            {language.t("orchestra.atlas.v2.read.identity")}
+                            <Icon name="chev" />
+                          </summary>
+                          <dl class="atw-source-data">
+                            <dt>{language.t("orchestra.atlas.v2.read.manifest")}</dt>
+                            <dd>
+                              <code>{source().manifestId ?? language.t("orchestra.atlas.workspace.unknown")}</code>
+                            </dd>
+                          </dl>
+                          <Show when={source().kind === "manifest"}>
+                            <Show
+                              when={selectedManifest()}
+                              fallback={
+                                <p class="atw-note">{language.t("orchestra.atlas.workspace.referenceMissing")}</p>
+                              }
+                            >
+                              {(manifest) => <pre class="atw-code">{JSON.stringify(manifest(), null, 2)}</pre>}
+                            </Show>
                           </Show>
-                        </Show>
+                        </details>
                         <Show when={source().path}>
                           <Btn
                             label={language.t("orchestra.atlas.workspace.readCurrent")}
