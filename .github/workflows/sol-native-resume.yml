@@ -694,6 +694,8 @@ jobs:
           export ORCHESTRA_DB="$root/orchestra.sqlite" ORCHESTRA_INHERIT_CREDENTIALS=0
           export XDG_CONFIG_HOME="$root/config" XDG_DATA_HOME="$root/data" XDG_STATE_HOME="$root/state" XDG_CACHE_HOME="$root/cache"
           export ORCHESTRA_REVIEW_CI_REQUIRED=1 ORCHESTRA_REVIEW_CI_WORKTREE="$GITHUB_WORKSPACE" ORCHESTRA_REVIEW_CI_DIRECTORY="$root/hosted-review-receipts"
+          export ORCHESTRA_REVIEW_CI_DIFF_ORDER_FILE=/dev/null
+          export ORCHESTRA_REVIEW_CI_GUARD_BASE=d9785b747627c52e97b7647e94872973fb840c80
           ORCHESTRA_REVIEW_CI_JOB_ID=$(cat "$root/operator/actions-job-id")
           ORCHESTRA_REVIEW_CI_PUBLIC_KEY=$(cat "$root/operator/hosted-review-public-key")
           export ORCHESTRA_REVIEW_CI_JOB_ID ORCHESTRA_REVIEW_CI_PUBLIC_KEY
