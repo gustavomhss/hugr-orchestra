@@ -23,7 +23,7 @@
   "completionRule": "Twelve journeys, route/action inventory, integration contracts, visual review and required gates on the final candidate; preserve accepted BASE evidence.",
   "sourceBoundQualification": "evidence/continuation-qualification.json",
   "criteriaAudit": "evidence/criteria-audit-r12.json",
-  "currentPublishedCandidate": "9f523863c063170e945119211398e6694cb45d40",
+  "currentPublishedCandidate": "8d6f586bed4acb21a9f7abda479cfa8742dcdc16",
   "remainingWork": [
     {
       "kind": "experiment",
@@ -142,18 +142,84 @@
         "providerTerminalEvidence": "evidence/r12-debug-archive-recovery.json",
         "postCompletionArchiveReview": "evidence/r12-debug-postcompletion-archive-review.json"
       },
-      "nextAction": "Validate R18 types, then the same native diagnostic under the explicit 75% old-space candidate. Run the unchanged ordinary benchmark only after complete native preparation.",
-      "actionableBlock": "R17_HEAP_FAILURE_R18_PREPARED",
+      "nextAction": "Complete the same native diagnostic under 75% old space. Preserve source-bound R18 results while qualifying the separately demonstrated Genesis v2 consumer repair.",
+      "actionableBlock": "R18_NATIVE_IN_PROGRESS",
       "nextDiagnostic": {
         "round": "R18",
-        "status": "PREPARED_NOT_DISPATCHED",
+        "status": "IN_PROGRESS",
         "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
         "plan": "evidence/r18-node-heap-candidate.json",
         "previousResult": "evidence/r17-node-heap-candidate.json",
         "localTestsAllowed": false,
         "measurementBudgetsChanged": false,
         "runtimeHeapPolicyChanged": true,
-        "deadlinesChanged": false
+        "deadlinesChanged": false,
+        "source": "8d6f586bed4acb21a9f7abda479cfa8742dcdc16",
+        "types": {
+          "schemaVersion": 1,
+          "kind": "atlas-r18-types-independent-review",
+          "reviewer": "/root/atlas_r18_review",
+          "observedAt": "2026-12-01T23:38:54.715Z",
+          "status": "PASS",
+          "source": "8d6f586bed4acb21a9f7abda479cfa8742dcdc16",
+          "sourceTree": "4f3f7b766618752a74c6ca56eea7cc0fda36278e",
+          "snapshot": "6c090c52e73d34c97f3622667d27c8780698bf1d",
+          "snapshotTree": "94843c11b8e9f7baaea7cfa9e66734df647f4e56",
+          "snapshotDirectParentVerified": true,
+          "snapshotChangedPaths": [
+            ".ci-run.json"
+          ],
+          "runId": 46771051234,
+          "jobId": 143084335693,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46771051234",
+          "request": {
+            "package": "app",
+            "directory": "packages/app-shell",
+            "packageSelector": "packages/app",
+            "runner": "bun",
+            "args": [
+              "./test-browser/lean-types.test.ts"
+            ],
+            "env": {}
+          },
+          "runHeadMatchesSnapshot": true,
+          "programs": [
+            {
+              "name": "actual app and every Lean browser test file typecheck in one program",
+              "result": "PASS"
+            },
+            {
+              "name": "combined Schema/Core/Client/Server/app/session-ui/ui types in CI",
+              "result": "PASS"
+            },
+            {
+              "name": "app e2e types, including the Lean visual capture spec",
+              "result": "PASS"
+            }
+          ],
+          "pass": 3,
+          "fail": 0,
+          "localTestsOrTypechecksExecuted": false,
+          "diagnosticDispatchedByReviewer": false,
+          "runStatus": "completed",
+          "runConclusion": "success",
+          "jobConclusion": "success",
+          "filtered": 0,
+          "terminalLogCharacters": 71199,
+          "terminalEvidenceLines": [
+            "2026-12-01T23:36:38.3906138Z (pass) actual app and every Lean browser test file typecheck in one program [33105.45ms]",
+            "2026-12-01T23:37:44.8116343Z (pass) combined Schema/Core/Client/Server/app/session-ui/ui types in CI [66421.04ms]",
+            "2026-12-01T23:37:45.9136927Z (pass) app e2e types, including the Lean visual capture spec [1101.60ms]",
+            "2026-12-01T23:37:46.0220635Z  3 pass",
+            "2026-12-01T23:37:46.0220937Z  0 fail"
+          ],
+          "terminalCheckoutSha": "6c090c52e73d34c97f3622667d27c8780698bf1d",
+          "checkoutEvidenceLine": "2026-12-01T23:34:38.0074161Z 6c090c52e73d34c97f3622667d27c8780698bf1d"
+        },
+        "runId": 46771710215,
+        "conclusion": null,
+        "snapshot": "5574749d3a531ee95e6980444784eac8684ea456",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46771710215"
       }
     },
     {
@@ -187,11 +253,20 @@
         "userUploadNotRequired": true,
         "nextAction": "Use the source-channel review to bind a compatible real project projection and evaluation stimulus; retain zero human sessions."
       }
+    },
+    {
+      "kind": "fix",
+      "item": "Genesis documents and read states in the default v2 Operations/Discovery surface",
+      "status": "IMPLEMENTED_STATIC_PASS_ACTIONS_PENDING",
+      "plan": "evidence/r19-genesis-v2-plan.json",
+      "findingSource": "8d6f586bed4acb21a9f7abda479cfa8742dcdc16",
+      "priorProofScopesUnchanged": true,
+      "newContractGateAdded": false
     }
   ],
-  "candidateKind": "R18 TypeScript old-space candidate prepared after confirmed R17 heap exhaustion.",
-  "currentSourceTree": "c0c1fdeae3c800105b5eae65e6047cd76a483a0b",
-  "technicalProfileStatus": "R17_TYPES_PASS_NATIVE_HEAP_FAILURE_R18_PENDING",
+  "candidateKind": "Published R18 TypeScript 75% old-space candidate; native qualification pending.",
+  "currentSourceTree": "4f3f7b766618752a74c6ca56eea7cc0fda36278e",
+  "technicalProfileStatus": "R18_NATIVE_IN_PROGRESS",
   "currentQualification": "evidence/r17-node-heap-candidate.json",
   "completedWork": [
     {
@@ -264,8 +339,8 @@
     }
   ],
   "technicalProfileScope": "R16 establishes Node heap exhaustion for its own run and preserves the store after failure. R17 changes the TypeScript old-space policy and requires its own types/native qualification. Prior scopes and failure causes retain their original source-bound meaning.",
-  "updatedAt": "2026-12-01T23:31:23.679695Z",
-  "currentCandidateStatus": "R18_PREPARED_NOT_DISPATCHED",
+  "updatedAt": "2026-12-01T23:53:24.861888+00:00",
+  "currentCandidateStatus": "R18_TYPES_PASS_NATIVE_IN_PROGRESS",
   "latestDiagnostic": "evidence/r17-node-heap-candidate.json",
   "previouslyQualifiedProductSource": "915147eca83465d7168913b249b9e9298235fc9b"
 }

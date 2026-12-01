@@ -4,7 +4,7 @@
   "kind": "atlas-index-node-heap-candidate",
   "createdAt": "2026-12-01T23:31:23.679695Z",
   "base": "9f523863c063170e945119211398e6694cb45d40",
-  "status": "PREPARED_NOT_DISPATCHED",
+  "status": "TYPES_PASS_NATIVE_IN_PROGRESS",
   "qualification": "NOT_CERTIFIED",
   "reason": "R17 confirmed Node JavaScript heap exhaustion at the 50% old-space setting after 422017.380469 ms, with 6644 partial documents and minimum observed host available memory 6152613888 bytes. The remaining heap barrier is directly evidenced; completion under 75% is still an experiment.",
   "priorDiagnostic": "r17-node-heap-candidate.json",
@@ -50,12 +50,90 @@
   ],
   "priorRuntimeLimitations": [],
   "types": {
-    "status": "NOT_DISPATCHED"
+    "schemaVersion": 1,
+    "kind": "atlas-r18-types-independent-review",
+    "reviewer": "/root/atlas_r18_review",
+    "observedAt": "2026-12-01T23:38:54.715Z",
+    "status": "PASS",
+    "source": "8d6f586bed4acb21a9f7abda479cfa8742dcdc16",
+    "sourceTree": "4f3f7b766618752a74c6ca56eea7cc0fda36278e",
+    "snapshot": "6c090c52e73d34c97f3622667d27c8780698bf1d",
+    "snapshotTree": "94843c11b8e9f7baaea7cfa9e66734df647f4e56",
+    "snapshotDirectParentVerified": true,
+    "snapshotChangedPaths": [
+      ".ci-run.json"
+    ],
+    "runId": 46771051234,
+    "jobId": 143084335693,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46771051234",
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "bun",
+      "args": [
+        "./test-browser/lean-types.test.ts"
+      ],
+      "env": {}
+    },
+    "runHeadMatchesSnapshot": true,
+    "programs": [
+      {
+        "name": "actual app and every Lean browser test file typecheck in one program",
+        "result": "PASS"
+      },
+      {
+        "name": "combined Schema/Core/Client/Server/app/session-ui/ui types in CI",
+        "result": "PASS"
+      },
+      {
+        "name": "app e2e types, including the Lean visual capture spec",
+        "result": "PASS"
+      }
+    ],
+    "pass": 3,
+    "fail": 0,
+    "localTestsOrTypechecksExecuted": false,
+    "diagnosticDispatchedByReviewer": false,
+    "runStatus": "completed",
+    "runConclusion": "success",
+    "jobConclusion": "success",
+    "filtered": 0,
+    "terminalLogCharacters": 71199,
+    "terminalEvidenceLines": [
+      "2026-12-01T23:36:38.3906138Z (pass) actual app and every Lean browser test file typecheck in one program [33105.45ms]",
+      "2026-12-01T23:37:44.8116343Z (pass) combined Schema/Core/Client/Server/app/session-ui/ui types in CI [66421.04ms]",
+      "2026-12-01T23:37:45.9136927Z (pass) app e2e types, including the Lean visual capture spec [1101.60ms]",
+      "2026-12-01T23:37:46.0220635Z  3 pass",
+      "2026-12-01T23:37:46.0220937Z  0 fail"
+    ],
+    "terminalCheckoutSha": "6c090c52e73d34c97f3622667d27c8780698bf1d",
+    "checkoutEvidenceLine": "2026-12-01T23:34:38.0074161Z 6c090c52e73d34c97f3622667d27c8780698bf1d"
   },
   "diagnostic": {
-    "status": "NOT_DISPATCHED",
+    "status": "IN_PROGRESS",
     "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
-    "benchmarkSamples": 0
+    "benchmarkSamples": 0,
+    "snapshot": "5574749d3a531ee95e6980444784eac8684ea456",
+    "tree": "3e72a883c880c88eb91d3262da0582fbb888245a",
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/performance/atlas/atlas-index-diagnostic.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/performance/playwright.config.ts",
+      "benchmarkRenderer": "current"
+    },
+    "branch": "ci-run-linux-atlasr18-mx5c8m06",
+    "runId": 46771710215,
+    "conclusion": null,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46771710215"
   },
   "static": {
     "review": "PASS_STATIC_ONLY",
@@ -82,5 +160,7 @@
     "A detected finite constraint may exceed physical memory; the percentage path does not take the minimum of those values.",
     "The percentage takes precedence over a fixed max-old-space-size inherited in NODE_OPTIONS.",
     "Memory allowance is fixed at startup and does not subtract current host or cgroup usage."
-  ]
+  ],
+  "source": "8d6f586bed4acb21a9f7abda479cfa8742dcdc16",
+  "sourceTree": "4f3f7b766618752a74c6ca56eea7cc0fda36278e"
 }

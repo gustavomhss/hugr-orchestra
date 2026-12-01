@@ -38,6 +38,12 @@ The relationship list remains available when an arrow is outside the current vie
 
 The object inspector also has an expandable relationship section. It opens individual incoming and outgoing links without changing the origin of an impact investigation.
 
+## Read approved Genesis documents
+
+Open **Operations → Discovery** to read the approved Genesis collection alongside an indexed project. Its search matches document titles, keys, scopes, body text and input references. Expand a document to read its body, Genesis ROOT, manifest, artifact, result, receipt, source versions and evidence limits. Expand a review to inspect the original approval provenance.
+
+Genesis documents retain their own collection and identities. The project's facts remain available in **Facts**, and the structural catalogue remains available in **Explore**. If the Genesis index cannot be verified, Discovery reports that state and offers a retry; the Operations refresh action also reloads the collection.
+
 ## Use the keyboard
 
 | Key                             | Action                                                                           |

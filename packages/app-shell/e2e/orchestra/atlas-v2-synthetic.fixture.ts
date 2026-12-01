@@ -4,7 +4,7 @@ import { Schema } from "effect"
 import { AtlasQueryInput, AtlasQueryPlanInput } from "@orchestra/schema/atlas-query"
 import { AtlasImpactInput } from "@orchestra/schema/atlas-impact"
 import { AtlasHostPrepareInput, AtlasHostExecuteInput, AtlasHostOperationResult } from "@orchestra/schema/atlas-host"
-import { AtlasPromoteInput, AtlasPromoteResult } from "@orchestra/schema/atlas-screen"
+import { AtlasPromoteInput, AtlasPromoteResult, type AtlasGenesisKnowledgeResult } from "@orchestra/schema/atlas-screen"
 import { AtlasWorkspaceArtifact, AtlasWorkspaceLabel, AtlasWorkspaceSave } from "@orchestra/schema/atlas-workspace"
 import { mockOrchestraServer } from "../utils/mock-server"
 import { createPersistentEventStream } from "../performance/timeline/persistent-event-stream"
@@ -28,6 +28,7 @@ import {
 import { syntheticImpact, syntheticImpactDelivery, type SyntheticImpactHistory } from "./atlas-v2-synthetic.impact"
 
 export type SyntheticRequest = { method: string; path: string; body: unknown; responseDigest?: string }
+type SyntheticGenesis = typeof AtlasGenesisKnowledgeResult.Type | "unavailable"
 type Hold = {
   requested: Promise<SyntheticRequest>
   resolveRequest: (value: SyntheticRequest) => void
@@ -36,7 +37,11 @@ type Hold = {
 }
 const hash = (text: string) => createHash("sha256").update(text).digest("hex")
 
-export async function setupSyntheticAtlas(page: Page, theme: "light" | "dark") {
+export async function setupSyntheticAtlas(
+  page: Page,
+  theme: "light" | "dark",
+  options: { genesis?: typeof AtlasGenesisKnowledgeResult.Type } = {},
+) {
   const origin = `http://127.0.0.1:${process.env.PLAYWRIGHT_SERVER_PORT ?? "4096"}`
   const directory = SYNTHETIC.directory
   const requests: SyntheticRequest[] = []
@@ -44,6 +49,7 @@ export async function setupSyntheticAtlas(page: Page, theme: "light" | "dark") {
   const files: string[] = []
   const holds = new Map<string, Hold>()
   const impact = { history: "legacy" as SyntheticImpactHistory }
+  let genesis: SyntheticGenesis = options.genesis ?? { kind: "not-configured" }
   let snapshot = syntheticSnapshot
   const entries = [...syntheticEntries] as {
     artifactId: string
@@ -169,11 +175,14 @@ export async function setupSyntheticAtlas(page: Page, theme: "light" | "dark") {
       hold.resolveRequest(record)
     }
     let data: unknown
+    let status = 200
     if (method === "GET" && url.pathname === "/api/atlas/snapshot") data = snapshot
     else if (method === "GET" && url.pathname === "/api/atlas/review") data = syntheticReview
     else if (method === "GET" && url.pathname === "/api/atlas/health") data = syntheticHealth
-    else if (method === "GET" && url.pathname === "/api/atlas/genesis/knowledge") data = { kind: "not-configured" }
-    else if (method === "GET" && url.pathname === "/api/atlas/own")
+    else if (method === "GET" && url.pathname === "/api/atlas/genesis/knowledge") {
+      status = genesis === "unavailable" ? 503 : 200
+      data = genesis === "unavailable" ? { error: "Synthetic Genesis index unavailable" } : genesis
+    } else if (method === "GET" && url.pathname === "/api/atlas/own")
       data = syntheticOwn(url.searchParams.get("scope") ?? ".")
     else if (method === "GET" && url.pathname === "/api/atlas/workspace/activity") data = { state: "ok", receipts }
     else if (method === "GET" && url.pathname.startsWith("/api/atlas/workspace/operations/")) {
@@ -283,7 +292,7 @@ export async function setupSyntheticAtlas(page: Page, theme: "light" | "dark") {
     const response = JSON.stringify({ location: { directory, project: { id: SYNTHETIC.projectId, directory } }, data })
     record.responseDigest = hash(response)
     await route.fulfill({
-      status: 200,
+      status,
       contentType: "application/json",
       headers: { "access-control-allow-origin": "*" },
       body: response,
@@ -327,6 +336,9 @@ export async function setupSyntheticAtlas(page: Page, theme: "light" | "dark") {
     artifacts,
     entries,
     manifest: syntheticManifest,
+    setGenesis(response: SyntheticGenesis) {
+      genesis = response
+    },
     provenance: {
       kind: "synthetic-ui-fixture",
       productionStore: false,

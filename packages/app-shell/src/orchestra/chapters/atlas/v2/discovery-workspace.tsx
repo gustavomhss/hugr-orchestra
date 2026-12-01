@@ -6,6 +6,7 @@ import { isAtlasEmpty } from "../atlas-api"
 import type { AtlasInterviewQuestion } from "../atlas-types"
 import type { AtlasViewProps } from "../views"
 import { interviewAnswer } from "../views/genesis-data"
+import { GenesisKnowledgeNotice, GenesisKnowledgeResults } from "../views/genesis-knowledge"
 import { Btn } from "../kit/controls"
 import { Icon } from "../kit/chips"
 import { num } from "../kit/format"
@@ -86,6 +87,35 @@ export function AtlasDiscoveryWorkspace(props: AtlasViewProps & { active: boolea
           />
         </div>
       </section>
+      <Show
+        when={
+          atlas.genesisKnowledge.loading ||
+          atlas.genesisKnowledge()?.kind === "knowledge" ||
+          atlas.genesisKnowledge()?.kind === "unavailable"
+        }
+      >
+        <div class="atd-genesis" data-atlas-v2="genesis-knowledge" aria-busy={atlas.genesisKnowledge.loading}>
+          <GenesisKnowledgeNotice />
+          <Show when={!atlas.genesisKnowledge.loading && atlas.genesisKnowledge()?.kind === "knowledge"}>
+            <div class="atk-toolbar">
+              <label class="atk-search">
+                <Icon name="search" />
+                <input
+                  type="search"
+                  aria-label={language.t("common.search.placeholder")}
+                  placeholder={language.t("common.search.placeholder")}
+                  value={props.route.query.genesisSearch ?? ""}
+                  onInput={(event) => atlas.setQuery({ genesisSearch: event.currentTarget.value }, true)}
+                />
+              </label>
+            </div>
+            <GenesisKnowledgeResults query={(props.route.query.genesisSearch ?? "").trim().toLowerCase()} />
+          </Show>
+          <Show when={!atlas.genesisKnowledge.loading && atlas.genesisKnowledge()?.kind === "unavailable"}>
+            <Btn label={language.t("orchestra.atlas.v2.retry")} onClick={() => atlas.refresh()} />
+          </Show>
+        </div>
+      </Show>
       <div class="atd-review-entry">
         <Icon name="inbox" />
         <div>

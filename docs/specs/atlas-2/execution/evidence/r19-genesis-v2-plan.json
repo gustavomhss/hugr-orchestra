@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "round": "R19",
+  "kind": "atlas-v2-genesis-consumer-repair",
+  "createdAt": "2026-12-01T23:42:03.901Z",
+  "baseline": "8d6f586bed4acb21a9f7abda479cfa8742dcdc16",
+  "status": "PREPARED_NOT_DISPATCHED",
+  "qualification": "NOT_CERTIFIED",
+  "finding": {
+    "condition": "Project snapshot/catalog is present and atlas.genesisKnowledge returns knowledge.",
+    "producer": "atlas.tsx loads the resource and exposes it through context.",
+    "lostConsumer": "The normal AtlasWorkspace v2 path has no visual Genesis knowledge consumer; Operations/Discovery renders other native results only.",
+    "existingFallback": "GenesisKnowledgeOnly is reachable for empty project snapshots, not for the normal catalog path.",
+    "scope": "Static consumer regression demonstrated in the candidate source. The installed Mac process was not executed or requalified."
+  },
+  "contract": {
+    "immutable": true,
+    "refs": [
+      "docs/specs/atlas-2/PLAN.md sections 17 and 21",
+      "docs/specs/atlas-2/execution/base-status.json routes[id=genesis]",
+      "docs/specs/atlas-2/execution/MIGRATION.md"
+    ],
+    "obligation": "Preserve snapshot/review/genesisKnowledge plus operational outcomes in the Operations/Discovery destination."
+  },
+  "priorEvidenceScope": {
+    "integrationBridge": "Optional Genesis service excluded and /api/atlas/genesis/knowledge recorded as 501.",
+    "syntheticV2": "Existing fixture defaults to not-configured.",
+    "migration": "Prior fact-write and route/identity results remain qualified for their recorded scopes; they did not cover positive Genesis documents."
+  },
+  "repair": {
+    "approach": "Compose the existing Genesis reader in a navigable v2 operational section, preserving its source channel and states.",
+    "preserve": [
+      "Genesis documents, generation and provenance remain separate from facts/candidates.",
+      "Loading/unavailable/not-configured states remain explicit.",
+      "Existing refresh updates generation and removes stale document display.",
+      "Accepted BASE, contract, C01-C06, C05 and human thresholds.",
+      "Core/Server APIs, indexer policy and performance protocol/harness."
+    ],
+    "forbiddenShortcuts": [
+      "Do not copy recovered Mac stores or fact bodies into repository or CI.",
+      "Do not import Genesis selectors as per-file facts or declare C05 zero from absent data.",
+      "Do not treat the UI fixture as evidence that all 190 recovered documents were read by the installed app."
+    ]
+  },
+  "validation": {
+    "staticReview": "PASS_STATIC_ONLY",
+    "types": "NOT_DISPATCHED",
+    "positiveBrowserCase": "NOT_DISPATCHED",
+    "visualCaptureReview": "PENDING",
+    "execution": "GitHub Actions only; no local tests or typechecks.",
+    "plannedAssertions": [
+      "Default v2 project catalog plus Genesis knowledge.",
+      "Navigation into Operations/Discovery and visible collection entry.",
+      "Search, document body, manifest/receipt/review provenance.",
+      "Generation refresh and verification/unavailable state.",
+      "Screenshot of the positive state with document and review expanded."
+    ],
+    "staticReviewReceipt": "r19-independent-review.json",
+    "browserSpec": "packages/app-shell/e2e/orchestra/atlas-v2-genesis.spec.ts",
+    "cases": 2,
+    "guards": {
+      "rules": 78,
+      "changedPaths": 437,
+      "gates": 0,
+      "warnings": 16,
+      "errors": 0,
+      "localTestsExecuted": false
+    }
+  },
+  "nativePreparation": {
+    "round": "R18",
+    "source": "8d6f586bed4acb21a9f7abda479cfa8742dcdc16",
+    "runId": 46771710215,
+    "status": "IN_PROGRESS",
+    "rule": "Keep R18 results bound to its source. The ordinary benchmark must use the final UI candidate and still performs its own native preparation."
+  },
+  "changes": [
+    "packages/app-shell/src/orchestra/chapters/atlas/v2/discovery-workspace.tsx",
+    "packages/app-shell/src/orchestra/chapters/atlas/v2/discovery.css",
+    "packages/app-shell/e2e/orchestra/atlas-v2-synthetic.fixture.ts",
+    "packages/app-shell/e2e/orchestra/atlas-v2-genesis.spec.ts",
+    "docs/guides/atlas-exploration.md"
+  ]
+}

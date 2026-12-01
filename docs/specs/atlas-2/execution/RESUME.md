@@ -105,8 +105,26 @@ continuam iguais. [Resultado e recibos R17](evidence/r17-node-heap-candidate.jso
 **R18** altera somente o percentual de old space de 50 para **75** e a explicação
 correspondente no guia. É um novo candidato após a segunda confirmação de heap
 esgotado no Node; não garante reserva de RAM, limite de RSS ou conclusão.
-Estado **PREPARED_NOT_DISPATCHED**. Tipos completos e diagnóstico nativo precedem
-o benchmark inalterado. [Plano R18](evidence/r18-node-heap-candidate.json).
+Fonte publicada `8d6f586bed4acb21a9f7abda479cfa8742dcdc16`. Os três programas
+de tipos passaram no [run 46771051234](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46771051234),
+snapshot `6c090c52e73d34c97f3622667d27c8780698bf1d`. O diagnóstico está em
+execução no [run 46771710215](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46771710215),
+snapshot `5574749d3a531ee95e6980444784eac8684ea456`. O resultado continua pendente;
+o diagnóstico não produz amostras de desempenho. [Plano R18](evidence/r18-node-heap-candidate.json).
+
+**R19** corrige uma regressão demonstrada no consumidor v2: com snapshot e
+catálogo presentes, a resource Genesis era carregada, mas seus documentos e
+estados não eram apresentados por nenhum componente v2. O inventário de BASE
+inclui `genesisKnowledge` na capacidade destinada a Operação/Descoberta; as
+provas anteriores de integração excluíam esse serviço opcional.
+
+A correção compõe o leitor existente em **Operações → Descoberta**, com busca
+própria, origem completa, loading, indisponibilidade e retry. Os fatos do projeto
+continuam separados. Dois casos de navegador cobrem leitura/busca/corpo/review
+e troca de geração/falha/recuperação, com PNGs de 1440 e 390 px para revisão.
+Revisão independente **PASS_STATIC_ONLY**; CI e revisão visual ainda pendentes.
+Não modifica BASE, contrato, C05, APIs, stores ou benchmark.
+[Plano R19](evidence/r19-genesis-v2-plan.json).
 
 ### Fontes localizadas no GitHub e no Mac
 
