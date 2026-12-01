@@ -85,7 +85,26 @@
       "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46541073614",
       "codeCommit": "c795fc8d31d20db58fc4c7e7fb938654a20d59e1",
       "ciCommit": "22104d0abcfceb44d6d375c6c33d636b15fa5737",
-      "status": "RUNNING"
+      "status": "FAIL",
+      "reason": "A indexação e as leituras HTTP nativas funcionaram; o locale persistido usou pt-BR em vez da chave interna br. A primeira ação em português esperou até o timeout. O run contém uma captura de falha e nenhum PNG de referência completo.",
+      "artifactId": 15436044847,
+      "evidence": "evidence/integration-corpus.json"
+    },
+    {
+      "name": "boundary-read-identity-complete",
+      "runId": 46542034994,
+      "jobId": 142282938817,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46542034994",
+      "codeCommit": "41c9eaa7414458bfbd4a098e032826189ba58529",
+      "ciCommit": "e34cc5888ef01b9f4b9db1a0c396706e63ece231",
+      "status": "PASS",
+      "tests": {
+        "pass": 5,
+        "fail": 0,
+        "expectations": 149
+      },
+      "evidence": "evidence/read-identity.json",
+      "scope": "G01: contrato e identidade na fronteira nativa; persistência e consumidores integrados ficam nos WPs dependentes."
     }
   ],
   "captures": [],
@@ -95,6 +114,18 @@
       "path": "evidence/checkout-baseline.json",
       "kind": "measured-native-and-pure-models",
       "scope": "17.029 arquivos reais, índice e projeção ausentes; não mede renderização nem grafo indexado."
+    },
+    {
+      "id": "READ-IDENTITY",
+      "path": "evidence/read-identity.json",
+      "kind": "native-boundary-ci",
+      "scope": "G01: contrato e identidade na fronteira nativa; persistência e consumidores integrados ficam nos WPs dependentes."
+    },
+    {
+      "id": "INTEGRATION-CORPUS",
+      "path": "evidence/integration-corpus.json",
+      "kind": "validated-native-corpus-receipt",
+      "scope": "Proveniência, índice real, fatos e Own na porta nativa; não é aceite visual nem prova da jornada browser completa."
     }
   ],
   "profile": {
@@ -196,16 +227,23 @@
     },
     {
       "id": "B03",
-      "status": "PENDING",
+      "status": "PASS",
       "owner": "Dados",
-      "preparationStatus": "PARTIAL_RUNTIME_EVIDENCE",
+      "preparationStatus": "ACCEPTED_READ_BOUNDARY",
       "evidence": [
         "SRC-READ-CANDIDATE",
         "CI-APP-46538557877",
         "CI-SCHEMA-46538563575",
-        "CI-BOUNDARY-46538816844"
+        "CI-BOUNDARY-46538816844",
+        "READ-IDENTITY"
       ],
-      "remaining_work": "Completar os casos de Own consumido e alteração isolada do índice válido em HEAD fixo pelo runner boundary; persistência da investigação fica nos WPs consumidores."
+      "remaining_work": null,
+      "review": {
+        "reviewer": "/root",
+        "executor": "/root/atlas_audit",
+        "codeCommit": "41c9eaa7414458bfbd4a098e032826189ba58529",
+        "scope": "G01: contrato e identidade na fronteira nativa; persistência e consumidores integrados ficam nos WPs dependentes."
+      }
     },
     {
       "id": "B04",
@@ -252,14 +290,22 @@
     },
     {
       "id": "B07",
-      "status": "PENDING",
+      "status": "PASS",
       "owner": "Validação",
-      "preparationStatus": "READY_FOR_FINAL_BINDING",
+      "preparationStatus": "ACCEPTED_PROTOCOL_AND_CORPUS",
       "evidence": [
         "SRC-CI",
-        "SRC-CAPTURE-HARNESS"
+        "SRC-CAPTURE-HARNESS",
+        "INTEGRATION-CORPUS"
       ],
-      "remaining_work": "Vincular o corpus materializado e o protocolo congelado ao candidato final. As sessões formativas e jornadas completas permanecem nos WPs posteriores."
+      "remaining_work": null,
+      "review": {
+        "reviewer": "/root/adversarial_delivery",
+        "corpusReviewer": "/root/atlas_audit",
+        "acceptedBy": "/root",
+        "protocolCodeCommit": "c795fc8d31d20db58fc4c7e7fb938654a20d59e1",
+        "scope": "R1 fixa jornadas/gates; corpus nativo materializado e protocolo revisados. Sessões formativas e jornadas completas são obrigações dos WPs posteriores."
+      }
     },
     {
       "id": "B08",

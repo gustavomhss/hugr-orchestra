@@ -1,6 +1,6 @@
 import { useLocation, useNavigate } from "@solidjs/router"
 import { makeEventListener } from "@solid-primitives/event-listener"
-import { createMemo, createResource, lazy, Match, onCleanup, Show, Switch } from "solid-js"
+import { createEffect, createMemo, createResource, lazy, Match, onCleanup, Show, Switch } from "solid-js"
 import { createStore } from "solid-js/store"
 import { Dynamic } from "solid-js/web"
 import { useLanguage } from "@/context/language"
@@ -94,7 +94,41 @@ export default function AtlasPage(props: ChapterPageProps) {
     bannerHidden: readBannerHidden(),
   })
   const elements: { main?: HTMLElement } = {}
-  const go = (href: string, replace?: boolean) => navigate(href, { replace })
+  const positions = new Map<string, number>()
+  const scrolling = { key: undefined as string | undefined, restoring: false, sequence: 0 }
+  const rememberPosition = () => {
+    if (!scrolling.key || scrolling.restoring || !elements.main) return
+    positions.set(scrolling.key, elements.main.scrollTop)
+    if (positions.size > 32) positions.delete(positions.keys().next().value!)
+  }
+  const scrollKey = createMemo(() => {
+    if (!v2()) return
+    const current = route()
+    const place =
+      current.view === "explore" || current.view === "unit"
+        ? (current.query.scope ?? (current.view === "unit" ? current.param : "."))
+        : current.view === "ownership"
+          ? (current.query.own ?? current.query.scope ?? ".")
+          : current.param
+    return `${controller.state.key ?? ""}\0${current.view}\0${place}`
+  })
+  createEffect(() => {
+    const key = scrollKey()
+    if (key === scrolling.key) return
+    scrolling.key = key
+    scrolling.restoring = true
+    const sequence = ++scrolling.sequence
+    queueMicrotask(() => {
+      if (sequence !== scrolling.sequence) return
+      if (key) elements.main?.scrollTo({ top: positions.get(key) ?? 0, behavior: "instant" })
+      scrolling.restoring = false
+    })
+  })
+  onCleanup(() => scrolling.sequence++)
+  const go = (href: string, replace?: boolean) => {
+    rememberPosition()
+    navigate(href, { replace })
+  }
   const value: AtlasContextValue = {
     route,
     model,
@@ -151,6 +185,7 @@ export default function AtlasPage(props: ChapterPageProps) {
         </Show>
         <main
           ref={(element) => (elements.main = element)}
+          onScroll={rememberPosition}
           class="atlas-main"
           classList={{ flush: frame.flush, "atw-main": v2() }}
           tabindex="-1"

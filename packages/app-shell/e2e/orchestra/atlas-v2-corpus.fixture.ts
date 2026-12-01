@@ -82,29 +82,49 @@ export async function createAtlasCorpus() {
       token: "atlas-integration-declaration",
     })
     assert.equal(territory.state, "ok")
-    if (territory.state !== "ok" || !territory.ok) throw new Error(`Native territory refused: ${JSON.stringify(territory)}`)
+    if (territory.state !== "ok" || !territory.ok)
+      throw new Error(`Native territory refused: ${JSON.stringify(territory)}`)
     git(directory, ["add", "--", ".gitignore", "TERRITORY-CATALOG.json"])
     git(directory, ["commit", "-m", "test(atlas): declare isolated corpus territory"])
     const corpusRevision = git(directory, ["rev-parse", "HEAD"])
 
     // These assertions execute the actual source functions. They support advisory claims, not formal proofs.
     assert.deepEqual(parseAtlasRoute("/orchestra/atlas/unit/a%2Fb", "?scope=a&read=r"), {
-      view: "unit", param: "a/b", query: { scope: "a", read: "r" },
+      view: "unit",
+      param: "a/b",
+      query: { scope: "a", read: "r" },
     })
-    assert.equal(atlasHref("explore", "", { scope: "packages", fact: "", read: undefined }), "/orchestra/atlas/explore?scope=packages")
+    assert.equal(
+      atlasHref("explore", "", { scope: "packages", fact: "", read: undefined }),
+      "/orchestra/atlas/explore?scope=packages",
+    )
     assert.equal(parseAtlasRoute("/orchestra/atlas/unit/%E0%A4%A", "").param, "%E0%A4%A")
     const inputs = [
-      { slot: "definition", claim: "parseAtlasRoute devolve a visão, o parâmetro e a consulta da URL.", check: "parseAtlasRoute decodes a unit and preserves scope/read query" },
-      { slot: "invariant", claim: "atlasHref omite parâmetros de consulta com valor vazio.", check: "atlasHref omits empty and undefined values" },
-      { slot: "gotcha", claim: "Um segmento com escape URI inválido é preservado sem lançar erro.", check: "parseAtlasRoute retains an invalid URI segment" },
+      {
+        slot: "definition",
+        claim: "parseAtlasRoute devolve a visão, o parâmetro e a consulta da URL.",
+        check: "parseAtlasRoute decodes a unit and preserves scope/read query",
+      },
+      {
+        slot: "invariant",
+        claim: "atlasHref omite parâmetros de consulta com valor vazio.",
+        check: "atlasHref omits empty and undefined values",
+      },
+      {
+        slot: "gotcha",
+        claim: "Um segmento com escape URI inválido é preservado sem lançar erro.",
+        check: "parseAtlasRoute retains an invalid URI segment",
+      },
     ] as const
     const admissions = inputs.map((input) => {
       const draft = surface.draft({ anchor: ATLAS_CORPUS_ANCHOR, slot: input.slot, claim: input.claim })
-      if (draft.state !== "ok" || !draft.ok || !draft.data) throw new Error(`Native draft refused: ${JSON.stringify(draft)}`)
+      if (draft.state !== "ok" || !draft.ok || !draft.data)
+        throw new Error(`Native draft refused: ${JSON.stringify(draft)}`)
       assert.equal(draft.data.draft.rev, corpusRevision)
       assert.equal(draft.data.check?.wouldEmit, true, JSON.stringify(draft.data.check))
       const emitted = surface.emit({ fact: draft.data.draft.fact, at: draft.data.draft.rev })
-      if (emitted.state !== "ok" || !emitted.ok || !emitted.data?.emitted) throw new Error(`Native emit refused: ${JSON.stringify(emitted)}`)
+      if (emitted.state !== "ok" || !emitted.ok || !emitted.data?.emitted)
+        throw new Error(`Native emit refused: ${JSON.stringify(emitted)}`)
       return { input: { anchor: ATLAS_CORPUS_ANCHOR, ...input }, draft: draft.data, emitted: emitted.data }
     })
     const snapshot = surface.snapshot()
@@ -116,35 +136,60 @@ export async function createAtlasCorpus() {
     assert.equal(snapshot.readManifest.index?.sourceRevision, null)
     assert.equal(snapshot.catalog.coverage.classification, "partial")
     assert.equal(snapshot.readManifest.ownership?.verification, "not-performed")
-    assert.equal(snapshot.catalog.nodes.some((node) => node.id === ATLAS_CORPUS_ANCHOR), true)
-    assert.equal(snapshot.catalog.edges.some((edge) => edge.relation === "depends-on" && edge.from === ATLAS_CORPUS_CONSUMER && edge.to === ATLAS_CORPUS_ANCHOR), true)
+    assert.equal(
+      snapshot.catalog.nodes.some((node) => node.id === ATLAS_CORPUS_ANCHOR),
+      true,
+    )
+    assert.equal(
+      snapshot.catalog.edges.some(
+        (edge) =>
+          edge.relation === "depends-on" && edge.from === ATLAS_CORPUS_CONSUMER && edge.to === ATLAS_CORPUS_ANCHOR,
+      ),
+      true,
+    )
     assert.equal(snapshot.facts.length, inputs.length)
-    for (const admission of admissions) assert.equal(snapshot.facts.some((fact) => fact.hash === admission.emitted.id), true)
+    for (const admission of admissions)
+      assert.equal(
+        snapshot.facts.some((fact) => fact.hash === admission.emitted.id),
+        true,
+      )
     const own = surface.own(ATLAS_CORPUS_ANCHOR)
     if (own.state !== "ok" || own.readRefusal) throw new Error(`Native Own refused: ${JSON.stringify(own)}`)
     assert.equal(record(own.pack) && Array.isArray(own.pack.advisory) ? own.pack.advisory.length : -1, inputs.length)
 
-    const requests: { method: string; path: string; scope: string | null; status: number; responseSha256: string }[] = []
+    const requests: { method: string; path: string; scope: string | null; status: number; responseSha256: string }[] =
+      []
     const server = createServer((request, response) => {
       response.setHeader("access-control-allow-origin", "*")
       response.setHeader("access-control-allow-headers", "*")
       response.setHeader("access-control-allow-methods", "GET, OPTIONS")
-      if (request.method === "OPTIONS") { response.writeHead(204).end(); return }
+      if (request.method === "OPTIONS") {
+        response.writeHead(204).end()
+        return
+      }
       const url = new URL(request.url ?? "/", "http://127.0.0.1")
       const send = (status: number, value: unknown) => {
         const body = JSON.stringify(value)
-        requests.push({ method: request.method ?? "", path: url.pathname, scope: url.searchParams.get("scope"), status, responseSha256: digest(body) })
+        requests.push({
+          method: request.method ?? "",
+          path: url.pathname,
+          scope: url.searchParams.get("scope"),
+          status,
+          responseSha256: digest(body),
+        })
         response.writeHead(status, { "content-type": "application/json" }).end(body)
       }
       if (request.method !== "GET") return send(405, { error: "The capture bridge is read-only" })
-      if (url.searchParams.get("location[directory]") !== directory) return send(400, { error: "Location outside the isolated corpus" })
+      if (url.searchParams.get("location[directory]") !== directory)
+        return send(400, { error: "Location outside the isolated corpus" })
       try {
         const data = (() => {
           if (url.pathname === "/api/atlas/snapshot") return surface.snapshot()
           if (url.pathname === "/api/atlas/review") return surface.review()
           if (url.pathname === "/api/atlas/health") return surface.health()
           if (url.pathname === "/api/atlas/own") return surface.own(url.searchParams.get("scope") ?? "")
-          if (url.pathname.startsWith("/api/atlas/reasoning/")) return surface.reasoning(decodeURIComponent(url.pathname.slice("/api/atlas/reasoning/".length)))
+          if (url.pathname.startsWith("/api/atlas/reasoning/"))
+            return surface.reasoning(decodeURIComponent(url.pathname.slice("/api/atlas/reasoning/".length)))
           return undefined
         })()
         if (data === undefined) return send(501, { error: "Native operation not exposed by this capture bridge" })
@@ -161,43 +206,99 @@ export async function createAtlasCorpus() {
       })
     })
     const origin = `http://127.0.0.1:${process.env.PLAYWRIGHT_SERVER_PORT ?? 4096}`
-    const project = { id: projectId, name: "Atlas · corpus de integração", worktree: directory, vcs: "git", time: { created: Date.now(), updated: Date.now() }, sandboxes: [] }
+    const project = {
+      id: projectId,
+      name: "Atlas · corpus de integração",
+      worktree: directory,
+      vcs: "git",
+      time: { created: Date.now(), updated: Date.now() },
+      sandboxes: [],
+    }
     return {
-      directory, origin, project, snapshot, own, requests,
+      directory,
+      origin,
+      project,
+      snapshot,
+      own,
+      requests,
       provenance: {
         kind: "native-integration-on-derived-source-corpus",
         productionStore: false,
         sourceRepository: "gustavomhss/hugr-orchestra",
         contractRevision: "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
-        sourceRevision, sourceTree, sourceFiles,
-        sourceWorkingTreeChanges: git(checkout, ["status", "--porcelain", "--", ...files]).split("\n").filter(Boolean),
-        corpusRevision, corpusTree: git(directory, ["rev-parse", "HEAD^{tree}"]), projectId,
+        sourceRevision,
+        sourceTree,
+        sourceFiles,
+        sourceWorkingTreeChanges: git(checkout, ["status", "--porcelain", "--", ...files])
+          .split("\n")
+          .filter(Boolean),
+        corpusRevision,
+        corpusTree: git(directory, ["rev-parse", "HEAD^{tree}"]),
+        projectId,
         declaredTestAuthority: { actor, owner: ATLAS_CORPUS_OWNER, tier: "T2", productionAuthority: false },
-        ports: ["openSurface.install", "Atlas.open.index", "openSurface.territory", "openSurface.draft", "openSurface.emit", "openSurface.snapshot", "openSurface.own"],
-        indexProfile: indexProfile.profile, indexing, install, territory, admissions,
+        ports: [
+          "openSurface.install",
+          "Atlas.open.index",
+          "openSurface.territory",
+          "openSurface.draft",
+          "openSurface.emit",
+          "openSurface.snapshot",
+          "openSurface.own",
+        ],
+        indexProfile: indexProfile.profile,
+        indexing,
+        install,
+        territory,
+        admissions,
         atlasTransport: "real HTTP bridge over generated production adapter; read responses passed through unchanged",
         shellScaffold: "existing mockOrchestraServer for unrelated shell services only",
-        limits: ["No live owner store", "Only the copied source corpus is indexed; dependency coverage remains partial and source revision unattested", "No publication verification", "No agent delivery", "Host HttpApi/auth/session integration and optional Genesis service are outside this bridge"],
+        limits: [
+          "No live owner store",
+          "Only the copied source corpus is indexed; dependency coverage remains partial and source revision unattested",
+          "No publication verification",
+          "No agent delivery",
+          "Host HttpApi/auth/session integration and optional Genesis service are outside this bridge",
+        ],
       },
       async setupPage(page: Page, scheme: "light" | "dark") {
-        await mockOrchestraServer(page, { directory, project, provider: { all: [], connected: [], default: {} }, sessions: [], pageMessages: () => ({ items: [] }) })
+        await mockOrchestraServer(page, {
+          directory,
+          project,
+          provider: { all: [], connected: [], default: {} },
+          sessions: [],
+          pageMessages: () => ({ items: [] }),
+        })
         // Last registered route wins. Atlas is never fulfilled by the shell mock.
         await page.route(`${origin}/api/atlas/**`, (route) => route.continue())
-        await page.addInitScript(({ directory, origin, scheme }) => {
-          localStorage.setItem("settings.v3", JSON.stringify({ general: { shouldDisplayTabsToast: false } }))
-          localStorage.setItem("orchestra-theme-id", "oc-2")
-          localStorage.setItem("orchestra-color-scheme", scheme)
-          localStorage.setItem("orchestra.global.dat:language", JSON.stringify({ locale: "pt-BR" }))
-          localStorage.setItem("orchestra.global.dat:server", JSON.stringify({
-            list: [origin], projects: { local: [{ worktree: directory, expanded: true }], [origin]: [{ worktree: directory, expanded: true }] },
-            lastProject: { local: directory, [origin]: directory },
-          }))
-          localStorage.setItem("orchestra.global.dat:layout", JSON.stringify({ home: { selection: { server: origin, directory } } }))
-        }, { directory, origin, scheme })
+        await page.addInitScript(
+          ({ directory, origin, scheme }) => {
+            localStorage.setItem("settings.v3", JSON.stringify({ general: { shouldDisplayTabsToast: false } }))
+            localStorage.setItem("orchestra-theme-id", "oc-2")
+            localStorage.setItem("orchestra-color-scheme", scheme)
+            // The persisted app locale is `br`; its browser/Intl tag is `pt-BR`.
+            localStorage.setItem("orchestra.global.dat:language", JSON.stringify({ locale: "br" }))
+            localStorage.setItem(
+              "orchestra.global.dat:server",
+              JSON.stringify({
+                list: [origin],
+                projects: {
+                  local: [{ worktree: directory, expanded: true }],
+                  [origin]: [{ worktree: directory, expanded: true }],
+                },
+                lastProject: { local: directory, [origin]: directory },
+              }),
+            )
+            localStorage.setItem(
+              "orchestra.global.dat:layout",
+              JSON.stringify({ home: { selection: { server: origin, directory } } }),
+            )
+          },
+          { directory, origin, scheme },
+        )
       },
       async dispose() {
         await new Promise<void>((resolve, reject) => {
-          server.close((error) => error ? reject(error) : resolve())
+          server.close((error) => (error ? reject(error) : resolve()))
           server.closeAllConnections()
         }).finally(release)
       },

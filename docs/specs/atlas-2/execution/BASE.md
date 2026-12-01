@@ -2,7 +2,7 @@
 
 **Contrato:** AT2-R1, commit `5feb6851cada9e1a763cb6cb4c71c99bd8339391`. **Base examinada:** `b93b5163afa98296b3682cbdac7159d5cd2df70c`. **Data:** 30 de novembro de 2026.
 
-**Estado: execução em andamento. B01, B02, B04 e B05 aceitos documentalmente; B03, B06, B07 e B08 pendentes de conclusão.** Há testes de CI e um baseline recuperado; o aceite visual ainda não foi produzido. O contrato R1 e seu acceptance.json permanecem imutáveis; os commits, runs e estados correntes estão em [base-status.json](base-status.json).
+**Estado: execução em andamento. B01, B02, B04 e B05 aceitos documentalmente; B03 aceito na fronteira de leitura; B07 aceito como protocolo/corpus; B06 e B08 pendentes de conclusão.** Há testes de CI e um baseline recuperado; o aceite visual ainda não foi produzido. O contrato R1 e seu acceptance.json permanecem imutáveis; os commits, runs e estados correntes estão em [base-status.json](base-status.json).
 
 ## Perfil observado
 
@@ -22,11 +22,11 @@ A prova pode usar um **store nativo isolado, derivado de código real do checkou
 | --- | --- | --- | --- |
 | B01 | PASS documental | SRC-PROFILE, SRC-PORTS; revisão independente | Perfil e limites aceitos. |
 | B02 | PASS documental | SRC-ROUTES, SRC-PORTS, SRC-GAPS; revisão independente | Matrizes aceitas; portas futuras continuam atribuídas. |
-| B03 | Prova parcial em CI | App, schema e boundary; refs no registro de execução. | Completar G01 com Own e alteração isolada de índice válido no mesmo HEAD. |
+| B03 | PASS fronteira de leitura | READ-IDENTITY; CI boundary com 5 casos e 149 asserções. | Contrato e identidade aceitos; persistência/consumidores ficam nos WPs dependentes. |
 | B04 | PASS documental | SRC-PORTS, SRC-GAPS; revisão independente | Autoridade e persistência delimitadas; `format_change: none` nesta fatia. |
 | B05 | PASS documental | SRC-HOST; revisão independente | Contrato de ponte e WPs aceitos; efeitos futuros continuam pendentes. |
 | B06 | Baseline medido | BASELINE-CHECKOUT | Concluir experimento hierárquico/ELK, observar interações e fixar orçamento. |
-| B07 | Protocolo revisado | SRC-CI, SRC-CAPTURE-HARNESS; revisão independente | Vincular corpus materializado e protocolo ao candidato final; sessões formativas ficam nos WPs posteriores. |
+| B07 | PASS protocolo/corpus | INTEGRATION-CORPUS; revisão independente dos contratos e do recibo. | Protocolo congelado; sessões formativas e jornadas completas ficam nos WPs posteriores. |
 | B08 | IMPLEMENTED_UNVERIFIED | SRC-CAPTURE-HARNESS; nenhuma prova de execução. | Capturar em CI com objeto externo sustentado por índice real, fato e ownership; revisão independente. |
 
 Não existe um segundo gate de “BASE perfeita”. Uma porta futura documentada e atribuída satisfaz a parte contratual aplicável; não recebe estado de integração executada. B06 exige medição, B03 exige AT2-G01 em CI e B08 exige a fatia real com avaliação visual.
@@ -39,12 +39,12 @@ A revisão estática de `/root/adversarial_delivery`, aceita por `/root`, aprovo
 | --- | --- | --- |
 | Estado, modelo e cache da interface | 24 testes passaram, zero falhas | [CI app](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46538557877) |
 | Contrato wire e compatibilidade | 5 testes passaram, zero falhas | [CI schema](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46538563575) |
-| Identidade na fronteira nativa, conjunto inicial | 3 testes passaram, zero falhas; G01 ainda parcial | [CI boundary](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46538816844) |
+| Identidade na fronteira nativa, G01 BASE | 5 testes passaram, zero falhas, 149 asserções | [CI boundary](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46542034994), [recibo](evidence/read-identity.json) |
 | Baseline do checkout | 1 teste passou; recibo completo recuperado do log | [CI benchmark](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46541079049), [JSON](evidence/checkout-baseline.json) |
 
 O baseline fez cinco leituras sequenciais de **17.029 arquivos e 19.598 objetos** no checkout real. A mediana da leitura nativa foi **288,96 ms** (máximo 513,82 ms); a construção do modelo da interface, **32,28 ms** (máximo 38,30 ms). O payload observado teve **9.638.983 bytes**. Ambiente: Linux x64, quatro CPUs lógicas Xeon 6975P-C, cerca de 16,46 GB de RAM, Bun 1.3.14. Não houve warmup excluído. Índice SCIP e projeção de conhecimento estavam ausentes: esses números calibram enumeração/leitura/modelo, sem comprovar custo de um grafo indexado, HTTP ou renderização. Cinco amostras não certificam p95. O orçamento será fixado com essa distinção preservada.
 
-A primeira captura browser falhou antes de abrir a página, por transformação Babel de uma dependência Core. A correção desloca a chamada nativa do indexador para Bun. A nova execução mantém as três referências e acrescenta fato → fonte → retorno, medições da interação observada e estabilidade mapa/lista. Nenhum resultado visual é presumido enquanto o run e a inspeção dos PNGs estiverem pendentes.
+A primeira captura browser falhou antes de abrir a página por transformação Babel de uma dependência Core. A correção para Bun permitiu indexar e abrir a interface no segundo run, mas uma chave de locale incorreta deixou os controles em inglês e interrompeu a jornada. O [recibo nativo validado](evidence/integration-corpus.json) comprova o corpus e a aresta externa; contém zero capturas de referência concluídas. A chave persistida foi corrigida para `br`, mantendo `pt-BR` como locale do navegador; ações passam a ter timeout próprio para preservar diagnósticos. O próximo run mantém as três referências, fato → fonte → retorno e medições de interação. Nenhum aceite visual foi presumido.
 
 ## Inventário das onze rotas
 

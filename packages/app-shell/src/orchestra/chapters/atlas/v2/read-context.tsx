@@ -55,13 +55,14 @@ export function SourceLink(props: { source: AtlasSourceReference; onOpen: (sourc
     <button
       type="button"
       class="atv-source"
+      title={props.source.path ?? props.source.label}
       aria-label={language.t("orchestra.atlas.v2.source.open", { name: props.source.label })}
       onClick={() => props.onOpen(props.source)}
     >
       <Icon name={props.source.kind === "code" ? "code" : "fact"} />
       <span>
         <strong>{props.source.label}</strong>
-        <Show when={props.source.path}>
+        <Show when={props.source.path && props.source.path !== props.source.label}>
           <code>{props.source.path}</code>
         </Show>
       </span>
@@ -87,11 +88,25 @@ export function SourceList(props: {
   )
 }
 
-export function ReadContext(props: { read: AtlasReadView; onOpenSource: (source: AtlasSourceReference) => void }) {
+export function ReadContext(props: {
+  read: AtlasReadView
+  onOpenSource: (source: AtlasSourceReference) => void
+  compact?: boolean
+}) {
   const language = useLanguage()
+  let details: HTMLDetailsElement | undefined
+  const openSource = (source: AtlasSourceReference) => {
+    if (props.compact && details) details.open = false
+    props.onOpenSource(source)
+  }
   return (
-    <details class="atv-read-context" data-coverage={props.read.coverage.classification}>
-      <summary>
+    <details
+      class="atv-read-context"
+      classList={{ "is-compact": props.compact }}
+      data-coverage={props.read.coverage.classification}
+      ref={details}
+    >
+      <summary title={props.compact ? language.t("orchestra.atlas.v2.read.details") : undefined}>
         <span class="atv-coverage">
           <Icon name={props.read.coverage.classification === "partial" ? "warning" : "info"} />
           {language.t(COVERAGE[props.read.coverage.classification])}
@@ -101,7 +116,7 @@ export function ReadContext(props: { read: AtlasReadView; onOpenSource: (source:
           {props.read.revision?.slice(0, 12) ?? language.t("orchestra.atlas.v2.read.revisionMissing")}
         </span>
         <span class="atv-read-reveal">
-          {language.t("orchestra.atlas.v2.read.details")}
+          <Show when={!props.compact}>{language.t("orchestra.atlas.v2.read.details")}</Show>
           <Icon name="chev" />
         </span>
       </summary>
@@ -148,7 +163,7 @@ export function ReadContext(props: { read: AtlasReadView; onOpenSource: (source:
                 : "orchestra.atlas.v2.read.unknown",
           )}
         </p>
-        <SourceList sources={props.read.sources} onOpen={props.onOpenSource} />
+        <SourceList sources={props.read.sources} onOpen={openSource} />
       </div>
     </details>
   )
