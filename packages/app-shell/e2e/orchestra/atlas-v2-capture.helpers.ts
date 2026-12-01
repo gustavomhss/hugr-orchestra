@@ -21,6 +21,7 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
   const expectedConsoleErrors = new Map<string, number>()
   const captures: Record<string, unknown>[] = []
   const geometryViolations: GeometryViolation[] = []
+  const panelReadiness: Record<string, unknown>[] = []
   const journeys: string[] = []
   const bootstrapPaths = [
     "/api/reference",
@@ -80,14 +81,93 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
     )
     await ready()
   }
+  async function panelChrome(phase: string) {
+    const panel = workspace.locator(".atw-inspector")
+    await expect(panel.locator(".atw-panel-head")).toBeVisible()
+    await expect(panel.getByRole("button", { name: "Fechar", exact: true })).toBeVisible()
+    let measurement: Record<string, unknown> | undefined
+    await expect
+      .poll(
+        async () => {
+          const value = await panel.evaluate((element) => {
+            const main = element.closest<HTMLElement>(".atw-main")!
+            const bar = element
+              .closest(".atw-workspace")!
+              .querySelector<HTMLElement>(":scope > .atw-investigation-bar")!
+            const header = element.querySelector<HTMLElement>(".atw-panel-head")!
+            const close = header.querySelector<HTMLButtonElement>('button[aria-label="Fechar"]')!
+            const bounds = main.getBoundingClientRect()
+            const top = Math.max(bounds.top, bar.getBoundingClientRect().bottom, 0)
+            const bottom = Math.min(bounds.bottom, innerHeight)
+            const inside = (node: HTMLElement) => {
+              const box = node.getBoundingClientRect()
+              const hit = document.elementFromPoint((box.left + box.right) / 2, (box.top + box.bottom) / 2)
+              return {
+                top: box.top,
+                bottom: box.bottom,
+                left: box.left,
+                right: box.right,
+                usable:
+                  box.top >= top - 1 &&
+                  box.bottom <= bottom + 1 &&
+                  box.left >= bounds.left - 1 &&
+                  box.right <= bounds.right + 1 &&
+                  !!hit &&
+                  node.contains(hit),
+              }
+            }
+            return {
+              area: { top, bottom },
+              mainScrollTop: main.scrollTop,
+              header: inside(header),
+              close: inside(close),
+            }
+          })
+          measurement = value
+          return { header: value.header.usable, close: value.close.usable }
+        },
+        { message: `Inspector header and close remain usable: ${phase}` },
+      )
+      .toEqual({ header: true, close: true })
+    panelReadiness.push({ phase, url: page.url(), measurement })
+  }
+  async function returnedFocus() {
+    await expect
+      .poll(() =>
+        workspace.evaluate((root) => {
+          const active = document.activeElement
+          const main = root.closest<HTMLElement>(".atw-main")!
+          if (!(active instanceof HTMLElement) || (active !== main && !root.contains(active))) return false
+          if (active === main) return true
+          const bar = root.querySelector<HTMLElement>(":scope > .atw-investigation-bar")!
+          const area = main.getBoundingClientRect()
+          const bounds = active.getBoundingClientRect()
+          const top = bar.contains(active) ? area.top : Math.max(area.top, bar.getBoundingClientRect().bottom)
+          const hit = document.elementFromPoint((bounds.left + bounds.right) / 2, (bounds.top + bounds.bottom) / 2)
+          return (
+            bounds.width > 0 &&
+            bounds.height > 0 &&
+            bounds.top >= top - 1 &&
+            bounds.bottom <= Math.min(area.bottom, innerHeight) + 1 &&
+            !!hit &&
+            active.contains(hit)
+          )
+        }),
+      )
+      .toBe(true)
+  }
   async function capture(name: string, target: Locator) {
     await expect(target).toBeVisible()
     await page.evaluate(() => document.fonts.ready.then(() => undefined))
     // Keep the inspected content inside the captured viewport, including details below a narrow layout's fold.
-    await target.evaluate((element) => {
+    const framedPanel = await target.evaluate((element) => {
+      // Panel position belongs to the product. Never repair it while capturing.
+      if (element.closest(".atw-inspector")) return true
       const heading = element.querySelector("h1, h2, h3") ?? element
       heading.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" })
+      return false
     })
+    if (framedPanel) await panelChrome(`capture:${name}`)
     const layout = await page.evaluate(() => {
       const root = document.querySelector('.atw-workspace[data-atlas-experience="2"]')
       if (!(root instanceof HTMLElement)) throw new Error("Atlas workspace is not mounted")
@@ -199,8 +279,10 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
   }
   async function closePanel() {
     const panel = workspace.locator(".atw-inspector")
+    await panelChrome("before-close-click")
     await panel.getByRole("button", { name: "Fechar", exact: true }).click()
     await expect(panel).toHaveCount(0)
+    await returnedFocus()
   }
   function identities(expected: Record<string, string | null>) {
     const query = new URL(page.url()).searchParams
@@ -224,6 +306,7 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
           eventTransport: fixture.eventStream.snapshot(),
           captures,
           geometryViolations,
+          panelReadiness,
           journeys,
           requests: fixture.requests,
           fileReads: fixture.files,
@@ -289,6 +372,8 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
     go,
     capture,
     closePanel,
+    panelChrome,
+    returnedFocus,
     identities,
     finish,
     healthy,

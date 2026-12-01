@@ -517,6 +517,7 @@
   min-inline-size: 0;
   max-inline-size: 100%;
   min-block-size: 0;
+  max-block-size: var(--atw-panel-body-limit, none);
   padding: 24px;
   overflow: auto;
   overscroll-behavior: contain;
@@ -1207,7 +1208,7 @@
     margin: 0 20px 28px;
   }
   .atw-panel-body {
-    max-block-size: 70dvh;
+    max-block-size: min(70dvh, var(--atw-panel-body-limit, 70dvh));
   }
   .atw-investigation-bar {
     gap: 8px 12px;

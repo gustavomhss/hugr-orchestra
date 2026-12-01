@@ -183,7 +183,8 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
     if (query.hostKind === "resume") return
     return { kind: "context", scope: query.prepare ?? ".", member: "backend", expectedManifestId }
   }
-  const resume = (selection: AtlasResumeSelection) =>
+  const resume = (selection: AtlasResumeSelection) => {
+    rememberPanelOrigin()
     atlas.setQuery({
       hostKind: "resume",
       hostOperation: undefined,
@@ -198,7 +199,9 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
       source: undefined,
       fact: undefined,
     })
-  const publishOwnership = () =>
+  }
+  const publishOwnership = () => {
+    rememberPanelOrigin()
     atlas.setQuery({
       hostKind: "ownership",
       hostOperation: undefined,
@@ -208,18 +211,24 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
       source: undefined,
       fact: undefined,
     })
+  }
   const reading = {
     sequence: 0,
     factModel: undefined as AtlasModel | undefined,
   }
   const manifests = new Map<string, AtlasReadManifest>()
   const focus = {
+    workspace: undefined as HTMLElement | undefined,
     opener: undefined as HTMLElement | undefined,
     heading: undefined as HTMLElement | undefined,
+    origin: undefined as { main: HTMLElement; top: number; place: string } | undefined,
+    identity: undefined as string | undefined,
+    sequence: 0,
     restore: false,
   }
   onCleanup(() => {
     reading.sequence++
+    focus.sequence++
   })
   createEffect(() => {
     const manifest = model()?.manifest
@@ -271,22 +280,138 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
   }
   const selectedManifest = () => manifests.get(selectedSource()?.manifestId ?? "")
   const preparationOpen = () => props.route.query.preparationOpen === "1" && !!props.route.query.prepare
-  const panel = () => !!props.route.query.fact || !!selectedSource() || preparationOpen()
-  createEffect(() => {
-    const open = panel()
-    if (open) return queueMicrotask(() => focus.heading?.focus({ preventScroll: true }))
-    if (!focus.restore) return
-    focus.restore = false
+  const panelIdentity = createMemo(() => {
+    const query = props.route.query
+    if (query.fact) return JSON.stringify(["fact", query.fact, query.factRead])
+    const source = selectedSource()
+    if (source)
+      return JSON.stringify(["source", source.id, source.path, source.kind, source.manifestId, source.revision])
+    if (preparationOpen())
+      return JSON.stringify([
+        "preparation",
+        query.prepare,
+        query.preparedRead,
+        query.hostKind,
+        query.hostOperation,
+        query.resumeMode,
+        query.resumeMember,
+        query.resumeTask,
+        query.resumeEvent,
+        query.resumeSession,
+      ])
+  })
+  const panel = () => !!panelIdentity()
+  const panelPlace = () =>
+    JSON.stringify([
+      props.route.view,
+      props.route.param,
+      props.route.query.scope,
+      props.route.query.own,
+      props.route.query.surface,
+    ])
+  function rememberPanelOrigin() {
+    if (panel()) return
+    focus.opener = document.activeElement instanceof HTMLElement ? document.activeElement : undefined
+    const main = focus.workspace?.closest<HTMLElement>(".atw-main")
+    focus.origin = main ? { main, top: main.scrollTop, place: panelPlace() } : undefined
+  }
+  function mainViewport(element: HTMLElement) {
+    const main = element.closest<HTMLElement>(".atw-main")
+    if (!main || !element.getClientRects().length) return
+    const bounds = main.getBoundingClientRect()
+    const bar = focus.workspace?.querySelector<HTMLElement>(":scope > .atw-investigation-bar")
+    const top = Math.max(
+      bounds.top,
+      bar?.contains(element) ? bounds.top : (bar?.getBoundingClientRect().bottom ?? 0),
+      0,
+    )
+    const bottom = Math.min(bounds.bottom, window.innerHeight)
+    return { main, top, bottom }
+  }
+  function revealInMain(element: HTMLElement, alignStart = false) {
+    const area = mainViewport(element)
+    if (!area) return
+    const target = element.getBoundingClientRect()
+    if (alignStart || target.top < area.top || target.bottom > area.bottom)
+      area.main.scrollBy({ top: target.top - area.top, behavior: "instant" })
+  }
+  function fitPanel(header: HTMLElement) {
+    const area = mainViewport(header)
+    const panel = header.closest<HTMLElement>(".atw-inspector")
+    if (!area || !panel) return
+    const style = getComputedStyle(panel)
+    const border = (parseFloat(style.borderBlockStartWidth) || 0) + (parseFloat(style.borderBlockEndWidth) || 0)
+    const bounds = header.getBoundingClientRect()
+    const height = Math.max(0, area.bottom - Math.max(area.top, bounds.top) - bounds.height - border)
+    panel.style.setProperty("--atw-panel-body-limit", `${height}px`)
+  }
+  function bindPanel(panel: HTMLElement) {
+    let connected = true
+    const update = () => {
+      const header = panel.querySelector<HTMLElement>(".atw-panel-head")
+      if (!connected || !panel.isConnected || !header) return
+      revealInMain(header, getComputedStyle(panel).position === "static")
+      fitPanel(header)
+    }
+    const observer = new ResizeObserver(update)
     queueMicrotask(() => {
-      const selected = document.querySelector<HTMLElement>(
-        `[data-atlas-experience="2"] [data-node-id="${CSS.escape(context().selectedId ?? "")}"] .atv-node-select`,
+      if (!connected || !panel.isConnected) return
+      for (const element of [
+        panel.closest<HTMLElement>(".atw-main"),
+        focus.workspace?.querySelector<HTMLElement>(":scope > .atw-investigation-bar"),
+        panel.querySelector<HTMLElement>(".atw-panel-head"),
+      ])
+        if (element) observer.observe(element)
+      update()
+    })
+    onCleanup(() => {
+      connected = false
+      observer.disconnect()
+    })
+  }
+  createEffect(() => {
+    const identity = panelIdentity()
+    const changed = identity !== focus.identity
+    focus.identity = identity
+    const sequence = ++focus.sequence
+    if (props.active === false) return
+    if (identity)
+      return queueMicrotask(() => {
+        if (sequence !== focus.sequence || !focus.heading?.isConnected) return
+        focus.heading.focus({ preventScroll: true })
+        const header = focus.heading.closest<HTMLElement>(".atw-panel-head")
+        if (header) {
+          const body = header.parentElement?.querySelector<HTMLElement>(".atw-panel-body")
+          if (changed && body) body.scrollTop = 0
+          revealInMain(header, getComputedStyle(header.parentElement!).position === "static")
+          fitPanel(header)
+        }
+      })
+    if (!focus.restore) {
+      focus.origin = undefined
+      focus.opener = undefined
+      return
+    }
+    focus.restore = false
+    const origin = focus.origin
+    focus.origin = undefined
+    queueMicrotask(() => {
+      if (sequence !== focus.sequence || panel()) return
+      const samePlace = !origin || origin.place === panelPlace()
+      if (samePlace && origin?.main.isConnected) origin.main.scrollTo({ top: origin.top, behavior: "instant" })
+      const selected = focus.workspace?.querySelector<HTMLElement>(
+        `[data-node-id="${CSS.escape(context().selectedId ?? "")}"] .atv-node-select`,
       )
-      const element = focus.opener?.isConnected ? focus.opener : selected
+      const opener =
+        samePlace && focus.opener?.isConnected && focus.opener.getClientRects().length ? focus.opener : undefined
+      const element = opener ?? selected ?? focus.workspace?.closest<HTMLElement>(".atw-main")
+      focus.opener = undefined
       element?.focus({ preventScroll: true })
+      if (element && !element.matches(".atw-main")) revealInMain(element)
     })
   })
   const openFact = (key: string, observed = props.model) => {
-    if (!panel() && document.activeElement instanceof HTMLElement) focus.opener = document.activeElement
+    rememberPanelOrigin()
     reading.factModel = observed
     atlas.setQuery({
       fact: key,
@@ -296,7 +421,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
     })
   }
   const openSource = (source: AtlasSourceReference) => {
-    if (!panel() && document.activeElement instanceof HTMLElement) focus.opener = document.activeElement
+    rememberPanelOrigin()
     atlas.setQuery({
       source: source.id,
       sourceLabel: source.label,
@@ -325,7 +450,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
   const back = () => atlas.go(investigationHref(props.route, "explore"))
   const openOwnership = (id: string) => atlas.go(investigationHref(props.route, "ownership", { own: id }))
   const prepare = () => {
-    if (!panel() && document.activeElement instanceof HTMLElement) focus.opener = document.activeElement
+    rememberPanelOrigin()
     atlas.go(prepareContext(props.route, model()?.manifest.manifestId))
   }
   const ask = (id: string, mode: AtlasReadMode = "facts") =>
@@ -384,7 +509,12 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
       }
     >
       {(current) => (
-        <div class="atw-workspace" data-atlas-experience="2" data-manifest-id={current().manifest.manifestId}>
+        <div
+          ref={(element) => (focus.workspace = element)}
+          class="atw-workspace"
+          data-atlas-experience="2"
+          data-manifest-id={current().manifest.manifestId}
+        >
           <header class="atw-investigation-bar">
             <div class="atw-project">
               <Icon name="atlas" />
@@ -569,7 +699,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
                   }
                   onRead={(result) => manifests.set(result.manifest.manifestId, result.manifest)}
                   onOpenFact={(fact, result) => {
-                    if (!panel() && document.activeElement instanceof HTMLElement) focus.opener = document.activeElement
+                    rememberPanelOrigin()
                     retainedFacts.set(`${result.manifest.manifestId}\0${fact.key}`, fact)
                     if (retainedFacts.size > 200) retainedFacts.delete(retainedFacts.keys().next().value!)
                     atlas.setQuery({
@@ -683,7 +813,8 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
                     error={hostActivity.error ? language.t("orchestra.atlas.host.activityError") : undefined}
                     onRetry={() => void refreshHostActivity()}
                     onOpenSession={openSession}
-                    onOpenOperation={(id) =>
+                    onOpenOperation={(id) => {
+                      rememberPanelOrigin()
                       atlas.setQuery({
                         hostOperation: id,
                         prepare: `operation:${id}`,
@@ -691,7 +822,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
                         source: undefined,
                         fact: undefined,
                       })
-                    }
+                    }}
                     model={props.model}
                     route={props.route}
                     onOpenFact={openFact}
@@ -763,6 +894,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
             </div>
             <Show when={panel()}>
               <aside
+                ref={bindPanel}
                 class="atw-inspector"
                 aria-label={language.t("orchestra.atlas.v2.inspector")}
                 onKeyDown={(event) => {
