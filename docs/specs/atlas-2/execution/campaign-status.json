@@ -142,31 +142,19 @@
         "providerTerminalEvidence": "evidence/r12-debug-archive-recovery.json",
         "postCompletionArchiveReview": "evidence/r12-debug-postcompletion-archive-review.json"
       },
-      "nextAction": "Validate the opt-in R13 index-process diagnostic with the E2E types gate on GitHub Actions/Linux, then run atlas-index-diagnostic.spec.ts through the existing performance configuration. Capture actual PID through ActivityMonitor and /proc, process/cgroup memory, EOF/exit and SIGTERM/SIGINT observations. State PREPARED_NOT_DISPATCHED: no new SHA, run or result is claimed. The frozen whole-checkout protocol and acceptance criteria remain unchanged.",
-      "actionableBlock": "BENCHMARK_DIAGNOSTICS_ABSENT_R13_PREPARED_NOT_DISPATCHED",
+      "nextAction": "Validate the R14 lower-memory TypeScript index candidate and bounded diagnostic summaries in Linux types CI, then run the existing native diagnostic. No corpus, deadlines, workflow or acceptance changes.",
+      "actionableBlock": "INDEXER_MEMORY_PRESSURE_R14_CANDIDATE_PREPARED",
       "nextDiagnostic": {
-        "round": "R13",
-        "kind": "OPT_IN_INDEX_PROCESS_DIAGNOSTIC",
-        "status": "PREPARED_NOT_DISPATCHED",
-        "spec": "packages/app-shell/e2e/performance/atlas/atlas-index-diagnostic.spec.ts",
-        "config": "packages/app-shell/e2e/performance/playwright.config.ts",
-        "purpose": "Investigate the missing native process return and earlier SIGTERM with direct process and Linux resource observations.",
-        "questions": [
-          "Was an OS process created, with a PID observable through ActivityMonitor and /proc?",
-          "What process and cgroup memory observations precede the interruption?",
-          "What EOF, process-exit, SIGTERM or SIGINT observations are retained?"
-        ],
-        "ciOrder": [
-          "E2E types on GitHub Actions/Linux",
-          "Opt-in index-process diagnostic on GitHub Actions/Linux after the types gate passes"
-        ],
-        "wholeCheckoutProtocolChanged": false,
-        "budgetChanged": false,
-        "localTestsAllowed": false,
+        "round": "R14",
+        "status": "PREPARED_AWAITING_TYPES",
         "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
+        "plan": "evidence/r14-memory-candidate.json",
+        "previousResult": "evidence/r13-qualification.json",
         "source": null,
         "runId": null,
-        "result": null
+        "wholeCheckoutProtocolChanged": false,
+        "budgetChanged": false,
+        "localTestsAllowed": false
       }
     },
     {
@@ -175,7 +163,7 @@
       "status": "ZERO_SESSIONS",
       "completedSessions": 0,
       "requiredSessions": 5,
-      "technicalPreparation": "C05 and actual candidate/catalog/stimulus/environment binding remain pending",
+      "technicalPreparation": "C05 requires a readable enumerated real knowledge projection; the tracked CI checkout has no projection.json. Candidate/catalog, actual ownership stimulus, screen-to-component navigation and collection environment binding remain pending. Index success alone does not fill these fields.",
       "operationalKit": "Existing UX-FIND.md and UX-FIND.sessions.template.json are complete; no duplicate kit or extra approval gate"
     }
   ],
@@ -213,8 +201,20 @@
       "passed": 1,
       "failed": 0,
       "filteredOut": 2
+    },
+    {
+      "item": "R13 complete App E2E type program",
+      "status": "PASS_SEPARATELY_EXECUTED",
+      "evidence": "evidence/r13-qualification.json",
+      "runId": 46749885453,
+      "jobId": 143009726448,
+      "passed": 1,
+      "failed": 0,
+      "filteredOut": 2
     }
   ],
-  "technicalProfileScope": "Previously qualified product/native/visual and declared 137-file budget scopes retained by exact R12 source reuse; no whole-checkout or human acceptance.",
-  "updatedAt": "2026-12-01T21:17:34.871015+00:00"
+  "technicalProfileScope": "Previously qualified scopes remain attributed to their original sources. The R14 Core memory-mode change awaits types and native execution; no whole-checkout or human acceptance.",
+  "updatedAt": "2026-12-01T21:58:48.690Z",
+  "currentCandidateStatus": "R14_MEMORY_CANDIDATE_NOT_QUALIFIED",
+  "latestDiagnostic": "evidence/r13-qualification.json"
 }

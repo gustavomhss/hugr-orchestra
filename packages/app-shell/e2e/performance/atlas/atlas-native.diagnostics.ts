@@ -86,6 +86,50 @@ export function createAtlasDiagnostics(emit: (phase: string, detail: Record<stri
               limitation: "Non-atomic, time-scoped reads may race with exit, migration or PID reuse; no complete process-tree or shutdown-cause claim.",
             })
             status.emittedObservations += emitted ? 1 : 0
+            // The Actions live viewer truncates long lines. Keep the full observation above and emit bounded
+            // scalar summaries from the same reads; indexes refer to that observation's cgroups array.
+            report("diagnostic-index-host", {
+              point,
+              observation: observations,
+              hostAvailableBytes: host.memAvailableBytes.value,
+              hostOomKill: host.oomKill.value,
+              unavailableCount: Number(host.memAvailableBytes.unavailable !== null) + Number(host.oomKill.unavailable !== null),
+              ledgerUnavailable: current.value === null,
+              observedProcesses: processes.length,
+              observedCgroups: cgroups.length,
+            })
+            processes.forEach((row) => report("diagnostic-index-process", {
+              point,
+              observation: observations,
+              pid: row.pid,
+              parentPid: row.parentPid.value,
+              startTicks: row.startTicks,
+              identity: row.identity,
+              processState: row.state,
+              processRssBytes: row.rssBytes.value,
+              unavailableCount: Number(row.parentPid.unavailable !== null) + Number(row.rssBytes.unavailable !== null),
+              cgroupIndex: row.cgroup.directory === null ? null : directories.indexOf(row.cgroup.directory),
+              cgroupUnavailable: row.cgroup.unavailable !== null,
+            }))
+            cgroups.forEach((group, cgroupIndex) => {
+              report("diagnostic-index-cgroup", {
+                point,
+                observation: observations,
+                cgroupIndex,
+                currentBytes: group.currentBytes.value,
+                maxBytes: group.maxBytes.value,
+                unavailableCount: Number(group.currentBytes.unavailable !== null) + Number(group.maxBytes.unavailable !== null),
+              })
+              Array.of(group.events, group.localEvents).forEach((events) => report("diagnostic-index-cgroup-events", {
+                point,
+                observation: observations,
+                cgroupIndex,
+                scope: events.scope,
+                sourceUnavailable: events.unavailable !== null,
+                counters: Object.fromEntries(Object.entries(events.counters).map(([name, reading]) => [name, reading.value])),
+                unavailableCount: Object.values(events.counters).filter((reading) => reading.unavailable !== null).length,
+              }))
+            })
           } catch (error) {
             status.captureErrors++
             report("diagnostic-unavailable", { source: "index-observation", reason: errorCode(error) })

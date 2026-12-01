@@ -13,7 +13,25 @@ continua **IN_PROGRESS**, sem aceite global. A tentativa 2 de R12 terminou
 cancelada, com timeout final confirmado pelo provedor. O ZIP original anexado
 foi inspecionado: é válido, mas vazio. O novo anexo pós-conclusão também foi
 inspecionado e contém apenas logs do cleanup. A causa do SIGTERM anterior continua
-desconhecida. O diagnóstico de processo R13 está **PREPARED_NOT_DISPATCHED**.
+desconhecida. A sessão **Atualização Atlas 2.0** foi retomada do checkpoint
+`f350f28e222757916ffd699db8eb52c6c82f6148`. O gate de tipos E2E R13 passou
+(1 PASS / 0 FAIL, [run 46749885453](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46749885453)).
+O diagnóstico de processo R13 terminou **FAILURE / NOT_CERTIFIED** no
+[run 46752894581](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46752894581),
+snapshot `14861a05aa4aa6c7c5f161d90f0236bc8c3b5070`, com o pedido já preparado,
+workflow e fonte de produto preservados. O log integral do job foi recuperado:
+80 observações identificam o PID do indexador, RSS máximo de **15.509.262.336 bytes**
+e memória disponível mínima de **176.746.496 bytes**. Depois da última observação,
+o runner informou shutdown e o passo terminou com SIGTERM/143. Os contadores de
+OOM permaneciam zero; o emissor do sinal e a causa das tentativas antigas não
+foram identificados. [Resultado e observações preservadas](evidence/r13-qualification.json).
+
+O candidato **R14** acrescenta `--smol` apenas ao Bun que executa o indexador
+TypeScript, mantendo versão, corpus, argumentos e limites. A instrumentação
+conserva as linhas completas e acrescenta resumos curtos para o log ao vivo.
+A revisão independente estática passou; tipos e ensaio real ainda são necessários.
+O modo não é teto de RSS nem correção comprovada.
+[Plano do candidato](evidence/r14-memory-candidate.json).
 
 ### O que foi implementado
 
@@ -113,16 +131,22 @@ cleanup já recuperado. O contexto `needs.test.result = cancelled` informa apena
 estado, sem causa. **Não há logs do benchmark `142783736996` nesse arquivo.**
 O acesso ao novo anexo está resolvido; não há outro arquivo solicitado ao usuário.
 
-### Próximo diagnóstico R13
+### Diagnóstico R13 concluído e candidato R14
 
 O harness recebe observação opt-in no novo `atlas-index-diagnostic.spec.ts`,
 selecionado pelo config de performance existente. O estado é
-**PREPARED_NOT_DISPATCHED**: nenhum novo SHA, run ou resultado é atribuído.
+**COMPLETED_FAILURE** após o gate E2E aprovado. Fonte `f350f28e…`, snapshot
+`14861a05aa4aa6c7c5f161d90f0236bc8c3b5070`, run `46752894581`, job
+`143020519257`; a única diferença do snapshot é `.ci-run.json`.
 As perguntas são: houve PID real observável pelo `ActivityMonitor` e por `/proc`;
 quais eram os estados de memória do processo/cgroup durante a indexação; quais
 observações de EOF, saída, SIGTERM ou SIGINT foram retidas. A execução prevista é
 **E2E types primeiro, depois o diagnóstico**, ambos no **GitHub Actions/Linux**.
 Esse diagnóstico não gera aceite do benchmark nem altera seu protocolo congelado.
+O checkout versionado não contém `.atlas/projection.json` nem `.atlas/staging.json`;
+portanto uma indexação bem-sucedida, sozinha, não comprova zero fatos de C05.
+A preparação humana ainda precisa da projeção real enumerada, captura real de
+ownership, percurso até o componente e vínculo ao ambiente usado pelas pessoas.
 
 A qualificação continua **DIAGNOSTIC_ONLY_NOT_CERTIFIED**, sem medições de
 benchmark recuperadas. O [recibo anterior](evidence/r12-runner-debug-results.json)
@@ -168,7 +192,10 @@ continuam faltando as cinco sessões reais, com `sessions: []` até a coleta.
   **UNKNOWN**. A tentativa 2 terminou cancelada com timeout final confirmado; a
   causa do SIGTERM anterior continua desconhecida. O anexo original é um ZIP vazio
   inspecionado; o novo anexo foi inspecionado e contém somente o cleanup. O
-  diagnóstico opt-in R13 está preparado, ainda sem execução atribuída.
+  diagnóstico opt-in R13 terminou com pressão de memória observada no indexador,
+  seguida de shutdown do runner/SIGTERM. Seu log foi recuperado; não houve amostras
+  ou prova de limpeza. O candidato R14 ainda precisa de execução e não substitui
+  as falhas anteriores.
 - **UX-FIND:** **zero sessões humanas**. Permanecem cinco pessoas e duas tarefas,
   com ao menos 4/5 sucessos por tarefa em até 240 s sem orientação. O requisito
   técnico de corpus/C05 também continua aberto.

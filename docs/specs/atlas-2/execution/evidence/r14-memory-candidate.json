@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "round": "R14",
+  "kind": "atlas-index-memory-candidate",
+  "createdAt": "2026-12-01T21:58:48.689Z",
+  "base": "f350f28e222757916ffd699db8eb52c6c82f6148",
+  "status": "PREPARED_AWAITING_TYPES_AND_NATIVE_DIAGNOSTIC",
+  "qualification": "NOT_CERTIFIED",
+  "reason": "R13 attributed up to 15,509,262,336 RSS bytes to the native TypeScript indexer while host available memory fell to 176,746,496 bytes before runner shutdown.",
+  "priorDiagnostic": "r13-qualification.json",
+  "changes": [
+    {
+      "path": "packages/core/src/atlas.ts",
+      "purpose": "Run the TypeScript indexer with documented Bun --smol before the executable. Python and the indexer plan arguments are unchanged."
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.diagnostics.ts",
+      "purpose": "Retain full observations and emit bounded scalar summaries from the same reads so live GitHub logs retain process and resource fields."
+    }
+  ],
+  "documentation": {
+    "url": "https://github.com/oven-sh/bun/blob/bun-v1.3.14/docs/runtime/index.mdx",
+    "blob": "87c6df87da1910f30107fe9561a24e4ed9bb61ce",
+    "section": "bun run --smol"
+  },
+  "risks": [
+    "The mode is not an RSS ceiling and can increase execution time.",
+    "Bun issue 39424 reports no consistent improvement for another TypeScript workload; this candidate needs a comparable real run.",
+    "The previous product qualification remains bound to its original sources; it does not automatically qualify this Core change."
+  ],
+  "preserved": [
+    "SCIP TypeScript 0.4.0",
+    "all checkout files and compiler configuration",
+    "native 10 minute index timeout",
+    "25 minute fixture bound and 45 minute job maximum",
+    "normal benchmark spec and measurement callbacks",
+    "three repeats, one worker, zero retries",
+    "existing acceptance criteria and budgets"
+  ],
+  "independentReview": {
+    "reviewer": "/root/atlas_acceptance",
+    "decision": "PASS_STATIC_ONLY",
+    "scope": "Core memory mode and diagnostic summaries; no test or performance approval"
+  },
+  "sequence": [
+    "All three existing App/product/E2E type programs on GitHub Actions Linux",
+    "Existing opt-in native index diagnostic after types pass",
+    "Ordinary 306-sample benchmark only after successful native preparation"
+  ],
+  "humanSessions": 0
+}

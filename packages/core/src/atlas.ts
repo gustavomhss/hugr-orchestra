@@ -186,7 +186,8 @@ const index = Effect.fn("AtlasIndex.index")(function* (
   ]
   const ran = yield* dependencies.processes
     .run(
-      ChildProcess.make(process.execPath, [bin, ...args], {
+      // TypeScript keeps a large compiler graph alive; use Bun's lower-memory GC policy without narrowing the index.
+      ChildProcess.make(process.execPath, [...(planned.tool === "scip-typescript" ? ["--smol"] : []), bin, ...args], {
         cwd: root,
         env: { BUN_BE_BUN: "1" },
         extendEnv: true,
