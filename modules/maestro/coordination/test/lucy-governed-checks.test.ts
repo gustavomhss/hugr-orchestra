@@ -21,7 +21,7 @@ import { MaestroReviewTools } from "../src/v2/tools/review"
 import { authoredSkills, reviewRows, run } from "./fixture/lucy-pr-entry"
 import { directory, projectID, restoreAlpha } from "./fixture/lucy-governed-repository"
 import { briefsBySession, child, host, model, prompts, scripted, sessionID, time, turn } from "./fixture/lucy-governed-host"
-import { CONFIRMED, HOST_FACTS, HOST_OUTCOMES, LOGIC_LENS, PLANTED, QUOTE_LINE, eligibleEntry, field, lensReturn, line, requireBindings, requireRecordID, retainedArtifacts, validationChecks, verifierReturn, workCard } from "./fixture/lucy-governed-data"
+import { CONFIRMED, HOST_FACTS, HOST_OUTCOMES, LOGIC_LENS, PLANTED, QUOTE_LINE, eligibleEntry, fenced, field, lensReturn, line, requireBindings, requireRecordID, retainedArtifacts, validationChecks, verifierReturn, workCard } from "./fixture/lucy-governed-data"
 
 // Registered maestro_record_review during a scoped finish drain. The Session
 // double admits prompts in memory only; this is not durable Session execution.
@@ -312,14 +312,29 @@ test("a Quick finish pages before record, then seals that snapshot", () =>
     if ((yield* rows("maestro.review%")).length !== 1) return yield* Effect.die(new Error(reviewed.text))
   }).pipe(Effect.provide(host))))
 
-test("a Standard finish refuses a forged finding and publishes the host-confirmed P1", () =>
+for (const format of ["valid", "repaired", "invalid", "invalid-empty"] as const)
+test(`a Standard finish enforces native hunt coverage with ${format} output and preserves finding authority`, () =>
   Effect.runPromise(Effect.gen(function* () {
     prompts.length = 0
     briefsBySession.clear()
+    const emptyFindings = format === "repaired" || format === "invalid-empty"
+    const repairSessions: string[] = []
     scripted.messages = (sessionID) => {
       const brief = briefsBySession.get(sessionID) ?? ""
-      const key = brief.includes("Stage: finish") ? "finish" : brief.includes("Stage: hunt") ? "hunt" : brief.includes("Stage: verify") ? "verify" : brief.includes("review-entry") ? "entry" : ""
+      const key = brief.includes("Stage: hunt format repair") ? "hunt-format-repair"
+        : brief.includes("Stage: finish") ? "finish" : brief.includes("Stage: hunt") ? "hunt" : brief.includes("Stage: verify") ? "verify" : brief.includes("review-entry") ? "entry" : ""
       if (!key) return undefined
+      const lens = /lens ([^,]+)/.exec(brief)?.[1]
+      if ((key === "hunt" || key === "hunt-format-repair") && lens === "tests" && format !== "valid") {
+        const response = key === "hunt-format-repair" && format === "repaired"
+          ? fenced("review-lens", { lens, candidates: [], observations: [], hunks: [], items: [] })
+          : '```review-lens\n{"lens":"tests","candidates":[],"observations":[],"hunks":[],"items":[]\n```'
+        return turn(sessionID, key, response)
+      }
+      if (key === "hunt" && emptyFindings)
+        return turn(sessionID, key, fenced("review-lens", { lens, candidates: [], observations: [], hunks: [], items: [] }))
+      if (key === "finish" && format === "invalid-empty")
+        return turn(sessionID, key, "Blocked: the tests hunt record remains invalid after one native format repair; no verdict or receipt.")
       const text = key === "entry" ? eligibleEntry() : key === "hunt" ? lensReturn(brief) : key === "verify" ? verifierReturn(brief) : "recorded"
       return turn(sessionID, key, text)
     }
@@ -362,9 +377,15 @@ test("a Standard finish refuses a forged finding and publishes the host-confirme
     }).onConflictDoNothing().run().pipe(Effect.orDie, Effect.asVoid)
     child.resume = (id) => Effect.gen(function* () {
       const prompt = briefsBySession.get(id) ?? prompts.at(-1) ?? ""
-      const stage = prompt.includes("Stage: finish") ? "finish" : prompt.includes("Stage: hunt") ? "hunt" : prompt.includes("Stage: verify") ? "verify" : "other"
+      const stage = prompt.includes("Stage: hunt format repair") ? "repair"
+        : prompt.includes("Stage: finish") ? "finish" : prompt.includes("Stage: hunt") ? "hunt" : prompt.includes("Stage: verify") ? "verify" : "other"
       stages.push(stage)
+      if (stage === "repair") {
+        repairSessions.push(id)
+        return
+      }
       if (stage === "hunt") {
+        if (emptyFindings) return
         const lens = /Stage: hunt, lens ([^,]+)/.exec(prompt)?.[1]
         if (lens !== LOGIC_LENS) return
         if (!held.validationRecordID) return yield* Effect.die("reach-blocker: fixture order, host validation id empty")
@@ -390,10 +411,10 @@ test("a Standard finish refuses a forged finding and publishes the host-confirme
         id: string; path: string; line: number; endLine?: number; severity: string; class: string; node: string; lens: string; rule: string; trigger: string; rungs: string[]; evidence: { kind: string; path: string; startLine: number; endLine: number }
       }[]
       const hostFinding = confirmed.find((item) => item.severity === "P1" && item.path === "docs/export.md")
-      if (!hostFinding) return yield* Effect.die(`reach-blocker: host confirmed list has no P1 on docs/export.md. stages=${stages.join(",")} confirmed=${JSON.stringify(confirmed)}`)
+      if (!hostFinding && !emptyFindings) return yield* Effect.die(`reach-blocker: host confirmed list has no P1 on docs/export.md. stages=${stages.join(",")} confirmed=${JSON.stringify(confirmed)}`)
       recordHits += 1
       const outcomes = JSON.parse(prompt.slice(prompt.indexOf(HOST_OUTCOMES) + HOST_OUTCOMES.length).split("\n")[0] ?? "null")
-      if (!Array.isArray(outcomes) || outcomes.length === 0) return yield* Effect.die("reach-blocker: host outcomes omitted the planted item")
+      if (!Array.isArray(outcomes) || (!emptyFindings && outcomes.length === 0)) return yield* Effect.die("reach-blocker: host outcomes omitted the planted item")
       const facts = JSON.parse(prompt.slice(prompt.indexOf(HOST_FACTS) + HOST_FACTS.length).split("\n")[0] ?? "") as { blockers: { kind: string }[] }
       if (facts.blockers.length > 0)
         return yield* Effect.die(`reach-blocker: finish is checks-blocked, so publication is not the gate under test: ${JSON.stringify(facts.blockers)}`)
@@ -401,7 +422,7 @@ test("a Standard finish refuses a forged finding and publishes the host-confirme
       const routingDigest = line(prompt, "routingDigest: ")
       const catalogDigest = line(prompt, "catalogDigest: ")
       if (!method || !routingDigest || !catalogDigest) return yield* Effect.die("finish brief has no host method or digests")
-      const finding = {
+      const finding = hostFinding && {
         id: hostFinding.id, path: hostFinding.path, line: hostFinding.line,
         ...(hostFinding.endLine === undefined ? {} : { endLine: hostFinding.endLine }),
         message: "The export claim is not held.", severity: hostFinding.severity, confidence: "high" as const,
@@ -418,8 +439,29 @@ test("a Standard finish refuses a forged finding and publishes the host-confirme
       const precision = (yield* rows("review.precision%")).length
       expect(events).toBe(0)
       expect(precision).toBe(0)
+      if (emptyFindings) {
+        expect(confirmed).toEqual([])
+        const attempted = yield* call("lucy", "maestro_record_review", { ...base, verdict: "APPROVE", findings: [] }, id)
+        if (format === "repaired") {
+          expect(attempted.text.startsWith("APPROVE:")).toBe(true)
+          expect((yield* rows("maestro.review%")).length).toBe(1)
+          return
+        }
+        expect(prompt).toContain("preserves every host check blocker")
+        expect(prompt).toContain("then end this turn without calling maestro_record_review")
+        expect(attempted.text).toContain("review-coverage-incomplete")
+        expect((yield* rows("maestro.review%")).length).toBe(0)
+        for (const verdict of ["FIX_FIRST", "REJECT"]) {
+          const unsupported = yield* call("lucy", "maestro_record_review", { ...base, verdict, findings: [] }, id)
+          expect(unsupported.text).toContain("findings-required")
+          expect((yield* rows("maestro.review%")).length).toBe(0)
+        }
+        expect((yield* rows("review.precision%")).length).toBe(0)
+        return
+      }
+      if (!finding) return yield* Effect.die("expected the independently confirmed finding")
       const empty = yield* call("lucy", "maestro_record_review", { ...base, verdict: "APPROVE", findings: [] }, id)
-      expect(empty.text).toContain("unverified-finding")
+      expect(empty.text).toContain(format === "invalid" ? "review-coverage-incomplete" : "unverified-finding")
       expect((yield* rows("maestro.review%")).length).toBe(0)
       expect((yield* rows("review.precision%")).length).toBe(0)
       for (const changed of [
@@ -464,8 +506,10 @@ test("a Standard finish refuses a forged finding and publishes the host-confirme
     })
     if (recordHits === 0)
       return yield* Effect.die(`callback never reached the record branch. stages=${stages.join(",") || "none"} result=${reviewed.text.slice(0, 240)}`)
-    expect(recordHits).toBeGreaterThan(0)
-    expect(reviewed.text.startsWith("FIX_FIRST:")).toBe(true)
+    expect(recordHits).toBe(1)
+    expect(repairSessions).toHaveLength(format === "valid" ? 0 : 1)
+    expect(reviewed.text.startsWith(format === "repaired" ? "APPROVE:" : format === "invalid-empty" ? "LUCY_NO_RECEIPT:" : "FIX_FIRST:")).toBe(true)
+    if (format === "invalid-empty") expect(reviewed.text).toContain("no verdict or receipt")
   }).pipe(Effect.provide(host), Effect.ensuring(Effect.sync(() => { scripted.messages = () => undefined })))))
 
 test("a Quick finish refuses a fabricated quote and publishes an in-range P1", () =>

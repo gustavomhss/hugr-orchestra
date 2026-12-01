@@ -64,6 +64,8 @@ export type Context = {
   readonly routing: ReviewRouting.Record
   readonly tier: Tier
   readonly intent: Intent
+  /** Original validated card for governed reviews; the entry's summary is not the only evidence locator. */
+  readonly workCard?: string
   readonly report: boolean
   readonly analysis: ReviewFanoutV2.Analysis
   readonly verifierModel: "same" | "distinct"
@@ -152,6 +154,7 @@ export function run(context: Context, request: Request): Effect.Effect<Batch, To
         "Verification ends with the required verifier record once every supplied candidate is confirmed with evidence, refuted, or recorded as an unresolved question with its reason. Use only the offered proof options; do not continue hunting after those candidates are settled."),
       DATA_RULE,
       ReviewFanoutSupportV2.data("intent and acceptance", JSON.stringify(context.intent)),
+      ...(context.workCard === undefined ? [] : [ReviewFanoutSupportV2.data("validated work card", JSON.stringify(context.workCard).replaceAll("<", "\\u003c"))]),
       ...(request.kind === "variant" ? [ReviewFanoutSupportV2.data("seed rule", JSON.stringify(request.rule))] : []),
       ReviewFanoutSupportV2.data("candidates", JSON.stringify(candidates)),
       ...(context.report && request.kind === "ordinary" ? [ReviewFanoutSupportV2.data("analyzer evidence", JSON.stringify(analyzerEvidence))] : []),

@@ -338,6 +338,7 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
   }
   const verify = (request: ReviewFanoutVerificationV2.Request, routing: ReviewRouting.Record, intent: ReviewFanoutVerificationV2.Intent) =>
     ReviewFanoutVerificationV2.run({ catalog, routing, tier, intent, report, analysis, verifierModel: input.verifierModel,
+      ...(standalone ? {} : { workCard: input.facts.workCard }),
       reviewed: input.reviewed, ...(port.scopedProbe ? { scopedProbe: port.scopedProbe } : {}), teamStack, auditNodes, allowedNodes: (nodes) => allowedNodes(nodes, routing),
       tools: stageTools(input.stages.verifier), toolCalls: standalone ? tier.budget.toolCallsPerSession : null,
       create: port.create, run: runStage, region: port.region,
@@ -408,6 +409,8 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
         ...body,
         ...ReviewFanoutSupportV2.completion(leadScope, entryBlocker
           ? "Entry is incomplete. Return the named blocker and required blocked card; do not fabricate a verdict or receipt."
+          : sessionRecord.deviations.some((item) => item.stage === "hunt" && item.kind === "stage-return")
+            ? "A hunt record remains invalid after its one native format repair, so coverage is incomplete and APPROVE is unavailable. If the host confirmed a blocking P0 or P1 finding and every required check and recording gate permits a negative verdict, record FIX_FIRST or REJECT under the unchanged record contract. Otherwise return a blocked card that preserves every host check blocker and adds a hunt-stage-return coverage blocker, omit the verdict, then end this turn without calling maestro_record_review. Do not hunt again, invent a finding, waive a check, or keep retrying a verdict that cannot be recorded; the host will return LUCY_NO_RECEIPT."
           : "Finish after consolidating the admitted controls, coverage and confirmed findings: call maestro_record_review with APPROVE, FIX_FIRST or REJECT under the supplied record contract, and verify that it accepted the durable record. Prose or an exhausted counter does not replace that record. Do not reopen completed coverage without new evidence."),
         ...(report ? [`Scope: ${JSON.stringify(input.facts.scope)}`, "The report must omit the verdict property. Return no governed receipt or record call."] : []),
         `reviewMethodVersion: ${method}`,
@@ -544,6 +547,7 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
           ...ReviewFanoutSupportV2.rules(input),
           DATA_RULE,
           sheet,
+          ...(standalone ? [] : [ReviewFanoutSupportV2.data("validated work card", JSON.stringify(input.facts.workCard).replaceAll("<", "\\u003c"))]),
           ReviewFanoutSupportV2.data(
             `analyzer items for ${job.lens.id} (${shown.length} shown, ${analysis.retained.unread[job.lens.id] ?? 0} more retained; page them with review_analyze)`,
             JSON.stringify(shown),
@@ -554,7 +558,16 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
           ReviewResultV2.stageReply(TAGS.lens, ReviewResultV2.LensReturn),
         ].join("\n\n")
         const reply = yield* runStage(child, brief, { key: "hunt", finish: false })
-        const parsed = ReviewResultV2.parseLens(ReviewFanoutSupportV2.block(reply, TAGS.lens))
+        const first = ReviewResultV2.parseLens(ReviewFanoutSupportV2.block(reply, TAGS.lens))
+        // One native formatting turn, in the same scoped Session; no new hunt or host coercion of its evidence.
+        const parsed = first ?? (standalone ? undefined : ReviewResultV2.parseLens(ReviewFanoutSupportV2.block(yield* runStage(child, [
+          `Stage: hunt format repair, lens ${job.lens.id}, slice ${job.slice.id}.`,
+          "Your previous hunt record did not decode as the required JSON and schema. This is your one opportunity to correct its format, not a new hunt. Preserve the candidates, claims, evidence and coverage you already examined; do not investigate further, add findings, reread sources or run probes.",
+          "Return exactly one review-lens block matching the schema below. Escape JSON strings correctly. Omit an optional field when no value is present; null is not an absent optional field. Do not invent a source fingerprint or other content to fill a missing field.",
+          DATA_RULE,
+          ReviewFanoutSupportV2.data("previous hunt reply", JSON.stringify(reply).replaceAll("<", "\\u003c")),
+          ReviewResultV2.stageReply(TAGS.lens, ReviewResultV2.LensReturn),
+        ].join("\n\n"), { key: "hunt-format-repair", finish: false }), TAGS.lens)))
         const bounded = parsed && authority ? ReviewFanoutSupportV2.scopeLens(parsed, authority) : undefined
         const returned = bounded?.value ?? parsed
         const result = returned ? ReviewResultV2.capLens(returned, tier.budget.candidatesPerLens, child) : undefined
@@ -570,7 +583,10 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
             ...(bounded?.removed ? [ReviewFanoutSupportV2.deviation("hunt", "source-outside-scope", `${bounded.removed} model source locations were outside the captured file authority`, child)] : []),
             ...scoped,
             ...(boundSources.invalid.length ? [ReviewFanoutSupportV2.deviation("hunt", "source-unbound", `claimed source not delivered to ${job.lens.id}: ${boundSources.invalid.join(", ")}`, child)] : []),
-            ...(parsed ? [] : [ReviewFanoutSupportV2.deviation("hunt", "stage-return", `the ${job.lens.id} return did not decode`, child)]),
+            ...(first ? [] : [ReviewFanoutSupportV2.deviation("hunt", parsed ? "stage-return-repaired" : "stage-return",
+              standalone ? `the ${job.lens.id} return did not decode`
+                : parsed ? `the ${job.lens.id} return decoded after one native format repair`
+                : `the ${job.lens.id} return did not decode after one native format repair`, child)]),
           ],
         }
       }),
@@ -695,9 +711,11 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
     dropped: dropped + additional.counts.dropped,
   }
   decisions = ReviewCandidatesV2.outcomeDecisions(settled, overflow)
+  const incomplete = new Set(hunts.filter((hunt) => !hunt.value).map((hunt) => hunt.lens.id))
   const coverage = {
-    examined: [...running.map((lens) => `lens:${lens.id}`), ...hunts.flatMap((hunt) => (hunt.value?.hunks ?? []).map((hunk) => `${hunk.path}:${hunk.startLine}-${hunk.endLine}`))],
-    notExamined: [...notRun, ...additional.notExamined],
+    examined: [...running.filter((lens) => !incomplete.has(lens.id)).map((lens) => `lens:${lens.id}`), ...hunts.flatMap((hunt) => (hunt.value?.hunks ?? []).map((hunk) => `${hunk.path}:${hunk.startLine}-${hunk.endLine}`))],
+    notExamined: [...notRun, ...[...incomplete].map((lens) => ({ item: `lens:${lens}`,
+      reason: standalone ? "stage-return: invalid hunt record" : "stage-return: invalid after one native format repair" })), ...additional.notExamined],
     unread: running.map((lens) => ({ lens: lens.id, count: unreadOf(lens.id) })),
   }
   const confirmedForReceipt = confirmed.map((item) => ({
