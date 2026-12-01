@@ -1,4 +1,4 @@
-import type { AtlasSnapshot } from "../../../../modules/atlas/boundary/src/generated/surface.js"
+import type { AtlasSnapshot } from "@orchestra/atlas-boundary/surface"
 
 export type LayoutRect = { x: number; y: number; width: number; height: number }
 export type LayoutLane = "consumers" | "inside" | "dependencies"

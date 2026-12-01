@@ -396,6 +396,7 @@
       },
       "devDependencies": {
         "@happy-dom/global-registrator": "20.12.0",
+        "@orchestra/atlas-boundary": "workspace:*",
         "@orchestra/protocol": "workspace:*",
         "@orchestra/script": "workspace:*",
         "@orchestra/server": "workspace:*",

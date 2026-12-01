@@ -7,7 +7,7 @@ import { join } from "node:path"
 import { performance } from "node:perf_hooks"
 import { fileURLToPath } from "node:url"
 import { expect, type Page, type TestInfo } from "@playwright/test"
-import type { AtlasSnapshot } from "../../../../modules/atlas/boundary/src/generated/surface.js"
+import type { AtlasSnapshot } from "@orchestra/atlas-boundary/surface"
 import type { LayoutInput, LayoutReceipt, LayoutResult, LayoutScene } from "./atlas-v2-layout.types"
 
 /** Call once with the native map and selection ready at 1440/light. The product page is read-only. */
