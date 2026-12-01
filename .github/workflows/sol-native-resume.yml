@@ -493,6 +493,7 @@ jobs:
           test -z "$(git -C "$root/runtime" status --porcelain --untracked-files=all)"
 
       - name: Prepare and verify the native review analyzers
+        id: analyzers
         shell: bash
         env:
           ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: strict
@@ -573,9 +574,28 @@ jobs:
           console.log(JSON.stringify(report))
           TYPESCRIPT
           cd "$root/runtime"
-          bun -e "$(cat "$root/operator/prepare-review-analyzers.ts")" > "$root/operator/review-analyzer-preflight.log" 2>&1
-          test -s "$root/operator/review-analyzer-preflight.json"
+          if bun -e "$(cat "$root/operator/prepare-review-analyzers.ts")" > "$root/operator/review-analyzer-preflight.log" 2>&1; then
+            test -s "$root/operator/review-analyzer-preflight.json" || {
+              cat "$root/operator/review-analyzer-preflight.log" >&2
+              echo 'Analyzer preflight did not produce its verified readback.' >&2
+              exit 1
+            }
+          else
+            cat "$root/operator/review-analyzer-preflight.log" >&2
+            exit 1
+          fi
           # The actual review locators have passed before any provider turn is admitted.
+
+      - name: Preserve native analyzer preparation evidence
+        if: always() && steps.analyzers.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sol-native-analyzer-preflight-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/sol-native-recovery/operator/review-analyzer-preflight.log
+            ${{ runner.temp }}/sol-native-recovery/operator/review-analyzer-preflight.json
+          retention-days: 30
+          if-no-files-found: error
 
       - name: Restore and validate the private recovered checkpoint
         id: restore
