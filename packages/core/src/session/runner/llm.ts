@@ -185,7 +185,7 @@ const layer = Layer.effect(
       const systemContextForTurn = loadSystemContext(session.id, agent, host?.id === "claude-code")
       const initialized = yield* SessionContextEpoch.initialize(db, systemContextForTurn, session.id)
       const toolFibers = yield* FiberSet.make<void, ToolOutputStore.Error>()
-      let needsContinuation = false
+      let needsToolContinuation = false
       let currentStep = step
       let promoted = 0
       if (promotion) {
@@ -510,7 +510,7 @@ const layer = Layer.effect(
               )
               return
             }
-            needsContinuation = true
+            needsToolContinuation = true
             const assistantMessageID = yield* publisher.assistantMessageID(event.id)
             yield* Effect.uninterruptibleMask((restore) =>
               restore(settle(event, assistantMessageID, toolMaterialization)
@@ -536,7 +536,7 @@ const layer = Layer.effect(
       return yield* Effect.uninterruptibleMask((restore) =>
         Effect.gen(function* () {
           const stream = yield* restore(providerStream).pipe(Effect.exit)
-          if (liveSteers.size > 0) needsContinuation = true
+          const needsContinuation = needsToolContinuation || liveSteers.size > 0
           const failure =
             stream._tag === "Failure" ? Option.getOrUndefined(Cause.findErrorOption(stream.cause)) : undefined
           if (
@@ -622,10 +622,15 @@ const layer = Layer.effect(
           if (stream._tag === "Failure") return yield* Effect.failCause(stream.cause)
           if (settled._tag === "Failure" && Cause.hasInterrupts(settled.cause))
             return yield* Effect.failCause(settled.cause)
+          const succeeded = settled._tag === "Success" && !!stepSettlement && !publisher.hasProviderError() &&
+            !["unknown", "error", "content-filter"].includes(stepSettlement.finish)
+          // Local tools finish a provider step, not the workflow work package. Let the same worker read their
+          // durable results before grading its final reply; an invalid step must still hold rather than retry.
+          if (workflow && succeeded && needsToolContinuation)
+            return { type: "provider-turn" as const, needsContinuation: true, step: currentStep }
           const workflowContinues = workflow ? yield* RelayWorkflowSession.settle({
             current: workflow, assistantMessageID: yield* publisher.startAssistant(),
-            succeeded: settled._tag === "Success" && !!stepSettlement && !publisher.hasProviderError() &&
-              !["unknown", "error", "content-filter"].includes(stepSettlement.finish),
+            succeeded: succeeded && stepSettlement?.finish !== "tool-calls",
           }).pipe(Effect.provide(workflowContext), Effect.orDie) : false
           return {
             type: "provider-turn" as const,
