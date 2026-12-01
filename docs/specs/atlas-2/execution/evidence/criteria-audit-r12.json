@@ -7,7 +7,7 @@
   "sourceTree": "77a907289aa178c56d5bda48e105766db94467fc",
   "productSource": "915147eca83465d7168913b249b9e9298235fc9b",
   "unchangedProductSource": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
-  "status": "DECLARED_TECHNICAL_PROFILE_RETAINED_R12_E2E_TYPES_PASS_WHOLE_DEBUG_ARCHIVE_REVIEW_BLOCKED",
+  "status": "DECLARED_TECHNICAL_PROFILE_RETAINED_R12_E2E_TYPES_PASS_WHOLE_DEBUG_ARCHIVE_CONTENT_PENDING",
   "campaignAcceptance": "NOT_GRANTED",
   "scope": "Focused continuation of the complete R10 audit. R11/R12 change only the separate whole-checkout harness, preserving native/product/visual/declared-budget scopes by exact Git identities and corpus hashes. R12 E2E types passed on their own snapshot. Ordinary whole-checkout attempt1 is incomplete. Same-snapshot debug attempt2 has a failed test step while the job remains in_progress/Complete job at the recorded observation; analysis is blocked on the already-downloaded archive, whose contents/hash have not been inspected. No human or whole-checkout acceptance is granted.",
   "historicalAudit": {
@@ -415,7 +415,7 @@
     },
     "activeDiagnostic": {
       "kind": "RUNNER_DEBUG_DIAGNOSTIC",
-      "status": "REVIEW_BLOCKED_ARCHIVE_NOT_ACCESSIBLE",
+      "status": "RECEIVED_ARCHIVE_EMPTY_DIAGNOSTIC_CONTENT_PENDING",
       "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
       "source": "915147eca83465d7168913b249b9e9298235fc9b",
       "snapshot": "8def97f5695c8a874406aa2174d51b13e6be1cc8",
@@ -431,15 +431,14 @@
       "workflowChange": false,
       "budgetChange": false,
       "result": "NOT_CERTIFIED",
-      "evidence": "r12-runner-debug-results.json",
+      "evidence": "r12-debug-archive-recovery.json",
       "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46684565340/attempts/2",
       "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46684565340/job/142783736996",
-      "limit": "As of the explicit provider observation, the test step failed but the job remained in_progress in Complete job. UI-reported diagnostic upload and browser download do not prove archive contents or hash. Cause remains UNKNOWN; debug execution cannot certify benchmark timings.",
-      "jobStatus": "in_progress",
-      "jobConclusion": null,
-      "jobTerminal": false,
-      "currentJobStep": "Complete job",
-      "lastProviderObservationAt": "2026-12-01T16:31:57.701Z",
+      "limit": "The final provider cancellation is a confirmed job timeout; its 45m0s annotation does not explain the earlier SIGTERM/143 in the failed test step. The original attachment is a valid empty ZIP with no run/job binding in its contents. The fresh post-completion download remains uninspected. No full runner shutdown chain, OS child creation or benchmark qualification is established.",
+      "jobStatus": "completed",
+      "jobConclusion": "cancelled",
+      "jobTerminal": true,
+      "lastProviderObservationAt": "2026-12-01T20:30:38.887Z",
       "testStepConclusion": "failure",
       "testStepCompletedAt": "2026-12-01T16:13:33Z",
       "playwrightEvidenceUploadConclusion": "skipped",
@@ -454,24 +453,59 @@
         "exitCode": 143,
         "nativeProcessReceiptRecovered": false,
         "fullDebugLogRead": false,
-        "scope": "Only the browser-rendered excerpt was inspected; no full debug log or archive content claim."
+        "scope": "Only the browser-rendered excerpt was inspected; the original attached ZIP contains no logs and the fresh download remains uninspected.",
+        "osChildSpawnVerified": false
       },
       "runnerDiagnosticUpload": {
         "reportedCompleteByUI": true,
         "reportedScope": "Worker and runner diagnostic upload inside Complete job",
-        "archiveContentsVerified": false
+        "archiveContentsVerified": false,
+        "limit": "The UI upload report did not establish retained diagnostic content in the attached archive."
       },
       "archive": {
         "fileName": "logs_126263201817.zip",
-        "downloadStatus": "BROWSER_DOWNLOAD_COMPLETE",
-        "location": "User browser Downloads",
-        "accessibleToLinuxExecutor": false,
-        "contentsInspected": false,
-        "sha256": null,
-        "accessLimit": "No accessible permitted host-file read is available. Desktop Commander remains excluded; the archive has not been opened through another route."
+        "downloadStatus": "ATTACHED_AND_INSPECTED",
+        "accessibleToLinuxExecutor": true,
+        "contentsInspected": true,
+        "status": "VALID_EMPTY_ZIP_NO_DIAGNOSTICS",
+        "bytes": 22,
+        "entryCount": 0,
+        "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+        "runBindingRecoveredFromContents": false
       },
-      "nextAction": "Provide the already-downloaded logs_126263201817.zip archive to this session, then inspect its contents and hash before any further CI rerun. This is a missing evidence input, not a new permission request."
-    }
+      "nextAction": "Attach the NEW post-completion download logs_126263201817 (1).zip, then inspect its contents, size, hash and available run/job bindings before any further CI rerun. The original attachment was inspected and is a valid empty ZIP; this is a missing evidence input, not a new permission request.",
+      "historicalEvidence": "r12-runner-debug-results.json",
+      "independentArchiveReview": "r12-debug-archive-independent-review.json",
+      "jobCompletedAt": "2026-12-01T17:00:55Z",
+      "runStatus": "completed",
+      "runConclusion": "cancelled",
+      "runUpdatedAt": "2026-12-01T17:01:15Z",
+      "terminalReason": "FINAL_PROVIDER_JOB_TIMEOUT_CONFIRMED",
+      "providerAnnotation": "The job has exceeded the maximum execution time of 45m0s",
+      "earlyTerminationStatus": "EARLY_SIGTERM_CAUSE_UNKNOWN",
+      "causeScope": "Earlier SIGTERM only; final provider cancellation is explained separately.",
+      "finalStepPayload": {
+        "name": "Complete job",
+        "status": "in_progress",
+        "conclusion": null,
+        "completedAt": null,
+        "limit": "Retained final step payload; the job and run are terminal."
+      },
+      "freshArchive": {
+        "fileName": "logs_126263201817 (1).zip",
+        "downloadStatus": "BROWSER_DOWNLOAD_REPORTED_AFTER_JOB_COMPLETION",
+        "contentsInspected": false,
+        "bytes": null,
+        "sha256": null,
+        "accessLimit": "Browser URL/security policy blocked internal Downloads-page inspection; no workaround attempted."
+      },
+      "cleanupJob": {
+        "jobId": 142823739953,
+        "conclusion": "success",
+        "completedAt": "2026-12-01T17:01:14Z"
+      }
+    },
+    "causeScope": "Ordinary attempts and the earlier SIGTERM in diagnostic attempt2; final diagnostic job cancellation has a confirmed provider timeout."
   },
   "humanFinding": {
     "gate": "AT2-UX-FIND",
@@ -499,8 +533,8 @@
   "remainingConcreteWork": [
     {
       "kind": "DIAGNOSTIC_EVIDENCE_INPUT",
-      "item": "Provide the already-downloaded logs_126263201817.zip archive to this session, then inspect its contents and hash before any further CI rerun. This is a missing evidence input, not a new permission request.",
-      "currentResult": "REVIEW_BLOCKED_ARCHIVE_NOT_ACCESSIBLE",
+      "item": "Attach the NEW post-completion download logs_126263201817 (1).zip, then inspect its contents, size, hash and available run/job bindings before any further CI rerun. The original attachment was inspected and is a valid empty ZIP; this is a missing evidence input, not a new permission request.",
+      "currentResult": "RECEIVED_ARCHIVE_EMPTY_DIAGNOSTIC_CONTENT_PENDING",
       "wholeCheckoutQualification": "INCOMPLETE"
     },
     {
@@ -521,6 +555,7 @@
     "A successful debug attempt would still be diagnostic evidence and would not certify benchmark timings.",
     "No thresholds, corpus, sample counts, repeats, time limits, accepted BASE criteria or human gate were changed."
   ],
-  "updatedAt": "2026-12-01T16:34:33.309716+00:00",
-  "finalStaticVerificationRecord": "r12-final-static-review.json"
+  "updatedAt": "2026-12-01T20:30:38.887Z",
+  "finalStaticVerificationRecord": "r12-final-static-review.json",
+  "debugRecoveryStaticVerificationRecord": "r12-debug-recovery-static-review.json"
 }

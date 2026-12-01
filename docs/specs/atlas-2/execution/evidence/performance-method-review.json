@@ -263,7 +263,7 @@
         "limit": "Entry to the real AppProcess.run observer is observed; OS child creation/PID, process completion, index completion and shutdown initiator are not established."
       }
     ],
-    "wholeCheckoutLimit": "The ordinary R2, C22, R4, R11 and R12 attempt1 runs remain incomplete, without recovered complete measurements or C01-C06/C05 preparation evidence. R12 attempt1 observes successful package resolution and entry to the actual process-run effect; it does not establish OS child creation or the shutdown initiator. Diagnostic attempt2 has a failed Run tests step and SIGTERM143 in a browser excerpt, while its job remained in_progress/Complete job as of 2026-12-01T16:31:57.701Z. UI reports worker/runner diagnostic upload complete and the browser downloaded logs_126263201817.zip, but the archive is inaccessible to the executor and its contents/hash have not been inspected. Obtain that existing archive before any further rerun; DIAGNOSTIC_ONLY_NOT_CERTIFIED remains in force.",
+    "wholeCheckoutLimit": "The ordinary R2, C22, R4, R11 and R12 attempt1 runs remain incomplete, without recovered complete measurements or C01-C06/C05 preparation evidence. R12 attempt1 observes successful package resolution and entry to the actual process-run effect; it does not establish OS child creation or the shutdown initiator. Diagnostic attempt2 is completed/cancelled at 2026-12-01T17:00:55Z; the official annotation confirms the final 45-minute job timeout but does not explain the earlier SIGTERM/143. The original attached logs_126263201817.zip is a valid 22-byte ZIP with zero entries. The fresh post-completion logs_126263201817 (1).zip remains uninspected and must be supplied before any further rerun. DIAGNOSTIC_ONLY_NOT_CERTIFIED remains in force.",
     "methodHashesUnchangedAcrossFourRounds": true,
     "networkRequestLimit": "Successful R4/R5/R8 artifacts retain the receipt-selected marks and Paints, not a complete raw browser or network timeline. Do not invent request timing, an independently replayed earliest-Paint search or causal gains.",
     "methodHashesUnchangedForR5AndR8": true,
@@ -309,12 +309,12 @@
       ],
       "interpretation": "The CPU model string matches across these two runs, but changed source bytes and independent runner observations do not isolate a causal code benefit. R4 used a different CPU model; no gain is attributed exclusively to code."
     },
-    "currentAssessmentAt": "2026-12-01T16:34:33.309716+00:00",
+    "currentAssessmentAt": "2026-12-01T20:30:38.887Z",
     "currentSource": "915147eca83465d7168913b249b9e9298235fc9b",
     "historicalR8ProductDelta": "Final R8 runtime includes the historical consumer corrections and explicit accessible filter name. This performance receipt qualifies that source/profile only; visual and type gates have their own results.",
     "wholeCheckoutDiagnostic": {
       "kind": "RUNNER_DEBUG_DIAGNOSTIC",
-      "status": "REVIEW_BLOCKED_ARCHIVE_NOT_ACCESSIBLE",
+      "status": "RECEIVED_ARCHIVE_EMPTY_DIAGNOSTIC_CONTENT_PENDING",
       "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
       "source": "915147eca83465d7168913b249b9e9298235fc9b",
       "snapshot": "8def97f5695c8a874406aa2174d51b13e6be1cc8",
@@ -330,15 +330,14 @@
       "workflowChange": false,
       "budgetChange": false,
       "result": "NOT_CERTIFIED",
-      "evidence": "r12-runner-debug-results.json",
+      "evidence": "r12-debug-archive-recovery.json",
       "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46684565340/attempts/2",
       "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46684565340/job/142783736996",
-      "limit": "As of the explicit provider observation, the test step failed but the job remained in_progress in Complete job. UI-reported diagnostic upload and browser download do not prove archive contents or hash. Cause remains UNKNOWN; debug execution cannot certify benchmark timings.",
-      "jobStatus": "in_progress",
-      "jobConclusion": null,
-      "jobTerminal": false,
-      "currentJobStep": "Complete job",
-      "lastProviderObservationAt": "2026-12-01T16:31:57.701Z",
+      "limit": "The final provider cancellation is a confirmed job timeout; its 45m0s annotation does not explain the earlier SIGTERM/143 in the failed test step. The original attachment is a valid empty ZIP with no run/job binding in its contents. The fresh post-completion download remains uninspected. No full runner shutdown chain, OS child creation or benchmark qualification is established.",
+      "jobStatus": "completed",
+      "jobConclusion": "cancelled",
+      "jobTerminal": true,
+      "lastProviderObservationAt": "2026-12-01T20:30:38.887Z",
       "testStepConclusion": "failure",
       "testStepCompletedAt": "2026-12-01T16:13:33Z",
       "playwrightEvidenceUploadConclusion": "skipped",
@@ -353,23 +352,57 @@
         "exitCode": 143,
         "nativeProcessReceiptRecovered": false,
         "fullDebugLogRead": false,
-        "scope": "Only the browser-rendered excerpt was inspected; no full debug log or archive content claim."
+        "scope": "Only the browser-rendered excerpt was inspected; the original attached ZIP contains no logs and the fresh download remains uninspected.",
+        "osChildSpawnVerified": false
       },
       "runnerDiagnosticUpload": {
         "reportedCompleteByUI": true,
         "reportedScope": "Worker and runner diagnostic upload inside Complete job",
-        "archiveContentsVerified": false
+        "archiveContentsVerified": false,
+        "limit": "The UI upload report did not establish retained diagnostic content in the attached archive."
       },
       "archive": {
         "fileName": "logs_126263201817.zip",
-        "downloadStatus": "BROWSER_DOWNLOAD_COMPLETE",
-        "location": "User browser Downloads",
-        "accessibleToLinuxExecutor": false,
-        "contentsInspected": false,
-        "sha256": null,
-        "accessLimit": "No accessible permitted host-file read is available. Desktop Commander remains excluded; the archive has not been opened through another route."
+        "downloadStatus": "ATTACHED_AND_INSPECTED",
+        "accessibleToLinuxExecutor": true,
+        "contentsInspected": true,
+        "status": "VALID_EMPTY_ZIP_NO_DIAGNOSTICS",
+        "bytes": 22,
+        "entryCount": 0,
+        "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+        "runBindingRecoveredFromContents": false
       },
-      "nextAction": "Provide the already-downloaded logs_126263201817.zip archive to this session, then inspect its contents and hash before any further CI rerun. This is a missing evidence input, not a new permission request."
+      "nextAction": "Attach the NEW post-completion download logs_126263201817 (1).zip, then inspect its contents, size, hash and available run/job bindings before any further CI rerun. The original attachment was inspected and is a valid empty ZIP; this is a missing evidence input, not a new permission request.",
+      "historicalEvidence": "r12-runner-debug-results.json",
+      "independentArchiveReview": "r12-debug-archive-independent-review.json",
+      "jobCompletedAt": "2026-12-01T17:00:55Z",
+      "runStatus": "completed",
+      "runConclusion": "cancelled",
+      "runUpdatedAt": "2026-12-01T17:01:15Z",
+      "terminalReason": "FINAL_PROVIDER_JOB_TIMEOUT_CONFIRMED",
+      "providerAnnotation": "The job has exceeded the maximum execution time of 45m0s",
+      "earlyTerminationStatus": "EARLY_SIGTERM_CAUSE_UNKNOWN",
+      "causeScope": "Earlier SIGTERM only; final provider cancellation is explained separately.",
+      "finalStepPayload": {
+        "name": "Complete job",
+        "status": "in_progress",
+        "conclusion": null,
+        "completedAt": null,
+        "limit": "Retained final step payload; the job and run are terminal."
+      },
+      "freshArchive": {
+        "fileName": "logs_126263201817 (1).zip",
+        "downloadStatus": "BROWSER_DOWNLOAD_REPORTED_AFTER_JOB_COMPLETION",
+        "contentsInspected": false,
+        "bytes": null,
+        "sha256": null,
+        "accessLimit": "Browser URL/security policy blocked internal Downloads-page inspection; no workaround attempted."
+      },
+      "cleanupJob": {
+        "jobId": 142823739953,
+        "conclusion": "success",
+        "completedAt": "2026-12-01T17:01:14Z"
+      }
     },
     "wholeCheckoutProtocol": {
       "reference": "performance-protocol.json",
@@ -402,6 +435,6 @@
       "measurementsRemainAttributedTo": "R8"
     }
   },
-  "updatedAt": "2026-12-01T16:34:33.309716+00:00",
+  "updatedAt": "2026-12-01T20:30:38.887Z",
   "continuationReviewer": "/root/ux_ready_review"
 }

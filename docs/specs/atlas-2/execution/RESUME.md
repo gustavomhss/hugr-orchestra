@@ -9,9 +9,10 @@ produto/teste é `915147eca83465d7168913b249b9e9298235fc9b` (árvore `77a907289a
 Os commits posteriores que apenas registram evidências não alteram esses bytes.
 A qualificação técnica do perfil declarado permanece válida por identidade das fontes.
 R11/R12 alteram somente o harness do experimento com checkout completo. A campanha
-continua **IN_PROGRESS**, sem aceite global. A análise do diagnóstico de runner da
-tentativa 2 de R12 está bloqueada pelo acesso ao ZIP já baixado; o job ainda consta
-em andamento na última observação registrada e não certifica desempenho.
+continua **IN_PROGRESS**, sem aceite global. A tentativa 2 de R12 terminou
+cancelada, com timeout final confirmado pelo provedor. O ZIP original anexado
+foi inspecionado: é válido, mas vazio. Falta o conteúdo do novo download feito
+após a conclusão do job; a causa do SIGTERM anterior continua desconhecida.
 
 ### O que foi implementado
 
@@ -75,29 +76,44 @@ Não foi recuperada a preparação de C01–C06/C05 nem a prova de preservação
 
 A **tentativa 2 de R12** usa o mesmo snapshot
 `8def97f5695c8a874406aa2174d51b13e6be1cc8`, pedido e workflow, com **Enable debug
-logging** ativado na UI do GitHub. Na consulta de **1 de dezembro, 13:31:57 BRT**
-(`2026-12-01T16:31:57.701Z`), o job `142783736996` ainda estava **IN_PROGRESS**
-em **Complete job**. O passo **Run tests** havia falhado às `16:13:33Z`, e o upload
-de evidências Playwright foi ignorado; a API informou zero artefatos.
+logging** ativado na UI do GitHub. O job `142783736996` terminou
+**COMPLETED / CANCELLED** em **1 de dezembro, 14:00:55 BRT**
+(`2026-12-01T17:00:55Z`); o run foi atualizado como concluído/cancelado às
+`17:01:15Z`, após o cleanup `142823739953` terminar com sucesso às `17:01:14Z`.
+A anotação oficial é **“The job has exceeded the maximum execution time of 45m0s”**:
+**FINAL_PROVIDER_JOB_TIMEOUT_CONFIRMED**. O payload final conserva o passo
+**Complete job** como `in_progress`, sem conclusão, mas o job e o run são terminais.
 
+O passo **Run tests** havia falhado às `16:13:33Z`, antes desse cancelamento final.
 O trecho do log exibido no navegador mostra resolução do pacote concluída com
 sucesso em 2.462 ms, seguida de `index-process-start` às `16:11:59.810Z` e
-SIGTERM/143. Nenhum recibo final do processo foi recuperado. Esse trecho não
-constitui leitura do log de debug completo nem identifica a causa do shutdown.
+SIGTERM/143. **EARLY_SIGTERM_CAUSE_UNKNOWN**: o timeout final não estabelece a
+causa dessa interrupção anterior. O marcador não prova criação do processo no
+sistema operacional; nenhum recibo final do processo foi recuperado. O upload de
+evidências Playwright foi ignorado e a API continua informando **zero artefatos**.
 
-A UI informou conclusão do upload dos diagnósticos de worker/runner, e o download
-**`logs_126263201817.zip`** foi concluído na pasta **Downloads do navegador do
-usuário**. O arquivo não está acessível ao executor Linux por uma ferramenta
-permitida; **seu conteúdo e seu hash ainda não foram inspecionados**. O bloqueio
-atual é **REVIEW_BLOCKED_ARCHIVE_NOT_ACCESSIBLE**. O próximo passo é anexar esse
-arquivo já baixado à sessão e inspecioná-lo **antes de qualquer nova execução de CI**.
-Trata-se do insumo de evidência que falta, sem novo pedido de autorização.
+O anexo **`logs_126263201817.zip`** foi acessado e inspecionado: **22 bytes,
+ZIP válido e zero entradas**, com SHA-256
+`8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85`.
+Não contém logs de runner/worker nem metadados que comprovem vínculo ao run/job;
+o nome do arquivo não estabelece esse vínculo. O bloqueio de acesso ao anexo
+original foi resolvido, mas seu conteúdo de diagnóstico está ausente. A causa de
+o ZIP estar vazio não foi estabelecida.
 
-O resultado continua **NOT_CERTIFIED / causa UNKNOWN**, com qualificação
-**DIAGNOSTIC_ONLY_NOT_CERTIFIED**. O passo de testes falho não foi confundido com
-um estado terminal do job; timing de debug não aprova o orçamento.
-[Execução do diagnóstico](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46684565340/attempts/2)
-e [recibo próprio](evidence/r12-runner-debug-results.json).
+Após a conclusão do job, o navegador informou um novo download,
+**`logs_126263201817 (1).zip`**. Seu conteúdo, tamanho e hash permanecem
+**não inspecionados**; o estado do ZIP original não foi atribuído a esse novo arquivo.
+A política de URL/segurança do navegador bloqueou a inspeção da página interna de
+Downloads, sem tentativa de contorno. O próximo insumo é anexar **esse novo arquivo**
+à sessão para conferir conteúdo, hash e vínculos disponíveis **antes de qualquer
+nova execução de CI**. Não há novo pedido de autorização.
+
+A qualificação continua **DIAGNOSTIC_ONLY_NOT_CERTIFIED**, sem medições de
+benchmark recuperadas. O [recibo anterior](evidence/r12-runner-debug-results.json)
+preserva a observação histórica das `16:31:57.701Z`; o estado atual está no
+[recibo de recuperação](evidence/r12-debug-archive-recovery.json) e na
+[revisão independente do anexo](evidence/r12-debug-archive-independent-review.json).
+[Execução do diagnóstico](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46684565340/attempts/2).
 
 O protocolo original permanece **três repetições × 34 amostras por operação × três
 operações**: 102 amostras por operação e 306 no total. Corpus completo, limites
@@ -131,8 +147,9 @@ continuam faltando as cinco sessões reais, com `sessions: []` até a coleta.
 - **Checkout completo:** R2, C22, R11 e a tentativa 1 de R12 terminaram com
   SIGTERM/143; R4 terminou cancelado. Esses resultados continuam **INCOMPLETE**,
   sem conjunto recuperável de medições, corpus/C05 e preservação do store; causa
-  **UNKNOWN**. A tentativa 2 mantém resultado de testes falho, job ainda em andamento
-  na última consulta e análise bloqueada pelo ZIP já baixado, ainda não inspecionado.
+  **UNKNOWN**. A tentativa 2 terminou cancelada com timeout final confirmado; a
+  causa do SIGTERM anterior continua desconhecida. O anexo original é um ZIP vazio
+  inspecionado; falta o conteúdo do novo download feito após a conclusão do job.
 - **UX-FIND:** **zero sessões humanas**. Permanecem cinco pessoas e duas tarefas,
   com ao menos 4/5 sucessos por tarefa em até 240 s sem orientação. O requisito
   técnico de corpus/C05 também continua aberto.
