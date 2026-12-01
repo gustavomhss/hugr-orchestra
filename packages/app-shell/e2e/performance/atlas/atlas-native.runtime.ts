@@ -11,7 +11,7 @@ import {
   rmSync,
   writeFileSync,
 } from "node:fs"
-import { join } from "node:path"
+import { dirname, join } from "node:path"
 import { Effect, Layer, Schema } from "effect"
 import { HttpRouter, HttpServer } from "effect/unstable/http"
 import { AtlasSnapshotResult } from "@orchestra/schema/atlas-screen"
@@ -34,6 +34,23 @@ export interface AtlasNativeReady {
 // A Bun child hosts the actual Core and Server packages. No Core runtime enters Playwright's Node transform.
 // Only the previously absent index output belongs to this fixture; the existing native store is never installed.
 async function serveAtlas(directory: string, receiptPath: string) {
+  const started = performance.now()
+  const progress = (phase: string, detail: Record<string, unknown> = {}) => {
+    const memory = process.memoryUsage()
+    process.stdout.write(
+      `ATLAS_PERFORMANCE_NATIVE_PROGRESS ${JSON.stringify({
+        schemaVersion: 1,
+        phase,
+        at: new Date().toISOString(),
+        elapsedMs: performance.now() - started,
+        rssBytes: memory.rss,
+        heapUsedBytes: memory.heapUsed,
+        availableMemoryBytes: availableMemory(),
+        ...detail,
+      })}\n`,
+    )
+  }
+  progress("preparation-start")
   assert.equal(process.platform, "linux")
   assert.equal(process.env.CI, "true", "This fixture may only write an ephemeral Actions checkout")
   assert.ok(process.env.GITHUB_WORKSPACE && process.env.GITHUB_SHA)
@@ -70,7 +87,11 @@ async function serveAtlas(directory: string, receiptPath: string) {
       "No provider execution or synthetic catalog responses",
     ],
   }
-  const save = () => writeFileSync(receiptPath, JSON.stringify(receipt, null, 2) + "\n")
+  const save = () => {
+    const bytes = JSON.stringify(receipt, null, 2) + "\n"
+    writeFileSync(receiptPath, bytes)
+    return bytes
+  }
   save()
   const shutdown = Promise.withResolvers<void>()
   const abort = new AbortController()
@@ -110,10 +131,16 @@ async function serveAtlas(directory: string, receiptPath: string) {
         assert.equal(plan.version, "0.4.0", "Review the fixed profile if the native indexer pin changes")
         receipt.indexPlan = plan
         save()
+        progress("preparation-complete")
         ownsOutput = true
+        progress("indexing-start", { tool: plan.tool, version: plan.version })
         const result = yield* native.index()
         receipt.indexing = result
         save()
+        progress("indexing-complete", {
+          state: result.state,
+          ...(result.state === "ok" ? { exitCode: result.exitCode, documents: result.documents } : {}),
+        })
         assert.equal(result.state, "ok")
         if (result.state !== "ok") throw new Error("The native index port did not run")
         assert.equal(result.ran, true, JSON.stringify(result))
@@ -126,6 +153,7 @@ async function serveAtlas(directory: string, receiptPath: string) {
       ),
       { signal: abort.signal },
     )
+    progress("store-audit-start")
     assert.deepEqual(storeBytes(directory, true), originalStore, "Indexing changed preexisting native bytes")
     assert.equal(
       git(directory, ["diff", "--binary", "HEAD"]),
@@ -137,7 +165,9 @@ async function serveAtlas(directory: string, receiptPath: string) {
       sha256: digest(readFileSync(output)),
       bytes: lstatSync(output).size,
     }
+    progress("store-audit-complete")
 
+    progress("http-start")
     const { createRoutes } = await import("@orchestra/server/routes")
     const { Credential } = await import("@orchestra/core/credential")
     const { PermissionSaved } = await import("@orchestra/core/permission/saved")
@@ -175,8 +205,10 @@ async function serveAtlas(directory: string, receiptPath: string) {
       await web.dispose()
     }
     const origin = `http://127.0.0.1:${server.port}`
+    progress("http-ready")
     const url = new URL("/api/atlas/snapshot", origin)
     url.searchParams.set("location[directory]", directory)
+    progress("snapshot-start")
     const response = await fetch(url)
     assert.equal(response.status, 200, await response.clone().text())
     const snapshot = Schema.decodeUnknownSync(Schema.Struct({ data: AtlasSnapshotResult }))(await response.json()).data
@@ -186,6 +218,8 @@ async function serveAtlas(directory: string, receiptPath: string) {
     assert.equal(snapshot.readManifest.projectId, indexed.projectId)
     assert.equal(snapshot.readManifest.code?.revision, process.env.GITHUB_SHA)
     assert.equal(snapshot.readManifest.index?.state, "available")
+    progress("snapshot-complete", { manifestId: snapshot.readManifest.manifestId })
+    progress("corpus-audit-start")
     for (const id of [scopeA, scopeB, ...selections])
       assert.ok(
         snapshot.catalog.nodes.some((node) => node.id === id),
@@ -253,7 +287,7 @@ async function serveAtlas(directory: string, receiptPath: string) {
       unmappedFacts.length === 0 &&
       snapshot.casAudit.missing === 0 &&
       knowledge.casArtifacts.every((artifact) => artifact.state === "available")
-    receipt.findabilityCorpusObservation = {
+    const findabilityCorpusObservation = {
       templateSha256: digest(findabilityBytes),
       manifestId: snapshot.readManifest.manifestId,
       codeRevision: snapshot.readManifest.code?.revision ?? null,
@@ -290,16 +324,42 @@ async function serveAtlas(directory: string, receiptPath: string) {
         }
       }),
     }
+    receipt.findabilityCorpusObservation = findabilityCorpusObservation
     receipt.httpRequests = requests
-    save()
+    const preparationReceipt = save()
+    // Keep the exact pre-sampling bytes whose digest survives in the Actions log, even after final cleanup.
+    writeFileSync(join(dirname(receiptPath), "atlas-native-preparation-receipt.json"), preparationReceipt)
+    progress("corpus-audit-complete", {
+      qualification: "TECHNICAL_CORPUS_PREPARATION_ONLY",
+      receiptState: receipt.state,
+      preparationReceiptSha256: digest(preparationReceipt),
+      templateSha256: findabilityCorpusObservation.templateSha256,
+      manifestId: findabilityCorpusObservation.manifestId,
+      codeRevision: findabilityCorpusObservation.codeRevision,
+      projectionReadable,
+      projectionEnumerated,
+      consistency: snapshot.readManifest.consistency.state,
+      objects: findabilityCorpusObservation.objects.map((entry) => ({
+        caseId: entry.caseId,
+        path: entry.path,
+        objectId: entry.objectId,
+        present: entry.present,
+        indexed: entry.indexed,
+        factCount: entry.factCount,
+        zeroFactState: entry.zeroFactState,
+      })),
+    })
+    progress("ready", { manifestId: ready.manifestId })
     process.stdout.write(`ATLAS_PERFORMANCE_NATIVE_READY ${JSON.stringify(ready)}\n`)
     await shutdown.promise
     receipt.state = "completed"
   } catch (error) {
     receipt.state = "blocked"
     receipt.error = error instanceof Error ? (error.stack ?? error.message) : String(error)
+    progress("blocked")
     throw error
   } finally {
+    progress("cleanup-start")
     try {
       try {
         await close?.()
@@ -323,7 +383,18 @@ async function serveAtlas(directory: string, receiptPath: string) {
       throw error
     } finally {
       save()
+      progress("cleanup-complete", { state: receipt.state })
     }
+  }
+}
+
+/** Optional Linux host observation; unavailable diagnostics never change benchmark readiness. */
+function availableMemory(): number | null {
+  try {
+    const value = /^MemAvailable:\s+(\d+) kB$/m.exec(readFileSync("/proc/meminfo", "utf8"))?.[1]
+    return value === undefined ? null : Number(value) * 1024
+  } catch {
+    return null
   }
 }
 

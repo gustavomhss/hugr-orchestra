@@ -50,7 +50,9 @@ export async function startAtlasNative(testInfo: TestInfo) {
     buffer += chunk.toString("utf8")
     const lines = buffer.split("\n")
     buffer = lines.pop() ?? ""
-    for (const line of lines)
+    for (const line of lines) {
+      // Forward only fixture-authored structured milestones, never subprocess output or environment values.
+      if (line.startsWith("ATLAS_PERFORMANCE_NATIVE_PROGRESS ")) process.stdout.write(`${line}\n`)
       if (line.startsWith("ATLAS_PERFORMANCE_NATIVE_READY ")) {
         try {
           ready.resolve(JSON.parse(line.slice("ATLAS_PERFORMANCE_NATIVE_READY ".length)))
@@ -58,6 +60,7 @@ export async function startAtlasNative(testInfo: TestInfo) {
           ready.reject(error)
         }
       }
+    }
   })
   child.stderr.on("data", (chunk: Buffer) => appendFileSync(logPath, chunk))
   child.once("error", (error) => {
