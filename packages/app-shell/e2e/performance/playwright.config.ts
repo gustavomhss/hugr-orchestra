@@ -12,6 +12,8 @@ export default {
   outputDir: "../test-results/performance",
   fullyParallel: false,
   workers: 1,
+  // A failed repeat cannot qualify the run; stop before another repeat consumes the evidence-upload window.
+  maxFailures: 1,
   metadata: { ...config.metadata, bundle: "production" },
   reporter: [["html", { outputFolder: "../playwright-report/performance", open: "never" }], ["line"]],
   webServer: {

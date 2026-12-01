@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { spawn } from "node:child_process"
-import { appendFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
@@ -13,16 +13,18 @@ export async function startAtlasNative(testInfo: TestInfo) {
   const temporary = mkdtempSync(join(tmpdir(), "atlas-performance-"))
   const receiptPath = testInfo.outputPath("atlas-native-receipt.json")
   const logPath = testInfo.outputPath("atlas-native.log")
+  const exitPath = testInfo.outputPath("atlas-native-process-exit.json")
+  const deadlinePath = testInfo.outputPath("atlas-native-deadline.json")
   mkdirSync(join(temporary, "tmp"), { recursive: true })
   writeFileSync(logPath, "")
+  const started = performance.now()
+  const deadline = AbortSignal.timeout(1_500_000)
   const child = spawn(
     process.versions.bun ? process.execPath : "bun",
     [fileURLToPath(new URL("./atlas-native.runtime.ts", import.meta.url)), process.env.GITHUB_WORKSPACE, receiptPath],
     {
       cwd: process.env.GITHUB_WORKSPACE,
       stdio: ["pipe", "pipe", "pipe"],
-      // A bounded child lifetime is a failure deadline, never a readiness delay.
-      timeout: 1_500_000,
       env: {
         ...process.env,
         BUN_BE_BUN: "1",
@@ -45,6 +47,50 @@ export async function startAtlasNative(testInfo: TestInfo) {
   const ready = Promise.withResolvers<AtlasNativeReady>()
   const exited = Promise.withResolvers<{ code: number | null; signal: string | null }>()
   let buffer = ""
+  let lastProgressLine: string | null = null
+  let deadlineExpired = false
+  let lifecycleFailure: unknown
+  const expire = () => {
+    deadlineExpired = true
+    const receipt = {
+      schemaVersion: 1,
+      kind: "atlas-native-deadline",
+      revision: process.env.GITHUB_SHA ?? null,
+      repeatEachIndex: testInfo.repeatEachIndex,
+      at: new Date().toISOString(),
+      elapsedMs: performance.now() - started,
+      deadlineMs: 1_500_000,
+      lastProgressLine,
+      code: child.exitCode,
+      signal: child.signalCode,
+      stdioCutoff: true,
+      qualification: "NOT_CERTIFIED",
+    }
+    try {
+      writeFileSync(deadlinePath, JSON.stringify(receipt, null, 2) + "\n")
+      process.stdout.write(`ATLAS_PERFORMANCE_NATIVE_DEADLINE ${JSON.stringify(receipt)}\n`)
+    } catch (error) {
+      lifecycleFailure = lifecycleFailure === undefined
+        ? error
+        : new AggregateError([lifecycleFailure, error], "Native lifecycle recording failed")
+    } finally {
+      // The runtime handles SIGTERM; the existing 25-minute failure deadline covers exit AND pipe closure.
+      // This is a failure bound, not a readiness delay. Normal cleanup still uses stdin EOF.
+      try {
+        if (child.exitCode === null && child.signalCode === null) child.kill("SIGKILL")
+      } catch (error) {
+        lifecycleFailure = lifecycleFailure === undefined
+          ? error
+          : new AggregateError([lifecycleFailure, error], "Native lifecycle termination failed")
+      } finally {
+        child.stdin.destroy()
+        child.stdout.destroy()
+        child.stderr.destroy()
+        ready.reject(new Error("Native fixture exceeded its existing 25-minute lifetime; see deadline receipt"))
+      }
+    }
+  }
+  deadline.addEventListener("abort", expire, { once: true })
   child.stdout.on("data", (chunk: Buffer) => {
     appendFileSync(logPath, chunk)
     buffer += chunk.toString("utf8")
@@ -52,7 +98,10 @@ export async function startAtlasNative(testInfo: TestInfo) {
     buffer = lines.pop() ?? ""
     for (const line of lines) {
       // Forward only fixture-authored structured milestones, never subprocess output or environment values.
-      if (line.startsWith("ATLAS_PERFORMANCE_NATIVE_PROGRESS ")) process.stdout.write(`${line}\n`)
+      if (line.startsWith("ATLAS_PERFORMANCE_NATIVE_PROGRESS ")) {
+        lastProgressLine = line
+        process.stdout.write(`${line}\n`)
+      }
       if (line.startsWith("ATLAS_PERFORMANCE_NATIVE_READY ")) {
         try {
           ready.resolve(JSON.parse(line.slice("ATLAS_PERFORMANCE_NATIVE_READY ".length)))
@@ -67,7 +116,42 @@ export async function startAtlasNative(testInfo: TestInfo) {
     appendFileSync(logPath, `${error.stack ?? error.message}\n`)
     ready.reject(error)
   })
+  child.once("exit", (code, signal) => {
+    const receipt = {
+      schemaVersion: 1,
+      kind: "atlas-native-process-exit",
+      revision: process.env.GITHUB_SHA ?? null,
+      repeatEachIndex: testInfo.repeatEachIndex,
+      at: new Date().toISOString(),
+      elapsedMs: performance.now() - started,
+      deadlineMs: 1_500_000,
+      deadlineSignal: "SIGKILL",
+      code,
+      signal,
+      lastProgressLine,
+      stdioCutoff: signal !== null,
+      qualification: "NOT_CERTIFIED",
+      limitation: "A process exit is not native cleanup or store-preservation evidence; hard worker loss may prevent this record.",
+    }
+    try {
+      writeFileSync(exitPath, JSON.stringify(receipt, null, 2) + "\n")
+      process.stdout.write(`ATLAS_PERFORMANCE_NATIVE_EXIT ${JSON.stringify(receipt)}\n`)
+    } catch (error) {
+      lifecycleFailure = lifecycleFailure === undefined
+        ? error
+        : new AggregateError([lifecycleFailure, error], "Native lifecycle recording failed")
+    } finally {
+      if (signal !== null) {
+        // A descendant can retain inherited pipe handles after the direct child exits.
+        // Signaled runs already fail; record the cutoff instead of waiting indefinitely for those pipes.
+        child.stdin.destroy()
+        child.stdout.destroy()
+        child.stderr.destroy()
+      }
+    }
+  })
   child.once("close", (code, signal) => {
+    deadline.removeEventListener("abort", expire)
     exited.resolve({ code, signal })
     ready.reject(new Error(`Native fixture exited before readiness (${code ?? signal}); see ${logPath}`))
   })
@@ -76,9 +160,15 @@ export async function startAtlasNative(testInfo: TestInfo) {
     const result = await exited.promise
     try {
       await testInfo.attach("atlas-native-log", { path: logPath, contentType: "text/plain" })
+      if (existsSync(exitPath))
+        await testInfo.attach("atlas-native-process-exit", { path: exitPath, contentType: "application/json" })
+      if (existsSync(deadlinePath))
+        await testInfo.attach("atlas-native-deadline", { path: deadlinePath, contentType: "application/json" })
+      if (lifecycleFailure !== undefined) throw lifecycleFailure
       const native = JSON.parse(readFileSync(receiptPath, "utf8")) as Record<string, unknown>
       await testInfo.attach("atlas-native-receipt", { path: receiptPath, contentType: "application/json" })
       assert.equal(result.code, 0, JSON.stringify({ result, native }))
+      assert.equal(deadlineExpired, false, "Native process or stdio closure exceeded the fixed lifetime")
       assert.equal(native.state, "completed")
       return native
     } finally {

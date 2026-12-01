@@ -219,6 +219,45 @@ benchmark(
       failure = error
     } finally {
       try {
+        // Retain collected observations before native cleanup can block or be interrupted.
+        // This checkpoint never certifies cleanup, bitmap usefulness or a performance target.
+        const partial = {
+          schemaVersion: 1,
+          protocol: protocol.id,
+          protocolSha256: createHash("sha256").update(protocolBytes).digest("hex"),
+          revision: process.env.GITHUB_SHA ?? null,
+          state: native ? "cleanup-pending" : "setup-not-ready",
+          qualification: "NOT_CERTIFIED",
+          bitmapReview: "PENDING",
+          repeatEachIndex: testInfo.repeatEachIndex,
+          runnerRepeats,
+          runnerSelectionSha256: createHash("sha256").update(selectionBytes).digest("hex"),
+          native: {
+            receiptPath: native?.receiptPath ?? testInfo.outputPath("atlas-native-receipt.json"),
+            ready: native?.ready ?? null,
+            cleanup: "NOT_CONFIRMED",
+          },
+          errors,
+          error: failure instanceof Error ? failure.message : failure ? String(failure) : null,
+          requests,
+          summary: summarizeAtlasSamples(samples),
+          samples,
+        }
+        const partialBytes = JSON.stringify(partial, null, 2) + "\n"
+        writeFileSync(testInfo.outputPath("atlas-performance-partial-receipt.json"), partialBytes)
+        process.stdout.write(`ATLAS_PERFORMANCE_PARTIAL ${JSON.stringify({
+          revision: partial.revision,
+          repeatEachIndex: partial.repeatEachIndex,
+          state: partial.state,
+          qualification: partial.qualification,
+          sha256: createHash("sha256").update(partialBytes).digest("hex"),
+          samples: samples.length,
+          observed: samples.filter((sample) => sample.state === "observed").length,
+        })}\n`)
+      } catch (error) {
+        failure = failure ? new AggregateError([failure, error], "Collection and checkpoint failed") : error
+      }
+      try {
         nativeReceipt = await native?.close()
       } catch (error) {
         failure = failure ? new AggregateError([failure, error], "Collection and cleanup failed") : error
