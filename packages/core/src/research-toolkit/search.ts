@@ -200,6 +200,7 @@ type Row = {
     path?: { text?: string }
     line_number?: number
     lines?: { text?: string; bytes?: string }
+    submatches?: Array<{ start: number; end: number }>
     stats?: { searches: number }
     binary_offset?: number | null
   }
@@ -230,7 +231,12 @@ function parse(stdout: string, context: number) {
     }
     if (!file) continue
     const line = event.data.line_number ?? 0
-    const text = clip(event.data.lines?.text ?? Buffer.from(event.data.lines?.bytes ?? "", "base64").toString("utf8"))
+    const text = clip(
+      event.data.lines?.text === undefined
+        ? Buffer.from(event.data.lines?.bytes ?? "", "base64")
+        : Buffer.from(event.data.lines.text, "utf8"),
+      event.data.submatches?.[0],
+    )
     if (event.type === "context") {
       if (last && line <= last.line + context) (last.after ??= []).push(text)
       else pending.push({ line, text })
@@ -247,7 +253,17 @@ function parse(stdout: string, context: number) {
 
 const normalize = (file: string) => file.replace(/^(?:\.[\\/])+/u, "").replaceAll("\\", "/")
 
-function clip(line: string) {
-  const text = line.replace(/\r?\n$/u, "")
-  return text.length > MAX_TEXT ? text.slice(0, MAX_TEXT).replace(/[\uD800-\uDBFF]$/u, "") + "..." : text
+function clip(line: Buffer, match?: { start: number; end: number }) {
+  const text = line.toString("utf8").replace(/\r?\n$/u, "")
+  if (text.length <= MAX_TEXT) return text
+  // rg offsets are UTF-8 bytes, including when the line is base64 encoded. Keep the first match in the window;
+  // a match longer than the window contributes its beginning, with an ellipsis marking the omitted remainder.
+  const from = match ? line.subarray(0, match.start).toString("utf8").length : 0
+  const to = match ? line.subarray(0, match.end).toString("utf8").length : from
+  const padding = Math.floor((MAX_TEXT - Math.min(MAX_TEXT, to - from)) / 2)
+  const offset = Math.max(0, Math.min(text.length - MAX_TEXT, from - padding))
+  // Backtracking over a split pair would push a match at EOF beyond the window's end.
+  const start = /[\uDC00-\uDFFF]/u.test(text[offset] ?? "") ? offset + 1 : offset
+  const snippet = text.slice(start, start + MAX_TEXT).replace(/[\uD800-\uDBFF]$/u, "")
+  return `${start > 0 ? "…" : ""}${snippet}${start + snippet.length < text.length ? "…" : ""}`
 }

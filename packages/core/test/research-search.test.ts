@@ -93,6 +93,7 @@ describe("CodeSearch", () => {
     withTree({ "a.ts": "one\ntwo\nhit\nfour\nfive\n" }, (cwd) =>
       Effect.gen(function* () {
         const [match] = (yield* CodeSearch.run({ pattern: "hit", context: 2 }, { cwd })).matches
+        expect(match?.text).toBe("hit")
         expect(match?.before).toEqual(["one", "two"])
         expect(match?.after).toEqual(["four", "five"])
       }),
@@ -118,6 +119,67 @@ describe("CodeSearch", () => {
         expect(result.matches.map((m) => m.path)).toEqual(["long.ts"])
         expect(result.matches[0]?.text.length).toBeLessThanOrEqual(303)
         expect(result.basis.coverage.binariesSkipped).toBe(1)
+      }),
+    ),
+  )
+
+  it.live("shows the actual regex match after a long line prefix", () =>
+    withTree({ "long.ts": `${"prefix ".repeat(80)}MATCH-42${" suffix".repeat(80)}\n` }, (cwd) =>
+      Effect.gen(function* () {
+        const [match] = (yield* CodeSearch.run({ pattern: "MATCH-[0-9]+", mode: "regex" }, { cwd })).matches
+        expect(match?.text).toContain("MATCH-42")
+        expect(match?.text.startsWith("…")).toBe(true)
+        expect(match?.text.endsWith("…")).toBe(true)
+        expect(match?.text.length).toBeLessThanOrEqual(303)
+      }),
+    ),
+  )
+
+  it.live("converts UTF-8 match offsets and keeps clipped surrogate pairs intact", () =>
+    withTree({ "utf8.ts": `${"😀".repeat(160)}éND界!${"🙂".repeat(160)}\n` }, (cwd) =>
+      Effect.gen(function* () {
+        const [match] = (yield* CodeSearch.run({ pattern: "énd界!", caseSensitive: false }, { cwd })).matches
+        expect(match?.text).toContain("éND界!")
+        expect(match?.text.startsWith("…")).toBe(true)
+        expect(match?.text.endsWith("…")).toBe(true)
+        expect(match?.text.length).toBeLessThanOrEqual(303)
+        expect(Buffer.from(match!.text, "utf8").toString("utf8")).toBe(match!.text)
+      }),
+    ),
+  )
+
+  it.live("uses original byte offsets for a base64 encoded non-UTF-8 line", () =>
+    withTree({ "raw.txt": "" }, (cwd) =>
+      Effect.gen(function* () {
+        yield* Effect.promise(() => Bun.write(path.join(cwd, "raw.txt"), Buffer.concat([
+          Buffer.alloc(400, 0xff),
+          Buffer.from(`${"😀".repeat(160)}needle${"🙂".repeat(160)}\n`, "utf8"),
+        ])))
+        const [match] = (yield* CodeSearch.run({ pattern: "needle" }, { cwd })).matches
+        expect(match?.text).toContain("needle")
+        expect(match?.text.length).toBeLessThanOrEqual(303)
+        expect(Buffer.from(match!.text, "utf8").toString("utf8")).toBe(match!.text)
+      }),
+    ),
+  )
+
+  it.live("keeps a match at EOF when the trailing window starts inside a surrogate pair", () =>
+    withTree({ "end.ts": `${"😀".repeat(400)}aneedle😺\n` }, (cwd) =>
+      Effect.gen(function* () {
+        const [match] = (yield* CodeSearch.run({ pattern: "needle😺" }, { cwd })).matches
+        expect(match?.text.startsWith("…")).toBe(true)
+        expect(match?.text.endsWith("needle😺")).toBe(true)
+        expect(match?.text.length).toBeLessThanOrEqual(303)
+        expect(Buffer.from(match!.text, "utf8").toString("utf8")).toBe(match!.text)
+      }),
+    ),
+  )
+
+  it.live("marks a match longer than the snippet as a clipped beginning", () =>
+    withTree({ "long.ts": `${"prefix ".repeat(80)}${"m".repeat(350)} suffix\n` }, (cwd) =>
+      Effect.gen(function* () {
+        const [match] = (yield* CodeSearch.run({ pattern: "m".repeat(350) }, { cwd })).matches
+        expect(match?.text).toBe(`…${"m".repeat(300)}…`)
       }),
     ),
   )
