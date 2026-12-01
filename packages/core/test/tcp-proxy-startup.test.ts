@@ -90,7 +90,7 @@ it.live("accepts fragmented READY, drains later bytes, and releases the real chi
   yield* Deferred.await(drained)
   yield* fixture.ready
   yield* Queue.end(fixture.input)
-  expect(yield* fixture.child.exitCode).toBe(0)
+  expect(Number(yield* fixture.child.exitCode)).toBe(0)
 }))
 
 it.live("rejects malformed and overlong READY chunks with the same public refusal", () => Effect.gen(function* () {
@@ -115,7 +115,7 @@ it.live("reports the first observed early termination without assuming exit wins
   expect(["child-exit-before-ready", "stdout-eof-before-ready"]).toContain(detail.observedPhase)
   expect(detail.readyPrefixBytes).toBe(0)
   if (detail.observedPhase === "child-exit-before-ready") expect(detail.exitCode).toBe(17)
-  expect(yield* fixture.child.exitCode).toBe(17)
+  expect(Number(yield* fixture.child.exitCode)).toBe(17)
 }))
 
 it.live("distinguishes partial EOF and typed stdout or exit observation errors without exposing them", () => Effect.gen(function* () {
@@ -148,7 +148,7 @@ it.live("keeps the five-second deadline and freezes incomplete stderr before cle
     })
     return { child: fixture.child, denial, snapshot: denial.detail }
   }))
-  expect(yield* outcome.child.exitCode).toBe(0)
+  expect(Number(yield* outcome.child.exitCode)).toBe(0)
   expect(outcome.denial.detail).toBe(outcome.snapshot)
   const detail = diagnostic(outcome.denial)
   expect(detail.elapsedMs).toBeGreaterThanOrEqual(4_950)
@@ -173,7 +173,7 @@ it.live("preserves caller interruption while awaiting READY and closes the real 
   yield* Deferred.await(waiting)
   yield* Fiber.interrupt(pending)
   expect(Exit.hasInterrupts(yield* Fiber.await(pending))).toBe(true)
-  expect(yield* fixture.child.exitCode).toBe(0)
+  expect(Number(yield* fixture.child.exitCode)).toBe(0)
 }))
 
 it.live("copies at most 16 KiB and sanitizes complete stderr before limiting published text", () => Effect.gen(function* () {

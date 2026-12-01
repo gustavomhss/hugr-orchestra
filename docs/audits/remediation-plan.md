@@ -12,6 +12,12 @@ O estado de integração da campanha original mudou depois dos checkpoints prese
 
 Esta retomada conclui a reconciliação documental de integração e evidências. Nenhuma falha vigente que justifique um patch de produto foi demonstrada nesta leitura. Não há novo aceite global ou dispensa dos limites anteriores. Os recibos originais, as tentativas falhas, os skips e o diagnóstico inconclusivo permanecem intactos.
 
+## Diagnóstico de novas ocorrências — PR #1791
+
+A [PR #1791](https://github.com/gustavomhss/hugr-orchestra/pull/1791) acrescenta a fase observada da falha de inicialização do broker e diagnósticos nos dois harnesses Desktop. Preserva o READY exato, os prazos existentes, as interrupções e os oráculos dos quatro casos originais. O stderr só pode fornecer texto após captura completa e sanitização; encerramento pelo pai não torna uma captura parcial publicável. No Desktop, o limite de 16 KiB aplica-se à nova cópia diagnóstica, mantendo os buffers integrais usados nas assertions.
+
+Os controles novos e a qualificação focada em Linux ficam vinculados ao candidato e aos resultados registrados na PR. Este complemento melhora a observação de uma futura recorrência; as causas históricas e o parecer original permanecem como documentados acima.
+
 ## Planejamento e checkpoints históricos
 
 Autorização do owner: delegar simples em quatro partes; planejar complexos antes da implementação; uma única PR. Base de implementação: `74bfb2f4474e3c8a2657af6730edbfd90504816c` (`origin/dev` no despacho). Integração: branch `audit-remediation`, worktree `orchestra-fixes`. O snapshot auditado antigo e sua evidência permanecem separados e não serão tratados como prova de falha atual sem revalidação.
