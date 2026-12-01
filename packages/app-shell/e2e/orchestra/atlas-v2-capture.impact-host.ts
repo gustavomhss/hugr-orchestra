@@ -271,18 +271,21 @@ async function impactHistoricalIntent(h: CaptureHarness) {
       kind: "Pacote Own",
       label: SYNTHETIC_IMPACT_HISTORY.nativeOwn,
       revision: SYNTHETIC.head,
+      capture: "own",
     },
     {
       id: SYNTHETIC_IMPACT_HISTORY.memory,
       kind: "Registro de memória",
       label: "synthetic-memory-event",
       revision: SYNTHETIC.head,
+      capture: "memory",
     },
     {
       id: SYNTHETIC_IMPACT_HISTORY.session,
       kind: "Sessão",
       label: SYNTHETIC_IMPACT_HISTORY.session,
       revision: SYNTHETIC.head,
+      capture: "session",
     },
   ]) {
     await expect(row(subject.id).getByText(subject.kind, { exact: true })).toBeVisible()
@@ -293,6 +296,45 @@ async function impactHistoricalIntent(h: CaptureHarness) {
     await expect(detail.locator(".ati-object-kind")).toHaveText(subject.kind)
     await expect(detail.locator(".ati-witness-revision")).toHaveText(subject.revision.slice(0, 12))
     await expect(detail.getByRole("button", { name: "Diff de código", exact: true })).toHaveCount(0)
+    // Read the association row after inspecting its separate evidence detail; never reposition a panel.
+    await row(subject.id).evaluate((element) => {
+      if (element.closest(".atw-inspector")) throw new Error("Historical intention capture must remain outside panels")
+      element.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" })
+    })
+    for (const content of [
+      row(subject.id).getByText(subject.kind, { exact: true }),
+      row(subject.id).getByText(subject.label, { exact: true }),
+      row(subject.id).getByRole("button", { name: "Evidências", exact: true }),
+    ])
+      await expect
+        .poll(() =>
+          content.evaluate((element) => {
+            const bounds = element.getBoundingClientRect()
+            if (
+              bounds.width <= 0 ||
+              bounds.height <= 0 ||
+              bounds.left < 0 ||
+              bounds.right > innerWidth ||
+              bounds.top < 0 ||
+              bounds.bottom > innerHeight
+            )
+              return false
+            const x = (bounds.left + bounds.right) / 2
+            const y = (bounds.top + bounds.bottom) / 2
+            return [
+              { x, y },
+              { x, y: bounds.top + 1 },
+              { x, y: bounds.bottom - 1 },
+              { x: bounds.left + 1, y },
+              { x: bounds.right - 1, y },
+            ].every((point) => {
+              const hit = document.elementFromPoint(point.x, point.y)
+              return !!hit && element.contains(hit)
+            })
+          }),
+        )
+        .toBe(true)
+    await h.capture(`impact-historical-intent-${subject.capture}`, row(subject.id))
   }
   await expect(row(SYNTHETIC.anchor).getByRole("button", { name: "Diff de código", exact: true })).toBeVisible()
   await expect(row(SYNTHETIC.fact).getByRole("button", { name: "Diff de código", exact: true })).toBeVisible()
