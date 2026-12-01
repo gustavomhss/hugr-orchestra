@@ -2,7 +2,8 @@ import { Show } from "solid-js"
 import { useLanguage } from "../../../../context/language"
 import { Icon } from "../kit/chips"
 import { NodeKind, nodeIcon } from "./read-context"
-import type { AtlasExplorerNode } from "./types"
+import type { AtlasExplorerNode, AtlasOwnerDeclaration } from "./types"
+import type { ExplorerDetailLevel } from "./exploration"
 
 function relativePath(path: string, scope: string | undefined) {
   if (!scope || scope === ".") return path
@@ -17,6 +18,8 @@ export function ExplorerNodeCard(props: {
   node: AtlasExplorerNode
   selected?: boolean
   scopePath?: string
+  detailLevel?: ExplorerDetailLevel
+  owners?: readonly AtlasOwnerDeclaration[]
   onSelect: (id: string) => void
   onDrill?: (id: string) => void
   onInspectKeyboard?: () => void
@@ -30,6 +33,7 @@ export function ExplorerNodeCard(props: {
       classList={{ selected: props.selected }}
       data-node-id={props.node.id}
       data-kind={props.node.kind}
+      data-node-detail={props.detailLevel ?? "standard"}
       ref={props.register}
     >
       <button
@@ -38,6 +42,24 @@ export function ExplorerNodeCard(props: {
         title={props.node.path || props.node.id}
         aria-label={language.t("orchestra.atlas.v2.inspect", { name: props.node.title })}
         aria-pressed={!!props.selected}
+        aria-keyshortcuts={props.node.kind !== "file" && props.onDrill ? "Enter" : undefined}
+        onDblClick={() => {
+          if (props.node.kind !== "file") props.onDrill?.(props.node.id)
+        }}
+        onKeyDown={(event) => {
+          if (
+            event.key !== "Enter" ||
+            event.altKey ||
+            event.ctrlKey ||
+            event.metaKey ||
+            event.shiftKey ||
+            props.node.kind === "file" ||
+            !props.onDrill
+          )
+            return
+          event.preventDefault()
+          props.onDrill(props.node.id)
+        }}
         onClick={(event) => {
           props.onSelect(props.node.id)
           if (event.detail === 0) props.onInspectKeyboard?.()
@@ -59,6 +81,15 @@ export function ExplorerNodeCard(props: {
         >
           {(purpose) => <span class="atv-node-purpose">{purpose().text}</span>}
         </Show>
+        <Show when={props.detailLevel === "detail" && props.node.purpose && path() !== "."}>
+          <code class="atv-node-path">{path()}</code>
+        </Show>
+        <Show when={props.detailLevel === "detail" && props.owners?.length}>
+          <span class="atv-node-owner">
+            <Icon name="agents" />
+            <span>{props.owners?.map((owner) => owner.name).join(", ")}</span>
+          </span>
+        </Show>
         <span class="atv-node-meta">
           <NodeKind node={props.node} />
           <Show when={(props.node.factCount ?? 0) > 0}>
@@ -69,6 +100,14 @@ export function ExplorerNodeCard(props: {
           <Show when={props.node.fileCount !== undefined && props.node.kind !== "file"}>
             <span>
               {language.plural("orchestra.atlas.v2.files", props.node.fileCount ?? 0, { n: props.node.fileCount ?? 0 })}
+            </span>
+          </Show>
+          <Show when={props.detailLevel === "detail" && props.node.kind === "file" && props.node.indexed !== undefined}>
+            <span class="atv-node-index">
+              <Icon name={props.node.indexed ? "checkc" : "info"} />
+              {language.t(
+                props.node.indexed ? "orchestra.atlas.exploration.indexed" : "orchestra.atlas.exploration.notIndexed",
+              )}
             </span>
           </Show>
         </span>

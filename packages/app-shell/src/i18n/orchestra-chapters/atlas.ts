@@ -1,3 +1,12 @@
+import { ATLAS_QUERY_ARTIFACT_COPY, ATLAS_QUERY_ARTIFACT_COPY_BR } from "./atlas-query-artifact"
+import { ATLAS_OPERATIONS_V2_COPY, ATLAS_OPERATIONS_V2_COPY_BR } from "./atlas-operations-v2"
+import { ATLAS_IMPACT_REVIEW_COPY, ATLAS_IMPACT_REVIEW_COPY_BR } from "./atlas-impact-review"
+import { ATLAS_SCREENS_V2_COPY, ATLAS_SCREENS_V2_COPY_BR } from "./atlas-screens-v2"
+import { ATLAS_HOME_V2_COPY, ATLAS_HOME_V2_COPY_BR } from "./atlas-home-v2"
+import { ATLAS_IMPACT_V2_COPY, ATLAS_IMPACT_V2_COPY_BR } from "./atlas-impact-v2"
+import { ATLAS_QUERY_REVIEW_COPY, ATLAS_QUERY_REVIEW_COPY_BR } from "./atlas-query-review"
+import { ATLAS_NARRATIVE_V2_COPY, ATLAS_NARRATIVE_V2_COPY_BR } from "./atlas-narrative-v2"
+import { ATLAS_HOST_V2_COPY, ATLAS_HOST_V2_COPY_PT_BR } from "./atlas-host-v2"
 import { ATLAS_ACTIVITY_COPY, ATLAS_ACTIVITY_COPY_BR } from "./atlas-activity"
 import { ATLAS_ARCHITECTURE_COPY, ATLAS_ARCHITECTURE_COPY_BR } from "./atlas-architecture"
 import { ATLAS_EXPLORE_COPY, ATLAS_EXPLORE_COPY_BR } from "./atlas-explore"
@@ -14,9 +23,13 @@ import { ATLAS_SHEETS_COPY, ATLAS_SHEETS_COPY_BR } from "./atlas-sheets"
 import { ATLAS_UNIT_COPY, ATLAS_UNIT_COPY_BR } from "./atlas-unit"
 import { ATLAS_V2_COPY, ATLAS_V2_COPY_BR } from "./atlas-v2"
 import { ATLAS_WORKSPACE_COPY, ATLAS_WORKSPACE_COPY_BR } from "./atlas-workspace"
+import { ATLAS_QUERY_COPY, ATLAS_QUERY_COPY_BR } from "./atlas-query"
+import { ATLAS_EXPLORATION_V2_COPY, ATLAS_EXPLORATION_V2_COPY_BR } from "./atlas-exploration-v2"
+import { ATLAS_KNOWLEDGE_V2_COPY, ATLAS_KNOWLEDGE_V2_COPY_BR } from "./atlas-knowledge-v2"
 
 // Copy owned by the Atlas chapter. Each part keeps its keys in its own atlas-<part>.ts file, spread here.
 export const ATLAS_COPY = {
+  ...ATLAS_OPERATIONS_V2_COPY,
   "orchestra.nav.atlas": "Atlas",
   ...ATLAS_FRAME_COPY,
   ...ATLAS_KIT_COPY,
@@ -34,9 +47,21 @@ export const ATLAS_COPY = {
   ...ATLAS_SHEETS_COPY,
   ...ATLAS_V2_COPY,
   ...ATLAS_WORKSPACE_COPY,
+  ...ATLAS_QUERY_COPY,
+  ...ATLAS_QUERY_ARTIFACT_COPY,
+  ...ATLAS_IMPACT_REVIEW_COPY,
+  ...ATLAS_SCREENS_V2_COPY,
+  ...ATLAS_HOME_V2_COPY,
+  ...ATLAS_IMPACT_V2_COPY,
+  ...ATLAS_QUERY_REVIEW_COPY,
+  ...ATLAS_NARRATIVE_V2_COPY,
+  ...ATLAS_HOST_V2_COPY,
+  ...ATLAS_EXPLORATION_V2_COPY,
+  ...ATLAS_KNOWLEDGE_V2_COPY,
 }
 
 export const ATLAS_COPY_BR: Record<keyof typeof ATLAS_COPY, string> = {
+  ...ATLAS_OPERATIONS_V2_COPY_BR,
   "orchestra.nav.atlas": "Atlas",
   ...ATLAS_FRAME_COPY_BR,
   ...ATLAS_KIT_COPY_BR,
@@ -54,4 +79,15 @@ export const ATLAS_COPY_BR: Record<keyof typeof ATLAS_COPY, string> = {
   ...ATLAS_SHEETS_COPY_BR,
   ...ATLAS_V2_COPY_BR,
   ...ATLAS_WORKSPACE_COPY_BR,
+  ...ATLAS_QUERY_COPY_BR,
+  ...ATLAS_QUERY_ARTIFACT_COPY_BR,
+  ...ATLAS_IMPACT_REVIEW_COPY_BR,
+  ...ATLAS_SCREENS_V2_COPY_BR,
+  ...ATLAS_HOME_V2_COPY_BR,
+  ...ATLAS_IMPACT_V2_COPY_BR,
+  ...ATLAS_QUERY_REVIEW_COPY_BR,
+  ...ATLAS_NARRATIVE_V2_COPY_BR,
+  ...ATLAS_HOST_V2_COPY_PT_BR,
+  ...ATLAS_EXPLORATION_V2_COPY_BR,
+  ...ATLAS_KNOWLEDGE_V2_COPY_BR,
 }

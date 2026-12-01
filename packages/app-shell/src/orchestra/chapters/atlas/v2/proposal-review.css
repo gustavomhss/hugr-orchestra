@@ -1,0 +1,34 @@
+.atp-review-source {
+  display: grid;
+  gap: 7px;
+  padding: 16px 18px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-soft);
+}
+
+.atp-review-source strong {
+  color: var(--mx-strong);
+  font-size: var(--orchestra-font-size-lg);
+  font-weight: 600;
+}
+
+.atp-review-source code,
+.atp-review-source small {
+  overflow-wrap: anywhere;
+  font-family: var(--mx-mono);
+  font-size: var(--orchestra-font-size-xs);
+  line-height: 1.7;
+}
+
+.atp-review-source small {
+  color: var(--mx-dim);
+}
+
+.atp-detail > .atp-review-note {
+  max-width: 65ch;
+  margin: 8px 0 16px;
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-sm);
+  line-height: 1.65;
+}

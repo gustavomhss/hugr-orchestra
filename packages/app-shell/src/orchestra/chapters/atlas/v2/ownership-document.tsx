@@ -2,12 +2,28 @@ import { For, Show } from "solid-js"
 import { useLanguage } from "../../../../context/language"
 import { Icon } from "../kit/chips"
 import { Btn } from "../kit/controls"
-import { FactList, NodeKind, OwnerRead, ReadContext, SourceLink } from "./read-context"
+import { FactList, NodeKind, ReadContext, SourceLink } from "./read-context"
 import type { AtlasExplorerNode, AtlasOwnershipDocumentProps, AtlasSourceReference } from "./types"
 import "./atlas-v2.css"
+import "./knowledge.css"
 
-export function AtlasOwnershipDocument(props: AtlasOwnershipDocumentProps) {
+export type AtlasOwnershipTerritory = {
+  name: string
+  owner: string
+  tier: string
+  globs: readonly string[]
+  source?: AtlasSourceReference
+}
+
+export function AtlasOwnershipDocument(
+  props: AtlasOwnershipDocumentProps & {
+    territory?: AtlasOwnershipTerritory
+    onPublish?: () => void
+    onManage?: () => void
+  },
+) {
   const language = useLanguage()
+  const target = () => props.preparationTarget ?? props.scope
   const evidenceLabel = (state: "verified" | "unknown" | "unavailable") =>
     language.t(
       state === "verified"
@@ -77,18 +93,32 @@ export function AtlasOwnershipDocument(props: AtlasOwnershipDocumentProps) {
           </div>
           <p class="atv-page-description">{language.t("orchestra.atlas.v2.document.description")}</p>
         </div>
-        <div class="atv-preparation" data-preparation-target={props.scope.id}>
+        <div class="atv-preparation" data-preparation-target={target().id}>
           <span>
             {language.t("orchestra.atlas.v2.prepare.target")}
-            <strong>{props.scope.title}</strong>
+            <strong>{target().title}</strong>
           </span>
           <Btn
             label={language.t("orchestra.atlas.v2.prepare")}
             icon="stack"
             disabled={!props.onPrepare}
             tip={!props.onPrepare ? language.t("orchestra.atlas.v2.prepare.unavailable") : undefined}
-            onClick={() => props.onPrepare?.(props.scope.id)}
+            onClick={() => props.onPrepare?.(target().id)}
           />
+          <Show when={props.onPublish}>
+            <Btn
+              label={language.t("orchestra.atlas.knowledge.preparePublication")}
+              icon="fact"
+              onClick={() => props.onPublish?.()}
+            />
+          </Show>
+          <Show when={props.onManage}>
+            <Btn
+              label={language.t("orchestra.atlas.sheets.territory.title")}
+              icon="territory"
+              onClick={() => props.onManage?.()}
+            />
+          </Show>
         </div>
       </header>
 
@@ -200,9 +230,62 @@ export function AtlasOwnershipDocument(props: AtlasOwnershipDocumentProps) {
         </article>
 
         <aside class="atv-document-margin">
-          <section class="atv-margin-section">
-            <h2>{language.t("orchestra.atlas.v2.ownership")}</h2>
-            <OwnerRead owners={props.owners} policy={props.policy} onOpenSource={props.onOpenSource} />
+          <section class="atv-margin-section atk-ownership-responsibility">
+            <h2>
+              <Icon name="agents" />
+              {language.t("orchestra.atlas.knowledge.responsibility")}
+            </h2>
+            <p class="atv-note">{language.t("orchestra.atlas.knowledge.responsibilityNote")}</p>
+            <For
+              each={props.owners}
+              fallback={<p class="atv-muted">{language.t("orchestra.atlas.v2.owner.missing")}</p>}
+            >
+              {(owner) => (
+                <div class="atk-owner-declaration">
+                  <strong>{owner.name}</strong>
+                  <Show when={owner.source}>
+                    {(source) => <SourceLink source={source()} onOpen={props.onOpenSource} />}
+                  </Show>
+                </div>
+              )}
+            </For>
+            <Show when={props.territory}>
+              {(territory) => (
+                <details class="atk-territory-coverage">
+                  <summary>
+                    {language.t("orchestra.atlas.knowledge.declaredCoverage")}
+                    <Icon name="chev" />
+                  </summary>
+                  <dl>
+                    <dt>{language.t("orchestra.atlas.knowledge.territory")}</dt>
+                    <dd>{territory().name}</dd>
+                    <dt>{language.t("orchestra.atlas.knowledge.authority")}</dt>
+                    <dd>{territory().tier}</dd>
+                  </dl>
+                  <For each={territory().globs}>{(glob) => <code>{glob}</code>}</For>
+                </details>
+              )}
+            </Show>
+          </section>
+          <section class="atv-margin-section atk-ownership-policy">
+            <h2>
+              <Icon name="lock" />
+              {language.t("orchestra.atlas.knowledge.policyAccess")}
+            </h2>
+            <p class="atv-note">{language.t("orchestra.atlas.knowledge.policyAccessNote")}</p>
+            <Show
+              when={props.policy}
+              fallback={<p class="atv-muted">{language.t("orchestra.atlas.v2.policy.missing")}</p>}
+            >
+              {(policy) => (
+                <div class="atk-owner-declaration">
+                  <strong>{policy().label}</strong>
+                  <Show when={policy().source}>
+                    {(source) => <SourceLink source={source()} onOpen={props.onOpenSource} />}
+                  </Show>
+                </div>
+              )}
+            </Show>
           </section>
           <section class="atv-margin-section">
             <h2>{language.t("orchestra.atlas.v2.document.evidence")}</h2>

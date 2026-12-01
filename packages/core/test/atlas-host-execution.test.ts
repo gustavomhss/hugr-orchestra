@@ -43,11 +43,11 @@ const preview: Omit<AtlasHostPreview, "preparedDigest"> = {
 
 async function crashFixture(admitted: boolean) {
   await using directory = await tmpdir()
-  return await Effect.runPromise(openDatabase(directory.path, Effect.gen(function* () {
+  const binding = { data: directory.path, root: directory.path, projectId: ProjectV2.ID.global,
+    accessContextId: `project:${ProjectV2.ID.global}:local-project-read`, location: { directory: AbsolutePath.make(directory.path) } }
+  const written = await Effect.runPromise(openDatabase(directory.path, Effect.gen(function* () {
     const sessions = yield* SessionV2.Service
     const db = (yield* Database.Service).db
-    const binding = { data: directory.path, root: directory.path, projectId: ProjectV2.ID.global,
-      accessContextId: `project:${ProjectV2.ID.global}:local-project-read`, location: { directory: AbsolutePath.make(directory.path) } }
     const store = hostStore(binding)
     const prepared = yield* store.prepare({ kind: "context", member: "backend", scope: "src", expectedManifestId: preview.manifestId }, preview)
     const request: AtlasHostExecuteInput = { operationId: "crash-operation", preparedDigest: prepared.preparedDigest, destination: "session", start: false }
@@ -74,6 +74,21 @@ async function crashFixture(admitted: boolean) {
       completed: yield* host.operation(request.operationId), missing: yield* host.operation("never-executed"),
       activity: yield* host.activity() }
   })))
+  // Close the original service scope and reopen the actual SQLite file and host store. This is the shared
+  // Session read surface after a UI rollback/reload, not an in-memory receipt cache or another admission.
+  const reloaded = await Effect.runPromise(openDatabase(directory.path, Effect.gen(function* () {
+    const sessions = yield* SessionV2.Service
+    const db = (yield* Database.Service).db
+    const host = AtlasHost.open({ sessions, agents: { get: () => Effect.succeed(undefined) },
+      atlas: { snapshot: () => Effect.succeed({ state: "empty" as const }) } }, binding)
+    const restored = yield* host.operation(written.request.operationId)
+    const session = yield* sessions.get(SessionV2.ID.make(written.rows[0]!.id))
+    const listed = yield* sessions.list()
+    const result = yield* host.execute(written.request)
+    return { restored, session, listed, result, rows: yield* db.select().from(SessionTable).all(),
+      inputs: yield* db.select().from(SessionInputTable).all(), activity: yield* host.activity() }
+  })))
+  return { ...written, reloaded }
 }
 
 test("unknown outcome reconciles one durable Session admission after a lost local receipt", async () => {
@@ -89,6 +104,13 @@ test("unknown outcome reconciles one durable Session admission after a lost loca
   expect(found.completed).toEqual({ state: "ok", request: found.request, preview: found.prepared,
     receipt: found.activity.receipts[0] })
   expect(found.missing).toEqual({ state: "missing", operationId: "never-executed" })
+  expect(found.reloaded.restored).toEqual(found.completed)
+  expect(found.reloaded.session.id).toBe(found.rows[0]!.id)
+  expect(found.reloaded.listed.map((session) => session.id)).toEqual([found.rows[0]!.id])
+  expect(found.reloaded.result).toEqual(found.result)
+  expect(found.reloaded.rows).toEqual(found.rows)
+  expect(found.reloaded.inputs).toEqual(found.inputs)
+  expect(found.reloaded.activity).toEqual(found.activity)
 })
 
 test("unknown outcome with no admission rechecks current sources and creates no second Session", async () => {
@@ -100,4 +122,9 @@ test("unknown outcome with no admission rechecks current sources and creates no 
   expect(found.restored.state).toBe("ok")
   expect(found.completed).toEqual({ state: "ok", request: found.request, preview: found.prepared,
     receipt: found.activity.receipts[0] })
+  expect(found.reloaded.restored).toEqual(found.completed)
+  expect(found.reloaded.result).toMatchObject({ state: "ok", receipt: { state: "unknown", started: false } })
+  expect(found.reloaded.session.id).toBe(found.rows[0]!.id)
+  expect(found.reloaded.rows).toEqual(found.rows)
+  expect(found.reloaded.inputs).toEqual([])
 })

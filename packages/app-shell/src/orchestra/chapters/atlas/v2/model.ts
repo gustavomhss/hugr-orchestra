@@ -122,6 +122,7 @@ export function createWorkspaceModel(model: AtlasModel, t: Translate) {
       : undefined
     const policyActors = model.packOwner(id === "." ? "" : id)
     return {
+      territory: territory ? { ...territory, source: declaration } : undefined,
       owners: territory ? [{ id: territory.owner, name: territory.owner, source: declaration }] : [],
       policy: policyActors.length
         ? {

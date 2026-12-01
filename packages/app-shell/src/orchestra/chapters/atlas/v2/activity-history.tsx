@@ -1,0 +1,175 @@
+import { createMemo, For, Show } from "solid-js"
+import { createStore } from "solid-js/store"
+import { useLanguage } from "@/context/language"
+import type { AtlasModel } from "../atlas-model"
+import { Btn } from "../kit/controls"
+import { Icon } from "../kit/chips"
+import { seatName } from "../kit/format"
+import { memoryTaskId, nativeHistory } from "./knowledge-data"
+import { KnowledgeEmpty } from "./knowledge-primitives"
+
+export function AtlasNativeHistory(props: {
+  model: AtlasModel
+  member?: string
+  task?: string
+  orientation?: boolean
+  memory?: boolean
+  onOpenTask: (member: string, task: string, eventId: string) => void
+}) {
+  const language = useLanguage()
+  const history = createMemo(() => nativeHistory(props.model, props.member, props.task))
+  const [page, setPage] = createStore({ count: 40 })
+  const kind = (value: string) =>
+    language.t(
+      value === "task"
+        ? "orchestra.atlas.knowledge.historyTask"
+        : value === "pr"
+          ? "orchestra.atlas.knowledge.historyPr"
+          : value === "project"
+            ? "orchestra.atlas.knowledge.historyRule"
+            : value === "logbook"
+              ? "orchestra.atlas.knowledge.historyLogbook"
+              : "orchestra.atlas.knowledge.historyRecord",
+    )
+  return (
+    <section class="atk-native-history">
+      <div class="atk-section-title">
+        <h2>{language.t("orchestra.atlas.knowledge.nativeHistory")}</h2>
+      </div>
+      <p class="atk-section-description">{language.t("orchestra.atlas.knowledge.nativeHistoryNote")}</p>
+      <Show when={!history().available || history().rejected}>
+        <p class="atk-notice">
+          <Icon name="warning" />
+          <span>
+            {language.t(
+              !history().available
+                ? "orchestra.atlas.knowledge.memoryReadUnknown"
+                : "orchestra.atlas.knowledge.memoryReadPartial",
+              { count: history().rejected ?? 0 },
+            )}
+          </span>
+        </p>
+      </Show>
+      <Show when={props.memory !== false}>
+        <For
+          each={history().memory}
+          fallback={
+            <KnowledgeEmpty
+              title={language.t("orchestra.atlas.knowledge.noNativeHistory")}
+              description={language.t("orchestra.atlas.knowledge.noNativeHistoryNote")}
+              icon="memory"
+            />
+          }
+        >
+          {(stream) => (
+            <section class="atk-history-stream" data-memory-member={stream.member}>
+              <div class="atk-section-title">
+                <h3>{seatName(stream.member)}</h3>
+                <span>{language.t("orchestra.atlas.knowledge.recordCount", { count: stream.records.length })}</span>
+              </div>
+              <div class="atk-timeline">
+                <For each={stream.records.slice(0, page.count)}>
+                  {(record) => (
+                    <article class="atk-event" data-native-event={record.eventId}>
+                      <span class="atk-event-mark">
+                        <Icon name={record.kind === "task" ? "history" : "memory"} />
+                      </span>
+                      <div class="atk-event-copy">
+                        <header>
+                          <h3>{kind(record.kind)}</h3>
+                          <span class="atk-state">
+                            {language.t("orchestra.atlas.knowledge.sequence", { sequence: record.seq })}
+                          </span>
+                        </header>
+                        <Show when={memoryTaskId(record.entry)}>
+                          {(task) => (
+                            <button
+                              type="button"
+                              class="atk-history-task"
+                              onClick={() => props.onOpenTask(stream.member, task(), record.eventId)}
+                            >
+                              {task()}
+                              <Icon name="arrow" />
+                            </button>
+                          )}
+                        </Show>
+                        <p>{record.text || language.t("orchestra.atlas.knowledge.recordNoText")}</p>
+                        <Show when={record.scope}>
+                          <code>{record.scope}</code>
+                        </Show>
+                        <Show when={record.at}>
+                          <time>{record.at}</time>
+                        </Show>
+                        <details>
+                          <summary>
+                            {language.t("orchestra.atlas.knowledge.origin")}
+                            <Icon name="chev" />
+                          </summary>
+                          <code>{record.eventId}</code>
+                          <For each={record.refs}>{(ref) => <code>{ref}</code>}</For>
+                        </details>
+                      </div>
+                    </article>
+                  )}
+                </For>
+              </div>
+              <Show when={stream.records.length > page.count}>
+                <Btn
+                  label={language.t("orchestra.atlas.knowledge.more")}
+                  onClick={() => setPage("count", page.count + 40)}
+                />
+              </Show>
+            </section>
+          )}
+        </For>
+      </Show>
+      <Show when={props.orientation !== false && history().orientation.length}>
+        <section class="atk-history-stream" data-native-stream="orientation">
+          <div class="atk-section-title">
+            <h3>{language.t("orchestra.atlas.knowledge.projectOrientation")}</h3>
+            <span>{language.t("orchestra.atlas.knowledge.recordCount", { count: history().orientation.length })}</span>
+          </div>
+          <div class="atk-timeline">
+            <For each={history().orientation.slice(0, page.count)}>
+              {(record) => (
+                <article class="atk-event" data-native-event={record.eventId}>
+                  <span class="atk-event-mark">
+                    <Icon name="pin" />
+                  </span>
+                  <div class="atk-event-copy">
+                    <header>
+                      <h3>{record.label || language.t("orchestra.atlas.knowledge.projectOrientation")}</h3>
+                      <span class="atk-state">
+                        {language.t("orchestra.atlas.knowledge.sequence", { sequence: record.seq })}
+                      </span>
+                    </header>
+                    <Show when={record.channel}>
+                      <span class="atk-state">{record.channel}</span>
+                    </Show>
+                    <details>
+                      <summary>
+                        {language.t("orchestra.atlas.knowledge.origin")}
+                        <Icon name="chev" />
+                      </summary>
+                      <code>{record.eventId}</code>
+                      <Show when={record.supersedes.length}>
+                        <p>{language.t("orchestra.atlas.knowledge.supersedesRecords")}</p>
+                        <For each={record.supersedes}>{(id) => <code>{id}</code>}</For>
+                      </Show>
+                    </details>
+                  </div>
+                </article>
+              )}
+            </For>
+          </div>
+          <Show when={history().orientation.length > page.count}>
+            <Btn
+              label={language.t("orchestra.atlas.knowledge.more")}
+              onClick={() => setPage("count", page.count + 40)}
+            />
+          </Show>
+        </section>
+      </Show>
+    </section>
+  )
+}

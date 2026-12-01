@@ -1,3 +1,6 @@
+import { migrateAtlasHref } from "./v2/navigation-transition"
+import { AtlasOperationRecovery } from "./v2/operation-recovery"
+import { AtlasSetupWorkspace } from "./v2/operations-workspace"
 import { useLocation, useNavigate } from "@solidjs/router"
 import { makeEventListener } from "@solid-primitives/event-listener"
 import { createEffect, createMemo, createResource, lazy, Match, onCleanup, Show, Switch } from "solid-js"
@@ -40,8 +43,8 @@ export default function AtlasPage(props: ChapterPageProps) {
   const location = useLocation()
   const navigate = useNavigate()
   const route = createMemo(() => parseAtlasRoute(location.pathname, location.search))
-  const v2 = () => route().query.experience === "2"
-  const workspace = () => v2() && ["explore", "unit", "ownership", "facts", "queries"].includes(route().view)
+  const v2 = () => route().query.experience !== "1"
+  const workspace = () => v2()
   const controller = createAtlasController((error) => {
     if (error instanceof AtlasAPIError)
       return {
@@ -110,7 +113,7 @@ export default function AtlasPage(props: ChapterPageProps) {
         : current.view === "ownership"
           ? (current.query.own ?? current.query.scope ?? ".")
           : current.param
-    return `${controller.state.key ?? ""}\0${current.view}\0${place}`
+    return `${controller.state.key ?? ""}\0${current.view}\0${current.query.surface ?? ""}\0${place}`
   })
   createEffect(() => {
     const key = scrollKey()
@@ -127,7 +130,7 @@ export default function AtlasPage(props: ChapterPageProps) {
   onCleanup(() => scrolling.sequence++)
   const go = (href: string, replace?: boolean) => {
     rememberPosition()
-    navigate(href, { replace })
+    navigate(migrateAtlasHref(route(), href), { replace })
   }
   const value: AtlasContextValue = {
     route,
@@ -179,6 +182,7 @@ export default function AtlasPage(props: ChapterPageProps) {
         class="atlas-scope wf-scope atlas-workbench"
         classList={{ "atw-frame": v2() }}
         data-component="orchestra-atlas"
+        data-atlas-experience={v2() ? "2" : "1"}
       >
         <Show when={v2()} fallback={<AtlasRail />}>
           <AtlasNavigation route={route()} model={model()} onNavigate={go} />
@@ -232,6 +236,9 @@ export default function AtlasPage(props: ChapterPageProps) {
               </div>
             }
           >
+            <Match when={v2() && route().query.hostOperation && (!model() || !model()?.R.catalog)}>
+              <AtlasOperationRecovery operationId={route().query.hostOperation} />
+            </Match>
             <Match when={controller.state.unavailable}>
               <div class="at-page narrow">
                 <div class="mx-empty at-held">
@@ -254,16 +261,23 @@ export default function AtlasPage(props: ChapterPageProps) {
               <GenesisKnowledgeOnly />
             </Match>
             <Match when={controller.state.empty}>
-              <div class="at-page narrow">
-                <div class="mx-empty at-held">
-                  <span class="mx-mark">
-                    <Icon name="atlas" />
-                  </span>
-                  <strong>{language.t("orchestra.atlas.frame.empty.title")}</strong>
-                  <p>{language.t("orchestra.atlas.frame.empty.body")}</p>
-                  <AtlasSetup />
-                </div>
-              </div>
+              <Show
+                when={v2()}
+                fallback={
+                  <div class="at-page narrow">
+                    <div class="mx-empty at-held">
+                      <span class="mx-mark">
+                        <Icon name="atlas" />
+                      </span>
+                      <strong>{language.t("orchestra.atlas.frame.empty.title")}</strong>
+                      <p>{language.t("orchestra.atlas.frame.empty.body")}</p>
+                      <AtlasSetup />
+                    </div>
+                  </div>
+                }
+              >
+                <AtlasSetupWorkspace />
+              </Show>
             </Match>
             <Match when={model()}>
               {(current) => (

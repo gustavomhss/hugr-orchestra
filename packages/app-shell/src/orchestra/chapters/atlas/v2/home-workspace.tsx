@@ -1,0 +1,211 @@
+import { createResource, For, Show } from "solid-js"
+import { createStore } from "solid-js/store"
+import { useLanguage } from "@/context/language"
+import { useAtlas } from "../atlas-context"
+import type { AtlasModel } from "../atlas-model"
+import type { AtlasRoute } from "../atlas-route"
+import { Btn } from "../kit/controls"
+import { Icon } from "../kit/chips"
+import { investigationHref } from "./state"
+import type { createWorkspaceModel } from "./model"
+import type { AtlasWorkspaceAPI } from "./workspace-api"
+import "./home.css"
+
+const DESTINATIONS = [
+  { id: "understand", icon: "graph", view: "explore", query: { surface: "map" } },
+  { id: "responsibility", icon: "territory", view: "ownership", query: {} },
+  { id: "investigate", icon: "search", view: "queries", query: {} },
+  { id: "change", icon: "branch", view: "explore", query: { surface: "changes" } },
+] as const
+
+export function AtlasHomeWorkspace(props: {
+  active: boolean
+  model: AtlasModel
+  route: AtlasRoute
+  workspace: NonNullable<ReturnType<typeof createWorkspaceModel>>
+  api: AtlasWorkspaceAPI
+}) {
+  const atlas = useAtlas()
+  const language = useLanguage()
+  const [form, setForm] = createStore({ search: "" })
+  const [saved, { refetch }] = createResource(
+    () => props.active,
+    async () => {
+      try {
+        return await props.api.list()
+      } catch (error) {
+        console.error("Atlas recent investigations unavailable", error)
+        throw error
+      }
+    },
+  )
+  const recent = () => {
+    if (saved.error) return []
+    const value = saved()
+    return value?.state === "ok"
+      ? value.entries
+          .filter((entry) => entry.kind === "investigation")
+          .toSorted((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+          .slice(0, 4)
+      : []
+  }
+  const search = () => {
+    if (form.search.trim())
+      atlas.go(
+        investigationHref(props.route, "explore", {
+          surface: "map",
+          scope: ".",
+          mapFilter: form.search.trim(),
+          object: undefined,
+        }),
+      )
+  }
+  return (
+    <section class="atlas-v2 athome-page" data-atlas-v2="home-workspace" hidden={!props.active}>
+      <header class="athome-hero">
+        <span class="atw-eyebrow">{props.model.R.project} · Atlas</span>
+        <h1>{language.t("orchestra.atlas.home.title")}</h1>
+        <p>{language.t("orchestra.atlas.home.description")}</p>
+        <form
+          class="athome-search"
+          onSubmit={(event) => {
+            event.preventDefault()
+            search()
+          }}
+        >
+          <Icon name="search" />
+          <input
+            aria-label={language.t("orchestra.atlas.home.search")}
+            placeholder={language.t("orchestra.atlas.home.searchPlaceholder")}
+            value={form.search}
+            onInput={(event) => setForm("search", event.currentTarget.value)}
+          />
+          <button type="submit" disabled={!form.search.trim()} aria-label={language.t("orchestra.atlas.home.search")}>
+            <Icon name="arrow" />
+          </button>
+        </form>
+      </header>
+      <div class="athome-main">
+        <section class="athome-intents">
+          <h2>{language.t("orchestra.atlas.home.choose")}</h2>
+          <For each={DESTINATIONS}>
+            {(destination, index) => (
+              <button
+                type="button"
+                class="athome-intent"
+                onClick={() => atlas.go(investigationHref(props.route, destination.view, destination.query))}
+              >
+                <span class="athome-intent-icon">
+                  <Icon name={destination.icon} />
+                </span>
+                <span>
+                  <strong>{language.t(`orchestra.atlas.home.${destination.id}.title`)}</strong>
+                  <small>{language.t(`orchestra.atlas.home.${destination.id}.description`)}</small>
+                </span>
+                <span class="athome-intent-number">0{index() + 1}</span>
+                <Icon name="arrow" />
+              </button>
+            )}
+          </For>
+        </section>
+        <aside class="athome-aside">
+          <section class="athome-learning">
+            <span class="athome-learning-mark">
+              <Icon name="workflow" />
+            </span>
+            <h2>{language.t("orchestra.atlas.home.learnTitle")}</h2>
+            <p>{language.t("orchestra.atlas.home.learnDescription")}</p>
+            <Btn
+              label={language.t("orchestra.atlas.home.learn")}
+              icon="arrow"
+              onClick={() =>
+                atlas.go(
+                  investigationHref(props.route, "explore", { surface: "flows", flow: undefined, step: undefined }),
+                )
+              }
+            />
+            <button
+              type="button"
+              class="athome-screen-link"
+              onClick={() => atlas.go(investigationHref(props.route, "explore", { surface: "screens" }))}
+            >
+              <Icon name="dock" />
+              {language.t("orchestra.atlas.home.screens")}
+              <Icon name="arrow" />
+            </button>
+          </section>
+          <section class="athome-read">
+            <span class="atw-eyebrow">{language.t("orchestra.atlas.home.reading")}</span>
+            <div>
+              <span class="atv-status-dot" data-coverage={props.workspace.catalog.coverage.classification} />
+              <strong>
+                {language.t(`orchestra.atlas.v2.coverage.${props.workspace.catalog.coverage.classification}`)}
+              </strong>
+            </div>
+            <p>{language.t("orchestra.atlas.home.coverageNote")}</p>
+            <dl>
+              <dt>{language.t("orchestra.atlas.home.files")}</dt>
+              <dd>{props.workspace.catalog.coverage.extraction.trackedFiles}</dd>
+              <dt>{language.t("orchestra.atlas.home.facts")}</dt>
+              <dd>
+                {props.workspace.knowledgeAvailable
+                  ? props.model.facts.length
+                  : language.t("orchestra.atlas.workspace.unknown")}
+              </dd>
+            </dl>
+            <Show when={props.model.curationCount() > 0}>
+              <button type="button" onClick={() => atlas.go(investigationHref(props.route, "review"))}>
+                <Icon name="inbox" />
+                {language.t("orchestra.atlas.home.reviewCount", { count: props.model.curationCount() })}
+                <Icon name="arrow" />
+              </button>
+            </Show>
+          </section>
+        </aside>
+      </div>
+      <section class="athome-recent">
+        <div class="atn-section-heading">
+          <h2>{language.t("orchestra.atlas.home.recent")}</h2>
+          <Btn
+            label={language.t("orchestra.atlas.home.allSaved")}
+            icon="arrow"
+            onClick={() => atlas.go(investigationHref(props.route, "queries", { collection: "saved" }))}
+          />
+        </div>
+        <Show when={saved.error}>
+          <p class="atn-muted">
+            {language.t("orchestra.atlas.home.recentError")}{" "}
+            <Btn label={language.t("orchestra.atlas.v2.retry")} onClick={() => void refetch()} />
+          </p>
+        </Show>
+        <Show when={saved.loading}>
+          <p class="atn-muted" role="status">
+            {language.t("orchestra.atlas.v2.read.loading")}
+          </p>
+        </Show>
+        <div class="athome-recent-list">
+          <For
+            each={recent()}
+            fallback={
+              <Show when={!saved.loading && !saved.error}>
+                <p class="atn-muted">{language.t("orchestra.atlas.home.noRecent")}</p>
+              </Show>
+            }
+          >
+            {(entry) => (
+              <button
+                type="button"
+                onClick={() => atlas.go(investigationHref(props.route, "queries", { saved: entry.artifactId }))}
+              >
+                <Icon name="search" />
+                <strong>{entry.title}</strong>
+                <code>{entry.artifactId.slice(0, 10)}</code>
+                <Icon name="arrow" />
+              </button>
+            )}
+          </For>
+        </div>
+      </section>
+    </section>
+  )
+}

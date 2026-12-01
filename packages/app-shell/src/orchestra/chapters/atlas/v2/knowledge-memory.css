@@ -1,0 +1,314 @@
+.atk-members {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-block-end: 30px;
+}
+.atk-members > button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-inline-size: 0;
+  padding: 14px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-lg);
+  background: var(--mx-modal);
+  color: var(--mx-strong);
+  text-align: start;
+}
+.atk-members > button:hover {
+  background: var(--mx-soft);
+}
+.atk-members > button[aria-current="page"] {
+  border-color: color-mix(in srgb, var(--mx-blue) 45%, var(--mx-line));
+  background: var(--atv-selected);
+}
+.atk-member-avatar {
+  display: grid;
+  place-items: center;
+  inline-size: 34px;
+  block-size: 34px;
+  flex: none;
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-soft);
+  color: var(--mx-dim);
+  font-size: var(--atv-control);
+}
+.atk-members > button > span:nth-child(2) {
+  display: grid;
+  gap: 3px;
+  min-inline-size: 0;
+}
+.atk-members strong {
+  font-size: var(--atv-control);
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.atk-members small {
+  color: var(--mx-dim);
+  font-size: var(--atv-meta);
+}
+.atk-member-count {
+  margin-inline-start: auto;
+  color: var(--mx-dim);
+  font-size: var(--atv-meta);
+}
+.atk-memory-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr);
+  gap: 28px;
+  align-items: start;
+}
+.atk-memory-tasks > .atk-search {
+  margin-block-end: 16px;
+}
+.atk-task-row strong {
+  font-size: var(--atv-control);
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.atlas-v2 .atk-task-row p {
+  color: var(--mx-dim);
+  font-size: var(--atv-control);
+  line-height: 1.6;
+}
+.atk-task-row small {
+  color: var(--mx-dim);
+  font-size: var(--atv-meta);
+}
+.atk-project-memory {
+  padding: 22px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-lg);
+  background: var(--mx-modal);
+}
+.atk-memory-rule {
+  display: grid;
+  gap: 8px;
+  padding-block: 16px;
+  border-block-start: 1px solid var(--mx-line);
+}
+.atlas-v2 .atk-memory-rule p {
+  font-size: var(--atv-control);
+  line-height: 1.7;
+}
+.atk-memory-rule code,
+.atk-memory-rule small {
+  color: var(--mx-dim);
+  font-size: var(--atv-meta);
+}
+.atk-memory-rule.is-proposal {
+  border-inline-start: 2px solid var(--mx-blue);
+  padding-inline-start: 14px;
+}
+.atk-inline-empty {
+  color: var(--mx-dim);
+  font-size: var(--atv-control);
+  padding-block: 16px;
+}
+.atk-memory-detail {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.atk-checkpoint-list {
+  display: grid;
+  gap: 8px;
+}
+.atlas-v2 .atk-checkpoint-list h2 {
+  font-size: var(--atv-control);
+  font-weight: 550;
+}
+.atlas-v2 .atk-checkpoint-list > p {
+  font-size: var(--atv-meta);
+  color: var(--mx-dim);
+  margin-block-end: 12px;
+}
+.atk-checkpoint-list > button {
+  padding: 16px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-modal);
+  color: var(--mx-strong);
+  text-align: start;
+}
+.atk-checkpoint-list > button.is-selected {
+  background: var(--atv-selected);
+  border-color: color-mix(in srgb, var(--mx-blue) 45%, var(--mx-line));
+}
+.atk-checkpoint-list > button > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--atv-meta);
+}
+.atk-checkpoint-list strong {
+  font-weight: 550;
+}
+.atlas-v2 .atk-checkpoint-list button p {
+  margin-block: 10px 8px;
+  font-size: var(--atv-control);
+  line-height: 1.55;
+}
+.atk-checkpoint-list code {
+  color: var(--mx-dim);
+}
+.atk-memory-record {
+  min-inline-size: 0;
+  padding: 28px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-lg);
+  background: var(--mx-modal);
+}
+.atlas-v2 .atk-memory-record h2 {
+  font: 550 var(--orchestra-font-size-2xl) / 1.4 var(--mx-emphasis);
+  overflow-wrap: anywhere;
+}
+.atlas-v2 .atk-memory-record header p {
+  margin-block-start: 12px;
+  color: var(--mx-dim);
+  font-size: var(--atv-control);
+}
+.atk-record-fold {
+  margin-block-start: 26px !important;
+}
+.atk-record-fold > div {
+  padding-block: 18px;
+  border-block-start: 1px solid var(--mx-line);
+}
+.atk-record-fold dt {
+  margin-block-end: 8px;
+  color: var(--mx-dim);
+  font-size: var(--atv-meta);
+  font-weight: 550;
+}
+.atk-record-fold dd {
+  font-size: var(--atv-control);
+  line-height: 1.8;
+}
+.atk-record-fold dd p + p {
+  margin-block-start: 6px;
+}
+.atk-record-origin {
+  padding-block: 14px;
+  border-block-start: 1px solid var(--mx-line);
+}
+.atk-record-origin > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--atv-control);
+  cursor: pointer;
+  list-style: none;
+}
+.atk-record-origin[open] > summary {
+  margin-block-end: 16px;
+}
+.atk-record-origin > code {
+  display: block;
+  margin-block: 7px;
+}
+.atk-resume {
+  padding-block-start: 22px;
+  border-block-start: 1px solid var(--mx-line);
+}
+.atlas-v2 .atk-resume h3 {
+  font-size: var(--atv-body);
+  font-weight: 550;
+}
+.atlas-v2 .atk-resume > p {
+  margin-block: 10px 16px;
+  color: var(--mx-dim);
+  font-size: var(--atv-control);
+}
+
+.atk-checkpoint-list > button:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+.atk-pr-history {
+  margin-block-start: 32px;
+}
+.atk-pr-record {
+  border-block-start: 1px solid var(--mx-line);
+  font-size: var(--atv-control);
+}
+.atk-pr-record > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-block: 16px;
+  list-style: none;
+  cursor: pointer;
+}
+.atk-pr-record > summary > .wf-ic:last-child {
+  margin-inline-start: auto;
+}
+.atk-pr-record > summary > strong {
+  font-weight: 500;
+}
+.atk-pr-record > div {
+  padding: 0 26px 18px;
+}
+.atlas-v2 .atk-pr-record h3 {
+  margin-block: 14px 8px;
+  font-size: var(--atv-meta);
+  font-weight: 550;
+  color: var(--mx-dim);
+}
+.atlas-v2 .atk-pr-record p {
+  margin-block: 6px;
+  line-height: 1.7;
+}
+.atk-other-rules {
+  margin-block-start: 20px;
+  border-block-start: 1px solid var(--mx-line);
+  padding-block-start: 18px;
+}
+.atk-other-rules > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+  cursor: pointer;
+  font-size: var(--atv-control);
+}
+.atk-other-rules > summary > span {
+  margin-inline-start: auto;
+  color: var(--mx-dim);
+  font-size: var(--atv-meta);
+}
+.atk-other-rules[open] > summary {
+  margin-block-end: 16px;
+}
+@container atlas-v2 (max-width: 850px) {
+  .atk-members {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .atk-memory-overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .atk-memory-detail {
+    grid-template-columns: minmax(190px, 0.65fr) minmax(0, 1fr);
+    gap: 16px;
+  }
+  .atk-memory-record {
+    padding: 22px;
+  }
+}
+@container atlas-v2 (max-width: 600px) {
+  .atk-memory-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .atk-checkpoint-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .atk-checkpoint-list > :is(h2, p) {
+    grid-column: 1 / -1;
+  }
+  .atk-members > button {
+    padding: 12px;
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "contractRevision": "AT2-R1",
+  "baseGate": "Accepted B01–B08; execution/base-status.json",
+  "workPackages": [
+    {
+      "id": "AT2-EXP-CATALOG",
+      "status": "IN_PROGRESS",
+      "owner": "Catálogo e exploração",
+      "executor": "/root/atlas_explore_finish",
+      "reviewer": "/root",
+      "bindingRequired": true,
+      "objective": "Conectar catálogo real, IDs e finalidade sem depender da existência de fatos.",
+      "inputs": ["PLAN.md §§4–5 e 21", "Índice, fontes suportadas e declarações de finalidade"],
+      "outputs": {
+        "vertical-catalog": "Unidade real com arquivo, fato/ownership relacionados e referências para a fatia.",
+        "catalog": "Catálogo por escopo com IDs, origem/revisão, finalidade e fallback."
+      },
+      "dependsOn": [
+        {
+          "wp": "AT2-BASE-READ",
+          "output": "read-contract",
+          "stage": "integration"
+        },
+        {
+          "wp": "AT2-BASE-CAP",
+          "output": "capability-contracts",
+          "stage": "integration"
+        }
+      ],
+      "criteria": {
+        "completeness": ["Itens sem fatos, módulos e agrupamentos têm tratamento explícito."],
+        "success": ["Objeto conserva identidade entre perspectivas; nome/finalidade não substituem ID."],
+        "sharedRef": "workPackageRules",
+        "planRef": "PLAN.md"
+      },
+      "gates": [
+        {
+          "id": "B08",
+          "obligation": "contribute"
+        },
+        {
+          "id": "AT2-UX-FIND",
+          "obligation": "provide_corpus"
+        }
+      ],
+      "writes": true,
+      "formatChange": "none",
+      "evidenceRefs": [],
+      "implementationCommits": [],
+      "planSections": ["4", "5", "21"],
+      "contractRevision": "AT2-R1",
+      "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "baseCommit": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
+      "qualityStandards": [
+        "Preservar IDs nativos, autoridade, contexto de acesso e fontes.",
+        "Verificar estados e combinações relevantes ao risco; sem produto cartesiano.",
+        "Validar visualmente as superfícies aplicáveis e cumprir os gates exigidos pelo repositório."
+      ],
+      "DoD": [
+        "Entregas e critérios do WP satisfeitos.",
+        "Evidência vinculada ao contrato, commit de implementação e corpus/ambiente aplicável.",
+        "Revisor identificado registra aceite; gates de execução aplicáveis passam.",
+        "Se houver escrita, declarar formatChange e atender à compatibilidade prevista em AT2-MIG-WRITE."
+      ],
+      "invariants": [
+        "Preservar IDs e manifestos nativos ao pesquisar, projetar, selecionar e aprofundar.",
+        "Filtros e paginação são apresentação; não recalculam nem limitam silenciosamente o alcance analítico.",
+        "Cada aresta agregada conserva os vínculos nativos e sua origem; nenhuma ligação é inventada entre nós visíveis.",
+        "Seleção, escopo, origem do impacto e alvo de preparação permanecem separados.",
+        "Atualização de fatos não redefine o nível semântico nem a posição de leitura.",
+        "A avaliação humana não é substituída por execução de agentes ou testes automatizados."
+      ],
+      "interruptCondition": "Violação dos contratos de leitura/identidade ou dependência indisponível impede apenas o critério afetado.",
+      "resumeCondition": "Fonte/contrato compatível e evidência necessária disponíveis; retomar do entregável identificado.",
+      "implementationScope": [
+        "Pesquisa recursiva por nome, caminho e finalidade com proveniência disponível.",
+        "Três níveis semânticos de detalhe; teclado, seleção de relações e retorno ao viewport.",
+        "Inspector de relações agregadas com vínculos nativos, direção, revisão e fonte."
+      ],
+      "verification": {
+        "sourceReview": "COMPLETE_PENDING_INDEPENDENT_REVIEW",
+        "typecheck": "PENDING",
+        "scopedCI": "PENDING",
+        "visualReview": "PENDING",
+        "humanFindability": "PENDING_EXTERNAL_SESSIONS",
+        "sourceReviewNotes": [
+          "Arestas projetadas conservam direção e vínculos nativos; contenção não vira dependência.",
+          "Pesquisa recursiva preserva finalidade e fonte; sem finalidade, apenas nome/caminho podem corresponder.",
+          "Paginação e limite de desenho são declarados; não alteram análise/manifesto.",
+          "As sessões humanas, CI e revisão visual desta implementação ainda não foram executadas."
+        ]
+      },
+      "implementationState": "IMPLEMENTED_AWAITING_INTEGRATION_AND_CI",
+      "testFiles": ["packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.test.ts"],
+      "guide": "docs/guides/atlas-exploration.md"
+    },
+    {
+      "id": "AT2-EXP-FIND",
+      "status": "IN_PROGRESS",
+      "owner": "UX e catálogo",
+      "executor": "/root/atlas_explore_finish",
+      "reviewer": "/root",
+      "bindingRequired": true,
+      "objective": "Demonstrar encontrabilidade por finalidade de produto.",
+      "inputs": ["PLAN.md §18", "Seis objetos reais e protocolo formativo"],
+      "outputs": {
+        "purpose-findability": "Resultados formativos da tarefa por finalidade, com objeto/evidência, tempo e intervenções."
+      },
+      "dependsOn": [
+        {
+          "wp": "AT2-EXP-CATALOG",
+          "output": "catalog",
+          "stage": "integration"
+        },
+        {
+          "wp": "AT2-BASE-UX",
+          "output": "evaluation-protocol",
+          "stage": "integration"
+        },
+        {
+          "wp": "AT2-BASE-GATE",
+          "output": "base-exit",
+          "stage": "final_acceptance"
+        }
+      ],
+      "criteria": {
+        "completeness": ["Executar a tarefa por finalidade nas cinco sessões previstas."],
+        "success": ["Pelo menos quatro de cinco concluem em até quatro minutos sem orientação."],
+        "sharedRef": "workPackageRules",
+        "planRef": "PLAN.md"
+      },
+      "gates": [
+        {
+          "id": "AT2-UX-FIND",
+          "obligation": "execute_purpose_task"
+        }
+      ],
+      "writes": false,
+      "formatChange": "none",
+      "evidenceRefs": [],
+      "implementationCommits": [],
+      "planSections": ["18"],
+      "contractRevision": "AT2-R1",
+      "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "baseCommit": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
+      "qualityStandards": [
+        "Preservar IDs nativos, autoridade, contexto de acesso e fontes.",
+        "Verificar estados e combinações relevantes ao risco; sem produto cartesiano.",
+        "Validar visualmente as superfícies aplicáveis e cumprir os gates exigidos pelo repositório."
+      ],
+      "DoD": [
+        "Entregas e critérios do WP satisfeitos.",
+        "Evidência vinculada ao contrato, commit de implementação e corpus/ambiente aplicável.",
+        "Revisor identificado registra aceite; gates de execução aplicáveis passam.",
+        "Se houver escrita, declarar formatChange e atender à compatibilidade prevista em AT2-MIG-WRITE."
+      ],
+      "invariants": [
+        "Preservar IDs e manifestos nativos ao pesquisar, projetar, selecionar e aprofundar.",
+        "Filtros e paginação são apresentação; não recalculam nem limitam silenciosamente o alcance analítico.",
+        "Cada aresta agregada conserva os vínculos nativos e sua origem; nenhuma ligação é inventada entre nós visíveis.",
+        "Seleção, escopo, origem do impacto e alvo de preparação permanecem separados.",
+        "Atualização de fatos não redefine o nível semântico nem a posição de leitura.",
+        "A avaliação humana não é substituída por execução de agentes ou testes automatizados."
+      ],
+      "interruptCondition": "Violação dos contratos de leitura/identidade ou dependência indisponível impede apenas o critério afetado.",
+      "resumeCondition": "Fonte/contrato compatível e evidência necessária disponíveis; retomar do entregável identificado.",
+      "implementationScope": [
+        "Preparar superfície e protocolo executável de pesquisa por finalidade; prova humana permanece pendente."
+      ],
+      "verification": {
+        "sourceReview": "COMPLETE_PENDING_INDEPENDENT_REVIEW",
+        "typecheck": "PENDING",
+        "scopedCI": "PENDING",
+        "visualReview": "PENDING",
+        "humanFindability": "PENDING_EXTERNAL_SESSIONS",
+        "sourceReviewNotes": [
+          "Arestas projetadas conservam direção e vínculos nativos; contenção não vira dependência.",
+          "Pesquisa recursiva preserva finalidade e fonte; sem finalidade, apenas nome/caminho podem corresponder.",
+          "Paginação e limite de desenho são declarados; não alteram análise/manifesto.",
+          "As sessões humanas, CI e revisão visual desta implementação ainda não foram executadas."
+        ]
+      },
+      "externalEvidence": {
+        "state": "PENDING",
+        "requirement": "Cinco pessoas sem os caminhos fornecidos; pelo menos quatro concluem em até quatro minutos, identificando objeto e evidência.",
+        "blockedUntil": "Sessões formativas reais registradas no corpus aprovado."
+      },
+      "implementationState": "SURFACE_READY_PROTOCOL_RETAINED_SESSIONS_PENDING",
+      "testFiles": ["packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.test.ts"],
+      "guide": "docs/guides/atlas-exploration.md"
+    }
+  ]
+}

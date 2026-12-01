@@ -9,6 +9,10 @@ import {
   ATLAS_CORPUS_SCOPE,
   createAtlasCorpus,
 } from "./atlas-v2-corpus.fixture"
+import { setupSyntheticAtlas } from "./atlas-v2-synthetic.fixture"
+import { createCaptureHarness } from "./atlas-v2-capture.helpers"
+import { exploreFactSource, knowledgeSurfaces, queryPlanResultSave, screensAndFlows } from "./atlas-v2-capture.journeys"
+import { hostOperationLifetime, impactWitnessDiffSource, proposalContextPreview } from "./atlas-v2-capture.impact-host"
 
 type Capture = {
   file: string
@@ -301,7 +305,7 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
             for (const fact of corpus.snapshot.facts)
               await expect(answer.locator(`button[data-fact-key="${fact.key}"]`)).toContainText(fact.claim)
             await expect(answer.locator("details[data-coverage]")).toHaveAttribute("data-coverage", "partial")
-            await expect(answer.locator("button[data-fact-key]").first()).toBeInViewport({ ratio: 1 })
+            await expect(answer.locator(`button[data-fact-key="${fact.key}"]`)).toBeInViewport({ ratio: 1 })
           })
           captures.push(
             await capture(page, testInfo, {
@@ -313,7 +317,7 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
           )
           // Editing a question must not silently relabel a result already read for another scope.
           await query.getByRole("button", { name: "Editar consulta", exact: true }).click()
-          await query.getByLabel("Escopo", { exact: true }).selectOption(ATLAS_CORPUS_SCOPE)
+          await query.getByLabel("Escopo", { exact: true }).selectOption(".")
           await expect(answer).toHaveAttribute("data-result-scope", ATLAS_CORPUS_ANCHOR)
         } catch (error) {
           failed = true
@@ -418,6 +422,53 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
     await corpus.dispose()
   }
 })
+
+// Broader product coverage has deliberately synthetic responses, kept separate from the native test above.
+// Every new context has its own requests, artifact collection, holds and storage. Screenshots require review;
+// these tests do not confer visual acceptance, a native correctness verdict or formative user evidence.
+for (const width of [1440, 1024, 390]) {
+  for (const theme of ["light", "dark"] as const) {
+    test.describe(`Atlas 2 synthetic UI ${width}/${theme}`, () => {
+      test.use({ viewport: { width, height: 900 }, colorScheme: theme, locale: "pt-BR", reducedMotion: "reduce" })
+      test("captures every workspace and critical journeys @production-channel", async ({ page }, testInfo) => {
+        test.setTimeout(300_000)
+        if (!process.env.CI) throw new Error("Run Atlas captures through GitHub Actions test-ci, not locally")
+        expect(testInfo.config.metadata.bundle).toBe("production")
+        const fixture = await setupSyntheticAtlas(page, theme)
+        const h = createCaptureHarness(page, testInfo, fixture, { width, height: 900, theme })
+        let completed = false
+        try {
+          await test.step("Home", async () => {
+            await h.go("overview")
+            const home = h.surface("home-workspace")
+            await expect(home.locator(".athome-intent")).toHaveCount(4)
+            await expect(home.locator(".athome-search input")).toBeEditable()
+            await h.capture("home", home)
+          })
+          await test.step("Map, ownership, fact, source and browser history", () => exploreFactSource(h))
+          await test.step("Knowledge, review, memory, activity, operations and discovery", () => knowledgeSurfaces(h))
+          await test.step("Explicit query plan, execution and saved result", () => queryPlanResultSave(h))
+          await test.step("Screen mapping and explanatory flow", () => screensAndFlows(h))
+          await test.step("Comparison, side-local paths, removed object and diff", () => impactWitnessDiffSource(h))
+          await test.step("Proposal and explicit context preview", () => proposalContextPreview(h))
+          if (width === 1440 && theme === "light")
+            await test.step("Pending operation identity and stale recovery", () => hostOperationLifetime(h))
+          expect(h.journeys).toEqual([
+            "explore-fact-source-history",
+            "query-plan-result-save",
+            "impact-witness-diff-source-history",
+            "proposal-context-preview",
+            ...(width === 1440 && theme === "light" ? ["host-operation-lifetime-and-stale-recovery"] : []),
+          ])
+          h.healthy()
+          completed = true
+        } finally {
+          await h.finish(completed)
+        }
+      })
+    })
+  }
+}
 
 // Two supplementary inspections of the new contextual panel; the three-reference matrix remains twelve PNGs.
 async function capturePanel(page: Page, testInfo: TestInfo, kind: string) {

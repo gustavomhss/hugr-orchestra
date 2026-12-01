@@ -1,10 +1,12 @@
 import { expect, test } from "bun:test"
-import { Effect } from "effect"
+import { Effect, Schema } from "effect"
 import { mkdtemp, readFile, rm, writeFile, symlink } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"
-import { readDigest } from "@orchestra/atlas-boundary/surface"
+import { createHash } from "node:crypto"
+import { identifyReadManifest, readDigest } from "@orchestra/atlas-boundary/surface"
 import { AtlasWorkspace } from "../src/atlas-workspace"
+import { AtlasWorkspaceArtifact, AtlasWorkspaceContent } from "@orchestra/schema/atlas-workspace"
 import type { AtlasWorkspaceSave } from "@orchestra/schema/atlas-workspace"
 
 const input = (executionId = "execution-1", expectedRevision = 0): AtlasWorkspaceSave => ({
@@ -26,6 +28,30 @@ async function fixture(run: (data: string) => Promise<void>) {
 }
 const binding = (data: string, projectId = "project-a") => ({ data, projectId, accessContextId: `project:${projectId}:local-project-read` })
 const root = (data: string) => path.join(data, "projects", readDigest("project-a"), "atlas-ui", "v1")
+
+// These records are deliberately synthetic. The tests exercise persisted content validation, not code proof.
+const manifest = identifyReadManifest({
+  schemaVersion: 1, canonicalization: "atlas-read-tuples-v1", projectId: "project-a",
+  code: { revision: "synthetic-revision", tree: null, trackedDigest: null, mode: "git-tree",
+    enumeration: "unavailable", workingTreeConsumed: false },
+  observationDigest: readDigest("synthetic narrative fixture"),
+  consistency: { state: "mixed", sources: ["synthetic-fixture"], limitations: ["no-native-evidence"] },
+})
+const source = { id: "code:src/a.ts", path: "src/a.ts", kind: "code", revision: "synthetic-revision",
+  manifestId: manifest.manifestId }
+
+// Install schema-valid, correctly addressed bytes directly, modeling preexisting storage that did not pass
+// today's writer. A valid envelope hash and host binding must not bypass the reader's domain checks.
+async function storedArtifact(data: string, value: AtlasWorkspaceSave) {
+  await AtlasWorkspace.directory(binding(data), true)
+  const body = { ...Schema.decodeUnknownSync(AtlasWorkspaceContent)(value), schemaVersion: 1 as const,
+    projectId: binding(data).projectId, accessContextId: binding(data).accessContextId }
+  const artifact = Schema.decodeUnknownSync(AtlasWorkspaceArtifact)({ ...body, artifactId: readDigest(body) })
+  const filename = path.join(root(data), "objects", `${artifact.artifactId}.json`)
+  const bytes = AtlasWorkspace.canonical(artifact)
+  await writeFile(filename, bytes)
+  return { artifactId: artifact.artifactId, filename, bytes }
+}
 
 test("saved results survive reexecution and label updates without changing original content", () => fixture(async (data) => {
   const store = AtlasWorkspace.open(binding(data))
@@ -100,4 +126,86 @@ test("symlink payloads and modified immutable content are rejected", () => fixtu
   await writeFile(target, JSON.stringify(original))
   await symlink(target, objectPath)
   await expect(Effect.runPromise(store.read(saved.artifactId))).rejects.toThrow("Unsafe")
+}))
+
+test("reopening a flow validates its recorded-execution evidence and envelope sources", () => fixture(async (data) => {
+  const store = AtlasWorkspace.open(binding(data))
+  const document = {
+    schemaVersion: 1, title: "Synthetic explanatory flow", classification: "explanatory",
+    origin: { producer: "synthetic-fixture", version: "1" }, manifest, sources: [source],
+    steps: [{ id: "step-a", objectId: source.path, title: "Read source", explanation: "Synthetic explanation",
+      sourceRefs: [source.id], next: [] }], evidenceRefs: [],
+  }
+  const value: AtlasWorkspaceSave = { ...input(), kind: "flow", payload: Schema.decodeUnknownSync(Schema.Json)(document),
+    sourceRefs: [source], manifestRefs: [manifest.manifestId] }
+  const saved = await Effect.runPromise(store.save(value))
+  if (saved.state !== "ok") throw new Error("valid flow save failed")
+  expect((await Effect.runPromise(store.read(saved.artifactId))).state).toBe("ok")
+
+  const unsupportedExecution = await storedArtifact(data, { ...value,
+    payload: Schema.decodeUnknownSync(Schema.Json)({ ...document, classification: "recorded-execution", evidenceRefs: [source.id] }) })
+  await expect(Effect.runPromise(store.read(unsupportedExecution.artifactId))).rejects.toThrow("flow-execution-source-required")
+  expect(await readFile(unsupportedExecution.filename, "utf8")).toBe(unsupportedExecution.bytes)
+
+  const wrongEnvelope = await storedArtifact(data, { ...value, sourceRefs: [{ ...source, path: "src/other.ts" }] })
+  await expect(Effect.runPromise(store.read(wrongEnvelope.artifactId))).rejects.toThrow("Narrative source missing")
+  expect(await readFile(wrongEnvelope.filename, "utf8")).toBe(wrongEnvelope.bytes)
+  expect(await Effect.runPromise(store.list())).toMatchObject({ revision: 1, entries: [{ artifactId: saved.artifactId }] })
+}))
+
+test("reopening a proposal refuses accepted mappings without acceptance or with another object", () => fixture(async (data) => {
+  const store = AtlasWorkspace.open(binding(data))
+  const mapping = { elementId: "element-a", objectId: source.path, sourceRef: source.id, manifestId: manifest.manifestId,
+    state: "accepted", actor: "fixture-reviewer", acceptedAt: "2026-01-01T00:00:00.000Z", criteria: ["criterion-a"],
+    evidence: "Synthetic recorded review, not a native verification verdict" }
+  const document = {
+    schemaVersion: 1, title: "Synthetic proposal", version: "1", owner: "fixture-owner", origin: source,
+    assumptions: [], elements: [{ id: "element-a", title: "Explain source", intent: "Review the mapped source",
+      criteria: [{ id: "criterion-a", text: "Source mapping reviewed" }] }], relations: [], mappings: [mapping],
+    sources: [source], manifests: [manifest],
+  }
+  const value: AtlasWorkspaceSave = { ...input(), kind: "proposal", payload: Schema.decodeUnknownSync(Schema.Json)(document),
+    sourceRefs: [source], manifestRefs: [manifest.manifestId] }
+  const saved = await Effect.runPromise(store.save(value))
+  if (saved.state !== "ok") throw new Error("valid proposal save failed")
+  expect((await Effect.runPromise(store.read(saved.artifactId))).state).toBe("ok")
+
+  const noAcceptance = await storedArtifact(data, { ...value,
+    payload: Schema.decodeUnknownSync(Schema.Json)({ ...document, mappings: [{ ...mapping, actor: " ", evidence: "" }] }) })
+  await expect(Effect.runPromise(store.read(noAcceptance.artifactId))).rejects.toThrow("proposal-acceptance-incomplete")
+  expect(await readFile(noAcceptance.filename, "utf8")).toBe(noAcceptance.bytes)
+
+  const wrongObject = await storedArtifact(data, { ...value,
+    payload: Schema.decodeUnknownSync(Schema.Json)({ ...document, mappings: [{ ...mapping, objectId: "src/other.ts" }] }) })
+  await expect(Effect.runPromise(store.read(wrongObject.artifactId))).rejects.toThrow("proposal-mapping-reference-invalid")
+  expect(await readFile(wrongObject.filename, "utf8")).toBe(wrongObject.bytes)
+}))
+
+test("reopening a screen map binds captured text and does not relabel working-tree content as indexed", () => fixture(async (data) => {
+  const store = AtlasWorkspace.open(binding(data))
+  const content = "// Synthetic chapter registry fixture; no routes extracted.\n"
+  const digest = createHash("sha256").update(content, "utf8").digest("hex")
+  const captured = { id: `sha256:${digest}`, kind: "working-tree", path: "src/chapter-pages.tsx" }
+  const document = {
+    schemaVersion: 1, extractor: "orchestra-chapter-pages-v1",
+    source: { kind: "working-tree", path: captured.path, textDigest: digest, content },
+    catalogManifestId: manifest.manifestId, screens: [], components: [],
+    coverage: { entries: 0, recognized: 0, resolved: 0, classification: "unknown" },
+    gaps: [{ reason: "registry-missing", line: 0, key: null }],
+  }
+  const value: AtlasWorkspaceSave = { ...input(), kind: "screen-map", payload: Schema.decodeUnknownSync(Schema.Json)(document),
+    sourceRefs: [captured], manifestRefs: [manifest.manifestId] }
+  const saved = await Effect.runPromise(store.save(value))
+  if (saved.state !== "ok") throw new Error("valid screen map save failed")
+  expect((await Effect.runPromise(store.read(saved.artifactId))).state).toBe("ok")
+
+  const changedText = await storedArtifact(data, { ...value,
+    payload: Schema.decodeUnknownSync(Schema.Json)({ ...document, source: { ...document.source, content: `${content}// changed\n` } }) })
+  await expect(Effect.runPromise(store.read(changedText.artifactId))).rejects.toThrow("Screen mapping origin")
+  expect(await readFile(changedText.filename, "utf8")).toBe(changedText.bytes)
+
+  const relabeled = await storedArtifact(data, { ...value,
+    sourceRefs: [{ ...captured, revision: "synthetic-revision", manifestId: manifest.manifestId }] })
+  await expect(Effect.runPromise(store.read(relabeled.artifactId))).rejects.toThrow("Screen mapping origin")
+  expect(await readFile(relabeled.filename, "utf8")).toBe(relabeled.bytes)
 }))

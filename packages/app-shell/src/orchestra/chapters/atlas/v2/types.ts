@@ -1,4 +1,5 @@
 import type { AtlasFact, AtlasUnit } from "../atlas-model"
+import type { AtlasQueryOperation } from "@orchestra/schema/atlas-query"
 
 // Presentation contracts only. Adapters preserve native identities and calculate reads;
 // these components never infer publication, authority or completeness from appearance.
@@ -133,11 +134,17 @@ export type AtlasReadAnswerProps = {
   availableModes: readonly AtlasReadMode[]
   status: "idle" | "loading" | "ready" | "unavailable" | "error"
   error?: string
+  verification?: AtlasQueryOperation["verification"]
+  maxDepth?: number | null
+  onChangeVerification?: (value: NonNullable<AtlasQueryOperation["verification"]>) => void
+  onChangeDepth?: (value: number | null) => void
+  onCancel?: () => void
   result?: {
     // Result scope remains tied to the completed read, independently of the composer.
     scope: AtlasExplorerNode
     mode: AtlasReadMode
     question?: string
+    inputText?: string
     summary?: string
     facts: readonly AtlasFact[]
     objects: readonly AtlasExplorerNode[]

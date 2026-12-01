@@ -70,6 +70,8 @@ export function narrativeIssues(document: AtlasFlowDocument | AtlasProposalDocum
       document.steps.some(
         (step) =>
           !step.sourceRefs.length ||
+          new Set(step.sourceRefs).size !== step.sourceRefs.length ||
+          new Set(step.next).size !== step.next.length ||
           step.sourceRefs.some((id) => !sources.has(id)) ||
           step.next.some((id) => !ids.has(id)) ||
           !step.sourceRefs.some((id) => {
@@ -84,11 +86,19 @@ export function narrativeIssues(document: AtlasFlowDocument | AtlasProposalDocum
       return ["flow-reference-invalid"]
     if (document.classification !== "explanatory" && !document.evidenceRefs.length) return ["flow-evidence-required"]
     if (document.evidenceRefs.some((id) => !sources.has(id))) return ["flow-evidence-reference-invalid"]
+    if (
+      document.classification === "recorded-execution" &&
+      !document.evidenceRefs.some((id) => ["receipt", "host-receipt", "trace"].includes(sources.get(id)?.kind ?? ""))
+    )
+      return ["flow-execution-source-required"]
     return []
   }
   const elements = new Map(document.elements.map((element) => [element.id, element]))
   const manifests = new Map(document.manifests.map((manifest) => [manifest.manifestId, manifest]))
-  if (manifests.size !== document.manifests.length || document.manifests.some((manifest) => !manifest.manifestId.trim()))
+  if (
+    manifests.size !== document.manifests.length ||
+    document.manifests.some((manifest) => !manifest.manifestId.trim())
+  )
     return ["proposal-manifest-identity-invalid"]
   const origin = sources.get(document.origin.id)
   if (
@@ -137,8 +147,9 @@ export function narrativeIssues(document: AtlasFlowDocument | AtlasProposalDocum
       return ["proposal-acceptance-incomplete"]
   }
   if (
-    new Set(document.mappings.map((mapping) => JSON.stringify([mapping.elementId, mapping.objectId, mapping.manifestId])))
-      .size !== document.mappings.length
+    new Set(
+      document.mappings.map((mapping) => JSON.stringify([mapping.elementId, mapping.objectId, mapping.manifestId])),
+    ).size !== document.mappings.length
   )
     return ["proposal-mapping-identity-invalid"]
   return []

@@ -29,7 +29,9 @@ export async function captureAtlasLayoutExperiment(page: Page, testInfo: TestInf
     .locator(".atv-lane-consumers article[data-node-id], .atv-lane-dependencies article[data-node-id]")
     .count()
   assert.ok(externalCards > 0)
-  await expect(explorer.locator("svg.atv-connectors > path")).toHaveCount(externalCards)
+  // Each focusable relation owns a hit path and one visible line; internal child relations may add connectors.
+  const connectors = explorer.locator("svg.atv-connectors > g[data-relation-id] > path.atv-relation-line")
+  await expect.poll(() => connectors.count()).toBeGreaterThanOrEqual(externalCards)
   const scenes: LayoutScene[] = []
   for (let sample = 0; sample < 3; sample++) {
     const started = performance.now()
@@ -112,9 +114,9 @@ export async function captureAtlasLayoutExperiment(page: Page, testInfo: TestInf
         scopeAnchor: rect(anchor),
         unitViewport,
         extent: { width: canvas.scrollWidth, height: canvas.scrollHeight },
-        connectorPaths: [...canvas.querySelectorAll("svg.atv-connectors > path")].map(
-          (path) => path.getAttribute("d") ?? "",
-        ),
+        connectorPaths: [
+          ...canvas.querySelectorAll("svg.atv-connectors > g[data-relation-id] > path.atv-relation-line"),
+        ].map((path) => path.getAttribute("d") ?? ""),
       }
     })
     scenes.push({ ...scene, captureEnvelopeMs: performance.now() - started })

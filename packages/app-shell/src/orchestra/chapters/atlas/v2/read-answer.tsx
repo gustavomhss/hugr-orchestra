@@ -9,6 +9,7 @@ import type { AtlasReadAnswerProps, AtlasReadMode } from "./types"
 import "./atlas-v2.css"
 
 const MODES: readonly AtlasReadMode[] = ["facts", "briefing", "dependents", "verify"]
+const VERIFY_KINDS = ["dependency", "count", "definition", "negation"] as const
 const LABELS = {
   facts: "orchestra.atlas.v2.queries.facts",
   briefing: "orchestra.atlas.v2.queries.briefing",
@@ -31,7 +32,7 @@ export function AtlasReadAnswer(props: AtlasReadAnswerProps) {
       props.status !== "ready" ||
       props.query.mode !== result.mode ||
       props.query.scopeId !== result.scope.id ||
-      props.query.text !== (result.question ?? "")
+      props.query.text !== (result.inputText ?? result.question ?? "")
     )
   }
   createEffect(() => {
@@ -46,7 +47,13 @@ export function AtlasReadAnswer(props: AtlasReadAnswerProps) {
     props.status !== "loading" &&
     !!props.scopes.find((scope) => scope.id === props.query.scopeId) &&
     props.availableModes.includes(props.query.mode) &&
-    (props.query.mode !== "verify" || !!props.query.text.trim())
+    (props.query.mode !== "verify" ||
+      (props.query.scopeId !== "." && !!props.query.text.trim() &&
+        (props.verification?.kind !== "count" ||
+          (Number.isSafeInteger(props.verification.min) && props.verification.min! >= 0)))) &&
+    (props.query.mode !== "dependents" ||
+      props.maxDepth == null ||
+      (Number.isSafeInteger(props.maxDepth) && props.maxDepth >= 0))
 
   return (
     <div class="atlas-v2 atv-query-page" classList={{ "has-result": !!props.result }} data-atlas-v2="read-answer">
@@ -157,7 +164,7 @@ export function AtlasReadAnswer(props: AtlasReadAnswerProps) {
                 {language.t(
                   props.query.mode === "facts"
                     ? "orchestra.atlas.v2.queries.filterText"
-                    : "orchestra.atlas.v2.queries.claim",
+                    : "orchestra.atlas.query.target",
                 )}
               </label>
               <input
@@ -167,12 +174,101 @@ export function AtlasReadAnswer(props: AtlasReadAnswerProps) {
                 placeholder={language.t(
                   props.query.mode === "facts"
                     ? "orchestra.atlas.v2.queries.filterPlaceholder"
-                    : "orchestra.atlas.v2.queries.claimPlaceholder",
+                    : "orchestra.atlas.query.targetPlaceholder",
                 )}
                 disabled={props.status === "loading"}
                 onInput={(event) => props.onChangeQuery({ text: event.currentTarget.value })}
               />
             </div>
+          </Show>
+          <Show when={props.query.mode === "verify" && props.verification}>
+            {(verification) => (
+              <div class="atq-verification-fields">
+                <label class="atv-field">
+                  <span>{language.t("orchestra.atlas.query.verificationKind")}</span>
+                  <select
+                    value={verification().kind}
+                    disabled={props.status === "loading"}
+                    onChange={(event) => {
+                      const kind = VERIFY_KINDS.find((value) => value === event.currentTarget.value)
+                      if (!kind) return
+                      props.onChangeVerification?.({
+                        kind,
+                        target: props.query.text,
+                        ...(kind === "count" ? { min: 1, exact: false } : {}),
+                      })
+                    }}
+                  >
+                    <option value="dependency">{language.t("orchestra.atlas.query.kind.dependency")}</option>
+                    <option value="definition">{language.t("orchestra.atlas.query.kind.definition")}</option>
+                    <option value="count">{language.t("orchestra.atlas.query.kind.count")}</option>
+                    <option value="negation">{language.t("orchestra.atlas.query.kind.negation")}</option>
+                  </select>
+                </label>
+                <Show when={verification().kind === "count"}>
+                  <label class="atv-field">
+                    <span>{language.t("orchestra.atlas.query.minimum")}</span>
+                    <input
+                      type="number"
+                      min="0"
+                      step="1"
+                      value={verification().min ?? 1}
+                      disabled={props.status === "loading"}
+                      onInput={(event) =>
+                        props.onChangeVerification?.({ ...verification(), min: Number(event.currentTarget.value) })
+                      }
+                    />
+                  </label>
+                  <label class="atq-check">
+                    <input
+                      type="checkbox"
+                      checked={verification().exact === true}
+                      disabled={props.status === "loading"}
+                      onChange={(event) =>
+                        props.onChangeVerification?.({ ...verification(), exact: event.currentTarget.checked })
+                      }
+                    />
+                    <span>{language.t("orchestra.atlas.query.exact")}</span>
+                  </label>
+                </Show>
+                <Show when={verification().kind === "count" || verification().kind === "negation"}>
+                  <label class="atv-field">
+                    <span>{language.t("orchestra.atlas.query.world")}</span>
+                    <input
+                      value={verification().world ?? ""}
+                      placeholder={language.t("orchestra.atlas.query.worldPlaceholder")}
+                      disabled={props.status === "loading"}
+                      onInput={(event) =>
+                        props.onChangeVerification?.({
+                          ...verification(),
+                          world: event.currentTarget.value || undefined,
+                        })
+                      }
+                    />
+                  </label>
+                </Show>
+              </div>
+            )}
+          </Show>
+          <Show when={props.query.mode === "verify" && props.query.scopeId === "."}><p class="atw-note" role="status">{language.t("orchestra.atlas.query.verifyScope")}</p></Show>
+          <Show when={props.query.mode === "dependents" && props.onChangeDepth}>
+            <label class="atv-field atq-depth">
+              <span>{language.t("orchestra.atlas.query.depth")}</span>
+              <select
+                disabled={props.status === "loading"}
+                value={props.maxDepth ?? "all"}
+                onChange={(event) =>
+                  props.onChangeDepth?.(event.currentTarget.value === "all" ? null : Number(event.currentTarget.value))
+                }
+              >
+                <option value="all">{language.t("orchestra.atlas.query.depthAll")}</option>
+                <For each={[1, 2, 3, 5]}>
+                  {(value) => (
+                    <option value={value}>{language.t("orchestra.atlas.query.depthValue", { depth: value })}</option>
+                  )}
+                </For>
+              </select>
+            </label>
           </Show>
         </form>
       </Show>
@@ -190,6 +286,9 @@ export function AtlasReadAnswer(props: AtlasReadAnswerProps) {
         <div class="atv-query-loading" role="status">
           <Icon name="clock" />
           {language.t("orchestra.atlas.v2.read.loading")}
+          <Show when={props.onCancel}>
+            <Btn label={language.t("orchestra.atlas.query.cancel")} onClick={props.onCancel} />
+          </Show>
         </div>
       </Show>
       <Show when={props.status === "error" || props.status === "unavailable"}>

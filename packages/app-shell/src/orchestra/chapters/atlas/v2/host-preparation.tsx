@@ -1,0 +1,659 @@
+import { batch, createEffect, createMemo, For, onCleanup, Show, untrack } from "solid-js"
+import { createStore } from "solid-js/store"
+import type {
+  AtlasHostExecuteInput,
+  AtlasHostPrepareInput,
+  AtlasHostPreview,
+  AtlasHostReceipt,
+} from "@orchestra/schema/atlas-host"
+import { useLanguage } from "@/context/language"
+import { useModels } from "@/context/models"
+import { useSync } from "@/context/sync"
+import { agentKey } from "@/context/agent-identity"
+import { Btn } from "../kit/controls"
+import { Icon } from "../kit/chips"
+import type { AtlasMemberId } from "../atlas-model"
+import type { AtlasWorkspaceAPI } from "./workspace-api"
+import "./host-preparation.css"
+
+export type AtlasHostDraft = {
+  input: AtlasHostPrepareInput
+  preview: AtlasHostPreview
+  operationId: string
+  receipt?: AtlasHostReceipt
+  intent?: AtlasHostExecuteInput
+}
+const MEMBERS: readonly AtlasMemberId[] = ["backend", "jimmy", "archie", "maestro"]
+
+// A prepared document is retained by its original request. Navigation and a newer snapshot never retarget it.
+export function AtlasHostPreparation(props: {
+  input: AtlasHostPrepareInput
+  currentManifestId: string
+  drafts: Map<string, AtlasHostDraft>
+  api: AtlasWorkspaceAPI
+  onDiscard: () => void
+  onRefreshReading: () => void
+  onExecuted: () => void
+  onOperation?: (id: string | undefined) => void
+  operationId?: string
+  onOpenSession: (id: string) => void
+}) {
+  const language = useLanguage()
+  const models = useModels()
+  const sync = useSync()
+  const memberLabel = (id: string | null) => sync().data.agent.find((agent) => agentKey(agent) === id)?.name ?? id ?? ""
+  const rememberedMember =
+    props.input.kind === "context"
+      ? [...props.drafts.values()]
+          .reverse()
+          .find(
+            (draft) =>
+              (!props.operationId || draft.operationId === props.operationId) &&
+              draft.preview.kind === "context" &&
+              draft.preview.target === (props.input.kind === "context" ? props.input.scope : "") &&
+              draft.preview.manifestId === props.input.expectedManifestId,
+          )?.preview.member
+      : undefined
+  const [state, setState] = createStore({
+    member: MEMBERS.find((member) => member === rememberedMember) ?? "backend",
+    model: "",
+    start: false,
+    preparing: false,
+    executing: false,
+    error: "",
+    reason: "",
+    details: [] as readonly string[],
+    draft: undefined as AtlasHostDraft | undefined,
+    uncertain: false,
+    activeKey: "",
+  })
+  const request = { controller: undefined as AbortController | undefined, active: true, executions: new Set<string>() }
+  const key = createMemo(() =>
+    JSON.stringify(props.input.kind === "context" ? { ...props.input, member: state.member } : props.input),
+  )
+  const choices = createMemo(() =>
+    models.list().filter((model) => models.visible({ providerID: model.provider.id, modelID: model.id })),
+  )
+  const chosen = () =>
+    choices().find((model) => `${model.provider.id}/${model.id}` === state.model) ??
+    (state.draft?.intent ? undefined : choices()[0])
+  const stale = () => (state.draft?.preview.manifestId ?? props.input.expectedManifestId) !== props.currentManifestId
+  const ownership = () => props.input.kind === "ownership"
+  const confirmed = () => state.draft?.receipt?.state === "delivered" || state.draft?.receipt?.state === "materialized"
+  const replaceDraft = (draft: AtlasHostDraft | undefined) =>
+    batch(() => {
+      // Store's object merge must never carry an old receipt or pinned intent into a different preview.
+      setState("draft", undefined)
+      if (draft) setState("draft", draft)
+    })
+  createEffect(() => {
+    const id = key()
+    const operationId = props.operationId
+    request.controller?.abort()
+    const input = untrack(() => props.input)
+    // A refreshed reading or another resume mode cannot create a second session while this target has an unknown
+    // outcome. Reopen the original intent and show its actual mode/origin until its receipt is reconciled.
+    const exact = operationId
+      ? [...props.drafts.entries()].find(([, draft]) => draft.operationId === operationId)
+      : undefined
+    const pending = !operationId
+      ? [...props.drafts.entries()]
+          .reverse()
+          .find(
+            ([, draft]) =>
+              draft.intent &&
+              (!draft.receipt || draft.receipt.state === "unknown") &&
+              draft.preview.kind === input.kind &&
+              draft.preview.target === (input.kind === "resume" ? input.taskId : input.scope) &&
+              (input.kind !== "resume" || draft.preview.member === input.member),
+          )
+      : undefined
+    // An explicit historical operation never borrows another draft while its receipt is loading.
+    const sameInput = [...props.drafts.entries()].reverse().find(([, draft]) => JSON.stringify(draft.input) === id)
+    const retained = operationId
+      ? (exact ?? ([operationId, undefined] as const))
+      : (pending ?? sameInput ?? (["", undefined] as const))
+    const draft = retained[1]
+    const sameOperation = untrack(
+      () => draft && state.draft?.operationId === draft.operationId && state.activeKey === retained[0],
+    )
+    replaceDraft(draft)
+    // Publishing the current operation into the URL is not a new preparation. Keep the pending request and errors.
+    if (sameOperation) {
+      setState("executing", request.executions.has(draft!.operationId))
+      return
+    }
+    setState({
+      activeKey: retained[0],
+      error: "",
+      reason: "",
+      details: [],
+      preparing: false,
+      start: draft?.intent?.start ?? false,
+      model: draft?.intent?.model ? `${draft.intent.model.providerID}/${draft.intent.model.id}` : "",
+      uncertain: !!draft?.intent && (!draft.receipt || draft.receipt.state === "unknown"),
+      executing: !!draft && request.executions.has(draft.operationId),
+    })
+  })
+  onCleanup(() => {
+    request.active = false
+    request.controller?.abort()
+  })
+
+  async function prepare() {
+    if (state.preparing || state.executing || props.operationId) return
+    const id = key()
+    const input = props.input.kind === "context" ? { ...props.input, member: state.member } : props.input
+    request.controller?.abort()
+    const controller = new AbortController()
+    request.controller = controller
+    setState({ preparing: true, error: "", reason: "", details: [] })
+    try {
+      const result = await props.api.prepare(input, controller.signal)
+      if (controller.signal.aborted || !request.active || key() !== id) return
+      if (result.state !== "prepared") {
+        setState({
+          error: language.t("orchestra.atlas.host.prepareBlocked"),
+          reason: result.reason,
+          details: result.details,
+        })
+        return
+      }
+      if (!matchesPreparation(input, result.preview)) throw new Error("Atlas preparation identity mismatch")
+      const draft = { input: { ...input }, preview: result.preview, operationId: crypto.randomUUID() }
+      props.drafts.set(draft.operationId, draft)
+      replaceDraft(draft)
+      setState("activeKey", draft.operationId)
+    } catch (error) {
+      if (controller.signal.aborted || !request.active || key() !== id) return
+      console.error("Atlas host preparation failed", error)
+      setState("error", language.t("orchestra.atlas.host.prepareFailed"))
+    } finally {
+      if (request.active && request.controller === controller && key() === id) setState("preparing", false)
+    }
+  }
+
+  async function execute() {
+    const draft = state.draft
+    if (
+      !draft ||
+      state.executing ||
+      request.executions.has(draft.operationId) ||
+      confirmed() ||
+      draft.receipt?.state === "blocked"
+    )
+      return
+    const model = chosen()
+    const id = state.activeKey
+    const viewKey = key()
+    const visible = () =>
+      request.active &&
+      key() === viewKey &&
+      state.activeKey === id &&
+      state.draft?.operationId === draft.operationId &&
+      (!props.operationId || props.operationId === draft.operationId)
+    const intent = draft.intent ?? {
+      operationId: draft.operationId,
+      preparedDigest: draft.preview.preparedDigest,
+      destination: ownership() ? ("worktree" as const) : ("session" as const),
+      start: ownership() ? false : state.start,
+      ...(!ownership() && state.start && model ? { model: { providerID: model.provider.id, id: model.id } } : {}),
+    }
+    const knownSuccess = () => {
+      const stored = props.drafts.get(id)
+      return stored?.receipt &&
+        (stored.receipt.state === "delivered" || stored.receipt.state === "materialized") &&
+        matchesReceipt(intent, draft.preview, stored.receipt)
+        ? stored
+        : undefined
+    }
+    const known = knownSuccess()
+    if (known) {
+      replaceDraft(known)
+      setState("uncertain", false)
+      return
+    }
+    const pinned = { ...draft, intent }
+    props.drafts.set(id, pinned)
+    replaceDraft(pinned)
+    request.executions.add(draft.operationId)
+    setState({ executing: true, uncertain: true, error: "", reason: "", details: [] })
+    props.onOperation?.(draft.operationId)
+    try {
+      const result = await props.api.execute(intent)
+      if (result.state !== "ok") {
+        const known = knownSuccess()
+        if (known) {
+          if (visible()) {
+            replaceDraft(known)
+            setState("uncertain", false)
+          }
+          return
+        }
+        // A first, explicitly blocked admission performed no effect. A previously unknown attempt stays pinned.
+        if (result.state === "blocked" && !draft.intent) {
+          props.drafts.set(id, draft)
+          if (visible()) {
+            replaceDraft(draft)
+            setState("uncertain", false)
+            props.onOperation?.(undefined)
+          }
+        }
+        if (visible())
+          setState({
+            error: language.t("orchestra.atlas.host.executeBlocked"),
+            reason: result.reason,
+            details: result.state === "blocked" ? result.details : [],
+          })
+        return
+      }
+      if (!matchesReceipt(intent, draft.preview, result.receipt))
+        throw new Error("Atlas host receipt identity mismatch")
+      const retained = knownSuccess() ?? { ...draft, intent, receipt: result.receipt }
+      props.drafts.set(id, retained)
+      if (visible()) {
+        replaceDraft(retained)
+        setState("uncertain", retained.receipt?.state === "unknown")
+      }
+      props.onExecuted()
+    } catch (error) {
+      console.error("Atlas host result could not be confirmed", error)
+      if (visible()) {
+        const known = knownSuccess()
+        if (known) {
+          replaceDraft(known)
+          setState("uncertain", false)
+        } else setState({ error: language.t("orchestra.atlas.host.uncertain"), uncertain: true })
+      }
+    } finally {
+      request.executions.delete(draft.operationId)
+      if (visible()) setState("executing", false)
+    }
+  }
+
+  return (
+    <section class="ath-preparation" data-atlas-v2="host-preparation" aria-busy={state.preparing || state.executing}>
+      <p class="ath-introduction">
+        {language.t(
+          ownership()
+            ? "orchestra.atlas.host.ownershipDescription"
+            : props.input.kind === "resume"
+              ? "orchestra.atlas.host.resumeDescription"
+              : "orchestra.atlas.host.contextDescription",
+        )}
+      </p>
+      <ol class="ath-stages" aria-label={language.t("orchestra.atlas.host.stages")}>
+        <For each={["prepare", "validate", "deliver"] as const}>
+          {(stage, index) => (
+            <li data-complete={index() === 0 ? !!state.draft : index() === 1 ? confirmed() : confirmed()}>
+              <span>{index() + 1}</span>
+              {language.t(`orchestra.atlas.host.stage.${stage}`)}
+            </li>
+          )}
+        </For>
+      </ol>
+      <Show when={props.input.kind === "context" && !state.draft}>
+        <label class="atv-field">
+          <span>{language.t("orchestra.atlas.host.member")}</span>
+          <select
+            value={state.member}
+            disabled={state.preparing}
+            onChange={(event) => {
+              const member = MEMBERS.find((value) => value === event.currentTarget.value)
+              if (member) setState("member", member)
+            }}
+          >
+            <For each={MEMBERS}>{(member) => <option value={member}>{memberLabel(member)}</option>}</For>
+          </select>
+        </label>
+      </Show>
+      <Show when={props.input.kind === "resume"}>
+        <div class="ath-mode">
+          <Icon name="memory" />
+          <span>
+            {language.t(
+              (state.draft?.preview.mode ?? (props.input.kind === "resume" ? props.input.mode : null)) ===
+                "origin-bound"
+                ? "orchestra.atlas.host.originBound"
+                : "orchestra.atlas.host.currentMemory",
+            )}
+          </span>
+        </div>
+      </Show>
+      <Show when={stale() && !confirmed()}>
+        <div class="ath-notice">
+          <Icon name="info" />
+          <p>
+            {language.t(
+              props.currentManifestId ? "orchestra.atlas.host.stale" : "orchestra.atlas.host.readUnavailable",
+            )}
+          </p>
+          <Show when={!props.operationId && !state.draft?.intent}>
+            <Btn
+              label={language.t("orchestra.atlas.host.refreshReading")}
+              disabled={state.executing || state.uncertain}
+              onClick={props.onRefreshReading}
+            />
+          </Show>
+        </div>
+      </Show>
+      <Show when={state.uncertain && !state.executing && !state.error}>
+        <div class="ath-notice" role="status">
+          <Icon name="info" />
+          <p>{language.t("orchestra.atlas.host.uncertain")}</p>
+        </div>
+      </Show>
+      <Show when={state.error}>
+        <div class="ath-error" role="alert">
+          <p>{state.error}</p>
+          <Show when={state.reason}>
+            <details>
+              <summary>{language.t("orchestra.atlas.host.reason")}</summary>
+              <code>{state.reason}</code>
+              <For each={state.details}>{(detail) => <p>{detail}</p>}</For>
+            </details>
+          </Show>
+        </div>
+      </Show>
+      <Show
+        when={state.draft}
+        fallback={
+          <Show
+            when={!props.operationId}
+            fallback={<p role="status">{language.t("orchestra.atlas.host.operationUnavailable")}</p>}
+          >
+            <Btn
+              primary
+              icon="stack"
+              label={language.t(
+                state.preparing ? "orchestra.atlas.host.preparing" : "orchestra.atlas.host.preparePreview",
+              )}
+              disabled={stale() || state.preparing}
+              onClick={() => void prepare()}
+            />
+          </Show>
+        }
+      >
+        {(draft) => (
+          <>
+            <div class="ath-summary">
+              <span class="atw-eyebrow">{language.t("orchestra.atlas.host.preview")}</span>
+              <h3>{draft().preview.target}</h3>
+              <Show when={draft().preview.member}>
+                <span class="ath-member">
+                  <Icon name="agents" />
+                  {memberLabel(draft().preview.member)}
+                </span>
+              </Show>
+              <p>
+                {language.t(
+                  ownership() ? "orchestra.atlas.host.materializationOnly" : "orchestra.atlas.host.deliveryNote",
+                )}
+              </p>
+            </div>
+            <details class="ath-identities">
+              <summary>
+                {language.t("orchestra.atlas.host.provenance")}
+                <Icon name="chev" />
+              </summary>
+              <dl>
+                <dt>{language.t("orchestra.atlas.host.reading")}</dt>
+                <dd>
+                  <code>{draft().preview.manifestId}</code>
+                </dd>
+                <dt>{language.t("orchestra.atlas.host.governance")}</dt>
+                <dd>
+                  <code>{draft().preview.governanceManifestId}</code>
+                </dd>
+                <Show when={draft().preview.memoryManifestId}>
+                  <dt>{language.t("orchestra.atlas.host.memory")}</dt>
+                  <dd>
+                    <code>{draft().preview.memoryManifestId}</code>
+                  </dd>
+                </Show>
+                <Show when={draft().preview.origin.eventId}>
+                  <dt>{language.t("orchestra.atlas.host.checkpoint")}</dt>
+                  <dd>
+                    <code>{draft().preview.origin.eventId}</code>
+                  </dd>
+                </Show>
+                <Show when={draft().preview.origin.previousSessionId}>
+                  <dt>{language.t("orchestra.atlas.host.previousSession")}</dt>
+                  <dd>
+                    <code>{draft().preview.origin.previousSessionId}</code>
+                  </dd>
+                </Show>
+                <dt>{language.t("orchestra.atlas.host.operation")}</dt>
+                <dd>
+                  <code>{draft().operationId}</code>
+                </dd>
+              </dl>
+              <For each={draft().preview.origin.contextRefs}>{(ref) => <code class="ath-reference">{ref}</code>}</For>
+            </details>
+            <Show when={draft().preview.prompt}>
+              <details class="ath-prompt" open>
+                <summary>
+                  {language.t("orchestra.atlas.host.contextContent")}
+                  <Icon name="chev" />
+                </summary>
+                <pre>{draft().preview.prompt}</pre>
+              </details>
+            </Show>
+            <For each={draft().preview.files}>
+              {(file) => (
+                <details class="ath-prompt">
+                  <summary>
+                    <span>
+                      <code>{file.path}</code>
+                      <small>
+                        {language.t(
+                          file.beforeDigest ? "orchestra.atlas.host.replaceFile" : "orchestra.atlas.host.createFile",
+                        )}
+                      </small>
+                    </span>
+                    <Icon name="chev" />
+                  </summary>
+                  <dl>
+                    <dt>{language.t("orchestra.atlas.host.before")}</dt>
+                    <dd>
+                      <code>{file.beforeDigest ?? "∅"}</code>
+                    </dd>
+                    <dt>{language.t("orchestra.atlas.host.after")}</dt>
+                    <dd>
+                      <code>{file.afterDigest}</code>
+                    </dd>
+                  </dl>
+                  <pre>{file.content}</pre>
+                </details>
+              )}
+            </For>
+            <Show when={draft().preview.limitations.length}>
+              <div class="ath-notice">
+                <Icon name="info" />
+                <div>
+                  <strong>{language.t("orchestra.atlas.host.limitations")}</strong>
+                  <ul>
+                    <For each={draft().preview.limitations}>{(limit) => <li>{limit}</li>}</For>
+                  </ul>
+                </div>
+              </div>
+            </Show>
+            <Show when={!confirmed()}>
+              <Show when={!ownership()}>
+                <label class="ath-check">
+                  <input
+                    type="checkbox"
+                    checked={state.start}
+                    disabled={state.executing || state.uncertain}
+                    onChange={(event) => setState("start", event.currentTarget.checked)}
+                  />
+                  <span>
+                    <strong>{language.t("orchestra.atlas.host.start")}</strong>
+                    <small>{language.t("orchestra.atlas.host.startNote")}</small>
+                  </span>
+                </label>
+                <Show when={state.start}>
+                  <label class="atv-field">
+                    <span>{language.t("orchestra.atlas.sheets.delegate.model")}</span>
+                    <select
+                      disabled={state.executing || state.uncertain || !choices().length}
+                      value={
+                        draft().intent?.model
+                          ? `${draft().intent!.model!.providerID}/${draft().intent!.model!.id}`
+                          : chosen()
+                            ? `${chosen()!.provider.id}/${chosen()!.id}`
+                            : ""
+                      }
+                      onChange={(event) => setState("model", event.currentTarget.value)}
+                    >
+                      <Show when={draft().intent?.model && !chosen()}>
+                        <option value={`${draft().intent!.model!.providerID}/${draft().intent!.model!.id}`}>
+                          {draft().intent!.model!.providerID}/{draft().intent!.model!.id}
+                        </option>
+                      </Show>
+                      <Show when={!choices().length && !draft().intent?.model}>
+                        <option value="">{language.t("orchestra.atlas.sheets.delegate.noModel")}</option>
+                      </Show>
+                      <For each={choices()}>
+                        {(model) => (
+                          <option value={`${model.provider.id}/${model.id}`}>
+                            {model.provider.name} · {model.name}
+                          </option>
+                        )}
+                      </For>
+                    </select>
+                  </label>
+                </Show>
+              </Show>
+              <p class="ath-action-note">
+                {language.t(
+                  ownership()
+                    ? "orchestra.atlas.host.filesEffect"
+                    : state.start
+                      ? "orchestra.atlas.host.startEffect"
+                      : "orchestra.atlas.host.sessionEffect",
+                )}
+              </p>
+              <Btn
+                primary
+                icon={ownership() ? "fact" : "play"}
+                label={language.t(
+                  state.executing
+                    ? "orchestra.atlas.host.executing"
+                    : state.uncertain
+                      ? "orchestra.atlas.host.reconcile"
+                      : ownership()
+                        ? "orchestra.atlas.host.materialize"
+                        : state.start
+                          ? "orchestra.atlas.host.createAndStart"
+                          : "orchestra.atlas.host.createSession",
+                )}
+                disabled={
+                  state.executing ||
+                  draft().receipt?.state === "blocked" ||
+                  (!state.uncertain && stale()) ||
+                  (!draft().intent && state.start && !chosen())
+                }
+                onClick={() => void execute()}
+              />
+            </Show>
+            <Show when={draft().receipt}>
+              {(receipt) => (
+                <section class="ath-receipt" data-state={receipt().state} role="status">
+                  <Icon name={confirmed() ? "checkc" : "info"} />
+                  <div>
+                    <h3>
+                      {language.t(
+                        receipt().state === "blocked"
+                          ? "orchestra.atlas.host.executeBlocked"
+                          : confirmed()
+                            ? ownership()
+                              ? "orchestra.atlas.host.materialized"
+                              : "orchestra.atlas.host.delivered"
+                            : "orchestra.atlas.host.uncertainTitle",
+                      )}
+                    </h3>
+                    <p>
+                      {receipt().reason ??
+                        language.t(
+                          receipt().started
+                            ? "orchestra.atlas.host.started"
+                            : ownership()
+                              ? "orchestra.atlas.host.localFiles"
+                              : "orchestra.atlas.host.waitingSession",
+                        )}
+                    </p>
+                    <code>{receipt().operationId}</code>
+                    <For each={receipt().paths}>{(path) => <code class="ath-reference">{path}</code>}</For>
+                    <Show when={receipt().state === "delivered" && receipt().sessionId}>
+                      {(session) => (
+                        <Btn
+                          label={language.t("orchestra.atlas.host.openSession")}
+                          icon="arrow"
+                          onClick={() => props.onOpenSession(session())}
+                        />
+                      )}
+                    </Show>
+                  </div>
+                </section>
+              )}
+            </Show>
+          </>
+        )}
+      </Show>
+      <Btn
+        label={language.t("orchestra.atlas.workspace.preparationDiscard")}
+        disabled={state.executing || state.preparing || state.uncertain}
+        onClick={() => {
+          props.drafts.delete(state.activeKey)
+          props.onDiscard()
+        }}
+      />
+    </section>
+  )
+}
+
+function matchesPreparation(input: AtlasHostPrepareInput, preview: AtlasHostPreview) {
+  if (
+    preview.kind !== input.kind ||
+    preview.manifestId !== input.expectedManifestId ||
+    preview.target !== (input.kind === "resume" ? input.taskId : input.scope) ||
+    preview.member !== (input.kind === "ownership" ? null : input.member)
+  )
+    return false
+  if (input.kind !== "ownership" && preview.files.length > 0) return false
+  if (input.kind !== "resume") return preview.mode === null
+  if (preview.mode !== input.mode || preview.origin.taskId !== input.taskId || preview.origin.member !== input.member)
+    return false
+  if (input.mode === "current-memory") return preview.origin.eventId === null && preview.origin.attempt === null
+  return (
+    preview.origin.eventId === input.eventId &&
+    preview.origin.previousSessionId !== null &&
+    preview.origin.attempt !== null &&
+    preview.origin.contextRefs.length > 0 &&
+    (input.attempt === undefined || preview.origin.attempt === input.attempt) &&
+    (input.previousSessionId === undefined || preview.origin.previousSessionId === input.previousSessionId)
+  )
+}
+
+function matchesReceipt(intent: AtlasHostExecuteInput, preview: AtlasHostPreview, receipt: AtlasHostReceipt) {
+  if (
+    receipt.operationId !== intent.operationId ||
+    receipt.preparedDigest !== intent.preparedDigest ||
+    receipt.kind !== preview.kind
+  )
+    return false
+  if (receipt.state === "delivered")
+    return (
+      intent.destination === "session" && !!receipt.sessionId && !!receipt.messageId && receipt.started === intent.start
+    )
+  if (receipt.state === "materialized")
+    return (
+      intent.destination === "worktree" &&
+      !receipt.started &&
+      receipt.paths.length === preview.files.length &&
+      new Set(receipt.paths).size === receipt.paths.length &&
+      preview.files.every((file) => receipt.paths.includes(file.path))
+    )
+  return true
+}

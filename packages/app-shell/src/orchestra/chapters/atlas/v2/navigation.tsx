@@ -33,7 +33,11 @@ export type AtlasNavigationProps = {
 export function AtlasNavigation(props: AtlasNavigationProps) {
   const language = useLanguage()
   const current = () =>
-    props.route.view === "unit" ? "explore" : props.route.view === "fact" ? "facts" : props.route.view
+    ["unit", "how", "architecture"].includes(props.route.view)
+      ? "explore"
+      : props.route.view === "fact"
+        ? "facts"
+        : props.route.view
   const pending = () => props.model?.curationCount() ?? 0
   const memory = () => {
     const seat = props.route.view === "memory" ? props.route.param.split("/")[0] : "backend"
@@ -42,7 +46,7 @@ export function AtlasNavigation(props: AtlasNavigationProps) {
   // The investigation adapter preserves scope, selection, reading and preparation.
   // A selected object is never converted into a destination's scope or filter.
   const href = (view: AtlasViewId) => investigationHref(props.route, view, {}, view === "memory" ? memory() : "")
-  const helpActive = () => current() === "architecture" || current() === "how"
+  const helpActive = () => props.route.view === "architecture" || props.route.view === "how"
 
   function navigate(event: MouseEvent, path: string) {
     if (

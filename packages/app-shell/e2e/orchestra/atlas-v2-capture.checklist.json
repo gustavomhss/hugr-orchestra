@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "contract": "AT2-R1",
+  "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+  "nativeImplementationCommit": "d40ac161ecf1ab6f14fd17b640a65e2a6f33730f",
+  "subtask": "campaign-production-visual-and-critical-journeys",
+  "executor": "/root/atlas_explore_finish",
+  "reviewer": "/root",
+  "status": "IMPLEMENTED_AWAITING_CI_AND_VISUAL_REVIEW",
+  "objective": "Capture every Atlas 2 surface in the production bundle and exercise four identity-sensitive user journeys.",
+  "inputs": ["AT2-R1", "current integrated Atlas 2 UI", "native BASE corpus", "explicit synthetic UI fixtures"],
+  "outputs": [
+    "Playwright production captures",
+    "per-capture provenance and layout observations",
+    "critical journey assertions"
+  ],
+  "dependsOn": ["integrated Atlas 2 frontend", "production web bundle", "GitHub Actions test-ci Playwright runner"],
+  "formatChange": "none",
+  "invariants": [
+    "Native integration corpus and synthetic UI corpus remain separate and labelled.",
+    "Synthetic responses are never native proof, visual acceptance or human formative evidence.",
+    "No tests execute locally, no CI is dispatched by this executor.",
+    "Scope, selected object, preparation target, comparison revisions and source identity are asserted independently.",
+    "No sleeps, arbitrary delays, synthetic native verification or hidden error allowances."
+  ],
+  "matrix": {
+    "viewports": [1440, 1024, 390],
+    "themes": ["light", "dark"],
+    "surfaces": [
+      "home",
+      "map",
+      "ownership",
+      "facts",
+      "review",
+      "memory",
+      "activity",
+      "operations-health",
+      "discovery-empty",
+      "queries",
+      "screens",
+      "flows",
+      "impact",
+      "proposals",
+      "context-preview"
+    ],
+    "criticalJourneys": [
+      "explore-fact-source-history",
+      "query-plan-result-save",
+      "impact-witness-diff-source-history",
+      "proposal-context-preview",
+      "host-operation-lifetime-and-stale-recovery"
+    ]
+  },
+  "gates": {
+    "sourceReview": "COMPLETE_PENDING_INDEPENDENT_REVIEW",
+    "format": "PRETTIER_AND_DIFF_CHECK_PASSED",
+    "typecheck": "PENDING_ROOT",
+    "playwrightProductionCI": "PENDING_ROOT",
+    "independentVisualReview": "PENDING",
+    "humanFormativeEvidence": "EXTERNAL_PENDING"
+  },
+  "assertions": [
+    "Page and containing surfaces fit the viewport; local map/code scroll areas remain allowed.",
+    "Production fonts are loaded; typography observations accompany each screenshot.",
+    "Synthetic scenarios record and reject all console errors, page errors and unconfigured Atlas endpoints.",
+    "Keyboard node and SVG relation selection preserve scope, target and impact origin.",
+    "Back/forward restores fact/source identities and comparison sources without repeating the comparison.",
+    "Interpreting and accepting a proposed query do not execute it; saved results survive reload without another query.",
+    "Base-side paths, removed objects and commit diffs remain distinct from current-file reading.",
+    "Context preview remains a separate action from execution; operation identity stays busy while its response is held.",
+    "Recovery of B cannot expose A while B is loading, even with identical preparation inputs."
+  ],
+  "runner": "GitHub Actions test-ci app e2e/orchestra/atlas-v2-capture.spec.ts --runner playwright --config e2e/playwright.production.config.ts --os linux --env ORCHESTRA_CHANNEL=prod",
+  "notes": [
+    "One native corpus test is preserved; six independent synthetic UI variants are added.",
+    "Native query bridge invokes the shipped Core query reader over openSurface snapshot/verifyRead; no query response is fabricated in that corpus.",
+    "The B06 layout helper follows focusable SVG groups and uses the current production relation projection, including internal child dependencies.",
+    "No local test, local typecheck, CI dispatch or publication was performed by this executor."
+  ]
+}

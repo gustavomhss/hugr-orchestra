@@ -1,0 +1,576 @@
+{
+  "schemaVersion": 1,
+  "contractRevision": "AT2-R1",
+  "scope": "Continuation after accepted BASE; status reflects work, not runtime acceptance.",
+  "workPackages": [
+    {
+      "id": "AT2-INV-QUERY",
+      "status": "IN_PROGRESS",
+      "owner": "Consultas e dados",
+      "executor": "/root",
+      "reviewer": "/root/atlas_knowledge_finish",
+      "bindingRequired": true,
+      "objective": "Conectar operações determinísticas e explicação com referências verificadas.",
+      "inputs": [
+        "PLAN.md §§9 e 14",
+        "Operação normalizada, manifesto e mecanismos Atlas"
+      ],
+      "outputs": {
+        "query-envelope": "Resultado com objetos, relações, afirmações referenciadas, cobertura, estado e duração."
+      },
+      "dependsOn": [
+        {
+          "wp": "AT2-BASE-READ",
+          "output": "read-contract",
+          "stage": "integration"
+        },
+        {
+          "wp": "AT2-INV-IMPACT",
+          "output": "impact-report",
+          "stage": "integration"
+        }
+      ],
+      "criteria": {
+        "completeness": [
+          "Intenções suportadas, cancelamento isolado e modo sem provedor integrados."
+        ],
+        "success": [
+          "Conclusão corresponde a tipo, revisão e quantificadores da operação; erro distingue-se de abstain."
+        ],
+        "sharedRef": "workPackageRules",
+        "planRef": "PLAN.md"
+      },
+      "gates": [
+        {
+          "id": "AT2-G01",
+          "obligation": "verify_consumer"
+        }
+      ],
+      "writes": false,
+      "formatChange": "none",
+      "evidenceRefs": [],
+      "implementationCommits": [],
+      "planSections": [
+        "9",
+        "14"
+      ],
+      "contractRevision": "AT2-R1",
+      "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "baseCommit": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
+      "invariants": [
+        "Aplicar os invariantes de PLAN.md nas seções referenciadas por cada WP.",
+        "O aceite documental não é evidência de execução."
+      ],
+      "qualityStandards": [
+        "Preservar IDs nativos, autoridade, contexto de acesso e fontes.",
+        "Verificar estados e combinações relevantes ao risco; sem produto cartesiano.",
+        "Validar visualmente as superfícies aplicáveis e cumprir os gates exigidos pelo repositório."
+      ],
+      "DoD": [
+        "Entregas e critérios do WP satisfeitos.",
+        "Evidência vinculada ao contrato, commit de implementação e corpus/ambiente aplicável.",
+        "Revisor identificado registra aceite; gates de execução aplicáveis passam.",
+        "Se houver escrita, declarar formatChange e atender à compatibilidade prevista em AT2-MIG-WRITE."
+      ],
+      "stopCondition": "A consumed authority is unavailable or a proposed write would violate the fixed contract; record the affected output and continue independent work.",
+      "resumeCondition": "The missing authoritative capability or evidence is available; revalidate only the affected output."
+    },
+    {
+      "id": "AT2-INV-ARTIFACT",
+      "status": "IN_PROGRESS",
+      "owner": "Adaptadores e dados",
+      "executor": "/root",
+      "reviewer": "/root/atlas_knowledge_finish",
+      "bindingRequired": true,
+      "objective": "Persistir e exportar investigações imutáveis no armazenamento local definido.",
+      "inputs": [
+        "PLAN.md §§9 e 21",
+        "Envelope validado, manifesto e contexto de acesso"
+      ],
+      "outputs": {
+        "artifact-port": "I/O atlas-ui/v1 com objetos por digest, índices/rótulos atômicos e revisão esperada.",
+        "saved-investigation": "Salvar, reabrir, reexecutar e exportar com conteúdo e fontes preservados."
+      },
+      "dependsOn": [
+        {
+          "wp": "AT2-BASE-CAP",
+          "output": "capability-contracts",
+          "stage": "integration"
+        },
+        {
+          "wp": "AT2-INV-QUERY",
+          "output": "query-envelope",
+          "stage": "integration"
+        }
+      ],
+      "criteria": {
+        "completeness": [
+          "Reexecução cria outro ID; rótulo não reescreve resultado histórico."
+        ],
+        "success": [
+          "Resultado anterior reabre sem depender de recomputação; indisponibilidade de fonte é visível."
+        ],
+        "sharedRef": "workPackageRules",
+        "planRef": "PLAN.md"
+      },
+      "gates": [
+        {
+          "id": "AT2-G01",
+          "obligation": "verify_saved_result"
+        },
+        {
+          "id": "AT2-MIG-WRITE",
+          "obligation": "contribute_format"
+        }
+      ],
+      "writes": true,
+      "formatChange": "atlas-ui/v1 additive immutable artifacts and revisioned collection indexes",
+      "evidenceRefs": [],
+      "implementationCommits": [],
+      "planSections": [
+        "9",
+        "21"
+      ],
+      "contractRevision": "AT2-R1",
+      "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "baseCommit": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
+      "invariants": [
+        "Aplicar os invariantes de PLAN.md nas seções referenciadas por cada WP.",
+        "O aceite documental não é evidência de execução."
+      ],
+      "qualityStandards": [
+        "Preservar IDs nativos, autoridade, contexto de acesso e fontes.",
+        "Verificar estados e combinações relevantes ao risco; sem produto cartesiano.",
+        "Validar visualmente as superfícies aplicáveis e cumprir os gates exigidos pelo repositório."
+      ],
+      "DoD": [
+        "Entregas e critérios do WP satisfeitos.",
+        "Evidência vinculada ao contrato, commit de implementação e corpus/ambiente aplicável.",
+        "Revisor identificado registra aceite; gates de execução aplicáveis passam.",
+        "Se houver escrita, declarar formatChange e atender à compatibilidade prevista em AT2-MIG-WRITE."
+      ],
+      "stopCondition": "A consumed authority is unavailable or a proposed write would violate the fixed contract; record the affected output and continue independent work.",
+      "resumeCondition": "The missing authoritative capability or evidence is available; revalidate only the affected output.",
+      "scope": "Frontend integration; native storage adapter owned by atlas_native_finish in integration.json."
+    },
+    {
+      "id": "AT2-NAR-FLOW",
+      "status": "IN_PROGRESS",
+      "owner": "Narrativas e dados",
+      "executor": "/root",
+      "reviewer": "/root/atlas_knowledge_finish",
+      "bindingRequired": true,
+      "objective": "Salvar e percorrer narrativas sobre investigações e fontes reais.",
+      "inputs": [
+        "PLAN.md §§10 e 21",
+        "Quatro percursos, referências e recibos disponíveis"
+      ],
+      "outputs": {
+        "saved-flow": "Documento de fluxo e navegação pausa/inspeção/retorno.",
+        "real-paths": "Quatro percursos com origem e classificação correta."
+      },
+      "dependsOn": [
+        {
+          "wp": "AT2-INV-ARTIFACT",
+          "output": "artifact-port",
+          "stage": "integration"
+        },
+        {
+          "wp": "AT2-INV-IMPACT",
+          "output": "impact-report",
+          "stage": "final_acceptance"
+        },
+        {
+          "wp": "AT2-ORQ-PUBLISH",
+          "output": "publication-receipt",
+          "stage": "final_acceptance"
+        },
+        {
+          "wp": "AT2-ORQ-RESUME",
+          "output": "resume-receipt",
+          "stage": "final_acceptance"
+        }
+      ],
+      "criteria": {
+        "completeness": [
+          "Cada passo tem objeto, fonte, explicação e ligação; os quatro percursos previstos fecham."
+        ],
+        "success": [
+          "Reabrir conserva a origem; execução registrada aparece somente com recibo."
+        ],
+        "sharedRef": "workPackageRules",
+        "planRef": "PLAN.md"
+      },
+      "gates": [
+        {
+          "id": "AT2-MIG-WRITE",
+          "obligation": "contribute_format"
+        }
+      ],
+      "writes": true,
+      "formatChange": "atlas-ui/v1 additive immutable artifacts and revisioned collection indexes",
+      "evidenceRefs": [],
+      "implementationCommits": [],
+      "planSections": [
+        "10",
+        "21"
+      ],
+      "contractRevision": "AT2-R1",
+      "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "baseCommit": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
+      "invariants": [
+        "Aplicar os invariantes de PLAN.md nas seções referenciadas por cada WP.",
+        "O aceite documental não é evidência de execução."
+      ],
+      "qualityStandards": [
+        "Preservar IDs nativos, autoridade, contexto de acesso e fontes.",
+        "Verificar estados e combinações relevantes ao risco; sem produto cartesiano.",
+        "Validar visualmente as superfícies aplicáveis e cumprir os gates exigidos pelo repositório."
+      ],
+      "DoD": [
+        "Entregas e critérios do WP satisfeitos.",
+        "Evidência vinculada ao contrato, commit de implementação e corpus/ambiente aplicável.",
+        "Revisor identificado registra aceite; gates de execução aplicáveis passam.",
+        "Se houver escrita, declarar formatChange e atender à compatibilidade prevista em AT2-MIG-WRITE."
+      ],
+      "stopCondition": "A consumed authority is unavailable or a proposed write would violate the fixed contract; record the affected output and continue independent work.",
+      "resumeCondition": "The missing authoritative capability or evidence is available; revalidate only the affected output."
+    },
+    {
+      "id": "AT2-NAR-SCREEN",
+      "status": "IN_PROGRESS",
+      "owner": "UX e catálogo",
+      "executor": "/root",
+      "reviewer": "/root/atlas_knowledge_finish",
+      "bindingRequired": true,
+      "objective": "Mapear telas do Orchestra e demonstrar entrada por tela reconhecível.",
+      "inputs": [
+        "PLAN.md §§10, 18 e 21",
+        "Extrator suportado, declarações e corpus formativo"
+      ],
+      "outputs": {
+        "screen-map": "Associações tela/implementação com origem, manifesto e lacunas.",
+        "screen-findability": "Resultados formativos da tarefa por tela."
+      },
+      "dependsOn": [
+        {
+          "wp": "AT2-EXP-CATALOG",
+          "output": "catalog",
+          "stage": "integration"
+        },
+        {
+          "wp": "AT2-BASE-UX",
+          "output": "evaluation-protocol",
+          "stage": "integration"
+        },
+        {
+          "wp": "AT2-BASE-READ",
+          "output": "read-contract",
+          "stage": "integration"
+        }
+      ],
+      "criteria": {
+        "completeness": [
+          "Telas apontam a objetos canônicos sem duplicar componente compartilhado."
+        ],
+        "success": [
+          "Pelo menos quatro de cinco pessoas concluem a tarefa por tela em até quatro minutos sem orientação."
+        ],
+        "sharedRef": "workPackageRules",
+        "planRef": "PLAN.md"
+      },
+      "gates": [
+        {
+          "id": "AT2-UX-FIND",
+          "obligation": "execute_screen_task"
+        },
+        {
+          "id": "AT2-MIG-WRITE",
+          "obligation": "contribute_format"
+        }
+      ],
+      "writes": true,
+      "formatChange": "atlas-ui/v1 additive immutable artifacts and revisioned collection indexes",
+      "evidenceRefs": [],
+      "implementationCommits": [],
+      "planSections": [
+        "10",
+        "18",
+        "21"
+      ],
+      "contractRevision": "AT2-R1",
+      "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "baseCommit": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
+      "invariants": [
+        "Aplicar os invariantes de PLAN.md nas seções referenciadas por cada WP.",
+        "O aceite documental não é evidência de execução."
+      ],
+      "qualityStandards": [
+        "Preservar IDs nativos, autoridade, contexto de acesso e fontes.",
+        "Verificar estados e combinações relevantes ao risco; sem produto cartesiano.",
+        "Validar visualmente as superfícies aplicáveis e cumprir os gates exigidos pelo repositório."
+      ],
+      "DoD": [
+        "Entregas e critérios do WP satisfeitos.",
+        "Evidência vinculada ao contrato, commit de implementação e corpus/ambiente aplicável.",
+        "Revisor identificado registra aceite; gates de execução aplicáveis passam.",
+        "Se houver escrita, declarar formatChange e atender à compatibilidade prevista em AT2-MIG-WRITE."
+      ],
+      "stopCondition": "A consumed authority is unavailable or a proposed write would violate the fixed contract; record the affected output and continue independent work.",
+      "resumeCondition": "The missing authoritative capability or evidence is available; revalidate only the affected output."
+    },
+    {
+      "id": "AT2-NAR-PLAN",
+      "status": "IN_PROGRESS",
+      "owner": "Propostas e contratos",
+      "executor": "/root",
+      "reviewer": "/root/atlas_knowledge_finish",
+      "bindingRequired": true,
+      "objective": "Versionar proposta e correspondências explícitas com implementação.",
+      "inputs": [
+        "PLAN.md §§11 e 21",
+        "Um plano real pequeno do Atlas e fontes observadas"
+      ],
+      "outputs": {
+        "proposal-comparison": "Documento de proposta, correspondências aceitas e comparação com código."
+      },
+      "dependsOn": [
+        {
+          "wp": "AT2-INV-ARTIFACT",
+          "output": "artifact-port",
+          "stage": "integration"
+        },
+        {
+          "wp": "AT2-EXP-CATALOG",
+          "output": "catalog",
+          "stage": "integration"
+        },
+        {
+          "wp": "AT2-BASE-READ",
+          "output": "read-contract",
+          "stage": "integration"
+        }
+      ],
+      "criteria": {
+        "completeness": [
+          "Proposta guarda origem, versão, responsável e pressupostos; aceitação identifica ator e referências."
+        ],
+        "success": [
+          "Comparação do plano pequeno distingue proposto, correspondência sugerida e implementação evidenciada."
+        ],
+        "sharedRef": "workPackageRules",
+        "planRef": "PLAN.md"
+      },
+      "gates": [
+        {
+          "id": "AT2-MIG-WRITE",
+          "obligation": "contribute_format"
+        }
+      ],
+      "writes": true,
+      "formatChange": "atlas-ui/v1 additive immutable artifacts and revisioned collection indexes",
+      "evidenceRefs": [],
+      "implementationCommits": [],
+      "planSections": [
+        "11",
+        "21"
+      ],
+      "contractRevision": "AT2-R1",
+      "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "baseCommit": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
+      "invariants": [
+        "Aplicar os invariantes de PLAN.md nas seções referenciadas por cada WP.",
+        "O aceite documental não é evidência de execução."
+      ],
+      "qualityStandards": [
+        "Preservar IDs nativos, autoridade, contexto de acesso e fontes.",
+        "Verificar estados e combinações relevantes ao risco; sem produto cartesiano.",
+        "Validar visualmente as superfícies aplicáveis e cumprir os gates exigidos pelo repositório."
+      ],
+      "DoD": [
+        "Entregas e critérios do WP satisfeitos.",
+        "Evidência vinculada ao contrato, commit de implementação e corpus/ambiente aplicável.",
+        "Revisor identificado registra aceite; gates de execução aplicáveis passam.",
+        "Se houver escrita, declarar formatChange e atender à compatibilidade prevista em AT2-MIG-WRITE."
+      ],
+      "stopCondition": "A consumed authority is unavailable or a proposed write would violate the fixed contract; record the affected output and continue independent work.",
+      "resumeCondition": "The missing authoritative capability or evidence is available; revalidate only the affected output."
+    },
+    {
+      "id": "AT2-NAR-CHANGE",
+      "status": "IN_PROGRESS",
+      "owner": "Narrativas e dados",
+      "executor": "/root",
+      "reviewer": "/root/atlas_knowledge_finish",
+      "bindingRequired": true,
+      "objective": "Relacionar intenção autorizada à mudança e ao conhecimento afetado.",
+      "inputs": [
+        "PLAN.md §§11 e 21",
+        "Campanha, WP, PR e diff autorizados"
+      ],
+      "outputs": {
+        "intent-change": "Visão por intenção com referências ao delta, impacto, justificativas e validação."
+      },
+      "dependsOn": [
+        {
+          "wp": "AT2-INV-IMPACT",
+          "output": "impact-report",
+          "stage": "integration"
+        },
+        {
+          "wp": "AT2-EXP-CATALOG",
+          "output": "catalog",
+          "stage": "integration"
+        },
+        {
+          "wp": "AT2-BASE-CAP",
+          "output": "capability-contracts",
+          "stage": "integration"
+        }
+      ],
+      "criteria": {
+        "completeness": [
+          "Base/destino, removidos, relações e intenção continuam rastreáveis."
+        ],
+        "success": [
+          "Resumo permite chegar ao diff e às fontes; renomeação incerta não ganha continuidade falsa."
+        ],
+        "sharedRef": "workPackageRules",
+        "planRef": "PLAN.md"
+      },
+      "gates": [
+        {
+          "id": "AT2-G03",
+          "obligation": "verify_consumer"
+        }
+      ],
+      "writes": false,
+      "formatChange": "none",
+      "evidenceRefs": [],
+      "implementationCommits": [],
+      "planSections": [
+        "11",
+        "21"
+      ],
+      "contractRevision": "AT2-R1",
+      "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "baseCommit": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
+      "invariants": [
+        "Aplicar os invariantes de PLAN.md nas seções referenciadas por cada WP.",
+        "O aceite documental não é evidência de execução."
+      ],
+      "qualityStandards": [
+        "Preservar IDs nativos, autoridade, contexto de acesso e fontes.",
+        "Verificar estados e combinações relevantes ao risco; sem produto cartesiano.",
+        "Validar visualmente as superfícies aplicáveis e cumprir os gates exigidos pelo repositório."
+      ],
+      "DoD": [
+        "Entregas e critérios do WP satisfeitos.",
+        "Evidência vinculada ao contrato, commit de implementação e corpus/ambiente aplicável.",
+        "Revisor identificado registra aceite; gates de execução aplicáveis passam.",
+        "Se houver escrita, declarar formatChange e atender à compatibilidade prevista em AT2-MIG-WRITE."
+      ],
+      "stopCondition": "A consumed authority is unavailable or a proposed write would violate the fixed contract; record the affected output and continue independent work.",
+      "resumeCondition": "The missing authoritative capability or evidence is available; revalidate only the affected output."
+    },
+    {
+      "id": "AT2-END-MIGRATE",
+      "status": "IN_PROGRESS",
+      "owner": "Integração e validação",
+      "executor": "/root",
+      "reviewer": "/root/atlas_knowledge_finish",
+      "bindingRequired": true,
+      "objective": "Encerrar migração com compatibilidade após escrita e destino correto do inventário.",
+      "inputs": [
+        "PLAN.md §§17, 19 e 21",
+        "Formatos declarados, interfaces anterior/nova e candidato final"
+      ],
+      "outputs": {
+        "migration-proof": "Provas representativas por formato/porta e compatibilidade dos links.",
+        "migration-closeout": "Inventário de rotas/ações e remoção do caminho antigo coberto."
+      },
+      "dependsOn": [
+        {
+          "wp": "AT2-BASE-CAP",
+          "output": "capability-contracts",
+          "stage": "integration"
+        },
+        {
+          "wp": "AT2-INV-ARTIFACT",
+          "output": "artifact-port",
+          "stage": "final_acceptance"
+        },
+        {
+          "wp": "AT2-NAR-FLOW",
+          "output": "saved-flow",
+          "stage": "final_acceptance"
+        },
+        {
+          "wp": "AT2-NAR-PLAN",
+          "output": "proposal-comparison",
+          "stage": "final_acceptance"
+        },
+        {
+          "wp": "AT2-ORQ-PUBLISH",
+          "output": "publication-receipt",
+          "stage": "final_acceptance"
+        },
+        {
+          "wp": "AT2-ORQ-RESUME",
+          "output": "resume-receipt",
+          "stage": "final_acceptance"
+        },
+        {
+          "wp": "AT2-ORQ-CONTEXT",
+          "output": "context-delivery",
+          "stage": "final_acceptance"
+        }
+      ],
+      "criteria": {
+        "completeness": [
+          "Onze rotas e dezoito ações têm destino; formatos afetados e portas sem alteração têm prova aplicável."
+        ],
+        "success": [
+          "AT2-MIG-WRITE passa sem perda de dados, IDs, navegação ou repetição de efeitos."
+        ],
+        "sharedRef": "workPackageRules",
+        "planRef": "PLAN.md"
+      },
+      "gates": [
+        {
+          "id": "AT2-MIG-WRITE",
+          "obligation": "execute"
+        }
+      ],
+      "writes": false,
+      "formatChange": "none",
+      "evidenceRefs": [],
+      "implementationCommits": [],
+      "planSections": [
+        "17",
+        "19",
+        "21"
+      ],
+      "contractRevision": "AT2-R1",
+      "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "baseCommit": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
+      "invariants": [
+        "Aplicar os invariantes de PLAN.md nas seções referenciadas por cada WP.",
+        "O aceite documental não é evidência de execução."
+      ],
+      "qualityStandards": [
+        "Preservar IDs nativos, autoridade, contexto de acesso e fontes.",
+        "Verificar estados e combinações relevantes ao risco; sem produto cartesiano.",
+        "Validar visualmente as superfícies aplicáveis e cumprir os gates exigidos pelo repositório."
+      ],
+      "DoD": [
+        "Entregas e critérios do WP satisfeitos.",
+        "Evidência vinculada ao contrato, commit de implementação e corpus/ambiente aplicável.",
+        "Revisor identificado registra aceite; gates de execução aplicáveis passam.",
+        "Se houver escrita, declarar formatChange e atender à compatibilidade prevista em AT2-MIG-WRITE."
+      ],
+      "stopCondition": "A consumed authority is unavailable or a proposed write would violate the fixed contract; record the affected output and continue independent work.",
+      "resumeCondition": "The missing authoritative capability or evidence is available; revalidate only the affected output."
+    }
+  ]
+}

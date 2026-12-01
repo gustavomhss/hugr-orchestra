@@ -97,8 +97,10 @@ export async function runAtlasLayoutExperiment(
   assert.equal(projection.scope.id, input.scope)
   assert.ok(first.nodes.some((node) => node.id === input.selectedId && node.selected))
   assert.deepEqual(
-    projection.edges.filter((edge) => edge.relation === "contains"),
-    projection.inside.map((node) => ({ from: input.scope, to: node.id, relation: "contains" })),
+    projection.edges.filter((edge) => edge.relation === "contains").sort((a, b) => a.to.localeCompare(b.to)),
+    projection.inside
+      .map((node) => ({ from: input.scope, to: node.id, relation: "contains" }))
+      .sort((a, b) => a.to.localeCompare(b.to)),
   )
 
   const { Npm } = await import("@orchestra/core/npm")
@@ -296,14 +298,17 @@ async function productionProjection(input: LayoutInput) {
     "../../src/orchestra/chapters/atlas/atlas-wire.ts",
     "../../src/orchestra/chapters/atlas/v2/model.ts",
     "../../src/i18n/orchestra-chapters/atlas-workspace.ts",
+    "../../src/orchestra/chapters/atlas/v2/exploration.ts",
   ]
   const urls = files.map((path) => new URL(path, import.meta.url))
   const atlas: unknown = await import(urls[0]!.href)
   const workspace: unknown = await import(urls[2]!.href)
   const dictionary: unknown = await import(urls[3]!.href)
+  const exploration: unknown = await import(urls[4]!.href)
   assert.ok(record(atlas) && typeof atlas.createAtlasModel === "function")
   assert.ok(record(workspace) && typeof workspace.createWorkspaceModel === "function")
   assert.ok(record(dictionary) && record(dictionary.ATLAS_WORKSPACE_COPY))
+  assert.ok(record(exploration) && typeof exploration.projectExplorerRelations === "function")
   const copy = dictionary.ATLAS_WORKSPACE_COPY
   assert.ok(Object.values(copy).every((value) => typeof value === "string"))
   const t = translator(() => copy as Record<string, string>, resolveTemplate)
@@ -320,7 +325,15 @@ async function productionProjection(input: LayoutInput) {
     })
   }
   assert.ok(Array.isArray(spatial.edges))
-  const edges: LayoutEdge[] = spatial.edges.map((edge: unknown) => {
+  assert.ok(Array.isArray(spatial.inside) && Array.isArray(spatial.consumers) && Array.isArray(spatial.dependencies))
+  const projected: unknown = exploration.projectExplorerRelations(
+    input.scope,
+    [...spatial.inside, ...spatial.consumers, ...spatial.dependencies],
+    spatial.edges,
+    input.snapshot.catalog.edges,
+  )
+  assert.ok(record(projected) && Array.isArray(projected.relations))
+  const edges: LayoutEdge[] = projected.relations.map((edge: unknown) => {
     assert.ok(
       record(edge) &&
         typeof edge.from === "string" &&

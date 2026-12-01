@@ -1,0 +1,580 @@
+{
+  "schemaVersion": 1,
+  "scope": "Native and server adapters; frontend/visual acceptance belongs to consuming WPs.",
+  "workPackages": [
+    {
+      "id": "AT2-INV-IMPACT",
+      "status": "IN_PROGRESS",
+      "owner": "Dados e grafo",
+      "executor": "/root/atlas_native_finish",
+      "reviewer": "/root",
+      "bindingRequired": false,
+      "objective": "Expor impacto com cobertura multidimensional e testemunhos por revisão.",
+      "inputs": [
+        "PLAN.md §6",
+        "ownImpact, índices base/destino e deltas de conhecimento"
+      ],
+      "outputs": {
+        "impact-report": "Relatório por camada com ImpactInclusion, cobertura e caminhos verificáveis."
+      },
+      "dependsOn": [
+        {
+          "wp": "AT2-BASE-READ",
+          "output": "read-contract",
+          "stage": "integration"
+        },
+        {
+          "wp": "AT2-EXP-CATALOG",
+          "output": "catalog",
+          "stage": "integration"
+        }
+      ],
+      "criteria": {
+        "completeness": [
+          "Causas de alteração, remoção, dependência, conhecimento e composição representadas."
+        ],
+        "success": [
+          "AT2-G02 e AT2-G03 passam; filtros visuais não alteram alcance."
+        ],
+        "sharedRef": "workPackageRules",
+        "planRef": "PLAN.md"
+      },
+      "gates": [
+        {
+          "id": "AT2-G02",
+          "obligation": "execute"
+        },
+        {
+          "id": "AT2-G03",
+          "obligation": "execute"
+        }
+      ],
+      "writes": false,
+      "formatChange": null,
+      "evidenceRefs": [],
+      "implementationCommits": [],
+      "planSections": [
+        "6"
+      ],
+      "contractRevision": "AT2-R1",
+      "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "baseCommit": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
+      "invariants": [
+        "Preserve project and native identities, source revision and scope.",
+        "No source union can create a path witness.",
+        "No client payload confers authority; writes use host/native policy.",
+        "Retry an operation only with identical bound intent; reconcile unknown results.",
+        "Stored historical results are immutable and unknown versions are preserved."
+      ],
+      "qualityStandards": [
+        "Typed public schemas, bounded payloads, confined filesystem access, explicit failure states.",
+        "No new runtime dependency; public package boundaries only.",
+        "Tests execute only in GitHub Actions; no changed gate budgets or exceptions."
+      ],
+      "definitionOfDone": [
+        "Production port integrated with a consumer and independent reviewer.",
+        "Behavioral evidence and limits bound to implementation commit; no PASS before execution."
+      ],
+      "format_change": "none",
+      "stopCondition": "Required native authority or source provenance absent; classify BLOCKED with concrete missing input, never synthesize it.",
+      "resumeCondition": "Missing authoritative input or host capability is supplied and independently verified.",
+      "implementation": {
+        "sourceState": "DELEGATED_IMPLEMENTATION_IN_PROGRESS",
+        "delegatedExecutor": "/root/atlas_explore_finish",
+        "paths": [
+          "packages/protocol/src/groups/atlas.ts",
+          "packages/server/src/handlers/atlas.ts"
+        ],
+        "limits": [
+          "Native and Core comparison implementation is owned by the delegated executor; no comparison gate claimed."
+        ]
+      },
+      "validation": {
+        "nativeBoundaryGeneration": "completed exit 0 after final Own, verifyRead and revision-comparison public exports",
+        "publicClientGeneration": "completed exit 0 with workspaceOperation original-intent recovery and impact diffs/diffPresentation",
+        "localTests": "not executed; Actions only",
+        "typecheck": "Core and Server package attempts were SIGKILL without diagnostics; no passing typecheck claimed",
+        "gateStatus": "PENDING",
+        "diffCheck": "git diff --check completed exit 0; no behavioral acceptance implied"
+      }
+    },
+    {
+      "id": "AT2-INV-ARTIFACT",
+      "status": "IN_PROGRESS",
+      "owner": "Adaptadores e dados",
+      "executor": "/root/atlas_native_finish",
+      "reviewer": "/root",
+      "bindingRequired": false,
+      "objective": "Persistir e exportar investigações imutáveis no armazenamento local definido.",
+      "inputs": [
+        "PLAN.md §§9 e 21",
+        "Envelope validado, manifesto e contexto de acesso"
+      ],
+      "outputs": {
+        "artifact-port": "I/O atlas-ui/v1 com objetos por digest, índices/rótulos atômicos e revisão esperada.",
+        "saved-investigation": "Salvar, reabrir, reexecutar e exportar com conteúdo e fontes preservados."
+      },
+      "dependsOn": [
+        {
+          "wp": "AT2-BASE-CAP",
+          "output": "capability-contracts",
+          "stage": "integration"
+        },
+        {
+          "wp": "AT2-INV-QUERY",
+          "output": "query-envelope",
+          "stage": "integration"
+        }
+      ],
+      "criteria": {
+        "completeness": [
+          "Reexecução cria outro ID; rótulo não reescreve resultado histórico."
+        ],
+        "success": [
+          "Resultado anterior reabre sem depender de recomputação; indisponibilidade de fonte é visível."
+        ],
+        "sharedRef": "workPackageRules",
+        "planRef": "PLAN.md"
+      },
+      "gates": [
+        {
+          "id": "AT2-G01",
+          "obligation": "verify_saved_result"
+        },
+        {
+          "id": "AT2-MIG-WRITE",
+          "obligation": "contribute_format"
+        }
+      ],
+      "writes": true,
+      "formatChange": null,
+      "evidenceRefs": [],
+      "implementationCommits": [],
+      "planSections": [
+        "9",
+        "21"
+      ],
+      "contractRevision": "AT2-R1",
+      "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "baseCommit": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
+      "invariants": [
+        "Preserve project and native identities, source revision and scope.",
+        "No source union can create a path witness.",
+        "No client payload confers authority; writes use host/native policy.",
+        "Retry an operation only with identical bound intent; reconcile unknown results.",
+        "Stored historical results are immutable and unknown versions are preserved."
+      ],
+      "qualityStandards": [
+        "Typed public schemas, bounded payloads, confined filesystem access, explicit failure states.",
+        "No new runtime dependency; public package boundaries only.",
+        "Tests execute only in GitHub Actions; no changed gate budgets or exceptions."
+      ],
+      "definitionOfDone": [
+        "Production port integrated with a consumer and independent reviewer.",
+        "Behavioral evidence and limits bound to implementation commit; no PASS before execution."
+      ],
+      "format_change": "atlas-ui/v1 additive local object/index/operation envelopes",
+      "stopCondition": "Required native authority or source provenance absent; classify BLOCKED with concrete missing input, never synthesize it.",
+      "resumeCondition": "Missing authoritative input or host capability is supplied and independently verified.",
+      "implementation": {
+        "sourceState": "IMPLEMENTED_PENDING_REVIEW_AND_ACTIONS",
+        "paths": [
+          "packages/schema/src/atlas-workspace.ts",
+          "packages/core/src/atlas-workspace.ts",
+          "packages/core/test/atlas-workspace.test.ts"
+        ],
+        "limits": [
+          "Kind-specific producer semantics are validated by their domain; immutable storage is not ratification.",
+          "No automatic Git publication."
+        ]
+      },
+      "validation": {
+        "nativeBoundaryGeneration": "completed exit 0 after final Own, verifyRead and revision-comparison public exports",
+        "publicClientGeneration": "completed exit 0 with workspaceOperation original-intent recovery and impact diffs/diffPresentation",
+        "localTests": "not executed; Actions only",
+        "typecheck": "Core and Server package attempts were SIGKILL without diagnostics; no passing typecheck claimed",
+        "gateStatus": "PENDING",
+        "diffCheck": "git diff --check completed exit 0; no behavioral acceptance implied",
+        "regressionsWritten": [
+          "immutable historical payload",
+          "collection expectedRevision races",
+          "changed execution intent conflict",
+          "project and access binding",
+          "unknown version preservation",
+          "tampered and symlink object refusal",
+          "hash-valid flow with unsupported execution evidence or mismatched envelope source is refused on read",
+          "hash-valid proposal with incomplete acceptance or another mapped object is refused on read",
+          "hash-valid screen map with changed captured text or relabeled working-tree provenance is refused on read"
+        ]
+      }
+    },
+    {
+      "id": "AT2-ORQ-CONTEXT",
+      "status": "IN_PROGRESS",
+      "owner": "UX e integração do host",
+      "executor": "/root/atlas_native_finish",
+      "reviewer": "/root",
+      "bindingRequired": false,
+      "objective": "Preparar e entregar contexto com alvo explícito e investigação preservada.",
+      "inputs": [
+        "PLAN.md §§3 e 12",
+        "preparationTarget, manifesto, regras, fatos e impacto conhecido"
+      ],
+      "outputs": {
+        "context-package": "Prévia/pacote com alvo, composição, omissões e manifesto.",
+        "context-delivery": "Entrega identificada com correspondência entre alvo anunciado e recebido."
+      },
+      "dependsOn": [
+        {
+          "wp": "AT2-BASE-UX",
+          "output": "interaction-contract",
+          "stage": "integration"
+        },
+        {
+          "wp": "AT2-BASE-CAP",
+          "output": "host-contracts",
+          "stage": "integration"
+        },
+        {
+          "wp": "AT2-BASE-READ",
+          "output": "read-contract",
+          "stage": "integration"
+        },
+        {
+          "wp": "AT2-INV-IMPACT",
+          "output": "impact-report",
+          "stage": "integration"
+        }
+      ],
+      "criteria": {
+        "completeness": [
+          "Preparar, validar, disponibilizar/publicar e entregar têm estados e resultados distintos."
+        ],
+        "success": [
+          "AT2-UX-TARGET passa incluindo navegação, rascunho e recibo real."
+        ],
+        "sharedRef": "workPackageRules",
+        "planRef": "PLAN.md"
+      },
+      "gates": [
+        {
+          "id": "AT2-UX-TARGET",
+          "obligation": "execute"
+        },
+        {
+          "id": "AT2-MIG-WRITE",
+          "obligation": "contribute_format"
+        }
+      ],
+      "writes": true,
+      "formatChange": null,
+      "evidenceRefs": [],
+      "implementationCommits": [],
+      "planSections": [
+        "3",
+        "12"
+      ],
+      "contractRevision": "AT2-R1",
+      "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "baseCommit": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
+      "invariants": [
+        "Preserve project and native identities, source revision and scope.",
+        "No source union can create a path witness.",
+        "No client payload confers authority; writes use host/native policy.",
+        "Retry an operation only with identical bound intent; reconcile unknown results.",
+        "Stored historical results are immutable and unknown versions are preserved."
+      ],
+      "qualityStandards": [
+        "Typed public schemas, bounded payloads, confined filesystem access, explicit failure states.",
+        "No new runtime dependency; public package boundaries only.",
+        "Tests execute only in GitHub Actions; no changed gate budgets or exceptions."
+      ],
+      "definitionOfDone": [
+        "Production port integrated with a consumer and independent reviewer.",
+        "Behavioral evidence and limits bound to implementation commit; no PASS before execution."
+      ],
+      "format_change": "atlas-ui/v1 additive local object/index/operation envelopes",
+      "stopCondition": "Required native authority or source provenance absent; classify BLOCKED with concrete missing input, never synthesize it.",
+      "resumeCondition": "Missing authoritative input or host capability is supplied and independently verified.",
+      "implementation": {
+        "sourceState": "IMPLEMENTED_PENDING_REVIEW_AND_ACTIONS",
+        "paths": [
+          "packages/core/src/atlas-host.ts",
+          "modules/atlas/packages/adapter-io/src/surface/workspace-own.ts",
+          "modules/atlas/packages/adapter-io/test/workspace-own.test.ts",
+          "packages/schema/src/atlas-host.ts",
+          "packages/core/src/atlas-host-store.ts",
+          "packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.tsx",
+          "packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.css"
+        ],
+        "limits": [
+          "Requires a native verified static Own unit and a currently configured visible member.",
+          "Delivered means durable Session admission; a requested wake is not model completion.",
+          "Reload recovery reads original persisted intent, immutable preview and durable receipt; it does not rebuild intent from activity summaries."
+        ]
+      },
+      "validation": {
+        "nativeBoundaryGeneration": "completed exit 0 after final Own, verifyRead and revision-comparison public exports",
+        "publicClientGeneration": "completed exit 0 with workspaceOperation original-intent recovery and impact diffs/diffPresentation",
+        "localTests": "not executed; Actions only",
+        "typecheck": "Core and Server package attempts were SIGKILL without diagnostics; no passing typecheck claimed",
+        "gateStatus": "PENDING",
+        "diffCheck": "git diff --check completed exit 0; no behavioral acceptance implied"
+      }
+    },
+    {
+      "id": "AT2-ORQ-PUBLISH",
+      "status": "IN_PROGRESS",
+      "owner": "Integração do host",
+      "executor": "/root/atlas_native_finish",
+      "reviewer": "/root",
+      "bindingRequired": false,
+      "objective": "Conectar preparação Own à publicação autorizada e verificável.",
+      "inputs": [
+        "PLAN.md §§7 e 12",
+        "Preparação Own, verificação de contexto e capacidades reais do host"
+      ],
+      "outputs": {
+        "publication-receipt": "Resultado por etapa e recibo de publicação/reconciliação."
+      },
+      "dependsOn": [
+        {
+          "wp": "AT2-BASE-CAP",
+          "output": "host-contracts",
+          "stage": "integration"
+        },
+        {
+          "wp": "AT2-BASE-READ",
+          "output": "read-contract",
+          "stage": "integration"
+        }
+      ],
+      "criteria": {
+        "completeness": [
+          "Prévia mostra escopo, revisão, alterações, precondições e efeitos separados."
+        ],
+        "success": [
+          "Publicação tem resultado real; resultado incerto é reconciliado antes de repetir."
+        ],
+        "sharedRef": "workPackageRules",
+        "planRef": "PLAN.md"
+      },
+      "gates": [
+        {
+          "id": "AT2-MIG-WRITE",
+          "obligation": "contribute_format"
+        }
+      ],
+      "writes": true,
+      "formatChange": null,
+      "evidenceRefs": [],
+      "implementationCommits": [],
+      "planSections": [
+        "7",
+        "12"
+      ],
+      "contractRevision": "AT2-R1",
+      "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "baseCommit": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
+      "invariants": [
+        "Preserve project and native identities, source revision and scope.",
+        "No source union can create a path witness.",
+        "No client payload confers authority; writes use host/native policy.",
+        "Retry an operation only with identical bound intent; reconcile unknown results.",
+        "Stored historical results are immutable and unknown versions are preserved."
+      ],
+      "qualityStandards": [
+        "Typed public schemas, bounded payloads, confined filesystem access, explicit failure states.",
+        "No new runtime dependency; public package boundaries only.",
+        "Tests execute only in GitHub Actions; no changed gate budgets or exceptions."
+      ],
+      "definitionOfDone": [
+        "Production port integrated with a consumer and independent reviewer.",
+        "Behavioral evidence and limits bound to implementation commit; no PASS before execution."
+      ],
+      "format_change": "atlas-ui/v1 additive local object/index/operation envelopes",
+      "stopCondition": "Required native authority or source provenance absent; classify BLOCKED with concrete missing input, never synthesize it.",
+      "resumeCondition": "Missing authoritative input or host capability is supplied and independently verified.",
+      "implementation": {
+        "sourceState": "IMPLEMENTED_PENDING_REVIEW_AND_ACTIONS",
+        "paths": [
+          "packages/core/src/atlas-host-files.ts",
+          "packages/core/src/atlas-host-store.ts",
+          "packages/core/test/atlas-host-files.test.ts"
+        ],
+        "limits": [
+          "Supported effect is exact local Own materialization. Commit, push and PR are explicitly separate and not claimed.",
+          "A scope whose changed outputs are also source anchors is blocked before writing.",
+          "Interruption after partial publication remains unknown until reconciled by the same operation."
+        ]
+      },
+      "validation": {
+        "nativeBoundaryGeneration": "completed exit 0 after final Own, verifyRead and revision-comparison public exports",
+        "publicClientGeneration": "completed exit 0 with workspaceOperation original-intent recovery and impact diffs/diffPresentation",
+        "localTests": "not executed; Actions only",
+        "typecheck": "Core and Server package attempts were SIGKILL without diagnostics; no passing typecheck claimed",
+        "gateStatus": "PENDING",
+        "diffCheck": "git diff --check completed exit 0; no behavioral acceptance implied"
+      }
+    },
+    {
+      "id": "AT2-ORQ-RESUME",
+      "status": "IN_PROGRESS",
+      "owner": "Integração do host",
+      "executor": "/root/atlas_native_finish",
+      "reviewer": "/root",
+      "bindingRequired": false,
+      "objective": "Implementar retomada vinculada à origem e alternativa explícita de memória atual.",
+      "inputs": [
+        "PLAN.md §12",
+        "respawnBrief, origem, fold/contexto, governança atual e host"
+      ],
+      "outputs": {
+        "resume-request": "Pedido com operationId, mode, origin, manifestos e preparedDigest.",
+        "resume-receipt": "Recibo que liga sessão e entrega ao operationId sem duplicação."
+      },
+      "dependsOn": [
+        {
+          "wp": "AT2-BASE-CAP",
+          "output": "host-contracts",
+          "stage": "integration"
+        },
+        {
+          "wp": "AT2-BASE-READ",
+          "output": "read-contract",
+          "stage": "integration"
+        }
+      ],
+      "criteria": {
+        "completeness": [
+          "Origem distingue tentativa; ausência/ambiguidade é explícita; modos têm prévias distintas."
+        ],
+        "success": [
+          "AT2-G04 passa; reconciliação não duplica sessão."
+        ],
+        "sharedRef": "workPackageRules",
+        "planRef": "PLAN.md"
+      },
+      "gates": [
+        {
+          "id": "AT2-G04",
+          "obligation": "execute"
+        },
+        {
+          "id": "AT2-MIG-WRITE",
+          "obligation": "contribute_format"
+        }
+      ],
+      "writes": true,
+      "formatChange": null,
+      "evidenceRefs": [],
+      "implementationCommits": [],
+      "planSections": [
+        "12"
+      ],
+      "contractRevision": "AT2-R1",
+      "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "baseCommit": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
+      "invariants": [
+        "Preserve project and native identities, source revision and scope.",
+        "No source union can create a path witness.",
+        "No client payload confers authority; writes use host/native policy.",
+        "Retry an operation only with identical bound intent; reconcile unknown results.",
+        "Stored historical results are immutable and unknown versions are preserved."
+      ],
+      "qualityStandards": [
+        "Typed public schemas, bounded payloads, confined filesystem access, explicit failure states.",
+        "No new runtime dependency; public package boundaries only.",
+        "Tests execute only in GitHub Actions; no changed gate budgets or exceptions."
+      ],
+      "definitionOfDone": [
+        "Production port integrated with a consumer and independent reviewer.",
+        "Behavioral evidence and limits bound to implementation commit; no PASS before execution."
+      ],
+      "format_change": "atlas-ui/v1 additive local object/index/operation envelopes",
+      "stopCondition": "Required native authority or source provenance absent; classify BLOCKED with concrete missing input, never synthesize it.",
+      "resumeCondition": "Missing authoritative input or host capability is supplied and independently verified.",
+      "implementation": {
+        "sourceState": "IMPLEMENTED_PENDING_REVIEW_AND_ACTIONS",
+        "paths": [
+          "packages/core/src/atlas-host-memory.ts",
+          "packages/core/test/atlas-host-memory.test.ts",
+          "packages/core/test/atlas-host-execution.test.ts"
+        ],
+        "limits": [
+          "Origin-bound requires exact native event, admitted emit receipt, unique attempt, prior Session and archived message ranges.",
+          "Missing provenance blocks origin-bound; current-memory is a distinct explicit request.",
+          "Historical source does not replay tools or import prior permissions."
+        ]
+      },
+      "validation": {
+        "nativeBoundaryGeneration": "completed exit 0 after final Own, verifyRead and revision-comparison public exports",
+        "publicClientGeneration": "completed exit 0 with workspaceOperation original-intent recovery and impact diffs/diffPresentation",
+        "localTests": "not executed; Actions only",
+        "typecheck": "Core and Server package attempts were SIGKILL without diagnostics; no passing typecheck claimed",
+        "gateStatus": "PENDING",
+        "diffCheck": "git diff --check completed exit 0; no behavioral acceptance implied",
+        "regressionsWritten": [
+          "exact historical attempt separation",
+          "missing or ambiguous origin refusal without fallback",
+          "post-checkpoint archive exclusion",
+          "lost receipt reconciliation through real Session admission",
+          "same operation original intent and preview recovery after sources disappear"
+        ]
+      }
+    }
+  ],
+  "relatedReadRegression": {
+    "path": "modules/atlas/packages/adapter-io/test/surface-verify-read.test.ts",
+    "status": "WRITTEN_NOT_EXECUTED",
+    "cases": [
+      "same-size and same-mtime SCIP replacement binds verdict to consumed bytes",
+      "corrupt captured SCIP cannot reuse cached proof"
+    ]
+  },
+  "migrationProof": {
+    "status": "WRITTEN_NOT_EXECUTED",
+    "workPackages": ["AT2-INV-ARTIFACT", "AT2-ORQ-CONTEXT", "AT2-ORQ-RESUME"],
+    "gate": "AT2-MIG-WRITE",
+    "executor": "/root/atlas_native_finish",
+    "reviewer": "/root",
+    "contractRevision": "AT2-R1",
+    "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+    "inputs": ["PLAN §17", "CONTRACTS §11 Reversão após escrita", "storageContract in immutable acceptance.json"],
+    "format_change": ["new local atlas-ui/v1 immutable objects and mutable index", "new local atlas-ui/v1 prepared and operation envelopes", "none for existing Session admission and native Atlas store formats"],
+    "outputs": ["real native-reader preservation case after an AtlasWorkspace write", "fresh database and host-port recovery of one durable Session admission"],
+    "tests": [
+      {
+        "path": "packages/core/test/atlas-workspace-migration.test.ts",
+        "case": "new workspace artifacts survive returning to the native reader and reopening storage without duplicate writes",
+        "proof": "Temporary committed Git checkout; native installation and actual dependency query; authoritative workspace save; existing shared native snapshot unchanged; native IDs/tree, source/policy bytes and Git status preserved; store reopened and exact retry retains one object and unchanged index."
+      },
+      {
+        "path": "packages/core/test/atlas-host-execution.test.ts",
+        "cases": ["unknown outcome reconciles one durable Session admission after a lost local receipt", "unknown outcome with no admission rechecks current sources and creates no second Session"],
+        "proof": "Original Database scope closes before reopening the same SQLite file. A new host port recovers original request/preview/receipt; shared Session get/list preserves the ID; exact execute retry preserves Session and input rows, including zero inputs for the unadmitted case."
+      }
+    ],
+    "successCriteria": ["same native IDs, data and navigable file tree after reading through the shared existing surface", "new envelopes preserved and not interpreted as native facts or events", "reload and exact retry create no duplicate Session or admission"],
+    "limits": ["Core tests do not prove a browser rollback navigation journey or model execution.", "Tests execute in Actions only; no gate PASS before a scoped executed result.", "Own materialization preserves native output formats; existing native prepare and Core file-reconciliation cases cover their ports separately, not an end-to-end browser publication rollback."],
+    "stopCondition": "A representative cannot use the real authoritative port or the old reader is incompatible; retain the gate as pending with the exact missing case.",
+    "resumeCondition": "The authoritative fixture or reader is available and the representative passes on the reviewed implementation."
+  },
+  "postSnapshotReview": {
+    "snapshot": "d40ac161ecf1ab6f14fd17b640a65e2a6f33730f",
+    "status": "CORRECTIONS_WRITTEN_ACTIONS_PENDING",
+    "formatChange": "none; existing envelope and domain contracts are unchanged",
+    "corrections": [
+      "Artifact reader now applies the same domain validation as the writer after schema, content hash and access binding checks.",
+      "HTTP fixture restores its isolated data directory between exerciser calls; production missing-root and symlink fences remain unchanged.",
+      "Query regression expected state retains its literal type, correcting both TS2769 diagnostics from the snapshot typecheck.",
+      "Pure host recovery validates original intent, destination, receipt effect and resume origin without synthesizing delivery."
+    ],
+    "regressions": [
+      "packages/core/test/atlas-workspace.test.ts: three additional persisted-domain tests",
+      "packages/app-shell/test-browser/atlas-host-restore.test.ts: nine pure recovery tests"
+    ],
+    "localTests": "not executed; Actions only",
+    "guardReview": "Final static guard review completed exit 0: 78 rules, 219 changed paths, 0 gate findings, 6 warn findings, no errors or approvals; no guard rules changed."
+  }
+}

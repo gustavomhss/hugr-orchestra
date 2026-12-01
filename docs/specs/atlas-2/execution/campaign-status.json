@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "contractRevision": "AT2-R1",
+  "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+  "baseCommit": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
+  "status": "IN_PROGRESS",
+  "baseAcceptance": "base-status.json",
+  "workPackages": [
+    "work-packages/exploration.json",
+    "work-packages/knowledge.json",
+    "work-packages/integration.json",
+    "work-packages/product.json"
+  ],
+  "requiredExternalEvidence": [
+    {
+      "gate": "AT2-UX-FIND",
+      "status": "PENDING",
+      "requirement": "Five human formative sessions on the fixed purpose and screen tasks. Agent or browser automation is not evidence of human task success."
+    }
+  ],
+  "completionRule": "Twelve journeys, route/action inventory, integration contracts, visual review and required gates on the final candidate; preserve accepted BASE evidence."
+}

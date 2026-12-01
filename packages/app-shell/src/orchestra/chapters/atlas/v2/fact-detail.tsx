@@ -1,15 +1,19 @@
-import { Show } from "solid-js"
+import { For, Show } from "solid-js"
 import { useLanguage } from "@/context/language"
 import type { AtlasFact } from "../atlas-model"
 import { Btn } from "../kit/controls"
 import { SourceLink } from "./read-context"
 import type { AtlasSourceReference } from "./types"
+import { AtlasFactActions } from "./knowledge-actions"
+import { AtlasFactReasoning } from "./fact-reasoning"
+import "./knowledge.css"
 
 export function AtlasFactDetail(props: {
   fact: AtlasFact
   manifestId?: string
   onOpenSource: (source: AtlasSourceReference) => void
   onOpenObject: (id: string) => void
+  onOpenFact?: (key: string) => void
 }) {
   const language = useLanguage()
   const reference = (): AtlasSourceReference => ({
@@ -36,6 +40,31 @@ export function AtlasFactDetail(props: {
           )}
         </span>
       </div>
+      <div class="atk-fact-state-grid">
+        <div>
+          <span>{language.t("orchestra.atlas.knowledge.authoring")}</span>
+          <strong>{props.fact.authoring || language.t("orchestra.atlas.workspace.unknown")}</strong>
+        </div>
+        <div>
+          <span>{language.t("orchestra.atlas.knowledge.proof")}</span>
+          <strong>
+            {language.t(
+              props.fact.seal === "proven"
+                ? "orchestra.atlas.knowledge.proofRecorded"
+                : "orchestra.atlas.knowledge.noProof",
+            )}
+          </strong>
+        </div>
+      </div>
+      <Show when={props.fact.retired || props.fact.drift}>
+        <p class="atk-notice">
+          <span>
+            {language.t(
+              props.fact.retired ? "orchestra.atlas.knowledge.retiredNote" : "orchestra.atlas.knowledge.driftNote",
+            )}
+          </span>
+        </p>
+      </Show>
       <section>
         <h3>{language.t("orchestra.atlas.workspace.factAnchor")}</h3>
         <code>{props.fact.anchor?.qualifiedPath ?? props.fact.file}</code>
@@ -61,6 +90,83 @@ export function AtlasFactDetail(props: {
           <dd>{props.fact.storedFreshness ?? language.t("orchestra.atlas.workspace.unknown")}</dd>
         </dl>
       </section>
+      <Show when={props.fact.provenance && Object.keys(props.fact.provenance).length}>
+        <section>
+          <h3>{language.t("orchestra.atlas.knowledge.provenance")}</h3>
+          <div class="atk-provenance-list">
+            <For each={Object.entries(props.fact.provenance ?? {})}>
+              {([claim, source]) => (
+                <div>
+                  <p>{claim}</p>
+                  <code>{source.source}</code>
+                  <span class="atk-state">
+                    {language.t(
+                      source.trusted
+                        ? "orchestra.atlas.knowledge.sourceTrusted"
+                        : "orchestra.atlas.knowledge.sourceUnverified",
+                    )}
+                  </span>
+                  <Show when={source.sha}>
+                    <code>{source.sha}</code>
+                  </Show>
+                </div>
+              )}
+            </For>
+          </div>
+        </section>
+      </Show>
+      <Show when={props.fact.drift}>
+        {(drift) => (
+          <section>
+            <h3>{language.t("orchestra.atlas.fact.changed")}</h3>
+            <p class="atv-note">{drift().stat}</p>
+            <div class="atk-change-refs">
+              <For each={drift().commits}>
+                {([sha, subject]) => (
+                  <div>
+                    <code>{sha}</code>
+                    <span>{subject}</span>
+                  </div>
+                )}
+              </For>
+            </div>
+            <For each={drift().hunks}>
+              {(hunk) => (
+                <details class="atk-diff">
+                  <summary>
+                    <code>{hunk.at}</code>
+                  </summary>
+                  <pre>{hunk.lines.join("\n")}</pre>
+                </details>
+              )}
+            </For>
+          </section>
+        )}
+      </Show>
+      <Show when={props.fact.supersededBy || props.fact.sameAs?.length}>
+        <section>
+          <h3>{language.t("orchestra.atlas.fact.related")}</h3>
+          <div class="atk-related-facts">
+            <Show when={props.fact.supersededBy}>
+              {(key) => (
+                <div>
+                  <span>{language.t("orchestra.atlas.knowledge.replacedBy")}</span>
+                  <Btn label={key()} disabled={!props.onOpenFact} onClick={() => props.onOpenFact?.(key())} />
+                </div>
+              )}
+            </Show>
+            <For each={props.fact.sameAs}>
+              {(key) => (
+                <div>
+                  <span>{language.t("orchestra.atlas.fact.related.sameAs")}</span>
+                  <Btn label={key} disabled={!props.onOpenFact} onClick={() => props.onOpenFact?.(key)} />
+                </div>
+              )}
+            </For>
+          </div>
+        </section>
+      </Show>
+      <Show when={props.fact.why}>{(id) => <AtlasFactReasoning id={id()} />}</Show>
       <details class="atw-raw">
         <summary>{language.t("orchestra.atlas.workspace.factIdentity")}</summary>
         <dl class="atw-source-data">
@@ -84,6 +190,7 @@ export function AtlasFactDetail(props: {
           </Show>
         </dl>
       </details>
+      <AtlasFactActions fact={props.fact} manifestId={props.manifestId} />
     </article>
   )
 }

@@ -71,6 +71,7 @@ export function open(binding: Binding) {
     save: (input: AtlasWorkspaceSave): Effect.Effect<AtlasWorkspaceWriteResult, Unavailable> =>
       write(async (root) => {
         const decoded = Schema.decodeUnknownSync(AtlasWorkspaceSave)(input)
+        if (!decoded.title.trim()) throw new Error("Atlas artifact title is required")
         validateContent(decoded)
         const index = await loadIndex(root, binding.projectId)
         if ("state" in index) return index
@@ -167,9 +168,9 @@ export function open(binding: Binding) {
   }
 }
 
-function validateContent(input: AtlasWorkspaceSave) {
-  if (!input.title.trim() || !input.provenance.producer.trim() || !input.provenance.executionId.trim())
-    throw new Error("Atlas artifact title, producer and execution identity are required")
+function validateContent(input: typeof AtlasWorkspaceContent.Type) {
+  if (!input.provenance.producer.trim() || !input.provenance.executionId.trim())
+    throw new Error("Atlas artifact producer and execution identity are required")
   if (input.sourceRefs.length > 1000 || input.manifestRefs.length > 1000)
     throw new Error("Atlas artifact reference limit exceeded")
   if (input.manifestRefs.some((ref) => !Digest.test(ref))) throw new Error("Invalid Atlas manifest identity")
@@ -276,6 +277,7 @@ async function loadArtifact(root: string, binding: Binding, artifactId: string):
   if (storedId !== artifactId || readDigest(body) !== artifactId) throw new Error("Atlas artifact digest mismatch")
   if (artifact.projectId !== binding.projectId || artifact.accessContextId !== binding.accessContextId)
     throw new Error("Atlas artifact access context no longer matches")
+  validateContent(artifact)
   return { state: "ok", artifact }
 }
 

@@ -1,0 +1,66 @@
+.atq-lineage {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 30px 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--mx-soft);
+  color: var(--mx-dim);
+}
+.atq-lineage > span {
+  flex: 1;
+  display: grid;
+  gap: 4px;
+  min-inline-size: 0;
+  font-size: var(--atv-meta);
+}
+.atq-lineage code {
+  overflow-wrap: anywhere;
+  font-family: var(--mx-mono);
+  font-size: var(--orchestra-font-size-xs);
+}
+.atq-flow-preview {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  background: var(--mx-soft);
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-sm);
+  color: var(--mx-dim);
+  line-height: 1.6;
+}
+.atq-flow-preview strong {
+  color: var(--mx-strong);
+  font-weight: 500;
+}
+.atq-flow-preview code {
+  font-size: var(--orchestra-font-size-xs);
+  overflow-wrap: anywhere;
+}
+.atq-saved-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-block-end: 10px;
+}
+.atq-saved-row > .atq-saved-entry {
+  flex: 1;
+  min-inline-size: 0;
+}
+.atq-artifact-controls > .atw-error {
+  margin: 0 30px 18px;
+}
+@container atlas-frame (max-width: 700px) {
+  .atq-lineage {
+    margin-inline: 18px;
+    flex-wrap: wrap;
+  }
+  .atq-saved-row {
+    gap: 8px;
+  }
+  .atq-saved-row .atq-saved-entry {
+    padding: 14px;
+  }
+}

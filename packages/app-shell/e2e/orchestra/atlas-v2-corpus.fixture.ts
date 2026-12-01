@@ -8,6 +8,9 @@ import { dirname, join, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 import type { Page } from "@playwright/test"
 import { openSurface } from "@orchestra/atlas-boundary/surface"
+import { AtlasQueryInput } from "@orchestra/schema/atlas-query"
+import { Effect, Schema } from "effect"
+import { run as runAtlasQuery } from "../../../core/src/atlas-query"
 import { atlasHref, parseAtlasRoute } from "../../src/orchestra/chapters/atlas/atlas-route"
 import { mockOrchestraServer } from "../utils/mock-server"
 import { ATLAS_CORPUS_CONSUMER, indexAtlasCorpus, prepareAtlasCorpusIndex } from "./atlas-v2-index.fixture"
@@ -159,10 +162,10 @@ export async function createAtlasCorpus() {
 
     const requests: { method: string; path: string; scope: string | null; status: number; responseSha256: string }[] =
       []
-    const server = createServer((request, response) => {
+    const server = createServer(async (request, response) => {
       response.setHeader("access-control-allow-origin", "*")
       response.setHeader("access-control-allow-headers", "*")
-      response.setHeader("access-control-allow-methods", "GET, OPTIONS")
+      response.setHeader("access-control-allow-methods", "GET, POST, OPTIONS")
       if (request.method === "OPTIONS") {
         response.writeHead(204).end()
         return
@@ -179,10 +182,26 @@ export async function createAtlasCorpus() {
         })
         response.writeHead(status, { "content-type": "application/json" }).end(body)
       }
-      if (request.method !== "GET") return send(405, { error: "The capture bridge is read-only" })
       if (url.searchParams.get("location[directory]") !== directory)
         return send(400, { error: "Location outside the isolated corpus" })
       try {
+        // This is the shipped Core read projection over a real native snapshot. No fixture query result is made.
+        if (request.method === "POST" && url.pathname === "/api/atlas/workspace/query") {
+          const chunks: Buffer[] = []
+          for await (const chunk of request) chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk))
+          const input = Schema.decodeUnknownSync(AtlasQueryInput)(JSON.parse(Buffer.concat(chunks).toString("utf8")))
+          const data = await Effect.runPromise(
+            runAtlasQuery(
+              {
+                snapshot: () => Effect.sync(() => surface.snapshot()),
+                verifyRead: (input) => Effect.sync(() => surface.verifyRead(input)),
+              },
+              input,
+            ),
+          )
+          return send(200, { location: { directory, project: { id: projectId, directory } }, data })
+        }
+        if (request.method !== "GET") return send(405, { error: "The capture bridge exposes reads only" })
         const data = (() => {
           if (url.pathname === "/api/atlas/snapshot") return surface.snapshot()
           if (url.pathname === "/api/atlas/review") return surface.review()
@@ -244,13 +263,15 @@ export async function createAtlasCorpus() {
           "openSurface.emit",
           "openSurface.snapshot",
           "openSurface.own",
+          "AtlasQuery.run over openSurface.snapshot/verifyRead",
         ],
         indexProfile: indexProfile.profile,
         indexing,
         install,
         territory,
         admissions,
-        atlasTransport: "real HTTP bridge over generated production adapter; read responses passed through unchanged",
+        atlasTransport:
+          "real HTTP bridge over the generated native adapter; snapshots and Own pass through unchanged, workspace queries use the shipped Core projection over those native reads",
         shellScaffold: "existing mockOrchestraServer for unrelated shell services only",
         limits: [
           "No live owner store",

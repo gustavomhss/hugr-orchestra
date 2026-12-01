@@ -20,7 +20,7 @@ export type AtlasSheet =
   | { kind: "republish" }
   | { kind: "respawn"; member: AtlasMemberId; unit: string }
   | { kind: "rule"; member: AtlasMemberId; proposalId: string; rule: string; scope: string }
-  | { kind: "territory"; unit: string }
+  | { kind: "territory"; unit: string; globs?: string[] }
   | { kind: "iv-delegate"; questionIds: string[] }
 export type AtlasSheetKind = AtlasSheet["kind"]
 export type AtlasSheetProps<K extends AtlasSheetKind> = { sheet: Extract<AtlasSheet, { kind: K }>; onClose: () => void }

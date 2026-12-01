@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "contractRevision": "AT2-R1",
+  "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+  "baseCommit": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
+  "parentRegistry": "docs/specs/atlas-2/execution/work-packages/product.json",
+  "workPackage": "AT2-NAR-CHANGE",
+  "subtask": "declared-campaign-association-and-impact-review",
+  "executor": "/root/atlas_explore_finish",
+  "reviewer": "/root",
+  "status": "IN_PROGRESS",
+  "objective": "Relacionar intenção autorizada à mudança e ao conhecimento afetado.",
+  "inputs": ["PLAN.md §§11 e 21", "Campanha, WP, PR e diff autorizados"],
+  "outputs": {
+    "intent-change": "Visão por intenção com referências ao delta, impacto, justificativas e validação."
+  },
+  "dependsOn": [
+    {
+      "wp": "AT2-INV-IMPACT",
+      "output": "impact-report",
+      "stage": "integration"
+    },
+    {
+      "wp": "AT2-EXP-CATALOG",
+      "output": "catalog",
+      "stage": "integration"
+    },
+    {
+      "wp": "AT2-BASE-CAP",
+      "output": "capability-contracts",
+      "stage": "integration"
+    }
+  ],
+  "criteria": {
+    "completeness": ["Base/destino, removidos, relações e intenção continuam rastreáveis."],
+    "success": ["Resumo permite chegar ao diff e às fontes; renomeação incerta não ganha continuidade falsa."],
+    "sharedRef": "workPackageRules",
+    "planRef": "PLAN.md"
+  },
+  "gates": [
+    {
+      "id": "AT2-G03",
+      "obligation": "verify_consumer"
+    }
+  ],
+  "qualityStandards": [
+    "Preservar IDs nativos, autoridade, contexto de acesso e fontes.",
+    "Verificar estados e combinações relevantes ao risco; sem produto cartesiano.",
+    "Validar visualmente as superfícies aplicáveis e cumprir os gates exigidos pelo repositório."
+  ],
+  "DoD": [
+    "Entregas e critérios do WP satisfeitos.",
+    "Evidência vinculada ao contrato, commit de implementação e corpus/ambiente aplicável.",
+    "Revisor identificado registra aceite; gates de execução aplicáveis passam.",
+    "Se houver escrita, declarar formatChange e atender à compatibilidade prevista em AT2-MIG-WRITE."
+  ],
+  "formatChange": "none",
+  "writes": false,
+  "invariants": [
+    "Association requires an explicit user action.",
+    "Working-tree declaration bytes retain their own digest; they never inherit a compared commit SHA.",
+    "Scope matches are declared associations, not proof of implementation, test acceptance, authorization or runtime effect.",
+    "Every matched object points back to the retained comparison explanation or diff.",
+    "References to plan/contracts keep their declared revisions; no intent is inferred from commit messages."
+  ],
+  "implementationState": "IMPLEMENTED_AWAITING_INTEGRATION_AND_CI",
+  "verification": {
+    "sourceReview": "COMPLETE_PENDING_INDEPENDENT_REVIEW",
+    "typecheck": "PENDING_ROOT_INTEGRATION",
+    "scopedCI": "PENDING",
+    "visualReview": "PENDING",
+    "format": "PRETTIER_AND_DIFF_CHECK_PASSED",
+    "notes": [
+      "Four risk tests added; no local tests or CI executed by this executor.",
+      "Declared scopes and reference paths checked against the current worktree: 11 WPs, 50 scope paths, no missing paths.",
+      "Working-tree text and SHA-256 digest are retained separately from the compared revisions.",
+      "Source review corrected result navigation, filtered selection, historical fact version links, composition source links, per-side relation delta labels and narrow layout."
+    ]
+  },
+  "testFiles": ["packages/app-shell/src/orchestra/chapters/atlas/v2/change-intent-data.test.ts"],
+  "guide": "docs/guides/atlas-impact.md"
+}

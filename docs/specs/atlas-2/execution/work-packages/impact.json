@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "contractRevision": "AT2-R1",
+  "workPackages": [
+    {
+      "id": "AT2-INV-IMPACT",
+      "status": "IN_PROGRESS",
+      "owner": "Dados e grafo",
+      "executor": "/root/atlas_explore_finish",
+      "reviewer": "/root",
+      "bindingRequired": true,
+      "objective": "Expor impacto com cobertura multidimensional e testemunhos por revisão.",
+      "inputs": ["PLAN.md §6", "ownImpact, índices base/destino e deltas de conhecimento"],
+      "outputs": {
+        "impact-report": "Relatório por camada com ImpactInclusion, cobertura e caminhos verificáveis."
+      },
+      "dependsOn": [
+        {
+          "wp": "AT2-BASE-READ",
+          "output": "read-contract",
+          "stage": "integration"
+        },
+        {
+          "wp": "AT2-EXP-CATALOG",
+          "output": "catalog",
+          "stage": "integration"
+        }
+      ],
+      "criteria": {
+        "completeness": ["Causas de alteração, remoção, dependência, conhecimento e composição representadas."],
+        "success": ["AT2-G02 e AT2-G03 passam; filtros visuais não alteram alcance."],
+        "sharedRef": "workPackageRules",
+        "planRef": "PLAN.md"
+      },
+      "gates": [
+        {
+          "id": "AT2-G02",
+          "obligation": "execute"
+        },
+        {
+          "id": "AT2-G03",
+          "obligation": "execute"
+        }
+      ],
+      "writes": false,
+      "formatChange": "none",
+      "evidenceRefs": [],
+      "implementationCommits": [],
+      "planSections": ["6"],
+      "contractRevision": "AT2-R1",
+      "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "baseCommit": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
+      "ownershipAmendment": {
+        "nativeComparisonAndWire": "/root/atlas_explore_finish",
+        "hostEndpointAndGeneration": "/root/atlas_native_finish",
+        "interfaceAndFinalIntegration": "/root",
+        "reason": "Native comparison must retain separate revision proof; isolated extraction is owned by the existing host process port."
+      },
+      "qualityStandards": [
+        "Preservar IDs nativos, autoridade, contexto de acesso e fontes.",
+        "Verificar estados e combinações relevantes ao risco; sem produto cartesiano.",
+        "Validar visualmente as superfícies aplicáveis e cumprir os gates exigidos pelo repositório."
+      ],
+      "DoD": [
+        "Entregas e critérios do WP satisfeitos.",
+        "Evidência vinculada ao contrato, commit de implementação e corpus/ambiente aplicável.",
+        "Revisor identificado registra aceite; gates de execução aplicáveis passam.",
+        "Se houver escrita, declarar formatChange e atender à compatibilidade prevista em AT2-MIG-WRITE."
+      ],
+      "invariants": [
+        "Unknown Git revisions are refused; an empty fallback index is never proof of no impact.",
+        "Each path uses one pinned revision, one manifest and native dependency edges.",
+        "Global unresolved targets and unindexed eligible regions keep product coverage partial even when ownImpact reports COMPLETE.",
+        "Removed files and facts remain addressable on the base side.",
+        "Code change, removal, code consumption, knowledge change and composition remain distinct explanations.",
+        "Visual filters, paging and selection never enter the normalized analysis operation.",
+        "An isolated indexer receipt is accepted only after successful host execution and a source integrity check.",
+        "No persistent Atlas format is introduced: temporary worktrees are owned and cleaned; result saving uses the existing artifact port."
+      ],
+      "implementationScope": [
+        "Pinned revision readers and native ownImpact composition.",
+        "Side-local dependency witnesses, composition witnesses and knowledge version/anchor delta.",
+        "Schema and Effect host wrapper using Npm and AppProcess ports.",
+        "Risk tests for AT2-G02/03 and user guide; root owns CI and UI integration."
+      ],
+      "verification": {
+        "sourceReview": "COMPLETE_PENDING_INDEPENDENT_REVIEW",
+        "typecheck": "PENDING_ROOT_INTEGRATION",
+        "scopedCI": "PENDING",
+        "visualReview": "PENDING_ROOT_UI",
+        "format": "PRETTIER_AND_DIFF_CHECK_PASSED",
+        "sourceReviewNotes": [
+          "10 controlled native integration cases and 3 host filesystem cases added; not executed locally.",
+          "Git refs resolve to full SHAs; each indexed side is retained in a separate manifest and graph.",
+          "Native ownImpact remains visible independently from product coverage; path witnesses never join revision edges.",
+          "Diff presentation caps are 100 files/200 KiB; semantic analysis and inclusion records remain unbounded.",
+          "Historical projection removal is an observation of committed knowledge, not an automatic retirement or invalidation verdict.",
+          "No production index artifacts are retained; this is explicit in result limitations."
+        ]
+      },
+      "implementationState": "IMPLEMENTED_AWAITING_INTEGRATION_AND_CI",
+      "testFiles": [
+        "modules/atlas/packages/adapter-io/test/workspace-impact.test.ts",
+        "packages/core/test/atlas-impact-dependencies.test.ts"
+      ],
+      "guide": "docs/guides/atlas-impact.md"
+    }
+  ]
+}

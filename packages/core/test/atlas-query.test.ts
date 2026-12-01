@@ -81,7 +81,7 @@ function reply(operation: AtlasQueryOperation, sourceRefs = ["src/core.ts"]) {
 
 test("a changed expected manifest refuses execution and planning before model resolution", async () => {
   const snapshot = fixture()
-  const expected = { state: "changed", reason: "read-changed", currentManifestId: snapshot.readManifest.manifestId }
+  const expected = { state: "changed" as const, reason: "read-changed", currentManifestId: snapshot.readManifest.manifestId }
   expect(await Effect.runPromise(AtlasQuery.run(port(snapshot), { ...query(snapshot), expectedManifestId: "another-reading" }))).toEqual(expected)
   expect(await Effect.runPromise(AtlasQuery.plan({ atlas: port(snapshot),
     model: Effect.die(new Error("provider must not resolve after a changed reading")) },

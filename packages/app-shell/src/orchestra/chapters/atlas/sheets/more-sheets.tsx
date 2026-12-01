@@ -323,7 +323,7 @@ export function TerritorySheet(props: AtlasSheetProps<"territory">) {
     // The root unit is the top-level files: no folder name, and a glob that matches only them.
     name: props.sheet.unit === "(root)" ? "" : (props.sheet.unit.split("/").at(-1) ?? ""),
     owner: "",
-    globs: props.sheet.unit === "(root)" ? "*" : `${props.sheet.unit}/**`,
+    globs: props.sheet.globs?.join(" ") ?? (props.sheet.unit === "(root)" ? "*" : `${props.sheet.unit}/**`),
     tier: "T2" as (typeof TERRITORY_TIERS)[number][0],
     token: "",
     refused: "",
