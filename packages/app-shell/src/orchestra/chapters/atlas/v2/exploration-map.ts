@@ -41,6 +41,8 @@ export function createExplorerMap(input: {
   let pendingRestore: ExplorerViewport | undefined
   let previousRelations: readonly ExplorerRelation[] | undefined
   let key = ""
+  let fitKey = ""
+  let reservedChrome = 0
 
   function remember() {
     if (!key) return
@@ -71,6 +73,7 @@ export function createExplorerMap(input: {
     const viewport = scroller.getBoundingClientRect()
     if (box.top < viewport.top) scroller.scrollTop -= viewport.top - box.top + 4
     else if (box.bottom > viewport.bottom) scroller.scrollTop += box.bottom - viewport.bottom + 4
+    if (!view.contained) element.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" })
   }
 
   function measure() {
@@ -79,9 +82,53 @@ export function createExplorerMap(input: {
       const bounds = root.getBoundingClientRect()
       const bottom = Math.min(window.innerHeight, parent?.getBoundingClientRect().bottom ?? window.innerHeight)
       const height = Math.floor(bottom - bounds.top - (parent?.scrollTop ?? 0))
-      const contained = bounds.width >= 680 && height >= 420
-      if (view.contained !== contained) setView("contained", contained)
+      const inside = lanes.get("inside")
+      const footer = mapArea?.querySelector<HTMLElement>(".atv-map-footer")
+      let minimumHeight = 420
+      if (inside?.isConnected && footer && mapArea) {
+        const viewport = inside.getBoundingClientRect()
+        const cards = [...elements]
+          .filter(([id, element]) => id.startsWith("inside:") && element.isConnected)
+          .map(([, element]) => element.getBoundingClientRect().height)
+        const controls = inside.parentElement?.querySelector<HTMLElement>(".atv-lane-scroll")
+        const controlSpace = controls
+          ? controls.getBoundingClientRect().height + Number.parseFloat(getComputedStyle(controls).marginBlockStart)
+          : 0
+        const style = getComputedStyle(root)
+        const reserve = Number.parseFloat(style.getPropertyValue("--atv-lane-scroll-reserve")) || 0
+        const chrome =
+          viewport.top -
+          bounds.top +
+          footer.getBoundingClientRect().bottom -
+          viewport.bottom +
+          Number.parseFloat(style.paddingBlockEnd) +
+          Math.max(reserve, controlSpace) -
+          controlSpace
+        const nextFitKey = JSON.stringify([
+          key,
+          bounds.width,
+          mapArea.getBoundingClientRect().width,
+          height,
+          input.detailLevel(),
+        ])
+        if (nextFitKey !== fitKey) {
+          fitKey = nextFitKey
+          reservedChrome = 0
+        }
+        // Footer notices can appear only after clipping. Retain the measured budget
+        // for this geometry so adding that notice cannot alternate the two layouts.
+        reservedChrome = Math.max(reservedChrome, chrome)
+        minimumHeight = Math.max(minimumHeight, reservedChrome + Math.max(0, ...cards) + 4)
+      }
+      const contained = bounds.width >= 680 && height >= minimumHeight
       if (view.viewportHeight !== height) setView("viewportHeight", height)
+      if (view.contained !== contained) {
+        pendingRestore ??= remember()
+        pendingReveal ??= input.selection()
+        setView("contained", contained)
+        schedule()
+        return
+      }
     }
     for (const [id, element] of elements) if (!element.isConnected) elements.delete(id)
     if (pendingRestore) {

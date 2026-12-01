@@ -21,11 +21,30 @@ export async function exploreFactSource(h: CaptureHarness) {
   await h.capture("map-list", explorer)
   await presentation.getByRole("button", { name: "Mapa", exact: true }).click()
   await expect(explorer.locator("[data-presentation]")).toHaveAttribute("data-presentation", "map")
+  await expect(select).toBeInViewport({ ratio: 1 })
   // The focusable SVG relation is a <g>, with separate hit and visible paths.
   const relation = explorer
     .locator("svg.atv-connectors g[data-relation-id]")
     .filter({ has: page.locator("path.atv-relation-line") })
     .and(explorer.getByRole("button", { name: /atlas\.tsx.*atlas-route\.ts/ }))
+  // A real lane scroll reveals the next endpoint at widths that show one card
+  // column. A clipped endpoint is not a missing relation, and the selected card
+  // must have had usable space before this deliberate movement of the viewport.
+  await page.evaluate(
+    () => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))),
+  )
+  if ((await relation.count()) === 0) {
+    const nextObjects = explorer.locator(".atv-lane-scroll-down")
+    await expect(nextObjects).toBeVisible()
+    await nextObjects.click()
+    await expect(select).toHaveAttribute("aria-pressed", "true")
+    h.identities({
+      scope: SYNTHETIC.scope,
+      object: SYNTHETIC.anchor,
+      target: SYNTHETIC.scope,
+      impact: SYNTHETIC.anchor,
+    })
+  }
   await expect(relation).toHaveCount(1)
   await relation.focus()
   await page.keyboard.press("Enter")
@@ -143,7 +162,7 @@ export async function queryPlanResultSave(h: CaptureHarness) {
   expect(saved).toBeTruthy()
   expect(new URL(h.page.url()).searchParams.has("execution")).toBe(false)
   await query.getByRole("button", { name: "Investigações salvas", exact: true }).click()
-  await query.getByRole("button", { name: /Navegação preservada · leitura sintética/ }).click()
+  await query.getByRole("button", { name: /^Navegação preservada · leitura sintética/ }).click()
   await expect(answer).toHaveAttribute("data-result-scope", SYNTHETIC.scope)
   expect(new URL(h.page.url()).searchParams.get("saved")).toBe(saved)
   const write = h.fixture.requests.find(

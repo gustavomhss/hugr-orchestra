@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
 import { Deferred, Effect, Exit, Fiber, Schema } from "effect"
 import { identifyReadManifest, identifyReadOperation, readDigest } from "@orchestra/atlas-boundary/surface"
-import type { AtlasCatalogNode, AtlasFact, AtlasSnapshot } from "@orchestra/atlas-boundary/surface"
+import type { AtlasCatalogNode, AtlasFact, AtlasSnapshot, AtlasVerifyReadResult } from "@orchestra/atlas-boundary/surface"
 import type { AtlasQueryInput, AtlasQueryOperation, AtlasQueryPlanInput } from "@orchestra/schema/atlas-query"
 import { AtlasQuery } from "../src/atlas-query"
 
@@ -94,6 +94,34 @@ test("root verification is explicitly unsupported before reading or invoking the
   const result = await Effect.runPromise(AtlasQuery.run({ snapshot: forbidden, verifyRead: forbidden },
     query(snapshot, { mode: "verify", scope: ".", verification: { kind: "dependency", target: "synthetic-symbol" } })))
   expect(result).toEqual({ state: "invalid", reason: "verification-root-scope-unsupported" })
+})
+
+test.each(["proven", "refuted", "abstain"] as const)("query preserves the captured %s verdict without replacing its reading", async (verdict) => {
+  const snapshot = fixture()
+  const input = query(snapshot, { mode: "verify", verification: { kind: "dependency", target: "synthetic-symbol" } })
+  const captured: AtlasVerifyReadResult = { state: "ok", snapshot, verification: {
+    state: "ok", ok: true, data: { kind: "dependency", target: "synthetic-symbol", scope: "src/core.ts",
+      verdict, reason: `synthetic-${verdict}-reason`, oracle: "synthetic-port-oracle" },
+    guidance: { next: "Synthetic next step; not a replacement verdict.", invariant: "Captured reading identity" },
+  } }
+  const result = await Effect.runPromise(AtlasQuery.run({
+    snapshot: () => Effect.die(new Error("verification must not replace its captured snapshot with a second read")),
+    verifyRead: (operation) => Effect.sync(() => {
+      expect(operation).toEqual({ kind: "dependency", target: "synthetic-symbol", scope: "src/core.ts" })
+      return captured
+    }),
+  }, input))
+  if (result.state !== "ok") throw new Error("captured synthetic verdict refused")
+  expect(result.verdict).toEqual({ state: verdict, reason: `synthetic-${verdict}-reason`,
+    oracle: "synthetic-port-oracle", target: "synthetic-symbol" })
+  expect(result.manifest).toEqual(snapshot.readManifest)
+  expect(result.scope).toEqual(snapshot.catalog.nodes.find((node) => node.id === "src/core.ts"))
+  expect(result.sourceRefs).toContain(snapshot.readManifest.manifestId)
+  expect(result.operation).toEqual(input.operation)
+  expect(result.manifest.consistency.state).toBe("mixed")
+  expect(result.coverage.extraction.sourceRevisionKnown).toBe(false)
+  expect(result.facts).toEqual([])
+  expect(result.objects).toEqual([])
 })
 
 test("dependency traversal terminates on a cycle and every returned object has a directed witness", async () => {

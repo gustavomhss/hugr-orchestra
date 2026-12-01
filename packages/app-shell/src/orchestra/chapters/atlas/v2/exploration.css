@@ -1,3 +1,6 @@
+.atv-explorer {
+  --atv-lane-scroll-reserve: 40px;
+}
 .atv-explorer-controls {
   display: flex;
   flex: none;
@@ -339,6 +342,70 @@
 }
 .atv-object-relations details > .atv-note {
   margin-block-start: 12px;
+}
+/* Keep the unit beside its boundary at intermediate widths. Stacking a boundary
+   above a height-constrained unit can leave only a few pixels for its cards. */
+@container atlas-map (min-width: 460px) and (max-width: 650px) {
+  .atv-explorer .atv-map-toolbar {
+    min-block-size: 48px;
+    padding-block: 6px;
+  }
+  .atv-explorer-controls {
+    min-block-size: 36px;
+    padding-block: 3px;
+  }
+  .atv-explorer .atv-canvas-scroll .atv-canvas[data-boundaries] {
+    grid-template-columns: minmax(140px, 0.7fr) minmax(0, 1.7fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 16px;
+    padding: 10px;
+  }
+  .atv-explorer .atv-canvas-scroll .atv-canvas[data-boundaries="dependencies"] {
+    grid-template-columns: minmax(0, 1.7fr) minmax(140px, 0.7fr);
+  }
+  .atv-explorer .atv-canvas-scroll .atv-canvas[data-boundaries="none"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .atv-explorer .atv-canvas-scroll .atv-canvas > .atv-lane,
+  .atv-explorer .atv-canvas-scroll .atv-canvas > .atv-scope-boundary {
+    grid-row: 1;
+    grid-column: auto;
+    max-block-size: none;
+  }
+  .atv-explorer .atv-canvas-scroll .atv-canvas[data-boundaries="both"] {
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+  .atv-explorer .atv-canvas[data-boundaries="both"] > .atv-lane-consumers {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .atv-explorer .atv-canvas[data-boundaries="both"] > .atv-lane-dependencies {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .atv-explorer .atv-canvas[data-boundaries="both"] > .atv-scope-boundary {
+    grid-column: 2;
+    grid-row: 1 / -1;
+  }
+  .atv-explorer .atv-canvas-scroll .atv-scope-boundary {
+    padding: 10px;
+  }
+  .atv-explorer .atv-scope-caption {
+    margin-block-end: 8px;
+  }
+  .atv-explorer .atv-map-footer {
+    padding-block: 8px;
+  }
+  .atv-explorer .atv-canvas > .atv-lane .atv-node-select {
+    display: flex;
+    gap: 7px;
+  }
+  .atv-explorer .atv-canvas > .atv-lane .atv-node-meta {
+    justify-content: flex-start;
+  }
+  .atv-explorer .atv-canvas > .atv-lane :is(.atv-node-path, .atv-node-purpose) {
+    -webkit-line-clamp: 2;
+  }
 }
 @container atlas-map (max-width: 420px) {
   .atv-explorer-controls {

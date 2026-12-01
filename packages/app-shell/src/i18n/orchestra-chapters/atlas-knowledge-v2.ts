@@ -30,6 +30,8 @@ export const ATLAS_KNOWLEDGE_V2_COPY = {
   "orchestra.atlas.knowledge.decision": "Decision",
   "orchestra.atlas.knowledge.decisionNote":
     "The native review log records this decision and its reason. Policy and ratification checks remain authoritative.",
+  "orchestra.atlas.knowledge.decisionObservationChanged":
+    "The proposal, statement or reading changed while this review was open. Close and reopen the proposal to review the current version before recording a decision.",
   "orchestra.atlas.knowledge.decisionSaved": "Decision recorded.",
   "orchestra.atlas.knowledge.decisionTitle": "Review the proposed authority",
   "orchestra.atlas.knowledge.description":
@@ -265,6 +267,8 @@ export const ATLAS_KNOWLEDGE_V2_COPY_BR = {
   "orchestra.atlas.knowledge.decision": "Decisão",
   "orchestra.atlas.knowledge.decisionNote":
     "O histórico nativo de revisão registra esta decisão e seu motivo. As verificações de política e ratificação continuam sendo autoritativas.",
+  "orchestra.atlas.knowledge.decisionObservationChanged":
+    "A proposta, a afirmação ou a leitura mudou enquanto esta revisão estava aberta. Feche e reabra a proposta para revisar a versão atual antes de registrar uma decisão.",
   "orchestra.atlas.knowledge.decisionSaved": "Decisão registrada.",
   "orchestra.atlas.knowledge.decisionTitle": "Revisar a autoridade proposta",
   "orchestra.atlas.knowledge.description":

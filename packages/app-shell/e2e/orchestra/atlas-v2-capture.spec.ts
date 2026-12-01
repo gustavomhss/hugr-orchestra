@@ -429,7 +429,12 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
 for (const width of [1440, 1024, 390]) {
   for (const theme of ["light", "dark"] as const) {
     test.describe(`Atlas 2 synthetic UI ${width}/${theme}`, () => {
-      test.use({ viewport: { width, height: 900 }, colorScheme: theme, locale: "pt-BR", reducedMotion: "reduce" })
+      test.use({
+        viewport: { width, height: 900 },
+        colorScheme: theme,
+        locale: "pt-BR",
+        contextOptions: { reducedMotion: "reduce" },
+      })
       test("captures every workspace and critical journeys @production-channel", async ({ page }, testInfo) => {
         test.setTimeout(300_000)
         if (!process.env.CI) throw new Error("Run Atlas captures through GitHub Actions test-ci, not locally")

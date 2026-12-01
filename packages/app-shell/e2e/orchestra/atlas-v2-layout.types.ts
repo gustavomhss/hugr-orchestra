@@ -9,7 +9,13 @@ export type LayoutCard = LayoutRect & {
   lane: LayoutLane
   selected: boolean
 }
-export type LayoutEdge = { from: string; to: string; relation: "contains" | "depends-on" }
+export type LayoutEdge = { id: string; from: string; to: string; relation: "contains" | "depends-on" }
+export type LayoutAnchor = { id: string; occurrence: string; rect: LayoutRect; clip: LayoutRect }
+export type LayoutVisibility = {
+  visibleAnchorOccurrences: string[]
+  connectorRelationIds: string[]
+  clippedRelationIds: string[]
+}
 export type LayoutUnitViewport = {
   selector: string
   clip: LayoutRect
@@ -30,6 +36,8 @@ export type LayoutScene = {
   scopeAnchor: LayoutRect
   extent: { width: number; height: number }
   connectorPaths: string[]
+  connectorRelationIds: string[]
+  anchors: LayoutAnchor[]
   unitViewport: LayoutUnitViewport
   captureEnvelopeMs: number
 }
@@ -95,7 +103,10 @@ export type LayoutReceipt = {
     omission: { current: string[]; elk: string[] }
     containment: "Both alternatives represent contains edges by nesting cards inside the scope boundary"
   }
-  current: { samples: (LayoutResult & { captureEnvelopeMs: number })[]; identicalGeometry: boolean }
+  current: {
+    samples: (LayoutResult & { captureEnvelopeMs: number; visibility: LayoutVisibility })[]
+    identicalGeometry: boolean
+  }
   elk: {
     runtime: { engine: "node"; version: string; executable: string; platform: string; arch: string }
     processEnvelopeMs: number

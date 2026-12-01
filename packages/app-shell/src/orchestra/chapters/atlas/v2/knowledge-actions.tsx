@@ -1,5 +1,5 @@
 import { createEffect, Show } from "solid-js"
-import { createStore } from "solid-js/store"
+import { createStore, unwrap } from "solid-js/store"
 import { useLanguage } from "@/context/language"
 import { isAtlasEmpty } from "../atlas-api"
 import { useAtlas } from "../atlas-context"
@@ -18,21 +18,69 @@ export function AtlasProposalDecision(props: {
 }) {
   const atlas = useAtlas()
   const language = useLanguage()
+  const model = atlas.model()
+  // A decision belongs to what the reviewer opened. Solid may refresh the same
+  // proposal/nodeKey in place; neither the statement nor its authority may follow it.
+  const observed = structuredClone(
+    unwrap({
+      proposal: props.proposal,
+      fact: model?.byKey[props.proposal.nodeKey],
+      claim: props.claim,
+      owner: atlas.controller.state.key,
+      read: {
+        manifestId: model?.R.readManifest?.manifestId,
+        identity: model?.R.identity,
+        head: model?.R.head,
+        generation: model?.R.gen,
+        stagingGeneration: model?.R.stagingGen,
+      },
+    }),
+  )
   const [form, setForm] = createStore({
     verdict: "ratified" as "ratified" | "rejected",
     reason: "",
     token: "",
     error: "",
+    changed: false,
   })
-  const available = () =>
-    !atlas.controller.state.review?.unreadable &&
-    atlas.controller.state.review?.proposals.some((item) => item.id === props.proposal.id)
+  const currentProposal = () =>
+    atlas.controller.state.review?.proposals.find((item) => item.id === observed.proposal.id)
+  const available = () => !atlas.controller.state.review?.unreadable && !!currentProposal()
+  const observationChanged = () => {
+    const current = atlas.model()
+    const proposal = currentProposal()
+    const fact = current?.byKey[observed.proposal.nodeKey]
+    return (
+      props.proposal.id !== observed.proposal.id ||
+      atlas.controller.state.key !== observed.owner ||
+      current?.R.readManifest?.manifestId !== observed.read.manifestId ||
+      current?.R.identity !== observed.read.identity ||
+      current?.R.head !== observed.read.head ||
+      current?.R.gen !== observed.read.generation ||
+      current?.R.stagingGen !== observed.read.stagingGeneration ||
+      fact?.hash !== observed.fact?.hash ||
+      fact?.claim !== observed.fact?.claim ||
+      fact?.authoring !== observed.fact?.authoring ||
+      fact?.tier !== observed.fact?.tier ||
+      proposal?.nodeKey !== observed.proposal.nodeKey ||
+      proposal?.toTier !== observed.proposal.toTier ||
+      proposal?.reason !== observed.proposal.reason ||
+      proposal?.by !== observed.proposal.by ||
+      proposal?.at !== observed.proposal.at
+    )
+  }
+  createEffect(() => {
+    if (!available() || observationChanged()) setForm("changed", true)
+  })
+  const changed = () => form.changed || observationChanged()
   const pending = () => atlas.controller.state.pending.includes("decide")
   const run = async () => {
-    if (!available() || pending() || !form.reason.trim()) return
+    // This guards the current UI observation. The native decide port has no
+    // expectedHash/manifest field to compare the server's fact with this reviewed hash.
+    if (!available() || changed() || pending() || !form.reason.trim()) return
     setForm("error", "")
     const result = await atlas.controller.decide({
-      proposalId: props.proposal.id,
+      proposalId: observed.proposal.id,
       verdict: form.verdict,
       reason: form.reason.trim(),
       ...(form.token ? { token: form.token } : {}),
@@ -57,15 +105,21 @@ export function AtlasProposalDecision(props: {
       dirty={!!form.reason || !!form.token || form.verdict !== "ratified"}
       busy={pending()}
       title={language.t("orchestra.atlas.knowledge.decisionTitle")}
-      text={props.claim ?? props.proposal.nodeKey}
-      error={form.error || (!available() ? language.t("orchestra.atlas.knowledge.proposalChanged") : undefined)}
+      text={observed.fact?.claim ?? observed.claim ?? observed.proposal.nodeKey}
+      error={
+        !available()
+          ? language.t("orchestra.atlas.knowledge.proposalChanged")
+          : changed()
+            ? language.t("orchestra.atlas.knowledge.decisionObservationChanged")
+            : form.error
+      }
       onClose={props.onClose}
       footer={
         <AtDialogFoot
           label={language.t(
             pending() ? "orchestra.atlas.knowledge.saving" : "orchestra.atlas.knowledge.recordDecision",
           )}
-          disabled={pending() || !available() || !form.reason.trim()}
+          disabled={pending() || !available() || changed() || !form.reason.trim()}
           onCancel={props.onClose}
           onConfirm={() => void run()}
         />
@@ -74,14 +128,14 @@ export function AtlasProposalDecision(props: {
       <dl class="atk-dialog-context">
         <div>
           <dt>{language.t("orchestra.atlas.knowledge.proposedBy")}</dt>
-          <dd>{props.proposal.by}</dd>
+          <dd>{observed.proposal.by}</dd>
         </div>
         <div>
           <dt>{language.t("orchestra.atlas.knowledge.authority")}</dt>
-          <dd>{props.proposal.toTier}</dd>
+          <dd>{observed.proposal.toTier}</dd>
         </div>
       </dl>
-      <blockquote class="atk-proposal-reason">{props.proposal.reason}</blockquote>
+      <blockquote class="atk-proposal-reason">{observed.proposal.reason}</blockquote>
       <fieldset class="atk-decision-options">
         <legend>{language.t("orchestra.atlas.knowledge.decision")}</legend>
         <label>
@@ -114,7 +168,7 @@ export function AtlasProposalDecision(props: {
       </label>
       <Show when={form.verdict === "ratified"}>
         <WritingAs
-          core={props.proposal.toTier === "T0"}
+          core={observed.proposal.toTier === "T0"}
           token={form.token}
           onToken={(token) => setForm("token", token)}
         />

@@ -25,6 +25,8 @@ export const AtlasHandler = HttpApiBuilder.group(Api, "server.atlas", (handlers)
     const dependencies = { npm: yield* Npm.Service, processes: yield* AppProcess.Service }
     const client = yield* LLMClient.Service
     const global = yield* Global.Service
+    // Capture the global service here so embedded HTTP transports need no per-request Session context.
+    const sessions = yield* SessionV2.Service
     const unavailable = (error: Atlas.Unavailable) =>
       new ServiceUnavailableError({ service: "atlas", message: error.message })
     const at = <A, R>(call: (atlas: Atlas.Interface) => Effect.Effect<A, Atlas.Unavailable, R>) =>
@@ -55,7 +57,7 @@ export const AtlasHandler = HttpApiBuilder.group(Api, "server.atlas", (handlers)
         const root = Atlas.storeRoot(location.project.directory, location.directory)
         return yield* call(AtlasHost.open({
           atlas: Atlas.open(dependencies, root, location.project.id),
-          agents: yield* AgentV2.Service, sessions: yield* SessionV2.Service,
+          agents: yield* AgentV2.Service, sessions,
         }, { data: global.data, root, projectId: location.project.id,
           accessContextId: `project:${location.project.id}:local-project-read`,
           location: { directory: location.directory, ...(location.workspaceID ? { workspaceID: location.workspaceID } : {}) },

@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto"
 import { writeFile } from "node:fs/promises"
-import { expect, type Locator, type Page, type TestInfo } from "@playwright/test"
+import { expect, type Locator, type Page, type Request, type TestInfo } from "@playwright/test"
 import { atlasHref, type AtlasViewId } from "../../src/orchestra/chapters/atlas/atlas-route"
 import { SYNTHETIC } from "./atlas-v2-synthetic.data"
 import type { SyntheticAtlas } from "./atlas-v2-synthetic.fixture"
@@ -10,8 +10,34 @@ export type CaptureHarness = ReturnType<typeof createCaptureHarness>
 
 export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: SyntheticAtlas, variant: VisualVariant) {
   const errors: { type: string; message: string }[] = []
+  const expectedConsoleErrors = new Map<string, number>()
   const captures: Record<string, unknown>[] = []
   const journeys: string[] = []
+  const bootstrapPaths = [
+    "/api/reference",
+    "/api/permission/request",
+    "/api/question/request",
+    "/api/provider",
+    "/api/model",
+    "/api/model/default",
+  ]
+  const bootstrapFinished = new Set<string>()
+  const bootstrapPending = new Set<Request>()
+  const bootstrapPath = (request: Request) => {
+    const url = new URL(request.url())
+    return bootstrapPaths.includes(url.pathname) && url.searchParams.get("location")?.includes(SYNTHETIC.directory)
+      ? url.pathname
+      : undefined
+  }
+  page.on("request", (request) => {
+    if (bootstrapPath(request)) bootstrapPending.add(request)
+  })
+  page.on("requestfinished", (request) => {
+    const path = bootstrapPath(request)
+    if (path) bootstrapFinished.add(path)
+    bootstrapPending.delete(request)
+  })
+  page.on("requestfailed", (request) => bootstrapPending.delete(request))
   page.on("pageerror", (error) => errors.push({ type: "pageerror", message: error.message }))
   page.on("console", (message) => {
     if (message.type() === "error") errors.push({ type: "console", message: message.text() })
@@ -23,8 +49,14 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
     await expect(workspace).toHaveAttribute("data-manifest-id", SYNTHETIC.manifest)
     await expect(page.locator("html")).toHaveAttribute("data-color-scheme", variant.theme)
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR")
+    // A chapter can render before the shell's deferred bootstrap finishes. Each
+    // deep-link capture waits for those actual reads before another document load;
+    // aborting the preceding document would manufacture a Transport console error.
+    await expect.poll(() => bootstrapPaths.filter((path) => !bootstrapFinished.has(path))).toEqual([])
+    await expect.poll(() => bootstrapPending.size).toBe(0)
   }
   async function go(view: AtlasViewId, query: Record<string, string> = {}, param = "") {
+    bootstrapFinished.clear()
     await page.goto(
       atlasHref(view, param, { experience: "2", scope: SYNTHETIC.scope, target: SYNTHETIC.scope, ...query }),
     )
@@ -134,6 +166,7 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
           fileReads: fixture.files,
           unexpectedEndpoints: fixture.unexpected,
           browserErrors: errors,
+          expectedConsoleErrors: Object.fromEntries(expectedConsoleErrors),
         },
         null,
         2,
@@ -162,7 +195,19 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
     ])
       expect(covered.has(surface), `Missing required production UI capture: ${surface}`).toBe(true)
     expect(fixture.unexpected, "Every Atlas endpoint in this UI scenario must be explicitly configured").toEqual([])
-    expect(errors, "Browser JavaScript and console errors").toEqual([])
+    for (const [message, count] of expectedConsoleErrors)
+      expect(
+        errors.filter((error) => error.type === "console" && error.message === message),
+        `Expected console error: ${message}`,
+      ).toHaveLength(count)
+    expect(
+      errors.filter((error) => error.type !== "console" || !expectedConsoleErrors.has(error.message)),
+      "Unexpected browser JavaScript and console errors",
+    ).toEqual([])
+  }
+  function expectConsoleError(message: string, count = 1) {
+    expect(Number.isInteger(count) && count > 0, "Expected console errors require an exact positive count").toBe(true)
+    expectedConsoleErrors.set(message, (expectedConsoleErrors.get(message) ?? 0) + count)
   }
   return {
     page,
@@ -176,6 +221,7 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
     identities,
     finish,
     healthy,
+    expectConsoleError,
     journeys,
     captures,
     variant,

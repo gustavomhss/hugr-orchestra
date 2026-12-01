@@ -35,7 +35,7 @@ export async function captureAtlasLayoutExperiment(page: Page, testInfo: TestInf
   const scenes: LayoutScene[] = []
   for (let sample = 0; sample < 3; sample++) {
     const started = performance.now()
-    const scene = await explorer.evaluate((root) => {
+    const scene = await explorer.evaluate((root, scopeId) => {
       const canvas = root.querySelector(".atv-canvas")
       const group = root.querySelector(".atv-scope-boundary")
       const anchor = root.querySelector(".atv-scope-caption")
@@ -52,7 +52,8 @@ export async function captureAtlasLayoutExperiment(page: Page, testInfo: TestInf
         const value = element.getBoundingClientRect()
         return { x: value.x - bounds.x, y: value.y - bounds.y, width: value.width, height: value.height }
       }
-      const nodes = [...canvas.querySelectorAll("article[data-node-id]")].map((element) => {
+      const cards = [...canvas.querySelectorAll("article[data-node-id]")]
+      const nodes = cards.map((element) => {
         const id = element.getAttribute("data-node-id")
         const lane = element.closest(".atv-lane-consumers")
           ? ("consumers" as const)
@@ -86,6 +87,14 @@ export async function captureAtlasLayoutExperiment(page: Page, testInfo: TestInf
           Math.min(node.y + node.height, clip.y + clip.height) > Math.max(node.y, clip.y),
       )
       const style = getComputedStyle(scroller)
+      const paths = [...canvas.querySelectorAll("svg.atv-connectors > g[data-relation-id] > path.atv-relation-line")]
+      const anchors = cards.map((element, index) => ({
+        id: nodes[index]!.id,
+        occurrence: nodes[index]!.occurrence,
+        rect: rect(element),
+        clip: rect(element.closest(".atv-lane-nodes") ?? canvas),
+      }))
+      anchors.push({ id: scopeId, occurrence: `scope:${scopeId}`, rect: rect(anchor), clip: rect(canvas) })
       const unitViewport = {
         selector: ".atv-lane-inside .atv-lane-nodes",
         clip,
@@ -114,11 +123,15 @@ export async function captureAtlasLayoutExperiment(page: Page, testInfo: TestInf
         scopeAnchor: rect(anchor),
         unitViewport,
         extent: { width: canvas.scrollWidth, height: canvas.scrollHeight },
-        connectorPaths: [
-          ...canvas.querySelectorAll("svg.atv-connectors > g[data-relation-id] > path.atv-relation-line"),
-        ].map((path) => path.getAttribute("d") ?? ""),
+        anchors,
+        connectorPaths: paths.map((path) => path.getAttribute("d") ?? ""),
+        connectorRelationIds: paths.map((path) => {
+          const id = path.parentElement?.getAttribute("data-relation-id")
+          if (!id) throw new Error("Every rendered connector must retain its native projected relation identity")
+          return id
+        }),
       }
-    })
+    }, scope)
     scenes.push({ ...scene, captureEnvelopeMs: performance.now() - started })
   }
   const input: LayoutInput = {

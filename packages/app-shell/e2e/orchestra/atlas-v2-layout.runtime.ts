@@ -14,7 +14,9 @@ import type {
   LayoutReceipt,
   LayoutRect,
   LayoutResult,
+  LayoutScene,
   LayoutUnitViewport,
+  LayoutVisibility,
 } from "./atlas-v2-layout.types"
 
 type ElkNode = {
@@ -53,6 +55,7 @@ const options = {
   "elk.direction": "RIGHT",
   "elk.hierarchyHandling": "INCLUDE_CHILDREN",
   "elk.edgeRouting": "ORTHOGONAL",
+  "elk.json.edgeCoords": "ROOT",
   "elk.randomSeed": "1",
   "elk.spacing.nodeNode": "24",
   "elk.layered.spacing.nodeNodeBetweenLayers": "56",
@@ -86,10 +89,25 @@ export async function runAtlasLayoutExperiment(
       projectedNodes,
       "The measured DOM must contain the complete production spatial projection, in lane order",
     )
-    assert.equal(
-      scene.connectorPaths.length,
-      dependencies.length,
-      "Every projected dependency must have its current UI connector",
+    assert.deepEqual(
+      scene.anchors.map(({ id, occurrence }) => ({ id, occurrence })),
+      [
+        ...scene.nodes.map(({ id, occurrence }) => ({ id, occurrence })),
+        { id: input.scope, occurrence: `scope:${input.scope}` },
+      ],
+      "Every projected card and the scope caption must supply a measured anchor",
+    )
+    assert.equal(scene.connectorPaths.length, scene.connectorRelationIds.length)
+    assert.equal(new Set(scene.connectorRelationIds).size, scene.connectorRelationIds.length)
+    const visibility = currentVisibility(scene, dependencies)
+    assert.ok(
+      visibility.connectorRelationIds.length <= 64,
+      "This bounded experiment must stay below the UI connector cap",
+    )
+    assert.deepEqual(
+      [...scene.connectorRelationIds].sort(),
+      visibility.connectorRelationIds,
+      "Every dependency with two visible anchors must have exactly its own current UI connector",
     )
     for (const node of scene.nodes) validateRect(node)
     validateRect(scene.group)
@@ -97,7 +115,10 @@ export async function runAtlasLayoutExperiment(
   assert.equal(projection.scope.id, input.scope)
   assert.ok(first.nodes.some((node) => node.id === input.selectedId && node.selected))
   assert.deepEqual(
-    projection.edges.filter((edge) => edge.relation === "contains").sort((a, b) => a.to.localeCompare(b.to)),
+    projection.edges
+      .filter((edge) => edge.relation === "contains")
+      .map(({ from, to, relation }) => ({ from, to, relation }))
+      .sort((a, b) => a.to.localeCompare(b.to)),
     projection.inside
       .map((node) => ({ from: input.scope, to: node.id, relation: "contains" }))
       .sort((a, b) => a.to.localeCompare(b.to)),
@@ -127,6 +148,10 @@ export async function runAtlasLayoutExperiment(
     assert.ok(card, `No measured ${lane} occurrence for ${id}`)
     return card.occurrence
   }
+  const endpoint = (id: string, externalLane: LayoutLane) =>
+    id === input.scope
+      ? scopeOccurrence
+      : occurrence(id, projection.inside.some((node) => node.id === id) ? "inside" : externalLane)
   const node = (card: LayoutCard): ElkNode => ({ id: card.occurrence, width: card.width, height: card.height })
   const graph: ElkNode = {
     id: "atlas-layout-root",
@@ -140,10 +165,10 @@ export async function runAtlasLayoutExperiment(
       },
       ...first.nodes.filter((card) => card.lane === "dependencies").map(node),
     ],
-    edges: dependencies.map((edge, index) => ({
-      id: `projected-dependency:${index}`,
-      sources: [edge.from === input.scope ? scopeOccurrence : occurrence(edge.from, "consumers")],
-      targets: [edge.to === input.scope ? scopeOccurrence : occurrence(edge.to, "dependencies")],
+    edges: dependencies.map((edge) => ({
+      id: edge.id,
+      sources: [endpoint(edge.from, "consumers")],
+      targets: [endpoint(edge.to, "dependencies")],
     })),
   }
   const graphPath = join(toolRoot, "elk-node-input.json")
@@ -212,6 +237,7 @@ export async function runAtlasLayoutExperiment(
   const current = input.scenes.map((scene) => ({
     ...layoutResult(scene.nodes, scene.group, scene.extent, scene.connectorPaths, scene.unitViewport),
     captureEnvelopeMs: scene.captureEnvelopeMs,
+    visibility: currentVisibility(scene, dependencies),
   }))
   return {
     schemaVersion: 1,
@@ -247,6 +273,7 @@ export async function runAtlasLayoutExperiment(
         "https://eclipse.dev/elk/reference/algorithms/org-eclipse-elk-layered.html",
         "https://eclipse.dev/elk/reference/options/org-eclipse-elk-hierarchyHandling.html",
         "https://eclipse.dev/elk/reference/options/org-eclipse-elk-randomSeed.html",
+        "https://eclipse.dev/elk/documentation/tooldevelopers/graphdatastructure/coordinatesystem.html",
       ],
     },
     projection: {
@@ -284,6 +311,7 @@ export async function runAtlasLayoutExperiment(
       "The isolated comparison simplifies card content and does not replace the twelve product screenshots or independent visual review.",
       "The current unit preserves its observed scroll viewport, clip and scroll offsets; ELK shows its full layout. Visibility and area are different presentation conditions, not an automatic ranking.",
       "All projected objects remain in both inputs. Current overlap/outside-scope metrics use clipped visible portions; clipped-away cards are not treated as leaks or omitted graph objects.",
+      "Current connectors are checked by projected relation ID against measured endpoint visibility. Clipped relation IDs remain in the projection and are recorded separately; ELK receives every projected dependency, including internal child relations.",
       "Visible means a nonempty intersection with the unit viewport; it does not establish full-card visibility, occlusion-free pixels or legibility.",
       "No performance threshold or engine winner is inferred automatically; the bounded engine decision remains with the reviewer.",
     ],
@@ -336,11 +364,12 @@ async function productionProjection(input: LayoutInput) {
   const edges: LayoutEdge[] = projected.relations.map((edge: unknown) => {
     assert.ok(
       record(edge) &&
+        typeof edge.id === "string" &&
         typeof edge.from === "string" &&
         typeof edge.to === "string" &&
         (edge.relation === "contains" || edge.relation === "depends-on"),
     )
-    return { from: edge.from, to: edge.to, relation: edge.relation }
+    return { id: edge.id, from: edge.from, to: edge.to, relation: edge.relation }
   })
   return {
     scope: { id: spatial.scope.id, title: spatial.scope.title },
@@ -349,6 +378,29 @@ async function productionProjection(input: LayoutInput) {
     dependencies: nodes(spatial.dependencies),
     edges,
     sourceFiles: urls.map((url, index) => ({ path: files[index]!, sha256: digest(readFileSync(fileURLToPath(url))) })),
+  }
+}
+
+function currentVisibility(scene: LayoutScene, dependencies: LayoutEdge[]): LayoutVisibility {
+  const visible = scene.anchors.filter(({ rect, clip }) => {
+    validateRect(rect)
+    validateRect(clip)
+    return (
+      Math.min(rect.x + rect.width, clip.x + clip.width) > Math.max(rect.x, clip.x) &&
+      Math.min(rect.y + rect.height, clip.y + clip.height) > Math.max(rect.y, clip.y)
+    )
+  })
+  const ids = new Set(visible.map((anchor) => anchor.id))
+  return {
+    visibleAnchorOccurrences: visible.map((anchor) => anchor.occurrence).sort(),
+    connectorRelationIds: dependencies
+      .filter((edge) => ids.has(edge.from) && ids.has(edge.to))
+      .map((edge) => edge.id)
+      .sort(),
+    clippedRelationIds: dependencies
+      .filter((edge) => !ids.has(edge.from) || !ids.has(edge.to))
+      .map((edge) => edge.id)
+      .sort(),
   }
 }
 

@@ -546,7 +546,8 @@
     "./test/artifact-sheet-installed": "./test/artifact-sheet-installed.ts",
     "./test/artifact-xlsx-fixture": "./test/artifact-xlsx-fixture.ts",
     "./test/actions/gitlab-command-fixture": "./test/actions/gitlab-command-fixture.ts",
-    "./test/fixture/location": "./test/fixture/location.ts"
+    "./test/fixture/location": "./test/fixture/location.ts",
+    "./atlas-query": "./src/atlas-query.ts"
   },
   "imports": {
     "#sqlite": {
