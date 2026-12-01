@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "round": "R11",
+  "lane": "e2e-types",
+  "source": "bc8f361ff1af218f14afd7a15706f29bd085aa8c",
+  "sourceTree": "182c8a7849932b72cfdc9e8eed8a0de2442bfef1",
+  "snapshot": "bd80c758d19e18a35aa1954a160bca3086579e04",
+  "snapshotTree": "929b72f06dffe26a97401be1b6757007914f62c4",
+  "request": {
+    "package": "app",
+    "directory": "packages/app-shell",
+    "packageSelector": "packages/app",
+    "runner": "bun",
+    "env": {},
+    "args": [
+      "./test-browser/lean-types.test.ts",
+      "-t",
+      "^app e2e types, including the Lean visual capture spec$",
+      "--timeout",
+      "120000"
+    ]
+  },
+  "runId": 46677987885,
+  "jobId": 142751080220,
+  "status": "completed",
+  "conclusion": "success",
+  "pass": 1,
+  "fail": 0,
+  "filteredOut": 2,
+  "wrapperSeconds": 36.09,
+  "e2eCompilerMilliseconds": 35789.58,
+  "scope": "Complete app E2E TypeScript program",
+  "control": "omni positive control: not applicable (focused: no declaring test ran); this run made no omni spawn and delegated none, so it proved nothing about omni.",
+  "log": {
+    "bytes": 70893,
+    "sha256": "1f5732b20d2ac902e5cfb0019f7e9ed35673b340e5ae2586720505cc67e6b0b6"
+  },
+  "otherWrappers": "Two wrappers filtered; production-wide proof remains the unchanged prior source-bound R8 result."
+}

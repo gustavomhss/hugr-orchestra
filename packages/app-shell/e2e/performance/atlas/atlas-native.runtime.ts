@@ -50,6 +50,27 @@ async function serveAtlas(directory: string, receiptPath: string) {
       })}\n`,
     )
   }
+  const observeIndexCall = <A, E, R>(
+    phase: string,
+    effect: Effect.Effect<A, E, R>,
+    completed: (value: A) => Record<string, unknown>,
+  ) =>
+    Effect.gen(function* () {
+      const began = performance.now()
+      // Diagnostics never replace the actual service's value, failure or interruption.
+      yield* Effect.sync(() => progress(`${phase}-start`)).pipe(Effect.ignoreCause)
+      return yield* effect.pipe(
+        Effect.onExit((exit) =>
+          Effect.sync(() =>
+            progress(`${phase}-complete`, {
+              operationElapsedMs: performance.now() - began,
+              outcome: exit._tag === "Success" ? "success" : "failure",
+              ...(exit._tag === "Success" ? completed(exit.value) : {}),
+            }),
+          ).pipe(Effect.ignoreCause),
+        ),
+      )
+    })
   progress("preparation-start")
   assert.equal(process.platform, "linux")
   assert.equal(process.env.CI, "true", "This fixture may only write an ephemeral Actions checkout")
@@ -117,8 +138,29 @@ async function serveAtlas(directory: string, receiptPath: string) {
       Effect.gen(function* () {
         const projects = yield* ProjectV2.Service
         const project = yield* projects.resolve(AbsolutePath.make(directory))
+        const npm = yield* Npm.Service
+        const processes = yield* AppProcess.Service
         const native = Atlas.open(
-          { npm: yield* Npm.Service, processes: yield* AppProcess.Service },
+          {
+            npm: {
+              ...npm,
+              which: (...args) =>
+                observeIndexCall("index-package-resolution", npm.which(...args), (bin) => ({
+                  resolved: bin !== undefined,
+                })),
+            },
+            processes: {
+              ...processes,
+              run: (...args) =>
+                observeIndexCall("index-process", processes.run(...args), (result) => ({
+                  exitCode: result.exitCode,
+                  stdoutBytes: result.stdout.byteLength,
+                  stderrBytes: result.stderr.byteLength,
+                  stdoutTruncated: result.stdoutTruncated,
+                  stderrTruncated: result.stderrTruncated,
+                })),
+            },
+          },
           directory,
           project.id,
         )
