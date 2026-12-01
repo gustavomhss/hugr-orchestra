@@ -125,4 +125,76 @@ describe("declared change intent", () => {
     expect(differentBytes?.source.textDigest).not.toBe(association?.source.textDigest)
     expect(differentBytes?.workPackages[0]?.objects).toEqual([])
   })
+
+  test("associates historical subjects through captured same-side evidence without treating their IDs as paths", () => {
+    const orientation = (
+      id: string,
+      kind: "own-pack" | "memory-record",
+      via: string,
+      side: "base" | "head" = "head",
+    ): AtlasImpactInclusion => ({
+      ...code(id, `native-${id}`, side),
+      subjectKind: kind,
+      layer: "orientation",
+      cause: "orientation-composition",
+      witness: {
+        kind: "orientation",
+        orientationRef: `native-${id}`,
+        viaInclusionId: via,
+        relation: "source-anchor",
+        sourceRef: "not-a-path",
+        sourceVersion: null,
+      },
+    })
+    const delivery: AtlasImpactInclusion = {
+      ...code("delivered", "session-id"),
+      subjectKind: "session",
+      layer: "context",
+      cause: "context-delivery",
+      manifestId: "host-read",
+      witness: {
+        kind: "delivery",
+        deliveryRef: "receipt-id",
+        sourceManifestId: "host-read",
+        viaInclusionId: "own",
+        relation: "references-pack",
+        sourceRef: "native-own",
+        sourceVersion: "c".repeat(64),
+      },
+    }
+    const included = [
+      delivery,
+      orientation("own", "own-pack", "code"),
+      orientation("memory", "memory-record", "fact", "base"),
+      orientation("missing", "own-pack", "unrecorded"),
+      orientation("different-side", "own-pack", "fact"),
+      orientation("cycle-a", "own-pack", "cycle-b"),
+      orientation("cycle-b", "own-pack", "cycle-a"),
+      code("code", "src/app/a.ts"),
+      fact("fact", "fact-id", "src/app/anchor.ts"),
+    ]
+    const preserved = JSON.stringify(included)
+    const objects = intentObjects(["src/app"], included)
+    expect(objects).toHaveLength(5)
+    expect(objects.find((object) => object.kind === "own-pack")).toEqual({
+      id: "native-own",
+      kind: "own-pack",
+      path: "src/app/a.ts",
+      inclusionIds: ["own"],
+    })
+    expect(objects.find((object) => object.kind === "memory-record")).toEqual({
+      id: "native-memory",
+      kind: "memory-record",
+      path: "src/app/anchor.ts",
+      inclusionIds: ["memory"],
+    })
+    expect(objects.find((object) => object.kind === "session")).toEqual({
+      id: "session-id",
+      kind: "session",
+      path: "src/app/a.ts",
+      inclusionIds: ["delivered"],
+    })
+    expect(intentObjects(["native-own"], included)).toEqual([])
+    expect(JSON.stringify(included)).toBe(preserved)
+  })
 })

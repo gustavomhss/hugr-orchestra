@@ -42,7 +42,8 @@ async function setup(root: string) {
   const add = (n: number, label: string, ref?: { kind: "file"; qualifiedPath: string; subtreeHash: string }) => {
     const payload = { ...entry(label), ...(ref ? { ref } : {}) }
     const captured = inspectCapturedMemoryRecord({ owner: member, kind: "task", entry: payload })
-    if (!captured) throw new Error("native captured record fixture refused")
+    if (!captured || captured.record.kind !== "task" || !("taskId" in captured.record.entry))
+      throw new Error("native captured task record fixture refused")
     const written = memory.write(captured.record.entry)
     if (!written.ok) throw new Error(`native fixture refused: ${JSON.stringify(written)}`)
     const sessionID = `ses_attempt_${n}`
@@ -145,6 +146,7 @@ test.skipIf(process.platform === "win32")("captured native memory links the sele
   const material = Schema.decodeUnknownSync(Schema.fromJsonString(Schema.Json))(selected.prompt.slice(firstLine + 1))
   if (!material || typeof material !== "object" || Array.isArray(material)) throw new Error("native material missing")
   expect("record" in material).toBe(true)
+  if (!("record" in material)) throw new Error("native origin record missing")
   const { record: _, ...oldMaterial } = material
   const legacy: MemoryPrepared = { ...selected, memoryManifestId: readDigest(oldMaterial),
     prompt: `${selected.prompt.slice(0, firstLine + 1)}${JSON.stringify(oldMaterial, null, 2)}` }

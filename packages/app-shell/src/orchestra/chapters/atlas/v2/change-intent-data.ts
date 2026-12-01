@@ -1,5 +1,5 @@
 import { Option, Schema } from "effect"
-import type { AtlasImpactReport } from "@orchestra/schema/atlas-impact"
+import type { AtlasImpactInclusion, AtlasImpactReport } from "@orchestra/schema/atlas-impact"
 
 export const CHANGE_INTENT_PATH = "docs/specs/atlas-2/execution/change-intent.json"
 const Reference = Schema.Struct({
@@ -31,7 +31,7 @@ const Declaration = Schema.Struct({
 export type ChangeIntentDeclaration = Schema.Schema.Type<typeof Declaration>
 export type ChangeIntentObject = {
   readonly id: string
-  readonly kind: "code" | "fact"
+  readonly kind: AtlasImpactInclusion["subjectKind"]
   readonly path: string
   readonly inclusionIds: readonly string[]
 }
@@ -115,21 +115,40 @@ export function intentObjects(
   prefixes: readonly string[],
   inclusions: AtlasImpactReport["inclusions"],
 ): readonly ChangeIntentObject[] {
-  const objects = new Map<string, { id: string; kind: "code" | "fact"; path: string; inclusionIds: string[] }>()
+  const objects = new Map<string, ChangeIntentObject & { inclusionIds: string[] }>()
+  const evidence = new Map(inclusions.map((inclusion) => [inclusion.id, inclusion]))
   for (const inclusion of inclusions) {
-    const path =
-      inclusion.subjectKind === "code"
-        ? inclusion.subjectRef
-        : inclusion.witness.kind === "fact"
-          ? inclusion.witness.anchor
-          : undefined
+    const path = intentPath(inclusion, evidence)
     if (!path || !prefixes.some((prefix) => path === prefix || path.startsWith(`${prefix}/`))) continue
     const key = `${inclusion.subjectKind}:${inclusion.subjectRef}`
-    const object = objects.get(key) ?? { id: inclusion.subjectRef, kind: inclusion.subjectKind, path, inclusionIds: [] }
+    const object: ChangeIntentObject & { inclusionIds: string[] } = objects.get(key) ?? {
+      id: inclusion.subjectRef,
+      kind: inclusion.subjectKind,
+      path,
+      inclusionIds: [],
+    }
     object.inclusionIds.push(inclusion.id)
     objects.set(key, object)
   }
   return [...objects.values()].sort((a, b) => a.path.localeCompare(b.path) || a.id.localeCompare(b.id))
+}
+
+/** Historical identities correspond through their recorded evidence chain, never by treating an ID as a file. */
+function intentPath(
+  inclusion: AtlasImpactInclusion,
+  evidence: ReadonlyMap<string, AtlasImpactInclusion>,
+): string | undefined {
+  const seen = new Set<string>()
+  let current = inclusion
+  while (!seen.has(current.id)) {
+    seen.add(current.id)
+    if (current.subjectKind === "code") return current.subjectRef
+    if (current.subjectKind === "fact") return current.witness.kind === "fact" ? current.witness.anchor : undefined
+    if (current.witness.kind !== "orientation" && current.witness.kind !== "delivery") return
+    const via = evidence.get(current.witness.viaInclusionId)
+    if (!via || via.revisionSide !== inclusion.revisionSide) return
+    current = via
+  }
 }
 
 function safePath(path: string): boolean {

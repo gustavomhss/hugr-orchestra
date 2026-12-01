@@ -206,6 +206,7 @@ async function impactHistoricalEvidence(h: CaptureHarness) {
         ["/api/atlas/workspace/prepare", "/api/atlas/workspace/execute"].includes(request.path),
     ),
   ).toHaveLength(writes)
+  await impactHistoricalIntent(h)
 
   await compare("empty")
   await expect(objects.getByRole("listitem")).toHaveCount(6)
@@ -247,6 +248,63 @@ async function impactHistoricalEvidence(h: CaptureHarness) {
     comparisons + 4,
   )
   h.fixture.setImpactHistory("legacy")
+}
+
+async function impactHistoricalIntent(h: CaptureHarness) {
+  const impact = h.surface("impact-workspace")
+  const before = h.fixture.requests.length
+  const fileReads = h.fixture.files.length
+  await impact.getByRole("button", { name: "Associar campanha Atlas 2.0", exact: true }).click()
+  const intent = impact.locator(".ati-intent")
+  await expect(intent).toContainText("Atlas 2.0 · declaração sintética")
+  await intent.locator("details.ati-intent-declaration > summary").click()
+  await intent.locator(".ati-intent-packages > details > summary").click()
+  await expect(intent.locator('[data-impact-intent-kind="own-pack"]')).toHaveCount(2)
+  await expect(intent.locator('[data-impact-intent-kind="memory-record"]')).toHaveCount(1)
+  await expect(intent.locator('[data-impact-intent-kind="session"]')).toHaveCount(1)
+  const row = (id: string) => intent.locator(`[data-impact-intent-id="${id}"]`)
+  const detail = impact.getByRole("complementary", { name: "Motivo e evidência da inclusão", exact: true })
+  for (const subject of [
+    {
+      id: SYNTHETIC_IMPACT_HISTORY.own,
+      kind: "Pacote Own",
+      label: SYNTHETIC_IMPACT_HISTORY.nativeOwn,
+      revision: SYNTHETIC.head,
+    },
+    {
+      id: SYNTHETIC_IMPACT_HISTORY.memory,
+      kind: "Registro de memória",
+      label: "synthetic-memory-event",
+      revision: SYNTHETIC.head,
+    },
+    {
+      id: SYNTHETIC_IMPACT_HISTORY.hold,
+      kind: "Pacote Own",
+      label: "synthetic-stale-own-unit",
+      revision: SYNTHETIC.base,
+    },
+    {
+      id: SYNTHETIC_IMPACT_HISTORY.session,
+      kind: "Sessão",
+      label: SYNTHETIC_IMPACT_HISTORY.session,
+      revision: SYNTHETIC.head,
+    },
+  ]) {
+    await expect(row(subject.id).getByText(subject.kind, { exact: true })).toBeVisible()
+    await expect(row(subject.id).getByText(subject.label, { exact: true })).toBeVisible()
+    await expect(row(subject.id).getByRole("button", { name: "Diff de código", exact: true })).toHaveCount(0)
+    await row(subject.id).getByRole("button", { name: "Evidências", exact: true }).click()
+    await expect(detail.locator(":scope > header > code")).toHaveText(subject.id)
+    await expect(detail.locator(".ati-object-kind")).toHaveText(subject.kind)
+    await expect(detail.locator(".ati-witness-revision")).toHaveText(subject.revision.slice(0, 12))
+    await expect(detail.getByRole("button", { name: "Diff de código", exact: true })).toHaveCount(0)
+  }
+  await expect(row(SYNTHETIC.anchor).getByRole("button", { name: "Diff de código", exact: true })).toBeVisible()
+  await expect(row(SYNTHETIC.fact).getByRole("button", { name: "Diff de código", exact: true })).toBeVisible()
+  await h.capture("impact-historical-intent", row(SYNTHETIC_IMPACT_HISTORY.own))
+  h.identities({ comparison: "synthetic-impact-recorded", base: SYNTHETIC.base, head: SYNTHETIC.head })
+  expect(h.fixture.files.slice(fileReads)).toEqual(["docs/specs/atlas-2/execution/change-intent.json"])
+  expect(h.fixture.requests.slice(before).filter((request) => request.method === "POST")).toHaveLength(0)
 }
 
 export async function proposalContextPreview(h: CaptureHarness) {

@@ -1,6 +1,6 @@
 import { createEffect, createMemo, For, on, onCleanup, Show } from "solid-js"
 import { createStore } from "solid-js/store"
-import type { AtlasImpactReport } from "@orchestra/schema/atlas-impact"
+import type { AtlasImpactInclusion, AtlasImpactReport } from "@orchestra/schema/atlas-impact"
 import { readFileContent } from "@/context/file/read"
 import { useLanguage } from "@/context/language"
 import { useSDK } from "@/context/sdk"
@@ -15,7 +15,7 @@ export function AtlasChangeIntent(props: {
   report: AtlasImpactReport
   association?: ChangeIntentAssociation
   onAssociation: (association: ChangeIntentAssociation | undefined) => void
-  onInspect: (kind: "code" | "fact", id: string, detail: "reason" | "diff") => void
+  onInspect: (kind: AtlasImpactInclusion["subjectKind"], id: string, detail: "reason" | "diff") => void
   onOpenSource: (source: AtlasSourceReference) => void
 }) {
   const sdk = useSDK()
@@ -149,19 +149,40 @@ export function AtlasChangeIntent(props: {
                         <ul>
                           <For each={wp.objects.slice(0, state.limits[wp.id] ?? 20)}>
                             {(object) => (
-                              <li>
-                                <Icon name={object.kind === "fact" ? "fact" : "code"} />
+                              <li data-impact-intent-kind={object.kind} data-impact-intent-id={object.id}>
+                                <Icon
+                                  name={
+                                    (
+                                      {
+                                        code: "code",
+                                        fact: "fact",
+                                        "own-pack": "stack",
+                                        "memory-record": "memory",
+                                        session: "chat",
+                                      } as const
+                                    )[object.kind]
+                                  }
+                                />
                                 <div>
+                                  <small>{language.t(`orchestra.atlas.impact.kind.${object.kind}`)}</small>
                                   <code>{object.path}</code>
                                   <Show when={object.id !== object.path}>
-                                    <small>{object.id}</small>
+                                    <small>
+                                      {props.report.orientations?.find((entry) => entry.id === object.id)?.nativeId ??
+                                        object.id}
+                                    </small>
                                   </Show>
                                 </div>
                                 <Btn
                                   label={language.t("orchestra.atlas.impact.evidence")}
                                   onClick={() => props.onInspect(object.kind, object.id, "reason")}
                                 />
-                                <Show when={props.report.diffs.some((diff) => diff.path === object.path)}>
+                                <Show
+                                  when={
+                                    (object.kind === "code" || object.kind === "fact") &&
+                                    props.report.diffs.some((diff) => diff.path === object.path)
+                                  }
+                                >
                                   <Btn
                                     label={language.t("orchestra.atlas.impact.diff")}
                                     onClick={() => props.onInspect("code", object.path, "diff")}
