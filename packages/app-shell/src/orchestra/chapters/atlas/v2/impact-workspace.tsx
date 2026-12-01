@@ -460,6 +460,7 @@ export function AtlasImpactWorkspace(props: {
               <label class="atv-field">
                 <span>{language.t("orchestra.atlas.impact.filter")}</span>
                 <select
+                  aria-label={language.t("orchestra.atlas.impact.filter")}
                   value={state.filter}
                   onChange={(event) => setState({ filter: event.currentTarget.value, selected: "", limit: 40 })}
                 >
