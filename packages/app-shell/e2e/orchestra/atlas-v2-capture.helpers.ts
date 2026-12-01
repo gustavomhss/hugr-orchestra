@@ -93,7 +93,7 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
       if (!(root instanceof HTMLElement)) throw new Error("Atlas workspace is not mounted")
       const bound = root.getBoundingClientRect()
       const families = [...document.fonts].filter((font) => font.status === "loaded").map((font) => font.family)
-      const navigation = root.querySelector<HTMLElement>(".atw-perspectives")
+      const navigation = root.querySelector<HTMLElement>(".atw-content > .atw-perspectives")
       const navigationBounds = navigation?.getBoundingClientRect()
       const perspectiveNavigation =
         navigation && navigationBounds && navigation.getClientRects().length
