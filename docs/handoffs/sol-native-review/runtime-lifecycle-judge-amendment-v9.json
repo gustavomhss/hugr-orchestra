@@ -1,0 +1,130 @@
+{
+  "schema": "sol-runtime-lifecycle-judge-amendment-v9",
+  "id": "runtime-lifecycle-grok-judge-continuation-v9",
+  "repository": "gustavomhss/hugr-orchestra",
+  "baselineRuntime": {
+    "commit": "4f82d79102801ccbde8db1feabf22cee028f708c",
+    "tree": "deb4a08181be7691034790593ef5dfe205705dd2"
+  },
+  "runtime": {
+    "commit": "541ca9da4779a96a11eb6e0df36ec3c9aaf14127",
+    "tree": "5151455c82e888bcfdfd019fb46870326bf9de59"
+  },
+  "case": {
+    "head": "3c199f8ba92a808da542b387ef869dacf73cf9a2",
+    "tree": "e31ac27d009ee9112a62ebce499f7f0b12225614"
+  },
+  "judgeRoute": {
+    "providerID": "xai",
+    "model": "grok-4.7",
+    "protocol": "Responses",
+    "variant": null,
+    "apiURL": "https://api.x.ai/v1",
+    "package": "@ai-sdk/openai",
+    "maxOutputTokens": 32768,
+    "credentialBinding": "actual owner-controlled active xAI key, bound before first CASE Location",
+    "publishedWorkflowChanged": false,
+    "blockingPolicyChanged": false,
+    "votes": 1,
+    "liveProductJudgeOutcomeClaimed": false,
+    "explicitOwnerAdoptionRequired": true
+  },
+  "deltaEvidence": {
+    "repositoryPath": "docs/handoffs/sol-native-review/runtime-lifecycle-judge-delta-v9.json",
+    "reviewerPath": "/home/runner/work/_temp/sol-native-recovery/data/orchestra/tool-output/sol-runtime-lifecycle-judge-delta-v9.json",
+    "bytes": 27676,
+    "sha256": "213bc267d69358a8e28d609a928b6cb085f416c5923c0487d71c121451e3552e",
+    "gitBlob": "4b21ac449bdf0391bccb135f194b6114af1adc29"
+  },
+  "historicalEvidence": {
+    "sol-operational-runtime-authority-v5.json": {
+      "bytes": 13157,
+      "sha256": "b263954b2ce87cdc6740a7e2ba5dcb17b9ad5e3f8278c9c36a5c80d853a3735a"
+    },
+    "runtime-lineage-evidence.json": {
+      "bytes": 18709,
+      "sha256": "8cdd3349c6dd47b3017f6f982932d213f3c51103e85070a2d071013a713c87d2"
+    },
+    "runtime-gate-runs.json": {
+      "bytes": 5366,
+      "sha256": "1d67c6c6d604f854ce8dbd85bd5d150a81d90da1c666ff945495e54ec68e4992"
+    },
+    "sol-runtime-approval-history-delta-v6.json": {
+      "bytes": 13876,
+      "sha256": "f7acfead84919a8efa47b2fadc1fa24e62befc2f8cafcc81a36f7da40ab4ddd1"
+    },
+    "sol-runtime-approval-history-amendment-v6.json": {
+      "bytes": 4718,
+      "sha256": "770bd34a36fdc5008731d25d6b5d304e455873e618a41f9634ac2663d0fad748"
+    },
+    "sol-runtime-delta-v6-runtime-approval.ts": {
+      "bytes": 39625,
+      "sha256": "158a15af3167965830b7b2dea3f672b74d1ee58361e82bb585972ce62cafcecb"
+    },
+    "sol-runtime-delta-v6-fixture-governed-currency.ts": {
+      "bytes": 19844,
+      "sha256": "6d35716654e3c9cafb4fcc3eccf611a1302245521f90e5f9b9e11c1ce086086d"
+    },
+    "sol-runtime-delta-v6-v2-approval-history.test.ts": {
+      "bytes": 8814,
+      "sha256": "79b9a1aa41f5e1ff0407b0f62d540523f165bc695d44c108483c0207c2598eb7"
+    },
+    "sol-runtime-delta-v6-test-ci-run.json": {
+      "bytes": 12908,
+      "sha256": "a6b4a6f4e9d288b50ab441dbfe5f33cd1168b44916f68ba8c2df02ea0cabe81d"
+    },
+    "sol-runtime-delta-v6-test-ci-job.json": {
+      "bytes": 5738,
+      "sha256": "a395360905307caef9e7d28db25815ee012c85dd835b785e2ddbc185cea80b34"
+    },
+    "sol-runtime-delta-v6-test-ci-job.log": {
+      "bytes": 99339,
+      "sha256": "64e8da3d8134106b72ae569c201e20e57e3567a9fa69b0b8d0272650bd0c7ac1"
+    },
+    "sol-runtime-delta-v6-test-ci-request.json": {
+      "bytes": 259,
+      "sha256": "3f61014f9f865fdf17725cfd5c6546706651ae7e96e9336b6cff005e20c92f0b"
+    },
+    "sol-runtime-delta-v6-checkout-parity.json": {
+      "bytes": 4212,
+      "sha256": "5bdfd0253d273ca5f5645ccefe9f9cd193088bffa62aed5aade074695b018ef1"
+    }
+  },
+  "fieldBindings": [
+    {
+      "document": "runtime-authority.json",
+      "pointer": "/role",
+      "effectiveValue": "This continuation executes runtime 541ca9da4779a96a11eb6e0df36ec3c9aaf14127 over the preserved c88 and 4f82 history, with the explicit seven-path lifecycle and Grok judge delta. The immutable case retains its source, graph and requirements."
+    },
+    {
+      "document": "runtime-authority.json",
+      "pointer": "/runtimeCommit",
+      "effectiveValue": "541ca9da4779a96a11eb6e0df36ec3c9aaf14127"
+    },
+    {
+      "document": "runtime-authority.json",
+      "pointer": "/runtimeTree",
+      "effectiveValue": "5151455c82e888bcfdfd019fb46870326bf9de59"
+    },
+    {
+      "document": "runtime-authority.json",
+      "pointer": "/currentRuntimeQualification",
+      "effectiveValueRef": "/home/runner/work/_temp/sol-native-recovery/data/orchestra/tool-output/sol-runtime-lifecycle-judge-delta-v9.json#/cumulativeQualification"
+    },
+    {
+      "document": "relay-workflow.json",
+      "pointer": "/nativeOperatorQualification/observedControl/ref",
+      "effectiveValueRef": "/home/runner/work/_temp/sol-native-recovery/data/orchestra/tool-output/sol-runtime-lifecycle-judge-delta-v9.json#/cumulativeQualification"
+    }
+  ],
+  "precedence": {
+    "activation": "Active only after exact readonly staging and explicit adoption by a new native plan, CURRENT context and validated work card, including the separate Grok judge adoption document.",
+    "scope": "The five execution/qualification attribution bindings change. The explicit owner-bound Grok Responses judge replaces the prior GPT-route statement without changing the published graph, criterion, vote/blocking policy, custody or native authority requirements.",
+    "history": "c88 and v6/4f82 receipts retain their original bytes and deployment identities. The old nine-preserved-blobs statement is historical: current v9 preserves eight, changes llm.ts explicitly, and preserves approval.ts separately.",
+    "failedAttempt": "The parent through6754, failed child through38 and old awaiting-human zero-budget arm remain unchanged; no release, reset, same-child retry or relabeled outcome is authorized.",
+    "qualification": "Exact component CI source/snapshot parity plus the actual combined Linux core typecheck and guards against qualified4f82. No origin/dev integration qualification is claimed. Fresh current-host C6 and native review remain required.",
+    "case": "B/N, frozen intent, fourteen Own units, published graph, six historical checks and C22 deferral remain unchanged. Historical runner/judge control failures remain failures.",
+    "noNativeAuthority": "No verdict, owner reply, permission, grant, Task, hold challenge, candidate proof or Relay transition is created."
+  },
+  "currentQualificationRef": "/home/runner/work/_temp/sol-native-recovery/data/orchestra/tool-output/sol-runtime-lifecycle-judge-delta-v9.json#/cumulativeQualification"
+}

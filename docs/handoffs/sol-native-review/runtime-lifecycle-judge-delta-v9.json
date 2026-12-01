@@ -1,0 +1,794 @@
+{
+  "schema": "sol-runtime-lifecycle-judge-delta-v9",
+  "status": "qualified",
+  "baselineRuntime": {
+    "commit": "4f82d79102801ccbde8db1feabf22cee028f708c",
+    "tree": "deb4a08181be7691034790593ef5dfe205705dd2"
+  },
+  "runtime": {
+    "commit": "541ca9da4779a96a11eb6e0df36ec3c9aaf14127",
+    "tree": "5151455c82e888bcfdfd019fb46870326bf9de59"
+  },
+  "case": {
+    "head": "3c199f8ba92a808da542b387ef869dacf73cf9a2",
+    "tree": "e31ac27d009ee9112a62ebce499f7f0b12225614"
+  },
+  "sourceCommits": {
+    "runnerRegressionBaseline": {
+      "commit": "c24a1445e5fa30c513259afb77b90a0cf5b7f68c",
+      "tree": "93714af52af770dc239521c7eddcbf8a3debc7bf"
+    },
+    "runnerProductionFix": {
+      "commit": "69554a5c4f34641ccc47f84d72543a34b96bed39",
+      "tree": "e2dbc861b7f2396335d53f56243155a9a314502d"
+    },
+    "runnerTypedFixture": {
+      "commit": "7e21e179336bc573581f48d538824b4388c20992",
+      "tree": "847cdfb9c6b4a1a83e91fe43192c4df4f82de326"
+    },
+    "judgeProductionFix": {
+      "commit": "4483ac3e9e52302beb2f1dfb0ff47c4be52ec1b3",
+      "tree": "d45208936dcb94077073b98ec842a10d35b4c43d"
+    },
+    "judgeExportedFixture": {
+      "commit": "1a27d0880ed854ad7ada43fea6349e7465a53d1f",
+      "tree": "28c0c1e740ebb0919a15103819137650a4c6d9dc"
+    },
+    "judgeTypedFixture": {
+      "commit": "ff961a79e071271f77446cd9fa19ecdf0910e437",
+      "tree": "cde93267a2ced999e895b4542c8974fce4be2455"
+    },
+    "initialCombined": {
+      "commit": "d71a507e75e760250b4d0c4e768521aea0840da7",
+      "tree": "09329f945545f985ada3b377cf57d73cb3c35518"
+    },
+    "qualifiedCombined": {
+      "commit": "541ca9da4779a96a11eb6e0df36ec3c9aaf14127",
+      "tree": "5151455c82e888bcfdfd019fb46870326bf9de59"
+    }
+  },
+  "sources": [
+    {
+      "path": "packages/core/src/session/runner/llm.ts",
+      "component": "runner",
+      "kind": "production",
+      "file": "runner-llm.ts",
+      "baseGitBlob": "19ae98d2a9d485153d5f1845a72d94cb2933b4b2",
+      "gitBlob": "b4eb080ec85e0f3a15378116eb320df5c4e83eb3",
+      "bytes": 42104,
+      "sha256": "3ce7822464c7924cfc5782cf7a1cf7335977731fe218098d16d76a1f922f75ae"
+    },
+    {
+      "path": "packages/core/test/session-runner-workflow-continuation.test.ts",
+      "component": "runner",
+      "kind": "regression",
+      "file": "runner-workflow-continuation.test.ts",
+      "baseGitBlob": null,
+      "gitBlob": "afc7e3b0853b8ce6062d5e35eb080d2d81f29dc7",
+      "bytes": 14381,
+      "sha256": "b13088d64b1d1e139a60819cc0cbdf761bca5a2c9827ce7684d98ea905abab9b"
+    },
+    {
+      "path": "packages/core/src/relay-judge.ts",
+      "component": "judge",
+      "kind": "production",
+      "file": "judge-relay.ts",
+      "baseGitBlob": "c702386d81774013cde63f6ffc079dc52887605b",
+      "gitBlob": "cf9d49e602b9df5d947ddf8c4ff530f6ed035ee7",
+      "bytes": 12833,
+      "sha256": "9f55744a80f3d0223ccc11e433d5200b8e3a2f7fa7a78c3cbb9436394f75c2d5"
+    },
+    {
+      "path": "packages/core/src/config/relay.ts",
+      "component": "judge",
+      "kind": "production",
+      "file": "judge-core-config.ts",
+      "baseGitBlob": "cc459aed8ace493bc8355788f80cd2843dde5148",
+      "gitBlob": "27773f02dec1cd92f4fb1849915300abb87a794e",
+      "bytes": 2331,
+      "sha256": "4958e967eeff2bdef99535ab57c1d62590ba104b3f8a3739a75b7470a7de5d04"
+    },
+    {
+      "path": "packages/core/test/relay-judge-grok.test.ts",
+      "component": "judge",
+      "kind": "regression",
+      "file": "judge-grok.test.ts",
+      "baseGitBlob": null,
+      "gitBlob": "206c03e0e62352b2d79b36c36128bbeb72a78045",
+      "bytes": 16589,
+      "sha256": "7f641cc412eb0725a8634c35195d376622b2354acb9eb95efa89d046e879ae30"
+    },
+    {
+      "path": "docs/guides/relay.md",
+      "component": "judge",
+      "kind": "documentation",
+      "file": "judge-guide.md",
+      "baseGitBlob": "ecfb293970d798d46f9d1da131bd6ccdc52cfc61",
+      "gitBlob": "362b4ffeb66dd9db7e791df27ce70ba19f71e717",
+      "bytes": 8886,
+      "sha256": "59a283e2266394b51eede40622d56a6c8982994d548dbbfa5bfe1c4c91a06aac"
+    },
+    {
+      "path": "modules/relay/src/judge/config.ts",
+      "component": "judge",
+      "kind": "production",
+      "file": "judge-module-config.ts",
+      "baseGitBlob": "8488bd15733a51f98630bee8db23031d099dedc6",
+      "gitBlob": "c8c8f2da7ff04231d1379be1f1f9acc595f8a788",
+      "bytes": 4496,
+      "sha256": "3d65793f8b19b50fa682e0f361b8243a61298971b29c4630a82a7ba6f0a21af3"
+    }
+  ],
+  "preservedProduction": [
+    {
+      "path": "packages/llm/src/protocols/openai-responses.ts",
+      "gitBlob": "aa80a1f59fcf812814f9f966e6e3706e9f3a20cd",
+      "bytes": 41440,
+      "sha256": "bf95920bd50283b60bf1a1faf0af78f54f61691e3b813bd87171d1b990152903"
+    },
+    {
+      "path": "packages/core/src/session/scope.ts",
+      "gitBlob": "6e23779de4dcac1a32d126a8880703461be9684c",
+      "bytes": 4790,
+      "sha256": "41cf829c92953f2b698a2c84b005c6b7f1094e4bc2a1b12361173983678ff085"
+    },
+    {
+      "path": "modules/maestro/coordination/src/v2/workflow/review-fanout-support.ts",
+      "gitBlob": "b106064945cd3ab4324177829373bc46955ad2d4",
+      "bytes": 12883,
+      "sha256": "c7b3fd023834c98a4f9cc1fd94926592ef39ea66723daae94d18e2d23766a24f"
+    },
+    {
+      "path": "packages/core/src/review-toolkit/probe.ts",
+      "gitBlob": "3fadc7f19746eca372dafe78942136b23e44f210",
+      "bytes": 15788,
+      "sha256": "6e11044b2539cd00ec9d62164fd2b6a922629788d5b108918177eefe3b7ae73d"
+    },
+    {
+      "path": "packages/core/src/review/tools.ts",
+      "gitBlob": "07664d79242c9c548f4e453a6114f43ba1865923",
+      "bytes": 12130,
+      "sha256": "b18426bbf2dfbc0a4f1893b572a1182efaa5fbd6baa77776e16f9d98f8218bff"
+    },
+    {
+      "path": "modules/maestro/coordination/src/v2/tools/review.ts",
+      "gitBlob": "e79ca3b87b6d6338d49932f2f9efb39c5018eb3e",
+      "bytes": 56049,
+      "sha256": "50a5f65564a798798a88f4ba6117eef3e3f343d7954069ed7eb435983e496c1a"
+    },
+    {
+      "path": "modules/maestro/coordination/src/v2/workflow/review-fanout-verification.ts",
+      "gitBlob": "28a8c4826b2387b48afdbcd6c0ad34fd31eb263d",
+      "bytes": 12315,
+      "sha256": "ad384ed14fa67197f57faa38c425a9436e859bbb057bb46419544d17cd887bd9"
+    },
+    {
+      "path": "modules/maestro/coordination/src/v2/workflow/review-fanout.ts",
+      "gitBlob": "f7334b0eabca0c5d80bad7eb28bfbd0a006496e4",
+      "bytes": 47497,
+      "sha256": "a2ecbcc14d73fc5c3cbf760b819f3c42ed107b6bc93a04de149c114d7632cfca"
+    }
+  ],
+  "preservedApproval": {
+    "path": "modules/maestro/coordination/src/v2/tools/approval.ts",
+    "gitBlob": "8273329dbb9de58844e732f6e7f40f73ea2ceacc",
+    "bytes": 39625,
+    "sha256": "158a15af3167965830b7b2dea3f672b74d1ee58361e82bb585972ce62cafcecb"
+  },
+  "historicalEvidence": {
+    "sol-operational-runtime-authority-v5.json": {
+      "bytes": 13157,
+      "sha256": "b263954b2ce87cdc6740a7e2ba5dcb17b9ad5e3f8278c9c36a5c80d853a3735a"
+    },
+    "runtime-lineage-evidence.json": {
+      "bytes": 18709,
+      "sha256": "8cdd3349c6dd47b3017f6f982932d213f3c51103e85070a2d071013a713c87d2"
+    },
+    "runtime-gate-runs.json": {
+      "bytes": 5366,
+      "sha256": "1d67c6c6d604f854ce8dbd85bd5d150a81d90da1c666ff945495e54ec68e4992"
+    },
+    "sol-runtime-approval-history-delta-v6.json": {
+      "bytes": 13876,
+      "sha256": "f7acfead84919a8efa47b2fadc1fa24e62befc2f8cafcc81a36f7da40ab4ddd1"
+    },
+    "sol-runtime-approval-history-amendment-v6.json": {
+      "bytes": 4718,
+      "sha256": "770bd34a36fdc5008731d25d6b5d304e455873e618a41f9634ac2663d0fad748"
+    },
+    "sol-runtime-delta-v6-runtime-approval.ts": {
+      "bytes": 39625,
+      "sha256": "158a15af3167965830b7b2dea3f672b74d1ee58361e82bb585972ce62cafcecb"
+    },
+    "sol-runtime-delta-v6-fixture-governed-currency.ts": {
+      "bytes": 19844,
+      "sha256": "6d35716654e3c9cafb4fcc3eccf611a1302245521f90e5f9b9e11c1ce086086d"
+    },
+    "sol-runtime-delta-v6-v2-approval-history.test.ts": {
+      "bytes": 8814,
+      "sha256": "79b9a1aa41f5e1ff0407b0f62d540523f165bc695d44c108483c0207c2598eb7"
+    },
+    "sol-runtime-delta-v6-test-ci-run.json": {
+      "bytes": 12908,
+      "sha256": "a6b4a6f4e9d288b50ab441dbfe5f33cd1168b44916f68ba8c2df02ea0cabe81d"
+    },
+    "sol-runtime-delta-v6-test-ci-job.json": {
+      "bytes": 5738,
+      "sha256": "a395360905307caef9e7d28db25815ee012c85dd835b785e2ddbc185cea80b34"
+    },
+    "sol-runtime-delta-v6-test-ci-job.log": {
+      "bytes": 99339,
+      "sha256": "64e8da3d8134106b72ae569c201e20e57e3567a9fa69b0b8d0272650bd0c7ac1"
+    },
+    "sol-runtime-delta-v6-test-ci-request.json": {
+      "bytes": 259,
+      "sha256": "3f61014f9f865fdf17725cfd5c6546706651ae7e96e9336b6cff005e20c92f0b"
+    },
+    "sol-runtime-delta-v6-checkout-parity.json": {
+      "bytes": 4212,
+      "sha256": "5bdfd0253d273ca5f5645ccefe9f9cd193088bffa62aed5aade074695b018ef1"
+    }
+  },
+  "judgeRoute": {
+    "providerID": "xai",
+    "model": "grok-4.7",
+    "protocol": "Responses",
+    "variant": null,
+    "apiURL": "https://api.x.ai/v1",
+    "package": "@ai-sdk/openai",
+    "maxOutputTokens": 32768,
+    "credentialBinding": "actual owner-controlled active xAI key, bound before first CASE Location",
+    "publishedWorkflowChanged": false,
+    "blockingPolicyChanged": false,
+    "votes": 1,
+    "liveProductJudgeOutcomeClaimed": false,
+    "explicitOwnerAdoptionRequired": true
+  },
+  "cumulativeQualification": {
+    "schema": "sol-runtime-cumulative-qualification-v9",
+    "historicalBaseline": {
+      "commit": "c88a2cab724a337e0327987816639622d3ad3b04",
+      "tree": "02a6ed77341a59838c6014127f698944cca65c16"
+    },
+    "previousQualifiedRuntime": {
+      "commit": "4f82d79102801ccbde8db1feabf22cee028f708c",
+      "tree": "deb4a08181be7691034790593ef5dfe205705dd2"
+    },
+    "currentRuntime": {
+      "commit": "541ca9da4779a96a11eb6e0df36ec3c9aaf14127",
+      "tree": "5151455c82e888bcfdfd019fb46870326bf9de59"
+    },
+    "historicalDeltaPaths": [
+      "modules/maestro/coordination/src/v2/tools/approval.ts",
+      "modules/maestro/coordination/test/fixture/governed-currency.ts",
+      "modules/maestro/coordination/test/v2-approval-history.test.ts"
+    ],
+    "currentDeltaPaths": [
+      "docs/guides/relay.md",
+      "modules/relay/src/judge/config.ts",
+      "packages/core/src/config/relay.ts",
+      "packages/core/src/relay-judge.ts",
+      "packages/core/src/session/runner/llm.ts",
+      "packages/core/test/relay-judge-grok.test.ts",
+      "packages/core/test/session-runner-workflow-continuation.test.ts"
+    ],
+    "runtimeDeltaPaths": [
+      "docs/guides/relay.md",
+      "modules/maestro/coordination/src/v2/tools/approval.ts",
+      "modules/maestro/coordination/test/fixture/governed-currency.ts",
+      "modules/maestro/coordination/test/v2-approval-history.test.ts",
+      "modules/relay/src/judge/config.ts",
+      "packages/core/src/config/relay.ts",
+      "packages/core/src/relay-judge.ts",
+      "packages/core/src/session/runner/llm.ts",
+      "packages/core/test/relay-judge-grok.test.ts",
+      "packages/core/test/session-runner-workflow-continuation.test.ts"
+    ],
+    "historicalV6DocumentRetainedExactly": true,
+    "oldNineBlobClaimIsHistorical": true,
+    "currentPreservedProductionBlobs": 8,
+    "approvalHistorySourcePreserved": true,
+    "historicalCaseChecksRerun": false,
+    "currentNativeC6Required": true,
+    "currentNativeReviewRequired": true,
+    "newDistinctArmAndChildRequired": true,
+    "oldFailedArmResetOrReleased": false,
+    "originDevIntegrationGateClaimed": false,
+    "qualificationDoesNotCreateNativeAuthority": true
+  },
+  "qualification": {
+    "runnerBaseline": {
+      "sourceCommit": "c24a1445e5fa30c513259afb77b90a0cf5b7f68c",
+      "sourceTree": "93714af52af770dc239521c7eddcbf8a3debc7bf",
+      "snapshotTree": "908f58a940b746e175ad0fc7e64f6e05c0808313",
+      "snapshotCommit": "dc73b81d669b7d9e426a3d12668554bcd9c7c31f",
+      "run": 46759777794,
+      "job": 143044994703,
+      "attempt": 1,
+      "conclusion": "failure",
+      "pass": 4,
+      "fail": 3,
+      "request": {
+        "package": "core",
+        "packageSelector": "packages/core",
+        "directory": "packages/core",
+        "runner": "bun",
+        "args": [
+          "./test/session-runner-workflow-continuation.test.ts",
+          "--timeout",
+          "120000"
+        ],
+        "env": {}
+      },
+      "platform": "linux",
+      "status": "completed",
+      "workflow": ".github/workflows/test-ci.yml",
+      "runReceiptFile": "runnerBaseline-run.json",
+      "jobReceiptFile": "runnerBaseline-job.json",
+      "logFile": "runnerBaseline.log",
+      "requestFile": "runnerBaseline-request.json",
+      "parityFile": "runnerBaseline-parity.json"
+    },
+    "runnerPrevious": {
+      "sourceCommit": "69554a5c4f34641ccc47f84d72543a34b96bed39",
+      "sourceTree": "e2dbc861b7f2396335d53f56243155a9a314502d",
+      "snapshotTree": "9b705340a6d0fd5cc3e29ded7d5af345ca5e7493",
+      "snapshotCommit": "0067fd6fc6817278a21135307708a4aa91d524d0",
+      "run": 46759778595,
+      "job": 143044998423,
+      "attempt": 1,
+      "conclusion": "success",
+      "pass": 105,
+      "fail": 0,
+      "request": {
+        "package": "core",
+        "packageSelector": "packages/core",
+        "directory": "packages/core",
+        "runner": "bun",
+        "args": [
+          "./test/session-runner-workflow-continuation.test.ts",
+          "./test/session-runner.test.ts",
+          "./test/session-runner-stream-terminal.test.ts",
+          "--timeout",
+          "120000"
+        ],
+        "env": {}
+      },
+      "omniControl": {
+        "workflowGate": "success",
+        "positiveControl": "not-applicable",
+        "declaringTests": 0,
+        "spawns": 0
+      },
+      "platform": "linux",
+      "status": "completed",
+      "workflow": ".github/workflows/test-ci.yml",
+      "runReceiptFile": "runnerPrevious-run.json",
+      "jobReceiptFile": "runnerPrevious-job.json",
+      "logFile": "runnerPrevious.log",
+      "requestFile": "runnerPrevious-request.json",
+      "parityFile": "runnerPrevious-parity.json"
+    },
+    "judgeFixtureFailure": {
+      "sourceCommit": "4483ac3e9e52302beb2f1dfb0ff47c4be52ec1b3",
+      "sourceTree": "d45208936dcb94077073b98ec842a10d35b4c43d",
+      "snapshotCommit": "d0b74f016ff42fe393240afd45219a814df72c9f",
+      "snapshotTree": "283e36eeb7fc4c3aa090cc8e2d40c3d1038af512",
+      "conclusion": "failure",
+      "request": {
+        "package": "core",
+        "packageSelector": "packages/core",
+        "directory": "packages/core",
+        "runner": "bun",
+        "args": [
+          "./test/relay-judge-grok.test.ts",
+          "./test/relay-judge.test.ts",
+          "./test/relay.test.ts",
+          "--timeout",
+          "120000",
+          "-t",
+          "judge"
+        ],
+        "env": {}
+      },
+      "run": 46762148038,
+      "job": 143053275978,
+      "attempt": 1,
+      "pass": 6,
+      "fail": 22,
+      "platform": "linux",
+      "status": "completed",
+      "workflow": ".github/workflows/test-ci.yml",
+      "runReceiptFile": "judgeFixtureFailure-run.json",
+      "jobReceiptFile": "judgeFixtureFailure-job.json",
+      "logFile": "judgeFixtureFailure.log",
+      "requestFile": "judgeFixtureFailure-request.json",
+      "parityFile": "judgeFixtureFailure-parity.json"
+    },
+    "judgePrevious": {
+      "sourceCommit": "1a27d0880ed854ad7ada43fea6349e7465a53d1f",
+      "sourceTree": "28c0c1e740ebb0919a15103819137650a4c6d9dc",
+      "snapshotCommit": "977d8b6316c7bd6df0b3c44eb319d9452843d1b2",
+      "snapshotTree": "7ad466012fd8cb9ad27fdebac5272fffa9333de1",
+      "conclusion": "success",
+      "request": {
+        "package": "core",
+        "packageSelector": "packages/core",
+        "directory": "packages/core",
+        "runner": "bun",
+        "args": [
+          "./test/relay-judge-grok.test.ts",
+          "./test/relay-judge.test.ts",
+          "./test/relay.test.ts",
+          "--timeout",
+          "120000",
+          "-t",
+          "judge"
+        ],
+        "env": {}
+      },
+      "run": 46763803049,
+      "job": 143059032708,
+      "attempt": 1,
+      "pass": 28,
+      "fail": 0,
+      "platform": "linux",
+      "status": "completed",
+      "workflow": ".github/workflows/test-ci.yml",
+      "runReceiptFile": "judgePrevious-run.json",
+      "jobReceiptFile": "judgePrevious-job.json",
+      "logFile": "judgePrevious.log",
+      "requestFile": "judgePrevious-request.json",
+      "parityFile": "judgePrevious-parity.json"
+    },
+    "runnerCurrent": {
+      "sourceCommit": "541ca9da4779a96a11eb6e0df36ec3c9aaf14127",
+      "sourceTree": "5151455c82e888bcfdfd019fb46870326bf9de59",
+      "snapshotCommit": "90302dfcb51e3bf701b9bff9159c3844737aab80",
+      "snapshotTree": "2e7d04b77eb0dcbdea01e20726bfff3ea8acb928",
+      "conclusion": "success",
+      "request": {
+        "package": "core",
+        "packageSelector": "packages/core",
+        "directory": "packages/core",
+        "runner": "bun",
+        "args": [
+          "./test/session-runner-workflow-continuation.test.ts",
+          "./test/session-runner.test.ts",
+          "./test/session-runner-stream-terminal.test.ts",
+          "--timeout",
+          "120000"
+        ],
+        "env": {}
+      },
+      "run": 46767229406,
+      "job": 143071063236,
+      "attempt": 1,
+      "pass": 105,
+      "fail": 0,
+      "omniControl": {
+        "workflowGate": "success",
+        "positiveControl": "not-applicable",
+        "declaringTests": 0,
+        "spawns": 0
+      },
+      "platform": "linux",
+      "status": "completed",
+      "workflow": ".github/workflows/test-ci.yml",
+      "runReceiptFile": "runnerCurrent-run.json",
+      "jobReceiptFile": "runnerCurrent-job.json",
+      "logFile": "runnerCurrent.log",
+      "requestFile": "runnerCurrent-request.json",
+      "parityFile": "runnerCurrent-parity.json"
+    },
+    "judgeCurrent": {
+      "sourceCommit": "541ca9da4779a96a11eb6e0df36ec3c9aaf14127",
+      "sourceTree": "5151455c82e888bcfdfd019fb46870326bf9de59",
+      "snapshotCommit": "65e61bb8959f1df6aa7a07c9518df3bd9d746fd3",
+      "snapshotTree": "225c7e5e9ab0cadd2547dd529b0107cec517395a",
+      "conclusion": "success",
+      "request": {
+        "package": "core",
+        "packageSelector": "packages/core",
+        "directory": "packages/core",
+        "runner": "bun",
+        "args": [
+          "./test/relay-judge-grok.test.ts",
+          "./test/relay-judge.test.ts",
+          "./test/relay.test.ts",
+          "--timeout",
+          "120000",
+          "-t",
+          "judge"
+        ],
+        "env": {}
+      },
+      "run": 46767073351,
+      "job": 143070521178,
+      "attempt": 1,
+      "pass": 28,
+      "fail": 0,
+      "omniControl": {
+        "workflowGate": "success",
+        "positiveControl": "pass",
+        "declaringTests": 24,
+        "spawns": 154
+      },
+      "platform": "linux",
+      "status": "completed",
+      "workflow": ".github/workflows/test-ci.yml",
+      "runReceiptFile": "judgeCurrent-run.json",
+      "jobReceiptFile": "judgeCurrent-job.json",
+      "logFile": "judgeCurrent.log",
+      "requestFile": "judgeCurrent-request.json",
+      "parityFile": "judgeCurrent-parity.json"
+    },
+    "combined": {
+      "kind": "operator-source-pinned-linux",
+      "status": "completed",
+      "conclusion": "success",
+      "sourceCommit": "541ca9da4779a96a11eb6e0df36ec3c9aaf14127",
+      "sourceTree": "5151455c82e888bcfdfd019fb46870326bf9de59",
+      "platform": "linux",
+      "commands": [
+        {
+          "displayCommand": "bun typecheck",
+          "cwdSuffix": "/packages/core"
+        },
+        {
+          "displayCommand": "bun run check:guards --base 4f82d79102801ccbde8db1feabf22cee028f708c",
+          "cwdSuffix": ""
+        }
+      ],
+      "integrationGateClaimed": false,
+      "receiptFile": "combined-receipt.json",
+      "typecheckLogFile": "combined-typecheck.log",
+      "guardsLogFile": "combined-guards.log"
+    },
+    "combinedHistory": {
+      "kind": "operator-source-pinned-linux",
+      "status": "completed",
+      "conclusion": "failure",
+      "sourceCommit": "d71a507e75e760250b4d0c4e768521aea0840da7",
+      "sourceTree": "09329f945545f985ada3b377cf57d73cb3c35518",
+      "platform": "linux",
+      "commands": [
+        {
+          "displayCommand": "bun typecheck",
+          "cwdSuffix": "/packages/core"
+        },
+        {
+          "displayCommand": "bun run check:guards --base 4f82d79102801ccbde8db1feabf22cee028f708c",
+          "cwdSuffix": ""
+        }
+      ],
+      "integrationGateClaimed": false,
+      "receiptFile": "combinedHistory-receipt.json",
+      "typecheckLogFile": "combinedHistory-typecheck.log",
+      "guardsLogFile": "combinedHistory-guards.log"
+    }
+  },
+  "files": [
+    {
+      "file": "runner-llm.ts",
+      "bytes": 42104,
+      "sha256": "3ce7822464c7924cfc5782cf7a1cf7335977731fe218098d16d76a1f922f75ae"
+    },
+    {
+      "file": "runner-workflow-continuation.test.ts",
+      "bytes": 14381,
+      "sha256": "b13088d64b1d1e139a60819cc0cbdf761bca5a2c9827ce7684d98ea905abab9b"
+    },
+    {
+      "file": "judge-relay.ts",
+      "bytes": 12833,
+      "sha256": "9f55744a80f3d0223ccc11e433d5200b8e3a2f7fa7a78c3cbb9436394f75c2d5"
+    },
+    {
+      "file": "judge-core-config.ts",
+      "bytes": 2331,
+      "sha256": "4958e967eeff2bdef99535ab57c1d62590ba104b3f8a3739a75b7470a7de5d04"
+    },
+    {
+      "file": "judge-grok.test.ts",
+      "bytes": 16589,
+      "sha256": "7f641cc412eb0725a8634c35195d376622b2354acb9eb95efa89d046e879ae30"
+    },
+    {
+      "file": "judge-guide.md",
+      "bytes": 8886,
+      "sha256": "59a283e2266394b51eede40622d56a6c8982994d548dbbfa5bfe1c4c91a06aac"
+    },
+    {
+      "file": "judge-module-config.ts",
+      "bytes": 4496,
+      "sha256": "3d65793f8b19b50fa682e0f361b8243a61298971b29c4630a82a7ba6f0a21af3"
+    },
+    {
+      "file": "runnerBaseline-run.json",
+      "bytes": 12859,
+      "sha256": "1c96730b625773192b1795b7a93a4323344b7f8591413d3c1441e9ee5e4f5b58"
+    },
+    {
+      "file": "runnerBaseline-job.json",
+      "bytes": 5738,
+      "sha256": "646d78a96336d8745648a623e63ec33de98150c2f750872f4de73d5d13b73ce2"
+    },
+    {
+      "file": "runnerBaseline.log",
+      "bytes": 78936,
+      "sha256": "d4ced1e0d9b14bae8f676ebc24fe213ddf53651f8732069bcf9d6874223a89ef"
+    },
+    {
+      "file": "runnerBaseline-request.json",
+      "bytes": 232,
+      "sha256": "c3a909803a9be4ebc02a37e94191be38795af67aa2937b0c2341a7010d29dbc3"
+    },
+    {
+      "file": "runnerBaseline-parity.json",
+      "bytes": 329,
+      "sha256": "e586bef2cc090b3688b780b6cff1eebd9aba2fc494a9ce4a8390ed9be02e32f4"
+    },
+    {
+      "file": "runnerPrevious-run.json",
+      "bytes": 12935,
+      "sha256": "c97a40d510f8910d49a3b37a7d3d39d6807bf948851d790da270f89859f50484"
+    },
+    {
+      "file": "runnerPrevious-job.json",
+      "bytes": 5738,
+      "sha256": "89004bf976e6d3ed8a28a9f5d93664c6b8cd00c508ce2af9f98332a347512847"
+    },
+    {
+      "file": "runnerPrevious.log",
+      "bytes": 79068,
+      "sha256": "01c317876a5aa189226b01492ced1f1974cef437bcb7d6d3f83e993ba077f4ef"
+    },
+    {
+      "file": "runnerPrevious-request.json",
+      "bytes": 322,
+      "sha256": "dd24bb786fd2af326f02545aef98a2b5d362a1352c4232167e5088d5a7ac92e3"
+    },
+    {
+      "file": "runnerPrevious-parity.json",
+      "bytes": 329,
+      "sha256": "0d32da8a6149a083902dfeae54aa2395af0be145c9d352a836f9b998d168ff42"
+    },
+    {
+      "file": "judgeFixtureFailure-run.json",
+      "bytes": 12896,
+      "sha256": "5e53be65d3681e1ea8da2a4f7402b237d73e558bdca02981aa9bb872235a61cb"
+    },
+    {
+      "file": "judgeFixtureFailure-job.json",
+      "bytes": 5738,
+      "sha256": "4f57a4db83fd978e3e3f160127dd110b3d9d16de442a4b3da6b52ac428f05ae4"
+    },
+    {
+      "file": "judgeFixtureFailure.log",
+      "bytes": 168695,
+      "sha256": "856d34de7e14d47d683d1b102d727aa08f82e19e5048170de7798a35ad6767fc"
+    },
+    {
+      "file": "judgeFixtureFailure-request.json",
+      "bytes": 297,
+      "sha256": "ebf9b5bf4c5a26ab71e285fecd4779c0a8d1cc82dedb98c639b6b709bd8ef19b"
+    },
+    {
+      "file": "judgeFixtureFailure-parity.json",
+      "bytes": 329,
+      "sha256": "00cd6661a22be5ba3fd5a31b250625b79c91106c8b61e75c5863cfad5350fea1"
+    },
+    {
+      "file": "judgePrevious-run.json",
+      "bytes": 12896,
+      "sha256": "05a5de8a8ba215cfb11fc84f1b02bb1b630463fc1390ca07a84a92dbffa57d8e"
+    },
+    {
+      "file": "judgePrevious-job.json",
+      "bytes": 5738,
+      "sha256": "421c2d641d693be560aab5f71f4ac2661208a578a2c8664a0342b9151e893be9"
+    },
+    {
+      "file": "judgePrevious.log",
+      "bytes": 69739,
+      "sha256": "244c818db2d9020294c4ed9fb81133776a9611eb1ab5c486f1cda85585f06685"
+    },
+    {
+      "file": "judgePrevious-request.json",
+      "bytes": 297,
+      "sha256": "ebf9b5bf4c5a26ab71e285fecd4779c0a8d1cc82dedb98c639b6b709bd8ef19b"
+    },
+    {
+      "file": "judgePrevious-parity.json",
+      "bytes": 329,
+      "sha256": "54cd9f53f40c9f8ecf0ef8410d00ec3127c369a973d28dc8b03e9fc03123e151"
+    },
+    {
+      "file": "runnerCurrent-run.json",
+      "bytes": 12935,
+      "sha256": "c2afb8c6cbb5422555f64d5e184861681c4735126b617459614be1513e18516a"
+    },
+    {
+      "file": "runnerCurrent-job.json",
+      "bytes": 5738,
+      "sha256": "18e9a325eaecc7da6fe74d926c0de1e75518e4a67b5a7ed1306c7aedee2d3208"
+    },
+    {
+      "file": "runnerCurrent.log",
+      "bytes": 79999,
+      "sha256": "a538b9f7735a9c63b5f8831e5cede21390314864b2235b901798c1796f992fce"
+    },
+    {
+      "file": "runnerCurrent-request.json",
+      "bytes": 322,
+      "sha256": "dd24bb786fd2af326f02545aef98a2b5d362a1352c4232167e5088d5a7ac92e3"
+    },
+    {
+      "file": "runnerCurrent-parity.json",
+      "bytes": 329,
+      "sha256": "3ab874472a58d5b70dbcd1515a1f470582d1c33a4945e90483de8c3f61735716"
+    },
+    {
+      "file": "judgeCurrent-run.json",
+      "bytes": 12896,
+      "sha256": "ec5f8d0ac07c741b5c973a0c9b6901df282989e5d679b5619b7a637cb59526a6"
+    },
+    {
+      "file": "judgeCurrent-job.json",
+      "bytes": 5738,
+      "sha256": "c7657be5c8659e4c9356a1c1984b64c641d69257bfde0e7403d769f4712c7b64"
+    },
+    {
+      "file": "judgeCurrent.log",
+      "bytes": 69785,
+      "sha256": "0e60f45e8a8a78d9dfcac2a10f7dff278ade32e1652bec8d3d20005ed3edaab3"
+    },
+    {
+      "file": "judgeCurrent-request.json",
+      "bytes": 297,
+      "sha256": "ebf9b5bf4c5a26ab71e285fecd4779c0a8d1cc82dedb98c639b6b709bd8ef19b"
+    },
+    {
+      "file": "judgeCurrent-parity.json",
+      "bytes": 329,
+      "sha256": "ba7d3721337e33b883b0a4c9e178be2d77d756e9cbaccee586adc4ac89bb13ea"
+    },
+    {
+      "file": "combined-receipt.json",
+      "bytes": 8748,
+      "sha256": "680f8f73185d062ced38820dd6ba9c684ee6379a781423ca350356d37fc0bc44"
+    },
+    {
+      "file": "combined-typecheck.log",
+      "bytes": 16,
+      "sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87"
+    },
+    {
+      "file": "combined-guards.log",
+      "bytes": 154,
+      "sha256": "e505e600d4fa2863e55896fd9042889e62fa8355a344b30dfbc94bc914e7d542"
+    },
+    {
+      "file": "combinedHistory-receipt.json",
+      "bytes": 8260,
+      "sha256": "7d656646ae5875ad1bac300c9fb05f73b976be714b4434c9315f4080a6aeb2b2"
+    },
+    {
+      "file": "combinedHistory-typecheck.log",
+      "bytes": 982,
+      "sha256": "54fbb0ebeed323ebe0ec96ce2672e320e004b9f1884a3194946e95427bf1656b"
+    },
+    {
+      "file": "combinedHistory-guards.log",
+      "bytes": 154,
+      "sha256": "e505e600d4fa2863e55896fd9042889e62fa8355a344b30dfbc94bc914e7d542"
+    },
+    {
+      "file": "judge-route-adoption-v9-final.md",
+      "bytes": 12710,
+      "sha256": "62af09556f114c22056ec5369951ca8e4325d091499c3b1931b51f3bd52af18d"
+    }
+  ],
+  "judgeRouteAdoptionFile": "judge-route-adoption-v9-final.md"
+}
