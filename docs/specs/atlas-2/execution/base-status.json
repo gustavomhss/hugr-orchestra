@@ -4,10 +4,11 @@
   "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
   "baseCommit": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
   "repository": "gustavomhss/hugr-orchestra",
-  "date": "2026-12-01",
-  "scope": "Execução de BASE; contrato R1 imutável. Estados observados por leitura de código não são resultados de teste.",
-  "status": "IN_PROGRESS",
-  "reviewStatus": "PARTIAL_ACCEPTANCE",
+  "date": "2026-11-30",
+  "scope": "Execução finita de BASE aceita em B01–B08, nos limites de cada recibo. Contrato R1 imutável; a campanha completa de Atlas 2.0 e os WPs dependentes continuam pendentes.",
+  "inventoryScope": "Portas, status e verification de routes/actions descrevem o código de partida b93b5163afa98296b3682cbdac7159d5cd2df70c. remaining_work distingue a fatia BASE já implementada das obrigações restantes; não concede aceite integral aos WPs futuros.",
+  "status": "PASS",
+  "reviewStatus": "ACCEPTED_BASE",
   "ciRuns": [
     {
       "name": "app-regressions",
@@ -147,71 +148,169 @@
       "name": "full-suite-requalification",
       "runId": 46547155474,
       "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46547155474",
-      "status": "IN_PROGRESS",
+      "status": "FAIL",
       "failuresUnderRequalification": [
-        "governed-key rename",
+        "governed-key rename on Linux and Windows",
         "artifact acquisition HTTP 618",
-        "baseline TypeScript narrowing comparison"
+        "standalone Atlas TypeScript narrowing",
+        "historical versus current boundary inventory on Linux and Windows",
+        "new Explorer file size gate"
       ],
-      "limit": "Estado no corte do recibo Browser4; três falhas em requalificação. Nenhum PASS da suíte ou de BASE."
+      "limit": "Suíte histórica concluída com sete jobs falhos, agrupados em cinco causas. Resultados posteriores são requalificações identificadas; não alteram a conclusão desse run.",
+      "codeCommit": "44bf5d4a588e43aaa413bb4fc7b9e7f597d8f66b",
+      "jobCounts": {
+        "success": 91,
+        "failure": 7,
+        "total": 98
+      },
+      "evidence": "evidence/qualification.json"
+    },
+    {
+      "name": "browser5-native-capture-and-layout",
+      "runId": 46550378329,
+      "jobId": 142311869763,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46550378329/job/142311869763",
+      "codeCommit": "270aba42b96295e46b47143cc329df74ae242d7e",
+      "ciCommit": "5e0ae3b734b22d54d3cf65960bf570f1e20d9df8",
+      "status": "PASS",
+      "tests": {
+        "pass": 2,
+        "fail": 0
+      },
+      "artifactId": 15440094757,
+      "artifactSha256": "5527b26dc06c80fe5657ee542b1eb1b07edeb0fecffb4352c849287f0980b88e",
+      "completedPrimaryCaptures": 12,
+      "completedSupplementaryCaptures": 2,
+      "visualReview": "PASS_CAPTURED_SLICE",
+      "evidence": "evidence/browser5-capture.json",
+      "layoutEvidence": "evidence/layout-decision.json",
+      "limit": "Aceite visual e decisão de layout restritos ao snapshot capturado; não declara qualificação nativa/guards posterior nem PASS global de BASE."
+    },
+    {
+      "name": "core-requalification-linux-windows",
+      "runId": 46550377094,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46550377094",
+      "codeCommit": "270aba42b96295e46b47143cc329df74ae242d7e",
+      "ciCommit": "f98d88a92927d09bda1a5a7657f0518dc4961630",
+      "status": "PASS",
+      "evidence": "evidence/qualification.json"
+    },
+    {
+      "name": "native-boundary-planner-repository-requalification",
+      "runId": 46552501126,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46552501126",
+      "codeCommit": "ce8e530f8b12198c477a8f39c170823765190fe6",
+      "status": "FAIL",
+      "evidence": "evidence/qualification.json",
+      "jobCounts": {
+        "success": 88,
+        "skipped": 1,
+        "failure": 1,
+        "total": 90
+      },
+      "limit": "Native Atlas, boundary Linux/Windows e script Linux/Windows passaram. O job de gates falhou por fronteiras; a correção no produto 68242195 foi verificada pelo guard aplicado localmente e por testes/typechecks focados em CI, sem reclassificar esse run."
+    },
+    {
+      "name": "full-typecheck-historical",
+      "runId": 46547155510,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46547155510",
+      "codeCommit": "44bf5d4a588e43aaa413bb4fc7b9e7f597d8f66b",
+      "status": "PASS",
+      "evidence": "evidence/qualification.json"
+    },
+    {
+      "name": "public-atlas-boundary-import",
+      "runId": 46555882640,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46555882640",
+      "codeCommit": "68242195f8f411e70b02247a550315c215c4e6b7",
+      "ciCommit": "befec0223bfc959ec6c44f1b314ddf6fc93d4fc6",
+      "status": "PASS",
+      "tests": {
+        "pass": 1,
+        "fail": 0,
+        "expectations": 26
+      },
+      "evidence": "evidence/qualification.json"
+    },
+    {
+      "name": "cli-public-permission-bootstrap",
+      "runId": 46555902473,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46555902473",
+      "codeCommit": "68242195f8f411e70b02247a550315c215c4e6b7",
+      "ciCommit": "cea8f616aed2a673818d5d40d2a620fc27fd4ba7",
+      "status": "PASS",
+      "evidence": "evidence/qualification.json",
+      "tests": {
+        "linuxPass": 3,
+        "windowsPass": 3,
+        "fail": 0
+      }
+    },
+    {
+      "name": "core-cli-typecheck-current",
+      "runId": 46556046679,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46556046679",
+      "codeCommit": "68242195f8f411e70b02247a550315c215c4e6b7",
+      "status": "PASS",
+      "evidence": "evidence/qualification.json"
     }
   ],
   "captures": [
     {
       "file": "atlas-v2-explorer-1440-light.png",
-      "evidence": "BROWSER4-CAPTURE"
+      "evidence": "BROWSER5-CAPTURE"
     },
     {
       "file": "atlas-v2-ownership-document-1440-light.png",
-      "evidence": "BROWSER4-CAPTURE"
+      "evidence": "BROWSER5-CAPTURE"
     },
     {
       "file": "atlas-v2-read-answer-1440-light.png",
-      "evidence": "BROWSER4-CAPTURE"
+      "evidence": "BROWSER5-CAPTURE"
     },
     {
       "file": "atlas-v2-explorer-1440-dark.png",
-      "evidence": "BROWSER4-CAPTURE"
+      "evidence": "BROWSER5-CAPTURE"
     },
     {
       "file": "atlas-v2-ownership-document-1440-dark.png",
-      "evidence": "BROWSER4-CAPTURE"
+      "evidence": "BROWSER5-CAPTURE"
     },
     {
       "file": "atlas-v2-read-answer-1440-dark.png",
-      "evidence": "BROWSER4-CAPTURE"
+      "evidence": "BROWSER5-CAPTURE"
     },
     {
       "file": "atlas-v2-explorer-1024-light.png",
-      "evidence": "BROWSER4-CAPTURE"
+      "evidence": "BROWSER5-CAPTURE"
     },
     {
       "file": "atlas-v2-ownership-document-1024-light.png",
-      "evidence": "BROWSER4-CAPTURE"
+      "evidence": "BROWSER5-CAPTURE"
     },
     {
       "file": "atlas-v2-read-answer-1024-light.png",
-      "evidence": "BROWSER4-CAPTURE"
+      "evidence": "BROWSER5-CAPTURE"
     },
     {
       "file": "atlas-v2-explorer-1024-dark.png",
-      "evidence": "BROWSER4-CAPTURE"
+      "evidence": "BROWSER5-CAPTURE"
     },
     {
       "file": "atlas-v2-ownership-document-1024-dark.png",
-      "evidence": "BROWSER4-CAPTURE"
+      "evidence": "BROWSER5-CAPTURE"
     },
     {
       "file": "atlas-v2-read-answer-1024-dark.png",
-      "evidence": "BROWSER4-CAPTURE"
+      "evidence": "BROWSER5-CAPTURE"
     },
     {
       "file": "atlas-v2-fact-detail-1440-light.png",
-      "evidence": "BROWSER4-CAPTURE"
+      "evidence": "BROWSER5-CAPTURE"
     },
     {
       "file": "atlas-v2-source-reference-1440-light.png",
-      "evidence": "BROWSER4-CAPTURE"
+      "evidence": "BROWSER5-CAPTURE"
     }
   ],
   "runtimeEvidence": [
@@ -237,7 +336,25 @@
       "id": "BROWSER4-CAPTURE",
       "path": "evidence/browser4-capture.json",
       "kind": "native-browser-ci-and-independent-pixel-review",
-      "scope": "12 referências e dois painéis; jornada de quatro variantes PASS, 40 observações e zero erros JS. Visual B08 requer nova captura da resposta; B06 permanece pendente."
+      "scope": "12 referências e dois painéis; jornada de quatro variantes PASS, 40 observações e zero erros JS. Naquele corte, B08 requeria nova captura da resposta e B06 permanecia pendente."
+    },
+    {
+      "id": "BROWSER5-CAPTURE",
+      "path": "evidence/browser5-capture.json",
+      "kind": "native-browser-ci-and-accepted-pixel-review",
+      "scope": "Quatro variantes, 14 imagens conferidas por SHA/dimensão, 40 observações, zero erros JS; revisão independente e root PASS no produto capturado."
+    },
+    {
+      "id": "LAYOUT-DECISION",
+      "path": "evidence/layout-decision.json",
+      "kind": "bounded-engine-comparison-and-coordination-decision",
+      "scope": "Mesmos oito objetos e oito relações; manter faixas/grade/rolagem. ELK viável, sem benefício suficiente nesta projeção rasa; tempos não comparáveis."
+    },
+    {
+      "id": "BASE-QUALIFICATION",
+      "path": "evidence/qualification.json",
+      "kind": "ci-requalification-and-static-review",
+      "scope": "Suítes e typechecks CI identificados por revisão; imports atuais requalificados. Gate de fronteiras corrigido PASS local. Falhas históricas e etapas não executadas permanecem explícitas; não há alegação de workflow completo verde no código corrente."
     }
   ],
   "profile": {
@@ -273,7 +390,7 @@
       ],
       "sourceAst": "TS/TSX/MTS/CTS",
       "knownUnconfiguredPresent": ["go", "rust"],
-      "qualification": "Configuração em código; execução de indexador ainda não demonstrada."
+      "qualification": "Inventário de configuração no checkout-base. scip-typescript 0.4.0 foi executado no corpus isolado de integração; a extração Python e a indexação completa do projeto de produção não foram demonstradas."
     },
     "sourcePresence": {
       "OWN-SNAPSHOT.json": false,
@@ -286,9 +403,10 @@
     },
     "dataModes": {
       "checkout": "Catálogo derivado de arquivos reais; ausência de fontes continua explícita.",
-      "integrationCorpus": "Planejado: cópia de arquivos reais, store isolado e portas nativas; não representa store do usuário ou produção."
+      "integrationCorpus": "Materializado em CI: onze arquivos reais copiados com caminhos e hashes, store isolado, índice e portas nativas. Browser5 comprova a jornada derivada; não representa store do usuário ou produção."
     },
-    "externalServices": "Nenhum provedor de linguagem necessário para a fatia determinística; mine/delegate dependem de modelo conectado quando executados."
+    "externalServices": "Nenhum provedor de linguagem necessário para a fatia determinística; mine/delegate dependem de modelo conectado quando executados.",
+    "observedAtCommit": "b93b5163afa98296b3682cbdac7159d5cd2df70c"
   },
   "baseGate": [
     {
@@ -369,11 +487,17 @@
     },
     {
       "id": "B06",
-      "status": "PENDING",
+      "status": "PASS",
       "owner": "Exploração",
-      "preparationStatus": "BASELINE_MEASURED_BUDGET_FIXED",
-      "evidence": ["BASELINE-CHECKOUT", "BROWSER4-CAPTURE"],
-      "remaining_work": "Corrigir cleanup do experimento após três chamadas ELK, concluir comparação e registrar decisão. As 40 observações da jornada foram recuperadas; não certificam p95."
+      "preparationStatus": "ACCEPTED_BOUNDED_LAYOUT_DECISION",
+      "evidence": ["BASELINE-CHECKOUT", "BROWSER4-CAPTURE", "LAYOUT-DECISION"],
+      "remaining_work": null,
+      "review": {
+        "reviewer": "/root",
+        "codeCommit": "270aba42b96295e46b47143cc329df74ae242d7e",
+        "ciCommit": "5e0ae3b734b22d54d3cf65960bf570f1e20d9df8",
+        "scope": "Baseline e orçamento fixados; comparação e escolha limitadas ao corpus/projeção 1440/light. Sem p95, estabilidade após edição ou generalização de escala."
+      }
     },
     {
       "id": "B07",
@@ -392,11 +516,19 @@
     },
     {
       "id": "B08",
-      "status": "PENDING",
+      "status": "PASS",
       "owner": "UX e exploração",
-      "preparationStatus": "AUTOMATED_JOURNEY_PASS_VISUAL_CHANGES_REQUIRED",
-      "evidence": ["SRC-CAPTURE-HARNESS", "BROWSER4-CAPTURE"],
-      "remaining_work": "Capturar o patch de Consultas com resultado em primeiro plano e primeiro fato/fonte visíveis; repetir revisão independente da matriz. Jornada automatizada completa não substitui o aceite visual."
+      "preparationStatus": "ACCEPTED_CAPTURED_SLICE",
+      "evidence": ["SRC-CAPTURE-HARNESS", "BROWSER4-CAPTURE", "BROWSER5-CAPTURE"],
+      "remaining_work": null,
+      "review": {
+        "reviewer": "/root/atlas_experience",
+        "acceptedBy": "/root",
+        "codeCommit": "270aba42b96295e46b47143cc329df74ae242d7e",
+        "ciCommit": "5e0ae3b734b22d54d3cf65960bf570f1e20d9df8",
+        "imagesReviewed": 14,
+        "scope": "Jornada real e 14 PNGs 1440/1024 em claro/escuro; painéis suplementares em 1440/light. Aceite da fatia capturada, sem estender o SHA a mudanças posteriores."
+      }
     }
   ],
   "routes": [
@@ -418,7 +550,7 @@
       "destination": "Explorar: mapa, lista e hierarquia",
       "owner": "Exploração",
       "wp": "AT2-EXP-CATALOG",
-      "remaining_work": "Trocar catálogo derivado de fatos pelo catálogo estrutural e integrar projeções."
+      "remaining_work": "Catálogo estrutural independente de fatos já integrado na fatia BASE. Completar os demais requisitos de AT2-EXP-CATALOG; o WP não recebeu aceite integral."
     },
     {
       "id": "unit",
@@ -751,7 +883,7 @@
       "status": "IN_PROGRESS",
       "owner": "Catálogo",
       "wp": "AT2-EXP-CATALOG",
-      "remaining_work": "Integrar catálogo independente de fatos e finalidade rastreável."
+      "remaining_work": "A fatia BASE já usa catálogo independente de fatos e exibe finalidade somente a partir de definition não aposentada ancorada ao objeto, com sua fonte. Completar os demais requisitos de AT2-EXP-CATALOG, sem declarar curadoria geral ou o WP concluído."
     },
     {
       "id": "host-effects",
@@ -1001,7 +1133,7 @@
     }
   ],
   "visualProtocol": {
-    "status": "CHANGES_REQUIRED",
+    "status": "PASS_CAPTURED_SLICE",
     "surfaces": [
       "mapa com inspector e referência externa sustentada",
       "documento de ownership",
@@ -1029,12 +1161,13 @@
       "Validar teclado e foco; inspeção humana independente das imagens.",
       "Estado degradado real é evidência desse estado, não substitui a fatia B08 completa."
     ],
-    "evidence": ["BROWSER4-CAPTURE"],
+    "evidence": ["BROWSER5-CAPTURE"],
     "completedPrimaryCaptures": 12,
     "completedSupplementaryCaptures": 2,
     "reviewedCaptures": 14,
-    "blocker": "All four read-answer images show zero fact claims in the first 900px viewport: composer and result metadata consume the available height.",
-    "pendingPatch": "Result-first UI implemented: compact executed-query summary, Edit query, immutable prior-result identity, editor for changed input/loading/errors. Awaiting a new CI capture and independent pixel review."
+    "acceptedCodeCommit": "270aba42b96295e46b47143cc329df74ae242d7e",
+    "acceptedCiCommit": "5e0ae3b734b22d54d3cf65960bf570f1e20d9df8",
+    "closedFinding": "Browser4 escondia as afirmações abaixo do viewport inicial. Browser5 mostra o primeiro fato e fonte completos nas quatro respostas, com Editar consulta visível."
   },
   "findabilityProtocol": {
     "status": "ACCEPTED_PROTOCOL",
@@ -1111,7 +1244,7 @@
       "bun run test:ci app src/orchestra/chapters/atlas/v2/state.test.ts src/orchestra/chapters/atlas/v2/model.test.ts src/orchestra/chapters/atlas/atlas-controller.test.ts --os linux",
       "bun run test:ci app e2e/orchestra/atlas-v2-capture.spec.ts --runner playwright --config e2e/playwright.production.config.ts --os linux --env ORCHESTRA_CHANNEL=prod"
     ],
-    "captureSpecStatus": "AUTOMATED_JOURNEY_PASS; 12 referências e dois painéis recuperados, aceite visual pendente da hierarquia da resposta",
+    "captureSpecStatus": "PASS_CAPTURED_SLICE; 12 referências e dois painéis aceitos em Browser5, vinculados ao produto 270aba42b96295e46b47143cc329df74ae242d7e",
     "artifacts": "test-ci-evidence, packages/app-shell/e2e/test-results, packages/app-shell/e2e/playwright-report",
     "limitations": [
       "allowlist não aceita orchestra-screenshots/config nem *.visual.ts.",
@@ -1144,7 +1277,7 @@
       "shell": "mockOrchestraServer apenas para serviços não Atlas",
       "notProven": ["store de produção", "host HttpApi/auth/sessões", "publicação", "entrega ao agente"],
       "runtimeStatus": "NATIVE_INDEX_HTTP_AND_FOUR_VARIANT_JOURNEY_CONFIRMED",
-      "independentVisualReview": "CHANGES_REQUIRED_QUERY_RESULT_HIERARCHY",
+      "independentVisualReview": "PASS_CAPTURED_SLICE",
       "externalObject": "Confirmado em CI: agents.tsx → atlas/atlas-route.ts, extrator real e IDs nativos; cobertura parcial preservada."
     }
   },
@@ -1219,25 +1352,27 @@
     {
       "id": "SRC-READ-CANDIDATE",
       "kind": "uncommitted-source-inspection",
+      "temporalScope": "Inspeção histórica anterior às provas READ-IDENTITY e BROWSER5-CAPTURE.",
       "paths": [
         "modules/atlas/packages/adapter-io/src/surface/types-read.ts",
         "modules/atlas/packages/adapter-io/src/surface/read-manifest.ts",
         "modules/atlas/packages/adapter-io/src/surface/read-catalog.ts",
         "packages/app-shell/src/orchestra/chapters/atlas/v2/model.ts"
       ],
-      "observation": "ReadManifest e catálogo estrutural implementados no candidato; integração e AT2-G01 aguardam CI.",
-      "notEvidenceOf": "Gate aprovado ou comportamento executado."
+      "observation": "Na inspeção inicial, ReadManifest e catálogo estrutural estavam implementados no candidato sem prova CI. A execução posterior está nos recibos READ-IDENTITY e BROWSER5-CAPTURE.",
+      "notEvidenceOf": "A inspeção de fonte isolada não comprova gate aprovado ou comportamento executado."
     },
     {
       "id": "SRC-CAPTURE-HARNESS",
-      "kind": "unexecuted-test-implementation",
+      "kind": "historical-test-implementation-inspection",
+      "temporalScope": "Inspeção da implementação antes dos runs de captura; não descreve o estado corrente do protocolo.",
       "paths": [
         "packages/app-shell/e2e/orchestra/atlas-v2-capture.spec.ts",
         "packages/app-shell/e2e/orchestra/atlas-v2-corpus.fixture.ts",
         "packages/app-shell/e2e/orchestra/atlas-v2-index.fixture.ts"
       ],
-      "observation": "Captura finita de 12 imagens, corpus derivado real com admissão nativa, retorno de contexto/teclado e manifesto com proveniência.",
-      "notEvidenceOf": "Screenshot existente, integração aprovada ou avaliação visual concluída."
+      "observation": "Implementação inicial ainda não executada de 12 capturas, corpus derivado real com admissão nativa, retorno de contexto/teclado e manifesto com proveniência. A execução e o aceite posteriores estão em BROWSER5-CAPTURE.",
+      "notEvidenceOf": "Esta inspeção isolada não comprova screenshots, integração aprovada ou avaliação visual; consultar os recibos de execução posteriores."
     },
     {
       "id": "BROWSER4-CAPTURE",
@@ -1245,9 +1380,42 @@
       "path": "evidence/browser4-capture.json",
       "codeCommit": "44bf5d4a588e43aaa413bb4fc7b9e7f597d8f66b",
       "observation": "Quatorze PNGs conferidos por digest e vistos. Mapa/ownership/painéis aprovados no recorte; resposta sem fato visível exige nova captura. BASE e B08 continuam pendentes."
+    },
+    {
+      "id": "BROWSER5-CAPTURE",
+      "kind": "verified-artifact-and-accepted-pixel-review",
+      "path": "evidence/browser5-capture.json",
+      "codeCommit": "270aba42b96295e46b47143cc329df74ae242d7e",
+      "observation": "14 PNGs conferidos por hash/dimensão e examinados. Primeira afirmação/fonte visível nas quatro Consultas; matriz aceita por revisão independente e root."
+    },
+    {
+      "id": "LAYOUT-DECISION",
+      "kind": "bounded-layout-experiment-decision",
+      "path": "evidence/layout-decision.json",
+      "codeCommit": "270aba42b96295e46b47143cc329df74ae242d7e",
+      "observation": "Root aceita manter faixas/grade/rolagem para a projeção medida. Oito objetos e oito relações sem omissões; clip atual e saída ELK inteira não permitem ranking direto por área/visibilidade ou velocidade."
     }
   ],
-  "reviewedCodeCommit": "44bf5d4a588e43aaa413bb4fc7b9e7f597d8f66b",
+  "reviewedCodeCommit": "68242195f8f411e70b02247a550315c215c4e6b7",
   "format_change": "none",
-  "format_change_scope": "A fatia BASE acrescenta projeções de leitura e estado de interface. Não introduz writer persistente do produto; o corpus de teste usa as portas e formatos nativos existentes."
+  "format_change_scope": "A fatia BASE acrescenta projeções de leitura e estado de interface. Não introduz writer persistente do produto; o corpus de teste usa as portas e formatos nativos existentes.",
+  "statusNote": "B01–B08 aceitos nos limites dos recibos e da cadeia de qualificação registrada. A campanha completa de Atlas 2.0 continua nos WPs dependentes. Browser5 permanece vinculado ao produto capturado; os runs históricos com falha e a classificação local do guard corrigido são preservados.",
+  "currentProductCommit": "68242195f8f411e70b02247a550315c215c4e6b7",
+  "acceptedAt": "2026-12-01T01:58:39.276911+00:00",
+  "acceptance": {
+    "gate": "AT2-BASE-GATE",
+    "acceptedBy": "/root",
+    "acceptedAt": "2026-12-01T01:58:39.276911+00:00",
+    "codeCommit": "68242195f8f411e70b02247a550315c215c4e6b7",
+    "evidence": [
+      "BASELINE-CHECKOUT",
+      "READ-IDENTITY",
+      "INTEGRATION-CORPUS",
+      "BROWSER5-CAPTURE",
+      "LAYOUT-DECISION",
+      "BASE-QUALIFICATION"
+    ],
+    "remainingCampaign": "EXPLORAR, CONHECER, INVESTIGAR, NARRAR, ORQUESTRAR e CONCLUIR mantêm suas obrigações no contrato R1.",
+    "ciBoundary": "O aceite usa os resultados efetivamente executados. Os runs históricos FAIL permanecem FAIL; o último guard de fronteiras é PASS local, não CI."
+  }
 }

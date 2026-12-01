@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "id": "LAYOUT-DECISION",
+  "recordedAt": "2026-12-01T01:19:03.806302+00:00",
+  "contract": "AT2-R1",
+  "ci": {
+    "runId": 46550378329,
+    "jobId": 142311869763,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46550378329/job/142311869763",
+    "productCommit": "270aba42b96295e46b47143cc329df74ae242d7e",
+    "ciCommit": "5e0ae3b734b22d54d3cf65960bf570f1e20d9df8",
+    "reportedSpecResult": {
+      "passed": 2,
+      "failed": 0
+    }
+  },
+  "artifact": {
+    "id": 15440094757,
+    "sha256": "5527b26dc06c80fe5657ee542b1eb1b07edeb0fecffb4352c849287f0980b88e"
+  },
+  "sources": {
+    "manifest": {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-layout--18ac5-with-ELK-production-channel-chromium/atlas-v2-layout-manifest.json",
+      "sha256": "a3a820717726cdd11d3130f0b539cce98d57ca72cfb150f6e8b57c1f304c7df2"
+    },
+    "receipt": {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-layout--18ac5-with-ELK-production-channel-chromium/atlas-v2-layout-receipt.json",
+      "sha256": "87c16d70107ee8565d537d86e45d6bc0dc77261ef48c6fc94e79777aa668b02f"
+    },
+    "input": {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-layout--18ac5-with-ELK-production-channel-chromium/atlas-v2-layout-input.json",
+      "sha256": "20ad003ce4f271830b81a3f78f745318985cbe135fe86704abdc736e4f1016a0"
+    },
+    "comparisonPng": {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-layout--18ac5-with-ELK-production-channel-chromium/atlas-v2-layout-comparison.png",
+      "sha256": "9251fd93751f6d28cdb31c0482f63095bc4f995ae78d78dfe466a224ad99cd6e"
+    },
+    "comparisonHtml": {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-layout--18ac5-with-ELK-production-channel-chromium/atlas-v2-layout-comparison.html",
+      "sha256": "bc45f1c5b372b6aee6ab39bc7fc02ff01fa9235884710d058968a8be90d33aff"
+    }
+  },
+  "binding": {
+    "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+    "selectedId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+    "manifestId": "df381acba26c8d22cab53ecac6428aab12a326df8a43bad7e4f9d7734280b192",
+    "sourceRevision": "9e600690621b3d0671e1e02e5ee15a4011295540",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "light"
+  },
+  "projection": {
+    "producer": "createWorkspaceModel(createAtlasModel(snapshot)).spatial(scope)",
+    "objectCount": 8,
+    "edgeCount": 8,
+    "edgeRelations": {
+      "depends-on": 1,
+      "contains": 7
+    },
+    "sameNativeObjectIdsInEverySample": true,
+    "omission": {
+      "current": [],
+      "elk": []
+    },
+    "containment": "Both alternatives represent contains edges by nesting cards inside the scope boundary",
+    "inputSha256": "20ad003ce4f271830b81a3f78f745318985cbe135fe86704abdc736e4f1016a0",
+    "modelSourceHashes": [
+      {
+        "path": "../../src/orchestra/chapters/atlas/atlas-model.ts",
+        "sha256": "5523c858316471091b65dbd8a813ee77a24410d7209a9163c6f0decc19aaea0d"
+      },
+      {
+        "path": "../../src/orchestra/chapters/atlas/atlas-wire.ts",
+        "sha256": "eaf6fd3fb23eb366d50257f4f47ac1275af7d38c39ed2b5da595d9cde0e50f7b"
+      },
+      {
+        "path": "../../src/orchestra/chapters/atlas/v2/model.ts",
+        "sha256": "f37dd31fc5daf915aada2fac8ef42939c790d863c20b2aef7515b707ad696ba1"
+      },
+      {
+        "path": "../../src/i18n/orchestra-chapters/atlas-workspace.ts",
+        "sha256": "885d8f0525492522194a1756348d20a8b9129f9387a28cd6c98efe542e715a02"
+      }
+    ]
+  },
+  "tool": {
+    "package": "elkjs",
+    "version": "0.12.0",
+    "entrypoint": "lib/main.js",
+    "workerMode": "package-default-without-workerUrl",
+    "loadedModules": [
+      {
+        "path": "lib/elk-api.js",
+        "sha256": "ccca46175c05bbd280b5de6c9853103711e52c666a101f145b717e345363e24d"
+      },
+      {
+        "path": "lib/elk-worker.min.js",
+        "sha256": "e4f5c51c6f2fd564bb64e52e81c4a85a316ef2f24f8b90e1db5eb886c765b030"
+      },
+      {
+        "path": "lib/main.js",
+        "sha256": "2e11f2611e1bc60bf3a15c267a0f128ecb5395cb348f733cbc44cefa341f4d44"
+      }
+    ]
+  },
+  "measurements": {
+    "current": {
+      "sampleCount": 3,
+      "geometryBasis": "unit-viewport-clipped",
+      "extent": {
+        "width": 777,
+        "height": 437,
+        "area": 339549
+      },
+      "visibleNodeCount": 7,
+      "overlapPairCount": 0,
+      "outsideScopeCount": 0,
+      "unitViewport": {
+        "selector": ".atv-lane-inside .atv-lane-nodes",
+        "clip": {
+          "x": 264.171875,
+          "y": 71.1875,
+          "width": 472,
+          "height": 295
+        },
+        "scrollTop": 31,
+        "scrollLeft": 0,
+        "scrollWidth": 472,
+        "scrollHeight": 407,
+        "clientWidth": 472,
+        "clientHeight": 295
+      },
+      "partiallyVisibleInternalCount": 2,
+      "captureEnvelopeMs": [23.22548900000038, 9.78337300000203, 11.625884000000951],
+      "identicalGeometryAcrossSamples": true,
+      "geometryDigest": "1d277f242f890190f9e279df7bbfcde614e6027e83a495985ff55dbc88aae2ff"
+    },
+    "elk": {
+      "sampleCount": 3,
+      "geometryBasis": "full-layout",
+      "extent": {
+        "width": 567.1875,
+        "height": 904.75,
+        "area": 513162.890625
+      },
+      "visibleNodeCount": 8,
+      "overlapPairCount": 0,
+      "outsideScopeCount": 0,
+      "layoutCallMs": [63.34843200000002, 10.230920999999995, 8.764882],
+      "identicalGeometryAcrossSamples": true,
+      "geometryDigest": "9a5a72c76cfa613405755bb4be4a1e65d22370086ead31b77384dbf187708557",
+      "options": {
+        "elk.algorithm": "layered",
+        "elk.direction": "RIGHT",
+        "elk.hierarchyHandling": "INCLUDE_CHILDREN",
+        "elk.edgeRouting": "ORTHOGONAL",
+        "elk.randomSeed": "1",
+        "elk.spacing.nodeNode": "24",
+        "elk.layered.spacing.nodeNodeBetweenLayers": "56",
+        "elk.padding": "[top=20,left=20,bottom=20,right=20]"
+      },
+      "preparedInputSha256": "997239c6b42ed5590dd4e2aae9feee01a36f4afd43b24f0b7823cefa953596e2"
+    },
+    "separateEnvelopesMs": {
+      "installation": 350.467714,
+      "productionModel": 7.983885000000015,
+      "nodeProcess": 177.23782000000006
+    }
+  },
+  "decision": {
+    "status": "ACCEPTED_FOR_DECLARED_PROJECTION",
+    "acceptedBy": "/root",
+    "selected": "current lanes, grid and internal scrolling",
+    "alternative": "ELK Layered 0.12.0 is viable but not selected for this shallow projection.",
+    "rationale": [
+      "Both alternatives retain the same eight native objects and eight relations without omissions.",
+      "The current presentation retains scope, consumer relationship and selection within its bounded reading frame.",
+      "The measured shallow projection does not demonstrate enough additional benefit to replace the current mechanism with ELK. This scoped product decision is not an automatic area or speed ranking."
+    ],
+    "rawDecisionRemains": "PENDING_REVIEW"
+  },
+  "limits": [
+    "One isolated real corpus, one scope and 1440/light; no generalization to larger or denser graphs.",
+    "Current geometry uses the actual clipped viewport and scroll offset; ELK shows full output. Visible counts and extents reflect different presentation conditions, not a ranking.",
+    "Visible means nonempty intersection: seven visible current cards include partially clipped cards and do not mean seven complete cards.",
+    "Current overlap/outside-scope metrics use clipped visible portions; off-viewport objects are not graph omissions.",
+    "DOM envelopes include Playwright transport; ELK layout calls exclude startup, graph cloning, module loading and JSON transport. These times are not comparable engine speeds.",
+    "Three unchanged DOM observations and three fixed-seed ELK calls show repeatability only, not p95 or stability after edits.",
+    "The simplified comparison complements B08; it does not assign global BASE acceptance."
+  ]
+}

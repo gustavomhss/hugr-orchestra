@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "id": "BROWSER5-CAPTURE",
+  "recordedAt": "2026-12-01T01:19:03.806302+00:00",
+  "contract": "AT2-R1",
+  "ci": {
+    "runId": 46550378329,
+    "jobId": 142311869763,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46550378329/job/142311869763",
+    "productCommit": "270aba42b96295e46b47143cc329df74ae242d7e",
+    "ciCommit": "5e0ae3b734b22d54d3cf65960bf570f1e20d9df8",
+    "reportedSpecResult": {
+      "passed": 2,
+      "failed": 0
+    }
+  },
+  "artifact": {
+    "id": 15440094757,
+    "sha256": "5527b26dc06c80fe5657ee542b1eb1b07edeb0fecffb4352c849287f0980b88e"
+  },
+  "manifest": {
+    "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c0707--reading-production-channel-chromium/atlas-v2-capture-manifest.json",
+    "sha256": "07b233218daaedf8223b64b120a3befba18954ef7ac3c9823642e3a3713a2649"
+  },
+  "integrity": {
+    "zipDigest": "PASS",
+    "manifestMatchesZip": "PASS",
+    "pngDigestsVerified": 14,
+    "pngDimensionsVerified": 14,
+    "method": "PNG IHDR dimensions compared to each manifest viewport. Supplementary entries have no viewport field: their manifest filename is matched to the corresponding primary width/theme. Every recovered file SHA-256 matches its ZIP entry."
+  },
+  "observed": {
+    "automatedCapture": "PASS",
+    "primaryCaptures": 12,
+    "supplementaryCaptures": 2,
+    "sourceJourneyCompletedVariants": [
+      {
+        "width": 1440,
+        "theme": "light"
+      },
+      {
+        "width": 1440,
+        "theme": "dark"
+      },
+      {
+        "width": 1024,
+        "theme": "light"
+      },
+      {
+        "width": 1024,
+        "theme": "dark"
+      }
+    ],
+    "sourceJourneyVariantCount": 4,
+    "interactionObservationCount": 40,
+    "browserErrorCount": 0,
+    "nativeHttpRequestCount": 16,
+    "readManifestId": "00469e65c461f450e2f831af4ad5636a285381f63e6b3823eb6ebd4c233c415f",
+    "runtime": {
+      "node": "v24.15.0",
+      "browser": "147.0.7727.15",
+      "bundle": "production"
+    }
+  },
+  "visualReview": {
+    "independent": {
+      "reviewer": "/root/atlas_experience",
+      "status": "PASS",
+      "imagesReviewed": 14
+    },
+    "coordination": {
+      "reviewer": "/root",
+      "status": "PASS",
+      "imagesReviewed": 14,
+      "source": "Explicit review reported after examining all 14 images."
+    },
+    "codeBinding": {
+      "productCommit": "270aba42b96295e46b47143cc329df74ae242d7e",
+      "ciCommit": "5e0ae3b734b22d54d3cf65960bf570f1e20d9df8"
+    },
+    "findings": [
+      "All four query results show the complete first claim and source path in the 900px viewport, with Edit query, coverage and revision visible.",
+      "All four maps retain the selected card, external consumer, supported relationship and inspector close control; counts disclose clipped scrollable objects.",
+      "All four ownership documents preserve hierarchy, unknown coverage and unavailable revision without a currentness claim.",
+      "The 1440/light fact and source panels preserve claim, native anchor, source identity and close control without fixed-control overlap."
+    ],
+    "blockingFindings": []
+  },
+  "rawEvidencePreserved": {
+    "manifestVisualReview": "PENDING",
+    "manifestBaseGate": "PENDING",
+    "note": "Review decisions recorded here do not mutate the raw manifest."
+  },
+  "scopeLimits": [
+    "Acceptance applies only to the captured product/CI pair and 14 images; a later mechanical refactor is not covered by relabeling this evidence.",
+    "Native isolated corpus derived from real checkout code, not a production store. Own has no bound read manifest; publication and delivery remain unverified.",
+    "Interaction envelopes include automation overhead and certify neither p95, paint time nor contrast ratios.",
+    "No global BASE or final native/guard qualification is assigned here."
+  ],
+  "captures": [
+    {
+      "file": "atlas-v2-explorer-1440-light.png",
+      "sha256": "2f829809a06e7ee93b93a699b8f9e2b7e3180a2064e6c4dcdf6aa923412ce4f1",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "dimensionBasis": "manifest viewport"
+    },
+    {
+      "file": "atlas-v2-ownership-document-1440-light.png",
+      "sha256": "12dde5457e3a02031484b199e39756258632de37acecab57e30aaa3e6ab216eb",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "dimensionBasis": "manifest viewport"
+    },
+    {
+      "file": "atlas-v2-read-answer-1440-light.png",
+      "sha256": "1d04d7797f66ac02e52d8c9d710591eccb988cd844e3920697ad6d2a8bd726d4",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "dimensionBasis": "manifest viewport"
+    },
+    {
+      "file": "atlas-v2-explorer-1440-dark.png",
+      "sha256": "2de32cd7e5e065b0a2d4cfffe36c0203df897182eea615b2a97e32cf65405f89",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "dimensionBasis": "manifest viewport"
+    },
+    {
+      "file": "atlas-v2-ownership-document-1440-dark.png",
+      "sha256": "6e36e2d388580aa18d91513c18d98c9afa1e7894de75b97bcea6629847c01e7c",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "dimensionBasis": "manifest viewport"
+    },
+    {
+      "file": "atlas-v2-read-answer-1440-dark.png",
+      "sha256": "b138674d20c71b85ba95fa6d0a48d7c38cb18bb87dfdc54caa319b2dfd30ab9c",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "dimensionBasis": "manifest viewport"
+    },
+    {
+      "file": "atlas-v2-explorer-1024-light.png",
+      "sha256": "bd9669e2cc9aadb842bdccf54218c5d54865fa9a01fad74925ef571c505d74a1",
+      "viewport": {
+        "width": 1024,
+        "height": 900
+      },
+      "theme": "light",
+      "dimensionBasis": "manifest viewport"
+    },
+    {
+      "file": "atlas-v2-ownership-document-1024-light.png",
+      "sha256": "f122c3e5c267251aa8b65e50f513e5941107e87c5e573a96c37b0f291b3a055b",
+      "viewport": {
+        "width": 1024,
+        "height": 900
+      },
+      "theme": "light",
+      "dimensionBasis": "manifest viewport"
+    },
+    {
+      "file": "atlas-v2-read-answer-1024-light.png",
+      "sha256": "424bf2797997e6294f8edd6447cfd6866dddcb4d51c0686a35064bb0d1198a71",
+      "viewport": {
+        "width": 1024,
+        "height": 900
+      },
+      "theme": "light",
+      "dimensionBasis": "manifest viewport"
+    },
+    {
+      "file": "atlas-v2-explorer-1024-dark.png",
+      "sha256": "7b4f9b8ef2a05463d7b0e8c373564b26c4ea2b54f5467b022a5a77bf897ca317",
+      "viewport": {
+        "width": 1024,
+        "height": 900
+      },
+      "theme": "dark",
+      "dimensionBasis": "manifest viewport"
+    },
+    {
+      "file": "atlas-v2-ownership-document-1024-dark.png",
+      "sha256": "5257d63e66b0e9f4180d6b3fd2a66ca49650bd5e42d634e14c2471b3aef9b9b0",
+      "viewport": {
+        "width": 1024,
+        "height": 900
+      },
+      "theme": "dark",
+      "dimensionBasis": "manifest viewport"
+    },
+    {
+      "file": "atlas-v2-read-answer-1024-dark.png",
+      "sha256": "184b5adfb7b1756e7d04b8c65779fdb1e0cd10a00ec214e8fa272e492f4e0b11",
+      "viewport": {
+        "width": 1024,
+        "height": 900
+      },
+      "theme": "dark",
+      "dimensionBasis": "manifest viewport"
+    },
+    {
+      "file": "atlas-v2-fact-detail-1440-light.png",
+      "sha256": "8280df9638eefdaabdf97328128e0f3713d447cc931fb1d6629df75d15d999dd",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "dimensionBasis": "manifest panel filename matched to primary viewport; panel entry has no viewport field"
+    },
+    {
+      "file": "atlas-v2-source-reference-1440-light.png",
+      "sha256": "aaa622ae742c7e190872661277d7333cf0fea6e17ed5b7d2e61bb0088292f3b3",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "dimensionBasis": "manifest panel filename matched to primary viewport; panel entry has no viewport field"
+    }
+  ]
+}
