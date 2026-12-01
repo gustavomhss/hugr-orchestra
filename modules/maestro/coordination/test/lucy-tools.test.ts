@@ -13,16 +13,24 @@ import { Location } from "@orchestra/core/location"
 import { PermissionV2 } from "@orchestra/core/permission"
 import { Project } from "@orchestra/core/project"
 import { ProjectTable } from "@orchestra/core/project/sql"
+import { AppProcess } from "@orchestra/core/process"
+import { ReviewCatalog } from "@orchestra/core/review/catalog"
 import { ReviewSeatTools } from "@orchestra/core/review/seat-tools"
 import { ReviewTools } from "@orchestra/core/review/tools"
+import { ReviewProbe } from "@orchestra/core/review-toolkit/probe"
+import { ReviewScratch } from "@orchestra/core/review-toolkit/scratch-copy"
 import { AbsolutePath } from "@orchestra/core/schema"
 import { SessionMessage } from "@orchestra/core/session/message"
 import { SessionSchema } from "@orchestra/core/session/schema"
 import { SessionTable } from "@orchestra/core/session/sql"
 import { ToolRegistry } from "@orchestra/core/tool/registry"
 import { ToolOutputStore } from "@orchestra/core/tool-output-store"
+import { expectSpawn } from "@orchestra/core/test/fixture/omni-expect"
+import { git } from "@orchestra/core/test/fixture/git"
 import { Seats } from "@orchestra/maestro/seats"
 import { nativeProfiles } from "../src/roster"
+import { ReviewBindingV2 } from "../src/v2/tools/review-binding"
+import { ReviewChecksV2 } from "../src/v2/workflow/review-checks"
 
 // Import evaluates roster.ts, which builds native profiles immediately. A throw there fails this file before any test.
 if (nativeProfiles.lucy.atlas_context !== "allow") throw new Error("roster profiles did not initialize")
@@ -211,3 +219,127 @@ test("a bound review Session pages only its own lens, never runs the analyzer, a
       })
     }),
   ))
+
+test("quote-only verifiers get read-and-cite guidance without executable probe authority", () =>
+  run(Effect.gen(function* () {
+    const directory = yield* setup
+    const quote = { candidate: "c1", option: "quote", target: { hunk: { path: "a.ts", startLine: 1, endLine: 1 } } }
+    expect(yield* settle("jimmy", "review_probe", quote)).toEqual({ type: "error", value: "review_probe runs only as the review seat" })
+    expect(yield* settle("lucy", "review_probe", quote)).toEqual({ type: "error", value: "review_probe runs only inside a review" })
+    const ledger = ReviewProbe.ledger()
+    const binding = yield* ReviewBindingV2.reviewBinding({
+      worktree: directory, diff: "", cache: "quote-admission", lenses: [], ledger,
+      copies: Effect.die(new Error("a quote-only verifier must not acquire executable probe copies")),
+    })({ sessionID, retained: "review:retained", role: "verifier", offered: { c1: ["quote"] }, cap: 1 })
+    expect(binding.probe).toBeUndefined()
+    expect(binding.probeUnavailable).toBeUndefined()
+    yield* ReviewTools.bind(sessionID, binding)
+    expect(yield* settle("lucy", "review_probe", quote)).toEqual({
+      type: "error",
+      value: "review_probe accepts executable probe: options. For quote, read the source and cite it in the verifier return.",
+    })
+    expect(yield* settle("lucy", "review_probe", probe)).toEqual({ type: "error", value: "review_probe runs only in a verifier Session" })
+    expect(ledger.runs.size).toBe(0)
+    expect(ledger.attempts.size).toBe(0)
+    expect(ledger.observed).toEqual([])
+  })))
+
+test("malformed probe targets are Tool errors without observations; real acquisition unavailability still blocks every receipt", () =>
+  run(Effect.gen(function* () {
+    expectSpawn(import.meta.path)
+    const directory = yield* setup
+    yield* Effect.promise(async () => {
+      await git(directory, "init", "-q")
+      await git(directory, "config", "user.email", "probe@example.com")
+      await git(directory, "config", "user.name", "Probe")
+      await fs.writeFile(path.join(directory, "package.json"), "{}\n")
+      await fs.writeFile(path.join(directory, "a.test.ts"), 'import { test } from "bun:test"\ntest("probe", () => {})\n')
+      await git(directory, "add", ".")
+      await git(directory, "commit", "-q", "-m", "probe admission fixture")
+    })
+    const head = yield* ReviewScratch.create({ worktree: directory, revision: "HEAD" }).pipe(
+      Effect.provide(LayerNode.compile(LayerNode.group([AppProcess.node]))),
+    )
+    const ledger = ReviewProbe.ledger()
+    const observed: ReviewProbe.Observed[][] = []
+    const retained: { readonly uri: string; readonly text: string }[] = []
+    const permit: string[] = []
+    yield* ReviewTools.bind(sessionID, {
+      repository: directory,
+      probe: {
+        reviewID: "probe-admission", head, base: head, offered: { c1: [...ReviewProbe.BUILT] }, cap: 1,
+        hunks: [], ledger, observe: (items) => { observed.push([...items]) }, timeoutSeconds: 60, queueSeconds: 0,
+      },
+      retain: (artifact) => Effect.sync(() => { retained.push(artifact) }),
+    })
+    const script = { script: { language: "py", text: "print('a script is not a test target')" } }
+    const malformed = [
+      { option: "probe:regress", target: script, message: "target.test" },
+      { option: "probe:test", target: script, message: "target.test" },
+      { option: "probe:race", target: {}, message: "target.test" },
+      { option: "probe:property", target: {}, message: "target.property" },
+      { option: "probe:interleave", target: {}, message: "target.interleave" },
+      { option: "probe:mutants", target: {}, message: "target.mutants" },
+      { option: "probe:script", target: {}, message: "target.script" },
+      { option: "probe:script", target: { script: { language: "sh", text: "exit 0" } }, message: "target.script.language to ts, js or py" },
+    ]
+    for (const input of malformed) {
+      const refused = yield* settle("lucy", "review_probe", { candidate: "c1", option: input.option, target: input.target }).pipe(
+        Effect.provideService(ReviewProbe.ObservePermit, (event) => { permit.push(event) }),
+      )
+      expect(refused.type).toBe("error")
+      if (refused.type !== "error") throw new Error("malformed probe was admitted")
+      expect(refused.value).toContain(input.option)
+      expect(refused.value).toContain(input.message)
+      expect(refused.value).toContain("this offered option")
+      expect(ledger.runs.size).toBe(0)
+      expect(ledger.attempts.size).toBe(0)
+      expect(ledger.observed).toEqual([])
+      expect(observed).toEqual([])
+      expect(retained).toEqual([])
+      expect(permit).toEqual([])
+    }
+    const facts = () => ReviewChecksV2.collect({
+      routing: {
+        version: "route-v1", catalog: "a".repeat(64), profile: { id: "code", source: "request" },
+        tier: { id: "standard", source: "risk", signals: [] }, overlays: [], languages: [], lenses: [], packs: [],
+        budget: { lensChildren: 0, samples: 1, verifiers: 0, itemsPerLens: 1, loadsPerSession: 1, candidatesPerChild: 1,
+          candidatesPerVerifier: 1, toolCallsPerSession: 1, probeAttempts: 1 },
+        deviations: [],
+      },
+      checks: [], catalog: ReviewCatalog.current, settings: undefined, probes: ledger.observed,
+    })
+    expect(facts()).toEqual({ checks: [], required: [], repository: [], blockers: [] })
+    // A corrected call reaches the real host semaphore, proving the malformed call consumed neither repeat nor cap.
+    expect(yield* ReviewProbe.acquireHostPermit(1)).toBe(true)
+    for (const option of ["probe:regress", "probe:test"]) {
+      const unavailable = yield* settle("lucy", "review_probe", { candidate: "c1", option, target: { test: { file: "a.test.ts" } } })
+      const observation = ledger.observed.at(-1)
+      if (!observation) throw new Error("real unavailable attempt was not observed")
+      expect(observation).toMatchObject({ candidate: "c1", option, result: { status: "not-run", reason: "busy", tree: head.digest } })
+      expect(unavailable).toEqual({ type: "text", value: JSON.stringify(observation.result) })
+      expect(observed.at(-1)).toEqual([observation])
+      expect(retained.at(-1)?.uri).toBe(observation.result.uri)
+      expect(ledger.runs.size).toBe(0)
+      expect(ledger.attempts.get("c1")).toBe(0)
+    }
+    expect(ledger.observed).toHaveLength(2)
+    expect(observed).toHaveLength(2)
+    expect(retained).toHaveLength(2)
+    const required = facts()
+    expect(required.checks).toHaveLength(2)
+    expect(required.required).toHaveLength(2)
+    expect(required.blockers).toHaveLength(2)
+    for (const observation of ledger.observed) {
+      const id = `probe:${observation.candidate}:${observation.option}:${observation.result.uri}`
+      const identity = JSON.stringify(["review-probe", observation.option, id])
+      expect(required.checks).toContainEqual({
+        id, pack: "review-probe", lane: observation.option, version: "review-v2", status: "check-unavailable",
+        reason: "busy", workspaceExecuted: false, accepted: false,
+      })
+      expect(required.required).toContain(identity)
+      expect(required.blockers).toContainEqual({ kind: "check-unavailable", reason: "busy", ref: identity })
+    }
+    for (const verdict of ["APPROVE", "FIX_FIRST", "REJECT"])
+      expect(() => ReviewChecksV2.authorize(verdict, required)).toThrow("checks-blocked")
+  })), 120_000)

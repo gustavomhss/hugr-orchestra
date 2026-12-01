@@ -183,17 +183,22 @@ export function tools(services: Services) {
     }),
     [names.probe]: Tool.make({
       description:
-        "Run one executable `probe:` option offered for a candidate in the review's scratch copy. For `quote`, read the cited source and return quote evidence. A probe takes the candidate, option and target: hunk, test, script, integer property, interleave scenario, or Rust mutants.",
+        "Run one executable `probe:` option offered for a candidate in the review's scratch copy. For `quote`, read the cited source and return quote evidence. `probe:test`, `probe:regress` and `probe:race` require `target.test`; `target.script` does not replace it. A probe takes the candidate, option and target: hunk, test, script, integer property, interleave scenario, or Rust mutants.",
       input: ReviewProbe.Input,
       output: Output,
       toModelOutput: ({ output }) => [{ type: "text", text: output.output }],
       execute: (input, context) =>
         Effect.gen(function* () {
           const binding = yield* bound(names.probe, context)
-          if (!binding.probe)
-            return yield* new Tool.Failure({ message: binding.probeUnavailable ?? "review_probe runs only in a verifier Session" })
           if (!input.option.startsWith("probe:"))
             return yield* new Tool.Failure({ message: "review_probe accepts executable probe: options. For quote, read the source and cite it in the verifier return." })
+          if (!binding.probe)
+            return yield* new Tool.Failure({ message: binding.probeUnavailable ?? "review_probe runs only in a verifier Session" })
+          const targetError = ReviewProbe.targetError(input)
+          if (targetError)
+            return yield* new Tool.Failure({ message: `review_probe ${input.option}: ${targetError}. ${targetError.startsWith("target-missing: ")
+              ? `Supply target.${targetError.slice("target-missing: ".length)} before retrying this offered option.`
+              : "Set target.script.language to ts, js or py before retrying this offered option."}` })
           const probed = yield* ReviewProbe.run(input, binding.probe).pipe(
             Effect.provideService(AppProcess.Service, services.processes),
             Effect.mapError((error) => new Tool.Failure({ message: "review_probe could not run", error })),
