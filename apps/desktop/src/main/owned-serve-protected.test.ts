@@ -85,7 +85,7 @@ for (const healthy of [true, false]) test.skipIf(!linux)(
         expect(await readiness).toBeUndefined()
         await until(() => serve?.openActivityStopQueryConfirmation() !== undefined && state.privateProbes === 1)
         expect(state.privateProbes).toBe(1)
-        expect(await serve.openActivityStopQueryConfirmation()?.isAvailable()).toBe(true)
+        expect(await serve.openActivityStopQueryConfirmation()?.isAvailable?.()).toBe(true)
         return
       }
       await until(() => state.checks >= 3)

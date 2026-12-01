@@ -1,5 +1,6 @@
 """Refuse control outputs that bypass Relay's static approval/check edges."""
 from dataclasses import replace
+from uuid import uuid4
 
 from langchain_core.runnables import RunnableLambda
 from langgraph.errors import ParentCommand
@@ -17,7 +18,13 @@ def guard_routes(builder, gates, error):
             "       Fix: route to a separate node and enter the gated node through its static edge."
         )
 
-    def commands(value, source):
+    def control_output(value, source):
+        # Root/scalar StateGraphs also accept a Send returned directly from a node.
+        # A list of Sends is state data here; only top-level Send has control semantics.
+        if isinstance(value, Send):
+            if source in gates or value.node in approved or value.node in reserved:
+                refuse(source, value.node)
+            return value
         for item in value if isinstance(value, (list, tuple)) else [value]:
             if not isinstance(item, Command):
                 continue
@@ -39,11 +46,11 @@ def guard_routes(builder, gates, error):
 
     # Capture only the author's nodes and branches, before Relay adds its own trusted routes.
     for node, spec in list(builder.nodes.items()):
-        check = lambda value, source=node: commands(value, source)
+        check = lambda value, source=node: control_output(value, source)
         builder.nodes[node] = replace(spec, runnable=_guarded(spec.runnable, check, check))
     for source, branches in builder.branches.items():
         for name, branch in list(branches.items()):
-            check = lambda value, source=source: commands(value, source)
+            check = lambda value, source=source: control_output(value, source)
             branches[name] = branch._replace(path=_guarded(branch.path, branch_check(source, branch.ends), check))
 
 
@@ -64,4 +71,10 @@ def _guarded(runnable, check, command_check):
             command_check(command.args[0])
             raise
 
-    return RunnableLambda(invoke, afunc=ainvoke, name=runnable.get_name())
+    guarded = RunnableLambda(invoke, afunc=ainvoke, name=runnable.get_name())
+    # LangGraph namespaces cached writes by these attributes. A plain RunnableLambda falls
+    # back to a shared "__dynamic__" identity, replaying another graph's writes without guards.
+    # Keep cache hits within this installation, never across different gate policies/graphs.
+    guarded.__module__ = __name__
+    guarded.__qualname__ = f"guarded_{uuid4().hex}"
+    return guarded

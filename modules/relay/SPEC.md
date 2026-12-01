@@ -433,11 +433,16 @@ prove that the branch avoids the protected node. Declared disjoint routes throug
 node remain supported, and check-only graphs retain unbounded incoming routes. This graph-shape guard
 is complemented by runtime validation of the author's actual node/branch control outputs. Direct
 `Send`/`Command` destinations cannot enter approval-gated or internal Relay nodes; routing `Command`
-outputs from gated nodes cannot bypass their checks. Whole packets, including parent commands from
+or top-level `Send` outputs from gated nodes cannot bypass their checks. Whole packets, including parent commands from
 nested graphs, are refused before scheduling their destinations. This does not roll back effects of
 the router that produced the packet. Original sync/async invocation, config/context, declared bridges
 and Relay's own approval/retry routes are preserved. These guards are not authenticated approval
 enforcement for native workflows or the ARM/CLI drivers.
+
+Guard installations have distinct cache identities: cached routing writes cannot cross from another
+graph or gate policy. Within one guarded graph, original cache keys and TTLs still apply and cached
+routes through static bridges still reach approval for every new thread. Reconstructing a guarded
+graph uses a new cache namespace.
 
 Orchestra's installed Workflows and Hooks screens use the native Server `HttpApi` through
 `packages/app/src/orchestra/relay/client.ts` and the generated Client. The Protocol groups in
