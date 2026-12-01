@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "repository": "gustavomhss/hugr-orchestra",
+  "recorded_on": "2026-12-01",
+  "timezone": "America/Sao_Paulo",
+  "purpose": "Correct the evidence-recovery error that described G3's three Windows portability assertions as unrequalified in PR #1797.",
+  "observed_dev": {
+    "sha": "a3ad9b80e5797d62729a4b4a59274d17b331b184",
+    "tree": "da008dfbc7cbc1ec1e81c8f0eb0a0143032d860a"
+  },
+  "disposition": {
+    "g3_historical_portability": "qualified",
+    "new_product_defect_demonstrated": false,
+    "new_runtime_dispatches": 0,
+    "new_windows_or_macos_dispatches": 0,
+    "original_65_findings_reopened": false,
+    "six_pr1797_followups_reopened": false,
+    "historical_cassandra_cause": "UNKNOWN",
+    "historical_desktop_causes": "UNKNOWN"
+  },
+  "correction": {
+    "superseded_receipt": "docs/audits/evidence/cold-review-followup-20261201.json",
+    "superseded_assessment": "The earlier review stopped at the 77-test focused run and missed the subsequent full qualification in PR #1653.",
+    "finding": "The three previously failing assertions have explicit nominal PASS lines in two subsequent 142-test Linux/Windows matrices. G3's historical portability gap was already closed.",
+    "corrective_pull_request": {
+      "number": 1653,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/pull/1653",
+      "source": "42791aace6197286532dc845b3a25a48e5d604dd",
+      "merge_commit": "aa36132e8e2c8f0fd14286816c3a98d8aef96759"
+    },
+    "existing_changes": [
+      "Both checked-in header fixture trees use text eol=lf through .gitattributes.",
+      "Write/removal expectations use node:path.join, preserving strict comparison with native output paths."
+    ]
+  },
+  "chronology": [
+    {
+      "role": "original failure",
+      "run_id": 46104772911,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46104772911",
+      "snapshot": "c11e9eb10db21abef453d1a5aedbb2d42cadb7e4",
+      "source": "7399b897107f50d0c703e5b7eddad5d2f5be1ecc",
+      "windows": {
+        "pass": 139,
+        "fail": 3
+      },
+      "linux": {
+        "pass": 142,
+        "fail": 0
+      }
+    },
+    {
+      "role": "intermediate focused selection",
+      "run_id": 46104921677,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46104921677",
+      "snapshot": "295dca233b407a9ea78801b572ecd90eb40747c0",
+      "source": "7399b897107f50d0c703e5b7eddad5d2f5be1ecc",
+      "windows": {
+        "pass": 77,
+        "fail": 0
+      },
+      "limit": "Only optional-payload, optional-query and generate were selected; the three failing portability assertions were not part of this run."
+    },
+    {
+      "role": "full qualification after the portability correction",
+      "run_id": 46105251754,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46105251754",
+      "attempt": 1,
+      "conclusion": "success",
+      "snapshot": "f43fc57aafd6ca8aea6f53789d0d45a0d11ef8d4",
+      "source": "42791aace6197286532dc845b3a25a48e5d604dd",
+      "tree": "c597e162c28ffb0fd028775840338050f8838bbf",
+      "windows": {
+        "job_id": 140856435107,
+        "pass": 142,
+        "fail": 0,
+        "assertions": 816,
+        "files": 8
+      },
+      "linux": {
+        "job_id": 140856435346,
+        "pass": 142,
+        "fail": 0,
+        "files": 8
+      }
+    },
+    {
+      "role": "full qualification after merge",
+      "run_id": 46105952997,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46105952997",
+      "attempt": 1,
+      "conclusion": "success",
+      "snapshot": "f51c71b2d3355ae4747a73b7331108d6ab4636d8",
+      "source": "aa36132e8e2c8f0fd14286816c3a98d8aef96759",
+      "tree": "0f3152f003bc69a5c8b0773f2c95184ccee83a55",
+      "windows": {
+        "job_id": 140858609285,
+        "pass": 142,
+        "fail": 0,
+        "assertions": 816,
+        "files": 8
+      },
+      "linux": {
+        "job_id": 140858609339,
+        "pass": 142,
+        "fail": 0,
+        "assertions": 816,
+        "files": 8
+      }
+    }
+  ],
+  "full_matrix_request": {
+    "package": "httpapi-codegen",
+    "packageSelector": "httpapi-codegen",
+    "directory": "tooling/httpapi-codegen",
+    "runner": "bun",
+    "args": [
+      "./test/optional-payload.test.ts",
+      "./test/optional-query.test.ts",
+      "./test/generate.test.ts",
+      "./test/default-headers.test.ts",
+      "./test/bounded-layout.test.ts",
+      "./test/capability-contract.test.ts",
+      "./test/layout.test.ts",
+      "./test/write.test.ts",
+      "--timeout",
+      "120000"
+    ],
+    "env": {}
+  },
+  "nominal_windows_cases": [
+    {
+      "case": "generated fixtures keep both factories and adapters covered by package typecheck",
+      "file": "tooling/httpapi-codegen/test/default-headers.test.ts",
+      "before_merge": {
+        "job_id": 140856435107,
+        "result": "pass",
+        "duration_ms": 64.55
+      },
+      "after_merge": {
+        "job_id": 140858609285,
+        "result": "pass",
+        "duration_ms": 101.04
+      }
+    },
+    {
+      "case": "HttpApiCodegen.write > writes compiled files beneath the output directory",
+      "file": "tooling/httpapi-codegen/test/write.test.ts",
+      "before_merge": {
+        "job_id": 140856435107,
+        "result": "pass",
+        "duration_ms": 2.83
+      },
+      "after_merge": {
+        "job_id": 140858609285,
+        "result": "pass",
+        "duration_ms": 4.66
+      }
+    },
+    {
+      "case": "HttpApiCodegen.write > removes only stale files owned by the previous manifest",
+      "file": "tooling/httpapi-codegen/test/write.test.ts",
+      "before_merge": {
+        "job_id": 140856435107,
+        "result": "pass",
+        "duration_ms": 1.08
+      },
+      "after_merge": {
+        "job_id": 140858609285,
+        "result": "pass",
+        "duration_ms": 1.78
+      }
+    }
+  ],
+  "source_identity": {
+    "directory": "tooling/httpapi-codegen",
+    "tree": "66abc0a54e03a0fccfb7ed41bf6d40e0e0f670d9",
+    "checked_refs": [
+      "42791aace6197286532dc845b3a25a48e5d604dd",
+      "f51c71b2d3355ae4747a73b7331108d6ab4636d8",
+      "a3ad9b80e5797d62729a4b4a59274d17b331b184"
+    ],
+    "identical_root_blobs": {
+      ".gitattributes": "c646b670d6c1dc4e834a823ee7fa086dba61cabc",
+      "bunfig.toml": "c506ff57c4bf3fa3a6bd3501b8ce2fc29122accb",
+      "tsconfig.json": "65fa6c7f31c11e2a1ff643ea263f97815c6bac5d"
+    },
+    "changed_root_blobs": {
+      "bun.lock": {
+        "qualified": "dfb1b3f3a05d1771b6160d1cc2577cc9a75d2e9d",
+        "observed": "a9866ecccc71bafaea2ef670bf7d17a2510516f5"
+      },
+      "package.json": {
+        "qualified": "59b01ce720d2fbc13ac27b0f93e444e4e7e42bd0",
+        "observed": "3f6df705a10c2d3ab91fd66f1e26d745da07ff96"
+      }
+    },
+    "limit": "Package tree identity includes source, tests, fixtures and package configuration. Root dependency/install state is not wholly identical; these existing runs close the historical gap, not a claim of fresh Windows execution of all current dev."
+  },
+  "planner": {
+    "source": "packages/script/src/test-plan.ts",
+    "test": "packages/script/test/test-plan.test.ts",
+    "current_selection": "The generator remains in Linux libs and excluded from Windows epic lanes.",
+    "change": "Correct only the obsolete POSIX-path explanation; retain the existing matrix selection and test expectations.",
+    "meaning": "Existing standalone native Windows qualification and the epic planner's selection are separate facts."
+  },
+  "change_scope": {
+    "runtime_code_changed": false,
+    "test_oracles_changed": false,
+    "runner_matrix_changed": false,
+    "changes": [
+      "Add this recovery receipt.",
+      "Correct the G3 limitation in the PR #1797 receipt while preserving its superseded statement as an erratum.",
+      "Append the recovered full qualifications to G3-candidate in the audit ledger.",
+      "Update the current remediation narrative and the planner comment."
+    ]
+  },
+  "validation": "JSON parsing, precise text replacement, source/blob comparisons, independent evidence review and automatic PR guards. No additional product runtime qualification is needed for this documentary correction."
+}
