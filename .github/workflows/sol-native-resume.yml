@@ -1,4 +1,5 @@
 name: SOL native review recovery host
+# Operational launch: replace the unstarted rerun request 46562689300; upload only to the new bound job.
 
 # This host restores a real private checkpoint. It never submits a prompt or approves a plan.
 on:
