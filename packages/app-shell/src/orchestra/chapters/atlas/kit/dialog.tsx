@@ -34,7 +34,7 @@ export function AtDialog(props: {
   }
   const deferred = { close: undefined as (() => void) | undefined }
   let dialog!: HTMLDialogElement
-  let guard: HTMLElement | undefined
+  let guard: HTMLHeadingElement | undefined
   const requestClose = (close: () => void) => {
     if (busy()) return setState("waiting", true)
     if (!dirty()) return close()

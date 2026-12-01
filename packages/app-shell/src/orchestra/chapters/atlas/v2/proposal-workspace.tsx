@@ -422,7 +422,7 @@ export function AtlasProposalWorkspace(props: {
         </p>
         <Btn label={language.t("orchestra.atlas.v2.retry")} onClick={() => void refreshOpened()} />
       </Show>
-      <Show when={selected() && document()}>
+      <Show when={selected() ? document() : undefined}>
         {(value) => (
           <>
             <header class="atn-flow-header">

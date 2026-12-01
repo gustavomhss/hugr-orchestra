@@ -1,5 +1,6 @@
 export const ATLAS_QUERY_COPY = {
-  "orchestra.atlas.query.verifyScope": "Choose a directory or file for native verification. Repository-wide verification is not supported by this oracle.",
+  "orchestra.atlas.query.verifyScope":
+    "Choose a directory or file for native verification. Repository-wide verification is not supported by this oracle.",
   "orchestra.atlas.query.workspace": "Query workspace",
   "orchestra.atlas.query.reading": "Query",
   "orchestra.atlas.query.savedList": "Saved investigations",
@@ -59,6 +60,8 @@ export const ATLAS_QUERY_COPY = {
 }
 
 export const ATLAS_QUERY_COPY_BR: Record<keyof typeof ATLAS_QUERY_COPY, string> = {
+  "orchestra.atlas.query.verifyScope":
+    "Escolha um diretório ou arquivo para a verificação nativa. Este verificador não aceita o repositório inteiro como escopo.",
   "orchestra.atlas.query.workspace": "Área de consultas",
   "orchestra.atlas.query.reading": "Consulta",
   "orchestra.atlas.query.savedList": "Investigações salvas",

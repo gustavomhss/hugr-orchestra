@@ -3,15 +3,12 @@ import { createStore } from "solid-js/store"
 import { useSDK } from "@/context/sdk"
 import { useLanguage } from "@/context/language"
 import { readFileContent } from "@/context/file/read"
-import type { AtlasSnapshot } from "../atlas-types"
+import type { AtlasReadManifest } from "@orchestra/schema/atlas-read"
 import { Icon } from "../kit/chips"
 import { Btn } from "../kit/controls"
 import type { AtlasSourceReference } from "./types"
 
-export function AtlasSourceInspector(props: {
-  source: AtlasSourceReference
-  manifest?: NonNullable<AtlasSnapshot["readManifest"]>
-}) {
+export function AtlasSourceInspector(props: { source: AtlasSourceReference; manifest?: AtlasReadManifest }) {
   const sdk = useSDK()
   const language = useLanguage()
   const source = () => props.source

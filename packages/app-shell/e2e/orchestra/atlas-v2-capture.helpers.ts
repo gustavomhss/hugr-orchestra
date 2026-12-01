@@ -22,7 +22,9 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
     "/api/model/default",
   ]
   const bootstrapFinished = new Set<string>()
-  const bootstrapPending = new Set<Request>()
+  const bootstrapPending = new Map<Request, number>()
+  let bootstrapGeneration = 0
+  let loadingMainDocument = false
   const bootstrapPath = (request: Request) => {
     const url = new URL(request.url())
     return bootstrapPaths.includes(url.pathname) && url.searchParams.get("location[directory]") === SYNTHETIC.directory
@@ -30,11 +32,19 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
       : undefined
   }
   page.on("request", (request) => {
-    if (bootstrapPath(request)) bootstrapPending.add(request)
+    if (request.isNavigationRequest() && request.frame() === page.mainFrame()) loadingMainDocument = true
+    if (bootstrapPath(request)) bootstrapPending.set(request, bootstrapGeneration)
+  })
+  page.on("framenavigated", (frame) => {
+    if (frame !== page.mainFrame() || !loadingMainDocument) return
+    loadingMainDocument = false
+    bootstrapGeneration++
+    bootstrapFinished.clear()
+    bootstrapPending.clear()
   })
   page.on("requestfinished", (request) => {
     const path = bootstrapPath(request)
-    if (path) bootstrapFinished.add(path)
+    if (path && bootstrapPending.get(request) === bootstrapGeneration) bootstrapFinished.add(path)
     bootstrapPending.delete(request)
   })
   page.on("requestfailed", (request) => bootstrapPending.delete(request))
@@ -56,7 +66,6 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
     await expect.poll(() => bootstrapPending.size).toBe(0)
   }
   async function go(view: AtlasViewId, query: Record<string, string> = {}, param = "") {
-    bootstrapFinished.clear()
     await page.goto(
       atlasHref(view, param, { experience: "2", scope: SYNTHETIC.scope, target: SYNTHETIC.scope, ...query }),
     )
@@ -160,6 +169,7 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
           humanFormativeEvidence: "EXTERNAL_PENDING",
           variant,
           provenance: fixture.provenance,
+          eventTransport: fixture.eventStream.snapshot(),
           captures,
           journeys,
           requests: fixture.requests,
@@ -173,6 +183,13 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
       ) + "\n",
     )
     await testInfo.attach("Atlas synthetic UI capture provenance", { path: file, contentType: "application/json" })
+    if (!completed && !page.isClosed()) {
+      // The fixture closes its page before stopping the persistent event stream.
+      // Retain the failed UI state before that teardown prevents runner screenshots.
+      const path = testInfo.outputPath("atlas-v2-synthetic-incomplete.png")
+      await page.screenshot({ path, fullPage: false, animations: "disabled" })
+      await testInfo.attach("Atlas incomplete synthetic journey", { path, contentType: "image/png" })
+    }
   }
   function healthy() {
     const covered = new Set(captures.map((capture) => capture.surface))

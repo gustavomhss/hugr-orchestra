@@ -5,12 +5,13 @@ import { useServerSDK } from "@/context/server-sdk"
 import { ServerConnection } from "@/context/server"
 import { sessionHref } from "@/utils/session-route"
 import type { AtlasHostPrepareInput } from "@orchestra/schema/atlas-host"
+import type { AtlasReadManifest } from "@orchestra/schema/atlas-read"
 import { useAtlas } from "../atlas-context"
 import { atlasHref } from "../atlas-route"
 import { Btn } from "../kit/controls"
 import { Icon } from "../kit/chips"
 import type { AtlasFact, AtlasModel } from "../atlas-model"
-import type { AtlasOutput, AtlasSnapshot } from "../atlas-types"
+import type { AtlasOutput } from "../atlas-types"
 import type { AtlasViewProps } from "../views"
 import { AtlasExplorer } from "./explorer"
 import { AtlasHomeWorkspace } from "./home-workspace"
@@ -181,7 +182,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
     sequence: 0,
     factModel: undefined as AtlasModel | undefined,
   }
-  const manifests = new Map<string, NonNullable<AtlasSnapshot["readManifest"]>>()
+  const manifests = new Map<string, AtlasReadManifest>()
   const focus = {
     opener: undefined as HTMLElement | undefined,
     heading: undefined as HTMLElement | undefined,
@@ -657,7 +658,6 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
                     <section class="atlas-v2">
                       <AtlasFactDetail
                         fact={fact()}
-                        model={props.model}
                         manifestId={current().manifest.manifestId}
                         onOpenSource={openSource}
                         onOpenFact={openFact}
@@ -747,7 +747,6 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
                       {(fact) => (
                         <AtlasFactDetail
                           fact={fact()}
-                          model={selectedFactModel()}
                           onOpenFact={openFact}
                           manifestId={props.route.query.factRead ?? current().manifest.manifestId}
                           onOpenSource={openSource}

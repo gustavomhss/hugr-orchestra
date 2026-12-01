@@ -475,7 +475,27 @@ for (const width of [1440, 1024, 390]) {
           h.healthy()
           completed = true
         } finally {
-          await h.finish(completed)
+          try {
+            await h.finish(completed)
+          } finally {
+            try {
+              await page.close()
+            } finally {
+              await fixture.dispose()
+              const eventTransport = fixture.eventStream.snapshot()
+              await testInfo.attach("Atlas synthetic event transport teardown", {
+                body: JSON.stringify(eventTransport, null, 2),
+                contentType: "application/json",
+              })
+              expect(eventTransport).toMatchObject({
+                closed: true,
+                active: 0,
+                sockets: 0,
+                heartbeats: 0,
+                listening: false,
+              })
+            }
+          }
         }
       })
     })

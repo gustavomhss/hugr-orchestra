@@ -6,6 +6,7 @@ import { openSurface } from "@orchestra/atlas-boundary/surface"
 import { AtlasFlowDocument, narrativeIssues } from "@orchestra/schema/atlas-narrative"
 import { Schema } from "effect"
 import { createAtlasModel } from "../atlas-model"
+import type { AtlasSnapshot } from "../atlas-types"
 import { atlasFlows } from "./flow-data"
 import { createWorkspaceModel } from "./model"
 
@@ -16,9 +17,11 @@ test("all four Orchestra guides bind sixteen steps to real native catalogue obje
   const checkout = resolve(import.meta.dir, "../../../../../../..")
   const snapshot = openSurface(checkout, { accessContextId: "atlas-ci-read-only-guides" }).snapshot()
   if (snapshot.state !== "ok") throw new Error("The actual checkout has no readable Atlas store for guide binding")
-  const workspace = createWorkspaceModel(createAtlasModel(snapshot), (key) => key)
+  // Exercise the JSON transport shape consumed by the client, whose arrays are mutable after parsing.
+  const wire: AtlasSnapshot = JSON.parse(JSON.stringify(snapshot))
+  const workspace = createWorkspaceModel(createAtlasModel(wire), (key) => key)
   if (!workspace) throw new Error("Native catalogue and read identity did not agree")
-  const guides = atlasFlows(workspace, (key) => key)
+  const guides = atlasFlows(workspace, (key) => String(key))
   expect(guides.map((guide) => guide.id)).toEqual([
     "fact-to-context",
     "code-to-review",

@@ -37,7 +37,9 @@ export function createExplorerMap(input: {
   let frame = 0
   let focusFrame = 0
   let previousSelection: string | undefined
+  let previousPresentation: "map" | "list" | undefined
   let pendingReveal: string | undefined
+  let revealGeometry: string | undefined
   let pendingRestore: ExplorerViewport | undefined
   let previousRelations: readonly ExplorerRelation[] | undefined
   let key = ""
@@ -74,6 +76,36 @@ export function createExplorerMap(input: {
     if (box.top < viewport.top) scroller.scrollTop -= viewport.top - box.top + 4
     else if (box.bottom > viewport.bottom) scroller.scrollTop += box.bottom - viewport.bottom + 4
     if (!view.contained) element.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" })
+  }
+
+  function finishMeasure() {
+    if (pendingReveal) {
+      const element = [...elements].find(([id, item]) => id.endsWith(`:${pendingReveal}`) && item.isConnected)?.[1]
+      const scroller = element?.closest<HTMLElement>(".atv-lane-nodes")
+      const viewport = scroller?.getBoundingClientRect()
+      const geometry =
+        element && viewport
+          ? JSON.stringify([
+              pendingReveal,
+              view.contained,
+              viewport.x,
+              viewport.y,
+              viewport.width,
+              viewport.height,
+              element.offsetHeight,
+            ])
+          : undefined
+      if (!geometry || geometry === revealGeometry) {
+        pendingReveal = undefined
+        revealGeometry = undefined
+      } else {
+        // Restoring a lane can reveal its scroll controls or a clipped-relation
+        // notice. Reframe once the resulting geometry has settled, then stop.
+        revealGeometry = geometry
+        schedule()
+      }
+    }
+    remember()
   }
 
   function measure() {
@@ -144,7 +176,6 @@ export function createExplorerMap(input: {
     }
     if (pendingReveal) {
       reveal(pendingReveal)
-      pendingReveal = undefined
     }
     const scroller = lanes.get("inside")
     if (scroller) {
@@ -163,7 +194,7 @@ export function createExplorerMap(input: {
     }
     if (!canvas?.isConnected) return
     if (input.presentation() !== "map") {
-      remember()
+      finishMeasure()
       return
     }
     for (const id of elements.keys()) if (id.startsWith("scope:")) elements.delete(id)
@@ -219,7 +250,7 @@ export function createExplorerMap(input: {
       "paths",
       paths.sort((a, b) => Number(b.selected) - Number(a.selected) || a.id.localeCompare(b.id)).slice(0, 64),
     )
-    remember()
+    finishMeasure()
   }
 
   function schedule() {
@@ -229,7 +260,10 @@ export function createExplorerMap(input: {
   }
 
   createEffect(() => {
-    const next = JSON.stringify([input.scope(), input.presentation(), input.revision()])
+    const presentation = input.presentation()
+    const changedPresentation = previousPresentation !== undefined && previousPresentation !== presentation
+    previousPresentation = presentation
+    const next = JSON.stringify([input.scope(), presentation, input.revision()])
     if (next === key) return
     key = next
     const retained = cache.get(key)
@@ -241,6 +275,7 @@ export function createExplorerMap(input: {
     input.onRestorePages(initial.pages)
     if (retained) input.onRestoreDetail(retained.detailLevel)
     pendingRestore = initial
+    if (changedPresentation) pendingReveal = input.selection()
     schedule()
   })
   createEffect(() => {

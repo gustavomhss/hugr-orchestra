@@ -115,7 +115,9 @@ test.each(["proven", "refuted", "abstain"] as const)("query preserves the captur
   expect(result.verdict).toEqual({ state: verdict, reason: `synthetic-${verdict}-reason`,
     oracle: "synthetic-port-oracle", target: "synthetic-symbol" })
   expect(result.manifest).toEqual(snapshot.readManifest)
-  expect(result.scope).toEqual(snapshot.catalog.nodes.find((node) => node.id === "src/core.ts"))
+  const expectedScope = snapshot.catalog.nodes.find((node) => node.id === "src/core.ts")
+  if (!expectedScope) throw new Error("Synthetic verification scope is missing from the captured catalogue")
+  expect(result.scope).toEqual(expectedScope)
   expect(result.sourceRefs).toContain(snapshot.readManifest.manifestId)
   expect(result.operation).toEqual(input.operation)
   expect(result.manifest.consistency.state).toBe("mixed")

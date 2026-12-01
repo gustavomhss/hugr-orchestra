@@ -1,4 +1,4 @@
-import { batch, createEffect, createMemo, For, onCleanup, Show, untrack } from "solid-js"
+import { batch, createEffect, createMemo, createUniqueId, For, onCleanup, Show, untrack } from "solid-js"
 import { createStore } from "solid-js/store"
 import type {
   AtlasHostExecuteInput,
@@ -33,6 +33,7 @@ export function AtlasHostPreparation(props: {
   operationId?: string
   onOpenSession: (id: string) => void
 }) {
+  const memberFieldId = createUniqueId()
   const language = useLanguage()
   const models = useModels()
   const sync = useSync()
@@ -305,9 +306,10 @@ export function AtlasHostPreparation(props: {
         </For>
       </ol>
       <Show when={props.input.kind === "context" && !state.draft}>
-        <label class="atv-field">
-          <span>{language.t("orchestra.atlas.host.member")}</span>
+        <div class="atv-field">
+          <label for={memberFieldId}>{language.t("orchestra.atlas.host.member")}</label>
           <select
+            id={memberFieldId}
             value={state.member}
             disabled={state.preparing}
             onChange={(event) => {
@@ -317,7 +319,7 @@ export function AtlasHostPreparation(props: {
           >
             <For each={MEMBERS}>{(member) => <option value={member}>{memberLabel(member)}</option>}</For>
           </select>
-        </label>
+        </div>
       </Show>
       <Show when={props.input.kind === "resume"}>
         <div class="ath-mode">

@@ -7,6 +7,7 @@ import { AtlasHostPrepareInput, AtlasHostExecuteInput, AtlasHostOperationResult 
 import { AtlasPromoteInput, AtlasPromoteResult } from "@orchestra/schema/atlas-screen"
 import { AtlasWorkspaceArtifact, AtlasWorkspaceLabel, AtlasWorkspaceSave } from "@orchestra/schema/atlas-workspace"
 import { mockOrchestraServer } from "../utils/mock-server"
+import { createPersistentEventStream } from "../performance/timeline/persistent-event-stream"
 import {
   SYNTHETIC,
   syntheticHealth,
@@ -128,6 +129,24 @@ export async function setupSyntheticAtlas(page: Page, theme: "light" | "dark") {
       }
     },
   })
+  // The generic shell mock ends its SSE body. Keep this fixture's actual HTTP stream
+  // open so EOF cannot manufacture server.connected refreshes during hard navigation.
+  const eventStream = await createPersistentEventStream()
+  const closeEvents = () => {
+    void eventStream.close().catch((error) => console.error("Atlas synthetic SSE cleanup failed", error))
+  }
+  page.once("close", closeEvents)
+  if (page.isClosed()) {
+    await eventStream.close()
+    throw new Error("Atlas synthetic page closed before event transport setup")
+  }
+  await page.route(
+    (url) => url.origin === origin && url.pathname === "/api/event",
+    (route) => {
+      const url = new URL(route.request().url())
+      return route.continue({ url: `${eventStream.origin}${url.pathname}${url.search}` })
+    },
+  )
   await page.route(`${origin}/api/atlas/**`, async (route) => {
     const url = new URL(route.request().url())
     const method = route.request().method()
@@ -294,6 +313,13 @@ export async function setupSyntheticAtlas(page: Page, theme: "light" | "dark") {
     { origin, directory, theme },
   )
   return {
+    eventStream,
+    async dispose() {
+      // The spec closes its page first and awaits this idempotent teardown. The
+      // page-close listener also owns cleanup if fixture setup or the test fails.
+      await eventStream.close()
+      page.off("close", closeEvents)
+    },
     requests,
     unexpected,
     files,
@@ -304,6 +330,7 @@ export async function setupSyntheticAtlas(page: Page, theme: "light" | "dark") {
       kind: "synthetic-ui-fixture",
       productionStore: false,
       nativeEvidence: false,
+      eventScaffold: "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
       declaration:
         "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
       snapshotDigest: hash(JSON.stringify(syntheticSnapshot)),
