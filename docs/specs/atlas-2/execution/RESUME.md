@@ -48,9 +48,28 @@ para executar o mesmo binário SCIP TypeScript resolvido pelo `Npm.which` atual.
 A admissão de plataforma/piso, pin, verificação e cache já existentes são
 reutilizados; não há dependência de Node instalado pelo usuário. Python, versão,
 corpus, argumentos, orçamento do processo e medição permanecem iguais.
-Estado **PREPARED_NOT_DISPATCHED**: revisão estática, três programas de tipos e
-diagnóstico nativo devem preceder qualquer alegação de correção ou benchmark.
-[Plano do candidato](evidence/r15-managed-node-candidate.json).
+Fonte `43f8890ce1dd59d50c587a31bf576543383b7e2f`. A revisão estática passou após
+corrigir a resolução absoluta da raiz do runtime. Os **três programas de tipos
+passaram** no [run 46758345649](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46758345649).
+O diagnóstico nativo terminou **FAILURE / NOT_CERTIFIED** no
+[run 46759159956](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46759159956),
+snapshot `6dfda79e14f8c4a773dca87844e28e9c1b48a616`. O ledger confirmou `node` e
+o recibo registra o caminho do runtime privado 22.23.2. O processo retornou falha
+após 75,153 s, com **407 documentos parciais**, RSS máximo observado de
+**4.469.170.176 bytes** e mínimo de **9.887.498.240 bytes disponíveis no host**.
+Pela primeira vez nesta sequência, foram recuperados os recibos de saída e
+limpeza: store original e fontes preservados; somente o índice gerado removido.
+A fixture saiu com código 1, sem sinal e sem corte de stdio. Isso não identifica
+o sinal ou a causa do indexador: a conversão atual retém só a mensagem truncada,
+e a falha do efeito de saída descarta os buffers coletados.
+[Resultado e recibos preservados](evidence/r15-managed-node-candidate.json).
+
+**R16** acrescenta somente observação opt-in da causa aninhada e de marcadores
+limitados da saída antes dessa perda. O Node, heap, plano SCIP, corpus, prazos,
+workflow e benchmark normal permanecem iguais. Estado **PREPARED_NOT_DISPATCHED**;
+tipos E2E e revisão independente devem preceder o ensaio. RSS não será usado,
+sozinho, para atribuir heap esgotado ou escolher uma ampliação de memória.
+[Plano R16](evidence/r16-index-failure-diagnostic-plan.json).
 
 ### O que foi implementado
 
@@ -150,7 +169,7 @@ cleanup já recuperado. O contexto `needs.test.result = cancelled` informa apena
 estado, sem causa. **Não há logs do benchmark `142783736996` nesse arquivo.**
 O acesso ao novo anexo está resolvido; não há outro arquivo solicitado ao usuário.
 
-### Diagnósticos R13/R14 concluídos e candidato R15
+### Diagnósticos R13–R15 concluídos e observação R16
 
 O harness recebe observação opt-in no novo `atlas-index-diagnostic.spec.ts`,
 selecionado pelo config de performance existente. O estado é
@@ -217,7 +236,10 @@ continuam faltando as cinco sessões reais, com `sessions: []` até a coleta.
   seguida de shutdown do runner/SIGTERM. Seu log foi recuperado; não houve amostras
   ou prova de limpeza. R14 passou nos três programas de tipos, mas o ensaio com
   `--smol` também terminou com pressão de memória e shutdown, sem conclusão nativa.
-  Os resultados anteriores permanecem; R15 requer validação independente.
+  R15 executou o Node privado, mas retornou falha com índice parcial. Seus recibos
+  comprovam limpeza e preservação do store, não conclusão da indexação. O sinal
+  interno e a causa ficaram indisponíveis na conversão do erro; R16 coleta esses
+  dados sem alterar runtime, heap ou protocolo. Os resultados anteriores permanecem.
 - **UX-FIND:** **zero sessões humanas**. Permanecem cinco pessoas e duas tarefas,
   com ao menos 4/5 sucessos por tarefa em até 240 s sem orientação. O requisito
   técnico de corpus/C05 também continua aberto.

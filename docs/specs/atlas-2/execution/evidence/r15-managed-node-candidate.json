@@ -4,7 +4,7 @@
   "kind": "atlas-index-managed-node-candidate",
   "createdAt": "2026-12-01T22:15:49.368Z",
   "base": "e2a85b0816da1b590318cbec21417542fc31c592",
-  "status": "PREPARED_NOT_DISPATCHED",
+  "status": "COMPLETED_FAILURE_NOT_CERTIFIED",
   "qualification": "NOT_CERTIFIED",
   "reason": "R14 Bun --smol still reached 15,665,770,496 RSS bytes, with minimum host available memory of 117,268,480 bytes, before runner shutdown. Native preparation did not complete.",
   "priorDiagnostic": "r14-memory-candidate.json",
@@ -59,12 +59,108 @@
     "Ordinary 306-sample benchmark only after successful native preparation"
   ],
   "types": {
-    "status": "NOT_DISPATCHED"
+    "status": "PASS",
+    "snapshot": "9836fc5c489ca6b306e86d8a054908ab1eff3ece",
+    "runId": 46758345649,
+    "jobId": 143039960671,
+    "passed": 3,
+    "failed": 0,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46758345649",
+    "changedPathsFromSource": [
+      ".ci-run.json"
+    ],
+    "programs": [
+      "actual app and every Lean browser test",
+      "combined Schema/Core/Client/Server/app/session-ui/ui",
+      "app E2E"
+    ],
+    "evidence": [
+      "2026-12-01T22:20:45.4350634Z (pass) actual app and every Lean browser test file typecheck in one program [47509.08ms]",
+      "2026-12-01T22:22:21.0775448Z (pass) combined Schema/Core/Client/Server/app/session-ui/ui types in CI [95642.45ms]",
+      "2026-12-01T22:22:22.6330038Z (pass) app e2e types, including the Lean visual capture spec [1555.47ms]",
+      "2026-12-01T22:22:22.7818615Z  3 pass",
+      "2026-12-01T22:22:22.7818936Z  0 fail"
+    ]
   },
   "diagnostic": {
-    "status": "NOT_DISPATCHED",
+    "status": "COMPLETED_FAILURE_NOT_CERTIFIED",
+    "snapshot": "6dfda79e14f8c4a773dca87844e28e9c1b48a616",
+    "snapshotTree": "b9deb4e9865c5636964b3973f9b88d283453b399",
+    "branch": "ci-run-linux-atlasr15-mx59jp9v",
     "benchmarkSamples": 0,
-    "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED"
+    "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
+    "changedPathsFromSource": [
+      ".ci-run.json"
+    ],
+    "runId": 46759159956,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46759159956",
+    "jobId": 143042826284,
+    "conclusion": "failure",
+    "artifactCount": 1,
+    "artifact": {
+      "id": 15548040659,
+      "name": "playwright-ubuntu-24.04-1",
+      "bytes": 773807,
+      "sha256": "059b959bf6f5ee7d59638052bedda6aacf881f10f65e03df36baa28d5feb8dd7",
+      "contentsInspected": true
+    },
+    "result": {
+      "observations": 39,
+      "parsedProgressEvents": 284,
+      "indexProcessPid": 4166,
+      "fixturePid": 4063,
+      "indexerExecutable": "node",
+      "indexProcessMaxRssBytes": 4469170176,
+      "minimumHostAvailableBytes": 9887498240,
+      "indexProcessElapsedMs": 75153.12085400001,
+      "indexPortExitCode": -1,
+      "partialDocuments": 407,
+      "nativeCompletion": false,
+      "benchmarkSamples": 0,
+      "qualifiedBenchmarkRepeats": 0,
+      "testFailures": 1,
+      "repeatsNotRun": 2,
+      "fixtureExitCode": 1,
+      "fixtureSignal": null,
+      "stdioCutoff": false,
+      "storePreservationVerified": true,
+      "onlyGeneratedIndexRemoved": true,
+      "trackedSourcesPreserved": true,
+      "indexerTerminationCause": "UNKNOWN_NOT_RETAINED",
+      "interpretation": "The managed Node interpreter ran and the fixture completed cleanup, but indexing failed after a partial 407-document output. RSS alone does not establish V8 heap exhaustion. The current failure conversion hides the nested signal and loses collected output when the exit effect fails."
+    },
+    "terminalEvidence": [
+      "2026-12-01T22:29:56.5479937Z \u001b[1A\u001b[2K  1 failed",
+      "2026-12-01T22:29:56.5481550Z   2 did not run",
+      "2026-12-01T22:29:56.5603438Z error: script \"test:e2e:local\" exited with code 1",
+      "2026-12-01T22:29:56.5671811Z ##[error]Process completed with exit code 1."
+    ],
+    "nextDiagnostic": "r16-index-failure-diagnostic-plan.json",
+    "preservedReceipts": [
+      {
+        "file": "r15-native-receipt.json",
+        "bytes": 4497,
+        "sha256": "abdc72a187c8e7f297ac459e8bf3ad26d02a87c39b6afab092f6ad186ca91e75"
+      },
+      {
+        "file": "r15-native-process-exit.json",
+        "bytes": 776,
+        "sha256": "83ee313ba03173c06c5c2c7e5486165fea1e7d74dfb0c3b8a9547e49c990c564"
+      },
+      {
+        "file": "r15-index-diagnostic-receipt.json",
+        "bytes": 924,
+        "sha256": "3b3a0ecaa74ff10810496ed0c8d2fffd8d2b1d9a72b10eb7e3a007e11dc2e418"
+      }
+    ],
+    "observationArchive": {
+      "file": "r15-resource-observations.json.gz",
+      "bytes": 10568,
+      "sha256": "f40874548f627b867a17e1d49b5763ca073ca9ff80e61f722636be3f65fdff4f",
+      "rawBytes": 354260,
+      "rawSha256": "532a76eb3b8de29dca43d9414bed41a30c36b73153154693dbdbf183e1594614",
+      "format": "gzip JSON; exact parsed structured diagnostic payloads and terminal log lines; not the complete job log"
+    }
   },
   "humanSessions": 0,
   "staticValidation": {
@@ -76,5 +172,7 @@
       "note": "Two gzip diagnostic evidence archives account for binary-added warnings; previous dependency and timeout warnings are unchanged."
     },
     "localTestsExecuted": false
-  }
+  },
+  "source": "43f8890ce1dd59d50c587a31bf576543383b7e2f",
+  "sourceTree": "113f57bc260a921b27e9169411ceb177b35b374f"
 }

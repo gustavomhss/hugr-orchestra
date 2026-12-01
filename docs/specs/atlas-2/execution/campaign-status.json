@@ -23,7 +23,7 @@
   "completionRule": "Twelve journeys, route/action inventory, integration contracts, visual review and required gates on the final candidate; preserve accepted BASE evidence.",
   "sourceBoundQualification": "evidence/continuation-qualification.json",
   "criteriaAudit": "evidence/criteria-audit-r12.json",
-  "currentPublishedCandidate": "e2a85b0816da1b590318cbec21417542fc31c592",
+  "currentPublishedCandidate": "43f8890ce1dd59d50c587a31bf576543383b7e2f",
   "remainingWork": [
     {
       "kind": "experiment",
@@ -142,14 +142,14 @@
         "providerTerminalEvidence": "evidence/r12-debug-archive-recovery.json",
         "postCompletionArchiveReview": "evidence/r12-debug-postcompletion-archive-review.json"
       },
-      "nextAction": "Qualify the managed-Node R15 candidate with all three type programs, then the unchanged opt-in native diagnostic. Run the unchanged ordinary benchmark only after successful native preparation.",
-      "actionableBlock": "R15_MANAGED_NODE_CANDIDATE_PREPARED_AFTER_R14_FAILURE",
+      "nextAction": "Qualify R16 App E2E types, then use the unchanged native diagnostic to capture actual nested signal and recognized fatal output; do not adjust heap from RSS alone.",
+      "actionableBlock": "INDEX_FAILURE_CAUSE_NOT_RETAINED_R16_DIAGNOSTIC_PREPARED",
       "nextDiagnostic": {
-        "round": "R15",
+        "round": "R16",
         "status": "PREPARED_NOT_DISPATCHED",
         "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
-        "plan": "evidence/r15-managed-node-candidate.json",
-        "previousResult": "evidence/r14-memory-candidate.json",
+        "plan": "evidence/r16-index-failure-diagnostic-plan.json",
+        "previousResult": "evidence/r15-managed-node-candidate.json",
         "wholeCheckoutProtocolChanged": false,
         "budgetChanged": false,
         "localTestsAllowed": false
@@ -162,12 +162,26 @@
       "completedSessions": 0,
       "requiredSessions": 5,
       "technicalPreparation": "C05 requires a readable enumerated real knowledge projection. Missing gitignored projection alone is not proof of unavailable data: native health replays tracked knowledge logs. This CI checkout has no knowledge log rows, so replay does not materialize a projection. Confirm C05 in a completed native receipt; bind a real evaluation store, ownership stimulus, screen-to-component navigation and collection environment for human sessions.",
-      "operationalKit": "Existing UX-FIND.md and UX-FIND.sessions.template.json are complete; no duplicate kit or extra approval gate"
+      "operationalKit": "Existing UX-FIND.md and UX-FIND.sessions.template.json are complete; no duplicate kit or extra approval gate",
+      "recoveredStoreInventory": {
+        "status": "KNOWLEDGE_STORE_NOT_PRESENT_IN_RECOVERED_WORKSPACE",
+        "reviewer": "/root/atlas_acceptance",
+        "scope": [
+          "original atlas-resume/.atlas including gitignored files",
+          "Atlas-specific receipts and archives under atlas-ci, runtime and upload"
+        ],
+        "operationalLogFiles": 3,
+        "operationalLogLines": 109,
+        "operationalLogBytes": 61864,
+        "knowledgeLogFiles": 0,
+        "projectionFiles": 0,
+        "limitation": "Does not establish absence on the original owner computer or in environments outside the bounded recovered workspace."
+      }
     }
   ],
-  "candidateKind": "Published R14 Core memory-mode candidate; R15 managed runtime candidate prepared for separate qualification.",
-  "currentSourceTree": "1705081308a784c99c4a9b3cd10a4a2ace28cac5",
-  "technicalProfileStatus": "PREVIOUS_SCOPES_QUALIFIED_R14_TYPES_PASS_NATIVE_FAILED_R15_PREPARED",
+  "candidateKind": "Published R15 managed-Node TypeScript indexer candidate; qualification remains bound to this source.",
+  "currentSourceTree": "113f57bc260a921b27e9169411ceb177b35b374f",
+  "technicalProfileStatus": "PREVIOUS_SCOPES_QUALIFIED_R15_TYPES_PASS_NATIVE_FAILED_R16_PREPARED",
   "currentQualification": "evidence/r12-qualification.json",
   "completedWork": [
     {
@@ -218,11 +232,20 @@
       "jobId": 143028123924,
       "passed": 3,
       "failed": 0
+    },
+    {
+      "item": "R15 complete App/product/E2E type programs",
+      "status": "PASS_SEPARATELY_EXECUTED",
+      "evidence": "evidence/r15-managed-node-candidate.json",
+      "runId": 46758345649,
+      "jobId": 143039960671,
+      "passed": 3,
+      "failed": 0
     }
   ],
-  "technicalProfileScope": "Previously qualified scopes remain attributed to their original sources. R14 passed all three type programs but its native diagnostic failed. R15 is not yet qualified; no whole-checkout or human acceptance.",
-  "updatedAt": "2026-12-01T22:15:49.647Z",
-  "currentCandidateStatus": "R14_NATIVE_FAILED_R15_PREPARED_NOT_DISPATCHED",
-  "latestDiagnostic": "evidence/r14-memory-candidate.json",
+  "technicalProfileScope": "Earlier product scopes retain their source-bound qualification. R15 passed all three type programs and proved cleanup after a failed index attempt; it did not complete full-checkout preparation. R16 adds opt-in failure observations only.",
+  "updatedAt": "2026-12-01T22:36:34.639Z",
+  "currentCandidateStatus": "R15_NATIVE_FAILED_R16_OBSERVATION_PREPARED",
+  "latestDiagnostic": "evidence/r15-managed-node-candidate.json",
   "previouslyQualifiedProductSource": "915147eca83465d7168913b249b9e9298235fc9b"
 }

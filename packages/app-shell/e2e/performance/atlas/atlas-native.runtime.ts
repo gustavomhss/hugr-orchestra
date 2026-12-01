@@ -161,8 +161,14 @@ async function serveAtlas(directory: string, receiptPath: string, diagnostics = 
             },
             processes: {
               ...processes,
-              run: (...args) =>
-                observeIndexCall("index-process", diagnostic?.observeIndex(processes.run(...args)) ?? processes.run(...args), (result) => ({
+              run: (command, options) =>
+                observeIndexCall("index-process", diagnostic?.observeIndex(processes.run(command, {
+                  ...options,
+                  inspect: (chunk) => {
+                    options?.inspect?.(chunk)
+                    diagnostic?.inspect(chunk)
+                  },
+                })) ?? processes.run(command, options), (result) => ({
                   exitCode: result.exitCode,
                   stdoutBytes: result.stdout.byteLength,
                   stderrBytes: result.stderr.byteLength,

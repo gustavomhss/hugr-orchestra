@@ -8,6 +8,11 @@ export function createAtlasDiagnostics(emit: (phase: string, detail: Record<stri
   const status = { enabled: true, observations: 0, emittedObservations: 0, captureErrors: 0, outputFailures: 0,
     indexCalls: 0, indexSettled: 0, baselineUnavailable: false, ledgerUnavailableReadings: 0,
     racyProcessReadings: 0, unavailableResourceFields: 0 }
+  const output = { source: "stdout-and-stderr-unattributed", observedBytes: 0, observedChunks: 0, captureFailures: 0,
+    tailLimitBytes: 16_384, retainedTailBytes: 0, tailTruncated: false, matchScope: "retained-tail-only",
+    heapFatalMatchCount: 0, heapFatalLines: [] as string[] }
+  let outputTail = Buffer.alloc(0)
+  let failure: ReturnType<typeof signalObservation> | null = null
   const report = (phase: string, detail: Record<string, unknown>) => {
     try {
       emit(phase, { qualification: "DIAGNOSTIC_ONLY_NOT_CERTIFIED", ...detail })
@@ -19,7 +24,23 @@ export function createAtlasDiagnostics(emit: (phase: string, detail: Record<stri
     }
   }
   return {
-    summary: () => ({ ...status, qualification: "DIAGNOSTIC_ONLY_NOT_CERTIFIED" }),
+    summary: () => ({ ...status, output: { ...output, heapFatalLines: [...output.heapFatalLines] }, failure,
+      qualification: "DIAGNOSTIC_ONLY_NOT_CERTIFIED" }),
+    inspect(chunk: Uint8Array) {
+      try {
+        output.observedBytes += chunk.byteLength
+        output.observedChunks++
+        // Never retain or decode an unbounded chunk. Only approved literal fatal lines leave this private tail.
+        outputTail = Buffer.concat([outputTail, chunk.subarray(-output.tailLimitBytes)]).subarray(-output.tailLimitBytes)
+        output.retainedTailBytes = outputTail.byteLength
+        output.tailTruncated = output.observedBytes > output.retainedTailBytes
+      } catch {
+        output.captureFailures++
+        outputTail = Buffer.alloc(0)
+        output.retainedTailBytes = 0
+        output.tailTruncated = true
+      }
+    },
     shutdown(reason: "stdin-eof" | "SIGTERM" | "SIGINT") {
       report("diagnostic-shutdown", { reason, pid: process.pid })
     },
@@ -154,11 +175,69 @@ export function createAtlasDiagnostics(emit: (phase: string, detail: Record<stri
           release()
           capture("complete")
           status.indexSettled++
+          if (exit._tag === "Failure") {
+            failure = signalObservation(exit.cause)
+            report("diagnostic-index-failure", { ...failure })
+          }
+          try {
+            const lines = outputTail.toString("utf8").split("\n")
+            // A dropped prefix cannot establish the start of a literal line. The two streams have no identity here.
+            const complete = output.tailTruncated ? lines.slice(1) : lines
+            const matched = complete.map((line) => line.replace(/\r$/, "")).filter((line) => line.length <= 256 &&
+              /^FATAL ERROR: (?:Reached heap limit|Ineffective mark-compacts near heap limit) Allocation failed - JavaScript heap out of memory$/.test(line))
+            output.heapFatalMatchCount = matched.length
+            output.heapFatalLines = matched.slice(0, 4)
+          } catch {
+            output.captureFailures++
+          }
+          report("diagnostic-index-output", { ...output, heapFatalLines: undefined,
+            retainedHeapFatalLines: output.heapFatalLines.length })
+          output.heapFatalLines.forEach((line, matchIndex) => report("diagnostic-index-fatal", {
+            source: output.source, matchScope: output.matchScope, matchIndex, line,
+          }))
           report("diagnostic-index-end", { outcome: exit._tag, observations, elapsedMs: performance.now() - started })
         }).pipe(Effect.ignoreCause)))
       })
     },
   }
+}
+
+/** Inspect only known cause links and the exact signal message produced by OmniSpawner; never serialize an error. */
+function signalObservation(cause: unknown) {
+  const result = { signals: [] as string[], signalMatchCount: 0, visitedNodes: 0, unavailableReads: 0, traversalLimited: false }
+  const pending = [{ value: cause, depth: 0 }]
+  const seen = new Set<object>()
+  while (pending.length && result.visitedNodes < 64) {
+    const entry = pending.shift()!
+    if (entry.value === null || typeof entry.value !== "object" || seen.has(entry.value)) continue
+    seen.add(entry.value)
+    result.visitedNodes++
+    try {
+      const message: unknown = Reflect.get(entry.value, "message")
+      const signal = typeof message === "string"
+        ? /^Process interrupted due to receipt of signal: '(SIG[A-Z0-9]{1,16})'$/.exec(message)?.[1] : undefined
+      if (signal) {
+        result.signalMatchCount++
+        if (!result.signals.includes(signal) && result.signals.length < 8) result.signals.push(signal)
+        else if (!result.signals.includes(signal)) result.traversalLimited = true
+      }
+      if (entry.depth >= 8) { result.traversalLimited = true; continue }
+      const links: unknown[] = ["cause", "reason", "error", "defect"].map((key) => Reflect.get(entry.value, key))
+      const reasons: unknown = Reflect.get(entry.value, "reasons")
+      if (Array.isArray(reasons)) {
+        links.push(...reasons.slice(0, 8))
+        result.traversalLimited ||= reasons.length > 8
+      }
+      links.filter((value) => value !== null && typeof value === "object").forEach((value) => {
+        if (pending.length < 64) pending.push({ value, depth: entry.depth + 1 })
+        else result.traversalLimited = true
+      })
+    } catch {
+      result.unavailableReads++
+    }
+  }
+  result.traversalLimited ||= pending.length > 0
+  return result
 }
 
 function unavailableFields(value: unknown): number {
