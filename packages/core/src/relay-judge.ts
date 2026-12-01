@@ -23,13 +23,12 @@ import { ProviderV2 } from "./provider"
 import { SessionRunnerModel } from "./session/runner/model"
 import { PhysicalPath } from "./util/physical-path"
 
-const openai = Integration.ID.make("openai")
-
 type Binding = {
   readonly projectDirectory: string
   readonly credentialID: string
+  readonly providerID: "openai" | "xai"
   readonly model: string
-  readonly variant: string
+  readonly variant?: string
 }
 
 type Selected = { readonly config: JudgeConfig.Config; readonly binding?: Binding }
@@ -78,24 +77,30 @@ export const settings = Effect.fn("RelayJudge.settings")(function* (
     owner.projectDirectory === worktree
   const configured = bound ? owner : merge(entries)
   const backend = configured.backend ?? JudgeConfig.defaults.backend
+  const providerID = owner.providerID ?? "openai"
+  const maxTokens = configured.maxTokens ?? JudgeConfig.defaults.maxTokens
   const binding =
     bound &&
     worktree &&
     owner.credentialID &&
     owner.model &&
-    owner.variant &&
-    ReasoningEfforts.some((effort) => effort !== "max" && effort === owner.variant)
-      ? { projectDirectory: worktree, credentialID: owner.credentialID, model: owner.model, variant: owner.variant }
+    (providerID === "xai"
+      ? owner.variant === undefined && Number.isInteger(maxTokens) && maxTokens > 0 && maxTokens <= 32768
+      : owner.variant && ReasoningEfforts.some((effort) => effort !== "max" && effort === owner.variant))
+      ? { projectDirectory: worktree, credentialID: owner.credentialID, providerID, model: owner.model,
+          ...(owner.variant === undefined ? {} : { variant: owner.variant }) }
       : undefined
   return {
     config: {
       backend,
-      model: binding ? `openai/${binding.model}@${binding.variant}` : configured.model ?? JudgeConfig.defaults.model,
+      model: binding
+        ? `${binding.providerID}/${binding.model}${binding.variant === undefined ? "" : `@${binding.variant}`}`
+        : configured.model ?? JudgeConfig.defaults.model,
       baseURL: backend === "orchestra" ? undefined : configured.baseURL,
       apiKey: backend !== "orchestra" && configured.apiKey !== undefined ? Redacted.make(configured.apiKey) : undefined,
       votes: configured.votes ?? JudgeConfig.defaults.votes,
       maxContext: configured.maxContext ?? JudgeConfig.defaults.maxContext,
-      maxTokens: configured.maxTokens ?? JudgeConfig.defaults.maxTokens,
+      maxTokens,
     },
     binding,
   }
@@ -124,42 +129,74 @@ const layer = Layer.effect(
         !current.binding ||
         current.binding.projectDirectory !== selection.projectDirectory ||
         current.binding.credentialID !== selection.credentialID ||
+        current.binding.providerID !== selection.providerID ||
         current.binding.model !== selection.model ||
         current.binding.variant !== selection.variant ||
         current.config.votes !== chosen.config.votes ||
-        current.config.maxContext !== chosen.config.maxContext
+        current.config.maxContext !== chosen.config.maxContext ||
+        (selection.providerID === "xai" && current.config.maxTokens !== chosen.config.maxTokens)
       )
         return yield* Effect.fail("the user-configured Orchestra judge binding changed")
 
-      const connection = yield* integrations.connection.active(openai)
+      const connection = yield* integrations.connection.active(Integration.ID.make(selection.providerID))
       if (connection?.type !== "credential" || connection.id !== selection.credentialID)
-        return yield* Effect.fail("the configured ChatGPT plan OAuth connection is not active")
+        return yield* Effect.fail(selection.providerID === "xai"
+          ? "the configured xAI API-key connection is not active"
+          : "the configured ChatGPT plan OAuth connection is not active")
       const credential = yield* integrations.connection.resolve(connection).pipe(
-        Effect.mapError(() => "the configured ChatGPT plan OAuth connection could not be resolved"),
+        Effect.mapError(() => selection.providerID === "xai"
+          ? "the configured xAI API-key connection could not be resolved"
+          : "the configured ChatGPT plan OAuth connection could not be resolved"),
       )
-      if (credential?.type !== "oauth" || credential.methodID !== Siwc.methodID || !Siwc.permits(credential, selection.model))
+      if (selection.providerID === "xai" && credential?.type !== "key")
+        return yield* Effect.fail("the configured xAI judge requires a stored API key")
+      if (selection.providerID === "openai" &&
+        (credential?.type !== "oauth" || credential.methodID !== Siwc.methodID || !Siwc.permits(credential, selection.model)))
         return yield* Effect.fail("the ChatGPT plan OAuth connection is expired or lacks the configured model")
 
       const catalogModel = (yield* catalog.model.available()).find(
         (model) =>
-          model.providerID === ProviderV2.ID.openai && model.id === selection.model && model.api.id === selection.model,
+          model.providerID === ProviderV2.ID.make(selection.providerID) &&
+          model.id === selection.model && model.api.id === selection.model,
       )
       const variant = catalogModel?.variants.find((item) => item.id === selection.variant)
-      if (!catalogModel || !variant || catalogModel.api.type !== "aisdk" || catalogModel.api.package !== "@ai-sdk/openai")
-        return yield* Effect.fail("the configured OpenAI judge model or variant is unavailable")
+      if (!catalogModel || catalogModel.api.type !== "aisdk" || catalogModel.api.package !== "@ai-sdk/openai" ||
+        (selection.providerID === "openai" && !variant))
+        return yield* Effect.fail(selection.providerID === "xai"
+          ? "the configured xAI Responses judge model is unavailable"
+          : "the configured OpenAI judge model or variant is unavailable")
+      if (selection.providerID === "xai" &&
+        (!catalogModel.capabilities.tools || catalogModel.limit.output < chosen.config.maxTokens))
+        return yield* Effect.fail("the configured xAI judge model lacks the required tools or output budget")
       // The catalog confirms identity and availability. Project request overlays may never select where
-      // the OAuth credential goes or modify the owner's judge request.
+      // the credential goes or modify the owner's judge request.
       const isolated = ModelV2.Info.make({
         ...catalogModel,
-        api: { type: "aisdk", id: catalogModel.api.id, package: catalogModel.api.package },
+        api: { type: "aisdk", id: catalogModel.api.id, package: catalogModel.api.package,
+          ...(selection.providerID === "xai" ? {
+            url: "https://api.x.ai/v1",
+            settings: { generation: { maxTokens: chosen.config.maxTokens } },
+          } : {}) },
+        ...(selection.providerID === "xai"
+          ? { limit: { ...catalogModel.limit, output: chosen.config.maxTokens } }
+          : {}),
         request: { headers: {}, body: {} },
       })
-      const model = yield* SessionRunnerModel.fromCatalogModel(isolated, credential, {
-        id: variant.id,
-        headers: {},
-        body: {},
-        providerOptions: { openai: { reasoningEffort: selection.variant } },
-      }).pipe(Effect.mapError(() => "the configured OpenAI judge route is unsupported"))
+      // A key's metadata is a request overlay for normal sessions, never authority over the owner's judge request.
+      const model = yield* SessionRunnerModel.fromCatalogModel(
+        isolated,
+        selection.providerID === "xai" && credential?.type === "key"
+          ? { type: "key", key: credential.key }
+          : credential,
+        selection.providerID === "openai" && variant ? {
+          id: variant.id,
+          headers: {},
+          body: {},
+          providerOptions: { openai: { reasoningEffort: selection.variant } },
+        } : undefined,
+      ).pipe(Effect.mapError(() => selection.providerID === "xai"
+        ? "the configured xAI judge route is unsupported"
+        : "the configured OpenAI judge route is unsupported"))
       const response = yield* llm
         .generate(
           LLM.request({
@@ -171,11 +208,15 @@ const layer = Layer.effect(
             toolChoice: input.tool.name,
           }),
         )
-        .pipe(Effect.mapError(() => "the OpenAI judge request failed"))
+        .pipe(Effect.mapError(() => selection.providerID === "xai"
+          ? "the xAI judge request failed"
+          : "the OpenAI judge request failed"))
       const calls = response.toolCalls
       const call = calls[0]
       if (response.finishReason !== "tool-calls" || calls.length !== 1 || call?.name !== input.tool.name)
-        return yield* Effect.fail("the OpenAI judge did not complete one verdict")
+        return yield* Effect.fail(selection.providerID === "xai"
+          ? "the xAI judge did not complete one verdict"
+          : "the OpenAI judge did not complete one verdict")
       return call.input
     })
     const service = yield* JudgeConfig.Service.pipe(Effect.provide(JudgeConfig.layer(

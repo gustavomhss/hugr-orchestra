@@ -3,10 +3,13 @@ export * as ConfigRelay from "./relay"
 import { Schema } from "effect"
 import { PositiveInt } from "../schema"
 
-// The Messages backend uses its own settings. The owner can also explicitly bind a stored OAuth connection to one project.
+// The Messages backend uses its own settings. The owner can also bind a stored connection to one project.
 export class Judge extends Schema.Class<Judge>("ConfigV2.Relay.Judge")({
   backend: Schema.Literals(["stub", "api", "orchestra"]).pipe(Schema.optional).annotate({
-    description: "Judge backend: the marker stub (default), Messages API, or Orchestra's ChatGPT plan OAuth",
+    description: "Judge backend: the marker stub (default), Messages API, or an owner-bound Orchestra connection",
+  }),
+  providerID: Schema.Literals(["openai", "xai"]).pipe(Schema.optional).annotate({
+    description: "Orchestra judge provider: OpenAI ChatGPT plan (default) or xAI Responses with a stored API key",
   }),
   model: Schema.String.pipe(Schema.optional).annotate({ description: "Model ID the judge asks" }),
   projectID: Schema.NonEmptyString.pipe(Schema.optional).annotate({
@@ -16,10 +19,10 @@ export class Judge extends Schema.Class<Judge>("ConfigV2.Relay.Judge")({
     description: "Canonical absolute path of the worktree authorized to use the Orchestra judge, in user configuration only",
   }),
   credentialID: Schema.NonEmptyString.pipe(Schema.optional).annotate({
-    description: "ID of the active ChatGPT plan OAuth connection selected by the user for the Orchestra judge",
+    description: "ID of the active stored connection selected by the user for the Orchestra judge provider",
   }),
   variant: Schema.NonEmptyString.pipe(Schema.optional).annotate({
-    description: "Explicit OpenAI reasoning variant for the Orchestra judge, such as xhigh",
+    description: "Explicit OpenAI reasoning variant, such as xhigh; omit for the xAI judge",
   }),
   baseURL: Schema.String.pipe(Schema.optional).annotate({
     description: "Messages API endpoint; defaults to https://api.anthropic.com",

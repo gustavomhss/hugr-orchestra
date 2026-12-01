@@ -60,17 +60,21 @@ A run is bound to a session. Each turn, the runner injects the current step into
 | Check | Behavior |
 | --- | --- |
 | `cmd` | Runs a command with a stripped environment; passes on exit 0; killed after 15 minutes |
-| `judge` | Asks a model. Set `relay.judge.backend` to `api` for the Messages API or `orchestra` for a managed ChatGPT plan connection |
+| `judge` | Asks a model. Set `relay.judge.backend` to `api` for the Messages API or `orchestra` for an owner-bound OpenAI or xAI connection |
 | Host checks | Package verification and cold review, run by the host rather than a command |
 
 For the Orchestra judge, set `backend: "orchestra"`, `projectID`, `projectDirectory`, `credentialID`, `model` and `variant`
 in your user `orchestra.json`. Use the exact project ID, the canonical absolute worktree path, the active OpenAI
 ChatGPT plan connection ID, an OpenAI model slug such as `gpt-6.2-sol`, and a reasoning variant such as `xhigh`.
+Omitting `providerID` keeps this OpenAI route. For xAI, use `providerID: "xai"`, the active stored xAI API-key
+connection ID, a catalog model slug such as `grok-4.7`, and `maxTokens: 32768`; omit `variant`. The xAI judge
+uses Responses at `https://api.x.ai/v1`, with a reply budget of at most 32768 tokens. Repository settings,
+catalog URL overrides and credential metadata cannot redirect this request or add request overlays.
 Each sample uses a fresh native call against the artifact from that exact worktree. Give the workflow regular
 files by relative path. Relay refuses missing files, symlinks, and paths outside the authorized worktree.
 Computed diffs use repository Git configuration only. They require a complete result and a checkout without
 repository-configured clean, smudge or process filters.
-The workflow editor reports the configured backend. Each ballot verifies the connection, model, variant, and evidence
+The workflow editor reports the configured backend. Each ballot verifies the provider, connection, model, applicable variant, and evidence
 before requesting a verdict. The Messages API backend uses its separately configured key.
 
 For a governed workflow, include its exact test files in the approved write paths. Package verification runs those files in their package and checks that every file contributed a JUnit test case. An empty or ambiguous selection holds the workflow. On GitHub Actions Linux, the subprocess receives the runner's CI marker for repository test guards without inheriting the host's credentials.
