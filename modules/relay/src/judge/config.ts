@@ -96,7 +96,7 @@ function judgeWorktree(config: Config, input: Input, native?: Native) {
     reason,
   } as const)
   if (!native || !input.worktree)
-    return Effect.succeed(denied("the Orchestra judge requires an owner-bound OAuth connection and worktree evidence"))
+    return Effect.succeed(denied("the Orchestra judge requires an owner-bound connection and worktree evidence"))
   const worktree = input.worktree
   return Effect.gen(function* () {
     const evidence = yield* native.read(worktree)
