@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-index-diagnostic-independent-static-code-review",
+  "reviewer": "r14_native_process_review",
+  "reviewedAt": "2026-12-01T21:29:34.838193+00:00",
+  "repository": "/workspace/scratch/3e440060a569/atlas-resume",
+  "baseHead": "c17929eb1b1c7d754aa8c9ecfd62902a380e3fed",
+  "verdict": "PASS",
+  "qualification": "STATIC_REVIEW_ONLY_NOT_EXECUTION_CERTIFICATION",
+  "summary": "Nenhum bloqueador encontrado nos quatro arquivos finais. O diagnóstico é opt-in, preserva o Effect original e mantém a coleta distinta da certificação de performance.",
+  "files": [
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.fixture.ts",
+      "sha256": "7a5393cde6e2a144a48d44be8a7079958a07cf4196b2455dd9cebd5005514066",
+      "bytes": 9263,
+      "lines": 214
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts",
+      "sha256": "bc364a2891ae0854cd6927564b0d84a7e25de07db95ca065677591ea62551c71",
+      "bytes": 21773,
+      "lines": 502
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.diagnostics.ts",
+      "sha256": "52ea33abeaeaa02adce9f2340c17b55c2c6ee1404212862dc1e5b8f45087b319",
+      "bytes": 11154,
+      "lines": 224
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-index-diagnostic.spec.ts",
+      "sha256": "de1e9c5d521014fbb176829f368b8476a93f95a1b94fb1baf09831e8de834faf",
+      "bytes": 4673,
+      "lines": 94
+    }
+  ],
+  "findings": [],
+  "resolvedReviewPoints": [
+    {
+      "id": "handlers-before-import",
+      "status": "RESOLVED",
+      "evidence": [
+        "packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts:119-135"
+      ],
+      "detail": "EOF, SIGTERM e SIGINT têm listeners registrados antes do await de import; import usa destructuring no ramo explícito de diagnóstico."
+    },
+    {
+      "id": "no-completed-without-helper-observation",
+      "status": "RESOLVED",
+      "evidence": [
+        "packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts:436-439",
+        "packages/app-shell/e2e/performance/atlas/atlas-index-diagnostic.spec.ts:71-91",
+        "packages/app-shell/e2e/performance/atlas/atlas-native.diagnostics.ts:8-22"
+      ],
+      "detail": "Após close, o spec exige enabled, indexCalls=1, indexSettled=1, a qualificação diagnóstica e emittedObservations>0. Import indisponível ou coleta sem emissão bloqueia o spec diagnóstico, sem converter o retorno real de AppProcess em sucesso."
+    }
+  ],
+  "checks": [
+    {
+      "id": "opt-in-only",
+      "status": "PASS",
+      "evidence": [
+        "packages/app-shell/e2e/performance/atlas/atlas-native.fixture.ts:11-26",
+        "packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts:129-135",
+        "packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts:477-484"
+      ],
+      "detail": "startAtlasNative normal não envia flag; somente options.diagnostics acrescenta --diagnostics. Runtime importa e cria helper apenas nesse modo; nenhuma variável de ambiente nova controla o caminho."
+    },
+    {
+      "id": "actual-result-and-interruption",
+      "status": "PASS",
+      "evidence": [
+        "packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts:151-171",
+        "packages/app-shell/e2e/performance/atlas/atlas-native.diagnostics.ts:26-115"
+      ],
+      "detail": "Instrumentação começa no Effect real de processes.run, após resolução npm. Optional chaining avalia somente uma chamada de processes.run. onExit ignora falha do finalizador observacional e conserva o valor, a falha ou a interrupção da operação original."
+    },
+    {
+      "id": "cleanup-and-timer",
+      "status": "PASS",
+      "evidence": [
+        "packages/app-shell/e2e/performance/atlas/atlas-native.diagnostics.ts:94-114",
+        "packages/app-shell/e2e/performance/atlas/atlas-native.fixture.ts:159-188",
+        "packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts:413-440"
+      ],
+      "detail": "Timer de observação 2s é unref, liberado no onExit e no evento exit. O helper não chama kill, spawn, signal, cgroup write ou altera timeout. Fechamento e preservação do store/código continuam sendo os existentes."
+    },
+    {
+      "id": "safe-fields-and-explicit-unavailability",
+      "status": "PASS",
+      "evidence": [
+        "packages/app-shell/e2e/performance/atlas/atlas-native.diagnostics.ts:35-92",
+        "packages/app-shell/e2e/performance/atlas/atlas-native.diagnostics.ts:120-152"
+      ],
+      "detail": "Registros incluem campos whitelisted e basename sanitizado do executável; não leem cmdline, environ, argumentos ou ambiente do subprocesso. Erros de leitura viram códigos de indisponibilidade e summary registra falhas e contagens."
+    },
+    {
+      "id": "pid-and-ledger-scope",
+      "status": "PASS",
+      "evidence": [
+        "packages/app-shell/e2e/performance/atlas/atlas-native.diagnostics.ts:30-44",
+        "packages/app-shell/e2e/performance/atlas/atlas-native.diagnostics.ts:62-86",
+        "packages/app-shell/e2e/performance/atlas/atlas-native.diagnostics.ts:155-180"
+      ],
+      "detail": "Baseline por recordID e marca temporal não afirmam filiação completa. /proc/status é cercado por leituras de starttime; mesmo leitura estável declara não estar vinculada à identidade inicial do ledger. Escopo é fixture mais até 32 novos roots do ledger, não descendentes arbitrários."
+    },
+    {
+      "id": "memory-counter-scope",
+      "status": "PASS",
+      "evidence": [
+        "packages/app-shell/e2e/performance/atlas/atlas-native.diagnostics.ts:45-52",
+        "packages/app-shell/e2e/performance/atlas/atlas-native.diagnostics.ts:183-223"
+      ],
+      "detail": "vmstat é rotulado como contador global do host; memory.events distingue hierarquia e memory_localevents; memory.events.local é local. Cgroup v2 não resolvido fica indisponível. Nenhum contador é tratado como prova de vítima ou explicação de SIGTERM."
+    },
+    {
+      "id": "diagnostic-spec-contract",
+      "status": "PASS",
+      "evidence": [
+        "packages/app-shell/e2e/performance/atlas/atlas-index-diagnostic.spec.ts:8-60",
+        "packages/app-shell/e2e/performance/atlas/atlas-index-diagnostic.spec.ts:71-94"
+      ],
+      "detail": "Spec usa browser real inicializado e o config performance existente; exige bundle production, renderer current, revision vinculada, workers1, retries0, repeatEach3 e índice de repetição válido. Conserva timeout1500000. Receipt e linha de progresso mantêm DIAGNOSTIC_ONLY_NOT_CERTIFIED em estado completed, benchmarkSamples0 e performanceMetrics null."
+    },
+    {
+      "id": "unchanged-protected-scope",
+      "status": "PASS",
+      "detail": "git diff sem alterações em produto Core/Atlas/Omni, workflow, script/validator de test-ci, config de performance, spec normal, medição normal e protocolo. Docs de qualificação concorrentes estão fora desta revisão de código."
+    },
+    {
+      "id": "whitespace-diff",
+      "status": "PASS",
+      "detail": "git diff --check encerrou com exit0. Esta verificação não executou código do projeto nem testes."
+    }
+  ],
+  "instructionsRead": [
+    "AGENTS.md",
+    "packages/app-shell/AGENTS.md",
+    "packages/app-shell/e2e/AGENTS.md",
+    "packages/app-shell/e2e/performance/AGENTS.md"
+  ],
+  "officialGuidanceRead": [
+    "https://playwright.dev/docs/best-practices",
+    "https://playwright.dev/docs/actionability",
+    "https://playwright.dev/docs/test-assertions",
+    "https://playwright.dev/docs/browser-contexts",
+    "https://docs.kernel.org/admin-guide/cgroup-v2.html"
+  ],
+  "protocolSha256": "cd0bac6167f5dcb33456c040c56a0f99e93b8878c8900092d584013fee0903aa",
+  "limits": [
+    "Revisão somente estática dos hashes indicados; nenhum teste, typecheck, build, benchmark ou CI foi executado pelo revisor.",
+    "PASS não certifica compilação, funcionamento Linux/Bun/Omni em execução, performance, p95, 306 amostras, UX ou conclusão da campanha.",
+    "emittedObservations>0 prova retorno síncrono do emissor, não flush durável de stdout, presença obrigatória do PID do indexador ou disponibilidade de todos os probes. Summary e campos unavailable devem ser lidos na evidência real.",
+    "Amostragem de 2s pode perder processos curtos; o observador não cobre a árvore completa e leituras podem correr com exit, migração ou reutilização de PID.",
+    "Leituras síncronas e emissão acrescentam overhead somente no modo diagnóstico. Nenhuma execução diagnóstica é amostra normal do benchmark.",
+    "SIGKILL, perda do worker ou do runner pode impedir summary e cleanup; ausência de recibo final não será prova de cleanup nem causa do encerramento.",
+    "A causa do SIGTERM antecipado de R12 permanece não provada; os novos dados são apenas uma futura fonte de evidência."
+  ],
+  "nextGate": "Root deve executar primeiro E2E types no GitHub Actions/Linux; só depois, se passar, o spec diagnóstico opt-in com 3 repeats, workers1 e retries0 no config performance existente."
+}

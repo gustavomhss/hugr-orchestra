@@ -11,8 +11,9 @@ A qualificação técnica do perfil declarado permanece válida por identidade d
 R11/R12 alteram somente o harness do experimento com checkout completo. A campanha
 continua **IN_PROGRESS**, sem aceite global. A tentativa 2 de R12 terminou
 cancelada, com timeout final confirmado pelo provedor. O ZIP original anexado
-foi inspecionado: é válido, mas vazio. Falta o conteúdo do novo download feito
-após a conclusão do job; a causa do SIGTERM anterior continua desconhecida.
+foi inspecionado: é válido, mas vazio. O novo anexo pós-conclusão também foi
+inspecionado e contém apenas logs do cleanup. A causa do SIGTERM anterior continua
+desconhecida. O diagnóstico de processo R13 está **PREPARED_NOT_DISPATCHED**.
 
 ### O que foi implementado
 
@@ -100,19 +101,36 @@ o nome do arquivo não estabelece esse vínculo. O bloqueio de acesso ao anexo
 original foi resolvido, mas seu conteúdo de diagnóstico está ausente. A causa de
 o ZIP estar vazio não foi estabelecida.
 
-Após a conclusão do job, o navegador informou um novo download,
-**`logs_126263201817 (1).zip`**. Seu conteúdo, tamanho e hash permanecem
-**não inspecionados**; o estado do ZIP original não foi atribuído a esse novo arquivo.
-A política de URL/segurança do navegador bloqueou a inspeção da página interna de
-Downloads, sem tentativa de contorno. O próximo insumo é anexar **esse novo arquivo**
-à sessão para conferir conteúdo, hash e vínculos disponíveis **antes de qualquer
-nova execução de CI**. Não há novo pedido de autorização.
+O novo anexo pós-conclusão **`logs_126263201817 (1).zip`** foi recebido e
+inspecionado integralmente, incluindo o ZIP interno: **13.112 bytes, três entradas
+externas e CRCs válidos**, SHA-256
+`6f8a8f56de048ee8418ca48dea390a9404178c702748eda336ce754b56d387fd`.
+Ele contém `0_cleanup.txt`, `cleanup/system.txt` e um ZIP com dois logs de diagnóstico.
+O Worker vincula os bytes ao run `46684565340`, tentativa 2 e snapshot
+`8def97f5695c8a874406aa2174d51b13e6be1cc8`, mas exclusivamente ao **cleanup
+`142823739953`**, no runner `1000086977`. O log comum é byte a byte idêntico ao
+cleanup já recuperado. O contexto `needs.test.result = cancelled` informa apenas
+estado, sem causa. **Não há logs do benchmark `142783736996` nesse arquivo.**
+O acesso ao novo anexo está resolvido; não há outro arquivo solicitado ao usuário.
+
+### Próximo diagnóstico R13
+
+O harness recebe observação opt-in no novo `atlas-index-diagnostic.spec.ts`,
+selecionado pelo config de performance existente. O estado é
+**PREPARED_NOT_DISPATCHED**: nenhum novo SHA, run ou resultado é atribuído.
+As perguntas são: houve PID real observável pelo `ActivityMonitor` e por `/proc`;
+quais eram os estados de memória do processo/cgroup durante a indexação; quais
+observações de EOF, saída, SIGTERM ou SIGINT foram retidas. A execução prevista é
+**E2E types primeiro, depois o diagnóstico**, ambos no **GitHub Actions/Linux**.
+Esse diagnóstico não gera aceite do benchmark nem altera seu protocolo congelado.
 
 A qualificação continua **DIAGNOSTIC_ONLY_NOT_CERTIFIED**, sem medições de
 benchmark recuperadas. O [recibo anterior](evidence/r12-runner-debug-results.json)
-preserva a observação histórica das `16:31:57.701Z`; o estado atual está no
-[recibo de recuperação](evidence/r12-debug-archive-recovery.json) e na
-[revisão independente do anexo](evidence/r12-debug-archive-independent-review.json).
+preserva a observação histórica das `16:31:57.701Z`. O
+[recibo de recuperação anterior](evidence/r12-debug-archive-recovery.json) e a
+[inspeção do ZIP original](evidence/r12-debug-archive-independent-review.json)
+também permanecem históricos. A inspeção atual está na
+[revisão do arquivo pós-conclusão](evidence/r12-debug-postcompletion-archive-review.json).
 [Execução do diagnóstico](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46684565340/attempts/2).
 
 O protocolo original permanece **três repetições × 34 amostras por operação × três
@@ -149,7 +167,8 @@ continuam faltando as cinco sessões reais, com `sessions: []` até a coleta.
   sem conjunto recuperável de medições, corpus/C05 e preservação do store; causa
   **UNKNOWN**. A tentativa 2 terminou cancelada com timeout final confirmado; a
   causa do SIGTERM anterior continua desconhecida. O anexo original é um ZIP vazio
-  inspecionado; falta o conteúdo do novo download feito após a conclusão do job.
+  inspecionado; o novo anexo foi inspecionado e contém somente o cleanup. O
+  diagnóstico opt-in R13 está preparado, ainda sem execução atribuída.
 - **UX-FIND:** **zero sessões humanas**. Permanecem cinco pessoas e duas tarefas,
   com ao menos 4/5 sucessos por tarefa em até 240 s sem orientação. O requisito
   técnico de corpus/C05 também continua aberto.

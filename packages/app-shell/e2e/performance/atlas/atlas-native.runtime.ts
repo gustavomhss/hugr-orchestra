@@ -33,7 +33,7 @@ export interface AtlasNativeReady {
 
 // A Bun child hosts the actual Core and Server packages. No Core runtime enters Playwright's Node transform.
 // Only the previously absent index output belongs to this fixture; the existing native store is never installed.
-async function serveAtlas(directory: string, receiptPath: string) {
+async function serveAtlas(directory: string, receiptPath: string, diagnostics = false) {
   const started = performance.now()
   const progress = (phase: string, detail: Record<string, unknown> = {}) => {
     const memory = process.memoryUsage()
@@ -116,14 +116,24 @@ async function serveAtlas(directory: string, receiptPath: string) {
   save()
   const shutdown = Promise.withResolvers<void>()
   const abort = new AbortController()
-  const stop = () => {
+  let diagnostic: ReturnType<typeof import("./atlas-native.diagnostics").createAtlasDiagnostics> | undefined
+  const stop = (reason: "stdin-eof" | "SIGTERM" | "SIGINT") => {
+    diagnostic?.shutdown(reason)
     shutdown.resolve()
     abort.abort()
   }
   process.stdin.resume()
-  process.stdin.once("end", stop)
-  process.once("SIGTERM", stop)
-  process.once("SIGINT", stop)
+  process.stdin.once("end", () => stop("stdin-eof"))
+  process.once("SIGTERM", () => stop("SIGTERM"))
+  process.once("SIGINT", () => stop("SIGINT"))
+  if (diagnostics) {
+    try {
+      const { createAtlasDiagnostics } = await import("./atlas-native.diagnostics")
+      diagnostic = createAtlasDiagnostics(progress)
+    } catch {
+      try { progress("diagnostic-unavailable", { source: "module-import" }) } catch { /* Observation only. */ }
+    }
+  }
   let close: (() => Promise<void>) | undefined
   let ownsOutput = false
   try {
@@ -152,7 +162,7 @@ async function serveAtlas(directory: string, receiptPath: string) {
             processes: {
               ...processes,
               run: (...args) =>
-                observeIndexCall("index-process", processes.run(...args), (result) => ({
+                observeIndexCall("index-process", diagnostic?.observeIndex(processes.run(...args)) ?? processes.run(...args), (result) => ({
                   exitCode: result.exitCode,
                   stdoutBytes: result.stdout.byteLength,
                   stderrBytes: result.stderr.byteLength,
@@ -424,6 +434,7 @@ async function serveAtlas(directory: string, receiptPath: string) {
       receipt.cleanup = { error: error instanceof Error ? error.message : String(error) }
       throw error
     } finally {
+      if (diagnostics) receipt.diagnostics = diagnostic?.summary() ?? { enabled: true, status: "unavailable", observations: 0 }
       save()
       progress("cleanup-complete", { state: receipt.state })
     }
@@ -464,10 +475,11 @@ function storeBytes(directory: string, excludeOutput = false): { path: string; k
 }
 
 if (import.meta.main) {
-  const [directory, receiptPath] = process.argv.slice(2)
+  const [directory, receiptPath, mode] = process.argv.slice(2)
   assert.ok(directory && receiptPath, "Expected checkout and native receipt paths")
+  assert.ok(mode === undefined || mode === "--diagnostics", "Unsupported native fixture argument")
   try {
-    await serveAtlas(directory, receiptPath)
+    await serveAtlas(directory, receiptPath, mode === "--diagnostics")
   } catch (error) {
     if (!existsSync(receiptPath))
       writeFileSync(

@@ -4,7 +4,7 @@
   "round": "R12",
   "source": "915147eca83465d7168913b249b9e9298235fc9b",
   "sourceTree": "77a907289aa178c56d5bda48e105766db94467fc",
-  "status": "TECHNICAL_PROFILE_QUALIFIED_WHOLE_INCOMPLETE_DEBUG_ARCHIVE_CONTENT_PENDING",
+  "status": "TECHNICAL_PROFILE_QUALIFIED_WHOLE_INCOMPLETE_CLEANUP_ARCHIVE_INSPECTED_R13_PREPARED",
   "campaignAcceptance": "NOT_GRANTED",
   "linuxOnly": true,
   "localTestsExecuted": false,
@@ -51,11 +51,11 @@
     }
   },
   "runnerDiagnostic": {
-    "evidence": "r12-debug-archive-recovery.json",
+    "evidence": "r12-debug-postcompletion-archive-review.json",
     "runId": 46684565340,
     "runAttempt": 2,
     "jobId": 142783736996,
-    "status": "RECEIVED_ARCHIVE_EMPTY_DIAGNOSTIC_CONTENT_PENDING",
+    "status": "VALID_ARCHIVE_CLEANUP_ONLY_BENCHMARK_DIAGNOSTICS_ABSENT",
     "enableDebugLogging": true,
     "snapshot": "8def97f5695c8a874406aa2174d51b13e6be1cc8",
     "classification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
@@ -84,11 +84,11 @@
     "archiveSha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
     "archiveRunBindingRecoveredFromContents": false,
     "freshArchiveFile": "logs_126263201817 (1).zip",
-    "freshArchiveContentsInspected": false,
-    "freshArchiveBytes": null,
-    "freshArchiveSha256": null,
+    "freshArchiveContentsInspected": true,
+    "freshArchiveBytes": 13112,
+    "freshArchiveSha256": "6f8a8f56de048ee8418ca48dea390a9404178c702748eda336ce754b56d387fd",
     "independentArchiveReview": "r12-debug-archive-independent-review.json",
-    "limit": "The final provider cancellation is a confirmed job timeout; its 45m0s annotation does not explain the earlier SIGTERM/143 in the failed test step. The original attachment is a valid empty ZIP with no run/job binding in its contents. The fresh post-completion download remains uninspected. No full runner shutdown chain, OS child creation or benchmark qualification is established.",
+    "limit": "The final provider cancellation is a confirmed job timeout; its 45m0s annotation does not explain the earlier SIGTERM/143 in the failed test step. The original attachment is a valid empty ZIP. The post-completion attachment has been inspected, including its nested ZIP: it binds to this run, attempt and snapshot but contains only cleanup job 142823739953. No benchmark runner/worker logs, full shutdown chain, OS child creation or benchmark qualification were recovered.",
     "historicalIndependentReview": "r12-runner-debug-independent-review.json",
     "finalStepPayload": {
       "name": "Complete job",
@@ -96,7 +96,18 @@
       "conclusion": null,
       "completedAt": null,
       "limit": "Retained final step payload; the job and run are terminal."
-    }
+    },
+    "providerTerminalEvidence": "r12-debug-archive-recovery.json",
+    "postCompletionArchiveReview": "r12-debug-postcompletion-archive-review.json",
+    "nextAction": "Validate the opt-in R13 index-process diagnostic with the E2E types gate on GitHub Actions/Linux, then run atlas-index-diagnostic.spec.ts through the existing performance configuration. Capture actual PID through ActivityMonitor and /proc, process/cgroup memory, EOF/exit and SIGTERM/SIGINT observations. State PREPARED_NOT_DISPATCHED: no new SHA, run or result is claimed. The frozen whole-checkout protocol and acceptance criteria remain unchanged.",
+    "freshArchiveStatus": "VALID_ARCHIVE_CLEANUP_ONLY_BENCHMARK_DIAGNOSTICS_ABSENT",
+    "freshArchiveEntryCount": 3,
+    "freshArchiveBoundJobId": 142823739953,
+    "freshArchiveBoundRunId": 46684565340,
+    "freshArchiveBoundAttempt": 2,
+    "freshArchiveBoundSnapshot": "8def97f5695c8a874406aa2174d51b13e6be1cc8",
+    "freshArchiveNestedDiagnosticsInspected": true,
+    "benchmarkDiagnosticLogsRecovered": false
   },
   "newObservation": "R12attempt1 completed actual package resolution successfully; index-process-start is the last observer entry before SIGTERM143 and runner shutdown. No process-complete or OS child/PID proof was recovered.",
   "independentReviews": [
@@ -148,11 +159,36 @@
   },
   "recordedAt": "2026-12-01T16:31:57.701Z",
   "nextRequiredInput": {
-    "kind": "ATTACH_FRESH_POST_COMPLETION_ARCHIVE",
-    "fileName": "logs_126263201817 (1).zip",
-    "purpose": "Inspect the fresh archive contents, size, hash and available run/job bindings before any further CI rerun.",
+    "kind": "CI_DIAGNOSTIC_EXECUTION",
+    "status": "PREPARED_NOT_DISPATCHED",
+    "purpose": "Validate the opt-in R13 index-process diagnostic with the E2E types gate on GitHub Actions/Linux, then run atlas-index-diagnostic.spec.ts through the existing performance configuration. Capture actual PID through ActivityMonitor and /proc, process/cgroup memory, EOF/exit and SIGTERM/SIGINT observations. State PREPARED_NOT_DISPATCHED: no new SHA, run or result is claimed. The frozen whole-checkout protocol and acceptance criteria remain unchanged.",
     "permissionRequested": false,
-    "reason": "The original attachment was accessed and inspected successfully but is a valid empty ZIP. The new post-completion download was reported by the browser; its bytes remain uninspected."
+    "userAttachmentRequired": false,
+    "reason": "The newly supplied archive was fully inspected and contains only cleanup diagnostics. Direct process/resource observations are the next diagnostic input."
   },
-  "updatedAt": "2026-12-01T20:30:38.887Z"
+  "updatedAt": "2026-12-01T21:17:34.871015+00:00",
+  "nextDiagnostic": {
+    "round": "R13",
+    "kind": "OPT_IN_INDEX_PROCESS_DIAGNOSTIC",
+    "status": "PREPARED_NOT_DISPATCHED",
+    "spec": "packages/app-shell/e2e/performance/atlas/atlas-index-diagnostic.spec.ts",
+    "config": "packages/app-shell/e2e/performance/playwright.config.ts",
+    "purpose": "Investigate the missing native process return and earlier SIGTERM with direct process and Linux resource observations.",
+    "questions": [
+      "Was an OS process created, with a PID observable through ActivityMonitor and /proc?",
+      "What process and cgroup memory observations precede the interruption?",
+      "What EOF, process-exit, SIGTERM or SIGINT observations are retained?"
+    ],
+    "ciOrder": [
+      "E2E types on GitHub Actions/Linux",
+      "Opt-in index-process diagnostic on GitHub Actions/Linux after the types gate passes"
+    ],
+    "wholeCheckoutProtocolChanged": false,
+    "budgetChanged": false,
+    "localTestsAllowed": false,
+    "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
+    "source": null,
+    "runId": null,
+    "result": null
+  }
 }

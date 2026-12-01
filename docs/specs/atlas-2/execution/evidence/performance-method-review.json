@@ -263,7 +263,7 @@
         "limit": "Entry to the real AppProcess.run observer is observed; OS child creation/PID, process completion, index completion and shutdown initiator are not established."
       }
     ],
-    "wholeCheckoutLimit": "The ordinary R2, C22, R4, R11 and R12 attempt1 runs remain incomplete, without recovered complete measurements or C01-C06/C05 preparation evidence. R12 attempt1 observes successful package resolution and entry to the actual process-run effect; it does not establish OS child creation or the shutdown initiator. Diagnostic attempt2 is completed/cancelled at 2026-12-01T17:00:55Z; the official annotation confirms the final 45-minute job timeout but does not explain the earlier SIGTERM/143. The original attached logs_126263201817.zip is a valid 22-byte ZIP with zero entries. The fresh post-completion logs_126263201817 (1).zip remains uninspected and must be supplied before any further rerun. DIAGNOSTIC_ONLY_NOT_CERTIFIED remains in force.",
+    "wholeCheckoutLimit": "The ordinary R2, C22, R4, R11 and R12 attempt 1 runs remain incomplete, without recovered complete measurements or C01-C06/C05 preparation evidence. R12 attempt 1 observes successful package resolution and entry to the actual process-run effect; it does not establish OS child creation or the shutdown initiator. Diagnostic attempt 2 is completed/cancelled at 2026-12-01T17:00:55Z; the official annotation confirms the final 45-minute job timeout but does not explain the earlier SIGTERM/143. The original attachment is a valid 22-byte empty ZIP. The post-completion attachment is a valid 13,112-byte ZIP with three outer entries and two nested diagnostic logs, all bound to cleanup job 142823739953. Benchmark diagnostic content remains absent. R13 opt-in index-process diagnostics are PREPARED_NOT_DISPATCHED. DIAGNOSTIC_ONLY_NOT_CERTIFIED remains in force.",
     "methodHashesUnchangedAcrossFourRounds": true,
     "networkRequestLimit": "Successful R4/R5/R8 artifacts retain the receipt-selected marks and Paints, not a complete raw browser or network timeline. Do not invent request timing, an independently replayed earliest-Paint search or causal gains.",
     "methodHashesUnchangedForR5AndR8": true,
@@ -314,7 +314,7 @@
     "historicalR8ProductDelta": "Final R8 runtime includes the historical consumer corrections and explicit accessible filter name. This performance receipt qualifies that source/profile only; visual and type gates have their own results.",
     "wholeCheckoutDiagnostic": {
       "kind": "RUNNER_DEBUG_DIAGNOSTIC",
-      "status": "RECEIVED_ARCHIVE_EMPTY_DIAGNOSTIC_CONTENT_PENDING",
+      "status": "VALID_ARCHIVE_CLEANUP_ONLY_BENCHMARK_DIAGNOSTICS_ABSENT",
       "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
       "source": "915147eca83465d7168913b249b9e9298235fc9b",
       "snapshot": "8def97f5695c8a874406aa2174d51b13e6be1cc8",
@@ -330,10 +330,10 @@
       "workflowChange": false,
       "budgetChange": false,
       "result": "NOT_CERTIFIED",
-      "evidence": "r12-debug-archive-recovery.json",
+      "evidence": "r12-debug-postcompletion-archive-review.json",
       "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46684565340/attempts/2",
       "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46684565340/job/142783736996",
-      "limit": "The final provider cancellation is a confirmed job timeout; its 45m0s annotation does not explain the earlier SIGTERM/143 in the failed test step. The original attachment is a valid empty ZIP with no run/job binding in its contents. The fresh post-completion download remains uninspected. No full runner shutdown chain, OS child creation or benchmark qualification is established.",
+      "limit": "The final provider cancellation is a confirmed job timeout; its 45m0s annotation does not explain the earlier SIGTERM/143 in the failed test step. The original attachment is a valid empty ZIP. The post-completion attachment has been inspected, including its nested ZIP: it binds to this run, attempt and snapshot but contains only cleanup job 142823739953. No benchmark runner/worker logs, full shutdown chain, OS child creation or benchmark qualification were recovered.",
       "jobStatus": "completed",
       "jobConclusion": "cancelled",
       "jobTerminal": true,
@@ -352,14 +352,14 @@
         "exitCode": 143,
         "nativeProcessReceiptRecovered": false,
         "fullDebugLogRead": false,
-        "scope": "Only the browser-rendered excerpt was inspected; the original attached ZIP contains no logs and the fresh download remains uninspected.",
+        "scope": "Only the browser-rendered benchmark excerpt was recovered. Both attachments were inspected: the original is empty and the post-completion archive contains only the separate cleanup job.",
         "osChildSpawnVerified": false
       },
       "runnerDiagnosticUpload": {
         "reportedCompleteByUI": true,
         "reportedScope": "Worker and runner diagnostic upload inside Complete job",
         "archiveContentsVerified": false,
-        "limit": "The UI upload report did not establish retained diagnostic content in the attached archive."
+        "limit": "The benchmark UI upload report did not establish retained benchmark diagnostic content. The post-completion archive contains runner/worker logs for cleanup only."
       },
       "archive": {
         "fileName": "logs_126263201817.zip",
@@ -372,7 +372,7 @@
         "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
         "runBindingRecoveredFromContents": false
       },
-      "nextAction": "Attach the NEW post-completion download logs_126263201817 (1).zip, then inspect its contents, size, hash and available run/job bindings before any further CI rerun. The original attachment was inspected and is a valid empty ZIP; this is a missing evidence input, not a new permission request.",
+      "nextAction": "Validate the opt-in R13 index-process diagnostic with the E2E types gate on GitHub Actions/Linux, then run atlas-index-diagnostic.spec.ts through the existing performance configuration. Capture actual PID through ActivityMonitor and /proc, process/cgroup memory, EOF/exit and SIGTERM/SIGINT observations. State PREPARED_NOT_DISPATCHED: no new SHA, run or result is claimed. The frozen whole-checkout protocol and acceptance criteria remain unchanged.",
       "historicalEvidence": "r12-runner-debug-results.json",
       "independentArchiveReview": "r12-debug-archive-independent-review.json",
       "jobCompletedAt": "2026-12-01T17:00:55Z",
@@ -392,17 +392,33 @@
       },
       "freshArchive": {
         "fileName": "logs_126263201817 (1).zip",
-        "downloadStatus": "BROWSER_DOWNLOAD_REPORTED_AFTER_JOB_COMPLETION",
-        "contentsInspected": false,
-        "bytes": null,
-        "sha256": null,
-        "accessLimit": "Browser URL/security policy blocked internal Downloads-page inspection; no workaround attempted."
+        "downloadStatus": "ATTACHED_AND_INSPECTED",
+        "accessibleToLinuxExecutor": true,
+        "contentsInspected": true,
+        "status": "VALID_ARCHIVE_CLEANUP_ONLY_BENCHMARK_DIAGNOSTICS_ABSENT",
+        "bytes": 13112,
+        "entryCount": 3,
+        "sha256": "6f8a8f56de048ee8418ca48dea390a9404178c702748eda336ce754b56d387fd",
+        "nestedZipInspected": true,
+        "nestedDiagnosticLogCount": 2,
+        "runBindingRecoveredFromContents": true,
+        "boundRunId": 46684565340,
+        "boundAttempt": 2,
+        "boundSnapshot": "8def97f5695c8a874406aa2174d51b13e6be1cc8",
+        "boundJobId": 142823739953,
+        "boundJobName": "cleanup",
+        "boundRunnerId": 1000086977,
+        "benchmarkJobId": 142783736996,
+        "benchmarkDiagnosticsPresent": false,
+        "accessLimit": "Resolved by the user attachment; the earlier browser Downloads-page restriction remains historical."
       },
       "cleanupJob": {
         "jobId": 142823739953,
         "conclusion": "success",
         "completedAt": "2026-12-01T17:01:14Z"
-      }
+      },
+      "providerTerminalEvidence": "r12-debug-archive-recovery.json",
+      "postCompletionArchiveReview": "r12-debug-postcompletion-archive-review.json"
     },
     "wholeCheckoutProtocol": {
       "reference": "performance-protocol.json",
@@ -433,8 +449,32 @@
       "versionFileComparisons": 548,
       "allSizesSha256AndGitBlobsEqual": true,
       "measurementsRemainAttributedTo": "R8"
+    },
+    "nextDiagnostic": {
+      "round": "R13",
+      "kind": "OPT_IN_INDEX_PROCESS_DIAGNOSTIC",
+      "status": "PREPARED_NOT_DISPATCHED",
+      "spec": "packages/app-shell/e2e/performance/atlas/atlas-index-diagnostic.spec.ts",
+      "config": "packages/app-shell/e2e/performance/playwright.config.ts",
+      "purpose": "Investigate the missing native process return and earlier SIGTERM with direct process and Linux resource observations.",
+      "questions": [
+        "Was an OS process created, with a PID observable through ActivityMonitor and /proc?",
+        "What process and cgroup memory observations precede the interruption?",
+        "What EOF, process-exit, SIGTERM or SIGINT observations are retained?"
+      ],
+      "ciOrder": [
+        "E2E types on GitHub Actions/Linux",
+        "Opt-in index-process diagnostic on GitHub Actions/Linux after the types gate passes"
+      ],
+      "wholeCheckoutProtocolChanged": false,
+      "budgetChanged": false,
+      "localTestsAllowed": false,
+      "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
+      "source": null,
+      "runId": null,
+      "result": null
     }
   },
-  "updatedAt": "2026-12-01T20:30:38.887Z",
+  "updatedAt": "2026-12-01T21:17:34.871015+00:00",
   "continuationReviewer": "/root/ux_ready_review"
 }
