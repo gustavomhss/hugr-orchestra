@@ -48,6 +48,9 @@ import { HttpApiEndpoint, HttpApiGroup, OpenApi } from "effect/unstable/httpapi"
 import { ServiceUnavailableError } from "../errors"
 import { LocationQuery, locationQueryOpenApi } from "./location"
 
+// Preserve the exact wire schema before HttpApi wraps its encoded transport as generic JSON.
+export const AtlasWorkspaceImpactResponse = Location.response(AtlasImpactResult)
+
 // The Atlas screen over the requested Location's Atlas store: the legacy `/atlas/*` instance routes with the same wire
 // shapes (an absent value is `null`, never omitted). A repository with no `.atlas/` answers `{ state: "empty" }`.
 export const AtlasGroup = HttpApiGroup.make("server.atlas")
@@ -495,7 +498,7 @@ export const AtlasGroup = HttpApiGroup.make("server.atlas")
   .add(
     HttpApiEndpoint.post("atlas.workspaceImpact", "/api/atlas/workspace/impact", {
       query: LocationQuery, payload: AtlasImpactInput,
-      success: Location.response(AtlasImpactResult), error: ServiceUnavailableError,
+      success: AtlasWorkspaceImpactResponse, error: ServiceUnavailableError,
     }).annotateMerge(locationQueryOpenApi).annotateMerge(OpenApi.annotations({
       identifier: "v2.atlas.workspaceImpact", summary: "Compare revision-bound Atlas impact and witnesses",
     })),

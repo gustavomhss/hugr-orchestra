@@ -1,12 +1,9 @@
 import type { SessionEvent } from "@orchestra/schema/session-event"
-import type { AtlasGroup } from "@orchestra/protocol/groups/atlas"
+import type { AtlasWorkspaceImpactResponse } from "@orchestra/protocol/groups/atlas"
 import type { Schema } from "effect"
-import type { HttpApiEndpoint } from "effect/unstable/httpapi"
 
 export type SessionEventEncoded = Schema.Codec.Encoded<typeof SessionEvent.Durable>
 
-// Keep the large revision/receipt union attached to its actual HttpApi success schema.
-// The generator can partition the Atlas group without duplicating this contract inline.
-export type AtlasWorkspaceImpactEncoded = Schema.Codec.Encoded<
-  HttpApiEndpoint.Success<HttpApiEndpoint.WithName<(typeof AtlasGroup.endpoints)[string], "atlas.workspaceImpact">>
->
+// HttpApi's Json wrapper widens Encoded to Schema.Json. Use the same pre-transport
+// schema as the endpoint so the generated Client retains precise wire fields.
+export type AtlasWorkspaceImpactEncoded = Schema.Codec.Encoded<typeof AtlasWorkspaceImpactResponse>
