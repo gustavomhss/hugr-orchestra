@@ -63,7 +63,7 @@ test("a scoped finish refuses a governed receipt before a review event or board 
     const stages: string[] = []
     child.resume = (id) => Effect.gen(function* () {
       const prompt = prompts.at(-1) ?? ""
-      const stage = prompt.includes("Stage: finish") ? "finish" : prompt.includes("Stage: hunt") ? "hunt" : prompt.includes("Stage: verify") ? "verify" : prompt.includes("review-entry") ? "entry" : "other"
+      const stage = prompt.includes("artifact JSON:") ? "finish" : prompt.includes("Stage: hunt") ? "hunt" : prompt.includes("Stage: verify") ? "verify" : prompt.includes("review-entry") ? "entry" : "other"
       stages.push(stage)
       if (!prompt.includes("artifact JSON:") || stage !== "finish") return
       if (prompt.includes("entry stage returned no eligible record"))
