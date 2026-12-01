@@ -1,10 +1,10 @@
 name: SOL native review recovery host
-# Operational launch: replace the unstarted rerun request 46562689300; upload only to the new bound job.
+# Operational continuation: preserve the real FIX_FIRST at6111 and resume the original Session from terminal6120.
 
 # This host restores a real private checkpoint. It never submits a prompt or approves a plan.
 on:
   push:
-    branches: [sol-native-v4]
+    branches: [sol-native-v5]
     paths: [.github/workflows/sol-native-resume.yml]
 
 permissions:
@@ -77,12 +77,12 @@ jobs:
           CARD = "a61ec8b58049064be766ab3152c5c4abb346e20d46caa06d02825ba5932f58ac"
           RUNTIME = "c88a2cab724a337e0327987816639622d3ad3b04"
           CASE = "3c199f8ba92a808da542b387ef869dacf73cf9a2"
-          # Exact paired DB bytes from terminal checkpoint c71290efe2694359859a6313c2edbb65 (host 46548546929).
+          # Exact paired DB bytes from terminal checkpoint 525271799a75479790061af95b18b6f3 (host 46569272178).
           # No native records are recreated.
-          CHECKPOINT = "67665b65b78ddd07a650ffcec6317343b46c72dc77d7c1897b87925970f075bd"
-          RESTORED_SEQUENCE = 6036
-          CHECKPOINT_BYTES = 230554578
-          CREDENTIAL_COUNT = 4
+          CHECKPOINT = "644eaee6278c333d2b15d88bf3582bd4064a6e07299e9fadf0edd781d17737e2"
+          RESTORED_SEQUENCE = 6120
+          CHECKPOINT_BYTES = 237504004
+          CREDENTIAL_COUNT = 5
           
           
           def require(condition, message):
