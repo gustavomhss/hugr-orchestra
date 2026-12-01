@@ -7,7 +7,7 @@
 //
 // `openSurface(repoPath)` is the read and write API of the Orchestra Atlas screen (./types.ts has every shape).
 // READS: `snapshot` is the object specs/atlas-ui/mock/extract.py writes (./read-store.ts, ./read-git.ts,
-// ./read-index.ts) plus lead decision D3b's committed Own, Memory and territories (./read-own-memory.ts); `reasoning` is one staged row's model reasoning; `own` and `health` are the composed runtime's
+// ./read-catalog-index.ts) plus lead decision D3b's committed Own, Memory and territories (./read-own-memory.ts); `reasoning` is one staged row's model reasoning; `own` and `health` are the composed runtime's
 // `own` leg and its doctor legs. WRITES go through the composed runtime's own doors and never a second one: `promote`
 // is `ComposedRuntime.promote`, `draft` is `draftVerdict` + `checkVerdict` over `ComposedRuntime.draft`/`check`, `emit`
 // and `link` are `handler.handle` on `atlas-emit` and `atlas-link`. `verify` is `verifyFactVerdict` over the verify-fact

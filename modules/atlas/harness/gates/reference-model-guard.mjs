@@ -18,7 +18,7 @@
 // forces the classification to be DECLARED rather than discovered by the next reviewer.
 //
 // ── DECLARED COUNTS (gate-checked; a drift here FAILS this gate) ────────────────────────────────────────
-//   declared-modules: 36 · dead-value-exports: 112 · type-reachable: 4
+//   declared-modules: 37 · dead-value-exports: 114 · type-reachable: 4
 //   These three are read back from THIS file and asserted against the measured tree at the foot of the run
 //   (see "THE HEADER STATES COUNTS, AND THIS CHECKS THEM"). No count is QUOTED anywhere else in this
 //   header — a quoted integer that nothing checks is exactly what rotted here (task #143); this one cannot.
@@ -137,6 +137,10 @@ const BUILTIN_LEDGER = {
 
   // ── @atlas/adapter-io — the outer ring, where a reader is most likely to assume "shipped". ────────────
   "packages/adapter-io/src/poke-file.ts": { values: 3, shipped: null, banner: true }, // the third transport; nothing constructs it (task #36)
+  // Orchestra's packages/core/src/atlas-genesis.ts consumes both readers through the installed
+  // `@orchestra/atlas-boundary/genesis-knowledge` entry bundled by boundary/script/build.ts.
+  // Like surface-mine below, this is shipped host code outside the analyser's packages/*/src subtree.
+  "packages/adapter-io/src/genesis-knowledge.ts": { values: 2, shipped: "boundary/script/build.ts", banner: false },
   // The committed card tree's writers (repo-layout design §3, §8 step 5): the public-or-private answer that decides
   // redaction. Its caller is the merge-queue host, which is not built yet. `card-log.ts` and `transcript-blobs.ts`
   // are GONE from this ledger: `atlas respawn` (`respawn-brief.ts`) reads attempts and checks committed transcripts,

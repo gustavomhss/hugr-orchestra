@@ -7,7 +7,8 @@ import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { afterEach, describe, expect, it } from "vitest"
-import { readDependents } from "../src/surface/read-index.js"
+import { readCatalogIndex } from "../src/surface/read-catalog-index.js"
+import { createReadSources } from "../src/surface/read-source.js"
 import { makeFixScip } from "./harness/fix-scip.js"
 
 const cleanups: (() => void)[] = []
@@ -22,27 +23,36 @@ function storeDir(): string {
   return dir
 }
 
-describe("surface read-index — dependents from .atlas/index.scip", () => {
+describe("surface catalog index — dependents from .atlas/index.scip", () => {
   it("folds the resolved depends-on edges to file → sorted users, and counts them", () => {
     const scip = makeFixScip()
     cleanups.push(scip.cleanup)
     const dir = storeDir()
     copyFileSync(scip.scipPath, join(dir, ".atlas", "index.scip"))
-    expect(readDependents(dir)).toEqual({
-      scip: true,
-      dependents: { "src/util.ts": ["src/app.ts"] },
-      dependentCount: { "src/util.ts": 1 },
-    })
+    const index = readCatalogIndex(dir, createReadSources(dir))
+    expect(index.scip).toBe(true)
+    expect(index.dependents).toEqual({ "src/util.ts": ["src/app.ts"] })
+    expect(index.dependentCount).toEqual({ "src/util.ts": 1 })
+    expect(index.source.state).toBe("available")
   })
 
   it("answers scip false and empty maps when there is no index file", () => {
-    expect(readDependents(storeDir())).toEqual({ scip: false, dependents: {}, dependentCount: {} })
+    const dir = storeDir()
+    const index = readCatalogIndex(dir, createReadSources(dir))
+    expect(index.scip).toBe(false)
+    expect(index.dependents).toEqual({})
+    expect(index.dependentCount).toEqual({})
+    expect(index.source.state).toBe("missing")
   })
 
   it("answers scip true and empty maps when the index file is unreadable", () => {
     const dir = storeDir()
-    // The same garbage test/scip-corrupt-guard.test.ts proves `readScipOrEmpty` degrades on.
+    // Keep the corrupt protobuf case from test/scip-corrupt-guard.test.ts on the reader the snapshot uses.
     writeFileSync(join(dir, ".atlas", "index.scip"), Buffer.from("this is not a scip protobuf \x00\xff\xfe garbage", "binary"))
-    expect(readDependents(dir)).toEqual({ scip: true, dependents: {}, dependentCount: {} })
+    const index = readCatalogIndex(dir, createReadSources(dir))
+    expect(index.scip).toBe(true)
+    expect(index.dependents).toEqual({})
+    expect(index.dependentCount).toEqual({})
+    expect(index.source.state).toBe("unreadable")
   })
 })
