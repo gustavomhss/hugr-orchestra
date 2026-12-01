@@ -18,6 +18,14 @@ A [PR #1791](https://github.com/gustavomhss/hugr-orchestra/pull/1791) acrescenta
 
 Os controles novos e a qualificação focada em Linux ficam vinculados ao candidato e aos resultados registrados na PR. Este complemento melhora a observação de uma futura recorrência; as causas históricas e o parecer original permanecem como documentados acima.
 
+## Continuação do cold review — PR #1797
+
+A [PR #1797](https://github.com/gustavomhss/hugr-orchestra/pull/1797) conclui os seis followups demonstrados na revisão posterior à PR #1791: ancestralidade CLI após falha transitória; entrega e encerramento de auto-reply TUI; identidade literal de arquivos POSIX; cancelamento da geração protegida Desktop; completude física dos diagnósticos Core/Desktop; e aprovação Relay diante de rotas dinâmicas e cache compartilhado. O [recibo desta continuação](evidence/cold-review-followup-20261201.json) preserva os REDs, as correções intermediárias, os snapshots de cada GREEN, a revisão independente e os hashes dos arquivos qualificados.
+
+A qualificação é focada em **Linux**: CLI 14 passes, TUI 38, App 79, Core 35 e um skip específico de Darwin, diagnósticos Desktop 12, lifecycle Desktop 22, confirmação protegida final 2 e Relay 106. Os grupos se sobrepõem e não devem ser somados como casos únicos. Os comandos `bun typecheck` dos cinco pacotes afetados passaram nas execuções registradas; um config suplementar também qualificou explicitamente os quatro testes/fixtures Desktop alterados, que o config normal exclui. Os guards da PR verificam a publicação final. Não se afirma uma nova suíte integral de todos os pacotes no commit documental.
+
+O fechamento histórico dos **65 achados originais** permanece separado destes seis followups. As causas históricas de Cassandra/broker e Desktop continuam **UNKNOWN**. Em **G3**, o focused de 77 passes não executou os três asserts Windows de `default-headers.test.ts` e `write.test.ts` que falharam na matriz de 139 passes/3 falhas; o planner atual exclui `httpapi-codegen` no Windows. Essa lacuna permanece explícita, sem nova execução Windows nesta continuação. O inventário H1–H14/N1–N2 estabelece cobertura documental, sem certificação global nova.
+
 ## Planejamento e checkpoints históricos
 
 Autorização do owner: delegar simples em quatro partes; planejar complexos antes da implementação; uma única PR. Base de implementação: `74bfb2f4474e3c8a2657af6730edbfd90504816c` (`origin/dev` no despacho). Integração: branch `audit-remediation`, worktree `orchestra-fixes`. O snapshot auditado antigo e sua evidência permanecem separados e não serão tratados como prova de falha atual sem revalidação.
