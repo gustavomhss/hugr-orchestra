@@ -8,13 +8,25 @@ import { AtlasWorkspace } from "./atlas-workspace"
 type File = AtlasHostPreview["files"][number]
 
 /** These paths come only from the verified native projection, never from an execute request. */
-export async function captureFiles(root: string, files: readonly { readonly path: string; readonly content: string }[]) {
+export async function captureFiles(
+  root: string,
+  files: readonly { readonly path: string; readonly content: string }[],
+) {
   if (files.length > 1000 || new Set(files.map((file) => file.path)).size !== files.length)
     throw new Error("Ownership output file set is invalid")
-  return Promise.all(files.map(async (file): Promise<File> => {
-    const content = await read(root, file.path)
-    return { ...file, beforeDigest: content === undefined ? null : readDigest(content), afterDigest: readDigest(file.content) }
-  }))
+  return Promise.all(
+    files.map(async (file): Promise<File> => {
+      const content = await read(root, file.path)
+      // Native materializations also carry an in-memory receipt. Its bytes already live in content;
+      // only the public file fields belong in the persisted preview and its schema-stable digest.
+      return {
+        path: file.path,
+        content: file.content,
+        beforeDigest: content === undefined ? null : readDigest(content),
+        afterDigest: readDigest(file.content),
+      }
+    }),
+  )
 }
 
 /** Snapshot is supplied last by the native writer. Partial interruption remains reconcilable by exact file digest. */
@@ -23,7 +35,8 @@ export async function materialize(root: string, files: readonly File[]) {
     if (readDigest(file.content) !== file.afterDigest) throw new Error("Prepared ownership content digest mismatch")
     const content = await read(root, file.path)
     const digest = content === undefined ? null : readDigest(content)
-    if (digest !== file.beforeDigest && digest !== file.afterDigest) throw new Error(`Ownership target changed: ${file.path}`)
+    if (digest !== file.beforeDigest && digest !== file.afterDigest)
+      throw new Error(`Ownership target changed: ${file.path}`)
     return digest === file.afterDigest
   }
   for (const file of files) await check(file)
@@ -34,14 +47,21 @@ export async function materialize(root: string, files: readonly File[]) {
   }
   for (const file of files) {
     const content = await read(root, file.path)
-    if (content === undefined || readDigest(content) !== file.afterDigest) throw new Error(`Ownership publication not confirmed: ${file.path}`)
+    if (content === undefined || readDigest(content) !== file.afterDigest)
+      throw new Error(`Ownership publication not confirmed: ${file.path}`)
   }
   return files.map((file) => file.path)
 }
 
 async function fenced(root: string, name: string, create: boolean) {
-  if (!name || name.length > 4096 || path.isAbsolute(name) || name.includes("\\") || /[\x00-\x1f]/.test(name) ||
-      name.split("/").some((part) => !part || part === "." || part === ".." || part === ".git" || part === ".atlas"))
+  if (
+    !name ||
+    name.length > 4096 ||
+    path.isAbsolute(name) ||
+    name.includes("\\") ||
+    /[\x00-\x1f]/.test(name) ||
+    name.split("/").some((part) => !part || part === "." || part === ".." || part === ".git" || part === ".atlas")
+  )
     throw new Error("Ownership target path is invalid")
   const resolved = await fs.realpath(root)
   if (resolved !== path.resolve(root)) throw new Error("Project directory is not canonical")
@@ -49,9 +69,10 @@ async function fenced(root: string, name: string, create: boolean) {
   const parts = name.split("/")
   for (const part of parts.slice(0, -1)) {
     current = path.join(current, part)
-    if (create) await fs.mkdir(current).catch((error: unknown) => {
-      if (!(error instanceof Error && "code" in error && error.code === "EEXIST")) throw error
-    })
+    if (create)
+      await fs.mkdir(current).catch((error: unknown) => {
+        if (!(error instanceof Error && "code" in error && error.code === "EEXIST")) throw error
+      })
     const stat = await fs.lstat(current).catch((error: unknown) => {
       if (!create && error instanceof Error && "code" in error && error.code === "ENOENT") return undefined
       throw error
@@ -82,5 +103,7 @@ async function read(root: string, name: string): Promise<string | undefined> {
     const content = bytes.toString("utf8")
     if (!Buffer.from(content, "utf8").equals(bytes)) throw new Error("Ownership target is not valid UTF-8")
     return content
-  } finally { await file.close() }
+  } finally {
+    await file.close()
+  }
 }

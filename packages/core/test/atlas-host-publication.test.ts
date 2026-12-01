@@ -1,12 +1,12 @@
 import { expect, test } from "bun:test"
-import { Effect } from "effect"
+import { Effect, Schema } from "effect"
 import { ChildProcess } from "effect/unstable/process"
 import { access, mkdir, readFile, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { publishTerritoryCatalog } from "@orchestra/atlas-boundary"
 import { openSurface, prepareWorkspaceOwn } from "@orchestra/atlas-boundary/surface"
 import { AbsolutePath } from "@orchestra/schema/schema"
-import type { AtlasHostExecuteInput } from "@orchestra/schema/atlas-host"
+import { AtlasHostPreview, type AtlasHostExecuteInput } from "@orchestra/schema/atlas-host"
 import { AtlasHost } from "../src/atlas-host"
 import { LayerNode } from "../src/effect/layer-node"
 import { AppProcess } from "../src/process"
@@ -93,6 +93,7 @@ test("native ownership publication writes its reviewed preview and reopens one h
       expect(prepared.preview.files.length).toBeGreaterThanOrEqual(5)
       expect(prepared.preview.files.at(-1)?.path).toBe("OWN-SNAPSHOT.json")
       expect(prepared.preview.files.every((file) => file.beforeDigest === null)).toBe(true)
+      expect(Schema.decodeUnknownSync(AtlasHostPreview)(prepared.preview)).toEqual(prepared.preview)
       for (const file of prepared.preview.files)
         yield* Effect.promise(async () => {
           await expect(access(path.join(checkout.path, file.path))).rejects.toThrow()
