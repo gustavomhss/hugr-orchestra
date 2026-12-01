@@ -25,7 +25,7 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
   const bootstrapPending = new Set<Request>()
   const bootstrapPath = (request: Request) => {
     const url = new URL(request.url())
-    return bootstrapPaths.includes(url.pathname) && url.searchParams.get("location")?.includes(SYNTHETIC.directory)
+    return bootstrapPaths.includes(url.pathname) && url.searchParams.get("location[directory]") === SYNTHETIC.directory
       ? url.pathname
       : undefined
   }

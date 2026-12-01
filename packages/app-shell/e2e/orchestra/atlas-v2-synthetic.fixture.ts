@@ -4,7 +4,8 @@ import { Schema } from "effect"
 import { AtlasQueryInput, AtlasQueryPlanInput } from "@orchestra/schema/atlas-query"
 import { AtlasImpactInput } from "@orchestra/schema/atlas-impact"
 import { AtlasHostPrepareInput, AtlasHostExecuteInput, AtlasHostOperationResult } from "@orchestra/schema/atlas-host"
-import { AtlasWorkspaceArtifact, AtlasWorkspaceSave } from "@orchestra/schema/atlas-workspace"
+import { AtlasPromoteInput, AtlasPromoteResult } from "@orchestra/schema/atlas-screen"
+import { AtlasWorkspaceArtifact, AtlasWorkspaceLabel, AtlasWorkspaceSave } from "@orchestra/schema/atlas-workspace"
 import { mockOrchestraServer } from "../utils/mock-server"
 import {
   SYNTHETIC,
@@ -41,6 +42,7 @@ export async function setupSyntheticAtlas(page: Page, theme: "light" | "dark") {
   const unexpected: string[] = []
   const files: string[] = []
   const holds = new Map<string, Hold>()
+  let snapshot = syntheticSnapshot
   const entries = [...syntheticEntries] as {
     artifactId: string
     kind: "investigation" | "flow" | "screen-map" | "proposal"
@@ -147,7 +149,7 @@ export async function setupSyntheticAtlas(page: Page, theme: "light" | "dark") {
       hold.resolveRequest(record)
     }
     let data: unknown
-    if (method === "GET" && url.pathname === "/api/atlas/snapshot") data = syntheticSnapshot
+    if (method === "GET" && url.pathname === "/api/atlas/snapshot") data = snapshot
     else if (method === "GET" && url.pathname === "/api/atlas/review") data = syntheticReview
     else if (method === "GET" && url.pathname === "/api/atlas/health") data = syntheticHealth
     else if (method === "GET" && url.pathname === "/api/atlas/genesis/knowledge") data = { kind: "not-configured" }
@@ -162,6 +164,49 @@ export async function setupSyntheticAtlas(page: Page, theme: "light" | "dark") {
     else if (method === "GET" && url.pathname.startsWith("/api/atlas/workspace/artifacts/")) {
       const id = decodeURIComponent(url.pathname.slice("/api/atlas/workspace/artifacts/".length))
       data = artifacts.has(id) ? { state: "ok", artifact: artifacts.get(id) } : { state: "missing", artifactId: id }
+    } else if (
+      method === "PUT" &&
+      url.pathname.startsWith("/api/atlas/workspace/artifacts/") &&
+      url.pathname.endsWith("/label")
+    ) {
+      const id = decodeURIComponent(url.pathname.slice("/api/atlas/workspace/artifacts/".length, -"/label".length))
+      const input = Schema.decodeUnknownSync(AtlasWorkspaceLabel)(body)
+      const index = entries.findIndex((entry) => entry.artifactId === id)
+      if (index < 0) data = { state: "missing", artifactId: id }
+      else if (input.expectedRevision !== revision)
+        data = { state: "conflict", currentRevision: revision, reason: "synthetic-revision-conflict" }
+      else {
+        // Labels are a mutable collection projection. Stored artifact bytes stay untouched.
+        entries[index] = { ...entries[index], title: input.title, updatedAt: SYNTHETIC.now }
+        revision++
+        data = { state: "ok", artifactId: id, revision, reconciled: false }
+      }
+    } else if (method === "POST" && url.pathname === "/api/atlas/promote") {
+      const input = Schema.decodeUnknownSync(AtlasPromoteInput)(body)
+      const selected = snapshot.candidates.filter((fact) => !input.nodeKeys || input.nodeKeys.includes(fact.key))
+      const accepted = selected.filter((fact) => fact.key === "synthetic-candidate")
+      data = Schema.decodeUnknownSync(AtlasPromoteResult)({
+        state: "ok",
+        read: true,
+        candidates: selected.length,
+        promoted: accepted.length,
+        refused: selected.length - accepted.length,
+        rows: selected.map((fact) =>
+          fact.key === "synthetic-candidate"
+            ? { nodeKey: fact.key, settled: true, id: "synthetic-admission" }
+            : { nodeKey: fact.key, settled: false, rejected: "ungrounded" },
+        ),
+        held: [],
+        unknown: [],
+      })
+      // A declared synthetic post-receipt read, not a native admission or a native manifest.
+      snapshot = {
+        ...snapshot,
+        gen: snapshot.gen + 1,
+        stagingGen: snapshot.stagingGen + 1,
+        facts: [...snapshot.facts, ...accepted.map((fact) => ({ ...fact, promoted: true }))],
+        candidates: snapshot.candidates.filter((fact) => !accepted.some((item) => item.key === fact.key)),
+      }
     } else if (method === "POST" && url.pathname === "/api/atlas/workspace/query-plan") {
       const input = Schema.decodeUnknownSync(AtlasQueryPlanInput)(body)
       data = {
@@ -173,7 +218,7 @@ export async function setupSyntheticAtlas(page: Page, theme: "light" | "dark") {
         sourceRefs: [SYNTHETIC.fact, input.scope],
       }
     } else if (method === "POST" && url.pathname === "/api/atlas/workspace/query")
-      data = syntheticQuery(Schema.decodeUnknownSync(AtlasQueryInput)(body))
+      data = syntheticQuery(Schema.decodeUnknownSync(AtlasQueryInput)(body), snapshot)
     else if (method === "POST" && url.pathname === "/api/atlas/workspace/impact")
       data = syntheticImpact(Schema.decodeUnknownSync(AtlasImpactInput)(body))
     else if (method === "POST" && url.pathname === "/api/atlas/workspace/artifacts") {
@@ -253,6 +298,7 @@ export async function setupSyntheticAtlas(page: Page, theme: "light" | "dark") {
     unexpected,
     files,
     artifacts,
+    entries,
     manifest: syntheticManifest,
     provenance: {
       kind: "synthetic-ui-fixture",
@@ -261,6 +307,12 @@ export async function setupSyntheticAtlas(page: Page, theme: "light" | "dark") {
       declaration:
         "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
       snapshotDigest: hash(JSON.stringify(syntheticSnapshot)),
+    },
+    renameExternally(id: string, title: string) {
+      const index = entries.findIndex((entry) => entry.artifactId === id)
+      if (index < 0) throw new Error("Synthetic concurrent label change requires an existing artifact")
+      entries[index] = { ...entries[index], title, updatedAt: SYNTHETIC.now }
+      revision++
     },
     holdNext(method: "GET" | "POST", path: string) {
       const key = `${method} ${path}`

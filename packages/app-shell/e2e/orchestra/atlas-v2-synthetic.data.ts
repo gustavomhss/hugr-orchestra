@@ -245,6 +245,12 @@ export const syntheticSnapshot = Schema.decodeUnknownSync(AtlasSnapshot)({
       "A preparação deve manter o alvo ao inspecionar outro objeto.",
       { promoted: false, slot: "invariant" },
     ),
+    fact(
+      "synthetic-candidate-refused",
+      `${SYNTHETIC.scope}/v2/query-workspace.tsx`,
+      "A fonte deve ser revista antes da aceitação.",
+      { promoted: false, slot: "invariant" },
+    ),
   ],
   dependents: {
     [SYNTHETIC.anchor]: [SYNTHETIC.consumer, SYNTHETIC.component],

@@ -13,6 +13,7 @@ import { setupSyntheticAtlas } from "./atlas-v2-synthetic.fixture"
 import { createCaptureHarness } from "./atlas-v2-capture.helpers"
 import { exploreFactSource, knowledgeSurfaces, queryPlanResultSave, screensAndFlows } from "./atlas-v2-capture.journeys"
 import { hostOperationLifetime, impactWitnessDiffSource, proposalContextPreview } from "./atlas-v2-capture.impact-host"
+import { promotionMixedReceipt, proposalAcceptanceSave, queryArtifactLifecycle } from "./atlas-v2-capture.extensions"
 
 type Capture = {
   file: string
@@ -441,6 +442,7 @@ for (const width of [1440, 1024, 390]) {
         expect(testInfo.config.metadata.bundle).toBe("production")
         const fixture = await setupSyntheticAtlas(page, theme)
         const h = createCaptureHarness(page, testInfo, fixture, { width, height: 900, theme })
+        const extended = width === 1440 && theme === "light"
         let completed = false
         try {
           await test.step("Home", async () => {
@@ -452,18 +454,23 @@ for (const width of [1440, 1024, 390]) {
           })
           await test.step("Map, ownership, fact, source and browser history", () => exploreFactSource(h))
           await test.step("Knowledge, review, memory, activity, operations and discovery", () => knowledgeSurfaces(h))
+          if (extended) await test.step("Mixed promotion receipt and retained refusal", () => promotionMixedReceipt(h))
           await test.step("Explicit query plan, execution and saved result", () => queryPlanResultSave(h))
+          if (extended)
+            await test.step("Query label conflict, linked rerun and explanatory flow", () => queryArtifactLifecycle(h))
           await test.step("Screen mapping and explanatory flow", () => screensAndFlows(h))
           await test.step("Comparison, side-local paths, removed object and diff", () => impactWitnessDiffSource(h))
           await test.step("Proposal and explicit context preview", () => proposalContextPreview(h))
-          if (width === 1440 && theme === "light")
-            await test.step("Pending operation identity and stale recovery", () => hostOperationLifetime(h))
+          if (extended) await test.step("Manual proposal review, save and reopen", () => proposalAcceptanceSave(h))
+          if (extended) await test.step("Pending operation identity and stale recovery", () => hostOperationLifetime(h))
           expect(h.journeys).toEqual([
             "explore-fact-source-history",
+            ...(extended ? ["review-mixed-promotion-receipt"] : []),
             "query-plan-result-save",
+            ...(extended ? ["query-label-conflict-linked-rerun-flow"] : []),
             "impact-witness-diff-source-history",
             "proposal-context-preview",
-            ...(width === 1440 && theme === "light" ? ["host-operation-lifetime-and-stale-recovery"] : []),
+            ...(extended ? ["proposal-inspect-accept-save-reopen", "host-operation-lifetime-and-stale-recovery"] : []),
           ])
           h.healthy()
           completed = true

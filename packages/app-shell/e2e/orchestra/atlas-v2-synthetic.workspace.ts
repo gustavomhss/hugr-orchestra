@@ -12,13 +12,13 @@ import {
 } from "./atlas-v2-synthetic.data"
 
 // These responses exercise presentation and identity handling only. They are not native query or host evidence.
-export function syntheticQuery(input: AtlasQueryInput) {
+export function syntheticQuery(input: AtlasQueryInput, snapshot = syntheticSnapshot) {
   const scope = syntheticNodes.find((node) => node.id === input.operation.scope)
   if (!scope) throw new Error(`Unconfigured synthetic query scope: ${input.operation.scope}`)
   const dependent = input.operation.mode === "dependents"
   const facts = dependent
     ? []
-    : syntheticSnapshot.facts.filter(
+    : snapshot.facts.filter(
         (fact) =>
           !fact.supersededBy &&
           (scope.id === "." || fact.file === scope.id || fact.file.startsWith(scope.id + "/")) &&
