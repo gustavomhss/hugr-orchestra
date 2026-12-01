@@ -79,6 +79,7 @@
   "sampling": {
     "samplesPerOperationPerRepeat": 34,
     "totalSamplesPerOperationAcrossOfficialRepeats": 102,
+    "repeatEvidence": "Qualify exactly three completed receipts with distinct repeatEachIndex 0/1/2 against the official test-ci-evidence/playwright-selection.json and playwright-runtime.json config.projects[].repeatEach=3. Worker project.repeatEach is recorded as the base configuration, not the effective CLI repeat count. An absent, duplicated or failed repeat leaves the aggregate NOT_CERTIFIED.",
     "warmupLocalSelections": 6,
     "warmupCachedScopeChanges": 4,
     "firstOpeningWarmup": 0,
@@ -124,5 +125,11 @@
   "acceptance": "The official benchmark asserts scenario and collection, not machine-dependent budgets. The receipt evaluates each unchanged target. A complete upper-bound p95 within budget is numerical support only, pending independent bitmap review for the declared profile; a higher bound or incomplete collection is NOT_CERTIFIED, with raw evidence retained. Production-wide, cold-backend and other topology coverage remain separate.",
   "stopCondition": "Existing native indexing cannot index the unchanged checkout, a source is mutated, the real HTTP composition fails, or required bitmap/identity evidence is unavailable. Emit a concrete blocked/partial receipt; do not fall back to synthetic data.",
   "resumeCondition": "The concrete native/runtime barrier is fixed in its owning work package and the same predeclared profile can execute.",
-  "localExecution": "forbidden; root coordinates GitHub Actions dispatch only"
+  "localExecution": "forbidden; root coordinates GitHub Actions dispatch only",
+  "instrumentationCorrection": {
+    "observedRun": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46584401464",
+    "reason": "Playwright 1.59.1 workers report base project.repeatEach=1 while the official runner applies --repeat-each=3. The original worker assertion blocked all three repeats before native bootstrap.",
+    "change": "Record the worker value and validate the effective count in the official runner receipts during aggregation; keep 34 samples per operation per repeat, three repeats, all budgets, clocks, corpus and warmup unchanged.",
+    "priorResult": "0/3 passed; zero native bootstraps and samples; no performance or store-preservation claim."
+  }
 }

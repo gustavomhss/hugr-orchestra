@@ -66,6 +66,27 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
         : ["screens", "flows", "changes", "proposals"].includes(props.route.query.surface)
           ? props.route.query.surface
           : "map"
+  function bindPerspectives(nav: HTMLElement) {
+    const reveal = () => {
+      const selected = nav.querySelector<HTMLElement>(`[data-atlas-perspective="${surface()}"]`)
+      if (!selected || !nav.clientWidth) return
+      const bounds = nav.getBoundingClientRect()
+      const item = selected.getBoundingClientRect()
+      const left = bounds.left + nav.clientLeft
+      const right = left + nav.clientWidth
+      const distance = item.left < left ? item.left - left : item.right > right ? item.right - right : 0
+      // Move only this horizontal strip. Deep links and resizes must not move
+      // the reading position or take focus from the user's current control.
+      if (distance) nav.scrollBy({ left: distance, behavior: "instant" })
+    }
+    const observer = new ResizeObserver(reveal)
+    observer.observe(nav)
+    createEffect(() => {
+      for (const button of nav.children) observer.observe(button)
+      reveal()
+    })
+    onCleanup(() => observer.disconnect())
+  }
   const selectInMap = (id: string) =>
     atlas.go(investigationHref(props.route, "explore", { surface: "map", object: id }))
   const ownId = () => props.route.query.own ?? context().scope
@@ -447,11 +468,16 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
           <div class="atw-layout" classList={{ "has-panel": panel() }}>
             <div class="atw-content">
               <Show when={exploring()}>
-                <nav class="atw-perspectives" aria-label={language.t("orchestra.atlas.narrative.surfaceLabel")}>
+                <nav
+                  ref={bindPerspectives}
+                  class="atw-perspectives"
+                  aria-label={language.t("orchestra.atlas.narrative.surfaceLabel")}
+                >
                   <For each={["map", "screens", "flows", "changes", "proposals"] as const}>
                     {(id) => (
                       <button
                         type="button"
+                        data-atlas-perspective={id}
                         aria-current={surface() === id ? "page" : undefined}
                         onClick={() => atlas.go(investigationHref(props.route, "explore", { surface: id }))}
                       >

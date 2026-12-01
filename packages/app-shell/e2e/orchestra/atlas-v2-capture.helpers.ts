@@ -93,6 +93,23 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
       if (!(root instanceof HTMLElement)) throw new Error("Atlas workspace is not mounted")
       const bound = root.getBoundingClientRect()
       const families = [...document.fonts].filter((font) => font.status === "loaded").map((font) => font.family)
+      const navigation = root.querySelector<HTMLElement>(".atw-perspectives")
+      const navigationBounds = navigation?.getBoundingClientRect()
+      const perspectiveNavigation =
+        navigation && navigationBounds && navigation.getClientRects().length
+          ? {
+              left: navigationBounds.left + navigation.clientLeft,
+              right: navigationBounds.left + navigation.clientLeft + navigation.clientWidth,
+              scrollLeft: navigation.scrollLeft,
+              options: [...navigation.querySelectorAll<HTMLElement>("button")].map(
+                (button) => button.dataset.atlasPerspective,
+              ),
+              active: [...navigation.querySelectorAll<HTMLElement>('button[aria-current="page"]')].map((button) => {
+                const bounds = button.getBoundingClientRect()
+                return { id: button.dataset.atlasPerspective, left: bounds.left, right: bounds.right }
+              }),
+            }
+          : null
       const containers = [
         ...root.querySelectorAll<HTMLElement>(".atw-content, .atw-inspector, .atw-panel-body, .atlas-v2:not([hidden])"),
       ]
@@ -125,6 +142,7 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
         fonts: { status: document.fonts.status, loaded: [...new Set(families)] },
         typography,
         containers,
+        perspectiveNavigation,
       }
     })
     const file = `atlas-v2-synthetic-${name}-${variant.width}-${variant.theme}.png`
@@ -143,6 +161,21 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
     for (const container of layout.containers)
       if (container.readingSurface || !/auto|scroll/.test(container.overflowX))
         checkGeometry(`unintended overflow in ${container.name}`, container.scrollWidth, "<=", container.width + 1)
+    if (layout.perspectiveNavigation) {
+      const navigation = layout.perspectiveNavigation
+      expect(navigation.options, "All exploration destinations remain available").toEqual([
+        "map",
+        "screens",
+        "flows",
+        "changes",
+        "proposals",
+      ])
+      expect(navigation.active, "One exploration destination is current").toHaveLength(1)
+      for (const active of navigation.active) {
+        checkGeometry(`active ${active.id} tab left edge`, active.left, ">=", navigation.left - 1)
+        checkGeometry(`active ${active.id} tab right edge`, active.right, "<=", navigation.right + 1)
+      }
+    }
     geometryViolations.push(...captureViolations)
     expect(layout.fonts.status).toBe("loaded")
     expect(layout.fonts.loaded.length, "Bundled fonts should load in the production capture").toBeGreaterThan(0)
