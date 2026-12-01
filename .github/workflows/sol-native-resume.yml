@@ -406,12 +406,17 @@ jobs:
           nohup "$probe/cloudflared" tunnel --no-autoupdate --protocol http2 --url ssh://127.0.0.1:22231 > "$probe/tunnel.log" 2>&1 < /dev/null &
           echo "$!" > "$probe/tunnel.pid"
           host=''
-          for _ in $(seq 1 30); do
+          for _ in $(seq 1 90); do
             host=$(grep -Eo '[a-z0-9-]+\.trycloudflare\.com' "$probe/tunnel.log" | head -1 || true)
             if [[ -n "$host" ]]; then break; fi
+            kill -0 "$(cat "$probe/tunnel.pid")" 2>/dev/null || break
             sleep 1
           done
-          [[ -n "$host" ]] || { echo 'Owner-key attachment did not become ready.' >&2; exit 1; }
+          [[ -n "$host" ]] || {
+            tail -60 "$probe/tunnel.log" >&2
+            echo 'Owner-key attachment did not become ready within its bounded startup window.' >&2
+            exit 1
+          }
           printf '%s ' "$host" > "$probe/route/known_hosts"
           cat "$probe/host.pub" >> "$probe/route/known_hosts"
           printf '%s\n' "$host" > "$probe/route/hostname"
