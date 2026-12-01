@@ -445,18 +445,18 @@ jobs:
           cat > "$root/operator/prepare-review-analyzers.ts" <<'TYPESCRIPT'
           // Proposed next-host preparation only. This file was not executed by its author.
           // Execute with `bun -e "$(cat "$root/operator/prepare-review-analyzers.ts")"`
-          // from the qualified runtime root, after exporting the server's exact XDG paths.
+          // from the qualified runtime's packages/core directory, after exporting the server's exact XDG paths.
           import assert from "node:assert/strict"
           import path from "node:path"
           import { createHash } from "node:crypto"
           import { readFile } from "node:fs/promises"
           import { Effect } from "effect"
           import { ChildProcess } from "effect/unstable/process"
-          import { LayerNode } from "./packages/core/src/effect/layer-node.ts"
-          import { AppProcess } from "./packages/core/src/process.ts"
-          import { BackendToolkit } from "./packages/core/src/backend-toolkit/index.ts"
-          import { ReviewPackAstGrep } from "./packages/core/src/review-toolkit/packs/ast-grep.ts"
-          import { ReviewPackGitleaks } from "./packages/core/src/review-toolkit/packs/gitleaks.ts"
+          import { LayerNode } from "./src/effect/layer-node.ts"
+          import { AppProcess } from "./src/process.ts"
+          import { BackendToolkit } from "./src/backend-toolkit/index.ts"
+          import { ReviewPackAstGrep } from "./src/review-toolkit/packs/ast-grep.ts"
+          import { ReviewPackGitleaks } from "./src/review-toolkit/packs/gitleaks.ts"
 
           assert.equal(process.platform, "linux")
           assert.equal(process.arch, "x64")
@@ -511,7 +511,7 @@ jobs:
           await Bun.write(process.env.SOL_ANALYZER_PREFLIGHT!, JSON.stringify(report) + "\n")
           console.log(JSON.stringify(report))
           TYPESCRIPT
-          cd "$root/runtime"
+          cd "$root/runtime/packages/core"
           if bun -e "$(cat "$root/operator/prepare-review-analyzers.ts")" > "$root/operator/review-analyzer-preflight.log" 2>&1; then
             test -s "$root/operator/review-analyzer-preflight.json" || {
               cat "$root/operator/review-analyzer-preflight.log" >&2
