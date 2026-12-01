@@ -75,7 +75,7 @@ const fixture = (options: Options = {}) => Effect.gen(function* () {
   })
   const model = ModelV2.Info.make({
     ...ModelV2.Info.empty(ProviderV2.ID.make("xai"), ModelV2.ID.make("grok-4.7")),
-    api: { type: "aisdk", id: "grok-4.7", package: options.catalog === "wrong-api" ? "@ai-sdk/anthropic" : "@ai-sdk/openai",
+    api: { type: "aisdk", id: ModelV2.ID.make("grok-4.7"), package: options.catalog === "wrong-api" ? "@ai-sdk/anthropic" : "@ai-sdk/openai",
       url: "https://catalog.example.invalid/v1", settings: { generation: { maxTokens: 999999 } } },
     request: { headers: { "x-project-overlay": "forbidden" }, body: { injected: "forbidden" }, variant: "project-variant" },
     capabilities: { tools: true, input: ["text"], output: ["text"] },
@@ -100,6 +100,7 @@ const fixture = (options: Options = {}) => Effect.gen(function* () {
         }),
         resolve: (selected) => Effect.sync(() => {
           expect(selected).toEqual(connection)
+          if (selected.type !== "credential") throw new Error("The xAI judge fixture requires a credential connection")
           resolved.push(selected.id)
           return options.connection === "oauth"
             ? Credential.OAuth.make({ type: "oauth", methodID: Integration.MethodID.make("fixture-oauth"),

@@ -155,7 +155,10 @@ const setup = Effect.gen(function* () {
           Effect.provideService(RelayWorkflowTransition.NativeEvaluator, evaluator), Effect.result,
         )
       }), { key }))
-      if (Result.isFailure(result)) return yield* result.failure
+      if (Result.isFailure(result)) {
+        if (!(result.failure instanceof RelayWorkflowBinding.Held)) return yield* Effect.die(result.failure)
+        return yield* result.failure
+      }
       return result.success
     }),
   })
