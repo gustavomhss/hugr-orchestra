@@ -1960,6 +1960,7 @@ type Endpoint27_13Input = {
   readonly verdict: Endpoint27_13Request["payload"]["verdict"]
   readonly reason: Endpoint27_13Request["payload"]["reason"]
   readonly token?: Endpoint27_13Request["payload"]["token"]
+  readonly expectedHash?: Endpoint27_13Request["payload"]["expectedHash"]
 }
 const Endpoint27_13 = (raw: RawClient["server.atlas"]) => (input: Endpoint27_13Input) =>
   raw["atlas.decide"]({
@@ -1969,6 +1970,7 @@ const Endpoint27_13 = (raw: RawClient["server.atlas"]) => (input: Endpoint27_13I
       verdict: input["verdict"],
       reason: input["reason"],
       ...(input["token"] === undefined ? {} : { token: input["token"] }),
+      ...(input["expectedHash"] === undefined ? {} : { expectedHash: input["expectedHash"] }),
     },
   }).pipe(Effect.mapError(mapClientError))
 

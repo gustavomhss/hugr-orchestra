@@ -313,6 +313,8 @@ export interface AtlasDecideInput {
 	readonly verdict: "ratified" | "rejected";
 	readonly reason: string;
 	readonly token?: string;
+	/** The fact content reviewed by the caller. Legacy callers may omit this precondition. */
+	readonly expectedHash?: string;
 }
 /** `atlas answer <questionId> <answer...>`. `drafted` marks a model's draft, which never proposes. */
 export interface AtlasAnswerInput {

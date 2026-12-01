@@ -1,8 +1,11 @@
 export const ATLAS_HOST_V2_COPY = {
-  "orchestra.atlas.host.recoveryDescription": "Inspect the original preparation and recorded outcome. This view restores an existing operation without preparing a new one.",
-  "orchestra.atlas.host.readUnavailable": "The current catalog is unavailable. This operation retains its original context; the host checks the conditions needed for reconciliation.",
+  "orchestra.atlas.host.recoveryDescription":
+    "Inspect the original preparation and recorded outcome. This view restores an existing operation without preparing a new one.",
+  "orchestra.atlas.host.readUnavailable":
+    "The current catalog is unavailable. This operation retains its original context; the host checks the conditions needed for reconciliation.",
   "orchestra.atlas.host.openOperation": "Open recorded operation",
-  "orchestra.atlas.host.operationUnavailable": "This operation could not be restored. Retry its recorded identity before creating another operation.",
+  "orchestra.atlas.host.operationUnavailable":
+    "This operation could not be restored. Retry its recorded identity before creating another operation.",
   "orchestra.atlas.host.contextDescription":
     "Prepare the working context for a specific agent. Review the exact content and its sources before creating a session.",
   "orchestra.atlas.host.ownershipDescription":
@@ -58,7 +61,7 @@ export const ATLAS_HOST_V2_COPY = {
   "orchestra.atlas.host.materialized": "Local files confirmed",
   "orchestra.atlas.host.delivered": "Context delivered",
   "orchestra.atlas.host.uncertainTitle": "Result not yet confirmed",
-  "orchestra.atlas.host.started": "The session was created and the agent was started.",
+  "orchestra.atlas.host.started": "The session was created and its start was requested.",
   "orchestra.atlas.host.localFiles":
     "The receipt confirms local materialization. Git publication remains a separate step.",
   "orchestra.atlas.host.waitingSession": "The session is ready with the reviewed context.",
@@ -68,10 +71,13 @@ export const ATLAS_HOST_V2_COPY = {
 }
 
 export const ATLAS_HOST_V2_COPY_PT_BR = {
-  "orchestra.atlas.host.recoveryDescription": "Consulte a preparação de origem e o resultado registrado. Esta área restaura uma operação existente sem preparar outra.",
-  "orchestra.atlas.host.readUnavailable": "O catálogo atual está indisponível. Esta operação conserva seu contexto de origem; o host verifica as condições necessárias para reconciliá-la.",
+  "orchestra.atlas.host.recoveryDescription":
+    "Consulte a preparação de origem e o resultado registrado. Esta área restaura uma operação existente sem preparar outra.",
+  "orchestra.atlas.host.readUnavailable":
+    "O catálogo atual está indisponível. Esta operação conserva seu contexto de origem; o host verifica as condições necessárias para reconciliá-la.",
   "orchestra.atlas.host.openOperation": "Abrir operação registrada",
-  "orchestra.atlas.host.operationUnavailable": "Não foi possível restaurar esta operação. Consulte novamente sua identidade registrada antes de criar outra operação.",
+  "orchestra.atlas.host.operationUnavailable":
+    "Não foi possível restaurar esta operação. Consulte novamente sua identidade registrada antes de criar outra operação.",
   "orchestra.atlas.host.contextDescription":
     "Prepare o contexto de trabalho para um agente. Revise o conteúdo e suas fontes antes de criar uma sessão.",
   "orchestra.atlas.host.ownershipDescription":
@@ -128,7 +134,7 @@ export const ATLAS_HOST_V2_COPY_PT_BR = {
   "orchestra.atlas.host.materialized": "Arquivos locais confirmados",
   "orchestra.atlas.host.delivered": "Contexto entregue",
   "orchestra.atlas.host.uncertainTitle": "Resultado ainda não confirmado",
-  "orchestra.atlas.host.started": "A sessão foi criada e o agente foi iniciado.",
+  "orchestra.atlas.host.started": "A sessão foi criada e seu início foi solicitado.",
   "orchestra.atlas.host.localFiles":
     "O recibo confirma a materialização local. A publicação em Git permanece uma etapa separada.",
   "orchestra.atlas.host.waitingSession": "A sessão está pronta com o contexto revisado.",

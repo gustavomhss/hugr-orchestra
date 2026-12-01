@@ -271,7 +271,7 @@ export const AtlasGroup = HttpApiGroup.make("server.atlas")
           identifier: "v2.atlas.decide",
           summary: "Decide an Atlas tier proposal",
           description:
-            "Ratify a proposal, re-emitting the fact at its tier through the governed emit door, or reject it.",
+            "Ratify a proposal, re-emitting the fact at its tier through the governed emit door, or reject it. When expectedHash is supplied, refuse a changed current fact before writing. Legacy callers may omit the precondition.",
         }),
       ),
   )

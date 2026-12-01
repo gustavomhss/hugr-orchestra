@@ -510,6 +510,7 @@ export function AtlasHostPreparation(props: {
                   <label class="atv-field">
                     <span>{language.t("orchestra.atlas.sheets.delegate.model")}</span>
                     <select
+                      aria-label={language.t("orchestra.atlas.sheets.delegate.model")}
                       disabled={state.executing || state.uncertain || !choices().length}
                       value={
                         draft().intent?.model

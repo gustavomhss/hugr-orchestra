@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-resume-ci-plan",
+  "status": "AUTHORIZED_NOT_DISPATCHED",
+  "sourceCommit": "765679d0684ac9a67f67fad2fcdcf62a85c03ad8",
+  "sourceTree": "6df675d35ea01809093b3a7a39e87a9e35c57ee5",
+  "runner": "GitHub Actions test-ci.yml on Linux",
+  "publicationTarget": "refs/heads/atlas-foundation",
+  "pr": "https://github.com/gustavomhss/hugr-orchestra/pull/1784",
+  "preconditions": [
+    "Reconcile any newer published atlas-foundation commits before a normal fast-forward push; never force-push over concurrent work.",
+    "User explicitly authorized publication to atlas-foundation / PR1784 and execution of these nine Linux checks.",
+    "Create immutable official CI snapshots from the reconciled source and record each source tree, snapshot SHA, request and run result."
+  ],
+  "lanes": [
+    {
+      "name": "native-quality",
+      "request": {
+        "package": "core",
+        "directory": "packages/core",
+        "packageSelector": "packages/core",
+        "runner": "bun",
+        "env": {},
+        "args": [
+          "./test/atlas-quality.test.ts",
+          "--timeout",
+          "900000"
+        ]
+      }
+    },
+    {
+      "name": "boundary-generated",
+      "request": {
+        "package": "core",
+        "directory": "packages/core",
+        "packageSelector": "packages/core",
+        "runner": "bun",
+        "env": {},
+        "args": [
+          "./test/atlas-generated-artifact.test.ts",
+          "--timeout",
+          "900000"
+        ]
+      }
+    },
+    {
+      "name": "client-generated",
+      "request": {
+        "package": "core",
+        "directory": "packages/core",
+        "packageSelector": "packages/core",
+        "runner": "bun",
+        "env": {},
+        "args": [
+          "./test/client-generated-artifact.test.ts",
+          "--timeout",
+          "900000"
+        ]
+      }
+    },
+    {
+      "name": "schema-review",
+      "request": {
+        "package": "schema",
+        "directory": "packages/schema",
+        "packageSelector": "packages/schema",
+        "runner": "bun",
+        "env": {},
+        "args": [
+          "./test/atlas-reviewed-decision.test.ts",
+          "--timeout",
+          "120000"
+        ]
+      }
+    },
+    {
+      "name": "core-host",
+      "request": {
+        "package": "core",
+        "directory": "packages/core",
+        "packageSelector": "packages/core",
+        "runner": "bun",
+        "env": {},
+        "args": [
+          "./test/atlas-host-publication.test.ts",
+          "./test/atlas-host-execution.test.ts",
+          "./test/atlas-query.test.ts",
+          "--timeout",
+          "120000"
+        ]
+      }
+    },
+    {
+      "name": "appbrowser",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "bun",
+        "env": {},
+        "args": [
+          "./test-browser/lean-types.test.ts",
+          "./test-browser/atlas-proposal-decision.test.ts",
+          "./test-browser/atlas-dialog.test.ts",
+          "./test-browser/atlas-query-data.test.ts",
+          "--timeout",
+          "120000"
+        ]
+      }
+    },
+    {
+      "name": "visual",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "playwright",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "args": [
+          "e2e/orchestra/atlas-v2-capture.spec.ts"
+        ],
+        "config": "e2e/playwright.production.config.ts"
+      }
+    },
+    {
+      "name": "migration",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "playwright",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "args": [
+          "e2e/orchestra/atlas-v2-migration.spec.ts"
+        ],
+        "config": "e2e/playwright.production.config.ts"
+      }
+    },
+    {
+      "name": "budgets",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "playwright",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "args": [
+          "e2e/orchestra/atlas-v2-budgets.spec.ts"
+        ],
+        "config": "e2e/playwright.production.config.ts"
+      }
+    }
+  ],
+  "limits": [
+    "A prepared request is not an executed test or a passing result.",
+    "Budget collection applies to the explicitly declared Atlas UI source-tree corpus; it is not the separate whole-checkout experiment.",
+    "Final campaign acceptance still requires the fixed AT2-R1 gates and the separate five-person UX-FIND evidence."
+  ],
+  "requestValidation": {
+    "status": "PASS",
+    "method": "Production validateRequest + locateTestPackage; normalized JSON deep-equals all prepared requests",
+    "execution": "Validation only; no tests or remote requests dispatched"
+  },
+  "lastTargetHeadObserved": "9dd153d7a6323db2a3554338b894c97f837df518",
+  "executionSource": "Use the actual published candidate SHA in every immutable request receipt; sourceCommit/sourceTree above identify the earlier preparation snapshot."
+}

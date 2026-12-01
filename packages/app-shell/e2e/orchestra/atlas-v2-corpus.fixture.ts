@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url"
 import type { Page } from "@playwright/test"
 import { openSurface } from "@orchestra/atlas-boundary/surface"
 import { AtlasQueryInput } from "@orchestra/schema/atlas-query"
+import { AtlasDraftInput, AtlasEmitInput } from "@orchestra/schema/atlas-screen"
 import { Effect, Schema } from "effect"
 import { run as runAtlasQuery } from "@orchestra/core/atlas-query"
 import { atlasHref, parseAtlasRoute } from "../../src/orchestra/chapters/atlas/atlas-route"
@@ -36,8 +37,19 @@ const files = [
 // Integration corpus, not a production store. Every fact enters through draft/emit; every Atlas HTTP response
 // below comes from the generated production surface. There is no fabricated snapshot, fact ID, edge or Own pack.
 // The existing mock is used only for unrelated shell services (project picker, sessions, model catalog).
-export async function createAtlasCorpus() {
+export async function createAtlasCorpus(input?: { profile?: "atlas-ui-source-tree"; writes?: boolean }) {
   const checkout = resolve(dirname(fileURLToPath(import.meta.url)), "../../../..")
+  const sourcePaths =
+    input?.profile === "atlas-ui-source-tree"
+      ? [
+          ...new Set([
+            ...files,
+            ...git(checkout, ["ls-files", "--", ATLAS_CORPUS_SCOPE])
+              .split("\n")
+              .filter((file) => /\.tsx?$/.test(file) && !/\.(test|spec)\.tsx?$/.test(file)),
+          ]),
+        ].sort()
+      : files
   const temporary = mkdtempSync(join(tmpdir(), "atlas-v2-"))
   const directory = join(temporary, "atlas-integration-corpus")
   const priorActor = process.env.ATLAS_ACTOR
@@ -55,20 +67,20 @@ export async function createAtlasCorpus() {
     mkdirSync(directory, { recursive: true })
     const sourceRevision = git(checkout, ["rev-parse", "HEAD"])
     const sourceTree = git(checkout, ["rev-parse", "HEAD^{tree}"])
-    const sourceFiles = files.map((path) => {
+    const sourceFiles = sourcePaths.map((path) => {
       const bytes = readFileSync(join(checkout, path))
       mkdirSync(dirname(join(directory, path)), { recursive: true })
       copyFileSync(join(checkout, path), join(directory, path))
       assert.equal(digest(readFileSync(join(directory, path))), digest(bytes))
       return { path, sha256: digest(bytes), bytes: bytes.length, gitBlob: git(checkout, ["hash-object", "--", path]) }
     })
-    const indexProfile = prepareAtlasCorpusIndex(directory, files)
+    const indexProfile = prepareAtlasCorpusIndex(directory, sourcePaths)
     git(directory, ["init", "--initial-branch=atlas-corpus"])
     git(directory, ["config", "user.name", "Atlas integration corpus"])
     git(directory, ["config", "user.email", actor])
     git(directory, ["config", "commit.gpgsign", "false"])
     git(directory, ["config", "core.autocrlf", "false"])
-    git(directory, ["add", "--", ...files, ...indexProfile.files])
+    git(directory, ["add", "--", ...sourcePaths, ...indexProfile.files])
     git(directory, ["commit", "-m", "test(atlas): derive isolated corpus from repository source"])
     const projectId = git(directory, ["rev-list", "--max-parents=0", "HEAD"])
     const surface = openSurface(directory, { projectId, accessContextId: "atlas-ci-isolated-corpus" })
@@ -185,6 +197,22 @@ export async function createAtlasCorpus() {
       if (url.searchParams.get("location[directory]") !== directory)
         return send(400, { error: "Location outside the isolated corpus" })
       try {
+        // Migration opts into the same governed native draft/emit used to prepare this isolated corpus.
+        // Capture and budget callers retain the default read-only bridge.
+        if (
+          input?.writes &&
+          request.method === "POST" &&
+          (url.pathname === "/api/atlas/draft" || url.pathname === "/api/atlas/emit")
+        ) {
+          const chunks: Buffer[] = []
+          for await (const chunk of request) chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk))
+          const payload: unknown = JSON.parse(Buffer.concat(chunks).toString("utf8"))
+          const data =
+            url.pathname === "/api/atlas/draft"
+              ? surface.draft(Schema.decodeUnknownSync(AtlasDraftInput)(payload))
+              : surface.emit(Schema.decodeUnknownSync(AtlasEmitInput)(payload))
+          return send(200, { location: { directory, project: { id: projectId, directory } }, data })
+        }
         // This is the shipped Core read projection over a real native snapshot. No fixture query result is made.
         if (request.method === "POST" && url.pathname === "/api/atlas/workspace/query") {
           const chunks: Buffer[] = []
@@ -240,15 +268,22 @@ export async function createAtlasCorpus() {
       snapshot,
       own,
       requests,
+      readSnapshot() {
+        const value = surface.snapshot()
+        if (value.state !== "ok") throw new Error("The native store did not return a snapshot")
+        return value
+      },
       provenance: {
         kind: "native-integration-on-derived-source-corpus",
+        profile: input?.profile ?? "base-eleven-sources",
+        uiWrites: input?.writes ? ["draft", "emit"] : [],
         productionStore: false,
         sourceRepository: "gustavomhss/hugr-orchestra",
         contractRevision: "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
         sourceRevision,
         sourceTree,
         sourceFiles,
-        sourceWorkingTreeChanges: git(checkout, ["status", "--porcelain", "--", ...files])
+        sourceWorkingTreeChanges: git(checkout, ["status", "--porcelain", "--", ...sourcePaths])
           .split("\n")
           .filter(Boolean),
         corpusRevision,

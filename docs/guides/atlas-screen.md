@@ -51,7 +51,7 @@ Responsibility and access policy have different jobs. A responsibility declarati
 
 Expand source and coverage details when the briefing cannot establish its revision or coverage. An unknown reading is shown as unknown even if another part of the workspace has a code revision.
 
-To update ownership files, prepare the native export and review the exact before and after contents. **Write reviewed files** materializes those files locally and produces a receipt. Creating a Git commit, publishing a branch and opening a pull request are separate actions.
+To update ownership files, prepare the native export and review the exact before and after contents. **Write reviewed files** materializes those files locally, verifies them through the native Own reader and produces a receipt. Concurrent edits or a changed source can block publication rather than being overwritten. Creating a Git commit, publishing a branch and opening a pull request are separate actions.
 
 ## Ask a question or run a structured query
 
@@ -87,7 +87,7 @@ Authored changes, classification, links, retirement and governing decisions use 
 
 A batch preview fixes the items being submitted. Its result reports accepted and refused items separately; refused candidates remain available for review. A partial success is not presented as success for every item.
 
-A governing-decision dialog retains the statement you opened and the reason you entered. If a refresh changes the observed proposal or fact, the dialog blocks submission until you reopen it against the new observation. The native decision still enforces its own authority requirements.
+A governing-decision dialog retains the statement you opened and the reason you entered. If a refresh changes the observed proposal or fact, the dialog blocks submission until you reopen it against the new observation. Submitting a workspace decision also includes the reviewed fact's content identity; the native writer refuses a mismatched current fact before emitting or recording a decision. The native decision still enforces its own authority requirements.
 
 Edited forms ask before discarding changes. A submitted operation stays protected while its outcome is pending, and closing a contextual panel returns focus to its originating control when that control is still present.
 
@@ -107,7 +107,7 @@ An explanatory path describes how the implementation fits together. An observed 
 
 Choose whether to create a session ready for later work or request that the selected model start after delivery. The receipt identifies the operation, session and admitted context. A request to start is not a claim that the model completed its work.
 
-In **Memory**, select the exact checkpoint to resume with its recorded origin. **Start with current memory** is a separate choice. If the selected checkpoint's origin is missing or ambiguous, Atlas cannot present current memory as though it were the original context.
+In **Memory**, select the exact checkpoint to resume with its recorded origin. **Start with current memory** is a separate choice. If the selected checkpoint's origin is missing or ambiguous, Atlas cannot present current memory as though it were the original context. The selected checkpoint retains its recorded fold, attempt and archived context; later memory is excluded. Both choices apply the receiving agent's current rules and permissions.
 
 If an operation's result is uncertain, reconcile that same operation instead of creating another one. **Activity** can reopen its persisted preparation and receipt even when the current catalogue has changed. An exact retry reconciles the existing operation rather than duplicating its session or delivery.
 
@@ -118,6 +118,12 @@ If an operation's result is uncertain, reconcile that same operation instead of 
 A project without an Atlas store shows the setup action. Setup uses the native installer and indexer; its result distinguishes successful installation from unavailable indexing. An unavailable server, unreadable store, refused action and empty result remain different states.
 
 A missing source, incomplete index or unreadable projection does not prove that no facts or dependencies exist. Expand **Reading and evidence** to understand the available sources before relying on an answer.
+
+## Compatibility
+
+Normal navigation enters Atlas 2. Existing links are adapted to the new destinations while preserving scope, selected objects and reading references. Explicit links selecting experience version 1 retain the previous interface for compatibility verification. New saved workspace objects are additive; returning to the earlier interface does not delete them or reverse native decisions already recorded.
+
+See the [migration inventory](../specs/atlas-2/execution/MIGRATION.md) for the existing routes, actions and persistent formats.
 
 ## See also
 

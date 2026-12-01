@@ -1,7 +1,6 @@
 import { createEffect, createMemo, For, on, onCleanup, Show } from "solid-js"
 import { createStore } from "solid-js/store"
-import { Schema } from "effect"
-import { AtlasQueryResult, type AtlasQueryOperation, type AtlasQueryPlanResult } from "@orchestra/schema/atlas-query"
+import type { AtlasQueryOperation, AtlasQueryPlanResult } from "@orchestra/schema/atlas-query"
 import { useLanguage } from "@/context/language"
 import { useModels } from "@/context/models"
 import { useAtlas } from "../atlas-context"
@@ -237,8 +236,9 @@ export function AtlasQueryWorkspace(props: {
             operationDigest: capturedPrior.result.identity.operationDigest,
           }
         : null
-      const response = Schema.decodeUnknownSync(AtlasQueryResult)(
-        await props.api.query({ operation, expectedManifestId, executionId: crypto.randomUUID() }, controller.signal),
+      const response = await props.api.query(
+        { operation, expectedManifestId, executionId: crypto.randomUUID() },
+        controller.signal,
       )
       if (controller.signal.aborted || !props.active || request.query !== controller) return
       if (response.state !== "ok") {

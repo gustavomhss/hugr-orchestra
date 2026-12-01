@@ -45,7 +45,7 @@ export function AtlasProposalDecision(props: {
   })
   const currentProposal = () =>
     atlas.controller.state.review?.proposals.find((item) => item.id === observed.proposal.id)
-  const available = () => !atlas.controller.state.review?.unreadable && !!currentProposal()
+  const available = () => !atlas.controller.state.review?.unreadable && !!currentProposal() && !!observed.fact?.hash
   const observationChanged = () => {
     const current = atlas.model()
     const proposal = currentProposal()
@@ -75,12 +75,12 @@ export function AtlasProposalDecision(props: {
   const changed = () => form.changed || observationChanged()
   const pending = () => atlas.controller.state.pending.includes("decide")
   const run = async () => {
-    // This guards the current UI observation. The native decide port has no
-    // expectedHash/manifest field to compare the server's fact with this reviewed hash.
-    if (!available() || changed() || pending() || !form.reason.trim()) return
+    const expectedHash = observed.fact?.hash
+    if (!expectedHash || !available() || changed() || pending() || !form.reason.trim()) return
     setForm("error", "")
     const result = await atlas.controller.decide({
       proposalId: observed.proposal.id,
+      expectedHash,
       verdict: form.verdict,
       reason: form.reason.trim(),
       ...(form.token ? { token: form.token } : {}),
@@ -90,13 +90,16 @@ export function AtlasProposalDecision(props: {
       console.error("Atlas proposal decision failed", message)
       return setForm("error", message)
     }
-    if (!result.ok)
+    if (!result.ok) {
+      console.error("Atlas proposal decision refused", result.rejected)
+      if (result.rejected === "reviewed-fact-changed") setForm("changed", true)
       return setForm(
         "error",
         language.t("orchestra.atlas.fact.refused", {
           reason: result.rejected ?? language.t("orchestra.atlas.workspace.unknown"),
         }),
       )
+    }
     props.onClose()
     atlas.toast(language.t("orchestra.atlas.knowledge.decisionSaved"), "checkc")
   }

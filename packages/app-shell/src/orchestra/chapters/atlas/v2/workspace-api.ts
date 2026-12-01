@@ -1,4 +1,6 @@
 import { ClientError, type Orchestra } from "@orchestra/client"
+import { AtlasQueryResult } from "@orchestra/schema/atlas-query"
+import { Schema } from "effect"
 import type { DirectorySDK } from "@/context/sdk"
 import { AtlasAPIError } from "../atlas-api"
 
@@ -71,11 +73,13 @@ export function createAtlasWorkspaceAPI(sdk: Pick<DirectorySDK, "directory">, or
         (client) => client.atlas.workspaceQueryPlan({ ...input, location: { directory: sdk.directory } }, { signal }),
         signal,
       ),
-    query: (input: Input<"workspaceQuery">, signal?: AbortSignal) =>
-      call(
-        "workspaceQuery",
-        (client) => client.atlas.workspaceQuery({ ...input, location: { directory: sdk.directory } }, { signal }),
-        signal,
+    query: async (input: Input<"workspaceQuery">, signal?: AbortSignal) =>
+      Schema.decodeUnknownSync(AtlasQueryResult)(
+        await call(
+          "workspaceQuery",
+          (client) => client.atlas.workspaceQuery({ ...input, location: { directory: sdk.directory } }, { signal }),
+          signal,
+        ),
       ),
     prepare: (input: Input<"workspacePrepare">["request"], signal?: AbortSignal) =>
       call(

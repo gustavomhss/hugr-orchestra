@@ -5697,26 +5697,37 @@ export type AtlasDecideInput = {
     readonly proposalId: string
     readonly verdict: "ratified" | "rejected"
     readonly reason: string
-    readonly token?: string | undefined
+    readonly token?: string | null
+    readonly expectedHash?: string
   }["proposalId"]
   readonly verdict: {
     readonly proposalId: string
     readonly verdict: "ratified" | "rejected"
     readonly reason: string
-    readonly token?: string | undefined
+    readonly token?: string | null
+    readonly expectedHash?: string
   }["verdict"]
   readonly reason: {
     readonly proposalId: string
     readonly verdict: "ratified" | "rejected"
     readonly reason: string
-    readonly token?: string | undefined
+    readonly token?: string | null
+    readonly expectedHash?: string
   }["reason"]
   readonly token?: {
     readonly proposalId: string
     readonly verdict: "ratified" | "rejected"
     readonly reason: string
-    readonly token?: string | undefined
+    readonly token?: string | null
+    readonly expectedHash?: string
   }["token"]
+  readonly expectedHash?: {
+    readonly proposalId: string
+    readonly verdict: "ratified" | "rejected"
+    readonly reason: string
+    readonly token?: string | null
+    readonly expectedHash?: string
+  }["expectedHash"]
 }
 
 export type AtlasDecideOutput = {

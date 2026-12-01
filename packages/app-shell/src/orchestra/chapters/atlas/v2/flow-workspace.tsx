@@ -352,7 +352,9 @@ export function AtlasFlowWorkspace(props: {
                           <For each={document().sources.filter((source) => item().sourceRefs.includes(source.id))}>
                             {(source) => (
                               <Btn
-                                label={language.t("orchestra.atlas.narrative.source")}
+                                label={language.t("orchestra.atlas.v2.source.open", {
+                                  name: source.label ?? source.path ?? source.id,
+                                })}
                                 icon="external"
                                 onClick={() => props.onOpenSource(narrativeSource(source))}
                               />

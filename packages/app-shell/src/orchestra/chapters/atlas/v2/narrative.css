@@ -3,6 +3,9 @@
   min-inline-size: 0;
   container: atlas-narrative / inline-size;
 }
+.atlas-v2.atn-page {
+  container-name: atlas-v2 atlas-narrative;
+}
 .atn-page[hidden] {
   display: none;
 }
@@ -224,6 +227,11 @@
   overflow-wrap: anywhere;
   color: var(--mx-strong);
   font: 400 var(--orchestra-font-size-lg) / 1.65 var(--mx-mono);
+}
+.atn-object-source .atn-actions .mx-btn {
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 .atn-reading {
   margin-block: 24px;

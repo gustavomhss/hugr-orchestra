@@ -30,7 +30,7 @@ const mounted: (() => void)[] = []
 afterEach(() => mounted.splice(0).forEach((dispose) => dispose()))
 
 // Synthetic transport values, actual controller refresh and rendered decision component.
-// This checks the UI observation guard; it cannot prove server-side compare-and-swap.
+// This checks the UI observation and native-precondition contract; server-side rejection is proven in native tests.
 function reading(): AtlasSnapshot {
   return {
     ...atlasFixture(),
@@ -86,6 +86,12 @@ async function mount() {
         },
       ],
     } satisfies AtlasReview,
+    decision: {
+      state: "ok",
+      ok: true,
+      data: { id: "decision-a" },
+      guidance: { next: "Inspect receipt", invariant: "synthetic transport" },
+    } as AtlasOutput<"decide">,
     closed: 0,
   }
   const decisions: AtlasInput<"decide">[] = []
@@ -100,12 +106,7 @@ async function mount() {
     genesisKnowledge: async () => ({ kind: "not-configured" }),
     decide: async (input) => {
       decisions.push(input)
-      return {
-        state: "ok",
-        ok: true,
-        data: { id: "decision-a" },
-        guidance: { next: "Inspect receipt", invariant: "synthetic transport" },
-      }
+      return source.decision
     },
     reasoning: unused,
     own: unused,
@@ -209,8 +210,45 @@ test("an unchanged refresh preserves the inspected statement and permits the exp
   expect(view.confirm.disabled).toBe(false)
   view.confirm.click()
   await view.completed.promise
-  expect(view.decisions).toEqual([{ proposalId: "proposal-a", verdict: "ratified", reason: view.reason.value }])
+  expect(view.decisions).toEqual([
+    {
+      proposalId: "proposal-a",
+      expectedHash: view.source.snapshot.facts.find((fact) => fact.key === "k1")!.hash,
+      verdict: "ratified",
+      reason: view.reason.value,
+    },
+  ])
   expect(view.source.closed).toBe(1)
+})
+
+test("a native changed-fact refusal preserves the inspected decision and requires reopening", async () => {
+  const view = await mount()
+  view.fillReason()
+  view.source.decision = {
+    state: "ok",
+    ok: false,
+    rejected: "reviewed-fact-changed",
+    guidance: { next: "Read the changed fact", invariant: "synthetic native-precondition refusal" },
+  }
+  const refused = new Promise<void>((resolve) => {
+    const observer = new MutationObserver(() => {
+      if (!view.host.querySelector('[role="alert"]')?.textContent?.includes("Close and reopen the proposal")) return
+      observer.disconnect()
+      resolve()
+    })
+    observer.observe(view.host, { childList: true, subtree: true, characterData: true })
+    mounted.push(() => observer.disconnect())
+  })
+  view.confirm.click()
+  await refused
+  expect(view.decisions).toHaveLength(1)
+  expect(view.decisions[0]?.expectedHash).toBe(view.source.snapshot.facts.find((fact) => fact.key === "k1")!.hash)
+  expect(view.source.closed).toBe(0)
+  expect(view.host.querySelector(".mx-dialog-head p")?.textContent).toBe("Writes are atomic.")
+  expect(view.reason.value).toBe("Reviewed the original statement and its evidence.")
+  expect(view.confirm.disabled).toBe(true)
+  view.confirm.click()
+  expect(view.decisions).toHaveLength(1)
 })
 
 test("same nodeKey with a new fact hash freezes the old claim and blocks confirmation after refresh", async () => {

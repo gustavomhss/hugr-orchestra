@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-continuation-qualification",
+  "recordedAt": "2026-12-01T05:21:00.464112+00:00",
+  "status": "AUTHORIZED_AWAITING_PUBLICATION_AND_CI",
+  "campaignAcceptance": "NOT_GRANTED",
+  "contract": {
+    "id": "AT2-R1",
+    "commit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+    "changed": false
+  },
+  "source": {
+    "branch": "atlas-resume",
+    "commit": "765679d0684ac9a67f67fad2fcdcf62a85c03ad8",
+    "tree": "6df675d35ea01809093b3a7a39e87a9e35c57ee5",
+    "concurrentSourceReconciled": "9dd153d7a6323db2a3554338b894c97f837df518",
+    "targetBranch": "atlas-foundation",
+    "pr": "https://github.com/gustavomhss/hugr-orchestra/pull/1784",
+    "publishedByThisContinuation": false,
+    "sourceScope": "Code candidate; a following documentation-only commit records this receipt without self-referencing its own hash"
+  },
+  "localCommits": [
+    {
+      "commit": "1482b5841f63d77de5127d4bb11f50c324bf6d4f",
+      "purpose": "Reviewed-fact hash precondition across UI/schema/protocol/native and generated clients; native publication proof; source labels and host receipt wording; type corrections"
+    },
+    {
+      "commit": "929afade5aff5f1777219295e77714640e93c00a",
+      "purpose": "Merge concurrent C17 map geometry, semantic host label, persistent event stream and capture lifecycle; preserve a single query decode at the API boundary"
+    },
+    {
+      "commit": "30f4a4ba5acab99d2debe760fa2b0169128d38a7",
+      "purpose": "Representative native UI2-to-legacy-to-UI2 write proof; real-source rendering budget collection and provenance"
+    },
+    {
+      "commit": "d9fea4139789d8f7389803099b6f443f9bc365eb",
+      "purpose": "Initial isolated mobile shrink/wrap fix; superseded by the reconciled C18 layout in the subsequent merge"
+    },
+    {
+      "commit": "765679d0684ac9a67f67fad2fcdcf62a85c03ad8",
+      "purpose": "Merge published C18 mobile action grid, direct endpoint scrolling, refreshed guides and UX protocol; preserve reviewed-hash, publication and historical-memory explanations"
+    }
+  ],
+  "historicalCi": [
+    {
+      "source": "0e5a82dfaf4359494a3432959be1cf1516ace5da",
+      "snapshot": "21ee59fb725afcf4e223cc9c6dd27ab3762f3507",
+      "runId": 46580185913,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46580185913",
+      "status": "PASS",
+      "tests": 18,
+      "failures": 0,
+      "scope": "App model plus four guides/16 source bindings; not a test of this continuation delta"
+    },
+    {
+      "source": "0e5a82dfaf4359494a3432959be1cf1516ace5da",
+      "snapshot": "460fd616345f8d596a1a97d97c1c9eded08312e6",
+      "runId": 46580191412,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46580191412",
+      "status": "PASS",
+      "tests": 16,
+      "failures": 0,
+      "scope": "Appbrowser proposal/dialog/query and combined type gates; not a test of the new expectedHash native refusal"
+    },
+    {
+      "source": "0e5a82dfaf4359494a3432959be1cf1516ace5da",
+      "snapshot": "e8c8b09a1dcb84268077ae03e5026771fb9bc30f",
+      "runId": 46580197764,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46580197764",
+      "status": "FAIL",
+      "passed": 5,
+      "failed": 2,
+      "scope": "Only 390/light and 390/dark fail at screen-header overflow; correction in local candidate awaits CI",
+      "evidence": "c17-visual-review.json"
+    }
+  ],
+  "localVerification": [
+    {
+      "check": "official Atlas boundary and Client generation",
+      "status": "PASS",
+      "scope": "Official producer commands completed before 1482; generated outputs committed; hosted deterministic qualification planned"
+    },
+    {
+      "check": "Schema typecheck",
+      "status": "PASS",
+      "scope": "Schema package after expectedHash change"
+    },
+    {
+      "check": "Core typecheck",
+      "status": "INCOMPLETE",
+      "reason": "Process terminated by SIGKILL without a diagnostic; no passing claim"
+    },
+    {
+      "check": "App E2E typecheck",
+      "status": "BLOCKED_LOCAL_DEPENDENCY",
+      "reason": "Only remaining diagnostics are missing tree-sitter and consequent implicit-any types in modules/maestro/arsenal/src/onboard/extract.ts; dependency also absent from original checkout. New reducedMotion option diagnostic fixed.",
+      "logSha256": "767d58568f1e211d1556e7a5175064229cf971fb948ff03f73aee9ca8c8be872"
+    },
+    {
+      "check": "root guards",
+      "command": "bun run check:guards --base origin/dev",
+      "baseCommit": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+      "status": "PASS_WITH_WARNINGS",
+      "rules": 78,
+      "changedPaths": 256,
+      "gateFindings": 0,
+      "warnings": 8,
+      "errors": 0,
+      "logSha256": "1504018878fdef3846509c8d567187a9226cae74782d83e351feea23aeb6ccc9",
+      "warningScope": "Existing Atlas integration dependency and long integration-test timeouts. New migration/budget envelopes include the existing native indexer with a 540s maximum; fixed interaction budgets remain unchanged.",
+      "sourceCommit": "765679d0684ac9a67f67fad2fcdcf62a85c03ad8"
+    },
+    {
+      "check": "CI request validation",
+      "status": "PASS",
+      "count": 9,
+      "method": "Production validateRequest and locateTestPackage; serialized normalized requests deep-equal prepared JSON"
+    },
+    {
+      "check": "git diff --check and formatting",
+      "status": "PASS",
+      "scope": "Changed code and newly authored E2E files"
+    }
+  ],
+  "independentReview": {
+    "nativeDecision": "Static trace UI→generated client→schema→Core/server→native preserves the inspected hash, refuses before emit/log, and reuses the inspected fact. Not an executed integration result.",
+    "migration": "Static review confirms production AddFactSheet/client and real native draft/emit; key/hash/content and gen/CAS preservation checked by authored assertions; NOT_EXECUTED.",
+    "performance": "performance-method-review.json; STATIC_REVIEW_ACCEPTED_FOR_CI, NOT_MEASURED.",
+    "concurrentMerge": "C17 map/query decode and C18 screen actions/endpoint scrolling were reviewed independently. Final CSS and journey files exactly match published C18; source identity, full selected-node visibility, overflow and keyboard assertions remain intact.",
+    "mobileOverflow": "C17 failure image and CSS mechanism reviewed independently. Initial isolated shrink/wrap fix was superseded by C18 full-width action layout and narrow two-column grid; candidate still awaits its own CI.",
+    "mobileFlow": "C18 revealed narrative container-name collision on atlas-v2.atn-page; retain both names to restore existing responsive rules. Minimal CSS fix statically reviewed; await candidate CI."
+  },
+  "pending": [
+    "Publish the reconciled authorized candidate and execute resume-ci-plan.json; preserve any newer concurrent target commits.",
+    "Inspect new mobile captures and complete independent visual acceptance of the candidate.",
+    "Collect actual migration and p95 receipts; no performance certification currently granted.",
+    "Reconcile final G01–G04, UX-TARGET, MIG-WRITE and twelve-journey/inventory receipts before integration.",
+    "Reconcile target dev/stacked PR state and required final gates before merge.",
+    "UX-FIND remains external: five real people, two tasks, at least 4/5 successes per task within 240s without hints; template has no collected sessions."
+  ],
+  "publicationBlocker": {
+    "origin": "Automatic approval review of exec_command git push",
+    "action": "git push origin HEAD:refs/heads/atlas-foundation",
+    "result": "REJECTED_NO_PUSH",
+    "reason": "The review required explicit authorization for externally publishing new repository contents and updating the shared-looking branch. Repository ownership and existing PR linkage were subsequently verified; the recovered session still contains no explicit publication permission.",
+    "requiredNextStep": "User authorization to publish these concrete changes to existing PR #1784 and run its official Linux CI; no retry through another tool performed.",
+    "lastTargetHeadObserved": "9dd153d7a6323db2a3554338b894c97f837df518",
+    "resolution": {
+      "status": "RESOLVED_BY_EXPLICIT_USER_AUTHORIZATION",
+      "userStatement": "autorizo sim",
+      "authorizedScope": "Publish the prepared candidate to atlas-foundation / PR1784 and execute the nine prepared Linux CI lanes",
+      "recordedAt": "2026-12-01T05:29:04.178674+00:00"
+    }
+  },
+  "ciPlan": "resume-ci-plan.json",
+  "humanProtocol": "../UX-FIND.md"
+}

@@ -137,7 +137,10 @@ export function decide(repoPath: string, input: AtlasDecideInput): ReviewWrite {
   if (by === "") return refused(NO_ACTOR)
   const out = decideProposal(
     repoPath,
-    { proposalId: input.proposalId, verdict: input.verdict, reason: input.reason, by, at: now() },
+    {
+      proposalId: input.proposalId, verdict: input.verdict, reason: input.reason, by, at: now(),
+      ...(input.expectedHash === undefined ? {} : { expectedHash: input.expectedHash }),
+    },
     (fact) =>
       emitOutcomeOf(composeWith(repoPath, input.token).handler.handle("atlas-emit", { node: fact, at: headSha(repoPath) ?? "" })),
   )

@@ -2747,6 +2747,7 @@ export function make(options: ClientOptions) {
               verdict: input["verdict"],
               reason: input["reason"],
               token: input["token"],
+              expectedHash: input["expectedHash"],
             },
             successStatus: 200,
             declaredStatuses: [503, 400, 401],
